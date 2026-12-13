@@ -16,7 +16,7 @@ const setHTML=(el,str)=>el.replaceChildren(...fragment(str,el instanceof SVGElem
 const addHTML=(el,str)=>el.append(...fragment(str));
 const preHTML=(el,str)=>el.prepend(...fragment(str));
 
-let P={st:0,done:{},open:false,mute:false};
+let P={st:0,done:{},open:false,mute:false,auto:true,slow:false};
 try{const r=JSON.parse(localStorage.getItem('nuss-v2'));if(r)P=Object.assign(P,r)}catch(e){}
 const save=()=>{try{localStorage.setItem('nuss-v2',JSON.stringify(P))}catch(e){}$('#st').textContent='⭐ '+P.st};
 const inst=id=>INSTR.find(i=>i[0]===id);
@@ -24,18 +24,23 @@ const inst=id=>INSTR.find(i=>i[0]===id);
 /* Jeder Szenenwechsel erhöht "gen": alte Timer und Stimmen verfallen dann. */
 let gen=0;
 const later=(f,ms)=>{const g=gen;return setTimeout(()=>{if(g===gen)f()},ms)};
-const leave=()=>{gen++;stopVoice();stopClip();document.onkeydown=null};
+const leave=()=>{gen++;talk=null;stopVoice();stopClip();document.onkeydown=null};
+const readMs=t=>Math.max(2600,t.length*70);
 
 /* ============ Ton ============ */
 function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0')}
 const vo=new Audio(), mu=new Audio();
-let voDone=null;
-function stopVoice(){voDone=null;vo.pause()}
+let voDone=null,voText='',voTimer=0;
+function stopVoice(){voDone=null;clearTimeout(voTimer);vo.pause()}
+/* done wird genau einmal gerufen: nach der Aufnahme, sonst (stumm, Fehler) nach der Lesezeit */
 function speak(text,done){
-  stopVoice();if(P.mute){if(done)later(done,600);return}
-  voDone=done||null;vo.src='audio/vo/'+hash(text)+'.mp3';
-  const p=vo.play();if(p&&p.catch)p.catch(()=>{})}
-vo.onended=vo.onerror=()=>{const d=voDone;voDone=null;if(d)d()};
+  stopVoice();voDone=done||null;voText=text;
+  const read=()=>{clearTimeout(voTimer);voTimer=later(fin,readMs(text))};
+  if(P.mute){if(done)read();return}
+  vo.src='audio/vo/'+hash(text)+'.mp3';vo.onerror=read;
+  const p=vo.play();if(p&&p.catch)p.catch(e=>{if(voDone&&e.name!=='AbortError')read()})}
+const fin=()=>{const d=voDone;voDone=null;if(d)d()};
+vo.onended=fin;
 let AC=null,NB=null;
 const ac=()=>{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
 const hz=m=>440*Math.pow(2,(m-69)/12);
@@ -48,24 +53,52 @@ const buzz=()=>{const t=ac().currentTime+.02;tone(48,t,.25,.18,'square')};
 function stopClip(){mu.pause()}
 /* iOS: das zweite Audio-Element einmal durch eine Berührung freischalten, sonst bleibt Klang nach der Stimme stumm */
 document.addEventListener('pointerdown',()=>{mu.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';const p=mu.play();if(p&&p.catch)p.catch(()=>{})},{once:true,capture:true});
-/* "instr/oboe", "nk/walzer" oder "syn:celesta" */
+/* "instr/oboe" oder "nk/walzer" */
 function clip(c){
   stopVoice();stopClip();
-  if(c==='syn:celesta'||c==='instr/celesta'){const t=ac().currentTime+.08;[88,84,91,88,96,91,88,84].forEach((m,i)=>bell(m,t+i*.25));return}
-  mu.src='audio/'+c+'.mp3';const p=mu.play();if(p&&p.catch)p.catch(()=>{})}
+  if(c==='syn:celesta')c='instr/celesta';
+  mu.src='audio/'+c+'.mp3?v=2';const p=mu.play();if(p&&p.catch)p.catch(()=>{})}
 const clipBtn=(c,l='🔊 Anhören')=>`<button class="btn sm alt" data-clip="${c}">${l}</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-clip]');if(b)clip(b.dataset.clip)});
 
 /* ============ Sprechblasen ============ */
 const split=l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]};
-const bubble=(w,t)=>`<div class="bub"><div class="av">${WHO[w][0]}</div><div class="say"><span class="who">${WHO[w][1]}</span>${esc(t)}</div></div>`;
-/* Zeilen nacheinander: vorlesen, mitlesen, "Weiter" tippen */
-function dialog(box,lines,done){
-  let i=0;
-  const one=()=>{const[w,t]=split(lines[i]);setHTML(box,bubble(w,t)+`<div class="row2"><button class="btn sm alt" id="re">🔊 Nochmal</button><button class="btn sm gold" id="nx">Weiter ➜</button></div>`);
-    speak(t);$('#re').onclick=()=>speak(t);$('#nx').onclick=()=>{i++;if(i<lines.length)one();else{stopVoice();done()}};
-    box.scrollIntoView({block:'nearest'})};
-  one()}
+const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r']};
+const bubble=(w,t)=>`<div class="bub"><img class="av" src="img/fig/${FIG[w][0]}.webp" alt=""><div class="say"><span class="who">${WHO[w][1]}</span>${esc(t)}</div></div>`;
+/* Figur, die gerade spricht, groß ins Bild stellen */
+function cast(w,guest){
+  const c=$('#cast');if(!c)return;
+  if(!w){setHTML(c,'');return}
+  const[f,side]=FIG[w];
+  setHTML(c,`<img class="actor ${side}" src="img/fig/${f}.webp" alt="">${guest?`<img class="actor guest ${side==='l'?'r':'l'}" src="img/fig/${guest}.webp" alt="">`:''}`)}
+const guestFor=t=>/Zuckerfee/.test(t)?'fee':/Clara/.test(t)?'clara':/Nussknacker(?!-)/.test(t)&&!/Ballett|Suite|Märchen|Geschichte/.test(t)?'nuss':'';
+function mode(m){const p=$('.play');if(p)p.dataset.mode=m;const pz=$('#pz');if(pz)pz.hidden=m!=='talk'}
+/* Dialog läuft von selbst weiter. Tippen überspringt, Pause hält an. */
+let talk=null;
+function dialog(box,lines,done,extra=''){
+  let i=0,timer=0,paused=false,ended=false;const g=gen;
+  const clear=()=>{clearTimeout(timer)};
+  const finishLine=()=>{clear();if(P.auto&&!paused)timer=later(next,650)};
+  const next=()=>{if(g!==gen||ended)return;clear();i++;
+    if(i<lines.length)return line();
+    ended=true;talk=null;stopVoice();cast(null);box.onclick=null;document.onkeydown=null;mode('task');done()};
+  const line=()=>{const[w,t]=split(lines[i]);paused=false;pauseBtn(false);
+    setHTML(box,bubble(w,t)+`<div class="row2">${extra}<button class="btn sm gold" id="nx" aria-label="Weiter">⏭</button></div>`);
+    cast(w,guestFor(t));box.scrollTop=0;speak(t,finishLine);
+    $('#nx').onclick=e=>{e.stopPropagation();next()}};
+  const pause=()=>{paused=true;clear();clearTimeout(voTimer);vo.pause();pauseBtn(true)};
+  const resume=()=>{paused=false;pauseBtn(false);if(voDone&&!P.mute&&!vo.ended&&vo.currentTime>0)vo.play();else if(voDone)speak(voText,finishLine);else next()};
+  talk={toggle:()=>paused?resume():pause(),pause,replay:line,next};
+  const born=Date.now();
+  box.onclick=e=>{if(e.target.closest('[data-clip]'))return pause();if(Date.now()-born>250&&!e.target.closest('button'))next()};
+  document.onkeydown=e=>{if(e.target.closest&&e.target.closest('button'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();next()}if(e.key==='Escape')talk.toggle()};
+  mode('talk');line()}
+function pauseBtn(p){const b=$('#pz');if(b){b.textContent=p?'▶':'⏸';b.setAttribute('aria-label',p?'Fortsetzen':'Anhalten')}}
+/* Weiter nach einer Belohnung: von selbst, oder mit Knopf, wenn das Weiterlaufen aus ist */
+function onward(box,next,ms){
+  let gone=false;const go=()=>{if(!gone){gone=true;next()}};
+  addHTML(box,'<button class="btn" id="nx">Weiter ➜</button>');const b=$('#nx');b.onclick=go;b.scrollIntoView({block:'nearest'});
+  if(P.auto)later(()=>{if(b.isConnected)go()},ms)}
 
 /* ============ Kapitel-Ablauf ============ */
 let ch=-1,si=0,view='map';
@@ -75,18 +108,23 @@ let _sd=7;const rnd=()=>{_sd=(_sd*16807)%2147483647;return _sd/2147483647};
 const flakes=n=>{_sd=11;let o='';for(let i=0;i<n;i++)o+=`<circle class="fl" cx="${(rnd()*160).toFixed(1)}" cy="0" r="${(.5+rnd()*.9).toFixed(1)}" style="animation-duration:${(4+rnd()*5).toFixed(1)}s;animation-delay:-${(rnd()*6).toFixed(1)}s"/>`;return o};
 const sceneSvg=c=>`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(c.t)}"><image href="img/szene${c.img}.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${c.snow?flakes(c.snow):''}<g id="spl"></g></svg>`;
 const chName=i=>i?'Kapitel '+i:'Prolog';
-const hud=title=>`<div class="hud"><button class="hb" id="sbk">← Zurück</button><b>${title}</b><button class="hb" id="mute" aria-label="Ton an oder aus"></button></div>`;
+const hud=title=>`<div class="hud"><button class="hb" id="sbk" aria-label="Zurück zur Übersicht">←</button><b>${title}</b><button class="hb" id="pz" aria-label="Anhalten" hidden>⏸</button><button class="hb" id="rp" aria-label="Noch einmal vorlesen">🔁</button><button class="hb" id="mute" aria-label="Ton an oder aus"></button>${document.fullscreenEnabled?'<button class="hb" id="fs" aria-label="Vollbild">⛶</button>':''}</div>`;
+function hudWire(){
+  document.body.classList.add('playing');muteBtn();
+  $('#sbk').onclick=()=>draw();$('#pz').onclick=()=>talk&&talk.toggle();
+  $('#rp').onclick=()=>{if(talk)talk.replay();else if(voText)speak(voText)};
+  const f=$('#fs');if(f)f.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}}
 function startChapter(i){
   leave();ch=i;si=0;const c=CH[i];
-  setHTML(app(),hud(`${chName(i)}: ${esc(c.t)}`)+`<div class="prog" id="cp"><i></i></div><div id="stage">${sceneSvg(c)}</div><div id="p" aria-live="polite"></div>`);
-  $('#sbk').onclick=()=>draw();muteBtn();step()}
+  setHTML(app(),`<div class="play" data-mode="task">${hud(`${chName(i)}: ${esc(c.t)}`)}<div class="prog" id="cp"><i></i></div><div class="world"><div id="stage">${sceneSvg(c)}</div><div id="cast" aria-hidden="true"></div><div id="p" aria-live="polite"></div></div></div>`);
+  $('.world').style.backgroundImage=`url(img/szene${c.img}.jpg)`;
+  hudWire();step()}
 function muteBtn(){const b=$('#mute');if(!b)return;b.textContent=P.mute?'🔇':'🔊';b.onclick=()=>{P.mute=!P.mute;save();if(P.mute)stopVoice();muteBtn()}}
 function step(){
   const c=CH[ch],s=c.steps[si];
   if(!s)return finish();
   $('#cp i').style.width=(100*si/c.steps.length)+'%';
-  stopClip();setHTML(panel(),'');
-  stage().hidden=!!(s.game||s.order||s.pairs||s.meet);
+  stopClip();setHTML(panel(),'');cast(null);mode('task');panel().onclick=null;
   const next=()=>{si++;step()};
   if(s.say)return dialog(panel(),s.say,next);
   if(s.explore)return explore(s.explore,next);
@@ -104,12 +142,13 @@ function step(){
 /* Szene erkunden: alle Orte antippen */
 function explore(spots,next){
   const seen=new Set();let busy=false;
-  const rd=()=>{setHTML($('#spl'),spots.map((o,i)=>{const s=o.e||o.img?15:14,d=seen.has(i);
+  const rd=()=>{setHTML($('#spl'),spots.map((s0,i)=>{const o=s0.cap==='Pip'?{...s0,e:'',img:'img/fig/pip.webp'}:s0;const s=o.e||o.img?15:14,d=seen.has(i);
     return `<g class="sp${o.e||o.img?'':' obj'}${d?' done':''}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="halo" r="${(s*.62).toFixed(1)}"/>${o.e?`<text class="em" font-size="${s}" text-anchor="middle" dominant-baseline="central">${o.e}</text>`:''}${o.img?`<image href="${o.img}" x="-8" y="-8" width="16" height="16"/>`:''}<text class="cap" y="${(s*.62+3.6).toFixed(1)}" text-anchor="middle">${esc(o.cap)}</text>${d?`<text class="ck" x="${s*.3}" y="${-s*.4}">✅</text>`:''}</g>`}).join(''))};
-  const hint=()=>{const left=spots.length-seen.size;setHTML(panel(),left?`<p class="note">Tippe auf alles, was blinkt. Noch ${left}.</p>`:`<button class="btn" id="go">Weiter ➜</button>`);const g=$('#go');if(g)g.onclick=()=>{setHTML($('#spl'),'');$('#sc').onclick=null;next()}};
+  const hint=()=>{const left=spots.length-seen.size;mode('hint');
+    if(left)return setHTML(panel(),`<p class="note">Tippe auf alles, was blinkt. Noch ${left}.</p>`);
+    setHTML(panel(),'');setHTML($('#spl'),'');$('#sc').onclick=null;later(next,500)};
   const open=i=>{if(busy)return;const o=spots[i];busy=true;stopClip();
-    dialog(panel(),o.lines,()=>{busy=false;seen.add(i);rd();hint()});
-    if(o.snd)preHTML($('#p .row2'),clipBtn(o.snd,'🎵 Musik hören'))};
+    dialog(panel(),o.lines,()=>{busy=false;stopClip();seen.add(i);panel().onclick=null;rd();hint()},o.snd?clipBtn(o.snd,'🎵 Musik hören'):'')};
   const sc=$('#sc');
   sc.onclick=e=>{const g=e.target.closest('[data-i]');if(g)open(+g.dataset.i)};
   sc.onkeydown=e=>{const g=e.target.closest('[data-i]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open(+g.dataset.i)}};
@@ -117,7 +156,7 @@ function explore(spots,next){
 
 /* ============ Rätsel ============ */
 function solved(box,next){ding();P.st++;save();
-  const t='Richtig!';speak(t);addHTML(box,`<div class="fb">✅ ${t}</div><button class="btn" id="nx">Weiter ➜</button>`);$('#nx').onclick=next;$('#nx').scrollIntoView({block:'nearest'})}
+  const t='Richtig!';speak(t);addHTML(box,`<div class="fb">✅ ${t}</div>`);onward(box,next,1700)}
 /* Hinweis in der Stimme, die die Antwort schon einmal erklärt hat */
 function hintLine(why){buzz();const[w,t]=split(why||'P|Nicht ganz. Versuch es noch einmal.');setHTML($('#fb'),bubble(w,t));speak(t)}
 const shake=b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
@@ -170,22 +209,27 @@ function showInstr(i){
 
 /* ============ Spiele ============ */
 const win=(box,next,msg)=>{ding();P.st+=3;save();speak('Super gemacht!');
-  setHTML(box,`<div class="card center"><div class="big">🎉</div><div class="q">${esc(msg)}</div><button class="btn" id="nx">Weiter ➜</button></div>`);$('#nx').onclick=next};
+  mode('task');setHTML(box,`<div class="center"><div class="big">🎉</div><div class="q">${esc(msg)}</div></div>`);onward(box,next,2800)};
 const skipBtn=next=>{if(!$('#skip')){addHTML(panel(),'<button class="btn sm alt" id="skip">Überspringen</button>');$('#skip').onclick=next}};
 const GAMES={
  /* Mäusejagd: nur Mäuse mit Note */
  mice(box,s,next){
-  let n=0;const g=gen;
-  setHTML(box,`<div class="q">Fange 10 Mäuse mit Note: <span id="n">0</span> / 10</div><div class="arena" id="ar"></div>`);
-  const ar=$('#ar');
-  const move=m=>{m.style.left=(Math.random()*84)+'%';m.style.top=(Math.random()*82)+'%'};
-  const add=()=>{if(g!==gen||!ar.isConnected)return;const note=Math.random()<.68;const m=document.createElement('button');m.className='mouse';m.dataset.note=note?1:0;setHTML(m,'🐭'+(note?'<i>🎵</i>':'<i>🧀</i>'));m.setAttribute('aria-label',note?'Maus mit Note':'Maus mit Käse');move(m);ar.appendChild(m);
-    later(()=>move(m),50);const t=setInterval(()=>{if(g!==gen||!m.isConnected)return clearInterval(t);move(m)},1500);
-    later(()=>m.remove(),5200)};
-  ar.addEventListener('pointerdown',e=>{const m=e.target.closest('.mouse');if(!m||n>=10)return;
-    if(m.dataset.note==='1'){n++;tone(72+n,ac().currentTime,.2,.2,'triangle');m.remove();$('#n').textContent=n;if(n===10){gen++;win(box,next,'Alle Noten gerettet!')}}
-    else{buzz();shake(m)}});
-  const tick=()=>{if(g!==gen||!ar.isConnected||n>=10)return;if(ar.children.length<5)add();setTimeout(tick,600)};
+  let n=0;const g=gen,goal=8,step=P.slow?3600:2400,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  setHTML(box,`<div class="q">Fange ${goal} Mäuse mit dem Notenschild ♪: <span id="n">0</span> / ${goal}</div><div class="arena" id="ar"></div>`);
+  skipBtn(next);const ar=$('#ar');
+  const move=m=>{const x=Math.random()*76;m.classList.toggle('left',x<parseFloat(m.style.left||0));m.style.left=x+'%';m.style.top=(Math.random()*66)+'%'};
+  let made=0;
+  const add=()=>{const note=made++%3!==2;const m=document.createElement('button');m.className='mouse';m.dataset.note=note?1:0;
+    setHTML(m,`<span class="sign ${note?'note-s':'cheese-s'}">${note?'♪':'🧀'}</span><img src="img/fig/maus.webp" alt="">`);
+    m.setAttribute('aria-label',note?'Maus mit Note':'Maus mit Käse');m.style.transitionDuration=(calm?0:step)+'ms';move(m);ar.appendChild(m);
+    later(()=>move(m),60);const t=setInterval(()=>{if(g!==gen||!m.isConnected)return clearInterval(t);if(document.activeElement!==m)move(m)},step);
+    later(()=>m.remove(),step*4)};
+  const hit=m=>{if(!m||n>=goal||!m.isConnected)return;
+    if(m.dataset.note==='1'){n++;tone(72+n,ac().currentTime,.2,.2,'triangle');m.remove();$('#n').textContent=n;if(n===goal)win(box,next,'Alle Noten gerettet!')}
+    else{buzz();shake(m)}};
+  ar.addEventListener('pointerdown',e=>hit(e.target.closest('.mouse')));
+  ar.addEventListener('click',e=>{if(e.detail===0)hit(e.target.closest('.mouse'))});
+  const tick=()=>{if(g!==gen||!ar.isConnected||n>=goal)return;if(ar.children.length<4)add();later(tick,900)};
   add();add();tick()},
  /* Noten fangen */
  catch(box,s,next){
@@ -197,10 +241,10 @@ const GAMES={
   ar.onpointermove=pt;ar.onpointerdown=pt;
   $('#lf').onclick=()=>set(x-14);$('#rt').onclick=()=>set(x+14);
   document.onkeydown=e=>{if(e.key==='ArrowLeft')set(x-8);if(e.key==='ArrowRight')set(x+8)};
-  set(50);let t=0,last=0;
+  set(50);skipBtn(next);let t=0,last=0;
   const loop=ts=>{if(g!==gen||!ar.isConnected)return;const dt=Math.min(50,ts-last||16);last=ts;t-=dt;
     if(t<=0){t=750;const cheese=Math.random()<.25,el=document.createElement('span');el.className='drop';el.textContent=cheese?'🧀':(Math.random()<.5?'🎵':'🎶');const o={el,cheese,x:8+Math.random()*84,y:-8};el.style.left=o.x+'%';el.style.top='-8%';ar.appendChild(el);items.push(o)}
-    for(let i=items.length-1;i>=0;i--){const o=items[i];o.y+=dt*.028;o.el.style.top=o.y+'%';
+    for(let i=items.length-1;i>=0;i--){const o=items[i];o.y+=dt*(P.slow?.017:.026);o.el.style.top=o.y+'%';
       if(o.y>74&&o.y<90&&Math.abs(o.x-x)<11){if(o.cheese){n=Math.max(0,n-1);buzz()}else{n++;tone(72+n,ac().currentTime,.2,.2,'triangle')}$('#n').textContent=n;o.el.remove();items.splice(i,1)}
       else if(o.y>100){o.el.remove();items.splice(i,1)}}
     if(n>=goal)return win(box,next,'Korb voller Noten!');
@@ -208,22 +252,23 @@ const GAMES={
   requestAnimationFrame(loop)},
  /* Marsch dirigieren */
  conduct(box,s,next){
-  let tries=0;const B=.66,N=16;
+  let tries=0;const B=P.slow?.85:.66,N=16;
   setHTML(box,`<div class="q">Dirigiere den Marsch</div><p class="note">Höre 4 Schläge zum Einzählen. Dann tippe immer, wenn der weiße Ring den goldenen Kreis trifft.</p><div class="beat"><div class="core" id="core">🎼</div><div class="ring" id="ring"></div></div><div id="fb"></div><button class="btn" id="go">Start</button>`);
   $('#go').onclick=()=>{$('#go').hidden=true;const a=ac(),t0=a.currentTime+.6,g=gen;const hit=new Set();
     for(let i=0;i<4+N;i++){drum(t0+i*B,i%2===0);if(i>=4)tone([60,60,64,64,67,67,64,64][i%8],t0+i*B,.3,.18,'triangle')}
     const ring=$('#ring');
-    const tap=()=>{const t=a.currentTime-t0,i=Math.round(t/B);if(i>=4&&i<4+N&&Math.abs(t-i*B)<.2){hit.add(i);$('#core').classList.add('hit');later(()=>{const c=$('#core');if(c)c.classList.remove('hit')},130)}};
+    const tap=()=>{const t=a.currentTime-t0,i=Math.round(t/B);if(i>=4&&i<4+N&&Math.abs(t-i*B)<(P.slow?.3:.22)){hit.add(i);$('#core').classList.add('hit');later(()=>{const c=$('#core');if(c)c.classList.remove('hit')},130)}};
     $('.beat').onpointerdown=tap;document.onkeydown=e=>{if(e.key===' '){e.preventDefault();tap()}};
     const done=()=>{ring.style.transform='scale(1)';if(hit.size>=9)return win(box,next,`Bravo! ${hit.size} von ${N} Schlägen im Takt.`);
-      tries++;setHTML($('#fb'),`<div class="fb">${hit.size} von ${N}. Ein Marsch geht ganz gleichmäßig. Noch einmal!</div>`);$('#go').hidden=false;$('#go').textContent='Nochmal';if(tries>=2)skipBtn(next)};
+      tries++;setHTML($('#fb'),`<div class="fb">${hit.size} von ${N}. Ein Marsch geht ganz gleichmäßig. Noch einmal!</div>`);$('#go').hidden=false;$('#go').textContent='Nochmal';};
     let shown='';
     const loop=()=>{if(g!==gen||!ring.isConnected)return;const t=a.currentTime-t0,i=Math.round(t/B);
       const f=1-((t/B)%1+1)%1;ring.style.transform=`scale(${1+f*1.4})`;
       const label=t<3.5*B?String(Math.max(1,i+1)):'Getroffen: '+hit.size;
       if(label!==shown){shown=label;setHTML($('#fb'),`<div class="center${t<3.5*B?' big':''}">${label}</div>`)}
       if(t<(4+N-.5)*B)requestAnimationFrame(loop);else done()};
-    loop()}},
+    loop()};
+  skipBtn(next)},
  /* Melodie nachspielen */
  melody(box,s,next){
   const N=[[72,'C','#ef6f6f'],[74,'D','#f2a14e'],[76,'E','#f2d94e'],[77,'F','#4cc38a'],[79,'G','#7fb5ff']];
@@ -234,9 +279,10 @@ const GAMES={
   const msg=t=>{const f=$('#fb');if(f)setHTML(f,`<div class="note center">${t}</div>`)};
   const playMel=()=>{lock=true;got=0;const t=ac().currentTime+.3,mine=mel;mel.forEach((i,k)=>{bell(N[i][0],t+k*.55,.5);light(i,300+k*550)});msg('Hör zu …');later(()=>{if(mine===mel){lock=false;msg('Jetzt du!')}},300+mel.length*550)};
   const round=()=>{$('#r').textContent=r+1;mel=Array.from({length:lens[r]},()=>Math.floor(Math.random()*5));for(let k=1;k<mel.length;k++)if(mel[k]===mel[k-1])mel[k]=(mel[k]+2)%5;playMel()};
+  skipBtn(next);
   stones.forEach(b=>b.onclick=()=>{if(lock)return;const i=+b.dataset.i;bell(N[i][0],ac().currentTime+.01,.5);
     if(i===mel[got]){got++;if(got===mel.length){lock=true;r++;if(r===lens.length)return later(()=>win(box,next,'Du hast ein gutes Gehör!'),600);msg('✅ Stimmt!');later(round,900)}}
-    else{lock=true;miss++;buzz();if(miss>=4)skipBtn(next);msg('Nicht ganz. Hör noch einmal.');later(playMel,900)}});
+    else{lock=true;miss++;buzz();msg('Nicht ganz. Hör noch einmal.');later(playMel,900)}});
   $('#re').onclick=()=>{if(mel.length&&!lock)playMel()};
   round()},
  /* Familien sortieren */
@@ -257,8 +303,8 @@ const GAMES={
     setHTML(box,`<div class="q">Welches Instrument hörst du? (${k+1} / ${Q.length})</div><div class="big">🎧</div><div class="center">${clipBtn('instr/'+i[0],'▶ Nochmal hören')}</div><div class="fams">${opts.map(o=>`<button class="opt" data-id="${o[0]}">${o[3]} ${esc(o[1])}</button>`).join('')}</div><div id="fb"></div>`);
     clip('instr/'+i[0]);let missed=false,done=false;
     box.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{if(done)return;const o=inst(b.dataset.id);
-      if(o===i){done=true;stopClip();ding();b.classList.add('ok');k++;setHTML($('#fb'),`<div class="fb">✅ ${esc(i[1])} · ${FAM[i[2]]}</div><button class="btn" id="nx">Weiter ➜</button>`);
-        $('#nx').onclick=()=>k<Q.length?one():win(box,next,'Deine Ohren sind spitze!');$('#nx').scrollIntoView({block:'nearest'})}
+      if(o===i){done=true;stopClip();ding();b.classList.add('ok');k++;setHTML($('#fb'),`<div class="fb">✅ ${esc(i[1])} · ${FAM[i[2]]}</div>`);
+        onward($('#fb'),()=>k<Q.length?one():win(box,next,'Deine Ohren sind spitze!'),1600)}
       else{buzz();shake(b);b.classList.add('bad');b.disabled=true;if(!missed){missed=true;if(Q.length<total+4)Q.push(i)}
         setHTML($('#fb'),`<div class="fb">Vergleiche: ${clipBtn('instr/'+o[0],'🔊 '+esc(o[1]))} ${clipBtn('instr/'+i[0],'🔊 gesucht')}</div>`)}})};
   one()},
@@ -298,7 +344,7 @@ function duel(box,Q,done){
 /* Bühnenbild */
 function art(next){
   const SET=['❄️','🌲','🏰','🍬','🧁','🍭','🎄','🐭','💂','🧚','🎼','🌟','🌙','🎁','🔔','🎻'];
-  let items=[],sel=-1,drag=false;const box=panel();stage().hidden=true;
+  let items=[],sel=-1,drag=false;const box=panel();mode('task');
   setHTML(box,`<div class="q">Baue dein Bühnenbild</div><div class="note">Tippe ein Bild an und ziehe es an die richtige Stelle.</div><svg id="art" viewBox="0 0 360 300"><g id="lay"></g></svg><div>${SET.map(e=>`<button class="sticker" data-e="${e}">${e}</button>`).join('')}</div><div><button class="btn sm alt" id="pl">＋ größer</button><button class="btn sm alt" id="mi">－ kleiner</button><button class="btn sm alt" id="dl">Löschen</button></div><button class="btn" id="nx">Fertig</button>`);
   const lay=$('#lay'),svg=$('#art');
   const rd=()=>setHTML(lay,items.map((it,i)=>`<text data-i="${i}" x="${it.x}" y="${it.y}" font-size="${it.s}" text-anchor="middle" dominant-baseline="central" style="cursor:grab" ${i===sel?'stroke="#f2c14e" stroke-width="1" stroke-dasharray="3"':''}>${it.e}</text>`).join(''));
@@ -313,6 +359,7 @@ function art(next){
 function finish(){
   leave();const c=CH[ch],first=!P.done[ch];P.done[ch]=1;if(first)P.st+=3;save();
   const t='Du hast ein Notenblatt zurückgeholt!',blatt=ch>0&&ch<8;if(blatt)speak(t);
+  document.body.classList.remove('playing');
   setHTML(app(),`<div class="card"><div class="big">📜</div><div class="q center">${blatt?t:ch?'Die Vorstellung ist gerettet!':'Der Prolog ist geschafft!'}</div><div class="sheet"><h3>${esc(c.t)}</h3><ul>${c.sheet.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${ch<CH.length-1?'<button class="btn" id="nc">Nächstes Kapitel ➜</button>':''}<button class="btn alt" id="bk">Zur Karte</button></div>`);
   const nc=$('#nc');if(nc)nc.onclick=()=>startChapter(ch+1);$('#bk').onclick=()=>draw();scrollTo(0,0)}
 
@@ -320,7 +367,7 @@ function finish(){
 function map(){
   /* sieben Blätter: Kapitel 1 bis 7, das letzte Kapitel ist das Finale */
   const got=CH.filter((c,i)=>i&&i<8&&P.done[i]).length;
-  setHTML(app(),`<div class="card"><b>Der Mäusekönig hat die Notenblätter gestohlen!</b><div class="note">Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton spielen!</div><div class="pages">${CH.slice(1,8).map((c,i)=>`<span class="${P.done[i+1]?'on':''}">📜</span>`).join('')}</div><div class="note">${got} von 7 Blättern</div></div>${CH.map((c,i)=>{const lock=!(P.open||i===0||P.done[i-1]||P.done[i]);return `<button class="chap${P.done[i]?' done':''}${lock?' lock':''}" data-c="${i}" ${lock?'disabled':''}><span class="em">${P.done[i]?'✅':lock?'🔒':'▶️'}</span><span><small>${chName(i)}</small>${esc(c.t)}</span></button>`}).join('')}`);
+  setHTML(app(),`<div class="card"><b>Der Mäusekönig hat die Notenblätter gestohlen!</b><div class="note">Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton und quer gehaltenem Gerät spielen!</div><div class="pages">${CH.slice(1,8).map((c,i)=>`<span class="${P.done[i+1]?'on':''}">📜</span>`).join('')}</div><div class="note">${got} von 7 Blättern</div></div>${CH.map((c,i)=>{const lock=!(P.open||i===0||P.done[i-1]||P.done[i]);return `<button class="chap${P.done[i]?' done':''}${lock?' lock':''}" data-c="${i}" ${lock?'disabled':''}><span class="em">${P.done[i]?'✅':lock?'🔒':'▶️'}</span><span><small>${chName(i)}</small>${esc(c.t)}</span></button>`}).join('')}`);
   $$('[data-c]').forEach(b=>b.onclick=()=>startChapter(+b.dataset.c))}
 function training(){
   setHTML(app(),`<div class="card"><b>Üben für die Prüfung</b><div class="note">Alles ist sofort offen, ohne Geschichte.</div>
@@ -332,7 +379,7 @@ function training(){
   <button class="btn alt" data-t="lex">📖 Instrumente und Tänze nachschlagen</button></div>`);
   $$('[data-t]').forEach(b=>b.onclick=()=>practice(b.dataset.t))}
 function practice(t){
-  leave();setHTML(app(),hud('Üben')+'<div id="p"></div>');$('#sbk').onclick=()=>draw();muteBtn();
+  leave();setHTML(app(),`<div class="play free" data-mode="task">${hud('Üben')}<div class="world"><div id="cast" aria-hidden="true"></div><div id="p"></div></div></div>`);hudWire();
   const box=panel(),back=()=>draw();
   if(t==='quiz')duel(box,shuf(QUIZ).map(q=>({q:q[0],a:q[1]})),()=>win(box,back,'Alle Fragen richtig beantwortet!'));
   if(t==='klang')GAMES.klang(box,{fams:[0,1,2,3,4],n:INSTR.length},back);
@@ -350,11 +397,15 @@ const SRC=[['Klexikon: Peter Tschaikowski','https://klexikon.zum.de/wiki/Peter_T
 function info(){
   setHTML(app(),`<div class="card"><p>Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.</p><p>Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte und Instrumente sind recherchiert.</p>
   <p><b>Musik:</b> Nussknacker-Ausschnitte aus einer gemeinfreien Aufnahme (National Symphony Orchestra of London, Dirigent Stanford Robinson, Decca), von Wikimedia Commons.</p>
-  <p><b>Instrumente:</b> Aufnahmen aus VSCO 2 Community Edition (CC0). Der Klang der Celesta ist im Browser nachgebaut.</p>
+  <p><b>Instrumente:</b> Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzeltöne aus VSCO 2 Community Edition (CC0).</p>
+  <details><summary>Alle Aufnahmen mit Urhebern und Lizenzen</summary><ul>${CREDITS.map(c=>`<li>${esc(c[0])}: <a href="${c[3]}" target="_blank" rel="noopener noreferrer">${esc(c[1])}</a>, ${esc(c[2])}</li>`).join('')}</ul></details>
   <p><b>Stimmen und Bilder:</b> mit KI erzeugt.</p>
-  <p><b>Datenschutz:</b> Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand liegt nur auf deinem Gerät.</p><button class="btn alt" id="op">${P.open?'Kapitel wieder der Reihe nach':'Alle Kapitel freischalten'}</button><button class="btn alt" id="rs">Spielstand löschen</button></div><div class="card"><b>Quellen zum Weiterlesen</b><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a></li>`).join('')}</ul></div>`);
+  <p><b>Datenschutz:</b> Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand liegt nur auf deinem Gerät.</p><button class="btn alt" id="au" aria-pressed="${P.auto}">Dialoge laufen von selbst: ${P.auto?'an':'aus'}</button><button class="btn alt" id="sl" aria-pressed="${P.slow}">Spiele langsamer: ${P.slow?'an':'aus'}</button><button class="btn alt" id="op">${P.open?'Kapitel wieder der Reihe nach':'Alle Kapitel freischalten'}</button><button class="btn alt" id="rs">Spielstand löschen</button></div><div class="card"><b>Quellen zum Weiterlesen</b><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a></li>`).join('')}</ul></div>`);
   $('#op').onclick=()=>{P.open=!P.open;save();info()};
-  $('#rs').onclick=()=>{if(confirm('Wirklich alles löschen?')){P={st:0,done:{},open:false,mute:false};save();draw()}}}
-function draw(){leave();ch=-1;({map,train:training,sheets,info})[view]();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));scrollTo(0,0)}
+  $('#au').onclick=()=>{P.auto=!P.auto;save();info();$('#au').focus()};
+  $('#sl').onclick=()=>{P.slow=!P.slow;save();info();$('#sl').focus()};
+  $('#rs').onclick=()=>{if(confirm('Wirklich alles löschen?')){P={st:0,done:{},open:false,mute:false,auto:true,slow:false};save();draw()}}}
+function draw(){leave();ch=-1;document.body.classList.remove('playing');({map,train:training,sheets,info})[view]();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
+$('#anyway').onclick=()=>document.body.classList.add('anyway');
 save();draw();

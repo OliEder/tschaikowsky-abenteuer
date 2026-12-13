@@ -9,7 +9,7 @@
 <style>
 :root{--bg:#101a3a;--bg2:#1b2a5c;--card:#22346e;--ink:#f4f1e8;--soft:#b9c3e6;--gold:#f2c14e;--ok:#4cc38a;--bad:#ef6f6f;--acc:#7fb5ff}
 *{box-sizing:border-box}
-html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2a3f8f,var(--bg) 60%) fixed;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.45}
+html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2a3f8f,var(--bg) 60%) fixed;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:18px;line-height:1.45}
 .wrap{max-width:560px;margin:0 auto;padding:12px 14px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 10px}
 h1{font-size:19px;margin:0;color:var(--gold);letter-spacing:.2px}
@@ -96,6 +96,54 @@ img.ei{width:1.15em;height:1.15em;vertical-align:-.2em}
 svg#art{background:linear-gradient(#1c2f7a,#0a1230)}
 .sp:focus-visible .halo{stroke:#fff;stroke-width:1.6}
 @media (prefers-reduced-motion:reduce){.fl{display:none}.sp .halo{animation:none!important}}
+
+/* ===== Spielansicht ===== */
+button{cursor:pointer;min-height:44px}
+button:focus-visible,[tabindex]:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.note,.fb{font-size:16px}
+body.playing{overflow:hidden}
+@media (max-width:600px){.play[data-mode=talk] #p{width:96%!important}.actor{max-width:34%;height:55%;bottom:40%}}
+body.playing header,body.playing nav{display:none}
+body.playing .wrap{max-width:none;padding:0}
+.play{position:fixed;inset:0;display:flex;flex-direction:column;background:#0b1230;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.play .hud{margin:0;padding:4px 8px;gap:6px}.play .hud b{font-size:15px}.play .hb{min-width:48px;font-size:18px;padding:4px 10px}
+.play .prog{margin:0;height:5px;border-radius:0;flex:none}
+.world{position:relative;flex:1;min-height:0}
+#stage,#cast{position:absolute;inset:0}
+.play #sc{width:100%;height:100%;border-radius:0;box-shadow:none}
+#cast{pointer-events:none;overflow:hidden}
+.actor{position:absolute;bottom:0;height:82%;max-width:19%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 8px #0009);animation:enter .35s ease-out, bob 2.4s ease-in-out .35s infinite}
+.world{background:#0b1230 center/cover}.world::before{content:'';position:absolute;inset:0;background:#0b1230b0;backdrop-filter:blur(8px)}
+.actor.l{left:0}.actor.r{right:0}.actor.guest{height:60%;animation:enter .35s ease-out;opacity:.95}
+@keyframes enter{from{transform:translateY(24px);opacity:0}}@keyframes bob{50%{transform:translateY(-6px)}}
+.play #p{position:absolute;overflow:auto;overscroll-behavior:contain}
+.play[data-mode=talk] #p{left:50%;transform:translateX(-50%);bottom:8px;width:min(760px,62%);min-width:300px;max-height:60%;background:#101a3af2;border:2px solid var(--gold);border-radius:18px;padding:10px 12px}
+.play[data-mode=talk] .av{display:none}
+.play.free[data-mode=talk] #p{width:min(760px,96%)}
+.play[data-mode=talk] .bub{margin:0}.play[data-mode=talk] .say{background:none;padding:0;font-size:clamp(17px,2.6vw,22px)}
+.play[data-mode=talk] .row2 .btn{margin:4px 0 0}
+.play[data-mode=hint] #p{left:50%;transform:translateX(-50%);top:6px;background:#101a3ae6;border-radius:999px;padding:0 16px;white-space:nowrap;pointer-events:none}
+.play[data-mode=hint] .note{margin:6px 0;color:var(--ink)}
+.play[data-mode=task] #p{inset:6px;margin:0 auto;max-width:860px;background:#152456f5;border:2px solid #4a5fae;border-radius:18px;padding:12px}
+.play[data-mode=task] #p:empty{display:none}
+.play .opts{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.play .grid{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.play svg#art{max-height:55vh}
+.av{object-fit:contain;object-position:top}
+.play #skip{position:absolute;top:6px;right:8px;margin:0}.play #p:has(#skip)>.q{padding-right:150px;min-height:40px}
+.arena{height:clamp(200px,calc(100vh - 145px),460px);background:linear-gradient(#f6ead0,#d9c08c)}
+.arena.snow{height:clamp(160px,calc(100vh - 200px),420px)}
+.mouse{width:128px;height:118px;transition-property:left,top;transition-timing-function:linear}
+.mouse img{position:absolute;left:0;bottom:0;width:100%;pointer-events:none}.mouse.left img{transform:scaleX(-1)}
+.mouse .sign{position:absolute;left:50%;top:0;transform:translateX(-50%);width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:1}
+.note-s{background:#ffd34e;border:4px solid #111;color:#111;font-size:48px;font-weight:900;line-height:1}
+.cheese-s{background:#fff;border:4px dashed #a31515;font-size:34px}
+.beat{height:clamp(170px,40vh,220px)}
+#rot{display:none}
+@media (orientation:portrait) and (max-width:900px){body.playing:not(.anyway) #rot{display:flex;position:fixed;inset:0;z-index:20;background:#101a3a;align-items:center;justify-content:center;text-align:center;padding:24px}}
+.turn{font-size:90px;animation:turn 2.2s ease-in-out infinite}@keyframes turn{40%,80%{transform:rotate(-90deg)}}
+@media (max-height:500px){.big{font-size:44px}.stones .stone{max-height:120px}.pit{min-height:170px}}
+@media (prefers-reduced-motion:reduce){.actor,.turn{animation:none!important}}
 </style>
 </head>
 <body>
@@ -104,7 +152,8 @@ svg#art{background:linear-gradient(#1c2f7a,#0a1230)}
 <nav id="nav"><button data-v="map" class="on">Reise</button><button data-v="train">Üben</button><button data-v="sheets">Notenmappe</button><button data-v="info">Info</button></nav>
 <main id="app"></main>
 </div>
-<script src="data.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<div id="rot" role="dialog" aria-label="Bitte das Gerät drehen"><div><div class="turn" aria-hidden="true">📱</div><p><b>Bitte dreh dein Gerät quer.</b></p><button class="btn alt" id="anyway">Trotzdem spielen</button></div></div>
+<script src="data.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

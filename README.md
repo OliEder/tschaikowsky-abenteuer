@@ -7,6 +7,7 @@ Ein Point-and-Click-Lernspiel für den Musikunterricht der 4. Klasse an einer ba
 - Die Rahmenhandlung mit Zeitreise und Maus ist erfunden. Quellen zu den Fakten stehen in der App unter „Info“.
 - Eine Geschichte mit Rätseln und kleinen Spielen, alle Texte vertont (KI-Stimmen). Unter „Üben“ gibt es alles auch ohne Geschichte.
 - Musik: kurze Ausschnitte der gemeinfreien Aufnahme der Nussknacker-Suite (National Symphony Orchestra of London, Stanford Robinson, Decca), [Wikimedia Commons](https://commons.wikimedia.org/).
-- Instrumente: [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0). Celesta und Spielgeräusche werden im Browser erzeugt.
+- Instrumente: Ausschnitte von Wikimedia Commons und Einzeltöne aus [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) (CC0). Urheber und Lizenzen stehen in `data.js` (`CREDITS`) und in der App unter „Info“. Ausschnitte aus CC-BY-SA-Aufnahmen stehen unter derselben Lizenz.
+- Gespielt wird im Querformat.
 - Die Illustrationen sind KI-erzeugt.
 - Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand bleibt auf dem Gerät.
