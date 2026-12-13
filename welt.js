@@ -3,16 +3,21 @@
    Daten (R = Räume, K = Kombinationen) kommen aus raeume.js.
    Zustand z: {raum, pos, tasche, flaggen, erledigt, blaetter, stufe}
    Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang
-   braucht: Flaggen, die gesetzt sein müssen. mit: Gegenstand, der angetippt und benutzt werden muss.
+   braucht: Flaggen, die gesetzt sein müssen. mit: Gegenstand, der in der Tasche liegt und angetippt (benutzt) werden muss.
+   Eine einmal mit "mit" aufgeschlossene Sperre bleibt offen (der Ort steht dann in erledigt).
+   ausloesen, geloest, kombinieren und hinweis ändern z. hinweis zählt bei jedem Aufruf die Stufe weiter,
+   also genau einmal pro Antippen von Pip aufrufen; stufe im Ergebnis zählt ab 0.
+   Zurückgegebene lines und raetsel sind Verweise in R und dürfen nicht verändert werden.
+   Die Reihenfolge von orte bestimmt, welcher offene Ort zuerst einen Hinweis bekommt.
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const key=(raum,id)=>raum+'.'+id;
   const klon=z=>JSON.parse(JSON.stringify(z));
   const neu=(R,start)=>({raum:start.raum,pos:R[start.raum].eingaenge[start.eingang].slice(),tasche:[],flaggen:{},erledigt:{},blaetter:[],stufe:{}});
   const ort=(R,raum,id)=>{const o=R[raum].orte.find(x=>x.id===id);if(!o)throw new Error('Ort fehlt: '+key(raum,id));return o};
-  const fehlt=(z,o,benutzt)=>{
+  const fehlt=(z,o,k,benutzt)=>{
     const f=(o.braucht||[]).filter(n=>!z.flaggen[n]);
-    if(o.mit&&benutzt!==o.mit)f.push(o.mit);
+    if(o.mit&&!z.erledigt[k]&&!(benutzt===o.mit&&z.tasche.includes(o.mit)))f.push(o.mit);
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
@@ -29,10 +34,10 @@ const WELT=(()=>{
   /* Tippen auf einen Ort. benutzt = in der Leiste gewählter Gegenstand oder null. */
   function ausloesen(z,R,id,benutzt=null){
     const raum=z.raum,o=ort(R,raum,id),k=key(raum,id);
-    const fe=fehlt(z,o,benutzt);
-    if(fe.length)return{art:'gesperrt',sperrgrund:o.sperrgrund||'P|Das geht noch nicht.',fehlt:fe,hatGegenstand:!!o.mit&&z.tasche.includes(o.mit)&&benutzt!==o.mit};
+    const fe=fehlt(z,o,k,benutzt);
+    if(fe.length)return{art:'gesperrt',sperrgrund:o.sperrgrund||'P|Das geht noch nicht.',fehlt:fe,hatGegenstand:fe.length===1&&fe[0]===o.mit&&z.tasche.includes(o.mit)};
     switch(o.art){
-      case 'ausgang':{const[r,e]=o.ziel;z.erledigt[k]=true;z.raum=r;z.pos=R[r].eingaenge[e].slice();
+      case 'ausgang':{const[r,e]=o.ziel,p=R[r].eingaenge[e].slice();wirkung(z,raum,o);z.raum=r;z.pos=p;
         return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
@@ -46,7 +51,9 @@ const WELT=(()=>{
 
   /* Ein Rätsel-Ort wurde gelöst. */
   function geloest(z,R,id){
-    const o=ort(R,z.raum,id);wirkung(z,z.raum,o);
+    const o=ort(R,z.raum,id);
+    if(o.art!=='raetsel'||z.erledigt[key(z.raum,id)])return{art:'geloest',gibt:null,blatt:null,lines:[]};
+    wirkung(z,z.raum,o);
     return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.nach||[]}}
 
   /* Zwei Gegenstände aus der Tasche zusammenfügen. Der neue ersetzt beide. */
