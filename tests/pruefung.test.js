@@ -1,5 +1,5 @@
 /* Tests der Datenprüfung und des Suchlaufs (pruefung.js). */
-const test=require('node:test'),assert=require('node:assert/strict');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const PRUEFUNG=require('../pruefung.js');
 const{welt,KOMBI,START}=require('./beispielwelt.js');
 
@@ -74,6 +74,22 @@ const FAELLE=[
  ['ziel mit nur einem Eintrag',R=>{R.a.orte[1].ziel=['b']},'a.tuer: ziel fehlt oder ist kein Paar'],
  ['ziel ist ein geerbter Name',R=>{R.a.orte[1].ziel=['constructor','x']},'a.tuer: Zielraum fehlt: constructor'],
  ['Ort ist null',R=>{R.b.orte.push(null)},'b.#5: Ort ist kein Objekt'],
+ ['Kombination mit unbekanntem a',(R,K)=>{K[0].a='nix'},'Kombination nix+schluessel: unbekannter Gegenstand'],
+ ['Kombination mit unbekanntem b',(R,K)=>{K[0].b='nix'},'Kombination stein+nix: unbekannter Gegenstand'],
+ ['Zeile nur aus Leerzeichen',R=>{R.a.orte[0].lines=['E| ']},'a.dose: Zeile ohne gültigen Sprecher: E| '],
+ ['Sprecher Q',R=>{R.a.orte[0].lines=['Q|x']},'a.dose: Zeile ohne gültigen Sprecher: Q|x'],
+ ['Sprecher XE',R=>{R.a.orte[0].lines=['XE|x']},'a.dose: Zeile ohne gültigen Sprecher: XE|x'],
+ ['why ohne gültigen Sprecher',R=>{R.b.orte[1].raetsel.why='Z|falsch'},'b.raetsel: Zeile ohne gültigen Sprecher: Z|falsch'],
+ ['intro ohne gültigen Sprecher',R=>{R.b.orte[1].raetsel.intro='falsch'},'b.raetsel: Zeile ohne gültigen Sprecher: falsch'],
+ ['hear mit nur einer Antwort',R=>{R.b.orte[1].raetsel={hear:'?',clip:'c',a:['x']}},'a braucht mindestens zwei verschiedene Antworten'],
+ ['hear mit Nicht-Text in a',R=>{R.b.orte[1].raetsel={hear:'?',clip:'c',a:['x',5]}},'a braucht mindestens zwei verschiedene Antworten'],
+ ['order mit Nicht-Text in items',R=>{R.b.orte[1].raetsel={order:'?',items:['x',5]}},'order braucht items'],
+ ['pairs mit leerer Liste',R=>{R.b.orte[1].raetsel={pairs:'?',p:[]}},'pairs braucht p'],
+ ['ansehen ohne lines',R=>{R.a.orte.push({id:'sicht',art:'ansehen',x:1,y:1,cap:'Sicht'})},'a.sicht: lines fehlt'],
+ ['reaktionen leer',R=>{R.b.orte[2].reaktionen=[]},'b.hans: Figur ohne Reaktionen'],
+ ['reaktionen mit leerer Liste',R=>{R.b.orte[2].reaktionen=[[]]},'b.hans: Figur ohne Reaktionen'],
+ ['weg-Punkt mit x außerhalb',R=>{R.a.weg=[[0,50],[161,50]]},'a: weg-Punkt 2 muss [x,y] im Bereich sein'],
+ ['weg-Punkt mit drei Einträgen',R=>{R.a.weg=[[0,50],[10,10,10]]},'a: weg-Punkt 2 muss [x,y] im Bereich sein'],
 ];
 for(const[wer,aendere,meldung]of FAELLE)test('prüfen: '+wer,()=>{
   const R=welt(),K=kopie(KOMBI);aendere(R,K);
@@ -83,6 +99,7 @@ test('prüfen: fehlende Kombinationen und fehlender Start werden gemeldet, ohne 
   hat(PRUEFUNG.pruefen(welt(),undefined,START),'K muss eine Liste sein');
   hat(PRUEFUNG.pruefen(welt(),KOMBI,undefined),'Start fehlt');
   hat(PRUEFUNG.pruefen(welt(),KOMBI,{raum:'a',eingang:'nirgends'}),'Start fehlt');
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,{raum:'nirgends',eingang:'start'}),'Start fehlt');
   hat(PRUEFUNG.pruefen(null,KOMBI,START),'R muss ein Objekt sein');
 });
 
@@ -92,6 +109,26 @@ test('prüfen: ein Formfehler bricht nicht ab, übrige Räume und Orte werden we
   hat(f,'b: orte muss eine Liste sein');hat(f,'a.dose: Hinweise brauchen genau 3 Stufen');
   for(const R2 of[{a:5},{a:{}},{a:{orte:[],weg:[],eingaenge:null}},{a:{orte:[null,3],weg:[[0,0],[1,1]],eingaenge:{}}}])
     assert.ok(PRUEFUNG.pruefen(R2,[5,null],START).length>0);
+});
+
+test('prüfen: ein Formfehler im Raum erzeugt keine Folgefehler, die Orte werden weiter geprüft',()=>{
+  const R=welt();delete R.b.weg;R.b.orte[2].cap='';
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),['b: weg muss eine Liste sein','b.hans: cap fehlt']); // gibt und flagge aus b zählen weiter als Quellen
+});
+
+test('prüfen: eine Lücke in orte wird gemeldet, danach wirft nichts',()=>{
+  const R=welt();delete R.b.orte[2];
+  assert.ok(!(2 in R.b.orte)&&R.b.orte.length===4); // ein Loch, kein undefined-Eintrag
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),['b.#3: Ort ist kein Objekt']); // nie [] bei Lücken, also erreicht loesbar sie nicht
+});
+
+test('SPIELE: genau die Spiele aus GAMES in app.js (art ist dort ein eigener Schritt)',()=>{
+  const app=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
+  const block=app.match(/const GAMES=\{([\s\S]*?)\n\};/);
+  assert.ok(block,'Block const GAMES={…} nicht gefunden');
+  const namen=[...block[1].matchAll(/^ (\w+)\(box,s,next\)/gm)].map(m=>m[1]);
+  assert.ok(namen.length>0);
+  assert.deepEqual([...PRUEFUNG.SPIELE].sort(),namen.sort());
 });
 
 test('prüfen: das Ergebnis einer Kombination ist als mit-Quelle gültig',()=>{
@@ -154,8 +191,31 @@ test('Suchlauf: harmlose Orte lassen die Zustandszahl nicht wachsen',()=>{
 });
 
 test('Suchlauf: mehr Zustände als max wirft, genau max ist erlaubt',()=>{
-  assert.throws(()=>PRUEFUNG.loesbar(welt(),KOMBI,START,ziel,5),/Suchlauf abgebrochen: mehr als 5 Zustände/);
+  assert.throws(()=>PRUEFUNG.loesbar(welt(),KOMBI,START,ziel,7),/Suchlauf abgebrochen: mehr als 7 Zustände/); // die Welt hat genau 8
   assert.equal(PRUEFUNG.loesbar(welt(),KOMBI,START,ziel,8).zustaende,8);
+});
+
+test('Suchlauf: Gegenstände mit mehreren Quellen zählen im Zustand, eine Kombination kann sie aufbrauchen',()=>{
+  const geg=(id,x,gibt)=>({id,art:'gegenstand',x,y:50,cap:id,gibt,lines:['E|Ein '+id+'.']});
+  const R={
+    a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[geg('x',10,'i0'),geg('y',30,'i0'),geg('z',50,'i1'),
+      {id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['b','tuer'],mit:'i0',sperrgrund:'P|Zu.'}]},
+    b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{tuer:[5,50]},orte:[{id:'ende',art:'ansehen',x:50,y:50,cap:'Ende',flagge:'fertig',lines:['E|Fertig.']}]}};
+  const K=[{a:'i0',b:'i1',ergibt:'k0',lines:['E|Zusammen.']}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,K,START),[]);
+  const r=PRUEFUNG.loesbar(R,K,START,z=>z.flaggen.fertig===true);
+  assert.equal(r.loesbar,true);assert.equal(r.zustaende,32);
+  assert.deepEqual(r.sackgassen,[{raum:'a',tasche:['k0'],flaggen:[]}]); // x und y verbraucht, i0 nicht mehr zu bekommen
+});
+
+test('Suchlauf: sackgassen führen die Tasche sortiert und die Flaggen auf',()=>{
+  const R=welt(),an=(id,x,e)=>({id,art:'ansehen',x,y:50,cap:id,lines:['E|Hm.'],...e});
+  R.a.orte.push(an('brief',20,{art:'gegenstand',gibt:'brief',mit:'schluessel',sperrgrund:'P|Zu.'}),an('glocke',30,{flagge:'glocke'}), // brief erst nach schluessel, alarm erst nach glocke:
+    an('alarm',40,{flagge:'alarm',braucht:['glocke'],sperrgrund:'P|Erst läuten.'})); // so entstehen Tasche und Flaggen nie in sortierter Reihenfolge
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,()=>false); // Ziel nie erreicht: jeder Zustand ist eine Sackgasse
+  assert.ok(r.sackgassen.some(s=>JSON.stringify(s)===JSON.stringify({raum:'a',tasche:['brief','schluessel'],flaggen:['alarm','glocke']})),JSON.stringify(r.sackgassen));
+  for(const s of r.sackgassen){assert.deepEqual(s.tasche,[...s.tasche].sort());assert.deepEqual(s.flaggen,[...s.flaggen].sort())}
 });
 
 test('Suchlauf: nie meldet Orte, die sich nie auslösen lassen',()=>{

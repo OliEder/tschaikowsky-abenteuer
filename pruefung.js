@@ -1,12 +1,13 @@
 "use strict";
 /* Prüfung der Spielwelt-Daten und Suchlauf auf Lösbarkeit. Nur für Tests in Node, wird nicht im Browser geladen.
-   Reihenfolge: zuerst pruefen (Form, Typen, Verweise), dann loesbar (setzt fehlerfreie Daten voraus). */
+   Reihenfolge: zuerst pruefen (Form, Typen, Verweise), dann loesbar (setzt fehlerfreie Daten voraus).
+   Große Welten werden je Akt mit eigenem Start und Ziel geprüft, damit der Suchlauf unter der Grenze max bleibt. */
 const WELT=require('./welt.js');
 
 const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang'];
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game'];
-const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js
+const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPK]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum
 
@@ -16,9 +17,9 @@ const zahl=(n,max)=>Number.isFinite(n)&&n>=0&&n<=max;
 const hat=(o,k)=>obj(o)&&Object.hasOwn(o,k);
 const paar=p=>Array.isArray(p)&&p.length===2&&p.every(text);
 const punkt=p=>Array.isArray(p)&&p.length===2&&zahl(p[0],BREITE)&&zahl(p[1],HOEHE);
-const formOk=r=>obj(r)&&Array.isArray(r.orte)&&obj(r.eingaenge)&&Array.isArray(r.weg);
+const orteOk=r=>obj(r)&&Array.isArray(r.orte); // mehr setzen Quellen und Ortprüfung nicht voraus: ein Formfehler im Raum erzeugt keine Folgefehler
 const name=(rid,o,i)=>WELT.key(rid,obj(o)&&text(o.id)?o.id:'#'+(i+1));
-const alle=R=>Object.entries(R).flatMap(([rid,r])=>formOk(r)?r.orte.flatMap((o,i)=>obj(o)?[[rid,o,name(rid,o,i)]]:[]):[]); // [Raum, Ort, "raum.ort"]
+const alle=R=>Object.entries(R).flatMap(([rid,r])=>orteOk(r)?r.orte.flatMap((o,i)=>obj(o)?[[rid,o,name(rid,o,i)]]:[]):[]); // [Raum, Ort, "raum.ort"]
 /* Rohe Zeilen aus Listenfeldern (ein Feld, das keine Liste ist, wird über fe gemeldet) und ihre Prüfung */
 const sammle=(o,namen,fe)=>namen.flatMap(n=>o[n]===undefined?[]:Array.isArray(o[n])?o[n]:(fe(n+' muss eine Liste sein'),[]));
 const zeilen=(zl,fe)=>{for(const z of zl)if(!(typeof z==='string'&&ZEILE.test(z)))fe('Zeile ohne gültigen Sprecher: '+z)};
@@ -72,7 +73,7 @@ function pruefeOrt(k,o){
   zeilen(zl,fe);
   return f}
 
-/* Verweise zwischen den Daten: Ziele, Flaggen, Gegenstände. Räume und Orte mit Formfehlern fehlen hier (siehe pruefeRaum, pruefeOrt). */
+/* Verweise zwischen den Daten: Ziele, Flaggen, Gegenstände. Räume ohne orte-Liste und Orte, die kein Objekt sind, fehlen hier (siehe pruefeRaum, pruefeOrt). */
 function pruefeVerweise(R,K){
   const f=[],orte=alle(R),ks=K.filter(obj);
   const gibt=new Set([...orte.map(([,o])=>o.gibt),...ks.map(c=>c.ergibt)].filter(Boolean)),flaggen=new Set(orte.map(([,o])=>o.flagge).filter(Boolean));
@@ -104,15 +105,16 @@ function pruefen(R,K,start){
   if(!Array.isArray(K)){f.push('Kombinationen fehlen (K muss eine Liste sein)');K=[]}
   for(const[rid,r]of Object.entries(R)){
     f.push(...pruefeRaum(rid,r));
-    if(!formOk(r))continue;
-    const ids=new Set();
-    r.orte.forEach((o,i)=>{const k=name(rid,o,i);f.push(...pruefeOrt(k,o));
+    if(!orteOk(r))continue;
+    const ids=new Set(); // Array.from macht Lücken ([a,,b]) sichtbar, forEach würde sie überspringen
+    Array.from(r.orte).forEach((o,i)=>{const k=name(rid,o,i);f.push(...pruefeOrt(k,o));
       if(obj(o)&&text(o.id)){if(ids.has(o.id))f.push(k+': doppelte Ort-ID');ids.add(o.id)}})}
   f.push(...pruefeVerweise(R,K),...pruefeKombi(K));
   if(!(obj(start)&&hat(R,start.raum)&&hat((R[start.raum]||{}).eingaenge,start.eingang)))f.push('Start fehlt');
   return f}
 
-/* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen */
+/* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
+   Die hear-Frage zählt mit, obwohl app.js nur den Klang abspielt (entspricht tests/check.js). */
 function texte(r){
   const aus=[];
   for(const o of r.orte){
@@ -136,7 +138,7 @@ function schritte(z,kz,R,K,wichtig,erreicht){
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).
    Mehr als max Zustände: Fehler, nie ein Ergebnis. nie: Orte, die in keinem erreichten Zustand auslösbar waren. */
-function loesbar(R,K,start,ziel,max=200000){
+function loesbar(R,K,start,ziel,max=50000){
   const orte=Object.entries(R).flatMap(([rid,r])=>r.orte.map(o=>[WELT.key(rid,o.id),o]));
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
   const z0=WELT.neu(R,start),k0=zk(z0,wichtig),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
@@ -156,4 +158,4 @@ function loesbar(R,K,start,ziel,max=200000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefen,texte,loesbar};
+module.exports={pruefen,texte,loesbar,SPIELE};
