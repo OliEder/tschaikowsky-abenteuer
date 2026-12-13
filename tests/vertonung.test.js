@@ -1,0 +1,28 @@
+/* Räume mit fertig:true müssen vollständig vertont sein. Entwürfe (fertig:false) brauchen noch keine Aufnahmen. */
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const PRUEFUNG=require('../pruefung.js'),{RAEUME,KOMBI}=require('../raeume.js'),WELT=require('../welt.js');
+const{welt}=require('./beispielwelt.js');
+const wurzel=path.join(__dirname,'..');
+/* wie hash() in app.js */
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0')};
+const vertont=t=>fs.existsSync(path.join(wurzel,'audio/vo',hash(t)+'.mp3'));
+const ohneAufnahme=raum=>PRUEFUNG.texte(raum).filter(t=>!vertont(t));
+
+test('der Hash passt zu vorhandenen Aufnahmen',()=>{
+  assert.ok(vertont('Richtig!'));
+  assert.ok(!vertont('Dieser Satz wurde nie aufgenommen.'));
+});
+
+test('ohneAufnahme findet unvertonte Texte in der Beispielwelt',()=>{
+  assert.deepEqual(ohneAufnahme(welt().a),PRUEFUNG.texte(welt().a));
+});
+
+test('freigegebene Räume sind vollständig vertont',()=>{
+  for(const[id,r]of Object.entries(RAEUME))if(r.fertig)assert.deepEqual(ohneAufnahme(r),[],id+': Texte ohne Aufnahme');
+});
+
+test('Kombinationstexte sind vertont, sobald alle Räume freigegeben sind',()=>{
+  if(!Object.values(RAEUME).every(r=>r.fertig))return;
+  const fehlt=KOMBI.flatMap(WELT.zeilenKombi).map(z=>z.slice(z.indexOf('|')+1)).filter(t=>!vertont(t));
+  assert.deepEqual(fehlt,[]);
+});
