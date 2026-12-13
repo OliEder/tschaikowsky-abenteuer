@@ -1,1 +1,16 @@
-/* Spielwelt: Leiste, Pip-Knopf, Figur, Überblendung, Karte (Strang Ansicht). Hier steht vorerst nur das leere Gerüst. */
+/* Spielwelt: Leiste, Pip-Knopf, Figur, Überblendung, Karte */
+.welt #stage{transition:opacity .25s}
+.welt #stage.aus{opacity:0}
+#held{pointer-events:none}
+.welt #inv{position:absolute;left:8px;top:8px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;max-width:60%;margin:0}
+.welt #inv:empty{display:none}
+.slot{min-width:48px;min-height:48px}
+.pipbtn{position:absolute;right:8px;top:8px;z-index:3;width:56px;height:56px;padding:2px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
+.pipbtn img{width:100%;height:100%;object-fit:contain;object-position:center top}
+.kartesvg{width:100%;height:auto;display:block;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
+.kartesvg .kpfad{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:2.5 2.5;opacity:.8}
+.kartesvg .pin circle{fill:#f2c14e;stroke:#101a3a;stroke-width:.9}
+.kartesvg .pin.ziel circle{fill:#4cc38a}
+.kartesvg .pin text{font-size:5px;fill:#fff;stroke:#101a3a;stroke-width:1px;paint-order:stroke;font-weight:700}
+.kartesvg #kmarke circle{fill:#fff;stroke:#101a3a;stroke-width:.9}
+@media (prefers-reduced-motion:reduce){.welt #stage{transition:none}}

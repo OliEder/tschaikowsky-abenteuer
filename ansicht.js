@@ -28,4 +28,158 @@ function punktBei(pts,d){
   const s=strecke(pts,i),u=s?Math.max(0,Math.min(1,(d-acc)/s)):1,a=pts[i-1],b=pts[i];
   return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[0]<a[0]?true:b[0]>a[0]?false:null]}
 
+/* ---------- Darstellung ---------- */
+const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
+let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand}
+
+const weltZustand=()=>{const z=P.welt;return z&&RAEUME[z.raum]&&Array.isArray(z.tasche)&&Array.isArray(z.pos)?z:null};
+const speichere=()=>{P.welt=W.z;save()};
+const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Einhängepunkt für app.js: Karte „Reise" */
+function weltKnopf(){
+  const z=weltZustand();
+  preHTML($('#app'),`<div class="card"><b>🧭 Neues Abenteuer (Prototyp)</b><div class="note">Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit.</div><button class="btn" id="weltgo">${z?'Weiter spielen':'Los geht’s'}</button>${z?'<button class="btn alt" id="weltneu">Neu beginnen</button>':''}</div>`);
+  $('#weltgo').onclick=()=>startWelt();
+  const n=$('#weltneu');if(n)n.onclick=()=>{P.welt=null;save();startWelt()}}
+
+function startWelt(){
+  leave();
+  const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
+  W={z,busy:false,sel:null};
+  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><div id="p" aria-live="polite"></div></div></div>`);
+  hudWire();$('#pip').onclick=pipFragt;
+  zeigeRaum()}
+
+function zeigeRaum(){
+  const z=W.z,r=RAEUME[z.raum];
+  $('.hud b').textContent='🧭 '+r.titel;
+  $('.world').style.backgroundImage=`url(${r.bild})`;
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="held" transform="translate(${z.pos[0]} ${z.pos[1]})"><g id="heldk"><image href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="img/held.svg" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
+  const sc=$('#sc');
+  sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id)};
+  sc.onkeydown=e=>{const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
+  zeichneOrte();zeichneLeiste()}
+
+function zeichneOrte(){
+  const z=W.z,r=RAEUME[z.raum];
+  setHTML($('#spl'),r.orte.filter(o=>!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)])).map(o=>{
+    const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
+    const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text><text class="cap" y="12" text-anchor="middle">${esc(o.cap)}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}</g>`}).join(''))}
+
+function zeichneLeiste(){
+  setHTML($('#inv'),W.z.tasche.map(g=>`<button class="slot${W.sel===g?' on':''}" data-g="${g}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
+  $$('#inv .slot').forEach(b=>b.onclick=()=>waehle(b.dataset.g))}
+
+/* Antippen in der Leiste: auswählen, abwählen oder mit dem schon gewählten Gegenstand kombinieren */
+function waehle(g){
+  if(W.busy)return;
+  if(W.sel&&W.sel!==g){
+    const a=W.sel,r=WELT.kombinieren(W.z,KOMBI,a,g);W.sel=null;zeichneLeiste();
+    if(r.ok){speichere();return sprich(r.lines)}
+    return sprich(['P|Das passt nicht zusammen.'])}
+  W.sel=W.sel===g?null:g;zeichneLeiste()}
+
+/* Sprechblasen im Raum; danach geht es mit done weiter */
+function sprich(lines,done){
+  if(!lines||!lines.length){if(done)done();return}
+  W.busy=true;
+  dialog(panel(),lines,()=>{setHTML(panel(),'');W.busy=false;if(done)done()})}
+
+/* Bewegung: Linie entlang laufen, setze(x, y, links) zeichnet jeden Schritt */
+function animiere(pts,tempo,setze,fertig){
+  const g=gen,L=laenge(pts),ende=pts[pts.length-1];
+  if(ruhig()||L<1){setze(ende[0],ende[1],false);return fertig()}
+  const dauer=L/tempo*1000,t0=performance.now();let links=false;
+  const lauf=t=>{
+    if(g!==gen)return;
+    const f=Math.min(1,(t-t0)/dauer),[x,y,l]=punktBei(pts,f*L);
+    if(l!==null)links=l;
+    setze(x,y-Math.abs(Math.sin(f*L*.6))*1.2*(f<1?1:0),links);
+    if(f<1)requestAnimationFrame(lauf);else fertig()};
+  requestAnimationFrame(lauf)}
+
+function gehe(ziel,fertig){
+  const z=W.z,pts=pfad(RAEUME[z.raum].weg,z.pos,ziel);
+  animiere(pts,40,(x,y,links)=>{
+    const h=$('#held');if(!h)return;
+    h.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+    $('#heldk').setAttribute('transform',links?'scale(-1 1)':'')},
+  ()=>{z.pos=pts[pts.length-1].slice();fertig()})}
+
+/* Tippen auf einen Ort: hingehen, dann die Regeln fragen */
+function tippe(id){
+  if(W.busy)return;
+  const z=W.z,o=WELT.ort(RAEUME,z.raum,id),von=z.raum,benutzt=W.sel;
+  W.busy=true;
+  gehe([o.x,o.y],()=>{
+    const r=WELT.ausloesen(z,RAEUME,id,benutzt);
+    W.sel=null;if(r.art!=='ausgang')zeichneOrte();zeichneLeiste();speichere();
+    antwort(r,id,von)})}
+
+function antwort(r,id,von){
+  const weiter=()=>{W.busy=false;pruefeEnde()};
+  switch(r.art){
+    case 'gesperrt':{
+      const L=[r.sperrgrund];
+      if(r.hatGegenstand)L.push('P|Du hast etwas dafür dabei. Tippe es unten an und dann noch einmal hier.');
+      return sprich(L,weiter)}
+    case 'ansehen':case 'figur':case 'gegenstand':return sprich(r.lines,weiter);
+    case 'raetsel':return loese(r.raetsel,id);
+    case 'ausgang':return wechsle(r,von);
+    default:return weiter()}}
+
+/* Rätsel aus data.js-Bausteinen: Zahlenschloss, Auswahl, Hörrätsel, Reihenfolge, Zuordnung, Spiel */
+function loese(q,id){
+  const ende=()=>{
+    const g=WELT.geloest(W.z,RAEUME,id);
+    mode('task');setHTML(panel(),'');zeichneOrte();zeichneLeiste();speichere();
+    sprich(g.lines,()=>{W.busy=false;pruefeEnde()})};
+  mode('task');
+  if(q.code)return code(q,ende);
+  if(q.choice)return choice(panel(),{q:q.choice,a:q.a,why:q.why},ende);
+  if(q.hear)return choice(panel(),{q:q.hear,a:q.a,why:q.why,clip:q.clip},ende);
+  if(q.order)return order(q,ende);
+  if(q.pairs)return pairs(q,ende);
+  if(q.game){const los=()=>GAMES[q.game](panel(),q,ende);return q.intro?dialog(panel(),[q.intro],los):los()}
+  ende()}
+
+/* Raumwechsel: Karte für darstellung:'karte', sonst eine Überblendung */
+function wechsle(r,von){
+  const da=()=>{zeigeRaum();speichere();W.busy=false;pruefeEnde()};
+  if(r.darstellung==='karte')return karte(von,r.raum,da);
+  const s=$('#stage');
+  if(ruhig())return da();
+  s.classList.add('aus');later(()=>{da();later(()=>s.classList.remove('aus'),30)},260)}
+
+/* Karte: Marke läuft den Pfad vom alten zum neuen Ort */
+function karte(von,nach,fertig){
+  const pv=KARTE.raumPunkt[von],pn=KARTE.raumPunkt[nach];
+  if(pv===pn)return fertig();
+  const pts=pfad(KARTE.pfad,KARTE.punkte[pv],KARTE.punkte[pn]);
+  const ov=document.createElement('div');
+  ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Karte');
+  const pin=([x,y,name],id)=>`<g class="pin${id===pn?' ziel':''}" transform="translate(${x} ${y})"><circle r="3.2"/><text y="-5.5" text-anchor="middle">${esc(name)}</text></g>`;
+  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><polyline class="kpfad" points="${KARTE.pfad.map(p=>p.join(',')).join(' ')}"/>${Object.entries(KARTE.punkte).map(([id,p])=>pin(p,id)).join('')}<g id="kmarke" transform="translate(${pts[0][0]} ${pts[0][1]})"><circle r="2.4"/></g></svg><button class="btn" id="kgo">➜ Weiter zu: ${esc(KARTE.punkte[pn][2])}</button></div>`);
+  document.body.appendChild(ov);
+  const g=gen;
+  $('#kgo').focus();
+  $('#kgo').onclick=()=>{
+    $('#kgo').disabled=true;
+    animiere(pts,38,(x,y)=>{const m=$('#kmarke');if(m)m.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)},
+      ()=>{ov.remove();if(g===gen)fertig()})};}
+
+/* Pip: nächste Hinweisstufe */
+function pipFragt(){
+  if(W.busy)return;
+  const h=WELT.hinweis(W.z,RAEUME,KOMBI);speichere();
+  sprich([h?h.text:'P|Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum!'])}
+
+/* Ziel des Prototyps: das erste Notenblatt */
+function pruefeEnde(){
+  const z=W.z;
+  if(ZIEL(z)&&!z.flaggen.ende_gezeigt){
+    z.flaggen.ende_gezeigt=true;speichere();
+    sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'])}}
 if(typeof module!=='undefined')module.exports={naechster,pfad,laenge,punktBei};
