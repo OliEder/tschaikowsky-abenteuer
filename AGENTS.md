@@ -29,7 +29,7 @@ npm test                 # tests/check.js und alle tests/*.test.js
 npm run pruefe:paket     # paket.json und sw.js passen zum Ordnerinhalt
 npm run test:e2e         # Browser-Tests (Playwright, eigener Port je Ordner)
 ```
-Erstmals pro Arbeitsordner `npm install`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an.
+Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an.
 
 ## Dateien
 | Strang | Dateien |
