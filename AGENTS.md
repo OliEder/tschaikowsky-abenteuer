@@ -10,7 +10,7 @@ Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für de
 
 ## Regeln
 1. **Ein Strang pro Sitzung, ein Branch pro Strang.** Stränge: `kern`, `ansicht`, `offline`, `medien`. Branch `strang/<name>`. Nie direkt auf `main` arbeiten. GitHub Pages liefert `main` aus, und zwei Sitzungen auf einem Branch überschreiben sich.
-2. **Ein Arbeitsordner pro Sitzung**, angelegt mit `git worktree add` (`docs/arbeit/README.md`). Nie zwei Sitzungen im selben Ordner.
+2. **Ein Arbeitsordner pro Sitzung** unter `.worktrees/<strang>`, angelegt mit `git worktree add` (`docs/arbeit/README.md`). Nie zwei Sitzungen im selben Ordner. Der Hauptordner bleibt auf `main` und gehört dem Auftraggeber.
 3. **Jeder Strang ändert nur seine Dateien** (Tabelle unten). In gemeinsame Dateien nur über die vorbereiteten Einhängestellen `weltKnopf()` und `offlineKarte()`. Brauchst du etwas von einem anderen Strang, schreibe es unter „Wünsche" in deine Strangdatei.
 4. **`main` ändert nur der Auftraggeber**, oder eine Sitzung auf dessen ausdrückliche Anweisung, und nur nach grünem Qualitätstor. Pushen nur mit Freigabe.
 5. **Vor jeder neuen Aufgabe:** `git fetch --all --prune`, dann `git merge main`. So bleiben Stränge nah beieinander und Konflikte klein.

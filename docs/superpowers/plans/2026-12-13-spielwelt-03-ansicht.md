@@ -17,12 +17,12 @@
 - [ ] **Schritt 1: Arbeitsordner und Branch anlegen**
 
 ```sh
-cd "$(git rev-parse --show-toplevel)"
-git worktree add ../strang-ansicht -b strang/ansicht design/spielwelt
-cd ../strang-ansicht && npm install
+cd "$(git rev-parse --path-format=absolute --git-common-dir)/.."
+git worktree add .worktrees/ansicht -b strang/ansicht design/spielwelt
+cd .worktrees/ansicht && npm install
 npm test
 ```
-Erwartet: `OK: 171 Texte vertont, alle Dateien vorhanden` und `# tests 0`. Existiert der Ordner `../strang-ansicht` schon, arbeitest du darin weiter und überspringst diese Aufgabe.
+Erwartet: `OK: 171 Texte vertont, alle Dateien vorhanden` und `# tests 0`. Existiert `.worktrees/ansicht` schon, arbeitest du darin weiter und überspringst diese Aufgabe.
 
 ### Aufgabe A1: Lauf-Geometrie
 

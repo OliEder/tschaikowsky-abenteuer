@@ -17,12 +17,12 @@
 - [ ] **Schritt 1: Arbeitsordner und Branch anlegen**
 
 ```sh
-cd "$(git rev-parse --show-toplevel)"
-git worktree add ../strang-offline -b strang/offline design/spielwelt
-cd ../strang-offline && npm install
+cd "$(git rev-parse --path-format=absolute --git-common-dir)/.."
+git worktree add .worktrees/offline -b strang/offline design/spielwelt
+cd .worktrees/offline && npm install
 npm test
 ```
-Erwartet: `OK: 171 Texte vertont, alle Dateien vorhanden` und `# tests 0`. Existiert der Ordner `../strang-offline` schon, arbeitest du darin weiter und überspringst diese Aufgabe.
+Erwartet: `OK: 171 Texte vertont, alle Dateien vorhanden` und `# tests 0`. Existiert `.worktrees/offline` schon, arbeitest du darin weiter und überspringst diese Aufgabe.
 
 ### Aufgabe O1: Paketliste und Version
 

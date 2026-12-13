@@ -17,12 +17,12 @@
 - [ ] **Schritt 1: Arbeitsordner und Branch anlegen**
 
 ```sh
-cd "$(git rev-parse --show-toplevel)"
-git worktree add ../strang-kern -b strang/kern design/spielwelt
-cd ../strang-kern && npm install
+cd "$(git rev-parse --path-format=absolute --git-common-dir)/.."
+git worktree add .worktrees/kern -b strang/kern design/spielwelt
+cd .worktrees/kern && npm install
 npm test
 ```
-Erwartet: `OK: 171 Texte vertont, alle Dateien vorhanden` und `# tests 0`. Existiert der Ordner `../strang-kern` schon, arbeitest du darin weiter und überspringst diese Aufgabe.
+Erwartet: `OK: 171 Texte vertont, alle Dateien vorhanden` und `# tests 0`. Existiert `.worktrees/kern` schon, arbeitest du darin weiter und überspringst diese Aufgabe.
 
 ### Aufgabe K1: Regeln der Spielwelt
 
