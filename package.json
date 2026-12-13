@@ -1,0 +1,14 @@
+{
+  "name": "tschaikowsky-abenteuer",
+  "private": true,
+  "description": "Lernspiel zum Nussknacker. Statische Seite ohne Build; npm dient nur den Tests.",
+  "scripts": {
+    "test": "node tests/check.js && node --test \"tests/*.test.js\"",
+    "test:e2e": "playwright test",
+    "paket": "node tools/paket.js",
+    "pruefe:paket": "node tools/paket.js --pruefen"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

@@ -1,0 +1,16 @@
+# Strang medien
+
+Stand (2026-12-13): nicht begonnen.
+Kein eigener Plan. Aufgaben stehen in `ROADMAP.md` (M3, M4) und in `docs/medien.md`. Meine Dateien: Tabelle in `AGENTS.md`. Bisher von der Manga-Sitzung bearbeitet (Figuren, Instrumentenaufnahmen).
+
+## Nächster Schritt
+Einheitlicher Stil für Figuren und Hauptfigur (Teil 3 im Entwurf). Vorher Auftraggeber fragen, ob der heutige Stil bleibt.
+
+## Blockiert durch
+Nichts.
+
+## Wünsche an andere Stränge
+Keine.
+
+## Notizen
+Keine.

@@ -10,6 +10,7 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 - `img/` KI-erzeugte Hintergründe und Porträt, `harfe.svg`.
 - `img/fig/` Figuren (KI, Grün freigestellt), `CREDITS` am Ende von `data.js`.
 - `tests/check.js`, Entwurf (ARC42, Tests) in `docs/superpowers/specs/`, Medienherkunft in `docs/medien.md`.
+- Spielwelt (Umbau zum Adventure, im Aufbau): `welt.js`, `pruefung.js`, `raeume.js`, `ansicht.js`, `welt.css`, `offline.js`, `sw.js`. Regeln für mehrere Sitzungen in `AGENTS.md`, Fahrplan in `ROADMAP.md`, Pläne in `docs/superpowers/plans/`, Stand je Strang in `docs/arbeit/`.
 - Spielstand: localStorage `nuss-v2`.
 
 ## Text ändern
@@ -19,17 +20,18 @@ Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzä
 - Geschichte mit Schlüsselrätseln, Vertonung, sieben Minispiele, Orchesterkunde mit Klang, Üben-Bereich.
 - Umbau nach dem ersten Test: Spielansicht im Querformat, Figuren beim Sprechen, selbstlaufende Dialoge, größere Mäuse mit Schild, „Spiele langsamer“, echte Instrumentenaufnahmen.
 - Nach dem Umbau alle Kapitel per Skript durchgespielt (Geschicklichkeitsspiele übersprungen, Mäusejagd einzeln gewonnen).
+- Uraufführung geklärt: 18.12.1892 (heutiger Kalender), nach dem damals in Russland geltenden julianischen Kalender der 6.12. (Wikipedia, Bachtrack). Das 17.12. bei EBSCO nennt keinen Kalender und passt zu keinem von beiden; im Text bleibt der 18.
 
 ## Offen
 - Auf einem echten Handy testen: Ton, Drehen, Vollbild, Tempo der Dialoge.
 - Sprachaufnahmen und Klangausschnitte anhören (bisher nur technisch geprüft), besonders die Einsatzstellen von Oboe, Fagott, Trompete (nach Spektrogramm gewählt).
 - Bessere Aufnahmen für Violine, Bratsche, Kontrabass, Harfe, Piccolo, Posaune, Tuba, Trommeln, Glockenspiel.
 - Noten fangen, Dirigieren und Melodie nach dem Umbau einzeln durchspielen.
-- Playwright-Test; vollständige Barrierefreiheitsprüfung.
+- Spielwelt-Prototyp: Pläne liegen vor, Umsetzung in den Strängen kern, ansicht, offline (Stand in `docs/arbeit/`). Der Playwright-Test für den Prototyp gehört dazu.
+- Vollständige Barrierefreiheitsprüfung.
 - Lizenzbedingungen von Artlist für die Weitergabe der KI-Stimmen und -Bilder prüfen.
 - Inhalte mit den Unterrichtsmaterialien abgleichen (lagen nicht vor).
-- Uraufführung 18.12.1892 (Bachtrack) vs. 17.12. (EBSCO); im Text steht der 18.
 - Das private claude.ai-Artifact hat den Stand vor der Geschichte.
 
 ## Testen
-`node tests/check.js`, dann `python3 -m http.server` im Ordner und im Browser spielen.
+`npm test` (prüft `tests/check.js` und alle `tests/*.test.js`), `npm run test:e2e` (Browser, einmal `npm install`), dann `python3 -m http.server` im Ordner und im Browser spielen. Auf `localhost` ist der Service Worker aus, mit `?sw=1` an der Adresse an.

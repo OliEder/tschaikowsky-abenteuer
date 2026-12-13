@@ -36,9 +36,10 @@ Reihenfolge: 1, dann 2; danach 3 und 4, Teil 4 teils parallel.
 
 **Bausteine**
 - `welt.js`: Regeln und Zustand der Spielwelt (Bedingungen, Tasche, Kombinieren, Raumwechsel, Hinweisstufen), ohne DOM, damit es in Node testbar ist.
+- `pruefung.js`: Datenprüfung und Suchlauf auf Lösbarkeit, nur für Tests, wird im Browser nicht geladen.
 - `raeume.js`: Inhalt als Daten (Räume, Orte, Gegenstände, Kombinationen).
 - `ansicht.js`: Zeichnen des Raums, Laufen der Figur, Leiste, Karte.
-- `sw.js` im Wurzelordner: Service Worker für Offline.
+- `sw.js` im Wurzelordner: Service Worker für Offline. `offline.js`: Anmeldung, Status, Musikpaket. `tools/paket.js` erzeugt `paket.json` und trägt die Version in `sw.js` ein.
 - `app.js` behält zunächst Dialog, Rätsel und Minispiele. Aufteilen ist nicht Teil dieses Entwurfs.
 
 **Datenmodell (Beispiel, Koordinaten 160×100 wie bisher)**
@@ -51,7 +52,8 @@ Reihenfolge: 1, dann 2; danach 3 und 4, Teil 4 teils parallel.
 // Ort: art = ansehen | gegenstand | figur | raetsel | ausgang
 {id:'tuer', art:'ausgang', x:140, y:60, cap:'Tür', darstellung:'tuer', // platz | tuer | karte
  ziel:['arbeitszimmer','tuer'],
- braucht:['schluessel'],                         // Gegenstand in der Tasche oder gesetzte Flagge
+ mit:'schluessel',                               // Gegenstand, der in der Leiste angetippt und benutzt werden muss
+ braucht:['flagge'],                              // Flaggen, die gesetzt sein müssen (gelöstes Rätsel, Gespräch)
  sperrgrund:'P|Die Tür ist zu. Der Schlüssel hängt bestimmt beim Hausmeister.',
  hinweise:['P|Hast du dich im Büro schon umgesehen?', 'P|Schau dir den Schreibtisch an.', 'P|Der Schlüssel liegt unter den Schriftrollen.']} // drei Stufen
 // Wirkungen eines Orts: gibt (Gegenstand), flagge, blatt (Notenblatt)
@@ -78,7 +80,7 @@ Zustand: `{raum, pos, tasche:[], flaggen:{}, blaetter:[], akt}`. Er liegt im bes
 - Die Dateiliste des Grundpakets erzeugt ein Skript aus `data.js`, `raeume.js` und dem Ordnerinhalt. Ein Test prüft, dass sie vollständig ist.
 - Der Abgleich im Zwischenspeicher ignoriert `?v=`, weil die App dies an Dateien hängt. Die Versionsnummer des Service Workers löst bei neuen Dateien eine Aktualisierung aus.
 - **Risiken:** Safari kann Offline-Speicher laut den Quellen (2019/2020) nach sieben Tagen ohne Nutzung löschen. Für Seiten auf dem Home-Bildschirm gilt das laut den Quellen nicht. Beim Start prüft das Spiel, ob das Paket noch da ist, und bietet es sonst neu an; die Anleitung nennt „Zum Home-Bildschirm hinzufügen". Safari verlangt bei Audio Teilantworten (Range); der Service Worker muss sie aus dem Zwischenspeicher bedienen. Beides auf einem echten iPad testen.
-- Zum Entwickeln reicht `python3 -m http.server`. Mit `file://` läuft kein Service Worker.
+- Zum Entwickeln reicht `python3 -m http.server`. Mit `file://` läuft kein Service Worker. Auf `localhost` ist der Service Worker aus, mit `?sw=1` an der Adresse an, damit beim Entwickeln keine alten Dateien erscheinen.
 
 **Querschnitt:** HTML nur über `setHTML`. Orte sind per Tastatur erreichbar (`Tab`, `Enter`) und beschriftet, die Leiste ebenso. Die Karte bietet zusätzlich eine Textliste der Ziele. Hörrätsel bleiben ohne Gehör nicht lösbar.
 
@@ -86,7 +88,7 @@ Zustand: `{raum, pos, tasche:[], flaggen:{}, blaetter:[], akt}`. Er liegt im bes
 Zuerst entsteht ein kleiner spielbarer Ausschnitt mit vorhandenen Bildern: Markt (`szene0`), Theaterbüro (`szene2`), Arbeitszimmer (`szene1`). Er zeigt: alle drei Darstellungen von Ausgängen, einen Gegenstand, ein Schloss mit Sperrgrund, eine Kombination aus zwei Gegenständen, ein Wissensschloss (vorhandenes Zahlenschloss), einen Musikort (vorhandenes Hörrätsel), ein Notenblatt als Fundstück, Pip-Hinweise in drei Stufen, die Karte und das Grundpaket offline. Die Hauptfigur ist bis Teil 3 eine einfache Silhouette. Texte des Prototyps laufen ohne Aufnahme über die Lesezeit und werden erst nach Freigabe vertont; Räume tragen dafür das Feld `fertig:true`, und `tests/check.js` prüft die Vertonung nur bei diesen. Das Drehbuch aller Akte beginnt erst, wenn der Prototyp mit Kindern getestet ist.
 
 ## Tests
-- **Unit:** `welt.js` wird in `tests/check.js` wie `data.js` aus der Projektdatei eingelesen, ohne Testframework. Geprüft wird: jeder Raum ist erreichbar; jeder Schlüssel liegt vor seinem Schloss und ist erreichbar; kein Weg endet in einer Sackgasse; kein Ausgangsgegenstand einer Kombination wird später einzeln gebraucht; jeder Sperrgrund und jeder Hinweis ist in freigegebenen Räumen vertont; jede Musikdatei existiert; die Dateiliste des Grundpakets ist vollständig.
+- **Unit:** Die Tests laufen mit `node --test`, ohne weiteres Testframework. `welt.js`, `raeume.js` und `ansicht.js` haben dafür eine Export-Zeile, die der Browser ignoriert. Geprüft wird: jeder Raum ist erreichbar; jeder Schlüssel liegt vor seinem Schloss und ist erreichbar; kein Weg endet in einer Sackgasse; kein Ausgangsgegenstand einer Kombination wird später einzeln gebraucht; jeder Sperrgrund und jeder Hinweis ist in freigegebenen Räumen vertont; jede Musikdatei existiert; die Dateiliste des Grundpakets ist vollständig.
 - **Lösbarkeit:** ein Suchlauf über Zustände (Raum, Tasche, Flaggen) beweist, dass jeder Akt vom Start bis zum Ende lösbar ist.
 - **E2E:** ein Playwright-Test für den Prototyp (Markt bis Arbeitszimmer), der die offene Lücke aus `STATUS.md` schließt.
 - **Offline:** Seite laden, Flugmodus, neu laden, spielen; auf einem echten iPad zusätzlich mit Musikpaket und nach einigen Tagen.

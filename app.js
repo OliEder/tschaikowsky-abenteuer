@@ -368,7 +368,8 @@ function map(){
   /* sieben Blätter: Kapitel 1 bis 7, das letzte Kapitel ist das Finale */
   const got=CH.filter((c,i)=>i&&i<8&&P.done[i]).length;
   setHTML(app(),`<div class="card"><b>Der Mäusekönig hat die Notenblätter gestohlen!</b><div class="note">Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton und quer gehaltenem Gerät spielen!</div><div class="pages">${CH.slice(1,8).map((c,i)=>`<span class="${P.done[i+1]?'on':''}">📜</span>`).join('')}</div><div class="note">${got} von 7 Blättern</div></div>${CH.map((c,i)=>{const lock=!(P.open||i===0||P.done[i-1]||P.done[i]);return `<button class="chap${P.done[i]?' done':''}${lock?' lock':''}" data-c="${i}" ${lock?'disabled':''}><span class="em">${P.done[i]?'✅':lock?'🔒':'▶️'}</span><span><small>${chName(i)}</small>${esc(c.t)}</span></button>`}).join('')}`);
-  $$('[data-c]').forEach(b=>b.onclick=()=>startChapter(+b.dataset.c))}
+  $$('[data-c]').forEach(b=>b.onclick=()=>startChapter(+b.dataset.c));
+  if(typeof weltKnopf==='function')weltKnopf()}
 function training(){
   setHTML(app(),`<div class="card"><b>Üben für die Prüfung</b><div class="note">Alles ist sofort offen, ohne Geschichte.</div>
   <button class="btn" data-t="quiz">❓ Alle ${QUIZ.length} Fragen</button>
@@ -404,7 +405,8 @@ function info(){
   $('#op').onclick=()=>{P.open=!P.open;save();info()};
   $('#au').onclick=()=>{P.auto=!P.auto;save();info();$('#au').focus()};
   $('#sl').onclick=()=>{P.slow=!P.slow;save();info();$('#sl').focus()};
-  $('#rs').onclick=()=>{if(confirm('Wirklich alles löschen?')){P={st:0,done:{},open:false,mute:false,auto:true,slow:false};save();draw()}}}
+  $('#rs').onclick=()=>{if(confirm('Wirklich alles löschen?')){P={st:0,done:{},open:false,mute:false,auto:true,slow:false};save();draw()}};
+  if(typeof offlineKarte==='function')offlineKarte($('#app'))}
 function draw(){leave();ch=-1;document.body.classList.remove('playing');({map,train:training,sheets,info})[view]();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});
 $('#anyway').onclick=()=>document.body.classList.add('anyway');
