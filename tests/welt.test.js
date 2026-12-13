@@ -150,6 +150,7 @@ test('Unbekannter Raum oder Eingang wirft eine klare Meldung und lässt den Zust
 
 test('Sperre ohne eigenen Grund: Standardsatz',()=>{
   const{R,z}=spiel();z.raum='b';
+  delete R.b.orte.find(o=>o.id==='tor').sperrgrund;
   const r=WELT.ausloesen(z,R,'tor');
   assert.equal(r.sperrgrund,'P|Das geht noch nicht.');assert.deepEqual(r.fehlt,['offen']);assert.equal(r.hatGegenstand,false);
 });

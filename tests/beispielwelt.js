@@ -7,7 +7,7 @@ const welt=()=>({
   {id:'zurueck',art:'ausgang',x:5,y:50,cap:'Zurück',darstellung:'platz',ziel:['a','von_b']},
   {id:'raetsel',art:'raetsel',x:50,y:50,cap:'Rätsel',raetsel:{code:'?',ans:'1'},flagge:'offen',gibt:'stein',nach:['E|Klick.']},
   {id:'hans',art:'figur',x:70,y:50,cap:'Hans',reaktionen:[['T|Eins'],['T|Zwei']]},
-  {id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',darstellung:'karte',ziel:['a','von_b'],braucht:['offen']}]}
+  {id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',darstellung:'karte',ziel:['a','von_b'],braucht:['offen'],sperrgrund:'P|Noch zu.'}]}
 });
 const KOMBI=[{a:'stein',b:'schluessel',ergibt:'zauberstein',lines:['E|Zusammen.'],hinweise:['P|k1','P|k2','P|k3']}];
 const START={raum:'a',eingang:'start'};
