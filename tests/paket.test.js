@@ -1,32 +1,56 @@
 /* Tests für tools/paket.js: Dateilisten, Version, paket.json und die Versionszeile in sw.js. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
-const{baue,schreibe,aktuell}=require('../tools/paket.js');
+const{spawnSync}=require('node:child_process');
+const{baue,schreibe,aktuell,WURZEL,ORDNER}=require('../tools/paket.js');
 
-function werkstatt(){
+const SW="const VERSION='dev';\n// Rest\n";
+function werkstatt(t){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'paket-'));
+  t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const datei=(rel,inhalt)=>{fs.mkdirSync(path.dirname(path.join(root,rel)),{recursive:true});fs.writeFileSync(path.join(root,rel),inhalt)};
-  for(const f of['index.html','app.js','data.js'])datei(f,'x');
-  datei('sw.js',"const VERSION='dev';\n// Rest\n");
+  for(const f of WURZEL)datei(f,'x');
+  for(const o of ORDNER)fs.mkdirSync(path.join(root,o),{recursive:true});
+  datei('sw.js',SW);
   datei('audio/vo/a.mp3','aaaa');datei('audio/nk/marsch.mp3','mm');datei('audio/nk/ganz/marsch.mp3','MMMMMM');
-  datei('img/szene0.jpg','jj');datei('img/fig/pip.webp','pp');datei('img/.DS_Store','müll');
+  datei('img/szene0.jpg','jj');datei('img/fig/pip.webp','pp');datei('img/.DS_Store','müll');datei('img/.thumbs/b.jpg','tt');
   return{root,datei}}
+const keinePaketJson=root=>assert.equal(fs.existsSync(path.join(root,'paket.json')),false);
 
-test('baue: Grundpaket ohne ganze Stücke und ohne versteckte Dateien, Musikpaket getrennt',()=>{
-  const{root}=werkstatt(),p=baue(root);
-  assert.deepEqual(p.grund,['index.html','app.js','data.js','audio/vo/a.mp3','audio/nk/marsch.mp3','img/fig/pip.webp','img/szene0.jpg']);
+test('baue: Grundpaket ohne ganze Stücke, versteckte Dateien und Ordner, Musikpaket getrennt',(t)=>{
+  const{root}=werkstatt(t),p=baue(root);
+  assert.deepEqual(p.grund,[...WURZEL,'audio/vo/a.mp3','audio/nk/marsch.mp3','img/fig/pip.webp','img/szene0.jpg']);
   assert.deepEqual(p.musik,['audio/nk/ganz/marsch.mp3']);
   assert.equal(p.bytes.musik,6);
 });
 
-test('baue: Version ändert sich mit dem Inhalt, nicht ohne',()=>{
-  const{root,datei}=werkstatt(),v1=baue(root).version;
+test('baue: bytes.grund ist die Summe der Dateigrößen',(t)=>{
+  const{root}=werkstatt(t);
+  assert.equal(baue(root).bytes.grund,WURZEL.length+4+2+2+2); // je 1 Byte pro Wurzeldatei, dann a.mp3, marsch.mp3, szene0.jpg, pip.webp
+});
+
+test('baue: Version ändert sich mit dem Inhalt, nicht ohne',(t)=>{
+  const{root,datei}=werkstatt(t),v1=baue(root).version;
   assert.equal(baue(root).version,v1);
   datei('audio/vo/a.mp3','verändert');
   assert.notEqual(baue(root).version,v1);
 });
 
-test('schreibe: paket.json und Versionszeile in sw.js, danach aktuell; Änderung macht es veraltet',()=>{
-  const{root,datei}=werkstatt();
+test('baue: Version ändert sich auch, wenn sich nur eine Datei im Musikpaket ändert',(t)=>{
+  const{root,datei}=werkstatt(t),v1=baue(root).version;
+  datei('audio/nk/ganz/marsch.mp3','anders');
+  assert.notEqual(baue(root).version,v1);
+});
+
+test('baue: fehlende Pflichtdatei oder Pflichtordner ist ein Fehler, der Musikordner ist freiwillig',(t)=>{
+  for(const p of['app.js','audio/instr']){
+    const{root}=werkstatt(t);fs.rmSync(path.join(root,p),{recursive:true});
+    assert.throws(()=>baue(root),new RegExp('fehlt: '+p.replace('.','\\.')))}
+  const{root}=werkstatt(t);fs.rmSync(path.join(root,'audio/nk/ganz'),{recursive:true});
+  assert.deepEqual(baue(root).musik,[]);
+});
+
+test('schreibe: paket.json und Versionszeile in sw.js, danach aktuell; Änderung macht es veraltet',(t)=>{
+  const{root,datei}=werkstatt(t);
   assert.equal(aktuell(root),false);
   const p=schreibe(root);
   assert.equal(aktuell(root),true);
@@ -36,7 +60,39 @@ test('schreibe: paket.json und Versionszeile in sw.js, danach aktuell; Änderung
   schreibe(root);assert.equal(aktuell(root),true);
 });
 
-test('schreibe: sw.js ohne Versionszeile ist ein Fehler',()=>{
-  const{root,datei}=werkstatt();datei('sw.js','// keine Zeile\n');
+test('aktuell: false, wenn paket.json stimmt, aber die Versionszeile in sw.js wieder auf dev steht',(t)=>{
+  const{root,datei}=werkstatt(t);schreibe(root);
+  assert.equal(aktuell(root),true);
+  datei('sw.js',SW);
+  assert.equal(aktuell(root),false);
+});
+
+test('schreibe: sw.js ohne Versionszeile ist ein Fehler, paket.json entsteht nicht',(t)=>{
+  const{root,datei}=werkstatt(t);datei('sw.js','// keine Zeile\n');
   assert.throws(()=>schreibe(root),/VERSION/);
+  keinePaketJson(root);
+});
+
+test('sw.js mit zwei Versionszeilen (Merge-Konflikt) oder fehlend: schreibe und aktuell werfen, nichts wird geschrieben',(t)=>{
+  const{root,datei}=werkstatt(t),sw=path.join(root,'sw.js');
+  schreibe(root);assert.equal(aktuell(root),true);
+  fs.appendFileSync(sw,"const VERSION='fremd';\n"); // die richtige Version steht noch darin, trotzdem darf es nicht aktuell heißen
+  const vorher=fs.readFileSync(sw,'utf8');
+  for(const f of[schreibe,aktuell])assert.throws(()=>f(root),/genau einmal vorkommen, gefunden 2/);
+  assert.equal(fs.readFileSync(sw,'utf8'),vorher);
+  fs.rmSync(sw);
+  for(const f of[schreibe,aktuell])assert.throws(()=>f(root),/fehlt: sw\.js/);
+});
+
+test('Kommandozeile: unbekanntes Argument Exit 2, kaputtes sw.js Exit 1, --pruefen meldet veraltet und danach aktuell',(t)=>{
+  const{root,datei}=werkstatt(t);datei('tools/paket.js',fs.readFileSync(require.resolve('../tools/paket.js'))); // Kopie, damit nur die Werkstatt betroffen ist
+  const lauf=(...a)=>spawnSync(process.execPath,[path.join(root,'tools/paket.js'),...a],{encoding:'utf8'});
+  let r=lauf('--pruefe');
+  assert.equal(r.status,2);assert.match(r.stderr,/Aufruf: npm run paket \| npm run pruefe:paket/);keinePaketJson(root);
+  datei('sw.js','// keine Zeile\n');r=lauf();
+  assert.equal(r.status,1);assert.match(r.stderr,/VERSION/);keinePaketJson(root);
+  datei('sw.js',SW);r=lauf('--pruefen');
+  assert.equal(r.status,1);assert.match(r.stdout,/npm run paket/);
+  assert.equal(lauf().status,0);
+  assert.equal(lauf('--pruefen').status,0);
 });
