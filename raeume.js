@@ -15,7 +15,7 @@ const RAEUME={
      'E|Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.',
      'P|Das war bestimmt der Mäusekönig! Behalte es, die andere Hälfte finden wir sicher.'],
     hinweise:['P|Sieh dich am Marktstand um.','P|Unter dem Stand liegt etwas Weißes.','P|Tippe auf den Marktstand, dort liegt ein halbes Notenblatt.']},
-   {id:'zum_theater',art:'ausgang',x:22,y:62,cap:'Zum Theater',darstellung:'karte',ziel:['buero','markt']}]},
+   {id:'zum_theater',art:'ausgang',x:80,y:58,cap:'Zum Theater',darstellung:'karte',ziel:['buero','markt']}]},
 
  buero:{titel:'Theaterbüro',bild:'img/szene2.jpg',fertig:false,
   weg:[[10,90],[70,86],[140,90]],
@@ -30,31 +30,31 @@ const RAEUME={
     hinweise:['P|Im Papierkorb liegt manchmal etwas Wichtiges.','P|Sieh in den Papierkorb unten links.','P|Tippe auf den Papierkorb, dort liegt die zweite Hälfte.']},
    {id:'tuer',art:'ausgang',x:148,y:58,cap:'Tür',darstellung:'tuer',ziel:['arbeitszimmer','tuer'],mit:'schluessel',
     sperrgrund:'P|Die Tür zu Tschaikowskis Arbeitszimmer ist abgeschlossen. Wir brauchen einen Schlüssel!',
-    hinweise:['P|Such im Büro nach einem Schlüssel.','P|Die Schublade am Schreibtisch hat ein Zahlenschloss.','P|Tippe unten den Schlüssel an und dann die Tür.']},
-   {id:'zum_markt',art:'ausgang',x:12,y:62,cap:'Zum Markt',darstellung:'karte',ziel:['markt','zurueck']}]},
+    hinweise:['P|Hier hilft dir etwas, das du im Büro gefunden hast.','P|Du hast einen Schlüssel in der Tasche.','P|Tippe den Schlüssel oben links in der Leiste an und dann die Tür.']},
+   {id:'zum_markt',art:'ausgang',x:28,y:50,cap:'Zum Markt',darstellung:'karte',ziel:['markt','zurueck']}]},
 
  arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szene1.jpg',fertig:false,
-  weg:[[10,92],[70,88],[150,92]],
-  eingaenge:{tuer:[18,90]},
+  weg:[[34,92],[70,88],[128,92]],
+  eingaenge:{tuer:[36,90]},
   orte:[
    {id:'tsch',art:'figur',x:82,y:68,cap:'Tschaikowski',reaktionen:[
      ['T|Schön, dass du da bist! Der Mäusekönig hat auch mein erstes Notenblatt zerrissen.'],
-     ['T|Spiel mir erst den Marsch auf dem Klavier vor, dann lege das Blatt auf das Notenpult.'],
-     ['T|Ein Komponist braucht Geduld, mein Gehilfe.']]},
-   {id:'klavier',art:'raetsel',x:126,y:56,cap:'Klavier',flagge:'klavier_gespielt',
+     ['T|Hör dir am Klavier genau an, was gespielt wird. Erkennst du den Marsch? Dann lege das Blatt auf das Notenpult.'],
+     ['T|Ein Komponist braucht Geduld, und ein Helfer auch.']]},
+   {id:'klavier',art:'raetsel',x:114,y:58,cap:'Klavier',flagge:'klavier_gespielt',
     raetsel:{hear:'Welches ist das?',clip:'nk/marsch',a:['Marsch','Blumenwalzer','Arabischer Tanz'],why:'T|Gleichmäßige Schritte: der Marsch.'},
-    nach:['T|Richtig, das war der Marsch! So beginnt das Fest im Ballett.'],
+    nach:['T|Richtig, das war der Marsch! So beginnt im Ballett die Weihnachtsfeier.'],
     hinweise:['P|Das Klavier spielt dir etwas vor.','P|Tippe auf das Klavier und höre genau hin.','P|Gleichmäßig wie Schritte: Das ist der Marsch.']},
-   {id:'notenpult',art:'ansehen',x:112,y:46,cap:'Notenpult',braucht:['klavier_gespielt'],mit:'notenblatt',blatt:'b1',
-    sperrgrund:'P|Das Notenpult ist noch leer. Hier fehlt etwas zum Spielen.',
-    lines:['E|Du legst das Notenblatt auf das Pult. Es passt genau!','T|Das erste Blatt von sieben! Danke, mein Gehilfe.'],
-    hinweise:['P|Auf dem Markt und im Büro lagen zwei Papierhälften.','P|Die Hälften lassen sich zusammenfügen: Tippe eine an und dann die andere.','P|Tippe das ganze Blatt unten an und dann das Notenpult.']},
-   {id:'treppe',art:'ausgang',x:20,y:72,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer']}]}
+   {id:'notenpult',art:'ansehen',x:121,y:45,cap:'Notenpult',braucht:['klavier_gespielt'],mit:'notenblatt',blatt:'b1',
+    sperrgrund:'P|Das Notenpult ist noch leer. Tschaikowski will erst den Marsch hören, dann das Blatt.',
+    lines:['E|Du legst das Notenblatt auf das Pult. Es passt genau!','T|Das erste Blatt von sieben! Danke dir.'],
+    hinweise:['P|Hier fehlt noch das Notenblatt. Hast du beide Hälften?','P|Die Hälften findest du auf dem Markt und im Büro. Tippe eine an und dann die andere.','P|Dann tippe das ganze Blatt oben links in der Leiste an und danach das Notenpult.']},
+   {id:'treppe',art:'ausgang',x:40,y:82,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer']}]}
 };
 
 const KOMBI=[
  {a:'blatt_a',b:'blatt_b',ergibt:'notenblatt',lines:['E|Die beiden Hälften passen genau zusammen: ein ganzes Notenblatt!'],
-  hinweise:['P|Du hast zwei Papierhälften. Passen sie zusammen?','P|Tippe die eine Hälfte unten an und dann die andere.','P|Tippe das halbe Blatt an und danach die andere Hälfte.']}
+  hinweise:['P|Du hast zwei Papierhälften. Passen sie zusammen?','P|Tippe in der Leiste oben links die eine Hälfte an und dann die andere.','P|Tippe das halbe Blatt an und danach die andere Hälfte.']}
 ];
 
 const GEGENSTAENDE={

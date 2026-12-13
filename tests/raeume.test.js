@@ -43,3 +43,8 @@ test('Die Karte kennt jeden Raum und jeder Kartenpunkt liegt auf dem Pfad',()=>{
   for(const[x,y]of Object.values(KARTE.punkte).map(p=>p.slice(0,2)))
     assert.ok(KARTE.pfad.some(([px,py])=>px===x&&py===y),'Kartenpunkt nicht auf dem Pfad: '+x+','+y);
 });
+
+test('Tippstellen liegen mindestens 12 Einheiten auseinander',()=>{
+  for(const[id,r]of Object.entries(RAEUME))r.orte.forEach((a,i)=>r.orte.slice(i+1).forEach(b=>
+    assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=12,id+': '+a.id+' und '+b.id+' überdecken sich (Abstand '+Math.hypot(a.x-b.x,a.y-b.y).toFixed(1)+')')));
+});
