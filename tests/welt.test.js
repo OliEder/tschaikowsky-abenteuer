@@ -45,7 +45,7 @@ test('Schlüssel benutzt: Raumwechsel, Position am Eingang, Schlüssel bleibt',(
 test('Rätsel: erst auslösen, dann lösen setzt Flagge und gibt Gegenstand und Blatt; danach leer',()=>{
   const{R,z}=spiel();z.raum='b';R.b.orte.find(o=>o.id==='raetsel').blatt='b2';
   assert.equal(WELT.ausloesen(z,R,'tor').art,'gesperrt');
-  assert.deepEqual(WELT.ausloesen(z,R,'raetsel'),{art:'raetsel',raetsel:{code:'?',ans:'1'},ort:'raetsel'});
+  assert.deepEqual(WELT.ausloesen(z,R,'raetsel'),{art:'raetsel',raetsel:{code:'?',ans:'1234'},ort:'raetsel'});
   assert.equal(z.flaggen.offen,undefined);assert.deepEqual(z.erledigt,{});
   assert.deepEqual(WELT.geloest(z,R,'raetsel'),{art:'geloest',gibt:'stein',blatt:'b2',lines:['E|Klick.']});
   assert.equal(z.flaggen.offen,true);assert.deepEqual(z.tasche,['stein']);assert.deepEqual(z.blaetter,['b2']);

@@ -5,7 +5,7 @@ const welt=()=>({
   {id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['b','tuer'],mit:'schluessel',sperrgrund:'P|Zu.',hinweise:['P|t1','P|t2','P|t3']}]},
  b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{tuer:[5,50]},orte:[
   {id:'zurueck',art:'ausgang',x:5,y:50,cap:'Zurück',darstellung:'platz',ziel:['a','von_b']},
-  {id:'raetsel',art:'raetsel',x:50,y:50,cap:'Rätsel',raetsel:{code:'?',ans:'1'},flagge:'offen',gibt:'stein',nach:['E|Klick.']},
+  {id:'raetsel',art:'raetsel',x:50,y:50,cap:'Rätsel',raetsel:{code:'?',ans:'1234'},flagge:'offen',gibt:'stein',nach:['E|Klick.']},
   {id:'hans',art:'figur',x:70,y:50,cap:'Hans',reaktionen:[['T|Eins'],['T|Zwei']]},
   {id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',darstellung:'karte',ziel:['a','von_b'],braucht:['offen'],sperrgrund:'P|Noch zu.'}]}
 });

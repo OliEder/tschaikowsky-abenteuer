@@ -1,10 +1,8 @@
 /* Tests der Datenprüfung und des Suchlaufs (pruefung.js). */
 const test=require('node:test'),assert=require('node:assert/strict');
 const PRUEFUNG=require('../pruefung.js');
-const{welt:beispiel,KOMBI,START}=require('./beispielwelt.js');
+const{welt,KOMBI,START}=require('./beispielwelt.js');
 
-/* Die Beispielwelt hat für welt.test.js ein Zahlenschloss mit ans:'1'; die Prüfung verlangt vier Ziffern. */
-const welt=()=>{const R=beispiel();R.b.orte[1].raetsel.ans='1234';return R};
 const kopie=x=>JSON.parse(JSON.stringify(x));
 const ziel=z=>z.flaggen.offen===true;
 const hat=(f,s)=>assert.ok(f.some(m=>m.includes(s)),'fehlt: '+s+'\n'+f.join('\n'));
