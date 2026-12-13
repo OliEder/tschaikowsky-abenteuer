@@ -10,7 +10,8 @@ for(const c of CH){file(`img/szene${c.img}.jpg`);for(const s of c.steps){
   const q=s.choice||s.code||s.order||s.pairs||s.hear;if(q)texts.push(q);if(s.why)line(s.why);if(s.intro)line(s.intro);
   if(s.clip&&!s.clip.startsWith('syn:'))file(`audio/${s.clip}.mp3`);
   if(s.a&&new Set(s.a).size!==s.a.length)errors.push('doppelte Antwort: '+q)}}
-for(const i of INSTR){texts.push(i[1].replace(' (Geige)',', auch Geige genannt')+'. '+i[4]);if(i[0]!=='celesta')file(`audio/instr/${i[0]}.mp3`)}
+for(const i of INSTR){texts.push(i[1].replace(' (Geige)',', auch Geige genannt')+'. '+i[4]);file(`audio/instr/${i[0]}.mp3`)}
+for(const f of ['erz','tsch','pip','koenig','clara','nuss','fee','maus'])file(`img/fig/${f}.webp`);
 for(const s of STUECKE)file(`audio/nk/${s[0]}.mp3`);
 for(const[q,a]of QUIZ){texts.push(q);if(new Set(a).size!==4)errors.push('keine 4 verschiedenen Antworten: '+q)}
 texts.push('Richtig!','Super gemacht!','Nicht ganz. Versuch es noch einmal.','Du hast ein Notenblatt zurückgeholt!');
