@@ -41,7 +41,7 @@ const RAEUME={
      ['T|Schön, dass du da bist! Der Mäusekönig hat auch mein erstes Notenblatt zerrissen.'],
      ['T|Hör dir am Klavier genau an, was gespielt wird. Erkennst du den Marsch? Dann lege das Blatt auf das Notenpult.'],
      ['T|Ein Komponist braucht Geduld, und ein Helfer auch.']]},
-   {id:'klavier',art:'raetsel',x:114,y:58,cap:'Klavier',flagge:'klavier_gespielt',
+   {id:'klavier',art:'raetsel',x:116,y:70,cap:'Klavier',flagge:'klavier_gespielt',
     raetsel:{hear:'Welches ist das?',clip:'nk/marsch',a:['Marsch','Blumenwalzer','Arabischer Tanz'],why:'T|Gleichmäßige Schritte: der Marsch.'},
     nach:['T|Richtig, das war der Marsch! So beginnt im Ballett die Weihnachtsfeier.'],
     hinweise:['P|Das Klavier spielt dir etwas vor.','P|Tippe auf das Klavier und höre genau hin.','P|Gleichmäßig wie Schritte: Das ist der Marsch.']},
