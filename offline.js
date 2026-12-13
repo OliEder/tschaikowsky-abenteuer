@@ -1,12 +1,14 @@
 "use strict";
 /* Offline: Service Worker anmelden, Zustand zeigen, Musikpaket auf Wunsch laden.
    Einhängepunkt für app.js: offlineKarte(container) hängt eine Karte an die Seite „Info".
-   Auf localhost wird der Service Worker nur mit ?sw=1 an der Adresse angemeldet, sonst zeigt der Browser beim Entwickeln alte Dateien. */
-const OFF={status:'pruefe',n:0,von:0,paket:null,musik:'keine',fehler:''};
+   Auf localhost wird der Service Worker nur mit ?sw=1 an der Adresse angemeldet, sonst zeigt der Browser beim Entwickeln alte Dateien.
+   OFF.status gehört allein dem Grundpaket; das Musikpaket hat OFF.musik, OFF.musikLaedt und OFF.mn/OFF.mvon. */
+const OFF={status:'pruefe',n:0,von:0,paket:null,musik:'keine',fehler:'',neuGeladen:false,neueVersion:false,musikLaedt:false,mn:0,mvon:0};
 const OFF_MUSIK='nuss-musik';
 const offLokal=()=>['localhost','127.0.0.1'].includes(location.hostname);
 const offMoeglich=()=>typeof navigator!=='undefined'&&'serviceWorker' in navigator&&typeof caches!=='undefined'&&(location.protocol==='https:'||offLokal());
 const offMB=b=>(b/1e6).toFixed(1).replace('.',',')+' MB';
+const offMusikText=()=>'Wird geladen: '+OFF.mn+' von '+OFF.mvon+' …';
 
 /* rein: Zustand aus der Paketliste und der Anzahl Dateien im Speicher (Grundpaket: Liste plus paket.json) */
 function zustandAus(paket,grundN,musikN){
@@ -16,7 +18,7 @@ function zustandAus(paket,grundN,musikN){
 
 function offText(){
   switch(OFF.status){
-    case 'bereit':return 'Bereit ohne Internet ✓ ('+offMB(OFF.paket.bytes.grund)+' im Speicher)';
+    case 'bereit':return 'Bereit ohne Internet ✓ ('+offMB(OFF.paket.bytes.grund)+' im Speicher)'+(OFF.neueVersion?' Eine neue Version ist geladen und wird beim nächsten Start aktiv.':'');
     case 'laedt':return 'Wird geladen: '+OFF.n+' von '+OFF.von+' Dateien …';
     case 'unvollstaendig':return 'Noch nicht vollständig im Speicher. Mit Internet auf „Jetzt laden" tippen.';
     case 'fehler':return 'Das Laden hat nicht geklappt. Bitte später mit Internet noch einmal versuchen.';
@@ -24,27 +26,44 @@ function offText(){
     case 'nicht-moeglich':return 'Dieser Zugang erlaubt kein Spielen ohne Internet. Es braucht eine https-Adresse.';
     default:return 'Prüfe …'}}
 
-async function offMusikLaden(fortschritt){
-  const c=await caches.open(OFF_MUSIK),L=OFF.paket.musik;let n=0;
-  for(const f of L){
-    if(!(await c.match(f))){const r=await fetch(f,{cache:'reload'});if(!r.ok)throw new Error(f+' ('+r.status+')');await c.put(f,r)}
-    n++;fortschritt(n,L.length)}}
+/* Speicher "name" mit den Dateien der Liste füllen; was schon darin liegt, wird übersprungen */
+async function offLaden(name,liste,fortschritt){
+  const c=await caches.open(name);let n=0;
+  for(const f of liste){
+    if(!(await c.match(f))){const r=await fetch(f,{cache:'reload'});if(!r.ok||r.redirected)throw new Error(f+' ('+(r.redirected?'umgeleitet':r.status)+')');await c.put(f,r)}
+    n++;fortschritt(n,liste.length)}}
+
+/* Musikpaket laden (Info-Knopf und Frage); ein zweiter Lauf wird verhindert, ein Abbruch lässt OFF.status unberührt */
+function offMusikStart(){
+  if(OFF.musikLaedt||!OFF.paket)return;
+  OFF.musikLaedt=true;OFF.mn=0;OFF.mvon=OFF.paket.musik.length;offZeigen();
+  offLaden(OFF_MUSIK,OFF.paket.musik,(n,von)=>{
+    OFF.mn=n;OFF.mvon=von;
+    const b=document.getElementById('offmlade');if(b)b.textContent=offMusikText()})
+    .catch(()=>{}).then(()=>{OFF.musikLaedt=false;offPruefen()})}
+
+/* "Jetzt laden": die Seite füllt den Speicher selbst; ist noch kein Service Worker angemeldet, wird er danach angemeldet */
+async function offNeuLaden(){
+  OFF.status='laedt';OFF.n=0;OFF.von=0;OFF.neuGeladen=true;offZeigen();
+  try{
+    const p=await (await fetch('paket.json',{cache:'no-store'})).json();OFF.paket=p;
+    await offLaden('nuss-grund-'+p.version,[...p.grund,'paket.json'],(n,von)=>{OFF.n=n;OFF.von=von;offZeigen()});
+    if(!(await navigator.serviceWorker.getRegistration())){await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready}
+  }catch(e){OFF.status='fehler';OFF.fehler=String(e);offZeigen();return}
+  offPruefen()}
 
 function offKnoepfe(box){
   const p=OFF.paket,h=[];
   if(OFF.status==='unvollstaendig'||OFF.status==='fehler')h.push('<button class="btn alt" id="offneu">Jetzt laden</button>');
   if(p&&p.musik.length&&OFF.status==='bereit'){
-    if(OFF.musik==='bereit')h.push('<div class="note">Die ganzen Stücke sind im Speicher.</div><button class="btn alt" id="offmweg">Ganze Stücke löschen</button>');
-    else h.push(`<div class="note">Die ganzen Stücke (${offMB(p.bytes.musik)}) sind nicht im Speicher. Ohne sie spielt das Konzert nur Ausschnitte.</div><button class="btn alt" id="offmlade">Ganze Stücke laden (${offMB(p.bytes.musik)}, am besten mit WLAN)</button>`)}
+    if(OFF.musik==='bereit'&&!OFF.musikLaedt)h.push('<div class="note">Die ganzen Stücke sind im Speicher.</div><button class="btn alt" id="offmweg">Ganze Stücke löschen</button>');
+    else{
+      const hinweis=OFF.musik==='teilweise'&&!OFF.musikLaedt?'Nicht ganz geladen, bitte noch einmal versuchen.':`Die ganzen Stücke (${offMB(p.bytes.musik)}) sind nicht im Speicher. Ohne sie spielt das Konzert nur Ausschnitte.`;
+      h.push(`<div class="note">${hinweis}</div><button class="btn alt" id="offmlade">${OFF.musikLaedt?offMusikText():`Ganze Stücke laden (${offMB(p.bytes.musik)}, am besten mit WLAN)`}</button>`)}}
   setHTML(box,h.join(''));
   const neu=document.getElementById('offneu'),lade=document.getElementById('offmlade'),weg=document.getElementById('offmweg');
-  if(neu)neu.onclick=async()=>{
-    OFF.status='laedt';OFF.n=0;OFF.von=0;offZeigen();
-    const r=await navigator.serviceWorker.getRegistration();if(r)await r.unregister();
-    await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;offPruefen()};
-  if(lade)lade.onclick=()=>{
-    lade.disabled=true;
-    offMusikLaden((n,von)=>{lade.textContent='Wird geladen: '+n+' von '+von+' …'}).then(offPruefen).catch(()=>{OFF.status='fehler';offZeigen()})};
+  if(neu)neu.onclick=offNeuLaden;
+  if(lade){lade.onclick=offMusikStart;if(OFF.musikLaedt)lade.disabled=true}
   if(weg)weg.onclick=()=>caches.delete(OFF_MUSIK).then(offPruefen)}
 
 function offZeigen(){
@@ -63,20 +82,22 @@ function offZeigen(){
 /* Einmalige Frage nach den ganzen Stücken, sobald das Grundpaket bereit ist */
 function offFrage(){
   const p=OFF.paket;
-  if(!p||!p.musik.length||OFF.status!=='bereit'||OFF.musik==='bereit'||typeof setHTML!=='function')return;
+  if(!p||!p.musik.length||OFF.status!=='bereit'||OFF.musik==='bereit'||OFF.musikLaedt||typeof setHTML!=='function')return;
   try{if(localStorage.getItem('nuss-offline-frage'))return;localStorage.setItem('nuss-offline-frage','1')}catch(e){return}
   const ov=document.createElement('div');
   ov.className='ov2';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Ganze Stücke laden?');
   setHTML(ov,`<div class="mbox"><div class="q">🎼 Ganze Stücke laden?</div><p>Damit du die Musik auch ohne Internet ganz hören kannst, müssen ${offMB(p.bytes.musik)} geladen werden. Am besten mit WLAN.</p><button class="btn" id="offja">Ja, jetzt laden</button><button class="btn alt" id="offspaeter">Später (unter „Info")</button></div>`);
   document.body.appendChild(ov);
   document.getElementById('offspaeter').onclick=()=>ov.remove();
-  document.getElementById('offja').onclick=()=>{ov.remove();offMusikLaden(()=>{}).then(offPruefen).catch(()=>{OFF.status='fehler';offZeigen()})}}
+  document.getElementById('offja').onclick=()=>{ov.remove();offMusikStart()}}
+
+/* Anzahl Dateien in einem Speicher; legt keinen leeren Speicher an */
+const offAnzahl=async name=>(await caches.has(name))?(await (await caches.open(name)).keys()).length:0;
 
 async function offPruefen(){
   try{
     const p=await (await fetch('paket.json')).json();OFF.paket=p;
-    const g=await caches.open('nuss-grund-'+p.version),m=await caches.open(OFF_MUSIK);
-    const z=zustandAus(p,(await g.keys()).length,(await m.keys()).length);
+    const z=zustandAus(p,await offAnzahl('nuss-grund-'+p.version),await offAnzahl(OFF_MUSIK));
     OFF.status=z.grund;OFF.musik=z.musik;
   }catch(e){OFF.status='unvollstaendig'}
   offZeigen();offFrage()}
@@ -86,11 +107,14 @@ function offStart(){
   const mit=/[?&]sw=1\b/.test(location.search);
   if(offLokal()){
     try{if(mit)localStorage.setItem('nuss-sw','1');if(localStorage.getItem('nuss-sw')!=='1'){OFF.status='aus';return}}catch(e){OFF.status='aus';return}}
+  /* Ist schon ein Service Worker aktiv (controller), ist das ein Update im Hintergrund: keine Anzeige, nur am Ende der Hinweis */
   navigator.serviceWorker.addEventListener('message',e=>{
-    const m=e.data||{};
-    if(m.typ==='grund'){OFF.status='laedt';OFF.n=m.n;OFF.von=m.von;OFF.neuGeladen=true;offZeigen()}
-    if(m.typ==='fehler'){OFF.status='fehler';OFF.fehler=m.text;offZeigen()}});
-  navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(offPruefen)
+    const m=e.data||{},update=!!navigator.serviceWorker.controller;
+    if(m.typ==='grund'){
+      if(update){if(m.n===m.von){OFF.neueVersion=true;offPruefen()}}
+      else{OFF.status='laedt';OFF.n=m.n;OFF.von=m.von;OFF.neuGeladen=true;offZeigen();if(m.n===m.von)offPruefen()}}
+    if(m.typ==='fehler'&&!update){OFF.status='fehler';OFF.fehler=m.text;offZeigen()}});
+  navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});return navigator.serviceWorker.ready}).then(offPruefen)
     .catch(e=>{OFF.status='fehler';OFF.fehler=String(e);offZeigen()})}
 
 /* Einhängepunkt für app.js: Karte auf der Seite „Info" */
