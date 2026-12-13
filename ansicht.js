@@ -123,7 +123,7 @@ function antwort(r,id,von){
   switch(r.art){
     case 'gesperrt':{
       const L=[r.sperrgrund];
-      if(r.hatGegenstand)L.push('P|Du hast etwas dafür dabei. Tippe es unten an und dann noch einmal hier.');
+      if(r.hatGegenstand)L.push('P|Du hast etwas dafür dabei. Tippe es oben links in der Leiste an und dann noch einmal hier.');
       return sprich(L,weiter)}
     case 'ansehen':case 'figur':case 'gegenstand':return sprich(r.lines,weiter);
     case 'raetsel':return loese(r.raetsel,id);
