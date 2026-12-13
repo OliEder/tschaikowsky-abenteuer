@@ -69,7 +69,7 @@ test('aktuell: false, wenn paket.json stimmt, aber die Versionszeile in sw.js wi
 
 test('schreibe: sw.js ohne Versionszeile ist ein Fehler, paket.json entsteht nicht',(t)=>{
   const{root,datei}=werkstatt(t);datei('sw.js','// keine Zeile\n');
-  assert.throws(()=>schreibe(root),/VERSION/);
+  for(const f of[schreibe,aktuell])assert.throws(()=>f(root),(e)=>/VERSION/.test(e.message)&&/nicht gefunden \(genau dieses Format, ohne Leerzeichen\)/.test(e.message)&&!/Merge-Konflikt/.test(e.message));
   keinePaketJson(root);
 });
 
@@ -90,7 +90,7 @@ test('Kommandozeile: unbekanntes Argument Exit 2, kaputtes sw.js Exit 1, --pruef
   let r=lauf('--pruefe');
   assert.equal(r.status,2);assert.match(r.stderr,/Aufruf: npm run paket \| npm run pruefe:paket/);keinePaketJson(root);
   datei('sw.js','// keine Zeile\n');r=lauf();
-  assert.equal(r.status,1);assert.match(r.stderr,/VERSION/);keinePaketJson(root);
+  assert.equal(r.status,1);assert.match(r.stderr,/VERSION/);assert.doesNotMatch(r.stderr,/\n\s+at /);keinePaketJson(root);
   datei('sw.js',SW);r=lauf('--pruefen');
   assert.equal(r.status,1);assert.match(r.stdout,/npm run paket/);
   assert.equal(lauf().status,0);

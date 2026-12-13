@@ -35,7 +35,8 @@ function leseSw(root){ // genau eine Versionszeile, sonst Fehler (z. B. nach ein
   const datei=path.join(root,'sw.js');
   if(!fs.existsSync(datei))throw new Error('fehlt: sw.js');
   const s=fs.readFileSync(datei,'utf8'),z=[...s.matchAll(/^const VERSION='([^']*)';/gm)];
-  if(z.length!==1)throw new Error(`sw.js: die Zeile const VERSION muss genau einmal vorkommen, gefunden ${z.length} (Merge-Konflikt?)`);
+  if(z.length===0)throw new Error(`sw.js: Zeile "const VERSION='…';" nicht gefunden (genau dieses Format, ohne Leerzeichen)`);
+  if(z.length>1)throw new Error(`sw.js: die Zeile const VERSION muss genau einmal vorkommen, gefunden ${z.length} (Merge-Konflikt?)`);
   return{s,version:z[0][1]}}
 
 function schreibe(root){
