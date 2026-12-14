@@ -180,7 +180,9 @@ function pruefeKarte(K,R){
     if(!obj(s)){m('kein Objekt');continue}
     if(!text(s.name))m('name fehlt');
     for(const[n,max]of[['x',BREITE],['y',HOEHE]])if(!zahl(s[n],max))m(n+' muss eine Zahl von 0 bis '+max+' sein');
-    if(!paar(s.einstieg)||!hat((R[s.einstieg[0]]||{}).eingaenge,s.einstieg[1]))m('einstieg '+(Array.isArray(s.einstieg)?s.einstieg.join('.'):s.einstieg)+' fehlt')}
+    if(!paar(s.einstieg)||!hat((R[s.einstieg[0]]||{}).eingaenge,s.einstieg[1]))m('einstieg '+(Array.isArray(s.einstieg)?s.einstieg.join('.'):s.einstieg)+' fehlt');
+    else if(hat(K.raumStation,s.einstieg[0])&&K.raumStation[s.einstieg[0]]!==id)m('einstieg '+s.einstieg.join('.')+' gehört laut raumStation zu '+K.raumStation[s.einstieg[0]])}
+  const vorWegen=f.length;
   K.wege.forEach((w,i)=>{
     if(!(Array.isArray(w)&&w.length===3&&Array.isArray(w[2])))return fe('Weg Nr. '+(i+1)+' muss [von, nach, [Wegpunkte]] sein');
     const[a,b,via]=w,m=t=>fe('Weg '+a+'-'+b+': '+t);
@@ -190,14 +192,13 @@ function pruefeKarte(K,R){
     if(!hat(R,raum))fe('raumStation nennt unbekannten Raum '+raum);
     if(!hat(K.stationen,s))fe('raumStation nennt unbekannte Station '+s)}
   for(const raum of Object.keys(R))if(!hat(K.raumStation,raum))fe('Raum '+raum+' gehört zu keiner Station');
-  if(ids.length&&!f.length){
-    const gut=new Set([ids[0]]),stapel=[ids[0]];
-    while(stapel.length){const s=stapel.pop();for(const[a,b]of K.wege){const t=a===s?b:b===s?a:null;if(t&&!gut.has(t)){gut.add(t);stapel.push(t)}}}
-    for(const id of ids)if(!gut.has(id))fe('Station '+id+' ist von '+ids[0]+' aus nicht erreichbar')}
+  const wegeGueltig=f.length===vorWegen&&Object.values(K.stationen).every(obj); // sonst kann karteWeg nicht rechnen, die Fehler sind schon gemeldet
+  if(ids.length&&wegeGueltig)for(const id of ids)if(!WELT.karteWeg(K,ids[0],id))fe('Station '+id+' ist von '+ids[0]+' aus nicht erreichbar');
   return f}
 
 /* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte (K7), sonst gilt ein Ausgang mit ziel karte als Fehler. */
-function pruefen(R,K,start,extra={}){
+function pruefen(R,K,start,extra){
+  extra=extra||{};
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
   const f=[];
   if(!Array.isArray(K)){f.push('Kombinationen fehlen (K muss eine Liste sein)');K=[]}
@@ -258,9 +259,10 @@ function schritte(z,kz,R,K,wichtig,erreicht,karte){
   for(const a of z.tasche)for(const b of z.tasche)if(a<b)probiere(c=>WELT.kombinieren(c,K,a,b));
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).
+   opt: eine Zahl ist die Obergrenze max der Zustände, ein Objekt {max,karte} gibt zusätzlich die Karte an (der Suchlauf reist dann über sie); ohne Angabe gilt max 50000.
    Mehr als max Zustände: Fehler, nie ein Ergebnis. nie: Orte, die in keinem erreichten Zustand auslösbar waren. */
 function loesbar(R,K,start,ziel,opt=50000){
-  const max=typeof opt==='number'?opt:(opt&&opt.max)||50000,karte=opt&&typeof opt==='object'&&opt.karte||null;
+  const an=opt!==null&&typeof opt==='object'?opt:{max:opt},max=typeof an.max==='number'&&an.max>=0?an.max:50000,karte=an.karte||null;
   const orte=Object.entries(R).flatMap(([rid,r])=>r.orte.map(o=>[WELT.key(rid,o.id),o]));
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
   for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')

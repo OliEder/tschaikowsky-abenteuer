@@ -24,12 +24,13 @@
    Gespräch: ausloesen liefert den Startknoten (start: erster Eintrag, dessen wenn und nicht stimmen). knoten zeigt Zeilen und die sichtbaren Antworten
    (braucht und nicht), waehle wendet eine Antwort an (setzt, gibt; ein gibt kommt je Antwort nur einmal in die Tasche). Die Ansicht merkt sich den Knoten.
    Ein Knoten mit wissen meldet es, bis gelesen() es gesetzt hat; danach zeigt er verweis (sonst seine Zeilen) und wiederholt:true.
-   Karte: karteWeg liefert den Linienzug zwischen zwei Stationen, stationVon die Station eines Raums, reise setzt Raum und Position an den Einstieg einer Station. Ein Ausgang mit ziel:'karte' meldet {art:'karte'} und ändert nichts.
+   Karte: karteWeg liefert den Linienzug zwischen zwei Stationen, stationVon die Station eines Raums, reise setzt Raum und Position an den Einstieg einer Station. Ein Ausgang mit ziel:'karte' meldet {art:'karte',von} und ändert Raum und Position nicht (gibt, flagge, blatt und klaert gelten schon beim Öffnen).
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5;
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+  const eigen=(o,k)=>Object.prototype.hasOwnProperty.call(o,k); // kein Object.hasOwn: ältere iPads
   const klon=z=>JSON.parse(JSON.stringify(z));
   const raumVon=(R,raum)=>{if(!R[raum])throw new Error('Raum fehlt: '+raum);return R[raum]};
   const eingang=(R,raum,e)=>{const p=raumVon(R,raum).eingaenge[e];if(!p)throw new Error('Eingang fehlt: '+key(raum,e));return p.slice()};
@@ -86,7 +87,7 @@ const WELT=(()=>{
   /* Gespräche */
   const sichtbar=(z,a)=>(a.braucht||[]).every(f=>z.flaggen[f])&&!(a.nicht||[]).some(f=>z.flaggen[f]);
   const startKnoten=(z,o)=>(o.start.find(s=>sichtbar(z,{braucht:s.wenn,nicht:s.nicht}))||{}).knoten;
-  const knotenVon=(o,kid)=>einfach(o.knoten)&&Object.prototype.hasOwnProperty.call(o.knoten,kid)?o.knoten[kid]:null;
+  const knotenVon=(o,kid)=>einfach(o.knoten)&&eigen(o.knoten,kid)?o.knoten[kid]:null;
   const keyAntwort=(raum,id,kid,i)=>key(raum,id)+':'+kid+':'+i;
   function knoten(z,R,id,kid){
     const n=knotenVon(ort(R,z.raum,id),kid);
@@ -153,7 +154,9 @@ const WELT=(()=>{
     return{text:h[n],stufe:n}}
 
   /* Karte: Stationen mit Wegen */
-  const istStation=(K,s)=>Object.prototype.hasOwnProperty.call(K.stationen,s);
+  const istStation=(K,s)=>eigen(K.stationen,s);
+  /* Kürzester Weg heißt: die wenigsten Stationen (Breitensuche), nicht die kürzeste Linie. Bei gleich vielen entscheidet die Reihenfolge in K.wege,
+     auch bei zwei Wegen zwischen denselben Stationen. Die Punkte sind Kopien, die Ansicht darf sie ändern. null: Station unbekannt oder nicht verbunden. */
   function karteWeg(K,von,nach){
     if(!istStation(K,von)||!istStation(K,nach))return null;
     const S=K.stationen,pkt=s=>[S[s].x,S[s].y];
@@ -165,8 +168,8 @@ const WELT=(()=>{
     if(!vor.has(nach))return null;
     const kette=[];
     for(let s=nach;vor.get(s);s=vor.get(s)[0])kette.unshift([vor.get(s)[1],s]);
-    return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)])}
-  const stationVon=(K,raum)=>Object.prototype.hasOwnProperty.call(K.raumStation,raum)?K.raumStation[raum]:null;
+    return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)]).map(p=>[...p])}
+  const stationVon=(K,raum)=>eigen(K.raumStation,raum)?K.raumStation[raum]:null;
   function reise(z,R,K,station){
     if(!istStation(K,station))return{ok:false};
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;

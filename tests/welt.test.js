@@ -503,3 +503,32 @@ test('reise: Raum und Position am Einstieg der Station, eine unbekannte Station 
   assert.equal(z.raum,'r2');assert.deepEqual(z.pos,[6,50]);
   assert.deepEqual(WELT.reise(z,R,KT,'x'),{ok:false});assert.equal(z.raum,'r2');
 });
+
+/* K7 Karte, Nachbesserung: Kreis, parallele Wege, "kürzester" heißt wenigste Stationen, Kopien */
+const stationen=(...s)=>Object.fromEntries(s.map(([id,x,y])=>[id,{name:id,x,y,einstieg:['r1','e']}]));
+
+test('karteWeg: bei einem Kreis mit Nebenroute gewinnt der Weg mit den wenigsten Stationen',()=>{
+  const K={stationen:stationen(['a',0,0],['b',1,0],['x',2,0],['y',3,0],['c',4,0]),
+    wege:[['a','b',[]],['a','x',[]],['x','y',[]],['y','c',[]],['b','c',[]]],raumStation:{}};
+  assert.deepEqual(WELT.karteWeg(K,'a','c'),[[0,0],[1,0],[4,0]]);
+  assert.deepEqual(WELT.karteWeg(K,'c','a'),[[4,0],[1,0],[0,0]]);
+});
+
+test('karteWeg: bei zwei parallelen Wegen zwischen denselben Stationen gewinnt der erste in wege',()=>{
+  const K={stationen:stationen(['a',0,0],['b',10,0]),wege:[['a','b',[[5,5]]],['a','b',[[6,6]]]],raumStation:{}};
+  assert.deepEqual(WELT.karteWeg(K,'a','b'),[[0,0],[5,5],[10,0]]);
+  assert.deepEqual(WELT.karteWeg(K,'b','a'),[[10,0],[5,5],[0,0]]);
+});
+
+test('karteWeg: kürzester heißt wenigste Stationen, nicht kürzeste Linie',()=>{
+  const K={stationen:stationen(['a',0,0],['m',5,0],['b',10,0]),
+    wege:[['a','m',[]],['m','b',[]],['a','b',[[5,90]]]],raumStation:{}};
+  assert.deepEqual(WELT.karteWeg(K,'a','b'),[[0,0],[5,90],[10,0]]); // der Umweg über m wäre als Linie viel kürzer
+});
+
+test('karteWeg: gibt Kopien der Wegpunkte zurück, die Kartendaten bleiben unverändert',()=>{
+  const r=WELT.karteWeg(KT,'a','d');
+  assert.notEqual(r[1],KT.wege[0][2][0]);
+  r[1][0]=99;r[3][1]=99;
+  assert.deepEqual(KT.wege[0][2],[[30,14]]);assert.deepEqual(KT.stationen.b,{name:'B',x:50,y:10,einstieg:['r2','e']});
+});
