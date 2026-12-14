@@ -2,12 +2,12 @@
 /* Regeln der Spielwelt, ohne DOM, damit alles in Node testbar ist.
    Daten (R = Räume, K = Kombinationen) kommen aus raeume.js.
    Zustand z: {raum, pos, tasche, flaggen, erledigt, blaetter, stufe, gesehen, zaehler}
-   Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang | gespraech
+   Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang | gespraech | hoeren
    braucht: Flaggen, die gesetzt sein müssen. mit: Gegenstand, der in der Tasche liegt und angetippt (benutzt) werden muss.
    Eine einmal mit "mit" aufgeschlossene Sperre bleibt offen (der Ort steht dann in erledigt).
    Ein Rätsel-Ort mit "mit" wird erst nach geloest erledigt, die Sperre öffnet sich dort also nicht vorzeitig.
    ausloesen, geloest, kombinieren und hinweis ändern z. geloest prüft braucht nicht, das macht ausloesen.
-   wirkung wird bei den wiederholbaren Arten (ansehen, figur, ausgang) bei jedem Antippen erneut angewendet, ist aber idempotent:
+   wirkung wird bei den wiederholbaren Arten (ansehen, figur, ausgang, hoeren) bei jedem Antippen erneut angewendet, ist aber idempotent:
    der Gegenstand gibt kommt nur beim ersten Mal in die Tasche, auch wenn er inzwischen verbraucht wurde.
    Das Ergebnis eines Ausgangs trägt gibt und blatt nicht, die Ansicht vergleicht dafür die Tasche.
    hinweis zählt bei jedem Aufruf die Stufe weiter (außer bei Irrweg und Geständnis), also genau einmal pro Antippen von Pip aufrufen; stufe im Ergebnis zählt ab 0.
@@ -21,12 +21,16 @@
    2. gelernt, aber das Rätsel offen (geklaert:<wissen> fehlt, setzt ein Rätsel mit klaert): die ersten VERWEIS_IMMER Verweise im Spiel immer, danach bei zufall()<VERWEIS_CHANCE,
    3. die nächste noch nicht gezeigte Reaktion, deren wenn und nicht stimmen,
    4. eine allgemeine Antwort aus sonst, zufällig und nie dieselbe wie zuletzt.
-   gesehen (je Ort die gezeigten ids) und zaehler ({verweise, zuletzt}) sind reiner Spielstand und fehlen in alten Ständen; sie werden ergänzt.
+   gesehen (je Ort die gezeigten ids) und zaehler ({verweise, zuletzt, dazu je Name ein Zähler aus zaehle}) sind reiner Spielstand und fehlen in alten Ständen; sie werden ergänzt.
    Reaktionen als Listen von Listen (figur) laufen wie bisher reihum.
    Gespräch: ausloesen liefert den Startknoten (start: erster Eintrag, dessen wenn und nicht stimmen). knoten zeigt Zeilen und die sichtbaren Antworten
    (braucht und nicht), waehle wendet eine Antwort an (setzt, gibt; ein gibt kommt je Antwort nur einmal in die Tasche). Die Ansicht merkt sich den Knoten.
    Ein Knoten mit wissen meldet es, bis gelesen() es gesetzt hat; danach zeigt er verweis (sonst seine Zeilen) und wiederholt:true.
    Karte: karteWeg liefert den Linienzug zwischen zwei Stationen, stationVon die Station eines Raums, reise setzt Raum und Position an den Einstieg einer Station. Ein Ausgang mit ziel:'karte' meldet {art:'karte',von} und ändert Raum und Position nicht (gibt, flagge, blatt und klaert gelten schon beim Öffnen).
+   Hören-Ort (art hoeren, melodie, lines): setzt gehoert:<melodie> und meldet {art:'hoeren',melodie,erstmals,lines}; lines kommen nur beim ersten Hören dieser Melodie
+   (an welchem Ort auch immer). erstmals steuert nur, was die Ansicht zeigt, und ändert keinen Zug im Spiel.
+   notizbuch(z,KAT) ist eine Ansicht auf Flaggen und Katalog, kein eigener Speicher: Melodien (gehoert, erst mit kennt:<id> samt Namen), Gelerntes (gelernt:<id>) und offene Fragen
+   (wenn und nicht des Katalogs); ihre Listen und Noten sind Verweise in den Katalog. Die Flaggen, die nur das Notizbuch liest, zählt pruefung.js nicht als wirksam.
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5;
@@ -51,6 +55,7 @@ const WELT=(()=>{
   function wirkung(z,raum,o){
     if(o.gibt&&!z.erledigt[key(raum,o.id)]&&!z.tasche.includes(o.gibt))z.tasche.push(o.gibt);
     if(o.flagge)z.flaggen[o.flagge]=true;
+    if(o.art==='hoeren'&&o.melodie)z.flaggen['gehoert:'+o.melodie]=true;
     if(o.blatt&&!z.blaetter.includes(o.blatt))z.blaetter.push(o.blatt);
     for(const w of o.klaert||[])z.flaggen['geklaert:'+w]=true;
     z.erledigt[key(raum,o.id)]=true}
@@ -107,6 +112,17 @@ const WELT=(()=>{
     return{ok:true,weiter:a.weiter||null,ende:!!a.ende}}
   /* Das Kind hat das Wissen bis zum Ende gelesen (die Ansicht ruft das nach der letzten Zeile auf). */
   const gelesen=(z,wissen)=>{z.flaggen['gelernt:'+wissen]=true};
+  /* Zähler im Spielstand (zaehler); fehlende oder kaputte Werte beginnen bei 0 */
+  const zaehle=(z,name)=>{merke(z);z.zaehler[name]=(Number.isFinite(z.zaehler[name])?z.zaehler[name]:0)+1;return z.zaehler[name]};
+  /* Notizbuch: eine Ansicht auf Flaggen und Katalog, kein eigener Speicher */
+  function notizbuch(z,KAT){
+    const f=n=>!!z.flaggen[n],ok=x=>(x.wenn||[]).every(f)&&!(x.nicht||[]).some(f);
+    const melodien=Object.entries(KAT.melodien||{}).filter(([id])=>f('gehoert:'+id)).map(([id,m])=>{
+      const benannt=f('kennt:'+id);
+      return{id,name:benannt?m.name:null,titel:benannt?m.name:'Eine Melodie '+(m.fundort||'unterwegs'),ausschnitt:m.ausschnitt,summen:m.summen,takt:m.takt,noten:m.noten}});
+    const gelernt=Object.entries(KAT.wissen||{}).filter(([id])=>f('gelernt:'+id)).map(([id,w])=>({id,text:w.text,zusatz:!!w.zusatz}));
+    const fragen=(KAT.fragen||[]).filter(ok).map(q=>({id:q.id,text:q.text}));
+    return{melodien,gelernt,fragen}}
 
   /* Tippen auf einen Ort. benutzt = in der Leiste gewählter Gegenstand oder null. */
   function ausloesen(z,R,id,benutzt=null,zufall=Math.random){
@@ -120,6 +136,7 @@ const WELT=(()=>{
         const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
         return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
       case 'gespraech':wirkung(z,raum,o);return{art:'gespraech',ort:id,knoten:startKnoten(z,o)};
+      case 'hoeren':{const erstmals=!z.flaggen['gehoert:'+o.melodie];wirkung(z,raum,o);return{art:'hoeren',melodie:o.melodie,erstmals,lines:erstmals?(o.lines||[]):[]}}
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
         wirkung(z,raum,o);return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.lines||[]};
@@ -188,6 +205,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,ort,ausloesen,geloest,gelesen,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zustand};
+  return{neu,klon,ort,ausloesen,geloest,gelesen,zaehle,notizbuch,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

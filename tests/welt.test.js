@@ -616,3 +616,129 @@ test('Irrweg: das Geständnis kommt auch in einem anderen Raum',()=>{
   assert.deepEqual(WELT.hinweis(z,R,[],()=>0.1),{text:'P|x1',stufe:0});
   z.raum='a';assert.equal(WELT.hinweis(z,R,[],()=>0.1).text,'P|h1'); // zurück im Raum a: Irrweg und Geständnis haben keine Stufe verbraucht, kein zweites Geständnis
 });
+
+/* K9 Hören, Zähler, Notizbuch */
+const KAT_T={
+  melodien:{marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2]],aehnlich:[]}},
+  wissen:{jahr1892:{text:'Es ist das Jahr 1892.'},zar:{text:'Bis 1917 gab es einen Zaren.',zusatz:true}},
+  fragen:[{id:'f1',text:'Was war das für eine Melodie?',wenn:['gehoert:marsch'],nicht:['kennt:marsch']}]};
+
+test('Hören-Ort: setzt gehoert, meldet die Melodie, Zeilen nur beim ersten Mal',()=>{
+  const{R,z}=ortWelt({art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.']});
+  assert.deepEqual(tipp(z,R),{art:'hoeren',melodie:'marsch',erstmals:true,lines:['E|Eine Drehorgel.']});
+  assert.equal(z.flaggen['gehoert:marsch'],true);
+  assert.deepEqual(tipp(z,R),{art:'hoeren',melodie:'marsch',erstmals:false,lines:[]});
+});
+
+test('Hören-Ort: gesperrt bleibt gesperrt, ohne gehoert und ohne erstmals zu verbrauchen',()=>{
+  const{R,z}=ortWelt({art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.'],braucht:['offen'],sperrgrund:'P|Noch nicht.'});
+  assert.equal(tipp(z,R).art,'gesperrt');
+  assert.equal(z.flaggen['gehoert:marsch'],undefined);
+  z.flaggen.offen=true;
+  assert.equal(tipp(z,R).erstmals,true);
+});
+
+test('Hören-Ort: gehoert gilt je Melodie, ein zweiter Ort derselben Melodie ist nicht mehr der erste',()=>{
+  const{R,z}=ortWelt({art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.']},[{id:'spieluhr',art:'hoeren',x:50,y:50,cap:'Spieluhr',melodie:'marsch',lines:['E|Eine Spieluhr.']},{id:'dose',art:'hoeren',x:60,y:50,cap:'Dose',melodie:'walzer',lines:['E|Eine Dose.']}]);
+  tipp(z,R);
+  assert.equal(WELT.ausloesen(z,R,'spieluhr').erstmals,false);
+  assert.deepEqual(WELT.ausloesen(z,R,'dose'),{art:'hoeren',melodie:'walzer',erstmals:true,lines:['E|Eine Dose.']});
+  assert.equal(z.flaggen['gehoert:walzer'],true);
+});
+
+test('Hören-Ort: flagge und gibt gelten wie bei anderen Orten, der Gegenstand kommt nur einmal',()=>{
+  const{R,z}=ortWelt({art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.'],flagge:'orgel',gibt:'kurbel'});
+  tipp(z,R);tipp(z,R);
+  assert.equal(z.flaggen.orgel,true);assert.deepEqual(z.tasche,['kurbel']);assert.equal(z.erledigt['a.k'],true);
+  z.tasche=[];tipp(z,R);assert.deepEqual(z.tasche,[]); // verbraucht und erledigt: kommt nicht wieder
+});
+
+test('Hören-Ort: zeilenVon führt die Zeilen des Orts auf (sie brauchen eine Aufnahme)',()=>{
+  assert.deepEqual(WELT.zeilenVon({id:'orgel',art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.','P|Hör mal!']}),['E|Eine Drehorgel.','P|Hör mal!']);
+});
+
+test('zaehle: zählt je Name und ergänzt fehlende oder kaputte Zähler',()=>{
+  const{z}=ortWelt({});
+  assert.deepEqual([WELT.zaehle(z,'eintraege'),WELT.zaehle(z,'eintraege'),WELT.zaehle(z,'andere')],[1,2,1]);
+  z.zaehler=null;assert.equal(WELT.zaehle(z,'eintraege'),1);
+  z.zaehler={verweise:'x',zuletzt:{},eintraege:'viele'};assert.equal(WELT.zaehle(z,'eintraege'),1);
+});
+
+test('zaehle: alte Stände ohne zaehler laufen weiter, die übrigen Zähler bleiben heil',()=>{
+  const{z}=ortWelt({});
+  delete z.zaehler;
+  assert.equal(WELT.zaehle(z,'eintraege'),1);
+  assert.deepEqual(z.zaehler,{verweise:0,zuletzt:{},eintraege:1});
+  z.zaehler.verweise=2;z.zaehler.zuletzt={'a.k':1};
+  WELT.zaehle(z,'eintraege');
+  assert.deepEqual(z.zaehler,{verweise:2,zuletzt:{'a.k':1},eintraege:2}); // zählt nur den genannten Zähler
+  z.zaehler={eintraege:null};assert.equal(WELT.zaehle(z,'eintraege'),1);
+  z.zaehler={eintraege:undefined};assert.equal(WELT.zaehle(z,'eintraege'),1);
+  z.zaehler={eintraege:NaN};assert.equal(WELT.zaehle(z,'eintraege'),1);
+  z.zaehler={eintraege:Infinity};assert.equal(WELT.zaehle(z,'eintraege'),1);
+});
+
+test('notizbuch: Melodien erst ohne Namen, dann mit Namen; Gelerntes; offene Fragen verschwinden',()=>{
+  const{z}=ortWelt({});
+  assert.deepEqual(WELT.notizbuch(z,KAT_T),{melodien:[],gelernt:[],fragen:[]});
+  z.flaggen['gehoert:marsch']=true;
+  let n=WELT.notizbuch(z,KAT_T);
+  assert.deepEqual(n.melodien.map(m=>[m.id,m.name,m.titel]),[['marsch',null,'Eine Melodie vom Weihnachtsmarkt']]);
+  assert.deepEqual(n.fragen,[{id:'f1',text:'Was war das für eine Melodie?'}]);
+  z.flaggen['kennt:marsch']=true;z.flaggen['gelernt:jahr1892']=true;z.flaggen['gelernt:zar']=true;
+  n=WELT.notizbuch(z,KAT_T);
+  assert.deepEqual(n.melodien.map(m=>[m.name,m.titel]),[['Marsch','Marsch']]);
+  assert.deepEqual(n.gelernt,[{id:'jahr1892',text:'Es ist das Jahr 1892.',zusatz:false},{id:'zar',text:'Bis 1917 gab es einen Zaren.',zusatz:true}]);
+  assert.deepEqual(n.fragen,[]);
+});
+
+test('notizbuch: eine Melodie trägt Ausschnitt, Summen, Takt und Noten für die Ansicht',()=>{
+  const{z}=ortWelt({});z.flaggen['gehoert:marsch']=true;
+  const m=WELT.notizbuch(z,KAT_T).melodien[0];
+  assert.deepEqual(m,{id:'marsch',name:null,titel:'Eine Melodie vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2]]});
+});
+
+test('notizbuch: der Name allein genügt nicht, die Melodie muss auch gehört sein',()=>{
+  const{z}=ortWelt({});z.flaggen['kennt:marsch']=true;
+  assert.deepEqual(WELT.notizbuch(z,KAT_T).melodien,[]);
+});
+
+test('notizbuch: Wissen ohne gelernt fehlt, gelernt ohne Katalogeintrag ist kein Eintrag',()=>{
+  const{z}=ortWelt({});
+  z.flaggen['gelernt:zar']=true;z.flaggen['gelernt:unbekannt']=true;
+  assert.deepEqual(WELT.notizbuch(z,KAT_T).gelernt.map(w=>w.id),['zar']);
+});
+
+test('notizbuch: Melodien und Wissen stehen in der Reihenfolge des Katalogs',()=>{
+  const{z}=ortWelt({});
+  const kat={melodien:{b:{name:'B',fundort:'x'},a:{name:'A',fundort:'y'}},wissen:{w2:{text:'zwei'},w1:{text:'eins'}},fragen:[]};
+  for(const f of['gehoert:a','gehoert:b','gelernt:w1','gelernt:w2'])z.flaggen[f]=true;
+  const n=WELT.notizbuch(z,kat);
+  assert.deepEqual(n.melodien.map(m=>m.id),['b','a']);assert.deepEqual(n.gelernt.map(w=>w.id),['w2','w1']);
+});
+
+test('notizbuch: Fragen brauchen alle wenn, keine nicht-Flagge, und ohne Bedingung stehen sie immer da',()=>{
+  const{z}=ortWelt({});
+  const kat={melodien:{},wissen:{},fragen:[{id:'immer',text:'Immer?'},{id:'zwei',text:'Zwei?',wenn:['a','b']},{id:'ohne',text:'Ohne?',wenn:['a'],nicht:['x','y']}]};
+  assert.deepEqual(WELT.notizbuch(z,kat).fragen.map(q=>q.id),['immer']);
+  z.flaggen.a=true;
+  assert.deepEqual(WELT.notizbuch(z,kat).fragen.map(q=>q.id),['immer','ohne']); // zwei braucht noch b
+  z.flaggen.b=true;
+  assert.deepEqual(WELT.notizbuch(z,kat).fragen.map(q=>q.id),['immer','zwei','ohne']);
+  z.flaggen.y=true; // eine einzige nicht-Flagge genügt
+  assert.deepEqual(WELT.notizbuch(z,kat).fragen.map(q=>q.id),['immer','zwei']);
+});
+
+test('notizbuch: ohne Abschnitte im Katalog ist es leer, die Melodie ohne fundort heißt „unterwegs“, der Zustand bleibt unverändert',()=>{
+  const{z}=ortWelt({});z.flaggen['gehoert:x']=true;
+  const vorher=JSON.stringify(z);
+  assert.deepEqual(WELT.notizbuch(z,{}),{melodien:[],gelernt:[],fragen:[]});
+  assert.equal(WELT.notizbuch(z,{melodien:{x:{name:'X'}}}).melodien[0].titel,'Eine Melodie unterwegs');
+  assert.equal(JSON.stringify(z),vorher);
+});
+
+test('Hören-Ort: nur ein Ort der Art hoeren setzt gehoert, ein Feld melodie an einem anderen Ort ändert nichts',()=>{
+  const{R,z}=ortWelt({art:'ansehen',melodie:'marsch',lines:['E|Ein Bild.']});
+  assert.equal(tipp(z,R).art,'ansehen');
+  assert.deepEqual(z.flaggen,{});
+});

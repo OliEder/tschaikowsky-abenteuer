@@ -633,3 +633,242 @@ test('texte: Irrweg und Geständnis sind gesprochene Sätze, die eine Aufnahme b
   const t=PRUEFUNG.texte(irreOk().a);
   assert.ok(t.includes('Schau mal aufs Bild!')&&t.includes('Das war ein Scherz.'),t.join('|'));
 });
+
+/* K9 Hören-Orte und Katalog. Die Noten sind Testdaten, nicht die echten Melodien. */
+const katOk=()=>({
+  melodien:{
+    marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2],['e5',2],['g5',2],['e5',2]],aehnlich:[]},
+    walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'nk/walzer',summen:'mel/walzer-summen',takt:'3/4',noten:[['g4',1],['a4',1],['b4',2],['d5',2]],aehnlich:['marsch']}},
+  wissen:{jahr:{text:'Es ist das Jahr 1892.'},zar:{text:'Bis 1917 gab es einen Zaren.',zusatz:true}},
+  fragen:[{id:'f1',text:'Was war das für eine Melodie?',wenn:['gehoert:marsch'],nicht:['offen']}]});
+const hoerWelt=()=>{const R=welt();R.a.orte.push({id:'orgel',art:'hoeren',x:50,y:50,cap:'Drehorgel',melodie:'marsch',lines:['E|Eine Drehorgel spielt.']});return R};
+const orgelIn=R=>R.a.orte.find(o=>o.id==='orgel');
+const marschIn=E=>E.katalog.melodien.marsch;
+const HOERFAELLE=[
+ ['Hören-Ort ohne melodie',(R,E)=>{delete orgelIn(R).melodie},'a.orgel: melodie fehlt'],
+ ['Hören-Ort ohne lines',(R,E)=>{delete orgelIn(R).lines},'a.orgel: lines fehlt (Pflicht bei hoeren)'],
+ ['Hören-Ort mit unbekannter Melodie',(R,E)=>{orgelIn(R).melodie='nirgends'},'a.orgel: unbekannte Melodie nirgends'],
+ ['Melodie ohne name',(R,E)=>{E.katalog.melodien.marsch.name=''},'Katalog: Melodie marsch: name fehlt'],
+ ['Melodie ohne summen',(R,E)=>{delete E.katalog.melodien.marsch.summen},'Katalog: Melodie marsch: summen fehlt'],
+ ['takt kaputt',(R,E)=>{E.katalog.melodien.marsch.takt='vier'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['zu wenige Noten',(R,E)=>{E.katalog.melodien.marsch.noten=[['c5',2]]},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
+ ['Ton ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['h5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton h5'],
+ ['Ton zu hoch (nur bis c6)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['d6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton d6'],
+ ['Ton zu tief (ab c4)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['b3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton b3'],
+ ['Dauer ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['e5',5]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 5'],
+ ['Noten füllen keine ganzen Takte',(R,E)=>{E.katalog.melodien.marsch.noten[0]=['c5',1]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (7 Achtel, Takt 4/4)'],
+ ['aehnlich unbekannt',(R,E)=>{E.katalog.melodien.marsch.aehnlich=['x']},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie x'],
+ ['Wissen ohne text',(R,E)=>{E.katalog.wissen.jahr.text=''},'Katalog: Wissen jahr: text fehlt'],
+ ['Frage ohne text',(R,E)=>{E.katalog.fragen[0].text=''},'Katalog: Frage f1: text fehlt'],
+ ['Frage mit unbekannter Flagge',(R,E)=>{E.katalog.fragen[0].wenn=['gibt_es_nicht']},'Katalog: Frage f1: unbekannte Flagge gibt_es_nicht'],
+];
+test('prüfen: ein Hören-Ort und ein gültiger Katalog ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:katOk()}),[]);
+});
+for(const[wer,aendere,meldung]of HOERFAELLE)test('prüfen: '+wer,()=>{
+  const R=hoerWelt(),E={katalog:katOk()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+/* Randfälle: fehlende Felder, falsche Typen, Lücken, unbekannte Verweise */
+const RANDFAELLE=[
+ ['Hören-Ort mit leerer lines-Liste',(R,E)=>{orgelIn(R).lines=[]},'a.orgel: lines fehlt (Pflicht bei hoeren)'],
+ ['Hören-Ort mit lines als Text',(R,E)=>{orgelIn(R).lines='E|Eine Drehorgel spielt.'},'a.orgel: lines muss eine Liste sein'],
+ ['Hören-Ort mit melodie als Zahl',(R,E)=>{orgelIn(R).melodie=5},'a.orgel: melodie fehlt'],
+ ['Hören-Ort mit leerer melodie',(R,E)=>{orgelIn(R).melodie='  '},'a.orgel: melodie fehlt'],
+ ['Hören-Ort mit Zeile ohne Sprecher',(R,E)=>{orgelIn(R).lines=['Eine Drehorgel spielt.']},'a.orgel: Zeile ohne gültigen Sprecher: Eine Drehorgel spielt.'],
+ ['Hören-Ort mit unbekanntem Sprecher',(R,E)=>{orgelIn(R).lines=['X|Eine Drehorgel spielt.']},'a.orgel: Zeile ohne gültigen Sprecher: X|Eine Drehorgel spielt.'],
+ ['Katalog ohne Abschnitte',(R,E)=>{E.katalog={}},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Katalog ohne fragen',(R,E)=>{delete E.katalog.fragen},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Katalog mit fragen als Objekt',(R,E)=>{E.katalog.fragen={}},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Katalog als Text',(R,E)=>{E.katalog='Katalog'},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Melodie null',(R,E)=>{E.katalog.melodien.marsch=null},'Katalog: Melodie marsch: kein Objekt'],
+ ['Melodie als Text',(R,E)=>{E.katalog.melodien.marsch='Marsch'},'Katalog: Melodie marsch: kein Objekt'],
+ ['Melodie ohne fundort',(R,E)=>{delete marschIn(E).fundort},'Katalog: Melodie marsch: fundort fehlt'],
+ ['Melodie ohne ausschnitt',(R,E)=>{marschIn(E).ausschnitt=7},'Katalog: Melodie marsch: ausschnitt fehlt'],
+ ['Melodie ohne takt',(R,E)=>{delete marschIn(E).takt},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Nenner 0',(R,E)=>{marschIn(E).takt='4/0'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Zähler 0',(R,E)=>{marschIn(E).takt='0/4'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Nenner 1',(R,E)=>{marschIn(E).takt='4/1'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Nenner 16',(R,E)=>{marschIn(E).takt='4/16'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Nenner 3',(R,E)=>{marschIn(E).takt='4/3'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt als Zahl',(R,E)=>{marschIn(E).takt=4},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Text davor',(R,E)=>{marschIn(E).takt='Takt 4/4'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Text dahinter',(R,E)=>{marschIn(E).takt='4/4 Takt'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['noten fehlen',(R,E)=>{delete marschIn(E).noten},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
+ ['noten als Text',(R,E)=>{marschIn(E).noten='c5 e5 g5 e5'},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
+ ['drei Noten genügen nicht',(R,E)=>{marschIn(E).noten.pop()},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
+ ['Note null (Lücke)',(R,E)=>{marschIn(E).noten[1]=null},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Note als Text',(R,E)=>{marschIn(E).noten[1]='e5'},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Note mit nur einem Wert',(R,E)=>{marschIn(E).noten[1]=['e5']},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Note mit drei Werten',(R,E)=>{marschIn(E).noten[1]=['e5',2,1]},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Lücke in noten (kein Eintrag)',(R,E)=>{delete marschIn(E).noten[2]},'Katalog: Melodie marsch: Note 3 muss [Ton, Dauer] sein'],
+ ['Ton als Zahl',(R,E)=>{marschIn(E).noten[1]=[5,2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton 5'],
+ ['Ton mit Großbuchstaben',(R,E)=>{marschIn(E).noten[1]=['E5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton E5'],
+ ['Ton mit Kreuz über c6',(R,E)=>{marschIn(E).noten[1]=['c#6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c#6'],
+ ['Ton in der Oktave 3',(R,E)=>{marschIn(E).noten[1]=['c3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c3'],
+ ['Ton in der Oktave 7',(R,E)=>{marschIn(E).noten[1]=['c7',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c7'],
+ ['Ton mit Text davor',(R,E)=>{marschIn(E).noten[1]=['xe5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton xe5'],
+ ['Ton mit Text dahinter',(R,E)=>{marschIn(E).noten[1]=['e5x',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e5x'],
+ ['Ton mit zwei Oktavziffern',(R,E)=>{marschIn(E).noten[1]=['e45',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e45'],
+ ['Ton als Liste',(R,E)=>{marschIn(E).noten[1]=[['e5'],2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e5'],
+ ['Ton ohne Oktave',(R,E)=>{marschIn(E).noten[1]=['e',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e'],
+ ['Dauer als Text',(R,E)=>{marschIn(E).noten[1]=['e5','2']},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 2'],
+ ['Dauer 0',(R,E)=>{marschIn(E).noten[1]=['e5',0]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 0'],
+ ['Dauer 7',(R,E)=>{marschIn(E).noten[1]=['e5',7]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 7'],
+ ['Dauer 16',(R,E)=>{marschIn(E).noten[1]=['e5',16]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 16'],
+ ['Dauer fehlt (undefined)',(R,E)=>{marschIn(E).noten[1]=['e5',undefined]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer undefined'],
+ ['halber 4/4-Takt',(R,E)=>{marschIn(E).noten=[['c5',1],['d5',1],['e5',1],['f5',1]]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (4 Achtel, Takt 4/4)'],
+ ['anderthalb 4/4-Takte',(R,E)=>{marschIn(E).noten=[['c5',4],['d5',4],['e5',2],['f5',2]]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (12 Achtel, Takt 4/4)'],
+ ['Walzer füllt keinen ganzen 3/4-Takt',(R,E)=>{E.katalog.melodien.walzer.noten[0]=['g4',2]},'Katalog: Melodie walzer: Noten füllen keine ganzen Takte (7 Achtel, Takt 3/4)'],
+ ['Marsch mit zu langer Dauer füllt keine ganzen Takte',(R,E)=>{marschIn(E).noten[0]=['c5',3]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (9 Achtel, Takt 4/4)'],
+ ['aehnlich fehlt',(R,E)=>{delete marschIn(E).aehnlich},'Katalog: Melodie marsch: aehnlich muss eine Liste sein'],
+ ['aehnlich als Text',(R,E)=>{marschIn(E).aehnlich='walzer'},'Katalog: Melodie marsch: aehnlich muss eine Liste sein'],
+ ['aehnlich nennt eine Zahl',(R,E)=>{marschIn(E).aehnlich=[5]},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie 5'],
+ ['aehnlich nennt die Melodie selbst',(R,E)=>{marschIn(E).aehnlich=['marsch']},'Katalog: Melodie marsch: aehnlich nennt die Melodie selbst'],
+ ['aehnlich nennt eine Eigenschaft von Object (toString)',(R,E)=>{marschIn(E).aehnlich=['toString']},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie toString'],
+ ['Hören-Ort nennt eine Eigenschaft von Object (constructor)',(R,E)=>{orgelIn(R).melodie='constructor'},'a.orgel: unbekannte Melodie constructor'],
+ ['aehnlich mit Lücke',(R,E)=>{marschIn(E).aehnlich=[undefined]},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie undefined'],
+ ['Wissen null',(R,E)=>{E.katalog.wissen.jahr=null},'Katalog: Wissen jahr: text fehlt'],
+ ['Wissen mit text als Zahl',(R,E)=>{E.katalog.wissen.jahr.text=1892},'Katalog: Wissen jahr: text fehlt'],
+ ['Wissen mit zusatz als Text',(R,E)=>{E.katalog.wissen.zar.zusatz='ja'},'Katalog: Wissen zar: zusatz muss true oder false sein'],
+ ['Frage null (Lücke)',(R,E)=>{E.katalog.fragen.unshift(null)},'Katalog: Frage Nr. 1: id fehlt'],
+ ['Frage ohne id',(R,E)=>{delete E.katalog.fragen[0].id},'Katalog: Frage Nr. 1: id fehlt'],
+ ['Frage mit doppelter id',(R,E)=>{E.katalog.fragen.push({...E.katalog.fragen[0]})},'Katalog: Frage f1: doppelte id'],
+ ['Frage mit wenn als Text',(R,E)=>{E.katalog.fragen[0].wenn='gehoert:marsch'},'Katalog: Frage f1: wenn muss eine Liste von Flaggen sein'],
+ ['Frage als Lücke (kein Eintrag)',(R,E)=>{E.katalog.fragen=[,]},'Katalog: Frage Nr. 1: id fehlt'],
+ ['Frage mit Lücke in wenn',(R,E)=>{E.katalog.fragen[0].wenn=[,'gehoert:marsch']},'Katalog: Frage f1: wenn muss eine Liste von Flaggen sein'],
+ ['Frage ohne id mit unbekannter Flagge',(R,E)=>{const q=E.katalog.fragen[0];delete q.id;q.wenn=['gibt_es_nicht']},'Katalog: Frage Nr. 1: unbekannte Flagge gibt_es_nicht'],
+ ['Katalog ohne melodien',(R,E)=>{delete E.katalog.melodien},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Katalog ohne wissen',(R,E)=>{delete E.katalog.wissen},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Frage mit nicht als Text',(R,E)=>{E.katalog.fragen[0].nicht='offen'},'Katalog: Frage f1: nicht muss eine Liste von Flaggen sein'],
+ ['Frage mit Zahl in wenn',(R,E)=>{E.katalog.fragen[0].wenn=['gehoert:marsch',5]},'Katalog: Frage f1: wenn muss eine Liste von Flaggen sein'],
+ ['Frage mit unbekannter Flagge in nicht',(R,E)=>{E.katalog.fragen[0].nicht=['gibt_es_nicht']},'Katalog: Frage f1: unbekannte Flagge gibt_es_nicht'],
+ ['gehoert gibt es nur für Melodien mit Hören-Ort',(R,E)=>{E.katalog.fragen[0].wenn=['gehoert:walzer']},'Katalog: Frage f1: unbekannte Flagge gehoert:walzer'],
+ ['gehoert gibt es nicht durch ein bloßes Feld melodie an einem anderen Ort',(R,E)=>{R.a.orte=R.a.orte.filter(o=>o.id!=='orgel');R.a.orte.push({id:'bild',art:'ansehen',x:1,y:1,cap:'Bild',melodie:'marsch',lines:['E|Ein Bild.']})},'Katalog: Frage f1: unbekannte Flagge gehoert:marsch'],
+ ['gehoert:undefined gibt es nicht, auch wenn ein Hören-Ort keine melodie hat',(R,E)=>{delete orgelIn(R).melodie;E.katalog.fragen[0].wenn=['gehoert:undefined']},'Katalog: Frage f1: unbekannte Flagge gehoert:undefined'],
+ ['Frage braucht gehoert, aber der Hören-Ort fehlt',(R,E)=>{R.a.orte=R.a.orte.filter(o=>o.id!=='orgel')},'Katalog: Frage f1: unbekannte Flagge gehoert:marsch'],
+];
+for(const[wer,aendere,meldung]of RANDFAELLE)test('prüfen: Randfall, '+wer,()=>{
+  const R=hoerWelt(),E={katalog:katOk()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: ein Hören-Ort ohne übergebenen Katalog ist ein Fehler, ohne Hören-Ort braucht es keinen',()=>{
+  hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START),'a.orgel: art hoeren, aber kein Katalog übergeben');
+  hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:null}),'a.orgel: art hoeren, aber kein Katalog übergeben');
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START),[]);
+});
+
+test('prüfen: zwei Hören-Orte mit gleicher id in verschiedenen Räumen prüft jeder für sich',()=>{
+  const R=hoerWelt(),E={katalog:katOk()};
+  R.b.orte.push({id:'orgel',art:'hoeren',x:20,y:20,cap:'Spieluhr',melodie:'walzer',lines:['E|Eine Spieluhr.']});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+  R.b.orte.find(o=>o.id==='orgel').melodie='nirgends';
+  const f=PRUEFUNG.pruefen(R,KOMBI,START,E);
+  hat(f,'b.orgel: unbekannte Melodie nirgends');
+  assert.ok(!f.some(m=>m.startsWith('a.orgel')),f.join('\n'));
+});
+
+test('prüfen: ein zweiter Hören-Ort derselben Melodie ist in Ordnung, gehoert:<melodie> ist dann bekannt',()=>{
+  const R=hoerWelt(),E={katalog:katOk()};
+  R.b.orte.push({id:'spieluhr',art:'hoeren',x:20,y:20,cap:'Spieluhr',melodie:'walzer',lines:['E|Eine Spieluhr.']});
+  E.katalog.fragen.push({id:'f2',text:'Wie heißt die Spieluhr-Melodie?',wenn:['gehoert:walzer'],nicht:[]});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+});
+
+test('prüfen: gültige Töne von c4 bis c6 samt Vorzeichen und gültige Takte',()=>{
+  const E={katalog:katOk()};
+  E.katalog.melodien.marsch.noten=[['c4',2],['f#5',2],['bb4',2],['c6',2]];
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  E.katalog.melodien.marsch.noten=[['c4',4],['d4',4],['e4',2],['f4',2],['g4',4]]; // zwei 4/4-Takte
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  Object.assign(E.katalog.melodien.marsch,{takt:'6/8',noten:[['c5',3],['d5',3],['e5',6],['c5',6]]}); // zwei 6/8-Takte (je 6 Achtel)
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  Object.assign(E.katalog.melodien.marsch,{takt:'2/4',noten:[['c5',2],['d5',2],['e5',2],['f5',2]]}); // zwei 2/4-Takte
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+});
+
+test('prüfen: eine Frage ohne Bedingung ist erlaubt, ebenso ein Katalog ohne Wissen und Fragen',()=>{
+  const E={katalog:katOk()};
+  delete E.katalog.fragen[0].wenn;delete E.katalog.fragen[0].nicht;
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  E.katalog.wissen={};E.katalog.fragen=[];
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+});
+
+test('prüfen: ein falscher Ton oder eine falsche Dauer erzeugt keine Folgefehler zu den Takten',()=>{
+  const E={katalog:katOk()};
+  E.katalog.melodien.marsch.noten[1]=['e5',5];
+  const f=PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E);
+  assert.deepEqual(f,['Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 5']);
+});
+
+test('prüfen: Fehler im Katalog erscheinen alle, nicht nur der erste',()=>{
+  const E={katalog:katOk()};
+  marschIn(E).name='';marschIn(E).noten[0]=null;E.katalog.wissen.jahr.text='';E.katalog.fragen[0].text='';
+  const f=PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E);
+  for(const m of['Melodie marsch: name fehlt','Melodie marsch: Note 1 muss [Ton, Dauer] sein','Wissen jahr: text fehlt','Frage f1: text fehlt'])
+    assert.ok(f.some(x=>x.includes(m)),'fehlt: '+m+'\n'+f.join('\n'));
+});
+
+test('prüfen: eine Lücke in orte macht beim Hören-Ort keinen Absturz',()=>{
+  const R=hoerWelt();R.a.orte.push(null);
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katOk()}),['a.#4: Ort ist kein Objekt']);
+});
+
+test('texte: die Zeilen eines Hören-Orts sind gesprochene Sätze, die eine Aufnahme brauchen',()=>{
+  assert.ok(PRUEFUNG.texte(hoerWelt().a).includes('Eine Drehorgel spielt.'));
+});
+
+/* K9 Suchlauf: gehoert:<melodie> ist wirksam, wenn eine Bedingung es liest, und sonst frei */
+test('Suchlauf: ein Tor, das gehoert:<melodie> braucht, öffnet sich erst nach dem Hören',()=>{
+  const S={raum:'a',eingang:'start'},E={katalog:katOk()};E.katalog.fragen[0].nicht=[]; // die Flagge offen gibt es in dieser kleinen Welt nicht
+  const hoeren={id:'orgel',art:'hoeren',x:20,y:50,cap:'Drehorgel',melodie:'marsch',lines:['E|Eine Drehorgel spielt.']};
+  const R=raumAB([hoeren,tor(['gehoert:marsch'])]);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S,E),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);assert.deepEqual(r.sackgassen,[]);
+  assert.equal(r.zustaende,3); // vorm Hören, nach dem Hören (gehoert zählt, weil das Tor es braucht), in b
+});
+
+test('Suchlauf: ein Tor, das gehoert:<melodie> braucht, ohne Hören-Ort ist ein Datenfehler',()=>{
+  const S={raum:'a',eingang:'start'};
+  hat(PRUEFUNG.pruefen(raumAB([tor(['gehoert:marsch'])]),[],S,{katalog:katOk()}),'a.tor: unbekannte Flagge gehoert:marsch');
+});
+
+test('Suchlauf: gehoert:<melodie> ohne Bedingung vermehrt die Zustände nicht, auch nicht mit einer Katalogfrage dazu (frei, K9)',()=>{
+  const S={raum:'a',eingang:'start'},E={katalog:katOk()};E.katalog.fragen[0].nicht=[]; // die Flagge offen gibt es in dieser kleinen Welt nicht
+  const hoeren={id:'orgel',art:'hoeren',x:20,y:50,cap:'Drehorgel',melodie:'marsch',lines:['E|Eine Drehorgel spielt.']};
+  const mit=raumAB([hoeren,tor([])]),ohne=raumAB([tor([])]);
+  assert.deepEqual(PRUEFUNG.pruefen(mit,[],S,E),[]);
+  const a=PRUEFUNG.loesbar(mit,[],S,z=>z.raum==='b'),b=PRUEFUNG.loesbar(ohne,[],S,z=>z.raum==='b');
+  assert.equal(a.zustaende,b.zustaende);assert.deepEqual(a.nie,[]);
+  assert.deepEqual(a.sackgassen,[]);
+});
+
+/* Genau diese Meldungen und keine Folgefehler */
+const GENAU=[
+ ['Hören-Ort ohne melodie',(R,E)=>{delete orgelIn(R).melodie;E.katalog.fragen=[]},['a.orgel: melodie fehlt']],
+ ['Hören-Ort mit melodie als Zahl',(R,E)=>{orgelIn(R).melodie=7;E.katalog.fragen=[]},['a.orgel: melodie fehlt']],
+ ['Katalog ohne Abschnitte',(R,E)=>{E.katalog={}},['Katalog: melodien, wissen und fragen fehlen']],
+ ['Katalog ohne melodien',(R,E)=>{delete E.katalog.melodien},['Katalog: melodien, wissen und fragen fehlen']],
+ ['Note als null',(R,E)=>{marschIn(E).noten[1]=null},['Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein']],
+ ['Ton ungültig',(R,E)=>{marschIn(E).noten[1]=['h5',2]},['Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton h5']],
+ ['Frage mit Zahl in wenn',(R,E)=>{E.katalog.fragen[0].wenn=['gehoert:marsch',5]},['Katalog: Frage f1: wenn muss eine Liste von Flaggen sein']],
+ ['Frage mit Lücke in nicht',(R,E)=>{E.katalog.fragen[0].nicht=[,'offen']},['Katalog: Frage f1: nicht muss eine Liste von Flaggen sein']],
+];
+for(const[wer,aendere,erwartet]of GENAU)test('prüfen: genau eine Meldung, '+wer,()=>{
+  const R=hoerWelt(),E={katalog:katOk()};aendere(R,E);
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),erwartet)});
+
+test('prüfen: alle erlaubten Dauern und Takte, auch zweistellige Zähler',()=>{
+  const E={katalog:katOk()};
+  for(const d of[1,2,3,4,6,8]){ // jede Dauer gilt (ob die vier Noten ganze Takte füllen, prüfen die Fälle darunter)
+    marschIn(E).noten=Array.from({length:4},()=>['c5',d]);
+    assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E).filter(m=>m.includes('ungültige Dauer')),[],'Dauer '+d)}
+  Object.assign(E.katalog.melodien.marsch,{takt:'4/4',noten:[['c5',8],['d5',8],['e5',8],['f5',8]]});
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  Object.assign(E.katalog.melodien.marsch,{takt:'12/8',noten:[['c5',6],['d5',6],['e5',6],['f5',6]]});
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  Object.assign(E.katalog.melodien.marsch,{takt:'3/2',noten:[['c5',4],['d5',4],['e5',4],['f5',4],['g5',4],['a5',4]]});
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+});

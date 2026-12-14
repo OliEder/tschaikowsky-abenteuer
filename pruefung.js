@@ -4,12 +4,14 @@
    Große Welten werden je Akt mit eigenem Start und Ziel geprüft, damit der Suchlauf unter der Grenze max bleibt. */
 const WELT=require('./welt.js');
 
-const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech'];
+const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech','hoeren'];
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPK]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum
+const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
+const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln
 
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const text=s=>typeof s==='string'&&s.trim()!=='';
@@ -128,6 +130,9 @@ function pruefeOrt(k,o){
   const mitZustand=['ansehen','figur'].includes(o.art)&&WELT.zustand(o);
   if(mitZustand)zl.push(...pruefeZustand(o,fe));
   if(o.art==='gespraech')zl.push(...pruefeGespraech(o,fe));
+  if(o.art==='hoeren'){ // die Melodie im Katalog prüft pruefeVerweise
+    if(!text(o.melodie))fe('melodie fehlt');
+    if(!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei hoeren)')}
   if(['ansehen','gegenstand'].includes(o.art)&&!mitZustand&&!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei ansehen und gegenstand)');
   if(o.art==='figur'&&!mitZustand){const re=o.reaktionen;
     if(Array.isArray(re)&&re.length&&re.every(l=>Array.isArray(l)&&l.length))zl.push(...re.flat());else fe('Figur ohne Reaktionen (Liste nichtleerer Listen)')}
@@ -145,9 +150,11 @@ function pruefeVerweise(R,K,extra={}){
   const f=[],orte=alle(R),ks=K.filter(obj),liste=x=>Array.isArray(x)?x:[],reaktionen=o=>liste(o.reaktionen).filter(obj);
   const knoten=o=>obj(o.knoten)?Object.entries(o.knoten).filter(([,n])=>obj(n)):[],antworten=o=>knoten(o).flatMap(([,n])=>liste(n.optionen).filter(obj));
   const wissen=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen)].filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
-  /* gelernt:<wissen> setzt gelesen() nach einer Reaktion oder einem Knoten mit wissen, geklaert:<wissen> ein Rätsel mit klaert, setzt eine Antwort im Gespräch */
+  /* gelernt:<wissen> setzt gelesen() nach einer Reaktion oder einem Knoten mit wissen, geklaert:<wissen> ein Rätsel mit klaert, gehoert:<melodie> ein Hören-Ort,
+     setzt eine Antwort im Gespräch */
   const gibt=new Set([...orte.map(([,o])=>o.gibt),...orte.flatMap(([,o])=>antworten(o).map(a=>a.gibt)),...ks.map(c=>c.ergibt)].filter(Boolean)),
-    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text))),...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w)]);
+    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text))),...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w),
+      ...orte.filter(([,o])=>o.art==='hoeren'&&text(o.melodie)).map(([,o])=>'gehoert:'+o.melodie)]);
   for(const[rid,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
@@ -164,6 +171,12 @@ function pruefeVerweise(R,K,extra={}){
       else if(!ziel)f.push(k+': irre nennt unbekannten Ort '+o.irre.ort);
       else if(!liste(ziel.reaktionen).some(obj))f.push(k+': irre führt zu einem Ort ohne Reaktion '+o.irre.ort)}
     if(o.mit&&!gibt.has(o.mit))f.push(k+': unbekannter Gegenstand '+o.mit)}
+  const KAT=extra.katalog; // Hören-Orte und Fragen des Notizbuchs; den Katalog selbst prüft pruefeKatalog
+  for(const[,o,k]of orte)if(o.art==='hoeren'){
+    if(!KAT)f.push(k+': art hoeren, aber kein Katalog übergeben');
+    else if(obj(KAT.melodien)&&text(o.melodie)&&!hat(KAT.melodien,o.melodie))f.push(k+': unbekannte Melodie '+o.melodie)}
+  if(KAT)liste(KAT.fragen).forEach((q,i)=>{
+    if(obj(q))for(const n of[...liste(q.wenn),...liste(q.nicht)].filter(text))if(!flaggen.has(n))f.push('Katalog: Frage '+(text(q.id)?q.id:'Nr. '+(i+1))+': unbekannte Flagge '+n)});
   for(const c of ks)if(!gibt.has(c.a)||!gibt.has(c.b))f.push('Kombination '+c.a+'+'+c.b+': unbekannter Gegenstand');
   return f}
 
@@ -206,7 +219,45 @@ function pruefeKarte(K,R){
   if(ids.length&&wegeGueltig)for(const id of ids)if(!WELT.karteWeg(K,ids[0],id))fe('Station '+id+' ist von '+ids[0]+' aus nicht erreichbar');
   return f}
 
-/* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte (K7), sonst gilt ein Ausgang mit ziel karte als Fehler. */
+/* Katalog: Melodien (Noten füllen ganze Takte), Wissen, Fragen. Die Flaggen der Fragen und die Melodien der Hören-Orte prüft pruefeVerweise.
+   Katalogtexte stehen nur im Notizbuch und werden nicht gesprochen, brauchen also weder Sprecher noch Aufnahme. */
+function pruefeKatalog(KAT){
+  const f=[];
+  if(!(obj(KAT)&&obj(KAT.melodien)&&obj(KAT.wissen)&&Array.isArray(KAT.fragen)))return['Katalog: melodien, wissen und fragen fehlen'];
+  for(const[id,m]of Object.entries(KAT.melodien)){
+    const fe=t=>f.push('Katalog: Melodie '+id+': '+t);
+    if(!obj(m)){fe('kein Objekt');continue}
+    for(const n of['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt');
+    const t=typeof m.takt==='string'?m.takt.match(TAKT):null;
+    if(!t)fe('takt muss wie 4/4 aussehen (Nenner 2, 4 oder 8)');
+    if(!Array.isArray(m.noten)||m.noten.length<4)fe('noten brauchen mindestens 4 Töne');
+    else{
+      let summe=0,schlecht=0; // Noten ohne gültige Form oder Dauer ergeben keine Summe, ihr Fehler steht schon da
+      Array.from(m.noten).forEach((n,i)=>{ // Array.from macht Lücken sichtbar, forEach würde sie überspringen
+        const wer='Note '+(i+1);
+        if(!(Array.isArray(n)&&n.length===2)){schlecht++;return fe(wer+' muss [Ton, Dauer] sein')}
+        if(!(typeof n[0]==='string'&&TON.test(n[0])))fe(wer+' hat einen ungültigen Ton '+n[0]);
+        if(DAUERN.includes(n[1]))summe+=n[1];else{schlecht++;fe(wer+' hat eine ungültige Dauer '+n[1])}});
+      if(t&&!schlecht&&summe%((+t[1])*8/(+t[2]))!==0)fe('Noten füllen keine ganzen Takte ('+summe+' Achtel, Takt '+m.takt+')')}
+    if(!Array.isArray(m.aehnlich))fe('aehnlich muss eine Liste sein');
+    else for(const a of m.aehnlich){
+      if(a===id)fe('aehnlich nennt die Melodie selbst');
+      else if(!hat(KAT.melodien,a))fe('aehnlich nennt unbekannte Melodie '+a)}}
+  for(const[id,w]of Object.entries(KAT.wissen)){
+    const fe=t=>f.push('Katalog: Wissen '+id+': '+t);
+    if(!(obj(w)&&text(w.text)))fe('text fehlt');
+    if(obj(w)&&w.zusatz!==undefined&&typeof w.zusatz!=='boolean')fe('zusatz muss true oder false sein')}
+  const ids=new Set();
+  Array.from(KAT.fragen).forEach((q,i)=>{
+    if(!(obj(q)&&text(q.id)))return f.push('Katalog: Frage Nr. '+(i+1)+': id fehlt');
+    const fe=t=>f.push('Katalog: Frage '+q.id+': '+t);
+    if(ids.has(q.id))fe('doppelte id');ids.add(q.id);
+    if(!text(q.text))fe('text fehlt');
+    for(const n of['wenn','nicht'])if(q[n]!==undefined&&!(Array.isArray(q[n])&&Array.from(q[n]).every(text)))fe(n+' muss eine Liste von Flaggen sein')});
+  return f}
+
+/* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte (K7), sonst gilt ein Ausgang mit ziel karte als Fehler.
+   extra.katalog: der Katalog (K9), sonst gilt ein Hören-Ort als Fehler. */
 function pruefen(R,K,start,extra){
   extra=extra||{};
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
@@ -221,6 +272,7 @@ function pruefen(R,K,start,extra){
   f.push(...pruefeVerweise(R,K,extra),...pruefeKombi(K));
   if(!(obj(start)&&hat(R,start.raum)&&hat((R[start.raum]||{}).eingaenge,start.eingang)))f.push('Start fehlt');
   if(extra.karte)f.push(...pruefeKarte(extra.karte,R));
+  if(extra.katalog)f.push(...pruefeKatalog(extra.katalog));
   return f}
 
 /* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
@@ -236,7 +288,9 @@ function texte(r){
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
    Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
    dazu gelernt:<wissen> bei mehreren Wissen an einem Ort (reagiere zeigt die erste Reaktion mit noch ungelesenem Wissen, diese Flaggen steuern die Reihenfolge;
-   ein einzelnes Wissen je Ort bleibt frei). Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
+   ein einzelnes Wissen je Ort bleibt frei). Frei bleiben Flaggen, die welt.js nur für die Anzeige liest, ohne dass ein Zug davon abhängt:
+   gehoert:<melodie> für erstmals bei einem Hören-Ort und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
+   Steht eine davon zugleich in einer der Bedingungen oben (zum Beispiel braucht eines Tors), zählt sie dort. Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
    Wer in welt.js eine neue Stelle einführt, die Flaggen liest, ergänzt sie hier, sonst meldet der Suchlauf falsche Sackgassen oder unlösbare Orte. */
 function wirksameFlaggen(R){
   const s=new Set(),liste=x=>Array.isArray(x)?x:[],nimm=x=>liste(x).forEach(f=>s.add(f));
