@@ -211,7 +211,8 @@ test('Suchlauf: Gegenstände mit mehreren Quellen zählen im Zustand, eine Kombi
 test('Suchlauf: sackgassen führen die Tasche sortiert und die Flaggen auf',()=>{
   const R=welt(),an=(id,x,e)=>({id,art:'ansehen',x,y:50,cap:id,lines:['E|Hm.'],...e});
   R.a.orte.push(an('brief',20,{art:'gegenstand',gibt:'brief',mit:'schluessel',sperrgrund:'P|Zu.'}),an('glocke',30,{flagge:'glocke'}), // brief erst nach schluessel, alarm erst nach glocke:
-    an('alarm',40,{flagge:'alarm',braucht:['glocke'],sperrgrund:'P|Erst läuten.'})); // so entstehen Tasche und Flaggen nie in sortierter Reihenfolge
+    an('alarm',40,{flagge:'alarm',braucht:['glocke'],sperrgrund:'P|Erst läuten.'}), // so entstehen Tasche und Flaggen nie in sortierter Reihenfolge
+    an('sirene',50,{braucht:['alarm'],sperrgrund:'P|Erst der Alarm.'})); // liest alarm: nur eine Flagge in einer Bedingung gehört zum Zustand (K8), sonst fehlte alarm in der Sackgasse
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
   const r=PRUEFUNG.loesbar(R,KOMBI,START,()=>false); // Ziel nie erreicht: jeder Zustand ist eine Sackgasse
   assert.ok(r.sackgassen.some(s=>JSON.stringify(s)===JSON.stringify({raum:'a',tasche:['brief','schluessel'],flaggen:['alarm','glocke']})),JSON.stringify(r.sackgassen));
@@ -507,4 +508,41 @@ test('prüfen: bei ungültigen Wegen gibt es keine Folgemeldung zur Erreichbarke
     const E={karte:karteT()};aendere(E);
     const f=PRUEFUNG.pruefen(mitKarte(),KOMBI,START,E);
     assert.ok(f.length&&!f.some(m=>m.includes('nicht erreichbar')),wer+'\n'+f.join('\n'))}
+});
+
+test('Suchlauf: Flaggen ohne Bedingung bleiben aus dem Zustandsschlüssel',()=>{
+  const info=Array.from({length:12},(_,i)=>({id:'i'+i,art:'ansehen',x:10+i*10,y:50,cap:'I'+i,lines:['E|x'],flagge:'info'+i}));
+  const R={
+    a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[...info,{id:'tor',art:'ausgang',x:5,y:5,cap:'Tor',ziel:['b','e']}]},
+    b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'da',art:'ansehen',x:10,y:50,cap:'Da',lines:['E|Da.']}]}};
+  const S={raum:'a',eingang:'start'};
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.ok(r.zustaende<=4,'Zustände: '+r.zustaende);
+});
+
+test('Suchlauf: eine Flagge zählt zum Zustand, wenn sie nur in einer Reaktion, einem Gesprächsstart oder einer Antwort gelesen wird (K8)',()=>{
+  const hebel={id:'hebel',art:'ansehen',x:10,y:50,cap:'Hebel',lines:['E|Klack.'],flagge:'f'}; // f steht nur in der Bedingung, die der Fall prüft
+  const reaktion=r=>({id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',reaktionen:[{id:'r',lines:['E|Hm.'],wissen:'w',...r}]});
+  const gespraech=(start,optionen)=>({id:'wache',art:'gespraech',x:50,y:50,cap:'Wache',start,
+    knoten:{k0:{lines:['E|Hm.'],optionen:optionen[0]},...optionen[1]&&{k1:{lines:['E|Ja.'],optionen:optionen[1]}}}});
+  const ende={text:'Tschüss',ende:true},setzt={text:'Danke',ende:true,setzt:['g']};
+  const FAELLE=[ // [Fall, Leser, was das Tor braucht, wirkt f: frei = schaltet etwas frei, falle = f sperrt den Weg danach]
+    ['Reaktion wenn',reaktion({wenn:['f']}),'gelernt:w','frei'],
+    ['Reaktion nicht',reaktion({nicht:['f']}),'gelernt:w','falle'],
+    ['Start wenn',gespraech([{wenn:['f'],knoten:'k1'},{knoten:'k0'}],[[ende],[setzt]]),'g','frei'],
+    ['Start nicht',gespraech([{nicht:['f'],knoten:'k1'},{knoten:'k0'}],[[ende],[setzt]]),'g','falle'],
+    ['Antwort braucht',gespraech([{knoten:'k0'}],[[ende,{...setzt,braucht:['f']}]]),'g','frei'],
+    ['Antwort nicht',gespraech([{knoten:'k0'}],[[ende,{...setzt,nicht:['f']}]]),'g','falle']];
+  for(const[fall,leser,braucht,wirkt]of FAELLE){
+    const R={
+      a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[hebel,leser,
+        {id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e'],braucht:[braucht],sperrgrund:'P|Zu.'}]},
+      b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'da',art:'ansehen',x:10,y:50,cap:'Da',lines:['E|Da.']}]}};
+    const S={raum:'a',eingang:'start'};
+    assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[],fall);
+    const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+    assert.equal(r.loesbar,true,fall);assert.deepEqual(r.nie,[],fall);
+    // frei: ohne f kommt man nicht durchs Tor, es gibt keine Falle. falle: wer f setzt, bevor er das Wissen oder die Flagge g holt, steckt fest.
+    assert.deepEqual(r.sackgassen,wirkt==='falle'?[{raum:'a',tasche:[],flaggen:['f']}]:[],fall)}
 });

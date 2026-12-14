@@ -223,19 +223,31 @@ function texte(r){
     if(frage)aus.push(frage)}
   return aus}
 
+/* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
+   Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet. */
+function wirksameFlaggen(R){
+  const s=new Set(),liste=x=>Array.isArray(x)?x:[],nimm=x=>liste(x).forEach(f=>s.add(f));
+  for(const r of Object.values(R))for(const o of r.orte){
+    nimm(o.braucht);
+    for(const x of liste(o.reaktionen))if(obj(x)){nimm(x.wenn);nimm(x.nicht)}
+    for(const e of liste(o.start))if(obj(e)){nimm(e.wenn);nimm(e.nicht)}
+    if(obj(o.knoten))for(const n of Object.values(o.knoten))for(const a of liste(n.optionen)){nimm(a.braucht);nimm(a.nicht)}}
+  return s}
 /* Suchlauf über alle Zustände. Ein Zustand ohne Weg zum Ziel ist eine Sackgasse.
    Zustandsschlüssel: erledigt zählt nur für Orte mit gibt oder mit (wichtig), nur diese lesen es in welt.js;
-   so verdoppelt ein bloß angesehener Ort die Zustände nicht. */
-const zk=(z,wichtig)=>JSON.stringify([z.raum,[...z.tasche].sort(),Object.keys(z.flaggen).sort(),Object.keys(z.erledigt).filter(k=>wichtig.has(k)).sort(),[...z.blaetter].sort()]);
+   so verdoppelt ein bloß angesehener Ort die Zustände nicht. Ebenso zählen nur die Flaggen, die irgendwo in einer Bedingung stehen (wirksam).
+   Ob das Ziel erreicht ist, zählt ebenfalls (ziel): das Ziel darf eine Flagge lesen, die in keiner Bedingung steht.
+   Alles steht im Kontext ctx={wichtig,wirksam,ziel}. */
+const zk=(z,ctx)=>JSON.stringify([z.raum,[...z.tasche].sort(),Object.keys(z.flaggen).filter(f=>ctx.wirksam.has(f)).sort(),Object.keys(z.erledigt).filter(k=>ctx.wichtig.has(k)).sort(),[...z.blaetter].sort(),!!ctx.ziel(z)]);
 /* Gespräch als Folge von Zuständen: Von jedem Knoten aus ist jede sichtbare Antwort ein Zug, danach geht es im selben Gespräch beim nächsten Knoten weiter,
    mit den Flaggen, die die Antwort gesetzt hat. Wissen eines Knotens gilt als gelesen, sobald man ihn besucht. Ergebnis: alle Zustände, in denen das Kind
    das Gespräch an irgendeiner Stelle verlassen kann. */
-function gespraechZustaende(z,R,o,b,wichtig){
+function gespraechZustaende(z,R,o,b,ctx){
   const c0=WELT.klon(z),r=WELT.ausloesen(c0,R,o.id,b);
   if(r.art!=='gespraech')return[];
   const aus=[],gesehen=new Set(),warte=[[r.knoten,c0]];
   while(warte.length){
-    const[kid,c]=warte.pop(),sch=kid+'|'+zk(c,wichtig);
+    const[kid,c]=warte.pop(),sch=kid+'|'+zk(c,ctx);
     if(gesehen.has(sch))continue;gesehen.add(sch);
     const c1=WELT.klon(c),w=WELT.knoten(c1,R,o.id,kid).wissen;
     if(w)WELT.gelesen(c1,w);
@@ -247,13 +259,13 @@ function gespraechZustaende(z,R,o,b,wichtig){
   return aus}
 /* Alle Folgezustände von z (Schlüssel kz) als Map Schlüssel -> Zustand. erreicht sammelt die Orte, die sich auslösen ließen (nicht gesperrt).
    Wissen aus einer Reaktion gilt als bis zum Ende gelesen; gesehen und zaehler zählen nicht zum Zustandsschlüssel. */
-function schritte(z,kz,R,K,wichtig,erreicht,karte){
+function schritte(z,kz,R,K,ctx,erreicht,karte){
   const aus=new Map();
-  const probiere=f=>{const c=WELT.klon(z);f(c);const k=zk(c,wichtig);if(k!==kz)aus.set(k,c)};
+  const probiere=f=>{const c=WELT.klon(z);f(c);const k=zk(c,ctx);if(k!==kz)aus.set(k,c)};
   for(const o of R[z.raum].orte)
     for(const b of[null,...(o.mit&&z.tasche.includes(o.mit)?[o.mit]:[])]){
       probiere(c=>{const r=WELT.ausloesen(c,R,o.id,b);if(r.art!=='gesperrt')erreicht.add(WELT.key(z.raum,o.id));if(r.art==='raetsel')WELT.geloest(c,R,o.id);if(r.wissen)WELT.gelesen(c,r.wissen)});
-      if(o.art==='gespraech')for(const c of gespraechZustaende(z,R,o,b,wichtig)){const k=zk(c,wichtig);if(k!==kz)aus.set(k,c)}
+      if(o.art==='gespraech')for(const c of gespraechZustaende(z,R,o,b,ctx)){const k=zk(c,ctx);if(k!==kz)aus.set(k,c)}
       if(o.art==='ausgang'&&o.ziel==='karte'&&karte)for(const s of Object.keys(karte.stationen))
         probiere(c=>{if(WELT.ausloesen(c,R,o.id,b).art==='karte')WELT.reise(c,R,karte,s)})}
   for(const a of z.tasche)for(const b of z.tasche)if(a<b)probiere(c=>WELT.kombinieren(c,K,a,b));
@@ -269,10 +281,11 @@ function loesbar(R,K,start,ziel,opt=50000){
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
   for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')
     for(const[kid,n]of Object.entries(o.knoten))n.optionen.forEach((a,i)=>{if(a.gibt)wichtig.add(WELT.keyAntwort(rid,o.id,kid,i))}); // ein gibt aus einem Gespräch kommt nur einmal
-  const z0=WELT.neu(R,start),k0=zk(z0,wichtig),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
+  const ctx={wichtig,wirksam:wirksameFlaggen(R),ziel};
+  const z0=WELT.neu(R,start),k0=zk(z0,ctx),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
   while(warte.length){
     const[kz,z]=warte.pop();
-    for(const[kc,c]of schritte(z,kz,R,K,wichtig,erreicht,karte)){
+    for(const[kc,c]of schritte(z,kz,R,K,ctx,erreicht,karte)){
       if(!vor.has(kc))vor.set(kc,[]);vor.get(kc).push(kz);
       if(!zust.has(kc)){
         if(zust.size>=max)throw new Error('Suchlauf abgebrochen: mehr als '+max+' Zustände');
