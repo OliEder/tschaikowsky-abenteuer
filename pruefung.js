@@ -6,7 +6,7 @@ const WELT=require('./welt.js');
 
 const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech','hoeren'];
 const DARSTELLUNGEN=['platz','tuer','karte'];
-const RAETSEL=['code','choice','hear','order','pairs','game'];
+const RAETSEL=['code','choice','hear','order','pairs','game','passt'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPK]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum
@@ -31,12 +31,16 @@ function pruefeRaetsel(q,fe){
   const arten=RAETSEL.filter(a=>q[a]!==undefined),a=arten[0];
   if(arten.length!==1)return fe('Rätsel braucht genau eine Art von '+RAETSEL.join(', ')+', hat aber '+(arten.join(', ')||'keine'));
   if(a==='game'){if(!SPIELE.includes(q.game))fe('unbekanntes Spiel '+q.game)}
-  else if(!text(q[a]))fe(''+a+' braucht einen Fragetext');
+  else if(!text(q[a]))fe(a==='passt'?'passt braucht die id der richtigen Melodie':a+' braucht einen Fragetext');
   if(a==='code'&&!(typeof q.ans==='string'&&/^\d{4}$/.test(q.ans)))fe('ans muss ein String aus genau vier Ziffern sein');
   if((a==='choice'||a==='hear')&&!(Array.isArray(q.a)&&q.a.length>=2&&q.a.every(text)&&new Set(q.a).size===q.a.length))fe('a braucht mindestens zwei verschiedene Antworten (die richtige zuerst)');
   if(a==='hear'&&!text(q.clip))fe('hear braucht clip');
   if(a==='order'&&!(Array.isArray(q.items)&&q.items.length>=2&&q.items.every(text)))fe('order braucht items mit mindestens zwei Einträgen');
-  if(a==='pairs'&&!(Array.isArray(q.p)&&q.p.length&&q.p.every(paar)))fe('pairs braucht p als Liste von Paaren [links, rechts]')}
+  if(a==='pairs'&&!(Array.isArray(q.p)&&q.p.length&&q.p.every(paar)))fe('pairs braucht p als Liste von Paaren [links, rechts]');
+  if(a==='passt'){ // Katalog, Hören und Benennen prüft pruefeVerweise
+    const o=q.optionen;
+    if(!(Array.isArray(o)&&o.length>=3&&Array.from(o).every(text)&&new Set(o).size===o.length&&o.includes(q.passt)))fe('passt braucht mindestens drei verschiedene optionen, die richtige dabei');
+    else if(o.length>4)fe('passt erlaubt höchstens vier optionen')}} // die Ansicht zeigt Knöpfe 1 bis 4
 
 /* Ein Raum für sich: Form, Laufbahn, Eingänge */
 function pruefeRaum(rid,r){
@@ -152,8 +156,9 @@ function pruefeVerweise(R,K,extra={}){
   const wissen=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen)].filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
   /* gelernt:<wissen> setzt gelesen() nach einer Reaktion oder einem Knoten mit wissen, geklaert:<wissen> ein Rätsel mit klaert, gehoert:<melodie> ein Hören-Ort,
      setzt eine Antwort im Gespräch */
+  const gesetzt=new Set(orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text)))); // was eine Antwort im Gespräch setzt (kennt:<melodie> kommt nur von dort)
   const gibt=new Set([...orte.map(([,o])=>o.gibt),...orte.flatMap(([,o])=>antworten(o).map(a=>a.gibt)),...ks.map(c=>c.ergibt)].filter(Boolean)),
-    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text))),...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w),
+    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...gesetzt,...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w),
       ...orte.filter(([,o])=>o.art==='hoeren'&&text(o.melodie)).map(([,o])=>'gehoert:'+o.melodie)]);
   for(const[rid,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
@@ -175,6 +180,16 @@ function pruefeVerweise(R,K,extra={}){
   for(const[,o,k]of orte)if(o.art==='hoeren'){
     if(!KAT)f.push(k+': art hoeren, aber kein Katalog übergeben');
     else if(obj(KAT.melodien)&&text(o.melodie)&&!hat(KAT.melodien,o.melodie))f.push(k+': unbekannte Melodie '+o.melodie)}
+  for(const[,o,k]of orte)if(obj(o.raetsel)&&text(o.raetsel.passt)&&Array.isArray(o.raetsel.optionen)){ // Rätsel passt: jede Option gehört (gehoert:<id> im braucht des Orts, so zählt es der Suchlauf), ist im Katalog und kann benannt werden
+    const q=o.raetsel,fehler=t=>f.push(k+': Rätsel passt: '+t);
+    if(!KAT){fehler('kein Katalog übergeben');continue}
+    if(!obj(KAT.melodien))continue;
+    const m=KAT.melodien;
+    for(const id of q.optionen){
+      if(!hat(m,id))fehler('unbekannte Melodie '+id);
+      if(!liste(o.braucht).includes('gehoert:'+id))fehler('braucht gehoert:'+id);
+      if(!gesetzt.has('kennt:'+id))fehler('kein Gespräch benennt '+id)}
+    if(obj(m[q.passt])&&!q.optionen.some(id=>id!==q.passt&&liste(m[q.passt].aehnlich).includes(id)))fehler('kein ähnliches Stück unter den Optionen')}
   if(KAT)liste(KAT.fragen).forEach((q,i)=>{
     if(obj(q))for(const n of[...liste(q.wenn),...liste(q.nicht)].filter(text))if(!flaggen.has(n))f.push('Katalog: Frage '+(text(q.id)?q.id:'Nr. '+(i+1))+': unbekannte Flagge '+n)});
   for(const c of ks)if(!gibt.has(c.a)||!gibt.has(c.b))f.push('Kombination '+c.a+'+'+c.b+': unbekannter Gegenstand');

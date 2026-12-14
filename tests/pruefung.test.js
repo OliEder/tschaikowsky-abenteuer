@@ -872,3 +872,129 @@ test('prüfen: alle erlaubten Dauern und Takte, auch zweistellige Zähler',()=>{
   Object.assign(E.katalog.melodien.marsch,{takt:'3/2',noten:[['c5',4],['d5',4],['e5',4],['f5',4],['g5',4],['a5',4]]});
   assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
 });
+
+/* K11 Rätselart passt */
+const passtWelt=()=>{
+  const R=welt(),kat=katOk();
+  kat.melodien.zuckerfee={name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'nk/zuckerfee',summen:'mel/zuckerfee-summen',takt:'4/4',noten:[['g5',2],['f5',2],['e5',2],['c5',2]],aehnlich:['walzer']};
+  kat.melodien.walzer.aehnlich=['zuckerfee'];
+  const o=R.b.orte.find(x=>x.id==='raetsel');
+  o.raetsel={passt:'walzer',optionen:['marsch','walzer','zuckerfee'],why:'P|Hör genau hin.'};
+  o.braucht=['gehoert:marsch','gehoert:walzer','gehoert:zuckerfee'];o.sperrgrund='P|Erst hören.';
+  for(const m of['marsch','walzer','zuckerfee'])R.a.orte.push({id:'h_'+m,art:'hoeren',x:1,y:1,cap:m,melodie:m,lines:['E|Musik.']});
+  R.b.orte.push({id:'g2',art:'gespraech',x:2,y:2,cap:'G',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[
+    {text:'Marsch?',setzt:['kennt:marsch'],ende:true},{text:'Walzer?',setzt:['kennt:walzer'],ende:true},{text:'Zuckerfee?',setzt:['kennt:zuckerfee'],ende:true}]}}});
+  return{R,kat}};
+const raetselIn=R=>R.b.orte.find(x=>x.id==='raetsel');
+const PASSTFAELLE=[
+ ['passt ohne optionen',(R,E)=>{delete raetselIn(R).raetsel.optionen},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['passt mit zwei Optionen',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer']},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['passt ohne die richtige Option',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','zuckerfee','x']},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['passt mit unbekannter Melodie',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer','x']},'b.raetsel: Rätsel passt: unbekannte Melodie x'],
+ ['passt ohne ähnliches Stück',(R,E)=>{E.katalog.melodien.walzer.aehnlich=[]},'b.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen'],
+ ['passt ohne gehoert in braucht',(R,E)=>{raetselIn(R).braucht=['gehoert:marsch','gehoert:walzer']},'b.raetsel: Rätsel passt: braucht gehoert:zuckerfee'],
+ ['passt ohne Gespräch, das benennt',(R,E)=>{R.b.orte=R.b.orte.filter(x=>x.id!=='g2')},'b.raetsel: Rätsel passt: kein Gespräch benennt marsch'],
+];
+test('prüfen: ein gültiges Rätsel passt ergibt keine Fehler',()=>{
+  const{R,kat}=passtWelt();assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+});
+for(const[wer,aendere,meldung]of PASSTFAELLE)test('prüfen: '+wer,()=>{
+  const{R,kat}=passtWelt(),E={katalog:kat};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+/* Randfälle: Form des Rätsels, Verweise, Katalog, mehrere Rätsel */
+const PASSTRAND=[
+ ['passt als Zahl',(R,E)=>{raetselIn(R).raetsel.passt=5},'b.raetsel: passt braucht die id der richtigen Melodie'],
+ ['passt leer',(R,E)=>{raetselIn(R).raetsel.passt=' '},'b.raetsel: passt braucht die id der richtigen Melodie'],
+ ['passt neben einer zweiten Art',(R,E)=>{raetselIn(R).raetsel.code='Wie viele?'},'b.raetsel: Rätsel braucht genau eine Art von'],
+ ['optionen als Text',(R,E)=>{raetselIn(R).raetsel.optionen='marsch walzer zuckerfee'},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['optionen mit doppeltem Eintrag',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer','walzer']},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['optionen mit null',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer',null]},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['optionen mit Zahl',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer',3]},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['optionen mit Lücke',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer',,'zuckerfee']},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['fünf optionen',(R,E)=>{E.katalog.melodien.trepak={...E.katalog.melodien.marsch};E.katalog.melodien.polka={...E.katalog.melodien.marsch};raetselIn(R).raetsel.optionen=['marsch','walzer','zuckerfee','trepak','polka']},'b.raetsel: passt erlaubt höchstens vier optionen'],
+ ['why ohne Sprecher',(R,E)=>{raetselIn(R).raetsel.why='Hör genau hin.'},'b.raetsel: Zeile ohne gültigen Sprecher: Hör genau hin.'],
+ ['Rätsel passt ohne Katalog',(R,E)=>{E.katalog=undefined},'b.raetsel: Rätsel passt: kein Katalog übergeben'],
+ ['Rätsel passt mit Katalog null',(R,E)=>{E.katalog=null},'b.raetsel: Rätsel passt: kein Katalog übergeben'],
+ ['die richtige Melodie ist im Katalog null',(R,E)=>{E.katalog.melodien.walzer=null},'Katalog: Melodie walzer: kein Objekt'],
+ ['eine falsche Option ist im Katalog null',(R,E)=>{E.katalog.melodien.marsch=null},'Katalog: Melodie marsch: kein Objekt'],
+ ['braucht fehlt ganz',(R,E)=>{delete raetselIn(R).braucht;delete raetselIn(R).sperrgrund},'b.raetsel: Rätsel passt: braucht gehoert:walzer'],
+ ['braucht nennt nur die richtige Melodie',(R,E)=>{raetselIn(R).braucht=['gehoert:walzer']},'b.raetsel: Rätsel passt: braucht gehoert:marsch'],
+ ['braucht nennt gehoert einer anderen Melodie statt der Option',(R,E)=>{raetselIn(R).braucht=['gehoert:marsch','gehoert:walzer','kennt:zuckerfee']},'b.raetsel: Rätsel passt: braucht gehoert:zuckerfee'],
+ ['Hören-Ort einer Option fehlt',(R,E)=>{R.a.orte=R.a.orte.filter(x=>x.id!=='h_zuckerfee')},'b.raetsel: unbekannte Flagge gehoert:zuckerfee'],
+ ['kennt nur durch einen Ort, nicht durch ein Gespräch',(R,E)=>{
+   R.b.orte=R.b.orte.filter(x=>x.id!=='g2');R.b.orte.push({id:'flagge',art:'ansehen',x:3,y:3,cap:'F',lines:['E|Hm.'],flagge:'kennt:marsch'})},'b.raetsel: Rätsel passt: kein Gespräch benennt marsch'],
+ ['kennt nur für eine Option',(R,E)=>{R.b.orte.find(x=>x.id==='g2').knoten.k.optionen.splice(2,1)},'b.raetsel: Rätsel passt: kein Gespräch benennt zuckerfee'],
+ ['ähnlich nur in der anderen Richtung',(R,E)=>{E.katalog.melodien.walzer.aehnlich=[];E.katalog.melodien.zuckerfee.aehnlich=['walzer']},'b.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen'],
+ ['ähnlich nur zu einem Stück außerhalb der Optionen',(R,E)=>{E.katalog.melodien.trepak={...E.katalog.melodien.marsch,aehnlich:[]};E.katalog.melodien.walzer.aehnlich=['trepak']},'b.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen'],
+];
+for(const[wer,aendere,meldung]of PASSTRAND)test('prüfen: Randfall passt, '+wer,()=>{
+  const{R,kat}=passtWelt(),E={katalog:kat};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: ein Rätsel ohne passt wird nicht als Rätsel passt geprüft, auch wenn es ein Feld optionen hat',()=>{
+  const{R,kat}=passtWelt();
+  raetselIn(R).raetsel={choice:'Welche Farbe?',a:['rot','blau'],optionen:['x','y'],why:'P|Denk nach.'};
+  raetselIn(R).braucht=[];delete raetselIn(R).sperrgrund;
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+});
+
+test('prüfen: eine Melodie, die sich selbst ähnlich ist, zählt für das Rätsel nicht als ähnliches Stück',()=>{
+  const{R,kat}=passtWelt();kat.melodien.walzer.aehnlich=['walzer'];
+  const f=PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat});
+  hat(f,'Katalog: Melodie walzer: aehnlich nennt die Melodie selbst');
+  hat(f,'b.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen');
+});
+
+test('prüfen: Rätsel passt mit Katalog ohne Abschnitte meldet nur den Katalog',()=>{
+  const{R}=passtWelt();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:{}}),['Katalog: melodien, wissen und fragen fehlen']);
+});
+
+test('prüfen: passt mit vier Optionen ist erlaubt, die falsche Option darf auch einer anderen ähneln',()=>{
+  const{R,kat}=passtWelt();
+  kat.melodien.trepak={...kat.melodien.marsch,name:'Trepak',aehnlich:['marsch']};
+  R.a.orte.push({id:'h_trepak',art:'hoeren',x:1,y:1,cap:'t',melodie:'trepak',lines:['E|Musik.']});
+  R.b.orte.find(x=>x.id==='g2').knoten.k.optionen.push({text:'Trepak?',setzt:['kennt:trepak'],ende:true});
+  const o=raetselIn(R);o.raetsel.optionen=['marsch','walzer','zuckerfee','trepak'];o.braucht.push('gehoert:trepak');
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+});
+
+test('prüfen: zwei Rätsel passt mit gleicher id in verschiedenen Räumen prüft jedes für sich',()=>{
+  const{R,kat}=passtWelt(),E={katalog:kat};
+  R.a.orte.unshift({id:'raetsel',art:'raetsel',x:30,y:30,cap:'Rätsel A',braucht:['gehoert:marsch','gehoert:walzer','gehoert:zuckerfee'],sperrgrund:'P|Erst hören.',
+    raetsel:{passt:'marsch',optionen:['marsch','walzer','zuckerfee']}});
+  const f=PRUEFUNG.pruefen(R,KOMBI,START,E);
+  hat(f,'a.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen'); // marsch hat in katOk keine ähnlichen Stücke
+  assert.ok(!f.some(m=>m.startsWith('b.raetsel')),f.join('\n'));
+  kat.melodien.marsch.aehnlich=['walzer']; // jetzt ist es in Ordnung
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+});
+
+test('prüfen: eine Lücke in orte macht beim Rätsel passt keinen Absturz',()=>{
+  const{R,kat}=passtWelt();R.b.orte.push(null);
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),['b.#6: Ort ist kein Objekt']);
+});
+
+test('texte: die Hilfe why des Rätsels passt ist ein gesprochener Satz mit Aufnahme',()=>{
+  const{R}=passtWelt();
+  assert.ok(PRUEFUNG.texte(R.b).includes('Hör genau hin.'));
+});
+
+/* K11 Suchlauf: das Rätsel passt braucht gehoert:<id> jeder Option, die Hören-Orte müssen vorher erreichbar sein */
+test('Suchlauf: ein Rätsel passt ist lösbar, wenn alle Melodien erreichbar zu hören sind',()=>{
+  const{R,kat}=passtWelt();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+});
+
+test('Suchlauf: liegt ein Hören-Ort hinter dem Rätsel passt selbst, ist es unlösbar und der Suchlauf meldet es',()=>{
+  const{R,kat}=passtWelt();
+  const h=R.a.orte.find(x=>x.id==='h_zuckerfee');R.a.orte=R.a.orte.filter(x=>x!==h);
+  R.b.orte.push({...h,braucht:['offen'],sperrgrund:'P|Noch nicht.'}); // offen setzt erst das Rätsel
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(r.loesbar,false);
+  assert.ok(r.nie.includes('b.raetsel')&&r.nie.includes('b.h_zuckerfee'),r.nie.join(','));
+});
