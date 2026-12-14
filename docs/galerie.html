@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie: Bildmaterial Welle 1</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --seite:#ece8df; --karte:#fffdf8; --text:#2b2620; --leise:#6b6358; --rand:#d5cfc2; --akzent:#2f6b45; }
+@media (prefers-color-scheme: dark) { :root { --seite:#14161c; --karte:#1e2129; --text:#ece8df; --leise:#a9a398; --rand:#363a45; --akzent:#7fc79a; } }
+* { box-sizing: border-box; }
+body { margin:0; padding:24px 16px 64px; background:var(--seite); color:var(--text); font:18px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width:1180px; margin:0 auto; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 .4rem; }
+h2 { font-size:1.4rem; margin:2.6rem 0 .3rem; padding-top:1rem; border-top:3px solid var(--rand); color:var(--akzent); }
+p { margin:.3rem 0 1rem; color:var(--leise); max-width:62rem; }
+nav { display:flex; flex-wrap:wrap; gap:.6rem; margin:1rem 0 0; padding:0; list-style:none; }
+nav a { display:inline-block; padding:.55rem 1rem; min-height:44px; border:2px solid var(--rand); border-radius:999px; color:var(--text); text-decoration:none; background:var(--karte); }
+nav a:focus-visible { outline:3px solid var(--akzent); outline-offset:2px; }
+.liste { display:grid; gap:20px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.karte { margin:0; background:var(--karte); border:2px solid var(--rand); border-radius:14px; padding:14px; }
+.kacheln { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; }
+.kachel { border-radius:8px; border:1px solid rgba(0,0,0,.18); display:flex; align-items:flex-end; justify-content:center; overflow:hidden; }
+.kachel img { display:block; max-width:100%; height:auto; }
+.hell { background:#faf4e1; }
+.dunkel { background:#181c28; }
+.karo { background-color:#fff; background-image:linear-gradient(45deg,#c8c8c8 25%,transparent 25%,transparent 75%,#c8c8c8 75%),linear-gradient(45deg,#c8c8c8 25%,transparent 25%,transparent 75%,#c8c8c8 75%); background-size:20px 20px; background-position:0 0,10px 10px; }
+.breit img { display:block; width:100%; height:auto; border-radius:8px; }
+.liste.breit-liste { grid-template-columns:1fr; }
+figcaption { display:flex; flex-wrap:wrap; gap:.2rem 1rem; align-items:baseline; margin-top:.7rem; font-size:.95rem; color:var(--leise); }
+figcaption code { color:var(--text); font-weight:600; font-size:1rem; }
+figcaption em { flex-basis:100%; font-style:normal; }
+.fuss { margin-top:3rem; font-size:.95rem; }
+@media (max-width:560px) { body { font-size:17px; } h1 { font-size:1.6rem; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Galerie: Bildmaterial Welle 1</h1>
+<p>Spielwelt im Stil „Anime“, erzeugt am 14.12.2026. Hier steht jedes neue Bild einzeln: Figuren auf hellem, dunklem und kariertem Grund, damit man Ränder und Löcher sieht, Kulissen und Karte in voller Breite. Alle Bilder sind KI-erzeugt (Artlist, Modell Nano Banana 2), Herkunft und Nachbearbeitung in <code>docs/medien.md</code>.</p>
+<nav aria-label="Abschnitte">
+<a href="#sprites">Sprites</a><a href="#portraits">Porträts</a><a href="#buch">Buchhändler</a><a href="#szenen">Kulissen</a><a href="#aussen">Außenansichten</a><a href="#karte">Karte</a>
+</nav>
+
+<h2 id="sprites">Sprites der Spielfigur</h2>
+<p>Blick nach rechts (nach links wird gespiegelt), Leinwand 300 × 500, Füße am unteren Rand.</p>
+<div class="liste">
+<figure class="karte">
+<div class="kacheln hoch"><div class="kachel hell"><img src="../img/spieler/maedchen.webp" width="300" height="500" alt="Sprite Mädchen, Blick nach rechts (auf hellem Grund)"></div><div class="kachel dunkel"><img src="../img/spieler/maedchen.webp" width="300" height="500" alt="Sprite Mädchen, Blick nach rechts (auf dunklem Grund)"></div><div class="kachel karo"><img src="../img/spieler/maedchen.webp" width="300" height="500" alt="Sprite Mädchen, Blick nach rechts (auf kariertem Grund)"></div></div>
+<figcaption><code>img/spieler/maedchen.webp</code><span>300 × 500 Pixel, 19,3 KB</span></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln hoch"><div class="kachel hell"><img src="../img/spieler/junge.webp" width="300" height="500" alt="Sprite Junge, Blick nach rechts (auf hellem Grund)"></div><div class="kachel dunkel"><img src="../img/spieler/junge.webp" width="300" height="500" alt="Sprite Junge, Blick nach rechts (auf dunklem Grund)"></div><div class="kachel karo"><img src="../img/spieler/junge.webp" width="300" height="500" alt="Sprite Junge, Blick nach rechts (auf kariertem Grund)"></div></div>
+<figcaption><code>img/spieler/junge.webp</code><span>300 × 500 Pixel, 19,2 KB</span></figcaption>
+</figure>
+</div>
+
+<h2 id="portraits">Porträts für die Wahl am Anfang</h2>
+<p>Brustbild aus dem hochaufgelösten Original, Leinwand 400 × 400.</p>
+<div class="liste">
+<figure class="karte">
+<div class="kacheln quadrat"><div class="kachel hell"><img src="../img/spieler/maedchen-portrait.webp" width="400" height="400" alt="Brustbild Mädchen (auf hellem Grund)"></div><div class="kachel dunkel"><img src="../img/spieler/maedchen-portrait.webp" width="400" height="400" alt="Brustbild Mädchen (auf dunklem Grund)"></div><div class="kachel karo"><img src="../img/spieler/maedchen-portrait.webp" width="400" height="400" alt="Brustbild Mädchen (auf kariertem Grund)"></div></div>
+<figcaption><code>img/spieler/maedchen-portrait.webp</code><span>400 × 400 Pixel, 25,7 KB</span></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln quadrat"><div class="kachel hell"><img src="../img/spieler/junge-portrait.webp" width="400" height="400" alt="Brustbild Junge (auf hellem Grund)"></div><div class="kachel dunkel"><img src="../img/spieler/junge-portrait.webp" width="400" height="400" alt="Brustbild Junge (auf dunklem Grund)"></div><div class="kachel karo"><img src="../img/spieler/junge-portrait.webp" width="400" height="400" alt="Brustbild Junge (auf kariertem Grund)"></div></div>
+<figcaption><code>img/spieler/junge-portrait.webp</code><span>400 × 400 Pixel, 27,4 KB</span></figcaption>
+</figure>
+</div>
+
+<h2 id="buch">Buchhändler für die Sprechblase</h2>
+<p>Auf den Inhalt beschnitten, Höhe 620 wie die übrigen Figuren in <code>img/fig/</code>.</p>
+<div class="liste">
+<figure class="karte">
+<div class="kacheln hoch"><div class="kachel hell"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit Buch in der Hand (auf hellem Grund)"></div><div class="kachel dunkel"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit Buch in der Hand (auf dunklem Grund)"></div><div class="kachel karo"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit Buch in der Hand (auf kariertem Grund)"></div></div>
+<figcaption><code>img/fig/buch.webp</code><span>236 × 620 Pixel, 36,2 KB</span></figcaption>
+</figure>
+</div>
+
+<h2 id="szenen">Kulissen</h2>
+<p>1280 × 714, wie die bisherigen Szenenbilder.</p>
+<div class="liste breit-liste">
+<figure class="karte breit">
+<img src="../img/szenen/markt.jpg" width="1280" height="714" alt="Weihnachtsmarkt in Sankt Petersburg am Abend, Schnee, geschnitzter Nussknacker rechts">
+<figcaption><code>img/szenen/markt.jpg</code><span>1280 × 714 Pixel, 231,8 KB</span><em>Markt: Nussknacker rechts oben, Drehorgel links Mitte, Wegweiser oben Mitte, freie Gasse unten.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/buero.jpg" width="1280" height="714" alt="Theaterbüro mit Wandkalender, Gemälde, Kommode und Spieluhr">
+<figcaption><code>img/szenen/buero.jpg</code><span>1280 × 714 Pixel, 191,3 KB</span><em>Büro: Der Kalender trägt einen russischen Titel mit Schreibfehler (bekannter kleiner Mangel).</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/arbeitszimmer.jpg" width="1280" height="714" alt="Arbeitszimmer mit Klavier, Notenpult, Schreibtisch und Fenster mit Schnee">
+<figcaption><code>img/szenen/arbeitszimmer.jpg</code><span>1280 × 714 Pixel, 209,1 KB</span><em>Arbeitszimmer: Klavier rechts, Notenpult rechts oben, Platz in der Mitte, Tür links unten.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/buchladen.jpg" width="1280" height="714" alt="Buchladen mit Regalen, Ladentisch, Ladentür links und Musikdose oben rechts">
+<figcaption><code>img/szenen/buchladen.jpg</code><span>1280 × 714 Pixel, 205,5 KB</span><em>Buchladen (zweite Fassung): Regale nicht über Tür und Fenstern der Außenwand.</em></figcaption>
+</figure>
+</div>
+
+<h2 id="aussen">Außenansichten</h2>
+<p>Je eine Fassade pro Station, zu sehen bei der Ankunft an einem noch geschlossenen Ort. 1280 × 714, ohne Schrift.</p>
+<div class="liste breit-liste">
+<figure class="karte breit">
+<img src="../img/szenen/aussen-theater.jpg" width="1280" height="714" alt="Außenansicht des Mariinski-Theaters am Abend mit Plakaten und Doppeltor">
+<figcaption><code>img/szenen/aussen-theater.jpg</code><span>1280 × 714 Pixel, 204,9 KB</span><em>Theater: Eingang mit zwei Plakaten, Straßenlaterne links.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/aussen-buchladen.jpg" width="1280" height="714" alt="Außenansicht des Buchladens, Fachwerkhaus mit Erkerfenster, Nussknacker und Glocke">
+<figcaption><code>img/szenen/aussen-buchladen.jpg</code><span>1280 × 714 Pixel, 177,7 KB</span><em>Buchladen: Erkerfenster mit Nussknacker, Glocke, Schild mit offenem Buch, Kreidetafel. Im Hintergrund eine Kirche im Stil der Erlöserkirche auf dem Blut, die 1892 noch im Bau war (kleiner Mangel).</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/aussen-suesswaren.jpg" width="1280" height="714" alt="Außenansicht des Süßwarengeschäfts in Rosa und Mintgrün mit gestreifter Markise">
+<figcaption><code>img/szenen/aussen-suesswaren.jpg</code><span>1280 × 714 Pixel, 222,6 KB</span><em>Süßwaren: Markise, Schaufenster mit Lebkuchen und Marzipan. Im Hintergrund dieselbe Kirche wie beim Buchladen (kleiner Mangel).</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/aussen-buehnenbau.jpg" width="1280" height="714" alt="Außenansicht der Bühnenbauer-Werkstatt, Holzscheune mit bemalten Kulissen">
+<figcaption><code>img/szenen/aussen-buehnenbau.jpg</code><span>1280 × 714 Pixel, 185,2 KB</span><em>Bühnenbau: Scheunentor, angelehnte bemalte Kulissen, Farbeimer, Kreidetafel mit Krone und Masken.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/aussen-instrumentenbauer.jpg" width="1280" height="714" alt="Außenansicht des Instrumentenbauers, Backsteinhaus mit Geigen, Harfe und Horn im Schaufenster">
+<figcaption><code>img/szenen/aussen-instrumentenbauer.jpg</code><span>1280 × 714 Pixel, 180,3 KB</span><em>Instrumentenbauer: Schaufenster mit Geigen, Harfe, Horn und Flöte. Die Hängelaterne sitzt auf der Dachkante (kleiner Mangel).</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/aussen-hafen.jpg" width="1280" height="714" alt="Außenansicht des Hafens mit Kai, Kran, Kisten und Segelschiff">
+<figcaption><code>img/szenen/aussen-hafen.jpg</code><span>1280 × 714 Pixel, 245,6 KB</span><em>Hafen: Holzkai, Kran, Kisten und Fässer, Lagerhaus mit Tor links, Segelschiff rechts.</em></figcaption>
+</figure>
+</div>
+
+<h2 id="karte">Stadtkarte</h2>
+<div class="liste breit-liste">
+<figure class="karte breit">
+<img src="../img/karte.jpg" width="1280" height="714" alt="Stadtkarte von Sankt Petersburg 1892 im Winter mit verziertem Rand">
+<figcaption><code>img/karte.jpg</code><span>1280 × 714 Pixel, 331,5 KB</span><em>Karte: sieben Wahrzeichen, keine Wege; das Schild „INSTRUMENT MAKER“ ist englisch (bekannter kleiner Mangel).</em></figcaption>
+</figure>
+</div>
+
+<p class="fuss">Diese Seite liegt nur in <code>docs/</code> und gehört nicht zum Offline-Paket. Sie lädt nichts von außen.</p>
+</main>
+</body>
+</html>
