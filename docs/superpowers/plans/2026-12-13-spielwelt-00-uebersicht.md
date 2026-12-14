@@ -63,3 +63,13 @@ Die drei Pläne lassen sich in drei Sitzungen gleichzeitig ausführen. Anleitung
 - [ ] `npm run paket`, dann `npm test`, `npm run pruefe:paket`, `npm run test:e2e`. Erwartet: 37 Unit-Tests und 4 Browser-Tests grün.
 - [ ] Nach Freigabe zum Pushen: auf einem iPad die Seite öffnen, unter „Info" auf „Bereit ohne Internet" warten, zum Home-Bildschirm hinzufügen, Flugmodus an, Prototyp spielen. Nach einigen Tagen noch einmal prüfen, ob der Speicher noch da ist.
 - [ ] Zwei bis drei Kinder spielen den Prototyp ohne Hilfe. Beobachten, wo sie hängen bleiben. Danach beginnt das Drehbuch (M2 in `ROADMAP.md`).
+
+## Umsetzungsstand (14.12.2026)
+Die drei Stränge wurden mit Subagenten ausgeführt (je Aufgabe ein Umsetzer, danach Prüfung auf Plantreue und auf Codequalität, bei Mängeln Behebung und erneute Prüfung). Zusammengeführt im Branch `integration/prototyp`. Ergebnis: 152 Unit-Tests, 39 Browser-Tests (Chromium), `npm run pruefe:paket` grün. Der Prototyp ist lösbar (53 Zustände, keine Sackgasse, jeder Ort erreichbar).
+
+Wichtige Abweichungen vom Plan, alle nach Prüfungen:
+- **kern:** `welt.js` gehärtet: Gegenstand muss in der Tasche liegen, eine aufgeschlossene Sperre bleibt offen, `gibt` nur einmal, klare Fehlermeldungen. `pruefung.js` deutlich erweitert: Pflichtfelder, Wertebereiche, Rätselaufbau, Kombinationen, `sperrgrund`-Pflicht, Spieleliste gegen `app.js`, Zustandsschlüssel ohne harmlose Orte (sonst wuchs der Suchlauf exponentiell), Obergrenze `max=50000`, `nie` für unerreichbare Orte. Texte und Lagen des Prototyps korrigiert, Mindestabstand der Tippstellen 20.
+- **offline:** `tools/paket.js` prüft `sw.js` zuerst und bricht klar ab; `sw.js` mit testbarer Range-Berechnung, ohne `skipWaiting`, Updates melden sich still; `offline.js` füllt den Speicher bei „Jetzt laden" selbst, Musikabbruch lässt das Grundpaket „bereit"; Browsertest um den Notfall (leerer Speicher) erweitert.
+- **ansicht:** Spielstand wird voll geprüft, Karte sperrt die Seite dahinter (`inert`), Rätsel blendet Leiste und Pip aus und hat einen Weg zurück, Tastatur und Fokus, Ziffernblock im niedrigen Querformat, 37 Browsertests.
+
+Bekannt und bewusst offen: Safari und ein echtes iPad sind ungeprüft; Ausgänge mit `gibt`/`blatt` melden den Gegenstand nicht (kein Inhalt nutzt das); die Sterne eines Rätsels lassen sich über ← nach „Richtig!" doppelt zählen (wie in den Kapiteln); kleine Verbesserungen in den Strangdateien unter „Notizen".

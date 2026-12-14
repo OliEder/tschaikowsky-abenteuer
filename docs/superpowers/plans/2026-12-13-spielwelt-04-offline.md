@@ -1,5 +1,7 @@
 # Spielwelt, Strang offline: Paket, Service Worker, Musikpaket
 
+> **Umsetzungsstand:** Dieser Plan wurde am 13. und 14.12.2026 mit Subagenten ausgeführt. Der Code in den Blöcken ist die erste Fassung. Nach Prüfungen wurde er gehärtet und erweitert (Randfälle, Fehlermeldungen, Tests). Maßgeblich ist der Code im Repository; den Verlauf zeigt `git log` der Stränge. Abweichungen und Zahlen: Abschnitt „Umsetzungsstand" in `2026-12-13-spielwelt-00-uebersicht.md`.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Das Spiel ohne Internet spielbar machen: ein Grundpaket wird beim ersten Besuch automatisch gespeichert, ganze Stücke kommen als Musikpaket erst nach einer Frage.

@@ -15,7 +15,7 @@ Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für de
 4. **`main` ändert nur der Auftraggeber**, oder eine Sitzung auf dessen ausdrückliche Anweisung, und nur nach grünem Qualitätstor. Pushen nur mit Freigabe.
 5. **Vor jeder neuen Aufgabe:** `git fetch --all --prune`, dann `git merge main`. So bleiben Stränge nah beieinander und Konflikte klein.
 6. **Qualitätstor vor jedem Commit:** `npm test`. Vor dem Zusammenführen zusätzlich `npm run pruefe:paket` und `npm run test:e2e`. Ein roter Test wird behoben, nicht übersprungen.
-7. **Strangdatei pflegen:** `docs/arbeit/<strang>.md` nach jeder Aufgabe im selben Commit aktualisieren (Stand, Nächster Schritt, Blockiert durch, Wünsche).
+7. **Strangdatei pflegen:** `docs/arbeit/<strang>.md` (Stand, Nächster Schritt, Blockiert durch, Wünsche) spätestens im Abschlusscommit des Strangs aktualisieren und immer dann, wenn man den Strang für längere Zeit verlässt. Die Pläne führen es als letzte Aufgabe.
 8. **Gesprochene Texte:** Jeder geänderte Satz braucht eine neue Aufnahme (Dateiname = Hash des Textes, Verfahren in `STATUS.md`). Neue Texte bleiben ungesprochen, solange ihr Raum `fertig:false` hat. `fertig:true` setzt nur der Auftraggeber.
 9. **Erzeugte Dateien nie von Hand ändern oder mergen:** `paket.json` und die Zeile `const VERSION=…` in `sw.js`. Nach jeder Änderung an Code, Bildern oder Aufnahmen `npm run paket`. Nach einem Merge neu erzeugen, nicht Konflikte auflösen.
 10. **HTML nur über `setHTML`**, das Ausführbares entfernt. Orte, Leiste und Karte sind per Tastatur bedienbar und beschriftet.

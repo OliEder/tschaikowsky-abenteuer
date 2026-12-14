@@ -63,7 +63,7 @@ Zustand: `{raum, pos, tasche:[], flaggen:{}, blaetter:[], akt}`. Er liegt im bes
 **Laufzeitsicht**
 - Tippen auf einen Ort: Figur geht über die Laufbahn hin, dann wird der Ort ausgelöst. Fehlt etwas, spricht eine Figur den `sperrgrund`.
 - Ausgang: Überblendung in den Zielraum (bei `karte` über das Kartenbild mit Pfad, auf dem die Figur zum Ziel läuft).
-- Gegenstand: wandert in die Leiste. Gegenstände verbrauchen sich nicht und gehen nicht verloren, nur eine Kombination ersetzt zwei durch einen neuen.
+- Gegenstand: wandert in die Leiste. Gegenstände verbrauchen sich nicht und gehen nicht verloren, nur eine Kombination ersetzt zwei durch einen neuen. Eine einmal aufgeschlossene Sperre bleibt offen.
 - Rätsel-Orte öffnen die vorhandenen Rätsel und Minispiele, ein gelöstes Rätsel setzt eine Flagge.
 - Figuren-Orte (Pip, Tschaikowski) sind beliebig oft antippbar. Bei Pip zählt die Hinweisstufe, bei einer neuen Sperre beginnt sie wieder bei 1.
 - „Reduzierte Bewegung": Die Figur springt zum Ziel, statt zu gleiten.
@@ -76,6 +76,7 @@ Zustand: `{raum, pos, tasche:[], flaggen:{}, blaetter:[], akt}`. Er liegt im bes
 
 **Offline**
 - **Grundpaket** (rund 13 MB im Stand vom 13.12.2026: Code, Bilder, Figuren, alle Sprachaufnahmen, Instrumente, Ausschnitte) wird beim ersten Besuch automatisch geladen, mit Fortschrittsanzeige und dem Vermerk „Bereit ohne Internet ✓".
+- Eine neue Version wird erst beim nächsten Start aktiv (kein `skipWaiting`), die Seite zeigt einen Hinweis. Ist der Speicher leer, lädt „Jetzt laden" das Grundpaket neu.
 - **Musikpaket** (ganze Stücke, grob 10 bis 15 MB, geschätzt) wird erst nach einer Frage mit Größe und WLAN-Hinweis geladen. Unter „Info" lässt es sich nachholen und löschen.
 - Die Dateiliste des Grundpakets erzeugt ein Skript aus `data.js`, `raeume.js` und dem Ordnerinhalt. Ein Test prüft, dass sie vollständig ist.
 - Der Abgleich im Zwischenspeicher ignoriert `?v=`, weil die App dies an Dateien hängt. Die Versionsnummer des Service Workers löst bei neuen Dateien eine Aktualisierung aus.
