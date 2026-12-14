@@ -1,7 +1,8 @@
 "use strict";
 /* Ansicht der Spielwelt: Raum zeichnen, Figur laufen lassen, Leiste, Karte, Hinweise.
    Die Regeln stehen in welt.js, der Inhalt in raeume.js. Hier gibt es nur Darstellung und Bedienung.
-   Von app.js kommen $, setHTML, dialog, speak, hud, hudWire, mode, panel, code, choice, GAMES, gen, P, save, draw, leave. */
+   Von app.js kommen $, $$, esc, setHTML, addHTML, preHTML, hud, hudWire, app, panel, mode, dialog, code, choice, order, pairs, GAMES,
+   flakes, later, leave, gen, P, save. */
 
 /* ---------- Geometrie (rein, in Node testbar) ---------- */
 /* nächster Punkt auf der Laufbahn: {i: Teilstück, t: Anteil darauf, x, y, d: Abstand} */
@@ -30,7 +31,7 @@ function punktBei(pts,d){
 
 /* ---------- Darstellung ---------- */
 const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
-let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand}
+let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand, zuletzt: zuletzt angetippter Ort}
 
 /* Gespeicherter Spielstand, voll geprüft. Ist er beschädigt oder veraltet, gibt es null (das Spiel beginnt neu).
    Unbekannte Gegenstände in der Tasche werden entfernt, der übrige Fortschritt bleibt. */
@@ -49,13 +50,13 @@ function weltKnopf(){
   const z=weltZustand();
   preHTML($('#app'),`<div class="card"><b>🧭 Neues Abenteuer (Prototyp)</b><div class="note">Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit.</div><button class="btn" id="weltgo">${z?'Weiter spielen':'Los geht’s'}</button>${z?'<button class="btn alt" id="weltneu">Neu beginnen</button>':''}</div>`);
   $('#weltgo').onclick=()=>startWelt();
-  const n=$('#weltneu');if(n)n.onclick=()=>{P.welt=null;save();startWelt()}}
+  const n=$('#weltneu');if(n)n.onclick=()=>{if(!confirm('Wirklich neu beginnen? Der bisherige Fortschritt geht verloren.'))return;P.welt=null;save();startWelt()}}
 
 function startWelt(){
   leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
-  W={z,busy:false,sel:null};
-  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><div id="p" aria-live="polite"></div></div></div>`);
+  W={z,busy:false,sel:null,zuletzt:null};
+  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();$('#pip').onclick=pipFragt;
   zeigeRaum()}
 
@@ -66,7 +67,8 @@ function zeigeRaum(){
   setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="held" transform="translate(${z.pos[0]} ${z.pos[1]})"><g id="heldk"><image href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="img/held.svg" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
   const sc=$('#sc');
   sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id)};
-  sc.onkeydown=e=>{const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
+  sc.onkeydown=e=>{if(W.busy)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog)
+    const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
   zeichneOrte();zeichneLeiste()}
 
 function zeichneOrte(){
@@ -77,8 +79,15 @@ function zeichneOrte(){
     return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text><text class="cap" y="12" text-anchor="middle">${esc(o.cap)}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}</g>`}).join(''))}
 
 function zeichneLeiste(){
+  const a=document.activeElement,hatte=a&&a.closest&&a.closest('#inv')?a.dataset.g:null; // der Fokus soll beim Neuzeichnen in der Leiste bleiben
   setHTML($('#inv'),W.z.tasche.map(g=>`<button class="slot${W.sel===g?' on':''}" data-g="${g}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
-  $$('#inv .slot').forEach(b=>b.onclick=()=>waehle(b.dataset.g))}
+  $$('#inv .slot').forEach(b=>b.onclick=()=>waehle(b.dataset.g));
+  if(hatte){const b=$$('#inv .slot').find(x=>x.dataset.g===hatte);if(b)b.focus()}}
+
+/* Fokus nach einer Antwort: wieder auf den angetippten Ort, sonst (Ort weg, neuer Raum) auf den ersten */
+function fokus(){
+  const orte=$$('#spl [data-id]'),o=orte.find(g=>g.dataset.id===W.zuletzt)||orte[0];
+  if(o)o.focus()}
 
 /* Antippen in der Leiste: auswählen, abwählen oder mit dem schon gewählten Gegenstand kombinieren */
 function waehle(g){
@@ -120,7 +129,7 @@ function gehe(ziel,fertig){
 function tippe(id){
   if(W.busy)return;
   const z=W.z,o=WELT.ort(RAEUME,z.raum,id),von=z.raum,benutzt=W.sel;
-  W.busy=true;
+  W.busy=true;W.zuletzt=id;
   gehe([o.x,o.y],()=>{
     const r=WELT.ausloesen(z,RAEUME,id,benutzt);
     W.sel=null;if(r.art!=='ausgang')zeichneOrte();zeichneLeiste();speichere();
@@ -136,6 +145,7 @@ function antwort(r,id,von){
     case 'ansehen':case 'figur':case 'gegenstand':return sprich(r.lines,weiter);
     case 'raetsel':return loese(r.raetsel,id);
     case 'ausgang':return wechsle(r,von);
+    case 'leer':return sprich(['P|Das hast du schon erledigt.'],weiter);
     default:return weiter()}}
 
 /* Rätsel aus data.js-Bausteinen: Zahlenschloss, Auswahl, Hörrätsel, Reihenfolge, Zuordnung, Spiel.
@@ -147,11 +157,12 @@ function loese(q,id){
     aus();
     const g=WELT.geloest(W.z,RAEUME,id);
     mode('task');setHTML(panel(),'');zeichneOrte();zeichneLeiste();speichere();
+    document.onkeydown=null; // Rätsel mit Tastensteuerung (Spiele) räumen ihren Handler nicht selbst weg
     sprich(g.lines,()=>{W.busy=false;pruefeEnde()})};
   /* wird NACH dem Aufbau der Rätselansicht angehängt, denn die Rätselfunktionen ersetzen das Panel */
   const zurueck=()=>{
     addHTML(panel(),'<button class="btn sm alt" id="zurueck">↩ Zurück zum Raum</button>');
-    $('#zurueck').onclick=()=>{leave();setHTML(panel(),'');mode('task');W.busy=false;aus()}};
+    $('#zurueck').onclick=()=>{leave();setHTML(panel(),'');mode('task');W.busy=false;aus();fokus()}};
   welt.classList.add('raetsel');mode('task');
   if(q.code){code(q,ende);return zurueck()}
   if(q.choice){choice(panel(),{q:q.choice,a:q.a,why:q.why},ende);return zurueck()}
@@ -163,7 +174,7 @@ function loese(q,id){
 
 /* Raumwechsel: Karte für darstellung:'karte', sonst eine Überblendung */
 function wechsle(r,von){
-  const da=()=>{zeigeRaum();speichere();W.busy=false;pruefeEnde()};
+  const da=()=>{W.zuletzt=null;zeigeRaum();speichere();W.busy=false;pruefeEnde()};
   if(r.darstellung==='karte')return karte(von,r.raum,da);
   const s=$('#stage');
   if(ruhig())return da();
@@ -199,10 +210,11 @@ function pipFragt(){
   const h=WELT.hinweis(W.z,RAEUME,KOMBI);speichere();
   sprich([h?h.text:'P|Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum!'])}
 
-/* Ziel des Prototyps: das erste Notenblatt */
+/* Ziel des Prototyps: das erste Notenblatt. Ist die Antwort zu Ende (busy aus), bekommt ein Ort den Fokus. */
 function pruefeEnde(){
   const z=W.z;
   if(ZIEL(z)&&!z.flaggen.ende_gezeigt){
     z.flaggen.ende_gezeigt=true;speichere();
-    sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'])}}
+    return sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'],fokus)}
+  fokus()}
 if(typeof module!=='undefined')module.exports={naechster,pfad,laenge,punktBei};

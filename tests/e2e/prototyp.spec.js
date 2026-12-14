@@ -304,3 +304,141 @@ test.describe('Rätsel im kleinen Querformat', () => {
     await talk(page).waitFor();
   });
 });
+
+test.describe('Tastatur und Fokus', () => {
+  test('Enter und Leertaste schalten ein laufendes Gespräch weiter, auch wenn der Fokus auf einem Ort liegt', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'hebel').focus();
+    await page.keyboard.press('Enter');
+    await talk(page).waitFor();
+    const zeile1 = await page.locator('#p .say').textContent();
+    await ort(page, 'stand').focus(); // wie ein Tab zu einem anderen Ort
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#p .say')).not.toHaveText(zeile1);
+    const zeile2 = await page.locator('#p .say').textContent();
+    await ort(page, 'stand').focus();
+    await page.keyboard.press(' ');
+    await expect(page.locator('#p .say')).not.toHaveText(zeile2);
+    await expect(page.locator('#inv .slot')).toHaveCount(0); // der Marktstand wurde dabei nicht ausgelöst
+  });
+
+  test('nach dem Gespräch ist der angetippte Ort wieder im Fokus', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'hebel').focus();
+    await page.keyboard.press('Enter');
+    await spricht(page);
+    await expect(ort(page, 'hebel')).toBeFocused();
+  });
+
+  test('ist der angetippte Ort weg, bekommt der erste Ort den Fokus', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'stand').click();
+    await spricht(page);
+    await expect(ort(page, 'stand')).toHaveCount(0);
+    await expect(page.locator('#spl [data-id]').first()).toBeFocused();
+  });
+
+  test('nach einem Raumwechsel hat der erste Ort den Fokus', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'zum_theater').click();
+    await page.locator('#kgo').click();
+    await expect(titel(page)).toContainText('Theaterbüro');
+    await expect(page.locator('#spl [data-id]').first()).toBeFocused();
+  });
+
+  test('nach dem Zurück aus einem Rätsel ist das Rätsel wieder im Fokus', async ({ page }) => {
+    await mitStand(page, stand());
+    await page.locator('#weltgo').click();
+    await ort(page, 'schublade').click();
+    await page.locator('#zurueck').click();
+    await expect(ort(page, 'schublade')).toBeFocused();
+  });
+
+  test('die Leiste behält den Fokus beim Auswählen', async ({ page }) => {
+    await mitStand(page, stand({ tasche: ['blatt_a', 'blatt_b'] }));
+    await page.locator('#weltgo').click();
+    await page.locator('#inv [data-g="blatt_b"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#inv [data-g="blatt_b"]')).toBeFocused();
+    await expect(page.locator('#inv [data-g="blatt_b"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('der Fokusring ist auf hellem Hintergrund sichtbar (weiß mit dunklem Schatten)', async ({ page }) => {
+    await neuesSpiel(page);
+    // wie ein Tastaturnutzer: mit Tab bis zu einem Ort
+    for (let i = 0; i < 14 && !(await page.evaluate(() => document.activeElement && document.activeElement.matches('#sc [data-id]'))); i++) await page.keyboard.press('Tab');
+    const ring = await page.evaluate(() => {
+      const h = document.activeElement.querySelector('.halo'), s = getComputedStyle(h);
+      return { stroke: s.stroke, breite: parseFloat(s.strokeWidth), filter: s.filter, fokusSichtbar: document.activeElement.matches(':focus-visible') };
+    });
+    expect(ring.fokusSichtbar).toBe(true);
+    expect(ring.stroke).toBe('rgb(255, 255, 255)');
+    expect(ring.breite).toBeGreaterThanOrEqual(1.5);
+    expect(ring.filter).toContain('drop-shadow');
+  });
+});
+
+test.describe('Karte im kleinen Querformat', () => {
+  for (const [b, h] of [[667, 375], [568, 320], [1000, 560]]) {
+    test(`Titel, Karte und Knopf passen ohne Scrollen auf ${b}×${h}`, async ({ page }) => {
+      await page.setViewportSize({ width: b, height: h });
+      await neuesSpiel(page);
+      await ort(page, 'zum_theater').click();
+      await page.locator('#kgo').waitFor();
+      const m = await page.evaluate(() => {
+        const o = document.querySelector('.ov2'), r = s => document.querySelector(s).getBoundingClientRect();
+        return { ueberstand: o.scrollHeight - o.clientHeight, titelOben: r('.mbox .q').top, knopfUnten: r('#kgo').bottom, hoehe: innerHeight, kartenBreite: r('.kartesvg').width, boxBreite: r('.mbox').width };
+      });
+      expect(m.ueberstand, 'Seite scrollt').toBeLessThanOrEqual(0);
+      expect(m.titelOben, 'Titel oben abgeschnitten').toBeGreaterThanOrEqual(0);
+      expect(m.knopfUnten, 'Knopf unten abgeschnitten').toBeLessThanOrEqual(m.hoehe);
+      expect(m.kartenBreite, 'Karte breiter als ihr Kasten').toBeLessThanOrEqual(m.boxBreite);
+      await page.screenshot({ path: `test-results/karte-${b}x${h}.png` });
+    });
+  }
+});
+
+test.describe('Kleinigkeiten', () => {
+  test('nach einem Rätsel bleibt kein Tastaturhandler zurück', async ({ page }) => {
+    await mitStand(page, stand());
+    await page.locator('#weltgo').click();
+    // Rätsel an einem Ort ohne Nachtext: danach spricht niemand, der Handler bliebe sonst stehen
+    await page.evaluate(() => { W.busy = true; loese({ code: 'Test?', ans: '1892', why: 'P|Nein.' }, 'kalender'); document.onkeydown = () => {}; });
+    for (const k of ['1', '8', '9', '2']) await page.locator(`.keys [data-k="${k}"]`).click();
+    await page.locator('#nx').click();
+    await expect.poll(() => page.evaluate(() => document.onkeydown)).toBeNull();
+    await expect(page.locator('#p')).toBeHidden();
+  });
+
+  test('Neu beginnen fragt vorher nach', async ({ page }) => {
+    await mitStand(page, stand({ tasche: ['schluessel'] }));
+    await expect(page.locator('#weltneu')).toBeVisible();
+    let frage = null;
+    page.once('dialog', d => { frage = d.message(); d.dismiss(); });
+    await page.locator('#weltneu').click();
+    expect(frage).toContain('Wirklich neu beginnen');
+    await expect(page.locator('.play')).toHaveCount(0);
+    expect((await gespeichert(page)).raum).toBe('buero');
+    expect((await gespeichert(page)).tasche).toEqual(['schluessel']);
+    page.once('dialog', d => d.accept());
+    await page.locator('#weltneu').click();
+    await expect(titel(page)).toContainText('Weihnachtsmarkt');
+    await expect(page.locator('#inv .slot')).toHaveCount(0);
+  });
+
+  test('ein schon gelöstes Rätsel antwortet, dass es erledigt ist', async ({ page }) => {
+    await mitStand(page, stand({ tasche: ['schluessel'], erledigt: { 'buero.schublade': true } }));
+    await page.locator('#weltgo').click();
+    await ort(page, 'schublade').click();
+    await talk(page).waitFor({ timeout: 5000 });
+    await expect(page.locator('#p .say')).toContainText('schon erledigt');
+    await spricht(page);
+    await expect(page.locator('#zurueck')).toHaveCount(0);
+  });
+
+  test('die Leiste ist als Gruppe beschriftet', async ({ page }) => {
+    await neuesSpiel(page);
+    await expect(page.locator('#inv')).toHaveAttribute('role', 'group');
+    await expect(page.locator('#inv')).toHaveAttribute('aria-label', 'Tasche');
+  });
+});

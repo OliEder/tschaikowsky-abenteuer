@@ -7,7 +7,7 @@
 .slot{min-width:48px;min-height:48px}
 .pipbtn{position:absolute;right:8px;top:8px;z-index:3;width:56px;height:56px;padding:2px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
 .pipbtn img{width:100%;height:100%;object-fit:contain;object-position:center top}
-.kartesvg{width:100%;height:auto;display:block;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
+.kartesvg{width:min(100%,calc((100vh - 160px)*1.6));height:auto;display:block;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
 .kartesvg .kpfad{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:2.5 2.5;opacity:.8}
 .kartesvg .pin circle{fill:#f2c14e;stroke:#101a3a;stroke-width:.9}
 .kartesvg .pin.ziel circle{fill:#4cc38a}
@@ -19,3 +19,5 @@
 .play #zurueck{position:absolute;top:6px;right:8px;margin:0}
 .play #p:has(#zurueck)>.q{padding-right:220px;min-height:40px}
 .play #p:has(#nx) #zurueck{display:none}
+/* Fokusring auf hellem Hintergrund: weiß mit dunklem Schatten. Die zweite Auswahl schlägt die pulsierende goldene Umrandung in index.html. */
+.welt .sp:focus-visible .halo,.welt .sp:not(.done):not(.lock):not(.opt):focus-visible .halo{stroke:#fff;stroke-width:1.6;stroke-dasharray:none;filter:drop-shadow(0 0 1.2px #000)}
