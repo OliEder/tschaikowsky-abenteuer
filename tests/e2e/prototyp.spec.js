@@ -125,3 +125,73 @@ test.describe('mit Bewegung', () => {
     expect(da).not.toBe(unterwegs);
   });
 });
+
+/* ---------- Nachgeschärft nach der Browser-Prüfung der Darstellung ---------- */
+
+/* Startet mit einem vorgegebenen Spielstand (nuss-v2.welt) und bleibt auf der Übersicht. */
+async function mitStand(page, welt) {
+  await page.goto('/index.html');
+  await page.evaluate(w => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: w })); }, welt);
+  await page.reload();
+}
+const stand = (zusatz = {}) => ({ raum: 'buero', pos: [24, 88], tasche: [], flaggen: {}, erledigt: {}, blaetter: [], stufe: {}, ...zusatz });
+const gespeichert = page => page.evaluate(() => JSON.parse(localStorage.getItem('nuss-v2')).welt);
+
+test.describe('Spielstand aus dem Speicher', () => {
+  test('ein unbekannter Gegenstand fliegt raus, der Fortschritt bleibt', async ({ page }) => {
+    const fehler = [];
+    page.on('pageerror', e => fehler.push(e.message));
+    await mitStand(page, stand({ tasche: ['gibtsnicht', 'schluessel'] }));
+    await expect(page.locator('#weltgo')).toContainText('Weiter');
+    await page.locator('#weltgo').click();
+    await expect(titel(page)).toContainText('Theaterbüro');
+    await expect(page.locator('#inv .slot')).toHaveCount(1);
+    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+    expect(fehler).toEqual([]);
+  });
+
+  test('ohne erledigt beginnt das Spiel neu im Markt', async ({ page }) => {
+    const fehler = [];
+    page.on('pageerror', e => fehler.push(e.message));
+    const ohne = stand();
+    delete ohne.erledigt;
+    await mitStand(page, ohne);
+    await expect(page.locator('#weltgo')).toContainText('Los geht');
+    await expect(page.locator('#weltneu')).toHaveCount(0);
+    await page.locator('#weltgo').click();
+    await expect(titel(page)).toContainText('Weihnachtsmarkt');
+    await expect(page.locator('#inv .slot')).toHaveCount(0);
+    await ort(page, 'hebel').click();
+    await talk(page).waitFor();
+    expect(fehler).toEqual([]);
+  });
+
+  const kaputt = {
+    'Raum ist ein geerbter Schlüssel': stand({ raum: 'constructor' }),
+    'Raum gibt es nicht': stand({ raum: 'keller' }),
+    'Position mit nur einer Zahl': stand({ pos: [24] }),
+    'Position mit drei Zahlen': stand({ pos: [24, 88, 5] }),
+    'Position mit Text': stand({ pos: ['a', 'b'] }),
+    'Position mit null': stand({ pos: [null, 88] }),
+    'Tasche ist ein Objekt': stand({ tasche: {} }),
+    'Blätter sind ein Text': stand({ blaetter: 'b1' }),
+    'Flaggen sind ein Array': stand({ flaggen: [] }),
+    'Stufe ist null': stand({ stufe: null }),
+  };
+  for (const [name, welt] of Object.entries(kaputt)) {
+    test('beschädigter Spielstand (' + name + '): neues Spiel statt Absturz', async ({ page }) => {
+      const fehler = [];
+      page.on('pageerror', e => fehler.push(e.message));
+      await mitStand(page, welt);
+      await expect(page.locator('#weltgo')).toContainText('Los geht');
+      await page.locator('#weltgo').click();
+      await expect(titel(page)).toContainText('Weihnachtsmarkt');
+      await ort(page, 'hebel').click();
+      await talk(page).waitFor();
+      expect(fehler).toEqual([]);
+    });
+  }
+});
+
