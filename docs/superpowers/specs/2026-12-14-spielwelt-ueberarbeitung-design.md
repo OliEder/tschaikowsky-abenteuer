@@ -67,6 +67,7 @@ Allgemeine Antworten wählt das Spiel zufällig, nie dieselbe zweimal hintereina
 - Stationen sind Orte der Stadt mit einem oder mehreren Räumen. Man verlässt eine Station nach draußen und wählt auf der Karte die nächste. Kein Knopf springt aus einem Innenraum auf die Karte.
 - Die Figur läuft auf dem kürzesten Weg zwischen Stationen, bei „reduzierter Bewegung“ springt sie.
 - Jede Station ist betretbar. Geschlossene Teile (die Werkstatt hinter der Ladentür) haben einen Sperrgrund. Davor kann man erkunden, Aushänge lesen und mit Leuten sprechen.
+- **Jede Station hat eine Außenansicht** (Fassade, Hof, Kai), in der man ankommt (Einstieg der Station, Wunsch des Auftraggebers am 14.12.2026). Die Innenräume liegen hinter der Tür. Ist ein Innenraum noch geschlossen, bleibt die Außenansicht der Ort für Schaufenster, Aushang und Gespräche, die Tür trägt den Sperrgrund. Die Außenansicht ist ein eigener Raum der Station (`<station>_aussen`) mit Bild `img/szenen/aussen-<station>.jpg`. Das Theater hat ein gemeinsames Außenbild für Büro, Arbeitszimmer, Probensaal, Probebühne, Orchestergraben, Kulissenlager und Zuschauerraum. Der Markt ist selbst draußen.
 - Jeder Fortschritt öffnet mindestens ein Nebenziel, eine Regel für das Drehbuch, die `pruefung.js` prüft.
 - Eine Station kann durch ein Ereignis neu erscheinen (die Gasse, in die das Blatt wehte).
 - Nebenstationen (Instrumente, Zeitwissen) sind „optional“ und bleiben aus dem Suchlauf heraus.
