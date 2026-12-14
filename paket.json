@@ -1,5 +1,5 @@
 {
- "version": "023472e28316",
+ "version": "991fde9ba844",
  "grund": [
   "index.html",
   "app.js",
@@ -218,6 +218,7 @@
   "img/fig/pip.webp",
   "img/fig/tsch.webp",
   "img/harfe.svg",
+  "img/held.svg",
   "img/portraet.jpg",
   "img/szene0.jpg",
   "img/szene1.jpg",
@@ -231,7 +232,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 12517548,
+  "grund": 12544386,
   "musik": 0
  }
 }
