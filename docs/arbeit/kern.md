@@ -4,7 +4,7 @@ Stand: Aufgaben K1 bis K4 sind erledigt. Regeln (`welt.js`), Datenprüfung mit L
 Plan: `docs/superpowers/plans/2026-12-13-spielwelt-02-kern.md`. Meine Dateien: Tabelle in `AGENTS.md`.
 
 ## Nächster Schritt
-Warten auf die Zusammenführung durch den Auftraggeber. Danach beginnt das Drehbuch (M2 in `ROADMAP.md`): Raumplan aller Akte in `raeume.js`, jeder Raum mit `fertig:false`, bis der Auftraggeber freigibt. Vor jeder Änderung der Inhalte `npm test` laufen lassen: `pruefen` und `loesbar` prüfen die Daten.
+Zusammengeführt in `main` (2026-12-14). Nichts Neues an Regeln oder Inhalt anfangen, bis der Auftraggeber den Entwurf nach dem ersten Test überarbeitet hat (Rückmeldung in `STATUS.md`, „Offen“): Sie berührt Rätsel, Hinweise, Gespräche und die Struktur der Räume und damit `welt.js`, `raeume.js` und `pruefung.js`. Danach beginnt das Drehbuch (M2 in `ROADMAP.md`), jeder Raum mit `fertig:false`, bis der Auftraggeber freigibt. Vor jeder Änderung der Inhalte `npm test` laufen lassen: `pruefen` und `loesbar` prüfen die Daten.
 
 ## Blockiert durch
 Nichts.
