@@ -48,6 +48,26 @@ function pruefeRaum(rid,r){
     r.weg.forEach((p,i)=>{if(!punkt(p))fe('weg-Punkt '+(i+1)+' muss [x,y] im Bereich sein')})}
   return f}
 
+/* Reaktionen als Objekte und sonst eines Orts mit Zustand. Gibt die Zeilen zurück, die noch auf ihren Sprecher zu prüfen sind. */
+function pruefeZustand(o,fe){
+  const zl=[],re=o.reaktionen===undefined?[]:o.reaktionen;
+  if(!Array.isArray(re))fe('reaktionen muss eine Liste sein');
+  else if(!re.every(obj))fe('Reaktionen: entweder Listen von Listen oder Objekte');
+  else{
+    const ids=new Set();
+    re.forEach((r,i)=>{
+      const m=t=>fe('Reaktion '+(text(r.id)?r.id:'Nr. '+(i+1))+': '+t);
+      if(!text(r.id))m('id fehlt');else{if(ids.has(r.id))fe('doppelte Reaktions-id '+r.id);ids.add(r.id)}
+      if(Array.isArray(r.lines)&&r.lines.length)zl.push(...r.lines);else m('lines fehlt (Liste nichtleerer Zeilen)');
+      if(r.wissen!==undefined&&!text(r.wissen))m('wissen muss ein Text sein');
+      for(const n of['wenn','nicht'])if(r[n]!==undefined&&!(Array.isArray(r[n])&&r[n].every(text)))m(n+' muss eine Liste von Flaggen sein');
+      if(r.verweis!==undefined){
+        if(!text(r.wissen))m('verweis braucht wissen');
+        if(Array.isArray(r.verweis)&&r.verweis.length)zl.push(...r.verweis);else m('verweis muss eine nichtleere Liste sein')}})}
+  if(o.sonst!==undefined){
+    if(Array.isArray(o.sonst)&&o.sonst.every(l=>Array.isArray(l)&&l.length))zl.push(...o.sonst.flat());else fe('sonst muss eine Liste nichtleerer Listen sein')}
+  return zl}
+
 /* Ein Ort für sich: Pflichtfelder, Typen, Bereiche, Zeilen. Verweise auf anderes prüft pruefeVerweise. */
 function pruefeOrt(k,o){
   if(!obj(o))return[k+': Ort ist kein Objekt'];
@@ -61,8 +81,10 @@ function pruefeOrt(k,o){
   if(Array.isArray(o.hinweise)&&o.hinweise.length!==3)fe('Hinweise brauchen genau 3 Stufen');
   if((o.mit||(o.braucht&&o.braucht.length))&&o.sperrgrund===undefined)fe('braucht einen sperrgrund, weil er mit/braucht hat');
   if(o.sperrgrund!==undefined)zl.push(o.sperrgrund);
-  if(['ansehen','gegenstand'].includes(o.art)&&!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei ansehen und gegenstand)');
-  if(o.art==='figur'){const re=o.reaktionen;
+  const mitZustand=['ansehen','figur'].includes(o.art)&&WELT.zustand(o);
+  if(mitZustand)zl.push(...pruefeZustand(o,fe));
+  if(['ansehen','gegenstand'].includes(o.art)&&!mitZustand&&!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei ansehen und gegenstand)');
+  if(o.art==='figur'&&!mitZustand){const re=o.reaktionen;
     if(Array.isArray(re)&&re.length&&re.every(l=>Array.isArray(l)&&l.length))zl.push(...re.flat());else fe('Figur ohne Reaktionen (Liste nichtleerer Listen)')}
   if(o.art==='ausgang'){
     if(!paar(o.ziel))fe('ziel fehlt oder ist kein Paar [Raum, Eingang]');
@@ -75,12 +97,19 @@ function pruefeOrt(k,o){
 
 /* Verweise zwischen den Daten: Ziele, Flaggen, Gegenstände. Räume ohne orte-Liste und Orte, die kein Objekt sind, fehlen hier (siehe pruefeRaum, pruefeOrt). */
 function pruefeVerweise(R,K){
-  const f=[],orte=alle(R),ks=K.filter(obj);
-  const gibt=new Set([...orte.map(([,o])=>o.gibt),...ks.map(c=>c.ergibt)].filter(Boolean)),flaggen=new Set(orte.map(([,o])=>o.flagge).filter(Boolean));
+  const f=[],orte=alle(R),ks=K.filter(obj),liste=x=>Array.isArray(x)?x:[],reaktionen=o=>liste(o.reaktionen).filter(obj);
+  const wissen=new Set(orte.flatMap(([,o])=>reaktionen(o).map(r=>r.wissen).filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
+  /* gelernt:<wissen> setzt gelesen() nach einer Reaktion mit wissen, geklaert:<wissen> ein Rätsel mit klaert */
+  const gibt=new Set([...orte.map(([,o])=>o.gibt),...ks.map(c=>c.ergibt)].filter(Boolean)),
+    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w)]);
   for(const[,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
-    for(const n of Array.isArray(o.braucht)?o.braucht:[])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);
+    for(const n of[...liste(o.braucht),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);
+    if(o.klaert!==undefined){
+      if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
+      else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
+    for(const r of reaktionen(o))if(r.verweis!==undefined&&text(r.wissen)&&!klaert.has(r.wissen))f.push(k+': Reaktion '+r.id+': verweis, aber kein Rätsel mit klaert '+r.wissen);
     if(o.mit&&!gibt.has(o.mit))f.push(k+': unbekannter Gegenstand '+o.mit)}
   for(const c of ks)if(!gibt.has(c.a)||!gibt.has(c.b))f.push('Kombination '+c.a+'+'+c.b+': unbekannter Gegenstand');
   return f}
@@ -127,13 +156,14 @@ function texte(r){
    Zustandsschlüssel: erledigt zählt nur für Orte mit gibt oder mit (wichtig), nur diese lesen es in welt.js;
    so verdoppelt ein bloß angesehener Ort die Zustände nicht. */
 const zk=(z,wichtig)=>JSON.stringify([z.raum,[...z.tasche].sort(),Object.keys(z.flaggen).sort(),Object.keys(z.erledigt).filter(k=>wichtig.has(k)).sort(),[...z.blaetter].sort()]);
-/* Alle Folgezustände von z (Schlüssel kz) als Map Schlüssel -> Zustand. erreicht sammelt die Orte, die sich auslösen ließen (nicht gesperrt). */
+/* Alle Folgezustände von z (Schlüssel kz) als Map Schlüssel -> Zustand. erreicht sammelt die Orte, die sich auslösen ließen (nicht gesperrt).
+   Wissen aus einer Reaktion gilt als bis zum Ende gelesen; gesehen und zaehler zählen nicht zum Zustandsschlüssel. */
 function schritte(z,kz,R,K,wichtig,erreicht){
   const aus=new Map();
   const probiere=f=>{const c=WELT.klon(z);f(c);const k=zk(c,wichtig);if(k!==kz)aus.set(k,c)};
   for(const o of R[z.raum].orte)
     for(const b of[null,...(o.mit&&z.tasche.includes(o.mit)?[o.mit]:[])])
-      probiere(c=>{const r=WELT.ausloesen(c,R,o.id,b);if(r.art!=='gesperrt')erreicht.add(WELT.key(z.raum,o.id));if(r.art==='raetsel')WELT.geloest(c,R,o.id)});
+      probiere(c=>{const r=WELT.ausloesen(c,R,o.id,b);if(r.art!=='gesperrt')erreicht.add(WELT.key(z.raum,o.id));if(r.art==='raetsel')WELT.geloest(c,R,o.id);if(r.wissen)WELT.gelesen(c,r.wissen)});
   for(const a of z.tasche)for(const b of z.tasche)if(a<b)probiere(c=>WELT.kombinieren(c,K,a,b));
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).

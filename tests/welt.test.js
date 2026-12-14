@@ -266,3 +266,127 @@ test('zeilenVon und zeilenKombi liefern jede gesprochene Zeile',()=>{
   assert.deepEqual(WELT.zeilenKombi({lines:['E|z'],hinweise:['P|k1','P|k2','P|k3']}).sort(),['E|z','P|k1','P|k2','P|k3']);
   assert.deepEqual(WELT.zeilenKombi({}),[]);
 });
+
+/* Reaktionen mit Zustand (Entwurf 2026-12-14, „Zustandsabhängige Reaktionen“) */
+const START_A={raum:'a',eingang:'start'};
+const ortWelt=(o,mehr=[])=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[{id:'k',art:'ansehen',x:10,y:50,cap:'Kalender',...o},...mehr]}};
+  return{R,z:WELT.neu(R,START_A)};
+};
+const zuf=(...w)=>{let i=0;return()=>w[i++%w.length]};
+const tipp=(z,R,zufall)=>WELT.ausloesen(z,R,'k',null,zufall);
+const ergebnis=(lines,reaktion=null,wissen=null,verweis=false,art='ansehen')=>({art,lines,reaktion,wissen,verweis});
+const S3=[['E|s0'],['E|s1'],['E|s2']];
+
+test('neu: Zustand für gesehene Reaktionen und Verweise',()=>{
+  const{z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']}]});
+  assert.deepEqual(z.gesehen,{});assert.deepEqual(z.zaehler,{verweise:0,zuletzt:{}});
+});
+
+test('Reaktionen: jede neue einmal der Reihe nach, danach allgemeine Antworten',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']},{id:'b',lines:['E|b']}],sonst:S3});
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|a'],'a'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|b'],'b'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|s0']));
+});
+
+test('Allgemeine Antworten: nie dieselbe zweimal hintereinander, auch bei Zufallswerten an den Rändern',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']}],sonst:S3});
+  tipp(z,R,zuf(0));
+  const f=zuf(0,0.3,0.6,0.999),zeilen=Array.from({length:60},()=>tipp(z,R,f).lines[0]);
+  zeilen.forEach((l,i)=>{assert.ok(['E|s0','E|s1','E|s2'].includes(l));if(i)assert.notEqual(l,zeilen[i-1])});
+  assert.equal(new Set(zeilen).size,3);
+});
+
+test('Allgemeine Antworten: eine einzige darf sich wiederholen, ohne sonst bleibt die Zeilenliste leer',()=>{
+  const eine=ortWelt({reaktionen:[],sonst:[['E|nur']]});
+  assert.deepEqual([tipp(eine.z,eine.R,zuf(0.9)).lines,tipp(eine.z,eine.R,zuf(0.9)).lines],[['E|nur'],['E|nur']]);
+  const keine=ortWelt({reaktionen:[{id:'a',lines:['E|a']}]});
+  tipp(keine.z,keine.R);
+  assert.deepEqual(tipp(keine.z,keine.R),ergebnis([]));
+});
+
+test('Reaktionen: wenn und nicht prüfen Flaggen',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'nachts',wenn:['nacht'],lines:['E|Nacht.']},{id:'tags',nicht:['nacht'],lines:['E|Tag.']}],sonst:S3});
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'tags');
+  z.flaggen.nacht=true;
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'nachts');
+  assert.equal(tipp(z,R,zuf(0)).reaktion,null);
+});
+
+test('Wissen: kommt wieder, bis es zu Ende gelesen ist',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'jahr',wissen:'jahr1892',lines:['E|1892.']},{id:'x',lines:['E|x']}],sonst:S3});
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|1892.'],'jahr','jahr1892'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|1892.'],'jahr','jahr1892'));
+  assert.equal(z.flaggen['gelernt:jahr1892'],undefined);
+  WELT.gelesen(z,'jahr1892');
+  assert.equal(z.flaggen['gelernt:jahr1892'],true);
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'x');
+});
+
+test('Verweis: gelernt, aber das Rätsel offen: die ersten drei immer, danach nur bei Zufall unter 0,5',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'jahr',wissen:'jahr1892',verweis:['P|Steht das nicht im Notizbuch?'],lines:['E|1892.']}],sonst:S3});
+  tipp(z,R);WELT.gelesen(z,'jahr1892');
+  const v=ergebnis(['P|Steht das nicht im Notizbuch?'],null,null,true);
+  for(let i=0;i<3;i++)assert.deepEqual(tipp(z,R,zuf(0.99)),v);
+  assert.equal(z.zaehler.verweise,3);
+  assert.deepEqual(tipp(z,R,zuf(0.9,0)),ergebnis(['E|s0']));
+  assert.deepEqual(tipp(z,R,zuf(0.1)),v);
+  assert.equal(z.zaehler.verweise,4);
+});
+
+test('Verweis: der Zähler gilt für das ganze Spiel, nicht je Ort',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'j',wissen:'w1',verweis:['P|v']},{id:'k2',wissen:'w2',verweis:['P|v']}].map(r=>({lines:['E|l'],...r})),sonst:S3});
+  z.flaggen['gelernt:w1']=true;z.flaggen['gelernt:w2']=true;z.zaehler.verweise=2;
+  assert.equal(tipp(z,R,zuf(0.99)).verweis,true);
+  assert.equal(tipp(z,R,zuf(0.99,0)).verweis,false);
+});
+
+test('Wissen geklärt: kein Verweis mehr, wieder neue Reaktionen und allgemeine Antworten',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'jahr',wissen:'jahr1892',verweis:['P|v'],lines:['E|1892.']},{id:'x',lines:['E|x']}],sonst:S3});
+  tipp(z,R);WELT.gelesen(z,'jahr1892');
+  assert.equal(tipp(z,R,zuf(0.99)).verweis,true);
+  z.flaggen['geklaert:jahr1892']=true;
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|x'],'x'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|s0']));
+});
+
+test('Wissen ohne verweis-Zeilen: nach dem Lesen wie jede andere Reaktion',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'jahr',wissen:'jahr1892',lines:['E|1892.']}],sonst:S3});
+  tipp(z,R);WELT.gelesen(z,'jahr1892');
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|s0']));
+});
+
+test('Rätsel mit klaert setzt beim Lösen die Flagge geklaert',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']}]},[{id:'r',art:'raetsel',x:20,y:50,cap:'R',raetsel:{code:'?',ans:'1892'},klaert:['jahr1892','anderes']}]);
+  WELT.ausloesen(z,R,'r');WELT.geloest(z,R,'r');
+  assert.equal(z.flaggen['geklaert:jahr1892'],true);assert.equal(z.flaggen['geklaert:anderes'],true);
+});
+
+test('Figur mit Reaktionen als Objekte: art bleibt figur',()=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[{id:'k',art:'figur',x:10,y:50,cap:'Hans',reaktionen:[{id:'hallo',lines:['T|Hallo']}],sonst:S3}]}};
+  const z=WELT.neu(R,START_A);
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['T|Hallo'],'hallo',null,false,'figur'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|s0'],null,null,false,'figur'));
+});
+
+test('Alter oder beschädigter Spielstand ohne die neuen Felder funktioniert weiter',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']}],sonst:S3});
+  delete z.gesehen;delete z.zaehler;
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'a');
+  z.gesehen=5;z.zaehler=null;
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'a');
+  z.gesehen={'a.k':'kaputt'};z.zaehler={verweise:'x',zuletzt:7};
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'a');
+  assert.equal(tipp(z,R,zuf(0)).lines[0],'E|s0');
+});
+
+test('Reaktionen als Listen von Listen verhalten sich wie bisher',()=>{
+  const{R,z}=spiel();z.raum='b';
+  assert.deepEqual(WELT.ausloesen(z,R,'hans'),{art:'figur',lines:['T|Eins']});
+});
+
+test('zeilenVon: Zeilen neuer Reaktionen, ihrer Verweise und der allgemeinen Antworten',()=>{
+  const o={id:'o',reaktionen:[{id:'r',lines:['E|l1'],verweis:['P|v1']},{id:'s',lines:['E|l2']}],sonst:[['E|s1','E|s2'],['E|s3']]};
+  assert.deepEqual(WELT.zeilenVon(o).sort(),['E|l1','E|l2','E|s1','E|s2','E|s3','P|v1']);
+});

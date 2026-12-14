@@ -1,7 +1,7 @@
 "use strict";
 /* Regeln der Spielwelt, ohne DOM, damit alles in Node testbar ist.
    Daten (R = Räume, K = Kombinationen) kommen aus raeume.js.
-   Zustand z: {raum, pos, tasche, flaggen, erledigt, blaetter, stufe}
+   Zustand z: {raum, pos, tasche, flaggen, erledigt, blaetter, stufe, gesehen, zaehler}
    Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang
    braucht: Flaggen, die gesetzt sein müssen. mit: Gegenstand, der in der Tasche liegt und angetippt (benutzt) werden muss.
    Eine einmal mit "mit" aufgeschlossene Sperre bleibt offen (der Ort steht dann in erledigt).
@@ -14,13 +14,22 @@
    hinweis betrachtet nur den aktuellen Raum. Kombinationshinweise haben Vorrang vor Ort-Hinweisen.
    Ein offener Ort ist ein Ort, der nicht erledigt ist; die Reihenfolge von orte bestimmt, welcher zuerst einen Hinweis bekommt.
    Zurückgegebene lines (auch von kombinieren) und raetsel sind Verweise in die Daten und dürfen nicht verändert werden.
+   Reaktionen mit Zustand (ansehen, figur): Hat ein Ort sonst oder Reaktionen als Objekte {id,lines,wissen?,verweis?,wenn?,nicht?}, wählt ausloesen:
+   1. Wissen, das noch nicht gelesen ist (Flagge gelernt:<wissen>, gesetzt von gelesen() am Ende des Lesens),
+   2. gelernt, aber das Rätsel offen (geklaert:<wissen> fehlt, setzt ein Rätsel mit klaert): die ersten VERWEIS_IMMER Verweise im Spiel immer, danach bei zufall()<VERWEIS_CHANCE,
+   3. die nächste noch nicht gezeigte Reaktion, deren wenn und nicht stimmen,
+   4. eine allgemeine Antwort aus sonst, zufällig und nie dieselbe wie zuletzt.
+   gesehen (je Ort die gezeigten ids) und zaehler ({verweise, zuletzt}) sind reiner Spielstand und fehlen in alten Ständen; sie werden ergänzt.
+   Reaktionen als Listen von Listen (figur) laufen wie bisher reihum.
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
+  const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5;
   const key=(raum,id)=>raum+'.'+id;
+  const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   const klon=z=>JSON.parse(JSON.stringify(z));
   const raumVon=(R,raum)=>{if(!R[raum])throw new Error('Raum fehlt: '+raum);return R[raum]};
   const eingang=(R,raum,e)=>{const p=raumVon(R,raum).eingaenge[e];if(!p)throw new Error('Eingang fehlt: '+key(raum,e));return p.slice()};
-  const neu=(R,start)=>({raum:start.raum,pos:eingang(R,start.raum,start.eingang),tasche:[],flaggen:{},erledigt:{},blaetter:[],stufe:{}});
+  const neu=(R,start)=>({raum:start.raum,pos:eingang(R,start.raum,start.eingang),tasche:[],flaggen:{},erledigt:{},blaetter:[],stufe:{},gesehen:{},zaehler:{verweise:0,zuletzt:{}}});
   const ort=(R,raum,id)=>{const o=raumVon(R,raum).orte.find(x=>x.id===id);if(!o)throw new Error('Ort fehlt: '+key(raum,id));return o};
   const fehlt=(z,o,k,benutzt)=>{
     const f=(o.braucht||[]).filter(n=>!z.flaggen[n]);
@@ -28,7 +37,7 @@ const WELT=(()=>{
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
-  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),...(o.reaktionen||[]).flat(),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro].filter(Boolean);
+  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro].filter(Boolean);
   const zeilenKombi=k=>[...(k.lines||[]),...(k.hinweise||[])];
 
   /* Wirkungen eines erfolgreich ausgelösten Orts */
@@ -36,13 +45,49 @@ const WELT=(()=>{
     if(o.gibt&&!z.erledigt[key(raum,o.id)]&&!z.tasche.includes(o.gibt))z.tasche.push(o.gibt);
     if(o.flagge)z.flaggen[o.flagge]=true;
     if(o.blatt&&!z.blaetter.includes(o.blatt))z.blaetter.push(o.blatt);
+    for(const w of o.klaert||[])z.flaggen['geklaert:'+w]=true;
     z.erledigt[key(raum,o.id)]=true}
 
+  /* Reaktionen mit Zustand. Alte oder beschädigte Stände ohne gesehen und zaehler werden ergänzt. */
+  const zustand=o=>Array.isArray(o.sonst)||(Array.isArray(o.reaktionen)&&o.reaktionen.some(einfach));
+  const merke=z=>{
+    if(!einfach(z.gesehen))z.gesehen={};
+    if(!einfach(z.zaehler))z.zaehler={};
+    if(!Number.isFinite(z.zaehler.verweise))z.zaehler.verweise=0;
+    if(!einfach(z.zaehler.zuletzt))z.zaehler.zuletzt={}};
+  const antwort=(art,lines,reaktion=null,wissen=null,verweis=false)=>({art,lines,reaktion,wissen,verweis});
+  /* Zufällige allgemeine Antwort, nie dieselbe wie zuletzt (gibt es nur eine, wiederholt sie sich) */
+  function allgemein(z,k,o,art,zufall){
+    const S=Array.isArray(o.sonst)?o.sonst:[];
+    if(!S.length)return antwort(art,[]);
+    const m=z.zaehler.zuletzt,last=Number.isInteger(m[k])&&m[k]<S.length?m[k]:-1,wahl=last>=0&&S.length>1?S.length-1:S.length;
+    let i=Math.min(Math.floor(zufall()*wahl),wahl-1);
+    if(wahl<S.length&&i>=last)i++;
+    m[k]=i;return antwort(art,S[i])}
+  function reagiere(z,raum,o,zufall){
+    merke(z);
+    const k=key(raum,o.id),art=o.art==='figur'?'figur':'ansehen',gelernt=r=>z.flaggen['gelernt:'+r.wissen];
+    const ok=r=>(r.wenn||[]).every(f=>z.flaggen[f])&&!(r.nicht||[]).some(f=>z.flaggen[f]);
+    const da=(Array.isArray(o.reaktionen)?o.reaktionen:[]).filter(r=>einfach(r)&&ok(r));
+    if(!Array.isArray(z.gesehen[k]))z.gesehen[k]=[];
+    const g=z.gesehen[k],zeige=r=>{if(!g.includes(r.id))g.push(r.id);return antwort(art,r.lines,r.id,r.wissen||null)};
+    const offen=da.find(r=>r.wissen&&!gelernt(r));
+    if(offen)return zeige(offen);
+    const wartet=da.find(r=>r.wissen&&r.verweis&&gelernt(r)&&!z.flaggen['geklaert:'+r.wissen]);
+    if(wartet){
+      if(z.zaehler.verweise<VERWEIS_IMMER||zufall()<VERWEIS_CHANCE){z.zaehler.verweise++;return antwort(art,wartet.verweis,null,null,true)}
+      return allgemein(z,k,o,art,zufall)}
+    const neue=da.find(r=>!g.includes(r.id));
+    return neue?zeige(neue):allgemein(z,k,o,art,zufall)}
+  /* Das Kind hat das Wissen bis zum Ende gelesen (die Ansicht ruft das nach der letzten Zeile auf). */
+  const gelesen=(z,wissen)=>{z.flaggen['gelernt:'+wissen]=true};
+
   /* Tippen auf einen Ort. benutzt = in der Leiste gewählter Gegenstand oder null. */
-  function ausloesen(z,R,id,benutzt=null){
+  function ausloesen(z,R,id,benutzt=null,zufall=Math.random){
     const raum=z.raum,o=ort(R,raum,id),k=key(raum,id);
     const fe=fehlt(z,o,k,benutzt);
     if(fe.length)return{art:'gesperrt',sperrgrund:o.sperrgrund||'P|Das geht noch nicht.',fehlt:fe,hatGegenstand:fe.length===1&&fe[0]===o.mit&&z.tasche.includes(o.mit)};
+    if((o.art==='ansehen'||o.art==='figur')&&zustand(o)){wirkung(z,raum,o);return reagiere(z,raum,o,zufall)}
     switch(o.art){
       case 'ausgang':{const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
         return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
@@ -81,6 +126,6 @@ const WELT=(()=>{
     const n=Math.min(z.stufe[kk]||0,h.length-1);z.stufe[kk]=n+1;
     return{text:h[n],stufe:n}}
 
-  return{neu,klon,ort,ausloesen,geloest,kombinieren,hinweis,key,zeilenVon,zeilenKombi};
+  return{neu,klon,ort,ausloesen,geloest,gelesen,kombinieren,hinweis,key,zeilenVon,zeilenKombi,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

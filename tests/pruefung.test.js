@@ -258,3 +258,59 @@ test('prüfen: Orte mit mit/braucht brauchen einen sperrgrund, Kombinationen gen
   assert.ok(f.includes('b.tor: braucht einen sperrgrund'),f);
   assert.ok(f.includes('Kombination stein+schluessel: Hinweise brauchen genau 3 Stufen'),f);
 });
+
+/* Reaktionen mit Zustand (Entwurf 2026-12-14) */
+const zustandsWelt=()=>{
+  const R=welt(),hans=R.b.orte.find(o=>o.id==='hans');
+  Object.assign(hans,{reaktionen:[
+    {id:'hallo',lines:['T|Hallo']},
+    {id:'jahr',wissen:'jahr1892',verweis:['P|Steht das im Notizbuch?'],lines:['T|Das Jahr ist 1892.']},
+    {id:'danach',wenn:['gelernt:jahr1892'],nicht:['offen'],lines:['T|Gut.']}],sonst:[['T|Mhm']]});
+  R.b.orte.find(o=>o.id==='raetsel').klaert=['jahr1892'];
+  R.b.orte.push({id:'uhr',art:'ansehen',x:20,y:50,cap:'Uhr',reaktionen:[{id:'tick',lines:['E|Tick.']}],sonst:[['E|Tack.']]});
+  return R};
+const hansIn=R=>R.b.orte.find(o=>o.id==='hans');
+const ZUSTANDSFAELLE=[
+ ['Reaktion ohne id',R=>{delete hansIn(R).reaktionen[0].id},'b.hans: Reaktion Nr. 1: id fehlt'],
+ ['doppelte Reaktions-id',R=>{hansIn(R).reaktionen[1].id='hallo'},'b.hans: doppelte Reaktions-id hallo'],
+ ['Reaktion ohne lines',R=>{delete hansIn(R).reaktionen[0].lines},'b.hans: Reaktion hallo: lines fehlt'],
+ ['Reaktion mit leeren lines',R=>{hansIn(R).reaktionen[0].lines=[]},'b.hans: Reaktion hallo: lines fehlt'],
+ ['Zeile in einer Reaktion ohne Sprecher',R=>{hansIn(R).reaktionen[0].lines=['Hallo']},'b.hans: Zeile ohne gültigen Sprecher: Hallo'],
+ ['wissen kein Text',R=>{hansIn(R).reaktionen[1].wissen=5},'b.hans: Reaktion jahr: wissen muss ein Text sein'],
+ ['wenn keine Liste',R=>{hansIn(R).reaktionen[2].wenn='offen'},'b.hans: Reaktion danach: wenn muss eine Liste von Flaggen sein'],
+ ['nicht keine Liste',R=>{hansIn(R).reaktionen[2].nicht=[5]},'b.hans: Reaktion danach: nicht muss eine Liste von Flaggen sein'],
+ ['verweis ohne wissen',R=>{hansIn(R).reaktionen[0].verweis=['P|x']},'b.hans: Reaktion hallo: verweis braucht wissen'],
+ ['verweis leer',R=>{hansIn(R).reaktionen[1].verweis=[]},'b.hans: Reaktion jahr: verweis muss eine nichtleere Liste sein'],
+ ['Zeile im verweis ohne Sprecher',R=>{hansIn(R).reaktionen[1].verweis=['x']},'b.hans: Zeile ohne gültigen Sprecher: x'],
+ ['sonst keine Liste',R=>{hansIn(R).sonst='Mhm'},'b.hans: sonst muss eine Liste nichtleerer Listen sein'],
+ ['sonst mit leerer Liste',R=>{hansIn(R).sonst=[[]]},'b.hans: sonst muss eine Liste nichtleerer Listen sein'],
+ ['Zeile in sonst ohne Sprecher',R=>{hansIn(R).sonst=[['x']]},'b.hans: Zeile ohne gültigen Sprecher: x'],
+ ['Reaktionen gemischt aus Listen und Objekten',R=>{hansIn(R).reaktionen=[['T|a'],{id:'b',lines:['T|b']}]},'b.hans: Reaktionen: entweder Listen von Listen oder Objekte'],
+ ['reaktionen keine Liste',R=>{hansIn(R).reaktionen='x'},'b.hans: reaktionen muss eine Liste sein'],
+ ['gelernt ohne Quelle',R=>{hansIn(R).reaktionen[2].wenn=['gelernt:gibt_es_nicht']},'b.hans: unbekannte Flagge gelernt:gibt_es_nicht'],
+ ['unbekannte Flagge in nicht',R=>{hansIn(R).reaktionen[2].nicht=['nirgends']},'b.hans: unbekannte Flagge nirgends'],
+ ['braucht gelernt ohne Quelle',R=>{R.b.orte[3].braucht=['gelernt:tippfehler']},'b.tor: unbekannte Flagge gelernt:tippfehler'],
+ ['verweis ohne Rätsel mit klaert',R=>{delete R.b.orte.find(o=>o.id==='raetsel').klaert},'b.hans: Reaktion jahr: verweis, aber kein Rätsel mit klaert jahr1892'],
+ ['klaert mit unbekanntem Wissen',R=>{R.b.orte.find(o=>o.id==='raetsel').klaert=['jahr1892','tippfehler']},'b.raetsel: klaert nennt unbekanntes Wissen tippfehler'],
+ ['klaert keine Liste',R=>{R.b.orte.find(o=>o.id==='raetsel').klaert='jahr1892'},'b.raetsel: klaert muss eine Liste von Texten sein'],
+ ['Ansehen ohne lines und ohne Reaktionen',R=>{R.b.orte.push({id:'leer',art:'ansehen',x:1,y:1,cap:'x'})},'b.leer: lines fehlt'],
+];
+
+test('prüfen: Orte mit Reaktionen als Objekte und sonst sind gültig, auch ohne lines',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(zustandsWelt(),KOMBI,START),[]);
+});
+for(const[wer,aendere,meldung]of ZUSTANDSFAELLE)test('prüfen: '+wer,()=>{
+  const R=zustandsWelt();aendere(R);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+
+test('texte: nimmt Zeilen neuer Reaktionen, Verweise und allgemeine Antworten auf',()=>{
+  const t=PRUEFUNG.texte(zustandsWelt().b);
+  for(const s of['Hallo','Das Jahr ist 1892.','Steht das im Notizbuch?','Gut.','Mhm','Tick.','Tack.'])assert.ok(t.includes(s),'fehlt: '+s);
+});
+
+test('Suchlauf: ein Rätsel, das gelerntes Wissen braucht, ist lösbar, wenn eine Reaktion das Wissen gibt',()=>{
+  const R=zustandsWelt();Object.assign(R.b.orte.find(o=>o.id==='raetsel'),{braucht:['gelernt:jahr1892'],sperrgrund:'P|Erst nachdenken.'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+});
