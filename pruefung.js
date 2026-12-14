@@ -241,9 +241,9 @@ function wirksameFlaggen(R){
 /* Suchlauf über alle Zustände. Ein Zustand ohne Weg zum Ziel ist eine Sackgasse.
    Zustandsschlüssel: erledigt zählt nur für Orte mit gibt oder mit (wichtig), nur diese lesen es in welt.js;
    so verdoppelt ein bloß angesehener Ort die Zustände nicht. Ebenso zählen nur die Flaggen, die irgendwo in einer Bedingung stehen (wirksam).
-   Ob das Ziel erreicht ist, zählt ebenfalls (ziel): das Ziel darf eine Flagge ohne Bedingung oder ein erledigt allein lesen (ziel=z=>!!z.flaggen.f).
-   Liest es zwei solche Flaggen oder verknüpft es eine mit Raum, Tasche oder Blättern, kann der Suchlauf ein erreichbares Ziel übersehen:
-   solche Flaggen gehören in eine Bedingung, die wirksam sieht.
+   Ob das Ziel erreicht ist, zählt ebenfalls (ziel). Das Ziel darf genau eine solche Größe lesen (eine Flagge ohne Bedingung oder das erledigt eines Orts
+   ohne gibt und mit) und sonst nichts aus dem Zustand: keine zweite solche Größe, nicht Raum, Tasche, Blätter, auch keine Flagge aus einer Bedingung.
+   Sonst kann der Suchlauf ein erreichbares Ziel übersehen (Fehlbild: falsch „unlösbar“). Eine weitere Größe gehört in eine Bedingung, die wirksam sieht.
    Alles steht im Kontext ctx={wichtig,wirksam,ziel}. */
 const zk=(z,ctx)=>JSON.stringify([z.raum,[...z.tasche].sort(),Object.keys(z.flaggen).filter(f=>ctx.wirksam.has(f)).sort(),Object.keys(z.erledigt).filter(k=>ctx.wichtig.has(k)).sort(),[...z.blaetter].sort(),!!ctx.ziel(z)]);
 /* Gespräch als Folge von Zuständen: Von jedem Knoten aus ist jede sichtbare Antwort ein Zug, danach geht es im selben Gespräch beim nächsten Knoten weiter,

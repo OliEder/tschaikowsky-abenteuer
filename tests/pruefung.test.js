@@ -547,15 +547,16 @@ test('Suchlauf: eine Flagge zählt zum Zustand, wenn sie nur in einer Reaktion, 
     assert.deepEqual(r.sackgassen,wirkt==='falle'?[{raum:'a',tasche:[],flaggen:['f']}]:[],fall)}
 });
 
-/* K8, Nachprüfung: kleine Welten mit Raum a (frei wählbare Orte) und Raum b. */
+/* Kleine Welten: raumAB baut Raum a aus den gegebenen Orten und einen Raum b mit einem Ort, tor ist ein Ausgang von a nach b, der die Flaggen braucht,
+   wacheMit(n) ein Ort mit n Reaktionen, die je ein Wissen w1 bis wn geben. */
 const raumAB=orte=>({
   a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte},
   b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'da',art:'ansehen',x:10,y:50,cap:'Da',lines:['E|Da.']}]}});
-const toor=braucht=>({id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e'],braucht,sperrgrund:'P|Zu.'});
-const zweiWissen={id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',reaktionen:[{id:'r1',lines:['E|Eins.'],wissen:'w1'},{id:'r2',lines:['E|Zwei.'],wissen:'w2'}]};
+const tor=braucht=>({id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e'],braucht,sperrgrund:'P|Zu.'});
+const wacheMit=n=>({id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',reaktionen:Array.from({length:n},(_,i)=>({id:'r'+(i+1),lines:['E|Nummer '+(i+1)+'.'],wissen:'w'+(i+1)}))});
 
-test('Suchlauf: zwei Wissen an einem Ort, das zweite gibt es erst nach dem ersten (gelernt: steuert die Reihenfolge, K8)',()=>{
-  const S={raum:'a',eingang:'start'},A=raumAB([zweiWissen,toor(['gelernt:w2'])]); // das Tor braucht das zweite Wissen
+test('Suchlauf: mehrere Wissen an einem Ort, jedes gibt es erst nach dem vorigen (gelernt: steuert die Reihenfolge, K8)',()=>{
+  const S={raum:'a',eingang:'start'},A=raumAB([wacheMit(3),tor(['gelernt:w3'])]); // das Tor braucht das dritte Wissen, w2 steht in keiner Bedingung
   assert.deepEqual(PRUEFUNG.pruefen(A,[],S),[]);
   const r=PRUEFUNG.loesbar(A,[],S,z=>z.raum==='b');
   assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);assert.deepEqual(r.sackgassen,[]);
@@ -564,10 +565,10 @@ test('Suchlauf: zwei Wissen an einem Ort, das zweite gibt es erst nach dem erste
 test('Suchlauf: eine Falle hinter der Reihenfolge der Wissen bleibt eine Sackgasse (K8)',()=>{
   const S={raum:'a',eingang:'start'};
   // der Hebel (nach w2) setzt f, danach ist die Antwort 'Danke' (setzt g für das Tor) weg
-  const F=raumAB([zweiWissen,
+  const F=raumAB([wacheMit(2),
     {id:'hebel',art:'ansehen',x:20,y:50,cap:'Hebel',lines:['E|Klack.'],flagge:'f',braucht:['gelernt:w2'],sperrgrund:'P|Zu.'},
     {id:'helfer',art:'gespraech',x:30,y:50,cap:'Helfer',start:[{knoten:'k0'}],knoten:{k0:{lines:['E|Hi.'],optionen:[{text:'Danke',ende:true,setzt:['g'],nicht:['f']},{text:'Tschüss',ende:true}]}}},
-    toor(['g'])]);
+    tor(['g'])]);
   assert.deepEqual(PRUEFUNG.pruefen(F,[],S),[]);
   const f=PRUEFUNG.loesbar(F,[],S,z=>z.raum==='b');
   assert.equal(f.loesbar,true);assert.deepEqual(f.nie,[]);
