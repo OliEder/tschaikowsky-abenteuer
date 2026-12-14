@@ -380,6 +380,222 @@ for name in ('heil', 'defekt'):
     jpeg(f'{INSTR}/celesta-offen-{name}.png', f'img/celesta/offen-{name}.jpg')
 ```
 
+### Instrumente (Welle 3, `img/instrumente/`)
+22 Orchesterinstrumente als einzelne Bilder, Stil und Verfahren wie die Figuren. Die Erzeugung (Artlist, „Nano Banana 2“, am 14.12.2026) lief in zwei Teilen:
+- **Vier Blätter** (A Schlagwerk, B Holzbläser, C Streicher, D Blech), Bild-zu-Bild, 16:9, 2K (2752×1536), 130 Credits je Erzeugung, vor Magenta. Stilvorlage der Blätter: Erzeugung `01a2751a-7b72-704e-9b3b-b25ebda7c4ae` (Büro, Welle 1). Blatt A: Triangel, Tamburin, Glockenspiel, kleine Trommel, große Trommel, Becken, Pauke, Celesta (4×2); Blatt B: Flöte, Piccolo, Klarinette, Oboe, Fagott; Blatt C: Violine, Bratsche, Cello, Kontrabass, Harfe (jeweils mit Bogen); Blatt D: Trompete, Waldhorn, Posaune, Tuba.
+- **Sechs Einzelbilder** (Flöte, Piccolo, Klarinette, Glockenspiel, Kontrabass, Celesta) als Nachlieferung, weil diese Instrumente auf den Blättern mangelhaft waren. Stilvorlage: Blatt D (`01a27615-41af-76a8-8ebd-45504d6f68be`, frei von Geisterbildern), Bild-zu-Bild, 1:1, 1K (1024×1024), 90 Credits je Erzeugung. Prompt-Rahmen: gleicher Stil wie die Vorlage, aber ein völlig anderes Motiv, ein einzelnes Instrument, vollständig in klarer Dreiviertelansicht, mittig, großzügiger Rand, auf völlig gleichmäßigem reinem Magenta, ohne Verlauf, Boden, Schatten und andere Gegenstände, ohne Geisterbilder, ohne Hände, Personen, Beschriftung, Text, Buchstaben oder Zahlen.
+
+Verwendet werden von den Blättern nur die gelungenen Instrumente: Schlagwerk (ohne Glockenspiel und ohne das Klavier, das die Celesta sein sollte) von Blatt A, Oboe und Fagott von Blatt B, Violine, Bratsche, Cello und Harfe von Blatt C (ohne Kontrabass), alle vier von Blatt D. Der Rest kommt aus den Einzelbildern.
+
+| Datei | Quelle | Erzeugungs-Id | Ergebnis |
+|---|---|---|---|
+| `img/instrumente/triangel.webp` | Blatt A | `01a27618-587d-7713-a627-e1b3c583156c` | Triangel: mit Schlägel (zwei Teile); 375×420, WebP Qualität 85 (22,1 KB) |
+| `img/instrumente/tamburin.webp` | Blatt A | `01a27618-587d-7713-a627-e1b3c583156c` | Tamburin; 420×300, WebP Qualität 85 (21,7 KB) |
+| `img/instrumente/kleine-trommel.webp` | Blatt A | `01a27618-587d-7713-a627-e1b3c583156c` | Kleine Trommel: mit zwei Stöcken; 315×420, WebP Qualität 85 (29,5 KB) |
+| `img/instrumente/grosse-trommel.webp` | Blatt A | `01a27618-587d-7713-a627-e1b3c583156c` | Große Trommel: mit Schlägel; 345×420, WebP Qualität 85 (30,9 KB) |
+| `img/instrumente/becken.webp` | Blatt A | `01a27618-587d-7713-a627-e1b3c583156c` | Becken: das Paar, die Becken überlappen einander; 420×372, WebP Qualität 85 (27,7 KB) |
+| `img/instrumente/pauke.webp` | Blatt A | `01a27618-587d-7713-a627-e1b3c583156c` | Pauke: mit zwei Schlägeln; 363×420, WebP Qualität 85 (39,8 KB) |
+| `img/instrumente/glockenspiel.webp` | Einzelbild | `01a2761d-2601-78af-9bf6-ce11b678728a` | Glockenspiel: flacher Holzrahmen mit zwei Reihen Stahlstäben, zwei Schlägel liegen auf den Stäben; 420×275, WebP Qualität 85 (30,0 KB) |
+| `img/instrumente/floete.webp` | Einzelbild | `01a2761d-1a44-72c3-9b7a-9b70fbe0da14` | Querflöte: silbern mit leichtem Perlmuttglanz; 420×413, WebP Qualität 85 (19,9 KB) |
+| `img/instrumente/piccolo.webp` | Einzelbild | `01a2761d-1e46-7642-aec0-172d31192f89` | Piccolo: silberner Körper, schwarzer Holzkopf; 420×386, WebP Qualität 85 (20,4 KB) |
+| `img/instrumente/klarinette.webp` | Einzelbild | `01a2761d-2249-769c-b80e-48aa6035b380` | Klarinette: Mundstück und Schallbecher vollständig; 380×420, WebP Qualität 85 (16,1 KB) |
+| `img/instrumente/oboe.webp` | Blatt B | `01a27615-3a0a-755e-b2ab-ce912598b17b` | Oboe; 420×302, WebP Qualität 85 (15,5 KB) |
+| `img/instrumente/fagott.webp` | Blatt B | `01a27615-3a0a-755e-b2ab-ce912598b17b` | Fagott; 420×282, WebP Qualität 85 (15,0 KB) |
+| `img/instrumente/violine.webp` | Blatt C | `01a27618-630b-7d9b-9879-5ee7a272287d` | Violine: mit Bogen (zwei Teile); 379×420, WebP Qualität 85 (33,7 KB) |
+| `img/instrumente/bratsche.webp` | Blatt C | `01a27618-630b-7d9b-9879-5ee7a272287d` | Bratsche: mit Bogen (zwei Teile); 366×420, WebP Qualität 85 (32,9 KB) |
+| `img/instrumente/cello.webp` | Blatt C | `01a27618-630b-7d9b-9879-5ee7a272287d` | Cello: mit Bogen und Stachel (zwei Teile); 177×420, WebP Qualität 85 (18,0 KB) |
+| `img/instrumente/kontrabass.webp` | Einzelbild | `01a2761d-29d9-746b-8aa8-601835f1efe2` | Kontrabass: abfallende Schultern, Schnecke, Stachel, Bogen lehnt am Korpus; 189×420, WebP Qualität 85 (19,5 KB) |
+| `img/instrumente/harfe.webp` | Blatt C | `01a27618-630b-7d9b-9879-5ee7a272287d` | Harfe: mit Krone und Pedalen, alle Saiten sichtbar; 193×420, WebP Qualität 85 (36,5 KB) |
+| `img/instrumente/trompete.webp` | Blatt D | `01a27615-41af-76a8-8ebd-45504d6f68be` | Trompete; 420×160, WebP Qualität 85 (21,8 KB) |
+| `img/instrumente/horn.webp` | Blatt D | `01a27615-41af-76a8-8ebd-45504d6f68be` | Waldhorn; 420×294, WebP Qualität 85 (45,8 KB) |
+| `img/instrumente/posaune.webp` | Blatt D | `01a27615-41af-76a8-8ebd-45504d6f68be` | Posaune; 420×197, WebP Qualität 85 (21,9 KB) |
+| `img/instrumente/tuba.webp` | Blatt D | `01a27615-41af-76a8-8ebd-45504d6f68be` | Tuba; 420×280, WebP Qualität 85 (33,9 KB) |
+| `img/instrumente/celesta.webp` | Einzelbild | `01a2761e-63d4-7742-8abd-be258b8dc0ad` | Celesta: Neuerzeugung, geöffneter Deckel mit Stahlplättchen und Filzhämmerchen; 322×420, WebP Qualität 85 (33,9 KB) |
+
+**Verfahren.** Die Hintergrundfarbe ist je Bild etwas anders (Mittelwert am Rand: A (253, 2, 250), B (253, 51, 253), C (253, 32, 253), D (253, 15, 252), Einzelbilder etwa (252, 8, 249)); `freistellen2.py` schätzt sie je Bild aus dem Rand und rechnet mit dem Maß `min(R,B) − G` (auf Blatt B nur 202 statt 248, weil der Grund heller ist). Danach zerlegt `instrumente.py` (unten, mit der Hilfsfunktion aus `teile2.py`) die Blätter in zusammenhängende Teile (Deckkraft über 50 %). Jedes Instrument bekommt die Teile, deren Mittelpunkt in einem von Hand festgelegten Rechteck liegt: der Körper, dazu Schlägel, Stöcke und Bogen, die auf den Blättern eigene Teile sind (auch unter 20 000 Pixel). Rechtecke ohne Teile fallen weg, das heißt die Geisterflecken (rosa Kalenderfleck rechts vom Xylophon und Ballerina-Bildchen über der Pauke auf Blatt A, drei orangefarbene Flecken in der Mitte von Blatt B), das Glockenspiel und das Klavier von Blatt A, Flöte, Piccolo und Klarinette von Blatt B und der Kontrabass samt Bogen von Blatt C. Der Geisterfleck über der Pauke liegt nur 3 Pixel vom Fell entfernt; um die nicht gewählten Teile gilt deshalb eine Sperrzone von 6 Pixel, die das Instrument selbst nicht trifft. Das gewählte Teil wächst um 8 Pixel (halbtransparenter Rand, dünne Linien). Zugeschnitten wird auf den Inhalt mit 6 Pixel Rand, verkleinert wird mit vormultipliziertem Alpha so, dass die längste Seite 420 Pixel misst (kein Bild wird vergrößert; alle waren größer), als WebP Qualität 85. Jedes Bild bekommt seine eigene Skalierung; die Größenverhältnisse zwischen den Instrumenten bleiben unberührt.
+
+Prüfung: auf hellem, dunklem und kariertem Grund (`docs/galerie.html`) und vergrößert an Kanten, Saiten, Schlägeln und Bögen: kein Magentastich (kein sichtbares Pixel mit Maß über 40, höchstens 119 mit Maß über 20 beim Fagott, dort ist es der rotbraune Rand der Stürze), keine Löcher in Trommelfellen, Beckenglanz und Perlmuttklappen der Flöte erhalten, alle Harfensaiten (dünn, grau, einzelne rot) und die Bögen sind erhalten, der Geisterrand über der Pauke ist weg. Jedes Instrument ist ein oder zwei (mit Zubehör) zusammenhängende Teile.
+
+Wiederholen: die `freistellen2.py`-Schleife wie oben, aber mit den zehn Quelldateien (`instrumente-a-schlagwerk-mag.png` bis `instrumente-d-blech-mag.png`, `instrument-<name>-mag.png`) nach `ARBEIT/ivoll/`, dann
+```sh
+python3 -I instrumente.py ARBEIT/ivoll PROJEKTORDNER/img/instrumente
+```
+(`teile2.py` und `instrumente.py` liegen im selben Ordner wie `freistellen2.py`. Das Zerlegen der Blätter dauert in reinem Python etwa eine Minute je Blatt; das Ergebnis wird als `<Name>.lab.npy` neben die Bilder gelegt.) Danach `npm run paket` (Strang `offline`).
+
+`teile2.py` (Hilfsfunktion, der Rest der Datei ist eine Ausgabe der Teile je Bild):
+```python
+import sys, glob, os
+import numpy as np
+from PIL import Image
+
+def komponenten(maske):
+    """8er-Nachbarschaft, Python-Flutfüllung. Gibt (Markierung, Liste (n, x0, y0, x1, y1)) zurück."""
+    h, w = maske.shape
+    m = np.pad(maske, 1).astype(np.uint8).ravel().copy()   # Rand aus Nullen
+    W = w + 2
+    lab = np.zeros(m.shape, dtype=np.int32)
+    nachbarn = (-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1)
+    liste = []
+    for start in np.flatnonzero(m).tolist():
+        if lab[start]:
+            continue
+        k = len(liste) + 1
+        lab[start] = k
+        stapel = [start]; n = 0
+        x0 = x1 = start % W; y0 = y1 = start // W
+        while stapel:
+            p = stapel.pop(); n += 1
+            for d in nachbarn:
+                q = p + d
+                if m[q] and not lab[q]:
+                    lab[q] = k; stapel.append(q)
+            x = p % W; y = p // W
+            if x < x0: x0 = x
+            if x > x1: x1 = x
+            if y < y0: y0 = y
+            if y > y1: y1 = y
+        liste.append((n, x0 - 1, y0 - 1, x1 - 1, y1 - 1))
+    lab = lab.reshape(h + 2, W)[1:-1, 1:-1]
+    return lab, liste
+```
+
+`instrumente.py`:
+```python
+#!/usr/bin/env python3
+"""Orchesterinstrumente aus den freigestellten Blättern und Einzelbildern zuschneiden.
+Aufruf: python3 -I instrumente.py ARBEITSORDNER ZIELORDNER
+ARBEITSORDNER enthält die Ausgabe von freistellen2.py (<Name>.png, RGBA, 4 Pixel Rand abgeschnitten, also gegenüber dem Original um 4 Pixel versetzt).
+Ein Blatt wird in zusammenhängende Teile zerlegt (Deckkraft über 50 %). Jedes Instrument bekommt die Teile, deren Mittelpunkt in einem seiner Rechtecke liegt
+(Instrumentenkörper samt Schlägeln, Stöcken und Bogen); alles andere (Geisterflecken, nicht verwendete Instrumente) fällt weg."""
+import os, sys
+import numpy as np
+from PIL import Image, ImageFilter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ARBEIT, ZIEL = sys.argv[1:3]
+RAND = 6            # Pixel Rand um das Instrument
+LAENGSTE = 420      # längste Seite höchstens so viele Pixel
+GRENZE = 50_000     # Byte
+FREMDSAUM = 6      # Pixel, um die nicht gewählte Teile als Sperrzone wachsen
+SAUM = 8            # Pixel, um die die gewählten Teile wachsen (halbtransparenter Rand, dünne Saiten)
+
+A, B, C, D = ('instrumente-a-schlagwerk-mag', 'instrumente-b-holzblaeser-mag', 'instrumente-c-streicher-mag', 'instrumente-d-blech-mag')
+# Name -> (Quelle, [Rechtecke x0, y0, x1, y1 im Bild nach dem Abschneiden der 4 Pixel]); Einzelbilder: Quelle, None (größtes Teil)
+BLAETTER = {
+    'triangel':       (A, [(100, 60, 700, 640)]),
+    'tamburin':       (A, [(740, 150, 1300, 560)]),
+    'kleine-trommel': (A, [(2140, 90, 2700, 720)]),
+    'grosse-trommel': (A, [(60, 720, 700, 1480)]),
+    'becken':         (A, [(740, 840, 1300, 1340)]),
+    'pauke':          (A, [(1420, 820, 2020, 1480)]),
+    'oboe':           (B, [(150, 700, 1150, 1480)]),
+    'fagott':         (B, [(1700, 690, 2700, 1480)]),
+    'violine':        (C, [(60, 60, 680, 740)]),
+    'bratsche':       (C, [(680, 60, 1300, 780)]),
+    'cello':          (C, [(1350, 60, 2000, 1480)]),
+    'harfe':          (C, [(2000, 60, 2748, 1480)]),
+    'trompete':       (D, [(60, 60, 1400, 700)]),
+    'horn':           (D, [(1400, 60, 2740, 740)]),
+    'posaune':        (D, [(60, 800, 1400, 1480)]),
+    'tuba':           (D, [(1400, 740, 2740, 1480)]),
+}
+EINZEL = {
+    'floete': 'instrument-floete-mag', 'piccolo': 'instrument-piccolo-mag', 'klarinette': 'instrument-klarinette-mag',
+    'glockenspiel': 'instrument-glockenspiel-mag', 'kontrabass': 'instrument-kontrabass-mag', 'celesta': 'instrument-celesta-mag',
+}
+
+from teile2 import komponenten
+
+def laden(name):
+    im = Image.open(f'{ARBEIT}/{name}.png').convert('RGBA')
+    lab_pfad = f'{ARBEIT}/{name}.lab.npy'
+    a = np.asarray(im)[..., 3]
+    if os.path.exists(lab_pfad):
+        lab = np.load(lab_pfad)
+        n = lab.max()
+        zl = []
+        for k in range(1, n + 1):
+            ys, xs = np.nonzero(lab == k)
+            zl.append((len(xs), xs.min(), ys.min(), xs.max(), ys.max()))
+    else:
+        lab, zl = komponenten(a > 128)
+        np.save(lab_pfad, lab)
+    return im, a, lab, zl
+
+def verkleinern(im, groesse):
+    return im.convert('RGBa').resize(groesse, Image.LANCZOS).convert('RGBA')
+
+def speichern(im, name):
+    ys, xs = np.where(np.asarray(im)[..., 3] > 10)
+    x0, y0, x1, y1 = max(xs.min() - RAND, 0), max(ys.min() - RAND, 0), xs.max() + 1 + RAND, ys.max() + 1 + RAND
+    k = Image.new('RGBA', (x1 - x0, y1 - y0), (0, 0, 0, 0))
+    k.paste(im.crop((x0, y0, x1, y1)), (0, 0))
+    s = min(1.0, LAENGSTE / max(k.size))
+    groesse = (round(k.width * s), round(k.height * s))
+    pfad = f'{ZIEL}/{name}.webp'
+    q = 85
+    while True:
+        verkleinern(k, groesse).save(pfad, 'WEBP', quality=q, alpha_quality=100, method=6)
+        n = os.path.getsize(pfad)
+        if n <= GRENZE or q <= 70:
+            break
+        q -= 3
+    print(f'{name}.webp', k.size, '->', groesse, 'Qualität', q, n, 'Byte', '' if n <= GRENZE else 'ÜBER DER GRENZE')
+
+def auswahl(im, a, lab, zl, ids):
+    m = np.isin(lab, ids)
+    breit = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * SAUM + 1))) > 0
+    # nicht gewählte Teile (Geisterflecken dicht am Instrument) samt ihrem weichen Rand ausschließen
+    fremd = (lab > 0) & ~m
+    fremd = np.asarray(Image.fromarray((fremd * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(2 * FREMDSAUM + 1))) > 0
+    breit &= ~(fremd & ~m)
+    arr = np.asarray(im).copy()
+    arr[..., 3] = np.where(breit, arr[..., 3], 0)
+    return Image.fromarray(arr, 'RGBA')
+
+os.makedirs(ZIEL, exist_ok=True)
+cache = {}
+os.makedirs(ZIEL, exist_ok=True)
+for name, (quelle, rechtecke) in BLAETTER.items():
+    if quelle not in cache:
+        cache[quelle] = laden(quelle)
+    im, a, lab, zl = cache[quelle]
+    ids = []
+    for k, (n, x0, y0, x1, y1) in enumerate(zl, 1):
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        if any(r[0] <= cx <= r[2] and r[1] <= cy <= r[3] for r in rechtecke) and n >= 300:
+            ids.append(k)
+    teile = [(zl[k - 1][0]) for k in ids]
+    print(f'{name}: Teile {len(ids)} Pixel {teile}')
+    speichern(auswahl(im, a, lab, zl, ids), name)
+for name, quelle in EINZEL.items():
+    im, a, lab, zl = laden(quelle)
+    k = max(range(1, len(zl) + 1), key=lambda i: zl[i - 1][0])
+    rest = sorted((c[0] for i, c in enumerate(zl, 1) if i != k and c[0] >= 400), reverse=True)
+    print(f'{name}: größtes Teil {zl[k - 1][0]}, weitere Teile ab 400 Pixel: {rest}')
+    speichern(auswahl(im, a, lab, zl, [k]), name)
+```
+
+**Bekannte kleine Mängel der Instrumente**
+- Die Größenverhältnisse stimmen nicht: Jedes Bild ist auf dieselbe längste Seite (420 Pixel) skaliert. Der Piccolo ist wie jedes Einzelbild auf dasselbe Quadrat skaliert und wirkt deshalb so groß wie die Flöte (in Wirklichkeit etwa halb so lang); der Maßstab wird im Spiel gesetzt.
+- Die Celesta wirkt eher gedrungen und breit und hat die Silhouette eines kleinen Klaviers mit Tastaturbacken; der Unterschied zum Klavier liegt im Inneren (Reihe von Stahlplättchen auf Kästchen mit Filzhämmerchen statt Saiten, ein einziges Pedal, kurze Tastatur; rund neun Plättchen sichtbar, das letzte halb hinter der rechten Wand). Die Celesta auf Blatt A war ein gewöhnliches Klavier mit drei Pedalen und wird nicht verwendet.
+- Klarinette, Piccolo und Flöte haben roségoldfarbene bis kupferfarbene Klappen statt silberner (bei der Flöte nur leicht, sie wirkt silbern mit Perlmuttglanz).
+- Das Glockenspiel ist ein flacher Holzrahmen mit zwei Reihen Stäben (etwa 8 bis 10 je Reihe), die Schlägel liegen auf den Stäben und sind Teil des Bildes. Das Glockenspiel von Blatt A (ein Vibraphon mit Gestell) wird nicht verwendet.
+- Kontrabass: Der Bogen lehnt am Korpus und ist Teil des Bildes; der Stachel endet knapp über dem Rand des Originals (nichts abgeschnitten). Der Kontrabass von Blatt C (geigenartige Schultern, schräg liegend) wird nicht verwendet.
+- Blatt B ist als Ganzes nicht brauchbar: Die Klarinette hat keinen Schallbecher und läuft in einen rosa Schmierfleck aus, drei orangefarbene Geisterflecken, Flöte und Tasten roségoldfarben, Piccolo fast so lang wie die Flöte. Von Blatt B werden nur Oboe und Fagott verwendet.
+- Blatt C: Die Bögen sind eigene Teile; die Harfe hat keinen. Violine und Bratsche sehen einander ähnlich.
+- Auf Blatt A überlappen die Becken einander (ein Paar), die Stöcke, Schlägel und Triangelschlägel liegen getrennt vom Instrument.
+- Die Geisterbilder auf den Blättern A und B (Kalender mit kyrillischen Monatsnamen, Ballerina-Plakat, orange Flecken) stammen aus der Stilvorlage (eine Szene der Probebühne), die durch den Magentagrund durchscheint. Blatt D blieb davon frei und wurde deshalb Vorlage der Einzelbilder.
+
+**Verworfene Versuche** (nicht im Projekt, nur im Arbeitsordner außerhalb):
+
+| Erzeugungs-Id | Was | Grund |
+|---|---|---|
+| `01a27614-f8c3-7738-be74-3f730caeaa2c` | Blatt A, erster Versuch | großer verschwommener Geisterfleck (Probebühne) in der Mitte, mit der Pauke zum Teil verwachsen; Celesta ebenfalls als Klavier |
+| `01a27618-5c40-71e5-be12-133e2042dbce` | Blatt B, zweiter Versuch | stark verschlechtert: die ganze Probebühne scheint als Geisterbild durch, Klarinette in zwei Stücke zerrissen, Oboe verblasst, alles zu einer Fläche verwachsen |
+| `01a27615-3e15-758a-ae01-cbc55e5daeb6` | Blatt C, erster Versuch | Kalender-Geisterbild zwischen Bratsche und Cello, Geisterrechteck am Cello-Bogen, Harfenkopf verschmiert |
+| `01a2761d-2e36-7e1b-9941-8f25d8419952` | Celesta als Einzelbild, erster Versuch | ein gewöhnliches Klavier (Saiten und Stimmwirbel statt Plättchen, zwei Pedale, lange Tastatur) |
+
 ### Bekannte kleine Mängel
 Aus den Herkunftsprotokollen; nichts davon stört das Spiel.
 - Mehrere Figuren tragen ungefragt Zusatzkleidung, vermutlich ausgelöst durch „Winterkleidung“ im Rahmen: Pip (brauner Mantel, hellbraune Strickmütze), der Mäusekönig (grüner Rock mit Goldborte und Pelzkragen, gemusterte Weste, Stiefel; der lila Umhang ist dadurch nur teilweise sichtbar), der Dirigent (rote Samtweste), der Bühnenbauer (Strickpullover). Eine Neuerzeugung mit dem Zusatz „no hat, no coat“ wäre möglich.
@@ -396,11 +612,14 @@ Aus den Herkunftsprotokollen; nichts davon stört das Spiel.
 - `img/celesta/offen-defekt.jpg`: Der Unterschied bei den vertauschten Plättchen 3 und 4 ist sichtbar, aber nicht groß; das Tuch unten rechts verdeckt die letzten Tasten.
 - `img/szenen/probebuehne.jpg` und `instrumentenbauer.jpg`: Das „kleine Tasteninstrument“ sieht aus wie ein aufrechtes Klavier beziehungsweise Spinett; die Celesta ist erst in den Rätselbildern als solche zu erkennen.
 
-### Kosten (Welle 2 und 3, ohne Instrumentenblätter)
+### Kosten (Welle 2 und 3)
 - Welle 2: 8 Innenräume zu 130 Credits = 1040 Credits.
 - Welle 3, Figuren: 16 Erzeugungen (15 Erstaufträge, 1 Neuerzeugung der Maus) zu 90 Credits = 1440 Credits.
-- Welle 3, Celesta-Rätselbilder: 3 Erzeugungen zu 130 Credits (heil, defekter erster Versuch, defekter zweiter Versuch) = 390 Credits. Sie gehören zu den Erzeugungen der Instrumentenblätter, deren Kosten bei diesen nachgetragen werden.
-- Guthaben laut Artlist nach den Figuren: 28 560 von 40 000 Credits (Plan „AI Suite 40K“, Erneuerung am 23.12.2026).
+- Welle 3, Instrumentenblätter und Celesta-Rätselbilder: 10 Erzeugungen zu 130 Credits = 1300 Credits. Davon sind 6 Erstaufträge (Blätter A bis D, Celesta heil, Celesta defekt) und 4 Neuerzeugungen (Blatt A, B, C je einmal, Celesta defekt einmal); die drei Celesta-Erzeugungen (heil, defekter erster Versuch, defekter zweiter Versuch) kosten davon 390 Credits.
+- Welle 3, Einzelinstrumente: 7 Erzeugungen (6 Einzelbilder und 1 Neuerzeugung der Celesta) zu 90 Credits = 630 Credits.
+- Instrumentenblätter, Celesta-Bilder und Einzelinstrumente zusammen: 17 Erzeugungen, 1930 Credits.
+- Gesamtkosten aller Bildwellen bis jetzt: 1830 (Welle 1) + 1040 + 1440 + 1930 = **6240 Credits**, ohne die Stilprobe (440).
+- Guthaben laut Artlist zuletzt: 27 930 von 40 000 Credits (Plan „AI Suite 40K“, Erneuerung am 23.12.2026).
 
 Alle Bilder sind KI-erzeugt. Ein Hinweis in `CREDITS` (`data.js`) ist nicht angelegt; die Bedingungen von Artlist muss zuerst der Auftraggeber bestätigen.
 

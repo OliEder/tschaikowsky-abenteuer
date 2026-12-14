@@ -33,6 +33,8 @@ figcaption em { flex-basis:100%; font-style:normal; }
 .fuss { margin-top:3rem; font-size:.95rem; }
 .liste.figuren { grid-template-columns:repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
 .kacheln.figur .kachel img { width:100%; height:260px; object-fit:contain; object-position:center bottom; }
+.liste.instrumente { grid-template-columns:repeat(auto-fit, minmax(min(100%, 480px), 1fr)); }
+.kacheln.instr .kachel img { width:100%; height:200px; object-fit:contain; object-position:center; }
 .liste.celesta { grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
 .tabelle { overflow-x:auto; background:var(--karte); border:2px solid var(--rand); border-radius:14px; }
 .tabelle:focus-visible { outline:3px solid var(--akzent); outline-offset:2px; }
@@ -46,9 +48,9 @@ td:nth-child(n+4), th:nth-child(n+4) { white-space:nowrap; }
 <body>
 <main>
 <h1>Galerie: Bildmaterial Welle 1 bis 3</h1>
-<p>Spielwelt im Stil „Anime“, erzeugt am 14.12.2026 (Welle 1: Spielfiguren, Kulissen, Außenansichten, Karte; Welle 2: Innenräume Akt 2 bis 4; Welle 3: Figuren und Celesta-Rätselbilder). Hier steht jedes neue Bild einzeln: Figuren auf hellem, dunklem und kariertem Grund, damit man Ränder und Löcher sieht, Kulissen und Karte in voller Breite. Alle Bilder sind KI-erzeugt (Artlist, Modell Nano Banana 2), Herkunft und Nachbearbeitung in <code>docs/medien.md</code>.</p>
+<p>Spielwelt im Stil „Anime“, erzeugt am 14.12.2026 (Welle 1: Spielfiguren, Kulissen, Außenansichten, Karte; Welle 2: Innenräume Akt 2 bis 4; Welle 3: Figuren, Celesta-Rätselbilder und Orchesterinstrumente). Hier steht jedes neue Bild einzeln: Figuren auf hellem, dunklem und kariertem Grund, damit man Ränder und Löcher sieht, Kulissen und Karte in voller Breite. Alle Bilder sind KI-erzeugt (Artlist, Modell Nano Banana 2), Herkunft und Nachbearbeitung in <code>docs/medien.md</code>.</p>
 <nav aria-label="Abschnitte">
-<a href="#sprites">Sprites</a><a href="#portraits">Porträts</a><a href="#szenen">Kulissen</a><a href="#aussen">Außenansichten</a><a href="#innen">Innenräume</a><a href="#figuren">Figuren</a><a href="#tabelle">Figurentabelle</a><a href="#celesta">Celesta</a><a href="#karte">Karte</a>
+<a href="#sprites">Sprites</a><a href="#portraits">Porträts</a><a href="#szenen">Kulissen</a><a href="#aussen">Außenansichten</a><a href="#innen">Innenräume</a><a href="#figuren">Figuren</a><a href="#tabelle">Figurentabelle</a><a href="#celesta">Celesta</a><a href="#instrumente">Instrumente</a><a href="#karte">Karte</a>
 </nav>
 
 <h2 id="sprites">Sprites der Spielfigur</h2>
@@ -268,6 +270,99 @@ td:nth-child(n+4), th:nth-child(n+4) { white-space:nowrap; }
 <figure class="karte breit">
 <img src="../img/celesta/offen-defekt.jpg" width="1280" height="714" alt="Dieselbe Celesta mit drei Fehlern: ein Hämmerchen fehlt, zwei Plättchen sind in falscher Reihenfolge, unten rechts liegen ein loses Hämmerchen und ein Stimmschlüssel auf einem Tuch" loading="lazy">
 <figcaption><code>img/celesta/offen-defekt.jpg</code><span>1280 × 714 Pixel, 155,7 KB</span><em>Defekt: Hämmerchen über Plättchen 5 fehlt, Plättchen 3 ist kürzer als 4, loses Hämmerchen und Stimmschlüssel auf einem Tuch, das die letzten Tasten verdeckt. Der Unterschied bei den Plättchen ist sichtbar, aber nicht groß.</em></figcaption>
+</figure>
+</div>
+
+<h2 id="instrumente">Instrumente (22)</h2>
+<p>Jedes Instrument einzeln in <code>img/instrumente/</code>, auf den Inhalt zugeschnitten (6 Pixel Rand), die längste Seite höchstens 420 Pixel, WebP mit Alpha. Jedes Bild ist für sich auf 420 Pixel skaliert: Die Größenverhältnisse zwischen den Instrumenten (Piccolo und Flöte, Kontrabass und Violine) stimmen nicht, der Maßstab wird im Spiel gesetzt. Schlägel, Stöcke und Bögen gehören zum Bild des Instruments. Dünne Teile wie die Saiten der Harfe, die Bögen und der Triangelschlägel müssen auf allen drei Gründen erhalten sein.</p>
+<div class="liste instrumente">
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/triangel.webp" width="375" height="420" alt="Triangel (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/triangel.webp" width="375" height="420" alt="Triangel (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/triangel.webp" width="375" height="420" alt="Triangel (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/triangel.webp</code><span>375 × 420 Pixel, 22,1 KB</span><em>Triangel (Schlagwerk, Blatt A). Mit Schlägel (zwei Teile).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/tamburin.webp" width="420" height="300" alt="Tamburin (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/tamburin.webp" width="420" height="300" alt="Tamburin (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/tamburin.webp" width="420" height="300" alt="Tamburin (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/tamburin.webp</code><span>420 × 300 Pixel, 21,7 KB</span><em>Tamburin (Schlagwerk, Blatt A).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/kleine-trommel.webp" width="315" height="420" alt="Kleine Trommel (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/kleine-trommel.webp" width="315" height="420" alt="Kleine Trommel (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/kleine-trommel.webp" width="315" height="420" alt="Kleine Trommel (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/kleine-trommel.webp</code><span>315 × 420 Pixel, 29,5 KB</span><em>Kleine Trommel (Schlagwerk, Blatt A). Mit zwei Stöcken.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/grosse-trommel.webp" width="345" height="420" alt="Große Trommel (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/grosse-trommel.webp" width="345" height="420" alt="Große Trommel (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/grosse-trommel.webp" width="345" height="420" alt="Große Trommel (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/grosse-trommel.webp</code><span>345 × 420 Pixel, 30,9 KB</span><em>Große Trommel (Schlagwerk, Blatt A). Mit Schlägel.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/becken.webp" width="420" height="372" alt="Becken (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/becken.webp" width="420" height="372" alt="Becken (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/becken.webp" width="420" height="372" alt="Becken (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/becken.webp</code><span>420 × 372 Pixel, 27,7 KB</span><em>Becken (Schlagwerk, Blatt A). Das Paar, die Becken überlappen einander.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/pauke.webp" width="363" height="420" alt="Pauke (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/pauke.webp" width="363" height="420" alt="Pauke (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/pauke.webp" width="363" height="420" alt="Pauke (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/pauke.webp</code><span>363 × 420 Pixel, 39,8 KB</span><em>Pauke (Schlagwerk, Blatt A). Mit zwei Schlägeln.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/glockenspiel.webp" width="420" height="275" alt="Glockenspiel (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/glockenspiel.webp" width="420" height="275" alt="Glockenspiel (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/glockenspiel.webp" width="420" height="275" alt="Glockenspiel (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/glockenspiel.webp</code><span>420 × 275 Pixel, 30,0 KB</span><em>Glockenspiel (Schlagwerk, Einzelbild). Flacher Holzrahmen mit zwei Reihen Stahlstäben, zwei Schlägel liegen auf den Stäben.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/floete.webp" width="420" height="413" alt="Querflöte (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/floete.webp" width="420" height="413" alt="Querflöte (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/floete.webp" width="420" height="413" alt="Querflöte (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/floete.webp</code><span>420 × 413 Pixel, 19,9 KB</span><em>Querflöte (Holzbläser, Einzelbild). Silbern mit leichtem Perlmuttglanz.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/piccolo.webp" width="420" height="386" alt="Piccolo (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/piccolo.webp" width="420" height="386" alt="Piccolo (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/piccolo.webp" width="420" height="386" alt="Piccolo (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/piccolo.webp</code><span>420 × 386 Pixel, 20,4 KB</span><em>Piccolo (Holzbläser, Einzelbild). Silberner Körper, schwarzer Holzkopf.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/klarinette.webp" width="380" height="420" alt="Klarinette (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/klarinette.webp" width="380" height="420" alt="Klarinette (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/klarinette.webp" width="380" height="420" alt="Klarinette (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/klarinette.webp</code><span>380 × 420 Pixel, 16,1 KB</span><em>Klarinette (Holzbläser, Einzelbild). Mundstück und Schallbecher vollständig.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/oboe.webp" width="420" height="302" alt="Oboe (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/oboe.webp" width="420" height="302" alt="Oboe (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/oboe.webp" width="420" height="302" alt="Oboe (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/oboe.webp</code><span>420 × 302 Pixel, 15,5 KB</span><em>Oboe (Holzbläser, Blatt B).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/fagott.webp" width="420" height="282" alt="Fagott (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/fagott.webp" width="420" height="282" alt="Fagott (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/fagott.webp" width="420" height="282" alt="Fagott (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/fagott.webp</code><span>420 × 282 Pixel, 15,0 KB</span><em>Fagott (Holzbläser, Blatt B).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/violine.webp" width="379" height="420" alt="Violine (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/violine.webp" width="379" height="420" alt="Violine (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/violine.webp" width="379" height="420" alt="Violine (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/violine.webp</code><span>379 × 420 Pixel, 33,7 KB</span><em>Violine (Streicher, Blatt C). Mit Bogen (zwei Teile).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/bratsche.webp" width="366" height="420" alt="Bratsche (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/bratsche.webp" width="366" height="420" alt="Bratsche (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/bratsche.webp" width="366" height="420" alt="Bratsche (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/bratsche.webp</code><span>366 × 420 Pixel, 32,9 KB</span><em>Bratsche (Streicher, Blatt C). Mit Bogen (zwei Teile).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/cello.webp" width="177" height="420" alt="Cello (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/cello.webp" width="177" height="420" alt="Cello (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/cello.webp" width="177" height="420" alt="Cello (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/cello.webp</code><span>177 × 420 Pixel, 18,0 KB</span><em>Cello (Streicher, Blatt C). Mit Bogen und Stachel (zwei Teile).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/kontrabass.webp" width="189" height="420" alt="Kontrabass (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/kontrabass.webp" width="189" height="420" alt="Kontrabass (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/kontrabass.webp" width="189" height="420" alt="Kontrabass (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/kontrabass.webp</code><span>189 × 420 Pixel, 19,5 KB</span><em>Kontrabass (Streicher, Einzelbild). Abfallende Schultern, Schnecke, Stachel, Bogen lehnt am Korpus.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/harfe.webp" width="193" height="420" alt="Harfe (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/harfe.webp" width="193" height="420" alt="Harfe (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/harfe.webp" width="193" height="420" alt="Harfe (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/harfe.webp</code><span>193 × 420 Pixel, 36,5 KB</span><em>Harfe (Streicher (Zupfinstrument), Blatt C). Mit Krone und Pedalen, alle Saiten sichtbar.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/trompete.webp" width="420" height="160" alt="Trompete (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/trompete.webp" width="420" height="160" alt="Trompete (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/trompete.webp" width="420" height="160" alt="Trompete (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/trompete.webp</code><span>420 × 160 Pixel, 21,8 KB</span><em>Trompete (Blechbläser, Blatt D).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/horn.webp" width="420" height="294" alt="Waldhorn (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/horn.webp" width="420" height="294" alt="Waldhorn (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/horn.webp" width="420" height="294" alt="Waldhorn (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/horn.webp</code><span>420 × 294 Pixel, 45,8 KB</span><em>Waldhorn (Blechbläser, Blatt D).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/posaune.webp" width="420" height="197" alt="Posaune (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/posaune.webp" width="420" height="197" alt="Posaune (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/posaune.webp" width="420" height="197" alt="Posaune (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/posaune.webp</code><span>420 × 197 Pixel, 21,9 KB</span><em>Posaune (Blechbläser, Blatt D).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/tuba.webp" width="420" height="280" alt="Tuba (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/tuba.webp" width="420" height="280" alt="Tuba (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/tuba.webp" width="420" height="280" alt="Tuba (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/tuba.webp</code><span>420 × 280 Pixel, 33,9 KB</span><em>Tuba (Blechbläser, Blatt D).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln instr"><div class="kachel hell"><img src="../img/instrumente/celesta.webp" width="322" height="420" alt="Celesta (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/instrumente/celesta.webp" width="322" height="420" alt="Celesta (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/instrumente/celesta.webp" width="322" height="420" alt="Celesta (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/instrumente/celesta.webp</code><span>322 × 420 Pixel, 33,9 KB</span><em>Celesta (Tasteninstrument, Einzelbild). Neuerzeugung, geöffneter Deckel mit Stahlplättchen und Filzhämmerchen.</em></figcaption>
 </figure>
 </div>
 
