@@ -36,4 +36,4 @@ Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzä
 - Das private claude.ai-Artifact hat den Stand vor der Geschichte.
 
 ## Testen
-`npm test` (prüft `tests/check.js` und alle `tests/*.test.js`), `npm run test:e2e` (Browser, einmal `npm install`), dann `python3 -m http.server` im Ordner und im Browser spielen. Auf `localhost` ist der Service Worker aus, mit `?sw=1` an der Adresse an.
+`npm test` (prüft `tests/check.js` und alle `tests/*.test.js`), `npm run pruefe:paket` (Offline-Paket aktuell?), `npm run test:e2e` (Browser, einmal `npm install`), dann `python3 -m http.server` im Ordner und im Browser spielen. Auf `localhost` ist der Service Worker aus, mit `?sw=1` an der Adresse an und bleibt dann an, bis die Website-Daten gelöscht werden.

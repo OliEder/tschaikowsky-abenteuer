@@ -60,7 +60,7 @@ Die drei Pläne lassen sich in drei Sitzungen gleichzeitig ausführen. Anleitung
 
 ## Zusammenführen und Abnahme (Auftraggeber)
 - [ ] Reihenfolge: `strang/kern`, `strang/offline`, `strang/ansicht` nach `main` mischen (Anleitung in `docs/arbeit/README.md`).
-- [ ] `npm run paket`, dann `npm test`, `npm run pruefe:paket`, `npm run test:e2e`. Erwartet: 37 Unit-Tests und 4 Browser-Tests grün.
+- [ ] `npm run paket`, dann `npm test`, `npm run pruefe:paket`, `npm run test:e2e`. Erwartet beim ersten Entwurf: 37 Unit-Tests und 4 Browser-Tests grün. Tatsächlicher Stand nach der Umsetzung: 152 und 39 (siehe „Umsetzungsstand").
 - [ ] Nach Freigabe zum Pushen: auf einem iPad die Seite öffnen, unter „Info" auf „Bereit ohne Internet" warten, zum Home-Bildschirm hinzufügen, Flugmodus an, Prototyp spielen. Nach einigen Tagen noch einmal prüfen, ob der Speicher noch da ist.
 - [ ] Zwei bis drei Kinder spielen den Prototyp ohne Hilfe. Beobachten, wo sie hängen bleiben. Danach beginnt das Drehbuch (M2 in `ROADMAP.md`).
 

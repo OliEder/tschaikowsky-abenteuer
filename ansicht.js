@@ -38,10 +38,10 @@ let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand, z
 const einfach=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 const weltZustand=()=>{
   const z=P.welt;
-  if(!einfach(z)||typeof z.raum!=='string'||!Object.hasOwn(RAEUME,z.raum))return null;
+  if(!einfach(z)||typeof z.raum!=='string'||!Object.prototype.hasOwnProperty.call(RAEUME,z.raum))return null;
   if(!Array.isArray(z.pos)||z.pos.length!==2||!z.pos.every(n=>Number.isFinite(n)))return null;
   if(!Array.isArray(z.tasche)||!Array.isArray(z.blaetter)||![z.flaggen,z.erledigt,z.stufe].every(einfach))return null;
-  return{...z,tasche:z.tasche.filter(g=>Object.hasOwn(GEGENSTAENDE,g))}};
+  return{...z,tasche:z.tasche.filter(g=>Object.prototype.hasOwnProperty.call(GEGENSTAENDE,g))}};
 const speichere=()=>{P.welt=W.z;save()};
 const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 

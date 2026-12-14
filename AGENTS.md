@@ -29,7 +29,7 @@ npm test                 # tests/check.js und alle tests/*.test.js
 npm run pruefe:paket     # paket.json und sw.js passen zum Ordnerinhalt
 npm run test:e2e         # Browser-Tests (Playwright, eigener Port je Ordner)
 ```
-Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an.
+Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an; danach bleibt er auf diesem Port an (Merkzeichen `nuss-sw` im `localStorage`), bis die Website-Daten gelöscht werden.
 
 ## Dateien
 | Strang | Dateien |
@@ -38,9 +38,9 @@ Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einm
 | ansicht | `ansicht.js`, `welt.css`, `img/held.svg`, `tests/ansicht.test.js`, `tests/e2e/prototyp.spec.js` |
 | offline | `sw.js`, `offline.js`, `tools/paket.js`, `paket.json`, `tests/paket.test.js`, `tests/offline.test.js`, `tests/e2e/offline.spec.js` |
 | medien | `img/**` (außer `img/held.svg`), `audio/**`, `docs/medien.md` |
-| gemeinsam (nur Auftraggeber oder Absprache) | `app.js`, `data.js`, `index.html`, `tests/check.js`, `package.json`, `playwright.config.js`, `AGENTS.md`, `STATUS.md`, `ROADMAP.md`, `docs/superpowers/**` |
+| gemeinsam (nur Auftraggeber oder Absprache) | `app.js`, `data.js`, `index.html`, `README.md`, `CLAUDE.md`, `package.json`, `package-lock.json`, `tests/check.js`, `docs/arbeit/README.md`, `playwright.config.js`, `AGENTS.md`, `STATUS.md`, `ROADMAP.md`, `docs/superpowers/**` |
 
-Die Dateien der Stränge `kern`, `ansicht`, `offline` entstehen nach den Plänen in `docs/superpowers/plans/`. Die Spielregeln stehen in `welt.js`, der Inhalt in `raeume.js`, die Darstellung in `ansicht.js`. Die Kapitel der bisherigen Reise liegen in `data.js` und `app.js` und bleiben, bis der Prototyp überzeugt.
+Die Dateien der Stränge `kern`, `ansicht`, `offline` folgen den Plänen in `docs/superpowers/plans/` (Verlauf, der Code im Repository ist maßgeblich). Die Spielregeln stehen in `welt.js`, der Inhalt in `raeume.js`, die Darstellung in `ansicht.js`. Die Kapitel der bisherigen Reise liegen in `data.js` und `app.js` und bleiben, bis der Prototyp überzeugt.
 
 ## Dokumente aktuell halten
 | Was | Wo | Wann |

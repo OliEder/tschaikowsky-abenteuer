@@ -1,6 +1,6 @@
 # Strang medien
 
-Stand (2026-12-13): nicht begonnen.
+Stand: Figuren (`img/fig/`) und die Instrumentenaufnahmen entstanden vor der Aufteilung in Stränge (Manga-Sitzung). Die weitere Arbeit (einheitlicher Stil, Hauptfigur, Kulissen) steht aus.
 Kein eigener Plan. Aufgaben stehen in `ROADMAP.md` (M3, M4) und in `docs/medien.md`. Meine Dateien: Tabelle in `AGENTS.md`. Bisher von der Manga-Sitzung bearbeitet (Figuren, Instrumentenaufnahmen).
 
 ## Nächster Schritt

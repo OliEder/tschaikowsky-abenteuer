@@ -16,4 +16,4 @@ Ein Point-and-Click-Lernspiel für den Musikunterricht der 4. Klasse an einer ba
 
 ## Entwickeln
 
-`node tests/check.js`, dann `python3 -m http.server` im Ordner starten. Stand in `STATUS.md`, Aufbau und Tests in `docs/superpowers/specs/`, Herkunft und Zuschnitt der Medien in `docs/medien.md`.
+`npm install` (einmal), `npm test`, dann `python3 -m http.server` im Ordner starten. Browser-Tests: `npm run test:e2e`. Stand in `STATUS.md`, Aufbau und Tests in `docs/superpowers/specs/`, Herkunft und Zuschnitt der Medien in `docs/medien.md`.

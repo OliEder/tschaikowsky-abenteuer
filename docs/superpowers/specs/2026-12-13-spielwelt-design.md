@@ -58,7 +58,7 @@ Reihenfolge: 1, dann 2; danach 3 und 4, Teil 4 teils parallel.
  hinweise:['P|Hast du dich im Büro schon umgesehen?', 'P|Schau dir den Schreibtisch an.', 'P|Der Schlüssel liegt unter den Schriftrollen.']} // drei Stufen
 // Wirkungen eines Orts: gibt (Gegenstand), flagge, blatt (Notenblatt)
 ```
-Zustand: `{raum, pos, tasche:[], flaggen:{}, blaetter:[], akt}`. Er liegt im bestehenden `localStorage`-Eintrag `nuss-v2` unter `welt`, neben Sternen und Einstellungen. Das Kind kann mitten im Akt aufhören.
+Zustand: `{raum, pos, tasche:[], flaggen:{}, erledigt:{}, blaetter:[], stufe:{}}` (der Akt kommt mit dem Drehbuch dazu). Er liegt im bestehenden `localStorage`-Eintrag `nuss-v2` unter `welt`, neben Sternen und Einstellungen. Das Kind kann mitten im Akt aufhören.
 
 **Laufzeitsicht**
 - Tippen auf einen Ort: Figur geht über die Laufbahn hin, dann wird der Ort ausgelöst. Fehlt etwas, spricht eine Figur den `sperrgrund`.

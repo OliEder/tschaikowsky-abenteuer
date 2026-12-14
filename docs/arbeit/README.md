@@ -24,11 +24,9 @@ Die Manga-Sitzung arbeitete bisher im Hauptordner auf `main`. Für den Strang `m
 - `medien` ist unabhängig.
 
 ## Zusammenführen (nur Auftraggeber)
-Im Hauptordner auf `main`:
+Die Stränge des Prototyps sind schon im Branch `integration/prototyp` zusammengeführt und geprüft (`?v=` hochgezählt, Paket neu erzeugt). Im Hauptordner auf `main`:
 ```sh
-git merge --no-ff strang/kern      # dann strang/offline, dann strang/ansicht
-npm install && npm run paket       # paket.json und sw.js neu erzeugen, nie Konflikte darin von Hand lösen
-npm test && npm run pruefe:paket && npm run test:e2e
-git add -A && git commit -m "paket: neu erzeugt"
+git merge --ff-only integration/prototyp
+npm install && npm test && npm run pruefe:paket && npm run test:e2e
 ```
-Pushen nur nach Freigabe.
+Pushen nur nach Freigabe. Bei künftigen Strängen läuft es so: Stränge nacheinander mit `git merge --no-ff strang/<name>` in einen Integrationsbranch mischen, `?v=` an geänderten Skripten in `index.html` hochzählen, `npm run paket` (nie Konflikte in `paket.json` oder `sw.js` von Hand lösen), die drei Prüfungen laufen lassen, committen, erst dann nach `main`.
