@@ -26,7 +26,7 @@ Nach einem neuen Zuschnitt in `app.js` die Zahl in `audio/…mp3?v=` erhöhen.
 Die Bach-Aufnahme für Violine auf Commons wurde nicht verwendet: ihre Beschreibung nennt einen Gitarristen.
 
 ## Figuren (`img/fig/`)
-Mit Artlist (Nano Banana, Hochformat 2:3, Maus 4:3) vor reinem Grün erzeugt, Stil „warme Manga-Kinderbuchzeichnung mit dunklen Konturen“. Grün anhand der Eckfarbe entfernt, auf den Inhalt beschnitten, als WebP höchstens 520×620 (Maus 320×240).
+**Die acht Figuren `pip`, `tsch`, `erz`, `clara`, `nuss`, `fee`, `koenig`, `maus` wurden in Welle 3 durch Figuren im neuen Stil ersetzt (Abschnitt unten); der Rest dieses Absatzes beschreibt die älteren Fassungen.** Mit Artlist (Nano Banana, Hochformat 2:3, Maus 4:3) vor reinem Grün erzeugt, Stil „warme Manga-Kinderbuchzeichnung mit dunklen Konturen“. Grün anhand der Eckfarbe entfernt, auf den Inhalt beschnitten, als WebP höchstens 520×620 (Maus 320×240).
 
 ## Bildmaterial Welle 1 (Spielwelt, Stil Anime)
 
@@ -195,6 +195,214 @@ jpeg('karte2', 'img/karte.jpg', 350_000)
 Stilprobe 440 Credits. Welle 1: 790 Credits, dazu 260 für die Korrektur des Buchladens und 780 für die sechs Außenansichten (je 130), zusammen 1830 Credits (Stand 14.12.2026; nach den ersten 790 Credits betrug das Guthaben etwa 33 380).
 
 Alle Bilder sind KI-erzeugt. Ein Hinweis in `CREDITS` (`data.js`) ist nicht angelegt; `data.js` gehört nicht zum Strang `medien`, der Auftraggeber entscheidet darüber.
+
+## Bildmaterial Welle 2 und 3 (Innenräume, Figuren, Rätselbilder)
+
+Alle Bilder dieses Abschnitts sind **KI-erzeugt**: Artlist (Toolkit, Konto des Auftraggebers), Modell „Nano Banana 2“, am 14.12.2026, Bild-zu-Bild mit einem bestätigten Bild aus Welle 1 als Stilvorlage, Stilanker wie in Welle 1. Die Originale (2752×1536 für Innenräume und Rätselbilder, 848×1264 für Figuren, Maus 1200×896) liegen nicht im Projekt. Die Herkunftsprotokolle der Erzeugung (Ids, Prompts, Auffälligkeiten) standen in drei Dateien `herkunft.md` außerhalb des Projekts; ihr Inhalt steht hier.
+
+**Nutzungsbedingungen.** Die Bedingungen von Artlist für erzeugte Inhalte hat noch niemand geprüft. Der Auftraggeber muss sie bestätigen, bevor ein Hinweis in `CREDITS` (`data.js`) kommt; `data.js` gehört nicht zum Strang `medien`.
+
+### Innenräume Akt 2 bis 4 (Welle 2)
+Anlass: Nach Welle 1 fehlten Szenen (Süßwarengeschäft innen, Bühne und weitere). Die Liste folgt dem Drehbuch-Gerüst (`docs/superpowers/specs/2026-12-14-drehbuch-geruest.md`): alle Stationen der Akte 2 bis 4 ohne die schon vorhandenen Bilder.
+
+**Verfahren.** Bild-zu-Bild mit `buero.png` (Erzeugung `01a2751a-7b72-704e-9b3b-b25ebda7c4ae`, Stilvorlage aus Welle 1) als Referenz, 16:9, 2K, je ein Ergebnis, je 130 Credits. Gemeinsamer Rahmen im Prompt: gleicher Stil, flache Frontalansicht eines Innenraums, freier Boden im unteren Drittel zum Gehen, Türen und Fenster nur in schlichten Wandabschnitten (Folge des Hinweises zum Buchladen), keine Personen, keine Schrift, keine Buchstaben oder Zahlen.
+
+| Datei | Erzeugungs-Id | Station | Inhalt (gekürzt) | Nachbearbeitung (Größe) |
+|---|---|---|---|---|
+| `img/szenen/suesswaren.jpg` | `01a275fb-3bff-7543-86ce-c22394cd0d4d` | Süßwarengeschäft, Akt 2 | Süßwarenladen in Rosa und Mint, langer Ladentisch mit Gläsern und Waage, Regale mit Dosen, Marzipan, Lebkuchen, Turm aus Zuckerpflaumen, Girlanden, Ladentür mit Glocke rechts, Tür zum Lager links | auf 1280×714, JPEG Qualität 80 (214,6 KB) |
+| `img/szenen/buehnenbau.jpg` | `01a275fb-4099-758f-9263-55085659bf0b` | Werkstatt des Bühnenbauers, Akt 2 | hohe Holzhalle, halb bemalte Kulissen (Winterwald, Schloss), Werkbank mit Farben und Werkzeug, kleines Modelltheater links, Leiter, halb fertige Tanne, großes Tor rechts | auf 1280×714, JPEG Qualität 80 (209,2 KB) |
+| `img/szenen/probensaal.jpg` | `01a275fb-44ca-7809-9da0-a2d2935865c7` | Probensaal, Akt 2 (Schneeflocken, Dirigentenpult) und Akt 3 (Tanzgruppen) | Spiegelwand, Ballettstange, Dirigentenpult mit Notenständer und Taktstock, Klavier rechts, Fenster mit Schnee links, Papierschneeflocken, Bank mit Ballettschuhen | auf 1280×714, JPEG Qualität 80 (180,9 KB) |
+| `img/szenen/instrumentenbauer.jpg` | `01a275fb-497c-774b-83ab-49f497999f0e` | Werkstatt des Instrumentenbauers, Akt 3 | große Harfe in der Mitte mit Stimmschlüssel, Werkbank mit Geigen, Instrumente an der Wand, kleine Trommel im Regal, Schnittmodell eines kleinen Tasteninstruments am Tisch rechts | auf 1280×714, JPEG Qualität 80 (200,3 KB) |
+| `img/szenen/probebuehne.jpg` | `01a275fb-4e76-79a3-817a-3eceb73d3664` | Probebühne, Akt 3 (Celesta-Aufgabe) | Bühnenboden mit Fußlichtern, dunkelrote Vorhänge, halb bemalter Winterwald-Prospekt, kleines Tasteninstrument ohne Frontplatte (eines der Hämmerchen fehlt), lose Plättchen und ein Hämmerchen auf einem Tuch, offene Transportkiste mit Stroh links | auf 1280×714, JPEG Qualität 80 (176,4 KB) |
+| `img/szenen/orchestergraben.jpg` | `01a275fb-548c-7f49-b13d-b8a6836607f7` | Orchestergraben, Akt 4 | gebogene Stuhlreihen mit Notenständern, Instrumente auf den Stühlen, Harfe links, Pauken hinten rechts, Dirigentenpult vorn in der Mitte, Fußlichter oben | auf 1280×714, JPEG Qualität 80 (220,5 KB) |
+| `img/szenen/kulissenlager.jpg` | `01a275fb-5b2f-7c8a-8587-99a669452b31` | Kulissenlager, Akt 4 (Kunstwerk-Baukasten) | hohe Halle mit Seilen, Stapel bemalter Kulissen (Tannen, Schloss, Süßigkeiten, Schneeflocken), Werktisch mit Papierformen, Leiter, großes Tor rechts | auf 1280×714, JPEG Qualität 80 (236,0 KB) |
+| `img/szenen/zuschauerraum.jpg` | `01a275fb-5f1e-7df3-8fa8-b03e73f2d0de` | Zuschauerraum, Akt 4 (Uraufführung) | blau-goldener Saal, Sitzreihen und Mittelgang, Ränge und Logen, Kronleuchter, geschlossener Vorhang mit Fußlichtern | auf 1280×714, JPEG Qualität 80 (284,3 KB) |
+
+### Celesta-Rätselbilder (Welle 3)
+Stilvorlage: die Probebühne (`01a275fb-4e76-79a3-817a-3eceb73d3664`), Bild-zu-Bild, 16:9, 2K, 130 Credits je Erzeugung. Das defekte Bild entstand durch eine Minimal-Bearbeitung des ersten defekten Versuchs statt neu aus dem heilen Bild.
+
+| Datei | Erzeugungs-Id | Verfahren und Prompt (gekürzt) | Nachbearbeitung (Größe) |
+|---|---|---|---|
+| `img/celesta/offen-heil.jpg` | `01a27615-456a-7cbe-a052-991a93beca2d` | Aufgeschnittene Celesta, Frontalansicht, braune Wand: acht Stahlplättchen auf Resonanzkästchen, von links lang nach rechts kurz, Filzhämmerchen auf Hebeln, Tasten darunter | auf 1280×714, JPEG Qualität 80 (149,8 KB) |
+| `img/celesta/offen-defekt.jpg` | `01a27616-f696-78ac-ab8f-ec6121e5967e` | Bild-zu-Bild aus dem ersten defekten Versuch (`01a27615-f37c-7abd-9596-d339859f634c`), nur Änderung: Plättchen 3 und 4 samt Kästchen vertauschen (3 deutlich kürzer als 4), alles andere unverändert. Zu sehen sind drei Fehler: Hämmerchen über Plättchen 5 fehlt, Plättchen 3 kürzer als 4, loses Filzhämmerchen mit abgebrochenem Stiel und Stimmschlüssel auf einem grauen Tuch unten rechts | auf 1280×714, JPEG Qualität 80 (155,7 KB) |
+
+### Figuren (Welle 3)
+Bild-zu-Bild mit der freigegebenen Spielerin (`img/spieler/maedchen.webp`, Erzeugung `01a2751a-72cc-7074-978a-f0d7224d72ce`) als Stilvorlage, 2:3 (die Maus 4:3), 1K (848×1264, Maus 1200×896), je ein Bild, PNG ohne Alpha. Rahmen im Prompt: gleicher Anime-Stil, anderer Charakter, Ganzkörper, stehend, im Dreiviertelprofil nach rechts, ganz im Bild mit kleinem Rand, völlig einfarbiger Hintergrund, Winterkleidung Sankt Petersburg 1892, kein Text; dazu die Beschreibung. Der Hintergrund ist je nach Kleidung der Figur Magenta oder Grün (dunkelgrüne Kleidung auf Grün gäbe Kanten, die man nicht trennen kann). Er liegt bei Magenta etwa bei `#FD00F8` (Soll `#FF00FF`), bei Grün etwa bei `#06F604` (Soll `#00FF00`), gemessen am Rand der Bilder. Der Hintergrund ist praktisch gleichmäßig (Streuung etwa 1 bis 2 Stufen im Randring, kein Verlauf, kein Bodenschatten). Bei den Magenta-Bildern liegt unten und rechts ein 1 bis 2 Pixel breiter, hellerer Streifen; deshalb werden zuerst 4 Pixel an allen Rändern abgeschnitten. Keine Figur enthält Text.
+
+| Datei | Quelle (Hintergrund) | Erzeugungs-Id | Beschreibung (gekürzt) | Ergebnis |
+|---|---|---|---|---|
+| `img/fig/pip.webp` | `pip-gruen.png` (grün) | `01a27615-708d-7f3c-bafb-7556443faac6` | Pip, rundliche Hamster-Maus, braunes Fell, rosa Ohren, rotes Halstuch mit Spiralmuster, Ledertasche | 380×620, WebP Qualität 85 (50,7 KB), ersetzt die ältere Figur |
+| `img/fig/tsch.webp` | `tschaikowski-mag.png` (magenta) | `01a27615-7513-76ad-bca0-6191ac54f693` | Komponist Anfang fünfzig, graues Haar, Vollbart, schwarzer Gehrock, Federkiel und Notenblätter | 276×620, WebP Qualität 85 (28,7 KB), ersetzt die ältere Figur |
+| `img/fig/erz.webp` | `erzaehlerin-mag.png` (magenta) | `01a27615-7afd-76cf-ab74-1e26e48fcf32` | Erzählerin Mitte dreißig, Haarknoten, runde Brille, dunkelblaues Kleid, cremefarbener Strickschal, altes Buch | 222×620, WebP Qualität 85 (29,8 KB), ersetzt die ältere Figur |
+| `img/fig/clara.webp` | `clara-mag.png` (magenta) | `01a27615-8006-7843-a05d-d4a9193e1a35` | Mädchen (zehn), lange gewellte braune Haare, weißes Nachthemd mit rosa Schleife, weiße Pantoffeln | 208×620, WebP Qualität 85 (26,6 KB), ersetzt die ältere Figur |
+| `img/fig/nuss.webp` | `nussknacker-mag.png` (magenta) | `01a27615-86e5-716a-ad61-d6cd132949e8` | geschnitzter Nussknacker-Soldat, schwarzer Tschako mit goldenem Wappen, weißer Bart, roter Rock, weiße Hose, schwarze Stiefel | 194×620, WebP Qualität 85 (31,0 KB), ersetzt die ältere Figur |
+| `img/fig/fee.webp` | `zuckerfee-gruen.png` (grün) | `01a27615-8b66-798e-9742-47b625722830` | Zuckerfee, fliederfarbenes Tutu, Diadem, Haarknoten, Zauberstab mit Stern, auf Spitze | 391×620, WebP Qualität 85 (47,7 KB), ersetzt die ältere Figur |
+| `img/fig/koenig.webp` | `maeusekoenig-gruen.png` (grün) | `01a27615-8f46-781e-9e44-f132f61a277d` | Mäusekönig, dicke dunkelgraue Maus, goldene Krone, lila Umhang am Hals geknotet, freches Grinsen, Pfoten in den Hüften | 398×620, WebP Qualität 85 (50,4 KB), ersetzt die ältere Figur |
+| `img/fig/maus.webp` | `maus-gruen.png` (grün) | `01a27617-a4d1-7d59-b32a-777a1b509a5d` | kleine graue Maus im Gehen von der Seite nach rechts, rosa Nase und Ohren, lange dünne Schwanzschlinge, ohne Kleidung (zweiter Versuch) | 320×197, WebP Qualität 85 (14,1 KB), ersetzt die ältere Figur |
+| `img/fig/drehorgel.webp` | `drehorgelspieler-mag.png` (magenta) | `01a27615-9a55-7828-bddc-36887bf22efa` | alter Straßenmusikant, Schiebermütze, Strickschal, geflickter brauner Mantel, fingerlose Handschuhe, Drehorgel am Riemen | 270×620, WebP Qualität 85 (37,8 KB), neu |
+| `img/fig/haendlerin.webp` | `suesswarenhaendlerin-gruen.png` (grün) | `01a27615-9eba-7bd9-8518-4bb41676ed11` | rundliche Frau in den Fünfzigern, weiße Haube, rosa-weiß gestreifte Schürze, mintgrünes Kleid, Tablett mit Lebkuchen, Zuckerstangen, Marzipanfrüchten | 305×620, WebP Qualität 85 (41,4 KB), neu |
+| `img/fig/buehnenbauer.webp` | `buehnenbauer-mag.png` (magenta) | `01a27615-a2c1-77dd-9427-766a4d12b330` | breitschultriger Bühnenbauer Mitte vierzig, hochgekrempelte Ärmel, Latzhose, flache Mütze, großer Pinsel, weißer Farbstreifen, herzhaftes Lachen | 272×620, WebP Qualität 85 (41,1 KB), neu |
+| `img/fig/instrumentenbauer.webp` | `instrumentenbauer-mag.png` (magenta) | `01a27615-a69f-7e08-b292-9f55c63e3c2b` | hagerer älterer Instrumentenbauer, runde Brille, Lupe auf der Stirn, Lederschürze, Maßband um den Hals, kleine Geige und Bogen | 231×620, WebP Qualität 85 (39,2 KB), neu |
+| `img/fig/iwanow.webp` | `iwanow-mag.png` (magenta) | `01a27615-ab1b-7fbf-86a8-3ee1ccb6ce2e` | Ballettmeister Lev Iwanow, etwa sechzig, grauer Schnurrbart, Geheimratsecken, langer dunkler Mantel mit Samtkragen, Seidenkrawatte, Gehstock | 237×620, WebP Qualität 85 (27,6 KB), neu |
+| `img/fig/hafenarbeiter.webp` | `hafenarbeiter-mag.png` (magenta) | `01a27615-af19-7b3d-a4d6-1e7f86c38e33` | stämmiger Hafenarbeiter, brauner Wollmantel, graue Wollmütze, große Fäustlinge, Seil über der Schulter, rote Wangen, kurzer Bart | 251×620, WebP Qualität 85 (36,6 KB), neu |
+| `img/fig/dirigent.webp` | `dirigent-mag.png` (magenta) | `01a27615-b429-7537-97f3-6969bfd57953` | eleganter Dirigent Mitte vierzig, schwarzer Frack mit weißer Fliege, weiße Handschuhe, leicht gewelltes dunkles Haar, erhobener Taktstock | 329×620, WebP Qualität 85 (29,7 KB), neu |
+
+**Ersetzen der acht Figuren.** `pip`, `tsch`, `erz`, `clara`, `nuss`, `fee`, `koenig`, `maus` haben dieselben Dateinamen wie die älteren Figuren (Manga-Sitzung) und ersetzen sie; die alten Fassungen stehen in der Git-Historie. `img/fig/buch.webp` blieb unverändert. Kein Code musste angepasst werden: Die Maße ändern sich nur in der Breite (alle Figuren sind wie bisher 620 Pixel hoch, die Maus ist jetzt 320×197 statt 320×152). Die Maus schaut wie die alte nach rechts.
+
+### Freistellen (Magenta und Grün)
+Wie in Welle 1 (siehe oben): Alphakanal aus dem Abstand zur Hintergrundfarbe, Entmischen der Randfarben, Verkleinern mit vormultipliziertem Alpha. Erweitert wurde das Verfahren in `freistellen2.py` (unten), weil es zwei Hintergrundfarben gibt und die Farbe je Bild etwas anders ist:
+- Die Hintergrundfarbe wird je Bild aus dem Median eines 30 Pixel breiten Randrings geschätzt. Magenta (Grünanteil klein) misst `min(R,B) − G`, Grün misst `G − max(R,B)`; auf dem Hintergrund liegt das Maß bei 236 bis 248, in den Figuren bei 0 und weniger (Ausnahmen: mintgrünes Kleid der Händlerin und grüner Rock des Mäusekönigs bis etwa 50, der lila Schlips Iwanows etwa 20 bis 40).
+- Als sicherer Hintergrund gilt ein Pixel ab der Hälfte des Hintergrundmaßes. Der Hintergrund wächst von dort bis zu 8 Pixel über schwächere Pixel (ab einem Viertel), damit schmale Lücken von 2 bis 4 Pixel Breite (zwischen den Beinen Tschaikowskis, des Nussknackers, zwischen Stock und Hand Iwanows) nicht stehen bleiben: Dort erreicht kein Pixel den sicheren Wert, weil beide Seiten dunkle Konturen haben.
+- Halbtransparenz gibt es nur in einem Band von 3 Pixeln um den Hintergrund. Alles weiter innen ist deckend; so können rote Röcke, rosa Wangen, die rote Weste, das rosa Tutu oder der grüne Rock nicht durchlöchert werden, auch wenn ihre Farbe dem Hintergrund nahekommt.
+- Im Band wird der Alphawert mit einer dunklen Kontur als Figurfarbe gerechnet (`MFIG = −12` statt 0). Mit 0 wurden die dünnen Schnurrhaare von Pip und dem Mäusekönig olivgrün; so bleiben sie braungrau.
+- Die Bildränder werden nicht durchsichtig gemacht, sondern abgeschnitten (4 Pixel), bevor etwas gerechnet wird.
+
+Ergebnis (Prüfung auf dem fertigen WebP): Jede Figur ist ein zusammenhängendes Teil (keine Splitter, auch die Schnurrhaare hängen zusammen); an den Rändern bleibt kein Pixel mit Hintergrundstich (Magenta: höchstens 2 Pixel über Maß 20, meist 0). Eingeschlossene durchsichtige Flächen sind echte Lücken (zwischen Beinen und Arm, Haarlücken, Zwischenräume im Stern des Zauberstabs). Geprüft auf hellem, dunklem und kariertem Grund (`docs/galerie.html`), vergrößert an Haaren, Händen, Fell, Schnurrhaaren und Taktstock.
+
+Wiederholen (Pfade anpassen; `QUELLE` enthält die `*-mag.png` und `*-gruen.png` der Figuren, `ARBEIT` ist ein leerer Ordner außerhalb des Projekts, in dem die drei Skripte liegen):
+```sh
+cd ARBEIT
+mkdir voll
+for n in pip-gruen tschaikowski-mag erzaehlerin-mag clara-mag nussknacker-mag zuckerfee-gruen maeusekoenig-gruen maus-gruen \
+         drehorgelspieler-mag suesswarenhaendlerin-gruen buehnenbauer-mag instrumentenbauer-mag iwanow-mag hafenarbeiter-mag dirigent-mag; do
+  python3 -I freistellen2.py QUELLE/$n.png voll/$n.png
+done
+python3 -I figuren.py voll PROJEKTORDNER/img/fig
+python3 -I szenen.py PROJEKTORDNER QUELLE_WELLE2 QUELLE_INSTRUMENTE
+```
+Danach `npm run paket` (Strang `offline`), weil sich Bilder ändern.
+
+`freistellen2.py`:
+```python
+#!/usr/bin/env python3
+"""Magenta oder Grün entfernen. Aufruf: python3 -I freistellen2.py EINGABE.png AUSGABE.png
+Die Hintergrundfarbe wird aus dem Rand geschätzt (Median), Magenta oder Grün ergibt sich daraus.
+Ergebnis: RGBA in voller Auflösung, 4 Pixel an allen Rändern abgeschnitten."""
+import sys
+import numpy as np
+from PIL import Image, ImageFilter
+
+CROP = 4        # Pixel, die an allen Rändern weggeschnitten werden (heller Streifen unten und rechts)
+RING = 30       # Breite des Randrings für die Schätzung der Hintergrundfarbe
+SICHER = 0.5    # ab diesem Anteil des Hintergrundmaßes gilt ein Pixel sicher als Hintergrund
+SCHWACH = 0.25  # ab diesem Anteil zählt ein Pixel mit, wenn es an sicheren Hintergrund grenzt (schmale Lücken, dunkle Konturen daneben)
+WACHSEN = 8     # höchstens so viele Pixel wächst der Hintergrund über schwache Pixel hinaus
+MFIG = -12      # Maß der dunklen braunen Konturen am Figurenrand (nicht 0: sonst werden dünne Linien olivgrün oder violett)
+BAND = 3        # Pixel um den sicheren Hintergrund, in denen Halbtransparenz berechnet wird
+RESTBAND = 7    # Fenstergröße (MaxFilter) für das Entfernen restlicher Hintergrundfarbe am Rand
+
+def mass(rgb, magenta):
+    """Abstandsmaß zum Hintergrund: Magenta min(R,B)-G, Grün G-max(R,B). Hintergrund etwa 240 bis 248, Figur 0 und weniger."""
+    if magenta:
+        return np.minimum(rgb[..., 0], rgb[..., 2]) - rgb[..., 1]
+    return rgb[..., 1] - np.maximum(rgb[..., 0], rgb[..., 2])
+
+def freistellen(src, dst, bericht=True):
+    rgb = np.asarray(Image.open(src).convert('RGB')).astype(np.float32)[CROP:-CROP, CROP:-CROP]
+    h, w = rgb.shape[:2]
+    ring = np.concatenate([rgb[:RING].reshape(-1, 3), rgb[-RING:].reshape(-1, 3),
+                           rgb[:, :RING].reshape(-1, 3), rgb[:, -RING:].reshape(-1, 3)])
+    bg = np.median(ring, axis=0)
+    magenta = bg[1] < 128                          # Grünanteil klein: Magenta, sonst Grün
+    mbg = float(mass(bg[None, None, :], magenta)[0, 0])
+    m = mass(rgb, magenta)
+    sicher = m > SICHER * mbg                      # sicher Hintergrund
+    # Hintergrund wächst über schwache Pixel (Lücken von 2 bis 4 Pixel Breite erreichen den sicheren Wert nie)
+    schwach = m > SCHWACH * mbg
+    wuchs = sicher.copy()
+    for _ in range(WACHSEN):
+        neu = np.asarray(Image.fromarray((wuchs * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3))) > 0
+        neu &= schwach
+        if (neu == wuchs).all():
+            break
+        wuchs = neu | wuchs
+    # Band um den Hintergrund: nur dort gibt es Halbtransparenz (Randpixel, die Hintergrund und Figur mischen)
+    maske = Image.fromarray((wuchs * 255).astype(np.uint8))
+    band = np.asarray(maske.filter(ImageFilter.MaxFilter(2 * BAND + 1))) > 0
+    a = np.clip((mbg - m) / (mbg - MFIG), 0.0, 1.0)  # Mischmodell: Pixel = a * Figur + (1 - a) * Hintergrund
+    a[a > 0.95] = 1.0
+    a = np.where(band, a, 1.0)
+    a[sicher] = 0.0
+    a[a < 0.05] = 0.0
+    # Farben entmischen
+    fg = np.clip((rgb - (1.0 - a)[..., None] * bg) / np.maximum(a, 0.05)[..., None], 0, 255)
+    # Randband: restlichen Hintergrundstich entfernen
+    loch = Image.fromarray(((a < 0.5) * 255).astype(np.uint8))
+    nah = np.asarray(loch.filter(ImageFilter.MaxFilter(RESTBAND))) > 0
+    rest = mass(fg, magenta)
+    abzug = np.where(nah & (rest > 0), rest, 0.0)
+    if magenta:
+        fg[..., 0] -= abzug; fg[..., 2] -= abzug
+    else:
+        fg[..., 1] -= abzug
+    out = np.dstack([np.clip(fg, 0, 255), a * 255]).astype(np.uint8)
+    Image.fromarray(out, 'RGBA').save(dst)
+    if bericht:
+        print(f'{src.split("/")[-1]}: Hintergrund {bg.round().astype(int).tolist()} {"Magenta" if magenta else "Grün"} Maß {mbg:.0f}, '
+              f'halbtransparent {int(((a > 0) & (a < 1)).sum())}, sichtbar {int((a > 0.5).sum())}')
+
+if __name__ == '__main__':
+    freistellen(sys.argv[1], sys.argv[2])
+```
+
+`figuren.py` (Zuschnitt auf den Inhalt, Verkleinern mit vormultipliziertem Alpha, WebP Qualität 85, bei mehr als 70 KB schrittweise niedriger; keine Figur brauchte das):
+```python
+[('pip', 'pip-gruen', 'grün', '01a27615-708d-7f3c-bafb-7556443faac6', 'Pip, rundliche Hamster-Maus, braunes Fell, rosa Ohren, rotes Halstuch mit Spiralmuster, Ledertasche'), ('tsch', 'tschaikowski-mag', 'magenta', '01a27615-7513-76ad-bca0-6191ac54f693', 'Komponist Anfang fünfzig, graues Haar, Vollbart, schwarzer Gehrock, Federkiel und Notenblätter'), ('erz', 'erzaehlerin-mag', 'magenta', '01a27615-7afd-76cf-ab74-1e26e48fcf32', 'Erzählerin Mitte dreißig, Haarknoten, runde Brille, dunkelblaues Kleid, cremefarbener Strickschal, altes Buch'), ('clara', 'clara-mag', 'magenta', '01a27615-8006-7843-a05d-d4a9193e1a35', 'Mädchen (zehn), lange gewellte braune Haare, weißes Nachthemd mit rosa Schleife, weiße Pantoffeln'), ('nuss', 'nussknacker-mag', 'magenta', '01a27615-86e5-716a-ad61-d6cd132949e8', 'geschnitzter Nussknacker-Soldat, schwarzer Tschako mit goldenem Wappen, weißer Bart, roter Rock, weiße Hose, schwarze Stiefel'), ('fee', 'zuckerfee-gruen', 'grün', '01a27615-8b66-798e-9742-47b625722830', 'Zuckerfee, fliederfarbenes Tutu, Diadem, Haarknoten, Zauberstab mit Stern, auf Spitze'), ('koenig', 'maeusekoenig-gruen', 'grün', '01a27615-8f46-781e-9e44-f132f61a277d', 'Mäusekönig, dicke dunkelgraue Maus, goldene Krone, lila Umhang am Hals geknotet, freches Grinsen, Pfoten in den Hüften'), ('maus', 'maus-gruen', 'grün', '01a27617-a4d1-7d59-b32a-777a1b509a5d', 'kleine graue Maus im Gehen von der Seite nach rechts, rosa Nase und Ohren, lange dünne Schwanzschlinge, ohne Kleidung (zweiter Versuch)'), ('drehorgel', 'drehorgelspieler-mag', 'magenta', '01a27615-9a55-7828-bddc-36887bf22efa', 'alter Straßenmusikant, Schiebermütze, Strickschal, geflickter brauner Mantel, fingerlose Handschuhe, Drehorgel am Riemen'), ('haendlerin', 'suesswarenhaendlerin-gruen', 'grün', '01a27615-9eba-7bd9-8518-4bb41676ed11', 'rundliche Frau in den Fünfzigern, weiße Haube, rosa-weiß gestreifte Schürze, mintgrünes Kleid, Tablett mit Lebkuchen, Zuckerstangen, Marzipanfrüchten'), ('buehnenbauer', 'buehnenbauer-mag', 'magenta', '01a27615-a2c1-77dd-9427-766a4d12b330', 'breitschultriger Bühnenbauer Mitte vierzig, hochgekrempelte Ärmel, Latzhose, flache Mütze, großer Pinsel, weißer Farbstreifen, herzhaftes Lachen'), ('instrumentenbauer', 'instrumentenbauer-mag', 'magenta', '01a27615-a69f-7e08-b292-9f55c63e3c2b', 'hagerer älterer Instrumentenbauer, runde Brille, Lupe auf der Stirn, Lederschürze, Maßband um den Hals, kleine Geige und Bogen'), ('iwanow', 'iwanow-mag', 'magenta', '01a27615-ab1b-7fbf-86a8-3ee1ccb6ce2e', 'Ballettmeister Lev Iwanow, etwa sechzig, grauer Schnurrbart, Geheimratsecken, langer dunkler Mantel mit Samtkragen, Seidenkrawatte, Gehstock'), ('hafenarbeiter', 'hafenarbeiter-mag', 'magenta', '01a27615-af19-7b3d-a4d6-1e7f86c38e33', 'stämmiger Hafenarbeiter, brauner Wollmantel, graue Wollmütze, große Fäustlinge, Seil über der Schulter, rote Wangen, kurzer Bart'), ('dirigent', 'dirigent-mag', 'magenta', '01a27615-b429-7537-97f3-6969bfd57953', 'eleganter Dirigent Mitte vierzig, schwarzer Frack mit weißer Fliege, weiße Handschuhe, leicht gewelltes dunkles Haar, erhobener Taktstock')]
+```
+
+`szenen.py` (Innenräume und Celesta-Bilder, 1280×714, JPEG Qualität 80, bei mehr als 300 KB schrittweise niedriger; keines brauchte das):
+```python
+#!/usr/bin/env python3
+"""Innenräume (Welle 2) und Celesta-Rätselbilder (Welle 3) auf 1280x714 verkleinern, JPEG.
+Aufruf: python3 -I szenen.py PROJEKTORDNER QUELLE_WELLE2 QUELLE_INSTRUMENTE"""
+import os, sys
+from PIL import Image
+
+PROJEKT, WELLE2, INSTR = sys.argv[1:4]
+GRENZE = 300_000
+
+def jpeg(quelle, rel):
+    im = Image.open(quelle).convert('RGB').resize((1280, 714), Image.LANCZOS)
+    pfad = os.path.join(PROJEKT, rel)
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    q = 80
+    while True:
+        im.save(pfad, 'JPEG', quality=q, optimize=True, subsampling='4:2:0')
+        n = os.path.getsize(pfad)
+        if n <= GRENZE or q <= 60:
+            break
+        q -= 2
+    print(rel, im.size, 'Qualität', q, n)
+
+for name in ('suesswaren', 'buehnenbau', 'probensaal', 'instrumentenbauer', 'probebuehne', 'orchestergraben', 'kulissenlager', 'zuschauerraum'):
+    jpeg(f'{WELLE2}/innen-{name}.png', f'img/szenen/{name}.jpg')
+for name in ('heil', 'defekt'):
+    jpeg(f'{INSTR}/celesta-offen-{name}.png', f'img/celesta/offen-{name}.jpg')
+```
+
+### Bekannte kleine Mängel
+Aus den Herkunftsprotokollen; nichts davon stört das Spiel.
+- Mehrere Figuren tragen ungefragt Zusatzkleidung, vermutlich ausgelöst durch „Winterkleidung“ im Rahmen: Pip (brauner Mantel, hellbraune Strickmütze), der Mäusekönig (grüner Rock mit Goldborte und Pelzkragen, gemusterte Weste, Stiefel; der lila Umhang ist dadurch nur teilweise sichtbar), der Dirigent (rote Samtweste), der Bühnenbauer (Strickpullover). Eine Neuerzeugung mit dem Zusatz „no hat, no coat“ wäre möglich.
+- `img/fig/pip.webp`: Das Fell ist nur im Gesicht und an den Füßen sichtbar, die Hände sind etwas versteckt.
+- `img/fig/nuss.webp`: Blick und Körper fast frontal statt im Dreiviertelprofil (bei einer Holzfigur unproblematisch); das Wappen ist ein goldener Doppeladler.
+- `img/fig/clara.webp`: wirkt eher wie zwölf als wie zehn. `erz.webp`: wirkt eher wie Ende dreißig. `dirigent.webp`: wirkt eher wie Anfang dreißig als wie vierzig.
+- `img/fig/maus.webp`: Das zweite Ohr ist nur zum Teil sichtbar, die Maus ist „naturalistischer“ als „klein, rund, einfach“. Der erste Versuch (`01a27615-9567-7567-be8c-e1317bda2bce`) wurde verworfen: Er stand aufrecht wie Pip und trug Mütze, roten Schal, grünen Mantel und Tasche (leicht mit Pip zu verwechseln); er liegt nur im Arbeitsordner außerhalb des Projekts.
+- `img/fig/buehnenbauer.webp`: Die Latzhose ist beige-erdfarben mit Farbspritzern statt blau; der Bleistift steckt am Mützenrand über dem Ohr statt hinter dem Ohr.
+- `img/fig/instrumentenbauer.webp`: Die „Lupe auf der Stirn“ ist eine Kopflupe (Stirnband mit Linse); der Bogen hängt schräg nach unten.
+- `img/fig/haendlerin.webp`: Das Haar unter der Haube ist grau (nicht verlangt); unter dem Tablett liegt ein weicher dunklerer Schatten auf der Schürze (Teil der Figur).
+- `img/fig/iwanow.webp` und `tsch.webp`: nicht mit echten Porträts abgeglichen, wirken wie frei erfundene Figuren.
+- Die Gesichter der Männer sind etwas realistischer proportioniert als die der Kinderfiguren.
+- `img/celesta/offen-heil.jpg`: Die Tastatur zeigt etwa 15 weiße und 10 schwarze Tasten statt acht; Plättchen 1 bis 4 stehen perspektivisch schräg, 5 bis 8 gerade.
+- `img/celesta/offen-defekt.jpg`: Der Unterschied bei den vertauschten Plättchen 3 und 4 ist sichtbar, aber nicht groß; das Tuch unten rechts verdeckt die letzten Tasten.
+- `img/szenen/probebuehne.jpg` und `instrumentenbauer.jpg`: Das „kleine Tasteninstrument“ sieht aus wie ein aufrechtes Klavier beziehungsweise Spinett; die Celesta ist erst in den Rätselbildern als solche zu erkennen.
+
+### Kosten (Welle 2 und 3, ohne Instrumentenblätter)
+- Welle 2: 8 Innenräume zu 130 Credits = 1040 Credits.
+- Welle 3, Figuren: 16 Erzeugungen (15 Erstaufträge, 1 Neuerzeugung der Maus) zu 90 Credits = 1440 Credits.
+- Welle 3, Celesta-Rätselbilder: 3 Erzeugungen zu 130 Credits (heil, defekter erster Versuch, defekter zweiter Versuch) = 390 Credits. Sie gehören zu den Erzeugungen der Instrumentenblätter, deren Kosten bei diesen nachgetragen werden.
+- Guthaben laut Artlist nach den Figuren: 28 560 von 40 000 Credits (Plan „AI Suite 40K“, Erneuerung am 23.12.2026).
+
+Alle Bilder sind KI-erzeugt. Ein Hinweis in `CREDITS` (`data.js`) ist nicht angelegt; die Bedingungen von Artlist muss zuerst der Auftraggeber bestätigen.
 
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.

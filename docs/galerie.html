@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Galerie: Bildmaterial Welle 1</title>
+<title>Galerie: Bildmaterial Welle 1 bis 3</title>
 <link rel="icon" href="data:,">
 <style>
 :root { color-scheme: light dark; --seite:#ece8df; --karte:#fffdf8; --text:#2b2620; --leise:#6b6358; --rand:#d5cfc2; --akzent:#2f6b45; }
@@ -31,15 +31,24 @@ figcaption { display:flex; flex-wrap:wrap; gap:.2rem 1rem; align-items:baseline;
 figcaption code { color:var(--text); font-weight:600; font-size:1rem; }
 figcaption em { flex-basis:100%; font-style:normal; }
 .fuss { margin-top:3rem; font-size:.95rem; }
+.liste.figuren { grid-template-columns:repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
+.kacheln.figur .kachel img { width:100%; height:260px; object-fit:contain; object-position:center bottom; }
+.liste.celesta { grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+.tabelle { overflow-x:auto; background:var(--karte); border:2px solid var(--rand); border-radius:14px; }
+.tabelle:focus-visible { outline:3px solid var(--akzent); outline-offset:2px; }
+table { border-collapse:collapse; width:100%; min-width:640px; font-size:.95rem; }
+th, td { text-align:left; padding:.55rem .8rem; border-bottom:1px solid var(--rand); vertical-align:top; }
+th { color:var(--akzent); }
+td:nth-child(n+4), th:nth-child(n+4) { white-space:nowrap; }
 @media (max-width:560px) { body { font-size:17px; } h1 { font-size:1.6rem; } }
 </style>
 </head>
 <body>
 <main>
-<h1>Galerie: Bildmaterial Welle 1</h1>
-<p>Spielwelt im Stil „Anime“, erzeugt am 14.12.2026. Hier steht jedes neue Bild einzeln: Figuren auf hellem, dunklem und kariertem Grund, damit man Ränder und Löcher sieht, Kulissen und Karte in voller Breite. Alle Bilder sind KI-erzeugt (Artlist, Modell Nano Banana 2), Herkunft und Nachbearbeitung in <code>docs/medien.md</code>.</p>
+<h1>Galerie: Bildmaterial Welle 1 bis 3</h1>
+<p>Spielwelt im Stil „Anime“, erzeugt am 14.12.2026 (Welle 1: Spielfiguren, Kulissen, Außenansichten, Karte; Welle 2: Innenräume Akt 2 bis 4; Welle 3: Figuren und Celesta-Rätselbilder). Hier steht jedes neue Bild einzeln: Figuren auf hellem, dunklem und kariertem Grund, damit man Ränder und Löcher sieht, Kulissen und Karte in voller Breite. Alle Bilder sind KI-erzeugt (Artlist, Modell Nano Banana 2), Herkunft und Nachbearbeitung in <code>docs/medien.md</code>.</p>
 <nav aria-label="Abschnitte">
-<a href="#sprites">Sprites</a><a href="#portraits">Porträts</a><a href="#buch">Buchhändler</a><a href="#szenen">Kulissen</a><a href="#aussen">Außenansichten</a><a href="#karte">Karte</a>
+<a href="#sprites">Sprites</a><a href="#portraits">Porträts</a><a href="#szenen">Kulissen</a><a href="#aussen">Außenansichten</a><a href="#innen">Innenräume</a><a href="#figuren">Figuren</a><a href="#tabelle">Figurentabelle</a><a href="#celesta">Celesta</a><a href="#karte">Karte</a>
 </nav>
 
 <h2 id="sprites">Sprites der Spielfigur</h2>
@@ -65,15 +74,6 @@ figcaption em { flex-basis:100%; font-style:normal; }
 <figure class="karte">
 <div class="kacheln quadrat"><div class="kachel hell"><img src="../img/spieler/junge-portrait.webp" width="400" height="400" alt="Brustbild Junge (auf hellem Grund)"></div><div class="kachel dunkel"><img src="../img/spieler/junge-portrait.webp" width="400" height="400" alt="Brustbild Junge (auf dunklem Grund)"></div><div class="kachel karo"><img src="../img/spieler/junge-portrait.webp" width="400" height="400" alt="Brustbild Junge (auf kariertem Grund)"></div></div>
 <figcaption><code>img/spieler/junge-portrait.webp</code><span>400 × 400 Pixel, 27,4 KB</span></figcaption>
-</figure>
-</div>
-
-<h2 id="buch">Buchhändler für die Sprechblase</h2>
-<p>Auf den Inhalt beschnitten, Höhe 620 wie die übrigen Figuren in <code>img/fig/</code>.</p>
-<div class="liste">
-<figure class="karte">
-<div class="kacheln hoch"><div class="kachel hell"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit Buch in der Hand (auf hellem Grund)"></div><div class="kachel dunkel"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit Buch in der Hand (auf dunklem Grund)"></div><div class="kachel karo"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit Buch in der Hand (auf kariertem Grund)"></div></div>
-<figcaption><code>img/fig/buch.webp</code><span>236 × 620 Pixel, 36,2 KB</span></figcaption>
 </figure>
 </div>
 
@@ -124,6 +124,150 @@ figcaption em { flex-basis:100%; font-style:normal; }
 <figure class="karte breit">
 <img src="../img/szenen/aussen-hafen.jpg" width="1280" height="714" alt="Außenansicht des Hafens mit Kai, Kran, Kisten und Segelschiff">
 <figcaption><code>img/szenen/aussen-hafen.jpg</code><span>1280 × 714 Pixel, 245,6 KB</span><em>Hafen: Holzkai, Kran, Kisten und Fässer, Lagerhaus mit Tor links, Segelschiff rechts.</em></figcaption>
+</figure>
+</div>
+
+<h2 id="innen">Innenräume Akt 2 bis 4</h2>
+<p>Acht Räume nach dem Drehbuch-Gerüst, flache Frontalansicht, freier Boden zum Gehen, ohne Personen und ohne Schrift. 1280 × 714, JPEG.</p>
+<div class="liste breit-liste">
+<figure class="karte breit">
+<img src="../img/szenen/suesswaren.jpg" width="1280" height="714" alt="Innenansicht des Süßwarengeschäfts in Rosa und Mintgrün mit Ladentisch, Waage und Regalen voller Dosen" loading="lazy">
+<figcaption><code>img/szenen/suesswaren.jpg</code><span>1280 × 714 Pixel, 214,6 KB</span><em>Süßwarengeschäft (Akt 2): langer Ladentisch mit Gläsern und Waage, Regale mit Dosen, Marzipan und Lebkuchen, Ladentür mit Glocke rechts, Tür zum Lager links.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/buehnenbau.jpg" width="1280" height="714" alt="Innenansicht der Werkstatt des Bühnenbauers mit halb bemalten Kulissen, Werkbank und Modelltheater" loading="lazy">
+<figcaption><code>img/szenen/buehnenbau.jpg</code><span>1280 × 714 Pixel, 209,2 KB</span><em>Werkstatt des Bühnenbauers (Akt 2): halb bemalte Kulissen (Winterwald, Schloss), Werkbank mit Farben, Modelltheater links, Leiter, halb fertige Tanne, großes Tor rechts.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/probensaal.jpg" width="1280" height="714" alt="Innenansicht des Probensaals mit Spiegelwand, Ballettstange, Dirigentenpult und Klavier" loading="lazy">
+<figcaption><code>img/szenen/probensaal.jpg</code><span>1280 × 714 Pixel, 180,9 KB</span><em>Probensaal (Akt 2 und 3): Spiegelwand, Ballettstange, Dirigentenpult mit Notenständer, Klavier rechts, Fenster mit Schnee links, Papierschneeflocken, Bank mit Ballettschuhen.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/instrumentenbauer.jpg" width="1280" height="714" alt="Innenansicht der Werkstatt des Instrumentenbauers mit Harfe, Geigen, Horn und einem kleinen Tasteninstrument" loading="lazy">
+<figcaption><code>img/szenen/instrumentenbauer.jpg</code><span>1280 × 714 Pixel, 200,3 KB</span><em>Werkstatt des Instrumentenbauers (Akt 3): Harfe in der Mitte, Werkbank mit Geigen, Instrumente an der Wand, kleine Trommel im Regal, Schnittmodell eines Tasteninstruments rechts (wirkt wie ein kleines Klavier).</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/probebuehne.jpg" width="1280" height="714" alt="Innenansicht der Probebühne mit roten Vorhängen, Winterwald-Prospekt, Tasteninstrument und Transportkiste" loading="lazy">
+<figcaption><code>img/szenen/probebuehne.jpg</code><span>1280 × 714 Pixel, 176,4 KB</span><em>Probebühne (Akt 3, Celesta-Aufgabe): Bühnenboden mit Fußlichtern, dunkelrote Vorhänge, halb bemalter Winterwald, Tasteninstrument (sieht aus wie ein aufrechtes Klavier), loses Zubehör auf einem Tuch, offene Transportkiste links.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/orchestergraben.jpg" width="1280" height="714" alt="Innenansicht des Orchestergrabens mit Stuhlreihen, Notenständern, Harfe, Pauken und Dirigentenpult" loading="lazy">
+<figcaption><code>img/szenen/orchestergraben.jpg</code><span>1280 × 714 Pixel, 220,5 KB</span><em>Orchestergraben (Akt 4): gebogene Stuhlreihen mit Notenständern, Instrumente auf den Stühlen, Harfe links, Pauken hinten rechts, Dirigentenpult vorn in der Mitte.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/kulissenlager.jpg" width="1280" height="714" alt="Innenansicht des Kulissenlagers mit Stapeln bemalter Kulissen und einem Werktisch" loading="lazy">
+<figcaption><code>img/szenen/kulissenlager.jpg</code><span>1280 × 714 Pixel, 236,0 KB</span><em>Kulissenlager (Akt 4, Kunstwerk-Baukasten): hohe Halle mit Seilen, Stapel bemalter Kulissen (Tannen, Schloss, Süßigkeiten), Werktisch mit Papierformen, Leiter, großes Tor rechts.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/szenen/zuschauerraum.jpg" width="1280" height="714" alt="Innenansicht des Zuschauerraums mit blauen Sitzreihen, Rängen, Kronleuchter und geschlossenem Vorhang" loading="lazy">
+<figcaption><code>img/szenen/zuschauerraum.jpg</code><span>1280 × 714 Pixel, 284,3 KB</span><em>Zuschauerraum (Akt 4, Uraufführung): blau-goldener Saal, Sitzreihen und Mittelgang, Ränge und Logen, Kronleuchter, geschlossener Vorhang mit Fußlichtern.</em></figcaption>
+</figure>
+</div>
+
+<h2 id="figuren">Figuren</h2>
+<p>Alle 16 Dateien in <code>img/fig/</code>, auf den Inhalt beschnitten, höchstens 520 × 620 Pixel (die Maus 320 × 240), WebP mit Alpha. Je Figur dasselbe Bild auf hellem, dunklem und kariertem Grund: So sieht man Ränder, Haare, Fell, Schnurrhaare und Löcher. Pip, Tschaikowski, Erzählerin, Clara, Nussknacker, Zuckerfee, Mäusekönig und Maus ersetzen die älteren Figuren gleichen Namens, der Buchhändler stammt aus Welle 1.</p>
+<div class="liste figuren">
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/pip.webp" width="380" height="620" alt="Pip, rundliche Hamster-Maus mit braunem Mantel, Strickmütze, rotem Halstuch und Ledertasche (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/pip.webp" width="380" height="620" alt="Pip, rundliche Hamster-Maus mit braunem Mantel, Strickmütze, rotem Halstuch und Ledertasche (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/pip.webp" width="380" height="620" alt="Pip, rundliche Hamster-Maus mit braunem Mantel, Strickmütze, rotem Halstuch und Ledertasche (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/pip.webp</code><span>380 × 620 Pixel, 50,7 KB</span><em>Pip: Begleiter und Tippgeber, rundliche Hamster-Maus mit rotem Halstuch.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/tsch.webp" width="276" height="620" alt="Tschaikowski, grauhaariger Mann mit Vollbart im schwarzen Gehrock, Federkiel und Notenblätter in den Händen (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/tsch.webp" width="276" height="620" alt="Tschaikowski, grauhaariger Mann mit Vollbart im schwarzen Gehrock, Federkiel und Notenblätter in den Händen (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/tsch.webp" width="276" height="620" alt="Tschaikowski, grauhaariger Mann mit Vollbart im schwarzen Gehrock, Federkiel und Notenblätter in den Händen (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/tsch.webp</code><span>276 × 620 Pixel, 28,7 KB</span><em>Pjotr Tschaikowski: Komponist, im Arbeitszimmer.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/erz.webp" width="222" height="620" alt="Erzählerin mit Haarknoten, runder Brille, dunkelblauem Kleid, Strickschal und Buch (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/erz.webp" width="222" height="620" alt="Erzählerin mit Haarknoten, runder Brille, dunkelblauem Kleid, Strickschal und Buch (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/erz.webp" width="222" height="620" alt="Erzählerin mit Haarknoten, runder Brille, dunkelblauem Kleid, Strickschal und Buch (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/erz.webp</code><span>222 × 620 Pixel, 29,8 KB</span><em>Erzählerin: erzählt die Geschichte.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/clara.webp" width="208" height="620" alt="Clara, Mädchen mit langen braunen Wellen im weißen Nachthemd (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/clara.webp" width="208" height="620" alt="Clara, Mädchen mit langen braunen Wellen im weißen Nachthemd (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/clara.webp" width="208" height="620" alt="Clara, Mädchen mit langen braunen Wellen im weißen Nachthemd (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/clara.webp</code><span>208 × 620 Pixel, 26,6 KB</span><em>Clara: Mädchen aus dem Märchen.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/nuss.webp" width="194" height="620" alt="Nussknacker-Soldat mit schwarzem Tschako, weißem Bart und rotem Rock (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/nuss.webp" width="194" height="620" alt="Nussknacker-Soldat mit schwarzem Tschako, weißem Bart und rotem Rock (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/nuss.webp" width="194" height="620" alt="Nussknacker-Soldat mit schwarzem Tschako, weißem Bart und rotem Rock (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/nuss.webp</code><span>194 × 620 Pixel, 31,0 KB</span><em>Nussknacker: geschnitzter Soldat aus dem Märchen.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/fee.webp" width="391" height="620" alt="Zuckerfee in fliederfarbenem Tutu mit Diadem und Zauberstab, auf Spitze (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/fee.webp" width="391" height="620" alt="Zuckerfee in fliederfarbenem Tutu mit Diadem und Zauberstab, auf Spitze (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/fee.webp" width="391" height="620" alt="Zuckerfee in fliederfarbenem Tutu mit Diadem und Zauberstab, auf Spitze (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/fee.webp</code><span>391 × 620 Pixel, 47,7 KB</span><em>Zuckerfee: Tänzerin im Reich der Süßigkeiten.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/koenig.webp" width="398" height="620" alt="Mäusekönig, dicke dunkelgraue Maus mit goldener Krone, grünem Rock und lila Umhang (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/koenig.webp" width="398" height="620" alt="Mäusekönig, dicke dunkelgraue Maus mit goldener Krone, grünem Rock und lila Umhang (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/koenig.webp" width="398" height="620" alt="Mäusekönig, dicke dunkelgraue Maus mit goldener Krone, grünem Rock und lila Umhang (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/koenig.webp</code><span>398 × 620 Pixel, 50,4 KB</span><em>Mäusekönig: Gegenspieler im Märchen, komisch statt bedrohlich.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/maus.webp" width="320" height="197" alt="kleine graue Maus von der Seite, nach rechts gehend, mit langem rosa Schwanz (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/maus.webp" width="320" height="197" alt="kleine graue Maus von der Seite, nach rechts gehend, mit langem rosa Schwanz (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/maus.webp" width="320" height="197" alt="kleine graue Maus von der Seite, nach rechts gehend, mit langem rosa Schwanz (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/maus.webp</code><span>320 × 197 Pixel, 14,1 KB</span><em>Maus: kleine graue Maus für die Mäusejagd, blickt nach rechts.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/drehorgel.webp" width="270" height="620" alt="Drehorgelspieler, alter Mann mit Schiebermütze, Strickschal und Drehorgel vor dem Bauch (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/drehorgel.webp" width="270" height="620" alt="Drehorgelspieler, alter Mann mit Schiebermütze, Strickschal und Drehorgel vor dem Bauch (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/drehorgel.webp" width="270" height="620" alt="Drehorgelspieler, alter Mann mit Schiebermütze, Strickschal und Drehorgel vor dem Bauch (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/drehorgel.webp</code><span>270 × 620 Pixel, 37,8 KB</span><em>Drehorgelspieler: Straßenmusikant auf dem Weihnachtsmarkt (Akt 1).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit weißen Haaren, grauem Bart, runder Brille, brauner Weste und Buch in der Hand (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit weißen Haaren, grauem Bart, runder Brille, brauner Weste und Buch in der Hand (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/buch.webp" width="236" height="620" alt="Buchhändler mit weißen Haaren, grauem Bart, runder Brille, brauner Weste und Buch in der Hand (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/buch.webp</code><span>236 × 620 Pixel, 36,2 KB</span><em>Buchhändler: im Buchladen (Akt 1), im Stil der Welle 1.</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/haendlerin.webp" width="305" height="620" alt="Süßwarenhändlerin mit weißer Haube, rosa gestreifter Schürze, mintgrünem Kleid und Tablett voller Naschwerk (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/haendlerin.webp" width="305" height="620" alt="Süßwarenhändlerin mit weißer Haube, rosa gestreifter Schürze, mintgrünem Kleid und Tablett voller Naschwerk (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/haendlerin.webp" width="305" height="620" alt="Süßwarenhändlerin mit weißer Haube, rosa gestreifter Schürze, mintgrünem Kleid und Tablett voller Naschwerk (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/haendlerin.webp</code><span>305 × 620 Pixel, 41,4 KB</span><em>Süßwarenhändlerin: im Süßwarengeschäft (Akt 2).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/buehnenbauer.webp" width="272" height="620" alt="Bühnenbauer in farbbespritzter Latzhose mit Mütze und großem Pinsel, lachend (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/buehnenbauer.webp" width="272" height="620" alt="Bühnenbauer in farbbespritzter Latzhose mit Mütze und großem Pinsel, lachend (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/buehnenbauer.webp" width="272" height="620" alt="Bühnenbauer in farbbespritzter Latzhose mit Mütze und großem Pinsel, lachend (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/buehnenbauer.webp</code><span>272 × 620 Pixel, 41,1 KB</span><em>Bühnenbauer: Werkstatt und Kulissenlager (Akt 2 und 4).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/instrumentenbauer.webp" width="231" height="620" alt="Instrumentenbauer, hagerer älterer Mann mit Brille, Kopflupe, Lederschürze, Geige und Bogen (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/instrumentenbauer.webp" width="231" height="620" alt="Instrumentenbauer, hagerer älterer Mann mit Brille, Kopflupe, Lederschürze, Geige und Bogen (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/instrumentenbauer.webp" width="231" height="620" alt="Instrumentenbauer, hagerer älterer Mann mit Brille, Kopflupe, Lederschürze, Geige und Bogen (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/instrumentenbauer.webp</code><span>231 × 620 Pixel, 39,2 KB</span><em>Instrumentenbauer: Werkstatt (Akt 3).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/iwanow.webp" width="237" height="620" alt="Ballettmeister Iwanow mit grauem Schnurrbart, langem dunklem Mantel mit Samtkragen und Gehstock (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/iwanow.webp" width="237" height="620" alt="Ballettmeister Iwanow mit grauem Schnurrbart, langem dunklem Mantel mit Samtkragen und Gehstock (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/iwanow.webp" width="237" height="620" alt="Ballettmeister Iwanow mit grauem Schnurrbart, langem dunklem Mantel mit Samtkragen und Gehstock (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/iwanow.webp</code><span>237 × 620 Pixel, 27,6 KB</span><em>Lev Iwanow: Ballettmeister im Probensaal (Akt 3).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/hafenarbeiter.webp" width="251" height="620" alt="Hafenarbeiter in braunem Wollmantel mit Wollmütze, Fäustlingen und Seil über der Schulter (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/hafenarbeiter.webp" width="251" height="620" alt="Hafenarbeiter in braunem Wollmantel mit Wollmütze, Fäustlingen und Seil über der Schulter (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/hafenarbeiter.webp" width="251" height="620" alt="Hafenarbeiter in braunem Wollmantel mit Wollmütze, Fäustlingen und Seil über der Schulter (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/hafenarbeiter.webp</code><span>251 × 620 Pixel, 36,6 KB</span><em>Hafenarbeiter: im Hafen (Akt 3).</em></figcaption>
+</figure>
+<figure class="karte">
+<div class="kacheln figur"><div class="kachel hell"><img src="../img/fig/dirigent.webp" width="329" height="620" alt="Dirigent im schwarzen Frack mit roter Weste, weißen Handschuhen und erhobenem Taktstock (auf hellem Grund)" loading="lazy"></div><div class="kachel dunkel"><img src="../img/fig/dirigent.webp" width="329" height="620" alt="Dirigent im schwarzen Frack mit roter Weste, weißen Handschuhen und erhobenem Taktstock (auf dunklem Grund)" loading="lazy"></div><div class="kachel karo"><img src="../img/fig/dirigent.webp" width="329" height="620" alt="Dirigent im schwarzen Frack mit roter Weste, weißen Handschuhen und erhobenem Taktstock (auf kariertem Grund)" loading="lazy"></div></div>
+<figcaption><code>img/fig/dirigent.webp</code><span>329 × 620 Pixel, 29,7 KB</span><em>Dirigent: Orchestergraben (Akt 4).</em></figcaption>
+</figure>
+</div>
+
+<h2 id="tabelle">Die Figuren im Überblick</h2>
+<div class="tabelle" role="region" aria-label="Tabelle der Figuren" tabindex="0">
+<table>
+<thead><tr><th scope="col">Datei</th><th scope="col">Name</th><th scope="col">Rolle</th><th scope="col">Pixel</th><th scope="col">Größe</th></tr></thead>
+<tbody>
+<tr><td><code>img/fig/pip.webp</code></td><td>Pip</td><td>Begleiter und Tippgeber, rundliche Hamster-Maus mit rotem Halstuch</td><td>380 × 620</td><td>50,7 KB</td></tr>
+<tr><td><code>img/fig/tsch.webp</code></td><td>Pjotr Tschaikowski</td><td>Komponist, im Arbeitszimmer</td><td>276 × 620</td><td>28,7 KB</td></tr>
+<tr><td><code>img/fig/erz.webp</code></td><td>Erzählerin</td><td>Erzählt die Geschichte</td><td>222 × 620</td><td>29,8 KB</td></tr>
+<tr><td><code>img/fig/clara.webp</code></td><td>Clara</td><td>Mädchen aus dem Märchen</td><td>208 × 620</td><td>26,6 KB</td></tr>
+<tr><td><code>img/fig/nuss.webp</code></td><td>Nussknacker</td><td>Geschnitzter Soldat aus dem Märchen</td><td>194 × 620</td><td>31,0 KB</td></tr>
+<tr><td><code>img/fig/fee.webp</code></td><td>Zuckerfee</td><td>Tänzerin im Reich der Süßigkeiten</td><td>391 × 620</td><td>47,7 KB</td></tr>
+<tr><td><code>img/fig/koenig.webp</code></td><td>Mäusekönig</td><td>Gegenspieler im Märchen, komisch statt bedrohlich</td><td>398 × 620</td><td>50,4 KB</td></tr>
+<tr><td><code>img/fig/maus.webp</code></td><td>Maus</td><td>Kleine graue Maus für die Mäusejagd, blickt nach rechts</td><td>320 × 197</td><td>14,1 KB</td></tr>
+<tr><td><code>img/fig/drehorgel.webp</code></td><td>Drehorgelspieler</td><td>Straßenmusikant auf dem Weihnachtsmarkt (Akt 1)</td><td>270 × 620</td><td>37,8 KB</td></tr>
+<tr><td><code>img/fig/buch.webp</code></td><td>Buchhändler</td><td>Im Buchladen (Akt 1), im Stil der Welle 1</td><td>236 × 620</td><td>36,2 KB</td></tr>
+<tr><td><code>img/fig/haendlerin.webp</code></td><td>Süßwarenhändlerin</td><td>Im Süßwarengeschäft (Akt 2)</td><td>305 × 620</td><td>41,4 KB</td></tr>
+<tr><td><code>img/fig/buehnenbauer.webp</code></td><td>Bühnenbauer</td><td>Werkstatt und Kulissenlager (Akt 2 und 4)</td><td>272 × 620</td><td>41,1 KB</td></tr>
+<tr><td><code>img/fig/instrumentenbauer.webp</code></td><td>Instrumentenbauer</td><td>Werkstatt (Akt 3)</td><td>231 × 620</td><td>39,2 KB</td></tr>
+<tr><td><code>img/fig/iwanow.webp</code></td><td>Lev Iwanow</td><td>Ballettmeister im Probensaal (Akt 3)</td><td>237 × 620</td><td>27,6 KB</td></tr>
+<tr><td><code>img/fig/hafenarbeiter.webp</code></td><td>Hafenarbeiter</td><td>Im Hafen (Akt 3)</td><td>251 × 620</td><td>36,6 KB</td></tr>
+<tr><td><code>img/fig/dirigent.webp</code></td><td>Dirigent</td><td>Orchestergraben (Akt 4)</td><td>329 × 620</td><td>29,7 KB</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="celesta">Celesta-Reparatur</h2>
+<p>Zwei Rätselbilder zum selben aufgeschnittenen Instrument, links heil, rechts defekt. Zu finden sind drei Fehler: Das Hämmerchen über Plättchen 5 fehlt, Plättchen 3 ist kürzer als Plättchen 4 (die Längen sollen von links nach rechts abnehmen), und unten rechts liegen ein loses Filzhämmerchen mit abgebrochenem Stiel und ein Stimmschlüssel auf einem Tuch. 1280 × 714, ohne Schrift.</p>
+<div class="liste celesta">
+<figure class="karte breit">
+<img src="../img/celesta/offen-heil.jpg" width="1280" height="714" alt="Aufgeschnittene Celesta von vorn: acht Stahlplättchen auf Resonanzkästchen, von links lang nach rechts kurz, darunter Hämmerchen und Tasten" loading="lazy">
+<figcaption><code>img/celesta/offen-heil.jpg</code><span>1280 × 714 Pixel, 149,8 KB</span><em>Heil: acht Plättchen, Längen nehmen stetig ab, acht Hämmerchen auf Hebeln. Die Tastatur zeigt etwa 15 weiße und 10 schwarze Tasten statt acht (kleiner Mangel); Plättchen 1 bis 4 stehen perspektivisch schräg.</em></figcaption>
+</figure>
+<figure class="karte breit">
+<img src="../img/celesta/offen-defekt.jpg" width="1280" height="714" alt="Dieselbe Celesta mit drei Fehlern: ein Hämmerchen fehlt, zwei Plättchen sind in falscher Reihenfolge, unten rechts liegen ein loses Hämmerchen und ein Stimmschlüssel auf einem Tuch" loading="lazy">
+<figcaption><code>img/celesta/offen-defekt.jpg</code><span>1280 × 714 Pixel, 155,7 KB</span><em>Defekt: Hämmerchen über Plättchen 5 fehlt, Plättchen 3 ist kürzer als 4, loses Hämmerchen und Stimmschlüssel auf einem Tuch, das die letzten Tasten verdeckt. Der Unterschied bei den Plättchen ist sichtbar, aber nicht groß.</em></figcaption>
 </figure>
 </div>
 
