@@ -10,9 +10,10 @@
    wirkung wird bei den wiederholbaren Arten (ansehen, figur, ausgang) bei jedem Antippen erneut angewendet, ist aber idempotent:
    der Gegenstand gibt kommt nur beim ersten Mal in die Tasche, auch wenn er inzwischen verbraucht wurde.
    Das Ergebnis eines Ausgangs trägt gibt und blatt nicht, die Ansicht vergleicht dafür die Tasche.
-   hinweis zählt bei jedem Aufruf die Stufe weiter, also genau einmal pro Antippen von Pip aufrufen; stufe im Ergebnis zählt ab 0.
+   hinweis zählt bei jedem Aufruf die Stufe weiter (außer bei Irrweg und Geständnis), also genau einmal pro Antippen von Pip aufrufen; stufe im Ergebnis zählt ab 0.
    hinweis betrachtet nur den aktuellen Raum. Kombinationshinweise haben Vorrang vor Ort-Hinweisen.
-   irre:{text,ort,gestaendnis} an einem Ort mit hinweise: hinweis führt mit Chance 0,2 (zufall, Standard Math.random) auf den ersten beiden der drei Stufen zu ort im selben Raum (Ergebnis irre:true, ort), höchstens einmal je Sperre; beim nächsten Aufruf folgt das gestaendnis.
+   irre:{text,ort,gestaendnis} an einem Ort mit hinweise: mit Chance 0,2 (zufall), nie auf der letzten Stufe, höchstens einmal je Sperre führt hinweis zu ort (irre:true, ort);
+   beim nächsten Aufruf kommt das gestaendnis, wo auch immer Pip dann gefragt wird.
    Ein offener Ort ist ein Ort, der nicht erledigt ist; die Reihenfolge von orte bestimmt, welcher zuerst einen Hinweis bekommt.
    Zurückgegebene lines (auch von kombinieren) und raetsel sind Verweise in die Daten und dürfen nicht verändert werden.
    Reaktionen mit Zustand (ansehen, figur): Hat ein Ort sonst oder Reaktionen als Objekte {id,lines,wissen?,verweis?,wenn?,nicht?}, wählt ausloesen:
@@ -145,10 +146,14 @@ const WELT=(()=>{
     return{ok:true,ergibt:e.ergibt,lines:e.lines||[]}}
 
   /* Pip: nächste Hinweisstufe für das, was gerade offen ist. Zählt je Sperre, bleibt auf Stufe 3.
-     Ein Ort mit irre kann Pip (selten, nie auf der letzten Stufe, einmal je Sperre) in die Irre führen; beim nächsten Antippen gesteht er es.
-     Der Stand dazu steht in z.stufe['i:'+Schlüssel der Sperre]: 1 Irrweg gegeben, Geständnis offen, 2 gestanden. Ein Kombinationshinweis führt nie in die Irre. */
+     Ein Ort mit irre kann Pip (selten, nie auf der letzten Stufe, einmal je Sperre) in die Irre führen; beim nächsten Antippen gesteht er es,
+     an jeder Sperre und in jedem Raum, vor allem anderen. Stand in z.stufe['i:'+Schlüssel der Sperre]: 1 Irrweg gegeben, Geständnis offen, 2 gestanden.
+     Ein Kombinationshinweis führt nie in die Irre. */
   const IRRE_CHANCE=0.2;
   function hinweis(z,R,K,zufall=Math.random){
+    for(const[rid,r]of Object.entries(R))for(const x of r.orte||[])if(x.irre&&x.hinweise&&z.stufe['i:h:'+key(rid,x.id)]===1){
+      z.stufe['i:h:'+key(rid,x.id)]=2;
+      return{text:x.irre.gestaendnis,stufe:Math.min(z.stufe['h:'+key(rid,x.id)]||0,x.hinweise.length-1),gestaendnis:true}}
     let h=null,kk=null,o=null;
     const kb=K.find(k=>k.hinweise&&z.tasche.includes(k.a)&&z.tasche.includes(k.b));
     if(kb){h=kb.hinweise;kk='h:k:'+kb.a+'+'+kb.b}
@@ -157,7 +162,6 @@ const WELT=(()=>{
     const n=Math.min(z.stufe[kk]||0,h.length-1);
     if(o&&o.irre){
       const ik='i:'+kk;
-      if(z.stufe[ik]===1){z.stufe[ik]=2;return{text:o.irre.gestaendnis,stufe:n,gestaendnis:true}}
       if(!z.stufe[ik]&&n<h.length-1&&zufall()<IRRE_CHANCE){z.stufe[ik]=1;return{text:o.irre.text,stufe:n,irre:true,ort:o.irre.ort}}}
     z.stufe[kk]=n+1;
     return{text:h[n],stufe:n}}

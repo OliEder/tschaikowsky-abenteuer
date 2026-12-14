@@ -588,3 +588,31 @@ test('Irrweg: zeilenVon führt Irrweg und Geständnis als gesprochene Zeilen auf
   const{R}=irreWelt();
   assert.deepEqual(WELT.zeilenVon(R.a.orte[0]).sort(),['P|Das war ein Scherz.','P|Es steht auf dem Bild!','P|h1','P|h2','P|h3']);
 });
+
+test('Irrweg: das Geständnis kommt beim nächsten Antippen von Pip, auch wenn die Sperre inzwischen gelöst ist',()=>{
+  const{R,z}=irreWelt();
+  R.a.orte.push({id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['a','start'],hinweise:['P|t1','P|t2','P|t3']});
+  const h=()=>WELT.hinweis(z,R,[],()=>0.1);
+  assert.equal(h().irre,true);
+  z.erledigt['a.schloss']=true; // die Sperre ist gelöst, jetzt ist die Tür offen
+  assert.deepEqual(h(),{text:'P|Das war ein Scherz.',stufe:0,gestaendnis:true});
+  assert.deepEqual([h().text,h().text,h().text],['P|t1','P|t2','P|t3']); // nur einmal, danach der Hinweis der Tür
+});
+
+test('Irrweg: das Geständnis kommt vor einem Kombinationshinweis',()=>{
+  const{R,z}=irreWelt();
+  assert.equal(WELT.hinweis(z,R,KOMBI,()=>0.1).irre,true);
+  z.tasche=['stein','schluessel'];
+  assert.deepEqual(WELT.hinweis(z,R,KOMBI,()=>0.1),{text:'P|Das war ein Scherz.',stufe:0,gestaendnis:true});
+  assert.deepEqual(WELT.hinweis(z,R,KOMBI,()=>0.1),{text:'P|k1',stufe:0});
+});
+
+test('Irrweg: das Geständnis kommt auch in einem anderen Raum',()=>{
+  const{R,z}=irreWelt();
+  R.b={titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'x',art:'ansehen',x:10,y:50,cap:'X',lines:['E|x'],hinweise:['P|x1','P|x2','P|x3']}]};
+  assert.equal(WELT.hinweis(z,R,[],()=>0.1).irre,true);
+  z.raum='b';
+  assert.deepEqual(WELT.hinweis(z,R,[],()=>0.1),{text:'P|Das war ein Scherz.',stufe:0,gestaendnis:true});
+  assert.deepEqual(WELT.hinweis(z,R,[],()=>0.1),{text:'P|x1',stufe:0});
+  z.raum='a';assert.equal(WELT.hinweis(z,R,[],()=>0.1).text,'P|h1'); // zurück im Raum a: Irrweg und Geständnis haben keine Stufe verbraucht, kein zweites Geständnis
+});

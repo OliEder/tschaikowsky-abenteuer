@@ -159,8 +159,10 @@ function pruefeVerweise(R,K,extra={}){
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
     for(const r of reaktionen(o))if(r.verweis!==undefined&&text(r.wissen)&&!klaert.has(r.wissen))f.push(k+': Reaktion '+r.id+': verweis, aber kein Rätsel mit klaert '+r.wissen);
     if(obj(o.irre)&&text(o.irre.ort)){
+      const ziel=liste(R[rid].orte).find(x=>obj(x)&&x.id===o.irre.ort); // der Irrweg bleibt im Raum und führt zu einer Reaktion
       if(o.irre.ort===o.id)f.push(k+': irre darf nicht auf den eigenen Ort zeigen');
-      else if(!liste(R[rid].orte).some(x=>obj(x)&&x.id===o.irre.ort))f.push(k+': irre nennt unbekannten Ort '+o.irre.ort)}
+      else if(!ziel)f.push(k+': irre nennt unbekannten Ort '+o.irre.ort);
+      else if(!liste(ziel.reaktionen).some(obj))f.push(k+': irre führt zu einem Ort ohne Reaktion '+o.irre.ort)}
     if(o.mit&&!gibt.has(o.mit))f.push(k+': unbekannter Gegenstand '+o.mit)}
   for(const c of ks)if(!gibt.has(c.a)||!gibt.has(c.b))f.push('Kombination '+c.a+'+'+c.b+': unbekannter Gegenstand');
   return f}
@@ -249,8 +251,8 @@ function wirksameFlaggen(R){
 /* Suchlauf über alle Zustände. Ein Zustand ohne Weg zum Ziel ist eine Sackgasse.
    Zustandsschlüssel: erledigt zählt nur für Orte mit gibt oder mit (wichtig), nur diese lesen es in welt.js;
    so verdoppelt ein bloß angesehener Ort die Zustände nicht. Ebenso zählen nur die Flaggen, die irgendwo in einer Bedingung stehen (wirksam).
-   Ob das Ziel erreicht ist, zählt ebenfalls (ziel). Das Ziel darf genau eine solche Größe lesen (eine Flagge ohne Bedingung oder das erledigt eines Orts
-   ohne gibt und mit) und sonst nichts aus dem Zustand: keine zweite solche Größe, nicht Raum, Tasche, Blätter, auch keine Flagge aus einer Bedingung.
+   Ob das Ziel erreicht ist, zählt ebenfalls (ziel). Liest das Ziel eine solche Größe (eine Flagge ohne Bedingung oder das erledigt eines Orts
+   ohne gibt und mit), dann nur diese und sonst nichts aus dem Zustand: keine zweite solche Größe, nicht Raum, Tasche, Blätter, auch keine Flagge aus einer Bedingung.
    Sonst kann der Suchlauf ein erreichbares Ziel übersehen (Fehlbild: falsch „unlösbar“). Eine weitere Größe gehört in eine Bedingung, die wirksam sieht.
    Alles steht im Kontext ctx={wichtig,wirksam,ziel}. */
 const zk=(z,ctx)=>JSON.stringify([z.raum,[...z.tasche].sort(),Object.keys(z.flaggen).filter(f=>ctx.wirksam.has(f)).sort(),Object.keys(z.erledigt).filter(k=>ctx.wichtig.has(k)).sort(),[...z.blaetter].sort(),!!ctx.ziel(z)]);
