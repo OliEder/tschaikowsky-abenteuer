@@ -1,4 +1,220 @@
 "use strict";
-/* Ansicht der Spielwelt: Raum zeichnen, Figur laufen lassen, Leiste, Karte (Strang Ansicht).
-   Hier steht vorerst nur das leere Gerüst. weltKnopf(), der Einhängepunkt für „Reise", kommt mit diesem Strang. */
-if(typeof module!=='undefined')module.exports={};
+/* Ansicht der Spielwelt: Raum zeichnen, Figur laufen lassen, Leiste, Karte, Hinweise.
+   Die Regeln stehen in welt.js, der Inhalt in raeume.js. Hier gibt es nur Darstellung und Bedienung.
+   Von app.js kommen $, $$, esc, setHTML, addHTML, preHTML, hud, hudWire, app, panel, mode, dialog, code, choice, order, pairs, GAMES,
+   flakes, later, leave, gen, P, save. */
+
+/* ---------- Geometrie (rein, in Node testbar) ---------- */
+/* nächster Punkt auf der Laufbahn: {i: Teilstück, t: Anteil darauf, x, y, d: Abstand} */
+function naechster(weg,p){
+  let best=null;
+  for(let i=0;i<weg.length-1;i++){
+    const[x1,y1]=weg[i],[x2,y2]=weg[i+1],dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1;
+    const t=Math.max(0,Math.min(1,((p[0]-x1)*dx+(p[1]-y1)*dy)/l2));
+    const x=x1+t*dx,y=y1+t*dy,d=Math.hypot(p[0]-x,p[1]-y);
+    if(!best||d<best.d)best={i,t,x,y,d}}
+  return best}
+/* Weg von einem Punkt zu einem anderen, immer entlang der Laufbahn */
+function pfad(weg,von,nach){
+  const a=naechster(weg,von),b=naechster(weg,nach),pts=[[a.x,a.y]];
+  if(a.i+a.t<=b.i+b.t){for(let i=a.i+1;i<=b.i;i++)pts.push(weg[i])}
+  else{for(let i=a.i;i>b.i;i--)pts.push(weg[i])}
+  pts.push([b.x,b.y]);return pts}
+const strecke=(pts,i)=>Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+const laenge=pts=>pts.reduce((s,p,i)=>i?s+strecke(pts,i):0,0);
+/* Punkt nach d Einheiten entlang der Linie: [x, y, links]. links ist true, false oder null (senkrecht: Richtung beibehalten). */
+function punktBei(pts,d){
+  let acc=0,i=1;
+  while(i<pts.length-1&&acc+strecke(pts,i)<d){acc+=strecke(pts,i);i++}
+  const s=strecke(pts,i),u=s?Math.max(0,Math.min(1,(d-acc)/s)):1,a=pts[i-1],b=pts[i];
+  return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[0]<a[0]?true:b[0]>a[0]?false:null]}
+
+/* ---------- Darstellung ---------- */
+const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
+let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand, zuletzt: zuletzt angetippter Ort}
+
+/* Gespeicherter Spielstand, voll geprüft. Ist er beschädigt oder veraltet, gibt es null (das Spiel beginnt neu).
+   Unbekannte Gegenstände in der Tasche werden entfernt, der übrige Fortschritt bleibt. */
+const einfach=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const weltZustand=()=>{
+  const z=P.welt;
+  if(!einfach(z)||typeof z.raum!=='string'||!Object.hasOwn(RAEUME,z.raum))return null;
+  if(!Array.isArray(z.pos)||z.pos.length!==2||!z.pos.every(n=>Number.isFinite(n)))return null;
+  if(!Array.isArray(z.tasche)||!Array.isArray(z.blaetter)||![z.flaggen,z.erledigt,z.stufe].every(einfach))return null;
+  return{...z,tasche:z.tasche.filter(g=>Object.hasOwn(GEGENSTAENDE,g))}};
+const speichere=()=>{P.welt=W.z;save()};
+const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Einhängepunkt für app.js: Karte „Reise" */
+function weltKnopf(){
+  const z=weltZustand();
+  preHTML($('#app'),`<div class="card"><b>🧭 Neues Abenteuer (Prototyp)</b><div class="note">Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit.</div><button class="btn" id="weltgo">${z?'Weiter spielen':'Los geht’s'}</button>${z?'<button class="btn alt" id="weltneu">Neu beginnen</button>':''}</div>`);
+  $('#weltgo').onclick=()=>startWelt();
+  const n=$('#weltneu');if(n)n.onclick=()=>{if(!confirm('Wirklich neu beginnen? Der bisherige Fortschritt geht verloren.'))return;P.welt=null;save();startWelt()}}
+
+function startWelt(){
+  leave();
+  const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
+  W={z,busy:false,sel:null,zuletzt:null};
+  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><div id="p" aria-live="polite"></div></div></div>`);
+  hudWire();$('#pip').onclick=pipFragt;
+  zeigeRaum()}
+
+function zeigeRaum(){
+  const z=W.z,r=RAEUME[z.raum];
+  $('.hud b').textContent='🧭 '+r.titel;
+  $('.world').style.backgroundImage=`url(${r.bild})`;
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="held" transform="translate(${z.pos[0]} ${z.pos[1]})"><g id="heldk"><image href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="img/held.svg" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
+  const sc=$('#sc');
+  sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id)};
+  sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
+    const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
+  zeichneOrte();zeichneLeiste()}
+
+function zeichneOrte(){
+  const z=W.z,r=RAEUME[z.raum];
+  setHTML($('#spl'),r.orte.filter(o=>!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)])).map(o=>{
+    const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
+    const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text><text class="cap" y="12" text-anchor="middle">${esc(o.cap)}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}</g>`}).join(''))}
+
+function zeichneLeiste(){
+  const a=document.activeElement,hatte=a&&a.closest&&a.closest('#inv')?a.dataset.g:null; // der Fokus soll beim Neuzeichnen in der Leiste bleiben
+  setHTML($('#inv'),W.z.tasche.map(g=>`<button class="slot${W.sel===g?' on':''}" data-g="${g}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
+  $$('#inv .slot').forEach(b=>b.onclick=()=>waehle(b.dataset.g));
+  if(hatte){const b=$$('#inv .slot').find(x=>x.dataset.g===hatte);if(b)b.focus()}}
+
+/* Fokus nach einer Antwort: wieder auf den angetippten Ort, sonst (Ort weg, neuer Raum) auf den ersten */
+function fokus(){
+  const orte=$$('#spl [data-id]'),o=orte.find(g=>g.dataset.id===W.zuletzt)||orte[0];
+  if(o)o.focus()}
+
+/* Antippen in der Leiste: auswählen, abwählen oder mit dem schon gewählten Gegenstand kombinieren */
+function waehle(g){
+  if(W.busy)return;
+  if(W.sel&&W.sel!==g){
+    const a=W.sel,r=WELT.kombinieren(W.z,KOMBI,a,g);W.sel=null;zeichneLeiste();
+    if(r.ok){speichere();return sprich(r.lines)}
+    return sprich(['P|Das passt nicht zusammen.'])}
+  W.sel=W.sel===g?null:g;zeichneLeiste()}
+
+/* Sprechblasen im Raum; danach geht es mit done weiter */
+function sprich(lines,done){
+  if(!lines||!lines.length){if(done)done();return}
+  W.busy=true;
+  dialog(panel(),lines,()=>{setHTML(panel(),'');W.busy=false;if(done)done()})}
+
+/* Bewegung: Linie entlang laufen, setze(x, y, links) zeichnet jeden Schritt */
+function animiere(pts,tempo,setze,fertig){
+  const g=gen,L=laenge(pts),ende=pts[pts.length-1];
+  if(ruhig()||L<1){setze(ende[0],ende[1],false);return fertig()}
+  const dauer=L/tempo*1000,t0=performance.now();let links=false;
+  const lauf=t=>{
+    if(g!==gen)return;
+    const f=Math.min(1,(t-t0)/dauer),[x,y,l]=punktBei(pts,f*L);
+    if(l!==null)links=l;
+    setze(x,y-Math.abs(Math.sin(f*L*.6))*1.2*(f<1?1:0),links);
+    if(f<1)requestAnimationFrame(lauf);else fertig()};
+  requestAnimationFrame(lauf)}
+
+function gehe(ziel,fertig){
+  const z=W.z,pts=pfad(RAEUME[z.raum].weg,z.pos,ziel);
+  animiere(pts,40,(x,y,links)=>{
+    const h=$('#held');if(!h)return;
+    h.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+    $('#heldk').setAttribute('transform',links?'scale(-1 1)':'')},
+  ()=>{z.pos=pts[pts.length-1].slice();fertig()})}
+
+/* Tippen auf einen Ort: hingehen, dann die Regeln fragen */
+function tippe(id){
+  if(W.busy)return;
+  const z=W.z,o=WELT.ort(RAEUME,z.raum,id),von=z.raum,benutzt=W.sel;
+  W.busy=true;W.zuletzt=id;
+  gehe([o.x,o.y],()=>{
+    const r=WELT.ausloesen(z,RAEUME,id,benutzt);
+    W.sel=null;if(r.art!=='ausgang')zeichneOrte();zeichneLeiste();speichere();
+    antwort(r,id,von)})}
+
+function antwort(r,id,von){
+  const weiter=()=>{W.busy=false;pruefeEnde()};
+  switch(r.art){
+    case 'gesperrt':{
+      const L=[r.sperrgrund];
+      if(r.hatGegenstand)L.push('P|Du hast etwas dafür dabei. Tippe es oben links in der Leiste an und dann noch einmal hier.');
+      return sprich(L,weiter)}
+    case 'ansehen':case 'figur':case 'gegenstand':return sprich(r.lines,weiter);
+    case 'raetsel':return loese(r.raetsel,id);
+    case 'ausgang':return wechsle(r,von);
+    case 'leer':return sprich(['P|Das hast du schon erledigt.'],weiter);
+    default:return weiter()}}
+
+/* Rätsel aus data.js-Bausteinen: Zahlenschloss, Auswahl, Hörrätsel, Reihenfolge, Zuordnung, Spiel.
+   Während eines Rätsels trägt die Welt die Klasse raetsel (Leiste und Pip sind dann ausgeblendet, sie überdeckten die Frage)
+   und das Panel einen Knopf zurück in den Raum. */
+function loese(q,id){
+  const welt=$('.world'),aus=()=>welt.classList.remove('raetsel');
+  const ende=()=>{
+    aus();
+    const g=WELT.geloest(W.z,RAEUME,id);
+    mode('task');setHTML(panel(),'');zeichneOrte();zeichneLeiste();speichere();
+    document.onkeydown=null; // Rätsel mit Tastensteuerung (Spiele) räumen ihren Handler nicht selbst weg
+    sprich(g.lines,()=>{W.busy=false;pruefeEnde()})};
+  /* wird NACH dem Aufbau der Rätselansicht angehängt, denn die Rätselfunktionen ersetzen das Panel */
+  const zurueck=()=>{
+    addHTML(panel(),'<button class="btn sm alt" id="zurueck">↩ Zurück zum Raum</button>');
+    $('#zurueck').onclick=()=>{leave();setHTML(panel(),'');mode('task');W.busy=false;aus();fokus()}};
+  welt.classList.add('raetsel');mode('task');
+  if(q.code){code(q,ende);return zurueck()}
+  if(q.choice){choice(panel(),{q:q.choice,a:q.a,why:q.why},ende);return zurueck()}
+  if(q.hear){choice(panel(),{q:q.hear,a:q.a,why:q.why,clip:q.clip},ende);return zurueck()}
+  if(q.order){order(q,ende);return zurueck()}
+  if(q.pairs){pairs(q,ende);return zurueck()}
+  if(q.game){const los=()=>{GAMES[q.game](panel(),q,ende);zurueck()};return q.intro?dialog(panel(),[q.intro],los):los()}
+  ende()}
+
+/* Raumwechsel: Karte für darstellung:'karte', sonst eine Überblendung */
+function wechsle(r,von){
+  const da=()=>{W.zuletzt=null;zeigeRaum();speichere();W.busy=false;pruefeEnde()};
+  if(r.darstellung==='karte')return karte(von,r.raum,da);
+  const s=$('#stage');
+  if(ruhig())return da();
+  s.classList.add('aus');later(()=>{da();later(()=>s.classList.remove('aus'),30)},260)}
+
+/* Karte: Marke läuft den Pfad vom alten zum neuen Ort */
+function karte(von,nach,fertig){
+  const pv=KARTE.raumPunkt[von],pn=KARTE.raumPunkt[nach];
+  if(pv===pn)return fertig();
+  const pts=pfad(KARTE.pfad,KARTE.punkte[pv],KARTE.punkte[pn]);
+  const ov=document.createElement('div');
+  ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Karte');
+  const pin=([x,y,name],id)=>`<g class="pin${id===pn?' ziel':''}" transform="translate(${x} ${y})"><circle r="3.2"/><text y="-5.5" text-anchor="middle">${esc(name)}</text></g>`;
+  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><polyline class="kpfad" points="${KARTE.pfad.map(p=>p.join(',')).join(' ')}"/>${Object.entries(KARTE.punkte).map(([id,p])=>pin(p,id)).join('')}<g id="kmarke" transform="translate(${pts[0][0]} ${pts[0][1]})"><circle r="2.4"/></g></svg><button class="btn" id="kgo">➜ Weiter zu: ${esc(KARTE.punkte[pn][2])}</button></div>`);
+  /* Solange die Karte offen ist, ist die Seite dahinter gesperrt (kein Tab-Fokus, keine Klicks). */
+  ov.setAttribute('aria-modal','true');
+  const play=$('.play');if(play)play.inert=true;
+  document.body.appendChild(ov);
+  const g=gen;
+  let wache=0;
+  const weg=()=>{clearInterval(wache);ov.remove();if(play)play.inert=false};
+  /* Wächter: Wird das Spiel verlassen (gen ändert sich) oder die Karte aus dem Dokument genommen, räumt er auf. */
+  wache=setInterval(()=>{if(g!==gen||!ov.isConnected)weg()},250);
+  $('#kgo').focus();
+  $('#kgo').onclick=()=>{
+    $('#kgo').disabled=true;
+    animiere(pts,38,(x,y)=>{const m=$('#kmarke');if(m)m.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)},
+      ()=>{weg();if(g===gen)fertig()})};}
+
+/* Pip: nächste Hinweisstufe */
+function pipFragt(){
+  if(W.busy)return;
+  const h=WELT.hinweis(W.z,RAEUME,KOMBI);speichere();
+  sprich([h?h.text:'P|Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum!'])}
+
+/* Ziel des Prototyps: das erste Notenblatt. Ist die Antwort zu Ende (busy aus), bekommt ein Ort den Fokus. */
+function pruefeEnde(){
+  const z=W.z;
+  if(ZIEL(z)&&!z.flaggen.ende_gezeigt){
+    z.flaggen.ende_gezeigt=true;speichere();
+    return sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'],fokus)}
+  fokus()}
+if(typeof module!=='undefined')module.exports={naechster,pfad,laenge,punktBei};
