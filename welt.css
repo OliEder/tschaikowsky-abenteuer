@@ -21,3 +21,11 @@
 .play #p:has(#nx) #zurueck{display:none}
 /* Fokusring auf hellem Hintergrund: weiß mit dunklem Schatten. Die zweite Auswahl schlägt die pulsierende goldene Umrandung in index.html. */
 .welt .sp:focus-visible .halo,.welt .sp:not(.done):not(.lock):not(.opt):focus-visible .halo{stroke:#fff;stroke-width:1.6;stroke-dasharray:none;filter:drop-shadow(0 0 1.2px #000)}
+/* Niedriges Querformat: Der Ziffernblock des Zahlenschlosses (11 Tasten) liegt in zwei Reihen zu sechs, damit er samt Frage und Zurück-Knopf ins Panel passt */
+@media (max-height:480px){
+  .welt .keys{grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+  .welt .keys .opt{min-height:40px;padding:2px 4px;font-size:20px}
+  .welt .lockd{font-size:26px;padding:2px 8px}
+  .play.welt #p:has(#zurueck)>.q{font-size:16px;margin:0 0 4px;padding-right:185px;min-height:36px}
+  .welt #zurueck{min-height:36px;padding:4px 10px;font-size:15px}
+}

@@ -454,3 +454,38 @@ test.describe('Kleinigkeiten', () => {
     await expect(page.locator('#inv')).toHaveAttribute('aria-label', 'Tasche');
   });
 });
+
+test.describe('Ziffernblock im niedrigen Querformat', () => {
+  for (const [b, h] of [[667, 375], [568, 320]]) {
+    test(`alle elf Tasten liegen ohne Scrollen im Panel und das Schloss lässt sich mit der Maus öffnen (${b}×${h})`, async ({ page }) => {
+      await page.setViewportSize({ width: b, height: h });
+      await mitStand(page, stand());
+      await page.locator('#weltgo').click();
+      await ort(page, 'schublade').click();
+      await expect(page.locator('.welt .keys')).toBeVisible();
+
+      const p = await page.locator('#p').boundingBox();
+      const ueberlauf = await page.locator('#p').evaluate(e => e.scrollHeight - e.clientHeight);
+      expect(ueberlauf, 'Panel scrollt').toBeLessThanOrEqual(1);
+      const mitte = {};
+      for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '⌫']) {
+        const r = await page.locator(`.keys [data-k="${k}"]`).boundingBox();
+        expect(r, 'Taste ' + k + ' vorhanden').not.toBeNull();
+        expect(r.x, 'Taste ' + k + ' links').toBeGreaterThanOrEqual(p.x);
+        expect(r.x + r.width, 'Taste ' + k + ' rechts').toBeLessThanOrEqual(p.x + p.width);
+        expect(r.y, 'Taste ' + k + ' oben').toBeGreaterThanOrEqual(p.y);
+        expect(r.y + r.height, 'Taste ' + k + ' unten').toBeLessThanOrEqual(p.y + p.height);
+        mitte[k] = [r.x + r.width / 2, r.y + r.height / 2];
+      }
+      await expect(page.locator('#zurueck')).toBeVisible();
+      const z = await page.locator('#zurueck').boundingBox();
+      expect(z.y).toBeGreaterThanOrEqual(p.y);
+      expect(z.x + z.width).toBeLessThanOrEqual(p.x + p.width);
+
+      // Lösen nur mit Mausklicks auf die Tastenmitte, ohne dass etwas scrollt
+      for (const k of ['1', '8', '9', '2']) await page.mouse.click(...mitte[k]);
+      await expect(page.locator('#d')).toHaveText('🔓 1892');
+      await expect(page.locator('#nx')).toHaveCount(1);
+    });
+  }
+});
