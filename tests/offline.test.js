@@ -1,0 +1,34 @@
+/* Tests der reinen Funktionen: zustandAus aus offline.js, bereich (Range-Köpfe) aus sw.js. */
+const test=require('node:test'),assert=require('node:assert/strict');
+const{zustandAus}=require('../offline.js');
+const{bereich}=require('../sw.js');
+
+test('zustandAus: Grundpaket und Musikpaket',()=>{
+  const p={grund:['a','b'],musik:['m1','m2']};
+  assert.deepEqual(zustandAus(p,3,2),{grund:'bereit',musik:'bereit'});
+  assert.deepEqual(zustandAus(p,2,1),{grund:'unvollstaendig',musik:'teilweise'});
+  assert.deepEqual(zustandAus(p,3,0),{grund:'bereit',musik:'nicht'});
+  assert.deepEqual(zustandAus({grund:['a'],musik:[]},2,0),{grund:'bereit',musik:'keine'});
+  assert.deepEqual(zustandAus(p,0,0),{grund:'unvollstaendig',musik:'nicht'}); // leerer Speicher
+  assert.deepEqual(zustandAus(p,3,5),{grund:'bereit',musik:'bereit'}); // mehr Dateien als in der Liste
+});
+
+test('bereich: gültige Bereiche, Ende hinter der Datei wird gekappt',()=>{
+  assert.deepEqual(bereich('bytes=0-1',10),{a:0,b:1});
+  assert.deepEqual(bereich('bytes=0-',10),{a:0,b:9});
+  assert.deepEqual(bereich('bytes=-5',10),{a:5,b:9});
+  assert.deepEqual(bereich('bytes=-50',10),{a:0,b:9}); // Suffix länger als die Datei: ganze Datei
+  assert.deepEqual(bereich('bytes=10-19',15),{a:10,b:14});
+});
+
+test('bereich: nicht erfüllbar ist 416',()=>{
+  assert.deepEqual(bereich('bytes=-0',10),{status:416});
+  assert.deepEqual(bereich('bytes=10-',10),{status:416});
+  assert.deepEqual(bereich('bytes=20-30',10),{status:416});
+});
+
+test('bereich: Ende vor Anfang, ungültige Köpfe und Mehrfachbereiche werden ignoriert (null = ganze Datei)',()=>{
+  assert.equal(bereich('bytes=5-2',10),null);
+  assert.equal(bereich('bytes=5-2',3),null); // auch wenn der Anfang hinter der Datei liegt
+  for(const k of['bytes=-','bytes=','items=0-1','bytes=0-1,3-4','bytes=a-b','bytes=0-1 ','',null,undefined])assert.equal(bereich(k,10),null,String(k));
+});
