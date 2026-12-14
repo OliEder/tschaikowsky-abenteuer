@@ -53,7 +53,7 @@ Stilanker für alle Prompts (nicht den Namen eines Studios nennen): *anime-style
 
 ### M3: Bildmaterial Welle 1 (nach G0)
 
-Spur `medien` (Worktree `.worktrees/medien`, Branch `strang/medien`). Pipeline wie in `docs/medien.md`: Figuren vor reinem Grün erzeugen, Grün entfernen (Eckfarbe, bei Bedarf mit `ffmpeg` `colorkey` und `despill`), auf den Inhalt beschneiden, als WebP speichern. Szenen als JPEG, Qualität etwa 80. Jede Datei bekommt einen Eintrag in `docs/medien.md` (Modell, Datum, Prompt, Nachbearbeitung). Zum Festhalten des Stils nach G0 das bestätigte Bild als Bezug (`input`) für alle weiteren Bilder angeben.
+Spur `medien` (Worktree `.worktrees/medien`, Branch `strang/medien`). Pipeline wie in `docs/medien.md`: Figuren vor einer reinen Farbe erzeugen, die Farbe entfernen (Eckfarbe, bei Bedarf mit `ffmpeg` `colorkey` und `despill`), auf den Inhalt beschneiden, als WebP speichern. **Hintergrundfarbe nach der Kleidung wählen:** Die Stilprobe zeigte dunkelgrüne Mäntel; für Figuren mit grüner Kleidung deshalb reines Magenta (`#FF00FF`), sonst Grün (`#00FF00`). Der Hintergrund darf in der Kleidung nicht vorkommen. Szenen als JPEG, Qualität etwa 80. Jede Datei bekommt einen Eintrag in `docs/medien.md` (Modell, Datum, Prompt, Nachbearbeitung). Zum Festhalten des Stils nach G0 das bestätigte Bild als Bezug (`input`) für alle weiteren Bilder angeben.
 
 | Datei | Format | Inhalt |
 |---|---|---|
