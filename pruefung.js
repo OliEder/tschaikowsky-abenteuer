@@ -224,19 +224,26 @@ function texte(r){
   return aus}
 
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
-   Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet. */
+   Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
+   dazu gelernt:<wissen> bei mehreren Wissen an einem Ort (reagiere zeigt die erste Reaktion mit noch ungelesenem Wissen, diese Flaggen steuern die Reihenfolge;
+   ein einzelnes Wissen je Ort bleibt frei). Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
+   Wer in welt.js eine neue Stelle einführt, die Flaggen liest, ergänzt sie hier, sonst meldet der Suchlauf falsche Sackgassen oder unlösbare Orte. */
 function wirksameFlaggen(R){
   const s=new Set(),liste=x=>Array.isArray(x)?x:[],nimm=x=>liste(x).forEach(f=>s.add(f));
   for(const r of Object.values(R))for(const o of r.orte){
     nimm(o.braucht);
     for(const x of liste(o.reaktionen))if(obj(x)){nimm(x.wenn);nimm(x.nicht)}
+    const mitWissen=liste(o.reaktionen).filter(x=>obj(x)&&x.wissen);
+    if(mitWissen.length>1)for(const x of mitWissen)s.add('gelernt:'+x.wissen);
     for(const e of liste(o.start))if(obj(e)){nimm(e.wenn);nimm(e.nicht)}
     if(obj(o.knoten))for(const n of Object.values(o.knoten))for(const a of liste(n.optionen)){nimm(a.braucht);nimm(a.nicht)}}
   return s}
 /* Suchlauf über alle Zustände. Ein Zustand ohne Weg zum Ziel ist eine Sackgasse.
    Zustandsschlüssel: erledigt zählt nur für Orte mit gibt oder mit (wichtig), nur diese lesen es in welt.js;
    so verdoppelt ein bloß angesehener Ort die Zustände nicht. Ebenso zählen nur die Flaggen, die irgendwo in einer Bedingung stehen (wirksam).
-   Ob das Ziel erreicht ist, zählt ebenfalls (ziel): das Ziel darf eine Flagge lesen, die in keiner Bedingung steht.
+   Ob das Ziel erreicht ist, zählt ebenfalls (ziel): das Ziel darf eine Flagge ohne Bedingung oder ein erledigt allein lesen (ziel=z=>!!z.flaggen.f).
+   Liest es zwei solche Flaggen oder verknüpft es eine mit Raum, Tasche oder Blättern, kann der Suchlauf ein erreichbares Ziel übersehen:
+   solche Flaggen gehören in eine Bedingung, die wirksam sieht.
    Alles steht im Kontext ctx={wichtig,wirksam,ziel}. */
 const zk=(z,ctx)=>JSON.stringify([z.raum,[...z.tasche].sort(),Object.keys(z.flaggen).filter(f=>ctx.wirksam.has(f)).sort(),Object.keys(z.erledigt).filter(k=>ctx.wichtig.has(k)).sort(),[...z.blaetter].sort(),!!ctx.ziel(z)]);
 /* Gespräch als Folge von Zuständen: Von jedem Knoten aus ist jede sichtbare Antwort ein Zug, danach geht es im selben Gespräch beim nächsten Knoten weiter,
@@ -272,7 +279,8 @@ function schritte(z,kz,R,K,ctx,erreicht,karte){
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).
    opt: eine Zahl ist die Obergrenze max der Zustände, ein Objekt {max,karte} gibt zusätzlich die Karte an (der Suchlauf reist dann über sie); ohne Angabe gilt max 50000.
-   Mehr als max Zustände: Fehler, nie ein Ergebnis. nie: Orte, die in keinem erreichten Zustand auslösbar waren. */
+   Mehr als max Zustände: Fehler, nie ein Ergebnis. nie: Orte, die in keinem erreichten Zustand auslösbar waren.
+   sackgassen: Tasche und alle Flaggen (auch die ohne Bedingung) des zuerst gefundenen Zustands je Schlüssel; zwei Wege, die sich nur in solchen Flaggen unterscheiden, erscheinen als eine Sackgasse. */
 function loesbar(R,K,start,ziel,opt=50000){
   const an=opt!==null&&typeof opt==='object'?opt:{max:opt},karte=an.karte||null;
   if(an.max!==undefined&&an.max!==null&&!(typeof an.max==='number'&&an.max>=0))throw new Error('loesbar: max muss eine Zahl ab 0 sein');

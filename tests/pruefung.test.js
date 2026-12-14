@@ -546,3 +546,62 @@ test('Suchlauf: eine Flagge zählt zum Zustand, wenn sie nur in einer Reaktion, 
     // frei: ohne f kommt man nicht durchs Tor, es gibt keine Falle. falle: wer f setzt, bevor er das Wissen oder die Flagge g holt, steckt fest.
     assert.deepEqual(r.sackgassen,wirkt==='falle'?[{raum:'a',tasche:[],flaggen:['f']}]:[],fall)}
 });
+
+/* K8, Nachprüfung: kleine Welten mit Raum a (frei wählbare Orte) und Raum b. */
+const raumAB=orte=>({
+  a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte},
+  b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'da',art:'ansehen',x:10,y:50,cap:'Da',lines:['E|Da.']}]}});
+const toor=braucht=>({id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e'],braucht,sperrgrund:'P|Zu.'});
+const zweiWissen={id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',reaktionen:[{id:'r1',lines:['E|Eins.'],wissen:'w1'},{id:'r2',lines:['E|Zwei.'],wissen:'w2'}]};
+
+test('Suchlauf: zwei Wissen an einem Ort, das zweite gibt es erst nach dem ersten (gelernt: steuert die Reihenfolge, K8)',()=>{
+  const S={raum:'a',eingang:'start'},A=raumAB([zweiWissen,toor(['gelernt:w2'])]); // das Tor braucht das zweite Wissen
+  assert.deepEqual(PRUEFUNG.pruefen(A,[],S),[]);
+  const r=PRUEFUNG.loesbar(A,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);assert.deepEqual(r.sackgassen,[]);
+});
+
+test('Suchlauf: eine Falle hinter der Reihenfolge der Wissen bleibt eine Sackgasse (K8)',()=>{
+  const S={raum:'a',eingang:'start'};
+  // der Hebel (nach w2) setzt f, danach ist die Antwort 'Danke' (setzt g für das Tor) weg
+  const F=raumAB([zweiWissen,
+    {id:'hebel',art:'ansehen',x:20,y:50,cap:'Hebel',lines:['E|Klack.'],flagge:'f',braucht:['gelernt:w2'],sperrgrund:'P|Zu.'},
+    {id:'helfer',art:'gespraech',x:30,y:50,cap:'Helfer',start:[{knoten:'k0'}],knoten:{k0:{lines:['E|Hi.'],optionen:[{text:'Danke',ende:true,setzt:['g'],nicht:['f']},{text:'Tschüss',ende:true}]}}},
+    toor(['g'])]);
+  assert.deepEqual(PRUEFUNG.pruefen(F,[],S),[]);
+  const f=PRUEFUNG.loesbar(F,[],S,z=>z.raum==='b');
+  assert.equal(f.loesbar,true);assert.deepEqual(f.nie,[]);
+  assert.deepEqual(f.sackgassen,[{raum:'a',tasche:[],flaggen:['f','gelernt:w1','gelernt:w2']}]);
+});
+
+test('Suchlauf: ein einzelnes Wissen je Ort bleibt aus dem Zustandsschlüssel (K8)',()=>{
+  const wiss=Array.from({length:12},(_,i)=>({id:'w'+i,art:'ansehen',x:10+i*5,y:50,cap:'W'+i,reaktionen:[{id:'r',lines:['E|x'],wissen:'wissen'+i}]})); // gelernt:wissen0 bis 11 steht in keiner Bedingung
+  const S={raum:'a',eingang:'start'},R=raumAB([...wiss,{id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e']}]);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.equal(r.zustaende,2);
+});
+
+test('Suchlauf: ein Ziel, das eine freie Flagge allein liest, wird erreicht (K8)',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=raumAB([{id:'oa',art:'ansehen',x:20,y:50,cap:'Oa',lines:['E|x'],flagge:'a'},{id:'ob',art:'ansehen',x:30,y:50,cap:'Ob',lines:['E|x'],flagge:'b'}]); // a und b stehen in keiner Bedingung
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>!!z.flaggen.a);
+  assert.equal(r.loesbar,true);assert.equal(r.zustaende,2); // vorher und nachher; b zählt nicht
+});
+
+test('Suchlauf: ein Ziel, das erledigt eines Orts ohne gibt und mit liest, wird erreicht (K8)',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=raumAB([{id:'stumm',art:'ansehen',x:20,y:50,cap:'Stumm',lines:['E|x']}]);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>!!z.erledigt['a.stumm']);
+  assert.equal(r.loesbar,true);assert.equal(r.zustaende,2);
+});
+
+test('Suchlauf: die Sackgassen führen auch Flaggen auf, die in keiner Bedingung stehen (K8)',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=raumAB([{id:'truhe',art:'gegenstand',x:20,y:50,cap:'Truhe',gibt:'muenze',flagge:'frei',lines:['E|Eine Münze.']}]); // frei steht in keiner Bedingung, kommt aber mit der Münze
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,()=>false); // Ziel nie erreicht: jeder Zustand ist eine Sackgasse
+  assert.deepEqual(r.sackgassen,[{raum:'a',tasche:[],flaggen:[]},{raum:'a',tasche:['muenze'],flaggen:['frei']}]);
+});
