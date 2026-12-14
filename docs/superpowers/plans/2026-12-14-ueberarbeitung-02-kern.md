@@ -266,7 +266,7 @@ const KATALOG={
  fragen:[{id:'f1',text:'…',wenn:['gehoert:marsch'],nicht:['kennt:marsch']}]
 };
 ```
-`noten`: Liste von `[Ton, Dauer in Achteln]`, Ton wie `c5`, `f#4`, `bb4`; Dauer 1, 2, 3, 4, 6 oder 8. Die Töne füllen ganze Takte.
+`noten`: Liste von `[Ton, Dauer in Achteln]`, Ton wie `c5`, `f#4`, `bb4` im Bereich **c4 bis c6** (so weit reicht das Notenbild); Dauer 1, 2, 3, 4, 6 oder 8. Die Töne füllen ganze Takte.
 
 - [ ] **Schritt 1: Tests für `welt.js`** (anhängen an `tests/welt.test.js`)
 
@@ -353,6 +353,8 @@ const HOERFAELLE=[
  ['takt kaputt',(R,E)=>{E.katalog.melodien.marsch.takt='vier'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
  ['zu wenige Noten',(R,E)=>{E.katalog.melodien.marsch.noten=[['c5',2]]},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
  ['Ton ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['h5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton h5'],
+ ['Ton zu hoch (nur bis c6)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['d6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton d6'],
+ ['Ton zu tief (ab c4)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['b3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton b3'],
  ['Dauer ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['e5',5]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 5'],
  ['Noten füllen keine ganzen Takte',(R,E)=>{E.katalog.melodien.marsch.noten[0]=['c5',1]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (7 Achtel, Takt 4/4)'],
  ['aehnlich unbekannt',(R,E)=>{E.katalog.melodien.marsch.aehnlich=['x']},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie x'],
@@ -378,7 +380,7 @@ for(const[wer,aendere,meldung]of HOERFAELLE)test('prüfen: '+wer,()=>{
 ```
 Neue Funktion vor `pruefen`:
 ```js
-const TON=/^[a-g][#b]?[2-7]$/,DAUERN=[1,2,3,4,6,8];
+const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe)
 /* Katalog: Melodien (Noten füllen ganze Takte), Wissen, Fragen. Die Flaggen der Fragen prüft pruefeVerweise. */
 function pruefeKatalog(KAT){
   const f=[];
