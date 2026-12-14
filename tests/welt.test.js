@@ -390,3 +390,76 @@ test('zeilenVon: Zeilen neuer Reaktionen, ihrer Verweise und der allgemeinen Ant
   const o={id:'o',reaktionen:[{id:'r',lines:['E|l1'],verweis:['P|v1']},{id:'s',lines:['E|l2']}],sonst:[['E|s1','E|s2'],['E|s3']]};
   assert.deepEqual(WELT.zeilenVon(o).sort(),['E|l1','E|l2','E|s1','E|s2','E|s3','P|v1']);
 });
+
+/* Gespräche (Entwurf 2026-12-14, „Gespräche“): Knoten mit höchstens zwei Sätzen, dann Antworten zur Wahl */
+const gespraechWelt=()=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[
+    {id:'g',art:'gespraech',x:10,y:50,cap:'Tschaikowski',
+     start:[{wenn:['bekannt'],knoten:'wieder'},{knoten:'hallo'}],
+     knoten:{
+      hallo:{lines:['T|Guten Tag!'],optionen:[
+        {text:'Was lesen Sie da?',weiter:'buch'},
+        {text:'Kennen Sie diese Melodie?',braucht:['gehoert'],weiter:'melodie'},
+        {text:'Noch nichts gewusst.',nicht:['bekannt'],setzt:['gefragt'],ende:true},
+        {text:'Ich muss weiter.',ende:true}]},
+      wieder:{lines:['T|Schön, dass du wieder da bist.'],optionen:[{text:'Tschüs.',ende:true}]},
+      buch:{lines:['T|Nussknacker und Mausekönig.','T|Von Hoffmann, 1816.'],wissen:'hoffmann',verweis:['T|Das stand doch in deinem Notizbuch.'],optionen:[
+        {text:'Danke.',setzt:['bekannt','zweite'],gibt:'zettel',weiter:'hallo'}]},
+      melodie:{lines:['T|Das ist der Marsch!'],optionen:[{text:'Danke.',ende:true}]}}}]}};
+  return{R,z:WELT.neu(R,START_A)};
+};
+
+test('Gespräch: ausloesen nennt den Startknoten nach den Bedingungen und ist beliebig oft möglich',()=>{
+  const{R,z}=gespraechWelt();
+  assert.deepEqual(WELT.ausloesen(z,R,'g'),{art:'gespraech',ort:'g',knoten:'hallo'});
+  z.flaggen.bekannt=true;
+  assert.deepEqual(WELT.ausloesen(z,R,'g'),{art:'gespraech',ort:'g',knoten:'wieder'});
+  assert.equal(z.erledigt['a.g'],true);
+});
+
+test('Gespräch: ein Gespräch mit mit oder braucht ist wie jeder Ort gesperrt',()=>{
+  const{R,z}=gespraechWelt();R.a.orte[0].braucht=['offen'];R.a.orte[0].sperrgrund='P|Er schläft.';
+  assert.equal(WELT.ausloesen(z,R,'g').art,'gesperrt');
+});
+
+test('Gespräch: knoten zeigt Zeilen und nur die sichtbaren Antworten mit ihrem Index',()=>{
+  const{R,z}=gespraechWelt();
+  assert.deepEqual(WELT.knoten(z,R,'g','hallo'),{art:'knoten',id:'hallo',lines:['T|Guten Tag!'],wissen:null,wiederholt:false,
+    optionen:[{i:0,text:'Was lesen Sie da?'},{i:2,text:'Noch nichts gewusst.'},{i:3,text:'Ich muss weiter.'}]});
+  z.flaggen.gehoert=true;z.flaggen.bekannt=true;
+  assert.deepEqual(WELT.knoten(z,R,'g','hallo').optionen.map(o=>o.i),[0,1,3]);
+});
+
+test('Gespräch: waehle setzt Flaggen, gibt Gegenstände und nennt den nächsten Knoten oder das Ende',()=>{
+  const{R,z}=gespraechWelt();
+  assert.deepEqual(WELT.waehle(z,R,'g','hallo',0),{ok:true,weiter:'buch',ende:false});
+  assert.deepEqual(z.flaggen,{});
+  assert.deepEqual(WELT.waehle(z,R,'g','buch',0),{ok:true,weiter:'hallo',ende:false});
+  assert.equal(z.flaggen.bekannt,true);assert.equal(z.flaggen.zweite,true);assert.deepEqual(z.tasche,['zettel']);
+  assert.deepEqual(WELT.waehle(z,R,'g','hallo',3),{ok:true,weiter:null,ende:true});
+  WELT.waehle(z,R,'g','buch',0);assert.deepEqual(z.tasche,['zettel']);
+});
+
+test('Gespräch: eine verborgene oder unbekannte Antwort wird nicht angenommen',()=>{
+  const{R,z}=gespraechWelt();
+  assert.deepEqual(WELT.waehle(z,R,'g','hallo',1),{ok:false});
+  z.flaggen.bekannt=true;assert.deepEqual(WELT.waehle(z,R,'g','hallo',2),{ok:false});
+  for(const[k,i]of[['hallo',9],['hallo',-1],['nirgends',0]])assert.deepEqual(WELT.waehle(z,R,'g',k,i),{ok:false});
+  assert.deepEqual(z.flaggen,{bekannt:true});assert.deepEqual(z.tasche,[]);
+});
+
+test('Gespräch: Wissen wird gemeldet, nach dem Lesen kommt beim Wiederfragen der Verweis',()=>{
+  const{R,z}=gespraechWelt();
+  const r=WELT.knoten(z,R,'g','buch');
+  assert.deepEqual([r.lines,r.wissen,r.wiederholt],[['T|Nussknacker und Mausekönig.','T|Von Hoffmann, 1816.'],'hoffmann',false]);
+  assert.equal(WELT.knoten(z,R,'g','buch').wissen,'hoffmann');
+  WELT.gelesen(z,'hoffmann');
+  const w=WELT.knoten(z,R,'g','buch');
+  assert.deepEqual([w.lines,w.wissen,w.wiederholt],[['T|Das stand doch in deinem Notizbuch.'],null,true]);
+});
+
+test('Gespräch: ohne verweis-Zeilen wiederholt sich der Knoten nach dem Lesen',()=>{
+  const{R,z}=gespraechWelt();delete R.a.orte[0].knoten.buch.verweis;WELT.gelesen(z,'hoffmann');
+  const w=WELT.knoten(z,R,'g','buch');
+  assert.deepEqual([w.lines.length,w.wissen,w.wiederholt],[2,null,true]);
+});

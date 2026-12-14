@@ -2,7 +2,7 @@
 /* Regeln der Spielwelt, ohne DOM, damit alles in Node testbar ist.
    Daten (R = Räume, K = Kombinationen) kommen aus raeume.js.
    Zustand z: {raum, pos, tasche, flaggen, erledigt, blaetter, stufe, gesehen, zaehler}
-   Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang
+   Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang | gespraech
    braucht: Flaggen, die gesetzt sein müssen. mit: Gegenstand, der in der Tasche liegt und angetippt (benutzt) werden muss.
    Eine einmal mit "mit" aufgeschlossene Sperre bleibt offen (der Ort steht dann in erledigt).
    Ein Rätsel-Ort mit "mit" wird erst nach geloest erledigt, die Sperre öffnet sich dort also nicht vorzeitig.
@@ -21,6 +21,9 @@
    4. eine allgemeine Antwort aus sonst, zufällig und nie dieselbe wie zuletzt.
    gesehen (je Ort die gezeigten ids) und zaehler ({verweise, zuletzt}) sind reiner Spielstand und fehlen in alten Ständen; sie werden ergänzt.
    Reaktionen als Listen von Listen (figur) laufen wie bisher reihum.
+   Gespräch: ausloesen liefert den Startknoten (start: erster Eintrag, dessen wenn und nicht stimmen). knoten zeigt Zeilen und die sichtbaren Antworten
+   (braucht und nicht), waehle wendet eine Antwort an (setzt, gibt; ein gibt kommt je Antwort nur einmal in die Tasche). Die Ansicht merkt sich den Knoten.
+   Ein Knoten mit wissen meldet es, bis gelesen() es gesetzt hat; danach zeigt er verweis (sonst seine Zeilen) und wiederholt:true.
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5;
@@ -37,7 +40,7 @@ const WELT=(()=>{
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
-  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro].filter(Boolean);
+  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro].filter(Boolean);
   const zeilenKombi=k=>[...(k.lines||[]),...(k.hinweise||[])];
 
   /* Wirkungen eines erfolgreich ausgelösten Orts */
@@ -79,6 +82,25 @@ const WELT=(()=>{
       return allgemein(z,k,o,art,zufall)}
     const neue=da.find(r=>!g.includes(r.id));
     return neue?zeige(neue):allgemein(z,k,o,art,zufall)}
+  /* Gespräche */
+  const sichtbar=(z,a)=>(a.braucht||[]).every(f=>z.flaggen[f])&&!(a.nicht||[]).some(f=>z.flaggen[f]);
+  const startKnoten=(z,o)=>(o.start.find(s=>sichtbar(z,{braucht:s.wenn,nicht:s.nicht}))||{}).knoten;
+  const knotenVon=(o,kid)=>einfach(o.knoten)&&Object.prototype.hasOwnProperty.call(o.knoten,kid)?o.knoten[kid]:null;
+  const keyAntwort=(raum,id,kid,i)=>key(raum,id)+':'+kid+':'+i;
+  function knoten(z,R,id,kid){
+    const n=knotenVon(ort(R,z.raum,id),kid);
+    if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
+    const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
+    return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
+      optionen:n.optionen.flatMap((a,i)=>sichtbar(z,a)?[{i,text:a.text}]:[])}}
+  function waehle(z,R,id,kid,i){
+    const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
+    if(!a||!sichtbar(z,a))return{ok:false};
+    for(const f of a.setzt||[])z.flaggen[f]=true;
+    const k=keyAntwort(z.raum,id,kid,i);
+    if(a.gibt&&!z.erledigt[k]&&!z.tasche.includes(a.gibt))z.tasche.push(a.gibt);
+    if(a.gibt)z.erledigt[k]=true;
+    return{ok:true,weiter:a.weiter||null,ende:!!a.ende}}
   /* Das Kind hat das Wissen bis zum Ende gelesen (die Ansicht ruft das nach der letzten Zeile auf). */
   const gelesen=(z,wissen)=>{z.flaggen['gelernt:'+wissen]=true};
 
@@ -91,6 +113,7 @@ const WELT=(()=>{
     switch(o.art){
       case 'ausgang':{const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
         return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
+      case 'gespraech':wirkung(z,raum,o);return{art:'gespraech',ort:id,knoten:startKnoten(z,o)};
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
         wirkung(z,raum,o);return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.lines||[]};
@@ -126,6 +149,6 @@ const WELT=(()=>{
     const n=Math.min(z.stufe[kk]||0,h.length-1);z.stufe[kk]=n+1;
     return{text:h[n],stufe:n}}
 
-  return{neu,klon,ort,ausloesen,geloest,gelesen,kombinieren,hinweis,key,zeilenVon,zeilenKombi,zustand};
+  return{neu,klon,ort,ausloesen,geloest,gelesen,knoten,waehle,kombinieren,hinweis,key,keyAntwort,zeilenVon,zeilenKombi,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

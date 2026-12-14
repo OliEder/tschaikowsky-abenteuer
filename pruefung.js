@@ -4,7 +4,7 @@
    Große Welten werden je Akt mit eigenem Start und Ziel geprüft, damit der Suchlauf unter der Grenze max bleibt. */
 const WELT=require('./welt.js');
 
-const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang'];
+const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech'];
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
@@ -68,6 +68,45 @@ function pruefeZustand(o,fe){
     if(Array.isArray(o.sonst)&&o.sonst.every(l=>Array.isArray(l)&&l.length))zl.push(...o.sonst.flat());else fe('sonst muss eine Liste nichtleerer Listen sein')}
   return zl}
 
+/* Gespräch eines Orts: start, Knoten mit ein bis zwei Zeilen (nie ein Monolog) und ein bis vier Antworten, jeder Knoten erreichbar.
+   Gibt die gesprochenen Zeilen zurück. Flaggen, Gegenstände und Verweise prüft pruefeVerweise. */
+function pruefeGespraech(o,fe){
+  const zl=[],K=o.knoten,liste=x=>Array.isArray(x)?x:[],flaggen=x=>Array.isArray(x)&&x.every(text);
+  if(!(obj(K)&&Object.keys(K).length)){fe('knoten muss ein Objekt mit mindestens einem Knoten sein');return zl}
+  const hatK=n=>text(n)&&hat(K,n);
+  if(!(Array.isArray(o.start)&&o.start.length))fe('start muss eine nichtleere Liste sein');
+  else{
+    o.start.forEach((e,i)=>{
+      if(!obj(e))return fe('start-Eintrag Nr. '+(i+1)+' ist kein Objekt');
+      if(!hatK(e.knoten))fe('start nennt unbekannten Knoten '+e.knoten);
+      for(const n of['wenn','nicht'])if(e[n]!==undefined&&!flaggen(e[n]))fe('start-Eintrag Nr. '+(i+1)+': '+n+' muss eine Liste von Flaggen sein')});
+    const l=o.start[o.start.length-1];
+    if(obj(l)&&(l.wenn!==undefined||l.nicht!==undefined))fe('start braucht als letzten Eintrag einen ohne Bedingung')}
+  for(const[kid,n]of Object.entries(K)){
+    const m=t=>fe('Knoten '+kid+': '+t);
+    if(!obj(n)){fe('Knoten '+kid+' ist kein Objekt');continue}
+    if(Array.isArray(n.lines)&&n.lines.length){if(n.lines.length>2)m('höchstens zwei Zeilen am Stück');zl.push(...n.lines)}else m('lines fehlt (ein bis zwei Zeilen)');
+    if(n.wissen!==undefined&&!text(n.wissen))m('wissen muss ein Text sein');
+    if(n.verweis!==undefined){
+      if(!text(n.wissen))m('verweis braucht wissen');
+      if(Array.isArray(n.verweis)&&n.verweis.length)zl.push(...n.verweis);else m('verweis muss eine nichtleere Liste sein')}
+    if(!(Array.isArray(n.optionen)&&n.optionen.length>=1&&n.optionen.length<=4)){m('optionen müssen 1 bis 4 Antworten sein');continue}
+    n.optionen.forEach((a,i)=>{
+      const ma=t=>m('Antwort Nr. '+(i+1)+': '+t);
+      if(!obj(a))return ma('ist kein Objekt');
+      if(!text(a.text))ma('text fehlt');
+      if((a.weiter!==undefined)===(a.ende===true))ma('genau eines von weiter und ende:true');
+      if(a.weiter!==undefined&&!hatK(a.weiter))ma('weiter nennt unbekannten Knoten '+a.weiter);
+      for(const f of['braucht','nicht','setzt'])if(a[f]!==undefined&&!flaggen(a[f]))ma(f+' muss eine Liste von Flaggen sein');
+      if(a.gibt!==undefined&&!text(a.gibt))ma('gibt muss ein Text sein')});
+    if(!n.optionen.some(a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length))m('braucht eine Antwort ohne Bedingung')}
+  if(Array.isArray(o.start)&&o.start.length){
+    const erreicht=new Set(),stapel=o.start.filter(obj).map(e=>e.knoten).filter(hatK);
+    while(stapel.length){const k=stapel.pop();if(erreicht.has(k))continue;erreicht.add(k);
+      for(const a of obj(K[k])?liste(K[k].optionen):[])if(obj(a)&&hatK(a.weiter))stapel.push(a.weiter)}
+    for(const kid of Object.keys(K))if(!erreicht.has(kid))fe('Knoten '+kid+' ist von keinem start erreichbar')}
+  return zl}
+
 /* Ein Ort für sich: Pflichtfelder, Typen, Bereiche, Zeilen. Verweise auf anderes prüft pruefeVerweise. */
 function pruefeOrt(k,o){
   if(!obj(o))return[k+': Ort ist kein Objekt'];
@@ -83,6 +122,7 @@ function pruefeOrt(k,o){
   if(o.sperrgrund!==undefined)zl.push(o.sperrgrund);
   const mitZustand=['ansehen','figur'].includes(o.art)&&WELT.zustand(o);
   if(mitZustand)zl.push(...pruefeZustand(o,fe));
+  if(o.art==='gespraech')zl.push(...pruefeGespraech(o,fe));
   if(['ansehen','gegenstand'].includes(o.art)&&!mitZustand&&!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei ansehen und gegenstand)');
   if(o.art==='figur'&&!mitZustand){const re=o.reaktionen;
     if(Array.isArray(re)&&re.length&&re.every(l=>Array.isArray(l)&&l.length))zl.push(...re.flat());else fe('Figur ohne Reaktionen (Liste nichtleerer Listen)')}
@@ -98,14 +138,16 @@ function pruefeOrt(k,o){
 /* Verweise zwischen den Daten: Ziele, Flaggen, Gegenstände. Räume ohne orte-Liste und Orte, die kein Objekt sind, fehlen hier (siehe pruefeRaum, pruefeOrt). */
 function pruefeVerweise(R,K){
   const f=[],orte=alle(R),ks=K.filter(obj),liste=x=>Array.isArray(x)?x:[],reaktionen=o=>liste(o.reaktionen).filter(obj);
-  const wissen=new Set(orte.flatMap(([,o])=>reaktionen(o).map(r=>r.wissen).filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
-  /* gelernt:<wissen> setzt gelesen() nach einer Reaktion mit wissen, geklaert:<wissen> ein Rätsel mit klaert */
-  const gibt=new Set([...orte.map(([,o])=>o.gibt),...ks.map(c=>c.ergibt)].filter(Boolean)),
-    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w)]);
+  const knoten=o=>obj(o.knoten)?Object.entries(o.knoten).filter(([,n])=>obj(n)):[],antworten=o=>knoten(o).flatMap(([,n])=>liste(n.optionen).filter(obj));
+  const wissen=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen)].filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
+  /* gelernt:<wissen> setzt gelesen() nach einer Reaktion oder einem Knoten mit wissen, geklaert:<wissen> ein Rätsel mit klaert, setzt eine Antwort im Gespräch */
+  const gibt=new Set([...orte.map(([,o])=>o.gibt),...orte.flatMap(([,o])=>antworten(o).map(a=>a.gibt)),...ks.map(c=>c.ergibt)].filter(Boolean)),
+    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text))),...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w)]);
   for(const[,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
-    for(const n of[...liste(o.braucht),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);
+    for(const n of[...liste(o.braucht),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);
+    for(const[kid,n]of knoten(o))if(n.verweis!==undefined&&text(n.wissen)&&!klaert.has(n.wissen))f.push(k+': Knoten '+kid+': verweis, aber kein Rätsel mit klaert '+n.wissen);
     if(o.klaert!==undefined){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
@@ -156,14 +198,33 @@ function texte(r){
    Zustandsschlüssel: erledigt zählt nur für Orte mit gibt oder mit (wichtig), nur diese lesen es in welt.js;
    so verdoppelt ein bloß angesehener Ort die Zustände nicht. */
 const zk=(z,wichtig)=>JSON.stringify([z.raum,[...z.tasche].sort(),Object.keys(z.flaggen).sort(),Object.keys(z.erledigt).filter(k=>wichtig.has(k)).sort(),[...z.blaetter].sort()]);
+/* Gespräch als Folge von Zuständen: Von jedem Knoten aus ist jede sichtbare Antwort ein Zug, danach geht es im selben Gespräch beim nächsten Knoten weiter,
+   mit den Flaggen, die die Antwort gesetzt hat. Wissen eines Knotens gilt als gelesen, sobald man ihn besucht. Ergebnis: alle Zustände, in denen das Kind
+   das Gespräch an irgendeiner Stelle verlassen kann. */
+function gespraechZustaende(z,R,o,b,wichtig){
+  const c0=WELT.klon(z),r=WELT.ausloesen(c0,R,o.id,b);
+  if(r.art!=='gespraech')return[];
+  const aus=[],gesehen=new Set(),warte=[[r.knoten,c0]];
+  while(warte.length){
+    const[kid,c]=warte.pop(),sch=kid+'|'+zk(c,wichtig);
+    if(gesehen.has(sch))continue;gesehen.add(sch);
+    const c1=WELT.klon(c),w=WELT.knoten(c1,R,o.id,kid).wissen;
+    if(w)WELT.gelesen(c1,w);
+    aus.push(c1);
+    for(const{i}of WELT.knoten(c1,R,o.id,kid).optionen){
+      const c2=WELT.klon(c1),a=WELT.waehle(c2,R,o.id,kid,i);
+      aus.push(c2);
+      if(a.weiter)warte.push([a.weiter,c2])}}
+  return aus}
 /* Alle Folgezustände von z (Schlüssel kz) als Map Schlüssel -> Zustand. erreicht sammelt die Orte, die sich auslösen ließen (nicht gesperrt).
    Wissen aus einer Reaktion gilt als bis zum Ende gelesen; gesehen und zaehler zählen nicht zum Zustandsschlüssel. */
 function schritte(z,kz,R,K,wichtig,erreicht){
   const aus=new Map();
   const probiere=f=>{const c=WELT.klon(z);f(c);const k=zk(c,wichtig);if(k!==kz)aus.set(k,c)};
   for(const o of R[z.raum].orte)
-    for(const b of[null,...(o.mit&&z.tasche.includes(o.mit)?[o.mit]:[])])
+    for(const b of[null,...(o.mit&&z.tasche.includes(o.mit)?[o.mit]:[])]){
       probiere(c=>{const r=WELT.ausloesen(c,R,o.id,b);if(r.art!=='gesperrt')erreicht.add(WELT.key(z.raum,o.id));if(r.art==='raetsel')WELT.geloest(c,R,o.id);if(r.wissen)WELT.gelesen(c,r.wissen)});
+      if(o.art==='gespraech')for(const c of gespraechZustaende(z,R,o,b,wichtig)){const k=zk(c,wichtig);if(k!==kz)aus.set(k,c)}}
   for(const a of z.tasche)for(const b of z.tasche)if(a<b)probiere(c=>WELT.kombinieren(c,K,a,b));
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).
@@ -171,6 +232,8 @@ function schritte(z,kz,R,K,wichtig,erreicht){
 function loesbar(R,K,start,ziel,max=50000){
   const orte=Object.entries(R).flatMap(([rid,r])=>r.orte.map(o=>[WELT.key(rid,o.id),o]));
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
+  for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')
+    for(const[kid,n]of Object.entries(o.knoten))n.optionen.forEach((a,i)=>{if(a.gibt)wichtig.add(WELT.keyAntwort(rid,o.id,kid,i))}); // ein gibt aus einem Gespräch kommt nur einmal
   const z0=WELT.neu(R,start),k0=zk(z0,wichtig),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
   while(warte.length){
     const[kz,z]=warte.pop();

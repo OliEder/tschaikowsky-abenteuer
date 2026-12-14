@@ -314,3 +314,94 @@ test('Suchlauf: ein Rätsel, das gelerntes Wissen braucht, ist lösbar, wenn ein
   const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
   assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
 });
+
+/* Gespräche (Entwurf 2026-12-14) */
+const gespraechsWelt=()=>{
+  const R=welt();
+  R.b.orte.push({id:'g',art:'gespraech',x:30,y:50,cap:'Tschaikowski',
+    start:[{wenn:['bekannt'],knoten:'wieder'},{knoten:'hallo'}],
+    knoten:{
+      hallo:{lines:['T|Guten Tag!'],optionen:[{text:'Was lesen Sie?',weiter:'buch'},{text:'Tschüs.',ende:true}]},
+      wieder:{lines:['T|Schön, dass du wieder da bist.'],optionen:[{text:'Tschüs.',ende:true}]},
+      buch:{lines:['T|Nussknacker.','T|Von Hoffmann.'],wissen:'hoffmann',verweis:['T|Steht im Notizbuch.'],optionen:[{text:'Danke.',setzt:['bekannt'],gibt:'zettel',weiter:'hallo'}]}}});
+  R.b.orte.find(o=>o.id==='raetsel').klaert=['hoffmann'];
+  return R};
+const gIn=R=>R.b.orte.find(o=>o.id==='g');
+const GESPRAECHSFAELLE=[
+ ['Gespräch ohne knoten',R=>{delete gIn(R).knoten},'b.g: knoten muss ein Objekt mit mindestens einem Knoten sein'],
+ ['Gespräch mit leerem knoten',R=>{gIn(R).knoten={}},'b.g: knoten muss ein Objekt mit mindestens einem Knoten sein'],
+ ['Gespräch ohne start',R=>{delete gIn(R).start},'b.g: start muss eine nichtleere Liste sein'],
+ ['start ohne Rückfall',R=>{gIn(R).start=[{wenn:['bekannt'],knoten:'wieder'}]},'b.g: start braucht als letzten Eintrag einen ohne Bedingung'],
+ ['start nennt unbekannten Knoten',R=>{gIn(R).start[1].knoten='nirgends'},'b.g: start nennt unbekannten Knoten nirgends'],
+ ['start-Eintrag ist kein Objekt',R=>{gIn(R).start=[5]},'b.g: start-Eintrag Nr. 1 ist kein Objekt'],
+ ['Knoten ist kein Objekt',R=>{gIn(R).knoten.hallo=5},'b.g: Knoten hallo ist kein Objekt'],
+ ['Knoten ohne lines',R=>{delete gIn(R).knoten.hallo.lines},'b.g: Knoten hallo: lines fehlt (ein bis zwei Zeilen)'],
+ ['Knoten mit drei Zeilen',R=>{gIn(R).knoten.hallo.lines=['T|a','T|b','T|c']},'b.g: Knoten hallo: höchstens zwei Zeilen am Stück'],
+ ['Knoten, Zeile ohne Sprecher',R=>{gIn(R).knoten.hallo.lines=['Guten Tag']},'b.g: Zeile ohne gültigen Sprecher: Guten Tag'],
+ ['Knoten ohne optionen',R=>{delete gIn(R).knoten.hallo.optionen},'b.g: Knoten hallo: optionen müssen 1 bis 4 Antworten sein'],
+ ['Knoten mit fünf Antworten',R=>{gIn(R).knoten.hallo.optionen=Array.from({length:5},(_,i)=>({text:'x'+i,ende:true}))},'b.g: Knoten hallo: optionen müssen 1 bis 4 Antworten sein'],
+ ['Antwort ohne text',R=>{gIn(R).knoten.hallo.optionen[0].text=''},'b.g: Knoten hallo: Antwort Nr. 1: text fehlt'],
+ ['Antwort mit weiter und ende',R=>{gIn(R).knoten.hallo.optionen[0].ende=true},'b.g: Knoten hallo: Antwort Nr. 1: genau eines von weiter und ende:true'],
+ ['Antwort ohne weiter und ende',R=>{delete gIn(R).knoten.hallo.optionen[1].ende},'b.g: Knoten hallo: Antwort Nr. 2: genau eines von weiter und ende:true'],
+ ['weiter nennt unbekannten Knoten',R=>{gIn(R).knoten.hallo.optionen[0].weiter='nirgends'},'b.g: Knoten hallo: Antwort Nr. 1: weiter nennt unbekannten Knoten nirgends'],
+ ['braucht der Antwort keine Liste',R=>{gIn(R).knoten.hallo.optionen[0].braucht='offen'},'b.g: Knoten hallo: Antwort Nr. 1: braucht muss eine Liste von Flaggen sein'],
+ ['nicht der Antwort mit Zahl',R=>{gIn(R).knoten.hallo.optionen[0].nicht=[5]},'b.g: Knoten hallo: Antwort Nr. 1: nicht muss eine Liste von Flaggen sein'],
+ ['setzt keine Liste',R=>{gIn(R).knoten.buch.optionen[0].setzt='bekannt'},'b.g: Knoten buch: Antwort Nr. 1: setzt muss eine Liste von Flaggen sein'],
+ ['gibt kein Text',R=>{gIn(R).knoten.buch.optionen[0].gibt=5},'b.g: Knoten buch: Antwort Nr. 1: gibt muss ein Text sein'],
+ ['alle Antworten bedingt',R=>{for(const a of gIn(R).knoten.hallo.optionen)a.braucht=['offen']},'b.g: Knoten hallo: braucht eine Antwort ohne Bedingung'],
+ ['Knoten, den kein start erreicht',R=>{gIn(R).knoten.weg={lines:['T|x'],optionen:[{text:'ok',ende:true}]}},'b.g: Knoten weg ist von keinem start erreichbar'],
+ ['unbekannte Flagge in einer Antwort',R=>{gIn(R).knoten.hallo.optionen[0].braucht=['gibt_es_nicht']},'b.g: unbekannte Flagge gibt_es_nicht'],
+ ['unbekannte Flagge im start',R=>{gIn(R).start[0].wenn=['gibt_es_nicht']},'b.g: unbekannte Flagge gibt_es_nicht'],
+ ['wissen kein Text',R=>{gIn(R).knoten.buch.wissen=5},'b.g: Knoten buch: wissen muss ein Text sein'],
+ ['verweis ohne wissen',R=>{delete gIn(R).knoten.buch.wissen},'b.g: Knoten buch: verweis braucht wissen'],
+ ['verweis ohne Rätsel mit klaert',R=>{delete R.b.orte.find(o=>o.id==='raetsel').klaert},'b.g: Knoten buch: verweis, aber kein Rätsel mit klaert hoffmann'],
+ ['klaert nennt Wissen aus einem Knoten nicht',R=>{R.b.orte.find(o=>o.id==='raetsel').klaert=['hoffmann','anderes']},'b.raetsel: klaert nennt unbekanntes Wissen anderes'],
+];
+
+test('prüfen: ein gültiges Gespräch ergibt keine Fehler; seine Antworten zählen nicht als gesprochene Texte',()=>{
+  const R=gespraechsWelt();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  const t=PRUEFUNG.texte(R.b);
+  for(const s of['Guten Tag!','Schön, dass du wieder da bist.','Nussknacker.','Von Hoffmann.','Steht im Notizbuch.'])assert.ok(t.includes(s),'fehlt: '+s);
+  assert.ok(!t.includes('Was lesen Sie?'));
+});
+for(const[wer,aendere,meldung]of GESPRAECHSFAELLE)test('prüfen: '+wer,()=>{
+  const R=gespraechsWelt();aendere(R);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+
+test('prüfen: die Flagge einer Antwort (setzt) und ihr Gegenstand (gibt) sind gültige Quellen',()=>{
+  const R=gespraechsWelt();
+  R.b.orte.push({id:'tuer2',art:'ausgang',x:1,y:1,cap:'T2',ziel:['a','von_b'],braucht:['bekannt'],mit:'zettel',sperrgrund:'P|Zu.'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
+
+test('Suchlauf: ein Weg, der ein Gespräch braucht (Flagge und Wissen auf dem Pfad), ist lösbar',()=>{
+  const R=gespraechsWelt();
+  R.b.orte.push({id:'tuer2',art:'ausgang',x:1,y:1,cap:'T2',ziel:['a','von_b'],braucht:['bekannt','gelernt:hoffmann'],sperrgrund:'P|Zu.'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+});
+
+test('Suchlauf: eine Antwort, die erst nach einer anderen sichtbar wird, ist erreichbar',()=>{
+  const R=gespraechsWelt();
+  gIn(R).knoten.hallo.optionen.splice(1,0,{text:'Zweite Frage',braucht:['bekannt'],setzt:['zweite'],ende:true});
+  R.b.orte.push({id:'tuer2',art:'ausgang',x:1,y:1,cap:'T2',ziel:['a','von_b'],braucht:['zweite'],sperrgrund:'P|Zu.'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  assert.deepEqual(PRUEFUNG.loesbar(R,KOMBI,START,ziel).nie,[]);
+});
+
+test('Suchlauf: ein Gegenstand aus einem Gespräch kommt nicht wieder, wenn eine Kombination ihn verbraucht',()=>{
+  const bild=(id,o)=>({id,x:10,y:50,cap:id,...o});
+  const R={
+    a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[
+      bild('g',{art:'gespraech',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hier.'],optionen:[{text:'Nimm',gibt:'zettel',ende:true},{text:'Tschüs',ende:true}]}}}),
+      bild('muenze',{art:'gegenstand',gibt:'muenze',lines:['E|Eine Münze.']}),
+      bild('tor',{art:'ausgang',mit:'zettel',ziel:['b','e'],sperrgrund:'P|Zu.'})]},
+    b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[bild('da',{art:'ansehen',lines:['E|Geschafft.']})]}};
+  const K=[{a:'zettel',b:'muenze',ergibt:'bonbon',lines:['E|Gekaut.'],hinweise:['P|1','P|2','P|3']}];
+  const S={raum:'a',eingang:'start'};
+  assert.deepEqual(PRUEFUNG.pruefen(R,K,S),[]);
+  const r=PRUEFUNG.loesbar(R,K,S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.ok(r.sackgassen.length>0,'die Falle (Zettel gekaut) muss eine Sackgasse sein');
+});
