@@ -44,7 +44,7 @@ Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzä
 - Einsprechen der neuen Prototyp-Texte, sobald sie freigegeben sind (Räume haben `fertig:false`).
 - Vollständige Barrierefreiheitsprüfung.
 - Lizenzbedingungen von Artlist für die Weitergabe der KI-Stimmen und -Bilder prüfen.
-- Inhalte mit den Unterrichtsmaterialien abgleichen (lagen nicht vor).
+- Inhalte mit den Arbeitsblättern der Klasse abgleichen (liegen nicht vor). Die Titel der acht Lehreinheiten, Lernziele und die Faktenrecherche stehen im claude.ai-Doc „Konzept: Tschaikowsky und der Nussknacker – Musik-Abenteuer“ (https://claude.ai/artifact/E1nSJYShQnGeDt8wWhGMib) und sind in `docs/superpowers/specs/2026-12-14-drehbuch-geruest.md` übernommen.
 - Das private claude.ai-Artifact hat den Stand vor der Geschichte.
 
 ## Testen
