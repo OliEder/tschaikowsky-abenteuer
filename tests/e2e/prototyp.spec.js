@@ -195,3 +195,55 @@ test.describe('Spielstand aus dem Speicher', () => {
   }
 });
 
+test.describe('Karte', () => {
+  test('die Karte sperrt die Seite dahinter und gibt sie danach wieder frei', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'zum_theater').click();
+    await page.locator('#kgo').waitFor();
+    await expect(page.locator('.play')).toHaveAttribute('inert', '');
+    await expect(page.locator('.ov2')).toHaveAttribute('aria-modal', 'true');
+    // Der Fokus kommt nicht hinter die Karte (dort liegen Zurück-Pfeil, Vorlesen, Orte)
+    for (let i = 0; i < 4; i++) {
+      await page.keyboard.press('Tab');
+      expect(await page.evaluate(() => !!document.activeElement.closest('.play')), 'Tab ' + (i + 1)).toBe(false);
+    }
+    await expect(page.locator('.ov2')).toHaveCount(1);
+    // Weiter zum Theater
+    await page.locator('#kgo').click();
+    await expect(titel(page)).toContainText('Theaterbüro');
+    await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
+    await expect(page.locator('.ov2')).toHaveCount(0);
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+  });
+
+  test('die Karte räumt sich weg, wenn das Spiel verlassen wird', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'zum_theater').click();
+    await page.locator('#kgo').waitFor();
+    await page.evaluate(() => draw()); // wie die Zurück-Taste im Kopf
+    await expect(page.locator('.ov2')).toHaveCount(0, { timeout: 2000 });
+    await expect(page.locator('#weltgo')).toBeVisible();
+    // Der Spielstand wurde schon beim Antippen des Ausgangs gespeichert: es geht im Theaterbüro weiter.
+    await page.locator('#weltgo').click();
+    await expect(titel(page)).toContainText('Theaterbüro');
+    await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+  });
+
+  test.describe('mit Bewegung', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+    test('auch mitten in der Fahrt: Zurück räumt die Karte weg', async ({ page }) => {
+      await neuesSpiel(page);
+      await ort(page, 'zum_theater').dispatchEvent('click');
+      await page.locator('#kgo').waitFor();
+      await page.locator('#kgo').click();
+      await page.waitForTimeout(300);
+      await page.evaluate(() => draw());
+      await expect(page.locator('.ov2')).toHaveCount(0, { timeout: 2000 });
+      await expect(page.locator('#weltgo')).toBeVisible();
+    });
+  });
+});
+

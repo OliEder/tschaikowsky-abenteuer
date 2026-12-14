@@ -170,13 +170,20 @@ function karte(von,nach,fertig){
   ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Karte');
   const pin=([x,y,name],id)=>`<g class="pin${id===pn?' ziel':''}" transform="translate(${x} ${y})"><circle r="3.2"/><text y="-5.5" text-anchor="middle">${esc(name)}</text></g>`;
   setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><polyline class="kpfad" points="${KARTE.pfad.map(p=>p.join(',')).join(' ')}"/>${Object.entries(KARTE.punkte).map(([id,p])=>pin(p,id)).join('')}<g id="kmarke" transform="translate(${pts[0][0]} ${pts[0][1]})"><circle r="2.4"/></g></svg><button class="btn" id="kgo">➜ Weiter zu: ${esc(KARTE.punkte[pn][2])}</button></div>`);
+  /* Solange die Karte offen ist, ist die Seite dahinter gesperrt (kein Tab-Fokus, keine Klicks). */
+  ov.setAttribute('aria-modal','true');
+  const play=$('.play');if(play)play.inert=true;
   document.body.appendChild(ov);
   const g=gen;
+  let wache=0;
+  const weg=()=>{clearInterval(wache);ov.remove();if(play)play.inert=false};
+  /* Wächter: Wird das Spiel verlassen (gen ändert sich) oder die Karte aus dem Dokument genommen, räumt er auf. */
+  wache=setInterval(()=>{if(g!==gen||!ov.isConnected)weg()},250);
   $('#kgo').focus();
   $('#kgo').onclick=()=>{
     $('#kgo').disabled=true;
     animiere(pts,38,(x,y)=>{const m=$('#kmarke');if(m)m.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)},
-      ()=>{ov.remove();if(g===gen)fertig()})};}
+      ()=>{weg();if(g===gen)fertig()})};}
 
 /* Pip: nächste Hinweisstufe */
 function pipFragt(){
