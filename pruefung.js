@@ -118,6 +118,11 @@ function pruefeOrt(k,o){
   for(const n of['gibt','flagge','blatt','mit'])if(o[n]!==undefined&&!text(o[n]))fe(n+' muss ein Text sein');
   if(o.braucht!==undefined&&!(Array.isArray(o.braucht)&&o.braucht.every(text)))fe('braucht muss eine Liste von Flaggen sein');
   if(Array.isArray(o.hinweise)&&o.hinweise.length!==3)fe('Hinweise brauchen genau 3 Stufen');
+  if(o.irre!==undefined){ // Pips Irrweg: das Ziel (ort im selben Raum) prüft pruefeVerweise
+    const ir=o.irre;
+    if(!(obj(ir)&&text(ir.text)&&text(ir.gestaendnis)&&text(ir.ort)))fe('irre braucht text, gestaendnis und ort');
+    else zl.push(ir.text,ir.gestaendnis);
+    if(!Array.isArray(o.hinweise))fe('irre braucht hinweise')}
   if((o.mit||(o.braucht&&o.braucht.length))&&o.sperrgrund===undefined)fe('braucht einen sperrgrund, weil er mit/braucht hat');
   if(o.sperrgrund!==undefined)zl.push(o.sperrgrund);
   const mitZustand=['ansehen','figur'].includes(o.art)&&WELT.zustand(o);
@@ -143,7 +148,7 @@ function pruefeVerweise(R,K,extra={}){
   /* gelernt:<wissen> setzt gelesen() nach einer Reaktion oder einem Knoten mit wissen, geklaert:<wissen> ein Rätsel mit klaert, setzt eine Antwort im Gespräch */
   const gibt=new Set([...orte.map(([,o])=>o.gibt),...orte.flatMap(([,o])=>antworten(o).map(a=>a.gibt)),...ks.map(c=>c.ergibt)].filter(Boolean)),
     flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text))),...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w)]);
-  for(const[,o,k]of orte){
+  for(const[rid,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
     if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
@@ -153,6 +158,9 @@ function pruefeVerweise(R,K,extra={}){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
     for(const r of reaktionen(o))if(r.verweis!==undefined&&text(r.wissen)&&!klaert.has(r.wissen))f.push(k+': Reaktion '+r.id+': verweis, aber kein Rätsel mit klaert '+r.wissen);
+    if(obj(o.irre)&&text(o.irre.ort)){
+      if(o.irre.ort===o.id)f.push(k+': irre darf nicht auf den eigenen Ort zeigen');
+      else if(!liste(R[rid].orte).some(x=>obj(x)&&x.id===o.irre.ort))f.push(k+': irre nennt unbekannten Ort '+o.irre.ort)}
     if(o.mit&&!gibt.has(o.mit))f.push(k+': unbekannter Gegenstand '+o.mit)}
   for(const c of ks)if(!gibt.has(c.a)||!gibt.has(c.b))f.push('Kombination '+c.a+'+'+c.b+': unbekannter Gegenstand');
   return f}

@@ -606,3 +606,25 @@ test('Suchlauf: die Sackgassen führen auch Flaggen auf, die in keiner Bedingung
   const r=PRUEFUNG.loesbar(R,[],S,()=>false); // Ziel nie erreicht: jeder Zustand ist eine Sackgasse
   assert.deepEqual(r.sackgassen,[{raum:'a',tasche:[],flaggen:[]},{raum:'a',tasche:['muenze'],flaggen:['frei']}]);
 });
+
+/* K10 irre */
+const irreOk=()=>{const R=welt();R.a.orte[0].irre={text:'P|Schau mal an der Tür!',ort:'tuer',gestaendnis:'P|Das war ein Scherz.'};return R};
+const IRREFAELLE=[
+  ['irre ohne Geständnis',R=>{delete R.a.orte[0].irre.gestaendnis},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre ohne Ort',R=>{delete R.a.orte[0].irre.ort},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre ohne Text',R=>{R.a.orte[0].irre.text=' '},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre kein Objekt',R=>{R.a.orte[0].irre='Schau mal an der Tür!'},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre null',R=>{R.a.orte[0].irre=null},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre ohne Hinweise',R=>{delete R.a.orte[0].hinweise},'a.dose: irre braucht hinweise'],
+  ['irre mit Zeile ohne Sprecher',R=>{R.a.orte[0].irre.text='Schau mal!'},'a.dose: Zeile ohne gültigen Sprecher: Schau mal!'],
+  ['irre mit Geständnis ohne Sprecher',R=>{R.a.orte[0].irre.gestaendnis='Scherz.'},'a.dose: Zeile ohne gültigen Sprecher: Scherz.'],
+  ['irre zeigt auf einen unbekannten Ort',R=>{R.a.orte[0].irre.ort='nirgends'},'a.dose: irre nennt unbekannten Ort nirgends'],
+  ['irre zeigt auf einen Ort in einem anderen Raum',R=>{R.a.orte[0].irre.ort='zurueck'},'a.dose: irre nennt unbekannten Ort zurueck'],
+  ['irre zeigt auf den eigenen Ort',R=>{R.a.orte[0].irre.ort='dose'},'a.dose: irre darf nicht auf den eigenen Ort zeigen']];
+test('prüfen: ein gültiger Irrweg ergibt keine Fehler',()=>{assert.deepEqual(PRUEFUNG.pruefen(irreOk(),KOMBI,START),[])});
+for(const[wer,aendere,meldung]of IRREFAELLE)test('prüfen: '+wer,()=>{const R=irreOk();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+test('prüfen: eine Lücke in orte macht beim Irrweg keinen Absturz',()=>{const R=irreOk();R.a.orte.push(null);assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),['a.#3: Ort ist kein Objekt'])});
+test('texte: Irrweg und Geständnis sind gesprochene Sätze, die eine Aufnahme brauchen',()=>{
+  const t=PRUEFUNG.texte(irreOk().a);
+  assert.ok(t.includes('Schau mal an der Tür!')&&t.includes('Das war ein Scherz.'),t.join('|'));
+});

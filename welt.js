@@ -12,6 +12,7 @@
    Das Ergebnis eines Ausgangs trägt gibt und blatt nicht, die Ansicht vergleicht dafür die Tasche.
    hinweis zählt bei jedem Aufruf die Stufe weiter, also genau einmal pro Antippen von Pip aufrufen; stufe im Ergebnis zählt ab 0.
    hinweis betrachtet nur den aktuellen Raum. Kombinationshinweise haben Vorrang vor Ort-Hinweisen.
+   irre:{text,ort,gestaendnis} an einem Ort mit hinweise: hinweis führt mit Chance 0,2 (zufall, Standard Math.random) auf den ersten beiden der drei Stufen zu ort im selben Raum (Ergebnis irre:true, ort), höchstens einmal je Sperre; beim nächsten Aufruf folgt das gestaendnis.
    Ein offener Ort ist ein Ort, der nicht erledigt ist; die Reihenfolge von orte bestimmt, welcher zuerst einen Hinweis bekommt.
    Zurückgegebene lines (auch von kombinieren) und raetsel sind Verweise in die Daten und dürfen nicht verändert werden.
    Reaktionen mit Zustand (ansehen, figur): Hat ein Ort sonst oder Reaktionen als Objekte {id,lines,wissen?,verweis?,wenn?,nicht?}, wählt ausloesen:
@@ -42,7 +43,7 @@ const WELT=(()=>{
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
-  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro].filter(Boolean);
+  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro].filter(Boolean);
   const zeilenKombi=k=>[...(k.lines||[]),...(k.hinweise||[])];
 
   /* Wirkungen eines erfolgreich ausgelösten Orts */
@@ -143,14 +144,22 @@ const WELT=(()=>{
     z.tasche=z.tasche.filter(n=>n!==a&&n!==b);if(!z.tasche.includes(e.ergibt))z.tasche.push(e.ergibt);
     return{ok:true,ergibt:e.ergibt,lines:e.lines||[]}}
 
-  /* Pip: nächste Hinweisstufe für das, was gerade offen ist. Zählt je Sperre, bleibt auf Stufe 3. */
-  function hinweis(z,R,K){
-    let h=null,kk=null;
+  /* Pip: nächste Hinweisstufe für das, was gerade offen ist. Zählt je Sperre, bleibt auf Stufe 3.
+     Ein Ort mit irre kann Pip (selten, nie auf der letzten Stufe, einmal je Sperre) in die Irre führen; beim nächsten Antippen gesteht er es.
+     Der Stand dazu steht in z.stufe['i:'+Schlüssel der Sperre]: 1 Irrweg gegeben, Geständnis offen, 2 gestanden. Ein Kombinationshinweis führt nie in die Irre. */
+  const IRRE_CHANCE=0.2;
+  function hinweis(z,R,K,zufall=Math.random){
+    let h=null,kk=null,o=null;
     const kb=K.find(k=>k.hinweise&&z.tasche.includes(k.a)&&z.tasche.includes(k.b));
     if(kb){h=kb.hinweise;kk='h:k:'+kb.a+'+'+kb.b}
-    else{const o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]);if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
+    else{o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]);if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
     if(!h)return null;
-    const n=Math.min(z.stufe[kk]||0,h.length-1);z.stufe[kk]=n+1;
+    const n=Math.min(z.stufe[kk]||0,h.length-1);
+    if(o&&o.irre){
+      const ik='i:'+kk;
+      if(z.stufe[ik]===1){z.stufe[ik]=2;return{text:o.irre.gestaendnis,stufe:n,gestaendnis:true}}
+      if(!z.stufe[ik]&&n<h.length-1&&zufall()<IRRE_CHANCE){z.stufe[ik]=1;return{text:o.irre.text,stufe:n,irre:true,ort:o.irre.ort}}}
+    z.stufe[kk]=n+1;
     return{text:h[n],stufe:n}}
 
   /* Karte: Stationen mit Wegen */

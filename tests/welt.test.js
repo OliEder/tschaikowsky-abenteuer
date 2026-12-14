@@ -532,3 +532,59 @@ test('karteWeg: gibt Kopien der Wegpunkte zurück, die Kartendaten bleiben unver
   r[1][0]=99;r[3][1]=99;
   assert.deepEqual(KT.wege[0][2],[[30,14]]);assert.deepEqual(KT.stationen.b,{name:'B',x:50,y:10,einstieg:['r2','e']});
 });
+
+/* K10 Pips Irrweg */
+const irreWelt=()=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[
+    {id:'schloss',art:'raetsel',x:10,y:50,cap:'Schloss',raetsel:{code:'?',ans:'1892'},hinweise:['P|h1','P|h2','P|h3'],irre:{text:'P|Es steht auf dem Bild!',ort:'bild',gestaendnis:'P|Das war ein Scherz.'}},
+    {id:'bild',art:'ansehen',x:40,y:50,cap:'Bild',lines:['E|Ein Bild.']}]}};
+  return{R,z:WELT.neu(R,START_A)}};
+
+test('Irrweg: selten, nie auf der letzten Stufe, mit Geständnis, je Sperre nur einmal',()=>{
+  const{R,z}=irreWelt(),h=zufall=>WELT.hinweis(z,R,[],zufall);
+  assert.deepEqual(h(()=>0.5),{text:'P|h1',stufe:0});
+  assert.deepEqual(h(()=>0.1),{text:'P|Es steht auf dem Bild!',stufe:1,irre:true,ort:'bild'});
+  assert.deepEqual(h(()=>0.1),{text:'P|Das war ein Scherz.',stufe:1,gestaendnis:true});
+  assert.deepEqual(h(()=>0.1),{text:'P|h2',stufe:1});
+  assert.deepEqual(h(()=>0.1),{text:'P|h3',stufe:2});
+});
+
+test('Irrweg: ohne irre bleibt alles wie bisher, auch bei kleinem Zufallswert',()=>{
+  const{R,z}=irreWelt();delete R.a.orte[0].irre;
+  assert.deepEqual([WELT.hinweis(z,R,[],()=>0).text,WELT.hinweis(z,R,[],()=>0).text],['P|h1','P|h2']);
+});
+
+test('Irrweg: auf der letzten Stufe nie, auch wenn vorher keiner kam',()=>{
+  const{R,z}=irreWelt(),h=zufall=>WELT.hinweis(z,R,[],zufall);
+  assert.deepEqual([h(()=>0.5).text,h(()=>0.5).text],['P|h1','P|h2']);
+  assert.deepEqual(h(()=>0),{text:'P|h3',stufe:2}); // Stufe 3 von 3: kein Irrweg, auch bei Zufallswert 0
+  assert.deepEqual(h(()=>0),{text:'P|h3',stufe:2});
+});
+
+test('Irrweg: die Chance ist 0,2, erst darunter gilt der Irrweg',()=>{
+  for(const[w,irre]of[[0.2,false],[0.19,true],[0,true],[0.99,false]]){
+    const{R,z}=irreWelt(),r=WELT.hinweis(z,R,[],()=>w);
+    assert.equal(!!r.irre,irre,'Zufallswert '+w);assert.equal(r.text,irre?'P|Es steht auf dem Bild!':'P|h1');
+    assert.equal(r.stufe,0)}
+});
+
+test('Irrweg: ein Kombinationshinweis hat Vorrang und führt nie in die Irre',()=>{
+  const{R,z}=irreWelt();z.tasche=['stein','schluessel'];
+  assert.deepEqual(WELT.hinweis(z,R,KOMBI,()=>0),{text:'P|k1',stufe:0});
+  assert.deepEqual(WELT.hinweis(z,R,[],()=>0.1),{text:'P|Es steht auf dem Bild!',stufe:0,irre:true,ort:'bild'}); // der Ort-Hinweis hat seine Stufe und seinen Irrweg für sich
+});
+
+test('Irrweg: je Sperre einmal, die nächste Sperre darf wieder in die Irre führen',()=>{
+  const{R,z}=irreWelt();
+  R.a.orte.push({id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['a','start'],hinweise:['P|t1','P|t2','P|t3'],irre:{text:'P|Hinter dem Bild!',ort:'bild',gestaendnis:'P|Das stimmte nicht.'}});
+  const h=zufall=>WELT.hinweis(z,R,[],zufall);
+  assert.equal(h(()=>0.1).irre,true);assert.equal(h(()=>0.1).gestaendnis,true);assert.equal(h(()=>0.1).irre,undefined);
+  z.erledigt['a.schloss']=true; // das Schloss ist gelöst, jetzt ist die Tür die offene Sperre
+  assert.deepEqual(h(()=>0.1),{text:'P|Hinter dem Bild!',stufe:0,irre:true,ort:'bild'});
+  assert.deepEqual(h(()=>0.1),{text:'P|Das stimmte nicht.',stufe:0,gestaendnis:true});
+});
+
+test('Irrweg: zeilenVon führt Irrweg und Geständnis als gesprochene Zeilen auf',()=>{
+  const{R}=irreWelt();
+  assert.deepEqual(WELT.zeilenVon(R.a.orte[0]).sort(),['P|Das war ein Scherz.','P|Es steht auf dem Bild!','P|h1','P|h2','P|h3']);
+});
