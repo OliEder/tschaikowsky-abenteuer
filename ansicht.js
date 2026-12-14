@@ -67,7 +67,7 @@ function zeigeRaum(){
   setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="held" transform="translate(${z.pos[0]} ${z.pos[1]})"><g id="heldk"><image href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="img/held.svg" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
   const sc=$('#sc');
   sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id)};
-  sc.onkeydown=e=>{if(W.busy)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog)
+  sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
     const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
   zeichneOrte();zeichneLeiste()}
 

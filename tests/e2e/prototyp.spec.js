@@ -322,6 +322,18 @@ test.describe('Tastatur und Fokus', () => {
     await expect(page.locator('#inv .slot')).toHaveCount(0); // der Marktstand wurde dabei nicht ausgelöst
   });
 
+  test('eine gehaltene Taste löst einen Ort nicht immer wieder aus', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'hebel').focus(); // drei Gesprächszeilen
+    // Enter gehalten: Autorepeat ist ein keydown mit repeat, ohne dazwischen liegendes keyup
+    for (let i = 0; i < 7; i++) await page.keyboard.down('Enter');
+    await page.keyboard.up('Enter');
+    // Das Gespräch ist einmal durchgelaufen (1 Auslösen + 3 Zeilen weiter) und beginnt nicht von vorn
+    await expect(talk(page)).toHaveCount(0);
+    await expect(page.locator('#p .say')).toHaveCount(0);
+    await expect(ort(page, 'hebel')).toBeFocused();
+  });
+
   test('nach dem Gespräch ist der angetippte Ort wieder im Fokus', async ({ page }) => {
     await neuesSpiel(page);
     await ort(page, 'hebel').focus();
