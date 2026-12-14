@@ -33,7 +33,8 @@ Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzä
   - Das Lehrende fehlt: Pip erzählt auf dem Weg vom Markt zum Theater etwas über Tschaikowski, oder man muss sich im klassischen Point-and-Click-Stil mit ihm unterhalten, um die nötigen Informationen zu bekommen.
   - Spieler im Anime-Stil, und am Anfang wählt man das Geschlecht des Spielers (schon früher erwähnt).
   - Mehr Entdecken statt klarer Anweisung. Ein so linearer Ablauf wird schnell langweilig.
-  - Entwurf zur Überarbeitung (Teile A und B, noch nicht freigegeben, nicht committet): `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md`. Der Anime-Spieler mit Geschlechtswahl (Teil C) folgt als eigener Entwurf.
+  - Entwurf zur Überarbeitung (Teile A und B, vom Auftraggeber bestätigt am 2026-12-14, Branch `design/ueberarbeitung`, noch nicht in `main`): `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md`. Der Anime-Spieler mit Geschlechtswahl (Teil C) folgt als eigener Entwurf.
+  - Umsetzung: Strang `kern` (Branch `strang/kern`) hat Reaktionen mit Zustand (K5) und Gespräche (K6) fertig, weitere Aufgaben stehen in `docs/arbeit/kern.md`. Plan für Prototyp 2 (Akt-1-Ausschnitt, Entwurf zur Prüfung): `docs/superpowers/plans/2026-12-14-ueberarbeitung-00-uebersicht.md` mit je einer Datei für `kern` (K7 bis K12), `ansicht` (A5 bis A10) und `medien` (M1, M2). Noch nicht begonnen: Notizbuch, Gespräche und Karte in der Ansicht (Strang `ansicht`), Klangprobe und Rendern der Melodien (Strang `medien`, braucht die Zustimmung des Auftraggebers zum Download der Klangbibliothek).
 - `main` ist lokal 43 Commits vor `origin/main`. Pushen erst nach Freigabe; der Push bringt den Prototyp über GitHub Pages live, bisher zeigt die Seite das Spiel vor dem Umbau.
 - Auf einem echten Handy testen: Ton, Drehen, Vollbild, Tempo der Dialoge.
 - Sprachaufnahmen und Klangausschnitte anhören (bisher nur technisch geprüft), besonders die Einsatzstellen von Oboe, Fagott, Trompete (nach Spektrogramm gewählt).
@@ -43,7 +44,7 @@ Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzä
 - Einsprechen der neuen Prototyp-Texte, sobald sie freigegeben sind (Räume haben `fertig:false`).
 - Vollständige Barrierefreiheitsprüfung.
 - Lizenzbedingungen von Artlist für die Weitergabe der KI-Stimmen und -Bilder prüfen.
-- Inhalte mit den Unterrichtsmaterialien abgleichen (lagen nicht vor).
+- Inhalte mit den Arbeitsblättern der Klasse abgleichen (liegen nicht vor). Die Titel der acht Lehreinheiten, Lernziele und die Faktenrecherche stehen im claude.ai-Doc „Konzept: Tschaikowsky und der Nussknacker – Musik-Abenteuer“ (https://claude.ai/artifact/E1nSJYShQnGeDt8wWhGMib) und sind in `docs/superpowers/specs/2026-12-14-drehbuch-geruest.md` übernommen.
 - Das private claude.ai-Artifact hat den Stand vor der Geschichte.
 
 ## Testen
