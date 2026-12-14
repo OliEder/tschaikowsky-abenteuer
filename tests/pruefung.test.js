@@ -425,6 +425,7 @@ const KARTENFAELLE=[
  ['Station y außerhalb',(R,E)=>{E.karte.stationen.sa.y=101},'Karte: Station sa: y muss eine Zahl von 0 bis 100 sein'],
  ['Weg falsch gebaut',(R,E)=>{E.karte.wege[0]=['sa','sb']},'Karte: Weg Nr. 1 muss [von, nach, [Wegpunkte]] sein'],
  ['stationen, wege und raumStation fehlen',(R,E)=>{E.karte={}},'Karte: stationen, wege und raumStation fehlen'],
+ ['Wegpunkt mit Lücke',(R,E)=>{E.karte.wege[0][2]=[[70,40],,[80,40]]},'Karte: Weg sa-sb: Wegpunkt 2 muss [x,y] im Bereich sein'],
  ['einstieg im Raum einer anderen Station',(R,E)=>{E.karte.stationen.sa.einstieg=['b','tuer']},'Karte: Station sa: einstieg b.tuer gehört laut raumStation zu sb'],
 ];
 test('prüfen: eine gültige Karte und Ausgänge mit ziel karte ergeben keine Fehler',()=>{
@@ -467,6 +468,13 @@ test('Suchlauf: Obergrenze max gilt auch mit Karte, auch max 0',()=>{
   assert.equal(PRUEFUNG.loesbar(R,[],S,imB,{karte,max:2}).loesbar,true); // genau zwei Zustände
 });
 
+test('Suchlauf: ein ungültiges max wirft, statt still auf 50000 zu fallen',()=>{
+  const{R,S,karte}=karteSuche();
+  for(const max of[-1,NaN,'5',-Infinity])for(const opt of[max,{karte,max}])
+    assert.throws(()=>PRUEFUNG.loesbar(R,[],S,imB,opt),/^Error: loesbar: max muss eine Zahl ab 0 sein$/,String(max));
+  assert.equal(PRUEFUNG.loesbar(R,[],S,imB,{karte,max:Infinity}).loesbar,true);
+});
+
 test('Suchlauf: opt null, undefined und ein Objekt ohne Angaben rechnen mit 50000 und ohne Karte',()=>{
   const{R,S}=karteSuche();
   for(const opt of[null,undefined,{}]){
@@ -487,8 +495,15 @@ test('prüfen: die Erreichbarkeit der Stationen wird auch bei anderen Kartenfehl
   hat(f,'Karte: Station sb: name fehlt');hat(f,'Karte: Station sc ist von sa aus nicht erreichbar');
 });
 
+test('prüfen: die Erreichbarkeit wird auch geprüft, wenn ein Raum zu keiner Station gehört',()=>{
+  const E={karte:karteT()};
+  delete E.karte.raumStation.b;E.karte.stationen.sc={name:'C',x:5,y:5,einstieg:['a','start']};
+  const f=PRUEFUNG.pruefen(mitKarte(),KOMBI,START,E);
+  hat(f,'Karte: Raum b gehört zu keiner Station');hat(f,'Karte: Station sc ist von sa aus nicht erreichbar');
+});
+
 test('prüfen: bei ungültigen Wegen gibt es keine Folgemeldung zur Erreichbarkeit und keinen Absturz',()=>{
-  for(const[wer,aendere]of[['unbekannte Station',E=>{E.karte.wege[0][1]='sx'}],['Wegpunkt außerhalb',E=>{E.karte.wege[0][2]=[[200,40]]}],['falsch gebaut',E=>{E.karte.wege[0]=['sa','sb']}],['Station kein Objekt',E=>{E.karte.stationen.sa=null}]]){
+  for(const[wer,aendere]of[['unbekannte Station',E=>{E.karte.wege[0][1]='sx'}],['Wegpunkt außerhalb',E=>{E.karte.wege[0][2]=[[200,40]]}],['Wegpunkt mit Lücke',E=>{E.karte.wege[0][2]=[[70,40],,[80,40]]}],['falsch gebaut',E=>{E.karte.wege[0]=['sa','sb']}],['Station kein Objekt',E=>{E.karte.stationen.sa=null}]]){
     const E={karte:karteT()};aendere(E);
     const f=PRUEFUNG.pruefen(mitKarte(),KOMBI,START,E);
     assert.ok(f.length&&!f.some(m=>m.includes('nicht erreichbar')),wer+'\n'+f.join('\n'))}

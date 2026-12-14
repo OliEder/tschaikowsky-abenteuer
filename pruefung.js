@@ -187,12 +187,12 @@ function pruefeKarte(K,R){
     if(!(Array.isArray(w)&&w.length===3&&Array.isArray(w[2])))return fe('Weg Nr. '+(i+1)+' muss [von, nach, [Wegpunkte]] sein');
     const[a,b,via]=w,m=t=>fe('Weg '+a+'-'+b+': '+t);
     for(const s of[a,b])if(!hat(K.stationen,s))m('unbekannte Station '+s);
-    via.forEach((p,j)=>{if(!punkt(p))m('Wegpunkt '+(j+1)+' muss [x,y] im Bereich sein')})});
+    Array.from(via).forEach((p,j)=>{if(!punkt(p))m('Wegpunkt '+(j+1)+' muss [x,y] im Bereich sein')})}); // Array.from macht Lücken ([a,,b]) sichtbar, forEach würde sie überspringen
+  const wegeGueltig=f.length===vorWegen&&Object.values(K.stationen).every(obj); // sonst kann karteWeg nicht rechnen (die Fehler sind schon gemeldet); raumStation liest es nicht
   for(const[raum,s]of Object.entries(K.raumStation)){
     if(!hat(R,raum))fe('raumStation nennt unbekannten Raum '+raum);
     if(!hat(K.stationen,s))fe('raumStation nennt unbekannte Station '+s)}
   for(const raum of Object.keys(R))if(!hat(K.raumStation,raum))fe('Raum '+raum+' gehört zu keiner Station');
-  const wegeGueltig=f.length===vorWegen&&Object.values(K.stationen).every(obj); // sonst kann karteWeg nicht rechnen, die Fehler sind schon gemeldet
   if(ids.length&&wegeGueltig)for(const id of ids)if(!WELT.karteWeg(K,ids[0],id))fe('Station '+id+' ist von '+ids[0]+' aus nicht erreichbar');
   return f}
 
@@ -262,7 +262,9 @@ function schritte(z,kz,R,K,wichtig,erreicht,karte){
    opt: eine Zahl ist die Obergrenze max der Zustände, ein Objekt {max,karte} gibt zusätzlich die Karte an (der Suchlauf reist dann über sie); ohne Angabe gilt max 50000.
    Mehr als max Zustände: Fehler, nie ein Ergebnis. nie: Orte, die in keinem erreichten Zustand auslösbar waren. */
 function loesbar(R,K,start,ziel,opt=50000){
-  const an=opt!==null&&typeof opt==='object'?opt:{max:opt},max=typeof an.max==='number'&&an.max>=0?an.max:50000,karte=an.karte||null;
+  const an=opt!==null&&typeof opt==='object'?opt:{max:opt},karte=an.karte||null;
+  if(an.max!==undefined&&an.max!==null&&!(typeof an.max==='number'&&an.max>=0))throw new Error('loesbar: max muss eine Zahl ab 0 sein');
+  const max=an.max==null?50000:an.max;
   const orte=Object.entries(R).flatMap(([rid,r])=>r.orte.map(o=>[WELT.key(rid,o.id),o]));
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
   for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')
