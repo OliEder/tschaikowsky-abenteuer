@@ -1,6 +1,6 @@
 /* Tests der Lauf-Geometrie in ansicht.js (rein, ohne Browser). */
 const test=require('node:test'),assert=require('node:assert/strict');
-const{naechster,pfad,laenge,punktBei}=require('../ansicht.js');
+const{naechster,pfad,laenge,punktBei,notenbild}=require('../ansicht.js');
 const weg=[[0,0],[10,0],[10,10]];
 const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' ≠ '+b);
 
@@ -43,4 +43,23 @@ test('punktBei: Strecke vor dem Anfang und hinter dem Ende wird geklammert',()=>
   assert.deepEqual(punktBei(p,-3).slice(0,2),[0,0]);
   assert.deepEqual(punktBei(p,99).slice(0,2),[10,10]);
   assert.equal(punktBei(p,99)[2],null);
+});
+
+test('notenbild: fünf Linien, Köpfe, Hilfslinien, Stiele und Taktzahlen',()=>{
+  const s=notenbild([['e4',2],['c4',2],['g5',4],['a5',8]],'4/4');
+  assert.equal((s.match(/class="ls"/g)||[]).length,5);
+  assert.equal((s.match(/class="n"/g)||[]).length,2);
+  assert.equal((s.match(/class="n offen"/g)||[]).length,2);
+  assert.equal((s.match(/class="hl"/g)||[]).length,2);   // c4 darunter, a5 darüber
+  assert.equal((s.match(/class="st"/g)||[]).length,3);   // die ganze Note hat keinen Stiel
+  assert.ok(s.startsWith('<svg')&&s.includes('>4<'));
+});
+test('notenbild: Vorzeichen, Punkt und Fähnchen',()=>{
+  const s=notenbild([['f#4',1],['bb4',3],['d5',2],['e5',2]],'3/4');
+  assert.ok(s.includes('♯')&&s.includes('♭'));
+  assert.equal((s.match(/class="pk"/g)||[]).length,1);
+  assert.equal((s.match(/class="fl"/g)||[]).length,1);
+});
+test('notenbild: ein ungültiger Ton wirft',()=>{
+  assert.throws(()=>notenbild([['h5',2]],'4/4'),/Ungültiger Ton/);
 });

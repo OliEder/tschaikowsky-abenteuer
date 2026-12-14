@@ -29,6 +29,31 @@ function punktBei(pts,d){
   const s=strecke(pts,i),u=s?Math.max(0,Math.min(1,(d-acc)/s)):1,a=pts[i-1],b=pts[i];
   return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[0]<a[0]?true:b[0]>a[0]?false:null]}
 
+/* ---------- Notenbild (rein, in Node testbar) ---------- */
+/* Ton → Stufe auf dem Fünfliniensystem: e4 (untere Linie) ist 0, jede Linie und jeder Zwischenraum zählt eine Stufe. */
+const TONSTUFE={c:0,d:1,e:2,f:3,g:4,a:5,b:6};
+function tonStufe(ton){
+  const m=typeof ton==='string'?ton.match(/^([a-g])([#b]?)(\d)$/):null;
+  if(!m)throw new Error('Ungültiger Ton: '+ton);
+  return{stufe:+m[3]*7+TONSTUFE[m[1]]-30,vorzeichen:m[2]}}
+/* noten: [[Ton, Dauer in Achteln]], takt: '4/4'. Rückgabe: SVG als Text. */
+function notenbild(noten,takt){
+  const A=3,Y0=26,X0=22,DX=13,breite=X0+noten.length*DX+4,y=s=>Y0-s*A/2;
+  const[zaehler,nenner]=String(takt).split('/').map(n=>parseInt(n,10)||0);
+  let svg=`<svg class="noten" viewBox="0 0 ${breite} 40" role="img" aria-label="Notenbild, Takt ${zaehler} Viertel von ${nenner}">`;
+  for(let i=0;i<5;i++)svg+=`<line class="ls" x1="2" x2="${breite-2}" y1="${y(i*2)}" y2="${y(i*2)}"/>`;
+  svg+=`<text class="tk" x="9" y="${y(6)+2}" text-anchor="middle">${zaehler}</text><text class="tk" x="9" y="${y(2)+2}" text-anchor="middle">${nenner}</text>`;
+  noten.forEach(([ton,d],i)=>{
+    const{stufe,vorzeichen}=tonStufe(ton),x=X0+i*DX,yy=y(stufe),offen=d>=4,runter=stufe>=4;
+    if(vorzeichen)svg+=`<text class="vz" x="${x-6}" y="${yy+1.6}" text-anchor="middle">${vorzeichen==='#'?'♯':'♭'}</text>`;
+    for(let s=-2;s>=stufe;s-=2)svg+=`<line class="hl" x1="${x-4}" x2="${x+4}" y1="${y(s)}" y2="${y(s)}"/>`;
+    for(let s=10;s<=stufe;s+=2)svg+=`<line class="hl" x1="${x-4}" x2="${x+4}" y1="${y(s)}" y2="${y(s)}"/>`;
+    svg+=`<ellipse class="n${offen?' offen':''}" cx="${x}" cy="${yy}" rx="2.4" ry="1.7" transform="rotate(-20 ${x} ${yy})"/>`;
+    if(d<8)svg+=runter?`<line class="st" x1="${x-2.3}" x2="${x-2.3}" y1="${yy}" y2="${yy+9}"/>`:`<line class="st" x1="${x+2.3}" x2="${x+2.3}" y1="${yy}" y2="${yy-9}"/>`;
+    if(d===1)svg+=runter?`<line class="fl" x1="${x-2.3}" y1="${yy+9}" x2="${x+1}" y2="${yy+5.5}"/>`:`<line class="fl" x1="${x+2.3}" y1="${yy-9}" x2="${x+5.5}" y2="${yy-5.5}"/>`;
+    if(d===3||d===6)svg+=`<circle class="pk" cx="${x+4.6}" cy="${stufe%2===0?yy-1.5:yy}" r=".7"/>`});
+  return svg+'</svg>'}
+
 /* ---------- Darstellung ---------- */
 const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
 let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand, zuletzt: zuletzt angetippter Ort}
@@ -217,4 +242,4 @@ function pruefeEnde(){
     z.flaggen.ende_gezeigt=true;speichere();
     return sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
-if(typeof module!=='undefined')module.exports={naechster,pfad,laenge,punktBei};
+if(typeof module!=='undefined')module.exports={naechster,pfad,laenge,punktBei,notenbild};
