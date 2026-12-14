@@ -463,3 +463,43 @@ test('Gespräch: ohne verweis-Zeilen wiederholt sich der Knoten nach dem Lesen',
   const w=WELT.knoten(z,R,'g','buch');
   assert.deepEqual([w.lines.length,w.wissen,w.wiederholt],[2,null,true]);
 });
+
+/* K7 Karte */
+const KT={stationen:{a:{name:'A',x:10,y:10,einstieg:['r1','e']},b:{name:'B',x:50,y:10,einstieg:['r2','e']},c:{name:'C',x:90,y:10,einstieg:['r3','e']},d:{name:'D',x:90,y:60,einstieg:['r3','e']}},
+  wege:[['a','b',[[30,14]]],['b','c',[]],['c','d',[[96,30],[92,45]]]],raumStation:{r1:'a',r2:'b',r3:'c'}};
+const kartenWelt=()=>{
+  const raum=p=>({titel:'R',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{e:p},orte:[]});
+  const R={r1:raum([5,50]),r2:raum([6,50]),r3:raum([7,50])};
+  R.r1.orte.push({id:'raus',art:'ausgang',x:90,y:50,cap:'Hinaus',darstellung:'karte',ziel:'karte'});
+  return R};
+
+test('karteWeg: kürzester Weg über die Wegpunkte, in beide Richtungen',()=>{
+  assert.deepEqual(WELT.karteWeg(KT,'a','d'),[[10,10],[30,14],[50,10],[90,10],[96,30],[92,45],[90,60]]);
+  assert.deepEqual(WELT.karteWeg(KT,'d','a'),[[90,60],[92,45],[96,30],[90,10],[50,10],[30,14],[10,10]]);
+  assert.deepEqual(WELT.karteWeg(KT,'b','b'),[[50,10]]);
+});
+
+test('karteWeg: unbekannte oder nicht verbundene Station gibt null',()=>{
+  assert.equal(WELT.karteWeg(KT,'a','x'),null);
+  assert.equal(WELT.karteWeg(KT,'constructor','a'),null);
+  assert.equal(WELT.karteWeg({...KT,wege:[]},'a','b'),null);
+});
+
+test('stationVon: Station eines Raums, sonst null',()=>{
+  assert.equal(WELT.stationVon(KT,'r2'),'b');
+  assert.equal(WELT.stationVon(KT,'zz'),null);
+  assert.equal(WELT.stationVon(KT,'constructor'),null);
+});
+
+test('Ausgang mit ziel karte: meldet die Karte und ändert den Raum nicht',()=>{
+  const R=kartenWelt(),z=WELT.neu(R,{raum:'r1',eingang:'e'});
+  assert.deepEqual(WELT.ausloesen(z,R,'raus'),{art:'karte',von:'r1'});
+  assert.equal(z.raum,'r1');
+});
+
+test('reise: Raum und Position am Einstieg der Station, eine unbekannte Station ändert nichts',()=>{
+  const R=kartenWelt(),z=WELT.neu(R,{raum:'r1',eingang:'e'});
+  assert.deepEqual(WELT.reise(z,R,KT,'b'),{ok:true,raum:'r2',eingang:'e'});
+  assert.equal(z.raum,'r2');assert.deepEqual(z.pos,[6,50]);
+  assert.deepEqual(WELT.reise(z,R,KT,'x'),{ok:false});assert.equal(z.raum,'r2');
+});

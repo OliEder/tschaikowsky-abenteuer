@@ -405,3 +405,38 @@ test('Suchlauf: ein Gegenstand aus einem Gespräch kommt nicht wieder, wenn eine
   const r=PRUEFUNG.loesbar(R,K,S,z=>z.raum==='b');
   assert.equal(r.loesbar,true);assert.ok(r.sackgassen.length>0,'die Falle (Zettel gekaut) muss eine Sackgasse sein');
 });
+
+/* K7 Karte */
+const karteT=()=>({stationen:{sa:{name:'Anfang',x:20,y:50,einstieg:['a','start']},sb:{name:'Ende',x:120,y:50,einstieg:['b','tuer']}},wege:[['sa','sb',[[70,40]]]],raumStation:{a:'sa',b:'sb'}});
+const mitKarte=()=>{const R=welt();R.a.orte.push({id:'karte',art:'ausgang',x:50,y:20,cap:'Karte',darstellung:'karte',ziel:'karte'});return R};
+const KARTENFAELLE=[
+ ['Ausgang karte ohne Karte',(R,E)=>{delete E.karte},'a.karte: ziel karte, aber keine Karte übergeben'],
+ ['Station ohne name',(R,E)=>{E.karte.stationen.sa.name=''},'Karte: Station sa: name fehlt'],
+ ['Station x außerhalb',(R,E)=>{E.karte.stationen.sa.x=161},'Karte: Station sa: x muss eine Zahl von 0 bis 160 sein'],
+ ['einstieg mit unbekanntem Raum',(R,E)=>{E.karte.stationen.sa.einstieg=['zz','start']},'Karte: Station sa: einstieg zz.start fehlt'],
+ ['einstieg mit unbekanntem Eingang',(R,E)=>{E.karte.stationen.sa.einstieg=['a','nirgends']},'Karte: Station sa: einstieg a.nirgends fehlt'],
+ ['Weg nennt unbekannte Station',(R,E)=>{E.karte.wege[0][1]='sx'},'Karte: Weg sa-sx: unbekannte Station sx'],
+ ['Wegpunkt außerhalb',(R,E)=>{E.karte.wege[0][2]=[[200,40]]},'Karte: Weg sa-sb: Wegpunkt 1 muss [x,y] im Bereich sein'],
+ ['raumStation mit unbekanntem Raum',(R,E)=>{E.karte.raumStation.zz='sa'},'Karte: raumStation nennt unbekannten Raum zz'],
+ ['raumStation mit unbekannter Station',(R,E)=>{E.karte.raumStation.a='sx'},'Karte: raumStation nennt unbekannte Station sx'],
+ ['Raum ohne Station',(R,E)=>{delete E.karte.raumStation.b},'Karte: Raum b gehört zu keiner Station'],
+ ['Station ohne Verbindung',(R,E)=>{E.karte.stationen.sc={name:'C',x:5,y:5,einstieg:['a','start']}},'Karte: Station sc ist von sa aus nicht erreichbar'],
+];
+test('prüfen: eine gültige Karte und Ausgänge mit ziel karte ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(mitKarte(),KOMBI,START,{karte:karteT()}),[]);
+});
+for(const[wer,aendere,meldung]of KARTENFAELLE)test('prüfen: '+wer,()=>{
+  const R=mitKarte(),E={karte:karteT()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('Suchlauf: ein Weg über die Karte ist lösbar, ohne Karte nicht',()=>{
+  const bild=(id,o)=>({id,x:10,y:50,cap:id,...o});
+  const R={
+    a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[bild('raus',{art:'ausgang',darstellung:'karte',ziel:'karte'})]},
+    b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[bild('da',{art:'ansehen',lines:['E|Angekommen.']})]}};
+  const S={raum:'a',eingang:'start'},karte={stationen:{sa:{name:'A',x:10,y:10,einstieg:['a','start']},sb:{name:'B',x:50,y:10,einstieg:['b','e']}},wege:[['sa','sb',[]]],raumStation:{a:'sa',b:'sb'}};
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S,{karte}),[]);
+  const mit=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b',{karte});
+  assert.equal(mit.loesbar,true);assert.deepEqual(mit.nie,[]);
+  assert.equal(PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b').loesbar,false);
+});

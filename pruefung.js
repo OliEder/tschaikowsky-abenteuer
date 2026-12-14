@@ -127,7 +127,7 @@ function pruefeOrt(k,o){
   if(o.art==='figur'&&!mitZustand){const re=o.reaktionen;
     if(Array.isArray(re)&&re.length&&re.every(l=>Array.isArray(l)&&l.length))zl.push(...re.flat());else fe('Figur ohne Reaktionen (Liste nichtleerer Listen)')}
   if(o.art==='ausgang'){
-    if(!paar(o.ziel))fe('ziel fehlt oder ist kein Paar [Raum, Eingang]');
+    if(o.ziel!=='karte'&&!paar(o.ziel))fe('ziel fehlt oder ist kein Paar [Raum, Eingang] (oder "karte")');
     if(o.darstellung!==undefined&&!DARSTELLUNGEN.includes(o.darstellung))fe('unbekannte darstellung '+o.darstellung)}
   if(o.art==='raetsel'){
     if(!obj(o.raetsel))fe('Rätsel fehlt');
@@ -136,7 +136,7 @@ function pruefeOrt(k,o){
   return f}
 
 /* Verweise zwischen den Daten: Ziele, Flaggen, Gegenstände. Räume ohne orte-Liste und Orte, die kein Objekt sind, fehlen hier (siehe pruefeRaum, pruefeOrt). */
-function pruefeVerweise(R,K){
+function pruefeVerweise(R,K,extra={}){
   const f=[],orte=alle(R),ks=K.filter(obj),liste=x=>Array.isArray(x)?x:[],reaktionen=o=>liste(o.reaktionen).filter(obj);
   const knoten=o=>obj(o.knoten)?Object.entries(o.knoten).filter(([,n])=>obj(n)):[],antworten=o=>knoten(o).flatMap(([,n])=>liste(n.optionen).filter(obj));
   const wissen=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen)].filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
@@ -146,6 +146,7 @@ function pruefeVerweise(R,K){
   for(const[,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
+    if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
     for(const n of[...liste(o.braucht),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);
     for(const[kid,n]of knoten(o))if(n.verweis!==undefined&&text(n.wissen)&&!klaert.has(n.wissen))f.push(k+': Knoten '+kid+': verweis, aber kein Rätsel mit klaert '+n.wissen);
     if(o.klaert!==undefined){
@@ -169,8 +170,34 @@ function pruefeKombi(K){
     zeilen(zl,fe)});
   return f}
 
-/* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. */
-function pruefen(R,K,start){
+/* Die Karte: Stationen, Wege, Zuordnung der Räume; jede Station ist von der ersten aus erreichbar */
+function pruefeKarte(K,R){
+  const f=[],fe=m=>f.push('Karte: '+m);
+  if(!(obj(K)&&obj(K.stationen)&&Array.isArray(K.wege)&&obj(K.raumStation)))return['Karte: stationen, wege und raumStation fehlen'];
+  const ids=Object.keys(K.stationen);
+  for(const[id,s]of Object.entries(K.stationen)){
+    const m=t=>fe('Station '+id+': '+t);
+    if(!obj(s)){m('kein Objekt');continue}
+    if(!text(s.name))m('name fehlt');
+    for(const[n,max]of[['x',BREITE],['y',HOEHE]])if(!zahl(s[n],max))m(n+' muss eine Zahl von 0 bis '+max+' sein');
+    if(!paar(s.einstieg)||!hat((R[s.einstieg[0]]||{}).eingaenge,s.einstieg[1]))m('einstieg '+(Array.isArray(s.einstieg)?s.einstieg.join('.'):s.einstieg)+' fehlt')}
+  K.wege.forEach((w,i)=>{
+    if(!(Array.isArray(w)&&w.length===3&&Array.isArray(w[2])))return fe('Weg Nr. '+(i+1)+' muss [von, nach, [Wegpunkte]] sein');
+    const[a,b,via]=w,m=t=>fe('Weg '+a+'-'+b+': '+t);
+    for(const s of[a,b])if(!hat(K.stationen,s))m('unbekannte Station '+s);
+    via.forEach((p,j)=>{if(!punkt(p))m('Wegpunkt '+(j+1)+' muss [x,y] im Bereich sein')})});
+  for(const[raum,s]of Object.entries(K.raumStation)){
+    if(!hat(R,raum))fe('raumStation nennt unbekannten Raum '+raum);
+    if(!hat(K.stationen,s))fe('raumStation nennt unbekannte Station '+s)}
+  for(const raum of Object.keys(R))if(!hat(K.raumStation,raum))fe('Raum '+raum+' gehört zu keiner Station');
+  if(ids.length&&!f.length){
+    const gut=new Set([ids[0]]),stapel=[ids[0]];
+    while(stapel.length){const s=stapel.pop();for(const[a,b]of K.wege){const t=a===s?b:b===s?a:null;if(t&&!gut.has(t)){gut.add(t);stapel.push(t)}}}
+    for(const id of ids)if(!gut.has(id))fe('Station '+id+' ist von '+ids[0]+' aus nicht erreichbar')}
+  return f}
+
+/* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte (K7), sonst gilt ein Ausgang mit ziel karte als Fehler. */
+function pruefen(R,K,start,extra={}){
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
   const f=[];
   if(!Array.isArray(K)){f.push('Kombinationen fehlen (K muss eine Liste sein)');K=[]}
@@ -180,8 +207,9 @@ function pruefen(R,K,start){
     const ids=new Set(); // Array.from macht Lücken ([a,,b]) sichtbar, forEach würde sie überspringen
     Array.from(r.orte).forEach((o,i)=>{const k=name(rid,o,i);f.push(...pruefeOrt(k,o));
       if(obj(o)&&text(o.id)){if(ids.has(o.id))f.push(k+': doppelte Ort-ID');ids.add(o.id)}})}
-  f.push(...pruefeVerweise(R,K),...pruefeKombi(K));
+  f.push(...pruefeVerweise(R,K,extra),...pruefeKombi(K));
   if(!(obj(start)&&hat(R,start.raum)&&hat((R[start.raum]||{}).eingaenge,start.eingang)))f.push('Start fehlt');
+  if(extra.karte)f.push(...pruefeKarte(extra.karte,R));
   return f}
 
 /* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
@@ -218,18 +246,21 @@ function gespraechZustaende(z,R,o,b,wichtig){
   return aus}
 /* Alle Folgezustände von z (Schlüssel kz) als Map Schlüssel -> Zustand. erreicht sammelt die Orte, die sich auslösen ließen (nicht gesperrt).
    Wissen aus einer Reaktion gilt als bis zum Ende gelesen; gesehen und zaehler zählen nicht zum Zustandsschlüssel. */
-function schritte(z,kz,R,K,wichtig,erreicht){
+function schritte(z,kz,R,K,wichtig,erreicht,karte){
   const aus=new Map();
   const probiere=f=>{const c=WELT.klon(z);f(c);const k=zk(c,wichtig);if(k!==kz)aus.set(k,c)};
   for(const o of R[z.raum].orte)
     for(const b of[null,...(o.mit&&z.tasche.includes(o.mit)?[o.mit]:[])]){
       probiere(c=>{const r=WELT.ausloesen(c,R,o.id,b);if(r.art!=='gesperrt')erreicht.add(WELT.key(z.raum,o.id));if(r.art==='raetsel')WELT.geloest(c,R,o.id);if(r.wissen)WELT.gelesen(c,r.wissen)});
-      if(o.art==='gespraech')for(const c of gespraechZustaende(z,R,o,b,wichtig)){const k=zk(c,wichtig);if(k!==kz)aus.set(k,c)}}
+      if(o.art==='gespraech')for(const c of gespraechZustaende(z,R,o,b,wichtig)){const k=zk(c,wichtig);if(k!==kz)aus.set(k,c)}
+      if(o.art==='ausgang'&&o.ziel==='karte'&&karte)for(const s of Object.keys(karte.stationen))
+        probiere(c=>{if(WELT.ausloesen(c,R,o.id,b).art==='karte')WELT.reise(c,R,karte,s)})}
   for(const a of z.tasche)for(const b of z.tasche)if(a<b)probiere(c=>WELT.kombinieren(c,K,a,b));
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).
    Mehr als max Zustände: Fehler, nie ein Ergebnis. nie: Orte, die in keinem erreichten Zustand auslösbar waren. */
-function loesbar(R,K,start,ziel,max=50000){
+function loesbar(R,K,start,ziel,opt=50000){
+  const max=typeof opt==='number'?opt:(opt&&opt.max)||50000,karte=opt&&typeof opt==='object'&&opt.karte||null;
   const orte=Object.entries(R).flatMap(([rid,r])=>r.orte.map(o=>[WELT.key(rid,o.id),o]));
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
   for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')
@@ -237,7 +268,7 @@ function loesbar(R,K,start,ziel,max=50000){
   const z0=WELT.neu(R,start),k0=zk(z0,wichtig),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
   while(warte.length){
     const[kz,z]=warte.pop();
-    for(const[kc,c]of schritte(z,kz,R,K,wichtig,erreicht)){
+    for(const[kc,c]of schritte(z,kz,R,K,wichtig,erreicht,karte)){
       if(!vor.has(kc))vor.set(kc,[]);vor.get(kc).push(kz);
       if(!zust.has(kc)){
         if(zust.size>=max)throw new Error('Suchlauf abgebrochen: mehr als '+max+' Zustände');

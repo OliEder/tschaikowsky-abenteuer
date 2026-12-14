@@ -24,6 +24,7 @@
    Gespräch: ausloesen liefert den Startknoten (start: erster Eintrag, dessen wenn und nicht stimmen). knoten zeigt Zeilen und die sichtbaren Antworten
    (braucht und nicht), waehle wendet eine Antwort an (setzt, gibt; ein gibt kommt je Antwort nur einmal in die Tasche). Die Ansicht merkt sich den Knoten.
    Ein Knoten mit wissen meldet es, bis gelesen() es gesetzt hat; danach zeigt er verweis (sonst seine Zeilen) und wiederholt:true.
+   Karte: karteWeg liefert den Linienzug zwischen zwei Stationen, stationVon die Station eines Raums, reise setzt Raum und Position an den Einstieg einer Station. Ein Ausgang mit ziel:'karte' meldet {art:'karte'} und ändert nichts.
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5;
@@ -111,7 +112,9 @@ const WELT=(()=>{
     if(fe.length)return{art:'gesperrt',sperrgrund:o.sperrgrund||'P|Das geht noch nicht.',fehlt:fe,hatGegenstand:fe.length===1&&fe[0]===o.mit&&z.tasche.includes(o.mit)};
     if((o.art==='ansehen'||o.art==='figur')&&zustand(o)){wirkung(z,raum,o);return reagiere(z,raum,o,zufall)}
     switch(o.art){
-      case 'ausgang':{const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
+      case 'ausgang':{
+        if(o.ziel==='karte'){wirkung(z,raum,o);return{art:'karte',von:raum}}
+        const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
         return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
       case 'gespraech':wirkung(z,raum,o);return{art:'gespraech',ort:id,knoten:startKnoten(z,o)};
       case 'gegenstand':
@@ -149,6 +152,26 @@ const WELT=(()=>{
     const n=Math.min(z.stufe[kk]||0,h.length-1);z.stufe[kk]=n+1;
     return{text:h[n],stufe:n}}
 
-  return{neu,klon,ort,ausloesen,geloest,gelesen,knoten,waehle,kombinieren,hinweis,key,keyAntwort,zeilenVon,zeilenKombi,zustand};
+  /* Karte: Stationen mit Wegen */
+  const istStation=(K,s)=>Object.prototype.hasOwnProperty.call(K.stationen,s);
+  function karteWeg(K,von,nach){
+    if(!istStation(K,von)||!istStation(K,nach))return null;
+    const S=K.stationen,pkt=s=>[S[s].x,S[s].y];
+    if(von===nach)return[pkt(von)];
+    const nachbarn=s=>K.wege.flatMap(([a,b,via])=>a===s?[[b,via]]:b===s?[[a,[...via].reverse()]]:[]);
+    const vor=new Map([[von,null]]),warte=[von];
+    while(warte.length){const s=warte.shift();
+      for(const[t,via]of nachbarn(s))if(!vor.has(t)){vor.set(t,[s,via]);warte.push(t)}}
+    if(!vor.has(nach))return null;
+    const kette=[];
+    for(let s=nach;vor.get(s);s=vor.get(s)[0])kette.unshift([vor.get(s)[1],s]);
+    return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)])}
+  const stationVon=(K,raum)=>Object.prototype.hasOwnProperty.call(K.raumStation,raum)?K.raumStation[raum]:null;
+  function reise(z,R,K,station){
+    if(!istStation(K,station))return{ok:false};
+    const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;
+    return{ok:true,raum:r,eingang:e}}
+
+  return{neu,klon,ort,ausloesen,geloest,gelesen,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;
