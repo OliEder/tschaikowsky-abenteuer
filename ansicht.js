@@ -30,27 +30,39 @@ function punktBei(pts,d){
   return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[0]<a[0]?true:b[0]>a[0]?false:null]}
 
 /* ---------- Notenbild (rein, in Node testbar) ---------- */
-/* Ton → Stufe auf dem Fünfliniensystem: e4 (untere Linie) ist 0, jede Linie und jeder Zwischenraum zählt eine Stufe. */
+/* Ton → Stufe auf dem Fünfliniensystem: e4 (untere Linie) ist 0, jede Linie und jeder Zwischenraum zählt eine Stufe.
+   Erlaubt sind c4 (Stufe -2, erste Hilfslinie unter dem System) bis c6 (Stufe 12, zweite Hilfslinie darüber). */
 const TONSTUFE={c:0,d:1,e:2,f:3,g:4,a:5,b:6};
+const E4=4*7+TONSTUFE.e,STUFE_MIN=-2,STUFE_MAX=12;
+const DAUERN=[1,2,3,4,6,8]; // in Achteln: Achtel, Viertel, Viertel mit Punkt, Halbe, Halbe mit Punkt, Ganze
 function tonStufe(ton){
   const m=typeof ton==='string'?ton.match(/^([a-g])([#b]?)(\d)$/):null;
   if(!m)throw new Error('Ungültiger Ton: '+ton);
-  return{stufe:+m[3]*7+TONSTUFE[m[1]]-30,vorzeichen:m[2]}}
-/* noten: [[Ton, Dauer in Achteln]], takt: '4/4'. Rückgabe: SVG als Text. */
+  const stufe=+m[3]*7+TONSTUFE[m[1]]-E4;
+  if(stufe<STUFE_MIN||stufe>STUFE_MAX)throw new Error('Ton außerhalb von c4 bis c6: '+ton);
+  return{stufe,vorzeichen:m[2]}}
+/* noten: [[Ton, Dauer in Achteln]], takt: '4/4'. Rückgabe: SVG als Text. Ungültige Eingaben werfen einen Fehler. */
 function notenbild(noten,takt){
-  const A=3,Y0=26,X0=22,DX=13,breite=X0+noten.length*DX+4,y=s=>Y0-s*A/2;
-  const[zaehler,nenner]=String(takt).split('/').map(n=>parseInt(n,10)||0);
-  let svg=`<svg class="noten" viewBox="0 0 ${breite} 40" role="img" aria-label="Notenbild, Takt ${zaehler} Viertel von ${nenner}">`;
+  if(!Array.isArray(noten)||!noten.every(Array.isArray))throw new Error('Ungültige Noten');
+  const t=typeof takt==='string'?takt.match(/^(\d{1,2})\/(\d{1,2})$/):null;
+  if(!t)throw new Error('Ungültiger Takt: '+takt);
+  const zaehler=+t[1],nenner=+t[2];
+  /* A: Abstand zweier Linien. Y0: y der untersten Linie. X0: x der ersten Note. DX: Abstand der Noten. STIEL: kürzeste Stiellänge. */
+  const A=3,Y0=26,X0=22,DX=13,STIEL=9,breite=X0+noten.length*DX+4,y=s=>Y0-s*A/2;
+  let svg=`<svg class="noten" viewBox="0 0 ${breite} 40" role="img" aria-label="Notenbild im ${zaehler}/${nenner}-Takt, ${noten.length} Noten">`;
   for(let i=0;i<5;i++)svg+=`<line class="ls" x1="2" x2="${breite-2}" y1="${y(i*2)}" y2="${y(i*2)}"/>`;
   svg+=`<text class="tk" x="9" y="${y(6)+2}" text-anchor="middle">${zaehler}</text><text class="tk" x="9" y="${y(2)+2}" text-anchor="middle">${nenner}</text>`;
   noten.forEach(([ton,d],i)=>{
-    const{stufe,vorzeichen}=tonStufe(ton),x=X0+i*DX,yy=y(stufe),offen=d>=4,runter=stufe>=4;
+    const{stufe,vorzeichen}=tonStufe(ton);
+    if(!DAUERN.includes(d))throw new Error('Ungültige Dauer: '+d);
+    /* r: 1 = Stiel nach oben rechts (unterhalb der mittleren Linie), -1 = nach unten links; der Stiel reicht mindestens bis zur mittleren Linie */
+    const x=X0+i*DX,yy=y(stufe),r=stufe>=4?-1:1,sx=x+r*2.3,ende=yy-r*Math.max(STIEL,Math.abs(yy-y(4)));
     if(vorzeichen)svg+=`<text class="vz" x="${x-6}" y="${yy+1.6}" text-anchor="middle">${vorzeichen==='#'?'♯':'♭'}</text>`;
     for(let s=-2;s>=stufe;s-=2)svg+=`<line class="hl" x1="${x-4}" x2="${x+4}" y1="${y(s)}" y2="${y(s)}"/>`;
     for(let s=10;s<=stufe;s+=2)svg+=`<line class="hl" x1="${x-4}" x2="${x+4}" y1="${y(s)}" y2="${y(s)}"/>`;
-    svg+=`<ellipse class="n${offen?' offen':''}" cx="${x}" cy="${yy}" rx="2.4" ry="1.7" transform="rotate(-20 ${x} ${yy})"/>`;
-    if(d<8)svg+=runter?`<line class="st" x1="${x-2.3}" x2="${x-2.3}" y1="${yy}" y2="${yy+9}"/>`:`<line class="st" x1="${x+2.3}" x2="${x+2.3}" y1="${yy}" y2="${yy-9}"/>`;
-    if(d===1)svg+=runter?`<line class="fl" x1="${x-2.3}" y1="${yy+9}" x2="${x+1}" y2="${yy+5.5}"/>`:`<line class="fl" x1="${x+2.3}" y1="${yy-9}" x2="${x+5.5}" y2="${yy-5.5}"/>`;
+    svg+=`<ellipse class="n${d>=4?' offen':''}" cx="${x}" cy="${yy}" rx="2.4" ry="1.7" transform="rotate(-20 ${x} ${yy})"/>`;
+    if(d<8)svg+=`<line class="st" x1="${sx}" x2="${sx}" y1="${yy}" y2="${ende}"/>`;
+    if(d===1)svg+=`<line class="fl" x1="${sx}" y1="${ende}" x2="${sx+3.2}" y2="${ende+r*3.5}"/>`;
     if(d===3||d===6)svg+=`<circle class="pk" cx="${x+4.6}" cy="${stufe%2===0?yy-1.5:yy}" r=".7"/>`});
   return svg+'</svg>'}
 
@@ -242,4 +254,4 @@ function pruefeEnde(){
     z.flaggen.ende_gezeigt=true;speichere();
     return sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
-if(typeof module!=='undefined')module.exports={naechster,pfad,laenge,punktBei,notenbild};
+if(typeof module!=='undefined')module.exports={naechster,pfad,laenge,punktBei,tonStufe,notenbild};
