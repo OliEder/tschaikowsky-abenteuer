@@ -138,19 +138,27 @@ function antwort(r,id,von){
     case 'ausgang':return wechsle(r,von);
     default:return weiter()}}
 
-/* Rätsel aus data.js-Bausteinen: Zahlenschloss, Auswahl, Hörrätsel, Reihenfolge, Zuordnung, Spiel */
+/* Rätsel aus data.js-Bausteinen: Zahlenschloss, Auswahl, Hörrätsel, Reihenfolge, Zuordnung, Spiel.
+   Während eines Rätsels trägt die Welt die Klasse raetsel (Leiste und Pip sind dann ausgeblendet, sie überdeckten die Frage)
+   und das Panel einen Knopf zurück in den Raum. */
 function loese(q,id){
+  const welt=$('.world'),aus=()=>welt.classList.remove('raetsel');
   const ende=()=>{
+    aus();
     const g=WELT.geloest(W.z,RAEUME,id);
     mode('task');setHTML(panel(),'');zeichneOrte();zeichneLeiste();speichere();
     sprich(g.lines,()=>{W.busy=false;pruefeEnde()})};
-  mode('task');
-  if(q.code)return code(q,ende);
-  if(q.choice)return choice(panel(),{q:q.choice,a:q.a,why:q.why},ende);
-  if(q.hear)return choice(panel(),{q:q.hear,a:q.a,why:q.why,clip:q.clip},ende);
-  if(q.order)return order(q,ende);
-  if(q.pairs)return pairs(q,ende);
-  if(q.game){const los=()=>GAMES[q.game](panel(),q,ende);return q.intro?dialog(panel(),[q.intro],los):los()}
+  /* wird NACH dem Aufbau der Rätselansicht angehängt, denn die Rätselfunktionen ersetzen das Panel */
+  const zurueck=()=>{
+    addHTML(panel(),'<button class="btn sm alt" id="zurueck">↩ Zurück zum Raum</button>');
+    $('#zurueck').onclick=()=>{leave();setHTML(panel(),'');mode('task');W.busy=false;aus()}};
+  welt.classList.add('raetsel');mode('task');
+  if(q.code){code(q,ende);return zurueck()}
+  if(q.choice){choice(panel(),{q:q.choice,a:q.a,why:q.why},ende);return zurueck()}
+  if(q.hear){choice(panel(),{q:q.hear,a:q.a,why:q.why,clip:q.clip},ende);return zurueck()}
+  if(q.order){order(q,ende);return zurueck()}
+  if(q.pairs){pairs(q,ende);return zurueck()}
+  if(q.game){const los=()=>{GAMES[q.game](panel(),q,ende);zurueck()};return q.intro?dialog(panel(),[q.intro],los):los()}
   ende()}
 
 /* Raumwechsel: Karte für darstellung:'karte', sonst eine Überblendung */

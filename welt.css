@@ -14,3 +14,8 @@
 .kartesvg .pin text{font-size:5px;fill:#fff;stroke:#101a3a;stroke-width:1px;paint-order:stroke;font-weight:700}
 .kartesvg #kmarke circle{fill:#fff;stroke:#101a3a;stroke-width:.9}
 @media (prefers-reduced-motion:reduce){.welt #stage{transition:none}}
+/* Rätsel: Leiste und Pip weichen der Frage, ein Knopf führt zurück in den Raum (wie #skip in index.html, nur breiter) */
+.world.raetsel #inv,.world.raetsel #pip{display:none}
+.play #zurueck{position:absolute;top:6px;right:8px;margin:0}
+.play #p:has(#zurueck)>.q{padding-right:220px;min-height:40px}
+.play #p:has(#nx) #zurueck{display:none}

@@ -247,3 +247,60 @@ test.describe('Karte', () => {
   });
 });
 
+test.describe('Rätsel im kleinen Querformat', () => {
+  test.use({ viewport: { width: 667, height: 375 } });
+
+  test('Leiste und Pip weichen der Frage, ein Knopf führt zurück in den Raum', async ({ page }) => {
+    const fehler = [];
+    page.on('pageerror', e => fehler.push(e.message));
+    await mitStand(page, stand({ tasche: ['blatt_a'], erledigt: { 'markt.stand': true } }));
+    await page.locator('#weltgo').click();
+    await expect(page.locator('#inv')).toBeVisible();
+    await expect(page.locator('#pip')).toBeVisible();
+
+    await ort(page, 'schublade').click();
+    await expect(page.locator('.keys')).toBeVisible();
+    await expect(page.locator('#inv')).toBeHidden();
+    await expect(page.locator('#pip')).toBeHidden();
+    await expect(page.locator('#zurueck')).toBeVisible();
+
+    // Zurück in den Raum: Panel weg, Leiste und Pip wieder da, der Raum lässt sich bedienen
+    await page.locator('#zurueck').click();
+    await expect(page.locator('#p')).toBeHidden();
+    await expect(page.locator('#inv')).toBeVisible();
+    await expect(page.locator('#pip')).toBeVisible();
+    await expect(page.locator('.world')).not.toHaveClass(/raetsel/);
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+    await spricht(page);
+
+    // Das Rätsel lässt sich danach noch lösen. Während "Richtig!" steht, gibt es keinen Weg zurück mehr.
+    await ort(page, 'schublade').click();
+    for (const k of ['1', '8', '9', '2']) await page.locator(`.keys [data-k="${k}"]`).click();
+    await expect(page.locator('#nx')).toBeVisible();
+    await expect(page.locator('#zurueck')).toBeHidden();
+    await page.locator('#nx').click();
+    await spricht(page);
+    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
+    await expect(page.locator('#inv')).toBeVisible();
+    await expect(page.locator('.world')).not.toHaveClass(/raetsel/);
+    const welt = await gespeichert(page);
+    expect(welt.tasche).toContain('schluessel');
+    expect(welt.erledigt['buero.schublade']).toBe(true);
+    expect(fehler).toEqual([]);
+  });
+
+  test('auch das Hörrätsel hat einen Weg zurück', async ({ page }) => {
+    await mitStand(page, stand({ raum: 'arbeitszimmer', pos: [36, 90], tasche: ['schluessel'], erledigt: { 'buero.schublade': true } }));
+    await page.locator('#weltgo').click();
+    await ort(page, 'klavier').click();
+    await expect(page.locator('.opt').first()).toBeVisible();
+    await expect(page.locator('#inv')).toBeHidden();
+    await expect(page.locator('#pip')).toBeHidden();
+    await page.locator('#zurueck').click();
+    await expect(page.locator('#p')).toBeHidden();
+    await expect(page.locator('#inv')).toBeVisible();
+    await ort(page, 'tsch').click();
+    await talk(page).waitFor();
+  });
+});
