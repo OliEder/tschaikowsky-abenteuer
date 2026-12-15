@@ -2,7 +2,7 @@
 
 Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K24 sind erledigt; Akt 1 ist mit Blatt 2 vollständig. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K24 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
-`npm test`: 946 Tests, 945 grün, 1 `todo` (Bildkarten, wartet auf medien) (die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 6498 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
+`npm test`: 945 Tests, 944 grün, 1 `todo` (Bildkarten, wartet auf medien) (die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 6498 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
 ## Erledigt
 - **K5** Reaktionen mit Zustand (`reaktionen` als Objekte, `sonst`, `wissen`, `verweis`, `wenn`/`nicht`, `gelernt:`/`geklaert:`, `gelesen()`, Rätsel mit `klaert`).
