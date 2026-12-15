@@ -4286,8 +4286,8 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
     await ort(page, wer).locator('.treffer').click();
     while (!(await page.locator('#p .antw').count())) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
     const n = await page.locator('#p button').count();
-    for (let i = 0; i < n + 3; i++) {
-      await page.keyboard.press(i % 2 ? 'Shift+Tab' : 'Tab');
+    for (let i = 0; i < 2 * (n + 3); i++) { // erst vorwärts über das Ende hinaus, dann rückwärts über den Anfang hinaus
+      await page.keyboard.press(i < n + 3 ? 'Tab' : 'Shift+Tab');
       expect(await page.evaluate(() => !!document.activeElement.closest('#p') || document.activeElement.id === 'nbbtn'), `Tab ${i}`).toBe(true);
     }
     await page.locator('#gend').click();
