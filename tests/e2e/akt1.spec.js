@@ -3,7 +3,11 @@ const { test, expect } = require('@playwright/test');
 /* Klänge laut Katalog (raeume.js), statt fester Pfade: seit K22a liegen sie unter audio/stuecke/ */
 const KAT = require('../../raeume.js').KATALOG;
 const A = m => KAT.melodien[m].ausschnitt;
+const R = require('../../raeume.js').RAEUME; // Raumtitel aus den Daten statt Wortlaut
 const MEL_CLIPS = Object.values(KAT.melodien).map(m => `[data-clip="${m.ausschnitt}"]`).join(', ');
+/* Doppelklick-Schutz (ansicht.js, klickDurchgeklickt): Ein Tipp kurz nach einem Klick an fast derselben Stelle wird verworfen. Statt 450 ms zu warten,
+   wird der Bezugspunkt zurückgesetzt, wie nach einer echten Pause; die Tests des Schutzes selbst warten weiter echt. */
+const klickSchutzVorbei = page => page.evaluate(() => { letzterKlick = null; });
 
 const ort = (page, id) => page.locator(`#sc [data-id="${id}"]`);
 const titel = page => page.locator('.hud b');
@@ -66,7 +70,7 @@ test.describe('Karte als Mittelpunkt', () => {
     await neuesSpiel(page);
     await ort(page, 'wegweiser').click();
     await karte(page).locator('button[data-st="theater"]').click();
-    await expect(titel(page)).toContainText('Vor dem Mariinski-Theater');
+    await expect(titel(page)).toContainText(R.theater_aussen.titel);
     await expect(karte(page)).toHaveCount(0);
     await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
     const s = await gespeichert(page);
@@ -77,7 +81,7 @@ test.describe('Karte als Mittelpunkt', () => {
     await expect(karte(page).locator('button[data-st="markt"]')).not.toContainText('📍');
     // weiter zum Buchladen: Außenraum des Buchladens
     await karte(page).locator('button[data-st="buchladen"]').click();
-    await expect(titel(page)).toContainText('Vor dem Buchladen');
+    await expect(titel(page)).toContainText(R.buchladen_aussen.titel);
     expect((await gespeichert(page)).raum).toBe('buchladen_aussen');
   });
 
@@ -85,7 +89,7 @@ test.describe('Karte als Mittelpunkt', () => {
     await neuesSpiel(page);
     await ort(page, 'wegweiser').click();
     await karte(page).locator('svg.kartesvg g.pin[data-st="buchladen"] circle.treffer').click();
-    await expect(titel(page)).toContainText('Vor dem Buchladen');
+    await expect(titel(page)).toContainText(R.buchladen_aussen.titel);
   });
 
   test('Escape und Zurück schließen die Karte, die Seite dahinter ist wieder frei', async ({ page }) => {
@@ -98,7 +102,7 @@ test.describe('Karte als Mittelpunkt', () => {
       else await karte(page).locator('button[data-st="markt"]').click(); // Fahrt in die aktuelle Station: bleibt
       await expect(karte(page), wie).toHaveCount(0);
       await expect(page.locator('.play'), wie).not.toHaveAttribute('inert', '');
-      await expect(titel(page), wie).toContainText('Weihnachtsmarkt');
+      await expect(titel(page), wie).toContainText(R.markt.titel);
       // Der Fokus liegt wieder auf einem Ort im Raum, und Orte lassen sich bedienen
       expect(await page.evaluate(() => !!document.activeElement.closest('#spl')), wie).toBe(true);
     }
@@ -119,7 +123,7 @@ test.describe('Karte als Mittelpunkt', () => {
     }
     await page.locator('button[data-st="buchladen"]').focus();
     await page.keyboard.press('Enter');
-    await expect(titel(page)).toContainText('Vor dem Buchladen');
+    await expect(titel(page)).toContainText(R.buchladen_aussen.titel);
   });
 
   test('der Wegweiser selbst ist per Tastatur erreichbar', async ({ page }) => {
@@ -152,7 +156,7 @@ test.describe('Karte als Mittelpunkt', () => {
       await expect(karte(page).locator('button[data-st="buchladen"]')).toBeDisabled();
       await page.keyboard.press('Escape');
       await expect(karte(page)).toHaveCount(1);
-      await expect(titel(page)).toContainText('Vor dem Mariinski-Theater', { timeout: 15000 });
+      await expect(titel(page)).toContainText(R.theater_aussen.titel, { timeout: 15000 });
       await expect(karte(page)).toHaveCount(0);
     });
 
@@ -173,7 +177,7 @@ test.describe('Karte als Mittelpunkt', () => {
       test.use({ viewport: { width: b, height: h } });
       test('Karte, Ziele und Zurück passen ohne Scrollen', async ({ page }) => {
         await neuesSpiel(page);
-        await page.waitForTimeout(450); // bei 667×375 liegt der Wegweiser dort, wo eben „Mädchen“ war: der Doppelklick-Schutz verwürfe einen schnelleren Tipp
+        await klickSchutzVorbei(page);
         await ort(page, 'wegweiser').click();
         await karte(page).waitFor();
         const m = await page.evaluate(() => {
@@ -305,7 +309,7 @@ test.describe('Spielerwahl', () => {
       await page.locator('#weltgo').click();
       await expect(wahl(page)).toBeVisible();
       await page.locator('[data-sp="junge"]').click();
-      await expect(titel(page)).toContainText('Theaterbüro');
+      await expect(titel(page)).toContainText(R.buero.titel);
       await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
       await expect(page.locator('#heldk image[href="img/spieler/junge.webp"]')).toHaveCount(1);
       expect(fehler).toEqual([]);
@@ -407,7 +411,7 @@ test.describe('Markt: Zustand, Wissen und Hören', () => {
     await spricht(page);
     await expect(notiz(page)).toBeVisible();
     await expect(notiz(page)).toContainText(await page.evaluate(() => KATALOG.melodien.marsch.fundort)); // seit K20 mit dem Namen, den die Drehorgel nennt
-    await expect(notiz(page)).toContainText('vom Weihnachtsmarkt');
+    await expect(notiz(page)).toContainText(KAT.melodien.marsch.fundort);
     await expect(page.locator('#notizen')).toHaveAttribute('role', 'status'); // die Live-Region ist fest, nicht der Hinweis
     await expect(notiz(page)).toHaveClass(/gross/);
     expect((await gespeichert(page)).flaggen['gehoert:marsch']).toBe(true);
@@ -621,7 +625,7 @@ test.describe('Karte nachgebessert', () => {
       const ziel = [s.theater.x, s.theater.y], start = [s.markt.x, s.markt.y];
       expect(d(mitte, start)).toBeGreaterThan(5);
       expect(d(mitte, ziel)).toBeLessThan(d(start, ziel));
-      await expect(titel(page)).toContainText('Mariinski', { timeout: 6000 });
+      await expect(titel(page)).toContainText(R.theater_aussen.titel, { timeout: 6000 });
     });
 
     test('die längste Fahrt dauert höchstens 2,5 Sekunden', async ({ page }) => {
@@ -648,7 +652,7 @@ test.describe('Karte nachgebessert', () => {
       await karte(page).locator('svg.kartesvg g.pin[data-st="buchladen"] circle.treffer').click({ force: true });
       await expect(karte(page)).toHaveCount(0, { timeout: 6000 });
       await page.waitForTimeout(500);
-      await expect(titel(page)).toContainText('Mariinski');
+      await expect(titel(page)).toContainText(R.theater_aussen.titel);
       expect(await page.evaluate(() => window.__reisen)).toBe(1);
       expect((await gespeichert(page)).raum).toBe('theater_aussen');
     });
@@ -665,7 +669,7 @@ test.describe('Karte nachgebessert', () => {
       await page.keyboard.press('Tab');
       await expect(karte(page)).toHaveCount(1);
       await expect(page.locator('.play')).toHaveAttribute('inert', '');
-      await expect(titel(page)).toContainText('Mariinski', { timeout: 6000 });
+      await expect(titel(page)).toContainText(R.theater_aussen.titel, { timeout: 6000 });
     });
   });
 });
@@ -738,7 +742,7 @@ test.describe('Notizbuch', () => {
   test('mit dem Namen (kennt) zeigt das Notizbuch den Namen', async ({ page }) => {
     await starte(page, marktStand({ flaggen: { ...gehoert('marsch'), 'kennt:marsch': true } }));
     await nbk(page).click();
-    await expect(nb(page).locator('[role="tabpanel"]')).toContainText('Marsch');
+    await expect(nb(page).locator('[role="tabpanel"]')).toContainText(KAT.melodien.marsch.name);
     await expect(nb(page).locator('[role="tabpanel"]')).not.toContainText('Eine Melodie');
   });
 
@@ -1101,7 +1105,7 @@ test.describe('Gespräche', () => {
     await spricht(page);
     expect((await gespeichert(page)).flaggen['kennt:marsch']).toBe(true);
     await page.locator('#nbbtn').click();
-    await expect(page.locator('.ov2.notizbuch [role="tabpanel"]')).toContainText('Marsch');
+    await expect(page.locator('.ov2.notizbuch [role="tabpanel"]')).toContainText(KAT.melodien.marsch.name);
   });
 
   test('Wiederholungsfall: ein schon gelesener Knoten meldet nichts mehr als neu', async ({ page }) => {
@@ -1331,7 +1335,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     await spielKnoepfe(page).nth(0).click();
     await page.locator('#nx').click();
     await expect(talk(page)).toBeVisible();
-    await expect(sagt(page)).toContainText('Blumenwalzer');
+    await expect(sagt(page)).toContainText(KAT.melodien.walzer.name);
     await spricht(page);
     await expect(page.locator('.world.raetsel')).toHaveCount(0);
     await expect(passt(page)).toHaveCount(0);
@@ -1769,7 +1773,7 @@ test.describe('Nachbesserung nach der Prüfung (A5b): Doppelklick, „Notiert“
     await expect(notiz(page)).toHaveCount(0);
     await ort(page, 'drehorgel').click();
     await expect(notiz(page)).toBeVisible(); // nachgeholt, ohne erneute Erzählung
-    await expect(notiz(page)).toContainText('vom Weihnachtsmarkt');
+    await expect(notiz(page)).toContainText(KAT.melodien.marsch.fundort);
     await expect(talk(page)).toHaveCount(0);
     expect((await gespeichert(page)).flaggen['notiert:marsch']).toBe(true);
     expect((await gespeichert(page)).zaehler.eintraege).toBe(1);
@@ -1904,7 +1908,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await knb(page).click();
       await page.keyboard.press('Escape');
       await karte(page).locator('button[data-st="theater"]').click();
-      await expect(titel(page)).toContainText('Vor dem Mariinski-Theater');
+      await expect(titel(page)).toContainText(R.theater_aussen.titel);
       await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
     });
 
@@ -1932,7 +1936,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
         await expect(knb(page)).toBeDisabled();
         await knb(page).dispatchEvent('click');
         await expect(nb(page)).toHaveCount(0);
-        await expect(titel(page)).toContainText('Vor dem Mariinski-Theater', { timeout: 15000 });
+        await expect(titel(page)).toContainText(R.theater_aussen.titel, { timeout: 15000 });
       });
     });
   });
@@ -2001,7 +2005,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await expect(nb(page)).toBeVisible();
       await expect(panelNb(page).locator('.mel')).toHaveCount(3);
       await expect(panelNb(page).locator('svg.noten')).toHaveCount(2); // nur das Bild des kaputten Stücks fehlt
-      await expect(panelNb(page).locator('.mel').first()).toContainText('Marsch');
+      await expect(panelNb(page).locator('.mel').first()).toContainText(KAT.melodien.marsch.name);
       await expect(panelNb(page).locator('.mel').first().locator(`[data-clip="${A('marsch')}"]`)).toHaveCount(1); // Anhören bleibt (daneben Summen, seit die Datei da ist)
       await page.locator('[data-t="gelernt"]').click();
       await expect(panelNb(page)).toContainText('Kalender');
@@ -2481,7 +2485,7 @@ test.describe('Anfangsszene und Figuren (A13a)', () => {
   test('alter Spielstand auf dem Markt ohne pip_da: Vorwissen und Stadtplan werden ergänzt, Knöpfe sind da, die Karte öffnet sich', async ({ page }) => {
     const fehler = ohneFehler(page);
     await starte(page, marktStand({ tasche: ['blatt_a'], flaggen: { 'gehoert:marsch': true } }));
-    await expect(titel(page)).toContainText('Weihnachtsmarkt');
+    await expect(titel(page)).toContainText(R.markt.titel);
     await expect(talk(page)).toHaveCount(0);
     await expect(page.locator('#inv [data-g="karte"]')).toHaveCount(1);
     await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveCount(1);
@@ -2795,7 +2799,7 @@ test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
     // die Anfangsszene ist geführt (kein Beenden, Leerklicks warten): ein freies Spiel, in dem pip_da noch fehlt
     await neuesSpiel(page);
     await page.evaluate(() => { delete W.z.flaggen.pip_da; });
-    await page.waitForTimeout(450);
+    await klickSchutzVorbei(page);
     const pip = await page.evaluate(() => WHO.P[1]);
     const p = await leereStelle(page);
     for (let i = 0; i < 8; i++) {
@@ -2933,14 +2937,14 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
     await spricht(page);
     await steigt('Zusammensetzen');
     await ort(page, 'strasse').click();
-    await expect(titel(page)).toContainText('Foyer');
+    await expect(titel(page)).toContainText(R.foyer.titel);
     await steigt('Raumwechsel');
     const tuer = await page.evaluate(() => RAEUME.foyer.orte.find(o => o.art === 'ausgang' && o.ziel[0] === 'theater_aussen').id);
     await ort(page, tuer).click();
-    await expect(titel(page)).toContainText('Mariinski');
+    await expect(titel(page)).toContainText(R.theater_aussen.titel);
     await ort(page, 'strasse').click();
     await karte(page).locator('button[data-st="markt"]').click();
-    await expect(titel(page)).toContainText('Weihnachtsmarkt');
+    await expect(titel(page)).toContainText(R.markt.titel);
     await steigt('Reise');
     await page.evaluate(() => { if (!FIG.D) { FIG.D = ['drehorgel', 'l']; WHO.D = ['🎶', 'Drehorgelspieler']; } });
     await ort(page, 'spieler').click();
@@ -3307,11 +3311,11 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
     await neuesSpiel(page);
     await ort(page, 'wegweiser').click();
     await karte(page).locator('button[data-st="theater"]').click();
-    await expect(titel(page)).toContainText('Mariinski');
+    await expect(titel(page)).toContainText(R.theater_aussen.titel);
     await expect(page.locator('#spl [data-id]').first()).toBeFocused();
     const tuer = await page.evaluate(() => RAEUME.theater_aussen.orte.find(o => o.art === 'ausgang' && Array.isArray(o.ziel)).id);
     await ort(page, tuer).click();
-    await expect(titel(page)).not.toContainText('Mariinski');
+    await expect(titel(page)).not.toContainText(R.theater_aussen.titel);
     await expect(page.locator('#spl [data-id]').first()).toBeFocused();
   });
 
@@ -3335,7 +3339,7 @@ test.describe('Orte mit Tippfläche (A16a)', () => {
     await mitStand(page, stand({ raum, pos: AUSSEN[raum], tasche: ['karte'], flaggen }));
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
-    await page.waitForTimeout(450); // Doppelklick-Schutz nach „Weiter spielen“
+    await klickSchutzVorbei(page);
   }
   const FL = [[0, 62, 50, 100], [100, 92, 160, 100]];
 
@@ -3358,7 +3362,7 @@ test.describe('Orte mit Tippfläche (A16a)', () => {
       expect(await blase(page).count(), 'kein Leerklick in der Fläche').toBe(0);
       await page.keyboard.press('Escape');
       await expect(karte(page)).toHaveCount(0);
-      await page.waitForTimeout(450);
+      await klickSchutzVorbei(page);
     }
     expect(fehler).toEqual([]);
   });
@@ -3389,7 +3393,7 @@ test.describe('Orte mit Tippfläche (A16a)', () => {
       expect(pos[0], String(p)).toBeCloseTo(Math.max(weg[0][0], Math.min(weg[weg.length - 1][0], p[0])), 0); // der Tipp ist auf ganze Pixel gerundet
       expect(pos[1]).toBeCloseTo(wegY, 1);
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(450);
+      await klickSchutzVorbei(page);
     }
     const id = await stadtAusgang(page), o = await page.evaluate(i => RAEUME.theater_aussen.orte.find(x => x.id === i), id);
     await ort(page, id).focus();
@@ -3433,7 +3437,7 @@ test.describe('Flächen der Ausgänge zur Stadt (A16a mit K19)', () => {
       await mitStand(page, stand({ raum, pos, tasche: ['karte'], flaggen: ANFANG }));
       await page.locator('#weltgo').click();
       await page.locator('#sc').waitFor();
-      await page.waitForTimeout(450);
+      await klickSchutzVorbei(page);
       const { id, rechtecke } = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(x => Array.isArray(x.flaeche)); return { id: o.id, rechtecke: o.flaeche }; });
       // andere Orte gehen vor
       const anker = await page.evaluate(i => [...document.querySelectorAll('#spl [data-id]')].filter(g => g.dataset.id !== i).map(g => { const t = g.querySelector('.treffer').getBoundingClientRect(); return { id: g.dataset.id, x: t.left + t.width / 2, y: t.top + t.height / 2 }; }), id);
@@ -3452,7 +3456,7 @@ test.describe('Flächen der Ausgänge zur Stadt (A16a mit K19)', () => {
           await expect(karte(page), `${raum} ${p}`).toBeVisible();
           await page.keyboard.press('Escape');
           await expect(karte(page)).toHaveCount(0);
-          await page.waitForTimeout(450);
+          await klickSchutzVorbei(page);
           getroffen++;
         }
       }
@@ -3470,7 +3474,7 @@ test.describe('Stadtplan in der Leiste (A16b)', () => {
     await mitStand(page, stand({ raum, pos: pos || [60, 88], tasche: ['karte'], flaggen, ...zusatz }));
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
-    await page.waitForTimeout(450);
+    await klickSchutzVorbei(page);
   }
   /* Spielstand ohne die reinen Merker (zaehler: zuletzt gezeigte Antwort; ein leeres gesehen ergänzt WELT beim ersten Zugriff) */
   const zustand = page => page.evaluate(() => { const z = JSON.parse(JSON.stringify(W.z)); delete z.zaehler; if (z.gesehen && !Object.keys(z.gesehen).length) delete z.gesehen; return z; });
@@ -3684,7 +3688,7 @@ test.describe('Notenpult (A17a)', () => {
     await page.reload();
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
-    await page.waitForTimeout(450);
+    await klickSchutzVorbei(page);
     return d;
   }
   async function oeffnen(page, d) { await ort(page, d.id).click(); await pult(page).waitFor(); }
@@ -3697,7 +3701,7 @@ test.describe('Notenpult (A17a)', () => {
     expect(d.leitet).toBeTruthy();
     await mitStand(page, stand({ raum: d.raum, pos: await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], d.raum), tasche: ['karte', 'notenblatt'], flaggen: { ...ANFANG, zehn_uhr: true, ...Object.fromEntries(d.leitet.wenn.map(x => [x, true])) } }));
     await page.evaluate(() => { const w = JSON.parse(localStorage.getItem('nuss-v2')); for (const f of ['tsch_blatt1']) delete w.welt.flaggen[f]; localStorage.setItem('nuss-v2', JSON.stringify(w)); });
-    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await page.waitForTimeout(450);
+    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
     if (await page.evaluate(n => (n || []).some(f => W.z.flaggen[f]), d.leitet.nicht)) test.skip(true, 'migriere setzt die Flagge schon');
     await ort(page, d.id).click();
     await talk(page).waitFor();
@@ -3898,7 +3902,7 @@ test.describe('Gegenstände ansehen (A17b)', () => {
     await page.reload();
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
-    await page.waitForTimeout(450);
+    await klickSchutzVorbei(page);
   }
   const daten = (page, g) => page.evaluate(g => ({ G: GEGENSTAENDE[g], a: WELT.gegenstand(W.z, GEGENSTAENDE, KOMBI, KATALOG, g) }), g);
 
@@ -3999,7 +4003,7 @@ test.describe('Notenblatt zusammensetzen (A17c)', () => {
     await page.reload();
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
-    await page.waitForTimeout(450);
+    await klickSchutzVorbei(page);
     return k;
   }
   async function oeffne(page, k) {
@@ -4178,7 +4182,7 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
 
   test('Pip spricht: Pip neben dem Kind leuchtet, sonst niemand; nach dem Satz leuchtet niemand', async ({ page }) => {
     await neuesSpiel(page);
-    await page.waitForTimeout(450);
+    await klickSchutzVorbei(page);
     await page.locator('#pip').click();
     await expect(page.locator('#heldpip.spricht')).toHaveCount(1);
     pruefeSprecher(await sprecherLage(page), 'Pip');
@@ -4200,7 +4204,7 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
       await page.reload();
       await page.locator('#weltgo').click();
       await page.locator('#sc').waitFor();
-      await page.waitForTimeout(450);
+      await klickSchutzVorbei(page);
       await ort(page, f.id).locator('.treffer').click();
       await expect(page.locator('#p .bub, #p .antw')).not.toHaveCount(0);
       const m = await page.evaluate(i => {
@@ -4232,7 +4236,7 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
       await page.reload();
       await page.locator('#weltgo').click();
       await page.locator('#sc').waitFor();
-      await page.waitForTimeout(450);
+      await klickSchutzVorbei(page);
       if (!(await ort(page, o.id).count())) { await page.evaluate(i => { const x = WELT.ort(RAEUME, W.z.raum, i); delete x.zeige; zeichneOrte(); }, o.id); } // nur für die Prüfung sichtbar machen
       const antwort = fehlt ? null : page.waitForResponse(r => decodeURI(new URL(r.url()).pathname) === '/' + o.soll);
       await ort(page, o.id).click();
@@ -4247,7 +4251,7 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
     await mitStand(page, stand({ raum: 'arbeitszimmer', pos: [26, 92], tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
-    await page.waitForTimeout(450);
+    await klickSchutzVorbei(page);
     const tsch = await page.evaluate(() => RAEUME.arbeitszimmer.orte.find(o => o.figur && o.art === 'gespraech').id);
     await ort(page, tsch).locator('.treffer').click();
     await expect(page.locator('#p .bub, #p .antw')).not.toHaveCount(0);
@@ -4265,7 +4269,7 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
   test('Kleinigkeiten (Punkt 6): 👁 hat einen title, die Leerklick-Blase liegt nicht über „Notiert“, Tab bleibt bei den Antworten, Kennungen kommen escaped an', async ({ page }) => {
     const fehler = []; page.on('pageerror', e => fehler.push(e.message));
     await neuesSpiel(page);
-    await page.waitForTimeout(450);
+    await klickSchutzVorbei(page);
     const auge = page.locator('#tipps');
     await expect(auge).toHaveAttribute('title', await auge.getAttribute('aria-label'));
     // „Notiert“ steht oben; ein Leerklick dicht darunter legt die Blase unter den Hinweis
