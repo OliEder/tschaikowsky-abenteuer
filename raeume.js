@@ -37,7 +37,7 @@ const RAEUME={
      'E|Irgendwo schlägt die Turmuhr zehn.',
      'P|Zehn Uhr! Jetzt ist das Büro im Theater offen.'],
     hinweise:['P|Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf?','P|Unter einem der Stände liegt etwas, das nicht dorthin gehört.','P|Der Drehorgelspieler sieht den ganzen Tag, was auf dem Markt passiert. Frag ihn doch mal!']},
-   {id:'drehorgel',art:'hoeren',melodie:'marsch',nennt:true,flagge:'hat_gehoert',x:65,y:66,cap:'Drehorgel',e:'🎶',lines:[ // nennt: hier erfährt das Kind den Namen (kennt:marsch)
+   {id:'drehorgel',art:'hoeren',melodie:'marsch',fassung:'orchester',nennt:true,flagge:'hat_gehoert',x:65,y:66,cap:'Drehorgel',e:'🎶',lines:[ // nennt: hier erfährt das Kind den Namen (kennt:marsch)
      'E|Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
      'D|Das ist der Marsch aus dem neuen Ballett! Schreib dir die Noten ruhig auf.']},
    {id:'spieler',art:'gespraech',x:46,y:82,cap:'Drehorgelspieler',figur:'drehorgel',
@@ -77,7 +77,7 @@ const RAEUME={
     nach:['E|Klick! In der Schublade liegt ein kleiner Schlüssel.'],
     hinweise:['P|Ein Zahlenschloss mit vier Stellen … wer sperrt so etwas ab?','P|Vielleicht steht die Zahl ja irgendwo hier im Raum.','P|Frag mal auf dem Markt, wer hier so alles zum Theater kommt.'], // Stufe 3: der Drehorgelspieler und sein Tipp
     irre:{text:'P|Ich wette, die Zahl steht auf dem Gemälde an der Wand!',ort:'bild',gestaendnis:'P|Äh … da war keine Zahl. Das war nur ein kleiner Scherz. Fast.'}},
-   {id:'spieluhr',art:'hoeren',melodie:'walzer',nennt:true,flagge:'hat_gehoert',x:44,y:53,cap:'Spieluhr',e:'🎶',lines:[
+   {id:'spieluhr',art:'hoeren',melodie:'walzer',fassung:'spieluhr',nennt:true,flagge:'hat_gehoert',x:44,y:53,cap:'Spieluhr',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Spieluhr. Du ziehst sie auf, und eine Melodie zum Drehen erklingt.',
      'E|Auf dem Deckel ist ein Schildchen eingraviert: Blumenwalzer.']},
    {id:'papierkorb',art:'gegenstand',x:28,y:78,cap:'Papierkorb',gibt:'blatt_b',lines:['E|Im Papierkorb liegt ein zerrissenes Stück Notenpapier: eine halbe Seite!'],
@@ -165,7 +165,7 @@ const RAEUME={
    {id:'regal',art:'ansehen',x:52,y:30,cap:'Bücherregal',
     reaktionen:[{id:'nuss',lines:['E|Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern.','E|Ein zweiter Nussknacker steht draußen im Schaufenster.']}],
     sonst:[['E|Bücher über Bücher. Hier könntest du Stunden verbringen.'],['E|Es riecht nach altem Papier.']]},
-   {id:'musikdose',art:'hoeren',melodie:'zuckerfee',nennt:true,flagge:'hat_gehoert',x:151,y:24,cap:'Musikdose',e:'🎶',lines:[
+   {id:'musikdose',art:'hoeren',melodie:'zuckerfee',fassung:'spieluhr',nennt:true,flagge:'hat_gehoert',x:151,y:24,cap:'Musikdose',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Musikdose. Du drehst an der Kurbel, und kleine Glöckchen spielen eine zarte Melodie.',
      'B|Das ist der Tanz der Zuckerfee aus dem neuen Ballett. Hübsch, nicht wahr?']},
    {id:'buchhaendler',art:'gespraech',x:54,y:88,cap:'Buchhändler',figur:'buch',
@@ -332,7 +332,7 @@ const LEER={
 };
 
 /* Katalog: Melodien (Noten als [Ton, Dauer in Achteln], füllen ganze Takte), Wissen für das Notizbuch, offene Fragen.
-   Noten: Tonhöhen der Ausschnitte audio/nk/<id>.mp3 gemessen (Spektrum, Einsätze) und mit der Partitur verglichen
+   Noten: Tonhöhen an den früheren Schellack-Ausschnitten (audio/nk/<id>.mp3, bleiben für die alte Reise) gemessen (Spektrum, Einsätze) und mit der Partitur verglichen
    (IMSLP, Jurgenson-Partitur und Klavierauszug Tanejew). Das Format kennt keine Pausen, Sechzehntel und Triolen, daher vereinfacht:
    - marsch: aus der Aufnahme und der Partitur belegt (G-Dur, Takt 1–2, Oberstimme; Ausschnitt 2,3–5,6 s). Achtel mit Achtelpause
      als Viertel, die Sechzehnteltriole d-d-d als ein Viertel d.
@@ -341,15 +341,18 @@ const LEER={
    - zuckerfee: aus der Aufnahme und der Partitur belegt (e-Moll, Celesta, Takt 5–6; Ausschnitt 4,7–8,4 s). Klingt eine Oktave höher,
      hier eine Oktave tiefer notiert. Original 2/4 mit Sechzehnteln, hier mit doppelten Notenwerten als 2/2; die Achtelpause am
      Taktanfang fehlt, die drei d (Sechzehntel, Sechzehntel, Achtel) stehen als ein d, das als Schlusston um die fehlende Pause
-     länger gehalten wird. */
-/* Klangfassungen einer Melodie aus der Klangwerkstatt (index.json dort): summen, klavier, spieluhr mit ihren Takten im Dateinamen. Die Dateien liefert medien
-   nach audio/stuecke/<melodie>/; fehlt eine, nimmt die Ansicht den bisherigen Klang (ausschnitt, summen). */
-const klang=(m,summen,klavier,spieluhr)=>({summen:'audio/stuecke/'+m+'/'+m+'-summen-'+summen+'.mp3',klavier:'audio/stuecke/'+m+'/'+m+'-klavier-'+klavier+'.mp3',spieluhr:'audio/stuecke/'+m+'/'+m+'-spieluhr-'+spieluhr+'.mp3'});
+     länger gehalten wird.
+   Klänge (seit K22): ausschnitt und summen zeigen auf die Fassungen der Klangwerkstatt (audio/stuecke/, eigene Abschrift derselben Partitur, Takte im Dateinamen,
+   Herkunft in docs/medien.md); die gemessenen Takte liegen in diesen Takten. Die Tests prüfen, dass ausschnitt die Orchester- und summen die Summen-Fassung ist
+   und jede genannte Datei vorhanden ist. Walzer (Orchester, Klavier) und Zuckerfee (Orchester, Klavier) beginnen mit vier Takten Einleitung, Spieluhr und Summen sofort. */
+/* Klangfassungen einer Melodie (klang): orchester, klavier, spieluhr, summen mit ihren Takten im Dateinamen, unter audio/stuecke/<melodie>/.
+   Ein Hören-Ort spielt klang[fassung] (Standard orchester), das Notenpult summen und klavier. */
+const klang=(m,{orchester,klavier,spieluhr,summen})=>{const d=(f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3';return{orchester:d('orchester',orchester),klavier:d('klavier',klavier),spieluhr:d('spieluhr',spieluhr),summen:d('summen',summen)}};
 const KATALOG={
  melodien:{
-  marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',klang:klang('marsch','1-16','1-16','1-16'),takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]},
-  walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'nk/walzer',summen:'mel/walzer-summen',klang:klang('walzer','38-60','34-60','38-60'),takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']},
-  zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'nk/zuckerfee',summen:'mel/zuckerfee-summen',klang:klang('zuckerfee','5-16','1-16','5-16'),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}},
+  marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'stuecke/marsch/marsch-orchester-1-16',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16'}),takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]},
+  walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'stuecke/walzer/walzer-orchester-34-60',summen:'stuecke/walzer/walzer-summen-38-60',klang:klang('walzer',{orchester:'34-60',klavier:'34-60',spieluhr:'38-60',summen:'38-60'}),takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']},
+  zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'stuecke/zuckerfee/zuckerfee-orchester-1-16',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}},
  instrumente:{
   triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
   tamburin:{name:'Tamburin',familie:'Schlagwerk',bild:'img/instrumente/tamburin.webp',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'}},
