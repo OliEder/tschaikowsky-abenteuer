@@ -3751,7 +3751,7 @@ test.describe('Notenpult (A17a)', () => {
   });
 
   test('falsche Antwort: das genannte Stück zum Vergleich, ohne Tadel, dann wieder die Frage; nichts gelöst', async ({ page }) => {
-    const d = await amPult(page, { 'kennt:marsch': true, 'gehoert:marsch': true });
+    const d = await amPult(page, { 'kennt:marsch': true, 'gehoert:marsch': true }, true);
     const anders = await page.evaluate(m => Object.keys(KATALOG.melodien).find(x => x !== m && W.z.flaggen['kennt:' + x]), d.q.benennen);
     expect(anders).toBeTruthy();
     await oeffnen(page, d);
@@ -3760,6 +3760,7 @@ test.describe('Notenpult (A17a)', () => {
     const erwartet = d.q.vergleich && d.q.vergleich[anders] ? d.q.vergleich[anders] : d.q.falsch;
     expect(await pultText(page)).toBe(zeileText(erwartet[0]));
     await pultWeiter(page);
+    await quellenEnden(page, 'audio/' + d.mel[anders].ausschnitt + '.mp3'); // der Vergleichsklang ist das genannte Stück (Rückfall, solange die Klavier-Fassung fehlt)
     await page.locator('#pknoepfe [data-p]').first().click(); // Weiter zur Frage
     await pultWeiter(page);
     await expect(page.locator(`[data-p="${anders}"]`)).toBeVisible();
@@ -4018,6 +4019,9 @@ test.describe('Notenblatt zusammensetzen (A17c)', () => {
       expect(t).toContain(`Platz ${i + 1} von ${k.stuecke.length}`);
       expect(t).toMatch(/steht (auf dem Kopf|richtig herum)/);
       await expect(stuecke(page).nth(i).locator('svg.noten')).toHaveCount(1);
+      // alle Stücke im selben Maßstab: gleiche Höhe der Notenbilder (Notenlinien und Risskanten passen aneinander)
+      const hs = await stuecke(page).evaluateAll(l => l.map(b => b.querySelector('svg').getBoundingClientRect().height));
+      expect(Math.max(...hs) - Math.min(...hs)).toBeLessThanOrEqual(1);
       const b = await stuecke(page).nth(i).boundingBox(); expect(b.height).toBeGreaterThanOrEqual(44);
       const d = await legen(page).locator(`.dreh[data-d="${i}"]`).boundingBox(); expect(d.height).toBeGreaterThanOrEqual(44);
     }
