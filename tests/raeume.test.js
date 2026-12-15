@@ -1371,8 +1371,21 @@ test('Suchläufe Blatt 2: jedes Stück ist nötig, die Reihenfolge der drei ist 
   for(const s of S)assert.equal(lauf('k24:zuerst:'+s,R,KOMBI,z=>z.tasche.includes(s)&&S.filter(x=>x!==s).every(x=>!z.tasche.includes(x))).loesbar,true,s+' als erstes Stück');
   assert.equal(lauf('k24:vorB1',R,KOMBI,z=>S.some(x=>z.tasche.includes(x))&&!z.flaggen.blatt1_benannt).loesbar,false,'kein Stück von Blatt 2 vor Blatt 1');
 });
-test('Bildkarten liegen im Projekt (medien liefert sie)',{todo:'bis der Strang medien die acht Bildkarten liefert; bis dahin Platzhalter mit Kurztext'},()=>{
-  for(const[,o]of alleOrte())if(o.raetsel&&o.raetsel.karten)for(const k of o.raetsel.karten)da(k.bild);
+test('Jede in den Daten genannte Bildkarte liegt als WebP im Projekt',()=>{
+  const bilder=[];
+  for(const[,o]of alleOrte())if(o.raetsel&&o.raetsel.karten)for(const k of o.raetsel.karten)bilder.push(k.bild);
+  assert.equal(bilder.length,8,'acht Bildkarten in den Rätseln von Blatt 2');
+  for(const b of bilder){
+    da(b);
+    const kopf=fs.readFileSync(path.join(wurzel,b)).subarray(0,12);
+    assert.equal(kopf.toString('latin1',0,4)+kopf.toString('latin1',8,12),'RIFFWEBP','keine WebP-Datei: '+b);
+  }
+});
+test('Bildkarten: Schwan und Schloss sind ohne Lesen den Balletten zuzuordnen, die Geschichte ordnet Bescherung vor Nussknacker',()=>{
+  const h=ort('arbeitszimmer','album').hinweise[1];
+  for(const w of['Schwan','Schloss','Schwanensee','Dornröschen'])assert.ok(h.includes(w),'Hinweisstufe 2 des Albums ohne '+w);
+  const f=ort('buchladen','buch').raetsel.falsch[0];
+  assert.ok(/Zuerst[^.]*Geschenke/.test(f)&&/Dann[^.]*Nussknacker/.test(f),'Falsch-Zeile ordnet Geschenke vor Nussknacker: '+f);
 });
 
 /* ---- K24d: Ende von Akt 1 ---- */

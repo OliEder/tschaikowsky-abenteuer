@@ -206,7 +206,7 @@ const RAEUME={
       {id:'l_auftrag',bild:'img/karten/l_auftrag.webp',text:'Der Leiter der Theater bittet ihn um den Nussknacker.'}],
      falsch:['T|Hm, lass mich nachdenken. Zuerst war ich ein Kind in Wotkinsk, dann lernte ich bei Anton Rubinstein.','T|Danach kamen meine Ballette, und zuletzt der Auftrag für den Nussknacker.']},
     nach:['T|Genau so war es! Und sieh mal: Im Album liegt ein Notenstück.'],
-    hinweise:['P|Auf dem Klavier liegt ein dickes Album.','P|Die Bilder darin erzählen ein Leben, von klein bis groß.','P|Leg die Bilder so, wie Tschaikowski dir sein Leben erzählt hat. Es steht auch in deinem Notizbuch.']},
+    hinweise:['P|Auf dem Klavier liegt ein dickes Album.','P|Die Bilder erzählen ein Leben, von klein bis groß. Der Schwan gehört zu Schwanensee, das Schloss mit den Rosen zu Dornröschen.','P|Leg die Bilder so, wie Tschaikowski dir sein Leben erzählt hat. Es steht auch in deinem Notizbuch.']},
    nuss(46,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett steht ein winziger Nussknacker. Sein Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.','P|Merk dir das! Und jetzt weiter.']),
    {id:'treppe',art:'ausgang',x:6,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer'],fuehrt:'Büro',flaeche:[[0,18,6,76],[0,76,14,90]]}]}, // Tür und Stufe links, im Ausschnitt nur schmal zu sehen
 
@@ -257,7 +257,7 @@ const RAEUME={
       {id:'g_nussknacker',bild:'img/karten/g_nussknacker.webp',text:'Der Pate Droßelmeier schenkt Clara einen Nussknacker.'},
       {id:'g_mitternacht',bild:'img/karten/g_mitternacht.webp',text:'Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig.'},
       {id:'g_prinz',bild:'img/karten/g_prinz.webp',text:'Der Nussknacker wird ein Prinz und reist mit Clara durch den verschneiten Wald.'}],
-     falsch:['B|Hör noch einmal: Zuerst ist Weihnachtsabend, und Clara bekommt den Nussknacker.','B|Um Mitternacht kommt der Kampf, und danach reist der Prinz mit Clara durch den Schnee.']},
+     falsch:['B|Hör noch einmal: Zuerst packen die Kinder Geschenke aus. Dann schenkt Droßelmeier Clara den Nussknacker.','B|Um Mitternacht kommt der Kampf, und danach reist der Prinz mit Clara durch den Schnee.']},
     nach:['B|Genau so geht die Geschichte! Und hier, das Lesezeichen aus dem Buch.'],
     hinweise:['P|Im Buch am Fenster steckt etwas zwischen den Seiten.','P|Wer die Geschichte kennt, kann die Bilder ordnen.','P|Frag den Buchhändler, wie die Geschichte geht. Dann leg die Bilder in dieselbe Reihenfolge.']},
    {id:'tuer_raus',art:'ausgang',x:14,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',fuehrt:'Straße',flaeche:[[5,49,22,90]],ziel:['buchladen_aussen','tuer']}]},
