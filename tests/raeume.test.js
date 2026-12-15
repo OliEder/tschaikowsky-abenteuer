@@ -2,8 +2,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const PRUEFUNG=require('../pruefung.js');
 const WELT=require('../welt.js');
-const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,START,ZIEL}=require('../raeume.js');
-const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN,gegenstaende:GEGENSTAENDE};
+const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL}=require('../raeume.js');
+const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN,gegenstaende:GEGENSTAENDE,hand:HAND_SAETZE};
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
 const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
@@ -506,7 +506,7 @@ test('Leerklicks: mindestens sechs allgemeine Antworten, je Raum vier bis sechs,
 });
 
 test('Der Stadtplan ist eine Gabe der Anfangsszene: ohne hat_karte öffnet kein Ausgang die Karte',()=>{
-  assert.deepEqual(GEGENSTAENDE.karte,{name:'Stadtplan',e:'🗺️'});
+  assert.deepEqual(GEGENSTAENDE.karte,{name:'Stadtplan',e:'🗺️',knopf:'karte'});
   const k=alleOrte().filter(([,o])=>o.ziel==='karte');
   assert.deepEqual(k.map(([rid,o])=>rid+'.'+o.id).sort(),['buchladen_aussen.strasse','markt.wegweiser','theater_aussen.strasse']);
   for(const[rid,o]of k){
@@ -667,7 +667,7 @@ test('Pip wartet: mindestens sechs freundliche Sätze, nur Pip, ohne etwas zu ve
   assert.ok(PIP_WARTE.some(t=>/umgesehen|umsehen|schau dich/i.test(t))&&PIP_WARTE.some(t=>/geredet|frag/i.test(t)),'Pip stupst zum Umsehen und zum Fragen');
 });
 
-const ZUSTAENDE=3250; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
+const ZUSTAENDE=3698; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
 test('Die Zustandszahl des Suchlaufs ändert sich durch Pips Warten nicht (der Suchlauf kennt hinweis nicht)',()=>{
   assert.equal(hauptlauf().zustaende,ZUSTAENDE);
 });
@@ -753,7 +753,7 @@ test('migriere passt zum Inhalt: der Fund, der zehn_uhr setzt, das Blatt, das bl
   assert.equal(WELT.ausloesen(k16,RAEUME,'buerotuer').raum,'buero','ein Stand mit geleertem Marktstand kommt ins Büro');
   const blatt=WELT.migriere({raum:'arbeitszimmer',pos:[26,92],tasche:['karte','schluessel','notenblatt'],
     flaggen:Object.fromEntries([...SZENE,'zehn_uhr','gehoert:marsch','gehoert:walzer','gehoert:zuckerfee'].map(f=>[f,true])),erledigt:{'markt.stand':true,'buero.papierkorb':true},blaetter:[],stufe:{}});
-  assert.equal(WELT.ausloesen(blatt,RAEUME,'notenpult').art,'raetsel','ein Stand mit ganzem Blatt bleibt nicht vor dem Pult stehen');
+  assert.equal(WELT.ausloesen(blatt,RAEUME,'notenpult','notenblatt').art,'raetsel','ein Stand mit ganzem Blatt bleibt nicht vor dem Pult stehen (Blatt in der Hand)');
   assert.ok(WELT.pult(blatt,RAEUME,'notenpult',KATALOG).frage.optionen.some(o=>o.id==='walzer'),'gehört heißt beim Namen bekannt');
   const gespielt=WELT.migriere({raum:'arbeitszimmer',pos:[26,92],tasche:['karte','notenblatt'],flaggen:Object.fromEntries([...SZENE,'zehn_uhr','klavier_gespielt'].map(f=>[f,true])),erledigt:{},blaetter:[],stufe:{}});
   assert.ok(ZIEL(gespielt),'wer das Klavier schon gespielt hat, hat Blatt 1 auf dem Pult');
@@ -930,7 +930,7 @@ test('Anlaufstelle im Spiel: Hälften zusammensetzen, Tschaikowski zeigen, dann 
   assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'gespraech','erst nach seiner Antwort: das Pult führt zu ihm');
   assert.equal(WELT.waehle(z,RAEUME,'tsch',w.weiter,0).ok,true);assert.equal(z.flaggen.tsch_blatt1,true);
   assert.ok(!texte(WELT.ausloesen(z,RAEUME,'tsch').knoten).includes('Ich habe etwas gefunden!'),'danach nicht mehr');
-  assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'raetsel');
+  assert.equal(WELT.ausloesen(z,RAEUME,'notenpult','notenblatt').art,'raetsel');
 });
 test('Pip im Foyer verweist auf den Markt, solange die Bürotür zu ist; am Marktstand spricht er von zehn Uhr erst nach der Turmuhr',()=>{
   const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;z.erledigt['foyer.eingangstuer']=true;
@@ -1056,7 +1056,7 @@ const imZimmer=(flaggen={})=>{const z=WELT.neu(RAEUME,START);for(const f of[...S
 test('Notenpult: Rätsel benennen (Blumenwalzer), braucht nur den Besuch bei Tschaikowski, Sperrgrund sagt, was fehlt, Umleitung ins Gespräch',()=>{
   const p=pultSoll();
   assert.equal(p.art,'raetsel');assert.equal(p.raetsel.benennen,'walzer');assert.equal(p.raetsel.nachhoeren,true);
-  assert.deepEqual(p.braucht,['tsch_blatt1']);assert.equal(p.mit,undefined,'kein Gegenstand muss vorher gewählt werden');
+  assert.deepEqual(p.braucht,['tsch_blatt1']);assert.equal(p.mit,'notenblatt','seit K23: das Blatt wird mit der Hand aufs Pult gelegt');
   assert.equal(p.blatt,'b1');assert.equal(p.flagge,'blatt1_benannt');
   assert.match(p.sperrgrund,/ganzes Notenblatt/);
   assert.deepEqual(p.leitet,{wenn:['blatt_ganz'],nicht:['tsch_blatt1'],ort:'tsch',knoten:'gefunden'});
@@ -1066,10 +1066,10 @@ test('Notenpult: Rätsel benennen (Blumenwalzer), braucht nur den Besuch bei Tsc
   assert.match(g.lines.join(' '),/Leg es auf das Notenpult, dann spiele ich es dir vor\./);
   assert.ok(!/Anfang meines Balletts/.test(g.lines.join(' ')),'auf Blatt 1 steht der Blumenwalzer, nicht der Anfang des Balletts');
   WELT.waehle(z,RAEUME,'tsch','gefunden',0);assert.equal(z.flaggen.tsch_blatt1,true);
-  assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'raetsel','ohne Melodie gehört zu haben');
+  assert.equal(WELT.ausloesen(z,RAEUME,'notenpult','notenblatt').art,'raetsel','ohne Melodie gehört zu haben');
 });
 test('Am Pult: summen und vorspielen gehen immer, die Frage bietet nur bekannte Namen, falsch vergleicht, richtig legt Blatt 1 aufs Pult',()=>{
-  const z=imZimmer({tsch_blatt1:true});
+  const z=imZimmer({tsch_blatt1:true});WELT.ausloesen(z,RAEUME,'notenpult','notenblatt'); // ablegen (K23)
   let p=WELT.pult(z,RAEUME,'notenpult',KATALOG);
   assert.deepEqual(p.frage.optionen.map(o=>o.id),['nochmal','spaeter']);
   assert.ok(p.summen.lines.length&&p.vorspielen.lines.length&&p.frage.lines.length);
@@ -1245,4 +1245,38 @@ test('Der richtige Name: Tschaikowski stellt sich als Pjotr Iljitsch vor, das No
   assert.match(KATALOG.wissen.anfang.text,/Pjotr Iljitsch Tschaikowski/);assert.match(KATALOG.wissen.anfang.text,/Im Deutschen sagt man oft Peter/);
   assert.ok(!/Peter Tschaikowski/.test(alleOrte().map(([,o])=>zeilen(o)).join('\n')),'gesprochen heißt er Pjotr');
   assert.match(KATALOG.wissen.lebenslauf.text,/Pjotr Iljitsch Tschaikowski/);
+});
+
+
+/* ---- K23: Tasche und Hand ---- */
+test('Das Notenblatt verlässt die Tasche beim Ablegen auf dem Pult (vor dem Summen); ohne Blatt in der Hand weist ein Satz auf die Tasche',()=>{
+  const p=pultSoll();assert.equal(p.mit,'notenblatt');assert.equal(p.nimmt,true);
+  const z=imZimmer({tsch_blatt1:true,'kennt:walzer':true});
+  const g=WELT.ausloesen(z,RAEUME,'notenpult',undefined,()=>0,HAND_SAETZE);
+  assert.equal(g.art,'gesperrt');assert.equal(g.hatGegenstand,true);assert.match(g.lines[0],/Tasche/);assert.ok(z.tasche.includes('notenblatt'),'nichts von selbst');
+  WELT.nimm(z,'notenblatt');const r=WELT.ausloesen(z,RAEUME,'notenpult');
+  assert.equal(r.art,'raetsel');assert.equal(r.abgelegt,'notenblatt');assert.ok(!z.tasche.includes('notenblatt'));assert.equal(z.hand,null);
+  assert.ok(!ZIEL(z),'Blatt 1 gilt erst nach der richtigen Antwort');
+  assert.equal(WELT.benenne(z,RAEUME,'notenpult',KATALOG,'walzer').art,'richtig');assert.ok(ZIEL(z));
+});
+test('Der Schlüssel bleibt in der Tür zum Arbeitszimmer stecken; niemand braucht ihn danach',()=>{
+  const t=ort('buero','tuer');assert.equal(t.nimmt,true);assert.equal(t.mit,'schluessel');
+  const brauchen=alleOrte().filter(([,o])=>o.mit==='schluessel').map(([rid,o])=>rid+'.'+o.id);assert.deepEqual(brauchen,['buero.tuer']);
+  const z=WELT.neu(RAEUME,START);for(const f of[...SZENE,'zehn_uhr'])z.flaggen[f]=true;z.raum='buero';z.tasche=['karte','schluessel'];
+  WELT.nimm(z,'schluessel');const r=WELT.ausloesen(z,RAEUME,'tuer');assert.equal(r.raum,'arbeitszimmer');assert.deepEqual(z.tasche,['karte']);
+  WELT.ausloesen(z,RAEUME,'treppe');assert.equal(WELT.ausloesen(z,RAEUME,'tuer').raum,'arbeitszimmer','die Tür bleibt offen');
+  const h=t.hinweise;assert.ok(!/Hand/.test(h[0]+h[1]),'die Hand erst in Stufe 3');assert.match(h[2],/Hand/);assert.match(h[2],/Schublade/);
+});
+test('Hand-Sätze: freundlich, ohne Gegenstände zu nennen; die Erzählerin hat je einen Satz vor pip_da',()=>{
+  assert.ok(HAND_SAETZE.passt.length>=3&&HAND_SAETZE.tasche.length>=2);
+  for(const t of[...HAND_SAETZE.passt,...HAND_SAETZE.tasche]){assert.match(t,/^[EP]\|/);assert.ok(!/Schlüssel|Notenblatt|Stadtplan|dumm|falsch/.test(t),t)}
+  for(const t of HAND_SAETZE.tasche)assert.match(t,/Tasche/);
+  assert.equal(GEGENSTAENDE.karte.knopf,'karte','der Stadtplan hat einen eigenen Knopf');
+});
+test('Pip erklärt Tasche und Hand beim ersten Fund, einmal',()=>{
+  const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;z.raum='markt';z.tasche=['karte'];
+  const a=WELT.ausloesen(z,RAEUME,'stand').lines;assert.ok(a.some(l=>/^P\|.*Tasche.*Hand|^P\|.*Hand.*Tasche/.test(l)),a.join(' | '));
+  z.raum='buero';const b=WELT.ausloesen(z,RAEUME,'papierkorb').lines;assert.ok(!b.some(l=>/Hand/.test(l)),'beim zweiten Fund nicht noch einmal');
+  const y=WELT.neu(RAEUME,START);for(const f of SZENE)y.flaggen[f]=true;y.raum='buero';y.tasche=['karte'];
+  assert.ok(WELT.ausloesen(y,RAEUME,'papierkorb').lines.some(l=>/Hand/.test(l)),'auch wenn das Büro der erste Fund wäre');
 });

@@ -1173,7 +1173,7 @@ test('Hinweis: eine Kombination mit ohneAufwand steigert auch ohne neue Handlung
 
 /* ---- Alte Spielstände: wer vor der Anfangsszene außerhalb des Foyers stand, bekommt das Vorwissen ---- */
 const ANFANG=['hat_karte','pip_da','nb_da','kennt_tsch','blatt_geklaut','kennt_ballett'];
-const alt=(raum,mehr={})=>({raum,pos:[60,88],tasche:['blatt_a'],flaggen:{hat_gehoert:true,'gehoert:marsch':true},erledigt:{'markt.stand':true},blaetter:[],stufe:{},...mehr});
+const alt=(raum,mehr={})=>({raum,pos:[60,88],tasche:['blatt_a'],hand:null,flaggen:{hat_gehoert:true,'gehoert:marsch':true},erledigt:{'markt.stand':true},blaetter:[],stufe:{},...mehr}); // hand:null ergänzt migriere seit K23
 test('migriere: ein alter Stand außerhalb des Foyers ohne pip_da bekommt das Vorwissen und den Stadtplan, nichts geht verloren',()=>{
   const z=alt('markt'),vorher=JSON.stringify(z),m=WELT.migriere(z);
   assert.equal(JSON.stringify(z),vorher,'z bleibt unverändert');
@@ -1350,10 +1350,10 @@ test('migriere: gehörte Melodien sind beim Namen bekannt; gespieltes Klavier od
   assert.equal(m.flaggen['kennt:walzer'],true);assert.equal(m.flaggen['kennt:marsch'],true);assert.equal(m.flaggen['kennt:zuckerfee'],undefined);
   const k=WELT.migriere({raum:'arbeitszimmer',flaggen:{pip_da:true,zehn_uhr:true,klavier_gespielt:true},tasche:['notenblatt'],erledigt:{},blaetter:[]});
   assert.equal(k.flaggen.blatt1_benannt,true);assert.equal(k.flaggen['kennt:walzer'],true);assert.equal(k.flaggen.tsch_blatt1,true);
-  assert.deepEqual(k.blaetter,['b1']);assert.equal(k.erledigt['arbeitszimmer.notenpult'],true);
+  assert.deepEqual(k.blaetter,['b1']);assert.equal(k.erledigt['arbeitszimmer.notenpult'],true);assert.deepEqual(k.tasche,[],'das Blatt liegt auf dem Pult (K23)');
   const b=WELT.migriere({raum:'arbeitszimmer',flaggen:{pip_da:true,zehn_uhr:true,blatt_ganz:true,tsch_blatt1:true},tasche:['notenblatt'],erledigt:{},blaetter:['b1']});
   assert.equal(b.flaggen.blatt1_benannt,true);assert.deepEqual(b.blaetter,['b1']);
-  const neu={raum:'arbeitszimmer',flaggen:{pip_da:true,zehn_uhr:true,blatt_ganz:true,tsch_blatt1:true},tasche:['notenblatt'],erledigt:{},blaetter:[]};
+  const neu={raum:'arbeitszimmer',hand:null,flaggen:{pip_da:true,zehn_uhr:true,blatt_ganz:true,tsch_blatt1:true},tasche:['notenblatt'],erledigt:{},blaetter:[]};
   assert.deepEqual(WELT.migriere(neu),neu,'ein heutiger Stand vor der Antwort am Pult bleibt, wie er ist');
   for(const x of[m,k,b])assert.deepEqual(WELT.migriere(x),x,'zweimal migrieren ändert nichts mehr');
 });
@@ -1468,4 +1468,71 @@ test('nachFund: eine Zeile am Fund, wenn die anderen genannten Gegenstände scho
   let z=WELT.neu(R,START);assert.deepEqual(WELT.ausloesen(z,R,'dose').lines,['E|Eine Dose.']);
   z=WELT.neu(R,START);z.tasche=['stein'];assert.deepEqual(WELT.ausloesen(z,R,'dose').lines,['E|Eine Dose.','P|Das passt zum Stein!']);
   assert.deepEqual(R.a.orte[0].lines,['E|Eine Dose.'],'die Daten bleiben unverändert');
+});
+
+/* ---- K23: Hand, nimmt, Antworten aus Vorräten ---- */
+const HS={passt:['E|Das passt hier nicht.','P|Damit kommen wir hier nicht weiter.'],tasche:['E|Vielleicht hilft etwas aus deiner Tasche.','P|Schau mal in deine Tasche!']};
+const handSpiel=()=>{const R=welt();R.a.orte[1].nimmt=true;const z=WELT.neu(R,START);return{R,z}};
+test('neu: die Hand ist leer; nimm und zurueck legen einen Gegenstand aus der Tasche in die Hand und zurück',()=>{
+  const{z}=handSpiel();assert.equal(z.hand,null);
+  assert.deepEqual(WELT.nimm(z,'schluessel'),{ok:false},'nicht in der Tasche');
+  z.tasche=['schluessel','plan'];
+  assert.deepEqual(WELT.nimm(z,'schluessel'),{ok:true,hand:'schluessel'});assert.equal(z.hand,'schluessel');
+  assert.deepEqual(WELT.nimm(z,'plan',{plan:{name:'Plan',e:'🗺️',knopf:'karte'}}),{ok:false},'der Stadtplan hat einen eigenen Knopf');
+  assert.equal(z.hand,'schluessel');
+  WELT.zurueck(z);assert.equal(z.hand,null);assert.deepEqual(z.tasche,['schluessel','plan'],'zurückstecken ändert die Tasche nicht');
+});
+test('ausloesen nimmt den Gegenstand in der Hand; nimmt:true entfernt ihn nach dem Benutzen aus Tasche und Hand, die Tür bleibt offen',()=>{
+  const{R,z}=handSpiel();WELT.ausloesen(z,R,'dose');WELT.nimm(z,'schluessel');
+  const r=WELT.ausloesen(z,R,'tuer');
+  assert.equal(r.art,'ausgang');assert.equal(r.abgelegt,'schluessel');assert.deepEqual(z.tasche,[]);assert.equal(z.hand,null);
+  assert.equal(z.flaggen['abgelegt:a.tuer'],true);
+  z.raum='a';assert.equal(WELT.ausloesen(z,R,'tuer').art,'ausgang','ohne Schlüssel offen');
+});
+test('Ohne Gegenstand in der Hand: gesperrt mit hatGegenstand und einem Satz aus dem Vorrat tasche; nichts wird von selbst benutzt',()=>{
+  const{R,z}=handSpiel();WELT.ausloesen(z,R,'dose');
+  const r=WELT.ausloesen(z,R,'tuer',undefined,()=>0,HS);
+  assert.equal(r.art,'gesperrt');assert.equal(r.hatGegenstand,true);assert.deepEqual(r.lines,['E|Vielleicht hilft etwas aus deiner Tasche.'],'vor pip_da nur die Erzählerin');
+  assert.deepEqual(z.tasche,['schluessel']);assert.equal(z.raum,'a');
+  assert.equal(WELT.ausloesen(z,R,'tuer').lines,undefined,'ohne Vorrat keine Zeile (Suchlauf)');
+});
+test('Passt der Gegenstand in der Hand nicht, bleibt er dort: passt_nicht mit einem Satz, nie zweimal derselbe, kein Fortschritt',()=>{
+  const{R,z}=handSpiel();WELT.ausloesen(z,R,'dose');z.flaggen.pip_da=true;WELT.nimm(z,'schluessel');
+  z.raum='b';const f=WELT.fortschritt(z);
+  const a=WELT.ausloesen(z,R,'raetsel',undefined,()=>0,HS),b=WELT.ausloesen(z,R,'raetsel',undefined,()=>0,HS);
+  assert.equal(a.art,'passt_nicht');assert.equal(a.gegenstand,'schluessel');assert.notDeepEqual(a.lines,b.lines);
+  assert.equal(z.hand,'schluessel');assert.equal(WELT.fortschritt(z),f);assert.equal(z.erledigt['b.raetsel'],undefined);
+  assert.equal(WELT.ausloesen(z,R,'zurueck').art,'ausgang','ein Ausgang ohne mit lässt einen durch, die Hand bleibt');assert.equal(z.hand,'schluessel');
+  z.raum='b';assert.equal(WELT.ausloesen(z,R,'raetsel',null).art,'raetsel','benutzt null übergeht die Hand (Tests, Suchlauf)');
+});
+test('nimmt an einem Rätsel: Ablegen beim ersten Benutzen vor der Lösung; danach ist das mit erfüllt, auch für benenne',()=>{
+  const R=pultWelt(),p=R.b.orte.find(o=>o.id==='pult');p.mit='blatt';p.nimmt=true;R.a.orte[0].gibt='blatt';R.b.orte[0].mit=undefined;
+  const z=WELT.neu(R,START);z.raum='b';z.tasche=['blatt'];Object.assign(z.flaggen,{gezeigt:true,'kennt:walzer':true});
+  const K=katPult();
+  assert.equal(WELT.ausloesen(z,R,'pult').art,'gesperrt');assert.deepEqual(WELT.benenne(z,R,'pult',K,'walzer'),{art:'gesperrt'},'erst ablegen');
+  WELT.nimm(z,'blatt');const r=WELT.ausloesen(z,R,'pult');
+  assert.equal(r.art,'raetsel');assert.equal(r.abgelegt,'blatt');assert.deepEqual(z.tasche,[]);assert.equal(z.hand,null);assert.deepEqual(z.blaetter,[],'noch nicht benannt');
+  assert.equal(WELT.ausloesen(z,R,'pult').art,'raetsel','liegt auf dem Pult');
+  assert.equal(WELT.benenne(z,R,'pult',K,'walzer').art,'richtig');assert.deepEqual(z.blaetter,['p1']);
+});
+test('Die Hand wird leer, wenn ihr Gegenstand verbraucht ist (Kombination, Zusammensetzen)',()=>{
+  const z=WELT.neu(welt(),START);z.tasche=['stein','schluessel'];WELT.nimm(z,'stein');
+  WELT.kombinieren(z,KOMBI,'stein','schluessel');assert.equal(z.hand,null);
+  const y=WELT.neu(welt(),START);y.tasche=['st1','st2','st3'];WELT.nimm(y,'st2');
+  WELT.zusammensetzen(y,KOMBI_STUECKE,'bx',WELT.loesung(KOMBI_STUECKE,'bx'));assert.equal(y.hand,null);
+});
+test('nachFund mit Flaggenbedingung und setzt: eine Zeile nur beim ersten Mal',()=>{
+  const R=welt();R.a.orte[0].nachFund=[{nicht:['erklaert'],setzt:['erklaert'],lines:['P|Das kommt in die Tasche.']}];
+  R.b.orte[1].nachFund=undefined;
+  let z=WELT.neu(R,START);assert.deepEqual(WELT.ausloesen(z,R,'dose').lines,['E|Eine Dose.','P|Das kommt in die Tasche.']);assert.equal(z.flaggen.erklaert,true);
+  z=WELT.neu(R,START);z.flaggen.erklaert=true;assert.deepEqual(WELT.ausloesen(z,R,'dose').lines,['E|Eine Dose.']);
+});
+test('migriere: Hand ergänzt, abgegebenes Blatt und verbrauchter Schlüssel verlassen die Tasche, Stände mitten im Ablauf bleiben',()=>{
+  const a=WELT.migriere({raum:'arbeitszimmer',flaggen:{pip_da:true,zehn_uhr:true,blatt1_benannt:true,tsch_blatt1:true,blatt_ganz:true},tasche:['karte','notenblatt','schluessel'],erledigt:{'buero.tuer':true,'arbeitszimmer.notenpult':true},blaetter:['b1']});
+  assert.equal(a.hand,null);assert.deepEqual(a.tasche,['karte']);assert.equal(a.flaggen['abgelegt:arbeitszimmer.notenpult'],true);assert.equal(a.flaggen['abgelegt:buero.tuer'],true);
+  const mitten={raum:'arbeitszimmer',hand:'notenblatt',flaggen:{pip_da:true,zehn_uhr:true,tsch_blatt1:true,blatt_ganz:true},tasche:['karte','notenblatt'],erledigt:{},blaetter:[]};
+  assert.deepEqual(WELT.migriere(mitten),mitten,'ein Stand vor dem Ablegen bleibt, wie er ist');
+  const kaputt=WELT.migriere({raum:'markt',hand:'nichts',flaggen:{pip_da:true},tasche:['karte'],erledigt:{},blaetter:[]});
+  assert.equal(kaputt.hand,null,'eine Hand mit etwas, das nicht in der Tasche liegt, wird leer');
+  for(const m of[a,kaputt])assert.deepEqual(WELT.migriere(m),m);
 });
