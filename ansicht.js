@@ -158,7 +158,7 @@ function reiterWeiter(ids,aktuell,taste){
     default:return null}}
 
 /* ---------- Darstellung ---------- */
-const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',gespraech:'💬',hoeren:'🎵',raetsel:'❓',versteck:'🌰',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
+const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',gespraech:'💬',hoeren:'🎵',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
 const SPIELER={
  maedchen:{name:'Mädchen',bild:'img/spieler/maedchen.webp',portrait:'img/spieler/maedchen-portrait.webp'},
  junge:{name:'Junge',bild:'img/spieler/junge.webp',portrait:'img/spieler/junge-portrait.webp'}};
@@ -283,12 +283,20 @@ function figurSvg(o,klasse,fort){
   const h=figurHoehe(o),bw=Math.max(TIPP_MIN,h*.45),bh=Math.max(TIPP_MIN,h);
   return `<g class="sp fig${klasse}${fort?' fort':''}" data-id="${esc(o.id)}" tabindex="${fort?-1:0}" role="button" aria-label="${esc(o.cap)}"${fort?' aria-hidden="true"':''} transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${(h*.2).toFixed(2)}" ry="${(h*.045).toFixed(2)}"/><image href="img/fig/${esc(o.figur)}.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><rect class="treffer" x="${(-bw/2).toFixed(2)}" y="${-bh}" width="${bw.toFixed(2)}" height="${bh}"/><text class="cap" y="4.5" text-anchor="middle">${esc(o.cap)}</text></g>`}
 
+/* Versteckter Nussknacker: kleine Figur (NUSS_HOEHE Einheiten) am Fußpunkt mit weichem Schatten, ohne Ring und Beschriftung (auch nicht mit „Tippstellen zeigen“),
+   Tippfläche wie bei allen Orten. Nach dem Fund bleibt er sichtbar, ruhig, mit einem kleinen Häkchen. */
+const NUSS_HOEHE=5;
+function versteckSvg(o,gefunden){
+  const h=NUSS_HOEHE;
+  return `<g class="sp versteck${gefunden?' gefunden':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(o.cap||'Versteckter Nussknacker')}" transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${h*.32}" ry="${h*.09}"/><image href="img/fig/nuss.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><circle class="treffer" cy="${-h/2}" r="${TIPP_MIN/2}"/>${gefunden?`<text class="nck" x="1.4" y="${-h+.6}" aria-hidden="true">✓</text>`:''}</g>`}
+
 function zeichneOrte(){
   const z=W.z,r=RAEUME[z.raum],zeigen=tippstellenZeigen(),sc=$('#sc');
   if(sc)sc.classList.toggle('zeigen',zeigen);
   setHTML($('#spl'),r.orte.filter(o=>WELT.sichtbar(z,o)&&!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)])).map(o=>{
     const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
     if(o.figur)return figurSvg(o,'',W.fort.has(WELT.key(z.raum,o.id)));
+    if(o.art==='versteck')return versteckSvg(o,!!z.flaggen['nuss:'+z.raum]);
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
@@ -325,10 +333,12 @@ function sprich(lines,done){
    Er erscheint in der festen Live-Region #notizen (liegt seit dem Aufbau der Welt im Dokument, so liest ein Vorlesegerät den neuen Inhalt zuverlässig vor).
    Ein neuer Hinweis ersetzt den alten, sie stapeln sich nie. */
 let notizZeit=0,pulsZeit=0;
-function notiere(text){
+const notiere=text=>melde('📝 Notiert',esc(text));
+/* titel ist Text, inhalt fertiges, schon maskiertes HTML */
+function melde(titel,inhalt){
   const gross=WELT.zaehle(W.z,'eintraege')<=3,box=$('#notizen');
   speichere();
-  if(box)setHTML(box,`<div class="notiz${gross?' gross':''}"><b>📝 Notiert</b><span>${esc(text)}</span></div>`);
+  if(box)setHTML(box,`<div class="notiz${gross?' gross':''}"><b>${esc(titel)}</b><span>${inhalt}</span></div>`);
   clearTimeout(notizZeit);clearTimeout(pulsZeit);
   const nb=$('#nbbtn');if(nb){nb.classList.add('puls');pulsZeit=later(()=>nb.classList.remove('puls'),gross?4000:1200)}
   notizZeit=later(()=>{if(box)setHTML(box,'')},gross?4000:1800)}
@@ -336,6 +346,16 @@ function notiere(text){
 function notiereWissen(id){
   WELT.gelesen(W.z,id);speichere();
   const w=KATALOG.wissen[id];if(w)notiere(w.text)}
+/* Versteckter Nussknacker: Beim ersten Fund kommt „Nussknacker gefunden: n von N“ in die feste Live-Region, mit dem neuen Instrument (Bild und Name)
+   oder dem Wissen, das nach dem Lesen als gelesen gilt (Zusatzwissen oder Tipp). Wurde das Wissen beim ersten Mal abgebrochen, kommt es beim nächsten Antippen
+   wie ein gewöhnlicher Eintrag nach. Das zweite Antippen danach (wiederholt) meldet nichts: kein zweiter Zähler, keine zweite Belohnung. */
+function fund(r){
+  const l=r.lohn||{};
+  if(r.wissen)WELT.gelesen(W.z,r.wissen);
+  const w=r.wissen&&KATALOG.wissen[r.wissen],i=l.art==='instrument'&&KATALOG.instrumente&&KATALOG.instrumente[l.id];
+  if(!r.erstfund){if(w)notiere(w.text);else speichere();return}
+  const n=WELT.nussknacker(W.z,RAEUME);
+  melde(`Nussknacker gefunden: ${n.gefunden} von ${n.gesamt}`,i?`<span class="neuinstr"><img src="${esc(i.bild)}" alt="">Neues Instrument: ${esc(i.name)}</span>`:w?`📝 Notiert: ${esc(w.text)}`:'')}
 /* Ob eine Datei (Summen-Ton) im Projekt liegt, wird einmal je Datei geprüft (ein Byte, nur vom eigenen Server oder aus dem Speicher); fehlt sie, gibt es keinen Knopf.
    Notizbuch und Rätsel „Welches Stück passt?“ teilen die Prüfung: summenPruefungen merkt sich je Datei das Versprechen (Promise auf true, wenn sie da ist). */
 const summenPruefungen=new Map();
@@ -352,7 +372,7 @@ function summenZeigen(wurzel){
    die Pfeiltasten wechseln die Reiter, Tab läuft im Kreis. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
 function notizbuch(tab='melodien'){
   if($('.ov2.notizbuch'))return;
-  const g=gen,nb=WELT.notizbuch(W.z,KATALOG),play=$('.play'),t=talk,pz=$('#pz');
+  const g=gen,nb=WELT.notizbuch(W.z,KATALOG,RAEUME),play=$('.play'),t=talk,pz=$('#pz');
   const pausiert=!!t&&!(pz&&pz.getAttribute('aria-label')==='Fortsetzen'); // eine schon angehaltene Sprechblase bleibt auch danach angehalten
   if(pausiert)t.pause();
   const ov=document.createElement('div');
@@ -360,9 +380,14 @@ function notizbuch(tab='melodien'){
   const REITER=[['melodien','🎵','Melodien'],['gelernt','📖','Gelernt'],['fragen','❓','Fragen']],IDS=REITER.map(r=>r[0]);
   const imRaetsel=!!$('.world.raetsel'); // solange ein Rätsel offen ist, gibt es bei den Melodien kein Anhören (Notenbild, Fundort und Summen bleiben)
   const bild=m=>{try{return notenbild(m.noten,m.takt,m.name)}catch(e){console.error(e);return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
+  /* Kopf des Reiters „Gelernt“: versteckte Nussknacker (n von N) und die gefundenen Instrumente als kleine Bilder (der Reiter „Orchester“ kommt später) */
+  const sammlung=()=>{
+    const n=nb.nussknacker,ins=nb.instrumente||[];
+    if(!(n&&n.gesamt)&&!ins.length)return '';
+    return `<div class="sammlung">${n&&n.gesamt?`<span class="nzahl"><img src="img/fig/nuss.webp" alt="">Nussknacker ${n.gefunden} von ${n.gesamt}</span>`:''}${ins.length?`<span class="instr" role="list" aria-label="Gefundene Instrumente">${ins.map(i=>`<span class="ins" role="listitem"><img src="${esc(i.bild)}" alt="">${esc(i.name)}</span>`).join('')}</span>`:''}</div>`};
   const inhalt={
     melodien:()=>nb.melodien.length?nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"></span>`:''}${zeigtAnhoeren(m,imRaetsel)?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`).join(''):'<p class="note">Noch keine Melodie notiert. Hör dich in der Stadt um!</p>',
-    gelernt:()=>nb.gelernt.length?`<ul class="gel">${nb.gelernt.map(x=>`<li>${esc(x.text)}${x.zusatz?' <small>Zusatz</small>':''}</li>`).join('')}</ul>`:'<p class="note">Noch nichts notiert.</p>',
+    gelernt:()=>sammlung()+(nb.gelernt.length?`<ul class="gel">${nb.gelernt.map(x=>`<li>${esc(x.text)}${x.tipp?' <small class="marke tipp" role="img" aria-label="Tipp">💡 Tipp</small>':x.zusatz?' <small class="marke" role="img" aria-label="Zusatz">Zusatz</small>':''}</li>`).join('')}</ul>`:'<p class="note">Noch nichts notiert.</p>'),
     fragen:()=>nb.fragen.length?`<ul class="gel">${nb.fragen.map(q=>`<li>${esc(q.text)}</li>`).join('')}</ul>`:'<p class="note">Gerade keine offenen Fragen. Schau dich weiter um!</p>'};
   /* Über der Karte: ihr Knopf #knb hat das Fenster geöffnet, das Fenster darunter ist gesperrt, solange das Notizbuch offen ist */
   const unten=[...document.querySelectorAll('.ov2')],knb=document.querySelector('.ov2.karte #knb'),warInert=!!(play&&play.inert);
@@ -514,7 +539,8 @@ function tippe(id,laufen=true){
   W.busy=true;W.zuletzt=id;leerWeg();
   if(laufen)schimmer(o.x,o.figur?o.y-figurHoehe(o)/2:o.y);
   const los=()=>{
-    const r=WELT.ausloesen(z,RAEUME,id,benutzt);
+    const nuss='nuss:'+z.raum,vorher=!!z.flaggen[nuss],r=WELT.ausloesen(z,RAEUME,id,benutzt);
+    if(r.art==='versteck')r.erstfund=!vorher&&!!z.flaggen[nuss];
     if(r.art==='unsichtbar'){W.busy=false;return zeichneOrte()}
     W.sel=null;if(r.art!=='ausgang')zeichneOrte();zeichneLeiste();speichere();
     antwort(r,id,von)};
@@ -530,6 +556,7 @@ function antwort(r,id,von){
       return sprich(L,weiter)}
     case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);weiter()});
     case 'gegenstand':return sprich(r.lines,weiter);
+    case 'versteck':return sprich(r.lines,()=>{fund(r);weiter()});
     case 'hoeren':return hoeren(r,weiter);
     case 'gespraech':return gespraech(r);
     case 'raetsel':return loese(r.raetsel,id);
@@ -650,10 +677,13 @@ function karteOeffnen(von){
   wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
   ov.querySelector('button[data-st]:not(.alt)').focus()}
 
-/* Pip: nächste Hinweisstufe */
+/* Pip: nächste Hinweisstufe, oder ein Stupser, solange das Kind nichts Neues getan hat */
 function pipFragt(){
   if(W.busy||!W.z.flaggen.pip_da)return;
-  const h=WELT.hinweis(W.z,RAEUME,KOMBI);speichere();
+  leerWeg();
+  /* Hilfe kostet Aufwand: ohne neue Handlung seit der letzten Stufe stupst Pip nur (wartet:true, ein Satz aus PIP_WARTE, die Stufe bleibt).
+     Fortschritt, bekannte Handlungen und Stufe stehen im Zustand und werden gleich gespeichert. */
+  const h=WELT.hinweis(W.z,RAEUME,KOMBI,Math.random,PIP_WARTE);speichere();
   sprich([h?h.text:'P|Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum!'])}
 
 /* Ziel des Prototyps: das erste Notenblatt. Ist die Antwort zu Ende (busy aus), bekommt ein Ort den Fokus. */

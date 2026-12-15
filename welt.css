@@ -166,7 +166,7 @@
 .welt #sc .sp .cap{opacity:0}
 .welt #sc .sp:focus-visible .cap,.welt #sc.zeigen .sp .cap{opacity:1}
 .welt #sc .sp:focus-visible .treffer{stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 .6px #000)}
-.welt #sc.zeigen .sp:not(.fig):focus-visible .treffer{stroke:none} /* dort zeigt der Ring den Fokus */
+.welt #sc.zeigen .sp:not(.fig):not(.versteck):focus-visible .treffer{stroke:none} /* dort zeigt der Ring den Fokus */
 .welt .schimmer{fill:#ffffff55;stroke:#fff;stroke-width:.7;pointer-events:none;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){.welt .schimmer{animation:schimmer .6s ease-out forwards}@keyframes schimmer{from{transform:scale(.35);opacity:.95}to{transform:scale(1.35);opacity:0}}}
 .play .hb#tipps.an{border-color:var(--gold);background:#4a5fae}
@@ -182,3 +182,17 @@
 /* Der Notizbuch-Knopf erscheint (nb_da): einmal hervorheben */
 .nbbtn.neu{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
 @media (prefers-reduced-motion:no-preference){.nbbtn.neu{animation:nbneu .65s ease-in-out 2 alternate}@keyframes nbneu{to{transform:scale(1.18)}}}
+/* Versteckte Nussknacker (A12): klein, ohne Ring und Etikett; nach dem Fund ein kleines Häkchen */
+.welt .sp.versteck image{pointer-events:none}
+.welt .sp.versteck .nck{font-size:3.2px;font-weight:700;fill:#4cc38a;stroke:#101a3a;stroke-width:.5px;paint-order:stroke;pointer-events:none}
+.welt .notiz .neuinstr{display:flex;align-items:center;justify-content:center;gap:8px}
+.welt .notiz .neuinstr img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px}
+/* Notizbuch „Gelernt“: Sammlung oben, Marken Tipp und Zusatz */
+.notizbuch .sammlung{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 6px;padding-bottom:6px;border-bottom:1px solid #fff3}
+.notizbuch .nzahl{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.notizbuch .nzahl img{height:28px;width:auto}
+.notizbuch .instr{display:flex;flex-wrap:wrap;gap:6px}
+.notizbuch .instr .ins{display:inline-flex;align-items:center;gap:4px;background:#0003;border-radius:8px;padding:2px 8px 2px 2px;font-size:15px}
+.notizbuch .instr img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:6px}
+.notizbuch .marke{display:inline-block;font-size:13px;padding:0 6px;border-radius:6px;background:#34498f;color:var(--ink)}
+.notizbuch .marke.tipp{background:var(--gold);color:#241a00}

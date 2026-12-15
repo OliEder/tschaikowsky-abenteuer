@@ -2605,12 +2605,12 @@ test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
   test('Tastatur: Fokusring und Beschriftung erscheinen nur im Fokus', async ({ page }) => {
     await starte(page, stand());
     let id = null;
-    for (let i = 0; i < 25 && !id; i++) { await page.keyboard.press('Tab'); id = await page.evaluate(() => { const a = document.activeElement.closest('#spl .sp:not(.fig)'); return a && a.dataset.id; }); }
+    for (let i = 0; i < 25 && !id; i++) { await page.keyboard.press('Tab'); id = await page.evaluate(() => { const a = document.activeElement.closest('#spl .sp:not(.fig):not(.versteck)'); return a && a.dataset.id; }); }
     expect(id).toBeTruthy();
     const g = `#spl [data-id="${id}"]`;
     expect(await stil(page, g + ' .cap', 'opacity')).toBe('1');
     expect(await stil(page, g + ' .treffer', 'stroke')).toBe('rgb(255, 255, 255)');
-    const anderer = await page.evaluate(i => [...document.querySelectorAll('#spl .sp:not(.fig)')].find(e => e.dataset.id !== i).dataset.id, id);
+    const anderer = await page.evaluate(i => [...document.querySelectorAll('#spl .sp:not(.fig):not(.versteck)')].find(e => e.dataset.id !== i).dataset.id, id);
     expect(await stil(page, `#spl [data-id="${anderer}"] .cap`, 'opacity')).toBe('0');
     await page.keyboard.press('Enter');
     await expect.poll(() => page.evaluate(() => W.busy || !!document.querySelector('.ov2'))).toBe(true);
@@ -2628,7 +2628,7 @@ test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
     await s.click();
     await expect(s).toHaveAttribute('aria-pressed', 'true');
     await expect(s).toBeFocused();
-    const n = await page.locator('#spl .sp:not(.fig)').count();
+    const n = await page.locator('#spl .sp:not(.fig):not(.versteck)').count(); // der versteckte Nussknacker bleibt ohne Ring
     await expect(page.locator('#spl .halo')).toHaveCount(n);
     await expect(page.locator('#spl .em')).toHaveCount(n);
     await expect(page.locator('#spl .ck')).toHaveCount(1); // die gelöste Schublade
@@ -2806,3 +2806,221 @@ test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
     });
   });
 });
+
+/* ---------- Pips Hilfe mit Aufwand, Tipps im Notizbuch, versteckte Nussknacker (A13c, A12) ---------- */
+test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
+  async function starte(page, welt) {
+    await mitStand(page, welt);
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+  }
+  const sagtText = page => sagt(page).evaluate(e => e.lastChild.textContent);
+  const nuss = page => page.locator('#spl .sp.versteck');
+  const nbk = page => page.locator('#nbbtn');
+  const nbInhalt = page => page.locator('.ov2.notizbuch [role="tabpanel"]');
+
+  test('Pip: erste Stufe sofort; ohne neue Handlung nur ein Stupser (die Stufe bleibt); nach einer neuen Handlung die nächste Stufe; alles gespeichert', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, marktStand());
+    const d = await page.evaluate(() => { const o = RAEUME.markt.orte.find(x => x.hinweise && WELT.sichtbar(W.z, x)); return { id: o.id, h: o.hinweise.map(t => t.slice(t.indexOf('|') + 1)), warte: PIP_WARTE.map(t => t.slice(t.indexOf('|') + 1)) }; });
+    await page.locator('#pip').click();
+    await talk(page).waitFor();
+    expect(await sagtText(page)).toBe(d.h[0]);
+    await spricht(page);
+    let s = await gespeichert(page);
+    expect(s.stufe['h:markt.' + d.id]).toBe(1);
+    // ohne neue Handlung: ein Satz aus PIP_WARTE, nie zweimal derselbe, die Stufe bleibt
+    let vorher = null;
+    for (let i = 0; i < 3; i++) {
+      await page.locator('#pip').click();
+      await talk(page).waitFor();
+      const t = await sagtText(page);
+      expect(d.warte).toContain(t);
+      expect(t).not.toBe(vorher);
+      vorher = t;
+      await spricht(page);
+      s = await gespeichert(page);
+      expect(s.stufe['h:markt.' + d.id]).toBe(1);
+      expect(Number.isInteger(s.zaehler.zuletzt.warte)).toBe(true);
+    }
+    // eine neue Handlung (ein noch nie angetippter Ort), dann steigt die Hilfe
+    const f0 = s.zaehler.fortschritt || 0;
+    await ort(page, 'hebel').click();
+    await spricht(page);
+    expect((await gespeichert(page)).zaehler.fortschritt).toBeGreaterThan(f0);
+    await page.locator('#pip').click();
+    await talk(page).waitFor();
+    expect(await sagtText(page)).toBe(d.h[1]);
+    await spricht(page);
+    expect((await gespeichert(page)).stufe['h:markt.' + d.id]).toBe(2);
+    expect(fehler).toEqual([]);
+  });
+
+  test('der Fortschritt wird bei jeder Handlung gespeichert: Ort, Wissen, Raumwechsel, Gespräch, Kombination, Reise', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ tasche: ['karte', 'blatt_a', 'blatt_b'] }));
+    const fs = async () => ((await gespeichert(page)).zaehler || {}).fortschritt || 0;
+    let f = await fs();
+    const steigt = async was => { await expect.poll(fs, was).toBeGreaterThan(f); f = await fs(); };
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+    await steigt('Ort angetippt');
+    await spricht(page);
+    await steigt('Wissen gelesen');
+    await page.locator('#inv [data-g="blatt_a"]').click();
+    await page.locator('#inv [data-g="blatt_b"]').click();
+    await spricht(page);
+    await steigt('Kombination');
+    await ort(page, 'strasse').click();
+    await expect(titel(page)).toContainText('Foyer');
+    await steigt('Raumwechsel');
+    const tuer = await page.evaluate(() => RAEUME.foyer.orte.find(o => o.art === 'ausgang' && o.ziel[0] === 'theater_aussen').id);
+    await ort(page, tuer).click();
+    await expect(titel(page)).toContainText('Mariinski');
+    await ort(page, 'strasse').click();
+    await karte(page).locator('button[data-st="markt"]').click();
+    await expect(titel(page)).toContainText('Weihnachtsmarkt');
+    await steigt('Reise');
+    await page.evaluate(() => { if (!FIG.D) { FIG.D = ['drehorgel', 'l']; WHO.D = ['🎶', 'Drehorgelspieler']; } });
+    await ort(page, 'spieler').click();
+    await talk(page).waitFor();
+    await steigt('Gespräch begonnen');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Notizbuch „Gelernt“: Tipps und Zusatzwissen sind gekennzeichnet, oben Nussknacker n von N und die gefundenen Instrumente', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ flaggen: { 'gelernt:tipp_fragen': true, 'gelernt:zar': true, 'gelernt:jahr1892': true, 'nuss:foyer': true, 'nuss:markt': true, 'instrument:triangel': true } }));
+    const gesamt = await page.evaluate(() => WELT.nussknacker(W.z, RAEUME).gesamt);
+    expect(gesamt).toBeGreaterThanOrEqual(7);
+    await nbk(page).click();
+    await page.locator('.ov2.notizbuch [data-t="gelernt"]').click();
+    await expect(nbInhalt(page).locator('.nzahl')).toHaveText(`Nussknacker 2 von ${gesamt}`);
+    await expect(nbInhalt(page).getByRole('listitem').filter({ hasText: 'Triangel' }).locator('img')).toHaveAttribute('src', 'img/instrumente/triangel.webp');
+    const tipp = nbInhalt(page).locator('li').filter({ hasText: 'Menschen wissen oft mehr' });
+    await expect(tipp.getByRole('img', { name: 'Tipp' })).toHaveCount(1);
+    await expect(nbInhalt(page).locator('li').filter({ hasText: 'Zaren' }).getByRole('img', { name: 'Zusatz' })).toHaveCount(1);
+    await expect(nbInhalt(page).locator('li').filter({ hasText: '1892' }).locator('.marke')).toHaveCount(0);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Notizbuch ohne Fund: „Nussknacker 0 von N“, keine Instrumente', async ({ page }) => {
+    await starte(page, stand());
+    await nbk(page).click();
+    await page.locator('.ov2.notizbuch [data-t="gelernt"]').click();
+    await expect(nbInhalt(page).locator('.nzahl')).toContainText('Nussknacker 0 von');
+    await expect(nbInhalt(page).locator('.instr')).toHaveCount(0);
+    await expect(nbInhalt(page)).toContainText('Noch nichts notiert.');
+  });
+
+  test('versteckter Nussknacker (Wissen): kleine Figur ohne Ring und Etikett, Fund mit Zähler und Notiz, danach mit Häkchen; das zweite Antippen belohnt nicht noch einmal', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand());
+    const o = await page.evaluate(() => RAEUME.buero.orte.find(x => x.art === 'versteck'));
+    const gesamt = await page.evaluate(() => WELT.nussknacker(W.z, RAEUME).gesamt);
+    await expect(nuss(page)).toHaveCount(1);
+    await expect(nuss(page)).toHaveAccessibleName('Versteckter Nussknacker');
+    await expect(nuss(page)).toHaveAttribute('role', 'button');
+    await expect(nuss(page).locator('image')).toHaveAttribute('href', 'img/fig/nuss.webp');
+    expect(await nuss(page).locator('image').getAttribute('height')).toBe('5');
+    await expect(nuss(page).locator('.schatten')).toHaveCount(1);
+    await expect(nuss(page).locator('.cap, .halo, .em, .nck')).toHaveCount(0);
+    await page.locator('#tipps').click(); // auch mit „Tippstellen zeigen“ bleibt er versteckt
+    await expect(nuss(page).locator('.cap, .halo, .em')).toHaveCount(0);
+    await page.locator('#tipps').click();
+    await nuss(page).click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText(text(o.lines[0]));
+    await spricht(page);
+    await expect(notiz(page)).toContainText(`Nussknacker gefunden: 1 von ${gesamt}`);
+    await expect(notiz(page)).toContainText(await page.evaluate(w => KATALOG.wissen[w].text, o.lohn.id));
+    let s = await gespeichert(page);
+    expect(s.flaggen['nuss:buero']).toBe(true);
+    expect(s.flaggen['gelernt:' + o.lohn.id]).toBe(true);
+    await expect(nuss(page)).toHaveClass(/gefunden/);
+    await expect(nuss(page).locator('.nck')).toHaveCount(1);
+    await expect(notiz(page)).toHaveCount(0, { timeout: 7000 });
+    // zweites Antippen: eine freundliche Antwort, keine Meldung, kein zweiter Zähler
+    await nuss(page).click();
+    await talk(page).waitFor();
+    expect(o.sonst.map(l => text(l[0]))).toContain(await sagtText(page));
+    await spricht(page);
+    await page.waitForTimeout(300);
+    await expect(notiz(page)).toHaveCount(0);
+    s = await gespeichert(page);
+    expect(Object.keys(s.flaggen).filter(f => f.startsWith('nuss:'))).toEqual(['nuss:buero']);
+    await nbk(page).click();
+    await page.locator('.ov2.notizbuch [data-t="gelernt"]').click();
+    await expect(nbInhalt(page).locator('.nzahl')).toHaveText(`Nussknacker 1 von ${gesamt}`);
+    await expect(nbInhalt(page).locator('li').filter({ hasText: await page.evaluate(w => KATALOG.wissen[w].text.slice(0, 20), o.lohn.id) }).getByRole('img', { name: 'Zusatz' })).toHaveCount(1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('versteckter Nussknacker (Instrument): „Neues Instrument“ mit Bild, im Notizbuch unter den Instrumenten', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ raum: 'buchladen_aussen', pos: [101, 92] }));
+    const o = await page.evaluate(() => RAEUME.buchladen_aussen.orte.find(x => x.art === 'versteck'));
+    const i = await page.evaluate(id => KATALOG.instrumente[id], o.lohn.id);
+    await nuss(page).click();
+    await spricht(page);
+    await expect(notiz(page)).toContainText('Nussknacker gefunden: 1 von');
+    await expect(notiz(page)).toContainText('Neues Instrument: ' + i.name);
+    await expect(notiz(page).locator('img')).toHaveAttribute('src', i.bild);
+    await expect(notiz(page).locator('img')).toHaveAttribute('alt', '');
+    expect((await gespeichert(page)).flaggen['instrument:' + o.lohn.id]).toBe(true);
+    await nbk(page).click();
+    await page.locator('.ov2.notizbuch [data-t="gelernt"]').click();
+    await expect(nbInhalt(page).getByRole('listitem').filter({ hasText: i.name })).toHaveCount(1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Abbruch beim Lesen: der Fund zählt, das Wissen kommt beim nächsten Antippen als Notiz nach, ohne zweiten Fund', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand());
+    const o = await page.evaluate(() => RAEUME.buero.orte.find(x => x.art === 'versteck'));
+    await nuss(page).click();
+    await talk(page).waitFor();
+    await page.evaluate(() => draw());
+    let s = await gespeichert(page);
+    expect(s.flaggen['nuss:buero']).toBe(true);
+    expect(s.flaggen['gelernt:' + o.lohn.id]).toBeUndefined();
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await nuss(page).click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText(text(o.lines[0]));
+    await spricht(page);
+    await expect(notiz(page)).toContainText('Notiert');
+    await expect(notiz(page)).not.toContainText('gefunden');
+    expect((await gespeichert(page)).flaggen['gelernt:' + o.lohn.id]).toBe(true);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Tastatur und Querformat: erreichbar, Enter findet, Fokusring sichtbar, Tippfläche mindestens 44 px', async ({ page }) => {
+    await page.setViewportSize({ width: 568, height: 320 });
+    await starte(page, stand());
+    const r = await nuss(page).locator('.treffer').boundingBox();
+    expect(r.width).toBeGreaterThanOrEqual(44);
+    expect(r.height).toBeGreaterThanOrEqual(44);
+    let da = false;
+    for (let i = 0; i < 30 && !da; i++) { await page.keyboard.press('Tab'); da = await page.evaluate(() => !!document.activeElement.closest('#spl .versteck')); }
+    expect(da).toBe(true);
+    expect(await nuss(page).locator('.treffer').evaluate(e => getComputedStyle(e).stroke)).toBe('rgb(255, 255, 255)');
+    await page.keyboard.press('Enter');
+    await talk(page).waitFor();
+    await spricht(page);
+    await expect(notiz(page)).toContainText('Nussknacker gefunden');
+    const m = await page.evaluate(() => ({ doc: document.documentElement.scrollHeight - document.documentElement.clientHeight, n: document.querySelector('.welt .notiz').getBoundingClientRect() }));
+    expect(m.doc).toBeLessThanOrEqual(0);
+    expect(m.n.bottom).toBeLessThanOrEqual(320);
+  });
+
+  test('im Startraum ist der Nussknacker erst nach der Anfangsszene da', async ({ page }) => {
+    await ganzNeu(page);
+    await expect(nuss(page)).toHaveCount(0);
+    await anfangsszeneDurchspielen(page);
+    const daten = await page.evaluate(() => RAEUME[START.raum].orte.some(o => o.art === 'versteck'));
+    await expect(nuss(page)).toHaveCount(daten ? 1 : 0);
+  });
+});
+
