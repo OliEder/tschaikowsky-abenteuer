@@ -138,14 +138,31 @@ test('Drehen behält den Fokus auf dem Ort', async ({ page }) => {
 
 for (const [w, h] of [[320, 568], [390, 664]]) {
   test(`Kopf bei ${w}×${h}: alle Knöpfe im Bild und mindestens 44 px, auch im Gespräch`, async ({ page }) => {
-    await starte(page, [w, h], STAND('markt', [60, 88]));
+    await starte(page, [w, h], STAND('arbeitszimmer', [26, 92])); // der längste Raumtitel
     const pruefe = async wann => {
       const k = await page.evaluate(() => [...document.querySelectorAll('.hud .hb')].filter(b => !b.hidden).map(b => { const r = b.getBoundingClientRect(); return { id: b.id, l: r.left, r: r.right, b: r.width, h: r.height }; }));
       for (const b of k) { expect(b.r, `${wann}: ${b.id}`).toBeLessThanOrEqual(w); expect(b.l).toBeGreaterThanOrEqual(0); expect(Math.min(b.b, b.h), `${wann}: ${b.id}`).toBeGreaterThanOrEqual(44); }
     };
     await pruefe('Raum');
-    await page.locator('#spl [data-id="hebel"] .treffer').click();
+    await page.locator('#spl [data-id="tsch"] .treffer').click();
     await expect(page.locator('#pz')).toBeVisible();
     await pruefe('Gespräch');
   });
 }
+
+test('iPhone SE hoch, sehr viele Antworten: nur die Antworten rollen, „Gespräch beenden“ bleibt im Bild', async ({ page }) => {
+  await starte(page, [320, 568], STAND('arbeitszimmer', [26, 92]));
+  // mehr Antworten, als je in den Daten stehen: die Darstellung muss trotzdem halten
+  await page.evaluate(() => { const k = RAEUME.arbeitszimmer.orte.find(o => o.id === 'tsch').knoten.hallo.optionen; for (let i = 1; i <= 6; i++) k.splice(k.length - 1, 0, { text: 'Eine sehr lange Testantwort Nummer ' + i + ', die zwei Zeilen braucht', ende: true }); });
+  await page.locator('#spl [data-id="tsch"] .treffer').click();
+  while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
+  const m = await page.evaluate(() => {
+    const r = e => e.getBoundingClientRect(), p = r(document.querySelector('#p')), g = r(document.querySelector('#gend')), a = document.querySelector('#p .antw');
+    return { p, g, vh: innerHeight, rollt: a.scrollHeight > a.clientHeight + 1 };
+  });
+  expect(m.rollt, 'die Antworten rollen').toBe(true);
+  expect(m.g.bottom).toBeLessThanOrEqual(Math.min(m.p.bottom, m.vh) + 0.5);
+  expect(m.g.top).toBeGreaterThanOrEqual(m.p.top);
+  await page.locator('#gend').click();
+  await expect(page.locator('#p .antw')).toHaveCount(0);
+});
