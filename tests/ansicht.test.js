@@ -350,8 +350,8 @@ test('passtOptionen: aufgefüllt wird nur mit gehörten Stücken (gehoert), die 
   assert.ok(passtOptionen({passt:'a',optionen:['a']},MEL,LCG(4)).includes('b'));
 });
 
-test('passtOptionen: das Klavier der echten Welt gibt drei Klänge, Marsch, Walzer und Zuckerfee',()=>{
-  const q=RAE.arbeitszimmer.orte.find(o=>o.id==='klavier').raetsel;
+test('passtOptionen: mit den Melodien des echten Katalogs drei Klänge, Marsch, Walzer und Zuckerfee (seit K20 hat das Klavier kein solches Rätsel mehr; die Art bleibt erlaubt)',()=>{
+  const q={passt:'walzer',optionen:Object.keys(KAT.melodien)};
   const r=passtOptionen(q,KAT.melodien,LCG(6));
   assert.deepEqual([...r].sort(),['marsch','walzer','zuckerfee']);
   assert.ok(r.includes(q.passt));

@@ -237,3 +237,33 @@
 .welt #inv .slot.plan .pe{filter:drop-shadow(0 1px 2px #000)}
 .welt #inv .slot.plan .plancap{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;padding:1px 6px;border-radius:6px;background:#101a3af2;color:var(--ink);font-size:13px;white-space:nowrap;opacity:0;pointer-events:none}
 .welt #inv .slot.plan:focus-visible .plancap,.welt #inv .slot.plan:hover .plancap{opacity:1}
+/* Notenpult (A17a): oben das Blatt groß, darunter Tschaikowskis Sätze und die Knöpfe; im niedrigen Querformat nebeneinander, im Hochformat untereinander */
+.welt .pult{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"blatt blatt" "feld knoepfe" "ton ton";gap:10px 16px;align-items:start;padding-top:46px}
+.welt .pult .pblatt{grid-area:blatt;position:relative;min-width:0;text-align:center}
+.welt .pult .pblatt svg.noten{display:inline-block;height:clamp(110px,38vh,280px);width:auto;max-width:100%;background:#fff;border-radius:8px}
+.welt .pult .pklang{position:absolute;right:6px;top:2px;font-size:26px;color:var(--gold);opacity:0}
+.welt .pult.klingt .pklang{opacity:1}
+@media (prefers-reduced-motion:no-preference){.welt .pult.klingt .pklang{animation:pklang .6s ease-in-out infinite alternate}@keyframes pklang{to{transform:translateY(-6px)}}}
+.welt .pult .pfeld{grid-area:feld;min-width:0}
+.welt .pult .pfeld .bub{margin:0;gap:8px;align-items:center}
+.welt .pult .pfeld .av{width:44px;height:44px;flex:none}
+.welt .pult #pnx{margin-top:6px}
+.welt .pult .pknoepfe{grid-area:knoepfe;display:flex;flex-direction:column;gap:6px;min-width:0}
+.welt .pult .pknoepfe .btn.sm,.welt .pult .pknoepfe .opt{margin:0;min-height:44px;text-align:left}
+.welt .pult .pton{grid-area:ton;margin:0}
+.welt .pult .pspielt{margin:0}
+.welt .aufpult rect{fill:#fff;stroke:#5a4630;stroke-width:.3}
+.welt .aufpult path{stroke:#333;stroke-width:.15}
+@media (orientation:portrait){
+  .welt .pult{grid-template-columns:1fr;grid-template-areas:"blatt" "feld" "knoepfe" "ton";padding-top:50px}
+  .welt .pult .pblatt{overflow-x:auto}
+  .welt .pult .pblatt svg.noten{height:110px;max-width:none}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .welt .pult{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"blatt feld" "blatt knoepfe" "ton knoepfe";padding-top:44px;gap:4px 10px}
+  .welt .pult .pblatt svg.noten{height:auto;width:100%;max-height:calc(100dvh - 150px)}
+  .welt .pult .pfeld .say{font-size:14px;line-height:1.25}
+  .welt .pult .pfeld .av{width:34px;height:34px}
+  .welt .pult .pknoepfe .opt{font-size:14px;padding:4px 8px}
+  .welt .pult .pton{font-size:13px}
+}
