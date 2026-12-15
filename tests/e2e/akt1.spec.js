@@ -1,4 +1,4 @@
-/* Akt-1-Ausschnitt im Browser: Spielerwahl (A0), Karte als Mittelpunkt (A8). Weitere Abschnitte folgen mit A9 und A10. */
+/* Akt-1-Ausschnitt im Browser: Spielerwahl (A0), Karte als Mittelpunkt (A8), Orte mit Zustand, Wissen und Hören-Orte (A5). Weitere Abschnitte folgen mit A9 und A10. */
 const { test, expect } = require('@playwright/test');
 
 const ort = (page, id) => page.locator(`#sc [data-id="${id}"]`);
@@ -289,4 +289,186 @@ test.describe('Spielerwahl', () => {
       expect(fehler).toEqual([]);
     });
   }
+});
+
+/* ---------- Orte mit Zustand, Wissen und Hören-Orte (A5) ---------- */
+const talk = page => page.locator('.play[data-mode="talk"]');
+/* Klickt Sprechblasen weg, solange eine offen ist */
+async function spricht(page) {
+  await talk(page).waitFor({ timeout: 15000 });
+  for (let i = 0; i < 12 && (await talk(page).count()); i++) {
+    await page.locator('#nx').click();
+    await page.waitForTimeout(60);
+  }
+}
+const notiz = page => page.locator('.welt .notiz');
+const sagt = page => page.locator('#p .say');
+const ohneFehler = page => { const f = []; page.on('pageerror', e => f.push(e.message)); return f; };
+/* Spielstand mit Ton an, damit Melodien spielen */
+async function mitTon(page, welt, mute) {
+  await page.goto('/index.html');
+  await page.evaluate(([w, m]) => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: m, welt: w })); }, [welt, mute]);
+  await page.reload();
+  await page.locator('#weltgo').click();
+  await page.locator('#sc').waitFor();
+}
+const marktStand = (zusatz = {}) => stand({ raum: 'markt', pos: [60, 88], ...zusatz });
+
+test.describe('Markt: Zustand, Wissen und Hören', () => {
+  test('der Hebel am Nussknacker startet die Geschichte, danach kommen nur noch allgemeine Antworten', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await neuesSpiel(page);
+    await ort(page, 'hebel').click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Sankt Petersburg');
+    await spricht(page);
+    for (let i = 0; i < 3; i++) {
+      await ort(page, 'hebel').click();
+      await talk(page).waitFor();
+      await expect(sagt(page)).not.toContainText('Sankt Petersburg');
+      await expect(sagt(page)).toContainText(/Knack|Mandeln/);
+      await spricht(page);
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('die Drehorgel spielt die Melodie, beim ersten Mal erscheint „Notiert“, danach nicht mehr', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitTon(page, marktStand(), false);
+    await ort(page, 'drehorgel').click();
+    await talk(page).waitFor();
+    expect(await page.evaluate(() => mu.src)).toContain('audio/nk/marsch.mp3');
+    await expect(notiz(page)).toHaveCount(0); // erst nach dem Erzählen
+    await spricht(page);
+    await expect(notiz(page)).toBeVisible();
+    await expect(notiz(page)).toContainText('Melodie');
+    await expect(notiz(page)).toContainText('vom Weihnachtsmarkt');
+    await expect(notiz(page)).toHaveAttribute('role', 'status');
+    await expect(notiz(page)).toHaveClass(/gross/);
+    expect((await gespeichert(page)).flaggen['gehoert:marsch']).toBe(true);
+    // zweites Mal: Melodie spielt wieder, keine Erzählung, kein Hinweis, das Spiel hängt nicht
+    await expect(notiz(page)).toHaveCount(0, { timeout: 7000 });
+    await ort(page, 'drehorgel').click();
+    await expect(talk(page)).toHaveCount(0);
+    await page.waitForTimeout(300);
+    expect(await notiz(page).count()).toBe(0); // sofort prüfen: ein erneutes Warten würde einen kurzen Hinweis übersehen
+    await ort(page, 'hebel').click(); // das Spiel läuft weiter (busy ist zurückgesetzt)
+    await talk(page).waitFor();
+    expect(fehler).toEqual([]);
+  });
+
+  test('bei ausgeschaltetem Ton spielt die Drehorgel nicht von selbst, der Hinweis kommt trotzdem', async ({ page }) => {
+    await mitTon(page, marktStand(), true);
+    const vorher = await page.evaluate(() => mu.src);
+    await ort(page, 'drehorgel').click();
+    await spricht(page);
+    expect(await page.evaluate(() => mu.src)).toBe(vorher);
+    await expect(notiz(page)).toContainText('Melodie');
+  });
+
+  test('wird das Spiel mitten in der Erzählung verlassen, bleibt der Hörstand gespeichert und nichts stürzt ab', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitTon(page, marktStand(), false);
+    await ort(page, 'drehorgel').click();
+    await talk(page).waitFor();
+    await page.evaluate(() => draw());
+    await page.waitForTimeout(500);
+    await expect(notiz(page)).toHaveCount(0);
+    expect((await gespeichert(page)).flaggen['gehoert:marsch']).toBe(true);
+    expect(fehler).toEqual([]);
+  });
+
+  test('der Marktstand gibt das Blatt einmal, danach ist der Ort weg', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'stand').click();
+    await spricht(page);
+    await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveCount(1);
+    await expect(ort(page, 'stand')).toHaveCount(0);
+    await expect(page.locator('#inv .slot')).toHaveCount(1);
+  });
+});
+
+test.describe('Büro: Wissen und Verweis', () => {
+  test('der Kalender gibt Wissen („Notiert“, Flagge erst nach dem Lesen), das zweite Antippen verweist aufs Notizbuch', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitStand(page, stand());
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('1892');
+    expect((await gespeichert(page)).flaggen['gelernt:jahr1892']).toBeUndefined(); // noch nicht zu Ende gelesen
+    await spricht(page);
+    await expect(notiz(page)).toContainText('Kalender');
+    expect((await gespeichert(page)).flaggen['gelernt:jahr1892']).toBe(true);
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Notizbuch');
+    await spricht(page);
+    expect(fehler).toEqual([]);
+  });
+
+  test('wird mitten im Lesen abgebrochen, gilt das Wissen nicht als gelesen', async ({ page }) => {
+    await mitStand(page, stand());
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+    await page.evaluate(() => draw());
+    await page.waitForTimeout(400);
+    const s = await gespeichert(page);
+    expect(s.flaggen['gelernt:jahr1892']).toBeUndefined();
+    await expect(notiz(page)).toHaveCount(0);
+  });
+
+  test('Orte mit nur allgemeinen Antworten stürzen nie ab, auch bei vielen Antippen', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitStand(page, stand());
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    for (const id of ['bild', 'bild', 'bild', 'bild', 'kalender', 'kalender', 'kalender', 'kalender', 'kalender']) {
+      await ort(page, id).click();
+      await talk(page).waitFor();
+      await expect(sagt(page)).not.toBeEmpty();
+      await spricht(page);
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('die ersten drei Einträge sind groß, ab dem vierten kurz', async ({ page }) => {
+    await mitStand(page, stand({ zaehler: { verweise: 0, zuletzt: {}, eintraege: 2 } }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await ort(page, 'kalender').click();
+    await spricht(page);
+    await expect(notiz(page)).toHaveClass(/gross/); // der dritte Eintrag
+    await expect(notiz(page)).toHaveCount(0, { timeout: 7000 });
+    await ort(page, 'bild').click();
+    await spricht(page);
+    await expect(notiz(page)).toBeVisible();
+    await expect(notiz(page)).not.toHaveClass(/gross/); // der vierte
+  });
+});
+
+test.describe('Orte: Tastatur und Beschriftung', () => {
+  test('alle Tippstellen sind Schaltflächen mit Beschriftung, die Drehorgel lässt sich mit Enter spielen', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitTon(page, marktStand(), true);
+    const orte = page.locator('#spl [data-id]');
+    const n = await orte.count();
+    expect(n).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < n; i++) {
+      await expect(orte.nth(i)).toHaveAttribute('role', 'button');
+      await expect(orte.nth(i)).toHaveAttribute('tabindex', '0');
+      expect((await orte.nth(i).getAttribute('aria-label')).length).toBeGreaterThan(2);
+    }
+    await ort(page, 'drehorgel').focus();
+    await page.keyboard.press('Enter');
+    await talk(page).waitFor();
+    await spricht(page);
+    await expect(notiz(page)).toContainText('Melodie');
+    // nach der Antwort liegt der Fokus wieder auf einem Ort
+    expect(await page.evaluate(() => !!document.activeElement.closest('#spl [data-id]'))).toBe(true);
+    expect(fehler).toEqual([]);
+  });
 });

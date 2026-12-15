@@ -180,6 +180,26 @@ function sprich(lines,done){
   W.busy=true;
   dialog(panel(),lines,()=>{setHTML(panel(),'');W.busy=false;if(done)done()})}
 
+/* „Notiert“-Hinweis: Die ersten drei Einträge groß und länger, der Notizbuch-Knopf pulsiert (falls es ihn gibt); danach nur kurz */
+function notiere(text){
+  const gross=WELT.zaehle(W.z,'eintraege')<=3,el=document.createElement('div');
+  el.className='notiz'+(gross?' gross':'');el.setAttribute('role','status');
+  setHTML(el,`<b>📝 Notiert</b><span>${esc(text)}</span>`);
+  $('.world').appendChild(el);
+  speichere();
+  const nb=$('#nbbtn');if(nb){nb.classList.add('puls');later(()=>nb.classList.remove('puls'),gross?4000:1200)}
+  later(()=>el.remove(),gross?4000:1800)}
+/* Wissen zu Ende gelesen: Flagge setzen, Eintrag im Notizbuch melden */
+function notiereWissen(id){
+  WELT.gelesen(W.z,id);speichere();
+  const w=KATALOG.wissen[id];if(w)notiere(w.text)}
+/* Hören-Ort: die Melodie spielt (bei Ton aus nicht von selbst), beim ersten Mal erzählt die Erzählerin und danach kommt der Hinweis.
+   Wird das Spiel mitten in der Erzählung verlassen, läuft die Rückmeldung nicht mehr (gen); der Hörstand (gehoert:) ist schon gespeichert. */
+function hoeren(r,weiter){
+  const m=KATALOG.melodien[r.melodie];
+  if(m&&!P.mute)clip(m.ausschnitt);
+  sprich(r.lines,()=>{if(m&&r.erstmals)notiere('Eine Melodie '+m.fundort+'. Die Noten stehen im Notizbuch.');weiter()})}
+
 /* Bewegung: Linie entlang laufen, setze(x, y, links) zeichnet jeden Schritt */
 function animiere(pts,tempo,setze,fertig){
   const g=gen,L=laenge(pts),ende=pts[pts.length-1];
@@ -218,7 +238,9 @@ function antwort(r,id,von){
       const L=[r.sperrgrund];
       if(r.hatGegenstand)L.push('P|Du hast etwas dafür dabei. Tippe es oben links in der Leiste an und dann noch einmal hier.');
       return sprich(L,weiter)}
-    case 'ansehen':case 'figur':case 'gegenstand':return sprich(r.lines,weiter);
+    case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);weiter()});
+    case 'gegenstand':return sprich(r.lines,weiter);
+    case 'hoeren':return hoeren(r,weiter);
     case 'raetsel':return loese(r.raetsel,id);
     case 'ausgang':return wechsle(r,von);
     case 'karte':return karteOeffnen(r.von);
@@ -301,6 +323,6 @@ function pruefeEnde(){
   const z=W.z;
   if(ZIEL(z)&&!z.flaggen.ende_gezeigt){
     z.flaggen.ende_gezeigt=true;speichere();
-    return sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'],fokus)}
+    return sprich(['P|Geschafft! Das erste von acht Notenblättern ist gerettet.','E|Hier endet der Ausschnitt. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
 if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie};
