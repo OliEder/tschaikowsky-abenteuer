@@ -827,3 +827,134 @@ test('Versteck: die gesprochenen Zeilen stehen in zeilenVon (jede braucht eine A
   const{R}=nuss(IN);
   assert.deepEqual(WELT.zeilenVon(R.a.orte[0]),['E|Ein winziger Nussknacker!','E|Den hast du schon.','E|Den kennst du schon.','E|Schon gefunden!']);
 });
+
+/* ---- K16: Sichtbarkeit von Orten (zeige), Auslöser beim Betreten (eintritt), Antworten auf leere Klicks (leer) ---- */
+const sichtWelt=()=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},
+    eintritt:[{wenn:['nacht'],nicht:['gruss'],ort:'eule'},{nicht:['gruss'],ort:'g'}],
+    orte:[
+     {id:'g',art:'gespraech',x:10,y:50,cap:'Tschaikowski',zeige:{nicht:['gruss']},start:[{knoten:'k'}],knoten:{k:{lines:['T|Hallo!'],optionen:[{text:'Hallo!',setzt:['gruss'],ende:true}]}}},
+     {id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['b','e'],hinweise:['P|h1','P|h2','P|h3'],zeige:{wenn:['gruss']}},
+     {id:'eule',art:'ansehen',x:40,y:50,cap:'Eule',lines:['E|Uhu!'],zeige:{wenn:['nacht']}},
+     {id:'bank',art:'ansehen',x:70,y:50,cap:'Bank',lines:['E|Eine Bank.'],hinweise:['P|b1','P|b2','P|b3']}]},
+   b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'zurueck',art:'ausgang',x:5,y:50,cap:'Zurück',ziel:['a','start']}]}};
+  return{R,z:WELT.neu(R,START_A)}};
+const ortIn=(R,id)=>R.a.orte.find(o=>o.id===id);
+
+test('sichtbar: ohne zeige immer, sonst nach wenn und nicht',()=>{
+  const{R,z}=sichtWelt();
+  assert.equal(WELT.sichtbar(z,ortIn(R,'bank')),true);
+  assert.equal(WELT.sichtbar(z,ortIn(R,'g')),true);
+  assert.equal(WELT.sichtbar(z,ortIn(R,'tuer')),false);
+  z.flaggen.gruss=true;
+  assert.equal(WELT.sichtbar(z,ortIn(R,'g')),false);
+  assert.equal(WELT.sichtbar(z,ortIn(R,'tuer')),true);
+  assert.equal(WELT.sichtbar(z,{id:'x',zeige:{}}),true,'zeige ohne Bedingung: sichtbar');
+  assert.equal(WELT.sichtbar(z,{id:'x',zeige:{wenn:['gruss'],nicht:['nacht']}}),true);
+  z.flaggen.nacht=true;
+  assert.equal(WELT.sichtbar(z,{id:'x',zeige:{wenn:['gruss'],nicht:['nacht']}}),false);
+});
+
+test('ausloesen: ein unsichtbarer Ort ist wirkungslos und meldet unsichtbar, vor jeder Sperre',()=>{
+  const{R,z}=sichtWelt();
+  const vorher=WELT.klon(z);
+  assert.deepEqual(WELT.ausloesen(z,R,'tuer'),{art:'unsichtbar'});
+  assert.deepEqual(z,vorher);
+  ortIn(R,'tuer').braucht=['schluessel_da'];ortIn(R,'tuer').sperrgrund='P|Zu.';
+  assert.deepEqual(WELT.ausloesen(z,R,'tuer'),{art:'unsichtbar'},'unsichtbar geht vor gesperrt');
+  z.flaggen.gruss=true;
+  assert.equal(WELT.ausloesen(z,R,'tuer').art,'gesperrt');
+  const nachher=WELT.klon(z);
+  assert.deepEqual(WELT.ausloesen(z,R,'g'),{art:'unsichtbar'});
+  assert.deepEqual(z,nachher,'das Gespräch setzt nichts, wenn es unsichtbar ist');
+});
+
+test('eintritt: erste Regel, deren Bedingung gilt und deren Ort sichtbar ist; ändert den Zustand nicht',()=>{
+  const{R,z}=sichtWelt();
+  const vorher=WELT.klon(z);
+  assert.equal(WELT.eintritt(z,R),'g');
+  assert.deepEqual(z,vorher);
+  z.flaggen.nacht=true;
+  assert.equal(WELT.eintritt(z,R),'eule');
+  z.flaggen.gruss=true;
+  assert.equal(WELT.eintritt(z,R),null);
+  z.raum='b';z.flaggen={};
+  assert.equal(WELT.eintritt(z,R),null,'Raum ohne eintritt');
+});
+
+test('eintritt: eine Regel mit unsichtbarem Ort wird übersprungen, ohne Regeln oder bei leerer Liste null',()=>{
+  const{R,z}=sichtWelt();
+  R.a.eintritt=[{ort:'eule'},{ort:'bank'}];
+  assert.equal(WELT.eintritt(z,R),'bank','eule ist ohne nacht unsichtbar');
+  R.a.eintritt=[];
+  assert.equal(WELT.eintritt(z,R),null);
+  delete R.a.eintritt;
+  assert.equal(WELT.eintritt(z,R),null);
+});
+
+test('hinweis: ein unsichtbarer Ort bekommt keinen Hinweis',()=>{
+  const{R,z}=sichtWelt();
+  assert.equal(WELT.hinweis(z,R,[]).text,'P|b1','die Tür ist noch unsichtbar');
+  const s=sichtWelt();s.z.flaggen.gruss=true;
+  assert.equal(WELT.hinweis(s.z,s.R,[]).text,'P|h1');
+});
+
+const LEER_T={allgemein:[['E|a0'],['P|a1'],['E|a2']],a:[['E|r0'],['P|r1']],b:[['E|b0']]};
+test('leer: eine Antwort aus dem allgemeinen Vorrat und dem des Raums, nie zweimal dieselbe hintereinander',()=>{
+  const{z}=sichtWelt();z.flaggen.pip_da=true;
+  const f=zuf(0,0.3,0.6,0.999,0.5,0.1),zeilen=Array.from({length:80},()=>WELT.leer(z,LEER_T,'a',f));
+  for(const r of zeilen)assert.equal(r.art,'leerklick');
+  const l=zeilen.map(r=>r.lines[0]);
+  l.forEach((x,i)=>{if(i)assert.notEqual(x,l[i-1],'zweimal '+x)});
+  assert.deepEqual([...new Set(l)].sort(),['E|a0','E|a2','E|r0','P|a1','P|r1']);
+});
+
+test('leer: der Raum ist nach dem Vorrat des Raums gewählt, ohne Raum gilt z.raum, ein unbekannter Raum hat nur den allgemeinen',()=>{
+  const{z}=sichtWelt();z.flaggen.pip_da=true;
+  const alle=(raum,n=60)=>{const f=zuf(0,0.2,0.4,0.6,0.8,0.99);return new Set(Array.from({length:n},()=>WELT.leer(z,LEER_T,raum,f).lines[0]))};
+  assert.deepEqual([...alle('b')].sort(),['E|a0','E|a2','E|b0','P|a1']);
+  assert.deepEqual([...alle(undefined)].sort(),['E|a0','E|a2','E|r0','P|a1','P|r1'],'z.raum ist a');
+  assert.deepEqual([...alle('nirgends')].sort(),['E|a0','E|a2','P|a1']);
+  assert.deepEqual([...alle('constructor')].sort(),['E|a0','E|a2','P|a1'],'geerbte Namen sind keine Räume');
+  assert.deepEqual([...alle('allgemein')].sort(),['E|a0','E|a2','P|a1'],'allgemein zählt nicht doppelt');
+});
+
+test('leer: vor pip_da spricht Pip nicht, nur die Erzählerin',()=>{
+  const{z}=sichtWelt();
+  const f=zuf(0,0.3,0.6,0.999),l=new Set(Array.from({length:40},()=>WELT.leer(z,LEER_T,'a',f).lines[0]));
+  assert.deepEqual([...l].sort(),['E|a0','E|a2','E|r0']);
+});
+
+test('leer: auch nach einem Raumwechsel nie zweimal dieselbe allgemeine Antwort hintereinander',()=>{
+  const{z}=sichtWelt();z.flaggen.pip_da=true;
+  for(let i=0;i<30;i++){
+    const r1=WELT.leer(z,LEER_T,'a',zuf(i/30)),r2=WELT.leer(z,LEER_T,'b',zuf(i/30));
+    assert.notEqual(r1.lines[0],r2.lines[0]);
+  }
+});
+
+test('leer: leerer oder fehlender Vorrat, eine einzige Antwort, alter Spielstand ohne zaehler',()=>{
+  const{z}=sichtWelt();z.flaggen.pip_da=true;
+  assert.deepEqual(WELT.leer(z,{},'a',zuf(0)),{art:'leerklick',lines:[]});
+  assert.deepEqual(WELT.leer(z,null,'a',zuf(0)),{art:'leerklick',lines:[]});
+  assert.deepEqual(WELT.leer(z,{allgemein:[['P|nur']]},'a',zuf(0.5)).lines,['P|nur']);
+  assert.deepEqual(WELT.leer(z,{allgemein:[['P|nur']]},'a',zuf(0.5)).lines,['P|nur'],'eine einzige darf sich wiederholen');
+  assert.deepEqual(WELT.leer({...z,flaggen:{}},{allgemein:[['P|nur']]},'a',zuf(0.5)).lines,[],'nur Pip und Pip noch nicht da');
+  delete z.zaehler;
+  assert.equal(WELT.leer(z,LEER_T,'a',zuf(0)).art,'leerklick');
+  z.zaehler={zuletzt:{leer:'kaputt'}};
+  assert.equal(WELT.leer(z,LEER_T,'a',zuf(0)).lines.length,1);
+});
+
+test('zeilenLeer: alle gesprochenen Zeilen des Vorrats, je Raum oder alle',()=>{
+  assert.deepEqual(WELT.zeilenLeer(LEER_T).sort(),['E|a0','E|a2','E|b0','E|r0','P|a1','P|r1']);
+  assert.deepEqual(WELT.zeilenLeer(LEER_T,'b').sort(),['E|a0','E|a2','E|b0','P|a1']);
+  assert.deepEqual(WELT.zeilenLeer(null),[]);
+});
+
+test('leer: nur eigene Einträge des Vorrats zählen, keine geerbten',()=>{
+  const{z}=sichtWelt();z.flaggen.pip_da=true;
+  const L=Object.assign(Object.create({a:[['E|geerbt']]}),{allgemein:[['E|eigen']]});
+  for(let i=0;i<5;i++)assert.deepEqual(WELT.leer(z,L,'a',zuf(i/5)).lines,['E|eigen']);
+  assert.deepEqual(WELT.zeilenLeer(L),['E|eigen']);
+});

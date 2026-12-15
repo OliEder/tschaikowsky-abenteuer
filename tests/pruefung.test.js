@@ -1101,6 +1101,9 @@ const ABHAENGIG=[
  ['Versteck verlangt einen Gegenstand',(R,E)=>{nussIn(R).mit='schluessel';nussIn(R).sperrgrund='P|Noch nicht.'},'a.nuss: ein Versteck darf kein mit tragen'],
  ['Versteck klärt Wissen',(R,E)=>{nussIn(R).klaert=['jahr']},'a.nuss: ein Versteck darf kein klaert tragen'],
  ['Versteck mit nach',(R,E)=>{nussIn(R).nach=['E|Klick.']},'a.nuss: ein Versteck darf kein nach tragen'],
+ ['zeige liest nuss:a',(R,E)=>{R.a.orte.find(o=>o.id==='dose').zeige={wenn:['nuss:a']}},'a.dose: '+HAUPTWEG+': nuss:a'],
+ ['zeige liest instrument:triangel',(R,E)=>{R.a.orte.find(o=>o.id==='dose').zeige={nicht:['instrument:triangel']}},'a.dose: '+HAUPTWEG+': instrument:triangel'],
+ ['eintritt liest nuss:a',(R,E)=>{R.a.eintritt=[{wenn:['nuss:a'],ort:'nuss'}]},'a: eintritt Nr. 1: '+HAUPTWEG+': nuss:a'],
 ];
 for(const[wer,aendere,meldung]of ABHAENGIG)test('prüfen: Hauptweg und Versteck, '+wer,()=>{
   const R=nussWelt(),E={katalog:nussKat()};aendere(R,E);
@@ -1120,4 +1123,119 @@ test('loesbar: ohne alle Verstecke bleibt die Welt lösbar',()=>{
   const R=nussWelt();
   for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='versteck');
   assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).loesbar,true);
+});
+
+/* ---- K16: Sichtbarkeit (zeige), Auslöser beim Betreten (eintritt), Figuren im Raum (figur, hoehe), Antworten auf leere Klicks (LEER) ---- */
+const k16Welt=()=>{const R=welt();
+  R.a.eintritt=[{nicht:['offen'],ort:'gast'}];
+  R.a.orte.push({id:'gast',art:'gespraech',x:40,y:20,cap:'Gast',figur:'tsch',hoehe:30,zeige:{nicht:['offen']},start:[{knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[{text:'Hallo.',ende:true}]}}});
+  return R};
+const gastIn=R=>R.a.orte.find(o=>o.id==='gast');
+const leerOk=()=>({allgemein:[['E|Hier ist nichts.'],['P|Nicht mal Krümel.']],a:[['E|Nur Staub.']],b:[['P|Leer.','E|Ganz leer.']]});
+test('prüfen: zeige, eintritt, figur, hoehe und ein gültiger Vorrat für leere Klicks ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(k16Welt(),KOMBI,START,{leer:leerOk()}),[]);
+  const R=k16Welt();R.a.eintritt.unshift({wenn:['offen'],ort:'gast'},{ort:'gast'});R.b.eintritt=[{ort:'hans'}];R.a.eintritt.push({});
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a: eintritt Nr. 4 nennt unbekannten Ort undefined');R.a.eintritt.pop();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'mehrere Regeln, eine Figur mit Reaktionen als Listen, ohne Vorrat');
+});
+test('prüfen: eintritt darf auf Gespräch, ansehen und figur zeigen, figur auf Hören-Orte',()=>{
+  const R=hoerWelt();orgelIn(R).figur='drehorgel';
+  R.b.eintritt=[{ort:'hans'}];
+  R.a.orte.push({id:'bild',art:'ansehen',x:30,y:30,cap:'Bild',lines:['E|Ein Bild.']});R.a.eintritt=[{ort:'bild'}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katOk()}),[]);
+});
+const K16FAELLE=[
+ ['zeige ist kein Objekt',(R,E)=>{gastIn(R).zeige='offen'},'a.gast: zeige muss ein Objekt mit wenn und nicht sein'],
+ ['zeige ist eine Liste',(R,E)=>{gastIn(R).zeige=['offen']},'a.gast: zeige muss ein Objekt mit wenn und nicht sein'],
+ ['zeige: wenn keine Liste',(R,E)=>{gastIn(R).zeige={wenn:'offen'}},'a.gast: zeige: wenn muss eine Liste von Flaggen sein'],
+ ['zeige: nicht mit Zahl',(R,E)=>{gastIn(R).zeige={nicht:[5]}},'a.gast: zeige: nicht muss eine Liste von Flaggen sein'],
+ ['zeige mit unbekannter Flagge',(R,E)=>{gastIn(R).zeige={wenn:['nirgends']}},'a.gast: unbekannte Flagge nirgends'],
+ ['eintritt keine Liste',(R,E)=>{R.a.eintritt={ort:'gast'}},'a: eintritt muss eine Liste sein'],
+ ['eintritt-Regel kein Objekt',(R,E)=>{R.a.eintritt=['gast']},'a: eintritt Nr. 1 ist kein Objekt'],
+ ['eintritt ohne ort',(R,E)=>{delete R.a.eintritt[0].ort},'a: eintritt Nr. 1 nennt unbekannten Ort undefined'],
+ ['eintritt mit unbekanntem Ort',(R,E)=>{R.a.eintritt[0].ort='nirgends'},'a: eintritt Nr. 1 nennt unbekannten Ort nirgends'],
+ ['eintritt mit Ort aus einem anderen Raum',(R,E)=>{R.a.eintritt[0].ort='hans'},'a: eintritt Nr. 1 nennt unbekannten Ort hans'],
+ ['eintritt mit geerbtem Namen',(R,E)=>{R.a.eintritt[0].ort='constructor'},'a: eintritt Nr. 1 nennt unbekannten Ort constructor'],
+ ['eintritt auf einen Ausgang',(R,E)=>{R.a.eintritt[0].ort='tuer'},'a: eintritt Nr. 1: Ort tuer muss gespraech, ansehen oder figur sein'],
+ ['eintritt auf einen Gegenstand',(R,E)=>{R.a.eintritt[0].ort='dose'},'a: eintritt Nr. 1: Ort dose muss gespraech, ansehen oder figur sein'],
+ ['eintritt auf einen Ort mit mit',(R,E)=>{gastIn(R).mit='schluessel';gastIn(R).sperrgrund='P|Zu.'},'a: eintritt Nr. 1: Ort gast darf kein mit tragen'],
+ ['eintritt: wenn keine Liste',(R,E)=>{R.a.eintritt[0].wenn='offen'},'a: eintritt Nr. 1: wenn muss eine Liste von Flaggen sein'],
+ ['eintritt: nicht mit Zahl',(R,E)=>{R.a.eintritt[0].nicht=[1]},'a: eintritt Nr. 1: nicht muss eine Liste von Flaggen sein'],
+ ['eintritt mit unbekannter Flagge',(R,E)=>{R.a.eintritt[0].wenn=['nirgends']},'a: eintritt Nr. 1: unbekannte Flagge nirgends'],
+ ['eintritt in einem Raum ohne orte-Liste',(R,E)=>{R.b.orte='x';R.b.eintritt=[{ort:'hans'}]},'b: orte muss eine Liste sein'],
+ ['figur an einem Gegenstand',(R,E)=>{R.a.orte[0].figur='tsch'},'a.dose: figur nur bei gespraech und hoeren'],
+ ['figur als Zahl',(R,E)=>{gastIn(R).figur=5},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur mit Pfad',(R,E)=>{gastIn(R).figur='../tsch'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur mit Endung',(R,E)=>{gastIn(R).figur='tsch.webp'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur leer',(R,E)=>{gastIn(R).figur=''},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['hoehe 0',(R,E)=>{gastIn(R).hoehe=0},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe negativ',(R,E)=>{gastIn(R).hoehe=-5},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe zu groß',(R,E)=>{gastIn(R).hoehe=101},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe als Text',(R,E)=>{gastIn(R).hoehe='30'},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe ohne figur',(R,E)=>{delete gastIn(R).figur},'a.gast: hoehe nur mit figur'],
+ ['Leer ist kein Objekt',(R,E)=>{E.leer=[['E|x']]},'Leer: muss ein Objekt sein'],
+ ['Leer ohne allgemein',(R,E)=>{delete E.leer.allgemein},'Leer: allgemein fehlt'],
+ ['Leer mit unbekanntem Raum',(R,E)=>{E.leer.nirgends=[['E|x']]},'Leer: unbekannter Raum nirgends'],
+ ['Leer mit geerbtem Namen',(R,E)=>{E.leer.constructor=[['E|x']]},'Leer: unbekannter Raum constructor'],
+ ['Leer: Raum mit leerer Liste',(R,E)=>{E.leer.a=[]},'Leer: a muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Antwort ist leer',(R,E)=>{E.leer.allgemein.push([])},'Leer: allgemein muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Antwort ist keine Liste',(R,E)=>{E.leer.b=['P|Leer.']},'Leer: b muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Zeile ohne Sprecher',(R,E)=>{E.leer.a=[['Nur Staub.']]},'Leer: a: Zeile ohne gültigen Sprecher: Nur Staub.'],
+ ['Leer: Zeile mit Zahl',(R,E)=>{E.leer.allgemein[0]=[5]},'Leer: allgemein: Zeile ohne gültigen Sprecher: 5'],
+];
+for(const[wer,aendere,meldung]of K16FAELLE)test('prüfen: '+wer,()=>{
+  const R=k16Welt(),E={leer:leerOk()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('texteLeer: gesprochene Sätze des Vorrats ohne Sprecherkürzel, für einen Raum samt allgemeinem Vorrat oder alle',()=>{
+  assert.deepEqual(PRUEFUNG.texteLeer(leerOk(),'b'),['Hier ist nichts.','Nicht mal Krümel.','Leer.','Ganz leer.']);
+  assert.deepEqual(PRUEFUNG.texteLeer(leerOk()).sort(),['Ganz leer.','Hier ist nichts.','Leer.','Nicht mal Krümel.','Nur Staub.']);
+});
+
+test('wirksameFlaggen: die Flaggen aus zeige und eintritt zählen zum Zustand (Lesestellen K16)',()=>{
+  const R=k16Welt();R.b.eintritt=[{wenn:['nur_eintritt'],nicht:['nur_eintritt_nicht'],ort:'hans'}];
+  gastIn(R).zeige={wenn:['nur_zeige'],nicht:['nur_zeige_nicht']};
+  const w=PRUEFUNG.wirksameFlaggen(R);
+  for(const f of['nur_eintritt','nur_eintritt_nicht','nur_zeige','nur_zeige_nicht','offen'])assert.ok(w.has(f),f);
+});
+
+test('Suchlauf: eine Flagge, die nur in zeige steht, schaltet frei oder wird zur Falle (Lesestelle K16)',()=>{
+  const hebel={id:'hebel',art:'ansehen',x:10,y:50,cap:'Hebel',lines:['E|Klack.'],flagge:'f'};
+  for(const[fall,zeige,sack]of[['wenn',{wenn:['f']},[]],['nicht',{nicht:['f']},[{raum:'a',tasche:[],flaggen:['f']}]]]){
+    const R=raumAB([hebel,{id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',zeige,reaktionen:[{id:'r',lines:['E|Hm.'],wissen:'w'}]},tor(['gelernt:w'])]);
+    const S={raum:'a',eingang:'start'};
+    assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[],fall);
+    const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+    assert.equal(r.loesbar,true,fall);assert.deepEqual(r.nie,[],fall);assert.deepEqual(r.sackgassen,sack,fall);
+  }
+});
+
+/* Welt für eintritt im Suchlauf: von a durch eine Tür nach b; beim Betreten von b löst die Ansicht die wache aus */
+const eintrittWelt=wache=>({
+  a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50],zurueck:[90,50]},orte:[{id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['b','e']}]},
+  b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},eintritt:[{ort:'wache'}],orte:[
+    {id:'wache',x:50,y:50,cap:'Wache',...wache},
+    {id:'schleichen',art:'ansehen',x:20,y:50,cap:'Schleichen',lines:['E|Leise.'],zeige:{nicht:['erwischt']}},
+    {id:'zurueck',art:'ausgang',x:5,y:50,cap:'Zurück',ziel:['a','zurueck']}]}});
+test('Suchlauf: was beim Betreten ausgelöst wird, geschieht sofort (eintritt); ein unsichtbarer Ort zählt nicht als erreicht',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=eintrittWelt({art:'ansehen',lines:['E|Halt!'],flagge:'erwischt'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);
+  assert.deepEqual(r.nie,['b.schleichen'],'wer b betritt, ist schon erwischt');
+  delete R.b.eintritt;
+  assert.deepEqual(PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b').nie,[],'ohne eintritt kann man vorher schleichen');
+});
+test('Suchlauf: ein Gespräch beim Betreten lässt sich durchlaufen oder gleich verlassen, ein gesperrtes lässt den Raum betreten',()=>{
+  const S={raum:'a',eingang:'start'};
+  const g={art:'gespraech',start:[{knoten:'k'}],knoten:{k:{lines:['T|Halt!'],optionen:[{text:'Ja.',setzt:['erwischt'],ende:true},{text:'Tschüs.',ende:true}]}}};
+  const R=eintrittWelt(g);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.flaggen.erwischt===true);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);assert.deepEqual(r.sackgassen,[]);
+  const G=eintrittWelt({...g,braucht:['erwischt'],sperrgrund:'P|Er schläft.'});
+  const t=PRUEFUNG.loesbar(G,[],S,z=>z.raum==='b');
+  assert.equal(t.loesbar,true,'ein gesperrter Auslöser verschluckt den Raumwechsel nicht');
+  assert.deepEqual(t.nie,['b.wache']);
 });

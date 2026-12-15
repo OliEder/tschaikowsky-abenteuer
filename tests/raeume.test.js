@@ -2,8 +2,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const PRUEFUNG=require('../pruefung.js');
 const WELT=require('../welt.js');
-const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,START,ZIEL}=require('../raeume.js');
-const extra={karte:KARTE,katalog:KATALOG};
+const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,START,ZIEL}=require('../raeume.js');
+const extra={karte:KARTE,katalog:KATALOG,leer:LEER};
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
 const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
@@ -25,7 +25,8 @@ test('Der Ausschnitt ist lösbar, ohne Sackgasse, jeder Ort erreichbar, alle Rä
   assert.deepEqual(r.nie,[]);
   assert.deepEqual(r.raeume.sort(),Object.keys(RAEUME).sort());
   /* Die Zahl wächst multiplikativ mit den gelernt:-Merkflaggen der Gespräche (jede Antwort mit nicht gelernt:<wissen> verdoppelt sie ungefähr);
-     gemessen: ohne nicht gelernt:lebenslauf rund 9800, ohne alle rund 3100. 50000 ist die Grenze von loesbar. */
+     gemessen: ohne nicht gelernt:lebenslauf rund 9800, ohne alle rund 3100. 50000 ist die Grenze von loesbar.
+     K16 (Start im Foyer mit Anfangsszene): 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. */
   assert.ok(r.zustaende<50000,'Zustände: '+r.zustaende);
 });
 
@@ -62,6 +63,7 @@ test('Bilder, Ausschnitte und Figuren existieren',()=>{
   for(const r of Object.values(RAEUME))da(r.bild);
   for(const m of Object.values(KATALOG.melodien))da('audio/'+m.ausschnitt+'.mp3');
   for(const f of['pip','tsch','erz','koenig','buch','drehorgel'])da('img/fig/'+f+'.webp');
+  for(const[,o]of alleOrte())if(o.figur)da('img/fig/'+o.figur+'.webp');
   da('img/karte.jpg');
 });
 
@@ -114,7 +116,7 @@ test('Alle drei Darstellungen von Ausgängen kommen vor',()=>{
 
 test('Jeder Gegenstand, den ein Ort oder eine Kombination liefert oder verlangt, hat einen Namen und ein Zeichen',()=>{
   const ids=new Set();
-  for(const r of Object.values(RAEUME))for(const o of r.orte){if(o.gibt)ids.add(o.gibt);if(o.mit)ids.add(o.mit)}
+  for(const r of Object.values(RAEUME))for(const o of r.orte){if(o.gibt)ids.add(o.gibt);if(o.mit)ids.add(o.mit);for(const a of antworten(o))if(a.gibt)ids.add(a.gibt)}
   for(const k of KOMBI){ids.add(k.a);ids.add(k.b);ids.add(k.ergibt)}
   for(const i of ids)assert.ok(GEGENSTAENDE[i]&&GEGENSTAENDE[i].name&&GEGENSTAENDE[i].e,'Gegenstand ohne Eintrag: '+i);
 });
@@ -168,8 +170,8 @@ test('Gemälde und Plakat nennen nur, was im Bild zu sehen ist, und verraten das
   assert.ok(!/Darunter|steht/.test(plakat),'Plakat: '+plakat);
 });
 
-test('Gespräche: eine Antwort, die Wissen bringt, verschwindet, sobald es gelernt ist',()=>{
-  for(const[rid,o]of alleOrte().filter(([,o])=>o.art==='gespraech'))
+test('Gespräche: eine Antwort, die Wissen bringt, verschwindet, sobald es gelernt ist (die Anfangsszene läuft nur einmal und ist ausgenommen)',()=>{
+  for(const[rid,o]of alleOrte().filter(([,o])=>o.art==='gespraech'&&o.id!=='tsch_anfang'))
     for(const[kid,n]of Object.entries(o.knoten))n.optionen.forEach((a,i)=>{
       const w=a.weiter&&o.knoten[a.weiter].wissen;
       if(w)assert.ok((a.nicht||[]).includes('gelernt:'+w),rid+'.'+o.id+':'+kid+' Antwort '+(i+1)+' wiederholt '+w+' ohne nicht gelernt');
@@ -205,7 +207,7 @@ test('Der Auftrag ist ein Gesprächsknoten mit Wissen im Katalog; belegt ist nur
 });
 
 test('Pip hilft auf dem Markt nach dem Fund des Blatts mit dem Wegweiser, ohne gleich das Theater zu nennen',()=>{
-  const z=WELT.neu(RAEUME,START);
+  const z=WELT.neu(RAEUME,{raum:'markt',eingang:'start'});
   assert.equal(WELT.hinweis(z,RAEUME,KOMBI).text,ort('markt','stand').hinweise[0]);
   WELT.ausloesen(z,RAEUME,'stand');
   const w=ort('markt','wegweiser').hinweise;
@@ -238,7 +240,9 @@ test('Die Wegpunkte der Karte liegen im Bild der Karte, die Beschriftung des Bü
 /* Die Hauptsperren sind echte Sperren: fällt eine Quelle weg, ist das Ziel unerreichbar.
    (Fiele stattdessen die Bedingung an der Sperre weg, bliebe die Welt lösbar, und dieser Test schlüge an.) */
 /* Die Gespräche gehören nicht zum Hauptweg (das Klavier verlangt nur gehoert:-Flaggen) und blähen den Suchlauf auf; die Läufe hier lassen sie weg. */
-const loesbarOhne=(f,n)=>{const R=kopie(RAEUME),K=kopie(KOMBI);for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='gespraech');f(R,K);return lauf('ohne:'+n,R,K,ZIEL).loesbar};
+/* Die Anfangsszene (foyer.tsch_anfang) bleibt: ohne sie kommt man nicht aus dem Foyer (K16). */
+const ohneGespraeche=R=>{for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='gespraech'||o.id==='tsch_anfang');return R};
+const loesbarOhne=(f,n)=>{const R=ohneGespraeche(kopie(RAEUME)),K=kopie(KOMBI);f(R,K);return lauf('ohne:'+n,R,K,ZIEL).loesbar};
 test('Ohne eine der Quellen ist das Ziel nicht erreichbar',()=>{
   assert.equal(loesbarOhne(()=>{},'nichts'),true);
   assert.equal(loesbarOhne(R=>{delete R.buero.orte.find(o=>o.id==='schublade').gibt},'schluessel'),false,'ohne Schlüssel');
@@ -284,7 +288,7 @@ test('Das Foyer verteilt: Eingangstür nach draußen, Tür ins Büro, Türen zu 
 });
 
 test('Von draußen führt die Tür ins Foyer, vom Foyer geht es zurück, und die Tür von draußen springt nicht mehr ins Büro',()=>{
-  const z=WELT.neu(RAEUME,START);
+  const z=WELT.neu(RAEUME,START);z.flaggen.pip_da=true;
   z.raum='theater_aussen';
   let r=WELT.ausloesen(z,RAEUME,'tuer');
   assert.equal(r.raum,'foyer');assert.equal(z.raum,'foyer');
@@ -314,7 +318,7 @@ test('Jeder Raum hat genau einen versteckten Nussknacker, die Belohnungen sind g
 });
 
 test('Die Zahl der Nussknacker ist 7, alle lassen sich in einem Spiel finden, und der Zähler stimmt',()=>{
-  const z=WELT.neu(RAEUME,START);
+  const z=WELT.neu(RAEUME,START);z.flaggen.pip_da=true; // im Foyer ist der Nussknacker erst nach der Anfangsszene sichtbar
   assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:0,gesamt:7});
   let n=0;
   for(const rid of Object.keys(RAEUME)){
@@ -335,7 +339,7 @@ test('Die Zahl der Nussknacker ist 7, alle lassen sich in einem Spiel finden, un
 test('Jeder Nussknacker ist im Suchlauf erreichbar und nichts hängt von ihm ab',()=>{
   assert.deepEqual(hauptlauf().nie,[]);
   for(const rid of Object.keys(RAEUME)){
-    const R=kopie(RAEUME);for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='gespraech'&&!(o.art==='versteck'&&r!==R[rid]));
+    const R=ohneGespraeche(kopie(RAEUME));for(const r of Object.values(R))r.orte=r.orte.filter(o=>!(o.art==='versteck'&&r!==R[rid]));
     const l=lauf('nuss:'+rid,R,KOMBI,z=>z.flaggen['nuss:'+rid]===true);
     assert.equal(l.loesbar,true,'nuss:'+rid+' nicht erreichbar');
   }
@@ -390,3 +394,105 @@ test('Büro: der Ausgang liegt auf der Innentür links, die Eingänge auf dem Bo
   assert.ok(RAEUME.buero.eingaenge.strasse[0]>=24,'Eingang strasse steht noch vor der Tür');
   assert.ok(RAEUME.buero.weg[0][0]>=24);
 });
+
+/* ---- K16 Teil 1: Start im Foyer, Anfangsszene beim Betreten, Figuren im Raum, Leerklicks, Stadtplan ---- */
+const SZENE=['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett'];
+/* Alle Stände eines Gesprächs: [Knoten, Zustand] für jede Stelle, die man erreichen kann, und die Zustände nach jedem Ende */
+const gespraech=(z0,rid,id)=>{
+  const o=ort(rid,id),start=WELT.ausloesen(WELT.klon(z0),RAEUME,id).knoten,stellen=[],enden=[],gesehen=new Set(),warte=[[start,WELT.klon(z0)]];
+  while(warte.length){const[kid,z]=warte.pop(),s=kid+JSON.stringify(z.flaggen)+z.tasche;if(gesehen.has(s))continue;gesehen.add(s);
+    const n=WELT.knoten(z,RAEUME,id,kid);if(n.wissen)WELT.gelesen(z,n.wissen);stellen.push([kid,z]);
+    for(const{i}of n.optionen){const c=WELT.klon(z),a=WELT.waehle(c,RAEUME,id,kid,i);if(a.ende)enden.push(c);else warte.push([a.weiter,c])}}
+  return{o,stellen,enden}};
+
+test('Das Spiel beginnt im Foyer; beim Betreten löst die Ansicht die Anfangsszene aus, bis Pip dabei ist',()=>{
+  assert.deepEqual(START,{raum:'foyer',eingang:'eingang'});
+  assert.deepEqual(RAEUME.foyer.eintritt,[{nicht:['pip_da'],ort:'tsch_anfang'}]);
+  const z=WELT.neu(RAEUME,START);
+  assert.equal(WELT.eintritt(z,RAEUME),'tsch_anfang');
+  const a=ort('foyer','tsch_anfang');
+  assert.equal(a.art,'gespraech');assert.equal(a.figur,'tsch');assert.deepEqual(a.zeige,{nicht:['pip_da']});
+  z.flaggen.pip_da=true;
+  assert.equal(WELT.eintritt(z,RAEUME),null,'die Szene läuft nur einmal');
+  assert.equal(WELT.sichtbar(z,a),false,'Tschaikowski ist danach fort');
+  assert.equal(WELT.ausloesen(z,RAEUME,'tsch_anfang').art,'unsichtbar');
+  for(const rid of Object.keys(RAEUME))if(rid!=='foyer'){const y=WELT.neu(RAEUME,START);y.raum=rid;assert.equal(WELT.eintritt(y,RAEUME),null,rid)}
+});
+
+test('Die Anfangsszene ist in einem Durchlauf beendbar und setzt alle Flaggen samt Stadtplan; Pip ist erst dabei, wenn alles andere gesetzt ist',()=>{
+  const{stellen,enden}=gespraech(WELT.neu(RAEUME,START),'foyer','tsch_anfang');
+  const fertig=enden.filter(z=>SZENE.every(f=>z.flaggen[f]));
+  assert.ok(fertig.length>0,'kein Ende mit allen Flaggen');
+  for(const z of fertig)assert.deepEqual(z.tasche,['karte']);
+  for(const[kid,z]of[...stellen,...enden.map(z=>['ende',z])])
+    if(z.flaggen.pip_da)assert.deepEqual(SZENE.filter(f=>!z.flaggen[f]),[],kid+': pip_da vor den anderen Flaggen');
+  for(const z of enden)if(!z.flaggen.pip_da)assert.ok(!z.flaggen.nb_da,'Notizbuch ohne Pip');
+});
+
+test('Wer die Szene abbricht, beginnt beim nächsten Betreten neu, nach der Gabe des Stadtplans bei Pip; der Stadtplan kommt nur einmal',()=>{
+  const z=WELT.neu(RAEUME,START),erst=WELT.ausloesen(z,RAEUME,'tsch_anfang').knoten;
+  const{stellen}=gespraech(z,'foyer','tsch_anfang'); // abbrechen kann man an jeder Stelle
+  const halb=(stellen.find(([,c])=>c.flaggen.hat_karte&&!c.flaggen.pip_da)||[])[1];
+  assert.ok(halb,'keine Stelle nach der Gabe und vor Pip');
+  {
+    assert.equal(WELT.eintritt(halb,RAEUME),'tsch_anfang');
+    const k=WELT.ausloesen(halb,RAEUME,'tsch_anfang').knoten;
+    assert.notEqual(k,erst,'nach der Gabe beginnt die Szene nicht von vorn');
+    const{enden:e2}=gespraech(halb,'foyer','tsch_anfang');
+    for(const c of e2)assert.deepEqual(c.tasche,['karte']);
+  }
+  const vorher=WELT.neu(RAEUME,START);WELT.ausloesen(vorher,RAEUME,'tsch_anfang');
+  assert.equal(WELT.eintritt(vorher,RAEUME),'tsch_anfang','Abbruch am Anfang: die Szene kommt wieder');
+});
+
+test('Aus dem Foyer kommt man erst nach der Anfangsszene; vorher sind die übrigen Orte des Foyers verborgen',()=>{
+  for(const id of['eingangstuer','buerotuer']){
+    const o=ort('foyer',id);assert.deepEqual(o.braucht,['pip_da'],id);
+    assert.ok(/^E\|/.test(o.sperrgrund),id+': vor der Szene spricht die Erzählerin, nicht Pip');
+  }
+  for(const o of RAEUME.foyer.orte)if(!['tsch_anfang','eingangstuer','buerotuer'].includes(o.id))assert.deepEqual(o.zeige,{wenn:['pip_da']},o.id);
+  const r=lauf('foyer',RAEUME,KOMBI,z=>z.raum!=='foyer'&&!z.flaggen.pip_da);
+  assert.equal(r.loesbar,false,'ein Raum außer dem Foyer ist ohne pip_da erreichbar');
+});
+
+test('Figuren im Raum: Tschaikowski im Foyer und im Arbeitszimmer, Buchhändler, Drehorgelspieler; die Drehorgel bleibt der Hören-Ort',()=>{
+  const soll={'foyer.tsch_anfang':'tsch','arbeitszimmer.tsch':'tsch','buchladen.buchhaendler':'buch','markt.spieler':'drehorgel'};
+  const ist=Object.fromEntries(alleOrte().filter(([,o])=>o.figur).map(([rid,o])=>[rid+'.'+o.id,o.figur]));
+  assert.deepEqual(ist,soll);
+  for(const k of Object.keys(soll)){const[rid,id]=k.split('.');assert.equal(ort(rid,id).art,'gespraech',k)}
+  assert.equal(ort('markt','drehorgel').art,'hoeren');assert.equal(ort('markt','drehorgel').figur,undefined);
+  assert.equal(ort('arbeitszimmer','tsch').zeige,undefined,'im Arbeitszimmer ist Tschaikowski immer da');
+  for(const k of Object.keys(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);assert.ok(o.y>=75&&o.y<=95,k+': Fußpunkt auf dem Boden ('+o.y+')')}
+});
+
+test('Leerklicks: mindestens sechs allgemeine Antworten, je Raum zwei bis drei, nur Erzählerin und Pip, ohne Schimpfen',()=>{
+  assert.ok(LEER.allgemein.length>=6);
+  for(const rid of Object.keys(RAEUME))assert.ok(LEER[rid]&&LEER[rid].length>=2&&LEER[rid].length<=3,rid);
+  assert.deepEqual(Object.keys(LEER).sort(),['allgemein',...Object.keys(RAEUME)].sort());
+  for(const z of WELT.zeilenLeer(LEER)){
+    assert.ok(/^[EP]\|/.test(z),z);
+    assert.ok(!/dumm|falsch|Quatsch|nochmal|aufpassen/i.test(z),'schimpft: '+z);
+    assert.ok(!/Notenblatt|Schlüssel|Kalender|Papierkorb|Zahl|\d/.test(z),'verrät: '+z);
+  }
+  const z=WELT.neu(RAEUME,START);z.flaggen.pip_da=true;
+  const l=Array.from({length:40},()=>WELT.leer(z,LEER,'markt').lines.join());
+  l.forEach((x,i)=>{if(i)assert.notEqual(x,l[i-1])});
+});
+
+test('Der Stadtplan ist eine Gabe der Anfangsszene: ohne hat_karte öffnet kein Ausgang die Karte',()=>{
+  assert.deepEqual(GEGENSTAENDE.karte,{name:'Stadtplan',e:'🗺️'});
+  const k=alleOrte().filter(([,o])=>o.ziel==='karte');
+  assert.deepEqual(k.map(([rid,o])=>rid+'.'+o.id).sort(),['buchladen_aussen.strasse','markt.wegweiser','theater_aussen.strasse']);
+  for(const[rid,o]of k){
+    assert.deepEqual(o.braucht,['hat_karte'],rid);
+    const z=WELT.neu(RAEUME,START);z.raum=rid;z.flaggen.pip_da=true;
+    const r=WELT.ausloesen(z,RAEUME,o.id);
+    assert.equal(r.art,'gesperrt',rid);assert.equal(r.sperrgrund,o.sperrgrund);assert.ok(/Stadtplan/.test(o.sperrgrund),rid);
+    z.flaggen.hat_karte=true;
+    assert.equal(WELT.ausloesen(z,RAEUME,o.id).art,'karte',rid);
+  }
+  const gibt=alleOrte().flatMap(([rid,o])=>antworten(o).filter(a=>a.gibt==='karte').map(a=>[rid+'.'+o.id,a]));
+  assert.deepEqual(gibt.map(([k])=>k),['foyer.tsch_anfang'],'genau eine Antwort gibt den Stadtplan (jede gebende Antwort zählt im Suchlauf eigens und verdoppelt die Zustände)');
+  for(const[,a]of gibt)assert.ok(a.setzt.includes('hat_karte'));
+});
+

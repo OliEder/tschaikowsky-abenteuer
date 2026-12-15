@@ -36,9 +36,15 @@
    Wer das Wissen noch nicht gelesen hat, bekommt es beim nächsten Antippen noch einmal. Danach kommt eine Antwort aus sonst (nie dieselbe zweimal hintereinander, wiederholt:true), nie eine zweite Belohnung.
    nussknacker(z,R) zählt {gefunden,gesamt} über die Verstecke aller Räume. notizbuch(z,KAT,R) liefert zusätzlich instrumente (gefundene, in Katalogreihenfolge) und nussknacker;
    ohne R ist gesamt null und gefunden zählt alle nuss:-Flaggen.
+   Sichtbarkeit (K16): Ein Ort mit zeige:{wenn,nicht} ist nur sichtbar, solange die Bedingung gilt (sichtbar(z,o)). Die Ansicht blendet einen unsichtbaren Ort aus;
+   ausloesen auf ihn ist wirkungslos und meldet {art:'unsichtbar'} (noch vor einer Sperre), hinweis übergeht ihn.
+   Auslöser beim Betreten (K16): Ein Raum mit eintritt:[{wenn,nicht,ort}] nennt Orte, die die Ansicht beim Betreten des Raums (auch beim Laden eines Spielstands) sofort auslöst.
+   eintritt(z,R) liefert die id aus der ersten Regel, deren Bedingung gilt und deren Ort sichtbar ist, sonst null; der Zustand bleibt unverändert.
+   Leere Klicks (K16): leer(z,L,raum,zufall) wählt aus L.allgemein und L[raum] (L ist LEER aus raeume.js) eine Antwort {art:'leerklick',lines}, nie dieselbe zweimal hintereinander
+   (gemerkt in zaehler.zuletzt.leer, auch über Raumwechsel hinweg; gibt es nur eine, wiederholt sie sich). Vor der Flagge PIP (pip_da) kommen nur Antworten ohne Pip-Zeile.
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
-  const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5;
+  const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5,PIP='pip_da'; // PIP: ab dieser Flagge ist Pip dabei (leere Klicks)
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   const eigen=(o,k)=>Object.prototype.hasOwnProperty.call(o,k); // kein Object.hasOwn: ältere iPads
@@ -47,6 +53,9 @@ const WELT=(()=>{
   const eingang=(R,raum,e)=>{const p=raumVon(R,raum).eingaenge[e];if(!p)throw new Error('Eingang fehlt: '+key(raum,e));return p.slice()};
   const neu=(R,start)=>({raum:start.raum,pos:eingang(R,start.raum,start.eingang),tasche:[],flaggen:{},erledigt:{},blaetter:[],stufe:{},gesehen:{},zaehler:{verweise:0,zuletzt:{}}});
   const ort=(R,raum,id)=>{const o=raumVon(R,raum).orte.find(x=>x.id===id);if(!o)throw new Error('Ort fehlt: '+key(raum,id));return o};
+  /* Bedingung aus wenn (alle gesetzt) und nicht (keine gesetzt); fehlende Listen gelten als erfüllt */
+  const gilt=(z,b)=>(b.wenn||[]).every(f=>z.flaggen[f])&&!(b.nicht||[]).some(f=>z.flaggen[f]);
+  const sichtbar=(z,o)=>!einfach(o.zeige)||gilt(z,o.zeige);
   const fehlt=(z,o,k,benutzt)=>{
     const f=(o.braucht||[]).filter(n=>!z.flaggen[n]);
     if(o.mit&&!z.erledigt[k]&&!(benutzt===o.mit&&z.tasche.includes(o.mit)))f.push(o.mit);
@@ -55,6 +64,12 @@ const WELT=(()=>{
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
   const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro].filter(Boolean);
   const zeilenKombi=k=>[...(k.lines||[]),...(k.hinweise||[])];
+  /* Vorrat der leeren Klicks: L.allgemein und L[raum] (die Reihenfolge des Vorrats in leer), ohne raum alle Räume */
+  const vorrat=(L,raum)=>{
+    if(!einfach(L))return[];
+    const liste=k=>eigen(L,k)&&Array.isArray(L[k])?L[k]:[];
+    return raum===undefined?Object.keys(L).flatMap(liste):[...liste('allgemein'),...(raum==='allgemein'?[]:liste(raum))]};
+  const zeilenLeer=(L,raum)=>vorrat(L,raum).flat();
 
   /* Wirkungen eines erfolgreich ausgelösten Orts */
   function wirkung(z,raum,o){
@@ -84,8 +99,7 @@ const WELT=(()=>{
   function reagiere(z,raum,o,zufall){
     merke(z);
     const k=key(raum,o.id),art=o.art==='figur'?'figur':'ansehen',gelernt=r=>z.flaggen['gelernt:'+r.wissen];
-    const ok=r=>(r.wenn||[]).every(f=>z.flaggen[f])&&!(r.nicht||[]).some(f=>z.flaggen[f]);
-    const da=(Array.isArray(o.reaktionen)?o.reaktionen:[]).filter(r=>einfach(r)&&ok(r));
+    const da=(Array.isArray(o.reaktionen)?o.reaktionen:[]).filter(r=>einfach(r)&&gilt(z,r));
     if(!Array.isArray(z.gesehen[k]))z.gesehen[k]=[];
     const g=z.gesehen[k],zeige=r=>{if(!g.includes(r.id))g.push(r.id);return antwort(art,r.lines,r.id,r.wissen||null)};
     const offen=da.find(r=>r.wissen&&!gelernt(r));
@@ -97,8 +111,8 @@ const WELT=(()=>{
     const neue=da.find(r=>!g.includes(r.id));
     return neue?zeige(neue):allgemein(z,k,o,art,zufall)}
   /* Gespräche */
-  const sichtbar=(z,a)=>(a.braucht||[]).every(f=>z.flaggen[f])&&!(a.nicht||[]).some(f=>z.flaggen[f]);
-  const startKnoten=(z,o)=>(o.start.find(s=>sichtbar(z,{braucht:s.wenn,nicht:s.nicht}))||{}).knoten;
+  const antwortDa=(z,a)=>gilt(z,{wenn:a.braucht,nicht:a.nicht});
+  const startKnoten=(z,o)=>(o.start.find(s=>gilt(z,s))||{}).knoten;
   const knotenVon=(o,kid)=>einfach(o.knoten)&&eigen(o.knoten,kid)?o.knoten[kid]:null;
   const keyAntwort=(raum,id,kid,i)=>key(raum,id)+':'+kid+':'+i;
   function knoten(z,R,id,kid){
@@ -106,10 +120,10 @@ const WELT=(()=>{
     if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
     const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
     return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
-      optionen:n.optionen.flatMap((a,i)=>sichtbar(z,a)?[{i,text:a.text}]:[])}}
+      optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[])}}
   function waehle(z,R,id,kid,i){
     const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
-    if(!a||!sichtbar(z,a))return{ok:false};
+    if(!a||!antwortDa(z,a))return{ok:false};
     for(const f of a.setzt||[])z.flaggen[f]=true;
     const k=keyAntwort(z.raum,id,kid,i);
     if(a.gibt&&!z.erledigt[k]&&!z.tasche.includes(a.gibt))z.tasche.push(a.gibt);
@@ -138,6 +152,7 @@ const WELT=(()=>{
   /* Tippen auf einen Ort. benutzt = in der Leiste gewählter Gegenstand oder null. */
   function ausloesen(z,R,id,benutzt=null,zufall=Math.random){
     const raum=z.raum,o=ort(R,raum,id),k=key(raum,id);
+    if(!sichtbar(z,o))return{art:'unsichtbar'};
     const fe=fehlt(z,o,k,benutzt);
     if(fe.length)return{art:'gesperrt',sperrgrund:o.sperrgrund||'P|Das geht noch nicht.',fehlt:fe,hatGegenstand:fe.length===1&&fe[0]===o.mit&&z.tasche.includes(o.mit)};
     if((o.art==='ansehen'||o.art==='figur')&&zustand(o)){wirkung(z,raum,o);return reagiere(z,raum,o,zufall)}
@@ -192,7 +207,7 @@ const WELT=(()=>{
     let h=null,kk=null,o=null;
     const kb=K.find(k=>k.hinweise&&z.tasche.includes(k.a)&&z.tasche.includes(k.b));
     if(kb){h=kb.hinweise;kk='h:k:'+kb.a+'+'+kb.b}
-    else{o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]);if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
+    else{o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]&&sichtbar(z,x));if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
     if(!h)return null;
     const n=Math.min(z.stufe[kk]||0,h.length-1);
     if(o&&o.irre){
@@ -200,6 +215,24 @@ const WELT=(()=>{
       if(!z.stufe[ik]&&n<h.length-1&&zufall()<IRRE_CHANCE){z.stufe[ik]=1;return{text:o.irre.text,stufe:n,irre:true,ort:o.irre.ort}}}
     z.stufe[kk]=n+1;
     return{text:h[n],stufe:n}}
+
+  /* Beim Betreten eines Raums: der Ort, den die Ansicht sofort auslöst, oder null */
+  function eintritt(z,R){
+    const r=raumVon(R,z.raum),regeln=Array.isArray(r.eintritt)?r.eintritt:[];
+    for(const e of regeln){
+      if(!einfach(e)||!gilt(z,e))continue;
+      const o=r.orte.find(x=>x.id===e.ort);
+      if(o&&sichtbar(z,o))return e.ort}
+    return null}
+  /* Leerer Klick: Antwort aus dem Vorrat, nie dieselbe wie zuletzt (Index in vorrat(L,raum); der allgemeine Vorrat steht vorn und hat in jedem Raum dieselben Indizes) */
+  function leer(z,L,raum=z.raum,zufall=Math.random){
+    merke(z);
+    const S=vorrat(L,raum),pip=!!z.flaggen[PIP];
+    const da=S.flatMap((l,i)=>Array.isArray(l)&&l.length&&(pip||!l.some(x=>typeof x==='string'&&x.startsWith('P|')))?[i]:[]);
+    if(!da.length)return{art:'leerklick',lines:[]};
+    const last=z.zaehler.zuletzt.leer,wahl=da.length>1?da.filter(i=>i!==last):da;
+    const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];
+    z.zaehler.zuletzt.leer=i;return{art:'leerklick',lines:S[i]}}
 
   /* Karte: Stationen mit Wegen */
   const istStation=(K,s)=>eigen(K.stationen,s);
@@ -223,6 +256,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,ort,ausloesen,geloest,gelesen,zaehle,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zustand};
+  return{neu,klon,ort,sichtbar,eintritt,leer,ausloesen,geloest,gelesen,zaehle,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;
