@@ -1,6 +1,6 @@
 /* Tests der Lauf-Geometrie und des Notenbilds in ansicht.js (rein, ohne Browser). */
 const test=require('node:test'),assert=require('node:assert/strict');
-const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt}=require('../ansicht.js');
+const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren}=require('../ansicht.js');
 const weg=[[0,0],[10,0],[10,10]];
 const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' ≠ '+b);
 
@@ -335,6 +335,21 @@ test('passtOptionen: ändert die Eingaben nicht, unbekannte oder fehlende Melodi
   assert.throws(()=>passtOptionen({passt:'a',optionen:['a']},{a:{}}),/zu wenige/i);
 });
 
+test('passtOptionen: aufgefüllt wird nur mit gehörten Stücken (gehoert), die eigenen Optionen und die richtige Melodie bleiben',()=>{
+  const gehoert=id=>id!=='b'&&id!=='c';
+  for(let s=1;s<30;s++){
+    const r=passtOptionen({passt:'a',optionen:['a']},MEL,LCG(s),gehoert);
+    assert.equal(r.length,3,JSON.stringify(r));
+    assert.ok(r.includes('a'));
+    assert.ok(r.every(id=>id==='a'||gehoert(id)),'nie gehörte Stücke: '+JSON.stringify(r))}
+  // die richtige Melodie wird nicht gefiltert, auch wenn sie als „nicht gehört“ gilt
+  assert.ok(passtOptionen({passt:'a',optionen:['d','e']},MEL,LCG(1),id=>id!=='a').includes('a'));
+  // zu wenig Gehörtes: das Rätsel wirft, statt Ungehörtes anzubieten
+  assert.throws(()=>passtOptionen({passt:'a',optionen:['a']},MEL,LCG(1),()=>false),/zu wenige/i);
+  // ohne gehoert gilt der ganze Katalog (wie bisher)
+  assert.ok(passtOptionen({passt:'a',optionen:['a']},MEL,LCG(4)).includes('b'));
+});
+
 test('passtOptionen: das Klavier der echten Welt gibt drei Klänge, Marsch, Walzer und Zuckerfee',()=>{
   const q=RAE.arbeitszimmer.orte.find(o=>o.id==='klavier').raetsel;
   const r=passtOptionen(q,KAT.melodien,LCG(6));
@@ -355,6 +370,25 @@ test('klickDurchgeklickt: verworfen wird nur ein Klick kurz danach, nahebei, wen
   assert.equal(klickDurchgeklickt(v,{...j,x:100,y:124}),false);
   assert.equal(klickDurchgeklickt({...v,verbunden:true},j),false,'Ziel noch da: kein Fenster wurde geschlossen');
   assert.equal(klickDurchgeklickt({...v,inSzene:true},j),false,'Klick in der Szene: Ort-Klicks bleiben unberührt');
+});
+
+test('klickDurchgeklickt: ist das Ziel davor noch im Dokument, aber gesperrt (inert), gilt es wie weg',()=>{
+  const v={t:1000,x:100,y:100,inSzene:false,verbunden:true,inert:true},j={t:1100,x:103,y:98};
+  assert.equal(klickDurchgeklickt(v,j),true,'Ziel unter einem Fenster: der zweite Klick des Doppelklicks fällt weg');
+  assert.equal(klickDurchgeklickt({...v,inert:false},j),false,'Ziel noch bedienbar');
+  assert.equal(klickDurchgeklickt({...v,verbunden:false,inert:false},j),true);
+  assert.equal(klickDurchgeklickt({...v,inSzene:true},j),false);
+  assert.equal(klickDurchgeklickt({...v},{...j,t:1400}),false);
+});
+
+test('zeigtAnhoeren: im offenen Rätsel kein Anhören-Knopf, sonst nur mit Ausschnitt',()=>{
+  const m={ausschnitt:'nk/marsch'};
+  assert.equal(zeigtAnhoeren(m,false),true);
+  assert.equal(zeigtAnhoeren(m,true),false,'im Rätsel nicht');
+  assert.equal(zeigtAnhoeren({},false),false,'ohne Ausschnitt nie');
+  assert.equal(zeigtAnhoeren({ausschnitt:''},false),false);
+  assert.equal(zeigtAnhoeren(null,false),false);
+  assert.equal(zeigtAnhoeren(m,undefined),true);
 });
 
 test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann kein Markup einschleusen',()=>{

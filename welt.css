@@ -93,7 +93,9 @@
 /* Gespräche: Antworten als große Knöpfe am unteren Rand, wie die Sprechblasen */
 .welt .antw{display:flex;flex-direction:column;gap:8px;margin:6px 0}
 .welt .antw .opt{text-align:left;min-height:44px;font-size:17px}
-.welt .du:empty{display:none}
+/* Leere Live-Regionen bleiben im Dokument (display:none oder visibility:hidden nähmen sie aus dem Baum für Vorlesegeräte, neuer Inhalt würde unzuverlässig vorgelesen), nehmen aber keinen Platz und fangen keine Klicks */
+.welt .du:empty{display:block;height:0;margin:0;padding:0;border:0;overflow:hidden;opacity:0;pointer-events:none}
+.play.welt[data-mode=task] #p:empty{display:block;inset:auto;width:0;height:0;margin:0;padding:0;border:0;overflow:hidden;opacity:0;pointer-events:none}
 .welt .du{font-style:italic;padding:10px 12px;border-left:4px solid var(--gold);background:#ffffff14;border-radius:8px}
 .play.welt[data-mode=task] #p.gesp{inset:auto auto 8px 50%;transform:translateX(-50%);width:min(760px,96%);max-height:70%}
 .welt #p.gesp .btn.sm{margin:4px 0 0;min-height:44px}
@@ -102,11 +104,12 @@
   .ov2.notizbuch{padding:6px}
   .ov2.notizbuch .mbox{padding:6px 10px}
   /* Kopf und Reiter in einer Zeile, der Titel entfällt (das Fenster heißt „Notizbuch“): mehr Platz für den Inhalt */
-  .notizbuch .mbox{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center}
+  /* „Schließen“ steht links vor den Reitern, wie im DOM (so stimmt die Tab-Reihenfolge mit dem Bild überein) und liegt nicht unter dem Notizbuch-Knopf der Karte (#knb) */
+  .notizbuch .mbox{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
   .notizbuch .kopf{display:contents}
   .notizbuch .kopf .q{display:none}
-  .notizbuch .reiter{margin:0;grid-column:1;grid-row:1;flex-wrap:nowrap}
-  .notizbuch #nbzu{grid-column:2;grid-row:1}
+  .notizbuch #nbzu{grid-column:1;grid-row:1}
+  .notizbuch .reiter{margin:0;grid-column:2;grid-row:1;flex-wrap:nowrap}
   .notizbuch .nbinhalt{grid-column:1/-1;grid-row:2;max-height:calc(100vh - 102px);margin-top:6px}
   .notizbuch .mel{padding:4px 0}
   .welt .antw{display:grid;grid-template-columns:1fr 1fr;gap:6px}

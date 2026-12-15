@@ -855,7 +855,7 @@ test.describe('Notizbuch', () => {
       await reiter(page, id).click();
       const m = await page.evaluate(() => {
         const box = document.querySelector('.ov2.notizbuch .mbox').getBoundingClientRect(), ov = document.querySelector('.ov2.notizbuch');
-        const kn = [...document.querySelectorAll('.ov2.notizbuch button')].map(b => { const r = b.getBoundingClientRect(); return { h: r.height, w: r.width, t: r.top, b: r.bottom, l: r.left, r: r.right }; });
+        const kn = [...document.querySelectorAll('.ov2.notizbuch .kopf button, .ov2.notizbuch .reiter button')].map(b => { const r = b.getBoundingClientRect(); return { h: r.height, w: r.width, t: r.top, b: r.bottom, l: r.left, r: r.right }; });
         return { top: box.top, bottom: box.bottom, right: box.right, ovScroll: ov.scrollHeight - ov.clientHeight, docScroll: document.documentElement.scrollHeight - document.documentElement.clientHeight, kn };
       });
       expect(m.bottom, id).toBeLessThanOrEqual(320);
@@ -1956,6 +1956,277 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await expect(du).not.toHaveText('');
       expect(await page.evaluate(() => window.__du === document.querySelector('#du'))).toBe(true); // dasselbe Element, nur der Inhalt wechselte
       await expect(page.locator('.antw')).toHaveCount(0);
+    });
+  });
+});
+
+test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b)', () => {
+  const nbk = page => page.locator('#nbbtn');
+  const nb = page => page.locator('.ov2.notizbuch');
+  const panelNb = page => page.locator('.ov2.notizbuch #nbp');
+  const passt = page => page.locator('#p .passt');
+  const GEHOERT = { 'gehoert:marsch': true, 'gehoert:walzer': true, 'gehoert:zuckerfee': true };
+  const klavierStand = (zusatz = {}) => stand({ raum: 'arbeitszimmer', pos: [26, 92], tasche: ['notenblatt'], flaggen: GEHOERT, ...zusatz });
+  async function starte(page, welt) {
+    await mitStand(page, welt);
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+  }
+  async function amKlavier(page, welt = klavierStand()) {
+    await starte(page, welt);
+    await page.locator('#inv [data-g="notenblatt"]').click();
+    await ort(page, 'klavier').click();
+    await passt(page).waitFor();
+  }
+  const imFenster = (page, sel) => page.evaluate(s => !!document.activeElement.closest(s), sel);
+
+  test.describe('Rätselstärke: kein Anhören im Notizbuch, solange ein Rätsel offen ist', () => {
+    test('im Rätsel zeigt das Notizbuch Notenbild und Fundort, aber keinen Anhören-Knopf; außerhalb schon; nach der Lösung wieder', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await amKlavier(page);
+      await nbk(page).click();
+      await expect(nb(page)).toBeVisible();
+      await expect(panelNb(page).locator('.mel')).toHaveCount(3);
+      await expect(panelNb(page).locator('.mel svg.noten')).toHaveCount(3);
+      await expect(panelNb(page).locator('.mel b').first()).toContainText('Melodie');
+      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(0);
+      await expect(panelNb(page)).not.toContainText('Anhören');
+      await page.keyboard.press('Escape');
+      await expect(nb(page)).toHaveCount(0);
+      // zurück in den Raum: das Rätsel ist zu, das Notizbuch bietet das Anhören wieder an
+      await page.locator('#zurueck').click();
+      await expect(page.locator('.world.raetsel')).toHaveCount(0);
+      await nbk(page).click();
+      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(3);
+      await expect(panelNb(page).locator('[data-clip^="nk/"]').first()).toHaveText(/Anhören/);
+      await page.keyboard.press('Escape');
+      // gelöst: auch dann wieder
+      await page.locator('#inv [data-g="notenblatt"]').click();
+      await ort(page, 'klavier').click();
+      await passt(page).waitFor();
+      const reihe = await passt(page).locator('.kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
+      await passt(page).locator('.kl .opt').nth(reihe.indexOf('nk/walzer')).click();
+      await page.locator('#nx').click();
+      await expect(page.locator('.world.raetsel')).toHaveCount(0);
+      await nbk(page).click();
+      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(3);
+      expect(fehler).toEqual([]);
+    });
+
+    test('auch beim Zahlenschloss gibt es im Notizbuch kein Anhören', async ({ page }) => {
+      await starte(page, stand({ flaggen: GEHOERT }));
+      await nbk(page).click();
+      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(3);
+      await page.keyboard.press('Escape');
+      await ort(page, 'schublade').click();
+      await page.locator('#p .lockd').waitFor();
+      await nbk(page).click();
+      await expect(panelNb(page).locator('.mel')).toHaveCount(3);
+      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(0);
+    });
+  });
+
+  test.describe('G3: das Rätsel bietet nur gehörte Stücke an', () => {
+    test('ein ungehörtes Stück, das dem Walzer „ähnelt“, kommt auch beim Auffüllen nicht in die Klänge', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await starte(page, klavierStand({ flaggen: { ...GEHOERT, 'gehoert:extra': undefined } }));
+      await page.evaluate(() => {
+        KATALOG.melodien.extra = { name: 'Extra', ausschnitt: 'nk/extra', takt: '4/4', noten: [['e4', 2]], fundort: 'irgendwo', aehnlich: [] };
+        KATALOG.melodien.walzer.aehnlich = ['extra'];
+        RAEUME.arbeitszimmer.orte.find(o => o.id === 'klavier').raetsel.optionen = ['walzer'];
+      });
+      await page.locator('#inv [data-g="notenblatt"]').click();
+      await ort(page, 'klavier').click();
+      await passt(page).waitFor();
+      const reihe = await passt(page).locator('.kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
+      expect(reihe).not.toContain('nk/extra');
+      expect(reihe).toContain('nk/walzer');
+      expect(reihe.length).toBeGreaterThanOrEqual(2);
+      expect(fehler).toEqual([]);
+    });
+  });
+
+  test.describe('W1: Fokus im Rätsel', () => {
+    test('das Rätsel „Welches Stück passt?“ setzt den Fokus auf ▶ 1; Tab führt zu „Das ist Klang 1“, nicht zu den Orten dahinter', async ({ page }) => {
+      await amKlavier(page);
+      const erster = passt(page).locator('.kl [data-clip]').first();
+      await expect(erster).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(passt(page).locator('.kl .opt').first()).toBeFocused();
+      expect(await imFenster(page, '#p')).toBe(true);
+    });
+
+    test('das Zahlenschloss setzt den Fokus in die Frage (erste Taste), nicht auf body', async ({ page }) => {
+      await starte(page, stand());
+      await ort(page, 'schublade').click();
+      await page.locator('#p .lockd').waitFor();
+      expect(await imFenster(page, '#p .keys')).toBe(true);
+      await page.keyboard.press('Enter'); // die fokussierte Taste ist bedienbar
+      await expect(page.locator('#d')).not.toHaveText('_ _ _ _');
+      expect(await page.evaluate(() => document.activeElement.tagName)).toBe('BUTTON');
+    });
+
+    test('„Zurück zum Raum“ gibt den Fokus wieder an einen Ort', async ({ page }) => {
+      await amKlavier(page);
+      await page.locator('#zurueck').click();
+      expect(await imFenster(page, '#spl')).toBe(true);
+    });
+
+    test('ein Rätsel mit Auswahl (choice) und das Hörrätsel bekommen ebenfalls den Fokus', async ({ page }) => {
+      for (const q of [{ choice: 'Frage?', a: ['richtig', 'falsch'], why: 'P|Nein.' }, { hear: 'Welcher Klang?', clip: 'nk/marsch', a: ['Marsch', 'Walzer'], why: 'P|Nein.' }]) {
+        await starte(page, stand());
+        await page.evaluate(q => { RAEUME.buero.orte.find(o => o.id === 'schublade').raetsel = q; }, q);
+        await ort(page, 'schublade').click();
+        await page.locator('#p .opt').first().waitFor();
+        expect(await imFenster(page, '#p'), JSON.stringify(q)).toBe(true);
+      }
+    });
+  });
+
+  test.describe('W2 und G5: Notizbuch im niedrigen Querformat (568×320)', () => {
+    test.use({ viewport: { width: 568, height: 320 } });
+    const tabWahl = page => page.locator('.ov2.notizbuch [role="tab"][aria-selected="true"]');
+
+    for (const [name, anteil] of [['rechts', 0.9], ['links', 0.1], ['in der Mitte', 0.5]]) {
+      test(`Doppeltipp ${name} auf den Notizbuch-Knopf der Karte öffnet das Notizbuch genau einmal (es bleibt offen, der Reiter bleibt „Melodien“)`, async ({ page }) => {
+        const fehler = ohneFehler(page);
+        await starte(page, marktStand({ flaggen: { ...GEHOERT } }));
+        await ort(page, 'wegweiser').click();
+        await karte(page).waitFor();
+        await page.waitForTimeout(500); // der Klick auf den Wegweiser liegt weit zurück
+        const b = await karte(page).locator('#knb').boundingBox();
+        await page.mouse.dblclick(b.x + b.width * anteil, b.y + b.height / 2);
+        await expect(nb(page)).toBeVisible();
+        await page.waitForTimeout(600);
+        await expect(nb(page)).toBeVisible();
+        await expect(tabWahl(page)).toHaveAttribute('data-t', 'melodien');
+        expect(fehler).toEqual([]);
+      });
+    }
+
+    test('Doppeltipp auf den Notizbuch-Knopf oben rechts in der Welt öffnet das Notizbuch genau einmal', async ({ page }) => {
+      await starte(page, marktStand({ flaggen: { ...GEHOERT } }));
+      const b = await nbk(page).boundingBox();
+      await page.mouse.dblclick(b.x + b.width * 0.9, b.y + b.height / 2);
+      await expect(nb(page)).toBeVisible();
+      await page.waitForTimeout(600);
+      await expect(nb(page)).toBeVisible();
+      await expect(tabWahl(page)).toHaveAttribute('data-t', 'melodien');
+    });
+
+    test('ein späterer Klick wird nicht verschluckt: nach dem Öffnen wechselt ein einzelner Klick auf „Fragen“ den Reiter', async ({ page }) => {
+      await starte(page, marktStand());
+      await ort(page, 'wegweiser').click();
+      const b = await karte(page).locator('#knb').boundingBox();
+      await page.mouse.click(b.x + b.width * 0.9, b.y + b.height / 2);
+      await expect(nb(page)).toBeVisible();
+      await page.waitForTimeout(600);
+      await page.mouse.click(b.x + b.width * 0.9, b.y + b.height / 2); // dieselbe Stelle, aber später: trifft den Reiter oder „Schließen“, nie die Karte dahinter
+      await expect(nb(page)).toBeAttached();
+      await expect(karte(page)).toHaveCount(1);
+    });
+
+    test('„Schließen“ und der Notizbuch-Knopf der Karte überdecken sich nicht', async ({ page }) => {
+      await starte(page, marktStand());
+      await ort(page, 'wegweiser').click();
+      const k = await karte(page).locator('#knb').boundingBox();
+      await karte(page).locator('#knb').click();
+      const z = await page.locator('#nbzu').boundingBox();
+      expect(z.x + z.width <= k.x + 1 || k.x + k.width <= z.x + 1).toBe(true);
+    });
+
+    test('die Tab-Reihenfolge im Notizbuch folgt dem Bild: „Schließen“ steht links vor den Reitern', async ({ page }) => {
+      await starte(page, marktStand({ flaggen: { ...GEHOERT } }));
+      await nbk(page).click();
+      const lage = await page.evaluate(() => [...document.querySelectorAll('.ov2.notizbuch .kopf button, .ov2.notizbuch .reiter button')].map(b => { const r = b.getBoundingClientRect(); return { id: b.id || b.dataset.t, x: r.x, y: r.y }; }));
+      expect(lage.map(l => l.id)).toEqual(['nbzu', 'nbt-melodien', 'nbt-gelernt', 'nbt-fragen']);
+      for (let i = 1; i < lage.length; i++) expect(lage[i].x, lage[i].id).toBeGreaterThan(lage[i - 1].x);
+      // Shift+Tab vom gewählten Reiter erreicht „Schließen“ (links), Tab geht über die Reiter zum Inhalt
+      await expect(tabWahl(page)).toBeFocused();
+      await page.keyboard.press('Shift+Tab');
+      await expect(page.locator('#nbzu')).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#nbt-melodien')).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#nbt-gelernt')).toBeFocused();
+    });
+  });
+
+  test.describe('G4: Live-Regionen bleiben für Vorlesegeräte im Dokument', () => {
+    test('die leere Live-Region #du hat weder display:none noch visibility:hidden, nimmt aber keinen Platz', async ({ page }) => {
+      await starte(page, stand({ raum: 'arbeitszimmer', pos: [26, 92], flaggen: { 'gehoert:marsch': true } }));
+      await ort(page, 'tsch').click();
+      await spricht(page);
+      await page.locator('.antw .opt').first().waitFor();
+      const m = await page.evaluate(() => { const e = document.querySelector('#du'), c = getComputedStyle(e); return { d: c.display, v: c.visibility, h: e.getBoundingClientRect().height, leer: e.textContent === '', pe: c.pointerEvents }; });
+      expect(m.leer).toBe(true);
+      expect(m.d).not.toBe('none');
+      expect(m.v).toBe('visible');
+      expect(m.h).toBeLessThanOrEqual(1);
+      expect(m.pe).toBe('none');
+    });
+
+    test('das leere Panel #p (Live-Region) ist im Dokument, ohne Platz und ohne Klicks zu fangen; die Orte bleiben bedienbar', async ({ page }) => {
+      await starte(page, marktStand());
+      const m = await page.evaluate(() => { const e = document.querySelector('#p'), c = getComputedStyle(e), r = e.getBoundingClientRect(); return { leer: e.childNodes.length === 0, d: c.display, v: c.visibility, w: r.width, h: r.height, pe: c.pointerEvents, live: e.getAttribute('aria-live') }; });
+      expect(m.leer).toBe(true);
+      expect(m.live).toBe('polite');
+      expect(m.d).not.toBe('none');
+      expect(m.v).toBe('visible');
+      expect(Math.max(m.w, m.h)).toBeLessThanOrEqual(1);
+      expect(m.pe).toBe('none');
+      await ort(page, 'wegweiser').click();
+      await expect(karte(page)).toBeVisible();
+    });
+  });
+
+  test.describe('Tastenhörer des Rätsels werden aufgeräumt', () => {
+    test.beforeEach(async ({ page }) => {
+      await page.addInitScript(() => {
+        window.__kd = [];
+        const cap = o => o === true || !!(o && o.capture);
+        const a = document.addEventListener.bind(document), r = document.removeEventListener.bind(document);
+        document.addEventListener = (t, f, o) => { if (t === 'keydown') window.__kd.push({ f, c: cap(o) }); return a(t, f, o); };
+        document.removeEventListener = (t, f, o) => { if (t === 'keydown') { const i = window.__kd.findIndex(x => x.f === f && x.c === cap(o)); if (i >= 0) window.__kd.splice(i, 1); } return r(t, f, o); };
+      });
+    });
+    const zahl = page => page.evaluate(() => window.__kd.length);
+    const oeffne = async page => {
+      await page.locator('#inv [data-g="notenblatt"]').click();
+      await ort(page, 'klavier').click();
+      await passt(page).waitFor();
+    };
+
+    test('öffnen und „Zurück zum Raum“, mehrmals: nach jedem Schließen steht kein Hörer mehr da', async ({ page }) => {
+      await starte(page, klavierStand());
+      const basis = await zahl(page);
+      for (let i = 0; i < 3; i++) {
+        await oeffne(page);
+        expect(await zahl(page), `offen ${i}`).toBe(basis + 1);
+        await page.locator('#zurueck').click();
+        expect(await zahl(page), `zu ${i}`).toBe(basis);
+      }
+    });
+
+    test('Lösung und „Weiter“ räumen den Hörer auf', async ({ page }) => {
+      await starte(page, klavierStand());
+      const basis = await zahl(page);
+      await oeffne(page);
+      const reihe = await passt(page).locator('.kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
+      await passt(page).locator('.kl .opt').nth(reihe.indexOf('nk/walzer')).click();
+      await page.locator('#nx').click();
+      await expect(page.locator('.world.raetsel')).toHaveCount(0);
+      expect(await zahl(page)).toBe(basis);
+    });
+
+    test('wird das Spiel im Rätsel verlassen, ist der Hörer nach dem Wächterintervall weg (ohne dass eine Taste fällt)', async ({ page }) => {
+      await starte(page, klavierStand());
+      const basis = await zahl(page);
+      await oeffne(page);
+      expect(await zahl(page)).toBe(basis + 1);
+      await page.evaluate(() => draw());
+      await expect(page.locator('#weltgo')).toBeVisible();
+      await expect.poll(() => zahl(page), { timeout: 2000 }).toBe(basis);
     });
   });
 });

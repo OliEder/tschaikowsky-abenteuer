@@ -98,12 +98,13 @@ function notenbild(noten,takt,name){
 
 /* ---------- Doppelklick-Schutz (rein, in Node testbar) ---------- */
 /* Schließt ein Klick ein Fenster oder tauscht er eine Ansicht aus (Spielerwahl, Karte, Zurück, Gespräch beenden), trifft der zweite Klick eines Doppelklicks
-   die Szene dahinter und löst dort einen Ort aus. Verworfen wird deshalb ein Klick auf die Szene, wenn der Klick davor höchstens 400 ms zurückliegt,
-   fast an derselben Stelle war (24 px), nicht auf der Szene lag und sein Ziel inzwischen aus dem Dokument verschwunden ist.
+   die Szene dahinter und löst dort einen Ort aus. Verworfen wird deshalb ein Klick auf die Szene oder in ein Fenster (.ov2), wenn der Klick davor höchstens 400 ms zurückliegt,
+   fast an derselben Stelle war (24 px), nicht auf der Szene lag und sein Ziel inzwischen aus dem Dokument verschwunden oder gesperrt (inert) ist
+   (Notizbuch-Knopf: Das Fenster öffnet sich über der Stelle, der Knopf darunter ist gesperrt, der zweite Klick träfe „Schließen“ oder einen Reiter).
    Spätere oder entferntere Klicks (auch die schnellen Klicks der Tests) und Klicks innerhalb der Szene bleiben unberührt. */
 const KLICK_MS=400,KLICK_PX=24;
 function klickDurchgeklickt(vorher,jetzt){
-  return!!vorher&&!vorher.inSzene&&!vorher.verbunden&&jetzt.t-vorher.t>=0&&jetzt.t-vorher.t<KLICK_MS&&Math.hypot(jetzt.x-vorher.x,jetzt.y-vorher.y)<KLICK_PX}
+  return!!vorher&&!vorher.inSzene&&(!vorher.verbunden||!!vorher.inert)&&jetzt.t-vorher.t>=0&&jetzt.t-vorher.t<KLICK_MS&&Math.hypot(jetzt.x-vorher.x,jetzt.y-vorher.y)<KLICK_PX}
 
 /* ---------- Rätsel „Welches Stück passt?“ (rein, in Node testbar) ---------- */
 /* Mischen nach Fisher-Yates; zufall liefert Zahlen in [0,1) und ist in Tests fest vorgegeben. Die Eingabe bleibt unverändert. */
@@ -112,19 +113,23 @@ function mischen(liste,zufall=Math.random){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(zufall()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   return a}
 /* Welche Klänge das Rätsel anbietet, gemischt: die richtige Melodie (q.passt) und zwei bis drei andere, ähnliche zuerst (aehnlich im Katalog).
-   Unbekannte und doppelte Einträge fallen weg; fehlen Klänge, füllt der Katalog auf (drei, wenn er so viele hat). Gibt die Kennungen zurück. */
+   Unbekannte und doppelte Einträge fallen weg; fehlen Klänge, füllt der Katalog auf, aber nur mit Stücken, die das Kind gehört hat (gehoert: Kennung → wahr oder falsch,
+   ohne Angabe gilt jedes). Gibt die Kennungen zurück. */
 const PASST_MIN=3,PASST_MAX=4;
-function passtOptionen(q,melodien,zufall=Math.random){
+function passtOptionen(q,melodien,zufall=Math.random,gehoert=()=>true){
   const da=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(melodien,id);
   if(!q||!da(q.passt))throw new Error('Unbekannte Melodie: '+(q&&q.passt));
   const aehnlich=Array.isArray(melodien[q.passt].aehnlich)?melodien[q.passt].aehnlich:[];
   const vorne=l=>[...l.filter(id=>aehnlich.includes(id)),...l.filter(id=>!aehnlich.includes(id))];
   const eigene=[...new Set((Array.isArray(q.optionen)?q.optionen:[]).filter(da))].filter(id=>id!==q.passt);
   let falsch=vorne(eigene);
-  if(falsch.length<PASST_MIN-1)falsch=[...falsch,...vorne(Object.keys(melodien).filter(id=>id!==q.passt&&!falsch.includes(id)))].slice(0,PASST_MIN-1);
+  if(falsch.length<PASST_MIN-1)falsch=[...falsch,...vorne(Object.keys(melodien).filter(id=>id!==q.passt&&!falsch.includes(id)&&gehoert(id)))].slice(0,PASST_MIN-1);
   falsch=falsch.slice(0,PASST_MAX-1);
   if(!falsch.length)throw new Error('Zu wenige Klänge für das Rätsel');
   return mischen([q.passt,...falsch],zufall)}
+
+/* Zeigt das Notizbuch bei einer Melodie den Anhören-Knopf? Nicht im offenen Rätsel (dort wäre der Klang ohne Notenlesen zu erraten), sonst, wenn es einen Ausschnitt gibt. */
+const zeigtAnhoeren=(m,raetselOffen)=>!!m&&!!m.ausschnitt&&!raetselOffen;
 
 /* ---------- Reiter (rein, in Node testbar) ---------- */
 /* Pfeiltasten wechseln den Reiter im Kreis, Home und End springen an den Rand; jede andere Taste oder ein unbekannter Reiter ergibt null */
@@ -170,7 +175,7 @@ function weltKnopf(){
 function startWelt(){
   leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
-  W={z,busy:false,sel:null,zuletzt:null};passtReihe.clear();
+  W={z,busy:false,sel:null,zuletzt:null};passtReihe.clear();passtAb();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();
   if(gueltigerSpieler(W.z.spieler))zeigeRaum();
@@ -270,11 +275,11 @@ function notiereWissen(id){
   WELT.gelesen(W.z,id);speichere();
   const w=KATALOG.wissen[id];if(w)notiere(w.text)}
 /* Ob eine Datei (Summen-Ton) im Projekt liegt, wird einmal je Datei geprüft (ein Byte, nur vom eigenen Server oder aus dem Speicher); fehlt sie, gibt es keinen Knopf.
-   Notizbuch und Rätsel „Welches Stück passt?“ teilen die Prüfung: summenDa merkt sich je Datei das Versprechen (true, wenn sie da ist). */
-const summenDa=new Map();
+   Notizbuch und Rätsel „Welches Stück passt?“ teilen die Prüfung: summenPruefungen merkt sich je Datei das Versprechen (Promise auf true, wenn sie da ist). */
+const summenPruefungen=new Map();
 const summenPruefung=c=>{
-  if(!summenDa.has(c))summenDa.set(c,fetch('audio/'+c+'.mp3?v=2',{headers:{Range:'bytes=0-0'}}).then(r=>{if(r.body)r.body.cancel();return r.ok}).catch(()=>false));
-  return summenDa.get(c)};
+  if(!summenPruefungen.has(c))summenPruefungen.set(c,fetch('audio/'+c+'.mp3?v=2',{headers:{Range:'bytes=0-0'}}).then(r=>{if(r.body)r.body.cancel();return r.ok}).catch(()=>false));
+  return summenPruefungen.get(c)};
 /* In jedem Platzhalter <span data-summen="Datei"> unterhalb von wurzel erscheint der Summen-Knopf, sobald die Datei da ist. */
 function summenZeigen(wurzel){
   wurzel.querySelectorAll('[data-summen]').forEach(sp=>{
@@ -291,9 +296,10 @@ function notizbuch(tab='melodien'){
   const ov=document.createElement('div');
   ov.className='ov2 notizbuch';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Notizbuch');ov.tabIndex=-1;
   const REITER=[['melodien','🎵','Melodien'],['gelernt','📖','Gelernt'],['fragen','❓','Fragen']],IDS=REITER.map(r=>r[0]);
+  const imRaetsel=!!$('.world.raetsel'); // solange ein Rätsel offen ist, gibt es bei den Melodien kein Anhören (Notenbild, Fundort und Summen bleiben)
   const bild=m=>{try{return notenbild(m.noten,m.takt,m.name)}catch(e){console.error(e);return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
   const inhalt={
-    melodien:()=>nb.melodien.length?nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"></span>`:''}${m.ausschnitt?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`).join(''):'<p class="note">Noch keine Melodie notiert. Hör dich in der Stadt um!</p>',
+    melodien:()=>nb.melodien.length?nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"></span>`:''}${zeigtAnhoeren(m,imRaetsel)?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`).join(''):'<p class="note">Noch keine Melodie notiert. Hör dich in der Stadt um!</p>',
     gelernt:()=>nb.gelernt.length?`<ul class="gel">${nb.gelernt.map(x=>`<li>${esc(x.text)}${x.zusatz?' <small>Zusatz</small>':''}</li>`).join('')}</ul>`:'<p class="note">Noch nichts notiert.</p>',
     fragen:()=>nb.fragen.length?`<ul class="gel">${nb.fragen.map(q=>`<li>${esc(q.text)}</li>`).join('')}</ul>`:'<p class="note">Gerade keine offenen Fragen. Schau dich weiter um!</p>'};
   /* Über der Karte: ihr Knopf #knb hat das Fenster geöffnet, das Fenster darunter ist gesperrt, solange das Notizbuch offen ist */
@@ -432,7 +438,9 @@ function antwort(r,id,von){
    Während eines Rätsels trägt die Welt die Klasse raetsel (Leiste und Pip sind dann ausgeblendet, sie überdeckten die Frage)
    und das Panel einen Knopf zurück in den Raum. */
 function loese(q,id){
-  const welt=$('.world'),aus=()=>welt.classList.remove('raetsel');
+  const welt=$('.world'),aus=()=>{passtAb();welt.classList.remove('raetsel')};
+  /* Der Fokus kommt in die Frage (erster freier Knopf), sonst bliebe er auf body und Tab erreichte zuerst die Orte hinter dem Rätsel */
+  const fokusFrage=()=>{const b=panel().querySelector('button:not(:disabled):not(#zurueck)');if(b)b.focus()};
   const ende=()=>{
     aus();
     const g=WELT.geloest(W.z,RAEUME,id);
@@ -442,7 +450,8 @@ function loese(q,id){
   /* wird NACH dem Aufbau der Rätselansicht angehängt, denn die Rätselfunktionen ersetzen das Panel */
   const zurueck=()=>{
     addHTML(panel(),'<button class="btn sm alt" id="zurueck">↩ Zurück zum Raum</button>');
-    $('#zurueck').onclick=()=>{leave();setHTML(panel(),'');mode('task');W.busy=false;aus();fokus()}};
+    $('#zurueck').onclick=()=>{leave();setHTML(panel(),'');mode('task');W.busy=false;aus();fokus()};
+    fokusFrage()};
   welt.classList.add('raetsel');mode('task');
   if(q.code){code(q,ende);return zurueck()}
   if(q.choice){choice(panel(),{q:q.choice,a:q.a,why:q.why},ende);return zurueck()}
@@ -459,11 +468,13 @@ function loese(q,id){
    Gibt true zurück, wenn das Rätsel steht; bei kaputten Daten geht es gleich weiter (false), damit das Kind nicht hängen bleibt.
    Die Frage bleibt ungesprochen (neuer Text, ihr Raum ist noch nicht fertig); der Hinweis (why) kommt wie bei den anderen Rätseln als Pips Stimme. */
 const passtReihe=new Map();
+/* räumt den Tastenhörer des offenen Rätsels „Welches Stück passt?“ weg (es gibt höchstens einen) */
+let passtAb=()=>{};
 function passtRaetsel(q,id,ende){
   const mel=KATALOG.melodien,box=panel(),g=gen,schluessel=JSON.stringify([W.z.raum,id,q.passt,q.optionen]);
   let ids=passtReihe.get(schluessel);
   if(!ids){
-    try{ids=passtOptionen(q,mel)}catch(e){console.error(e);ende();return false}
+    try{ids=passtOptionen(q,mel,Math.random,id=>!!W.z.flaggen['gehoert:'+id])}catch(e){console.error(e);ende();return false}
     passtReihe.set(schluessel,ids)}
   const ziel=mel[q.passt];
   let bild;
@@ -482,15 +493,20 @@ function passtRaetsel(q,id,ende){
     else{
       shake(b);b.classList.add('bad');b.setAttribute('aria-label',`Klang ${n+1}: nicht richtig`);b.disabled=true;stopClip();hintLine(q.why);
       spiel[n].focus()}}); // ein gesperrter Knopf behielte den Fokus nicht
-  /* Ziffern: nur solange dieses Rätsel steht und kein Fenster (Notizbuch, Karte) offen ist; das Notizbuch schluckt Tasten schon in der Aufnahmephase */
+  /* Ziffern: nur solange dieses Rätsel steht und kein Fenster (Notizbuch, Karte) offen ist; das Notizbuch schluckt Tasten schon in der Aufnahmephase.
+     Der Hörer geht weg, wenn das Rätsel endet (passtAb: Lösung, „Zurück zum Raum“, neues Spiel) oder das Spiel verlassen wird (der Wächter bemerkt es binnen 250 ms). */
+  passtAb();
+  let wache=0;
   const taste=e=>{
-    if(g!==gen||!wurzel.isConnected)return document.removeEventListener('keydown',taste);
+    if(g!==gen||!wurzel.isConnected)return passtAb();
     if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||!/^[1-9]$/.test(e.key)||$('.ov2'))return;
     const n=+e.key-1;
     if(!spiel[n])return;
     e.preventDefault();clip(spiel[n].dataset.clip);
     (wahl[n].disabled?spiel[n]:wahl[n]).focus()};
+  passtAb=()=>{clearInterval(wache);document.removeEventListener('keydown',taste);passtAb=()=>{}};
   document.addEventListener('keydown',taste);
+  wache=setInterval(()=>{if(g!==gen||!wurzel.isConnected)passtAb()},250);
   return true}
 
 /* Raumwechsel über Tür oder Platz: eine Überblendung. Die Karte ist ein eigener Weg (karteOeffnen). */
@@ -543,10 +559,10 @@ function pruefeEnde(){
     z.flaggen.ende_gezeigt=true;speichere();
     return sprich(['P|Geschafft! Das erste von acht Notenblättern ist gerettet.','E|Hier endet der Ausschnitt. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
-/* Der Wächter hört in der Aufnahmephase, also vor dem Ort-Handler der Szene (sc.onclick) */
+/* Der Wächter hört in der Aufnahmephase, also vor dem Ort-Handler der Szene (sc.onclick). Er schützt die Szene und die Fenster (.ov2: Karte, Notizbuch). */
 let letzterKlick=null;
 if(typeof document!=='undefined')document.addEventListener('click',e=>{
-  const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc'));
-  if(inSzene&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
+  const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
+  if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt};
+if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
