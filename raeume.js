@@ -71,9 +71,9 @@ const RAEUME={
      leben:{lines:['T|Ich bin Peter Tschaikowski, ein russischer Komponist. Geboren wurde ich 1840 in Wotkinsk.','T|Als Kind hörte ich ein Orchestrion, eine große mechanische Orgel. Später lernte ich bei Anton Rubinstein.'],wissen:'lebenslauf',optionen:[
        {text:'Und was haben Sie komponiert?',weiter:'werke'},
        {text:'Danke, das merke ich mir.',weiter:'wieder'}]},
-     werke:{lines:['T|Ich schrieb Schwanensee und Dornröschen. Jetzt arbeite ich am Nussknacker.'],optionen:[
+     werke:{lines:['T|Ich schrieb Schwanensee und Dornröschen. Jetzt wird der Nussknacker einstudiert.'],optionen:[
        {text:'Danke!',weiter:'wieder'}]},
-     auftrag:{lines:['T|Der Leiter der Theater in Sankt Petersburg bat mich 1891 um ein neues Ballett. Es soll vom Nussknacker erzählen.','T|Ich schreibe die Musik, und im Mariinski-Theater wird dazu getanzt.'],wissen:'auftrag',optionen:[
+     auftrag:{lines:['T|Der Leiter der Theater in Sankt Petersburg bat mich um ein neues Ballett. Es erzählt vom Nussknacker.','T|1891 begann ich mit der Musik. Bald wird im Mariinski-Theater dazu getanzt.'],wissen:'auftrag',optionen:[
        {text:'Danke, das merke ich mir.',weiter:'wieder'}]},
      melodien:{lines:['T|Melodien? Die liebe ich! Welche ist dir im Kopf geblieben?'],optionen:[
        {text:'Die von der Drehorgel auf dem Markt.',braucht:['gehoert:marsch'],nicht:['kennt:marsch'],setzt:['kennt:marsch'],weiter:'marsch'},
@@ -118,7 +118,7 @@ const RAEUME={
      hoffmann:{lines:['B|Das ist „Nussknacker und Mausekönig“ von E. T. A. Hoffmann, geschrieben 1816.','B|Ein Märchen über ein Mädchen, einen Nussknacker und einen Mäusekönig mit sieben Köpfen.'],wissen:'hoffmann',optionen:[
        {text:'Und was hat das mit Tschaikowski zu tun?',nicht:['gelernt:ballett'],weiter:'ballett'},
        {text:'Danke!',weiter:'wieder'}]},
-     ballett:{lines:['B|Herr Tschaikowski hat dazu ein Ballett komponiert. Es folgt der Fassung des Franzosen Alexandre Dumas.','B|Ein Ballett ist eine Geschichte, die auf der Bühne getanzt wird, begleitet von einem Orchester.'],wissen:'ballett',optionen:[
+     ballett:{lines:['B|Herr Tschaikowski hat dazu ein Ballett komponiert. Es erzählt die Geschichte so, wie der Franzose Alexandre Dumas sie erzählt hat.','B|Ein Ballett ist eine Geschichte, die auf der Bühne getanzt wird, begleitet von einem Orchester.'],wissen:'ballett',optionen:[
        {text:'Danke!',weiter:'wieder'}]}}},
    {id:'tuer_raus',art:'ausgang',x:21,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',ziel:['buchladen_aussen','tuer']}]},
 
@@ -179,9 +179,9 @@ const KATALOG={
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},
   lebenslauf:{text:'Peter Tschaikowski wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.'},
   hoffmann:{text:'Das Märchen „Nussknacker und Mausekönig“ schrieb E. T. A. Hoffmann im Jahr 1816.'},
-  ballett:{text:'Ein Ballett ist ein Tanzstück auf der Bühne mit Orchestermusik. Das Ballett Der Nussknacker folgt der Fassung von Alexandre Dumas.'},
+  ballett:{text:'Ein Ballett ist ein Tanzstück auf der Bühne mit Orchestermusik. Das Ballett Der Nussknacker erzählt die Geschichte so, wie der Franzose Alexandre Dumas sie erzählt hat.'},
   mariinski:{text:'Das Mariinski-Theater in Sankt Petersburg wurde 1860 eröffnet. Dort wird der Nussknacker zum ersten Mal aufgeführt.'},
-  auftrag:{text:'Im Jahr 1891 bat der Leiter der kaiserlichen Theater in Sankt Petersburg Tschaikowski um das Ballett Der Nussknacker. Es wurde im Mariinski-Theater aufgeführt.'},
+  auftrag:{text:'Der Leiter der kaiserlichen Theater in Sankt Petersburg bat Tschaikowski um das Ballett Der Nussknacker. 1891 begann Tschaikowski mit der Musik. Das Ballett wird im Mariinski-Theater aufgeführt.'},
   zar:{text:'Bis 1917 wurde Russland von einem Zaren regiert.',zusatz:true},
   erzgebirge:{text:'Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt.',zusatz:true}},
  fragen:[

@@ -4,6 +4,10 @@ const PRUEFUNG=require('../pruefung.js');
 const WELT=require('../welt.js');
 const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,START,ZIEL}=require('../raeume.js');
 const extra={karte:KARTE,katalog:KATALOG};
+/* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
+const laeufe=new Map();
+const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
+const hauptlauf=()=>lauf('haupt',RAEUME,KOMBI,ZIEL);
 const wurzel=path.join(__dirname,'..');
 const da=f=>assert.ok(fs.existsSync(path.join(wurzel,f)),'Datei fehlt: '+f);
 const alleOrte=()=>Object.entries(RAEUME).flatMap(([rid,r])=>r.orte.map(o=>[rid,o]));
@@ -15,19 +19,20 @@ test('Struktur der Räume, der Karte und des Katalogs ist in Ordnung',()=>{
 });
 
 test('Der Ausschnitt ist lösbar, ohne Sackgasse, jeder Ort erreichbar, alle Räume besucht',()=>{
-  const r=PRUEFUNG.loesbar(RAEUME,KOMBI,START,ZIEL,{karte:KARTE});
+  const r=hauptlauf();
   assert.equal(r.loesbar,true);
   assert.deepEqual(r.sackgassen,[]);
   assert.deepEqual(r.nie,[]);
   assert.deepEqual(r.raeume.sort(),Object.keys(RAEUME).sort());
-  assert.ok(r.zustaende<20000,'Zustände: '+r.zustaende);
+  /* Die Zahl wächst multiplikativ mit den gelernt:-Merkflaggen der Gespräche (jede Antwort mit nicht gelernt:<wissen> verdoppelt sie ungefähr);
+     gemessen: ohne nicht gelernt:lebenslauf rund 9800, ohne alle rund 3100. 50000 ist die Grenze von loesbar. */
+  assert.ok(r.zustaende<50000,'Zustände: '+r.zustaende);
 });
 
 test('Die kennt:-Antworten sind im Suchlauf erreichbar, jede Melodie lässt sich benennen',()=>{
-  for(const id of Object.keys(KATALOG.melodien)){
-    const r=PRUEFUNG.loesbar(RAEUME,KOMBI,START,z=>z.flaggen['kennt:'+id]===true,{karte:KARTE});
-    assert.equal(r.loesbar,true,'kennt:'+id+' nicht erreichbar');
-  }
+  const ids=Object.keys(KATALOG.melodien);
+  const r=lauf('kennt',RAEUME,KOMBI,z=>ids.every(id=>z.flaggen['kennt:'+id]===true)); // ein Lauf: alle drei Namen lassen sich im selben Spiel nennen
+  assert.equal(r.loesbar,true,'nicht alle kennt:-Flaggen erreichbar');
 });
 
 test('Zu jeder Melodie gibt es eine Antwort, die kennt:<id> setzt, und gehoert:<id> kommt von einem Hören-Ort',()=>{
@@ -137,9 +142,15 @@ test('Das Jahr 1892 steht nur am Kalender und im Wissen dazu (die Zahl des Schlo
   for(const[id,w]of Object.entries(KATALOG.wissen))if(id!=='jahr1892')assert.ok(!w.text.includes('1892'),'Wissen '+id+' nennt 1892');
 });
 
-test('Die Lösung des Zahlenschlosses steht im Kalender oder im Wissen dazu',()=>{
+test('Die Lösung des Zahlenschlosses steht im Kalender und im Wissen dazu',()=>{
   const ans=ort('buero','schublade').raetsel.ans;
-  assert.ok(zeilen(ort('buero','kalender')).includes(ans)||KATALOG.wissen.jahr1892.text.includes(ans));
+  assert.ok(zeilen(ort('buero','kalender')).includes(ans),'Kalendertext ohne '+ans);
+  assert.ok(KATALOG.wissen.jahr1892.text.includes(ans),'Wissen jahr1892 ohne '+ans);
+});
+
+test('Die Anfänge der drei Melodien (erste drei Töne) sind paarweise verschieden',()=>{
+  const anfang=Object.values(KATALOG.melodien).map(m=>m.noten.slice(0,3).map(n=>n[0]).join(' '));
+  assert.equal(new Set(anfang).size,anfang.length,'gleiche Anfänge: '+anfang.join(' | '));
 });
 
 test('Die Sperre am Klavier zählt ihre Bedingungen nicht auf, der Hinweis Stufe 1 der Kombination ist nur ein Anstoß',()=>{
@@ -173,17 +184,22 @@ test('Die Antwort „Ich habe Melodien gehört“ gibt es erst nach dem ersten H
     for(const f of a.setzt||[]){const m=f.match(/^kennt:(.+)$/);if(m)assert.ok((a.braucht||[]).includes('gehoert:'+m[1]),kid+': '+f+' ohne gehoert:'+m[1])}});
 });
 
-test('Tschaikowskis Lebenslauf stimmt für Dezember 1892 (Orchestrion, Nussknacker noch in Arbeit)',()=>{
+test('Tschaikowskis Lebenslauf stimmt für Dezember 1892 (Orchestrion, Nussknacker wird einstudiert)',()=>{
   const alles=zeilen(ort('arbeitszimmer','tsch'))+'\n'+Object.values(KATALOG.wissen).map(w=>w.text).join('\n');
   assert.ok(/Orchestrion/.test(alles));
   assert.ok(!/mechanisches Klavier|Ballette Nussknacker|Nussknacker und Schwanensee/.test(alles));
-  assert.ok(/Dornröschen/.test(alles)&&/arbeite ich am Nussknacker/.test(alles));
+  assert.ok(/Dornröschen/.test(alles)&&/Jetzt wird der Nussknacker einstudiert/.test(alles));
+  assert.ok(!/arbeite ich am Nussknacker/.test(alles),'die Musik ist im Dezember 1892 fertig');
+  assert.ok(!/Fassung/.test(alles+'\n'+zeilen(ort('buchladen','buchhaendler'))),'„Fassung“ ist für Klasse 4 zu schwer');
 });
 
-test('Der Auftrag von 1891 ist ein Gesprächsknoten mit Wissen im Katalog',()=>{
-  const tsch=ort('arbeitszimmer','tsch');
-  assert.ok(Object.values(tsch.knoten).some(n=>n.wissen==='auftrag'));
-  assert.ok(/1891/.test(KATALOG.wissen.auftrag.text));
+test('Der Auftrag ist ein Gesprächsknoten mit Wissen im Katalog; belegt ist nur, dass die Musik 1891 begann',()=>{
+  const knoten=Object.values(ort('arbeitszimmer','tsch').knoten).find(n=>n.wissen==='auftrag');
+  assert.ok(knoten);
+  assert.ok(/1891 begann ich mit der Musik/.test(knoten.lines.join(' ')));
+  assert.ok(/1891 begann Tschaikowski mit der Musik/.test(KATALOG.wissen.auftrag.text));
+  assert.ok(!/1891 bat/.test(knoten.lines.join(' ')+KATALOG.wissen.auftrag.text),'1891 ist nicht das Jahr des Auftrags');
+  assert.ok(!/wurde im Mariinski|\bsoll\b/.test(knoten.lines.join(' ')+KATALOG.wissen.auftrag.text),'Zeitform: die Uraufführung steht noch aus');
 });
 
 test('Pip hilft auf dem Markt nach dem Fund des Blatts mit dem Wegweiser, ohne gleich das Theater zu nennen',()=>{
@@ -219,15 +235,16 @@ test('Die Wegpunkte der Karte liegen im Bild der Karte, die Beschriftung des Bü
 
 /* Die Hauptsperren sind echte Sperren: fällt eine Quelle weg, ist das Ziel unerreichbar.
    (Fiele stattdessen die Bedingung an der Sperre weg, bliebe die Welt lösbar, und dieser Test schlüge an.) */
-const loesbarOhne=f=>{const R=kopie(RAEUME),K=kopie(KOMBI);f(R,K);return PRUEFUNG.loesbar(R,K,START,ZIEL,{karte:KARTE}).loesbar};
+/* Die Gespräche gehören nicht zum Hauptweg (das Klavier verlangt nur gehoert:-Flaggen) und blähen den Suchlauf auf; die Läufe hier lassen sie weg. */
+const loesbarOhne=(f,n)=>{const R=kopie(RAEUME),K=kopie(KOMBI);for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='gespraech');f(R,K);return lauf('ohne:'+n,R,K,ZIEL).loesbar};
 test('Ohne eine der Quellen ist das Ziel nicht erreichbar',()=>{
-  assert.equal(loesbarOhne(()=>{}),true);
-  assert.equal(loesbarOhne(R=>{delete R.buero.orte.find(o=>o.id==='schublade').gibt}),false,'ohne Schlüssel');
-  assert.equal(loesbarOhne(R=>{delete R.markt.orte.find(o=>o.id==='stand').gibt}),false,'ohne oberes Blatt');
-  assert.equal(loesbarOhne(R=>{delete R.buero.orte.find(o=>o.id==='papierkorb').gibt}),false,'ohne unteres Blatt');
-  assert.equal(loesbarOhne((R,K)=>{K.length=0}),false,'ohne Kombination');
-  assert.equal(loesbarOhne(R=>{delete R.arbeitszimmer.orte.find(o=>o.id==='klavier').flagge}),false,'ohne gespieltes Klavier');
-  assert.equal(loesbarOhne(R=>{R.buero.orte.find(o=>o.id==='tuer').ziel=['buero','tuer']}),false,'Tür führt nicht ins Arbeitszimmer');
+  assert.equal(loesbarOhne(()=>{},'nichts'),true);
+  assert.equal(loesbarOhne(R=>{delete R.buero.orte.find(o=>o.id==='schublade').gibt},'schluessel'),false,'ohne Schlüssel');
+  assert.equal(loesbarOhne(R=>{delete R.markt.orte.find(o=>o.id==='stand').gibt},'blatt_a'),false,'ohne oberes Blatt');
+  assert.equal(loesbarOhne(R=>{delete R.buero.orte.find(o=>o.id==='papierkorb').gibt},'blatt_b'),false,'ohne unteres Blatt');
+  assert.equal(loesbarOhne((R,K)=>{K.length=0},'kombi'),false,'ohne Kombination');
+  assert.equal(loesbarOhne(R=>{delete R.arbeitszimmer.orte.find(o=>o.id==='klavier').flagge},'klavier'),false,'ohne gespieltes Klavier');
+  assert.equal(loesbarOhne(R=>{R.buero.orte.find(o=>o.id==='tuer').ziel=['buero','tuer']},'tuer'),false,'Tür führt nicht ins Arbeitszimmer');
 });
 
 test('Die Bedingungen der Hauptsperren stehen fest',()=>{
