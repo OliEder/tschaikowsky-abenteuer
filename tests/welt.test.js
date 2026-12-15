@@ -1184,11 +1184,40 @@ test('migriere: ein alter Stand außerhalb des Foyers ohne pip_da bekommt das Vo
   assert.deepEqual(m.erledigt,{'markt.stand':true});assert.equal(m.raum,'markt');assert.deepEqual(m.pos,[60,88]);
   assert.deepEqual(WELT.migriere(m),m,'zweimal migrieren ändert nichts mehr');
 });
-test('migriere: der Stadtplan kommt nicht doppelt; im Foyer ohne pip_da und mit pip_da bleibt alles, wie es ist',()=>{
+test('migriere: der Stadtplan kommt nicht doppelt; im Foyer ohne pip_da und mit pip_da bleibt alles, wie es ist (bis auf das Zehn-Uhr-Tor nach dem Fund am Marktstand)',()=>{
   assert.deepEqual(WELT.migriere(alt('buero',{tasche:['karte']})).tasche,['karte']);
-  const f=alt('foyer');assert.deepEqual(WELT.migriere(f),f,'im Foyer läuft die Szene');
-  const p=alt('markt',{flaggen:{pip_da:true}});assert.deepEqual(WELT.migriere(p),p,'ein neuer Stand');
-  assert.notEqual(WELT.migriere(p),p,'auch dann ein neues Objekt');
+  const mitTor=z=>({...z,flaggen:{...z.flaggen,zehn_uhr:true}});
+  const f=alt('foyer');assert.deepEqual(WELT.migriere(f),mitTor(f),'im Foyer läuft die Szene');
+  const p=alt('markt',{flaggen:{pip_da:true}});assert.deepEqual(WELT.migriere(p),mitTor(p),'ein Stand nach der Szene');
+  const n=alt('markt',{flaggen:{pip_da:true},tasche:[],erledigt:{}});assert.deepEqual(WELT.migriere(n),n,'ein neuer Stand vor dem Marktstand bleibt, wie er ist');
+  assert.notEqual(WELT.migriere(n),n,'auch dann ein neues Objekt');
+  const g=alt('foyer',{erledigt:{}});assert.deepEqual(WELT.migriere(g),g,'im Foyer vor dem Marktstand');
+});
+/* Zehn-Uhr-Tor und Anlaufstelle (K18): alte Stände werden nicht ausgesperrt, neue Stände umgehen nichts */
+test('migriere: ein Stand von vor der Anfangsszene bekommt das Zehn-Uhr-Tor offen und den Notizbuch-Eintrag der Szene, auch ohne Fund',()=>{
+  const m=WELT.migriere(alt('markt',{tasche:[],erledigt:{}}));
+  assert.equal(m.flaggen.zehn_uhr,true);assert.equal(m.flaggen['gelernt:anfang'],true);
+  assert.equal(m.flaggen.tsch_blatt1,undefined,'ohne Blatt kein Rätsel frei');assert.equal(m.flaggen.blatt_ganz,undefined);
+});
+test('migriere: wer den Marktstand vor dem Zehn-Uhr-Tor geleert hat, bekommt zehn_uhr; wer noch nicht dort war, wartet auf die Turmuhr',()=>{
+  const z=alt('foyer',{flaggen:{pip_da:true,hat_karte:true}});
+  assert.equal(WELT.migriere(z).flaggen.zehn_uhr,true);
+  assert.equal(WELT.migriere({...z,erledigt:{}}).flaggen.zehn_uhr,undefined);
+  assert.equal(WELT.migriere({...z,erledigt:null}).flaggen.zehn_uhr,undefined,'kaputtes erledigt');
+  assert.equal(WELT.migriere({...z,erledigt:{'markt.stand':false}}).flaggen.zehn_uhr,undefined);
+  assert.equal(WELT.migriere(z).flaggen['gelernt:anfang'],undefined,'nach der Szene hat ein Stand sein Wissen schon selbst gelesen');
+});
+test('migriere: das zusammengesetzte Blatt aus der Zeit vor der Anlaufstelle schaltet das Klavier frei, ein neues nicht',()=>{
+  const base={pip_da:true,zehn_uhr:true};
+  const alt1=WELT.migriere(alt('arbeitszimmer',{flaggen:{...base},tasche:['karte','notenblatt']}));
+  assert.equal(alt1.flaggen.blatt_ganz,true);assert.equal(alt1.flaggen.tsch_blatt1,true);
+  const neu1=WELT.migriere(alt('arbeitszimmer',{flaggen:{...base,blatt_ganz:true},tasche:['karte','notenblatt']}));
+  assert.equal(neu1.flaggen.tsch_blatt1,undefined,'ein neuer Stand zeigt das Blatt erst Tschaikowski');
+  const gespielt=WELT.migriere(alt('arbeitszimmer',{flaggen:{...base,klavier_gespielt:true},tasche:['karte']}));
+  assert.equal(gespielt.flaggen.tsch_blatt1,true);assert.equal(gespielt.flaggen.blatt_ganz,true);
+  const halb=WELT.migriere(alt('arbeitszimmer',{flaggen:{...base},tasche:['karte','blatt_a','blatt_b']}));
+  assert.equal(halb.flaggen.tsch_blatt1,undefined,'zwei Hälften sind noch kein ganzes Blatt');assert.equal(halb.flaggen.blatt_ganz,undefined);
+  for(const m of[alt1,neu1,gespielt,halb])assert.deepEqual(WELT.migriere(m),m,'zweimal migrieren ändert nichts mehr');
 });
 test('migriere: kaputte Stände ohne flaggen oder tasche werden ergänzt, kein Objekt bleibt, wie es ist',()=>{
   const m=WELT.migriere({raum:'markt'});

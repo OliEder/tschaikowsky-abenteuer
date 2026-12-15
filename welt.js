@@ -51,11 +51,13 @@
    (PIP_WARTE aus raeume.js, nie zweimal derselbe hintereinander, gemerkt in zaehler.zuletzt.warte) oder ohne Vorrat mit der zuletzt gegebenen Stufe; die Stufe bleibt.
    Die letzte Stufe darf Pip ohne neue Handlung wiederholen. Der Irrweg ist nur bei einer echten Steigerung möglich, das Geständnis kommt immer.
    Der Suchlauf kennt hinweis, fortschritt und bekannt nicht (sie stehen nicht im Zustandsschlüssel).
-   Alte Spielstände: migriere(z) ergänzt beim Laden, was ein Stand aus der Zeit vor der Anfangsszene braucht (siehe dort).
+   Alte Spielstände: migriere(z) ergänzt beim Laden, was ein Stand aus der Zeit vor der Anfangsszene, dem Zehn-Uhr-Tor oder der Anlaufstelle braucht (siehe dort).
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5,PIP='pip_da'; // PIP: ab dieser Flagge ist Pip dabei (leere Klicks)
-  const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett'],gibt:'karte'}; // Raum, Flaggen und Gabe der Anfangsszene (migriere)
+  const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
+  const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
+  const BLATT1={gegenstand:'notenblatt',ganz:'blatt_ganz',gespielt:'klavier_gespielt',gezeigt:'tsch_blatt1'}; // erstes Blatt: Kombination, Klavier und Anlaufstelle (migriere)
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   const eigen=(o,k)=>Object.prototype.hasOwnProperty.call(o,k); // kein Object.hasOwn: ältere iPads
@@ -286,17 +288,27 @@ const WELT=(()=>{
             for(const a of n.optionen||[])if(antwortDa(z,a)&&a.weiter&&!da.has(a.weiter)){da.add(a.weiter);w.push(a.weiter)}}}}}
     return false}
 
-  /* Ein Spielstand aus der Zeit, als das Spiel auf dem Markt begann (ohne Anfangsszene), käme nie aus seinem Raum: Steht er außerhalb des Foyers ohne pip_da,
-     bekommt er das Vorwissen der Anfangsszene (ANFANG.flaggen) und den Stadtplan. Im Foyer ohne pip_da läuft die Szene ohnehin. Gibt immer ein neues Objekt
-     zurück und ändert z nicht; die Ansicht ruft es beim Laden auf. Was die Anfangsszene setzt, prüft tests/raeume.test.js gegen ANFANG. */
+  /* Alte Spielstände, gibt immer ein neues Objekt zurück und ändert z nicht; die Ansicht ruft es beim Laden auf. Jede Regel erkennt einen alten Stand an einem
+     Zustand, den die heutigen Regeln nicht erzeugen, und ändert nichts an einem Stand, der heute entstanden ist:
+     1. Aus der Zeit, als das Spiel auf dem Markt begann (außerhalb des Foyers ohne pip_da), käme ein Stand nie aus seinem Raum. Er bekommt das Vorwissen
+        der Anfangsszene samt ihrem Notizbuch-Eintrag (ANFANG.flaggen), den Stadtplan und das offene Zehn-Uhr-Tor. Im Foyer ohne pip_da läuft die Szene ohnehin.
+     2. Ein geleerter Marktstand (TOR.fund erledigt) ohne zehn_uhr stammt aus der Zeit vor dem Zehn-Uhr-Tor; die Turmuhr schlägt nur beim ersten Fund,
+        der Stand käme nie mehr ins Büro. Er bekommt zehn_uhr.
+     3. Das ganze Notenblatt ohne blatt_ganz oder klavier_gespielt ohne tsch_blatt1 stammt aus der Zeit vor der Anlaufstelle (heute setzt die Kombination
+        blatt_ganz, und das Klavier braucht tsch_blatt1). Der Stand bekommt beides, das Klavier ist offen. Wer heute das Blatt hat, zeigt es erst Tschaikowski.
+     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR und BLATT1 gegen den Inhalt. */
   function migriere(z){
     if(!einfach(z))return z;
     const m=klon(z);
     if(!einfach(m.flaggen))m.flaggen={};
     if(!Array.isArray(m.tasche))m.tasche=[];
-    if(m.flaggen[PIP]||m.raum===ANFANG.raum)return m;
-    for(const f of ANFANG.flaggen)m.flaggen[f]=true;
-    if(!m.tasche.includes(ANFANG.gibt))m.tasche.push(ANFANG.gibt);
+    const f=m.flaggen,erledigt=einfach(m.erledigt)?m.erledigt:{};
+    if(!f[PIP]&&m.raum!==ANFANG.raum){
+      for(const n of ANFANG.flaggen)f[n]=true;
+      if(!m.tasche.includes(ANFANG.gibt))m.tasche.push(ANFANG.gibt);
+      f[TOR.flagge]=true}
+    if(erledigt[TOR.fund]===true)f[TOR.flagge]=true;
+    if((m.tasche.includes(BLATT1.gegenstand)&&!f[BLATT1.ganz])||(f[BLATT1.gespielt]&&!f[BLATT1.gezeigt])){f[BLATT1.ganz]=true;f[BLATT1.gezeigt]=true}
     return m}
 
   /* Beim Betreten eines Raums: der Ort, den die Ansicht sofort auslöst, oder null */

@@ -729,11 +729,22 @@ test('Wer alles erkundet hat und das Schloss nicht versteht, bekommt trotzdem al
   assert.equal(WELT.hinweis(y,RAEUME,KOMBI,()=>0.5,PIP_WARTE).wartet,true);
 });
 
-test('migriere setzt genau das, was die Anfangsszene setzt und gibt',()=>{
-  const a=antworten(ort('foyer','tsch_anfang')),m=WELT.migriere({raum:'markt',flaggen:{},tasche:[]});
-  assert.deepEqual(Object.keys(m.flaggen).sort(),[...new Set(a.flatMap(x=>x.setzt||[]))].sort());
+test('migriere setzt genau das, was die Anfangsszene setzt, lehrt und gibt, dazu das Zehn-Uhr-Tor',()=>{
+  const o=ort('foyer','tsch_anfang'),a=antworten(o),m=WELT.migriere({raum:'markt',flaggen:{},tasche:[]});
+  const lehrt=knoten(o).filter(n=>n.wissen).map(n=>'gelernt:'+n.wissen);
+  assert.deepEqual(lehrt,['gelernt:anfang']);
+  assert.deepEqual(Object.keys(m.flaggen).sort(),[...new Set([...a.flatMap(x=>x.setzt||[]),...lehrt,ort('markt','stand').flagge])].sort());
   assert.deepEqual(m.tasche,a.filter(x=>x.gibt).map(x=>x.gibt));
-  assert.deepEqual(Object.keys(m.flaggen).sort(),[...SZENE].sort());
+  assert.deepEqual(Object.keys(m.flaggen).sort(),[...SZENE,'gelernt:anfang','zehn_uhr'].sort());
+});
+test('migriere passt zum Inhalt: der Fund, der zehn_uhr setzt, das Blatt, das blatt_ganz setzt, und die Flagge, die das Klavier braucht',()=>{
+  const k16=WELT.migriere({raum:'foyer',pos:[24,88],tasche:['karte','blatt_a'],flaggen:Object.fromEntries(SZENE.map(f=>[f,true])),erledigt:{'markt.stand':true},blaetter:[],stufe:{}});
+  assert.equal(WELT.ausloesen(k16,RAEUME,'buerotuer').raum,'buero','ein Stand mit geleertem Marktstand kommt ins Büro');
+  const blatt=WELT.migriere({raum:'arbeitszimmer',pos:[26,92],tasche:['karte','schluessel','notenblatt'],
+    flaggen:Object.fromEntries([...SZENE,'zehn_uhr','gehoert:marsch','gehoert:walzer','gehoert:zuckerfee'].map(f=>[f,true])),erledigt:{'markt.stand':true,'buero.papierkorb':true},blaetter:[],stufe:{}});
+  assert.equal(WELT.ausloesen(blatt,RAEUME,'klavier','notenblatt').art,'raetsel','ein Stand mit ganzem Blatt bleibt nicht vor dem Klavier stehen');
+  assert.equal(KOMBI.find(k=>k.ergibt==='notenblatt').flagge,'blatt_ganz');
+  assert.equal(ort('arbeitszimmer','klavier').flagge,'klavier_gespielt');
 });
 
 test('Alte Spielstände (vor der Anfangsszene, ohne Stadtplan) kommen nach migriere aus jedem Raum wieder auf den Stadtplan',()=>{
