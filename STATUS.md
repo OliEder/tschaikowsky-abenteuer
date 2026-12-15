@@ -6,6 +6,7 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 - Spielen: https://olieder.github.io/tschaikowsky-abenteuer/ (GitHub Pages, Branch `main`, Wurzelordner).
 - `data.js` – Inhalt: Kapitel `CH[]` mit Schritten, Instrumente `INSTR`, Tänze `STUECKE`, Fragen `QUIZ`. Koordinaten 160×100.
 - `app.js` – Ablauf, Rätsel, Spiele (`GAMES`), Seiten. `index.html` – Gerüst und CSS; bei Änderungen an JS `?v=` hochzählen.
+- Versionsanzeige: Startseite (unten) und Info zeigen „Version <Zahl> vom <Datum>“. Die Zahl ist das `?v=` in `index.html` (an allen sieben Stellen gleich), das Datum steht in `<meta name="stand">`. **Bei jeder Veröffentlichung beides hochsetzen**; `tests/check.js` prüft, dass die Zahl überall gleich ist und das Datum da ist. Offline-Paket: `tools/paket.js` nimmt `audio/vo`, `audio/instr`, `audio/nk`, `audio/stuecke` und `img` ins Grundpaket.
 - `audio/vo/` eine Datei je Text, Name = Hash (`hash()` in app.js). `audio/instr/`, `audio/nk/` Ausschnitte. Binär, nicht lesen.
 - `img/` KI-erzeugte Hintergründe und Porträt, `harfe.svg`.
 - `img/fig/` Figuren (KI, Grün freigestellt), `CREDITS` am Ende von `data.js`.

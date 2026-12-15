@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit e675489 vom 2026-12-15
+Stand der Daten: Commit 2ebef50 vom 2026-12-15
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden von Akt 1
@@ -342,7 +342,7 @@ _In der Mitte im Bild · Kennung `markt.stand`_
 
 _In der Mitte im Bild · Kennung `markt.drehorgel`_
 
-- **Es erklingt** „Marsch“ (Orchesterfassung, Datei marsch-orchester-1-16.mp3). Das Kind kann so oft hören, wie es will.
+- **Es erklingt** „Marsch“ (drehorgel, Datei marsch-drehorgel-1-16.mp3). Das Kind kann so oft hören, wie es will.
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `MAR-drehorgel-01` **Erzählerin:** Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.
   - `MAR-drehorgel-02` **Drehorgelspieler:** Das ist der Marsch aus dem neuen Ballett! Schreib dir die Noten ruhig auf.
@@ -982,7 +982,7 @@ _Töne in deutscher Schreibweise mit Oktave (′ eingestrichen, ″ zweigestrich
 
 - Im Notizbuch zuerst als „Eine Melodie vom Weihnachtsmarkt“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 4/4.
 - **Noten:** d″ (Viertel) · d″ (Viertel) · e″ (Viertel) · e″ (Viertel) · fis″ (Viertel) · d″ (Viertel) · e″ (Halbe)  `d5:2 d5:2 e5:2 e5:2 f#5:2 d5:2 e5:4`
-- _**Klänge:** Orchesterfassung (marsch-orchester-1-16.mp3), Klavierfassung (marsch-klavier-1-16.mp3), Spieluhrfassung (marsch-spieluhr-1-16.mp3), gesummte Fassung (marsch-summen-1-16.mp3)_
+- _**Klänge:** Orchesterfassung (marsch-orchester-1-16.mp3), Klavierfassung (marsch-klavier-1-16.mp3), Spieluhrfassung (marsch-spieluhr-1-16.mp3), gesummte Fassung (marsch-summen-1-16.mp3), drehorgel (marsch-drehorgel-1-16.mp3)_
 - Zu hören: [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel). Den Namen erfährt das Kind: [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel).
 
 <a id="nb-mel-walzer"></a>
@@ -1164,6 +1164,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 49 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit e675489 vom 2026-12-15
+Stand der Daten: Commit 2ebef50 vom 2026-12-15
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

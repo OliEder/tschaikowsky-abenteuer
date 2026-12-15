@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 
 const WURZEL=['index.html','app.js','data.js','raeume.js','welt.js','ansicht.js','offline.js','welt.css'];
-const ORDNER=['audio/vo','audio/instr','audio/nk','img'];
+const ORDNER=['audio/vo','audio/instr','audio/nk','audio/stuecke','img']; // audio/stuecke: Musik der Spielwelt samt zeiten.json
 const MUSIK='audio/nk/ganz'; // gehört zum Musikpaket, nicht zum Grundpaket, und ist freiwillig
 
 function dateien(root,ordner){

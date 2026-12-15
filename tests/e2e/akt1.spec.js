@@ -402,7 +402,8 @@ test.describe('Markt: Zustand, Wissen und Hören', () => {
     await mitTon(page, marktStand(), false);
     await ort(page, 'drehorgel').click();
     await talk(page).waitFor();
-    expect(await page.evaluate(() => mu.src)).toContain('audio/' + A('marsch') + '.mp3');
+    // die Drehorgel spielt ihre Fassung aus den Daten (seit K23 die Drehorgel-Fassung des Marschs)
+    expect(await page.evaluate(() => mu.src)).toContain(await page.evaluate(() => { const o = RAEUME.markt.orte.find(x => x.id === 'drehorgel'); return KATALOG.melodien[o.melodie].klang[o.fassung || 'orchester']; }));
     await expect(notiz(page)).toHaveCount(0); // erst nach dem Erzählen
     await spricht(page);
     await expect(notiz(page)).toBeVisible();
