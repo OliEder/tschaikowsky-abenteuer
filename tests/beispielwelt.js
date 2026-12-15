@@ -44,3 +44,10 @@ const gegenstaende=()=>({
  blatt_ganz_x:{name:'Ganzes Blatt',e:'📜',ansehen:['E|Ganz.','P|Schön!'],summen:{wenn:['gezeigt']}},
  schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein Schlüssel.']},plan:{name:'Plan',e:'🗺️',knopf:'karte'}}); // wie der Stadtplan: eigener Knopf, keine Ansicht
 module.exports.KOMBI_STUECKE=KOMBI_STUECKE;module.exports.gegenstaende=gegenstaende;
+/* K24: Rätsel „Reihenfolge“ mit Bildkarten */
+const reihenWelt=()=>{const R=welt(),r=R.b.orte[1];
+ r.raetsel={reihenfolge:'tag',frage:['E|Leg die Bilder in die richtige Reihenfolge.'],
+  karten:[{id:'morgen',bild:'img/karten/morgen.webp',text:'Morgen: aufstehen'},{id:'mittag',bild:'img/karten/mittag.webp',text:'Mittag: essen'},{id:'abend',bild:'img/karten/abend.webp',text:'Abend: schlafen'}],
+  falsch:['E|Hör noch einmal: erst der Morgen, dann der Mittag, dann der Abend.']};
+ return R};
+module.exports.reihenWelt=reihenWelt;

@@ -1558,3 +1558,19 @@ test('prüfen: nachFund an einem Rätsel ist gültig',()=>{
   const R=pultWelt();R.b.orte.find(o=>o.id==='raetsel').nachFund=[{hat:['schluessel'],ohne:['stein'],lines:['P|x']}];
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),[]);
 });
+
+/* ---- K24b: Rätsel „Reihenfolge“ ---- */
+const{reihenWelt}=require('./beispielwelt.js');
+const reihIn=R=>R.b.orte[1].raetsel;
+test('prüfen: ein gültiges Rätsel Reihenfolge ergibt keine Fehler',()=>{assert.deepEqual(PRUEFUNG.pruefen(reihenWelt(),KOMBI,START),[])});
+for(const[wer,aendere,meldung]of[
+ ['ohne Frage',R=>{delete reihIn(R).frage},'b.raetsel: reihenfolge braucht frage und falsch (Listen von Zeilen)'],
+ ['ohne falsch',R=>{reihIn(R).falsch=[]},'b.raetsel: reihenfolge braucht frage und falsch (Listen von Zeilen)'],
+ ['zwei Karten',R=>{reihIn(R).karten.pop()},'b.raetsel: reihenfolge braucht drei bis sechs Karten'],
+ ['Karte doppelt',R=>{reihIn(R).karten[1].id='morgen';reihIn(R).karten[1].bild='img/karten/morgen.webp'},'b.raetsel: reihenfolge: Karte morgen doppelt'],
+ ['Bild am falschen Ort',R=>{reihIn(R).karten[0].bild='img/morgen.webp'},'b.raetsel: reihenfolge: Karte morgen braucht bild img/karten/morgen.webp'],
+ ['Karte ohne Text',R=>{reihIn(R).karten[2].text=''},'b.raetsel: reihenfolge: Karte abend braucht text (Bildbeschreibung)'],
+ ['Frage ohne Sprecher',R=>{reihIn(R).frage=['Leg sie.']},'b.raetsel: Zeile ohne gültigen Sprecher: Leg sie.'],
+ ['neben einer zweiten Art',R=>{reihIn(R).code='?'},'b.raetsel: Rätsel braucht genau eine Art'],
+])test('prüfen: Reihenfolge '+wer,()=>{const R=reihenWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+test('Suchlauf: ein Rätsel Reihenfolge ist ein Zug',()=>{assert.equal(PRUEFUNG.loesbar(reihenWelt(),KOMBI,START,ziel).loesbar,true)});

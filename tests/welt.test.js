@@ -1582,3 +1582,37 @@ test('akt_ende: eine Antwort und eine Reaktion können das Ende eines Akts melde
   assert.deepEqual(WELT.waehle(z,R,'tsch','fund',0).akt_ende,undefined);
   assert.equal(WELT.ausloesen(z,R,'klavier',null,()=>0).akt_ende,1);
 });
+
+/* ---- K24b: Rätsel „Reihenfolge“ ---- */
+const{reihenWelt}=require('./beispielwelt.js');
+const reihenSpiel=()=>{const R=reihenWelt(),z=WELT.neu(R,START);z.raum='b';return{R,z}};
+test('karten: Frage und Bildkarten gemischt, nie schon richtig, der Zufall ist einspeisbar',()=>{
+  const{R,z}=reihenSpiel();
+  const folge=w=>{let i=0;return()=>w[i++%w.length]};
+  for(const w of[[0],[0.99],[0.5,0.2],[0.9,0.9,0.1],[0.7]]){
+    const k=WELT.karten(z,R,'raetsel',folge(w));
+    assert.equal(k.art,'reihenfolge');assert.deepEqual(k.frage,['E|Leg die Bilder in die richtige Reihenfolge.']);assert.equal(k.geloest,false);
+    assert.deepEqual(k.karten.map(x=>x.id).sort(),['abend','mittag','morgen']);
+    assert.notDeepEqual(k.karten.map(x=>x.id),['morgen','mittag','abend'],'nie schon richtig: '+w);
+    assert.deepEqual(WELT.karten(z,R,'raetsel',folge(w)).karten,k.karten,'derselbe Zufall, dieselbe Lage');
+    assert.deepEqual(k.karten.find(x=>x.id==='abend'),{id:'abend',bild:'img/karten/abend.webp',text:'Abend: schlafen'});
+  }
+  assert.throws(()=>WELT.karten(z,R,'hans'),/keine Reihenfolge/);
+});
+test('lege: falsch ändert nichts und sagt, welche Plätze stimmen; richtig löst das Rätsel; ungültige Lagen werden abgewiesen',()=>{
+  const{R,z}=reihenSpiel(),vorher=JSON.stringify(z);
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','abend','mittag']),{art:'falsch',lines:['E|Hör noch einmal: erst der Morgen, dann der Mittag, dann der Abend.'],stimmt:[true,false,false]});
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag']),{art:'ungueltig'},'eine Karte fehlt');
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','morgen','abend']),{art:'ungueltig'},'doppelt');
+  assert.deepEqual(WELT.lege(z,R,'raetsel','quatsch'),{art:'ungueltig'});
+  assert.deepEqual(WELT.lege(z,R,'hans',['morgen']),{art:'ungueltig'});
+  assert.equal(JSON.stringify(z),vorher);
+  const r=WELT.lege(z,R,'raetsel',['morgen','mittag','abend']);
+  assert.deepEqual(r,{art:'richtig',lines:['E|Klick.'],gibt:'stein',blatt:null,wissen:null});
+  assert.ok(z.tasche.includes('stein'));assert.equal(z.flaggen.offen,true);
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag','abend']),{art:'leer'});assert.equal(WELT.karten(z,R,'raetsel').geloest,true);
+});
+test('lege: ein gesperrtes Rätsel Reihenfolge gibt nichts',()=>{
+  const{R,z}=reihenSpiel();const o=R.b.orte[1];o.braucht=['erzaehlt'];o.sperrgrund='E|Erst erzählen.';
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag','abend']),{art:'gesperrt'});assert.deepEqual(z.tasche,[]);
+});

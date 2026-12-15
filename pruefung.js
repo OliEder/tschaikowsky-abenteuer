@@ -7,7 +7,7 @@ const WELT=require('./welt.js');
 const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech','hoeren','versteck'];
 const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nussknackers
 const DARSTELLUNGEN=['platz','tuer','karte'];
-const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen'];
+const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen','reihenfolge']; // order: Texte in Reihenfolge (alte Reise), reihenfolge: Bildkarten (welt.js)
 const LEUCHTET=['pip','notizbuch','karte']; // Knöpfe, die ein Gesprächsknoten einmal aufleuchten lassen kann
 const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel']; // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
@@ -39,7 +39,16 @@ function pruefeRaetsel(q,fe){
   const arten=RAETSEL.filter(a=>q[a]!==undefined),a=arten[0];
   if(arten.length!==1)return fe('Rätsel braucht genau eine Art von '+RAETSEL.join(', ')+', hat aber '+(arten.join(', ')||'keine'));
   if(a==='game'){if(!SPIELE.includes(q.game))fe('unbekanntes Spiel '+q.game)}
-  else if(!text(q[a]))fe(a==='passt'?'passt braucht die id der richtigen Melodie':a==='benennen'?'benennen braucht die id der richtigen Melodie':a+' braucht einen Fragetext');
+  else if(!text(q[a]))fe(a==='passt'?'passt braucht die id der richtigen Melodie':a==='benennen'?'benennen braucht die id der richtigen Melodie':a==='reihenfolge'?'reihenfolge braucht einen Namen':a+' braucht einen Fragetext');
+  if(a==='reihenfolge'){ // Bildkarten img/karten/<id>.webp mit Kurztext, in der richtigen Reihenfolge
+    const zl=x=>Array.isArray(x)&&x.length>0;
+    if(!zl(q.frage)||!zl(q.falsch))fe('reihenfolge braucht frage und falsch (Listen von Zeilen)');
+    if(!(Array.isArray(q.karten)&&q.karten.length>=3&&q.karten.length<=6&&q.karten.every(obj)))fe('reihenfolge braucht drei bis sechs Karten');
+    else{const ids=new Set();
+      for(const k of q.karten){const n=text(k.id)?k.id:'?';
+        if(ids.has(n))fe('reihenfolge: Karte '+n+' doppelt');ids.add(n);
+        if(k.bild!=='img/karten/'+n+'.webp')fe('reihenfolge: Karte '+n+' braucht bild img/karten/'+n+'.webp');
+        if(!text(k.text))fe('reihenfolge: Karte '+n+' braucht text (Bildbeschreibung)')}}}
   if(q.nachhoeren!==undefined&&typeof q.nachhoeren!=='boolean')fe('nachhoeren muss true oder false sein'); // die Ansicht erlaubt das Nachhören im Notizbuch während der Frage
   if(a==='benennen'){ // die Melodie, den Ort, der den Namen nennt, und das Wissen prüft pruefeVerweise
     const zl=x=>Array.isArray(x)&&x.length>0,tl=x=>obj(x)&&text(x.text)&&zl(x.lines);
@@ -182,6 +191,7 @@ function pruefeFlaechen(rid,r){
   return f}
 
 /* Gesprochene Zeilen eines Rätsels benennen (Listen, die keine sind, meldet pruefeRaetsel) */
+const zeilenReihenfolge=q=>obj(q)&&q.reihenfolge!==undefined?[...(Array.isArray(q.frage)?q.frage:[]),...(Array.isArray(q.falsch)?q.falsch:[])]:[];
 const zeilenBenennen=q=>{
   if(!obj(q)||q.benennen===undefined)return[];
   const L=x=>Array.isArray(x)?x:[],T=x=>obj(x)?L(x.lines):[];
@@ -238,7 +248,7 @@ function pruefeOrt(k,o){
     if(o.darstellung!==undefined&&!DARSTELLUNGEN.includes(o.darstellung))fe('unbekannte darstellung '+o.darstellung)}
   if(o.art==='raetsel'){
     if(!obj(o.raetsel))fe('Rätsel fehlt');
-    else{pruefeRaetsel(o.raetsel,fe);zl.push(...[o.raetsel.why,o.raetsel.intro].filter(x=>x!==undefined),...zeilenBenennen(o.raetsel))}}
+    else{pruefeRaetsel(o.raetsel,fe);zl.push(...[o.raetsel.why,o.raetsel.intro].filter(x=>x!==undefined),...zeilenBenennen(o.raetsel),...zeilenReihenfolge(o.raetsel))}}
   if(o.leitet!==undefined){ // Umleitung in ein Gespräch desselben Raums; Ziel und Flaggen prüft pruefeVerweise
     if(!(obj(o.leitet)&&text(o.leitet.ort)&&text(o.leitet.knoten)))fe('leitet braucht ort und knoten');
     else for(const n of['wenn','nicht'])if(o.leitet[n]!==undefined&&!flaggenListe(o.leitet[n]))fe('leitet: '+n+' muss eine Liste von Flaggen sein')}
