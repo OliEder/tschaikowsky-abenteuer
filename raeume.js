@@ -37,7 +37,7 @@ const RAEUME={
      'E|Irgendwo schlägt die Turmuhr zehn.',
      'P|Zehn Uhr! Jetzt ist das Büro im Theater offen.'],
     hinweise:['P|Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf?','P|Unter einem der Stände liegt etwas, das nicht dorthin gehört.','P|Der Drehorgelspieler sieht den ganzen Tag, was auf dem Markt passiert. Frag ihn doch mal!']},
-   {id:'drehorgel',art:'hoeren',melodie:'marsch',fassung:'orchester',nennt:true,flagge:'hat_gehoert',x:65,y:66,cap:'Drehorgel',e:'🎶',lines:[ // nennt: hier erfährt das Kind den Namen (kennt:marsch)
+   {id:'drehorgel',art:'hoeren',melodie:'marsch',fassung:'drehorgel',nennt:true,flagge:'hat_gehoert',x:65,y:66,cap:'Drehorgel',e:'🎶',lines:[ // nennt: hier erfährt das Kind den Namen (kennt:marsch)
      'E|Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
      'D|Das ist der Marsch aus dem neuen Ballett! Schreib dir die Noten ruhig auf.']},
    {id:'spieler',art:'gespraech',x:46,y:82,cap:'Drehorgelspieler',figur:'drehorgel',
@@ -347,10 +347,11 @@ const LEER={
    und jede genannte Datei vorhanden ist. Walzer (Orchester, Klavier) und Zuckerfee (Orchester, Klavier) beginnen mit vier Takten Einleitung, Spieluhr und Summen sofort. */
 /* Klangfassungen einer Melodie (klang): orchester, klavier, spieluhr, summen mit ihren Takten im Dateinamen, unter audio/stuecke/<melodie>/.
    Ein Hören-Ort spielt klang[fassung] (Standard orchester), das Notenpult summen und klavier. */
-const klang=(m,{orchester,klavier,spieluhr,summen})=>{const d=(f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3';return{orchester:d('orchester',orchester),klavier:d('klavier',klavier),spieluhr:d('spieluhr',spieluhr),summen:d('summen',summen)}};
+const klang=(m,{orchester,klavier,spieluhr,summen,drehorgel})=>{const d=(f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3';
+  return{orchester:d('orchester',orchester),klavier:d('klavier',klavier),spieluhr:d('spieluhr',spieluhr),summen:d('summen',summen),...(drehorgel?{drehorgel:d('drehorgel',drehorgel)}:{})}}; // drehorgel nur beim Marsch
 const KATALOG={
  melodien:{
-  marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'stuecke/marsch/marsch-orchester-1-16',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16'}),takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]},
+  marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'stuecke/marsch/marsch-orchester-1-16',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16',drehorgel:'1-16'}),takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]},
   walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'stuecke/walzer/walzer-orchester-34-60',summen:'stuecke/walzer/walzer-summen-38-60',klang:klang('walzer',{orchester:'34-60',klavier:'34-60',spieluhr:'38-60',summen:'38-60'}),takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']},
   zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'stuecke/zuckerfee/zuckerfee-orchester-1-16',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}},
  instrumente:{

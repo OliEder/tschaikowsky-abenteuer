@@ -8,7 +8,7 @@ const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech','hoe
 const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nussknackers
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen'];
-const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta']; // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
+const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel']; // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBD]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar
