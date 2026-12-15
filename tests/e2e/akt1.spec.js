@@ -721,9 +721,13 @@ test.describe('Notizbuch', () => {
     await nbk(page).click();
     await reiter(page, 'gelernt').click();
     await expect(reiter(page, 'gelernt')).toHaveAttribute('aria-selected', 'true');
-    await expect(reiter(page, 'gelernt')).toContainText('(1)');
+    // vorher schon gelernt: was ein alter Stand mit WELT.migriere bekommt (seit K18 auch die Anfangsszene)
+    const n = await page.evaluate(() => Object.keys(W.z.flaggen).filter(f => f.startsWith('gelernt:') && KATALOG.wissen[f.slice(8)]).length);
+    expect(n).toBeGreaterThanOrEqual(1);
+    await expect(reiter(page, 'gelernt')).toContainText(`(${n})`);
     await expect(nb(page).locator('[role="tabpanel"]')).toContainText('Kalender');
-    await expect(nb(page).locator('[role="tabpanel"] li')).toHaveCount(1);
+    await expect(nb(page).locator('[role="tabpanel"] li')).toHaveCount(n);
+    await expect(nb(page).locator('[role="tabpanel"] li').filter({ hasText: 'Kalender' })).toHaveCount(1);
     await reiter(page, 'fragen').click();
     await expect(nb(page).locator('[role="tabpanel"]')).toContainText('Welche Zahl öffnet das Schloss');
     await reiter(page, 'melodien').click();
@@ -885,7 +889,10 @@ test.describe('Notizbuch', () => {
 
 /* ---------- Gespräche mit Auswahl (A7) ---------- */
 test.describe('Gespräche', () => {
-  const zimmer = (zusatz = {}) => stand({ raum: 'arbeitszimmer', pos: [26, 92], ...zusatz });
+  /* Im Arbeitszimmer mit hat_gehoert: Tschaikowski zeigt drei Antworten (Lebenslauf, Melodien, „Ich schaue mich noch um.“); „Ich habe etwas gefunden!“ erst mit blatt_ganz */
+  const zimmer = (zusatz = {}) => stand({ raum: 'arbeitszimmer', pos: [26, 92], ...zusatz, flaggen: { hat_gehoert: true, ...(zusatz.flaggen || {}) } });
+  /* sichtbare Antworten eines Knotens laut Daten und Stand: [{text, weiter}] */
+  const sichtbar = (page, kid) => page.evaluate(k => { const o = RAEUME.arbeitszimmer.orte.find(x => x.id === 'tsch'); return WELT.knoten(W.z, RAEUME, 'tsch', k).optionen.map(a => ({ text: a.text, weiter: o.knoten[k].optionen[a.i].weiter || null })); }, kid);
   const antw = page => page.locator('.antw .opt');
   const beenden = page => page.locator('#gend');
   async function starte(page, welt) {
@@ -910,16 +917,17 @@ test.describe('Gespräche', () => {
     const k = await knotenDaten(page);
     await expect(sagt(page)).toContainText(text(k.hallo.lines[0]));
     await spricht(page);
-    await expect(antw(page)).toHaveCount(3); // „Melodien“ fehlt noch (braucht hat_gehoert)
-    await expect(antw(page).nth(0)).toHaveText('1. ' + k.hallo.optionen[0].text);
-    await expect(antw(page).nth(1)).toHaveText('2. ' + k.hallo.optionen[1].text);
+    const da = await sichtbar(page, 'hallo');
+    await expect(antw(page)).toHaveCount(3);
+    expect(da.length).toBe(3);
+    for (let i = 0; i < 3; i++) await expect(antw(page).nth(i)).toHaveText(`${i + 1}. ${da[i].text}`);
     await expect(antw(page).nth(2)).toHaveText('3. Ich schaue mich noch um.');
     await expect(beenden(page)).toBeVisible();
     await expect(page.locator('.antw')).toHaveAttribute('role', 'group');
     await expect(antw(page).first()).toBeFocused();
     await expect(page.locator('#p')).toHaveClass(/gesp/); // Antworten sitzen am unteren Rand wie die Sprechblasen
     await antw(page).nth(0).click();
-    await expect(page.locator('.du')).toHaveText(k.hallo.optionen[0].text); // die gewählte Zeile bleibt kurz stehen
+    await expect(page.locator('.du')).toHaveText(da[0].text); // die gewählte Zeile bleibt kurz stehen
     expect((await gespeichert(page)).flaggen.t_gruss).toBe(true); // die Wahl ist sofort gespeichert
     await talk(page).waitFor();
     await expect(sagt(page)).toContainText('Wotkinsk');
@@ -927,8 +935,9 @@ test.describe('Gespräche', () => {
     await spricht(page);
     await expect(notiz(page)).toContainText('Wotkinsk');
     expect((await gespeichert(page)).flaggen['gelernt:lebenslauf']).toBe(true);
-    await expect(antw(page)).toHaveCount(2);
-    await antw(page).nth(1).click(); // „Danke, das merke ich mir.“
+    const leben = await sichtbar(page, 'leben');
+    await expect(antw(page)).toHaveCount(leben.length);
+    await antw(page).filter({ hasText: leben.find(a => a.weiter === 'wieder').text }).click(); // „Danke, das merke ich mir.“
     await talk(page).waitFor();
     await expect(sagt(page)).toContainText(text(k.wieder.lines[0]));
     await spricht(page);
@@ -974,7 +983,7 @@ test.describe('Gespräche', () => {
     await expect(antw(page)).toHaveCount(3);
     expect(fehler).toEqual([]);
     await page.keyboard.press('1');
-    await expect(page.locator('.du')).toHaveText((await knotenDaten(page)).hallo.optionen[0].text);
+    await expect(page.locator('.du')).toHaveText((await sichtbar(page, 'hallo'))[0].text);
     await talk(page).waitFor();
     await expect(sagt(page)).toContainText('Wotkinsk');
   });
@@ -1013,18 +1022,19 @@ test.describe('Gespräche', () => {
   test('Tastatur: Antworten sind Schaltflächen mit Beschriftung, Enter wählt', async ({ page }) => {
     await starte(page, zimmer());
     await beginne(page);
+    const zweite = (await sichtbar(page, 'hallo'))[1], k = await knotenDaten(page);
     await page.keyboard.press('Tab');
     await expect(antw(page).nth(1)).toBeFocused();
     await page.keyboard.press('Enter');
-    await expect(page.locator('.du')).toHaveText('Wie kam der Nussknacker zu Ihnen?');
+    await expect(page.locator('.du')).toHaveText(zweite.text);
     await talk(page).waitFor();
-    await expect(sagt(page)).toContainText('Leiter der Theater');
+    await expect(sagt(page)).toContainText(text(k[zweite.weiter].lines[0]));
   });
 
   test('mit „hat_gehoert“ erscheint die Antwort über Melodien, die Wahl setzt kennt und das Notizbuch zeigt den Namen', async ({ page }) => {
     await starte(page, zimmer({ flaggen: { hat_gehoert: true, 'gehoert:marsch': true } }));
     await beginne(page);
-    await expect(antw(page)).toHaveCount(4);
+    await expect(antw(page)).toHaveCount((await sichtbar(page, 'hallo')).length);
     await antw(page).filter({ hasText: 'Ich habe unterwegs Melodien gehört.' }).click();
     await talk(page).waitFor();
     await spricht(page);
@@ -1078,7 +1088,7 @@ test.describe('Gespräche', () => {
     await expect(antw(page)).toHaveCount(3);
     expect((await gespeichert(page)).flaggen.t_gruss).toBeUndefined();
     await page.keyboard.press('2');
-    await expect(page.locator('.du')).toHaveText('Wie kam der Nussknacker zu Ihnen?');
+    await expect(page.locator('.du')).toHaveText((await sichtbar(page, 'hallo'))[1].text);
   });
 
   test('wird das Spiel mitten im Gespräch verlassen, bleibt nichts hängen (Tasten, Zeitgeber)', async ({ page }) => {
@@ -1097,7 +1107,7 @@ test.describe('Gespräche', () => {
 
   test('im niedrigen Querformat (568×320) sind Antworten und „Gespräch beenden“ mindestens 44 px hoch und liegen im Bild', async ({ page }) => {
     await page.setViewportSize({ width: 568, height: 320 });
-    await starte(page, zimmer({ flaggen: { hat_gehoert: true, 'gehoert:marsch': true } }));
+    await starte(page, zimmer({ flaggen: { hat_gehoert: true, 'gehoert:marsch': true, blatt_ganz: true } })); // mit dem ganzen Blatt: vier Antworten
     await beginne(page);
     await expect(antw(page)).toHaveCount(4);
     const m = await page.evaluate(() => {
@@ -2911,7 +2921,6 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
     await page.locator('.ov2.notizbuch [data-t="gelernt"]').click();
     await expect(nbInhalt(page).locator('.nzahl')).toContainText('Nussknacker 0 von');
     await expect(nbInhalt(page).locator('.instr')).toHaveCount(0);
-    await expect(nbInhalt(page)).toContainText('Noch nichts notiert.');
   });
 
   test('versteckter Nussknacker (Wissen): kleine Figur ohne Ring und Etikett, Fund mit Zähler und Notiz, danach mit Häkchen; das zweite Antippen belohnt nicht noch einmal', async ({ page }) => {
@@ -3147,6 +3156,9 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
     await ganzNeu(page);
     await platzhalterSprecher(page);
     await anfangsszeneDurchspielen(page);
+    // Zehn-Uhr-Tor (K18): nach der Anfangsszene ist die Tür zum Büro noch zu, erst der Markt öffnet sie
+    const tor = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(x => x.art === 'ausgang' && Array.isArray(x.ziel) && x.ziel[0] === 'buero'); return o ? WELT.ausloesen(WELT.klon(W.z), RAEUME, o.id).art : null; });
+    if (tor) expect(tor, 'Büro vor dem Markt').toBe('gesperrt');
     const D = await spielDaten(page), gewaehlt = new Set(), besucht = [];
     const reihe = ['markt', 'buchladen_aussen', 'buchladen', 'theater_aussen', 'foyer', 'buero', 'arbeitszimmer'];
     for (const r of reihe) expect(D.R[r], r).toBeTruthy();

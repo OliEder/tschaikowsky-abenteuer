@@ -93,7 +93,7 @@ for (const [name, groesse] of Object.entries(GROESSEN)) {
 }
 
 test('iPhone SE hoch: vier Antworten, „Gespräch beenden“ bleibt sichtbar, nur die Antworten rollen', async ({ page }) => {
-  await starte(page, [320, 568], STAND('arbeitszimmer', [26, 92], { hat_gehoert: true, 'gehoert:marsch': true }));
+  await starte(page, [320, 568], STAND('arbeitszimmer', [26, 92], { hat_gehoert: true, 'gehoert:marsch': true, blatt_ganz: true }));
   await page.locator('#spl [data-id="tsch"] .treffer').click();
   while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
   await expect(page.locator('#p .antw .opt')).toHaveCount(4);
