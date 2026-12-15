@@ -69,7 +69,7 @@ Je Stunde gibt es ein **Notenblatt**, zusammen **acht** (der Prototyp sagt „vo
 
 **Menschen:** Ballettmeister Iwanow, Hafenarbeiter, Instrumentenbauer, Tschaikowski.
 **Wissen:** Tänze und ihre Länder (Trepak Russland, Arabischer und Chinesischer Tanz), Taktgefühl beim Marsch, Klang von Harfe und Celesta, die Celesta ist ein neues Tasteninstrument.
-**Rätsel:** Tänze den Ländern zuordnen, Takt-Tipper zum Marsch, „Die andere Hälfte“ (Art 2 mit ähnlichen Tänzen, Blatt 5), Klangfarben-Detektiv (Harfe oder Celesta heraushören), **Celesta zusammensetzen, Hauptpfad (Blatt 6)**.
+**Rätsel:** Tänze den Ländern zuordnen, Takt-Tipper zum Marsch, „Die andere Hälfte“ (Art 2 mit ähnlichen Tänzen, Blatt 5), **Klangfarben-Detektiv (Harfe oder Celesta heraushören, Blatt 6)**. Die Celesta wird hier erklärt und gehört; ihre Reparatur ist seit dem 16.12.2026 die Wendung am Schluss (siehe „Der große Bogen“).
 **Wege:** Probensaal und Hafen sind gleichzeitig offen. Die Werkstatt braucht die Kiste, die Probebühne braucht das Wissen aus der Werkstatt (Notizbuch-Verweis, falls es fehlt).
 **Nebenziele:** Harfe stimmen, kleine Trommel, Zusatzwissen zu Iwanow und Petipa.
 **Klanglücken:** Tanz der Rohrflöten und Spanischer Tanz (kommt in Schulmaterial vor, gehört nicht zur Suite).
@@ -87,6 +87,12 @@ Je Stunde gibt es ein **Notenblatt**, zusammen **acht** (der Prototyp sagt „vo
 **Finale:** Konzert der Uraufführung. Die ganzen Stücke laufen mit dem Musikpaket, ohne Paket als Kurzfassung der Ausschnitte (M5). Unvollständige Instrumentensammlungen werden freundlich gezeigt, nie bestraft.
 **Nebenziele:** die restlichen Instrumente, Zusatzwissen (die Uraufführung kam bei den Kritikern schlecht an, zum Weihnachtsklassiker wurde das Ballett später).
 **Engpässe:** Blatt 7, Blatt 8, das Finale.
+
+## Der große Bogen und die Wendung am Schluss (Auftraggeber, 16.12.2026)
+- **Acht Notenblätter über das ganze Spiel.** Das Kind muss alle acht finden, damit die Vorstellung beginnen kann. Jeder Akt bringt zwei; „das erste von acht“ bleibt die Zählung, auch wenn ein Akt oder ein Ausschnitt endet.
+- **Die Wendung:** Als alle acht Blätter auf dem Pult liegen und alle denken, jetzt könne es losgehen, **ist die Celesta kaputt**. Die Reparatur ist die letzte Aufgabe vor der Uraufführung, nicht mehr der Weg zu Blatt 6.
+- **Folge für die Akte:** Akt 3 bereitet die Wendung vor: Die Celesta kommt im Hafen an, der Instrumentenbauer erklärt, wie sie gebaut ist (Tasten, Hämmerchen, Klangplättchen über Resonatoren, lange Plättchen klingen tiefer), das Kind hört sie auf der Probebühne. Blatt 6 gibt es für den Klangfarben-Detektiv (Harfe oder Celesta heraushören). In Akt 4 folgt nach Blatt 8 die Generalprobe: Der Tanz der Zuckerfee soll beginnen, die Celesta bleibt stumm oder klingt falsch. Mit dem Wissen aus Akt 3 setzt das Kind sie instand (Hämmerchen, vertauschte Plättchen: die beiden Rätselbilder liegen vor), danach erklingt die Zuckerfee, und die Uraufführung beginnt.
+- **Offen:** Warum ist sie kaputt (Schaden von der Reise, der erst jetzt auffällt; ein letzter Streich des Mäusekönigs; ein Missgeschick von Pips Familie)? Vorschlag: der Mäusekönig als letzter Streich, mit versöhnlichem Ende, weil er den Fehler selbst zeigt; der Auftraggeber entscheidet beim Drehbuch von Akt 4.
 
 ## Klanglücken (zusammengefasst)
 Vorhanden sind Ausschnitte für Marsch, Zuckerfee, Trepak, Arabisch, Chinesisch und Blumenwalzer. Es fehlen: Tanz der Rohrflöten, Miniatur-Ouvertüre, Spanischer Tanz, Schneeflockenwalzer. Für alle gilt: nur freie Aufnahmen mit geprüfter Lizenz (`AGENTS.md`, Regel 11), je Aufnahme prüfen, ob sie als Ausschnitt und ganz zur Verfügung steht.
