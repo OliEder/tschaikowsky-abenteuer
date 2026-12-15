@@ -1451,3 +1451,35 @@ test('Klavier bei Tschaikowski: selbst spielen alle gehörten und benannten Melo
   assert.deepEqual(WELT.ausloesen(z,RAEUME,'klavier',null).lines,['T|Am Klavier spiele ich dir gern vor. Leg dein Notenblatt auf das Pult daneben!'],'die Reaktion bleibt');
 });
 
+/* ---- K27: Melodieinstrumente bekommt das Kind von Menschen: der Drehorgelspieler schenkt die Flöte ---- */
+const amMarkt=(f={})=>{const z=WELT.neu(RAEUME,START);for(const n of SZENE)z.flaggen[n]=true;z.raum='markt';Object.assign(z.flaggen,f);return z};
+test('Drehorgelspieler: erst nach dem Hören der Drehorgel bittet er ums Drehen; im Takt gedreht, schenkt er die Flöte, danach wieder wie immer',()=>{
+  const s=ort('markt','spieler');
+  assert.deepEqual(s.start[0],{wenn:['kennt:marsch'],nicht:['instrument:floete'],knoten:'bitte'});
+  assert.equal(WELT.ausloesen(amMarkt(),RAEUME,'spieler').knoten,'hallo','vor dem Hören keine Bitte');
+  const z=amMarkt({'gehoert:marsch':true,'kennt:marsch':true});
+  assert.equal(WELT.ausloesen(z,RAEUME,'spieler').knoten,'bitte');
+  const b=WELT.knoten(z,RAEUME,'spieler','bitte');assert.deepEqual(b.optionen.map(o=>o.text),['Ja, gern!','Später vielleicht.']);
+  assert.equal(WELT.waehle(z,RAEUME,'spieler','bitte',1).weiter,'hallo','wer nicht will, kommt zu den übrigen Fragen');
+  assert.equal(WELT.waehle(z,RAEUME,'spieler','bitte',0).weiter,'drehen');
+  const d=WELT.knoten(z,RAEUME,'spieler','drehen');
+  assert.deepEqual(d.takt,{melodie:'marsch',fassung:'drehorgel'});assert.match(d.lines.join(' '),/eins, zwei, eins, zwei/);
+  assert.ok(!z.flaggen['instrument:floete']);
+  assert.equal(WELT.waehle(z,RAEUME,'spieler','drehen',0).weiter,'geschenk');
+  assert.equal(z.flaggen['instrument:floete'],true);
+  const g=WELT.knoten(z,RAEUME,'spieler','geschenk');
+  assert.equal(g.zeigt,'notizbuch:instrumente');assert.match(g.lines.join(' '),/Im Notizbuch kannst du damit deine Melodien spielen\./);assert.match(g.lines[0],/^D\|.*als Junge/);
+  assert.deepEqual(WELT.notizbuch(z,KATALOG,RAEUME).melodien.find(m=>m.id==='marsch').spielbarMit,[{id:'floete',name:'Querflöte'}]);
+  assert.equal(WELT.ausloesen(z,RAEUME,'spieler').knoten,'hallo','die Bitte kommt nur einmal');
+});
+test('Regel: kein Versteck schenkt ein Melodieinstrument; die Flöte kommt nur vom Drehorgelspieler',()=>{
+  for(const[rid,o]of alleOrte())if(o.art==='versteck'&&o.lohn.art==='instrument')assert.equal(KATALOG.instrumente[o.lohn.id].art,'schlag',rid);
+  const geber=alleOrte().filter(([,o])=>antworten(o).some(a=>(a.setzt||[]).includes('instrument:floete'))).map(([rid,o])=>rid+'.'+o.id);
+  assert.deepEqual(geber,['markt.spieler']);
+});
+test('Suchlauf: die Flöte ist schon vor dem Fund am Marktstand zu haben; sie ändert die Lösbarkeit nicht',()=>{
+  const R=ohneGespraeche(kopie(RAEUME),false);R.markt.orte=RAEUME.markt.orte.map(kopie);
+  assert.equal(lauf('k27:floete_vor_stand',R,KOMBI,z=>z.flaggen['instrument:floete']===true&&!z.erledigt['markt.stand']).loesbar,true);
+  const ohne=kopie(RAEUME);ohne.markt.orte.find(o=>o.id==='spieler').start.shift();
+  assert.equal(lauf('k27:ohne_floete',ohne,KOMBI,ZIEL).loesbar,true,'ohne die Bitte bleibt das Spiel lösbar');
+});

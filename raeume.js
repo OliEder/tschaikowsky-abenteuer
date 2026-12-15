@@ -41,8 +41,17 @@ const RAEUME={
      'E|Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
      'D|Das ist der Marsch aus dem neuen Ballett! Schreib dir die Noten ruhig auf.']},
    {id:'spieler',art:'gespraech',x:46,y:82,cap:'Drehorgelspieler',figur:'drehorgel',
-    start:[{knoten:'hallo'}],
+    /* Melodieinstrumente bekommt das Kind von Menschen: Hat es die Drehorgel gehört, bittet er ums Drehen und schenkt danach die Flöte (freiwillig, früh,
+       unabhängig vom Zehn-Uhr-Tor und vom Tipp zum Schloss). takt: hier darf die Ansicht später das Taktspiel zeigen, bis dahin spielt sie den Marsch. */
+    start:[{wenn:['kennt:marsch'],nicht:['instrument:floete'],knoten:'bitte'},{knoten:'hallo'}],
     knoten:{ // der Tipp zum Schloss ist Hilfe, keine Voraussetzung: gelernt:tipp_gehilfe steht in keiner Bedingung
+     bitte:{lines:['D|Du kannst ja schon die Kurbel drehen! Mir sind vor Kälte die Finger ganz steif.','D|Drehst du kurz für mich, schön gleichmäßig? Dann wärme ich mir die Hände.'],optionen:[
+       {text:'Ja, gern!',weiter:'drehen'},
+       {text:'Später vielleicht.',weiter:'hallo'}]},
+     drehen:{takt:{melodie:'marsch',fassung:'drehorgel'},lines:['E|Du drehst die Kurbel, ganz gleichmäßig: eins, zwei, eins, zwei. Der Marsch klingt über den Markt.','D|Genau im Takt! Jetzt sind meine Finger wieder warm.'],optionen:[
+       {text:'Gern geschehen!',setzt:['instrument:floete'],weiter:'geschenk'}]},
+     geschenk:{zeigt:'notizbuch:instrumente',lines:['D|Zum Dank schenke ich dir meine alte Flöte. Die habe ich als Junge gespielt, sie klingt hell wie ein Vogel.','P|Eine Flöte! Im Notizbuch kannst du damit deine Melodien spielen.'],optionen:[
+       {text:'Vielen Dank!',ende:true}]},
      hallo:{lines:['D|Guten Tag! Kalt heute, was? Da helfen nur Musik und gebrannte Mandeln.'],optionen:[
        {text:'Spielen Sie etwas?',weiter:'spielen'},
        {text:'Haben Sie hier Papier gesehen?',weiter:'blatt'},
@@ -463,7 +472,7 @@ const KATALOG={
   triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',klang:'audio/instr/triangel.mp3',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
   tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',klang:'audio/instr/tamburin.mp3',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'},
   /* Melodieinstrumente: lage ist der Oktavversatz gegen die Noten des Katalogs (a4 bis g5), umfang der Tonraum, den das Spiel nutzt.
-     Querflöte: real c4 bis c7, im Spiel eine Oktave höher als notiert (a5 bis g6), dort klingt sie hell. Klavier: 88 Tasten, a0 bis c8; es bleibt bei Tschaikowski (ort). */
+     Querflöte (schenkt der Drehorgelspieler): real c4 bis c7, im Spiel eine Oktave höher als notiert (a5 bis g6), dort klingt sie hell. Klavier: 88 Tasten, a0 bis c8; es bleibt bei Tschaikowski (ort). */
   floete:{name:'Querflöte',familie:'Holzbläser',art:'melodie',lage:1,umfang:['c5','c7'],bild:'img/instrumente/floete.webp',klang:'audio/instr/floete.mp3',text:'Die Querflöte hält man quer vor den Mund und bläst über ein Loch, wie über den Rand einer Flasche. Sie ist heute meist aus Metall, gehört aber zu den Holzbläsern. Sie klingt hell und weich.'},
   klavier:{name:'Klavier',familie:'Tasteninstrumente',art:'melodie',lage:0,umfang:['a0','c8'],ort:'arbeitszimmer.klavier',text:'Das Klavier hat 88 Tasten. Drückt man eine Taste, schlägt ein kleiner Hammer auf eine Saite.'}},
  wissen:{
