@@ -1,5 +1,5 @@
 "use strict";
-/* Akt-1-Ausschnitt der Spielwelt (Prototyp 2): Markt, Theater (Außenansicht, Büro, Arbeitszimmer), Buchladen (Außenansicht, Laden). Koordinaten 160×100.
+/* Akt-1-Ausschnitt der Spielwelt (Prototyp 2): Markt, Theater (Außenansicht, Foyer als Verteiler, Büro, Arbeitszimmer), Buchladen (Außenansicht, Laden). Koordinaten 160×100.
    Die Lagen der Orte, Wege und Stationen sind aus den Bildern unter img/szenen/ und img/karte.jpg gelesen (Spielkoordinate x = Pixel/8, y = Pixel/7,14 bei 1280×714).
    Die Texte laufen ohne Aufnahme (fertig:false). Sprecher wie in data.js: E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler. */
 const RAEUME={
@@ -49,7 +49,7 @@ const RAEUME={
    {id:'tuer',art:'ausgang',x:148,y:52,cap:'Tür',darstellung:'tuer',ziel:['arbeitszimmer','tuer'],mit:'schluessel',
     sperrgrund:'P|Die Tür zu Tschaikowskis Arbeitszimmer ist abgeschlossen. Wir brauchen einen Schlüssel!',
     hinweise:['P|Eine Tür, die nicht aufgeht, wartet auf etwas.','P|Hier hilft dir etwas, das du im Büro gefunden hast.','P|Tippe den Schlüssel oben links in der Leiste an und dann die Tür.']},
-   {id:'strasse',art:'ausgang',x:10,y:40,cap:'Zur Straße',darstellung:'tuer',ziel:['theater_aussen','tuer']}]},
+   {id:'strasse',art:'ausgang',x:10,y:40,cap:'Ins Foyer',darstellung:'tuer',ziel:['foyer','buero']}]},
 
  arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,
   weg:[[22,92],[70,92],[128,92]],
@@ -122,6 +122,28 @@ const RAEUME={
        {text:'Danke!',weiter:'wieder'}]}}},
    {id:'tuer_raus',art:'ausgang',x:21,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',ziel:['buchladen_aussen','tuer']}]},
 
+ foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,
+  weg:[[8,88],[80,88],[152,88]],
+  eingaenge:{eingang:[24,88],buero:[96,88]},
+  orte:[
+   {id:'eingangstuer',art:'ausgang',x:16,y:59,cap:'Eingangstür',darstellung:'tuer',ziel:['theater_aussen','tuer']},
+   {id:'garderobe',art:'ansehen',x:52,y:60,cap:'Garderobe',
+    reaktionen:[{id:'mantel',wissen:'garderobe',lines:['E|Am Garderobentresen geben die Gäste im Winter ihre dicken Mäntel ab.','E|Auf dem Tresen steht eine kleine Glocke. Ding!']}],
+    sonst:[['E|Ding! Die Glocke klingt hell durch das Foyer.'],['E|An den Haken hängt gerade kein einziger Mantel.']]},
+   {id:'hausplan',art:'ansehen',x:77,y:48,cap:'Hausplan',
+    reaktionen:[{id:'plan',lines:['E|Eine Skizze des Hauses, in einen Rahmen gehängt.','P|Siehst du die vielen Räume? Nicht alle kennen wir schon. Das Theater ist größer, als es von außen aussieht.']}],
+    sonst:[['E|Zimmer neben Zimmer: Der Plan sieht aus wie ein Labyrinth.'],['P|Auf dem Plan finde ich jeden Weg, nur den zum Käse nicht.']]},
+   {id:'buerotuer',art:'ausgang',x:94,y:63,cap:'Tür zum Büro',darstellung:'tuer',ziel:['buero','strasse']},
+   {id:'probensaal',art:'ansehen',x:112,y:50,cap:'Rundbogentür',
+    reaktionen:[{id:'tuer',wissen:'spitzenschuhe',lines:['E|Über der Rundbogentür hängen zwei Ballettschuhe. Die Tür ist verschlossen.','P|Hinter dieser Tür probt das Ballett.']}],
+    sonst:[['E|Die Tür bleibt zu. Leise klingt Klaviermusik hindurch.'],['P|Noch ist es nicht Zeit für den Probensaal.']]},
+   {id:'buehne',art:'ansehen',x:130,y:63,cap:'Schmale Tür',
+    reaktionen:[{id:'tuer',wissen:'buehne',lines:['E|Die schmale Tür in der Seitenwand führt zur Bühne. Sie ist verschlossen.','P|Dahinter wird gebaut und gemalt, bevor der Vorhang aufgeht.']}],
+    sonst:[['E|Von der Bühne dringt ein dumpfes Hämmern herüber.'],['P|Die schmale Tür geht heute nicht auf.']]},
+   {id:'zuschauerraum',art:'ansehen',x:147,y:45,cap:'Blaue Tür',
+    reaktionen:[{id:'tuer',wissen:'orchestergraben',lines:['E|Die blaugoldene Doppeltür öffnet erst zur Vorstellung.','P|Dahinter sitzen abends die Gäste.']}],
+    sonst:[['E|Die blauen Flügel der Tür glänzen golden im Licht des Kronleuchters.'],['P|Bis zur Vorstellung bleibt diese Tür zu.']]}]},
+
  theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,snow:18,
   weg:[[8,90],[80,90],[152,90]],
   eingaenge:{strasse:[20,90],tuer:[117,90]},
@@ -131,7 +153,7 @@ const RAEUME={
       'E|Ein großes Plakat zeigt eine Tänzerin im weißen Tutu, die auf den Zehenspitzen tanzt.',
       'P|Das ist das Mariinski-Theater, mein Zuhause! Es wurde 1860 eröffnet. Bald tanzen hier alle den Nussknacker zum ersten Mal.']}],
     sonst:[['E|Die Tänzerin auf dem Plakat balanciert auf den Zehenspitzen.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},
-   {id:'tuer',art:'ausgang',x:117,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['buero','strasse']},
+   {id:'tuer',art:'ausgang',x:117,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['foyer','eingang']},
    {id:'strasse',art:'ausgang',x:28,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte'}]},
 
  buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,snow:18,
@@ -182,6 +204,10 @@ const KATALOG={
   ballett:{text:'Ein Ballett ist ein Tanzstück auf der Bühne mit Orchestermusik. Das Ballett Der Nussknacker erzählt die Geschichte so, wie der Franzose Alexandre Dumas sie erzählt hat.'},
   mariinski:{text:'Das Mariinski-Theater in Sankt Petersburg wurde 1860 eröffnet. Dort wird der Nussknacker zum ersten Mal aufgeführt.'},
   auftrag:{text:'Der Leiter der kaiserlichen Theater in Sankt Petersburg bat Tschaikowski um das Ballett Der Nussknacker. 1891 begann Tschaikowski mit der Musik. Das Ballett wird im Mariinski-Theater aufgeführt.'},
+  garderobe:{text:'Im Theater geben die Gäste ihre Mäntel an der Garderobe ab. So müssen sie die dicken Wintersachen nicht mit auf ihren Platz nehmen.',zusatz:true},
+  spitzenschuhe:{text:'Ballerinas tanzen auf den Zehenspitzen. Dafür ist die Spitze ihrer Schuhe innen hart: Sie besteht aus Schichten von Stoff, Papier und Leim.',zusatz:true},
+  buehne:{text:'Hinter der Bühne arbeiten viele Menschen, die das Publikum nie sieht, zum Beispiel Bühnenbauer und Menschen für Licht und Kostüme.',zusatz:true},
+  orchestergraben:{text:'Das Orchester sitzt im Theater nicht auf der Bühne, sondern in einem tiefer liegenden Raum davor, dem Orchestergraben.',zusatz:true},
   zar:{text:'Bis 1917 wurde Russland von einem Zaren regiert.',zusatz:true},
   erzgebirge:{text:'Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt.',zusatz:true}},
  fragen:[
@@ -199,7 +225,7 @@ const KARTE={
   theater:{name:'Mariinski-Theater',x:130,y:29,einstieg:['theater_aussen','strasse']},
   buchladen:{name:'Buchladen',x:80,y:75,einstieg:['buchladen_aussen','strasse']}},
  wege:[['markt','theater',[[44,63],[56,56],[67,51],[76,55],[93,55],[101,50],[103,43],[111,36]]],['markt','buchladen',[[47,84],[62,89],[74,88]]],['buchladen','theater',[[93,81],[95,70],[96,62],[100,56],[102,49],[104,43],[112,36]]]],
- raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen'}
+ raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',foyer:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen'}
 };
 
 const START={raum:'markt',eingang:'start'};

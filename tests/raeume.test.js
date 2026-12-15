@@ -65,7 +65,7 @@ test('Bilder, Ausschnitte und Figuren existieren',()=>{
 });
 
 test('Die Räume zeigen die neuen Bilder unter img/szenen',()=>{
-  const bild={markt:'markt',buero:'buero',arbeitszimmer:'arbeitszimmer',buchladen:'buchladen',theater_aussen:'aussen-theater',buchladen_aussen:'aussen-buchladen'};
+  const bild={markt:'markt',buero:'buero',arbeitszimmer:'arbeitszimmer',buchladen:'buchladen',theater_aussen:'aussen-theater',buchladen_aussen:'aussen-buchladen',foyer:'foyer'};
   assert.deepEqual(Object.keys(RAEUME).sort(),Object.keys(bild).sort());
   for(const[rid,n]of Object.entries(bild))assert.equal(RAEUME[rid].bild,'img/szenen/'+n+'.jpg');
 });
@@ -84,6 +84,7 @@ test('Die Karte betritt Theater und Buchladen von draußen',()=>{
   assert.deepEqual(KARTE.stationen.buchladen.einstieg,['buchladen_aussen','strasse']);
   assert.equal(KARTE.raumStation.theater_aussen,'theater');
   assert.equal(KARTE.raumStation.buchladen_aussen,'buchladen');
+  assert.equal(KARTE.raumStation.foyer,'theater');
 });
 
 test('Kein Innenraum springt auf die Karte, nur Markt und die beiden Außenansichten',()=>{
@@ -91,9 +92,9 @@ test('Kein Innenraum springt auf die Karte, nur Markt und die beiden Außenansic
   for(const[rid,o]of alleOrte())if(o.art==='ausgang'&&o.ziel==='karte')
     assert.ok(aussen.includes(rid),rid+'.'+o.id+' springt aus einem Innenraum auf die Karte');
   for(const rid of aussen)assert.ok(RAEUME[rid].orte.some(o=>o.art==='ausgang'&&o.ziel==='karte'),rid+' ohne Kartenausgang');
-  assert.deepEqual(RAEUME.buero.orte.find(o=>o.id==='strasse').ziel,['theater_aussen','tuer']);
+  assert.deepEqual(RAEUME.buero.orte.find(o=>o.id==='strasse').ziel,['foyer','buero']);
   assert.deepEqual(RAEUME.buchladen.orte.find(o=>o.id==='tuer_raus').ziel,['buchladen_aussen','tuer']);
-  assert.deepEqual(RAEUME.theater_aussen.orte.find(o=>o.id==='tuer').ziel,['buero','strasse']);
+  assert.deepEqual(RAEUME.theater_aussen.orte.find(o=>o.id==='tuer').ziel,['foyer','eingang']);
   assert.deepEqual(RAEUME.buchladen_aussen.orte.find(o=>o.id==='tuer').ziel,['buchladen','tuer']);
 });
 
@@ -230,7 +231,7 @@ test('Die Wegpunkte der Karte liegen im Bild der Karte, die Beschriftung des Bü
   for(const[a,b,via]of KARTE.wege)for(const[x,y]of via){
     assert.ok(x>=9&&x<=151&&y>=10&&y<=90,a+'-'+b+': Wegpunkt '+x+','+y+' außerhalb des Kartenbilds');
   }
-  assert.equal(ort('buero','strasse').cap,'Zur Straße');
+  assert.equal(ort('buero','strasse').cap,'Ins Foyer');
 });
 
 /* Die Hauptsperren sind echte Sperren: fällt eine Quelle weg, ist das Ziel unerreichbar.
@@ -260,4 +261,35 @@ test('Die Bedingungen der Hauptsperren stehen fest',()=>{
   assert.deepEqual(pult.braucht,['klavier_gespielt']);
   assert.equal(pult.blatt,'b1');
   assert.equal(KOMBI[0].ergibt,'notenblatt');
+});
+
+/* ---- K14 Teil 1: das Foyer als Verteiler ---- */
+test('Das Foyer verteilt: Eingangstür nach draußen, Tür ins Büro, Türen zu noch fehlenden Räumen sind verschlossene Platzhalter',()=>{
+  const f=RAEUME.foyer;
+  assert.equal(f.titel,'Foyer des Theaters');
+  assert.equal(f.fertig,false);
+  assert.deepEqual(ort('foyer','eingangstuer').ziel,['theater_aussen','tuer']);
+  assert.equal(ort('foyer','eingangstuer').darstellung,'tuer');
+  assert.deepEqual(ort('foyer','buerotuer').ziel,['buero','strasse']);
+  assert.deepEqual(Object.keys(f.eingaenge).sort(),['buero','eingang']);
+  for(const id of['probensaal','buehne','zuschauerraum']){
+    const o=ort('foyer',id);
+    assert.equal(o.art,'ansehen',id+' ist noch kein Ausgang');
+    assert.ok(o.reaktionen.some(r=>r.wissen),id+' ohne Wissensstück');
+    assert.ok(o.sonst.length>=2,id+' ohne allgemeine Antworten');
+  }
+  for(const id of['garderobe','hausplan'])assert.equal(ort('foyer',id).art,'ansehen');
+  assert.ok(ort('foyer','garderobe').reaktionen.some(r=>r.wissen),'Garderobe mit Zusatzwissen');
+});
+
+test('Von draußen führt die Tür ins Foyer, vom Foyer geht es zurück, und die Tür von draußen springt nicht mehr ins Büro',()=>{
+  const z=WELT.neu(RAEUME,START);
+  z.raum='theater_aussen';
+  let r=WELT.ausloesen(z,RAEUME,'tuer');
+  assert.equal(r.raum,'foyer');assert.equal(z.raum,'foyer');
+  r=WELT.ausloesen(z,RAEUME,'eingangstuer');
+  assert.equal(r.raum,'theater_aussen');
+  z.raum='foyer';
+  r=WELT.ausloesen(z,RAEUME,'buerotuer');assert.equal(z.raum,'buero');
+  r=WELT.ausloesen(z,RAEUME,'strasse');assert.equal(z.raum,'foyer');
 });
