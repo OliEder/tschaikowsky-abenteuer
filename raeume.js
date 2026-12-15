@@ -9,12 +9,17 @@
    Anlaufstelle: Das Klavier braucht tsch_blatt1. Die Flagge setzt Tschaikowski im Arbeitszimmer, nachdem das Kind ihm das ganze Blatt gezeigt hat
    (Antwort „Ich habe etwas gefunden!“, sichtbar mit blatt_ganz, das die Kombination der Hälften setzt, und bis tsch_blatt1). Je Notenblatt eine solche Flagge.
    Figuren (figur:'<name>', Bild img/fig/<name>.webp) stehen mit dem Fußpunkt x,y auf dem Boden.
+   massstab je Raum (Standard 1, erlaubt 0.6 bis 2.2): Faktor für die Größe aller Figuren des Raums; die Ansicht zeichnet das Kind vorn (y 92) mit 30, hinten (y 64)
+   mit 22 Einheiten mal massstab, Erwachsene ohne hoehe als Vielfaches davon. Bestimmt aus dem Bild: Pixel je Meter am Laufweg aus mindestens zwei Bezugsgrößen
+   neben dem Weg (Türklinke 1,05 m, Zimmertür 2,1 m, Tisch 0,75 m, Kommode 0,95 m, Hocker 0,5 m, Theke 0,95 m); wo sich der Horizont bestimmen lässt
+   (Fluchtpunkt von Türkanten, zwei gleiche Laternen), auf die Tiefe des Laufwegs umgerechnet. Sollhöhe des Kindes = 1,375 m mal Pixel je Meter durch 7,14
+   (Pixel je Einheit, das Bild füllt die Szenenhöhe); massstab = Sollhöhe durch die Höhe des Kindes am Laufweg, auf 0,05 gerundet (Messwerte in docs/arbeit/kern.md).
    Die Ausgänge zur Stadt (ziel:'karte') haben eine große Tippfläche (flaeche) über Straße oder Weg aus dem Bild; andere Orte darin gehen vor. */
 /* Zweites Antippen eines versteckten Nussknackers: freundlich und für alle Räume gleich (eine Aufnahme je Satz) */
 const NUSS_SONST=[['E|Der kleine Nussknacker nickt dir zu. Den hast du schon gefunden.'],['E|Er zwinkert dir zu: Du hast ihn längst entdeckt.'],['P|Gut gesehen! Aber diesen Nussknacker kennst du schon.']];
 const nuss=(x,y,lohn,lines)=>({id:'nuss',art:'versteck',x,y,cap:'Versteckter Nussknacker',lohn,lines,sonst:NUSS_SONST});
 const RAEUME={
- markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,snow:18,
+ markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,massstab:1.1,snow:18,
   weg:[[8,88],[80,88],[152,88]],
   eingaenge:{start:[60,88]},
   orte:[
@@ -52,9 +57,9 @@ const RAEUME={
    {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[71,13,91,30],[79,30,85,76],[40,57,54,64],[14,91,82,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Denk an den Stadtplan von Tschaikowski! Am Wegweiser kannst du ihn aufschlagen.']}]},
 
- buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,
+ buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,massstab:1.7,
   weg:[[24,92],[70,92],[140,92]],
-  eingaenge:{strasse:[28,92],tuer:[134,92]},
+  eingaenge:{strasse:[100,92],tuer:[112,92]}, // mit massstab 1.7 stünde das Kind an der linken Tür vor dem Papierkorb, rechts vor dem Nussknacker
   orte:[
    {id:'kalender',art:'ansehen',x:109,y:24,cap:'Kalender',
     reaktionen:[{id:'jahr',wissen:'jahr1892',
@@ -80,9 +85,9 @@ const RAEUME={
     hinweise:['P|Hinter dieser Tür arbeitet Tschaikowski. Aber sie ist abgeschlossen.','P|Eine abgeschlossene Tür wartet auf etwas aus deiner Tasche.','P|Erinnerst du dich, was in der Schublade lag? Genau das braucht die Tür.']},
    {id:'strasse',art:'ausgang',x:14,y:50,cap:'Ins Foyer',darstellung:'tuer',ziel:['foyer','buero']}]},
 
- arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,
+ arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,massstab:1.45,
   weg:[[22,92],[70,92],[128,92]],
-  eingaenge:{tuer:[26,92]},
+  eingaenge:{tuer:[40,92]}, // rechts neben dem Korb an der Tür (massstab 1.45)
   orte:[
    {id:'tsch',art:'gespraech',x:66,y:86,cap:'Tschaikowski',figur:'tsch',
     start:[{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}],
@@ -135,7 +140,7 @@ const RAEUME={
    nuss(50,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett zwischen den Büchern steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.']),
    {id:'treppe',art:'ausgang',x:10,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer']}]},
 
- buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,
+ buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,massstab:0.8,
   weg:[[10,92],[70,92],[150,92]],
   eingaenge:{tuer:[28,92]},
   orte:[
@@ -169,7 +174,7 @@ const RAEUME={
    nuss(103,71,{art:'wissen',id:'hoffmann_vielseitig'},['E|Am Ende des Ladentischs steht ein winziger Nussknacker, gleich neben dem Tintenfass.','P|Er flüstert: E. T. A. Hoffmann hat nicht nur das Märchen vom Nussknacker geschrieben. Er war auch Richter, hat Musik komponiert und gezeichnet.']),
    {id:'tuer_raus',art:'ausgang',x:21,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',ziel:['buchladen_aussen','tuer']}]},
 
- foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,
+ foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,massstab:1.05,
   weg:[[8,88],[80,88],[152,88]],
   eingaenge:{eingang:[24,88],buero:[96,88]},
   eintritt:[{nicht:['pip_da'],ort:'tsch_anfang'}],
@@ -225,7 +230,7 @@ const RAEUME={
     reaktionen:[{id:'tuer',wissen:'orchestergraben',lines:['E|Die blaugoldene Doppeltür öffnet erst zur Vorstellung.','P|Dahinter sitzen abends die Gäste.']}],
     sonst:[['E|Die blauen Flügel der Tür glänzen golden im Licht des Kronleuchters.'],['P|Bis zur Vorstellung bleibt diese Tür zu.']]}]},
 
- theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,snow:18,
+ theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,massstab:0.95,snow:18,
   weg:[[8,90],[80,90],[152,90]],
   eingaenge:{strasse:[20,90],tuer:[117,90]},
   orte:[
@@ -237,10 +242,10 @@ const RAEUME={
    {id:'tuer',art:'ausgang',x:117,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['foyer','eingang']},
    nuss(60,66,{art:'tipp',id:'tipp_fragen'},['E|Auf einer Stufe der Treppe steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.']),
    /* Fläche: der Platz links mit der Straße zu den Kutschen und der Stadt im Hintergrund, bis an den linken und unteren Bildrand (vor der Treppe) */
-   {id:'strasse',art:'ausgang',x:28,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[0,60,42,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   {id:'strasse',art:'ausgang',x:28,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[0,60,38,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Das Theater ist groß, aber die Stadt ist noch größer.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links auf die Straße, dann öffnet sich der Stadtplan.']}]},
 
- buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,snow:18,
+ buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,massstab:1.05,snow:18,
   weg:[[8,92],[80,92],[152,92]],
   eingaenge:{strasse:[136,92],tuer:[101,92]},
   orte:[
@@ -252,7 +257,7 @@ const RAEUME={
    {id:'tuer',art:'ausgang',x:101,y:62,cap:'Tür zum Buchladen',darstellung:'tuer',ziel:['buchladen','tuer']},
    nuss(82,73,{art:'instrument',id:'tamburin'},['E|Auf der Fensterbank des Schaufensters steht ein winziger Nussknacker mit einem Tamburin.','E|Rassel, rassel! Dann schenkt er es dir für deine Sammlung.']),
    /* Fläche: die Straße rechts neben dem Haus zur Stadt mit den Kuppeln, bis an den rechten Bildrand, dazu der Gehweg unter dem Aufsteller */
-   {id:'strasse',art:'ausgang',x:142,y:72,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[134,56,160,100],[112,91,134,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   {id:'strasse',art:'ausgang',x:142,y:72,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[138,56,160,100],[112,91,138,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Hier draußen ist es kalt. Hinein oder weiter?','P|Der Laden hat offen, und die Stadt hat noch mehr Ecken.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]}
 };
 
