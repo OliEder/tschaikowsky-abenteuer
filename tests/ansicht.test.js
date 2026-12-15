@@ -592,3 +592,15 @@ test('capZeilen: Türen zweizeilig, lange Ziele umbrochen, andere Orte einzeilig
   assert.deepEqual(capZeilen({cap:'Kalender'}),['Kalender']);
   for(const l of capZeilen({fuehrt:'Ein sehr langer Name für einen Ort'}).slice(1))assert.ok(l.length<=13||!l.includes(' '),l);
 });
+
+test('markeBei: vor der ersten Note am Anfang, in einer Note mit Anteil, nach der letzten am Ende; ohne Daten null',()=>{
+  const{markeBei,zeitenSchluessel}=require('../ansicht.js'),m=[{t:1,d:.5},{t:2,d:.5},{t:3,d:1}];
+  assert.deepEqual(markeBei(m,0),{phase:'vor',i:0,anteil:0});
+  assert.equal(markeBei(m,1.5).i,0);nah(markeBei(m,1.5).anteil,.5);
+  assert.equal(markeBei(m,2.2).i,1);
+  assert.equal(markeBei(m,3.9).phase,'in');assert.equal(markeBei(m,3.9).i,2);
+  assert.deepEqual(markeBei(m,4.1),{phase:'nach',i:2,anteil:1});
+  assert.equal(markeBei([],1),null);assert.equal(markeBei(m,NaN),null);
+  assert.equal(zeitenSchluessel('http://x/audio/stuecke/walzer/walzer-summen-38-60.mp3?v=2'),'walzer/walzer-summen-38-60.mp3');
+  assert.equal(zeitenSchluessel('audio/nk/marsch.mp3'),null);
+});

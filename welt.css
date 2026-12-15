@@ -357,3 +357,11 @@
 .welt #sc #piptipp:focus-visible .treffer{stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 1px #000)}
 .welt .leuchtet{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
 @media (prefers-reduced-motion:no-preference){.welt .leuchtet{animation:leuchten .65s ease-in-out 2 alternate}@keyframes leuchten{to{transform:scale(1.18)}}}
+/* Mitlaufende Noten (A19): Marke und leuchtende Note */
+.noten .marke{stroke:#e0a400;stroke-width:1.1;opacity:0}
+.noten.mitlesen .marke{opacity:.85}
+.noten ellipse.n.klingt{fill:#e0a400;stroke:#e0a400;filter:drop-shadow(0 0 1.2px #e0a400)}
+.noten .weiter{font-size:3.2px;fill:#6b5a2a;opacity:0}
+.noten.weiterhin .weiter{opacity:1}
+.welt .notenzeile{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:4;width:min(380px,70%);background:#fffdf5;border:2px solid var(--gold);border-radius:10px;padding:2px 6px;pointer-events:none;box-shadow:0 4px 12px #0006}
+.welt .notenzeile svg.noten{width:100%;height:auto;display:block}

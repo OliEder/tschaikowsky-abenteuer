@@ -516,7 +516,7 @@ function ansehen(g){
   setHTML(f.ov,`<div class="mbox"><div class="q" id="ansicht-titel">${esc(a.name)}</div><div class="anbild">${a.noten?notenbildVon(a.noten):`<div class="anzeichen" aria-hidden="true">${a.e}</div>`}</div>${a.noten&&(a.noten.riss.links||a.noten.riss.rechts)?'<p class="note anhinweis">Die gezackte Kante ist die Risskante.</p>':''}<div class="ansaetze">${(a.lines||[]).map(l=>{const[w,t]=split(l);return bubble(w,t)}).join('')}</div><div class="row2 anknoepfe">${knoepfe}</div></div>`);
   f.ov.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
     const was=b.dataset.a;
-    if(was==='summen')return melodieKlang(a.summen,'summen');
+    if(was==='summen'){melodieKlang(a.summen,'summen');return mitlesen(f.ov.querySelector('.anbild svg.noten'),klangQuellen(KATALOG.melodien[a.summen],'summen')[0])}
     if(was==='zu')return f.zu();
     if(was==='nehmen'){W.sel=g;f.zu();zeichneLeiste();return zurueckAuf()}
     if(was==='legen'){f.zu();return legen(k.id,g)}});
@@ -657,11 +657,14 @@ function summenZeigen(wurzel){
    die Pfeiltasten wechseln die Reiter, Tab läuft im Kreis. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
 function notizbuch(tab='melodien'){
   if($('.ov2.notizbuch'))return;
+
   const g=gen,nb=WELT.notizbuch(W.z,KATALOG,RAEUME),play=$('.play'),t=talk,pz=$('#pz');
   const pausiert=!!t&&!(pz&&pz.getAttribute('aria-label')==='Fortsetzen'); // eine schon angehaltene Sprechblase bleibt auch danach angehalten
   if(pausiert)t.pause();
   const ov=document.createElement('div');
   ov.className='ov2 notizbuch';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Notizbuch');ov.tabIndex=-1;
+  /* Anhören und Summen im Notizbuch: die Marke läuft im Notenbild der Melodie mit (der Klang selbst kommt aus clip in app.js) */
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-clip]'),m=b&&b.closest('.mel');if(m)mitlesen(m.querySelector('svg.noten'),'audio/'+b.dataset.clip+'.mp3')});
   const REITER=[['melodien','🎵','Melodien'],['gelernt','📖','Gelernt'],['fragen','❓','Fragen']],IDS=REITER.map(r=>r[0]);
   const imRaetsel=!!$('.world.raetsel:not(.nachhoeren)'); // solange ein Rätsel offen ist, gibt es bei den Melodien kein Anhören (Notenbild, Fundort und Summen bleiben); am Notenpult schon (nachhoeren)
   const bild=m=>{try{return notenbild(m.noten,m.takt,m.name)}catch(e){console.error(e);return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
@@ -731,10 +734,72 @@ function spieleKlang(quellen){
   naechste()}
 const melodieKlang=(id,fassung)=>spieleKlang(klangQuellen(KATALOG.melodien[id],fassung));
 
+/* ---------- Mitlaufende Noten (A19) ----------
+   Während eine Fassung klingt, läuft im Notenbild eine Marke mit und die klingende Note leuchtet. Die Zeiten liefert die Klangwerkstatt je Datei
+   (audio/stuecke/zeiten.json: dateien[<pfad ab audio/stuecke/>].melodie[i] mit t und d in Sekunden je Katalognote). Der Takt hängt an mu.currentTime
+   (requestAnimationFrame), nicht an einer eigenen Uhr. Vor der ersten Note (Einleitung) steht die Marke am Anfang, nach der letzten (die Melodie geht
+   weiter) am Ende mit „… und so geht es weiter“. Pause, Ende, ein anderer Klang oder ein geschlossenes Bild setzen sie zurück. Fehlt die Datei oder ihr
+   Eintrag (Rückfallklang), läuft keine Marke. Bei Ton aus läuft die Marke stumm mit derselben Zeitreihe (Uhr ab dem Start), damit die Form der
+   Melodie sichtbar bleibt; bei reduzierter Bewegung springt sie von Note zu Note statt zu gleiten. */
+let ZEITEN=null,zeitenLaden=null;
+function zeitenHolen(){
+  if(zeitenLaden)return zeitenLaden;
+  zeitenLaden=typeof fetch!=='function'?Promise.resolve(null):fetch('audio/stuecke/zeiten.json').then(x=>x.ok?x.json():null).then(j=>{ZEITEN=j&&j.dateien?j:null;return ZEITEN}).catch(()=>null);
+  return zeitenLaden}
+const zeitenSchluessel=src=>{const m=/audio\/stuecke\/([^?#]+)/.exec(decodeURI(String(src||'')));return m?m[1]:null};
+/* Wo steht die Marke zur Zeit t? (rein, in Node testbar) {phase:'vor'|'in'|'nach', i: Note, anteil: 0..1 bis zur nächsten} */
+function markeBei(mel,t){
+  if(!Array.isArray(mel)||!mel.length||!Number.isFinite(t))return null;
+  if(t<mel[0].t)return{phase:'vor',i:0,anteil:0};
+  const letzte=mel[mel.length-1];
+  if(t>=letzte.t+letzte.d)return{phase:'nach',i:mel.length-1,anteil:1};
+  let i=0;while(i<mel.length-1&&t>=mel[i+1].t)i++;
+  const bis=i<mel.length-1?mel[i+1].t:letzte.t+letzte.d;
+  return{phase:'in',i,anteil:Math.max(0,Math.min(1,(t-mel[i].t)/((bis-mel[i].t)||1)))}}
+let mitNr=0;
+function mitlesen(svg,quelle){
+  const nr=++mitNr,g=gen;
+  if(!svg)return;
+  zeitenHolen().then(()=>{
+    if(nr!==mitNr||g!==gen||!ZEITEN||!svg.isConnected)return;
+    const noten=[...svg.querySelectorAll('ellipse.n')];if(!noten.length)return;
+    const xs=noten.map(e=>+e.getAttribute('cx')),vb=svg.viewBox.baseVal;
+    let m=svg.querySelector('.marke');
+    if(!m){m=document.createElementNS('http://www.w3.org/2000/svg','line');m.setAttribute('class','marke');m.setAttribute('y1','3');m.setAttribute('y2',String((vb&&vb.height||40)-3));svg.appendChild(m)}
+    let w=svg.querySelector('.weiter');
+    if(!w){w=document.createElementNS('http://www.w3.org/2000/svg','text');w.setAttribute('class','weiter');w.setAttribute('text-anchor','end');w.setAttribute('x',String((vb&&vb.width||100)-3));w.setAttribute('y','39');w.textContent='… und so geht es weiter';svg.appendChild(w)}
+    const stumm=!!P.mute,start=performance.now(),key=stumm?zeitenSchluessel(quelle):null;
+    const zuruecksetzen=()=>{noten.forEach(e=>e.classList.remove('klingt'));svg.classList.remove('mitlesen','weiterhin');m.setAttribute('x1',xs[0]-4);m.setAttribute('x2',xs[0]-4)};
+    const schritt=()=>{
+      if(nr!==mitNr||g!==gen||!svg.isConnected){if(svg.isConnected)zuruecksetzen();return}
+      const k=stumm?key:zeitenSchluessel(mu.currentSrc||mu.src),e=k&&ZEITEN.dateien[k];
+      const laeuft=stumm?true:!mu.paused&&!mu.ended;
+      if(!e||!laeuft){zuruecksetzen();if(stumm||!e)return;return requestAnimationFrame(schritt)}
+      const t=stumm?(performance.now()-start)/1000:mu.currentTime,b=markeBei(e.melodie,t);
+      if(stumm&&b&&b.phase==='nach'&&t>e.melodie[e.melodie.length-1].t+e.melodie[e.melodie.length-1].d+1.5)return zuruecksetzen();
+      svg.classList.add('mitlesen');
+      noten.forEach((n,j)=>n.classList.toggle('klingt',!!b&&b.phase==='in'&&j===b.i));
+      const x=!b?xs[0]-4:b.phase==='vor'?xs[0]-4:b.phase==='nach'?xs[xs.length-1]+4:ruhig()?xs[b.i]:xs[b.i]+((b.i<xs.length-1?xs[b.i+1]:xs[b.i]+8)-xs[b.i])*b.anteil;
+      m.setAttribute('x1',x.toFixed(2));m.setAttribute('x2',x.toFixed(2));
+      svg.classList.toggle('weiterhin',!!b&&b.phase==='nach');
+      requestAnimationFrame(schritt)};
+    requestAnimationFrame(schritt)})}
+function notenzeile(m,quelle){
+  const welt=$('.world');if(!welt)return;
+  let z=$('#notenzeile');if(!z){z=document.createElement('div');z.id='notenzeile';z.className='notenzeile';z.setAttribute('aria-hidden','true');welt.appendChild(z)}
+  setHTML(z,notenbildVon({noten:m.noten,takt:m.takt}));
+  const g=gen;mitlesen(z.querySelector('svg.noten'),quelle);const nr=mitNr;
+  /* weg, sobald ein anderer Klang mitläuft, das Spiel wechselt oder die Melodie vorbei ist */
+  const weg=()=>{if(!z.isConnected)return;
+    if(g!==gen||nr!==mitNr||(!P.mute&&(mu.paused||mu.ended))||(P.mute&&!z.querySelector('svg.mitlesen')))return z.remove();
+    later(weg,500)};
+  later(weg,2000)}
 /* Hören-Ort: die Melodie spielt in der Fassung des Orts (bei Ton aus nicht von selbst), beim ersten Mal erzählt die Erzählerin und danach kommt der Hinweis.
    Wird das Spiel mitten in der Erzählung verlassen, läuft die Rückmeldung nicht mehr (gen); der Hörstand (gehoert:) ist schon gespeichert. */
 function hoeren(r,weiter,fassung){
   const m=KATALOG.melodien[r.melodie];
+  /* Hat das Kind die Melodie schon notiert, zeigt eine kleine Notenzeile, was erklingt (mitlaufend) */
+  if(m&&W.z.flaggen['notiert:'+r.melodie]&&Array.isArray(m.noten))notenzeile(m,klangQuellen(m,fassung||'orchester')[0]);
   /* die Fassung des Orts (K22a: Spieluhr und Musikdose spieluhr, sonst orchester); fehlt die Datei, der Ausschnitt */
   if(m&&!P.mute)melodieKlang(r.melodie,fassung||'orchester');
   /* Die Flagge notiert:<id> steht erst beim Hinweis: Wurde das Spiel mitten in der Erzählung verlassen, kommt er beim nächsten Antippen nach. */
@@ -1015,7 +1080,9 @@ function pultAblauf(id){
     zeig()};
   const knopf=(id2,text,cls='alt')=>`<button class="btn sm ${cls}" data-p="${esc(id2)}">${esc(text)}</button>`;
   const binde=f=>{knoepfe.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>f(b.dataset.p));const e=knoepfe.querySelector('[data-p]');if(e)e.focus()};
-  const klang=(fassung,mel=p.melodie)=>{melodieKlang(mel,fassung);if(P.mute)return;pult.classList.add('klingt');later(()=>pult.classList.remove('klingt'),2500)};
+  const klang=(fassung,mel=p.melodie)=>{melodieKlang(mel,fassung);
+    if(mel===p.melodie)mitlesen(pult.querySelector('.pblatt svg.noten'),klangQuellen(KATALOG.melodien[mel],fassung)[0]); // der Vergleich (anderes Stück) passt nicht zum Blatt
+    if(P.mute)return;pult.classList.add('klingt');later(()=>pult.classList.remove('klingt'),2500)};
   const schritt=n=>{pult.dataset.schritt=n};
   const summen=()=>{schritt('summen');sage(p.summen.lines,()=>{
     setHTML(feld,'');setHTML(knoepfe,knopf('summen','🎶 Summen','gold')+knopf('weiter','Weiter: vorspielen ➜'));
@@ -1160,4 +1227,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

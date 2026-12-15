@@ -4566,3 +4566,135 @@ test.describe('Blickrichtung und Abstand (A19d)', () => {
   });
 });
 
+
+test.describe('Mitlaufende Noten (A19e)', () => {
+  /* am Pult mit Ton; liefert Pultdaten und die Zeiten der Klangwerkstatt */
+  async function amPultMitTon(page, mute = false) {
+    await page.goto('/index.html');
+    const d = await pultDaten(page);
+    const f = { ...ANFANG, zehn_uhr: true, ...Object.fromEntries([...d.braucht, ...((d.leitet && d.leitet.wenn) || [])].map(x => [x, true])) };
+    const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], d.raum);
+    await page.evaluate(([w, m]) => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: m, welt: w })); }, [stand({ raum: d.raum, pos, tasche: ['karte', 'notenblatt'], flaggen: f }), mute]);
+    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    await ort(page, d.id).click(); await pult(page).waitFor();
+    await pultWeiter(page);
+    return d;
+  }
+  const zeiten = page => page.evaluate(() => fetch('audio/stuecke/zeiten.json').then(r => r.json()));
+  /* Zustand der Marke im Bild: leuchtende Note, Marke x, Notenpositionen, Klassen */
+  const marke = (page, sel) => page.evaluate(s => {
+    const svg = document.querySelector(s); if (!svg) return null;
+    const n = [...svg.querySelectorAll('ellipse.n')], m = svg.querySelector('.marke');
+    return { klingt: n.findIndex(e => e.classList.contains('klingt')), x: m ? +m.getAttribute('x1') : null, xs: n.map(e => +e.getAttribute('cx')), mit: svg.classList.contains('mitlesen'), weiter: svg.classList.contains('weiterhin') };
+  }, sel);
+  /* Der Testserver (python http.server) kann keine Bereiche liefern, also kein Springen in der Datei: Stattdessen wird die laufende Wiedergabe
+     Bild für Bild beobachtet (currentTime, leuchtende Note, Marke) und gegen die Zeiten geprüft, mit Abstand zu den Grenzen (ein Bild Versatz) */
+  const beobachte = (page, sel, sekunden) => page.evaluate(([s, sek]) => new Promise(res => {
+    const out = [], t0 = performance.now();
+    const f = () => { const svg = document.querySelector(s); if (svg) { const n = [...svg.querySelectorAll('ellipse.n')], m = svg.querySelector('.marke'); out.push({ t: mu.currentTime, paused: mu.paused, klingt: n.findIndex(e => e.classList.contains('klingt')), x: m ? +m.getAttribute('x1') : null, xs: n.map(e => +e.getAttribute('cx')), weiter: svg.classList.contains('weiterhin'), mit: svg.classList.contains('mitlesen') }); }
+      if (performance.now() - t0 < sek * 1000) requestAnimationFrame(f); else res(out); };
+    requestAnimationFrame(f);
+  }), [sel, sekunden]);
+  const RAND = 0.06; // Abstand zu den Notengrenzen (Bildwechsel)
+  const sollBei = (mel, t) => { const j = mel.findIndex((x, k) => t >= x.t + RAND && t <= x.t + x.d - RAND); return j; };
+
+  test('Pult, Summen: bei gestelltem currentTime leuchtet die Note laut zeiten.json, die Marke steht bei ihr; vor und nach der Melodie ruhig', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const d = await amPultMitTon(page);
+    const Z = await zeiten(page), mel = d.mel[d.q.benennen];
+    await page.locator('[data-p="summen"]').click();
+    await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(mel.klang.summen);
+    await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
+    const e = Z.dateien[mel.klang.summen.replace('audio/stuecke/', '')];
+    expect(e.melodie.length).toBe(mel.noten.length);
+    const sel = '#p .pult .pblatt svg.noten';
+    const proben = await beobachte(page, sel, e.melodie.at(-1).t + e.melodie.at(-1).d + 1);
+    const gesehen = new Set();
+    for (const p of proben) {
+      if (p.paused) continue;
+      const j = sollBei(e.melodie, p.t);
+      if (j >= 0) { expect(p.klingt, `bei ${p.t.toFixed(3)} s`).toBe(j); expect(p.mit).toBe(true); expect(p.x).toBeGreaterThanOrEqual(p.xs[j] - 0.01); if (j < p.xs.length - 1) expect(p.x).toBeLessThanOrEqual(p.xs[j + 1]); gesehen.add(j); }
+      if (p.t < e.melodie[0].t - RAND) { expect(p.klingt).toBe(-1); expect(p.x).toBeLessThan(p.xs[0]); }
+      if (p.t > e.melodie.at(-1).t + e.melodie.at(-1).d + RAND) { expect(p.klingt).toBe(-1); expect(p.weiter).toBe(true); expect(p.x).toBeGreaterThan(p.xs.at(-1)); gesehen.add('nach'); }
+    }
+    expect(gesehen.size, 'jede Note und das Ende gesehen').toBe(e.melodie.length + 1);
+    let m;
+    // Pause setzt zurück
+    await page.evaluate(() => mu.pause());
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    m = await marke(page, sel);
+    expect(m.mit).toBe(false); expect(m.klingt).toBe(-1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Pult, Vorspielen: in der Einleitung (vor der ersten Note) steht die Marke am Anfang, keine Note leuchtet', async ({ page }) => {
+    const d = await amPultMitTon(page);
+    const Z = await zeiten(page), mel = d.mel[d.q.benennen], e = Z.dateien[mel.klang.klavier.replace('audio/stuecke/', '')];
+    await page.locator('[data-p="weiter"]').click(); await pultWeiter(page);
+    await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(mel.klang.klavier);
+    await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
+    if (e.melodie[0].t < 0.5) test.skip(true, 'diese Fassung hat keine Einleitung');
+    const proben = (await beobachte(page, '#p .pult .pblatt svg.noten', Math.min(2, e.melodie[0].t - 0.3))).filter(p => !p.paused && p.t > 0.1);
+    expect(proben.length).toBeGreaterThan(5);
+    for (const p of proben) { expect(p.mit).toBe(true); expect(p.klingt).toBe(-1); expect(p.x).toBeLessThan(p.xs[0]); }
+  });
+
+  test('fehlt zeiten.json, läuft keine Marke und nichts bricht', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.route(/zeiten\.json/, r => r.fulfill({ status: 404, body: '' }));
+    await amPultMitTon(page);
+    await page.locator('[data-p="summen"]').click();
+    await page.waitForFunction(() => !mu.paused);
+    await page.waitForTimeout(400);
+    const m = await marke(page, '#p .pult .pblatt svg.noten');
+    expect(m.mit).toBe(false); expect(m.klingt).toBe(-1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Ton aus: die Marke läuft stumm mit (ohne Klang), damit die Form sichtbar bleibt', async ({ page }) => {
+    await amPultMitTon(page, true);
+    const vorher = await page.evaluate(() => mu.src);
+    await page.locator('[data-p="summen"]').click();
+    await expect.poll(async () => (await marke(page, '#p .pult .pblatt svg.noten')).klingt, { timeout: 5000 }).toBeGreaterThanOrEqual(0);
+    expect(await page.evaluate(() => mu.src)).toBe(vorher);
+  });
+
+  test('reduzierte Bewegung: die Marke springt von Note zu Note (steht genau auf der klingenden Note)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const d = await amPultMitTon(page);
+    const Z = await zeiten(page), mel = d.mel[d.q.benennen], e = Z.dateien[mel.klang.summen.replace('audio/stuecke/', '')];
+    await page.locator('[data-p="summen"]').click();
+    await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
+    const proben = await beobachte(page, '#p .pult .pblatt svg.noten', e.melodie.at(-1).t + 0.3);
+    const mitten = proben.filter(p => !p.paused && sollBei(e.melodie, p.t) >= 0);
+    expect(mitten.length).toBeGreaterThan(3);
+    for (const p of mitten) expect(p.x).toBeCloseTo(p.xs[sollBei(e.melodie, p.t)], 2);
+  });
+
+  test('Notizbuch „Anhören“, Ansicht „Summen“ und Hören-Ort mit Notenzeile: die Marke läuft im passenden Notenbild', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    // Notizbuch
+    await page.goto('/index.html');
+    await mitStand(page, stand({ raum: 'markt', pos: [58, 88], tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, 'gehoert:marsch': true, 'notiert:marsch': true } }));
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('nuss-v2')); s.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(s)); });
+    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    await page.locator('#nbbtn').click();
+    await page.locator(`.ov2.notizbuch [data-clip="${A('marsch')}"]`).click();
+    await expect.poll(async () => (await marke(page, '.ov2.notizbuch .mel svg.noten')).mit, { timeout: 5000 }).toBe(true);
+    await page.keyboard.press('Escape');
+    // Hören-Ort, schon notiert: kleine Notenzeile mit Marke
+    await klickSchutzVorbei(page);
+    await ort(page, 'drehorgel').click();
+    await expect(page.locator('#notenzeile svg.noten')).toHaveCount(1);
+    await expect.poll(async () => (await marke(page, '#notenzeile svg.noten')).mit, { timeout: 8000 }).toBe(true);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Hören-Ort beim ersten Mal: keine Notenzeile (das Kind kennt die Noten noch nicht)', async ({ page }) => {
+    await mitStand(page, stand({ raum: 'markt', pos: [58, 88], tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    await ort(page, 'drehorgel').click();
+    await talk(page).waitFor();
+    await expect(page.locator('#notenzeile')).toHaveCount(0);
+  });
+});
