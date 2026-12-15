@@ -1,8 +1,8 @@
 # Strang kern
 
-Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K21 sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K21 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K22 sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K22 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
-`npm test`: 856 Tests, alle grün (die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 3250 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
+`npm test`: 889 Tests, alle grün (die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 3250 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
 ## Erledigt
 - **K5** Reaktionen mit Zustand (`reaktionen` als Objekte, `sonst`, `wissen`, `verweis`, `wenn`/`nicht`, `gelernt:`/`geklaert:`, `gelesen()`, Rätsel mit `klaert`).
@@ -35,6 +35,10 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K21 sind erledigt. K1 bis K
   `nennt` an Hören-Orten (die Namen kommen von Drehorgelspieler, Schildchen an der Spieluhr, Buchhändler), Klavier ohne Sperre (Reaktionen mit `immer`, `spielt`), `klang` im Katalog,
   `migriere` für gespieltes Klavier, Blatt auf dem Pult und gehörte Melodien. Teil B: Blatt aus Stücken (`stuecke` an einer Kombination, `zusammensetzen`, `auslage`, `lageRichtig`, `loesung`),
   Ansicht der Gegenstände (`GEGENSTAENDE[..].ansehen`, `WELT.gegenstand`).
+- **K22** Klänge und Rückmeldungen aus der Beobachtung eines Kindes (Entwurf f2f411e, Punkte 1, 2, 3, 4, 6, 9): K22a Katalog und Hören-Orte auf die Fassungen
+  der Klangwerkstatt (`klang` mit orchester, `fassung` am Hören-Ort); K22b Türen mit `fuehrt` und Fläche über dem Türblatt, Sperrtexte sagen wohin und wann;
+  K22c Nussknacker kürzer mit Pip zurück zur Aufgabe, Instrument zeigt das Notizbuch (`zeigt`), Instrumente mit Klang, Pip-Knopf leuchtet in der Szene (`leuchtet`),
+  Tschaikowskis Rat bei Besuchen ohne Neues (`rat`), Zeile beim zweiten Stück (`nachFund`), Pjotr Iljitsch Tschaikowski.
 - **K21** Nach der Prüfung von K18: Pips Stufe 2 an der Bürotür nur andeutend (alle Hinweisreihen geprüft, sonst keine zu deutlich); Tschaikowski ohne Vorwissen
   über das zerrissene Blatt, Zwischenknoten `fund` mit Antwort für ein Stück (`stueck`); Ortsangabe in der Regel der Anlaufstelle; `gefuehrt:true` an der Anfangsszene
   mit Prüfung; Eingänge so, dass weder Kind noch Pip einen Ort mit Fund, Rätsel oder Ausgang verdecken.
@@ -43,8 +47,8 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K21 sind erledigt. K1 bis K
 ## Kosten und Messwerte
 - Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). K20 3250 (das Pult braucht keine drei Melodien mehr, `kennt:` hängt an `gehoert:`, das Zusammensetzen ist ein Zug wie die Kombination). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
 - Laufzeit `npm test`: K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
-- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`); K20 839, K21 849 (je dazu 2 `todo`). Zustände K21 unverändert 3250. Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
-- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu), K21 5 von 5.
+- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`); K20 839, K21 849 (je dazu 2 `todo`); K22 889 (ohne `todo`). Zustände K21 und K22 unverändert 3250. Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
+- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu), K21 5 von 5, K22 (Teil B) 18 von 18.
 
 ## Nächster Schritt
 1. **Akte 2 bis 4** nach dem Drehbuch-Gerüst (`docs/superpowers/specs/`), je Akt ein eigener Suchlauf mit eigenem Start und Ziel; vorher prüfen, dass jede neue Flagge wirklich in einer Bedingung stehen muss (sonst `verweis` am Knoten).
@@ -86,6 +90,17 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K21 sind erledigt. K1 bis K
 - Bildausschnitt (K19d): Es gilt die Abbildung der Ansicht (`slice`, x = (Pixel − 640)/7,14 + 80). Alle Lagen in `raeume.js` sind darauf umgerechnet. Geänderte Eingänge:
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
+
+**K22b und K22c, für die Ansicht (A19):**
+- Türen: Jeder Ausgang und jede verschlossene Tür des Foyers hat `fuehrt` (wohin, kurz, zum Beispiel „Büro“, „Probensaal“, „Stadt“); als Beschriftung nutzbar.
+  Türen haben `flaeche` über dem Türblatt (Regel wie bei K19: andere Orte gehen vor). Sperrtexte nennen `fuehrt` und wann es geht (prüft `pruefung.js`).
+- Versteck mit Instrument: Ergebnis trägt `zeigt:'notizbuch:instrumente'` (Notizbuch auf der Seite Instrumente öffnen oder den Knopf aufleuchten lassen);
+  `WELT.notizbuch(..).instrumente[i].klang` ist der Klang (`audio/instr/<id>.mp3`).
+- Gesprächsknoten mit `leuchtet:['pip']` (heute `tsch_anfang.notiz`, Pip sagt „tipp mich einfach an“): den Pip-Knopf einmal aufleuchten lassen; `WELT.knoten` meldet `leuchtet`.
+  Ein Tipp auf die Pip-Figur ruft dieselbe Hilfe wie der Knopf (`WELT.hinweis`).
+- Tschaikowskis Rat: Das Ergebnis von `WELT.ausloesen` auf sein Gespräch kann `rat:{reihe,stufe,lines}` tragen; dann zuerst `rat.lines` sprechen, danach wie gewohnt den Startknoten.
+  Nach jedem Gespräch speichern (Zähler in `zaehler`).
+- Zweites Stück: Die Zeile steht schon in `lines` des Funds (nichts zu tun).
 
 **K22a, Klänge (für die Ansicht):**
 - Am Hören-Ort `KATALOG.melodien[o.melodie].klang[o.fassung||'orchester']` spielen, bei fehlender Datei Rückfall auf `audio/<ausschnitt>.mp3`. Spieluhr und Musikdose haben
@@ -160,6 +175,10 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K21 sind erledigt. K1 bis K
   Vor dem Buchladen (Weg 657 px): Tür 300 px (2,1 m) → 143, Klinke 198 px über dem Boden → 189, Aufsteller 210 px (1,1 m) → 191. Klinke und Aufsteller sind groß gezeichnet; die Tür neben dem Weg entscheidet mit (Kind etwa zwei Drittel der Tür): 1.05.
   Buchladen (Weg 657 px): Theke 110 px (0,95 m) → 116, Tür 285 px (2,1 m) → 136, Klinke 120 px → 114; Mittel 122 → 23,5 E → 0.8.
 - Lagen K19d: Kontrollbilder je Raum und Karte im Scratchpad (`k19d/<raum>-vorher.jpg`, `-umgerechnet.jpg`, `-nachher.jpg`, Skript `bild.py`, Umrechnung `umrechnen.py`). Bei neuen Orten erst das Kontrollbild ansehen, dann eintragen.
+- K22: Der Rat (`rat`) zählt Besuche in `zaehler['besuch:<raum.ort>']` und Stufen in `zaehler['rat:<raum.ort>:<reihe>']`, nicht in `stufe` (Pip) und nicht im
+  Zustandsschlüssel; seine Bedingungen sind darum nicht in `wirksameFlaggen` (er ändert nur Zeilen). Für Blatt 2 bis 8 kommen Reihen dazu (vor den Reihen von Blatt 1).
+- K22, offen aus dem Entwurf (nicht kern): Blickrichtung der Figuren (5), mitlaufende Noten mit `zeiten.json` der Klangwerkstatt (7), Notizbuch als Buch (8). Für 7 sagt
+  Tschaikowski am Pult schon „Hast du diese Melodie in der Stadt schon gehört?“; ein eigener Satz „Welche Melodie aus der Stadt ist das?“ wäre eine kleine Textänderung.
 - K21, offen: Pips Satz am Marktstand „Zehn Uhr! Jetzt ist das Büro im Theater offen.“ kommt auch bei alten Ständen, deren Tor schon offen war (nur Stände von vor
   der Anfangsszene, `migriere`). Eine bedingte Zeile an einem Gegenstand-Ort bräuchte neue Mechanik (Reaktionen an `gegenstand`); gelassen.
 - K20: Wer `kennt:` an einen Gesprächszweig hängt, macht die Antwort am Pult zu einem Gesprächsergebnis; die Namen gehören an die Hören-Orte (`nennt`). Ein neues Rätsel `benennen` braucht einen Hören-Ort mit `nennt` für seine Lösung (prüft `pruefung.js`).
