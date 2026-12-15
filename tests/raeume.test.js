@@ -1184,7 +1184,7 @@ test('Die Anfangsszene ist geführt (gefuehrt:true): die Ansicht bietet kein Bee
 
 /* ---- K22a: Hören-Orte spielen ihre Fassung ---- */
 test('Hören-Orte: Spieluhr und Musikdose spielen die Spieluhr-Fassung, die Drehorgel das Orchester; jede Fassung gibt es im Katalog',()=>{
-  const soll={'markt.drehorgel':'orchester','buero.spieluhr':'spieluhr','buchladen.musikdose':'spieluhr'};
+  const soll={'markt.drehorgel':'drehorgel','buero.spieluhr':'spieluhr','buchladen.musikdose':'spieluhr'}; // K23: eigene Drehorgel-Fassung des Marschs
   for(const[k,f]of Object.entries(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);
     assert.equal(o.fassung||'orchester',f,k);assert.ok(KATALOG.melodien[o.melodie].klang[f],k+': keine Fassung '+f)}
 });
@@ -1287,4 +1287,9 @@ test('Tasche und Notenblätter im Spiel: das abgelegte Blatt steht im Notizbuch 
   WELT.ausloesen(z,RAEUME,'notenpult','notenblatt');
   const b=WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE)[0];
   assert.deepEqual(b.wo,{art:'pult',raum:'arbeitszimmer',ort:'notenpult'});assert.equal(b.summen,'walzer');assert.equal(b.melodie,'walzer');
+});
+
+test('Der Marsch hat eine Drehorgel-Fassung, und die Drehorgel spielt sie',()=>{
+  assert.equal(KATALOG.melodien.marsch.klang.drehorgel,'audio/stuecke/marsch/marsch-drehorgel-1-16.mp3');da(KATALOG.melodien.marsch.klang.drehorgel);
+  assert.equal(ort('markt','drehorgel').fassung,'drehorgel');
 });
