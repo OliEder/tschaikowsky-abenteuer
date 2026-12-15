@@ -338,7 +338,7 @@ test('Jeder Raum hat genau einen versteckten Nussknacker, die Belohnungen sind g
     assert.equal(v[0].cap,'Versteckter Nussknacker');
     assert.equal(v[0].id,'nuss');
   }
-  const soll={foyer:['instrument','triangel'],markt:['wissen'],theater_aussen:['tipp'],buero:['wissen'],arbeitszimmer:['tipp'],buchladen_aussen:['instrument','tamburin'],buchladen:['wissen']};
+  const soll={foyer:['instrument','triangel'],markt:['instrument','floete'],theater_aussen:['tipp'],buero:['wissen'],arbeitszimmer:['tipp'],buchladen_aussen:['instrument','tamburin'],buchladen:['wissen']};
   assert.deepEqual(Object.keys(soll).sort(),Object.keys(RAEUME).sort());
   for(const[rid,[art,id]]of Object.entries(soll)){
     const l=ort(rid,'nuss').lohn;
@@ -361,7 +361,7 @@ test('Die Zahl der Nussknacker ist 7, alle lassen sich in einem Spiel finden, un
   }
   assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:7,gesamt:7});
   const nb=WELT.notizbuch(z,KATALOG,RAEUME);
-  assert.deepEqual(nb.instrumente.map(i=>i.id),['triangel','tamburin'],'das Klavier bleibt an seinem Ort und steht nicht im Notizbuch');
+  assert.deepEqual(nb.instrumente.map(i=>i.id),['triangel','tamburin','floete'],'das Klavier bleibt an seinem Ort und steht nicht im Notizbuch');
   assert.deepEqual(nb.nussknacker,{gefunden:7,gesamt:7});
   assert.equal(nb.gelernt.filter(w=>w.tipp).length,2);
 });
@@ -376,7 +376,7 @@ test('Jeder Nussknacker ist im Suchlauf erreichbar und nichts hängt von ihm ab'
 });
 
 test('Katalog: Instrumente mit Bild, die Tipps verraten keine Lösung, das Wissen der Verstecke ist belegt (Zusatz oder Tipp)',()=>{
-  assert.deepEqual(Object.keys(KATALOG.instrumente),['triangel','tamburin','klavier']);
+  assert.deepEqual(Object.keys(KATALOG.instrumente),['triangel','tamburin','floete','klavier']);
   for(const i of Object.values(KATALOG.instrumente))if(!i.ort)da(i.bild);
   for(const[,o]of alleOrte().filter(([,o])=>o.art==='versteck')){
     const l=o.lohn;
@@ -408,7 +408,7 @@ test('Die Texte der Verstecke passen zu den Bildern und sind für Klasse 4 verst
   assert.ok(zeilen(ort('buero','nuss')).includes('oberen Rand eines Plakats'));
   assert.ok(zeilen(ort('foyer','nuss')).includes('über der Rundbogentür'));
   assert.ok(/Richter/.test(KATALOG.wissen.hoffmann_vielseitig.text));
-  assert.ok(/1434 wird er in alten Schriften erwähnt/.test(KATALOG.wissen.striezelmarkt.text));
+  assert.ok(zeilen(ort('markt','nuss')).includes('Querflöte'));assert.equal(KATALOG.wissen.striezelmarkt,undefined,'K26: der Nussknacker auf dem Markt schenkt die Flöte');
   assert.ok(/dünnen Metallzinken/.test(KATALOG.wissen.spieluhr.text));
 });
 
@@ -1432,6 +1432,22 @@ test('Notizbuch: kein Eintrag liefert eine Fassung eines Orts (Orchester, Drehor
     assert.equal('audio/'+m.summen+'.mp3',KATALOG.melodien[m.id].klang.summen,m.id);da('audio/'+m.summen+'.mp3');
   }
 });
+test('Notizbuch: die Flöte ist ein Melodieinstrument, Triangel und Tamburin tippen mit; erst gesammelt, und nur bei benannten Melodien',()=>{
+  const z=alleFlaggen(),m=WELT.notizbuch(z,KATALOG,RAEUME).melodien[0];
+  assert.deepEqual(m.spielbarMit,[{id:'floete',name:'Querflöte'}],'das Klavier zählt nicht, es bleibt bei Tschaikowski');
+  assert.deepEqual(m.mittippenMit.map(i=>i.id),['triangel','tamburin']);
+  delete z.flaggen['instrument:floete'];assert.deepEqual(WELT.notizbuch(z,KATALOG,RAEUME).melodien[0].spielbarMit,[]);
+  const f=KATALOG.instrumente.floete;assert.deepEqual([f.art,f.lage,f.umfang],['melodie',1,['c5','c7']]);da(f.bild);da(f.klang);
+});
+test('Die Flöte liegt früh: der Nussknacker auf dem Markt schenkt sie, vor Blatt 1 erreichbar; Instrumente ändern die Lösbarkeit nicht',()=>{
+  const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;z.raum='markt';
+  const r=WELT.ausloesen(z,RAEUME,'nuss');
+  assert.equal(r.lohn.id,'floete');assert.equal(r.zeigt,'notizbuch:instrumente');assert.match(r.lines.join(' '),/Im Notizbuch kannst du damit deine Melodien spielen/);
+  assert.ok(z.flaggen['instrument:floete']);
+  const R=ohneGespraeche(kopie(RAEUME),false);for(const[rid,r2]of Object.entries(R))if(rid!=='markt')r2.orte=r2.orte.filter(o=>o.art!=='versteck');
+  assert.equal(lauf('k26:floete',R,KOMBI,z=>z.flaggen['instrument:floete']&&!z.flaggen.blatt1_benannt).loesbar,true,'die Flöte vor Blatt 1');
+  assert.ok(!PRUEFUNG.wirksameFlaggen(RAEUME).has('instrument:floete'),'kein Zug hängt an der Flöte');
+});
 test('Klavier bei Tschaikowski: selbst spielen alle gehörten und benannten Melodien; Tschaikowskis Satz verrät kein Blatt; Spielen ändert nichts',()=>{
   const o=ort('arbeitszimmer','klavier');
   assert.equal(o.spielbar,'klavier');assert.equal(KATALOG.instrumente.klavier.ort,'arbeitszimmer.klavier');
@@ -1442,4 +1458,13 @@ test('Klavier bei Tschaikowski: selbst spielen alle gehörten und benannten Melo
   assert.deepEqual(r.melodien.map(m=>[m.id,m.name,m.takt]),[['walzer','Blumenwalzer','3/4']]);
   assert.equal(r.instrument,'klavier');assert.equal(JSON.stringify(z),vorher);
   assert.deepEqual(WELT.ausloesen(z,RAEUME,'klavier',null).lines,['T|Am Klavier spiele ich dir gern vor. Leg dein Notenblatt auf das Pult daneben!'],'die Reaktion bleibt');
+});
+test('Alte Stände: wer den Nussknacker auf dem Markt schon gefunden hat (damals ein Wissen), bekommt nach migriere die Flöte',()=>{
+  const alt={raum:'markt',pos:[10,88],flaggen:{pip_da:true,'nuss:markt':true,'gelernt:striezelmarkt':true},tasche:['karte'],blaetter:[],erledigt:{'markt.nuss':true}};
+  const m=WELT.migriere(alt);
+  assert.equal(m.flaggen['instrument:floete'],true);assert.equal(alt.flaggen['instrument:floete'],undefined,'migriere ändert den alten Stand nicht');
+  assert.deepEqual(WELT.notizbuch(m,KATALOG,RAEUME).instrumente.map(i=>i.id),['floete']);
+  const neu=WELT.neu(RAEUME,START);neu.flaggen.pip_da=true;
+  assert.equal(WELT.migriere(neu).flaggen['instrument:floete'],undefined,'ohne Fund keine Flöte');
+  assert.deepEqual(ort('markt','nuss').lohn,{art:'instrument',id:'floete'},'die Regel in migriere passt zum Inhalt');
 });

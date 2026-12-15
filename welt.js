@@ -82,6 +82,7 @@ const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5,PIP='pip_da'; // PIP: ab dieser Flagge ist Pip dabei (leere Klicks)
   const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
   const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
+  const FLOETE={nuss:'nuss:markt',instrument:'instrument:floete'}; // seit K26 schenkt der Nussknacker auf dem Markt die Flöte (vorher ein Wissen; migriere)
   const TUER={ort:'buero.tuer',gegenstand:'schluessel'}; // der Schlüssel bleibt seit K23 in der Tür (nimmt)
   const BLATT1={gegenstand:'notenblatt',ganz:'blatt_ganz',gespielt:'klavier_gespielt',gezeigt:'tsch_blatt1',benannt:'blatt1_benannt',blatt:'b1',pult:'arbeitszimmer.notenpult',melodie:'walzer'}; // erstes Blatt: Kombination, Klavier (alt), Anlaufstelle und Pult (migriere)
   const key=(raum,id)=>raum+'.'+id;
@@ -504,7 +505,9 @@ const WELT=(()=>{
         der Stand käme nie mehr ins Büro. Er bekommt zehn_uhr.
      3. Das ganze Notenblatt ohne blatt_ganz oder klavier_gespielt ohne tsch_blatt1 stammt aus der Zeit vor der Anlaufstelle (heute setzt die Kombination
         blatt_ganz, und das Klavier braucht tsch_blatt1). Der Stand bekommt beides, das Klavier ist offen. Wer heute das Blatt hat, zeigt es erst Tschaikowski.
-     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR und BLATT1 gegen den Inhalt. */
+     Seit K26: Der Nussknacker auf dem Markt (nuss:markt) schenkt die Flöte; ein Stand mit nuss:markt ohne instrument:floete stammt aus der Zeit, als er ein
+     Wissen gab (heute setzt der Fund beides). Er bekommt die Flöte.
+     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR, BLATT1 und FLOETE gegen den Inhalt. */
   function migriere(z){
     if(!einfach(z))return z;
     const m=klon(z);
@@ -517,6 +520,7 @@ const WELT=(()=>{
       f[TOR.flagge]=true}
     if(erledigt[TOR.fund]===true)f[TOR.flagge]=true;
     if((m.tasche.includes(BLATT1.gegenstand)&&!f[BLATT1.ganz])||(f[BLATT1.gespielt]&&!f[BLATT1.gezeigt])){f[BLATT1.ganz]=true;f[BLATT1.gezeigt]=true}
+    if(f[FLOETE.nuss])f[FLOETE.instrument]=true;
     for(const n of Object.keys(f))if(n.startsWith('gehoert:')&&f[n])f['kennt:'+n.slice(8)]=true;
     const b=Array.isArray(m.blaetter)?m.blaetter:[];
     if((f[BLATT1.gespielt]||b.includes(BLATT1.blatt))&&!f[BLATT1.benannt]){
