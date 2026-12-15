@@ -472,3 +472,135 @@ test.describe('Orte: Tastatur und Beschriftung', () => {
     expect(fehler).toEqual([]);
   });
 });
+
+/* ---------- Karte: Tastatur, Fahrt, Beschriftung (A8b) ---------- */
+test.describe('Karte nachgebessert', () => {
+  const oeffne = async page => { await ort(page, 'wegweiser').click(); await karte(page).waitFor(); };
+  const imFenster = page => page.evaluate(() => !!document.activeElement.closest('.ov2.karte'));
+  const marke = async page => (await page.locator('#kmarke').getAttribute('transform')).match(/-?[\d.]+/g).map(Number);
+
+  test('Escape schließt auch nach einem Mausklick auf den Titel oder neben die Box', async ({ page }) => {
+    await neuesSpiel(page);
+    for (const wo of ['titel', 'rand']) {
+      await oeffne(page);
+      if (wo === 'titel') await karte(page).locator('.mbox .q').click();
+      else await karte(page).click({ position: { x: 3, y: 3 } });
+      expect(await page.evaluate(() => document.activeElement.matches('button')), wo).toBe(false);
+      await page.keyboard.press('Escape');
+      await expect(karte(page), wo).toHaveCount(0);
+      await expect(page.locator('.play'), wo).not.toHaveAttribute('inert', '');
+    }
+  });
+
+  test('Tab und Shift+Tab laufen im Kreis, auch wenn der Fokus auf body liegt', async ({ page }) => {
+    await neuesSpiel(page);
+    await oeffne(page);
+    await page.evaluate(() => document.activeElement.blur());
+    expect(await page.evaluate(() => document.activeElement.tagName)).toBe('BODY');
+    await page.keyboard.press('Tab');
+    expect(await imFenster(page)).toBe(true);
+    await expect(page.locator(':focus')).toHaveAttribute('data-st', 'markt'); // erste Schaltfläche in der Reihenfolge
+    await page.evaluate(() => document.activeElement.blur());
+    await page.keyboard.press('Shift+Tab');
+    await expect(page.locator(':focus')).toHaveAttribute('id', 'kzu'); // letzte Schaltfläche
+  });
+
+  test('die aktuelle Station im Außenraum zu wählen, lässt Raum und Standort unverändert', async ({ page }) => {
+    await mitStand(page, stand({ raum: 'theater_aussen', pos: [60, 90] }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await ort(page, 'strasse').click();
+    await karte(page).waitFor();
+    const vorher = await gespeichert(page);
+    expect(vorher.pos).not.toEqual([20, 90]); // der Einstieg von „Theater“ wäre ein anderer Punkt
+    await karte(page).locator('button[data-st="theater"]').click();
+    await expect(karte(page)).toHaveCount(0);
+    const nachher = await gespeichert(page);
+    expect(nachher.raum).toBe('theater_aussen');
+    expect(nachher.pos).toEqual(vorher.pos);
+    expect(await page.evaluate(() => document.activeElement.dataset.id)).toBe('strasse');
+  });
+
+  test('Pins und Beschriftungen stehen so im Markup, wie karteGeometrie sie liefert', async ({ page }) => {
+    await neuesSpiel(page);
+    await oeffne(page);
+    const m = await page.evaluate(() => {
+      const geo = karteGeometrie(KARTE, 'markt');
+      return geo.pins.map(p => {
+        const g = document.querySelector(`.kartesvg g.pin[data-st="${p.id}"]`), t = g.querySelector('text');
+        return { id: p.id, soll: p, transform: g.getAttribute('transform'), y: +t.getAttribute('y'), x: +(t.getAttribute('x') || 0), anker: t.getAttribute('text-anchor'), hier: g.classList.contains('hier') };
+      });
+    });
+    expect(m).toHaveLength(3);
+    for (const e of m) {
+      expect(e.transform, e.id).toBe(`translate(${e.soll.x} ${e.soll.y})`);
+      expect(e.y, e.id).toBeCloseTo(e.soll.ly - e.soll.y, 1);
+      expect(e.x, e.id).toBeCloseTo(e.soll.lx - e.soll.x, 1);
+      expect(e.anker, e.id).toBe(e.soll.anker);
+      expect(e.hier, e.id).toBe(e.id === 'markt');
+    }
+  });
+
+  test.describe('mit Bewegung', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+    test('die Marke startet an der aktuellen Station und läuft zum Ziel', async ({ page }) => {
+      await neuesSpiel(page);
+      await ort(page, 'wegweiser').dispatchEvent('click');
+      await karte(page).waitFor();
+      const s = await page.evaluate(() => KARTE.stationen);
+      expect(await marke(page)).toEqual([s.markt.x, s.markt.y]);
+      await karte(page).locator('button[data-st="theater"]').click();
+      await page.waitForTimeout(500);
+      const mitte = await marke(page), d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const ziel = [s.theater.x, s.theater.y], start = [s.markt.x, s.markt.y];
+      expect(d(mitte, start)).toBeGreaterThan(5);
+      expect(d(mitte, ziel)).toBeLessThan(d(start, ziel));
+      await expect(titel(page)).toContainText('Mariinski', { timeout: 6000 });
+    });
+
+    test('die längste Fahrt dauert höchstens 2,5 Sekunden', async ({ page }) => {
+      await neuesSpiel(page);
+      await ort(page, 'wegweiser').dispatchEvent('click');
+      await karte(page).waitFor();
+      // Zeit im Browser messen: vom Klick auf das Ziel bis die Karte aus dem Dokument verschwindet
+      const dauer = await page.evaluate(() => new Promise(res => {
+        const b = document.querySelector('.ov2.karte button[data-st="theater"]'), t0 = performance.now();
+        const w = setInterval(() => { if (!document.querySelector('.ov2.karte')) { clearInterval(w); res(performance.now() - t0); } }, 20);
+        b.click();
+      }));
+      expect(dauer).toBeGreaterThan(800); // man sieht die Fahrt
+      expect(dauer).toBeLessThan(2500);
+    });
+
+    test('ein Pin mitten in der Fahrt startet keine zweite Fahrt', async ({ page }) => {
+      await neuesSpiel(page);
+      await page.evaluate(() => { window.__reisen = 0; const o = WELT.reise; WELT.reise = (...a) => { window.__reisen++; return o(...a); }; });
+      await ort(page, 'wegweiser').dispatchEvent('click');
+      await karte(page).waitFor();
+      await karte(page).locator('button[data-st="theater"]').click();
+      await page.waitForTimeout(300);
+      await karte(page).locator('svg.kartesvg g.pin[data-st="buchladen"] circle.treffer').click({ force: true });
+      await expect(karte(page)).toHaveCount(0, { timeout: 6000 });
+      await page.waitForTimeout(500);
+      await expect(titel(page)).toContainText('Mariinski');
+      expect(await page.evaluate(() => window.__reisen)).toBe(1);
+      expect((await gespeichert(page)).raum).toBe('theater_aussen');
+    });
+
+    test('Escape mit dem Fokus auf der Karte selbst schließt sie mitten in der Fahrt nicht', async ({ page }) => {
+      await neuesSpiel(page);
+      await ort(page, 'wegweiser').dispatchEvent('click');
+      await karte(page).waitFor();
+      await karte(page).locator('button[data-st="theater"]').click();
+      await page.waitForTimeout(300);
+      expect(await imFenster(page)).toBe(true); // der gesperrte Knopf nimmt den Fokus nicht mit auf die Seite
+      await page.evaluate(() => document.querySelector('.ov2.karte').focus());
+      await page.keyboard.press('Escape');
+      await page.keyboard.press('Tab');
+      await expect(karte(page)).toHaveCount(1);
+      await expect(page.locator('.play')).toHaveAttribute('inert', '');
+      await expect(titel(page)).toContainText('Mariinski', { timeout: 6000 });
+    });
+  });
+});

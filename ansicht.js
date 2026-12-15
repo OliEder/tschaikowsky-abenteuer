@@ -36,9 +36,27 @@ function karteGeometrie(K,aktuell){
   if(!Object.prototype.hasOwnProperty.call(K.stationen,aktuell))throw new Error('Station unbekannt: '+aktuell);
   const S=K.stationen,pkt=id=>[S[id].x,S[id].y];
   const wege=K.wege.map(([a,b,via])=>[pkt(a),...via,pkt(b)].map(p=>p.join(',')).join(' '));
+  /* Wegpunkte dicht abgetastet, damit eine Beschriftung gesucht werden kann, die auf keinem Weg liegt */
+  const spur=[];
+  for(const w of wege){const q=w.split(' ').map(t=>t.split(',').map(Number));
+    for(let i=1;i<q.length;i++){const n=Math.max(1,Math.ceil(Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1])/.5));
+      for(let k=0;k<=n;k++)spur.push([q[i-1][0]+(q[i][0]-q[i-1][0])*k/n,q[i-1][1]+(q[i][1]-q[i-1][1])*k/n])}}
+  const belegt=[],stationen=Object.values(S);
   const pins=Object.entries(S).map(([id,s])=>{
-    const h=s.name.length*1.45;
-    return{id,name:s.name,x:s.x,y:s.y,hier:id===aktuell,anker:s.x-h<2?'start':s.x+h>158?'end':'middle',ly:s.y<12?s.y+10:s.y-5.5}});
+    const w=s.name.length*2.9,h=w/2;
+    /* bisheriger Platz (Standard): über dem Pin, am Rand bündig; sonst ein freier Platz neben oder unter dem Pin oder links bündig */
+    const standard={lx:s.x,ly:s.y<12?s.y+10:s.y-5.5,anker:s.x-h<2?'start':s.x+h>158?'end':'middle'};
+    const kasten=(anker,lx,ly)=>{const x0=anker==='start'?lx:anker==='end'?lx-w:lx-w/2;return{x0,x1:x0+w,y0:ly-4.5,y1:ly+1.2}};
+    const frei=k=>k.x0>=1&&k.x1<=159&&k.y0>=1&&k.y1<=99
+      &&!spur.some(([x,y])=>x>k.x0-1&&x<k.x1+1&&y>k.y0-1&&y<k.y1+1)
+      &&!stationen.some(t=>t.x>k.x0-3&&t.x<k.x1+3&&t.y>k.y0-3&&t.y<k.y1+3)
+      &&!belegt.some(b=>!(k.x1<=b.x0||b.x1<=k.x0||k.y1<=b.y0||b.y1<=k.y0));
+    const kandidaten=[];
+    for(const dy of[-5.5,8.5,1.5,-10,12.5,-14.5])for(const[anker,dx]of[['middle',0],['start',4.5],['end',-4.5]])if(!(anker==='middle'&&dy===1.5))kandidaten.push({anker,lx:s.x+dx,ly:s.y+dy});
+    if(2+w>=s.x-8)for(const dy of[-14.5,-10,-5.5,8.5,12.5])kandidaten.push({anker:'start',lx:2,ly:s.y+dy}); // links am Bildrand bündig, nur wenn der Text bis nahe an den Pin reicht
+    const wahl=kandidaten.find(c=>frei(kasten(c.anker,c.lx,c.ly)))||standard;
+    belegt.push(kasten(wahl.anker,wahl.lx,wahl.ly));
+    return{id,name:s.name,x:s.x,y:s.y,hier:id===aktuell,anker:wahl.anker,lx:wahl.lx,ly:wahl.ly}});
   return{wege,pins}}
 
 /* ---------- Notenbild (rein, in Node testbar) ---------- */
@@ -116,6 +134,20 @@ function startWelt(){
   if(gueltigerSpieler(W.z.spieler))zeigeRaum();
   else waehleSpieler(()=>{zeigeRaum();fokus()})}
 
+/* Fokusfalle für ein Fenster (Spielerwahl, Karte). Tab und Shift+Tab laufen im Kreis durch die freien Schaltflächen, auch wenn der Fokus
+   auf der gesperrten Seite oder auf body liegt (nach einem Klick auf eine nicht fokussierbare Stelle). Escape wird nie an die Seite weitergegeben;
+   beiEscape entscheidet, ob das Fenster schließt. Gibt die Funktion zurück, die die Falle wieder entfernt. */
+function tabFalle(ov,beiEscape){
+  const h=e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(beiEscape)beiEscape();return}
+    if(e.key!=='Tab')return;
+    e.preventDefault();
+    const k=[...ov.querySelectorAll('button:not(:disabled)')],n=k.length,i=k.indexOf(document.activeElement);
+    if(!n)return ov.focus();
+    k[i<0?(e.shiftKey?n-1:0):(i+(e.shiftKey?-1:1)+n)%n].focus()};
+  document.addEventListener('keydown',h,true);
+  return()=>document.removeEventListener('keydown',h,true)}
+
 /* Wahl am Anfang: zwei Figuren zur Auswahl, die Wahl bleibt im Spielstand.
    Die Seite dahinter ist gesperrt (inert, wie bei der Karte), Escape schließt nicht (die Wahl ist nötig),
    Tab läuft im Kreis zwischen den zwei Schaltflächen. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
@@ -123,14 +155,11 @@ function waehleSpieler(fertig){
   const g=gen,play=$('.play'),ov=document.createElement('div');
   ov.className='ov2 spielerwahl';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','spq');ov.tabIndex=-1; // ein Klick ins Fenster legt den Fokus auf das Fenster selbst, nicht auf die gesperrte Seite
   setHTML(ov,`<div class="mbox"><div class="q" id="spq">Wer tanzt am Theater?</div><div class="sp2">${Object.entries(SPIELER).map(([id,s])=>`<button class="btn" data-sp="${id}"><img src="${s.portrait}" alt="">${esc(s.name)}</button>`).join('')}</div></div>`);
-  let wache=0;
-  const zu=()=>{clearInterval(wache);ov.remove();if(play)play.inert=false};
+  let wache=0,ab=()=>{};
+  const zu=()=>{clearInterval(wache);ab();ov.remove();if(play)play.inert=false};
   const knoepfe=[...ov.querySelectorAll('[data-sp]')];
   knoepfe.forEach(b=>b.onclick=()=>{zu();if(g!==gen)return;W.z.spieler=b.dataset.sp;speichere();fertig()});
-  ov.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();return}
-    if(e.key==='Tab'){e.preventDefault();const i=knoepfe.indexOf(document.activeElement),n=knoepfe.length;
-      (i<0?knoepfe[e.shiftKey?n-1:0]:knoepfe[(i+(e.shiftKey?-1:1)+n)%n]).focus()}});
+  ab=tabFalle(ov); // Escape tut hier nichts: die Wahl ist nötig
   if(play)play.inert=true;
   document.body.appendChild(ov);
   wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
@@ -283,29 +312,24 @@ function karteOeffnen(von){
   const aktuell=WELT.stationVon(KARTE,von),S=KARTE.stationen,g=gen,play=$('.play');
   const geo=karteGeometrie(KARTE,aktuell);
   const ov=document.createElement('div');
-  ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Karte');
+  ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Karte');ov.tabIndex=-1;
   const wege=geo.wege.map(w=>`<polyline class="kunter" points="${w}"/><polyline class="kpfad" points="${w}"/>`).join('');
-  const pins=geo.pins.map(p=>`<g class="pin${p.hier?' hier':''}" data-st="${p.id}" transform="translate(${p.x} ${p.y})"><circle class="punkt" r="3.4"/><text y="${(p.ly-p.y).toFixed(1)}" text-anchor="${p.anker}">${esc(p.name)}</text><circle class="treffer" r="7"/></g>`).join('');
+  const pins=geo.pins.map(p=>`<g class="pin${p.hier?' hier':''}" data-st="${p.id}" transform="translate(${p.x} ${p.y})"><circle class="punkt" r="3.4"/><text x="${(p.lx-p.x).toFixed(1)}" y="${(p.ly-p.y).toFixed(1)}" text-anchor="${p.anker}">${esc(p.name)}</text><circle class="treffer" r="7"/></g>`).join('');
   setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><image href="img/karte.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${wege}${pins}<g id="kmarke" transform="translate(${S[aktuell].x} ${S[aktuell].y})"><circle r="2.4"/></g></svg><div class="kfuss"><div class="ziele" role="group" aria-label="Ziele">${Object.entries(S).map(([id,s])=>`<button class="btn sm${id===aktuell?' alt':''}" data-st="${id}"${id===aktuell?' aria-label="'+esc(s.name)+' (hier)"':''}>${id===aktuell?'📍 ':''}${esc(s.name)}</button>`).join('')}</div><button class="btn sm alt" id="kzu">↩ Zurück</button></div></div>`);
-  let wache=0,unterwegs=false;
-  const zu=()=>{clearInterval(wache);ov.remove();if(play)play.inert=false};
+  let wache=0,unterwegs=false,ab=()=>{};
+  const zu=()=>{clearInterval(wache);ab();ov.remove();if(play)play.inert=false};
   const bleibe=()=>{zu();W.busy=false;fokus()};
   const fahre=id=>{
     if(unterwegs)return;
     if(id===aktuell)return bleibe();
     const pts=WELT.karteWeg(KARTE,aktuell,id);if(!pts)return;
-    unterwegs=true;ov.querySelectorAll('button').forEach(b=>b.disabled=true);
-    animiere(pts,38,(x,y)=>{const m=$('#kmarke');if(m)m.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)},
+    unterwegs=true;ov.querySelectorAll('button').forEach(b=>b.disabled=true);ov.focus(); // der Fokus bleibt im Fenster, auch wenn der angeklickte Knopf gesperrt wird
+    animiere(pts,Math.max(60,laenge(pts)/2.5),(x,y)=>{const m=$('#kmarke');if(m)m.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)},
       ()=>{zu();if(g!==gen)return;WELT.reise(W.z,RAEUME,KARTE,id);W.zuletzt=null;zeigeRaum();speichere();W.busy=false;pruefeEnde()})};
   ov.querySelectorAll('[data-st]').forEach(e=>e.onclick=()=>fahre(e.dataset.st));
   ov.querySelector('#kzu').onclick=bleibe;
-  /* Escape schließt (nicht mitten in der Fahrt), Tab bleibt im Fenster */
-  ov.addEventListener('keydown',e=>{
-    if(e.key==='Escape'&&!unterwegs){e.stopPropagation();bleibe()}
-    if(e.key==='Tab'){
-      e.preventDefault();
-      const k=[...ov.querySelectorAll('button:not(:disabled)')];
-      if(k.length)k[(k.indexOf(document.activeElement)+(e.shiftKey?-1:1)+k.length)%k.length].focus()}});
+  /* Escape schließt (nicht mitten in der Fahrt), Tab bleibt im Fenster, auch bei Fokus auf body */
+  ab=tabFalle(ov,()=>{if(!unterwegs)bleibe()});
   if(play)play.inert=true;
   document.body.appendChild(ov);
   /* Wächter: Wird das Spiel verlassen (gen ändert sich) oder die Karte aus dem Dokument genommen, räumt er auf. */

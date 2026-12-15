@@ -229,10 +229,30 @@ test('karteGeometrie: die echte Karte liegt im Bild, Beschriftungen überdecken 
   const g=karteGeometrie(KARTE,'markt'),B=2.9; // geschätzte Breite eines Zeichens bei Schrift 5
   assert.equal(g.pins.length,Object.keys(KARTE.stationen).length);
   assert.equal(g.wege.length,KARTE.wege.length);
-  const kasten=g.pins.map(p=>{const w=p.name.length*B,x0=p.anker==='start'?p.x:p.anker==='end'?p.x-w:p.x-w/2;return{id:p.id,x0,x1:x0+w,y0:p.ly-5,y1:p.ly+1}});
+  const kasten=g.pins.map(p=>{const w=p.name.length*B,x0=p.anker==='start'?p.lx:p.anker==='end'?p.lx-w:p.lx-w/2;return{id:p.id,x0,x1:x0+w,y0:p.ly-5,y1:p.ly+1}});
   for(const k of kasten){assert.ok(k.x0>=0&&k.x1<=160&&k.y0>=0,k.id+' liegt im Bild')}
   for(let i=0;i<kasten.length;i++)for(let j=i+1;j<kasten.length;j++){
     const a=kasten[i],b=kasten[j];
     assert.ok(a.x1<=b.x0||b.x1<=a.x0||a.y1<=b.y0||b.y1<=a.y0,`${a.id} und ${b.id} überdecken sich`)}
   for(const pt of g.wege.flatMap(w=>w.split(' ').map(q=>q.split(',').map(Number))))assert.ok(pt[0]>=0&&pt[0]<=160&&pt[1]>=0&&pt[1]<=100);
+});
+
+test('karteGeometrie: jede Beschriftung hat einen Ankerpunkt lx, bei einfachen Fällen am Pin',()=>{
+  const p=Object.fromEntries(karteGeometrie(K2,'a').pins.map(x=>[x.id,x]));
+  for(const q of Object.values(p))assert.ok(Number.isFinite(q.lx),q.id);
+  assert.equal(p.a.lx,80);
+});
+
+test('karteGeometrie: keine Beschriftung der echten Karte liegt auf einem Weg oder auf einem Pin',()=>{
+  const g=karteGeometrie(KARTE,'markt'),B=2.9;
+  const punkte=[];
+  for(const w of g.wege){const q=w.split(' ').map(t=>t.split(',').map(Number));
+    for(let i=1;i<q.length;i++){const n=Math.ceil(Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1])/.5);
+      for(let k=0;k<=n;k++)punkte.push([q[i-1][0]+(q[i][0]-q[i-1][0])*k/n,q[i-1][1]+(q[i][1]-q[i-1][1])*k/n])}}
+  for(const p of g.pins){
+    const w=p.name.length*B,x0=p.anker==='start'?p.lx:p.anker==='end'?p.lx-w:p.lx-w/2,x1=x0+w,y0=p.ly-4.5,y1=p.ly+1.2;
+    assert.ok(Number.isFinite(x0),p.id+' ohne lx');
+    const treffer=punkte.filter(([x,y])=>x>x0&&x<x1&&y>y0&&y<y1);
+    assert.equal(treffer.length,0,p.id+' liegt auf einem Weg bei '+JSON.stringify(treffer[0]));
+    for(const q of g.pins)assert.ok(!(q.x>x0-2&&q.x<x1+2&&q.y>y0-2&&q.y<y1+2),p.id+' überdeckt den Pin '+q.id)}
 });
