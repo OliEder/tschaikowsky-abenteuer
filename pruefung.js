@@ -11,6 +11,7 @@ const RAETSEL=['code','choice','hear','order','pairs','game','passt'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBD]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum
+const FLAECHE_MAX=4,TIPPKREIS=9; // höchstens vier Rechtecke je Fläche; Radius der kleinsten Tippstelle eines Orts in der Ansicht (TIPP_MIN 18 in ansicht.js)
 const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
 const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln
 const FIGUR=/^[a-z0-9_-]+$/; // Name eines Figurenbilds img/fig/<name>.webp (ob die Datei da ist, prüft tests/raeume.test.js)
@@ -128,6 +129,36 @@ function pruefeGespraech(o,fe){
     for(const kid of Object.keys(K))if(!erreicht.has(kid))fe('Knoten '+kid+' ist von keinem start erreichbar')}
   return zl}
 
+/* Tippfläche eines Orts: ein bis vier Rechtecke [x1,y1,x2,y2] in der Szene mit x1<x2, y1<y2; der Ankerpunkt x,y liegt in einem davon.
+   Was die Fläche für andere Orte desselben Raums bedeutet, prüft pruefeFlaechen. */
+const rechteckOk=q=>Array.isArray(q)&&q.length===4&&q.every(n=>Number.isFinite(n));
+const imRechteck=([x1,y1,x2,y2],x,y)=>x>=x1&&x<=x2&&y>=y1&&y<=y2;
+function pruefeFlaeche(o,fe){
+  const F=o.flaeche;
+  if(!(Array.isArray(F)&&F.length>=1&&F.length<=FLAECHE_MAX))return fe('flaeche muss eine Liste von ein bis vier Rechtecken sein');
+  let gut=true;
+  Array.from(F).forEach((q,i)=>{
+    const m=t=>{gut=false;fe('Rechteck '+(i+1)+' der flaeche '+t)};
+    if(!rechteckOk(q))return m('muss [x1,y1,x2,y2] aus Zahlen sein');
+    const[x1,y1,x2,y2]=q;
+    if(!(x1<x2&&y1<y2))return m('braucht x1<x2 und y1<y2');
+    if(x1<0||y1<0||x2>BREITE||y2>HOEHE)m('liegt außerhalb der Szene (x 0 bis '+BREITE+', y 0 bis '+HOEHE+')')});
+  if(gut&&zahl(o.x,BREITE)&&zahl(o.y,HOEHE)&&!F.some(q=>imRechteck(q,o.x,o.y)))fe('der Ankerpunkt x,y liegt in keinem Rechteck der flaeche')}
+/* Flächen im Raum. Beim Tippen gehen die Ankerpunkte (Tippkreise) aller Orte vor jeder Fläche: Ein Ort ohne Fläche bleibt an seinem Ankerpunkt erreichbar,
+   auch wenn er in der Fläche eines anderen liegt. Damit auch kein Ort mit Fläche unerreichbar wird, dürfen sich zwei Flächen nicht überdecken (berühren
+   ist erlaubt), und jede Fläche behält einen Punkt, der weiter als TIPPKREIS von jedem anderen Ankerpunkt des Raums entfernt ist (Raster 0,5).
+   Nur Orte, deren Fläche pruefeFlaeche besteht. */
+function pruefeFlaechen(rid,r){
+  const f=[],orte=Array.from(r.orte).filter(o=>obj(o)&&text(o.id)),gueltig=o=>{const n=[];if(o.flaeche!==undefined)pruefeFlaeche(o,t=>n.push(t));return o.flaeche!==undefined&&!n.length};
+  const mit=orte.filter(gueltig),ueber=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+  mit.forEach((a,i)=>mit.slice(i+1).forEach(b=>{
+    if(a.flaeche.some(p=>b.flaeche.some(q=>ueber(p,q))))f.push(rid+': die Flächen von '+[a.id,b.id].sort().join(' und ')+' überdecken sich')}));
+  for(const o of mit){
+    const andere=orte.filter(x=>x!==o&&Number.isFinite(x.x)&&Number.isFinite(x.y)),frei=(x,y)=>andere.every(a=>Math.hypot(a.x-x,a.y-y)>TIPPKREIS);
+    const da=o.flaeche.some(([x1,y1,x2,y2])=>{for(let x=x1;x<=x2;x+=0.5)for(let y=y1;y<=y2;y+=0.5)if(frei(x,y))return true;return frei(x2,y2)});
+    if(!da)f.push(rid+'.'+o.id+': die flaeche liegt ganz unter den Tippkreisen anderer Orte')}
+  return f}
+
 /* Ein Ort für sich: Pflichtfelder, Typen, Bereiche, Zeilen. Verweise auf anderes prüft pruefeVerweise. */
 function pruefeOrt(k,o){
   if(!obj(o))return[k+': Ort ist kein Objekt'];
@@ -145,6 +176,7 @@ function pruefeOrt(k,o){
   if(o.figur!==undefined){
     if(!FIGUR_ARTEN.includes(o.art))fe('figur nur bei '+FIGUR_ARTEN.join(' und '));
     if(!(typeof o.figur==='string'&&FIGUR.test(o.figur)))fe('figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)')}
+  if(o.flaeche!==undefined)pruefeFlaeche(o,fe);
   if(o.hoehe!==undefined){
     if(o.figur===undefined)fe('hoehe nur mit figur');
     if(!(Number.isFinite(o.hoehe)&&o.hoehe>0&&o.hoehe<=HOEHE))fe('hoehe muss eine Zahl über 0 bis '+HOEHE+' sein')}
@@ -352,9 +384,18 @@ function pruefeWarte(W){
   for(const z of zl)if(typeof z==='string'&&ZEILE.test(z)&&!z.startsWith('P|'))fe('nur Pip spricht: '+z);
   return f}
 
+/* Sätze zum Stadtplan im Innenraum (KARTE_DRINNEN): nichtleere Liste gültiger Zeilen, nur Erzählerin und Pip, mindestens ein Satz der Erzählerin
+   (karteDrinnen zeigt Pip erst ab pip_da) */
+function pruefeDrinnen(V){
+  if(!(Array.isArray(V)&&V.length))return['Stadtplan drinnen: muss eine nichtleere Liste von Zeilen sein'];
+  const f=[],fe=m=>f.push('Stadtplan drinnen: '+m),zl=Array.from(V);zeilen(zl,fe);
+  for(const z of zl)if(typeof z==='string'&&ZEILE.test(z)&&!/^[EP]\|/.test(z))fe('nur Erzählerin und Pip: '+z);
+  if(!zl.some(z=>typeof z==='string'&&/^E\|\S/.test(z)))fe('braucht einen Satz der Erzählerin (vor pip_da)');
+  return f}
+
 /* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte, sonst gilt ein Ausgang mit ziel karte als Fehler.
    extra.katalog: der Katalog, sonst gilt ein Hören-Ort als Fehler. extra.leer: der Vorrat für leere Klicks, wird geprüft, wenn er übergeben ist.
-   extra.warte: Pips Sätze beim Warten, ebenso. */
+   extra.warte: Pips Sätze beim Warten, ebenso; extra.drinnen: die Sätze zum Stadtplan im Innenraum, ebenso. */
 function pruefen(R,K,start,extra){
   extra=extra||{};
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
@@ -366,13 +407,15 @@ function pruefen(R,K,start,extra){
     const ids=new Set(); // Array.from macht Lücken ([a,,b]) sichtbar, forEach würde sie überspringen
     Array.from(r.orte).forEach((o,i)=>{const k=name(rid,o,i);f.push(...pruefeOrt(k,o));
       if(obj(o)&&text(o.id)){if(ids.has(o.id))f.push(k+': doppelte Ort-ID');ids.add(o.id)}});
-    if(Array.from(r.orte).filter(o=>obj(o)&&o.art==='versteck').length>1)f.push(rid+': höchstens ein Versteck je Raum')}
+    if(Array.from(r.orte).filter(o=>obj(o)&&o.art==='versteck').length>1)f.push(rid+': höchstens ein Versteck je Raum');
+    f.push(...pruefeFlaechen(rid,r))}
   f.push(...pruefeVerweise(R,K,extra),...pruefeKombi(K));
   if(!(obj(start)&&hat(R,start.raum)&&hat((R[start.raum]||{}).eingaenge,start.eingang)))f.push('Start fehlt');
   if(extra.karte)f.push(...pruefeKarte(extra.karte,R));
   if(extra.katalog)f.push(...pruefeKatalog(extra.katalog));
   if(extra.leer!==undefined)f.push(...pruefeLeer(extra.leer,R));
   if(extra.warte!==undefined)f.push(...pruefeWarte(extra.warte));
+  if(extra.drinnen!==undefined)f.push(...pruefeDrinnen(extra.drinnen));
   return f}
 
 /* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
@@ -388,6 +431,8 @@ function texte(r){
 const texteLeer=(L,raum)=>WELT.zeilenLeer(L,raum).map(z=>z.slice(z.indexOf('|')+1));
 /* Pips Sätze beim Warten (ohne Sprecherkürzel) */
 const texteWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(z=>z.slice(z.indexOf('|')+1));
+/* Sätze zum Stadtplan im Innenraum (ohne Sprecherkürzel) */
+const texteDrinnen=texteWarte;
 
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
    Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
@@ -491,4 +536,4 @@ function loesbar(R,K,start,ziel,opt=50000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefen,texte,texteLeer,texteWarte,loesbar,wirksameFlaggen,SPIELE};
+module.exports={pruefen,texte,texteLeer,texteWarte,texteDrinnen,loesbar,wirksameFlaggen,SPIELE};

@@ -1234,3 +1234,38 @@ test('neuesMoeglich: auch der Startraum zählt als nie betreten, bis man über e
   z.flaggen.heim=true;assert.equal(WELT.neuesMoeglich(z,R),true,'a ist erreichbar und wurde nie über einen Ausgang betreten');
   WELT.ausloesen(z,R,'zurueck');assert.equal(WELT.neuesMoeglich(z,R),false);
 });
+
+/* ---- K19: der Stadtplan in der Leiste ---- */
+const mitStrasse=()=>{const R=welt();R.a.orte.push({id:'strasse',art:'ausgang',x:50,y:50,cap:'Straße',ziel:'karte',braucht:['plan'],sperrgrund:'P|Ohne Plan nicht.'});return R};
+test('karteHier: der Ausgang zur Stadt des Raums (auch gesperrt), drinnen null, ein unsichtbarer zählt nicht',()=>{
+  const R=mitStrasse(),z=WELT.neu(R,START);
+  assert.equal(WELT.karteHier(R,z),R.a.orte[2],'der Ort selbst, auch ohne plan');
+  assert.equal(WELT.ausloesen(z,R,WELT.karteHier(R,z).id).art,'gesperrt','die Sperre prüft ausloesen');
+  z.flaggen.plan=true;assert.deepEqual(WELT.ausloesen(z,R,WELT.karteHier(R,z).id),{art:'karte',von:'a'});
+  z.raum='b';assert.equal(WELT.karteHier(R,z),null);
+  const y=WELT.neu(R,START);R.a.orte[2].zeige={wenn:['sichtbar']};assert.equal(WELT.karteHier(R,y),null);
+  y.flaggen.sichtbar=true;assert.equal(WELT.karteHier(R,y).id,'strasse');
+  const vorher=JSON.stringify(y);WELT.karteHier(R,y);assert.equal(JSON.stringify(y),vorher,'ändert z nicht');
+});
+test('karteDrinnen: nie zweimal derselbe Satz hintereinander, Pip erst ab pip_da, eigener Zähler, kein Fortschritt, keine Hilfe',()=>{
+  const V=['E|Eins.','P|Zwei.','E|Drei.'],z=WELT.neu(welt(),START);
+  const ohnePip=Array.from({length:30},(_,i)=>WELT.karteDrinnen(z,V,()=>(i*0.37)%1));
+  for(const r of ohnePip){assert.equal(r.art,'drinnen');assert.equal(r.lines.length,1);assert.ok(/^E\|/.test(r.lines[0]),'Pip vor pip_da')}
+  ohnePip.forEach((r,i)=>{if(i)assert.notEqual(r.lines[0],ohnePip[i-1].lines[0])});
+  z.flaggen.pip_da=true;const mit=Array.from({length:60},(_,i)=>WELT.karteDrinnen(z,V,()=>(i*0.61)%1).lines[0]);
+  assert.deepEqual([...new Set(mit)].sort(),[...V].sort(),'alle Sätze kommen vor');
+  mit.forEach((t,i)=>{if(i)assert.notEqual(t,mit[i-1])});
+  assert.ok(Number.isInteger(z.zaehler.zuletzt.drinnen));assert.equal(z.zaehler.zuletzt.leer,undefined,'nicht der Zähler der Leerklicks');
+  assert.equal(WELT.fortschritt(z),0);assert.equal(z.bekannt,undefined);assert.deepEqual(z.stufe,{});
+});
+test('karteDrinnen: ein Satz wiederholt sich, ein leerer oder fehlender Vorrat gibt keine Zeile, ein alter Stand ohne zaehler geht',()=>{
+  const z=WELT.neu(welt(),START);
+  assert.deepEqual([WELT.karteDrinnen(z,['E|Nur.']).lines,WELT.karteDrinnen(z,['E|Nur.']).lines],[['E|Nur.'],['E|Nur.']]);
+  assert.deepEqual(WELT.karteDrinnen(z,[]),{art:'drinnen',lines:[]});
+  assert.deepEqual(WELT.karteDrinnen(z,undefined),{art:'drinnen',lines:[]});
+  assert.deepEqual(WELT.karteDrinnen(z,['P|Nur Pip.']).lines,[],'vor pip_da kein Satz von Pip');
+  const alt={raum:'a',flaggen:{},tasche:[]};
+  assert.deepEqual(WELT.karteDrinnen(alt,['E|Eins.']).lines,['E|Eins.']);assert.equal(alt.zaehler.zuletzt.drinnen,0);
+  const kaputt={raum:'a',flaggen:{},tasche:[],zaehler:{zuletzt:{drinnen:'x'}}};
+  assert.equal(WELT.karteDrinnen(kaputt,['E|Eins.','E|Zwei.'],()=>0).lines.length,1);
+});

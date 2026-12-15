@@ -51,6 +51,13 @@
    (PIP_WARTE aus raeume.js, nie zweimal derselbe hintereinander, gemerkt in zaehler.zuletzt.warte) oder ohne Vorrat mit der zuletzt gegebenen Stufe; die Stufe bleibt.
    Die letzte Stufe darf Pip ohne neue Handlung wiederholen. Der Irrweg ist nur bei einer echten Steigerung möglich, das Geständnis kommt immer.
    Der Suchlauf kennt hinweis, fortschritt und bekannt nicht (sie stehen nicht im Zustandsschlüssel).
+   Tippfläche: Ein Ort kann flaeche:[[x1,y1,x2,y2],…] tragen (ein bis vier Rechtecke der Szene); x,y bleiben Laufziel und Ankerpunkt und liegen in einem davon.
+   Regel für die Ansicht: andere Orte gehen vor. Liegt die Tippstelle eines anderen Orts in der Fläche, löst ein Tipp dort den anderen Ort aus.
+   welt.js liest flaeche nicht; die Prüfung (Form, keine überdeckten Flächen, kein Ort unerreichbar) steht in pruefung.js.
+   Stadtplan in der Leiste: karteHier(R,z) liefert den sichtbaren Ausgang mit ziel:'karte' des aktuellen Raums (gleich ob braucht erfüllt ist) oder null.
+   Draußen ruft die Ansicht damit ausloesen auf: Der Tipp auf den Plan tut genau dasselbe wie der Ausgang (die Sperre prüft ausloesen). Drinnen (null) liefert
+   karteDrinnen(z,V,zufall) einen Satz aus V (KARTE_DRINNEN aus raeume.js) als {art:'drinnen',lines}, nie zweimal denselben hintereinander (gemerkt in
+   zaehler.zuletzt.drinnen); Sätze von Pip erst ab pip_da. Zählt weder als Fortschritt noch als Hilfe; Regeln und Suchlauf kennen beides nicht.
    Alte Spielstände: migriere(z) ergänzt beim Laden, was ein Stand aus der Zeit vor der Anfangsszene, dem Zehn-Uhr-Tor oder der Anlaufstelle braucht (siehe dort).
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
@@ -329,6 +336,17 @@ const WELT=(()=>{
     const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];
     z.zaehler.zuletzt.leer=i;return{art:'leerklick',lines:S[i]}}
 
+  /* Stadtplan in der Leiste: der Ausgang zur Stadt hier (oder null) und die Antwort drinnen */
+  const karteHier=(R,z)=>raumVon(R,z.raum).orte.find(o=>o.art==='ausgang'&&o.ziel==='karte'&&sichtbar(z,o))||null;
+  function karteDrinnen(z,V,zufall=Math.random){
+    merke(z);
+    const S=Array.isArray(V)?V:[],pip=!!z.flaggen[PIP];
+    const da=S.flatMap((t,i)=>typeof t==='string'&&(pip||!t.startsWith('P|'))?[i]:[]);
+    if(!da.length)return{art:'drinnen',lines:[]};
+    const last=z.zaehler.zuletzt.drinnen,wahl=da.length>1?da.filter(i=>i!==last):da;
+    const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];
+    z.zaehler.zuletzt.drinnen=i;return{art:'drinnen',lines:[S[i]]}}
+
   /* Karte: Stationen mit Wegen */
   const istStation=(K,s)=>eigen(K.stationen,s);
   /* Kürzester Weg heißt: die wenigsten Stationen (Breitensuche), nicht die kürzeste Linie. Bei gleich vielen entscheidet die Reihenfolge in K.wege,
@@ -351,6 +369,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;
