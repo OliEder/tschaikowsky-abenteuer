@@ -326,6 +326,24 @@ async function mitTon(page, welt, mute) {
   await page.locator('#weltgo').click();
   await page.locator('#sc').waitFor();
 }
+
+/* Seit K20 hat das Klavier kein Rätsel „Welches Stück passt?“ mehr; die Art bleibt erlaubt und die Ansicht dafür bestehen.
+   Diese Tests legen die alte Fassung des Klaviers als Testdaten an (wie bis K19). */
+const altesKlavier = page => page.evaluate(() => {
+  const o = RAEUME.arbeitszimmer.orte, i = o.findIndex(x => x.id === 'klavier');
+  o[i] = { id: 'klavier', art: 'raetsel', x: o[i].x, y: o[i].y, cap: 'Klavier', mit: 'notenblatt', flagge: 'klavier_gespielt', braucht: ['gehoert:marsch', 'gehoert:walzer', 'gehoert:zuckerfee'],
+    sperrgrund: 'T|Ich würde dir gern etwas vorspielen. Aber noch ist die Zeit dafür nicht reif.',
+    raetsel: { passt: 'walzer', optionen: ['marsch', 'walzer', 'zuckerfee'], why: 'P|Vergleiche die Noten mit dem Klang. Summ die Melodie noch einmal und zähl mit, wie viele Schläge ein Takt hat!' },
+    nach: ['T|Richtig, das war der Blumenwalzer! Nun gehört das Blatt auf das Notenpult.'] };
+  zeigeRaum();
+});
+/* einen Gegenstand in die Hand nehmen (wählen): seit A17 öffnet ein Tipp in der Leiste die Ansicht, dort „In die Hand nehmen“ */
+async function nimm(page, g) {
+  await page.locator(`#inv [data-g="${g}"]`).click();
+  const k = page.locator('.ov2.ansicht [data-a="nehmen"]');
+  if (await k.count()) await k.click();
+  await expect(page.locator(`#inv [data-g="${g}"]`)).toHaveAttribute('aria-pressed', 'true');
+}
 const marktStand = (zusatz = {}) => stand({ raum: 'markt', pos: [60, 88], ...zusatz });
 
 test.describe('Markt: Zustand, Wissen und Hören', () => {
@@ -356,7 +374,7 @@ test.describe('Markt: Zustand, Wissen und Hören', () => {
     await expect(notiz(page)).toHaveCount(0); // erst nach dem Erzählen
     await spricht(page);
     await expect(notiz(page)).toBeVisible();
-    await expect(notiz(page)).toContainText('Melodie');
+    await expect(notiz(page)).toContainText(await page.evaluate(() => KATALOG.melodien.marsch.fundort)); // seit K20 mit dem Namen, den die Drehorgel nennt
     await expect(notiz(page)).toContainText('vom Weihnachtsmarkt');
     await expect(page.locator('#notizen')).toHaveAttribute('role', 'status'); // die Live-Region ist fest, nicht der Hinweis
     await expect(notiz(page)).toHaveClass(/gross/);
@@ -378,7 +396,7 @@ test.describe('Markt: Zustand, Wissen und Hören', () => {
     await ort(page, 'drehorgel').click();
     await spricht(page);
     expect(await page.evaluate(() => mu.src)).toBe(vorher);
-    await expect(notiz(page)).toContainText('Melodie');
+    await expect(notiz(page)).toContainText(await page.evaluate(() => KATALOG.melodien.marsch.fundort)); // seit K20 mit dem Namen, den die Drehorgel nennt
   });
 
   test('wird das Spiel mitten in der Erzählung verlassen, bleibt der Hörstand gespeichert und nichts stürzt ab', async ({ page }) => {
@@ -481,7 +499,7 @@ test.describe('Orte: Tastatur und Beschriftung', () => {
     await page.keyboard.press('Enter');
     await talk(page).waitFor();
     await spricht(page);
-    await expect(notiz(page)).toContainText('Melodie');
+    await expect(notiz(page)).toContainText(await page.evaluate(() => KATALOG.melodien.marsch.fundort)); // seit K20 mit dem Namen, den die Drehorgel nennt
     // nach der Antwort liegt der Fokus wieder auf einem Ort
     expect(await page.evaluate(() => !!document.activeElement.closest('#spl [data-id]'))).toBe(true);
     expect(fehler).toEqual([]);
@@ -670,8 +688,9 @@ test.describe('Notizbuch', () => {
     await nbk(page).click();
     await expect(reiter(page, 'melodien')).toContainText('(1)');
     const inh = nb(page).locator('[role="tabpanel"]');
-    await expect(inh).toContainText('Eine Melodie vom Weihnachtsmarkt');
-    await expect(inh).not.toContainText('Marsch'); // der Name steht erst nach dem Gespräch mit Tschaikowski
+    // seit K20 nennt die Drehorgel den Namen selbst (nennt:true); ohne nennt stünde „Eine Melodie …“ ohne Namen
+    const d = await page.evaluate(() => ({ nennt: RAEUME.markt.orte.find(o => o.id === 'drehorgel').nennt === true, m: KATALOG.melodien.marsch }));
+    await expect(inh).toContainText(d.nennt ? d.m.name : 'Eine Melodie ' + d.m.fundort);
     await expect(inh.locator('svg.noten')).toHaveCount(1);
     await expect(inh.locator('svg.noten ellipse')).toHaveCount(7);
     await expect(inh.locator('[data-clip="nk/marsch"]')).toHaveCount(1);
@@ -902,6 +921,8 @@ test.describe('Gespräche', () => {
   }
   /* Knoten des Gesprächs mit Tschaikowski laut Daten (die Texte ändern sich noch) */
   const knotenDaten = page => page.evaluate(() => RAEUME.arbeitszimmer.orte.find(o => o.id === 'tsch').knoten);
+  /* Zahl der sichtbaren Antworten im laufenden Knoten laut Daten */
+  const antwortZahl = page => page.evaluate(() => WELT.knoten(W.z, RAEUME, W.gespraech.ort, W.gespraech.knoten).optionen.length);
   /* Tschaikowski antippen und die Begrüßung wegklicken: die Antworten stehen da */
   async function beginne(page) {
     await ort(page, 'tsch').click();
@@ -918,22 +939,22 @@ test.describe('Gespräche', () => {
     await expect(sagt(page)).toContainText(text(k.hallo.lines[0]));
     await spricht(page);
     const da = await sichtbar(page, 'hallo');
-    await expect(antw(page)).toHaveCount(3);
-    expect(da.length).toBe(3);
-    for (let i = 0; i < 3; i++) await expect(antw(page).nth(i)).toHaveText(`${i + 1}. ${da[i].text}`);
-    await expect(antw(page).nth(2)).toHaveText('3. Ich schaue mich noch um.');
+    await expect(antw(page)).toHaveCount(await antwortZahl(page));
+    expect(da.length).toBeGreaterThanOrEqual(2);
+    for (let i = 0; i < da.length; i++) await expect(antw(page).nth(i)).toHaveText(`${i + 1}. ${da[i].text}`);
     await expect(beenden(page)).toBeVisible();
     await expect(page.locator('.antw')).toHaveAttribute('role', 'group');
     await expect(antw(page).first()).toBeFocused();
     await expect(page.locator('#p')).toHaveClass(/gesp/); // Antworten sitzen am unteren Rand wie die Sprechblasen
-    await antw(page).nth(0).click();
-    await expect(page.locator('.du')).toHaveText(da[0].text); // die gewählte Zeile bleibt kurz stehen
+    const zumLeben = da.findIndex(a => a.weiter === 'leben'); // die Antwort, die zum Lebenslauf führt (laut Daten)
+    await antw(page).nth(zumLeben).click();
+    await expect(page.locator('.du')).toHaveText(da[zumLeben].text); // die gewählte Zeile bleibt kurz stehen
     expect((await gespeichert(page)).flaggen.t_gruss).toBe(true); // die Wahl ist sofort gespeichert
     await talk(page).waitFor();
-    await expect(sagt(page)).toContainText('Wotkinsk');
+    await expect(sagt(page)).toContainText(text(k.leben.lines[0]));
     expect((await gespeichert(page)).flaggen['gelernt:lebenslauf']).toBeUndefined(); // erst nach dem Lesen
     await spricht(page);
-    await expect(notiz(page)).toContainText('Wotkinsk');
+    await expect(notiz(page)).toContainText(await page.evaluate(w => KATALOG.wissen[w].text, k.leben.wissen));
     expect((await gespeichert(page)).flaggen['gelernt:lebenslauf']).toBe(true);
     const leben = await sichtbar(page, 'leben');
     await expect(antw(page)).toHaveCount(leben.length);
@@ -970,7 +991,7 @@ test.describe('Gespräche', () => {
     await talk(page).waitFor();
     await expect(sagt(page)).toContainText(text((await knotenDaten(page)).wieder.lines[0]));
     await spricht(page);
-    await expect(antw(page)).toHaveCount(3);
+    await expect(antw(page)).toHaveCount(await antwortZahl(page));
   });
 
   test('die Taste 1 wählt die erste Antwort, Ziffern ohne Antwort und mit Strg tun nichts', async ({ page }) => {
@@ -980,20 +1001,22 @@ test.describe('Gespräche', () => {
     await page.keyboard.press('7');
     await page.keyboard.press('0');
     await page.keyboard.press('Control+1');
-    await expect(antw(page)).toHaveCount(3);
+    await expect(antw(page)).toHaveCount(await antwortZahl(page));
     expect(fehler).toEqual([]);
     await page.keyboard.press('1');
-    await expect(page.locator('.du')).toHaveText((await sichtbar(page, 'hallo'))[0].text);
+    const erste = (await sichtbar(page, 'hallo'))[0];
+    await expect(page.locator('.du')).toHaveText(erste.text);
     await talk(page).waitFor();
-    await expect(sagt(page)).toContainText('Wotkinsk');
+    await expect(sagt(page)).toContainText(text((await knotenDaten(page))[erste.weiter].lines[0]));
   });
 
-  test('die Taste 3 wählt „Ich schaue mich noch um.“ und beendet; doppeltes Drücken wählt nichts doppelt', async ({ page }) => {
+  test('die Ziffer der letzten Antwort („Ich schaue mich noch um.“) beendet; doppeltes Drücken wählt nichts doppelt', async ({ page }) => {
     const fehler = ohneFehler(page);
     await starte(page, zimmer());
     await beginne(page);
-    await page.keyboard.press('3');
-    await page.keyboard.press('3');
+    const n = String(await antwortZahl(page));
+    await page.keyboard.press(n);
+    await page.keyboard.press(n);
     await expect(page.locator('.antw')).toHaveCount(0);
     expect((await gespeichert(page)).flaggen.t_gruss).toBe(true);
     await expect(talk(page)).toHaveCount(0);
@@ -1015,7 +1038,7 @@ test.describe('Gespräche', () => {
     await ort(page, 'tsch').click();
     await talk(page).waitFor();
     await spricht(page);
-    await expect(antw(page)).toHaveCount(3);
+    await expect(antw(page)).toHaveCount(await antwortZahl(page));
     expect(fehler).toEqual([]);
   });
 
@@ -1051,7 +1074,7 @@ test.describe('Gespräche', () => {
     await starte(page, zimmer({ flaggen: { 'gelernt:lebenslauf': true, t_gruss: true } }));
     await page.evaluate(() => { W.busy = true; gespraech({ art: 'gespraech', ort: 'tsch', knoten: 'leben' }); });
     await talk(page).waitFor();
-    await expect(sagt(page)).toContainText('Wotkinsk');
+    await expect(sagt(page)).toContainText(text((await knotenDaten(page)).leben.verweis[0])); // schon gelesen: der kurze Verweis
     await spricht(page);
     await antw(page).first().waitFor();
     await expect(notiz(page)).toHaveCount(0); // kein zweites „Notiert“
@@ -1082,10 +1105,10 @@ test.describe('Gespräche', () => {
     await page.locator('.ov2.notizbuch .q').click();
     await page.keyboard.press('1');
     await page.keyboard.press('3');
-    await expect(antw(page)).toHaveCount(3);
+    await expect(antw(page)).toHaveCount(await antwortZahl(page));
     await page.keyboard.press('Escape'); // schließt nur das Notizbuch, beendet das Gespräch nicht
     await expect(page.locator('.ov2.notizbuch')).toHaveCount(0);
-    await expect(antw(page)).toHaveCount(3);
+    await expect(antw(page)).toHaveCount(await antwortZahl(page));
     expect((await gespeichert(page)).flaggen.t_gruss).toBeUndefined();
     await page.keyboard.press('2');
     await expect(page.locator('.du')).toHaveText((await sichtbar(page, 'hallo'))[1].text);
@@ -1133,12 +1156,13 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     await mitStand(page, welt);
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
+    await altesKlavier(page);
   }
   const klavierStand = (zusatz = {}) => stand({ raum: 'arbeitszimmer', pos: [26, 92], tasche: ['notenblatt'], flaggen: ALLE, ...zusatz });
   /* das Notenblatt in der Leiste wählen und das Klavier antippen */
   async function amKlavier(page, welt = klavierStand()) {
     await starte(page, welt);
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await passt(page).waitFor();
   }
@@ -1194,9 +1218,10 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     await page.reload();
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
+    await altesKlavier(page);
     // mit Blatt, aber eine Melodie fehlt: das tut der Kern, die Ansicht öffnet das Rätsel nicht von selbst
     await page.evaluate(() => { W.z.flaggen = { 'gehoert:marsch': true }; });
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await spricht(page);
     await expect(passt(page)).toHaveCount(0);
@@ -1280,12 +1305,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     const s = await gespeichert(page);
     expect(s.flaggen.klavier_gespielt).toBe(true);
     expect(s.erledigt['arbeitszimmer.klavier']).toBe(true);
-    // das Pult nimmt das Blatt nun an
-    await page.locator('#inv [data-g="notenblatt"]').click();
-    await ort(page, 'notenpult').click();
-    await spricht(page);
-    expect((await gespeichert(page)).blaetter).toContain('b1');
-    expect(fehler).toEqual([]);
+    expect(fehler).toEqual([]); // das Notenpult hat seit K20 einen eigenen Ablauf (Tests „Notenpult (A17a)“)
   });
 
   test('erst falsch, dann richtig, und beim ersten Versuch richtig: beide lösen, jeweils genau einmal', async ({ page }) => {
@@ -1318,7 +1338,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     for (let i = 0; i < 3; i++) {
       await page.locator('#zurueck').click();
       await expect(passt(page)).toHaveCount(0);
-      await page.locator('#inv [data-g="notenblatt"]').click();
+      await nimm(page, 'notenblatt');
       await ort(page, 'klavier').click();
       await passt(page).waitFor();
       expect(await reihe(page), `Durchgang ${i}`).toEqual(['nk/walzer', 'nk/zuckerfee', 'nk/marsch']);
@@ -1406,11 +1426,9 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     await nbk(page).click();
     await expect(nb(page)).toBeVisible();
     await expect(page.locator('.play')).toHaveAttribute('inert', '');
-    // ohne Namen für zwei der Melodien, mit Namen für die dritte
+    // die Titel so, wie das Notizbuch sie laut Daten zeigt (seit K20 kennt das Kind die Namen gehörter Melodien)
     const inh = nb(page).locator('[role="tabpanel"]');
-    await expect(inh).toContainText('Marsch');
-    await expect(inh).toContainText('Eine Melodie aus der Spieluhr');
-    await expect(inh).not.toContainText('Blumenwalzer');
+    for (const t of await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).melodien.map(m => m.titel))) await expect(inh).toContainText(t);
     for (const k of ['1', '2', '3']) await page.keyboard.press(k);
     await page.locator('.ov2.notizbuch .q').click();
     for (const k of ['1', '2', '3', 'Enter']) await page.keyboard.press(k);
@@ -1437,7 +1455,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     for (const k of ['1', '2', '3']) await page.keyboard.press(k);
     expect(await aktuellerKlang(page)).toBe(vorher);
     // erneut öffnen: eine Ziffer startet den Klang genau einmal (Zähler an Audio.play)
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await passt(page).waitFor();
     await page.evaluate(() => { window.__plays = 0; const o = mu.play.bind(mu); mu.play = () => { window.__plays++; return o(); }; });
@@ -1466,7 +1484,8 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     await page.reload();
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await altesKlavier(page);
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     const s = passt(page).locator('.blatt [data-clip="mel/walzer-summen"]');
     await expect(s).toHaveCount(1);
@@ -1483,7 +1502,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     const fehler = ohneFehler(page);
     await starte(page, klavierStand());
     await page.evaluate(() => { KATALOG.melodien.walzer.takt = 'kaputt'; });
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await passt(page).waitFor();
     await expect(passt(page).locator('svg.noten')).toHaveCount(0);
@@ -1496,7 +1515,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
   test('Namen in den Beschriftungen kommen nur als Text an: Tags in Melodiedaten laufen nicht', async ({ page }) => {
     await starte(page, klavierStand());
     await page.evaluate(() => { KATALOG.melodien.marsch.ausschnitt = 'nk/marsch"><img src=x onerror="window.__xss=1">'; });
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await passt(page).waitFor();
     await page.waitForTimeout(300);
@@ -1510,7 +1529,8 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     expect(await reihe(page)).toEqual(['nk/walzer', 'nk/zuckerfee', 'nk/marsch']);
     await page.evaluate(() => { Math.random = () => 0; startWelt(); });
     await page.locator('#sc').waitFor();
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await altesKlavier(page);
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await passt(page).waitFor();
     expect(await reihe(page)).toEqual(['nk/zuckerfee', 'nk/marsch', 'nk/walzer']);
@@ -1520,7 +1540,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     const fehler = ohneFehler(page);
     await starte(page, klavierStand());
     await page.evaluate(() => { delete KATALOG.melodien.walzer; });
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await talk(page).waitFor();
     await expect(passt(page)).toHaveCount(0);
@@ -1961,6 +1981,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
     const antw = page => page.locator('.antw .opt');
     test('Notenbild: der Name steht in der Beschriftung, wenn er bekannt ist, sonst nicht', async ({ page }) => {
       await starte(page, marktStand({ flaggen: { ...alles, 'kennt:walzer': undefined, 'kennt:zuckerfee': undefined } }));
+      await page.evaluate(() => { delete W.z.flaggen['kennt:walzer']; delete W.z.flaggen['kennt:zuckerfee']; }); // migriere ergänzt kennt zu jedem gehört; hier der Fall ohne Namen
       await nbk(page).click();
       const bilder = panelNb(page).locator('svg.noten');
       await expect(bilder.nth(0)).toHaveAttribute('aria-label', 'Notenbild Marsch im 4/4-Takt, 7 Noten');
@@ -2001,10 +2022,11 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
     await mitStand(page, welt);
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
+    await altesKlavier(page);
   }
   async function amKlavier(page, welt = klavierStand()) {
     await starte(page, welt);
-    await page.locator('#inv [data-g="notenblatt"]').click();
+    await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await passt(page).waitFor();
   }
@@ -2018,7 +2040,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await expect(nb(page)).toBeVisible();
       await expect(panelNb(page).locator('.mel')).toHaveCount(3);
       await expect(panelNb(page).locator('.mel svg.noten')).toHaveCount(3);
-      await expect(panelNb(page).locator('.mel b').first()).toContainText('Melodie');
+      await expect(panelNb(page).locator('.mel b').first()).toContainText(await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).melodien[0].titel));
       await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(0);
       await expect(panelNb(page)).not.toContainText('Anhören');
       await page.keyboard.press('Escape');
@@ -2031,7 +2053,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await expect(panelNb(page).locator('[data-clip^="nk/"]').first()).toHaveText(/Anhören/);
       await page.keyboard.press('Escape');
       // gelöst: auch dann wieder
-      await page.locator('#inv [data-g="notenblatt"]').click();
+      await nimm(page, 'notenblatt');
       await ort(page, 'klavier').click();
       await passt(page).waitFor();
       const reihe = await passt(page).locator('.kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
@@ -2065,7 +2087,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
         KATALOG.melodien.walzer.aehnlich = ['extra'];
         RAEUME.arbeitszimmer.orte.find(o => o.id === 'klavier').raetsel.optionen = ['walzer'];
       });
-      await page.locator('#inv [data-g="notenblatt"]').click();
+      await nimm(page, 'notenblatt');
       await ort(page, 'klavier').click();
       await passt(page).waitFor();
       const reihe = await passt(page).locator('.kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
@@ -2222,7 +2244,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
     });
     const zahl = page => page.evaluate(() => window.__kd.length);
     const oeffne = async page => {
-      await page.locator('#inv [data-g="notenblatt"]').click();
+      await nimm(page, 'notenblatt');
       await ort(page, 'klavier').click();
       await passt(page).waitFor();
     };
@@ -3240,32 +3262,8 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
     await expect(page.locator('#spl [data-id]').first()).toBeFocused();
   });
 
-  test.describe('Rätsel „Welches Stück passt?“ im kleinen Querformat (667×375)', () => {
-    test.use({ viewport: { width: 667, height: 375 } });
-    test('Leiste und Pip weichen der Frage, „Zurück zum Raum“ führt zurück, das Spiel geht weiter', async ({ page }) => {
-      const fehler = ohneFehler(page);
-      await mitStand(page, stand({ raum: 'arbeitszimmer', pos: [26, 92], tasche: ['notenblatt'], flaggen: { 'gehoert:marsch': true, 'gehoert:walzer': true, 'gehoert:zuckerfee': true } }));
-      await page.locator('#weltgo').click();
-      await page.locator('#sc').waitFor();
-      await page.locator('#inv [data-g="notenblatt"]').click();
-      await ort(page, 'klavier').click();
-      await page.locator('#p .passt').waitFor();
-      await expect(page.locator('#inv')).toBeHidden();
-      await expect(page.locator('#pip')).toBeHidden();
-      await expect(page.locator('#zurueck')).toBeVisible();
-      const m = await page.evaluate(() => ({ doc: document.documentElement.scrollHeight - document.documentElement.clientHeight, p: document.querySelector('#p').scrollHeight - document.querySelector('#p').clientHeight }));
-      expect(m.doc).toBeLessThanOrEqual(0);
-      expect(m.p).toBeLessThanOrEqual(1);
-      await page.locator('#zurueck').click();
-      await expect(page.locator('#inv')).toBeVisible();
-      await expect(page.locator('#pip')).toBeVisible();
-      await expect(page.locator('.world')).not.toHaveClass(/raetsel/);
-      await expect(ort(page, 'klavier')).toBeFocused();
-      await ort(page, 'tsch').click();
-      await talk(page).waitFor();
-      expect(fehler).toEqual([]);
-    });
-  });
+  /* „Welches Stück passt?“ im kleinen Querformat: seit K20 ersetzt durch den Ablauf am Notenpult im Querformat (Tests „Notenpult (A17a)“) */
+
 });
 
 /* ---------- Orte mit Tippfläche (A16a) ----------
@@ -3599,4 +3597,237 @@ test.describe('Maßstab je Raum (A16c)', () => {
       if (mehr) expect(ist, raum).toBeGreaterThan(ohne * 1.1); else expect(ist, raum).toBeLessThan(ohne * .95);
     }
   });
+});
+
+/* ---------- Notenpult: summen, vorspielen, benennen (A17a, K20) ----------
+   Alles aus den Daten: der Pult-Ort ist der Ort mit einem Rätsel benennen, Sätze und Antworten aus WELT.pult und WELT.benenne, Klänge aus KATALOG.
+   Die Klangdateien der Klangwerkstatt (audio/stuecke) fehlen noch im Projekt: die Wiedergabe fällt auf die bisherigen Klänge zurück. */
+const pultDaten = page => page.evaluate(() => {
+  const raum = Object.keys(RAEUME).find(r => RAEUME[r].orte.some(o => o.raetsel && o.raetsel.benennen));
+  const o = RAEUME[raum].orte.find(x => x.raetsel && x.raetsel.benennen);
+  return { raum, id: o.id, q: o.raetsel, nach: o.nach, blatt: o.blatt, braucht: o.braucht || [], leitet: o.leitet || null, mel: KATALOG.melodien };
+});
+const pult = page => page.locator('#p .pult');
+const pultSchritt = page => pult(page).getAttribute('data-schritt');
+/* Sätze im Pultfeld wegklicken, bis die Knöpfe des Schritts dastehen (oder das Pult zu ist) */
+async function pultWeiter(page) {
+  for (let i = 0; i < 40; i++) {
+    if (!(await pult(page).count())) return;
+    const nx = page.locator('#pnx');
+    if (await nx.count()) { await nx.click(); await page.waitForTimeout(40); continue; }
+    if (await page.locator('#pknoepfe [data-p]').count()) return;
+    await page.waitForTimeout(40);
+  }
+}
+const pultText = page => page.locator('#pfeld .say').evaluate(e => e.lastChild.textContent);
+const zeileText = l => l.slice(l.indexOf('|') + 1);
+
+test.describe('Notenpult (A17a)', () => {
+  /* im Raum des Pults, mit dem ganzen Blatt, Tschaikowski hat es gesehen (die Flaggen aus braucht und leitet.wenn) */
+  async function amPult(page, flaggen = {}, ton = false) {
+    await page.goto('/index.html');
+    const d = await pultDaten(page);
+    const f = { ...ANFANG, zehn_uhr: true, ...Object.fromEntries([...d.braucht, ...((d.leitet && d.leitet.wenn) || [])].map(x => [x, true])), ...flaggen };
+    const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], d.raum);
+    await page.evaluate(([w, m]) => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: m, welt: w })); }, [stand({ raum: d.raum, pos, tasche: ['karte', 'notenblatt'], flaggen: f }), !ton]);
+    await page.reload();
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.waitForTimeout(450);
+    return d;
+  }
+  async function oeffnen(page, d) { await ort(page, d.id).click(); await pult(page).waitFor(); }
+  const quellenEnden = (page, pfad) => expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(pfad);
+
+  test('mit dem ganzen Blatt, bevor Tschaikowski es gesehen hat, führt das Pult in sein Gespräch; die Figur geht zu ihm', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.goto('/index.html');
+    const d = await pultDaten(page);
+    expect(d.leitet).toBeTruthy();
+    await mitStand(page, stand({ raum: d.raum, pos: await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], d.raum), tasche: ['karte', 'notenblatt'], flaggen: { ...ANFANG, zehn_uhr: true, ...Object.fromEntries(d.leitet.wenn.map(x => [x, true])) } }));
+    await page.evaluate(() => { const w = JSON.parse(localStorage.getItem('nuss-v2')); for (const f of ['tsch_blatt1']) delete w.welt.flaggen[f]; localStorage.setItem('nuss-v2', JSON.stringify(w)); });
+    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await page.waitForTimeout(450);
+    if (await page.evaluate(n => (n || []).some(f => W.z.flaggen[f]), d.leitet.nicht)) test.skip(true, 'migriere setzt die Flagge schon');
+    await ort(page, d.id).click();
+    await talk(page).waitFor();
+    expect(await page.evaluate(() => [W.gespraech.ort, W.gespraech.knoten])).toEqual([d.leitet.ort, d.leitet.knoten]);
+    const ziel = await page.evaluate(i => { const o = RAEUME[W.z.raum].orte.find(x => x.id === i); return naechster(RAEUME[W.z.raum].weg, [o.x, o.y]).x; }, d.leitet.ort);
+    expect((await page.evaluate(() => W.z.pos))[0]).toBeCloseTo(ziel, 0); // die Figur steht beim Gesprächspartner
+    await bisAntworten(page);
+    await waehleAntwort(page);
+    await expect.poll(() => page.evaluate(() => !W.busy)).toBe(true);
+    await oeffnen(page, d); // jetzt öffnet das Pult den Ablauf
+    expect(fehler).toEqual([]);
+  });
+
+  test('Ablauf: Summen, Vorspielen, Frage mit den bekannten Namen, „noch einmal“ und „weiß ich noch nicht“; Notenbild groß und ohne Namen', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const d = await amPult(page, { 'kennt:marsch': true, 'gehoert:marsch': true });
+    await oeffnen(page, d);
+    await expect(page.locator('.world')).toHaveClass(/raetsel/);
+    expect(await pultSchritt(page)).toBe('summen');
+    expect(await pultText(page)).toBe(zeileText(d.q.summen[0]));
+    const bild = pult(page).locator('.pblatt svg.noten');
+    await expect(bild).toHaveCount(1);
+    expect(await bild.getAttribute('aria-label')).not.toContain(d.mel[d.q.benennen].name);
+    expect((await bild.boundingBox()).height).toBeGreaterThanOrEqual(100);
+    await pultWeiter(page);
+    await expect(page.locator('[data-p="summen"]')).toBeVisible();
+    await page.locator('[data-p="weiter"]').click();
+    expect(await pultSchritt(page)).toBe('vorspielen');
+    await pultWeiter(page);
+    await page.locator('#pknoepfe [data-p]').first().click();
+    expect(await pultSchritt(page)).toBe('frage');
+    await pultWeiter(page);
+    const p = await page.evaluate(id => WELT.pult(W.z, RAEUME, id, KATALOG), d.id);
+    await expect(page.locator('#pknoepfe [data-p]')).toHaveCount(p.frage.optionen.length);
+    for (const [i, o] of p.frage.optionen.entries()) await expect(page.locator('#pknoepfe [data-p]').nth(i)).toHaveText(`${i + 1}. ${o.text}`);
+    expect(p.frage.optionen.map(o => o.id)).not.toContain(d.q.benennen); // der gesuchte Name ist noch unbekannt
+    await page.locator('[data-p="nochmal"]').click();
+    expect(await pultText(page)).toBe(zeileText(d.q.nochmal.lines[0]));
+    await pultWeiter(page);
+    await expect(page.locator('#pknoepfe [data-p]')).toHaveCount(p.frage.optionen.length); // die Frage wieder
+    await page.locator('[data-p="spaeter"]').click();
+    expect(await pultText(page)).toBe(zeileText(d.q.spaeter.lines[0]));
+    await pultWeiter(page);
+    await expect(pult(page)).toHaveCount(0);
+    await expect(page.locator('.world')).not.toHaveClass(/raetsel/);
+    const s = await gespeichert(page);
+    expect(s.blaetter).not.toContain(d.blatt);
+    expect(s.erledigt[d.raum + '.' + d.id]).toBeFalsy();
+    await oeffnen(page, d); // der nächste Tipp beginnt wieder beim Summen
+    expect(await pultSchritt(page)).toBe('summen');
+    expect(fehler).toEqual([]);
+  });
+
+  test('falsche Antwort: das genannte Stück zum Vergleich, ohne Tadel, dann wieder die Frage; nichts gelöst', async ({ page }) => {
+    const d = await amPult(page, { 'kennt:marsch': true, 'gehoert:marsch': true });
+    const anders = await page.evaluate(m => Object.keys(KATALOG.melodien).find(x => x !== m && W.z.flaggen['kennt:' + x]), d.q.benennen);
+    expect(anders).toBeTruthy();
+    await oeffnen(page, d);
+    await pultWeiter(page); await page.locator('[data-p="weiter"]').click(); await pultWeiter(page); await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page);
+    await page.locator(`[data-p="${anders}"]`).click();
+    const erwartet = d.q.vergleich && d.q.vergleich[anders] ? d.q.vergleich[anders] : d.q.falsch;
+    expect(await pultText(page)).toBe(zeileText(erwartet[0]));
+    await pultWeiter(page);
+    await page.locator('#pknoepfe [data-p]').first().click(); // Weiter zur Frage
+    await pultWeiter(page);
+    await expect(page.locator(`[data-p="${anders}"]`)).toBeVisible();
+    expect((await gespeichert(page)).blaetter).not.toContain(d.blatt);
+  });
+
+  test('richtige Antwort: Lob, Wissen notiert, das Blatt liegt sichtbar auf dem Pult, das Ziel ist erreicht', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const d = await amPult(page, { ['kennt:' + 'walzer']: true });
+    await page.evaluate(m => { W.z.flaggen['kennt:' + m] = true; }, d.q.benennen);
+    await oeffnen(page, d);
+    await pultWeiter(page); await page.locator('[data-p="weiter"]').click(); await pultWeiter(page); await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page);
+    await page.locator(`[data-p="${d.q.benennen}"]`).click();
+    expect(await pultText(page)).toBe(zeileText(d.nach[0]));
+    await pultWeiter(page);
+    await expect(pult(page)).toHaveCount(0);
+    await expect(notiz(page)).toContainText(await page.evaluate(w => KATALOG.wissen[w].text, d.q.wissen));
+    await expect(page.locator(`#spl [data-id="${d.id}"] .aufpult`)).toHaveCount(1);
+    await spricht(page); // die Schlusszeilen
+    const s = await gespeichert(page);
+    expect(s.blaetter).toContain(d.blatt);
+    expect(s.flaggen['gelernt:' + d.q.wissen]).toBe(true);
+    expect(await page.evaluate(() => ZIEL(W.z))).toBe(true);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Abbruch in jedem Schritt (Escape oder „Zurück zum Raum“): nichts geht verloren, das Spiel ist frei', async ({ page }) => {
+    const d = await amPult(page, { 'kennt:marsch': true });
+    const vorher = await page.evaluate(() => JSON.stringify({ f: W.z.flaggen, b: W.z.blaetter, e: W.z.erledigt, t: W.z.tasche }));
+    const bis = async n => { await oeffnen(page, d); if (n >= 1) { await pultWeiter(page); await page.locator('[data-p="weiter"]').click(); } if (n >= 2) { await pultWeiter(page); await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page); } };
+    for (const n of [0, 1, 2]) for (const wie of ['escape', 'zurueck']) {
+      await bis(n);
+      if (wie === 'escape') await page.keyboard.press('Escape'); else await page.locator('#zurueck').click();
+      await expect(pult(page), `${n} ${wie}`).toHaveCount(0);
+      await expect(page.locator('.world')).not.toHaveClass(/raetsel/);
+      expect(await page.evaluate(() => W.busy)).toBe(false);
+      expect(await page.evaluate(() => JSON.stringify({ f: W.z.flaggen, b: W.z.blaetter, e: W.z.erledigt, t: W.z.tasche }))).toBe(vorher);
+    }
+  });
+
+  test('Klänge: fehlt die Fassung der Klangwerkstatt, kommt ohne Hänger der bisherige Klang; liegt sie da, spielt sie', async ({ page }) => {
+    const d = await amPult(page, {}, true);
+    const m = d.mel[d.q.benennen];
+    await oeffnen(page, d);
+    await pultWeiter(page);
+    await page.locator('[data-p="summen"]').click();
+    await quellenEnden(page, 'audio/' + m.ausschnitt + '.mp3'); // Summen-Fassung und Summen-Datei fehlen: der Ausschnitt
+    await page.locator('[data-p="weiter"]').click(); await pultWeiter(page);
+    await quellenEnden(page, 'audio/' + m.ausschnitt + '.mp3');
+    // jetzt liegen die Fassungen da
+    await page.route(/\/audio\/stuecke\/.*\.mp3/, r => r.fulfill({ path: require('path').join(__dirname, '../../audio/nk/walzer.mp3'), contentType: 'audio/mpeg' }));
+    await page.locator('#zurueck').click();
+    await oeffnen(page, d); await pultWeiter(page);
+    await page.locator('[data-p="summen"]').click();
+    await quellenEnden(page, m.klang.summen);
+    await page.locator('[data-p="weiter"]').click(); await pultWeiter(page);
+    await quellenEnden(page, m.klang.klavier);
+  });
+
+  test('Ton aus: kein Klang, ein dezenter Hinweis auf den Ton-Knopf, das Notenbild bleibt', async ({ page }) => {
+    const d = await amPult(page);
+    const vorher = await page.evaluate(() => mu.src);
+    await oeffnen(page, d);
+    await expect(pult(page).locator('.pton')).toBeVisible();
+    await pultWeiter(page);
+    await page.locator('[data-p="summen"]').click();
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => mu.src)).toBe(vorher);
+    await expect(pult(page)).not.toHaveClass(/klingt/);
+  });
+
+  test('Nachhören: während der Frage spielt das Notizbuch die gehörten Melodien', async ({ page }) => {
+    const d = await amPult(page, { 'kennt:marsch': true, 'gehoert:marsch': true });
+    expect(d.q.nachhoeren).toBe(true);
+    await oeffnen(page, d);
+    await pultWeiter(page); await page.locator('[data-p="weiter"]').click(); await pultWeiter(page); await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page);
+    await page.locator('#nbbtn').click();
+    await expect(page.locator('.ov2.notizbuch [data-clip="' + d.mel.marsch.ausschnitt + '"]')).toHaveCount(1);
+  });
+
+  test('Klavier: vor der Lösung verweist es aufs Pult (ohne Klang), nach der Lösung spielt es die Melodie noch einmal', async ({ page }) => {
+    const d = await amPult(page, {}, true);
+    const k = await page.evaluate(() => RAEUME.arbeitszimmer.orte.find(o => o.id === 'klavier'));
+    const spielt = k.reaktionen.find(r => r.spielt);
+    const vorher = await page.evaluate(() => mu.src);
+    await ort(page, 'klavier').click();
+    await spricht(page);
+    expect(await page.evaluate(() => mu.src)).toBe(vorher);
+    await page.evaluate(w => { for (const f of w) W.z.flaggen[f] = true; }, spielt.wenn);
+    await ort(page, 'klavier').click();
+    await spricht(page);
+    await quellenEnden(page, 'audio/' + d.mel[spielt.spielt].ausschnitt + '.mp3');
+  });
+
+  for (const [b, h] of [[1100, 700], [750, 342], [390, 664], [320, 568], [667, 375]]) {
+    test(`Darstellung ${b}×${h}: in jedem Schritt alles im Bild, Knöpfe mindestens 44 px, das Notenbild lesbar`, async ({ page }) => {
+      await page.setViewportSize({ width: b, height: h });
+      const d = await amPult(page, { 'kennt:marsch': true, 'gehoert:marsch': true });
+      if (await page.locator('#anyway').isVisible()) await page.click('#anyway');
+      await oeffnen(page, d);
+      const pruefe = async wann => {
+        const m = await page.evaluate(() => {
+          const r = e => e.getBoundingClientRect(), p = document.querySelector('#p');
+          return { doc: document.documentElement.scrollHeight - document.documentElement.clientHeight, p: r(p),
+            k: [...document.querySelectorAll('#p button')].filter(x => x.offsetParent).map(x => ({ t: x.textContent.slice(0, 20), ...JSON.parse(JSON.stringify(r(x))) })),
+            bild: r(document.querySelector('.pblatt svg')) };
+        });
+        expect(m.doc, wann).toBeLessThanOrEqual(0);
+        for (const k of m.k) { expect(k.height, `${wann}: ${k.t}`).toBeGreaterThanOrEqual(44); expect(k.right, `${wann}: ${k.t}`).toBeLessThanOrEqual(b + .5); }
+        expect(m.bild.height, wann).toBeGreaterThanOrEqual(60);
+        // alles erreichbar: im Feld sichtbar oder durch Rollen im Feld
+        const unten = await page.evaluate(() => { const p = document.querySelector('#p'); p.scrollTop = p.scrollHeight; const l = [...p.querySelectorAll('button')].filter(x => x.offsetParent).pop(); return l ? l.getBoundingClientRect().bottom - p.getBoundingClientRect().bottom : 0; });
+        expect(unten, wann).toBeLessThanOrEqual(1);
+      };
+      await pruefe('summen');
+      await pultWeiter(page); await pruefe('summen-knoepfe');
+      await page.locator('[data-p="weiter"]').click(); await pultWeiter(page); await pruefe('vorspielen');
+      await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page); await pruefe('frage');
+    });
+  }
 });

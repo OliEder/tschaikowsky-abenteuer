@@ -508,3 +508,24 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
       assert.ok(von>=0&&bis<=160,id+'.'+e+': '+von.toFixed(1)+' bis '+bis.toFixed(1))}
   });
 }
+
+/* ---------- Klänge mit Rückfall (A17a) ---------- */
+{
+  const{klangQuellen}=require('../ansicht.js');
+  const{KATALOG}=require('../raeume.js');
+  test('klangQuellen: erst die Fassung der Klangwerkstatt, dann die bisherigen Klänge (beim Summen die Summen-Datei, dann der Ausschnitt)',()=>{
+    const m={ausschnitt:'nk/walzer',summen:'mel/walzer-summen',klang:{summen:'audio/stuecke/walzer/walzer-summen-38-60.mp3',klavier:'audio/stuecke/walzer/walzer-klavier-34-60.mp3'}};
+    assert.deepEqual(klangQuellen(m,'summen'),['audio/stuecke/walzer/walzer-summen-38-60.mp3','audio/mel/walzer-summen.mp3','audio/nk/walzer.mp3']);
+    assert.deepEqual(klangQuellen(m,'klavier'),['audio/stuecke/walzer/walzer-klavier-34-60.mp3','audio/nk/walzer.mp3']);
+    assert.deepEqual(klangQuellen({...m,klang:null},'klavier'),['audio/nk/walzer.mp3']);
+    assert.deepEqual(klangQuellen({ausschnitt:'nk/x'},'spieluhr'),['audio/nk/x.mp3']);
+    assert.deepEqual(klangQuellen(null,'summen'),[]);
+    assert.deepEqual(klangQuellen({klang:{klavier:'audio/a.mp3'},ausschnitt:'a'},'klavier'),['audio/a.mp3']); // keine doppelten Quellen
+  });
+  test('klangQuellen: jede Melodie des Katalogs hat für summen und klavier mindestens einen Klang, der im Projekt liegt',()=>{
+    const fs=require('node:fs'),path=require('node:path');
+    for(const[id,m]of Object.entries(KATALOG.melodien))for(const f of['summen','klavier']){
+      const q=klangQuellen(m,f);assert.ok(q.length,id);
+      assert.ok(q.some(x=>fs.existsSync(path.join(__dirname,'..',x))),id+' '+f+': keine Quelle vorhanden')}
+  });
+}
