@@ -459,11 +459,11 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
     for(const[w,h]of[[320,568],[390,300],[750,300],[430,270],[200,120]])assert.ok(tippMass(w,h)*Math.min(w/160,h/100)>=44-1e-9,w+'×'+h);
     for(const[w,h]of[[0,0],[NaN,100],[-5,10]])nah(tippMass(w,h),18); // ausgeblendet oder kaputt: das Grundmaß
   });
-  test('capAnker: Beschriftungen am Rand rücken zur Mitte (höchstens 7 Einheiten), in der Mitte bleiben sie zentriert',()=>{
+  test('capAnker: Beschriftungen am Rand rücken zur Mitte (höchstens 12 Einheiten, seit A19), in der Mitte bleiben sie zentriert',()=>{
     assert.deepEqual(capAnker(80,'Garderobe'),['middle',0]);
     const[a,dx]=capAnker(21,'Hinaus auf die Straße');assert.equal(a,'middle');assert.ok(dx>0&&21+dx-21*1.15>=1-1e-9,'beginnt im Bild: '+dx);
     const[,ex]=capAnker(142,'Zurück in die Stadt');assert.ok(ex<0&&142+ex+19*1.15<=159+1e-9,'endet im Bild: '+ex);
-    for(const x of[0,3,8,152,157,160]){const[an,d]=capAnker(x,'Ein sehr langer Name für einen Ort');assert.equal(an,'middle');assert.ok(Math.abs(d)<=7,x+': '+d)}
+    for(const x of[0,3,8,152,157,160]){const[an,d]=capAnker(x,'Ein sehr langer Name für einen Ort');assert.equal(an,'middle');assert.ok(Math.abs(d)<=12,x+': '+d)}
   });
 }
 
@@ -573,4 +573,22 @@ test('nebenFigur: passt die Seite nicht ins Bild, die andere; nie außerhalb der
   nah(m.x,18);assert.equal(m.figurLinks,true);
   const k=nebenFigur([[40,90],[60,90]],10,[50,86],30); // beide Seiten zu weit: an den Rand der Laufbahn
   assert.ok(k.x>=40&&k.x<=60);
+});
+
+test('beschriftung: Türen und Ausgänge nennen, wohin sie führen; sonst cap',()=>{
+  const{beschriftung}=require('../ansicht.js');
+  assert.equal(beschriftung({cap:'Rundbogentür',fuehrt:'Probensaal'}),'Tür zum Probensaal');
+  assert.equal(beschriftung({cap:'Schmale Tür',fuehrt:'Bühne'}),'Tür zur Bühne');
+  assert.equal(beschriftung({cap:'Wegweiser',darstellung:'karte',fuehrt:'Stadt'}),'Weg zur Stadt');
+  assert.equal(beschriftung({cap:'Zurück',darstellung:'platz',fuehrt:'Büro'}),'Weg zum Büro');
+  assert.equal(beschriftung({cap:'Kalender'}),'Kalender');
+  assert.equal(beschriftung({cap:'X',fuehrt:'  '}),'X');
+});
+
+test('capZeilen: Türen zweizeilig, lange Ziele umbrochen, andere Orte einzeilig',()=>{
+  const{capZeilen}=require('../ansicht.js');
+  assert.deepEqual(capZeilen({cap:'Rundbogentür',fuehrt:'Probensaal'}),['Tür zum','Probensaal']);
+  assert.deepEqual(capZeilen({cap:'Eingangstür',fuehrt:'Platz vor dem Theater'}),['Tür zum','Platz vor dem','Theater']);
+  assert.deepEqual(capZeilen({cap:'Kalender'}),['Kalender']);
+  for(const l of capZeilen({fuehrt:'Ein sehr langer Name für einen Ort'}).slice(1))assert.ok(l.length<=13||!l.includes(' '),l);
 });

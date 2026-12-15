@@ -163,8 +163,9 @@
    Mit dem Schalter „Tippstellen zeigen“ (#sc.zeigen) Ringe, Symbole und Beschriftungen wie früher. */
 .welt #sc .sp .treffer{fill:transparent;stroke:none}
 .welt #sc .sp:focus,.welt #sc .sp:focus-visible{outline:none}
-.welt #sc .sp .cap{opacity:0}
-.welt #sc .sp:focus-visible .cap,.welt #sc.zeigen .sp .cap{opacity:1}
+/* verborgen auch ohne Platz (display): sonst zählte die Beschriftung zur Fläche des Orts, und seine Mitte läge neben der Tippstelle */
+.welt #sc .sp .cap{opacity:0;display:none}
+.welt #sc .sp:focus-visible .cap,.welt #sc.zeigen .sp .cap{opacity:1;display:inline}
 .welt #sc .sp:focus-visible .treffer{stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 .6px #000)}
 .welt #sc.zeigen .sp:not(.fig):not(.versteck):focus-visible .treffer{stroke:none} /* dort zeigt der Ring den Fokus */
 .welt .schimmer{fill:#ffffff55;stroke:#fff;stroke-width:.7;pointer-events:none;transform-box:fill-box;transform-origin:center}

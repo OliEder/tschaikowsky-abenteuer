@@ -4304,3 +4304,67 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
     expect(fehler).toEqual([]);
   });
 });
+
+test.describe('Türen und Beschriftung (A19a)', () => {
+  /* alle Räume, im Foyer nach der Szene (pip_da), mit allen Vorwissen-Flaggen, damit die Türen sichtbar sind */
+  async function imRaum(page, raum) {
+    const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
+    await mitStand(page, stand({ raum, pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await klickSchutzVorbei(page);
+  }
+  test('jede Tür und jeder Ausgang mit fuehrt: aria-label und Beschriftung nennen, wohin; mit „Tippstellen zeigen“ sichtbar', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitStand(page, null);
+    const raeume = await page.evaluate(() => Object.keys(RAEUME).filter(r => RAEUME[r].orte.some(o => o.fuehrt)));
+    expect(raeume.length).toBeGreaterThanOrEqual(5);
+    let geprueft = 0;
+    for (const raum of raeume) {
+      await imRaum(page, raum);
+      const orte = await page.evaluate(() => RAEUME[W.z.raum].orte.filter(o => o.fuehrt && WELT.sichtbar(W.z, o)).map(o => ({ id: o.id, fuehrt: o.fuehrt, soll: beschriftung(o) })));
+      for (const o of orte) {
+        const g = ort(page, o.id);
+        await expect(g).toHaveAttribute('aria-label', o.soll);
+        expect(o.soll, `${raum}.${o.id}`).toContain(o.fuehrt);
+        expect(o.soll).toMatch(/^(Tür|Weg) (zum|zur) /);
+        expect(await g.locator('.cap tspan').evaluateAll(t => t.map(x => x.textContent).join(' ')), `${raum}.${o.id}`).toBe(o.soll);
+        geprueft++;
+      }
+      // mit dem Schalter sind die Beschriftungen zu sehen
+      await page.locator('#tipps').click();
+      for (const o of orte) {
+        expect(await ort(page, o.id).locator('.cap').evaluate(e => +getComputedStyle(e).opacity), `${raum}.${o.id}`).toBeGreaterThan(0.5);
+        // die Beschriftung liegt ganz im Bild (umbrochen und zur Mitte gerückt)
+        const b = await ort(page, o.id).locator('.cap').evaluate(e => { const r = e.getBoundingClientRect(), sc = document.querySelector('#sc image').getBoundingClientRect(); return { l: r.left - sc.left, r: sc.right - r.right, w: r.width }; });
+        expect(b.w, `${raum}.${o.id} sichtbar`).toBeGreaterThan(0);
+        expect(Math.min(b.l, b.r), `${raum}.${o.id} im Bild`).toBeGreaterThanOrEqual(-2);
+      }
+      await page.locator('#tipps').click();
+    }
+    expect(geprueft).toBeGreaterThanOrEqual(10);
+    expect(fehler).toEqual([]);
+  });
+
+  test('die Fläche einer Tür löst die Tür aus (andere Orte gehen vor), in jedem Raum', async ({ page }) => {
+    test.setTimeout(120000);
+    await mitStand(page, null);
+    const raeume = await page.evaluate(() => Object.keys(RAEUME).filter(r => RAEUME[r].orte.some(o => o.fuehrt && Array.isArray(o.flaeche))));
+    let getroffen = 0;
+    for (const raum of raeume) {
+      await imRaum(page, raum);
+      await page.evaluate(() => { window.__tipps = []; window.tippe = (id, laufen, stelle) => { window.__tipps.push(id); }; });
+      const tueren = await page.evaluate(() => RAEUME[W.z.raum].orte.filter(o => o.fuehrt && Array.isArray(o.flaeche) && WELT.sichtbar(W.z, o)).map(o => ({ id: o.id, flaeche: o.flaeche })));
+      for (const t of tueren) for (const [x1, y1, x2, y2] of t.flaeche) {
+        const s = await bildschirm(page, [(x1 + x2) / 2, (y1 + y2) / 2]);
+        const was = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && (e.closest('[data-fl]') ? e.closest('[data-fl]').dataset.fl : e.closest('[data-id]') ? e.closest('[data-id]').dataset.id : null); }, [s.x, s.y]);
+        if (was !== t.id) continue; // ein anderer Ort liegt darüber und geht vor, oder die Stelle liegt außerhalb des Bilds
+        await page.mouse.click(s.x, s.y);
+        expect(await page.evaluate(() => window.__tipps.at(-1)), `${raum}.${t.id}`).toBe(t.id);
+        await klickSchutzVorbei(page);
+        getroffen++;
+      }
+    }
+    expect(getroffen).toBeGreaterThanOrEqual(10);
+  });
+});

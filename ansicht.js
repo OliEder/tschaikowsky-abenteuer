@@ -373,9 +373,23 @@ function tippMass(breite,hoehe){
 let tipp=TIPP_MIN; // aktuelles Maß, gesetzt in zeichneOrte
 /* Beschriftung am Rand: zur Bildmitte verschoben statt abgeschnitten (Text etwa 2,3 Einheiten je Zeichen). Höchstens CAP_VERSATZ, damit die Mitte
    des ganzen Orts (Tippfläche und Beschriftung) in der Tippfläche bleibt: Wer auf die Mitte eines Orts tippt, trifft ihn. */
-const CAP_VERSATZ=7;
+const CAP_VERSATZ=12; // seit A19 12 (vorher 7): Türbeschriftungen stehen in kurzen Zeilen und dürfen weiter zur Mitte rücken
 const capAnker=(x,text)=>{const h=String(text).length*1.15,d=x-h<1?1-(x-h):x+h>159?159-(x+h):0;return['middle',Math.max(-CAP_VERSATZ,Math.min(CAP_VERSATZ,d))]};
-const capSvg=(o,y)=>{const[a,dx]=capAnker(o.x,o.cap);return `<text class="cap" x="${dx.toFixed(1)}" y="${y}" text-anchor="${a}">${esc(o.cap)}</text>`};
+/* Beschriftung eines Orts (A19): Türen und Ausgänge nennen, wohin sie führen (fuehrt, K22), zum Beispiel „Tür zum Probensaal“, „Weg zur Stadt“;
+   sonst die Beschriftung der Daten (cap). Gilt für den Fokus, den Schalter „Tippstellen zeigen“ und das aria-label. (rein, in Node testbar) */
+const WEIBLICH=/(e|Stadt|Straße|Halle|Bühne)$/;
+function beschriftung(o){
+  if(!o||typeof o.fuehrt!=='string'||!o.fuehrt.trim())return o&&o.cap||'';
+  const f=o.fuehrt.trim(),art=o.darstellung==='karte'||o.darstellung==='platz'?'Weg':'Tür';
+  return `${art} ${WEIBLICH.test(f.split(' ')[0])?'zur':'zum'} ${f}`}
+/* Zeilen einer Beschriftung: Türen zweizeilig („Tür zum“ / Ziel), ein langes Ziel nach Wörtern umbrochen (höchstens etwa 13 Zeichen je Zeile) */
+function capZeilen(o){
+  const t=beschriftung(o);if(!o||!o.fuehrt||!o.fuehrt.trim())return[t];
+  const w=t.split(' '),z=[w.slice(0,2).join(' ')];let akt='';
+  for(const x of w.slice(2)){if(akt&&(akt+' '+x).length>13){z.push(akt);akt=x}else akt=akt?akt+' '+x:x}
+  if(akt)z.push(akt);return z}
+const capSvg=(o,y)=>{const z=capZeilen(o),[a,dx]=capAnker(o.x,z.reduce((m,l)=>l.length>m.length?l:m,''));
+  return `<text class="cap" x="${dx.toFixed(1)}" y="${y}" text-anchor="${a}">${z.map((l,i)=>`<tspan x="${dx.toFixed(1)}"${i?' dy="4.2"':''}>${esc(l)}</tspan>`).join('')}</text>`};
 /* Auftritte in Gesprächen: Erreicht das Gespräch dieses Orts den Knoten, blendet die Figur aus (fort) und Pip erscheint neben dem Kind (pip).
    Anfangsszene: Tschaikowski eilt davon, das Kind stolpert über Pip (die Flagge pip_da kommt erst mit der letzten Antwort). */
 const AUFTRITT={'foyer.tsch_anfang':{knoten:'stolpern',fort:true,pip:true}};
@@ -412,7 +426,7 @@ function zeichneOrte(){
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
-    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(beschriftung(o))}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
   sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ausrichtung der Szene (A18): auf dem Telefon quer links (rechts bleibt der Streifen für das Gesprächsfeld), hoch oben (das Feld liegt darunter), sonst mittig.
    Dazu zwei Maße für welt.css: --frei (Breite rechts neben der Szene) und --szeneh (Höhe der Szene). Die Tippflächen folgen von selbst (getScreenCTM). */
@@ -1097,4 +1111,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
