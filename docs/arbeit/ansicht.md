@@ -1,8 +1,8 @@
 # Strang ansicht
 
-Stand (2026-12-15): Aufgaben A0 bis A13, A10, A15 bis A18 sind erledigt und liegen auf `strang/ansicht`; der Stand bis 579b8f5 (A18 Punkte 1, 2, 5 und K22a) ist in `main` und als erste Testversion veröffentlicht. Der Strang enthält `strang/kern` bis K22a (1bb097b, mit den Klangdateien aus `strang/medien` 0538ae0). Meine Dateien: Tabelle in `AGENTS.md` (dazu `tests/e2e/akt1.spec.js` und `tests/e2e/mobil.spec.js`, siehe Wünsche). Entwürfe: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md`, `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`.
+Stand (2026-12-15): Aufgaben A0 bis A13, A10, A15 bis A19 sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `main` (553c097, Version 13), `strang/kern` bis K22c (39d1c87) und `strang/medien` (2f5825a, Zeiten). K23 (Tasche und Hand) kommt mit A20. Meine Dateien: Tabelle in `AGENTS.md`.
 
-Tests nach A18: `npm test` 918 grün. Browser: zusammen 288 grün (Laufzeit etwa 4,5 Minuten); `mobil.spec.js` auch mit `--browser=webkit` grün. Ein echtes iPhone oder iPad: noch nicht.
+Tests nach A19: `npm test` 962 grün. Browser: zusammen 319 grün (Laufzeit etwa 5 Minuten); `mobil.spec.js` und die Tests der mitlaufenden Noten auch mit `--browser=webkit` grün. Ein echtes iPhone oder iPad: noch nicht.
 
 ## Erledigt
 | Aufgabe | Commit | Inhalt |
@@ -27,6 +27,7 @@ Tests nach A18: `npm test` 918 grün. Browser: zusammen 288 grün (Laufzeit etwa
 | A17b | 8536e18 | Gegenstände ansehen (`WELT.gegenstand`), Notenbild mit Schlüssel, Taktstrichen, Schlussstrich und Risskanten, „In die Hand nehmen“; Doppelklick-Schutz lässt Tastatur-Klicks durch |
 | A17c | 3ac8ce1 | Notenblatt zusammensetzen (`WELT.auslage`, `lageRichtig`, `zusammensetzen`): Ziehen, Antippen, Tastatur, Prüfung nach jedem Zug; Durchspiel auf dem neuen Weg; Mutationen A17 27 von 27 (nach drei geschärften Tests) |
 | A18 | 01f6a57, d347ebc, 579b8f5, 1963899, 7b255d6, 959fc08, 1dddd3e, 8b203aa | Wer spricht, ist einmal zu sehen (keine große Figur, die Raumfigur bzw. Pip leuchtet); das Kind hält neben der Figur; geführte Anfangsszene ohne Beenden; Merge K22a mit Hören-Orten in ihrer Fassung; touch-action berechnet geprüft; Telefon quer Szene links und Gespräch rechts, hoch Szene oben, großer Bildschirm Feld neben Kind und Figur; Kleinigkeiten (title, Blase, Fokusfalle, esc); Tests von Wartezeiten und Raumtiteln entkoppelt; Mutationen 23 von 24 (eine gleichwertig: das Leuchten nach dem Gespräch räumt auch der Beobachter ab; die Fokusfalle wurde erst nach dem Schärfen des Tests erkannt) |
+| A19 | a5d120b, 07b54ca, c9184be, 07952af, 743a5cf, 2372bd0, fd2e092, 2bfb733 | Merge main und K22b/c; Türen sagen, wohin sie führen; Pip antippbar, Knöpfe leuchten, Tschaikowskis Rat; Blickrichtung und Mindestabstand; mitlaufende Noten (zeiten.json); Notizbuch als Buch; Fassung im Kopf, „Ich summe es“, „Weiter“ mit Wort, Feld im Hochformat unter der Szene; Mutationen 26 von 26 (zwei erst nach geschärften Tests, eine im Node-Test) |
 | K18 eingemischt | 2667f20, 1d1a613 | Merge von `strang/kern` (K18a bis K18d); Gesprächs- und Notizbuchtests lesen die sichtbaren Antworten und das Vorwissen aus den Daten, das Durchspiel prüft das Zehn-Uhr-Tor und kommt über die Anlaufstelle zum Klavier |
 
 ### Messwerte und Entscheidungen (A13)
@@ -72,6 +73,14 @@ Bildschirmfotos (Scratchpad der Sitzung, `a17/`): `pult-<schritt>-{1100x700,750x
 - **Klänge seit K22a:** Hören-Orte spielen `klang[o.fassung||'orchester']`; Tests lesen die Pfade aus `raeume.js` und lassen für den Rückfall eine Datei gezielt ausfallen (`fehltDatei`, 404).
 - **Tests entkoppelt (Punkt 7):** 17 feste Wartezeiten für den Doppelklick-Schutz durch `klickSchutzVorbei` ersetzt (setzt den Bezugspunkt zurück); Raumtitel, Melodienamen und Fundort aus den Daten. In `akt1.spec.js` stehen danach noch 48 `waitForTimeout` (vor A18: 55, während A18 kamen neue Tests dazu) und 41 Textprüfungen mit Wortlaut (vorher 65); übrig sind Knopftexte der Oberfläche („Weiter“, „Anhören“, „Summen“), feste Testtexte und einige Sätze aus Gesprächen („1892“, „Kalender“, „Hoffmann“), deren Umstellung ein eigener Schritt wäre. Die übrigen Wartezeiten prüfen meist, dass nach einer Zeit nichts geschehen ist.
 
+### Rückmeldungen aus der Beobachtung eines Kindes (A19)
+- **Türen:** `beschriftung(o)` macht aus `fuehrt` „Tür zum …“ bzw. „Weg zur …“ (zum/zur nach dem Wortende, Tabelle `WEIBLICH`). Zweizeilig, am Rand bis 12 Einheiten zur Mitte (`CAP_VERSATZ`, vorher 7); verborgen mit `display:none`, damit die Beschriftung nicht zur Fläche des Orts zählt.
+- **Pip:** `#piptipp` liegt vor `#flaechen` und `#spl` im SVG, also unter allen Orten und Flächen; `pipTippStellen()` führt die Fläche mit (bei jedem Schritt, nach `knoepfe`, `szeneAusrichten`). `pipFragt` prüft busy, Fenster und Rätsel. `aufleuchten(liste)` für `leuchtet` (pip, notizbuch, karte); der Pip-Knopf erscheint dafür schon in der Szene (`W.pipKnopfDa`).
+- **Blickrichtung:** Alle Bilder in `img/fig` und `img/spieler` schauen nach rechts, der Nussknacker nach vorn (`BLICK`). Figuren schauen zum Kind (`figurenBlick` nach dem Zeichnen und jedem Gang), Pip zum Kind (`pipSetzen`), das Kind zur Figur. Wunsch an medien oder kern: die Blickrichtung als Datum je Bild.
+- **Mitlaufende Noten:** `mitlesen(svg,quelle)` und `markeBei` (rein). Zeiten aus `audio/stuecke/zeiten.json`, Zuordnung über den Index, nur so viele wie das Bild Noten zeigt. `kodierversatz_roh_s` wird nicht angewandt: Chromium dekodiert den Einsatz auf wenige Millisekunden genau, WebKit etwa 12 ms später. Ton aus: die Marke läuft stumm. Der Testserver kann keine Bereiche liefern (kein Springen in der Datei), deshalb beobachten die Tests die laufende Wiedergabe Bild für Bild.
+- **Notizbuch als Buch:** Seiten nach Maß (an einer unsichtbaren Seite gemessen, `SEITEN`), Doppelseite quer, eine Seite hoch, Rahmen bleibt beim Blättern stehen (sonst verschluckt der Doppelklick-Schutz schnelle Tipps). Platzhalter für „Ich summe es“, damit das Maß stimmt. Notenblätter-Seite erscheint, sobald `WELT.notenblaetter` da ist (A20). Tests zählen über die Seiten mit `imAbschnitt`.
+- **Am Klavier im Raum** gibt es kein Notenbild, dort keine Marke.
+
 ### Ersetzte Tests (A10)
 Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden Dateien viele Tests rot (der Vergleichslauf wurde nach 28 Roten abgebrochen: die 9 aus dem Auftrag, die übrigen durch den neuen Start, je zur Hälfte in `prototyp.spec.js` und `akt1.spec.js`). Verbleib in `prototyp.spec.js`:
 - „Prototyp: vom Markt bis zum ersten Notenblatt“ → ersetzt durch „Akt 1 vom Start bis zum ersten Notenblatt auf dem Pult“ (akt1, A10).
@@ -102,6 +111,8 @@ Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden 
 **medien:** Summen-Dateien `audio/mel/marsch-summen.mp3`, `walzer-summen.mp3`, `zuckerfee-summen.mp3`; ein besserer Walzer-Ausschnitt (der heutige endet nach 30 Sekunden mit dem Hornthema); Figurenbilder für das Foyer, falls Gäste oder Personal dort stehen sollen. Beobachtung: Vor dem Buchladen steht Pip neben dem Kind vor dem versteckten Nussknacker auf der Fensterbank (Einstieg bei x 101); kein Fehler, aber ein Bildaufbau mit dem Nussknacker etwas höher wäre leichter zu finden.
 
 **Frage an den Auftraggeber (A17):** Der Schlüssel muss jetzt erst in der Ansicht „in die Hand genommen“ werden, bevor er die Bürotür öffnet. Soll die Tür ihn stattdessen von selbst nehmen, wenn er in der Tasche liegt (eine Datenfrage für kern: `mit` ohne Auswahl)? Und soll der Knopf am Pult „🎶 Summen anhören“ heißen (das Kind summt ja nicht selbst)?
+
+**medien oder kern (aus A19):** die Blickrichtung je Figurenbild als Datum (heute `BLICK` in `ansicht.js`: alle nach rechts, der Nussknacker nach vorn). Eine Handschrift mit freier Lizenz im Projekt (heute Systemschriften: Bradley Hand, Segoe Print, Chalkboard SE, Comic Sans).
 
 **Auftraggeber (aus A18):** `tests/e2e/akt1.spec.js` und `tests/e2e/mobil.spec.js` in die Tabelle von `AGENTS.md` beim Strang ansicht aufnehmen. In `app.js` eine Option für `dialog()` und `cast()` (zum Beispiel `dialog(box,lines,done,extra,{cast:false})` und ein Ereignis oder Rückruf je Zeile mit der Sprecherkennung), damit die Welt keine große Figur ausblendet und den Sprecher nicht aus dem Bild der Sprechblase lesen muss.
 

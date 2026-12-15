@@ -4571,6 +4571,20 @@ test.describe('Blickrichtung und Abstand (A19d)', () => {
       expect(b.dx, `${wo}: Abstand`).toBeGreaterThanOrEqual(Math.min(b.soll, b.koerper) - 0.6);
     }
   });
+  test('Pip schaut auch dann zum Kind, wenn er rechts von ihm steht (am linken Rand)', async ({ page }) => {
+    await page.goto('/index.html');
+    const raum = 'markt', pos = await page.evaluate(r => { const xs = RAEUME[r].weg.map(p => p[0]); return RAEUME[r].weg[xs.indexOf(Math.min(...xs))]; }, raum);
+    await mitStand(page, stand({ raum, pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click(); await page.locator('#sc').waitFor();
+    // links am Rand: Pip steht rechts vom Kind
+    await page.evaluate(() => { const [x, y] = [4, W.z.pos[1]]; W.z.pos = [x, y]; document.querySelector('#held').setAttribute('transform', heldTransform(x, y)); pipStellen(x, y, false); });
+    const b = await page.evaluate(() => { const gesp = e => { let n = 0; for (let x = e; x && x.id !== 'sc'; x = x.parentElement) if ((x.getAttribute && x.getAttribute('transform') || '').includes('scale(-1')) n++; return n % 2 === 1; };
+      const mitte = e => { const r = e.getBoundingClientRect(); return r.left + r.width / 2; }; const p = document.querySelector('#heldpip'), k = document.querySelector('#heldk image:not(#heldpip)');
+      return { rechts: mitte(p) > mitte(k), blicktLinks: gesp(p) }; });
+    expect(b.rechts, 'Pip rechts vom Kind').toBe(true);
+    expect(b.blicktLinks, 'Pip schaut nach links zum Kind').toBe(true);
+  });
+
   test('nebenAbstand: mindestens die halben Körperbreiten, sonst 10 mal Maßstab; alle Bilder haben eine Blickrichtung', async ({ page }) => {
     await page.goto('/index.html');
     const r = await page.evaluate(() => ({ klein: nebenAbstand(26.7, 21, .8), gross: nebenAbstand(10, 10, 3), alle: ['buch', 'drehorgel', 'tsch', 'pip', 'nuss', 'maedchen', 'junge'].map(blickVon) }));
@@ -4677,6 +4691,18 @@ test.describe('Mitlaufende Noten (A19e)', () => {
       expect(fehler).toEqual([]);
     });
   }
+
+  test('die Marke hängt an currentTime, nicht an einer eigenen Uhr (doppelt so schnell abgespielt)', async ({ page }) => {
+    const d = await amPultMitTon(page);
+    const Z = await zeiten(page), mel = d.mel[d.q.benennen], e = Z.dateien[mel.klang.summen.replace('audio/stuecke/', '')];
+    await page.locator('[data-p="summen"]').click();
+    await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
+    await page.evaluate(() => { mu.playbackRate = 2; });
+    const proben = await beobachte(page, '#p .pult .pblatt svg.noten', (e.melodie.at(-1).t + e.melodie.at(-1).d) / 2 + 0.5);
+    let geprueft = 0;
+    for (const p of proben) { if (p.paused) continue; const j = sollBei(e.melodie, p.t); if (j >= 0) { expect(p.klingt, `bei ${p.t}`).toBe(j); geprueft++; } }
+    expect(geprueft).toBeGreaterThan(3);
+  });
 
   test('fehlt zeiten.json, läuft keine Marke und nichts bricht', async ({ page }) => {
     const fehler = ohneFehler(page);
