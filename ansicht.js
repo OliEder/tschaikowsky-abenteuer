@@ -14,6 +14,17 @@ function naechster(weg,p){
     const x=x1+t*dx,y=y1+t*dy,d=Math.hypot(p[0]-x,p[1]-y);
     if(!best||d<best.d)best={i,t,x,y,d}}
   return best}
+/* Wo das Kind vor einer Figur stehen bleibt (A18): seitlich neben ihr, abstand Einheiten zur Seite, von der es kommt (vonX), auf der Laufbahn und im Bild
+   (rand Einheiten vom Rand). Passt diese Seite nicht, die andere. Gibt {x,y,figurLinks} zurück (figurLinks: die Figur steht links vom Kind). */
+function nebenFigur(weg,vonX,figur,abstand,rand=6){
+  const xs=weg.map(p=>p[0]),lo=Math.max(Math.min(...xs),rand),hi=Math.min(Math.max(...xs),160-rand);
+  const seite=vonX<=figur[0]?-1:1;
+  let x=figur[0]+seite*abstand;
+  if(x<lo||x>hi)x=figur[0]-seite*abstand;
+  x=Math.max(lo,Math.min(hi,x));
+  const n=naechster(weg,[x,figur[1]]);
+  return{x:n.x,y:n.y,figurLinks:figur[0]<n.x}}
+const NEBEN_FIGUR=10; // Einheiten zur Seite (mal Maßstab des Raums)
 /* Weg von einem Punkt zu einem anderen, immer entlang der Laufbahn */
 function pfad(weg,von,nach){
   const a=naechster(weg,von),b=naechster(weg,nach),pts=[[a.x,a.y]];
@@ -236,7 +247,7 @@ function startWelt(){
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
   W={z,busy:false,sel:null,zuletzt:null,zurueck:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
-  hudWire();tippstellenSchalter();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();knoepfe();
+  hudWire();tippstellenSchalter();sprecherBeobachten();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
   else waehleSpieler(()=>{zeigeRaum();if(!betrete())fokus()})}
 
@@ -250,6 +261,29 @@ function tippstellenSchalter(){
   const stand=()=>{b.setAttribute('aria-pressed',String(tippstellenZeigen()));b.classList.toggle('an',tippstellenZeigen())};
   b.onclick=()=>{P.tippstellen=!tippstellenZeigen();save();stand();if(W&&$('#spl'))zeichneOrte()};
   stand();rp.before(b)}
+
+/* ---------- Wer spricht (A18) ----------
+   Eine Regel für die ganze Welt: keine große Sprecherfigur (#cast ist in der Welt ausgeblendet, welt.css), sondern im Feld immer das runde Bild mit dem Namen.
+   Steht der Sprecher als Figur im Raum (nicht fort), leuchtet diese Figur (Klasse spricht); spricht Pip, leuchtet Pip neben dem Kind; die Erzählerin hat keine Figur.
+   So ist niemand doppelt zu sehen und nichts verdeckt das Kind. Der Sprecher kommt aus der Sprechblase (ihr Bild img/fig/<name>.webp) oder aus den Antworten. */
+function sprecherZeigen(w){
+  $$('#spl .spricht').forEach(e=>e.classList.remove('spricht'));
+  const pip=$('#heldpip');if(pip)pip.classList.remove('spricht');
+  if(!w||!FIG[w])return;
+  if(w==='P'){if(pip)pip.classList.add('spricht');return}
+  const bild='img/fig/'+FIG[w][0]+'.webp';
+  const f=$$('#spl .sp.fig:not(.fort)').find(g=>{const i=g.querySelector('image');return i&&i.getAttribute('href')===bild});
+  if(f)f.classList.add('spricht')}
+const sprecherVonBlase=()=>{
+  const av=$('#p .bub .av, #p .wer .av');if(!av)return null;
+  const m=/img\/fig\/([^/.]+)\.webp/.exec(av.getAttribute('src')||'');
+  return m?Object.keys(FIG).find(k=>FIG[k][0]===m[1])||null:null};
+let sprecherBeobachter=null;
+function sprecherBeobachten(){
+  if(sprecherBeobachter)sprecherBeobachter.disconnect();
+  const p=$('#p');if(!p||typeof MutationObserver==='undefined')return;
+  sprecherBeobachter=new MutationObserver(()=>sprecherZeigen(sprecherVonBlase()));
+  sprecherBeobachter.observe(p,{childList:true,subtree:true})}
 
 /* Beim Betreten eines Raums, nach dem Laden und nach der Reise: Nennen die Daten einen Ort (eintritt, im Foyer die Anfangsszene), wird er sofort ausgelöst,
    wie ein Antippen, aber ohne dass die Figur hinläuft. Gibt true zurück, wenn ein Ort ausgelöst wurde (dann setzt dieser später den Fokus). */
@@ -366,7 +400,8 @@ function zeichneOrte(){
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
-    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''))}
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
+  sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ändert sich die Größe (Drehen, Adressleiste), passen die Tippflächen ihr Maß an; der Fokus bleibt auf seinem Ort */
 let groesseZeit=0;
 if(typeof window!=='undefined')addEventListener('resize',()=>{clearTimeout(groesseZeit);groesseZeit=setTimeout(()=>{
@@ -647,11 +682,12 @@ function spieleKlang(quellen){
   naechste()}
 const melodieKlang=(id,fassung)=>spieleKlang(klangQuellen(KATALOG.melodien[id],fassung));
 
-/* Hören-Ort: die Melodie spielt (bei Ton aus nicht von selbst), beim ersten Mal erzählt die Erzählerin und danach kommt der Hinweis.
+/* Hören-Ort: die Melodie spielt in der Fassung des Orts (bei Ton aus nicht von selbst), beim ersten Mal erzählt die Erzählerin und danach kommt der Hinweis.
    Wird das Spiel mitten in der Erzählung verlassen, läuft die Rückmeldung nicht mehr (gen); der Hörstand (gehoert:) ist schon gespeichert. */
-function hoeren(r,weiter){
+function hoeren(r,weiter,fassung){
   const m=KATALOG.melodien[r.melodie];
-  if(m&&!P.mute)clip(m.ausschnitt);
+  /* die Fassung des Orts (K22a: Spieluhr und Musikdose spieluhr, sonst orchester); fehlt die Datei, der Ausschnitt */
+  if(m&&!P.mute)melodieKlang(r.melodie,fassung||'orchester');
   /* Die Flagge notiert:<id> steht erst beim Hinweis: Wurde das Spiel mitten in der Erzählung verlassen, kommt er beim nächsten Antippen nach. */
   const flagge='notiert:'+r.melodie;
   sprich(r.lines,()=>{
@@ -666,7 +702,7 @@ function gespraech(r){
      Die Leiste erst jetzt: Eine Gabe (der Stadtplan) kommt mit der Antwort in die Tasche, erscheint aber erst, wenn die Zeilen dazu gelesen sind. */
   const ende=()=>{
     if(g!==gen)return;
-    document.onkeydown=null;panel().classList.remove('gesp');setHTML(panel(),'');cast(null);mode('task');W.busy=false;
+    document.onkeydown=null;panel().classList.remove('gesp');setHTML(panel(),'');cast(null);sprecherZeigen(null);mode('task');W.busy=false;
     W.gespraech=null;W.fort.clear();W.pipSzene=false;zeichneOrte();zeichneLeiste();knoepfe();pruefeEnde()};
   if(!r.knoten)return ende();
   /* Auftritt beim Erreichen eines Knotens: die Figur blendet aus (Überblendung in welt.css), Pip erscheint */
@@ -690,10 +726,11 @@ function gespraech(r){
     box.classList.add('gesp');
     const [w0,t0]=k.lines&&k.lines.length?split(k.lines[k.lines.length-1]):['',''];
     const frage=t0?`Antworten auf ${(WHO[w0]||['',''])[1]?(WHO[w0][1]+': '):''}„${t0}“`:'Antworten';
-    /* Wer zuletzt gesprochen hat, bleibt da, solange die Antworten stehen: im Querformat groß neben dem Feld (cast), im Hochformat als Bild mit Namen im Feld */
-    const da=!!(w0&&FIG[w0]&&WHO[w0]);
-    if(da)cast(w0);
-    setHTML(box,`${da?`<div class="wer" aria-hidden="true"><img class="av" src="img/fig/${FIG[w0][0]}.webp" alt=""><b>${esc(WHO[w0][1])}</b></div>`:''}<div class="antw" role="group" aria-label="${esc(frage)}">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div><button class="btn sm alt" id="gend">Gespräch beenden</button><div class="du" id="du" aria-live="polite" aria-atomic="true"></div>`);
+    /* Wer zuletzt gesprochen hat, bleibt da, solange die Antworten stehen: rundes Bild und Name im Feld, die Raumfigur leuchtet (A18: keine große Figur in der Welt) */
+    /* Geführte Gespräche (gefuehrt:true, die Anfangsszene) haben kein „Gespräch beenden“, und Escape beendet sie nicht (A18 mit K21) */
+    const da=!!(w0&&FIG[w0]&&WHO[w0]),gefuehrt=WELT.ort(RAEUME,W.z.raum,o).gefuehrt===true;
+    setHTML(box,`${da?`<div class="wer" aria-hidden="true"><img class="av" src="img/fig/${FIG[w0][0]}.webp" alt=""><b>${esc(WHO[w0][1])}</b></div>`:''}<div class="antw" role="group" aria-label="${esc(frage)}">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div>${gefuehrt?'':'<button class="btn sm alt" id="gend">Gespräch beenden</button>'}<div class="du" id="du" aria-live="polite" aria-atomic="true"></div>`);
+    if(da)sprecherZeigen(w0);
     let gewaehlt=false;
     const waehle=i=>{
       if(gewaehlt||g!==gen)return;
@@ -701,15 +738,15 @@ function gespraech(r){
       if(!w.ok)return;
       gewaehlt=true;document.onkeydown=null;
       speichere();zeichneOrte();knoepfe(); // Flaggen der Antwort: Orte erscheinen oder verschwinden, Knöpfe nach pip_da und nb_da (die Leiste erst am Ende)
-      box.querySelector('.antw').remove();$('#gend').remove();
+      box.querySelector('.antw').remove();const ge=$('#gend');if(ge)ge.remove();
       setHTML($('#du'),esc(a.text)); // die Live-Region war schon da: nur ihr Inhalt wechselt
       later(()=>{if(w.ende||!w.weiter)ende();else zeige(w.weiter)},700)};
     box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>waehle(+b.dataset.i));
-    $('#gend').onclick=ende;
+    if($('#gend'))$('#gend').onclick=ende;
     document.onkeydown=e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;
       if(/^[1-9]$/.test(e.key)&&+e.key<=opt.length)waehle(opt[+e.key-1].i);
-      else if(e.key==='Escape')ende()};
+      else if(e.key==='Escape'&&!gefuehrt)ende()};
     const erste=box.querySelector('[data-i]');if(erste)erste.focus()};
   zeige(r.knoten)}
 
@@ -779,7 +816,9 @@ function tippe(id,laufen=true,stelle=null){
   const z=W.z,o=WELT.ort(RAEUME,z.raum,id),von=z.raum,benutzt=W.sel;
   if(!WELT.sichtbar(z,o))return;
   W.busy=true;W.zuletzt=id;leerWeg();
-  const ziel=stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
+  /* zu einer Figur: neben sie, nicht in sie hinein (auch wenn auf die Figur selbst getippt wurde) */
+  const neben=o.figur?nebenFigur(RAEUME[z.raum].weg,z.pos[0],[o.x,o.y],NEBEN_FIGUR*raumMass()):null;
+  const ziel=neben?[neben.x,neben.y]:stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
   if(laufen)schimmer(...(ziel!==stelle&&o.figur?[o.x,o.y-figurHoehe(o,raumMass())/2]:ziel));
   const los=()=>{
     const nuss='nuss:'+z.raum,vorher=!!z.flaggen[nuss],r=WELT.ausloesen(z,RAEUME,id,benutzt);
@@ -787,7 +826,16 @@ function tippe(id,laufen=true,stelle=null){
     if(r.art==='unsichtbar'){W.busy=false;return zeichneOrte()}
     W.sel=null;if(r.art!=='ausgang')zeichneOrte();zeichneLeiste();speichere();
     antwort(r,id,von)};
-  if(laufen)gehe(ziel,los);else los()}
+  const dann=neben?()=>{zurFigurSchauen(neben.figurLinks);los()}:los;
+  if(laufen)gehe(ziel,dann);else los()}
+/* angekommen bei einer Figur: das Kind schaut zu ihr, Pip steht auf der anderen Seite (wenn er dort ins Bild passt) */
+function zurFigurSchauen(figurLinks){
+  const k=$('#heldk');if(!k)return;
+  k.setAttribute('transform',figurLinks?'scale(-1 1)':'');
+  const p=$('#heldpip'),sch=$('#heldk .schatten');if(!p)return;
+  const z=W.z,f=skala(z.pos[1],raumMass())/PROPORTION.HELD_BASIS;
+  const links=!figurLinks,passt=links?z.pos[0]-14*f>=0:z.pos[0]+14*f<=160;
+  const px=pipX(passt?links:!links,figurLinks);p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05)}
 
 function antwort(r,id,von){
   if($('.ov2.notizbuch')){W.busy=true;return later(()=>antwort(r,id,von),200)} // das Notizbuch war schon offen, als die Figur ankam: erst danach geht es weiter
@@ -800,12 +848,13 @@ function antwort(r,id,von){
     case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);if(r.spielt)melodieKlang(r.spielt,'klavier');weiter()});
     case 'gegenstand':return sprich(r.lines,weiter);
     case 'versteck':return sprich(r.lines,()=>{fund(r);weiter()});
-    case 'hoeren':return hoeren(r,weiter);
+    case 'hoeren':return hoeren(r,weiter,WELT.ort(RAEUME,W.z.raum,id).fassung);
     case 'gespraech':{
       if(!r.von||r.ort===id)return gespraech(r);
       /* Umleitung (leitet): ein anderer Ort führt ins Gespräch; die Figur geht zum Gesprächspartner */
       const p=WELT.ort(RAEUME,W.z.raum,r.ort);W.zuletzt=r.ort;
-      return gehe([p.x,p.y],()=>gespraech(r))}
+      const n=nebenFigur(RAEUME[W.z.raum].weg,W.z.pos[0],[p.x,p.y],NEBEN_FIGUR*raumMass());
+      return gehe([n.x,n.y],()=>{zurFigurSchauen(n.figurLinks);gespraech(r)})}
     case 'raetsel':return loese(r.raetsel,id);
     case 'ausgang':return wechsle(r,von);
     case 'karte':return karteOeffnen(r.von);
@@ -1012,4 +1061,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

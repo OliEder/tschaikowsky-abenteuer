@@ -203,20 +203,21 @@
    Sonst stünde im Hochformat über und unter der Szene ein großes, scharfes zweites Bild, dessen Dinge woanders liegen als die Tippflächen. */
 .play.welt .world{background:#0b1230;overflow:hidden}
 .play.welt .world::before{background:var(--raumbild,none) center/cover;filter:blur(18px) brightness(.35);transform:scale(1.15);backdrop-filter:none;-webkit-backdrop-filter:none}
-/* Sprecher über den Antworten (nur im Hochformat sichtbar; quer steht die Figur groß daneben) */
+/* Wer spricht (A18), eine Regel für alle Größen: keine große Figur in der Welt (sie stand doppelt neben der Raumfigur und verdeckte das Kind),
+   sondern das runde Sprecherbild mit Namen im Feld; die Raumfigur bzw. Pip leuchtet (Klasse spricht, ansicht.js sprecherZeigen) */
+.play.welt #cast{display:none}
 .welt #p .wer{display:flex;align-items:center;gap:8px;margin:0 0 4px;color:var(--gold);font-size:15px}
 .welt #p .wer .av{width:44px;height:44px;object-fit:cover;object-position:50% 4%;border-radius:50%;background:#0003}
-@media (orientation:landscape){
-  .welt #p .wer{display:none}
-  /* das Feld weicht der Figur aus (die Figur ist höchstens 19 % breit): Figur links, Feld rechts und umgekehrt; mit Gast in der Mitte */
-  .play.welt:has(#cast .actor.l:not(.guest))[data-mode=talk] #p,.play.welt:has(#cast .actor.l:not(.guest)) #p.gesp{left:auto;right:8px;transform:none;width:min(760px,calc(81% - 16px))!important;min-width:0}
-  .play.welt:has(#cast .actor.r:not(.guest))[data-mode=talk] #p,.play.welt:has(#cast .actor.r:not(.guest)) #p.gesp{left:8px;right:auto;transform:none;width:min(760px,calc(81% - 16px))!important;min-width:0}
-  .play.welt:has(#cast .actor.guest)[data-mode=talk] #p{left:50%;right:auto;transform:translateX(-50%);width:calc(62% - 16px)!important;min-width:0}
+.play.welt[data-mode=talk] .av{display:block;width:64px;height:64px;object-fit:cover;object-position:50% 4%;border-radius:50%;background:#0003;flex:none}
+@media (max-height:480px){.play.welt[data-mode=talk] .av{width:48px;height:48px}}
+/* niedriges Querformat: der Sprecher steht links neben den Antworten (Bild über dem Namen), damit alle Antworten ohne Rollen Platz haben */
+@media (orientation:landscape) and (max-height:480px){
+  .play.welt #p.gesp:has(.wer){display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:start}
+  .play.welt #p.gesp .wer{grid-row:1/span 3;flex-direction:column;gap:2px;margin:0;width:64px;font-size:12px;text-align:center;line-height:1.15}
+  .play.welt #p.gesp>:not(.wer){grid-column:2}
 }
+.welt .sp.fig.spricht image,.welt #heldpip.spricht{filter:drop-shadow(0 0 .9px #ffd76a) drop-shadow(0 0 2.2px #ffd76acc)}
 @media (orientation:portrait){
-  /* die große Figur stünde hinter dem Feld: stattdessen das runde Sprecherbild im Feld */
-  .welt #cast{display:none}
-  .play.welt[data-mode=talk] .av{display:block;width:64px;height:64px;object-fit:cover;object-position:50% 4%;border-radius:50%;background:#0003;flex:none}
   /* viele Antworten: nur die Antworten rollen, „Gespräch beenden“ bleibt sichtbar */
   .play.welt[data-mode=task] #p.gesp{display:flex;flex-direction:column;max-height:72%}
   .play.welt #p.gesp .antw{flex:1 1 auto;min-height:0;overflow:auto;gap:6px}

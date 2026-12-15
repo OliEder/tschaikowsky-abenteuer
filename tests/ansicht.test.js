@@ -556,3 +556,21 @@ test('notenbild: alle Teile liegen in der viewBox',()=>{
   for(const m of s.matchAll(/(?:x|x1|x2|cx)="(-?[\d.]+)"/g))assert.ok(+m[1]>=0&&+m[1]<=b,m[0]);
   for(const m of s.matchAll(/points="([^"]+)"/g))for(const p of m[1].split(' ')){const[x,y]=p.split(',').map(Number);assert.ok(x>=0&&x<=b&&y>=0&&y<=40,p)}
 });
+
+/* A18: das Kind hält neben einer Figur, nicht in ihr */
+test('nebenFigur: von links kommend links neben der Figur, im Abstand, auf der Laufbahn',()=>{
+  const{nebenFigur}=require('../ansicht.js'),bahn=[[5,90],[155,90]];
+  const n=nebenFigur(bahn,20,[80,86],10);
+  nah(n.x,70);nah(n.y,90);assert.equal(n.figurLinks,false);
+  const m=nebenFigur(bahn,140,[80,86],10);
+  nah(m.x,90);assert.equal(m.figurLinks,true);
+});
+test('nebenFigur: passt die Seite nicht ins Bild, die andere; nie außerhalb der Laufbahn',()=>{
+  const{nebenFigur}=require('../ansicht.js'),bahn=[[5,90],[158,90]];
+  const n=nebenFigur(bahn,154,[148,86],10); // von rechts: 158 liegt hinter dem Rand (154)
+  nah(n.x,138);assert.equal(n.figurLinks,false);
+  const m=nebenFigur(bahn,6,[8,86],10); // von links: -2 liegt vor dem Rand
+  nah(m.x,18);assert.equal(m.figurLinks,true);
+  const k=nebenFigur([[40,90],[60,90]],10,[50,86],30); // beide Seiten zu weit: an den Rand der Laufbahn
+  assert.ok(k.x>=40&&k.x<=60);
+});

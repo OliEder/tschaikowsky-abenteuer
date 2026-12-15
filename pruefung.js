@@ -241,6 +241,9 @@ function pruefeOrt(k,o){
   if(o.gefuehrt!==undefined){ // geführtes Gespräch: die Ansicht bietet kein Beenden, also muss jeder Knoten ohne Bedingung zu einem Ende führen (pruefeGespraech)
     if(typeof o.gefuehrt!=='boolean')fe('gefuehrt muss true oder false sein');
     if(o.art!=='gespraech')fe('gefuehrt nur bei gespraech')}
+  if(o.fassung!==undefined){ // Klangfassung des Hören-Orts (Schlüssel von klang der Melodie, Standard orchester); den Katalog prüft pruefeVerweise
+    if(!text(o.fassung))fe('fassung muss ein Text sein');
+    if(o.art!=='hoeren')fe('fassung nur bei hoeren')}
   if(o.nennt!==undefined){
     if(typeof o.nennt!=='boolean')fe('nennt muss true oder false sein');
     if(o.art!=='hoeren')fe('nennt nur bei hoeren')}
@@ -297,7 +300,8 @@ function pruefeVerweise(R,K,extra={}){
   const KAT=extra.katalog; // Hören-Orte und Fragen des Notizbuchs; den Katalog selbst prüft pruefeKatalog
   for(const[,o,k]of orte)if(o.art==='hoeren'){
     if(!KAT)f.push(k+': art hoeren, aber kein Katalog übergeben');
-    else if(obj(KAT.melodien)&&text(o.melodie)&&!hat(KAT.melodien,o.melodie))f.push(k+': unbekannte Melodie '+o.melodie)}
+    else if(obj(KAT.melodien)&&text(o.melodie)&&!hat(KAT.melodien,o.melodie))f.push(k+': unbekannte Melodie '+o.melodie);
+    else if(text(o.fassung)&&obj(KAT.melodien)){const m=KAT.melodien[o.melodie];if(!(obj(m)&&obj(m.klang)&&hat(m.klang,o.fassung)))f.push(k+': fassung '+o.fassung+' gibt es für '+o.melodie+' nicht (klang)')}}
   for(const[,o,k]of orte)if(o.art==='versteck'&&obj(o.lohn)&&LOEHNE.includes(o.lohn.art)&&text(o.lohn.id)){ // Belohnung im Katalog
     const l=o.lohn;
     if(!KAT)f.push(k+': art versteck, aber kein Katalog übergeben');

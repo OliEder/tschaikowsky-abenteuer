@@ -1473,3 +1473,15 @@ test('prüfen: ein ungeführtes Gespräch darf Knoten ohne Ende haben (Beenden g
   const R=pultWelt(),k=R.b.orte.find(o=>o.id==='tsch').knoten;k.fund.optionen=[{text:'Noch einmal.',setzt:['gezeigt'],weiter:'fund'}];
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),[]);
 });
+
+/* ---- K22a: Fassung eines Hören-Orts ---- */
+const fassungWelt=f=>{const R=hoerWelt();orgelIn(R).fassung=f;return R};
+const katFassung=()=>{const k=katOk();k.melodien.marsch.klang={orchester:'audio/stuecke/marsch/m-orchester-1-2.mp3',spieluhr:'audio/stuecke/marsch/m-spieluhr-1-2.mp3'};return k};
+test('prüfen: ein Hören-Ort mit einer Fassung seiner Melodie ist gültig',()=>{
+  for(const f of['orchester','spieluhr'])assert.deepEqual(PRUEFUNG.pruefen(fassungWelt(f),KOMBI,START,{katalog:katFassung()}),[],f);
+});
+for(const[wer,R,meldung]of[
+ ['Fassung, die die Melodie nicht hat',()=>fassungWelt('klavier'),'a.orgel: fassung klavier gibt es für marsch nicht (klang)'],
+ ['Fassung als Zahl',()=>fassungWelt(3),'a.orgel: fassung muss ein Text sein'],
+ ['Fassung an einem Ort, der nicht hört',()=>{const R=hoerWelt();R.a.orte[0].fassung='spieluhr';return R},'a.dose: fassung nur bei hoeren'],
+])test('prüfen: '+wer,()=>{hat(PRUEFUNG.pruefen(R(),KOMBI,START,{katalog:katFassung()}),meldung)});

@@ -31,41 +31,35 @@ const pruefeOrte = page => page.evaluate(() => {
     return { id: o.id, abw: Math.hypot(h.left + h.width / 2 - x, h.top + h.height / 2 - y), trifft: el && el.closest('[data-id]') && el.closest('[data-id]').dataset.id, b: h.width, h: h.height };
   });
 });
-/* sichtbarer Teil der Figur (object-fit: contain, unten) und wie viel davon das Feld verdeckt.
-   Hochformat: statt der großen Figur zählt das Sprecherbild im Feld (#p .av), mindestens 40 px groß. */
-const figur = page => page.evaluate(() => {
-  if (innerHeight > innerWidth) {
-    const a = [...document.querySelectorAll('#p .av')].find(e => getComputedStyle(e).display !== 'none' && e.closest('[style*="display: none"]') === null && e.getBoundingClientRect().width > 0);
-    return a && a.getBoundingClientRect().width >= 40 ? { hoehe: 999, verdeckt: 0 } : null;
-  }
-  if (getComputedStyle(document.querySelector('#cast')).display === 'none') return null;
-  const i = [...document.querySelectorAll('#cast img')].find(e => !e.classList.contains('guest')); if (!i) return null;
-  const r = i.getBoundingClientRect(), p = document.querySelector('#p').getBoundingClientRect(), ar = i.naturalWidth / i.naturalHeight;
-  const w = Math.min(r.width, r.height * ar), h = w / ar, x = r.left + (r.width - w) / 2, y = r.bottom - h;
-  const ix = Math.max(0, Math.min(x + w, p.right) - Math.max(x, p.left)), iy = Math.max(0, Math.min(y + h, p.bottom) - Math.max(y, p.top));
-  return { hoehe: h, verdeckt: ix * iy / (w * h) };
+/* Wer spricht (A18): keine große Figur (#cast unsichtbar), das runde Sprecherbild im Feld ist sichtbar und mindestens 40 px groß */
+const sprecher = page => page.evaluate(() => {
+  const c = document.querySelector('#cast'), cr = c.getBoundingClientRect();
+  const castSichtbar = getComputedStyle(c).display !== 'none' && cr.width > 0 && cr.height > 0 && c.querySelectorAll('img').length > 0;
+  const a = [...document.querySelectorAll('#p .av')].find(e => getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().width > 0);
+  return { castSichtbar, bild: a ? Math.round(a.getBoundingClientRect().width) : 0, spricht: [...document.querySelectorAll('#spl .spricht')].map(e => e.dataset.id), pip: !!document.querySelector('#heldpip.spricht') };
 });
-const figurBereit = page => page.waitForFunction(() => [...document.querySelectorAll('#cast img, #p .av')].every(i => i.complete));
+const figurBereit = page => page.waitForFunction(() => [...document.querySelectorAll('#p .av')].every(i => i.complete));
 
 for (const [name, groesse] of Object.entries(GROESSEN)) {
-  test(`${name}: Figur im Dialog sichtbar und kaum verdeckt, auch während der Antworten`, async ({ page }) => {
+  test(`${name}: wer spricht, ist einmal zu sehen: die Raumfigur leuchtet, im Feld das runde Bild, keine große Figur (auch während der Antworten)`, async ({ page }) => {
     const fehler = []; page.on('pageerror', e => fehler.push(e.message));
     await starte(page, groesse, STAND('buchladen', [28, 92]));
     await page.locator('#spl [data-id="buchhaendler"] .treffer').click();
     await expect(page.locator('.play')).toHaveAttribute('data-mode', 'talk');
     await figurBereit(page);
-    const f = await figur(page);
-    expect(f, 'Figur fehlt im Dialog').not.toBeNull();
-    expect(f.hoehe).toBeGreaterThanOrEqual(110);
-    expect(f.verdeckt, 'Figur vom Dialogfeld verdeckt').toBeLessThanOrEqual(0.15);
+    let s = await sprecher(page);
+    expect(s.castSichtbar, 'große Figur neben der Raumfigur').toBe(false);
+    expect(s.bild, 'Sprecherbild im Feld').toBeGreaterThanOrEqual(40);
+    expect(s.spricht).toEqual(['buchhaendler']);
     while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
     await figurBereit(page);
-    const g = await figur(page);
-    expect(g, 'Figur fehlt, während die Antworten stehen').not.toBeNull();
-    expect(g.verdeckt).toBeLessThanOrEqual(0.15);
-    // nach dem Gespräch ist die Figur wieder weg
+    s = await sprecher(page);
+    expect(s.castSichtbar).toBe(false);
+    expect(s.bild).toBeGreaterThanOrEqual(40);
+    expect(s.spricht).toEqual(['buchhaendler']);
+    // nach dem Gespräch leuchtet niemand mehr
     await page.locator('#gend').click();
-    await expect(page.locator('#cast img')).toHaveCount(0);
+    await expect(page.locator('#spl .spricht, #heldpip.spricht')).toHaveCount(0);
     expect(fehler).toEqual([]);
   });
 
