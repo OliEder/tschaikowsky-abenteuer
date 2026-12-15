@@ -802,7 +802,7 @@ test('Die Hälften des Notenblatts passen zu jeder Reihenfolge: keine Zeile spri
 test('Tschaikowski im Arbeitszimmer scherzt über den Mäusekönig wie im Foyer, statt ihn anzuklagen',()=>{
   const h=knotenText('arbeitszimmer','tsch','hallo');
   assert.ok(!/Der Mäusekönig hat/.test(h),h);
-  assert.ok(/Ich fürchte, mein erstes Notenblatt ist sogar zerrissen worden/.test(h));
+  assert.ok(!/zerrissen/.test(h),'vom zerrissenen Blatt weiß er erst, wenn das Kind es zeigt (K21)');
 });
 test('Anfangsszene: kein Durchlaufknoten bitte, „Das wäre wunderbar!“ eröffnet den Knoten karte, den nur die Antwort mit dem Stadtplan erreicht',()=>{
   const o=ort('foyer','tsch_anfang');
@@ -845,7 +845,7 @@ test('Pips Motiv gehört zur Szene: Er nennt es gleich bei der Vorstellung, die 
 });
 
 /* ---- K18: Anfang auf dem Markt, Zehn-Uhr-Tor, Anlaufstelle Tschaikowski ---- */
-const REGEL='Komm zu mir, sobald du etwas Neues gefunden hast. Dann sehen wir es uns zusammen an.';
+const REGEL='Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimmer ist gleich hinter dem Büro.'; // K21: mit dem Ort
 test('Anfangsszene: Tschaikowski war zuletzt auf dem Weihnachtsmarkt, gibt den Stadtplan und nennt die Regel der Anlaufstelle; „Hör dich um“ entfällt',()=>{
   const o=ort('foyer','tsch_anfang'),alles=zeilen(o);
   assert.match(knotenText('foyer','tsch_anfang','weg'),/zuletzt.*Weihnachtsmarkt/i,'wo er die Blätter zuletzt hatte');
@@ -892,11 +892,12 @@ test('Anlaufstelle: „Ich habe etwas gefunden!“ erscheint mit dem ganzen Blat
   const t=ort('arbeitszimmer','tsch');
   for(const kid of['hallo','wieder']){
     const a=t.knoten[kid].optionen.filter(a=>a.text==='Ich habe etwas gefunden!');
-    assert.equal(a.length,1,kid);assert.deepEqual(a[0].braucht,['blatt_ganz'],kid);assert.deepEqual(a[0].nicht,['tsch_blatt1'],kid);
+    assert.equal(a.length,1,kid);assert.deepEqual(a[0].nicht,['tsch_blatt1'],kid);
+    assert.deepEqual(t.knoten[a[0].weiter].optionen.find(x=>x.weiter==='gefunden').braucht,['blatt_ganz'],kid+': das ganze Blatt erst im Zwischenknoten');
     assert.ok(!(a[0].setzt||[]).includes('tsch_blatt1'),kid+': erst nach seiner Antwort');
     assert.match(t.knoten[kid].lines.join(' '),/gefunden/,kid+': er fragt nach dem Fund');
   }
-  const g=t.knoten[t.knoten.hallo.optionen.find(a=>a.text==='Ich habe etwas gefunden!').weiter],gz=g.lines.join(' ');
+  const g=t.knoten.gefunden,gz=g.lines.join(' ');
   assert.equal(g.lines.length,2);
   assert.match(gz,/Ballett/);assert.match(gz,/Notenpult/);assert.match(gz,/spiele ich es dir vor/);
   assert.ok(!/Marsch|Walzer|Zuckerfee|Drehorgel|Spieluhr|Musikdose/.test(gz),'nennt keine Melodie und keinen Fundort: '+gz);
@@ -912,12 +913,13 @@ test('Anlaufstelle im Spiel: Hälften zusammensetzen, Tschaikowski zeigen, dann 
   z.tasche=['karte','blatt_a','blatt_b'];z.raum='arbeitszimmer';
   const texte=kid=>WELT.knoten(z,RAEUME,'tsch',kid).optionen.map(o=>o.text);
   const start=WELT.ausloesen(z,RAEUME,'tsch').knoten;
-  assert.ok(!texte(start).includes('Ich habe etwas gefunden!'),'mit zwei Hälften noch nicht');
+  assert.ok(texte('fund').includes('Ein zerrissenes Stück Notenblatt.')&&!texte('fund').includes('Ein ganzes Notenblatt!'),'mit zwei Hälften nur das Stück');
   assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'gesperrt');
   assert.deepEqual(WELT.kombinieren(z,KOMBI,'blatt_a','blatt_b'),{ok:false,zusammensetzen:'b1',vollstaendig:true},'Antippen öffnet das Zusammensetzen');
   assert.equal(WELT.zusammensetzen(z,KOMBI,'b1',WELT.loesung(KOMBI,'b1')).ok,true);assert.equal(z.flaggen.blatt_ganz,true);
   const i=WELT.knoten(z,RAEUME,'tsch',start).optionen.find(o=>o.text==='Ich habe etwas gefunden!').i;
-  const w=WELT.waehle(z,RAEUME,'tsch',start,i);assert.equal(w.ok,true);
+  const f=WELT.waehle(z,RAEUME,'tsch',start,i);assert.equal(f.weiter,'fund');
+  const w=WELT.waehle(z,RAEUME,'tsch','fund',WELT.knoten(z,RAEUME,'tsch','fund').optionen.find(o=>o.text==='Ein ganzes Notenblatt!').i);assert.equal(w.ok,true);
   assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'gespraech','erst nach seiner Antwort: das Pult führt zu ihm');
   assert.equal(WELT.waehle(z,RAEUME,'tsch',w.weiter,0).ok,true);assert.equal(z.flaggen.tsch_blatt1,true);
   assert.ok(!texte(WELT.ausloesen(z,RAEUME,'tsch').knoten).includes('Ich habe etwas gefunden!'),'danach nicht mehr');
@@ -1007,11 +1009,17 @@ test('Mit dem Maßstab ragt keine Figur oben aus dem Bild (Kind an jedem Eingang
     for(const o of r.orte)if(o.figur)assert.ok(o.y-1.28*kind(rid,o.y)>=2,rid+'.'+o.id+': Kopf bei '+(o.y-1.28*kind(rid,o.y)).toFixed(1));
   }
 });
-test('Beim Ankommen verdeckt das Kind keinen Fundort (gibt, blatt, Rätsel) seines Raums',()=>{
-  for(const[rid,r]of Object.entries(RAEUME))for(const[n,[x,y]]of Object.entries(r.eingaenge)){
-    const h=kind(rid,y),b=0.2*h; // sichtbarer Körper: etwa 0,4 der Höhe breit
-    for(const o of r.orte)if(o.gibt||o.blatt||o.art==='raetsel')
-      assert.ok(!(Math.abs(o.x-x)<b&&o.y>y-h&&o.y<y),rid+'.'+n+' verdeckt '+o.id);
+/* Maße aus ansicht.js (strang/ansicht, A16c): PROPORTION.HELD_BASIS 20 (Kind 12 breit, 20 hoch im Grundmaß), Pip 6,1 breit und 10 hoch, 7,9 bis 14 neben der Mitte,
+   links vom Kind (pipLinks), rechts, wenn er links aus dem Bild ragte. Der sichtbare Körper des Kindes ist etwa 0,4 seiner Höhe breit. */
+const HELD_BASIS=20,PIP_NAH=7.9,PIP_FERN=14,PIP_HOCH=10,TIPPKREIS=9;
+const kastenKreis=([x1,y1,x2,y2],o)=>Math.hypot(o.x-Math.max(x1,Math.min(o.x,x2)),o.y-Math.max(y1,Math.min(o.y,y2)))<TIPPKREIS;
+const figurenAm=(rid,[x,y])=>{const h=kind(rid,y),f=h/HELD_BASIS,links=x-PIP_FERN*f>=0||x+PIP_FERN*f>160;
+  return{kind:[x-0.2*h,y-h,x+0.2*h,y],pip:links?[x-PIP_FERN*f,y-PIP_HOCH*f,x-PIP_NAH*f,y]:[x+PIP_NAH*f,y-PIP_HOCH*f,x+PIP_FERN*f,y]}};
+test('Beim Ankommen verdecken weder Kind noch Pip den Tippkreis eines Orts mit Fund, Rätsel oder Ausgang',()=>{
+  for(const[rid,r]of Object.entries(RAEUME))for(const[n,p]of Object.entries(r.eingaenge)){
+    const F=figurenAm(rid,p);
+    for(const o of r.orte)if(o.gibt||o.blatt||o.art==='raetsel'||o.art==='ausgang')
+      for(const[wer,k]of Object.entries(F))assert.ok(!kastenKreis(k,o),rid+'.'+n+': '+wer+' verdeckt '+o.id);
   }
 });
 
@@ -1133,4 +1141,36 @@ test('Jeder Gegenstand außer dem Stadtplan lässt sich ansehen: ein bis zwei ku
   z.flaggen.tsch_blatt1=true;assert.equal(WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,'notenblatt').summen,'walzer');
   assert.match(GEGENSTAENDE.blatt_b.ansehen.join(' '),/geschwungen/,'die Hälfte mit dem Schlüssel passt zu Pips letzter Stufe');
   assert.ok(!/oben|unten/.test(GEGENSTAENDE.blatt_a.name+GEGENSTAENDE.blatt_b.name),'die Namen verraten die Lage nicht');
+});
+
+/* ---- K21: Nachbesserung nach der Prüfung von K18 ---- */
+test('Pip an der Bürotür im Foyer: Stufe 1 und 2 deuten nur an, erst Stufe 3 nennt die Tür in der Mitte',()=>{
+  const h=ort('foyer','buerotuer').hinweise;
+  assert.ok(!/Mitte|Tür in der|Büro/.test(h[0]+' '+h[1]),h[0]+' | '+h[1]);
+  assert.match(h[2],/Tür in der Mitte/);assert.match(h[2],/Weihnachtsmarkt/);
+});
+test('Tschaikowski: kein Wissen über das zerrissene Blatt vorab; „Ich habe etwas gefunden!“ führt zu einem Zwischenknoten, der das ganze Blatt oder ein Stück annimmt',()=>{
+  const t=ort('arbeitszimmer','tsch');
+  assert.ok(!/zerrissen/.test(t.knoten.hallo.lines.join(' ')),'er weiß es nicht, bevor das Kind etwas zeigt');
+  for(const kid of['hallo','wieder']){const a=t.knoten[kid].optionen.filter(a=>a.text==='Ich habe etwas gefunden!');
+    assert.equal(a.length,1,kid);assert.equal(a[0].weiter,'fund');assert.deepEqual(a[0].nicht,['tsch_blatt1'],kid);assert.equal(a[0].braucht,undefined,kid)}
+  const f=t.knoten.fund;
+  const ganz=f.optionen.find(a=>a.weiter==='gefunden'),stueck=f.optionen.find(a=>a.weiter==='stueck');
+  assert.deepEqual(ganz.braucht,['blatt_ganz']);assert.deepEqual(stueck.nicht,['blatt_ganz']);assert.ok(f.optionen.some(a=>a.ende&&!a.braucht&&!a.nicht));
+  const s=t.knoten.stueck.lines.join(' ');
+  assert.match(s,/zusammen/);assert.ok(!/Markt|Büro|Papierkorb|Stand|Schublade/.test(s),'verrät nicht, wo: '+s);
+  const z=imZimmer();z.tasche=['karte','schluessel','blatt_a'];delete z.flaggen.blatt_ganz;
+  const start=WELT.ausloesen(z,RAEUME,'tsch').knoten,i=WELT.knoten(z,RAEUME,'tsch',start).optionen.find(o=>o.text==='Ich habe etwas gefunden!').i;
+  const w=WELT.waehle(z,RAEUME,'tsch',start,i);assert.deepEqual(WELT.knoten(z,RAEUME,'tsch',w.weiter).optionen.map(o=>o.text).filter(x=>/Stück|Notenblatt/.test(x)),['Ein zerrissenes Stück Notenblatt.']);
+});
+test('Die Regel der Anlaufstelle sagt, wo Tschaikowski zu finden ist, ohne das Zehn-Uhr-Tor zu verraten',()=>{
+  const k=ort('foyer','tsch_anfang').knoten.karte;
+  assert.equal(k.lines.length,2);
+  const r=k.lines[1];
+  assert.match(r,/^T\|Komm zu mir, sobald du etwas Neues gefunden hast\./);assert.match(r,/Arbeitszimmer/);assert.match(r,/hinter dem Büro/);
+  assert.ok(!/zehn|Uhr|zugesperrt/i.test(r),r);
+});
+test('Die Anfangsszene ist geführt (gefuehrt:true): die Ansicht bietet kein Beenden; nur sie',()=>{
+  assert.equal(ort('foyer','tsch_anfang').gefuehrt,true);
+  for(const[rid,o]of alleOrte())if(!(rid==='foyer'&&o.id==='tsch_anfang'))assert.equal(o.gefuehrt,undefined,rid+'.'+o.id);
 });

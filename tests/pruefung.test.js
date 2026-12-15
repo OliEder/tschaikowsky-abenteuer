@@ -1456,3 +1456,20 @@ test('Suchlauf: Zusammensetzen ist ein Zug; ohne ein Stück bleibt das Blatt une
   assert.equal(PRUEFUNG.loesbar(R,K,START,ziel).loesbar,false);
   assert.ok(PRUEFUNG.wirksameFlaggen(stueckWelt()).has('gezeigt'),'die Flaggen des Gesprächs bleiben');
 });
+
+/* ---- K21: geführte Gespräche ---- */
+const fuehrWelt=()=>{const R=pultWelt();R.b.orte.find(o=>o.id==='tsch').gefuehrt=true;return R};
+test('prüfen: ein geführtes Gespräch, aus dem jeder Knoten zu einem Ende führt, ist gültig',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(fuehrWelt(),KOMBI,START,{katalog:katPult()}),[]);
+});
+const FUEHRFAELLE=[
+ ['gefuehrt als Text',R=>{R.b.orte.find(o=>o.id==='tsch').gefuehrt='ja'},'b.tsch: gefuehrt muss true oder false sein'],
+ ['gefuehrt an einem Ort ohne Gespräch',R=>{R.b.orte.find(o=>o.id==='hans').gefuehrt=true},'b.hans: gefuehrt nur bei gespraech'],
+ ['Kreis ohne Ende',R=>{const k=R.b.orte.find(o=>o.id==='tsch').knoten;k.fund.optionen=[{text:'Zurück.',setzt:['gezeigt'],weiter:'hallo'}];k.hallo.optionen=[{text:'Weiter.',weiter:'fund'}]},'b.tsch: geführtes Gespräch: Knoten fund führt zu keinem Ende'],
+ ['Ende nur unter einer Bedingung',R=>{const k=R.b.orte.find(o=>o.id==='tsch').knoten;k.fund.optionen=[{text:'Ja.',braucht:['ganz'],setzt:['gezeigt'],ende:true},{text:'Zurück.',weiter:'fund'}]},'b.tsch: geführtes Gespräch: Knoten fund führt zu keinem Ende'],
+];
+for(const[wer,aendere,meldung]of FUEHRFAELLE)test('prüfen: '+wer,()=>{const R=fuehrWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
+test('prüfen: ein ungeführtes Gespräch darf Knoten ohne Ende haben (Beenden geht immer)',()=>{
+  const R=pultWelt(),k=R.b.orte.find(o=>o.id==='tsch').knoten;k.fund.optionen=[{text:'Noch einmal.',setzt:['gezeigt'],weiter:'fund'}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),[]);
+});

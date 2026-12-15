@@ -135,6 +135,11 @@ function pruefeGespraech(o,fe){
       for(const f of['braucht','nicht','setzt'])if(a[f]!==undefined&&!flaggen(a[f]))ma(f+' muss eine Liste von Flaggen sein');
       if(a.gibt!==undefined&&!text(a.gibt))ma('gibt muss ein Text sein')});
     if(!n.optionen.some(a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length))m('braucht eine Antwort ohne Bedingung')}
+  if(o.gefuehrt===true){ // keine Sackgasse: von jedem Knoten führen Antworten ohne Bedingung zu einem gewollten Ende
+    const offen=a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length,zumEnde=new Set();
+    for(let neu=true;neu;){neu=false;
+      for(const[kid,n]of Object.entries(K))if(!zumEnde.has(kid)&&obj(n)&&liste(n.optionen).some(a=>offen(a)&&(a.ende===true||zumEnde.has(a.weiter)))){zumEnde.add(kid);neu=true}}
+    for(const kid of Object.keys(K))if(!zumEnde.has(kid))fe('geführtes Gespräch: Knoten '+kid+' führt zu keinem Ende')}
   if(Array.isArray(o.start)&&o.start.length){
     const erreicht=new Set(),stapel=o.start.filter(obj).map(e=>e.knoten).filter(hatK);
     while(stapel.length){const k=stapel.pop();if(erreicht.has(k))continue;erreicht.add(k);
@@ -233,6 +238,9 @@ function pruefeOrt(k,o){
   if(o.leitet!==undefined){ // Umleitung in ein Gespräch desselben Raums; Ziel und Flaggen prüft pruefeVerweise
     if(!(obj(o.leitet)&&text(o.leitet.ort)&&text(o.leitet.knoten)))fe('leitet braucht ort und knoten');
     else for(const n of['wenn','nicht'])if(o.leitet[n]!==undefined&&!flaggenListe(o.leitet[n]))fe('leitet: '+n+' muss eine Liste von Flaggen sein')}
+  if(o.gefuehrt!==undefined){ // geführtes Gespräch: die Ansicht bietet kein Beenden, also muss jeder Knoten ohne Bedingung zu einem Ende führen (pruefeGespraech)
+    if(typeof o.gefuehrt!=='boolean')fe('gefuehrt muss true oder false sein');
+    if(o.art!=='gespraech')fe('gefuehrt nur bei gespraech')}
   if(o.nennt!==undefined){
     if(typeof o.nennt!=='boolean')fe('nennt muss true oder false sein');
     if(o.art!=='hoeren')fe('nennt nur bei hoeren')}
