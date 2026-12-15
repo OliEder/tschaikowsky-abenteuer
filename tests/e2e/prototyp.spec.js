@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 
 const ort = (page, id) => page.locator(`#sc [data-id="${id}"]`);
 const titel = page => page.locator('.hud b');
+const wahlfenster = page => page.locator('.spielerwahl');
 const talk = page => page.locator('.play[data-mode="talk"]');
 
 /* Klickt Sprechblasen weg, solange eine offen ist. Folgt direkt ein zweites Gespräch, wird es mit weggeklickt. */
@@ -19,6 +20,7 @@ async function neuesSpiel(page) {
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true })); });
   await page.reload();
   await page.locator('#weltgo').click();
+  await page.locator('[data-sp="maedchen"]').click();
   await page.locator('#sc').waitFor();
 }
 
@@ -134,7 +136,7 @@ async function mitStand(page, welt) {
   await page.evaluate(w => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: w })); }, welt);
   await page.reload();
 }
-const stand = (zusatz = {}) => ({ raum: 'buero', pos: [24, 88], tasche: [], flaggen: {}, erledigt: {}, blaetter: [], stufe: {}, ...zusatz });
+const stand = (zusatz = {}) => ({ spieler: 'maedchen', raum: 'buero', pos: [24, 88], tasche: [], flaggen: {}, erledigt: {}, blaetter: [], stufe: {}, ...zusatz });
 const gespeichert = page => page.evaluate(() => JSON.parse(localStorage.getItem('nuss-v2')).welt);
 
 test.describe('Spielstand aus dem Speicher', () => {
@@ -161,6 +163,7 @@ test.describe('Spielstand aus dem Speicher', () => {
     await expect(page.locator('#weltgo')).toContainText('Los geht');
     await expect(page.locator('#weltneu')).toHaveCount(0);
     await page.locator('#weltgo').click();
+    await page.locator('[data-sp="maedchen"]').click();
     await expect(titel(page)).toContainText('Weihnachtsmarkt');
     await expect(page.locator('#inv .slot')).toHaveCount(0);
     await ort(page, 'hebel').click();
@@ -187,6 +190,7 @@ test.describe('Spielstand aus dem Speicher', () => {
       await mitStand(page, welt);
       await expect(page.locator('#weltgo')).toContainText('Los geht');
       await page.locator('#weltgo').click();
+      await page.locator('[data-sp="maedchen"]').click();
       await expect(titel(page)).toContainText('Weihnachtsmarkt');
       await ort(page, 'hebel').click();
       await talk(page).waitFor();
@@ -434,6 +438,8 @@ test.describe('Kleinigkeiten', () => {
     expect((await gespeichert(page)).tasche).toEqual(['schluessel']);
     page.once('dialog', d => d.accept());
     await page.locator('#weltneu').click();
+    await expect(wahlfenster(page)).toBeVisible(); // ein neues Spiel fragt wieder nach der Figur
+    await page.locator('[data-sp="maedchen"]').click();
     await expect(titel(page)).toContainText('Weihnachtsmarkt');
     await expect(page.locator('#inv .slot')).toHaveCount(0);
   });
@@ -486,6 +492,67 @@ test.describe('Ziffernblock im niedrigen Querformat', () => {
       for (const k of ['1', '8', '9', '2']) await page.mouse.click(...mitte[k]);
       await expect(page.locator('#d')).toHaveText('🔓 1892');
       await expect(page.locator('#nx')).toHaveCount(1);
+    });
+  }
+});
+
+/* ---------- Spielerwahl (A0) ---------- */
+test.describe('Spielerwahl', () => {
+  const wahl = wahlfenster;
+
+  test('ohne Wahl erscheint das Fenster, Escape und Tab lassen es offen, die Wahl bleibt im Spielstand', async ({ page }) => {
+    const fehler = [];
+    page.on('pageerror', e => fehler.push(e.message));
+    await mitStand(page, null);
+    await page.locator('#weltgo').click();
+    await expect(wahl(page)).toBeVisible();
+    await expect(page.locator('#sc')).toHaveCount(0);
+    await expect(wahl(page)).toHaveAttribute('role', 'dialog');
+    await expect(wahl(page)).toHaveAttribute('aria-label', 'Wer bist du?');
+    await expect(page.getByRole('button', { name: 'Mädchen' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(wahl(page)).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Junge' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Mädchen' })).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(page.getByRole('button', { name: 'Junge' })).toBeFocused();
+    await page.keyboard.press('Enter');
+    await page.locator('#sc').waitFor();
+    await expect(wahl(page)).toHaveCount(0);
+    await expect(page.locator('#heldk image[href="img/spieler/junge.webp"]')).toHaveCount(1);
+    expect((await gespeichert(page)).spieler).toBe('junge');
+    // nach dem Neuladen wird nicht noch einmal gefragt
+    await page.reload();
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await expect(wahl(page)).toHaveCount(0);
+    await expect(page.locator('#heldk image[href="img/spieler/junge.webp"]')).toHaveCount(1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Mädchen: das Bild liegt im Raum', async ({ page }) => {
+    await neuesSpiel(page);
+    await expect(page.locator('#heldk image[href="img/spieler/maedchen.webp"]')).toHaveCount(1);
+    await expect(page.locator('#heldk image[href="img/held.svg"]')).toHaveCount(0);
+    expect((await gespeichert(page)).spieler).toBe('maedchen');
+  });
+
+  const ohneWahl = { 'alter Stand ohne Wahl': undefined, 'unbekannte Wahl': 'constructor', 'Wahl ist kein Text': 7 };
+  for (const [name, wert] of Object.entries(ohneWahl)) {
+    test('Spielstand (' + name + '): es wird gefragt, der Fortschritt bleibt', async ({ page }) => {
+      const fehler = [];
+      page.on('pageerror', e => fehler.push(e.message));
+      await mitStand(page, stand({ spieler: wert, tasche: ['schluessel'] }));
+      await expect(page.locator('#weltgo')).toContainText('Weiter');
+      await page.locator('#weltgo').click();
+      await expect(wahl(page)).toBeVisible();
+      await page.locator('[data-sp="junge"]').click();
+      await expect(titel(page)).toContainText('Theaterbüro');
+      await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
+      await expect(page.locator('#heldk image[href="img/spieler/junge.webp"]')).toHaveCount(1);
+      expect(fehler).toEqual([]);
     });
   }
 });

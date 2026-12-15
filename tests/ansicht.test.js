@@ -1,6 +1,6 @@
 /* Tests der Lauf-Geometrie und des Notenbilds in ansicht.js (rein, ohne Browser). */
 const test=require('node:test'),assert=require('node:assert/strict');
-const{naechster,pfad,laenge,punktBei,tonStufe,notenbild}=require('../ansicht.js');
+const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler}=require('../ansicht.js');
 const weg=[[0,0],[10,0],[10,10]];
 const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' ≠ '+b);
 
@@ -183,4 +183,16 @@ test('notenbild: alle Koordinaten liegen für jeden Ton von c4 bis c6 und jede D
       assert.ok(+v>=0&&+v<=(name[0]==='x'||name==='cx'?b:h),ton+' '+d+' '+name+'='+v+' außerhalb von '+b+'×'+h);
     }
   }
+});
+
+test('SPIELER: zwei Ausführungen mit Sprite und Porträt, die Dateien existieren',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  assert.deepEqual(Object.keys(SPIELER).sort(),['junge','maedchen']);
+  for(const s of Object.values(SPIELER))for(const f of[s.bild,s.portrait])assert.ok(fs.existsSync(path.join(__dirname,'..',f)),'Datei fehlt: '+f);
+});
+
+test('gueltigerSpieler: nur maedchen oder junge gelten, alles andere ist keine Wahl',()=>{
+  assert.equal(gueltigerSpieler('maedchen'),'maedchen');
+  assert.equal(gueltigerSpieler('junge'),'junge');
+  for(const x of[undefined,null,'',42,{},['junge'],'Junge','constructor','toString','__proto__'])assert.equal(gueltigerSpieler(x),undefined,String(x));
 });

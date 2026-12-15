@@ -68,6 +68,12 @@ function notenbild(noten,takt){
 
 /* ---------- Darstellung ---------- */
 const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
+const SPIELER={
+ maedchen:{name:'Mädchen',bild:'img/spieler/maedchen.webp',portrait:'img/spieler/maedchen-portrait.webp'},
+ junge:{name:'Junge',bild:'img/spieler/junge.webp',portrait:'img/spieler/junge-portrait.webp'}};
+/* nur die zwei bekannten Namen gelten (auch nicht „constructor“ o. Ä.), sonst gibt es keine Wahl */
+const gueltigerSpieler=s=>typeof s==='string'&&Object.prototype.hasOwnProperty.call(SPIELER,s)?s:undefined;
+const heldBild=()=>{const s=W&&gueltigerSpieler(W.z.spieler);return s?SPIELER[s].bild:'img/held.svg'};
 let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand, zuletzt: zuletzt angetippter Ort}
 
 /* Gespeicherter Spielstand, voll geprüft. Ist er beschädigt oder veraltet, gibt es null (das Spiel beginnt neu).
@@ -78,7 +84,7 @@ const weltZustand=()=>{
   if(!einfach(z)||typeof z.raum!=='string'||!Object.prototype.hasOwnProperty.call(RAEUME,z.raum))return null;
   if(!Array.isArray(z.pos)||z.pos.length!==2||!z.pos.every(n=>Number.isFinite(n)))return null;
   if(!Array.isArray(z.tasche)||!Array.isArray(z.blaetter)||![z.flaggen,z.erledigt,z.stufe].every(einfach))return null;
-  return{...z,tasche:z.tasche.filter(g=>Object.prototype.hasOwnProperty.call(GEGENSTAENDE,g))}};
+  return{...z,spieler:gueltigerSpieler(z.spieler),tasche:z.tasche.filter(g=>Object.prototype.hasOwnProperty.call(GEGENSTAENDE,g))}};
 const speichere=()=>{P.welt=W.z;save()};
 const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -95,13 +101,29 @@ function startWelt(){
   W={z,busy:false,sel:null,zuletzt:null};
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();$('#pip').onclick=pipFragt;
-  zeigeRaum()}
+  const los=()=>zeigeRaum();
+  if(!gueltigerSpieler(W.z.spieler))waehleSpieler(los);else los()}
+
+/* Wahl am Anfang: zwei Figuren zur Auswahl, die Wahl bleibt im Spielstand.
+   Escape schließt nicht (die Wahl ist nötig), Tab bleibt im Fenster. */
+function waehleSpieler(fertig){
+  const ov=document.createElement('div');
+  ov.className='ov2 spielerwahl';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Wer bist du?');
+  setHTML(ov,`<div class="mbox"><div class="q">Wer tanzt am Theater?</div><div class="sp2">${Object.entries(SPIELER).map(([id,s])=>`<button class="btn" data-sp="${id}"><img src="${s.portrait}" alt="">${esc(s.name)}</button>`).join('')}</div></div>`);
+  document.body.appendChild(ov);
+  const knoepfe=[...ov.querySelectorAll('[data-sp]')];
+  knoepfe.forEach(b=>b.onclick=()=>{W.z.spieler=b.dataset.sp;speichere();ov.remove();fertig()});
+  ov.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();return}
+    if(e.key==='Tab'){e.preventDefault();const i=knoepfe.indexOf(document.activeElement);
+      knoepfe[(i+(e.shiftKey?-1:1)+knoepfe.length)%knoepfe.length].focus()}};
+  knoepfe[0].focus()}
 
 function zeigeRaum(){
   const z=W.z,r=RAEUME[z.raum];
   $('.hud b').textContent='🧭 '+r.titel;
   $('.world').style.backgroundImage=`url(${r.bild})`;
-  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="held" transform="translate(${z.pos[0]} ${z.pos[1]})"><g id="heldk"><image href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="img/held.svg" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="held" transform="translate(${z.pos[0]} ${z.pos[1]})"><g id="heldk"><image href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
   const sc=$('#sc');
   sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id)};
   sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
@@ -254,4 +276,4 @@ function pruefeEnde(){
     z.flaggen.ende_gezeigt=true;speichere();
     return sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
-if(typeof module!=='undefined')module.exports={naechster,pfad,laenge,punktBei,tonStufe,notenbild};
+if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild};
