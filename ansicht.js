@@ -44,6 +44,13 @@ function skala(y,m=1){
   if(typeof y!=='number'||!Number.isFinite(y))return P.HELD_VORN*f;
   const t=Math.max(0,Math.min(1,(y-P.Y_HINTEN)/(P.Y_VORN-P.Y_HINTEN)));
   return(P.HELD_HINTEN+t*(P.HELD_VORN-P.HELD_HINTEN))*f}
+/* Pip steht links neben dem Kind (im Bild); ragte er dort aus dem Bild (Eingang am linken Rand, großer Maßstab), steht er rechts.
+   x,y Fußpunkt des Kindes, m Maßstab des Raums. Pip ist im Grundmaß (HELD_BASIS 20) 6,1 breit und steht 7,9 bis 14 neben der Mitte. */
+function pipLinks(x,y,m=1){
+  const f=skala(y,m)/PROPORTION.HELD_BASIS;
+  return x-14*f>=0||x+14*f>160}
+/* lokales x des Pip-Bilds im Kind (#heldk), das beim Gehen nach links gespiegelt wird (scale(-1 1)) */
+const pipX=(links,gespiegelt)=>links!==gespiegelt?-14:7.9;
 /* Höhe einer Figur der Daten: eigene Höhe (hoehe, eine positive Zahl, in Einheiten der Szene und ohne Maßstab), sonst ein Erwachsener an seinem Fußpunkt im Maßstab des Raums */
 const figurHoehe=(o,m=1)=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y,m)*PROPORTION.ERWACHSEN;
 
@@ -84,6 +91,8 @@ function karteGeometrie(K,aktuell){
     const kandidaten=[];
     for(const dy of[-5.5,8.5,1.5,-10,12.5,-14.5])for(const[anker,dx]of[['middle',0],['start',4.5],['end',-4.5]])if(!(anker==='middle'&&dy===1.5))kandidaten.push({anker,lx:s.x+dx,ly:s.y+dy});
     if(2+w>=s.x-8)for(const dy of[-14.5,-10,-5.5,8.5,12.5])kandidaten.push({anker:'start',lx:2,ly:s.y+dy}); // links am Bildrand bündig, nur wenn der Text bis nahe an den Pin reicht
+    for(const dy of[17,-18.5,21])for(const[anker,dx]of[['middle',0],['start',4.5],['end',-4.5]])kandidaten.push({anker,lx:s.x+dx,ly:s.y+dy}); // weiter weg, wenn nahe Wege alles belegen (Station am Rand, K19d)
+    if(2+w>=s.x-8)for(const dy of[17,-18.5,21])kandidaten.push({anker:'start',lx:2,ly:s.y+dy});
     const wahl=kandidaten.find(c=>frei(kasten(c.anker,c.lx,c.ly)))||standard;
     belegt.push(kasten(wahl.anker,wahl.lx,wahl.ly));
     return{id,name:s.name,x:s.x,y:s.y,hier:id===aktuell,anker:wahl.anker,lx:wahl.lx,ly:wahl.ly}});
@@ -288,7 +297,7 @@ function zeigeRaum(){
   sc.onclick=e=>{const g=e.target.closest('[data-id]'),f=e.target.closest('[data-fl]');if(g)tippe(g.dataset.id);else if(f)tippe(f.dataset.fl,true,szenenPunkt(e));else leerKlick(e)};
   sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
     const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
-  zeichneOrte();zeichneLeiste();knoepfe()}
+  zeichneOrte();zeichneLeiste();knoepfe();pipStellen(z.pos[0],z.pos[1],false)}
 
 /* Menschen stehen als Figur im Raum (figur: Bild img/fig/<figur>.webp, Fußpunkt x,y, Höhe hoehe oder nach figurHoehe), mit weichem Bodenschatten.
    Getippt wird auf eine unsichtbare Fläche, die mindestens TIPP_MIN Einheiten breit und hoch ist (bei 568×320 sind das mindestens 44 px). */
@@ -572,12 +581,17 @@ function animiere(pts,tempo,setze,fertig){
     if(f<1)requestAnimationFrame(lauf);else fertig()};
   requestAnimationFrame(lauf)}
 
+/* Pip auf die Seite stellen, auf der er ins Bild passt (samt seinem Schatten) */
+function pipStellen(x,y,gespiegelt){
+  const p=$('#heldpip'),sch=$('#heldk .schatten');if(!p)return;
+  const px=pipX(pipLinks(x,y,raumMass()),!!gespiegelt);
+  p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05)}
 function gehe(ziel,fertig){
   const z=W.z,pts=pfad(RAEUME[z.raum].weg,z.pos,ziel);
   animiere(pts,40*raumMass(),(x,y,links)=>{ // eine größer gezeichnete Figur geht im Bild entsprechend schneller (gleiche Schrittzahl)
     const h=$('#held');if(!h)return;
     h.setAttribute('transform',heldTransform(x,y));
-    $('#heldk').setAttribute('transform',links?'scale(-1 1)':'')},
+    $('#heldk').setAttribute('transform',links?'scale(-1 1)':'');pipStellen(x,y,links)},
   ()=>{z.pos=pts[pts.length-1].slice();fertig()})}
 
 /* Klick ins Leere (kein Ort getroffen): eine kurze, freundliche Antwort aus LEER (WELT.leer: nie dieselbe zweimal hintereinander, Pip erst ab pip_da)
@@ -779,4 +793,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

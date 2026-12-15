@@ -487,3 +487,24 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
     assert.equal(inFlaeche({},[10,10]),false);
   });
 }
+
+/* ---------- Pip im Bild (A16c) ---------- */
+{
+  const{pipLinks,pipX,skala,PROPORTION}=require('../ansicht.js');
+  const{RAEUME}=require('../raeume.js');
+  test('pipLinks: Pip steht links, außer er ragte dort aus dem Bild; pipX berücksichtigt die Spiegelung beim Gehen',()=>{
+    assert.equal(pipLinks(80,90,1),true);
+    assert.equal(pipLinks(13,90,.95),false); // vor dem Theater am linken Rand
+    assert.equal(pipLinks(20,92,1.7),false); // großer Maßstab
+    assert.equal(pipLinks(30,92,1.7),false);assert.equal(pipLinks(30,92,1),true); // erst der Maßstab schiebt Pip aus dem Bild
+    assert.equal(pipLinks(155,92,1),true);
+    assert.equal(pipX(true,false),-14);assert.equal(pipX(false,false),7.9);
+    assert.equal(pipX(true,true),7.9);assert.equal(pipX(false,true),-14); // gespiegelt: das Bild wird mitgespiegelt
+  });
+  test('alle Eingänge: Pip liegt ganz im Bild (links oder rechts vom Kind)',()=>{
+    for(const[id,r]of Object.entries(RAEUME))for(const[e,[x,y]]of Object.entries(r.eingaenge)){
+      const f=skala(y,r.massstab)/PROPORTION.HELD_BASIS,links=pipLinks(x,y,r.massstab);
+      const von=links?x-14*f:x+7.9*f,bis=von+6.1*f;
+      assert.ok(von>=0&&bis<=160,id+'.'+e+': '+von.toFixed(1)+' bis '+bis.toFixed(1))}
+  });
+}
