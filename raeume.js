@@ -2,6 +2,9 @@
 /* Akt-1-Ausschnitt der Spielwelt (Prototyp 2): Markt, Theater (Außenansicht, Foyer als Verteiler, Büro, Arbeitszimmer), Buchladen (Außenansicht, Laden). Koordinaten 160×100.
    Die Lagen der Orte, Wege und Stationen sind aus den Bildern unter img/szenen/ und img/karte.jpg gelesen (Spielkoordinate x = Pixel/8, y = Pixel/7,14 bei 1280×714).
    Die Texte laufen ohne Aufnahme (fertig:false). Sprecher wie in data.js: E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler. */
+/* Zweites Antippen eines versteckten Nussknackers: freundlich und für alle Räume gleich (eine Aufnahme je Satz) */
+const NUSS_SONST=[['E|Der kleine Nussknacker nickt dir zu. Den hast du schon gefunden.'],['E|Er zwinkert dir zu: Du hast ihn längst entdeckt.'],['P|Gut gesehen! Aber diesen Nussknacker kennst du schon.']];
+const nuss=(x,y,lohn,lines)=>({id:'nuss',art:'versteck',x,y,cap:'Versteckter Nussknacker',lohn,lines,sonst:NUSS_SONST});
 const RAEUME={
  markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,snow:18,
   weg:[[8,88],[80,88],[152,88]],
@@ -21,6 +24,7 @@ const RAEUME={
    {id:'drehorgel',art:'hoeren',melodie:'marsch',flagge:'hat_gehoert',x:67,y:66,cap:'Drehorgel',e:'🎶',lines:[
      'E|Ein Mann dreht die Kurbel einer Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
      'E|Du schreibst dir die Noten auf, so gut du kannst.']},
+   nuss(36,59,{art:'wissen',id:'striezelmarkt'},['E|Zwischen den Lebkuchen auf einem Stand steht ein winziger Nussknacker.','P|Er flüstert: Der Dresdner Striezelmarkt ist der älteste Weihnachtsmarkt in Deutschland, den man in alten Urkunden findet. Seit dem Jahr 1434!']),
    {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',
     hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Tipp auf den Wegweiser. Auf der Karte kennst du vielleicht ein Haus, in dem ich zu Hause bin.']}]},
 
@@ -46,6 +50,7 @@ const RAEUME={
      'E|Du schreibst dir die Noten auf.']},
    {id:'papierkorb',art:'gegenstand',x:34,y:78,cap:'Papierkorb',gibt:'blatt_b',lines:['E|Im Papierkorb liegt die andere Hälfte des Notenblatts!'],
     hinweise:['P|Manchmal landet etwas Wichtiges, wo man es nicht erwartet.','P|Dort, wo man Zettel wegwirft, könnte etwas liegen.','P|Der Papierkorb unten links ist nicht leer.']},
+   nuss(125,46,{art:'wissen',id:'spieluhr'},['E|Oben auf dem Rahmen eines Plakats sitzt ein winziger Nussknacker.','P|Er hat die Spieluhr durchschaut: Eine Walze mit kleinen Stiften zupft die Zungen eines Metallkamms. So entsteht die Melodie.']),
    {id:'tuer',art:'ausgang',x:148,y:52,cap:'Tür',darstellung:'tuer',ziel:['arbeitszimmer','tuer'],mit:'schluessel',
     sperrgrund:'P|Die Tür zu Tschaikowskis Arbeitszimmer ist abgeschlossen. Wir brauchen einen Schlüssel!',
     hinweise:['P|Eine Tür, die nicht aufgeht, wartet auf etwas.','P|Hier hilft dir etwas, das du im Büro gefunden hast.','P|Tippe den Schlüssel oben links in der Leiste an und dann die Tür.']},
@@ -93,6 +98,7 @@ const RAEUME={
     sperrgrund:'T|Das Pult bleibt leer, bis wir wissen, zu welchem Stück das Blatt gehört.',
     lines:['E|Du legst das Notenblatt auf das Pult. Es passt genau!','T|Das erste Blatt von acht! Danke dir.'],
     hinweise:['P|Das Pult wartet auf etwas.','P|Wenn das Klavier gespielt hat, gehört das ganze Blatt hierher.','P|Tippe das Notenblatt in der Leiste an und dann das Pult.']},
+   nuss(50,28,{art:'tipp',id:'tipp_blatt'},['E|Auf einem Regalbrett zwischen den Büchern steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Ein Notenblatt ist erst vollständig, wenn beide Hälften da sind.']),
    {id:'treppe',art:'ausgang',x:10,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer']}]},
 
  buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,
@@ -120,6 +126,7 @@ const RAEUME={
        {text:'Danke!',weiter:'wieder'}]},
      ballett:{lines:['B|Herr Tschaikowski hat dazu ein Ballett komponiert. Es erzählt die Geschichte so, wie der Franzose Alexandre Dumas sie erzählt hat.','B|Ein Ballett ist eine Geschichte, die auf der Bühne getanzt wird, begleitet von einem Orchester.'],wissen:'ballett',optionen:[
        {text:'Danke!',weiter:'wieder'}]}}},
+   nuss(103,71,{art:'wissen',id:'hoffmann_vielseitig'},['E|Am Ende des Ladentischs steht ein winziger Nussknacker, halb hinter einem Bücherstapel.','P|Er flüstert: Hoffmann hat nicht nur Märchen geschrieben. Er war auch Jurist, hat Musik komponiert und gezeichnet.']),
    {id:'tuer_raus',art:'ausgang',x:21,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',ziel:['buchladen_aussen','tuer']}]},
 
  foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,
@@ -140,6 +147,7 @@ const RAEUME={
    {id:'buehne',art:'ansehen',x:130,y:63,cap:'Schmale Tür',
     reaktionen:[{id:'tuer',wissen:'buehne',lines:['E|Die schmale Tür in der Seitenwand führt zur Bühne. Sie ist verschlossen.','P|Dahinter wird gebaut und gemalt, bevor der Vorhang aufgeht.']}],
     sonst:[['E|Von der Bühne dringt ein dumpfes Hämmern herüber.'],['P|Die schmale Tür geht heute nicht auf.']]},
+   nuss(112,25,{art:'instrument',id:'triangel'},['E|Oben auf dem Gesims über der Rundbogentür steht ein winziger Nussknacker. In der Hand hält er eine Triangel.','E|Ting! Er schenkt sie dir für deine Sammlung.']),
    {id:'zuschauerraum',art:'ansehen',x:147,y:45,cap:'Blaue Tür',
     reaktionen:[{id:'tuer',wissen:'orchestergraben',lines:['E|Die blaugoldene Doppeltür öffnet erst zur Vorstellung.','P|Dahinter sitzen abends die Gäste.']}],
     sonst:[['E|Die blauen Flügel der Tür glänzen golden im Licht des Kronleuchters.'],['P|Bis zur Vorstellung bleibt diese Tür zu.']]}]},
@@ -154,6 +162,7 @@ const RAEUME={
       'P|Das ist das Mariinski-Theater, mein Zuhause! Es wurde 1860 eröffnet. Bald tanzen hier alle den Nussknacker zum ersten Mal.']}],
     sonst:[['E|Die Tänzerin auf dem Plakat balanciert auf den Zehenspitzen.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},
    {id:'tuer',art:'ausgang',x:117,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['foyer','eingang']},
+   nuss(60,66,{art:'tipp',id:'tipp_wand'},['E|Auf einer Stufe der Treppe steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Wer in ein Büro kommt, sieht oft zuerst, was an der Wand hängt.']),
    {id:'strasse',art:'ausgang',x:28,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte'}]},
 
  buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,snow:18,
@@ -166,6 +175,7 @@ const RAEUME={
       'E|Solche Figuren kommen aus dem Erzgebirge und sind weltberühmt.']}],
     sonst:[['E|Im Fenster liegen Bücher über Bücher.'],['E|Der kleine Nussknacker schaut dich streng an.']]},
    {id:'tuer',art:'ausgang',x:101,y:62,cap:'Tür zum Buchladen',darstellung:'tuer',ziel:['buchladen','tuer']},
+   nuss(82,73,{art:'instrument',id:'tamburin'},['E|Auf der Fensterbank des Schaufensters steht ein winziger Nussknacker mit einem Tamburin.','E|Rassel, rassel! Dann schenkt er es dir für deine Sammlung.']),
    {id:'strasse',art:'ausgang',x:142,y:72,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte'}]}
 };
 
@@ -197,6 +207,9 @@ const KATALOG={
   marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]},
   walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'nk/walzer',summen:'mel/walzer-summen',takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']},
   zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'nk/zuckerfee',summen:'mel/zuckerfee-summen',takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}},
+ instrumente:{
+  triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
+  tamburin:{name:'Tamburin',familie:'Schlagwerk',bild:'img/instrumente/tamburin.webp',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'}},
  wissen:{
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},
   lebenslauf:{text:'Peter Tschaikowski wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.'},
@@ -208,6 +221,11 @@ const KATALOG={
   spitzenschuhe:{text:'Ballerinas tanzen auf den Zehenspitzen. Dafür ist die Spitze ihrer Schuhe innen hart: Sie besteht aus Schichten von Stoff, Papier und Leim.',zusatz:true},
   buehne:{text:'Hinter der Bühne arbeiten viele Menschen, die das Publikum nie sieht, zum Beispiel Bühnenbauer und Menschen für Licht und Kostüme.',zusatz:true},
   orchestergraben:{text:'Das Orchester sitzt im Theater nicht auf der Bühne, sondern in einem tiefer liegenden Raum davor, dem Orchestergraben.',zusatz:true},
+  striezelmarkt:{text:'Der Dresdner Striezelmarkt ist der älteste Weihnachtsmarkt in Deutschland, den man in alten Urkunden findet. Er wurde schon im Jahr 1434 erwähnt.',zusatz:true},
+  spieluhr:{text:'In einer Spieluhr dreht sich eine Walze mit kleinen Stiften. Die Stifte zupfen die Zungen eines Metallkamms, und so entsteht die Melodie.',zusatz:true},
+  hoffmann_vielseitig:{text:'E. T. A. Hoffmann war nicht nur Schriftsteller. Er war auch Jurist, hat Musik komponiert und gezeichnet.',zusatz:true},
+  tipp_wand:{text:'Wer in ein Büro kommt, sieht oft zuerst, was an der Wand hängt.',tipp:true},
+  tipp_blatt:{text:'Ein Notenblatt ist erst vollständig, wenn beide Hälften da sind.',tipp:true},
   zar:{text:'Bis 1917 wurde Russland von einem Zaren regiert.',zusatz:true},
   erzgebirge:{text:'Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt.',zusatz:true}},
  fragen:[

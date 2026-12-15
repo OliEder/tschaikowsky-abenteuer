@@ -47,7 +47,8 @@ test('Zu jeder Melodie gibt es eine Antwort, die kennt:<id> setzt, und gehoert:<
 test('Jedes Wissen des Katalogs kommt vor, und jedes vorkommende Wissen steht im Katalog',()=>{
   const benutzt=new Set(alleOrte().flatMap(([,o])=>[
     ...(o.reaktionen||[]).filter(r=>!Array.isArray(r)).map(r=>r.wissen),
-    ...knoten(o).map(n=>n.wissen)].filter(Boolean)));
+    ...knoten(o).map(n=>n.wissen),
+    ...(o.art==='versteck'&&['wissen','tipp'].includes(o.lohn.art)?[o.lohn.id]:[])].filter(Boolean)));
   for(const id of Object.keys(KATALOG.wissen))assert.ok(benutzt.has(id),'Wissen ohne Ort: '+id);
   for(const id of benutzt)assert.ok(KATALOG.wissen[id],'Wissen nicht im Katalog: '+id);
 });
@@ -292,4 +293,71 @@ test('Von draußen führt die Tür ins Foyer, vom Foyer geht es zurück, und die
   z.raum='foyer';
   r=WELT.ausloesen(z,RAEUME,'buerotuer');assert.equal(z.raum,'buero');
   r=WELT.ausloesen(z,RAEUME,'strasse');assert.equal(z.raum,'foyer');
+});
+
+/* ---- K14 Teil 3: je Raum ein versteckter Nussknacker ---- */
+const verstecke=()=>Object.entries(RAEUME).map(([rid,r])=>[rid,r.orte.filter(o=>o.art==='versteck')]);
+
+test('Jeder Raum hat genau einen versteckten Nussknacker, die Belohnungen sind gemischt',()=>{
+  for(const[rid,v]of verstecke()){
+    assert.equal(v.length,1,rid+' braucht genau ein Versteck');
+    assert.equal(v[0].cap,'Versteckter Nussknacker');
+    assert.equal(v[0].id,'nuss');
+  }
+  const soll={foyer:['instrument','triangel'],markt:['wissen'],theater_aussen:['tipp'],buero:['wissen'],arbeitszimmer:['tipp'],buchladen_aussen:['instrument','tamburin'],buchladen:['wissen']};
+  assert.deepEqual(Object.keys(soll).sort(),Object.keys(RAEUME).sort());
+  for(const[rid,[art,id]]of Object.entries(soll)){
+    const l=ort(rid,'nuss').lohn;
+    assert.equal(l.art,art,rid);
+    if(id)assert.equal(l.id,id,rid);
+  }
+});
+
+test('Die Zahl der Nussknacker ist 7, alle lassen sich in einem Spiel finden, und der Zähler stimmt',()=>{
+  const z=WELT.neu(RAEUME,START);
+  assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:0,gesamt:7});
+  let n=0;
+  for(const rid of Object.keys(RAEUME)){
+    z.raum=rid;
+    const r=WELT.ausloesen(z,RAEUME,'nuss');
+    assert.equal(r.art,'versteck');assert.equal(r.wiederholt,false);
+    if(r.wissen)WELT.gelesen(z,r.wissen);
+    assert.equal(WELT.nussknacker(z,RAEUME).gefunden,++n);
+    assert.equal(WELT.ausloesen(z,RAEUME,'nuss').wiederholt,true,rid+': zweites Antippen');
+  }
+  assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:7,gesamt:7});
+  const nb=WELT.notizbuch(z,KATALOG,RAEUME);
+  assert.deepEqual(nb.instrumente.map(i=>i.id),['triangel','tamburin']);
+  assert.deepEqual(nb.nussknacker,{gefunden:7,gesamt:7});
+  assert.equal(nb.gelernt.filter(w=>w.tipp).length,2);
+});
+
+test('Jeder Nussknacker ist im Suchlauf erreichbar und nichts hängt von ihm ab',()=>{
+  assert.deepEqual(hauptlauf().nie,[]);
+  for(const rid of Object.keys(RAEUME)){
+    const R=kopie(RAEUME);for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='gespraech'&&!(o.art==='versteck'&&r!==R[rid]));
+    const l=lauf('nuss:'+rid,R,KOMBI,z=>z.flaggen['nuss:'+rid]===true);
+    assert.equal(l.loesbar,true,'nuss:'+rid+' nicht erreichbar');
+  }
+});
+
+test('Katalog: Instrumente mit Bild, die Tipps verraten keine Lösung, das Wissen der Verstecke ist belegt (Zusatz oder Tipp)',()=>{
+  assert.deepEqual(Object.keys(KATALOG.instrumente),['triangel','tamburin']);
+  for(const i of Object.values(KATALOG.instrumente))da(i.bild);
+  for(const[,o]of alleOrte().filter(([,o])=>o.art==='versteck')){
+    const l=o.lohn;
+    if(l.art==='tipp'){
+      assert.equal(KATALOG.wissen[l.id].tipp,true);
+      assert.ok(!/\d|Schlüssel|Lösung|Zahl/.test(KATALOG.wissen[l.id].text),'Tipp verrät zu viel: '+KATALOG.wissen[l.id].text);
+    }
+    if(l.art==='wissen')assert.equal(KATALOG.wissen[l.id].zusatz,true);
+  }
+});
+
+test('Die Zeilen der Verstecke sind für alle Räume gleich freundlich: mindestens drei Antworten für das zweite Antippen',()=>{
+  for(const[rid,[o]]of verstecke())assert.ok(o.sonst.length>=3,rid);
+});
+
+test('Versteckte Nussknacker liegen im Bild und nicht auf dem Rand',()=>{
+  for(const[rid,[o]]of verstecke())assert.ok(o.x>=5&&o.x<=155&&o.y>=5&&o.y<=95,rid+': '+o.x+','+o.y);
 });
