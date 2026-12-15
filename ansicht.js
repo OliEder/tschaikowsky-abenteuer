@@ -71,15 +71,15 @@ function tonStufe(ton){
   const stufe=+m[3]*7+TONSTUFE[m[1]]-E4;
   if(stufe<STUFE_MIN||stufe>STUFE_MAX)throw new Error('Ton außerhalb von c4 bis c6: '+ton);
   return{stufe,vorzeichen:m[2]}}
-/* noten: [[Ton, Dauer in Achteln]], takt: '4/4'. Rückgabe: SVG als Text. Ungültige Eingaben werfen einen Fehler. */
-function notenbild(noten,takt){
+/* noten: [[Ton, Dauer in Achteln]], takt: '4/4', name (optional, nur wenn der Name bekannt ist) kommt in die Beschriftung. Rückgabe: SVG als Text. Ungültige Eingaben werfen einen Fehler. */
+function notenbild(noten,takt,name){
   if(!Array.isArray(noten)||!noten.every(Array.isArray))throw new Error('Ungültige Noten');
   const t=typeof takt==='string'?takt.match(/^(\d{1,2})\/(\d{1,2})$/):null;
   if(!t)throw new Error('Ungültiger Takt: '+takt);
   const zaehler=+t[1],nenner=+t[2];
   /* A: Abstand zweier Linien. Y0: y der untersten Linie. X0: x der ersten Note. DX: Abstand der Noten. STIEL: kürzeste Stiellänge. */
   const A=3,Y0=26,X0=22,DX=13,STIEL=9,breite=X0+noten.length*DX+4,y=s=>Y0-s*A/2;
-  let svg=`<svg class="noten" viewBox="0 0 ${breite} 40" role="img" aria-label="Notenbild im ${zaehler}/${nenner}-Takt, ${noten.length} Noten">`;
+  let svg=`<svg class="noten" viewBox="0 0 ${breite} 40" role="img" aria-label="Notenbild${name?' '+String(name).replace(/[&<>"]/g,' '):''} im ${zaehler}/${nenner}-Takt, ${noten.length} Noten">`;
   for(let i=0;i<5;i++)svg+=`<line class="ls" x1="2" x2="${breite-2}" y1="${y(i*2)}" y2="${y(i*2)}"/>`;
   svg+=`<text class="tk" x="9" y="${y(6)+2}" text-anchor="middle">${zaehler}</text><text class="tk" x="9" y="${y(2)+2}" text-anchor="middle">${nenner}</text>`;
   noten.forEach(([ton,d],i)=>{
@@ -181,10 +181,12 @@ function startWelt(){
    beiEscape entscheidet, ob das Fenster schließt. Gibt die Funktion zurück, die die Falle wieder entfernt. */
 function tabFalle(ov,beiEscape){
   const h=e=>{
+    const fenster=document.querySelectorAll('.ov2');
+    if(fenster.length&&fenster[fenster.length-1]!==ov)return; // liegt ein anderes Fenster darüber (Notizbuch über der Karte), gehört die Taste ihm
     if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(beiEscape)beiEscape();return}
     if(e.key!=='Tab')return;
     e.preventDefault();
-    const k=[...ov.querySelectorAll('button:not(:disabled)')],n=k.length,i=k.indexOf(document.activeElement);
+    const k=[...ov.querySelectorAll('button:not(:disabled),[tabindex="0"]')],n=k.length,i=k.indexOf(document.activeElement);
     if(!n)return ov.focus();
     k[i<0?(e.shiftKey?n-1:0):(i+(e.shiftKey?-1:1)+n)%n].focus()};
   document.addEventListener('keydown',h,true);
@@ -282,27 +284,31 @@ function summenZeigen(wurzel){
    Die Seite dahinter ist gesperrt (inert), ein laufendes Gespräch wird angehalten, Escape schließt (und geht nie an die Seite weiter),
    die Pfeiltasten wechseln die Reiter, Tab läuft im Kreis. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
 function notizbuch(tab='melodien'){
-  if($('.ov2'))return;
+  if($('.ov2.notizbuch'))return;
   const g=gen,nb=WELT.notizbuch(W.z,KATALOG),play=$('.play'),t=talk,pz=$('#pz');
   const pausiert=!!t&&!(pz&&pz.getAttribute('aria-label')==='Fortsetzen'); // eine schon angehaltene Sprechblase bleibt auch danach angehalten
   if(pausiert)t.pause();
   const ov=document.createElement('div');
   ov.className='ov2 notizbuch';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Notizbuch');ov.tabIndex=-1;
   const REITER=[['melodien','🎵','Melodien'],['gelernt','📖','Gelernt'],['fragen','❓','Fragen']],IDS=REITER.map(r=>r[0]);
-  const bild=m=>{try{return notenbild(m.noten,m.takt)}catch(e){return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
+  const bild=m=>{try{return notenbild(m.noten,m.takt,m.name)}catch(e){console.error(e);return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
   const inhalt={
     melodien:()=>nb.melodien.length?nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"></span>`:''}${m.ausschnitt?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`).join(''):'<p class="note">Noch keine Melodie notiert. Hör dich in der Stadt um!</p>',
     gelernt:()=>nb.gelernt.length?`<ul class="gel">${nb.gelernt.map(x=>`<li>${esc(x.text)}${x.zusatz?' <small>Zusatz</small>':''}</li>`).join('')}</ul>`:'<p class="note">Noch nichts notiert.</p>',
     fragen:()=>nb.fragen.length?`<ul class="gel">${nb.fragen.map(q=>`<li>${esc(q.text)}</li>`).join('')}</ul>`:'<p class="note">Gerade keine offenen Fragen. Schau dich weiter um!</p>'};
+  /* Über der Karte: ihr Knopf #knb hat das Fenster geöffnet, das Fenster darunter ist gesperrt, solange das Notizbuch offen ist */
+  const unten=[...document.querySelectorAll('.ov2')],knb=document.querySelector('.ov2.karte #knb'),warInert=!!(play&&play.inert);
+  unten.forEach(x=>x.inert=true);
   let wache=0,ab=()=>{},spielte=false;
   const zu=()=>{
-    clearInterval(wache);ab();document.removeEventListener('keydown',taste,true);ov.remove();if(play)play.inert=false;
+    clearInterval(wache);ab();document.removeEventListener('keydown',taste,true);ov.remove();
+    unten.forEach(x=>x.inert=false);if(play)play.inert=warInert;
     if(g!==gen)return; // das Spiel wurde verlassen: nichts mehr anfassen
     stopClip();
     if(pausiert&&talk===t)spielte?t.replay():t.toggle(); // nach einem Klang im Fenster ist die Stimme weg: die Zeile beginnt neu
-    const b=$('#nbbtn');if(b)b.focus()};
+    const b=knb&&knb.isConnected?knb:$('#nbbtn');if(b)b.focus()};
   const zeichne=n=>{
-    setHTML(ov,`<div class="mbox"><div class="kopf"><div class="q">📒 Notizbuch</div><button class="btn sm alt" id="nbzu" aria-label="Notizbuch schließen">✕ Schließen</button></div><div class="reiter" role="tablist" aria-label="Teile des Notizbuchs">${REITER.map(([id,e,name])=>`<button class="btn sm${id===n?'':' alt'}" role="tab" id="nbt-${id}" aria-selected="${id===n}" aria-controls="nbp" data-t="${id}"><span aria-hidden="true">${e}</span> ${name}${nb[id].length?' ('+nb[id].length+')':''}</button>`).join('')}</div><div class="nbinhalt" role="tabpanel" id="nbp" aria-labelledby="nbt-${n}">${inhalt[n]()}</div></div>`);
+    setHTML(ov,`<div class="mbox"><div class="kopf"><div class="q">📒 Notizbuch</div><button class="btn sm alt" id="nbzu" aria-label="Notizbuch schließen">✕ Schließen</button></div><div class="reiter" role="tablist" aria-label="Teile des Notizbuchs">${REITER.map(([id,e,name])=>`<button class="btn sm${id===n?'':' alt'}" role="tab" id="nbt-${id}" aria-selected="${id===n}" aria-controls="nbp" data-t="${id}"><span aria-hidden="true">${e}</span> ${name}${nb[id].length?' ('+nb[id].length+')':''}</button>`).join('')}</div><div class="nbinhalt" role="tabpanel" id="nbp" tabindex="0" aria-labelledby="nbt-${n}">${inhalt[n]()}</div></div>`);
     ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>wechsle(b.dataset.t));
     ov.querySelector('#nbzu').onclick=zu;
     summenZeigen(ov)};
@@ -351,7 +357,9 @@ function gespraech(r){
     W.busy=true;
     const box=panel(),opt=k.optionen;
     box.classList.add('gesp');
-    setHTML(box,`<div class="antw" role="group" aria-label="Antworten">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div><button class="btn sm alt" id="gend">Gespräch beenden</button>`);
+    const [w0,t0]=k.lines&&k.lines.length?split(k.lines[k.lines.length-1]):['',''];
+    const frage=t0?`Antworten auf ${(WHO[w0]||['',''])[1]?(WHO[w0][1]+': '):''}„${t0}“`:'Antworten';
+    setHTML(box,`<div class="antw" role="group" aria-label="${esc(frage)}">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div><button class="btn sm alt" id="gend">Gespräch beenden</button><div class="du" id="du" aria-live="polite" aria-atomic="true"></div>`);
     let gewaehlt=false;
     const waehle=i=>{
       if(gewaehlt||g!==gen)return;
@@ -359,7 +367,8 @@ function gespraech(r){
       if(!w.ok)return;
       gewaehlt=true;document.onkeydown=null;
       speichere();
-      setHTML(box,`<div class="du" aria-live="polite">${esc(a.text)}</div>`);
+      box.querySelector('.antw').remove();$('#gend').remove();
+      setHTML($('#du'),esc(a.text)); // die Live-Region war schon da: nur ihr Inhalt wechselt
       later(()=>{if(w.ende||!w.weiter)ende();else zeige(w.weiter)},700)};
     box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>waehle(+b.dataset.i));
     $('#gend').onclick=ende;
@@ -499,7 +508,7 @@ function karteOeffnen(von){
   ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Karte');ov.tabIndex=-1;
   const wege=geo.wege.map(w=>`<polyline class="kunter" points="${w}"/><polyline class="kpfad" points="${w}"/>`).join('');
   const pins=geo.pins.map(p=>`<g class="pin${p.hier?' hier':''}" data-st="${p.id}" transform="translate(${p.x} ${p.y})"><circle class="punkt" r="3.4"/><text x="${(p.lx-p.x).toFixed(1)}" y="${(p.ly-p.y).toFixed(1)}" text-anchor="${p.anker}">${esc(p.name)}</text><circle class="treffer" r="7"/></g>`).join('');
-  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><image href="img/karte.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${wege}${pins}<g id="kmarke" transform="translate(${S[aktuell].x} ${S[aktuell].y})"><circle r="2.4"/></g></svg><div class="kfuss"><div class="ziele" role="group" aria-label="Ziele">${Object.entries(S).map(([id,s])=>`<button class="btn sm${id===aktuell?' alt':''}" data-st="${id}"${id===aktuell?' aria-label="'+esc(s.name)+' (hier)"':''}>${id===aktuell?'📍 ':''}${esc(s.name)}</button>`).join('')}</div><button class="btn sm alt" id="kzu">↩ Zurück</button></div></div>`);
+  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><image href="img/karte.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${wege}${pins}<g id="kmarke" transform="translate(${S[aktuell].x} ${S[aktuell].y})"><circle r="2.4"/></g></svg><div class="kfuss"><div class="ziele" role="group" aria-label="Ziele">${Object.entries(S).map(([id,s])=>`<button class="btn sm${id===aktuell?' alt':''}" data-st="${id}"${id===aktuell?' aria-label="'+esc(s.name)+' (hier)"':''}>${id===aktuell?'📍 ':''}${esc(s.name)}</button>`).join('')}</div><button class="btn sm alt" id="knb" aria-label="Notizbuch öffnen"><span aria-hidden="true">📒</span> Notizbuch</button><button class="btn sm alt" id="kzu">↩ Zurück</button></div></div>`);
   let wache=0,unterwegs=false,ab=()=>{};
   const zu=()=>{clearInterval(wache);ab();ov.remove();if(play)play.inert=false};
   const bleibe=()=>{zu();W.busy=false;fokus()};
@@ -512,6 +521,7 @@ function karteOeffnen(von){
       ()=>{zu();if(g!==gen)return;WELT.reise(W.z,RAEUME,KARTE,id);W.zuletzt=null;zeigeRaum();speichere();W.busy=false;pruefeEnde()})};
   ov.querySelectorAll('[data-st]').forEach(e=>e.onclick=()=>fahre(e.dataset.st));
   ov.querySelector('#kzu').onclick=bleibe;
+  ov.querySelector('#knb').onclick=()=>{if(!unterwegs)notizbuch()}; // während der Fahrt kein Öffnen (die Knöpfe sind dann auch gesperrt)
   /* Escape schließt (nicht mitten in der Fahrt), Tab bleibt im Fenster, auch bei Fokus auf body */
   ab=tabFalle(ov,()=>{if(!unterwegs)bleibe()});
   if(play)play.inert=true;

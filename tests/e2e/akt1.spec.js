@@ -1694,3 +1694,268 @@ test.describe('Nachbesserung nach der Prüfung (A5b): Doppelklick, „Notiert“
     expect(fehler).toEqual([]);
   });
 });
+
+test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
+  const nbk = page => page.locator('#nbbtn');
+  const nb = page => page.locator('.ov2.notizbuch');
+  const panelNb = page => page.locator('.ov2.notizbuch #nbp');
+  const knb = page => karte(page).locator('#knb');
+  const alles = { ...Object.fromEntries(['marsch', 'walzer', 'zuckerfee'].flatMap(m => [['gehoert:' + m, true], ['kennt:' + m, true]])), ...Object.fromEntries(['lebenslauf', 'auftrag', 'hoffmann', 'ballett', 'mariinski', 'jahr1892', 'zar'].map(w => ['gelernt:' + w, true])) };
+  async function starte(page, welt) {
+    await mitStand(page, welt);
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+  }
+  const imNotizbuch = page => page.evaluate(() => !!document.activeElement.closest('.ov2.notizbuch'));
+
+  test.describe('Tastatur und Platz im Querformat', () => {
+    test.use({ viewport: { width: 568, height: 320 } });
+    test('das Tabpanel „Gelernt“ ist mit Tab erreichbar, beschriftet und mit PageDown und Pfeil nach unten rollbar; der Inhalt hat Platz', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await starte(page, marktStand({ flaggen: alles }));
+      await nbk(page).click();
+      await page.locator('[data-t="gelernt"]').click();
+      const p = panelNb(page);
+      await expect(p).toHaveAttribute('tabindex', '0');
+      await expect(p).toHaveAttribute('role', 'tabpanel');
+      await expect(p).toHaveAttribute('aria-labelledby', 'nbt-gelernt');
+      const m = await p.evaluate(e => ({ sh: e.scrollHeight, ch: e.clientHeight, st: e.scrollTop }));
+      expect(m.sh).toBeGreaterThan(m.ch); // es gibt etwas zu rollen
+      expect(m.ch).toBeGreaterThanOrEqual(215); // der Kopf nimmt eine Zeile, nicht zwei
+      // Tab läuft durch Reiter und Schließen bis zum Inhalt und im Kreis zurück
+      let da = false;
+      for (let i = 0; i < 8 && !da; i++) { await page.keyboard.press('Tab'); da = await p.evaluate(e => e === document.activeElement); }
+      expect(da).toBe(true);
+      await page.keyboard.press('PageDown');
+      await expect.poll(() => p.evaluate(e => e.scrollTop)).toBeGreaterThan(0);
+      const nachPd = await p.evaluate(e => e.scrollTop);
+      await page.keyboard.press('ArrowDown');
+      await expect.poll(() => p.evaluate(e => e.scrollTop)).toBeGreaterThan(nachPd);
+      await page.keyboard.press('End');
+      await expect.poll(() => p.evaluate(e => e.scrollHeight - e.clientHeight - e.scrollTop)).toBeLessThan(2);
+      // die letzte Zeile (Fußnote) ist am Ende ganz sichtbar
+      const letzte = await p.locator('li').last().boundingBox(), kasten = await p.boundingBox();
+      expect(letzte.y + letzte.height).toBeLessThanOrEqual(kasten.y + kasten.height + 1);
+      expect(await imNotizbuch(page)).toBe(true);
+      // weiter mit Tab landet man wieder bei den Knöpfen, nicht auf der gesperrten Seite
+      await page.keyboard.press('Tab');
+      expect(await imNotizbuch(page)).toBe(true);
+      await page.keyboard.press('Shift+Tab');
+      await expect(p).toBeFocused();
+      // ein Rollhinweis: Verlaufsschatten und eigene Rollleiste
+      const st = await p.evaluate(e => { const c = getComputedStyle(e); return { bg: c.backgroundImage, sc: c.scrollbarColor }; });
+      expect(st.bg).toContain('gradient');
+      expect(st.sc).not.toBe('auto');
+      expect(fehler).toEqual([]);
+    });
+
+    test('Melodien: mit Tab und PageDown erreicht man auch die weiteren Melodien', async ({ page }) => {
+      await starte(page, marktStand({ flaggen: alles }));
+      await nbk(page).click();
+      const p = panelNb(page);
+      await expect(p.locator('.mel')).toHaveCount(3);
+      expect(await p.evaluate(e => e.scrollHeight > e.clientHeight)).toBe(true);
+      await p.focus();
+      await page.keyboard.press('End');
+      await expect.poll(() => p.evaluate(e => e.scrollHeight - e.clientHeight - e.scrollTop)).toBeLessThan(2);
+      const letzte = await p.locator('.mel').last().boundingBox(), kasten = await p.boundingBox();
+      expect(letzte.y + letzte.height).toBeLessThanOrEqual(kasten.y + kasten.height + 1);
+    });
+
+    test('„Zurück zum Raum“ im Rätsel ist im niedrigen Querformat 44 px hoch', async ({ page }) => {
+      await starte(page, stand());
+      await ort(page, 'schublade').click();
+      const b = await page.locator('#zurueck').boundingBox();
+      expect(b.height).toBeGreaterThanOrEqual(44);
+      expect(b.y).toBeGreaterThanOrEqual(0);
+      // die Frage läuft nicht unter den Knopf
+      const q = await page.locator('#p > .q').evaluate(e => { const r = e.getBoundingClientRect(); return { rechts: r.right - parseFloat(getComputedStyle(e).paddingRight) }; });
+      expect(q.rechts).toBeLessThanOrEqual(b.x + 1);
+    });
+  });
+
+  test.describe('Notizbuch auf der Karte', () => {
+    test('die Karte hat einen Notizbuch-Knopf (beschriftet, 44 px); das Notizbuch öffnet darüber, Escape schließt nur es, die Karte bleibt, der Fokus kehrt auf den Knopf zurück', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await starte(page, marktStand({ flaggen: alles }));
+      await ort(page, 'wegweiser').click();
+      await karte(page).waitFor();
+      await expect(knb(page)).toHaveAccessibleName('Notizbuch öffnen');
+      const b = await knb(page).boundingBox();
+      expect(b.height).toBeGreaterThanOrEqual(44);
+      expect(b.width).toBeGreaterThanOrEqual(44);
+      await knb(page).focus();
+      await page.keyboard.press('Enter');
+      await expect(nb(page)).toBeVisible();
+      await expect(karte(page)).toHaveCount(1);
+      await expect(karte(page)).toHaveAttribute('inert', ''); // das Fenster darunter ist gesperrt
+      await expect(page.locator('.play')).toHaveAttribute('inert', '');
+      expect(await imNotizbuch(page)).toBe(true);
+      // Tab bleibt im Notizbuch, Escape und Tasten erreichen die Karte nicht
+      for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); expect(await imNotizbuch(page), `Tab ${i}`).toBe(true); }
+      await page.keyboard.press('Escape');
+      await expect(nb(page)).toHaveCount(0);
+      await expect(karte(page)).toHaveCount(1);
+      await expect(karte(page)).not.toHaveAttribute('inert', '');
+      await expect(page.locator('.play')).toHaveAttribute('inert', ''); // die Seite bleibt gesperrt, solange die Karte offen ist
+      await expect(knb(page)).toBeFocused();
+      // zweites Mal mit der Maus und „Schließen“
+      await knb(page).click();
+      await nb(page).locator('#nbzu').click();
+      await expect(nb(page)).toHaveCount(0);
+      await expect(knb(page)).toBeFocused();
+      await expect(karte(page)).toHaveCount(1);
+      // erst jetzt schließt Escape die Karte, und die Seite ist frei
+      await page.keyboard.press('Escape');
+      await expect(karte(page)).toHaveCount(0);
+      await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
+      expect(fehler).toEqual([]);
+    });
+
+    test('Zielknopf der Karte funktioniert nach dem Notizbuch weiter', async ({ page }) => {
+      await starte(page, marktStand({ flaggen: alles }));
+      await ort(page, 'wegweiser').click();
+      await knb(page).click();
+      await page.keyboard.press('Escape');
+      await karte(page).locator('button[data-st="theater"]').click();
+      await expect(titel(page)).toContainText('Vor dem Mariinski-Theater');
+      await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
+    });
+
+    test('im niedrigen Querformat passt die Karte mit dem Knopf ohne Scrollen, alle Knöpfe mindestens 44 px', async ({ page }) => {
+      await page.setViewportSize({ width: 568, height: 320 });
+      await starte(page, marktStand());
+      await ort(page, 'wegweiser').click();
+      await karte(page).waitFor();
+      const m = await page.evaluate(() => {
+        const ov = document.querySelector('.ov2.karte');
+        return { sh: ov.scrollHeight - ov.clientHeight, kn: [...ov.querySelectorAll('button')].map(b => { const r = b.getBoundingClientRect(); return { n: b.id || b.dataset.st, h: r.height, b: r.bottom, r: r.right, l: r.left }; }) };
+      });
+      expect(m.sh).toBeLessThanOrEqual(0);
+      for (const k of m.kn) { expect(k.h, k.n).toBeGreaterThanOrEqual(43.5); expect(k.b, k.n).toBeLessThanOrEqual(320); expect(k.r, k.n).toBeLessThanOrEqual(568); expect(k.l, k.n).toBeGreaterThanOrEqual(0); }
+    });
+
+    test.describe('mit Bewegung', () => {
+      test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+      test('während der Fahrt ist der Notizbuch-Knopf der Karte gesperrt und öffnet nichts', async ({ page }) => {
+        await starte(page, marktStand());
+        await ort(page, 'wegweiser').dispatchEvent('click');
+        await karte(page).waitFor();
+        await karte(page).locator('button[data-st="theater"]').click();
+        await page.waitForTimeout(300);
+        await expect(knb(page)).toBeDisabled();
+        await knb(page).dispatchEvent('click');
+        await expect(nb(page)).toHaveCount(0);
+        await expect(titel(page)).toContainText('Vor dem Mariinski-Theater', { timeout: 15000 });
+      });
+    });
+  });
+
+  test.describe('Testlücken', () => {
+    test.describe('mit Bewegung', () => {
+      test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+      test('öffnet man das Notizbuch, während die Figur läuft, erscheint die Antwort erst nach dem Schließen', async ({ page }) => {
+        const fehler = ohneFehler(page);
+        await starte(page, stand());
+        await ort(page, 'kalender').dispatchEvent('click');
+        await page.waitForTimeout(150); // die Figur läuft
+        expect(await page.evaluate(() => W.busy)).toBe(true);
+        await nbk(page).click();
+        await expect(nb(page)).toBeVisible();
+        await page.waitForTimeout(3500); // länger als der Weg
+        await expect(talk(page)).toHaveCount(0);
+        await expect(nb(page)).toBeVisible();
+        await page.keyboard.press('Escape');
+        await expect(nb(page)).toHaveCount(0);
+        await talk(page).waitFor();
+        await expect(sagt(page)).toContainText('1892');
+        expect(fehler).toEqual([]);
+      });
+    });
+
+    test.describe('mit Bewegung (Rätsel)', () => {
+      test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+      test('auch ein Rätsel öffnet sich erst, wenn das Notizbuch zu ist (Figur läuft, Notizbuch auf)', async ({ page }) => {
+        await starte(page, stand());
+        await ort(page, 'schublade').dispatchEvent('click');
+        await page.waitForTimeout(150);
+        expect(await page.evaluate(() => W.busy)).toBe(true);
+        await nbk(page).click();
+        await page.waitForTimeout(3500);
+        await expect(page.locator('.world.raetsel')).toHaveCount(0);
+        await expect(page.locator('#p .lockd')).toHaveCount(0);
+        await page.keyboard.press('Escape');
+        await expect(page.locator('.world.raetsel')).toHaveCount(1);
+        await expect(page.locator('#p .lockd')).toHaveCount(1);
+      });
+    });
+
+    test('nach einem Klang im Notizbuch beginnt dieselbe Zeile des Gesprächs von vorn (nicht die nächste)', async ({ page }) => {
+      await starte(page, stand({ raum: 'arbeitszimmer', pos: [26, 92], flaggen: { 'gehoert:marsch': true } }));
+      await ort(page, 'tsch').click();
+      await talk(page).waitFor();
+      const zeile = await sagt(page).textContent();
+      await expect(page.locator('#pz')).toHaveAttribute('aria-label', 'Anhalten');
+      await nbk(page).click();
+      await expect(page.locator('#pz')).toHaveAttribute('aria-label', 'Fortsetzen');
+      await nb(page).locator('[data-clip="nk/marsch"]').click();
+      await page.keyboard.press('Escape');
+      await expect(nb(page)).toHaveCount(0);
+      await expect(sagt(page)).toHaveText(zeile);
+      await expect(page.locator('#pz')).toHaveAttribute('aria-label', 'Anhalten'); // läuft wieder
+      await page.waitForTimeout(400);
+      await expect(sagt(page)).toHaveText(zeile);
+    });
+
+    test('kaputte Noten: das Notizbuch bleibt offen und nutzbar, die anderen Melodien erscheinen', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await starte(page, marktStand({ flaggen: alles }));
+      await page.evaluate(() => { KATALOG.melodien.marsch.noten = [['x9', 1]]; });
+      await nbk(page).click();
+      await expect(nb(page)).toBeVisible();
+      await expect(panelNb(page).locator('.mel')).toHaveCount(3);
+      await expect(panelNb(page).locator('svg.noten')).toHaveCount(2); // nur das Bild des kaputten Stücks fehlt
+      await expect(panelNb(page).locator('.mel').first()).toContainText('Marsch');
+      await expect(panelNb(page).locator('.mel').first().locator('[data-clip]')).toHaveCount(1);
+      await page.locator('[data-t="gelernt"]').click();
+      await expect(panelNb(page)).toContainText('Kalender');
+      await page.keyboard.press('Escape');
+      await expect(nb(page)).toHaveCount(0);
+      await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
+      expect(fehler).toEqual([]);
+    });
+  });
+
+  test.describe('Kleinigkeiten', () => {
+    const zimmer = (zusatz = {}) => stand({ raum: 'arbeitszimmer', pos: [26, 92], ...zusatz });
+    const antw = page => page.locator('.antw .opt');
+    test('Notenbild: der Name steht in der Beschriftung, wenn er bekannt ist, sonst nicht', async ({ page }) => {
+      await starte(page, marktStand({ flaggen: { ...alles, 'kennt:walzer': undefined, 'kennt:zuckerfee': undefined } }));
+      await nbk(page).click();
+      const bilder = panelNb(page).locator('svg.noten');
+      await expect(bilder.nth(0)).toHaveAttribute('aria-label', 'Notenbild Marsch im 4/4-Takt, 7 Noten');
+      await expect(bilder.nth(1)).toHaveAttribute('aria-label', 'Notenbild im 3/4-Takt, 5 Noten');
+    });
+
+    test('Gespräch: die Frage bleibt als Beschriftung der Antworten, „Du“ wechselt nur den Inhalt einer festen Live-Region', async ({ page }) => {
+      await starte(page, zimmer());
+      await page.evaluate(() => { const o = window.sprich; window.sprich = (l, d) => { window.__zeilen = l; return o(l, d); }; });
+      await ort(page, 'tsch').click();
+      await spricht(page);
+      await antw(page).first().waitFor();
+      const label = await page.locator('.antw').getAttribute('aria-label');
+      expect(label).toMatch(/^Antworten auf Tschaikowski: „.+“$/);
+      const letzte = await page.evaluate(() => { const l = window.__zeilen; return l[l.length - 1].slice(l[l.length - 1].indexOf('|') + 1); });
+      expect(label).toBe(`Antworten auf Tschaikowski: „${letzte}“`);
+      const du = page.locator('#du');
+      await expect(du).toHaveCount(1);
+      await expect(du).toHaveAttribute('aria-live', 'polite');
+      await expect(du).toHaveText('');
+      await page.evaluate(() => { window.__du = document.querySelector('#du'); });
+      await antw(page).first().click();
+      await expect(du).not.toHaveText('');
+      expect(await page.evaluate(() => window.__du === document.querySelector('#du'))).toBe(true); // dasselbe Element, nur der Inhalt wechselte
+      await expect(page.locator('.antw')).toHaveCount(0);
+    });
+  });
+});

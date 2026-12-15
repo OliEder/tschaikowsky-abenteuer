@@ -34,7 +34,7 @@
   .welt .keys .opt{min-height:40px;padding:2px 4px;font-size:20px}
   .welt .lockd{font-size:26px;padding:2px 8px}
   .play.welt #p:has(#zurueck)>.q{font-size:16px;margin:0 0 4px;padding-right:243px;min-height:36px}
-  .welt #zurueck{min-height:36px;padding:4px 10px;font-size:15px}
+  .welt #zurueck{min-height:44px;padding:4px 10px;font-size:15px}
 }
 .sp2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.sp2 .btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:140px}.sp2 img{width:110px;height:110px;object-fit:contain}
 /* Niedriges Querformat: Die Karte nimmt die Höhe, Ziele und Zurück stehen eng darunter */
@@ -44,7 +44,15 @@
   .ov2.karte .mbox .q{margin:0 0 4px;font-size:16px}
   .ov2.karte .kartesvg{width:min(100%,calc((100vh - 128px)*1.6))}
   .ov2.karte .kfuss{margin-top:6px}
-  .ov2.karte .btn.sm{min-height:40px;padding:4px 10px;font-size:15px}
+  .ov2.karte .btn.sm{min-height:44px;padding:4px 10px;font-size:15px}
+  /* Titel, Notizbuch und Zurück in einer Zeile über der Karte, die Ziele darunter */
+  .ov2.karte .mbox{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;align-items:center}
+  .ov2.karte .kfuss{display:contents}
+  .ov2.karte .mbox>.q{grid-column:1;grid-row:1}
+  .ov2.karte #knb{grid-column:2;grid-row:1}
+  .ov2.karte #kzu{grid-column:3;grid-row:1}
+  .ov2.karte .kartesvg{grid-column:1/-1;grid-row:2}
+  .ov2.karte .ziele{grid-column:1/-1;grid-row:3;margin-top:4px}
 }
 .spielerwahl:focus{outline:none}
 /* „Notiert“-Hinweis und Notizbuch-Knopf */
@@ -61,7 +69,15 @@
 .notizbuch .kopf .q{margin:0}
 .notizbuch .btn.sm{margin:0;min-height:44px}
 .notizbuch .reiter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.notizbuch .nbinhalt{max-height:min(60vh,calc(100vh - 190px));overflow:auto;margin:8px 0 0}
+.notizbuch .nbinhalt{max-height:min(60vh,calc(100vh - 190px));overflow:auto;margin:8px 0 0;position:relative;
+  /* Verlaufsschatten oben und unten zeigen, dass es weitergeht (verschwinden am Rand), dazu eine immer sichtbare Rollleiste */
+  background:linear-gradient(var(--card) 30%,#0000) 0 0/100% 28px no-repeat local,linear-gradient(#0000,var(--card) 70%) 0 100%/100% 28px no-repeat local,
+    radial-gradient(farthest-side at 50% 0,#0008,#0000) 0 0/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,#0008,#0000) 0 100%/100% 10px no-repeat scroll;
+  scrollbar-color:var(--gold) #0004;scrollbar-width:auto}
+.notizbuch .nbinhalt::-webkit-scrollbar{width:12px}
+.notizbuch .nbinhalt::-webkit-scrollbar-track{background:#0004;border-radius:6px}
+.notizbuch .nbinhalt::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px;border:2px solid #0004}
+.notizbuch .nbinhalt:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .notizbuch .mel{border-bottom:1px solid #fff3;padding:8px 0}
 .notizbuch .mel .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .notizbuch .mel .row2{justify-content:flex-start}
@@ -77,6 +93,7 @@
 /* Gespräche: Antworten als große Knöpfe am unteren Rand, wie die Sprechblasen */
 .welt .antw{display:flex;flex-direction:column;gap:8px;margin:6px 0}
 .welt .antw .opt{text-align:left;min-height:44px;font-size:17px}
+.welt .du:empty{display:none}
 .welt .du{font-style:italic;padding:10px 12px;border-left:4px solid var(--gold);background:#ffffff14;border-radius:8px}
 .play.welt[data-mode=task] #p.gesp{inset:auto auto 8px 50%;transform:translateX(-50%);width:min(760px,96%);max-height:70%}
 .welt #p.gesp .btn.sm{margin:4px 0 0;min-height:44px}
@@ -84,9 +101,13 @@
 @media (max-height:480px){
   .ov2.notizbuch{padding:6px}
   .ov2.notizbuch .mbox{padding:6px 10px}
-  .notizbuch .kopf .q{font-size:16px}
-  .notizbuch .reiter{margin:4px 0}
-  .notizbuch .nbinhalt{max-height:calc(100vh - 124px);margin-top:4px}
+  /* Kopf und Reiter in einer Zeile, der Titel entfällt (das Fenster heißt „Notizbuch“): mehr Platz für den Inhalt */
+  .notizbuch .mbox{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:center}
+  .notizbuch .kopf{display:contents}
+  .notizbuch .kopf .q{display:none}
+  .notizbuch .reiter{margin:0;grid-column:1;grid-row:1;flex-wrap:nowrap}
+  .notizbuch #nbzu{grid-column:2;grid-row:1}
+  .notizbuch .nbinhalt{grid-column:1/-1;grid-row:2;max-height:calc(100vh - 102px);margin-top:6px}
   .notizbuch .mel{padding:4px 0}
   .welt .antw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .welt .antw{margin:0}
@@ -100,7 +121,6 @@
 .welt .passt svg.noten{display:block;height:clamp(90px,20vh,150px);width:auto;max-width:100%;background:#fff;border-radius:8px;margin-bottom:6px}
 .welt .passt .btn.sm{margin:0;min-width:44px;min-height:44px}
 .welt .passt .kl .btn{flex:none;width:56px;padding-left:4px;padding-right:4px;text-align:center} /* gleich breit, damit die Wahl-Knöpfe bündig stehen */
-.welt #p:has(.passt) #zurueck{min-height:44px}
 .welt .passt .kl{display:flex;gap:6px;margin-bottom:6px}
 .welt .passt .kl:last-child{margin-bottom:0}
 .welt .passt .kl .opt{flex:1;min-width:0;min-height:44px;padding:4px 10px}

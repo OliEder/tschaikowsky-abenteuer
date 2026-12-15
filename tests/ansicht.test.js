@@ -356,3 +356,14 @@ test('klickDurchgeklickt: verworfen wird nur ein Klick kurz danach, nahebei, wen
   assert.equal(klickDurchgeklickt({...v,verbunden:true},j),false,'Ziel noch da: kein Fenster wurde geschlossen');
   assert.equal(klickDurchgeklickt({...v,inSzene:true},j),false,'Klick in der Szene: Ort-Klicks bleiben unberührt');
 });
+
+test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann kein Markup einschleusen',()=>{
+  assert.ok(notenbild([['e4',2]],'4/4').includes('aria-label="Notenbild im 4/4-Takt, 1 Noten"'));
+  assert.ok(notenbild([['e4',2]],'4/4','Marsch').includes('aria-label="Notenbild Marsch im 4/4-Takt, 1 Noten"'));
+  assert.ok(notenbild([['e4',2]],'4/4',null).includes('aria-label="Notenbild im 4/4-Takt, 1 Noten"'));
+  const s=notenbild([['e4',2]],'4/4','a"><script>x</script>');
+  assert.ok(!s.includes('<script>'));
+  const label=s.match(/aria-label="([^"]*)"/)[1];
+  assert.ok(!/[<>]/.test(label)&&label.startsWith('Notenbild a'),label);
+  assert.equal((s.match(/aria-label=/g)||[]).length,1); // der Name hat kein weiteres Attribut aufgemacht
+});
