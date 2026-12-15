@@ -62,7 +62,7 @@ const RAEUME={
 
  buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,massstab:1.7,
   weg:[[20,92],[69,92],[144,92]],
-  eingaenge:{strasse:[102,92],tuer:[116,92]}, // mit massstab 1.7 stünde das Kind an der linken Tür vor dem Papierkorb, rechts vor dem Nussknacker
+  eingaenge:{strasse:[115,92],tuer:[116,92]}, // Kind und Pip (massstab 1.7) stehen rechts der Kommode, nicht vor Papierkorb, Schublade oder Türen
   orte:[
    {id:'kalender',art:'ansehen',x:112,y:24,cap:'Kalender',
     reaktionen:[{id:'jahr',wissen:'jahr1892',
@@ -90,21 +90,27 @@ const RAEUME={
 
  arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,massstab:1.45,
   weg:[[15,92],[69,92],[134,92]],
-  eingaenge:{tuer:[35,92]}, // rechts neben dem Korb an der Tür (massstab 1.45)
+  eingaenge:{tuer:[30,92]}, // Pip steht rechts (links ragte er aus dem Bild), nicht vor „Zurück ins Büro“ (massstab 1.45)
   orte:[
    {id:'tsch',art:'gespraech',x:68,y:86,cap:'Tschaikowski',figur:'tsch',
     start:[{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}],
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien); er ist die Anlaufstelle für jeden Fund
-     hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?','T|Ich fürchte, mein erstes Notenblatt ist sogar zerrissen worden.'],optionen:[
-       {text:'Ich habe etwas gefunden!',braucht:['blatt_ganz'],nicht:['tsch_blatt1'],setzt:['t_gruss'],weiter:'gefunden'}, // Anlaufstelle: erst mit dem ganzen Blatt
+     hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?'],optionen:[
+       {text:'Ich habe etwas gefunden!',nicht:['tsch_blatt1'],setzt:['t_gruss'],weiter:'fund'}, // Anlaufstelle: ein ganzes Blatt oder ein Stück (Zwischenknoten fund, höchstens vier Antworten)
        {text:'Wie sind Sie Komponist geworden?',setzt:['t_gruss'],weiter:'leben'}, // der Auftrag folgt auf Lebenslauf und Werke (höchstens vier Antworten)
        {text:'Ich habe unterwegs Melodien gehört.',braucht:['hat_gehoert'],setzt:['t_gruss'],weiter:'melodien'},
        {text:'Ich schaue mich noch um.',setzt:['t_gruss'],ende:true}]},
      wieder:{lines:['T|Da bist du ja wieder! Hast du etwas Neues gefunden?'],optionen:[
-       {text:'Ich habe etwas gefunden!',braucht:['blatt_ganz'],nicht:['tsch_blatt1'],weiter:'gefunden'},
+       {text:'Ich habe etwas gefunden!',nicht:['tsch_blatt1'],weiter:'fund'},
        {text:'Wie sind Sie Komponist geworden?',weiter:'leben'},
        {text:'Ich habe unterwegs Melodien gehört.',braucht:['hat_gehoert'],weiter:'melodien'},
        {text:'Ich schaue mich noch um.',ende:true}]},
+     fund:{lines:['T|Zeig her! Was hast du denn?'],optionen:[
+       {text:'Ein ganzes Notenblatt!',braucht:['blatt_ganz'],weiter:'gefunden'},
+       {text:'Ein zerrissenes Stück Notenblatt.',nicht:['blatt_ganz'],weiter:'stueck'},
+       {text:'Ach, doch noch nichts.',ende:true}]},
+     stueck:{lines:['T|Ein zerrissenes Notenblatt! Wo ein Stück ist, sind die anderen nicht weit.','T|Such alle Stücke und setz sie zusammen. Dann zeig mir das ganze Blatt!'],optionen:[
+       {text:'Mach ich!',ende:true}]}, // verrät nicht, wo die Stücke liegen
      gefunden:{lines:['T|Zeig her! Das ist ein Stück aus meinem Ballett!','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[ // auch das Notenpult führt hierher (leitet)
        {text:'Gern!',setzt:['tsch_blatt1'],ende:true}]}, // schaltet genau ein Rätsel frei: das Notenpult (je Blatt eine Flagge)
      maerchen:{lines:['T|Ah, du warst im Buchladen! Ja, Hoffmanns Märchen ist der Anfang von allem.','T|Im Ballett tanzt ihr die Geschichte, und das Orchester erzählt sie mit Musik.'],optionen:[
@@ -154,7 +160,7 @@ const RAEUME={
 
  buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,massstab:0.8,
   weg:[[8,92],[69,92],[152,92]],
-  eingaenge:{tuer:[22,92]},
+  eingaenge:{tuer:[28,92]}, // neben der Tür, nicht davor
   orte:[
    {id:'regal',art:'ansehen',x:52,y:30,cap:'Bücherregal',
     reaktionen:[{id:'nuss',lines:['E|Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern.','E|Ein zweiter Nussknacker steht draußen im Schaufenster.']}],
@@ -188,12 +194,13 @@ const RAEUME={
 
  foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,massstab:1.05,
   weg:[[10,88],[80,88],[150,88]],
-  eingaenge:{eingang:[17,88],buero:[98,88]},
+  eingaenge:{eingang:[24,88],buero:[112,88]}, // neben den Türen, nicht davor
   eintritt:[{nicht:['pip_da'],ort:'tsch_anfang'}],
   orte:[
    /* Anfangsszene: geführt, wenige Antworten. Die Gabe des Stadtplans setzt das Wissen über Tschaikowski, Ballett und Blätter; Pip setzt am Ende pip_da und nb_da.
-      Wer abbricht, beginnt beim nächsten Betreten (oder Antippen) neu, nach der Gabe bei Pip. */
-   {id:'tsch_anfang',art:'gespraech',x:67,y:86,cap:'Tschaikowski',figur:'tsch',zeige:{nicht:['pip_da']},
+      Die Szene ist geführt (gefuehrt:true): Die Ansicht bietet kein „Gespräch beenden“ und kein Escape, jeder Knoten führt ohne Bedingung zu einem Ende (pruefung.js).
+      Wer die Seite neu lädt oder zurückgeht, beginnt beim nächsten Betreten (oder Antippen) neu, nach der Gabe bei Pip. */
+   {id:'tsch_anfang',art:'gespraech',x:67,y:86,cap:'Tschaikowski',figur:'tsch',zeige:{nicht:['pip_da']},gefuehrt:true,
     start:[{wenn:['hat_karte'],knoten:'stolpern'},{knoten:'anfang'}],
     knoten:{
      anfang:{lines:['E|Sankt Petersburg, kurz vor Weihnachten. Im Foyer des Mariinski-Theaters ist es warm und hell.','E|Du tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ geprobt.'],optionen:[
@@ -205,7 +212,7 @@ const RAEUME={
           die Ansicht zeigt den Stadtplan in der Leiste erst nach den Zeilen des Knotens karte */
        {text:'Kann ich Ihnen helfen?',setzt:['kennt_tsch','hat_karte','blatt_geklaut','kennt_ballett'],gibt:'karte',weiter:'karte'}]},
      karte:{lines:['T|Das wäre wunderbar! Fang auf dem Weihnachtsmarkt an. Hier ist ein Stadtplan, damit du dich in Sankt Petersburg nicht verirrst.', // die Regel der Anlaufstelle hört jedes Kind mit dem Stadtplan
-       'T|Komm zu mir, sobald du etwas Neues gefunden hast. Dann sehen wir es uns zusammen an.'],optionen:[
+       'T|Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimmer ist gleich hinter dem Büro.'],optionen:[
        {text:'Warum der Mäusekönig?',weiter:'koenig'},
        {text:'Bis bald!',weiter:'stolpern'}]},
      koenig:{lines:['T|In der Geschichte vom Nussknacker will der Mäusekönig immer etwas haben, mal Zuckerwerk, mal Marzipan.','T|Warum also nicht meine Noten? Nun ja, vielleicht ist er auch unschuldig.'],optionen:[
@@ -230,7 +237,7 @@ const RAEUME={
     sonst:[['E|Zimmer neben Zimmer: Der Plan sieht aus wie ein Labyrinth.'],['P|Auf dem Plan finde ich jeden Weg, nur den zum Käse nicht.']]},
    /* Zehn-Uhr-Tor: der Sperrgrund passt vor und nach der Anfangsszene; die Hinweise passen vor und nach zehn Uhr (Stufe 3 führt zum Markt) */
    {id:'buerotuer',art:'ausgang',x:96,y:63,cap:'Tür zum Büro',darstellung:'tuer',ziel:['buero','strasse'],braucht:['pip_da','zehn_uhr'],sperrgrund:'E|Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr.',
-    hinweise:['P|Im Theater gibt es mehr als dieses Foyer.','P|Die Tür in der Mitte führt ins Büro. Aber erst ab zehn Uhr!','P|Hat die Turmuhr schon zehn geschlagen? Wenn nicht, suchen wir erst auf dem Weihnachtsmarkt.']},
+    hinweise:['P|Im Theater gibt es mehr als dieses Foyer.','P|Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr.','P|Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Weihnachtsmarkt.']},
    {id:'probensaal',art:'ansehen',x:116,y:50,cap:'Rundbogentür',zeige:{wenn:['pip_da']},
     reaktionen:[{id:'tuer',wissen:'spitzenschuhe',lines:['E|Über der Rundbogentür hängen zwei Ballettschuhe. Die Tür ist verschlossen.','P|Da drin probt gerade das Ballett. Heute ohne dich, du hast Wichtigeres zu tun!']}],
     sonst:[['E|Die Tür bleibt zu. Leise klingt Klaviermusik hindurch.'],['P|Noch ist es nicht Zeit für den Probensaal.']]},
@@ -244,7 +251,7 @@ const RAEUME={
 
  theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,massstab:0.95,snow:18,
   weg:[[10,90],[80,90],[150,90]],
-  eingaenge:{strasse:[13,90],tuer:[121,90]},
+  eingaenge:{strasse:[37,90],tuer:[136,90]}, // vor der Treppe und rechts der Tür, nicht vor Tür und Straße
   orte:[
    {id:'plakat',art:'ansehen',x:150,y:55,cap:'Plakat',
     reaktionen:[{id:'mariinski',wissen:'mariinski',lines:[
@@ -259,7 +266,7 @@ const RAEUME={
 
  buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,massstab:1.05,snow:18,
   weg:[[10,92],[80,92],[150,92]],
-  eingaenge:{strasse:[143,92],tuer:[104,92]},
+  eingaenge:{strasse:[133,92],tuer:[120,92]}, // neben Tür und Straße, nicht davor
   orte:[
    {id:'schaufenster',art:'ansehen',x:58,y:58,cap:'Schaufenster',
     reaktionen:[{id:'nuss',wissen:'erzgebirge',lines:[
