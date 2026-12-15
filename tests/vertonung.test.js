@@ -1,6 +1,6 @@
 /* Räume mit fertig:true müssen vollständig vertont sein. Entwürfe (fertig:false) brauchen noch keine Aufnahmen. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const PRUEFUNG=require('../pruefung.js'),{RAEUME,KOMBI,LEER}=require('../raeume.js'),WELT=require('../welt.js');
+const PRUEFUNG=require('../pruefung.js'),{RAEUME,KOMBI,LEER,PIP_WARTE}=require('../raeume.js'),WELT=require('../welt.js');
 const{welt}=require('./beispielwelt.js');
 const wurzel=path.join(__dirname,'..');
 /* wie hash() in app.js */
@@ -29,4 +29,9 @@ test('Kombinationstexte sind vertont, sobald alle Räume freigegeben sind',()=>{
 
 test('Antworten auf leere Klicks sind vertont, sobald ihr Raum freigegeben ist (der allgemeine Vorrat mit dem ersten fertigen Raum)',()=>{
   for(const[id,r]of Object.entries(RAEUME))if(r.fertig)assert.deepEqual(PRUEFUNG.texteLeer(LEER,id).filter(t=>!vertont(t)),[],id+': Leerklicks ohne Aufnahme');
+});
+
+test('Pips Sätze beim Warten sind vertont, sobald ein Raum freigegeben ist',()=>{
+  if(!Object.values(RAEUME).some(r=>r.fertig))return;
+  assert.deepEqual(PRUEFUNG.texteWarte(PIP_WARTE).filter(t=>!vertont(t)),[]);
 });

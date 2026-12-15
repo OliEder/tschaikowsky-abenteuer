@@ -341,8 +341,17 @@ function pruefeLeer(L,R){
     zeilen(v.flat(),m=>fe(k+': '+m))}
   return f}
 
+/* Sätze, mit denen Pip wartet (PIP_WARTE, K16c): eine nichtleere Liste gültiger Zeilen, nur Pip spricht */
+function pruefeWarte(W){
+  if(!(Array.isArray(W)&&W.length))return['Pip wartet: muss eine nichtleere Liste von Zeilen sein'];
+  const f=[],fe=m=>f.push('Pip wartet: '+m);
+  const zl=Array.from(W);zeilen(zl,fe);
+  for(const z of zl)if(typeof z==='string'&&ZEILE.test(z)&&!z.startsWith('P|'))fe('nur Pip spricht: '+z);
+  return f}
+
 /* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte (K7), sonst gilt ein Ausgang mit ziel karte als Fehler.
-   extra.katalog: der Katalog (K9), sonst gilt ein Hören-Ort als Fehler. extra.leer: der Vorrat für leere Klicks (K16), wird geprüft, wenn er übergeben ist. */
+   extra.katalog: der Katalog (K9), sonst gilt ein Hören-Ort als Fehler. extra.leer: der Vorrat für leere Klicks (K16), wird geprüft, wenn er übergeben ist.
+   extra.warte: Pips Sätze beim Warten (K16c), ebenso. */
 function pruefen(R,K,start,extra){
   extra=extra||{};
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
@@ -360,6 +369,7 @@ function pruefen(R,K,start,extra){
   if(extra.karte)f.push(...pruefeKarte(extra.karte,R));
   if(extra.katalog)f.push(...pruefeKatalog(extra.katalog));
   if(extra.leer!==undefined)f.push(...pruefeLeer(extra.leer,R));
+  if(extra.warte!==undefined)f.push(...pruefeWarte(extra.warte));
   return f}
 
 /* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
@@ -373,6 +383,8 @@ function texte(r){
   return aus}
 /* Die gesprochenen Sätze des Vorrats für leere Klicks (ohne Sprecherkürzel): für einen Raum samt allgemeinem Vorrat, ohne raum alle */
 const texteLeer=(L,raum)=>WELT.zeilenLeer(L,raum).map(z=>z.slice(z.indexOf('|')+1));
+/* Pips Sätze beim Warten (ohne Sprecherkürzel) */
+const texteWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(z=>z.slice(z.indexOf('|')+1));
 
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
    Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
@@ -427,7 +439,7 @@ function gespraechZustaende(z,R,o,b,ctx){
    Ist der Ort gesperrt, bleibt es beim Raumwechsel. Der Startzustand selbst bleibt unberührt, der Ort lässt sich dort ja antippen. */
 function schritte(z,kz,R,K,ctx,erreicht,karte){
   const aus=new Map();
-  const nimm=c=>{const k=zk(c,ctx);if(k!==kz)aus.set(k,c)};
+  const nimm=c=>{delete c.bekannt;const k=zk(c,ctx);if(k!==kz)aus.set(k,c)}; // bekannt (Fortschritt, K16c) lenkt keinen Zug und machte jede Kopie nur größer
   const betrete=c=>{
     const id=WELT.eintritt(c,R);
     if(!id)return nimm(c);
@@ -475,4 +487,4 @@ function loesbar(R,K,start,ziel,opt=50000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefen,texte,texteLeer,loesbar,wirksameFlaggen,SPIELE};
+module.exports={pruefen,texte,texteLeer,texteWarte,loesbar,wirksameFlaggen,SPIELE};

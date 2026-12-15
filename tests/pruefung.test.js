@@ -1246,3 +1246,18 @@ test('prüfen: der Sprecher D (Drehorgelspieler) ist gültig, andere Buchstaben 
   R.a.orte[0].lines=['Z|Frohe Weihnachten!'];
   hat(PRUEFUNG.pruefen(R,KOMBI,START),'a.dose: Zeile ohne gültigen Sprecher: Z|Frohe Weihnachten!');
 });
+
+/* K16c: Sätze, mit denen Pip wartet (PIP_WARTE) */
+test('prüfen: ein gültiger Vorrat für Pips Warten ergibt keine Fehler, texteWarte sammelt die Sätze ohne Kürzel',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:['P|Schau dich erst um.','P|Frag doch mal jemanden.']}),[]);
+  assert.deepEqual(PRUEFUNG.texteWarte(['P|Schau dich erst um.','P|Frag doch mal jemanden.']),['Schau dich erst um.','Frag doch mal jemanden.']);
+  assert.deepEqual(PRUEFUNG.texteWarte(null),[]);
+});
+const WARTEFAELLE=[
+ ['keine Liste','P|Hm.','Pip wartet: muss eine nichtleere Liste von Zeilen sein'],
+ ['leere Liste',[],'Pip wartet: muss eine nichtleere Liste von Zeilen sein'],
+ ['Zeile ohne Sprecher',['Hm.'],'Pip wartet: Zeile ohne gültigen Sprecher: Hm.'],
+ ['Zeile als Zahl',[5],'Pip wartet: Zeile ohne gültigen Sprecher: 5'],
+ ['Erzählerin statt Pip',['P|Hm.','E|Pip denkt nach.'],'Pip wartet: nur Pip spricht: E|Pip denkt nach.'],
+];
+for(const[wer,W,meldung]of WARTEFAELLE)test('prüfen: Pip wartet, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:W}),meldung)});

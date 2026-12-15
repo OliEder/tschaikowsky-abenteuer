@@ -22,7 +22,7 @@ const RAEUME={
    {id:'stand',art:'gegenstand',x:101,y:69,cap:'Marktstand',gibt:'blatt_a',lines:[
      'E|Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.',
      'P|Das war bestimmt der Mäusekönig! Behalte es, die andere Hälfte finden wir sicher.'],
-    hinweise:['P|Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf?','P|Unter einem der Stände liegt etwas, das nicht dorthin gehört.','P|Der Stand rechts in der Mitte hat etwas verloren, sieh dort nach.']},
+    hinweise:['P|Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf?','P|Unter einem der Stände liegt etwas, das nicht dorthin gehört.','P|Der Drehorgelspieler sieht den ganzen Tag, was auf dem Markt passiert. Frag ihn doch mal!']},
    {id:'drehorgel',art:'hoeren',melodie:'marsch',flagge:'hat_gehoert',x:67,y:66,cap:'Drehorgel',e:'🎶',lines:[
      'E|Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
      'E|Du schreibst dir die Noten auf, so gut du kannst.']},
@@ -31,15 +31,18 @@ const RAEUME={
     knoten:{ // der Tipp zum Schloss ist Hilfe, keine Voraussetzung: gelernt:tipp_gehilfe steht in keiner Bedingung außer der eigenen Antwort
      hallo:{lines:['D|Guten Tag! Kalt heute, was? Da helfen nur Musik und gebrannte Mandeln.'],optionen:[
        {text:'Spielen Sie etwas?',weiter:'spielen'},
+       {text:'Haben Sie hier Papier gesehen?',weiter:'blatt'},
        {text:'Kennen Sie jemanden vom Theater?',nicht:['gelernt:tipp_gehilfe'],weiter:'gehilfe'},
        {text:'Frohe Weihnachten!',ende:true}]},
      spielen:{lines:['D|Dreh ruhig selbst an der Kurbel! Die Melodie stammt aus dem neuen Ballett.','D|Im Frühjahr hat man sie schon im Konzert gespielt. Jetzt summt sie die halbe Stadt.'],optionen:[
+       {text:'Danke!',ende:true}]},
+     blatt:{lines:['D|Papier? Heute Morgen flog ein Blatt über den Platz.','D|Es blieb bei einem Stand mit Laternen hängen.'],optionen:[ // eine Richtung, nicht die Stelle (Pips dritte Stufe am Marktstand verweist hierher)
        {text:'Danke!',ende:true}]},
      gehilfe:{lines:['D|Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.','D|Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro, was an der Wand hängt.'],wissen:'tipp_gehilfe',optionen:[
        {text:'Danke für den Tipp!',ende:true}]}}},
    nuss(36,59,{art:'wissen',id:'striezelmarkt'},['E|In der Auslage eines kleinen Standes steht, zwischen den Waren, ein winziger Nussknacker.','P|Er flüstert: Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt.']),
    {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
-    hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Tipp auf den Wegweiser. Auf der Karte kennst du vielleicht ein Haus, in dem ich zu Hause bin.']}]},
+    hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Denk an den Stadtplan von Tschaikowski! Am Wegweiser kannst du ihn aufschlagen.']}]},
 
  buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,
   weg:[[24,92],[70,92],[140,92]],
@@ -56,17 +59,17 @@ const RAEUME={
    {id:'schublade',art:'raetsel',x:73,y:61,cap:'Schublade',gibt:'schluessel',klaert:['jahr1892'],
     raetsel:{code:'Das Zahlenschloss hat vier Stellen. Welche Zahl öffnet es?',ans:'1892',why:'P|Schau dir die Dinge im Raum genau an.'},
     nach:['E|Klick! In der Schublade liegt ein kleiner Schlüssel.'],
-    hinweise:['P|Ein Zahlenschloss mit vier Stellen … wer sperrt so etwas ab?','P|Irgendwo hier hängt etwas, das uns sagt, in welchem Jahr wir sind.','P|Der Kalender an der Wand sieht aus, als hätte er etwas zu sagen.'],
+    hinweise:['P|Ein Zahlenschloss mit vier Stellen … wer sperrt so etwas ab?','P|Vielleicht steht die Zahl ja irgendwo hier im Raum.','P|Frag mal auf dem Markt, wer hier so alles zum Theater kommt.'], // Stufe 3: der Drehorgelspieler und sein Tipp (K16c)
     irre:{text:'P|Ich wette, die Zahl steht auf dem Gemälde an der Wand!',ort:'bild',gestaendnis:'P|Äh … da war keine Zahl. Das war nur ein kleiner Scherz. Fast.'}},
    {id:'spieluhr',art:'hoeren',melodie:'walzer',flagge:'hat_gehoert',x:48,y:53,cap:'Spieluhr',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Spieluhr. Du ziehst sie auf, und eine Melodie zum Drehen erklingt.',
      'E|Du schreibst dir die Noten auf.']},
    {id:'papierkorb',art:'gegenstand',x:34,y:78,cap:'Papierkorb',gibt:'blatt_b',lines:['E|Im Papierkorb liegt die andere Hälfte des Notenblatts!'],
-    hinweise:['P|Manchmal landet etwas Wichtiges, wo man es nicht erwartet.','P|Dort, wo man Zettel wegwirft, könnte etwas liegen.','P|Der Papierkorb unten links ist nicht leer.']},
+    hinweise:['P|Manchmal landet etwas Wichtiges, wo man es nicht erwartet.','P|Ein zerrissenes Blatt will doch keiner mehr haben, oder?','P|Was macht man im Büro mit Papier, das keiner mehr will? Schau dort nach, wo es landet.']},
    nuss(125,46,{art:'wissen',id:'spieluhr'},['E|Am oberen Rand eines Plakats sitzt ein winziger Nussknacker.','P|Er hat die Spieluhr durchschaut: Eine Walze mit kleinen Stiften zupft die dünnen Metallzinken eines Kamms. So entsteht die Melodie.']),
    {id:'tuer',art:'ausgang',x:148,y:52,cap:'Tür',darstellung:'tuer',ziel:['arbeitszimmer','tuer'],mit:'schluessel',
     sperrgrund:'P|Die Tür zu Tschaikowskis Arbeitszimmer ist abgeschlossen. Wir brauchen einen Schlüssel!',
-    hinweise:['P|Eine Tür, die nicht aufgeht, wartet auf etwas.','P|Hier hilft dir etwas, das du im Büro gefunden hast.','P|Tippe den Schlüssel oben links in der Leiste an und dann die Tür.']},
+    hinweise:['P|Hinter dieser Tür arbeitet Tschaikowski. Aber sie ist abgeschlossen.','P|Eine abgeschlossene Tür wartet auf etwas aus deiner Tasche.','P|Erinnerst du dich, was in der Schublade lag? Genau das braucht die Tür.']},
    {id:'strasse',art:'ausgang',x:14,y:50,cap:'Ins Foyer',darstellung:'tuer',ziel:['foyer','buero']}]},
 
  arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,
@@ -109,11 +112,11 @@ const RAEUME={
     sperrgrund:'T|Ich würde dir gern etwas vorspielen. Aber noch ist die Zeit dafür nicht reif.',
     raetsel:{passt:'walzer',optionen:['marsch','walzer','zuckerfee'],why:'P|Vergleiche die Noten mit dem Klang. Summ die Melodie noch einmal und zähl mit, wie viele Schläge ein Takt hat!'},
     nach:['T|Richtig, das war der Blumenwalzer! Nun gehört das Blatt auf das Notenpult.'],
-    hinweise:['P|Tschaikowski will dir etwas vorspielen. Aber womit?','P|Er braucht ein ganzes Blatt, und du solltest in der Stadt Melodien gehört haben.','P|Such die beiden Hälften des Blattes, hör dich auf dem Markt, im Büro und im Buchladen um und lege das Blatt dann auf das Klavier.']},
+    hinweise:['P|Ein Klavier ohne Noten ist ein trauriges Klavier.','P|Tschaikowski spielt erst, wenn er ein ganzes Blatt hat und du die Melodien der Stadt kennst.','P|Auf dem Markt, im Büro und im Buchladen spielt Musik. Hast du überall hingehört?']},
    {id:'notenpult',art:'ansehen',x:101,y:49,cap:'Notenpult',braucht:['klavier_gespielt'],mit:'notenblatt',blatt:'b1',
     sperrgrund:'T|Das Pult bleibt leer, bis wir wissen, zu welchem Stück das Blatt gehört.',
     lines:['E|Du legst das Notenblatt auf das Pult. Es passt genau!','T|Das erste Blatt von acht! Danke dir.'],
-    hinweise:['P|Das Pult wartet auf etwas.','P|Wenn das Klavier gespielt hat, gehört das ganze Blatt hierher.','P|Tippe das Notenblatt in der Leiste an und dann das Pult.']},
+    hinweise:['P|Ein leeres Notenpult sieht ein bisschen einsam aus.','P|Das Blatt hat seinen Platz noch nicht gefunden.','P|Was hat Tschaikowski nach dem Vorspielen gesagt? Wohin gehört das Blatt?']},
    nuss(50,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett zwischen den Büchern steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.']),
    {id:'treppe',art:'ausgang',x:10,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer']}]},
 
@@ -237,7 +240,7 @@ const RAEUME={
 
 const KOMBI=[
  {a:'blatt_a',b:'blatt_b',ergibt:'notenblatt',lines:['E|Die beiden Hälften passen genau zusammen: ein ganzes Notenblatt!'],
-  hinweise:['P|Zwei Stücke Papier, die nicht zufällig gerissen aussehen …','P|Tippe in der Leiste oben links die eine Hälfte an und dann die andere.','P|Tippe das halbe Blatt an und danach die andere Hälfte.']}
+  hinweise:['P|Zwei Stücke Papier, die nicht zufällig gerissen aussehen …','P|Schau dir die Risskanten an. Passen die nicht zusammen?','P|Tippe in der Leiste die eine Hälfte an und danach die andere.']} // Stufe 3 bleibt eine Bedienhilfe: Zusammensetzen ist kein Rätsel
 ];
 
 const GEGENSTAENDE={
@@ -247,6 +250,11 @@ const GEGENSTAENDE={
  schluessel:{name:'Schlüssel',e:'🔑'},
  karte:{name:'Stadtplan',e:'🗺️'}
 };
+
+/* Pip ohne neue Handlung des Kindes (K16c): Er steigert die Hilfe nicht, sondern stupst freundlich. WELT.hinweis wählt, nie denselben zweimal hintereinander. */
+const PIP_WARTE=['P|Ich glaube, du hast dich noch nicht überall umgesehen.','P|Hast du schon mit allen geredet, die hier herumstehen?','P|Mein Schnurrhaar sagt: Schau dich erst noch ein bisschen um.',
+ 'P|Ich denke noch nach. Tipp doch inzwischen mal etwas Neues an!','P|Hmm. Mir fällt erst wieder etwas ein, wenn du etwas Neues entdeckt hast.','P|Mäuse denken besser mit vollem Bauch. Und Kinder mit offenen Augen!',
+ 'P|Vielleicht weiß jemand anderes mehr als ich. Frag doch mal herum!'];
 
 /* Antworten auf einen Klick ohne Ort (K16): kurz, freundlich, verraten nichts. WELT.leer wählt aus allgemein und dem Vorrat des Raums,
    nie dieselbe zweimal hintereinander; Pip spricht erst ab pip_da. Jede Zeile braucht eine Aufnahme, sobald ihr Raum fertig ist. */
@@ -321,4 +329,4 @@ const KARTE={
 
 const START={raum:'foyer',eingang:'eingang'};
 const ZIEL=z=>z.blaetter.includes('b1');
-if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,START,ZIEL};
+if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,START,ZIEL};

@@ -2,8 +2,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const PRUEFUNG=require('../pruefung.js');
 const WELT=require('../welt.js');
-const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,START,ZIEL}=require('../raeume.js');
-const extra={karte:KARTE,katalog:KATALOG,leer:LEER};
+const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,START,ZIEL}=require('../raeume.js');
+const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE};
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
 const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
@@ -214,6 +214,7 @@ test('Pip hilft auf dem Markt nach dem Fund des Blatts mit dem Wegweiser, ohne g
   const w=ort('markt','wegweiser').hinweise;
   assert.equal(w.length,3);
   assert.equal(WELT.hinweis(z,RAEUME,KOMBI).text,w[0]);
+  WELT.ausloesen(z,RAEUME,'hebel'); // eine neue Handlung, sonst steigert Pip nicht (K16c)
   assert.equal(WELT.hinweis(z,RAEUME,KOMBI).text,w[1]);
   assert.ok(!/Theater|Karte/.test(w[0]+w[1]),'Stufe 1 und 2 verraten das Ziel');
 });
@@ -591,4 +592,51 @@ test('Drehorgelspieler: eigenes Gespräch neben der Drehorgel, der Tipp zum Schl
   }
   assert.ok(/^D\|/.test(k[1].lines[0]),'der Drehorgelspieler spricht selbst (Sprecher D)');
   assert.ok(Object.values(s.knoten).some(n=>/Kurbel|Drehorgel/.test(n.lines.join(' '))),'er verweist auf die Drehorgel');
+});
+
+/* ---- K16c: Hilfe kostet Aufwand ---- */
+test('Pip wartet: mindestens sechs freundliche Sätze, nur Pip, ohne etwas zu verraten',()=>{
+  assert.ok(Array.isArray(PIP_WARTE)&&PIP_WARTE.length>=6);
+  assert.equal(new Set(PIP_WARTE).size,PIP_WARTE.length);
+  for(const t of PIP_WARTE){
+    assert.ok(/^P\|/.test(t),t);
+    assert.ok(!/Notenblatt|Schlüssel|Kalender|Papierkorb|Schublade|Klavier|Zahl|\d/.test(t),'verrät: '+t);
+    assert.ok(!/dumm|falsch|Quatsch|endlich/i.test(t),'schimpft: '+t);
+  }
+  assert.ok(PIP_WARTE.some(t=>/umgesehen|umsehen|schau dich/i.test(t))&&PIP_WARTE.some(t=>/geredet|frag/i.test(t)),'Pip stupst zum Umsehen und zum Fragen');
+});
+
+test('Die Zustandszahl des Suchlaufs ändert sich durch Pips Warten nicht (der Suchlauf kennt hinweis nicht)',()=>{
+  assert.equal(hauptlauf().zustaende,40018);
+});
+
+test('Pip im Spiel: ohne neue Handlung kein stärkerer Hinweis, nach einer neuen Handlung schon',()=>{
+  const z=WELT.neu(RAEUME,{raum:'markt',eingang:'start'}),h=()=>WELT.hinweis(z,RAEUME,KOMBI,()=>0.5,PIP_WARTE);
+  const s=ort('markt','stand').hinweise;
+  assert.equal(h().text,s[0]);
+  const w=h();assert.equal(w.wartet,true);assert.ok(PIP_WARTE.includes(w.text));
+  WELT.ausloesen(z,RAEUME,'hebel');assert.equal(h().text,s[1]);
+  WELT.ausloesen(z,RAEUME,'hebel');assert.equal(h().wartet,true,'derselbe Hebel noch einmal ist nichts Neues');
+});
+
+const reihe=(rid,id)=>ort(rid,id).hinweise;
+test('Hinweisreihen: Stufe 3 verweist auf einen anderen Ort oder Menschen und nennt nicht die Lösung',()=>{
+  const s3=(rid,id)=>reihe(rid,id)[2];
+  assert.ok(/Markt/.test(s3('buero','schublade'))&&!/Kalender|Wand|Jahr|\d/.test(reihe('buero','schublade').join(' ')),'Schublade: '+reihe('buero','schublade').join(' | '));
+  assert.ok(/Drehorgel/.test(s3('markt','stand')),'Marktstand: der Drehorgelspieler hat etwas gesehen');
+  assert.ok(!/rechts|Stand rechts/.test(s3('markt','stand')));
+  assert.ok(/Markt/.test(s3('arbeitszimmer','klavier'))&&/Buchladen/.test(s3('arbeitszimmer','klavier')),'Klavier: Verweis auf die Melodien der Stadt');
+  assert.ok(!/Papierkorb|unten links/.test(reihe('buero','papierkorb').join(' ')),'Papierkorb nicht nennen');
+  assert.ok(/Schublade/.test(s3('buero','tuer'))&&!/Leiste/.test(s3('buero','tuer')),'Bürotür: Verweis auf die Schublade');
+  assert.ok(/Tschaikowski/.test(s3('arbeitszimmer','notenpult'))&&!/Leiste/.test(s3('arbeitszimmer','notenpult')),'Notenpult: Verweis auf Tschaikowski');
+  assert.ok(/Stadtplan/.test(s3('markt','wegweiser')));
+  assert.ok(!/Papierkorb|unten links/.test(KOMBI[0].hinweise.join(' ')));
+});
+
+test('Hinweisreihen: der Drehorgelspieler hat das Blatt wirklich gesehen (Pips Verweis führt zu echter Hilfe)',()=>{
+  const s=ort('markt','spieler'),k=Object.entries(s.knoten).find(([,n])=>/Blatt|Papier/.test(n.lines.join(' ')));
+  assert.ok(k,'kein Knoten zum Blatt');
+  assert.ok(antworten(s).some(a=>a.weiter===k[0]&&!a.braucht&&!a.nicht),'ohne Bedingung erreichbar');
+  assert.ok(/Laterne/.test(k[1].lines.join(' '))&&!/rechts|unter dem Stand/.test(k[1].lines.join(' ')),'eine Richtung, nicht die Stelle');
+  assert.ok(!k[1].wissen,'kein Wissen, keine Merkflagge');
 });
