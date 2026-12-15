@@ -73,6 +73,16 @@ test('Kombinieren: beide Reihenfolgen, ersetzt beide, sonst nichts',()=>{
   z.tasche=['x','y'];assert.equal(WELT.kombinieren(z,KOMBI,'x','y').ok,false);assert.deepEqual(z.tasche,['x','y']);
 });
 
+test('Kombinieren: eine Kombination mit flagge setzt sie beim Gelingen, sonst nicht; ohne flagge bleibt flaggen leer',()=>{
+  const K=[{...KOMBI[0],flagge:'ganz'}],z=WELT.neu(welt(),START);z.tasche=['stein'];
+  assert.equal(WELT.kombinieren(z,K,'stein','schluessel').ok,false);assert.deepEqual(z.flaggen,{},'ohne beide Teile keine Flagge');
+  z.tasche=['stein','schluessel'];
+  assert.deepEqual(WELT.kombinieren(z,K,'stein','schluessel'),{ok:true,ergibt:'zauberstein',lines:['E|Zusammen.']});
+  assert.deepEqual(z.flaggen,{ganz:true});
+  const y=WELT.neu(welt(),START);y.tasche=['stein','schluessel'];WELT.kombinieren(y,KOMBI,'stein','schluessel');
+  assert.deepEqual(y.flaggen,{});
+});
+
 test('Hinweise: drei Stufen je Sperre, bleibt auf der letzten, nächste Sperre beginnt neu',()=>{
   const{R,z}=spiel();
   const h=()=>pip(z,R,[]);

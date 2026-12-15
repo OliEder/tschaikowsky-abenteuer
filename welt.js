@@ -6,7 +6,7 @@
    braucht: Flaggen, die gesetzt sein müssen. mit: Gegenstand, der in der Tasche liegt und angetippt (benutzt) werden muss.
    Eine einmal mit "mit" aufgeschlossene Sperre bleibt offen (der Ort steht dann in erledigt).
    Ein Rätsel-Ort mit "mit" wird erst nach geloest erledigt, die Sperre öffnet sich dort also nicht vorzeitig.
-   ausloesen, geloest, kombinieren und hinweis ändern z. geloest prüft braucht nicht, das macht ausloesen.
+   ausloesen, geloest, kombinieren und hinweis ändern z. Eine Kombination mit flagge setzt diese Flagge, wenn sie gelingt. geloest prüft braucht nicht, das macht ausloesen.
    wirkung wird bei den wiederholbaren Arten (ansehen, figur, ausgang, hoeren) bei jedem Antippen erneut angewendet, ist aber idempotent:
    der Gegenstand gibt kommt nur beim ersten Mal in die Tasche, auch wenn er inzwischen verbraucht wurde.
    Das Ergebnis eines Ausgangs trägt gibt und blatt nicht, die Ansicht vergleicht dafür die Tasche.
@@ -217,12 +217,13 @@ const WELT=(()=>{
     wirkung(z,z.raum,o);funde(z,tasche,blaetter);
     return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.nach||[]}}
 
-  /* Zwei Gegenstände aus der Tasche zusammenfügen. Der neue ersetzt beide. */
+  /* Zwei Gegenstände aus der Tasche zusammenfügen. Der neue ersetzt beide. Eine Kombination mit flagge setzt diese Flagge (nur beim Gelingen). */
   function kombinieren(z,K,a,b){
     if(a===b||!z.tasche.includes(a)||!z.tasche.includes(b))return{ok:false};
     const e=K.find(k=>(k.a===a&&k.b===b)||(k.a===b&&k.b===a));
     if(!e)return{ok:false};
     z.tasche=z.tasche.filter(n=>n!==a&&n!==b);if(!z.tasche.includes(e.ergibt))z.tasche.push(e.ergibt);
+    if(e.flagge)z.flaggen[e.flagge]=true;
     neuGetan(z,'f:'+e.ergibt);
     return{ok:true,ergibt:e.ergibt,lines:e.lines||[]}}
 

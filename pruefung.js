@@ -189,10 +189,10 @@ function pruefeVerweise(R,K,extra={}){
   const lohn=o=>obj(o.art==='versteck'?o.lohn:null)?o.lohn:{}; // Belohnung eines Verstecks (leer bei anderen Orten)
   const wissen=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen),['wissen','tipp'].includes(lohn(o).art)?lohn(o).id:null].filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
   /* gelernt:<wissen> setzt gelesen() nach einer Reaktion oder einem Knoten mit wissen, geklaert:<wissen> ein Rätsel mit klaert, gehoert:<melodie> ein Hören-Ort,
-     setzt eine Antwort im Gespräch */
+     setzt eine Antwort im Gespräch, die flagge einer Kombination setzt kombinieren */
   const gesetzt=new Set(orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text)))); // was eine Antwort im Gespräch setzt (kennt:<melodie> kommt nur von dort)
   const gibt=new Set([...orte.map(([,o])=>o.gibt),...orte.flatMap(([,o])=>antworten(o).map(a=>a.gibt)),...ks.map(c=>c.ergibt)].filter(Boolean)),
-    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...gesetzt,...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w),
+    flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...ks.map(c=>c.flagge).filter(text),...gesetzt,...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w),
       ...orte.filter(([,o])=>o.art==='hoeren'&&text(o.melodie)).map(([,o])=>'gehoert:'+o.melodie),
       ...orte.filter(([,o])=>o.art==='versteck').map(([rid])=>'nuss:'+rid),
       ...orte.filter(([,o])=>lohn(o).art==='instrument'&&text(lohn(o).id)).map(([,o])=>'instrument:'+lohn(o).id)]);
@@ -258,6 +258,7 @@ function pruefeKombi(K){
     if(paare.has(p))fe('doppeltes Paar');paare.add(p);
     if(Array.isArray(c.hinweise)&&c.hinweise.length!==3)fe('Hinweise brauchen genau 3 Stufen');
     if(c.ohneAufwand!==undefined&&typeof c.ohneAufwand!=='boolean')fe('ohneAufwand muss true oder false sein'); // Pip steigert diese Reihe auch ohne neue Handlung
+    if(c.flagge!==undefined&&!text(c.flagge))fe('flagge muss ein Text sein'); // kombinieren setzt sie; bekannt macht sie pruefeVerweise
     zeilen(zl,fe)});
   return f}
 
@@ -395,6 +396,7 @@ const texteWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(z
    ein einzelnes Wissen je Ort bleibt frei). Frei bleiben Flaggen, die welt.js nur für die Anzeige liest, ohne dass ein Zug davon abhängt:
    gehoert:<melodie> für erstmals bei einem Hören-Ort, nuss:<raum> und instrument:<id> der Verstecke (nur Anzeige und Zähler; das Versteck liest gelernt:<wissen> nur, um das Wissen beim nächsten Antippen noch einmal zu zeigen) und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
    Steht eine davon zugleich in einer der Bedingungen oben (zum Beispiel braucht eines Tors), zählt sie dort. Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
+   Keine Lesestelle sind die flagge einer Kombination (kombinieren setzt sie nur) und migriere (liest Flaggen beim Laden eines Spielstands, nie im Suchlauf).
    Wer in welt.js eine neue Stelle einführt, die Flaggen liest, ergänzt sie hier, sonst meldet der Suchlauf falsche Sackgassen oder unlösbare Orte. */
 function wirksameFlaggen(R){
   const s=new Set(),liste=x=>Array.isArray(x)?x:[],nimm=x=>liste(x).forEach(f=>s.add(f));

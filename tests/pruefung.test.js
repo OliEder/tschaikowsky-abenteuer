@@ -67,6 +67,8 @@ const FAELLE=[
  ['Kombination mit lines als Text',(R,K)=>{K[0].lines='E|Zusammen.'},'Kombination stein+schluessel: lines muss eine Liste sein'],
  ['Kombination ist kein Objekt',(R,K)=>{K.push(null)},'Kombination Nr. 2: kein Objekt'],
  ['Kombination mit ohneAufwand als Text',(R,K)=>{K[0].ohneAufwand='ja'},'Kombination stein+schluessel: ohneAufwand muss true oder false sein'],
+ ['Kombination mit flagge als Zahl',(R,K)=>{K[0].flagge=5},'Kombination stein+schluessel: flagge muss ein Text sein'],
+ ['Kombination mit leerer flagge',(R,K)=>{K[0].flagge=' '},'Kombination stein+schluessel: flagge muss ein Text sein'],
  ['orte ist keine Liste',R=>{R.b.orte='x'},'b: orte muss eine Liste sein'],
  ['eingaenge ist keine Tabelle',R=>{R.b.eingaenge=[]},'b: eingaenge muss ein Objekt sein'],
  ['weg fehlt',R=>{delete R.b.weg},'b: weg muss eine Liste sein'],
@@ -1263,6 +1265,23 @@ const WARTEFAELLE=[
 for(const[wer,W,meldung]of WARTEFAELLE)test('prüfen: Pip wartet, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:W}),meldung)});
 
 /* Hilfe ohne Aufwand an Kombinationen; Verweis an Gesprächsknoten auch ohne Rätsel */
+/* Eine Kombination mit flagge (K18): die Flagge ist bekannt, der Suchlauf setzt sie beim Kombinieren */
+test('prüfen: die flagge einer Kombination ist bekannt und darf in einer Bedingung stehen; ohne die Kombination ist sie unbekannt',()=>{
+  const R=welt();R.b.orte[3].braucht=['offen','ganz'];
+  const K=kopie(KOMBI);K[0].flagge='ganz';
+  assert.deepEqual(PRUEFUNG.pruefen(R,K,START),[]);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'b.tor: unbekannte Flagge ganz');
+});
+test('Suchlauf: ein Tor, das die flagge einer Kombination braucht, öffnet sich erst nach dem Kombinieren; wirksam ist sie nur durch die Bedingung',()=>{
+  const R=welt();R.b.orte[3].braucht=['offen','ganz'];
+  const K=kopie(KOMBI);K[0].flagge='ganz';
+  const r=PRUEFUNG.loesbar(R,K,START,z=>z.raum==='a'&&z.flaggen.ganz===true&&z.flaggen.offen===true&&z.tasche.includes('zauberstein'));
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);
+  assert.ok(PRUEFUNG.wirksameFlaggen(R).has('ganz'));
+  const ohne=PRUEFUNG.loesbar(R,KOMBI,START,z=>z.raum==='a'&&z.tasche.includes('zauberstein'));
+  assert.deepEqual(ohne.nie,['b.tor'],'ohne flagge an der Kombination bleibt das Tor zu');
+  assert.ok(!PRUEFUNG.wirksameFlaggen(welt()).has('ganz'),'eine flagge, die keine Bedingung liest, ist nicht wirksam');
+});
 test('prüfen: ohneAufwand an einer Kombination ist mit true und false gültig',()=>{
   for(const w of[true,false]){const K=kopie(KOMBI);K[0].ohneAufwand=w;assert.deepEqual(PRUEFUNG.pruefen(welt(),K,START),[],String(w))}
 });
