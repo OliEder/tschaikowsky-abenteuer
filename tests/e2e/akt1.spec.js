@@ -867,3 +867,225 @@ test.describe('Notizbuch', () => {
     }
   });
 });
+
+/* ---------- Gespräche mit Auswahl (A7) ---------- */
+test.describe('Gespräche', () => {
+  const zimmer = (zusatz = {}) => stand({ raum: 'arbeitszimmer', pos: [26, 92], ...zusatz });
+  const antw = page => page.locator('.antw .opt');
+  const beenden = page => page.locator('#gend');
+  async function starte(page, welt) {
+    await mitStand(page, welt);
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+  }
+  /* Tschaikowski antippen und die Begrüßung wegklicken: die Antworten stehen da */
+  async function beginne(page) {
+    await ort(page, 'tsch').click();
+    await spricht(page);
+    await antw(page).first().waitFor();
+  }
+
+  test('Tschaikowski: Zeilen, drei Antworten mit Ziffern, Auswahl per Klick, Wissen wird notiert, „Ich schaue mich noch um“ beendet', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, zimmer());
+    await ort(page, 'tsch').click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Der Mäusekönig');
+    await spricht(page);
+    await expect(antw(page)).toHaveCount(3); // „Melodien“ fehlt noch (braucht hat_gehoert)
+    await expect(antw(page).nth(0)).toHaveText('1. Wer sind Sie eigentlich?');
+    await expect(antw(page).nth(1)).toHaveText('2. Wie kam der Nussknacker zu Ihnen?');
+    await expect(antw(page).nth(2)).toHaveText('3. Ich schaue mich noch um.');
+    await expect(beenden(page)).toBeVisible();
+    await expect(page.locator('.antw')).toHaveAttribute('role', 'group');
+    await expect(antw(page).first()).toBeFocused();
+    await expect(page.locator('#p')).toHaveClass(/gesp/); // Antworten sitzen am unteren Rand wie die Sprechblasen
+    await antw(page).nth(0).click();
+    await expect(page.locator('.du')).toHaveText('Wer sind Sie eigentlich?'); // die gewählte Zeile bleibt kurz stehen
+    expect((await gespeichert(page)).flaggen.t_gruss).toBe(true); // die Wahl ist sofort gespeichert
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Wotkinsk');
+    expect((await gespeichert(page)).flaggen['gelernt:lebenslauf']).toBeUndefined(); // erst nach dem Lesen
+    await spricht(page);
+    await expect(notiz(page)).toContainText('Wotkinsk');
+    expect((await gespeichert(page)).flaggen['gelernt:lebenslauf']).toBe(true);
+    await expect(antw(page)).toHaveCount(2);
+    await antw(page).nth(1).click(); // „Danke, das merke ich mir.“
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Da bist du ja wieder');
+    await spricht(page);
+    await expect(antw(page)).toHaveCount(2); // Lebenslauf ist erledigt: nur noch „Wie kam…“ und „Ich schaue…“
+    await antw(page).filter({ hasText: 'Ich schaue mich noch um.' }).click();
+    await expect(page.locator('.antw')).toHaveCount(0);
+    await expect(talk(page)).toHaveCount(0);
+    await expect(page.locator('#p')).not.toHaveClass(/gesp/);
+    expect((await gespeichert(page)).flaggen.t_gruss).toBe(true);
+    await expect(page.locator('#spl [data-id]').first()).toBeFocused();
+    // das Spiel läuft weiter
+    await ort(page, 'buecherregal').or(ort(page, 'tsch')).first().click();
+    await talk(page).waitFor();
+    expect(fehler).toEqual([]);
+  });
+
+  test('jeder Ort in jedem Raum trägt ein Symbol (nie „undefined“), Gesprächsorte 💬', async ({ page }) => {
+    await starte(page, zimmer());
+    const alle = await page.evaluate(() => Object.keys(RAEUME).map(r => { W.z.raum = r; zeigeRaum(); return [r, [...document.querySelectorAll('#spl .em')].map(e => e.textContent)]; }));
+    for (const [r, em] of alle) { expect(em.length, r).toBeGreaterThan(0); for (const e of em) expect(e.trim(), r).not.toMatch(/undefined|^$/); }
+    await page.evaluate(() => { W.z.raum = 'arbeitszimmer'; zeigeRaum(); });
+    await expect(ort(page, 'tsch').locator('.em')).toHaveText('💬');
+  });
+
+  test('beim zweiten Antippen beginnt der Knoten „wieder“', async ({ page }) => {
+    await starte(page, zimmer({ flaggen: { t_gruss: true } }));
+    await ort(page, 'tsch').click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Da bist du ja wieder');
+    await spricht(page);
+    await expect(antw(page)).toHaveCount(3);
+  });
+
+  test('die Taste 1 wählt die erste Antwort, Ziffern ohne Antwort und mit Strg tun nichts', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, zimmer());
+    await beginne(page);
+    await page.keyboard.press('7');
+    await page.keyboard.press('0');
+    await page.keyboard.press('Control+1');
+    await expect(antw(page)).toHaveCount(3);
+    expect(fehler).toEqual([]);
+    await page.keyboard.press('1');
+    await expect(page.locator('.du')).toHaveText('Wer sind Sie eigentlich?');
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Wotkinsk');
+  });
+
+  test('die Taste 3 wählt „Ich schaue mich noch um.“ und beendet; doppeltes Drücken wählt nichts doppelt', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, zimmer());
+    await beginne(page);
+    await page.keyboard.press('3');
+    await page.keyboard.press('3');
+    await expect(page.locator('.antw')).toHaveCount(0);
+    expect((await gespeichert(page)).flaggen.t_gruss).toBe(true);
+    await expect(talk(page)).toHaveCount(0);
+    expect(fehler).toEqual([]);
+  });
+
+  test('„Gespräch beenden“ mitten im Gespräch und Escape beenden es, danach lässt es sich neu beginnen', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, zimmer());
+    await beginne(page);
+    await beenden(page).click();
+    await expect(page.locator('.antw')).toHaveCount(0);
+    await expect(page.locator('.play')).toHaveAttribute('data-mode', 'task');
+    await ort(page, 'tsch').click();
+    await spricht(page);
+    await antw(page).first().waitFor();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.antw')).toHaveCount(0);
+    await ort(page, 'tsch').click();
+    await talk(page).waitFor();
+    await spricht(page);
+    await expect(antw(page)).toHaveCount(3);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Tastatur: Antworten sind Schaltflächen mit Beschriftung, Enter wählt', async ({ page }) => {
+    await starte(page, zimmer());
+    await beginne(page);
+    await page.keyboard.press('Tab');
+    await expect(antw(page).nth(1)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.du')).toHaveText('Wie kam der Nussknacker zu Ihnen?');
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Leiter der Theater');
+  });
+
+  test('mit „hat_gehoert“ erscheint die Antwort über Melodien, die Wahl setzt kennt und das Notizbuch zeigt den Namen', async ({ page }) => {
+    await starte(page, zimmer({ flaggen: { hat_gehoert: true, 'gehoert:marsch': true } }));
+    await beginne(page);
+    await expect(antw(page)).toHaveCount(4);
+    await antw(page).filter({ hasText: 'Ich habe unterwegs Melodien gehört.' }).click();
+    await talk(page).waitFor();
+    await spricht(page);
+    await antw(page).filter({ hasText: 'Drehorgel' }).click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Der Marsch');
+    await spricht(page);
+    expect((await gespeichert(page)).flaggen['kennt:marsch']).toBe(true);
+    await page.locator('#nbbtn').click();
+    await expect(page.locator('.ov2.notizbuch [role="tabpanel"]')).toContainText('Marsch');
+  });
+
+  test('Wiederholungsfall: ein schon gelesener Knoten meldet nichts mehr als neu', async ({ page }) => {
+    await starte(page, zimmer({ flaggen: { 'gelernt:lebenslauf': true, t_gruss: true } }));
+    await page.evaluate(() => { W.busy = true; gespraech({ art: 'gespraech', ort: 'tsch', knoten: 'leben' }); });
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Wotkinsk');
+    await spricht(page);
+    await antw(page).first().waitFor();
+    await expect(notiz(page)).toHaveCount(0); // kein zweites „Notiert“
+    expect((await gespeichert(page)).flaggen['gelernt:lebenslauf']).toBe(true);
+  });
+
+  test('Buchhändler: der erste Besuch notiert das Märchen von Hoffmann', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ raum: 'buchladen', pos: [28, 92] }));
+    // Die Sprecherkennung „B“ fehlt noch in app.js und data.js (FIG, WHO; Wunsch an den Auftraggeber). Bis dahin ein Platzhalter, damit die Ansicht geprüft ist.
+    await page.evaluate(() => { if (!FIG.B) { FIG.B = ['buch', 'l']; WHO.B = ['📚', 'Buchhändler']; } });
+    await ort(page, 'buchhaendler').click();
+    await spricht(page);
+    await antw(page).first().click(); // „Was ist das für ein Buch am Fenster?“
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText('Hoffmann');
+    await spricht(page);
+    await expect(notiz(page)).toContainText('Hoffmann');
+    await expect(antw(page)).toHaveCount(2);
+    expect(fehler).toEqual([]);
+  });
+
+  test('bei offenem Notizbuch wählen Ziffern nichts, die Antworten bleiben nach dem Schließen', async ({ page }) => {
+    await starte(page, zimmer());
+    await beginne(page);
+    await page.locator('#nbbtn').click();
+    await expect(page.locator('.ov2.notizbuch')).toBeVisible();
+    await page.locator('.ov2.notizbuch .q').click();
+    await page.keyboard.press('1');
+    await page.keyboard.press('3');
+    await expect(antw(page)).toHaveCount(3);
+    await page.keyboard.press('Escape'); // schließt nur das Notizbuch, beendet das Gespräch nicht
+    await expect(page.locator('.ov2.notizbuch')).toHaveCount(0);
+    await expect(antw(page)).toHaveCount(3);
+    expect((await gespeichert(page)).flaggen.t_gruss).toBeUndefined();
+    await page.keyboard.press('2');
+    await expect(page.locator('.du')).toHaveText('Wie kam der Nussknacker zu Ihnen?');
+  });
+
+  test('wird das Spiel mitten im Gespräch verlassen, bleibt nichts hängen (Tasten, Zeitgeber)', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, zimmer());
+    await beginne(page);
+    await antw(page).first().click();
+    await page.evaluate(() => draw()); // während die gewählte Zeile steht
+    await page.waitForTimeout(1000);
+    await page.keyboard.press('1');
+    await page.keyboard.press('Escape');
+    expect(fehler).toEqual([]);
+    await expect(page.locator('.antw')).toHaveCount(0);
+    await expect(talk(page)).toHaveCount(0);
+  });
+
+  test('im niedrigen Querformat (568×320) sind Antworten und „Gespräch beenden“ mindestens 44 px hoch und liegen im Bild', async ({ page }) => {
+    await page.setViewportSize({ width: 568, height: 320 });
+    await starte(page, zimmer({ flaggen: { hat_gehoert: true, 'gehoert:marsch': true } }));
+    await beginne(page);
+    await expect(antw(page)).toHaveCount(4);
+    const m = await page.evaluate(() => {
+      const r = e => { const b = e.getBoundingClientRect(); return { h: b.height, t: b.top, b: b.bottom, l: b.left, r: b.right }; };
+      return { kn: [...document.querySelectorAll('.antw .opt, #gend')].map(r), p: r(document.querySelector('#p')), doc: document.documentElement.scrollHeight - document.documentElement.clientHeight, pscroll: document.querySelector('#p').scrollHeight - document.querySelector('#p').clientHeight };
+    });
+    for (const k of m.kn) { expect(k.h).toBeGreaterThanOrEqual(44); expect(k.t).toBeGreaterThanOrEqual(0); expect(k.b).toBeLessThanOrEqual(320); expect(k.l).toBeGreaterThanOrEqual(0); expect(k.r).toBeLessThanOrEqual(568); }
+    expect(m.doc).toBeLessThanOrEqual(0);
+    expect(m.pscroll).toBeLessThanOrEqual(0); // alle vier Antworten und „beenden“ ohne Scrollen im Fenster
+  });
+});

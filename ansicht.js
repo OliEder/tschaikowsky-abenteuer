@@ -109,7 +109,7 @@ function reiterWeiter(ids,aktuell,taste){
     default:return null}}
 
 /* ---------- Darstellung ---------- */
-const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
+const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',gespraech:'💬',hoeren:'🎵',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
 const SPIELER={
  maedchen:{name:'Mädchen',bild:'img/spieler/maedchen.webp',portrait:'img/spieler/maedchen-portrait.webp'},
  junge:{name:'Junge',bild:'img/spieler/junge.webp',portrait:'img/spieler/junge-portrait.webp'}};
@@ -294,6 +294,44 @@ function hoeren(r,weiter){
   if(m&&!P.mute)clip(m.ausschnitt);
   sprich(r.lines,()=>{if(m&&r.erstmals)notiere('Eine Melodie '+m.fundort+'. Die Noten stehen im Notizbuch.');weiter()})}
 
+/* Gespräch: Knoten sprechen, dann die Antworten als Knöpfe. Ziffern wählen, „Gespräch beenden“ geht immer.
+   Die gewählte Antwort bleibt kurz stehen, danach folgt der nächste Knoten. Ein Knoten mit Wissen meldet es nach dem letzten Satz. */
+function gespraech(r){
+  const o=r.ort,g=gen;
+  const ende=()=>{
+    if(g!==gen)return;
+    document.onkeydown=null;panel().classList.remove('gesp');setHTML(panel(),'');mode('task');W.busy=false;pruefeEnde()};
+  if(!r.knoten)return ende();
+  const zeige=kid=>{
+    const k=WELT.knoten(W.z,RAEUME,o,kid);
+    sprich(k.lines,()=>{
+      if(g!==gen)return;
+      if(k.wissen)notiereWissen(k.wissen);
+      antworten(kid,k)})};
+  const antworten=(kid,k)=>{
+    if(g!==gen)return;
+    W.busy=true;
+    const box=panel(),opt=k.optionen;
+    box.classList.add('gesp');
+    setHTML(box,`<div class="antw" role="group" aria-label="Antworten">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div><button class="btn sm alt" id="gend">Gespräch beenden</button>`);
+    let gewaehlt=false;
+    const waehle=i=>{
+      if(gewaehlt||g!==gen)return;
+      const a=opt.find(x=>x.i===i),w=WELT.waehle(W.z,RAEUME,o,kid,i);
+      if(!w.ok)return;
+      gewaehlt=true;document.onkeydown=null;
+      speichere();
+      setHTML(box,`<div class="du" aria-live="polite">${esc(a.text)}</div>`);
+      later(()=>{if(w.ende||!w.weiter)ende();else zeige(w.weiter)},700)};
+    box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>waehle(+b.dataset.i));
+    $('#gend').onclick=ende;
+    document.onkeydown=e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey)return;
+      if(/^[1-9]$/.test(e.key)&&+e.key<=opt.length)waehle(opt[+e.key-1].i);
+      else if(e.key==='Escape')ende()};
+    const erste=box.querySelector('[data-i]');if(erste)erste.focus()};
+  zeige(r.knoten)}
+
 /* Bewegung: Linie entlang laufen, setze(x, y, links) zeichnet jeden Schritt */
 function animiere(pts,tempo,setze,fertig){
   const g=gen,L=laenge(pts),ende=pts[pts.length-1];
@@ -336,6 +374,7 @@ function antwort(r,id,von){
     case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);weiter()});
     case 'gegenstand':return sprich(r.lines,weiter);
     case 'hoeren':return hoeren(r,weiter);
+    case 'gespraech':return gespraech(r);
     case 'raetsel':return loese(r.raetsel,id);
     case 'ausgang':return wechsle(r,von);
     case 'karte':return karteOeffnen(r.von);

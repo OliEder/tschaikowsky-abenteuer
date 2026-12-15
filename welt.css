@@ -72,7 +72,14 @@
 .notizbuch:focus{outline:none}
 /* Im Rätsel bleibt der Notizbuch-Knopf oben rechts, der Zurück-Knopf rückt links daneben (Frage und Platz dafür: 220 + 58 px) */
 .world.raetsel #zurueck{right:66px}
-/* Niedriges Querformat: Notizbuch spart Platz */
+.world.raetsel .nbbtn{right:8px}
+/* Gespräche: Antworten als große Knöpfe am unteren Rand, wie die Sprechblasen */
+.welt .antw{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.welt .antw .opt{text-align:left;min-height:44px;font-size:17px}
+.welt .du{font-style:italic;padding:10px 12px;border-left:4px solid var(--gold);background:#ffffff14;border-radius:8px}
+.play.welt[data-mode=task] #p.gesp{inset:auto auto 8px 50%;transform:translateX(-50%);width:min(760px,96%);max-height:70%}
+.welt #p.gesp .btn.sm{margin:4px 0 0;min-height:44px}
+/* Niedriges Querformat: Notizbuch und Antworten sparen Platz */
 @media (max-height:480px){
   .ov2.notizbuch{padding:6px}
   .ov2.notizbuch .mbox{padding:6px 10px}
@@ -80,4 +87,8 @@
   .notizbuch .reiter{margin:4px 0}
   .notizbuch .nbinhalt{max-height:calc(100vh - 124px);margin-top:4px}
   .notizbuch .mel{padding:4px 0}
+  .welt .antw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .welt .antw{margin:0}
+  .welt .antw .opt{font-size:14px;line-height:1.2;padding:4px 8px}
+  .play.welt[data-mode=task] #p.gesp{padding:8px 10px}
 }
