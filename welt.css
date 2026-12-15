@@ -153,17 +153,32 @@
 }
 /* Der falsche Knopf wackelt nur, wenn Bewegung erwünscht ist (index.html kennt das nicht) */
 @media (prefers-reduced-motion:reduce){.welt .shake{animation:none}}
-/* Figuren im Raum (A13): Bild am Fußpunkt, weicher Bodenschatten, unsichtbare Tippfläche; die Beschriftung nur im Tastaturfokus */
+/* Figuren im Raum (A13a): Bild am Fußpunkt, weicher Bodenschatten, unsichtbare Tippfläche */
 .welt .schatten{fill:url(#schattenverlauf);pointer-events:none}
 .welt .sp.fig image{pointer-events:none}
-.welt .sp .treffer{fill:transparent;stroke:none}
-.welt .sp.fig .cap{opacity:0}
-.welt .sp.fig:focus{outline:none}
-.welt .sp.fig:focus-visible .treffer{stroke:#fff;stroke-width:.9;filter:drop-shadow(0 0 1px #000)}
-.welt .sp.fig:focus-visible .cap{opacity:1}
 .welt .sp.fig{transition:opacity .6s ease-in}
 .welt .sp.fort{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.welt .sp.fig{transition:none}}
+/* Tippstellen (A13b): standardmäßig unsichtbar (man darf suchen und probieren), der Zeiger zeigt sie an. Fokusring und Beschriftung nur im Tastaturfokus.
+   Mit dem Schalter „Tippstellen zeigen“ (#sc.zeigen) Ringe, Symbole und Beschriftungen wie früher. */
+.welt #sc .sp .treffer{fill:transparent;stroke:none}
+.welt #sc .sp:focus,.welt #sc .sp:focus-visible{outline:none}
+.welt #sc .sp .cap{opacity:0}
+.welt #sc .sp:focus-visible .cap,.welt #sc.zeigen .sp .cap{opacity:1}
+.welt #sc .sp:focus-visible .treffer{stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 .6px #000)}
+.welt #sc.zeigen .sp:not(.fig):focus-visible .treffer{stroke:none} /* dort zeigt der Ring den Fokus */
+.welt .schimmer{fill:#ffffff55;stroke:#fff;stroke-width:.7;pointer-events:none;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){.welt .schimmer{animation:schimmer .6s ease-out forwards}@keyframes schimmer{from{transform:scale(.35);opacity:.95}to{transform:scale(1.35);opacity:0}}}
+.play .hb#tipps.an{border-color:var(--gold);background:#4a5fae}
+/* Leerklick: kleine Sprechblase an der Stelle, fängt keine Klicks; #leer ist die feste Live-Region */
+#leer{position:absolute;inset:0;z-index:4;pointer-events:none}
+.welt .leerblase{position:absolute;max-width:min(340px,72%);background:#101a3af2;border:2px solid var(--gold);border-radius:14px;padding:6px 10px;font-size:15px;line-height:1.3;box-shadow:0 4px 12px #0008;pointer-events:none}
+.welt .leerblase .bub{margin:0;gap:8px;align-items:center}
+.welt .leerblase .bub+.bub{margin-top:4px}
+.welt .leerblase .av{width:34px;height:34px}
+.welt .leerblase .say{background:none;padding:0}
+@media (prefers-reduced-motion:no-preference){.welt .leerblase.auf{animation:leerauf .2s ease-out}@keyframes leerauf{from{transform:scale(.85);opacity:0}}}
+@media (max-height:480px){.welt .leerblase{font-size:13.5px;padding:4px 8px}.welt .leerblase .av{width:28px;height:28px}}
 /* Der Notizbuch-Knopf erscheint (nb_da): einmal hervorheben */
 .nbbtn.neu{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
 @media (prefers-reduced-motion:no-preference){.nbbtn.neu{animation:nbneu .65s ease-in-out 2 alternate}@keyframes nbneu{to{transform:scale(1.18)}}}

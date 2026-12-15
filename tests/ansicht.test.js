@@ -401,3 +401,39 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
   assert.ok(!/[<>]/.test(label)&&label.startsWith('Notenbild a'),label);
   assert.equal((s.match(/aria-label=/g)||[]).length,1); // der Name hat kein weiteres Attribut aufgemacht
 });
+
+/* ---------- Tiefenskalierung (A13b) ---------- */
+{
+  const{skala,figurHoehe,PROPORTION}=require('../ansicht.js');
+  const{RAEUME}=require('../raeume.js');
+  const P=PROPORTION;
+  test('skala: vorn HELD_VORN, hinten HELD_HINTEN, dazwischen linear, außerhalb geklammert',()=>{
+    nah(skala(P.Y_VORN),P.HELD_VORN);nah(skala(P.Y_HINTEN),P.HELD_HINTEN);
+    nah(skala((P.Y_VORN+P.Y_HINTEN)/2),(P.HELD_VORN+P.HELD_HINTEN)/2);
+    nah(skala(P.Y_VORN+30),P.HELD_VORN);nah(skala(P.Y_HINTEN-50),P.HELD_HINTEN);
+  });
+  test('skala: je weiter oben im Bild, desto kleiner (streng monoton zwischen hinten und vorn)',()=>{
+    for(let y=P.Y_HINTEN;y<P.Y_VORN;y+=.5)assert.ok(skala(y)<skala(y+.5),'y='+y);
+  });
+  test('skala: deutlich größer als die alte Figur (20 Einheiten), vorn höchstens 38, hinten nicht unter 20; kaputte Eingaben geben die vordere Höhe',()=>{
+    assert.ok(P.HELD_VORN>=28&&P.HELD_VORN<=38,String(P.HELD_VORN));
+    assert.ok(P.HELD_HINTEN>=20&&P.HELD_HINTEN<P.HELD_VORN,String(P.HELD_HINTEN));
+    for(const y of[NaN,undefined,null,'90',Infinity])nah(skala(y),P.HELD_VORN);
+  });
+  test('Proportionen: Erwachsene sind größer als das Kind am selben Fußpunkt, Pip kleiner',()=>{
+    assert.ok(P.ERWACHSEN>1.1&&P.ERWACHSEN<1.5,String(P.ERWACHSEN));
+    assert.ok(P.PIP<.7&&P.PIP>.3,String(P.PIP));
+    for(const y of[60,75,86,92])assert.ok(figurHoehe({y})>skala(y)*1.1,'y='+y);
+  });
+  test('figurHoehe: eine eigene Höhe aus den Daten gilt, sonst die Tiefenskalierung',()=>{
+    assert.equal(figurHoehe({y:86,hoehe:20}),20);
+    nah(figurHoehe({y:86}),skala(86)*P.ERWACHSEN);
+    for(const h of[0,-3,NaN,'30',null])nah(figurHoehe({y:86,hoehe:h}),skala(86)*P.ERWACHSEN);
+  });
+  test('alle Räume: das Kind ist auf dem ganzen Weg so groß wie vorgesehen, jede Figur der Daten größer als das Kind an ihrem Fußpunkt und passt ins Bild',()=>{
+    for(const[id,r]of Object.entries(RAEUME)){
+      for(const[,y]of r.weg){const h=skala(y);assert.ok(h>=P.HELD_HINTEN&&h<=P.HELD_VORN,id);assert.ok(y-h>=0,id+': Kopf im Bild')}
+      for(const o of r.orte.filter(o=>o.figur)){const h=figurHoehe(o);assert.ok(h>skala(o.y),id+'.'+o.id);assert.ok(o.y-h>=0,id+'.'+o.id+': Kopf im Bild')}
+    }
+  });
+}

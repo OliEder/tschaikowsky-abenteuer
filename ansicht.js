@@ -29,6 +29,20 @@ function punktBei(pts,d){
   const s=strecke(pts,i),u=s?Math.max(0,Math.min(1,(d-acc)/s)):1,a=pts[i-1],b=pts[i];
   return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[0]<a[0]?true:b[0]>a[0]?false:null]}
 
+/* ---------- Tiefenskalierung (rein, in Node testbar) ---------- */
+/* Höhe des Kindes (Einheiten der Szene 160×100) am Fußpunkt y: vorn (Y_VORN) HELD_VORN, hinten (Y_HINTEN) HELD_HINTEN, dazwischen linear, außerhalb geklammert.
+   Die Laufwege der Räume liegen vorn (y 88 bis 92), dort ist das Kind etwa 29 bis 30 hoch (vorher 20, im Spieltest viel zu klein neben Türen und Möbeln).
+   Erwachsene ohne eigene Höhe in den Daten (hoehe) sind ERWACHSEN mal so groß wie das Kind am selben Fußpunkt, Pip PIP mal (halb so groß wie das Kind).
+   Das Sprite des Kindes hat das Seitenverhältnis 3:5 (gezeichnet in HELD_BASIS Einheiten Höhe und mit scale vergrößert). */
+const PROPORTION={Y_VORN:92,Y_HINTEN:64,HELD_VORN:30,HELD_HINTEN:22,ERWACHSEN:1.22,PIP:.5,HELD_BASIS:20};
+function skala(y){
+  const P=PROPORTION;
+  if(typeof y!=='number'||!Number.isFinite(y))return P.HELD_VORN;
+  const t=Math.max(0,Math.min(1,(y-P.Y_HINTEN)/(P.Y_VORN-P.Y_HINTEN)));
+  return P.HELD_HINTEN+t*(P.HELD_VORN-P.HELD_HINTEN)}
+/* Höhe einer Figur der Daten: eigene Höhe (hoehe, eine positive Zahl), sonst ein Erwachsener an seinem Fußpunkt */
+const figurHoehe=o=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y)*PROPORTION.ERWACHSEN;
+
 /* ---------- Karte (rein, in Node testbar) ---------- */
 /* Linien der Wege (als Punktliste für polyline) und Pins mit Beschriftung. Karte: 160×100. Ein Zeichen der Beschriftung ist etwa 2,9 breit.
    anker: Die Beschriftung bleibt im Bild (am Rand beginnt oder endet der Text am Pin). ly: über dem Pin, ganz oben darunter. */
@@ -179,10 +193,21 @@ function startWelt(){
   leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
   W={z,busy:false,sel:null,zuletzt:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
-  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
-  hudWire();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();knoepfe();
+  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
+  hudWire();tippstellenSchalter();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
   else waehleSpieler(()=>{zeigeRaum();if(!betrete())fokus()})}
+
+/* Schalter „Tippstellen zeigen“ im Kopf (Auge, aria-pressed, Standard aus, gespeichert in P.tippstellen): blendet Ringe, Symbole und Beschriftungen ein,
+   für Kinder, die Hilfe brauchen. Der Kopf kommt aus app.js (hud), der Knopf wird hier vor „Noch einmal vorlesen“ eingesetzt. */
+const tippstellenZeigen=()=>P.tippstellen===true;
+function tippstellenSchalter(){
+  const rp=$('#rp');if(!rp||$('#tipps'))return;
+  const b=document.createElement('button');
+  b.className='hb';b.id='tipps';b.setAttribute('aria-label','Tippstellen zeigen');b.textContent='👁';
+  const stand=()=>{b.setAttribute('aria-pressed',String(tippstellenZeigen()));b.classList.toggle('an',tippstellenZeigen())};
+  b.onclick=()=>{P.tippstellen=!tippstellenZeigen();save();stand();if(W&&$('#spl'))zeichneOrte()};
+  stand();rp.before(b)}
 
 /* Beim Betreten eines Raums, nach dem Laden und nach der Reise: Nennen die Daten einen Ort (eintritt, im Foyer die Anfangsszene), wird er sofort ausgelöst,
    wie ein Antippen, aber ohne dass die Figur hinläuft. Gibt true zurück, wenn ein Ort ausgelöst wurde (dann setzt dieser später den Fokus). */
@@ -238,32 +263,36 @@ function waehleSpieler(fertig){
 
 function zeigeRaum(){
   const z=W.z,r=RAEUME[z.raum];
+  leerWeg();
   $('.hud b').textContent='🧭 '+r.titel;
   $('.world').style.backgroundImage=`url(${r.bild})`;
-  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="held" transform="translate(${z.pos[0]} ${z.pos[1]})"><ellipse class="schatten" rx="5" ry="1.1"/><g id="heldk"><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
   const sc=$('#sc');
-  sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id)};
+  sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id);else leerKlick(e)};
   sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
     const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
   zeichneOrte();zeichneLeiste();knoepfe()}
 
-/* Menschen stehen als Figur im Raum (figur: Bild img/fig/<figur>.webp, Fußpunkt x,y, Höhe hoehe), mit weichem Bodenschatten.
+/* Menschen stehen als Figur im Raum (figur: Bild img/fig/<figur>.webp, Fußpunkt x,y, Höhe hoehe oder nach figurHoehe), mit weichem Bodenschatten.
    Getippt wird auf eine unsichtbare Fläche, die mindestens TIPP_MIN Einheiten breit und hoch ist (bei 568×320 sind das mindestens 44 px). */
-const FIGUR_HOEHE=26,TIPP_MIN=18;
+const TIPP_MIN=18;
 /* Auftritte in Gesprächen: Erreicht das Gespräch dieses Orts den Knoten, blendet die Figur aus (fort) und Pip erscheint neben dem Kind (pip).
    Anfangsszene: Tschaikowski eilt davon, das Kind stolpert über Pip (die Flagge pip_da kommt erst mit der letzten Antwort). */
 const AUFTRITT={'foyer.tsch_anfang':{knoten:'stolpern',fort:true,pip:true}};
 function figurSvg(o,klasse,fort){
-  const h=Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:FIGUR_HOEHE,bw=Math.max(TIPP_MIN,h*.45),bh=Math.max(TIPP_MIN,h);
+  const h=figurHoehe(o),bw=Math.max(TIPP_MIN,h*.45),bh=Math.max(TIPP_MIN,h);
   return `<g class="sp fig${klasse}${fort?' fort':''}" data-id="${esc(o.id)}" tabindex="${fort?-1:0}" role="button" aria-label="${esc(o.cap)}"${fort?' aria-hidden="true"':''} transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${(h*.2).toFixed(2)}" ry="${(h*.045).toFixed(2)}"/><image href="img/fig/${esc(o.figur)}.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><rect class="treffer" x="${(-bw/2).toFixed(2)}" y="${-bh}" width="${bw.toFixed(2)}" height="${bh}"/><text class="cap" y="4.5" text-anchor="middle">${esc(o.cap)}</text></g>`}
 
 function zeichneOrte(){
-  const z=W.z,r=RAEUME[z.raum];
+  const z=W.z,r=RAEUME[z.raum],zeigen=tippstellenZeigen(),sc=$('#sc');
+  if(sc)sc.classList.toggle('zeigen',zeigen);
   setHTML($('#spl'),r.orte.filter(o=>WELT.sichtbar(z,o)&&!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)])).map(o=>{
     const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
     if(o.figur)return figurSvg(o,'',W.fort.has(WELT.key(z.raum,o.id)));
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
-    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text><text class="cap" y="12" text-anchor="middle">${esc(o.cap)}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}</g>`}).join(''))}
+    /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
+    const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${TIPP_MIN/2}"/>${zeichen}<text class="cap" y="12" text-anchor="middle">${esc(o.cap)}</text></g>`}).join(''))}
 
 function zeichneLeiste(){
   const a=document.activeElement,hatte=a&&a.closest&&a.closest('#inv')?a.dataset.g:null; // der Fokus soll beim Neuzeichnen in der Leiste bleiben
@@ -429,6 +458,8 @@ function gespraech(r){
     const erste=box.querySelector('[data-i]');if(erste)erste.focus()};
   zeige(r.knoten)}
 
+/* Ort und Größe des Kindes: das Sprite ist HELD_BASIS hoch gezeichnet und wird nach der Tiefe (skala) vergrößert */
+const heldTransform=(x,y)=>`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(skala(y)/PROPORTION.HELD_BASIS).toFixed(4)})`;
 /* Bewegung: Linie entlang laufen, setze(x, y, links) zeichnet jeden Schritt */
 function animiere(pts,tempo,setze,fertig){
   const g=gen,L=laenge(pts),ende=pts[pts.length-1];
@@ -446,16 +477,42 @@ function gehe(ziel,fertig){
   const z=W.z,pts=pfad(RAEUME[z.raum].weg,z.pos,ziel);
   animiere(pts,40,(x,y,links)=>{
     const h=$('#held');if(!h)return;
-    h.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`);
+    h.setAttribute('transform',heldTransform(x,y));
     $('#heldk').setAttribute('transform',links?'scale(-1 1)':'')},
   ()=>{z.pos=pts[pts.length-1].slice();fertig()})}
 
+/* Klick ins Leere (kein Ort getroffen): eine kurze, freundliche Antwort aus LEER (WELT.leer: nie dieselbe zweimal hintereinander, Pip erst ab pip_da)
+   in einer kleinen Sprechblase an der Stelle. Die Figur läuft nicht hin, das Spiel bleibt frei (kein busy), die Blase fängt keine Klicks.
+   Nicht, solange etwas läuft (busy: Gang, Gespräch, Rätsel) oder ein Fenster offen ist; Knöpfe und Fenster liegen ohnehin nicht in der Szene,
+   und den zweiten Klick eines Doppelklicks nach dem Schließen verwirft der Wächter (klickDurchgeklickt). Der Stand wird gespeichert (zaehler.zuletzt.leer). */
+let leerNr=0;
+function leerWeg(){leerNr++;const b=$('#leer');if(b&&b.firstChild)setHTML(b,'')}
+function leerKlick(e){
+  if(!W||W.busy||$('.ov2')||$('.world.raetsel'))return;
+  const r=WELT.leer(W.z,LEER,W.z.raum);speichere();
+  const box=$('#leer'),welt=$('.world');
+  if(!box||!welt||!r.lines.length)return;
+  const nr=++leerNr,zeilen=r.lines.map(split);
+  setHTML(box,`<div class="leerblase${ruhig()?'':' auf'}">${zeilen.map(([w,t])=>bubble(w,t)).join('')}</div>`);
+  /* über der Stelle, sonst darunter; seitlich im Bild */
+  const bl=box.firstChild,wr=welt.getBoundingClientRect(),br=bl.getBoundingClientRect(),x=e.clientX-wr.left,y=e.clientY-wr.top;
+  bl.style.left=Math.max(8,Math.min(wr.width-br.width-8,x-br.width/2))+'px';
+  bl.style.top=(y-br.height-14>=8?y-br.height-14:Math.min(wr.height-br.height-8,y+14))+'px';
+  const sag=i=>{if(nr!==leerNr||i>=zeilen.length)return;speak(zeilen[i][1],()=>sag(i+1))};
+  sag(0);
+  later(()=>{if(nr===leerNr)leerWeg()},zeilen.reduce((s,[,t])=>s+readMs(t),0)+400)}
+/* Rückmeldung beim Antippen: ein kurzer Schimmer an der Stelle (bei reduzierter Bewegung ohne Animation, nur kurz sichtbar) */
+function schimmer(x,y){
+  const fx=$('#fx');if(!fx)return;
+  setHTML(fx,`<circle class="schimmer" cx="${x}" cy="${y}" r="7"/>`);
+  later(()=>{if(fx.isConnected)setHTML(fx,'')},650)}
 /* Tippen auf einen Ort: hingehen (laufen, außer beim Auslösen durch eintritt), dann die Regeln fragen. Ein unsichtbarer Ort wird still übergangen. */
 function tippe(id,laufen=true){
   if(W.busy)return;
   const z=W.z,o=WELT.ort(RAEUME,z.raum,id),von=z.raum,benutzt=W.sel;
   if(!WELT.sichtbar(z,o))return;
-  W.busy=true;W.zuletzt=id;
+  W.busy=true;W.zuletzt=id;leerWeg();
+  if(laufen)schimmer(o.x,o.figur?o.y-figurHoehe(o)/2:o.y);
   const los=()=>{
     const r=WELT.ausloesen(z,RAEUME,id,benutzt);
     if(r.art==='unsichtbar'){W.busy=false;return zeichneOrte()}
@@ -612,4 +669,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

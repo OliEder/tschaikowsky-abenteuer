@@ -944,8 +944,9 @@ test.describe('Gespräche', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('jeder Ort in jedem Raum trägt ein Symbol (nie „undefined“), Menschen stehen als Figur da', async ({ page }) => {
+  test('mit „Tippstellen zeigen“ trägt jeder Ort in jedem Raum ein Symbol (nie „undefined“), Menschen stehen als Figur da', async ({ page }) => {
     await starte(page, zimmer());
+    await page.locator('#tipps').click();
     const alle = await page.evaluate(() => Object.keys(RAEUME).map(r => { W.z.raum = r; zeigeRaum(); return [r, [...document.querySelectorAll('#spl .sp:not(.fig) .em')].map(e => e.textContent)]; }));
     for (const [r, em] of alle) { expect(em.length, r).toBeGreaterThan(0); for (const e of em) expect(e.trim(), r).not.toMatch(/undefined|^$/); }
     await page.evaluate(() => { W.z.raum = 'arbeitszimmer'; zeigeRaum(); });
@@ -2555,5 +2556,253 @@ test.describe('Anfangsszene und Figuren (A13a)', () => {
     await ort(page, anderer).click(); // das Spiel läuft weiter
     await talk(page).waitFor();
     expect(fehler).toEqual([]);
+  });
+});
+
+/* ---------- Proportionen, unaufdringliche Tippstellen und Leerklicks (A13b) ---------- */
+/* Sucht eine Stelle in der Szene, an der kein Ort liegt (Bildschirmkoordinaten); vermeidet die Knöpfe oben und die Leiste */
+const leereStelle = page => page.evaluate(() => {
+  const sc = document.querySelector('#sc').getBoundingClientRect();
+  for (const fy of [.55, .45, .65, .35, .75]) for (const fx of [.5, .3, .7, .2, .8, .4, .6]) {
+    const x = sc.left + sc.width * fx, y = sc.top + sc.height * fy, e = document.elementFromPoint(x, y);
+    if (e && e.closest('#sc') && !e.closest('[data-id]')) {
+      // auch ringsum (die Blase und kleine Bewegungen) kein Ort
+      const frei = [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) => { const f = document.elementFromPoint(x + dx, y + dy); return f && f.closest('#sc') && !f.closest('[data-id]'); });
+      if (frei) return { x, y };
+    }
+  }
+  return null;
+});
+const blase = page => page.locator('#leer .leerblase');
+
+test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
+  async function starte(page, welt) {
+    await mitStand(page, welt);
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+  }
+  const stil = (page, sel, prop) => page.locator(sel).first().evaluate((e, p) => getComputedStyle(e)[p], prop);
+
+  test('Standard: keine Ringe, Symbole, Häkchen oder Beschriftungen sichtbar, nur unsichtbare Tippflächen mit Zeiger', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ erledigt: { 'buero.schublade': true } }));
+    for (const s of ['.halo', '.em', '.ck', '.ring', '.sym']) await expect(page.locator('#spl ' + s), s).toHaveCount(0);
+    const n = await page.locator('#spl .sp').count();
+    expect(n).toBeGreaterThan(3);
+    await expect(page.locator('#spl .sp .treffer')).toHaveCount(n);
+    expect(await stil(page, '#spl .sp:not(.fig) .treffer', 'fill')).toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+    expect(await stil(page, '#spl .sp:not(.fig) .cap', 'opacity')).toBe('0');
+    expect(await stil(page, '#spl .sp', 'cursor')).toBe('pointer');
+    // Pip und Notizbuch bleiben sichtbar
+    await expect(page.locator('#pip')).toBeVisible();
+    await expect(page.locator('#nbbtn')).toBeVisible();
+    // jede Tippfläche ist auch im niedrigen Querformat mindestens 44 px groß
+    await page.setViewportSize({ width: 568, height: 320 });
+    for (const b of await page.locator('#spl .sp .treffer').all()) { const r = await b.boundingBox(); expect(r.width).toBeGreaterThanOrEqual(44); expect(r.height).toBeGreaterThanOrEqual(44); }
+    expect(fehler).toEqual([]);
+  });
+
+  test('Tastatur: Fokusring und Beschriftung erscheinen nur im Fokus', async ({ page }) => {
+    await starte(page, stand());
+    let id = null;
+    for (let i = 0; i < 25 && !id; i++) { await page.keyboard.press('Tab'); id = await page.evaluate(() => { const a = document.activeElement.closest('#spl .sp:not(.fig)'); return a && a.dataset.id; }); }
+    expect(id).toBeTruthy();
+    const g = `#spl [data-id="${id}"]`;
+    expect(await stil(page, g + ' .cap', 'opacity')).toBe('1');
+    expect(await stil(page, g + ' .treffer', 'stroke')).toBe('rgb(255, 255, 255)');
+    const anderer = await page.evaluate(i => [...document.querySelectorAll('#spl .sp:not(.fig)')].find(e => e.dataset.id !== i).dataset.id, id);
+    expect(await stil(page, `#spl [data-id="${anderer}"] .cap`, 'opacity')).toBe('0');
+    await page.keyboard.press('Enter');
+    await expect.poll(() => page.evaluate(() => W.busy || !!document.querySelector('.ov2'))).toBe(true);
+  });
+
+  test('Schalter „Tippstellen zeigen“: Auge im Kopf, aria-pressed, blendet Ringe und Beschriftungen ein und wird gespeichert', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ erledigt: { 'buero.schublade': true } }));
+    const s = page.locator('#tipps');
+    await expect(s).toBeVisible();
+    await expect(s).toHaveAccessibleName('Tippstellen zeigen');
+    await expect(s).toHaveAttribute('aria-pressed', 'false');
+    const b = await s.boundingBox();
+    expect(b.height).toBeGreaterThanOrEqual(44);
+    await s.click();
+    await expect(s).toHaveAttribute('aria-pressed', 'true');
+    await expect(s).toBeFocused();
+    const n = await page.locator('#spl .sp:not(.fig)').count();
+    await expect(page.locator('#spl .halo')).toHaveCount(n);
+    await expect(page.locator('#spl .em')).toHaveCount(n);
+    await expect(page.locator('#spl .ck')).toHaveCount(1); // die gelöste Schublade
+    expect(await stil(page, '#spl .sp:not(.fig) .cap', 'opacity')).toBe('1');
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('nuss-v2')).tippstellen)).toBe(true);
+    // bleibt nach dem Neuladen und in einem anderen Raum
+    await page.reload();
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await expect(page.locator('#tipps')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#spl .halo').first()).toBeVisible();
+    await page.locator('#tipps').click();
+    await expect(page.locator('#tipps')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#spl .halo')).toHaveCount(0);
+    expect(await page.evaluate(() => JSON.parse(localStorage.getItem('nuss-v2')).tippstellen)).toBe(false);
+    await expect(page.locator('#tipps')).toHaveCount(1); // nie doppelt
+    expect(fehler).toEqual([]);
+  });
+
+  test('Antippen gibt eine kurze Rückmeldung an der Stelle (Schimmer), die wieder verschwindet', async ({ page }) => {
+    await starte(page, stand());
+    await page.evaluate(() => { window.schimmerGesehen = []; new MutationObserver(() => { const c = document.querySelector('#fx .schimmer'); if (c) window.schimmerGesehen.push([+c.getAttribute('cx'), +c.getAttribute('cy')]); }).observe(document.querySelector('#sc'), { childList: true, subtree: true }); });
+    await ort(page, 'kalender').click();
+    await expect.poll(() => page.evaluate(() => window.schimmerGesehen.length)).toBeGreaterThan(0);
+    const k = await page.evaluate(() => RAEUME.buero.orte.find(o => o.id === 'kalender'));
+    expect(await page.evaluate(() => window.schimmerGesehen[0])).toEqual([k.x, k.y]);
+    await expect(page.locator('#fx .schimmer')).toHaveCount(0, { timeout: 2000 });
+  });
+
+  test('Leerklick: kleine Sprechblase an der Stelle mit einer Antwort aus dem Vorrat, die Figur läuft nicht, gespeichert, nie zweimal dieselbe hintereinander', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, marktStand());
+    await expect(page.locator('#leer')).toHaveAttribute('role', 'status'); // feste Live-Region, vor dem ersten Klick
+    const vorrat = await page.evaluate(() => [...LEER.allgemein, ...LEER.markt].map(l => l.map(z => z.slice(z.indexOf('|') + 1)).join(' ')));
+    const p = await leereStelle(page);
+    expect(p).toBeTruthy();
+    const pos = await page.evaluate(() => W.z.pos.slice());
+    let vorher = null;
+    for (let i = 0; i < 6; i++) {
+      await page.mouse.click(p.x, p.y);
+      await expect(blase(page)).toBeVisible();
+      const t = (await blase(page).locator('.say').evaluateAll(l => l.map(e => e.lastChild.textContent))).join(' ');
+      expect(vorrat).toContain(t);
+      expect(t, 'zweimal hintereinander').not.toBe(vorher);
+      vorher = t;
+      expect(await page.evaluate(() => W.busy)).toBe(false);
+    }
+    expect(await page.evaluate(() => W.z.pos)).toEqual(pos); // keine Bewegung
+    await expect(talk(page)).toHaveCount(0);
+    const s = await gespeichert(page);
+    expect(Number.isInteger(s.zaehler.zuletzt.leer)).toBe(true);
+    // die Blase liegt bei der Stelle und im Bild
+    const b = await blase(page).boundingBox(), vp = page.viewportSize();
+    expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(vp.width);
+    expect(b.y).toBeGreaterThanOrEqual(0); expect(b.y + b.height).toBeLessThanOrEqual(vp.height);
+    expect(Math.abs(b.x + b.width / 2 - p.x) < b.width / 2 + 10).toBe(true);
+    // sie fängt keine Klicks: ein Ort darunter oder daneben bleibt erreichbar, und Antippen räumt sie weg
+    expect(await stil(page, '#leer .leerblase', 'pointerEvents')).toBe('none');
+    await ort(page, 'hebel').click();
+    expect(await blase(page).count(), 'sofort, nicht erst nach dem Verschwinden von selbst').toBe(0);
+    await talk(page).waitFor();
+    expect(fehler).toEqual([]);
+  });
+
+  test('Leerklick verschwindet von selbst und bei einem Raumwechsel', async ({ page }) => {
+    await starte(page, stand());
+    const p = await leereStelle(page);
+    await page.mouse.click(p.x, p.y);
+    await expect(blase(page)).toBeVisible();
+    await expect(blase(page)).toHaveCount(0, { timeout: 15000 });
+    await page.mouse.click(p.x, p.y);
+    await expect(blase(page)).toBeVisible();
+    await page.evaluate(() => { W.z.raum = 'markt'; zeigeRaum(); });
+    expect(await blase(page).count(), 'sofort, nicht erst nach dem Verschwinden von selbst').toBe(0);
+  });
+
+  test('kein Leerklick auf Knöpfe, Leiste, Fenster, im Gespräch und im Rätsel; vor pip_da spricht Pip nicht', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ tasche: ['karte', 'blatt_a'] }));
+    const p = await leereStelle(page);
+    await page.locator('#inv [data-g="blatt_a"]').click();
+    await page.locator('#tipps').click();
+    await page.locator('#tipps').click();
+    await page.locator('#nbbtn').click();
+    await page.locator('.ov2.notizbuch .q').click();
+    await page.mouse.click(5, 5);
+    await page.keyboard.press('Escape');
+    expect(await blase(page).count(), 'sofort, nicht erst nach dem Verschwinden von selbst').toBe(0);
+    // im Gespräch (busy)
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+    await page.mouse.click(p.x, p.y);
+    expect(await blase(page).count(), 'sofort, nicht erst nach dem Verschwinden von selbst').toBe(0);
+    await spricht(page);
+    // im Rätsel
+    await ort(page, 'schublade').click();
+    await expect(page.locator('.world.raetsel')).toHaveCount(1);
+    await page.mouse.click(p.x, p.y);
+    expect(await blase(page).count(), 'sofort, nicht erst nach dem Verschwinden von selbst').toBe(0);
+    await page.locator('#zurueck').click();
+    expect(fehler).toEqual([]);
+  });
+
+  test('vor pip_da kommen nur Antworten ohne Pip', async ({ page }) => {
+    await ganzNeu(page);
+    await bisAntworten(page);
+    await page.locator('#gend').click();
+    const pip = await page.evaluate(() => WHO.P[1]);
+    const p = await leereStelle(page);
+    for (let i = 0; i < 8; i++) {
+      await page.mouse.click(p.x, p.y);
+      await expect(blase(page)).toBeVisible();
+      await expect(blase(page).locator('.who')).not.toHaveText(pip);
+    }
+  });
+
+  test('Doppelklick auf „Zurück“ der Karte: der zweite Klick wird kein Leerklick', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'wegweiser').click();
+    await karte(page).waitFor();
+    await karte(page).locator('#kzu').dblclick();
+    await expect(karte(page)).toHaveCount(0);
+    await page.waitForTimeout(300);
+    expect(await blase(page).count(), 'sofort, nicht erst nach dem Verschwinden von selbst').toBe(0);
+    await expect(talk(page)).toHaveCount(0);
+  });
+
+  test.describe('mit Bewegung', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+    test('die Blase erscheint mit kleiner Animation, die Figur läuft nicht', async ({ page }) => {
+      await starte(page, stand());
+      const p = await leereStelle(page);
+      const t = await page.locator('#held').getAttribute('transform');
+      await page.mouse.click(p.x, p.y);
+      await expect(blase(page)).toHaveClass(/auf/);
+      await page.waitForTimeout(400);
+      expect(await page.locator('#held').getAttribute('transform')).toBe(t);
+    });
+  });
+  test('bei reduzierter Bewegung erscheint die Blase ohne Animation', async ({ page }) => {
+    await starte(page, stand());
+    const p = await leereStelle(page);
+    await page.mouse.click(p.x, p.y);
+    await expect(blase(page)).toBeVisible();
+    await expect(blase(page)).not.toHaveClass(/auf/);
+  });
+
+  test('Proportionen: das Kind ist kleiner als Tschaikowski, größer als Pip, vorn größer als weiter hinten', async ({ page }) => {
+    await ganzNeu(page);
+    await talk(page).waitFor();
+    const id = await szenenOrt(page);
+    const hoehe = sel => page.locator(sel).evaluate(e => e.getBoundingClientRect().height);
+    const kind = await hoehe('#heldk image:not(#heldpip)'), tsch = await hoehe(`#spl [data-id="${id}"] image`);
+    expect(kind).toBeLessThan(tsch);
+    expect(kind).toBeGreaterThan(tsch * .7);
+    await page.evaluate(() => { W.pipSzene = true; knoepfe(); });
+    expect(await hoehe('#heldpip')).toBeLessThan(kind * .6);
+    // vorn größer als hinten
+    const groesse = async y => { await page.evaluate(y => { W.z.pos = [80, y]; zeigeRaum(); }, y); return hoehe('#heldk image:not(#heldpip)'); };
+    const vorn = await groesse(92), hinten = await groesse(66);
+    expect(vorn).toBeGreaterThan(hinten * 1.2);
+    // die Figur ist deutlich größer als früher (20 Einheiten): im Szenenmaß
+    const einheit = await page.evaluate(() => document.querySelector('#sc').getScreenCTM().d);
+    expect(vorn / einheit).toBeGreaterThanOrEqual(28);
+  });
+
+  test.describe('mit Bewegung (Gang)', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+    test('beim Gehen behält die Figur ihre Größe nach der Tiefe', async ({ page }) => {
+      await starte(page, stand());
+      await ort(page, 'kalender').click();
+      await page.waitForTimeout(250);
+      const t = await page.locator('#held').getAttribute('transform');
+      expect(t).toMatch(/scale\(1\.[0-9]+\)/);
+    });
   });
 });
