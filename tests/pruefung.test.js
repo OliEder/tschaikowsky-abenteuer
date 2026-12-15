@@ -66,6 +66,7 @@ const FAELLE=[
  ['Kombination doppelt, vertauscht',(R,K)=>{K.push({a:'schluessel',b:'stein',ergibt:'anderes',lines:['E|x']})},'Kombination schluessel+stein: doppeltes Paar'],
  ['Kombination mit lines als Text',(R,K)=>{K[0].lines='E|Zusammen.'},'Kombination stein+schluessel: lines muss eine Liste sein'],
  ['Kombination ist kein Objekt',(R,K)=>{K.push(null)},'Kombination Nr. 2: kein Objekt'],
+ ['Kombination mit ohneAufwand als Text',(R,K)=>{K[0].ohneAufwand='ja'},'Kombination stein+schluessel: ohneAufwand muss true oder false sein'],
  ['orte ist keine Liste',R=>{R.b.orte='x'},'b: orte muss eine Liste sein'],
  ['eingaenge ist keine Tabelle',R=>{R.b.eingaenge=[]},'b: eingaenge muss ein Objekt sein'],
  ['weg fehlt',R=>{delete R.b.weg},'b: weg muss eine Liste sein'],
@@ -355,7 +356,6 @@ const GESPRAECHSFAELLE=[
  ['unbekannte Flagge im start',R=>{gIn(R).start[0].wenn=['gibt_es_nicht']},'b.g: unbekannte Flagge gibt_es_nicht'],
  ['wissen kein Text',R=>{gIn(R).knoten.buch.wissen=5},'b.g: Knoten buch: wissen muss ein Text sein'],
  ['verweis ohne wissen',R=>{delete gIn(R).knoten.buch.wissen},'b.g: Knoten buch: verweis braucht wissen'],
- ['verweis ohne Rätsel mit klaert',R=>{delete R.b.orte.find(o=>o.id==='raetsel').klaert},'b.g: Knoten buch: verweis, aber kein Rätsel mit klaert hoffmann'],
  ['klaert nennt Wissen aus einem Knoten nicht',R=>{R.b.orte.find(o=>o.id==='raetsel').klaert=['hoffmann','anderes']},'b.raetsel: klaert nennt unbekanntes Wissen anderes'],
 ];
 
@@ -1002,4 +1002,275 @@ test('Suchlauf: liegt ein Hören-Ort hinter dem Rätsel passt selbst, ist es unl
 test('prüfen: der Sprecher B (Buchhändler) ist gültig',()=>{
   const R=welt();R.a.orte[0].lines=['B|Willkommen im Buchladen!'];
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
+
+/* K14 Versteckte Nussknacker: Orte der Art versteck, Katalog der Instrumente */
+const nussKat=()=>({...katOk(),
+  wissen:{...katOk().wissen,kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
+  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'}}});
+const nussWelt=()=>{const R=hoerWelt();R.a.orte.push({id:'nuss',art:'versteck',x:60,y:20,cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.']],lohn:{art:'instrument',id:'triangel'}});return R};
+const nussIn=R=>R.a.orte.find(o=>o.id==='nuss');
+const NUSSFAELLE=[
+ ['lohn fehlt',(R,E)=>{delete nussIn(R).lohn},'a.nuss: lohn braucht art und id'],
+ ['lohn kein Objekt',(R,E)=>{nussIn(R).lohn='triangel'},'a.nuss: lohn braucht art und id'],
+ ['lohn ohne id',(R,E)=>{delete nussIn(R).lohn.id},'a.nuss: lohn braucht art und id'],
+ ['lohn mit unbekannter art',(R,E)=>{nussIn(R).lohn.art='gold'},'a.nuss: lohn art muss instrument, wissen oder tipp sein'],
+ ['Instrument nicht im Katalog',(R,E)=>{nussIn(R).lohn.id='tuba'},'a.nuss: unbekanntes Instrument tuba'],
+ ['Instrument aus Object (toString)',(R,E)=>{nussIn(R).lohn.id='toString'},'a.nuss: unbekanntes Instrument toString'],
+ ['Katalog ohne instrumente',(R,E)=>{delete E.katalog.instrumente},'a.nuss: unbekanntes Instrument triangel'],
+ ['Wissen nicht im Katalog',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'nirgends'}},'a.nuss: unbekanntes Wissen nirgends'],
+ ['Wissen ohne zusatz',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'jahr'}},'a.nuss: Wissen jahr braucht zusatz:true'],
+ ['Wissen ist ein Tipp',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'tippbuero'}},'a.nuss: Wissen tippbuero braucht zusatz:true'],
+ ['Tipp ohne tipp:true',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'kutsche'}},'a.nuss: Tipp kutsche braucht tipp:true'],
+ ['Tipp nicht im Katalog',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'nirgends'}},'a.nuss: unbekanntes Wissen nirgends'],
+ ['lines fehlen',(R,E)=>{delete nussIn(R).lines},'a.nuss: lines fehlt (Pflicht bei versteck)'],
+ ['lines leer',(R,E)=>{nussIn(R).lines=[]},'a.nuss: lines fehlt (Pflicht bei versteck)'],
+ ['lines ohne Sprecher',(R,E)=>{nussIn(R).lines=['Ein Nussknacker']},'a.nuss: Zeile ohne gültigen Sprecher: Ein Nussknacker'],
+ ['sonst fehlt',(R,E)=>{delete nussIn(R).sonst},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst hat nur eine Antwort',(R,E)=>{nussIn(R).sonst=[['E|Schon gefunden.']]},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst mit leerer Antwort',(R,E)=>{nussIn(R).sonst=[['E|a'],[]]},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst ohne Sprecher',(R,E)=>{nussIn(R).sonst=[['E|a'],['b']]},'a.nuss: Zeile ohne gültigen Sprecher: b'],
+ ['zwei Verstecke in einem Raum',(R,E)=>{R.a.orte.push({...nussIn(R),id:'nuss2',x:90,y:20})},'a: höchstens ein Versteck je Raum'],
+ ['Katalog fehlt',(R,E)=>{delete E.katalog},'a.nuss: art versteck, aber kein Katalog übergeben'],
+ ['Koordinate außerhalb',(R,E)=>{nussIn(R).x=200},'a.nuss: x muss eine Zahl von 0 bis 160 sein'],
+ ['Katalog: instrumente kein Objekt',(R,E)=>{E.katalog.instrumente=['triangel']},'Katalog: instrumente muss ein Objekt sein'],
+ ['Katalog: Instrument ohne name',(R,E)=>{delete E.katalog.instrumente.triangel.name},'Katalog: Instrument triangel: name fehlt'],
+ ['Katalog: Instrument ohne familie',(R,E)=>{E.katalog.instrumente.triangel.familie=''},'Katalog: Instrument triangel: familie fehlt'],
+ ['Katalog: Instrument ohne text',(R,E)=>{delete E.katalog.instrumente.triangel.text},'Katalog: Instrument triangel: text fehlt'],
+ ['Katalog: Instrument mit Bild außerhalb von img/instrumente',(R,E)=>{E.katalog.instrumente.triangel.bild='img/fig/pip.webp'},'Katalog: Instrument triangel: bild muss unter img/instrumente/ liegen'],
+ ['Katalog: Instrument ohne Bild',(R,E)=>{delete E.katalog.instrumente.triangel.bild},'Katalog: Instrument triangel: bild muss unter img/instrumente/ liegen'],
+ ['Katalog: Instrument null',(R,E)=>{E.katalog.instrumente.triangel=null},'Katalog: Instrument triangel: kein Objekt'],
+ ['Katalog: Wissen mit tipp als Text',(R,E)=>{E.katalog.wissen.tippbuero.tipp='ja'},'Katalog: Wissen tippbuero: tipp muss true oder false sein'],
+];
+test('prüfen: ein gültiges Versteck mit Katalog ergibt keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(nussWelt(),KOMBI,START,{katalog:nussKat()}),[]);
+  for(const lohn of[{art:'wissen',id:'kutsche'},{art:'tipp',id:'tippbuero'}]){
+    const R=nussWelt();nussIn(R).lohn=lohn;
+    assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:nussKat()}),[]);
+  }
+});
+for(const[wer,aendere,meldung]of NUSSFAELLE)test('prüfen: Versteck, '+wer,()=>{
+  const R=nussWelt(),E={katalog:nussKat()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: nuss:<raum>, instrument:<id> und gelernt:<wissen> des Verstecks sind bekannte Flaggen (für Katalogfragen)',()=>{
+  const R=nussWelt(),kat=nussKat();
+  kat.fragen.push({id:'f_nuss',text:'Wo ist der Nussknacker?',wenn:['nuss:a','instrument:triangel'],nicht:['gelernt:kutsche']});
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge instrument:triangel');
+  nussIn(R).lohn={art:'instrument',id:'triangel'};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge gelernt:kutsche');
+  kat.fragen.pop();kat.fragen.push({id:'f_nuss',text:'Wo ist der Nussknacker?',wenn:['nuss:a','instrument:triangel']});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+  kat.fragen[kat.fragen.length-1].wenn=['nuss:b'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge nuss:b');
+});
+
+test('texte: die Zeilen des Verstecks sind gesprochene Sätze (Aufnahme nötig)',()=>{
+  const t=PRUEFUNG.texte(nussWelt().a);
+  for(const s of['Ein winziger Nussknacker!','Den hast du schon.','Den kennst du schon.'])assert.ok(t.includes(s),'fehlt: '+s);
+});
+
+test('loesbar: ein Versteck ist erreichbar, ändert nichts am Zustandsraum und blockiert das Ziel nicht',()=>{
+  const ohne=PRUEFUNG.loesbar(hoerWelt(),KOMBI,START,ziel);
+  const R=nussWelt();
+  const mit=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(mit.loesbar,true);assert.deepEqual(mit.nie,[]);assert.deepEqual(mit.sackgassen,[]);
+  assert.equal(mit.zustaende,ohne.zustaende);
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).zustaende,ohne.zustaende);
+});
+
+/* K14b: der Hauptweg darf nicht von den Verstecken abhängen */
+const HAUPTWEG='Hauptweg darf nicht vom Versteck abhängen';
+const gespraechNuss=R=>{R.a.orte.push({id:'g',art:'gespraech',x:20,y:20,cap:'Gast',start:[{wenn:[],knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[{text:'Ja',ende:true}]}}});return R.a.orte.find(o=>o.id==='g')};
+const ABHAENGIG=[
+ ['Ort braucht nuss:a',(R,E)=>{R.a.orte.find(o=>o.id==='tuer').braucht=['nuss:a']},'a.tuer: '+HAUPTWEG+': nuss:a'],
+ ['Ort braucht instrument:triangel',(R,E)=>{R.a.orte.find(o=>o.id==='tuer').braucht=['instrument:triangel']},'a.tuer: '+HAUPTWEG+': instrument:triangel'],
+ ['Ort braucht das Wissen eines Verstecks (nur als Lohn)',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'kutsche'};R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:kutsche']},'a.tuer: '+HAUPTWEG+': gelernt:kutsche'],
+ ['Ort braucht den Tipp eines Verstecks',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'tippbuero'};R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:tippbuero']},'a.tuer: '+HAUPTWEG+': gelernt:tippbuero'],
+ ['Reaktion wenn nuss:a',(R,E)=>{R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',lines:['E|Fenster.'],wenn:['nuss:a']}]})},'a.fenster: '+HAUPTWEG+': nuss:a'],
+ ['Reaktion nicht instrument:triangel',(R,E)=>{R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',lines:['E|Fenster.'],nicht:['instrument:triangel']}]})},'a.fenster: '+HAUPTWEG+': instrument:triangel'],
+ ['Gesprächsstart wenn nuss:a',(R,E)=>{const g=gespraechNuss(R);g.start.unshift({wenn:['nuss:a'],knoten:'k'})},'a.g: '+HAUPTWEG+': nuss:a'],
+ ['Gesprächsantwort braucht nuss:a',(R,E)=>{gespraechNuss(R).knoten.k.optionen.push({text:'Nein',braucht:['nuss:a'],ende:true})},'a.g: '+HAUPTWEG+': nuss:a'],
+ ['Gesprächsantwort nicht instrument:triangel',(R,E)=>{gespraechNuss(R).knoten.k.optionen.push({text:'Nein',nicht:['instrument:triangel'],ende:true})},'a.g: '+HAUPTWEG+': instrument:triangel'],
+ ['Versteck braucht etwas',(R,E)=>{nussIn(R).braucht=['offen'];nussIn(R).sperrgrund='P|Noch nicht.'},'a.nuss: ein Versteck darf kein braucht tragen'],
+ ['Versteck gibt etwas',(R,E)=>{nussIn(R).gibt='schluessel'},'a.nuss: ein Versteck darf kein gibt tragen'],
+ ['Versteck setzt eine Flagge',(R,E)=>{nussIn(R).flagge='offen'},'a.nuss: ein Versteck darf kein flagge tragen'],
+ ['Versteck legt ein Blatt ab',(R,E)=>{nussIn(R).blatt='b1'},'a.nuss: ein Versteck darf kein blatt tragen'],
+ ['Versteck verlangt einen Gegenstand',(R,E)=>{nussIn(R).mit='schluessel';nussIn(R).sperrgrund='P|Noch nicht.'},'a.nuss: ein Versteck darf kein mit tragen'],
+ ['Versteck klärt Wissen',(R,E)=>{nussIn(R).klaert=['jahr']},'a.nuss: ein Versteck darf kein klaert tragen'],
+ ['Versteck mit nach',(R,E)=>{nussIn(R).nach=['E|Klick.']},'a.nuss: ein Versteck darf kein nach tragen'],
+ ['zeige liest nuss:a',(R,E)=>{R.a.orte.find(o=>o.id==='dose').zeige={wenn:['nuss:a']}},'a.dose: '+HAUPTWEG+': nuss:a'],
+ ['zeige liest instrument:triangel',(R,E)=>{R.a.orte.find(o=>o.id==='dose').zeige={nicht:['instrument:triangel']}},'a.dose: '+HAUPTWEG+': instrument:triangel'],
+ ['eintritt liest nuss:a',(R,E)=>{R.a.eintritt=[{wenn:['nuss:a'],ort:'nuss'}]},'a: eintritt Nr. 1: '+HAUPTWEG+': nuss:a'],
+];
+for(const[wer,aendere,meldung]of ABHAENGIG)test('prüfen: Hauptweg und Versteck, '+wer,()=>{
+  const R=nussWelt(),E={katalog:nussKat()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: ein Wissen, das auch anderswo gelehrt wird, darf eine Bedingung sein; Katalogfragen dürfen Verstecke lesen (nur Anzeige)',()=>{
+  const R=nussWelt(),E={katalog:nussKat()};
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',wissen:'kutsche',lines:['E|Fenster.']}]});
+  R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:kutsche'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+  E.katalog.fragen.push({id:'f_nuss',text:'Wo steckt der Nussknacker?',nicht:['nuss:a']});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+});
+
+test('loesbar: ohne alle Verstecke bleibt die Welt lösbar',()=>{
+  const R=nussWelt();
+  for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='versteck');
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).loesbar,true);
+});
+
+/* ---- K16: Sichtbarkeit (zeige), Auslöser beim Betreten (eintritt), Figuren im Raum (figur, hoehe), Antworten auf leere Klicks (LEER) ---- */
+const k16Welt=()=>{const R=welt();
+  R.a.eintritt=[{nicht:['offen'],ort:'gast'}];
+  R.a.orte.push({id:'gast',art:'gespraech',x:40,y:20,cap:'Gast',figur:'tsch',hoehe:30,zeige:{nicht:['offen']},start:[{knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[{text:'Hallo.',ende:true}]}}});
+  return R};
+const gastIn=R=>R.a.orte.find(o=>o.id==='gast');
+const leerOk=()=>({allgemein:[['E|Hier ist nichts.'],['P|Nicht mal Krümel.']],a:[['E|Nur Staub.']],b:[['P|Leer.','E|Ganz leer.']]});
+test('prüfen: zeige, eintritt, figur, hoehe und ein gültiger Vorrat für leere Klicks ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(k16Welt(),KOMBI,START,{leer:leerOk()}),[]);
+  const R=k16Welt();R.a.eintritt.unshift({wenn:['offen'],ort:'gast'},{ort:'gast'});R.b.eintritt=[{ort:'hans'}];R.a.eintritt.push({});
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a: eintritt Nr. 4 nennt unbekannten Ort undefined');R.a.eintritt.pop();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'mehrere Regeln, eine Figur mit Reaktionen als Listen, ohne Vorrat');
+});
+test('prüfen: eintritt darf auf Gespräch, ansehen und figur zeigen, figur auf Hören-Orte',()=>{
+  const R=hoerWelt();orgelIn(R).figur='drehorgel';
+  R.b.eintritt=[{ort:'hans'}];
+  R.a.orte.push({id:'bild',art:'ansehen',x:30,y:30,cap:'Bild',lines:['E|Ein Bild.']});R.a.eintritt=[{ort:'bild'}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katOk()}),[]);
+});
+const K16FAELLE=[
+ ['zeige ist kein Objekt',(R,E)=>{gastIn(R).zeige='offen'},'a.gast: zeige muss ein Objekt mit wenn und nicht sein'],
+ ['zeige ist eine Liste',(R,E)=>{gastIn(R).zeige=['offen']},'a.gast: zeige muss ein Objekt mit wenn und nicht sein'],
+ ['zeige: wenn keine Liste',(R,E)=>{gastIn(R).zeige={wenn:'offen'}},'a.gast: zeige: wenn muss eine Liste von Flaggen sein'],
+ ['zeige: nicht mit Zahl',(R,E)=>{gastIn(R).zeige={nicht:[5]}},'a.gast: zeige: nicht muss eine Liste von Flaggen sein'],
+ ['zeige mit unbekannter Flagge',(R,E)=>{gastIn(R).zeige={wenn:['nirgends']}},'a.gast: unbekannte Flagge nirgends'],
+ ['eintritt keine Liste',(R,E)=>{R.a.eintritt={ort:'gast'}},'a: eintritt muss eine Liste sein'],
+ ['eintritt-Regel kein Objekt',(R,E)=>{R.a.eintritt=['gast']},'a: eintritt Nr. 1 ist kein Objekt'],
+ ['eintritt ohne ort',(R,E)=>{delete R.a.eintritt[0].ort},'a: eintritt Nr. 1 nennt unbekannten Ort undefined'],
+ ['eintritt mit unbekanntem Ort',(R,E)=>{R.a.eintritt[0].ort='nirgends'},'a: eintritt Nr. 1 nennt unbekannten Ort nirgends'],
+ ['eintritt mit Ort aus einem anderen Raum',(R,E)=>{R.a.eintritt[0].ort='hans'},'a: eintritt Nr. 1 nennt unbekannten Ort hans'],
+ ['eintritt mit geerbtem Namen',(R,E)=>{R.a.eintritt[0].ort='constructor'},'a: eintritt Nr. 1 nennt unbekannten Ort constructor'],
+ ['eintritt auf einen Ausgang',(R,E)=>{R.a.eintritt[0].ort='tuer'},'a: eintritt Nr. 1: Ort tuer muss gespraech, ansehen oder figur sein'],
+ ['eintritt auf einen Gegenstand',(R,E)=>{R.a.eintritt[0].ort='dose'},'a: eintritt Nr. 1: Ort dose muss gespraech, ansehen oder figur sein'],
+ ['eintritt auf einen Ort mit mit',(R,E)=>{gastIn(R).mit='schluessel';gastIn(R).sperrgrund='P|Zu.'},'a: eintritt Nr. 1: Ort gast darf kein mit tragen'],
+ ['eintritt: wenn keine Liste',(R,E)=>{R.a.eintritt[0].wenn='offen'},'a: eintritt Nr. 1: wenn muss eine Liste von Flaggen sein'],
+ ['eintritt: nicht mit Zahl',(R,E)=>{R.a.eintritt[0].nicht=[1]},'a: eintritt Nr. 1: nicht muss eine Liste von Flaggen sein'],
+ ['eintritt mit unbekannter Flagge',(R,E)=>{R.a.eintritt[0].wenn=['nirgends']},'a: eintritt Nr. 1: unbekannte Flagge nirgends'],
+ ['eintritt in einem Raum ohne orte-Liste',(R,E)=>{R.b.orte='x';R.b.eintritt=[{ort:'hans'}]},'b: orte muss eine Liste sein'],
+ ['figur an einem Gegenstand',(R,E)=>{R.a.orte[0].figur='tsch'},'a.dose: figur nur bei gespraech und hoeren'],
+ ['figur als Zahl',(R,E)=>{gastIn(R).figur=5},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur mit Pfad',(R,E)=>{gastIn(R).figur='../tsch'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur mit Endung',(R,E)=>{gastIn(R).figur='tsch.webp'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur leer',(R,E)=>{gastIn(R).figur=''},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['hoehe 0',(R,E)=>{gastIn(R).hoehe=0},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe negativ',(R,E)=>{gastIn(R).hoehe=-5},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe zu groß',(R,E)=>{gastIn(R).hoehe=101},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe als Text',(R,E)=>{gastIn(R).hoehe='30'},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe ohne figur',(R,E)=>{delete gastIn(R).figur},'a.gast: hoehe nur mit figur'],
+ ['Leer ist kein Objekt',(R,E)=>{E.leer=[['E|x']]},'Leer: muss ein Objekt sein'],
+ ['Leer ohne allgemein',(R,E)=>{delete E.leer.allgemein},'Leer: allgemein fehlt'],
+ ['Leer mit unbekanntem Raum',(R,E)=>{E.leer.nirgends=[['E|x']]},'Leer: unbekannter Raum nirgends'],
+ ['Leer mit geerbtem Namen',(R,E)=>{E.leer.constructor=[['E|x']]},'Leer: unbekannter Raum constructor'],
+ ['Leer: Raum mit leerer Liste',(R,E)=>{E.leer.a=[]},'Leer: a muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Antwort ist leer',(R,E)=>{E.leer.allgemein.push([])},'Leer: allgemein muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Antwort ist keine Liste',(R,E)=>{E.leer.b=['P|Leer.']},'Leer: b muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Zeile ohne Sprecher',(R,E)=>{E.leer.a=[['Nur Staub.']]},'Leer: a: Zeile ohne gültigen Sprecher: Nur Staub.'],
+ ['Leer: Zeile mit Zahl',(R,E)=>{E.leer.allgemein[0]=[5]},'Leer: allgemein: Zeile ohne gültigen Sprecher: 5'],
+];
+for(const[wer,aendere,meldung]of K16FAELLE)test('prüfen: '+wer,()=>{
+  const R=k16Welt(),E={leer:leerOk()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('texteLeer: gesprochene Sätze des Vorrats ohne Sprecherkürzel, für einen Raum samt allgemeinem Vorrat oder alle',()=>{
+  assert.deepEqual(PRUEFUNG.texteLeer(leerOk(),'b'),['Hier ist nichts.','Nicht mal Krümel.','Leer.','Ganz leer.']);
+  assert.deepEqual(PRUEFUNG.texteLeer(leerOk()).sort(),['Ganz leer.','Hier ist nichts.','Leer.','Nicht mal Krümel.','Nur Staub.']);
+});
+
+test('wirksameFlaggen: die Flaggen aus zeige und eintritt zählen zum Zustand (Lesestellen K16)',()=>{
+  const R=k16Welt();R.b.eintritt=[{wenn:['nur_eintritt'],nicht:['nur_eintritt_nicht'],ort:'hans'}];
+  gastIn(R).zeige={wenn:['nur_zeige'],nicht:['nur_zeige_nicht']};
+  const w=PRUEFUNG.wirksameFlaggen(R);
+  for(const f of['nur_eintritt','nur_eintritt_nicht','nur_zeige','nur_zeige_nicht','offen'])assert.ok(w.has(f),f);
+});
+
+test('Suchlauf: eine Flagge, die nur in zeige steht, schaltet frei oder wird zur Falle (Lesestelle K16)',()=>{
+  const hebel={id:'hebel',art:'ansehen',x:10,y:50,cap:'Hebel',lines:['E|Klack.'],flagge:'f'};
+  for(const[fall,zeige,sack]of[['wenn',{wenn:['f']},[]],['nicht',{nicht:['f']},[{raum:'a',tasche:[],flaggen:['f']}]]]){
+    const R=raumAB([hebel,{id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',zeige,reaktionen:[{id:'r',lines:['E|Hm.'],wissen:'w'}]},tor(['gelernt:w'])]);
+    const S={raum:'a',eingang:'start'};
+    assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[],fall);
+    const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+    assert.equal(r.loesbar,true,fall);assert.deepEqual(r.nie,[],fall);assert.deepEqual(r.sackgassen,sack,fall);
+  }
+});
+
+/* Welt für eintritt im Suchlauf: von a durch eine Tür nach b; beim Betreten von b löst die Ansicht die wache aus */
+const eintrittWelt=wache=>({
+  a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50],zurueck:[90,50]},orte:[{id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['b','e']}]},
+  b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},eintritt:[{ort:'wache'}],orte:[
+    {id:'wache',x:50,y:50,cap:'Wache',...wache},
+    {id:'schleichen',art:'ansehen',x:20,y:50,cap:'Schleichen',lines:['E|Leise.'],zeige:{nicht:['erwischt']}},
+    {id:'zurueck',art:'ausgang',x:5,y:50,cap:'Zurück',ziel:['a','zurueck']}]}});
+test('Suchlauf: was beim Betreten ausgelöst wird, geschieht sofort (eintritt); ein unsichtbarer Ort zählt nicht als erreicht',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=eintrittWelt({art:'ansehen',lines:['E|Halt!'],flagge:'erwischt'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);
+  assert.deepEqual(r.nie,['b.schleichen'],'wer b betritt, ist schon erwischt');
+  delete R.b.eintritt;
+  assert.deepEqual(PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b').nie,[],'ohne eintritt kann man vorher schleichen');
+});
+test('Suchlauf: ein Gespräch beim Betreten lässt sich durchlaufen oder gleich verlassen, ein gesperrtes lässt den Raum betreten',()=>{
+  const S={raum:'a',eingang:'start'};
+  const g={art:'gespraech',start:[{knoten:'k'}],knoten:{k:{lines:['T|Halt!'],optionen:[{text:'Ja.',setzt:['erwischt'],ende:true},{text:'Tschüs.',ende:true}]}}};
+  const R=eintrittWelt(g);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.flaggen.erwischt===true);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);assert.deepEqual(r.sackgassen,[]);
+  const G=eintrittWelt({...g,braucht:['erwischt'],sperrgrund:'P|Er schläft.'});
+  const t=PRUEFUNG.loesbar(G,[],S,z=>z.raum==='b');
+  assert.equal(t.loesbar,true,'ein gesperrter Auslöser verschluckt den Raumwechsel nicht');
+  assert.deepEqual(t.nie,['b.wache']);
+});
+
+test('prüfen: der Sprecher D (Drehorgelspieler) ist gültig, andere Buchstaben nicht',()=>{
+  const R=welt();R.a.orte[0].lines=['D|Frohe Weihnachten!'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  R.a.orte[0].lines=['Z|Frohe Weihnachten!'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a.dose: Zeile ohne gültigen Sprecher: Z|Frohe Weihnachten!');
+});
+
+/* K16c: Sätze, mit denen Pip wartet (PIP_WARTE) */
+test('prüfen: ein gültiger Vorrat für Pips Warten ergibt keine Fehler, texteWarte sammelt die Sätze ohne Kürzel',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:['P|Schau dich erst um.','P|Frag doch mal jemanden.']}),[]);
+  assert.deepEqual(PRUEFUNG.texteWarte(['P|Schau dich erst um.','P|Frag doch mal jemanden.']),['Schau dich erst um.','Frag doch mal jemanden.']);
+  assert.deepEqual(PRUEFUNG.texteWarte(null),[]);
+});
+const WARTEFAELLE=[
+ ['keine Liste','P|Hm.','Pip wartet: muss eine nichtleere Liste von Zeilen sein'],
+ ['leere Liste',[],'Pip wartet: muss eine nichtleere Liste von Zeilen sein'],
+ ['Zeile ohne Sprecher',['Hm.'],'Pip wartet: Zeile ohne gültigen Sprecher: Hm.'],
+ ['Zeile als Zahl',[5],'Pip wartet: Zeile ohne gültigen Sprecher: 5'],
+ ['Erzählerin statt Pip',['P|Hm.','E|Pip denkt nach.'],'Pip wartet: nur Pip spricht: E|Pip denkt nach.'],
+];
+for(const[wer,W,meldung]of WARTEFAELLE)test('prüfen: Pip wartet, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:W}),meldung)});
+
+/* Hilfe ohne Aufwand an Kombinationen; Verweis an Gesprächsknoten auch ohne Rätsel */
+test('prüfen: ohneAufwand an einer Kombination ist mit true und false gültig',()=>{
+  for(const w of[true,false]){const K=kopie(KOMBI);K[0].ohneAufwand=w;assert.deepEqual(PRUEFUNG.pruefen(welt(),K,START),[],String(w))}
+});
+test('prüfen: ein Gesprächsknoten darf einen verweis tragen, auch wenn kein Rätsel sein Wissen klärt; eine Reaktion nicht',()=>{
+  const R=gespraechsWelt();delete R.b.orte.find(o=>o.id==='raetsel').klaert;
+  const f=PRUEFUNG.pruefen(R,KOMBI,START);
+  assert.ok(!f.some(m=>m.includes('Knoten buch')),f.join('\n'));
+  const Z=gespraechsWelt();Z.b.orte.push({id:'frau',art:'ansehen',x:1,y:1,cap:'Frau',reaktionen:[{id:'r',wissen:'hoffmann',lines:['T|a'],verweis:['T|b']}]});
+  delete Z.b.orte.find(o=>o.id==='raetsel').klaert;
+  hat(PRUEFUNG.pruefen(Z,KOMBI,START),'b.frau: Reaktion r: verweis, aber kein Rätsel mit klaert hoffmann');
 });
