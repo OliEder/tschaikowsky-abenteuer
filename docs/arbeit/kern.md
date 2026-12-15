@@ -2,7 +2,7 @@
 
 Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K19 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
-`npm test`: 758 Tests, 757 grün, 1 `todo` (Summen-Dateien, wartet auf medien), Laufzeit etwa 4 bis 4,5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 5378 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
+`npm test`: 760 Tests, 759 grün, 1 `todo` (Summen-Dateien, wartet auf medien), Laufzeit etwa 4 bis 4,5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 5378 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
 ## Erledigt
 - **K5** Reaktionen mit Zustand (`reaktionen` als Objekte, `sonst`, `wissen`, `verweis`, `wenn`/`nicht`, `gelernt:`/`geklaert:`, `gelesen()`, Rätsel mit `klaert`).
@@ -28,13 +28,15 @@ Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (
   K19a Ortsfeld `flaeche` (ein bis vier Rechtecke, Ankerpunkt darin; Ankerpunkte gehen vor Flächen; Flächen überdecken sich nicht und liegen nicht ganz unter
   fremden Tippkreisen, Radius 9). Die drei Ausgänge zur Stadt haben Flächen über Straße und Weg. K19b `WELT.karteHier`, `WELT.karteDrinnen`, Vorrat `KARTE_DRINNEN`
   (geprüft über `extra.drinnen`, `texteDrinnen`). K19c Raumfeld `massstab` (0.6 bis 2.2), gemessene Werte je Raum, Eingänge in Büro und Arbeitszimmer verschoben.
+  K19d alle x-Werte von `raeume.js` (Orte, Flächen, Wege, Eingänge, Karte) auf den gezeigten Bildausschnitt umgerechnet, x = (Pixel − 640)/7,14 + 80
+  (Entscheidung des Auftraggebers: die Abbildung der Ansicht mit `slice` gilt), jeder Ort an Kontrollbildern geprüft, Wege und Eingänge so, dass die Figur ganz im Bild steht.
 - **K16e** Texte nach der Dramaturgie-Prüfung (D1 bis D10, Pips Motiv in der Szene): Tipps ohne „Wand“, Tipps im Notizbuch mit Quelle, Hälften in jeder Reihenfolge stimmig, Anfangsszene ohne Durchlaufknoten `bitte`, vier bis fünf Leerklicks je Raum, neun raumneutrale Sätze für Pips Warten. Alle neuen Texte sind Entwürfe ohne Aufnahme (`fertig:false`).
 
 ## Kosten und Messwerte
 - Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
 - Laufzeit `npm test`: K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
-- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757 (je dazu 1 `todo`). Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
-- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach).
+- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`). Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
+- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft).
 
 ## Nächster Schritt
 1. **Akte 2 bis 4** nach dem Drehbuch-Gerüst (`docs/superpowers/specs/`), je Akt ein eigener Suchlauf mit eigenem Start und Ziel; vorher prüfen, dass jede neue Flagge wirklich in einer Bedingung stehen muss (sonst `verweis` am Knoten).
@@ -69,8 +71,11 @@ Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (
 - Stadtplan in der Leiste (`hat_karte`, kein Gespräch, keine Szene, kein Rätsel): `const o=WELT.karteHier(RAEUME,W.z)`; ist es ein Ort, genau wie ein Tipp auf diesen Ort behandeln (`ausloesen` mit `o.id`, Laufen und Karte wie beim Ausgang); ist es `null`, `WELT.karteDrinnen(W.z,KARTE_DRINNEN)` sprechen (`{art:'drinnen',lines}`, Pip erst ab `pip_da`) und speichern. `karteDrinnen` nimmt den Vorrat als Argument wie `WELT.leer(z,LEER)`.
 - `RAEUME[raum].massstab` (Standard 1): Faktor für alle Figuren des Raums (Kind, Pip, Erwachsene ohne `hoehe`), also `skala(y)*massstab`. Kein Ort trägt mehr `hoehe`.
 - Erwachsene: `PROPORTION.ERWACHSEN` (1.22) in `ansicht.js` ist das einzige Verhältnis Erwachsener zu Kind; real sind es etwa 1,75 m zu 1,375 m = 1,27. Wunsch: 1.27.
-- Bildausschnitt: Die Ansicht legt das Bild mit `slice` in die Szene (1 Einheit = 7,14 px, links und rechts fallen je etwa 69 px weg). `raeume.js` nennt im Kopf x = Pixel/8 (Bild gestreckt); am Rand liegen Orte damit bis zu 10 Einheiten neben ihrem Gegenstand (zum Beispiel Papierkorb im Büro). Bitte klären, welche Abbildung gilt; dann zieht kern die x-Werte nach. Die Flächen von K19 passen zu beiden.
-- Browser-Test: Im Büro steht das Kind nach dem Betreten bei x 100 (nicht mehr an der linken Tür), im Arbeitszimmer bei x 40.
+- Bildausschnitt (K19d): Es gilt die Abbildung der Ansicht (`slice`, x = (Pixel − 640)/7,14 + 80). Alle Lagen in `raeume.js` sind darauf umgerechnet. Geänderte Eingänge:
+  Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
+  vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
+
+**Strang medien (K19d):** Im gezeigten Ausschnitt abgeschnitten: die rechte Tür im Büro (etwa zur Hälfte, Klinke sichtbar, reicht zum Tippen), die linke Tür im Arbeitszimmer samt Treppe (nur etwa 6 Einheiten sichtbar; der Ausgang liegt auf der Stufe, Wunsch: Bild so beschneiden oder neu erzeugen, dass Tür und Stufe sichtbar sind), die blaue Tür rechts im Foyer (etwa zur Hälfte, reicht vorerst).
 
 **Strang medien:** Summen-Dateien `audio/mel/marsch-summen.mp3`, `walzer-summen.mp3`, `zuckerfee-summen.mp3`. Szenenbilder müssen zeigen, was die Tippstellen versprechen (Tür im Büro rechts, Papierkorb unten links, Notenpult am Klavier, Musikdose auf dem Regal im Buchladen). Aufnahmen der Texte erst nach Freigabe (`fertig:true`).
 
@@ -92,5 +97,6 @@ Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (
   Markt (Weg 628 px, Kind 28,9 E): Tisch am Stand 135 px (0,85 m) bei 610 → 159, Drehorgel 170 px (1,3 m) → 131 weiter hinten; am Stand neben dem Weg etwa 162 → 31,2 E → 1.1.
   Vor dem Buchladen (Weg 657 px): Tür 300 px (2,1 m) → 143, Klinke 198 px über dem Boden → 189, Aufsteller 210 px (1,1 m) → 191. Klinke und Aufsteller sind groß gezeichnet; die Tür neben dem Weg entscheidet mit (Kind etwa zwei Drittel der Tür): 1.05.
   Buchladen (Weg 657 px): Theke 110 px (0,95 m) → 116, Tür 285 px (2,1 m) → 136, Klinke 120 px → 114; Mittel 122 → 23,5 E → 0.8.
+- Lagen K19d: Kontrollbilder je Raum und Karte im Scratchpad (`k19d/<raum>-vorher.jpg`, `-umgerechnet.jpg`, `-nachher.jpg`, Skript `bild.py`, Umrechnung `umrechnen.py`). Bei neuen Orten erst das Kontrollbild ansehen, dann eintragen.
 - Mutationsläufe mit genau dem Befehl aus `package.json` (`node tests/check.js && node --test "tests/*.test.js"`) und einem Kontrolllauf ohne Mutation: `node --test tests/` scheitert in dieser Node-Version an sich und zählte jede Mutation als getötet.
 - Die Spieleliste `SPIELE` in `pruefung.js` wird gegen `GAMES` in `app.js` getestet. `art` fehlt mit Absicht.
