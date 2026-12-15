@@ -4133,3 +4133,71 @@ test.describe('Notenblatt zusammensetzen (A17c)', () => {
     });
   });
 });
+
+test.describe('Wer spricht, wo das Kind hält (A18)', () => {
+  /* Was das Bild über den Sprecher sagt: Bild im Feld, welche Raumfigur bzw. ob Pip leuchtet, ob eine große Figur steht; dazu das Soll aus den Daten
+     (eine sichtbare Raumfigur mit demselben Bild, sonst Pip, sonst niemand, etwa die Erzählerin) */
+  const sprecherLage = page => page.evaluate(() => {
+    const av = document.querySelector('#p .bub .av, #p .wer .av'), m = av && /img\/fig\/([^/.]+)\.webp/.exec(av.getAttribute('src'));
+    const bild = m ? m[1] : null, c = document.querySelector('#cast');
+    const raumfigur = bild ? [...document.querySelectorAll('#spl .sp.fig:not(.fort)')].find(g => g.querySelector('image').getAttribute('href') === `img/fig/${bild}.webp`) : null;
+    return {
+      bild, cast: getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().width > 0 && !!c.querySelector('img'),
+      leuchtet: [...document.querySelectorAll('#spl .spricht')].map(e => e.dataset.id), pip: !!document.querySelector('#heldpip.spricht'),
+      sollFigur: raumfigur ? raumfigur.dataset.id : null, sollPip: bild === FIG.P[0],
+    };
+  });
+  const pruefeSprecher = (l, wo) => {
+    expect(l.cast, `${wo}: keine große Figur`).toBe(false);
+    expect(l.leuchtet, `${wo}: Raumfigur ${l.bild}`).toEqual(l.sollFigur ? [l.sollFigur] : []);
+    expect(l.pip, `${wo}: Pip`).toBe(l.sollPip);
+  };
+
+  test('Anfangsszene: in jeder Zeile leuchtet genau der Sprecher (Raumfigur, Pip oder niemand), nie eine große Figur', async ({ page }) => {
+    await ganzNeu(page);
+    await expect(page.locator('#p .bub, #p .antw')).not.toHaveCount(0);
+    const gesehen = new Set();
+    /* Schritt für Schritt bis zum Ende der Szene (das Spiel ist frei); zwischen zwei Knoten läuft die Figur, dann ist das Feld kurz leer */
+    const naechster = () => page.waitForFunction(() => document.querySelector('#nx, #p .antw .opt') || (!W.busy && !document.querySelector('#p .bub')));
+    for (let n = 0; n < 80; n++) {
+      await naechster();
+      if (!(await page.locator('#nx, #p .antw .opt').count())) break;
+      const l = await sprecherLage(page);
+      if (l.bild) { pruefeSprecher(l, `Schritt ${n}`); gesehen.add(l.sollFigur ? 'figur' : l.sollPip ? 'pip' : 'ohne'); }
+      if (await page.locator('#p .antw .opt').count()) await page.locator('#p .antw .opt').first().click();
+      else await page.locator('#nx').click();
+    }
+    expect(await page.evaluate(() => W.busy), 'Szene zu Ende').toBe(false);
+    // die Szene enthält eine sprechende Raumfigur und einen Sprecher ohne Figur (etwa die Erzählerin)
+    expect([...gesehen]).toEqual(expect.arrayContaining(['figur', 'ohne']));
+  });
+
+  test('Pip spricht: Pip neben dem Kind leuchtet, sonst niemand; nach dem Satz leuchtet niemand', async ({ page }) => {
+    await neuesSpiel(page);
+    await page.waitForTimeout(450);
+    await page.locator('#pip').click();
+    await expect(page.locator('#heldpip.spricht')).toHaveCount(1);
+    pruefeSprecher(await sprecherLage(page), 'Pip');
+    while (await page.locator('#nx').count()) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
+    await expect(page.locator('#spl .spricht, #heldpip.spricht')).toHaveCount(0);
+  });
+
+  test('Gespräch mit Tschaikowski: er leuchtet in den Sätzen und solange die Antworten stehen', async ({ page }) => {
+    await mitStand(page, stand({ raum: 'arbeitszimmer', pos: [26, 92], tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.waitForTimeout(450);
+    const tsch = await page.evaluate(() => RAEUME.arbeitszimmer.orte.find(o => o.figur && o.art === 'gespraech').id);
+    await ort(page, tsch).locator('.treffer').click();
+    await expect(page.locator('#p .bub, #p .antw')).not.toHaveCount(0);
+    for (let n = 0; n < 30 && !(await page.locator('#p .antw').count()); n++) {
+      pruefeSprecher(await sprecherLage(page), `Satz ${n}`);
+      await page.locator('#nx').click(); await page.waitForTimeout(40);
+    }
+    const l = await sprecherLage(page);
+    pruefeSprecher(l, 'Antworten');
+    expect(l.leuchtet).toEqual([tsch]);
+    await page.locator('#gend').click();
+    await expect(page.locator('#spl .spricht')).toHaveCount(0);
+  });
+});

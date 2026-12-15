@@ -236,7 +236,7 @@ function startWelt(){
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
   W={z,busy:false,sel:null,zuletzt:null,zurueck:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
-  hudWire();tippstellenSchalter();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();knoepfe();
+  hudWire();tippstellenSchalter();sprecherBeobachten();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
   else waehleSpieler(()=>{zeigeRaum();if(!betrete())fokus()})}
 
@@ -250,6 +250,29 @@ function tippstellenSchalter(){
   const stand=()=>{b.setAttribute('aria-pressed',String(tippstellenZeigen()));b.classList.toggle('an',tippstellenZeigen())};
   b.onclick=()=>{P.tippstellen=!tippstellenZeigen();save();stand();if(W&&$('#spl'))zeichneOrte()};
   stand();rp.before(b)}
+
+/* ---------- Wer spricht (A18) ----------
+   Eine Regel für die ganze Welt: keine große Sprecherfigur (#cast ist in der Welt ausgeblendet, welt.css), sondern im Feld immer das runde Bild mit dem Namen.
+   Steht der Sprecher als Figur im Raum (nicht fort), leuchtet diese Figur (Klasse spricht); spricht Pip, leuchtet Pip neben dem Kind; die Erzählerin hat keine Figur.
+   So ist niemand doppelt zu sehen und nichts verdeckt das Kind. Der Sprecher kommt aus der Sprechblase (ihr Bild img/fig/<name>.webp) oder aus den Antworten. */
+function sprecherZeigen(w){
+  $$('#spl .spricht').forEach(e=>e.classList.remove('spricht'));
+  const pip=$('#heldpip');if(pip)pip.classList.remove('spricht');
+  if(!w||!FIG[w])return;
+  if(w==='P'){if(pip)pip.classList.add('spricht');return}
+  const bild='img/fig/'+FIG[w][0]+'.webp';
+  const f=$$('#spl .sp.fig:not(.fort)').find(g=>{const i=g.querySelector('image');return i&&i.getAttribute('href')===bild});
+  if(f)f.classList.add('spricht')}
+const sprecherVonBlase=()=>{
+  const av=$('#p .bub .av, #p .wer .av');if(!av)return null;
+  const m=/img\/fig\/([^/.]+)\.webp/.exec(av.getAttribute('src')||'');
+  return m?Object.keys(FIG).find(k=>FIG[k][0]===m[1])||null:null};
+let sprecherBeobachter=null;
+function sprecherBeobachten(){
+  if(sprecherBeobachter)sprecherBeobachter.disconnect();
+  const p=$('#p');if(!p||typeof MutationObserver==='undefined')return;
+  sprecherBeobachter=new MutationObserver(()=>sprecherZeigen(sprecherVonBlase()));
+  sprecherBeobachter.observe(p,{childList:true,subtree:true})}
 
 /* Beim Betreten eines Raums, nach dem Laden und nach der Reise: Nennen die Daten einen Ort (eintritt, im Foyer die Anfangsszene), wird er sofort ausgelöst,
    wie ein Antippen, aber ohne dass die Figur hinläuft. Gibt true zurück, wenn ein Ort ausgelöst wurde (dann setzt dieser später den Fokus). */
@@ -366,7 +389,8 @@ function zeichneOrte(){
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
-    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''))}
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
+  sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ändert sich die Größe (Drehen, Adressleiste), passen die Tippflächen ihr Maß an; der Fokus bleibt auf seinem Ort */
 let groesseZeit=0;
 if(typeof window!=='undefined')addEventListener('resize',()=>{clearTimeout(groesseZeit);groesseZeit=setTimeout(()=>{
@@ -666,7 +690,7 @@ function gespraech(r){
      Die Leiste erst jetzt: Eine Gabe (der Stadtplan) kommt mit der Antwort in die Tasche, erscheint aber erst, wenn die Zeilen dazu gelesen sind. */
   const ende=()=>{
     if(g!==gen)return;
-    document.onkeydown=null;panel().classList.remove('gesp');setHTML(panel(),'');cast(null);mode('task');W.busy=false;
+    document.onkeydown=null;panel().classList.remove('gesp');setHTML(panel(),'');cast(null);sprecherZeigen(null);mode('task');W.busy=false;
     W.gespraech=null;W.fort.clear();W.pipSzene=false;zeichneOrte();zeichneLeiste();knoepfe();pruefeEnde()};
   if(!r.knoten)return ende();
   /* Auftritt beim Erreichen eines Knotens: die Figur blendet aus (Überblendung in welt.css), Pip erscheint */
@@ -690,10 +714,10 @@ function gespraech(r){
     box.classList.add('gesp');
     const [w0,t0]=k.lines&&k.lines.length?split(k.lines[k.lines.length-1]):['',''];
     const frage=t0?`Antworten auf ${(WHO[w0]||['',''])[1]?(WHO[w0][1]+': '):''}„${t0}“`:'Antworten';
-    /* Wer zuletzt gesprochen hat, bleibt da, solange die Antworten stehen: im Querformat groß neben dem Feld (cast), im Hochformat als Bild mit Namen im Feld */
+    /* Wer zuletzt gesprochen hat, bleibt da, solange die Antworten stehen: rundes Bild und Name im Feld, die Raumfigur leuchtet (A18: keine große Figur in der Welt) */
     const da=!!(w0&&FIG[w0]&&WHO[w0]);
-    if(da)cast(w0);
     setHTML(box,`${da?`<div class="wer" aria-hidden="true"><img class="av" src="img/fig/${FIG[w0][0]}.webp" alt=""><b>${esc(WHO[w0][1])}</b></div>`:''}<div class="antw" role="group" aria-label="${esc(frage)}">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div><button class="btn sm alt" id="gend">Gespräch beenden</button><div class="du" id="du" aria-live="polite" aria-atomic="true"></div>`);
+    if(da)sprecherZeigen(w0);
     let gewaehlt=false;
     const waehle=i=>{
       if(gewaehlt||g!==gen)return;
