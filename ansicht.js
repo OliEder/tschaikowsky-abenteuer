@@ -14,6 +14,17 @@ function naechster(weg,p){
     const x=x1+t*dx,y=y1+t*dy,d=Math.hypot(p[0]-x,p[1]-y);
     if(!best||d<best.d)best={i,t,x,y,d}}
   return best}
+/* Wo das Kind vor einer Figur stehen bleibt (A18): seitlich neben ihr, abstand Einheiten zur Seite, von der es kommt (vonX), auf der Laufbahn und im Bild
+   (rand Einheiten vom Rand). Passt diese Seite nicht, die andere. Gibt {x,y,figurLinks} zurück (figurLinks: die Figur steht links vom Kind). */
+function nebenFigur(weg,vonX,figur,abstand,rand=6){
+  const xs=weg.map(p=>p[0]),lo=Math.max(Math.min(...xs),rand),hi=Math.min(Math.max(...xs),160-rand);
+  const seite=vonX<=figur[0]?-1:1;
+  let x=figur[0]+seite*abstand;
+  if(x<lo||x>hi)x=figur[0]-seite*abstand;
+  x=Math.max(lo,Math.min(hi,x));
+  const n=naechster(weg,[x,figur[1]]);
+  return{x:n.x,y:n.y,figurLinks:figur[0]<n.x}}
+const NEBEN_FIGUR=10; // Einheiten zur Seite (mal Maßstab des Raums)
 /* Weg von einem Punkt zu einem anderen, immer entlang der Laufbahn */
 function pfad(weg,von,nach){
   const a=naechster(weg,von),b=naechster(weg,nach),pts=[[a.x,a.y]];
@@ -715,8 +726,9 @@ function gespraech(r){
     const [w0,t0]=k.lines&&k.lines.length?split(k.lines[k.lines.length-1]):['',''];
     const frage=t0?`Antworten auf ${(WHO[w0]||['',''])[1]?(WHO[w0][1]+': '):''}„${t0}“`:'Antworten';
     /* Wer zuletzt gesprochen hat, bleibt da, solange die Antworten stehen: rundes Bild und Name im Feld, die Raumfigur leuchtet (A18: keine große Figur in der Welt) */
-    const da=!!(w0&&FIG[w0]&&WHO[w0]);
-    setHTML(box,`${da?`<div class="wer" aria-hidden="true"><img class="av" src="img/fig/${FIG[w0][0]}.webp" alt=""><b>${esc(WHO[w0][1])}</b></div>`:''}<div class="antw" role="group" aria-label="${esc(frage)}">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div><button class="btn sm alt" id="gend">Gespräch beenden</button><div class="du" id="du" aria-live="polite" aria-atomic="true"></div>`);
+    /* Geführte Gespräche (gefuehrt:true, die Anfangsszene) haben kein „Gespräch beenden“, und Escape beendet sie nicht (A18 mit K21) */
+    const da=!!(w0&&FIG[w0]&&WHO[w0]),gefuehrt=WELT.ort(RAEUME,W.z.raum,o).gefuehrt===true;
+    setHTML(box,`${da?`<div class="wer" aria-hidden="true"><img class="av" src="img/fig/${FIG[w0][0]}.webp" alt=""><b>${esc(WHO[w0][1])}</b></div>`:''}<div class="antw" role="group" aria-label="${esc(frage)}">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div>${gefuehrt?'':'<button class="btn sm alt" id="gend">Gespräch beenden</button>'}<div class="du" id="du" aria-live="polite" aria-atomic="true"></div>`);
     if(da)sprecherZeigen(w0);
     let gewaehlt=false;
     const waehle=i=>{
@@ -725,15 +737,15 @@ function gespraech(r){
       if(!w.ok)return;
       gewaehlt=true;document.onkeydown=null;
       speichere();zeichneOrte();knoepfe(); // Flaggen der Antwort: Orte erscheinen oder verschwinden, Knöpfe nach pip_da und nb_da (die Leiste erst am Ende)
-      box.querySelector('.antw').remove();$('#gend').remove();
+      box.querySelector('.antw').remove();const ge=$('#gend');if(ge)ge.remove();
       setHTML($('#du'),esc(a.text)); // die Live-Region war schon da: nur ihr Inhalt wechselt
       later(()=>{if(w.ende||!w.weiter)ende();else zeige(w.weiter)},700)};
     box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>waehle(+b.dataset.i));
-    $('#gend').onclick=ende;
+    if($('#gend'))$('#gend').onclick=ende;
     document.onkeydown=e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;
       if(/^[1-9]$/.test(e.key)&&+e.key<=opt.length)waehle(opt[+e.key-1].i);
-      else if(e.key==='Escape')ende()};
+      else if(e.key==='Escape'&&!gefuehrt)ende()};
     const erste=box.querySelector('[data-i]');if(erste)erste.focus()};
   zeige(r.knoten)}
 
@@ -803,7 +815,9 @@ function tippe(id,laufen=true,stelle=null){
   const z=W.z,o=WELT.ort(RAEUME,z.raum,id),von=z.raum,benutzt=W.sel;
   if(!WELT.sichtbar(z,o))return;
   W.busy=true;W.zuletzt=id;leerWeg();
-  const ziel=stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
+  /* zu einer Figur: neben sie, nicht in sie hinein (auch wenn auf die Figur selbst getippt wurde) */
+  const neben=o.figur?nebenFigur(RAEUME[z.raum].weg,z.pos[0],[o.x,o.y],NEBEN_FIGUR*raumMass()):null;
+  const ziel=neben?[neben.x,neben.y]:stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
   if(laufen)schimmer(...(ziel!==stelle&&o.figur?[o.x,o.y-figurHoehe(o,raumMass())/2]:ziel));
   const los=()=>{
     const nuss='nuss:'+z.raum,vorher=!!z.flaggen[nuss],r=WELT.ausloesen(z,RAEUME,id,benutzt);
@@ -811,7 +825,16 @@ function tippe(id,laufen=true,stelle=null){
     if(r.art==='unsichtbar'){W.busy=false;return zeichneOrte()}
     W.sel=null;if(r.art!=='ausgang')zeichneOrte();zeichneLeiste();speichere();
     antwort(r,id,von)};
-  if(laufen)gehe(ziel,los);else los()}
+  const dann=neben?()=>{zurFigurSchauen(neben.figurLinks);los()}:los;
+  if(laufen)gehe(ziel,dann);else los()}
+/* angekommen bei einer Figur: das Kind schaut zu ihr, Pip steht auf der anderen Seite (wenn er dort ins Bild passt) */
+function zurFigurSchauen(figurLinks){
+  const k=$('#heldk');if(!k)return;
+  k.setAttribute('transform',figurLinks?'scale(-1 1)':'');
+  const p=$('#heldpip'),sch=$('#heldk .schatten');if(!p)return;
+  const z=W.z,f=skala(z.pos[1],raumMass())/PROPORTION.HELD_BASIS;
+  const links=!figurLinks,passt=links?z.pos[0]-14*f>=0:z.pos[0]+14*f<=160;
+  const px=pipX(passt?links:!links,figurLinks);p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05)}
 
 function antwort(r,id,von){
   if($('.ov2.notizbuch')){W.busy=true;return later(()=>antwort(r,id,von),200)} // das Notizbuch war schon offen, als die Figur ankam: erst danach geht es weiter
@@ -829,7 +852,8 @@ function antwort(r,id,von){
       if(!r.von||r.ort===id)return gespraech(r);
       /* Umleitung (leitet): ein anderer Ort führt ins Gespräch; die Figur geht zum Gesprächspartner */
       const p=WELT.ort(RAEUME,W.z.raum,r.ort);W.zuletzt=r.ort;
-      return gehe([p.x,p.y],()=>gespraech(r))}
+      const n=nebenFigur(RAEUME[W.z.raum].weg,W.z.pos[0],[p.x,p.y],NEBEN_FIGUR*raumMass());
+      return gehe([n.x,n.y],()=>{zurFigurSchauen(n.figurLinks);gespraech(r)})}
     case 'raetsel':return loese(r.raetsel,id);
     case 'ausgang':return wechsle(r,von);
     case 'karte':return karteOeffnen(r.von);
@@ -1036,4 +1060,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

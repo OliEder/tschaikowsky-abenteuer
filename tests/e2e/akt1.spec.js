@@ -2445,38 +2445,24 @@ test.describe('Anfangsszene und Figuren (A13a)', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('Abbruch mit „Gespräch beenden“ nach dem Stolpern: die Figur steht wieder da, die Türen warten, Antippen setzt die Szene fort', async ({ page }) => {
+  test('geführte Szene (gefuehrt in den Daten): kein „Gespräch beenden“, Escape beendet sie nicht; andere Gespräche behalten beides', async ({ page }) => {
     const fehler = ohneFehler(page);
     await ganzNeu(page);
     const id = await szenenOrt(page);
+    expect(await imSpiel(page, i => WELT.ort(RAEUME, W.z.raum, i).gefuehrt, id)).toBe(true);
     for (let n = 0; n < 20; n++) {
       await bisAntworten(page);
-      if (await imSpiel(page, () => W.gespraech.knoten === 'stolpern')) break;
+      await expect(page.locator('#gend')).toHaveCount(0);
+      const k = await imSpiel(page, () => W.gespraech.knoten);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.antw')).toBeVisible();
+      expect(await imSpiel(page, () => W.gespraech.knoten)).toBe(k);
+      if (k === 'stolpern') break;
       await waehleAntwort(page);
     }
-    await expect(figur(page, id)).toHaveClass(/fort/);
-    await page.locator('#gend').click();
-    await expect(page.locator('.antw')).toHaveCount(0);
-    await expect(figur(page, id)).not.toHaveClass(/fort/);
-    await expect(figur(page, id)).toHaveAttribute('tabindex', '0');
-    await expect(page.locator('#heldpip')).toHaveAttribute('visibility', 'hidden');
-    await expect(page.locator('#nbbtn')).toBeHidden();
-    await expect(page.locator('#inv [data-g="karte"]')).toHaveCount(1); // die Gabe bleibt
-    // eine Tür, die laut Daten noch gesperrt ist, hält das Kind im Raum
-    const tuer = await imSpiel(page, () => { const r = RAEUME[W.z.raum]; const o = r.orte.find(x => x.art === 'ausgang' && WELT.sichtbar(W.z, x) && WELT.ausloesen(WELT.klon(W.z), RAEUME, x.id).art === 'gesperrt'); return o && { id: o.id, grund: o.sperrgrund }; });
-    const raum = await titel(page).textContent();
-    if (tuer) {
-      await ort(page, tuer.id).click();
-      await talk(page).waitFor();
-      await expect(sagt(page)).toContainText(text(tuer.grund));
-      await spricht(page);
-      await expect(titel(page)).toHaveText(raum);
-    }
-    await figur(page, id).click();
-    await talk(page).waitFor();
-    expect(await imSpiel(page, () => W.gespraech.knoten)).toBe(await startKnotenLautDaten(page, id));
     await anfangsszeneDurchspielen(page);
     await expect(page.locator('#pip')).toBeVisible();
+    // Gespräche ohne gefuehrt behalten „Gespräch beenden“ und Escape (Abschnitt „Gespräche“)
     expect(fehler).toEqual([]);
   });
 
@@ -2587,13 +2573,15 @@ test.describe('Anfangsszene und Figuren (A13a)', () => {
   });
 
   test('ohne pip_da hilft Pip nicht, auch nicht über einen direkten Aufruf', async ({ page }) => {
+    // die Anfangsszene ist geführt (kein Beenden): Pip fehlt, solange sie läuft, und ein direkter Aufruf ändert nichts an den Antworten
     await ganzNeu(page);
     await bisAntworten(page);
-    await page.locator('#gend').click();
     await expect(page.locator('#pip')).toBeHidden();
+    const vorher = await page.locator('#p').innerHTML();
     await page.evaluate(() => pipFragt());
     await page.waitForTimeout(300);
-    await expect(talk(page)).toHaveCount(0);
+    expect(await page.locator('#p').innerHTML()).toBe(vorher);
+    expect(await page.evaluate(() => W.z.flaggen.pip_da)).toBeFalsy();
   });
 
   test('unsichtbare Orte: nicht gezeichnet, nicht antippbar, ein Aufruf bleibt still', async ({ page }) => {
@@ -2792,9 +2780,10 @@ test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
   });
 
   test('vor pip_da kommen nur Antworten ohne Pip', async ({ page }) => {
-    await ganzNeu(page);
-    await bisAntworten(page);
-    await page.locator('#gend').click();
+    // die Anfangsszene ist geführt (kein Beenden, Leerklicks warten): ein freies Spiel, in dem pip_da noch fehlt
+    await neuesSpiel(page);
+    await page.evaluate(() => { delete W.z.flaggen.pip_da; });
+    await page.waitForTimeout(450);
     const pip = await page.evaluate(() => WHO.P[1]);
     const p = await leereStelle(page);
     for (let i = 0; i < 8; i++) {
@@ -3701,8 +3690,8 @@ test.describe('Notenpult (A17a)', () => {
     await ort(page, d.id).click();
     await talk(page).waitFor();
     expect(await page.evaluate(() => [W.gespraech.ort, W.gespraech.knoten])).toEqual([d.leitet.ort, d.leitet.knoten]);
-    const ziel = await page.evaluate(i => { const o = RAEUME[W.z.raum].orte.find(x => x.id === i); return naechster(RAEUME[W.z.raum].weg, [o.x, o.y]).x; }, d.leitet.ort);
-    expect((await page.evaluate(() => W.z.pos))[0]).toBeCloseTo(ziel, 0); // die Figur steht beim Gesprächspartner
+    const ziel = await page.evaluate(i => { const o = RAEUME[W.z.raum].orte.find(x => x.id === i); return { x: o.x, abstand: NEBEN_FIGUR * massstab(RAEUME[W.z.raum].massstab || 1) }; }, d.leitet.ort);
+    expect(Math.abs(Math.abs((await page.evaluate(() => W.z.pos))[0] - ziel.x) - ziel.abstand)).toBeLessThan(0.6); // die Figur steht neben dem Gesprächspartner (A18)
     await bisAntworten(page);
     await waehleAntwort(page);
     await expect.poll(() => page.evaluate(() => !W.busy)).toBe(true);
@@ -4180,6 +4169,40 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
     pruefeSprecher(await sprecherLage(page), 'Pip');
     while (await page.locator('#nx').count()) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
     await expect(page.locator('#spl .spricht, #heldpip.spricht')).toHaveCount(0);
+  });
+
+  test('das Kind hält neben der Figur (Abstand mal Maßstab, auf der Seite, von der es kommt), schaut zu ihr; Pip steht auf der anderen Seite', async ({ page }) => {
+    const fehler = []; page.on('pageerror', e => fehler.push(e.message));
+    await page.goto('/index.html');
+    // alle Gesprächsfiguren der Räume, je von beiden Enden der Laufbahn
+    const faelle = await page.evaluate(() => Object.entries(RAEUME).flatMap(([raum, r]) => r.orte.filter(o => o.figur && o.art === 'gespraech' && !o.gefuehrt && !o.zeige).flatMap(o => {
+      const xs = r.weg.map(p => p[0]), links = r.weg[xs.indexOf(Math.min(...xs))], rechts = r.weg[xs.indexOf(Math.max(...xs))];
+      return [links, rechts].map(pos => ({ raum, id: o.id, pos }));
+    })));
+    expect(faelle.length).toBeGreaterThanOrEqual(4);
+    for (const f of faelle) {
+      await page.evaluate(([w]) => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: w })); }, [stand({ raum: f.raum, pos: f.pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } })]);
+      await page.reload();
+      await page.locator('#weltgo').click();
+      await page.locator('#sc').waitFor();
+      await page.waitForTimeout(450);
+      await ort(page, f.id).locator('.treffer').click();
+      await expect(page.locator('#p .bub, #p .antw')).not.toHaveCount(0);
+      const m = await page.evaluate(i => {
+        const o = WELT.ort(RAEUME, W.z.raum, i), mass = massstab(RAEUME[W.z.raum].massstab || 1);
+        const mitte = e => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; };
+        const kind = mitte(document.querySelector('#heldk image:not(#heldpip)')), pip = mitte(document.querySelector('#heldpip'));
+        const sc = document.querySelector('#sc').getBoundingClientRect(), figurPx = sc.left + (o.x / 160) * sc.width; // nur die Seite zählt
+        return { x: W.z.pos[0], fx: o.x, soll: NEBEN_FIGUR * mass, gespiegelt: document.querySelector('#heldk').getAttribute('transform') === 'scale(-1 1)', kind, pip, figurPx };
+      }, f.id);
+      const wo = `${f.raum}.${f.id} von x=${f.pos[0]}`;
+      const seiteVon = Math.sign(f.pos[0] - m.fx), seite = Math.sign(m.x - m.fx);
+      expect(Math.abs(Math.abs(m.x - m.fx) - m.soll), `${wo}: Abstand`).toBeLessThan(0.6);
+      if (Math.abs(f.pos[0] - m.fx) > m.soll + 6) expect(seite, `${wo}: Seite, von der es kommt`).toBe(seiteVon || seite);
+      expect(m.gespiegelt, `${wo}: schaut zur Figur`).toBe(m.fx < m.x);
+      expect(Math.sign(m.pip - m.kind), `${wo}: Pip auf der anderen Seite`).toBe(Math.sign(m.kind - m.figurPx));
+    }
+    expect(fehler).toEqual([]);
   });
 
   test('Gespräch mit Tschaikowski: er leuchtet in den Sätzen und solange die Antworten stehen', async ({ page }) => {
