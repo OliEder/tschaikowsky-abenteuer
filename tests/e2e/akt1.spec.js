@@ -343,7 +343,7 @@ test.describe('Markt: Zustand, Wissen und Hören', () => {
     await expect(notiz(page)).toBeVisible();
     await expect(notiz(page)).toContainText('Melodie');
     await expect(notiz(page)).toContainText('vom Weihnachtsmarkt');
-    await expect(notiz(page)).toHaveAttribute('role', 'status');
+    await expect(page.locator('#notizen')).toHaveAttribute('role', 'status'); // die Live-Region ist fest, nicht der Hinweis
     await expect(notiz(page)).toHaveClass(/gross/);
     expect((await gespeichert(page)).flaggen['gehoert:marsch']).toBe(true);
     // zweites Mal: Melodie spielt wieder, keine Erzählung, kein Hinweis, das Spiel hängt nicht
@@ -1546,4 +1546,151 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
       await pruefe('gelöst');
     });
   }
+});
+
+test.describe('Nachbesserung nach der Prüfung (A5b): Doppelklick, „Notiert“, Live-Region', () => {
+  async function starte(page, welt) {
+    await mitStand(page, welt);
+    await page.locator('#weltgo').click();
+  }
+  /* Legt, sobald die Szene entsteht, ein unsichtbares Feld über sie, das jeden Klick auf der Bühne zu einem Ort macht, und merkt sich die Ort-Aufrufe.
+     So trifft ein durchgeklickter zweiter Klick sicher einen Ort, egal wo der Knopf davor stand. */
+  const falle = page => page.evaluate(() => {
+    window.__tippe = [];
+    const o = window.tippe;
+    window.tippe = id => { window.__tippe.push(id); return o(id); };
+    const setze = () => {
+      const sc = document.querySelector('#sc');
+      if (!sc || sc.querySelector('.falle')) return;
+      const r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('class', 'falle'); r.setAttribute('data-id', 'drehorgel');
+      r.setAttribute('width', 160); r.setAttribute('height', 100); r.setAttribute('fill', 'transparent');
+      sc.appendChild(r);
+    };
+    new MutationObserver(setze).observe(document.body, { childList: true, subtree: true });
+    setze();
+  });
+  const keinOrt = async page => {
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.__tippe)).toEqual([]);
+    expect(await page.evaluate(() => W.busy)).toBe(false);
+    expect((await gespeichert(page)).flaggen['gehoert:marsch']).toBeUndefined();
+  };
+
+  test('Doppelklick auf eine Figur der Spielerwahl löst keinen Ort dahinter aus', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ spieler: null, raum: 'markt', pos: [60, 88] }));
+    await page.locator('[data-sp="junge"]').waitFor();
+    await falle(page);
+    await page.locator('[data-sp="junge"]').dblclick();
+    await page.locator('#sc').waitFor();
+    await keinOrt(page);
+    expect((await gespeichert(page)).spieler).toBe('junge');
+    expect(fehler).toEqual([]);
+  });
+
+  for (const [name, auswahl] of [['den Pin „hier“', 'g.pin.hier circle.treffer'], ['den Zielknopf der aktuellen Station', 'button[data-st="markt"]'], ['„Zurück“', '#kzu']]) {
+    test(`Doppelklick auf ${name} in der Karte löst keinen Ort dahinter aus`, async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await starte(page, stand({ raum: 'markt', pos: [60, 88] }));
+      await page.locator('#sc').waitFor();
+      await ort(page, 'wegweiser').click();
+      await karte(page).waitFor();
+      await falle(page);
+      const ziel = karte(page).locator(auswahl), b = await ziel.boundingBox();
+      // beim Pin nicht genau in die Mitte: dort liegt die Marke „du bist hier“ über dem Pin
+      await ziel.dblclick(auswahl.includes('treffer') ? { position: { x: b.width * 0.92, y: b.height / 2 } } : {});
+      await expect(karte(page)).toHaveCount(0);
+      await keinOrt(page);
+      await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
+      expect(fehler).toEqual([]);
+    });
+  }
+
+  test('Doppelklick auf „Zurück zum Raum“ im Rätsel löst keinen Ort dahinter aus', async ({ page }) => {
+    await starte(page, stand());
+    await page.locator('#sc').waitFor();
+    await ort(page, 'schublade').click();
+    await page.locator('#zurueck').waitFor();
+    await falle(page);
+    await page.locator('#zurueck').dblclick();
+    await expect(page.locator('.world.raetsel')).toHaveCount(0);
+    await keinOrt(page);
+  });
+
+  test('ein einzelner Klick auf einen Ort nach dem Schließen der Karte geht durch: sofort an anderer Stelle und später auch an derselben', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'wegweiser').click();
+    await karte(page).locator('#kzu').click();
+    await ort(page, 'hebel').click(); // sofort, an anderer Stelle: wird ausgelöst
+    await talk(page).waitFor();
+    await spricht(page);
+    await ort(page, 'wegweiser').click(); // nach mehr als 400 ms: normal
+    await expect(karte(page)).toBeVisible();
+  });
+
+  test('die Live-Region #notizen liegt vor dem ersten Hinweis im Dokument; ein neuer Hinweis ersetzt den alten, sie stapeln sich nie', async ({ page }) => {
+    await starte(page, stand());
+    await page.locator('#sc').waitFor();
+    const region = page.locator('#notizen');
+    await expect(region).toHaveCount(1);
+    await expect(region).toHaveAttribute('role', 'status');
+    await expect(region).toHaveAttribute('aria-live', 'polite');
+    await expect(region.locator('.notiz')).toHaveCount(0);
+    await page.evaluate(() => { window.__region = document.querySelector('#notizen'); });
+    await page.evaluate(() => { notiere('Erstens'); notiere('Zweitens'); notiere('Drittens'); });
+    await expect(page.locator('.notiz')).toHaveCount(1);
+    await expect(page.locator('.notiz')).toContainText('Drittens');
+    await expect(page.locator('.notiz')).not.toContainText('Erstens');
+    expect(await page.evaluate(() => window.__region === document.querySelector('#notizen') && window.__region.isConnected)).toBe(true);
+    // ein Hinweis liegt auf dem Bild und nicht im Weg: er überlappt nichts anderes Gleiches
+    const b = await page.locator('.notiz').boundingBox();
+    expect(b.y).toBeGreaterThanOrEqual(0);
+  });
+
+  test('Kalender, Bild und Spieluhr kurz hintereinander: immer genau ein lesbarer Hinweis', async ({ page }) => {
+    await starte(page, stand());
+    await page.locator('#sc').waitFor();
+    for (const id of ['kalender', 'bild', 'spieluhr']) {
+      await ort(page, id).click();
+      await spricht(page);
+      expect(await page.locator('.notiz').count()).toBeLessThanOrEqual(1);
+    }
+    await expect(page.locator('.notiz')).toHaveCount(1);
+  });
+
+  test('der Hinweis „Notiert“ zählt den Eintrag und speichert ihn sofort (Neuladen direkt danach)', async ({ page }) => {
+    await mitTon(page, marktStand(), true);
+    await ort(page, 'drehorgel').click();
+    await spricht(page);
+    await expect(notiz(page)).toBeVisible();
+    await page.reload(); // sofort: nichts anderes hat zwischendurch gespeichert
+    const s = await gespeichert(page);
+    expect(s.zaehler.eintraege).toBe(1);
+    expect(s.flaggen['notiert:marsch']).toBe(true);
+  });
+
+  test('wird das Spiel mitten in der Erzählung verlassen, kommt „Notiert“ beim nächsten Antippen nach, danach nicht mehr', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitTon(page, marktStand(), true);
+    await ort(page, 'drehorgel').click();
+    await talk(page).waitFor();
+    expect((await gespeichert(page)).flaggen['gehoert:marsch']).toBe(true);
+    expect((await gespeichert(page)).flaggen['notiert:marsch']).toBeUndefined();
+    await page.evaluate(() => draw()); // zurück zur Übersicht, mitten in der Erzählung
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await expect(notiz(page)).toHaveCount(0);
+    await ort(page, 'drehorgel').click();
+    await expect(notiz(page)).toBeVisible(); // nachgeholt, ohne erneute Erzählung
+    await expect(notiz(page)).toContainText('vom Weihnachtsmarkt');
+    await expect(talk(page)).toHaveCount(0);
+    expect((await gespeichert(page)).flaggen['notiert:marsch']).toBe(true);
+    expect((await gespeichert(page)).zaehler.eintraege).toBe(1);
+    await expect(notiz(page)).toHaveCount(0, { timeout: 7000 });
+    await ort(page, 'drehorgel').click();
+    await page.waitForTimeout(400);
+    expect(await notiz(page).count()).toBe(0);
+    expect(fehler).toEqual([]);
+  });
 });

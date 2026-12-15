@@ -1,6 +1,6 @@
 /* Tests der Lauf-Geometrie und des Notenbilds in ansicht.js (rein, ohne Browser). */
 const test=require('node:test'),assert=require('node:assert/strict');
-const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie,reiterWeiter,mischen,passtOptionen}=require('../ansicht.js');
+const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt}=require('../ansicht.js');
 const weg=[[0,0],[10,0],[10,10]];
 const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' ≠ '+b);
 
@@ -340,4 +340,19 @@ test('passtOptionen: das Klavier der echten Welt gibt drei Klänge, Marsch, Walz
   const r=passtOptionen(q,KAT.melodien,LCG(6));
   assert.deepEqual([...r].sort(),['marsch','walzer','zuckerfee']);
   assert.ok(r.includes(q.passt));
+});
+
+/* ---------- Doppelklick-Schutz ---------- */
+test('klickDurchgeklickt: verworfen wird nur ein Klick kurz danach, nahebei, wenn das Ziel davor weg ist und nicht in der Szene lag',()=>{
+  const v={t:1000,x:100,y:100,inSzene:false,verbunden:false},j={t:1100,x:103,y:98};
+  assert.equal(klickDurchgeklickt(v,j),true);
+  assert.equal(klickDurchgeklickt(null,j),false);
+  assert.equal(klickDurchgeklickt(v,{...j,t:1400}),false,'400 ms und mehr: durchlassen');
+  assert.equal(klickDurchgeklickt(v,{...j,t:1399}),true);
+  assert.equal(klickDurchgeklickt(v,{...j,t:900}),false,'Zeit läuft nie rückwärts');
+  assert.equal(klickDurchgeklickt(v,{...j,x:130}),false,'weit weg');
+  assert.equal(klickDurchgeklickt(v,{...j,x:100,y:123.9}),true);
+  assert.equal(klickDurchgeklickt(v,{...j,x:100,y:124}),false);
+  assert.equal(klickDurchgeklickt({...v,verbunden:true},j),false,'Ziel noch da: kein Fenster wurde geschlossen');
+  assert.equal(klickDurchgeklickt({...v,inSzene:true},j),false,'Klick in der Szene: Ort-Klicks bleiben unberührt');
 });

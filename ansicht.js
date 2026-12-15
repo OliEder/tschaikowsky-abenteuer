@@ -96,6 +96,15 @@ function notenbild(noten,takt){
     if(d===3||d===6)svg+=`<circle class="pk" cx="${x+4.6}" cy="${stufe%2===0?yy-1.5:yy}" r=".7"/>`});
   return svg+'</svg>'}
 
+/* ---------- Doppelklick-Schutz (rein, in Node testbar) ---------- */
+/* Schließt ein Klick ein Fenster oder tauscht er eine Ansicht aus (Spielerwahl, Karte, Zurück, Gespräch beenden), trifft der zweite Klick eines Doppelklicks
+   die Szene dahinter und löst dort einen Ort aus. Verworfen wird deshalb ein Klick auf die Szene, wenn der Klick davor höchstens 400 ms zurückliegt,
+   fast an derselben Stelle war (24 px), nicht auf der Szene lag und sein Ziel inzwischen aus dem Dokument verschwunden ist.
+   Spätere oder entferntere Klicks (auch die schnellen Klicks der Tests) und Klicks innerhalb der Szene bleiben unberührt. */
+const KLICK_MS=400,KLICK_PX=24;
+function klickDurchgeklickt(vorher,jetzt){
+  return!!vorher&&!vorher.inSzene&&!vorher.verbunden&&jetzt.t-vorher.t>=0&&jetzt.t-vorher.t<KLICK_MS&&Math.hypot(jetzt.x-vorher.x,jetzt.y-vorher.y)<KLICK_PX}
+
 /* ---------- Rätsel „Welches Stück passt?“ (rein, in Node testbar) ---------- */
 /* Mischen nach Fisher-Yates; zufall liefert Zahlen in [0,1) und ist in Tests fest vorgegeben. Die Eingabe bleibt unverändert. */
 function mischen(liste,zufall=Math.random){
@@ -162,7 +171,7 @@ function startWelt(){
   leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
   W={z,busy:false,sel:null,zuletzt:null};passtReihe.clear();
-  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="p" aria-live="polite"></div></div></div>`);
+  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();
   if(gueltigerSpieler(W.z.spieler))zeigeRaum();
   else waehleSpieler(()=>{zeigeRaum();fokus()})}
@@ -243,15 +252,17 @@ function sprich(lines,done){
   if($('.ov2.notizbuch'))return later(()=>sprich(lines,done),200); // bei offenem Notizbuch beginnt die Sprechblase erst nach dem Schließen
   dialog(panel(),lines,()=>{setHTML(panel(),'');W.busy=false;if(done)done()})}
 
-/* „Notiert“-Hinweis: Die ersten drei Einträge groß und länger, der Notizbuch-Knopf pulsiert (falls es ihn gibt); danach nur kurz */
+/* „Notiert“-Hinweis: Die ersten drei Einträge groß und länger, der Notizbuch-Knopf pulsiert (falls es ihn gibt); danach nur kurz.
+   Er erscheint in der festen Live-Region #notizen (liegt seit dem Aufbau der Welt im Dokument, so liest ein Vorlesegerät den neuen Inhalt zuverlässig vor).
+   Ein neuer Hinweis ersetzt den alten, sie stapeln sich nie. */
+let notizZeit=0,pulsZeit=0;
 function notiere(text){
-  const gross=WELT.zaehle(W.z,'eintraege')<=3,el=document.createElement('div');
-  el.className='notiz'+(gross?' gross':'');el.setAttribute('role','status');
-  setHTML(el,`<b>📝 Notiert</b><span>${esc(text)}</span>`);
-  $('.world').appendChild(el);
+  const gross=WELT.zaehle(W.z,'eintraege')<=3,box=$('#notizen');
   speichere();
-  const nb=$('#nbbtn');if(nb){nb.classList.add('puls');later(()=>nb.classList.remove('puls'),gross?4000:1200)}
-  later(()=>el.remove(),gross?4000:1800)}
+  if(box)setHTML(box,`<div class="notiz${gross?' gross':''}"><b>📝 Notiert</b><span>${esc(text)}</span></div>`);
+  clearTimeout(notizZeit);clearTimeout(pulsZeit);
+  const nb=$('#nbbtn');if(nb){nb.classList.add('puls');pulsZeit=later(()=>nb.classList.remove('puls'),gross?4000:1200)}
+  notizZeit=later(()=>{if(box)setHTML(box,'')},gross?4000:1800)}
 /* Wissen zu Ende gelesen: Flagge setzen, Eintrag im Notizbuch melden */
 function notiereWissen(id){
   WELT.gelesen(W.z,id);speichere();
@@ -315,7 +326,11 @@ function notizbuch(tab='melodien'){
 function hoeren(r,weiter){
   const m=KATALOG.melodien[r.melodie];
   if(m&&!P.mute)clip(m.ausschnitt);
-  sprich(r.lines,()=>{if(m&&r.erstmals)notiere('Eine Melodie '+m.fundort+'. Die Noten stehen im Notizbuch.');weiter()})}
+  /* Die Flagge notiert:<id> steht erst beim Hinweis: Wurde das Spiel mitten in der Erzählung verlassen, kommt er beim nächsten Antippen nach. */
+  const flagge='notiert:'+r.melodie;
+  sprich(r.lines,()=>{
+    if(m&&(r.erstmals||!W.z.flaggen[flagge])){W.z.flaggen[flagge]=true;notiere('Eine Melodie '+m.fundort+'. Die Noten stehen im Notizbuch.')}
+    weiter()})}
 
 /* Gespräch: Knoten sprechen, dann die Antworten als Knöpfe. Ziffern wählen, „Gespräch beenden“ geht immer.
    Die gewählte Antwort bleibt kurz stehen, danach folgt der nächste Knoten. Ein Knoten mit Wissen meldet es nach dem letzten Satz. */
@@ -518,4 +533,10 @@ function pruefeEnde(){
     z.flaggen.ende_gezeigt=true;speichere();
     return sprich(['P|Geschafft! Das erste von acht Notenblättern ist gerettet.','E|Hier endet der Ausschnitt. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
-if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen};
+/* Der Wächter hört in der Aufnahmephase, also vor dem Ort-Handler der Szene (sc.onclick) */
+let letzterKlick=null;
+if(typeof document!=='undefined')document.addEventListener('click',e=>{
+  const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc'));
+  if(inSzene&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
+  letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
+if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt};

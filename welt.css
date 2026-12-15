@@ -48,7 +48,8 @@
 }
 .spielerwahl:focus{outline:none}
 /* „Notiert“-Hinweis und Notizbuch-Knopf */
-.welt .notiz{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:4;max-width:80%;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:15px;text-align:center}
+#notizen{position:absolute;left:0;right:0;top:10px;z-index:4;display:flex;justify-content:center;pointer-events:none} /* feste Live-Region, nur ein Hinweis zurzeit */
+.welt .notiz{max-width:80%;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:15px;text-align:center}
 .welt .notiz b{display:block}
 .welt .notiz.gross{font-size:18px;padding:10px 16px;box-shadow:0 0 0 4px #f2c14e66}
 .nbbtn{position:absolute;right:72px;top:8px;z-index:3;width:56px;height:56px;border-radius:50%;background:var(--card);border:2px solid var(--gold);font-size:26px;padding:0}
