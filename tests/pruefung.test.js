@@ -1404,3 +1404,53 @@ test('Suchlauf: Pult über das Gespräch oder die Umleitung, die Lösung braucht
   const nurUmleitung=ganz(pultWelt());nurUmleitung.b.orte.find(o=>o.id==='tsch').knoten.hallo.optionen.shift();
   assert.equal(PRUEFUNG.loesbar(nurUmleitung,KOMBI,START,ziel).loesbar,true,'auch nur über die Umleitung am Pult');
 });
+
+/* ---- K20 Teil B: Stücke eines Blatts und Gegenstände zum Ansehen ---- */
+const{KOMBI_STUECKE,gegenstaende}=require('./beispielwelt.js');
+const stueckWelt=()=>{const R=pultWelt();for(const[i,g]of['st1','st2','st3'].entries())R.a.orte.push({id:'f'+i,art:'gegenstand',x:5,y:5,cap:'F',gibt:g,lines:['E|Ein Stück.']});return R};
+const stE=(mehr={})=>({katalog:katPult(),gegenstaende:gegenstaende(),...mehr});
+test('prüfen: ein Blatt aus Stücken und gültige Gegenstände ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(stueckWelt(),[...KOMBI,...kopie(KOMBI_STUECKE)],START,stE()),[]);
+});
+const STUECKFAELLE=[
+ ['Blatt ohne id',K=>{delete K[1].id},'Kombination st1+st2+st3: Blatt braucht id, ergibt und melodie'],
+ ['nur ein Stück',K=>{K[1].stuecke=K[1].stuecke.slice(0,1)},'Kombination bx: stuecke braucht zwei bis vier Stücke'],
+ ['fünf Stücke',K=>{for(let i=4;i<=5;i++)K[1].stuecke.push({gegenstand:'st'+i,takte:[2,2]})},'Kombination bx: stuecke braucht zwei bis vier Stücke'],
+ ['Stück doppelt',K=>{K[1].stuecke[1].gegenstand='st1'},'Kombination bx: Stück st1 doppelt'],
+ ['Takte verkehrt',K=>{K[1].stuecke[1].takte=[3,2]},'Kombination bx: Stück st2: takte muss [von,bis] mit 1 ≤ von ≤ bis sein'],
+ ['Takte mit Lücke',K=>{K[1].stuecke[2].takte=[4,4]},'Kombination bx: Stück st3 beginnt nicht mit Takt 3'],
+ ['erstes Stück ohne Schlüssel',K=>{delete K[1].stuecke[0].schluessel},'Kombination bx: das erste Stück braucht schluessel und taktangabe'],
+ ['letztes Stück ohne Schlussstrich',K=>{delete K[1].stuecke[2].schluss},'Kombination bx: das letzte Stück braucht schluss'],
+ ['Schlüssel in der Mitte',K=>{K[1].stuecke[1].schluessel=true},'Kombination bx: Stück st2: schluessel, taktangabe und schluss nur am ersten beziehungsweise letzten Stück'],
+ ['schluss als Text',K=>{K[1].stuecke[2].schluss='ja'},'Kombination bx: Stück st3: schluss muss true oder false sein'],
+ ['Stück unbekannt',K=>{K[1].stuecke[2].gegenstand='nix'},'Kombination bx: unbekannter Gegenstand nix'],
+ ['Melodie unbekannt',K=>{K[1].melodie='trepak'},'Kombination bx: unbekannte Melodie trepak'],
+ ['Takte passen nicht zur Melodie',K=>{K[1].stuecke[2].takte=[3,4]},'Kombination bx: die Stücke enden mit Takt 4, die Melodie walzer hat 3 Takte'],
+ ['a und b neben stuecke',K=>{K[1].a='st1'},'Kombination bx: entweder a und b oder stuecke'],
+];
+for(const[wer,aendere,meldung]of STUECKFAELLE)test('prüfen: Stücke, '+wer,()=>{
+  const K=[...kopie(KOMBI),...kopie(KOMBI_STUECKE)];aendere(K);hat(PRUEFUNG.pruefen(stueckWelt(),K,START,stE()),meldung)});
+const GEGENSTANDFAELLE=[
+ ['kein Objekt',G=>{G.st1='x'},'Gegenstand st1: kein Objekt'],
+ ['ohne Namen',G=>{G.st1.name=''},'Gegenstand st1: name und e fehlen'],
+ ['ansehen mit drei Zeilen',G=>{G.st1.ansehen=['E|a','E|b','E|c']},'Gegenstand st1: ansehen braucht ein bis zwei Zeilen'],
+ ['ansehen mit Tschaikowski',G=>{G.st1.ansehen=['T|Hallo.']},'Gegenstand st1: ansehen spricht nur Erzählerin oder Pip: T|Hallo.'],
+ ['ansehen ohne Sprecher',G=>{G.st1.ansehen=['Hallo.']},'Gegenstand st1: Zeile ohne gültigen Sprecher: Hallo.'],
+ ['Stück ohne ansehen',G=>{delete G.st2.ansehen},'Gegenstand st2: ein Stück oder Blatt braucht ansehen'],
+ ['summen mit wenn als Text',G=>{G.blatt_ganz_x.summen={wenn:'gezeigt'}},'Gegenstand blatt_ganz_x: summen: wenn muss eine Liste von Flaggen sein'],
+ ['summen an einem Gegenstand ohne Noten',G=>{G.schluessel.summen={wenn:['gezeigt']}},'Gegenstand schluessel: summen nur an einem ganzen Blatt'],
+ ['Gegenstand fehlt',G=>{delete G.st3},'Gegenstand st3 fehlt'],
+];
+for(const[wer,aendere,meldung]of GEGENSTANDFAELLE)test('prüfen: Gegenstände, '+wer,()=>{
+  const E=stE();aendere(E.gegenstaende);hat(PRUEFUNG.pruefen(stueckWelt(),[...KOMBI,...kopie(KOMBI_STUECKE)],START,E),meldung)});
+test('texteGegenstaende: die gesprochenen Sätze der Ansichten ohne Kürzel',()=>{
+  assert.deepEqual(PRUEFUNG.texteGegenstaende(gegenstaende()),['Vorn ein Schlüssel.','Ein Stück.','Ein Doppelstrich.','Ganz.','Schön!','Ein Schlüssel.']);
+  assert.deepEqual(PRUEFUNG.texteGegenstaende(undefined),[]);
+});
+test('Suchlauf: Zusammensetzen ist ein Zug; ohne ein Stück bleibt das Blatt unerreichbar',()=>{
+  const K=[...KOMBI,...kopie(KOMBI_STUECKE)],ziel=z=>z.flaggen.ganz_x===true;
+  assert.equal(PRUEFUNG.loesbar(stueckWelt(),K,START,ziel).loesbar,true);
+  const R=stueckWelt();R.a.orte=R.a.orte.filter(o=>o.id!=='f2');
+  assert.equal(PRUEFUNG.loesbar(R,K,START,ziel).loesbar,false);
+  assert.ok(PRUEFUNG.wirksameFlaggen(stueckWelt()).has('gezeigt'),'die Flaggen des Gesprächs bleiben');
+});

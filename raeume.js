@@ -273,17 +273,22 @@ const RAEUME={
     hinweise:['P|Hier draußen ist es kalt. Hinein oder weiter?','P|Der Laden hat offen, und die Stadt hat noch mehr Ecken.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]}
 };
 
+/* Kombinationen. Blatt 1 setzt das Kind selbst zusammen (stuecke von links nach rechts, mit den Takten der Katalog-Melodie): Antippen zweier Stücke öffnet das Rätsel,
+   WELT.zusammensetzen prüft Reihenfolge und Drehung. Erfolg setzt blatt_ganz (Tschaikowskis Antwort „Ich habe etwas gefunden!“). */
 const KOMBI=[
- {a:'blatt_a',b:'blatt_b',ergibt:'notenblatt',flagge:'blatt_ganz',lines:['E|Die beiden Hälften passen genau zusammen: ein ganzes Notenblatt!'],
-  hinweise:['P|Zwei Stücke Papier, die nicht zufällig gerissen aussehen …','P|Schau dir die Risskanten an. Passen die nicht zusammen?','P|Tippe in der Leiste die eine Hälfte an und danach die andere.'],
-  ohneAufwand:true} // Stufe 3 ist eine Bedienhilfe, kein Rätsel: Pip steigert hier auch ohne neue Handlung; blatt_ganz zeigt Tschaikowskis Antwort „Ich habe etwas gefunden!“
+ {id:'b1',ergibt:'notenblatt',flagge:'blatt_ganz',melodie:'walzer',lines:['E|Die beiden Hälften passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt_b',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt_a',takte:[3,3],schluss:true}],
+  hinweise:['P|Wo fängt man beim Lesen an?','P|Notenhälse und Schlüssel zeigen, wo oben ist.','P|Such das Stück mit dem geschwungenen Schlüssel. Damit fängt das Blatt an.'],
+  ohneAufwand:true} // ein kleines Rätsel an Ort und Stelle: Pip steigert hier auch ohne neue Handlung in der Welt
 ];
 
+/* Gegenstände der Leiste: Name, Zeichen und die Sätze, wenn das Kind ihn groß ansieht (ansehen). Der Stadtplan hat keine Ansicht, er öffnet draußen die Karte.
+   Stücke und das ganze Blatt zeigen dazu ihre Noten (WELT.gegenstand); summen: ab wann das ganze Blatt einen Knopf zum Summen zeigt. */
 const GEGENSTAENDE={
- blatt_a:{name:'Halbes Notenblatt (oben)',e:'📄'},
- blatt_b:{name:'Halbes Notenblatt (unten)',e:'📃'},
- notenblatt:{name:'Notenblatt',e:'📜'},
- schluessel:{name:'Schlüssel',e:'🔑'},
+ blatt_a:{name:'Halbes Notenblatt vom Markt',e:'📄',ansehen:['E|Ein halbes Notenblatt vom Markt. Ein paar Noten, dann ein dicker Doppelstrich.']},
+ blatt_b:{name:'Halbes Notenblatt aus dem Büro',e:'📃',ansehen:['E|Ein halbes Notenblatt aus dem Büro. Vorn steht ein geschwungener Schlüssel, daneben eine Drei über einer Vier.']},
+ notenblatt:{name:'Notenblatt',e:'📜',ansehen:['E|Das ganze Notenblatt. Die Noten laufen über die Risskante hinweg.','P|Wie das wohl klingt?'],summen:{wenn:['tsch_blatt1']}},
+ schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein kleiner Schlüssel aus Messing. Er lag in der Schublade im Büro.']},
  karte:{name:'Stadtplan',e:'🗺️'}
 };
 

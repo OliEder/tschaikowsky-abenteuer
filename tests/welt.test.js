@@ -1357,3 +1357,68 @@ test('migriere: gehörte Melodien sind beim Namen bekannt; gespieltes Klavier od
   assert.deepEqual(WELT.migriere(neu),neu,'ein heutiger Stand vor der Antwort am Pult bleibt, wie er ist');
   for(const x of[m,k,b])assert.deepEqual(WELT.migriere(x),x,'zweimal migrieren ändert nichts mehr');
 });
+
+/* ---- K20 Teil B: Blätter selbst zusammensetzen, Gegenstände ansehen ---- */
+const{KOMBI_STUECKE,gegenstaende}=require('./beispielwelt.js');
+const KS=KOMBI_STUECKE,stueckeIn=z=>{z.tasche=['st3','schluessel','st1','st2'];return z};
+test('Zusammensetzen: die Lösung ist die Reihenfolge der Stücke, alle richtig herum; lageRichtig prüft Reihenfolge und Drehung',()=>{
+  const l=WELT.loesung(KS,'bx');
+  assert.deepEqual(l,[{gegenstand:'st1',drehung:0},{gegenstand:'st2',drehung:0},{gegenstand:'st3',drehung:0}]);
+  assert.equal(WELT.lageRichtig(KS,'bx',l),true);
+  assert.equal(WELT.lageRichtig(KS,'bx',[l[1],l[0],l[2]]),false,'vertauscht');
+  assert.equal(WELT.lageRichtig(KS,'bx',[{...l[0],drehung:180},l[1],l[2]]),false,'verdreht');
+  assert.equal(WELT.lageRichtig(KS,'bx',[{...l[0],drehung:360},l[1],l[2]]),true,'eine volle Drehung ist richtig herum');
+  assert.equal(WELT.lageRichtig(KS,'bx',l.slice(0,2)),false,'ein Stück fehlt');
+  assert.equal(WELT.lageRichtig(KS,'bx',[l[0],l[0],l[2]]),false,'ein Stück doppelt');
+  assert.equal(WELT.lageRichtig(KS,'bx',[l[0],l[1],{gegenstand:'st3',drehung:90}]),false,'nur 0 oder 180');
+  assert.equal(WELT.lageRichtig(KS,'bx','quatsch'),false);assert.equal(WELT.lageRichtig(KS,'nix',l),false);
+  assert.equal(WELT.loesung(KS,'nix'),null);
+});
+test('Zusammensetzen: die Ausgangslage ist durcheinander, nie gelöst, und hängt nur vom eingespeisten Zufall ab',()=>{
+  const folge=werte=>{let i=0;return()=>werte[i++%werte.length]};
+  for(const werte of[[0],[0.99],[0.1,0.7,0.3],[0.5,0.5,0.2,0.9],[0,0,0,0,0,0]]){
+    const a=WELT.auslage(KS,'bx',folge(werte));
+    assert.equal(a.length,3);assert.deepEqual(a.map(s=>s.gegenstand).sort(),['st1','st2','st3']);
+    assert.ok(a.every(s=>s.drehung===0||s.drehung===180));
+    assert.equal(WELT.lageRichtig(KS,'bx',a),false,'nie schon gelöst: '+JSON.stringify(a));
+    assert.deepEqual(WELT.auslage(KS,'bx',folge(werte)),a,'derselbe Zufall, dieselbe Lage');
+  }
+  assert.equal(WELT.auslage(KS,'nix',Math.random),null);
+});
+test('Zusammensetzen: richtig wirkt wie die Kombination (Gegenstand, Flagge, Fortschritt), falsch ändert nichts; Antippen zweier Stücke öffnet das Rätsel',()=>{
+  const z=stueckeIn(WELT.neu(welt(),START)),vorher=JSON.stringify(z);
+  assert.deepEqual(WELT.zusammensetzen(z,KS,'bx',[...WELT.loesung(KS,'bx')].reverse()),{ok:false});
+  assert.equal(JSON.stringify(z),vorher);
+  assert.deepEqual(WELT.kombinieren(z,KS,'st1','st3'),{ok:false,zusammensetzen:'bx',vollstaendig:true});
+  assert.equal(JSON.stringify(z),vorher,'Antippen ändert nichts');
+  assert.deepEqual(WELT.zusammensetzen(z,KS,'bx',WELT.loesung(KS,'bx')),{ok:true,ergibt:'blatt_ganz_x',lines:['E|Passt!']});
+  assert.deepEqual(z.tasche,['schluessel','blatt_ganz_x']);assert.equal(z.flaggen.ganz_x,true);assert.equal(WELT.fortschritt(z),1);
+  assert.deepEqual(WELT.zusammensetzen(z,KS,'bx',WELT.loesung(KS,'bx')),{ok:false},'die Stücke sind verbraucht');
+});
+test('Zusammensetzen: fehlt ein Stück, geht es nicht; das Antippen meldet, dass das Blatt noch nicht vollständig ist',()=>{
+  const z=WELT.neu(welt(),START);z.tasche=['st1','st2'];
+  assert.deepEqual(WELT.kombinieren(z,KS,'st2','st1'),{ok:false,zusammensetzen:'bx',vollstaendig:false});
+  assert.deepEqual(WELT.zusammensetzen(z,KS,'bx',WELT.loesung(KS,'bx')),{ok:false});
+  assert.deepEqual(z.tasche,['st1','st2']);
+  assert.deepEqual(WELT.kombinieren(z,KS,'st1','schluessel'),{ok:false},'ein Stück und etwas anderes');
+});
+test('Hinweise: ein Blatt aus Stücken bekommt seine Hinweisreihe, sobald alle Stücke in der Tasche sind',()=>{
+  const R=welt(),z=WELT.neu(R,START);z.tasche=['st1','st2'];
+  assert.notEqual(WELT.hinweis(z,R,KS,()=>0.5,[]).text,'P|s1');
+  z.tasche.push('st3');assert.deepEqual(Array.from({length:4},()=>WELT.hinweis(z,R,KS,()=>0.5,[]).text),['P|s1','P|s2','P|s3','P|s3']);
+});
+test('ansehen: Beschreibung, Noten eines Stücks mit Takten, Schlüssel, Taktangabe, Schlussstrich und Risskanten; Summen erst nach dem Zeigen; der Plan hat keine Ansicht',()=>{
+  const G=gegenstaende(),K=katPult(),z=WELT.neu(welt(),START);
+  assert.equal(WELT.gegenstand(z,G,KS,K,'plan'),null,'der Stadtplan öffnet die Karte, keine Ansicht');
+  assert.equal(WELT.gegenstand(z,G,KS,K,'gibtsnicht'),null);
+  assert.deepEqual(WELT.gegenstand(z,G,KS,K,'schluessel'),{art:'gegenstand',id:'schluessel',name:'Schlüssel',e:'🔑',lines:['E|Ein Schlüssel.'],noten:null,summen:null});
+  const a=WELT.gegenstand(z,G,KS,K,'st1');
+  assert.deepEqual(a.noten,{melodie:'walzer',takt:'3/4',takte:[1,1],noten:[['g4',2],['a4',2],['b4',2]],schluessel:true,taktangabe:true,schluss:false,riss:{links:false,rechts:true}});
+  assert.deepEqual(WELT.gegenstand(z,G,KS,K,'st2').noten.riss,{links:true,rechts:true});
+  const c=WELT.gegenstand(z,G,KS,K,'st3').noten;
+  assert.deepEqual([c.takte,c.noten,c.schluss,c.schluessel,c.riss],[[3,3],[['c5',6]],true,false,{links:true,rechts:false}]);
+  const g=WELT.gegenstand(z,G,KS,K,'blatt_ganz_x');
+  assert.deepEqual(g.noten,{melodie:'walzer',takt:'3/4',takte:[1,3],noten:K.melodien.walzer.noten,schluessel:true,taktangabe:true,schluss:true,riss:{links:false,rechts:false}});
+  assert.equal(g.summen,null,'Summen erst, wenn das Kind das Blatt gezeigt hat');
+  z.flaggen.gezeigt=true;assert.equal(WELT.gegenstand(z,G,KS,K,'blatt_ganz_x').summen,'walzer');
+});

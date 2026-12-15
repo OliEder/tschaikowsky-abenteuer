@@ -317,17 +317,48 @@ function pruefeVerweise(R,K,extra={}){
   if(KAT)for(const[,o,k]of orte)for(const r of reaktionen(o))if(text(r.spielt)&&!(obj(KAT.melodien)&&hat(KAT.melodien,r.spielt)))f.push(k+': Reaktion '+r.id+': spielt nennt unbekannte Melodie '+r.spielt);
   if(KAT)liste(KAT.fragen).forEach((q,i)=>{
     if(obj(q))for(const n of[...liste(q.wenn),...liste(q.nicht)].filter(text))if(!flaggen.has(n))f.push('Katalog: Frage '+(text(q.id)?q.id:'Nr. '+(i+1))+': unbekannte Flagge '+n)});
-  for(const c of ks)if(!gibt.has(c.a)||!gibt.has(c.b))f.push('Kombination '+c.a+'+'+c.b+': unbekannter Gegenstand');
+  for(const c of ks)if(!Array.isArray(c.stuecke)){if(!gibt.has(c.a)||!gibt.has(c.b))f.push('Kombination '+c.a+'+'+c.b+': unbekannter Gegenstand')}
+    else{ // Stücke eines Blatts: jedes Stück hat eine Quelle, die Melodie steht im Katalog, die Stücke reichen bis zum letzten Takt der Melodie
+      const fe=m=>f.push('Kombination '+kombiName(c)+': '+m),S=c.stuecke.filter(obj);
+      for(const s of S)if(text(s.gegenstand)&&!gibt.has(s.gegenstand))fe('unbekannter Gegenstand '+s.gegenstand);
+      if(KAT&&obj(KAT.melodien)&&text(c.melodie)){
+        if(!hat(KAT.melodien,c.melodie))fe('unbekannte Melodie '+c.melodie);
+        else{const m=KAT.melodien[c.melodie],t=typeof m.takt==='string'?m.takt.match(TAKT):null,l=S.length?S[S.length-1].takte:null;
+          if(t&&Array.isArray(m.noten)&&Array.isArray(l)){const n=Math.ceil(m.noten.reduce((a,x)=>a+(Array.isArray(x)&&Number.isFinite(x[1])?x[1]:0),0)/((+t[1])*8/(+t[2])));
+            if(l[1]!==n)fe('die Stücke enden mit Takt '+l[1]+', die Melodie '+c.melodie+' hat '+n+' Takte')}}}}
   return f}
 
+/* Stücke eines Blatts (Kombination mit stuecke): zwei bis vier, von links nach rechts, Takte lückenlos ab 1, Schlüssel und Taktangabe am ersten, Schlussstrich am letzten */
+const STUECK_FLAGGEN=['schluessel','taktangabe','schluss'];
+const kombiName=c=>Array.isArray(c.stuecke)?(text(c.id)?c.id:c.stuecke.map(s=>obj(s)?s.gegenstand:'?').join('+')):c.a+'+'+c.b;
+function pruefeStuecke(c,fe){
+  if(c.a!==undefined||c.b!==undefined)fe('entweder a und b oder stuecke');
+  if(!text(c.id)||!text(c.ergibt)||!text(c.melodie))fe('Blatt braucht id, ergibt und melodie');
+  const S=c.stuecke;
+  if(!(S.length>=2&&S.length<=4&&S.every(obj)))return fe('stuecke braucht zwei bis vier Stücke');
+  const ids=new Set();let ende=0;
+  S.forEach((s,i)=>{
+    const m=t=>fe('Stück '+s.gegenstand+': '+t);
+    if(!text(s.gegenstand))return fe('Stück Nr. '+(i+1)+': gegenstand fehlt');
+    if(ids.has(s.gegenstand))fe('Stück '+s.gegenstand+' doppelt');ids.add(s.gegenstand);
+    const t=s.takte;
+    if(!(Array.isArray(t)&&t.length===2&&t.every(Number.isInteger)&&t[0]>=1&&t[0]<=t[1]))m('takte muss [von,bis] mit 1 ≤ von ≤ bis sein');
+    else{if(t[0]!==ende+1)fe('Stück '+s.gegenstand+' beginnt nicht mit Takt '+(ende+1));ende=t[1]}
+    for(const n of STUECK_FLAGGEN)if(s[n]!==undefined&&typeof s[n]!=='boolean')m(n+' muss true oder false sein');
+    if(i>0&&i<S.length-1&&STUECK_FLAGGEN.some(n=>s[n]===true)||i===0&&s.schluss===true&&S.length>1||i===S.length-1&&(s.schluessel===true||s.taktangabe===true))m('schluessel, taktangabe und schluss nur am ersten beziehungsweise letzten Stück')});
+  if(!(S[0].schluessel===true&&S[0].taktangabe===true))fe('das erste Stück braucht schluessel und taktangabe');
+  if(S[S.length-1].schluss!==true)fe('das letzte Stück braucht schluss')}
 /* Die Kombinationen für sich: Felder, Paare (auch vertauscht nur einmal), Zeilen */
 function pruefeKombi(K){
   const f=[],paare=new Set();
   K.forEach((c,i)=>{
     if(!obj(c))return f.push('Kombination Nr. '+(i+1)+': kein Objekt');
-    const fe=m=>f.push('Kombination '+c.a+'+'+c.b+': '+m),zl=sammle(c,['lines','hinweise'],fe),p=[c.a,c.b].map(String).sort().join('|');
-    if(!text(c.a)||!text(c.b)||!text(c.ergibt))fe('a, b und ergibt müssen Texte sein');
-    if(c.a===c.b)fe('a und b müssen verschieden sein');
+    const blatt=Array.isArray(c.stuecke),fe=m=>f.push('Kombination '+kombiName(c)+': '+m),zl=sammle(c,['lines','hinweise'],fe);
+    const p=(blatt?c.stuecke.map(s=>obj(s)?String(s.gegenstand):''):[c.a,c.b].map(String)).sort().join('|');
+    if(blatt)pruefeStuecke(c,fe);
+    else{
+      if(!text(c.a)||!text(c.b)||!text(c.ergibt))fe('a, b und ergibt müssen Texte sein');
+      if(c.a===c.b)fe('a und b müssen verschieden sein')}
     if(paare.has(p))fe('doppeltes Paar');paare.add(p);
     if(Array.isArray(c.hinweise)&&c.hinweise.length!==3)fe('Hinweise brauchen genau 3 Stufen');
     if(c.ohneAufwand!==undefined&&typeof c.ohneAufwand!=='boolean')fe('ohneAufwand muss true oder false sein'); // Pip steigert diese Reihe auch ohne neue Handlung
@@ -430,6 +461,27 @@ function pruefeWarte(W){
   for(const z of zl)if(typeof z==='string'&&ZEILE.test(z)&&!z.startsWith('P|'))fe('nur Pip spricht: '+z);
   return f}
 
+/* Gegenstände (GEGENSTAENDE): name und e; ansehen sind ein bis zwei Sätze der Erzählerin oder Pips (fehlt es, gibt es keine Ansicht, wie beim Stadtplan);
+   jedes Stück und jedes ganze Blatt einer Kombination mit stuecke steht hier und hat ansehen; summen (Bedingung) nur an einem ganzen Blatt */
+function pruefeGegenstaende(G,K){
+  if(!obj(G))return['Gegenstände: muss ein Objekt sein'];
+  const f=[],blaetter=(Array.isArray(K)?K:[]).filter(c=>obj(c)&&Array.isArray(c.stuecke)),ganz=new Set(blaetter.map(c=>c.ergibt));
+  const stuecke=new Set([...blaetter.flatMap(c=>c.stuecke.filter(obj).map(s=>s.gegenstand)),...ganz]);
+  for(const[id,g]of Object.entries(G)){
+    const fe=m=>f.push('Gegenstand '+id+': '+m);
+    if(!obj(g)){fe('kein Objekt');continue}
+    if(!text(g.name)||!text(g.e))fe('name und e fehlen');
+    if(g.ansehen!==undefined){
+      if(!(Array.isArray(g.ansehen)&&g.ansehen.length>=1&&g.ansehen.length<=2))fe('ansehen braucht ein bis zwei Zeilen');
+      else{zeilen(g.ansehen,fe);for(const z of g.ansehen)if(typeof z==='string'&&ZEILE.test(z)&&!/^[EP]\|/.test(z))fe('ansehen spricht nur Erzählerin oder Pip: '+z)}}
+    else if(stuecke.has(id))fe('ein Stück oder Blatt braucht ansehen');
+    if(g.summen!==undefined){
+      if(!ganz.has(id))fe('summen nur an einem ganzen Blatt');
+      if(!obj(g.summen))fe('summen muss ein Objekt mit wenn und nicht sein');
+      else for(const n of['wenn','nicht'])if(g.summen[n]!==undefined&&!flaggenListe(g.summen[n]))fe('summen: '+n+' muss eine Liste von Flaggen sein')}}
+  for(const id of stuecke)if(!hat(G,id))f.push('Gegenstand '+id+' fehlt');
+  return f}
+
 /* Sätze zum Stadtplan im Innenraum (KARTE_DRINNEN): nichtleere Liste gültiger Zeilen, nur Erzählerin und Pip, mindestens ein Satz der Erzählerin
    (karteDrinnen zeigt Pip erst ab pip_da) */
 function pruefeDrinnen(V){
@@ -441,7 +493,7 @@ function pruefeDrinnen(V){
 
 /* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte, sonst gilt ein Ausgang mit ziel karte als Fehler.
    extra.katalog: der Katalog, sonst gilt ein Hören-Ort als Fehler. extra.leer: der Vorrat für leere Klicks, wird geprüft, wenn er übergeben ist.
-   extra.warte: Pips Sätze beim Warten, ebenso; extra.drinnen: die Sätze zum Stadtplan im Innenraum, ebenso. */
+   extra.warte: Pips Sätze beim Warten, ebenso; extra.drinnen: die Sätze zum Stadtplan im Innenraum, ebenso; extra.gegenstaende: GEGENSTAENDE mit ihren Ansichten, ebenso. */
 function pruefen(R,K,start,extra){
   extra=extra||{};
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
@@ -462,6 +514,7 @@ function pruefen(R,K,start,extra){
   if(extra.leer!==undefined)f.push(...pruefeLeer(extra.leer,R));
   if(extra.warte!==undefined)f.push(...pruefeWarte(extra.warte));
   if(extra.drinnen!==undefined)f.push(...pruefeDrinnen(extra.drinnen));
+  if(extra.gegenstaende!==undefined)f.push(...pruefeGegenstaende(extra.gegenstaende,K));
   return f}
 
 /* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
@@ -479,6 +532,8 @@ const texteLeer=(L,raum)=>WELT.zeilenLeer(L,raum).map(z=>z.slice(z.indexOf('|')+
 const texteWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(z=>z.slice(z.indexOf('|')+1));
 /* Sätze zum Stadtplan im Innenraum (ohne Sprecherkürzel) */
 const texteDrinnen=texteWarte;
+/* Die gesprochenen Sätze der Ansichten von Gegenständen (ohne Sprecherkürzel), in der Reihenfolge der Gegenstände */
+const texteGegenstaende=G=>obj(G)?Object.values(G).flatMap(g=>obj(g)&&Array.isArray(g.ansehen)?texteWarte(g.ansehen):[]):[];
 
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
    Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
@@ -555,6 +610,7 @@ function schritte(z,kz,R,K,ctx,erreicht,karte){
       if(o.art==='ausgang'&&o.ziel==='karte'&&karte)for(const s of Object.keys(karte.stationen))
         probiere(c=>WELT.ausloesen(c,R,o.id,b).art==='karte'&&WELT.reise(c,R,karte,s).ok)}
   for(const a of z.tasche)for(const b of z.tasche)if(a<b)probiere(c=>WELT.kombinieren(c,K,a,b));
+  for(const k of K)if(Array.isArray(k.stuecke)&&WELT.teile(k).every(t=>z.tasche.includes(t)))probiere(c=>{WELT.zusammensetzen(c,K,k.id,WELT.loesung(K,k.id));return false}); // ein Zug: richtig gelegt
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).
    opt: eine Zahl ist die Obergrenze max der Zustände, ein Objekt {max,karte} gibt zusätzlich die Karte an (der Suchlauf reist dann über sie); ohne Angabe gilt max 50000.
@@ -586,4 +642,4 @@ function loesbar(R,K,start,ziel,opt=50000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefen,texte,texteLeer,texteWarte,texteDrinnen,loesbar,wirksameFlaggen,SPIELE};
+module.exports={pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,loesbar,wirksameFlaggen,SPIELE};
