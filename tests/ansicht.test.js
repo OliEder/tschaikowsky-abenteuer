@@ -1,6 +1,6 @@
 /* Tests der Lauf-Geometrie und des Notenbilds in ansicht.js (rein, ohne Browser). */
 const test=require('node:test'),assert=require('node:assert/strict');
-const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler}=require('../ansicht.js');
+const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie}=require('../ansicht.js');
 const weg=[[0,0],[10,0],[10,10]];
 const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' ≠ '+b);
 
@@ -195,4 +195,44 @@ test('gueltigerSpieler: nur maedchen oder junge gelten, alles andere ist keine W
   assert.equal(gueltigerSpieler('maedchen'),'maedchen');
   assert.equal(gueltigerSpieler('junge'),'junge');
   for(const x of[undefined,null,'',42,{},['junge'],'Junge','constructor','toString','__proto__'])assert.equal(gueltigerSpieler(x),undefined,String(x));
+});
+
+/* ---------- Karte: Wege und Pins (rein) ---------- */
+const{KARTE}=require('../raeume.js');
+const K2={stationen:{a:{name:'Alpha',x:80,y:50},b:{name:'Ein sehr langer Name am Rand',x:150,y:50},c:{name:'Oben',x:4,y:4}},wege:[['a','b',[[100,60],[120,60]]],['b','c',[]]]};
+
+test('karteGeometrie: jeder Weg wird zur Punktliste von Start über die Wegpunkte bis zum Ziel',()=>{
+  const g=karteGeometrie(K2,'a');
+  assert.deepEqual(g.wege,['80,50 100,60 120,60 150,50','150,50 4,4']);
+});
+
+test('karteGeometrie: ein Pin je Station, nur die aktuelle ist hier',()=>{
+  const g=karteGeometrie(K2,'b');
+  assert.deepEqual(g.pins.map(p=>p.id),['a','b','c']);
+  assert.deepEqual(g.pins.filter(p=>p.hier).map(p=>p.id),['b']);
+  assert.equal(g.pins[0].name,'Alpha');assert.equal(g.pins[0].x,80);assert.equal(g.pins[0].y,50);
+});
+
+test('karteGeometrie: die Beschriftung bleibt im Bild (Rand rechts, Rand links, oben)',()=>{
+  const p=Object.fromEntries(karteGeometrie(K2,'a').pins.map(x=>[x.id,x]));
+  assert.equal(p.a.anker,'middle');assert.ok(p.a.ly<50,'Beschriftung über dem Pin');
+  assert.equal(p.b.anker,'end','am rechten Rand endet der Text am Pin');
+  assert.equal(p.c.anker,'start','am linken Rand beginnt der Text am Pin');
+  assert.ok(p.c.ly>4,'ganz oben steht die Beschriftung unter dem Pin');
+});
+
+test('karteGeometrie: unbekannte aktuelle Station gibt es nicht',()=>{
+  assert.throws(()=>karteGeometrie(K2,'zzz'),/Station/);
+});
+
+test('karteGeometrie: die echte Karte liegt im Bild, Beschriftungen überdecken sich nicht',()=>{
+  const g=karteGeometrie(KARTE,'markt'),B=2.9; // geschätzte Breite eines Zeichens bei Schrift 5
+  assert.equal(g.pins.length,Object.keys(KARTE.stationen).length);
+  assert.equal(g.wege.length,KARTE.wege.length);
+  const kasten=g.pins.map(p=>{const w=p.name.length*B,x0=p.anker==='start'?p.x:p.anker==='end'?p.x-w:p.x-w/2;return{id:p.id,x0,x1:x0+w,y0:p.ly-5,y1:p.ly+1}});
+  for(const k of kasten){assert.ok(k.x0>=0&&k.x1<=160&&k.y0>=0,k.id+' liegt im Bild')}
+  for(let i=0;i<kasten.length;i++)for(let j=i+1;j<kasten.length;j++){
+    const a=kasten[i],b=kasten[j];
+    assert.ok(a.x1<=b.x0||b.x1<=a.x0||a.y1<=b.y0||b.y1<=a.y0,`${a.id} und ${b.id} überdecken sich`)}
+  for(const pt of g.wege.flatMap(w=>w.split(' ').map(q=>q.split(',').map(Number))))assert.ok(pt[0]>=0&&pt[0]<=160&&pt[1]>=0&&pt[1]<=100);
 });

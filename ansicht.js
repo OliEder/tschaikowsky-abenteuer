@@ -29,6 +29,18 @@ function punktBei(pts,d){
   const s=strecke(pts,i),u=s?Math.max(0,Math.min(1,(d-acc)/s)):1,a=pts[i-1],b=pts[i];
   return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,b[0]<a[0]?true:b[0]>a[0]?false:null]}
 
+/* ---------- Karte (rein, in Node testbar) ---------- */
+/* Linien der Wege (als Punktliste für polyline) und Pins mit Beschriftung. Karte: 160×100. Ein Zeichen der Beschriftung ist etwa 2,9 breit.
+   anker: Die Beschriftung bleibt im Bild (am Rand beginnt oder endet der Text am Pin). ly: über dem Pin, ganz oben darunter. */
+function karteGeometrie(K,aktuell){
+  if(!Object.prototype.hasOwnProperty.call(K.stationen,aktuell))throw new Error('Station unbekannt: '+aktuell);
+  const S=K.stationen,pkt=id=>[S[id].x,S[id].y];
+  const wege=K.wege.map(([a,b,via])=>[pkt(a),...via,pkt(b)].map(p=>p.join(',')).join(' '));
+  const pins=Object.entries(S).map(([id,s])=>{
+    const h=s.name.length*1.45;
+    return{id,name:s.name,x:s.x,y:s.y,hier:id===aktuell,anker:s.x-h<2?'start':s.x+h>158?'end':'middle',ly:s.y<12?s.y+10:s.y-5.5}});
+  return{wege,pins}}
+
 /* ---------- Notenbild (rein, in Node testbar) ---------- */
 /* Ton → Stufe auf dem Fünfliniensystem: e4 (untere Linie) ist 0, jede Linie und jeder Zwischenraum zählt eine Stufe.
    Erlaubt sind c4 (Stufe -2, erste Hilfslinie unter dem System) bis c6 (Stufe 12, zweite Hilfslinie darüber). */
@@ -204,6 +216,7 @@ function antwort(r,id,von){
     case 'ansehen':case 'figur':case 'gegenstand':return sprich(r.lines,weiter);
     case 'raetsel':return loese(r.raetsel,id);
     case 'ausgang':return wechsle(r,von);
+    case 'karte':return karteOeffnen(r.von);
     case 'leer':return sprich(['P|Das hast du schon erledigt.'],weiter);
     default:return weiter()}}
 
@@ -231,37 +244,46 @@ function loese(q,id){
   if(q.game){const los=()=>{GAMES[q.game](panel(),q,ende);zurueck()};return q.intro?dialog(panel(),[q.intro],los):los()}
   ende()}
 
-/* Raumwechsel: Karte für darstellung:'karte', sonst eine Überblendung */
+/* Raumwechsel über Tür oder Platz: eine Überblendung. Die Karte ist ein eigener Weg (karteOeffnen). */
 function wechsle(r,von){
   const da=()=>{W.zuletzt=null;zeigeRaum();speichere();W.busy=false;pruefeEnde()};
-  if(r.darstellung==='karte')return karte(von,r.raum,da);
   const s=$('#stage');
   if(ruhig())return da();
   s.classList.add('aus');later(()=>{da();later(()=>s.classList.remove('aus'),30)},260)}
 
-/* Karte: Marke läuft den Pfad vom alten zum neuen Ort */
-function karte(von,nach,fertig){
-  const pv=KARTE.raumPunkt[von],pn=KARTE.raumPunkt[nach];
-  if(pv===pn)return fertig();
-  const pts=pfad(KARTE.pfad,KARTE.punkte[pv],KARTE.punkte[pn]);
+/* Karte: alle Stationen sichtbar, Antippen schickt die Figur dorthin. Die Textliste darunter ist der Weg für Tastatur und Vorlesen (die Zeichnung ist aria-hidden). */
+function karteOeffnen(von){
+  const aktuell=WELT.stationVon(KARTE,von),S=KARTE.stationen,g=gen,play=$('.play');
+  const geo=karteGeometrie(KARTE,aktuell);
   const ov=document.createElement('div');
-  ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Karte');
-  const pin=([x,y,name],id)=>`<g class="pin${id===pn?' ziel':''}" transform="translate(${x} ${y})"><circle r="3.2"/><text y="-5.5" text-anchor="middle">${esc(name)}</text></g>`;
-  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><polyline class="kpfad" points="${KARTE.pfad.map(p=>p.join(',')).join(' ')}"/>${Object.entries(KARTE.punkte).map(([id,p])=>pin(p,id)).join('')}<g id="kmarke" transform="translate(${pts[0][0]} ${pts[0][1]})"><circle r="2.4"/></g></svg><button class="btn" id="kgo">➜ Weiter zu: ${esc(KARTE.punkte[pn][2])}</button></div>`);
-  /* Solange die Karte offen ist, ist die Seite dahinter gesperrt (kein Tab-Fokus, keine Klicks). */
-  ov.setAttribute('aria-modal','true');
-  const play=$('.play');if(play)play.inert=true;
-  document.body.appendChild(ov);
-  const g=gen;
-  let wache=0;
-  const weg=()=>{clearInterval(wache);ov.remove();if(play)play.inert=false};
-  /* Wächter: Wird das Spiel verlassen (gen ändert sich) oder die Karte aus dem Dokument genommen, räumt er auf. */
-  wache=setInterval(()=>{if(g!==gen||!ov.isConnected)weg()},250);
-  $('#kgo').focus();
-  $('#kgo').onclick=()=>{
-    $('#kgo').disabled=true;
+  ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Karte');
+  const wege=geo.wege.map(w=>`<polyline class="kunter" points="${w}"/><polyline class="kpfad" points="${w}"/>`).join('');
+  const pins=geo.pins.map(p=>`<g class="pin${p.hier?' hier':''}" data-st="${p.id}" transform="translate(${p.x} ${p.y})"><circle class="punkt" r="3.4"/><text y="${(p.ly-p.y).toFixed(1)}" text-anchor="${p.anker}">${esc(p.name)}</text><circle class="treffer" r="7"/></g>`).join('');
+  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><image href="img/karte.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${wege}${pins}<g id="kmarke" transform="translate(${S[aktuell].x} ${S[aktuell].y})"><circle r="2.4"/></g></svg><div class="kfuss"><div class="ziele" role="group" aria-label="Ziele">${Object.entries(S).map(([id,s])=>`<button class="btn sm${id===aktuell?' alt':''}" data-st="${id}"${id===aktuell?' aria-label="'+esc(s.name)+' (hier)"':''}>${id===aktuell?'📍 ':''}${esc(s.name)}</button>`).join('')}</div><button class="btn sm alt" id="kzu">↩ Zurück</button></div></div>`);
+  let wache=0,unterwegs=false;
+  const zu=()=>{clearInterval(wache);ov.remove();if(play)play.inert=false};
+  const bleibe=()=>{zu();W.busy=false;fokus()};
+  const fahre=id=>{
+    if(unterwegs)return;
+    if(id===aktuell)return bleibe();
+    const pts=WELT.karteWeg(KARTE,aktuell,id);if(!pts)return;
+    unterwegs=true;ov.querySelectorAll('button').forEach(b=>b.disabled=true);
     animiere(pts,38,(x,y)=>{const m=$('#kmarke');if(m)m.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)},
-      ()=>{weg();if(g===gen)fertig()})};}
+      ()=>{zu();if(g!==gen)return;WELT.reise(W.z,RAEUME,KARTE,id);W.zuletzt=null;zeigeRaum();speichere();W.busy=false;pruefeEnde()})};
+  ov.querySelectorAll('[data-st]').forEach(e=>e.onclick=()=>fahre(e.dataset.st));
+  ov.querySelector('#kzu').onclick=bleibe;
+  /* Escape schließt (nicht mitten in der Fahrt), Tab bleibt im Fenster */
+  ov.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!unterwegs){e.stopPropagation();bleibe()}
+    if(e.key==='Tab'){
+      e.preventDefault();
+      const k=[...ov.querySelectorAll('button:not(:disabled)')];
+      if(k.length)k[(k.indexOf(document.activeElement)+(e.shiftKey?-1:1)+k.length)%k.length].focus()}});
+  if(play)play.inert=true;
+  document.body.appendChild(ov);
+  /* Wächter: Wird das Spiel verlassen (gen ändert sich) oder die Karte aus dem Dokument genommen, räumt er auf. */
+  wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
+  ov.querySelector('button[data-st]:not(.alt)').focus()}
 
 /* Pip: nächste Hinweisstufe */
 function pipFragt(){
@@ -276,4 +298,4 @@ function pruefeEnde(){
     z.flaggen.ende_gezeigt=true;speichere();
     return sprich(['P|Geschafft! Das erste von sieben Notenblättern ist gerettet.','E|Hier endet der Prototyp. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
-if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild};
+if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie};

@@ -7,12 +7,19 @@
 .slot{min-width:48px;min-height:48px}
 .pipbtn{position:absolute;right:8px;top:8px;z-index:3;width:56px;height:56px;padding:2px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
 .pipbtn img{width:100%;height:100%;object-fit:contain;object-position:center top}
-.kartesvg{width:min(100%,calc((100vh - 160px)*1.6));height:auto;display:block;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
-.kartesvg .kpfad{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:2.5 2.5;opacity:.8}
-.kartesvg .pin circle{fill:#f2c14e;stroke:#101a3a;stroke-width:.9}
-.kartesvg .pin.ziel circle{fill:#4cc38a}
-.kartesvg .pin text{font-size:5px;fill:#fff;stroke:#101a3a;stroke-width:1px;paint-order:stroke;font-weight:700}
+.kartesvg{width:min(100%,calc((100vh - 190px)*1.6));height:auto;display:block;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
+.kartesvg .kunter{fill:none;stroke:#101a3a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.kartesvg .kpfad{fill:none;stroke:#fff;stroke-width:1.1;stroke-dasharray:.1 2.4;stroke-linecap:round;stroke-linejoin:round}
+.kartesvg .pin{cursor:pointer}
+.kartesvg .pin .treffer{fill:transparent}
+.kartesvg .pin .punkt{fill:#f2c14e;stroke:#101a3a;stroke-width:.9}
+.kartesvg .pin.hier .punkt{fill:#4cc38a}
+.kartesvg .pin text{font-size:5px;fill:#fff;stroke:#101a3a;stroke-width:1.4px;paint-order:stroke;stroke-linejoin:round;font-weight:700}
 .kartesvg #kmarke circle{fill:#fff;stroke:#101a3a;stroke-width:.9}
+.ov2.karte .mbox{max-width:860px}
+.ov2.karte .kfuss{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center;margin-top:8px}
+.ov2.karte .ziele{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ov2.karte .btn.sm{margin:0;min-height:44px}
 @media (prefers-reduced-motion:reduce){.welt #stage{transition:none}}
 /* Rätsel: Leiste und Pip weichen der Frage, ein Knopf führt zurück in den Raum (wie #skip in index.html, nur breiter) */
 .world.raetsel #inv,.world.raetsel #pip{display:none}
@@ -30,3 +37,12 @@
   .welt #zurueck{min-height:36px;padding:4px 10px;font-size:15px}
 }
 .sp2{display:flex;gap:12px;justify-content:center}.sp2 .btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:140px}.sp2 img{width:110px;height:110px;object-fit:contain}
+/* Niedriges Querformat: Die Karte nimmt die Höhe, Ziele und Zurück stehen eng darunter */
+@media (max-height:480px){
+  .ov2.karte{padding:6px}
+  .ov2.karte .mbox{padding:6px 10px}
+  .ov2.karte .mbox .q{margin:0 0 4px;font-size:16px}
+  .ov2.karte .kartesvg{width:min(100%,calc((100vh - 128px)*1.6))}
+  .ov2.karte .kfuss{margin-top:6px}
+  .ov2.karte .btn.sm{min-height:40px;padding:4px 10px;font-size:15px}
+}
