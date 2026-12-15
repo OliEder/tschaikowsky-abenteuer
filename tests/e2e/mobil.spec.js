@@ -42,6 +42,34 @@ const sprecher = page => page.evaluate(() => {
 });
 const figurBereit = page => page.waitForFunction(() => [...document.querySelectorAll('#p .av')].every(i => i.complete));
 
+/* Das Gesprächsfeld verdeckt weder das Kind noch die Figur, mit der es spricht (höchstens 15 %), in den Sätzen und bei den Antworten (A18) */
+async function pruefeVerdeckt(page, groesse) {
+  const quer = groesse[0] > groesse[1];
+  for (const [raum, wer] of [['buchladen', 'buchhaendler'], ['arbeitszimmer', 'tsch']]) {
+    const pos = await page.goto('/index.html').then(() => page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum));
+    await starte(page, groesse, STAND(raum, pos, { zehn_uhr: true }));
+    const par = await page.locator('#sc').getAttribute('preserveAspectRatio');
+    expect(par, 'Ausrichtung der Szene').toBe(quer && groesse[1] <= 430 ? 'xMinYMid meet' : !quer ? 'xMidYMin meet' : 'xMidYMid meet');
+    await page.locator(`#spl [data-id="${wer}"] .treffer`).click();
+    await expect(page.locator('#p .bub')).toHaveCount(1);
+    const verdeckt = () => page.evaluate(w => {
+      const p = document.querySelector('#p').getBoundingClientRect();
+      const teil = b => { const ix = Math.max(0, Math.min(b.right, p.right) - Math.max(b.left, p.left)), iy = Math.max(0, Math.min(b.bottom, p.bottom) - Math.max(b.top, p.top)); return ix * iy / (b.width * b.height); };
+      return { kind: teil(document.querySelector('#heldk image:not(#heldpip)').getBoundingClientRect()), figur: teil(document.querySelector(`#spl [data-id="${w}"] .treffer`).getBoundingClientRect()) };
+    }, wer);
+    let v = await verdeckt();
+    expect(v.kind, `${raum}: Kind in den Sätzen`).toBeLessThanOrEqual(0.15);
+    expect(v.figur, `${raum}: Figur in den Sätzen`).toBeLessThanOrEqual(0.15);
+    while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
+    v = await verdeckt();
+    expect(v.kind, `${raum}: Kind bei den Antworten`).toBeLessThanOrEqual(0.15);
+    expect(v.figur, `${raum}: Figur bei den Antworten`).toBeLessThanOrEqual(0.15);
+    // alle Antworten und „Gespräch beenden“ liegen im Bild und sind mindestens 44 px hoch
+    const k = await page.evaluate(() => [...document.querySelectorAll('#p .opt, #gend')].map(e => { const b = e.getBoundingClientRect(); return { h: b.height, t: b.top, b: b.bottom, l: b.left, r: b.right }; }));
+    for (const b of k) { expect(b.h).toBeGreaterThanOrEqual(44 - 0.5); expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(groesse[0]); expect(b.t).toBeGreaterThanOrEqual(0); }
+  }
+}
+
 for (const [name, groesse] of Object.entries(GROESSEN)) {
   test(`${name}: wer spricht, ist einmal zu sehen: die Raumfigur leuchtet, im Feld das runde Bild, keine große Figur (auch während der Antworten)`, async ({ page }) => {
     const fehler = []; page.on('pageerror', e => fehler.push(e.message));
@@ -86,30 +114,7 @@ for (const [name, groesse] of Object.entries(GROESSEN)) {
   });
 
   test(`${name}: das Gesprächsfeld verdeckt weder das Kind noch die Figur, mit der es spricht (höchstens 15 %), in den Sätzen und bei den Antworten`, async ({ page }) => {
-    const quer = groesse[0] > groesse[1];
-    for (const [raum, wer] of [['buchladen', 'buchhaendler'], ['arbeitszimmer', 'tsch']]) {
-      const pos = await page.goto('/index.html').then(() => page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum));
-      await starte(page, groesse, STAND(raum, pos, { zehn_uhr: true }));
-      const par = await page.locator('#sc').getAttribute('preserveAspectRatio');
-      expect(par, 'Ausrichtung der Szene').toBe(quer && groesse[1] <= 430 ? 'xMinYMid meet' : !quer ? 'xMidYMin meet' : 'xMidYMid meet');
-      await page.locator(`#spl [data-id="${wer}"] .treffer`).click();
-      await expect(page.locator('#p .bub')).toHaveCount(1);
-      const verdeckt = () => page.evaluate(w => {
-        const p = document.querySelector('#p').getBoundingClientRect();
-        const teil = b => { const ix = Math.max(0, Math.min(b.right, p.right) - Math.max(b.left, p.left)), iy = Math.max(0, Math.min(b.bottom, p.bottom) - Math.max(b.top, p.top)); return ix * iy / (b.width * b.height); };
-        return { kind: teil(document.querySelector('#heldk image:not(#heldpip)').getBoundingClientRect()), figur: teil(document.querySelector(`#spl [data-id="${w}"] .treffer`).getBoundingClientRect()) };
-      }, wer);
-      let v = await verdeckt();
-      expect(v.kind, `${raum}: Kind in den Sätzen`).toBeLessThanOrEqual(0.15);
-      expect(v.figur, `${raum}: Figur in den Sätzen`).toBeLessThanOrEqual(0.15);
-      while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
-      v = await verdeckt();
-      expect(v.kind, `${raum}: Kind bei den Antworten`).toBeLessThanOrEqual(0.15);
-      expect(v.figur, `${raum}: Figur bei den Antworten`).toBeLessThanOrEqual(0.15);
-      // alle Antworten und „Gespräch beenden“ liegen im Bild und sind mindestens 44 px hoch
-      const k = await page.evaluate(() => [...document.querySelectorAll('#p .opt, #gend')].map(e => { const b = e.getBoundingClientRect(); return { h: b.height, t: b.top, b: b.bottom, l: b.left, r: b.right }; }));
-      for (const b of k) { expect(b.h).toBeGreaterThanOrEqual(44 - 0.5); expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(groesse[0]); expect(b.t).toBeGreaterThanOrEqual(0); }
-    }
+    await pruefeVerdeckt(page, groesse);
   });
 
   test(`${name}: kein zweites, scharfes Raumbild hinter der Szene`, async ({ page }) => {
@@ -278,5 +283,11 @@ for (const [name, groesse] of Object.entries({ 'iPhone 13 quer': [750, 342], 'iP
     const box = await page.locator('.ov2.legen .mbox').boundingBox();
     expect(box.y + box.height).toBeLessThanOrEqual(groesse[1] + 1);
     expect(fehler).toEqual([]);
+  });
+}
+
+for (const groesse of [[1100, 700], [1000, 560], [1366, 768]]) {
+  test(`großer Bildschirm ${groesse.join('×')}: das Gesprächsfeld verdeckt weder das Kind noch die Figur, mit der es spricht`, async ({ page }) => {
+    await pruefeVerdeckt(page, groesse);
   });
 }

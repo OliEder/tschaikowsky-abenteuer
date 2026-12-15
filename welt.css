@@ -343,3 +343,8 @@
 @media (orientation:portrait){
   .play.welt[data-mode=talk] #p,.play.welt[data-mode=task] #p.gesp{top:auto;bottom:6px;max-height:max(45%,calc(100% - var(--szeneh,0px) - 12px))}
 }
+/* Großer Bildschirm quer (A18): das Gesprächsfeld weicht dem Kind und der sprechenden Figur aus (data-feld: r rechts, l links; ansicht.js feldSeite) */
+@media (orientation:landscape) and (min-height:431px){
+  .play.welt[data-feld=r][data-mode=talk] #p,.play.welt[data-feld=r][data-mode=task] #p.gesp{left:auto;right:8px;transform:none;width:min(600px,50%)!important;min-width:0}
+  .play.welt[data-feld=l][data-mode=talk] #p,.play.welt[data-feld=l][data-mode=task] #p.gesp{left:8px;right:auto;transform:none;width:min(600px,50%)!important;min-width:0}
+}

@@ -267,6 +267,7 @@ function tippstellenSchalter(){
    Steht der Sprecher als Figur im Raum (nicht fort), leuchtet diese Figur (Klasse spricht); spricht Pip, leuchtet Pip neben dem Kind; die Erzählerin hat keine Figur.
    So ist niemand doppelt zu sehen und nichts verdeckt das Kind. Der Sprecher kommt aus der Sprechblase (ihr Bild img/fig/<name>.webp) oder aus den Antworten. */
 function sprecherZeigen(w){
+  feldSeite(w);
   $$('#spl .spricht').forEach(e=>e.classList.remove('spricht'));
   const pip=$('#heldpip');if(pip)pip.classList.remove('spricht');
   if(!w||!FIG[w])return;
@@ -274,6 +275,15 @@ function sprecherZeigen(w){
   const bild='img/fig/'+FIG[w][0]+'.webp';
   const f=$$('#spl .sp.fig:not(.fort)').find(g=>{const i=g.querySelector('image');return i&&i.getAttribute('href')===bild});
   if(f)f.classList.add('spricht')}
+/* Auf großen Bildschirmen im Querformat steht das Gesprächsfeld auf der Seite, auf der weder das Kind noch die sprechende Figur steht (data-feld an .play,
+   welt.css); auf dem Telefon gilt die feste Aufteilung (szeneAusrichten). */
+function feldSeite(w){
+  const play=$('.play.welt'),kind=$('#heldk image:not(#heldpip)'),welt=$('.world');if(!play||!kind||!welt)return;
+  const mitte=e=>{const b=e.getBoundingClientRect();return b.left+b.width/2};
+  const bild=w&&FIG[w]?'img/fig/'+FIG[w][0]+'.webp':null;
+  const fig=bild?$$('#spl .sp.fig:not(.fort)').find(g=>{const i=g.querySelector('image');return i&&i.getAttribute('href')===bild}):null;
+  const xs=[mitte(kind),...(fig?[mitte(fig.querySelector('.treffer')||fig)]:[])],x=xs.reduce((a,b)=>a+b,0)/xs.length,wb=welt.getBoundingClientRect();
+  play.dataset.feld=x<wb.left+wb.width/2?'r':'l'}
 const sprecherVonBlase=()=>{
   const av=$('#p .bub .av, #p .wer .av');if(!av)return null;
   const m=/img\/fig\/([^/.]+)\.webp/.exec(av.getAttribute('src')||'');
