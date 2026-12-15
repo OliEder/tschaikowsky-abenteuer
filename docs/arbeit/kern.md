@@ -1,8 +1,8 @@
 # Strang kern
 
-Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K19 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-15): Aufgaben K1 bis K16e, K18, K19 und K20 sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K20 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
-`npm test`: 760 Tests, 759 grün, 1 `todo` (Summen-Dateien, wartet auf medien), Laufzeit etwa 4 bis 4,5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 5378 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
+`npm test`: 841 Tests, 839 grün, 2 `todo` (Summen-Dateien und Klangfassungen der Klangwerkstatt, beide warten auf medien), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 3250 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
 ## Erledigt
 - **K5** Reaktionen mit Zustand (`reaktionen` als Objekte, `sonst`, `wissen`, `verweis`, `wenn`/`nicht`, `gelernt:`/`geklaert:`, `gelesen()`, Rätsel mit `klaert`).
@@ -30,13 +30,18 @@ Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (
   (geprüft über `extra.drinnen`, `texteDrinnen`). K19c Raumfeld `massstab` (0.6 bis 2.2), gemessene Werte je Raum, Eingänge in Büro und Arbeitszimmer verschoben.
   K19d alle x-Werte von `raeume.js` (Orte, Flächen, Wege, Eingänge, Karte) auf den gezeigten Bildausschnitt umgerechnet, x = (Pixel − 640)/7,14 + 80
   (Entscheidung des Auftraggebers: die Abbildung der Ansicht mit `slice` gilt), jeder Ort an Kontrollbildern geprüft, Wege und Eingänge so, dass die Figur ganz im Bild steht.
+- **K20** Nach dem Spieltest (Entwurf 2026-12-15, Abschnitte „Das Blatt bei Tschaikowski“ und „Gegenstände ansehen und Blätter selbst zusammensetzen“):
+  Teil A: Notenpult als Rätselart `benennen` (summen, vorspielen, benennen; `WELT.pult`, `WELT.benenne`), Umleitung `leitet` (Pult mit ganzem Blatt führt in Tschaikowskis Knoten `gefunden`),
+  `nennt` an Hören-Orten (die Namen kommen von Drehorgelspieler, Schildchen an der Spieluhr, Buchhändler), Klavier ohne Sperre (Reaktionen mit `immer`, `spielt`), `klang` im Katalog,
+  `migriere` für gespieltes Klavier, Blatt auf dem Pult und gehörte Melodien. Teil B: Blatt aus Stücken (`stuecke` an einer Kombination, `zusammensetzen`, `auslage`, `lageRichtig`, `loesung`),
+  Ansicht der Gegenstände (`GEGENSTAENDE[..].ansehen`, `WELT.gegenstand`).
 - **K16e** Texte nach der Dramaturgie-Prüfung (D1 bis D10, Pips Motiv in der Szene): Tipps ohne „Wand“, Tipps im Notizbuch mit Quelle, Hälften in jeder Reihenfolge stimmig, Anfangsszene ohne Durchlaufknoten `bitte`, vier bis fünf Leerklicks je Raum, neun raumneutrale Sätze für Pips Warten. Alle neuen Texte sind Entwürfe ohne Aufnahme (`fertig:false`).
 
 ## Kosten und Messwerte
-- Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
+- Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). K20 3250 (das Pult braucht keine drei Melodien mehr, `kennt:` hängt an `gehoert:`, das Zusammensetzen ist ein Zug wie die Kombination). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
 - Laufzeit `npm test`: K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
-- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`). Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
-- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft).
+- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`); K20 839 (dazu 2 `todo`). Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
+- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu).
 
 ## Nächster Schritt
 1. **Akte 2 bis 4** nach dem Drehbuch-Gerüst (`docs/superpowers/specs/`), je Akt ein eigener Suchlauf mit eigenem Start und Ziel; vorher prüfen, dass jede neue Flagge wirklich in einer Bedingung stehen muss (sonst `verweis` am Knoten).
@@ -45,7 +50,11 @@ Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (
 4. **Instrumentensammlung und Reiter Orchester:** weitere Instrumente als Funde (Gespräch, Laden, Tür), Daten in `KATALOG.instrumente` (die Bilder liegen in `img/instrumente/`).
 5. **Celesta-Aufgabe** (Hauptpfad Akt 3): Rätselart „zusammensetzen“ mit Teilen und Plätzen, dazu Rätselart „Die andere Hälfte“, verwehtes Blatt, Pools allgemeiner Antworten je Art.
 6. Offene Frage an den Auftraggeber: Das Zahlenschloss ist eher zu leicht (Prüfung D11, nicht geändert).
-7. Anlaufstelle für die späteren Blätter: je Blatt eine Flagge `tsch_blatt<n>`, eine Antwort „Ich habe etwas gefunden!“ mit eigener Bedingung (Fund des Blatts) und `nicht:['tsch_blatt<n>']`, ein Rätsel, das die Flagge braucht. Pro Knoten höchstens vier Antworten: `hallo` und `wieder` sind voll, weitere Fundantworten brauchen einen eigenen Startknoten oder einen Zwischenknoten.
+7. Muster für Blatt 2 bis 8 (K20): je Blatt eine Kombination mit `stuecke` (zwei bis vier, Takte der Katalog-Melodie, `flagge:'blatt<n>_ganz'`), eine Flagge `tsch_blatt<n>`
+   aus Tschaikowskis Gespräch (eigener Startknoten oder Zwischenknoten mit „Ich habe etwas gefunden!“, `hallo` und `wieder` haben schon vier Antworten), ein Rätsel
+   `benennen` am Pult (braucht `tsch_blatt<n>`, `leitet` mit `wenn:['blatt<n>_ganz']`, `nicht:['tsch_blatt<n>']`, `flagge:'blatt<n>_benannt'`, `blatt:'b<n>'`)
+   und ein Hören-Ort mit `nennt:true` für die Melodie. Liegen mehrere Blätter auf einem Pult, braucht das Pult je Blatt einen eigenen Ort oder die Rätsel nacheinander
+   (`zeige` mit der Flagge des vorigen Blatts); das ist noch offen.
 
 ## Blockiert durch
 - **Sprecher B und D in `app.js` und `data.js`:** `FIG` (`app.js`) und `WHO` (`data.js`) kennen nur E, T, P, K. Buchhändler (B) und Drehorgelspieler (D) sprechen in `raeume.js`; ohne Eintrag fehlen Bild und Name in der Sprechblase. Gemeinsame Dateien, nur der Auftraggeber oder die Integration Z.
@@ -75,6 +84,40 @@ Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
 
+**K20, Schnittstellen für A17 (Ablauf am Notenpult, Ansicht der Gegenstände, Zusammensetzen). Alles DOM-frei in `welt.js`, `KAT` ist `KATALOG`:**
+- **Pult, Einstieg:** Tipp aufs Notenpult wie bisher mit `WELT.ausloesen(z,R,'notenpult')`. Ergebnis:
+  `{art:'gespraech',ort:'tsch',knoten:'gefunden',von:'notenpult'}` (ganzes Blatt, noch nicht gezeigt: das Gespräch mit dem Ort `r.ort` führen, Tschaikowski steht ja im Raum),
+  `{art:'gesperrt',sperrgrund}` (kein ganzes Blatt) oder `{art:'raetsel',raetsel,ort:'notenpult'}` (gezeigt) oder `{art:'leer'}` (schon benannt).
+- **Pult, Schritte:** `const p=WELT.pult(z,R,'notenpult',KAT)` liefert
+  `{art:'pult',ort,melodie,nachhoeren,geloest,summen:{lines,klang},vorspielen:{lines,klang},frage:{lines,optionen:[{id,text}]},noten:{takt,noten}}`.
+  Ablauf: `summen.lines` sprechen, `summen.klang` abspielen (Summen-Fassung; `null`: bisheriger Klang `audio/<summen>.mp3`), Notenbild aus `noten` zeigen;
+  dann `vorspielen.lines`, `vorspielen.klang` (Klavier-Fassung; `null`: `audio/<ausschnitt>.mp3`); dann `frage.lines` und die Knöpfe `frage.optionen`
+  (Namen, die das Kind kennt, in Katalogreihenfolge, dann `nochmal`, `spaeter`). `nachhoeren:true`: Das Notizbuch darf während der Frage Melodien abspielen.
+- **Pult, Antwort:** `WELT.benenne(z,R,'notenpult',KAT,id)` liefert
+  `{art:'nochmal',lines,klang}` (sprechen, Klavier-Fassung noch einmal, Frage wieder zeigen),
+  `{art:'spaeter',lines}` (sprechen, Ablauf schließen; das Blatt bleibt auf dem Pult, nächster Tipp beginnt wieder mit `pult`),
+  `{art:'falsch',vergleich,klang,lines}` (die Klavier-Fassung des genannten Stücks spielen, `lines` sprechen, Frage wieder zeigen, kein Tadel),
+  `{art:'richtig',lines,blatt,wissen}` (sprechen, danach `WELT.gelesen(z,wissen)`; Blatt `b1` liegt jetzt in `z.blaetter`, Ziel erreicht),
+  `{art:'ungueltig'}`, `{art:'gesperrt'}` oder `{art:'leer'}` (nichts tun). Nach jeder Antwort speichern.
+- **Klavier:** Tipp wie ein Ort mit Reaktionen; trägt das Ergebnis `spielt:'walzer'`, nach den Zeilen `KAT.melodien.walzer.klang.klavier` spielen.
+- **Klänge:** `KAT.melodien[id].klang` mit `summen`, `klavier`, `spieluhr` (Pfade unter `audio/stuecke/`, liefert medien). Fehlt eine Datei, den bisherigen Klang nehmen.
+- **Gegenstand ansehen:** `WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KAT,id)` liefert `null` (Stadtplan: draußen die Karte, sonst `karteDrinnen`) oder
+  `{art:'gegenstand',id,name,e,lines,noten,summen}`; `noten` ist `null` oder `{melodie,takt,takte:[von,bis],noten,schluessel,taktangabe,schluss,riss:{links,rechts}}`
+  (Notenbild mit Schlüssel, Taktangabe, Schlussstrich und Risskanten); `summen` ist die Melodie-id, sobald der Knopf „Summen“ erscheinen soll (sonst `null`).
+- **Zusammensetzen:** Tippt das Kind zwei Stücke an, liefert `WELT.kombinieren` `{ok:false,zusammensetzen:'b1',vollstaendig}`; bei `vollstaendig:true` das Rätsel öffnen
+  (sonst sagen, dass noch ein Stück fehlt). `WELT.auslage(KOMBI,'b1',Math.random)` gibt die Ausgangslage `[{gegenstand,drehung}]` von links nach rechts (nie gelöst),
+  `WELT.teile(k)` die Stücke, `GEGENSTAENDE`/`WELT.gegenstand` je Stück das Notenbild. Das Kind ordnet und dreht (0 oder 180); bei jeder Änderung
+  `WELT.lageRichtig(KOMBI,'b1',lage)` prüfen, bei `true` `WELT.zusammensetzen(z,KOMBI,'b1',lage)` (`{ok:true,ergibt,lines}`: sprechen, speichern). Die Lage nicht speichern.
+  Pips Hilfe kommt wie bisher über `WELT.hinweis` (die Reihe der Kombination, sobald alle Stücke in der Tasche sind).
+- **Beispiel:** Blatt zusammengesetzt → Tipp aufs Pult → Gespräch `tsch.gefunden` („Leg es auf das Notenpult …“, Antwort „Gern!“ setzt `tsch_blatt1`) → Tipp aufs Pult →
+  `pult`: summen, vorspielen, Frage [Marsch, Bitte noch einmal vorspielen., Ich weiß es noch nicht.] → „Marsch“ → `falsch` (Marsch zum Vergleich) → „Ich weiß es noch nicht.“ →
+  `spaeter` → Spieluhr im Büro („Blumenwalzer“, `kennt:walzer`) → zurück, Tipp aufs Pult → Frage [Marsch, Blumenwalzer, …] → „Blumenwalzer“ → `richtig` (Lob, `blatt1`, Blatt 1 auf dem Pult).
+- **Weggefallen:** Rätsel `passt` am Klavier (die Art bleibt in `pruefung.js` erlaubt), `klavier_gespielt` (nur noch in `migriere`), Kombinieren der Hälften durch Antippen.
+
+**Strang medien (K20):** Klangfassungen aus der Klangwerkstatt nach `audio/stuecke/<melodie>/`: `marsch-summen-1-16.mp3`, `marsch-klavier-1-16.mp3`, `marsch-spieluhr-1-16.mp3`,
+`walzer-summen-38-60.mp3`, `walzer-klavier-34-60.mp3`, `walzer-spieluhr-38-60.mp3`, `zuckerfee-summen-5-16.mp3`, `zuckerfee-klavier-1-16.mp3`, `zuckerfee-spieluhr-5-16.mp3`
+(Quelle `craft-out/klangwerkstatt/audio/stuecke/`, Herkunft und Lizenzen der Klänge in `index.json` dort; bis dahin steht der Test auf `todo`).
+
 **Strang medien (K19d):** Im gezeigten Ausschnitt abgeschnitten: die rechte Tür im Büro (etwa zur Hälfte, Klinke sichtbar, reicht zum Tippen), die linke Tür im Arbeitszimmer samt Treppe (nur etwa 6 Einheiten sichtbar; der Ausgang liegt auf der Stufe, Wunsch: Bild so beschneiden oder neu erzeugen, dass Tür und Stufe sichtbar sind), die blaue Tür rechts im Foyer (etwa zur Hälfte, reicht vorerst).
 
 **Strang medien:** Summen-Dateien `audio/mel/marsch-summen.mp3`, `walzer-summen.mp3`, `zuckerfee-summen.mp3`. Szenenbilder müssen zeigen, was die Tippstellen versprechen (Tür im Büro rechts, Papierkorb unten links, Notenpult am Klavier, Musikdose auf dem Regal im Buchladen). Aufnahmen der Texte erst nach Freigabe (`fertig:true`).
@@ -98,5 +141,6 @@ Stand (2026-12-15): Aufgaben K1 bis K16e, K18 und K19 sind erledigt. K1 bis K4 (
   Vor dem Buchladen (Weg 657 px): Tür 300 px (2,1 m) → 143, Klinke 198 px über dem Boden → 189, Aufsteller 210 px (1,1 m) → 191. Klinke und Aufsteller sind groß gezeichnet; die Tür neben dem Weg entscheidet mit (Kind etwa zwei Drittel der Tür): 1.05.
   Buchladen (Weg 657 px): Theke 110 px (0,95 m) → 116, Tür 285 px (2,1 m) → 136, Klinke 120 px → 114; Mittel 122 → 23,5 E → 0.8.
 - Lagen K19d: Kontrollbilder je Raum und Karte im Scratchpad (`k19d/<raum>-vorher.jpg`, `-umgerechnet.jpg`, `-nachher.jpg`, Skript `bild.py`, Umrechnung `umrechnen.py`). Bei neuen Orten erst das Kontrollbild ansehen, dann eintragen.
+- K20: Wer `kennt:` an einen Gesprächszweig hängt, macht die Antwort am Pult zu einem Gesprächsergebnis; die Namen gehören an die Hören-Orte (`nennt`). Ein neues Rätsel `benennen` braucht einen Hören-Ort mit `nennt` für seine Lösung (prüft `pruefung.js`).
 - Mutationsläufe mit genau dem Befehl aus `package.json` (`node tests/check.js && node --test "tests/*.test.js"`) und einem Kontrolllauf ohne Mutation: `node --test tests/` scheitert in dieser Node-Version an sich und zählte jede Mutation als getötet.
 - Die Spieleliste `SPIELE` in `pruefung.js` wird gegen `GAMES` in `app.js` getestet. `art` fehlt mit Absicht.

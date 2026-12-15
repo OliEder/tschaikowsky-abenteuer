@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const PRUEFUNG=require('../pruefung.js');
 const WELT=require('../welt.js');
 const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,START,ZIEL}=require('../raeume.js');
-const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN};
+const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN,gegenstaende:GEGENSTAENDE};
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
 const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
@@ -33,12 +33,11 @@ test('Die kennt:-Antworten sind im Suchlauf erreichbar, jede Melodie lässt sich
   assert.equal(r.loesbar,true,'nicht alle kennt:-Flaggen erreichbar');
 });
 
-test('Zu jeder Melodie gibt es eine Antwort, die kennt:<id> setzt, und gehoert:<id> kommt von einem Hören-Ort',()=>{
-  const gesetzt=new Set(alleOrte().flatMap(([,o])=>antworten(o).flatMap(a=>a.setzt||[])));
-  const hoeren=alleOrte().filter(([,o])=>o.art==='hoeren').map(([,o])=>o.melodie);
+test('Zu jeder Melodie gibt es genau einen Hören-Ort, der sie spielt und ihren Namen nennt (gehoert und kennt)',()=>{
+  const hoeren=alleOrte().filter(([,o])=>o.art==='hoeren');
   for(const id of Object.keys(KATALOG.melodien)){
-    assert.ok(gesetzt.has('kennt:'+id),'keine Antwort setzt kennt:'+id);
-    assert.ok(hoeren.includes(id),'kein Hören-Ort für '+id);
+    const h=hoeren.filter(([,o])=>o.melodie===id);
+    assert.equal(h.length,1,'Hören-Orte für '+id);assert.equal(h[0][1].nennt,true,id);
   }
 });
 
@@ -46,7 +45,7 @@ test('Jedes Wissen des Katalogs kommt vor, und jedes vorkommende Wissen steht im
   const benutzt=new Set(alleOrte().flatMap(([,o])=>[
     ...(o.reaktionen||[]).filter(r=>!Array.isArray(r)).map(r=>r.wissen),
     ...knoten(o).map(n=>n.wissen),
-    ...(o.art==='versteck'&&['wissen','tipp'].includes(o.lohn.art)?[o.lohn.id]:[])].filter(Boolean)));
+    ...(o.art==='versteck'&&['wissen','tipp'].includes(o.lohn.art)?[o.lohn.id]:[]),(o.raetsel||{}).wissen].filter(Boolean)));
   for(const id of Object.keys(KATALOG.wissen))assert.ok(benutzt.has(id),'Wissen ohne Ort: '+id);
   for(const id of benutzt)assert.ok(KATALOG.wissen[id],'Wissen nicht im Katalog: '+id);
 });
@@ -114,13 +113,12 @@ test('Alle drei Darstellungen von Ausgängen kommen vor',()=>{
 test('Jeder Gegenstand, den ein Ort oder eine Kombination liefert oder verlangt, hat einen Namen und ein Zeichen',()=>{
   const ids=new Set();
   for(const r of Object.values(RAEUME))for(const o of r.orte){if(o.gibt)ids.add(o.gibt);if(o.mit)ids.add(o.mit);for(const a of antworten(o))if(a.gibt)ids.add(a.gibt)}
-  for(const k of KOMBI){ids.add(k.a);ids.add(k.b);ids.add(k.ergibt)}
+  for(const k of KOMBI){for(const t of WELT.teile(k))ids.add(t);ids.add(k.ergibt)}
   for(const i of ids)assert.ok(GEGENSTAENDE[i]&&GEGENSTAENDE[i].name&&GEGENSTAENDE[i].e,'Gegenstand ohne Eintrag: '+i);
 });
 
-test('Das Klavier verlangt alle drei gehörten Stücke und den Besuch bei Tschaikowski, jedes Stück hat einen Hören-Ort',()=>{
-  const klavier=RAEUME.arbeitszimmer.orte.find(o=>o.id==='klavier');
-  assert.deepEqual([...klavier.braucht].sort(),['gehoert:marsch','gehoert:walzer','gehoert:zuckerfee','tsch_blatt1']);
+test('Das Notenpult verlangt nur den Besuch bei Tschaikowski (kein gehörtes Stück), jedes Stück hat einen Hören-Ort',()=>{
+  assert.deepEqual(ort('arbeitszimmer','notenpult').braucht,['tsch_blatt1']);
   const hoeren=Object.values(RAEUME).flatMap(x=>x.orte.filter(o=>o.art==='hoeren').map(o=>o.melodie));
   assert.deepEqual(hoeren.sort(),['marsch','walzer','zuckerfee']);
 });
@@ -154,9 +152,9 @@ test('Die Anfänge der drei Melodien (erste drei Töne) sind paarweise verschied
   assert.equal(new Set(anfang).size,anfang.length,'gleiche Anfänge: '+anfang.join(' | '));
 });
 
-test('Die Sperre am Klavier zählt ihre Bedingungen nicht auf, der Hinweis Stufe 1 der Kombination ist nur ein Anstoß',()=>{
-  const g=ort('arbeitszimmer','klavier').sperrgrund;
-  assert.ok(!/Notenblatt|Melodie|gehört/.test(g),'sperrgrund verrät die Bedingungen: '+g);
+test('Der Sperrgrund am Notenpult sagt, was fehlt (K20); der Hinweis Stufe 1 der Kombination ist nur ein Anstoß',()=>{
+  const g=ort('arbeitszimmer','notenpult').sperrgrund;
+  assert.ok(/ganzes Notenblatt/.test(g)&&!/Zeit|reif/.test(g),'sperrgrund: '+g);
   assert.ok(!/Hälfte|passen|zusammen/.test(KOMBI[0].hinweise[0]),'Stufe 1 ist zu deutlich: '+KOMBI[0].hinweise[0]);
 });
 
@@ -257,6 +255,7 @@ const ohneGespraeche=(R,anlauf=true)=>{
   for(const[rid,r]of Object.entries(R))r.orte=r.orte.filter(o=>o.art!=='gespraech'||o.id==='tsch_anfang'||(anlauf&&rid+'.'+o.id==='arbeitszimmer.tsch'));
   const t=R.arbeitszimmer.orte.find(o=>o.id==='tsch');
   if(t)for(const n of Object.values(t.knoten))n.optionen=n.optionen.filter(a=>a.ende||a.weiter==='gefunden');
+  for(const[,r]of Object.entries(R))for(const o of r.orte)if(o.leitet&&!r.orte.some(x=>x.id===o.leitet.ort))delete o.leitet; // ohne das Gespräch keine Umleitung dorthin
   return R};
 const loesbarOhne=(f,n)=>{const R=ohneGespraeche(kopie(RAEUME)),K=kopie(KOMBI);f(R,K);return lauf('ohne:'+n,R,K,ZIEL).loesbar};
 test('Ohne eine der Quellen ist das Ziel nicht erreichbar',()=>{
@@ -265,28 +264,27 @@ test('Ohne eine der Quellen ist das Ziel nicht erreichbar',()=>{
   assert.equal(loesbarOhne(R=>{delete R.markt.orte.find(o=>o.id==='stand').gibt},'blatt_a'),false,'ohne oberes Blatt');
   assert.equal(loesbarOhne(R=>{delete R.buero.orte.find(o=>o.id==='papierkorb').gibt},'blatt_b'),false,'ohne unteres Blatt');
   assert.equal(loesbarOhne((R,K)=>{K.length=0},'kombi'),false,'ohne Kombination');
-  assert.equal(loesbarOhne(R=>{delete R.arbeitszimmer.orte.find(o=>o.id==='klavier').flagge},'klavier'),false,'ohne gespieltes Klavier');
+  assert.equal(loesbarOhne(R=>{delete R.arbeitszimmer.orte.find(o=>o.id==='notenpult').blatt},'pultblatt'),false,'ohne Blatt auf dem Pult');
+  assert.equal(loesbarOhne(R=>{R.buero.orte.find(o=>o.id==='spieluhr').nennt=false},'spieluhrname'),false,'ohne den Namen an der Spieluhr');
   assert.equal(loesbarOhne(R=>{R.buero.orte.find(o=>o.id==='tuer').ziel=['buero','tuer']},'tuer'),false,'Tür führt nicht ins Arbeitszimmer');
   assert.equal(loesbarOhne(R=>{delete R.markt.orte.find(o=>o.id==='stand').flagge},'zehn_uhr'),false,'ohne die Turmuhr bleibt das Büro zu');
   assert.equal(loesbarOhne((R,K)=>{delete K[0].flagge},'blatt_ganz'),false,'ohne das ganze Blatt gibt es nichts zu zeigen');
-  assert.equal(loesbarOhne(R=>{R.arbeitszimmer.orte=R.arbeitszimmer.orte.filter(o=>o.id!=='tsch')},'tsch'),false,'ohne Tschaikowski öffnet sich das Klavier nicht');
+  assert.equal(loesbarOhne(R=>{R.arbeitszimmer.orte=R.arbeitszimmer.orte.filter(o=>o.id!=='tsch');delete R.arbeitszimmer.orte.find(o=>o.id==='notenpult').leitet},'tsch'),false,'ohne Tschaikowski öffnet sich das Pult nicht');
 });
 
 test('Die Bedingungen der Hauptsperren stehen fest',()=>{
-  const tuer=ort('buero','tuer'),klavier=ort('arbeitszimmer','klavier'),pult=ort('arbeitszimmer','notenpult'),schublade=ort('buero','schublade');
+  const tuer=ort('buero','tuer'),pult=ort('arbeitszimmer','notenpult'),schublade=ort('buero','schublade');
   assert.equal(tuer.mit,'schluessel');
   assert.deepEqual(tuer.ziel,['arbeitszimmer','tuer']);
   assert.equal(schublade.raetsel.code!==undefined,true);
   assert.equal(schublade.gibt,'schluessel');
-  assert.equal(klavier.mit,'notenblatt');
-  assert.equal(klavier.flagge,'klavier_gespielt');
-  assert.equal(klavier.raetsel.passt,'walzer');
-  assert.equal(pult.mit,'notenblatt');
-  assert.deepEqual(pult.braucht,['klavier_gespielt']);
+  assert.equal(pult.raetsel.benennen,'walzer');
+  assert.equal(pult.flagge,'blatt1_benannt');
+  assert.deepEqual(pult.braucht,['tsch_blatt1']);
   assert.equal(pult.blatt,'b1');
   assert.equal(KOMBI[0].ergibt,'notenblatt');
   assert.equal(KOMBI[0].flagge,'blatt_ganz');
-  assert.ok(klavier.braucht.includes('tsch_blatt1'));
+  assert.equal(ort('arbeitszimmer','klavier').art,'ansehen','das Klavier sperrt nichts mehr');
   assert.deepEqual(ort('foyer','buerotuer').braucht,['pip_da','zehn_uhr']);
   assert.equal(ort('markt','stand').flagge,'zehn_uhr');
 });
@@ -538,18 +536,21 @@ const szeneSchluss=o=>{const gabe=antworten(o).find(a=>(a.setzt||[]).includes('h
    Außerhalb des Foyers gilt das ganze Vorwissen (aus dem Foyer kommt man nur mit pip_da), im Foyer nur an Orten mit zeige:{wenn:['pip_da']}.
    Pips Hinweise und Sätze beim Warten erscheinen erst ab pip_da (der Pip-Knopf, Ansicht). Die Anfangsszene gilt Knoten für Knoten (SZENE_LEHRT).
    im:<raum> heißt: die Zeile fällt in diesem Raum (wer dort steht, sieht seine Menschen); allgemeine Leerklicks und Pips Warten fallen überall. */
-const zeilenMitWissen=(R=RAEUME,L=LEER,W=PIP_WARTE,D=KARTE_DRINNEN)=>{
+const zeilenMitWissen=(R=RAEUME,L=LEER,W=PIP_WARTE,D=KARTE_DRINNEN,G=GEGENSTAENDE)=>{
   const aus=[],nimm=(wo,zl,G,lehrt=[],schluss=abschluss)=>{for(const t of zl||[])aus.push({wo,t,G:schluss(G),lehrt})};
   for(const[rid,r]of Object.entries(R))for(const o of r.orte){
     const wo=rid+'.'+o.id,im='im:'+rid;
     if(rid==='foyer'&&o.id==='tsch_anfang'){const sl=szeneSchluss(o),G=garantiert(o,[im],SZENE_LEHRT,sl);
       for(const[kid,n]of Object.entries(o.knoten))nimm(wo+':'+kid,n.lines,G[kid]||[],[n.wissen].filter(Boolean),sl);
       continue}
-    const basis=[im,...(rid!=='foyer'||((o.zeige||{}).wenn||[]).includes('pip_da')?SZENE:[]),...((o.zeige||{}).wenn||[])],mit=[...basis,...(o.braucht||[])];
+    const basis=[im,...(rid!=='foyer'||((o.zeige||{}).wenn||[]).includes('pip_da')?SZENE:[]),...((o.zeige||{}).wenn||[])],mit=[...basis,...(o.braucht||[]),...(o.art==='hoeren'&&o.nennt?['kennt:'+o.melodie]:[])]; // ein Hören-Ort mit nennt lehrt den Namen selbst
     nimm(wo,[o.sperrgrund],basis);nimm(wo,o.hinweise,[...basis,'pip_da']);
     if(o.irre)nimm(wo,[o.irre.text,o.irre.gestaendnis],[...basis,'pip_da']);
     nimm(wo,o.lines,mit,o.art==='versteck'?[o.lohn.id]:[]);
-    nimm(wo,o.nach,[...mit,...(o.raetsel&&o.raetsel.passt?['kennt:'+o.raetsel.passt]:[])]);
+    nimm(wo,o.nach,[...mit,...(o.raetsel&&(o.raetsel.passt||o.raetsel.benennen)?['kennt:'+(o.raetsel.passt||o.raetsel.benennen)]:[])]);
+    if(o.raetsel&&o.raetsel.benennen){const q=o.raetsel; // Zeilen am Pult; ein Vergleich kommt nur nach einer Antwort, deren Namen das Kind kennt
+      nimm(wo,[...q.summen,...q.vorspielen,...q.frage,...q.nochmal.lines,...q.spaeter.lines,...(q.falsch||[])],mit);
+      for(const[m,l]of Object.entries(q.vergleich||{}))nimm(wo+':'+m,l,[...mit,'kennt:'+m])}
     if(o.raetsel)nimm(wo,[o.raetsel.why,o.raetsel.intro].filter(Boolean),mit);
     for(const r of(o.reaktionen||[]).filter(r=>!Array.isArray(r))){nimm(wo+':'+r.id,r.lines,[...mit,...(r.wenn||[])],[r.wissen].filter(Boolean));nimm(wo+':'+r.id,r.verweis,[...mit,...(r.wenn||[]),'gelernt:'+r.wissen])}
     nimm(wo,(o.sonst||[]).flat(),mit);
@@ -557,6 +558,7 @@ const zeilenMitWissen=(R=RAEUME,L=LEER,W=PIP_WARTE,D=KARTE_DRINNEN)=>{
   for(const[k,v]of Object.entries(L))for(const a of v)for(const t of a)nimm('LEER.'+k,[t],[...(/^P\|/.test(t)?['pip_da']:k!=='foyer'&&k!=='allgemein'?SZENE:[]),...(k==='allgemein'?[]:['im:'+k])]);
   nimm('PIP_WARTE',W,['pip_da']);
   for(const t of D)nimm('KARTE_DRINNEN',[t],['hat_karte',...(/^P\|/.test(t)?['pip_da']:[])]); // nur wer den Stadtplan hat, tippt ihn an; Pip erst ab pip_da
+  for(const[id,g]of Object.entries(G))nimm('GEGENSTAENDE.'+id,g.ansehen,SZENE); // Gegenstände hat das Kind erst nach der Anfangsszene
   return aus};
 /* Was eine Zeile voraussetzt: [Muster, Flagge, Wissen, das die Zeile selbst lehren darf] */
 const VORAUS=[[/^P\|/,'pip_da'],[/\bPip\b/,'pip_da'],[/Tschaikowski/,'kennt_tsch'],[/Notizbuch|aufgeschrieben|schreibst dir/,'nb_da'],[/Mäusekönig/,'blatt_geklaut'],[/Stadtplan/,'hat_karte'],[/Ballett/,'kennt_ballett'],
@@ -595,6 +597,7 @@ test('Reihenfolge des Wissens: die Prüfung selbst erkennt Zeilen, die zu früh 
   mit((R,L,W)=>{W.push('P|Frag den Drehorgelspieler!')},'PIP_WARTE braucht im:markt');
   mit((R,L)=>{L.foyer.push(['E|Pip huscht vorbei.'])},'LEER.foyer braucht pip_da');
   {const D=[...KARTE_DRINNEN,'E|Frag Tschaikowski.'];assert.ok(fehlerWissen(RAEUME,LEER,PIP_WARTE,D).some(m=>m.startsWith('KARTE_DRINNEN braucht kennt_tsch')))}
+  {const G=kopie(GEGENSTAENDE);G.schluessel.ansehen=['E|Der Gehilfe hat ihn versteckt.'];assert.ok(fehlerWissen(RAEUME,LEER,PIP_WARTE,KARTE_DRINNEN,G).some(m=>m.startsWith('GEGENSTAENDE.schluessel braucht gelernt:tipp_gehilfe')))}
 });
 
 test('Pip stellt sich nur in der Anfangsszene vor; der Hebel am Markt ist ein Spaß ohne Fortschritt',()=>{
@@ -657,7 +660,7 @@ test('Pip wartet: mindestens sechs freundliche Sätze, nur Pip, ohne etwas zu ve
   assert.ok(PIP_WARTE.some(t=>/umgesehen|umsehen|schau dich/i.test(t))&&PIP_WARTE.some(t=>/geredet|frag/i.test(t)),'Pip stupst zum Umsehen und zum Fragen');
 });
 
-const ZUSTAENDE=5378; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
+const ZUSTAENDE=3250; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
 test('Die Zustandszahl des Suchlaufs ändert sich durch Pips Warten nicht (der Suchlauf kennt hinweis nicht)',()=>{
   assert.equal(hauptlauf().zustaende,ZUSTAENDE);
 });
@@ -685,12 +688,10 @@ test('Hinweisreihen: Stufe 3 verweist auf einen anderen Ort oder Menschen und ne
   assert.ok(/Markt/.test(s3('buero','schublade'))&&!/Kalender|Wand|Jahr|\d/.test(reihe('buero','schublade').join(' ')),'Schublade: '+reihe('buero','schublade').join(' | '));
   assert.ok(/Drehorgel/.test(s3('markt','stand')),'Marktstand: der Drehorgelspieler hat etwas gesehen');
   assert.ok(!/rechts|Stand rechts/.test(s3('markt','stand')));
-  assert.ok(/Markt/.test(s3('arbeitszimmer','klavier'))&&/Buchladen/.test(s3('arbeitszimmer','klavier')),'Klavier: Verweis auf die Melodien der Stadt');
-  assert.ok(/Zeig Tschaikowski, was du gefunden hast/.test(s3('arbeitszimmer','klavier')),'Klavier: Verweis auf die Anlaufstelle');
+  assert.ok(/Büro nebenan/.test(s3('arbeitszimmer','notenpult')),'Notenpult: Verweis auf die Spieluhr im Büro, ohne sie zu nennen');
   assert.ok(/Weihnachtsmarkt|Markt/.test(s3('foyer','buerotuer'))&&!/Stand|Notenblatt/.test(reihe('foyer','buerotuer').join(' ')),'Bürotür: Verweis auf den Markt, nicht auf die Lösung');
   assert.ok(!/Papierkorb|unten links/.test(reihe('buero','papierkorb').join(' ')),'Papierkorb nicht nennen');
   assert.ok(/Schublade/.test(s3('buero','tuer'))&&!/Leiste/.test(s3('buero','tuer')),'Bürotür: Verweis auf die Schublade');
-  assert.ok(/Tschaikowski/.test(s3('arbeitszimmer','notenpult'))&&!/Leiste/.test(s3('arbeitszimmer','notenpult')),'Notenpult: Verweis auf Tschaikowski');
   assert.ok(/Stadtplan/.test(s3('markt','wegweiser')));
   assert.ok(!/Papierkorb|unten links/.test(KOMBI[0].hinweise.join(' ')));
 });
@@ -704,12 +705,13 @@ test('Hinweisreihen: der Drehorgelspieler hat das Blatt wirklich gesehen (Pips V
 });
 
 /* ---- Hilfe darf nicht blockieren; alte Spielstände ---- */
-test('Die Kombination der Hälften ist von der Sperre ausgenommen: wer beide Hälften hat, bekommt die Bedienhilfe der Stufe 3 ohne neue Handlung',()=>{
+test('Die Hilfe zum Zusammensetzen ist von der Sperre ausgenommen: wer beide Hälften hat, bekommt alle drei Stufen ohne neue Handlung',()=>{
   assert.equal(KOMBI[0].ohneAufwand,true);
   const z=WELT.neu(RAEUME,START);z.flaggen.pip_da=true;z.raum='buero';z.tasche=['karte','blatt_a','blatt_b'];
   const t=Array.from({length:4},()=>WELT.hinweis(z,RAEUME,KOMBI,()=>0.5,PIP_WARTE).text);
   assert.deepEqual(t,[...KOMBI[0].hinweise,KOMBI[0].hinweise[2]]);
-  assert.ok(/Leiste/.test(KOMBI[0].hinweise[2]),'Stufe 3 ist die Bedienhilfe');
+  assert.equal(KOMBI[0].hinweise[0],'P|Wo fängt man beim Lesen an?');
+  assert.match(KOMBI[0].hinweise[2],/^P\|Such das Stück mit dem geschwungenen Schlüssel/,'Stufe 3 zeigt aufs richtige Stück, ohne die Lösung zu legen');
 });
 
 /* Ein Stand im Büro, der alles erkundet hat: jeder Ort aller Räume angetippt, jeder Raum betreten, alles Wissen gelesen; nur das Schloss ist offen */
@@ -739,14 +741,19 @@ test('migriere setzt genau das, was die Anfangsszene setzt, lehrt und gibt, dazu
   assert.deepEqual(m.tasche,a.filter(x=>x.gibt).map(x=>x.gibt));
   assert.deepEqual(Object.keys(m.flaggen).sort(),[...SZENE,'gelernt:anfang','zehn_uhr'].sort());
 });
-test('migriere passt zum Inhalt: der Fund, der zehn_uhr setzt, das Blatt, das blatt_ganz setzt, und die Flagge, die das Klavier braucht',()=>{
+test('migriere passt zum Inhalt: der Fund, der zehn_uhr setzt, das Blatt, das blatt_ganz setzt, das Pult und seine Flaggen',()=>{
   const k16=WELT.migriere({raum:'foyer',pos:[24,88],tasche:['karte','blatt_a'],flaggen:Object.fromEntries(SZENE.map(f=>[f,true])),erledigt:{'markt.stand':true},blaetter:[],stufe:{}});
   assert.equal(WELT.ausloesen(k16,RAEUME,'buerotuer').raum,'buero','ein Stand mit geleertem Marktstand kommt ins Büro');
   const blatt=WELT.migriere({raum:'arbeitszimmer',pos:[26,92],tasche:['karte','schluessel','notenblatt'],
     flaggen:Object.fromEntries([...SZENE,'zehn_uhr','gehoert:marsch','gehoert:walzer','gehoert:zuckerfee'].map(f=>[f,true])),erledigt:{'markt.stand':true,'buero.papierkorb':true},blaetter:[],stufe:{}});
-  assert.equal(WELT.ausloesen(blatt,RAEUME,'klavier','notenblatt').art,'raetsel','ein Stand mit ganzem Blatt bleibt nicht vor dem Klavier stehen');
+  assert.equal(WELT.ausloesen(blatt,RAEUME,'notenpult').art,'raetsel','ein Stand mit ganzem Blatt bleibt nicht vor dem Pult stehen');
+  assert.ok(WELT.pult(blatt,RAEUME,'notenpult',KATALOG).frage.optionen.some(o=>o.id==='walzer'),'gehört heißt beim Namen bekannt');
+  const gespielt=WELT.migriere({raum:'arbeitszimmer',pos:[26,92],tasche:['karte','notenblatt'],flaggen:Object.fromEntries([...SZENE,'zehn_uhr','klavier_gespielt'].map(f=>[f,true])),erledigt:{},blaetter:[],stufe:{}});
+  assert.ok(ZIEL(gespielt),'wer das Klavier schon gespielt hat, hat Blatt 1 auf dem Pult');
+  assert.equal(WELT.ausloesen(gespielt,RAEUME,'notenpult').art,'leer');
+  const p=ort('arbeitszimmer','notenpult');
   assert.equal(KOMBI.find(k=>k.ergibt==='notenblatt').flagge,'blatt_ganz');
-  assert.equal(ort('arbeitszimmer','klavier').flagge,'klavier_gespielt');
+  assert.equal(p.flagge,'blatt1_benannt');assert.equal(p.blatt,'b1');assert.equal(p.raetsel.benennen,'walzer');assert.deepEqual(p.braucht,['tsch_blatt1']);
 });
 
 test('Alte Spielstände (vor der Anfangsszene, ohne Stadtplan) kommen nach migriere aus jedem Raum wieder auf den Stadtplan',()=>{
@@ -891,29 +898,30 @@ test('Anlaufstelle: „Ich habe etwas gefunden!“ erscheint mit dem ganzen Blat
   }
   const g=t.knoten[t.knoten.hallo.optionen.find(a=>a.text==='Ich habe etwas gefunden!').weiter],gz=g.lines.join(' ');
   assert.equal(g.lines.length,2);
-  assert.match(gz,/Ballett/);assert.match(gz,/Musik/);assert.match(gz,/Stadt/);assert.match(gz,/Leben/);
+  assert.match(gz,/Ballett/);assert.match(gz,/Notenpult/);assert.match(gz,/spiele ich es dir vor/);
   assert.ok(!/Marsch|Walzer|Zuckerfee|Drehorgel|Spieluhr|Musikdose/.test(gz),'nennt keine Melodie und keinen Fundort: '+gz);
   const setzen=alleOrte().flatMap(([rid,o])=>antworten(o).filter(a=>(a.setzt||[]).includes('tsch_blatt1')).map(()=>rid+'.'+o.id));
   assert.deepEqual(setzen,['arbeitszimmer.tsch']);
   assert.deepEqual(g.optionen.filter(a=>(a.setzt||[]).includes('tsch_blatt1')).length,g.optionen.length,'jede Antwort auf seine Reaktion schaltet frei');
   assert.equal(KOMBI[0].flagge,'blatt_ganz');
-  assert.ok(!/Tschaikowski|zeig/i.test(ort('arbeitszimmer','klavier').sperrgrund),'der Sperrgrund bleibt vage');
+  assert.ok(!/Tschaikowski|Melodie/.test(ort('arbeitszimmer','notenpult').sperrgrund),'der Sperrgrund nennt nur, was fehlt');
 });
-test('Anlaufstelle im Spiel: Hälften zusammensetzen, Tschaikowski zeigen, dann erst das Klavier',()=>{
+test('Anlaufstelle im Spiel: Hälften zusammensetzen, Tschaikowski zeigen, dann das Pult (ohne eine Melodie gehört zu haben)',()=>{
   const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;
-  Object.assign(z.flaggen,{zehn_uhr:true,'gehoert:marsch':true,'gehoert:walzer':true,'gehoert:zuckerfee':true,hat_gehoert:true});
+  z.flaggen.zehn_uhr=true;
   z.tasche=['karte','blatt_a','blatt_b'];z.raum='arbeitszimmer';
   const texte=kid=>WELT.knoten(z,RAEUME,'tsch',kid).optionen.map(o=>o.text);
   const start=WELT.ausloesen(z,RAEUME,'tsch').knoten;
   assert.ok(!texte(start).includes('Ich habe etwas gefunden!'),'mit zwei Hälften noch nicht');
-  assert.equal(WELT.ausloesen(z,RAEUME,'klavier','notenblatt').art,'gesperrt');
-  assert.equal(WELT.kombinieren(z,KOMBI,'blatt_a','blatt_b').ok,true);assert.equal(z.flaggen.blatt_ganz,true);
+  assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'gesperrt');
+  assert.deepEqual(WELT.kombinieren(z,KOMBI,'blatt_a','blatt_b'),{ok:false,zusammensetzen:'b1',vollstaendig:true},'Antippen öffnet das Zusammensetzen');
+  assert.equal(WELT.zusammensetzen(z,KOMBI,'b1',WELT.loesung(KOMBI,'b1')).ok,true);assert.equal(z.flaggen.blatt_ganz,true);
   const i=WELT.knoten(z,RAEUME,'tsch',start).optionen.find(o=>o.text==='Ich habe etwas gefunden!').i;
   const w=WELT.waehle(z,RAEUME,'tsch',start,i);assert.equal(w.ok,true);
-  const r=WELT.ausloesen(z,RAEUME,'klavier','notenblatt');assert.equal(r.art,'gesperrt','erst nach seiner Antwort');assert.deepEqual(r.fehlt,['tsch_blatt1']);
+  assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'gespraech','erst nach seiner Antwort: das Pult führt zu ihm');
   assert.equal(WELT.waehle(z,RAEUME,'tsch',w.weiter,0).ok,true);assert.equal(z.flaggen.tsch_blatt1,true);
   assert.ok(!texte(WELT.ausloesen(z,RAEUME,'tsch').knoten).includes('Ich habe etwas gefunden!'),'danach nicht mehr');
-  assert.equal(WELT.ausloesen(z,RAEUME,'klavier','notenblatt').art,'raetsel');
+  assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'raetsel');
 });
 test('Pip im Foyer verweist auf den Markt, solange die Bürotür zu ist; am Marktstand spricht er von zehn Uhr erst nach der Turmuhr',()=>{
   const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;z.erledigt['foyer.eingangstuer']=true;
@@ -946,7 +954,7 @@ test('Die drei Ausgänge zur Stadt haben eine Fläche am Bildrand, ihr Ankerpunk
 test('Die Fläche ändert den Suchlauf nicht: gleiche Zustandszahl, gleiche wirksame Flaggen',()=>{
   const R=kopie(RAEUME);for(const r of Object.values(R))for(const o of r.orte)delete o.flaeche;
   assert.deepEqual([...PRUEFUNG.wirksameFlaggen(R)].sort(),[...PRUEFUNG.wirksameFlaggen(RAEUME)].sort());
-  assert.equal(hauptlauf().zustaende,5378);
+  assert.equal(hauptlauf().zustaende,ZUSTAENDE);
 });
 
 /* ---- K19: Stadtplan in der Leiste, drinnen eine Antwort ---- */
@@ -974,7 +982,7 @@ test('Stadtplan drinnen: drei bis vier kurze, freundliche Sätze, die nach drau�
   assert.ok(!WELT.zeilenLeer(LEER).some(t=>KARTE_DRINNEN.includes(t))&&!PIP_WARTE.some(t=>KARTE_DRINNEN.includes(t)),'eigene Sätze');
 });
 test('Stadtplan drinnen im Spiel: ändert weder Suchlauf noch Fortschritt, alte Stände nach migriere gehen',()=>{
-  assert.equal(hauptlauf().zustaende,5378);
+  assert.equal(hauptlauf().zustaende,ZUSTAENDE);
   const z=WELT.migriere({raum:'buero',flaggen:{},tasche:['blatt_a'],erledigt:{'markt.stand':true}});
   assert.equal(WELT.karteHier(RAEUME,z),null);
   const r=WELT.karteDrinnen(z,KARTE_DRINNEN);assert.ok(KARTE_DRINNEN.includes(r.lines[0]));
@@ -1025,4 +1033,104 @@ test('Stichproben: Orte liegen auf ihrem Gegenstand im gezeigten Ausschnitt (aus
   const st=KARTE.stationen;
   assert.ok(st.markt.x>=25&&st.markt.x<=31,'Station Markt am Weihnachtsbaum: '+st.markt.x);
   assert.ok(st.theater.x>=132&&st.theater.x<=142,'Station Theater auf dem Gebäude: '+st.theater.x);
+});
+
+/* ---- K20 Teil A: das Blatt bei Tschaikowski (vorspielen, wiedererkennen, benennen) ---- */
+const pultSoll=()=>ort('arbeitszimmer','notenpult');
+const imZimmer=(flaggen={})=>{const z=WELT.neu(RAEUME,START);for(const f of[...SZENE,'zehn_uhr'])z.flaggen[f]=true;Object.assign(z.flaggen,flaggen);z.raum='arbeitszimmer';z.tasche=['karte','schluessel','notenblatt'];z.flaggen.blatt_ganz=true;return z};
+test('Notenpult: Rätsel benennen (Blumenwalzer), braucht nur den Besuch bei Tschaikowski, Sperrgrund sagt, was fehlt, Umleitung ins Gespräch',()=>{
+  const p=pultSoll();
+  assert.equal(p.art,'raetsel');assert.equal(p.raetsel.benennen,'walzer');assert.equal(p.raetsel.nachhoeren,true);
+  assert.deepEqual(p.braucht,['tsch_blatt1']);assert.equal(p.mit,undefined,'kein Gegenstand muss vorher gewählt werden');
+  assert.equal(p.blatt,'b1');assert.equal(p.flagge,'blatt1_benannt');
+  assert.match(p.sperrgrund,/ganzes Notenblatt/);
+  assert.deepEqual(p.leitet,{wenn:['blatt_ganz'],nicht:['tsch_blatt1'],ort:'tsch',knoten:'gefunden'});
+  const z=imZimmer();
+  assert.deepEqual(WELT.ausloesen(z,RAEUME,'notenpult'),{art:'gespraech',ort:'tsch',knoten:'gefunden',von:'notenpult'});
+  const g=ort('arbeitszimmer','tsch').knoten.gefunden;
+  assert.match(g.lines.join(' '),/Leg es auf das Notenpult, dann spiele ich es dir vor\./);
+  assert.ok(!/Anfang meines Balletts/.test(g.lines.join(' ')),'auf Blatt 1 steht der Blumenwalzer, nicht der Anfang des Balletts');
+  WELT.waehle(z,RAEUME,'tsch','gefunden',0);assert.equal(z.flaggen.tsch_blatt1,true);
+  assert.equal(WELT.ausloesen(z,RAEUME,'notenpult').art,'raetsel','ohne Melodie gehört zu haben');
+});
+test('Am Pult: summen und vorspielen gehen immer, die Frage bietet nur bekannte Namen, falsch vergleicht, richtig legt Blatt 1 aufs Pult',()=>{
+  const z=imZimmer({tsch_blatt1:true});
+  let p=WELT.pult(z,RAEUME,'notenpult',KATALOG);
+  assert.deepEqual(p.frage.optionen.map(o=>o.id),['nochmal','spaeter']);
+  assert.ok(p.summen.lines.length&&p.vorspielen.lines.length&&p.frage.lines.length);
+  for(const m of['marsch','walzer','zuckerfee'])z.flaggen['kennt:'+m]=true;
+  p=WELT.pult(z,RAEUME,'notenpult',KATALOG);
+  assert.deepEqual(p.frage.optionen.map(o=>o.text),['Marsch','Blumenwalzer','Tanz der Zuckerfee',pultSoll().raetsel.nochmal.text,pultSoll().raetsel.spaeter.text]);
+  for(const m of['marsch','zuckerfee']){const r=WELT.benenne(z,RAEUME,'notenpult',KATALOG,m);assert.equal(r.art,'falsch');assert.ok(r.lines.length>=1);
+    assert.ok(!/falsch|leider|nein/i.test(r.lines.join(' ')),'kein Tadel: '+r.lines)}
+  assert.match(WELT.benenne(z,RAEUME,'notenpult',KATALOG,'spaeter').lines.join(' '),/Stadt/);
+  const r=WELT.benenne(z,RAEUME,'notenpult',KATALOG,'walzer');
+  assert.equal(r.art,'richtig');assert.match(r.lines.join(' '),/eins, zwei, drei/);assert.equal(r.wissen,'blatt1');
+  assert.ok(ZIEL(z),'Blatt 1 liegt auf dem Pult');
+  assert.ok(/Blumenwalzer/.test(KATALOG.wissen.blatt1.text)&&/eins, zwei, drei/.test(KATALOG.wissen.blatt1.text));
+});
+test('Die Namen erfährt das Kind an den Hören-Orten; Tschaikowskis Gespräch setzt kein kennt: und nimmt die Lösung nicht vorweg',()=>{
+  const soll={'markt.drehorgel':['marsch',/Marsch/],'buero.spieluhr':['walzer',/Blumenwalzer/],'buchladen.musikdose':['zuckerfee',/Tanz der Zuckerfee/]};
+  for(const[k,[m,muster]]of Object.entries(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);
+    assert.equal(o.art,'hoeren');assert.equal(o.melodie,m);assert.equal(o.nennt,true,k);assert.match(o.lines.join(' '),muster,k)}
+  for(const[rid,o]of alleOrte())for(const a of antworten(o))assert.ok(!(a.setzt||[]).some(f=>f.startsWith('kennt:')),rid+'.'+o.id+': '+a.text);
+  const t=ort('arbeitszimmer','tsch');
+  assert.ok(!/eins, zwei, drei/.test(Object.values(t.knoten).map(n=>n.lines.join(' ')).join(' ')),'der Lernkern des Walzers kommt erst am Pult');
+  for(const a of t.knoten.melodien.optionen)if(a.weiter)assert.ok((a.braucht||[]).some(f=>f.startsWith('kennt:')),a.text);
+});
+test('Das Klavier ist keine Sperre mehr: vorher verweist Tschaikowski aufs Pult, danach spielt er den Walzer noch einmal',()=>{
+  const k=ort('arbeitszimmer','klavier');
+  assert.equal(k.art,'ansehen');assert.equal(k.braucht,undefined);assert.equal(k.mit,undefined);
+  const z=imZimmer();
+  for(let i=0;i<3;i++){const r=WELT.ausloesen(z,RAEUME,'klavier',null,()=>0);assert.match(r.lines.join(' '),/Notenpult|Pult/);assert.equal(r.spielt,undefined)}
+  z.flaggen.blatt1_benannt=true;z.flaggen['kennt:walzer']=true;
+  for(let i=0;i<2;i++)assert.equal(WELT.ausloesen(z,RAEUME,'klavier',null,()=>0).spielt,'walzer');
+});
+test('Pips Hilfe am Pult: allgemein, dann Namen, zuletzt in der Welt verankert (Büro nebenan), ohne die Lösung zu nennen',()=>{
+  const h=pultSoll().hinweise;
+  assert.equal(h.length,3);assert.match(h[2],/Büro nebenan/);
+  assert.ok(!/Blumenwalzer|Walzer|Spieluhr/.test(h.join(' ')),h.join(' | '));
+});
+test('Suchlauf: Vorspielen geht ohne einen einzigen Hören-Ort, die Lösung braucht genau die Spieluhr',()=>{
+  const R=ohneGespraeche(kopie(RAEUME));for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='hoeren');
+  const pultOffen=z=>z.flaggen.tsch_blatt1===true&&z.raum==='arbeitszimmer';
+  assert.equal(lauf('k20:vorspielen',R,KOMBI,pultOffen).loesbar,true);
+  assert.equal(loesbarOhne(R=>{R.buero.orte=R.buero.orte.filter(o=>o.id!=='spieluhr')},'k20:ohneSpieluhr'),false,'ohne Spieluhr');
+  assert.equal(loesbarOhne(R=>{R.markt.orte=R.markt.orte.filter(o=>o.id!=='drehorgel');R.buchladen.orte=R.buchladen.orte.filter(o=>o.id!=='musikdose')},'k20:nurSpieluhr'),true,'Drehorgel und Musikdose sind nicht nötig');
+});
+test('Katalog: jede Melodie hat Klangfassungen aus der Klangwerkstatt (summen, klavier, spieluhr)',()=>{
+  for(const[id,m]of Object.entries(KATALOG.melodien)){
+    for(const f of['summen','klavier','spieluhr'])assert.match(m.klang[f],new RegExp('^audio/stuecke/'+id+'/'+id+'-'+f+'-\\d+-\\d+\\.mp3$'),id+'.'+f);
+  }
+  assert.deepEqual(KATALOG.fragen.map(q=>q.id).filter(i=>/^f_(marsch|walzer|zuckerfee)$/.test(i)),[],'die alten Namensfragen sind überholt');
+  assert.deepEqual(KATALOG.fragen.find(q=>q.id==='f_blatt1'),{id:'f_blatt1',text:'Wie heißt das Stück auf dem ersten Notenblatt?',wenn:['tsch_blatt1'],nicht:['blatt1_benannt']});
+});
+test('Klangdateien der Klangwerkstatt liegen im Projekt (medien liefert sie)',{todo:'bis der Strang medien die Fassungen aus der Klangwerkstatt liefert; danach todo entfernen'},()=>{
+  for(const m of Object.values(KATALOG.melodien))for(const d of Object.values(m.klang))da(d);
+});
+
+/* ---- K20 Teil B: Gegenstände ansehen, Blatt 1 selbst zusammensetzen ---- */
+test('Blatt 1 besteht aus zwei Stücken: links die Hälfte aus dem Büro (Schlüssel, Taktangabe, Takte 1 und 2), rechts die vom Markt (Takt 3, Schlussstrich)',()=>{
+  const k=KOMBI.find(x=>x.id==='b1');
+  assert.ok(k);assert.equal(k.ergibt,'notenblatt');assert.equal(k.flagge,'blatt_ganz');assert.equal(k.melodie,'walzer');assert.equal(k.ohneAufwand,true);
+  assert.deepEqual(k.stuecke,[{gegenstand:'blatt_b',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt_a',takte:[3,3],schluss:true}]);
+  assert.equal(k.a,undefined);assert.equal(k.b,undefined);
+  const z=WELT.neu(RAEUME,START),b=WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,'blatt_b').noten,a=WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,'blatt_a').noten;
+  assert.deepEqual(b.noten.map(n=>n[0]),['a4','d5','f#5','g5']);assert.deepEqual([b.schluessel,b.taktangabe,b.schluss,b.riss],[true,true,false,{links:false,rechts:true}]);
+  assert.deepEqual(a.noten.map(n=>n[0]),['f#5']);assert.deepEqual([a.schluessel,a.schluss,a.riss],[false,true,{links:true,rechts:false}]);
+  for(let i=0;i<20;i++)assert.equal(WELT.lageRichtig(KOMBI,'b1',WELT.auslage(KOMBI,'b1',()=>(i*0.37)%1)),false);
+  const z9=[0.9,0.1,0.1];let n=0;assert.equal(WELT.lageRichtig(KOMBI,'b1',WELT.auslage(KOMBI,'b1',()=>z9[n++%3])),false,'auch wenn der Zufall die Lösung würfelt');
+});
+test('Jeder Gegenstand außer dem Stadtplan lässt sich ansehen: ein bis zwei kurze Sätze, nichts verraten; das ganze Blatt summt erst nach dem Zeigen',()=>{
+  const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;
+  for(const[id,g]of Object.entries(GEGENSTAENDE)){
+    if(id==='karte'){assert.equal(g.ansehen,undefined);assert.equal(WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,id),null);continue}
+    assert.ok(Array.isArray(g.ansehen)&&g.ansehen.length>=1&&g.ansehen.length<=2,id);
+    for(const t of g.ansehen){assert.match(t,/^[EP]\|/);assert.ok(t.length<=120,'zu lang: '+t);assert.ok(!/Blumenwalzer|Walzer|links|rechts|1892/.test(t),'verrät: '+t)}
+  }
+  assert.deepEqual(GEGENSTAENDE.notenblatt.summen,{wenn:['tsch_blatt1']});
+  assert.equal(WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,'notenblatt').summen,null);
+  z.flaggen.tsch_blatt1=true;assert.equal(WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,'notenblatt').summen,'walzer');
+  assert.match(GEGENSTAENDE.blatt_b.ansehen.join(' '),/geschwungen/,'die Hälfte mit dem Schlüssel passt zu Pips letzter Stufe');
+  assert.ok(!/oben|unten/.test(GEGENSTAENDE.blatt_a.name+GEGENSTAENDE.blatt_b.name),'die Namen verraten die Lage nicht');
 });

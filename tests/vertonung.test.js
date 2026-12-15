@@ -1,6 +1,6 @@
 /* Räume mit fertig:true müssen vollständig vertont sein. Entwürfe (fertig:false) brauchen noch keine Aufnahmen. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const PRUEFUNG=require('../pruefung.js'),{RAEUME,KOMBI,LEER,PIP_WARTE,KARTE_DRINNEN}=require('../raeume.js'),WELT=require('../welt.js');
+const PRUEFUNG=require('../pruefung.js'),{RAEUME,KOMBI,LEER,PIP_WARTE,KARTE_DRINNEN,GEGENSTAENDE}=require('../raeume.js'),WELT=require('../welt.js');
 const{welt}=require('./beispielwelt.js');
 const wurzel=path.join(__dirname,'..');
 /* wie hash() in app.js */
@@ -43,4 +43,9 @@ test('Die Sätze zum Stadtplan drinnen sind vertont, sobald ein Raum freigegeben
 test('Die Sätze zum Stadtplan drinnen sind gesprochene Sätze mit Kürzel (texteDrinnen entfernt es)',()=>{
   assert.equal(PRUEFUNG.texteDrinnen(KARTE_DRINNEN).length,KARTE_DRINNEN.length);
   for(const t of PRUEFUNG.texteDrinnen(KARTE_DRINNEN))assert.ok(!/^[EP]\|/.test(t),t);
+});
+
+test('Die Sätze zum Ansehen der Gegenstände sind vertont, sobald ein Raum freigegeben ist',()=>{
+  if(!Object.values(RAEUME).some(r=>r.fertig))return;
+  assert.deepEqual(PRUEFUNG.texteGegenstaende(GEGENSTAENDE).filter(t=>!vertont(t)),[]);
 });

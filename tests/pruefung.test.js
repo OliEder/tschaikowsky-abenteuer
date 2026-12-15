@@ -1352,3 +1352,107 @@ for(const[wer,V,meldung]of DRINNENFAELLE)test('prüfen: Stadtplan drinnen, '+wer
 test('prüfen: massstab ist optional, die Grenzen 0.6 und 2.2 sind gültig',()=>{
   for(const m of[undefined,0.6,1,1.45,2.2]){const R=welt();if(m!==undefined)R.a.massstab=m;assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],String(m))}
 });
+
+/* ---- K20 Teil A: Prüfung von leitet, benennen, nennt, immer, spielt, klang; Suchlauf am Pult ---- */
+const{katPult,pultWelt}=require('./beispielwelt.js');
+const pultIn=R=>R.b.orte.find(o=>o.id==='pult'),klavierIn=R=>R.b.orte.find(o=>o.id==='klavier');
+test('prüfen: die Pult-Welt ist gültig',()=>{assert.deepEqual(PRUEFUNG.pruefen(pultWelt(),KOMBI,START,{katalog:katPult()}),[])});
+const PULTFAELLE=[
+ ['leitet ohne Knoten',(R,E)=>{delete pultIn(R).leitet.knoten},'b.pult: leitet braucht ort und knoten'],
+ ['leitet als Text',(R,E)=>{pultIn(R).leitet='tsch'},'b.pult: leitet braucht ort und knoten'],
+ ['leitet mit wenn als Text',(R,E)=>{pultIn(R).leitet.wenn='ganz'},'b.pult: leitet: wenn muss eine Liste von Flaggen sein'],
+ ['leitet zu unbekanntem Ort',(R,E)=>{pultIn(R).leitet.ort='niemand'},'b.pult: leitet nennt unbekannten Ort niemand'],
+ ['leitet zu einem Ort ohne Gespräch',(R,E)=>{pultIn(R).leitet.ort='hans'},'b.pult: leitet führt zu hans, das ist kein Gespräch'],
+ ['leitet zu unbekanntem Knoten',(R,E)=>{pultIn(R).leitet.knoten='weg'},'b.pult: leitet nennt unbekannten Knoten tsch.weg'],
+ ['leitet auf sich selbst',(R,E)=>{pultIn(R).leitet.ort='pult'},'b.pult: leitet führt zu pult, das ist kein Gespräch'],
+ ['leitet mit unbekannter Flagge',(R,E)=>{pultIn(R).leitet.nicht=['nirgends']},'b.pult: unbekannte Flagge nirgends'],
+ ['benennen ohne summen',(R,E)=>{delete pultIn(R).raetsel.summen},'b.pult: benennen braucht summen, vorspielen und frage (Listen von Zeilen)'],
+ ['benennen ohne nochmal-Text',(R,E)=>{pultIn(R).raetsel.nochmal.text=''},'b.pult: benennen braucht nochmal und spaeter mit text und lines'],
+ ['benennen ohne spaeter',(R,E)=>{delete pultIn(R).raetsel.spaeter},'b.pult: benennen braucht nochmal und spaeter mit text und lines'],
+ ['benennen mit falscher Zeile',(R,E)=>{pultIn(R).raetsel.frage=['Wie heißt es?']},'b.pult: Zeile ohne gültigen Sprecher: Wie heißt es?'],
+ ['benennen mit Vergleich ohne Zeilen',(R,E)=>{pultIn(R).raetsel.vergleich.marsch=[]},'b.pult: benennen: vergleich marsch braucht Zeilen'],
+ ['benennen mit nachhoeren als Text',(R,E)=>{pultIn(R).raetsel.nachhoeren='ja'},'b.pult: nachhoeren muss true oder false sein'],
+ ['benennen mit unbekannter Melodie',(R,E)=>{pultIn(R).raetsel.benennen='trepak'},'b.pult: Rätsel benennen: unbekannte Melodie trepak'],
+ ['benennen ohne Ort, der den Namen nennt',(R,E)=>{R.a.orte.find(o=>o.id==='h_walzer').nennt=false},'b.pult: Rätsel benennen: kein Ort nennt walzer'],
+ ['Vergleich mit der Lösung',(R,E)=>{pultIn(R).raetsel.vergleich.walzer=['T|x']},'b.pult: Rätsel benennen: vergleich nennt die Lösung walzer'],
+ ['Vergleich mit unbekannter Melodie',(R,E)=>{pultIn(R).raetsel.vergleich.trepak=['T|x']},'b.pult: Rätsel benennen: vergleich nennt unbekannte Melodie trepak'],
+ ['benennen mit unbekanntem Wissen',(R,E)=>{pultIn(R).raetsel.wissen='nix'},'b.pult: unbekanntes Wissen nix'],
+ ['benennen ohne Katalog',(R,E)=>{E.katalog=undefined},'b.pult: Rätsel benennen: kein Katalog übergeben'],
+ ['nennt als Text',(R,E)=>{R.a.orte.find(o=>o.id==='h_marsch').nennt='ja'},'a.h_marsch: nennt muss true oder false sein'],
+ ['nennt an einem Ort, der nicht hört',(R,E)=>{R.a.orte[0].nennt=true},'a.dose: nennt nur bei hoeren'],
+ ['immer als Text',(R,E)=>{klavierIn(R).reaktionen[0].immer='ja'},'b.klavier: Reaktion nochmal: immer muss true oder false sein'],
+ ['spielt unbekannt',(R,E)=>{klavierIn(R).reaktionen[0].spielt='trepak'},'b.klavier: Reaktion nochmal: spielt nennt unbekannte Melodie trepak'],
+ ['klang als Text',(R,E)=>{E.katalog.melodien.marsch.klang='x.mp3'},'Katalog: Melodie marsch: klang muss ein Objekt sein'],
+ ['klang mit fremder Fassung',(R,E)=>{E.katalog.melodien.marsch.klang.trommel='audio/stuecke/x.mp3'},'Katalog: Melodie marsch: klang trommel ist keine Fassung'],
+ ['klang außerhalb von audio/stuecke',(R,E)=>{E.katalog.melodien.marsch.klang.klavier='audio/nk/marsch.mp3'},'Katalog: Melodie marsch: klang klavier muss unter audio/stuecke/ liegen und auf .mp3 enden'],
+];
+for(const[wer,aendere,meldung]of PULTFAELLE)test('prüfen: '+wer,()=>{const R=pultWelt(),E={katalog:katPult()};aendere(R,E);hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+test('wirksameFlaggen: leitet (wenn, nicht) und der Name der Lösung eines Rätsels benennen zählen zum Zustand',()=>{
+  const w=PRUEFUNG.wirksameFlaggen(pultWelt());
+  for(const f of['ganz','gezeigt','kennt:walzer','benannt'])assert.ok(w.has(f),f);
+  assert.ok(!w.has('kennt:marsch')&&!w.has('kennt:polka'),'falsche Namen ändern nichts');
+  const R=pultWelt();pultIn(R).leitet.nicht=['gezeigt','nur_leitet'];
+  assert.ok(PRUEFUNG.wirksameFlaggen(R).has('nur_leitet'),'eine Flagge, die nur leitet liest, zählt auch');
+});
+test('Suchlauf: Pult über das Gespräch oder die Umleitung, die Lösung braucht genau den Ort, der den Namen nennt',()=>{
+  const ganz=R=>{R.a.orte[0].flagge='ganz';return R}; // die Dose gibt hier auch das ganze Blatt
+  const ziel=z=>z.blaetter.includes('p1');
+  const r=PRUEFUNG.loesbar(ganz(pultWelt()),KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+  const ohneWalzer=ganz(pultWelt());ohneWalzer.a.orte=ohneWalzer.a.orte.filter(o=>o.id!=='h_walzer');
+  assert.equal(PRUEFUNG.loesbar(ohneWalzer,KOMBI,START,ziel).loesbar,false,'ohne den Ort mit dem Namen');
+  const nurWalzer=ganz(pultWelt());nurWalzer.a.orte=nurWalzer.a.orte.filter(o=>!['h_marsch','h_polka'].includes(o.id));
+  assert.equal(PRUEFUNG.loesbar(nurWalzer,KOMBI,START,ziel).loesbar,true,'die anderen Hören-Orte sind nicht nötig');
+  const nurUmleitung=ganz(pultWelt());nurUmleitung.b.orte.find(o=>o.id==='tsch').knoten.hallo.optionen.shift();
+  assert.equal(PRUEFUNG.loesbar(nurUmleitung,KOMBI,START,ziel).loesbar,true,'auch nur über die Umleitung am Pult');
+});
+
+/* ---- K20 Teil B: Stücke eines Blatts und Gegenstände zum Ansehen ---- */
+const{KOMBI_STUECKE,gegenstaende}=require('./beispielwelt.js');
+const stueckWelt=()=>{const R=pultWelt();for(const[i,g]of['st1','st2','st3'].entries())R.a.orte.push({id:'f'+i,art:'gegenstand',x:5,y:5,cap:'F',gibt:g,lines:['E|Ein Stück.']});return R};
+const stE=(mehr={})=>({katalog:katPult(),gegenstaende:gegenstaende(),...mehr});
+test('prüfen: ein Blatt aus Stücken und gültige Gegenstände ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(stueckWelt(),[...KOMBI,...kopie(KOMBI_STUECKE)],START,stE()),[]);
+});
+const STUECKFAELLE=[
+ ['Blatt ohne id',K=>{delete K[1].id},'Kombination st1+st2+st3: Blatt braucht id, ergibt und melodie'],
+ ['nur ein Stück',K=>{K[1].stuecke=K[1].stuecke.slice(0,1)},'Kombination bx: stuecke braucht zwei bis vier Stücke'],
+ ['fünf Stücke',K=>{for(let i=4;i<=5;i++)K[1].stuecke.push({gegenstand:'st'+i,takte:[2,2]})},'Kombination bx: stuecke braucht zwei bis vier Stücke'],
+ ['Stück doppelt',K=>{K[1].stuecke[1].gegenstand='st1'},'Kombination bx: Stück st1 doppelt'],
+ ['Takte verkehrt',K=>{K[1].stuecke[1].takte=[3,2]},'Kombination bx: Stück st2: takte muss [von,bis] mit 1 ≤ von ≤ bis sein'],
+ ['Takte mit Lücke',K=>{K[1].stuecke[2].takte=[4,4]},'Kombination bx: Stück st3 beginnt nicht mit Takt 3'],
+ ['erstes Stück ohne Schlüssel',K=>{delete K[1].stuecke[0].schluessel},'Kombination bx: das erste Stück braucht schluessel und taktangabe'],
+ ['letztes Stück ohne Schlussstrich',K=>{delete K[1].stuecke[2].schluss},'Kombination bx: das letzte Stück braucht schluss'],
+ ['Schlüssel in der Mitte',K=>{K[1].stuecke[1].schluessel=true},'Kombination bx: Stück st2: schluessel, taktangabe und schluss nur am ersten beziehungsweise letzten Stück'],
+ ['schluss als Text',K=>{K[1].stuecke[2].schluss='ja'},'Kombination bx: Stück st3: schluss muss true oder false sein'],
+ ['Stück unbekannt',K=>{K[1].stuecke[2].gegenstand='nix'},'Kombination bx: unbekannter Gegenstand nix'],
+ ['Melodie unbekannt',K=>{K[1].melodie='trepak'},'Kombination bx: unbekannte Melodie trepak'],
+ ['Takte passen nicht zur Melodie',K=>{K[1].stuecke[2].takte=[3,4]},'Kombination bx: die Stücke enden mit Takt 4, die Melodie walzer hat 3 Takte'],
+ ['a und b neben stuecke',K=>{K[1].a='st1'},'Kombination bx: entweder a und b oder stuecke'],
+];
+for(const[wer,aendere,meldung]of STUECKFAELLE)test('prüfen: Stücke, '+wer,()=>{
+  const K=[...kopie(KOMBI),...kopie(KOMBI_STUECKE)];aendere(K);hat(PRUEFUNG.pruefen(stueckWelt(),K,START,stE()),meldung)});
+const GEGENSTANDFAELLE=[
+ ['kein Objekt',G=>{G.st1='x'},'Gegenstand st1: kein Objekt'],
+ ['ohne Namen',G=>{G.st1.name=''},'Gegenstand st1: name und e fehlen'],
+ ['ansehen mit drei Zeilen',G=>{G.st1.ansehen=['E|a','E|b','E|c']},'Gegenstand st1: ansehen braucht ein bis zwei Zeilen'],
+ ['ansehen mit Tschaikowski',G=>{G.st1.ansehen=['T|Hallo.']},'Gegenstand st1: ansehen spricht nur Erzählerin oder Pip: T|Hallo.'],
+ ['ansehen ohne Sprecher',G=>{G.st1.ansehen=['Hallo.']},'Gegenstand st1: Zeile ohne gültigen Sprecher: Hallo.'],
+ ['Stück ohne ansehen',G=>{delete G.st2.ansehen},'Gegenstand st2: ein Stück oder Blatt braucht ansehen'],
+ ['summen mit wenn als Text',G=>{G.blatt_ganz_x.summen={wenn:'gezeigt'}},'Gegenstand blatt_ganz_x: summen: wenn muss eine Liste von Flaggen sein'],
+ ['summen an einem Gegenstand ohne Noten',G=>{G.schluessel.summen={wenn:['gezeigt']}},'Gegenstand schluessel: summen nur an einem ganzen Blatt'],
+ ['Gegenstand fehlt',G=>{delete G.st3},'Gegenstand st3 fehlt'],
+];
+for(const[wer,aendere,meldung]of GEGENSTANDFAELLE)test('prüfen: Gegenstände, '+wer,()=>{
+  const E=stE();aendere(E.gegenstaende);hat(PRUEFUNG.pruefen(stueckWelt(),[...KOMBI,...kopie(KOMBI_STUECKE)],START,E),meldung)});
+test('texteGegenstaende: die gesprochenen Sätze der Ansichten ohne Kürzel',()=>{
+  assert.deepEqual(PRUEFUNG.texteGegenstaende(gegenstaende()),['Vorn ein Schlüssel.','Ein Stück.','Ein Doppelstrich.','Ganz.','Schön!','Ein Schlüssel.']);
+  assert.deepEqual(PRUEFUNG.texteGegenstaende(undefined),[]);
+});
+test('Suchlauf: Zusammensetzen ist ein Zug; ohne ein Stück bleibt das Blatt unerreichbar',()=>{
+  const K=[...KOMBI,...kopie(KOMBI_STUECKE)],ziel=z=>z.flaggen.ganz_x===true;
+  assert.equal(PRUEFUNG.loesbar(stueckWelt(),K,START,ziel).loesbar,true);
+  const R=stueckWelt();R.a.orte=R.a.orte.filter(o=>o.id!=='f2');
+  assert.equal(PRUEFUNG.loesbar(R,K,START,ziel).loesbar,false);
+  assert.ok(PRUEFUNG.wirksameFlaggen(stueckWelt()).has('gezeigt'),'die Flaggen des Gesprächs bleiben');
+});
