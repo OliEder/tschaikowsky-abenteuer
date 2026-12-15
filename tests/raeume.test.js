@@ -1119,6 +1119,7 @@ test('Blatt 1 besteht aus zwei Stücken: links die Hälfte aus dem Büro (Schlü
   assert.deepEqual(b.noten.map(n=>n[0]),['a4','d5','f#5','g5']);assert.deepEqual([b.schluessel,b.taktangabe,b.schluss,b.riss],[true,true,false,{links:false,rechts:true}]);
   assert.deepEqual(a.noten.map(n=>n[0]),['f#5']);assert.deepEqual([a.schluessel,a.schluss,a.riss],[false,true,{links:true,rechts:false}]);
   for(let i=0;i<20;i++)assert.equal(WELT.lageRichtig(KOMBI,'b1',WELT.auslage(KOMBI,'b1',()=>(i*0.37)%1)),false);
+  const z9=[0.9,0.1,0.1];let n=0;assert.equal(WELT.lageRichtig(KOMBI,'b1',WELT.auslage(KOMBI,'b1',()=>z9[n++%3])),false,'auch wenn der Zufall die Lösung würfelt');
 });
 test('Jeder Gegenstand außer dem Stadtplan lässt sich ansehen: ein bis zwei kurze Sätze, nichts verraten; das ganze Blatt summt erst nach dem Zeigen',()=>{
   const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;

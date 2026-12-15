@@ -1391,6 +1391,8 @@ test('wirksameFlaggen: leitet (wenn, nicht) und der Name der Lösung eines Räts
   const w=PRUEFUNG.wirksameFlaggen(pultWelt());
   for(const f of['ganz','gezeigt','kennt:walzer','benannt'])assert.ok(w.has(f),f);
   assert.ok(!w.has('kennt:marsch')&&!w.has('kennt:polka'),'falsche Namen ändern nichts');
+  const R=pultWelt();pultIn(R).leitet.nicht=['gezeigt','nur_leitet'];
+  assert.ok(PRUEFUNG.wirksameFlaggen(R).has('nur_leitet'),'eine Flagge, die nur leitet liest, zählt auch');
 });
 test('Suchlauf: Pult über das Gespräch oder die Umleitung, die Lösung braucht genau den Ort, der den Namen nennt',()=>{
   const ganz=R=>{R.a.orte[0].flagge='ganz';return R}; // die Dose gibt hier auch das ganze Blatt

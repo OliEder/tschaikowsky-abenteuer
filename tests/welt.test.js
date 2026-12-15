@@ -1376,7 +1376,7 @@ test('Zusammensetzen: die Lösung ist die Reihenfolge der Stücke, alle richtig 
 });
 test('Zusammensetzen: die Ausgangslage ist durcheinander, nie gelöst, und hängt nur vom eingespeisten Zufall ab',()=>{
   const folge=werte=>{let i=0;return()=>werte[i++%werte.length]};
-  for(const werte of[[0],[0.99],[0.1,0.7,0.3],[0.5,0.5,0.2,0.9],[0,0,0,0,0,0]]){
+  for(const werte of[[0],[0.99],[0.1,0.7,0.3],[0.5,0.5,0.2,0.9],[0,0,0,0,0,0],[0.9,0.9,0.1,0.1,0.1]]){ // die letzte Folge ergäbe ohne Schutz die gelöste Lage
     const a=WELT.auslage(KS,'bx',folge(werte));
     assert.equal(a.length,3);assert.deepEqual(a.map(s=>s.gegenstand).sort(),['st1','st2','st3']);
     assert.ok(a.every(s=>s.drehung===0||s.drehung===180));
