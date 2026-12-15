@@ -2345,7 +2345,7 @@ test.describe('Anfangsszene und Figuren (A13a)', () => {
     await expect(page.locator('#nbbtn')).not.toHaveClass(/neu/, { timeout: 5000 });
     await expect(page.locator('#pip')).toBeVisible();
     await expect(page.locator('#inv [data-g="karte"]')).toHaveCount(1);
-    await expect(page.locator('#inv [data-g="karte"]')).toHaveAccessibleName(daten.karte);
+    await expect(page.locator('#inv [data-g="karte"]')).toHaveAccessibleName(new RegExp(daten.karte)); // seit A16 ein Knopf „Stadtplan öffnen“
     await expect(ort(page, id)).toHaveCount(0);
     for (const o of daten.spaeter) await expect(ort(page, o), o).toHaveCount(1);
     const s = await gespeichert(page);
@@ -2576,9 +2576,9 @@ const leereStelle = page => page.evaluate(() => {
   const sc = document.querySelector('#sc').getBoundingClientRect();
   for (const fy of [.55, .45, .65, .35, .75]) for (const fx of [.5, .3, .7, .2, .8, .4, .6]) {
     const x = sc.left + sc.width * fx, y = sc.top + sc.height * fy, e = document.elementFromPoint(x, y);
-    if (e && e.closest('#sc') && !e.closest('[data-id]')) {
+    if (e && e.closest('#sc') && !e.closest('[data-id]') && !e.closest('[data-fl]')) { // auch nicht in der Fläche eines Orts
       // auch ringsum (die Blase und kleine Bewegungen) kein Ort
-      const frei = [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) => { const f = document.elementFromPoint(x + dx, y + dy); return f && f.closest('#sc') && !f.closest('[data-id]'); });
+      const frei = [[-20, 0], [20, 0], [0, -20], [0, 20]].every(([dx, dy]) => { const f = document.elementFromPoint(x + dx, y + dy); return f && f.closest('#sc') && !f.closest('[data-id]') && !f.closest('[data-fl]'); });
       if (frei) return { x, y };
     }
   }
@@ -3364,5 +3364,190 @@ test.describe('Orte mit Tippfläche (A16a)', () => {
     await page.locator('#tipps').click();
     expect(await strich()).not.toBe('none');
     await expect(page.locator('#flaechen .flaeche')).toHaveCount(2);
+  });
+});
+
+/* ---------- Flächen der echten Daten (K19) ---------- */
+test.describe('Flächen der Ausgänge zur Stadt (A16a mit K19)', () => {
+  test('in jedem Raum mit Fläche: Mitte und Ränder jedes Rechtecks öffnen die Karte, andere Orte an ihrem Anker bleiben treffbar', async ({ page }) => {
+    test.setTimeout(180000);
+    const fehler = ohneFehler(page);
+    await mitStand(page, null);
+    const raeume = await page.evaluate(() => Object.keys(RAEUME).filter(r => RAEUME[r].orte.some(o => Array.isArray(o.flaeche))));
+    expect(raeume.length, 'Räume mit Fläche').toBeGreaterThanOrEqual(3);
+    for (const raum of raeume) {
+      const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
+      await mitStand(page, stand({ raum, pos, tasche: ['karte'], flaggen: ANFANG }));
+      await page.locator('#weltgo').click();
+      await page.locator('#sc').waitFor();
+      await page.waitForTimeout(450);
+      const { id, rechtecke } = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(x => Array.isArray(x.flaeche)); return { id: o.id, rechtecke: o.flaeche }; });
+      // andere Orte gehen vor
+      const anker = await page.evaluate(i => [...document.querySelectorAll('#spl [data-id]')].filter(g => g.dataset.id !== i).map(g => { const t = g.querySelector('.treffer').getBoundingClientRect(); return { id: g.dataset.id, x: t.left + t.width / 2, y: t.top + t.height / 2 }; }), id);
+      for (const a of anker) expect(await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('[data-id]') && e.closest('[data-id]').dataset.id; }, [a.x, a.y]), `${raum}.${a.id}`).toBe(a.id);
+      let getroffen = 0;
+      for (const [x1, y1, x2, y2] of rechtecke) {
+        const lx = Math.min(x1, x2) + .5, rx = Math.max(x1, x2) - .5, oy = Math.min(y1, y2) + .5, uy = Math.max(y1, y2) - .5;
+        for (const p of [[(lx + rx) / 2, (oy + uy) / 2], [lx, oy], [rx, oy], [lx, uy], [rx, uy]]) {
+          if (p[0] < 0.5 || p[0] > 159.5 || p[1] < 0.5 || p[1] > 99.5) continue;
+          const s = await bildschirm(page, p);
+          const was = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && (e.closest('[data-fl]') ? 'fl:' + e.closest('[data-fl]').dataset.fl : e.closest('[data-id]') ? 'ort:' + e.closest('[data-id]').dataset.id : e.closest('#sc') ? 'bild' : 'aussen'); }, [s.x, s.y]);
+          if (was.startsWith('ort:') && was !== 'ort:' + id) continue; // ein anderer Ort liegt darüber und geht vor
+          if (was === 'aussen') continue; // im Querformat außerhalb des sichtbaren Bilds (z. B. unter einem Knopf)
+          expect(was, `${raum} ${p}`).toMatch(new RegExp(`^(fl|ort):${id}$`));
+          await page.mouse.click(s.x, s.y);
+          await expect(karte(page), `${raum} ${p}`).toBeVisible();
+          await page.keyboard.press('Escape');
+          await expect(karte(page)).toHaveCount(0);
+          await page.waitForTimeout(450);
+          getroffen++;
+        }
+      }
+      expect(getroffen, raum).toBeGreaterThanOrEqual(3);
+    }
+    expect(fehler).toEqual([]);
+  });
+});
+
+/* ---------- Stadtplan in der Leiste (A16b) ---------- */
+test.describe('Stadtplan in der Leiste (A16b)', () => {
+  const plan = page => page.locator('#inv [data-g="karte"]');
+  async function starte(page, raum, flaggen = ANFANG, zusatz = {}) {
+    const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum).catch(() => null);
+    await mitStand(page, stand({ raum, pos: pos || [60, 88], tasche: ['karte'], flaggen, ...zusatz }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.waitForTimeout(450);
+  }
+  /* Spielstand ohne die reinen Merker (zaehler: zuletzt gezeigte Antwort; ein leeres gesehen ergänzt WELT beim ersten Zugriff) */
+  const zustand = page => page.evaluate(() => { const z = JSON.parse(JSON.stringify(W.z)); delete z.zaehler; if (z.gesehen && !Object.keys(z.gesehen).length) delete z.gesehen; return z; });
+  /* Räume mit und ohne Ausgang zur Stadt laut Daten */
+  const raeume = page => page.evaluate(() => { const da = [], drin = []; for (const r of Object.keys(RAEUME)) (WELT.karteHier(RAEUME, { raum: r, flaggen: { pip_da: true, nb_da: true, hat_karte: true } }) ? da : drin).push(r); return { da, drin }; });
+
+  test('der Plan ist ein Knopf „Stadtplan öffnen“: beschriftet, mindestens 44 px, nicht wählbar, mit Kartenbild und Beschriftung im Fokus', async ({ page }) => {
+    await starte(page, 'markt');
+    await page.goto('/index.html'); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor();
+    await expect(plan(page)).toHaveAccessibleName('Stadtplan öffnen');
+    expect(await plan(page).getAttribute('aria-pressed')).toBeNull();
+    const b = await plan(page).boundingBox();
+    expect(b.width).toBeGreaterThanOrEqual(44); expect(b.height).toBeGreaterThanOrEqual(44);
+    expect(await plan(page).evaluate(e => getComputedStyle(e).backgroundImage)).toContain('img/karte.jpg');
+    expect(await plan(page).locator('.plancap').evaluate(e => getComputedStyle(e).opacity)).toBe('0');
+    let im = false;
+    for (let i = 0; i < 20 && !im; i++) { await page.keyboard.press('Tab'); im = await page.evaluate(() => document.activeElement.dataset.g === 'karte'); }
+    expect(im).toBe(true);
+    expect(await plan(page).locator('.plancap').evaluate(e => getComputedStyle(e).opacity)).toBe('1');
+    // die Karte steht in keiner Kombination
+    expect(await page.evaluate(() => KOMBI.some(k => k.a === 'karte' || k.b === 'karte'))).toBe(false);
+  });
+
+  test('draußen: in jedem Raum mit Ausgang zur Stadt öffnet der Knopf sofort die Karte (ohne Laufen), Escape bringt den Fokus zurück auf den Knopf', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitStand(page, null);
+    const { da } = await raeume(page);
+    expect(da.length).toBeGreaterThanOrEqual(3);
+    for (const raum of da) {
+      await starte(page, raum);
+      const vorher = await page.evaluate(() => W.z.pos.slice());
+      await plan(page).click();
+      await expect(karte(page), raum).toBeVisible();
+      const st = await page.evaluate(() => WELT.stationVon(KARTE, W.z.raum));
+      await expect(karte(page).locator(`button[data-st="${st}"]`)).toContainText('📍');
+      expect(await page.evaluate(() => W.z.pos), 'die Figur läuft nicht').toEqual(vorher);
+      await page.keyboard.press('Escape');
+      await expect(karte(page)).toHaveCount(0);
+      await expect(plan(page)).toBeFocused();
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('draußen derselbe Weg wie der Ausgang: Reise mit dem Knopf führt zur Station', async ({ page }) => {
+    await starte(page, 'markt');
+    await plan(page).click();
+    await karte(page).locator('button[data-st="theater"]').click();
+    await expect(titel(page)).toContainText(await page.evaluate(() => RAEUME[KARTE.stationen.theater.einstieg[0]].titel));
+  });
+
+  test('drinnen: keine Karte, eine Antwort aus dem Vorrat in der kleinen Sprechblase, nie zweimal dieselbe; der Spielstand bleibt gleich', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitStand(page, null);
+    const { drin } = await raeume(page);
+    expect(drin.length).toBeGreaterThanOrEqual(3);
+    const vorrat = await page.evaluate(() => KARTE_DRINNEN.map(z => z.slice(z.indexOf('|') + 1)));
+    for (const raum of drin.filter(r => r !== 'foyer').slice(0, 3)) {
+      await starte(page, raum);
+      const z0 = await zustand(page);
+      let vorher = null;
+      for (let i = 0; i < 3; i++) {
+        await plan(page).click();
+        await expect(blase(page), raum).toBeVisible();
+        expect(await karte(page).count()).toBe(0);
+        const t = await blase(page).locator('.say').evaluate(e => e.lastChild.textContent);
+        expect(vorrat).toContain(t);
+        expect(t).not.toBe(vorher);
+        vorher = t;
+      }
+      expect(await zustand(page), 'Zustand unverändert').toEqual(z0);
+      await expect(page.locator('#leer')).toHaveAttribute('role', 'status');
+      await expect(plan(page)).toBeFocused();
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('ohne hat_karte sperrt der Knopf draußen wie der Ausgang, mit dessen Sperrgrund', async ({ page }) => {
+    await starte(page, 'markt', { pip_da: true, nb_da: true });
+    const grund = await page.evaluate(() => WELT.karteHier(RAEUME, W.z).sperrgrund);
+    await plan(page).click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText(text(grund));
+    await expect(karte(page)).toHaveCount(0);
+  });
+
+  test('der Knopf tut nichts im Gespräch, im Rätsel und bei offenem Notizbuch; Doppeltipp öffnet die Karte nur einmal', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, 'markt');
+    await ort(page, 'hebel').click();
+    await talk(page).waitFor();
+    await plan(page).click();
+    expect(await karte(page).count()).toBe(0);
+    expect(await blase(page).count()).toBe(0);
+    await spricht(page);
+    await page.locator('#nbbtn').click();
+    await page.evaluate(() => stadtplan());
+    expect(await karte(page).count()).toBe(0);
+    await page.keyboard.press('Escape');
+    await starte(page, 'buero');
+    await ort(page, 'schublade').click();
+    await expect(page.locator('.world.raetsel')).toHaveCount(1);
+    await page.evaluate(() => stadtplan());
+    expect(await blase(page).count()).toBe(0);
+    await page.locator('#zurueck').click();
+    await starte(page, 'markt');
+    await plan(page).dblclick();
+    await expect(karte(page)).toHaveCount(1);
+    await page.waitForTimeout(300);
+    await expect(karte(page)).toHaveCount(1); // der zweite Tipp schließt und fährt nicht
+    expect(fehler).toEqual([]);
+  });
+
+  test('eine Auswahl in der Leiste wird aufgehoben, der Stadtplan kombiniert nicht', async ({ page }) => {
+    await starte(page, 'markt', ANFANG, { tasche: ['karte', 'blatt_a'] });
+    await page.locator('#inv [data-g="blatt_a"]').click();
+    await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveAttribute('aria-pressed', 'true');
+    await plan(page).click();
+    await expect(karte(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveAttribute('aria-pressed', 'false');
+    expect(await page.evaluate(() => W.sel)).toBeNull();
+    await expect(talk(page)).toHaveCount(0); // kein „Das passt nicht zusammen“
+  });
+
+  test('Tastatur: Enter auf dem Knopf öffnet die Karte, Escape schließt sie und der Fokus liegt wieder auf dem Knopf', async ({ page }) => {
+    await starte(page, 'theater_aussen');
+    await plan(page).focus();
+    await page.keyboard.press('Enter');
+    await expect(karte(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(plan(page)).toBeFocused();
   });
 });

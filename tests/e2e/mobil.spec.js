@@ -166,3 +166,33 @@ test('iPhone SE hoch, sehr viele Antworten: nur die Antworten rollen, „Gesprä
   await page.locator('#gend').click();
   await expect(page.locator('#p .antw')).toHaveCount(0);
 });
+
+/* Stadtplan-Knopf und Fläche des Ausgangs zur Stadt (A16) auf allen Größen */
+for (const [name, groesse] of Object.entries({ 'groß': [1100, 700], ...GROESSEN })) {
+  test(`${name}: der Knopf „Stadtplan öffnen“ ist mindestens 44 px groß und öffnet draußen die Karte; die Fläche der Straße auch`, async ({ page }) => {
+    await starte(page, groesse, STAND('theater_aussen', [20, 90]));
+    const k = page.locator('#inv [data-g="karte"]');
+    const b = await k.boundingBox();
+    expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(44);
+    expect(b.x + b.width).toBeLessThanOrEqual(groesse[0]);
+    await k.click();
+    await expect(page.locator('.ov2.karte')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(450);
+    // Mitte jedes Rechtecks der Fläche, sofern dort kein anderer Ort liegt
+    const ziele = await page.evaluate(() => {
+      const o = WELT.karteHier(RAEUME, W.z), m = document.querySelector('#sc').getScreenCTM();
+      return (o.flaeche || []).map(([a, b, c, d]) => { const p = new DOMPoint((a + c) / 2, (b + d) / 2).matrixTransform(m); const e = document.elementFromPoint(p.x, p.y); return { x: p.x, y: p.y, frei: !!(e && e.closest('[data-fl]')) }; });
+    });
+    expect(ziele.length).toBeGreaterThan(0);
+    let n = 0;
+    for (const z of ziele.filter(z => z.frei)) {
+      await page.mouse.click(z.x, z.y);
+      await expect(page.locator('.ov2.karte')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(450);
+      n++;
+    }
+    expect(n).toBeGreaterThan(0);
+  });
+}

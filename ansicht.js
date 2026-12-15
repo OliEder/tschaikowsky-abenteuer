@@ -204,7 +204,7 @@ function weltKnopf(){
 function startWelt(){
   leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
-  W={z,busy:false,sel:null,zuletzt:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
+  W={z,busy:false,sel:null,zuletzt:null,zurueck:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();tippstellenSchalter();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
@@ -345,14 +345,36 @@ if(typeof window!=='undefined')addEventListener('resize',()=>{clearTimeout(groes
   zeichneOrte();
   if(id){const g=$(`#spl [data-id="${id}"]`);if(g)g.focus()}},120)});
 
+/* Der Stadtplan in der Leiste ist ein Knopf „Stadtplan öffnen“ (A16): nicht wählbar und nicht kombinierbar (er steht in keiner KOMBI). */
+const PLAN='karte';
+const istPlan=g=>g===PLAN&&!KOMBI.some(k=>k.a===g||k.b===g);
 function zeichneLeiste(){
   const a=document.activeElement,hatte=a&&a.closest&&a.closest('#inv')?a.dataset.g:null; // der Fokus soll beim Neuzeichnen in der Leiste bleiben
-  setHTML($('#inv'),W.z.tasche.map(g=>`<button class="slot${W.sel===g?' on':''}" data-g="${g}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
-  $$('#inv .slot').forEach(b=>b.onclick=()=>waehle(b.dataset.g));
+  setHTML($('#inv'),W.z.tasche.map(g=>istPlan(g)
+    ?`<button class="slot plan" data-g="${g}" aria-label="Stadtplan öffnen"><span class="pe" aria-hidden="true">${GEGENSTAENDE[g].e}</span><span class="plancap" aria-hidden="true">Stadtplan</span></button>`
+    :`<button class="slot${W.sel===g?' on':''}" data-g="${g}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
+  $$('#inv .slot').forEach(b=>b.onclick=()=>istPlan(b.dataset.g)?stadtplan(b):waehle(b.dataset.g));
   if(hatte){const b=$$('#inv .slot').find(x=>x.dataset.g===hatte);if(b)b.focus()}}
 
-/* Fokus nach einer Antwort: wieder auf den angetippten Ort, sonst (Ort weg, neuer Raum) auf den ersten */
+/* Stadtplan öffnen: Draußen (der Raum hat einen Ausgang zur Stadt) genau wie ein Tipp auf diesen Ausgang, ohne Hinlaufen: die Karte öffnet sich,
+   oder die Sperre des Ausgangs mit seinem Sperrgrund. Drinnen öffnet sich die Karte nicht, es kommt eine kurze Antwort wie beim Leerklick.
+   Während Gespräch, Szene, Rätsel, Gang (busy) oder bei offenem Fenster tut der Knopf nichts. Eine Auswahl in der Leiste wird aufgehoben.
+   Danach kehrt der Fokus auf den Knopf zurück. */
+const planAusgang=()=>WELT.karteHier(RAEUME,W.z);
+function stadtplan(b){
+  if(!W||W.busy||$('.ov2')||$('.world.raetsel'))return;
+  if(W.sel){W.sel=null;zeichneLeiste()}
+  W.zurueck='#inv [data-g="'+PLAN+'"]';
+  const o=planAusgang();
+  if(o)return tippe(o.id,false);
+  const r=WELT.karteDrinnen(W.z,KARTE_DRINNEN);
+  speichere();
+  W.zurueck=null; // der Fokus bleibt ohnehin auf dem Knopf
+  const k=(b&&b.isConnected?b:$('#inv [data-g="'+PLAN+'"]')).getBoundingClientRect();
+  blase(r.lines,k.left+k.width/2,k.bottom)}
+/* Fokus nach einer Antwort: wieder auf den angetippten Ort, sonst (Ort weg, neuer Raum) auf den ersten; nach dem Stadtplan wieder auf seinen Knopf */
 function fokus(){
+  if(W.zurueck){const k=$(W.zurueck);W.zurueck=null;if(k)return k.focus()}
   const orte=$$('#spl [data-id]:not(.fort)'),o=orte.find(g=>g.dataset.id===W.zuletzt)||orte[0];
   if(o)o.focus()}
 
@@ -561,12 +583,15 @@ function leerWeg(){leerNr++;const b=$('#leer');if(b&&b.firstChild)setHTML(b,'')}
 function leerKlick(e){
   if(!W||W.busy||$('.ov2')||$('.world.raetsel'))return;
   const r=WELT.leer(W.z,LEER,W.z.raum);speichere();
+  blase(r.lines,e.clientX,e.clientY)}
+/* Kleine Sprechblase an einem Bildschirmpunkt in der festen Live-Region #leer (Leerklick, Stadtplan drinnen); sie fängt keine Klicks und verschwindet nach der Lesezeit */
+function blase(lines,cx,cy){
   const box=$('#leer'),welt=$('.world');
-  if(!box||!welt||!r.lines.length)return;
-  const nr=++leerNr,zeilen=r.lines.map(split);
+  if(!box||!welt||!lines||!lines.length)return;
+  const nr=++leerNr,zeilen=lines.map(split);
   setHTML(box,`<div class="leerblase${ruhig()?'':' auf'}">${zeilen.map(([w,t])=>bubble(w,t)).join('')}</div>`);
   /* über der Stelle, sonst darunter; seitlich im Bild */
-  const bl=box.firstChild,wr=welt.getBoundingClientRect(),br=bl.getBoundingClientRect(),x=e.clientX-wr.left,y=e.clientY-wr.top;
+  const bl=box.firstChild,wr=welt.getBoundingClientRect(),br=bl.getBoundingClientRect(),x=cx-wr.left,y=cy-wr.top;
   bl.style.left=Math.max(8,Math.min(wr.width-br.width-8,x-br.width/2))+'px';
   bl.style.top=(y-br.height-14>=8?y-br.height-14:Math.min(wr.height-br.height-8,y+14))+'px';
   const sag=i=>{if(nr!==leerNr||i>=zeilen.length)return;speak(zeilen[i][1],()=>sag(i+1))};
