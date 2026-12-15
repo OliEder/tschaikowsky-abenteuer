@@ -24,7 +24,7 @@
 /* Rätsel: Leiste und Pip weichen der Frage, ein Knopf führt zurück in den Raum (wie #skip in index.html, nur breiter) */
 .world.raetsel #inv,.world.raetsel #pip{display:none}
 .play #zurueck{position:absolute;top:6px;right:8px;margin:0}
-.play #p:has(#zurueck)>.q{padding-right:220px;min-height:40px}
+.play #p:has(#zurueck)>.q{padding-right:278px;min-height:40px}
 .play #p:has(#nx) #zurueck{display:none}
 /* Fokusring auf hellem Hintergrund: weiß mit dunklem Schatten. Die zweite Auswahl schlägt die pulsierende goldene Umrandung in index.html. */
 .welt .sp:focus-visible .halo,.welt .sp:not(.done):not(.lock):not(.opt):focus-visible .halo{stroke:#fff;stroke-width:1.6;stroke-dasharray:none;filter:drop-shadow(0 0 1.2px #000)}
@@ -33,7 +33,7 @@
   .welt .keys{grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
   .welt .keys .opt{min-height:40px;padding:2px 4px;font-size:20px}
   .welt .lockd{font-size:26px;padding:2px 8px}
-  .play.welt #p:has(#zurueck)>.q{font-size:16px;margin:0 0 4px;padding-right:185px;min-height:36px}
+  .play.welt #p:has(#zurueck)>.q{font-size:16px;margin:0 0 4px;padding-right:243px;min-height:36px}
   .welt #zurueck{min-height:36px;padding:4px 10px;font-size:15px}
 }
 .sp2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.sp2 .btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:140px}.sp2 img{width:110px;height:110px;object-fit:contain}
@@ -54,3 +54,30 @@
 .nbbtn{position:absolute;right:72px;top:8px;z-index:3;width:56px;height:56px;border-radius:50%;background:var(--card);border:2px solid var(--gold);font-size:26px;padding:0}
 .nbbtn.puls{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
 @media (prefers-reduced-motion:no-preference){.nbbtn.puls{animation:nbpuls .8s ease-in-out infinite alternate}@keyframes nbpuls{to{transform:scale(1.12)}}}
+/* Notizbuch */
+.ov2.notizbuch .mbox{max-width:760px}
+.notizbuch .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.notizbuch .kopf .q{margin:0}
+.notizbuch .btn.sm{margin:0;min-height:44px}
+.notizbuch .reiter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.notizbuch .nbinhalt{max-height:min(60vh,calc(100vh - 190px));overflow:auto;margin:8px 0 0}
+.notizbuch .mel{border-bottom:1px solid #fff3;padding:8px 0}
+.notizbuch .mel .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.notizbuch .mel .row2{justify-content:flex-start}
+.notizbuch svg.noten{height:90px;width:auto;max-width:100%;display:block;background:#fff;border-radius:8px;margin:6px 0} /* feste Höhe: Noten sind bei jedem Stück gleich groß */
+.noten .ls,.noten .hl,.noten .st,.noten .fl{stroke:#222;stroke-width:.35;fill:none}
+.noten .n{fill:#222}.noten .n.offen{fill:none;stroke:#222;stroke-width:.5}
+.noten .tk{font-size:6px;font-weight:700;fill:#222}.noten .vz{font-size:6px;fill:#222}.noten .pk{fill:#222}
+.notizbuch .gel{padding-left:20px}.notizbuch .gel li{margin:6px 0}
+.notizbuch:focus{outline:none}
+/* Im Rätsel bleibt der Notizbuch-Knopf oben rechts, der Zurück-Knopf rückt links daneben (Frage und Platz dafür: 220 + 58 px) */
+.world.raetsel #zurueck{right:66px}
+/* Niedriges Querformat: Notizbuch spart Platz */
+@media (max-height:480px){
+  .ov2.notizbuch{padding:6px}
+  .ov2.notizbuch .mbox{padding:6px 10px}
+  .notizbuch .kopf .q{font-size:16px}
+  .notizbuch .reiter{margin:4px 0}
+  .notizbuch .nbinhalt{max-height:calc(100vh - 124px);margin-top:4px}
+  .notizbuch .mel{padding:4px 0}
+}

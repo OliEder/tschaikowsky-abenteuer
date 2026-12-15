@@ -1,6 +1,6 @@
 /* Tests der Lauf-Geometrie und des Notenbilds in ansicht.js (rein, ohne Browser). */
 const test=require('node:test'),assert=require('node:assert/strict');
-const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie}=require('../ansicht.js');
+const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie,reiterWeiter}=require('../ansicht.js');
 const weg=[[0,0],[10,0],[10,10]];
 const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' ≠ '+b);
 
@@ -255,4 +255,18 @@ test('karteGeometrie: keine Beschriftung der echten Karte liegt auf einem Weg od
     const treffer=punkte.filter(([x,y])=>x>x0&&x<x1&&y>y0&&y<y1);
     assert.equal(treffer.length,0,p.id+' liegt auf einem Weg bei '+JSON.stringify(treffer[0]));
     for(const q of g.pins)assert.ok(!(q.x>x0-2&&q.x<x1+2&&q.y>y0-2&&q.y<y1+2),p.id+' überdeckt den Pin '+q.id)}
+});
+
+test('reiterWeiter: Pfeiltasten laufen im Kreis, Home und End springen, andere Tasten und unbekannte Reiter ergeben null',()=>{
+  const ids=['melodien','gelernt','fragen'];
+  assert.equal(reiterWeiter(ids,'melodien','ArrowRight'),'gelernt');
+  assert.equal(reiterWeiter(ids,'fragen','ArrowRight'),'melodien');
+  assert.equal(reiterWeiter(ids,'melodien','ArrowLeft'),'fragen');
+  assert.equal(reiterWeiter(ids,'gelernt','ArrowLeft'),'melodien');
+  assert.equal(reiterWeiter(ids,'gelernt','Home'),'melodien');
+  assert.equal(reiterWeiter(ids,'gelernt','End'),'fragen');
+  assert.equal(reiterWeiter(ids,'gelernt','a'),null);
+  assert.equal(reiterWeiter(ids,'gelernt','ArrowDown'),null);
+  assert.equal(reiterWeiter(ids,'nix','ArrowRight'),null);
+  assert.equal(reiterWeiter([],'x','ArrowRight'),null);
 });

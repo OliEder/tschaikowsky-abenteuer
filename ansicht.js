@@ -96,6 +96,18 @@ function notenbild(noten,takt){
     if(d===3||d===6)svg+=`<circle class="pk" cx="${x+4.6}" cy="${stufe%2===0?yy-1.5:yy}" r=".7"/>`});
   return svg+'</svg>'}
 
+/* ---------- Reiter (rein, in Node testbar) ---------- */
+/* Pfeiltasten wechseln den Reiter im Kreis, Home und End springen an den Rand; jede andere Taste oder ein unbekannter Reiter ergibt null */
+function reiterWeiter(ids,aktuell,taste){
+  const n=ids.length,i=ids.indexOf(aktuell);
+  if(i<0)return null;
+  switch(taste){
+    case 'ArrowRight':return ids[(i+1)%n];
+    case 'ArrowLeft':return ids[(i-1+n)%n];
+    case 'Home':return ids[0];
+    case 'End':return ids[n-1];
+    default:return null}}
+
 /* ---------- Darstellung ---------- */
 const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
 const SPIELER={
@@ -129,8 +141,8 @@ function startWelt(){
   leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
   W={z,busy:false,sel:null,zuletzt:null};
-  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><div id="p" aria-live="polite"></div></div></div>`);
-  hudWire();$('#pip').onclick=pipFragt;
+  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="p" aria-live="polite"></div></div></div>`);
+  hudWire();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();
   if(gueltigerSpieler(W.z.spieler))zeigeRaum();
   else waehleSpieler(()=>{zeigeRaum();fokus()})}
 
@@ -207,6 +219,7 @@ function waehle(g){
 function sprich(lines,done){
   if(!lines||!lines.length){if(done)done();return}
   W.busy=true;
+  if($('.ov2.notizbuch'))return later(()=>sprich(lines,done),200); // bei offenem Notizbuch beginnt die Sprechblase erst nach dem Schließen
   dialog(panel(),lines,()=>{setHTML(panel(),'');W.busy=false;if(done)done()})}
 
 /* „Notiert“-Hinweis: Die ersten drei Einträge groß und länger, der Notizbuch-Knopf pulsiert (falls es ihn gibt); danach nur kurz */
@@ -222,6 +235,58 @@ function notiere(text){
 function notiereWissen(id){
   WELT.gelesen(W.z,id);speichere();
   const w=KATALOG.wissen[id];if(w)notiere(w.text)}
+/* Ob eine Datei (Summen-Ton) im Projekt liegt, wird einmal je Datei geprüft (ein Byte, nur vom eigenen Server oder aus dem Speicher); fehlt sie, gibt es keinen Knopf. */
+const summenDa=new Map();
+/* Notizbuch: Fenster über dem Spiel mit den Reitern Melodien, Gelernt, Fragen. Immer erreichbar, auch im Rätsel und im Gespräch.
+   Die Seite dahinter ist gesperrt (inert), ein laufendes Gespräch wird angehalten, Escape schließt (und geht nie an die Seite weiter),
+   die Pfeiltasten wechseln die Reiter, Tab läuft im Kreis. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
+function notizbuch(tab='melodien'){
+  if($('.ov2'))return;
+  const g=gen,nb=WELT.notizbuch(W.z,KATALOG),play=$('.play'),t=talk,pz=$('#pz');
+  const pausiert=!!t&&!(pz&&pz.getAttribute('aria-label')==='Fortsetzen'); // eine schon angehaltene Sprechblase bleibt auch danach angehalten
+  if(pausiert)t.pause();
+  const ov=document.createElement('div');
+  ov.className='ov2 notizbuch';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Notizbuch');ov.tabIndex=-1;
+  const REITER=[['melodien','🎵','Melodien'],['gelernt','📖','Gelernt'],['fragen','❓','Fragen']],IDS=REITER.map(r=>r[0]);
+  const bild=m=>{try{return notenbild(m.noten,m.takt)}catch(e){return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
+  const inhalt={
+    melodien:()=>nb.melodien.length?nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"></span>`:''}${m.ausschnitt?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`).join(''):'<p class="note">Noch keine Melodie notiert. Hör dich in der Stadt um!</p>',
+    gelernt:()=>nb.gelernt.length?`<ul class="gel">${nb.gelernt.map(x=>`<li>${esc(x.text)}${x.zusatz?' <small>Zusatz</small>':''}</li>`).join('')}</ul>`:'<p class="note">Noch nichts notiert.</p>',
+    fragen:()=>nb.fragen.length?`<ul class="gel">${nb.fragen.map(q=>`<li>${esc(q.text)}</li>`).join('')}</ul>`:'<p class="note">Gerade keine offenen Fragen. Schau dich weiter um!</p>'};
+  let wache=0,ab=()=>{},spielte=false;
+  const zu=()=>{
+    clearInterval(wache);ab();document.removeEventListener('keydown',taste,true);ov.remove();if(play)play.inert=false;
+    if(g!==gen)return; // das Spiel wurde verlassen: nichts mehr anfassen
+    stopClip();
+    if(pausiert&&talk===t)spielte?t.replay():t.toggle(); // nach einem Klang im Fenster ist die Stimme weg: die Zeile beginnt neu
+    const b=$('#nbbtn');if(b)b.focus()};
+  /* Summen-Knöpfe erscheinen erst, wenn die Datei da ist */
+  const summen=()=>ov.querySelectorAll('[data-summen]').forEach(sp=>{
+    const c=sp.dataset.summen,zeige=()=>ov.querySelectorAll('[data-summen]').forEach(x=>{if(x.dataset.summen===c&&!x.firstChild)setHTML(x,clipBtn(esc(c),'🎶 Summen'))});
+    if(summenDa.get(c)===true)return zeige();
+    if(summenDa.has(c))return;
+    summenDa.set(c,false);
+    fetch('audio/'+c+'.mp3?v=2',{headers:{Range:'bytes=0-0'}}).then(r=>{if(r.body)r.body.cancel();if(r.ok){summenDa.set(c,true);zeige()}}).catch(()=>{})});
+  const zeichne=n=>{
+    setHTML(ov,`<div class="mbox"><div class="kopf"><div class="q">📒 Notizbuch</div><button class="btn sm alt" id="nbzu" aria-label="Notizbuch schließen">✕ Schließen</button></div><div class="reiter" role="tablist" aria-label="Teile des Notizbuchs">${REITER.map(([id,e,name])=>`<button class="btn sm${id===n?'':' alt'}" role="tab" id="nbt-${id}" aria-selected="${id===n}" aria-controls="nbp" data-t="${id}"><span aria-hidden="true">${e}</span> ${name}${nb[id].length?' ('+nb[id].length+')':''}</button>`).join('')}</div><div class="nbinhalt" role="tabpanel" id="nbp" aria-labelledby="nbt-${n}">${inhalt[n]()}</div></div>`);
+    ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>wechsle(b.dataset.t));
+    ov.querySelector('#nbzu').onclick=zu;
+    summen()};
+  const wechsle=n=>{zeichne(n);ov.querySelector('[data-t="'+n+'"]').focus()};
+  /* Während das Fenster offen ist, erreicht keine Taste die Seite dahinter (Gespräch, Rätsel, Spiele hören auf document.onkeydown); die Pfeiltasten gehören den Reitern */
+  function taste(e){
+    if(e.key==='Tab'||e.key==='Escape')return; // das macht tabFalle
+    const r=e.target.closest&&e.target.closest('[role="tab"]'),n=r&&reiterWeiter(IDS,r.dataset.t,e.key);
+    if(n){e.preventDefault();wechsle(n)}
+    e.stopPropagation()}
+  ov.addEventListener('click',e=>{if(e.target.closest('[data-clip]'))spielte=true});
+  ab=tabFalle(ov,zu);
+  document.addEventListener('keydown',taste,true); // nach tabFalle angemeldet: Tab und Escape sind dort schon erledigt
+  if(play)play.inert=true;
+  document.body.appendChild(ov);
+  wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
+  zeichne(IDS.includes(tab)?tab:'melodien');
+  ov.querySelector('[aria-selected="true"]').focus()}
 /* Hören-Ort: die Melodie spielt (bei Ton aus nicht von selbst), beim ersten Mal erzählt die Erzählerin und danach kommt der Hinweis.
    Wird das Spiel mitten in der Erzählung verlassen, läuft die Rückmeldung nicht mehr (gen); der Hörstand (gehoert:) ist schon gespeichert. */
 function hoeren(r,weiter){
@@ -261,6 +326,7 @@ function tippe(id){
     antwort(r,id,von)})}
 
 function antwort(r,id,von){
+  if($('.ov2.notizbuch')){W.busy=true;return later(()=>antwort(r,id,von),200)} // das Notizbuch war schon offen, als die Figur ankam: erst danach geht es weiter
   const weiter=()=>{W.busy=false;pruefeEnde()};
   switch(r.art){
     case 'gesperrt':{
@@ -349,4 +415,4 @@ function pruefeEnde(){
     z.flaggen.ende_gezeigt=true;speichere();
     return sprich(['P|Geschafft! Das erste von acht Notenblättern ist gerettet.','E|Hier endet der Ausschnitt. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
-if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie};
+if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter};
