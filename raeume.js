@@ -1,6 +1,9 @@
 "use strict";
 /* Akt-1-Ausschnitt der Spielwelt (Prototyp 2): Markt, Theater (Außenansicht, Foyer als Verteiler, Büro, Arbeitszimmer), Buchladen (Außenansicht, Laden). Koordinaten 160×100.
-   Die Lagen der Orte, Wege und Stationen sind aus den Bildern unter img/szenen/ und img/karte.jpg gelesen (Spielkoordinate x = Pixel/8, y = Pixel/7,14 bei 1280×714).
+   Die Lagen der Orte, Wege und Stationen sind aus den Bildern unter img/szenen/ und img/karte.jpg gelesen. Die Ansicht zeigt jedes Bild (1280×714) unverzerrt und
+   seitlich beschnitten (image 160×100, preserveAspectRatio xMidYMid slice): y = Pixel/7,14 und x = (Pixel − 640)/7,14 + 80; sichtbar sind die Pixel 69 bis 1211.
+   Was links oder rechts davon liegt, gibt es im Spiel nicht (abgeschnitten sind die rechte Tür im Büro zur Hälfte, die linke Tür im Arbeitszimmer fast ganz,
+   die blaue Tür im Foyer zur Hälfte). Wege und Eingänge liegen so, dass die Figur mit dem Maßstab des Raums ganz im Bild steht.
    Die Texte laufen ohne Aufnahme (fertig:false). Sprecher wie in data.js: E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler.
    Das Spiel beginnt im Foyer mit der Anfangsszene (foyer.tsch_anfang, ausgelöst durch eintritt beim Betreten, bis pip_da). Sie setzt das Vorwissen
    (kennt_tsch, hat_karte, pip_da, nb_da, blatt_geklaut, kennt_ballett) und gibt den Stadtplan; erst danach öffnen sich die Türen des Foyers.
@@ -20,24 +23,24 @@ const NUSS_SONST=[['E|Der kleine Nussknacker nickt dir zu. Den hast du schon gef
 const nuss=(x,y,lohn,lines)=>({id:'nuss',art:'versteck',x,y,cap:'Versteckter Nussknacker',lohn,lines,sonst:NUSS_SONST});
 const RAEUME={
  markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,massstab:1.1,snow:18,
-  weg:[[8,88],[80,88],[152,88]],
-  eingaenge:{start:[60,88]},
+  weg:[[10,88],[80,88],[150,88]],
+  eingaenge:{start:[58,88]},
   orte:[
-   {id:'hebel',art:'ansehen',x:128,y:63,cap:'Nussknacker',
+   {id:'hebel',art:'ansehen',x:134,y:63,cap:'Nussknacker',
     reaktionen:[{id:'knack',lines:[ // ein Spaß ohne Fortschritt: Pip stellt sich in der Anfangsszene vor
       'E|Neben einem Stand steht ein großer, geschnitzter Nussknacker. Du drückst den Hebel in seinem Rücken. Knack!',
       'P|Huch! Mit dem lege ich mich lieber nicht an. Der knackt sogar Mäuse!']}],
     sonst:[['E|Knack! Der Nussknacker beißt auf eine Nuss, die gar nicht da ist.'],['E|Der Nussknacker schaut grimmig. Das gehört zu seinem Beruf.']]},
-   {id:'stand',art:'gegenstand',x:101,y:69,cap:'Marktstand',gibt:'blatt_a',flagge:'zehn_uhr',lines:[ // zehn_uhr öffnet die Bürotür im Foyer
+   {id:'stand',art:'gegenstand',x:104,y:69,cap:'Marktstand',gibt:'blatt_a',flagge:'zehn_uhr',lines:[ // zehn_uhr öffnet die Bürotür im Foyer
      'E|Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.',
      'P|Das war bestimmt der Mäusekönig! Heb es gut auf, jedes Stück zählt.',
      'E|Irgendwo schlägt die Turmuhr zehn.',
      'P|Zehn Uhr! Jetzt ist das Büro im Theater offen.'],
     hinweise:['P|Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf?','P|Unter einem der Stände liegt etwas, das nicht dorthin gehört.','P|Der Drehorgelspieler sieht den ganzen Tag, was auf dem Markt passiert. Frag ihn doch mal!']},
-   {id:'drehorgel',art:'hoeren',melodie:'marsch',flagge:'hat_gehoert',x:67,y:66,cap:'Drehorgel',e:'🎶',lines:[
+   {id:'drehorgel',art:'hoeren',melodie:'marsch',flagge:'hat_gehoert',x:65,y:66,cap:'Drehorgel',e:'🎶',lines:[
      'E|Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
      'E|Du schreibst dir die Noten auf, so gut du kannst.']},
-   {id:'spieler',art:'gespraech',x:50,y:82,cap:'Drehorgelspieler',figur:'drehorgel',
+   {id:'spieler',art:'gespraech',x:46,y:82,cap:'Drehorgelspieler',figur:'drehorgel',
     start:[{knoten:'hallo'}],
     knoten:{ // der Tipp zum Schloss ist Hilfe, keine Voraussetzung: gelernt:tipp_gehilfe steht in keiner Bedingung
      hallo:{lines:['D|Guten Tag! Kalt heute, was? Da helfen nur Musik und gebrannte Mandeln.'],optionen:[
@@ -52,44 +55,44 @@ const RAEUME={
      gehilfe:{lines:['D|Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.','D|Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.'],wissen:'tipp_gehilfe',
        verweis:['D|Den Gehilfen? Von dem habe ich dir schon erzählt. Steht bestimmt in deinem Notizbuch!'],optionen:[
        {text:'Danke für den Tipp!',ende:true}]}}},
-   nuss(36,59,{art:'wissen',id:'striezelmarkt'},['E|In der Auslage eines kleinen Standes steht, zwischen den Waren, ein winziger Nussknacker.','P|Er flüstert: Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt.']),
+   nuss(31,59,{art:'wissen',id:'striezelmarkt'},['E|In der Auslage eines kleinen Standes steht, zwischen den Waren, ein winziger Nussknacker.','P|Er flüstert: Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt.']),
    /* Fläche: die beiden Schilder und der Pfahl des Wegweisers, die Gasse zwischen den Buden in die Stadt hinein, das Pflaster am unteren Bildrand */
-   {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[71,13,91,30],[79,30,85,76],[40,57,54,64],[14,91,82,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[70,13,92,30],[79,30,86,76],[35,57,51,64],[6,91,66,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Denk an den Stadtplan von Tschaikowski! Am Wegweiser kannst du ihn aufschlagen.']}]},
 
  buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,massstab:1.7,
-  weg:[[24,92],[70,92],[140,92]],
-  eingaenge:{strasse:[100,92],tuer:[112,92]}, // mit massstab 1.7 stünde das Kind an der linken Tür vor dem Papierkorb, rechts vor dem Nussknacker
+  weg:[[20,92],[69,92],[144,92]],
+  eingaenge:{strasse:[102,92],tuer:[116,92]}, // mit massstab 1.7 stünde das Kind an der linken Tür vor dem Papierkorb, rechts vor dem Nussknacker
   orte:[
-   {id:'kalender',art:'ansehen',x:109,y:24,cap:'Kalender',
+   {id:'kalender',art:'ansehen',x:112,y:24,cap:'Kalender',
     reaktionen:[{id:'jahr',wissen:'jahr1892',
       verweis:['P|Hast du dir dazu nicht etwas aufgeschrieben? Vielleicht steht im Notizbuch die Lösung.'],
       lines:['E|Ein Wandkalender. Oben steht das Jahr: 1892.','P|Das merken wir uns!']}],
     sonst:[['E|Die Tage sind mit Bleistift durchgestrichen.'],['E|Ein ganz normaler Wandkalender.']]},
-   {id:'bild',art:'ansehen',x:58,y:22,cap:'Gemälde',
+   {id:'bild',art:'ansehen',x:55,y:22,cap:'Gemälde',
     reaktionen:[{id:'zar',wissen:'zar',lines:['E|Ein Gemälde: ein ernster Mann in Uniform, mit Bart und vielen Orden.','P|Das ist der Zar! Bis 1917 regierte in Russland ein Zar.']}],
     sonst:[['E|Der Zar schaut streng.'],['E|Die Orden auf seiner Uniform glänzen im Lampenlicht.']]},
-   {id:'schublade',art:'raetsel',x:73,y:61,cap:'Schublade',gibt:'schluessel',klaert:['jahr1892'],
+   {id:'schublade',art:'raetsel',x:72,y:61,cap:'Schublade',gibt:'schluessel',klaert:['jahr1892'],
     raetsel:{code:'Das Zahlenschloss hat vier Stellen. Welche Zahl öffnet es?',ans:'1892',why:'P|Schau dir die Dinge im Raum genau an.'},
     nach:['E|Klick! In der Schublade liegt ein kleiner Schlüssel.'],
     hinweise:['P|Ein Zahlenschloss mit vier Stellen … wer sperrt so etwas ab?','P|Vielleicht steht die Zahl ja irgendwo hier im Raum.','P|Frag mal auf dem Markt, wer hier so alles zum Theater kommt.'], // Stufe 3: der Drehorgelspieler und sein Tipp
     irre:{text:'P|Ich wette, die Zahl steht auf dem Gemälde an der Wand!',ort:'bild',gestaendnis:'P|Äh … da war keine Zahl. Das war nur ein kleiner Scherz. Fast.'}},
-   {id:'spieluhr',art:'hoeren',melodie:'walzer',flagge:'hat_gehoert',x:48,y:53,cap:'Spieluhr',e:'🎶',lines:[
+   {id:'spieluhr',art:'hoeren',melodie:'walzer',flagge:'hat_gehoert',x:44,y:53,cap:'Spieluhr',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Spieluhr. Du ziehst sie auf, und eine Melodie zum Drehen erklingt.',
      'E|Du schreibst dir die Noten auf.']},
-   {id:'papierkorb',art:'gegenstand',x:34,y:78,cap:'Papierkorb',gibt:'blatt_b',lines:['E|Im Papierkorb liegt ein zerrissenes Stück Notenpapier: eine halbe Seite!'],
+   {id:'papierkorb',art:'gegenstand',x:28,y:78,cap:'Papierkorb',gibt:'blatt_b',lines:['E|Im Papierkorb liegt ein zerrissenes Stück Notenpapier: eine halbe Seite!'],
     hinweise:['P|Manchmal landet etwas Wichtiges, wo man es nicht erwartet.','P|Ein zerrissenes Blatt will doch keiner mehr haben, oder?','P|Was macht man im Büro mit Papier, das keiner mehr will? Schau dort nach, wo es landet.']},
-   nuss(125,46,{art:'wissen',id:'spieluhr'},['E|Am oberen Rand eines Plakats sitzt ein winziger Nussknacker.','P|Er hat die Spieluhr durchschaut: Eine Walze mit kleinen Stiften zupft die dünnen Metallzinken eines Kamms. So entsteht die Melodie.']),
-   {id:'tuer',art:'ausgang',x:148,y:52,cap:'Tür',darstellung:'tuer',ziel:['arbeitszimmer','tuer'],mit:'schluessel',
+   nuss(130,46,{art:'wissen',id:'spieluhr'},['E|Am oberen Rand eines Plakats sitzt ein winziger Nussknacker.','P|Er hat die Spieluhr durchschaut: Eine Walze mit kleinen Stiften zupft die dünnen Metallzinken eines Kamms. So entsteht die Melodie.']),
+   {id:'tuer',art:'ausgang',x:154,y:52,cap:'Tür',darstellung:'tuer',ziel:['arbeitszimmer','tuer'],mit:'schluessel',
     sperrgrund:'P|Die Tür zu Tschaikowskis Arbeitszimmer ist abgeschlossen. Wir brauchen einen Schlüssel!',
     hinweise:['P|Hinter dieser Tür arbeitet Tschaikowski. Aber sie ist abgeschlossen.','P|Eine abgeschlossene Tür wartet auf etwas aus deiner Tasche.','P|Erinnerst du dich, was in der Schublade lag? Genau das braucht die Tür.']},
-   {id:'strasse',art:'ausgang',x:14,y:50,cap:'Ins Foyer',darstellung:'tuer',ziel:['foyer','buero']}]},
+   {id:'strasse',art:'ausgang',x:8,y:50,cap:'Ins Foyer',darstellung:'tuer',ziel:['foyer','buero']}]},
 
  arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,massstab:1.45,
-  weg:[[22,92],[70,92],[128,92]],
-  eingaenge:{tuer:[40,92]}, // rechts neben dem Korb an der Tür (massstab 1.45)
+  weg:[[15,92],[69,92],[134,92]],
+  eingaenge:{tuer:[35,92]}, // rechts neben dem Korb an der Tür (massstab 1.45)
   orte:[
-   {id:'tsch',art:'gespraech',x:66,y:86,cap:'Tschaikowski',figur:'tsch',
+   {id:'tsch',art:'gespraech',x:68,y:86,cap:'Tschaikowski',figur:'tsch',
     start:[{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}],
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien); er ist die Anlaufstelle für jeden Fund
      hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?','T|Ich fürchte, mein erstes Notenblatt ist sogar zerrissen worden.'],optionen:[
@@ -127,30 +130,30 @@ const RAEUME={
      marsch:{lines:['T|Der Marsch! So beginnt im Ballett die Weihnachtsfeier der Kinder. Hör den gleichmäßigen Schritt.'],optionen:[{text:'Danke!',weiter:'melodien'}]},
      walzer:{lines:['T|Der Blumenwalzer! Dazu dreht man sich im Kreis: eins, zwei, drei, eins, zwei, drei.'],optionen:[{text:'Danke!',weiter:'melodien'}]},
      zuckerfee:{lines:['T|Der Tanz der Zuckerfee! Es klingt, als würden kleine Glöckchen tanzen.'],optionen:[{text:'Danke!',weiter:'melodien'}]}}},
-   {id:'klavier',art:'raetsel',x:130,y:66,cap:'Klavier',mit:'notenblatt',flagge:'klavier_gespielt',
+   {id:'klavier',art:'raetsel',x:136,y:66,cap:'Klavier',mit:'notenblatt',flagge:'klavier_gespielt',
     braucht:['gehoert:marsch','gehoert:walzer','gehoert:zuckerfee','tsch_blatt1'], // tsch_blatt1: Tschaikowski hat das ganze Blatt gesehen (Anlaufstelle)
     sperrgrund:'T|Ich würde dir gern etwas vorspielen. Aber noch ist die Zeit dafür nicht reif.',
     raetsel:{passt:'walzer',optionen:['marsch','walzer','zuckerfee'],why:'P|Vergleiche die Noten mit dem Klang. Summ die Melodie noch einmal und zähl mit, wie viele Schläge ein Takt hat!'},
     nach:['T|Richtig, das war der Blumenwalzer! Nun gehört das Blatt auf das Notenpult.'],
     hinweise:['P|Ein Klavier ohne Noten ist ein trauriges Klavier.','P|Tschaikowski spielt erst, wenn er ein ganzes Blatt gesehen hat und du die Melodien der Stadt kennst.','P|Zeig Tschaikowski, was du gefunden hast. Und hör gut hin: Auf dem Markt, im Büro und im Buchladen spielt Musik.']},
-   {id:'notenpult',art:'ansehen',x:101,y:49,cap:'Notenpult',braucht:['klavier_gespielt'],mit:'notenblatt',blatt:'b1',
+   {id:'notenpult',art:'ansehen',x:104,y:49,cap:'Notenpult',braucht:['klavier_gespielt'],mit:'notenblatt',blatt:'b1',
     sperrgrund:'T|Das Pult bleibt leer, bis wir wissen, zu welchem Stück das Blatt gehört.',
     lines:['E|Du legst das Notenblatt auf das Pult. Es passt genau!','T|Das erste Blatt von acht! Danke dir.'],
     hinweise:['P|Ein leeres Notenpult sieht ein bisschen einsam aus.','P|Das Blatt hat seinen Platz noch nicht gefunden.','P|Was hat Tschaikowski nach dem Vorspielen gesagt? Wohin gehört das Blatt?']},
-   nuss(50,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett zwischen den Büchern steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.']),
-   {id:'treppe',art:'ausgang',x:10,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer']}]},
+   nuss(46,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett zwischen den Büchern steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.']),
+   {id:'treppe',art:'ausgang',x:6,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer']}]},
 
  buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,massstab:0.8,
-  weg:[[10,92],[70,92],[150,92]],
-  eingaenge:{tuer:[28,92]},
+  weg:[[8,92],[69,92],[152,92]],
+  eingaenge:{tuer:[22,92]},
   orte:[
-   {id:'regal',art:'ansehen',x:55,y:30,cap:'Bücherregal',
+   {id:'regal',art:'ansehen',x:52,y:30,cap:'Bücherregal',
     reaktionen:[{id:'nuss',lines:['E|Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern.','E|Ein zweiter Nussknacker steht draußen im Schaufenster.']}],
     sonst:[['E|Bücher über Bücher. Hier könntest du Stunden verbringen.'],['E|Es riecht nach altem Papier.']]},
-   {id:'musikdose',art:'hoeren',melodie:'zuckerfee',flagge:'hat_gehoert',x:143,y:24,cap:'Musikdose',e:'🎶',lines:[
+   {id:'musikdose',art:'hoeren',melodie:'zuckerfee',flagge:'hat_gehoert',x:151,y:24,cap:'Musikdose',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Musikdose. Du drehst an der Kurbel, und kleine Glöckchen spielen eine zarte Melodie.',
      'E|Du schreibst dir die Noten auf.']},
-   {id:'buchhaendler',art:'gespraech',x:57,y:88,cap:'Buchhändler',figur:'buch',
+   {id:'buchhaendler',art:'gespraech',x:54,y:88,cap:'Buchhändler',figur:'buch',
     start:[{wenn:['b_gruss'],knoten:'wieder'},{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['B|Willkommen in meinem Buchladen! Die ganze Stadt redet vom neuen Ballett im Theater.','B|Am Fenster liegt das Buch mit der Geschichte dazu.'],optionen:[ // er kennt das Ballett aus der Stadt und sagt es von sich aus
@@ -171,17 +174,17 @@ const RAEUME={
        {text:'Danke!',weiter:'wieder'}]},
      musik:{lines:['B|Hör dir die Musikdose dort auf dem Regal an.','B|Sie spielt ein Stück aus Herrn Tschaikowskis neuem Ballett!'],optionen:[ // ein Anlass für den Hören-Ort
        {text:'Danke!',weiter:'wieder'}]}}},
-   nuss(103,71,{art:'wissen',id:'hoffmann_vielseitig'},['E|Am Ende des Ladentischs steht ein winziger Nussknacker, gleich neben dem Tintenfass.','P|Er flüstert: E. T. A. Hoffmann hat nicht nur das Märchen vom Nussknacker geschrieben. Er war auch Richter, hat Musik komponiert und gezeichnet.']),
-   {id:'tuer_raus',art:'ausgang',x:21,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',ziel:['buchladen_aussen','tuer']}]},
+   nuss(106,71,{art:'wissen',id:'hoffmann_vielseitig'},['E|Am Ende des Ladentischs steht ein winziger Nussknacker, gleich neben dem Tintenfass.','P|Er flüstert: E. T. A. Hoffmann hat nicht nur das Märchen vom Nussknacker geschrieben. Er war auch Richter, hat Musik komponiert und gezeichnet.']),
+   {id:'tuer_raus',art:'ausgang',x:14,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',ziel:['buchladen_aussen','tuer']}]},
 
  foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,massstab:1.05,
-  weg:[[8,88],[80,88],[152,88]],
-  eingaenge:{eingang:[24,88],buero:[96,88]},
+  weg:[[10,88],[80,88],[150,88]],
+  eingaenge:{eingang:[17,88],buero:[98,88]},
   eintritt:[{nicht:['pip_da'],ort:'tsch_anfang'}],
   orte:[
    /* Anfangsszene: geführt, wenige Antworten. Die Gabe des Stadtplans setzt das Wissen über Tschaikowski, Ballett und Blätter; Pip setzt am Ende pip_da und nb_da.
       Wer abbricht, beginnt beim nächsten Betreten (oder Antippen) neu, nach der Gabe bei Pip. */
-   {id:'tsch_anfang',art:'gespraech',x:68,y:86,cap:'Tschaikowski',figur:'tsch',zeige:{nicht:['pip_da']},
+   {id:'tsch_anfang',art:'gespraech',x:67,y:86,cap:'Tschaikowski',figur:'tsch',zeige:{nicht:['pip_da']},
     start:[{wenn:['hat_karte'],knoten:'stolpern'},{knoten:'anfang'}],
     knoten:{
      anfang:{lines:['E|Sankt Petersburg, kurz vor Weihnachten. Im Foyer des Mariinski-Theaters ist es warm und hell.','E|Du tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ geprobt.'],optionen:[
@@ -208,56 +211,56 @@ const RAEUME={
        {text:'Dann suchen wir zusammen!',weiter:'notiz'}]},
      notiz:{lines:['P|Hier ist dein Notizbuch. Schreib dir alles auf, dann vergisst du nichts.','P|Komm, wir schauen uns um!'],wissen:'anfang',optionen:[
        {text:'Los geht’s!',setzt:['pip_da','nb_da'],ende:true}]}}},
-   {id:'eingangstuer',art:'ausgang',x:16,y:59,cap:'Eingangstür',darstellung:'tuer',ziel:['theater_aussen','tuer'],braucht:['pip_da'],sperrgrund:'E|Halt! Hier im Foyer wartet noch jemand auf dich.',
+   {id:'eingangstuer',art:'ausgang',x:8,y:59,cap:'Eingangstür',darstellung:'tuer',ziel:['theater_aussen','tuer'],braucht:['pip_da'],sperrgrund:'E|Halt! Hier im Foyer wartet noch jemand auf dich.',
     hinweise:['P|Die Notenblätter liegen bestimmt nicht alle hier im Foyer.','P|Mit dem Stadtplan kommen wir in die Stadt. Aber erst müssen wir hinaus.','P|Tschaikowski war zuletzt auf dem Weihnachtsmarkt. Geh links durch die Eingangstür hinaus.']},
-   {id:'garderobe',art:'ansehen',x:52,y:60,cap:'Garderobe',zeige:{wenn:['pip_da']},
+   {id:'garderobe',art:'ansehen',x:49,y:60,cap:'Garderobe',zeige:{wenn:['pip_da']},
     reaktionen:[{id:'mantel',wissen:'garderobe',lines:['E|Am Garderobentresen geben die Gäste im Winter ihre dicken Mäntel ab.','E|Auf dem Tresen steht eine kleine Glocke. Ding!']}],
     sonst:[['E|Ding! Die Glocke klingt hell durch das Foyer.'],['E|An den Haken hängt gerade kein einziger Mantel.']]},
-   {id:'hausplan',art:'ansehen',x:77,y:48,cap:'Hausplan',zeige:{wenn:['pip_da']},
+   {id:'hausplan',art:'ansehen',x:78,y:50,cap:'Hausplan',zeige:{wenn:['pip_da']},
     reaktionen:[{id:'plan',lines:['E|Eine Skizze des Hauses, in einen Rahmen gehängt.','P|Siehst du die vielen Räume? Nicht alle kennen wir schon. Das Theater ist größer, als es von außen aussieht.']}],
     sonst:[['E|Zimmer neben Zimmer: Der Plan sieht aus wie ein Labyrinth.'],['P|Auf dem Plan finde ich jeden Weg, nur den zum Käse nicht.']]},
    /* Zehn-Uhr-Tor: der Sperrgrund passt vor und nach der Anfangsszene; die Hinweise passen vor und nach zehn Uhr (Stufe 3 führt zum Markt) */
-   {id:'buerotuer',art:'ausgang',x:94,y:63,cap:'Tür zum Büro',darstellung:'tuer',ziel:['buero','strasse'],braucht:['pip_da','zehn_uhr'],sperrgrund:'E|Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr.',
+   {id:'buerotuer',art:'ausgang',x:96,y:63,cap:'Tür zum Büro',darstellung:'tuer',ziel:['buero','strasse'],braucht:['pip_da','zehn_uhr'],sperrgrund:'E|Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr.',
     hinweise:['P|Im Theater gibt es mehr als dieses Foyer.','P|Die Tür in der Mitte führt ins Büro. Aber erst ab zehn Uhr!','P|Hat die Turmuhr schon zehn geschlagen? Wenn nicht, suchen wir erst auf dem Weihnachtsmarkt.']},
-   {id:'probensaal',art:'ansehen',x:112,y:50,cap:'Rundbogentür',zeige:{wenn:['pip_da']},
+   {id:'probensaal',art:'ansehen',x:116,y:50,cap:'Rundbogentür',zeige:{wenn:['pip_da']},
     reaktionen:[{id:'tuer',wissen:'spitzenschuhe',lines:['E|Über der Rundbogentür hängen zwei Ballettschuhe. Die Tür ist verschlossen.','P|Da drin probt gerade das Ballett. Heute ohne dich, du hast Wichtigeres zu tun!']}],
     sonst:[['E|Die Tür bleibt zu. Leise klingt Klaviermusik hindurch.'],['P|Noch ist es nicht Zeit für den Probensaal.']]},
-   {id:'buehne',art:'ansehen',x:130,y:63,cap:'Schmale Tür',zeige:{wenn:['pip_da']},
+   {id:'buehne',art:'ansehen',x:136,y:63,cap:'Schmale Tür',zeige:{wenn:['pip_da']},
     reaktionen:[{id:'tuer',wissen:'buehne',lines:['E|Die schmale Tür in der Seitenwand führt zur Bühne. Sie ist verschlossen.','P|Dahinter wird gebaut und gemalt, bevor der Vorhang aufgeht.']}],
     sonst:[['E|Von der Bühne dringt ein dumpfes Hämmern herüber.'],['P|Die schmale Tür geht heute nicht auf.']]},
-   {...nuss(112,25,{art:'instrument',id:'triangel'},['E|Hoch über der Rundbogentür steht ein winziger Nussknacker. In der Hand hält er eine Triangel.','E|Ting! Er schenkt sie dir für deine Sammlung.']),zeige:{wenn:['pip_da']}},
-   {id:'zuschauerraum',art:'ansehen',x:147,y:45,cap:'Blaue Tür',zeige:{wenn:['pip_da']},
+   {...nuss(116,25,{art:'instrument',id:'triangel'},['E|Hoch über der Rundbogentür steht ein winziger Nussknacker. In der Hand hält er eine Triangel.','E|Ting! Er schenkt sie dir für deine Sammlung.']),zeige:{wenn:['pip_da']}},
+   {id:'zuschauerraum',art:'ansehen',x:155,y:45,cap:'Blaue Tür',zeige:{wenn:['pip_da']},
     reaktionen:[{id:'tuer',wissen:'orchestergraben',lines:['E|Die blaugoldene Doppeltür öffnet erst zur Vorstellung.','P|Dahinter sitzen abends die Gäste.']}],
     sonst:[['E|Die blauen Flügel der Tür glänzen golden im Licht des Kronleuchters.'],['P|Bis zur Vorstellung bleibt diese Tür zu.']]}]},
 
  theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,massstab:0.95,snow:18,
-  weg:[[8,90],[80,90],[152,90]],
-  eingaenge:{strasse:[20,90],tuer:[117,90]},
+  weg:[[10,90],[80,90],[150,90]],
+  eingaenge:{strasse:[13,90],tuer:[121,90]},
   orte:[
-   {id:'plakat',art:'ansehen',x:145,y:52,cap:'Plakat',
+   {id:'plakat',art:'ansehen',x:150,y:55,cap:'Plakat',
     reaktionen:[{id:'mariinski',wissen:'mariinski',lines:[
       'E|Ein großes Plakat zeigt eine Tänzerin im weißen Tutu, die auf den Zehenspitzen tanzt.',
       'P|Mein Zuhause, das Mariinski-Theater! Es wurde 1860 eröffnet. Bald wird hier der Nussknacker zum ersten Mal getanzt.']}],
     sonst:[['E|Die Tänzerin auf dem Plakat balanciert auf den Zehenspitzen.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},
-   {id:'tuer',art:'ausgang',x:117,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['foyer','eingang']},
-   nuss(60,66,{art:'tipp',id:'tipp_fragen'},['E|Auf einer Stufe der Treppe steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.']),
+   {id:'tuer',art:'ausgang',x:121,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['foyer','eingang']},
+   nuss(58,66,{art:'tipp',id:'tipp_fragen'},['E|Auf einer Stufe der Treppe steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.']),
    /* Fläche: der Platz links mit der Straße zu den Kutschen und der Stadt im Hintergrund, bis an den linken und unteren Bildrand (vor der Treppe) */
-   {id:'strasse',art:'ausgang',x:28,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[0,60,38,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   {id:'strasse',art:'ausgang',x:22,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[0,60,33,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Das Theater ist groß, aber die Stadt ist noch größer.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links auf die Straße, dann öffnet sich der Stadtplan.']}]},
 
  buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,massstab:1.05,snow:18,
-  weg:[[8,92],[80,92],[152,92]],
-  eingaenge:{strasse:[136,92],tuer:[101,92]},
+  weg:[[10,92],[80,92],[150,92]],
+  eingaenge:{strasse:[143,92],tuer:[104,92]},
   orte:[
-   {id:'schaufenster',art:'ansehen',x:60,y:58,cap:'Schaufenster',
+   {id:'schaufenster',art:'ansehen',x:58,y:58,cap:'Schaufenster',
     reaktionen:[{id:'nuss',wissen:'erzgebirge',lines:[
       'E|Im Schaufenster stehen Bücher, und mittendrin ein geschnitzter Nussknacker mit roter Jacke.',
       'E|Solche Figuren kommen aus dem Erzgebirge und sind weltberühmt.']}],
     sonst:[['E|Im Fenster liegen Bücher über Bücher.'],['E|Der kleine Nussknacker schaut dich streng an.']]},
-   {id:'tuer',art:'ausgang',x:101,y:62,cap:'Tür zum Buchladen',darstellung:'tuer',ziel:['buchladen','tuer']},
+   {id:'tuer',art:'ausgang',x:104,y:62,cap:'Tür zum Buchladen',darstellung:'tuer',ziel:['buchladen','tuer']},
    nuss(82,73,{art:'instrument',id:'tamburin'},['E|Auf der Fensterbank des Schaufensters steht ein winziger Nussknacker mit einem Tamburin.','E|Rassel, rassel! Dann schenkt er es dir für deine Sammlung.']),
    /* Fläche: die Straße rechts neben dem Haus zur Stadt mit den Kuppeln, bis an den rechten Bildrand, dazu der Gehweg unter dem Aufsteller */
-   {id:'strasse',art:'ausgang',x:142,y:72,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[138,56,160,100],[112,91,138,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   {id:'strasse',art:'ausgang',x:149,y:72,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],flaeche:[[145,56,160,100],[116,91,145,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Hier draußen ist es kalt. Hinein oder weiter?','P|Der Laden hat offen, und die Stadt hat noch mehr Ecken.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]}
 };
 
@@ -353,14 +356,14 @@ const KATALOG={
   {id:'f_schloss',text:'Welche Zahl öffnet das Schloss an der Schublade?',wenn:['gelernt:jahr1892'],nicht:['geklaert:jahr1892']}]
 };
 
-/* Karte (Bild img/karte.jpg): Stationen auf den gezeichneten Wahrzeichen, Wege mit Wegpunkten entlang der Straßen, Raum → Station.
+/* Karte (Bild img/karte.jpg, 1280×714, in der Kartenansicht ebenso mit slice gezeigt, also dieselbe Umrechnung wie bei den Räumen): Stationen auf den gezeichneten Wahrzeichen, Wege mit Wegpunkten entlang der Straßen, Raum → Station.
    Alle Stationen sind von Anfang an sichtbar und betretbar; Theater und Buchladen betritt man von draußen. */
 const KARTE={
  stationen:{
-  markt:{name:'Weihnachtsmarkt',x:34,y:73,einstieg:['markt','start']},
-  theater:{name:'Mariinski-Theater',x:130,y:29,einstieg:['theater_aussen','strasse']},
+  markt:{name:'Weihnachtsmarkt',x:28,y:73,einstieg:['markt','start']},
+  theater:{name:'Mariinski-Theater',x:136,y:29,einstieg:['theater_aussen','strasse']},
   buchladen:{name:'Buchladen',x:80,y:75,einstieg:['buchladen_aussen','strasse']}},
- wege:[['markt','theater',[[44,63],[56,56],[67,51],[76,55],[93,55],[101,50],[103,43],[111,36]]],['markt','buchladen',[[47,84],[62,89],[74,88]]],['buchladen','theater',[[93,81],[95,70],[96,62],[100,56],[102,49],[104,43],[112,36]]]],
+ wege:[['markt','theater',[[40,63],[53,56],[65,51],[76,55],[95,55],[104,50],[106,43],[115,36]]],['markt','buchladen',[[43,84],[60,89],[73,88]]],['buchladen','theater',[[95,81],[97,70],[98,62],[102,56],[105,49],[107,43],[116,36]]]],
  raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',foyer:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen'}
 };
 
