@@ -9,7 +9,7 @@ const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nuss
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
-const ZEILE=/^[ETPKB]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, dann "|" und Text
+const ZEILE=/^[ETPKBD]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum
 const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
 const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln

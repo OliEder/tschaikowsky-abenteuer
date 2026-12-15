@@ -1239,3 +1239,10 @@ test('Suchlauf: ein Gespräch beim Betreten lässt sich durchlaufen oder gleich 
   assert.equal(t.loesbar,true,'ein gesperrter Auslöser verschluckt den Raumwechsel nicht');
   assert.deepEqual(t.nie,['b.wache']);
 });
+
+test('prüfen: der Sprecher D (Drehorgelspieler) ist gültig, andere Buchstaben nicht',()=>{
+  const R=welt();R.a.orte[0].lines=['D|Frohe Weihnachten!'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  R.a.orte[0].lines=['Z|Frohe Weihnachten!'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a.dose: Zeile ohne gültigen Sprecher: Z|Frohe Weihnachten!');
+});
