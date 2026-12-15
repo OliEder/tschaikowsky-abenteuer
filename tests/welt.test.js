@@ -266,3 +266,479 @@ test('zeilenVon und zeilenKombi liefern jede gesprochene Zeile',()=>{
   assert.deepEqual(WELT.zeilenKombi({lines:['E|z'],hinweise:['P|k1','P|k2','P|k3']}).sort(),['E|z','P|k1','P|k2','P|k3']);
   assert.deepEqual(WELT.zeilenKombi({}),[]);
 });
+
+/* Reaktionen mit Zustand (Entwurf 2026-12-14, „Zustandsabhängige Reaktionen“) */
+const START_A={raum:'a',eingang:'start'};
+const ortWelt=(o,mehr=[])=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[{id:'k',art:'ansehen',x:10,y:50,cap:'Kalender',...o},...mehr]}};
+  return{R,z:WELT.neu(R,START_A)};
+};
+const zuf=(...w)=>{let i=0;return()=>w[i++%w.length]};
+const tipp=(z,R,zufall)=>WELT.ausloesen(z,R,'k',null,zufall);
+const ergebnis=(lines,reaktion=null,wissen=null,verweis=false,art='ansehen')=>({art,lines,reaktion,wissen,verweis});
+const S3=[['E|s0'],['E|s1'],['E|s2']];
+
+test('neu: Zustand für gesehene Reaktionen und Verweise',()=>{
+  const{z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']}]});
+  assert.deepEqual(z.gesehen,{});assert.deepEqual(z.zaehler,{verweise:0,zuletzt:{}});
+});
+
+test('Reaktionen: jede neue einmal der Reihe nach, danach allgemeine Antworten',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']},{id:'b',lines:['E|b']}],sonst:S3});
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|a'],'a'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|b'],'b'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|s0']));
+});
+
+test('Allgemeine Antworten: nie dieselbe zweimal hintereinander, auch bei Zufallswerten an den Rändern',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']}],sonst:S3});
+  tipp(z,R,zuf(0));
+  const f=zuf(0,0.3,0.6,0.999),zeilen=Array.from({length:60},()=>tipp(z,R,f).lines[0]);
+  zeilen.forEach((l,i)=>{assert.ok(['E|s0','E|s1','E|s2'].includes(l));if(i)assert.notEqual(l,zeilen[i-1])});
+  assert.equal(new Set(zeilen).size,3);
+});
+
+test('Allgemeine Antworten: eine einzige darf sich wiederholen, ohne sonst bleibt die Zeilenliste leer',()=>{
+  const eine=ortWelt({reaktionen:[],sonst:[['E|nur']]});
+  assert.deepEqual([tipp(eine.z,eine.R,zuf(0.9)).lines,tipp(eine.z,eine.R,zuf(0.9)).lines],[['E|nur'],['E|nur']]);
+  const keine=ortWelt({reaktionen:[{id:'a',lines:['E|a']}]});
+  tipp(keine.z,keine.R);
+  assert.deepEqual(tipp(keine.z,keine.R),ergebnis([]));
+});
+
+test('Reaktionen: wenn und nicht prüfen Flaggen',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'nachts',wenn:['nacht'],lines:['E|Nacht.']},{id:'tags',nicht:['nacht'],lines:['E|Tag.']}],sonst:S3});
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'tags');
+  z.flaggen.nacht=true;
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'nachts');
+  assert.equal(tipp(z,R,zuf(0)).reaktion,null);
+});
+
+test('Wissen: kommt wieder, bis es zu Ende gelesen ist',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'jahr',wissen:'jahr1892',lines:['E|1892.']},{id:'x',lines:['E|x']}],sonst:S3});
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|1892.'],'jahr','jahr1892'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|1892.'],'jahr','jahr1892'));
+  assert.equal(z.flaggen['gelernt:jahr1892'],undefined);
+  WELT.gelesen(z,'jahr1892');
+  assert.equal(z.flaggen['gelernt:jahr1892'],true);
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'x');
+});
+
+test('Verweis: gelernt, aber das Rätsel offen: die ersten drei immer, danach nur bei Zufall unter 0,5',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'jahr',wissen:'jahr1892',verweis:['P|Steht das nicht im Notizbuch?'],lines:['E|1892.']}],sonst:S3});
+  tipp(z,R);WELT.gelesen(z,'jahr1892');
+  const v=ergebnis(['P|Steht das nicht im Notizbuch?'],null,null,true);
+  for(let i=0;i<3;i++)assert.deepEqual(tipp(z,R,zuf(0.99)),v);
+  assert.equal(z.zaehler.verweise,3);
+  assert.deepEqual(tipp(z,R,zuf(0.9,0)),ergebnis(['E|s0']));
+  assert.deepEqual(tipp(z,R,zuf(0.1)),v);
+  assert.equal(z.zaehler.verweise,4);
+});
+
+test('Verweis: der Zähler gilt für das ganze Spiel, nicht je Ort',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'j',wissen:'w1',verweis:['P|v']},{id:'k2',wissen:'w2',verweis:['P|v']}].map(r=>({lines:['E|l'],...r})),sonst:S3});
+  z.flaggen['gelernt:w1']=true;z.flaggen['gelernt:w2']=true;z.zaehler.verweise=2;
+  assert.equal(tipp(z,R,zuf(0.99)).verweis,true);
+  assert.equal(tipp(z,R,zuf(0.99,0)).verweis,false);
+});
+
+test('Wissen geklärt: kein Verweis mehr, wieder neue Reaktionen und allgemeine Antworten',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'jahr',wissen:'jahr1892',verweis:['P|v'],lines:['E|1892.']},{id:'x',lines:['E|x']}],sonst:S3});
+  tipp(z,R);WELT.gelesen(z,'jahr1892');
+  assert.equal(tipp(z,R,zuf(0.99)).verweis,true);
+  z.flaggen['geklaert:jahr1892']=true;
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|x'],'x'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|s0']));
+});
+
+test('Wissen ohne verweis-Zeilen: nach dem Lesen wie jede andere Reaktion',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'jahr',wissen:'jahr1892',lines:['E|1892.']}],sonst:S3});
+  tipp(z,R);WELT.gelesen(z,'jahr1892');
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|s0']));
+});
+
+test('Rätsel mit klaert setzt beim Lösen die Flagge geklaert',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']}]},[{id:'r',art:'raetsel',x:20,y:50,cap:'R',raetsel:{code:'?',ans:'1892'},klaert:['jahr1892','anderes']}]);
+  WELT.ausloesen(z,R,'r');WELT.geloest(z,R,'r');
+  assert.equal(z.flaggen['geklaert:jahr1892'],true);assert.equal(z.flaggen['geklaert:anderes'],true);
+});
+
+test('Figur mit Reaktionen als Objekte: art bleibt figur',()=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[{id:'k',art:'figur',x:10,y:50,cap:'Hans',reaktionen:[{id:'hallo',lines:['T|Hallo']}],sonst:S3}]}};
+  const z=WELT.neu(R,START_A);
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['T|Hallo'],'hallo',null,false,'figur'));
+  assert.deepEqual(tipp(z,R,zuf(0)),ergebnis(['E|s0'],null,null,false,'figur'));
+});
+
+test('Alter oder beschädigter Spielstand ohne die neuen Felder funktioniert weiter',()=>{
+  const{R,z}=ortWelt({reaktionen:[{id:'a',lines:['E|a']}],sonst:S3});
+  delete z.gesehen;delete z.zaehler;
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'a');
+  z.gesehen=5;z.zaehler=null;
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'a');
+  z.gesehen={'a.k':'kaputt'};z.zaehler={verweise:'x',zuletzt:7};
+  assert.equal(tipp(z,R,zuf(0)).reaktion,'a');
+  assert.equal(tipp(z,R,zuf(0)).lines[0],'E|s0');
+});
+
+test('Reaktionen als Listen von Listen verhalten sich wie bisher',()=>{
+  const{R,z}=spiel();z.raum='b';
+  assert.deepEqual(WELT.ausloesen(z,R,'hans'),{art:'figur',lines:['T|Eins']});
+});
+
+test('zeilenVon: Zeilen neuer Reaktionen, ihrer Verweise und der allgemeinen Antworten',()=>{
+  const o={id:'o',reaktionen:[{id:'r',lines:['E|l1'],verweis:['P|v1']},{id:'s',lines:['E|l2']}],sonst:[['E|s1','E|s2'],['E|s3']]};
+  assert.deepEqual(WELT.zeilenVon(o).sort(),['E|l1','E|l2','E|s1','E|s2','E|s3','P|v1']);
+});
+
+/* Gespräche (Entwurf 2026-12-14, „Gespräche“): Knoten mit höchstens zwei Sätzen, dann Antworten zur Wahl */
+const gespraechWelt=()=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[
+    {id:'g',art:'gespraech',x:10,y:50,cap:'Tschaikowski',
+     start:[{wenn:['bekannt'],knoten:'wieder'},{knoten:'hallo'}],
+     knoten:{
+      hallo:{lines:['T|Guten Tag!'],optionen:[
+        {text:'Was lesen Sie da?',weiter:'buch'},
+        {text:'Kennen Sie diese Melodie?',braucht:['gehoert'],weiter:'melodie'},
+        {text:'Noch nichts gewusst.',nicht:['bekannt'],setzt:['gefragt'],ende:true},
+        {text:'Ich muss weiter.',ende:true}]},
+      wieder:{lines:['T|Schön, dass du wieder da bist.'],optionen:[{text:'Tschüs.',ende:true}]},
+      buch:{lines:['T|Nussknacker und Mausekönig.','T|Von Hoffmann, 1816.'],wissen:'hoffmann',verweis:['T|Das stand doch in deinem Notizbuch.'],optionen:[
+        {text:'Danke.',setzt:['bekannt','zweite'],gibt:'zettel',weiter:'hallo'}]},
+      melodie:{lines:['T|Das ist der Marsch!'],optionen:[{text:'Danke.',ende:true}]}}}]}};
+  return{R,z:WELT.neu(R,START_A)};
+};
+
+test('Gespräch: ausloesen nennt den Startknoten nach den Bedingungen und ist beliebig oft möglich',()=>{
+  const{R,z}=gespraechWelt();
+  assert.deepEqual(WELT.ausloesen(z,R,'g'),{art:'gespraech',ort:'g',knoten:'hallo'});
+  z.flaggen.bekannt=true;
+  assert.deepEqual(WELT.ausloesen(z,R,'g'),{art:'gespraech',ort:'g',knoten:'wieder'});
+  assert.equal(z.erledigt['a.g'],true);
+});
+
+test('Gespräch: ein Gespräch mit mit oder braucht ist wie jeder Ort gesperrt',()=>{
+  const{R,z}=gespraechWelt();R.a.orte[0].braucht=['offen'];R.a.orte[0].sperrgrund='P|Er schläft.';
+  assert.equal(WELT.ausloesen(z,R,'g').art,'gesperrt');
+});
+
+test('Gespräch: knoten zeigt Zeilen und nur die sichtbaren Antworten mit ihrem Index',()=>{
+  const{R,z}=gespraechWelt();
+  assert.deepEqual(WELT.knoten(z,R,'g','hallo'),{art:'knoten',id:'hallo',lines:['T|Guten Tag!'],wissen:null,wiederholt:false,
+    optionen:[{i:0,text:'Was lesen Sie da?'},{i:2,text:'Noch nichts gewusst.'},{i:3,text:'Ich muss weiter.'}]});
+  z.flaggen.gehoert=true;z.flaggen.bekannt=true;
+  assert.deepEqual(WELT.knoten(z,R,'g','hallo').optionen.map(o=>o.i),[0,1,3]);
+});
+
+test('Gespräch: waehle setzt Flaggen, gibt Gegenstände und nennt den nächsten Knoten oder das Ende',()=>{
+  const{R,z}=gespraechWelt();
+  assert.deepEqual(WELT.waehle(z,R,'g','hallo',0),{ok:true,weiter:'buch',ende:false});
+  assert.deepEqual(z.flaggen,{});
+  assert.deepEqual(WELT.waehle(z,R,'g','buch',0),{ok:true,weiter:'hallo',ende:false});
+  assert.equal(z.flaggen.bekannt,true);assert.equal(z.flaggen.zweite,true);assert.deepEqual(z.tasche,['zettel']);
+  assert.deepEqual(WELT.waehle(z,R,'g','hallo',3),{ok:true,weiter:null,ende:true});
+  WELT.waehle(z,R,'g','buch',0);assert.deepEqual(z.tasche,['zettel']);
+});
+
+test('Gespräch: eine verborgene oder unbekannte Antwort wird nicht angenommen',()=>{
+  const{R,z}=gespraechWelt();
+  assert.deepEqual(WELT.waehle(z,R,'g','hallo',1),{ok:false});
+  z.flaggen.bekannt=true;assert.deepEqual(WELT.waehle(z,R,'g','hallo',2),{ok:false});
+  for(const[k,i]of[['hallo',9],['hallo',-1],['nirgends',0]])assert.deepEqual(WELT.waehle(z,R,'g',k,i),{ok:false});
+  assert.deepEqual(z.flaggen,{bekannt:true});assert.deepEqual(z.tasche,[]);
+});
+
+test('Gespräch: Wissen wird gemeldet, nach dem Lesen kommt beim Wiederfragen der Verweis',()=>{
+  const{R,z}=gespraechWelt();
+  const r=WELT.knoten(z,R,'g','buch');
+  assert.deepEqual([r.lines,r.wissen,r.wiederholt],[['T|Nussknacker und Mausekönig.','T|Von Hoffmann, 1816.'],'hoffmann',false]);
+  assert.equal(WELT.knoten(z,R,'g','buch').wissen,'hoffmann');
+  WELT.gelesen(z,'hoffmann');
+  const w=WELT.knoten(z,R,'g','buch');
+  assert.deepEqual([w.lines,w.wissen,w.wiederholt],[['T|Das stand doch in deinem Notizbuch.'],null,true]);
+});
+
+test('Gespräch: ohne verweis-Zeilen wiederholt sich der Knoten nach dem Lesen',()=>{
+  const{R,z}=gespraechWelt();delete R.a.orte[0].knoten.buch.verweis;WELT.gelesen(z,'hoffmann');
+  const w=WELT.knoten(z,R,'g','buch');
+  assert.deepEqual([w.lines.length,w.wissen,w.wiederholt],[2,null,true]);
+});
+
+/* K7 Karte */
+const KT={stationen:{a:{name:'A',x:10,y:10,einstieg:['r1','e']},b:{name:'B',x:50,y:10,einstieg:['r2','e']},c:{name:'C',x:90,y:10,einstieg:['r3','e']},d:{name:'D',x:90,y:60,einstieg:['r3','e']}},
+  wege:[['a','b',[[30,14]]],['b','c',[]],['c','d',[[96,30],[92,45]]]],raumStation:{r1:'a',r2:'b',r3:'c'}};
+const kartenWelt=()=>{
+  const raum=p=>({titel:'R',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{e:p},orte:[]});
+  const R={r1:raum([5,50]),r2:raum([6,50]),r3:raum([7,50])};
+  R.r1.orte.push({id:'raus',art:'ausgang',x:90,y:50,cap:'Hinaus',darstellung:'karte',ziel:'karte'});
+  return R};
+
+test('karteWeg: kürzester Weg über die Wegpunkte, in beide Richtungen',()=>{
+  assert.deepEqual(WELT.karteWeg(KT,'a','d'),[[10,10],[30,14],[50,10],[90,10],[96,30],[92,45],[90,60]]);
+  assert.deepEqual(WELT.karteWeg(KT,'d','a'),[[90,60],[92,45],[96,30],[90,10],[50,10],[30,14],[10,10]]);
+  assert.deepEqual(WELT.karteWeg(KT,'b','b'),[[50,10]]);
+});
+
+test('karteWeg: unbekannte oder nicht verbundene Station gibt null',()=>{
+  assert.equal(WELT.karteWeg(KT,'a','x'),null);
+  assert.equal(WELT.karteWeg(KT,'constructor','a'),null);
+  assert.equal(WELT.karteWeg({...KT,wege:[]},'a','b'),null);
+});
+
+test('stationVon: Station eines Raums, sonst null',()=>{
+  assert.equal(WELT.stationVon(KT,'r2'),'b');
+  assert.equal(WELT.stationVon(KT,'zz'),null);
+  assert.equal(WELT.stationVon(KT,'constructor'),null);
+});
+
+test('Ausgang mit ziel karte: meldet die Karte und ändert den Raum nicht',()=>{
+  const R=kartenWelt(),z=WELT.neu(R,{raum:'r1',eingang:'e'});
+  assert.deepEqual(WELT.ausloesen(z,R,'raus'),{art:'karte',von:'r1'});
+  assert.equal(z.raum,'r1');
+});
+
+test('reise: Raum und Position am Einstieg der Station, eine unbekannte Station ändert nichts',()=>{
+  const R=kartenWelt(),z=WELT.neu(R,{raum:'r1',eingang:'e'});
+  assert.deepEqual(WELT.reise(z,R,KT,'b'),{ok:true,raum:'r2',eingang:'e'});
+  assert.equal(z.raum,'r2');assert.deepEqual(z.pos,[6,50]);
+  assert.deepEqual(WELT.reise(z,R,KT,'x'),{ok:false});assert.equal(z.raum,'r2');
+});
+
+/* K7 Karte, Nachbesserung: Kreis, parallele Wege, "kürzester" heißt wenigste Stationen, Kopien */
+const stationen=(...s)=>Object.fromEntries(s.map(([id,x,y])=>[id,{name:id,x,y,einstieg:['r1','e']}]));
+
+test('karteWeg: bei einem Kreis mit Nebenroute gewinnt der Weg mit den wenigsten Stationen',()=>{
+  const K={stationen:stationen(['a',0,0],['b',1,0],['x',2,0],['y',3,0],['c',4,0]),
+    wege:[['a','b',[]],['a','x',[]],['x','y',[]],['y','c',[]],['b','c',[]]],raumStation:{}};
+  assert.deepEqual(WELT.karteWeg(K,'a','c'),[[0,0],[1,0],[4,0]]);
+  assert.deepEqual(WELT.karteWeg(K,'c','a'),[[4,0],[1,0],[0,0]]);
+});
+
+test('karteWeg: bei zwei parallelen Wegen zwischen denselben Stationen gewinnt der erste in wege',()=>{
+  const K={stationen:stationen(['a',0,0],['b',10,0]),wege:[['a','b',[[5,5]]],['a','b',[[6,6]]]],raumStation:{}};
+  assert.deepEqual(WELT.karteWeg(K,'a','b'),[[0,0],[5,5],[10,0]]);
+  assert.deepEqual(WELT.karteWeg(K,'b','a'),[[10,0],[5,5],[0,0]]);
+});
+
+test('karteWeg: kürzester heißt wenigste Stationen, nicht kürzeste Linie',()=>{
+  const K={stationen:stationen(['a',0,0],['m',5,0],['b',10,0]),
+    wege:[['a','m',[]],['m','b',[]],['a','b',[[5,90]]]],raumStation:{}};
+  assert.deepEqual(WELT.karteWeg(K,'a','b'),[[0,0],[5,90],[10,0]]); // der Umweg über m wäre als Linie viel kürzer
+});
+
+test('karteWeg: gibt Kopien der Wegpunkte zurück, die Kartendaten bleiben unverändert',()=>{
+  const r=WELT.karteWeg(KT,'a','d');
+  assert.notEqual(r[1],KT.wege[0][2][0]);
+  r[1][0]=99;r[3][1]=99;
+  assert.deepEqual(KT.wege[0][2],[[30,14]]);assert.deepEqual(KT.stationen.b,{name:'B',x:50,y:10,einstieg:['r2','e']});
+});
+
+/* K10 Pips Irrweg */
+const irreWelt=()=>{
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[
+    {id:'schloss',art:'raetsel',x:10,y:50,cap:'Schloss',raetsel:{code:'?',ans:'1892'},hinweise:['P|h1','P|h2','P|h3'],irre:{text:'P|Es steht auf dem Bild!',ort:'bild',gestaendnis:'P|Das war ein Scherz.'}},
+    {id:'bild',art:'ansehen',x:40,y:50,cap:'Bild',lines:['E|Ein Bild.']}]}};
+  return{R,z:WELT.neu(R,START_A)}};
+
+test('Irrweg: selten, nie auf der letzten Stufe, mit Geständnis, je Sperre nur einmal',()=>{
+  const{R,z}=irreWelt(),h=zufall=>WELT.hinweis(z,R,[],zufall);
+  assert.deepEqual(h(()=>0.5),{text:'P|h1',stufe:0});
+  assert.deepEqual(h(()=>0.1),{text:'P|Es steht auf dem Bild!',stufe:1,irre:true,ort:'bild'});
+  assert.deepEqual(h(()=>0.1),{text:'P|Das war ein Scherz.',stufe:1,gestaendnis:true});
+  assert.deepEqual(h(()=>0.1),{text:'P|h2',stufe:1});
+  assert.deepEqual(h(()=>0.1),{text:'P|h3',stufe:2});
+});
+
+test('Irrweg: ohne irre bleibt alles wie bisher, auch bei kleinem Zufallswert',()=>{
+  const{R,z}=irreWelt();delete R.a.orte[0].irre;
+  assert.deepEqual([WELT.hinweis(z,R,[],()=>0).text,WELT.hinweis(z,R,[],()=>0).text],['P|h1','P|h2']);
+});
+
+test('Irrweg: auf der letzten Stufe nie, auch wenn vorher keiner kam',()=>{
+  const{R,z}=irreWelt(),h=zufall=>WELT.hinweis(z,R,[],zufall);
+  assert.deepEqual([h(()=>0.5).text,h(()=>0.5).text],['P|h1','P|h2']);
+  assert.deepEqual(h(()=>0),{text:'P|h3',stufe:2}); // Stufe 3 von 3: kein Irrweg, auch bei Zufallswert 0
+  assert.deepEqual(h(()=>0),{text:'P|h3',stufe:2});
+});
+
+test('Irrweg: die Chance ist 0,2, erst darunter gilt der Irrweg',()=>{
+  for(const[w,irre]of[[0.2,false],[0.19,true],[0,true],[0.99,false]]){
+    const{R,z}=irreWelt(),r=WELT.hinweis(z,R,[],()=>w);
+    assert.equal(!!r.irre,irre,'Zufallswert '+w);assert.equal(r.text,irre?'P|Es steht auf dem Bild!':'P|h1');
+    assert.equal(r.stufe,0)}
+});
+
+test('Irrweg: ein Kombinationshinweis hat Vorrang und führt nie in die Irre',()=>{
+  const{R,z}=irreWelt();z.tasche=['stein','schluessel'];
+  assert.deepEqual(WELT.hinweis(z,R,KOMBI,()=>0),{text:'P|k1',stufe:0});
+  assert.deepEqual(WELT.hinweis(z,R,[],()=>0.1),{text:'P|Es steht auf dem Bild!',stufe:0,irre:true,ort:'bild'}); // der Ort-Hinweis hat seine Stufe und seinen Irrweg für sich
+});
+
+test('Irrweg: je Sperre einmal, die nächste Sperre darf wieder in die Irre führen',()=>{
+  const{R,z}=irreWelt();
+  R.a.orte.push({id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['a','start'],hinweise:['P|t1','P|t2','P|t3'],irre:{text:'P|Hinter dem Bild!',ort:'bild',gestaendnis:'P|Das stimmte nicht.'}});
+  const h=zufall=>WELT.hinweis(z,R,[],zufall);
+  assert.equal(h(()=>0.1).irre,true);assert.equal(h(()=>0.1).gestaendnis,true);assert.equal(h(()=>0.1).irre,undefined);
+  z.erledigt['a.schloss']=true; // das Schloss ist gelöst, jetzt ist die Tür die offene Sperre
+  assert.deepEqual(h(()=>0.1),{text:'P|Hinter dem Bild!',stufe:0,irre:true,ort:'bild'});
+  assert.deepEqual(h(()=>0.1),{text:'P|Das stimmte nicht.',stufe:0,gestaendnis:true});
+});
+
+test('Irrweg: zeilenVon führt Irrweg und Geständnis als gesprochene Zeilen auf',()=>{
+  const{R}=irreWelt();
+  assert.deepEqual(WELT.zeilenVon(R.a.orte[0]).sort(),['P|Das war ein Scherz.','P|Es steht auf dem Bild!','P|h1','P|h2','P|h3']);
+});
+
+test('Irrweg: das Geständnis kommt beim nächsten Antippen von Pip, auch wenn die Sperre inzwischen gelöst ist',()=>{
+  const{R,z}=irreWelt();
+  R.a.orte.push({id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['a','start'],hinweise:['P|t1','P|t2','P|t3']});
+  const h=()=>WELT.hinweis(z,R,[],()=>0.1);
+  assert.equal(h().irre,true);
+  z.erledigt['a.schloss']=true; // die Sperre ist gelöst, jetzt ist die Tür offen
+  assert.deepEqual(h(),{text:'P|Das war ein Scherz.',stufe:0,gestaendnis:true});
+  assert.deepEqual([h().text,h().text,h().text],['P|t1','P|t2','P|t3']); // nur einmal, danach der Hinweis der Tür
+});
+
+test('Irrweg: das Geständnis kommt vor einem Kombinationshinweis',()=>{
+  const{R,z}=irreWelt();
+  assert.equal(WELT.hinweis(z,R,KOMBI,()=>0.1).irre,true);
+  z.tasche=['stein','schluessel'];
+  assert.deepEqual(WELT.hinweis(z,R,KOMBI,()=>0.1),{text:'P|Das war ein Scherz.',stufe:0,gestaendnis:true});
+  assert.deepEqual(WELT.hinweis(z,R,KOMBI,()=>0.1),{text:'P|k1',stufe:0});
+});
+
+test('Irrweg: das Geständnis kommt auch in einem anderen Raum',()=>{
+  const{R,z}=irreWelt();
+  R.b={titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'x',art:'ansehen',x:10,y:50,cap:'X',lines:['E|x'],hinweise:['P|x1','P|x2','P|x3']}]};
+  assert.equal(WELT.hinweis(z,R,[],()=>0.1).irre,true);
+  z.raum='b';
+  assert.deepEqual(WELT.hinweis(z,R,[],()=>0.1),{text:'P|Das war ein Scherz.',stufe:0,gestaendnis:true});
+  assert.deepEqual(WELT.hinweis(z,R,[],()=>0.1),{text:'P|x1',stufe:0});
+  z.raum='a';assert.equal(WELT.hinweis(z,R,[],()=>0.1).text,'P|h1'); // zurück im Raum a: Irrweg und Geständnis haben keine Stufe verbraucht, kein zweites Geständnis
+});
+
+/* K9 Hören, Zähler, Notizbuch */
+const KAT_T={
+  melodien:{marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2]],aehnlich:[]}},
+  wissen:{jahr1892:{text:'Es ist das Jahr 1892.'},zar:{text:'Bis 1917 gab es einen Zaren.',zusatz:true}},
+  fragen:[{id:'f1',text:'Was war das für eine Melodie?',wenn:['gehoert:marsch'],nicht:['kennt:marsch']}]};
+
+test('Hören-Ort: setzt gehoert, meldet die Melodie, Zeilen nur beim ersten Mal',()=>{
+  const{R,z}=ortWelt({art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.']});
+  assert.deepEqual(tipp(z,R),{art:'hoeren',melodie:'marsch',erstmals:true,lines:['E|Eine Drehorgel.']});
+  assert.equal(z.flaggen['gehoert:marsch'],true);
+  assert.deepEqual(tipp(z,R),{art:'hoeren',melodie:'marsch',erstmals:false,lines:[]});
+});
+
+test('Hören-Ort: gesperrt bleibt gesperrt, ohne gehoert und ohne erstmals zu verbrauchen',()=>{
+  const{R,z}=ortWelt({art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.'],braucht:['offen'],sperrgrund:'P|Noch nicht.'});
+  assert.equal(tipp(z,R).art,'gesperrt');
+  assert.equal(z.flaggen['gehoert:marsch'],undefined);
+  z.flaggen.offen=true;
+  assert.equal(tipp(z,R).erstmals,true);
+});
+
+test('Hören-Ort: gehoert gilt je Melodie, ein zweiter Ort derselben Melodie ist nicht mehr der erste',()=>{
+  const{R,z}=ortWelt({art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.']},[{id:'spieluhr',art:'hoeren',x:50,y:50,cap:'Spieluhr',melodie:'marsch',lines:['E|Eine Spieluhr.']},{id:'dose',art:'hoeren',x:60,y:50,cap:'Dose',melodie:'walzer',lines:['E|Eine Dose.']}]);
+  tipp(z,R);
+  assert.equal(WELT.ausloesen(z,R,'spieluhr').erstmals,false);
+  assert.deepEqual(WELT.ausloesen(z,R,'dose'),{art:'hoeren',melodie:'walzer',erstmals:true,lines:['E|Eine Dose.']});
+  assert.equal(z.flaggen['gehoert:walzer'],true);
+});
+
+test('Hören-Ort: flagge und gibt gelten wie bei anderen Orten, der Gegenstand kommt nur einmal',()=>{
+  const{R,z}=ortWelt({art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.'],flagge:'orgel',gibt:'kurbel'});
+  tipp(z,R);tipp(z,R);
+  assert.equal(z.flaggen.orgel,true);assert.deepEqual(z.tasche,['kurbel']);assert.equal(z.erledigt['a.k'],true);
+  z.tasche=[];tipp(z,R);assert.deepEqual(z.tasche,[]); // verbraucht und erledigt: kommt nicht wieder
+});
+
+test('Hören-Ort: zeilenVon führt die Zeilen des Orts auf (sie brauchen eine Aufnahme)',()=>{
+  assert.deepEqual(WELT.zeilenVon({id:'orgel',art:'hoeren',melodie:'marsch',lines:['E|Eine Drehorgel.','P|Hör mal!']}),['E|Eine Drehorgel.','P|Hör mal!']);
+});
+
+test('zaehle: zählt je Name und ergänzt fehlende oder kaputte Zähler',()=>{
+  const{z}=ortWelt({});
+  assert.deepEqual([WELT.zaehle(z,'eintraege'),WELT.zaehle(z,'eintraege'),WELT.zaehle(z,'andere')],[1,2,1]);
+  z.zaehler=null;assert.equal(WELT.zaehle(z,'eintraege'),1);
+  z.zaehler={verweise:'x',zuletzt:{},eintraege:'viele'};assert.equal(WELT.zaehle(z,'eintraege'),1);
+});
+
+test('zaehle: alte Stände ohne zaehler laufen weiter, die übrigen Zähler bleiben heil',()=>{
+  const{z}=ortWelt({});
+  delete z.zaehler;
+  assert.equal(WELT.zaehle(z,'eintraege'),1);
+  assert.deepEqual(z.zaehler,{verweise:0,zuletzt:{},eintraege:1});
+  z.zaehler.verweise=2;z.zaehler.zuletzt={'a.k':1};
+  WELT.zaehle(z,'eintraege');
+  assert.deepEqual(z.zaehler,{verweise:2,zuletzt:{'a.k':1},eintraege:2}); // zählt nur den genannten Zähler
+  z.zaehler={eintraege:null};assert.equal(WELT.zaehle(z,'eintraege'),1);
+  z.zaehler={eintraege:undefined};assert.equal(WELT.zaehle(z,'eintraege'),1);
+  z.zaehler={eintraege:NaN};assert.equal(WELT.zaehle(z,'eintraege'),1);
+  z.zaehler={eintraege:Infinity};assert.equal(WELT.zaehle(z,'eintraege'),1);
+});
+
+test('notizbuch: Melodien erst ohne Namen, dann mit Namen; Gelerntes; offene Fragen verschwinden',()=>{
+  const{z}=ortWelt({});
+  assert.deepEqual(WELT.notizbuch(z,KAT_T),{melodien:[],gelernt:[],fragen:[]});
+  z.flaggen['gehoert:marsch']=true;
+  let n=WELT.notizbuch(z,KAT_T);
+  assert.deepEqual(n.melodien.map(m=>[m.id,m.name,m.titel]),[['marsch',null,'Eine Melodie vom Weihnachtsmarkt']]);
+  assert.deepEqual(n.fragen,[{id:'f1',text:'Was war das für eine Melodie?'}]);
+  z.flaggen['kennt:marsch']=true;z.flaggen['gelernt:jahr1892']=true;z.flaggen['gelernt:zar']=true;
+  n=WELT.notizbuch(z,KAT_T);
+  assert.deepEqual(n.melodien.map(m=>[m.name,m.titel]),[['Marsch','Marsch']]);
+  assert.deepEqual(n.gelernt,[{id:'jahr1892',text:'Es ist das Jahr 1892.',zusatz:false},{id:'zar',text:'Bis 1917 gab es einen Zaren.',zusatz:true}]);
+  assert.deepEqual(n.fragen,[]);
+});
+
+test('notizbuch: eine Melodie trägt Ausschnitt, Summen, Takt und Noten für die Ansicht',()=>{
+  const{z}=ortWelt({});z.flaggen['gehoert:marsch']=true;
+  const m=WELT.notizbuch(z,KAT_T).melodien[0];
+  assert.deepEqual(m,{id:'marsch',name:null,titel:'Eine Melodie vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2]]});
+});
+
+test('notizbuch: der Name allein genügt nicht, die Melodie muss auch gehört sein',()=>{
+  const{z}=ortWelt({});z.flaggen['kennt:marsch']=true;
+  assert.deepEqual(WELT.notizbuch(z,KAT_T).melodien,[]);
+});
+
+test('notizbuch: Wissen ohne gelernt fehlt, gelernt ohne Katalogeintrag ist kein Eintrag',()=>{
+  const{z}=ortWelt({});
+  z.flaggen['gelernt:zar']=true;z.flaggen['gelernt:unbekannt']=true;
+  assert.deepEqual(WELT.notizbuch(z,KAT_T).gelernt.map(w=>w.id),['zar']);
+});
+
+test('notizbuch: Melodien und Wissen stehen in der Reihenfolge des Katalogs',()=>{
+  const{z}=ortWelt({});
+  const kat={melodien:{b:{name:'B',fundort:'x'},a:{name:'A',fundort:'y'}},wissen:{w2:{text:'zwei'},w1:{text:'eins'}},fragen:[]};
+  for(const f of['gehoert:a','gehoert:b','gelernt:w1','gelernt:w2'])z.flaggen[f]=true;
+  const n=WELT.notizbuch(z,kat);
+  assert.deepEqual(n.melodien.map(m=>m.id),['b','a']);assert.deepEqual(n.gelernt.map(w=>w.id),['w2','w1']);
+});
+
+test('notizbuch: Fragen brauchen alle wenn, keine nicht-Flagge, und ohne Bedingung stehen sie immer da',()=>{
+  const{z}=ortWelt({});
+  const kat={melodien:{},wissen:{},fragen:[{id:'immer',text:'Immer?'},{id:'zwei',text:'Zwei?',wenn:['a','b']},{id:'ohne',text:'Ohne?',wenn:['a'],nicht:['x','y']}]};
+  assert.deepEqual(WELT.notizbuch(z,kat).fragen.map(q=>q.id),['immer']);
+  z.flaggen.a=true;
+  assert.deepEqual(WELT.notizbuch(z,kat).fragen.map(q=>q.id),['immer','ohne']); // zwei braucht noch b
+  z.flaggen.b=true;
+  assert.deepEqual(WELT.notizbuch(z,kat).fragen.map(q=>q.id),['immer','zwei','ohne']);
+  z.flaggen.y=true; // eine einzige nicht-Flagge genügt
+  assert.deepEqual(WELT.notizbuch(z,kat).fragen.map(q=>q.id),['immer','zwei']);
+});
+
+test('notizbuch: ohne Abschnitte im Katalog ist es leer, die Melodie ohne fundort heißt „unterwegs“, der Zustand bleibt unverändert',()=>{
+  const{z}=ortWelt({});z.flaggen['gehoert:x']=true;
+  const vorher=JSON.stringify(z);
+  assert.deepEqual(WELT.notizbuch(z,{}),{melodien:[],gelernt:[],fragen:[]});
+  assert.equal(WELT.notizbuch(z,{melodien:{x:{name:'X'}}}).melodien[0].titel,'Eine Melodie unterwegs');
+  assert.equal(JSON.stringify(z),vorher);
+});
+
+test('Hören-Ort: nur ein Ort der Art hoeren setzt gehoert, ein Feld melodie an einem anderen Ort ändert nichts',()=>{
+  const{R,z}=ortWelt({art:'ansehen',melodie:'marsch',lines:['E|Ein Bild.']});
+  assert.equal(tipp(z,R).art,'ansehen');
+  assert.deepEqual(z.flaggen,{});
+});

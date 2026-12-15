@@ -16,6 +16,8 @@
 
 ### Aufgabe A6a: Notenbild (rein, in Node testbar)
 
+> **Nach der Qualitätsprüfung nachgebessert (maßgeblich ist der Code in `ansicht.js`):** Töne nur von c4 bis c6 (sonst wirft `tonStufe`), Takt und Dauer werden geprüft und werfen verständliche Fehler, das `aria-label` lautet „Notenbild im 4/4-Takt, 8 Noten“, die Stiellänge reicht bis zur mittleren Linie, die Tests prüfen Lage und Richtung, nicht nur Anzahlen.
+
 **Dateien:** Ändern `ansicht.js` (Abschnitt „Geometrie“), `tests/ansicht.test.js`.
 
 - [ ] **Schritt 1: Test schreiben** (an `tests/ansicht.test.js` anhängen; die Datei hat `require('../ansicht.js')` schon im Kopf, dort `notenbild` in die Destrukturierung aufnehmen)
@@ -170,9 +172,9 @@ CSS an `welt.css`:
 .notizbuch .reiter{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .notizbuch .nbinhalt{max-height:50vh;overflow:auto;margin:8px 0}
 .notizbuch .mel{border-bottom:1px solid #fff3;padding:8px 0}
-.notizbuch svg.noten{width:100%;max-width:340px;height:auto;display:block;background:#fff;border-radius:8px;margin:6px 0}
+.notizbuch svg.noten{height:90px;width:auto;max-width:100%;display:block;background:#fff;border-radius:8px;margin:6px 0} /* feste Höhe: Noten sind bei jedem Stück gleich groß */
 .noten .ls,.noten .hl,.noten .st,.noten .fl{stroke:#222;stroke-width:.35;fill:none}
-.noten .n{fill:#222}.noten .n.offen{fill:#fff;stroke:#222;stroke-width:.5}
+.noten .n{fill:#222}.noten .n.offen{fill:none;stroke:#222;stroke-width:.5}
 .noten .tk{font-size:6px;font-weight:700;fill:#222}.noten .vz{font-size:6px;fill:#222}.noten .pk{fill:#222}
 .notizbuch .gel{padding-left:20px}.notizbuch .gel li{margin:6px 0}
 ```
@@ -313,7 +315,7 @@ CSS:
 ```css
 /* Rätsel „Welches Stück passt?“ */
 .welt .passt{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-.welt .passt svg.noten{width:100%;height:auto;background:#fff;border-radius:8px;margin-bottom:6px}
+.welt .passt svg.noten{height:90px;width:auto;max-width:100%;background:#fff;border-radius:8px;margin-bottom:6px}
 .welt .passt .kl{display:flex;gap:6px;margin-bottom:6px}
 @media (max-height:480px){.welt .passt{gap:6px}.welt .passt .opt{min-height:38px;font-size:15px}}
 ```
