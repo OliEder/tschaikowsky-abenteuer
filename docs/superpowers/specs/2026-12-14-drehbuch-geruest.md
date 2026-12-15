@@ -79,6 +79,12 @@ Je Stunde gibt es ein **Notenblatt**, zusammen **acht** (der Prototyp sagt „vo
 **Klanglücken:** Tanz der Rohrflöten und Spanischer Tanz (kommt in Schulmaterial vor, gehört nicht zur Suite).
 **Engpässe:** Blatt 5, Blatt 6, die Celesta-Aufgabe.
 
+**Ideen des Auftraggebers für Akt 3 (16.12.2026): die Tänze dort entdecken, wo ihre Süßigkeit herkommt.** Jeder Tanz steht im Ballett für eine Köstlichkeit; das Kind hört ihn zuerst an einem Ort der Stadt, der dazu passt, und erfährt dort Namen und Herkunft:
+- **Arabischer Tanz (Kaffee): ein Kaffeehaus.** Geschichtlich stimmig: In Sankt Petersburg gab es seit 1841 das Café „Dominique“ am Newski-Prospekt 24, das als erstes Café-Restaurant Russlands gilt und bis nach 1900 bestand; ein Stück weiter (Newski 18) lag die Konditorei Wolff und Béranger, die 1834 sogar ein „Café chinois“ bekam. Ein Kaffeehaus als neue Station ist also möglich (ob mit dem echten Namen oder erfunden, entscheidet der Auftraggeber; Quellen im Drehbuch nennen und Einzelheiten vor dem Schreiben prüfen).
+- **Spanischer Tanz (Schokolade): der Hafen.** An einem Schiff werden Säcke mit Kakaobohnen ausgeladen; die Hafenarbeiter oder Matrosen pfeifen oder spielen den Tanz. Der Hafen ist ohnehin Station von Akt 3 (die Kiste mit der Celesta aus Paris). Der Spanische Tanz steht nicht in der Suite: Er bekommt kein Notenblatt (die acht Blätter sind die acht Stücke der Suite), ist aber ein Hören-Ort und Zusatzwissen; seine Noten müssten aus der Ballettpartitur abgeschrieben werden (Klanglücke, Aufwand vorher schätzen).
+- **Chinesischer Tanz (Tee):** ein Teehändler oder ein Teesalon (das „Café chinois“ bietet sich an). **Trepak (Russischer Tanz):** auf dem Weihnachtsmarkt oder bei den Tänzern im Probensaal. **Tanz der Rohrflöten (Marzipan):** im Süßwarengeschäft (schon in Akt 2).
+So wird die Stadt zur Landkarte der Tänze, und das Rätsel „Tänze den Ländern und Süßigkeiten zuordnen“ ergibt sich aus dem, was das Kind unterwegs gehört hat.
+
 ## Akt 4: Orchester und Uraufführung (Stunden 7 und 8)
 **Stationen**
 - **Orchestergraben im Mariinski-Theater.** Dirigent. Instrumente am Klang erkennen, in Familien sortieren, den Sitzplan legen (Streicher vorn beim Dirigenten, dahinter die Bläser).
