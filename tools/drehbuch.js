@@ -4,7 +4,8 @@
    Aufruf: node tools/drehbuch.js            schreibt docs/drehbuch.md, docs/drehbuch.html und docs/drehbuch-bilder/*.jpg
            node tools/drehbuch.js --pruefen  meldet mit Exit-Code 1, wenn die Dateien nicht zu den Daten passen (die Standzeile zählt nicht)
            weitere Schalter: --quelle <Ordner> (Projekt, Standard: der Ordner über tools/), --ziel <Ordner> (Standard: <quelle>/docs),
-                             --stand "<Text>" (statt git log -1, zum Beispiel für einen Export ohne .git)
+                             --stand "<Text>" (statt git log -1, zum Beispiel für einen Export ohne .git),
+                             --ansicht <Datei> (Quelltext der Ansicht für „Texte der Bedienung“, Standard: <quelle>/ansicht.js)
    Nur Standardbibliothek. Liest raeume.js (Daten) und welt.js (Regeln, für die Gegenprobe der Zeilen).
    Grundsatz: Jede gesprochene Zeile der Daten steht im Drehbuch. Der Generator sucht dafür alle Texte der Form „X|…“ in allen Daten (mit ihrem Pfad)
    und zeigt jede, die keine Beschreibung aufgenommen hat, im Abschnitt „Noch nicht beschrieben“, ebenso unbekannte Felder und Ort-Arten (mit Rohdaten).
@@ -37,19 +38,22 @@ const RAUMREIHE=['foyer','theater_aussen','markt','buero','arbeitszimmer','buchl
 const WNAME={anfang:'Worum es geht',jahr1892:'Das Jahr 1892',lebenslauf:'Tschaikowskis Lebenslauf',hoffmann:'Hoffmanns Märchen',ballett:'Vom Märchen zum Ballett',mariinski:'Das Mariinski-Theater',
  auftrag:'Der Auftrag für den Nussknacker',garderobe:'Die Garderobe',spitzenschuhe:'Spitzenschuhe',buehne:'Hinter der Bühne',orchestergraben:'Der Orchestergraben',striezelmarkt:'Der Dresdner Striezelmarkt',
  spieluhr:'Wie eine Spieluhr funktioniert',hoffmann_vielseitig:'Hoffmann war vielseitig',tipp_fragen:'Menschen fragen',tipp_musik:'Musik vorher hören',tipp_gehilfe:'Die Zahlen des Gehilfen',
- blatt1:'Das erste Notenblatt',zar:'Der Zar',erzgebirge:'Nussknacker aus dem Erzgebirge'};
+ blatt1:'Das erste Notenblatt',blatt2:'Das zweite Notenblatt',handlung1:'Die Geschichte, erster Teil',akt1:'Akt 1 geschafft',zar:'Der Zar',erzgebirge:'Nussknacker aus dem Erzgebirge'};
 const KN={
  'foyer.tsch_anfang':{anfang:'Das Foyer, kurz vor Weihnachten',tsch:'Tschaikowski stellt sich vor',weg:'Die Notenblätter sind verschwunden',karte:'Der Stadtplan und die Bitte',koenig:'Der Mäusekönig?',stolpern:'Stolpern über Pip',pip:'Pip stellt sich vor',reste:'Pips Familie',notiz:'Das Notizbuch'},
  'markt.spieler':{hallo:'Begrüßung',spielen:'Die Melodie der Drehorgel',blatt:'Das Blatt Papier',gehilfe:'Tschaikowskis Gehilfe (Tipp zum Schloss)'},
- 'arbeitszimmer.tsch':{hallo:'Erster Besuch',wieder:'Wiederkehr',fund:'Was hast du gefunden?',stueck:'Ein Stück Notenblatt',gefunden:'Das ganze Notenblatt (Anlaufstelle)',maerchen:'Das Märchen (nach dem Buchladen)',
+ 'arbeitszimmer.tsch':{hallo:'Erster Besuch',wieder:'Wiederkehr',fund:'Was hast du gefunden?',stueck:'Ein Stück Notenblatt',gefunden:'Das ganze Notenblatt (Anlaufstelle)',gefunden2:'Das zweite Notenblatt (Anlaufstelle)',
+  blatt2:'Das nächste Blatt (Auslöser für Blatt 2)',ende1:'Ende von Akt 1',maerchen:'Das Märchen (nach dem Buchladen)',
   leben:'Lebenslauf',werke:'Werke',auftrag:'Der Auftrag für das Ballett',melodien:'Melodien',marsch:'Der Marsch',walzer:'Der Blumenwalzer',zuckerfee:'Der Tanz der Zuckerfee'},
- 'buchladen.buchhaendler':{hallo:'Begrüßung',wieder:'Wiederkehr',hoffmann:'Das Buch von Hoffmann',ballett:'Vom Märchen zum Ballett',musik:'Die Musik zum Ballett'}};
-const FASSUNG={orchester:'Orchesterfassung',klavier:'Klavierfassung',spieluhr:'Spieluhrfassung',summen:'gesummte Fassung',celesta:'Celestafassung'};
+ 'buchladen.buchhaendler':{hallo:'Begrüßung',wieder:'Wiederkehr',hoffmann:'Das Buch von Hoffmann',ballett:'Vom Märchen zum Ballett',musik:'Die Musik zum Ballett',
+  geschichte1:'Die Geschichte: Weihnachtsabend',geschichte2:'Die Geschichte: Mitternacht und der Prinz'}};
+const ORD=['','erste','zweite','dritte','vierte','fünfte','sechste','siebte','achte'],ordW=n=>ORD[n]||n+'.',ordN=n=>ORD[n]?ORD[n]+'n':n+'.';
+const FASSUNG={drehorgel:'Drehorgelfassung',orchester:'Orchesterfassung',klavier:'Klavierfassung',spieluhr:'Spieluhrfassung',summen:'gesummte Fassung',celesta:'Celestafassung'};
 const DAUER={1:'Achtel',2:'Viertel',3:'punktierte Viertel',4:'Halbe',6:'punktierte Halbe',8:'Ganze'};
 const ORT_FELDER=['id','art','x','y','cap','e','figur','hoehe','zeige','braucht','mit','sperrgrund','hinweise','irre','flagge','gibt','blatt','klaert','flaeche','fuehrt','darstellung','leitet',
- 'lines','nach','reaktionen','sonst','nachFund','start','knoten','rat','gefuehrt','raetsel','melodie','fassung','nennt','lohn','ziel'];
+ 'lines','nach','reaktionen','sonst','nachFund','start','knoten','rat','gefuehrt','raetsel','melodie','fassung','nennt','lohn','ziel','nimmt'];
 const RAUM_FELDER=['titel','bild','fertig','massstab','snow','weg','eingaenge','eintritt','orte'];
-const EXPORTE=['RAEUME','KOMBI','GEGENSTAENDE','KATALOG','KARTE','LEER','PIP_WARTE','KARTE_DRINNEN','START','ZIEL'];
+const EXPORTE=['RAEUME','KOMBI','GEGENSTAENDE','KATALOG','KARTE','LEER','PIP_WARTE','KARTE_DRINNEN','HAND_SAETZE','START','ZIEL'];
 
 /* ================= Erzeugen ================= */
 /* erzeuge({quelle, daten?, welt?, stand?}) → {md, html, bilder:[{quelle,ziel}], warnungen, zahlen, unbeschrieben, zeilen}
@@ -60,6 +64,10 @@ function erzeuge(opt={}){
   let WELT=opt.welt||null;
   if(!WELT&&quelle)try{WELT=require(path.join(quelle,'welt.js'))}catch(e){WELT=null}
   const R=obj(D.RAEUME),K=arr(D.KOMBI),G=obj(D.GEGENSTAENDE),KAT=obj(D.KATALOG),KARTE=obj(D.KARTE),LEER=obj(D.LEER),WARTE=arr(D.PIP_WARTE),DRINNEN=arr(D.KARTE_DRINNEN);
+  const HAND=obj(D.HAND_SAETZE),mitHand=einfach(D.HAND_SAETZE); // seit K23: Tasche und Hand
+  const alleOrte=()=>Object.entries(R).flatMap(([rid,r])=>arr(obj(r).orte).filter(einfach).map(o=>[rid,o]));
+  const reihenfolgeDa=alleOrte().some(([,o])=>text(obj(o.raetsel).reihenfolge));
+  const teileVon=k=>Array.isArray(obj(k).stuecke)?k.stuecke.map(x=>obj(x).gegenstand):[obj(k).a,obj(k).b];
   const WARN=[];const warn=m=>{if(!WARN.includes(m))WARN.push(m)};
   const UNB=[]; // {pfad, grund, wert}
   const unbekannt=(pfad,grund,wert)=>{UNB.push({pfad,grund,wert:roh(wert)});warn(grund+': '+pfad)};
@@ -88,15 +96,19 @@ function erzeuge(opt={}){
    blatt_geklaut:['das Kind weiß, dass die Notenblätter verschwunden sind','das Kind noch nicht weiß, dass die Notenblätter verschwunden sind','Das Kind weiß, dass die Notenblätter verschwunden sind.'],
    kennt_ballett:['das Kind weiß, dass der Nussknacker ein Ballett ist','das Kind noch nicht weiß, dass der Nussknacker ein Ballett ist','Das Kind weiß, dass „Der Nussknacker“ ein Ballett ist.'],
    zehn_uhr:['die Turmuhr zehn geschlagen hat','die Turmuhr noch nicht zehn geschlagen hat','Die Turmuhr hat zehn geschlagen (beim Fund am Marktstand). Erst jetzt geht die Tür vom Foyer ins Büro auf (Zehn-Uhr-Tor).'],
-   blatt_ganz:['das Kind das erste Notenblatt zusammengesetzt hat','das erste Notenblatt noch nicht zusammengesetzt ist','Das erste Notenblatt ist aus seinen Stücken zusammengesetzt.'],
-   tsch_blatt1:['Tschaikowski das ganze erste Blatt gesehen hat','Tschaikowski das ganze erste Blatt noch nicht gesehen hat','Das Kind hat Tschaikowski das ganze erste Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult.'],
-   blatt1_benannt:['das Stück auf dem ersten Blatt benannt ist','das Stück auf dem ersten Blatt noch nicht benannt ist','Am Notenpult ist das Stück des ersten Blatts richtig benannt: Das Rätsel ist gelöst.'],
+   tasche_erklaert:['Pip die Tasche schon erklärt hat','Pip die Tasche noch nicht erklärt hat','Pip hat beim ersten Fund erklärt, wie Tasche und Hand funktionieren (nur einmal im Spiel).'],
    hat_gehoert:['das Kind schon eine Melodie gehört hat','das Kind noch keine Melodie gehört hat','Das Kind hat mindestens eine Melodie gehört.'],
    t_gruss:['das Kind schon einmal mit Tschaikowski im Arbeitszimmer gesprochen hat','das Kind noch nie mit Tschaikowski im Arbeitszimmer gesprochen hat','Tschaikowski hat das Kind im Arbeitszimmer schon begrüßt (danach beginnt das Gespräch mit „Da bist du ja wieder“).'],
    b_gruss:['das Kind schon mit dem Buchhändler gesprochen hat','das Kind noch nie mit dem Buchhändler gesprochen hat','Der Buchhändler hat das Kind schon begrüßt (danach beginnt das Gespräch anders).'],
    klavier_gespielt:['am Klavier schon gespielt wurde','am Klavier noch nicht gespielt wurde','Altes Merkzeichen aus der Zeit, als das Klavier das Rätsel war (nur noch für alte Spielstände).']};
   function flagge(n){
     if(FL[n])return{ja:FL[n][0],nein:FL[n][1],was:FL[n][2]};
+    let b;
+    if((b=/^blatt(\d*)_ganz$/.exec(n))){const i=+(b[1]||1);return{ja:'das Kind das '+ordW(i)+' Notenblatt zusammengesetzt hat',nein:'das '+ordW(i)+' Notenblatt noch nicht zusammengesetzt ist',was:'Das '+ordW(i)+' Notenblatt ist aus seinen Stücken zusammengesetzt.'}}
+    if((b=/^tsch_blatt(\d+)$/.exec(n))){const i=+b[1];return{ja:'Tschaikowski das ganze '+ordW(i)+' Blatt gesehen hat',nein:'Tschaikowski das ganze '+ordW(i)+' Blatt noch nicht gesehen hat',was:'Das Kind hat Tschaikowski das ganze '+ordW(i)+' Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür.'}}
+    if((b=/^blatt(\d+)_benannt$/.exec(n))){const i=+b[1];return{ja:'das Stück auf dem '+ordN(i)+' Blatt benannt ist',nein:'das Stück auf dem '+ordN(i)+' Blatt noch nicht benannt ist',was:'Am Notenpult ist das Stück des '+ordN(i)+' Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.'}}
+    if((b=/^blatt(\d+)_suche$/.exec(n))){const i=+b[1];return{ja:'Tschaikowski das Kind nach dem '+ordN(i)+' Blatt geschickt hat',nein:'Tschaikowski das Kind noch nicht nach dem '+ordN(i)+' Blatt geschickt hat',was:'Tschaikowski hat das Kind losgeschickt, das '+ordW(i)+' Blatt zu suchen (Auslöser). Erst jetzt erscheinen die Fundstellen dieses Blatts.'}}
+    if((b=/^akt(\d+)_ende$/.exec(n))){const i=+b[1];return{ja:'Akt '+i+' abgeschlossen ist',nein:'Akt '+i+' noch nicht abgeschlossen ist',was:'Akt '+i+' ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe).'}}
     const m=/^([a-z_]+):(.+)$/.exec(String(n));
     if(m){const[,f,id]=m;
       if(f==='gehoert')return{ja:'das Kind die Melodie „'+melName(id)+'“ gehört hat',nein:'das Kind die Melodie „'+melName(id)+'“ noch nicht gehört hat',was:'Die Melodie „'+melName(id)+'“ wurde gehört (sie steht im Notizbuch).'};
@@ -104,7 +116,8 @@ function erzeuge(opt={}){
       if(f==='gelernt')return{ja:'das Kind „'+wName(id)+'“ gelesen hat',nein:'das Kind „'+wName(id)+'“ noch nicht gelesen hat',was:'„'+wName(id)+'“ ist gelesen und steht im Notizbuch.'};
       if(f==='geklaert')return{ja:'das Rätsel zu „'+wName(id)+'“ gelöst ist',nein:'das Rätsel zu „'+wName(id)+'“ noch offen ist',was:'Das Rätsel zu „'+wName(id)+'“ ist gelöst; Erinnerungen ans Notizbuch dazu hören auf.'};
       if(f==='nuss')return{ja:'der versteckte Nussknacker in „'+raumTitel(id)+'“ gefunden ist',nein:'der versteckte Nussknacker in „'+raumTitel(id)+'“ noch nicht gefunden ist',was:'Der versteckte Nussknacker in „'+raumTitel(id)+'“ ist gefunden.'};
-      if(f==='instrument')return{ja:'das Instrument „'+instrName(id)+'“ gesammelt ist',nein:'das Instrument „'+instrName(id)+'“ noch nicht gesammelt ist',was:'Das Instrument „'+instrName(id)+'“ ist in der Sammlung.'}}
+      if(f==='instrument')return{ja:'das Instrument „'+instrName(id)+'“ gesammelt ist',nein:'das Instrument „'+instrName(id)+'“ noch nicht gesammelt ist',was:'Das Instrument „'+instrName(id)+'“ ist in der Sammlung.'};
+      if(f==='abgelegt'){const[ra,oi]=id.split('.');return{ja:'der Gegenstand an „'+ortName(ra,oi)+'“ abgegeben ist',nein:'der Gegenstand an „'+ortName(ra,oi)+'“ noch nicht abgegeben ist',was:'Der Gegenstand ist an „'+ortName(ra,oi)+'“ abgegeben und bleibt dort.'}}}
     warn('Merkzeichen ohne Beschreibung: '+n);
     return{ja:'das Merkzeichen „'+n+'“ gesetzt ist',nein:'das Merkzeichen „'+n+'“ nicht gesetzt ist',was:'Noch ohne Beschreibung im Drehbuch.'}}
   const klauseln=b=>[...arr(obj(b).wenn).map(f=>flagge(f).ja),...arr(obj(b).braucht).map(f=>flagge(f).ja),...arr(obj(b).hat).map(g=>'das Kind „'+itemName(g)+'“ in der Tasche hat'),
@@ -132,11 +145,13 @@ function erzeuge(opt={}){
 
   /* ---------- Bilder ---------- */
   const BILDER=[];
+  function bildDatei(datei,unter='',breite=480){
+    const name=(unter?unter+'/':'')+path.basename(datei).replace(/\.[^.]+$/,'')+'.jpg';
+    if(!BILDER.some(b=>b.ziel===name))BILDER.push({quelle:datei,ziel:name,breite});
+    return 'drehbuch-bilder/'+name}
   function bild(datei,alt){
     if(!text(datei))return;
-    const name=path.basename(datei).replace(/\.[^.]+$/,'')+'.jpg';
-    if(!BILDER.some(b=>b.ziel===name))BILDER.push({quelle:datei,ziel:name});
-    add({t:'img',src:'drehbuch-bilder/'+name,alt})}
+    add({t:'img',src:bildDatei(datei),alt})}
 
   /* ---------- gesetzt und abgefragt (für die Merkzeichen) ---------- */
   const GESETZT=new Map(),GELESEN=new Map();
@@ -156,11 +171,30 @@ function erzeuge(opt={}){
   H(2,'Überblick: der rote Faden von Akt 1','ueberblick');
   {
     const da=(raum,id)=>arr(obj(R[raum]).orte).some(o=>obj(o).id===id);
-    const fehlt=[['foyer','tsch_anfang'],['markt','stand'],['foyer','buerotuer'],['buero','schublade'],['buero','papierkorb'],['arbeitszimmer','tsch'],['arbeitszimmer','notenpult'],['buero','spieluhr']].filter(([r,i])=>!da(r,i));
+    const ortV=(raum,id)=>obj(arr(obj(R[raum]).orte).find(o=>obj(o).id===id));
+    /* zwei Fassungen: mit zweitem Blatt (seit K24) oder nur mit dem ersten; gewählt nach den Daten */
+    const zwei=K.filter(k=>Array.isArray(obj(k).stuecke)).length>=2&&da('arbeitszimmer','notenpult2');
+    const stuetzen=[['foyer','tsch_anfang'],['markt','stand'],['foyer','buerotuer'],['buero','schublade'],['buero','papierkorb'],['arbeitszimmer','tsch'],['arbeitszimmer','notenpult'],['buero','spieluhr'],
+      ...(zwei?[['arbeitszimmer','notenpult2'],['arbeitszimmer','album'],['buchladen','buch'],['theater_aussen','plakat2'],['markt','drehorgel'],['buchladen','buchhaendler'],['foyer','probensaal']]:[])];
+    const fehlt=stuetzen.filter(([r,i])=>!da(r,i));
+    if(zwei&&!eigen(obj(ortV('arbeitszimmer','tsch').knoten),'blatt2'))fehlt.push(['arbeitszimmer','tsch','blatt2']);
     if(fehlt.length)warn('Überblick veraltet: es fehlen '+fehlt.map(x=>x.join('.')).join(', '));
-    const pult=obj(arr(obj(R.arbeitszimmer).orte).find(o=>obj(o).id==='notenpult')),loes=text(obj(pult.raetsel).benennen)?melName(pult.raetsel.benennen):'?';
-    const code=obj(obj(arr(obj(R.buero).orte).find(o=>obj(o).id==='schublade')).raetsel).ans;
-    const L=[
+    const loesVon=id=>{const q=obj(ortV('arbeitszimmer',id).raetsel);return text(q.benennen)?melName(q.benennen):'?'};
+    const loes=loesVon('notenpult'),loes2=loesVon('notenpult2');
+    const code=obj(ortV('buero','schublade').raetsel).ans;
+    const hand=mitHand?'Den Schlüssel in die Hand nehmen und auf die Tür tippen; er bleibt in der Tür stecken.':'Mit dem Schlüssel geht es hinein.';
+    const L=zwei?[
+     ['Anfangsszene im Foyer (geführt): ','Tschaikowski stellt sich vor. Seine Notenblätter sind verschwunden, zuletzt hatte er sie auf dem Weihnachtsmarkt. Er gibt den Stadtplan und bittet: „Komm zu mir, sobald du etwas Neues gefunden hast“ (sein Arbeitszimmer liegt hinter dem Büro). Das Kind stolpert über Pip, Pip gibt das Notizbuch.'],
+     ['Markt: ','Durch die Eingangstür hinaus, mit dem Stadtplan zum Weihnachtsmarkt. Unter dem Marktstand liegt ein halbes Notenblatt'+(mitHand?'; beim ersten Fund erklärt Pip Tasche und Hand':'')+'. Die Drehorgel spielt den Marsch und nennt seinen Namen. Der Drehorgelspieler gibt einen Tipp zum Zahlenschloss.'],
+     ['Zehn-Uhr-Tor: ','Beim Fund am Marktstand schlägt die Turmuhr zehn. Erst danach geht im Foyer die Tür zum Büro auf.'],
+     ['Büro: ','Am Kalender steht '+(text(code)?code:'?')+', die Zahl für das Schloss der Schublade; darin liegt der Schlüssel. Im Papierkorb liegt das andere halbe Blatt. Die Spieluhr spielt den „'+loes+'“ (Schildchen).'],
+     ['Blatt 1 zusammensetzen und zeigen: ','Die zwei Stücke in die richtige Reihenfolge und richtig herum legen (Notenschlüssel zuerst). '+hand+' Tschaikowski sieht das ganze Blatt („Ich habe etwas gefunden!“), erst dann öffnet sich das Notenpult.'],
+     ['Notenpult, Blatt 1: ','Blatt ablegen, summen, vorspielen, Frage nach dem Namen. Lösung: „'+loes+'“ (Name von der Spieluhr). Das Blatt bleibt auf dem Pult.'],
+     ['Auslöser für Blatt 2: ','Tschaikowski spricht das Kind von selbst an: Das nächste Blatt gehört zum Anfang der Geschichte, zur Weihnachtsfeier. Jetzt erscheinen drei neue Fundstellen.'],
+     ['Drei Stücke: ','Im Buchladen erzählt der Buchhändler die Geschichte; danach legt das Kind die Bilder der Geschichte in die richtige Reihenfolge und bekommt das Lesezeichen aus dem Buch. Im Arbeitszimmer ordnet es nach Tschaikowskis Lebenslauf die Bilder seines Fotoalbums. Vor dem Theater beantwortet es Pips Frage nach Titel und Komponist (die Antwort steht auf dem großen Plakat) und findet ein Stück hinter dem losen Plakat.'],
+     ['Blatt 2 zusammensetzen und zeigen: ','Drei Stücke: das mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende. Dann Tschaikowski zeigen.'],
+     ['Notenpult, Blatt 2: ','Lösung: „'+loes2+'“ (den Namen kennt das Kind von der Drehorgel). Danach dankt Tschaikowski: Ende von Akt 1, „Auf zur Probe!“; an der Tür zum Probensaal schließt der Akt. Nebenbei: versteckte Nussknacker in jedem Raum, Pips Hilfe in drei Stufen.']]
+    :[
      ['Anfangsszene im Foyer (geführt): ','Tschaikowski stellt sich vor. Seine Notenblätter sind verschwunden, zuletzt hatte er sie auf dem Weihnachtsmarkt. Er gibt den Stadtplan und bittet: „Komm zu mir, sobald du etwas Neues gefunden hast“ (sein Arbeitszimmer liegt hinter dem Büro). Das Kind stolpert über Pip, Pip gibt das Notizbuch.'],
      ['Hinaus in die Stadt: ','Durch die Eingangstür, draußen den Stadtplan aufschlagen und zum Weihnachtsmarkt fahren.'],
      ['Markt: ','Unter dem Marktstand liegt ein halbes Notenblatt. Die Drehorgel spielt den Marsch (hier erfährt das Kind den Namen). Der Drehorgelspieler gibt einen Tipp zum Zahlenschloss im Büro.'],
@@ -183,6 +217,8 @@ function erzeuge(opt={}){
     [{b:'Bedingungen'},' stehen kursiv („Geht erst, wenn …“, „Nur zu sehen, solange …“). Ein Pfeil (→) nennt, was danach gilt: was ins Notizbuch kommt, welcher Gegenstand in die Tasche kommt, welches Merkzeichen gesetzt wird.'],
     [{b:'Pips Hilfe:'},' Tippt das Kind auf Pip, hilft er beim ersten offenen Ort des Raums (Zusammensetzen geht vor) in bis zu drei Stufen, erst vage, dann deutlicher. Die nächste Stufe gibt es erst, wenn das Kind inzwischen etwas Neues getan hat; sonst kommt ein Satz aus „Pip wartet“. Selten führt Pip kurz in die Irre und gesteht es beim nächsten Mal.'],
     [{b:'Erinnerung:'},' Manche Orte erinnern ans Notizbuch, solange das passende Rätsel noch offen ist (die ersten drei Male immer, danach manchmal).'],
+    ...(mitHand?[[{b:'Tasche und Hand:'},' Funde kommen in die Tasche. Zum Benutzen nimmt das Kind einen Gegenstand in die Hand und tippt dann auf die Stelle. „Geht erst, wenn das Kind … in die Hand nimmt“ heißt das bei den Orten; „bleibt danach hier“ heißt, dass der Ort den Gegenstand behält (siehe „Tasche und Hand“ unter „Überall gleich“).']]:[]),
+    ...(reihenfolgeDa?[[{b:'Bildkarten:'},' Bei „Bilder ordnen“ liegen Karten mit Bild und Kurztext gemischt da; das Drehbuch zeigt sie in der richtigen Reihenfolge, mit dem Bild, das auch im Spiel zu sehen ist.']]:[]),
     [{b:'Randnotiz:'},' Angaben zur Darstellung (Figurengröße, große Tippflächen) sind nur technische Hinweise.']])P(t,0);
 
   /* ================= Sprecher ================= */
@@ -212,7 +248,7 @@ function erzeuge(opt={}){
     NOTE([cap1(info.join(' · '))]);
     arr(r.eintritt).forEach((e,i)=>{
       leseBed(e,{raum:rid,ort:obj(e).ort});pruefeFelder(e,['wenn','nicht','ort'],rp+'.eintritt['+i+']');
-      const s=wennSatz('solange',e);
+      const s=wennSatz('wenn',e);
       P([{b:'Beim Betreten: '},(s?cap1(s.slice(0,-1))+', ':'')+'beginnt sofort ',ortLink(rid,obj(e).ort),' (ohne Antippen, auch nach dem Neuladen).'])});
     arr(r.orte).forEach((o,oi)=>ort(rid,o,rp+'.orte['+oi+']',pre));
     if(Array.isArray(LEER[rid])&&LEER[rid].length){
@@ -235,17 +271,19 @@ function erzeuge(opt={}){
     if(text(o.fuehrt))lage.push('führt: '+o.fuehrt);
     if(Array.isArray(o.flaeche))lage.push('Randnotiz: große Tippfläche aus '+zahlWort(o.flaeche.length)+(o.flaeche.length>1?' Rechtecken':'em Rechteck'));
     NOTE([cap1(lage.join(' · '))+(lage.length?' · ':'')+'Kennung ',{code:rid+'.'+id}]);
-    if(einfach(o.zeige)){leseBed(o.zeige,{raum:rid,ort:id});COND([cap1(wennSatz('nur zu sehen, solange',o.zeige)||'Immer zu sehen.')])}
+    if(einfach(o.zeige)){leseBed(o.zeige,{raum:rid,ort:id});COND([cap1(wennSatz('zu sehen, wenn',o.zeige)||'Immer zu sehen.')])}
     if(einfach(o.leitet)){
       const l=o.leitet;leseBed(l,{raum:rid,ort:id});pruefeFelder(l,['wenn','nicht','ort','knoten'],op+'.leitet');
-      COND([cap1((wennSatz('solange',l)||'immer').replace(/\.$/,''))+': Wer hier tippt, kommt ins Gespräch mit ',ortLink(rid,l.ort),', Abschnitt „'+knName(rid,l.ort,l.knoten)+'“ (das geht vor der Sperre).'])}
+      COND([cap1((wennSatz('wenn',l)||'immer').replace(/\.$/,''))+': Wer hier tippt, kommt ins Gespräch mit ',ortLink(rid,l.ort),', Abschnitt „'+knName(rid,l.ort,l.knoten)+'“ (das geht vor der Sperre).'])}
     if(arr(o.braucht).length||o.mit){
       leseBed(o,{raum:rid,ort:id});
       const k=klauseln({braucht:o.braucht});
-      COND(['Geht erst, '+[k.length?'wenn '+und(k):'',o.mit?'wenn das Kind „'+itemName(o.mit)+'“ aus der Tasche benutzt (erst den Gegenstand in der Leiste antippen, dann hier)':''].filter(Boolean).join(' und ')+'. Vorher:'],0);
+      const benutzt=o.mit?(mitHand?'wenn das Kind „'+itemName(o.mit)+'“ in die Hand nimmt und dann hier tippt':'wenn das Kind „'+itemName(o.mit)+'“ aus der Tasche benutzt (erst den Gegenstand in der Leiste antippen, dann hier)'):'';
+      COND(['Geht erst, '+[k.length?'wenn '+und(k):'',benutzt].filter(Boolean).join(' und ')+'. Vorher:'],0);
       if(istZeile(o.sperrgrund))sage(zp,o.sperrgrund,op+'.sperrgrund',1,'gesperrt');
       else NOTE(['Ohne eigenen Satz; Pip sagt dann „Das geht noch nicht.“'],1)}
     else if(istZeile(o.sperrgrund))sage(zp,o.sperrgrund,op+'.sperrgrund',0,'gesperrt');
+    if(o.nimmt===true&&text(o.mit))WIRK(['„'+itemName(o.mit)+'“ bleibt danach hier: Beim ersten Benutzen verlässt der Gegenstand Tasche und Hand.'],0);
     switch(o.art){
      case 'ansehen':case 'figur':reaktionen(rid,o,op,zp);break;
      case 'gegenstand':gegenstandOrt(rid,o,op,zp);break;
@@ -279,20 +317,37 @@ function erzeuge(opt={}){
       const p=op+'.reaktionen['+i+']';
       if(Array.isArray(x)){P([{b:'Reihum, '+(i+1)+'. Mal:'}],0);sageAlle(zp,x,p,1);return}
       if(!einfach(x)){unbekannt(p,'Reaktion ist kein Objekt',x);return}
-      pruefeFelder(x,['id','lines','wissen','verweis','wenn','nicht','immer','spielt'],p);
+      pruefeFelder(x,['id','lines','wissen','verweis','wenn','nicht','immer','spielt','akt_ende'],p);
       leseBed(x,{raum:rid,ort:o.id});
       const b=wennSatz('wenn',x);
-      P([{b:x.immer?'Bei jedem Antippen':(i===0?'Beim ersten Antippen':'Beim nächsten Antippen')},(b?', '+b.slice(0,-1):'')+':'],0);
+      const erste=RE.findIndex(y=>einfach(y)&&!y.immer);
+      P([{b:x.immer?'Bei jedem Antippen':(i===erste?'Beim ersten Antippen':'Beim nächsten Antippen')},(b?', '+b.slice(0,-1):'')+':'],0);
       sageAlle(zp,x.lines,p+'.lines',1);
       if(text(x.spielt))WIRK(['Tschaikowski spielt dazu „'+melName(x.spielt)+'“ auf dem Klavier.'],1);
+      if(Number.isInteger(x.akt_ende))WIRK(['Hier endet Akt '+x.akt_ende+': Das Spiel zeigt den Abschluss des Akts.'],1);
       if(text(x.wissen)){merke(GESETZT,'gelernt:'+x.wissen,{raum:rid,ort:o.id});WIRK(['Notizbuch: „'+wName(x.wissen)+'“ wird eingetragen (',{a:'#nb-'+x.wissen,text:wArt(x.wissen)},').'],1)}
       if(Array.isArray(x.verweis)){P(['Tippt das Kind später wieder hierher, solange das passende Rätsel noch offen ist (die ersten drei Male immer, danach manchmal), statt der Zeilen oben:'],1,'note');sageAlle(zp,x.verweis,p+'.verweis',2,'Erinnerung')}});
     if(Array.isArray(o.sonst)&&o.sonst.length){P([{b:'Danach'},' bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):'],0);o.sonst.forEach((g,i)=>sageAlle(zp,g,op+'.sonst['+i+']',1))}}
   function gegenstandOrt(rid,o,op,zp){
     P([{b:'Beim Fund'},' (nur einmal; danach ist hier nichts mehr):'],0);
     sageAlle(zp,o.lines,op+'.lines',1);
-    arr(o.nachFund).forEach((e,i)=>{const p=op+'.nachFund['+i+']';pruefeFelder(e,['hat','lines'],p);
-      P(['Hat das Kind beim Fund schon '+und(arr(obj(e).hat).map(g=>'„'+itemName(g)+'“'))+' in der Tasche, kommt dazu:'],1,'cond');sageAlle(zp,obj(e).lines,p+'.lines',2)})}
+    nachFund(rid,o,op,zp,1)}
+  /* Zeilen nach dem Fund (nachFund:[{hat,ohne,wenn,nicht,setzt,lines}]) in Worten: einmal im Spiel, beim n-ten Stück eines Blatts, sonst die Bedingung */
+  function nachFundSatz(o,e){
+    const einmal=arr(e.setzt).filter(f=>arr(e.nicht).includes(f)),nicht=arr(e.nicht).filter(f=>!einmal.includes(f));
+    const blatt=K.find(k=>Array.isArray(obj(k).stuecke)&&teileVon(k).includes(o.gibt));
+    const teile=blatt?teileVon(blatt):[],nurTeile=blatt&&[...arr(e.hat),...arr(e.ohne)].every(g=>teile.includes(g))&&!arr(e.wenn).length&&!nicht.length&&!einmal.length&&(arr(e.hat).length||arr(e.ohne).length);
+    if(nurTeile){const n=arr(e.hat).length+1,ges=teile.length;
+      return 'Beim '+ordN(n)+(n===ges?' und letzten':'')+' Stück von '+blattName(text(blatt.id)?blatt.id:'?')+(arr(e.hat).length?' (wenn schon '+und(arr(e.hat).map(g=>'„'+itemName(g)+'“'))+' in der Tasche '+(arr(e.hat).length>1?'liegen':'liegt')+')':'')+', kommt dazu:'}
+    const k=klauseln({wenn:e.wenn,nicht,hat:e.hat,ohne:e.ohne});
+    return einmal.length?'Nur beim allerersten Fund im ganzen Spiel'+(k.length?' und wenn '+und(k)+',':'')+' kommt dazu:':k.length?'Wenn beim Fund '+und(k)+', kommt dazu:':'Immer kommt dazu:'}
+  function nachFund(rid,o,op,zp,d){
+    arr(o.nachFund).forEach((e,i)=>{const p=op+'.nachFund['+i+']';
+      if(!einfach(e)){unbekannt(p,'nachFund ist kein Objekt',e);return}
+      pruefeFelder(e,['hat','ohne','wenn','nicht','setzt','lines'],p);leseBed(e,{raum:rid,ort:o.id});
+      P([nachFundSatz(o,e)],d,'cond');sageAlle(zp,e.lines,p+'.lines',d+1);
+      const w=arr(e.setzt).map(f=>{merke(GESETZT,f,{raum:rid,ort:o.id});return flagge(f).was});
+      if(w.length)WIRK(['Merkzeichen: '+w.join(' ')],d+1)})}
   function hoeren(rid,o,op,zp){
     const m=obj(obj(KAT.melodien)[o.melodie]),f=text(o.fassung)?o.fassung:'orchester';
     if(!text(o.melodie)||!eigen(KAT.melodien,o.melodie))warn('Hören-Ort ohne Melodie im Katalog: '+op);
@@ -325,15 +380,26 @@ function erzeuge(opt={}){
     else unbekannt(op+'.ziel','Unbekanntes Ziel',o.ziel)}
   function raetsel(rid,o,op,zp){
     const q=obj(o.raetsel),p=op+'.raetsel';
-    pruefeFelder(q,['why','intro','code','ans','choice','a','hear','clip','order','pairs','game','passt','optionen','benennen','nachhoeren','wissen','summen','vorspielen','frage','nochmal','spaeter','vergleich','falsch'],p);
+    pruefeFelder(q,['why','intro','code','ans','choice','a','hear','clip','order','pairs','game','passt','optionen','benennen','nachhoeren','wissen','summen','vorspielen','frage','nochmal','spaeter','vergleich','falsch','reihenfolge','karten'],p);
     if(istZeile(q.intro)){P([{b:'Einleitung:'}],0);sage(zp,q.intro,p+'.intro',1)}
     if(text(q.benennen)){benennen(rid,o,q,op,zp);return}
     if(text(q.code)){P([{b:'Zahlenschloss: '},'„'+q.code+'“ Lösung: ',{b:String(q.ans)},'.'],0);FRAGEN.push(q.code)}
-    else if(text(q.choice)||text(q.hear)){P([{b:'Frage: '},'„'+(q.choice||q.hear)+'“ Richtig: ',{b:roh(q.a)},'.'],0);FRAGEN.push(q.choice||q.hear)}
+    else if(text(q.reihenfolge)){
+      P([{b:'Bilder ordnen:'},' Die Bildkarten liegen gemischt da, das Kind legt sie in die richtige Reihenfolge (',{code:q.reihenfolge},').'],0);
+      sageAlle(zp,q.frage,p+'.frage',1,'Frage');
+      P([{b:'Richtige Reihenfolge:'}],0);
+      arr(q.karten).forEach((k,i)=>{const kp=p+'.karten['+i+']';if(!einfach(k)){unbekannt(kp,'Karte ist kein Objekt',k);return}
+        pruefeFelder(k,['id','bild','text'],kp);
+        add({t:'karte',nr:i+1,text:text(k.text)?k.text:'–',src:text(k.bild)?bildDatei(k.bild,'karten',240):null,code:text(k.id)?k.id:'',d:1})});
+      if(arr(q.falsch).length){P(['Bei einer falschen Reihenfolge:'],0);sageAlle(zp,q.falsch,p+'.falsch',1,'falsch')}}
+    else if(text(q.choice)||text(q.hear)){
+      const A=Array.isArray(q.a)?q.a:[q.a];
+      P([{b:'Frage: '},'„'+(q.choice||q.hear)+'“ Richtig: ',{b:typeof A[0]==='string'?A[0]:roh(A[0])},'.'+(A.length>1?' Zur Wahl außerdem: '+A.slice(1).map(x=>'„'+(typeof x==='string'?x:roh(x))+'“').join(', ')+'.':'')],0);FRAGEN.push(q.choice||q.hear)}
     else if(q.order||q.pairs||q.game||q.passt){P([{b:'Rätsel (Rohdaten): '},roh(q).slice(0,300)],0);for(const k of['order','pairs'])if(text(q[k]))FRAGEN.push(q[k])}
     else unbekannt(p,'Unbekannte Rätselart',q);
     if(istZeile(q.why)){P(['Bei einer falschen Antwort:'],0);sage(zp,q.why,p+'.why',1,'falsch')}
-    if(arr(o.nach).length){P([{b:'Gelöst:'}],0);sageAlle(zp,o.nach,op+'.nach',1)}}
+    if(arr(o.nach).length){P([{b:'Gelöst:'}],0);sageAlle(zp,o.nach,op+'.nach',1)}
+    nachFund(rid,o,op,zp,1)}
   function benennen(rid,o,q,op,zp){
     const p=op+'.raetsel',m=obj(obj(KAT.melodien)[q.benennen]),kl=obj(m.klang);
     P([{b:'Das Stück benennen'},' (gesucht ist „'+melName(q.benennen)+'“). Ablauf am Pult:'],0);
@@ -342,7 +408,7 @@ function erzeuge(opt={}){
     P(['Schritt 3: Frage'],1);sageAlle(zp,q.frage,p+'.frage',2);
     P(['Zur Wahl stehen jeder Melodienname, den das Kind schon kennt (von den Hören-Orten), dazu „'+obj(q.nochmal).text+'“ und „'+obj(q.spaeter).text+'“'+(q.nachhoeren===true?'; vorspielen lassen geht jederzeit wieder':'')+'.'],1,'note');
     add({t:'antwort',text:melName(q.benennen),d:1,bed:'richtig'});
-    sageAlle(zp,o.nach,op+'.nach',2,'richtig');
+    sageAlle(zp,o.nach,op+'.nach',2,'richtig');nachFund(rid,o,op,zp,2);
     if(text(q.wissen))merke(GESETZT,'gelernt:'+q.wissen,{raum:rid,ort:o.id});
     wirkungen(rid,o,2,text(q.wissen)?['Notizbuch: „'+wName(q.wissen)+'“ wird eingetragen.']:[]);
     for(const[mel,z]of Object.entries(obj(q.vergleich))){add({t:'antwort',text:melName(mel),d:1,bed:'falsch; Tschaikowski spielt zum Vergleich „'+melName(mel)+'“'});sageAlle(zp,z,p+'.vergleich.'+mel,2,'falsch')}
@@ -378,18 +444,19 @@ function erzeuge(opt={}){
       if(Array.isArray(n.verweis)){P(['Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:'],d+1,'note');sageAlle(zp,n.verweis,np+'.verweis',d+2,'Wiederholung')}
       if(arr(n.leuchtet).length)WIRK(['Danach leuchtet einmal der Knopf auf: '+arr(n.leuchtet).map(x=>({pip:'Pip',notizbuch:'Notizbuch',karte:'Stadtplan'}[x]||x)).join(', ')+'.'],d+1);
       arr(n.optionen).forEach((a,i)=>{
-        const ap=np+'.optionen['+i+']';pruefeFelder(a,['text','weiter','ende','braucht','nicht','setzt','gibt'],ap);
+        const ap=np+'.optionen['+i+']';pruefeFelder(a,['text','weiter','ende','braucht','nicht','setzt','gibt','akt_ende'],ap);
         leseBed({wenn:a.braucht,nicht:a.nicht},{raum:rid,ort:o.id});
         const b=wennSatz('nur, wenn',{braucht:a.braucht,nicht:a.nicht});
         add({t:'antwort',text:text(obj(a).text)?a.text:'–',d:d+1,bed:b});
         const w=[];
         for(const f of arr(a.setzt)){merke(GESETZT,f,{raum:rid,ort:o.id});w.push(flagge(f).was)}
         if(text(a.gibt))w.push('Das Kind bekommt „'+itemName(a.gibt)+'“.');
+        if(Number.isInteger(a.akt_ende))w.push('Hier endet Akt '+a.akt_ende+': Das Spiel zeigt den Abschluss des Akts.');
         if(w.length)WIRK([w.join(' ')],d+2);
         if(a.ende||!a.weiter)P(['→ Ende des Gesprächs'],d+2,'ziel');
         else zeigeKnoten(a.weiter,d+2)})};
     const starts=arr(o.start).filter(s=>text(obj(s).knoten)),ohneBed=s=>!arr(s.wenn).length&&!arr(s.nicht).length;
-    for(const s of[...starts.filter(ohneBed),...starts.filter(s=>!ohneBed(s))])if(!gesehen.has(s.knoten))zeigeKnoten(s.knoten,0);
+    for(const s of[...starts.filter(ohneBed),...starts.filter(s=>!ohneBed(s)).reverse()])if(!gesehen.has(s.knoten))zeigeKnoten(s.knoten,0); // die Bedingten in der Reihenfolge der Geschichte (die Daten nennen die spätesten zuerst)
     while(warte.length){const k=warte.shift();if(!gesehen.has(k))zeigeKnoten(k,0)}
     for(const k of Object.keys(kn).filter(k=>!gesehen.has(k))){
       if(gesehen.has(k))continue;
@@ -405,13 +472,22 @@ function erzeuge(opt={}){
       arr(x.hinweise).forEach((h,k)=>{if(istZeile(h))sage(zp,h,rp+'.hinweise['+k+']',2,'Rat '+(k+1))})})}
 
   /* ================= Zusammensetzen und Kombinationen ================= */
-  H(2,'Blätter zusammensetzen','kombi');
+  const woher=id=>{const l=[];for(const[rid,r]of Object.entries(R))for(const o of arr(obj(r).orte)){if(obj(o).gibt===id)l.push(ortLink(rid,o.id));for(const n of Object.values(obj(obj(o).knoten)))for(const a of arr(obj(n).optionen))if(obj(a).gibt===id)l.push(ortLink(rid,o.id))}
+    for(const k of K)if(obj(k).ergibt===id)l.push({a:'#kombi',text:'Zusammensetzen'});return l};
+  const gebraucht=id=>{const l=[];for(const[rid,r]of Object.entries(R))for(const o of arr(obj(r).orte))if(obj(o).mit===id)l.push(ortLink(rid,o.id));
+    for(const k of K)if(arr(obj(k).stuecke).some(s=>obj(s).gegenstand===id)||k.a===id||k.b===id)l.push({a:'#kombi',text:'Zusammensetzen'});
+    for(const k of K)if(obj(k).ergibt===id&&text(k.melodie))for(const[rid,r]of Object.entries(R))for(const o of arr(obj(r).orte))if(obj(obj(o).raetsel).benennen===k.melodie)l.push(ortLink(rid,o.id));
+    return l};
+  H(2,'Blätter','kombi');
+  P(['Jedes Notenblatt ist zerrissen. Das Kind findet die Stücke, setzt sie zusammen, zeigt das ganze Blatt Tschaikowski und benennt am Notenpult das Stück, das darauf steht. Hier steht das je Blatt im Zusammenhang; die Zeilen selbst stehen bei den Orten.']);
   K.forEach((k,i)=>{
     const p='KOMBI['+i+']',zp='KOMBI-'+(text(obj(k).id)?k.id:pad(i+1));
     pruefeFelder(k,['id','a','b','ergibt','flagge','melodie','lines','stuecke','hinweise','ohneAufwand'],p);
     if(Array.isArray(k.stuecke)){
-      H(3,blattName(text(k.id)?k.id:'?')+' aus '+zahlWort(k.stuecke.length)+' Stücken','kombi-'+(text(k.id)?k.id:i));
-      P(['Tippt das Kind nacheinander zwei Stücke in der Tasche an, öffnet sich das Zusammensetzen: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.']);
+      H(3,blattName(text(k.id)?k.id:'?')+(text(k.melodie)?': '+melName(k.melodie):'')+' ('+zahlWort(k.stuecke.length)+' Stücke)','kombi-'+(text(k.id)?k.id:i));
+      blattUeberblick(k);
+      P([{b:'Zusammensetzen'}]);
+      P([(mitHand?'Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an':'Tippt das Kind nacheinander zwei Stücke in der Tasche an, öffnet sich das Zusammensetzen')+': Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.']);
       const folge=k.stuecke.map((s,j)=>{pruefeFelder(s,['gegenstand','takte','schluessel','taktangabe','schluss'],p+'.stuecke['+j+']');
         const t=arr(obj(s).takte),mk=[s.schluessel?'Notenschlüssel':'',s.taktangabe?'Taktangabe':'',s.schluss?'Schlussstrich':''].filter(Boolean);
         return (j+1)+'. „'+itemName(s.gegenstand)+'“ (Takt '+(t[0]===t[1]?t[0]:t[0]+' bis '+t[1])+(mk.length?', mit '+und(mk):'')+')'});
@@ -426,12 +502,55 @@ function erzeuge(opt={}){
       k.hinweise.forEach((h,j)=>{if(istZeile(h))sage(zp,h,p+'.hinweise['+j+']',1,'Stufe '+(j+1))})}});
   if(!K.length)P(['Keine.']);
 
+  function blattUeberblick(k){
+    const teile=teileVon(k),geber=[];
+    for(const[rid,o]of alleOrte())if(teile.includes(o.gibt))geber.push([rid,o]);
+    const rows=teile.map(g=>{const q=geber.find(([,o])=>o.gibt===g);return[[{b:itemName(g)}],q?[ortLink(q[0],q[1].id)]:['–'],q?[cap1((klauseln({braucht:q[1].braucht})[0]?'erst wenn '+und(klauseln({braucht:q[1].braucht})):'ohne Bedingung')+(text(obj(q[1].raetsel).reihenfolge)?'; Bilder ordnen':obj(q[1].raetsel).choice?'; Frage beantworten':q[1].art==='gegenstand'?'; einfach finden':''))]:['–']]});
+    add({t:'table',head:['Stück','Fundstelle','Wie'],rows});
+    const zeigen=[...new Set(geber.flatMap(([,o])=>arr(obj(o.zeige).wenn)))];
+    if(zeigen.length){const von=zeigen.flatMap(f=>arr(GESETZT.get(f)).filter(w=>w.raum).map(w=>({f,w})));
+      P(['Die Fundstellen erscheinen erst, wenn '+und(zeigen.map(f=>flagge(f).ja))+(von.length?' (gesetzt bei ':''),...von.flatMap((x,i)=>[i?', ':'',ortLink(x.w.raum,x.w.ort)]),von.length?').':'.'],null,'note')}
+    const tsch=[];
+    for(const[rid,o]of alleOrte())for(const[kid,n]of Object.entries(obj(o.knoten)))if(arr(obj(n).optionen).some(a=>arr(obj(a).braucht).includes(k.flagge)))
+      for(const a of arr(n.optionen))if(arr(obj(a).braucht).includes(k.flagge)&&text(a.weiter))tsch.push([rid,o,a.weiter]);
+    const pult=alleOrte().find(([,o])=>text(obj(o.raetsel).benennen)&&o.raetsel.benennen===k.melodie);
+    const L=[];
+    if(tsch.length)L.push(['Tschaikowski zeigen: ',...tsch.flatMap(([rid,o,kid],i)=>[i?'; ':'',ortLink(rid,o.id),', Abschnitt ',{a:'#kn-'+rid+'-'+o.id+'-'+kid,text:'„'+knName(rid,o.id,kid)+'“'}]),' (erst danach öffnet sich das Pult).']);
+    if(pult){const q=pult[1].raetsel;L.push(['Notenpult: ',ortLink(pult[0],pult[1].id),'. Lösung: ',{b:melName(q.benennen)},'.'+(Object.keys(obj(q.vergleich)).length?' Bei '+Object.keys(q.vergleich).map(m=>'„'+melName(m)+'“').join(' oder ')+' spielt Tschaikowski die falsche Melodie zum Vergleich vor.':'')]);
+      const kennt=arr(GESETZT.get('kennt:'+q.benennen)).filter(w=>w.raum);if(kennt.length)L.push(['Den Namen „'+melName(q.benennen)+'“ erfährt das Kind bei ',...kennt.flatMap((w,i)=>[i?', ':'',ortLink(w.raum,w.ort)]),'.'])}
+    const flaggenB=new Set([k.flagge,...teile,...(pult?[pult[1].flagge,...arr(pult[1].braucht)]:[]),...zeigen].filter(text));
+    const rat=[];
+    for(const[rid,o]of alleOrte())if(einfach(o.rat))arr(o.rat.reihen).forEach((x,i)=>{
+      if(![...arr(x.wenn),...arr(x.nicht),...arr(x.hat),...arr(x.ohne)].some(f=>flaggenB.has(f)))return;
+      const ids=arr(x.hinweise).map((_,j)=>ABGEDECKT.get('RAEUME.'+rid+'.orte['+arr(R[rid].orte).indexOf(o)+'].rat.reihen['+i+'].hinweise['+j+']')).filter(Boolean);
+      if(ids.length)rat.push(ids.join(', '))});
+    if(rat.length)L.push(['Tschaikowskis Rat zu diesem Blatt (Kennungen): '+rat.join('; ')+'.']);
+    for(const l of L)P(l,0)}
+
   /* ================= Überall gleich ================= */
   H(2,'Überall gleich','ueberall');
   H(3,'Klick ins Leere, in jedem Raum','leer-allgemein');
   NOTE(['Diese Antworten kommen in jedem Raum dazu (Pip erst, wenn er dabei ist).']);
   arr(LEER.allgemein).forEach((g,i)=>sageAlle('LEER-ALL',g,'LEER.allgemein['+i+']',0));
   for(const k of Object.keys(LEER))if(k!=='allgemein'&&!eigen(R,k))unbekannt('LEER.'+k,'Leerklick-Vorrat für einen unbekannten Raum',LEER[k]);
+  {
+    const mitOrte=alleOrte().filter(([,o])=>text(o.mit));
+    if(mitHand||mitOrte.length){
+      H(3,mitHand?'Tasche und Hand':'Tasche','tasche-hand');
+      if(mitHand){
+        P(['Alles, was das Kind findet, kommt in die Tasche (der Stadtplan hat einen eigenen Knopf). Um etwas zu benutzen, nimmt das Kind einen Gegenstand in die Hand, höchstens einen, und tippt dann auf die Stelle, wo er helfen soll. Gegenstände werden nie von selbst benutzt.']);
+        const intro=[];for(const[rid,o]of alleOrte())arr(o.nachFund).forEach((e,i)=>{const ein=arr(obj(e).setzt).filter(f=>arr(e.nicht).includes(f));
+          if(ein.length)arr(e.lines).forEach((_,j)=>{const id=ABGEDECKT.get('RAEUME.'+rid+'.orte['+arr(R[rid].orte).indexOf(o)+'].nachFund['+i+'].lines['+j+']');if(id)intro.push([rid,o,id])})});
+        if(intro.length)P(['Pip erklärt das beim allerersten Fund (je nachdem, wo das Kind zuerst etwas findet): ',...intro.flatMap(([rid,o,id],i)=>[i?'; ':'',ortLink(rid,o.id),' ',{code:id}]),'.']);
+        P(['Passt der Gegenstand in der Hand nicht zum angetippten Ort, bleibt er in der Hand, und es kommt einer dieser Sätze (nie zweimal derselbe hintereinander, Pip erst, wenn er dabei ist):'],0);
+        arr(HAND.passt).forEach((z,i)=>{if(istZeile(z))sage('HAND',z,'HAND_SAETZE.passt['+i+']',1,'passt nicht')});
+        P(['Braucht ein Ort einen Gegenstand, der in der Tasche liegt, aber nicht in der Hand:'],0);
+        arr(HAND.tasche).forEach((z,i)=>{if(istZeile(z))sage('HAND',z,'HAND_SAETZE.tasche['+i+']',1,'aus der Tasche')});
+        for(const k of Object.keys(HAND))if(!['passt','tasche'].includes(k))unbekannt('HAND_SAETZE.'+k,'Unbekannter Vorrat der Hand',HAND[k])}
+      else P(['Alles, was das Kind findet, kommt in die Leiste. Um etwas zu benutzen, tippt das Kind erst den Gegenstand in der Leiste an und dann die Stelle.']);
+      if(alleOrte().some(([,o])=>o.nimmt===true))P([{b:'„Behält ihn“'},' heißt: Der Ort nimmt den Gegenstand beim ersten Benutzen an sich. Er verschwindet aus Tasche und Hand und bleibt dort (zum Beispiel der Schlüssel in der Tür oder das Blatt auf dem Pult).']);
+      add({t:'table',head:['Ort','braucht'+(mitHand?' in der Hand':''),'danach'],rows:mitOrte.map(([rid,o])=>[[ortLink(rid,o.id)],['„'+itemName(o.mit)+'“'],[o.nimmt===true?'behält ihn':'der Gegenstand bleibt in der Tasche']])})}
+  }
   H(3,'Pip wartet','pip-warte');
   NOTE(['Tippt das Kind auf Pip, ohne seit dem letzten Hinweis etwas Neues getan zu haben, steigert Pip die Hilfe nicht, sondern sagt einen dieser Sätze (nie zweimal denselben hintereinander):']);
   WARTE.forEach((z,i)=>{if(istZeile(z))sage('WARTE',z,'PIP_WARTE['+i+']',0)});
@@ -480,14 +599,8 @@ function erzeuge(opt={}){
   /* ================= Gegenstände ================= */
   H(2,'Gegenstände in der Tasche','gegenstaende');
   NOTE(['Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, kommen diese Sätze. Stücke und Blätter zeigen dazu ihre Noten.']);
-  const woher=id=>{const l=[];for(const[rid,r]of Object.entries(R))for(const o of arr(obj(r).orte)){if(obj(o).gibt===id)l.push(ortLink(rid,o.id));for(const n of Object.values(obj(obj(o).knoten)))for(const a of arr(obj(n).optionen))if(obj(a).gibt===id)l.push(ortLink(rid,o.id))}
-    for(const k of K)if(obj(k).ergibt===id)l.push({a:'#kombi',text:'Zusammensetzen'});return l};
-  const gebraucht=id=>{const l=[];for(const[rid,r]of Object.entries(R))for(const o of arr(obj(r).orte))if(obj(o).mit===id)l.push(ortLink(rid,o.id));
-    for(const k of K)if(arr(obj(k).stuecke).some(s=>obj(s).gegenstand===id)||k.a===id||k.b===id)l.push({a:'#kombi',text:'Zusammensetzen'});
-    for(const k of K)if(obj(k).ergibt===id&&text(k.melodie))for(const[rid,r]of Object.entries(R))for(const o of arr(obj(r).orte))if(obj(obj(o).raetsel).benennen===k.melodie)l.push(ortLink(rid,o.id));
-    return l};
   for(const[id,g]of Object.entries(G)){
-    pruefeFelder(g,['name','e','ansehen','summen'],'GEGENSTAENDE.'+id);
+    pruefeFelder(g,['name','e','ansehen','summen','knopf'],'GEGENSTAENDE.'+id);
     H(3,(text(g.e)?g.e+' ':'')+itemName(id),'geg-'+id);
     P(['Woher: ',...zelle(woher(id)),'. Gebraucht für: ',...zelle(gebraucht(id)),'.'],0);
     if(Array.isArray(g.ansehen)){P([{b:'Groß ansehen:'}],0);sageAlle('GEG-'+id,g.ansehen,'GEGENSTAENDE.'+id+'.ansehen',1)}
@@ -498,6 +611,7 @@ function erzeuge(opt={}){
       riss=[obj(nb.riss).links?'links':'',obj(nb.riss).rechts?'rechts':''].filter(Boolean);
       P([{b:'Noten: '},'Takt '+(t[0]===t[1]?t[0]:t[0]+' bis '+t[1])+': '+arr(nb.noten).map(n=>ton(arr(n)[0])).join(' · ')+(mk.length?'; mit '+und(mk):'')+(riss.length?'; Risskante '+und(riss):'')+'.'],1,'note')}
     else NOTE([id==='karte'?'Kein Ansehen: Draußen öffnet ein Tipp die Stadtkarte, drinnen kommt ein Satz (siehe „Stadtplan drinnen“).':'Kein Ansehen.'],0);
+    if(g.knopf!==undefined)NOTE(['Hat einen eigenen Knopf'+(mitHand?' und kommt nicht in die Hand':'')+'.'],0);
     if(einfach(g.summen)){leseBed(g.summen,{gegenstand:id});NOTE(['Knopf „Summen“ beim Ansehen, '+(wennSatz('sobald',g.summen)||'immer.')],0)}}
 
   /* ================= Karte ================= */
@@ -517,6 +631,18 @@ function erzeuge(opt={}){
   const nieGesetzt=alle.filter(f=>GELESEN.has(f)&&!GESETZT.has(f));
   if(nieGesetzt.length){NOTE(['Abgefragt, aber nirgends gesetzt: '+nieGesetzt.join(', ')+'.']);warn('Merkzeichen abgefragt, aber nirgends gesetzt: '+nieGesetzt.join(', '))}
 
+  /* ================= Texte der Bedienung (aus ansicht.js, nur zum Lesen, zählen nicht zu den Zeilen der Daten) ================= */
+  {
+    const datei=opt.ansicht?path.resolve(opt.ansicht):quelle?path.join(quelle,'ansicht.js'):null;
+    const T=datei&&fs.existsSync(datei)?bedienTexte(fs.readFileSync(datei,'utf8')):null;
+    H(2,'Texte der Bedienung','bedienung');
+    if(!T)NOTE(['Die Datei der Ansicht (ansicht.js) lag beim Erzeugen nicht vor.']);
+    else{
+      P(['Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm der Ansicht (',{code:'ansicht.js'},'). Sie sind hier nur zum Lesen gesammelt, mit der Zeile, in der sie stehen; Ändern geht nur im Programm. Platzhalter für Zahlen oder Namen stehen als „…“.']);
+      if(T.gesprochen.length){H(3,'Gesprochene Sätze','bedienung-gesprochen');add({t:'bedien',items:T.gesprochen})}
+      if(T.sonst.length){H(3,'Knöpfe, Überschriften und Hinweise','bedienung-sonst');add({t:'bedien',items:T.sonst})}}
+  }
+
   /* ================= Vollständigkeit ================= */
   const SCAN=[];
   const gehe=(x,p,seen)=>{if(istZeile(x)){SCAN.push({pfad:p,raw:x});return}
@@ -533,7 +659,7 @@ function erzeuge(opt={}){
       for(const r of Object.values(R))for(const o of arr(obj(r).orte))if(einfach(o))off.push(...WELT.zeilenVon(o));
       if(typeof WELT.zeilenKombi==='function')for(const k of K)off.push(...WELT.zeilenKombi(k));
       if(typeof WELT.zeilenLeer==='function')off.push(...WELT.zeilenLeer(LEER));
-      off.push(...WARTE,...DRINNEN);for(const g of Object.values(G))off.push(...arr(obj(g).ansehen));
+      off.push(...WARTE,...DRINNEN,...arr(HAND.passt),...arr(HAND.tasche));for(const g of Object.values(G))off.push(...arr(obj(g).ansehen));
       const texte=new Set([...ZEILEN.map(z=>z.sp+'|'+z.tx),...fehlend.map(f=>f.raw)]);
       const nicht=off.filter(z=>istZeile(z)&&!texte.has(z));
       for(const z of nicht)warn('Gegenprobe: Zeile aus welt.js fehlt im Drehbuch: '+z);
@@ -586,6 +712,27 @@ function erzeuge(opt={}){
   const stand=text(opt.stand)?opt.stand:'unbekannt';
   return{md:md(DOC,stand,WARN),html:html(DOC,stand,WARN),bilder:BILDER,warnungen:WARN,zahlen,unbeschrieben:{zeilen:fehlend,felder:UNB},zeilen:ZEILEN}}
 
+/* Texte der Bedienung aus dem Quelltext der Ansicht: gesprochene Sätze („X|…“) und sichtbare Beschriftungen (Text zwischen > und <, Zeichenketten
+   mit einem Großbuchstaben oder Zeichen am Anfang). Ausgelassen: Kommentare, Fehlermeldungen (Error), Tastennamen, Code und Dateinamen. Platzhalter ${…} werden zu „…“. */
+const TASTEN=/^(Arrow\w+|Escape|Enter|Home|End|Tab|Page(Up|Down)|AbortError|Backspace|Space)$/;
+function bedienTexte(quelltext){
+  const gespr=new Map(),sonst=new Map();
+  quelltext.split('\n').forEach((l,i)=>{
+    if(/^\s*(\/\*|\/\/|\*)/.test(l)||/Error\(/.test(l))return;
+    const code=l.replace(/\/\*.*?\*\//g,'').replace(/\/\/ .*$/,''),kand=[];
+    for(const m of code.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g))kand.push(m[1]!==undefined?m[1]:m[2]);
+    for(const m of code.matchAll(/>([^<>]{2,140})</g))kand.push(m[1]);
+    for(const roh of kand){
+      const t=roh.replace(/\$\{[^}]*\}/g,'…').replace(/\\(['"])/g,'$1').trim();
+      const z=ZEILE_RE.exec(t);
+      if(z){if(!gespr.has(t))gespr.set(t,{sp:z[1],tx:z[2],z:[]});gespr.get(t).z.push(i+1);continue}
+      if(!/[a-zäöüß]{2}/.test(t)||TASTEN.test(t)||!/^[\p{Lu}\p{Extended_Pictographic}„…↩✕⏭▶➜]/u.test(t))continue;
+      if(/[<>=;{}|\\]|\.(js|mp3|webp|jpg|png)\b|^[A-Za-z]+\(/.test(t))continue;
+      if(!/\s/.test(t)&&t.length<4)continue;
+      if(!sonst.has(t))sonst.set(t,{tx:t,z:[]});sonst.get(t).z.push(i+1)}});
+  const wo=x=>'ansicht.js, Zeile '+[...new Set(x.z)].join(', ');
+  return{gesprochen:[...gespr.values()].map(x=>({sp:x.sp,tx:x.tx,wo:wo(x)})),sonst:[...sonst.values()].map(x=>({tx:x.tx,wo:wo(x)}))}}
+
 /* ================= Markdown ================= */
 const mdEsc=t=>String(t).replace(/([\\`*_<>\[\]|#])/g,'\\$1');
 const fett=t=>{const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(String(t));return m[2]?m[1]+'**'+mdEsc(m[2])+'**'+m[3]:String(t)};
@@ -604,6 +751,8 @@ function md(DOC,stand,WARN){
      case 'kn':push(li(n.d,'<a id="'+n.id+'"></a>**Abschnitt „'+mdEsc(n.text)+'“** `'+n.code+'`'),true);break;
      case 'antwort':push(li(n.d,'Das Kind: **„'+mdEsc(n.text)+'“**'+(n.bed?' _('+mdEsc(n.bed.replace(/\.$/,''))+')_':'')),true);break;
      case 'img':push('!['+mdEsc(n.alt)+']('+n.src+')',false);break;
+     case 'karte':push(li(n.d,'Karte '+n.nr+': '+(n.src?'!['+mdEsc(n.text)+']('+n.src+') ':'')+mdEsc(n.text)+(n.code?' `'+n.code+'`':'')),true);break;
+     case 'bedien':push(n.items.map(x=>li(0,(x.sp?'**'+mdEsc(SPRECHER[x.sp]||x.sp)+':** ':'')+mdEsc(x.tx)+' _('+mdEsc(x.wo)+')_')).join('\n'),false);break;
      case 'pre':push(li(n.d,'`'+String(n.text).replace(/`/g,"'").replace(/\n/g,' ')+'`'),true);break;
      case 'table':push([n.head.map(mdEsc),n.head.map(()=>'---'),...arr(n.rows).map(r=>r.map(c=>mdInl(c).replace(/\n/g,' ')))].map(x=>'| '+x.join(' | ')+' |').join('\n'),false);break;
      case 'stand':push('Stand der Daten: '+mdEsc(stand),false);break;
@@ -626,6 +775,8 @@ function html(DOC,stand,WARN){
      case 'kn':return '<div class="e kn" id="'+esc(n.id)+'"'+dStil(n.d)+'>Abschnitt „'+esc(n.text)+'“ <code>'+esc(n.code)+'</code></div>';
      case 'antwort':return '<div class="e antwort"'+dStil(n.d)+'><span class="sp">Das Kind</span><b>„'+esc(n.text)+'“</b>'+(n.bed?' <span class="bed">('+esc(n.bed.replace(/\.$/,''))+')</span>':'')+'</div>';
      case 'img':return '<figure><img src="'+esc(n.src)+'" alt="'+esc(n.alt)+'" width="480" loading="lazy"></figure>';
+     case 'karte':return '<div class="e karte"'+dStil(n.d)+'><span class="nr">'+n.nr+'</span>'+(n.src?'<img src="'+esc(n.src)+'" alt="'+esc(n.text)+'" width="160" loading="lazy">':'')+'<span>'+esc(n.text)+(n.code?' <code>'+esc(n.code)+'</code>':'')+'</span></div>';
+     case 'bedien':return '<ul class="bedien">'+n.items.map(x=>'<li>'+(x.sp?'<span class="sp s-'+esc(x.sp)+'">'+esc(SPRECHER[x.sp]||x.sp)+'</span> ':'')+esc(x.tx)+' <span class="wo">('+esc(x.wo)+')</span></li>').join('')+'</ul>';
      case 'pre':return '<pre class="e"'+dStil(n.d)+'>'+esc(n.text)+'</pre>';
      case 'table':return '<div class="tw"><table><thead><tr>'+n.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+arr(n.rows).map(r=>'<tr>'+r.map(c=>'<td>'+hInl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
      case 'stand':return '<p class="stand">Stand der Daten: '+esc(stand)+'</p>';
@@ -672,8 +823,10 @@ th,td{border:1px solid var(--lin);padding:.35rem .5rem;text-align:left;vertical-
 pre{white-space:pre-wrap;word-break:break-word;font:.8rem ui-monospace,Menlo,monospace;background:var(--kart);padding:.4rem;border-radius:.3rem}
 .unb{border:1px dashed var(--lin);padding:.2rem .8rem;border-radius:.5rem}.warn{color:var(--warn);font-size:.9rem}
 .stand{color:var(--mut);font-size:.9rem}
+.karte{display:flex;gap:.6rem;align-items:center}.karte .nr{font-weight:700;min-width:1.2rem}.karte img{width:160px;height:auto;border-radius:.3rem;border:1px solid var(--lin)}
+ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 .treffer{background:var(--mark)!important}.aktiv{outline:2px solid var(--acc)}
-@media (max-width:900px){header.bar{flex-wrap:nowrap;padding:.35rem .6rem}header.bar .achtung{display:none}header.bar b{font-size:.9rem;white-space:nowrap}#suche{min-width:0}nav.toc{display:none}details.mobil{display:block}main{padding:.8rem}.z .k{flex-basis:100%}.z .sp{flex-basis:auto}.e{margin-left:calc(var(--d,0)*.6rem)}}
+@media (max-width:900px){.karte img{width:110px}header.bar{flex-wrap:nowrap;padding:.35rem .6rem}header.bar .achtung{display:none}header.bar b{font-size:.9rem;white-space:nowrap}#suche{min-width:0}nav.toc{display:none}details.mobil{display:block}main{padding:.8rem}.z .k{flex-basis:100%}.z .sp{flex-basis:auto}.e{margin-left:calc(var(--d,0)*.6rem)}}
 @media print{header.bar,nav.toc,details.mobil{display:none}main{max-width:none;padding:0}h4,.z,figure,tr{break-inside:avoid}a{color:inherit;text-decoration:none}body{font-size:11pt;background:#fff;color:#000}}
 `;
 const JS=`(function(){var q=document.getElementById('suche'),info=document.getElementById('info'),t=[],i=-1;
@@ -692,9 +845,10 @@ function gitStand(quelle){
   const r=cp.spawnSync('git',['-C',quelle,'log','-1','--format=%h vom %cs'],{encoding:'utf8'});
   const s=r.status===0?String(r.stdout).trim():'';
   return s?'Commit '+s:'unbekannt'}
-function vorschau(quellDatei,ziel){
-  const v=[['sips',['-s','format','jpeg','-s','formatOptions','70','--resampleWidth','480',quellDatei,'--out',ziel]],
-    ['magick',[quellDatei,'-resize','480x','-strip','-quality','70',ziel]],['convert',[quellDatei,'-resize','480x','-strip','-quality','70',ziel]]];
+function vorschau(quellDatei,ziel,breite=480){
+  fs.mkdirSync(path.dirname(ziel),{recursive:true});
+  const v=[['sips',['-s','format','jpeg','-s','formatOptions','70','--resampleWidth',String(breite),quellDatei,'--out',ziel]],
+    ['magick',[quellDatei,'-resize',breite+'x','-strip','-quality','70',ziel]],['convert',[quellDatei,'-resize',breite+'x','-strip','-quality','70',ziel]]];
   for(const[c,a]of v){const r=cp.spawnSync(c,a,{stdio:'ignore'});if(r.status===0&&fs.existsSync(ziel))return true}
   return false}
 function argument(name){const i=process.argv.indexOf(name);return i>=0?process.argv[i+1]:null}
@@ -704,7 +858,7 @@ if(require.main===module){
   const ziel=path.resolve(argument('--ziel')||path.join(quelle,'docs'));
   const stand=argument('--stand')||gitStand(quelle);
   let e;
-  try{e=erzeuge({quelle,stand})}catch(err){console.error('Drehbuch: Fehler beim Erzeugen: '+(err&&err.stack||err));process.exit(2)}
+  try{e=erzeuge({quelle,stand,ansicht:argument('--ansicht')})}catch(err){console.error('Drehbuch: Fehler beim Erzeugen: '+(err&&err.stack||err));process.exit(2)}
   const dMd=path.join(ziel,'drehbuch.md'),dHtml=path.join(ziel,'drehbuch.html'),dBild=path.join(ziel,'drehbuch-bilder');
   if(process.argv.includes('--pruefen')){
     const fehler=[];
@@ -716,7 +870,7 @@ if(require.main===module){
   for(const b of e.bilder){const z=path.join(dBild,b.ziel),q=path.join(quelle,b.quelle);
     if(!fs.existsSync(q)){e.warnungen.push('Bild fehlt: '+b.quelle);continue}
     if(fs.existsSync(z)&&fs.statSync(z).mtimeMs>=fs.statSync(q).mtimeMs)continue;
-    if(!vorschau(q,z))e.warnungen.push('Vorschaubild nicht erzeugt (sips, magick und convert fehlen?): '+b.quelle)}
+    if(!vorschau(q,z,b.breite))e.warnungen.push('Vorschaubild nicht erzeugt (sips, magick und convert fehlen?): '+b.quelle)}
   fs.writeFileSync(dMd,e.md);fs.writeFileSync(dHtml,e.html);
   const z=e.zahlen;
   console.log('Drehbuch geschrieben: '+path.relative(process.cwd(),dMd)+', '+path.relative(process.cwd(),dHtml)+', '+e.bilder.length+' Bilder. Zeilen: '+z.stellenDaten+' in den Daten, '+(z.stellenDrehbuch-z.ohneBeschreibung)+' beschrieben, '+z.ohneBeschreibung+' noch nicht beschrieben.');
