@@ -998,3 +998,8 @@ test('Suchlauf: liegt ein Hören-Ort hinter dem Rätsel passt selbst, ist es unl
   assert.equal(r.loesbar,false);
   assert.ok(r.nie.includes('b.raetsel')&&r.nie.includes('b.h_zuckerfee'),r.nie.join(','));
 });
+
+test('prüfen: der Sprecher B (Buchhändler) ist gültig',()=>{
+  const R=welt();R.a.orte[0].lines=['B|Willkommen im Buchladen!'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
