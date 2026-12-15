@@ -1184,7 +1184,7 @@ test('Die Anfangsszene ist geführt (gefuehrt:true): die Ansicht bietet kein Bee
 
 /* ---- K22a: Hören-Orte spielen ihre Fassung ---- */
 test('Hören-Orte: Spieluhr und Musikdose spielen die Spieluhr-Fassung, die Drehorgel das Orchester; jede Fassung gibt es im Katalog',()=>{
-  const soll={'markt.drehorgel':'orchester','buero.spieluhr':'spieluhr','buchladen.musikdose':'spieluhr'};
+  const soll={'markt.drehorgel':'drehorgel','buero.spieluhr':'spieluhr','buchladen.musikdose':'spieluhr'}; // K23: eigene Drehorgel-Fassung des Marschs
   for(const[k,f]of Object.entries(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);
     assert.equal(o.fassung||'orchester',f,k);assert.ok(KATALOG.melodien[o.melodie].klang[f],k+': keine Fassung '+f)}
 });
@@ -1245,4 +1245,8 @@ test('Der richtige Name: Tschaikowski stellt sich als Pjotr Iljitsch vor, das No
   assert.match(KATALOG.wissen.anfang.text,/Pjotr Iljitsch Tschaikowski/);assert.match(KATALOG.wissen.anfang.text,/Im Deutschen sagt man oft Peter/);
   assert.ok(!/Peter Tschaikowski/.test(alleOrte().map(([,o])=>zeilen(o)).join('\n')),'gesprochen heißt er Pjotr');
   assert.match(KATALOG.wissen.lebenslauf.text,/Pjotr Iljitsch Tschaikowski/);
+});
+test('Der Marsch hat eine Drehorgel-Fassung, und die Drehorgel spielt sie',()=>{
+  assert.equal(KATALOG.melodien.marsch.klang.drehorgel,'audio/stuecke/marsch/marsch-drehorgel-1-16.mp3');da(KATALOG.melodien.marsch.klang.drehorgel);
+  assert.equal(ort('markt','drehorgel').fassung,'drehorgel');
 });

@@ -12,20 +12,21 @@ function werkstatt(t){
   for(const o of ORDNER)fs.mkdirSync(path.join(root,o),{recursive:true});
   datei('sw.js',SW);
   datei('audio/vo/a.mp3','aaaa');datei('audio/nk/marsch.mp3','mm');datei('audio/nk/ganz/marsch.mp3','MMMMMM');
+  datei('audio/stuecke/walzer/walzer-summen-38-60.mp3','ss');datei('audio/stuecke/zeiten.json','{}'); // Musik der Spielwelt und ihre Zeiten gehören ins Grundpaket
   datei('img/szene0.jpg','jj');datei('img/fig/pip.webp','pp');datei('img/.DS_Store','müll');datei('img/.thumbs/b.jpg','tt');
   return{root,datei}}
 const keinePaketJson=root=>assert.equal(fs.existsSync(path.join(root,'paket.json')),false);
 
 test('baue: Grundpaket ohne ganze Stücke, versteckte Dateien und Ordner, Musikpaket getrennt',(t)=>{
   const{root}=werkstatt(t),p=baue(root);
-  assert.deepEqual(p.grund,[...WURZEL,'audio/vo/a.mp3','audio/nk/marsch.mp3','img/fig/pip.webp','img/szene0.jpg']);
+  assert.deepEqual(p.grund,[...WURZEL,'audio/vo/a.mp3','audio/nk/marsch.mp3','audio/stuecke/walzer/walzer-summen-38-60.mp3','audio/stuecke/zeiten.json','img/fig/pip.webp','img/szene0.jpg']);
   assert.deepEqual(p.musik,['audio/nk/ganz/marsch.mp3']);
   assert.equal(p.bytes.musik,6);
 });
 
 test('baue: bytes.grund ist die Summe der Dateigrößen',(t)=>{
   const{root}=werkstatt(t);
-  assert.equal(baue(root).bytes.grund,WURZEL.length+4+2+2+2); // je 1 Byte pro Wurzeldatei, dann a.mp3, marsch.mp3, szene0.jpg, pip.webp
+  assert.equal(baue(root).bytes.grund,WURZEL.length+4+2+2+2+2+2); // je 1 Byte pro Wurzeldatei, dann a.mp3, marsch.mp3, walzer-summen (stuecke), zeiten.json, szene0.jpg, pip.webp
 });
 
 test('baue: Version ändert sich mit dem Inhalt, nicht ohne',(t)=>{

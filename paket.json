@@ -1,5 +1,5 @@
 {
- "version": "9a84ded47895",
+ "version": "594184763950",
  "grund": [
   "index.html",
   "app.js",
@@ -209,6 +209,20 @@
   "audio/nk/trepak.mp3",
   "audio/nk/walzer.mp3",
   "audio/nk/zuckerfee.mp3",
+  "audio/stuecke/marsch/marsch-drehorgel-1-16.mp3",
+  "audio/stuecke/marsch/marsch-klavier-1-16.mp3",
+  "audio/stuecke/marsch/marsch-orchester-1-16.mp3",
+  "audio/stuecke/marsch/marsch-spieluhr-1-16.mp3",
+  "audio/stuecke/marsch/marsch-summen-1-16.mp3",
+  "audio/stuecke/walzer/walzer-klavier-34-60.mp3",
+  "audio/stuecke/walzer/walzer-orchester-34-60.mp3",
+  "audio/stuecke/walzer/walzer-spieluhr-38-60.mp3",
+  "audio/stuecke/walzer/walzer-summen-38-60.mp3",
+  "audio/stuecke/zeiten.json",
+  "audio/stuecke/zuckerfee/zuckerfee-klavier-1-16.mp3",
+  "audio/stuecke/zuckerfee/zuckerfee-orchester-1-16.mp3",
+  "audio/stuecke/zuckerfee/zuckerfee-spieluhr-5-16.mp3",
+  "audio/stuecke/zuckerfee/zuckerfee-summen-5-16.mp3",
   "img/celesta/offen-defekt.jpg",
   "img/celesta/offen-heil.jpg",
   "img/fig/buch.webp",
@@ -288,7 +302,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 18280948,
+  "grund": 23092024,
   "musik": 0
  }
 }

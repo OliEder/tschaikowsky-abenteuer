@@ -103,6 +103,11 @@ function onward(box,next,ms){
 /* ============ Kapitel-Ablauf ============ */
 let ch=-1,si=0,view='map';
 const app=()=>$('#app');
+/* Versionsanzeige: die Zahl hinter ?v= am eigenen Skript (zählt bei jeder Veröffentlichung hoch) und der Stand aus index.html.
+   So sieht man, welche Fassung wirklich läuft, auch wenn der Browser oder das Offline-Paket noch eine ältere hält. */
+const APPVERSION=(()=>{const s=document.currentScript,m=s&&/[?&]v=([\w.-]+)/.exec(s.src||''),d=document.querySelector('meta[name="stand"]');return{nr:m?m[1]:'?',stand:d?d.content:''}})();
+const versionText=()=>'Version '+APPVERSION.nr+(APPVERSION.stand?' vom '+APPVERSION.stand:'');
+const versionZeile=()=>{const v=document.createElement('div');v.className='vers';v.textContent=versionText();return v};
 const stage=()=>$('#stage'), panel=()=>$('#p');
 let _sd=7;const rnd=()=>{_sd=(_sd*16807)%2147483647;return _sd/2147483647};
 const flakes=n=>{_sd=11;let o='';for(let i=0;i<n;i++)o+=`<circle class="fl" cx="${(rnd()*160).toFixed(1)}" cy="0" r="${(.5+rnd()*.9).toFixed(1)}" style="animation-duration:${(4+rnd()*5).toFixed(1)}s;animation-delay:-${(rnd()*6).toFixed(1)}s"/>`;return o};
@@ -369,7 +374,8 @@ function map(){
   const got=CH.filter((c,i)=>i&&i<8&&P.done[i]).length;
   setHTML(app(),`<div class="card"><b>Der Mäusekönig hat die Notenblätter gestohlen!</b><div class="note">Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton und quer gehaltenem Gerät spielen!</div><div class="pages">${CH.slice(1,8).map((c,i)=>`<span class="${P.done[i+1]?'on':''}">📜</span>`).join('')}</div><div class="note">${got} von 7 Blättern</div></div>${CH.map((c,i)=>{const lock=!(P.open||i===0||P.done[i-1]||P.done[i]);return `<button class="chap${P.done[i]?' done':''}${lock?' lock':''}" data-c="${i}" ${lock?'disabled':''}><span class="em">${P.done[i]?'✅':lock?'🔒':'▶️'}</span><span><small>${chName(i)}</small>${esc(c.t)}</span></button>`}).join('')}`);
   $$('[data-c]').forEach(b=>b.onclick=()=>startChapter(+b.dataset.c));
-  if(typeof weltKnopf==='function')weltKnopf()}
+  if(typeof weltKnopf==='function')weltKnopf();
+  app().appendChild(versionZeile())}
 function training(){
   setHTML(app(),`<div class="card"><b>Üben für die Prüfung</b><div class="note">Alles ist sofort offen, ohne Geschichte.</div>
   <button class="btn" data-t="quiz">❓ Alle ${QUIZ.length} Fragen</button>
@@ -402,6 +408,7 @@ function info(){
   <p><b>Instrumente:</b> Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzeltöne aus VSCO 2 Community Edition (CC0).</p>
   <details><summary>Alle Aufnahmen mit Urhebern und Lizenzen</summary><ul>${CREDITS.map(c=>`<li>${esc(c[0])}: <a href="${c[3]}" target="_blank" rel="noopener noreferrer">${esc(c[1])}</a>, ${esc(c[2])}</li>`).join('')}</ul></details>
   <p><b>Stimmen und Bilder:</b> mit KI erzeugt.</p>
+  <p><b>Fassung:</b> <span id="vers">${esc(versionText())}</span></p>
   <p><b>Datenschutz:</b> Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand liegt nur auf deinem Gerät.</p><button class="btn alt" id="au" aria-pressed="${P.auto}">Dialoge laufen von selbst: ${P.auto?'an':'aus'}</button><button class="btn alt" id="sl" aria-pressed="${P.slow}">Spiele langsamer: ${P.slow?'an':'aus'}</button><button class="btn alt" id="op">${P.open?'Kapitel wieder der Reihe nach':'Alle Kapitel freischalten'}</button><button class="btn alt" id="rs">Spielstand löschen</button></div><div class="card"><b>Quellen zum Weiterlesen</b><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a></li>`).join('')}</ul></div>`);
   $('#op').onclick=()=>{P.open=!P.open;save();info()};
   $('#au').onclick=()=>{P.auto=!P.auto;save();info();$('#au').focus()};

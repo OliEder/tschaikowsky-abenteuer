@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="stand" content="15.12.2026">
 <title>Tschaikowski und der Nussknacker – Musik-Abenteuer</title>
 <meta name="claude:search" content="Ein deutschsprachiges Lernspiel für Grundschulkinder über Tschaikowski und das Ballett Der Nussknacker. Man erkundet illustrierte Manga-Szenen, klickt Gegenstände an, löst Quizaufgaben hört vertonte Dialoge, Instrumente und Ausschnitte aus dem Ballett. Point-and-Click-Abenteuer zum Üben für den Musikunterricht.">
 <style>
@@ -53,6 +54,7 @@ svg#art{width:100%;height:auto;border-radius:14px;touch-action:none;background:#
 .sheet{background:#fbf6e4;color:#2a2410;border-radius:6px;padding:12px 14px;box-shadow:0 3px 8px #0006}
 .sheet h3{margin:0 0 4px;font-size:17px}.sheet ul{margin:4px 0 0;padding-left:1.2em}
 .note{font-size:14px;color:var(--soft)}
+.vers{font-size:12px;color:var(--soft);text-align:center;opacity:.85;margin:14px 0 4px}
 .ov{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:14px;z-index:9}.ov div{background:var(--card);border-radius:16px;padding:14px;max-width:420px;text-align:center}.ov img{max-width:100%;border-radius:10px}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.shake{animation:shake .25s}
 @media print{body{background:#fff;color:#000}header,nav,.btn,.noprint{display:none!important}.sheet{box-shadow:none;border:1px solid #999}}
@@ -145,7 +147,7 @@ body.playing .wrap{max-width:none;padding:0}
 @media (max-height:500px){.big{font-size:44px}.stones .stone{max-height:120px}.pit{min-height:170px}}
 @media (prefers-reduced-motion:reduce){.actor,.turn{animation:none!important}}
 </style>
-<link rel="stylesheet" href="welt.css?v=12">
+<link rel="stylesheet" href="welt.css?v=13">
 </head>
 <body>
 <div class="wrap">
@@ -154,11 +156,11 @@ body.playing .wrap{max-width:none;padding:0}
 <main id="app"></main>
 </div>
 <div id="rot" role="dialog" aria-label="Bitte das Gerät drehen"><div><div class="turn" aria-hidden="true">📱</div><p><b>Bitte dreh dein Gerät quer.</b></p><button class="btn alt" id="anyway">Trotzdem spielen</button></div></div>
-<script src="data.js?v=12"></script>
-<script src="raeume.js?v=12"></script>
-<script src="welt.js?v=12"></script>
-<script src="ansicht.js?v=12"></script>
-<script src="offline.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<script src="data.js?v=13"></script>
+<script src="raeume.js?v=13"></script>
+<script src="welt.js?v=13"></script>
+<script src="ansicht.js?v=13"></script>
+<script src="offline.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
