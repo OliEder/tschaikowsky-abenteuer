@@ -1053,14 +1053,17 @@ for(const[wer,aendere,meldung]of NUSSFAELLE)test('prüfen: Versteck, '+wer,()=>{
   const R=nussWelt(),E={katalog:nussKat()};aendere(R,E);
   hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
 
-test('prüfen: nuss:<raum>, instrument:<id> und gelernt:<wissen> des Verstecks sind bekannte Flaggen',()=>{
+test('prüfen: nuss:<raum>, instrument:<id> und gelernt:<wissen> des Verstecks sind bekannte Flaggen (für Katalogfragen)',()=>{
   const R=nussWelt(),kat=nussKat();
-  R.a.orte.push({id:'sehen',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',lines:['E|Fenster.'],wenn:['nuss:a','instrument:triangel']}]});
+  kat.fragen.push({id:'f_nuss',text:'Wo ist der Nussknacker?',wenn:['nuss:a','instrument:triangel'],nicht:['gelernt:kutsche']});
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge instrument:triangel');
+  nussIn(R).lohn={art:'instrument',id:'triangel'};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge gelernt:kutsche');
+  kat.fragen.pop();kat.fragen.push({id:'f_nuss',text:'Wo ist der Nussknacker?',wenn:['nuss:a','instrument:triangel']});
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
-  R.a.orte.find(o=>o.id==='sehen').reaktionen[0].wenn=['nuss:b'];
-  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'unbekannte Flagge nuss:b');
-  nussIn(R).lohn={art:'wissen',id:'kutsche'};R.a.orte.find(o=>o.id==='sehen').reaktionen[0].wenn=['gelernt:kutsche'];
-  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+  kat.fragen[kat.fragen.length-1].wenn=['nuss:b'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge nuss:b');
 });
 
 test('texte: die Zeilen des Verstecks sind gesprochene Sätze (Aufnahme nötig)',()=>{
@@ -1076,4 +1079,45 @@ test('loesbar: ein Versteck ist erreichbar, ändert nichts am Zustandsraum und b
   assert.equal(mit.zustaende,ohne.zustaende);
   nussIn(R).lohn={art:'wissen',id:'kutsche'};
   assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).zustaende,ohne.zustaende);
+});
+
+/* K14b: der Hauptweg darf nicht von den Verstecken abhängen */
+const HAUPTWEG='Hauptweg darf nicht vom Versteck abhängen';
+const gespraechNuss=R=>{R.a.orte.push({id:'g',art:'gespraech',x:20,y:20,cap:'Gast',start:[{wenn:[],knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[{text:'Ja',ende:true}]}}});return R.a.orte.find(o=>o.id==='g')};
+const ABHAENGIG=[
+ ['Ort braucht nuss:a',(R,E)=>{R.a.orte.find(o=>o.id==='tuer').braucht=['nuss:a']},'a.tuer: '+HAUPTWEG+': nuss:a'],
+ ['Ort braucht instrument:triangel',(R,E)=>{R.a.orte.find(o=>o.id==='tuer').braucht=['instrument:triangel']},'a.tuer: '+HAUPTWEG+': instrument:triangel'],
+ ['Ort braucht das Wissen eines Verstecks (nur als Lohn)',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'kutsche'};R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:kutsche']},'a.tuer: '+HAUPTWEG+': gelernt:kutsche'],
+ ['Ort braucht den Tipp eines Verstecks',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'tippbuero'};R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:tippbuero']},'a.tuer: '+HAUPTWEG+': gelernt:tippbuero'],
+ ['Reaktion wenn nuss:a',(R,E)=>{R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',lines:['E|Fenster.'],wenn:['nuss:a']}]})},'a.fenster: '+HAUPTWEG+': nuss:a'],
+ ['Reaktion nicht instrument:triangel',(R,E)=>{R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',lines:['E|Fenster.'],nicht:['instrument:triangel']}]})},'a.fenster: '+HAUPTWEG+': instrument:triangel'],
+ ['Gesprächsstart wenn nuss:a',(R,E)=>{const g=gespraechNuss(R);g.start.unshift({wenn:['nuss:a'],knoten:'k'})},'a.g: '+HAUPTWEG+': nuss:a'],
+ ['Gesprächsantwort braucht nuss:a',(R,E)=>{gespraechNuss(R).knoten.k.optionen.push({text:'Nein',braucht:['nuss:a'],ende:true})},'a.g: '+HAUPTWEG+': nuss:a'],
+ ['Gesprächsantwort nicht instrument:triangel',(R,E)=>{gespraechNuss(R).knoten.k.optionen.push({text:'Nein',nicht:['instrument:triangel'],ende:true})},'a.g: '+HAUPTWEG+': instrument:triangel'],
+ ['Versteck braucht etwas',(R,E)=>{nussIn(R).braucht=['offen'];nussIn(R).sperrgrund='P|Noch nicht.'},'a.nuss: ein Versteck darf kein braucht tragen'],
+ ['Versteck gibt etwas',(R,E)=>{nussIn(R).gibt='schluessel'},'a.nuss: ein Versteck darf kein gibt tragen'],
+ ['Versteck setzt eine Flagge',(R,E)=>{nussIn(R).flagge='offen'},'a.nuss: ein Versteck darf kein flagge tragen'],
+ ['Versteck legt ein Blatt ab',(R,E)=>{nussIn(R).blatt='b1'},'a.nuss: ein Versteck darf kein blatt tragen'],
+ ['Versteck verlangt einen Gegenstand',(R,E)=>{nussIn(R).mit='schluessel';nussIn(R).sperrgrund='P|Noch nicht.'},'a.nuss: ein Versteck darf kein mit tragen'],
+ ['Versteck klärt Wissen',(R,E)=>{nussIn(R).klaert=['jahr']},'a.nuss: ein Versteck darf kein klaert tragen'],
+ ['Versteck mit nach',(R,E)=>{nussIn(R).nach=['E|Klick.']},'a.nuss: ein Versteck darf kein nach tragen'],
+];
+for(const[wer,aendere,meldung]of ABHAENGIG)test('prüfen: Hauptweg und Versteck, '+wer,()=>{
+  const R=nussWelt(),E={katalog:nussKat()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: ein Wissen, das auch anderswo gelehrt wird, darf eine Bedingung sein; Katalogfragen dürfen Verstecke lesen (nur Anzeige)',()=>{
+  const R=nussWelt(),E={katalog:nussKat()};
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',wissen:'kutsche',lines:['E|Fenster.']}]});
+  R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:kutsche'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+  E.katalog.fragen.push({id:'f_nuss',text:'Wo steckt der Nussknacker?',nicht:['nuss:a']});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+});
+
+test('loesbar: ohne alle Verstecke bleibt die Welt lösbar',()=>{
+  const R=nussWelt();
+  for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='versteck');
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).loesbar,true);
 });

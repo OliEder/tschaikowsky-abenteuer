@@ -141,6 +141,9 @@ function pruefeOrt(k,o){
   if(['ansehen','gegenstand'].includes(o.art)&&!mitZustand&&!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei ansehen und gegenstand)');
   if(o.art==='figur'&&!mitZustand){const re=o.reaktionen;
     if(Array.isArray(re)&&re.length&&re.every(l=>Array.isArray(l)&&l.length))zl.push(...re.flat());else fe('Figur ohne Reaktionen (Liste nichtleerer Listen)')}
+  if(o.art==='versteck'){ // ein Versteck ist freiwillig: kein Ort des Hauptwegs, nichts davon hängt an ihm
+    for(const n of['braucht','gibt','flagge','blatt','mit','klaert','nach'])if(o[n]!==undefined)fe('ein Versteck darf kein '+n+' tragen');
+  }
   if(o.art==='versteck'){ // der Katalog zu lohn.id: pruefeVerweise; höchstens ein Versteck je Raum: pruefen
     const l=o.lohn;
     if(!(obj(l)&&text(l.art)&&text(l.id)))fe('lohn braucht art und id');
@@ -170,11 +173,17 @@ function pruefeVerweise(R,K,extra={}){
       ...orte.filter(([,o])=>o.art==='hoeren'&&text(o.melodie)).map(([,o])=>'gehoert:'+o.melodie),
       ...orte.filter(([,o])=>o.art==='versteck').map(([rid])=>'nuss:'+rid),
       ...orte.filter(([,o])=>lohn(o).art==='instrument'&&text(lohn(o).id)).map(([,o])=>'instrument:'+lohn(o).id)]);
+  /* Flaggen, die nur ein Versteck setzt: nuss:<raum>, instrument:<id> und das Wissen eines Verstecks, soweit es sonst nirgends gelehrt wird.
+     Keine Bedingung des Hauptwegs darf sie lesen (Verstecke sind freiwillig); nur die Katalogfragen dürfen sie zur Anzeige lesen. */
+  const gelehrt=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen)].filter(text)));
+  const nurVersteck=new Set([...orte.filter(([,o])=>o.art==='versteck').map(([rid])=>'nuss:'+rid),
+    ...orte.filter(([,o])=>lohn(o).art==='instrument'&&text(lohn(o).id)).map(([,o])=>'instrument:'+lohn(o).id),
+    ...orte.filter(([,o])=>['wissen','tipp'].includes(lohn(o).art)&&text(lohn(o).id)&&!gelehrt.has(lohn(o).id)).map(([,o])=>'gelernt:'+lohn(o).id)]);
   for(const[rid,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
     if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
-    for(const n of[...liste(o.braucht),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);
+    for(const n of[...liste(o.braucht),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
     for(const[kid,n]of knoten(o))if(n.verweis!==undefined&&text(n.wissen)&&!klaert.has(n.wissen))f.push(k+': Knoten '+kid+': verweis, aber kein Rätsel mit klaert '+n.wissen);
     if(o.klaert!==undefined){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');

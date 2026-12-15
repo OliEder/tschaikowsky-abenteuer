@@ -361,3 +361,32 @@ test('Die Zeilen der Verstecke sind für alle Räume gleich freundlich: mindeste
 test('Versteckte Nussknacker liegen im Bild und nicht auf dem Rand',()=>{
   for(const[rid,[o]]of verstecke())assert.ok(o.x>=5&&o.x<=155&&o.y>=5&&o.y<=95,rid+': '+o.x+','+o.y);
 });
+
+/* ---- K14b: Nachbesserung nach der Prüfung ---- */
+test('Hauptlauf ohne alle Versteck-Orte ist lösbar: der Hauptweg hängt von keinem Nussknacker ab',()=>{
+  assert.equal(loesbarOhne(R=>{for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='versteck')},'ohneVerstecke'),true);
+});
+
+test('Die Texte der Verstecke passen zu den Bildern und sind für Klasse 4 verständlich',()=>{
+  const alles=alleOrte().map(([,o])=>zeilen(o)).join('\n')+'\n'+Object.values(KATALOG.wissen).map(w=>w.text).join('\n');
+  for(const w of['Gesims','Jurist','Zungen','Urkunden','Bücherstapel','Rahmen eines Plakats','Lebkuchen'])assert.ok(!alles.includes(w),'Wort im Text: '+w);
+  assert.ok(zeilen(ort('buchladen','nuss')).includes('Tintenfass'));
+  assert.ok(zeilen(ort('buero','nuss')).includes('oberen Rand eines Plakats'));
+  assert.ok(zeilen(ort('foyer','nuss')).includes('über der Rundbogentür'));
+  assert.ok(/Richter/.test(KATALOG.wissen.hoffmann_vielseitig.text));
+  assert.ok(/1434 wird er in alten Schriften erwähnt/.test(KATALOG.wissen.striezelmarkt.text));
+  assert.ok(/dünnen Metallzinken/.test(KATALOG.wissen.spieluhr.text));
+});
+
+test('Der Tipp im Arbeitszimmer stupst zu den gehörten Melodien, ohne die Bedingungen des Klaviers aufzuzählen',()=>{
+  const id=ort('arbeitszimmer','nuss').lohn.id,t=KATALOG.wissen[id].text;
+  assert.ok(/Musik/.test(t)&&/gehört/.test(t));
+  assert.ok(!/Notenblatt|Hälfte|Marsch|Walzer|Zuckerfee|drei/.test(t),t);
+});
+
+test('Büro: der Ausgang liegt auf der Innentür links, die Eingänge auf dem Boden',()=>{
+  const s=ort('buero','strasse');
+  assert.ok(s.x>=8&&s.x<=22&&s.y>=35&&s.y<=65,'Ausgang nicht auf der linken Tür: '+s.x+','+s.y);
+  assert.ok(RAEUME.buero.eingaenge.strasse[0]>=24,'Eingang strasse steht noch vor der Tür');
+  assert.ok(RAEUME.buero.weg[0][0]>=24);
+});
