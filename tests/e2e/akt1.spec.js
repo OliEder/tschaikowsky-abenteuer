@@ -4261,4 +4261,39 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
     await page.locator('#gend').click();
     await expect(page.locator('#spl .spricht')).toHaveCount(0);
   });
+
+  test('Kleinigkeiten (Punkt 6): 👁 hat einen title, die Leerklick-Blase liegt nicht über „Notiert“, Tab bleibt bei den Antworten, Kennungen kommen escaped an', async ({ page }) => {
+    const fehler = []; page.on('pageerror', e => fehler.push(e.message));
+    await neuesSpiel(page);
+    await page.waitForTimeout(450);
+    const auge = page.locator('#tipps');
+    await expect(auge).toHaveAttribute('title', await auge.getAttribute('aria-label'));
+    // „Notiert“ steht oben; ein Leerklick dicht darunter legt die Blase unter den Hinweis
+    await page.evaluate(() => notiere('Probe'));
+    const nz = await page.locator('#notizen .notiz').boundingBox();
+    const p = await leereStelle(page);
+    await page.mouse.click(p.x, nz.y + nz.height + 30);
+    await expect(blase(page)).toBeVisible();
+    const b = await blase(page).boundingBox();
+    expect(b.y >= nz.y + nz.height || b.y + b.height <= nz.y, 'Blase über „Notiert“').toBe(true);
+    // Fokusfalle in den Antworten
+    await page.waitForTimeout(500);
+    const wer = await page.evaluate(() => RAEUME[W.z.raum].orte.find(o => o.figur && o.art === 'gespraech' && WELT.sichtbar(W.z, o)).id);
+    await ort(page, wer).locator('.treffer').click();
+    while (!(await page.locator('#p .antw').count())) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
+    const n = await page.locator('#p button').count();
+    for (let i = 0; i < n + 3; i++) {
+      await page.keyboard.press(i % 2 ? 'Shift+Tab' : 'Tab');
+      expect(await page.evaluate(() => !!document.activeElement.closest('#p') || document.activeElement.id === 'nbbtn'), `Tab ${i}`).toBe(true);
+    }
+    await page.locator('#gend').click();
+    // Kennungen mit Anführungszeichen zerbrechen kein Attribut
+    await page.evaluate(() => {
+      const o = RAEUME[W.z.raum].orte.find(x => x.art === 'ansehen'); o.id = 'a"b<c'; zeichneOrte();
+      GEGENSTAENDE['g"h'] = { name: 'Probe', e: '🧪' }; W.z.tasche.push('g"h'); zeichneLeiste();
+    });
+    expect(await page.evaluate(() => [...document.querySelectorAll('#spl [data-id]')].some(e => e.dataset.id === 'a"b<c'))).toBe(true);
+    expect(await page.evaluate(() => [...document.querySelectorAll('#inv [data-g]')].some(e => e.dataset.g === 'g"h'))).toBe(true);
+    expect(fehler).toEqual([]);
+  });
 });

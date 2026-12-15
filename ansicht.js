@@ -257,7 +257,7 @@ const tippstellenZeigen=()=>P.tippstellen===true;
 function tippstellenSchalter(){
   const rp=$('#rp');if(!rp||$('#tipps'))return;
   const b=document.createElement('button');
-  b.className='hb';b.id='tipps';b.setAttribute('aria-label','Tippstellen zeigen');b.textContent='👁';
+  b.className='hb';b.id='tipps';b.setAttribute('aria-label','Tippstellen zeigen');b.title='Tippstellen zeigen';b.textContent='👁';
   const stand=()=>{b.setAttribute('aria-pressed',String(tippstellenZeigen()));b.classList.toggle('an',tippstellenZeigen())};
   b.onclick=()=>{P.tippstellen=!tippstellenZeigen();save();stand();if(W&&$('#spl'))zeichneOrte()};
   stand();rp.before(b)}
@@ -402,7 +402,7 @@ function zeichneOrte(){
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
-    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
   sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ausrichtung der Szene (A18): auf dem Telefon quer links (rechts bleibt der Streifen für das Gesprächsfeld), hoch oben (das Feld liegt darunter), sonst mittig.
    Dazu zwei Maße für welt.css: --frei (Breite rechts neben der Szene) und --szeneh (Höhe der Szene). Die Tippflächen folgen von selbst (getScreenCTM). */
@@ -435,8 +435,8 @@ const istPlan=g=>g===PLAN&&!KOMBI.some(k=>k.a===g||k.b===g);
 function zeichneLeiste(){
   const a=document.activeElement,hatte=a&&a.closest&&a.closest('#inv')?a.dataset.g:null; // der Fokus soll beim Neuzeichnen in der Leiste bleiben
   setHTML($('#inv'),W.z.tasche.map(g=>istPlan(g)
-    ?`<button class="slot plan" data-g="${g}" aria-label="Stadtplan öffnen"><span class="pe" aria-hidden="true">${GEGENSTAENDE[g].e}</span><span class="plancap" aria-hidden="true">Stadtplan</span></button>`
-    :`<button class="slot${W.sel===g?' on':''}" data-g="${g}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
+    ?`<button class="slot plan" data-g="${esc(g)}" aria-label="Stadtplan öffnen"><span class="pe" aria-hidden="true">${GEGENSTAENDE[g].e}</span><span class="plancap" aria-hidden="true">Stadtplan</span></button>`
+    :`<button class="slot${W.sel===g?' on':''}" data-g="${esc(g)}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
   $$('#inv .slot').forEach(b=>b.onclick=()=>istPlan(b.dataset.g)?stadtplan(b):leisteTipp(b.dataset.g));
   if(hatte){const b=$$('#inv .slot').find(x=>x.dataset.g===hatte);if(b)b.focus()}
   szeneAusrichten()}
@@ -765,7 +765,10 @@ function gespraech(r){
     document.onkeydown=e=>{
       if(e.ctrlKey||e.metaKey||e.altKey)return;
       if(/^[1-9]$/.test(e.key)&&+e.key<=opt.length)waehle(opt[+e.key-1].i);
-      else if(e.key==='Escape'&&!gefuehrt)ende()};
+      else if(e.key==='Escape'&&!gefuehrt)ende();
+      else if(e.key==='Tab'){ // Fokusfalle: Tab bleibt bei den Antworten, „Gespräch beenden“ und dem Notizbuch (das im Gespräch offen sein darf); das Spiel dahinter ist ohnehin gesperrt (busy)
+        const nbk=$('#nbbtn'),k=[...box.querySelectorAll('button'),...(nbk&&!nbk.hidden?[nbk]:[])],n=k.length,i=k.indexOf(document.activeElement);
+        if(!n)return;e.preventDefault();k[i<0?0:(i+(e.shiftKey?-1:1)+n)%n].focus()}};
     const erste=box.querySelector('[data-i]');if(erste)erste.focus()};
   zeige(r.knoten)}
 
@@ -818,7 +821,11 @@ function blase(lines,cx,cy){
   /* über der Stelle, sonst darunter; seitlich im Bild */
   const bl=box.firstChild,wr=welt.getBoundingClientRect(),br=bl.getBoundingClientRect(),x=cx-wr.left,y=cy-wr.top;
   bl.style.left=Math.max(8,Math.min(wr.width-br.width-8,x-br.width/2))+'px';
-  bl.style.top=(y-br.height-14>=8?y-br.height-14:Math.min(wr.height-br.height-8,y+14))+'px';
+  let top=y-br.height-14>=8?y-br.height-14:Math.min(wr.height-br.height-8,y+14);
+  /* nicht über dem Hinweis „Notiert“ (#notizen): sonst darunter */
+  const nz=$('#notizen .notiz');
+  if(nz){const rz=nz.getBoundingClientRect(),o=rz.top-wr.top,u=rz.bottom-wr.top;if(top<u+6&&top+br.height>o-6)top=Math.min(wr.height-br.height-8,u+8)}
+  bl.style.top=top+'px';
   const sag=i=>{if(nr!==leerNr||i>=zeilen.length)return;speak(zeilen[i][1],()=>sag(i+1))};
   sag(0);
   later(()=>{if(nr===leerNr)leerWeg()},zeilen.reduce((s,[,t])=>s+readMs(t),0)+400)}
