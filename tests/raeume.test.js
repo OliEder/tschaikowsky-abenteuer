@@ -2,8 +2,8 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const PRUEFUNG=require('../pruefung.js');
 const WELT=require('../welt.js');
-const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,START,ZIEL}=require('../raeume.js');
-const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE};
+const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,START,ZIEL}=require('../raeume.js');
+const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN};
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
 const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
@@ -538,7 +538,7 @@ const szeneSchluss=o=>{const gabe=antworten(o).find(a=>(a.setzt||[]).includes('h
    Außerhalb des Foyers gilt das ganze Vorwissen (aus dem Foyer kommt man nur mit pip_da), im Foyer nur an Orten mit zeige:{wenn:['pip_da']}.
    Pips Hinweise und Sätze beim Warten erscheinen erst ab pip_da (der Pip-Knopf, Ansicht). Die Anfangsszene gilt Knoten für Knoten (SZENE_LEHRT).
    im:<raum> heißt: die Zeile fällt in diesem Raum (wer dort steht, sieht seine Menschen); allgemeine Leerklicks und Pips Warten fallen überall. */
-const zeilenMitWissen=(R=RAEUME,L=LEER,W=PIP_WARTE)=>{
+const zeilenMitWissen=(R=RAEUME,L=LEER,W=PIP_WARTE,D=KARTE_DRINNEN)=>{
   const aus=[],nimm=(wo,zl,G,lehrt=[],schluss=abschluss)=>{for(const t of zl||[])aus.push({wo,t,G:schluss(G),lehrt})};
   for(const[rid,r]of Object.entries(R))for(const o of r.orte){
     const wo=rid+'.'+o.id,im='im:'+rid;
@@ -556,6 +556,7 @@ const zeilenMitWissen=(R=RAEUME,L=LEER,W=PIP_WARTE)=>{
     if(o.art==='gespraech'){const G=garantiert(o,mit);for(const[kid,n]of Object.entries(o.knoten)){nimm(wo+':'+kid,n.lines,G[kid]||[],[n.wissen].filter(Boolean));nimm(wo+':'+kid,n.verweis,[...(G[kid]||[]),'gelernt:'+n.wissen])}}}
   for(const[k,v]of Object.entries(L))for(const a of v)for(const t of a)nimm('LEER.'+k,[t],[...(/^P\|/.test(t)?['pip_da']:k!=='foyer'&&k!=='allgemein'?SZENE:[]),...(k==='allgemein'?[]:['im:'+k])]);
   nimm('PIP_WARTE',W,['pip_da']);
+  for(const t of D)nimm('KARTE_DRINNEN',[t],['hat_karte',...(/^P\|/.test(t)?['pip_da']:[])]); // nur wer den Stadtplan hat, tippt ihn an; Pip erst ab pip_da
   return aus};
 /* Was eine Zeile voraussetzt: [Muster, Flagge, Wissen, das die Zeile selbst lehren darf] */
 const VORAUS=[[/^P\|/,'pip_da'],[/\bPip\b/,'pip_da'],[/Tschaikowski/,'kennt_tsch'],[/Notizbuch|aufgeschrieben|schreibst dir/,'nb_da'],[/Mäusekönig/,'blatt_geklaut'],[/Stadtplan/,'hat_karte'],[/Ballett/,'kennt_ballett'],
@@ -593,6 +594,7 @@ test('Reihenfolge des Wissens: die Prüfung selbst erkennt Zeilen, die zu früh 
   mit(R=>{R.buero.orte.find(o=>o.id==='schublade').hinweise[2]='P|Frag den Drehorgelspieler!'},'buero.schublade braucht im:markt');
   mit((R,L,W)=>{W.push('P|Frag den Drehorgelspieler!')},'PIP_WARTE braucht im:markt');
   mit((R,L)=>{L.foyer.push(['E|Pip huscht vorbei.'])},'LEER.foyer braucht pip_da');
+  {const D=[...KARTE_DRINNEN,'E|Frag Tschaikowski.'];assert.ok(fehlerWissen(RAEUME,LEER,PIP_WARTE,D).some(m=>m.startsWith('KARTE_DRINNEN braucht kennt_tsch')))}
 });
 
 test('Pip stellt sich nur in der Anfangsszene vor; der Hebel am Markt ist ein Spaß ohne Fortschritt',()=>{
@@ -945,4 +947,36 @@ test('Die Fläche ändert den Suchlauf nicht: gleiche Zustandszahl, gleiche wirk
   const R=kopie(RAEUME);for(const r of Object.values(R))for(const o of r.orte)delete o.flaeche;
   assert.deepEqual([...PRUEFUNG.wirksameFlaggen(R)].sort(),[...PRUEFUNG.wirksameFlaggen(RAEUME)].sort());
   assert.equal(hauptlauf().zustaende,5378);
+});
+
+/* ---- K19: Stadtplan in der Leiste, drinnen eine Antwort ---- */
+test('Stadtplan in der Leiste: draußen ist es der Ausgang zur Stadt des Raums, drinnen gibt es keinen',()=>{
+  const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;z.tasche=['karte'];
+  const soll={markt:'wegweiser',theater_aussen:'strasse',buchladen_aussen:'strasse'};
+  for(const rid of Object.keys(RAEUME)){
+    z.raum=rid;const o=WELT.karteHier(RAEUME,z);
+    if(!soll[rid]){assert.equal(o,null,rid);continue}
+    assert.equal(o.id,soll[rid],rid);
+    const a=WELT.klon(z),b=WELT.klon(z),ra=WELT.ausloesen(a,RAEUME,o.id),rb=WELT.ausloesen(b,RAEUME,soll[rid]);
+    assert.deepEqual(ra,rb,rid);assert.deepEqual(a,b,rid+': derselbe Zustand wie beim Ausgang');assert.equal(ra.art,'karte');
+  }
+});
+test('Stadtplan drinnen: drei bis vier kurze, freundliche Sätze, die nach draußen weisen, ohne etwas zu verraten',()=>{
+  assert.ok(KARTE_DRINNEN.length>=3&&KARTE_DRINNEN.length<=4,KARTE_DRINNEN.length);
+  assert.equal(new Set(KARTE_DRINNEN).size,KARTE_DRINNEN.length);
+  assert.ok(KARTE_DRINNEN.some(t=>/^E\|/.test(t)),'die Erzählerin hat mindestens einen Satz');
+  for(const t of KARTE_DRINNEN){
+    assert.ok(/^[EP]\|/.test(t),t);assert.ok(t.length<=90,'zu lang: '+t);
+    assert.ok(/draußen|hinaus|vor die Tür|raus/i.test(t),'weist nicht nach draußen: '+t);
+    assert.ok(!/Notenblatt|Schlüssel|Kalender|Papierkorb|Markt|Buchladen|\d/.test(t),'verrät: '+t);
+    assert.ok(!/dumm|falsch|Quatsch/i.test(t),'schimpft: '+t);
+  }
+  assert.ok(!WELT.zeilenLeer(LEER).some(t=>KARTE_DRINNEN.includes(t))&&!PIP_WARTE.some(t=>KARTE_DRINNEN.includes(t)),'eigene Sätze');
+});
+test('Stadtplan drinnen im Spiel: ändert weder Suchlauf noch Fortschritt, alte Stände nach migriere gehen',()=>{
+  assert.equal(hauptlauf().zustaende,5378);
+  const z=WELT.migriere({raum:'buero',flaggen:{},tasche:['blatt_a'],erledigt:{'markt.stand':true}});
+  assert.equal(WELT.karteHier(RAEUME,z),null);
+  const r=WELT.karteDrinnen(z,KARTE_DRINNEN);assert.ok(KARTE_DRINNEN.includes(r.lines[0]));
+  assert.equal(WELT.fortschritt(z),0);
 });

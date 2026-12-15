@@ -1327,3 +1327,18 @@ test('prüfen: ein Gesprächsknoten darf einen verweis tragen, auch wenn kein R�
   delete Z.b.orte.find(o=>o.id==='raetsel').klaert;
   hat(PRUEFUNG.pruefen(Z,KOMBI,START),'b.frau: Reaktion r: verweis, aber kein Rätsel mit klaert hoffmann');
 });
+
+/* K19: Antworten auf den Stadtplan im Innenraum (KARTE_DRINNEN) */
+test('prüfen: ein gültiger Vorrat für den Stadtplan drinnen ergibt keine Fehler, texteDrinnen sammelt die Sätze ohne Kürzel',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{drinnen:['E|Geh erst hinaus.','P|Draußen!']}),[]);
+  assert.deepEqual(PRUEFUNG.texteDrinnen(['E|Geh erst hinaus.','P|Draußen!']),['Geh erst hinaus.','Draußen!']);
+  assert.deepEqual(PRUEFUNG.texteDrinnen(undefined),[]);
+});
+const DRINNENFAELLE=[
+ ['keine Liste','E|Hm.','Stadtplan drinnen: muss eine nichtleere Liste von Zeilen sein'],
+ ['leere Liste',[],'Stadtplan drinnen: muss eine nichtleere Liste von Zeilen sein'],
+ ['Zeile ohne Sprecher',['E|Hm.','Hm.'],'Stadtplan drinnen: Zeile ohne gültigen Sprecher: Hm.'],
+ ['fremder Sprecher',['E|Hm.','T|Geh hinaus.'],'Stadtplan drinnen: nur Erzählerin und Pip: T|Geh hinaus.'],
+ ['nur Pip',['P|Hm.'],'Stadtplan drinnen: braucht einen Satz der Erzählerin (vor pip_da)'],
+];
+for(const[wer,V,meldung]of DRINNENFAELLE)test('prüfen: Stadtplan drinnen, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{drinnen:V}),meldung)});

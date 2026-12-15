@@ -276,6 +276,11 @@ const PIP_WARTE=['P|Ich glaube, du hast dich noch nicht überall umgesehen.','P|
  'P|Wer viel fragt, erfährt viel. Das sagt meine Oma immer.','P|Vielleicht hilft ein Blick in dein Notizbuch?','P|Mein Kopf ist gerade so leer wie meine Käsedose. Entdeck erst noch etwas!',
  'P|Manchmal hilft ein zweiter Blick. Oder ein ganz neuer Ort.']; // raumneutral: kein Satz setzt Menschen im Raum voraus
 
+/* Tipp auf den Stadtplan in der Leiste in einem Raum ohne Ausgang zur Stadt (WELT.karteHier liefert null): Die Karte öffnet sich nur draußen.
+   WELT.karteDrinnen wählt, nie denselben zweimal hintereinander; Pip spricht erst ab pip_da. Raumneutral, braucht eine Aufnahme, sobald ein Raum fertig ist. */
+const KARTE_DRINNEN=['E|Den Stadtplan brauchst du draußen. Geh erst vor die Tür.','P|Hier drinnen verlaufen wir uns nicht. Den Stadtplan brauchen wir erst draußen!',
+ 'E|Drinnen hilft der Stadtplan nicht weiter. Draußen auf der Straße schon.','P|Erst hinaus, dann aufklappen! So macht man das mit Stadtplänen.'];
+
 /* Antworten auf einen Klick ohne Ort: kurz, freundlich, verraten nichts. WELT.leer wählt aus allgemein und dem Vorrat des Raums,
    nie dieselbe zweimal hintereinander; Pip spricht erst ab pip_da. Jede Zeile braucht eine Aufnahme, sobald ihr Raum fertig ist. */
 const LEER={
@@ -356,4 +361,4 @@ const KARTE={
 
 const START={raum:'foyer',eingang:'eingang'};
 const ZIEL=z=>z.blaetter.includes('b1');
-if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,START,ZIEL};
+if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,START,ZIEL};

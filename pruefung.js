@@ -384,9 +384,18 @@ function pruefeWarte(W){
   for(const z of zl)if(typeof z==='string'&&ZEILE.test(z)&&!z.startsWith('P|'))fe('nur Pip spricht: '+z);
   return f}
 
+/* Sätze zum Stadtplan im Innenraum (KARTE_DRINNEN): nichtleere Liste gültiger Zeilen, nur Erzählerin und Pip, mindestens ein Satz der Erzählerin
+   (karteDrinnen zeigt Pip erst ab pip_da) */
+function pruefeDrinnen(V){
+  if(!(Array.isArray(V)&&V.length))return['Stadtplan drinnen: muss eine nichtleere Liste von Zeilen sein'];
+  const f=[],fe=m=>f.push('Stadtplan drinnen: '+m),zl=Array.from(V);zeilen(zl,fe);
+  for(const z of zl)if(typeof z==='string'&&ZEILE.test(z)&&!/^[EP]\|/.test(z))fe('nur Erzählerin und Pip: '+z);
+  if(!zl.some(z=>typeof z==='string'&&/^E\|\S/.test(z)))fe('braucht einen Satz der Erzählerin (vor pip_da)');
+  return f}
+
 /* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte, sonst gilt ein Ausgang mit ziel karte als Fehler.
    extra.katalog: der Katalog, sonst gilt ein Hören-Ort als Fehler. extra.leer: der Vorrat für leere Klicks, wird geprüft, wenn er übergeben ist.
-   extra.warte: Pips Sätze beim Warten, ebenso. */
+   extra.warte: Pips Sätze beim Warten, ebenso; extra.drinnen: die Sätze zum Stadtplan im Innenraum, ebenso. */
 function pruefen(R,K,start,extra){
   extra=extra||{};
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
@@ -406,6 +415,7 @@ function pruefen(R,K,start,extra){
   if(extra.katalog)f.push(...pruefeKatalog(extra.katalog));
   if(extra.leer!==undefined)f.push(...pruefeLeer(extra.leer,R));
   if(extra.warte!==undefined)f.push(...pruefeWarte(extra.warte));
+  if(extra.drinnen!==undefined)f.push(...pruefeDrinnen(extra.drinnen));
   return f}
 
 /* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
@@ -421,6 +431,8 @@ function texte(r){
 const texteLeer=(L,raum)=>WELT.zeilenLeer(L,raum).map(z=>z.slice(z.indexOf('|')+1));
 /* Pips Sätze beim Warten (ohne Sprecherkürzel) */
 const texteWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(z=>z.slice(z.indexOf('|')+1));
+/* Sätze zum Stadtplan im Innenraum (ohne Sprecherkürzel) */
+const texteDrinnen=texteWarte;
 
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
    Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
@@ -524,4 +536,4 @@ function loesbar(R,K,start,ziel,opt=50000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefen,texte,texteLeer,texteWarte,loesbar,wirksameFlaggen,SPIELE};
+module.exports={pruefen,texte,texteLeer,texteWarte,texteDrinnen,loesbar,wirksameFlaggen,SPIELE};
