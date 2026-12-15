@@ -1,4 +1,4 @@
-# Tschaikowsky-Abenteuer – Stand 2026-12-14
+# Tschaikowsky-Abenteuer – Stand 2026-12-15
 
 Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.
 
@@ -11,10 +11,16 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 - `img/fig/` Figuren (KI, Grün freigestellt), `CREDITS` am Ende von `data.js`.
 - `tests/check.js`, Entwurf (ARC42, Tests) in `docs/superpowers/specs/`, Medienherkunft in `docs/medien.md`.
 - Spielwelt (Umbau zum Adventure): Regeln `welt.js`, Datenprüfung und Lösbarkeitssuche `pruefung.js` (nur Tests), Inhalt `raeume.js`, Darstellung `ansicht.js` und `welt.css`, Offline `offline.js`, `sw.js`, `tools/paket.js`, `paket.json` (erzeugt mit `npm run paket`). Regeln für mehrere Sitzungen in `AGENTS.md`, Fahrplan in `ROADMAP.md`, Pläne (Verlauf) in `docs/superpowers/plans/`, Stand je Strang in `docs/arbeit/`.
+- Musik der Spielwelt: `audio/stuecke/<stück>/` (selbst gerenderte Fassungen orchester, klavier, spieluhr, summen; Herkunft und Lizenzen in `docs/medien.md`). `audio/nk/` nutzt nur noch die bisherige Reise. Binär, nicht lesen.
+- Drehbuch: `docs/drehbuch.html` und `docs/drehbuch.md` (Bilder in `docs/drehbuch-bilder/`) sind die lesbare Fassung aller Texte und Abläufe, erzeugt aus `raeume.js` mit `npm run drehbuch` (`tools/drehbuch.js`). Verrät alle Lösungen (`noindex`). Nach jeder Änderung der Daten neu erzeugen; `npm run pruefe:drehbuch` meldet, ob es veraltet ist; `tests/drehbuch.test.js` sichert, dass keine Zeile fehlt. Beide Dateien sind groß und erzeugt: nicht lesen, nicht von Hand ändern.
+- Entwürfe der Überarbeitung: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md`, `2026-12-15-akt1-ablauf-und-dramaturgie.md` (Ablauf von Akt 1, Rückmeldungen aus den Spieltests), `…-textstudio-design.md`, `…-klangwerkstatt-design.md`; Stand je Strang in `docs/arbeit/<strang>.md`.
 - Spielstand: localStorage `nuss-v2`.
 
 ## Text ändern
 Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzählerin „Susi“, Pip „Curiosity“, Tschaikowski „Professor“, Mäusekönig „Keen“ (nachträglich tiefer: `asetrate=44100*0.9,atempo=1.08`). Mehrere Sätze in einem Auftrag mit `<break time="2.0s" />` trennen und an den Pausen schneiden (ffmpeg `silencedetect`, -35 dB).
+
+## Stand der Spielwelt (15.12.2026, erste Testversion für Testpersonen)
+Akt 1 der überarbeiteten Spielwelt ist spielbar („Neues Abenteuer (Prototyp)“ auf der Startseite): geführte Anfangsszene im Foyer, Markt zuerst (Zehn-Uhr-Tor), Büro, Blatt zusammensetzen, Tschaikowski als Anlaufstelle, Notenpult (summen, vorspielen, benennen), Stadtplan-Knopf, Tippflächen, Maßstab je Raum, versteckte Nussknacker, selbst gerenderte Musik. Enthalten: kern bis K22a, ansicht bis zum ersten Teil von A18, medien mit `audio/stuecke/`. Auf den Strängen fertig, aber noch nicht hier: kern K22b bis K23 (Türen, Tschaikowskis Rat, Tasche und Hand), die Darstellung dazu (A19, A20) folgt. Unabhängig geprüft sind K18 und A13 bis A15; K19 bis K23 und A16 bis A18 noch nicht. Alle neuen Texte sind Entwürfe ohne Aufnahme (stumm mit Lesezeit).
 
 ## Erledigt
 - Geschichte mit Schlüsselrätseln, Vertonung, sieben Minispiele, Orchesterkunde mit Klang, Üben-Bereich.

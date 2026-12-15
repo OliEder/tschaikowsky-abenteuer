@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-clip]');if
 
 /* ============ Sprechblasen ============ */
 const split=l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]};
-const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r']};
+const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r'],B:['buch','l'],D:['drehorgel','l']};
 const bubble=(w,t)=>`<div class="bub"><img class="av" src="img/fig/${FIG[w][0]}.webp" alt=""><div class="say"><span class="who">${WHO[w][1]}</span>${esc(t)}</div></div>`;
 /* Figur, die gerade spricht, groß ins Bild stellen */
 function cast(w,guest){
@@ -398,6 +398,7 @@ const SRC=[['Klexikon: Peter Tschaikowski','https://klexikon.zum.de/wiki/Peter_T
 function info(){
   setHTML(app(),`<div class="card"><p>Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.</p><p>Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte und Instrumente sind recherchiert.</p>
   <p><b>Musik:</b> Nussknacker-Ausschnitte aus einer gemeinfreien Aufnahme (National Symphony Orchestra of London, Dirigent Stanford Robinson, Decca), von Wikimedia Commons.</p>
+  <p><b>Musik im neuen Abenteuer:</b> selbst aus den Noten gerendert (eigene Abschrift nach der Erstausgabe), mit frei lizenzierten Einzeltönen (siehe Liste unten).</p>
   <p><b>Instrumente:</b> Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzeltöne aus VSCO 2 Community Edition (CC0).</p>
   <details><summary>Alle Aufnahmen mit Urhebern und Lizenzen</summary><ul>${CREDITS.map(c=>`<li>${esc(c[0])}: <a href="${c[3]}" target="_blank" rel="noopener noreferrer">${esc(c[1])}</a>, ${esc(c[2])}</li>`).join('')}</ul></details>
   <p><b>Stimmen und Bilder:</b> mit KI erzeugt.</p>
