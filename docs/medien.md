@@ -183,7 +183,7 @@ jpeg('karte2', 'img/karte.jpg', 350_000)
 ```
 
 ### Bekannte kleine Mängel
-- `img/szenen/buero.jpg`: Auf dem Kalender steht ein russischer Titel mit Schreibfehler, die Monatsnamen sind teils verstümmelt.
+- `img/szenen/buero.jpg`: behoben am 15.12.2026. Der erste Entwurf zeigte auf dem Kalender einen russischen Titel mit Schreibfehlern und verstümmelten Monatsnamen. Ersetzt durch Artlist-Erzeugung `01a27715-9cb2-7878-a318-17dea726c63d` (Ergebnis 0 von 2, Bild-zu-Bild aus `01a2751a-7b72-704e-9b3b-b25ebda7c4ae`, 16:9, 2K, 260 Credits für zwei Varianten, die zweite verworfen): Der Kalender zeigt jetzt groß lesbar „1892“ über einem Raster, der Rest des Bildes ist unverändert. Das Bild wurde wie die übrigen Kulissen auf 1280×714 verkleinert (JPEG Qualität 80, 187,4 KB).
 - `img/karte.jpg`: Auf dem Schild des Instrumentenbauers steht das englische „INSTRUMENT MAKER“.
 - `img/fig/buch.webp`: Der Buchhändler hält das Buch aufgeschlagen, verlangt war ein geschlossenes.
 - `img/szenen/buchladen.jpg`: Die erste Fassung hatte Regale über Tür und Fenstern der Außenwand (baulich unmöglich); ersetzt durch die zweite Fassung (Erzeugung `01a2751f-f922-7c8e-9cc4-cbe5d4b46d35`, Ergebnis 0 von 2, die Variante B ist verworfen, 260 Credits).
