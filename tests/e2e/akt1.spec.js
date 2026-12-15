@@ -160,11 +160,12 @@ test.describe('Karte als Mittelpunkt', () => {
     });
   });
 
-  for (const [b, h] of [[1100, 700], [568, 320]]) {
+  for (const [b, h] of [[1100, 700], [667, 375], [568, 320]]) {
     test.describe(`${b}×${h}`, () => {
       test.use({ viewport: { width: b, height: h } });
       test('Karte, Ziele und Zurück passen ohne Scrollen', async ({ page }) => {
         await neuesSpiel(page);
+        await page.waitForTimeout(450); // bei 667×375 liegt der Wegweiser dort, wo eben „Mädchen“ war: der Doppelklick-Schutz verwürfe einen schnelleren Tipp
         await ort(page, 'wegweiser').click();
         await karte(page).waitFor();
         const m = await page.evaluate(() => {
@@ -3024,3 +3025,231 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
   });
 });
 
+/* ---------- Durchspiel von Akt 1, alle Räume, Ersatz der alten Prototyp-Tests (A10) ----------
+   Das Durchspiel kennt keine Texte und keine Knotennamen: Es liest Orte, Ausgänge, Rätsel und Kombinationen aus den Daten (RAEUME, KOMBI, KARTE, KATALOG)
+   und tippt die Orte jedes Raums in der Reihenfolge der Daten an, wie ein Kind, das alles ausprobiert. Die Reihenfolge der Räume ist die eines Kindes,
+   das Tschaikowskis Bitte folgt: erst der Markt, dann der Buchladen, dann das Büro und das Arbeitszimmer (im Entwurf öffnet sich das Büro erst nach dem Markt). */
+/* Fehler im Browser sammeln: Konsole und fehlende Dateien. Ausgenommen sind die Summen-Töne (audio/mel, kommen mit dem Strang medien; die Ansicht prüft
+   sie mit einer Anfrage und zeigt ohne sie keinen Knopf) und die Aufnahmen der Texte (audio/vo, erst wenn ein Raum fertig ist; ohne sie wird gelesen). */
+function konsoleUndDateien(page, fehler) {
+  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) fehler.push(m.text()); });
+  page.on('response', r => { if (r.status() >= 400 && !/\/audio\/(mel|vo)\//.test(r.url())) fehler.push(r.status() + ' ' + r.url()); });
+}
+const platzhalterSprecher = page => page.evaluate(() => {
+  // B und D fehlen noch in FIG (app.js) und WHO (data.js): Wunsch an die Integration
+  if (!FIG.B) { FIG.B = ['buch', 'l']; WHO.B = ['📚', 'Buchhändler']; }
+  if (!FIG.D) { FIG.D = ['drehorgel', 'l']; WHO.D = ['🎶', 'Drehorgelspieler']; }
+});
+const spielDaten = page => page.evaluate(() => JSON.parse(JSON.stringify({ R: RAEUME, K: KOMBI, KARTE, mel: KATALOG.melodien })));
+const zustand = page => page.evaluate(() => ({ raum: W.z.raum, tasche: W.z.tasche.slice(), erledigt: { ...W.z.erledigt }, busy: W.busy, sel: W.sel }));
+/* Kürzester Weg durch die Räume: Türen (ziel [raum, eingang]) und die Karte (jeder Raum mit Kartenausgang zu jedem Einstieg einer Station) */
+function raumWeg(D, von, nach) {
+  const kanten = r => D.R[r].orte.filter(o => o.art === 'ausgang').flatMap(o => o.ziel === 'karte'
+    ? Object.entries(D.KARTE.stationen).map(([st, s]) => ({ nach: s.einstieg[0], ort: o.id, station: st, mit: o.mit }))
+    : [{ nach: o.ziel[0], ort: o.id, mit: o.mit }]);
+  const vor = new Map([[von, null]]), warte = [von];
+  while (warte.length) { const r = warte.shift(); for (const k of kanten(r)) if (!vor.has(k.nach)) { vor.set(k.nach, { von: r, ...k }); warte.push(k.nach); } }
+  if (!vor.has(nach)) throw new Error(`kein Weg von ${von} nach ${nach}`);
+  const schritte = [];
+  for (let r = nach; vor.get(r); r = vor.get(r).von) schritte.unshift(vor.get(r));
+  return schritte;
+}
+/* Räumt alles weg, was gerade läuft: Sprechblasen weiter, Gespräch beenden, Rätsel zurück, Karte zu. Am Ende ist das Spiel frei. */
+async function aufraeumen(page) {
+  for (let i = 0; i < 300; i++) {
+    if (await page.locator('.ov2.karte').count()) await page.keyboard.press('Escape');
+    else if (await page.locator('#zurueck').count()) await page.locator('#zurueck').click();
+    else if (await page.locator('.antw .opt').count()) await page.locator('#gend').click();
+    else if (await page.locator('#nx').count()) await page.locator('#nx').click({ timeout: 2000 }).catch(() => {});
+    else if (!(await page.evaluate(() => W.busy))) return;
+    await page.waitForTimeout(40);
+  }
+  throw new Error('das Spiel wird nicht frei');
+}
+/* Spielt die Antwort auf ein Antippen zu Ende: Sprechblasen, Gespräche (jede Antwort einmal, zuletzt die letzte), Rätsel (Lösung aus den Daten) */
+async function spieleAus(page, D, o, gewaehlt) {
+  for (let i = 0; i < 400; i++) {
+    if (await page.locator('.world.raetsel').count()) {
+      const q = o.raetsel;
+      if (await page.locator('#nx').count()) { await page.locator('#nx').click(); continue; } // nach „Richtig!“
+      if (q && q.code) for (const k of String(q.ans)) await page.locator(`.keys [data-k="${k}"]`).click();
+      else if (q && q.passt) {
+        const clips = await page.locator('.passt .kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
+        const n = clips.indexOf(D.mel[q.passt].ausschnitt);
+        expect(n, 'der richtige Klang ist dabei').toBeGreaterThanOrEqual(0);
+        await page.locator('.passt .kl .opt').nth(n).click();
+      } else throw new Error('unbekanntes Rätsel an ' + o.id);
+      await page.locator('#nx').waitFor();
+      continue;
+    }
+    if (await page.locator('.ov2.karte').count()) { await page.keyboard.press('Escape'); continue; }
+    const a = page.locator('.antw .opt');
+    if (await a.count()) {
+      const k = await page.evaluate(() => W.gespraech ? W.z.raum + '.' + W.gespraech.ort + ':' + W.gespraech.knoten : '');
+      const texte = await a.allTextContents();
+      let n = texte.findIndex(t => !gewaehlt.has(k + ':' + t));
+      if (n < 0) n = texte.length - 1;
+      gewaehlt.add(k + ':' + texte[n]);
+      await a.nth(n).click();
+      await expect(page.locator('.antw')).toHaveCount(0);
+      continue;
+    }
+    if (await page.locator('#nx').count()) { await page.locator('#nx').click({ timeout: 2000 }).catch(() => {}); await page.waitForTimeout(30); continue; }
+    if (!(await page.evaluate(() => W.busy))) return;
+    await page.waitForTimeout(40);
+  }
+  throw new Error('die Antwort an ' + o.id + ' endet nicht');
+}
+/* Geht in den Raum ziel: Türen antippen (mit dem nötigen Gegenstand), über die Karte fahren */
+async function geheNach(page, D, ziel) {
+  for (const s of raumWeg(D, (await zustand(page)).raum, ziel)) {
+    const z = await zustand(page);
+    if (s.mit && z.tasche.includes(s.mit) && z.sel !== s.mit) await page.locator(`#inv [data-g="${s.mit}"]`).click();
+    await ort(page, s.ort).click();
+    if (s.station) {
+      await karte(page).waitFor();
+      await karte(page).locator(`button[data-st="${s.station}"]`).click();
+    }
+    await expect(titel(page), `${z.raum} → ${s.nach}`).toContainText(D.R[s.nach].titel);
+    await aufraeumen(page);
+  }
+}
+/* Tippt jeden sichtbaren Ort des Raums in der Reihenfolge der Daten an (Ausgänge nicht), mit dem passenden Gegenstand, und spielt die Antwort aus */
+async function erkunde(page, D, gewaehlt) {
+  const raum = (await zustand(page)).raum;
+  for (const o of D.R[raum].orte) {
+    if (o.art === 'ausgang') continue;
+    const z = await zustand(page), k = raum + '.' + o.id;
+    if (z.raum !== raum || !(await ort(page, o.id).count())) continue;
+    if ((o.art === 'gegenstand' || o.art === 'raetsel') && z.erledigt[k]) continue;
+    if (o.mit && z.tasche.includes(o.mit) && !z.erledigt[k] && z.sel !== o.mit) await page.locator(`#inv [data-g="${o.mit}"]`).click();
+    await ort(page, o.id).click();
+    await spieleAus(page, D, o, gewaehlt);
+  }
+}
+/* Fügt zusammen, was laut KOMBI zusammengehört und in der Tasche liegt */
+async function kombiniere(page, D) {
+  for (const k of D.K) {
+    const z = await zustand(page);
+    if (!z.tasche.includes(k.a) || !z.tasche.includes(k.b)) continue;
+    await page.locator(`#inv [data-g="${k.a}"]`).click();
+    await page.locator(`#inv [data-g="${k.b}"]`).click();
+    await aufraeumen(page);
+    expect((await zustand(page)).tasche, 'Kombination ' + k.a + '+' + k.b).toContain(k.ergibt);
+  }
+}
+
+test.describe('Durchspiel und alle Räume (A10)', () => {
+  test('Akt 1 vom Start bis zum ersten Notenblatt auf dem Pult, wie ein Kind (Daten statt Texte)', async ({ page }) => {
+    test.setTimeout(300000);
+    const fehler = ohneFehler(page);
+    konsoleUndDateien(page, fehler);
+    await ganzNeu(page);
+    await platzhalterSprecher(page);
+    await anfangsszeneDurchspielen(page);
+    const D = await spielDaten(page), gewaehlt = new Set(), besucht = [];
+    const reihe = ['markt', 'buchladen_aussen', 'buchladen', 'theater_aussen', 'foyer', 'buero', 'arbeitszimmer'];
+    for (const r of reihe) expect(D.R[r], r).toBeTruthy();
+    for (let runde = 0; runde < 2 && !(await page.evaluate(() => ZIEL(W.z))); runde++) {
+      await erkunde(page, D, gewaehlt); // auch der Startraum nach der Anfangsszene
+      for (const r of reihe) {
+        if (await page.evaluate(() => ZIEL(W.z))) break;
+        await geheNach(page, D, r);
+        besucht.push(r);
+        await erkunde(page, D, gewaehlt);
+        await kombiniere(page, D);
+      }
+    }
+    expect(await page.evaluate(() => ZIEL(W.z)), 'Ziel erreicht; besucht: ' + besucht.join(' → ')).toBe(true);
+    await aufraeumen(page); // die Schlusszeilen
+    const s = await gespeichert(page);
+    expect(s.flaggen.ende_gezeigt).toBe(true);
+    expect(s.blaetter.length).toBeGreaterThan(0);
+    for (const m of Object.keys(D.mel)) expect(s.flaggen['gehoert:' + m], m).toBe(true);
+    expect(besucht.indexOf('markt')).toBeLessThan(besucht.indexOf('buero'));
+    expect(fehler).toEqual([]);
+  });
+
+  test('alle sieben Räume: jeder Ort lässt sich antippen, ohne Fehler im Browser; gesperrte Orte nennen ihren eigenen Sperrgrund', async ({ page }) => {
+    test.setTimeout(300000);
+    const fehler = ohneFehler(page);
+    konsoleUndDateien(page, fehler);
+    await mitStand(page, null);
+    const D = await spielDaten(page);
+    expect(Object.keys(D.R).length).toBeGreaterThanOrEqual(7);
+    const allgemein = 'Das geht noch nicht.';
+    let gesperrt = 0, orte = 0;
+    for (const raum of Object.keys(D.R)) {
+      const eingang = Object.values(D.R[raum].eingaenge)[0];
+      const neu = async () => {
+        await mitStand(page, stand({ raum, pos: eingang, tasche: ['karte'], flaggen: ANFANG }));
+        await page.locator('#weltgo').click();
+        await page.locator('#sc').waitFor();
+        await platzhalterSprecher(page);
+        await aufraeumen(page);
+      };
+      await neu();
+      const ids = await page.locator('#spl [data-id]').evaluateAll(l => l.map(e => e.dataset.id));
+      expect(ids.length, raum).toBeGreaterThan(0);
+      for (const id of ids) {
+        if ((await zustand(page)).raum !== raum) await neu();
+        if (!(await ort(page, id).count())) continue;
+        const o = D.R[raum].orte.find(x => x.id === id);
+        const art = await page.evaluate(i => WELT.ausloesen(WELT.klon(W.z), RAEUME, i, W.sel).art, id);
+        await ort(page, id).click();
+        orte++;
+        if (art === 'gesperrt') {
+          gesperrt++;
+          await talk(page).waitFor();
+          expect(o.sperrgrund, `${raum}.${id} hat einen eigenen Sperrgrund`).toBeTruthy();
+          await expect(sagt(page), `${raum}.${id}`).toContainText(text(o.sperrgrund));
+          await expect(sagt(page)).not.toContainText(allgemein);
+        }
+        await aufraeumen(page);
+      }
+    }
+    expect(orte).toBeGreaterThan(30);
+    expect(gesperrt).toBeGreaterThan(0);
+    expect(fehler).toEqual([]);
+  });
+
+  /* übernommen aus prototyp.spec.js, an die neue Welt angepasst */
+  test('nach einem Raumwechsel durch eine Tür und nach der Reise hat der erste Ort den Fokus', async ({ page }) => {
+    await neuesSpiel(page);
+    await ort(page, 'wegweiser').click();
+    await karte(page).locator('button[data-st="theater"]').click();
+    await expect(titel(page)).toContainText('Mariinski');
+    await expect(page.locator('#spl [data-id]').first()).toBeFocused();
+    const tuer = await page.evaluate(() => RAEUME.theater_aussen.orte.find(o => o.art === 'ausgang' && Array.isArray(o.ziel)).id);
+    await ort(page, tuer).click();
+    await expect(titel(page)).not.toContainText('Mariinski');
+    await expect(page.locator('#spl [data-id]').first()).toBeFocused();
+  });
+
+  test.describe('Rätsel „Welches Stück passt?“ im kleinen Querformat (667×375)', () => {
+    test.use({ viewport: { width: 667, height: 375 } });
+    test('Leiste und Pip weichen der Frage, „Zurück zum Raum“ führt zurück, das Spiel geht weiter', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await mitStand(page, stand({ raum: 'arbeitszimmer', pos: [26, 92], tasche: ['notenblatt'], flaggen: { 'gehoert:marsch': true, 'gehoert:walzer': true, 'gehoert:zuckerfee': true } }));
+      await page.locator('#weltgo').click();
+      await page.locator('#sc').waitFor();
+      await page.locator('#inv [data-g="notenblatt"]').click();
+      await ort(page, 'klavier').click();
+      await page.locator('#p .passt').waitFor();
+      await expect(page.locator('#inv')).toBeHidden();
+      await expect(page.locator('#pip')).toBeHidden();
+      await expect(page.locator('#zurueck')).toBeVisible();
+      const m = await page.evaluate(() => ({ doc: document.documentElement.scrollHeight - document.documentElement.clientHeight, p: document.querySelector('#p').scrollHeight - document.querySelector('#p').clientHeight }));
+      expect(m.doc).toBeLessThanOrEqual(0);
+      expect(m.p).toBeLessThanOrEqual(1);
+      await page.locator('#zurueck').click();
+      await expect(page.locator('#inv')).toBeVisible();
+      await expect(page.locator('#pip')).toBeVisible();
+      await expect(page.locator('.world')).not.toHaveClass(/raetsel/);
+      await expect(ort(page, 'klavier')).toBeFocused();
+      await ort(page, 'tsch').click();
+      await talk(page).waitFor();
+      expect(fehler).toEqual([]);
+    });
+  });
+});

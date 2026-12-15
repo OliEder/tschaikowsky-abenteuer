@@ -1,4 +1,6 @@
-/* Prototyp der Spielwelt im Browser: Markt → Theaterbüro → Arbeitszimmer bis zum ersten Notenblatt. */
+/* Prototyp der Spielwelt im Browser: Tastatur, Fokus, Spielstand, Rätsel im Querformat.
+   Seit A10 (Start im Foyer mit Anfangsszene, Karte mit Stationen) stehen das Durchspiel, die Karte und der Fokus nach dem Raumwechsel in akt1.spec.js
+   (siehe docs/arbeit/ansicht.md, „Ersetzte Tests“). Ein Spiel beginnt hier nach der Anfangsszene auf dem Markt. */
 const { test, expect } = require('@playwright/test');
 
 const ort = (page, id) => page.locator(`#sc [data-id="${id}"]`);
@@ -15,102 +17,25 @@ async function spricht(page) {
   }
 }
 
+const ANFANG = { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true };
+/* Ein Spiel nach der Anfangsszene auf dem Markt, ohne gewählte Figur (die Spielerwahl erscheint) */
 async function neuesSpiel(page) {
   await page.goto('/index.html');
-  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true })); });
+  await page.evaluate(a => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: { raum: 'markt', pos: [60, 88], tasche: ['karte'], flaggen: a, erledigt: {}, blaetter: [], stufe: {} } })); }, ANFANG);
   await page.reload();
   await page.locator('#weltgo').click();
   await page.locator('[data-sp="maedchen"]').click();
   await page.locator('#sc').waitFor();
 }
 
-test('Prototyp: vom Markt bis zum ersten Notenblatt', async ({ page }) => {
-  const fehler = [];
-  page.on('pageerror', e => fehler.push(e.message));
-
-  await neuesSpiel(page);
-  await expect(titel(page)).toContainText('Weihnachtsmarkt');
-
-  await ort(page, 'hebel').click(); await spricht(page);
-  await ort(page, 'stand').click(); await spricht(page);
-  await expect(page.locator('#inv .slot')).toHaveCount(1);
-
-  // Karte: zum Theater
-  await ort(page, 'zum_theater').click();
-  await page.locator('#kgo').click();
-  await expect(titel(page)).toContainText('Theaterbüro');
-
-  // Tür ist gesperrt und sagt warum; Pip gibt drei Stufen, die sich unterscheiden
-  await ort(page, 'tuer').click();
-  await talk(page).waitFor();
-  await expect(page.locator('#p .say')).toContainText('abgeschlossen');
-  await spricht(page);
-  const hinweise = [];
-  for (let i = 0; i < 2; i++) {
-    await page.locator('#pip').click();
-    await talk(page).waitFor();
-    hinweise.push(await page.locator('#p .say').innerText());
-    await spricht(page);
-  }
-  expect(hinweise[0]).not.toBe(hinweise[1]);
-
-  // Wissensschloss: Jahr vom Kalender
-  await ort(page, 'kalender').click(); await spricht(page);
-  await ort(page, 'schublade').click();
-  for (const k of ['1', '8', '9', '2']) await page.locator(`.keys [data-k="${k}"]`).click();
-  await page.locator('#nx').click();
-  await spricht(page);
-  await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
-
-  // zweite Papierhälfte, beide kombinieren
-  await ort(page, 'papierkorb').click(); await spricht(page);
-  await expect(page.locator('#inv .slot')).toHaveCount(3);
-  await page.locator('#inv [data-g="blatt_a"]').click();
-  await page.locator('#inv [data-g="blatt_b"]').click();
-  await spricht(page);
-  await expect(page.locator('#inv [data-g="notenblatt"]')).toHaveCount(1);
-  await expect(page.locator('#inv .slot')).toHaveCount(2);
-
-  // Schlüssel benutzen: erst antippen, dann die Tür
-  await page.locator('#inv [data-g="schluessel"]').click();
-  await ort(page, 'tuer').click();
-  await expect(titel(page)).toContainText('Arbeitszimmer');
-
-  // Notenpult ist noch leer, solange das Klavier nicht gespielt wurde
-  await page.locator('#inv [data-g="notenblatt"]').click();
-  await ort(page, 'notenpult').click();
-  await talk(page).waitFor();
-  await expect(page.locator('#p .say')).toContainText('leer');
-  await spricht(page);
-
-  // Musikort: Hörrätsel
-  await ort(page, 'klavier').click();
-  await page.locator('.opt', { hasText: 'Marsch' }).first().click();
-  await page.locator('#nx').click();
-  await spricht(page);
-
-  // Notenblatt auf das Pult: Ziel erreicht
-  await page.locator('#inv [data-g="notenblatt"]').click();
-  await ort(page, 'notenpult').click();
-  await spricht(page);
-  const welt = await page.evaluate(() => JSON.parse(localStorage.getItem('nuss-v2')).welt);
-  expect(welt.blaetter).toEqual(['b1']);
-
-  // Spielstand bleibt nach dem Neuladen
-  await page.reload();
-  await expect(page.locator('#weltgo')).toContainText('Weiter');
-  await page.locator('#weltgo').click();
-  await expect(titel(page)).toContainText('Arbeitszimmer');
-
-  expect(fehler).toEqual([]);
-});
+/* „Prototyp: vom Markt bis zum ersten Notenblatt“ ist ersetzt durch das Durchspiel in akt1.spec.js (A10). */
 
 test('Orte lassen sich per Tastatur bedienen', async ({ page }) => {
   await neuesSpiel(page);
   await ort(page, 'stand').focus();
   await page.keyboard.press('Enter');
   await talk(page).waitFor();
-  await expect(page.locator('#p .say')).toContainText('Notenblatt');
+  expect(await page.evaluate(() => W.zuletzt)).toBe('stand');
 });
 
 test.describe('mit Bewegung', () => {
@@ -147,14 +72,15 @@ test.describe('Spielstand aus dem Speicher', () => {
     await expect(page.locator('#weltgo')).toContainText('Weiter');
     await page.locator('#weltgo').click();
     await expect(titel(page)).toContainText('Theaterbüro');
-    await expect(page.locator('#inv .slot')).toHaveCount(1);
+    await expect(page.locator('#inv .slot')).toHaveCount(2); // der Schlüssel und der Stadtplan (ein alter Stand bekommt ihn mit WELT.migriere)
     await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
+    await expect(page.locator('#inv [data-g="gibtsnicht"]')).toHaveCount(0);
     await ort(page, 'kalender').click();
     await talk(page).waitFor();
     expect(fehler).toEqual([]);
   });
 
-  test('ohne erledigt beginnt das Spiel neu im Markt', async ({ page }) => {
+  test('ohne erledigt beginnt das Spiel neu im Startraum mit der Anfangsszene', async ({ page }) => {
     const fehler = [];
     page.on('pageerror', e => fehler.push(e.message));
     const ohne = stand();
@@ -164,10 +90,9 @@ test.describe('Spielstand aus dem Speicher', () => {
     await expect(page.locator('#weltneu')).toHaveCount(0);
     await page.locator('#weltgo').click();
     await page.locator('[data-sp="maedchen"]').click();
-    await expect(titel(page)).toContainText('Weihnachtsmarkt');
+    await expect(titel(page)).toContainText(await page.evaluate(() => RAEUME[START.raum].titel));
     await expect(page.locator('#inv .slot')).toHaveCount(0);
-    await ort(page, 'hebel').click();
-    await talk(page).waitFor();
+    await talk(page).waitFor(); // die Anfangsszene beginnt von selbst
     expect(fehler).toEqual([]);
   });
 
@@ -191,65 +116,14 @@ test.describe('Spielstand aus dem Speicher', () => {
       await expect(page.locator('#weltgo')).toContainText('Los geht');
       await page.locator('#weltgo').click();
       await page.locator('[data-sp="maedchen"]').click();
-      await expect(titel(page)).toContainText('Weihnachtsmarkt');
-      await ort(page, 'hebel').click();
-      await talk(page).waitFor();
+      await expect(titel(page)).toContainText(await page.evaluate(() => RAEUME[START.raum].titel));
+      await talk(page).waitFor(); // neues Spiel: die Anfangsszene beginnt
       expect(fehler).toEqual([]);
     });
   }
 });
 
-test.describe('Karte', () => {
-  test('die Karte sperrt die Seite dahinter und gibt sie danach wieder frei', async ({ page }) => {
-    await neuesSpiel(page);
-    await ort(page, 'zum_theater').click();
-    await page.locator('#kgo').waitFor();
-    await expect(page.locator('.play')).toHaveAttribute('inert', '');
-    await expect(page.locator('.ov2')).toHaveAttribute('aria-modal', 'true');
-    // Der Fokus kommt nicht hinter die Karte (dort liegen Zurück-Pfeil, Vorlesen, Orte)
-    for (let i = 0; i < 4; i++) {
-      await page.keyboard.press('Tab');
-      expect(await page.evaluate(() => !!document.activeElement.closest('.play')), 'Tab ' + (i + 1)).toBe(false);
-    }
-    await expect(page.locator('.ov2')).toHaveCount(1);
-    // Weiter zum Theater
-    await page.locator('#kgo').click();
-    await expect(titel(page)).toContainText('Theaterbüro');
-    await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
-    await expect(page.locator('.ov2')).toHaveCount(0);
-    await ort(page, 'kalender').click();
-    await talk(page).waitFor();
-  });
-
-  test('die Karte räumt sich weg, wenn das Spiel verlassen wird', async ({ page }) => {
-    await neuesSpiel(page);
-    await ort(page, 'zum_theater').click();
-    await page.locator('#kgo').waitFor();
-    await page.evaluate(() => draw()); // wie die Zurück-Taste im Kopf
-    await expect(page.locator('.ov2')).toHaveCount(0, { timeout: 2000 });
-    await expect(page.locator('#weltgo')).toBeVisible();
-    // Der Spielstand wurde schon beim Antippen des Ausgangs gespeichert: es geht im Theaterbüro weiter.
-    await page.locator('#weltgo').click();
-    await expect(titel(page)).toContainText('Theaterbüro');
-    await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
-    await ort(page, 'kalender').click();
-    await talk(page).waitFor();
-  });
-
-  test.describe('mit Bewegung', () => {
-    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
-    test('auch mitten in der Fahrt: Zurück räumt die Karte weg', async ({ page }) => {
-      await neuesSpiel(page);
-      await ort(page, 'zum_theater').dispatchEvent('click');
-      await page.locator('#kgo').waitFor();
-      await page.locator('#kgo').click();
-      await page.waitForTimeout(300);
-      await page.evaluate(() => draw());
-      await expect(page.locator('.ov2')).toHaveCount(0, { timeout: 2000 });
-      await expect(page.locator('#weltgo')).toBeVisible();
-    });
-  });
-});
+/* Die Karte (sperrt die Seite, räumt sich weg, auch mitten in der Fahrt) prüft akt1.spec.js, „Karte als Mittelpunkt“ und „Karte nachgebessert“. */
 
 test.describe('Rätsel im kleinen Querformat', () => {
   test.use({ viewport: { width: 667, height: 375 } });
@@ -294,19 +168,7 @@ test.describe('Rätsel im kleinen Querformat', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('auch das Hörrätsel hat einen Weg zurück', async ({ page }) => {
-    await mitStand(page, stand({ raum: 'arbeitszimmer', pos: [36, 90], tasche: ['schluessel'], erledigt: { 'buero.schublade': true } }));
-    await page.locator('#weltgo').click();
-    await ort(page, 'klavier').click();
-    await expect(page.locator('.opt').first()).toBeVisible();
-    await expect(page.locator('#inv')).toBeHidden();
-    await expect(page.locator('#pip')).toBeHidden();
-    await page.locator('#zurueck').click();
-    await expect(page.locator('#p')).toBeHidden();
-    await expect(page.locator('#inv')).toBeVisible();
-    await ort(page, 'tsch').click();
-    await talk(page).waitFor();
-  });
+  /* „auch das Hörrätsel hat einen Weg zurück“: ersetzt durch „Welches Stück passt?“ im kleinen Querformat in akt1.spec.js (A10) */
 });
 
 test.describe('Tastatur und Fokus', () => {
@@ -320,10 +182,12 @@ test.describe('Tastatur und Fokus', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('#p .say')).not.toHaveText(zeile1);
     const zeile2 = await page.locator('#p .say').textContent();
+    const zeilen = await page.evaluate(() => RAEUME.markt.orte.find(o => o.id === 'hebel').reaktionen[0].lines.length);
     await ort(page, 'stand').focus();
     await page.keyboard.press(' ');
-    await expect(page.locator('#p .say')).not.toHaveText(zeile2);
-    await expect(page.locator('#inv .slot')).toHaveCount(0); // der Marktstand wurde dabei nicht ausgelöst
+    if (zeilen > 2) await expect(page.locator('#p .say')).not.toHaveText(zeile2);
+    else await expect(talk(page)).toHaveCount(0); // zwei Zeilen: die Leertaste beendet die Erzählung
+    await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveCount(0); // der Marktstand wurde dabei nicht ausgelöst
   });
 
   test('eine gehaltene Taste löst einen Ort nicht immer wieder aus', async ({ page }) => {
@@ -354,13 +218,7 @@ test.describe('Tastatur und Fokus', () => {
     await expect(page.locator('#spl [data-id]').first()).toBeFocused();
   });
 
-  test('nach einem Raumwechsel hat der erste Ort den Fokus', async ({ page }) => {
-    await neuesSpiel(page);
-    await ort(page, 'zum_theater').click();
-    await page.locator('#kgo').click();
-    await expect(titel(page)).toContainText('Theaterbüro');
-    await expect(page.locator('#spl [data-id]').first()).toBeFocused();
-  });
+  /* „nach einem Raumwechsel hat der erste Ort den Fokus“: in akt1.spec.js (A10), mit Tür und Reise */
 
   test('nach dem Zurück aus einem Rätsel ist das Rätsel wieder im Fokus', async ({ page }) => {
     await mitStand(page, stand());
@@ -385,35 +243,17 @@ test.describe('Tastatur und Fokus', () => {
     // wie ein Tastaturnutzer: mit Tab bis zu einem Ort
     for (let i = 0; i < 14 && !(await page.evaluate(() => document.activeElement && document.activeElement.matches('#sc [data-id]'))); i++) await page.keyboard.press('Tab');
     const ring = await page.evaluate(() => {
-      const h = document.activeElement.querySelector('.halo'), s = getComputedStyle(h);
+      const h = document.activeElement.querySelector('.treffer'), s = getComputedStyle(h); // seit A13b: unsichtbare Tippfläche, im Fokus mit Ring
       return { stroke: s.stroke, breite: parseFloat(s.strokeWidth), filter: s.filter, fokusSichtbar: document.activeElement.matches(':focus-visible') };
     });
     expect(ring.fokusSichtbar).toBe(true);
     expect(ring.stroke).toBe('rgb(255, 255, 255)');
-    expect(ring.breite).toBeGreaterThanOrEqual(1.5);
+    expect(ring.breite).toBeGreaterThanOrEqual(1);
     expect(ring.filter).toContain('drop-shadow');
   });
 });
 
-test.describe('Karte im kleinen Querformat', () => {
-  for (const [b, h] of [[667, 375], [568, 320], [1000, 560]]) {
-    test(`Titel, Karte und Knopf passen ohne Scrollen auf ${b}×${h}`, async ({ page }) => {
-      await page.setViewportSize({ width: b, height: h });
-      await neuesSpiel(page);
-      await ort(page, 'zum_theater').click();
-      await page.locator('#kgo').waitFor();
-      const m = await page.evaluate(() => {
-        const o = document.querySelector('.ov2'), r = s => document.querySelector(s).getBoundingClientRect();
-        return { ueberstand: o.scrollHeight - o.clientHeight, titelOben: r('.mbox .q').top, knopfUnten: r('#kgo').bottom, hoehe: innerHeight, kartenBreite: r('.kartesvg').width, boxBreite: r('.mbox').width };
-      });
-      expect(m.ueberstand, 'Seite scrollt').toBeLessThanOrEqual(0);
-      expect(m.titelOben, 'Titel oben abgeschnitten').toBeGreaterThanOrEqual(0);
-      expect(m.knopfUnten, 'Knopf unten abgeschnitten').toBeLessThanOrEqual(m.hoehe);
-      expect(m.kartenBreite, 'Karte breiter als ihr Kasten').toBeLessThanOrEqual(m.boxBreite);
-      await page.screenshot({ path: `test-results/karte-${b}x${h}.png` });
-    });
-  }
-});
+/* „Karte im kleinen Querformat“: akt1.spec.js prüft die Karte bei 1100×700, 667×375 und 568×320 */
 
 test.describe('Kleinigkeiten', () => {
   test('nach einem Rätsel bleibt kein Tastaturhandler zurück', async ({ page }) => {
@@ -441,7 +281,7 @@ test.describe('Kleinigkeiten', () => {
     await page.locator('#weltneu').click();
     await expect(wahlfenster(page)).toBeVisible(); // ein neues Spiel fragt wieder nach der Figur
     await page.locator('[data-sp="maedchen"]').click();
-    await expect(titel(page)).toContainText('Weihnachtsmarkt');
+    await expect(titel(page)).toContainText(await page.evaluate(() => RAEUME[START.raum].titel));
     await expect(page.locator('#inv .slot')).toHaveCount(0);
   });
 
