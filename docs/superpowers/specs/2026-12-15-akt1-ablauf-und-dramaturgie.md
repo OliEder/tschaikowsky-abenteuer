@@ -8,27 +8,28 @@ Anlass: Der Auftraggeber hat den ersten Abschnitt gespielt (15.12.2026) und bem�
 3. **Menschen stehen als Figuren in der Szene** und werden angetippt, um zu sprechen. Gegenstände zeigen keine Ringe und keine Beschriftung (A13).
 4. **Das Notizbuch erscheint erst, wenn Pip es einführt.**
 
-## Das Intro (neu, einmal, nach der Spielerwahl)
-Standbild des Theaters im Schnee (`aussen-theater.jpg`), Erzählerin, drei bis vier kurze Sätze, ohne Sprecherwechsel:
-- Sankt Petersburg, kurz vor Weihnachten. Im Mariinski-Theater übt man ein neues Ballett: „Der Nussknacker“, die Musik schrieb Peter Tschaikowski.
-- Du tanzt in der Kindergruppe mit. Doch heute Nacht sind die Notenblätter verschwunden, ohne sie kann die Probe nicht weitergehen.
-- Du gehst auf den Weihnachtsmarkt, um den Kopf freizubekommen (Überblendung zum Markt).
-Die Jahreszahl steht nur im Kalender des Büros, nicht im Intro (sonst wäre der Schlosscode verraten).
+## Die Anfangsszene (neu, ersetzt das Intro; Wunsch des Auftraggebers am 15.12.2026)
+Das Spiel beginnt im **Foyer des Theaters** (`START` = Foyer), nach der Spielerwahl. Tschaikowski steht als Figur im Foyer, in Eile, mit Papieren. Die Szene läuft als kurzes, geführtes Gespräch ohne Auswahl, dann mit Auswahl (Gespräche mit Auswahl, siehe Entwurf):
+1. **Vorstellung.** Erzählerin, zwei Sätze: Sankt Petersburg, kurz vor Weihnachten, das Mariinski-Theater. Das Kind tanzt in der Kindergruppe, heute ist Probe für das neue Ballett „Der Nussknacker“. Tschaikowski kommt auf das Kind zu (Name nennt er selbst: „Ich bin Peter Tschaikowski, der Komponist“).
+2. **Die Bitte.** Er hat alle Hände voll zu tun, die Aufführung steht bevor, und die Notenblätter sind verschwunden (der Mäusekönig war es, sagt er halb im Scherz, mit einem Märchenton, den Kinder verstehen). Er bittet das Kind um Hilfe und gibt ihm **die Karte der Stadt** (Gegenstand „Karte“, erscheint in der Leiste; ohne sie öffnet sich keine Stadtkarte). Er sagt nicht, wo man suchen soll.
+3. **Pip.** Beim Hinausgehen stolpert das Kind über Pip (kurzer, humorvoller Moment). Pip stellt sich vor und bietet seine Hilfe an: Es ist für ihn „total wichtig“, dass das Stück ein Erfolg wird, denn nach den Aufführungen bleiben im Theater leckere Reste von den Ballettgästen übrig, und davon ernährt er seine Familie. Er führt das Notizbuch ein („Schreib dir alles auf, dann vergisst du nichts“, der Knopf erscheint). Dann steht das Kind im Foyer, Tschaikowski ist fort (zurück zur Probe).
+Danach ist das Foyer ein normaler Verteiler (Büro, Garderobe, Türen, Tür nach draußen). Mit der Karte kann das Kind vom Außenraum aus in die Stadt (Markt, Buchladen).
+Die Jahreszahl steht in der Anfangsszene nicht (kein Verraten des Schlosscodes): „kurz vor Weihnachten“.
 
 ## Wissensflaggen (Vorwissen des Kindes)
 | Flagge | gesetzt durch | Bedeutung |
 |---|---|---|
-| `intro_gesehen` | Intro | Ort, Ballett, Komponist, Problem sind bekannt |
-| `pip_da` | Nussknacker-Hebel am Markt | Pip hat sich vorgestellt |
-| `blatt_geklaut` | Pips Erklärung | Mäusekönig hat Blätter gestohlen, das Kind soll helfen |
-| `nb_da` | Pip führt das Notizbuch ein | der Notizbuch-Knopf erscheint |
-| `kennt_ballett` | Plakat am Theater, Buchhändler oder Tschaikowski | der Nussknacker ist ein Ballett |
-| `kennt_tsch` | Gespräch mit Tschaikowski | Tschaikowski als Mensch kennengelernt |
+| `kennt_tsch` | Anfangsszene | Tschaikowski ist der Komponist und bittet um Hilfe |
+| `hat_karte` | Anfangsszene (Gabe) | die Stadtkarte öffnet sich, Ausgänge `ziel:'karte'` gehen auf |
+| `pip_da` | Anfangsszene (Pip) | Pip hat sich vorgestellt und hilft |
+| `nb_da` | Anfangsszene (Pip) | der Notizbuch-Knopf erscheint |
+| `blatt_geklaut` | Anfangsszene | die Notenblätter sind weg, das Kind soll sie suchen |
+| `kennt_ballett` | Anfangsszene | der Nussknacker ist ein Ballett |
 
-Der Name „Tschaikowski“ fällt im Intro; kennenlernen als Mensch kann man ihn erst im Arbeitszimmer.
+Alles Vorwissen entsteht in der Anfangsszene, in beliebiger Reihenfolge der Orte danach gilt es. Die späteren Gespräche mit Tschaikowski (Arbeitszimmer) setzen die Bekanntschaft voraus („Schön, dass du vorbeischaust, hast du schon Spuren?“) und erzählen Tiefe (Lebenslauf, Auftrag, Melodien), nicht die Vorstellung.
 
 ## Ablauf je Raum
-**Markt.** Das Kind steht allein, ohne Pip. Alle Gegenstände antworten nur kurz (Erzählerin, Humor bei Nichtigkeiten). Der große Nussknacker am Stand (Hebel) ist die einzige auffällige Einladung. Beim ersten Hebeldruck springt Pip heraus: (1) Vorstellung mit Namen, (2) was passiert ist, (3) die Bitte um Hilfe, (4) Hinweis auf das Notizbuch (der Knopf erscheint). Vorher spricht Pip nie. Der Marktstand gibt das halbe Notenblatt auch vor Pips Auftritt (Erzählerin allein), Pips Kommentar dazu kommt nachträglich, wenn `pip_da` gilt. Die Drehorgel ist eine Figur (Drehorgelspieler): Antippen, er spielt und sagt, das sei die Weise aus dem neuen Ballett, die man jetzt überall hört.
+**Markt.** Erreichbar über die Karte. Pip ist dabei (seit der Anfangsszene) und kommentiert sparsam. Der große Nussknacker am Stand (Hebel) ist ein Spaß ohne Fortschritt (neue Texte, kein „Hallo, ich bin Pip“ mehr). Der Marktstand gibt das halbe Notenblatt. Die Drehorgel ist eine Figur (Drehorgelspieler): Antippen, er spielt und sagt, das sei die Weise aus dem neuen Ballett, die man jetzt überall hört.
 **Theater außen.** Plakat (`kennt_ballett`: Plakate mit Tänzerinnen, „Der Nussknacker“ nennt die Erzählerin), Tür zum Foyer.
 **Foyer.** Verteiler. Garderobe, Hausplan, Türen. Keine Handlung hängt hier.
 **Büro.** Kalender, Gemälde, Schublade, Spieluhr, Papierkorb. Ablauf wie bisher (Schloss, Schlüssel, zweite Blatthälfte).
