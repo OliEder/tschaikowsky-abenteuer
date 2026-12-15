@@ -9,7 +9,7 @@ const RAEUME={
   orte:[
    {id:'hebel',art:'ansehen',x:128,y:63,cap:'Nussknacker',
     reaktionen:[{id:'start',lines:[
-      'E|Sankt Petersburg, Dezember 1892. Auf dem Weihnachtsmarkt riecht es nach Zimt und Schnee.',
+      'E|Sankt Petersburg, mitten im Winter. Auf dem Weihnachtsmarkt riecht es nach Zimt und Schnee.',
       'E|An einem Stand steht ein geschnitzter Nussknacker. Du drückst den Hebel in seinem Rücken. Knack!',
       'P|Hallo! Ich bin Pip, die Maus aus dem Theater. Der Mäusekönig hat die Notenblätter gestohlen. Hilfst du mir, sie zurückzuholen?',
       'P|Und schreib dir alles ins Notizbuch auf, das Heft oben rechts. Dann kannst du später nachsehen, was du schon weißt.']}],
@@ -18,29 +18,30 @@ const RAEUME={
      'E|Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.',
      'P|Das war bestimmt der Mäusekönig! Behalte es, die andere Hälfte finden wir sicher.'],
     hinweise:['P|Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf?','P|Unter einem der Stände liegt etwas, das nicht dorthin gehört.','P|Der Stand rechts in der Mitte hat etwas verloren, sieh dort nach.']},
-   {id:'drehorgel',art:'hoeren',melodie:'marsch',x:67,y:66,cap:'Drehorgel',e:'🎶',lines:[
+   {id:'drehorgel',art:'hoeren',melodie:'marsch',flagge:'hat_gehoert',x:67,y:66,cap:'Drehorgel',e:'🎶',lines:[
      'E|Ein Mann dreht die Kurbel einer Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
      'E|Du schreibst dir die Noten auf, so gut du kannst.']},
-   {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte'}]},
+   {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',
+    hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Tipp auf den Wegweiser. Auf der Karte kennst du vielleicht ein Haus, in dem ich zu Hause bin.']}]},
 
  buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,
   weg:[[10,92],[70,92],[140,92]],
   eingaenge:{strasse:[16,92],tuer:[134,92]},
   orte:[
-   {id:'kalender',art:'ansehen',x:109,y:22,cap:'Kalender',
+   {id:'kalender',art:'ansehen',x:109,y:24,cap:'Kalender',
     reaktionen:[{id:'jahr',wissen:'jahr1892',
       verweis:['P|Hast du dir dazu nicht etwas aufgeschrieben? Vielleicht steht im Notizbuch die Lösung.'],
       lines:['E|Ein Wandkalender. Oben steht das Jahr: 1892.','P|Das merken wir uns!']}],
     sonst:[['E|Die Tage sind mit Bleistift durchgestrichen.'],['E|Ein ganz normaler Wandkalender.']]},
    {id:'bild',art:'ansehen',x:58,y:22,cap:'Gemälde',
-    reaktionen:[{id:'zar',wissen:'zar',lines:['E|Ein Gemälde: ein ernster Mann mit Uniform und Bart. Unter dem Bild steht: Zar von Russland.','E|Bis 1917 regierte in Russland ein Zar. Eine Zahl für ein Schloss steht hier nirgends.']}],
-    sonst:[['E|Der Zar schaut streng.'],['E|Auf dem Bild gibt es keine Zahlen.']]},
+    reaktionen:[{id:'zar',wissen:'zar',lines:['E|Ein Gemälde: ein ernster Mann in Uniform, mit Bart und vielen Orden.','P|Das ist der Zar! Bis 1917 regierte in Russland ein Zar.']}],
+    sonst:[['E|Der Zar schaut streng.'],['E|Die Orden auf seiner Uniform glänzen im Lampenlicht.']]},
    {id:'schublade',art:'raetsel',x:73,y:61,cap:'Schublade',gibt:'schluessel',klaert:['jahr1892'],
     raetsel:{code:'Das Zahlenschloss hat vier Stellen. Welche Zahl öffnet es?',ans:'1892',why:'P|Schau dir die Dinge im Raum genau an.'},
     nach:['E|Klick! In der Schublade liegt ein kleiner Schlüssel.'],
     hinweise:['P|Ein Zahlenschloss mit vier Stellen … wer sperrt so etwas ab?','P|Irgendwo hier hängt etwas, das uns sagt, in welchem Jahr wir sind.','P|Der Kalender an der Wand sieht aus, als hätte er etwas zu sagen.'],
     irre:{text:'P|Ich wette, die Zahl steht auf dem Gemälde an der Wand!',ort:'bild',gestaendnis:'P|Äh … da war keine Zahl. Das war nur ein kleiner Scherz. Fast.'}},
-   {id:'spieluhr',art:'hoeren',melodie:'walzer',x:48,y:53,cap:'Spieluhr',e:'🎶',lines:[
+   {id:'spieluhr',art:'hoeren',melodie:'walzer',flagge:'hat_gehoert',x:48,y:53,cap:'Spieluhr',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Spieluhr. Du ziehst sie auf, und eine Melodie zum Drehen erklingt.',
      'E|Du schreibst dir die Noten auf.']},
    {id:'papierkorb',art:'gegenstand',x:34,y:78,cap:'Papierkorb',gibt:'blatt_b',lines:['E|Im Papierkorb liegt die andere Hälfte des Notenblatts!'],
@@ -48,7 +49,7 @@ const RAEUME={
    {id:'tuer',art:'ausgang',x:148,y:52,cap:'Tür',darstellung:'tuer',ziel:['arbeitszimmer','tuer'],mit:'schluessel',
     sperrgrund:'P|Die Tür zu Tschaikowskis Arbeitszimmer ist abgeschlossen. Wir brauchen einen Schlüssel!',
     hinweise:['P|Eine Tür, die nicht aufgeht, wartet auf etwas.','P|Hier hilft dir etwas, das du im Büro gefunden hast.','P|Tippe den Schlüssel oben links in der Leiste an und dann die Tür.']},
-   {id:'strasse',art:'ausgang',x:10,y:40,cap:'Hinaus auf die Straße',darstellung:'tuer',ziel:['theater_aussen','tuer']}]},
+   {id:'strasse',art:'ausgang',x:10,y:40,cap:'Zur Straße',darstellung:'tuer',ziel:['theater_aussen','tuer']}]},
 
  arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,
   weg:[[22,92],[70,92],[128,92]],
@@ -58,14 +59,21 @@ const RAEUME={
     start:[{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['T|Schön, dass du da bist! Der Mäusekönig hat auch mein erstes Notenblatt zerrissen.'],optionen:[
-       {text:'Wer sind Sie eigentlich?',setzt:['t_gruss'],weiter:'leben'},
-       {text:'Ich habe unterwegs Melodien gehört.',setzt:['t_gruss'],weiter:'melodien'},
+       {text:'Wer sind Sie eigentlich?',nicht:['gelernt:lebenslauf'],setzt:['t_gruss'],weiter:'leben'},
+       {text:'Wie kam der Nussknacker zu Ihnen?',nicht:['gelernt:auftrag'],setzt:['t_gruss'],weiter:'auftrag'},
+       {text:'Ich habe unterwegs Melodien gehört.',braucht:['hat_gehoert'],setzt:['t_gruss'],weiter:'melodien'},
        {text:'Ich schaue mich noch um.',setzt:['t_gruss'],ende:true}]},
      wieder:{lines:['T|Da bist du ja wieder! Womit kann ich helfen?'],optionen:[
-       {text:'Wer sind Sie eigentlich?',weiter:'leben'},
-       {text:'Ich habe unterwegs Melodien gehört.',weiter:'melodien'},
+       {text:'Wer sind Sie eigentlich?',nicht:['gelernt:lebenslauf'],weiter:'leben'},
+       {text:'Wie kam der Nussknacker zu Ihnen?',nicht:['gelernt:auftrag'],weiter:'auftrag'},
+       {text:'Ich habe unterwegs Melodien gehört.',braucht:['hat_gehoert'],weiter:'melodien'},
        {text:'Ich schaue mich noch um.',ende:true}]},
-     leben:{lines:['T|Ich bin Peter Tschaikowski, ein russischer Komponist. Geboren wurde ich 1840 in Wotkinsk.','T|Als Kind bekam ich ein mechanisches Klavier, später lernte ich bei Anton Rubinstein. Berühmt sind meine Ballette Nussknacker und Schwanensee.'],wissen:'lebenslauf',optionen:[
+     leben:{lines:['T|Ich bin Peter Tschaikowski, ein russischer Komponist. Geboren wurde ich 1840 in Wotkinsk.','T|Als Kind hörte ich ein Orchestrion, eine große mechanische Orgel. Später lernte ich bei Anton Rubinstein.'],wissen:'lebenslauf',optionen:[
+       {text:'Und was haben Sie komponiert?',weiter:'werke'},
+       {text:'Danke, das merke ich mir.',weiter:'wieder'}]},
+     werke:{lines:['T|Ich schrieb Schwanensee und Dornröschen. Jetzt arbeite ich am Nussknacker.'],optionen:[
+       {text:'Danke!',weiter:'wieder'}]},
+     auftrag:{lines:['T|Der Leiter der Theater in Sankt Petersburg bat mich 1891 um ein neues Ballett. Es soll vom Nussknacker erzählen.','T|Ich schreibe die Musik, und im Mariinski-Theater wird dazu getanzt.'],wissen:'auftrag',optionen:[
        {text:'Danke, das merke ich mir.',weiter:'wieder'}]},
      melodien:{lines:['T|Melodien? Die liebe ich! Welche ist dir im Kopf geblieben?'],optionen:[
        {text:'Die von der Drehorgel auf dem Markt.',braucht:['gehoert:marsch'],nicht:['kennt:marsch'],setzt:['kennt:marsch'],weiter:'marsch'},
@@ -77,7 +85,7 @@ const RAEUME={
      zuckerfee:{lines:['T|Der Tanz der Zuckerfee! Es klingt, als würden kleine Glöckchen tanzen.'],optionen:[{text:'Danke!',weiter:'melodien'}]}}},
    {id:'klavier',art:'raetsel',x:130,y:66,cap:'Klavier',mit:'notenblatt',flagge:'klavier_gespielt',
     braucht:['gehoert:marsch','gehoert:walzer','gehoert:zuckerfee'],
-    sperrgrund:'T|Ich spiele dir gern etwas vor. Aber dafür brauche ich ein ganzes Notenblatt, und du solltest die Melodien der Stadt schon gehört haben.',
+    sperrgrund:'T|Ich würde dir gern etwas vorspielen. Aber noch ist die Zeit dafür nicht reif.',
     raetsel:{passt:'walzer',optionen:['marsch','walzer','zuckerfee'],why:'P|Vergleiche die Noten mit dem Klang. Summ die Melodie noch einmal und zähl mit, wie viele Schläge ein Takt hat!'},
     nach:['T|Richtig, das war der Blumenwalzer! Nun gehört das Blatt auf das Notenpult.'],
     hinweise:['P|Tschaikowski will dir etwas vorspielen. Aber womit?','P|Er braucht ein ganzes Blatt, und du solltest in der Stadt Melodien gehört haben.','P|Such die beiden Hälften des Blattes, hör dich auf dem Markt, im Büro und im Buchladen um und lege das Blatt dann auf das Klavier.']},
@@ -94,20 +102,21 @@ const RAEUME={
    {id:'regal',art:'ansehen',x:55,y:30,cap:'Bücherregal',
     reaktionen:[{id:'nuss',lines:['E|Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern.','E|Ein zweiter Nussknacker steht draußen im Schaufenster.']}],
     sonst:[['E|Bücher über Bücher. Hier könntest du Stunden verbringen.'],['E|Es riecht nach altem Papier.']]},
-   {id:'musikdose',art:'hoeren',melodie:'zuckerfee',x:143,y:24,cap:'Musikdose',e:'🎶',lines:[
+   {id:'musikdose',art:'hoeren',melodie:'zuckerfee',flagge:'hat_gehoert',x:143,y:24,cap:'Musikdose',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Musikdose. Du drehst an der Kurbel, und kleine Glöckchen spielen eine zarte Melodie.',
      'E|Du schreibst dir die Noten auf.']},
    {id:'buchhaendler',art:'gespraech',x:83,y:64,cap:'Buchhändler',
     start:[{wenn:['b_gruss'],knoten:'wieder'},{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['B|Willkommen in meinem Buchladen! Suchst du etwas Bestimmtes?'],optionen:[
-       {text:'Was ist das für ein Buch am Fenster?',setzt:['b_gruss'],weiter:'hoffmann'},
+       {text:'Was ist das für ein Buch am Fenster?',nicht:['gelernt:hoffmann'],setzt:['b_gruss'],weiter:'hoffmann'},
        {text:'Ich schaue mich nur um.',setzt:['b_gruss'],ende:true}]},
      wieder:{lines:['B|Schön, dass du wiederkommst! Was darf es sein?'],optionen:[
-       {text:'Erzähl mir von dem Buch am Fenster.',weiter:'hoffmann'},
+       {text:'Erzähl mir von dem Buch am Fenster.',nicht:['gelernt:hoffmann'],weiter:'hoffmann'},
+       {text:'Was hat das Märchen mit Tschaikowski zu tun?',braucht:['gelernt:hoffmann'],nicht:['gelernt:ballett'],weiter:'ballett'},
        {text:'Ich schaue mich nur um.',ende:true}]},
      hoffmann:{lines:['B|Das ist „Nussknacker und Mausekönig“ von E. T. A. Hoffmann, geschrieben 1816.','B|Ein Märchen über ein Mädchen, einen Nussknacker und einen Mäusekönig mit sieben Köpfen.'],wissen:'hoffmann',optionen:[
-       {text:'Und was hat das mit Tschaikowski zu tun?',weiter:'ballett'},
+       {text:'Und was hat das mit Tschaikowski zu tun?',nicht:['gelernt:ballett'],weiter:'ballett'},
        {text:'Danke!',weiter:'wieder'}]},
      ballett:{lines:['B|Herr Tschaikowski hat dazu ein Ballett komponiert. Es folgt der Fassung des Franzosen Alexandre Dumas.','B|Ein Ballett ist eine Geschichte, die auf der Bühne getanzt wird, begleitet von einem Orchester.'],wissen:'ballett',optionen:[
        {text:'Danke!',weiter:'wieder'}]}}},
@@ -119,9 +128,9 @@ const RAEUME={
   orte:[
    {id:'plakat',art:'ansehen',x:145,y:52,cap:'Plakat',
     reaktionen:[{id:'mariinski',wissen:'mariinski',lines:[
-      'E|Ein großes Plakat zeigt eine Tänzerin im weißen Tutu. Darunter steht: Mariinski-Theater, Sankt Petersburg.',
-      'E|Das Theater wurde 1860 eröffnet. Im Dezember 1892 wird hier zum ersten Mal der Nussknacker aufgeführt.']}],
-    sonst:[['E|Die Tänzerin auf dem Plakat steht auf den Zehenspitzen.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},
+      'E|Ein großes Plakat zeigt eine Tänzerin im weißen Tutu, die auf den Zehenspitzen tanzt.',
+      'P|Das ist das Mariinski-Theater, mein Zuhause! Es wurde 1860 eröffnet. Bald tanzen hier alle den Nussknacker zum ersten Mal.']}],
+    sonst:[['E|Die Tänzerin auf dem Plakat balanciert auf den Zehenspitzen.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},
    {id:'tuer',art:'ausgang',x:117,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['buero','strasse']},
    {id:'strasse',art:'ausgang',x:28,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte'}]},
 
@@ -140,7 +149,7 @@ const RAEUME={
 
 const KOMBI=[
  {a:'blatt_a',b:'blatt_b',ergibt:'notenblatt',lines:['E|Die beiden Hälften passen genau zusammen: ein ganzes Notenblatt!'],
-  hinweise:['P|Du hast zwei Papierhälften. Passen sie zusammen?','P|Tippe in der Leiste oben links die eine Hälfte an und dann die andere.','P|Tippe das halbe Blatt an und danach die andere Hälfte.']}
+  hinweise:['P|Zwei Stücke Papier, die nicht zufällig gerissen aussehen …','P|Tippe in der Leiste oben links die eine Hälfte an und dann die andere.','P|Tippe das halbe Blatt an und danach die andere Hälfte.']}
 ];
 
 const GEGENSTAENDE={
@@ -168,10 +177,11 @@ const KATALOG={
   zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'nk/zuckerfee',summen:'mel/zuckerfee-summen',takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}},
  wissen:{
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},
-  lebenslauf:{text:'Peter Tschaikowski wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist und schrieb die Ballette Nussknacker und Schwanensee.'},
+  lebenslauf:{text:'Peter Tschaikowski wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.'},
   hoffmann:{text:'Das Märchen „Nussknacker und Mausekönig“ schrieb E. T. A. Hoffmann im Jahr 1816.'},
   ballett:{text:'Ein Ballett ist ein Tanzstück auf der Bühne mit Orchestermusik. Das Ballett Der Nussknacker folgt der Fassung von Alexandre Dumas.'},
-  mariinski:{text:'Das Mariinski-Theater in Sankt Petersburg wurde 1860 eröffnet. Dort wurde der Nussknacker im Dezember 1892 zum ersten Mal aufgeführt.'},
+  mariinski:{text:'Das Mariinski-Theater in Sankt Petersburg wurde 1860 eröffnet. Dort wird der Nussknacker zum ersten Mal aufgeführt.'},
+  auftrag:{text:'Im Jahr 1891 bat der Leiter der kaiserlichen Theater in Sankt Petersburg Tschaikowski um das Ballett Der Nussknacker. Es wurde im Mariinski-Theater aufgeführt.'},
   zar:{text:'Bis 1917 wurde Russland von einem Zaren regiert.',zusatz:true},
   erzgebirge:{text:'Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt.',zusatz:true}},
  fragen:[
@@ -188,7 +198,7 @@ const KARTE={
   markt:{name:'Weihnachtsmarkt',x:34,y:73,einstieg:['markt','start']},
   theater:{name:'Mariinski-Theater',x:130,y:29,einstieg:['theater_aussen','strasse']},
   buchladen:{name:'Buchladen',x:80,y:75,einstieg:['buchladen_aussen','strasse']}},
- wege:[['markt','theater',[[52,58],[76,52],[100,44],[116,34]]],['markt','buchladen',[[47,84],[62,89],[74,88]]],['buchladen','theater',[[90,64],[98,57],[110,47],[119,37]]]],
+ wege:[['markt','theater',[[44,63],[56,56],[67,51],[76,55],[93,55],[101,50],[103,43],[111,36]]],['markt','buchladen',[[47,84],[62,89],[74,88]]],['buchladen','theater',[[93,81],[95,70],[96,62],[100,56],[102,49],[104,43],[112,36]]]],
  raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen'}
 };
 
