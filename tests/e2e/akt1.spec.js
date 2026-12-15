@@ -3420,7 +3420,9 @@ test.describe('Orte mit Tippfläche (A16a)', () => {
     expect(await strich()).toBe('none');
     await page.locator('#tipps').click();
     expect(await strich()).not.toBe('none');
-    await expect(page.locator('#flaechen .flaeche')).toHaveCount(2);
+    // je Rechteck eines sichtbaren Orts eine Fläche (seit K22 haben auch die Türen Flächen)
+    const soll = await page.evaluate(() => RAEUME[W.z.raum].orte.filter(o => WELT.sichtbar(W.z, o)).reduce((n, o) => n + (Array.isArray(o.flaeche) ? o.flaeche.length : 0), 0));
+    await expect(page.locator('#flaechen .flaeche')).toHaveCount(soll);
   });
 });
 
@@ -3430,7 +3432,8 @@ test.describe('Flächen der Ausgänge zur Stadt (A16a mit K19)', () => {
     test.setTimeout(180000);
     const fehler = ohneFehler(page);
     await mitStand(page, null);
-    const raeume = await page.evaluate(() => Object.keys(RAEUME).filter(r => RAEUME[r].orte.some(o => Array.isArray(o.flaeche))));
+    // die Ausgänge zur Stadt (ziel karte); Türen mit Fläche prüft der Abschnitt A19
+    const raeume = await page.evaluate(() => Object.keys(RAEUME).filter(r => RAEUME[r].orte.some(o => Array.isArray(o.flaeche) && o.ziel === 'karte')));
     expect(raeume.length, 'Räume mit Fläche').toBeGreaterThanOrEqual(3);
     for (const raum of raeume) {
       const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
@@ -3438,7 +3441,7 @@ test.describe('Flächen der Ausgänge zur Stadt (A16a mit K19)', () => {
       await page.locator('#weltgo').click();
       await page.locator('#sc').waitFor();
       await klickSchutzVorbei(page);
-      const { id, rechtecke } = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(x => Array.isArray(x.flaeche)); return { id: o.id, rechtecke: o.flaeche }; });
+      const { id, rechtecke } = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(x => Array.isArray(x.flaeche) && x.ziel === 'karte'); return { id: o.id, rechtecke: o.flaeche }; });
       // andere Orte gehen vor
       const anker = await page.evaluate(i => [...document.querySelectorAll('#spl [data-id]')].filter(g => g.dataset.id !== i).map(g => { const t = g.querySelector('.treffer').getBoundingClientRect(); return { id: g.dataset.id, x: t.left + t.width / 2, y: t.top + t.height / 2 }; }), id);
       for (const a of anker) expect(await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('[data-id]') && e.closest('[data-id]').dataset.id; }, [a.x, a.y]), `${raum}.${a.id}`).toBe(a.id);
