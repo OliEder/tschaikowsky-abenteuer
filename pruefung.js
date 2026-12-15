@@ -96,6 +96,7 @@ function pruefeZustand(o,fe){
       if(r.wissen!==undefined&&!text(r.wissen))m('wissen muss ein Text sein');
       if(r.immer!==undefined&&typeof r.immer!=='boolean')m('immer muss true oder false sein');
       if(r.spielt!==undefined&&!text(r.spielt))m('spielt muss die id einer Melodie sein'); // ob es sie gibt, prüft pruefeVerweise
+      if(r.akt_ende!==undefined&&!(Number.isInteger(r.akt_ende)&&r.akt_ende>=1))m('akt_ende muss eine ganze Zahl ab 1 sein');
       for(const n of['wenn','nicht'])if(r[n]!==undefined&&!(Array.isArray(r[n])&&r[n].every(text)))m(n+' muss eine Liste von Flaggen sein');
       if(r.verweis!==undefined){
         if(!text(r.wissen))m('verweis braucht wissen');
@@ -135,7 +136,8 @@ function pruefeGespraech(o,fe){
       if((a.weiter!==undefined)===(a.ende===true))ma('genau eines von weiter und ende:true');
       if(a.weiter!==undefined&&!hatK(a.weiter))ma('weiter nennt unbekannten Knoten '+a.weiter);
       for(const f of['braucht','nicht','setzt'])if(a[f]!==undefined&&!flaggen(a[f]))ma(f+' muss eine Liste von Flaggen sein');
-      if(a.gibt!==undefined&&!text(a.gibt))ma('gibt muss ein Text sein')});
+      if(a.gibt!==undefined&&!text(a.gibt))ma('gibt muss ein Text sein');
+      if(a.akt_ende!==undefined&&!(Number.isInteger(a.akt_ende)&&a.akt_ende>=1))ma('akt_ende muss eine ganze Zahl ab 1 sein')});
     if(!n.optionen.some(a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length))m('braucht eine Antwort ohne Bedingung')}
   if(o.gefuehrt===true){ // keine Sackgasse: von jedem Knoten führen Antworten ohne Bedingung zu einem gewollten Ende
     const offen=a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length,zumEnde=new Set();
@@ -255,8 +257,8 @@ function pruefeOrt(k,o){
         if(!(Array.isArray(x.hinweise)&&x.hinweise.length>=1&&x.hinweise.length<=3))m('braucht ein bis drei hinweise');else zl.push(...x.hinweise);
         for(const n of['wenn','nicht','hat','ohne'])if(x[n]!==undefined&&!flaggenListe(x[n]))m(n+' muss eine Liste sein')})}}
   if(o.nachFund!==undefined){ // Zeilen am Fund, wenn Gegenstände (hat) in der Tasche liegen und die Flaggen (wenn, nicht) passen; setzt Flaggen (zum Beispiel: nur einmal)
-    if(o.art!=='gegenstand')fe('nachFund nur bei gegenstand');
-    const ok=e=>obj(e)&&Array.isArray(e.lines)&&e.lines.length&&['hat','wenn','nicht','setzt'].every(n=>e[n]===undefined||flaggenListe(e[n]))&&['hat','wenn','nicht'].some(n=>Array.isArray(e[n])&&e[n].length);
+    if(!['gegenstand','raetsel'].includes(o.art))fe('nachFund nur bei gegenstand oder raetsel');
+    const ok=e=>obj(e)&&Array.isArray(e.lines)&&e.lines.length&&['hat','ohne','wenn','nicht','setzt'].every(n=>e[n]===undefined||flaggenListe(e[n]))&&['hat','wenn','nicht'].some(n=>Array.isArray(e[n])&&e[n].length);
     if(!(Array.isArray(o.nachFund)&&o.nachFund.length&&o.nachFund.every(ok)))fe('nachFund braucht lines und eine Bedingung (hat, wenn oder nicht)');
     else for(const e of o.nachFund)zl.push(...e.lines)}
   if(o.nimmt!==undefined){ // der Ort behält seinen Gegenstand (mit) beim ersten Benutzen
@@ -319,7 +321,7 @@ function pruefeVerweise(R,K,extra={}){
       else if(!liste(ziel.reaktionen).some(obj))f.push(k+': irre führt zu einem Ort ohne Reaktion '+o.irre.ort)}
     if(o.mit&&!gibt.has(o.mit))f.push(k+': unbekannter Gegenstand '+o.mit);
     if(obj(o.rat))for(const x of liste(o.rat.reihen).filter(obj))for(const g of[...liste(x.hat),...liste(x.ohne)])if(text(g)&&!gibt.has(g))f.push(k+': rat: unbekannter Gegenstand '+g);
-    for(const e of liste(o.nachFund).filter(obj))for(const g of liste(e.hat))if(text(g)&&!gibt.has(g))f.push(k+': nachFund: unbekannter Gegenstand '+g);
+    for(const e of liste(o.nachFund).filter(obj))for(const g of[...liste(e.hat),...liste(e.ohne)])if(text(g)&&!gibt.has(g))f.push(k+': nachFund: unbekannter Gegenstand '+g);
     if(obj(o.leitet)&&text(o.leitet.ort)&&text(o.leitet.knoten)){
       const g=liste(R[rid].orte).find(x=>obj(x)&&x.id===o.leitet.ort);
       if(!g)f.push(k+': leitet nennt unbekannten Ort '+o.leitet.ort);

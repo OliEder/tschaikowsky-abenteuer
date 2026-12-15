@@ -1518,7 +1518,7 @@ for(const[wer,aendere,meldung]of[
  ['Hinweis ohne Sprecher',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen[1].hinweise=['Such.']},'b.tsch: Zeile ohne gültigen Sprecher: Such.'],
  ['leuchtet unbekannt',R=>{R.b.orte.find(o=>o.id==='tsch').knoten.fund.leuchtet=['blitz']},'b.tsch: Knoten fund: leuchtet kennt nur pip, notizbuch und karte'],
  ['nachFund ohne Zeilen',R=>{R.a.orte[0].nachFund=[{hat:['stein'],lines:[]}]},'a.dose: nachFund braucht lines und eine Bedingung (hat, wenn oder nicht)'],
- ['nachFund an einem Ausgang',R=>{R.a.orte[1].nachFund=[{hat:['stein'],lines:['P|x']}]},'a.tuer: nachFund nur bei gegenstand'],
+ ['nachFund an einem Ausgang',R=>{R.a.orte[1].nachFund=[{hat:['stein'],lines:['P|x']}]},'a.tuer: nachFund nur bei gegenstand oder raetsel'],
  ['nachFund mit unbekanntem Gegenstand',R=>{R.a.orte[0].nachFund=[{hat:['nix'],lines:['P|x']}]},'a.dose: nachFund: unbekannter Gegenstand nix'],
 ])test('prüfen: '+wer,()=>{const R=ratW();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
 test('prüfen: ein Instrument darf einen Klang unter audio/instr/ haben',()=>{
@@ -1546,4 +1546,15 @@ test('wirksameFlaggen: abgelegt:<ort> eines Orts mit nimmt zählt; Suchlauf: ohn
   const R=welt();R.a.orte[1].nimmt=true;
   assert.ok(PRUEFUNG.wirksameFlaggen(R).has('abgelegt:a.tuer'));
   const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
+});
+
+/* ---- K24a ---- */
+for(const[wer,aendere,meldung]of[
+ ['akt_ende an einer Antwort als Text',R=>{R.b.orte.find(o=>o.id==='tsch').knoten.hallo.optionen[1].akt_ende='eins'},'b.tsch: Knoten hallo: Antwort Nr. 2: akt_ende muss eine ganze Zahl ab 1 sein'],
+ ['akt_ende an einer Reaktion als 0',R=>{R.b.orte.find(o=>o.id==='klavier').reaktionen[1].akt_ende=0},'b.klavier: Reaktion pult: akt_ende muss eine ganze Zahl ab 1 sein'],
+ ['nachFund ohne mit unbekanntem Gegenstand',R=>{R.a.orte[0].nachFund=[{hat:['schluessel'],ohne:['nix'],lines:['P|x']}]},'a.dose: nachFund: unbekannter Gegenstand nix'],
+])test('prüfen: '+wer,()=>{const R=pultWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
+test('prüfen: nachFund an einem Rätsel ist gültig',()=>{
+  const R=pultWelt();R.b.orte.find(o=>o.id==='raetsel').nachFund=[{hat:['schluessel'],ohne:['stein'],lines:['P|x']}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),[]);
 });

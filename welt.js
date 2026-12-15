@@ -61,7 +61,8 @@
    Blätter aus Stücken (Kombination mit stuecke): kombinieren öffnet das Zusammensetzen (zusammensetzen:<id>), zusammensetzen(z,K,id,lage) prüft Reihenfolge und Drehung
    (lageRichtig), auslage liefert eine nie gelöste Ausgangslage, loesung die richtige Lage (für Tests und den Suchlauf, der das Zusammensetzen als einen Zug zählt).
    gegenstand(z,G,K,KAT,id): die Ansicht eines Gegenstands aus der Leiste (Sätze, Noten eines Stücks oder Blatts, Summen nach dem Zeigen).
-   Gegenstand-Ort mit nachFund:[{hat,lines}]: Liegen nach dem Fund alle Gegenstände aus hat in der Tasche, kommen lines an die Zeilen des Funds (zweites Stück eines Blatts).
+   Gegenstand- oder Rätsel-Ort mit nachFund:[{hat,ohne,wenn,nicht,setzt,lines}]: Passen nach dem Fund Tasche und Flaggen, kommen lines an die Zeilen des Funds
+   (zweites Stück eines Blatts, erste Erklärung der Tasche). Eine Antwort oder Reaktion mit akt_ende:<n> meldet es im Ergebnis (Ende eines Akts).
    Ein Versteck, das ein Instrument schenkt, meldet beim ersten Fund zeigt:'notizbuch:instrumente' (die Ansicht zeigt das Notizbuch dort oder lässt den Knopf leuchten).
    Ein Gesprächsknoten mit leuchtet:['pip'|'notizbuch'|'karte'] meldet es in knoten (die Ansicht lässt diese Knöpfe einmal aufleuchten). Rat eines Gesprächspartners: ratGeben.
    Hand und Tasche (K23): z.hand, nimm, zurueck, ausloesen benutzt die Hand; nimmt:true behält den Gegenstand; taschenInhalt und notenblaetter für die Ansicht.
@@ -112,6 +113,12 @@ const WELT=(()=>{
     return raum===undefined?Object.keys(L).flatMap(liste):[...liste('allgemein'),...(raum==='allgemein'?[]:liste(raum))]};
   const zeilenLeer=(L,raum)=>vorrat(L,raum).flat();
 
+  /* Zeilen nach einem Fund (Gegenstand oder gelöstes Rätsel): nachFund:[{hat,ohne,wenn,nicht,setzt,lines}] hängt lines an, wenn nach dem Fund alle Gegenstände
+     aus hat und keiner aus ohne in der Tasche liegen und die Flaggen passen; setzt Flaggen (zum Beispiel: nur einmal). Gibt die Zeilen der Daten zurück, wenn nichts dazukommt. */
+  function mitNachFund(z,o,lines){
+    const dazu=[];
+    for(const e of Array.isArray(o.nachFund)?o.nachFund:[])if(einfach(e)&&gilt(z,e)&&(e.hat||[]).every(g=>z.tasche.includes(g))&&!(e.ohne||[]).some(g=>z.tasche.includes(g))){dazu.push(...(e.lines||[]));for(const f of e.setzt||[])z.flaggen[f]=true}
+    return dazu.length?[...lines,...dazu]:lines}
   /* Wirkungen eines erfolgreich ausgelösten Orts */
   function wirkung(z,raum,o){
     if(o.gibt&&!z.erledigt[key(raum,o.id)]&&!z.tasche.includes(o.gibt))z.tasche.push(o.gibt);
@@ -142,7 +149,7 @@ const WELT=(()=>{
     const k=key(raum,o.id),art=o.art==='figur'?'figur':'ansehen',gelernt=r=>z.flaggen['gelernt:'+r.wissen];
     const da=(Array.isArray(o.reaktionen)?o.reaktionen:[]).filter(r=>einfach(r)&&gilt(z,r));
     if(!Array.isArray(z.gesehen[k]))z.gesehen[k]=[];
-    const g=z.gesehen[k],zeige=r=>{if(!g.includes(r.id))g.push(r.id);const a=antwort(art,r.lines,r.id,r.wissen||null);if(r.spielt)a.spielt=r.spielt;return a};
+    const g=z.gesehen[k],zeige=r=>{if(!g.includes(r.id))g.push(r.id);const a=antwort(art,r.lines,r.id,r.wissen||null);if(r.spielt)a.spielt=r.spielt;if(Number.isInteger(r.akt_ende))a.akt_ende=r.akt_ende;return a};
     const offen=da.find(r=>r.wissen&&!gelernt(r));
     if(offen)return zeige(offen);
     const wartet=da.find(r=>r.wissen&&r.verweis&&gelernt(r)&&!z.flaggen['geklaert:'+r.wissen]);
@@ -169,7 +176,7 @@ const WELT=(()=>{
     const k=keyAntwort(z.raum,id,kid,i);
     if(a.gibt&&!z.erledigt[k]&&!z.tasche.includes(a.gibt)){z.tasche.push(a.gibt);neuGetan(z,'f:'+a.gibt)}
     if(a.gibt)z.erledigt[k]=true;
-    return{ok:true,weiter:a.weiter||null,ende:!!a.ende}}
+    return{ok:true,weiter:a.weiter||null,ende:!!a.ende,...(Number.isInteger(a.akt_ende)?{akt_ende:a.akt_ende}:{})}} // akt_ende: hier endet ein Akt (die Ansicht zeigt den Abschluss)
   /* Das Kind hat das Wissen bis zum Ende gelesen (die Ansicht ruft das nach der letzten Zeile auf). */
   const gelesen=(z,wissen)=>{z.flaggen['gelernt:'+wissen]=true;neuGetan(z,'w:'+wissen)};
   /* Zähler im Spielstand (zaehler); fehlende oder kaputte Werte beginnen bei 0 */
@@ -253,10 +260,8 @@ const WELT=(()=>{
       case 'hoeren':{const erstmals=!z.flaggen['gehoert:'+o.melodie];wirkung(z,raum,o);return{art:'hoeren',melodie:o.melodie,erstmals,lines:erstmals?(o.lines||[]):[]}}
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
-        wirkung(z,raum,o);{
-        const dazu=[]; // z. B. Pip beim zweiten Stück eines Blatts oder beim ersten Fund überhaupt (nicht, setzt)
-        for(const e of Array.isArray(o.nachFund)?o.nachFund:[])if(einfach(e)&&gilt(z,e)&&(e.hat||[]).every(g=>z.tasche.includes(g))){dazu.push(...(e.lines||[]));for(const f of e.setzt||[])z.flaggen[f]=true}
-        return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:dazu.length?[...(o.lines||[]),...dazu]:o.lines||[]}}
+        wirkung(z,raum,o);
+        return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:mitNachFund(z,o,o.lines||[])};
       case 'versteck':{
         merke(z);
         const l=einfach(o.lohn)?o.lohn:{},nf='nuss:'+raum,neu=!z.flaggen[nf],offen=l.art!=='instrument'&&!z.flaggen['gelernt:'+l.id];
@@ -278,7 +283,7 @@ const WELT=(()=>{
     if(o.art!=='raetsel'||z.erledigt[key(z.raum,id)]||(q.benennen&&!z.flaggen['kennt:'+q.benennen]))return{art:'geloest',gibt:null,blatt:null,lines:[],wissen:null};
     const tasche=z.tasche.slice(),blaetter=z.blaetter.slice();
     wirkung(z,z.raum,o);funde(z,tasche,blaetter);
-    return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.nach||[],wissen:q.wissen||null}}
+    return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:mitNachFund(z,o,o.nach||[]),wissen:q.wissen||null}}
 
   /* Notenpult (Rätsel benennen): pult beschreibt die Schritte für die Ansicht, benenne wertet eine Antwort aus. KAT ist der Katalog (Namen, Noten, Klänge). */
   const pultOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.benennen?o:null};

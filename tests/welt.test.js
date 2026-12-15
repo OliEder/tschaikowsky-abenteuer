@@ -1564,3 +1564,21 @@ test('notenblaetter: jedes gefundene Blatt mit seinem Ort (Stücke, Tasche, Pult
   assert.deepEqual(b.wo,{art:'pult',raum:'b',ort:'pult'});assert.equal(b.summen,'walzer','am Pult und im Notizbuch weiter summen');assert.equal(b.benannt,false);
   z.blaetter=['p1'];assert.equal(WELT.notenblaetter(z,R,KS,K,G)[0].benannt,true);
 });
+
+/* ---- K24a: nachFund mit ohne und an Rätseln, Ende eines Akts ---- */
+test('nachFund: ohne (diese Gegenstände nicht in der Tasche) und auch beim Lösen eines Rätsels',()=>{
+  const R=welt(),r=R.b.orte[1];r.nachFund=[{hat:['schluessel'],ohne:['plan'],lines:['P|Zwei!']},{hat:['schluessel','plan'],lines:['P|Alle!']}];
+  let z=WELT.neu(R,START);z.raum='b';z.tasche=['schluessel'];
+  assert.deepEqual(WELT.geloest(z,R,'raetsel').lines,['E|Klick.','P|Zwei!']);
+  z=WELT.neu(R,START);z.raum='b';z.tasche=['schluessel','plan'];assert.deepEqual(WELT.geloest(z,R,'raetsel').lines,['E|Klick.','P|Alle!']);
+  z=WELT.neu(R,START);z.raum='b';assert.deepEqual(WELT.geloest(z,R,'raetsel').lines,['E|Klick.']);
+  assert.deepEqual(r.nach,['E|Klick.'],'die Daten bleiben unverändert');
+});
+test('akt_ende: eine Antwort und eine Reaktion können das Ende eines Akts melden',()=>{
+  const R=pultWelt(),t=R.b.orte.find(o=>o.id==='tsch');t.knoten.hallo.optionen[1].akt_ende=1;
+  R.b.orte.find(o=>o.id==='klavier').reaktionen[1].akt_ende=1;
+  const z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.waehle(z,R,'tsch','hallo',1),{ok:true,weiter:null,ende:true,akt_ende:1});
+  assert.deepEqual(WELT.waehle(z,R,'tsch','fund',0).akt_ende,undefined);
+  assert.equal(WELT.ausloesen(z,R,'klavier',null,()=>0).akt_ende,1);
+});
