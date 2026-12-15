@@ -196,3 +196,44 @@ for (const [name, groesse] of Object.entries({ 'groß': [1100, 700], ...GROESSEN
     expect(n).toBeGreaterThan(0);
   });
 }
+
+/* Notenpult, Ansicht und Zusammensetzen (A17) auf dem Telefon: nichts verdeckt oder abgeschnitten, Ziele ab 44 px, Notenbild ganz im Bild */
+const allesImBild = (page, sel) => page.evaluate(([s, w, h]) => {
+  const r = e => e.getBoundingClientRect(), root = document.querySelector(s);
+  const knoepfe = [...root.querySelectorAll('button')].filter(b => b.offsetParent && getComputedStyle(b).visibility !== 'hidden');
+  return { knoepfe: knoepfe.map(b => ({ t: (b.getAttribute('aria-label') || b.textContent).slice(0, 24), ...JSON.parse(JSON.stringify(r(b))) })),
+    bilder: [...root.querySelectorAll('svg.noten')].map(x => JSON.parse(JSON.stringify(r(x)))), scrollDoc: document.documentElement.scrollHeight - innerHeight, w, h };
+}, [sel, page.viewportSize().width, page.viewportSize().height]);
+for (const [name, groesse] of Object.entries({ 'iPhone 13 quer': [750, 342], 'iPhone 13 hoch': [390, 664], 'iPhone SE hoch': [320, 568] })) {
+  test(`${name}: Notenpult, Ansicht und Zusammensetzen passen, Ziele mindestens 44 px`, async ({ page }) => {
+    const fehler = []; page.on('pageerror', e => fehler.push(e.message));
+    await page.setViewportSize({ width: groesse[0], height: groesse[1] });
+    await page.goto('/index.html');
+    const k = await page.evaluate(() => KOMBI.find(x => x.stuecke));
+    await starte(page, groesse, STAND('arbeitszimmer', [30, 92], { blatt_ganz: true, tsch_blatt1: true, zehn_uhr: true, 'kennt:marsch': true, 'gehoert:marsch': true }));
+    await page.evaluate(t => { W.z.tasche = [...W.z.tasche, ...t]; zeichneLeiste(); }, ['notenblatt', ...k.stuecke.map(s => s.gegenstand)]);
+    const pruefe = async (sel, wann) => {
+      const m = await allesImBild(page, sel);
+      expect(m.scrollDoc, wann).toBeLessThanOrEqual(0);
+      for (const b of m.knoepfe) { expect(Math.min(b.width, b.height), `${wann}: ${b.t}`).toBeGreaterThanOrEqual(44); expect(b.right, `${wann}: ${b.t}`).toBeLessThanOrEqual(m.w + .5); expect(b.left).toBeGreaterThanOrEqual(-.5); }
+      for (const x of m.bilder) { expect(x.left, wann).toBeGreaterThanOrEqual(-.5); expect(x.right, wann).toBeLessThanOrEqual(m.w + .5); expect(x.height, wann).toBeGreaterThanOrEqual(40); }
+    };
+    // Pult
+    await page.locator('#spl [data-id="notenpult"] .treffer').click();
+    await page.locator('#p .pult').waitFor();
+    await pruefe('#p', 'Pult');
+    await page.locator('#zurueck').click();
+    // Ansicht eines Stücks
+    await page.waitForTimeout(450);
+    await page.locator(`#inv [data-g="${k.stuecke[0].gegenstand}"]`).click();
+    await page.locator('.ov2.ansicht').waitFor();
+    await pruefe('.ov2.ansicht', 'Ansicht');
+    // Zusammensetzen
+    await page.locator('.ov2.ansicht [data-a="legen"]').click();
+    await page.locator('.ov2.legen').waitFor();
+    await pruefe('.ov2.legen', 'Zusammensetzen');
+    const box = await page.locator('.ov2.legen .mbox').boundingBox();
+    expect(box.y + box.height).toBeLessThanOrEqual(groesse[1] + 1);
+    expect(fehler).toEqual([]);
+  });
+}

@@ -344,6 +344,30 @@ async function nimm(page, g) {
   if (await k.count()) await k.click();
   await expect(page.locator(`#inv [data-g="${g}"]`)).toHaveAttribute('aria-pressed', 'true');
 }
+/* Ein Blatt aus Stücken zusammensetzen (A17c): Ansicht eines Stücks öffnen, „Zusammensetzen“, dann mit der Tastatur in die Lage der Lösung bringen (WELT.loesung) */
+async function legeZusammen(page, blatt) {
+  const g = await page.evaluate(id => KOMBI.find(k => k.id === id).stuecke.map(s => s.gegenstand).find(x => W.z.tasche.includes(x)), blatt);
+  await page.locator(`#inv [data-g="${g}"]`).click();
+  await page.locator('.ov2.ansicht [data-a="legen"]').click();
+  await page.locator('.ov2.legen').waitFor();
+  const ziel = await page.evaluate(id => WELT.loesung(KOMBI, id), blatt);
+  for (let i = 0; i < ziel.length && (await page.locator('.ov2.legen').count()); i++) {
+    // das Stück, das an Platz i gehört, mit Pfeil links dorthin schieben
+    for (let n = 0; n < ziel.length; n++) {
+      const da = await page.locator('.ov2.legen .stueck').evaluateAll(l => l.map(b => b.getAttribute('aria-label')));
+      const name = await page.evaluate(g => GEGENSTAENDE[g].name, ziel[i].gegenstand);
+      const j = da.findIndex(t => t.startsWith(name + ','));
+      if (j <= i) break;
+      await page.locator(`.ov2.legen .stueck[data-i="${j}"]`).focus();
+      await page.keyboard.press('ArrowLeft');
+    }
+  }
+  for (let i = 0; i < ziel.length && (await page.locator('.ov2.legen').count()); i++) {
+    const b = page.locator(`.ov2.legen .stueck[data-i="${i}"]`);
+    if (await b.count() && (await b.getAttribute('data-dreh')) !== '0') { await b.focus(); await page.keyboard.press('r'); }
+  }
+  await expect(page.locator('.ov2.legen')).toHaveCount(0, { timeout: 5000 });
+}
 const marktStand = (zusatz = {}) => stand({ raum: 'markt', pos: [60, 88], ...zusatz });
 
 test.describe('Markt: Zustand, Wissen und Hören', () => {
@@ -2904,10 +2928,9 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
     await steigt('Ort angetippt');
     await spricht(page);
     await steigt('Wissen gelesen');
-    await page.locator('#inv [data-g="blatt_a"]').click();
-    await page.locator('#inv [data-g="blatt_b"]').click();
+    await legeZusammen(page, await page.evaluate(() => KOMBI.find(k => k.stuecke).id));
     await spricht(page);
-    await steigt('Kombination');
+    await steigt('Zusammensetzen');
     await ort(page, 'strasse').click();
     await expect(titel(page)).toContainText('Foyer');
     await steigt('Raumwechsel');
@@ -3104,6 +3127,7 @@ async function aufraeumen(page) {
 /* Spielt die Antwort auf ein Antippen zu Ende: Sprechblasen, Gespräche (jede Antwort einmal, zuletzt die letzte), Rätsel (Lösung aus den Daten) */
 async function spieleAus(page, D, o, gewaehlt) {
   for (let i = 0; i < 400; i++) {
+    if (await page.locator('#p .pult').count()) { await amPultSpielen(page, D, o.id); continue; }
     if (await page.locator('.world.raetsel').count()) {
       const q = o.raetsel;
       if (await page.locator('#nx').count()) { await page.locator('#nx').click(); continue; } // nach „Richtig!“
@@ -3139,7 +3163,7 @@ async function spieleAus(page, D, o, gewaehlt) {
 async function geheNach(page, D, ziel) {
   for (const s of raumWeg(D, (await zustand(page)).raum, ziel)) {
     const z = await zustand(page);
-    if (s.mit && z.tasche.includes(s.mit) && z.sel !== s.mit) await page.locator(`#inv [data-g="${s.mit}"]`).click();
+    if (s.mit && z.tasche.includes(s.mit) && z.sel !== s.mit) await nimm(page, s.mit);
     await ort(page, s.ort).click();
     if (s.station) {
       await karte(page).waitFor();
@@ -3157,7 +3181,8 @@ async function erkunde(page, D, gewaehlt) {
     const z = await zustand(page), k = raum + '.' + o.id;
     if (z.raum !== raum || !(await ort(page, o.id).count())) continue;
     if ((o.art === 'gegenstand' || o.art === 'raetsel') && z.erledigt[k]) continue;
-    if (o.mit && z.tasche.includes(o.mit) && !z.erledigt[k] && z.sel !== o.mit) await page.locator(`#inv [data-g="${o.mit}"]`).click();
+    if (D.ueberspringe === k) continue; // dieser Ort kommt erst später (Durchspiel: erst „Ich weiß es noch nicht“ am Pult)
+    if (o.mit && z.tasche.includes(o.mit) && !z.erledigt[k] && z.sel !== o.mit) await nimm(page, o.mit);
     await ort(page, o.id).click();
     await spieleAus(page, D, o, gewaehlt);
   }
@@ -3165,13 +3190,29 @@ async function erkunde(page, D, gewaehlt) {
 /* Fügt zusammen, was laut KOMBI zusammengehört und in der Tasche liegt */
 async function kombiniere(page, D) {
   for (const k of D.K) {
-    const z = await zustand(page);
-    if (!z.tasche.includes(k.a) || !z.tasche.includes(k.b)) continue;
-    await page.locator(`#inv [data-g="${k.a}"]`).click();
-    await page.locator(`#inv [data-g="${k.b}"]`).click();
+    const z = await zustand(page), teile = k.stuecke ? k.stuecke.map(s => s.gegenstand) : [k.a, k.b];
+    if (!teile.every(t => z.tasche.includes(t))) continue;
+    if (k.stuecke) await legeZusammen(page, k.id); // ansehen, zusammensetzen
+    else { await nimm(page, k.a); await page.locator(`#inv [data-g="${k.b}"]`).click(); }
     await aufraeumen(page);
-    expect((await zustand(page)).tasche, 'Kombination ' + k.a + '+' + k.b).toContain(k.ergibt);
+    expect((await zustand(page)).tasche, 'Kombination ' + teile.join('+')).toContain(k.ergibt);
+    if (D.log) D.log.push('zusammengesetzt');
   }
+}
+/* Am Notenpult wie ein Kind: summen, vorspielen lassen, dann die Frage. Kennt es den Namen, nennt es ihn; sonst einmal ein anderes bekanntes Stück
+   (Vergleich), dann „Ich weiß es noch nicht“. Alles aus den Daten (WELT.pult). */
+async function amPultSpielen(page, D, id) {
+  const q = D.R[(await zustand(page)).raum].orte.find(x => x.id === id).raetsel;
+  await pultWeiter(page);
+  await page.locator('[data-p="summen"]').click(); D.log.push('summen');
+  await page.locator('[data-p="weiter"]').click(); await pultWeiter(page); D.log.push('vorspielen');
+  await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page);
+  const ids = await page.locator('#pknoepfe [data-p]').evaluateAll(l => l.map(b => b.dataset.p));
+  if (ids.includes(q.benennen)) { await page.locator(`[data-p="${q.benennen}"]`).click(); D.log.push('richtig'); await pultWeiter(page); return; }
+  const anders = ids.find(x => x !== 'nochmal' && x !== 'spaeter');
+  if (anders && !D.log.includes('falsch')) { await page.locator(`[data-p="${anders}"]`).click(); D.log.push('falsch'); await pultWeiter(page); await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page); }
+  await page.locator('[data-p="spaeter"]').click(); D.log.push('spaeter'); await pultWeiter(page);
+  await expect(page.locator('#p .pult')).toHaveCount(0);
 }
 
 test.describe('Durchspiel und alle Räume (A10)', () => {
@@ -3186,6 +3227,11 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
     const tor = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(x => x.art === 'ausgang' && Array.isArray(x.ziel) && x.ziel[0] === 'buero'); return o ? WELT.ausloesen(WELT.klon(W.z), RAEUME, o.id).art : null; });
     if (tor) expect(tor, 'Büro vor dem Markt').toBe('gesperrt');
     const D = await spielDaten(page), gewaehlt = new Set(), besucht = [];
+    D.log = [];
+    // der Ort, an dem das Kind den Namen des Stücks auf dem Pult erfährt (nennt), kommt erst nach „Ich weiß es noch nicht“
+    const pultMel = Object.values(D.R).flatMap(r => r.orte).find(o => o.raetsel && o.raetsel.benennen).raetsel.benennen;
+    const namensOrt = Object.entries(D.R).flatMap(([r, x]) => x.orte.map(o => [r, o])).find(([, o]) => o.art === 'hoeren' && o.nennt && o.melodie === pultMel);
+    D.ueberspringe = namensOrt[0] + '.' + namensOrt[1].id;
     const reihe = ['markt', 'buchladen_aussen', 'buchladen', 'theater_aussen', 'foyer', 'buero', 'arbeitszimmer'];
     for (const r of reihe) expect(D.R[r], r).toBeTruthy();
     for (let runde = 0; runde < 2 && !(await page.evaluate(() => ZIEL(W.z))); runde++) {
@@ -3197,6 +3243,7 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
         await erkunde(page, D, gewaehlt);
         await kombiniere(page, D);
       }
+      if (D.log.includes('spaeter')) D.ueberspringe = null; // jetzt darf das Kind den Namen erfahren
     }
     expect(await page.evaluate(() => ZIEL(W.z)), 'Ziel erreicht; besucht: ' + besucht.join(' → ')).toBe(true);
     await aufraeumen(page); // die Schlusszeilen
@@ -3205,6 +3252,9 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
     expect(s.blaetter.length).toBeGreaterThan(0);
     for (const m of Object.keys(D.mel)) expect(s.flaggen['gehoert:' + m], m).toBe(true);
     expect(besucht.indexOf('markt')).toBeLessThan(besucht.indexOf('buero'));
+    // der neue Weg (K20, A17): zusammensetzen, am Pult summen und vorspielen, erst „noch nicht“ (mit Vergleich), dann richtig
+    const L = D.log.join(' ');
+    expect(L, L).toMatch(/zusammengesetzt.*summen.*vorspielen.*falsch.*spaeter.*summen.*vorspielen.*richtig/);
     expect(fehler).toEqual([]);
   });
 
@@ -3927,5 +3977,155 @@ test.describe('Gegenstände ansehen (A17b)', () => {
     await talk(page).waitFor();
     await page.locator('#inv [data-g="schluessel"]').click();
     await expect(ansicht(page)).toHaveCount(0);
+  });
+});
+
+/* ---------- Notenblatt zusammensetzen (A17c) ---------- */
+test.describe('Notenblatt zusammensetzen (A17c)', () => {
+  const legen = page => page.locator('.ov2.legen');
+  const stuecke = page => legen(page).locator('.stueck');
+  /* Lage aus dem Bild ablesen: Gegenstand (über den Namen in der Beschriftung) und Drehung je Platz */
+  const lageImBild = page => page.evaluate(() => [...document.querySelectorAll('.ov2.legen .stueck')].map(b => ({ gegenstand: Object.keys(GEGENSTAENDE).find(g => b.getAttribute('aria-label').startsWith(GEGENSTAENDE[g].name + ',')), drehung: +b.dataset.dreh })));
+  async function starte(page, zufallswert) {
+    if (zufallswert !== undefined) await page.addInitScript(w => { Math.random = () => w; }, zufallswert);
+    await page.goto('/index.html');
+    const k = await page.evaluate(() => KOMBI.find(x => x.stuecke));
+    await page.evaluate(([w]) => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: w })); }, [stand({ tasche: ['karte', ...k.stuecke.map(s => s.gegenstand)], flaggen: { ...ANFANG, zehn_uhr: true } })]);
+    await page.reload();
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.waitForTimeout(450);
+    return k;
+  }
+  async function oeffne(page, k) {
+    await page.locator(`#inv [data-g="${k.stuecke[0].gegenstand}"]`).click();
+    await page.locator('.ov2.ansicht [data-a="legen"]').click();
+    await legen(page).waitFor();
+  }
+  const geloest = async (page, k) => { await expect(legen(page)).toHaveCount(0, { timeout: 5000 }); const s = await gespeichert(page); expect(s.tasche).toContain(k.ergibt); for (const t of k.stuecke) expect(s.tasche).not.toContain(t.gegenstand); expect(s.flaggen[k.flagge]).toBe(true); };
+
+  test('der Tisch: alle Stücke durcheinander (nie gelöst), beschriftet mit Platz und Lage, Notenbild je Stück; die Ansicht bietet es nur mit mehr als einem Stück an', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const k = await starte(page);
+    await oeffne(page, k);
+    await expect(legen(page)).toHaveAttribute('role', 'dialog');
+    await expect(page.locator('.play')).toHaveAttribute('inert', '');
+    await expect(stuecke(page)).toHaveCount(k.stuecke.length);
+    const lage = await lageImBild(page);
+    expect(await page.evaluate(([id, l]) => WELT.lageRichtig(KOMBI, id, l), [k.id, lage])).toBe(false);
+    for (let i = 0; i < k.stuecke.length; i++) {
+      const t = await stuecke(page).nth(i).getAttribute('aria-label');
+      expect(t).toContain(`Platz ${i + 1} von ${k.stuecke.length}`);
+      expect(t).toMatch(/steht (auf dem Kopf|richtig herum)/);
+      await expect(stuecke(page).nth(i).locator('svg.noten')).toHaveCount(1);
+      const b = await stuecke(page).nth(i).boundingBox(); expect(b.height).toBeGreaterThanOrEqual(44);
+      const d = await legen(page).locator(`.dreh[data-d="${i}"]`).boundingBox(); expect(d.height).toBeGreaterThanOrEqual(44);
+    }
+    await page.keyboard.press('Escape');
+    await expect(legen(page)).toHaveCount(0);
+    // mit nur einem Stück kein „Zusammensetzen“
+    await page.evaluate(g => { W.z.tasche = W.z.tasche.filter(x => x !== g); zeichneLeiste(); }, k.stuecke[1].gegenstand);
+    await page.locator(`#inv [data-g="${k.stuecke[0].gegenstand}"]`).click();
+    await expect(page.locator('.ov2.ansicht [data-a="legen"]')).toHaveCount(0);
+    expect(fehler).toEqual([]);
+  });
+
+  test('mit der Tastatur: Pfeile verschieben, R dreht; passt die Lage, fügen sich die Stücke zusammen und das ganze Blatt liegt in der Leiste', async ({ page }) => {
+    const k = await starte(page);
+    await oeffne(page, k);
+    await expect(stuecke(page).first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await legeZusammen(page, k.id);
+    await geloest(page, k);
+    await talk(page).waitFor(); // das Lob
+    await expect(sagt(page)).toContainText(text(k.lines[0]));
+    await spricht(page);
+    await expect(page.locator(`#inv [data-g="${k.ergibt}"]`)).toBeFocused();
+  });
+
+  test('mit Antippen: Stück wählen, dann den anderen Platz; Drehen mit dem Knopf', async ({ page }) => {
+    const k = await starte(page, 0.1);
+    await oeffne(page, k);
+    const ziel = await page.evaluate(id => WELT.loesung(KOMBI, id), k.id);
+    let lage = await lageImBild(page);
+    if (lage[0].gegenstand !== ziel[0].gegenstand) {
+      await stuecke(page).nth(0).click();
+      await expect(stuecke(page).nth(0)).toHaveAttribute('aria-pressed', 'true');
+      await stuecke(page).nth(1).click();
+      lage = await lageImBild(page);
+      expect(lage[0].gegenstand).toBe(ziel[0].gegenstand);
+    }
+    for (let i = 0; i < lage.length; i++) if (lage[i].drehung && (await legen(page).count())) await legen(page).locator(`.dreh[data-d="${i}"]`).click();
+    await geloest(page, k);
+  });
+
+  test('mit Ziehen (Zeiger): ein Stück auf den anderen Platz ziehen tauscht beide', async ({ page }) => {
+    const k = await starte(page, 0.1);
+    await oeffne(page, k);
+    const vorher = await lageImBild(page);
+    const a = await stuecke(page).nth(0).boundingBox(), b = await legen(page).locator('.platz').nth(1).boundingBox();
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(a.x + a.width / 2 + 20, a.y + a.height / 2, { steps: 3 });
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 5 });
+    await page.mouse.up();
+    const nachher = await lageImBild(page);
+    if (await legen(page).count()) {
+      expect(nachher[0]).toEqual(vorher[1]);
+      expect(nachher[1]).toEqual(vorher[0]);
+    } else await geloest(page, k); // der Tausch hat schon gelöst
+  });
+
+  test('alle acht Lagen: nur die richtige fügt zusammen, keine andere tut etwas', async ({ page }) => {
+    for (const w of [0.1, 0.6, 0.9]) {
+      const k = await starte(page, w);
+      expect(k.stuecke.length).toBe(2); // Blatt 1 hat zwei Stücke: 2 Reihenfolgen × 4 Drehungen
+      await oeffne(page, k);
+      const gesehen = new Set();
+      // Gray-Folge: abwechselnd Stück 1 drehen, Stück 2 drehen, tauschen; nach jedem Zug: offen, solange die Lage nicht richtig ist
+      const zuege = ['d0', 'd1', 'd0', 't', 'd0', 'd1', 'd0', 't'];
+      let geloestBei = -1;
+      for (let z = 0; z <= zuege.length; z++) {
+        if (!(await legen(page).count()) || await legen(page).locator('.tisch.gefuegt').count()) { geloestBei = z; break; } // gelöst: die Stücke fügen sich, dann schließt das Fenster
+        const l = await lageImBild(page);
+        gesehen.add(JSON.stringify(l));
+        expect(await page.evaluate(([id, x]) => WELT.lageRichtig(KOMBI, id, x), [k.id, l]), JSON.stringify(l)).toBe(false);
+        expect((await gespeichert(page)).tasche).not.toContain(k.ergibt);
+        if (z === zuege.length) break;
+        const m = zuege[z];
+        if (m === 't') { await stuecke(page).nth(0).focus(); await page.keyboard.press('ArrowRight'); }
+        else await legen(page).locator(`.dreh[data-d="${m[1]}"]`).click();
+      }
+      expect(geloestBei, 'irgendwann richtig').toBeGreaterThan(0);
+      expect(gesehen.size).toBe(geloestBei); // jede Lage bis zur Lösung war neu und falsch
+      await geloest(page, k);
+    }
+  });
+
+  test('Pip hilft im Fenster mit den Stufen aus den Daten; Schließen und Wiederöffnen legt neu aus, nichts geht verloren', async ({ page }) => {
+    const k = await starte(page);
+    await oeffne(page, k);
+    await legen(page).locator('#lpip').click();
+    await expect(legen(page).locator('#lhilfe')).toContainText(text(k.hinweise[0]));
+    await legen(page).locator('#lzu').click();
+    await expect(legen(page)).toHaveCount(0);
+    const s = await gespeichert(page);
+    for (const t of k.stuecke) expect(s.tasche).toContain(t.gegenstand);
+    await oeffne(page, k);
+    expect(await page.evaluate(([id, l]) => WELT.lageRichtig(KOMBI, id, l), [k.id, await lageImBild(page)])).toBe(false);
+    for (let i = 0; i < 4; i++) { await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement.closest('.ov2.legen'))).toBe(true); }
+  });
+
+  test.describe('mit Bewegung', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+    test('die Stücke fügen sich sichtbar zusammen (der Abstand schrumpft), dann schließt das Fenster', async ({ page }) => {
+      const k = await starte(page);
+      await oeffne(page, k);
+      await page.keyboard.press('Escape');
+      const p = legeZusammen(page, k.id);
+      await expect(page.locator('.ov2.legen .tisch.gefuegt')).toHaveCount(1, { timeout: 5000 });
+      await p;
+      await geloest(page, k);
+    });
   });
 });
