@@ -30,6 +30,7 @@ Je Stunde gibt es ein **Notenblatt**, zusammen **acht** (der Prototyp sagt „vo
 - **Jedes Rätsel setzt Gehörtes voraus.** Die Stücke dazu hört das Kind vorher an einem Hören-Ort und erfährt ihren Namen in einem Gespräch.
 - **Pip als Schelm.** Pro Akt sind ein bis zwei harmlose Irrwege eingeplant, die zu Nebenorten oder Zusatzwissen führen, nie zu Fehlwissen.
 - **Instrumente** sind Funde, alle optional. Verteilung nach Familien: Akt 1 kleines Schlagwerk (Triangel, Tamburin, Glockenspiel), Akt 2 Holzbläser (Flöte, Piccolo, Klarinette, Oboe, Fagott), Akt 3 Harfe, Celesta und kleine Trommel, Akt 4 Streicher, Blechbläser und großes Schlagwerk im Orchestergraben. Die genaue Zuordnung legt das Drehbuch fest.
+  - **Geändert am 16.12.2026 (Auftraggeber): In jedem Akt findet das Kind mindestens ein Instrument, auf dem man Melodien spielen kann.** Akt 1: die **Flöte** (neben Triangel und Tamburin; dazu das Klavier bei Tschaikowski, das an seinem Ort bleibt). Akt 2: ein weiterer Holzbläser als Melodieinstrument (Klarinette oder Oboe; das Piccolo als Zugabe), die Flöte der Süßwarenhändlerin entfällt oder wird zu einem anderen Geschenk. Akt 3: Harfe oder Celesta (nach der Probebühne) und die kleine Trommel. Akt 4: Geige und Trompete, dazu das große Schlagwerk. Mit jedem Melodieinstrument kann das Kind die gesammelten Stücke im Notizbuch spielen (siehe „Gefundene Instrumente spielen“).
 
 ## Akt 1: Ankunft und Auftrag (Stunden 1 und 2)
 **Stationen**
