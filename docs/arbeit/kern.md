@@ -1,8 +1,8 @@
 # Strang kern
 
-Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K23 sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K23 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K24 sind erledigt; Akt 1 ist mit Blatt 2 vollständig. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K24 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
-`npm test`: 915 Tests, alle grün (die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 3698 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
+`npm test`: 946 Tests, 945 grün, 1 `todo` (Bildkarten, wartet auf medien) (die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 6498 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
 ## Erledigt
 - **K5** Reaktionen mit Zustand (`reaktionen` als Objekte, `sonst`, `wissen`, `verweis`, `wenn`/`nicht`, `gelernt:`/`geklaert:`, `gelesen()`, Rätsel mit `klaert`).
@@ -35,6 +35,9 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K23 sind erledigt. K1 bis K
   `nennt` an Hören-Orten (die Namen kommen von Drehorgelspieler, Schildchen an der Spieluhr, Buchhändler), Klavier ohne Sperre (Reaktionen mit `immer`, `spielt`), `klang` im Katalog,
   `migriere` für gespieltes Klavier, Blatt auf dem Pult und gehörte Melodien. Teil B: Blatt aus Stücken (`stuecke` an einer Kombination, `zusammensetzen`, `auslage`, `lageRichtig`, `loesung`),
   Ansicht der Gegenstände (`GEGENSTAENDE[..].ansehen`, `WELT.gegenstand`).
+- **K24** Blatt 2, der Marsch, Abschluss von Akt 1 (Entwurf d265146): K24a `nachFund` mit `ohne` und an Rätseln, `akt_ende` an Antworten und Reaktionen;
+  K24b Rätselart `reihenfolge` (Bildkarten, `WELT.karten`, `WELT.lege`); K24c Blatt 2 (Auslöser `blatt2_suche`, Stück A Buch und Geschichte, Stück B Fotoalbum und
+  Lebenslauf, Stück C loses Plakat mit Frage, drei Stücke, zweites Notenpult, Marsch vier Takte, Rat, ZIEL beide Blätter); K24d Ende von Akt 1 (`ende1`, `akt1_ende`, Probensaal).
 - **K23** Tasche und Hand (Entwurf bfc52f3): `z.hand`, `WELT.nimm`, `WELT.zurueck`, `ausloesen` benutzt die Hand, `passt_nicht` und Hinweis auf die Tasche
   (`HAND_SAETZE`), `nimmt:true` (Pult behält das Notenblatt beim Ablegen, Bürotür den Schlüssel), Pips Einführung beim ersten Fund, `taschenInhalt`, `notenblaetter`,
   `migriere`; Drehorgel-Fassung des Marschs.
@@ -50,8 +53,8 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K23 sind erledigt. K1 bis K
 ## Kosten und Messwerte
 - Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). K20 3250 (das Pult braucht keine drei Melodien mehr, `kennt:` hängt an `gehoert:`, das Zusammensetzen ist ein Zug wie die Kombination). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
 - Laufzeit `npm test`: K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
-- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`); K20 839, K21 849 (je dazu 2 `todo`); K22 889 (ohne `todo`); K23 915. Zustände K21 und K22 unverändert 3250, K23 3698 (das Ablegen am Pult ist ein eigener Zug vor der Frage). Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
-- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu), K21 5 von 5, K22 (Teil B) 18 von 18, K23 22 von 22 (zwei überlebten zuerst: Abgeben trotz Sperre, Zusammensetzen mit einem Stück; Tests dazu).
+- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`); K20 839, K21 849 (je dazu 2 `todo`); K22 889 (ohne `todo`); K23 915; K24 944 (dazu 1 `todo`). Zustände K21 und K22 unverändert 3250, K23 3698 (das Ablegen am Pult ist ein eigener Zug vor der Frage). K24 6498: Blatt 2 folgt auf Blatt 1, darum wächst der Suchraum nur additiv; gekürzt ist die Erzählung des Buchhändlers (erst nach `blatt2_suche`), sonst wäre `gelernt:handlung1` schon in der Zeit von Blatt 1 wirksam. Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
+- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu), K21 5 von 5, K22 (Teil B) 18 von 18, K23 22 von 22 (zwei überlebten zuerst: Abgeben trotz Sperre, Zusammensetzen mit einem Stück; Tests dazu), K24 27 von 27 (eine überlebte zuerst: eine Lage mit einer Karte zu viel; Test dazu).
 
 ## Nächster Schritt
 1. **Akte 2 bis 4** nach dem Drehbuch-Gerüst (`docs/superpowers/specs/`), je Akt ein eigener Suchlauf mit eigenem Start und Ziel; vorher prüfen, dass jede neue Flagge wirklich in einer Bedingung stehen muss (sonst `verweis` am Knoten).
@@ -93,6 +96,22 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K23 sind erledigt. K1 bis K
 - Bildausschnitt (K19d): Es gilt die Abbildung der Ansicht (`slice`, x = (Pixel − 640)/7,14 + 80). Alle Lagen in `raeume.js` sind darauf umgerechnet. Geänderte Eingänge:
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
+
+**K24, für A22 (Blatt 2, Rätsel „Reihenfolge“, Aktende):**
+- Rätsel „Reihenfolge“: `ausloesen` auf den Ort liefert wie jedes Rätsel `{art:'raetsel',raetsel,ort}` mit `raetsel.reihenfolge`. Dann `WELT.karten(z,RAEUME,id,Math.random)` →
+  `{art:'reihenfolge',ort,frage,karten:[{id,bild,text}],geloest}` (gemischt, nie schon richtig; `bild` unter `img/karten/`, fehlt es, eine Platzhalterkarte mit `text`).
+  Das Kind legt die Karten (Ziehen, Antippen und Platz wählen, Tastatur); „Fertig“ ruft `WELT.lege(z,RAEUME,id,[ids von links nach rechts])`:
+  `{art:'falsch',lines,stimmt:[…]}` (Zeilen sprechen, kein Tadel, die Karten bleiben liegen; `stimmt` je Platz, wenn die Ansicht richtige Plätze zeigen will),
+  `{art:'richtig',lines,gibt,blatt,wissen}` (wie `geloest`: sprechen, dann `WELT.gelesen` bei `wissen`), sonst `ungueltig`, `gesperrt` oder `leer`. Speichern.
+  Die alte Art `order` (Texte, `app.js`) bleibt für die bisherige Reise.
+- Rätsel `choice` am losen Plakat (`theater_aussen.plakat2`) wie bisher über `choice` aus `app.js` (falsch: `why`).
+- Mehrere Blätter: Je Blatt ein Notenpult-Ort an derselben Stelle (`notenpult` für Blatt 1, `notenpult2` für Blatt 2), nie zugleich sichtbar (`zeige`); die Ansicht zeichnet
+  wie bisher nur sichtbare Orte und tippt den sichtbaren an (Schnittstelle von K20 und K23 unverändert). Welche Blätter auf dem Pult liegen, sagt `WELT.notenblaetter`
+  (`wo.art==='pult'`): dort sichtbar zeichnen, auch wenn ihr eigener Pult-Ort unsichtbar ist. Neu in `KOMBI`: `b2` mit drei Stücken (Zusammensetzen wie K20).
+- Tschaikowski: Nach Blatt 1 beginnt sein Gespräch mit `blatt2` (auch beim Betreten des Arbeitszimmers über `WELT.eintritt`), nach Blatt 2 mit `ende1`.
+  „Ich habe etwas gefunden!“ führt in `fund` mit je Blatt einer Antwort „Ein ganzes Notenblatt!“ (Blatt 2: `gefunden2`).
+- Aktende: Die Tür zum Probensaal (`foyer.probensaal`) liefert nach `akt1_ende` eine Reaktion mit `akt_ende:1`: Zeilen sprechen, danach den Abschluss von Akt 1 zeigen
+  (Ausblick, das Spiel bleibt offen). `WELT.waehle` kann ebenfalls `akt_ende` melden (heute an keiner Antwort genutzt).
 
 **K23, Tasche und Hand (für A20). Alles DOM-frei in `welt.js`; `HAND_SAETZE` aus `raeume.js`:**
 - Zustand: `z.hand` (eine id aus `z.tasche` oder `null`). `WELT.nimm(z,id,GEGENSTAENDE)` → `{ok:true,hand}` oder `{ok:false}` (nicht in der Tasche oder mit `knopf`, der Stadtplan);
@@ -171,6 +190,21 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K23 sind erledigt. K1 bis K
 
 **Klangwerkstatt (künftiger Strang klang):** Drehorgel-Fassung des Marschs geliefert (ed0016c, seit K23 im Katalog).
 
+**Strang medien (K24): acht Bildkarten** `img/karten/<id>.webp` im Stil der Spielwelt (quer oder quadratisch, einheitlich), Vorlage je Karte:
+- `g_bescherung`: Weihnachtsabend in einer Wohnstube um 1890, ein geschmückter Tannenbaum mit Kerzen, Kinder packen Geschenke aus.
+- `g_nussknacker`: Der Pate Droßelmeier, ein älterer Herr mit schwarzer Augenklappe und Umhang, überreicht einem Mädchen (Clara) einen hölzernen Nussknacker.
+- `g_mitternacht`: Nachts unter dem Weihnachtsbaum, eine Uhr zeigt Mitternacht: Der Nussknacker mit Säbel kämpft gegen den Mäusekönig mit Krone.
+- `g_prinz`: Ein junger Prinz und Clara gehen Hand in Hand durch einen verschneiten Tannenwald, Schneeflocken tanzen.
+- `l_wotkinsk`: Ein kleiner Junge lauscht staunend einem großen Orchestrion (einer mechanischen Orgel) in einem Wohnhaus in Wotkinsk.
+- `l_rubinstein`: Ein junger Mann am Klavier im Unterricht, sein Lehrer Anton Rubinstein mit wilder Haarmähne zeigt auf die Noten.
+- `l_ballette`: Tschaikowski als Erwachsener am Schreibtisch mit Notenblättern, darüber kleine Bilder eines Schwans und eines schlafenden Schlosses (Schwanensee, Dornröschen).
+- `l_auftrag`: Ein vornehmer Herr im Frack (der Leiter der Theater) überreicht Tschaikowski einen Brief, auf dem Tisch steht ein Nussknacker.
+Bis dahin zeigt die Ansicht Platzhalter mit dem Kurztext der Karte (`text`); ein `todo`-Test führt die Dateien.
+
+**Klangwerkstatt (K24):** Die Katalogmelodie des Marschs hat jetzt vier Takte (14 Noten: Takt 3 und 4 wiederholen Takt 1 und 2). `audio/stuecke/zeiten.json` muss für alle
+Marsch-Dateien (`orchester`, `klavier`, `spieluhr`, `summen`, `drehorgel`) die Einträge `melodie` für 14 statt 7 Katalognoten liefern. Die Zuckerfee hat im Katalog
+zwei Takte: genug für ein Blatt aus zwei Stücken, für drei oder vier Stücke muss sie verlängert werden (Abschrift der Klangwerkstatt). Der Walzer hat drei Takte (Blatt 1, zwei Stücke).
+
 **Strang medien (K20, erledigt mit 0538ae0):** Klangfassungen aus der Klangwerkstatt nach `audio/stuecke/<melodie>/`: `marsch-summen-1-16.mp3`, `marsch-klavier-1-16.mp3`, `marsch-spieluhr-1-16.mp3`,
 `walzer-summen-38-60.mp3`, `walzer-klavier-34-60.mp3`, `walzer-spieluhr-38-60.mp3`, `zuckerfee-summen-5-16.mp3`, `zuckerfee-klavier-1-16.mp3`, `zuckerfee-spieluhr-5-16.mp3`
 (Quelle `craft-out/klangwerkstatt/audio/stuecke/`, Herkunft und Lizenzen der Klänge in `index.json` dort; bis dahin steht der Test auf `todo`).
@@ -198,6 +232,15 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K23 sind erledigt. K1 bis K
   Vor dem Buchladen (Weg 657 px): Tür 300 px (2,1 m) → 143, Klinke 198 px über dem Boden → 189, Aufsteller 210 px (1,1 m) → 191. Klinke und Aufsteller sind groß gezeichnet; die Tür neben dem Weg entscheidet mit (Kind etwa zwei Drittel der Tür): 1.05.
   Buchladen (Weg 657 px): Theke 110 px (0,95 m) → 116, Tür 285 px (2,1 m) → 136, Klinke 120 px → 114; Mittel 122 → 23,5 E → 0.8.
 - Lagen K19d: Kontrollbilder je Raum und Karte im Scratchpad (`k19d/<raum>-vorher.jpg`, `-umgerechnet.jpg`, `-nachher.jpg`, Skript `bild.py`, Umrechnung `umrechnen.py`). Bei neuen Orten erst das Kontrollbild ansehen, dann eintragen.
+- K24, Belege der neuen Sachaussagen: Hoffmann, „Nussknacker und Mausekönig“ (1816): das Mädchen heißt Marie (Stahlbaum), Pate Droßelmeier schenkt den Nussknacker
+  am Weihnachtsabend, die Schlacht gegen den Mäusekönig beginnt um Mitternacht. Im Ballett (Petipa und Iwanow 1892, nach der Nacherzählung von Dumas) heißt das Mädchen
+  Clara, der Nussknacker wird nach der Schlacht ein Prinz und reist mit ihr durch den verschneiten Wald (Ende des ersten Akts); das Ballett hat zwei Akte. Spätere
+  Fassungen nennen das Mädchen auch Mascha oder Marie; die Texte sagen darum „im Ballett Clara“ nur für dieses Ballett. Zum Marsch (Nr. 2, erster Akt) marschieren
+  auf der Weihnachtsfeier die Kinder; die Texte sagen das vorsichtig („marschieren die Kinder dazu“). Lebenslauf: aus dem vorhandenen Wissen (Wotkinsk 1840,
+  Orchestrion, Anton Rubinstein, Schwanensee, Dornröschen, Auftrag, 1891 Beginn der Musik). Ein Ballett als „Geschichte, die getanzt wird, zur Musik eines Orchesters“.
+- K24: Mehrere Blätter: je Blatt eine Kombination mit `stuecke`, Flaggen `blatt<n>_ganz`, `tsch_blatt<n>`, `blatt<n>_benannt`, ein Pult-Ort an derselben Stelle mit `zeige`
+  (nie zugleich mit dem vorigen sichtbar), eine Antwort im Knoten `fund` (höchstens vier: für Akt 2 einen eigenen Zwischenknoten anlegen), `rat`-Reihen vor denen
+  des vorigen Blatts, ein Auslöser-Knoten am Anfang von `start`. Der Test „Tippstellen 20 Einheiten“ erlaubt Orte, die nie zugleich sichtbar sind (`nieZugleich`).
 - K23: Die Hand zählt nicht zum Zustandsschlüssel: Der Suchlauf übergibt den benutzten Gegenstand selbst (`benutzt`), die Hand wählt ihn in der Ansicht nur aus.
   Neu wirksam ist `abgelegt:<raum.ort>` an Orten mit `nimmt` (fehlt liest es). Ein Gegenstand, den ein späterer Ort noch braucht, darf kein `nimmt` bekommen:
   Der Hauptlauf (ohne Sackgasse) und der Test „niemand braucht den Schlüssel danach“ sichern das ab. `PASST_NICHT` bei Gesprächen und Ausgängen ohne `mit` bewusst nicht.

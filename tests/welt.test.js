@@ -1604,6 +1604,7 @@ test('lege: falsch ändert nichts und sagt, welche Plätze stimmen; richtig lös
   assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','abend','mittag']),{art:'falsch',lines:['E|Hör noch einmal: erst der Morgen, dann der Mittag, dann der Abend.'],stimmt:[true,false,false]});
   assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag']),{art:'ungueltig'},'eine Karte fehlt');
   assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','morgen','abend']),{art:'ungueltig'},'doppelt');
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag','abend','abend']),{art:'ungueltig'},'eine Karte zu viel');
   assert.deepEqual(WELT.lege(z,R,'raetsel','quatsch'),{art:'ungueltig'});
   assert.deepEqual(WELT.lege(z,R,'hans',['morgen']),{art:'ungueltig'});
   assert.equal(JSON.stringify(z),vorher);
