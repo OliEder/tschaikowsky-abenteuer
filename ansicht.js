@@ -96,7 +96,7 @@ const weltZustand=()=>{
   if(!einfach(z)||typeof z.raum!=='string'||!Object.prototype.hasOwnProperty.call(RAEUME,z.raum))return null;
   if(!Array.isArray(z.pos)||z.pos.length!==2||!z.pos.every(n=>Number.isFinite(n)))return null;
   if(!Array.isArray(z.tasche)||!Array.isArray(z.blaetter)||![z.flaggen,z.erledigt,z.stufe].every(einfach))return null;
-  return{...z,spieler:gueltigerSpieler(z.spieler),tasche:z.tasche.filter(g=>Object.prototype.hasOwnProperty.call(GEGENSTAENDE,g))}};
+  return{...z,tasche:z.tasche.filter(g=>Object.prototype.hasOwnProperty.call(GEGENSTAENDE,g))}};
 const speichere=()=>{P.welt=W.z;save()};
 const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -113,22 +113,27 @@ function startWelt(){
   W={z,busy:false,sel:null,zuletzt:null};
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();$('#pip').onclick=pipFragt;
-  const los=()=>zeigeRaum();
-  if(!gueltigerSpieler(W.z.spieler))waehleSpieler(los);else los()}
+  if(gueltigerSpieler(W.z.spieler))zeigeRaum();
+  else waehleSpieler(()=>{zeigeRaum();fokus()})}
 
 /* Wahl am Anfang: zwei Figuren zur Auswahl, die Wahl bleibt im Spielstand.
-   Escape schließt nicht (die Wahl ist nötig), Tab bleibt im Fenster. */
+   Die Seite dahinter ist gesperrt (inert, wie bei der Karte), Escape schließt nicht (die Wahl ist nötig),
+   Tab läuft im Kreis zwischen den zwei Schaltflächen. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
 function waehleSpieler(fertig){
-  const ov=document.createElement('div');
-  ov.className='ov2 spielerwahl';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Wer bist du?');
-  setHTML(ov,`<div class="mbox"><div class="q">Wer tanzt am Theater?</div><div class="sp2">${Object.entries(SPIELER).map(([id,s])=>`<button class="btn" data-sp="${id}"><img src="${s.portrait}" alt="">${esc(s.name)}</button>`).join('')}</div></div>`);
-  document.body.appendChild(ov);
+  const g=gen,play=$('.play'),ov=document.createElement('div');
+  ov.className='ov2 spielerwahl';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','spq');ov.tabIndex=-1; // ein Klick ins Fenster legt den Fokus auf das Fenster selbst, nicht auf die gesperrte Seite
+  setHTML(ov,`<div class="mbox"><div class="q" id="spq">Wer tanzt am Theater?</div><div class="sp2">${Object.entries(SPIELER).map(([id,s])=>`<button class="btn" data-sp="${id}"><img src="${s.portrait}" alt="">${esc(s.name)}</button>`).join('')}</div></div>`);
+  let wache=0;
+  const zu=()=>{clearInterval(wache);ov.remove();if(play)play.inert=false};
   const knoepfe=[...ov.querySelectorAll('[data-sp]')];
-  knoepfe.forEach(b=>b.onclick=()=>{W.z.spieler=b.dataset.sp;speichere();ov.remove();fertig()});
-  ov.onkeydown=e=>{
+  knoepfe.forEach(b=>b.onclick=()=>{zu();if(g!==gen)return;W.z.spieler=b.dataset.sp;speichere();fertig()});
+  ov.addEventListener('keydown',e=>{
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();return}
-    if(e.key==='Tab'){e.preventDefault();const i=knoepfe.indexOf(document.activeElement);
-      knoepfe[(i+(e.shiftKey?-1:1)+knoepfe.length)%knoepfe.length].focus()}};
+    if(e.key==='Tab'){e.preventDefault();const i=knoepfe.indexOf(document.activeElement),n=knoepfe.length;
+      (i<0?knoepfe[e.shiftKey?n-1:0]:knoepfe[(i+(e.shiftKey?-1:1)+n)%n]).focus()}});
+  if(play)play.inert=true;
+  document.body.appendChild(ov);
+  wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
   knoepfe[0].focus()}
 
 function zeigeRaum(){

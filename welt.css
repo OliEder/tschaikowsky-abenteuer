@@ -36,7 +36,7 @@
   .play.welt #p:has(#zurueck)>.q{font-size:16px;margin:0 0 4px;padding-right:185px;min-height:36px}
   .welt #zurueck{min-height:36px;padding:4px 10px;font-size:15px}
 }
-.sp2{display:flex;gap:12px;justify-content:center}.sp2 .btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:140px}.sp2 img{width:110px;height:110px;object-fit:contain}
+.sp2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.sp2 .btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:140px}.sp2 img{width:110px;height:110px;object-fit:contain}
 /* Niedriges Querformat: Die Karte nimmt die Höhe, Ziele und Zurück stehen eng darunter */
 @media (max-height:480px){
   .ov2.karte{padding:6px}
@@ -46,3 +46,4 @@
   .ov2.karte .kfuss{margin-top:6px}
   .ov2.karte .btn.sm{min-height:40px;padding:4px 10px;font-size:15px}
 }
+.spielerwahl:focus{outline:none}

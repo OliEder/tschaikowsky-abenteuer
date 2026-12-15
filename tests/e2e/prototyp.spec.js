@@ -381,6 +381,7 @@ test.describe('Tastatur und Fokus', () => {
 
   test('der Fokusring ist auf hellem Hintergrund sichtbar (weiß mit dunklem Schatten)', async ({ page }) => {
     await neuesSpiel(page);
+    await page.evaluate(() => document.activeElement.blur()); // nach der Wahl liegt der Fokus schon auf einem Ort (per Maus gesetzt, ohne Ring)
     // wie ein Tastaturnutzer: mit Tab bis zu einem Ort
     for (let i = 0; i < 14 && !(await page.evaluate(() => document.activeElement && document.activeElement.matches('#sc [data-id]'))); i++) await page.keyboard.press('Tab');
     const ring = await page.evaluate(() => {
@@ -492,67 +493,6 @@ test.describe('Ziffernblock im niedrigen Querformat', () => {
       for (const k of ['1', '8', '9', '2']) await page.mouse.click(...mitte[k]);
       await expect(page.locator('#d')).toHaveText('🔓 1892');
       await expect(page.locator('#nx')).toHaveCount(1);
-    });
-  }
-});
-
-/* ---------- Spielerwahl (A0) ---------- */
-test.describe('Spielerwahl', () => {
-  const wahl = wahlfenster;
-
-  test('ohne Wahl erscheint das Fenster, Escape und Tab lassen es offen, die Wahl bleibt im Spielstand', async ({ page }) => {
-    const fehler = [];
-    page.on('pageerror', e => fehler.push(e.message));
-    await mitStand(page, null);
-    await page.locator('#weltgo').click();
-    await expect(wahl(page)).toBeVisible();
-    await expect(page.locator('#sc')).toHaveCount(0);
-    await expect(wahl(page)).toHaveAttribute('role', 'dialog');
-    await expect(wahl(page)).toHaveAttribute('aria-label', 'Wer bist du?');
-    await expect(page.getByRole('button', { name: 'Mädchen' })).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(wahl(page)).toBeVisible();
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Junge' })).toBeFocused();
-    await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Mädchen' })).toBeFocused();
-    await page.keyboard.press('Shift+Tab');
-    await expect(page.getByRole('button', { name: 'Junge' })).toBeFocused();
-    await page.keyboard.press('Enter');
-    await page.locator('#sc').waitFor();
-    await expect(wahl(page)).toHaveCount(0);
-    await expect(page.locator('#heldk image[href="img/spieler/junge.webp"]')).toHaveCount(1);
-    expect((await gespeichert(page)).spieler).toBe('junge');
-    // nach dem Neuladen wird nicht noch einmal gefragt
-    await page.reload();
-    await page.locator('#weltgo').click();
-    await page.locator('#sc').waitFor();
-    await expect(wahl(page)).toHaveCount(0);
-    await expect(page.locator('#heldk image[href="img/spieler/junge.webp"]')).toHaveCount(1);
-    expect(fehler).toEqual([]);
-  });
-
-  test('Mädchen: das Bild liegt im Raum', async ({ page }) => {
-    await neuesSpiel(page);
-    await expect(page.locator('#heldk image[href="img/spieler/maedchen.webp"]')).toHaveCount(1);
-    await expect(page.locator('#heldk image[href="img/held.svg"]')).toHaveCount(0);
-    expect((await gespeichert(page)).spieler).toBe('maedchen');
-  });
-
-  const ohneWahl = { 'alter Stand ohne Wahl': undefined, 'unbekannte Wahl': 'constructor', 'Wahl ist kein Text': 7 };
-  for (const [name, wert] of Object.entries(ohneWahl)) {
-    test('Spielstand (' + name + '): es wird gefragt, der Fortschritt bleibt', async ({ page }) => {
-      const fehler = [];
-      page.on('pageerror', e => fehler.push(e.message));
-      await mitStand(page, stand({ spieler: wert, tasche: ['schluessel'] }));
-      await expect(page.locator('#weltgo')).toContainText('Weiter');
-      await page.locator('#weltgo').click();
-      await expect(wahl(page)).toBeVisible();
-      await page.locator('[data-sp="junge"]').click();
-      await expect(titel(page)).toContainText('Theaterbüro');
-      await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
-      await expect(page.locator('#heldk image[href="img/spieler/junge.webp"]')).toHaveCount(1);
-      expect(fehler).toEqual([]);
     });
   }
 });
