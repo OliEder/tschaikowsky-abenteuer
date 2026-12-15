@@ -31,7 +31,7 @@ const RAEUME={
       'E|Neben einem Stand steht ein großer, geschnitzter Nussknacker. Du drückst den Hebel in seinem Rücken. Knack!',
       'P|Huch! Mit dem lege ich mich lieber nicht an. Der knackt sogar Mäuse!']}],
     sonst:[['E|Knack! Der Nussknacker beißt auf eine Nuss, die gar nicht da ist.'],['E|Der Nussknacker schaut grimmig. Das gehört zu seinem Beruf.']]},
-   {id:'stand',art:'gegenstand',x:104,y:69,cap:'Marktstand',gibt:'blatt_a',flagge:'zehn_uhr',lines:[ // zehn_uhr öffnet die Bürotür im Foyer
+   {id:'stand',art:'gegenstand',x:104,y:69,cap:'Marktstand',gibt:'blatt_a',flagge:'zehn_uhr',nachFund:[{hat:['blatt_b'],lines:['P|Moment! Das sieht aus wie ein Gegenstück zu deinem anderen Stück. Ob die beiden zusammenpassen?']}],lines:[ // zehn_uhr öffnet die Bürotür im Foyer
      'E|Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.',
      'P|Das war bestimmt der Mäusekönig! Heb es gut auf, jedes Stück zählt.',
      'E|Irgendwo schlägt die Turmuhr zehn.',
@@ -55,7 +55,7 @@ const RAEUME={
      gehilfe:{lines:['D|Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.','D|Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.'],wissen:'tipp_gehilfe',
        verweis:['D|Den Gehilfen? Von dem habe ich dir schon erzählt. Steht bestimmt in deinem Notizbuch!'],optionen:[
        {text:'Danke für den Tipp!',ende:true}]}}},
-   nuss(31,59,{art:'wissen',id:'striezelmarkt'},['E|In der Auslage eines kleinen Standes steht, zwischen den Waren, ein winziger Nussknacker.','P|Er flüstert: Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt.']),
+   nuss(31,59,{art:'wissen',id:'striezelmarkt'},['E|Zwischen den Waren eines Standes steht ein winziger Nussknacker. Er flüstert: Den Dresdner Striezelmarkt gab es schon 1434.','P|Ein Fund für dein Notizbuch! Und jetzt weiter mit den Notenblättern.']),
    /* Fläche: die beiden Schilder und der Pfahl des Wegweisers, die Gasse zwischen den Buden in die Stadt hinein, das Pflaster am unteren Bildrand */
    {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[70,13,92,30],[79,30,86,76],[35,57,51,64],[6,91,66,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Denk an den Stadtplan von Tschaikowski! Am Wegweiser kannst du ihn aufschlagen.']}]},
@@ -80,9 +80,9 @@ const RAEUME={
    {id:'spieluhr',art:'hoeren',melodie:'walzer',fassung:'spieluhr',nennt:true,flagge:'hat_gehoert',x:44,y:53,cap:'Spieluhr',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Spieluhr. Du ziehst sie auf, und eine Melodie zum Drehen erklingt.',
      'E|Auf dem Deckel ist ein Schildchen eingraviert: Blumenwalzer.']},
-   {id:'papierkorb',art:'gegenstand',x:28,y:78,cap:'Papierkorb',gibt:'blatt_b',lines:['E|Im Papierkorb liegt ein zerrissenes Stück Notenpapier: eine halbe Seite!'],
+   {id:'papierkorb',art:'gegenstand',x:28,y:78,cap:'Papierkorb',gibt:'blatt_b',nachFund:[{hat:['blatt_a'],lines:['P|Moment! Das sieht aus wie ein Gegenstück zu deinem anderen Stück. Ob die beiden zusammenpassen?']}],lines:['E|Im Papierkorb liegt ein zerrissenes Stück Notenpapier: eine halbe Seite!'],
     hinweise:['P|Manchmal landet etwas Wichtiges, wo man es nicht erwartet.','P|Ein zerrissenes Blatt will doch keiner mehr haben, oder?','P|Was macht man im Büro mit Papier, das keiner mehr will? Schau dort nach, wo es landet.']},
-   nuss(130,46,{art:'wissen',id:'spieluhr'},['E|Am oberen Rand eines Plakats sitzt ein winziger Nussknacker.','P|Er hat die Spieluhr durchschaut: Eine Walze mit kleinen Stiften zupft die dünnen Metallzinken eines Kamms. So entsteht die Melodie.']),
+   nuss(130,46,{art:'wissen',id:'spieluhr'},['E|Am oberen Rand eines Plakats sitzt ein winziger Nussknacker. Er verrät: In einer Spieluhr zupfen kleine Stifte feine Metallzinken.','P|Steht jetzt im Notizbuch. Weiter, die Notenblätter warten!']),
    {id:'tuer',art:'ausgang',x:154,y:52,cap:'Tür',darstellung:'tuer',ziel:['arbeitszimmer','tuer'],mit:'schluessel',fuehrt:'Arbeitszimmer',flaeche:[[148,14,160,85]],
     sperrgrund:'P|Die Tür zu Tschaikowskis Arbeitszimmer ist abgeschlossen. Wir brauchen einen Schlüssel!',
     hinweise:['P|Hinter dieser Tür arbeitet Tschaikowski. Aber sie ist abgeschlossen.','P|Eine abgeschlossene Tür wartet auf etwas aus deiner Tasche.','P|Erinnerst du dich, was in der Schublade lag? Genau das braucht die Tür.']},
@@ -92,7 +92,17 @@ const RAEUME={
   weg:[[15,92],[69,92],[134,92]],
   eingaenge:{tuer:[30,92]}, // Pip steht rechts (links ragte er aus dem Bild), nicht vor „Zurück ins Büro“ (massstab 1.45)
   orte:[
+   /* rat: Kommt das Kind zum dritten Mal ohne Neues, gibt Tschaikowski von sich aus einen Hinweis (zerstreuter Lehrer, erst allgemein, dann genauer),
+      passend zum Stand; die erste passende Reihe zählt. Für spätere Blätter kommen Reihen dazu. */
    {id:'tsch',art:'gespraech',x:68,y:86,cap:'Tschaikowski',figur:'tsch',
+    rat:{ab:3,reihen:[
+     {id:'nennen',wenn:['tsch_blatt1','kennt:walzer'],nicht:['blatt1_benannt'],hinweise:['T|Hm, wo war ich? Ach ja, mein Blatt auf dem Pult. Kam dir die Melodie nicht bekannt vor?','T|Ich bin sicher, du hast diese Melodie schon gehört. Sag mir am Pult, wie sie heißt!']},
+     {id:'hoeren',wenn:['tsch_blatt1'],nicht:['blatt1_benannt','kennt:walzer'],hinweise:['T|Hm, mein Blatt auf dem Pult … Wo habe ich diese Melodie nur zuletzt gehört? Ganz in der Nähe, glaube ich.','T|Jetzt fällt es mir ein! Im Büro nebenan klimpert etwas genau so. Hör es dir an!']},
+     {id:'zeigen',wenn:['blatt_ganz'],nicht:['tsch_blatt1'],hinweise:['T|Du schaust so geheimnisvoll drein. Hast du nicht etwas für mich?','T|Ein ganzes Notenblatt? Dann leg es doch aufs Notenpult. Oder zeig es mir!']},
+     {id:'zusammen',hat:['blatt_a','blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Zwei Stücke Papier … Wie ein Rätsel, nicht wahr? Vielleicht passen sie ja zusammen.','T|Leg die Stücke nebeneinander, bis die Notenlinien passen. Der Schlüssel steht immer am Anfang.']},
+     {id:'stueck_a',hat:['blatt_a'],ohne:['blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein? Papier fliegt ja nicht weit.','T|Im Büro nebenan liegt so viel Papier herum. Hast du dort schon überall nachgesehen?']},
+     {id:'stueck_b',hat:['blatt_b'],ohne:['blatt_a'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein?','T|Ich war zuletzt auf dem Weihnachtsmarkt. Vielleicht liegt dort noch etwas?']},
+     {id:'kein',ohne:['blatt_a','blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Meine Notenblätter, meine Notenblätter … Wo hatte ich sie nur zuletzt?','T|Auf dem Weihnachtsmarkt! Da war ich zuletzt. Such dort einmal ganz genau.']}]},
     start:[{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}],
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien); er ist die Anlaufstelle für jeden Fund
      hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?'],optionen:[
@@ -155,7 +165,7 @@ const RAEUME={
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
     nach:['T|Richtig, der Blumenwalzer! Hör nur: eins, zwei, drei, eins, zwei, drei. So zählt man den Walzer.','T|Das Blatt bleibt hier auf dem Pult. Das erste von acht!'],
     hinweise:['P|In der Stadt spielt überall Musik. Hast du gut hingehört?','P|Jede Melodie hat einen Namen. Manchmal steht er sogar dabei.','P|Im Büro nebenan klimpert etwas. Hör doch mal hin!']},
-   nuss(46,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett zwischen den Büchern steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.']),
+   nuss(46,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett steht ein winziger Nussknacker. Sein Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.','P|Merk dir das! Und jetzt weiter.']),
    {id:'treppe',art:'ausgang',x:6,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer'],fuehrt:'Büro',flaeche:[[0,18,6,76],[0,76,14,90]]}]}, // Tür und Stufe links, im Ausschnitt nur schmal zu sehen
 
  buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,massstab:0.8,
@@ -189,7 +199,7 @@ const RAEUME={
        {text:'Danke!',weiter:'wieder'}]},
      musik:{lines:['B|Hör dir die Musikdose dort auf dem Regal an.','B|Sie spielt ein Stück aus Herrn Tschaikowskis neuem Ballett!'],optionen:[ // ein Anlass für den Hören-Ort
        {text:'Danke!',weiter:'wieder'}]}}},
-   nuss(106,71,{art:'wissen',id:'hoffmann_vielseitig'},['E|Am Ende des Ladentischs steht ein winziger Nussknacker, gleich neben dem Tintenfass.','P|Er flüstert: E. T. A. Hoffmann hat nicht nur das Märchen vom Nussknacker geschrieben. Er war auch Richter, hat Musik komponiert und gezeichnet.']),
+   nuss(106,71,{art:'wissen',id:'hoffmann_vielseitig'},['E|Gleich neben dem Tintenfass steht ein winziger Nussknacker. Er flüstert: Hoffmann war auch Richter, Komponist und Zeichner.','P|Ein Fund für dein Notizbuch. Weiter geht’s!']),
    {id:'tuer_raus',art:'ausgang',x:14,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',fuehrt:'Straße',flaeche:[[5,49,22,90]],ziel:['buchladen_aussen','tuer']}]},
 
  foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,massstab:1.05,
@@ -205,7 +215,7 @@ const RAEUME={
     knoten:{
      anfang:{lines:['E|Sankt Petersburg, kurz vor Weihnachten. Im Foyer des Mariinski-Theaters ist es warm und hell.','E|Du tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ geprobt.'],optionen:[
        {text:'Wer kommt denn da so eilig?',weiter:'tsch'}]},
-     tsch:{lines:['T|Ah, du bist aus der Kindergruppe! Ich bin Peter Tschaikowski, der Komponist.','T|Ich habe die Musik zum Nussknacker geschrieben. Und jetzt ist etwas Schlimmes passiert!'],optionen:[
+     tsch:{lines:['T|Ah, du bist aus der Kindergruppe! Ich bin Pjotr Iljitsch Tschaikowski, der Komponist.','T|Ich habe die Musik zum Nussknacker geschrieben. Und jetzt ist etwas Schlimmes passiert!'],optionen:[
        {text:'Was ist denn passiert?',weiter:'weg'}]},
      weg:{lines:['T|Meine Notenblätter sind verschwunden! Bald ist die Aufführung, und ohne Noten kann das Orchester nicht spielen.','T|Zuletzt hatte ich sie auf dem Weihnachtsmarkt. Wenn du mich fragst: Das war der Mäusekönig.'],optionen:[
        /* die einzige Antwort mit dem Stadtplan (jede gebende Antwort zählt im Suchlauf eigens); gibt hängt an Antworten, nicht an Knoten:
@@ -225,7 +235,7 @@ const RAEUME={
        {text:'Gern, Pip!',weiter:'notiz'}]},
      reste:{lines:['P|Wir sind elf Mäuse und wohnen unter der Bühne. Meine Oma schläft in einem alten Ballettschuh.','P|Wird das Ballett ein Erfolg, kommen viele Gäste. Und viele Gäste machen viele Krümel!'],optionen:[
        {text:'Dann suchen wir zusammen!',weiter:'notiz'}]},
-     notiz:{lines:['P|Hier ist dein Notizbuch. Schreib dir alles auf, dann vergisst du nichts.','P|Komm, wir schauen uns um!'],wissen:'anfang',optionen:[
+     notiz:{lines:['P|Hier ist dein Notizbuch. Schreib dir alles auf, dann vergisst du nichts.','P|Und wenn du nicht weiterweißt, tipp mich einfach an!'],wissen:'anfang',leuchtet:['pip'],optionen:[ // der Pip-Knopf leuchtet einmal auf
        {text:'Los geht’s!',setzt:['pip_da','nb_da'],ende:true}]}}},
    /* Türen des Foyers: ganz antippbar (flaeche über dem Türblatt); verschlossene sagen, wohin sie führen und wann man hindurch kann (fuehrt) */
    {id:'eingangstuer',art:'ausgang',x:8,y:59,cap:'Eingangstür',darstellung:'tuer',ziel:['theater_aussen','tuer'],braucht:['pip_da'],fuehrt:'Platz vor dem Theater',flaeche:[[0,26,18,85]],
@@ -246,7 +256,7 @@ const RAEUME={
    {id:'buehne',art:'ansehen',x:136,y:63,cap:'Schmale Tür',zeige:{wenn:['pip_da']},fuehrt:'Bühne',flaeche:[[133,49,140,77]],
     reaktionen:[{id:'tuer',wissen:'buehne',lines:['E|Die schmale Tür in der Seitenwand führt zur Bühne. Sie ist verschlossen.','P|Dahinter wird heute noch gebaut und gemalt. Komm später wieder!']}],
     sonst:[['E|Von der Bühne dringt ein dumpfes Hämmern herüber.'],['P|Die Tür zur Bühne geht heute nicht auf.']]},
-   {...nuss(116,25,{art:'instrument',id:'triangel'},['E|Hoch über der Rundbogentür steht ein winziger Nussknacker. In der Hand hält er eine Triangel.','E|Ting! Er schenkt sie dir für deine Sammlung.']),zeige:{wenn:['pip_da']}},
+   {...nuss(116,25,{art:'instrument',id:'triangel'},['E|Hoch über der Rundbogentür steht ein winziger Nussknacker mit einer Triangel. Ting! Er schenkt sie dir.','P|Im Notizbuch kannst du sie dir anhören. Und jetzt weiter mit den Notenblättern!']),zeige:{wenn:['pip_da']}},
    {id:'zuschauerraum',art:'ansehen',x:155,y:45,cap:'Blaue Tür',zeige:{wenn:['pip_da']},fuehrt:'Zuschauerraum',flaeche:[[147,30,160,85]],
     reaktionen:[{id:'tuer',wissen:'orchestergraben',lines:['E|Hier geht es in den Zuschauerraum. Die blaugoldene Doppeltür öffnet erst zur Vorstellung.','P|Dahinter sitzen abends die Gäste.']}],
     sonst:[['E|Die blauen Flügel der Tür zum Zuschauerraum glänzen golden im Licht des Kronleuchters.'],['P|Bis zur Vorstellung bleibt der Zuschauerraum zu.']]}]},
@@ -261,7 +271,7 @@ const RAEUME={
       'P|Mein Zuhause, das Mariinski-Theater! Es wurde 1860 eröffnet. Bald wird hier der Nussknacker zum ersten Mal getanzt.']}],
     sonst:[['E|Die Tänzerin auf dem Plakat balanciert auf den Zehenspitzen.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},
    {id:'tuer',art:'ausgang',x:121,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['foyer','eingang'],fuehrt:'Foyer',flaeche:[[113,34,130,84]]},
-   nuss(58,66,{art:'tipp',id:'tipp_fragen'},['E|Auf einer Stufe der Treppe steht ein winziger Nussknacker.','P|Er gibt dir einen Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.']),
+   nuss(58,66,{art:'tipp',id:'tipp_fragen'},['E|Auf einer Stufe der Treppe steht ein winziger Nussknacker. Sein Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.','P|Gut zu wissen! Und jetzt weiter.']),
    /* Fläche: der Platz links mit der Straße zu den Kutschen und der Stadt im Hintergrund, bis an den linken und unteren Bildrand (vor der Treppe) */
    {id:'strasse',art:'ausgang',x:22,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[0,60,33,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Das Theater ist groß, aber die Stadt ist noch größer.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links auf die Straße, dann öffnet sich der Stadtplan.']}]},
@@ -276,7 +286,7 @@ const RAEUME={
       'E|Solche Figuren kommen aus dem Erzgebirge und sind weltberühmt.']}],
     sonst:[['E|Im Fenster liegen Bücher über Bücher.'],['E|Der kleine Nussknacker schaut dich streng an.']]},
    {id:'tuer',art:'ausgang',x:104,y:62,cap:'Tür zum Buchladen',darstellung:'tuer',ziel:['buchladen','tuer'],fuehrt:'Buchladen',flaeche:[[95,42,113,84]]},
-   nuss(82,73,{art:'instrument',id:'tamburin'},['E|Auf der Fensterbank des Schaufensters steht ein winziger Nussknacker mit einem Tamburin.','E|Rassel, rassel! Dann schenkt er es dir für deine Sammlung.']),
+   nuss(82,73,{art:'instrument',id:'tamburin'},['E|Auf der Fensterbank steht ein winziger Nussknacker mit einem Tamburin. Er schenkt es dir.','P|Im Notizbuch kannst du es dir anhören. Und jetzt weiter!']),
    /* Fläche: die Straße rechts neben dem Haus zur Stadt mit den Kuppeln, bis an den rechten Bildrand, dazu der Gehweg unter dem Aufsteller */
    {id:'strasse',art:'ausgang',x:149,y:72,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[145,56,160,100],[116,91,145,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Hier draußen ist es kalt. Hinein oder weiter?','P|Der Laden hat offen, und die Stadt hat noch mehr Ecken.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]}
@@ -356,12 +366,12 @@ const KATALOG={
   walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'stuecke/walzer/walzer-orchester-34-60',summen:'stuecke/walzer/walzer-summen-38-60',klang:klang('walzer',{orchester:'34-60',klavier:'34-60',spieluhr:'38-60',summen:'38-60'}),takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']},
   zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'stuecke/zuckerfee/zuckerfee-orchester-1-16',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}},
  instrumente:{
-  triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
-  tamburin:{name:'Tamburin',familie:'Schlagwerk',bild:'img/instrumente/tamburin.webp',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'}},
+  triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',klang:'audio/instr/triangel.mp3',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
+  tamburin:{name:'Tamburin',familie:'Schlagwerk',bild:'img/instrumente/tamburin.webp',klang:'audio/instr/tamburin.mp3',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'}},
  wissen:{
-  anfang:{text:'Peter Tschaikowski hat die Musik zum Ballett Der Nussknacker geschrieben. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Weihnachtsmarkt. Alles Neue, das du findest, zeigst du ihm.'},
+  anfang:{text:'Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett Der Nussknacker geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Weihnachtsmarkt. Alles Neue, das du findest, zeigst du ihm.'},
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},
-  lebenslauf:{text:'Peter Tschaikowski wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.'},
+  lebenslauf:{text:'Pjotr Iljitsch Tschaikowski (im Deutschen oft Peter) wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.'},
   hoffmann:{text:'Das Märchen „Nussknacker und Mausekönig“ schrieb E. T. A. Hoffmann im Jahr 1816.'},
   ballett:{text:'Das Ballett Der Nussknacker erzählt Hoffmanns Märchen so, wie der Franzose Alexandre Dumas es nacherzählt hat.'},
   mariinski:{text:'Das Mariinski-Theater in Sankt Petersburg wurde 1860 eröffnet. Dort wird der Nussknacker zum ersten Mal aufgeführt.'},

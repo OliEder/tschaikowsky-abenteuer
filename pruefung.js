@@ -8,6 +8,7 @@ const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech','hoe
 const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nussknackers
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen'];
+const LEUCHTET=['pip','notizbuch','karte']; // Knöpfe, die ein Gesprächsknoten einmal aufleuchten lassen kann
 const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta']; // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBD]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, dann "|" und Text
@@ -122,6 +123,7 @@ function pruefeGespraech(o,fe){
     if(!obj(n)){fe('Knoten '+kid+' ist kein Objekt');continue}
     if(Array.isArray(n.lines)&&n.lines.length){if(n.lines.length>2)m('höchstens zwei Zeilen am Stück');zl.push(...n.lines)}else m('lines fehlt (ein bis zwei Zeilen)');
     if(n.wissen!==undefined&&!text(n.wissen))m('wissen muss ein Text sein');
+    if(n.leuchtet!==undefined&&!(Array.isArray(n.leuchtet)&&n.leuchtet.length&&n.leuchtet.every(x=>LEUCHTET.includes(x))))m('leuchtet kennt nur pip, notizbuch und karte');
     if(n.verweis!==undefined){
       if(!text(n.wissen))m('verweis braucht wissen');
       if(Array.isArray(n.verweis)&&n.verweis.length)zl.push(...n.verweis);else m('verweis muss eine nichtleere Liste sein')}
@@ -241,6 +243,21 @@ function pruefeOrt(k,o){
   if(o.gefuehrt!==undefined){ // geführtes Gespräch: die Ansicht bietet kein Beenden, also muss jeder Knoten ohne Bedingung zu einem Ende führen (pruefeGespraech)
     if(typeof o.gefuehrt!=='boolean')fe('gefuehrt muss true oder false sein');
     if(o.art!=='gespraech')fe('gefuehrt nur bei gespraech')}
+  if(o.rat!==undefined){ // Rat eines Gesprächspartners bei Besuchen ohne Neues (welt.js, ratGeben); Flaggen und Gegenstände prüft pruefeVerweise
+    const r=o.rat;
+    if(o.art!=='gespraech')fe('rat nur bei gespraech');
+    if(!(obj(r)&&Number.isInteger(r.ab)&&r.ab>=2&&Array.isArray(r.reihen)&&r.reihen.length))fe('rat braucht ab (ganze Zahl ab 2) und reihen');
+    else{const ids=new Set();
+      r.reihen.forEach((x,i)=>{
+        if(!(obj(x)&&text(x.id)))return fe('rat: Reihe Nr. '+(i+1)+' braucht id');
+        const m=t=>fe('rat: Reihe '+x.id+' '+t);
+        if(ids.has(x.id))fe('rat: Reihe '+x.id+' doppelt');ids.add(x.id);
+        if(!(Array.isArray(x.hinweise)&&x.hinweise.length>=1&&x.hinweise.length<=3))m('braucht ein bis drei hinweise');else zl.push(...x.hinweise);
+        for(const n of['wenn','nicht','hat','ohne'])if(x[n]!==undefined&&!flaggenListe(x[n]))m(n+' muss eine Liste sein')})}}
+  if(o.nachFund!==undefined){ // Zeilen am Fund, wenn andere Gegenstände schon in der Tasche liegen
+    if(o.art!=='gegenstand')fe('nachFund nur bei gegenstand');
+    if(!(Array.isArray(o.nachFund)&&o.nachFund.length&&o.nachFund.every(e=>obj(e)&&Array.isArray(e.hat)&&e.hat.length&&e.hat.every(text)&&Array.isArray(e.lines)&&e.lines.length)))fe('nachFund braucht hat (Gegenstände) und lines');
+    else for(const e of o.nachFund)zl.push(...e.lines)}
   if(o.fuehrt!==undefined){ // wohin ein Ausgang oder eine (verschlossene) Tür führt; jeder Sperrgrund und jede Antwort einer verschlossenen Tür nennt es
     if(!text(o.fuehrt))fe('fuehrt muss ein Text sein (wohin es geht)');
     else{
@@ -284,7 +301,7 @@ function pruefeVerweise(R,K,extra={}){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
     if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
-    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
+    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
     if(o.klaert!==undefined){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
@@ -297,6 +314,8 @@ function pruefeVerweise(R,K,extra={}){
       else if(!ziel)f.push(k+': irre nennt unbekannten Ort '+o.irre.ort);
       else if(!liste(ziel.reaktionen).some(obj))f.push(k+': irre führt zu einem Ort ohne Reaktion '+o.irre.ort)}
     if(o.mit&&!gibt.has(o.mit))f.push(k+': unbekannter Gegenstand '+o.mit);
+    if(obj(o.rat))for(const x of liste(o.rat.reihen).filter(obj))for(const g of[...liste(x.hat),...liste(x.ohne)])if(text(g)&&!gibt.has(g))f.push(k+': rat: unbekannter Gegenstand '+g);
+    for(const e of liste(o.nachFund).filter(obj))for(const g of liste(e.hat))if(text(g)&&!gibt.has(g))f.push(k+': nachFund: unbekannter Gegenstand '+g);
     if(obj(o.leitet)&&text(o.leitet.ort)&&text(o.leitet.knoten)){
       const g=liste(R[rid].orte).find(x=>obj(x)&&x.id===o.leitet.ort);
       if(!g)f.push(k+': leitet nennt unbekannten Ort '+o.leitet.ort);
@@ -452,7 +471,8 @@ function pruefeKatalog(KAT){
       const fe=t=>f.push('Katalog: Instrument '+id+': '+t);
       if(!obj(i)){fe('kein Objekt');continue}
       for(const n of['name','familie','text'])if(!text(i[n]))fe(n+' fehlt');
-      if(!(text(i.bild)&&i.bild.startsWith('img/instrumente/')))fe('bild muss unter img/instrumente/ liegen')}}
+      if(!(text(i.bild)&&i.bild.startsWith('img/instrumente/')))fe('bild muss unter img/instrumente/ liegen');
+      if(i.klang!==undefined&&!(typeof i.klang==='string'&&/^audio\/instr\/[^\s]+\.mp3$/.test(i.klang)))fe('klang muss unter audio/instr/ liegen und auf .mp3 enden')}}
   const ids=new Set();
   Array.from(KAT.fragen).forEach((q,i)=>{
     if(!(obj(q)&&text(q.id)))return f.push('Katalog: Frage Nr. '+(i+1)+': id fehlt');
@@ -563,6 +583,7 @@ const texteGegenstaende=G=>obj(G)?Object.values(G).flatMap(g=>obj(g)&&Array.isAr
    gehoert:<melodie> für erstmals bei einem Hören-Ort, nuss:<raum> und instrument:<id> der Verstecke (nur Anzeige und Zähler; das Versteck liest gelernt:<wissen> nur, um das Wissen beim nächsten Antippen noch einmal zu zeigen) und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
    Steht eine davon zugleich in einer der Bedingungen oben (zum Beispiel braucht eines Tors), zählt sie dort. Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
    Seit K20 auch leitet (wenn, nicht: Umleitung ins Gespräch vor der Sperre) und kennt:<lösung> eines Rätsels benennen (geloest und benenne lesen es).
+   Keine Lesestelle ist rat (Reihen mit wenn, nicht, hat, ohne): Der Rat ändert nur gesprochene Zeilen und Zähler außerhalb des Zustandsschlüssels, keinen Zug.
    Keine Lesestelle sind die flagge einer Kombination (kombinieren setzt sie nur) und migriere (liest Flaggen beim Laden eines Spielstands, nie im Suchlauf).
    Wer in welt.js eine neue Stelle einführt, die Flaggen liest, ergänzt sie hier, sonst meldet der Suchlauf falsche Sackgassen oder unlösbare Orte. */
 function wirksameFlaggen(R){

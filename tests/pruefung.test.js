@@ -1497,3 +1497,32 @@ for(const[wer,aendere,meldung]of[
  ['Reaktion ohne Ziel',R=>{R.b.orte.find(o=>o.id==='zu').reaktionen[0].lines=['E|Verschlossen.']},'b.zu: Reaktion r nennt nicht, wohin die Tür führt (Keller)'],
  ['sonst ohne Ziel',R=>{R.b.orte.find(o=>o.id==='zu').sonst.push(['P|Zu.'])},'b.zu: sonst Nr. 2 nennt nicht, wohin die Tür führt (Keller)'],
 ])test('prüfen: '+wer,()=>{const R=tuerWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+
+
+/* ---- K22 Teil B2 bis B6: Prüfung von leuchtet, rat, nachFund, Instrumentenklang ---- */
+const ratW=()=>{const R=pultWelt();R.b.orte.find(o=>o.id==='tsch').rat={ab:3,reihen:[{id:'z',wenn:['ganz'],hinweise:['T|Eins.','T|Zwei.']},{id:'s',ohne:['schluessel'],hinweise:['T|Such.']}]};
+  R.b.orte.find(o=>o.id==='tsch').knoten.fund.leuchtet=['pip'];R.a.orte[0].nachFund=[{hat:['stein'],lines:['P|Passt!']}];return R};
+test('prüfen: rat, leuchtet und nachFund in gültiger Form ergeben keine Fehler; wirksameFlaggen bleibt',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(ratW(),KOMBI,START,{katalog:katPult()}),[]);
+  const R=ratW();R.b.orte.find(o=>o.id==='tsch').rat.reihen[0].wenn=['nur_rat'];R.a.orte[0].flagge='nur_rat';
+  assert.ok(!PRUEFUNG.wirksameFlaggen(R).has('nur_rat'),'der Rat ändert nur Zeilen und Zähler, keinen Zug');
+});
+for(const[wer,aendere,meldung]of[
+ ['rat ab zu klein',R=>{R.b.orte.find(o=>o.id==='tsch').rat.ab=1},'b.tsch: rat braucht ab (ganze Zahl ab 2) und reihen'],
+ ['rat ohne Reihen',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen=[]},'b.tsch: rat braucht ab (ganze Zahl ab 2) und reihen'],
+ ['rat an einem Ort ohne Gespräch',R=>{R.b.orte.find(o=>o.id==='hans').rat={ab:3,reihen:[{id:'x',hinweise:['T|x']}]}},'b.hans: rat nur bei gespraech'],
+ ['Reihe ohne Hinweise',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen[1].hinweise=[]},'b.tsch: rat: Reihe s braucht ein bis drei hinweise'],
+ ['Reihe doppelt',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen[1].id='z'},'b.tsch: rat: Reihe z doppelt'],
+ ['Reihe mit unbekannter Flagge',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen[0].nicht=['nirgends']},'b.tsch: unbekannte Flagge nirgends'],
+ ['Reihe mit unbekanntem Gegenstand',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen[1].hat=['nix']},'b.tsch: rat: unbekannter Gegenstand nix'],
+ ['Hinweis ohne Sprecher',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen[1].hinweise=['Such.']},'b.tsch: Zeile ohne gültigen Sprecher: Such.'],
+ ['leuchtet unbekannt',R=>{R.b.orte.find(o=>o.id==='tsch').knoten.fund.leuchtet=['blitz']},'b.tsch: Knoten fund: leuchtet kennt nur pip, notizbuch und karte'],
+ ['nachFund ohne Zeilen',R=>{R.a.orte[0].nachFund=[{hat:['stein'],lines:[]}]},'a.dose: nachFund braucht hat (Gegenstände) und lines'],
+ ['nachFund an einem Ausgang',R=>{R.a.orte[1].nachFund=[{hat:['stein'],lines:['P|x']}]},'a.tuer: nachFund nur bei gegenstand'],
+ ['nachFund mit unbekanntem Gegenstand',R=>{R.a.orte[0].nachFund=[{hat:['nix'],lines:['P|x']}]},'a.dose: nachFund: unbekannter Gegenstand nix'],
+])test('prüfen: '+wer,()=>{const R=ratW();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
+test('prüfen: ein Instrument darf einen Klang unter audio/instr/ haben',()=>{
+  const k={melodien:{},wissen:{},fragen:[]};k.instrumente={triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ting.',klang:'audio/instr/triangel.mp3'}};
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{katalog:k}),[]);
+  k.instrumente.triangel.klang='audio/nk/x.mp3';hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{katalog:k}),'Katalog: Instrument triangel: klang muss unter audio/instr/ liegen und auf .mp3 enden');
+});
