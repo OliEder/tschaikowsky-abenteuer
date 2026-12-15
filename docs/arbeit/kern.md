@@ -1,8 +1,8 @@
 # Strang kern
 
-Stand (2026-12-15): Aufgaben K1 bis K16e sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K16e liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-15): Aufgaben K1 bis K16e und K18 sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K18 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
-`npm test`: 700 Tests, 699 grün, 1 `todo` (Summen-Dateien, wartet auf medien), Laufzeit etwa 4,5 Sekunden. Suchlauf des Akt-1-Ausschnitts: 7326 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
+`npm test`: 716 Tests, 715 grün, 1 `todo` (Summen-Dateien, wartet auf medien), Laufzeit etwa 4 bis 4,5 Sekunden. Suchlauf des Akt-1-Ausschnitts: 5378 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
 ## Erledigt
 - **K5** Reaktionen mit Zustand (`reaktionen` als Objekte, `sonst`, `wissen`, `verweis`, `wenn`/`nicht`, `gelernt:`/`geklaert:`, `gelesen()`, Rätsel mit `klaert`).
@@ -18,13 +18,19 @@ Stand (2026-12-15): Aufgaben K1 bis K16e sind erledigt. K1 bis K4 (Prototyp 1) u
 - **K16b** Texte von Akt 1 in der Reihenfolge des Wissens (Test „Reihenfolge des Wissens“), Drehorgelspieler als Gesprächspartner (Sprecher D), Buchhändler (Sprecher B).
 - **K16c** Hilfe kostet Aufwand: `zaehler.fortschritt` und `bekannt`, `hinweis(z,R,K,zufall,warte)` steigert nur nach neuer Handlung, sonst ein Satz aus `PIP_WARTE`; Pips dritte Stufen verweisen auf andere Orte und Menschen.
 - **K16d** Hilfe blockiert nicht: Kombinationen mit `ohneAufwand:true` (die Hälften) und `WELT.neuesMoeglich(z,R)` (ist nichts Neues mehr möglich, steigert Pip trotzdem). `WELT.migriere(z)` für alte Stände. Merkflaggen `nicht:['gelernt:…']` an Gesprächsantworten durch `verweis` am Knoten ersetzt (ein Knoten-`verweis` braucht kein Rätsel mit `klaert`). Reihenfolge des Wissens prüft jetzt `Pip`, `Drehorgelspieler` (nur im Markt), die Anfangsszene Knoten für Knoten und `PIP_WARTE`.
+- **K18** Anfang auf dem Markt, Zehn-Uhr-Tor und Anlaufstelle Tschaikowski (Entwurf 2026-12-15, Anfangsszene Punkt 2 und Abschnitt „Anlaufstelle“):
+  Kombinationen dürfen eine `flagge` setzen (`kombinieren`, `pruefeKombi`, `pruefeVerweise`); die Hälften setzen `blatt_ganz`. Die Bürotür im Foyer braucht `zehn_uhr`,
+  die der Fund am Marktstand setzt (Turmuhr). Das Klavier braucht `tsch_blatt1`, das Tschaikowski im Arbeitszimmer setzt, nachdem das Kind ihm das ganze Blatt gezeigt hat
+  (Antwort „Ich habe etwas gefunden!“ in `hallo` und `wieder`, sichtbar mit `blatt_ganz` bis `tsch_blatt1`, Knoten `gefunden`). Anfangsszene: zuletzt auf dem Weihnachtsmarkt,
+  Regel der Anlaufstelle im Knoten `karte`, Knoten `anfangen` entfällt (kürzester Weg weiter 7 Klicks). Die Frage nach dem Auftrag folgt jetzt auf Lebenslauf und Werke
+  (höchstens vier Antworten je Knoten). `migriere`: alte Stände bekommen `zehn_uhr`, `gelernt:anfang`, bei ganzem Blatt oder gespieltem Klavier `blatt_ganz` und `tsch_blatt1`.
 - **K16e** Texte nach der Dramaturgie-Prüfung (D1 bis D10, Pips Motiv in der Szene): Tipps ohne „Wand“, Tipps im Notizbuch mit Quelle, Hälften in jeder Reihenfolge stimmig, Anfangsszene ohne Durchlaufknoten `bitte`, vier bis fünf Leerklicks je Raum, neun raumneutrale Sätze für Pips Warten. Alle neuen Texte sind Entwürfe ohne Aufnahme (`fertig:false`).
 
 ## Kosten und Messwerte
-- Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326, seitdem unverändert. Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
-- Laufzeit `npm test`: K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde).
-- Testzahlen: K16c 668 grün; K16d 689; K16e 699 (je dazu 1 `todo`).
-- Mutationen (Kopie im Scratchpad, Läufe von `welt`, `pruefung`, `raeume`): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet.
+- Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
+- Laufzeit `npm test`: K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
+- Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715 (je dazu 1 `todo`).
+- Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet.
 
 ## Nächster Schritt
 1. **Akte 2 bis 4** nach dem Drehbuch-Gerüst (`docs/superpowers/specs/`), je Akt ein eigener Suchlauf mit eigenem Start und Ziel; vorher prüfen, dass jede neue Flagge wirklich in einer Bedingung stehen muss (sonst `verweis` am Knoten).
@@ -32,7 +38,8 @@ Stand (2026-12-15): Aufgaben K1 bis K16e sind erledigt. K1 bis K4 (Prototyp 1) u
 3. **Textstudio:** alle gesprochenen Texte in eine Textdatei `texte.js` (Schlüssel je Zeile), damit Auftraggeber und Sprecher sie ohne Code lesen und ändern können; `zeilenVon`, `texte` und die Aufnahmeprüfung lesen dann von dort.
 4. **Instrumentensammlung und Reiter Orchester:** weitere Instrumente als Funde (Gespräch, Laden, Tür), Daten in `KATALOG.instrumente` (die Bilder liegen in `img/instrumente/`).
 5. **Celesta-Aufgabe** (Hauptpfad Akt 3): Rätselart „zusammensetzen“ mit Teilen und Plätzen, dazu Rätselart „Die andere Hälfte“, verwehtes Blatt, Pools allgemeiner Antworten je Art.
-6. Offene Frage an den Auftraggeber: Das Zahlenschloss ist eher zu leicht (Prüfung D11, nicht geändert). Soll `migriere` auch `gelernt:anfang` setzen (Notizbuch-Eintrag der Anfangsszene)? Heute nicht, weil der Auftrag die Flaggen genau nannte.
+6. Offene Frage an den Auftraggeber: Das Zahlenschloss ist eher zu leicht (Prüfung D11, nicht geändert).
+7. Anlaufstelle für die späteren Blätter: je Blatt eine Flagge `tsch_blatt<n>`, eine Antwort „Ich habe etwas gefunden!“ mit eigener Bedingung (Fund des Blatts) und `nicht:['tsch_blatt<n>']`, ein Rätsel, das die Flagge braucht. Pro Knoten höchstens vier Antworten: `hallo` und `wieder` sind voll, weitere Fundantworten brauchen einen eigenen Startknoten oder einen Zwischenknoten.
 
 ## Blockiert durch
 - **Sprecher B und D in `app.js` und `data.js`:** `FIG` (`app.js`) und `WHO` (`data.js`) kennen nur E, T, P, K. Buchhändler (B) und Drehorgelspieler (D) sprechen in `raeume.js`; ohne Eintrag fehlen Bild und Name in der Sprechblase. Gemeinsame Dateien, nur der Auftraggeber oder die Integration Z.
@@ -41,7 +48,8 @@ Stand (2026-12-15): Aufgaben K1 bis K16e sind erledigt. K1 bis K4 (Prototyp 1) u
 
 ## Wünsche an andere Stränge
 **Strang ansicht (A13), Schnittstellen aus `welt.js`:**
-- Beim Laden eines Spielstands zuerst `z=WELT.migriere(z)` (gibt ein neues Objekt zurück, ändert den alten Stand nicht). Alte Stände außerhalb des Foyers ohne `pip_da` bekommen so Vorwissen und Stadtplan, sonst kämen sie nie aus ihrem Raum.
+- Beim Laden eines Spielstands zuerst `z=WELT.migriere(z)` (gibt ein neues Objekt zurück, ändert den alten Stand nicht). Alte Stände außerhalb des Foyers ohne `pip_da` bekommen so Vorwissen und Stadtplan, sonst kämen sie nie aus ihrem Raum; seit K18 auch `zehn_uhr` und die Flaggen der Anlaufstelle (gleicher Aufruf, keine neue Schnittstelle).
+- **K18, neue Flaggen (reine Daten, keine neue Schnittstelle):** `zehn_uhr` (Fund am Marktstand, öffnet die Bürotür im Foyer), `blatt_ganz` (gesetzt von `WELT.kombinieren` beim Zusammensetzen der Hälften), `tsch_blatt1` (Gespräch im Arbeitszimmer, öffnet das Klavier). Die Ansicht muss nichts davon lesen. Der Browser-Durchlauf (`tests/e2e/prototyp.spec.js`) braucht die neue Reihenfolge: Anfangsszene im Foyer, Stadtplan, Markt (Marktstand), zurück ins Foyer, Büro (Kalender, Schublade, Papierkorb), Hälften kombinieren, Arbeitszimmer, Tschaikowski „Ich habe etwas gefunden!“ und „Ich höre mich um!“, alle drei Melodien gehört (Drehorgel, Spieluhr, Musikdose), dann Klavier (passt: Blumenwalzer) und Notenpult. Die Bürotür im Foyer ist vor dem Marktstand gesperrt (Sperrgrund der Erzählerin).
 - Beim Betreten eines Raums und nach dem Laden `WELT.eintritt(z,R)` aufrufen; liefert es eine Ort-id, diesen Ort sofort auslösen (im Foyer die Anfangsszene, solange `pip_da` fehlt).
 - Orte nur zeigen, wenn `WELT.sichtbar(z,o)` gilt (Tschaikowski im Foyer verschwindet nach der Szene, die übrigen Orte des Foyers erscheinen erst danach). `pip_da` kommt erst mit der letzten Antwort der Szene; die Figur Tschaikowskis blendet die Ansicht aber schon aus, sobald das Gespräch den Knoten `stolpern` erreicht (er eilt davon, Pip erscheint).
 - Figuren: Orte mit `figur:'<name>'` zeigen das Bild `img/fig/<name>.webp`, mit dem Fußpunkt `x,y` auf dem Boden, Höhe `hoehe` (falls gesetzt), antippbar wie ein Ort.
@@ -63,5 +71,6 @@ Stand (2026-12-15): Aufgaben K1 bis K16e sind erledigt. K1 bis K4 (Prototyp 1) u
 - Pip gibt Hinweise in der Reihenfolge der `orte` eines Raums. Hinweise so schreiben, dass sie zum Zeitpunkt ihrer Anzeige stimmen. Stufe 3 verweist auf einen anderen Ort oder Menschen, nie auf die Lösung.
 - Reaktionen mit Zustand: Ein Ort zählt dazu, wenn er `sonst` hat oder Reaktionen als Objekte (`WELT.zustand`). Verweise an Reaktionen zählen im ganzen Spiel (`VERWEIS_IMMER`, `VERWEIS_CHANCE` oben in `welt.js`) und brauchen ein Rätsel mit `klaert`; Verweise an Gesprächsknoten nicht.
 - Gespräche: Der Ort liefert nur den Startknoten, die Ansicht hält den Stand des Gesprächs. Ein `gibt` einer Antwort kommt je Antwort nur einmal in die Tasche. Sprecherkürzel in `ZEILE` (`pruefung.js`): E, T, P, K, B, D.
-- `ANFANG` (oben in `welt.js`, nicht ausgegeben) nennt Raum, Flaggen und Gabe der Anfangsszene für `migriere`; `tests/raeume.test.js` prüft es gegen die Szene. Ändert sich die Szene, beides nachziehen.
+- `ANFANG`, `TOR` und `BLATT1` (oben in `welt.js`, nicht ausgegeben) nennen für `migriere` Raum, Flaggen, Wissen und Gabe der Anfangsszene, den Fund des Zehn-Uhr-Tors und die Flaggen des ersten Blatts; `tests/raeume.test.js` prüft sie gegen den Inhalt. Ändert sich der Inhalt, beides nachziehen. Jede Regel in `migriere` erkennt einen alten Stand an einem Zustand, den die heutigen Regeln nicht erzeugen (zum Beispiel Notenblatt ohne `blatt_ganz`), damit ein neuer Stand beim Laden nichts umgeht.
+- Mutationsläufe mit genau dem Befehl aus `package.json` (`node tests/check.js && node --test "tests/*.test.js"`) und einem Kontrolllauf ohne Mutation: `node --test tests/` scheitert in dieser Node-Version an sich und zählte jede Mutation als getötet.
 - Die Spieleliste `SPIELE` in `pruefung.js` wird gegen `GAMES` in `app.js` getestet. `art` fehlt mit Absicht.
