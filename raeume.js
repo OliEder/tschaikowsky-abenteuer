@@ -151,12 +151,21 @@ const GEGENSTAENDE={
 };
 
 /* Katalog: Melodien (Noten als [Ton, Dauer in Achteln], füllen ganze Takte), Wissen für das Notizbuch, offene Fragen.
-   Die Noten sind NICHT aus der Partitur belegt, sondern vorläufig: der Auftraggeber prüft sie beim Hören gegen die Aufnahme (K12, Schritt 4). */
+   Noten (K12b): Tonhöhen der Ausschnitte audio/nk/<id>.mp3 gemessen (Spektrum, Einsätze) und mit der Partitur verglichen
+   (IMSLP, Jurgenson-Partitur und Klavierauszug Tanejew). Das Format kennt keine Pausen, Sechzehntel und Triolen, daher vereinfacht:
+   - marsch: aus der Aufnahme und der Partitur belegt (G-Dur, Takt 1–2, Oberstimme; Ausschnitt 2,3–5,6 s). Achtel mit Achtelpause
+     als Viertel, die Sechzehnteltriole d-d-d als ein Viertel d.
+   - walzer: aus der Aufnahme und der Partitur belegt (D-Dur, Hornthema nach der Harfenkadenz; Ausschnitt 27,4–30 s, danach endet er).
+     Klingt eine Oktave tiefer (a3 d4 fis4 | g4 | fis4), hier eine Oktave höher notiert; die Sechzehntel fis vor Takt 3 auf die Eins gelegt.
+   - zuckerfee: aus der Aufnahme und der Partitur belegt (e-Moll, Celesta, Takt 5–6; Ausschnitt 4,7–8,4 s). Klingt eine Oktave höher,
+     hier eine Oktave tiefer notiert. Original 2/4 mit Sechzehnteln, hier mit doppelten Notenwerten als 2/2; die Achtelpause am
+     Taktanfang fehlt, die drei d (Sechzehntel, Sechzehntel, Achtel) stehen als ein d, das als Schlusston um die fehlende Pause
+     länger gehalten wird. */
 const KATALOG={
  melodien:{
-  marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['b4',1],['a4',1],['g4',1],['f#4',1],['e4',1],['d4',1],['d4',2]],aehnlich:[]},
-  walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'nk/walzer',summen:'mel/walzer-summen',takt:'3/4',noten:[['f#5',2],['e5',2],['d5',2],['a4',6]],aehnlich:['zuckerfee']},
-  zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'nk/zuckerfee',summen:'mel/zuckerfee-summen',takt:'4/4',noten:[['e5',1],['b5',1],['a5',1],['g5',1],['f#5',2],['e5',2]],aehnlich:['walzer']}},
+  marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]},
+  walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'nk/walzer',summen:'mel/walzer-summen',takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']},
+  zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'nk/zuckerfee',summen:'mel/zuckerfee-summen',takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}},
  wissen:{
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},
   lebenslauf:{text:'Peter Tschaikowski wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist und schrieb die Ballette Nussknacker und Schwanensee.'},
