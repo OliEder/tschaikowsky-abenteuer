@@ -1027,7 +1027,7 @@ test('prüfen: der Sprecher B (Buchhändler) ist gültig',()=>{
 /* K14 Versteckte Nussknacker: Orte der Art versteck, Katalog der Instrumente */
 const nussKat=()=>({...katOk(),
   wissen:{...katOk().wissen,kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
-  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'}}});
+  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'}}});
 const nussWelt=()=>{const R=hoerWelt();R.a.orte.push({id:'nuss',art:'versteck',x:60,y:20,cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.']],lohn:{art:'instrument',id:'triangel'}});return R};
 const nussIn=R=>R.a.orte.find(o=>o.id==='nuss');
 const NUSSFAELLE=[
@@ -1477,8 +1477,10 @@ test('prüfen: ein ungeführtes Gespräch darf Knoten ohne Ende haben (Beenden g
 /* ---- K22a: Fassung eines Hören-Orts ---- */
 const fassungWelt=f=>{const R=hoerWelt();orgelIn(R).fassung=f;return R};
 const katFassung=()=>{const k=katOk();k.melodien.marsch.klang={orchester:'audio/stuecke/marsch/m-orchester-1-2.mp3',spieluhr:'audio/stuecke/marsch/m-spieluhr-1-2.mp3'};return k};
-test('prüfen: ein Hören-Ort mit einer Fassung seiner Melodie ist gültig',()=>{
-  for(const f of['orchester','spieluhr'])assert.deepEqual(PRUEFUNG.pruefen(fassungWelt(f),KOMBI,START,{katalog:katFassung()}),[],f);
+test('prüfen: ein Hören-Ort mit einer Fassung seiner Melodie ist gültig (das Orchester seit K26 nur bei einer Probe)',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(fassungWelt('spieluhr'),KOMBI,START,{katalog:katFassung()}),[]);
+  const R=fassungWelt('orchester');orgelIn(R).probe={wenn:['offen'],pause:['E|Die Musiker stimmen gerade. Komm später wieder.']};
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katFassung()}),[]);
 });
 for(const[wer,R,meldung]of[
  ['Fassung, die die Melodie nicht hat',()=>fassungWelt('klavier'),'a.orgel: fassung klavier gibt es für marsch nicht (klang)'],
@@ -1522,7 +1524,7 @@ for(const[wer,aendere,meldung]of[
  ['nachFund mit unbekanntem Gegenstand',R=>{R.a.orte[0].nachFund=[{hat:['nix'],lines:['P|x']}]},'a.dose: nachFund: unbekannter Gegenstand nix'],
 ])test('prüfen: '+wer,()=>{const R=ratW();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
 test('prüfen: ein Instrument darf einen Klang unter audio/instr/ haben',()=>{
-  const k={melodien:{},wissen:{},fragen:[]};k.instrumente={triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ting.',klang:'audio/instr/triangel.mp3'}};
+  const k={melodien:{},wissen:{},fragen:[]};k.instrumente={triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ting.',klang:'audio/instr/triangel.mp3'}};
   assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{katalog:k}),[]);
   k.instrumente.triangel.klang='audio/nk/x.mp3';hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{katalog:k}),'Katalog: Instrument triangel: klang muss unter audio/instr/ liegen und auf .mp3 enden');
 });
@@ -1574,3 +1576,65 @@ for(const[wer,aendere,meldung]of[
  ['neben einer zweiten Art',R=>{reihIn(R).code='?'},'b.raetsel: Rätsel braucht genau eine Art'],
 ])test('prüfen: Reihenfolge '+wer,()=>{const R=reihenWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
 test('Suchlauf: ein Rätsel Reihenfolge ist ein Zug',()=>{assert.equal(PRUEFUNG.loesbar(reihenWelt(),KOMBI,START,ziel).loesbar,true)});
+
+/* ---- K26: gehörte Fassung (gehoertAls), Namen der Fassungen, Orchester nur bei Proben, Hören-Ort als Probe ---- */
+const{katGehoert,gehoertWelt,probeWelt,PAUSE}=require('./beispielwelt.js');
+const walzerIn=E=>E.katalog.melodien.walzer,hWalzer=R=>R.a.orte.find(o=>o.id==='h_walzer');
+test('prüfen: gehörte Fassung, Instrumente mit Art und eine Probe in gültiger Form ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(gehoertWelt(),KOMBI,START,{katalog:katGehoert()}),[]);
+  assert.deepEqual(PRUEFUNG.pruefen(probeWelt(),KOMBI,START,{katalog:katPult()}),[]);
+  const R=probeWelt([]);hWalzer(R).probe.nicht=['ganz'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),[],'nicht allein genügt als Bedingung');
+});
+for(const[wer,aendere,meldung]of[
+ ['gehoertAls ist keine Fassung',(R,E)=>{walzerIn(E).gehoertAls='geige'},'Katalog: Melodie walzer: gehoertAls geige ist keine Fassung'],
+ ['gehoertAls als Zahl',(R,E)=>{walzerIn(E).gehoertAls=3},'Katalog: Melodie walzer: gehoertAls muss ein Text sein'],
+ ['gehoertAls Orchester',(R,E)=>{walzerIn(E).gehoertAls='orchester';walzerIn(E).ausschnitt='stuecke/walzer/walzer-orchester'},'Katalog: Melodie walzer: gehoertAls darf nicht orchester sein (Orchester nur bei Proben und im Finale)'],
+ ['gehoertAls ohne Datei in klang',(R,E)=>{walzerIn(E).gehoertAls='celesta'},'Katalog: Melodie walzer: gehoertAls celesta fehlt in klang'],
+ ['ausschnitt ist nicht die gehörte Fassung',(R,E)=>{walzerIn(E).ausschnitt='stuecke/walzer/walzer-orchester'},'Katalog: Melodie walzer: ausschnitt muss die gehörte Fassung sein (stuecke/walzer/walzer-spieluhr)'],
+ ['Hören-Ort spielt eine andere Fassung als gehoertAls',(R,E)=>{hWalzer(R).fassung='summen'},'a.h_walzer: spielt summen, im Notizbuch steht walzer aber als spieluhr (gehoertAls)'],
+ ['kein Hören-Ort außerhalb einer Probe spielt gehoertAls',(R,E)=>{hWalzer(R).fassung='orchester';hWalzer(R).probe={wenn:['ganz'],pause:PAUSE.slice()}},'Katalog: Melodie walzer: kein Hören-Ort außerhalb einer Probe spielt spieluhr (gehoertAls)'],
+ ['Orchester ohne Probe',(R,E)=>{hWalzer(R).fassung='orchester'},'a.h_walzer: Orchester nur bei einer Probe (probe)'],
+ ['Orchester als Standardfassung ohne Probe',(R,E)=>{delete hWalzer(R).fassung},'a.h_walzer: Orchester nur bei einer Probe (probe)'],
+ ['eine Probe, die die gehörte Fassung spielt, zählt nicht',(R,E)=>{hWalzer(R).probe={wenn:['ganz'],pause:PAUSE.slice()}},'Katalog: Melodie walzer: kein Hören-Ort außerhalb einer Probe spielt spieluhr (gehoertAls)'],
+ ['Instrument ohne art',(R,E)=>{delete E.katalog.instrumente.triangel.art},'Katalog: Instrument triangel: art muss schlag oder melodie sein'],
+ ['Instrument mit unbekannter art',(R,E)=>{E.katalog.instrumente.triangel.art='blasen'},'Katalog: Instrument triangel: art muss schlag oder melodie sein'],
+ ['Schlagwerk mit lage',(R,E)=>{E.katalog.instrumente.triangel.lage=0},'Katalog: Instrument triangel: lage und umfang nur bei art melodie'],
+ ['Melodieinstrument ohne lage',(R,E)=>{delete E.katalog.instrumente.glockenspiel.lage},'Katalog: Instrument glockenspiel: lage muss eine ganze Zahl von -3 bis 3 sein'],
+ ['Melodieinstrument mit lage 4',(R,E)=>{E.katalog.instrumente.glockenspiel.lage=4},'Katalog: Instrument glockenspiel: lage muss eine ganze Zahl von -3 bis 3 sein'],
+ ['Melodieinstrument ohne umfang',(R,E)=>{delete E.katalog.instrumente.glockenspiel.umfang},"Katalog: Instrument glockenspiel: umfang muss [tiefster, höchster Ton] sein"],
+ ['umfang verkehrt herum',(R,E)=>{E.katalog.instrumente.glockenspiel.umfang=['c8','g5']},"Katalog: Instrument glockenspiel: umfang muss [tiefster, höchster Ton] sein"],
+ ['umfang mit ungültigem Ton',(R,E)=>{E.katalog.instrumente.glockenspiel.umfang=['g5','h7']},"Katalog: Instrument glockenspiel: umfang muss [tiefster, höchster Ton] sein"],
+ ['Melodie unter dem Umfang',(R,E)=>{E.katalog.instrumente.glockenspiel.lage=0},'Katalog: Instrument glockenspiel: Melodie marsch liegt mit lage 0 nicht im Umfang g5 bis c8'],
+ ['Melodie über dem Umfang',(R,E)=>{E.katalog.instrumente.glockenspiel.umfang=['g5','e6']},'Katalog: Instrument glockenspiel: Melodie marsch liegt mit lage 1 nicht im Umfang g5 bis e6'],
+ ['Kreuz zählt im Umfang',(R,E)=>{E.katalog.instrumente.glockenspiel.umfang=['g#5','c8']},'Katalog: Instrument glockenspiel: Melodie walzer liegt mit lage 1 nicht im Umfang g#5 bis c8'],
+])test('prüfen: '+wer,()=>{const R=gehoertWelt(),E={katalog:katGehoert()};aendere(R,E);hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+for(const[wer,aendere,meldung]of[
+ ['Probe an einem Ort, der nicht hört',R=>{R.a.orte[0].probe={wenn:['ganz'],pause:PAUSE.slice()}},'a.dose: probe nur bei hoeren'],
+ ['Probe als Text',R=>{hWalzer(R).probe='ja'},'a.h_walzer: probe muss ein Objekt mit wenn, nicht und pause sein'],
+ ['Probe ohne pause',R=>{delete hWalzer(R).probe.pause},'a.h_walzer: probe braucht pause (Liste von Zeilen)'],
+ ['Probe mit leerer pause',R=>{hWalzer(R).probe.pause=[]},'a.h_walzer: probe braucht pause (Liste von Zeilen)'],
+ ['Pausen-Zeile ohne Sprecher',R=>{hWalzer(R).probe.pause=['Pause.']},'a.h_walzer: Zeile ohne gültigen Sprecher: Pause.'],
+ ['Probe ohne Bedingung',R=>{hWalzer(R).probe.wenn=[]},'a.h_walzer: probe braucht eine Bedingung (wenn oder nicht)'],
+ ['Probe mit wenn als Text',R=>{hWalzer(R).probe.wenn='ganz'},'a.h_walzer: probe: wenn muss eine Liste von Flaggen sein'],
+ ['Probe mit unbekannter Flagge',R=>{hWalzer(R).probe.wenn=['gibts_nicht']},'a.h_walzer: unbekannte Flagge gibts_nicht'],
+ ['Probe hängt am Versteck',R=>{R.a.orte.push({id:'nuss',art:'versteck',x:3,y:3,cap:'N',lines:['E|Ein Nussknacker.'],lohn:{art:'wissen',id:'w'}});hWalzer(R).probe.wenn=['nuss:a']},'a.h_walzer: Hauptweg darf nicht vom Versteck abhängen: nuss:a'],
+])test('prüfen: '+wer,()=>{const R=probeWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
+test('texte: die Pausen-Zeile einer Probe ist ein gesprochener Satz',()=>{
+  assert.ok(PRUEFUNG.texte(probeWelt().a).includes('Die Musiker stimmen gerade. Komm später wieder.'));
+});
+test('wirksameFlaggen: wenn und nicht einer Probe zählen zum Zustand',()=>{
+  const R=probeWelt(['probe_an']);hWalzer(R).probe.nicht=['probe_aus'];
+  const w=PRUEFUNG.wirksameFlaggen(R);assert.ok(w.has('probe_an')&&w.has('probe_aus'));
+  assert.ok(!PRUEFUNG.wirksameFlaggen(pultWelt()).has('probe_an'));
+});
+test('Suchlauf: ein Stück aus einer Probe bleibt erreichbar, wenn die Probe spielen kann; spielt sie nie, ist das Rätsel nicht lösbar und der Ort nie erreicht',()=>{
+  const ziel=z=>z.blaetter.includes('p1');
+  const r=PRUEFUNG.loesbar(probeWelt(['ganz']),KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+  const nie=PRUEFUNG.loesbar(probeWelt(['benannt']),KOMBI,START,ziel); // benannt kommt erst nach dem Pult, das den Walzer braucht
+  assert.equal(nie.loesbar,false);assert.ok(nie.nie.includes('a.h_walzer'),nie.nie.join(','));
+  const frei=probeWelt(['benannt']);frei.a.orte.find(o=>o.id==='h_polka').probe={wenn:['benannt'],pause:PAUSE.slice()};hWalzer(frei).probe={wenn:['ganz'],pause:PAUSE.slice()};
+  const p=PRUEFUNG.loesbar(frei,KOMBI,START,ziel);
+  assert.equal(p.loesbar,true);assert.ok(!p.nie.includes('a.h_polka'),'nach dem Ziel spielt auch die Polka-Probe');
+});

@@ -29,6 +29,8 @@
    Karte: karteWeg liefert den Linienzug zwischen zwei Stationen, stationVon die Station eines Raums, reise setzt Raum und Position an den Einstieg einer Station. Ein Ausgang mit ziel:'karte' meldet {art:'karte',von} und ändert Raum und Position nicht (gibt, flagge, blatt und klaert gelten schon beim Öffnen).
    Hören-Ort (art hoeren, melodie, lines): setzt gehoert:<melodie> und meldet {art:'hoeren',melodie,erstmals,lines}; lines kommen nur beim ersten Hören dieser Melodie
    (an welchem Ort auch immer). erstmals steuert nur, was die Ansicht zeigt, und ändert keinen Zug im Spiel.
+   Probe (probe:{wenn,nicht,pause} an einem Hören-Ort): gespielt wird nur, wenn wenn und nicht gelten; sonst meldet der Ort {art:'pause',ort,melodie,lines:pause}
+   und setzt nichts (keine Melodie gehört, keine Flagge, nicht erledigt).
    notizbuch(z,KAT) ist eine Ansicht auf Flaggen und Katalog, kein eigener Speicher: Melodien (gehoert, erst mit kennt:<id> samt Namen), Gelerntes (gelernt:<id>) und offene Fragen
    (wenn und nicht des Katalogs); ihre Listen und Noten sind Verweise in den Katalog. Die Flaggen, die nur das Notizbuch liest, zählt pruefung.js nicht als wirksam.
    Versteck (art versteck, lines, sonst, lohn {art instrument|wissen|tipp, id}): der kleine Nussknacker eines Raums. Der erste Fund setzt nuss:<raum> (und instrument:<id> bei einem Instrument)
@@ -100,7 +102,7 @@ const WELT=(()=>{
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
   const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
-    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
+    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
   /* Zeilen eines Rätsels benennen (am Notenpult) */
   const zeilenBenennen=q=>{
     if(!einfach(q)||!q.benennen)return[];
@@ -192,15 +194,21 @@ const WELT=(()=>{
   const funde=(z,tasche,blaetter)=>{
     for(const g of z.tasche)if(!tasche.includes(g))neuGetan(z,'f:'+g);
     for(const b of z.blaetter)if(!blaetter.includes(b))neuGetan(z,'b:'+b)};
-  /* Notizbuch: eine Ansicht auf Flaggen und Katalog, kein eigener Speicher */
+  /* Notizbuch: eine Ansicht auf Flaggen und Katalog, kein eigener Speicher.
+     Klänge gehören an ihren Ort (Entwurf Klangwerkstatt, Auftraggeber 16.12.2026): Je Melodie liefert das Notizbuch nur das Notenbild (takt, noten) und
+     summen (Weg der Summen-Fassung, ohne audio/ und .mp3), keinen ausschnitt und keine Fassung eines Orts (Drehorgel, Spieluhr, Klavier, Orchester).
+     Ist die Melodie gehört und benannt (kennt), nennt spielbarMit die gesammelten Melodieinstrumente (art melodie) und mittippenMit das gesammelte
+     Schlagwerk (art schlag), je [{id,name}]; gesammelt heißt instrument:<id>. */
   function notizbuch(z,KAT,R){
     const f=n=>!!z.flaggen[n],ok=x=>(x.wenn||[]).every(f)&&!(x.nicht||[]).some(f);
+    const gesammelt=art=>Object.entries(KAT.instrumente||{}).filter(([id,i])=>einfach(i)&&i.art===art&&f('instrument:'+id)).map(([id,i])=>({id,name:i.name}));
     const melodien=Object.entries(KAT.melodien||{}).filter(([id])=>f('gehoert:'+id)).map(([id,m])=>{
       const benannt=f('kennt:'+id);
-      return{id,name:benannt?m.name:null,titel:benannt?m.name:'Eine Melodie '+(m.fundort||'unterwegs'),ausschnitt:m.ausschnitt,summen:m.summen,takt:m.takt,noten:m.noten}});
+      return{id,name:benannt?m.name:null,titel:benannt?m.name:'Eine Melodie '+(m.fundort||'unterwegs'),summen:m.summen,takt:m.takt,noten:m.noten,
+        spielbarMit:benannt?gesammelt('melodie'):[],mittippenMit:benannt?gesammelt('schlag'):[]}});
     const gelernt=Object.entries(KAT.wissen||{}).filter(([id])=>f('gelernt:'+id)).map(([id,w])=>({id,text:w.text,zusatz:!!w.zusatz,tipp:!!w.tipp}));
     const fragen=(KAT.fragen||[]).filter(ok).map(q=>({id:q.id,text:q.text}));
-    const instrumente=Object.entries(KAT.instrumente||{}).filter(([id])=>f('instrument:'+id)).map(([id,i])=>({id,name:i.name,familie:i.familie,bild:i.bild,text:i.text,klang:i.klang||null}));
+    const instrumente=Object.entries(KAT.instrumente||{}).filter(([id])=>f('instrument:'+id)).map(([id,i])=>({id,name:i.name,familie:i.familie,art:i.art||null,bild:i.bild,text:i.text,klang:i.klang||null}));
     return{melodien,gelernt,fragen,instrumente,nussknacker:R?nussknacker(z,R):{gefunden:Object.keys(z.flaggen).filter(n=>n.startsWith('nuss:')&&z.flaggen[n]).length,gesamt:null}}}
   /* Verstecke aller Räume und wie viele davon gefunden sind (Flagge nuss:<raum>); gibt jedes Mal ein neues Objekt zurück */
   function nussknacker(z,R){
@@ -258,7 +266,9 @@ const WELT=(()=>{
         const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
         return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
       case 'gespraech':wirkung(z,raum,o);return{art:'gespraech',ort:id,knoten:startKnoten(z,o)};
-      case 'hoeren':{const erstmals=!z.flaggen['gehoert:'+o.melodie];wirkung(z,raum,o);return{art:'hoeren',melodie:o.melodie,erstmals,lines:erstmals?(o.lines||[]):[]}}
+      case 'hoeren':{
+        if(einfach(o.probe)&&!gilt(z,o.probe))return{art:'pause',ort:id,melodie:o.melodie,lines:o.probe.pause||[]};
+        const erstmals=!z.flaggen['gehoert:'+o.melodie];wirkung(z,raum,o);return{art:'hoeren',melodie:o.melodie,erstmals,lines:erstmals?(o.lines||[]):[]}}
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
         wirkung(z,raum,o);

@@ -15,6 +15,9 @@ const ZEILE=/^[ETPKBD]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar
 const MASSSTAB_MIN=0.6,MASSSTAB_MAX=2.2; // Faktor für die Größe der Figuren eines Raums (Standard 1)
 const FLAECHE_MAX=4,TIPPKREIS=9; // höchstens vier Rechtecke je Fläche; Radius der kleinsten Tippstelle eines Orts in der Ansicht (TIPP_MIN 18 in ansicht.js)
+const TONLAGE=/^([a-g])([#b]?)([0-8])$/; // Töne eines Instrumentenumfangs, a0 bis c8
+const tonHoehe=t=>{const m=typeof t==='string'?t.match(TONLAGE):null;return m?12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0):null}; // MIDI-Nummer, c4 = 60
+const INSTRUMENT_ARTEN=['schlag','melodie']; // Schlagwerk tippt mit, ein Melodieinstrument spielt die Melodie
 const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
 const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln
 const FIGUR=/^[a-z0-9_-]+$/; // Name eines Figurenbilds img/fig/<name>.webp (ob die Datei da ist, prüft tests/raeume.test.js)
@@ -285,6 +288,13 @@ function pruefeOrt(k,o){
   if(o.fassung!==undefined){ // Klangfassung des Hören-Orts (Schlüssel von klang der Melodie, Standard orchester); den Katalog prüft pruefeVerweise
     if(!text(o.fassung))fe('fassung muss ein Text sein');
     if(o.art!=='hoeren')fe('fassung nur bei hoeren')}
+  if(o.probe!==undefined){ // Hören-Ort als Probe: spielt nur, wenn wenn und nicht gelten, sonst die Pausen-Zeilen; die Flaggen prüft pruefeVerweise
+    if(o.art!=='hoeren')fe('probe nur bei hoeren');
+    if(!obj(o.probe))fe('probe muss ein Objekt mit wenn, nicht und pause sein');
+    else{
+      for(const n of['wenn','nicht'])if(o.probe[n]!==undefined&&!flaggenListe(o.probe[n]))fe('probe: '+n+' muss eine Liste von Flaggen sein');
+      if(![o.probe.wenn,o.probe.nicht].some(x=>Array.isArray(x)&&x.length))fe('probe braucht eine Bedingung (wenn oder nicht)');
+      if(Array.isArray(o.probe.pause)&&o.probe.pause.length)zl.push(...o.probe.pause);else fe('probe braucht pause (Liste von Zeilen)')}}
   if(o.nennt!==undefined){
     if(typeof o.nennt!=='boolean')fe('nennt muss true oder false sein');
     if(o.art!=='hoeren')fe('nennt nur bei hoeren')}
@@ -317,7 +327,7 @@ function pruefeVerweise(R,K,extra={}){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
     if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
-    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[]),...liste(o.nachFund).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
+    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[]),...liste(o.nachFund).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.probe)?[...liste(o.probe.wenn),...liste(o.probe.nicht)]:[])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
     if(o.klaert!==undefined){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
@@ -344,7 +354,13 @@ function pruefeVerweise(R,K,extra={}){
   for(const[,o,k]of orte)if(o.art==='hoeren'){
     if(!KAT)f.push(k+': art hoeren, aber kein Katalog übergeben');
     else if(obj(KAT.melodien)&&text(o.melodie)&&!hat(KAT.melodien,o.melodie))f.push(k+': unbekannte Melodie '+o.melodie);
-    else if(text(o.fassung)&&obj(KAT.melodien)){const m=KAT.melodien[o.melodie];if(!(obj(m)&&obj(m.klang)&&hat(m.klang,o.fassung)))f.push(k+': fassung '+o.fassung+' gibt es für '+o.melodie+' nicht (klang)')}}
+    else if(text(o.fassung)&&obj(KAT.melodien)){const m=KAT.melodien[o.melodie];if(!(obj(m)&&obj(m.klang)&&hat(m.klang,o.fassung)))f.push(k+': fassung '+o.fassung+' gibt es für '+o.melodie+' nicht (klang)')}
+    if(KAT&&obj(KAT.melodien)&&text(o.melodie)&&hat(KAT.melodien,o.melodie)&&o.probe===undefined){ // außerhalb einer Probe: kein Orchester, und es klingt wie im Notizbuch
+      const m=obj(KAT.melodien[o.melodie])?KAT.melodien[o.melodie]:{},fa=text(o.fassung)?o.fassung:'orchester';
+      if(o.fassung==='orchester'||(o.fassung===undefined&&obj(m.klang)&&hat(m.klang,'orchester')))f.push(k+': Orchester nur bei einer Probe (probe)');
+      if(text(m.gehoertAls)&&fa!==m.gehoertAls)f.push(k+': spielt '+fa+', im Notizbuch steht '+o.melodie+' aber als '+m.gehoertAls+' (gehoertAls)')}}
+  if(KAT&&obj(KAT.melodien))for(const[id,m]of Object.entries(KAT.melodien))if(obj(m)&&text(m.gehoertAls)&&!orte.some(([,o])=>o.art==='hoeren'&&o.melodie===id&&o.probe===undefined&&(text(o.fassung)?o.fassung:'orchester')===m.gehoertAls))
+    f.push('Katalog: Melodie '+id+': kein Hören-Ort außerhalb einer Probe spielt '+m.gehoertAls+' (gehoertAls)');
   for(const[,o,k]of orte)if(o.art==='versteck'&&obj(o.lohn)&&LOEHNE.includes(o.lohn.art)&&text(o.lohn.id)){ // Belohnung im Katalog
     const l=o.lohn;
     if(!KAT)f.push(k+': art versteck, aber kein Katalog übergeben');
@@ -472,6 +488,13 @@ function pruefeKatalog(KAT){
       else for(const[n,d]of Object.entries(m.klang)){
         if(!FASSUNGEN.includes(n))fe('klang '+n+' ist keine Fassung');
         else if(!(typeof d==='string'&&/^audio\/stuecke\/[^\s]+\.mp3$/.test(d)))fe('klang '+n+' muss unter audio/stuecke/ liegen und auf .mp3 enden')}}
+    if(m.gehoertAls!==undefined){ // so hat das Kind die Melodie gehört; das Notizbuch spielt sie so nach, ausschnitt ist diese Datei (ohne audio/ und .mp3)
+      const g=m.gehoertAls,d=obj(m.klang)&&text(g)&&hat(m.klang,g)?m.klang[g]:null;
+      if(!text(g))fe('gehoertAls muss ein Text sein');
+      else if(!FASSUNGEN.includes(g))fe('gehoertAls '+g+' ist keine Fassung');
+      else if(g==='orchester')fe('gehoertAls darf nicht orchester sein (Orchester nur bei Proben und im Finale)');
+      else if(typeof d!=='string')fe('gehoertAls '+g+' fehlt in klang');
+      else if(m.ausschnitt!==d.replace(/^audio\//,'').replace(/\.mp3$/,''))fe('ausschnitt muss die gehörte Fassung sein ('+d.replace(/^audio\//,'').replace(/\.mp3$/,'')+')')}
     if(!Array.isArray(m.aehnlich))fe('aehnlich muss eine Liste sein');
     else for(const a of m.aehnlich){
       if(a===id)fe('aehnlich nennt die Melodie selbst');
@@ -488,6 +511,15 @@ function pruefeKatalog(KAT){
       if(!obj(i)){fe('kein Objekt');continue}
       for(const n of['name','familie','text'])if(!text(i[n]))fe(n+' fehlt');
       if(!(text(i.bild)&&i.bild.startsWith('img/instrumente/')))fe('bild muss unter img/instrumente/ liegen');
+      if(!INSTRUMENT_ARTEN.includes(i.art))fe('art muss schlag oder melodie sein');
+      else if(i.art==='schlag'){if(i.lage!==undefined||i.umfang!==undefined)fe('lage und umfang nur bei art melodie')}
+      else{ // lage: Oktavversatz gegen die Noten des Katalogs; umfang: tiefster und höchster Ton, den das Spiel nutzt
+        const u=Array.isArray(i.umfang)&&i.umfang.length===2?i.umfang.map(tonHoehe):null;
+        if(!(Number.isInteger(i.lage)&&Math.abs(i.lage)<=3))fe('lage muss eine ganze Zahl von -3 bis 3 sein');
+        if(!(u&&u[0]!==null&&u[1]!==null&&u[0]<u[1]))fe('umfang muss [tiefster, höchster Ton] sein, zum Beispiel [\'c5\',\'c7\']');
+        else if(Number.isInteger(i.lage))for(const[mid,m]of Object.entries(KAT.melodien))if(obj(m)&&Array.isArray(m.noten)){
+          const h=m.noten.map(n=>Array.isArray(n)?tonHoehe(n[0]):null).filter(x=>x!==null).map(x=>x+12*i.lage);
+          if(h.some(x=>x<u[0]||x>u[1]))fe('Melodie '+mid+' liegt mit lage '+i.lage+' nicht im Umfang '+i.umfang[0]+' bis '+i.umfang[1])}}
       if(i.klang!==undefined&&!(typeof i.klang==='string'&&/^audio\/instr\/[^\s]+\.mp3$/.test(i.klang)))fe('klang muss unter audio/instr/ liegen und auf .mp3 enden')}}
   const ids=new Set();
   Array.from(KAT.fragen).forEach((q,i)=>{
@@ -612,7 +644,7 @@ const texteGegenstaende=G=>obj(G)?Object.values(G).flatMap(g=>obj(g)&&Array.isAr
    gehoert:<melodie> für erstmals bei einem Hören-Ort, nuss:<raum> und instrument:<id> der Verstecke (nur Anzeige und Zähler; das Versteck liest gelernt:<wissen> nur, um das Wissen beim nächsten Antippen noch einmal zu zeigen) und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
    Steht eine davon zugleich in einer der Bedingungen oben (zum Beispiel braucht eines Tors), zählt sie dort. Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
    Seit K20 auch leitet (wenn, nicht: Umleitung ins Gespräch vor der Sperre) und kennt:<lösung> eines Rätsels benennen (geloest und benenne lesen es).
-   Seit K23 auch abgelegt:<raum.ort> eines Orts mit nimmt (fehlt liest es). Die Hand (z.hand) zählt nicht zum Zustand: Der Suchlauf übergibt den benutzten
+   Seit K23 auch abgelegt:<raum.ort> eines Orts mit nimmt (fehlt liest es). Seit K26 auch wenn und nicht einer Probe an einem Hören-Ort. Die Hand (z.hand) zählt nicht zum Zustand: Der Suchlauf übergibt den benutzten
    Gegenstand selbst (jeder Gegenstand der Tasche, der zum mit eines Orts passt), die Hand wählt ihn in der Ansicht nur aus.
    Keine Lesestelle sind nachFund (Bedingungen nur für Zeilen) und rat (Reihen mit wenn, nicht, hat, ohne): Der Rat ändert nur gesprochene Zeilen und Zähler außerhalb des Zustandsschlüssels, keinen Zug.
    Keine Lesestelle sind die flagge einer Kombination (kombinieren setzt sie nur) und migriere (liest Flaggen beim Laden eines Spielstands, nie im Suchlauf).
@@ -624,6 +656,7 @@ function wirksameFlaggen(R){
     nimm(o.braucht);
     if(obj(o.zeige)){nimm(o.zeige.wenn);nimm(o.zeige.nicht)}
     if(obj(o.leitet)){nimm(o.leitet.wenn);nimm(o.leitet.nicht)}
+    if(obj(o.probe)){nimm(o.probe.wenn);nimm(o.probe.nicht)} // eine Probe in der Pause setzt gehoert und kennt nicht
     if(o.nimmt===true&&o.mit)s.add('abgelegt:'+WELT.key(rid,o.id)); // fehlt liest es: der abgegebene Gegenstand gilt als mit
     if(obj(o.raetsel)&&text(o.raetsel.benennen))s.add('kennt:'+o.raetsel.benennen); // geloest löst ein Rätsel benennen nur mit dem Namen
     for(const x of liste(o.reaktionen))if(obj(x)){nimm(x.wenn);nimm(x.nicht)}
@@ -663,7 +696,7 @@ function gespraechZustaende(z,R,o,b,ctx){
    Wissen aus einer Reaktion gilt als bis zum Ende gelesen; gesehen und zaehler zählen nicht zum Zustandsschlüssel.
    Wer einen Raum betritt (Ausgang in einen Raum, Reise über die Karte), für den löst die Ansicht sofort den Ort aus eintritt aus:
    Statt des bloßen Raumwechsels zählen dann die Zustände danach (bei einem Gespräch jede Stelle, an der man es verlassen kann).
-   Ist der Ort gesperrt, bleibt es beim Raumwechsel. Der Startzustand selbst bleibt unberührt, der Ort lässt sich dort ja antippen. */
+   Ist der Ort gesperrt, bleibt es beim Raumwechsel. Eine Probe in der Pause zählt nicht als erreicht (nie nennt eine Probe, die nie spielt). Der Startzustand selbst bleibt unberührt, der Ort lässt sich dort ja antippen. */
 function schritte(z,kz,R,K,ctx,erreicht,karte){
   const aus=new Map();
   const nimm=c=>{delete c.bekannt;const k=zk(c,ctx);if(k!==kz)aus.set(k,c)}; // bekannt (Fortschritt) lenkt keinen Zug und machte jede Kopie nur größer
@@ -678,7 +711,7 @@ function schritte(z,kz,R,K,ctx,erreicht,karte){
   const probiere=f=>{const c=WELT.klon(z);if(f(c))betrete(c);else nimm(c)}; // f meldet true, wenn ein Raum betreten wurde
   for(const o of R[z.raum].orte)
     for(const b of[null,...(o.mit&&z.tasche.includes(o.mit)?[o.mit]:[])]){
-      probiere(c=>{const r=WELT.ausloesen(c,R,o.id,b);if(!['gesperrt','unsichtbar'].includes(r.art))erreicht.add(WELT.key(z.raum,o.id));if(r.art==='raetsel'){const g=WELT.geloest(c,R,o.id);if(g.wissen)WELT.gelesen(c,g.wissen)}if(r.wissen)WELT.gelesen(c,r.wissen);return r.art==='ausgang'});
+      probiere(c=>{const r=WELT.ausloesen(c,R,o.id,b);if(!['gesperrt','unsichtbar','pause'].includes(r.art))erreicht.add(WELT.key(z.raum,o.id));if(r.art==='raetsel'){const g=WELT.geloest(c,R,o.id);if(g.wissen)WELT.gelesen(c,g.wissen)}if(r.wissen)WELT.gelesen(c,r.wissen);return r.art==='ausgang'});
       if(o.art==='gespraech'||obj(o.leitet))for(const c of gespraechZustaende(z,R,o,b,ctx))nimm(c);
       if(o.art==='ausgang'&&o.ziel==='karte'&&karte)for(const s of Object.keys(karte.stationen))
         probiere(c=>WELT.ausloesen(c,R,o.id,b).art==='karte'&&WELT.reise(c,R,karte,s).ok)}

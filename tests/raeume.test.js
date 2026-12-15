@@ -72,7 +72,7 @@ test('Die Räume zeigen die neuen Bilder unter img/szenen',()=>{
 test('Summen- und Ausschnitt-Dateien existieren und kommen aus der Klangwerkstatt (audio/stuecke)',()=>{
   for(const[id,m]of Object.entries(KATALOG.melodien)){
     da('audio/'+m.summen+'.mp3');da('audio/'+m.ausschnitt+'.mp3');
-    assert.equal('audio/'+m.ausschnitt+'.mp3',m.klang.orchester,id+': der Ausschnitt ist die Orchesterfassung');
+    assert.equal('audio/'+m.ausschnitt+'.mp3',m.klang[m.gehoertAls],id+': der Ausschnitt ist die gehörte Fassung (K26)');
     assert.equal('audio/'+m.summen+'.mp3',m.klang.summen,id+': summen ist die Summen-Fassung');
     assert.ok(!/^nk\/|^mel\//.test(m.ausschnitt+' '+m.summen),id+': kein Verweis mehr auf die Schellack-Ausschnitte');
   }
@@ -1404,4 +1404,31 @@ test('Die Tür zum Probensaal kündigt nach Akt 1 die Probe an und meldet akt_en
   const vor=WELT.ausloesen(z,RAEUME,'probensaal',null,()=>0);assert.equal(vor.akt_ende,undefined);
   z.flaggen.akt1_ende=true;
   for(let i=0;i<2;i++){const r=WELT.ausloesen(z,RAEUME,'probensaal',null,()=>0);assert.equal(r.akt_ende,1);assert.match(r.lines.join(' '),/Gleich beginnt dort die Probe/)}
+});
+
+/* ---- K26: Ganze Stücke nur im Finale, Orchester nur bei Proben, Klänge gehören an ihren Ort; Instrumente spielen ---- */
+test('Katalog: gehoertAls ist die Fassung des Hören-Orts (Marsch Drehorgel, Walzer und Zuckerfee Spieluhr), ausschnitt (Rückfallklang) ist diese Fassung',()=>{
+  assert.deepEqual(Object.fromEntries(Object.entries(KATALOG.melodien).map(([id,m])=>[id,m.gehoertAls])),{marsch:'drehorgel',walzer:'spieluhr',zuckerfee:'spieluhr'});
+  for(const[id,m]of Object.entries(KATALOG.melodien))assert.equal(m.ausschnitt,m.klang[m.gehoertAls].replace(/^audio\//,'').replace(/\.mp3$/,''),id);
+});
+test('Akt 1: kein Ort spielt das Orchester, es gibt noch keine Probe; die Orchesterfassung bleibt im Katalog (für Proben und Tests)',()=>{
+  for(const[rid,o]of alleOrte()){
+    assert.equal(o.probe,undefined,rid+'.'+o.id+': in Akt 1 gibt es keine Probe');
+    if(o.art==='hoeren')assert.ok(o.fassung&&o.fassung!=='orchester',rid+'.'+o.id+': spielt '+(o.fassung||'orchester (Standard)'));
+    assert.ok(!/-orchester-|fassung":"orchester/.test(JSON.stringify(o)),rid+'.'+o.id+' verweist auf eine Orchesterfassung');
+  }
+  for(const[id,m]of Object.entries(KATALOG.melodien)){assert.ok(m.klang.orchester,id+': Orchesterfassung fehlt im Katalog');da(m.klang.orchester)}
+});
+const alleFlaggen=()=>{const z=WELT.neu(RAEUME,START);
+  for(const id of Object.keys(KATALOG.melodien)){z.flaggen['gehoert:'+id]=true;z.flaggen['kennt:'+id]=true}
+  for(const id of Object.keys(KATALOG.instrumente))z.flaggen['instrument:'+id]=true;
+  for(const[rid,o]of alleOrte())z.erledigt[rid+'.'+o.id]=true;
+  return z};
+test('Notizbuch: kein Eintrag liefert eine Fassung eines Orts (Orchester, Drehorgel, Spieluhr, Klavier); je Melodie nur Notenbild und Summen',()=>{
+  const n=WELT.notizbuch(alleFlaggen(),KATALOG,RAEUME),alles=JSON.stringify(n);
+  for(const f of['orchester','drehorgel','spieluhr','klavier'])assert.ok(!new RegExp('-'+f+'-').test(alles),'Fassung '+f+' im Notizbuch');
+  for(const m of n.melodien){
+    assert.equal(m.ausschnitt,undefined,m.id+': ohne ausschnitt zeigt die Ansicht keinen Anhören-Knopf');
+    assert.equal('audio/'+m.summen+'.mp3',KATALOG.melodien[m.id].klang.summen,m.id);da('audio/'+m.summen+'.mp3');
+  }
 });

@@ -705,10 +705,10 @@ test('notizbuch: Melodien erst ohne Namen, dann mit Namen; Gelerntes; offene Fra
   assert.deepEqual(n.fragen,[]);
 });
 
-test('notizbuch: eine Melodie trägt Ausschnitt, Summen, Takt und Noten für die Ansicht',()=>{
+test('notizbuch: eine Melodie trägt Summen, Takt und Noten für die Ansicht, keinen Ausschnitt (K26: Klänge gehören an ihren Ort)',()=>{
   const{z}=ortWelt({});z.flaggen['gehoert:marsch']=true;
   const m=WELT.notizbuch(z,KAT_T).melodien[0];
-  assert.deepEqual(m,{id:'marsch',name:null,titel:'Eine Melodie vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2]]});
+  assert.deepEqual(m,{id:'marsch',name:null,titel:'Eine Melodie vom Weihnachtsmarkt',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2]],spielbarMit:[],mittippenMit:[]});
 });
 
 test('notizbuch: der Name allein genügt nicht, die Melodie muss auch gehört sein',()=>{
@@ -758,7 +758,7 @@ test('Hören-Ort: nur ein Ort der Art hoeren setzt gehoert, ein Feld melodie an 
 
 /* K14 Versteckte Nussknacker */
 const KAT_N={melodien:{},wissen:{kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
-  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},tamburin:{name:'Tamburin',familie:'Schlagwerk',bild:'img/instrumente/tamburin.webp',text:'Ein Fell mit Schellen.'}},fragen:[]};
+  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',text:'Ein Fell mit Schellen.'}},fragen:[]};
 const nuss=(lohn,mehr={})=>ortWelt({art:'versteck',cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.'],['E|Schon gefunden!']],lohn,...mehr});
 const IN={art:'instrument',id:'triangel'},WI={art:'wissen',id:'kutsche'},TI={art:'tipp',id:'tippbuero'};
 const versteckErgebnis=(lines,lohn,wissen=null,wiederholt=false)=>({art:'versteck',lines,reaktion:null,wissen,verweis:false,lohn,wiederholt});
@@ -823,7 +823,7 @@ test('notizbuch: gefundene Instrumente in Katalogreihenfolge, Zähler, Tipp-Mark
   z.flaggen['instrument:tamburin']=true;z.flaggen['instrument:triangel']=true;z.flaggen['nuss:a']=true;
   const n=WELT.notizbuch(z,KAT_N,R);
   assert.deepEqual(n.instrumente.map(i=>i.id),['triangel','tamburin']);
-  assert.deepEqual(n.instrumente[0],{id:'triangel',name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.',klang:null}); // klang seit K22 (audio/instr/)
+  assert.deepEqual(n.instrumente[0],{id:'triangel',name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.',klang:null}); // klang seit K22 (audio/instr/), art seit K26
   assert.deepEqual(n.nussknacker,{gefunden:1,gesamt:1});
   z.flaggen['gelernt:tippbuero']=true;z.flaggen['gelernt:kutsche']=true;
   assert.deepEqual(WELT.notizbuch(z,KAT_N,R).gelernt.map(w=>[w.id,w.zusatz,w.tipp]),[['kutsche',true,false],['tippbuero',false,true]]);
@@ -1616,4 +1616,36 @@ test('lege: falsch ändert nichts und sagt, welche Plätze stimmen; richtig lös
 test('lege: ein gesperrtes Rätsel Reihenfolge gibt nichts',()=>{
   const{R,z}=reihenSpiel();const o=R.b.orte[1];o.braucht=['erzaehlt'];o.sperrgrund='E|Erst erzählen.';
   assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag','abend']),{art:'gesperrt'});assert.deepEqual(z.tasche,[]);
+});
+
+/* ---- K26: Das Notizbuch spielt die gehörte Fassung; Hören-Ort als Probe ---- */
+const{katGehoert,gehoertWelt,probeWelt,PAUSE}=require('./beispielwelt.js');
+test('notizbuch: je Melodie nur Notenbild und Summen, kein Klang eines Orts; gesammelte Instrumente nach Art, erst wenn die Melodie benannt ist',()=>{
+  const R=gehoertWelt(),K=katGehoert(),z=WELT.neu(R,START);z.flaggen['gehoert:walzer']=true;z.flaggen['instrument:triangel']=true;z.flaggen['instrument:glockenspiel']=true;
+  let m=WELT.notizbuch(z,K,R).melodien[0];
+  assert.deepEqual(Object.keys(m).sort(),['id','mittippenMit','name','noten','spielbarMit','summen','takt','titel']);
+  assert.deepEqual([m.spielbarMit,m.mittippenMit],[[],[]],'noch nicht benannt');
+  z.flaggen['kennt:walzer']=true;m=WELT.notizbuch(z,K,R).melodien[0];
+  assert.deepEqual(m.spielbarMit,[{id:'glockenspiel',name:'Glockenspiel'}]);
+  assert.deepEqual(m.mittippenMit,[{id:'triangel',name:'Triangel'}]);
+  delete z.flaggen['instrument:glockenspiel'];
+  assert.deepEqual(WELT.notizbuch(z,K,R).melodien[0].spielbarMit,[],'nur gesammelte Instrumente');
+  assert.deepEqual(WELT.notizbuch(z,K,R).instrumente.map(i=>[i.id,i.art]),[['triangel','schlag']]);
+});
+test('Probe: ein Hören-Ort mit probe spielt nur, wenn die Bedingung gilt; sonst kommt die Pausen-Zeile und nichts wird gehört',()=>{
+  const R=probeWelt(),z=WELT.neu(R,START);
+  const r=WELT.ausloesen(z,R,'h_walzer',null);
+  assert.deepEqual(r,{art:'pause',ort:'h_walzer',melodie:'walzer',lines:PAUSE});
+  assert.ok(!z.flaggen['gehoert:walzer']&&!z.flaggen['kennt:walzer']&&!z.erledigt['a.h_walzer'],'in der Pause wird nichts gehört');
+  z.flaggen.ganz=true;
+  const s=WELT.ausloesen(z,R,'h_walzer',null);
+  assert.equal(s.art,'hoeren');assert.equal(s.erstmals,true);assert.ok(z.flaggen['gehoert:walzer']&&z.flaggen['kennt:walzer']);
+});
+test('Probe: nicht in der Bedingung sperrt das Spielen ebenfalls; ein Hören-Ort ohne probe spielt immer',()=>{
+  const R=probeWelt([]);R.a.orte.find(o=>o.id==='h_walzer').probe.nicht=['ganz'];
+  const z=WELT.neu(R,START);
+  assert.equal(WELT.ausloesen(z,R,'h_walzer',null).art,'hoeren');
+  const y=WELT.neu(R,START);y.flaggen.ganz=true;
+  assert.equal(WELT.ausloesen(y,R,'h_walzer',null).art,'pause');
+  assert.equal(WELT.ausloesen(y,R,'h_marsch',null).art,'hoeren');
 });

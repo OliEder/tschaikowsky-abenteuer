@@ -438,20 +438,25 @@ const LEER={
      Taktanfang fehlt, die drei d (Sechzehntel, Sechzehntel, Achtel) stehen als ein d, das als Schlusston um die fehlende Pause
      länger gehalten wird.
    Klänge (seit K22): ausschnitt und summen zeigen auf die Fassungen der Klangwerkstatt (audio/stuecke/, eigene Abschrift derselben Partitur, Takte im Dateinamen,
-   Herkunft in docs/medien.md); die gemessenen Takte liegen in diesen Takten. Die Tests prüfen, dass ausschnitt die Orchester- und summen die Summen-Fassung ist
+   Herkunft in docs/medien.md); die gemessenen Takte liegen in diesen Takten. Die Tests prüfen, dass ausschnitt die gehörte (gehoertAls) und summen die Summen-Fassung ist
    und jede genannte Datei vorhanden ist. Walzer (Orchester, Klavier) und Zuckerfee (Orchester, Klavier) beginnen mit vier Takten Einleitung, Spieluhr und Summen sofort. */
 /* Klangfassungen einer Melodie (klang): orchester, klavier, spieluhr, summen mit ihren Takten im Dateinamen, unter audio/stuecke/<melodie>/.
-   Ein Hören-Ort spielt klang[fassung] (Standard orchester), das Notenpult summen und klavier. */
+   Ein Hören-Ort spielt klang[fassung] (Standard orchester), das Notenpult summen und klavier.
+   Ganze Stücke nur im Finale, das Orchester nur bei Proben, Klänge gehören an ihren Ort (Entwurf Klangwerkstatt, Auftraggeber 16.12.2026): Die Orchesterfassung
+   bleibt in klang, in Akt 1 spielt sie kein Ort. gehoertAls ist die Fassung des Hören-Orts, an dem das Kind die Melodie hört; ausschnitt ist ihr Weg (ohne audio/
+   und .mp3, aus klang abgeleitet) und dient der Ansicht nur als Rückfallklang, wenn eine Datei nicht lädt. Das Notizbuch gibt ausschnitt nicht weiter: dort
+   gibt es nur das Summen und die gesammelten Melodieinstrumente. */
+const gehoert=m=>({...m,ausschnitt:m.klang[m.gehoertAls].slice('audio/'.length,-'.mp3'.length)});
 const klang=(m,{orchester,klavier,spieluhr,summen,drehorgel})=>{const d=(f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3';
   return{orchester:d('orchester',orchester),klavier:d('klavier',klavier),spieluhr:d('spieluhr',spieluhr),summen:d('summen',summen),...(drehorgel?{drehorgel:d('drehorgel',drehorgel)}:{})}}; // drehorgel nur beim Marsch
 const KATALOG={
  melodien:{
-  marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'stuecke/marsch/marsch-orchester-1-16',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16',drehorgel:'1-16'}),takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4],['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]},
-  walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'stuecke/walzer/walzer-orchester-34-60',summen:'stuecke/walzer/walzer-summen-38-60',klang:klang('walzer',{orchester:'34-60',klavier:'34-60',spieluhr:'38-60',summen:'38-60'}),takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']},
-  zuckerfee:{name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'stuecke/zuckerfee/zuckerfee-orchester-1-16',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}},
+  marsch:gehoert({name:'Marsch',fundort:'vom Weihnachtsmarkt',gehoertAls:'drehorgel',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16',drehorgel:'1-16'}),takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4],['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]}),
+  walzer:gehoert({name:'Blumenwalzer',fundort:'aus der Spieluhr',gehoertAls:'spieluhr',summen:'stuecke/walzer/walzer-summen-38-60',klang:klang('walzer',{orchester:'34-60',klavier:'34-60',spieluhr:'38-60',summen:'38-60'}),takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']}),
+  zuckerfee:gehoert({name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',gehoertAls:'spieluhr',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']})},
  instrumente:{
-  triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',klang:'audio/instr/triangel.mp3',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
-  tamburin:{name:'Tamburin',familie:'Schlagwerk',bild:'img/instrumente/tamburin.webp',klang:'audio/instr/tamburin.mp3',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'}},
+  triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',klang:'audio/instr/triangel.mp3',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
+  tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',klang:'audio/instr/tamburin.mp3',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'}},
  wissen:{
   anfang:{text:'Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett Der Nussknacker geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Weihnachtsmarkt. Alles Neue, das du findest, zeigst du ihm.'},
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},
