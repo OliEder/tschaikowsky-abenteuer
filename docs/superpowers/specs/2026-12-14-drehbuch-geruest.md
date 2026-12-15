@@ -84,7 +84,7 @@ Je Stunde gibt es ein **Notenblatt**, zusammen **acht** (der Prototyp sagt „vo
 **Menschen:** Dirigent, Bühnenbauer, Tschaikowski, Pip.
 **Wissen:** Instrumentenfamilien, Aufbau des Orchesters, Aufgabe des Dirigenten, das Ballett als Ganzes.
 **Rätsel:** Orchester-Sitzplan, Instrumenten-Sortierer, Instrumente am Klang erkennen (Blatt 7), Kunstwerk bauen (Blatt 8).
-**Finale:** Konzert der Uraufführung. Die ganzen Stücke laufen mit dem Musikpaket, ohne Paket als Kurzfassung der Ausschnitte (M5). Unvollständige Instrumentensammlungen werden freundlich gezeigt, nie bestraft.
+**Finale (ergänzt am 16.12.2026):** Erst hier, wenn alles geschafft ist, erklingen die **ganzen** Stücke in der Orchesterfassung, im Zuschauerraum, je Stück mit einem Sinnbild aus seinem Teil des Balletts (Einzelheiten im Entwurf der Klangwerkstatt). Konzert der Uraufführung. Die ganzen Stücke laufen mit dem Musikpaket, ohne Paket als Kurzfassung der Ausschnitte (M5). Unvollständige Instrumentensammlungen werden freundlich gezeigt, nie bestraft.
 **Nebenziele:** die restlichen Instrumente, Zusatzwissen (die Uraufführung kam bei den Kritikern schlecht an, zum Weihnachtsklassiker wurde das Ballett später).
 **Engpässe:** Blatt 7, Blatt 8, das Finale.
 
