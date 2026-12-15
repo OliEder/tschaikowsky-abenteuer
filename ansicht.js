@@ -250,7 +250,7 @@ function startWelt(){
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
   W={z,busy:false,sel:null,zuletzt:null,zurueck:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
-  hudWire();tippstellenSchalter();sprecherBeobachten();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();knoepfe();
+  hudWire();tippstellenSchalter();sprecherBeobachten();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>{const t=W.nbSeite;W.nbSeite=null;notizbuch(t||undefined)};knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
   else waehleSpieler(()=>{zeigeRaum();if(!betrete())fokus()})}
 
@@ -651,7 +651,7 @@ const summenPruefung=c=>{
 function summenZeigen(wurzel){
   wurzel.querySelectorAll('[data-summen]').forEach(sp=>{
     const c=sp.dataset.summen;
-    summenPruefung(c).then(da=>{if(da&&sp.isConnected&&!sp.firstChild)setHTML(sp,clipBtn(esc(c),'🎶 Summen'))})})}
+    summenPruefung(c).then(da=>{if(!sp.isConnected||sp.querySelector('[data-clip]'))return;setHTML(sp,da?clipBtn(esc(c),'🎶 Summen'):'')})})}
 /* Notizbuch: Fenster über dem Spiel mit den Reitern Melodien, Gelernt, Fragen. Immer erreichbar, auch im Rätsel und im Gespräch.
    Die Seite dahinter ist gesperrt (inert), ein laufendes Gespräch wird angehalten, Escape schließt (und geht nie an die Seite weiter),
    die Pfeiltasten wechseln die Reiter, Tab läuft im Kreis. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
@@ -665,41 +665,94 @@ function notizbuch(tab='melodien'){
   ov.className='ov2 notizbuch';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Notizbuch');ov.tabIndex=-1;
   /* Anhören und Summen im Notizbuch: die Marke läuft im Notenbild der Melodie mit (der Klang selbst kommt aus clip in app.js) */
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-clip]'),m=b&&b.closest('.mel');if(m)mitlesen(m.querySelector('svg.noten'),'audio/'+b.dataset.clip+'.mp3')});
-  const REITER=[['melodien','🎵','Melodien'],['gelernt','📖','Gelernt'],['fragen','❓','Fragen']],IDS=REITER.map(r=>r[0]);
+  const nbl=typeof WELT.notenblaetter==='function'?(()=>{try{return WELT.notenblaetter(W.z,KATALOG,RAEUME,KOMBI)||[]}catch(e){console.error(e);return[]}})():null;
+  nb.notenblaetter=nbl||[];if(!Array.isArray(nb.instrumente))nb.instrumente=[];
+  const REITER=[['gelernt','📖','Gelernt'],['melodien','🎵','Melodien'],['instrumente','🎻','Instrumente'],...(nbl?[['notenblaetter','📜','Notenblätter']]:[]),['fragen','❓','Fragen']],IDS=REITER.map(r=>r[0]);
   const imRaetsel=!!$('.world.raetsel:not(.nachhoeren)'); // solange ein Rätsel offen ist, gibt es bei den Melodien kein Anhören (Notenbild, Fundort und Summen bleiben); am Notenpult schon (nachhoeren)
   const bild=m=>{try{return notenbild(m.noten,m.takt,m.name)}catch(e){console.error(e);return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
   /* Kopf des Reiters „Gelernt“: versteckte Nussknacker (n von N) und die gefundenen Instrumente als kleine Bilder (der Reiter „Orchester“ kommt später) */
   const sammlung=()=>{
-    const n=nb.nussknacker,ins=nb.instrumente||[];
-    if(!(n&&n.gesamt)&&!ins.length)return '';
-    return `<div class="sammlung">${n&&n.gesamt?`<span class="nzahl"><img src="img/fig/nuss.webp" alt="">Nussknacker ${n.gefunden} von ${n.gesamt}</span>`:''}${ins.length?`<span class="instr" role="list" aria-label="Gefundene Instrumente">${ins.map(i=>`<span class="ins" role="listitem"><img src="${esc(i.bild)}" alt="">${esc(i.name)}</span>`).join('')}</span>`:''}</div>`};
-  const inhalt={
-    melodien:()=>nb.melodien.length?nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"></span>`:''}${zeigtAnhoeren(m,imRaetsel)?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`).join(''):'<p class="note">Noch keine Melodie notiert. Hör dich in der Stadt um!</p>',
-    gelernt:()=>sammlung()+(nb.gelernt.length?`<ul class="gel">${nb.gelernt.map(x=>`<li>${esc(x.text)}${x.tipp?' <small class="marke tipp" role="img" aria-label="Tipp">💡 Tipp</small>':x.zusatz?' <small class="marke" role="img" aria-label="Zusatz">Zusatz</small>':''}</li>`).join('')}</ul>`:'<p class="note">Noch nichts notiert.</p>'),
-    fragen:()=>nb.fragen.length?`<ul class="gel">${nb.fragen.map(q=>`<li>${esc(q.text)}</li>`).join('')}</ul>`:'<p class="note">Gerade keine offenen Fragen. Schau dich weiter um!</p>'};
+    const n=nb.nussknacker;
+    return n&&n.gesamt?`<div class="sammlung"><span class="nzahl"><img src="img/fig/nuss.webp" alt="">Nussknacker ${n.gefunden} von ${n.gesamt}</span></div>`:''};
+  /* Einträge je Abschnitt (jeder ein Stück HTML) und wie viele auf eine Seite passen; ein leerer Abschnitt hat eine Seite mit einem Satz */
+  const eintraege={
+    melodien:()=>nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"><span class="btn sm alt platzhalter" aria-hidden="true">🎶 Summen</span></span>`:''}${zeigtAnhoeren(m,imRaetsel)?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`),
+    gelernt:()=>nb.gelernt.map(x=>`<li>${esc(x.text)}${x.tipp?' <small class="marke tipp" role="img" aria-label="Tipp">💡 Tipp</small>':x.zusatz?' <small class="marke" role="img" aria-label="Zusatz">Zusatz</small>':''}</li>`),
+    instrumente:()=>nb.instrumente.map(x=>`<div class="ins"><img src="${esc(x.bild)}" alt=""><b>${esc(x.name)}</b>${typeof x.klang==='string'&&/^audio\/.+\.mp3$/.test(x.klang)?`<button class="btn sm alt" data-clip="${esc(x.klang.slice(6,-4))}" aria-label="${esc(x.name)} anhören">🔊 Anhören</button>`:''}</div>`),
+    notenblaetter:()=>nb.notenblaetter.map(x=>`<div class="mel blatt"><b>${esc(x.name||x.titel||'Notenblatt')}</b><div class="zeile">${x.noten?notenbildVon(x):''}${x.ort?`<p class="note">${esc(x.ort)}</p>`:''}</div></div>`),
+    fragen:()=>nb.fragen.map(q=>`<li>${esc(q.text)}</li>`)};
+  const LEER={melodien:'Noch keine Melodie notiert. Hör dich in der Stadt um!',gelernt:'Noch nichts notiert.',instrumente:'Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker?',notenblaetter:'Noch kein Notenblatt gefunden.',fragen:'Gerade keine offenen Fragen. Schau dich weiter um!'};
+  const LISTE={gelernt:'gel',fragen:'gel'};
+  const kopfVon=id=>`<h3 class="abschnitt">${esc(REITER.find(r=>r[0]===id)[2])}</h3>`;
+  /* Seiten nach Maß: Die Einträge eines Abschnitts füllen eine Seite, bis sie voll ist (gemessen an einer unsichtbaren Seite in der Größe der echten);
+     die erste Seite trägt die Überschrift, bei Gelernt dazu den Nussknacker-Zähler. Ein Eintrag, der allein zu groß ist, bekommt eine eigene Seite. */
+  const seiten=messer=>{const out=[];
+    const seite=(id,erste,teile)=>(erste?kopfVon(id)+(id==='gelernt'?sammlung():''):'')+(LISTE[id]?`<ul class="${LISTE[id]}">${teile.join('')}</ul>`:teile.join(''));
+    const passt=html=>{if(!messer)return true;setHTML(messer,html);return messer.scrollHeight<=messer.clientHeight+1};
+    for(const id of IDS){const e=eintraege[id]();
+      if(!e.length){out.push({id,html:seite(id,true,[])+`<p class="note">${LEER[id]}</p>`});continue}
+      let teile=[],erste=true;
+      for(const x of e){if(teile.length&&!passt(seite(id,erste,[...teile,x]))){out.push({id,html:seite(id,erste,teile)});teile=[];erste=false}teile.push(x)}
+      out.push({id,html:seite(id,erste,teile)})}
+    if(messer)setHTML(messer,'');
+    return out};
+  /* Ansichten: im Querformat eine Doppelseite (zwei Seiten desselben Abschnitts), im Hochformat eine Seite */
+  const doppel=()=>!(typeof matchMedia==='function'&&matchMedia('(orientation:portrait)').matches);
+  const ansichtenAus=S=>{const d=doppel()?2:1,out=[];for(const id of IDS){const a=S.filter(x=>x.id===id);for(let k=0;k<a.length;k+=d)out.push({id,seiten:a.slice(k,k+d)})}return out};
   /* Über der Karte: ihr Knopf #knb hat das Fenster geöffnet, das Fenster darunter ist gesperrt, solange das Notizbuch offen ist */
   const unten=[...document.querySelectorAll('.ov2')],knb=document.querySelector('.ov2.karte #knb'),warInert=!!(play&&play.inert);
   unten.forEach(x=>x.inert=true);
   let wache=0,ab=()=>{},spielte=false;
   const zu=()=>{
-    clearInterval(wache);ab();document.removeEventListener('keydown',taste,true);ov.remove();
+    clearInterval(wache);ab();document.removeEventListener('keydown',taste,true);removeEventListener('resize',drehen);ov.remove();
     unten.forEach(x=>x.inert=false);if(play)play.inert=warInert;
     if(g!==gen)return; // das Spiel wurde verlassen: nichts mehr anfassen
     stopClip();
     if(pausiert&&talk===t)spielte?t.replay():t.toggle(); // nach einem Klang im Fenster ist die Stimme weg: die Zeile beginnt neu
     const b=knb&&knb.isConnected?knb:$('#nbbtn');if(b)b.focus()};
-  const zeichne=n=>{
-    setHTML(ov,`<div class="mbox"><div class="kopf"><div class="q">📒 Notizbuch</div><button class="btn sm alt" id="nbzu" aria-label="Notizbuch schließen">✕ Schließen</button></div><div class="reiter" role="tablist" aria-label="Teile des Notizbuchs">${REITER.map(([id,e,name])=>`<button class="btn sm${id===n?'':' alt'}" role="tab" id="nbt-${id}" aria-selected="${id===n}" aria-controls="nbp" data-t="${id}"><span aria-hidden="true">${e}</span> ${name}${nb[id].length?' ('+nb[id].length+')':''}</button>`).join('')}</div><div class="nbinhalt" role="tabpanel" id="nbp" tabindex="0" aria-labelledby="nbt-${n}">${inhalt[n]()}</div></div>`);
-    ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>wechsle(b.dataset.t));
-    ov.querySelector('#nbzu').onclick=zu;
-    summenZeigen(ov)};
+  let A=[],pos=0,SEITEN=null;
+  /* Rahmen (Kopf, Lesezeichen, Blättern) nur einmal; danach wechseln nur Seiten und Zustände. So bleiben die Knöpfe dieselben Elemente, und ein schneller
+     zweiter Tipp auf „Seite weiter“ zählt (der Doppelklick-Schutz verwirft sonst Tipps auf eben ersetzte Knöpfe). */
+  const zeichne=(n,richtung=0,neuPos=null)=>{
+    A=ansichtenAus(SEITEN||seiten(null));pos=neuPos!=null?Math.max(0,Math.min(A.length-1,neuPos)):Math.max(0,A.findIndex(a=>a.id===n));
+    const a=A[pos],akt=a.id;
+    if(!ov.querySelector('.mbox.buch')){
+      setHTML(ov,`<div class="mbox buch"><div class="kopf"><div class="q">📒 Notizbuch</div><button class="btn sm alt" id="nbzu" aria-label="Notizbuch schließen">✕ Schließen</button></div><div class="reiter lesezeichen" role="tablist" aria-label="Teile des Notizbuchs">${REITER.map(([id,e,name])=>`<button class="btn sm lz alt" role="tab" id="nbt-${id}" aria-selected="false" aria-controls="nbp" data-t="${id}"><span aria-hidden="true">${e}</span> <span class="lzname">${name}</span>${nb[id]&&nb[id].length?' ('+nb[id].length+')':''}</button>`).join('')}</div><div class="nbinhalt seiten" role="tabpanel" id="nbp" tabindex="0"></div><div class="blaettern"><button class="btn sm alt" id="nbzur" aria-label="Seite zurück">◀</button><span class="seitenzahl" aria-live="polite"></span><button class="btn sm alt" id="nbvor" aria-label="Seite weiter">▶</button></div></div>`);
+      ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>wechsle(b.dataset.t));
+      ov.querySelector('#nbzu').onclick=zu;
+      ov.querySelector('#nbzur').onclick=()=>blaettere(-1);
+      ov.querySelector('#nbvor').onclick=()=>blaettere(1);
+      const p=ov.querySelector('#nbp');let x0=null;
+      p.onpointerdown=e=>{x0=e.target.closest('button')?null:e.clientX};
+      p.onpointerup=e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)blaettere(dx<0?1:-1)}}
+    ov.querySelectorAll('[data-t]').forEach(b=>{const an=b.dataset.t===akt;b.setAttribute('aria-selected',String(an));b.classList.toggle('alt',!an)});
+    const p=ov.querySelector('#nbp');
+    p.className=`nbinhalt seiten${a.seiten.length>1?' doppel':''}`;void p.offsetWidth;
+    if(richtung&&!ruhig())p.classList.add(richtung>0?'vor':'zurueck');
+    p.setAttribute('aria-labelledby','nbt-'+akt);
+    setHTML(p,a.seiten.map(x=>`<div class="seite">${x.html}</div>`).join(''));
+    ov.querySelector('.seitenzahl').textContent=`Seite ${pos+1} von ${A.length}`;
+    ov.querySelector('#nbzur').disabled=pos===0;ov.querySelector('#nbvor').disabled=pos>=A.length-1;
+    summenZeigen(ov);
+    /* Beim ersten Zeichnen (und nach dem Drehen) die Seiten nach Maß legen: an einer unsichtbaren Seite messen und neu zeichnen */
+    if(!SEITEN){const sp=ov.querySelector('#nbp'),s0=sp.querySelector('.seite');
+      if(s0&&sp.clientHeight>40){const m=document.createElement('div');m.className='seite messen';m.setAttribute('aria-hidden','true');
+        m.style.cssText=`position:absolute;visibility:hidden;left:0;top:0;width:${(doppel()?sp.clientWidth/2-2:sp.clientWidth)}px;height:${Math.min(sp.clientHeight,s0.getBoundingClientRect().height)}px;overflow:hidden`;
+        sp.appendChild(m);SEITEN=seiten(m);m.remove();const id=A[pos].id;zeichne(id,0)}}};
   const wechsle=n=>{zeichne(n);ov.querySelector('[data-t="'+n+'"]').focus()};
+  /* Umblättern: Pfeile, Wischen, Tastatur (links, rechts, Bild auf und ab); der Fokus bleibt auf dem Knopf oder springt auf die Seite */
+  const blaettere=d=>{const ziel=pos+d;if(ziel<0||ziel>=A.length)return;const f=document.activeElement&&document.activeElement.id;zeichne(null,d,ziel);
+    const b=f&&ov.querySelector('#'+f);(b&&!b.disabled?b:ov.querySelector('#nbp')).focus()};
   /* Während das Fenster offen ist, erreicht keine Taste die Seite dahinter (Gespräch, Rätsel, Spiele hören auf document.onkeydown); die Pfeiltasten gehören den Reitern */
   function taste(e){
     if(e.key==='Tab'||e.key==='Escape')return; // das macht tabFalle
     const r=e.target.closest&&e.target.closest('[role="tab"]'),n=r&&reiterWeiter(IDS,r.dataset.t,e.key);
     if(n){e.preventDefault();wechsle(n)}
+    else if(!r&&(e.key==='ArrowRight'||e.key==='PageDown')){e.preventDefault();blaettere(1)}
+    else if(!r&&(e.key==='ArrowLeft'||e.key==='PageUp')){e.preventDefault();blaettere(-1)}
     e.stopPropagation()}
+  /* Drehen: die Seiten neu legen (Querformat doppelt, Hochformat einzeln), der Abschnitt bleibt */
+  const drehen=()=>{if(ov.isConnected&&A[pos]){SEITEN=null;zeichne(A[pos].id)}};addEventListener('resize',drehen);
   ov.addEventListener('click',e=>{if(e.target.closest('[data-clip]'))spielte=true});
   ab=tabFalle(ov,zu);
   document.addEventListener('keydown',taste,true); // nach tabFalle angemeldet: Tab und Escape sind dort schon erledigt
@@ -1002,7 +1055,7 @@ function antwort(r,id,von){
       return sprich(L,weiter)}
     case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);if(r.spielt)melodieKlang(r.spielt,'klavier');weiter()});
     case 'gegenstand':return sprich(r.lines,weiter);
-    case 'versteck':return sprich(r.lines,()=>{fund(r);weiter()});
+    case 'versteck':return sprich(r.lines,()=>{fund(r);if(r.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}weiter()});
     case 'hoeren':return hoeren(r,weiter,WELT.ort(RAEUME,W.z.raum,id).fassung);
     case 'gespraech':{
       if(!r.von||r.ort===id)return gespraech(r);

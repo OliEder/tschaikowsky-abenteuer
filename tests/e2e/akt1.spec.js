@@ -4,6 +4,21 @@ const { test, expect } = require('@playwright/test');
 const KAT = require('../../raeume.js').KATALOG;
 const A = m => KAT.melodien[m].ausschnitt;
 const R = require('../../raeume.js').RAEUME; // Raumtitel aus den Daten statt Wortlaut
+/* Notizbuch als Buch (A19): Anzahl der Treffer über alle Seiten des aktuellen Abschnitts (blättert mit „Seite weiter“ und zurück an den Anfang) */
+async function imAbschnitt(page, sel) {
+  const ab = await page.locator('.ov2.notizbuch [aria-selected="true"]').getAttribute('data-t');
+  await page.locator(`.ov2.notizbuch [data-t="${ab}"]`).click();
+  let n = 0;
+  for (let i = 0; i < 20; i++) {
+    n += await page.locator('.ov2.notizbuch #nbp').locator(sel).count();
+    const vor = page.locator('.ov2.notizbuch #nbvor');
+    if (await vor.isDisabled()) break;
+    await vor.click();
+    if (await page.locator('.ov2.notizbuch [aria-selected="true"]').getAttribute('data-t') !== ab) break;
+  }
+  await page.locator(`.ov2.notizbuch [data-t="${ab}"]`).click();
+  return n;
+}
 const MEL_CLIPS = Object.values(KAT.melodien).map(m => `[data-clip="${m.ausschnitt}"]`).join(', ');
 /* Doppelklick-Schutz (ansicht.js, klickDurchgeklickt): Ein Tipp kurz nach einem Klick an fast derselben Stelle wird verworfen. Statt 450 ms zu warten,
    wird der Bezugspunkt zurückgesetzt, wie nach einer echten Pause; die Tests des Schutzes selbst warten weiter echt. */
@@ -687,7 +702,7 @@ test.describe('Notizbuch', () => {
     await page.locator('#sc').waitFor();
   }
 
-  test('der Knopf ist sichtbar, beschriftet, erreichbar und öffnet das Fenster mit drei Reitern', async ({ page }) => {
+  test('der Knopf ist sichtbar, beschriftet, erreichbar und öffnet das Fenster mit seinen Lesezeichen (Reitern)', async ({ page }) => {
     const fehler = ohneFehler(page);
     await neuesSpiel(page);
     await expect(nbk(page)).toBeVisible();
@@ -701,7 +716,9 @@ test.describe('Notizbuch', () => {
     await expect(nb(page)).toHaveAttribute('role', 'dialog');
     await expect(nb(page)).toHaveAttribute('aria-modal', 'true');
     await expect(page.locator('.play')).toHaveAttribute('inert', '');
-    await expect(nb(page).locator('[role="tablist"] [role="tab"]')).toHaveCount(3);
+    // Lesezeichen des Entwurfs: Gelernt, Melodien, Instrumente, (Notenblätter, sobald kern sie liefert), Fragen
+    const ids = await nb(page).locator('[role="tablist"] [role="tab"]').evaluateAll(l => l.map(e => e.dataset.t));
+    expect(ids.filter(x => x !== 'notenblaetter')).toEqual(['gelernt', 'melodien', 'instrumente', 'fragen']);
     await expect(reiter(page, 'melodien')).toHaveAttribute('aria-selected', 'true');
     await expect(reiter(page, 'gelernt')).toHaveAttribute('aria-selected', 'false');
     await expect(nb(page).locator('[role="tabpanel"]')).toContainText('Noch keine Melodie');
@@ -797,23 +814,21 @@ test.describe('Notizbuch', () => {
     await neuesSpiel(page);
     await nbk(page).click();
     await expect(reiter(page, 'melodien')).toBeFocused();
-    await page.keyboard.press('ArrowRight');
-    await expect(reiter(page, 'gelernt')).toHaveAttribute('aria-selected', 'true');
-    await expect(reiter(page, 'gelernt')).toBeFocused();
-    await expect(reiter(page, 'melodien')).toHaveAttribute('aria-selected', 'false');
-    await page.keyboard.press('ArrowRight');
-    await expect(reiter(page, 'fragen')).toBeFocused();
-    await page.keyboard.press('ArrowRight');
-    await expect(reiter(page, 'melodien')).toBeFocused();
+    const ids = await nb(page).locator('[role="tab"]').evaluateAll(l => l.map(e => e.dataset.t));
+    const n = ids.length, start = ids.indexOf('melodien');
+    for (let k = 1; k <= n; k++) {
+      await page.keyboard.press('ArrowRight');
+      const soll = ids[(start + k) % n];
+      await expect(reiter(page, soll)).toBeFocused();
+      await expect(reiter(page, soll)).toHaveAttribute('aria-selected', 'true');
+      for (const x of ids) if (x !== soll) await expect(reiter(page, x)).toHaveAttribute('aria-selected', 'false');
+    }
     await page.keyboard.press('ArrowLeft');
-    await expect(reiter(page, 'fragen')).toBeFocused();
+    await expect(reiter(page, ids[(start - 1 + n) % n])).toBeFocused();
     await page.keyboard.press('Home');
-    await expect(reiter(page, 'melodien')).toBeFocused();
+    await expect(reiter(page, ids[0])).toBeFocused();
     await page.keyboard.press('End');
-    await expect(reiter(page, 'fragen')).toBeFocused();
-    // das Tafelbild: Reiter und Fläche gehören zusammen
-    await expect(nb(page).locator('[role="tabpanel"]')).toHaveAttribute('aria-labelledby', 'nbt-fragen');
-    await expect(reiter(page, 'fragen')).toHaveAttribute('aria-controls', 'nbp');
+    await expect(reiter(page, ids[n - 1])).toBeFocused();
   });
 
   test('Tab und Shift+Tab laufen im Kreis im Fenster, auch nach einem Klick ins Leere', async ({ page }) => {
@@ -1466,7 +1481,8 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     await expect(page.locator('.play')).toHaveAttribute('inert', '');
     // die Titel so, wie das Notizbuch sie laut Daten zeigt (seit K20 kennt das Kind die Namen gehörter Melodien)
     const inh = nb(page).locator('[role="tabpanel"]');
-    for (const t of await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).melodien.map(m => m.titel))) await expect(inh).toContainText(t);
+    await expect(inh).toBeVisible();
+    for (const t of await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).melodien.map(m => m.titel))) expect(await imAbschnitt(page, `.mel > b:text-is("${t}")`), t).toBe(1);
     for (const k of ['1', '2', '3']) await page.keyboard.press(k);
     await page.locator('.ov2.notizbuch .q').click();
     for (const k of ['1', '2', '3', 'Enter']) await page.keyboard.press(k);
@@ -1800,7 +1816,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
 
   test.describe('Tastatur und Platz im Querformat', () => {
     test.use({ viewport: { width: 568, height: 320 } });
-    test('das Tabpanel „Gelernt“ ist mit Tab erreichbar, beschriftet und mit PageDown und Pfeil nach unten rollbar; der Inhalt hat Platz', async ({ page }) => {
+    test('das Tabpanel „Gelernt“ ist mit Tab erreichbar und beschriftet; Pfeil rechts und Bild ab blättern weiter, jede Seite hat Platz, alle Einträge kommen vor', async ({ page }) => {
       const fehler = ohneFehler(page);
       await starte(page, marktStand({ flaggen: alles }));
       await nbk(page).click();
@@ -1809,47 +1825,34 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await expect(p).toHaveAttribute('tabindex', '0');
       await expect(p).toHaveAttribute('role', 'tabpanel');
       await expect(p).toHaveAttribute('aria-labelledby', 'nbt-gelernt');
-      const m = await p.evaluate(e => ({ sh: e.scrollHeight, ch: e.clientHeight, st: e.scrollTop }));
-      expect(m.sh).toBeGreaterThan(m.ch); // es gibt etwas zu rollen
-      expect(m.ch).toBeGreaterThanOrEqual(215); // der Kopf nimmt eine Zeile, nicht zwei
-      // Tab läuft durch Reiter und Schließen bis zum Inhalt und im Kreis zurück
+      // Tab läuft durch Reiter und Schließen bis zum Inhalt
       let da = false;
-      for (let i = 0; i < 8 && !da; i++) { await page.keyboard.press('Tab'); da = await p.evaluate(e => e === document.activeElement); }
+      for (let i = 0; i < 10 && !da; i++) { await page.keyboard.press('Tab'); da = await p.evaluate(e => e === document.activeElement); }
       expect(da).toBe(true);
-      await page.keyboard.press('PageDown');
-      await expect.poll(() => p.evaluate(e => e.scrollTop)).toBeGreaterThan(0);
-      const nachPd = await p.evaluate(e => e.scrollTop);
-      await page.keyboard.press('ArrowDown');
-      await expect.poll(() => p.evaluate(e => e.scrollTop)).toBeGreaterThan(nachPd);
-      await page.keyboard.press('End');
-      await expect.poll(() => p.evaluate(e => e.scrollHeight - e.clientHeight - e.scrollTop)).toBeLessThan(2);
-      // die letzte Zeile (Fußnote) ist am Ende ganz sichtbar
-      const letzte = await p.locator('li').last().boundingBox(), kasten = await p.boundingBox();
-      expect(letzte.y + letzte.height).toBeLessThanOrEqual(kasten.y + kasten.height + 1);
+      const soll = await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).gelernt.map(x => x.text));
+      const gesehen = new Set();
+      for (let k = 0; k < 10; k++) {
+        const s2 = await p.evaluate(e => ({ sh: e.scrollHeight, ch: e.clientHeight, abschnitt: document.querySelector('.ov2.notizbuch [aria-selected="true"]').dataset.t, li: [...e.querySelectorAll('li')].map(l => l.firstChild.textContent.trim()) }));
+        if (s2.abschnitt !== 'gelernt') break;
+        expect(s2.sh, `Seite ${k} ohne Überlauf`).toBeLessThanOrEqual(s2.ch + 2);
+        s2.li.forEach(t => gesehen.add(t));
+        await page.keyboard.press(k % 2 ? 'PageDown' : 'ArrowRight');
+      }
+      for (const t of soll) expect(gesehen.has(t), t).toBe(true);
       expect(await imNotizbuch(page)).toBe(true);
-      // weiter mit Tab landet man wieder bei den Knöpfen, nicht auf der gesperrten Seite
-      await page.keyboard.press('Tab');
-      expect(await imNotizbuch(page)).toBe(true);
-      await page.keyboard.press('Shift+Tab');
-      await expect(p).toBeFocused();
-      // ein Rollhinweis: Verlaufsschatten und eigene Rollleiste
-      const st = await p.evaluate(e => { const c = getComputedStyle(e); return { bg: c.backgroundImage, sc: c.scrollbarColor }; });
-      expect(st.bg).toContain('gradient');
-      expect(st.sc).not.toBe('auto');
       expect(fehler).toEqual([]);
     });
 
-    test('Melodien: mit Tab und PageDown erreicht man auch die weiteren Melodien', async ({ page }) => {
+    test('Melodien: alle drei über die Seiten verteilt, keine Seite läuft über; Bild ab blättert zur nächsten', async ({ page }) => {
       await starte(page, marktStand({ flaggen: alles }));
       await nbk(page).click();
+      expect(await imAbschnitt(page, '.mel')).toBe(3);
       const p = panelNb(page);
-      await expect(p.locator('.mel')).toHaveCount(3);
-      expect(await p.evaluate(e => e.scrollHeight > e.clientHeight)).toBe(true);
+      expect(await p.evaluate(e => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
       await p.focus();
-      await page.keyboard.press('End');
-      await expect.poll(() => p.evaluate(e => e.scrollHeight - e.clientHeight - e.scrollTop)).toBeLessThan(2);
-      const letzte = await p.locator('.mel').last().boundingBox(), kasten = await p.boundingBox();
-      expect(letzte.y + letzte.height).toBeLessThanOrEqual(kasten.y + kasten.height + 1);
+      const vorher = await page.locator('.seitenzahl').textContent();
+      await page.keyboard.press('PageDown');
+      expect(await page.locator('.seitenzahl').textContent()).not.toBe(vorher);
     });
 
     test('„Zurück zum Raum“ im Rätsel ist im niedrigen Querformat 44 px hoch', async ({ page }) => {
@@ -2003,7 +2006,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await page.evaluate(() => { KATALOG.melodien.marsch.noten = [['x9', 1]]; });
       await nbk(page).click();
       await expect(nb(page)).toBeVisible();
-      await expect(panelNb(page).locator('.mel')).toHaveCount(3);
+      expect(await imAbschnitt(page, '.mel')).toBe(3);
       await expect(panelNb(page).locator('svg.noten')).toHaveCount(2); // nur das Bild des kaputten Stücks fehlt
       await expect(panelNb(page).locator('.mel').first()).toContainText(KAT.melodien.marsch.name);
       await expect(panelNb(page).locator('.mel').first().locator(`[data-clip="${A('marsch')}"]`)).toHaveCount(1); // Anhören bleibt (daneben Summen, seit die Datei da ist)
@@ -2078,8 +2081,8 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await amKlavier(page);
       await nbk(page).click();
       await expect(nb(page)).toBeVisible();
-      await expect(panelNb(page).locator('.mel')).toHaveCount(3);
-      await expect(panelNb(page).locator('.mel svg.noten')).toHaveCount(3);
+      expect(await imAbschnitt(page, '.mel')).toBe(3);
+      expect(await imAbschnitt(page, '.mel svg.noten')).toBe(3);
       await expect(panelNb(page).locator('.mel b').first()).toContainText(await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).melodien[0].titel));
       await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(0);
       await expect(panelNb(page)).not.toContainText('Anhören');
@@ -2089,7 +2092,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await page.locator('#zurueck').click();
       await expect(page.locator('.world.raetsel')).toHaveCount(0);
       await nbk(page).click();
-      await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(3);
+      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(3);
       await expect(panelNb(page).locator(MEL_CLIPS).first()).toHaveText(/Anhören/);
       await page.keyboard.press('Escape');
       // gelöst: auch dann wieder
@@ -2101,19 +2104,19 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await page.locator('#nx').click();
       await expect(page.locator('.world.raetsel')).toHaveCount(0);
       await nbk(page).click();
-      await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(3);
+      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(3);
       expect(fehler).toEqual([]);
     });
 
     test('auch beim Zahlenschloss gibt es im Notizbuch kein Anhören', async ({ page }) => {
       await starte(page, stand({ flaggen: GEHOERT }));
       await nbk(page).click();
-      await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(3);
+      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(3);
       await page.keyboard.press('Escape');
       await ort(page, 'schublade').click();
       await page.locator('#p .lockd').waitFor();
       await nbk(page).click();
-      await expect(panelNb(page).locator('.mel')).toHaveCount(3);
+      expect(await imAbschnitt(page, '.mel')).toBe(3);
       await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(0);
     });
   });
@@ -2231,16 +2234,18 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await starte(page, marktStand({ flaggen: { ...GEHOERT } }));
       await nbk(page).click();
       const lage = await page.evaluate(() => [...document.querySelectorAll('.ov2.notizbuch .kopf button, .ov2.notizbuch .reiter button')].map(b => { const r = b.getBoundingClientRect(); return { id: b.id || b.dataset.t, x: r.x, y: r.y }; }));
-      expect(lage.map(l => l.id)).toEqual(['nbzu', 'nbt-melodien', 'nbt-gelernt', 'nbt-fragen']);
+      const tabs = await page.evaluate(() => [...document.querySelectorAll('.ov2.notizbuch [role="tab"]')].map(b => b.id));
+      expect(lage.map(l => l.id)).toEqual(['nbzu', ...tabs]);
       for (let i = 1; i < lage.length; i++) expect(lage[i].x, lage[i].id).toBeGreaterThan(lage[i - 1].x);
       // Shift+Tab vom gewählten Reiter erreicht „Schließen“ (links), Tab geht über die Reiter zum Inhalt
       await expect(tabWahl(page)).toBeFocused();
+      await page.locator('#' + tabs[0]).focus();
       await page.keyboard.press('Shift+Tab');
       await expect(page.locator('#nbzu')).toBeFocused();
       await page.keyboard.press('Tab');
-      await expect(page.locator('#nbt-melodien')).toBeFocused();
+      await expect(page.locator('#' + tabs[0])).toBeFocused();
       await page.keyboard.press('Tab');
-      await expect(page.locator('#nbt-gelernt')).toBeFocused();
+      await expect(page.locator('#' + tabs[1])).toBeFocused();
     });
   });
 
@@ -2961,11 +2966,13 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
     await nbk(page).click();
     await page.locator('.ov2.notizbuch [data-t="gelernt"]').click();
     await expect(nbInhalt(page).locator('.nzahl')).toHaveText(`Nussknacker 2 von ${gesamt}`);
-    await expect(nbInhalt(page).getByRole('listitem').filter({ hasText: 'Triangel' }).locator('img')).toHaveAttribute('src', 'img/instrumente/triangel.webp');
     const tipp = nbInhalt(page).locator('li').filter({ hasText: 'Menschen wissen oft mehr' });
     await expect(tipp.getByRole('img', { name: 'Tipp' })).toHaveCount(1);
     await expect(nbInhalt(page).locator('li').filter({ hasText: 'Zaren' }).getByRole('img', { name: 'Zusatz' })).toHaveCount(1);
     await expect(nbInhalt(page).locator('li').filter({ hasText: '1892' }).locator('.marke')).toHaveCount(0);
+    // die Instrumente haben ihre eigene Seite (A19)
+    await page.locator('.ov2.notizbuch [data-t="instrumente"]').click();
+    await expect(nbInhalt(page).locator('.ins').filter({ hasText: 'Triangel' }).locator('img')).toHaveAttribute('src', 'img/instrumente/triangel.webp');
     expect(fehler).toEqual([]);
   });
 
@@ -2974,7 +2981,8 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
     await nbk(page).click();
     await page.locator('.ov2.notizbuch [data-t="gelernt"]').click();
     await expect(nbInhalt(page).locator('.nzahl')).toContainText('Nussknacker 0 von');
-    await expect(nbInhalt(page).locator('.instr')).toHaveCount(0);
+    await page.locator('.ov2.notizbuch [data-t="instrumente"]').click();
+    await expect(nbInhalt(page).locator('.ins')).toHaveCount(0);
   });
 
   test('versteckter Nussknacker (Wissen): kleine Figur ohne Ring und Etikett, Fund mit Zähler und Notiz, danach mit Häkchen; das zweite Antippen belohnt nicht noch einmal', async ({ page }) => {
@@ -3032,9 +3040,14 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
     await expect(notiz(page).locator('img')).toHaveAttribute('src', i.bild);
     await expect(notiz(page).locator('img')).toHaveAttribute('alt', '');
     expect((await gespeichert(page)).flaggen['instrument:' + o.lohn.id]).toBe(true);
+    // der Notizbuch-Knopf leuchtet und öffnet beim nächsten Tipp die Seite Instrumente (zeigt aus den Daten)
+    await expect(nbk(page)).toHaveClass(/leuchtet/);
     await nbk(page).click();
-    await page.locator('.ov2.notizbuch [data-t="gelernt"]').click();
-    await expect(nbInhalt(page).getByRole('listitem').filter({ hasText: i.name })).toHaveCount(1);
+    await expect(page.locator('.ov2.notizbuch [data-t="instrumente"]')).toHaveAttribute('aria-selected', 'true');
+    await expect(nbInhalt(page).locator('.ins').filter({ hasText: i.name })).toHaveCount(1);
+    // dort spielt das Instrument seinen Klang
+    await nbInhalt(page).locator('.ins').filter({ hasText: i.name }).locator('[data-clip]').click();
+    expect(await page.evaluate(() => decodeURI(mu.src))).toContain(await page.evaluate(id => WELT.notizbuch(W.z, KATALOG, RAEUME).instrumente.find(x => x.id === id || x.name).klang, o.lohn.id));
     expect(fehler).toEqual([]);
   });
 
@@ -4698,3 +4711,92 @@ test.describe('Mitlaufende Noten (A19e)', () => {
     await expect(page.locator('#notenzeile')).toHaveCount(0);
   });
 });
+
+test.describe('Notizbuch als Buch (A19f)', () => {
+  const ALLES = { ...Object.fromEntries(['marsch', 'walzer', 'zuckerfee'].flatMap(m => [['gehoert:' + m, true], ['kennt:' + m, true]])), ...Object.fromEntries(['lebenslauf', 'auftrag', 'hoffmann', 'ballett', 'mariinski', 'jahr1892', 'zar'].map(w => ['gelernt:' + w, true])), 'instrument:triangel': true };
+  async function offen(page, groesse) {
+    if (groesse) await page.setViewportSize({ width: groesse[0], height: groesse[1] });
+    await mitStand(page, stand({ raum: 'markt', pos: [58, 88], tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ...ALLES } }));
+    await page.locator('#weltgo').click();
+    if (await page.locator('#anyway').isVisible()) await page.locator('#anyway').click();
+    await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    await page.locator('#nbbtn').click();
+    await page.locator('.ov2.notizbuch #nbp .seite').first().waitFor();
+  }
+  /* alle Einträge aller Abschnitte, Seite für Seite mit „Seite weiter“: jede Seite ohne Überlauf, nichts geht verloren */
+  async function durchblaettern(page, weiter) {
+    const texte = new Set(); let n = 0;
+    await page.locator('[data-t="gelernt"]').click();
+    for (; n < 40; n++) {
+      const s = await page.evaluate(() => { const p = document.querySelector('#nbp'); return { ueber: [...p.querySelectorAll('.seite')].map(x => x.scrollHeight - x.clientHeight), p: p.scrollHeight - p.clientHeight, t: [...p.querySelectorAll('li, .mel > b, .ins > b')].map(e => (e.firstChild ? e.firstChild.textContent : e.textContent).trim()), zahl: document.querySelector('.seitenzahl').textContent, letzte: document.querySelector('#nbvor').disabled }; });
+      expect(s.p, `${s.zahl}: Buch läuft über`).toBeLessThanOrEqual(1);
+      for (const u of s.ueber) expect(u, `${s.zahl}: Seite läuft über`).toBeLessThanOrEqual(1);
+      s.t.forEach(t => texte.add(t));
+      if (s.letzte) break;
+      await weiter();
+    }
+    return { texte, n };
+  }
+  const sollTexte = page => page.evaluate(() => { const nb = WELT.notizbuch(W.z, KATALOG, RAEUME); return [...nb.gelernt.map(x => x.text), ...nb.melodien.map(m => m.titel), ...(nb.instrumente || []).map(i => i.name), ...nb.fragen.map(q => q.text)]; });
+
+  for (const g of [[1100, 700], [750, 342], [568, 320], [390, 664], [320, 568]]) {
+    test(`${g.join('×')}: ${g[0] > g[1] ? 'Doppelseite' : 'eine Seite'}, alle Einträge über die Seiten verteilt, keine Seite läuft über; Knöpfe mindestens 44 px`, async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await offen(page, g);
+      const soll = await sollTexte(page);
+      const zahl = await page.locator('#nbp .seite').count();
+      expect(zahl, 'Seiten in der Ansicht').toBe(g[0] > g[1] ? 2 : 1);
+      const { texte } = await durchblaettern(page, () => page.locator('#nbvor').click());
+      for (const t of soll) expect([...texte].some(x => t.startsWith(x) || x.startsWith(t.slice(0, 20))), t).toBe(true);
+      for (const sel of ['#nbvor', '#nbzur', '#nbzu', '[data-t]']) for (const b of await page.locator('.ov2.notizbuch ' + sel).all()) { const r = await b.boundingBox(); expect(Math.min(r.width, r.height), sel).toBeGreaterThanOrEqual(44 - 0.5); }
+      expect(fehler).toEqual([]);
+    });
+  }
+
+  test('Blättern mit Tastatur (rechts, links, Bild ab), Wischen und Lesezeichen; die Lesezeichen zeigen den Abschnitt der Seite', async ({ page }) => {
+    await offen(page, [568, 320]);
+    await page.locator('[data-t="gelernt"]').click();
+    await page.locator('#nbp').focus();
+    const zahl = () => page.locator('.seitenzahl').textContent();
+    const a = await zahl();
+    await page.keyboard.press('ArrowRight');
+    const b = await zahl(); expect(b).not.toBe(a);
+    await page.keyboard.press('ArrowLeft');
+    expect(await zahl()).toBe(a);
+    await page.keyboard.press('PageDown');
+    expect(await zahl()).toBe(b);
+    // Wischen nach links blättert weiter
+    const p = await page.locator('#nbp').boundingBox();
+    await page.mouse.move(p.x + p.width * .8, p.y + p.height / 2); await page.mouse.down(); await page.mouse.move(p.x + p.width * .2, p.y + p.height / 2, { steps: 5 }); await page.mouse.up();
+    expect(await zahl()).not.toBe(b);
+    // bis ans Ende: das Lesezeichen folgt dem Abschnitt der Seite
+    for (let i = 0; i < 30 && !(await page.locator('#nbvor').isDisabled()); i++) await page.locator('#nbvor').click();
+    const ids = await page.locator('[role="tab"]').evaluateAll(l => l.map(e => e.dataset.t));
+    await expect(page.locator(`[data-t="${ids.at(-1)}"]`)).toHaveAttribute('aria-selected', 'true');
+    // Lesezeichen springt an den Anfang seines Abschnitts
+    await page.locator('[data-t="melodien"]').click();
+    await expect(page.locator('#nbp')).toHaveAttribute('aria-labelledby', 'nbt-melodien');
+    await expect(page.locator('#nbp .abschnitt')).toHaveCount(1);
+  });
+
+  test('reduzierte Bewegung: Blättern ohne Bewegung; sonst eine kurze Bewegung', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await offen(page);
+    await page.locator('[data-t="gelernt"]').click();
+    await page.locator('#nbvor').click();
+    await expect(page.locator('#nbp')).not.toHaveClass(/vor|zurueck/);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.locator('#nbzur').click();
+    await expect(page.locator('#nbp')).toHaveClass(/zurueck/);
+  });
+
+  test('Drehen behält den Abschnitt: hoch eine Seite, quer eine Doppelseite', async ({ page }) => {
+    await offen(page, [750, 342]);
+    await page.locator('[data-t="melodien"]').click();
+    await expect(page.locator('#nbp .seite')).toHaveCount(2);
+    await page.setViewportSize({ width: 390, height: 664 });
+    await expect(page.locator('#nbp .seite')).toHaveCount(1);
+    await expect(page.locator('[data-t="melodien"]')).toHaveAttribute('aria-selected', 'true');
+  });
+});
+
