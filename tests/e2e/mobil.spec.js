@@ -63,6 +63,26 @@ for (const [name, groesse] of Object.entries(GROESSEN)) {
     expect(fehler).toEqual([]);
   });
 
+  test(`${name}: kein Doppeltipp-Zoom und kein Scrollen beim Tippen (touch-action berechnet), im Hochformat nie eine große Figur`, async ({ page }) => {
+    await starte(page, groesse, STAND('buchladen', [28, 92]));
+    /* touch-action erbt sich nicht, der Browser nimmt die Schnittmenge über alle Vorfahren: Es zählt, dass auf dem Weg zum Element
+       ein berechnetes manipulation (oder none) steht und nichts davon Zoom wieder erlaubt ('auto' erlaubt nichts zusätzlich) */
+    const ta = sel => page.evaluate(x => [...document.querySelectorAll(x)].map(e => { const k = []; for (let n = e; n && n.nodeType === 1; n = n.parentElement) k.push(getComputedStyle(n).touchAction); return k; }), sel);
+    for (const sel of ['.play', '#sc', '#inv button', '.hud .hb']) {
+      const ketten = await ta(sel);
+      expect(ketten.length, sel).toBeGreaterThan(0);
+      for (const k of ketten) expect(k.some(w => w === 'manipulation' || w === 'none'), `${sel}: ${k.join(' < ')}`).toBe(true);
+    }
+    expect((await ta('.play'))[0][0], '.play selbst').toBe('manipulation');
+    await page.locator('#spl [data-id="buchhaendler"] .treffer').click();
+    await expect(page.locator('#p .bub, #p .antw')).not.toHaveCount(0);
+    expect((await ta('#p .opt, #p #nx')).every(k => k.some(w => w === 'manipulation' || w === 'none')), 'Gesprächsfeld').toBe(true);
+    if (groesse[1] > groesse[0]) {
+      const c = await page.evaluate(() => { const e = document.querySelector('#cast'), r = e.getBoundingClientRect(); return { display: getComputedStyle(e).display, flaeche: r.width * r.height }; });
+      expect(c.display === 'none' || c.flaeche === 0, 'große Figur im Hochformat').toBe(true);
+    }
+  });
+
   test(`${name}: kein zweites, scharfes Raumbild hinter der Szene`, async ({ page }) => {
     await starte(page, groesse, STAND('markt', [60, 88]));
     const bg = await page.evaluate(() => {
