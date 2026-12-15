@@ -265,7 +265,7 @@ function zeigeRaum(){
   const z=W.z,r=RAEUME[z.raum];
   leerWeg();
   $('.hud b').textContent='🧭 '+r.titel;
-  $('.world').style.backgroundImage=`url(${r.bild})`;
+  $('.world').style.setProperty('--raumbild',`url(${r.bild})`); // nur weichgezeichnet hinter der Szene (welt.css), nie als zweites scharfes Bild (Safari kennt backdrop-filter nicht überall)
   setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
   const sc=$('#sc');
   sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id);else leerKlick(e)};
@@ -275,24 +275,35 @@ function zeigeRaum(){
 
 /* Menschen stehen als Figur im Raum (figur: Bild img/fig/<figur>.webp, Fußpunkt x,y, Höhe hoehe oder nach figurHoehe), mit weichem Bodenschatten.
    Getippt wird auf eine unsichtbare Fläche, die mindestens TIPP_MIN Einheiten breit und hoch ist (bei 568×320 sind das mindestens 44 px). */
-const TIPP_MIN=18;
+const TIPP_MIN=18,TIPP_PX=44;
+/* Tippfläche in Einheiten der Szene: mindestens TIPP_MIN, und so groß, dass sie bei der gezeichneten Größe (viewBox 160×100, meet) mindestens TIPP_PX Pixel misst.
+   Auf dem Smartphone im Hochformat (320 px breit) sind 18 Einheiten nur 36 px. (rein, in Node testbar) */
+function tippMass(breite,hoehe){
+  const s=Math.min(breite/160,hoehe/100);
+  return Number.isFinite(s)&&s>0?Math.max(TIPP_MIN,TIPP_PX/s):TIPP_MIN}
+let tipp=TIPP_MIN; // aktuelles Maß, gesetzt in zeichneOrte
+/* Beschriftung am Rand: zur Bildmitte verschoben statt abgeschnitten (Text etwa 2,3 Einheiten je Zeichen). Höchstens CAP_VERSATZ, damit die Mitte
+   des ganzen Orts (Tippfläche und Beschriftung) in der Tippfläche bleibt: Wer auf die Mitte eines Orts tippt, trifft ihn. */
+const CAP_VERSATZ=7;
+const capAnker=(x,text)=>{const h=String(text).length*1.15,d=x-h<1?1-(x-h):x+h>159?159-(x+h):0;return['middle',Math.max(-CAP_VERSATZ,Math.min(CAP_VERSATZ,d))]};
+const capSvg=(o,y)=>{const[a,dx]=capAnker(o.x,o.cap);return `<text class="cap" x="${dx.toFixed(1)}" y="${y}" text-anchor="${a}">${esc(o.cap)}</text>`};
 /* Auftritte in Gesprächen: Erreicht das Gespräch dieses Orts den Knoten, blendet die Figur aus (fort) und Pip erscheint neben dem Kind (pip).
    Anfangsszene: Tschaikowski eilt davon, das Kind stolpert über Pip (die Flagge pip_da kommt erst mit der letzten Antwort). */
 const AUFTRITT={'foyer.tsch_anfang':{knoten:'stolpern',fort:true,pip:true}};
 function figurSvg(o,klasse,fort){
-  const h=figurHoehe(o),bw=Math.max(TIPP_MIN,h*.45),bh=Math.max(TIPP_MIN,h);
-  return `<g class="sp fig${klasse}${fort?' fort':''}" data-id="${esc(o.id)}" tabindex="${fort?-1:0}" role="button" aria-label="${esc(o.cap)}"${fort?' aria-hidden="true"':''} transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${(h*.2).toFixed(2)}" ry="${(h*.045).toFixed(2)}"/><image href="img/fig/${esc(o.figur)}.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><rect class="treffer" x="${(-bw/2).toFixed(2)}" y="${-bh}" width="${bw.toFixed(2)}" height="${bh}"/><text class="cap" y="4.5" text-anchor="middle">${esc(o.cap)}</text></g>`}
+  const h=figurHoehe(o),bw=Math.max(tipp,h*.45),bh=Math.max(tipp,h);
+  return `<g class="sp fig${klasse}${fort?' fort':''}" data-id="${esc(o.id)}" tabindex="${fort?-1:0}" role="button" aria-label="${esc(o.cap)}"${fort?' aria-hidden="true"':''} transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${(h*.2).toFixed(2)}" ry="${(h*.045).toFixed(2)}"/><image href="img/fig/${esc(o.figur)}.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><rect class="treffer" x="${(-bw/2).toFixed(2)}" y="${(-bh).toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}"/>${capSvg(o,4.5)}</g>`}
 
 /* Versteckter Nussknacker: kleine Figur (NUSS_HOEHE Einheiten) am Fußpunkt mit weichem Schatten, ohne Ring und Beschriftung (auch nicht mit „Tippstellen zeigen“),
    Tippfläche wie bei allen Orten. Nach dem Fund bleibt er sichtbar, ruhig, mit einem kleinen Häkchen. */
 const NUSS_HOEHE=5;
 function versteckSvg(o,gefunden){
   const h=NUSS_HOEHE;
-  return `<g class="sp versteck${gefunden?' gefunden':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(o.cap||'Versteckter Nussknacker')}" transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${h*.32}" ry="${h*.09}"/><image href="img/fig/nuss.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><circle class="treffer" cy="${-h/2}" r="${TIPP_MIN/2}"/>${gefunden?`<text class="nck" x="1.4" y="${-h+.6}" aria-hidden="true">✓</text>`:''}</g>`}
+  return `<g class="sp versteck${gefunden?' gefunden':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(o.cap||'Versteckter Nussknacker')}" transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${h*.32}" ry="${h*.09}"/><image href="img/fig/nuss.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><circle class="treffer" cy="${-h/2}" r="${(tipp/2).toFixed(2)}"/>${gefunden?`<text class="nck" x="1.4" y="${-h+.6}" aria-hidden="true">✓</text>`:''}</g>`}
 
 function zeichneOrte(){
   const z=W.z,r=RAEUME[z.raum],zeigen=tippstellenZeigen(),sc=$('#sc');
-  if(sc)sc.classList.toggle('zeigen',zeigen);
+  if(sc){sc.classList.toggle('zeigen',zeigen);const b=sc.getBoundingClientRect();tipp=tippMass(b.width,b.height)}
   setHTML($('#spl'),r.orte.filter(o=>WELT.sichtbar(z,o)&&!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)])).map(o=>{
     const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
     if(o.figur)return figurSvg(o,'',W.fort.has(WELT.key(z.raum,o.id)));
@@ -300,7 +311,15 @@ function zeichneOrte(){
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
-    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${TIPP_MIN/2}"/>${zeichen}<text class="cap" y="12" text-anchor="middle">${esc(o.cap)}</text></g>`}).join(''))}
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${zeichen}${capSvg(o,12)}</g>`}).join(''))}
+/* Ändert sich die Größe (Drehen, Adressleiste), passen die Tippflächen ihr Maß an; der Fokus bleibt auf seinem Ort */
+let groesseZeit=0;
+if(typeof window!=='undefined')addEventListener('resize',()=>{clearTimeout(groesseZeit);groesseZeit=setTimeout(()=>{
+  const sc=$('#sc');if(!W||!sc||!$('#spl'))return;
+  const r=sc.getBoundingClientRect();if(Math.abs(tippMass(r.width,r.height)-tipp)<.01)return;
+  const a=document.activeElement,id=a&&a.closest&&a.closest('#spl [data-id]')?a.closest('[data-id]').dataset.id:null;
+  zeichneOrte();
+  if(id){const g=$(`#spl [data-id="${id}"]`);if(g)g.focus()}},120)});
 
 function zeichneLeiste(){
   const a=document.activeElement,hatte=a&&a.closest&&a.closest('#inv')?a.dataset.g:null; // der Fokus soll beim Neuzeichnen in der Leiste bleiben
@@ -439,7 +458,7 @@ function gespraech(r){
      Die Leiste erst jetzt: Eine Gabe (der Stadtplan) kommt mit der Antwort in die Tasche, erscheint aber erst, wenn die Zeilen dazu gelesen sind. */
   const ende=()=>{
     if(g!==gen)return;
-    document.onkeydown=null;panel().classList.remove('gesp');setHTML(panel(),'');mode('task');W.busy=false;
+    document.onkeydown=null;panel().classList.remove('gesp');setHTML(panel(),'');cast(null);mode('task');W.busy=false;
     W.gespraech=null;W.fort.clear();W.pipSzene=false;zeichneOrte();zeichneLeiste();knoepfe();pruefeEnde()};
   if(!r.knoten)return ende();
   /* Auftritt beim Erreichen eines Knotens: die Figur blendet aus (Überblendung in welt.css), Pip erscheint */
@@ -463,7 +482,10 @@ function gespraech(r){
     box.classList.add('gesp');
     const [w0,t0]=k.lines&&k.lines.length?split(k.lines[k.lines.length-1]):['',''];
     const frage=t0?`Antworten auf ${(WHO[w0]||['',''])[1]?(WHO[w0][1]+': '):''}„${t0}“`:'Antworten';
-    setHTML(box,`<div class="antw" role="group" aria-label="${esc(frage)}">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div><button class="btn sm alt" id="gend">Gespräch beenden</button><div class="du" id="du" aria-live="polite" aria-atomic="true"></div>`);
+    /* Wer zuletzt gesprochen hat, bleibt da, solange die Antworten stehen: im Querformat groß neben dem Feld (cast), im Hochformat als Bild mit Namen im Feld */
+    const da=!!(w0&&FIG[w0]&&WHO[w0]);
+    if(da)cast(w0);
+    setHTML(box,`${da?`<div class="wer" aria-hidden="true"><img class="av" src="img/fig/${FIG[w0][0]}.webp" alt=""><b>${esc(WHO[w0][1])}</b></div>`:''}<div class="antw" role="group" aria-label="${esc(frage)}">${opt.map((a,n)=>`<button class="opt" data-i="${a.i}">${n+1}. ${esc(a.text)}</button>`).join('')}</div><button class="btn sm alt" id="gend">Gespräch beenden</button><div class="du" id="du" aria-live="polite" aria-atomic="true"></div>`);
     let gewaehlt=false;
     const waehle=i=>{
       if(gewaehlt||g!==gen)return;
@@ -699,4 +721,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

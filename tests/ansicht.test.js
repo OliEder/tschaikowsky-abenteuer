@@ -437,3 +437,21 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
     }
   });
 }
+
+/* ---------- Smartphone (A15) ---------- */
+{
+  const{tippMass,capAnker}=require('../ansicht.js');
+  test('tippMass: mindestens 18 Einheiten, und mindestens 44 px bei der gezeichneten Größe (viewBox 160×100, meet)',()=>{
+    nah(tippMass(1100,640),18);                 // groß: 18 Einheiten sind über 44 px
+    nah(tippMass(320,400),22);                  // iPhone SE hoch: 2 px je Einheit, also 22 Einheiten
+    nah(tippMass(568,200),22);                  // niedrig: die Höhe begrenzt (2 px je Einheit)
+    for(const[w,h]of[[320,568],[390,300],[750,300],[430,270],[200,120]])assert.ok(tippMass(w,h)*Math.min(w/160,h/100)>=44-1e-9,w+'×'+h);
+    for(const[w,h]of[[0,0],[NaN,100],[-5,10]])nah(tippMass(w,h),18); // ausgeblendet oder kaputt: das Grundmaß
+  });
+  test('capAnker: Beschriftungen am Rand rücken zur Mitte (höchstens 7 Einheiten), in der Mitte bleiben sie zentriert',()=>{
+    assert.deepEqual(capAnker(80,'Garderobe'),['middle',0]);
+    const[a,dx]=capAnker(21,'Hinaus auf die Straße');assert.equal(a,'middle');assert.ok(dx>0&&21+dx-21*1.15>=1-1e-9,'beginnt im Bild: '+dx);
+    const[,ex]=capAnker(142,'Zurück in die Stadt');assert.ok(ex<0&&142+ex+19*1.15<=159+1e-9,'endet im Bild: '+ex);
+    for(const x of[0,3,8,152,157,160]){const[an,d]=capAnker(x,'Ein sehr langer Name für einen Ort');assert.equal(an,'middle');assert.ok(Math.abs(d)<=7,x+': '+d)}
+  });
+}

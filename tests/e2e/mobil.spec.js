@@ -1,0 +1,151 @@
+/* Smartphone im Hoch- und Querformat, Drehen während des Spiels (A15). Grundlage: der Vorschlag aus dem Test auf iPhone und iPad.
+   Fängt: Figur im Dialog verdeckt oder weg (auch während der Antworten), ein zweites scharfes Raumbild hinter der Szene,
+   Tippflächen nicht über ihrem Soll-Punkt nach dem Drehen, zu kleine Tippflächen, „Gespräch beenden“ außerhalb des Bilds.
+   Läuft mit Chromium (Standard) und ebenso mit WebKit: npx playwright test tests/e2e/mobil.spec.js --browser=webkit
+   (ein WebKit-Projekt in playwright.config.js ist ein Wunsch an die Integration). */
+const { test, expect } = require('@playwright/test');
+
+const ANFANG = { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true };
+const STAND = (raum, pos, flaggen = {}) => ({ auto: false, mute: true, welt: { raum, pos, tasche: ['karte'], flaggen: { ...ANFANG, ...flaggen }, erledigt: {}, blaetter: [], stufe: {}, spieler: 'maedchen' } });
+const GROESSEN = { 'iPhone SE hoch': [320, 568], 'iPhone 13 hoch': [390, 664], 'iPhone 13 quer': [750, 342], 'iPhone SE quer': [568, 320] };
+
+async function starte(page, [w, h], stand) {
+  await page.setViewportSize({ width: w, height: h });
+  await page.goto('/index.html');
+  await page.evaluate(s => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify(s)); }, stand);
+  await page.reload();
+  await page.click('#weltgo');
+  if (await page.locator('#anyway').isVisible()) await page.click('#anyway');
+  await page.waitForSelector('#spl [data-id]');
+  // Sprecher B und D fehlen noch in app.js und data.js (Wunsch an die Integration)
+  await page.evaluate(() => { if (!FIG.B) { FIG.B = ['buch', 'l']; WHO.B = ['📚', 'Buchhändler']; } if (!FIG.D) { FIG.D = ['drehorgel', 'l']; WHO.D = ['🎶', 'Drehorgelspieler']; } });
+  await page.waitForTimeout(450); // Doppelklick-Schutz (400 ms, 24 px): sonst verwirft er den ersten Tipp, wenn „Weiter spielen“ an fast derselben Stelle lag
+}
+/* Soll-Mitte jeder Tippfläche aus den Daten und ihrer Form (viewBox 160×100, meet) gegen die gezeichnete Mitte; elementFromPoint muss den Ort treffen */
+const pruefeOrte = page => page.evaluate(() => {
+  const r = document.querySelector('#sc').getBoundingClientRect(), s = Math.min(r.width / 160, r.height / 100);
+  const ox = (r.width - 160 * s) / 2, oy = (r.height - 100 * s) / 2;
+  return RAEUME[W.z.raum].orte.filter(o => document.querySelector(`#spl [data-id="${o.id}"]:not(.fort)`)).map(o => {
+    const t = document.querySelector(`#spl [data-id="${o.id}"] .treffer`), b = t.getBBox(), h = t.getBoundingClientRect();
+    const x = r.left + ox + (o.x + b.x + b.width / 2) * s, y = r.top + oy + (o.y + b.y + b.height / 2) * s, el = document.elementFromPoint(x, y);
+    return { id: o.id, abw: Math.hypot(h.left + h.width / 2 - x, h.top + h.height / 2 - y), trifft: el && el.closest('[data-id]') && el.closest('[data-id]').dataset.id, b: h.width, h: h.height };
+  });
+});
+/* sichtbarer Teil der Figur (object-fit: contain, unten) und wie viel davon das Feld verdeckt.
+   Hochformat: statt der großen Figur zählt das Sprecherbild im Feld (#p .av), mindestens 40 px groß. */
+const figur = page => page.evaluate(() => {
+  if (innerHeight > innerWidth) {
+    const a = [...document.querySelectorAll('#p .av')].find(e => getComputedStyle(e).display !== 'none' && e.closest('[style*="display: none"]') === null && e.getBoundingClientRect().width > 0);
+    return a && a.getBoundingClientRect().width >= 40 ? { hoehe: 999, verdeckt: 0 } : null;
+  }
+  if (getComputedStyle(document.querySelector('#cast')).display === 'none') return null;
+  const i = [...document.querySelectorAll('#cast img')].find(e => !e.classList.contains('guest')); if (!i) return null;
+  const r = i.getBoundingClientRect(), p = document.querySelector('#p').getBoundingClientRect(), ar = i.naturalWidth / i.naturalHeight;
+  const w = Math.min(r.width, r.height * ar), h = w / ar, x = r.left + (r.width - w) / 2, y = r.bottom - h;
+  const ix = Math.max(0, Math.min(x + w, p.right) - Math.max(x, p.left)), iy = Math.max(0, Math.min(y + h, p.bottom) - Math.max(y, p.top));
+  return { hoehe: h, verdeckt: ix * iy / (w * h) };
+});
+const figurBereit = page => page.waitForFunction(() => [...document.querySelectorAll('#cast img, #p .av')].every(i => i.complete));
+
+for (const [name, groesse] of Object.entries(GROESSEN)) {
+  test(`${name}: Figur im Dialog sichtbar und kaum verdeckt, auch während der Antworten`, async ({ page }) => {
+    const fehler = []; page.on('pageerror', e => fehler.push(e.message));
+    await starte(page, groesse, STAND('buchladen', [28, 92]));
+    await page.locator('#spl [data-id="buchhaendler"] .treffer').click();
+    await expect(page.locator('.play')).toHaveAttribute('data-mode', 'talk');
+    await figurBereit(page);
+    const f = await figur(page);
+    expect(f, 'Figur fehlt im Dialog').not.toBeNull();
+    expect(f.hoehe).toBeGreaterThanOrEqual(110);
+    expect(f.verdeckt, 'Figur vom Dialogfeld verdeckt').toBeLessThanOrEqual(0.15);
+    while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
+    await figurBereit(page);
+    const g = await figur(page);
+    expect(g, 'Figur fehlt, während die Antworten stehen').not.toBeNull();
+    expect(g.verdeckt).toBeLessThanOrEqual(0.15);
+    // nach dem Gespräch ist die Figur wieder weg
+    await page.locator('#gend').click();
+    await expect(page.locator('#cast img')).toHaveCount(0);
+    expect(fehler).toEqual([]);
+  });
+
+  test(`${name}: kein zweites, scharfes Raumbild hinter der Szene`, async ({ page }) => {
+    await starte(page, groesse, STAND('markt', [60, 88]));
+    const bg = await page.evaluate(() => {
+      const w = document.querySelector('.world'), a = getComputedStyle(w), b = getComputedStyle(w, '::before');
+      return { eigenes: a.backgroundImage, vorher: b.backgroundImage, filter: b.filter };
+    });
+    expect(bg.eigenes, '.world zeigt das Raumbild nicht selbst (Safari blendet es nicht weich)').toBe('none');
+    expect(bg.vorher).toContain('img/szenen/markt.jpg');
+    expect(bg.filter).toMatch(/blur\((1[2-9]|[2-9]\d)px\)/);
+  });
+
+  test(`${name}: jede Tippfläche mindestens 44 px und über ihrem Ort`, async ({ page }) => {
+    for (const [raum, pos] of [['markt', [60, 88]], ['foyer', [24, 88]], ['buero', [28, 92]]]) {
+      await starte(page, groesse, STAND(raum, pos));
+      for (const o of await pruefeOrte(page)) {
+        expect(Math.min(o.b, o.h), `${raum}.${o.id}`).toBeGreaterThanOrEqual(44 - 0.5);
+        expect(o.abw, `${raum}.${o.id}`).toBeLessThan(1.5);
+        expect(o.trifft, `${raum}.${o.id}`).toBe(o.id);
+      }
+    }
+  });
+}
+
+test('iPhone SE hoch: vier Antworten, „Gespräch beenden“ bleibt sichtbar, nur die Antworten rollen', async ({ page }) => {
+  await starte(page, [320, 568], STAND('arbeitszimmer', [26, 92], { hat_gehoert: true, 'gehoert:marsch': true }));
+  await page.locator('#spl [data-id="tsch"] .treffer').click();
+  while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
+  await expect(page.locator('#p .antw .opt')).toHaveCount(4);
+  await expect(page.locator('#p .wer')).toBeVisible();
+  const m = await page.evaluate(() => {
+    const r = e => e.getBoundingClientRect(), p = r(document.querySelector('#p')), g = r(document.querySelector('#gend'));
+    return { p, g, vh: innerHeight, opt: [...document.querySelectorAll('#p .antw .opt')].map(e => r(e).height) };
+  });
+  expect(m.g.bottom).toBeLessThanOrEqual(m.p.bottom + 0.5);
+  expect(m.g.top).toBeGreaterThanOrEqual(m.p.top);
+  expect(m.g.bottom).toBeLessThanOrEqual(m.vh);
+  expect(m.g.height).toBeGreaterThanOrEqual(44);
+  for (const h of m.opt) expect(h).toBeGreaterThanOrEqual(44);
+  // die letzte Antwort ist erreichbar (Rollen im Antwortfeld) und wählbar
+  await page.locator('#p .antw .opt').last().scrollIntoViewIfNeeded();
+  await page.locator('#p .antw .opt').last().click();
+  await expect(page.locator('#p .antw')).toHaveCount(0);
+});
+
+test('Drehen: Tippflächen bleiben über ihrem Soll-Punkt und mindestens 44 px (hoch → quer → hoch, Adressleiste)', async ({ page }) => {
+  await starte(page, [390, 664], STAND('buchladen', [28, 92]));
+  for (const [w, h] of [[750, 342], [750, 390], [390, 664], [390, 744], [320, 568]]) {
+    await page.setViewportSize({ width: w, height: h });
+    if (await page.locator('#anyway').isVisible()) await page.click('#anyway');
+    await page.waitForTimeout(250); // das Maß der Tippflächen folgt der Größe (resize, 120 ms)
+    for (const o of await pruefeOrte(page)) {
+      expect(o.abw, `${o.id} bei ${w}×${h}`).toBeLessThan(1.5);
+      expect(o.trifft, `${o.id} bei ${w}×${h}`).toBe(o.id);
+      expect(Math.min(o.b, o.h), `${o.id} bei ${w}×${h}`).toBeGreaterThanOrEqual(44 - 0.5);
+    }
+  }
+});
+
+test('Drehen behält den Fokus auf dem Ort', async ({ page }) => {
+  await starte(page, [750, 342], STAND('markt', [60, 88]));
+  await page.evaluate(() => document.body.classList.add('anyway')); // „Trotzdem spielen“ schon gewählt (der Knopf nähme sonst den Fokus)
+  await page.locator('#spl [data-id="hebel"]').focus();
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.waitForTimeout(250);
+  expect(await page.evaluate(() => document.activeElement.closest('[data-id]') && document.activeElement.closest('[data-id]').dataset.id)).toBe('hebel');
+});
+
+for (const [w, h] of [[320, 568], [390, 664]]) {
+  test(`Kopf bei ${w}×${h}: alle Knöpfe im Bild und mindestens 44 px, auch im Gespräch`, async ({ page }) => {
+    await starte(page, [w, h], STAND('markt', [60, 88]));
+    const pruefe = async wann => {
+      const k = await page.evaluate(() => [...document.querySelectorAll('.hud .hb')].filter(b => !b.hidden).map(b => { const r = b.getBoundingClientRect(); return { id: b.id, l: r.left, r: r.right, b: r.width, h: r.height }; }));
+      for (const b of k) { expect(b.r, `${wann}: ${b.id}`).toBeLessThanOrEqual(w); expect(b.l).toBeGreaterThanOrEqual(0); expect(Math.min(b.b, b.h), `${wann}: ${b.id}`).toBeGreaterThanOrEqual(44); }
+    };
+    await pruefe('Raum');
+    await page.locator('#spl [data-id="hebel"] .treffer').click();
+    await expect(page.locator('#pz')).toBeVisible();
+    await pruefe('Gespräch');
+  });
+}
