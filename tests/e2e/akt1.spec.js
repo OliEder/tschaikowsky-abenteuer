@@ -785,7 +785,7 @@ test.describe('Notizbuch', () => {
     await starte(page, marktStand({ flaggen: gehoert('marsch') }));
     await nbk(page).click();
     await expect(nb(page).locator(`[data-clip="${summen}"]`)).toHaveCount(1);
-    await expect(nb(page).locator(`[data-clip="${summen}"]`)).toHaveText(/Summen/);
+    await expect(nb(page).locator(`[data-clip="${summen}"]`)).toHaveText(/summe/i);
   });
 
   test('Gelernt und Fragen: nach dem Kalender steht der Satz unter Gelernt und die Schloss-Frage unter Fragen', async ({ page }) => {
@@ -1546,7 +1546,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     await ort(page, 'klavier').click();
     const s = passt(page).locator(`.blatt [data-clip="${summen}"]`);
     await expect(s).toHaveCount(1);
-    await expect(s).toHaveText(/Summen/);
+    await expect(s).toHaveText(/summe/i);
     const b = await s.boundingBox();
     expect(b.height).toBeGreaterThanOrEqual(44);
     await s.click();
@@ -4653,6 +4653,31 @@ test.describe('Mitlaufende Noten (A19e)', () => {
     for (const p of proben) { expect(p.mit).toBe(true); expect(p.klingt).toBe(-1); expect(p.x).toBeLessThan(p.xs[0]); }
   });
 
+  for (const [art, aendern] of [['mehr', m => [...m, ...m.map((x, j) => ({ ...x, i: m.length + j, t: x.t + 40 }))]], ['weniger', m => m.slice(0, 3)]]) {
+    test(`zeiten.json mit ${art} Noten als das Bild: Zuordnung über den Index, nie eine Note außerhalb des Bilds, nach der letzten bekannten Note ruhig`, async ({ page }) => {
+      const fehler = ohneFehler(page);
+      const echt = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../audio/stuecke/zeiten.json'), 'utf8'));
+      for (const k of Object.keys(echt.dateien)) echt.dateien[k].melodie = aendern(echt.dateien[k].melodie);
+      await page.route(/zeiten\.json/, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(echt) }));
+      const d = await amPultMitTon(page);
+      const mel = d.mel[d.q.benennen], e = echt.dateien[mel.klang.summen.replace('audio/stuecke/', '')];
+      await page.locator('[data-p="summen"]').click();
+      await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
+      const bekannt = Math.min(e.melodie.length, mel.noten.length), letzte = e.melodie[bekannt - 1];
+      const proben = await beobachte(page, '#p .pult .pblatt svg.noten', letzte.t + letzte.d + 0.8);
+      let nach = 0;
+      for (const p of proben) {
+        if (p.paused) continue;
+        expect(p.klingt, `bei ${p.t}`).toBeLessThan(bekannt);
+        const j = sollBei(e.melodie.slice(0, bekannt), p.t);
+        if (j >= 0) expect(p.klingt).toBe(j);
+        if (p.t > letzte.t + letzte.d + RAND) { expect(p.klingt).toBe(-1); expect(p.weiter).toBe(true); nach++; }
+      }
+      expect(nach).toBeGreaterThan(0);
+      expect(fehler).toEqual([]);
+    });
+  }
+
   test('fehlt zeiten.json, läuft keine Marke und nichts bricht', async ({ page }) => {
     const fehler = ohneFehler(page);
     await page.route(/zeiten\.json/, r => r.fulfill({ status: 404, body: '' }));
@@ -4798,6 +4823,33 @@ test.describe('Notizbuch als Buch (A19f)', () => {
     await page.setViewportSize({ width: 390, height: 664 });
     await expect(page.locator('#nbp .seite')).toHaveCount(1);
     await expect(page.locator('[data-t="melodien"]')).toHaveAttribute('aria-selected', 'true');
+  });
+});
+
+test.describe('Kleines aus A19 (A19g)', () => {
+  test('die Fassung steht klein im Kopf der Spielwelt (versionText aus app.js)', async ({ page }) => {
+    await neuesSpiel(page);
+    const v = await page.evaluate(() => typeof versionText === 'function' ? versionText() : '');
+    expect(v).toBeTruthy();
+    await expect(page.locator('.play.welt .hud .fassung')).toHaveText(v);
+    await expect(page.locator('.play.welt .hud .fassung')).toHaveAttribute('aria-label', 'Fassung: ' + v);
+  });
+  test('Weiter mit Wort; „Zusammensetzen“ ist in der Ansicht eines Stücks der größte Knopf', async ({ page }) => {
+    await page.goto('/index.html');
+    const k = await page.evaluate(() => KOMBI.find(x => x.stuecke));
+    await mitStand(page, stand({ tasche: ['karte', ...k.stuecke.map(s => s.gegenstand)], flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    await page.locator(`#inv [data-g="${k.stuecke[0].gegenstand}"]`).click();
+    const groessen = await page.locator('.ov2.ansicht [data-a]').evaluateAll(l => l.map(b => ({ a: b.dataset.a, h: b.getBoundingClientRect().height, f: parseFloat(getComputedStyle(b).fontSize) })));
+    const legen = groessen.find(g => g.a === 'legen');
+    expect(legen).toBeTruthy();
+    for (const g of groessen) if (g.a !== 'legen') { expect(legen.h).toBeGreaterThan(g.h); expect(legen.f).toBeGreaterThan(g.f); }
+    await page.keyboard.press('Escape');
+    // Weiter mit Wort im Gespräch
+    await page.locator('#pip').click();
+    await expect(page.locator('#nx')).toBeVisible();
+    expect(await page.locator('#nx').evaluate(e => getComputedStyle(e, '::after').content)).toContain('Weiter');
+    await expect(page.locator('#nx')).toHaveAttribute('aria-label', 'Weiter');
   });
 });
 

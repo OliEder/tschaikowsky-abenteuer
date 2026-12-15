@@ -241,16 +241,12 @@ function weltKnopf(){
 
 /* Sprecher, die raeume.js nutzt, die app.js (FIG) und data.js (WHO) aber noch nicht kennen: Ohne Eintrag bräche jede Sprechblase mit einem Fehler ab
    (seit K20 spricht der Drehorgelspieler auf dem Hauptweg). Bis die Integration sie einträgt, ergänzt die Ansicht sie hier; vorhandene Einträge bleiben. */
-const SPRECHER_ERSATZ={B:{fig:['buch','l'],who:['📚','Buchhändler']},D:{fig:['drehorgel','l'],who:['🎶','Drehorgelspieler']}};
-function sprecherErgaenzen(){
-  if(typeof FIG==='undefined'||typeof WHO==='undefined')return;
-  for(const[k,v]of Object.entries(SPRECHER_ERSATZ)){if(!FIG[k])FIG[k]=v.fig;if(!WHO[k])WHO[k]=v.who}}
 function startWelt(){
-  leave();sprecherErgaenzen();
+  leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
   W={z,busy:false,sel:null,zuletzt:null,zurueck:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
-  hudWire();tippstellenSchalter();sprecherBeobachten();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>{const t=W.nbSeite;W.nbSeite=null;notizbuch(t||undefined)};knoepfe();
+  hudWire();tippstellenSchalter();sprecherBeobachten();fassungZeigen();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>{const t=W.nbSeite;W.nbSeite=null;notizbuch(t||undefined)};knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
   else waehleSpieler(()=>{zeigeRaum();if(!betrete())fokus()})}
 
@@ -265,6 +261,10 @@ function tippstellenSchalter(){
   b.onclick=()=>{P.tippstellen=!tippstellenZeigen();save();stand();if(W&&$('#spl'))zeichneOrte()};
   stand();rp.before(b)}
 
+/* Fassung im Kopf (A19, Wunsch des Auftraggebers): klein neben dem Titel, damit man sieht, welche Fassung läuft (versionText aus app.js) */
+function fassungZeigen(){
+  const t=typeof versionText==='function'?versionText():'',h=$('.play.welt .hud b');if(!t||!h||$('.play.welt .hud .fassung'))return;
+  const f=document.createElement('small');f.className='fassung';f.textContent=t;f.setAttribute('aria-label','Fassung: '+t);h.insertAdjacentElement('afterend',f)}
 /* ---------- Wer spricht (A18) ----------
    Eine Regel für die ganze Welt: keine große Sprecherfigur (#cast ist in der Welt ausgeblendet, welt.css), sondern im Feld immer das runde Bild mit dem Namen.
    Steht der Sprecher als Figur im Raum (nicht fort), leuchtet diese Figur (Klasse spricht); spricht Pip, leuchtet Pip neben dem Kind; die Erzählerin hat keine Figur.
@@ -511,7 +511,7 @@ function ansehen(g){
   const k=blattMit(g),zahl=k?k.stuecke.filter(x=>W.z.tasche.includes(x.gegenstand)).length:0;
   const zurueckAuf=()=>{const b=$(`#inv [data-g="${g}"]`);if(b)b.focus()};
   const f=fenster('ansicht','Gegenstand',()=>{stopVoice();zurueckAuf()});
-  const knoepfe=[a.summen?'<button class="btn sm gold" data-a="summen">🎶 Summen</button>':'',k&&zahl>1?'<button class="btn sm gold" data-a="legen">🧩 Zusammensetzen</button>':'',
+  const knoepfe=[k&&zahl>1?'<button class="btn gold haupt" data-a="legen">🧩 Zusammensetzen</button>':'',a.summen?'<button class="btn sm gold" data-a="summen">🎶 Ich summe es</button>':'',
     brauchbar(g)?'<button class="btn sm alt" data-a="nehmen">✋ In die Hand nehmen</button>':'','<button class="btn sm alt" data-a="zu">✕ Schließen</button>'].join('');
   setHTML(f.ov,`<div class="mbox"><div class="q" id="ansicht-titel">${esc(a.name)}</div><div class="anbild">${a.noten?notenbildVon(a.noten):`<div class="anzeichen" aria-hidden="true">${a.e}</div>`}</div>${a.noten&&(a.noten.riss.links||a.noten.riss.rechts)?'<p class="note anhinweis">Die gezackte Kante ist die Risskante.</p>':''}<div class="ansaetze">${(a.lines||[]).map(l=>{const[w,t]=split(l);return bubble(w,t)}).join('')}</div><div class="row2 anknoepfe">${knoepfe}</div></div>`);
   f.ov.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
@@ -651,7 +651,7 @@ const summenPruefung=c=>{
 function summenZeigen(wurzel){
   wurzel.querySelectorAll('[data-summen]').forEach(sp=>{
     const c=sp.dataset.summen;
-    summenPruefung(c).then(da=>{if(!sp.isConnected||sp.querySelector('[data-clip]'))return;setHTML(sp,da?clipBtn(esc(c),'🎶 Summen'):'')})})}
+    summenPruefung(c).then(da=>{if(!sp.isConnected||sp.querySelector('[data-clip]'))return;setHTML(sp,da?clipBtn(esc(c),'🎶 Ich summe es'):'')})})}
 /* Notizbuch: Fenster über dem Spiel mit den Reitern Melodien, Gelernt, Fragen. Immer erreichbar, auch im Rätsel und im Gespräch.
    Die Seite dahinter ist gesperrt (inert), ein laufendes Gespräch wird angehalten, Escape schließt (und geht nie an die Seite weiter),
    die Pfeiltasten wechseln die Reiter, Tab läuft im Kreis. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
@@ -676,7 +676,7 @@ function notizbuch(tab='melodien'){
     return n&&n.gesamt?`<div class="sammlung"><span class="nzahl"><img src="img/fig/nuss.webp" alt="">Nussknacker ${n.gefunden} von ${n.gesamt}</span></div>`:''};
   /* Einträge je Abschnitt (jeder ein Stück HTML) und wie viele auf eine Seite passen; ein leerer Abschnitt hat eine Seite mit einem Satz */
   const eintraege={
-    melodien:()=>nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"><span class="btn sm alt platzhalter" aria-hidden="true">🎶 Summen</span></span>`:''}${zeigtAnhoeren(m,imRaetsel)?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`),
+    melodien:()=>nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"><span class="btn sm alt platzhalter" aria-hidden="true">🎶 Ich summe es</span></span>`:''}${zeigtAnhoeren(m,imRaetsel)?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`),
     gelernt:()=>nb.gelernt.map(x=>`<li>${esc(x.text)}${x.tipp?' <small class="marke tipp" role="img" aria-label="Tipp">💡 Tipp</small>':x.zusatz?' <small class="marke" role="img" aria-label="Zusatz">Zusatz</small>':''}</li>`),
     instrumente:()=>nb.instrumente.map(x=>`<div class="ins"><img src="${esc(x.bild)}" alt=""><b>${esc(x.name)}</b>${typeof x.klang==='string'&&/^audio\/.+\.mp3$/.test(x.klang)?`<button class="btn sm alt" data-clip="${esc(x.klang.slice(6,-4))}" aria-label="${esc(x.name)} anhören">🔊 Anhören</button>`:''}</div>`),
     notenblaetter:()=>nb.notenblaetter.map(x=>`<div class="mel blatt"><b>${esc(x.name||x.titel||'Notenblatt')}</b><div class="zeile">${x.noten?notenbildVon(x):''}${x.ort?`<p class="note">${esc(x.ort)}</p>`:''}</div></div>`),
@@ -828,8 +828,10 @@ function mitlesen(svg,quelle){
       const k=stumm?key:zeitenSchluessel(mu.currentSrc||mu.src),e=k&&ZEITEN.dateien[k];
       const laeuft=stumm?true:!mu.paused&&!mu.ended;
       if(!e||!laeuft){zuruecksetzen();if(stumm||!e)return;return requestAnimationFrame(schritt)}
-      const t=stumm?(performance.now()-start)/1000:mu.currentTime,b=markeBei(e.melodie,t);
-      if(stumm&&b&&b.phase==='nach'&&t>e.melodie[e.melodie.length-1].t+e.melodie[e.melodie.length-1].d+1.5)return zuruecksetzen();
+      /* zeiten.json kann mehr oder weniger Noten kennen als das Bild zeigt (der Katalog wächst mit kern): Zuordnung über den Index, nur so viele wie im Bild */
+      const mel=e.melodie.slice(0,noten.length),t=stumm?(performance.now()-start)/1000:mu.currentTime,b=markeBei(mel,t);
+      if(!mel.length){zuruecksetzen();return}
+      if(stumm&&b&&b.phase==='nach'&&t>mel[mel.length-1].t+mel[mel.length-1].d+1.5)return zuruecksetzen();
       svg.classList.add('mitlesen');
       noten.forEach((n,j)=>n.classList.toggle('klingt',!!b&&b.phase==='in'&&j===b.i));
       const x=!b?xs[0]-4:b.phase==='vor'?xs[0]-4:b.phase==='nach'?xs[xs.length-1]+4:ruhig()?xs[b.i]:xs[b.i]+((b.i<xs.length-1?xs[b.i+1]:xs[b.i]+8)-xs[b.i])*b.anteil;
@@ -1125,7 +1127,7 @@ function pultAblauf(id){
       if(!offen||nr!==zeilenNr||g!==gen)return;
       if(i>=(lines||[]).length){const b=$('#pnx');if(b)b.remove();return fertig()} // der letzte Satz bleibt stehen (die Frage), ohne Weiter-Knopf
       const[w,t]=split(lines[i]);
-      setHTML(feld,bubble(w,t)+'<button class="btn sm gold" id="pnx" aria-label="Weiter">⏭</button>');
+      setHTML(feld,bubble(w,t)+'<button class="btn sm gold" id="pnx" aria-label="Weiter">⏭ Weiter</button>');
       setHTML(knoepfe,'');
       const b=$('#pnx'),eins=()=>{if(nr===zeilenNr&&b.isConnected){i++;zeig()}};
       b.onclick=eins;b.focus();
@@ -1138,7 +1140,7 @@ function pultAblauf(id){
     if(P.mute)return;pult.classList.add('klingt');later(()=>pult.classList.remove('klingt'),2500)};
   const schritt=n=>{pult.dataset.schritt=n};
   const summen=()=>{schritt('summen');sage(p.summen.lines,()=>{
-    setHTML(feld,'');setHTML(knoepfe,knopf('summen','🎶 Summen','gold')+knopf('weiter','Weiter: vorspielen ➜'));
+    setHTML(feld,'');setHTML(knoepfe,knopf('summen','🎶 Ich summe es','gold')+knopf('weiter','Weiter: vorspielen ➜'));
     binde(a=>{if(a==='summen')return klang('summen');vorspielen()})})};
   const vorspielen=()=>{schritt('vorspielen');sage(p.vorspielen.lines,()=>{
     pult.classList.add('amklavier');klang('klavier');
