@@ -96,6 +96,27 @@ function notenbild(noten,takt){
     if(d===3||d===6)svg+=`<circle class="pk" cx="${x+4.6}" cy="${stufe%2===0?yy-1.5:yy}" r=".7"/>`});
   return svg+'</svg>'}
 
+/* ---------- Rätsel „Welches Stück passt?“ (rein, in Node testbar) ---------- */
+/* Mischen nach Fisher-Yates; zufall liefert Zahlen in [0,1) und ist in Tests fest vorgegeben. Die Eingabe bleibt unverändert. */
+function mischen(liste,zufall=Math.random){
+  const a=liste.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(zufall()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a}
+/* Welche Klänge das Rätsel anbietet, gemischt: die richtige Melodie (q.passt) und zwei bis drei andere, ähnliche zuerst (aehnlich im Katalog).
+   Unbekannte und doppelte Einträge fallen weg; fehlen Klänge, füllt der Katalog auf (drei, wenn er so viele hat). Gibt die Kennungen zurück. */
+const PASST_MIN=3,PASST_MAX=4;
+function passtOptionen(q,melodien,zufall=Math.random){
+  const da=id=>typeof id==='string'&&Object.prototype.hasOwnProperty.call(melodien,id);
+  if(!q||!da(q.passt))throw new Error('Unbekannte Melodie: '+(q&&q.passt));
+  const aehnlich=Array.isArray(melodien[q.passt].aehnlich)?melodien[q.passt].aehnlich:[];
+  const vorne=l=>[...l.filter(id=>aehnlich.includes(id)),...l.filter(id=>!aehnlich.includes(id))];
+  const eigene=[...new Set((Array.isArray(q.optionen)?q.optionen:[]).filter(da))].filter(id=>id!==q.passt);
+  let falsch=vorne(eigene);
+  if(falsch.length<PASST_MIN-1)falsch=[...falsch,...vorne(Object.keys(melodien).filter(id=>id!==q.passt&&!falsch.includes(id)))].slice(0,PASST_MIN-1);
+  falsch=falsch.slice(0,PASST_MAX-1);
+  if(!falsch.length)throw new Error('Zu wenige Klänge für das Rätsel');
+  return mischen([q.passt,...falsch],zufall)}
+
 /* ---------- Reiter (rein, in Node testbar) ---------- */
 /* Pfeiltasten wechseln den Reiter im Kreis, Home und End springen an den Rand; jede andere Taste oder ein unbekannter Reiter ergibt null */
 function reiterWeiter(ids,aktuell,taste){
@@ -140,7 +161,7 @@ function weltKnopf(){
 function startWelt(){
   leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
-  W={z,busy:false,sel:null,zuletzt:null};
+  W={z,busy:false,sel:null,zuletzt:null};passtReihe.clear();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Tasche"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>notizbuch();
   if(gueltigerSpieler(W.z.spieler))zeigeRaum();
@@ -235,8 +256,17 @@ function notiere(text){
 function notiereWissen(id){
   WELT.gelesen(W.z,id);speichere();
   const w=KATALOG.wissen[id];if(w)notiere(w.text)}
-/* Ob eine Datei (Summen-Ton) im Projekt liegt, wird einmal je Datei geprüft (ein Byte, nur vom eigenen Server oder aus dem Speicher); fehlt sie, gibt es keinen Knopf. */
+/* Ob eine Datei (Summen-Ton) im Projekt liegt, wird einmal je Datei geprüft (ein Byte, nur vom eigenen Server oder aus dem Speicher); fehlt sie, gibt es keinen Knopf.
+   Notizbuch und Rätsel „Welches Stück passt?“ teilen die Prüfung: summenDa merkt sich je Datei das Versprechen (true, wenn sie da ist). */
 const summenDa=new Map();
+const summenPruefung=c=>{
+  if(!summenDa.has(c))summenDa.set(c,fetch('audio/'+c+'.mp3?v=2',{headers:{Range:'bytes=0-0'}}).then(r=>{if(r.body)r.body.cancel();return r.ok}).catch(()=>false));
+  return summenDa.get(c)};
+/* In jedem Platzhalter <span data-summen="Datei"> unterhalb von wurzel erscheint der Summen-Knopf, sobald die Datei da ist. */
+function summenZeigen(wurzel){
+  wurzel.querySelectorAll('[data-summen]').forEach(sp=>{
+    const c=sp.dataset.summen;
+    summenPruefung(c).then(da=>{if(da&&sp.isConnected&&!sp.firstChild)setHTML(sp,clipBtn(esc(c),'🎶 Summen'))})})}
 /* Notizbuch: Fenster über dem Spiel mit den Reitern Melodien, Gelernt, Fragen. Immer erreichbar, auch im Rätsel und im Gespräch.
    Die Seite dahinter ist gesperrt (inert), ein laufendes Gespräch wird angehalten, Escape schließt (und geht nie an die Seite weiter),
    die Pfeiltasten wechseln die Reiter, Tab läuft im Kreis. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
@@ -260,18 +290,11 @@ function notizbuch(tab='melodien'){
     stopClip();
     if(pausiert&&talk===t)spielte?t.replay():t.toggle(); // nach einem Klang im Fenster ist die Stimme weg: die Zeile beginnt neu
     const b=$('#nbbtn');if(b)b.focus()};
-  /* Summen-Knöpfe erscheinen erst, wenn die Datei da ist */
-  const summen=()=>ov.querySelectorAll('[data-summen]').forEach(sp=>{
-    const c=sp.dataset.summen,zeige=()=>ov.querySelectorAll('[data-summen]').forEach(x=>{if(x.dataset.summen===c&&!x.firstChild)setHTML(x,clipBtn(esc(c),'🎶 Summen'))});
-    if(summenDa.get(c)===true)return zeige();
-    if(summenDa.has(c))return;
-    summenDa.set(c,false);
-    fetch('audio/'+c+'.mp3?v=2',{headers:{Range:'bytes=0-0'}}).then(r=>{if(r.body)r.body.cancel();if(r.ok){summenDa.set(c,true);zeige()}}).catch(()=>{})});
   const zeichne=n=>{
     setHTML(ov,`<div class="mbox"><div class="kopf"><div class="q">📒 Notizbuch</div><button class="btn sm alt" id="nbzu" aria-label="Notizbuch schließen">✕ Schließen</button></div><div class="reiter" role="tablist" aria-label="Teile des Notizbuchs">${REITER.map(([id,e,name])=>`<button class="btn sm${id===n?'':' alt'}" role="tab" id="nbt-${id}" aria-selected="${id===n}" aria-controls="nbp" data-t="${id}"><span aria-hidden="true">${e}</span> ${name}${nb[id].length?' ('+nb[id].length+')':''}</button>`).join('')}</div><div class="nbinhalt" role="tabpanel" id="nbp" aria-labelledby="nbt-${n}">${inhalt[n]()}</div></div>`);
     ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>wechsle(b.dataset.t));
     ov.querySelector('#nbzu').onclick=zu;
-    summen()};
+    summenZeigen(ov)};
   const wechsle=n=>{zeichne(n);ov.querySelector('[data-t="'+n+'"]').focus()};
   /* Während das Fenster offen ist, erreicht keine Taste die Seite dahinter (Gespräch, Rätsel, Spiele hören auf document.onkeydown); die Pfeiltasten gehören den Reitern */
   function taste(e){
@@ -400,10 +423,51 @@ function loese(q,id){
   if(q.code){code(q,ende);return zurueck()}
   if(q.choice){choice(panel(),{q:q.choice,a:q.a,why:q.why},ende);return zurueck()}
   if(q.hear){choice(panel(),{q:q.hear,a:q.a,why:q.why,clip:q.clip},ende);return zurueck()}
+  if(q.passt){if(passtRaetsel(q,id,ende))zurueck();return}
   if(q.order){order(q,ende);return zurueck()}
   if(q.pairs){pairs(q,ende);return zurueck()}
   if(q.game){const los=()=>{GAMES[q.game](panel(),q,ende);zurueck()};return q.intro?dialog(panel(),[q.intro],los):los()}
   ende()}
+
+/* „Welches Stück passt?“: links das Blatt mit Notenbild und Summen, rechts drei bis vier Klänge als Nummern, ohne Namen und gemischt.
+   Jede Nummer hat zwei Knöpfe: ▶ spielt den Klang, „Das ist Klang n“ wählt ihn. Die Ziffern 1 bis 4 spielen den Klang und setzen den Fokus auf „Das ist Klang n“.
+   Die Reihenfolge steht fest, solange das Spiel läuft (passtReihe): Klang 2 bleibt Klang 2, auch nach „Zurück zum Raum“.
+   Gibt true zurück, wenn das Rätsel steht; bei kaputten Daten geht es gleich weiter (false), damit das Kind nicht hängen bleibt.
+   Die Frage bleibt ungesprochen (neuer Text, ihr Raum ist noch nicht fertig); der Hinweis (why) kommt wie bei den anderen Rätseln als Pips Stimme. */
+const passtReihe=new Map();
+function passtRaetsel(q,id,ende){
+  const mel=KATALOG.melodien,box=panel(),g=gen,schluessel=JSON.stringify([W.z.raum,id,q.passt,q.optionen]);
+  let ids=passtReihe.get(schluessel);
+  if(!ids){
+    try{ids=passtOptionen(q,mel)}catch(e){console.error(e);ende();return false}
+    passtReihe.set(schluessel,ids)}
+  const ziel=mel[q.passt];
+  let bild;
+  try{bild=notenbild(ziel.noten,ziel.takt)}catch(e){console.error(e);bild='<p class="note">Das Notenbild fehlt gerade. Hör dir die Klänge an!</p>'}
+  setHTML(box,`<div class="q">Welcher Klang passt zu den Noten?</div><div class="passt"><div class="blatt">${bild}${ziel.summen?`<span data-summen="${esc(ziel.summen)}"></span>`:''}</div><div class="klaenge" role="group" aria-label="Die Klänge">${ids.map((m,n)=>`<div class="kl"><button class="btn sm alt" data-clip="${esc(mel[m].ausschnitt)}" aria-label="Klang ${n+1} anhören">▶ ${n+1}</button><button class="opt" data-i="${n}" aria-label="Das ist Klang ${n+1}">Das ist Klang ${n+1}</button></div>`).join('')}</div></div><div id="fb"></div>`);
+  const wurzel=box.querySelector('.passt'),spiel=[...wurzel.querySelectorAll('.kl [data-clip]')],wahl=[...wurzel.querySelectorAll('.kl .opt')];
+  summenZeigen(wurzel);
+  let fertig=false;
+  wahl.forEach(b=>b.onclick=()=>{
+    if(fertig)return;
+    const n=+b.dataset.i;
+    if(ids[n]===q.passt){
+      fertig=true;stopClip();b.classList.add('ok');b.setAttribute('aria-label',`Klang ${n+1}: richtig`);
+      wahl.forEach(x=>x.disabled=true);setHTML($('#fb'),'');solved(box,ende);
+      const nx=$('#nx');if(nx)nx.focus()}
+    else{
+      shake(b);b.classList.add('bad');b.setAttribute('aria-label',`Klang ${n+1}: nicht richtig`);b.disabled=true;stopClip();hintLine(q.why);
+      spiel[n].focus()}}); // ein gesperrter Knopf behielte den Fokus nicht
+  /* Ziffern: nur solange dieses Rätsel steht und kein Fenster (Notizbuch, Karte) offen ist; das Notizbuch schluckt Tasten schon in der Aufnahmephase */
+  const taste=e=>{
+    if(g!==gen||!wurzel.isConnected)return document.removeEventListener('keydown',taste);
+    if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey||!/^[1-9]$/.test(e.key)||$('.ov2'))return;
+    const n=+e.key-1;
+    if(!spiel[n])return;
+    e.preventDefault();clip(spiel[n].dataset.clip);
+    (wahl[n].disabled?spiel[n]:wahl[n]).focus()};
+  document.addEventListener('keydown',taste);
+  return true}
 
 /* Raumwechsel über Tür oder Platz: eine Überblendung. Die Karte ist ein eigener Weg (karteOeffnen). */
 function wechsle(r,von){
@@ -454,4 +518,4 @@ function pruefeEnde(){
     z.flaggen.ende_gezeigt=true;speichere();
     return sprich(['P|Geschafft! Das erste von acht Notenblättern ist gerettet.','E|Hier endet der Ausschnitt. Die ganze Geschichte folgt.'],fokus)}
   fokus()}
-if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter};
+if(typeof module!=='undefined')module.exports={SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen};

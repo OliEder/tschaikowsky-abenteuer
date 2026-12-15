@@ -92,3 +92,40 @@
   .welt .antw .opt{font-size:14px;line-height:1.2;padding:4px 8px}
   .play.welt[data-mode=task] #p.gesp{padding:8px 10px}
 }
+/* Rätsel „Welches Stück passt?“: links das Blatt mit Notenbild und Summen, rechts die Klänge als Nummern, darunter Pips Hinweis.
+   Jede Nummer hat einen Knopf zum Hören (▶) und einen zum Wählen; alle mindestens 44 px. */
+.welt .passt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.welt .passt .blatt{min-width:0}
+.welt .passt svg.noten{display:block;height:clamp(90px,20vh,150px);width:auto;max-width:100%;background:#fff;border-radius:8px;margin-bottom:6px}
+.welt .passt .btn.sm{margin:0;min-width:44px;min-height:44px}
+.welt .passt .kl .btn{flex:none;width:56px;padding-left:4px;padding-right:4px;text-align:center} /* gleich breit, damit die Wahl-Knöpfe bündig stehen */
+.welt #p:has(.passt) #zurueck{min-height:44px}
+.welt .passt .kl{display:flex;gap:6px;margin-bottom:6px}
+.welt .passt .kl:last-child{margin-bottom:0}
+.welt .passt .kl .opt{flex:1;min-width:0;min-height:44px;padding:4px 10px}
+/* Hochformat (nur mit „trotzdem spielen“): eine Spalte, die Frage unter den Knöpfen oben rechts */
+@media (max-width:520px) and (min-height:481px){
+  .welt .passt{grid-template-columns:1fr;gap:8px}
+  .welt .passt svg.noten{height:90px;margin-bottom:0}
+  .welt .passt .kl{margin-bottom:4px}
+  .play.welt #p:has(.passt){padding-top:62px}
+  .play.welt #p:has(#zurueck):has(.passt)>.q{padding-right:0;min-height:0}
+}
+/* Niedriges Querformat: Frage in einer Zeile, Hinweis klein und ohne Namensschild, damit alles ohne Scrollen in 568×320 passt */
+@media (max-height:480px){
+  .welt .passt{gap:8px}
+  .welt .passt svg.noten{height:90px;margin-bottom:4px}
+  .welt .passt .kl{margin-bottom:4px}
+  .welt .passt .kl:last-child{margin-bottom:0}
+  .play.welt[data-mode=task] #p:has(.passt){padding-top:8px;padding-bottom:4px}
+  .welt .passt .klaenge{padding-top:4px} /* der Notizbuch-Knopf oben rechts ragt bis hierher */
+  .play.welt #p:has(#zurueck):has(.passt)>.q{font-size:15px;min-height:44px;margin:0 0 2px}
+  .welt #p:has(.passt) #fb .bub{margin:4px 0 0;gap:8px;align-items:center}
+  .welt #p:has(.passt) #fb .av{width:32px;height:32px}
+  .welt #p:has(.passt) #fb .say{padding:4px 10px;font-size:13.5px;line-height:1.25}
+  .welt #p:has(.passt)>.fb{margin-top:4px;padding:4px 10px}
+  .welt #p:has(.passt) #nx{position:absolute;top:6px;right:66px;width:auto;margin:0;padding:4px 18px;min-height:44px} /* Weiter steht dort, wo vorher „Zurück zum Raum“ war */
+  .welt #p:has(.passt) #fb .who{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* nur für Vorlesegeräte */
+}
+/* Der falsche Knopf wackelt nur, wenn Bewegung erwünscht ist (index.html kennt das nicht) */
+@media (prefers-reduced-motion:reduce){.welt .shake{animation:none}}

@@ -1,6 +1,6 @@
 /* Tests der Lauf-Geometrie und des Notenbilds in ansicht.js (rein, ohne Browser). */
 const test=require('node:test'),assert=require('node:assert/strict');
-const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie,reiterWeiter}=require('../ansicht.js');
+const{naechster,pfad,laenge,punktBei,tonStufe,notenbild,SPIELER,gueltigerSpieler,karteGeometrie,reiterWeiter,mischen,passtOptionen}=require('../ansicht.js');
 const weg=[[0,0],[10,0],[10,10]];
 const nah=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' ≠ '+b);
 
@@ -269,4 +269,75 @@ test('reiterWeiter: Pfeiltasten laufen im Kreis, Home und End springen, andere T
   assert.equal(reiterWeiter(ids,'gelernt','ArrowDown'),null);
   assert.equal(reiterWeiter(ids,'nix','ArrowRight'),null);
   assert.equal(reiterWeiter([],'x','ArrowRight'),null);
+});
+
+/* ---------- Rätsel „Welches Stück passt?“: Auswahl und Reihenfolge der Klänge ---------- */
+const{KATALOG:KAT,RAEUME:RAE}=require('../raeume.js');
+const MEL={a:{aehnlich:['b']},b:{aehnlich:['a']},c:{aehnlich:[]},d:{aehnlich:[]},e:{aehnlich:[]},f:{aehnlich:[]}};
+/* fester „Zufall“: eine Folge von Zahlen, die der Reihe nach kommt */
+const folge=(...z)=>{let i=0;return()=>z[i++%z.length]};
+const LCG=s=>()=>(s=(s*1103515245+12345)%2147483648)/2147483648;
+
+test('mischen: gleiche Menge, Eingabe bleibt unverändert, fester Zufall gibt feste Reihenfolge',()=>{
+  const a=[1,2,3,4];
+  assert.deepEqual([...mischen(a,folge(0,0,0))].sort(),[1,2,3,4]);
+  assert.deepEqual(a,[1,2,3,4]);
+  assert.deepEqual(mischen(a,folge(0.99,0.99,0.99)),[1,2,3,4]); // jedes Mal der letzte Platz: nichts bewegt sich
+  assert.deepEqual(mischen(a,folge(0,0,0)),[2,3,4,1]);         // jedes Mal der erste Platz: Ring nach links
+  assert.deepEqual(mischen([],folge(0)),[]);
+});
+
+test('passtOptionen: die richtige ist genau einmal dabei, nur bekannte Melodien, ohne Doppelte',()=>{
+  const r=passtOptionen({passt:'a',optionen:['c','a','b','b','zz','constructor',7,null]},MEL,LCG(1));
+  assert.equal(r.filter(x=>x==='a').length,1);
+  assert.ok(r.every(x=>Object.keys(MEL).includes(x)),JSON.stringify(r));
+  assert.equal(new Set(r).size,r.length);
+});
+
+test('passtOptionen: fehlt die richtige in den Optionen, kommt sie dazu; mindestens drei, höchstens vier Klänge',()=>{
+  assert.ok(passtOptionen({passt:'a',optionen:['b','c']},MEL,LCG(2)).includes('a'));
+  for(const opt of[['b','c','d','e','f'],['b'],[],undefined,'b']){
+    const r=passtOptionen({passt:'a',optionen:opt},MEL,LCG(3));
+    assert.ok(r.length>=3&&r.length<=4,JSON.stringify(opt)+' → '+JSON.stringify(r));
+    assert.ok(r.includes('a'))}
+});
+
+test('passtOptionen: ähnliche Stücke werden bevorzugt, wenn gekürzt wird',()=>{
+  for(let s=1;s<20;s++){
+    const r=passtOptionen({passt:'a',optionen:['c','d','e','f','b']},MEL,LCG(s));
+    assert.ok(r.includes('b'),'ähnliches Stück fehlt: '+JSON.stringify(r));
+    assert.equal(r.length,4)}
+  // mit zu wenig Optionen wird aus dem Katalog aufgefüllt, ähnliche zuerst
+  const r=passtOptionen({passt:'a',optionen:['a']},MEL,LCG(4));
+  assert.equal(r.length,3);assert.ok(r.includes('b'));
+});
+
+test('passtOptionen: gleicher Zufall gibt dieselbe Reihenfolge, anderer Zufall kann eine andere geben, alle sechs Reihenfolgen kommen vor',()=>{
+  const q={passt:'a',optionen:['a','b','c']};
+  assert.deepEqual(passtOptionen(q,MEL,folge(.1,.5)),passtOptionen(q,MEL,folge(.1,.5)));
+  const orders=new Set();
+  for(let s=1;s<200;s++)orders.add(passtOptionen(q,MEL,LCG(s)).join());
+  assert.equal(orders.size,6);
+  // die richtige steht nicht immer an derselben Stelle
+  const stellen=new Set();
+  for(let s=1;s<200;s++)stellen.add(passtOptionen(q,MEL,LCG(s)).indexOf('a'));
+  assert.equal(stellen.size,3);
+});
+
+test('passtOptionen: ändert die Eingaben nicht, unbekannte oder fehlende Melodie und zu wenige Stücke werfen',()=>{
+  const q={passt:'a',optionen:['c','b']},m=JSON.stringify(MEL),qs=JSON.stringify(q);
+  passtOptionen(q,MEL,LCG(5));
+  assert.equal(JSON.stringify(MEL),m);assert.equal(JSON.stringify(q),qs);
+  assert.throws(()=>passtOptionen({passt:'zz',optionen:['a','b']},MEL),/Unbekannte Melodie/);
+  assert.throws(()=>passtOptionen({passt:'constructor',optionen:['a','b']},MEL),/Unbekannte Melodie/);
+  assert.throws(()=>passtOptionen({optionen:['a']},MEL),/Unbekannte Melodie/);
+  assert.throws(()=>passtOptionen(null,MEL),/Unbekannte Melodie/);
+  assert.throws(()=>passtOptionen({passt:'a',optionen:['a']},{a:{}}),/zu wenige/i);
+});
+
+test('passtOptionen: das Klavier der echten Welt gibt drei Klänge, Marsch, Walzer und Zuckerfee',()=>{
+  const q=RAE.arbeitszimmer.orte.find(o=>o.id==='klavier').raetsel;
+  const r=passtOptionen(q,KAT.melodien,LCG(6));
+  assert.deepEqual([...r].sort(),['marsch','walzer','zuckerfee']);
+  assert.ok(r.includes(q.passt));
 });
