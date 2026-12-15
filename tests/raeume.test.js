@@ -956,7 +956,7 @@ test('Die drei Ausgänge zur Stadt haben eine Fläche am Bildrand, ihr Ankerpunk
   }
   const markt=ort('markt','wegweiser').flaeche;
   assert.ok(drin(markt,81,20),'am Markt deckt die Fläche den Wegweiser selbst');
-  assert.ok(!alleOrte().some(([,o])=>o.flaeche&&o.ziel!=='karte'),'nur die Ausgänge zur Stadt haben eine Fläche');
+  assert.ok(!alleOrte().some(([,o])=>o.flaeche&&o.ziel!=='karte'&&!o.fuehrt),'Flächen haben nur die Ausgänge zur Stadt und die Türen (K22)');
 });
 test('Die Fläche ändert den Suchlauf nicht: gleiche Zustandszahl, gleiche wirksame Flaggen',()=>{
   const R=kopie(RAEUME);for(const r of Object.values(R))for(const o of r.orte)delete o.flaeche;
@@ -1185,4 +1185,22 @@ test('Hören-Orte: Spieluhr und Musikdose spielen die Spieluhr-Fassung, die Dreh
   const soll={'markt.drehorgel':'orchester','buero.spieluhr':'spieluhr','buchladen.musikdose':'spieluhr'};
   for(const[k,f]of Object.entries(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);
     assert.equal(o.fassung||'orchester',f,k);assert.ok(KATALOG.melodien[o.melodie].klang[f],k+': keine Fassung '+f)}
+});
+
+/* ---- K22 Teil B1: Türen ganz antippbar, verschlossene Türen sagen wohin und wann ---- */
+const TUEREN=['foyer.eingangstuer','foyer.buerotuer','foyer.probensaal','foyer.buehne','foyer.zuschauerraum','buero.strasse','buero.tuer','arbeitszimmer.treppe','buchladen.tuer_raus','theater_aussen.tuer','buchladen_aussen.tuer'];
+test('Jeder Ausgang sagt mit fuehrt, wohin er führt; jede Tür ist auf ihrem ganzen Türblatt antippbar',()=>{
+  for(const[rid,o]of alleOrte())if(o.art==='ausgang')assert.ok(typeof o.fuehrt==='string'&&o.fuehrt.trim(),rid+'.'+o.id+' ohne fuehrt');
+  for(const k of TUEREN){const[rid,id]=k.split('.'),o=ort(rid,id);
+    assert.ok(o.fuehrt,k);assert.ok(Array.isArray(o.flaeche)&&o.flaeche.length,k+' ohne Fläche');
+    const gr=o.flaeche.reduce((s,[x1,y1,x2,y2])=>s+(x2-x1)*(y2-y1),0);assert.ok(gr>=150,k+': Fläche zu klein ('+gr+')')}
+  const tuerOhne=alleOrte().filter(([rid,o])=>o.art==='ausgang'&&o.darstellung==='tuer'&&!TUEREN.includes(rid+'.'+o.id));
+  assert.deepEqual(tuerOhne.map(([rid,o])=>rid+'.'+o.id),[],'eine Tür fehlt in der Liste');
+});
+test('Verschlossene Türen sagen, wohin sie führen und wann oder ob man hindurch kann',()=>{
+  for(const[rid,o]of alleOrte())if(o.sperrgrund&&o.fuehrt)assert.ok(o.sperrgrund.includes(o.fuehrt),rid+'.'+o.id+': '+o.sperrgrund);
+  for(const id of['probensaal','buehne','zuschauerraum']){const o=ort('foyer',id),erst=o.reaktionen[0].lines.join(' ');
+    assert.ok(erst.includes(o.fuehrt),id);assert.match(erst,/später|Vorstellung|heute|abends/,id+': wann? '+erst)}
+  assert.match(ort('foyer','buerotuer').sperrgrund,/Büro/);assert.match(ort('foyer','buerotuer').sperrgrund,/zehn Uhr/);
+  assert.match(ort('foyer','eingangstuer').sperrgrund,/hinaus|Platz/);
 });

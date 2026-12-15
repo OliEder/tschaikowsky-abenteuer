@@ -241,6 +241,14 @@ function pruefeOrt(k,o){
   if(o.gefuehrt!==undefined){ // geführtes Gespräch: die Ansicht bietet kein Beenden, also muss jeder Knoten ohne Bedingung zu einem Ende führen (pruefeGespraech)
     if(typeof o.gefuehrt!=='boolean')fe('gefuehrt muss true oder false sein');
     if(o.art!=='gespraech')fe('gefuehrt nur bei gespraech')}
+  if(o.fuehrt!==undefined){ // wohin ein Ausgang oder eine (verschlossene) Tür führt; jeder Sperrgrund und jede Antwort einer verschlossenen Tür nennt es
+    if(!text(o.fuehrt))fe('fuehrt muss ein Text sein (wohin es geht)');
+    else{
+      if(!['ausgang','ansehen'].includes(o.art))fe('fuehrt nur bei ausgang oder ansehen');
+      if(typeof o.sperrgrund==='string'&&!o.sperrgrund.includes(o.fuehrt))fe('sperrgrund nennt nicht, wohin es geht ('+o.fuehrt+')');
+      if(o.art==='ansehen'){
+        for(const r of Array.isArray(o.reaktionen)?o.reaktionen:[])if(obj(r)&&Array.isArray(r.lines)&&!r.lines.join(' ').includes(o.fuehrt))fe('Reaktion '+r.id+' nennt nicht, wohin die Tür führt ('+o.fuehrt+')');
+        (Array.isArray(o.sonst)?o.sonst:[]).forEach((l,i)=>{if(Array.isArray(l)&&!l.join(' ').includes(o.fuehrt))fe('sonst Nr. '+(i+1)+' nennt nicht, wohin die Tür führt ('+o.fuehrt+')')})}}}
   if(o.fassung!==undefined){ // Klangfassung des Hören-Orts (Schlüssel von klang der Melodie, Standard orchester); den Katalog prüft pruefeVerweise
     if(!text(o.fassung))fe('fassung muss ein Text sein');
     if(o.art!=='hoeren')fe('fassung nur bei hoeren')}
