@@ -1,0 +1,101 @@
+# Drehbuch-Gerüst: vier Akte entlang der acht Lehreinheiten
+
+Erste Stufe des Drehbuchs (M2 in `ROADMAP.md`). Entstanden im Gespräch am 14.12.2026, aufbauend auf `2026-12-14-spielwelt-ueberarbeitung-design.md`. Es legt fest, **was wo vorkommt**: Akte, Stationen, Menschen, Musik, Wissen, Rätsel, Notenblätter und Instrumente. Es enthält **keine Texte, keine Dialoge und keine Aufnahmen**. Das fertige Drehbuch mit allen Sätzen (zweite Stufe) beginnt erst nach dem Test von Prototyp 2 mit Kindern, weil jede Zeile eine Aufnahme kostet und die Mechaniken (Notizbuch, Gespräche, Karte, Rätselarten) noch kein Kind gespielt hat. Das Gerüst ist noch nicht freigegeben.
+
+## Grundlage
+- **Acht Lehreinheiten der Klasse.** Die Titel stehen im claude.ai-Doc „Konzept: Tschaikowsky und der Nussknacker – Musik-Abenteuer“ (https://claude.ai/artifact/E1nSJYShQnGeDt8wWhGMib). Der Text dort nennt sieben, die Tabelle acht; bestätigt am 14.12.2026: **acht**.
+- **Lehrplan:** LehrplanPLUS Musik 3/4 (ISB). Laut Konzept verlangt er, Werke wiederzuerkennen, Titel und Komponist zu nennen, Instrumentenfamilien zu kennen und eine Tanzaufführung zu erleben.
+- **Die Arbeitsblätter der Klasse fehlen.** Testfragen richten sich daher nach den Titeln und dem Lehrplan. Liegen die Blätter vor, wird das Gerüst gegen sie geprüft.
+- **Fakten und Quellen** stehen im Konzept-Doc (Klexikon, Bachtrack, History.com, EBSCO) und für die Celesta zusätzlich im Planet-Schule-Arbeitsblatt „Der Nussknacker“ (WDR 2023). Das Drehbuch prüft jede Angabe vor dem Schreiben.
+- Die Rahmenhandlung ist erfunden und wird als Abenteuer gekennzeichnet. Jede Station bekommt einen Infotext, der trennt, was historisch ist und was dazugedichtet wurde (Zusatzwissen im Notizbuch).
+
+## Die acht Stunden und der Bogen
+| Stunde | Titel | Akt | Szene im Spiel | Lernziel |
+|---|---|---|---|---|
+| 1 | Wir lernen Tschaikowski kennen | 1 | Arbeitszimmer | wer er war, Ballette, Lebenslauf in Reihenfolge |
+| 2 | Der Nussknacker – Komponist Tschaikowski | 1 | Theater, Buchladen | was ein Ballett ist, woher die Geschichte kommt, Titel und Komponist |
+| 3 | Die Reise durch den Schnee | 2 | Probensaal, Schneeflocken-Szene | Musik beschreiben: Tempo, Lautstärke, Stimmung |
+| 4 | Der Weg ins Süßigkeitenreich | 2 | Süßwarengeschäft, Bühnenbauer | zweite Hälfte der Handlung, Stimmungswechsel |
+| 5 | Im Reich der Süßigkeiten – Tänze | 3 | Probensaal der Tanzgruppen | Tänze hören, benennen, zuordnen, Takt |
+| 6 | Harfe fertig und Celesta | 3 | Hafen, Werkstatt, Probebühne | Klangfarben, die Celesta als neues Tasteninstrument |
+| 7 | Instrumente eines Orchesters | 4 | Orchestergraben | Familien, Aufbau, Dirigent |
+| 8 | Das ganze Werk hören und ein Kunstwerk bauen | 4 | Uraufführung, Kulissenlager | das Werk als Ganzes erleben, eigene Antwort auf die Musik |
+
+Je Stunde gibt es ein **Notenblatt**, zusammen **acht** (der Prototyp sagt „von sieben“, das ändert sich; der Raum hat `fertig:false`). Ein Akt endet, wenn seine beiden Blätter gefunden sind.
+
+## Querschnitt für alle Akte
+- **Die Karte** zeigt von Anfang an alle Stationen aller Akte. Betretbar ist jede, gesperrt sind nur innere Teile. Jeder gefundene Hauptfortschritt öffnet mindestens ein Nebenziel.
+- **Parallel statt linear.** In jedem Akt sind mindestens zwei Stationen gleichzeitig sinnvoll, die Reihenfolge ist frei. Verbindlich sind nur die **Engpässe**: das Ende des Akts (beide Blätter) und jeder Ort, an dem ein Wissen Voraussetzung eines Rätsels ist. Sie werden im Drehbuch mit `engpass` markiert.
+- **Wissen kommt von Menschen,** nicht von Pip. Jede Wissensquelle ist ein Gespräch mit Auswahl oder ein Ort, der sich erinnert (Reaktionen mit Zustand).
+- **Jedes Rätsel setzt Gehörtes voraus.** Die Stücke dazu hört das Kind vorher an einem Hören-Ort und erfährt ihren Namen in einem Gespräch.
+- **Pip als Schelm.** Pro Akt sind ein bis zwei harmlose Irrwege eingeplant, die zu Nebenorten oder Zusatzwissen führen, nie zu Fehlwissen.
+- **Instrumente** sind Funde, alle optional. Verteilung nach Familien: Akt 1 kleines Schlagwerk (Triangel, Tamburin, Glockenspiel), Akt 2 Holzbläser (Flöte, Piccolo, Klarinette, Oboe, Fagott), Akt 3 Harfe, Celesta und kleine Trommel, Akt 4 Streicher, Blechbläser und großes Schlagwerk im Orchestergraben. Die genaue Zuordnung legt das Drehbuch fest.
+
+## Akt 1: Ankunft und Auftrag (Stunden 1 und 2)
+**Stationen**
+- **Weihnachtsmarkt** (Start). Nussknacker-Hebel, Pip, Marktstand mit der ersten Blatthälfte. **Drehorgel** (Hören: Marsch). Pip weist auf das Notizbuch hin, die ersten Einträge werden groß gezeigt.
+- **Theater, Büro.** Kalender 1892 und Schublade (Wissensschloss), Papierkorb mit der zweiten Hälfte, **Spieluhr** (Hören: Blumenwalzer). Die Tür zum Arbeitszimmer ist zu.
+- **Theater, Arbeitszimmer.** Tschaikowski (Gespräch), Klavier (spielt die Zuckerfee), Notenpult.
+- **Buchladen.** Buchhändler (Gespräch). Er hat Hoffmanns „Nussknacker und Mausekönig“ (1816).
+
+**Menschen:** Pip, Tschaikowski, Drehorgelspieler, Buchhändler.
+**Hören-Orte:** Drehorgel, Spieluhr, Klavier. Damit sind vor dem ersten Rätsel drei Stücke gehört.
+**Wissen (Notizbuch):** Lebenslauf (Wotkinsk 1840, mechanisches Klavier, Rubinstein, Moskau), Ballett heißt Tanz mit Orchestermusik, Auftrag 1891 vom Mariinski-Theater, Hoffmanns Märchen und Dumas’ Fassung, Beginn der Handlung. Zusatzwissen: Nussknacker aus dem Erzgebirge, die Kinderrollen tanzten Kinder der Theaterschule.
+**Rätsel:** Klavier „Welches Stück passt?“ (Art 1, Blatt 1), Lebenslauf als Bilderfolge ordnen, Handlung der ersten Hälfte ordnen (Blatt 2).
+**Wege:** Markt und Buchladen sind gleichzeitig offen. Das Büro führt über Kalender und Schlüssel ins Arbeitszimmer. Das Gespräch mit dem Buchhändler und das mit Tschaikowski dürfen in beliebiger Reihenfolge stattfinden.
+**Nebenziele:** Instrumentenfunde (Triangel, Tamburin) auf dem Markt, Zusatzwissen im Buchladen.
+**Engpässe:** Blatt 1 und Blatt 2.
+
+## Akt 2: Durch den Schnee ins Süßigkeitenreich (Stunden 3 und 4)
+**Stationen**
+- **Probensaal.** Die Schneeflocken-Szene. Hören-Ort mit der Schneemusik. Das Kind beschreibt sie (leicht, wirbelnd, hell) und stellt am Dirigenten-Pult Tempo und Lautstärke ein.
+- **Süßwarengeschäft.** Die Händlerin gibt Requisiten für das Reich der Süßigkeiten und eine Flöte. Aus dem Märchen: Klara reist ins Reich der Zuckerfee.
+- **Werkstatt des Bühnenbauers.** Winterwald und Schloss entstehen. Er erzählt die zweite Hälfte der Handlung und die Stimmungswechsel der Musik.
+
+**Menschen:** Bühnenbauer, Süßwarenhändlerin, Pip.
+**Wissen:** Musik beschreiben (schnell oder langsam, laut oder leise, hoch oder tief), Handlung der zweiten Hälfte, Stimmungswechsel.
+**Rätsel:** Dirigenten-Pult, „Die andere Hälfte“ (Art 2, erstmals, Blatt 3), Handlung der zweiten Hälfte ordnen (Blatt 4).
+**Wege:** Probensaal und Süßwarengeschäft sind gleichzeitig offen, die Werkstatt öffnet, sobald Requisiten da sind.
+**Nebenziele:** Flöte, Piccolo, Klarinette, Zusatzwissen über Schneeflocken-Kostüme und Bühnenbild.
+**Klanglücke:** Der Schneeflockenwalzer gehört nicht zur Suite. Es braucht eine freie Aufnahme, sonst wird eine andere Musik beschrieben.
+**Engpässe:** Blatt 3 und Blatt 4.
+
+## Akt 3: Im Reich der Süßigkeiten (Stunden 5 und 6)
+**Stationen**
+- **Probensaal der Tanzgruppen.** Ballettmeister Iwanow, denn Petipa ist krank. Das Kind schlägt vor, welche Bewegung zu welcher Musik passt. Hören-Orte für Trepak, Arabischen, Chinesischen Tanz und Tanz der Rohrflöten.
+- **Hafen.** Eine Kiste aus Paris wartet: die Celesta. Tschaikowski will, dass andere Komponisten sie nicht vor ihm benutzen. Die Quellen sagen es unterschiedlich, das Drehbuch formuliert vorsichtig („hatte Angst, andere kämen ihm zuvor“).
+- **Werkstatt des Instrumentenbauers.** Er stimmt die Harfe und erklärt die Celesta: Tasten, Hämmerchen, Stahlplättchen über Holzresonatoren. Lange Plättchen klingen tiefer. Er gibt die kleine Trommel.
+- **Probebühne.** Die Celesta ist von der Reise beschädigt: ein Hämmerchen fehlt, Klangplättchen liegen falsch. Das Kind setzt sie zusammen. Danach spielt sie die Zuckerfee.
+
+**Menschen:** Ballettmeister Iwanow, Hafenarbeiter, Instrumentenbauer, Tschaikowski.
+**Wissen:** Tänze und ihre Länder (Trepak Russland, Arabischer und Chinesischer Tanz), Taktgefühl beim Marsch, Klang von Harfe und Celesta, die Celesta ist ein neues Tasteninstrument.
+**Rätsel:** Tänze den Ländern zuordnen, Takt-Tipper zum Marsch, „Die andere Hälfte“ (Art 2 mit ähnlichen Tänzen, Blatt 5), Klangfarben-Detektiv (Harfe oder Celesta heraushören), **Celesta zusammensetzen, Hauptpfad (Blatt 6)**.
+**Wege:** Probensaal und Hafen sind gleichzeitig offen. Die Werkstatt braucht die Kiste, die Probebühne braucht das Wissen aus der Werkstatt (Notizbuch-Verweis, falls es fehlt).
+**Nebenziele:** Harfe stimmen, kleine Trommel, Zusatzwissen zu Iwanow und Petipa.
+**Klanglücken:** Tanz der Rohrflöten und Spanischer Tanz (kommt in Schulmaterial vor, gehört nicht zur Suite).
+**Engpässe:** Blatt 5, Blatt 6, die Celesta-Aufgabe.
+
+## Akt 4: Orchester und Uraufführung (Stunden 7 und 8)
+**Stationen**
+- **Orchestergraben im Mariinski-Theater.** Dirigent. Instrumente am Klang erkennen, in Familien sortieren, den Sitzplan legen (Streicher vorn beim Dirigenten, dahinter die Bläser).
+- **Kulissenlager.** Bühnenbauer, Kunstwerk-Baukasten (Schnee, Tannen, Schloss, Süßigkeiten zu einem Bild).
+- **Zuschauerraum.** Die Uraufführung am 18. Dezember 1892. Das ganze Werk hören.
+
+**Menschen:** Dirigent, Bühnenbauer, Tschaikowski, Pip.
+**Wissen:** Instrumentenfamilien, Aufbau des Orchesters, Aufgabe des Dirigenten, das Ballett als Ganzes.
+**Rätsel:** Orchester-Sitzplan, Instrumenten-Sortierer, Instrumente am Klang erkennen (Blatt 7), Kunstwerk bauen (Blatt 8).
+**Finale:** Konzert der Uraufführung. Die ganzen Stücke laufen mit dem Musikpaket, ohne Paket als Kurzfassung der Ausschnitte (M5). Unvollständige Instrumentensammlungen werden freundlich gezeigt, nie bestraft.
+**Nebenziele:** die restlichen Instrumente, Zusatzwissen (die Uraufführung kam bei den Kritikern schlecht an, zum Weihnachtsklassiker wurde das Ballett später).
+**Engpässe:** Blatt 7, Blatt 8, das Finale.
+
+## Klanglücken (zusammengefasst)
+Vorhanden sind Ausschnitte für Marsch, Zuckerfee, Trepak, Arabisch, Chinesisch und Blumenwalzer. Es fehlen: Tanz der Rohrflöten, Miniatur-Ouvertüre, Spanischer Tanz, Schneeflockenwalzer. Für alle gilt: nur freie Aufnahmen mit geprüfter Lizenz (`AGENTS.md`, Regel 11), je Aufnahme prüfen, ob sie als Ausschnitt und ganz zur Verfügung steht.
+
+## Offene Punkte und Annahmen
+- **Prüfmodus und Lernzettel.** Das Konzept sah einen Schnelldurchgang („Nur das Wichtigste“, etwa 20 Minuten) und einen Prüfmodus mit Notenmappe als Lernzettel vor. Ob das Notizbuch (ausdruckbar?) diese Rolle übernimmt, ist offen.
+- **Testfragen** folgen den Arbeitsblättern der Klasse, sobald sie vorliegen.
+- **Die bisherige Reise** (Kapitel in `data.js` und `app.js`) bleibt spielbar, bis die Spielwelt überzeugt (`AGENTS.md`). Der Kurztest der Klasse liegt vor jeder neuen Fassung, dafür ist die bisherige Reise da.
+- **Nicht ausdrücklich bestätigt:** acht Blätter statt sieben, die beschädigte Celesta aus dem Hafen, die Verteilung der Instrumente nach Familien auf die Akte, Ort und Namen der Nebenfiguren, Zahl der Stationen je Akt (drei bis vier).
+- **Stimmen für Nebenfiguren** sind offen (Buchhändler, Instrumentenbauer, Bühnenbauer, Ballettmeister, Dirigent, Händlerin, Hafenarbeiter, Drehorgelspieler). Jede Stimme und jeder Satz kostet eine Aufnahme. Vorschlag für die zweite Stufe: Kernpersonen mit eigener Stimme, übrige mit Erzählerin oder als Text.
+- **Der Spieler im Anime-Stil mit Geschlechtswahl** (Entwurf C) ist nicht Teil dieses Gerüsts. Texte bleiben geschlechtsneutral.
+- Der Entwurf vom 13.12. nennt „drei bis vier Akte“ und „sieben Notenblätter“. Dieses Gerüst bestätigt vier Akte und ändert die Zahl der Blätter auf acht.

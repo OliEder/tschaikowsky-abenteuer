@@ -4,14 +4,13 @@ Stand: Aufgaben O1 bis O5 sind erledigt. Paketliste (`tools/paket.js`), Service 
 Plan: `docs/superpowers/plans/2026-12-13-spielwelt-04-offline.md`. Meine Dateien: Tabelle in `AGENTS.md`.
 
 ## Nächster Schritt
-Warten auf die Zusammenführung durch den Auftraggeber. Danach auf einem iPad prüfen: Offline-Speicher nach einigen Tagen, Home-Bildschirm, Teilantworten für Audio in Safari.
+Zusammengeführt in `main` (2026-12-14). Auf einem iPad prüfen: Offline-Speicher nach einigen Tagen, Home-Bildschirm, Teilantworten für Audio in Safari. Neue Aufnahmen oder Bilder aus der Überarbeitung des Entwurfs (Rückmeldung in `STATUS.md`, „Offen“) kommen ins Paket: danach `npm run paket`.
 
 ## Blockiert durch
 Nichts.
 
 ## Wünsche an andere Stränge
 Strang medien: ganze Stücke als `audio/nk/ganz/<id>.mp3` ablegen (gleiche Namen wie die Ausschnitte in `audio/nk/`). Danach `npm run paket`.
-Auftraggeber: Beim Zusammenführen die `?v=`-Zahlen der Skripte in `index.html` hochzählen und `npm run paket` ausführen.
 
 ## Notizen
 - `paket.json` und die erste Zeile von `sw.js` sind erzeugt. Nach jeder Änderung an Code, Bildern oder Aufnahmen `npm run paket`, nach einem Merge neu erzeugen statt Konflikte aufzulösen. Auf `localhost` ist der Service Worker aus, mit `?sw=1` an.

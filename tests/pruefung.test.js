@@ -66,6 +66,27 @@ const FAELLE=[
  ['Kombination doppelt, vertauscht',(R,K)=>{K.push({a:'schluessel',b:'stein',ergibt:'anderes',lines:['E|x']})},'Kombination schluessel+stein: doppeltes Paar'],
  ['Kombination mit lines als Text',(R,K)=>{K[0].lines='E|Zusammen.'},'Kombination stein+schluessel: lines muss eine Liste sein'],
  ['Kombination ist kein Objekt',(R,K)=>{K.push(null)},'Kombination Nr. 2: kein Objekt'],
+ ['Kombination mit ohneAufwand als Text',(R,K)=>{K[0].ohneAufwand='ja'},'Kombination stein+schluessel: ohneAufwand muss true oder false sein'],
+ ['massstab als Text',R=>{R.a.massstab='1.2'},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['massstab zu klein',R=>{R.a.massstab=0.59},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['massstab zu groß',R=>{R.a.massstab=2.21},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['massstab NaN',R=>{R.a.massstab=NaN},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['massstab null',R=>{R.a.massstab=null},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['flaeche ist keine Liste',R=>{R.b.orte[3].flaeche='x'},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
+ ['flaeche ist leer',R=>{R.b.orte[3].flaeche=[]},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
+ ['flaeche mit fünf Rechtecken',R=>{R.b.orte[3].flaeche=Array.from({length:5},()=>[80,40,100,60])},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
+ ['Rechteck mit drei Zahlen',R=>{R.b.orte[3].flaeche=[[80,40,100]]},'b.tor: Rechteck 1 der flaeche muss [x1,y1,x2,y2] aus Zahlen sein'],
+ ['Rechteck mit Text',R=>{R.b.orte[3].flaeche=[[80,40,100,60],[80,'40',100,60]]},'b.tor: Rechteck 2 der flaeche muss [x1,y1,x2,y2] aus Zahlen sein'],
+ ['Rechteck mit NaN',R=>{R.b.orte[3].flaeche=[[80,NaN,100,60]]},'b.tor: Rechteck 1 der flaeche muss [x1,y1,x2,y2] aus Zahlen sein'],
+ ['Rechteck verkehrt herum',R=>{R.b.orte[3].flaeche=[[100,40,80,60]]},'b.tor: Rechteck 1 der flaeche braucht x1<x2 und y1<y2'],
+ ['Rechteck ohne Höhe',R=>{R.b.orte[3].flaeche=[[80,50,100,50]]},'b.tor: Rechteck 1 der flaeche braucht x1<x2 und y1<y2'],
+ ['Rechteck rechts außerhalb',R=>{R.b.orte[3].flaeche=[[80,40,161,60]]},'b.tor: Rechteck 1 der flaeche liegt außerhalb der Szene (x 0 bis 160, y 0 bis 100)'],
+ ['Rechteck oben außerhalb',R=>{R.b.orte[3].flaeche=[[80,-1,100,60]]},'b.tor: Rechteck 1 der flaeche liegt außerhalb der Szene (x 0 bis 160, y 0 bis 100)'],
+ ['Ankerpunkt außerhalb der flaeche',R=>{R.b.orte[3].flaeche=[[100,0,160,100]]},'b.tor: der Ankerpunkt x,y liegt in keinem Rechteck der flaeche'],
+ ['zwei Flächen überdecken sich',R=>{R.b.orte[3].flaeche=[[80,40,100,60]];R.b.orte[2].flaeche=[[60,40,85,60]]},'b: die Flächen von hans und tor überdecken sich'],
+ ['flaeche ganz unter einem anderen Tippkreis',R=>{R.b.orte[3].flaeche=[[85,45,95,55]];R.b.orte.push({id:'stein',art:'ansehen',x:90,y:50,cap:'Stein',lines:['E|Ein Stein.']})},'b.tor: die flaeche liegt ganz unter den Tippkreisen anderer Orte'],
+ ['Kombination mit flagge als Zahl',(R,K)=>{K[0].flagge=5},'Kombination stein+schluessel: flagge muss ein Text sein'],
+ ['Kombination mit leerer flagge',(R,K)=>{K[0].flagge=' '},'Kombination stein+schluessel: flagge muss ein Text sein'],
  ['orte ist keine Liste',R=>{R.b.orte='x'},'b: orte muss eine Liste sein'],
  ['eingaenge ist keine Tabelle',R=>{R.b.eingaenge=[]},'b: eingaenge muss ein Objekt sein'],
  ['weg fehlt',R=>{delete R.b.weg},'b: weg muss eine Liste sein'],
@@ -211,7 +232,8 @@ test('Suchlauf: Gegenstände mit mehreren Quellen zählen im Zustand, eine Kombi
 test('Suchlauf: sackgassen führen die Tasche sortiert und die Flaggen auf',()=>{
   const R=welt(),an=(id,x,e)=>({id,art:'ansehen',x,y:50,cap:id,lines:['E|Hm.'],...e});
   R.a.orte.push(an('brief',20,{art:'gegenstand',gibt:'brief',mit:'schluessel',sperrgrund:'P|Zu.'}),an('glocke',30,{flagge:'glocke'}), // brief erst nach schluessel, alarm erst nach glocke:
-    an('alarm',40,{flagge:'alarm',braucht:['glocke'],sperrgrund:'P|Erst läuten.'})); // so entstehen Tasche und Flaggen nie in sortierter Reihenfolge
+    an('alarm',40,{flagge:'alarm',braucht:['glocke'],sperrgrund:'P|Erst läuten.'}), // so entstehen Tasche und Flaggen nie in sortierter Reihenfolge
+    an('sirene',50,{braucht:['alarm'],sperrgrund:'P|Erst der Alarm.'})); // liest alarm: nur eine Flagge in einer Bedingung gehört zum Zustand (K8), sonst fehlte alarm in der Sackgasse
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
   const r=PRUEFUNG.loesbar(R,KOMBI,START,()=>false); // Ziel nie erreicht: jeder Zustand ist eine Sackgasse
   assert.ok(r.sackgassen.some(s=>JSON.stringify(s)===JSON.stringify({raum:'a',tasche:['brief','schluessel'],flaggen:['alarm','glocke']})),JSON.stringify(r.sackgassen));
@@ -257,4 +279,1197 @@ test('prüfen: Orte mit mit/braucht brauchen einen sperrgrund, Kombinationen gen
   assert.ok(f.includes('a.tuer: braucht einen sperrgrund'),f);
   assert.ok(f.includes('b.tor: braucht einen sperrgrund'),f);
   assert.ok(f.includes('Kombination stein+schluessel: Hinweise brauchen genau 3 Stufen'),f);
+});
+
+/* Reaktionen mit Zustand (Entwurf 2026-12-14) */
+const zustandsWelt=()=>{
+  const R=welt(),hans=R.b.orte.find(o=>o.id==='hans');
+  Object.assign(hans,{reaktionen:[
+    {id:'hallo',lines:['T|Hallo']},
+    {id:'jahr',wissen:'jahr1892',verweis:['P|Steht das im Notizbuch?'],lines:['T|Das Jahr ist 1892.']},
+    {id:'danach',wenn:['gelernt:jahr1892'],nicht:['offen'],lines:['T|Gut.']}],sonst:[['T|Mhm']]});
+  R.b.orte.find(o=>o.id==='raetsel').klaert=['jahr1892'];
+  R.b.orte.push({id:'uhr',art:'ansehen',x:20,y:50,cap:'Uhr',reaktionen:[{id:'tick',lines:['E|Tick.']}],sonst:[['E|Tack.']]});
+  return R};
+const hansIn=R=>R.b.orte.find(o=>o.id==='hans');
+const ZUSTANDSFAELLE=[
+ ['Reaktion ohne id',R=>{delete hansIn(R).reaktionen[0].id},'b.hans: Reaktion Nr. 1: id fehlt'],
+ ['doppelte Reaktions-id',R=>{hansIn(R).reaktionen[1].id='hallo'},'b.hans: doppelte Reaktions-id hallo'],
+ ['Reaktion ohne lines',R=>{delete hansIn(R).reaktionen[0].lines},'b.hans: Reaktion hallo: lines fehlt'],
+ ['Reaktion mit leeren lines',R=>{hansIn(R).reaktionen[0].lines=[]},'b.hans: Reaktion hallo: lines fehlt'],
+ ['Zeile in einer Reaktion ohne Sprecher',R=>{hansIn(R).reaktionen[0].lines=['Hallo']},'b.hans: Zeile ohne gültigen Sprecher: Hallo'],
+ ['wissen kein Text',R=>{hansIn(R).reaktionen[1].wissen=5},'b.hans: Reaktion jahr: wissen muss ein Text sein'],
+ ['wenn keine Liste',R=>{hansIn(R).reaktionen[2].wenn='offen'},'b.hans: Reaktion danach: wenn muss eine Liste von Flaggen sein'],
+ ['nicht keine Liste',R=>{hansIn(R).reaktionen[2].nicht=[5]},'b.hans: Reaktion danach: nicht muss eine Liste von Flaggen sein'],
+ ['verweis ohne wissen',R=>{hansIn(R).reaktionen[0].verweis=['P|x']},'b.hans: Reaktion hallo: verweis braucht wissen'],
+ ['verweis leer',R=>{hansIn(R).reaktionen[1].verweis=[]},'b.hans: Reaktion jahr: verweis muss eine nichtleere Liste sein'],
+ ['Zeile im verweis ohne Sprecher',R=>{hansIn(R).reaktionen[1].verweis=['x']},'b.hans: Zeile ohne gültigen Sprecher: x'],
+ ['sonst keine Liste',R=>{hansIn(R).sonst='Mhm'},'b.hans: sonst muss eine Liste nichtleerer Listen sein'],
+ ['sonst mit leerer Liste',R=>{hansIn(R).sonst=[[]]},'b.hans: sonst muss eine Liste nichtleerer Listen sein'],
+ ['Zeile in sonst ohne Sprecher',R=>{hansIn(R).sonst=[['x']]},'b.hans: Zeile ohne gültigen Sprecher: x'],
+ ['Reaktionen gemischt aus Listen und Objekten',R=>{hansIn(R).reaktionen=[['T|a'],{id:'b',lines:['T|b']}]},'b.hans: Reaktionen: entweder Listen von Listen oder Objekte'],
+ ['reaktionen keine Liste',R=>{hansIn(R).reaktionen='x'},'b.hans: reaktionen muss eine Liste sein'],
+ ['gelernt ohne Quelle',R=>{hansIn(R).reaktionen[2].wenn=['gelernt:gibt_es_nicht']},'b.hans: unbekannte Flagge gelernt:gibt_es_nicht'],
+ ['unbekannte Flagge in nicht',R=>{hansIn(R).reaktionen[2].nicht=['nirgends']},'b.hans: unbekannte Flagge nirgends'],
+ ['braucht gelernt ohne Quelle',R=>{R.b.orte[3].braucht=['gelernt:tippfehler']},'b.tor: unbekannte Flagge gelernt:tippfehler'],
+ ['verweis ohne Rätsel mit klaert',R=>{delete R.b.orte.find(o=>o.id==='raetsel').klaert},'b.hans: Reaktion jahr: verweis, aber kein Rätsel mit klaert jahr1892'],
+ ['klaert mit unbekanntem Wissen',R=>{R.b.orte.find(o=>o.id==='raetsel').klaert=['jahr1892','tippfehler']},'b.raetsel: klaert nennt unbekanntes Wissen tippfehler'],
+ ['klaert keine Liste',R=>{R.b.orte.find(o=>o.id==='raetsel').klaert='jahr1892'},'b.raetsel: klaert muss eine Liste von Texten sein'],
+ ['Ansehen ohne lines und ohne Reaktionen',R=>{R.b.orte.push({id:'leer',art:'ansehen',x:1,y:1,cap:'x'})},'b.leer: lines fehlt'],
+];
+
+test('prüfen: Orte mit Reaktionen als Objekte und sonst sind gültig, auch ohne lines',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(zustandsWelt(),KOMBI,START),[]);
+});
+for(const[wer,aendere,meldung]of ZUSTANDSFAELLE)test('prüfen: '+wer,()=>{
+  const R=zustandsWelt();aendere(R);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+
+test('texte: nimmt Zeilen neuer Reaktionen, Verweise und allgemeine Antworten auf',()=>{
+  const t=PRUEFUNG.texte(zustandsWelt().b);
+  for(const s of['Hallo','Das Jahr ist 1892.','Steht das im Notizbuch?','Gut.','Mhm','Tick.','Tack.'])assert.ok(t.includes(s),'fehlt: '+s);
+});
+
+test('Suchlauf: ein Rätsel, das gelerntes Wissen braucht, ist lösbar, wenn eine Reaktion das Wissen gibt',()=>{
+  const R=zustandsWelt();Object.assign(R.b.orte.find(o=>o.id==='raetsel'),{braucht:['gelernt:jahr1892'],sperrgrund:'P|Erst nachdenken.'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+});
+
+/* Gespräche (Entwurf 2026-12-14) */
+const gespraechsWelt=()=>{
+  const R=welt();
+  R.b.orte.push({id:'g',art:'gespraech',x:30,y:50,cap:'Tschaikowski',
+    start:[{wenn:['bekannt'],knoten:'wieder'},{knoten:'hallo'}],
+    knoten:{
+      hallo:{lines:['T|Guten Tag!'],optionen:[{text:'Was lesen Sie?',weiter:'buch'},{text:'Tschüs.',ende:true}]},
+      wieder:{lines:['T|Schön, dass du wieder da bist.'],optionen:[{text:'Tschüs.',ende:true}]},
+      buch:{lines:['T|Nussknacker.','T|Von Hoffmann.'],wissen:'hoffmann',verweis:['T|Steht im Notizbuch.'],optionen:[{text:'Danke.',setzt:['bekannt'],gibt:'zettel',weiter:'hallo'}]}}});
+  R.b.orte.find(o=>o.id==='raetsel').klaert=['hoffmann'];
+  return R};
+const gIn=R=>R.b.orte.find(o=>o.id==='g');
+const GESPRAECHSFAELLE=[
+ ['Gespräch ohne knoten',R=>{delete gIn(R).knoten},'b.g: knoten muss ein Objekt mit mindestens einem Knoten sein'],
+ ['Gespräch mit leerem knoten',R=>{gIn(R).knoten={}},'b.g: knoten muss ein Objekt mit mindestens einem Knoten sein'],
+ ['Gespräch ohne start',R=>{delete gIn(R).start},'b.g: start muss eine nichtleere Liste sein'],
+ ['start ohne Rückfall',R=>{gIn(R).start=[{wenn:['bekannt'],knoten:'wieder'}]},'b.g: start braucht als letzten Eintrag einen ohne Bedingung'],
+ ['start nennt unbekannten Knoten',R=>{gIn(R).start[1].knoten='nirgends'},'b.g: start nennt unbekannten Knoten nirgends'],
+ ['start-Eintrag ist kein Objekt',R=>{gIn(R).start=[5]},'b.g: start-Eintrag Nr. 1 ist kein Objekt'],
+ ['Knoten ist kein Objekt',R=>{gIn(R).knoten.hallo=5},'b.g: Knoten hallo ist kein Objekt'],
+ ['Knoten ohne lines',R=>{delete gIn(R).knoten.hallo.lines},'b.g: Knoten hallo: lines fehlt (ein bis zwei Zeilen)'],
+ ['Knoten mit drei Zeilen',R=>{gIn(R).knoten.hallo.lines=['T|a','T|b','T|c']},'b.g: Knoten hallo: höchstens zwei Zeilen am Stück'],
+ ['Knoten, Zeile ohne Sprecher',R=>{gIn(R).knoten.hallo.lines=['Guten Tag']},'b.g: Zeile ohne gültigen Sprecher: Guten Tag'],
+ ['Knoten ohne optionen',R=>{delete gIn(R).knoten.hallo.optionen},'b.g: Knoten hallo: optionen müssen 1 bis 4 Antworten sein'],
+ ['Knoten mit fünf Antworten',R=>{gIn(R).knoten.hallo.optionen=Array.from({length:5},(_,i)=>({text:'x'+i,ende:true}))},'b.g: Knoten hallo: optionen müssen 1 bis 4 Antworten sein'],
+ ['Antwort ohne text',R=>{gIn(R).knoten.hallo.optionen[0].text=''},'b.g: Knoten hallo: Antwort Nr. 1: text fehlt'],
+ ['Antwort mit weiter und ende',R=>{gIn(R).knoten.hallo.optionen[0].ende=true},'b.g: Knoten hallo: Antwort Nr. 1: genau eines von weiter und ende:true'],
+ ['Antwort ohne weiter und ende',R=>{delete gIn(R).knoten.hallo.optionen[1].ende},'b.g: Knoten hallo: Antwort Nr. 2: genau eines von weiter und ende:true'],
+ ['weiter nennt unbekannten Knoten',R=>{gIn(R).knoten.hallo.optionen[0].weiter='nirgends'},'b.g: Knoten hallo: Antwort Nr. 1: weiter nennt unbekannten Knoten nirgends'],
+ ['braucht der Antwort keine Liste',R=>{gIn(R).knoten.hallo.optionen[0].braucht='offen'},'b.g: Knoten hallo: Antwort Nr. 1: braucht muss eine Liste von Flaggen sein'],
+ ['nicht der Antwort mit Zahl',R=>{gIn(R).knoten.hallo.optionen[0].nicht=[5]},'b.g: Knoten hallo: Antwort Nr. 1: nicht muss eine Liste von Flaggen sein'],
+ ['setzt keine Liste',R=>{gIn(R).knoten.buch.optionen[0].setzt='bekannt'},'b.g: Knoten buch: Antwort Nr. 1: setzt muss eine Liste von Flaggen sein'],
+ ['gibt kein Text',R=>{gIn(R).knoten.buch.optionen[0].gibt=5},'b.g: Knoten buch: Antwort Nr. 1: gibt muss ein Text sein'],
+ ['alle Antworten bedingt',R=>{for(const a of gIn(R).knoten.hallo.optionen)a.braucht=['offen']},'b.g: Knoten hallo: braucht eine Antwort ohne Bedingung'],
+ ['Knoten, den kein start erreicht',R=>{gIn(R).knoten.weg={lines:['T|x'],optionen:[{text:'ok',ende:true}]}},'b.g: Knoten weg ist von keinem start erreichbar'],
+ ['unbekannte Flagge in einer Antwort',R=>{gIn(R).knoten.hallo.optionen[0].braucht=['gibt_es_nicht']},'b.g: unbekannte Flagge gibt_es_nicht'],
+ ['unbekannte Flagge im start',R=>{gIn(R).start[0].wenn=['gibt_es_nicht']},'b.g: unbekannte Flagge gibt_es_nicht'],
+ ['wissen kein Text',R=>{gIn(R).knoten.buch.wissen=5},'b.g: Knoten buch: wissen muss ein Text sein'],
+ ['verweis ohne wissen',R=>{delete gIn(R).knoten.buch.wissen},'b.g: Knoten buch: verweis braucht wissen'],
+ ['klaert nennt Wissen aus einem Knoten nicht',R=>{R.b.orte.find(o=>o.id==='raetsel').klaert=['hoffmann','anderes']},'b.raetsel: klaert nennt unbekanntes Wissen anderes'],
+];
+
+test('prüfen: ein gültiges Gespräch ergibt keine Fehler; seine Antworten zählen nicht als gesprochene Texte',()=>{
+  const R=gespraechsWelt();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  const t=PRUEFUNG.texte(R.b);
+  for(const s of['Guten Tag!','Schön, dass du wieder da bist.','Nussknacker.','Von Hoffmann.','Steht im Notizbuch.'])assert.ok(t.includes(s),'fehlt: '+s);
+  assert.ok(!t.includes('Was lesen Sie?'));
+});
+for(const[wer,aendere,meldung]of GESPRAECHSFAELLE)test('prüfen: '+wer,()=>{
+  const R=gespraechsWelt();aendere(R);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+
+test('prüfen: die Flagge einer Antwort (setzt) und ihr Gegenstand (gibt) sind gültige Quellen',()=>{
+  const R=gespraechsWelt();
+  R.b.orte.push({id:'tuer2',art:'ausgang',x:1,y:1,cap:'T2',ziel:['a','von_b'],braucht:['bekannt'],mit:'zettel',sperrgrund:'P|Zu.'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
+
+test('Suchlauf: ein Weg, der ein Gespräch braucht (Flagge und Wissen auf dem Pfad), ist lösbar',()=>{
+  const R=gespraechsWelt();
+  R.b.orte.push({id:'tuer2',art:'ausgang',x:1,y:1,cap:'T2',ziel:['a','von_b'],braucht:['bekannt','gelernt:hoffmann'],sperrgrund:'P|Zu.'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+});
+
+test('Suchlauf: eine Antwort, die erst nach einer anderen sichtbar wird, ist erreichbar',()=>{
+  const R=gespraechsWelt();
+  gIn(R).knoten.hallo.optionen.splice(1,0,{text:'Zweite Frage',braucht:['bekannt'],setzt:['zweite'],ende:true});
+  R.b.orte.push({id:'tuer2',art:'ausgang',x:1,y:1,cap:'T2',ziel:['a','von_b'],braucht:['zweite'],sperrgrund:'P|Zu.'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  assert.deepEqual(PRUEFUNG.loesbar(R,KOMBI,START,ziel).nie,[]);
+});
+
+test('Suchlauf: ein Gegenstand aus einem Gespräch kommt nicht wieder, wenn eine Kombination ihn verbraucht',()=>{
+  const bild=(id,o)=>({id,x:10,y:50,cap:id,...o});
+  const R={
+    a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[
+      bild('g',{art:'gespraech',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hier.'],optionen:[{text:'Nimm',gibt:'zettel',ende:true},{text:'Tschüs',ende:true}]}}}),
+      bild('muenze',{art:'gegenstand',gibt:'muenze',lines:['E|Eine Münze.']}),
+      bild('tor',{art:'ausgang',mit:'zettel',ziel:['b','e'],sperrgrund:'P|Zu.'})]},
+    b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[bild('da',{art:'ansehen',lines:['E|Geschafft.']})]}};
+  const K=[{a:'zettel',b:'muenze',ergibt:'bonbon',lines:['E|Gekaut.'],hinweise:['P|1','P|2','P|3']}];
+  const S={raum:'a',eingang:'start'};
+  assert.deepEqual(PRUEFUNG.pruefen(R,K,S),[]);
+  const r=PRUEFUNG.loesbar(R,K,S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.ok(r.sackgassen.length>0,'die Falle (Zettel gekaut) muss eine Sackgasse sein');
+});
+
+/* K7 Karte */
+const karteT=()=>({stationen:{sa:{name:'Anfang',x:20,y:50,einstieg:['a','start']},sb:{name:'Ende',x:120,y:50,einstieg:['b','tuer']}},wege:[['sa','sb',[[70,40]]]],raumStation:{a:'sa',b:'sb'}});
+const mitKarte=()=>{const R=welt();R.a.orte.push({id:'karte',art:'ausgang',x:50,y:20,cap:'Karte',darstellung:'karte',ziel:'karte'});return R};
+const KARTENFAELLE=[
+ ['Ausgang karte ohne Karte',(R,E)=>{delete E.karte},'a.karte: ziel karte, aber keine Karte übergeben'],
+ ['Station ohne name',(R,E)=>{E.karte.stationen.sa.name=''},'Karte: Station sa: name fehlt'],
+ ['Station x außerhalb',(R,E)=>{E.karte.stationen.sa.x=161},'Karte: Station sa: x muss eine Zahl von 0 bis 160 sein'],
+ ['einstieg mit unbekanntem Raum',(R,E)=>{E.karte.stationen.sa.einstieg=['zz','start']},'Karte: Station sa: einstieg zz.start fehlt'],
+ ['einstieg mit unbekanntem Eingang',(R,E)=>{E.karte.stationen.sa.einstieg=['a','nirgends']},'Karte: Station sa: einstieg a.nirgends fehlt'],
+ ['Weg nennt unbekannte Station',(R,E)=>{E.karte.wege[0][1]='sx'},'Karte: Weg sa-sx: unbekannte Station sx'],
+ ['Wegpunkt außerhalb',(R,E)=>{E.karte.wege[0][2]=[[200,40]]},'Karte: Weg sa-sb: Wegpunkt 1 muss [x,y] im Bereich sein'],
+ ['raumStation mit unbekanntem Raum',(R,E)=>{E.karte.raumStation.zz='sa'},'Karte: raumStation nennt unbekannten Raum zz'],
+ ['raumStation mit unbekannter Station',(R,E)=>{E.karte.raumStation.a='sx'},'Karte: raumStation nennt unbekannte Station sx'],
+ ['Raum ohne Station',(R,E)=>{delete E.karte.raumStation.b},'Karte: Raum b gehört zu keiner Station'],
+ ['Station ohne Verbindung',(R,E)=>{E.karte.stationen.sc={name:'C',x:5,y:5,einstieg:['a','start']}},'Karte: Station sc ist von sa aus nicht erreichbar'],
+ ['Station kein Objekt',(R,E)=>{E.karte.stationen.sa=null},'Karte: Station sa: kein Objekt'],
+ ['Station y außerhalb',(R,E)=>{E.karte.stationen.sa.y=101},'Karte: Station sa: y muss eine Zahl von 0 bis 100 sein'],
+ ['Weg falsch gebaut',(R,E)=>{E.karte.wege[0]=['sa','sb']},'Karte: Weg Nr. 1 muss [von, nach, [Wegpunkte]] sein'],
+ ['stationen, wege und raumStation fehlen',(R,E)=>{E.karte={}},'Karte: stationen, wege und raumStation fehlen'],
+ ['Wegpunkt mit Lücke',(R,E)=>{E.karte.wege[0][2]=[[70,40],,[80,40]]},'Karte: Weg sa-sb: Wegpunkt 2 muss [x,y] im Bereich sein'],
+ ['einstieg im Raum einer anderen Station',(R,E)=>{E.karte.stationen.sa.einstieg=['b','tuer']},'Karte: Station sa: einstieg b.tuer gehört laut raumStation zu sb'],
+];
+test('prüfen: eine gültige Karte und Ausgänge mit ziel karte ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(mitKarte(),KOMBI,START,{karte:karteT()}),[]);
+});
+for(const[wer,aendere,meldung]of KARTENFAELLE)test('prüfen: '+wer,()=>{
+  const R=mitKarte(),E={karte:karteT()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+/* Zwei Räume, in a ein Ausgang zur Karte, in b das Ziel. Die Karte verbindet beide Stationen. */
+const karteSuche=()=>{
+  const bild=(id,o)=>({id,x:10,y:50,cap:id,...o});
+  const R={
+    a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[bild('raus',{art:'ausgang',darstellung:'karte',ziel:'karte'})]},
+    b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[bild('da',{art:'ansehen',lines:['E|Angekommen.']})]}};
+  const S={raum:'a',eingang:'start'},karte={stationen:{sa:{name:'A',x:10,y:10,einstieg:['a','start']},sb:{name:'B',x:50,y:10,einstieg:['b','e']}},wege:[['sa','sb',[]]],raumStation:{a:'sa',b:'sb'}};
+  return{R,S,karte}};
+const imB=z=>z.raum==='b';
+
+test('Suchlauf: ein Weg über die Karte ist lösbar, ohne Karte nicht',()=>{
+  const{R,S,karte}=karteSuche();
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S,{karte}),[]);
+  const mit=PRUEFUNG.loesbar(R,[],S,imB,{karte});
+  assert.equal(mit.loesbar,true);assert.deepEqual(mit.nie,[]);
+  assert.equal(PRUEFUNG.loesbar(R,[],S,imB).loesbar,false);
+});
+
+test('Suchlauf: ein gesperrter Karten-Ausgang führt nicht auf die Karte',()=>{
+  const{R,S,karte}=karteSuche();
+  Object.assign(R.a.orte[0],{braucht:['f'],sperrgrund:'P|Zu.'}); // die Flagge f setzt nichts
+  hat(PRUEFUNG.pruefen(R,[],S,{karte}),'a.raus: unbekannte Flagge f');
+  const r=PRUEFUNG.loesbar(R,[],S,imB,{karte});
+  assert.equal(r.loesbar,false);assert.deepEqual(r.nie,['a.raus','b.da']);
+});
+
+test('Suchlauf: Obergrenze max gilt auch mit Karte, auch max 0',()=>{
+  const{R,S,karte}=karteSuche();
+  assert.throws(()=>PRUEFUNG.loesbar(R,[],S,imB,{karte,max:1}),/Suchlauf abgebrochen: mehr als 1 Zustände/);
+  assert.throws(()=>PRUEFUNG.loesbar(R,[],S,imB,{karte,max:0}),/Suchlauf abgebrochen: mehr als 0 Zustände/);
+  assert.equal(PRUEFUNG.loesbar(R,[],S,imB,{karte,max:2}).loesbar,true); // genau zwei Zustände
+});
+
+test('Suchlauf: ein ungültiges max wirft, statt still auf 50000 zu fallen',()=>{
+  const{R,S,karte}=karteSuche();
+  for(const max of[-1,NaN,'5',-Infinity])for(const opt of[max,{karte,max}])
+    assert.throws(()=>PRUEFUNG.loesbar(R,[],S,imB,opt),/^Error: loesbar: max muss eine Zahl ab 0 sein$/,String(max));
+  assert.equal(PRUEFUNG.loesbar(R,[],S,imB,{karte,max:Infinity}).loesbar,true);
+});
+
+test('Suchlauf: opt null, undefined und ein Objekt ohne Angaben rechnen mit 50000 und ohne Karte',()=>{
+  const{R,S}=karteSuche();
+  for(const opt of[null,undefined,{}]){
+    const r=PRUEFUNG.loesbar(R,[],S,imB,opt);
+    assert.equal(r.loesbar,false);assert.equal(r.zustaende,1)}
+});
+
+test('prüfen: extra null oder undefined ist wie keine Karte',()=>{
+  for(const extra of[null,undefined,{}]){
+    assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,extra),[]);
+    hat(PRUEFUNG.pruefen(mitKarte(),KOMBI,START,extra),'a.karte: ziel karte, aber keine Karte übergeben')}
+});
+
+test('prüfen: die Erreichbarkeit der Stationen wird auch bei anderen Kartenfehlern geprüft',()=>{
+  const R=mitKarte(),E={karte:karteT()};
+  E.karte.stationen.sb.name='';E.karte.stationen.sc={name:'C',x:5,y:5,einstieg:['b','tuer']};
+  const f=PRUEFUNG.pruefen(R,KOMBI,START,E);
+  hat(f,'Karte: Station sb: name fehlt');hat(f,'Karte: Station sc ist von sa aus nicht erreichbar');
+});
+
+test('prüfen: die Erreichbarkeit wird auch geprüft, wenn ein Raum zu keiner Station gehört',()=>{
+  const E={karte:karteT()};
+  delete E.karte.raumStation.b;E.karte.stationen.sc={name:'C',x:5,y:5,einstieg:['a','start']};
+  const f=PRUEFUNG.pruefen(mitKarte(),KOMBI,START,E);
+  hat(f,'Karte: Raum b gehört zu keiner Station');hat(f,'Karte: Station sc ist von sa aus nicht erreichbar');
+});
+
+test('prüfen: bei ungültigen Wegen gibt es keine Folgemeldung zur Erreichbarkeit und keinen Absturz',()=>{
+  for(const[wer,aendere]of[['unbekannte Station',E=>{E.karte.wege[0][1]='sx'}],['Wegpunkt außerhalb',E=>{E.karte.wege[0][2]=[[200,40]]}],['Wegpunkt mit Lücke',E=>{E.karte.wege[0][2]=[[70,40],,[80,40]]}],['falsch gebaut',E=>{E.karte.wege[0]=['sa','sb']}],['Station kein Objekt',E=>{E.karte.stationen.sa=null}]]){
+    const E={karte:karteT()};aendere(E);
+    const f=PRUEFUNG.pruefen(mitKarte(),KOMBI,START,E);
+    assert.ok(f.length&&!f.some(m=>m.includes('nicht erreichbar')),wer+'\n'+f.join('\n'))}
+});
+
+test('Suchlauf: Flaggen ohne Bedingung bleiben aus dem Zustandsschlüssel',()=>{
+  const info=Array.from({length:12},(_,i)=>({id:'i'+i,art:'ansehen',x:10+i*10,y:50,cap:'I'+i,lines:['E|x'],flagge:'info'+i}));
+  const R={
+    a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[...info,{id:'tor',art:'ausgang',x:5,y:5,cap:'Tor',ziel:['b','e']}]},
+    b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'da',art:'ansehen',x:10,y:50,cap:'Da',lines:['E|Da.']}]}};
+  const S={raum:'a',eingang:'start'};
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.ok(r.zustaende<=4,'Zustände: '+r.zustaende);
+});
+
+test('Suchlauf: eine Flagge zählt zum Zustand, wenn sie nur in einer Reaktion, einem Gesprächsstart oder einer Antwort gelesen wird (K8)',()=>{
+  const hebel={id:'hebel',art:'ansehen',x:10,y:50,cap:'Hebel',lines:['E|Klack.'],flagge:'f'}; // f steht nur in der Bedingung, die der Fall prüft
+  const reaktion=r=>({id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',reaktionen:[{id:'r',lines:['E|Hm.'],wissen:'w',...r}]});
+  const gespraech=(start,optionen)=>({id:'wache',art:'gespraech',x:50,y:50,cap:'Wache',start,
+    knoten:{k0:{lines:['E|Hm.'],optionen:optionen[0]},...optionen[1]&&{k1:{lines:['E|Ja.'],optionen:optionen[1]}}}});
+  const ende={text:'Tschüss',ende:true},setzt={text:'Danke',ende:true,setzt:['g']};
+  const FAELLE=[ // [Fall, Leser, was das Tor braucht, wirkt f: frei = schaltet etwas frei, falle = f sperrt den Weg danach]
+    ['Reaktion wenn',reaktion({wenn:['f']}),'gelernt:w','frei'],
+    ['Reaktion nicht',reaktion({nicht:['f']}),'gelernt:w','falle'],
+    ['Start wenn',gespraech([{wenn:['f'],knoten:'k1'},{knoten:'k0'}],[[ende],[setzt]]),'g','frei'],
+    ['Start nicht',gespraech([{nicht:['f'],knoten:'k1'},{knoten:'k0'}],[[ende],[setzt]]),'g','falle'],
+    ['Antwort braucht',gespraech([{knoten:'k0'}],[[ende,{...setzt,braucht:['f']}]]),'g','frei'],
+    ['Antwort nicht',gespraech([{knoten:'k0'}],[[ende,{...setzt,nicht:['f']}]]),'g','falle']];
+  for(const[fall,leser,braucht,wirkt]of FAELLE){
+    const R={
+      a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[hebel,leser,
+        {id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e'],braucht:[braucht],sperrgrund:'P|Zu.'}]},
+      b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'da',art:'ansehen',x:10,y:50,cap:'Da',lines:['E|Da.']}]}};
+    const S={raum:'a',eingang:'start'};
+    assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[],fall);
+    const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+    assert.equal(r.loesbar,true,fall);assert.deepEqual(r.nie,[],fall);
+    // frei: ohne f kommt man nicht durchs Tor, es gibt keine Falle. falle: wer f setzt, bevor er das Wissen oder die Flagge g holt, steckt fest.
+    assert.deepEqual(r.sackgassen,wirkt==='falle'?[{raum:'a',tasche:[],flaggen:['f']}]:[],fall)}
+});
+
+/* Kleine Welten: raumAB baut Raum a aus den gegebenen Orten und einen Raum b mit einem Ort, tor ist ein Ausgang von a nach b, der die Flaggen braucht,
+   wacheMit(n) ein Ort mit n Reaktionen, die je ein Wissen w1 bis wn geben. */
+const raumAB=orte=>({
+  a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte},
+  b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'da',art:'ansehen',x:10,y:50,cap:'Da',lines:['E|Da.']}]}});
+const tor=braucht=>({id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e'],braucht,sperrgrund:'P|Zu.'});
+const wacheMit=n=>({id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',reaktionen:Array.from({length:n},(_,i)=>({id:'r'+(i+1),lines:['E|Nummer '+(i+1)+'.'],wissen:'w'+(i+1)}))});
+
+test('Suchlauf: mehrere Wissen an einem Ort, jedes gibt es erst nach dem vorigen (gelernt: steuert die Reihenfolge, K8)',()=>{
+  const S={raum:'a',eingang:'start'},A=raumAB([wacheMit(3),tor(['gelernt:w3'])]); // das Tor braucht das dritte Wissen, w2 steht in keiner Bedingung
+  assert.deepEqual(PRUEFUNG.pruefen(A,[],S),[]);
+  const r=PRUEFUNG.loesbar(A,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);assert.deepEqual(r.sackgassen,[]);
+});
+
+test('Suchlauf: eine Falle hinter der Reihenfolge der Wissen bleibt eine Sackgasse (K8)',()=>{
+  const S={raum:'a',eingang:'start'};
+  // der Hebel (nach w2) setzt f, danach ist die Antwort 'Danke' (setzt g für das Tor) weg
+  const F=raumAB([wacheMit(2),
+    {id:'hebel',art:'ansehen',x:20,y:50,cap:'Hebel',lines:['E|Klack.'],flagge:'f',braucht:['gelernt:w2'],sperrgrund:'P|Zu.'},
+    {id:'helfer',art:'gespraech',x:30,y:50,cap:'Helfer',start:[{knoten:'k0'}],knoten:{k0:{lines:['E|Hi.'],optionen:[{text:'Danke',ende:true,setzt:['g'],nicht:['f']},{text:'Tschüss',ende:true}]}}},
+    tor(['g'])]);
+  assert.deepEqual(PRUEFUNG.pruefen(F,[],S),[]);
+  const f=PRUEFUNG.loesbar(F,[],S,z=>z.raum==='b');
+  assert.equal(f.loesbar,true);assert.deepEqual(f.nie,[]);
+  assert.deepEqual(f.sackgassen,[{raum:'a',tasche:[],flaggen:['f','gelernt:w1','gelernt:w2']}]);
+});
+
+test('Suchlauf: ein einzelnes Wissen je Ort bleibt aus dem Zustandsschlüssel (K8)',()=>{
+  const wiss=Array.from({length:12},(_,i)=>({id:'w'+i,art:'ansehen',x:10+i*5,y:50,cap:'W'+i,reaktionen:[{id:'r',lines:['E|x'],wissen:'wissen'+i}]})); // gelernt:wissen0 bis 11 steht in keiner Bedingung
+  const S={raum:'a',eingang:'start'},R=raumAB([...wiss,{id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e']}]);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.equal(r.zustaende,2);
+});
+
+test('Suchlauf: ein Ziel, das eine freie Flagge allein liest, wird erreicht (K8)',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=raumAB([{id:'oa',art:'ansehen',x:20,y:50,cap:'Oa',lines:['E|x'],flagge:'a'},{id:'ob',art:'ansehen',x:30,y:50,cap:'Ob',lines:['E|x'],flagge:'b'}]); // a und b stehen in keiner Bedingung
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>!!z.flaggen.a);
+  assert.equal(r.loesbar,true);assert.equal(r.zustaende,2); // vorher und nachher; b zählt nicht
+});
+
+test('Suchlauf: ein Ziel, das erledigt eines Orts ohne gibt und mit liest, wird erreicht (K8)',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=raumAB([{id:'stumm',art:'ansehen',x:20,y:50,cap:'Stumm',lines:['E|x']}]);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>!!z.erledigt['a.stumm']);
+  assert.equal(r.loesbar,true);assert.equal(r.zustaende,2);
+});
+
+test('Suchlauf: die Sackgassen führen auch Flaggen auf, die in keiner Bedingung stehen (K8)',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=raumAB([{id:'truhe',art:'gegenstand',x:20,y:50,cap:'Truhe',gibt:'muenze',flagge:'frei',lines:['E|Eine Münze.']}]); // frei steht in keiner Bedingung, kommt aber mit der Münze
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,()=>false); // Ziel nie erreicht: jeder Zustand ist eine Sackgasse
+  assert.deepEqual(r.sackgassen,[{raum:'a',tasche:[],flaggen:[]},{raum:'a',tasche:['muenze'],flaggen:['frei']}]);
+});
+
+/* K10 irre */
+const irreOk=()=>{const R=welt();R.a.orte.push({id:'bild',art:'ansehen',x:40,y:50,cap:'Bild',reaktionen:[{id:'r1',lines:['E|Ein Bild.']}]});
+  R.a.orte[0].irre={text:'P|Schau mal aufs Bild!',ort:'bild',gestaendnis:'P|Das war ein Scherz.'};return R};
+const IRREFAELLE=[
+  ['irre ohne Geständnis',R=>{delete R.a.orte[0].irre.gestaendnis},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre ohne Ort',R=>{delete R.a.orte[0].irre.ort},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre ohne Text',R=>{R.a.orte[0].irre.text=' '},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre kein Objekt',R=>{R.a.orte[0].irre='Schau mal an der Tür!'},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre null',R=>{R.a.orte[0].irre=null},'a.dose: irre braucht text, gestaendnis und ort'],
+  ['irre ohne Hinweise',R=>{delete R.a.orte[0].hinweise},'a.dose: irre braucht hinweise'],
+  ['irre mit Zeile ohne Sprecher',R=>{R.a.orte[0].irre.text='Schau mal!'},'a.dose: Zeile ohne gültigen Sprecher: Schau mal!'],
+  ['irre mit Geständnis ohne Sprecher',R=>{R.a.orte[0].irre.gestaendnis='Scherz.'},'a.dose: Zeile ohne gültigen Sprecher: Scherz.'],
+  ['irre zeigt auf einen unbekannten Ort',R=>{R.a.orte[0].irre.ort='nirgends'},'a.dose: irre nennt unbekannten Ort nirgends'],
+  ['irre zeigt auf einen Ort in einem anderen Raum',R=>{R.a.orte[0].irre.ort='zurueck'},'a.dose: irre nennt unbekannten Ort zurueck'],
+  ['irre zeigt auf einen Ort ohne reaktionen',R=>{delete R.a.orte[2].reaktionen},'a.dose: irre führt zu einem Ort ohne Reaktion bild'],
+  ['irre zeigt auf einen Ort mit leeren reaktionen',R=>{R.a.orte[2].reaktionen=[]},'a.dose: irre führt zu einem Ort ohne Reaktion bild'],
+  ['irre zeigt auf einen Ort mit Reaktionen nur als Listen',R=>{R.a.orte[2].reaktionen=[['E|Ein Bild.']]},'a.dose: irre führt zu einem Ort ohne Reaktion bild'],
+  ['irre zeigt auf einen Ausgang ohne Reaktion',R=>{R.a.orte[0].irre.ort='tuer'},'a.dose: irre führt zu einem Ort ohne Reaktion tuer'],
+  ['irre zeigt auf den eigenen Ort',R=>{R.a.orte[0].irre.ort='dose'},'a.dose: irre darf nicht auf den eigenen Ort zeigen']];
+test('prüfen: ein gültiger Irrweg ergibt keine Fehler',()=>{assert.deepEqual(PRUEFUNG.pruefen(irreOk(),KOMBI,START),[])});
+for(const[wer,aendere,meldung]of IRREFAELLE)test('prüfen: '+wer,()=>{const R=irreOk();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+test('prüfen: eine Lücke in orte macht beim Irrweg keinen Absturz',()=>{const R=irreOk();R.a.orte.push(null);assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),['a.#4: Ort ist kein Objekt'])});
+test('texte: Irrweg und Geständnis sind gesprochene Sätze, die eine Aufnahme brauchen',()=>{
+  const t=PRUEFUNG.texte(irreOk().a);
+  assert.ok(t.includes('Schau mal aufs Bild!')&&t.includes('Das war ein Scherz.'),t.join('|'));
+});
+
+/* K9 Hören-Orte und Katalog. Die Noten sind Testdaten, nicht die echten Melodien. */
+const katOk=()=>({
+  melodien:{
+    marsch:{name:'Marsch',fundort:'vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2],['e5',2],['g5',2],['e5',2]],aehnlich:[]},
+    walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'nk/walzer',summen:'mel/walzer-summen',takt:'3/4',noten:[['g4',1],['a4',1],['b4',2],['d5',2]],aehnlich:['marsch']}},
+  wissen:{jahr:{text:'Es ist das Jahr 1892.'},zar:{text:'Bis 1917 gab es einen Zaren.',zusatz:true}},
+  fragen:[{id:'f1',text:'Was war das für eine Melodie?',wenn:['gehoert:marsch'],nicht:['offen']}]});
+const hoerWelt=()=>{const R=welt();R.a.orte.push({id:'orgel',art:'hoeren',x:50,y:50,cap:'Drehorgel',melodie:'marsch',lines:['E|Eine Drehorgel spielt.']});return R};
+const orgelIn=R=>R.a.orte.find(o=>o.id==='orgel');
+const marschIn=E=>E.katalog.melodien.marsch;
+const HOERFAELLE=[
+ ['Hören-Ort ohne melodie',(R,E)=>{delete orgelIn(R).melodie},'a.orgel: melodie fehlt'],
+ ['Hören-Ort ohne lines',(R,E)=>{delete orgelIn(R).lines},'a.orgel: lines fehlt (Pflicht bei hoeren)'],
+ ['Hören-Ort mit unbekannter Melodie',(R,E)=>{orgelIn(R).melodie='nirgends'},'a.orgel: unbekannte Melodie nirgends'],
+ ['Melodie ohne name',(R,E)=>{E.katalog.melodien.marsch.name=''},'Katalog: Melodie marsch: name fehlt'],
+ ['Melodie ohne summen',(R,E)=>{delete E.katalog.melodien.marsch.summen},'Katalog: Melodie marsch: summen fehlt'],
+ ['takt kaputt',(R,E)=>{E.katalog.melodien.marsch.takt='vier'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['zu wenige Noten',(R,E)=>{E.katalog.melodien.marsch.noten=[['c5',2]]},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
+ ['Ton ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['h5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton h5'],
+ ['Ton zu hoch (nur bis c6)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['d6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton d6'],
+ ['Ton zu tief (ab c4)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['b3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton b3'],
+ ['Dauer ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['e5',5]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 5'],
+ ['Noten füllen keine ganzen Takte',(R,E)=>{E.katalog.melodien.marsch.noten[0]=['c5',1]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (7 Achtel, Takt 4/4)'],
+ ['aehnlich unbekannt',(R,E)=>{E.katalog.melodien.marsch.aehnlich=['x']},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie x'],
+ ['Wissen ohne text',(R,E)=>{E.katalog.wissen.jahr.text=''},'Katalog: Wissen jahr: text fehlt'],
+ ['Frage ohne text',(R,E)=>{E.katalog.fragen[0].text=''},'Katalog: Frage f1: text fehlt'],
+ ['Frage mit unbekannter Flagge',(R,E)=>{E.katalog.fragen[0].wenn=['gibt_es_nicht']},'Katalog: Frage f1: unbekannte Flagge gibt_es_nicht'],
+];
+test('prüfen: ein Hören-Ort und ein gültiger Katalog ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:katOk()}),[]);
+});
+for(const[wer,aendere,meldung]of HOERFAELLE)test('prüfen: '+wer,()=>{
+  const R=hoerWelt(),E={katalog:katOk()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+/* Randfälle: fehlende Felder, falsche Typen, Lücken, unbekannte Verweise */
+const RANDFAELLE=[
+ ['Hören-Ort mit leerer lines-Liste',(R,E)=>{orgelIn(R).lines=[]},'a.orgel: lines fehlt (Pflicht bei hoeren)'],
+ ['Hören-Ort mit lines als Text',(R,E)=>{orgelIn(R).lines='E|Eine Drehorgel spielt.'},'a.orgel: lines muss eine Liste sein'],
+ ['Hören-Ort mit melodie als Zahl',(R,E)=>{orgelIn(R).melodie=5},'a.orgel: melodie fehlt'],
+ ['Hören-Ort mit leerer melodie',(R,E)=>{orgelIn(R).melodie='  '},'a.orgel: melodie fehlt'],
+ ['Hören-Ort mit Zeile ohne Sprecher',(R,E)=>{orgelIn(R).lines=['Eine Drehorgel spielt.']},'a.orgel: Zeile ohne gültigen Sprecher: Eine Drehorgel spielt.'],
+ ['Hören-Ort mit unbekanntem Sprecher',(R,E)=>{orgelIn(R).lines=['X|Eine Drehorgel spielt.']},'a.orgel: Zeile ohne gültigen Sprecher: X|Eine Drehorgel spielt.'],
+ ['Katalog ohne Abschnitte',(R,E)=>{E.katalog={}},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Katalog ohne fragen',(R,E)=>{delete E.katalog.fragen},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Katalog mit fragen als Objekt',(R,E)=>{E.katalog.fragen={}},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Katalog als Text',(R,E)=>{E.katalog='Katalog'},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Melodie null',(R,E)=>{E.katalog.melodien.marsch=null},'Katalog: Melodie marsch: kein Objekt'],
+ ['Melodie als Text',(R,E)=>{E.katalog.melodien.marsch='Marsch'},'Katalog: Melodie marsch: kein Objekt'],
+ ['Melodie ohne fundort',(R,E)=>{delete marschIn(E).fundort},'Katalog: Melodie marsch: fundort fehlt'],
+ ['Melodie ohne ausschnitt',(R,E)=>{marschIn(E).ausschnitt=7},'Katalog: Melodie marsch: ausschnitt fehlt'],
+ ['Melodie ohne takt',(R,E)=>{delete marschIn(E).takt},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Nenner 0',(R,E)=>{marschIn(E).takt='4/0'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Zähler 0',(R,E)=>{marschIn(E).takt='0/4'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Nenner 1',(R,E)=>{marschIn(E).takt='4/1'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Nenner 16',(R,E)=>{marschIn(E).takt='4/16'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Nenner 3',(R,E)=>{marschIn(E).takt='4/3'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt als Zahl',(R,E)=>{marschIn(E).takt=4},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Text davor',(R,E)=>{marschIn(E).takt='Takt 4/4'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['takt mit Text dahinter',(R,E)=>{marschIn(E).takt='4/4 Takt'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
+ ['noten fehlen',(R,E)=>{delete marschIn(E).noten},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
+ ['noten als Text',(R,E)=>{marschIn(E).noten='c5 e5 g5 e5'},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
+ ['drei Noten genügen nicht',(R,E)=>{marschIn(E).noten.pop()},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
+ ['Note null (Lücke)',(R,E)=>{marschIn(E).noten[1]=null},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Note als Text',(R,E)=>{marschIn(E).noten[1]='e5'},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Note mit nur einem Wert',(R,E)=>{marschIn(E).noten[1]=['e5']},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Note mit drei Werten',(R,E)=>{marschIn(E).noten[1]=['e5',2,1]},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Lücke in noten (kein Eintrag)',(R,E)=>{delete marschIn(E).noten[2]},'Katalog: Melodie marsch: Note 3 muss [Ton, Dauer] sein'],
+ ['Ton als Zahl',(R,E)=>{marschIn(E).noten[1]=[5,2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton 5'],
+ ['Ton mit Großbuchstaben',(R,E)=>{marschIn(E).noten[1]=['E5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton E5'],
+ ['Ton mit Kreuz über c6',(R,E)=>{marschIn(E).noten[1]=['c#6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c#6'],
+ ['Ton in der Oktave 3',(R,E)=>{marschIn(E).noten[1]=['c3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c3'],
+ ['Ton in der Oktave 7',(R,E)=>{marschIn(E).noten[1]=['c7',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c7'],
+ ['Ton mit Text davor',(R,E)=>{marschIn(E).noten[1]=['xe5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton xe5'],
+ ['Ton mit Text dahinter',(R,E)=>{marschIn(E).noten[1]=['e5x',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e5x'],
+ ['Ton mit zwei Oktavziffern',(R,E)=>{marschIn(E).noten[1]=['e45',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e45'],
+ ['Ton als Liste',(R,E)=>{marschIn(E).noten[1]=[['e5'],2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e5'],
+ ['Ton ohne Oktave',(R,E)=>{marschIn(E).noten[1]=['e',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e'],
+ ['Dauer als Text',(R,E)=>{marschIn(E).noten[1]=['e5','2']},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 2'],
+ ['Dauer 0',(R,E)=>{marschIn(E).noten[1]=['e5',0]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 0'],
+ ['Dauer 7',(R,E)=>{marschIn(E).noten[1]=['e5',7]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 7'],
+ ['Dauer 16',(R,E)=>{marschIn(E).noten[1]=['e5',16]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 16'],
+ ['Dauer fehlt (undefined)',(R,E)=>{marschIn(E).noten[1]=['e5',undefined]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer undefined'],
+ ['halber 4/4-Takt',(R,E)=>{marschIn(E).noten=[['c5',1],['d5',1],['e5',1],['f5',1]]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (4 Achtel, Takt 4/4)'],
+ ['anderthalb 4/4-Takte',(R,E)=>{marschIn(E).noten=[['c5',4],['d5',4],['e5',2],['f5',2]]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (12 Achtel, Takt 4/4)'],
+ ['Walzer füllt keinen ganzen 3/4-Takt',(R,E)=>{E.katalog.melodien.walzer.noten[0]=['g4',2]},'Katalog: Melodie walzer: Noten füllen keine ganzen Takte (7 Achtel, Takt 3/4)'],
+ ['Marsch mit zu langer Dauer füllt keine ganzen Takte',(R,E)=>{marschIn(E).noten[0]=['c5',3]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (9 Achtel, Takt 4/4)'],
+ ['aehnlich fehlt',(R,E)=>{delete marschIn(E).aehnlich},'Katalog: Melodie marsch: aehnlich muss eine Liste sein'],
+ ['aehnlich als Text',(R,E)=>{marschIn(E).aehnlich='walzer'},'Katalog: Melodie marsch: aehnlich muss eine Liste sein'],
+ ['aehnlich nennt eine Zahl',(R,E)=>{marschIn(E).aehnlich=[5]},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie 5'],
+ ['aehnlich nennt die Melodie selbst',(R,E)=>{marschIn(E).aehnlich=['marsch']},'Katalog: Melodie marsch: aehnlich nennt die Melodie selbst'],
+ ['aehnlich nennt eine Eigenschaft von Object (toString)',(R,E)=>{marschIn(E).aehnlich=['toString']},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie toString'],
+ ['Hören-Ort nennt eine Eigenschaft von Object (constructor)',(R,E)=>{orgelIn(R).melodie='constructor'},'a.orgel: unbekannte Melodie constructor'],
+ ['aehnlich mit Lücke',(R,E)=>{marschIn(E).aehnlich=[undefined]},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie undefined'],
+ ['Wissen null',(R,E)=>{E.katalog.wissen.jahr=null},'Katalog: Wissen jahr: text fehlt'],
+ ['Wissen mit text als Zahl',(R,E)=>{E.katalog.wissen.jahr.text=1892},'Katalog: Wissen jahr: text fehlt'],
+ ['Wissen mit zusatz als Text',(R,E)=>{E.katalog.wissen.zar.zusatz='ja'},'Katalog: Wissen zar: zusatz muss true oder false sein'],
+ ['Frage null (Lücke)',(R,E)=>{E.katalog.fragen.unshift(null)},'Katalog: Frage Nr. 1: id fehlt'],
+ ['Frage ohne id',(R,E)=>{delete E.katalog.fragen[0].id},'Katalog: Frage Nr. 1: id fehlt'],
+ ['Frage mit doppelter id',(R,E)=>{E.katalog.fragen.push({...E.katalog.fragen[0]})},'Katalog: Frage f1: doppelte id'],
+ ['Frage mit wenn als Text',(R,E)=>{E.katalog.fragen[0].wenn='gehoert:marsch'},'Katalog: Frage f1: wenn muss eine Liste von Flaggen sein'],
+ ['Frage als Lücke (kein Eintrag)',(R,E)=>{E.katalog.fragen=[,]},'Katalog: Frage Nr. 1: id fehlt'],
+ ['Frage mit Lücke in wenn',(R,E)=>{E.katalog.fragen[0].wenn=[,'gehoert:marsch']},'Katalog: Frage f1: wenn muss eine Liste von Flaggen sein'],
+ ['Frage ohne id mit unbekannter Flagge',(R,E)=>{const q=E.katalog.fragen[0];delete q.id;q.wenn=['gibt_es_nicht']},'Katalog: Frage Nr. 1: unbekannte Flagge gibt_es_nicht'],
+ ['Katalog ohne melodien',(R,E)=>{delete E.katalog.melodien},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Katalog ohne wissen',(R,E)=>{delete E.katalog.wissen},'Katalog: melodien, wissen und fragen fehlen'],
+ ['Frage mit nicht als Text',(R,E)=>{E.katalog.fragen[0].nicht='offen'},'Katalog: Frage f1: nicht muss eine Liste von Flaggen sein'],
+ ['Frage mit Zahl in wenn',(R,E)=>{E.katalog.fragen[0].wenn=['gehoert:marsch',5]},'Katalog: Frage f1: wenn muss eine Liste von Flaggen sein'],
+ ['Frage mit unbekannter Flagge in nicht',(R,E)=>{E.katalog.fragen[0].nicht=['gibt_es_nicht']},'Katalog: Frage f1: unbekannte Flagge gibt_es_nicht'],
+ ['gehoert gibt es nur für Melodien mit Hören-Ort',(R,E)=>{E.katalog.fragen[0].wenn=['gehoert:walzer']},'Katalog: Frage f1: unbekannte Flagge gehoert:walzer'],
+ ['gehoert gibt es nicht durch ein bloßes Feld melodie an einem anderen Ort',(R,E)=>{R.a.orte=R.a.orte.filter(o=>o.id!=='orgel');R.a.orte.push({id:'bild',art:'ansehen',x:1,y:1,cap:'Bild',melodie:'marsch',lines:['E|Ein Bild.']})},'Katalog: Frage f1: unbekannte Flagge gehoert:marsch'],
+ ['gehoert:undefined gibt es nicht, auch wenn ein Hören-Ort keine melodie hat',(R,E)=>{delete orgelIn(R).melodie;E.katalog.fragen[0].wenn=['gehoert:undefined']},'Katalog: Frage f1: unbekannte Flagge gehoert:undefined'],
+ ['Frage braucht gehoert, aber der Hören-Ort fehlt',(R,E)=>{R.a.orte=R.a.orte.filter(o=>o.id!=='orgel')},'Katalog: Frage f1: unbekannte Flagge gehoert:marsch'],
+];
+for(const[wer,aendere,meldung]of RANDFAELLE)test('prüfen: Randfall, '+wer,()=>{
+  const R=hoerWelt(),E={katalog:katOk()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: ein Hören-Ort ohne übergebenen Katalog ist ein Fehler, ohne Hören-Ort braucht es keinen',()=>{
+  hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START),'a.orgel: art hoeren, aber kein Katalog übergeben');
+  hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:null}),'a.orgel: art hoeren, aber kein Katalog übergeben');
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START),[]);
+});
+
+test('prüfen: zwei Hören-Orte mit gleicher id in verschiedenen Räumen prüft jeder für sich',()=>{
+  const R=hoerWelt(),E={katalog:katOk()};
+  R.b.orte.push({id:'orgel',art:'hoeren',x:20,y:20,cap:'Spieluhr',melodie:'walzer',lines:['E|Eine Spieluhr.']});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+  R.b.orte.find(o=>o.id==='orgel').melodie='nirgends';
+  const f=PRUEFUNG.pruefen(R,KOMBI,START,E);
+  hat(f,'b.orgel: unbekannte Melodie nirgends');
+  assert.ok(!f.some(m=>m.startsWith('a.orgel')),f.join('\n'));
+});
+
+test('prüfen: ein zweiter Hören-Ort derselben Melodie ist in Ordnung, gehoert:<melodie> ist dann bekannt',()=>{
+  const R=hoerWelt(),E={katalog:katOk()};
+  R.b.orte.push({id:'spieluhr',art:'hoeren',x:20,y:20,cap:'Spieluhr',melodie:'walzer',lines:['E|Eine Spieluhr.']});
+  E.katalog.fragen.push({id:'f2',text:'Wie heißt die Spieluhr-Melodie?',wenn:['gehoert:walzer'],nicht:[]});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+});
+
+test('prüfen: gültige Töne von c4 bis c6 samt Vorzeichen und gültige Takte',()=>{
+  const E={katalog:katOk()};
+  E.katalog.melodien.marsch.noten=[['c4',2],['f#5',2],['bb4',2],['c6',2]];
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  E.katalog.melodien.marsch.noten=[['c4',4],['d4',4],['e4',2],['f4',2],['g4',4]]; // zwei 4/4-Takte
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  Object.assign(E.katalog.melodien.marsch,{takt:'6/8',noten:[['c5',3],['d5',3],['e5',6],['c5',6]]}); // zwei 6/8-Takte (je 6 Achtel)
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  Object.assign(E.katalog.melodien.marsch,{takt:'2/4',noten:[['c5',2],['d5',2],['e5',2],['f5',2]]}); // zwei 2/4-Takte
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+});
+
+test('prüfen: eine Frage ohne Bedingung ist erlaubt, ebenso ein Katalog ohne Wissen und Fragen',()=>{
+  const E={katalog:katOk()};
+  delete E.katalog.fragen[0].wenn;delete E.katalog.fragen[0].nicht;
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  E.katalog.wissen={};E.katalog.fragen=[];
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+});
+
+test('prüfen: ein falscher Ton oder eine falsche Dauer erzeugt keine Folgefehler zu den Takten',()=>{
+  const E={katalog:katOk()};
+  E.katalog.melodien.marsch.noten[1]=['e5',5];
+  const f=PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E);
+  assert.deepEqual(f,['Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 5']);
+});
+
+test('prüfen: Fehler im Katalog erscheinen alle, nicht nur der erste',()=>{
+  const E={katalog:katOk()};
+  marschIn(E).name='';marschIn(E).noten[0]=null;E.katalog.wissen.jahr.text='';E.katalog.fragen[0].text='';
+  const f=PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E);
+  for(const m of['Melodie marsch: name fehlt','Melodie marsch: Note 1 muss [Ton, Dauer] sein','Wissen jahr: text fehlt','Frage f1: text fehlt'])
+    assert.ok(f.some(x=>x.includes(m)),'fehlt: '+m+'\n'+f.join('\n'));
+});
+
+test('prüfen: eine Lücke in orte macht beim Hören-Ort keinen Absturz',()=>{
+  const R=hoerWelt();R.a.orte.push(null);
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katOk()}),['a.#4: Ort ist kein Objekt']);
+});
+
+test('texte: die Zeilen eines Hören-Orts sind gesprochene Sätze, die eine Aufnahme brauchen',()=>{
+  assert.ok(PRUEFUNG.texte(hoerWelt().a).includes('Eine Drehorgel spielt.'));
+});
+
+/* K9 Suchlauf: gehoert:<melodie> ist wirksam, wenn eine Bedingung es liest, und sonst frei */
+test('Suchlauf: ein Tor, das gehoert:<melodie> braucht, öffnet sich erst nach dem Hören',()=>{
+  const S={raum:'a',eingang:'start'},E={katalog:katOk()};E.katalog.fragen[0].nicht=[]; // die Flagge offen gibt es in dieser kleinen Welt nicht
+  const hoeren={id:'orgel',art:'hoeren',x:20,y:50,cap:'Drehorgel',melodie:'marsch',lines:['E|Eine Drehorgel spielt.']};
+  const R=raumAB([hoeren,tor(['gehoert:marsch'])]);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S,E),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);assert.deepEqual(r.sackgassen,[]);
+  assert.equal(r.zustaende,3); // vorm Hören, nach dem Hören (gehoert zählt, weil das Tor es braucht), in b
+});
+
+test('Suchlauf: ein Tor, das gehoert:<melodie> braucht, ohne Hören-Ort ist ein Datenfehler',()=>{
+  const S={raum:'a',eingang:'start'};
+  hat(PRUEFUNG.pruefen(raumAB([tor(['gehoert:marsch'])]),[],S,{katalog:katOk()}),'a.tor: unbekannte Flagge gehoert:marsch');
+});
+
+test('Suchlauf: gehoert:<melodie> ohne Bedingung vermehrt die Zustände nicht, auch nicht mit einer Katalogfrage dazu (frei, K9)',()=>{
+  const S={raum:'a',eingang:'start'},E={katalog:katOk()};E.katalog.fragen[0].nicht=[]; // die Flagge offen gibt es in dieser kleinen Welt nicht
+  const hoeren={id:'orgel',art:'hoeren',x:20,y:50,cap:'Drehorgel',melodie:'marsch',lines:['E|Eine Drehorgel spielt.']};
+  const mit=raumAB([hoeren,tor([])]),ohne=raumAB([tor([])]);
+  assert.deepEqual(PRUEFUNG.pruefen(mit,[],S,E),[]);
+  const a=PRUEFUNG.loesbar(mit,[],S,z=>z.raum==='b'),b=PRUEFUNG.loesbar(ohne,[],S,z=>z.raum==='b');
+  assert.equal(a.zustaende,b.zustaende);assert.deepEqual(a.nie,[]);
+  assert.deepEqual(a.sackgassen,[]);
+});
+
+/* Genau diese Meldungen und keine Folgefehler */
+const GENAU=[
+ ['Hören-Ort ohne melodie',(R,E)=>{delete orgelIn(R).melodie;E.katalog.fragen=[]},['a.orgel: melodie fehlt']],
+ ['Hören-Ort mit melodie als Zahl',(R,E)=>{orgelIn(R).melodie=7;E.katalog.fragen=[]},['a.orgel: melodie fehlt']],
+ ['Katalog ohne Abschnitte',(R,E)=>{E.katalog={}},['Katalog: melodien, wissen und fragen fehlen']],
+ ['Katalog ohne melodien',(R,E)=>{delete E.katalog.melodien},['Katalog: melodien, wissen und fragen fehlen']],
+ ['Note als null',(R,E)=>{marschIn(E).noten[1]=null},['Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein']],
+ ['Ton ungültig',(R,E)=>{marschIn(E).noten[1]=['h5',2]},['Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton h5']],
+ ['Frage mit Zahl in wenn',(R,E)=>{E.katalog.fragen[0].wenn=['gehoert:marsch',5]},['Katalog: Frage f1: wenn muss eine Liste von Flaggen sein']],
+ ['Frage mit Lücke in nicht',(R,E)=>{E.katalog.fragen[0].nicht=[,'offen']},['Katalog: Frage f1: nicht muss eine Liste von Flaggen sein']],
+];
+for(const[wer,aendere,erwartet]of GENAU)test('prüfen: genau eine Meldung, '+wer,()=>{
+  const R=hoerWelt(),E={katalog:katOk()};aendere(R,E);
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),erwartet)});
+
+test('prüfen: alle erlaubten Dauern und Takte, auch zweistellige Zähler',()=>{
+  const E={katalog:katOk()};
+  for(const d of[1,2,3,4,6,8]){ // jede Dauer gilt (ob die vier Noten ganze Takte füllen, prüfen die Fälle darunter)
+    marschIn(E).noten=Array.from({length:4},()=>['c5',d]);
+    assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E).filter(m=>m.includes('ungültige Dauer')),[],'Dauer '+d)}
+  Object.assign(E.katalog.melodien.marsch,{takt:'4/4',noten:[['c5',8],['d5',8],['e5',8],['f5',8]]});
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  Object.assign(E.katalog.melodien.marsch,{takt:'12/8',noten:[['c5',6],['d5',6],['e5',6],['f5',6]]});
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+  Object.assign(E.katalog.melodien.marsch,{takt:'3/2',noten:[['c5',4],['d5',4],['e5',4],['f5',4],['g5',4],['a5',4]]});
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+});
+
+/* K11 Rätselart passt */
+const passtWelt=()=>{
+  const R=welt(),kat=katOk();
+  kat.melodien.zuckerfee={name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',ausschnitt:'nk/zuckerfee',summen:'mel/zuckerfee-summen',takt:'4/4',noten:[['g5',2],['f5',2],['e5',2],['c5',2]],aehnlich:['walzer']};
+  kat.melodien.walzer.aehnlich=['zuckerfee'];
+  const o=R.b.orte.find(x=>x.id==='raetsel');
+  o.raetsel={passt:'walzer',optionen:['marsch','walzer','zuckerfee'],why:'P|Hör genau hin.'};
+  o.braucht=['gehoert:marsch','gehoert:walzer','gehoert:zuckerfee'];o.sperrgrund='P|Erst hören.';
+  for(const m of['marsch','walzer','zuckerfee'])R.a.orte.push({id:'h_'+m,art:'hoeren',x:1,y:1,cap:m,melodie:m,lines:['E|Musik.']});
+  R.b.orte.push({id:'g2',art:'gespraech',x:2,y:2,cap:'G',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[
+    {text:'Marsch?',setzt:['kennt:marsch'],ende:true},{text:'Walzer?',setzt:['kennt:walzer'],ende:true},{text:'Zuckerfee?',setzt:['kennt:zuckerfee'],ende:true}]}}});
+  return{R,kat}};
+const raetselIn=R=>R.b.orte.find(x=>x.id==='raetsel');
+const PASSTFAELLE=[
+ ['passt ohne optionen',(R,E)=>{delete raetselIn(R).raetsel.optionen},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['passt mit zwei Optionen',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer']},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['passt ohne die richtige Option',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','zuckerfee','x']},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['passt mit unbekannter Melodie',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer','x']},'b.raetsel: Rätsel passt: unbekannte Melodie x'],
+ ['passt ohne ähnliches Stück',(R,E)=>{E.katalog.melodien.walzer.aehnlich=[]},'b.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen'],
+ ['passt ohne gehoert in braucht',(R,E)=>{raetselIn(R).braucht=['gehoert:marsch','gehoert:walzer']},'b.raetsel: Rätsel passt: braucht gehoert:zuckerfee'],
+ ['passt ohne Gespräch, das benennt',(R,E)=>{R.b.orte=R.b.orte.filter(x=>x.id!=='g2')},'b.raetsel: Rätsel passt: kein Gespräch benennt marsch'],
+];
+test('prüfen: ein gültiges Rätsel passt ergibt keine Fehler',()=>{
+  const{R,kat}=passtWelt();assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+});
+for(const[wer,aendere,meldung]of PASSTFAELLE)test('prüfen: '+wer,()=>{
+  const{R,kat}=passtWelt(),E={katalog:kat};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+/* Randfälle: Form des Rätsels, Verweise, Katalog, mehrere Rätsel */
+const PASSTRAND=[
+ ['passt als Zahl',(R,E)=>{raetselIn(R).raetsel.passt=5},'b.raetsel: passt braucht die id der richtigen Melodie'],
+ ['passt leer',(R,E)=>{raetselIn(R).raetsel.passt=' '},'b.raetsel: passt braucht die id der richtigen Melodie'],
+ ['passt neben einer zweiten Art',(R,E)=>{raetselIn(R).raetsel.code='Wie viele?'},'b.raetsel: Rätsel braucht genau eine Art von'],
+ ['optionen als Text',(R,E)=>{raetselIn(R).raetsel.optionen='marsch walzer zuckerfee'},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['optionen mit doppeltem Eintrag',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer','walzer']},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['optionen mit null',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer',null]},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['optionen mit Zahl',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer',3]},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['optionen mit Lücke',(R,E)=>{raetselIn(R).raetsel.optionen=['marsch','walzer',,'zuckerfee']},'b.raetsel: passt braucht mindestens drei verschiedene optionen, die richtige dabei'],
+ ['fünf optionen',(R,E)=>{E.katalog.melodien.trepak={...E.katalog.melodien.marsch};E.katalog.melodien.polka={...E.katalog.melodien.marsch};raetselIn(R).raetsel.optionen=['marsch','walzer','zuckerfee','trepak','polka']},'b.raetsel: passt erlaubt höchstens vier optionen'],
+ ['why ohne Sprecher',(R,E)=>{raetselIn(R).raetsel.why='Hör genau hin.'},'b.raetsel: Zeile ohne gültigen Sprecher: Hör genau hin.'],
+ ['Rätsel passt ohne Katalog',(R,E)=>{E.katalog=undefined},'b.raetsel: Rätsel passt: kein Katalog übergeben'],
+ ['Rätsel passt mit Katalog null',(R,E)=>{E.katalog=null},'b.raetsel: Rätsel passt: kein Katalog übergeben'],
+ ['die richtige Melodie ist im Katalog null',(R,E)=>{E.katalog.melodien.walzer=null},'Katalog: Melodie walzer: kein Objekt'],
+ ['eine falsche Option ist im Katalog null',(R,E)=>{E.katalog.melodien.marsch=null},'Katalog: Melodie marsch: kein Objekt'],
+ ['braucht fehlt ganz',(R,E)=>{delete raetselIn(R).braucht;delete raetselIn(R).sperrgrund},'b.raetsel: Rätsel passt: braucht gehoert:walzer'],
+ ['braucht nennt nur die richtige Melodie',(R,E)=>{raetselIn(R).braucht=['gehoert:walzer']},'b.raetsel: Rätsel passt: braucht gehoert:marsch'],
+ ['braucht nennt gehoert einer anderen Melodie statt der Option',(R,E)=>{raetselIn(R).braucht=['gehoert:marsch','gehoert:walzer','kennt:zuckerfee']},'b.raetsel: Rätsel passt: braucht gehoert:zuckerfee'],
+ ['Hören-Ort einer Option fehlt',(R,E)=>{R.a.orte=R.a.orte.filter(x=>x.id!=='h_zuckerfee')},'b.raetsel: unbekannte Flagge gehoert:zuckerfee'],
+ ['kennt nur durch einen Ort, nicht durch ein Gespräch',(R,E)=>{
+   R.b.orte=R.b.orte.filter(x=>x.id!=='g2');R.b.orte.push({id:'flagge',art:'ansehen',x:3,y:3,cap:'F',lines:['E|Hm.'],flagge:'kennt:marsch'})},'b.raetsel: Rätsel passt: kein Gespräch benennt marsch'],
+ ['kennt nur für eine Option',(R,E)=>{R.b.orte.find(x=>x.id==='g2').knoten.k.optionen.splice(2,1)},'b.raetsel: Rätsel passt: kein Gespräch benennt zuckerfee'],
+ ['ähnlich nur in der anderen Richtung',(R,E)=>{E.katalog.melodien.walzer.aehnlich=[];E.katalog.melodien.zuckerfee.aehnlich=['walzer']},'b.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen'],
+ ['ähnlich nur zu einem Stück außerhalb der Optionen',(R,E)=>{E.katalog.melodien.trepak={...E.katalog.melodien.marsch,aehnlich:[]};E.katalog.melodien.walzer.aehnlich=['trepak']},'b.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen'],
+];
+for(const[wer,aendere,meldung]of PASSTRAND)test('prüfen: Randfall passt, '+wer,()=>{
+  const{R,kat}=passtWelt(),E={katalog:kat};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: ein Rätsel ohne passt wird nicht als Rätsel passt geprüft, auch wenn es ein Feld optionen hat',()=>{
+  const{R,kat}=passtWelt();
+  raetselIn(R).raetsel={choice:'Welche Farbe?',a:['rot','blau'],optionen:['x','y'],why:'P|Denk nach.'};
+  raetselIn(R).braucht=[];delete raetselIn(R).sperrgrund;
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+});
+
+test('prüfen: eine Melodie, die sich selbst ähnlich ist, zählt für das Rätsel nicht als ähnliches Stück',()=>{
+  const{R,kat}=passtWelt();kat.melodien.walzer.aehnlich=['walzer'];
+  const f=PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat});
+  hat(f,'Katalog: Melodie walzer: aehnlich nennt die Melodie selbst');
+  hat(f,'b.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen');
+});
+
+test('prüfen: Rätsel passt mit Katalog ohne Abschnitte meldet nur den Katalog',()=>{
+  const{R}=passtWelt();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:{}}),['Katalog: melodien, wissen und fragen fehlen']);
+});
+
+test('prüfen: passt mit vier Optionen ist erlaubt, die falsche Option darf auch einer anderen ähneln',()=>{
+  const{R,kat}=passtWelt();
+  kat.melodien.trepak={...kat.melodien.marsch,name:'Trepak',aehnlich:['marsch']};
+  R.a.orte.push({id:'h_trepak',art:'hoeren',x:1,y:1,cap:'t',melodie:'trepak',lines:['E|Musik.']});
+  R.b.orte.find(x=>x.id==='g2').knoten.k.optionen.push({text:'Trepak?',setzt:['kennt:trepak'],ende:true});
+  const o=raetselIn(R);o.raetsel.optionen=['marsch','walzer','zuckerfee','trepak'];o.braucht.push('gehoert:trepak');
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+});
+
+test('prüfen: zwei Rätsel passt mit gleicher id in verschiedenen Räumen prüft jedes für sich',()=>{
+  const{R,kat}=passtWelt(),E={katalog:kat};
+  R.a.orte.unshift({id:'raetsel',art:'raetsel',x:30,y:30,cap:'Rätsel A',braucht:['gehoert:marsch','gehoert:walzer','gehoert:zuckerfee'],sperrgrund:'P|Erst hören.',
+    raetsel:{passt:'marsch',optionen:['marsch','walzer','zuckerfee']}});
+  const f=PRUEFUNG.pruefen(R,KOMBI,START,E);
+  hat(f,'a.raetsel: Rätsel passt: kein ähnliches Stück unter den Optionen'); // marsch hat in katOk keine ähnlichen Stücke
+  assert.ok(!f.some(m=>m.startsWith('b.raetsel')),f.join('\n'));
+  kat.melodien.marsch.aehnlich=['walzer']; // jetzt ist es in Ordnung
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+});
+
+test('prüfen: eine Lücke in orte macht beim Rätsel passt keinen Absturz',()=>{
+  const{R,kat}=passtWelt();R.b.orte.push(null);
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),['b.#6: Ort ist kein Objekt']);
+});
+
+test('texte: die Hilfe why des Rätsels passt ist ein gesprochener Satz mit Aufnahme',()=>{
+  const{R}=passtWelt();
+  assert.ok(PRUEFUNG.texte(R.b).includes('Hör genau hin.'));
+});
+
+/* K11 Suchlauf: das Rätsel passt braucht gehoert:<id> jeder Option, die Hören-Orte müssen vorher erreichbar sein */
+test('Suchlauf: ein Rätsel passt ist lösbar, wenn alle Melodien erreichbar zu hören sind',()=>{
+  const{R,kat}=passtWelt();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+});
+
+test('Suchlauf: liegt ein Hören-Ort hinter dem Rätsel passt selbst, ist es unlösbar und der Suchlauf meldet es',()=>{
+  const{R,kat}=passtWelt();
+  const h=R.a.orte.find(x=>x.id==='h_zuckerfee');R.a.orte=R.a.orte.filter(x=>x!==h);
+  R.b.orte.push({...h,braucht:['offen'],sperrgrund:'P|Noch nicht.'}); // offen setzt erst das Rätsel
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(r.loesbar,false);
+  assert.ok(r.nie.includes('b.raetsel')&&r.nie.includes('b.h_zuckerfee'),r.nie.join(','));
+});
+
+test('prüfen: der Sprecher B (Buchhändler) ist gültig',()=>{
+  const R=welt();R.a.orte[0].lines=['B|Willkommen im Buchladen!'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
+
+/* K14 Versteckte Nussknacker: Orte der Art versteck, Katalog der Instrumente */
+const nussKat=()=>({...katOk(),
+  wissen:{...katOk().wissen,kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
+  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'}}});
+const nussWelt=()=>{const R=hoerWelt();R.a.orte.push({id:'nuss',art:'versteck',x:60,y:20,cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.']],lohn:{art:'instrument',id:'triangel'}});return R};
+const nussIn=R=>R.a.orte.find(o=>o.id==='nuss');
+const NUSSFAELLE=[
+ ['lohn fehlt',(R,E)=>{delete nussIn(R).lohn},'a.nuss: lohn braucht art und id'],
+ ['lohn kein Objekt',(R,E)=>{nussIn(R).lohn='triangel'},'a.nuss: lohn braucht art und id'],
+ ['lohn ohne id',(R,E)=>{delete nussIn(R).lohn.id},'a.nuss: lohn braucht art und id'],
+ ['lohn mit unbekannter art',(R,E)=>{nussIn(R).lohn.art='gold'},'a.nuss: lohn art muss instrument, wissen oder tipp sein'],
+ ['Instrument nicht im Katalog',(R,E)=>{nussIn(R).lohn.id='tuba'},'a.nuss: unbekanntes Instrument tuba'],
+ ['Instrument aus Object (toString)',(R,E)=>{nussIn(R).lohn.id='toString'},'a.nuss: unbekanntes Instrument toString'],
+ ['Katalog ohne instrumente',(R,E)=>{delete E.katalog.instrumente},'a.nuss: unbekanntes Instrument triangel'],
+ ['Wissen nicht im Katalog',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'nirgends'}},'a.nuss: unbekanntes Wissen nirgends'],
+ ['Wissen ohne zusatz',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'jahr'}},'a.nuss: Wissen jahr braucht zusatz:true'],
+ ['Wissen ist ein Tipp',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'tippbuero'}},'a.nuss: Wissen tippbuero braucht zusatz:true'],
+ ['Tipp ohne tipp:true',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'kutsche'}},'a.nuss: Tipp kutsche braucht tipp:true'],
+ ['Tipp nicht im Katalog',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'nirgends'}},'a.nuss: unbekanntes Wissen nirgends'],
+ ['lines fehlen',(R,E)=>{delete nussIn(R).lines},'a.nuss: lines fehlt (Pflicht bei versteck)'],
+ ['lines leer',(R,E)=>{nussIn(R).lines=[]},'a.nuss: lines fehlt (Pflicht bei versteck)'],
+ ['lines ohne Sprecher',(R,E)=>{nussIn(R).lines=['Ein Nussknacker']},'a.nuss: Zeile ohne gültigen Sprecher: Ein Nussknacker'],
+ ['sonst fehlt',(R,E)=>{delete nussIn(R).sonst},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst hat nur eine Antwort',(R,E)=>{nussIn(R).sonst=[['E|Schon gefunden.']]},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst mit leerer Antwort',(R,E)=>{nussIn(R).sonst=[['E|a'],[]]},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst ohne Sprecher',(R,E)=>{nussIn(R).sonst=[['E|a'],['b']]},'a.nuss: Zeile ohne gültigen Sprecher: b'],
+ ['zwei Verstecke in einem Raum',(R,E)=>{R.a.orte.push({...nussIn(R),id:'nuss2',x:90,y:20})},'a: höchstens ein Versteck je Raum'],
+ ['Katalog fehlt',(R,E)=>{delete E.katalog},'a.nuss: art versteck, aber kein Katalog übergeben'],
+ ['Koordinate außerhalb',(R,E)=>{nussIn(R).x=200},'a.nuss: x muss eine Zahl von 0 bis 160 sein'],
+ ['Katalog: instrumente kein Objekt',(R,E)=>{E.katalog.instrumente=['triangel']},'Katalog: instrumente muss ein Objekt sein'],
+ ['Katalog: Instrument ohne name',(R,E)=>{delete E.katalog.instrumente.triangel.name},'Katalog: Instrument triangel: name fehlt'],
+ ['Katalog: Instrument ohne familie',(R,E)=>{E.katalog.instrumente.triangel.familie=''},'Katalog: Instrument triangel: familie fehlt'],
+ ['Katalog: Instrument ohne text',(R,E)=>{delete E.katalog.instrumente.triangel.text},'Katalog: Instrument triangel: text fehlt'],
+ ['Katalog: Instrument mit Bild außerhalb von img/instrumente',(R,E)=>{E.katalog.instrumente.triangel.bild='img/fig/pip.webp'},'Katalog: Instrument triangel: bild muss unter img/instrumente/ liegen'],
+ ['Katalog: Instrument ohne Bild',(R,E)=>{delete E.katalog.instrumente.triangel.bild},'Katalog: Instrument triangel: bild muss unter img/instrumente/ liegen'],
+ ['Katalog: Instrument null',(R,E)=>{E.katalog.instrumente.triangel=null},'Katalog: Instrument triangel: kein Objekt'],
+ ['Katalog: Wissen mit tipp als Text',(R,E)=>{E.katalog.wissen.tippbuero.tipp='ja'},'Katalog: Wissen tippbuero: tipp muss true oder false sein'],
+];
+test('prüfen: ein gültiges Versteck mit Katalog ergibt keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(nussWelt(),KOMBI,START,{katalog:nussKat()}),[]);
+  for(const lohn of[{art:'wissen',id:'kutsche'},{art:'tipp',id:'tippbuero'}]){
+    const R=nussWelt();nussIn(R).lohn=lohn;
+    assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:nussKat()}),[]);
+  }
+});
+for(const[wer,aendere,meldung]of NUSSFAELLE)test('prüfen: Versteck, '+wer,()=>{
+  const R=nussWelt(),E={katalog:nussKat()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: nuss:<raum>, instrument:<id> und gelernt:<wissen> des Verstecks sind bekannte Flaggen (für Katalogfragen)',()=>{
+  const R=nussWelt(),kat=nussKat();
+  kat.fragen.push({id:'f_nuss',text:'Wo ist der Nussknacker?',wenn:['nuss:a','instrument:triangel'],nicht:['gelernt:kutsche']});
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge instrument:triangel');
+  nussIn(R).lohn={art:'instrument',id:'triangel'};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge gelernt:kutsche');
+  kat.fragen.pop();kat.fragen.push({id:'f_nuss',text:'Wo ist der Nussknacker?',wenn:['nuss:a','instrument:triangel']});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+  kat.fragen[kat.fragen.length-1].wenn=['nuss:b'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'Frage f_nuss: unbekannte Flagge nuss:b');
+});
+
+test('texte: die Zeilen des Verstecks sind gesprochene Sätze (Aufnahme nötig)',()=>{
+  const t=PRUEFUNG.texte(nussWelt().a);
+  for(const s of['Ein winziger Nussknacker!','Den hast du schon.','Den kennst du schon.'])assert.ok(t.includes(s),'fehlt: '+s);
+});
+
+test('loesbar: ein Versteck ist erreichbar, ändert nichts am Zustandsraum und blockiert das Ziel nicht',()=>{
+  const ohne=PRUEFUNG.loesbar(hoerWelt(),KOMBI,START,ziel);
+  const R=nussWelt();
+  const mit=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(mit.loesbar,true);assert.deepEqual(mit.nie,[]);assert.deepEqual(mit.sackgassen,[]);
+  assert.equal(mit.zustaende,ohne.zustaende);
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).zustaende,ohne.zustaende);
+});
+
+/* K14b: der Hauptweg darf nicht von den Verstecken abhängen */
+const HAUPTWEG='Hauptweg darf nicht vom Versteck abhängen';
+const gespraechNuss=R=>{R.a.orte.push({id:'g',art:'gespraech',x:20,y:20,cap:'Gast',start:[{wenn:[],knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[{text:'Ja',ende:true}]}}});return R.a.orte.find(o=>o.id==='g')};
+const ABHAENGIG=[
+ ['Ort braucht nuss:a',(R,E)=>{R.a.orte.find(o=>o.id==='tuer').braucht=['nuss:a']},'a.tuer: '+HAUPTWEG+': nuss:a'],
+ ['Ort braucht instrument:triangel',(R,E)=>{R.a.orte.find(o=>o.id==='tuer').braucht=['instrument:triangel']},'a.tuer: '+HAUPTWEG+': instrument:triangel'],
+ ['Ort braucht das Wissen eines Verstecks (nur als Lohn)',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'kutsche'};R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:kutsche']},'a.tuer: '+HAUPTWEG+': gelernt:kutsche'],
+ ['Ort braucht den Tipp eines Verstecks',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'tippbuero'};R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:tippbuero']},'a.tuer: '+HAUPTWEG+': gelernt:tippbuero'],
+ ['Reaktion wenn nuss:a',(R,E)=>{R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',lines:['E|Fenster.'],wenn:['nuss:a']}]})},'a.fenster: '+HAUPTWEG+': nuss:a'],
+ ['Reaktion nicht instrument:triangel',(R,E)=>{R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',lines:['E|Fenster.'],nicht:['instrument:triangel']}]})},'a.fenster: '+HAUPTWEG+': instrument:triangel'],
+ ['Gesprächsstart wenn nuss:a',(R,E)=>{const g=gespraechNuss(R);g.start.unshift({wenn:['nuss:a'],knoten:'k'})},'a.g: '+HAUPTWEG+': nuss:a'],
+ ['Gesprächsantwort braucht nuss:a',(R,E)=>{gespraechNuss(R).knoten.k.optionen.push({text:'Nein',braucht:['nuss:a'],ende:true})},'a.g: '+HAUPTWEG+': nuss:a'],
+ ['Gesprächsantwort nicht instrument:triangel',(R,E)=>{gespraechNuss(R).knoten.k.optionen.push({text:'Nein',nicht:['instrument:triangel'],ende:true})},'a.g: '+HAUPTWEG+': instrument:triangel'],
+ ['Versteck braucht etwas',(R,E)=>{nussIn(R).braucht=['offen'];nussIn(R).sperrgrund='P|Noch nicht.'},'a.nuss: ein Versteck darf kein braucht tragen'],
+ ['Versteck gibt etwas',(R,E)=>{nussIn(R).gibt='schluessel'},'a.nuss: ein Versteck darf kein gibt tragen'],
+ ['Versteck setzt eine Flagge',(R,E)=>{nussIn(R).flagge='offen'},'a.nuss: ein Versteck darf kein flagge tragen'],
+ ['Versteck legt ein Blatt ab',(R,E)=>{nussIn(R).blatt='b1'},'a.nuss: ein Versteck darf kein blatt tragen'],
+ ['Versteck verlangt einen Gegenstand',(R,E)=>{nussIn(R).mit='schluessel';nussIn(R).sperrgrund='P|Noch nicht.'},'a.nuss: ein Versteck darf kein mit tragen'],
+ ['Versteck klärt Wissen',(R,E)=>{nussIn(R).klaert=['jahr']},'a.nuss: ein Versteck darf kein klaert tragen'],
+ ['Versteck mit nach',(R,E)=>{nussIn(R).nach=['E|Klick.']},'a.nuss: ein Versteck darf kein nach tragen'],
+ ['zeige liest nuss:a',(R,E)=>{R.a.orte.find(o=>o.id==='dose').zeige={wenn:['nuss:a']}},'a.dose: '+HAUPTWEG+': nuss:a'],
+ ['zeige liest instrument:triangel',(R,E)=>{R.a.orte.find(o=>o.id==='dose').zeige={nicht:['instrument:triangel']}},'a.dose: '+HAUPTWEG+': instrument:triangel'],
+ ['eintritt liest nuss:a',(R,E)=>{R.a.eintritt=[{wenn:['nuss:a'],ort:'nuss'}]},'a: eintritt Nr. 1: '+HAUPTWEG+': nuss:a'],
+];
+for(const[wer,aendere,meldung]of ABHAENGIG)test('prüfen: Hauptweg und Versteck, '+wer,()=>{
+  const R=nussWelt(),E={katalog:nussKat()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: ein Wissen, das auch anderswo gelehrt wird, darf eine Bedingung sein; Katalogfragen dürfen Verstecke lesen (nur Anzeige)',()=>{
+  const R=nussWelt(),E={katalog:nussKat()};
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  R.a.orte.push({id:'fenster',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',wissen:'kutsche',lines:['E|Fenster.']}]});
+  R.a.orte.find(o=>o.id==='tuer').braucht=['gelernt:kutsche'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+  E.katalog.fragen.push({id:'f_nuss',text:'Wo steckt der Nussknacker?',nicht:['nuss:a']});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),[]);
+});
+
+test('loesbar: ohne alle Verstecke bleibt die Welt lösbar',()=>{
+  const R=nussWelt();
+  for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='versteck');
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).loesbar,true);
+});
+
+/* ---- K16: Sichtbarkeit (zeige), Auslöser beim Betreten (eintritt), Figuren im Raum (figur, hoehe), Antworten auf leere Klicks (LEER) ---- */
+const k16Welt=()=>{const R=welt();
+  R.a.eintritt=[{nicht:['offen'],ort:'gast'}];
+  R.a.orte.push({id:'gast',art:'gespraech',x:40,y:20,cap:'Gast',figur:'tsch',hoehe:30,zeige:{nicht:['offen']},start:[{knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[{text:'Hallo.',ende:true}]}}});
+  return R};
+const gastIn=R=>R.a.orte.find(o=>o.id==='gast');
+const leerOk=()=>({allgemein:[['E|Hier ist nichts.'],['P|Nicht mal Krümel.']],a:[['E|Nur Staub.']],b:[['P|Leer.','E|Ganz leer.']]});
+test('prüfen: zeige, eintritt, figur, hoehe und ein gültiger Vorrat für leere Klicks ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(k16Welt(),KOMBI,START,{leer:leerOk()}),[]);
+  const R=k16Welt();R.a.eintritt.unshift({wenn:['offen'],ort:'gast'},{ort:'gast'});R.b.eintritt=[{ort:'hans'}];R.a.eintritt.push({});
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a: eintritt Nr. 4 nennt unbekannten Ort undefined');R.a.eintritt.pop();
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'mehrere Regeln, eine Figur mit Reaktionen als Listen, ohne Vorrat');
+});
+test('prüfen: eintritt darf auf Gespräch, ansehen und figur zeigen, figur auf Hören-Orte',()=>{
+  const R=hoerWelt();orgelIn(R).figur='drehorgel';
+  R.b.eintritt=[{ort:'hans'}];
+  R.a.orte.push({id:'bild',art:'ansehen',x:30,y:30,cap:'Bild',lines:['E|Ein Bild.']});R.a.eintritt=[{ort:'bild'}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katOk()}),[]);
+});
+const K16FAELLE=[
+ ['zeige ist kein Objekt',(R,E)=>{gastIn(R).zeige='offen'},'a.gast: zeige muss ein Objekt mit wenn und nicht sein'],
+ ['zeige ist eine Liste',(R,E)=>{gastIn(R).zeige=['offen']},'a.gast: zeige muss ein Objekt mit wenn und nicht sein'],
+ ['zeige: wenn keine Liste',(R,E)=>{gastIn(R).zeige={wenn:'offen'}},'a.gast: zeige: wenn muss eine Liste von Flaggen sein'],
+ ['zeige: nicht mit Zahl',(R,E)=>{gastIn(R).zeige={nicht:[5]}},'a.gast: zeige: nicht muss eine Liste von Flaggen sein'],
+ ['zeige mit unbekannter Flagge',(R,E)=>{gastIn(R).zeige={wenn:['nirgends']}},'a.gast: unbekannte Flagge nirgends'],
+ ['eintritt keine Liste',(R,E)=>{R.a.eintritt={ort:'gast'}},'a: eintritt muss eine Liste sein'],
+ ['eintritt-Regel kein Objekt',(R,E)=>{R.a.eintritt=['gast']},'a: eintritt Nr. 1 ist kein Objekt'],
+ ['eintritt ohne ort',(R,E)=>{delete R.a.eintritt[0].ort},'a: eintritt Nr. 1 nennt unbekannten Ort undefined'],
+ ['eintritt mit unbekanntem Ort',(R,E)=>{R.a.eintritt[0].ort='nirgends'},'a: eintritt Nr. 1 nennt unbekannten Ort nirgends'],
+ ['eintritt mit Ort aus einem anderen Raum',(R,E)=>{R.a.eintritt[0].ort='hans'},'a: eintritt Nr. 1 nennt unbekannten Ort hans'],
+ ['eintritt mit geerbtem Namen',(R,E)=>{R.a.eintritt[0].ort='constructor'},'a: eintritt Nr. 1 nennt unbekannten Ort constructor'],
+ ['eintritt auf einen Ausgang',(R,E)=>{R.a.eintritt[0].ort='tuer'},'a: eintritt Nr. 1: Ort tuer muss gespraech, ansehen oder figur sein'],
+ ['eintritt auf einen Gegenstand',(R,E)=>{R.a.eintritt[0].ort='dose'},'a: eintritt Nr. 1: Ort dose muss gespraech, ansehen oder figur sein'],
+ ['eintritt auf einen Ort mit mit',(R,E)=>{gastIn(R).mit='schluessel';gastIn(R).sperrgrund='P|Zu.'},'a: eintritt Nr. 1: Ort gast darf kein mit tragen'],
+ ['eintritt: wenn keine Liste',(R,E)=>{R.a.eintritt[0].wenn='offen'},'a: eintritt Nr. 1: wenn muss eine Liste von Flaggen sein'],
+ ['eintritt: nicht mit Zahl',(R,E)=>{R.a.eintritt[0].nicht=[1]},'a: eintritt Nr. 1: nicht muss eine Liste von Flaggen sein'],
+ ['eintritt mit unbekannter Flagge',(R,E)=>{R.a.eintritt[0].wenn=['nirgends']},'a: eintritt Nr. 1: unbekannte Flagge nirgends'],
+ ['eintritt in einem Raum ohne orte-Liste',(R,E)=>{R.b.orte='x';R.b.eintritt=[{ort:'hans'}]},'b: orte muss eine Liste sein'],
+ ['figur an einem Gegenstand',(R,E)=>{R.a.orte[0].figur='tsch'},'a.dose: figur nur bei gespraech und hoeren'],
+ ['figur als Zahl',(R,E)=>{gastIn(R).figur=5},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur mit Pfad',(R,E)=>{gastIn(R).figur='../tsch'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur mit Endung',(R,E)=>{gastIn(R).figur='tsch.webp'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['figur leer',(R,E)=>{gastIn(R).figur=''},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
+ ['hoehe 0',(R,E)=>{gastIn(R).hoehe=0},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe negativ',(R,E)=>{gastIn(R).hoehe=-5},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe zu groß',(R,E)=>{gastIn(R).hoehe=101},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe als Text',(R,E)=>{gastIn(R).hoehe='30'},'a.gast: hoehe muss eine Zahl über 0 bis 100 sein'],
+ ['hoehe ohne figur',(R,E)=>{delete gastIn(R).figur},'a.gast: hoehe nur mit figur'],
+ ['Leer ist kein Objekt',(R,E)=>{E.leer=[['E|x']]},'Leer: muss ein Objekt sein'],
+ ['Leer ohne allgemein',(R,E)=>{delete E.leer.allgemein},'Leer: allgemein fehlt'],
+ ['Leer mit unbekanntem Raum',(R,E)=>{E.leer.nirgends=[['E|x']]},'Leer: unbekannter Raum nirgends'],
+ ['Leer mit geerbtem Namen',(R,E)=>{E.leer.constructor=[['E|x']]},'Leer: unbekannter Raum constructor'],
+ ['Leer: Raum mit leerer Liste',(R,E)=>{E.leer.a=[]},'Leer: a muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Antwort ist leer',(R,E)=>{E.leer.allgemein.push([])},'Leer: allgemein muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Antwort ist keine Liste',(R,E)=>{E.leer.b=['P|Leer.']},'Leer: b muss eine nichtleere Liste nichtleerer Antworten sein'],
+ ['Leer: Zeile ohne Sprecher',(R,E)=>{E.leer.a=[['Nur Staub.']]},'Leer: a: Zeile ohne gültigen Sprecher: Nur Staub.'],
+ ['Leer: Zeile mit Zahl',(R,E)=>{E.leer.allgemein[0]=[5]},'Leer: allgemein: Zeile ohne gültigen Sprecher: 5'],
+];
+for(const[wer,aendere,meldung]of K16FAELLE)test('prüfen: '+wer,()=>{
+  const R=k16Welt(),E={leer:leerOk()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('texteLeer: gesprochene Sätze des Vorrats ohne Sprecherkürzel, für einen Raum samt allgemeinem Vorrat oder alle',()=>{
+  assert.deepEqual(PRUEFUNG.texteLeer(leerOk(),'b'),['Hier ist nichts.','Nicht mal Krümel.','Leer.','Ganz leer.']);
+  assert.deepEqual(PRUEFUNG.texteLeer(leerOk()).sort(),['Ganz leer.','Hier ist nichts.','Leer.','Nicht mal Krümel.','Nur Staub.']);
+});
+
+test('wirksameFlaggen: die Flaggen aus zeige und eintritt zählen zum Zustand (Lesestellen K16)',()=>{
+  const R=k16Welt();R.b.eintritt=[{wenn:['nur_eintritt'],nicht:['nur_eintritt_nicht'],ort:'hans'}];
+  gastIn(R).zeige={wenn:['nur_zeige'],nicht:['nur_zeige_nicht']};
+  const w=PRUEFUNG.wirksameFlaggen(R);
+  for(const f of['nur_eintritt','nur_eintritt_nicht','nur_zeige','nur_zeige_nicht','offen'])assert.ok(w.has(f),f);
+});
+
+test('Suchlauf: eine Flagge, die nur in zeige steht, schaltet frei oder wird zur Falle (Lesestelle K16)',()=>{
+  const hebel={id:'hebel',art:'ansehen',x:10,y:50,cap:'Hebel',lines:['E|Klack.'],flagge:'f'};
+  for(const[fall,zeige,sack]of[['wenn',{wenn:['f']},[]],['nicht',{nicht:['f']},[{raum:'a',tasche:[],flaggen:['f']}]]]){
+    const R=raumAB([hebel,{id:'wache',art:'ansehen',x:50,y:50,cap:'Wache',zeige,reaktionen:[{id:'r',lines:['E|Hm.'],wissen:'w'}]},tor(['gelernt:w'])]);
+    const S={raum:'a',eingang:'start'};
+    assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[],fall);
+    const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+    assert.equal(r.loesbar,true,fall);assert.deepEqual(r.nie,[],fall);assert.deepEqual(r.sackgassen,sack,fall);
+  }
+});
+
+/* Welt für eintritt im Suchlauf: von a durch eine Tür nach b; beim Betreten von b löst die Ansicht die wache aus */
+const eintrittWelt=wache=>({
+  a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50],zurueck:[90,50]},orte:[{id:'tuer',art:'ausgang',x:90,y:50,cap:'Tür',ziel:['b','e']}]},
+  b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},eintritt:[{ort:'wache'}],orte:[
+    {id:'wache',x:50,y:50,cap:'Wache',...wache},
+    {id:'schleichen',art:'ansehen',x:20,y:50,cap:'Schleichen',lines:['E|Leise.'],zeige:{nicht:['erwischt']}},
+    {id:'zurueck',art:'ausgang',x:5,y:50,cap:'Zurück',ziel:['a','zurueck']}]}});
+test('Suchlauf: was beim Betreten ausgelöst wird, geschieht sofort (eintritt); ein unsichtbarer Ort zählt nicht als erreicht',()=>{
+  const S={raum:'a',eingang:'start'};
+  const R=eintrittWelt({art:'ansehen',lines:['E|Halt!'],flagge:'erwischt'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b');
+  assert.equal(r.loesbar,true);
+  assert.deepEqual(r.nie,['b.schleichen'],'wer b betritt, ist schon erwischt');
+  delete R.b.eintritt;
+  assert.deepEqual(PRUEFUNG.loesbar(R,[],S,z=>z.raum==='b').nie,[],'ohne eintritt kann man vorher schleichen');
+});
+test('Suchlauf: ein Gespräch beim Betreten lässt sich durchlaufen oder gleich verlassen, ein gesperrtes lässt den Raum betreten',()=>{
+  const S={raum:'a',eingang:'start'};
+  const g={art:'gespraech',start:[{knoten:'k'}],knoten:{k:{lines:['T|Halt!'],optionen:[{text:'Ja.',setzt:['erwischt'],ende:true},{text:'Tschüs.',ende:true}]}}};
+  const R=eintrittWelt(g);
+  assert.deepEqual(PRUEFUNG.pruefen(R,[],S),[]);
+  const r=PRUEFUNG.loesbar(R,[],S,z=>z.flaggen.erwischt===true);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);assert.deepEqual(r.sackgassen,[]);
+  const G=eintrittWelt({...g,braucht:['erwischt'],sperrgrund:'P|Er schläft.'});
+  const t=PRUEFUNG.loesbar(G,[],S,z=>z.raum==='b');
+  assert.equal(t.loesbar,true,'ein gesperrter Auslöser verschluckt den Raumwechsel nicht');
+  assert.deepEqual(t.nie,['b.wache']);
+});
+
+test('prüfen: der Sprecher D (Drehorgelspieler) ist gültig, andere Buchstaben nicht',()=>{
+  const R=welt();R.a.orte[0].lines=['D|Frohe Weihnachten!'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  R.a.orte[0].lines=['Z|Frohe Weihnachten!'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a.dose: Zeile ohne gültigen Sprecher: Z|Frohe Weihnachten!');
+});
+
+/* K16c: Sätze, mit denen Pip wartet (PIP_WARTE) */
+test('prüfen: ein gültiger Vorrat für Pips Warten ergibt keine Fehler, texteWarte sammelt die Sätze ohne Kürzel',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:['P|Schau dich erst um.','P|Frag doch mal jemanden.']}),[]);
+  assert.deepEqual(PRUEFUNG.texteWarte(['P|Schau dich erst um.','P|Frag doch mal jemanden.']),['Schau dich erst um.','Frag doch mal jemanden.']);
+  assert.deepEqual(PRUEFUNG.texteWarte(null),[]);
+});
+const WARTEFAELLE=[
+ ['keine Liste','P|Hm.','Pip wartet: muss eine nichtleere Liste von Zeilen sein'],
+ ['leere Liste',[],'Pip wartet: muss eine nichtleere Liste von Zeilen sein'],
+ ['Zeile ohne Sprecher',['Hm.'],'Pip wartet: Zeile ohne gültigen Sprecher: Hm.'],
+ ['Zeile als Zahl',[5],'Pip wartet: Zeile ohne gültigen Sprecher: 5'],
+ ['Erzählerin statt Pip',['P|Hm.','E|Pip denkt nach.'],'Pip wartet: nur Pip spricht: E|Pip denkt nach.'],
+];
+for(const[wer,W,meldung]of WARTEFAELLE)test('prüfen: Pip wartet, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:W}),meldung)});
+
+/* Hilfe ohne Aufwand an Kombinationen; Verweis an Gesprächsknoten auch ohne Rätsel */
+/* Tippfläche (K19): Ankerpunkte gehen vor Flächen */
+test('prüfen: eine gültige flaeche ergibt keine Fehler, auch wenn der Ankerpunkt eines anderen Orts darin liegt',()=>{
+  const R=welt();R.b.orte[3].flaeche=[[60,0,160,100]]; // hans (70,50) liegt darin, er geht vor
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  R.b.orte[3].flaeche=[[0,0,160,100]];R.a.orte[0].flaeche=[[0,0,20,100]];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'zwei Flächen in verschiedenen Räumen und eine Fläche über allen Ankerpunkten');
+  R.b.orte[3].flaeche=[[86,0,100,100],[60,0,86,10]];R.b.orte[2].flaeche=[[60,10,86,100]];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'Flächen, die sich nur berühren, überdecken sich nicht');
+});
+test('prüfen: eine flaeche, die nur zum Teil unter einem anderen Tippkreis liegt, ist gültig; eine, die ganz darunter liegt, nicht',()=>{
+  const R=welt();R.b.orte.push({id:'stein',art:'ansehen',x:90,y:50,cap:'Stein',lines:['E|Ein Stein.']});
+  R.b.orte[3].flaeche=[[85,45,100,55]];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'rechts bleibt ein Rand frei');
+  R.b.orte[3].flaeche=[[85,45,96,55]]; // die fernste Ecke (96,55) liegt 7,8 vom Stein entfernt
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'b.tor: die flaeche liegt ganz unter den Tippkreisen anderer Orte');
+});
+test('Suchlauf: eine flaeche ändert nichts an Zuständen und wirksamen Flaggen',()=>{
+  const R=welt();R.b.orte[3].flaeche=[[60,0,160,100]];
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).zustaende,PRUEFUNG.loesbar(welt(),KOMBI,START,ziel).zustaende);
+  assert.deepEqual([...PRUEFUNG.wirksameFlaggen(R)],[...PRUEFUNG.wirksameFlaggen(welt())]);
+});
+/* Eine Kombination mit flagge (K18): die Flagge ist bekannt, der Suchlauf setzt sie beim Kombinieren */
+test('prüfen: die flagge einer Kombination ist bekannt und darf in einer Bedingung stehen; ohne die Kombination ist sie unbekannt',()=>{
+  const R=welt();R.b.orte[3].braucht=['offen','ganz'];
+  const K=kopie(KOMBI);K[0].flagge='ganz';
+  assert.deepEqual(PRUEFUNG.pruefen(R,K,START),[]);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'b.tor: unbekannte Flagge ganz');
+});
+test('Suchlauf: ein Tor, das die flagge einer Kombination braucht, öffnet sich erst nach dem Kombinieren; wirksam ist sie nur durch die Bedingung',()=>{
+  const R=welt();R.b.orte[3].braucht=['offen','ganz'];
+  const K=kopie(KOMBI);K[0].flagge='ganz';
+  const r=PRUEFUNG.loesbar(R,K,START,z=>z.raum==='a'&&z.flaggen.ganz===true&&z.flaggen.offen===true&&z.tasche.includes('zauberstein'));
+  assert.equal(r.loesbar,true);assert.deepEqual(r.nie,[]);
+  assert.ok(PRUEFUNG.wirksameFlaggen(R).has('ganz'));
+  const ohne=PRUEFUNG.loesbar(R,KOMBI,START,z=>z.raum==='a'&&z.tasche.includes('zauberstein'));
+  assert.deepEqual(ohne.nie,['b.tor'],'ohne flagge an der Kombination bleibt das Tor zu');
+  assert.ok(!PRUEFUNG.wirksameFlaggen(welt()).has('ganz'),'eine flagge, die keine Bedingung liest, ist nicht wirksam');
+});
+test('prüfen: ohneAufwand an einer Kombination ist mit true und false gültig',()=>{
+  for(const w of[true,false]){const K=kopie(KOMBI);K[0].ohneAufwand=w;assert.deepEqual(PRUEFUNG.pruefen(welt(),K,START),[],String(w))}
+});
+test('prüfen: ein Gesprächsknoten darf einen verweis tragen, auch wenn kein Rätsel sein Wissen klärt; eine Reaktion nicht',()=>{
+  const R=gespraechsWelt();delete R.b.orte.find(o=>o.id==='raetsel').klaert;
+  const f=PRUEFUNG.pruefen(R,KOMBI,START);
+  assert.ok(!f.some(m=>m.includes('Knoten buch')),f.join('\n'));
+  const Z=gespraechsWelt();Z.b.orte.push({id:'frau',art:'ansehen',x:1,y:1,cap:'Frau',reaktionen:[{id:'r',wissen:'hoffmann',lines:['T|a'],verweis:['T|b']}]});
+  delete Z.b.orte.find(o=>o.id==='raetsel').klaert;
+  hat(PRUEFUNG.pruefen(Z,KOMBI,START),'b.frau: Reaktion r: verweis, aber kein Rätsel mit klaert hoffmann');
+});
+
+/* K19: Antworten auf den Stadtplan im Innenraum (KARTE_DRINNEN) */
+test('prüfen: ein gültiger Vorrat für den Stadtplan drinnen ergibt keine Fehler, texteDrinnen sammelt die Sätze ohne Kürzel',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{drinnen:['E|Geh erst hinaus.','P|Draußen!']}),[]);
+  assert.deepEqual(PRUEFUNG.texteDrinnen(['E|Geh erst hinaus.','P|Draußen!']),['Geh erst hinaus.','Draußen!']);
+  assert.deepEqual(PRUEFUNG.texteDrinnen(undefined),[]);
+});
+const DRINNENFAELLE=[
+ ['keine Liste','E|Hm.','Stadtplan drinnen: muss eine nichtleere Liste von Zeilen sein'],
+ ['leere Liste',[],'Stadtplan drinnen: muss eine nichtleere Liste von Zeilen sein'],
+ ['Zeile ohne Sprecher',['E|Hm.','Hm.'],'Stadtplan drinnen: Zeile ohne gültigen Sprecher: Hm.'],
+ ['fremder Sprecher',['E|Hm.','T|Geh hinaus.'],'Stadtplan drinnen: nur Erzählerin und Pip: T|Geh hinaus.'],
+ ['nur Pip',['P|Hm.'],'Stadtplan drinnen: braucht einen Satz der Erzählerin (vor pip_da)'],
+];
+for(const[wer,V,meldung]of DRINNENFAELLE)test('prüfen: Stadtplan drinnen, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{drinnen:V}),meldung)});
+
+/* K19c: Maßstab je Raum für die Figuren */
+test('prüfen: massstab ist optional, die Grenzen 0.6 und 2.2 sind gültig',()=>{
+  for(const m of[undefined,0.6,1,1.45,2.2]){const R=welt();if(m!==undefined)R.a.massstab=m;assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],String(m))}
+});
+
+/* ---- K20 Teil A: Prüfung von leitet, benennen, nennt, immer, spielt, klang; Suchlauf am Pult ---- */
+const{katPult,pultWelt}=require('./beispielwelt.js');
+const pultIn=R=>R.b.orte.find(o=>o.id==='pult'),klavierIn=R=>R.b.orte.find(o=>o.id==='klavier');
+test('prüfen: die Pult-Welt ist gültig',()=>{assert.deepEqual(PRUEFUNG.pruefen(pultWelt(),KOMBI,START,{katalog:katPult()}),[])});
+const PULTFAELLE=[
+ ['leitet ohne Knoten',(R,E)=>{delete pultIn(R).leitet.knoten},'b.pult: leitet braucht ort und knoten'],
+ ['leitet als Text',(R,E)=>{pultIn(R).leitet='tsch'},'b.pult: leitet braucht ort und knoten'],
+ ['leitet mit wenn als Text',(R,E)=>{pultIn(R).leitet.wenn='ganz'},'b.pult: leitet: wenn muss eine Liste von Flaggen sein'],
+ ['leitet zu unbekanntem Ort',(R,E)=>{pultIn(R).leitet.ort='niemand'},'b.pult: leitet nennt unbekannten Ort niemand'],
+ ['leitet zu einem Ort ohne Gespräch',(R,E)=>{pultIn(R).leitet.ort='hans'},'b.pult: leitet führt zu hans, das ist kein Gespräch'],
+ ['leitet zu unbekanntem Knoten',(R,E)=>{pultIn(R).leitet.knoten='weg'},'b.pult: leitet nennt unbekannten Knoten tsch.weg'],
+ ['leitet auf sich selbst',(R,E)=>{pultIn(R).leitet.ort='pult'},'b.pult: leitet führt zu pult, das ist kein Gespräch'],
+ ['leitet mit unbekannter Flagge',(R,E)=>{pultIn(R).leitet.nicht=['nirgends']},'b.pult: unbekannte Flagge nirgends'],
+ ['benennen ohne summen',(R,E)=>{delete pultIn(R).raetsel.summen},'b.pult: benennen braucht summen, vorspielen und frage (Listen von Zeilen)'],
+ ['benennen ohne nochmal-Text',(R,E)=>{pultIn(R).raetsel.nochmal.text=''},'b.pult: benennen braucht nochmal und spaeter mit text und lines'],
+ ['benennen ohne spaeter',(R,E)=>{delete pultIn(R).raetsel.spaeter},'b.pult: benennen braucht nochmal und spaeter mit text und lines'],
+ ['benennen mit falscher Zeile',(R,E)=>{pultIn(R).raetsel.frage=['Wie heißt es?']},'b.pult: Zeile ohne gültigen Sprecher: Wie heißt es?'],
+ ['benennen mit Vergleich ohne Zeilen',(R,E)=>{pultIn(R).raetsel.vergleich.marsch=[]},'b.pult: benennen: vergleich marsch braucht Zeilen'],
+ ['benennen mit nachhoeren als Text',(R,E)=>{pultIn(R).raetsel.nachhoeren='ja'},'b.pult: nachhoeren muss true oder false sein'],
+ ['benennen mit unbekannter Melodie',(R,E)=>{pultIn(R).raetsel.benennen='trepak'},'b.pult: Rätsel benennen: unbekannte Melodie trepak'],
+ ['benennen ohne Ort, der den Namen nennt',(R,E)=>{R.a.orte.find(o=>o.id==='h_walzer').nennt=false},'b.pult: Rätsel benennen: kein Ort nennt walzer'],
+ ['Vergleich mit der Lösung',(R,E)=>{pultIn(R).raetsel.vergleich.walzer=['T|x']},'b.pult: Rätsel benennen: vergleich nennt die Lösung walzer'],
+ ['Vergleich mit unbekannter Melodie',(R,E)=>{pultIn(R).raetsel.vergleich.trepak=['T|x']},'b.pult: Rätsel benennen: vergleich nennt unbekannte Melodie trepak'],
+ ['benennen mit unbekanntem Wissen',(R,E)=>{pultIn(R).raetsel.wissen='nix'},'b.pult: unbekanntes Wissen nix'],
+ ['benennen ohne Katalog',(R,E)=>{E.katalog=undefined},'b.pult: Rätsel benennen: kein Katalog übergeben'],
+ ['nennt als Text',(R,E)=>{R.a.orte.find(o=>o.id==='h_marsch').nennt='ja'},'a.h_marsch: nennt muss true oder false sein'],
+ ['nennt an einem Ort, der nicht hört',(R,E)=>{R.a.orte[0].nennt=true},'a.dose: nennt nur bei hoeren'],
+ ['immer als Text',(R,E)=>{klavierIn(R).reaktionen[0].immer='ja'},'b.klavier: Reaktion nochmal: immer muss true oder false sein'],
+ ['spielt unbekannt',(R,E)=>{klavierIn(R).reaktionen[0].spielt='trepak'},'b.klavier: Reaktion nochmal: spielt nennt unbekannte Melodie trepak'],
+ ['klang als Text',(R,E)=>{E.katalog.melodien.marsch.klang='x.mp3'},'Katalog: Melodie marsch: klang muss ein Objekt sein'],
+ ['klang mit fremder Fassung',(R,E)=>{E.katalog.melodien.marsch.klang.trommel='audio/stuecke/x.mp3'},'Katalog: Melodie marsch: klang trommel ist keine Fassung'],
+ ['klang außerhalb von audio/stuecke',(R,E)=>{E.katalog.melodien.marsch.klang.klavier='audio/nk/marsch.mp3'},'Katalog: Melodie marsch: klang klavier muss unter audio/stuecke/ liegen und auf .mp3 enden'],
+];
+for(const[wer,aendere,meldung]of PULTFAELLE)test('prüfen: '+wer,()=>{const R=pultWelt(),E={katalog:katPult()};aendere(R,E);hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+test('wirksameFlaggen: leitet (wenn, nicht) und der Name der Lösung eines Rätsels benennen zählen zum Zustand',()=>{
+  const w=PRUEFUNG.wirksameFlaggen(pultWelt());
+  for(const f of['ganz','gezeigt','kennt:walzer','benannt'])assert.ok(w.has(f),f);
+  assert.ok(!w.has('kennt:marsch')&&!w.has('kennt:polka'),'falsche Namen ändern nichts');
+  const R=pultWelt();pultIn(R).leitet.nicht=['gezeigt','nur_leitet'];
+  assert.ok(PRUEFUNG.wirksameFlaggen(R).has('nur_leitet'),'eine Flagge, die nur leitet liest, zählt auch');
+});
+test('Suchlauf: Pult über das Gespräch oder die Umleitung, die Lösung braucht genau den Ort, der den Namen nennt',()=>{
+  const ganz=R=>{R.a.orte[0].flagge='ganz';return R}; // die Dose gibt hier auch das ganze Blatt
+  const ziel=z=>z.blaetter.includes('p1');
+  const r=PRUEFUNG.loesbar(ganz(pultWelt()),KOMBI,START,ziel);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+  const ohneWalzer=ganz(pultWelt());ohneWalzer.a.orte=ohneWalzer.a.orte.filter(o=>o.id!=='h_walzer');
+  assert.equal(PRUEFUNG.loesbar(ohneWalzer,KOMBI,START,ziel).loesbar,false,'ohne den Ort mit dem Namen');
+  const nurWalzer=ganz(pultWelt());nurWalzer.a.orte=nurWalzer.a.orte.filter(o=>!['h_marsch','h_polka'].includes(o.id));
+  assert.equal(PRUEFUNG.loesbar(nurWalzer,KOMBI,START,ziel).loesbar,true,'die anderen Hören-Orte sind nicht nötig');
+  const nurUmleitung=ganz(pultWelt());nurUmleitung.b.orte.find(o=>o.id==='tsch').knoten.hallo.optionen.shift();
+  assert.equal(PRUEFUNG.loesbar(nurUmleitung,KOMBI,START,ziel).loesbar,true,'auch nur über die Umleitung am Pult');
+});
+
+/* ---- K20 Teil B: Stücke eines Blatts und Gegenstände zum Ansehen ---- */
+const{KOMBI_STUECKE,gegenstaende}=require('./beispielwelt.js');
+const stueckWelt=()=>{const R=pultWelt();for(const[i,g]of['st1','st2','st3'].entries())R.a.orte.push({id:'f'+i,art:'gegenstand',x:5,y:5,cap:'F',gibt:g,lines:['E|Ein Stück.']});return R};
+const stE=(mehr={})=>({katalog:katPult(),gegenstaende:gegenstaende(),...mehr});
+test('prüfen: ein Blatt aus Stücken und gültige Gegenstände ergeben keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(stueckWelt(),[...KOMBI,...kopie(KOMBI_STUECKE)],START,stE()),[]);
+});
+const STUECKFAELLE=[
+ ['Blatt ohne id',K=>{delete K[1].id},'Kombination st1+st2+st3: Blatt braucht id, ergibt und melodie'],
+ ['nur ein Stück',K=>{K[1].stuecke=K[1].stuecke.slice(0,1)},'Kombination bx: stuecke braucht zwei bis vier Stücke'],
+ ['fünf Stücke',K=>{for(let i=4;i<=5;i++)K[1].stuecke.push({gegenstand:'st'+i,takte:[2,2]})},'Kombination bx: stuecke braucht zwei bis vier Stücke'],
+ ['Stück doppelt',K=>{K[1].stuecke[1].gegenstand='st1'},'Kombination bx: Stück st1 doppelt'],
+ ['Takte verkehrt',K=>{K[1].stuecke[1].takte=[3,2]},'Kombination bx: Stück st2: takte muss [von,bis] mit 1 ≤ von ≤ bis sein'],
+ ['Takte mit Lücke',K=>{K[1].stuecke[2].takte=[4,4]},'Kombination bx: Stück st3 beginnt nicht mit Takt 3'],
+ ['erstes Stück ohne Schlüssel',K=>{delete K[1].stuecke[0].schluessel},'Kombination bx: das erste Stück braucht schluessel und taktangabe'],
+ ['letztes Stück ohne Schlussstrich',K=>{delete K[1].stuecke[2].schluss},'Kombination bx: das letzte Stück braucht schluss'],
+ ['Schlüssel in der Mitte',K=>{K[1].stuecke[1].schluessel=true},'Kombination bx: Stück st2: schluessel, taktangabe und schluss nur am ersten beziehungsweise letzten Stück'],
+ ['schluss als Text',K=>{K[1].stuecke[2].schluss='ja'},'Kombination bx: Stück st3: schluss muss true oder false sein'],
+ ['Stück unbekannt',K=>{K[1].stuecke[2].gegenstand='nix'},'Kombination bx: unbekannter Gegenstand nix'],
+ ['Melodie unbekannt',K=>{K[1].melodie='trepak'},'Kombination bx: unbekannte Melodie trepak'],
+ ['Takte passen nicht zur Melodie',K=>{K[1].stuecke[2].takte=[3,4]},'Kombination bx: die Stücke enden mit Takt 4, die Melodie walzer hat 3 Takte'],
+ ['a und b neben stuecke',K=>{K[1].a='st1'},'Kombination bx: entweder a und b oder stuecke'],
+];
+for(const[wer,aendere,meldung]of STUECKFAELLE)test('prüfen: Stücke, '+wer,()=>{
+  const K=[...kopie(KOMBI),...kopie(KOMBI_STUECKE)];aendere(K);hat(PRUEFUNG.pruefen(stueckWelt(),K,START,stE()),meldung)});
+const GEGENSTANDFAELLE=[
+ ['kein Objekt',G=>{G.st1='x'},'Gegenstand st1: kein Objekt'],
+ ['ohne Namen',G=>{G.st1.name=''},'Gegenstand st1: name und e fehlen'],
+ ['ansehen mit drei Zeilen',G=>{G.st1.ansehen=['E|a','E|b','E|c']},'Gegenstand st1: ansehen braucht ein bis zwei Zeilen'],
+ ['ansehen mit Tschaikowski',G=>{G.st1.ansehen=['T|Hallo.']},'Gegenstand st1: ansehen spricht nur Erzählerin oder Pip: T|Hallo.'],
+ ['ansehen ohne Sprecher',G=>{G.st1.ansehen=['Hallo.']},'Gegenstand st1: Zeile ohne gültigen Sprecher: Hallo.'],
+ ['Stück ohne ansehen',G=>{delete G.st2.ansehen},'Gegenstand st2: ein Stück oder Blatt braucht ansehen'],
+ ['summen mit wenn als Text',G=>{G.blatt_ganz_x.summen={wenn:'gezeigt'}},'Gegenstand blatt_ganz_x: summen: wenn muss eine Liste von Flaggen sein'],
+ ['summen an einem Gegenstand ohne Noten',G=>{G.schluessel.summen={wenn:['gezeigt']}},'Gegenstand schluessel: summen nur an einem ganzen Blatt'],
+ ['Gegenstand fehlt',G=>{delete G.st3},'Gegenstand st3 fehlt'],
+];
+for(const[wer,aendere,meldung]of GEGENSTANDFAELLE)test('prüfen: Gegenstände, '+wer,()=>{
+  const E=stE();aendere(E.gegenstaende);hat(PRUEFUNG.pruefen(stueckWelt(),[...KOMBI,...kopie(KOMBI_STUECKE)],START,E),meldung)});
+test('texteGegenstaende: die gesprochenen Sätze der Ansichten ohne Kürzel',()=>{
+  assert.deepEqual(PRUEFUNG.texteGegenstaende(gegenstaende()),['Vorn ein Schlüssel.','Ein Stück.','Ein Doppelstrich.','Ganz.','Schön!','Ein Schlüssel.']);
+  assert.deepEqual(PRUEFUNG.texteGegenstaende(undefined),[]);
+});
+test('Suchlauf: Zusammensetzen ist ein Zug; ohne ein Stück bleibt das Blatt unerreichbar',()=>{
+  const K=[...KOMBI,...kopie(KOMBI_STUECKE)],ziel=z=>z.flaggen.ganz_x===true;
+  assert.equal(PRUEFUNG.loesbar(stueckWelt(),K,START,ziel).loesbar,true);
+  const R=stueckWelt();R.a.orte=R.a.orte.filter(o=>o.id!=='f2');
+  assert.equal(PRUEFUNG.loesbar(R,K,START,ziel).loesbar,false);
+  assert.ok(PRUEFUNG.wirksameFlaggen(stueckWelt()).has('gezeigt'),'die Flaggen des Gesprächs bleiben');
+});
+
+/* ---- K21: geführte Gespräche ---- */
+const fuehrWelt=()=>{const R=pultWelt();R.b.orte.find(o=>o.id==='tsch').gefuehrt=true;return R};
+test('prüfen: ein geführtes Gespräch, aus dem jeder Knoten zu einem Ende führt, ist gültig',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(fuehrWelt(),KOMBI,START,{katalog:katPult()}),[]);
+});
+const FUEHRFAELLE=[
+ ['gefuehrt als Text',R=>{R.b.orte.find(o=>o.id==='tsch').gefuehrt='ja'},'b.tsch: gefuehrt muss true oder false sein'],
+ ['gefuehrt an einem Ort ohne Gespräch',R=>{R.b.orte.find(o=>o.id==='hans').gefuehrt=true},'b.hans: gefuehrt nur bei gespraech'],
+ ['Kreis ohne Ende',R=>{const k=R.b.orte.find(o=>o.id==='tsch').knoten;k.fund.optionen=[{text:'Zurück.',setzt:['gezeigt'],weiter:'hallo'}];k.hallo.optionen=[{text:'Weiter.',weiter:'fund'}]},'b.tsch: geführtes Gespräch: Knoten fund führt zu keinem Ende'],
+ ['Ende nur unter einer Bedingung',R=>{const k=R.b.orte.find(o=>o.id==='tsch').knoten;k.fund.optionen=[{text:'Ja.',braucht:['ganz'],setzt:['gezeigt'],ende:true},{text:'Zurück.',weiter:'fund'}]},'b.tsch: geführtes Gespräch: Knoten fund führt zu keinem Ende'],
+];
+for(const[wer,aendere,meldung]of FUEHRFAELLE)test('prüfen: '+wer,()=>{const R=fuehrWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
+test('prüfen: ein ungeführtes Gespräch darf Knoten ohne Ende haben (Beenden geht immer)',()=>{
+  const R=pultWelt(),k=R.b.orte.find(o=>o.id==='tsch').knoten;k.fund.optionen=[{text:'Noch einmal.',setzt:['gezeigt'],weiter:'fund'}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),[]);
 });

@@ -1,7 +1,7 @@
 # AGENTS.md
 
 ## Was das hier ist
-Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für den Musikunterricht der 4. Klasse in Bayern. Statische Seite ohne Build, ausgeliefert von GitHub Pages (Branch `main`). Keine fremden Anfragen, kein Tracking. Es ist keine Bibliothek und keine App mit Server. Stand: Umbau von der Kapitelliste zum Adventure („Spielwelt"), Prototyp in Arbeit.
+Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für den Musikunterricht der 4. Klasse in Bayern. Statische Seite ohne Build, ausgeliefert von GitHub Pages (Branch `main`). Keine fremden Anfragen, kein Tracking. Es ist keine Bibliothek und keine App mit Server. Stand: Umbau von der Kapitelliste zum Adventure („Spielwelt“). Der Prototyp ist gebaut und in `main`, nach dem ersten Test wird der Entwurf überarbeitet (`STATUS.md`, „Offen“).
 
 ## Jede Sitzung beginnt hier
 1. `STATUS.md` (Karte, Befehle, Offenes), dann `ROADMAP.md`, dann `docs/arbeit/<dein Strang>.md`.

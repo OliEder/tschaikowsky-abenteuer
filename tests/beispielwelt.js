@@ -12,3 +12,35 @@ const welt=()=>({
 const KOMBI=[{a:'stein',b:'schluessel',ergibt:'zauberstein',lines:['E|Zusammen.'],hinweise:['P|k1','P|k2','P|k3']}];
 const START={raum:'a',eingang:'start'};
 module.exports={welt,KOMBI,START};
+/* K20: Welt mit Notenpult (Rätselart benennen), Umleitung ins Gespräch (leitet), Hören-Orten, die den Namen nennen, und Klavier mit immer-Reaktionen */
+const katPult=()=>({
+ melodien:{
+  marsch:{name:'Marsch',fundort:'vom Markt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2],['e5',2],['g5',2],['e5',2]],aehnlich:[],klang:{klavier:'audio/stuecke/marsch/marsch-klavier.mp3'}},
+  walzer:{name:'Blumenwalzer',fundort:'aus der Spieluhr',ausschnitt:'nk/walzer',summen:'mel/walzer-summen',takt:'3/4',noten:[['g4',2],['a4',2],['b4',2],['d5',6],['c5',6]],aehnlich:[],klang:{summen:'audio/stuecke/walzer/walzer-summen.mp3',klavier:'audio/stuecke/walzer/walzer-klavier.mp3'}},
+  polka:{name:'Polka',fundort:'vom Hof',ausschnitt:'nk/polka',summen:'mel/polka-summen',takt:'2/4',noten:[['c5',2],['d5',2],['e5',2],['c5',2]],aehnlich:[]}},
+ wissen:{w:{text:'Auf dem Blatt steht der Walzer.'}},fragen:[]});
+const pultWelt=()=>{
+ const R=welt();R.a.orte[0].flagge='ganz'; // die Dose gibt hier auch das ganze Blatt
+ for(const m of['marsch','walzer','polka'])R.a.orte.push({id:'h_'+m,art:'hoeren',x:1,y:1,cap:m,melodie:m,nennt:true,lines:['E|Musik: '+m+'.']});
+ R.b.orte.push(
+  {id:'tsch',art:'gespraech',x:20,y:80,cap:'T',start:[{knoten:'hallo'}],knoten:{
+   hallo:{lines:['T|Hallo.'],optionen:[{text:'Fund!',braucht:['ganz'],nicht:['gezeigt'],weiter:'fund'},{text:'Tschüs.',ende:true}]},
+   fund:{lines:['T|Leg es aufs Pult.'],optionen:[{text:'Gern!',setzt:['gezeigt'],ende:true}]}}},
+  {id:'pult',art:'raetsel',x:30,y:20,cap:'Pult',braucht:['gezeigt'],blatt:'p1',flagge:'benannt',sperrgrund:'E|Auf das Pult gehört ein ganzes Blatt.',
+   leitet:{wenn:['ganz'],nicht:['gezeigt'],ort:'tsch',knoten:'fund'},
+   raetsel:{benennen:'walzer',nachhoeren:true,wissen:'w',summen:['T|Summ.'],vorspielen:['T|Hör zu.'],frage:['T|Wie heißt es?'],
+    nochmal:{text:'Noch einmal.',lines:['T|Gern.']},spaeter:{text:'Weiß nicht.',lines:['T|Hör dich um.']},vergleich:{marsch:['T|Das war der Marsch.']},falsch:['T|Das klingt anders.']},
+   nach:['T|Richtig!'],hinweise:['P|p1','P|p2','P|p3']},
+  {id:'klavier',art:'ansehen',x:40,y:80,cap:'Klavier',reaktionen:[
+   {id:'nochmal',wenn:['benannt'],immer:true,spielt:'walzer',lines:['T|Noch einmal!']},
+   {id:'pult',nicht:['benannt'],immer:true,lines:['T|Leg dein Blatt aufs Pult.']}]});
+ return R};
+module.exports.katPult=katPult;module.exports.pultWelt=pultWelt;
+/* K20 Teil B: ein Blatt aus drei Stücken (Kombination mit stuecke) und Gegenstände zum Ansehen. Melodie walzer aus katPult: 3/4, drei Takte. */
+const KOMBI_STUECKE=[{id:'bx',ergibt:'blatt_ganz_x',flagge:'ganz_x',melodie:'walzer',lines:['E|Passt!'],hinweise:['P|s1','P|s2','P|s3'],ohneAufwand:true,
+ stuecke:[{gegenstand:'st1',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'st2',takte:[2,2]},{gegenstand:'st3',takte:[3,3],schluss:true}]}];
+const gegenstaende=()=>({
+ st1:{name:'Stück eins',e:'📄',ansehen:['E|Vorn ein Schlüssel.']},st2:{name:'Stück zwei',e:'📄',ansehen:['E|Ein Stück.']},st3:{name:'Stück drei',e:'📄',ansehen:['E|Ein Doppelstrich.']},
+ blatt_ganz_x:{name:'Ganzes Blatt',e:'📜',ansehen:['E|Ganz.','P|Schön!'],summen:{wenn:['gezeigt']}},
+ schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein Schlüssel.']},plan:{name:'Plan',e:'🗺️'}});
+module.exports.KOMBI_STUECKE=KOMBI_STUECKE;module.exports.gegenstaende=gegenstaende;

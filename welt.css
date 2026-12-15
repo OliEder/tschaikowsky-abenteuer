@@ -7,17 +7,24 @@
 .slot{min-width:48px;min-height:48px}
 .pipbtn{position:absolute;right:8px;top:8px;z-index:3;width:56px;height:56px;padding:2px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
 .pipbtn img{width:100%;height:100%;object-fit:contain;object-position:center top}
-.kartesvg{width:min(100%,calc((100vh - 160px)*1.6));height:auto;display:block;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
-.kartesvg .kpfad{fill:none;stroke:#fff;stroke-width:1.2;stroke-dasharray:2.5 2.5;opacity:.8}
-.kartesvg .pin circle{fill:#f2c14e;stroke:#101a3a;stroke-width:.9}
-.kartesvg .pin.ziel circle{fill:#4cc38a}
-.kartesvg .pin text{font-size:5px;fill:#fff;stroke:#101a3a;stroke-width:1px;paint-order:stroke;font-weight:700}
+.kartesvg{width:min(100%,calc((100vh - 190px)*1.6));width:min(100%,calc((100dvh - 190px)*1.6));height:auto;display:block;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
+.kartesvg .kunter{fill:none;stroke:#101a3a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.kartesvg .kpfad{fill:none;stroke:#fff;stroke-width:1.1;stroke-dasharray:.1 2.4;stroke-linecap:round;stroke-linejoin:round}
+.kartesvg .pin{cursor:pointer}
+.kartesvg .pin .treffer{fill:transparent}
+.kartesvg .pin .punkt{fill:#f2c14e;stroke:#101a3a;stroke-width:.9}
+.kartesvg .pin.hier .punkt{fill:#4cc38a}
+.kartesvg .pin text{font-size:5px;fill:#fff;stroke:#101a3a;stroke-width:1.4px;paint-order:stroke;stroke-linejoin:round;font-weight:700}
 .kartesvg #kmarke circle{fill:#fff;stroke:#101a3a;stroke-width:.9}
+.ov2.karte .mbox{max-width:860px}
+.ov2.karte .kfuss{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center;margin-top:8px}
+.ov2.karte .ziele{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.ov2.karte .btn.sm{margin:0;min-height:44px}
 @media (prefers-reduced-motion:reduce){.welt #stage{transition:none}}
 /* Rätsel: Leiste und Pip weichen der Frage, ein Knopf führt zurück in den Raum (wie #skip in index.html, nur breiter) */
 .world.raetsel #inv,.world.raetsel #pip{display:none}
 .play #zurueck{position:absolute;top:6px;right:8px;margin:0}
-.play #p:has(#zurueck)>.q{padding-right:220px;min-height:40px}
+.play #p:has(#zurueck)>.q{padding-right:278px;min-height:40px}
 .play #p:has(#nx) #zurueck{display:none}
 /* Fokusring auf hellem Hintergrund: weiß mit dunklem Schatten. Die zweite Auswahl schlägt die pulsierende goldene Umrandung in index.html. */
 .welt .sp:focus-visible .halo,.welt .sp:not(.done):not(.lock):not(.opt):focus-visible .halo{stroke:#fff;stroke-width:1.6;stroke-dasharray:none;filter:drop-shadow(0 0 1.2px #000)}
@@ -26,6 +33,291 @@
   .welt .keys{grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
   .welt .keys .opt{min-height:40px;padding:2px 4px;font-size:20px}
   .welt .lockd{font-size:26px;padding:2px 8px}
-  .play.welt #p:has(#zurueck)>.q{font-size:16px;margin:0 0 4px;padding-right:185px;min-height:36px}
-  .welt #zurueck{min-height:36px;padding:4px 10px;font-size:15px}
+  .play.welt #p:has(#zurueck)>.q{font-size:16px;margin:0 0 4px;padding-right:243px;min-height:36px}
+  .welt #zurueck{min-height:44px;padding:4px 10px;font-size:15px}
 }
+.sp2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.sp2 .btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:140px}.sp2 img{width:110px;height:110px;object-fit:contain}
+/* Niedriges Querformat: Die Karte nimmt die Höhe, Ziele und Zurück stehen eng darunter */
+@media (max-height:480px){
+  .ov2.karte{padding:6px}
+  .ov2.karte .mbox{padding:6px 10px}
+  .ov2.karte .mbox .q{margin:0 0 4px;font-size:16px}
+  .ov2.karte .kartesvg{width:min(100%,calc((100vh - 128px)*1.6));width:min(100%,calc((100dvh - 128px)*1.6))}
+  .ov2.karte .kfuss{margin-top:6px}
+  .ov2.karte .btn.sm{min-height:44px;padding:4px 10px;font-size:15px}
+  /* Titel, Notizbuch und Zurück in einer Zeile über der Karte, die Ziele darunter */
+  .ov2.karte .mbox{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;align-items:center}
+  .ov2.karte .kfuss{display:contents}
+  .ov2.karte .mbox>.q{grid-column:1;grid-row:1}
+  .ov2.karte #knb{grid-column:2;grid-row:1}
+  .ov2.karte #kzu{grid-column:3;grid-row:1}
+  .ov2.karte .kartesvg{grid-column:1/-1;grid-row:2}
+  .ov2.karte .ziele{grid-column:1/-1;grid-row:3;margin-top:4px}
+}
+.spielerwahl:focus{outline:none}
+/* „Notiert“-Hinweis und Notizbuch-Knopf */
+#notizen{position:absolute;left:0;right:0;top:10px;z-index:4;display:flex;justify-content:center;pointer-events:none} /* feste Live-Region, nur ein Hinweis zurzeit */
+.welt .notiz{max-width:80%;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:15px;text-align:center}
+.welt .notiz b{display:block}
+.welt .notiz.gross{font-size:18px;padding:10px 16px;box-shadow:0 0 0 4px #f2c14e66}
+.nbbtn{position:absolute;right:72px;top:8px;z-index:3;width:56px;height:56px;border-radius:50%;background:var(--card);border:2px solid var(--gold);font-size:26px;padding:0}
+.nbbtn.puls{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
+@media (prefers-reduced-motion:no-preference){.nbbtn.puls{animation:nbpuls .8s ease-in-out infinite alternate}@keyframes nbpuls{to{transform:scale(1.12)}}}
+/* Notizbuch */
+.ov2.notizbuch .mbox{max-width:760px}
+.notizbuch .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.notizbuch .kopf .q{margin:0}
+.notizbuch .btn.sm{margin:0;min-height:44px}
+.notizbuch .reiter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.notizbuch .nbinhalt{max-height:min(60vh,calc(100vh - 190px));max-height:min(60dvh,calc(100dvh - 190px));overflow:auto;margin:8px 0 0;position:relative;
+  /* Verlaufsschatten oben und unten zeigen, dass es weitergeht (verschwinden am Rand), dazu eine immer sichtbare Rollleiste */
+  background:linear-gradient(var(--card) 30%,#0000) 0 0/100% 28px no-repeat local,linear-gradient(#0000,var(--card) 70%) 0 100%/100% 28px no-repeat local,
+    radial-gradient(farthest-side at 50% 0,#0008,#0000) 0 0/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,#0008,#0000) 0 100%/100% 10px no-repeat scroll;
+  scrollbar-color:var(--gold) #0004;scrollbar-width:auto}
+.notizbuch .nbinhalt::-webkit-scrollbar{width:12px}
+.notizbuch .nbinhalt::-webkit-scrollbar-track{background:#0004;border-radius:6px}
+.notizbuch .nbinhalt::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px;border:2px solid #0004}
+.notizbuch .nbinhalt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.notizbuch .mel{border-bottom:1px solid #fff3;padding:8px 0}
+.notizbuch .mel .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.notizbuch .mel .row2{justify-content:flex-start}
+.notizbuch svg.noten{height:90px;width:auto;max-width:100%;display:block;background:#fff;border-radius:8px;margin:6px 0} /* feste Höhe: Noten sind bei jedem Stück gleich groß */
+.noten .ls,.noten .hl,.noten .st,.noten .fl{stroke:#222;stroke-width:.35;fill:none}
+.noten .n{fill:#222}.noten .n.offen{fill:none;stroke:#222;stroke-width:.5}
+.noten .tk{font-size:6px;font-weight:700;fill:#222}.noten .vz{font-size:6px;fill:#222}.noten .pk{fill:#222}
+.notizbuch .gel{padding-left:20px}.notizbuch .gel li{margin:6px 0}
+.notizbuch:focus{outline:none}
+/* Im Rätsel bleibt der Notizbuch-Knopf oben rechts, der Zurück-Knopf rückt links daneben (Frage und Platz dafür: 220 + 58 px) */
+.world.raetsel #zurueck{right:66px}
+.world.raetsel .nbbtn{right:8px}
+/* Gespräche: Antworten als große Knöpfe am unteren Rand, wie die Sprechblasen */
+.welt .antw{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.welt .antw .opt{text-align:left;min-height:44px;font-size:17px}
+/* Leere Live-Regionen bleiben im Dokument (display:none oder visibility:hidden nähmen sie aus dem Baum für Vorlesegeräte, neuer Inhalt würde unzuverlässig vorgelesen), nehmen aber keinen Platz und fangen keine Klicks */
+.welt .du:empty{display:block;height:0;margin:0;padding:0;border:0;overflow:hidden;opacity:0;pointer-events:none}
+.play.welt[data-mode=task] #p:empty{display:block;inset:auto;width:0;height:0;margin:0;padding:0;border:0;overflow:hidden;opacity:0;pointer-events:none}
+.welt .du{font-style:italic;padding:10px 12px;border-left:4px solid var(--gold);background:#ffffff14;border-radius:8px}
+.play.welt[data-mode=task] #p.gesp{inset:auto auto 8px 50%;transform:translateX(-50%);width:min(760px,96%);max-height:70%}
+.welt #p.gesp .btn.sm{margin:4px 0 0;min-height:44px}
+/* Niedriges Querformat: Notizbuch und Antworten sparen Platz */
+@media (max-height:480px){
+  .ov2.notizbuch{padding:6px}
+  .ov2.notizbuch .mbox{padding:6px 10px}
+  /* Kopf und Reiter in einer Zeile, der Titel entfällt (das Fenster heißt „Notizbuch“): mehr Platz für den Inhalt */
+  /* „Schließen“ steht links vor den Reitern, wie im DOM (so stimmt die Tab-Reihenfolge mit dem Bild überein) und liegt nicht unter dem Notizbuch-Knopf der Karte (#knb) */
+  .notizbuch .mbox{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
+  .notizbuch .kopf{display:contents}
+  .notizbuch .kopf .q{display:none}
+  .notizbuch #nbzu{grid-column:1;grid-row:1}
+  .notizbuch .reiter{margin:0;grid-column:2;grid-row:1;flex-wrap:nowrap}
+  .notizbuch .nbinhalt{grid-column:1/-1;grid-row:2;max-height:calc(100vh - 102px);max-height:calc(100dvh - 102px);margin-top:6px}
+  .notizbuch .mel{padding:4px 0}
+  .welt .antw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .welt .antw{margin:0}
+  .welt .antw .opt{font-size:14px;line-height:1.2;padding:4px 8px}
+  .play.welt[data-mode=task] #p.gesp{padding:8px 10px}
+}
+/* Rätsel „Welches Stück passt?“: links das Blatt mit Notenbild und Summen, rechts die Klänge als Nummern, darunter Pips Hinweis.
+   Jede Nummer hat einen Knopf zum Hören (▶) und einen zum Wählen; alle mindestens 44 px. */
+.welt .passt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.welt .passt .blatt{min-width:0}
+.welt .passt svg.noten{display:block;height:clamp(90px,20vh,150px);width:auto;max-width:100%;background:#fff;border-radius:8px;margin-bottom:6px}
+.welt .passt .btn.sm{margin:0;min-width:44px;min-height:44px}
+.welt .passt .kl .btn{flex:none;width:56px;padding-left:4px;padding-right:4px;text-align:center} /* gleich breit, damit die Wahl-Knöpfe bündig stehen */
+.welt .passt .kl{display:flex;gap:6px;margin-bottom:6px}
+.welt .passt .kl:last-child{margin-bottom:0}
+.welt .passt .kl .opt{flex:1;min-width:0;min-height:44px;padding:4px 10px}
+/* Hochformat (nur mit „trotzdem spielen“): eine Spalte, die Frage unter den Knöpfen oben rechts */
+@media (max-width:520px) and (min-height:481px){
+  .welt .passt{grid-template-columns:1fr;gap:8px}
+  .welt .passt svg.noten{height:90px;margin-bottom:0}
+  .welt .passt .kl{margin-bottom:4px}
+  .play.welt #p:has(.passt){padding-top:62px}
+  .play.welt #p:has(#zurueck):has(.passt)>.q{padding-right:0;min-height:0}
+}
+/* Niedriges Querformat: Frage in einer Zeile, Hinweis klein und ohne Namensschild, damit alles ohne Scrollen in 568×320 passt */
+@media (max-height:480px){
+  .welt .passt{gap:8px}
+  .welt .passt svg.noten{height:90px;margin-bottom:4px}
+  .welt .passt .kl{margin-bottom:4px}
+  .welt .passt .kl:last-child{margin-bottom:0}
+  .play.welt[data-mode=task] #p:has(.passt){padding-top:8px;padding-bottom:4px}
+  .welt .passt .klaenge{padding-top:4px} /* der Notizbuch-Knopf oben rechts ragt bis hierher */
+  .play.welt #p:has(#zurueck):has(.passt)>.q{font-size:15px;min-height:44px;margin:0 0 2px}
+  .welt #p:has(.passt) #fb .bub{margin:4px 0 0;gap:8px;align-items:center}
+  .welt #p:has(.passt) #fb .av{width:32px;height:32px}
+  .welt #p:has(.passt) #fb .say{padding:4px 10px;font-size:13.5px;line-height:1.25}
+  .welt #p:has(.passt)>.fb{margin-top:4px;padding:4px 10px}
+  .welt #p:has(.passt) #nx{position:absolute;top:6px;right:66px;width:auto;margin:0;padding:4px 18px;min-height:44px} /* Weiter steht dort, wo vorher „Zurück zum Raum“ war */
+  .welt #p:has(.passt) #fb .who{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* nur für Vorlesegeräte */
+}
+/* Der falsche Knopf wackelt nur, wenn Bewegung erwünscht ist (index.html kennt das nicht) */
+@media (prefers-reduced-motion:reduce){.welt .shake{animation:none}}
+/* Figuren im Raum (A13a): Bild am Fußpunkt, weicher Bodenschatten, unsichtbare Tippfläche */
+.welt .schatten{fill:url(#schattenverlauf);pointer-events:none}
+.welt .sp.fig image{pointer-events:none}
+.welt .sp.fig{transition:opacity .6s ease-in}
+.welt .sp.fort{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.welt .sp.fig{transition:none}}
+/* Tippstellen (A13b): standardmäßig unsichtbar (man darf suchen und probieren), der Zeiger zeigt sie an. Fokusring und Beschriftung nur im Tastaturfokus.
+   Mit dem Schalter „Tippstellen zeigen“ (#sc.zeigen) Ringe, Symbole und Beschriftungen wie früher. */
+.welt #sc .sp .treffer{fill:transparent;stroke:none}
+.welt #sc .sp:focus,.welt #sc .sp:focus-visible{outline:none}
+.welt #sc .sp .cap{opacity:0}
+.welt #sc .sp:focus-visible .cap,.welt #sc.zeigen .sp .cap{opacity:1}
+.welt #sc .sp:focus-visible .treffer{stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 .6px #000)}
+.welt #sc.zeigen .sp:not(.fig):not(.versteck):focus-visible .treffer{stroke:none} /* dort zeigt der Ring den Fokus */
+.welt .schimmer{fill:#ffffff55;stroke:#fff;stroke-width:.7;pointer-events:none;transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){.welt .schimmer{animation:schimmer .6s ease-out forwards}@keyframes schimmer{from{transform:scale(.35);opacity:.95}to{transform:scale(1.35);opacity:0}}}
+.play .hb#tipps.an{border-color:var(--gold);background:#4a5fae}
+/* Leerklick: kleine Sprechblase an der Stelle, fängt keine Klicks; #leer ist die feste Live-Region */
+#leer{position:absolute;inset:0;z-index:4;pointer-events:none}
+.welt .leerblase{position:absolute;max-width:min(340px,72%);background:#101a3af2;border:2px solid var(--gold);border-radius:14px;padding:6px 10px;font-size:15px;line-height:1.3;box-shadow:0 4px 12px #0008;pointer-events:none}
+.welt .leerblase .bub{margin:0;gap:8px;align-items:center}
+.welt .leerblase .bub+.bub{margin-top:4px}
+.welt .leerblase .av{width:34px;height:34px}
+.welt .leerblase .say{background:none;padding:0}
+@media (prefers-reduced-motion:no-preference){.welt .leerblase.auf{animation:leerauf .2s ease-out}@keyframes leerauf{from{transform:scale(.85);opacity:0}}}
+@media (max-height:480px){.welt .leerblase{font-size:13.5px;padding:4px 8px}.welt .leerblase .av{width:28px;height:28px}}
+/* Der Notizbuch-Knopf erscheint (nb_da): einmal hervorheben */
+.nbbtn.neu{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
+@media (prefers-reduced-motion:no-preference){.nbbtn.neu{animation:nbneu .65s ease-in-out 2 alternate}@keyframes nbneu{to{transform:scale(1.18)}}}
+/* Versteckte Nussknacker (A12): klein, ohne Ring und Etikett; nach dem Fund ein kleines Häkchen */
+.welt .sp.versteck image{pointer-events:none}
+.welt .sp.versteck .nck{font-size:3.2px;font-weight:700;fill:#4cc38a;stroke:#101a3a;stroke-width:.5px;paint-order:stroke;pointer-events:none}
+.welt .notiz .neuinstr{display:flex;align-items:center;justify-content:center;gap:8px}
+.welt .notiz .neuinstr img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px}
+/* Notizbuch „Gelernt“: Sammlung oben, Marken Tipp und Zusatz */
+.notizbuch .sammlung{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:2px 0 6px;padding-bottom:6px;border-bottom:1px solid #fff3}
+.notizbuch .nzahl{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.notizbuch .nzahl img{height:28px;width:auto}
+.notizbuch .instr{display:flex;flex-wrap:wrap;gap:6px}
+.notizbuch .instr .ins{display:inline-flex;align-items:center;gap:4px;background:#0003;border-radius:8px;padding:2px 8px 2px 2px;font-size:15px}
+.notizbuch .instr img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:6px}
+.notizbuch .marke{display:inline-block;font-size:13px;padding:0 6px;border-radius:6px;background:#34498f;color:var(--ink)}
+.notizbuch .marke.tipp{background:var(--gold);color:#241a00}
+/* Smartphone und Safari (A15, Befunde aus dem Test auf iPhone und iPad) */
+/* Doppeltipp-Zoom auch auf Dialogfeld, Antworten und Leiste aus (index.html setzt es nur für die Szene) */
+.play{touch-action:manipulation}
+/* Raumbild nur weichgezeichnet hinter der Szene: filter wirkt in jedem Safari, backdrop-filter (index.html) nicht überall.
+   Sonst stünde im Hochformat über und unter der Szene ein großes, scharfes zweites Bild, dessen Dinge woanders liegen als die Tippflächen. */
+.play.welt .world{background:#0b1230;overflow:hidden}
+.play.welt .world::before{background:var(--raumbild,none) center/cover;filter:blur(18px) brightness(.35);transform:scale(1.15);backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Sprecher über den Antworten (nur im Hochformat sichtbar; quer steht die Figur groß daneben) */
+.welt #p .wer{display:flex;align-items:center;gap:8px;margin:0 0 4px;color:var(--gold);font-size:15px}
+.welt #p .wer .av{width:44px;height:44px;object-fit:cover;object-position:50% 4%;border-radius:50%;background:#0003}
+@media (orientation:landscape){
+  .welt #p .wer{display:none}
+  /* das Feld weicht der Figur aus (die Figur ist höchstens 19 % breit): Figur links, Feld rechts und umgekehrt; mit Gast in der Mitte */
+  .play.welt:has(#cast .actor.l:not(.guest))[data-mode=talk] #p,.play.welt:has(#cast .actor.l:not(.guest)) #p.gesp{left:auto;right:8px;transform:none;width:min(760px,calc(81% - 16px))!important;min-width:0}
+  .play.welt:has(#cast .actor.r:not(.guest))[data-mode=talk] #p,.play.welt:has(#cast .actor.r:not(.guest)) #p.gesp{left:8px;right:auto;transform:none;width:min(760px,calc(81% - 16px))!important;min-width:0}
+  .play.welt:has(#cast .actor.guest)[data-mode=talk] #p{left:50%;right:auto;transform:translateX(-50%);width:calc(62% - 16px)!important;min-width:0}
+}
+@media (orientation:portrait){
+  /* die große Figur stünde hinter dem Feld: stattdessen das runde Sprecherbild im Feld */
+  .welt #cast{display:none}
+  .play.welt[data-mode=talk] .av{display:block;width:64px;height:64px;object-fit:cover;object-position:50% 4%;border-radius:50%;background:#0003;flex:none}
+  /* viele Antworten: nur die Antworten rollen, „Gespräch beenden“ bleibt sichtbar */
+  .play.welt[data-mode=task] #p.gesp{display:flex;flex-direction:column;max-height:72%}
+  .play.welt #p.gesp .antw{flex:1 1 auto;min-height:0;overflow:auto;gap:6px}
+  .play.welt #p.gesp .antw .opt{font-size:15px;padding:6px 10px;line-height:1.25}
+  .play.welt #p.gesp #gend{flex:none}
+}
+/* Schmaler Bildschirm (Hochformat, „trotzdem spielen“): Die Knöpfe im Kopf (mit dem Auge sind es bis zu sechs) bleiben 44 px groß und im Bild, der Titel wird klein */
+@media (max-width:420px){
+  .play.welt .hud{gap:4px;padding:4px 6px}
+  .play.welt .hud .hb{min-width:44px;padding:4px 6px;font-size:16px}
+  .play.welt .hud b{font-size:12px;min-width:0;overflow:hidden;line-height:1.2}
+}
+/* Flächen von Orten (A16): unsichtbar und unter allen anderen Tippflächen; mit „Tippstellen zeigen“ eine zarte Umrandung */
+.welt #flaechen .flaeche{fill:transparent;stroke:none;cursor:pointer}
+.welt #sc.zeigen #flaechen .flaeche{fill:#ffffff1f;stroke:#fff;stroke-width:.5;stroke-dasharray:1.6 1.2;filter:drop-shadow(0 0 .4px #000)}
+/* Stadtplan in der Leiste (A16): ein Knopf mit dem Kartenbild, Beschriftung im Fokus */
+.welt #inv .slot.plan{position:relative;background:#22346e url(img/karte.jpg) center/cover;border-color:var(--gold)}
+.welt #inv .slot.plan .pe{filter:drop-shadow(0 1px 2px #000)}
+.welt #inv .slot.plan .plancap{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;padding:1px 6px;border-radius:6px;background:#101a3af2;color:var(--ink);font-size:13px;white-space:nowrap;opacity:0;pointer-events:none}
+.welt #inv .slot.plan:focus-visible .plancap,.welt #inv .slot.plan:hover .plancap{opacity:1}
+/* Notenpult (A17a): oben das Blatt groß, darunter Tschaikowskis Sätze und die Knöpfe; im niedrigen Querformat nebeneinander, im Hochformat untereinander */
+.welt .pult{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"blatt blatt" "feld knoepfe" "ton ton";gap:10px 16px;align-items:start;padding-top:46px}
+.welt .pult .pblatt{grid-area:blatt;position:relative;min-width:0;text-align:center}
+.welt .pult .pblatt svg.noten{display:inline-block;height:clamp(110px,38vh,280px);width:auto;max-width:100%;background:#fff;border-radius:8px}
+.welt .pult .pklang{position:absolute;right:6px;top:2px;font-size:26px;color:var(--gold);opacity:0}
+.welt .pult.klingt .pklang{opacity:1}
+@media (prefers-reduced-motion:no-preference){.welt .pult.klingt .pklang{animation:pklang .6s ease-in-out infinite alternate}@keyframes pklang{to{transform:translateY(-6px)}}}
+.welt .pult .pfeld{grid-area:feld;min-width:0}
+.welt .pult .pfeld .bub{margin:0;gap:8px;align-items:center}
+.welt .pult .pfeld .av{width:44px;height:44px;flex:none}
+.welt .pult #pnx{margin-top:6px}
+.welt .pult .pknoepfe{grid-area:knoepfe;display:flex;flex-direction:column;gap:6px;min-width:0}
+.welt .pult .pknoepfe .btn.sm,.welt .pult .pknoepfe .opt{margin:0;min-height:44px;text-align:left}
+.welt .pult .pton{grid-area:ton;margin:0}
+.welt .pult .pspielt{margin:0}
+.welt .aufpult rect{fill:#fff;stroke:#5a4630;stroke-width:.3}
+.welt .aufpult path{stroke:#333;stroke-width:.15}
+@media (orientation:portrait){
+  .welt .pult{grid-template-columns:1fr;grid-template-areas:"blatt" "feld" "knoepfe" "ton";padding-top:50px}
+  .welt .pult .pblatt{overflow-x:auto}
+  .welt .pult .pblatt svg.noten{height:110px;max-width:none}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .welt .pult{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"blatt feld" "blatt knoepfe" "ton knoepfe";padding-top:44px;gap:4px 10px}
+  .welt .pult .pblatt svg.noten{height:auto;width:100%;max-height:calc(100dvh - 150px)}
+  .welt .pult .pfeld .say{font-size:14px;line-height:1.25}
+  .welt .pult .pfeld .av{width:34px;height:34px}
+  .welt .pult .pknoepfe .opt{font-size:14px;padding:4px 8px}
+  .welt .pult .pton{font-size:13px}
+}
+/* Notenbild: Schlüssel, Taktstriche, Schlussstrich, Risskanten (A17b) */
+.noten .sl{font-size:15px;fill:#222}
+.noten .tl{stroke:#222;stroke-width:.35}
+.noten .ss{fill:#222}
+.noten .riss{fill:none;stroke:#8a6d3b;stroke-width:.6;stroke-dasharray:1.2 .6}
+/* Gegenstand ansehen (A17b) */
+.ov2.ansicht .mbox{max-width:640px}
+.ov2.ansicht .anbild svg.noten{display:block;width:100%;height:auto;max-height:42dvh;background:#fffdf5;border-radius:6px}
+.ov2.ansicht .anzeichen{font-size:96px;text-align:center;line-height:1.1}
+.ov2.ansicht .ansaetze .bub{margin:8px 0 0;align-items:center}
+.ov2.ansicht .ansaetze .av{width:40px;height:40px}
+.ov2.ansicht .anknoepfe{justify-content:flex-start;margin-top:8px}
+.ov2.ansicht .btn.sm,.ov2.legen .btn.sm{margin:0;min-height:44px}
+.ov2.ansicht .anhinweis{margin:4px 0 0}
+.ov2.ansicht:focus,.ov2.legen:focus{outline:none}
+/* Zusammensetzen (A17c): ein Tisch mit Plätzen nebeneinander, die Stücke lassen sich ziehen (touch-action:none) */
+.ov2.legen .mbox{max-width:860px}
+.ov2.legen .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.legen .kopf .q{margin:0}
+.ov2.legen .tisch{display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:10px;background:#5a3e2b;border-radius:12px;margin:6px 0}
+.ov2.legen .platz{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0;max-width:340px;border:2px dashed #ffffff40;border-radius:10px;padding:6px}
+.ov2.legen .stueck{display:block;width:100%;min-height:60px;padding:2px;border:3px solid transparent;border-radius:8px;background:#fffdf5;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.ov2.legen .stueck svg.noten{display:block;width:100%;height:auto;pointer-events:none}
+.ov2.legen .stueck[data-dreh="180"] svg{transform:rotate(180deg)}
+.ov2.legen .stueck.gewaehlt{border-color:var(--gold);box-shadow:0 0 0 3px #f2c14e66}
+.ov2.legen .stueck.zieht{cursor:grabbing;position:relative;z-index:2;box-shadow:0 8px 18px #0008}
+.ov2.legen .stueck:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.ov2.legen .lfuss{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ov2.legen #lpip img{width:28px;height:28px;object-fit:contain;vertical-align:middle}
+.ov2.legen .lhilfe .bub{margin:0;align-items:center}.ov2.legen .lhilfe .av{width:36px;height:36px}
+.ov2.legen .tisch.gefuegt{gap:0}
+.ov2.legen .tisch.gefuegt .platz{border-color:transparent}
+@media (prefers-reduced-motion:no-preference){
+  .ov2.legen .stueck svg{transition:transform .25s}
+  .ov2.legen .tisch{transition:gap .6s ease-in}
+}
+@media (max-height:480px){
+  .ov2.legen,.ov2.ansicht{padding:6px}
+  .ov2.legen .mbox,.ov2.ansicht .mbox{padding:6px 10px}
+  .ov2.legen .note{margin:2px 0}
+  .ov2.ansicht .anbild svg.noten{max-height:34dvh}
+  .ov2.ansicht .anzeichen{font-size:60px}
+}
+/* Zusammensetzen auf kleinen Bildschirmen: die Stücke so groß wie möglich, ohne dass der Kasten aus dem Bild ragt */
+.ov2.legen .stueck svg.noten{max-height:min(200px,calc(100dvh - 250px))}
+@media (max-width:520px){
+  .ov2.legen,.ov2.ansicht{padding:6px}
+  .ov2.legen .mbox,.ov2.ansicht .mbox{padding:8px}
+  .ov2.legen .tisch{gap:12px;padding:6px}
+  .ov2.legen .platz{padding:3px}
+}
+/* alle Stücke im selben Maßstab (gleiche Höhe), damit Notenlinien und Risskanten aneinanderpassen */
+.ov2.legen .stueck svg.noten{width:auto;max-width:100%;height:clamp(56px,20dvh,150px);margin:0 auto}
+@media (max-height:480px){.ov2.legen .stueck svg.noten{height:clamp(48px,calc(100dvh - 260px),110px)}}

@@ -1,54 +1,232 @@
 "use strict";
 /* Regeln der Spielwelt, ohne DOM, damit alles in Node testbar ist.
    Daten (R = Räume, K = Kombinationen) kommen aus raeume.js.
-   Zustand z: {raum, pos, tasche, flaggen, erledigt, blaetter, stufe}
-   Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang
+   Zustand z: {raum, pos, tasche, flaggen, erledigt, blaetter, stufe, gesehen, zaehler}
+   Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang | gespraech | hoeren | versteck
    braucht: Flaggen, die gesetzt sein müssen. mit: Gegenstand, der in der Tasche liegt und angetippt (benutzt) werden muss.
    Eine einmal mit "mit" aufgeschlossene Sperre bleibt offen (der Ort steht dann in erledigt).
    Ein Rätsel-Ort mit "mit" wird erst nach geloest erledigt, die Sperre öffnet sich dort also nicht vorzeitig.
-   ausloesen, geloest, kombinieren und hinweis ändern z. geloest prüft braucht nicht, das macht ausloesen.
-   wirkung wird bei den wiederholbaren Arten (ansehen, figur, ausgang) bei jedem Antippen erneut angewendet, ist aber idempotent:
+   ausloesen, geloest, kombinieren und hinweis ändern z. Eine Kombination mit flagge setzt diese Flagge, wenn sie gelingt. geloest prüft braucht nicht, das macht ausloesen.
+   wirkung wird bei den wiederholbaren Arten (ansehen, figur, ausgang, hoeren) bei jedem Antippen erneut angewendet, ist aber idempotent:
    der Gegenstand gibt kommt nur beim ersten Mal in die Tasche, auch wenn er inzwischen verbraucht wurde.
    Das Ergebnis eines Ausgangs trägt gibt und blatt nicht, die Ansicht vergleicht dafür die Tasche.
-   hinweis zählt bei jedem Aufruf die Stufe weiter, also genau einmal pro Antippen von Pip aufrufen; stufe im Ergebnis zählt ab 0.
+   hinweis zählt bei jedem Aufruf die Stufe weiter (außer bei Irrweg und Geständnis), also genau einmal pro Antippen von Pip aufrufen; stufe im Ergebnis zählt ab 0.
    hinweis betrachtet nur den aktuellen Raum. Kombinationshinweise haben Vorrang vor Ort-Hinweisen.
+   irre:{text,ort,gestaendnis} an einem Ort mit hinweise: mit Chance 0,2 (zufall), nie auf der letzten Stufe, höchstens einmal je Sperre führt hinweis zu ort (irre:true, ort);
+   beim nächsten Aufruf kommt das gestaendnis, wo auch immer Pip dann gefragt wird.
    Ein offener Ort ist ein Ort, der nicht erledigt ist; die Reihenfolge von orte bestimmt, welcher zuerst einen Hinweis bekommt.
    Zurückgegebene lines (auch von kombinieren) und raetsel sind Verweise in die Daten und dürfen nicht verändert werden.
+   Reaktionen mit Zustand (ansehen, figur): Hat ein Ort sonst oder Reaktionen als Objekte {id,lines,wissen?,verweis?,wenn?,nicht?}, wählt ausloesen:
+   1. Wissen, das noch nicht gelesen ist (Flagge gelernt:<wissen>, gesetzt von gelesen() am Ende des Lesens),
+   2. gelernt, aber das Rätsel offen (geklaert:<wissen> fehlt, setzt ein Rätsel mit klaert): die ersten VERWEIS_IMMER Verweise im Spiel immer, danach bei zufall()<VERWEIS_CHANCE,
+   3. die nächste noch nicht gezeigte Reaktion, deren wenn und nicht stimmen,
+   4. eine allgemeine Antwort aus sonst, zufällig und nie dieselbe wie zuletzt.
+   gesehen (je Ort die gezeigten ids) und zaehler ({verweise, zuletzt, dazu je Name ein Zähler aus zaehle}) sind reiner Spielstand und fehlen in alten Ständen; sie werden ergänzt.
+   Reaktionen als Listen von Listen (figur) laufen wie bisher reihum.
+   Gespräch: ausloesen liefert den Startknoten (start: erster Eintrag, dessen wenn und nicht stimmen). knoten zeigt Zeilen und die sichtbaren Antworten
+   (braucht und nicht), waehle wendet eine Antwort an (setzt, gibt; ein gibt kommt je Antwort nur einmal in die Tasche). Die Ansicht merkt sich den Knoten.
+   Ein Knoten mit wissen meldet es, bis gelesen() es gesetzt hat; danach zeigt er verweis (sonst seine Zeilen) und wiederholt:true.
+   Karte: karteWeg liefert den Linienzug zwischen zwei Stationen, stationVon die Station eines Raums, reise setzt Raum und Position an den Einstieg einer Station. Ein Ausgang mit ziel:'karte' meldet {art:'karte',von} und ändert Raum und Position nicht (gibt, flagge, blatt und klaert gelten schon beim Öffnen).
+   Hören-Ort (art hoeren, melodie, lines): setzt gehoert:<melodie> und meldet {art:'hoeren',melodie,erstmals,lines}; lines kommen nur beim ersten Hören dieser Melodie
+   (an welchem Ort auch immer). erstmals steuert nur, was die Ansicht zeigt, und ändert keinen Zug im Spiel.
+   notizbuch(z,KAT) ist eine Ansicht auf Flaggen und Katalog, kein eigener Speicher: Melodien (gehoert, erst mit kennt:<id> samt Namen), Gelerntes (gelernt:<id>) und offene Fragen
+   (wenn und nicht des Katalogs); ihre Listen und Noten sind Verweise in den Katalog. Die Flaggen, die nur das Notizbuch liest, zählt pruefung.js nicht als wirksam.
+   Versteck (art versteck, lines, sonst, lohn {art instrument|wissen|tipp, id}): der kleine Nussknacker eines Raums. Der erste Fund setzt nuss:<raum> (und instrument:<id> bei einem Instrument)
+   und meldet {art:'versteck',lines,lohn,wissen,wiederholt:false}; bei wissen und tipp trägt wissen die id, gelernt:<id> setzt wie sonst gelesen() am Ende des Lesens.
+   Wer das Wissen noch nicht gelesen hat, bekommt es beim nächsten Antippen noch einmal. Danach kommt eine Antwort aus sonst (nie dieselbe zweimal hintereinander, wiederholt:true), nie eine zweite Belohnung.
+   nussknacker(z,R) zählt {gefunden,gesamt} über die Verstecke aller Räume. notizbuch(z,KAT,R) liefert zusätzlich instrumente (gefundene, in Katalogreihenfolge) und nussknacker;
+   ohne R ist gesamt null und gefunden zählt alle nuss:-Flaggen.
+   Sichtbarkeit: Ein Ort mit zeige:{wenn,nicht} ist nur sichtbar, solange die Bedingung gilt (sichtbar(z,o)). Die Ansicht blendet einen unsichtbaren Ort aus;
+   ausloesen auf ihn ist wirkungslos und meldet {art:'unsichtbar'} (noch vor einer Sperre), hinweis übergeht ihn.
+   Auslöser beim Betreten: Ein Raum mit eintritt:[{wenn,nicht,ort}] nennt Orte, die die Ansicht beim Betreten des Raums (auch beim Laden eines Spielstands) sofort auslöst.
+   eintritt(z,R) liefert die id aus der ersten Regel, deren Bedingung gilt und deren Ort sichtbar ist, sonst null; der Zustand bleibt unverändert.
+   Leere Klicks: leer(z,L,raum,zufall) wählt aus L.allgemein und L[raum] (L ist LEER aus raeume.js) eine Antwort {art:'leerklick',lines}, nie dieselbe zweimal hintereinander
+   (gemerkt in zaehler.zuletzt.leer, auch über Raumwechsel hinweg; gibt es nur eine, wiederholt sie sich). Vor der Flagge PIP (pip_da) kommen nur Antworten ohne Pip-Zeile.
+   Hilfe kostet Aufwand: zaehler.fortschritt zählt neue Handlungen, bekannt merkt sich, was schon zählte (Schlüssel o:<raum.ort> erstes Antippen eines sichtbaren Orts,
+   auch gesperrt; r:<raum> erstes Betreten über Ausgang oder Reise; w:<wissen> fertig gelesen; g:<raum.ort>:<knoten> Gespräch mit diesem Startknoten begonnen;
+   f:<gegenstand> und b:<blatt> ein Fund, gleich ob aus Ort, Rätsel, Gespräch oder Kombination). Beides ist reiner Spielstand, fehlt in alten Ständen und beginnt dann bei 0.
+   hinweis(z,R,K,zufall,warte): Die erste Stufe einer Hinweisreihe kommt immer. Eine höhere Stufe nur, wenn fortschritt seit der letzten Steigerung dieser Reihe
+   gestiegen ist (Marke in z.stufe['f:'+Reihe]; ein alter Stand ohne Marke darf steigern), wenn neuesMoeglich(z,R) nichts Neues mehr findet (wer alles
+   erkundet hat, bekommt trotzdem Hilfe) oder wenn die Reihe zu einer Kombination mit ohneAufwand:true gehört (eine Bedienhilfe, kein Rätsel). Sonst meldet hinweis {text,stufe,wartet:true} mit einem Satz aus warte
+   (PIP_WARTE aus raeume.js, nie zweimal derselbe hintereinander, gemerkt in zaehler.zuletzt.warte) oder ohne Vorrat mit der zuletzt gegebenen Stufe; die Stufe bleibt.
+   Die letzte Stufe darf Pip ohne neue Handlung wiederholen. Der Irrweg ist nur bei einer echten Steigerung möglich, das Geständnis kommt immer.
+   Der Suchlauf kennt hinweis, fortschritt und bekannt nicht (sie stehen nicht im Zustandsschlüssel).
+   Umleitung: Ein Ort mit leitet:{wenn,nicht,ort,knoten} führt, solange die Bedingung gilt, in den Knoten knoten des Gesprächs ort im selben Raum
+   ({art:'gespraech',ort,knoten,von}); das geht vor der Sperre und erledigt den Ort nicht.
+   Hören-Ort mit nennt:true setzt zusätzlich kennt:<melodie> (dort erfährt das Kind den Namen).
+   Reaktion mit immer:true kommt bei jedem Antippen, solange ihre Bedingung gilt; spielt:<melodie> steht dann im Ergebnis (die Ansicht spielt die Klavierfassung).
+   Rätsel benennen (am Notenpult): raetsel:{benennen:<melodie>,nachhoeren,wissen,summen,vorspielen,frage,nochmal:{text,lines},spaeter:{text,lines},vergleich:{<melodie>:lines},falsch}.
+   pult(z,R,id,KAT) beschreibt die Schritte (summen, vorspielen, frage mit den Namen, die das Kind kennt, dazu nochmal und spaeter), benenne(z,R,id,KAT,antwort)
+   wertet aus: nochmal, spaeter und falsch ändern nichts, richtig wirkt wie geloest. geloest löst ein Rätsel benennen nur mit kennt:<melodie> und meldet wissen.
+   Blätter aus Stücken (Kombination mit stuecke): kombinieren öffnet das Zusammensetzen (zusammensetzen:<id>), zusammensetzen(z,K,id,lage) prüft Reihenfolge und Drehung
+   (lageRichtig), auslage liefert eine nie gelöste Ausgangslage, loesung die richtige Lage (für Tests und den Suchlauf, der das Zusammensetzen als einen Zug zählt).
+   gegenstand(z,G,K,KAT,id): die Ansicht eines Gegenstands aus der Leiste (Sätze, Noten eines Stücks oder Blatts, Summen nach dem Zeigen).
+   Tippfläche: Ein Ort kann flaeche:[[x1,y1,x2,y2],…] tragen (ein bis vier Rechtecke der Szene); x,y bleiben Laufziel und Ankerpunkt und liegen in einem davon.
+   Regel für die Ansicht: andere Orte gehen vor. Liegt die Tippstelle eines anderen Orts in der Fläche, löst ein Tipp dort den anderen Ort aus.
+   welt.js liest flaeche nicht; die Prüfung (Form, keine überdeckten Flächen, kein Ort unerreichbar) steht in pruefung.js.
+   Stadtplan in der Leiste: karteHier(R,z) liefert den sichtbaren Ausgang mit ziel:'karte' des aktuellen Raums (gleich ob braucht erfüllt ist) oder null.
+   Draußen ruft die Ansicht damit ausloesen auf: Der Tipp auf den Plan tut genau dasselbe wie der Ausgang (die Sperre prüft ausloesen). Drinnen (null) liefert
+   karteDrinnen(z,V,zufall) einen Satz aus V (KARTE_DRINNEN aus raeume.js) als {art:'drinnen',lines}, nie zweimal denselben hintereinander (gemerkt in
+   zaehler.zuletzt.drinnen); Sätze von Pip erst ab pip_da. Zählt weder als Fortschritt noch als Hilfe; Regeln und Suchlauf kennen beides nicht.
+   Alte Spielstände: migriere(z) ergänzt beim Laden, was ein Stand aus der Zeit vor der Anfangsszene, dem Zehn-Uhr-Tor oder der Anlaufstelle braucht (siehe dort).
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
+  const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5,PIP='pip_da'; // PIP: ab dieser Flagge ist Pip dabei (leere Klicks)
+  const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
+  const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
+  const BLATT1={gegenstand:'notenblatt',ganz:'blatt_ganz',gespielt:'klavier_gespielt',gezeigt:'tsch_blatt1',benannt:'blatt1_benannt',blatt:'b1',pult:'arbeitszimmer.notenpult',melodie:'walzer'}; // erstes Blatt: Kombination, Klavier (alt), Anlaufstelle und Pult (migriere)
   const key=(raum,id)=>raum+'.'+id;
+  const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+  const eigen=(o,k)=>Object.prototype.hasOwnProperty.call(o,k); // kein Object.hasOwn: ältere iPads
   const klon=z=>JSON.parse(JSON.stringify(z));
   const raumVon=(R,raum)=>{if(!R[raum])throw new Error('Raum fehlt: '+raum);return R[raum]};
   const eingang=(R,raum,e)=>{const p=raumVon(R,raum).eingaenge[e];if(!p)throw new Error('Eingang fehlt: '+key(raum,e));return p.slice()};
-  const neu=(R,start)=>({raum:start.raum,pos:eingang(R,start.raum,start.eingang),tasche:[],flaggen:{},erledigt:{},blaetter:[],stufe:{}});
+  const neu=(R,start)=>({raum:start.raum,pos:eingang(R,start.raum,start.eingang),tasche:[],flaggen:{},erledigt:{},blaetter:[],stufe:{},gesehen:{},zaehler:{verweise:0,zuletzt:{}}});
   const ort=(R,raum,id)=>{const o=raumVon(R,raum).orte.find(x=>x.id===id);if(!o)throw new Error('Ort fehlt: '+key(raum,id));return o};
+  /* Bedingung aus wenn (alle gesetzt) und nicht (keine gesetzt); fehlende Listen gelten als erfüllt */
+  const gilt=(z,b)=>(b.wenn||[]).every(f=>z.flaggen[f])&&!(b.nicht||[]).some(f=>z.flaggen[f]);
+  const sichtbar=(z,o)=>!einfach(o.zeige)||gilt(z,o.zeige);
   const fehlt=(z,o,k,benutzt)=>{
     const f=(o.braucht||[]).filter(n=>!z.flaggen[n]);
     if(o.mit&&!z.erledigt[k]&&!(benutzt===o.mit&&z.tasche.includes(o.mit)))f.push(o.mit);
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
-  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),...(o.reaktionen||[]).flat(),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro].filter(Boolean);
+  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel)].filter(Boolean);
+  /* Zeilen eines Rätsels benennen (am Notenpult) */
+  const zeilenBenennen=q=>{
+    if(!einfach(q)||!q.benennen)return[];
+    const L=x=>Array.isArray(x)?x:[],T=x=>einfach(x)?L(x.lines):[];
+    return[...L(q.summen),...L(q.vorspielen),...L(q.frage),...T(q.nochmal),...T(q.spaeter),...Object.values(einfach(q.vergleich)?q.vergleich:{}).flatMap(L),...L(q.falsch)]};
   const zeilenKombi=k=>[...(k.lines||[]),...(k.hinweise||[])];
+  /* Vorrat der leeren Klicks: L.allgemein und L[raum] (die Reihenfolge des Vorrats in leer), ohne raum alle Räume */
+  const vorrat=(L,raum)=>{
+    if(!einfach(L))return[];
+    const liste=k=>eigen(L,k)&&Array.isArray(L[k])?L[k]:[];
+    return raum===undefined?Object.keys(L).flatMap(liste):[...liste('allgemein'),...(raum==='allgemein'?[]:liste(raum))]};
+  const zeilenLeer=(L,raum)=>vorrat(L,raum).flat();
 
   /* Wirkungen eines erfolgreich ausgelösten Orts */
   function wirkung(z,raum,o){
     if(o.gibt&&!z.erledigt[key(raum,o.id)]&&!z.tasche.includes(o.gibt))z.tasche.push(o.gibt);
     if(o.flagge)z.flaggen[o.flagge]=true;
+    if(o.art==='hoeren'&&o.melodie){z.flaggen['gehoert:'+o.melodie]=true;if(o.nennt===true)z.flaggen['kennt:'+o.melodie]=true}
     if(o.blatt&&!z.blaetter.includes(o.blatt))z.blaetter.push(o.blatt);
+    for(const w of o.klaert||[])z.flaggen['geklaert:'+w]=true;
     z.erledigt[key(raum,o.id)]=true}
 
-  /* Tippen auf einen Ort. benutzt = in der Leiste gewählter Gegenstand oder null. */
-  function ausloesen(z,R,id,benutzt=null){
+  /* Reaktionen mit Zustand. Alte oder beschädigte Stände ohne gesehen und zaehler werden ergänzt. */
+  const zustand=o=>Array.isArray(o.sonst)||(Array.isArray(o.reaktionen)&&o.reaktionen.some(einfach));
+  const merke=z=>{
+    if(!einfach(z.gesehen))z.gesehen={};
+    if(!einfach(z.zaehler))z.zaehler={};
+    if(!Number.isFinite(z.zaehler.verweise))z.zaehler.verweise=0;
+    if(!einfach(z.zaehler.zuletzt))z.zaehler.zuletzt={}};
+  const antwort=(art,lines,reaktion=null,wissen=null,verweis=false)=>({art,lines,reaktion,wissen,verweis});
+  /* Zufällige allgemeine Antwort, nie dieselbe wie zuletzt (gibt es nur eine, wiederholt sie sich) */
+  function allgemein(z,k,o,art,zufall){
+    const S=Array.isArray(o.sonst)?o.sonst:[];
+    if(!S.length)return antwort(art,[]);
+    const m=z.zaehler.zuletzt,last=Number.isInteger(m[k])&&m[k]<S.length?m[k]:-1,wahl=last>=0&&S.length>1?S.length-1:S.length;
+    let i=Math.min(Math.floor(zufall()*wahl),wahl-1);
+    if(wahl<S.length&&i>=last)i++;
+    m[k]=i;return antwort(art,S[i])}
+  function reagiere(z,raum,o,zufall){
+    merke(z);
+    const k=key(raum,o.id),art=o.art==='figur'?'figur':'ansehen',gelernt=r=>z.flaggen['gelernt:'+r.wissen];
+    const da=(Array.isArray(o.reaktionen)?o.reaktionen:[]).filter(r=>einfach(r)&&gilt(z,r));
+    if(!Array.isArray(z.gesehen[k]))z.gesehen[k]=[];
+    const g=z.gesehen[k],zeige=r=>{if(!g.includes(r.id))g.push(r.id);const a=antwort(art,r.lines,r.id,r.wissen||null);if(r.spielt)a.spielt=r.spielt;return a};
+    const offen=da.find(r=>r.wissen&&!gelernt(r));
+    if(offen)return zeige(offen);
+    const wartet=da.find(r=>r.wissen&&r.verweis&&gelernt(r)&&!z.flaggen['geklaert:'+r.wissen]);
+    if(wartet){
+      if(z.zaehler.verweise<VERWEIS_IMMER||zufall()<VERWEIS_CHANCE){z.zaehler.verweise++;return antwort(art,wartet.verweis,null,null,true)}
+      return allgemein(z,k,o,art,zufall)}
+    const neue=da.find(r=>r.immer===true||!g.includes(r.id));
+    return neue?zeige(neue):allgemein(z,k,o,art,zufall)}
+  /* Gespräche */
+  const antwortDa=(z,a)=>gilt(z,{wenn:a.braucht,nicht:a.nicht});
+  const startKnoten=(z,o)=>(o.start.find(s=>gilt(z,s))||{}).knoten;
+  const knotenVon=(o,kid)=>einfach(o.knoten)&&eigen(o.knoten,kid)?o.knoten[kid]:null;
+  const keyAntwort=(raum,id,kid,i)=>key(raum,id)+':'+kid+':'+i;
+  function knoten(z,R,id,kid){
+    const n=knotenVon(ort(R,z.raum,id),kid);
+    if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
+    const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
+    return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
+      optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[])}}
+  function waehle(z,R,id,kid,i){
+    const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
+    if(!a||!antwortDa(z,a))return{ok:false};
+    for(const f of a.setzt||[])z.flaggen[f]=true;
+    const k=keyAntwort(z.raum,id,kid,i);
+    if(a.gibt&&!z.erledigt[k]&&!z.tasche.includes(a.gibt)){z.tasche.push(a.gibt);neuGetan(z,'f:'+a.gibt)}
+    if(a.gibt)z.erledigt[k]=true;
+    return{ok:true,weiter:a.weiter||null,ende:!!a.ende}}
+  /* Das Kind hat das Wissen bis zum Ende gelesen (die Ansicht ruft das nach der letzten Zeile auf). */
+  const gelesen=(z,wissen)=>{z.flaggen['gelernt:'+wissen]=true;neuGetan(z,'w:'+wissen)};
+  /* Zähler im Spielstand (zaehler); fehlende oder kaputte Werte beginnen bei 0 */
+  const zaehle=(z,name)=>{merke(z);z.zaehler[name]=(Number.isFinite(z.zaehler[name])?z.zaehler[name]:0)+1;return z.zaehler[name]};
+  /* Fortschritt: eine neue Handlung zählt einmal (Schlüssel in bekannt), fehlende oder kaputte Werte beginnen bei 0 */
+  const fortschritt=z=>einfach(z.zaehler)&&Number.isFinite(z.zaehler.fortschritt)?z.zaehler.fortschritt:0;
+  function neuGetan(z,s){
+    if(!einfach(z.bekannt))z.bekannt={};
+    if(z.bekannt[s])return;
+    merke(z);z.bekannt[s]=true;z.zaehler.fortschritt=fortschritt(z)+1}
+  /* Funde: was seit vorher neu in Tasche oder Blättern liegt */
+  const funde=(z,tasche,blaetter)=>{
+    for(const g of z.tasche)if(!tasche.includes(g))neuGetan(z,'f:'+g);
+    for(const b of z.blaetter)if(!blaetter.includes(b))neuGetan(z,'b:'+b)};
+  /* Notizbuch: eine Ansicht auf Flaggen und Katalog, kein eigener Speicher */
+  function notizbuch(z,KAT,R){
+    const f=n=>!!z.flaggen[n],ok=x=>(x.wenn||[]).every(f)&&!(x.nicht||[]).some(f);
+    const melodien=Object.entries(KAT.melodien||{}).filter(([id])=>f('gehoert:'+id)).map(([id,m])=>{
+      const benannt=f('kennt:'+id);
+      return{id,name:benannt?m.name:null,titel:benannt?m.name:'Eine Melodie '+(m.fundort||'unterwegs'),ausschnitt:m.ausschnitt,summen:m.summen,takt:m.takt,noten:m.noten}});
+    const gelernt=Object.entries(KAT.wissen||{}).filter(([id])=>f('gelernt:'+id)).map(([id,w])=>({id,text:w.text,zusatz:!!w.zusatz,tipp:!!w.tipp}));
+    const fragen=(KAT.fragen||[]).filter(ok).map(q=>({id:q.id,text:q.text}));
+    const instrumente=Object.entries(KAT.instrumente||{}).filter(([id])=>f('instrument:'+id)).map(([id,i])=>({id,name:i.name,familie:i.familie,bild:i.bild,text:i.text}));
+    return{melodien,gelernt,fragen,instrumente,nussknacker:R?nussknacker(z,R):{gefunden:Object.keys(z.flaggen).filter(n=>n.startsWith('nuss:')&&z.flaggen[n]).length,gesamt:null}}}
+  /* Verstecke aller Räume und wie viele davon gefunden sind (Flagge nuss:<raum>); gibt jedes Mal ein neues Objekt zurück */
+  function nussknacker(z,R){
+    let gefunden=0,gesamt=0;
+    for(const[rid,r]of Object.entries(R))if((r.orte||[]).some(o=>o.art==='versteck')){gesamt++;if(z.flaggen['nuss:'+rid])gefunden++}
+    return{gefunden,gesamt}}
+
+  /* Tippen auf einen Ort. benutzt = in der Leiste gewählter Gegenstand oder null. Zählt danach den Fortschritt (wirft ausloesen, zählt nichts). */
+  function ausloesen(z,R,id,benutzt=null,zufall=Math.random){
+    const raum=z.raum,tasche=z.tasche.slice(),blaetter=z.blaetter.slice(),r=tippe(z,R,id,benutzt,zufall);
+    if(r.art==='unsichtbar')return r;
+    neuGetan(z,'o:'+key(raum,id));
+    if(r.art==='ausgang')neuGetan(z,'r:'+r.raum);
+    if(r.art==='gespraech'&&r.knoten)neuGetan(z,'g:'+key(raum,r.ort)+':'+r.knoten);
+    funde(z,tasche,blaetter);
+    return r}
+  function tippe(z,R,id,benutzt,zufall){
     const raum=z.raum,o=ort(R,raum,id),k=key(raum,id);
+    if(!sichtbar(z,o))return{art:'unsichtbar'};
+    if(einfach(o.leitet)&&gilt(z,o.leitet)){const g=ort(R,raum,o.leitet.ort);return{art:'gespraech',ort:g.id,knoten:o.leitet.knoten,von:id}}
     const fe=fehlt(z,o,k,benutzt);
     if(fe.length)return{art:'gesperrt',sperrgrund:o.sperrgrund||'P|Das geht noch nicht.',fehlt:fe,hatGegenstand:fe.length===1&&fe[0]===o.mit&&z.tasche.includes(o.mit)};
+    if((o.art==='ansehen'||o.art==='figur')&&zustand(o)){wirkung(z,raum,o);return reagiere(z,raum,o,zufall)}
     switch(o.art){
-      case 'ausgang':{const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
+      case 'ausgang':{
+        if(o.ziel==='karte'){wirkung(z,raum,o);return{art:'karte',von:raum}}
+        const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
         return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
+      case 'gespraech':wirkung(z,raum,o);return{art:'gespraech',ort:id,knoten:startKnoten(z,o)};
+      case 'hoeren':{const erstmals=!z.flaggen['gehoert:'+o.melodie];wirkung(z,raum,o);return{art:'hoeren',melodie:o.melodie,erstmals,lines:erstmals?(o.lines||[]):[]}}
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
         wirkung(z,raum,o);return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.lines||[]};
+      case 'versteck':{
+        merke(z);
+        const l=einfach(o.lohn)?o.lohn:{},nf='nuss:'+raum,neu=!z.flaggen[nf],offen=l.art!=='instrument'&&!z.flaggen['gelernt:'+l.id];
+        if(neu||offen){
+          if(neu){wirkung(z,raum,o);z.flaggen[nf]=true;if(l.art==='instrument')z.flaggen['instrument:'+l.id]=true}
+          return{...antwort('versteck',o.lines||[],null,l.art==='instrument'?null:l.id||null),lohn:l,wiederholt:false}}
+        return{...allgemein(z,k,o,'versteck',zufall),lohn:l,wiederholt:true}}
       case 'raetsel':
         if(z.erledigt[k])return{art:'leer'};
         return{art:'raetsel',raetsel:o.raetsel,ort:id};
@@ -59,28 +237,235 @@ const WELT=(()=>{
   /* Ein Rätsel-Ort wurde gelöst. */
   function geloest(z,R,id){
     const o=ort(R,z.raum,id);
-    if(o.art!=='raetsel'||z.erledigt[key(z.raum,id)])return{art:'geloest',gibt:null,blatt:null,lines:[]};
-    wirkung(z,z.raum,o);
-    return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.nach||[]}}
+    const q=einfach(o.raetsel)?o.raetsel:{};
+    if(o.art!=='raetsel'||z.erledigt[key(z.raum,id)]||(q.benennen&&!z.flaggen['kennt:'+q.benennen]))return{art:'geloest',gibt:null,blatt:null,lines:[],wissen:null};
+    const tasche=z.tasche.slice(),blaetter=z.blaetter.slice();
+    wirkung(z,z.raum,o);funde(z,tasche,blaetter);
+    return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.nach||[],wissen:q.wissen||null}}
 
-  /* Zwei Gegenstände aus der Tasche zusammenfügen. Der neue ersetzt beide. */
+  /* Notenpult (Rätsel benennen): pult beschreibt die Schritte für die Ansicht, benenne wertet eine Antwort aus. KAT ist der Katalog (Namen, Noten, Klänge). */
+  const pultOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.benennen?o:null};
+  const fassung=(KAT,m,f)=>{const M=einfach(KAT)&&einfach(KAT.melodien)?KAT.melodien:{},x=eigen(M,m)?M[m]:null;return x&&einfach(x.klang)&&typeof x.klang[f]==='string'?x.klang[f]:null};
+  function pult(z,R,id,KAT){
+    const o=pultOrt(R,z,id);if(!o)throw new Error('kein Pult: '+key(z.raum,id));
+    const q=o.raetsel,M=einfach(KAT)&&einfach(KAT.melodien)?KAT.melodien:{},m=eigen(M,q.benennen)?M[q.benennen]:{};
+    const namen=Object.keys(M).filter(x=>z.flaggen['kennt:'+x]).map(x=>({id:x,text:M[x].name}));
+    return{art:'pult',ort:id,melodie:q.benennen,nachhoeren:q.nachhoeren===true,geloest:!!z.erledigt[key(z.raum,id)],
+      summen:{lines:q.summen,klang:fassung(KAT,q.benennen,'summen')},vorspielen:{lines:q.vorspielen,klang:fassung(KAT,q.benennen,'klavier')},
+      frage:{lines:q.frage,optionen:[...namen,{id:'nochmal',text:q.nochmal.text},{id:'spaeter',text:q.spaeter.text}]},
+      noten:{takt:m.takt,noten:m.noten}}}
+  function benenne(z,R,id,KAT,antwort){
+    const o=pultOrt(R,z,id);if(!o)return{art:'ungueltig'};
+    const k=key(z.raum,id),q=o.raetsel,M=einfach(KAT)&&einfach(KAT.melodien)?KAT.melodien:{};
+    if(!sichtbar(z,o)||fehlt(z,o,k,null).length)return{art:'gesperrt'};
+    if(z.erledigt[k])return{art:'leer'};
+    if(antwort==='nochmal')return{art:'nochmal',lines:q.nochmal.lines,klang:fassung(KAT,q.benennen,'klavier')};
+    if(antwort==='spaeter')return{art:'spaeter',lines:q.spaeter.lines};
+    if(typeof antwort!=='string'||!eigen(M,antwort)||!z.flaggen['kennt:'+antwort])return{art:'ungueltig'};
+    if(antwort!==q.benennen)return{art:'falsch',vergleich:antwort,klang:fassung(KAT,antwort,'klavier'),lines:(einfach(q.vergleich)&&eigen(q.vergleich,antwort)?q.vergleich[antwort]:q.falsch)||[]};
+    const r=geloest(z,R,id);return{art:'richtig',lines:r.lines,blatt:r.blatt,wissen:r.wissen}}
+
+  /* Zwei Gegenstände aus der Tasche zusammenfügen. Der neue ersetzt beide. Eine Kombination mit flagge setzt diese Flagge (nur beim Gelingen).
+     Sind beide Stücke desselben Blatts (Kombination mit stuecke), fügt kombinieren nichts zusammen, sondern meldet {ok:false,zusammensetzen:<id>,vollstaendig}:
+     die Ansicht öffnet dann das Zusammensetzen. */
   function kombinieren(z,K,a,b){
     if(a===b||!z.tasche.includes(a)||!z.tasche.includes(b))return{ok:false};
-    const e=K.find(k=>(k.a===a&&k.b===b)||(k.a===b&&k.b===a));
+    const s=K.find(k=>Array.isArray(k.stuecke)&&teile(k).includes(a)&&teile(k).includes(b));
+    if(s)return{ok:false,zusammensetzen:s.id,vollstaendig:teile(s).every(t=>z.tasche.includes(t))};
+    const e=K.find(k=>!Array.isArray(k.stuecke)&&((k.a===a&&k.b===b)||(k.a===b&&k.b===a)));
     if(!e)return{ok:false};
     z.tasche=z.tasche.filter(n=>n!==a&&n!==b);if(!z.tasche.includes(e.ergibt))z.tasche.push(e.ergibt);
+    if(e.flagge)z.flaggen[e.flagge]=true;
+    neuGetan(z,'f:'+e.ergibt);
     return{ok:true,ergibt:e.ergibt,lines:e.lines||[]}}
 
-  /* Pip: nächste Hinweisstufe für das, was gerade offen ist. Zählt je Sperre, bleibt auf Stufe 3. */
-  function hinweis(z,R,K){
-    let h=null,kk=null;
-    const kb=K.find(k=>k.hinweise&&z.tasche.includes(k.a)&&z.tasche.includes(k.b));
-    if(kb){h=kb.hinweise;kk='h:k:'+kb.a+'+'+kb.b}
-    else{const o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]);if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
+  /* Blätter aus Stücken: eine Kombination {id,ergibt,flagge,melodie,lines,hinweise,stuecke:[{gegenstand,takte:[von,bis],schluessel,taktangabe,schluss}]},
+     stuecke in der richtigen Reihenfolge von links nach rechts. Eine Lage ist eine Liste {gegenstand,drehung} von links nach rechts, drehung 0 oder 180 Grad.
+     Richtig ist sie, wenn die Reihenfolge stimmt und kein Stück auf dem Kopf liegt. Die Lage wird nicht gespeichert. */
+  const teile=k=>Array.isArray(k.stuecke)?k.stuecke.map(s=>s.gegenstand):[k.a,k.b];
+  const blattVon=(K,id)=>(Array.isArray(K)?K:[]).find(k=>Array.isArray(k.stuecke)&&k.id===id)||null;
+  const loesung=(K,id)=>{const k=blattVon(K,id);return k?k.stuecke.map(s=>({gegenstand:s.gegenstand,drehung:0})):null};
+  function lageRichtig(K,id,lage){
+    const k=blattVon(K,id);
+    if(!k||!Array.isArray(lage)||lage.length!==k.stuecke.length)return false;
+    return lage.every((s,i)=>einfach(s)&&s.gegenstand===k.stuecke[i].gegenstand&&Number.isFinite(s.drehung)&&((s.drehung%360)+360)%360===0)}
+  /* Ausgangslage: Stücke gemischt (Fisher-Yates mit zufall), jedes zufällig richtig herum oder auf dem Kopf; wäre das schon gelöst, liegt das erste Stück auf dem Kopf */
+  function auslage(K,id,zufall=Math.random){
+    const k=blattVon(K,id);if(!k)return null;
+    const a=teile(k);
+    for(let i=a.length-1;i>0;i--){const j=Math.min(Math.floor(zufall()*(i+1)),i);[a[i],a[j]]=[a[j],a[i]]}
+    const l=a.map(g=>({gegenstand:g,drehung:zufall()<0.5?0:180}));
+    if(lageRichtig(K,id,l))l[0].drehung=180;
+    return l}
+  /* Zusammensetzen: mit allen Stücken in der Tasche und richtiger Lage wirkt es wie eine Kombination (ergibt, flagge, Fortschritt), sonst ändert es nichts */
+  function zusammensetzen(z,K,id,lage){
+    const k=blattVon(K,id);
+    if(!k||!teile(k).every(t=>z.tasche.includes(t))||!lageRichtig(K,id,lage))return{ok:false};
+    z.tasche=z.tasche.filter(n=>!teile(k).includes(n));if(!z.tasche.includes(k.ergibt))z.tasche.push(k.ergibt);
+    if(k.flagge)z.flaggen[k.flagge]=true;
+    neuGetan(z,'f:'+k.ergibt);
+    return{ok:true,ergibt:k.ergibt,lines:k.lines||[]}}
+  /* Gegenstand groß ansehen: G ist GEGENSTAENDE (name, e, ansehen, summen), K die Kombinationen, KAT der Katalog. null bei einem Gegenstand ohne ansehen
+     (der Stadtplan öffnet die Karte). Ein Stück oder ganzes Blatt zeigt seine Noten (Takte von bis), Schlüssel, Taktangabe, Schlussstrich und Risskanten;
+     summen nennt die Melodie, sobald die Bedingung summen gilt (ein ganzes Blatt, das Tschaikowski gesehen hat). */
+  const achtelJeTakt=t=>{const m=/^(\d+)\/(\d+)$/.exec(typeof t==='string'?t:'');return m?(+m[1])*8/(+m[2]):0};
+  function notenbild(KAT,mel,von,bis,schluessel,taktangabe,schluss,riss){
+    const M=einfach(KAT)&&einfach(KAT.melodien)?KAT.melodien:{},m=eigen(M,mel)?M[mel]:null;
+    if(!m)return null;
+    const j=achtelJeTakt(m.takt),noten=[];let pos=0;
+    for(const n of m.noten){const t=j?Math.floor(pos/j)+1:1;if(t>=von&&t<=bis)noten.push(n);pos+=n[1]}
+    return{melodie:mel,takt:m.takt,takte:[von,bis],noten,schluessel,taktangabe,schluss,riss}}
+  function gegenstand(z,G,K,KAT,id){
+    const g=einfach(G)&&eigen(G,id)&&einfach(G[id])?G[id]:null;
+    if(!g||!Array.isArray(g.ansehen))return null;
+    let noten=null,summen=null;
+    for(const k of Array.isArray(K)?K:[])if(Array.isArray(k.stuecke)){
+      const S=k.stuecke,n=S.length,i=S.findIndex(s=>s.gegenstand===id);
+      if(i>=0)noten=notenbild(KAT,k.melodie,S[i].takte[0],S[i].takte[1],!!S[i].schluessel,!!S[i].taktangabe,!!S[i].schluss,{links:i>0,rechts:i<n-1});
+      else if(k.ergibt===id){
+        noten=notenbild(KAT,k.melodie,S[0].takte[0],S[n-1].takte[1],!!S[0].schluessel,!!S[0].taktangabe,!!S[n-1].schluss,{links:false,rechts:false});
+        if(einfach(g.summen)&&gilt(z,g.summen))summen=k.melodie}}
+    return{art:'gegenstand',id,name:g.name,e:g.e,lines:g.ansehen,noten,summen}}
+
+  /* Pip: nächste Hinweisstufe für das, was gerade offen ist. Zählt je Sperre, bleibt auf Stufe 3.
+     Ein Ort mit irre kann Pip (selten, nie auf der letzten Stufe, einmal je Sperre) in die Irre führen; beim nächsten Antippen gesteht er es,
+     an jeder Sperre und in jedem Raum, vor allem anderen. Stand in z.stufe['i:'+Schlüssel der Sperre]: 1 Irrweg gegeben, Geständnis offen, 2 gestanden.
+     Ein Kombinationshinweis führt nie in die Irre. */
+  const IRRE_CHANCE=0.2;
+  function hinweis(z,R,K,zufall=Math.random,warte=null){
+    for(const[rid,r]of Object.entries(R))for(const x of r.orte||[])if(x.irre&&x.hinweise&&z.stufe['i:h:'+key(rid,x.id)]===1){
+      z.stufe['i:h:'+key(rid,x.id)]=2;
+      return{text:x.irre.gestaendnis,stufe:Math.min(z.stufe['h:'+key(rid,x.id)]||0,x.hinweise.length-1),gestaendnis:true}}
+    let h=null,kk=null,o=null;
+    const kb=K.find(k=>k.hinweise&&teile(k).every(t=>z.tasche.includes(t)));
+    if(kb){h=kb.hinweise;kk='h:k:'+(Array.isArray(kb.stuecke)?kb.id:kb.a+'+'+kb.b)}
+    else{o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]&&sichtbar(z,x));if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
     if(!h)return null;
-    const n=Math.min(z.stufe[kk]||0,h.length-1);z.stufe[kk]=n+1;
+    const gegeben=z.stufe[kk]||0,n=Math.min(gegeben,h.length-1),fk='f:'+kk;
+    if(gegeben>0&&gegeben<h.length&&Number.isFinite(z.stufe[fk])&&fortschritt(z)<=z.stufe[fk]&&!(kb&&kb.ohneAufwand===true)&&neuesMoeglich(z,R)){ // keine neue Handlung seit der letzten Steigerung, aber eine wäre möglich: Pip wartet
+      merke(z);
+      const W=Array.isArray(warte)?warte:[],last=z.zaehler.zuletzt.warte,da=W.map((_,i)=>i),wahl=da.length>1?da.filter(i=>i!==last):da;
+      if(!wahl.length)return{text:h[gegeben-1],stufe:gegeben-1,wartet:true};
+      const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];
+      z.zaehler.zuletzt.warte=i;return{text:W[i],stufe:gegeben-1,wartet:true}}
+    if(o&&o.irre){
+      const ik='i:'+kk;
+      if(!z.stufe[ik]&&n<h.length-1&&zufall()<IRRE_CHANCE){z.stufe[ik]=1;return{text:o.irre.text,stufe:n,irre:true,ort:o.irre.ort}}}
+    z.stufe[kk]=n+1;z.stufe[fk]=fortschritt(z);
     return{text:h[n],stufe:n}}
 
-  return{neu,klon,ort,ausloesen,geloest,kombinieren,hinweis,key,zeilenVon,zeilenKombi};
+  /* Ist noch eine Handlung möglich, die als Fortschritt zählt? Ändert z nicht. Betrachtet die erreichbaren Räume: den aktuellen, alle hinter einem Ausgang,
+     der jetzt offen ist (eine Tür mit mit gilt als offen, wenn der Gegenstand in der Tasche liegt), und über einen offenen Kartenausgang jeden Raum mit Kartenausgang
+     (die Einstiege der Stationen haben einen). Neu ist dort: ein nie betretener Raum, ein sichtbarer, nie angetippter Ort, ein Gespräch mit einem nie begonnenen
+     Startknoten, ungelesenes Wissen (Reaktion, deren Bedingung gilt; Knoten, den man mit den jetzigen Flaggen erreicht; gefundenes Versteck) und ein Fund an einem Ort,
+     der beim Antippen gesperrt war und jetzt offen ist. Rätsel zählen nicht als möglicher Fund: an ihnen hängt die Hilfe. */
+  function neuesMoeglich(z,R){
+    const b=einfach(z.bekannt)?z.bekannt:{},gelernt=w=>!!z.flaggen['gelernt:'+w];
+    const offen=(o,k)=>!fehlt(z,o,k,o.mit).length;
+    const karte=Object.keys(R).filter(rid=>(R[rid].orte||[]).some(o=>o.art==='ausgang'&&o.ziel==='karte'));
+    const erreicht=new Set([z.raum]),warte=[z.raum];
+    while(warte.length){const rid=warte.shift();
+      for(const o of R[rid].orte||[])if(o.art==='ausgang'&&sichtbar(z,o)&&offen(o,key(rid,o.id)))
+        for(const ziel of o.ziel==='karte'?karte:Array.isArray(o.ziel)&&R[o.ziel[0]]?[o.ziel[0]]:[])if(!erreicht.has(ziel)){erreicht.add(ziel);warte.push(ziel)}}
+    for(const rid of erreicht){
+      if(rid!==z.raum&&!b['r:'+rid])return true;
+      for(const o of R[rid].orte||[]){
+        const k=key(rid,o.id);
+        if(!sichtbar(z,o))continue;
+        if(!b['o:'+k])return true;
+        if((o.art==='ansehen'||o.art==='figur')&&Array.isArray(o.reaktionen)&&o.reaktionen.some(r=>einfach(r)&&r.wissen&&gilt(z,r)&&!gelernt(r.wissen)))return true;
+        if(o.art==='versteck'&&z.flaggen['nuss:'+rid]&&einfach(o.lohn)&&o.lohn.art!=='instrument'&&o.lohn.id&&!gelernt(o.lohn.id))return true;
+        if(o.art!=='raetsel'&&o.art!=='ausgang'&&(o.gibt||o.blatt)&&!z.erledigt[k]&&offen(o,k))return true;
+        if(o.art==='gespraech'){
+          const s=startKnoten(z,o);
+          if(s===undefined)continue;
+          if(!b['g:'+k+':'+s])return true;
+          const da=new Set([s]),w=[s];
+          while(w.length){const n=knotenVon(o,w.shift());if(!n)continue;
+            if(n.wissen&&!gelernt(n.wissen))return true;
+            for(const a of n.optionen||[])if(antwortDa(z,a)&&a.weiter&&!da.has(a.weiter)){da.add(a.weiter);w.push(a.weiter)}}}}}
+    return false}
+
+  /* Alte Spielstände, gibt immer ein neues Objekt zurück und ändert z nicht; die Ansicht ruft es beim Laden auf. Jede Regel erkennt einen alten Stand an einem
+     Zustand, den die heutigen Regeln nicht erzeugen, und ändert nichts an einem Stand, der heute entstanden ist:
+     1. Aus der Zeit, als das Spiel auf dem Markt begann (außerhalb des Foyers ohne pip_da), käme ein Stand nie aus seinem Raum. Er bekommt das Vorwissen
+        der Anfangsszene samt ihrem Notizbuch-Eintrag (ANFANG.flaggen), den Stadtplan und das offene Zehn-Uhr-Tor. Im Foyer ohne pip_da läuft die Szene ohnehin.
+     2. Ein geleerter Marktstand (TOR.fund erledigt) ohne zehn_uhr stammt aus der Zeit vor dem Zehn-Uhr-Tor; die Turmuhr schlägt nur beim ersten Fund,
+        der Stand käme nie mehr ins Büro. Er bekommt zehn_uhr.
+     3. Das ganze Notenblatt ohne blatt_ganz oder klavier_gespielt ohne tsch_blatt1 stammt aus der Zeit vor der Anlaufstelle (heute setzt die Kombination
+        blatt_ganz, und das Klavier braucht tsch_blatt1). Der Stand bekommt beides, das Klavier ist offen. Wer heute das Blatt hat, zeigt es erst Tschaikowski.
+     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR und BLATT1 gegen den Inhalt. */
+  function migriere(z){
+    if(!einfach(z))return z;
+    const m=klon(z);
+    if(!einfach(m.flaggen))m.flaggen={};
+    if(!Array.isArray(m.tasche))m.tasche=[];
+    const f=m.flaggen,erledigt=einfach(m.erledigt)?m.erledigt:{};
+    if(!f[PIP]&&m.raum!==ANFANG.raum){
+      for(const n of ANFANG.flaggen)f[n]=true;
+      if(!m.tasche.includes(ANFANG.gibt))m.tasche.push(ANFANG.gibt);
+      f[TOR.flagge]=true}
+    if(erledigt[TOR.fund]===true)f[TOR.flagge]=true;
+    if((m.tasche.includes(BLATT1.gegenstand)&&!f[BLATT1.ganz])||(f[BLATT1.gespielt]&&!f[BLATT1.gezeigt])){f[BLATT1.ganz]=true;f[BLATT1.gezeigt]=true}
+    for(const n of Object.keys(f))if(n.startsWith('gehoert:')&&f[n])f['kennt:'+n.slice(8)]=true;
+    const b=Array.isArray(m.blaetter)?m.blaetter:[];
+    if((f[BLATT1.gespielt]||b.includes(BLATT1.blatt))&&!f[BLATT1.benannt]){
+      for(const n of[BLATT1.benannt,BLATT1.ganz,BLATT1.gezeigt,'kennt:'+BLATT1.melodie])f[n]=true;
+      if(!b.includes(BLATT1.blatt))m.blaetter=[...b,BLATT1.blatt];
+      m.erledigt={...erledigt,[BLATT1.pult]:true}}
+    return m}
+
+  /* Beim Betreten eines Raums: der Ort, den die Ansicht sofort auslöst, oder null */
+  function eintritt(z,R){
+    const r=raumVon(R,z.raum),regeln=Array.isArray(r.eintritt)?r.eintritt:[];
+    for(const e of regeln){
+      if(!einfach(e)||!gilt(z,e))continue;
+      const o=r.orte.find(x=>x.id===e.ort);
+      if(o&&sichtbar(z,o))return e.ort}
+    return null}
+  /* Leerer Klick: Antwort aus dem Vorrat, nie dieselbe wie zuletzt (Index in vorrat(L,raum); der allgemeine Vorrat steht vorn und hat in jedem Raum dieselben Indizes) */
+  function leer(z,L,raum=z.raum,zufall=Math.random){
+    merke(z);
+    const S=vorrat(L,raum),pip=!!z.flaggen[PIP];
+    const da=S.flatMap((l,i)=>Array.isArray(l)&&l.length&&(pip||!l.some(x=>typeof x==='string'&&x.startsWith('P|')))?[i]:[]);
+    if(!da.length)return{art:'leerklick',lines:[]};
+    const last=z.zaehler.zuletzt.leer,wahl=da.length>1?da.filter(i=>i!==last):da;
+    const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];
+    z.zaehler.zuletzt.leer=i;return{art:'leerklick',lines:S[i]}}
+
+  /* Stadtplan in der Leiste: der Ausgang zur Stadt hier (oder null) und die Antwort drinnen */
+  const karteHier=(R,z)=>raumVon(R,z.raum).orte.find(o=>o.art==='ausgang'&&o.ziel==='karte'&&sichtbar(z,o))||null;
+  function karteDrinnen(z,V,zufall=Math.random){
+    merke(z);
+    const S=Array.isArray(V)?V:[],pip=!!z.flaggen[PIP];
+    const da=S.flatMap((t,i)=>typeof t==='string'&&(pip||!t.startsWith('P|'))?[i]:[]);
+    if(!da.length)return{art:'drinnen',lines:[]};
+    const last=z.zaehler.zuletzt.drinnen,wahl=da.length>1?da.filter(i=>i!==last):da;
+    const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];
+    z.zaehler.zuletzt.drinnen=i;return{art:'drinnen',lines:[S[i]]}}
+
+  /* Karte: Stationen mit Wegen */
+  const istStation=(K,s)=>eigen(K.stationen,s);
+  /* Kürzester Weg heißt: die wenigsten Stationen (Breitensuche), nicht die kürzeste Linie. Bei gleich vielen entscheidet die Reihenfolge in K.wege,
+     auch bei zwei Wegen zwischen denselben Stationen. Die Punkte sind Kopien, die Ansicht darf sie ändern. null: Station unbekannt oder nicht verbunden. */
+  function karteWeg(K,von,nach){
+    if(!istStation(K,von)||!istStation(K,nach))return null;
+    const S=K.stationen,pkt=s=>[S[s].x,S[s].y];
+    if(von===nach)return[pkt(von)];
+    const nachbarn=s=>K.wege.flatMap(([a,b,via])=>a===s?[[b,via]]:b===s?[[a,[...via].reverse()]]:[]);
+    const vor=new Map([[von,null]]),warte=[von];
+    while(warte.length){const s=warte.shift();
+      for(const[t,via]of nachbarn(s))if(!vor.has(t)){vor.set(t,[s,via]);warte.push(t)}}
+    if(!vor.has(nach))return null;
+    const kette=[];
+    for(let s=nach;vor.get(s);s=vor.get(s)[0])kette.unshift([vor.get(s)[1],s]);
+    return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)]).map(p=>[...p])}
+  const stationVon=(K,raum)=>eigen(K.raumStation,raum)?K.raumStation[raum]:null;
+  function reise(z,R,K,station){
+    if(!istStation(K,station))return{ok:false};
+    const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
+    return{ok:true,raum:r,eingang:e}}
+
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,pult,benenne,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;
