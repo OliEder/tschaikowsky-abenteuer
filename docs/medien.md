@@ -626,6 +626,14 @@ Aus den Herkunftsprotokollen; nichts davon stört das Spiel.
 
 Alle Bilder sind KI-erzeugt. Ein Hinweis in `CREDITS` (`data.js`) ist nicht angelegt; die Bedingungen von Artlist muss zuerst der Auftraggeber bestätigen.
 
+## Bildkarten für die Ordnen-Rätsel (`img/karten/`, Welle 4)
+Acht Karten (640×360, WebP) für Blatt 2: vier zur Geschichte (`g_bescherung`, `g_nussknacker`, `g_mitternacht`, `g_prinz`) und vier zum Leben Tschaikowskis (`l_wotkinsk`, `l_rubinstein`, `l_ballette`, `l_auftrag`). Erzeugt am 15.12.2026 mit Artlist (Modell Nano Banana 2, Bild-zu-Bild, 16:9, 2K) als zwei Blätter mit je vier Feldern im Raster, danach zugeschnitten.
+- Blatt Geschichte: Erzeugungs-Id `01a27b62-1195-7c6e-962d-da69defb2943`, Vorlagen Clara, Nussknacker und Mäusekönig aus Welle 3 (damit die Karten dieselben Figuren zeigen wie das Spiel).
+- Blatt Leben: Erzeugungs-Id `01a27b62-1600-745c-9db0-30d637501ae7`, Vorlagen Tschaikowski aus Welle 3 und die Heldin als Stilvorlage.
+- Zuschnitt mit Python und PIL: weiße Stege finden, je Feld 10 Pixel Rahmen wegschneiden, mittig auf 16:9, auf 640×360 verkleinern, WebP Qualität 82.
+- Kosten: 2 Erzeugungen zu 130 Credits = 260 Credits. Die Originale (PNG, 2752×1536) liegen nur im Scratchpad der Sitzung (`welle4-karten/`, mit `herkunft.md`) und lassen sich über die Ids bei Artlist wieder holen.
+- Bekannte kleine Mängel: Auf `g_bescherung` sehen zwei Mädchen Clara ähnlich. Die Standuhr auf `g_mitternacht` zeigt Ziffern (zwölf Uhr). Das Orchestrion auf `l_wotkinsk` hat zusätzlich eine Klaviatur. Tschaikowski ist auf `l_ballette` schon grauhaarig wie auf `l_auftrag` (bei Schwanensee war er 37); die Karten unterscheiden sich durch Schwan und Schloss an der Wand bzw. Brief und Nussknacker. Die Personen auf den Lebenskarten sind frei gezeichnet, nicht nach Porträts (Anton Rubinstein mit wilder Mähne nach der üblichen Beschreibung).
+
 ## Musikstücke aus der Klangwerkstatt (`audio/stuecke/`)
 Selbst gerenderte Ausschnitte (15.12.2026), je Stück vier Fassungen: `orchester`, `klavier`, `spieluhr`, `summen`. Mono, 44,1 kHz, 96 kbit/s, Lautheit etwa −18 LUFS, 24 bis 34 Sekunden. Der Dateiname nennt Stück, Fassung und Takte (zum Beispiel `walzer-spieluhr-38-60.mp3`).
 
