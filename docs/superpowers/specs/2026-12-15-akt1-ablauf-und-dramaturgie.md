@@ -4,7 +4,7 @@ Anlass: Der Auftraggeber hat den ersten Abschnitt gespielt (15.12.2026) und bem�
 
 ## Grundsatz
 1. **Jede Zeile darf nur voraussetzen, was das Kind an dieser Stelle wissen kann.** Das Wissen steht als Flagge (siehe Tabelle). Wo die Reihenfolge der Orte frei ist, hat der Text Varianten: `wenn`/`nicht` an Reaktionen, Gesprächsstart und Antworten (Mittel gibt es, siehe `welt.js`).
-2. **Das Intro legt den Rahmen**, damit spätere Texte ihn nicht erklären müssen: Ort, Zeit, Ballett, Komponist, das Problem.
+2. **Die Anfangsszene legt den Rahmen**, damit spätere Texte ihn nicht erklären müssen: Ort, Zeit, Ballett, Komponist, das Problem, Pip, Karte, Notizbuch.
 3. **Menschen stehen als Figuren in der Szene** und werden angetippt, um zu sprechen. Gegenstände zeigen keine Ringe und keine Beschriftung (A13).
 4. **Das Notizbuch erscheint erst, wenn Pip es einführt.**
 
@@ -34,7 +34,7 @@ Alles Vorwissen entsteht in der Anfangsszene, in beliebiger Reihenfolge der Orte
 **Foyer.** Verteiler. Garderobe, Hausplan, Türen. Keine Handlung hängt hier.
 **Büro.** Kalender, Gemälde, Schublade, Spieluhr, Papierkorb. Ablauf wie bisher (Schloss, Schlüssel, zweite Blatthälfte).
 **Arbeitszimmer.** Tschaikowski steht als Figur beim Schreibtisch. Er begrüßt das Kind als Tänzerin oder Tänzer der Kindergruppe, spricht über sein Missgeschick (Blätter fort), und je nach Vorwissen: war das Kind schon im Buchladen, kennt es Hoffmann (Variante); hat es Melodien gehört, kann es sie nennen. Das Gespräch löst das Klavier-Rätsel aus.
-**Buchladen außen und innen.** Der Buchhändler kennt das neue Ballett, weil die Stadt davon redet. Er sagt es von sich aus („Das Ballett im Theater erzählt genau diese Geschichte“). Die Frage „Was hat das mit Tschaikowski zu tun?“ entfällt: Der Name ist aus dem Intro bekannt, das Kind fragt „Und die Musik dazu?“, und der Buchhändler antwortet, dass Tschaikowski sie schrieb und dass er im Theater arbeitet.
+**Buchladen außen und innen.** Der Buchhändler kennt das neue Ballett, weil die Stadt davon redet. Er sagt es von sich aus („Das Ballett im Theater erzählt genau diese Geschichte“). Die Frage „Was hat das mit Tschaikowski zu tun?“ entfällt: Der Name ist aus der Anfangsszene bekannt, das Kind fragt „Und die Musik dazu?“, und der Buchhändler antwortet, dass Tschaikowski sie schrieb und dass er im Theater arbeitet.
 
 ## Pip als Schelm (unverändert)
 Selten, harmlos, mit Geständnis. Pips Hinweise bleiben subtil, sein Auftritt ist ab `pip_da`.
@@ -43,5 +43,5 @@ Selten, harmlos, mit Geständnis. Pips Hinweise bleiben subtil, sein Auftritt is
 Klick auf eine Stelle ohne Ort: eine kurze, freundliche Antwort der Erzählerin oder Pips (ab `pip_da`) aus einem Vorrat je Raum und einem allgemeinen Vorrat, nie zweimal hintereinander dieselbe („Hier gibt es nichts. Nicht mal Mäuse.“). Sie verraten nichts.
 
 ## Technik (Umsetzung)
-- `kern` (K16): Intro als `INTRO` in `raeume.js` (Zeilen, Bild, Folgeraum) mit Prüfung und `zeilenVon`; Flaggen (`pip_da`, `nb_da`, `kennt_ballett`, …) und die Texte aller Orte und Gespräche mit Varianten; Leerklick-Vorrat (`LEER`); Figuren als `gespraech`-Orte mit `figur:'<bild>'` (Bild `img/fig/<id>.webp`).
-- `ansicht` (A13): Intro zeigen; Figuren im Raum (Sprite, antippbar); Notizbuch-Knopf erst bei `nb_da`; Held und Pip größer mit Tiefenskalierung; Ringe und Beschriftungen weg, Schalter „Tippstellen zeigen“; Leerklick-Antworten.
+- `kern` (K16): `START` ist das Foyer; die Anfangsszene als geführtes Gespräch mit Tschaikowski (Figur im Foyer, nur bis `pip_da`) und Pip, mit Gabe der Karte (`hat_karte`, Gegenstand `karte`); Flaggen (`kennt_tsch`, `hat_karte`, `pip_da`, `nb_da`, `blatt_geklaut`, `kennt_ballett`) und die Texte aller Orte und Gespräche mit Varianten; Leerklick-Vorrat (`LEER`); Figuren als `gespraech`-Orte mit `figur:'<bild>'` (Bild `img/fig/<id>.webp`).
+- `ansicht` (A13): Anfangsszene (Gespräch im Foyer, Stolpern über Pip); Figuren im Raum (Sprite, antippbar); Notizbuch-Knopf erst bei `nb_da`, Kartenzugang erst bei `hat_karte`; Held und Pip größer mit Tiefenskalierung; Ringe und Beschriftungen weg, Schalter „Tippstellen zeigen“; Leerklick-Antworten.
