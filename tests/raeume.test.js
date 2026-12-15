@@ -69,8 +69,13 @@ test('Die Räume zeigen die neuen Bilder unter img/szenen',()=>{
   for(const[rid,n]of Object.entries(bild))assert.equal(RAEUME[rid].bild,'img/szenen/'+n+'.jpg');
 });
 
-test('Summen-Dateien existieren (medien liefert sie mit M2)',{todo:'bis der Strang medien die Summen liefert; danach todo entfernen'},()=>{
-  for(const m of Object.values(KATALOG.melodien))da('audio/'+m.summen+'.mp3');
+test('Summen- und Ausschnitt-Dateien existieren und kommen aus der Klangwerkstatt (audio/stuecke)',()=>{
+  for(const[id,m]of Object.entries(KATALOG.melodien)){
+    da('audio/'+m.summen+'.mp3');da('audio/'+m.ausschnitt+'.mp3');
+    assert.equal('audio/'+m.ausschnitt+'.mp3',m.klang.orchester,id+': der Ausschnitt ist die Orchesterfassung');
+    assert.equal('audio/'+m.summen+'.mp3',m.klang.summen,id+': summen ist die Summen-Fassung');
+    assert.ok(!/^nk\/|^mel\//.test(m.ausschnitt+' '+m.summen),id+': kein Verweis mehr auf die Schellack-Ausschnitte');
+  }
 });
 
 test('Jeder Raum gehört zu einer Station, und mindestens drei Stationen sind betretbar',()=>{
@@ -1108,12 +1113,12 @@ test('Suchlauf: Vorspielen geht ohne einen einzigen Hören-Ort, die Lösung brau
 });
 test('Katalog: jede Melodie hat Klangfassungen aus der Klangwerkstatt (summen, klavier, spieluhr)',()=>{
   for(const[id,m]of Object.entries(KATALOG.melodien)){
-    for(const f of['summen','klavier','spieluhr'])assert.match(m.klang[f],new RegExp('^audio/stuecke/'+id+'/'+id+'-'+f+'-\\d+-\\d+\\.mp3$'),id+'.'+f);
+    for(const f of['orchester','summen','klavier','spieluhr'])assert.match(m.klang[f],new RegExp('^audio/stuecke/'+id+'/'+id+'-'+f+'-\\d+-\\d+\\.mp3$'),id+'.'+f);
   }
   assert.deepEqual(KATALOG.fragen.map(q=>q.id).filter(i=>/^f_(marsch|walzer|zuckerfee)$/.test(i)),[],'die alten Namensfragen sind überholt');
   assert.deepEqual(KATALOG.fragen.find(q=>q.id==='f_blatt1'),{id:'f_blatt1',text:'Wie heißt das Stück auf dem ersten Notenblatt?',wenn:['tsch_blatt1'],nicht:['blatt1_benannt']});
 });
-test('Klangdateien der Klangwerkstatt liegen im Projekt (medien liefert sie)',{todo:'bis der Strang medien die Fassungen aus der Klangwerkstatt liefert; danach todo entfernen'},()=>{
+test('Klangdateien der Klangwerkstatt liegen im Projekt',()=>{
   for(const m of Object.values(KATALOG.melodien))for(const d of Object.values(m.klang))da(d);
 });
 
@@ -1173,4 +1178,11 @@ test('Die Regel der Anlaufstelle sagt, wo Tschaikowski zu finden ist, ohne das Z
 test('Die Anfangsszene ist geführt (gefuehrt:true): die Ansicht bietet kein Beenden; nur sie',()=>{
   assert.equal(ort('foyer','tsch_anfang').gefuehrt,true);
   for(const[rid,o]of alleOrte())if(!(rid==='foyer'&&o.id==='tsch_anfang'))assert.equal(o.gefuehrt,undefined,rid+'.'+o.id);
+});
+
+/* ---- K22a: Hören-Orte spielen ihre Fassung ---- */
+test('Hören-Orte: Spieluhr und Musikdose spielen die Spieluhr-Fassung, die Drehorgel das Orchester; jede Fassung gibt es im Katalog',()=>{
+  const soll={'markt.drehorgel':'orchester','buero.spieluhr':'spieluhr','buchladen.musikdose':'spieluhr'};
+  for(const[k,f]of Object.entries(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);
+    assert.equal(o.fassung||'orchester',f,k);assert.ok(KATALOG.melodien[o.melodie].klang[f],k+': keine Fassung '+f)}
 });

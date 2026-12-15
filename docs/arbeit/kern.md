@@ -2,7 +2,7 @@
 
 Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K21 sind erledigt. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K21 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
-`npm test`: 851 Tests, 849 grün, 2 `todo` (Summen-Dateien und Klangfassungen der Klangwerkstatt, beide warten auf medien), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 3250 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
+`npm test`: 856 Tests, alle grün (die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 3250 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
 ## Erledigt
 - **K5** Reaktionen mit Zustand (`reaktionen` als Objekte, `sonst`, `wissen`, `verweis`, `wenn`/`nicht`, `gelernt:`/`geklaert:`, `gelesen()`, Rätsel mit `klaert`).
@@ -87,6 +87,12 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K21 sind erledigt. K1 bis K
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
 
+**K22a, Klänge (für die Ansicht):**
+- Am Hören-Ort `KATALOG.melodien[o.melodie].klang[o.fassung||'orchester']` spielen, bei fehlender Datei Rückfall auf `audio/<ausschnitt>.mp3`. Spieluhr und Musikdose haben
+  `fassung:'spieluhr'`, die Drehorgel `orchester`. `ausschnitt` (Notizbuch, Rückfall) ist jetzt die Orchesterfassung, `summen` die Summen-Fassung, beide unter `audio/stuecke/`;
+  die Ansicht baut wie bisher `audio/<pfad>.mp3`. Am Pult `pult().summen.klang` und `pult().vorspielen.klang` (unverändert). `audio/nk/` nutzt nur noch die alte Reise.
+- Walzer und Zuckerfee beginnen in `orchester` und `klavier` mit vier Takten Einleitung, in `spieluhr` und `summen` sofort (gewollt).
+
 **K21, für die Ansicht:**
 - `o.gefuehrt===true` an einem Gespräch (heute nur `foyer.tsch_anfang`): kein „Gespräch beenden“ und kein Escape anbieten. Jeder Knoten führt ohne Bedingung zu einem Ende
   (prüft `pruefung.js`). Wiedereinstieg nach Neuladen oder Zurück wie bisher über `WELT.eintritt`.
@@ -125,7 +131,9 @@ Stand (2026-12-15): Aufgaben K1 bis K16e und K18 bis K21 sind erledigt. K1 bis K
   `spaeter` → Spieluhr im Büro („Blumenwalzer“, `kennt:walzer`) → zurück, Tipp aufs Pult → Frage [Marsch, Blumenwalzer, …] → „Blumenwalzer“ → `richtig` (Lob, `blatt1`, Blatt 1 auf dem Pult).
 - **Weggefallen:** Rätsel `passt` am Klavier (die Art bleibt in `pruefung.js` erlaubt), `klavier_gespielt` (nur noch in `migriere`), Kombinieren der Hälften durch Antippen.
 
-**Strang medien (K20):** Klangfassungen aus der Klangwerkstatt nach `audio/stuecke/<melodie>/`: `marsch-summen-1-16.mp3`, `marsch-klavier-1-16.mp3`, `marsch-spieluhr-1-16.mp3`,
+**Klangwerkstatt (künftiger Strang klang):** eine Drehorgel-Fassung des Marschs (heute spielt die Drehorgel die Orchesterfassung).
+
+**Strang medien (K20, erledigt mit 0538ae0):** Klangfassungen aus der Klangwerkstatt nach `audio/stuecke/<melodie>/`: `marsch-summen-1-16.mp3`, `marsch-klavier-1-16.mp3`, `marsch-spieluhr-1-16.mp3`,
 `walzer-summen-38-60.mp3`, `walzer-klavier-34-60.mp3`, `walzer-spieluhr-38-60.mp3`, `zuckerfee-summen-5-16.mp3`, `zuckerfee-klavier-1-16.mp3`, `zuckerfee-spieluhr-5-16.mp3`
 (Quelle `craft-out/klangwerkstatt/audio/stuecke/`, Herkunft und Lizenzen der Klänge in `index.json` dort; bis dahin steht der Test auf `todo`).
 

@@ -1,5 +1,9 @@
 /* Akt-1-Ausschnitt im Browser: Spielerwahl (A0), Karte als Mittelpunkt (A8), Orte mit Zustand, Wissen und Hören-Orte (A5). Weitere Abschnitte folgen mit A9 und A10. */
 const { test, expect } = require('@playwright/test');
+/* Klänge laut Katalog (raeume.js), statt fester Pfade: seit K22a liegen sie unter audio/stuecke/ */
+const KAT = require('../../raeume.js').KATALOG;
+const A = m => KAT.melodien[m].ausschnitt;
+const MEL_CLIPS = Object.values(KAT.melodien).map(m => `[data-clip="${m.ausschnitt}"]`).join(', ');
 
 const ort = (page, id) => page.locator(`#sc [data-id="${id}"]`);
 const titel = page => page.locator('.hud b');
@@ -34,6 +38,10 @@ async function mitStand(page, welt) {
 }
 const stand = (zusatz = {}) => ({ spieler: 'maedchen', raum: 'buero', pos: [24, 88], tasche: [], flaggen: {}, erledigt: {}, blaetter: [], stufe: {}, ...zusatz });
 const gespeichert = page => page.evaluate(() => JSON.parse(localStorage.getItem('nuss-v2')).welt);
+/* eine Klangdatei gezielt ausfallen lassen (404), um den Rückfall zu prüfen */
+const fehltDatei = (page, pfad) => page.route(u => decodeURI(u.pathname).endsWith('/' + pfad), r => r.fulfill({ status: 404, body: '' }));
+/* Ausschnitt einer Melodie laut Katalog (seit K22a die Orchesterfassung unter audio/stuecke/) */
+const aus = (page, m) => page.evaluate(x => KATALOG.melodien[x].ausschnitt, m);
 
 test.describe('Karte als Mittelpunkt', () => {
   test('der Wegweiser öffnet die Karte mit drei Zielen, die aktuelle Station trägt 📍', async ({ page }) => {
@@ -394,7 +402,7 @@ test.describe('Markt: Zustand, Wissen und Hören', () => {
     await mitTon(page, marktStand(), false);
     await ort(page, 'drehorgel').click();
     await talk(page).waitFor();
-    expect(await page.evaluate(() => mu.src)).toContain('audio/nk/marsch.mp3');
+    expect(await page.evaluate(() => mu.src)).toContain('audio/' + A('marsch') + '.mp3');
     await expect(notiz(page)).toHaveCount(0); // erst nach dem Erzählen
     await spricht(page);
     await expect(notiz(page)).toBeVisible();
@@ -717,7 +725,7 @@ test.describe('Notizbuch', () => {
     await expect(inh).toContainText(d.nennt ? d.m.name : 'Eine Melodie ' + d.m.fundort);
     await expect(inh.locator('svg.noten')).toHaveCount(1);
     await expect(inh.locator('svg.noten ellipse')).toHaveCount(7);
-    await expect(inh.locator('[data-clip="nk/marsch"]')).toHaveCount(1);
+    await expect(inh.locator(`[data-clip="${A('marsch')}"]`)).toHaveCount(1);
     const sv = await inh.locator('svg.noten').boundingBox();
     expect(sv.height).toBeGreaterThanOrEqual(80);
     await page.keyboard.press('Escape');
@@ -737,23 +745,25 @@ test.describe('Notizbuch', () => {
   test('Anhören spielt den Ausschnitt', async ({ page }) => {
     await mitTon(page, marktStand({ flaggen: gehoert('marsch') }), false);
     await nbk(page).click();
-    await nb(page).locator('[data-clip="nk/marsch"]').click();
-    expect(await page.evaluate(() => mu.src)).toContain('audio/nk/marsch.mp3');
+    await nb(page).locator(`[data-clip="${A('marsch')}"]`).click();
+    expect(await page.evaluate(() => mu.src)).toContain('audio/' + A('marsch') + '.mp3');
   });
 
   test('Summen: ohne Datei gibt es keinen Knopf, mit Datei erscheint er', async ({ page }) => {
+    const summen = KAT.melodien.marsch.summen;
+    await fehltDatei(page, 'audio/' + summen + '.mp3'); // die Summen-Datei fällt gezielt aus
     await starte(page, marktStand({ flaggen: gehoert('marsch') }));
     await nbk(page).click();
-    await expect(nb(page).locator('[data-clip="nk/marsch"]')).toHaveCount(1);
+    await expect(nb(page).locator(`[data-clip="${A('marsch')}"]`)).toHaveCount(1);
     await page.waitForTimeout(600);
-    await expect(nb(page).locator('[data-clip^="mel/"]')).toHaveCount(0);
+    await expect(nb(page).locator(`[data-clip="${summen}"]`)).toHaveCount(0);
     await page.keyboard.press('Escape');
-    // jetzt liegt die Datei da (neue Seite, damit nichts zwischengespeichert ist)
-    await page.route(/\/audio\/mel\/.*\.mp3/, r => r.fulfill({ path: require('path').join(__dirname, '../../audio/nk/marsch.mp3'), contentType: 'audio/mpeg' }));
+    // jetzt liegt die Datei da (die echte Datei; neue Seite, damit nichts zwischengespeichert ist)
+    await page.unrouteAll();
     await starte(page, marktStand({ flaggen: gehoert('marsch') }));
     await nbk(page).click();
-    await expect(nb(page).locator('[data-clip="mel/marsch-summen"]')).toHaveCount(1);
-    await expect(nb(page).locator('[data-clip="mel/marsch-summen"]')).toHaveText(/Summen/);
+    await expect(nb(page).locator(`[data-clip="${summen}"]`)).toHaveCount(1);
+    await expect(nb(page).locator(`[data-clip="${summen}"]`)).toHaveText(/Summen/);
   });
 
   test('Gelernt und Fragen: nach dem Kalender steht der Satz unter Gelernt und die Schloss-Frage unter Fragen', async ({ page }) => {
@@ -1195,7 +1205,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
   const aktuellerKlang = page => page.evaluate(() => mu.src);
   /* Reihenfolge fest vorgeben: Math.random liefert immer denselben Wert */
   const zufall = (page, wert) => page.addInitScript(w => { Math.random = () => w; }, wert);
-  const richtigerKnopf = async page => (await reihe(page)).indexOf('nk/walzer');
+  const richtigerKnopf = async page => (await reihe(page)).indexOf(A('walzer'));
 
   test('das Klavier mit gewähltem Notenblatt zeigt Notenbild, drei Klänge ohne Namen und die Frage', async ({ page }) => {
     const fehler = ohneFehler(page);
@@ -1211,7 +1221,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     expect(sv.width).toBeGreaterThanOrEqual(150);
     await expect(spielKnoepfe(page)).toHaveCount(3);
     await expect(waehlKnoepfe(page)).toHaveCount(3);
-    expect([...(await reihe(page))].sort()).toEqual(['nk/marsch', 'nk/walzer', 'nk/zuckerfee']);
+    expect([...(await reihe(page))].sort()).toEqual([A('marsch'), A('walzer'), A('zuckerfee')]);
     for (let n = 0; n < 3; n++) {
       await expect(spielKnoepfe(page).nth(n)).toHaveAccessibleName(`Klang ${n + 1} anhören`);
       await expect(waehlKnoepfe(page).nth(n)).toHaveAccessibleName(`Das ist Klang ${n + 1}`);
@@ -1356,7 +1366,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
   test('die Reihenfolge hängt vom Zufall ab, bleibt aber nach „Zurück zum Raum“ gleich', async ({ page }) => {
     await zufall(page, 0.99);
     await amKlavier(page);
-    expect(await reihe(page)).toEqual(['nk/walzer', 'nk/zuckerfee', 'nk/marsch']); // ähnliches Stück gleich hinter dem richtigen: nur im festen Zufall
+    expect(await reihe(page)).toEqual([A('walzer'), A('zuckerfee'), A('marsch')]); // ähnliches Stück gleich hinter dem richtigen: nur im festen Zufall
     // Zurück in den Raum und wieder hinein: gleiche Nummern, auch wenn der Zufall jetzt anders wäre
     await page.evaluate(() => { Math.random = () => 0; });
     for (let i = 0; i < 3; i++) {
@@ -1365,19 +1375,19 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
       await nimm(page, 'notenblatt');
       await ort(page, 'klavier').click();
       await passt(page).waitFor();
-      expect(await reihe(page), `Durchgang ${i}`).toEqual(['nk/walzer', 'nk/zuckerfee', 'nk/marsch']);
+      expect(await reihe(page), `Durchgang ${i}`).toEqual([A('walzer'), A('zuckerfee'), A('marsch')]);
     }
     // eine falsche Wahl und das Notizbuch ändern die Reihenfolge ebenfalls nicht
     await waehlKnoepfe(page).nth(1).click();
     await nbk(page).click();
     await page.keyboard.press('Escape');
-    expect(await reihe(page)).toEqual(['nk/walzer', 'nk/zuckerfee', 'nk/marsch']);
+    expect(await reihe(page)).toEqual([A('walzer'), A('zuckerfee'), A('marsch')]);
   });
 
   test('anderer Zufall, andere Reihenfolge: die richtige Antwort steht nicht immer an derselben Stelle', async ({ page }) => {
     await zufall(page, 0);
     await amKlavier(page);
-    expect(await reihe(page)).toEqual(['nk/zuckerfee', 'nk/marsch', 'nk/walzer']);
+    expect(await reihe(page)).toEqual([A('zuckerfee'), A('marsch'), A('walzer')]);
   });
 
   test('Zurück zum Raum: Leiste und Klavier sind wieder frei, nichts ist gelöst', async ({ page }) => {
@@ -1500,24 +1510,26 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
   });
 
   test('Summen: ohne Datei kein Knopf (das Spiel stockt nicht), mit Datei ein Knopf „Summen“, der spielt', async ({ page }) => {
+    const summen = KAT.melodien.walzer.summen;
+    await fehltDatei(page, 'audio/' + summen + '.mp3'); // die Summen-Datei fällt gezielt aus
     await amKlavier(page);
     await page.waitForTimeout(600);
-    await expect(passt(page).locator('[data-clip^="mel/"]')).toHaveCount(0);
+    await expect(passt(page).locator(`[data-clip="${summen}"]`)).toHaveCount(0);
     await expect(spielKnoepfe(page)).toHaveCount(3);
-    await page.route(/\/audio\/mel\/.*\.mp3/, r => r.fulfill({ path: require('path').join(__dirname, '../../audio/nk/marsch.mp3'), contentType: 'audio/mpeg' }));
+    await page.unrouteAll(); // jetzt die echte Datei
     await page.reload();
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
     await altesKlavier(page);
     await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
-    const s = passt(page).locator('.blatt [data-clip="mel/walzer-summen"]');
+    const s = passt(page).locator(`.blatt [data-clip="${summen}"]`);
     await expect(s).toHaveCount(1);
     await expect(s).toHaveText(/Summen/);
     const b = await s.boundingBox();
     expect(b.height).toBeGreaterThanOrEqual(44);
     await s.click();
-    expect(await aktuellerKlang(page)).toContain('audio/mel/walzer-summen.mp3');
+    expect(await aktuellerKlang(page)).toContain('audio/' + summen + '.mp3');
     // der Summen-Knopf zählt nicht als Klang-Knopf und beeinflusst die Nummern nicht
     await expect(spielKnoepfe(page)).toHaveCount(3);
   });
@@ -1550,14 +1562,14 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
   test('„Neu beginnen“ mischt neu: die Reihenfolge gilt nur für ein Spielen', async ({ page }) => {
     await zufall(page, 0.99);
     await amKlavier(page);
-    expect(await reihe(page)).toEqual(['nk/walzer', 'nk/zuckerfee', 'nk/marsch']);
+    expect(await reihe(page)).toEqual([A('walzer'), A('zuckerfee'), A('marsch')]);
     await page.evaluate(() => { Math.random = () => 0; startWelt(); });
     await page.locator('#sc').waitFor();
     await altesKlavier(page);
     await nimm(page, 'notenblatt');
     await ort(page, 'klavier').click();
     await passt(page).waitFor();
-    expect(await reihe(page)).toEqual(['nk/zuckerfee', 'nk/marsch', 'nk/walzer']);
+    expect(await reihe(page)).toEqual([A('zuckerfee'), A('marsch'), A('walzer')]);
   });
 
   test('kaputte Daten (unbekanntes Stück): kein Absturz, die Geschichte geht weiter statt das Kind festzuhalten', async ({ page }) => {
@@ -1972,7 +1984,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await expect(page.locator('#pz')).toHaveAttribute('aria-label', 'Anhalten');
       await nbk(page).click();
       await expect(page.locator('#pz')).toHaveAttribute('aria-label', 'Fortsetzen');
-      await nb(page).locator('[data-clip="nk/marsch"]').click();
+      await nb(page).locator(`[data-clip="${A('marsch')}"]`).click();
       await page.keyboard.press('Escape');
       await expect(nb(page)).toHaveCount(0);
       await expect(sagt(page)).toHaveText(zeile);
@@ -1990,7 +2002,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await expect(panelNb(page).locator('.mel')).toHaveCount(3);
       await expect(panelNb(page).locator('svg.noten')).toHaveCount(2); // nur das Bild des kaputten Stücks fehlt
       await expect(panelNb(page).locator('.mel').first()).toContainText('Marsch');
-      await expect(panelNb(page).locator('.mel').first().locator('[data-clip]')).toHaveCount(1);
+      await expect(panelNb(page).locator('.mel').first().locator(`[data-clip="${A('marsch')}"]`)).toHaveCount(1); // Anhören bleibt (daneben Summen, seit die Datei da ist)
       await page.locator('[data-t="gelernt"]').click();
       await expect(panelNb(page)).toContainText('Kalender');
       await page.keyboard.press('Escape');
@@ -2065,7 +2077,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await expect(panelNb(page).locator('.mel')).toHaveCount(3);
       await expect(panelNb(page).locator('.mel svg.noten')).toHaveCount(3);
       await expect(panelNb(page).locator('.mel b').first()).toContainText(await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).melodien[0].titel));
-      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(0);
+      await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(0);
       await expect(panelNb(page)).not.toContainText('Anhören');
       await page.keyboard.press('Escape');
       await expect(nb(page)).toHaveCount(0);
@@ -2073,32 +2085,32 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await page.locator('#zurueck').click();
       await expect(page.locator('.world.raetsel')).toHaveCount(0);
       await nbk(page).click();
-      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(3);
-      await expect(panelNb(page).locator('[data-clip^="nk/"]').first()).toHaveText(/Anhören/);
+      await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(3);
+      await expect(panelNb(page).locator(MEL_CLIPS).first()).toHaveText(/Anhören/);
       await page.keyboard.press('Escape');
       // gelöst: auch dann wieder
       await nimm(page, 'notenblatt');
       await ort(page, 'klavier').click();
       await passt(page).waitFor();
       const reihe = await passt(page).locator('.kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
-      await passt(page).locator('.kl .opt').nth(reihe.indexOf('nk/walzer')).click();
+      await passt(page).locator('.kl .opt').nth(reihe.indexOf(A('walzer'))).click();
       await page.locator('#nx').click();
       await expect(page.locator('.world.raetsel')).toHaveCount(0);
       await nbk(page).click();
-      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(3);
+      await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(3);
       expect(fehler).toEqual([]);
     });
 
     test('auch beim Zahlenschloss gibt es im Notizbuch kein Anhören', async ({ page }) => {
       await starte(page, stand({ flaggen: GEHOERT }));
       await nbk(page).click();
-      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(3);
+      await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(3);
       await page.keyboard.press('Escape');
       await ort(page, 'schublade').click();
       await page.locator('#p .lockd').waitFor();
       await nbk(page).click();
       await expect(panelNb(page).locator('.mel')).toHaveCount(3);
-      await expect(panelNb(page).locator('[data-clip^="nk/"]')).toHaveCount(0);
+      await expect(panelNb(page).locator(MEL_CLIPS)).toHaveCount(0);
     });
   });
 
@@ -2116,7 +2128,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await passt(page).waitFor();
       const reihe = await passt(page).locator('.kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
       expect(reihe).not.toContain('nk/extra');
-      expect(reihe).toContain('nk/walzer');
+      expect(reihe).toContain(A('walzer'));
       expect(reihe.length).toBeGreaterThanOrEqual(2);
       expect(fehler).toEqual([]);
     });
@@ -2149,7 +2161,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
     });
 
     test('ein Rätsel mit Auswahl (choice) und das Hörrätsel bekommen ebenfalls den Fokus', async ({ page }) => {
-      for (const q of [{ choice: 'Frage?', a: ['richtig', 'falsch'], why: 'P|Nein.' }, { hear: 'Welcher Klang?', clip: 'nk/marsch', a: ['Marsch', 'Walzer'], why: 'P|Nein.' }]) {
+      for (const q of [{ choice: 'Frage?', a: ['richtig', 'falsch'], why: 'P|Nein.' }, { hear: 'Welcher Klang?', clip: A('marsch'), a: ['Marsch', 'Walzer'], why: 'P|Nein.' }]) {
         await starte(page, stand());
         await page.evaluate(q => { RAEUME.buero.orte.find(o => o.id === 'schublade').raetsel = q; }, q);
         await ort(page, 'schublade').click();
@@ -2289,7 +2301,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       const basis = await zahl(page);
       await oeffne(page);
       const reihe = await passt(page).locator('.kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
-      await passt(page).locator('.kl .opt').nth(reihe.indexOf('nk/walzer')).click();
+      await passt(page).locator('.kl .opt').nth(reihe.indexOf(A('walzer'))).click();
       await page.locator('#nx').click();
       await expect(page.locator('.world.raetsel')).toHaveCount(0);
       expect(await zahl(page)).toBe(basis);
@@ -3749,7 +3761,7 @@ test.describe('Notenpult (A17a)', () => {
     const erwartet = d.q.vergleich && d.q.vergleich[anders] ? d.q.vergleich[anders] : d.q.falsch;
     expect(await pultText(page)).toBe(zeileText(erwartet[0]));
     await pultWeiter(page);
-    await quellenEnden(page, 'audio/' + d.mel[anders].ausschnitt + '.mp3'); // der Vergleichsklang ist das genannte Stück (Rückfall, solange die Klavier-Fassung fehlt)
+    await quellenEnden(page, d.mel[anders].klang.klavier); // der Vergleichsklang ist die Klavier-Fassung des genannten Stücks
     await page.locator('#pknoepfe [data-p]').first().click(); // Weiter zur Frage
     await pultWeiter(page);
     await expect(page.locator(`[data-p="${anders}"]`)).toBeVisible();
@@ -3790,23 +3802,26 @@ test.describe('Notenpult (A17a)', () => {
     }
   });
 
-  test('Klänge: fehlt die Fassung der Klangwerkstatt, kommt ohne Hänger der bisherige Klang; liegt sie da, spielt sie', async ({ page }) => {
+  test('Klänge: Summen und Klavier fordern ihre Fassung beim Server an; fehlt sie, kommt ohne Hänger der Ausschnitt', async ({ page }) => {
     const d = await amPult(page, {}, true);
     const m = d.mel[d.q.benennen];
+    const geladen = [];
+    page.on('response', r => { if (/\/audio\//.test(r.url())) geladen.push([decodeURI(new URL(r.url()).pathname).slice(1), r.status()]); });
     await oeffnen(page, d);
     await pultWeiter(page);
-    await page.locator('[data-p="summen"]').click();
-    await quellenEnden(page, 'audio/' + m.ausschnitt + '.mp3'); // Summen-Fassung und Summen-Datei fehlen: der Ausschnitt
-    await page.locator('[data-p="weiter"]').click(); await pultWeiter(page);
-    await quellenEnden(page, 'audio/' + m.ausschnitt + '.mp3');
-    // jetzt liegen die Fassungen da
-    await page.route(/\/audio\/stuecke\/.*\.mp3/, r => r.fulfill({ path: require('path').join(__dirname, '../../audio/nk/walzer.mp3'), contentType: 'audio/mpeg' }));
-    await page.locator('#zurueck').click();
-    await oeffnen(page, d); await pultWeiter(page);
     await page.locator('[data-p="summen"]').click();
     await quellenEnden(page, m.klang.summen);
     await page.locator('[data-p="weiter"]').click(); await pultWeiter(page);
     await quellenEnden(page, m.klang.klavier);
+    await expect.poll(() => geladen.filter(([p, st]) => (p === m.klang.summen || p === m.klang.klavier) && st < 300).map(([p]) => p).sort()).toEqual([m.klang.klavier, m.klang.summen].sort());
+    // jetzt fehlen die beiden Fassungen: der Ausschnitt
+    await fehltDatei(page, m.klang.summen); await fehltDatei(page, m.klang.klavier);
+    await page.locator('#zurueck').click();
+    await oeffnen(page, d); await pultWeiter(page);
+    await page.locator('[data-p="summen"]').click();
+    await quellenEnden(page, 'audio/' + m.ausschnitt + '.mp3');
+    await page.locator('[data-p="weiter"]').click(); await pultWeiter(page);
+    await quellenEnden(page, 'audio/' + m.ausschnitt + '.mp3');
   });
 
   test('Ton aus: kein Klang, ein dezenter Hinweis auf den Ton-Knopf, das Notenbild bleibt', async ({ page }) => {
@@ -3841,7 +3856,7 @@ test.describe('Notenpult (A17a)', () => {
     await page.evaluate(w => { for (const f of w) W.z.flaggen[f] = true; }, spielt.wenn);
     await ort(page, 'klavier').click();
     await spricht(page);
-    await quellenEnden(page, 'audio/' + d.mel[spielt.spielt].ausschnitt + '.mp3');
+    await quellenEnden(page, d.mel[spielt.spielt].klang.klavier);
   });
 
   for (const [b, h] of [[1100, 700], [750, 342], [390, 664], [320, 568], [667, 375]]) {
@@ -3949,7 +3964,7 @@ test.describe('Gegenstände ansehen (A17b)', () => {
     expect(a.summen).toBeTruthy();
     await page.locator(`#inv [data-g="${ganz}"]`).click();
     await ansicht(page).locator('[data-a="summen"]').click();
-    await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(await page.evaluate(m => 'audio/' + KATALOG.melodien[m].ausschnitt + '.mp3', a.summen));
+    await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(await page.evaluate(m => KATALOG.melodien[m].klang.summen, a.summen));
   });
 
   test('Tastatur: Tab bleibt im Fenster, Escape schließt; der Stadtplan öffnet keine Ansicht; im Gespräch tut ein Tipp nichts', async ({ page }) => {
@@ -4201,6 +4216,29 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
       if (Math.abs(f.pos[0] - m.fx) > m.soll + 6) expect(seite, `${wo}: Seite, von der es kommt`).toBe(seiteVon || seite);
       expect(m.gespiegelt, `${wo}: schaut zur Figur`).toBe(m.fx < m.x);
       expect(Math.sign(m.pip - m.kind), `${wo}: Pip auf der anderen Seite`).toBe(Math.sign(m.kind - m.figurPx));
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('Hören-Orte spielen ihre Fassung aus den Daten (Spieluhr und Musikdose die Spieluhr-Fassung) und fordern sie beim Server an; fehlt sie, der Ausschnitt', async ({ page }) => {
+    const fehler = []; page.on('pageerror', e => fehler.push(e.message));
+    await page.goto('/index.html');
+    const orte = await page.evaluate(() => Object.entries(RAEUME).flatMap(([raum, r]) => r.orte.filter(o => o.art === 'hoeren' && o.melodie).map(o => ({ raum, id: o.id, pos: Object.values(r.eingaenge)[0], zeige: o.zeige || null,
+      soll: KATALOG.melodien[o.melodie].klang[o.fassung || 'orchester'], fassung: o.fassung || 'orchester', rueckfall: 'audio/' + KATALOG.melodien[o.melodie].ausschnitt + '.mp3' }))));
+    expect(orte.filter(o => o.fassung === 'spieluhr').length, 'Spieluhr und Musikdose').toBeGreaterThanOrEqual(2);
+    for (const fehlt of [false, true]) for (const o of orte) {
+      if (fehlt) await fehltDatei(page, o.soll);
+      await page.evaluate(([w]) => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: false, welt: w })); }, [stand({ raum: o.raum, pos: o.pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } })]);
+      await page.reload();
+      await page.locator('#weltgo').click();
+      await page.locator('#sc').waitFor();
+      await page.waitForTimeout(450);
+      if (!(await ort(page, o.id).count())) { await page.evaluate(i => { const x = WELT.ort(RAEUME, W.z.raum, i); delete x.zeige; zeichneOrte(); }, o.id); } // nur für die Prüfung sichtbar machen
+      const antwort = fehlt ? null : page.waitForResponse(r => decodeURI(new URL(r.url()).pathname) === '/' + o.soll);
+      await ort(page, o.id).click();
+      await expect.poll(() => page.evaluate(() => decodeURI(mu.src)), `${o.raum}.${o.id}`).toContain(fehlt ? o.rueckfall : o.soll);
+      if (antwort) expect((await antwort).status(), `${o.soll} beim Server`).toBeLessThan(300);
+      if (fehlt) await page.unrouteAll();
     }
     expect(fehler).toEqual([]);
   });

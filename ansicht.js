@@ -682,11 +682,12 @@ function spieleKlang(quellen){
   naechste()}
 const melodieKlang=(id,fassung)=>spieleKlang(klangQuellen(KATALOG.melodien[id],fassung));
 
-/* Hören-Ort: die Melodie spielt (bei Ton aus nicht von selbst), beim ersten Mal erzählt die Erzählerin und danach kommt der Hinweis.
+/* Hören-Ort: die Melodie spielt in der Fassung des Orts (bei Ton aus nicht von selbst), beim ersten Mal erzählt die Erzählerin und danach kommt der Hinweis.
    Wird das Spiel mitten in der Erzählung verlassen, läuft die Rückmeldung nicht mehr (gen); der Hörstand (gehoert:) ist schon gespeichert. */
-function hoeren(r,weiter){
+function hoeren(r,weiter,fassung){
   const m=KATALOG.melodien[r.melodie];
-  if(m&&!P.mute)clip(m.ausschnitt);
+  /* die Fassung des Orts (K22a: Spieluhr und Musikdose spieluhr, sonst orchester); fehlt die Datei, der Ausschnitt */
+  if(m&&!P.mute)melodieKlang(r.melodie,fassung||'orchester');
   /* Die Flagge notiert:<id> steht erst beim Hinweis: Wurde das Spiel mitten in der Erzählung verlassen, kommt er beim nächsten Antippen nach. */
   const flagge='notiert:'+r.melodie;
   sprich(r.lines,()=>{
@@ -847,7 +848,7 @@ function antwort(r,id,von){
     case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);if(r.spielt)melodieKlang(r.spielt,'klavier');weiter()});
     case 'gegenstand':return sprich(r.lines,weiter);
     case 'versteck':return sprich(r.lines,()=>{fund(r);weiter()});
-    case 'hoeren':return hoeren(r,weiter);
+    case 'hoeren':return hoeren(r,weiter,WELT.ort(RAEUME,W.z.raum,id).fassung);
     case 'gespraech':{
       if(!r.von||r.ort===id)return gespraech(r);
       /* Umleitung (leitet): ein anderer Ort führt ins Gespräch; die Figur geht zum Gesprächspartner */
