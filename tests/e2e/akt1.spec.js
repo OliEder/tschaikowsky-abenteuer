@@ -2813,7 +2813,9 @@ test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
       await ort(page, 'kalender').click();
       await page.waitForTimeout(250);
       const t = await page.locator('#held').getAttribute('transform');
-      expect(t).toMatch(/scale\(1\.[0-9]+\)/);
+      const f = +t.match(/scale\(([\d.]+)\)/)[1], y = +t.match(/translate\([\d.-]+ ([\d.-]+)\)/)[1];
+      expect(f).toBeGreaterThan(1); // größer als das gezeichnete Grundmaß
+      expect(f).toBeCloseTo(await page.evaluate(y => skala(y, RAEUME[W.z.raum].massstab) / PROPORTION.HELD_BASIS, y), 1);
     });
   });
 });
@@ -3516,6 +3518,8 @@ test.describe('Stadtplan in der Leiste (A16b)', () => {
     await page.evaluate(() => stadtplan());
     expect(await karte(page).count()).toBe(0);
     await page.keyboard.press('Escape');
+    await page.waitForTimeout(500);
+    expect(await karte(page).count(), 'auch nicht nachträglich, wenn das Notizbuch zu ist').toBe(0);
     await starte(page, 'buero');
     await ort(page, 'schublade').click();
     await expect(page.locator('.world.raetsel')).toHaveCount(1);
@@ -3540,6 +3544,14 @@ test.describe('Stadtplan in der Leiste (A16b)', () => {
     await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveAttribute('aria-pressed', 'false');
     expect(await page.evaluate(() => W.sel)).toBeNull();
     await expect(talk(page)).toHaveCount(0); // kein „Das passt nicht zusammen“
+    // drinnen ebenso: die Auswahl ist danach aufgehoben
+    await starte(page, 'buero', ANFANG, { tasche: ['karte', 'schluessel'] });
+    await page.locator('#inv [data-g="schluessel"]').click();
+    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveAttribute('aria-pressed', 'true');
+    await plan(page).click();
+    await expect(blase(page)).toBeVisible();
+    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveAttribute('aria-pressed', 'false');
+    expect(await page.evaluate(() => W.sel)).toBeNull();
   });
 
   test('Tastatur: Enter auf dem Knopf öffnet die Karte, Escape schließt sie und der Fokus liegt wieder auf dem Knopf', async ({ page }) => {
@@ -3549,5 +3561,42 @@ test.describe('Stadtplan in der Leiste (A16b)', () => {
     await expect(karte(page)).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(plan(page)).toBeFocused();
+  });
+});
+
+/* ---------- Maßstab je Raum (A16c) ---------- */
+test.describe('Maßstab je Raum (A16c)', () => {
+  /* gezeichnete Höhe in Einheiten der Szene */
+  const hoehe = (page, sel) => page.evaluate(s => document.querySelector(s).getBoundingClientRect().height / document.querySelector('#sc').getScreenCTM().d, sel);
+  test('in jedem Raum ist das Kind so groß wie skala(y) mal Maßstab, Pip halb so groß; Erwachsene ohne eigene Höhe ebenso im Maßstab', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitStand(page, null);
+    const raeume = await page.evaluate(() => Object.keys(RAEUME));
+    for (const raum of raeume) {
+      const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
+      await mitStand(page, stand({ raum, pos, tasche: ['karte'], flaggen: ANFANG }));
+      await page.locator('#weltgo').click();
+      await page.locator('#sc').waitFor();
+      const soll = await page.evaluate(() => ({ kind: skala(W.z.pos[1], RAEUME[W.z.raum].massstab), m: RAEUME[W.z.raum].massstab === undefined ? 1 : RAEUME[W.z.raum].massstab }));
+      expect(await hoehe(page, '#heldk image:not(#heldpip)'), raum).toBeCloseTo(soll.kind, 0);
+      expect(await hoehe(page, '#heldpip'), raum).toBeCloseTo(soll.kind * .5, 0);
+      for (const f of await page.evaluate(() => RAEUME[W.z.raum].orte.filter(o => o.figur && WELT.sichtbar(W.z, o) && document.querySelector(`#spl [data-id="${o.id}"] image`)).map(o => ({ id: o.id, h: figurHoehe(o, RAEUME[W.z.raum].massstab) }))))
+        expect(await page.locator(`#spl [data-id="${f.id}"] image`).evaluate(e => +e.getAttribute('height')), `${raum}.${f.id}`).toBeCloseTo(f.h, 1);
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('im Raum mit dem größten Maßstab (laut Daten) ist das Kind größer als ohne Maßstab, im kleinsten kleiner', async ({ page }) => {
+    await mitStand(page, null);
+    const [gross, klein] = await page.evaluate(() => { const r = Object.keys(RAEUME).sort((a, b) => (RAEUME[a].massstab || 1) - (RAEUME[b].massstab || 1)); return [r[r.length - 1], r[0]]; });
+    for (const [raum, mehr] of [[gross, true], [klein, false]]) {
+      const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
+      await mitStand(page, stand({ raum, pos, tasche: ['karte'], flaggen: ANFANG }));
+      await page.locator('#weltgo').click();
+      await page.locator('#sc').waitFor();
+      const ohne = await page.evaluate(() => skala(W.z.pos[1]));
+      const ist = await hoehe(page, '#heldk image:not(#heldpip)');
+      if (mehr) expect(ist, raum).toBeGreaterThan(ohne * 1.1); else expect(ist, raum).toBeLessThan(ohne * .95);
+    }
   });
 });

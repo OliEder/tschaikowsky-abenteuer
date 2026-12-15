@@ -430,11 +430,22 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
     nah(figurHoehe({y:86}),skala(86)*P.ERWACHSEN);
     for(const h of[0,-3,NaN,'30',null])nah(figurHoehe({y:86,hoehe:h}),skala(86)*P.ERWACHSEN);
   });
-  test('alle Räume: das Kind ist auf dem ganzen Weg so groß wie vorgesehen, jede Figur der Daten größer als das Kind an ihrem Fußpunkt und passt ins Bild',()=>{
+  test('alle Räume: das Kind ist auf dem ganzen Weg so groß wie vorgesehen (mal Maßstab des Raums), jede Figur der Daten größer als das Kind an ihrem Fußpunkt und passt ins Bild',()=>{
     for(const[id,r]of Object.entries(RAEUME)){
-      for(const[,y]of r.weg){const h=skala(y);assert.ok(h>=P.HELD_HINTEN&&h<=P.HELD_VORN,id);assert.ok(y-h>=0,id+': Kopf im Bild')}
-      for(const o of r.orte.filter(o=>o.figur)){const h=figurHoehe(o);assert.ok(h>skala(o.y),id+'.'+o.id);assert.ok(o.y-h>=0,id+'.'+o.id+': Kopf im Bild')}
+      const m=r.massstab===undefined?1:r.massstab;
+      for(const[,y]of r.weg){const h=skala(y,m);assert.ok(h>=P.HELD_HINTEN*m-1e-9&&h<=P.HELD_VORN*m+1e-9,id);assert.ok(y-h>=0,id+': Kopf im Bild')}
+      for(const o of r.orte.filter(o=>o.figur)){const h=figurHoehe(o,m);assert.ok(h>skala(o.y,m),id+'.'+o.id);assert.ok(o.y-h>=0,id+'.'+o.id+': Kopf im Bild')}
     }
+  });
+  test('Maßstab je Raum: skala und figurHoehe wachsen mit dem Maßstab, ohne oder mit Unbrauchbarem gilt 1, begrenzt auf 0,6 bis 2,2',()=>{
+    const{massstab}=require('../ansicht.js');
+    for(const y of[64,80,92])nah(skala(y,1.5),skala(y)*1.5);
+    nah(figurHoehe({y:86},1.7),skala(86)*1.7*P.ERWACHSEN);
+    assert.equal(figurHoehe({y:86,hoehe:20},1.7),20); // eine eigene Höhe ist schon in Einheiten der Szene
+    for(const m of[undefined,null,NaN,'1.5',0,-2,Infinity])nah(massstab(m),1);
+    nah(massstab(.3),.6);nah(massstab(5),2.2);nah(massstab(1.25),1.25);
+    nah(skala(NaN,2),P.HELD_VORN*2);
+    for(const[id,r]of Object.entries(RAEUME))if(r.massstab!==undefined)nah(massstab(r.massstab),r.massstab,id); // die Daten liegen im erlaubten Bereich
   });
 }
 

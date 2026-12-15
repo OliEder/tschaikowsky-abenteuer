@@ -32,16 +32,20 @@ function punktBei(pts,d){
 /* ---------- Tiefenskalierung (rein, in Node testbar) ---------- */
 /* Höhe des Kindes (Einheiten der Szene 160×100) am Fußpunkt y: vorn (Y_VORN) HELD_VORN, hinten (Y_HINTEN) HELD_HINTEN, dazwischen linear, außerhalb geklammert.
    Die Laufwege der Räume liegen vorn (y 88 bis 92), dort ist das Kind etwa 29 bis 30 hoch (vorher 20, im Spieltest viel zu klein neben Türen und Möbeln).
-   Erwachsene ohne eigene Höhe in den Daten (hoehe) sind ERWACHSEN mal so groß wie das Kind am selben Fußpunkt, Pip PIP mal (halb so groß wie das Kind).
+   Erwachsene ohne eigene Höhe in den Daten (hoehe) sind ERWACHSEN mal so groß wie das Kind am selben Fußpunkt (1,27 nach Messung von kern, K19c), Pip PIP mal (halb so groß wie das Kind).
    Das Sprite des Kindes hat das Seitenverhältnis 3:5 (gezeichnet in HELD_BASIS Einheiten Höhe und mit scale vergrößert). */
-const PROPORTION={Y_VORN:92,Y_HINTEN:64,HELD_VORN:30,HELD_HINTEN:22,ERWACHSEN:1.22,PIP:.5,HELD_BASIS:20};
-function skala(y){
-  const P=PROPORTION;
-  if(typeof y!=='number'||!Number.isFinite(y))return P.HELD_VORN;
+const PROPORTION={Y_VORN:92,Y_HINTEN:64,HELD_VORN:30,HELD_HINTEN:22,ERWACHSEN:1.27,PIP:.5,HELD_BASIS:20};
+/* Maßstab eines Raums (massstab in raeume.js): Die Bilder sind aus unterschiedlicher Entfernung gezeichnet, im Büro steht man nah an der Wand.
+   Ein fehlender oder unbrauchbarer Wert gilt als 1, sonst wird er auf MASSSTAB_MIN bis MASSSTAB_MAX begrenzt (wie die Datenprüfung in kern). */
+const MASSSTAB_MIN=.6,MASSSTAB_MAX=2.2;
+const massstab=m=>typeof m==='number'&&Number.isFinite(m)&&m>0?Math.max(MASSSTAB_MIN,Math.min(MASSSTAB_MAX,m)):1;
+function skala(y,m=1){
+  const P=PROPORTION,f=massstab(m);
+  if(typeof y!=='number'||!Number.isFinite(y))return P.HELD_VORN*f;
   const t=Math.max(0,Math.min(1,(y-P.Y_HINTEN)/(P.Y_VORN-P.Y_HINTEN)));
-  return P.HELD_HINTEN+t*(P.HELD_VORN-P.HELD_HINTEN)}
-/* Höhe einer Figur der Daten: eigene Höhe (hoehe, eine positive Zahl), sonst ein Erwachsener an seinem Fußpunkt */
-const figurHoehe=o=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y)*PROPORTION.ERWACHSEN;
+  return(P.HELD_HINTEN+t*(P.HELD_VORN-P.HELD_HINTEN))*f}
+/* Höhe einer Figur der Daten: eigene Höhe (hoehe, eine positive Zahl, in Einheiten der Szene und ohne Maßstab), sonst ein Erwachsener an seinem Fußpunkt im Maßstab des Raums */
+const figurHoehe=(o,m=1)=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y,m)*PROPORTION.ERWACHSEN;
 
 /* ---------- Flächen der Orte (rein, in Node testbar) ---------- */
 /* Ein Ort kann eine Fläche haben (flaeche:[[x1,y1,x2,y2],…], Rechtecke in Einheiten der Szene 160×100, zum Beispiel die Straße eines Ausgangs zur Stadt).
@@ -304,7 +308,7 @@ const capSvg=(o,y)=>{const[a,dx]=capAnker(o.x,o.cap);return `<text class="cap" x
    Anfangsszene: Tschaikowski eilt davon, das Kind stolpert über Pip (die Flagge pip_da kommt erst mit der letzten Antwort). */
 const AUFTRITT={'foyer.tsch_anfang':{knoten:'stolpern',fort:true,pip:true}};
 function figurSvg(o,klasse,fort){
-  const h=figurHoehe(o),bw=Math.max(tipp,h*.45),bh=Math.max(tipp,h);
+  const h=figurHoehe(o,raumMass()),bw=Math.max(tipp,h*.45),bh=Math.max(tipp,h);
   return `<g class="sp fig${klasse}${fort?' fort':''}" data-id="${esc(o.id)}" tabindex="${fort?-1:0}" role="button" aria-label="${esc(o.cap)}"${fort?' aria-hidden="true"':''} transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${(h*.2).toFixed(2)}" ry="${(h*.045).toFixed(2)}"/><image href="img/fig/${esc(o.figur)}.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><rect class="treffer" x="${(-bw/2).toFixed(2)}" y="${(-bh).toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}"/>${capSvg(o,4.5)}</g>`}
 
 /* Versteckter Nussknacker: kleine Figur (NUSS_HOEHE Einheiten) am Fußpunkt mit weichem Schatten, ohne Ring und Beschriftung (auch nicht mit „Tippstellen zeigen“),
@@ -552,7 +556,9 @@ function gespraech(r){
   zeige(r.knoten)}
 
 /* Ort und Größe des Kindes: das Sprite ist HELD_BASIS hoch gezeichnet und wird nach der Tiefe (skala) vergrößert */
-const heldTransform=(x,y)=>`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(skala(y)/PROPORTION.HELD_BASIS).toFixed(4)})`;
+/* Maßstab des aktuellen Raums (für Kind, Pip, Erwachsene und das Lauftempo) */
+const raumMass=()=>massstab(W&&RAEUME[W.z.raum]?RAEUME[W.z.raum].massstab:1);
+const heldTransform=(x,y)=>`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(skala(y,raumMass())/PROPORTION.HELD_BASIS).toFixed(4)})`;
 /* Bewegung: Linie entlang laufen, setze(x, y, links) zeichnet jeden Schritt */
 function animiere(pts,tempo,setze,fertig){
   const g=gen,L=laenge(pts),ende=pts[pts.length-1];
@@ -568,7 +574,7 @@ function animiere(pts,tempo,setze,fertig){
 
 function gehe(ziel,fertig){
   const z=W.z,pts=pfad(RAEUME[z.raum].weg,z.pos,ziel);
-  animiere(pts,40,(x,y,links)=>{
+  animiere(pts,40*raumMass(),(x,y,links)=>{ // eine größer gezeichnete Figur geht im Bild entsprechend schneller (gleiche Schrittzahl)
     const h=$('#held');if(!h)return;
     h.setAttribute('transform',heldTransform(x,y));
     $('#heldk').setAttribute('transform',links?'scale(-1 1)':'')},
@@ -611,7 +617,7 @@ function tippe(id,laufen=true,stelle=null){
   if(!WELT.sichtbar(z,o))return;
   W.busy=true;W.zuletzt=id;leerWeg();
   const ziel=stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
-  if(laufen)schimmer(...(ziel!==stelle&&o.figur?[o.x,o.y-figurHoehe(o)/2]:ziel));
+  if(laufen)schimmer(...(ziel!==stelle&&o.figur?[o.x,o.y-figurHoehe(o,raumMass())/2]:ziel));
   const los=()=>{
     const nuss='nuss:'+z.raum,vorher=!!z.flaggen[nuss],r=WELT.ausloesen(z,RAEUME,id,benutzt);
     if(r.art==='versteck')r.erstfund=!vorher&&!!z.flaggen[nuss];
@@ -773,4 +779,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
