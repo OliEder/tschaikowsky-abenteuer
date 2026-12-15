@@ -3,3 +3,6 @@ node_modules/
 test-results/
 playwright-report/
 .worktrees/
+
+# Klangbibliothek (VSCO 2), nur lokal, nicht im Repository
+klangbibliothek/
