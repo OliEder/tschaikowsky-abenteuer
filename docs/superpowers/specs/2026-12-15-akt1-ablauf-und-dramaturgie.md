@@ -48,7 +48,7 @@ Befund des Auftraggebers: Mit dem fertigen Blatt kam er im Arbeitszimmer nicht w
    - Falsch: Kein Tadel. Tschaikowski spielt das genannte Stück zum Vergleich („Der Marsch geht so … Hörst du den Unterschied? Zähl mit!“) und fragt erneut.
    - „Ich weiß es noch nicht“: „Dann hör dich um. Irgendwo in der Stadt spielt jemand genau diese Melodie.“ Das Blatt bleibt auf dem Pult, das Kind kann jederzeit wiederkommen und antworten.
 4. **Nötig ist nur der eine richtige Ort** (für Blatt 1 die Spieluhr im Büro nebenan), nicht alle drei. Die anderen Hören-Orte bereichern die Auswahl und das Notizbuch. Pips Hilfe steigert wie bisher: erst allgemein („In der Stadt spielt überall Musik“), zuletzt in der Welt verankert („Im Büro nebenan klimpert etwas“).
-5. **Notizbuch:** Gehörte Melodien stehen dort mit Name, Notenbild und Klang; das Nachhören ist auch während der offenen Frage erlaubt (Vergleichen nach Gehör ist das Lernziel).
+5. **Notizbuch:** Gehörte Melodien stehen dort mit Name, Notenbild und Summen (seit dem 16.12.2026 nur Summen und das Spielen auf gesammelten Melodieinstrumenten, keine Aufnahmen der Orte; siehe Entwurf der Klangwerkstatt, „Klänge gehören an ihren Ort“); das Summen ist auch während der offenen Frage erlaubt (Vergleichen nach Gehör ist das Lernziel). Wer die Spieluhr noch einmal hören will, geht ins Büro.
 6. **Muster für alle Blätter:** Fund zeigen, aufs Pult, summen und vorspielen, benennen. Je Blatt ein Besuch.
 Technik: K20 (kern: Gespräch, Pult, Namen an den Hören-Orten, Vergleichsspiel, Suchlauf, alte Stände), A17 (ansicht: Ablauf am Pult mit Summen, Vorspielen, Notenbild und Namenswahl), Klang: Klavier- und Summen-Fassungen aus der Klangwerkstatt (bis zur Hörfreigabe die vorhandenen Aufnahmen).
 
