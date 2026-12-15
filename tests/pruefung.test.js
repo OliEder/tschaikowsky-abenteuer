@@ -67,6 +67,19 @@ const FAELLE=[
  ['Kombination mit lines als Text',(R,K)=>{K[0].lines='E|Zusammen.'},'Kombination stein+schluessel: lines muss eine Liste sein'],
  ['Kombination ist kein Objekt',(R,K)=>{K.push(null)},'Kombination Nr. 2: kein Objekt'],
  ['Kombination mit ohneAufwand als Text',(R,K)=>{K[0].ohneAufwand='ja'},'Kombination stein+schluessel: ohneAufwand muss true oder false sein'],
+ ['flaeche ist keine Liste',R=>{R.b.orte[3].flaeche='x'},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
+ ['flaeche ist leer',R=>{R.b.orte[3].flaeche=[]},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
+ ['flaeche mit fünf Rechtecken',R=>{R.b.orte[3].flaeche=Array.from({length:5},()=>[80,40,100,60])},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
+ ['Rechteck mit drei Zahlen',R=>{R.b.orte[3].flaeche=[[80,40,100]]},'b.tor: Rechteck 1 der flaeche muss [x1,y1,x2,y2] aus Zahlen sein'],
+ ['Rechteck mit Text',R=>{R.b.orte[3].flaeche=[[80,40,100,60],[80,'40',100,60]]},'b.tor: Rechteck 2 der flaeche muss [x1,y1,x2,y2] aus Zahlen sein'],
+ ['Rechteck mit NaN',R=>{R.b.orte[3].flaeche=[[80,NaN,100,60]]},'b.tor: Rechteck 1 der flaeche muss [x1,y1,x2,y2] aus Zahlen sein'],
+ ['Rechteck verkehrt herum',R=>{R.b.orte[3].flaeche=[[100,40,80,60]]},'b.tor: Rechteck 1 der flaeche braucht x1<x2 und y1<y2'],
+ ['Rechteck ohne Höhe',R=>{R.b.orte[3].flaeche=[[80,50,100,50]]},'b.tor: Rechteck 1 der flaeche braucht x1<x2 und y1<y2'],
+ ['Rechteck rechts außerhalb',R=>{R.b.orte[3].flaeche=[[80,40,161,60]]},'b.tor: Rechteck 1 der flaeche liegt außerhalb der Szene (x 0 bis 160, y 0 bis 100)'],
+ ['Rechteck oben außerhalb',R=>{R.b.orte[3].flaeche=[[80,-1,100,60]]},'b.tor: Rechteck 1 der flaeche liegt außerhalb der Szene (x 0 bis 160, y 0 bis 100)'],
+ ['Ankerpunkt außerhalb der flaeche',R=>{R.b.orte[3].flaeche=[[100,0,160,100]]},'b.tor: der Ankerpunkt x,y liegt in keinem Rechteck der flaeche'],
+ ['zwei Flächen überdecken sich',R=>{R.b.orte[3].flaeche=[[80,40,100,60]];R.b.orte[2].flaeche=[[60,40,85,60]]},'b: die Flächen von hans und tor überdecken sich'],
+ ['flaeche ganz unter einem anderen Tippkreis',R=>{R.b.orte[3].flaeche=[[85,45,95,55]];R.b.orte.push({id:'stein',art:'ansehen',x:90,y:50,cap:'Stein',lines:['E|Ein Stein.']})},'b.tor: die flaeche liegt ganz unter den Tippkreisen anderer Orte'],
  ['Kombination mit flagge als Zahl',(R,K)=>{K[0].flagge=5},'Kombination stein+schluessel: flagge muss ein Text sein'],
  ['Kombination mit leerer flagge',(R,K)=>{K[0].flagge=' '},'Kombination stein+schluessel: flagge muss ein Text sein'],
  ['orte ist keine Liste',R=>{R.b.orte='x'},'b: orte muss eine Liste sein'],
@@ -1265,6 +1278,27 @@ const WARTEFAELLE=[
 for(const[wer,W,meldung]of WARTEFAELLE)test('prüfen: Pip wartet, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:W}),meldung)});
 
 /* Hilfe ohne Aufwand an Kombinationen; Verweis an Gesprächsknoten auch ohne Rätsel */
+/* Tippfläche (K19): Ankerpunkte gehen vor Flächen */
+test('prüfen: eine gültige flaeche ergibt keine Fehler, auch wenn der Ankerpunkt eines anderen Orts darin liegt',()=>{
+  const R=welt();R.b.orte[3].flaeche=[[60,0,160,100]]; // hans (70,50) liegt darin, er geht vor
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  R.b.orte[3].flaeche=[[0,0,160,100]];R.a.orte[0].flaeche=[[0,0,20,100]];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'zwei Flächen in verschiedenen Räumen und eine Fläche über allen Ankerpunkten');
+  R.b.orte[3].flaeche=[[86,0,100,100],[60,0,86,10]];R.b.orte[2].flaeche=[[60,10,86,100]];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'Flächen, die sich nur berühren, überdecken sich nicht');
+});
+test('prüfen: eine flaeche, die nur zum Teil unter einem anderen Tippkreis liegt, ist gültig; eine, die ganz darunter liegt, nicht',()=>{
+  const R=welt();R.b.orte.push({id:'stein',art:'ansehen',x:90,y:50,cap:'Stein',lines:['E|Ein Stein.']});
+  R.b.orte[3].flaeche=[[85,45,100,55]];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],'rechts bleibt ein Rand frei');
+  R.b.orte[3].flaeche=[[85,45,96,55]]; // die fernste Ecke (96,55) liegt 7,8 vom Stein entfernt
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'b.tor: die flaeche liegt ganz unter den Tippkreisen anderer Orte');
+});
+test('Suchlauf: eine flaeche ändert nichts an Zuständen und wirksamen Flaggen',()=>{
+  const R=welt();R.b.orte[3].flaeche=[[60,0,160,100]];
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).zustaende,PRUEFUNG.loesbar(welt(),KOMBI,START,ziel).zustaende);
+  assert.deepEqual([...PRUEFUNG.wirksameFlaggen(R)],[...PRUEFUNG.wirksameFlaggen(welt())]);
+});
 /* Eine Kombination mit flagge (K18): die Flagge ist bekannt, der Suchlauf setzt sie beim Kombinieren */
 test('prüfen: die flagge einer Kombination ist bekannt und darf in einer Bedingung stehen; ohne die Kombination ist sie unbekannt',()=>{
   const R=welt();R.b.orte[3].braucht=['offen','ganz'];

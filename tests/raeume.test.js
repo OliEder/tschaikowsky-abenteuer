@@ -923,3 +923,26 @@ test('Pip im Foyer verweist auf den Markt, solange die Bürotür zu ist; am Mark
   const s=ort('markt','stand').lines,uhr=s.indexOf('E|Irgendwo schlägt die Turmuhr zehn.');
   for(const[i,l]of s.entries())if(/zehn Uhr/i.test(l))assert.ok(i>uhr,'zehn Uhr vor der Turmuhr: '+l);
 });
+
+/* ---- K19: Ausgänge zur Stadt mit großer Tippfläche ---- */
+test('Die drei Ausgänge zur Stadt haben eine Fläche am Bildrand, ihr Ankerpunkt liegt darin, und kein anderer Ankerpunkt liegt darin',()=>{
+  const k=alleOrte().filter(([,o])=>o.ziel==='karte');
+  assert.equal(k.length,3);
+  const drin=(f,x,y)=>f.some(([x1,y1,x2,y2])=>x>=x1&&x<=x2&&y>=y1&&y<=y2);
+  for(const[rid,o]of k){
+    assert.ok(Array.isArray(o.flaeche)&&o.flaeche.length>=1,rid);
+    assert.ok(drin(o.flaeche,o.x,o.y),rid+': Ankerpunkt außerhalb');
+    assert.ok(o.flaeche.some(([x1,,x2,y2])=>x1===0||x2===160||y2===100),rid+': keine Fläche reicht an den Bildrand');
+    for(const a of RAEUME[rid].orte)if(a!==o)assert.ok(!drin(o.flaeche,a.x,a.y),rid+': '+a.id+' liegt in der Fläche');
+    const groesse=o.flaeche.reduce((s,[x1,y1,x2,y2])=>s+(x2-x1)*(y2-y1),0);
+    assert.ok(groesse>=300,rid+': Fläche zu klein ('+groesse+')');
+  }
+  const markt=ort('markt','wegweiser').flaeche;
+  assert.ok(drin(markt,81,20),'am Markt deckt die Fläche den Wegweiser selbst');
+  assert.ok(!alleOrte().some(([,o])=>o.flaeche&&o.ziel!=='karte'),'nur die Ausgänge zur Stadt haben eine Fläche');
+});
+test('Die Fläche ändert den Suchlauf nicht: gleiche Zustandszahl, gleiche wirksame Flaggen',()=>{
+  const R=kopie(RAEUME);for(const r of Object.values(R))for(const o of r.orte)delete o.flaeche;
+  assert.deepEqual([...PRUEFUNG.wirksameFlaggen(R)].sort(),[...PRUEFUNG.wirksameFlaggen(RAEUME)].sort());
+  assert.equal(hauptlauf().zustaende,5378);
+});
