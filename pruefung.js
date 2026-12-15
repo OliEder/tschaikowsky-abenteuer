@@ -4,7 +4,8 @@
    Große Welten werden je Akt mit eigenem Start und Ziel geprüft, damit der Suchlauf unter der Grenze max bleibt. */
 const WELT=require('./welt.js');
 
-const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech','hoeren'];
+const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech','hoeren','versteck'];
+const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nussknackers
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
@@ -140,6 +141,12 @@ function pruefeOrt(k,o){
   if(['ansehen','gegenstand'].includes(o.art)&&!mitZustand&&!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei ansehen und gegenstand)');
   if(o.art==='figur'&&!mitZustand){const re=o.reaktionen;
     if(Array.isArray(re)&&re.length&&re.every(l=>Array.isArray(l)&&l.length))zl.push(...re.flat());else fe('Figur ohne Reaktionen (Liste nichtleerer Listen)')}
+  if(o.art==='versteck'){ // der Katalog zu lohn.id: pruefeVerweise; höchstens ein Versteck je Raum: pruefen
+    const l=o.lohn;
+    if(!(obj(l)&&text(l.art)&&text(l.id)))fe('lohn braucht art und id');
+    else if(!LOEHNE.includes(l.art))fe('lohn art muss '+LOEHNE.slice(0,-1).join(', ')+' oder '+LOEHNE[LOEHNE.length-1]+' sein');
+    if(!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei versteck)');
+    if(Array.isArray(o.sonst)&&o.sonst.length>=2&&o.sonst.every(l=>Array.isArray(l)&&l.length))zl.push(...o.sonst.flat());else fe('sonst braucht mindestens zwei Antworten (Liste nichtleerer Listen)')}
   if(o.art==='ausgang'){
     if(o.ziel!=='karte'&&!paar(o.ziel))fe('ziel fehlt oder ist kein Paar [Raum, Eingang] (oder "karte")');
     if(o.darstellung!==undefined&&!DARSTELLUNGEN.includes(o.darstellung))fe('unbekannte darstellung '+o.darstellung)}
@@ -153,13 +160,16 @@ function pruefeOrt(k,o){
 function pruefeVerweise(R,K,extra={}){
   const f=[],orte=alle(R),ks=K.filter(obj),liste=x=>Array.isArray(x)?x:[],reaktionen=o=>liste(o.reaktionen).filter(obj);
   const knoten=o=>obj(o.knoten)?Object.entries(o.knoten).filter(([,n])=>obj(n)):[],antworten=o=>knoten(o).flatMap(([,n])=>liste(n.optionen).filter(obj));
-  const wissen=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen)].filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
+  const lohn=o=>obj(o.art==='versteck'?o.lohn:null)?o.lohn:{}; // Belohnung eines Verstecks (leer bei anderen Orten)
+  const wissen=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen),['wissen','tipp'].includes(lohn(o).art)?lohn(o).id:null].filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
   /* gelernt:<wissen> setzt gelesen() nach einer Reaktion oder einem Knoten mit wissen, geklaert:<wissen> ein Rätsel mit klaert, gehoert:<melodie> ein Hören-Ort,
      setzt eine Antwort im Gespräch */
   const gesetzt=new Set(orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text)))); // was eine Antwort im Gespräch setzt (kennt:<melodie> kommt nur von dort)
   const gibt=new Set([...orte.map(([,o])=>o.gibt),...orte.flatMap(([,o])=>antworten(o).map(a=>a.gibt)),...ks.map(c=>c.ergibt)].filter(Boolean)),
     flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...gesetzt,...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w),
-      ...orte.filter(([,o])=>o.art==='hoeren'&&text(o.melodie)).map(([,o])=>'gehoert:'+o.melodie)]);
+      ...orte.filter(([,o])=>o.art==='hoeren'&&text(o.melodie)).map(([,o])=>'gehoert:'+o.melodie),
+      ...orte.filter(([,o])=>o.art==='versteck').map(([rid])=>'nuss:'+rid),
+      ...orte.filter(([,o])=>lohn(o).art==='instrument'&&text(lohn(o).id)).map(([,o])=>'instrument:'+lohn(o).id)]);
   for(const[rid,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
@@ -180,6 +190,12 @@ function pruefeVerweise(R,K,extra={}){
   for(const[,o,k]of orte)if(o.art==='hoeren'){
     if(!KAT)f.push(k+': art hoeren, aber kein Katalog übergeben');
     else if(obj(KAT.melodien)&&text(o.melodie)&&!hat(KAT.melodien,o.melodie))f.push(k+': unbekannte Melodie '+o.melodie)}
+  for(const[,o,k]of orte)if(o.art==='versteck'&&obj(o.lohn)&&LOEHNE.includes(o.lohn.art)&&text(o.lohn.id)){ // Belohnung im Katalog
+    const l=o.lohn;
+    if(!KAT)f.push(k+': art versteck, aber kein Katalog übergeben');
+    else if(l.art==='instrument'){if(!(obj(KAT.instrumente)&&hat(KAT.instrumente,l.id)))f.push(k+': unbekanntes Instrument '+l.id)}
+    else if(!(obj(KAT.wissen)&&hat(KAT.wissen,l.id)))f.push(k+': unbekanntes Wissen '+l.id);
+    else if(!(obj(KAT.wissen[l.id])&&KAT.wissen[l.id][l.art==='tipp'?'tipp':'zusatz']===true))f.push(k+': '+(l.art==='tipp'?'Tipp '+l.id+' braucht tipp:true':'Wissen '+l.id+' braucht zusatz:true'))}
   for(const[,o,k]of orte)if(obj(o.raetsel)&&text(o.raetsel.passt)&&Array.isArray(o.raetsel.optionen)){ // Rätsel passt: jede Option gehört (gehoert:<id> im braucht des Orts, so zählt es der Suchlauf), ist im Katalog und kann benannt werden
     const q=o.raetsel,fehler=t=>f.push(k+': Rätsel passt: '+t);
     if(!KAT){fehler('kein Katalog übergeben');continue}
@@ -261,7 +277,15 @@ function pruefeKatalog(KAT){
   for(const[id,w]of Object.entries(KAT.wissen)){
     const fe=t=>f.push('Katalog: Wissen '+id+': '+t);
     if(!(obj(w)&&text(w.text)))fe('text fehlt');
-    if(obj(w)&&w.zusatz!==undefined&&typeof w.zusatz!=='boolean')fe('zusatz muss true oder false sein')}
+    if(obj(w)&&w.zusatz!==undefined&&typeof w.zusatz!=='boolean')fe('zusatz muss true oder false sein');
+    if(obj(w)&&w.tipp!==undefined&&typeof w.tipp!=='boolean')fe('tipp muss true oder false sein')}
+  if(KAT.instrumente!==undefined){
+    if(!obj(KAT.instrumente))f.push('Katalog: instrumente muss ein Objekt sein');
+    else for(const[id,i]of Object.entries(KAT.instrumente)){
+      const fe=t=>f.push('Katalog: Instrument '+id+': '+t);
+      if(!obj(i)){fe('kein Objekt');continue}
+      for(const n of['name','familie','text'])if(!text(i[n]))fe(n+' fehlt');
+      if(!(text(i.bild)&&i.bild.startsWith('img/instrumente/')))fe('bild muss unter img/instrumente/ liegen')}}
   const ids=new Set();
   Array.from(KAT.fragen).forEach((q,i)=>{
     if(!(obj(q)&&text(q.id)))return f.push('Katalog: Frage Nr. '+(i+1)+': id fehlt');
@@ -283,7 +307,8 @@ function pruefen(R,K,start,extra){
     if(!orteOk(r))continue;
     const ids=new Set(); // Array.from macht Lücken ([a,,b]) sichtbar, forEach würde sie überspringen
     Array.from(r.orte).forEach((o,i)=>{const k=name(rid,o,i);f.push(...pruefeOrt(k,o));
-      if(obj(o)&&text(o.id)){if(ids.has(o.id))f.push(k+': doppelte Ort-ID');ids.add(o.id)}})}
+      if(obj(o)&&text(o.id)){if(ids.has(o.id))f.push(k+': doppelte Ort-ID');ids.add(o.id)}});
+    if(Array.from(r.orte).filter(o=>obj(o)&&o.art==='versteck').length>1)f.push(rid+': höchstens ein Versteck je Raum')}
   f.push(...pruefeVerweise(R,K,extra),...pruefeKombi(K));
   if(!(obj(start)&&hat(R,start.raum)&&hat((R[start.raum]||{}).eingaenge,start.eingang)))f.push('Start fehlt');
   if(extra.karte)f.push(...pruefeKarte(extra.karte,R));
@@ -304,7 +329,7 @@ function texte(r){
    Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
    dazu gelernt:<wissen> bei mehreren Wissen an einem Ort (reagiere zeigt die erste Reaktion mit noch ungelesenem Wissen, diese Flaggen steuern die Reihenfolge;
    ein einzelnes Wissen je Ort bleibt frei). Frei bleiben Flaggen, die welt.js nur für die Anzeige liest, ohne dass ein Zug davon abhängt:
-   gehoert:<melodie> für erstmals bei einem Hören-Ort und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
+   gehoert:<melodie> für erstmals bei einem Hören-Ort, nuss:<raum> und instrument:<id> der Verstecke (nur Anzeige und Zähler; das Versteck liest gelernt:<wissen> nur, um das Wissen beim nächsten Antippen noch einmal zu zeigen) und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
    Steht eine davon zugleich in einer der Bedingungen oben (zum Beispiel braucht eines Tors), zählt sie dort. Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
    Wer in welt.js eine neue Stelle einführt, die Flaggen liest, ergänzt sie hier, sonst meldet der Suchlauf falsche Sackgassen oder unlösbare Orte. */
 function wirksameFlaggen(R){

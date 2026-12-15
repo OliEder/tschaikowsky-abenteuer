@@ -2,7 +2,7 @@
 /* Regeln der Spielwelt, ohne DOM, damit alles in Node testbar ist.
    Daten (R = Räume, K = Kombinationen) kommen aus raeume.js.
    Zustand z: {raum, pos, tasche, flaggen, erledigt, blaetter, stufe, gesehen, zaehler}
-   Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang | gespraech | hoeren
+   Ort-Arten: ansehen | gegenstand | figur | raetsel | ausgang | gespraech | hoeren | versteck
    braucht: Flaggen, die gesetzt sein müssen. mit: Gegenstand, der in der Tasche liegt und angetippt (benutzt) werden muss.
    Eine einmal mit "mit" aufgeschlossene Sperre bleibt offen (der Ort steht dann in erledigt).
    Ein Rätsel-Ort mit "mit" wird erst nach geloest erledigt, die Sperre öffnet sich dort also nicht vorzeitig.
@@ -31,6 +31,11 @@
    (an welchem Ort auch immer). erstmals steuert nur, was die Ansicht zeigt, und ändert keinen Zug im Spiel.
    notizbuch(z,KAT) ist eine Ansicht auf Flaggen und Katalog, kein eigener Speicher: Melodien (gehoert, erst mit kennt:<id> samt Namen), Gelerntes (gelernt:<id>) und offene Fragen
    (wenn und nicht des Katalogs); ihre Listen und Noten sind Verweise in den Katalog. Die Flaggen, die nur das Notizbuch liest, zählt pruefung.js nicht als wirksam.
+   Versteck (art versteck, lines, sonst, lohn {art instrument|wissen|tipp, id}): der kleine Nussknacker eines Raums. Der erste Fund setzt nuss:<raum> (und instrument:<id> bei einem Instrument)
+   und meldet {art:'versteck',lines,lohn,wissen,wiederholt:false}; bei wissen und tipp trägt wissen die id, gelernt:<id> setzt wie sonst gelesen() am Ende des Lesens.
+   Wer das Wissen noch nicht gelesen hat, bekommt es beim nächsten Antippen noch einmal. Danach kommt eine Antwort aus sonst (nie dieselbe zweimal hintereinander, wiederholt:true), nie eine zweite Belohnung.
+   nussknacker(z,R) zählt {gefunden,gesamt} über die Verstecke aller Räume. notizbuch(z,KAT,R) liefert zusätzlich instrumente (gefundene, in Katalogreihenfolge) und nussknacker;
+   ohne R ist gesamt null und gefunden zählt alle nuss:-Flaggen.
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5;
@@ -115,14 +120,20 @@ const WELT=(()=>{
   /* Zähler im Spielstand (zaehler); fehlende oder kaputte Werte beginnen bei 0 */
   const zaehle=(z,name)=>{merke(z);z.zaehler[name]=(Number.isFinite(z.zaehler[name])?z.zaehler[name]:0)+1;return z.zaehler[name]};
   /* Notizbuch: eine Ansicht auf Flaggen und Katalog, kein eigener Speicher */
-  function notizbuch(z,KAT){
+  function notizbuch(z,KAT,R){
     const f=n=>!!z.flaggen[n],ok=x=>(x.wenn||[]).every(f)&&!(x.nicht||[]).some(f);
     const melodien=Object.entries(KAT.melodien||{}).filter(([id])=>f('gehoert:'+id)).map(([id,m])=>{
       const benannt=f('kennt:'+id);
       return{id,name:benannt?m.name:null,titel:benannt?m.name:'Eine Melodie '+(m.fundort||'unterwegs'),ausschnitt:m.ausschnitt,summen:m.summen,takt:m.takt,noten:m.noten}});
-    const gelernt=Object.entries(KAT.wissen||{}).filter(([id])=>f('gelernt:'+id)).map(([id,w])=>({id,text:w.text,zusatz:!!w.zusatz}));
+    const gelernt=Object.entries(KAT.wissen||{}).filter(([id])=>f('gelernt:'+id)).map(([id,w])=>({id,text:w.text,zusatz:!!w.zusatz,tipp:!!w.tipp}));
     const fragen=(KAT.fragen||[]).filter(ok).map(q=>({id:q.id,text:q.text}));
-    return{melodien,gelernt,fragen}}
+    const instrumente=Object.entries(KAT.instrumente||{}).filter(([id])=>f('instrument:'+id)).map(([id,i])=>({id,name:i.name,familie:i.familie,bild:i.bild,text:i.text}));
+    return{melodien,gelernt,fragen,instrumente,nussknacker:R?nussknacker(z,R):{gefunden:Object.keys(z.flaggen).filter(n=>n.startsWith('nuss:')&&z.flaggen[n]).length,gesamt:null}}}
+  /* Verstecke aller Räume und wie viele davon gefunden sind (Flagge nuss:<raum>); gibt jedes Mal ein neues Objekt zurück */
+  function nussknacker(z,R){
+    let gefunden=0,gesamt=0;
+    for(const[rid,r]of Object.entries(R))if((r.orte||[]).some(o=>o.art==='versteck')){gesamt++;if(z.flaggen['nuss:'+rid])gefunden++}
+    return{gefunden,gesamt}}
 
   /* Tippen auf einen Ort. benutzt = in der Leiste gewählter Gegenstand oder null. */
   function ausloesen(z,R,id,benutzt=null,zufall=Math.random){
@@ -140,6 +151,13 @@ const WELT=(()=>{
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
         wirkung(z,raum,o);return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.lines||[]};
+      case 'versteck':{
+        merke(z);
+        const l=einfach(o.lohn)?o.lohn:{},nf='nuss:'+raum,neu=!z.flaggen[nf],offen=l.art!=='instrument'&&!z.flaggen['gelernt:'+l.id];
+        if(neu||offen){
+          if(neu){wirkung(z,raum,o);z.flaggen[nf]=true;if(l.art==='instrument')z.flaggen['instrument:'+l.id]=true}
+          return{...antwort('versteck',o.lines||[],null,l.art==='instrument'?null:l.id||null),lohn:l,wiederholt:false}}
+        return{...allgemein(z,k,o,'versteck',zufall),lohn:l,wiederholt:true}}
       case 'raetsel':
         if(z.erledigt[k])return{art:'leer'};
         return{art:'raetsel',raetsel:o.raetsel,ort:id};
@@ -205,6 +223,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,ort,ausloesen,geloest,gelesen,zaehle,notizbuch,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zustand};
+  return{neu,klon,ort,ausloesen,geloest,gelesen,zaehle,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

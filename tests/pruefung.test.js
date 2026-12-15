@@ -1003,3 +1003,77 @@ test('prüfen: der Sprecher B (Buchhändler) ist gültig',()=>{
   const R=welt();R.a.orte[0].lines=['B|Willkommen im Buchladen!'];
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
 });
+
+/* K14 Versteckte Nussknacker: Orte der Art versteck, Katalog der Instrumente */
+const nussKat=()=>({...katOk(),
+  wissen:{...katOk().wissen,kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
+  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'}}});
+const nussWelt=()=>{const R=hoerWelt();R.a.orte.push({id:'nuss',art:'versteck',x:60,y:20,cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.']],lohn:{art:'instrument',id:'triangel'}});return R};
+const nussIn=R=>R.a.orte.find(o=>o.id==='nuss');
+const NUSSFAELLE=[
+ ['lohn fehlt',(R,E)=>{delete nussIn(R).lohn},'a.nuss: lohn braucht art und id'],
+ ['lohn kein Objekt',(R,E)=>{nussIn(R).lohn='triangel'},'a.nuss: lohn braucht art und id'],
+ ['lohn ohne id',(R,E)=>{delete nussIn(R).lohn.id},'a.nuss: lohn braucht art und id'],
+ ['lohn mit unbekannter art',(R,E)=>{nussIn(R).lohn.art='gold'},'a.nuss: lohn art muss instrument, wissen oder tipp sein'],
+ ['Instrument nicht im Katalog',(R,E)=>{nussIn(R).lohn.id='tuba'},'a.nuss: unbekanntes Instrument tuba'],
+ ['Instrument aus Object (toString)',(R,E)=>{nussIn(R).lohn.id='toString'},'a.nuss: unbekanntes Instrument toString'],
+ ['Katalog ohne instrumente',(R,E)=>{delete E.katalog.instrumente},'a.nuss: unbekanntes Instrument triangel'],
+ ['Wissen nicht im Katalog',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'nirgends'}},'a.nuss: unbekanntes Wissen nirgends'],
+ ['Wissen ohne zusatz',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'jahr'}},'a.nuss: Wissen jahr braucht zusatz:true'],
+ ['Wissen ist ein Tipp',(R,E)=>{nussIn(R).lohn={art:'wissen',id:'tippbuero'}},'a.nuss: Wissen tippbuero braucht zusatz:true'],
+ ['Tipp ohne tipp:true',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'kutsche'}},'a.nuss: Tipp kutsche braucht tipp:true'],
+ ['Tipp nicht im Katalog',(R,E)=>{nussIn(R).lohn={art:'tipp',id:'nirgends'}},'a.nuss: unbekanntes Wissen nirgends'],
+ ['lines fehlen',(R,E)=>{delete nussIn(R).lines},'a.nuss: lines fehlt (Pflicht bei versteck)'],
+ ['lines leer',(R,E)=>{nussIn(R).lines=[]},'a.nuss: lines fehlt (Pflicht bei versteck)'],
+ ['lines ohne Sprecher',(R,E)=>{nussIn(R).lines=['Ein Nussknacker']},'a.nuss: Zeile ohne gültigen Sprecher: Ein Nussknacker'],
+ ['sonst fehlt',(R,E)=>{delete nussIn(R).sonst},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst hat nur eine Antwort',(R,E)=>{nussIn(R).sonst=[['E|Schon gefunden.']]},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst mit leerer Antwort',(R,E)=>{nussIn(R).sonst=[['E|a'],[]]},'a.nuss: sonst braucht mindestens zwei Antworten'],
+ ['sonst ohne Sprecher',(R,E)=>{nussIn(R).sonst=[['E|a'],['b']]},'a.nuss: Zeile ohne gültigen Sprecher: b'],
+ ['zwei Verstecke in einem Raum',(R,E)=>{R.a.orte.push({...nussIn(R),id:'nuss2',x:90,y:20})},'a: höchstens ein Versteck je Raum'],
+ ['Katalog fehlt',(R,E)=>{delete E.katalog},'a.nuss: art versteck, aber kein Katalog übergeben'],
+ ['Koordinate außerhalb',(R,E)=>{nussIn(R).x=200},'a.nuss: x muss eine Zahl von 0 bis 160 sein'],
+ ['Katalog: instrumente kein Objekt',(R,E)=>{E.katalog.instrumente=['triangel']},'Katalog: instrumente muss ein Objekt sein'],
+ ['Katalog: Instrument ohne name',(R,E)=>{delete E.katalog.instrumente.triangel.name},'Katalog: Instrument triangel: name fehlt'],
+ ['Katalog: Instrument ohne familie',(R,E)=>{E.katalog.instrumente.triangel.familie=''},'Katalog: Instrument triangel: familie fehlt'],
+ ['Katalog: Instrument ohne text',(R,E)=>{delete E.katalog.instrumente.triangel.text},'Katalog: Instrument triangel: text fehlt'],
+ ['Katalog: Instrument mit Bild außerhalb von img/instrumente',(R,E)=>{E.katalog.instrumente.triangel.bild='img/fig/pip.webp'},'Katalog: Instrument triangel: bild muss unter img/instrumente/ liegen'],
+ ['Katalog: Instrument ohne Bild',(R,E)=>{delete E.katalog.instrumente.triangel.bild},'Katalog: Instrument triangel: bild muss unter img/instrumente/ liegen'],
+ ['Katalog: Instrument null',(R,E)=>{E.katalog.instrumente.triangel=null},'Katalog: Instrument triangel: kein Objekt'],
+ ['Katalog: Wissen mit tipp als Text',(R,E)=>{E.katalog.wissen.tippbuero.tipp='ja'},'Katalog: Wissen tippbuero: tipp muss true oder false sein'],
+];
+test('prüfen: ein gültiges Versteck mit Katalog ergibt keine Fehler',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(nussWelt(),KOMBI,START,{katalog:nussKat()}),[]);
+  for(const lohn of[{art:'wissen',id:'kutsche'},{art:'tipp',id:'tippbuero'}]){
+    const R=nussWelt();nussIn(R).lohn=lohn;
+    assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:nussKat()}),[]);
+  }
+});
+for(const[wer,aendere,meldung]of NUSSFAELLE)test('prüfen: Versteck, '+wer,()=>{
+  const R=nussWelt(),E={katalog:nussKat()};aendere(R,E);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+
+test('prüfen: nuss:<raum>, instrument:<id> und gelernt:<wissen> des Verstecks sind bekannte Flaggen',()=>{
+  const R=nussWelt(),kat=nussKat();
+  R.a.orte.push({id:'sehen',art:'ansehen',x:30,y:30,cap:'Fenster',reaktionen:[{id:'r',lines:['E|Fenster.'],wenn:['nuss:a','instrument:triangel']}]});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+  R.a.orte.find(o=>o.id==='sehen').reaktionen[0].wenn=['nuss:b'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),'unbekannte Flagge nuss:b');
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};R.a.orte.find(o=>o.id==='sehen').reaktionen[0].wenn=['gelernt:kutsche'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:kat}),[]);
+});
+
+test('texte: die Zeilen des Verstecks sind gesprochene Sätze (Aufnahme nötig)',()=>{
+  const t=PRUEFUNG.texte(nussWelt().a);
+  for(const s of['Ein winziger Nussknacker!','Den hast du schon.','Den kennst du schon.'])assert.ok(t.includes(s),'fehlt: '+s);
+});
+
+test('loesbar: ein Versteck ist erreichbar, ändert nichts am Zustandsraum und blockiert das Ziel nicht',()=>{
+  const ohne=PRUEFUNG.loesbar(hoerWelt(),KOMBI,START,ziel);
+  const R=nussWelt();
+  const mit=PRUEFUNG.loesbar(R,KOMBI,START,ziel);
+  assert.equal(mit.loesbar,true);assert.deepEqual(mit.nie,[]);assert.deepEqual(mit.sackgassen,[]);
+  assert.equal(mit.zustaende,ohne.zustaende);
+  nussIn(R).lohn={art:'wissen',id:'kutsche'};
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,ziel).zustaende,ohne.zustaende);
+});

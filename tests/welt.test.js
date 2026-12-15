@@ -680,7 +680,7 @@ test('zaehle: alte Stände ohne zaehler laufen weiter, die übrigen Zähler blei
 
 test('notizbuch: Melodien erst ohne Namen, dann mit Namen; Gelerntes; offene Fragen verschwinden',()=>{
   const{z}=ortWelt({});
-  assert.deepEqual(WELT.notizbuch(z,KAT_T),{melodien:[],gelernt:[],fragen:[]});
+  assert.deepEqual(WELT.notizbuch(z,KAT_T),{melodien:[],gelernt:[],fragen:[],instrumente:[],nussknacker:{gefunden:0,gesamt:null}});
   z.flaggen['gehoert:marsch']=true;
   let n=WELT.notizbuch(z,KAT_T);
   assert.deepEqual(n.melodien.map(m=>[m.id,m.name,m.titel]),[['marsch',null,'Eine Melodie vom Weihnachtsmarkt']]);
@@ -688,7 +688,7 @@ test('notizbuch: Melodien erst ohne Namen, dann mit Namen; Gelerntes; offene Fra
   z.flaggen['kennt:marsch']=true;z.flaggen['gelernt:jahr1892']=true;z.flaggen['gelernt:zar']=true;
   n=WELT.notizbuch(z,KAT_T);
   assert.deepEqual(n.melodien.map(m=>[m.name,m.titel]),[['Marsch','Marsch']]);
-  assert.deepEqual(n.gelernt,[{id:'jahr1892',text:'Es ist das Jahr 1892.',zusatz:false},{id:'zar',text:'Bis 1917 gab es einen Zaren.',zusatz:true}]);
+  assert.deepEqual(n.gelernt,[{id:'jahr1892',text:'Es ist das Jahr 1892.',zusatz:false,tipp:false},{id:'zar',text:'Bis 1917 gab es einen Zaren.',zusatz:true,tipp:false}]);
   assert.deepEqual(n.fragen,[]);
 });
 
@@ -732,7 +732,7 @@ test('notizbuch: Fragen brauchen alle wenn, keine nicht-Flagge, und ohne Bedingu
 test('notizbuch: ohne Abschnitte im Katalog ist es leer, die Melodie ohne fundort heißt „unterwegs“, der Zustand bleibt unverändert',()=>{
   const{z}=ortWelt({});z.flaggen['gehoert:x']=true;
   const vorher=JSON.stringify(z);
-  assert.deepEqual(WELT.notizbuch(z,{}),{melodien:[],gelernt:[],fragen:[]});
+  assert.deepEqual(WELT.notizbuch(z,{}),{melodien:[],gelernt:[],fragen:[],instrumente:[],nussknacker:{gefunden:0,gesamt:null}});
   assert.equal(WELT.notizbuch(z,{melodien:{x:{name:'X'}}}).melodien[0].titel,'Eine Melodie unterwegs');
   assert.equal(JSON.stringify(z),vorher);
 });
@@ -741,4 +741,89 @@ test('Hören-Ort: nur ein Ort der Art hoeren setzt gehoert, ein Feld melodie an 
   const{R,z}=ortWelt({art:'ansehen',melodie:'marsch',lines:['E|Ein Bild.']});
   assert.equal(tipp(z,R).art,'ansehen');
   assert.deepEqual(z.flaggen,{});
+});
+
+/* K14 Versteckte Nussknacker */
+const KAT_N={melodien:{},wissen:{kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
+  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},tamburin:{name:'Tamburin',familie:'Schlagwerk',bild:'img/instrumente/tamburin.webp',text:'Ein Fell mit Schellen.'}},fragen:[]};
+const nuss=(lohn,mehr={})=>ortWelt({art:'versteck',cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.'],['E|Schon gefunden!']],lohn,...mehr});
+const IN={art:'instrument',id:'triangel'},WI={art:'wissen',id:'kutsche'},TI={art:'tipp',id:'tippbuero'};
+const versteckErgebnis=(lines,lohn,wissen=null,wiederholt=false)=>({art:'versteck',lines,reaktion:null,wissen,verweis:false,lohn,wiederholt});
+
+test('Versteck, Instrument: der erste Fund setzt nuss:<raum> und instrument:<id>, bringt nichts in die Tasche',()=>{
+  const{R,z}=nuss(IN);
+  assert.deepEqual(tipp(z,R),versteckErgebnis(['E|Ein winziger Nussknacker!'],IN));
+  assert.equal(z.flaggen['nuss:a'],true);assert.equal(z.flaggen['instrument:triangel'],true);
+  assert.deepEqual(z.tasche,[]);assert.deepEqual(Object.keys(z.flaggen).sort(),['instrument:triangel','nuss:a']);
+});
+
+test('Versteck, Wissen und Tipp: der Fund meldet das Wissen, gelernt: setzt erst gelesen()',()=>{
+  for(const lohn of[WI,TI]){
+    const{R,z}=nuss(lohn);
+    assert.deepEqual(tipp(z,R),versteckErgebnis(['E|Ein winziger Nussknacker!'],lohn,lohn.id));
+    assert.equal(z.flaggen['nuss:a'],true);
+    assert.equal(z.flaggen['gelernt:'+lohn.id],undefined);
+    assert.equal(z.flaggen['instrument:'+lohn.id],undefined);
+  }
+});
+
+test('Versteck: wer das Wissen noch nicht zu Ende gelesen hat, bekommt es beim nächsten Antippen noch einmal',()=>{
+  const{R,z}=nuss(WI);
+  tipp(z,R);
+  assert.deepEqual(tipp(z,R),versteckErgebnis(['E|Ein winziger Nussknacker!'],WI,'kutsche'));
+  WELT.gelesen(z,'kutsche');
+  assert.equal(tipp(z,R).wiederholt,true);
+});
+
+test('Versteck: das zweite Antippen gibt eine freundliche Antwort aus sonst, nie dieselbe zweimal hintereinander, und keine zweite Belohnung',()=>{
+  const{R,z}=nuss(IN);
+  tipp(z,R);
+  const vorher=JSON.stringify([z.flaggen,z.tasche,z.blaetter]);
+  let zuletzt=null;
+  for(const w of[0,0.4,0.99,0,0.5,0.7,0.1,0.9]){
+    const r=tipp(z,R,()=>w);
+    assert.equal(r.art,'versteck');assert.equal(r.wiederholt,true);assert.equal(r.wissen,null);assert.deepEqual(r.lohn,IN);
+    assert.ok(['Den hast du schon.','Den kennst du schon.','Schon gefunden!'].some(s=>r.lines[0].endsWith(s)));
+    assert.notDeepEqual(r.lines,zuletzt);zuletzt=r.lines;
+  }
+  assert.equal(JSON.stringify([z.flaggen,z.tasche,z.blaetter]),vorher);
+});
+
+test('Versteck: Zähler nussknacker zählt Verstecke aller Räume und gefundene Flaggen, gibt frische Objekte zurück',()=>{
+  const{R,z}=nuss(IN);
+  R.b={titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'n',art:'versteck',x:20,y:20,cap:'Nussknacker',lines:['E|x'],sonst:[['E|a'],['E|b']],lohn:WI}]};
+  assert.deepEqual(WELT.nussknacker(z,R),{gefunden:0,gesamt:2});
+  tipp(z,R);
+  assert.deepEqual(WELT.nussknacker(z,R),{gefunden:1,gesamt:2});
+  const n=WELT.nussknacker(z,R);n.gefunden=99;
+  assert.deepEqual(WELT.nussknacker(z,R),{gefunden:1,gesamt:2});
+  z.raum='b';WELT.ausloesen(z,R,'n');
+  assert.deepEqual(WELT.nussknacker(z,R),{gefunden:2,gesamt:2});
+  z.flaggen['nuss:c']=true; // ein Fund in einem Raum ohne Versteck zählt nicht
+  assert.deepEqual(WELT.nussknacker(z,R),{gefunden:2,gesamt:2});
+});
+
+test('notizbuch: gefundene Instrumente in Katalogreihenfolge, Zähler, Tipp-Marke',()=>{
+  const{R,z}=nuss(IN);
+  assert.deepEqual(WELT.notizbuch(z,KAT_N,R).instrumente,[]);
+  assert.deepEqual(WELT.notizbuch(z,KAT_N,R).nussknacker,{gefunden:0,gesamt:1});
+  z.flaggen['instrument:tamburin']=true;z.flaggen['instrument:triangel']=true;z.flaggen['nuss:a']=true;
+  const n=WELT.notizbuch(z,KAT_N,R);
+  assert.deepEqual(n.instrumente.map(i=>i.id),['triangel','tamburin']);
+  assert.deepEqual(n.instrumente[0],{id:'triangel',name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'});
+  assert.deepEqual(n.nussknacker,{gefunden:1,gesamt:1});
+  z.flaggen['gelernt:tippbuero']=true;z.flaggen['gelernt:kutsche']=true;
+  assert.deepEqual(WELT.notizbuch(z,KAT_N,R).gelernt.map(w=>[w.id,w.zusatz,w.tipp]),[['kutsche',true,false],['tippbuero',false,true]]);
+  z.flaggen['instrument:unbekannt']=true; // ohne Katalogeintrag kein Eintrag
+  assert.equal(WELT.notizbuch(z,KAT_N,R).instrumente.length,2);
+});
+
+test('notizbuch ohne Räume: der Zähler zählt nuss:-Flaggen, gesamt ist unbekannt (null)',()=>{
+  const{z}=nuss(IN);z.flaggen['nuss:a']=true;z.flaggen['nuss:b']=true;
+  assert.deepEqual(WELT.notizbuch(z,KAT_N).nussknacker,{gefunden:2,gesamt:null});
+});
+
+test('Versteck: die gesprochenen Zeilen stehen in zeilenVon (jede braucht eine Aufnahme)',()=>{
+  const{R}=nuss(IN);
+  assert.deepEqual(WELT.zeilenVon(R.a.orte[0]),['E|Ein winziger Nussknacker!','E|Den hast du schon.','E|Den kennst du schon.','E|Schon gefunden!']);
 });
