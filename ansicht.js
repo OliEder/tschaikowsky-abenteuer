@@ -302,7 +302,8 @@ function knoepfe(){
     nb.hidden=!f.nb_da;
     if(f.nb_da&&!W.nbDa){clearTimeout(erscheinZeit);nb.classList.add('neu');erscheinZeit=later(()=>nb.classList.remove('neu'),2600)}}
   W.nbDa=!!f.nb_da;
-  if(bild)bild.setAttribute('visibility',f.pip_da||W.pipSzene?'visible':'hidden')}
+  if(bild)bild.setAttribute('visibility',f.pip_da||W.pipSzene?'visible':'hidden');
+  szeneAusrichten()} // Pip und Notizbuch kommen oder gehen: hoch beginnt die Szene unter ihnen
 
 /* Fokusfalle für ein Fenster (Spielerwahl, Karte). Tab und Shift+Tab laufen im Kreis durch die freien Schaltflächen, auch wenn der Fokus
    auf der gesperrten Seite oder auf body liegt (nach einem Klick auf eine nicht fokussierbare Stelle). Escape wird nie an die Seite weitergegeben;
@@ -344,6 +345,7 @@ function zeigeRaum(){
   $('.world').style.setProperty('--raumbild',`url(${r.bild})`); // nur weichgezeichnet hinter der Szene (welt.css), nie als zweites scharfes Bild (Safari kennt backdrop-filter nicht überall)
   setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
   const sc=$('#sc');
+  szeneAusrichten();
   /* Ein Tipp in die Fläche eines Orts löst ihn aus (die Figur läuft zur Stelle des Tipps auf ihrem Weg); andere Orte liegen darüber und gehen vor */
   sc.onclick=e=>{const g=e.target.closest('[data-id]'),f=e.target.closest('[data-fl]');if(g)tippe(g.dataset.id);else if(f)tippe(f.dataset.fl,true,szenenPunkt(e));else leerKlick(e)};
   sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
@@ -402,10 +404,26 @@ function zeichneOrte(){
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
     return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${o.id}" tabindex="0" role="button" aria-label="${esc(o.cap)}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
   sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
+/* Ausrichtung der Szene (A18): auf dem Telefon quer links (rechts bleibt der Streifen für das Gesprächsfeld), hoch oben (das Feld liegt darunter), sonst mittig.
+   Dazu zwei Maße für welt.css: --frei (Breite rechts neben der Szene) und --szeneh (Höhe der Szene). Die Tippflächen folgen von selbst (getScreenCTM). */
+const SZENE_QUER='(orientation:landscape) and (max-height:430px)',SZENE_HOCH='(orientation:portrait)';
+const szeneAusrichtung=()=>typeof matchMedia!=='function'?'xMidYMid meet':matchMedia(SZENE_QUER).matches?'xMinYMid meet':matchMedia(SZENE_HOCH).matches?'xMidYMin meet':'xMidYMid meet';
+function szeneAusrichten(){
+  const sc=$('#sc'),w=$('.world'),st=$('#stage');if(!sc||!w||!st)return;
+  const par=szeneAusrichtung();
+  sc.setAttribute('preserveAspectRatio',par);
+  /* hoch: die Szene beginnt unter Leiste, Pip und Notizbuch (sonst lägen Orte oben im Bild unter diesen Knöpfen) */
+  const b=w.getBoundingClientRect();let oben=0;
+  if(par.startsWith('xMidYMin'))for(const e of $$('#inv, #pip, #nbbtn')){const r=e.getBoundingClientRect();if(r.height&&getComputedStyle(e).display!=='none')oben=Math.max(oben,r.bottom-b.top+6)}
+  st.style.top=oben?Math.min(oben,b.height-b.width/1.6).toFixed(0)+'px':'';
+  const sb=sc.getBoundingClientRect(),s=Math.min(sb.width/160,sb.height/100);
+  w.style.setProperty('--frei',Math.max(0,b.width-160*s).toFixed(0)+'px');
+  w.style.setProperty('--szeneh',(sb.top-b.top+100*s).toFixed(0)+'px')}
 /* Ändert sich die Größe (Drehen, Adressleiste), passen die Tippflächen ihr Maß an; der Fokus bleibt auf seinem Ort */
 let groesseZeit=0;
 if(typeof window!=='undefined')addEventListener('resize',()=>{clearTimeout(groesseZeit);groesseZeit=setTimeout(()=>{
   const sc=$('#sc');if(!W||!sc||!$('#spl'))return;
+  szeneAusrichten();
   const r=sc.getBoundingClientRect();if(Math.abs(tippMass(r.width,r.height)-tipp)<.01)return;
   const a=document.activeElement,id=a&&a.closest&&a.closest('#spl [data-id]')?a.closest('[data-id]').dataset.id:null;
   zeichneOrte();
@@ -420,7 +438,8 @@ function zeichneLeiste(){
     ?`<button class="slot plan" data-g="${g}" aria-label="Stadtplan öffnen"><span class="pe" aria-hidden="true">${GEGENSTAENDE[g].e}</span><span class="plancap" aria-hidden="true">Stadtplan</span></button>`
     :`<button class="slot${W.sel===g?' on':''}" data-g="${g}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
   $$('#inv .slot').forEach(b=>b.onclick=()=>istPlan(b.dataset.g)?stadtplan(b):leisteTipp(b.dataset.g));
-  if(hatte){const b=$$('#inv .slot').find(x=>x.dataset.g===hatte);if(b)b.focus()}}
+  if(hatte){const b=$$('#inv .slot').find(x=>x.dataset.g===hatte);if(b)b.focus()}
+  szeneAusrichten()}
 
 /* Stadtplan öffnen: Draußen (der Raum hat einen Ausgang zur Stadt) genau wie ein Tipp auf diesen Ausgang, ohne Hinlaufen: die Karte öffnet sich,
    oder die Sperre des Ausgangs mit seinem Sperrgrund. Drinnen öffnet sich die Karte nicht, es kommt eine kurze Antwort wie beim Leerklick.
@@ -1061,4 +1080,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

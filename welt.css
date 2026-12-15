@@ -322,3 +322,24 @@
 /* alle Stücke im selben Maßstab (gleiche Höhe), damit Notenlinien und Risskanten aneinanderpassen */
 .ov2.legen .stueck svg.noten{width:auto;max-width:100%;height:clamp(56px,20dvh,150px);margin:0 auto}
 @media (max-height:480px){.ov2.legen .stueck svg.noten{height:clamp(48px,calc(100dvh - 260px),110px)}}
+
+/* Telefon (A18): quer steht die Szene links und das Gespräch rechts daneben (mindestens 250 px breit, sonst ragt es etwas in die Szene),
+   hoch steht die Szene oben und das Gespräch darunter. So verdeckt das Feld weder das Kind noch die Figur, mit der es spricht.
+   --frei und --szeneh setzt ansicht.js (szeneAusrichten). */
+@media (orientation:landscape) and (max-height:430px){
+  .play.welt .world{--feldb:max(250px,calc(var(--frei,250px) - 12px))}
+  .play.welt[data-mode=talk] #p,.play.welt[data-mode=task] #p.gesp{left:auto!important;right:6px;top:auto;bottom:6px;transform:none;width:var(--feldb)!important;min-width:0;max-height:calc(100% - 12px)}
+  /* Pip und Notizbuch rücken links neben das Feld, damit das Feld die ganze Höhe hat und sie erreichbar bleiben */
+  .play.welt:is([data-mode=talk],:has(#p.gesp)) .world:not(.raetsel) .pipbtn{right:calc(var(--feldb) + 12px)}
+  .play.welt:is([data-mode=talk],:has(#p.gesp)) .world:not(.raetsel) .nbbtn{right:calc(var(--feldb) + 76px)}
+  .play.welt[data-mode=talk] .say{font-size:16px}
+  /* in der schmalen Spalte: Sprecher über den Antworten, Antworten untereinander */
+  .play.welt #p.gesp:has(.wer){display:flex;flex-direction:column}
+  .play.welt #p.gesp .wer{flex-direction:row;width:auto;text-align:left;font-size:13px;margin:0 0 4px}
+  .play.welt #p.gesp .wer .av{width:40px;height:40px}
+  .welt #p.gesp .antw{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow:auto}
+  .welt #p.gesp .antw .opt{font-size:14px;line-height:1.2;padding:4px 8px}
+}
+@media (orientation:portrait){
+  .play.welt[data-mode=talk] #p,.play.welt[data-mode=task] #p.gesp{top:auto;bottom:6px;max-height:max(45%,calc(100% - var(--szeneh,0px) - 12px))}
+}

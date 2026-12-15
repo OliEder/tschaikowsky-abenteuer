@@ -24,7 +24,9 @@ async function starte(page, [w, h], stand) {
 /* Soll-Mitte jeder Tippfläche aus den Daten und ihrer Form (viewBox 160×100, meet) gegen die gezeichnete Mitte; elementFromPoint muss den Ort treffen */
 const pruefeOrte = page => page.evaluate(() => {
   const r = document.querySelector('#sc').getBoundingClientRect(), s = Math.min(r.width / 160, r.height / 100);
-  const ox = (r.width - 160 * s) / 2, oy = (r.height - 100 * s) / 2;
+  /* Ausrichtung aus dem Attribut der Szene (A18: Telefon quer links, hoch oben, sonst mittig) */
+  const par = document.querySelector('#sc').getAttribute('preserveAspectRatio') || 'xMidYMid meet', anteil = a => a === 'Min' ? 0 : a === 'Max' ? 1 : 0.5;
+  const ox = (r.width - 160 * s) * anteil(par.slice(1, 4)), oy = (r.height - 100 * s) * anteil(par.slice(5, 8));
   return RAEUME[W.z.raum].orte.filter(o => document.querySelector(`#spl [data-id="${o.id}"]:not(.fort)`)).map(o => {
     const t = document.querySelector(`#spl [data-id="${o.id}"] .treffer`), b = t.getBBox(), h = t.getBoundingClientRect();
     const x = r.left + ox + (o.x + b.x + b.width / 2) * s, y = r.top + oy + (o.y + b.y + b.height / 2) * s, el = document.elementFromPoint(x, y);
@@ -80,6 +82,33 @@ for (const [name, groesse] of Object.entries(GROESSEN)) {
     if (groesse[1] > groesse[0]) {
       const c = await page.evaluate(() => { const e = document.querySelector('#cast'), r = e.getBoundingClientRect(); return { display: getComputedStyle(e).display, flaeche: r.width * r.height }; });
       expect(c.display === 'none' || c.flaeche === 0, 'große Figur im Hochformat').toBe(true);
+    }
+  });
+
+  test(`${name}: das Gesprächsfeld verdeckt weder das Kind noch die Figur, mit der es spricht (höchstens 15 %), in den Sätzen und bei den Antworten`, async ({ page }) => {
+    const quer = groesse[0] > groesse[1];
+    for (const [raum, wer] of [['buchladen', 'buchhaendler'], ['arbeitszimmer', 'tsch']]) {
+      const pos = await page.goto('/index.html').then(() => page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum));
+      await starte(page, groesse, STAND(raum, pos, { zehn_uhr: true }));
+      const par = await page.locator('#sc').getAttribute('preserveAspectRatio');
+      expect(par, 'Ausrichtung der Szene').toBe(quer && groesse[1] <= 430 ? 'xMinYMid meet' : !quer ? 'xMidYMin meet' : 'xMidYMid meet');
+      await page.locator(`#spl [data-id="${wer}"] .treffer`).click();
+      await expect(page.locator('#p .bub')).toHaveCount(1);
+      const verdeckt = () => page.evaluate(w => {
+        const p = document.querySelector('#p').getBoundingClientRect();
+        const teil = b => { const ix = Math.max(0, Math.min(b.right, p.right) - Math.max(b.left, p.left)), iy = Math.max(0, Math.min(b.bottom, p.bottom) - Math.max(b.top, p.top)); return ix * iy / (b.width * b.height); };
+        return { kind: teil(document.querySelector('#heldk image:not(#heldpip)').getBoundingClientRect()), figur: teil(document.querySelector(`#spl [data-id="${w}"] .treffer`).getBoundingClientRect()) };
+      }, wer);
+      let v = await verdeckt();
+      expect(v.kind, `${raum}: Kind in den Sätzen`).toBeLessThanOrEqual(0.15);
+      expect(v.figur, `${raum}: Figur in den Sätzen`).toBeLessThanOrEqual(0.15);
+      while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
+      v = await verdeckt();
+      expect(v.kind, `${raum}: Kind bei den Antworten`).toBeLessThanOrEqual(0.15);
+      expect(v.figur, `${raum}: Figur bei den Antworten`).toBeLessThanOrEqual(0.15);
+      // alle Antworten und „Gespräch beenden“ liegen im Bild und sind mindestens 44 px hoch
+      const k = await page.evaluate(() => [...document.querySelectorAll('#p .opt, #gend')].map(e => { const b = e.getBoundingClientRect(); return { h: b.height, t: b.top, b: b.bottom, l: b.left, r: b.right }; }));
+      for (const b of k) { expect(b.h).toBeGreaterThanOrEqual(44 - 0.5); expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(groesse[0]); expect(b.t).toBeGreaterThanOrEqual(0); }
     }
   });
 
