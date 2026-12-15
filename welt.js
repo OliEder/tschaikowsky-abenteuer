@@ -61,6 +61,9 @@
    Blätter aus Stücken (Kombination mit stuecke): kombinieren öffnet das Zusammensetzen (zusammensetzen:<id>), zusammensetzen(z,K,id,lage) prüft Reihenfolge und Drehung
    (lageRichtig), auslage liefert eine nie gelöste Ausgangslage, loesung die richtige Lage (für Tests und den Suchlauf, der das Zusammensetzen als einen Zug zählt).
    gegenstand(z,G,K,KAT,id): die Ansicht eines Gegenstands aus der Leiste (Sätze, Noten eines Stücks oder Blatts, Summen nach dem Zeigen).
+   Gegenstand-Ort mit nachFund:[{hat,lines}]: Liegen nach dem Fund alle Gegenstände aus hat in der Tasche, kommen lines an die Zeilen des Funds (zweites Stück eines Blatts).
+   Ein Versteck, das ein Instrument schenkt, meldet beim ersten Fund zeigt:'notizbuch:instrumente' (die Ansicht zeigt das Notizbuch dort oder lässt den Knopf leuchten).
+   Ein Gesprächsknoten mit leuchtet:['pip'|'notizbuch'|'karte'] meldet es in knoten (die Ansicht lässt diese Knöpfe einmal aufleuchten). Rat eines Gesprächspartners: ratGeben.
    Tippfläche: Ein Ort kann flaeche:[[x1,y1,x2,y2],…] tragen (ein bis vier Rechtecke der Szene); x,y bleiben Laufziel und Ankerpunkt und liegen in einem davon.
    Regel für die Ansicht: andere Orte gehen vor. Liegt die Tippstelle eines anderen Orts in der Fläche, löst ein Tipp dort den anderen Ort aus.
    welt.js liest flaeche nicht; die Prüfung (Form, keine überdeckten Flächen, kein Ort unerreichbar) steht in pruefung.js.
@@ -92,7 +95,8 @@ const WELT=(()=>{
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
-  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel)].filter(Boolean);
+  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),
+    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
   /* Zeilen eines Rätsels benennen (am Notenpult) */
   const zeilenBenennen=q=>{
     if(!einfach(q)||!q.benennen)return[];
@@ -155,7 +159,7 @@ const WELT=(()=>{
     if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
     const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
     return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
-      optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[])}}
+      optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[]),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{})}}
   function waehle(z,R,id,kid,i){
     const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
     if(!a||!antwortDa(z,a))return{ok:false};
@@ -186,7 +190,7 @@ const WELT=(()=>{
       return{id,name:benannt?m.name:null,titel:benannt?m.name:'Eine Melodie '+(m.fundort||'unterwegs'),ausschnitt:m.ausschnitt,summen:m.summen,takt:m.takt,noten:m.noten}});
     const gelernt=Object.entries(KAT.wissen||{}).filter(([id])=>f('gelernt:'+id)).map(([id,w])=>({id,text:w.text,zusatz:!!w.zusatz,tipp:!!w.tipp}));
     const fragen=(KAT.fragen||[]).filter(ok).map(q=>({id:q.id,text:q.text}));
-    const instrumente=Object.entries(KAT.instrumente||{}).filter(([id])=>f('instrument:'+id)).map(([id,i])=>({id,name:i.name,familie:i.familie,bild:i.bild,text:i.text}));
+    const instrumente=Object.entries(KAT.instrumente||{}).filter(([id])=>f('instrument:'+id)).map(([id,i])=>({id,name:i.name,familie:i.familie,bild:i.bild,text:i.text,klang:i.klang||null}));
     return{melodien,gelernt,fragen,instrumente,nussknacker:R?nussknacker(z,R):{gefunden:Object.keys(z.flaggen).filter(n=>n.startsWith('nuss:')&&z.flaggen[n]).length,gesamt:null}}}
   /* Verstecke aller Räume und wie viele davon gefunden sind (Flagge nuss:<raum>); gibt jedes Mal ein neues Objekt zurück */
   function nussknacker(z,R){
@@ -196,13 +200,30 @@ const WELT=(()=>{
 
   /* Tippen auf einen Ort. benutzt = in der Leiste gewählter Gegenstand oder null. Zählt danach den Fortschritt (wirft ausloesen, zählt nichts). */
   function ausloesen(z,R,id,benutzt=null,zufall=Math.random){
-    const raum=z.raum,tasche=z.tasche.slice(),blaetter=z.blaetter.slice(),r=tippe(z,R,id,benutzt,zufall);
+    const raum=z.raum,tasche=z.tasche.slice(),blaetter=z.blaetter.slice(),f0=fortschritt(z),r=tippe(z,R,id,benutzt,zufall);
     if(r.art==='unsichtbar')return r;
     neuGetan(z,'o:'+key(raum,id));
     if(r.art==='ausgang')neuGetan(z,'r:'+r.raum);
     if(r.art==='gespraech'&&r.knoten)neuGetan(z,'g:'+key(raum,r.ort)+':'+r.knoten);
     funde(z,tasche,blaetter);
+    if(r.art==='gespraech'&&!r.von){const rat=ratGeben(z,R,raum,r.ort,f0);if(rat)r.rat=rat}
     return r}
+  /* Rat eines Gesprächspartners (rat:{ab,reihen:[{id,wenn,nicht,hat,ohne,hinweise}]}): Jeder Gesprächsbeginn (nicht über leitet) ist ein Besuch. Ist seit dem
+     letzten Besuch nichts Neues geschehen (fortschritt), zählt zaehler['besuch:<raum.ort>'].ohne weiter, sonst beginnt er bei 0. Ab dem ab-ten Besuch ohne Neues
+     gibt die erste Reihe, deren Flaggen (wenn, nicht) und Tasche (hat, ohne) passen, ihre nächste Stufe (zaehler['rat:<raum.ort>:<reihe>'], bleibt auf der letzten);
+     das Ergebnis des Gesprächs trägt dann rat:{reihe,stufe,lines}, die die Ansicht vor dem Startknoten spricht. Pips Stufen und der Fortschritt bleiben unberührt. */
+  function ratGeben(z,R,raum,id,f0){
+    const o=ort(R,raum,id);if(!einfach(o.rat)||!Array.isArray(o.rat.reihen))return null;
+    merke(z);
+    const k='besuch:'+key(raum,id),alt=einfach(z.zaehler[k])?z.zaehler[k]:null;
+    const ohne=alt&&Number.isFinite(alt.f)&&f0<=alt.f?(Number.isFinite(alt.ohne)?alt.ohne:0)+1:0;
+    z.zaehler[k]={f:fortschritt(z),ohne};
+    if(ohne<o.rat.ab-1)return null;
+    const passt=x=>einfach(x)&&gilt(z,x)&&(x.hat||[]).every(g=>z.tasche.includes(g))&&!(x.ohne||[]).some(g=>z.tasche.includes(g));
+    const reihe=o.rat.reihen.find(passt);if(!reihe)return null;
+    const s='rat:'+key(raum,id)+':'+reihe.id,n=Number.isFinite(z.zaehler[s])?z.zaehler[s]:0,st=Math.min(n,reihe.hinweise.length-1);
+    z.zaehler[s]=n+1;
+    return{reihe:reihe.id,stufe:st,lines:[reihe.hinweise[st]]}}
   function tippe(z,R,id,benutzt,zufall){
     const raum=z.raum,o=ort(R,raum,id),k=key(raum,id);
     if(!sichtbar(z,o))return{art:'unsichtbar'};
@@ -219,13 +240,15 @@ const WELT=(()=>{
       case 'hoeren':{const erstmals=!z.flaggen['gehoert:'+o.melodie];wirkung(z,raum,o);return{art:'hoeren',melodie:o.melodie,erstmals,lines:erstmals?(o.lines||[]):[]}}
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
-        wirkung(z,raum,o);return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:o.lines||[]};
+        wirkung(z,raum,o);{
+        const dazu=(Array.isArray(o.nachFund)?o.nachFund:[]).filter(e=>einfach(e)&&(e.hat||[]).every(g=>z.tasche.includes(g))).flatMap(e=>e.lines||[]); // z. B. Pip beim zweiten Stück eines Blatts
+        return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:dazu.length?[...(o.lines||[]),...dazu]:o.lines||[]}}
       case 'versteck':{
         merke(z);
         const l=einfach(o.lohn)?o.lohn:{},nf='nuss:'+raum,neu=!z.flaggen[nf],offen=l.art!=='instrument'&&!z.flaggen['gelernt:'+l.id];
         if(neu||offen){
           if(neu){wirkung(z,raum,o);z.flaggen[nf]=true;if(l.art==='instrument')z.flaggen['instrument:'+l.id]=true}
-          return{...antwort('versteck',o.lines||[],null,l.art==='instrument'?null:l.id||null),lohn:l,wiederholt:false}}
+          return{...antwort('versteck',o.lines||[],null,l.art==='instrument'?null:l.id||null),lohn:l,wiederholt:false,...(neu&&l.art==='instrument'?{zeigt:'notizbuch:instrumente'}:{})}}
         return{...allgemein(z,k,o,'versteck',zufall),lohn:l,wiederholt:true}}
       case 'raetsel':
         if(z.erledigt[k])return{art:'leer'};
