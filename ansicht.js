@@ -307,13 +307,13 @@ function betrete(){
 let erscheinZeit=0;
 function knoepfe(){
   const f=W.z.flaggen,pip=$('#pip'),nb=$('#nbbtn'),bild=$('#heldpip');
-  if(pip)pip.hidden=!f.pip_da;
+  if(pip)pip.hidden=!(f.pip_da||W.pipKnopfDa);
   if(nb){
     nb.hidden=!f.nb_da;
     if(f.nb_da&&!W.nbDa){clearTimeout(erscheinZeit);nb.classList.add('neu');erscheinZeit=later(()=>nb.classList.remove('neu'),2600)}}
   W.nbDa=!!f.nb_da;
   if(bild)bild.setAttribute('visibility',f.pip_da||W.pipSzene?'visible':'hidden');
-  szeneAusrichten()} // Pip und Notizbuch kommen oder gehen: hoch beginnt die Szene unter ihnen
+  szeneAusrichten();pipTippStellen()} // Pip und Notizbuch kommen oder gehen: hoch beginnt die Szene unter ihnen
 
 /* Fokusfalle für ein Fenster (Spielerwahl, Karte). Tab und Shift+Tab laufen im Kreis durch die freien Schaltflächen, auch wenn der Fokus
    auf der gesperrten Seite oder auf body liegt (nach einem Klick auf eine nicht fokussierbare Stelle). Escape wird nie an die Seite weitergegeben;
@@ -353,13 +353,14 @@ function zeigeRaum(){
   leerWeg();
   $('.hud b').textContent='🧭 '+r.titel;
   $('.world').style.setProperty('--raumbild',`url(${r.bild})`); // nur weichgezeichnet hinter der Szene (welt.css), nie als zweites scharfes Bild (Safari kennt backdrop-filter nicht überall)
-  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="piptipp" class="sp pipfig" tabindex="0" role="button" aria-label="Pip um Hilfe bitten" display="none"><rect class="treffer"/></g><g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
   const sc=$('#sc');
   szeneAusrichten();
   /* Ein Tipp in die Fläche eines Orts löst ihn aus (die Figur läuft zur Stelle des Tipps auf ihrem Weg); andere Orte liegen darüber und gehen vor */
-  sc.onclick=e=>{const g=e.target.closest('[data-id]'),f=e.target.closest('[data-fl]');if(g)tippe(g.dataset.id);else if(f)tippe(f.dataset.fl,true,szenenPunkt(e));else leerKlick(e)};
+  sc.onclick=e=>{const g=e.target.closest('[data-id]'),f=e.target.closest('[data-fl]');if(g)tippe(g.dataset.id);else if(e.target.closest('#piptipp'))pipFragt();else if(f)tippe(f.dataset.fl,true,szenenPunkt(e));else leerKlick(e)};
   sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
-    const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
+    const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}
+    else if(e.target.closest('#piptipp')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();pipFragt()}};
   zeichneOrte();zeichneLeiste();knoepfe();pipStellen(z.pos[0],z.pos[1],false)}
 
 /* Menschen stehen als Figur im Raum (figur: Bild img/fig/<figur>.webp, Fußpunkt x,y, Höhe hoehe oder nach figurHoehe), mit weichem Bodenschatten.
@@ -442,7 +443,8 @@ function szeneAusrichten(){
   st.style.top=oben?Math.min(oben,b.height-b.width/1.6).toFixed(0)+'px':'';
   const sb=sc.getBoundingClientRect(),s=Math.min(sb.width/160,sb.height/100);
   w.style.setProperty('--frei',Math.max(0,b.width-160*s).toFixed(0)+'px');
-  w.style.setProperty('--szeneh',(sb.top-b.top+100*s).toFixed(0)+'px')}
+  w.style.setProperty('--szeneh',(sb.top-b.top+100*s).toFixed(0)+'px');
+  pipTippStellen()}
 /* Ändert sich die Größe (Drehen, Adressleiste), passen die Tippflächen ihr Maß an; der Fokus bleibt auf seinem Ort */
 let groesseZeit=0;
 if(typeof window!=='undefined')addEventListener('resize',()=>{clearTimeout(groesseZeit);groesseZeit=setTimeout(()=>{
@@ -758,6 +760,7 @@ function gespraech(r){
     const k=WELT.knoten(W.z,RAEUME,o,kid);
     W.gespraech={ort:o,knoten:kid}; // der laufende Knoten (für Auftritte und Tests)
     auftritt(kid);
+    if(Array.isArray(k.leuchtet))aufleuchten(k.leuchtet);
     sprich(k.lines,()=>{
       if(g!==gen)return;
       if(k.wissen)notiereWissen(k.wissen);
@@ -794,7 +797,9 @@ function gespraech(r){
         const nbk=$('#nbbtn'),k=[...box.querySelectorAll('button'),...(nbk&&!nbk.hidden?[nbk]:[])],n=k.length,i=k.indexOf(document.activeElement);
         if(!n)return;e.preventDefault();k[i<0?0:(i+(e.shiftKey?-1:1)+n)%n].focus()}};
     const erste=box.querySelector('[data-i]');if(erste)erste.focus()};
-  zeige(r.knoten)}
+  /* Tschaikowskis Rat (K22): Kommt das Kind oft ohne Neues, spricht er zuerst seinen Hinweis (rat.lines), dann beginnt das Gespräch wie gewohnt */
+  if(r.rat&&Array.isArray(r.rat.lines)&&r.rat.lines.length)sprich(r.rat.lines,()=>{if(g===gen)zeige(r.knoten)});
+  else zeige(r.knoten)}
 
 /* Ort und Größe des Kindes: das Sprite ist HELD_BASIS hoch gezeichnet und wird nach der Tiefe (skala) vergrößert */
 /* Maßstab des aktuellen Raums (für Kind, Pip, Erwachsene und das Lauftempo) */
@@ -817,7 +822,19 @@ function animiere(pts,tempo,setze,fertig){
 function pipStellen(x,y,gespiegelt){
   const p=$('#heldpip'),sch=$('#heldk .schatten');if(!p)return;
   const px=pipX(pipLinks(x,y,raumMass()),!!gespiegelt);
-  p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05)}
+  p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05);
+  pipTippStellen()}
+/* Pip als Tippziel (A19): eine unsichtbare Fläche über Pip, mindestens so groß wie eine Tippstelle, unter allen Orten und ihren Flächen
+   (#piptipp liegt vor #flaechen und #spl: andere Orte gehen vor).
+   Sichtbar und erreichbar nur, wenn Pip da ist (pip_da) und das Spiel frei ist; ein Tipp tut dasselbe wie der Pip-Knopf (pipFragt). */
+function pipTippStellen(){
+  const t=$('#piptipp'),p=$('#heldpip'),sc=$('#sc');if(!t||!p||!sc||!W)return;
+  const da=!!W.z.flaggen.pip_da&&p.getAttribute('visibility')!=='hidden';
+  t.setAttribute('display',da?'inline':'none');if(!da)return;
+  const b=p.getBoundingClientRect(),m=sc.getScreenCTM();if(!m||!b.width)return;
+  const inv=m.inverse(),a=new DOMPoint(b.left,b.top).matrixTransform(inv),c=new DOMPoint(b.right,b.bottom).matrixTransform(inv);
+  const w=Math.max(tipp,c.x-a.x),h=Math.max(tipp,c.y-a.y),cx=(a.x+c.x)/2,cy=(a.y+c.y)/2,q=t.querySelector('rect');
+  q.setAttribute('x',(cx-w/2).toFixed(2));q.setAttribute('y',(cy-h/2).toFixed(2));q.setAttribute('width',w.toFixed(2));q.setAttribute('height',h.toFixed(2))}
 function gehe(ziel,fertig){
   const z=W.z,pts=pfad(RAEUME[z.raum].weg,z.pos,ziel);
   animiere(pts,40*raumMass(),(x,y,links)=>{ // eine größer gezeichnete Figur geht im Bild entsprechend schneller (gleiche Schrittzahl)
@@ -885,7 +902,8 @@ function zurFigurSchauen(figurLinks){
   const p=$('#heldpip'),sch=$('#heldk .schatten');if(!p)return;
   const z=W.z,f=skala(z.pos[1],raumMass())/PROPORTION.HELD_BASIS;
   const links=!figurLinks,passt=links?z.pos[0]-14*f>=0:z.pos[0]+14*f<=160;
-  const px=pipX(passt?links:!links,figurLinks);p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05)}
+  const px=pipX(passt?links:!links,figurLinks);p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05);
+  pipTippStellen()}
 
 function antwort(r,id,von){
   if($('.ov2.notizbuch')){W.busy=true;return later(()=>antwort(r,id,von),200)} // das Notizbuch war schon offen, als die Figur ankam: erst danach geht es weiter
@@ -1088,9 +1106,18 @@ function karteOeffnen(von){
   wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
   ov.querySelector('button[data-st]:not(.alt)').focus()}
 
+/* Knöpfe einmal aufleuchten lassen (leuchtet am Gesprächsknoten, K22): pip, notizbuch, karte. Der Pip-Knopf erscheint dafür schon in der Szene
+   (vor pip_da), denn Pip sagt dort, dass man ihn antippen kann. Bei reduzierter Bewegung nur der Rahmen (welt.css). */
+const LEUCHT_KNOPF={pip:'#pip',notizbuch:'#nbbtn',karte:'#inv .slot.plan'};
+function aufleuchten(liste){
+  for(const n of liste){
+    if(n==='pip'){W.pipKnopfDa=true;knoepfe()}
+    const b=LEUCHT_KNOPF[n]&&$(LEUCHT_KNOPF[n]);if(!b)continue;
+    b.classList.remove('leuchtet');void b.offsetWidth;b.classList.add('leuchtet');
+    later(()=>b.classList.remove('leuchtet'),2600)}}
 /* Pip: nächste Hinweisstufe, oder ein Stupser, solange das Kind nichts Neues getan hat */
 function pipFragt(){
-  if(W.busy||!W.z.flaggen.pip_da)return;
+  if(!W||W.busy||!W.z.flaggen.pip_da||$('.ov2')||$('.world.raetsel'))return;
   leerWeg();
   /* Hilfe kostet Aufwand: ohne neue Handlung seit der letzten Stufe stupst Pip nur (wartet:true, ein Satz aus PIP_WARTE, die Stufe bleibt).
      Fortschritt, bekannte Handlungen und Stufe stehen im Zustand und werden gleich gespeichert. */

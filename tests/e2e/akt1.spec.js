@@ -4368,3 +4368,159 @@ test.describe('Türen und Beschriftung (A19a)', () => {
     expect(getroffen).toBeGreaterThanOrEqual(10);
   });
 });
+
+test.describe('Pip antippbar, Knöpfe leuchten (A19b)', () => {
+  const pipFigur = page => page.locator('#piptipp');
+  /* freies Spiel auf dem Markt an einer Stelle des Wegs, an der Pip frei liegt (kein Ort über ihm) */
+  async function frei(page) {
+    await mitStand(page, stand({ raum: 'markt', pos: [58, 88], tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    const ok = await page.evaluate(() => {
+      const weg = RAEUME[W.z.raum].weg;
+      for (let i = 0; i < weg.length - 1; i++) for (let t = 0; t <= 1; t += .1) {
+        const x = weg[i][0] + (weg[i + 1][0] - weg[i][0]) * t, y = weg[i][1] + (weg[i + 1][1] - weg[i][1]) * t;
+        W.z.pos = [x, y]; document.querySelector('#held').setAttribute('transform', heldTransform(x, y)); pipStellen(x, y, false);
+        const b = document.querySelector('#piptipp .treffer').getBoundingClientRect(), e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+        if (e && e.closest('#piptipp')) return true;
+      }
+      return false;
+    });
+    expect(ok, 'eine Stelle, an der Pip frei liegt').toBe(true);
+    await klickSchutzVorbei(page);
+  }
+  const hinweisZaehlen = page => page.evaluate(() => { window.__hinweise = 0; const h = WELT.hinweis; WELT.hinweis = (...a) => { window.__hinweise++; return h(...a); }; });
+  const hilfeStand = page => page.evaluate(() => { const w = JSON.parse(localStorage.getItem('nuss-v2')).welt; return JSON.stringify({ stufe: w.stufe, zaehler: w.zaehler }); });
+
+  test('ein Tipp auf Pip gibt dieselbe Hilfe wie der Pip-Knopf (derselbe Weg, derselbe gespeicherte Stand)', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.addInitScript(() => { Math.random = () => 0.3; });
+    await frei(page);
+    await page.locator('#pip').click();
+    await talk(page).waitFor();
+    const text1 = await sagt(page).textContent(), stand1 = await hilfeStand(page);
+    await frei(page);
+    await expect(pipFigur(page)).toBeVisible();
+    await expect(pipFigur(page)).toHaveAttribute('aria-label', 'Pip um Hilfe bitten');
+    await pipFigur(page).click();
+    await talk(page).waitFor();
+    expect(await sagt(page).textContent()).toBe(text1);
+    expect(await hilfeStand(page)).toBe(stand1);
+    // Pip leuchtet als Sprecher
+    await expect(page.locator('#heldpip.spricht')).toHaveCount(1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Pip ist per Tastatur erreichbar und mindestens 44 px groß; mit Enter hilft er', async ({ page }) => {
+    await frei(page);
+    const b = await pipFigur(page).locator('.treffer').boundingBox();
+    expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(44 - 0.5);
+    await pipFigur(page).focus();
+    await page.keyboard.press('Enter');
+    await talk(page).waitFor();
+    await expect(page.locator('#heldpip.spricht')).toHaveCount(1);
+  });
+
+  test('Pip liegt unter allen Orten und Flächen: an jedem Anker und in jeder Fläche trifft man den Ort, nicht Pip (alle Räume, beide Enden des Wegs)', async ({ page }) => {
+    await mitStand(page, null);
+    const faelle = await page.evaluate(() => Object.entries(RAEUME).flatMap(([raum, r]) => { const xs = r.weg.map(p => p[0]); return [r.weg[xs.indexOf(Math.min(...xs))], r.weg[xs.indexOf(Math.max(...xs))]].map(pos => ({ raum, pos })); }));
+    for (const f of faelle) {
+      await mitStand(page, stand({ raum: f.raum, pos: f.pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
+      await page.locator('#weltgo').click();
+      await page.locator('#sc').waitFor();
+      const r = await page.evaluate(() => [...document.querySelectorAll('#spl [data-id]:not(.fort)')].map(g => { const t = g.querySelector('.treffer').getBoundingClientRect(); const e = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2); return { id: g.dataset.id, trifft: e && e.closest('[data-id]') ? e.closest('[data-id]').dataset.id : e && e.closest('#piptipp') ? 'pip' : null }; }));
+      for (const o of r) if (o.trifft !== null) expect(o.trifft, `${f.raum}.${o.id}`).toBe(o.id);
+      // auch die Flächen gehen vor: in der Mitte jedes Rechtecks nie Pip
+      const fl = await page.evaluate(() => [...document.querySelectorAll('#flaechen .flaeche')].map(q => { const t = q.getBoundingClientRect(); const e = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2); return e && e.closest('#piptipp') ? q.dataset.fl : null; }));
+      expect(fl.filter(Boolean), `${f.raum}: Pip über einer Fläche`).toEqual([]);
+    }
+  });
+
+  test('im Gespräch, im Rätsel und während das Kind läuft tut ein Tipp auf Pip nichts', async ({ page }) => {
+    await frei(page);
+    await hinweisZaehlen(page);
+    // im Gespräch
+    const wer = await page.evaluate(() => RAEUME[W.z.raum].orte.find(o => o.figur && o.art === 'gespraech' && WELT.sichtbar(W.z, o)).id);
+    await ort(page, wer).locator('.treffer').click();
+    await talk(page).waitFor();
+    await pipFigur(page).dispatchEvent('click');
+    await page.locator('#piptipp').evaluate(e => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    expect(await page.evaluate(() => window.__hinweise)).toBe(0);
+    // während des Laufens (ohne reduzierte Bewegung)
+    await frei(page);
+    await hinweisZaehlen(page);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    const weit = await page.evaluate(() => { const r = RAEUME[W.z.raum]; const o = r.orte.filter(x => WELT.sichtbar(W.z, x) && !x.figur).sort((a, b) => Math.abs(b.x - W.z.pos[0]) - Math.abs(a.x - W.z.pos[0]))[0]; return o.id; });
+    await ort(page, weit).locator('.treffer').click();
+    expect(await page.evaluate(() => W.busy)).toBe(true);
+    await page.locator('#piptipp').evaluate(e => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    expect(await page.evaluate(() => window.__hinweise)).toBe(0);
+    // im Rätsel (Notenpult) weicht Pip, und ein Tipp zählt nicht
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const d = await pultDaten(page);
+    const f = { ...ANFANG, zehn_uhr: true, ...Object.fromEntries([...d.braucht, ...((d.leitet && d.leitet.wenn) || [])].map(x => [x, true])) };
+    await mitStand(page, stand({ raum: d.raum, pos: await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], d.raum), tasche: ['karte', 'notenblatt'], flaggen: f }));
+    await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    await ort(page, d.id).click();
+    await expect(page.locator('.world.raetsel')).toHaveCount(1);
+    await hinweisZaehlen(page);
+    await expect(page.locator('#piptipp')).toBeHidden();
+    await page.locator('#piptipp').evaluate(e => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    expect(await page.evaluate(() => window.__hinweise)).toBe(0);
+    // Gegenprobe: im freien Spiel zählt derselbe Tipp
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await frei(page);
+    await hinweisZaehlen(page);
+    await page.locator('#piptipp').evaluate(e => e.dispatchEvent(new MouseEvent('click', { bubbles: true })));
+    expect(await page.evaluate(() => window.__hinweise)).toBe(1);
+  });
+
+  test('Anfangsszene: am Knoten mit leuchtet (Daten) erscheint der Pip-Knopf und leuchtet einmal auf', async ({ page }) => {
+    await ganzNeu(page);
+    const { id, knoten } = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(x => x.gefuehrt); const k = Object.entries(o.knoten).find(([, n]) => Array.isArray(n.leuchtet) && n.leuchtet.includes('pip')); return { id: o.id, knoten: k && k[0] }; });
+    expect(knoten, 'ein Knoten mit leuchtet pip').toBeTruthy();
+    await expect(page.locator('#pip')).toBeHidden();
+    for (let n = 0; n < 60; n++) {
+      await page.waitForFunction(() => document.querySelector('#nx, #p .antw .opt') || !W.busy);
+      if (await page.evaluate(() => W.gespraech && W.gespraech.knoten) === knoten) break;
+      if (await page.locator('#p .antw .opt').count()) await page.locator('#p .antw .opt').first().click();
+      else if (await page.locator('#nx').count()) await page.locator('#nx').click();
+    }
+    expect(await page.evaluate(() => W.gespraech.knoten)).toBe(knoten);
+    await expect(page.locator('#pip')).toBeVisible();
+    await expect(page.locator('#pip')).toHaveClass(/leuchtet/);
+    await expect(page.locator('#pip')).not.toHaveClass(/leuchtet/, { timeout: 5000 });
+  });
+});
+
+test.describe('Tschaikowskis Rat (A19c)', () => {
+  test('beim Besuch ohne Neues, ab dem ersten Besuch mit rat (Daten): zuerst der Rat, dann der Startknoten; vorher kein Rat', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.goto('/index.html');
+    const wer = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) { const o = r.orte.find(x => x.rat && x.figur); if (o) return { raum, id: o.id, ab: o.rat.ab }; } });
+    expect(wer).toBeTruthy();
+    await mitStand(page, stand({ raum: wer.raum, pos: await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], wer.raum), tasche: ['karte', 'blatt_a'], flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    let mitRat = 0;
+    for (let besuch = 1; besuch <= wer.ab + 1; besuch++) {
+      const r = await page.evaluate(i => WELT.ausloesen(WELT.klon(W.z), RAEUME, i), wer.id);
+      const start = await page.evaluate(([i, k]) => WELT.knoten(WELT.klon(W.z), RAEUME, i, k).lines, [wer.id, r.knoten]);
+      await ort(page, wer.id).locator('.treffer').click();
+      await talk(page).waitFor();
+      if (r.rat) {
+        mitRat++;
+        expect(besuch, 'der Rat kommt erst ab dem Besuch „ab“').toBeGreaterThanOrEqual(wer.ab);
+        await expect(sagt(page)).toContainText(zeileText(r.rat.lines[0]));
+        await page.locator('#nx').click();
+      }
+      await expect(sagt(page)).toContainText(zeileText(start[0]));
+      while (!(await page.locator('#p .antw').count())) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
+      await page.locator('#gend').click();
+      await expect(talk(page)).toHaveCount(0);
+      await klickSchutzVorbei(page);
+    }
+    expect(mitRat, 'mindestens ein Besuch mit Rat').toBeGreaterThanOrEqual(1);
+    expect(fehler).toEqual([]);
+  });
+});
+

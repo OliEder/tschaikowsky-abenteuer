@@ -349,3 +349,11 @@
   .play.welt[data-feld=r][data-mode=talk] #p,.play.welt[data-feld=r][data-mode=task] #p.gesp{left:auto;right:8px;transform:none;width:min(600px,50%)!important;min-width:0}
   .play.welt[data-feld=l][data-mode=talk] #p,.play.welt[data-feld=l][data-mode=task] #p.gesp{left:8px;right:auto;transform:none;width:min(600px,50%)!important;min-width:0}
 }
+/* Pip als Tippziel (A19): unsichtbar, mit „Tippstellen zeigen“ zart umrandet; Knöpfe, die ein Gespräch aufleuchten lässt */
+.welt #sc #piptipp .treffer{fill:transparent;stroke:none;cursor:pointer}
+.welt #sc.zeigen #piptipp .treffer{stroke:#fff;stroke-width:.5;stroke-dasharray:1.6 1.2}
+.welt #sc #piptipp:focus{outline:none}
+.world.raetsel #piptipp{display:none} /* im Rätsel weicht Pip wie sein Knopf */
+.welt #sc #piptipp:focus-visible .treffer{stroke:#fff;stroke-width:1;filter:drop-shadow(0 0 1px #000)}
+.welt .leuchtet{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
+@media (prefers-reduced-motion:no-preference){.welt .leuchtet{animation:leuchten .65s ease-in-out 2 alternate}@keyframes leuchten{to{transform:scale(1.18)}}}
