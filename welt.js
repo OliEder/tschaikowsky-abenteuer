@@ -64,6 +64,7 @@
    Gegenstand-Ort mit nachFund:[{hat,lines}]: Liegen nach dem Fund alle Gegenstände aus hat in der Tasche, kommen lines an die Zeilen des Funds (zweites Stück eines Blatts).
    Ein Versteck, das ein Instrument schenkt, meldet beim ersten Fund zeigt:'notizbuch:instrumente' (die Ansicht zeigt das Notizbuch dort oder lässt den Knopf leuchten).
    Ein Gesprächsknoten mit leuchtet:['pip'|'notizbuch'|'karte'] meldet es in knoten (die Ansicht lässt diese Knöpfe einmal aufleuchten). Rat eines Gesprächspartners: ratGeben.
+   Hand und Tasche (K23): z.hand, nimm, zurueck, ausloesen benutzt die Hand; nimmt:true behält den Gegenstand; taschenInhalt und notenblaetter für die Ansicht.
    Tippfläche: Ein Ort kann flaeche:[[x1,y1,x2,y2],…] tragen (ein bis vier Rechtecke der Szene); x,y bleiben Laufziel und Ankerpunkt und liegen in einem davon.
    Regel für die Ansicht: andere Orte gehen vor. Liegt die Tippstelle eines anderen Orts in der Fläche, löst ein Tipp dort den anderen Ort aus.
    welt.js liest flaeche nicht; die Prüfung (Form, keine überdeckten Flächen, kein Ort unerreichbar) steht in pruefung.js.
@@ -363,6 +364,33 @@ const WELT=(()=>{
         if(einfach(g.summen)&&gilt(z,g.summen))summen=k.melodie}}
     return{art:'gegenstand',id,name:g.name,e:g.e,lines:g.ansehen,noten,summen}}
 
+  /* Fenster der Tasche: die Gegenstände der Tasche ohne die mit eigenem Knopf (Stadtplan), je mit den Aktionen, die die Ansicht anbietet:
+     ansehen (es gibt eine Ansicht), hand oder zurueck, zusammensetzen (ab zwei Stücken desselben Blatts; vollstaendig, wenn alle da sind), summen (ganzes Blatt, gezeigt). */
+  function taschenInhalt(z,G,K,KAT){
+    const g=id=>einfach(G)&&eigen(G,id)&&einfach(G[id])?G[id]:{};
+    const liste=z.tasche.filter(id=>!g(id).knopf).map(id=>{
+      const a=[],ans=gegenstand(z,G,K,KAT,id);
+      if(ans)a.push({art:'ansehen'});
+      a.push(z.hand===id?{art:'zurueck'}:{art:'hand'});
+      const b=(Array.isArray(K)?K:[]).find(k=>Array.isArray(k.stuecke)&&teile(k).includes(id));
+      if(b){const n=teile(b).filter(t=>z.tasche.includes(t)).length;if(n>=2)a.push({art:'zusammensetzen',blatt:b.id,vollstaendig:n===teile(b).length})}
+      if(ans&&ans.summen)a.push({art:'summen',melodie:ans.summen});
+      return{id,name:g(id).name||id,e:g(id).e||null,bild:g(id).bild||null,inHand:z.hand===id,aktionen:a}});
+    return{anzahl:liste.length,hand:z.hand||null,gegenstaende:liste}}
+  /* Seite „Notenblätter“ im Notizbuch: jedes Blatt (Kombination mit stuecke), von dem das Kind etwas gefunden hat, mit seinem Ort
+     (stuecke: anzahl von gesamt in der Tasche; tasche: ganz in der Tasche; pult: abgelegt oder benannt am Ort mit blatt:<id>), Noten und Summen des ganzen Blatts. */
+  function notenblaetter(z,R,K,KAT,G){
+    const aus=[];
+    for(const k of Array.isArray(K)?K:[])if(Array.isArray(k.stuecke)){
+      let pult=null;for(const[rid,r]of Object.entries(R))for(const o of r.orte||[])if(o.blatt===k.id&&!pult)pult={raum:rid,ort:o.id};
+      const n=teile(k).filter(t=>z.tasche.includes(t)).length,ganz=gegenstand(z,G,K,KAT,k.ergibt);
+      const liegt=pult&&(z.blaetter.includes(k.id)||z.flaggen['abgelegt:'+key(pult.raum,pult.ort)]);
+      const wo=liegt?{art:'pult',raum:pult.raum,ort:pult.ort}:z.tasche.includes(k.ergibt)?{art:'tasche'}:n?{art:'stuecke',anzahl:n,gesamt:k.stuecke.length}:null;
+      if(!wo)continue;
+      const voll=wo.art!=='stuecke';
+      aus.push({id:k.id,melodie:k.melodie,wo,noten:voll&&ganz?ganz.noten:null,summen:voll&&ganz?ganz.summen:null,benannt:z.blaetter.includes(k.id)})}
+    return aus}
+
   /* Pip: nächste Hinweisstufe für das, was gerade offen ist. Zählt je Sperre, bleibt auf Stufe 3.
      Ein Ort mit irre kann Pip (selten, nie auf der letzten Stufe, einmal je Sperre) in die Irre führen; beim nächsten Antippen gesteht er es,
      an jeder Sperre und in jedem Raum, vor allem anderen. Stand in z.stufe['i:'+Schlüssel der Sperre]: 1 Irrweg gegeben, Geständnis offen, 2 gestanden.
@@ -513,6 +541,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,pult,benenne,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,pult,benenne,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

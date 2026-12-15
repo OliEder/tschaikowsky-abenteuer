@@ -1280,3 +1280,11 @@ test('Pip erklärt Tasche und Hand beim ersten Fund, einmal',()=>{
   const y=WELT.neu(RAEUME,START);for(const f of SZENE)y.flaggen[f]=true;y.raum='buero';y.tasche=['karte'];
   assert.ok(WELT.ausloesen(y,RAEUME,'papierkorb').lines.some(l=>/Hand/.test(l)),'auch wenn das Büro der erste Fund wäre');
 });
+test('Tasche und Notenblätter im Spiel: das abgelegte Blatt steht im Notizbuch beim Pult, mit Summen; der Stadtplan nicht in der Tasche',()=>{
+  const z=imZimmer({tsch_blatt1:true});
+  assert.deepEqual(WELT.taschenInhalt(z,GEGENSTAENDE,KOMBI,KATALOG).gegenstaende.map(g=>g.id),['schluessel','notenblatt']);
+  assert.deepEqual(WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE)[0].wo,{art:'tasche'});
+  WELT.ausloesen(z,RAEUME,'notenpult','notenblatt');
+  const b=WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE)[0];
+  assert.deepEqual(b.wo,{art:'pult',raum:'arbeitszimmer',ort:'notenpult'});assert.equal(b.summen,'walzer');assert.equal(b.melodie,'walzer');
+});

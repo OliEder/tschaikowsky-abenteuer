@@ -42,5 +42,5 @@ const KOMBI_STUECKE=[{id:'bx',ergibt:'blatt_ganz_x',flagge:'ganz_x',melodie:'wal
 const gegenstaende=()=>({
  st1:{name:'Stück eins',e:'📄',ansehen:['E|Vorn ein Schlüssel.']},st2:{name:'Stück zwei',e:'📄',ansehen:['E|Ein Stück.']},st3:{name:'Stück drei',e:'📄',ansehen:['E|Ein Doppelstrich.']},
  blatt_ganz_x:{name:'Ganzes Blatt',e:'📜',ansehen:['E|Ganz.','P|Schön!'],summen:{wenn:['gezeigt']}},
- schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein Schlüssel.']},plan:{name:'Plan',e:'🗺️'}});
+ schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein Schlüssel.']},plan:{name:'Plan',e:'🗺️',knopf:'karte'}}); // wie der Stadtplan: eigener Knopf, keine Ansicht
 module.exports.KOMBI_STUECKE=KOMBI_STUECKE;module.exports.gegenstaende=gegenstaende;

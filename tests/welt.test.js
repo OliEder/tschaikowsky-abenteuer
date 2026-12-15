@@ -1536,3 +1536,28 @@ test('migriere: Hand ergänzt, abgegebenes Blatt und verbrauchter Schlüssel ver
   assert.equal(kaputt.hand,null,'eine Hand mit etwas, das nicht in der Tasche liegt, wird leer');
   for(const m of[a,kaputt])assert.deepEqual(WELT.migriere(m),m);
 });
+
+/* ---- K23b: Tasche und Notenblätter für die Ansicht ---- */
+test('taschenInhalt: Gegenstände der Tasche ohne den Stadtplan, mit Aktionen (ansehen, Hand, zusammensetzen, summen)',()=>{
+  const G=gegenstaende(),K=katPult(),z=WELT.neu(welt(),START);
+  z.tasche=['plan','st1','schluessel','st2'];WELT.nimm(z,'st1');
+  const t=WELT.taschenInhalt(z,G,KOMBI_STUECKE,K);
+  assert.equal(t.anzahl,3);assert.equal(t.hand,'st1');
+  assert.deepEqual(t.gegenstaende.map(g=>g.id),['st1','schluessel','st2'],'der Stadtplan hat einen eigenen Knopf');
+  assert.deepEqual(t.gegenstaende[0],{id:'st1',name:'Stück eins',e:'📄',bild:null,inHand:true,aktionen:[{art:'ansehen'},{art:'zurueck'},{art:'zusammensetzen',blatt:'bx',vollstaendig:false}]});
+  assert.deepEqual(t.gegenstaende[1].aktionen,[{art:'ansehen'},{art:'hand'}]);
+  z.tasche=['blatt_ganz_x'];z.hand=null;
+  assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[0].aktionen,[{art:'ansehen'},{art:'hand'}],'summen erst nach dem Zeigen');
+  z.flaggen.gezeigt=true;assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[0].aktionen.at(-1),{art:'summen',melodie:'walzer'});
+  z.tasche=['st1','st2','st3'];assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[2].aktionen.at(-1),{art:'zusammensetzen',blatt:'bx',vollstaendig:true});
+});
+test('notenblaetter: jedes gefundene Blatt mit seinem Ort (Stücke, Tasche, Pult), Noten und Summen; nicht gefundene fehlen',()=>{
+  const G=gegenstaende(),K=katPult(),R=pultWelt(),KS=[{...KOMBI_STUECKE[0],id:'p1'}],z=WELT.neu(R,START);
+  assert.deepEqual(WELT.notenblaetter(z,R,KS,K,G),[]);
+  z.tasche=['st2'];assert.deepEqual(WELT.notenblaetter(z,R,KS,K,G),[{id:'p1',melodie:'walzer',wo:{art:'stuecke',anzahl:1,gesamt:3},noten:null,summen:null,benannt:false}]);
+  z.tasche=['blatt_ganz_x'];let b=WELT.notenblaetter(z,R,KS,K,G)[0];
+  assert.deepEqual(b.wo,{art:'tasche'});assert.deepEqual(b.noten.takte,[1,3]);assert.equal(b.summen,null);
+  z.flaggen.gezeigt=true;z.tasche=[];z.flaggen['abgelegt:b.pult']=true;b=WELT.notenblaetter(z,R,KS,K,G)[0];
+  assert.deepEqual(b.wo,{art:'pult',raum:'b',ort:'pult'});assert.equal(b.summen,'walzer','am Pult und im Notizbuch weiter summen');assert.equal(b.benannt,false);
+  z.blaetter=['p1'];assert.equal(WELT.notenblaetter(z,R,KS,K,G)[0].benannt,true);
+});
