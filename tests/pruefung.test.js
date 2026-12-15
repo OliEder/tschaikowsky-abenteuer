@@ -67,6 +67,11 @@ const FAELLE=[
  ['Kombination mit lines als Text',(R,K)=>{K[0].lines='E|Zusammen.'},'Kombination stein+schluessel: lines muss eine Liste sein'],
  ['Kombination ist kein Objekt',(R,K)=>{K.push(null)},'Kombination Nr. 2: kein Objekt'],
  ['Kombination mit ohneAufwand als Text',(R,K)=>{K[0].ohneAufwand='ja'},'Kombination stein+schluessel: ohneAufwand muss true oder false sein'],
+ ['massstab als Text',R=>{R.a.massstab='1.2'},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['massstab zu klein',R=>{R.a.massstab=0.59},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['massstab zu groß',R=>{R.a.massstab=2.21},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['massstab NaN',R=>{R.a.massstab=NaN},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
+ ['massstab null',R=>{R.a.massstab=null},'a: massstab muss eine Zahl von 0.6 bis 2.2 sein'],
  ['flaeche ist keine Liste',R=>{R.b.orte[3].flaeche='x'},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
  ['flaeche ist leer',R=>{R.b.orte[3].flaeche=[]},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
  ['flaeche mit fünf Rechtecken',R=>{R.b.orte[3].flaeche=Array.from({length:5},()=>[80,40,100,60])},'b.tor: flaeche muss eine Liste von ein bis vier Rechtecken sein'],
@@ -1342,3 +1347,8 @@ const DRINNENFAELLE=[
  ['nur Pip',['P|Hm.'],'Stadtplan drinnen: braucht einen Satz der Erzählerin (vor pip_da)'],
 ];
 for(const[wer,V,meldung]of DRINNENFAELLE)test('prüfen: Stadtplan drinnen, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{drinnen:V}),meldung)});
+
+/* K19c: Maßstab je Raum für die Figuren */
+test('prüfen: massstab ist optional, die Grenzen 0.6 und 2.2 sind gültig',()=>{
+  for(const m of[undefined,0.6,1,1.45,2.2]){const R=welt();if(m!==undefined)R.a.massstab=m;assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[],String(m))}
+});

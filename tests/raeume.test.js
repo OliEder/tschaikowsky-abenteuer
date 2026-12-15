@@ -980,3 +980,29 @@ test('Stadtplan drinnen im Spiel: ändert weder Suchlauf noch Fortschritt, alte 
   const r=WELT.karteDrinnen(z,KARTE_DRINNEN);assert.ok(KARTE_DRINNEN.includes(r.lines[0]));
   assert.equal(WELT.fortschritt(z),0);
 });
+
+/* ---- K19c: Maßstab je Raum ---- */
+/* Höhe des Kindes wie in ansicht.js (PROPORTION: vorn y 92 30 Einheiten, hinten y 64 22, dazwischen linear) mal massstab des Raums */
+const skala=y=>22+Math.min(1,Math.max(0,(y-64)/28))*8,kind=(rid,y)=>skala(y)*(RAEUME[rid].massstab??1);
+const MASSSTAB={foyer:1.05,theater_aussen:0.95,buero:1.7,arbeitszimmer:1.45,markt:1.1,buchladen_aussen:1.05,buchladen:0.8}; // gemessen an den Bildern (docs/arbeit/kern.md, K19c)
+test('Jeder Raum hat seinen gemessenen Maßstab für die Figuren',()=>{
+  assert.deepEqual(Object.keys(MASSSTAB).sort(),Object.keys(RAEUME).sort());
+  for(const[rid,m]of Object.entries(MASSSTAB))assert.equal(RAEUME[rid].massstab,m,rid);
+  assert.ok(RAEUME.buero.massstab>1.5&&RAEUME.arbeitszimmer.massstab>1.3,'Büro und Arbeitszimmer sind aus der Nähe gezeichnet');
+});
+test('Menschen haben keine eigene Höhe mehr: der Maßstab des Raums rechnet sie',()=>{
+  for(const[rid,o]of alleOrte())if(o.figur)assert.equal(o.hoehe,undefined,rid+'.'+o.id);
+});
+test('Mit dem Maßstab ragt keine Figur oben aus dem Bild (Kind an jedem Eingang und Wegpunkt, Erwachsene 1,28 mal so groß)',()=>{
+  for(const[rid,r]of Object.entries(RAEUME)){
+    for(const[n,[,y]]of[...Object.entries(r.eingaenge),...r.weg.map((p,i)=>['weg'+i,p])])assert.ok(y-kind(rid,y)>=2,rid+'.'+n+': Kopf bei '+(y-kind(rid,y)).toFixed(1));
+    for(const o of r.orte)if(o.figur)assert.ok(o.y-1.28*kind(rid,o.y)>=2,rid+'.'+o.id+': Kopf bei '+(o.y-1.28*kind(rid,o.y)).toFixed(1));
+  }
+});
+test('Beim Ankommen verdeckt das Kind keinen Fundort (gibt, blatt, Rätsel) seines Raums',()=>{
+  for(const[rid,r]of Object.entries(RAEUME))for(const[n,[x,y]]of Object.entries(r.eingaenge)){
+    const h=kind(rid,y),b=0.2*h; // sichtbarer Körper: etwa 0,4 der Höhe breit
+    for(const o of r.orte)if(o.gibt||o.blatt||o.art==='raetsel')
+      assert.ok(!(Math.abs(o.x-x)<b&&o.y>y-h&&o.y<y),rid+'.'+n+' verdeckt '+o.id);
+  }
+});

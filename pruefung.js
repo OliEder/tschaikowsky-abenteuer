@@ -11,6 +11,7 @@ const RAETSEL=['code','choice','hear','order','pairs','game','passt'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBD]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum
+const MASSSTAB_MIN=0.6,MASSSTAB_MAX=2.2; // Faktor für die Größe der Figuren eines Raums (Standard 1)
 const FLAECHE_MAX=4,TIPPKREIS=9; // höchstens vier Rechtecke je Fläche; Radius der kleinsten Tippstelle eines Orts in der Ansicht (TIPP_MIN 18 in ansicht.js)
 const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
 const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln
@@ -54,6 +55,7 @@ function pruefeRaum(rid,r){
   if(!Array.isArray(r.orte))fe('orte muss eine Liste sein');
   if(!obj(r.eingaenge))fe('eingaenge muss ein Objekt sein');
   else for(const[n,p]of Object.entries(r.eingaenge))if(!punkt(p))fe('Eingang '+n+' muss [x,y] im Bereich sein');
+  if(r.massstab!==undefined&&!(typeof r.massstab==='number'&&r.massstab>=MASSSTAB_MIN&&r.massstab<=MASSSTAB_MAX))fe('massstab muss eine Zahl von '+MASSSTAB_MIN+' bis '+MASSSTAB_MAX+' sein');
   if(!Array.isArray(r.weg))fe('weg muss eine Liste sein');
   else{if(r.weg.length<2)fe('Laufbahn braucht mindestens 2 Punkte');
     r.weg.forEach((p,i)=>{if(!punkt(p))fe('weg-Punkt '+(i+1)+' muss [x,y] im Bereich sein')})}
