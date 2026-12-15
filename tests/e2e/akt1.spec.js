@@ -5,12 +5,25 @@ const ort = (page, id) => page.locator(`#sc [data-id="${id}"]`);
 const titel = page => page.locator('.hud b');
 const karte = page => page.locator('.ov2.karte');
 
+/* Vorwissen der Anfangsszene (wie ANFANG in welt.js): Pip, Notizbuch und Stadtplan sind da */
+const ANFANG = { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true };
+/* Ein Spiel nach der Anfangsszene auf dem Markt, ohne gewählte Figur: Die Spielerwahl erscheint, das Mädchen wird gewählt.
+   (Ein ganz neues Spiel beginnt im Foyer mit der Anfangsszene, siehe ganzNeu und den Abschnitt „Anfangsszene“.) */
 async function neuesSpiel(page) {
+  await page.goto('/index.html');
+  await page.evaluate(a => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: { raum: 'markt', pos: [60, 88], tasche: ['karte'], flaggen: a, erledigt: {}, blaetter: [], stufe: {} } })); }, ANFANG);
+  await page.reload();
+  await page.locator('#weltgo').click();
+  await page.locator('[data-sp="maedchen"]').click();
+  await page.locator('#sc').waitFor();
+}
+/* Ganz neues Spiel: Spielerwahl, dann beginnt im Foyer die Anfangsszene */
+async function ganzNeu(page, wer = 'maedchen') {
   await page.goto('/index.html');
   await page.evaluate(() => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true })); });
   await page.reload();
   await page.locator('#weltgo').click();
-  await page.locator('[data-sp="maedchen"]').click();
+  await page.locator(`[data-sp="${wer}"]`).click();
   await page.locator('#sc').waitFor();
 }
 /* Startet mit einem vorgegebenen Spielstand (nuss-v2.welt) und bleibt auf der Übersicht. */
@@ -234,7 +247,7 @@ test.describe('Spielerwahl', () => {
   });
 
   test('nach der Wahl hat ein Ort im Raum den Fokus', async ({ page }) => {
-    await mitStand(page, null);
+    await mitStand(page, { raum: 'markt', pos: [60, 88], tasche: ['karte'], flaggen: ANFANG, erledigt: {}, blaetter: [], stufe: {} }); // ohne Anfangsszene (die setzt den Fokus selbst)
     await page.locator('#weltgo').click();
     await page.locator('[data-sp="junge"]').click();
     await page.locator('#sc').waitFor();
@@ -315,18 +328,19 @@ async function mitTon(page, welt, mute) {
 const marktStand = (zusatz = {}) => stand({ raum: 'markt', pos: [60, 88], ...zusatz });
 
 test.describe('Markt: Zustand, Wissen und Hören', () => {
-  test('der Hebel am Nussknacker startet die Geschichte, danach kommen nur noch allgemeine Antworten', async ({ page }) => {
+  test('der Hebel am Nussknacker: erst seine Reaktion, danach nur noch allgemeine Antworten', async ({ page }) => {
     const fehler = ohneFehler(page);
     await neuesSpiel(page);
+    const h = await page.evaluate(() => RAEUME.markt.orte.find(o => o.id === 'hebel'));
+    const erste = text(h.reaktionen[0].lines[0]), sonst = h.sonst.map(l => text(l[0]));
     await ort(page, 'hebel').click();
     await talk(page).waitFor();
-    await expect(sagt(page)).toContainText('Sankt Petersburg');
+    await expect(sagt(page)).toContainText(erste);
     await spricht(page);
     for (let i = 0; i < 3; i++) {
       await ort(page, 'hebel').click();
       await talk(page).waitFor();
-      await expect(sagt(page)).not.toContainText('Sankt Petersburg');
-      await expect(sagt(page)).toContainText(/Knack|Mandeln/);
+      expect(sonst).toContain(await sagt(page).locator('xpath=.').evaluate(e => e.lastChild.textContent));
       await spricht(page);
     }
     expect(fehler).toEqual([]);
@@ -384,7 +398,7 @@ test.describe('Markt: Zustand, Wissen und Hören', () => {
     await spricht(page);
     await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveCount(1);
     await expect(ort(page, 'stand')).toHaveCount(0);
-    await expect(page.locator('#inv .slot')).toHaveCount(1);
+    await expect(page.locator('#inv .slot')).toHaveCount(2); // Stadtplan und Blatt
   });
 });
 
@@ -878,6 +892,8 @@ test.describe('Gespräche', () => {
     await page.locator('#weltgo').click();
     await page.locator('#sc').waitFor();
   }
+  /* Knoten des Gesprächs mit Tschaikowski laut Daten (die Texte ändern sich noch) */
+  const knotenDaten = page => page.evaluate(() => RAEUME.arbeitszimmer.orte.find(o => o.id === 'tsch').knoten);
   /* Tschaikowski antippen und die Begrüßung wegklicken: die Antworten stehen da */
   async function beginne(page) {
     await ort(page, 'tsch').click();
@@ -890,18 +906,19 @@ test.describe('Gespräche', () => {
     await starte(page, zimmer());
     await ort(page, 'tsch').click();
     await talk(page).waitFor();
-    await expect(sagt(page)).toContainText('Der Mäusekönig');
+    const k = await knotenDaten(page);
+    await expect(sagt(page)).toContainText(text(k.hallo.lines[0]));
     await spricht(page);
     await expect(antw(page)).toHaveCount(3); // „Melodien“ fehlt noch (braucht hat_gehoert)
-    await expect(antw(page).nth(0)).toHaveText('1. Wer sind Sie eigentlich?');
-    await expect(antw(page).nth(1)).toHaveText('2. Wie kam der Nussknacker zu Ihnen?');
+    await expect(antw(page).nth(0)).toHaveText('1. ' + k.hallo.optionen[0].text);
+    await expect(antw(page).nth(1)).toHaveText('2. ' + k.hallo.optionen[1].text);
     await expect(antw(page).nth(2)).toHaveText('3. Ich schaue mich noch um.');
     await expect(beenden(page)).toBeVisible();
     await expect(page.locator('.antw')).toHaveAttribute('role', 'group');
     await expect(antw(page).first()).toBeFocused();
     await expect(page.locator('#p')).toHaveClass(/gesp/); // Antworten sitzen am unteren Rand wie die Sprechblasen
     await antw(page).nth(0).click();
-    await expect(page.locator('.du')).toHaveText('Wer sind Sie eigentlich?'); // die gewählte Zeile bleibt kurz stehen
+    await expect(page.locator('.du')).toHaveText(k.hallo.optionen[0].text); // die gewählte Zeile bleibt kurz stehen
     expect((await gespeichert(page)).flaggen.t_gruss).toBe(true); // die Wahl ist sofort gespeichert
     await talk(page).waitFor();
     await expect(sagt(page)).toContainText('Wotkinsk');
@@ -912,9 +929,9 @@ test.describe('Gespräche', () => {
     await expect(antw(page)).toHaveCount(2);
     await antw(page).nth(1).click(); // „Danke, das merke ich mir.“
     await talk(page).waitFor();
-    await expect(sagt(page)).toContainText('Da bist du ja wieder');
+    await expect(sagt(page)).toContainText(text(k.wieder.lines[0]));
     await spricht(page);
-    await expect(antw(page)).toHaveCount(2); // Lebenslauf ist erledigt: nur noch „Wie kam…“ und „Ich schaue…“
+    await expect(antw(page)).toHaveCount(await page.evaluate(() => WELT.knoten(W.z, RAEUME, 'tsch', 'wieder').optionen.length)); // so viele, wie die Daten jetzt zeigen (ein Gelesenes wiederholt sich als kurzer Verweis)
     await antw(page).filter({ hasText: 'Ich schaue mich noch um.' }).click();
     await expect(page.locator('.antw')).toHaveCount(0);
     await expect(talk(page)).toHaveCount(0);
@@ -922,24 +939,25 @@ test.describe('Gespräche', () => {
     expect((await gespeichert(page)).flaggen.t_gruss).toBe(true);
     await expect(page.locator('#spl [data-id]').first()).toBeFocused();
     // das Spiel läuft weiter
-    await ort(page, 'buecherregal').or(ort(page, 'tsch')).first().click();
+    await ort(page, 'tsch').click();
     await talk(page).waitFor();
     expect(fehler).toEqual([]);
   });
 
-  test('jeder Ort in jedem Raum trägt ein Symbol (nie „undefined“), Gesprächsorte 💬', async ({ page }) => {
+  test('jeder Ort in jedem Raum trägt ein Symbol (nie „undefined“), Menschen stehen als Figur da', async ({ page }) => {
     await starte(page, zimmer());
-    const alle = await page.evaluate(() => Object.keys(RAEUME).map(r => { W.z.raum = r; zeigeRaum(); return [r, [...document.querySelectorAll('#spl .em')].map(e => e.textContent)]; }));
+    const alle = await page.evaluate(() => Object.keys(RAEUME).map(r => { W.z.raum = r; zeigeRaum(); return [r, [...document.querySelectorAll('#spl .sp:not(.fig) .em')].map(e => e.textContent)]; }));
     for (const [r, em] of alle) { expect(em.length, r).toBeGreaterThan(0); for (const e of em) expect(e.trim(), r).not.toMatch(/undefined|^$/); }
     await page.evaluate(() => { W.z.raum = 'arbeitszimmer'; zeigeRaum(); });
-    await expect(ort(page, 'tsch').locator('.em')).toHaveText('💬');
+    await expect(ort(page, 'tsch').locator('.em')).toHaveCount(0);
+    await expect(ort(page, 'tsch').locator('image')).toHaveAttribute('href', 'img/fig/tsch.webp');
   });
 
   test('beim zweiten Antippen beginnt der Knoten „wieder“', async ({ page }) => {
     await starte(page, zimmer({ flaggen: { t_gruss: true } }));
     await ort(page, 'tsch').click();
     await talk(page).waitFor();
-    await expect(sagt(page)).toContainText('Da bist du ja wieder');
+    await expect(sagt(page)).toContainText(text((await knotenDaten(page)).wieder.lines[0]));
     await spricht(page);
     await expect(antw(page)).toHaveCount(3);
   });
@@ -954,7 +972,7 @@ test.describe('Gespräche', () => {
     await expect(antw(page)).toHaveCount(3);
     expect(fehler).toEqual([]);
     await page.keyboard.press('1');
-    await expect(page.locator('.du')).toHaveText('Wer sind Sie eigentlich?');
+    await expect(page.locator('.du')).toHaveText((await knotenDaten(page)).hallo.optionen[0].text);
     await talk(page).waitFor();
     await expect(sagt(page)).toContainText('Wotkinsk');
   });
@@ -2228,5 +2246,314 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await expect(page.locator('#weltgo')).toBeVisible();
       await expect.poll(() => zahl(page), { timeout: 2000 }).toBe(basis);
     });
+  });
+});
+
+/* ---------- Anfangsszene, Figuren im Raum, alte Spielstände (A13a) ----------
+   Die Texte und Knoten der Szene ändern sich noch (Strang kern). Die Tests prüfen deshalb keinen Wortlaut und keine Knotennamen,
+   sondern Flaggen (W.z.flaggen), die Tasche und die Daten (RAEUME, START). Fest ist nur der Knoten stolpern: an ihm hängt AUFTRITT in ansicht.js. */
+const imSpiel = (page, f, arg) => page.evaluate(f, arg);
+/* Klickt Sprechblasen weg, bis Antworten dastehen (true) oder nichts mehr läuft (false) */
+async function bisAntworten(page) {
+  for (let i = 0; i < 500; i++) {
+    if (await page.locator('.antw .opt').count()) return true;
+    if (await page.locator('#nx').count()) await page.locator('#nx').click({ timeout: 2000 }).catch(() => {});
+    else if (!(await imSpiel(page, () => W.busy))) return false;
+    await page.waitForTimeout(40);
+  }
+  throw new Error('Das Gespräch hängt');
+}
+/* Wählt eine Antwort: ohne Ziffer die erste per Klick, mit Ziffer per Taste (höchstens die letzte vorhandene) */
+async function waehleAntwort(page, ziffer) {
+  const a = page.locator('.antw .opt');
+  if (!ziffer) return a.first().click();
+  await page.keyboard.press(String(Math.min(ziffer, await a.count())));
+}
+/* Spielt die Anfangsszene durch, bis sie endet (pip_da), ohne Wortlaut oder Knotennamen zu prüfen.
+   wahl: Ziffern je Entscheidung (sonst die erste Antwort). beiKnoten(knoten) läuft, wenn die Antworten eines Knotens dastehen. Gibt die Knotenfolge zurück. */
+async function anfangsszeneDurchspielen(page, wahl = [], beiKnoten = async () => {}) {
+  const folge = [];
+  for (let n = 0; n < 40 && (await bisAntworten(page)); n++) {
+    const k = await imSpiel(page, () => W.gespraech && W.gespraech.knoten);
+    folge.push(k);
+    await beiKnoten(k);
+    await waehleAntwort(page, wahl[n]);
+    await expect(page.locator('.antw')).toHaveCount(0);
+  }
+  await expect.poll(() => imSpiel(page, () => !W.busy && !W.gespraech)).toBe(true);
+  expect((await imSpiel(page, () => W.z.flaggen)).pip_da, 'Szene zu Ende').toBe(true);
+  return folge;
+}
+/* Ort der Anfangsszene laut Daten: was eintritt in einem neuen Spiel auslöst */
+const szenenOrt = page => imSpiel(page, () => WELT.eintritt(WELT.neu(RAEUME, START), RAEUME));
+/* Startknoten, den die Daten für den aktuellen Stand vorsehen (auf einer Kopie berechnet) */
+const startKnotenLautDaten = (page, id) => imSpiel(page, i => WELT.ausloesen(WELT.klon(W.z), RAEUME, i).knoten, id);
+const text = zeile => zeile.slice(zeile.indexOf('|') + 1);
+
+test.describe('Anfangsszene und Figuren (A13a)', () => {
+  const figur = (page, id) => page.locator(`#spl .sp.fig[data-id="${id}"]`);
+  async function starte(page, welt) {
+    await mitStand(page, welt);
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+  }
+
+  test('ganz neues Spiel: im Startraum beginnt die Szene von selbst; erst danach Notizbuch, Pip, Stadtplan und die übrigen Orte; die Figur ist fort', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await ganzNeu(page);
+    const id = await szenenOrt(page);
+    expect(id).toBeTruthy();
+    const daten = await imSpiel(page, i => ({ titel: RAEUME[START.raum].titel, figur: RAEUME[START.raum].orte.find(o => o.id === i).figur,
+      spaeter: RAEUME[START.raum].orte.filter(o => o.zeige && (o.zeige.wenn || []).includes('pip_da')).map(o => o.id), karte: GEGENSTAENDE.karte.name }), id);
+    await expect(titel(page)).toContainText(daten.titel);
+    await talk(page).waitFor(); // ohne Antippen
+    expect(await imSpiel(page, () => W.gespraech.ort)).toBe(id);
+    await expect(figur(page, id).locator('image')).toHaveAttribute('href', `img/fig/${daten.figur}.webp`);
+    await expect(page.locator('#nbbtn')).toBeHidden();
+    await expect(page.locator('#pip')).toBeHidden();
+    await expect(page.locator('#heldpip')).toHaveAttribute('visibility', 'hidden');
+    await expect(page.locator('#inv .slot')).toHaveCount(0);
+    expect(daten.spaeter.length).toBeGreaterThan(0);
+    for (const o of daten.spaeter) await expect(ort(page, o), o).toHaveCount(0);
+    let sahStolpern = false;
+    const folge = await anfangsszeneDurchspielen(page, [], async k => {
+      if ((await imSpiel(page, () => W.z.tasche)).includes('karte')) await expect(page.locator('#inv [data-g="karte"]'), 'im Gespräch noch nicht in der Leiste').toHaveCount(0);
+      if (k === 'stolpern') {
+        sahStolpern = true;
+        await expect(figur(page, id)).toHaveClass(/fort/);
+        await expect(figur(page, id)).toHaveAttribute('tabindex', '-1');
+        await expect(page.locator('#heldpip')).toHaveAttribute('visibility', 'visible');
+        await expect(page.locator('#pip')).toBeHidden(); // der Knopf kommt erst mit pip_da
+      } else if (!sahStolpern) await expect(figur(page, id)).not.toHaveClass(/fort/);
+    });
+    expect(sahStolpern, 'Knoten stolpern erreicht: ' + folge.join(' → ')).toBe(true);
+    await expect(page.locator('.antw')).toHaveCount(0);
+    await expect(page.locator('#nbbtn')).toBeVisible();
+    await expect(page.locator('#nbbtn')).toHaveClass(/neu/); // einmal hervorgehoben
+    await expect(page.locator('#nbbtn')).not.toHaveClass(/neu/, { timeout: 5000 });
+    await expect(page.locator('#pip')).toBeVisible();
+    await expect(page.locator('#inv [data-g="karte"]')).toHaveCount(1);
+    await expect(page.locator('#inv [data-g="karte"]')).toHaveAccessibleName(daten.karte);
+    await expect(ort(page, id)).toHaveCount(0);
+    for (const o of daten.spaeter) await expect(ort(page, o), o).toHaveCount(1);
+    const s = await gespeichert(page);
+    for (const f of ['pip_da', 'nb_da', 'hat_karte']) expect(s.flaggen[f], f).toBe(true);
+    expect(s.tasche).toContain('karte');
+    expect(await imSpiel(page, () => !!document.activeElement.closest('#spl [data-id]'))).toBe(true);
+    // nach dem Neuladen beginnt die Szene nicht noch einmal
+    await page.reload();
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.waitForTimeout(300);
+    await expect(talk(page)).toHaveCount(0);
+    expect(fehler).toEqual([]);
+  });
+
+  test('mit Ziffern und der anderen Figur: die Szene endet ebenso', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await ganzNeu(page, 'junge');
+    await anfangsszeneDurchspielen(page, Array(40).fill(2));
+    await expect(page.locator('#pip')).toBeVisible();
+    await expect(page.locator('#heldk image[href="img/spieler/junge.webp"]')).toHaveCount(1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Abbruch: Spiel verlassen vor der Gabe beginnt die Szene von vorn; neu laden nach der Gabe beginnt sie dort, wo die Daten es vorsehen', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await ganzNeu(page);
+    const id = await szenenOrt(page);
+    await talk(page).waitFor();
+    const k0 = await imSpiel(page, () => W.gespraech.knoten);
+    await bisAntworten(page);
+    await waehleAntwort(page);
+    await page.evaluate(() => draw()); // Zurück zur Übersicht
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await talk(page).waitFor();
+    expect(await imSpiel(page, () => W.gespraech.knoten)).toBe(k0); // von vorn
+    // bis zur Gabe des Stadtplans
+    for (let n = 0; n < 20 && !(await imSpiel(page, () => W.z.tasche)).includes('karte'); n++) { await bisAntworten(page); await waehleAntwort(page); }
+    expect((await gespeichert(page)).tasche).toContain('karte');
+    await page.reload();
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await talk(page).waitFor();
+    const k = await imSpiel(page, () => W.gespraech.knoten);
+    expect(k).toBe(await startKnotenLautDaten(page, id));
+    expect(k).not.toBe(k0);
+    if (k === 'stolpern') await expect(figur(page, id)).toHaveClass(/fort/);
+    await expect(page.locator('#inv [data-g="karte"]')).toHaveCount(1); // der Stadtplan war schon gespeichert
+    await anfangsszeneDurchspielen(page);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Abbruch mit „Gespräch beenden“ nach dem Stolpern: die Figur steht wieder da, die Türen warten, Antippen setzt die Szene fort', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await ganzNeu(page);
+    const id = await szenenOrt(page);
+    for (let n = 0; n < 20; n++) {
+      await bisAntworten(page);
+      if (await imSpiel(page, () => W.gespraech.knoten === 'stolpern')) break;
+      await waehleAntwort(page);
+    }
+    await expect(figur(page, id)).toHaveClass(/fort/);
+    await page.locator('#gend').click();
+    await expect(page.locator('.antw')).toHaveCount(0);
+    await expect(figur(page, id)).not.toHaveClass(/fort/);
+    await expect(figur(page, id)).toHaveAttribute('tabindex', '0');
+    await expect(page.locator('#heldpip')).toHaveAttribute('visibility', 'hidden');
+    await expect(page.locator('#nbbtn')).toBeHidden();
+    await expect(page.locator('#inv [data-g="karte"]')).toHaveCount(1); // die Gabe bleibt
+    // eine Tür, die laut Daten noch gesperrt ist, hält das Kind im Raum
+    const tuer = await imSpiel(page, () => { const r = RAEUME[W.z.raum]; const o = r.orte.find(x => x.art === 'ausgang' && WELT.sichtbar(W.z, x) && WELT.ausloesen(WELT.klon(W.z), RAEUME, x.id).art === 'gesperrt'); return o && { id: o.id, grund: o.sperrgrund }; });
+    const raum = await titel(page).textContent();
+    if (tuer) {
+      await ort(page, tuer.id).click();
+      await talk(page).waitFor();
+      await expect(sagt(page)).toContainText(text(tuer.grund));
+      await spricht(page);
+      await expect(titel(page)).toHaveText(raum);
+    }
+    await figur(page, id).click();
+    await talk(page).waitFor();
+    expect(await imSpiel(page, () => W.gespraech.knoten)).toBe(await startKnotenLautDaten(page, id));
+    await anfangsszeneDurchspielen(page);
+    await expect(page.locator('#pip')).toBeVisible();
+    expect(fehler).toEqual([]);
+  });
+
+  test('alter Spielstand auf dem Markt ohne pip_da: Vorwissen und Stadtplan werden ergänzt, Knöpfe sind da, die Karte öffnet sich', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, marktStand({ tasche: ['blatt_a'], flaggen: { 'gehoert:marsch': true } }));
+    await expect(titel(page)).toContainText('Weihnachtsmarkt');
+    await expect(talk(page)).toHaveCount(0);
+    await expect(page.locator('#inv [data-g="karte"]')).toHaveCount(1);
+    await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveCount(1);
+    await expect(page.locator('#pip')).toBeVisible();
+    await expect(page.locator('#nbbtn')).toBeVisible();
+    await expect(page.locator('#nbbtn')).not.toHaveClass(/neu/); // beim Laden wird nichts hervorgehoben
+    await ort(page, 'wegweiser').click();
+    await expect(karte(page)).toBeVisible();
+    await page.keyboard.press('Escape');
+    const s = await gespeichert(page);
+    for (const f of ['pip_da', 'nb_da', 'hat_karte', 'gehoert:marsch']) expect(s.flaggen[f], f).toBe(true);
+    expect(s.tasche).toEqual(['blatt_a', 'karte']);
+    expect(fehler).toEqual([]);
+  });
+
+  test('alter Stand im Startraum ohne pip_da bleibt, wie er ist: die Szene beginnt', async ({ page }) => {
+    await mitStand(page, null);
+    const start = await imSpiel(page, () => ({ raum: START.raum, pos: WELT.neu(RAEUME, START).pos }));
+    await starte(page, stand({ raum: start.raum, pos: start.pos }));
+    await talk(page).waitFor();
+    expect(await imSpiel(page, () => W.gespraech.ort)).toBe(await szenenOrt(page));
+    await expect(page.locator('#inv [data-g="karte"]')).toHaveCount(0);
+    await expect(page.locator('#pip')).toBeHidden();
+  });
+
+  test('Knöpfe nach den Flaggen: Pip ohne Notizbuch, beide; ohne Stadtplan sperrt der Wegweiser', async ({ page }) => {
+    await starte(page, marktStand({ flaggen: { pip_da: true } }));
+    await expect(page.locator('#pip')).toBeVisible();
+    await expect(page.locator('#nbbtn')).toBeHidden();
+    await expect(page.locator('#heldpip')).toHaveAttribute('visibility', 'visible');
+    const grund = await imSpiel(page, () => RAEUME.markt.orte.find(o => o.id === 'wegweiser').sperrgrund);
+    await ort(page, 'wegweiser').click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText(text(grund));
+    await expect(karte(page)).toHaveCount(0);
+    await spricht(page);
+    await starte(page, marktStand({ flaggen: { pip_da: true, nb_da: true, hat_karte: true } }));
+    await expect(page.locator('#nbbtn')).toBeVisible();
+    await ort(page, 'wegweiser').click();
+    await expect(karte(page)).toBeVisible();
+  });
+
+  test('Figuren: Bild am Fußpunkt mit Schatten, Beschriftung, Tastatur, Tippfläche mindestens 44 px', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ raum: 'arbeitszimmer', pos: [26, 92] }));
+    const f = figur(page, 'tsch');
+    await expect(f).toHaveAttribute('role', 'button');
+    await expect(f).toHaveAttribute('tabindex', '0');
+    await expect(f).toHaveAccessibleName('Tschaikowski');
+    await expect(f.locator('image')).toHaveAttribute('href', 'img/fig/tsch.webp');
+    await expect(f.locator('.schatten')).toHaveCount(1);
+    await expect(f.locator('.em')).toHaveCount(0); // kein Symbol statt der Figur
+    // die Füße stehen auf dem Fußpunkt: Unterkante des Bilds = y des Orts
+    const unten = await page.evaluate(() => { const g = document.querySelector('#spl [data-id="tsch"] image'); return +g.getAttribute('y') + +g.getAttribute('height'); });
+    expect(unten).toBeCloseTo(0, 5);
+    for (const [b, h] of [[1000, 560], [568, 320]]) {
+      await page.setViewportSize({ width: b, height: h });
+      const r = await f.locator('.treffer').boundingBox();
+      expect(r.width, `${b}×${h}`).toBeGreaterThanOrEqual(44);
+      expect(r.height, `${b}×${h}`).toBeGreaterThanOrEqual(44);
+    }
+    await f.focus();
+    await page.keyboard.press('Enter');
+    await talk(page).waitFor();
+    expect(await imSpiel(page, () => W.gespraech.ort)).toBe('tsch');
+    await bisAntworten(page);
+    await page.locator('#gend').click();
+    await f.click(); // Klick auf die Figur selbst
+    await talk(page).waitFor();
+    expect(await imSpiel(page, () => W.gespraech.ort)).toBe('tsch');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Drehorgelspieler und Buchhändler sind Figuren (Sprecher D und B als Platzhalter, bis app.js und data.js sie kennen)', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, marktStand());
+    await page.evaluate(() => { if (!FIG.D) { FIG.D = ['drehorgel', 'l']; WHO.D = ['🎶', 'Drehorgelspieler']; } });
+    await expect(figur(page, 'spieler').locator('image')).toHaveAttribute('href', 'img/fig/drehorgel.webp');
+    await figur(page, 'spieler').click();
+    await talk(page).waitFor();
+    expect(await imSpiel(page, () => W.gespraech.ort)).toBe('spieler');
+    await bisAntworten(page);
+    const n = await imSpiel(page, () => WELT.knoten(W.z, RAEUME, 'spieler', W.gespraech.knoten).optionen.length);
+    await expect(page.locator('.antw .opt')).toHaveCount(n);
+    await page.locator('#gend').click();
+    await starte(page, stand({ raum: 'buchladen', pos: [28, 92] }));
+    await expect(figur(page, 'buchhaendler').locator('image')).toHaveAttribute('href', 'img/fig/buch.webp');
+    expect(fehler).toEqual([]);
+  });
+
+  test('auch beim Betreten über eine Tür löst eintritt die Szene aus (Stand ohne pip_da, von außen ins Foyer)', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, stand({ raum: 'theater_aussen', pos: [117, 90] }));
+    await expect(talk(page)).toHaveCount(0);
+    await page.evaluate(() => { delete W.z.flaggen.pip_da; }); // wie ein Stand, der die Szene noch vor sich hat
+    const tuer = await imSpiel(page, () => RAEUME.theater_aussen.orte.find(o => o.art === 'ausgang' && Array.isArray(o.ziel) && o.ziel[0] === START.raum).id);
+    await ort(page, tuer).click();
+    await talk(page).waitFor();
+    expect(await imSpiel(page, () => W.gespraech && W.gespraech.ort)).toBe(await szenenOrt(page));
+    expect(fehler).toEqual([]);
+  });
+
+  test('ohne pip_da hilft Pip nicht, auch nicht über einen direkten Aufruf', async ({ page }) => {
+    await ganzNeu(page);
+    await bisAntworten(page);
+    await page.locator('#gend').click();
+    await expect(page.locator('#pip')).toBeHidden();
+    await page.evaluate(() => pipFragt());
+    await page.waitForTimeout(300);
+    await expect(talk(page)).toHaveCount(0);
+  });
+
+  test('unsichtbare Orte: nicht gezeichnet, nicht antippbar, ein Aufruf bleibt still', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await mitStand(page, null);
+    const id = await szenenOrt(page), start = await imSpiel(page, () => ({ raum: START.raum, pos: WELT.neu(RAEUME, START).pos }));
+    await starte(page, stand({ raum: start.raum, pos: start.pos, tasche: ['karte'], flaggen: ANFANG }));
+    await expect(talk(page)).toHaveCount(0); // pip_da: keine Szene
+    await expect(ort(page, id)).toHaveCount(0);
+    const vorher = await gespeichert(page);
+    await page.evaluate(i => tippe(i), id);
+    await page.waitForTimeout(300);
+    await expect(talk(page)).toHaveCount(0);
+    expect(await imSpiel(page, () => W.busy)).toBe(false);
+    expect((await gespeichert(page)).zaehler).toEqual(vorher.zaehler);
+    const anderer = await imSpiel(page, () => RAEUME[W.z.raum].orte.find(o => o.art === 'ansehen' && WELT.sichtbar(W.z, o)).id);
+    await ort(page, anderer).click(); // das Spiel läuft weiter
+    await talk(page).waitFor();
+    expect(fehler).toEqual([]);
   });
 });

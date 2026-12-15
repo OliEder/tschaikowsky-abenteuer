@@ -153,3 +153,17 @@
 }
 /* Der falsche Knopf wackelt nur, wenn Bewegung erwünscht ist (index.html kennt das nicht) */
 @media (prefers-reduced-motion:reduce){.welt .shake{animation:none}}
+/* Figuren im Raum (A13): Bild am Fußpunkt, weicher Bodenschatten, unsichtbare Tippfläche; die Beschriftung nur im Tastaturfokus */
+.welt .schatten{fill:url(#schattenverlauf);pointer-events:none}
+.welt .sp.fig image{pointer-events:none}
+.welt .sp .treffer{fill:transparent;stroke:none}
+.welt .sp.fig .cap{opacity:0}
+.welt .sp.fig:focus{outline:none}
+.welt .sp.fig:focus-visible .treffer{stroke:#fff;stroke-width:.9;filter:drop-shadow(0 0 1px #000)}
+.welt .sp.fig:focus-visible .cap{opacity:1}
+.welt .sp.fig{transition:opacity .6s ease-in}
+.welt .sp.fort{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.welt .sp.fig{transition:none}}
+/* Der Notizbuch-Knopf erscheint (nb_da): einmal hervorheben */
+.nbbtn.neu{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
+@media (prefers-reduced-motion:no-preference){.nbbtn.neu{animation:nbneu .65s ease-in-out 2 alternate}@keyframes nbneu{to{transform:scale(1.18)}}}
