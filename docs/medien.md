@@ -218,6 +218,9 @@ Anlass: Nach Welle 1 fehlten Szenen (Süßwarengeschäft innen, Bühne und weite
 | `img/szenen/kulissenlager.jpg` | `01a275fb-5b2f-7c8a-8587-99a669452b31` | Kulissenlager, Akt 4 (Kunstwerk-Baukasten) | hohe Halle mit Seilen, Stapel bemalter Kulissen (Tannen, Schloss, Süßigkeiten, Schneeflocken), Werktisch mit Papierformen, Leiter, großes Tor rechts | auf 1280×714, JPEG Qualität 80 (236,0 KB) |
 | `img/szenen/zuschauerraum.jpg` | `01a275fb-5f1e-7df3-8fa8-b03e73f2d0de` | Zuschauerraum, Akt 4 (Uraufführung) | blau-goldener Saal, Sitzreihen und Mittelgang, Ränge und Logen, Kronleuchter, geschlossener Vorhang mit Fußlichtern | auf 1280×714, JPEG Qualität 80 (284,3 KB) |
 
+### Foyer des Theaters (15.12.2026, Wunsch des Auftraggebers: Verteiler zwischen den Räumen)
+`img/szenen/foyer.jpg`: Eingangshalle des Mariinski-Theaters, Artlist-Erzeugung `01a278c4-cd28-7f3f-8f6d-ff8b81e05800` (Ergebnis 0 von 2, Bild-zu-Bild aus dem Zuschauerraum `01a275fb-5f1e-7df3-8fa8-b03e73f2d0de`, 16:9, 2K, 260 Credits für zwei Varianten, die zweite verworfen), auf 1280×714, JPEG Qualität 80 (209,2 KB). Von links nach rechts: große braune Eingangstür (linke Seitenwand, Schnee auf der Schwelle), Garderobentresen mit Haken und Glocke, gerahmter Hausplan (Linien ohne Schrift), schlichte Tür, Rundbogentür mit Ballettschuh über dem Sturz, schmale Tür (rechte Seitenwand) und blaugoldene Doppeltür. Alle Türen liegen in glatten Wandstücken. Bekannte kleine Mängel: keine.
+
 ### Celesta-Rätselbilder (Welle 3)
 Stilvorlage: die Probebühne (`01a275fb-4e76-79a3-817a-3eceb73d3664`), Bild-zu-Bild, 16:9, 2K, 130 Credits je Erzeugung. Das defekte Bild entstand durch eine Minimal-Bearbeitung des ersten defekten Versuchs statt neu aus dem heilen Bild.
 
