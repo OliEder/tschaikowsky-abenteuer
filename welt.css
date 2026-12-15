@@ -267,3 +267,18 @@
   .welt .pult .pknoepfe .opt{font-size:14px;padding:4px 8px}
   .welt .pult .pton{font-size:13px}
 }
+/* Notenbild: Schlüssel, Taktstriche, Schlussstrich, Risskanten (A17b) */
+.noten .sl{font-size:15px;fill:#222}
+.noten .tl{stroke:#222;stroke-width:.35}
+.noten .ss{fill:#222}
+.noten .riss{fill:none;stroke:#8a6d3b;stroke-width:.6;stroke-dasharray:1.2 .6}
+/* Gegenstand ansehen (A17b) */
+.ov2.ansicht .mbox{max-width:640px}
+.ov2.ansicht .anbild svg.noten{display:block;width:100%;height:auto;max-height:42dvh;background:#fffdf5;border-radius:6px}
+.ov2.ansicht .anzeichen{font-size:96px;text-align:center;line-height:1.1}
+.ov2.ansicht .ansaetze .bub{margin:8px 0 0;align-items:center}
+.ov2.ansicht .ansaetze .av{width:40px;height:40px}
+.ov2.ansicht .anknoepfe{justify-content:flex-start;margin-top:8px}
+.ov2.ansicht .btn.sm,.ov2.legen .btn.sm{margin:0;min-height:44px}
+.ov2.ansicht .anhinweis{margin:4px 0 0}
+.ov2.ansicht:focus,.ov2.legen:focus{outline:none}

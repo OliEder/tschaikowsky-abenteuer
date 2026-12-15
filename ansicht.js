@@ -111,16 +111,27 @@ function tonStufe(ton){
   if(stufe<STUFE_MIN||stufe>STUFE_MAX)throw new Error('Ton außerhalb von c4 bis c6: '+ton);
   return{stufe,vorzeichen:m[2]}}
 /* noten: [[Ton, Dauer in Achteln]], takt: '4/4', name (optional, nur wenn der Name bekannt ist) kommt in die Beschriftung. Rückgabe: SVG als Text. Ungültige Eingaben werfen einen Fehler. */
-function notenbild(noten,takt,name){
+/* opt (alles freiwillig, ohne opt wie bisher): schluessel (Violinschlüssel vorn), taktangabe:false (ohne Taktzahlen), taktstriche (zwischen den Takten),
+   schluss (Schlussstrich), riss:{links,rechts} (gezackte Risskante am Rand). So zeigt ein Stück eines Blatts, was auf ihm steht und wo es abgerissen ist. */
+function notenbild(noten,takt,name,opt){
   if(!Array.isArray(noten)||!noten.every(Array.isArray))throw new Error('Ungültige Noten');
   const t=typeof takt==='string'?takt.match(/^(\d{1,2})\/(\d{1,2})$/):null;
   if(!t)throw new Error('Ungültiger Takt: '+takt);
-  const zaehler=+t[1],nenner=+t[2];
+  const zaehler=+t[1],nenner=+t[2],o=opt&&typeof opt==='object'?opt:{},riss=o.riss&&typeof o.riss==='object'?o.riss:{};
+  const mitTakt=o.taktangabe!==false,mitSchl=!!o.schluessel;
   /* A: Abstand zweier Linien. Y0: y der untersten Linie. X0: x der ersten Note. DX: Abstand der Noten. STIEL: kürzeste Stiellänge. */
-  const A=3,Y0=26,X0=22,DX=13,STIEL=9,breite=X0+noten.length*DX+4,y=s=>Y0-s*A/2;
-  let svg=`<svg class="noten" viewBox="0 0 ${breite} 40" role="img" aria-label="Notenbild${name?' '+String(name).replace(/[&<>"]/g,' '):''} im ${zaehler}/${nenner}-Takt, ${noten.length} Noten">`;
+  const A=3,Y0=26,DX=13,STIEL=9,y=s=>Y0-s*A/2;
+  let vorn=4;const sx0=vorn+4;if(mitSchl)vorn+=9;const tx=vorn+5;if(mitTakt)vorn+=10;
+  const X0=vorn+8,breite=X0+noten.length*DX+4+(o.schluss?3:0);
+  let svg=`<svg class="noten" viewBox="0 0 ${breite} 40" role="img" aria-label="Notenbild${name?' '+String(name).replace(/[&<>"]/g,' '):''} im ${zaehler}/${nenner}-Takt, ${noten.length} Noten${mitSchl?', mit Schlüssel':''}${o.schluss?', mit Schlussstrich':''}${riss.links?', links abgerissen':''}${riss.rechts?', rechts abgerissen':''}">`;
   for(let i=0;i<5;i++)svg+=`<line class="ls" x1="2" x2="${breite-2}" y1="${y(i*2)}" y2="${y(i*2)}"/>`;
-  svg+=`<text class="tk" x="9" y="${y(6)+2}" text-anchor="middle">${zaehler}</text><text class="tk" x="9" y="${y(2)+2}" text-anchor="middle">${nenner}</text>`;
+  if(mitSchl)svg+=`<text class="sl" x="${sx0}" y="${y(0)+4.2}" text-anchor="middle">𝄞</text>`;
+  if(mitTakt)svg+=`<text class="tk" x="${tx}" y="${y(6)+2}" text-anchor="middle">${zaehler}</text><text class="tk" x="${tx}" y="${y(2)+2}" text-anchor="middle">${nenner}</text>`;
+  if(o.taktstriche){const j=zaehler*8/nenner;let pos=0;noten.forEach(([,d],i)=>{pos+=d;if(j>0&&Math.abs(pos/j-Math.round(pos/j))<1e-9&&i<noten.length-1){const x=X0+i*DX+DX/2;svg+=`<line class="tl" x1="${x}" x2="${x}" y1="${y(8)}" y2="${y(0)}"/>`}})}
+  if(o.schluss)svg+=`<line class="tl" x1="${breite-5}" x2="${breite-5}" y1="${y(8)}" y2="${y(0)}"/><rect class="ss" x="${breite-3.6}" y="${y(8)}" width="1.4" height="${A*4}"/>`;
+  const zacke=x=>{let pts=[];for(let k=0;k<=10;k++)pts.push(`${(x+(k%2?1.3:-1.3)).toFixed(1)},${(2+k*3.6).toFixed(1)}`);return `<polyline class="riss" points="${pts.join(' ')}"/>`};
+  if(riss.links)svg+=zacke(1.8);
+  if(riss.rechts)svg+=zacke(breite-1.8);
   noten.forEach(([ton,d],i)=>{
     const{stufe,vorzeichen}=tonStufe(ton);
     if(!DAUERN.includes(d))throw new Error('Ungültige Dauer: '+d);
@@ -373,7 +384,7 @@ function zeichneLeiste(){
   setHTML($('#inv'),W.z.tasche.map(g=>istPlan(g)
     ?`<button class="slot plan" data-g="${g}" aria-label="Stadtplan öffnen"><span class="pe" aria-hidden="true">${GEGENSTAENDE[g].e}</span><span class="plancap" aria-hidden="true">Stadtplan</span></button>`
     :`<button class="slot${W.sel===g?' on':''}" data-g="${g}" aria-pressed="${W.sel===g}" aria-label="${esc(GEGENSTAENDE[g].name)}">${GEGENSTAENDE[g].e}</button>`).join(''));
-  $$('#inv .slot').forEach(b=>b.onclick=()=>istPlan(b.dataset.g)?stadtplan(b):waehle(b.dataset.g));
+  $$('#inv .slot').forEach(b=>b.onclick=()=>istPlan(b.dataset.g)?stadtplan(b):leisteTipp(b.dataset.g));
   if(hatte){const b=$$('#inv .slot').find(x=>x.dataset.g===hatte);if(b)b.focus()}}
 
 /* Stadtplan öffnen: Draußen (der Raum hat einen Ausgang zur Stadt) genau wie ein Tipp auf diesen Ausgang, ohne Hinlaufen: die Karte öffnet sich,
@@ -392,12 +403,55 @@ function stadtplan(b){
   W.zurueck=null; // der Fokus bleibt ohnehin auf dem Knopf
   const k=(b&&b.isConnected?b:$('#inv [data-g="'+PLAN+'"]')).getBoundingClientRect();
   blase(r.lines,k.left+k.width/2,k.bottom)}
+/* ---------- Gegenstand ansehen (A17b) ----------
+   Fenster über dem Spiel (wie Notizbuch und Karte: gesperrte Seite, Fokusfalle, Escape, Wächter): großes Zeichen oder das Notenbild des Stücks mit Schlüssel,
+   Taktangabe, Taktstrichen, Schlussstrich und Risskanten aus WELT.gegenstand, darunter die Sätze. Knöpfe: „Summen“ (wenn WELT.gegenstand es meldet),
+   „Zusammensetzen“ (Stück eines Blatts, von dem mehr als ein Stück in der Leiste liegt), „In die Hand nehmen“ (der Gegenstand öffnet irgendwo etwas), „Schließen“.
+   Schließen auch mit Tipp neben den Kasten; danach liegt der Fokus wieder auf dem Gegenstand in der Leiste. */
+const blattMit=g=>KOMBI.find(k=>Array.isArray(k.stuecke)&&k.stuecke.some(x=>x.gegenstand===g))||null;
+const brauchbar=g=>Object.values(RAEUME).some(r=>r.orte.some(o=>o.mit===g))||KOMBI.some(k=>!Array.isArray(k.stuecke)&&(k.a===g||k.b===g));
+const notenbildVon=n=>{try{return notenbild(n.noten,n.takt,null,{schluessel:n.schluessel,taktangabe:n.taktangabe,taktstriche:true,schluss:n.schluss,riss:n.riss})}catch(e){console.error(e);return '<p class="note">Das Notenbild fehlt gerade.</p>'}};
+function fenster(klasse,label,beiZu){
+  const g=gen,play=$('.play'),ov=document.createElement('div');
+  ov.className='ov2 '+klasse;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby',klasse+'-titel');ov.tabIndex=-1;
+  let wache=0,ab=()=>{},offen=true;
+  const zu=()=>{if(!offen)return;offen=false;clearInterval(wache);ab();ov.remove();if(play)play.inert=false;if(g===gen&&beiZu)beiZu()};
+  ab=tabFalle(ov,zu);
+  ov.addEventListener('click',e=>{if(e.target===ov)zu()}); // Tipp neben den Kasten
+  if(play)play.inert=true;
+  document.body.appendChild(ov);
+  wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
+  return{ov,zu,offen:()=>offen}}
+function ansehen(g){
+  const a=WELT.gegenstand(W.z,GEGENSTAENDE,KOMBI,KATALOG,g);if(!a)return;
+  const k=blattMit(g),zahl=k?k.stuecke.filter(x=>W.z.tasche.includes(x.gegenstand)).length:0;
+  const zurueckAuf=()=>{const b=$(`#inv [data-g="${g}"]`);if(b)b.focus()};
+  const f=fenster('ansicht','Gegenstand',()=>{stopVoice();zurueckAuf()});
+  const knoepfe=[a.summen?'<button class="btn sm gold" data-a="summen">🎶 Summen</button>':'',
+    brauchbar(g)?'<button class="btn sm alt" data-a="nehmen">✋ In die Hand nehmen</button>':'','<button class="btn sm alt" data-a="zu">✕ Schließen</button>'].join('');
+  setHTML(f.ov,`<div class="mbox"><div class="q" id="ansicht-titel">${esc(a.name)}</div><div class="anbild">${a.noten?notenbildVon(a.noten):`<div class="anzeichen" aria-hidden="true">${a.e}</div>`}</div>${a.noten&&(a.noten.riss.links||a.noten.riss.rechts)?'<p class="note anhinweis">Die gezackte Kante ist die Risskante.</p>':''}<div class="ansaetze">${(a.lines||[]).map(l=>{const[w,t]=split(l);return bubble(w,t)}).join('')}</div><div class="row2 anknoepfe">${knoepfe}</div></div>`);
+  f.ov.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+    const was=b.dataset.a;
+    if(was==='summen')return melodieKlang(a.summen,'summen');
+    if(was==='zu')return f.zu();
+    if(was==='nehmen'){W.sel=g;f.zu();zeichneLeiste();return zurueckAuf()}});
+  /* die Sätze vorlesen (mit Ton), nacheinander */
+  const L=(a.lines||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;speak(L[i++][1],lies)};lies();
+  (f.ov.querySelector('[data-a]')||f.ov).focus()}
+
 /* Fokus nach einer Antwort: wieder auf den angetippten Ort, sonst (Ort weg, neuer Raum) auf den ersten; nach dem Stadtplan wieder auf seinen Knopf */
 function fokus(){
   if(W.zurueck){const k=$(W.zurueck);W.zurueck=null;if(k)return k.focus()}
   const orte=$$('#spl [data-id]:not(.fort)'),o=orte.find(g=>g.dataset.id===W.zuletzt)||orte[0];
   if(o)o.focus()}
 
+/* Tipp auf einen Gegenstand der Leiste (A17b): Ist ein anderer schon in der Hand (gewählt), wird kombiniert; derselbe noch einmal legt ihn weg;
+   sonst öffnet sich die Ansicht. In der Hand ist ein Gegenstand über „In die Hand nehmen“ in der Ansicht (für Türen mit mit). */
+function leisteTipp(g){
+  if(W.busy||$('.ov2'))return;
+  if(W.sel&&W.sel!==g)return waehle(g);
+  if(W.sel===g){W.sel=null;return zeichneLeiste()}
+  ansehen(g)}
 /* Antippen in der Leiste: auswählen, abwählen oder mit dem schon gewählten Gegenstand kombinieren */
 function waehle(g){
   if(W.busy)return;
@@ -679,7 +733,7 @@ function antwort(r,id,von){
   switch(r.art){
     case 'gesperrt':{
       const L=[r.sperrgrund];
-      if(r.hatGegenstand)L.push('P|Du hast etwas dafür dabei. Tippe es oben links in der Leiste an und dann noch einmal hier.');
+      if(r.hatGegenstand)L.push('P|Du hast etwas dafür dabei. Tippe es oben links in der Leiste an, nimm es in die Hand und tippe dann noch einmal hier.');
       return sprich(L,weiter)}
     case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);if(r.spielt)melodieKlang(r.spielt,'klavier');weiter()});
     case 'gegenstand':return sprich(r.lines,weiter);
@@ -892,6 +946,7 @@ function pruefeEnde(){
 /* Der Wächter hört in der Aufnahmephase, also vor dem Ort-Handler der Szene (sc.onclick). Er schützt die Szene und die Fenster (.ov2: Karte, Notizbuch). */
 let letzterKlick=null;
 if(typeof document!=='undefined')document.addEventListener('click',e=>{
+  if(e.detail===0){letzterKlick=null;return} // über die Tastatur ausgelöst (Enter, Leertaste): nie ein Doppelklick, und kein Bezugspunkt für den nächsten Klick
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);

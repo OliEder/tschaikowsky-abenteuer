@@ -228,13 +228,16 @@ test.describe('Tastatur und Fokus', () => {
     await expect(ort(page, 'schublade')).toBeFocused();
   });
 
-  test('die Leiste behält den Fokus beim Auswählen', async ({ page }) => {
-    await mitStand(page, stand({ tasche: ['blatt_a', 'blatt_b'] }));
+  test('die Leiste behält den Fokus: Enter öffnet die Ansicht, „In die Hand nehmen“ wählt, der Fokus kehrt auf den Gegenstand zurück', async ({ page }) => {
+    await mitStand(page, stand({ tasche: ['schluessel', 'blatt_b'] }));
     await page.locator('#weltgo').click();
-    await page.locator('#inv [data-g="blatt_b"]').focus();
+    await page.locator('#inv [data-g="schluessel"]').focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#inv [data-g="blatt_b"]')).toBeFocused();
-    await expect(page.locator('#inv [data-g="blatt_b"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.ov2.ansicht')).toBeVisible();
+    await page.locator('.ov2.ansicht [data-a="nehmen"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#inv [data-g="schluessel"]')).toBeFocused();
+    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('der Fokusring ist auf hellem Hintergrund sichtbar (weiß mit dunklem Schatten)', async ({ page }) => {

@@ -529,3 +529,30 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
       assert.ok(q.some(x=>fs.existsSync(path.join(__dirname,'..',x))),id+' '+f+': keine Quelle vorhanden')}
   });
 }
+
+/* ---------- Notenbild mit Schlüssel, Taktstrichen, Schlussstrich und Risskanten (A17b) ---------- */
+test('notenbild: ohne opt wie bisher; mit opt Schlüssel, ohne Taktangabe, Taktstriche, Schlussstrich und Risskanten; die Beschriftung nennt sie',()=>{
+  const n=[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]];
+  const alt=notenbild(n,'3/4');
+  assert.equal(alt,notenbild(n,'3/4',null,{}));
+  assert.ok(!alt.includes('class="sl"')&&!alt.includes('class="tl"')&&!alt.includes('class="riss"'));
+  const s=notenbild(n,'3/4',null,{schluessel:true,taktstriche:true,schluss:true,riss:{links:false,rechts:true}});
+  assert.equal((s.match(/class="sl"/g)||[]).length,1);
+  assert.equal((s.match(/class="tk"/g)||[]).length,2);
+  assert.equal((s.match(/class="tl"/g)||[]).length,2+1); // zwei Taktstriche (nach Takt 1 und 2) und der dünne Strich des Schlusses
+  assert.equal((s.match(/class="ss"/g)||[]).length,1);
+  assert.equal((s.match(/class="riss"/g)||[]).length,1);
+  assert.match(s,/mit Schlüssel, mit Schlussstrich, rechts abgerissen/);
+  const t=notenbild([['f#5',6]],'3/4',null,{taktangabe:false,riss:{links:true,rechts:false}});
+  assert.equal((t.match(/class="tk"/g)||[]).length,0);
+  assert.match(t,/links abgerissen/);
+  // die Noten rücken hinter Schlüssel und Taktangabe; ohne beides weiter vorn
+  const x=svg=>+svg.match(/<ellipse class="n[^"]*" cx="([\d.]+)"/)[1];
+  assert.ok(x(s)>x(alt)&&x(t)<x(alt));
+});
+test('notenbild: alle Teile liegen in der viewBox',()=>{
+  const s=notenbild([['c4',1],['c6',8]],'4/4',null,{schluessel:true,taktstriche:true,schluss:true,riss:{links:true,rechts:true}});
+  const b=+s.match(/viewBox="0 0 ([\d.]+) 40"/)[1];
+  for(const m of s.matchAll(/(?:x|x1|x2|cx)="(-?[\d.]+)"/g))assert.ok(+m[1]>=0&&+m[1]<=b,m[0]);
+  for(const m of s.matchAll(/points="([^"]+)"/g))for(const p of m[1].split(' ')){const[x,y]=p.split(',').map(Number);assert.ok(x>=0&&x<=b&&y>=0&&y<=40,p)}
+});

@@ -2742,7 +2742,9 @@ test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
     const fehler = ohneFehler(page);
     await starte(page, stand({ tasche: ['karte', 'blatt_a'] }));
     const p = await leereStelle(page);
-    await page.locator('#inv [data-g="blatt_a"]').click();
+    await page.locator('#inv [data-g="blatt_a"]').click(); // öffnet seit A17 die Ansicht
+    await expect(page.locator('.ov2.ansicht')).toBeVisible();
+    await page.keyboard.press('Escape');
     await page.locator('#tipps').click();
     await page.locator('#tipps').click();
     await page.locator('#nbbtn').click();
@@ -3533,19 +3535,17 @@ test.describe('Stadtplan in der Leiste (A16b)', () => {
   });
 
   test('eine Auswahl in der Leiste wird aufgehoben, der Stadtplan kombiniert nicht', async ({ page }) => {
-    await starte(page, 'markt', ANFANG, { tasche: ['karte', 'blatt_a'] });
-    await page.locator('#inv [data-g="blatt_a"]').click();
-    await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveAttribute('aria-pressed', 'true');
+    await starte(page, 'markt', ANFANG, { tasche: ['karte', 'schluessel'] });
+    await nimm(page, 'schluessel');
     await plan(page).click();
     await expect(karte(page)).toBeVisible();
     await page.keyboard.press('Escape');
-    await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveAttribute('aria-pressed', 'false');
     expect(await page.evaluate(() => W.sel)).toBeNull();
     await expect(talk(page)).toHaveCount(0); // kein „Das passt nicht zusammen“
     // drinnen ebenso: die Auswahl ist danach aufgehoben
     await starte(page, 'buero', ANFANG, { tasche: ['karte', 'schluessel'] });
-    await page.locator('#inv [data-g="schluessel"]').click();
-    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveAttribute('aria-pressed', 'true');
+    await nimm(page, 'schluessel');
     await plan(page).click();
     await expect(blase(page)).toBeVisible();
     await expect(page.locator('#inv [data-g="schluessel"]')).toHaveAttribute('aria-pressed', 'false');
@@ -3830,4 +3830,102 @@ test.describe('Notenpult (A17a)', () => {
       await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page); await pruefe('frage');
     });
   }
+});
+
+/* ---------- Gegenstände ansehen (A17b) ----------
+   Alles aus den Daten: GEGENSTAENDE (Name, ansehen), WELT.gegenstand (Noten, Risskanten, Summen) und KOMBI (Stücke). */
+test.describe('Gegenstände ansehen (A17b)', () => {
+  const ansicht = page => page.locator('.ov2.ansicht');
+  async function starte(page, tasche, flaggen = {}, raum = 'buero') {
+    await page.goto('/index.html');
+    const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
+    await page.evaluate(([w]) => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: w })); }, [stand({ raum, pos, tasche, flaggen: { ...ANFANG, zehn_uhr: true, ...flaggen } })]);
+    await page.reload();
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.waitForTimeout(450);
+  }
+  const daten = (page, g) => page.evaluate(g => ({ G: GEGENSTAENDE[g], a: WELT.gegenstand(W.z, GEGENSTAENDE, KOMBI, KATALOG, g) }), g);
+
+  test('ein Stück eines Blatts: Name, Notenbild mit Schlüssel, Taktangabe und Risskante laut Daten, die Sätze; Escape schließt, der Fokus kehrt zurück', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const stuecke = await page.goto('/index.html').then(() => page.evaluate(() => KOMBI.find(k => k.stuecke).stuecke.map(s => s.gegenstand)));
+    await starte(page, ['karte', ...stuecke]);
+    for (const g of stuecke) {
+      const { G, a } = await daten(page, g);
+      await page.locator(`#inv [data-g="${g}"]`).click();
+      await expect(ansicht(page)).toBeVisible();
+      await expect(ansicht(page)).toHaveAttribute('role', 'dialog');
+      await expect(ansicht(page)).toHaveAccessibleName(G.name);
+      await expect(page.locator('.play')).toHaveAttribute('inert', '');
+      const bild = ansicht(page).locator('svg.noten');
+      await expect(bild).toHaveCount(1);
+      await expect(bild.locator('ellipse')).toHaveCount(a.noten.noten.length);
+      await expect(bild.locator('.sl')).toHaveCount(a.noten.schluessel ? 1 : 0);
+      await expect(bild.locator('.tk')).toHaveCount(a.noten.taktangabe ? 2 : 0);
+      await expect(bild.locator('.ss')).toHaveCount(a.noten.schluss ? 1 : 0);
+      await expect(bild.locator('.riss')).toHaveCount((a.noten.riss.links ? 1 : 0) + (a.noten.riss.rechts ? 1 : 0));
+      for (const l of G.ansehen) await expect(ansicht(page).locator('.ansaetze')).toContainText(text(l));
+      await page.keyboard.press('Escape');
+      await expect(ansicht(page)).toHaveCount(0);
+      await expect(page.locator(`#inv [data-g="${g}"]`)).toBeFocused();
+      await expect(page.locator('.play')).not.toHaveAttribute('inert', '');
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('ein Gegenstand ohne Noten zeigt sein Zeichen groß; „In die Hand nehmen“ wählt ihn, ein zweiter Tipp legt ihn weg; Schließen mit Knopf und Tipp daneben', async ({ page }) => {
+    await starte(page, ['karte', 'schluessel']);
+    const { G } = await daten(page, 'schluessel');
+    await page.locator('#inv [data-g="schluessel"]').click();
+    await expect(ansicht(page).locator('.anzeichen')).toHaveText(G.e);
+    await ansicht(page).locator('[data-a="zu"]').click();
+    await expect(ansicht(page)).toHaveCount(0);
+    await page.locator('#inv [data-g="schluessel"]').click();
+    await page.mouse.click(5, 300); // neben den Kasten
+    await expect(ansicht(page)).toHaveCount(0);
+    await nimm(page, 'schluessel');
+    await page.locator('#inv [data-g="schluessel"]').click(); // weglegen, keine Ansicht
+    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(ansicht(page)).toHaveCount(0);
+    // in der Hand öffnet der Schlüssel die Tür (mit), wie bisher
+    const tuer = await page.evaluate(() => RAEUME.buero.orte.find(o => o.mit === 'schluessel').id);
+    await nimm(page, 'schluessel');
+    await ort(page, tuer).click();
+    await expect(titel(page)).not.toContainText(await page.evaluate(() => RAEUME.buero.titel));
+  });
+
+  test('das ganze Blatt: „Summen“ erst, wenn die Daten es melden (nach dem Zeigen bei Tschaikowski); der Knopf spielt den Klang mit Rückfall', async ({ page }) => {
+    const ganz = await page.goto('/index.html').then(() => page.evaluate(() => KOMBI.find(k => k.stuecke).ergibt));
+    await starte(page, ['karte', ganz], { blatt_ganz: true });
+    await page.evaluate(() => { delete W.z.flaggen.tsch_blatt1; });
+    expect((await daten(page, ganz)).a.summen).toBeNull();
+    await page.locator(`#inv [data-g="${ganz}"]`).click();
+    await expect(ansicht(page).locator('[data-a="summen"]')).toHaveCount(0);
+    await expect(ansicht(page).locator('svg.noten .riss')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { W.z.flaggen.tsch_blatt1 = true; P.mute = false; });
+    const { a } = await daten(page, ganz);
+    expect(a.summen).toBeTruthy();
+    await page.locator(`#inv [data-g="${ganz}"]`).click();
+    await ansicht(page).locator('[data-a="summen"]').click();
+    await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(await page.evaluate(m => 'audio/' + KATALOG.melodien[m].ausschnitt + '.mp3', a.summen));
+  });
+
+  test('Tastatur: Tab bleibt im Fenster, Escape schließt; der Stadtplan öffnet keine Ansicht; im Gespräch tut ein Tipp nichts', async ({ page }) => {
+    await starte(page, ['karte', 'schluessel']);
+    await page.locator('#inv [data-g="schluessel"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(ansicht(page)).toBeVisible();
+    for (let i = 0; i < 6; i++) { await page.keyboard.press('Tab'); expect(await page.evaluate(() => !!document.activeElement.closest('.ov2.ansicht'))).toBe(true); }
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#inv [data-g="schluessel"]')).toBeFocused();
+    await page.locator('#inv [data-g="karte"]').click();
+    await expect(ansicht(page)).toHaveCount(0);
+    await page.waitForTimeout(300);
+    await ort(page, 'kalender').click();
+    await talk(page).waitFor();
+    await page.locator('#inv [data-g="schluessel"]').click();
+    await expect(ansicht(page)).toHaveCount(0);
+  });
 });
