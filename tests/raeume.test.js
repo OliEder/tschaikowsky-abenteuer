@@ -361,7 +361,7 @@ test('Die Zahl der Nussknacker ist 7, alle lassen sich in einem Spiel finden, un
   }
   assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:7,gesamt:7});
   const nb=WELT.notizbuch(z,KATALOG,RAEUME);
-  assert.deepEqual(nb.instrumente.map(i=>i.id),['triangel','tamburin']);
+  assert.deepEqual(nb.instrumente.map(i=>i.id),['triangel','tamburin'],'das Klavier bleibt an seinem Ort und steht nicht im Notizbuch');
   assert.deepEqual(nb.nussknacker,{gefunden:7,gesamt:7});
   assert.equal(nb.gelernt.filter(w=>w.tipp).length,2);
 });
@@ -376,8 +376,8 @@ test('Jeder Nussknacker ist im Suchlauf erreichbar und nichts hängt von ihm ab'
 });
 
 test('Katalog: Instrumente mit Bild, die Tipps verraten keine Lösung, das Wissen der Verstecke ist belegt (Zusatz oder Tipp)',()=>{
-  assert.deepEqual(Object.keys(KATALOG.instrumente),['triangel','tamburin']);
-  for(const i of Object.values(KATALOG.instrumente))da(i.bild);
+  assert.deepEqual(Object.keys(KATALOG.instrumente),['triangel','tamburin','klavier']);
+  for(const i of Object.values(KATALOG.instrumente))if(!i.ort)da(i.bild);
   for(const[,o]of alleOrte().filter(([,o])=>o.art==='versteck')){
     const l=o.lohn;
     if(l.art==='tipp'){
@@ -1431,4 +1431,15 @@ test('Notizbuch: kein Eintrag liefert eine Fassung eines Orts (Orchester, Drehor
     assert.equal(m.ausschnitt,undefined,m.id+': ohne ausschnitt zeigt die Ansicht keinen Anhören-Knopf');
     assert.equal('audio/'+m.summen+'.mp3',KATALOG.melodien[m.id].klang.summen,m.id);da('audio/'+m.summen+'.mp3');
   }
+});
+test('Klavier bei Tschaikowski: selbst spielen alle gehörten und benannten Melodien; Tschaikowskis Satz verrät kein Blatt; Spielen ändert nichts',()=>{
+  const o=ort('arbeitszimmer','klavier');
+  assert.equal(o.spielbar,'klavier');assert.equal(KATALOG.instrumente.klavier.ort,'arbeitszimmer.klavier');
+  assert.deepEqual(Object.keys(o.spielsaetze).sort(),Object.keys(KATALOG.melodien).sort());
+  for(const[m,l]of Object.entries(o.spielsaetze)){assert.equal(l.length,1,m);assert.match(l[0],/^T\|/);assert.ok(!/Blatt|Pult|Notenblatt/.test(l[0]),m+' verrät das Blatt: '+l[0])}
+  const z=WELT.neu(RAEUME,START);z.raum='arbeitszimmer';z.flaggen['gehoert:walzer']=true;z.flaggen['kennt:walzer']=true;
+  const vorher=JSON.stringify(z),r=WELT.spielen(z,RAEUME,'klavier',KATALOG);
+  assert.deepEqual(r.melodien.map(m=>[m.id,m.name,m.takt]),[['walzer','Blumenwalzer','3/4']]);
+  assert.equal(r.instrument,'klavier');assert.equal(JSON.stringify(z),vorher);
+  assert.deepEqual(WELT.ausloesen(z,RAEUME,'klavier',null).lines,['T|Am Klavier spiele ich dir gern vor. Leg dein Notenblatt auf das Pult daneben!'],'die Reaktion bleibt');
 });

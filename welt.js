@@ -102,7 +102,7 @@ const WELT=(()=>{
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
   const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
-    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
+    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...Object.values(einfach(o.spielsaetze)?o.spielsaetze:{}).filter(Array.isArray).flat(),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
   /* Zeilen eines Rätsels benennen (am Notenpult) */
   const zeilenBenennen=q=>{
     if(!einfach(q)||!q.benennen)return[];
@@ -198,17 +198,17 @@ const WELT=(()=>{
      Klänge gehören an ihren Ort (Entwurf Klangwerkstatt, Auftraggeber 16.12.2026): Je Melodie liefert das Notizbuch nur das Notenbild (takt, noten) und
      summen (Weg der Summen-Fassung, ohne audio/ und .mp3), keinen ausschnitt und keine Fassung eines Orts (Drehorgel, Spieluhr, Klavier, Orchester).
      Ist die Melodie gehört und benannt (kennt), nennt spielbarMit die gesammelten Melodieinstrumente (art melodie) und mittippenMit das gesammelte
-     Schlagwerk (art schlag), je [{id,name}]; gesammelt heißt instrument:<id>. */
+     Schlagwerk (art schlag), je [{id,name}]; gesammelt heißt instrument:<id>. Ein Instrument mit ort (das Klavier bei Tschaikowski) bleibt dort und fehlt im Notizbuch. */
   function notizbuch(z,KAT,R){
     const f=n=>!!z.flaggen[n],ok=x=>(x.wenn||[]).every(f)&&!(x.nicht||[]).some(f);
-    const gesammelt=art=>Object.entries(KAT.instrumente||{}).filter(([id,i])=>einfach(i)&&i.art===art&&f('instrument:'+id)).map(([id,i])=>({id,name:i.name}));
+    const gesammelt=art=>Object.entries(KAT.instrumente||{}).filter(([id,i])=>einfach(i)&&i.art===art&&!i.ort&&f('instrument:'+id)).map(([id,i])=>({id,name:i.name}));
     const melodien=Object.entries(KAT.melodien||{}).filter(([id])=>f('gehoert:'+id)).map(([id,m])=>{
       const benannt=f('kennt:'+id);
       return{id,name:benannt?m.name:null,titel:benannt?m.name:'Eine Melodie '+(m.fundort||'unterwegs'),summen:m.summen,takt:m.takt,noten:m.noten,
         spielbarMit:benannt?gesammelt('melodie'):[],mittippenMit:benannt?gesammelt('schlag'):[]}});
     const gelernt=Object.entries(KAT.wissen||{}).filter(([id])=>f('gelernt:'+id)).map(([id,w])=>({id,text:w.text,zusatz:!!w.zusatz,tipp:!!w.tipp}));
     const fragen=(KAT.fragen||[]).filter(ok).map(q=>({id:q.id,text:q.text}));
-    const instrumente=Object.entries(KAT.instrumente||{}).filter(([id])=>f('instrument:'+id)).map(([id,i])=>({id,name:i.name,familie:i.familie,art:i.art||null,bild:i.bild,text:i.text,klang:i.klang||null}));
+    const instrumente=Object.entries(KAT.instrumente||{}).filter(([id,i])=>f('instrument:'+id)&&!(einfach(i)&&i.ort)).map(([id,i])=>({id,name:i.name,familie:i.familie,art:i.art||null,bild:i.bild,text:i.text,klang:i.klang||null}));
     return{melodien,gelernt,fragen,instrumente,nussknacker:R?nussknacker(z,R):{gefunden:Object.keys(z.flaggen).filter(n=>n.startsWith('nuss:')&&z.flaggen[n]).length,gesamt:null}}}
   /* Verstecke aller Räume und wie viele davon gefunden sind (Flagge nuss:<raum>); gibt jedes Mal ein neues Objekt zurück */
   function nussknacker(z,R){
@@ -314,6 +314,17 @@ const WELT=(()=>{
     if(!Array.isArray(ordnung)||ordnung.length!==soll.length||new Set(ordnung).size!==soll.length||!ordnung.every(x=>soll.includes(x)))return{art:'ungueltig'};
     if(ordnung.some((x,i)=>x!==soll[i]))return{art:'falsch',lines:o.raetsel.falsch,stimmt:ordnung.map((x,i)=>x===soll[i])};
     const r=geloest(z,R,id);return{art:'richtig',lines:r.lines,gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
+
+  /* Selbst spielen an einem Ort mit spielbar (zum Beispiel das Klavier bei Tschaikowski): alle gehörten und benannten Melodien mit Noten, in der Reihenfolge
+     des Katalogs, je mit Name, Takt, Noten und dem Satz nach dem Spielen (spielsaetze[<melodie>] des Orts). Eine reine Abfrage: Spielen ändert den Zustand nicht,
+     zählt nicht als Fortschritt und hat im Suchlauf keine Wirkung. Ohne spielbar oder unsichtbar: {art:'ungueltig'}. */
+  function spielen(z,R,id,KAT){
+    const r=raumVon(R,z.raum),o=Array.isArray(r.orte)?r.orte.find(x=>einfach(x)&&x.id===id):null;
+    if(!o||typeof o.spielbar!=='string'||!sichtbar(z,o))return{art:'ungueltig'};
+    const S=einfach(o.spielsaetze)?o.spielsaetze:{},M=einfach(KAT)&&einfach(KAT.melodien)?KAT.melodien:{};
+    const melodien=Object.entries(M).filter(([m,x])=>z.flaggen['gehoert:'+m]&&z.flaggen['kennt:'+m]&&einfach(x)&&Array.isArray(x.noten))
+      .map(([m,x])=>({id:m,name:x.name,takt:x.takt,noten:x.noten,lines:eigen(S,m)&&Array.isArray(S[m])?S[m]:[]}));
+    return{art:'spielen',ort:id,instrument:o.spielbar,melodien}}
 
   /* Notenpult (Rätsel benennen): pult beschreibt die Schritte für die Ansicht, benenne wertet eine Antwort aus. KAT ist der Katalog (Namen, Noten, Klänge). */
   const pultOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.benennen?o:null};
@@ -576,6 +587,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,spielen,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

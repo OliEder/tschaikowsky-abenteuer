@@ -160,7 +160,12 @@ const RAEUME={
      walzer:{lines:['T|Der Blumenwalzer! Im Ballett tanzen dazu die Blumen.'],optionen:[{text:'Danke!',weiter:'melodien'}]}, // der Lernkern (eins, zwei, drei) kommt erst am Pult
      zuckerfee:{lines:['T|Der Tanz der Zuckerfee! Es klingt, als würden kleine Glöckchen tanzen.'],optionen:[{text:'Danke!',weiter:'melodien'}]}}},
    /* Das Klavier ist keine Sperre: vorher verweist Tschaikowski aufs Pult, nach der Lösung spielt er den Walzer noch einmal (spielt, immer) */
-   {id:'klavier',art:'ansehen',x:136,y:66,cap:'Klavier',reaktionen:[
+   /* Klavier: erst die Reaktion (Verweis aufs Pult oder noch einmal vorspielen), dann bietet die Ansicht Selbst spielen an (spielbar, WELT.spielen);
+      Tschaikowskis Satz danach nennt nie das Blatt, auch nicht, solange die Frage am Pult offen ist. */
+   {id:'klavier',art:'ansehen',x:136,y:66,cap:'Klavier',spielbar:'klavier',spielsaetze:{
+     marsch:['T|Bravo! Eins, zwei, eins, zwei: Bei dir marschiert die Musik richtig los.'],
+     walzer:['T|Wunderbar! Eins, zwei, drei, eins, zwei, drei: Da möchte man sich gleich im Kreis drehen.'],
+     zuckerfee:['T|Wie zart das klingt! Ganz leise und geheimnisvoll, wie ein Glitzern in der Nacht.']},reaktionen:[
      {id:'marsch',wenn:['blatt2_benannt','kennt:marsch'],immer:true,spielt:'marsch',lines:['T|Noch einmal den Marsch? Gern!']},
      {id:'nochmal',wenn:['blatt1_benannt','kennt:walzer'],immer:true,spielt:'walzer',lines:['T|Noch einmal der Blumenwalzer? Gern!']},
      {id:'pult',nicht:['blatt1_benannt'],immer:true,lines:['T|Am Klavier spiele ich dir gern vor. Leg dein Notenblatt auf das Pult daneben!']}]},
@@ -456,7 +461,9 @@ const KATALOG={
   zuckerfee:gehoert({name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',gehoertAls:'spieluhr',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']})},
  instrumente:{
   triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',klang:'audio/instr/triangel.mp3',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
-  tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',klang:'audio/instr/tamburin.mp3',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'}},
+  tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',klang:'audio/instr/tamburin.mp3',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'},
+  /* Melodieinstrument mit ort: lage ist der Oktavversatz gegen die Katalognoten, umfang der Tonraum (88 Tasten, a0 bis c8); es bleibt bei Tschaikowski. */
+  klavier:{name:'Klavier',familie:'Tasteninstrumente',art:'melodie',lage:0,umfang:['a0','c8'],ort:'arbeitszimmer.klavier',text:'Das Klavier hat 88 Tasten. Drückt man eine Taste, schlägt ein kleiner Hammer auf eine Saite.'}},
  wissen:{
   anfang:{text:'Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett Der Nussknacker geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Weihnachtsmarkt. Alles Neue, das du findest, zeigst du ihm.'},
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},

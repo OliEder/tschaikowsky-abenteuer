@@ -51,14 +51,17 @@ const reihenWelt=()=>{const R=welt(),r=R.b.orte[1];
   falsch:['E|Hör noch einmal: erst der Morgen, dann der Mittag, dann der Abend.']};
  return R};
 module.exports.reihenWelt=reihenWelt;
-/* K26: gehoertAls (Fassung des Hören-Orts, ausschnitt daraus abgeleitet: Rückfallklang für Orte und Pult), Instrumente mit Art; Hören-Ort als Probe */
+/* K26: gehoertAls (Fassung des Hören-Orts, ausschnitt daraus abgeleitet: Rückfallklang für Orte und Pult), Instrumente mit Art, Selbst spielen am Klavier; Hören-Ort als Probe */
 const katGehoert=()=>{const K=katPult(),w=K.melodien.walzer;
  w.klang.spieluhr='audio/stuecke/walzer/walzer-spieluhr.mp3';w.klang.orchester='audio/stuecke/walzer/walzer-orchester.mp3';
  w.gehoertAls='spieluhr';w.ausschnitt='stuecke/walzer/walzer-spieluhr';
  K.instrumente={triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},
-  glockenspiel:{name:'Glockenspiel',familie:'Schlagwerk',art:'melodie',lage:1,umfang:['g5','c8'],bild:'img/instrumente/glockenspiel.webp',text:'Metallplatten mit Tönen.'}};
+  glockenspiel:{name:'Glockenspiel',familie:'Schlagwerk',art:'melodie',lage:1,umfang:['g5','c8'],bild:'img/instrumente/glockenspiel.webp',text:'Metallplatten mit Tönen.'},
+  klavier:{name:'Klavier',familie:'Tasteninstrumente',art:'melodie',lage:0,umfang:['a0','c8'],ort:'b.klavier',text:'Das Klavier bleibt an seinem Ort.'}};
  return K};
-const gehoertWelt=()=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').fassung='spieluhr';return R};
+const SPIELSAETZE={marsch:['T|Eins, zwei, eins, zwei!'],walzer:['T|Eins, zwei, drei!'],polka:['T|Wie lustig!']};
+const gehoertWelt=()=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').fassung='spieluhr';
+ Object.assign(R.b.orte.find(o=>o.id==='klavier'),{spielbar:'klavier',spielsaetze:JSON.parse(JSON.stringify(SPIELSAETZE))});return R};
 const PAUSE=['E|Die Musiker stimmen gerade. Komm später wieder.'];
 const probeWelt=(wenn=['ganz'])=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').probe={wenn,pause:PAUSE.slice()};return R}; // eine Probe spielt ihre Fassung (ohne Angabe orchester)
-module.exports.katGehoert=katGehoert;module.exports.gehoertWelt=gehoertWelt;module.exports.probeWelt=probeWelt;module.exports.PAUSE=PAUSE;
+module.exports.SPIELSAETZE=SPIELSAETZE;module.exports.katGehoert=katGehoert;module.exports.gehoertWelt=gehoertWelt;module.exports.probeWelt=probeWelt;module.exports.PAUSE=PAUSE;

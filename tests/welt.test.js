@@ -1619,7 +1619,7 @@ test('lege: ein gesperrtes Rätsel Reihenfolge gibt nichts',()=>{
 });
 
 /* ---- K26: Das Notizbuch spielt die gehörte Fassung; Hören-Ort als Probe ---- */
-const{katGehoert,gehoertWelt,probeWelt,PAUSE}=require('./beispielwelt.js');
+const{katGehoert,gehoertWelt,probeWelt,PAUSE,SPIELSAETZE}=require('./beispielwelt.js');
 test('notizbuch: je Melodie nur Notenbild und Summen, kein Klang eines Orts; gesammelte Instrumente nach Art, erst wenn die Melodie benannt ist',()=>{
   const R=gehoertWelt(),K=katGehoert(),z=WELT.neu(R,START);z.flaggen['gehoert:walzer']=true;z.flaggen['instrument:triangel']=true;z.flaggen['instrument:glockenspiel']=true;
   let m=WELT.notizbuch(z,K,R).melodien[0];
@@ -1631,6 +1631,31 @@ test('notizbuch: je Melodie nur Notenbild und Summen, kein Klang eines Orts; ges
   delete z.flaggen['instrument:glockenspiel'];
   assert.deepEqual(WELT.notizbuch(z,K,R).melodien[0].spielbarMit,[],'nur gesammelte Instrumente');
   assert.deepEqual(WELT.notizbuch(z,K,R).instrumente.map(i=>[i.id,i.art]),[['triangel','schlag']]);
+});
+test('spielen: am Klavier alle gehörten und benannten Melodien mit Noten, Takt, Name und Tschaikowskis Satz; der Zustand bleibt gleich',()=>{
+  const R=gehoertWelt(),K=katGehoert(),z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.spielen(z,R,'klavier',K),{art:'spielen',ort:'klavier',instrument:'klavier',melodien:[]});
+  z.flaggen['gehoert:walzer']=true;z.flaggen['kennt:walzer']=true;z.flaggen['gehoert:marsch']=true; // der Marsch ist gehört, aber nicht benannt
+  const vorher=JSON.stringify(z),r=WELT.spielen(z,R,'klavier',K);
+  assert.deepEqual(r.melodien,[{id:'walzer',name:'Blumenwalzer',takt:'3/4',noten:K.melodien.walzer.noten,lines:SPIELSAETZE.walzer}]);
+  assert.equal(JSON.stringify(z),vorher,'Spielen ändert nichts');
+  z.flaggen['kennt:marsch']=true;
+  assert.deepEqual(WELT.spielen(z,R,'klavier',K).melodien.map(m=>m.id),['marsch','walzer'],'Reihenfolge des Katalogs');
+  delete R.b.orte.find(o=>o.id==='klavier').spielsaetze.marsch;
+  assert.deepEqual(WELT.spielen(z,R,'klavier',K).melodien[0].lines,[],'ohne Satz bleibt Tschaikowski still');
+});
+test('spielen: ein Ort ohne spielbar oder ein unsichtbarer Ort bietet nichts an',()=>{
+  const R=gehoertWelt(),K=katGehoert(),z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.spielen(z,R,'hans',K),{art:'ungueltig'});
+  assert.deepEqual(WELT.spielen(z,R,'gibtsnicht',K),{art:'ungueltig'});
+  R.b.orte.find(o=>o.id==='klavier').zeige={wenn:['offen']};
+  assert.deepEqual(WELT.spielen(z,R,'klavier',K),{art:'ungueltig'});
+});
+test('Klavier: die bisherigen Reaktionen bleiben neben dem Spielmodus',()=>{
+  const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.ausloesen(z,R,'klavier',null).lines,['T|Leg dein Blatt aufs Pult.']);
+  z.flaggen.benannt=true;z.flaggen['kennt:walzer']=true;
+  const r=WELT.ausloesen(z,R,'klavier',null);assert.equal(r.spielt,'walzer');
 });
 test('Probe: ein Hören-Ort mit probe spielt nur, wenn die Bedingung gilt; sonst kommt die Pausen-Zeile und nichts wird gehört',()=>{
   const R=probeWelt(),z=WELT.neu(R,START);

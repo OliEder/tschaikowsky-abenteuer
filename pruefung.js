@@ -288,6 +288,13 @@ function pruefeOrt(k,o){
   if(o.fassung!==undefined){ // Klangfassung des Hören-Orts (Schlüssel von klang der Melodie, Standard orchester); den Katalog prüft pruefeVerweise
     if(!text(o.fassung))fe('fassung muss ein Text sein');
     if(o.art!=='hoeren')fe('fassung nur bei hoeren')}
+  if(o.spielbar!==undefined){ // selbst spielen an diesem Ort (WELT.spielen); das Instrument im Katalog prüft pruefeVerweise
+    if(!text(o.spielbar))fe('spielbar muss ein Text sein');
+    if(o.art!=='ansehen')fe('spielbar nur bei ansehen');
+    if(!obj(o.spielsaetze))fe('spielbar braucht spielsaetze (je Melodie ein Satz nach dem Spielen)')}
+  if(o.spielsaetze!==undefined){
+    if(o.spielbar===undefined)fe('spielsaetze nur mit spielbar');
+    if(obj(o.spielsaetze))for(const[m,l]of Object.entries(o.spielsaetze)){if(Array.isArray(l)&&l.length)zl.push(...l);else fe('spielsaetze: '+m+' braucht eine Liste von Zeilen')}}
   if(o.probe!==undefined){ // Hören-Ort als Probe: spielt nur, wenn wenn und nicht gelten, sonst die Pausen-Zeilen; die Flaggen prüft pruefeVerweise
     if(o.art!=='hoeren')fe('probe nur bei hoeren');
     if(!obj(o.probe))fe('probe muss ein Objekt mit wenn, nicht und pause sein');
@@ -359,6 +366,17 @@ function pruefeVerweise(R,K,extra={}){
       const m=obj(KAT.melodien[o.melodie])?KAT.melodien[o.melodie]:{},fa=text(o.fassung)?o.fassung:'orchester';
       if(o.fassung==='orchester'||(o.fassung===undefined&&obj(m.klang)&&hat(m.klang,'orchester')))f.push(k+': Orchester nur bei einer Probe (probe)');
       if(text(m.gehoertAls)&&fa!==m.gehoertAls)f.push(k+': spielt '+fa+', im Notizbuch steht '+o.melodie+' aber als '+m.gehoertAls+' (gehoertAls)')}}
+  const instr=KAT&&obj(KAT.instrumente)?KAT.instrumente:{};
+  for(const[rid,o,k]of orte)if(text(o.spielbar)&&KAT){ // spielbar nennt ein Melodieinstrument des Katalogs; je Melodie des Katalogs ein Satz
+    const i=hat(instr,o.spielbar)&&obj(instr[o.spielbar])?instr[o.spielbar]:null;
+    if(!i||i.art!=='melodie')f.push(k+': spielbar '+o.spielbar+' ist kein Melodieinstrument im Katalog');
+    if(obj(o.spielsaetze)&&obj(KAT.melodien)){
+      for(const m of Object.keys(KAT.melodien))if(!hat(o.spielsaetze,m))f.push(k+': spielsaetze: Satz fehlt für '+m);
+      for(const m of Object.keys(o.spielsaetze))if(!hat(KAT.melodien,m))f.push(k+': spielsaetze: unbekannte Melodie '+m)}}
+  for(const[id,i]of Object.entries(instr))if(obj(i)&&text(i.ort)){ // ein Instrument mit ort steht dort und wird nicht gefunden
+    const[r,oid]=i.ort.split('.'),o=hat(R,r)&&obj(R[r])&&Array.isArray(R[r].orte)?R[r].orte.find(x=>obj(x)&&x.id===oid):null;
+    if(!o||o.spielbar!==id)f.push('Katalog: Instrument '+id+': am Ort '+i.ort+' ist es nicht spielbar');
+    for(const[,v,k]of orte)if(v.art==='versteck'&&obj(v.lohn)&&v.lohn.art==='instrument'&&v.lohn.id===id)f.push(k+': '+id+' steht an seinem Ort und wird nicht gefunden')}
   if(KAT&&obj(KAT.melodien))for(const[id,m]of Object.entries(KAT.melodien))if(obj(m)&&text(m.gehoertAls)&&!orte.some(([,o])=>o.art==='hoeren'&&o.melodie===id&&o.probe===undefined&&(text(o.fassung)?o.fassung:'orchester')===m.gehoertAls))
     f.push('Katalog: Melodie '+id+': kein Hören-Ort außerhalb einer Probe spielt '+m.gehoertAls+' (gehoertAls)');
   for(const[,o,k]of orte)if(o.art==='versteck'&&obj(o.lohn)&&LOEHNE.includes(o.lohn.art)&&text(o.lohn.id)){ // Belohnung im Katalog
@@ -510,7 +528,8 @@ function pruefeKatalog(KAT){
       const fe=t=>f.push('Katalog: Instrument '+id+': '+t);
       if(!obj(i)){fe('kein Objekt');continue}
       for(const n of['name','familie','text'])if(!text(i[n]))fe(n+' fehlt');
-      if(!(text(i.bild)&&i.bild.startsWith('img/instrumente/')))fe('bild muss unter img/instrumente/ liegen');
+      if(i.ort!==undefined&&!(text(i.ort)&&/^[^.\s]+\.[^.\s]+$/.test(i.ort)))fe('ort muss <raum>.<ort> sein');
+      if(i.ort===undefined&&!(text(i.bild)&&i.bild.startsWith('img/instrumente/')))fe('bild muss unter img/instrumente/ liegen'); // ein Instrument mit ort bleibt dort und erscheint nicht im Notizbuch
       if(!INSTRUMENT_ARTEN.includes(i.art))fe('art muss schlag oder melodie sein');
       else if(i.art==='schlag'){if(i.lage!==undefined||i.umfang!==undefined)fe('lage und umfang nur bei art melodie')}
       else{ // lage: Oktavversatz gegen die Noten des Katalogs; umfang: tiefster und höchster Ton, den das Spiel nutzt
