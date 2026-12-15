@@ -3265,3 +3265,104 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
     });
   });
 });
+
+/* ---------- Orte mit Tippfläche (A16a) ----------
+   Mit Testdaten: Der Ausgang zur Stadt vor dem Theater bekommt eine Fläche, wie sie kern (K19) für die Ausgänge zur Stadt liefert. */
+/* Punkt der Szene (Einheiten 160×100) in Bildschirmkoordinaten */
+const bildschirm = (page, [x, y]) => page.evaluate(([x, y]) => { const p = new DOMPoint(x, y).matrixTransform(document.querySelector('#sc').getScreenCTM()); return { x: p.x, y: p.y }; }, [x, y]);
+/* Ausgang zur Stadt im aktuellen Raum laut Daten (bis K19 aus RAEUME bestimmt) */
+const stadtAusgang = page => page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(x => x.art === 'ausgang' && x.ziel === 'karte' && WELT.sichtbar(W.z, x)); return o ? o.id : null; });
+async function mitFlaeche(page, raum, flaeche) {
+  await page.evaluate(([r, f]) => { const o = RAEUME[r].orte.find(x => x.art === 'ausgang' && x.ziel === 'karte'); o.flaeche = f; zeigeRaum(); }, [raum, flaeche]);
+}
+const AUSSEN = { theater_aussen: [20, 90], markt: [60, 88], buchladen_aussen: [136, 92] };
+
+test.describe('Orte mit Tippfläche (A16a)', () => {
+  async function starte(page, raum, flaggen = ANFANG) {
+    await mitStand(page, stand({ raum, pos: AUSSEN[raum], tasche: ['karte'], flaggen }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.waitForTimeout(450); // Doppelklick-Schutz nach „Weiter spielen“
+  }
+  const FL = [[0, 62, 50, 100], [100, 92, 160, 100]];
+
+  test('die Fläche liegt unter allen Orten, ist kein Fokusziel und an jedem Punkt (auch am Rand) ein Tipp auf den Ausgang', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, 'theater_aussen');
+    await mitFlaeche(page, 'theater_aussen', FL);
+    const id = await stadtAusgang(page);
+    await expect(page.locator(`#flaechen [data-fl="${id}"]`)).toHaveCount(2);
+    await expect(page.locator('#flaechen')).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('#flaechen [tabindex]')).toHaveCount(0);
+    expect(await page.evaluate(() => { const f = document.querySelector('#flaechen'), s = document.querySelector('#spl'); return !!(f.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING); })).toBe(true);
+    const punkte = [[25, 81], [0.4, 62.4], [49.6, 99.6], [0.4, 99.6], [49.6, 62.4], [130, 96], [159.6, 99.6], [100.4, 92.4]];
+    for (const p of punkte) {
+      const s = await bildschirm(page, p);
+      const was = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && (e.closest('[data-id]') ? 'ort:' + e.closest('[data-id]').dataset.id : e.closest('[data-fl]') ? 'fl:' + e.closest('[data-fl]').dataset.fl : e.tagName); }, [s.x, s.y]);
+      if (was !== 'fl:' + id && was !== 'ort:' + id) continue; // dort liegt ein anderer Ort darüber (er geht vor)
+      await page.mouse.click(s.x, s.y);
+      await expect(karte(page), String(p)).toBeVisible();
+      expect(await blase(page).count(), 'kein Leerklick in der Fläche').toBe(0);
+      await page.keyboard.press('Escape');
+      await expect(karte(page)).toHaveCount(0);
+      await page.waitForTimeout(450);
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('andere Orte in der Fläche gehen vor: an jedem Anker trifft man den Ort, nicht die Fläche', async ({ page }) => {
+    await starte(page, 'theater_aussen');
+    await mitFlaeche(page, 'theater_aussen', [[0, 0, 160, 100]]); // das ganze Bild
+    const anker = await page.evaluate(() => [...document.querySelectorAll('#spl [data-id]')].map(g => { const t = g.querySelector('.treffer').getBoundingClientRect(); return { id: g.dataset.id, x: t.left + t.width / 2, y: t.top + t.height / 2 }; }));
+    expect(anker.length).toBeGreaterThan(2);
+    for (const a of anker) expect(await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('[data-id]') && e.closest('[data-id]').dataset.id; }, [a.x, a.y]), a.id).toBe(a.id);
+    // ein anderer Ort in der Fläche löst sich selbst aus, nicht den Ausgang
+    const plakat = anker.find(a => a.id !== (anker.find(b => b.id === 'strasse') || {}).id && a.id === 'plakat') || anker.find(a => a.id !== 'strasse');
+    await page.mouse.click(plakat.x, plakat.y);
+    await expect.poll(() => page.evaluate(() => W.zuletzt)).toBe(plakat.id);
+    await expect(karte(page)).toHaveCount(0);
+  });
+
+  test('die Figur geht zu der Stelle ihres Wegs, die dem Tipp am nächsten liegt; Tastatur und Anker gehen zum Anker', async ({ page }) => {
+    await starte(page, 'theater_aussen');
+    await mitFlaeche(page, 'theater_aussen', FL);
+    const weg = await page.evaluate(() => RAEUME.theater_aussen.weg);
+    const wegY = weg[0][1];
+    for (const p of [[5, 80], [45, 70], [150, 96]]) {
+      const s = await bildschirm(page, p);
+      await page.mouse.click(s.x, s.y);
+      await karte(page).waitFor();
+      const pos = await page.evaluate(() => W.z.pos);
+      expect(pos[0], String(p)).toBeCloseTo(Math.max(weg[0][0], Math.min(weg[weg.length - 1][0], p[0])), 0); // der Tipp ist auf ganze Pixel gerundet
+      expect(pos[1]).toBeCloseTo(wegY, 1);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(450);
+    }
+    const id = await stadtAusgang(page), o = await page.evaluate(i => RAEUME.theater_aussen.orte.find(x => x.id === i), id);
+    await ort(page, id).focus();
+    await page.keyboard.press('Enter');
+    await karte(page).waitFor();
+    expect((await page.evaluate(() => W.z.pos))[0]).toBeCloseTo(Math.max(weg[0][0], Math.min(weg[weg.length - 1][0], o.x)), 1);
+  });
+
+  test('ohne Stadtplan sperrt auch die Fläche, mit dem Sperrgrund des Ausgangs', async ({ page }) => {
+    await starte(page, 'theater_aussen', { pip_da: true, nb_da: true });
+    await mitFlaeche(page, 'theater_aussen', FL);
+    const id = await stadtAusgang(page), grund = await page.evaluate(i => RAEUME.theater_aussen.orte.find(x => x.id === i).sperrgrund, id);
+    const s = await bildschirm(page, [25, 81]);
+    await page.mouse.click(s.x, s.y);
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText(text(grund));
+    await expect(karte(page)).toHaveCount(0);
+  });
+
+  test('„Tippstellen zeigen“ zeigt die Fläche als zarte Umrandung, sonst ist sie unsichtbar', async ({ page }) => {
+    await starte(page, 'theater_aussen');
+    await mitFlaeche(page, 'theater_aussen', FL);
+    const strich = () => page.locator('#flaechen .flaeche').first().evaluate(e => getComputedStyle(e).stroke);
+    expect(await strich()).toBe('none');
+    await page.locator('#tipps').click();
+    expect(await strich()).not.toBe('none');
+    await expect(page.locator('#flaechen .flaeche')).toHaveCount(2);
+  });
+});

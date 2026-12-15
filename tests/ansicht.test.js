@@ -455,3 +455,24 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
     for(const x of[0,3,8,152,157,160]){const[an,d]=capAnker(x,'Ein sehr langer Name für einen Ort');assert.equal(an,'middle');assert.ok(Math.abs(d)<=7,x+': '+d)}
   });
 }
+
+/* ---------- Flächen der Orte (A16) ---------- */
+{
+  const{flaechen,inFlaeche}=require('../ansicht.js');
+  test('flaechen: Rechtecke [x1,y1,x2,y2] werden zu {x,y,w,h}, vertauschte Ecken geordnet, auf das Bild beschnitten',()=>{
+    assert.deepEqual(flaechen({flaeche:[[10,60,40,100]]}),[{x:10,y:60,w:30,h:40}]);
+    assert.deepEqual(flaechen({flaeche:[[40,100,10,60]]}),[{x:10,y:60,w:30,h:40}]);
+    assert.deepEqual(flaechen({flaeche:[[-5,90,200,120]]}),[{x:0,y:90,w:160,h:10}]);
+    assert.equal(flaechen({flaeche:[[0,0,160,100],[100,80,160,100]]}).length,2);
+  });
+  test('flaechen: ohne Fläche oder mit Unbrauchbarem kommt nichts (auch keine leeren Rechtecke)',()=>{
+    for(const o of[{},null,{flaeche:null},{flaeche:'x'},{flaeche:[[1,2,3]]},{flaeche:[[1,2,'3',4]]},{flaeche:[[5,5,5,9]]},{flaeche:[[1,2,NaN,4]]},{flaeche:[[170,0,180,10]]}])assert.deepEqual(flaechen(o),[],JSON.stringify(o));
+    assert.deepEqual(flaechen({flaeche:[[1,2,3],[0,0,10,10]]}),[{x:0,y:0,w:10,h:10}]); // das Brauchbare bleibt
+  });
+  test('inFlaeche: innen und auf dem Rand ja, daneben nein, in jedem von mehreren Rechtecken',()=>{
+    const o={flaeche:[[0,60,40,100],[120,85,160,100]]};
+    for(const p of[[20,80],[0,60],[40,100],[0,100],[130,90],[160,85]])assert.equal(inFlaeche(o,p),true,String(p));
+    for(const p of[[41,80],[20,59.9],[80,90],[119.9,90],[130,84]])assert.equal(inFlaeche(o,p),false,String(p));
+    assert.equal(inFlaeche({},[10,10]),false);
+  });
+}

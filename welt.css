@@ -229,3 +229,6 @@
   .play.welt .hud .hb{min-width:44px;padding:4px 6px;font-size:16px}
   .play.welt .hud b{font-size:12px;min-width:0;overflow:hidden;line-height:1.2}
 }
+/* Flächen von Orten (A16): unsichtbar und unter allen anderen Tippflächen; mit „Tippstellen zeigen“ eine zarte Umrandung */
+.welt #flaechen .flaeche{fill:transparent;stroke:none;cursor:pointer}
+.welt #sc.zeigen #flaechen .flaeche{fill:#ffffff0d;stroke:#ffffffb3;stroke-width:.4;stroke-dasharray:1.6 1.2}

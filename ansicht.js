@@ -43,6 +43,18 @@ function skala(y){
 /* Höhe einer Figur der Daten: eigene Höhe (hoehe, eine positive Zahl), sonst ein Erwachsener an seinem Fußpunkt */
 const figurHoehe=o=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y)*PROPORTION.ERWACHSEN;
 
+/* ---------- Flächen der Orte (rein, in Node testbar) ---------- */
+/* Ein Ort kann eine Fläche haben (flaeche:[[x1,y1,x2,y2],…], Rechtecke in Einheiten der Szene 160×100, zum Beispiel die Straße eines Ausgangs zur Stadt).
+   Liefert die Rechtecke als {x,y,w,h}, geordnet (x1 und x2 dürfen vertauscht sein), auf das Bild beschnitten; Unbrauchbares fällt weg. */
+function flaechen(o){
+  if(!o||!Array.isArray(o.flaeche))return[];
+  return o.flaeche.flatMap(q=>{
+    if(!Array.isArray(q)||q.length!==4||!q.every(n=>typeof n==='number'&&Number.isFinite(n)))return[];
+    const x1=Math.max(0,Math.min(q[0],q[2])),x2=Math.min(160,Math.max(q[0],q[2])),y1=Math.max(0,Math.min(q[1],q[3])),y2=Math.min(100,Math.max(q[1],q[3]));
+    return x2>x1&&y2>y1?[{x:x1,y:y1,w:x2-x1,h:y2-y1}]:[]})}
+/* Liegt der Punkt [x,y] (Einheiten der Szene) in der Fläche des Orts? Ränder zählen dazu. */
+const inFlaeche=(o,[x,y])=>flaechen(o).some(q=>x>=q.x&&x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h);
+
 /* ---------- Karte (rein, in Node testbar) ---------- */
 /* Linien der Wege (als Punktliste für polyline) und Pins mit Beschriftung. Karte: 160×100. Ein Zeichen der Beschriftung ist etwa 2,9 breit.
    anker: Die Beschriftung bleibt im Bild (am Rand beginnt oder endet der Text am Pin). ly: über dem Pin, ganz oben darunter. */
@@ -266,9 +278,10 @@ function zeigeRaum(){
   leerWeg();
   $('.hud b').textContent='🧭 '+r.titel;
   $('.world').style.setProperty('--raumbild',`url(${r.bild})`); // nur weichgezeichnet hinter der Szene (welt.css), nie als zweites scharfes Bild (Safari kennt backdrop-filter nicht überall)
-  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/></g></g></svg>`);
   const sc=$('#sc');
-  sc.onclick=e=>{const g=e.target.closest('[data-id]');if(g)tippe(g.dataset.id);else leerKlick(e)};
+  /* Ein Tipp in die Fläche eines Orts löst ihn aus (die Figur läuft zur Stelle des Tipps auf ihrem Weg); andere Orte liegen darüber und gehen vor */
+  sc.onclick=e=>{const g=e.target.closest('[data-id]'),f=e.target.closest('[data-fl]');if(g)tippe(g.dataset.id);else if(f)tippe(f.dataset.fl,true,szenenPunkt(e));else leerKlick(e)};
   sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
     const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}};
   zeichneOrte();zeichneLeiste();knoepfe()}
@@ -301,10 +314,21 @@ function versteckSvg(o,gefunden){
   const h=NUSS_HOEHE;
   return `<g class="sp versteck${gefunden?' gefunden':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(o.cap||'Versteckter Nussknacker')}" transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${h*.32}" ry="${h*.09}"/><image href="img/fig/nuss.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><circle class="treffer" cy="${-h/2}" r="${(tipp/2).toFixed(2)}"/>${gefunden?`<text class="nck" x="1.4" y="${-h+.6}" aria-hidden="true">✓</text>`:''}</g>`}
 
+/* Bildschirmpunkt eines Klicks in Einheiten der Szene, oder null */
+function szenenPunkt(e){
+  const sc=$('#sc'),m=sc&&sc.getScreenCTM&&sc.getScreenCTM();
+  if(!m||!Number.isFinite(e.clientX))return null;
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
+  return[p.x,p.y]}
 function zeichneOrte(){
   const z=W.z,r=RAEUME[z.raum],zeigen=tippstellenZeigen(),sc=$('#sc');
   if(sc){sc.classList.toggle('zeigen',zeigen);const b=sc.getBoundingClientRect();tipp=tippMass(b.width,b.height)}
-  setHTML($('#spl'),r.orte.filter(o=>WELT.sichtbar(z,o)&&!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)])).map(o=>{
+  const da=r.orte.filter(o=>WELT.sichtbar(z,o)&&!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)]));
+  /* Flächen in einer eigenen Ebene unter allen Tippflächen (#flaechen vor #spl): Türen, Figuren und Gegenstände darin bleiben treffbar.
+     Sie sind kein eigenes Fokusziel (aria-hidden); die Tastatur erreicht den Ort an seinem Anker wie jeden anderen. */
+  const fl=$('#flaechen');
+  if(fl)setHTML(fl,da.flatMap(o=>flaechen(o).map(q=>`<rect class="flaeche" data-fl="${esc(o.id)}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`)).join(''));
+  setHTML($('#spl'),da.map(o=>{
     const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
     if(o.figur)return figurSvg(o,'',W.fort.has(WELT.key(z.raum,o.id)));
     if(o.art==='versteck')return versteckSvg(o,!!z.flaggen['nuss:'+z.raum]);
@@ -554,19 +578,22 @@ function schimmer(x,y){
   setHTML(fx,`<circle class="schimmer" cx="${x}" cy="${y}" r="7"/>`);
   later(()=>{if(fx.isConnected)setHTML(fx,'')},650)}
 /* Tippen auf einen Ort: hingehen (laufen, außer beim Auslösen durch eintritt), dann die Regeln fragen. Ein unsichtbarer Ort wird still übergangen. */
-function tippe(id,laufen=true){
+/* stelle: der Punkt eines Tipps in die Fläche des Orts (Einheiten der Szene). Die Figur läuft dann zu dem Punkt ihres Wegs, der dieser Stelle am nächsten liegt
+   (pfad legt jedes Ziel auf den Laufweg): Wer auf das linke Ende der Straße tippt, geht nach links. Ohne Stelle (Anker, Tastatur) zum Anker. */
+function tippe(id,laufen=true,stelle=null){
   if(W.busy)return;
   const z=W.z,o=WELT.ort(RAEUME,z.raum,id),von=z.raum,benutzt=W.sel;
   if(!WELT.sichtbar(z,o))return;
   W.busy=true;W.zuletzt=id;leerWeg();
-  if(laufen)schimmer(o.x,o.figur?o.y-figurHoehe(o)/2:o.y);
+  const ziel=stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
+  if(laufen)schimmer(...(ziel!==stelle&&o.figur?[o.x,o.y-figurHoehe(o)/2]:ziel));
   const los=()=>{
     const nuss='nuss:'+z.raum,vorher=!!z.flaggen[nuss],r=WELT.ausloesen(z,RAEUME,id,benutzt);
     if(r.art==='versteck')r.erstfund=!vorher&&!!z.flaggen[nuss];
     if(r.art==='unsichtbar'){W.busy=false;return zeichneOrte()}
     W.sel=null;if(r.art!=='ausgang')zeichneOrte();zeichneLeiste();speichere();
     antwort(r,id,von)};
-  if(laufen)gehe([o.x,o.y],los);else los()}
+  if(laufen)gehe(ziel,los);else los()}
 
 function antwort(r,id,von){
   if($('.ov2.notizbuch')){W.busy=true;return later(()=>antwort(r,id,von),200)} // das Notizbuch war schon offen, als die Figur ankam: erst danach geht es weiter
@@ -721,4 +748,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
