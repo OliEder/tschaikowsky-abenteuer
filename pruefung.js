@@ -10,7 +10,7 @@ const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBD]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, dann "|" und Text
-const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum
+const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar
 const MASSSTAB_MIN=0.6,MASSSTAB_MAX=2.2; // Faktor für die Größe der Figuren eines Raums (Standard 1)
 const FLAECHE_MAX=4,TIPPKREIS=9; // höchstens vier Rechtecke je Fläche; Radius der kleinsten Tippstelle eines Orts in der Ansicht (TIPP_MIN 18 in ansicht.js)
 const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln

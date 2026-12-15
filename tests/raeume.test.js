@@ -412,10 +412,10 @@ test('Der Tipp im Arbeitszimmer stupst zu den gehörten Melodien, ohne die Bedin
 });
 
 test('Büro: der Ausgang liegt auf der Innentür links, die Eingänge auf dem Boden',()=>{
-  const s=ort('buero','strasse');
-  assert.ok(s.x>=8&&s.x<=22&&s.y>=35&&s.y<=65,'Ausgang nicht auf der linken Tür: '+s.x+','+s.y);
+  const s=ort('buero','strasse'); // die linke Tür reicht im gezeigten Ausschnitt von x 0 bis 17
+  assert.ok(s.x>=2&&s.x<=16&&s.y>=35&&s.y<=65,'Ausgang nicht auf der linken Tür: '+s.x+','+s.y);
   assert.ok(RAEUME.buero.eingaenge.strasse[0]>=24,'Eingang strasse steht noch vor der Tür');
-  assert.ok(RAEUME.buero.weg[0][0]>=24);
+  assert.ok(RAEUME.buero.weg[0][0]>=18);
 });
 
 /* ---- K16 Teil 1: Start im Foyer, Anfangsszene beim Betreten, Figuren im Raum, Leerklicks, Stadtplan ---- */
@@ -1005,4 +1005,24 @@ test('Beim Ankommen verdeckt das Kind keinen Fundort (gibt, blatt, Rätsel) sein
     for(const o of r.orte)if(o.gibt||o.blatt||o.art==='raetsel')
       assert.ok(!(Math.abs(o.x-x)<b&&o.y>y-h&&o.y<y),rid+'.'+n+' verdeckt '+o.id);
   }
+});
+
+/* ---- K19d: Lagen im gezeigten Bildausschnitt (x = (Pixel − 640)/7,14 + 80) ---- */
+test('Die Figur steht an jedem Wegpunkt und Eingang ganz im Bild (Breite 0,6 der Höhe, Maßstab des Raums)',()=>{
+  for(const[rid,r]of Object.entries(RAEUME))for(const[n,[x,y]]of[...Object.entries(r.eingaenge),...r.weg.map((p,i)=>['weg'+i,p])]){
+    const b=0.3*kind(rid,y);
+    assert.ok(x-b>=0&&x+b<=160,rid+'.'+n+' ragt seitlich aus dem Bild: '+(x-b).toFixed(1)+' bis '+(x+b).toFixed(1));
+  }
+});
+test('Stichproben: Orte liegen auf ihrem Gegenstand im gezeigten Ausschnitt (aus den Kontrollbildern K19d)',()=>{
+  const bei=(rid,id,[x1,x2],[y1,y2])=>{const o=ort(rid,id);assert.ok(o.x>=x1&&o.x<=x2&&o.y>=y1&&o.y<=y2,rid+'.'+id+' bei '+o.x+','+o.y)};
+  bei('markt','hebel',[131,138],[55,70]);bei('markt','stand',[95,110],[65,75]);bei('markt','drehorgel',[58,72],[58,72]);
+  bei('theater_aussen','tuer',[115,127],[50,75]);bei('theater_aussen','plakat',[146,154],[53,60]); // Mitte des sichtbaren Teils des rechten Plakats
+  bei('buero','papierkorb',[23,33],[72,85]);bei('buero','kalender',[100,125],[12,35]);bei('buero','tuer',[149,158],[40,65]);
+  bei('arbeitszimmer','klavier',[125,145],[60,72]);bei('arbeitszimmer','notenpult',[98,110],[42,55]);bei('arbeitszimmer','treppe',[3,12],[70,88]);
+  bei('foyer','eingangstuer',[3,16],[45,75]);bei('foyer','buehne',[133,140],[55,70]);
+  bei('buchladen','musikdose',[146,156],[18,30]);bei('buchladen_aussen','tuer',[98,110],[50,75]);
+  const st=KARTE.stationen;
+  assert.ok(st.markt.x>=25&&st.markt.x<=31,'Station Markt am Weihnachtsbaum: '+st.markt.x);
+  assert.ok(st.theater.x>=132&&st.theater.x<=142,'Station Theater auf dem Gebäude: '+st.theater.x);
 });
