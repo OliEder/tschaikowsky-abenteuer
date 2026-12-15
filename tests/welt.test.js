@@ -1514,6 +1514,8 @@ test('nimmt an einem Rätsel: Ablegen beim ersten Benutzen vor der Lösung; dana
   assert.equal(r.art,'raetsel');assert.equal(r.abgelegt,'blatt');assert.deepEqual(z.tasche,[]);assert.equal(z.hand,null);assert.deepEqual(z.blaetter,[],'noch nicht benannt');
   assert.equal(WELT.ausloesen(z,R,'pult').art,'raetsel','liegt auf dem Pult');
   assert.equal(WELT.benenne(z,R,'pult',K,'walzer').art,'richtig');assert.deepEqual(z.blaetter,['p1']);
+  const y=WELT.neu(R,START);y.raum='b';y.tasche=['blatt'];WELT.nimm(y,'blatt');
+  assert.equal(WELT.ausloesen(y,R,'pult').art,'gesperrt','ohne Gespräch gesperrt');assert.deepEqual(y.tasche,['blatt'],'gesperrt: nichts wird abgegeben');assert.equal(y.hand,'blatt');
 });
 test('Die Hand wird leer, wenn ihr Gegenstand verbraucht ist (Kombination, Zusammensetzen)',()=>{
   const z=WELT.neu(welt(),START);z.tasche=['stein','schluessel'];WELT.nimm(z,'stein');
@@ -1550,6 +1552,7 @@ test('taschenInhalt: Gegenstände der Tasche ohne den Stadtplan, mit Aktionen (a
   assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[0].aktionen,[{art:'ansehen'},{art:'hand'}],'summen erst nach dem Zeigen');
   z.flaggen.gezeigt=true;assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[0].aktionen.at(-1),{art:'summen',melodie:'walzer'});
   z.tasche=['st1','st2','st3'];assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[2].aktionen.at(-1),{art:'zusammensetzen',blatt:'bx',vollstaendig:true});
+  z.tasche=['st1'];assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[0].aktionen,[{art:'ansehen'},{art:'hand'}],'mit einem Stück nichts zusammenzusetzen');
 });
 test('notenblaetter: jedes gefundene Blatt mit seinem Ort (Stücke, Tasche, Pult), Noten und Summen; nicht gefundene fehlen',()=>{
   const G=gegenstaende(),K=katPult(),R=pultWelt(),KS=[{...KOMBI_STUECKE[0],id:'p1'}],z=WELT.neu(R,START);
