@@ -3709,7 +3709,7 @@ test.describe('Notenpult (A17a)', () => {
     await ort(page, d.id).click();
     await talk(page).waitFor();
     expect(await page.evaluate(() => [W.gespraech.ort, W.gespraech.knoten])).toEqual([d.leitet.ort, d.leitet.knoten]);
-    const ziel = await page.evaluate(i => { const o = RAEUME[W.z.raum].orte.find(x => x.id === i); return { x: o.x, abstand: NEBEN_FIGUR * massstab(RAEUME[W.z.raum].massstab || 1) }; }, d.leitet.ort);
+    const ziel = await page.evaluate(i => { const o = RAEUME[W.z.raum].orte.find(x => x.id === i); return { x: o.x, abstand: abstandZu(o) }; }, d.leitet.ort);
     expect(Math.abs(Math.abs((await page.evaluate(() => W.z.pos))[0] - ziel.x) - ziel.abstand)).toBeLessThan(0.6); // die Figur steht neben dem Gesprächspartner (A18)
     await bisAntworten(page);
     await waehleAntwort(page);
@@ -4215,7 +4215,7 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
         const mitte = e => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; };
         const kind = mitte(document.querySelector('#heldk image:not(#heldpip)')), pip = mitte(document.querySelector('#heldpip'));
         const sc = document.querySelector('#sc').getBoundingClientRect(), figurPx = sc.left + (o.x / 160) * sc.width; // nur die Seite zählt
-        return { x: W.z.pos[0], fx: o.x, soll: NEBEN_FIGUR * mass, gespiegelt: document.querySelector('#heldk').getAttribute('transform') === 'scale(-1 1)', kind, pip, figurPx };
+        return { x: W.z.pos[0], fx: o.x, soll: abstandZu(o), gespiegelt: document.querySelector('#heldk').getAttribute('transform') === 'scale(-1 1)', kind, pip, figurPx };
       }, f.id);
       const wo = `${f.raum}.${f.id} von x=${f.pos[0]}`;
       const seiteVon = Math.sign(f.pos[0] - m.fx), seite = Math.sign(m.x - m.fx);
@@ -4521,6 +4521,48 @@ test.describe('Tschaikowskis Rat (A19c)', () => {
     }
     expect(mitRat, 'mindestens ein Besuch mit Rat').toBeGreaterThanOrEqual(1);
     expect(fehler).toEqual([]);
+  });
+});
+
+test.describe('Blickrichtung und Abstand (A19d)', () => {
+  /* Blick eines Bilds auf dem Bildschirm: Grundrichtung aus BLICK (ansicht.js), gespiegelt durch die eigene und die Transformation der Gruppe */
+  const blick = (page, id) => page.evaluate(id => {
+    const gesp = e => { let n = 0; for (let x = e; x && x.id !== 'sc'; x = x.parentElement) if ((x.getAttribute && x.getAttribute('transform') || '').includes('scale(-1')) n++; return n % 2 === 1; };
+    const mitte = e => { const b = e.getBoundingClientRect(); return b.left + b.width / 2; };
+    const dreh = (b, g) => b === 'vorn' ? 'vorn' : (b === 'rechts') !== g ? 'rechts' : 'links';
+    const o = WELT.ort(RAEUME, W.z.raum, id), fig = document.querySelector(`#spl [data-id="${id}"]`), fi = fig.querySelector('image');
+    const kind = document.querySelector('#heldk image:not(#heldpip)'), pip = document.querySelector('#heldpip');
+    return {
+      figur: dreh(blickVon(o.figur), gesp(fi)), kind: dreh('rechts', gesp(kind)), pip: dreh(blickVon('pip'), gesp(pip)),
+      xf: mitte(fig.querySelector('.treffer')), xk: mitte(kind), xp: mitte(pip), dx: Math.abs(W.z.pos[0] - o.x), soll: abstandZu(o),
+      koerper: .18 * (figurHoehe(o, raumMass()) + skala(o.y, raumMass())),
+    };
+  }, id);
+  test('wer spricht, schaut zum Gegenüber: Figur zum Kind, Kind zur Figur, Pip zum Kind; kein Überlappen (alle Gesprächsfiguren, beide Seiten)', async ({ page }) => {
+    await page.goto('/index.html');
+    const faelle = await page.evaluate(() => Object.entries(RAEUME).flatMap(([raum, r]) => r.orte.filter(o => o.figur && o.art === 'gespraech' && !o.gefuehrt && !o.zeige).flatMap(o => {
+      const xs = r.weg.map(p => p[0]); return [r.weg[xs.indexOf(Math.min(...xs))], r.weg[xs.indexOf(Math.max(...xs))]].map(pos => ({ raum, id: o.id, pos }));
+    })));
+    expect(faelle.length).toBeGreaterThanOrEqual(4);
+    for (const f of faelle) {
+      await page.evaluate(([w]) => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: w })); }, [stand({ raum: f.raum, pos: f.pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } })]);
+      await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+      await ort(page, f.id).locator('.treffer').click();
+      await expect(page.locator('#p .bub, #p .antw')).not.toHaveCount(0);
+      const b = await blick(page, f.id), wo = `${f.raum}.${f.id} von ${f.pos[0]}`;
+      const zum = (von, nach) => nach > von ? 'rechts' : 'links';
+      if (b.figur !== 'vorn') expect(b.figur, `${wo}: Figur`).toBe(zum(b.xf, b.xk));
+      expect(b.kind, `${wo}: Kind`).toBe(zum(b.xk, b.xf));
+      expect(b.pip, `${wo}: Pip`).toBe(zum(b.xp, b.xk));
+      expect(b.dx, `${wo}: Abstand`).toBeGreaterThanOrEqual(Math.min(b.soll, b.koerper) - 0.6);
+    }
+  });
+  test('nebenAbstand: mindestens die halben Körperbreiten, sonst 10 mal Maßstab; alle Bilder haben eine Blickrichtung', async ({ page }) => {
+    await page.goto('/index.html');
+    const r = await page.evaluate(() => ({ klein: nebenAbstand(26.7, 21, .8), gross: nebenAbstand(10, 10, 3), alle: ['buch', 'drehorgel', 'tsch', 'pip', 'nuss', 'maedchen', 'junge'].map(blickVon) }));
+    expect(r.klein).toBeGreaterThan(8);
+    expect(r.gross).toBe(30);
+    for (const b of r.alle) expect(['rechts', 'links', 'vorn']).toContain(b);
   });
 });
 

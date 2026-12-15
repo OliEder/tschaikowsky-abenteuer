@@ -25,6 +25,9 @@ function nebenFigur(weg,vonX,figur,abstand,rand=6){
   const n=naechster(weg,[x,figur[1]]);
   return{x:n.x,y:n.y,figurLinks:figur[0]<n.x}}
 const NEBEN_FIGUR=10; // Einheiten zur Seite (mal Maßstab des Raums)
+/* Abstand Kind zu Figur: 10 Einheiten mal Maßstab, aber mindestens so viel, dass sich die Körper nicht überlappen
+   (halbe Körperbreite etwa 0,18 der Höhe bei Kind und Figur, dazu eine Einheit Luft) */
+const nebenAbstand=(figurH,kindH,mass)=>Math.max(NEBEN_FIGUR*mass,.18*(figurH+kindH)+1);
 /* Weg von einem Punkt zu einem anderen, immer entlang der Laufbahn */
 function pfad(weg,von,nach){
   const a=naechster(weg,von),b=naechster(weg,nach),pts=[[a.x,a.y]];
@@ -428,6 +431,7 @@ function zeichneOrte(){
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
     return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(beschriftung(o))}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
+  figurenBlick();
   sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ausrichtung der Szene (A18): auf dem Telefon quer links (rechts bleibt der Streifen für das Gesprächsfeld), hoch oben (das Feld liegt darunter), sonst mittig.
    Dazu zwei Maße für welt.css: --frei (Breite rechts neben der Szene) und --szeneh (Höhe der Szene). Die Tippflächen folgen von selbst (getScreenCTM). */
@@ -822,8 +826,25 @@ function animiere(pts,tempo,setze,fertig){
 function pipStellen(x,y,gespiegelt){
   const p=$('#heldpip'),sch=$('#heldk .schatten');if(!p)return;
   const px=pipX(pipLinks(x,y,raumMass()),!!gespiegelt);
-  p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05);
+  pipSetzen(p,px);if(sch)sch.setAttribute('cx',px+3.05);
   pipTippStellen()}
+/* Blickrichtung (A19): Die Bilder in img/fig und img/spieler schauen alle nach rechts (Dreiviertelansicht), der Nussknacker nach vorn (geprüft A19).
+   BLICK nennt die Ausnahmen, bis kern oder medien die Blickrichtung als Datum liefern. Pip schaut zum Kind: Steht er (im Bild des Kindes) rechts von ihm,
+   wird er gespiegelt. Raumfiguren schauen zum Kind (figurenBlick), das Kind beim Gespräch zur Figur (zurFigurSchauen). */
+const BLICK={nuss:'vorn'};
+const blickVon=bild=>BLICK[bild]||'rechts';
+function pipSetzen(p,px){
+  const rechts=px>0,b=+p.getAttribute('width')||6.1;
+  p.setAttribute('x',rechts?-(px+b):px);
+  if(rechts&&blickVon('pip')==='rechts')p.setAttribute('transform','scale(-1 1)');else p.removeAttribute('transform')}
+/* Raumfiguren schauen zum Kind (gespiegelt, wenn sie sonst von ihm weg schauen); bei Figuren, die nach vorn schauen, nichts */
+function figurenBlick(){
+  if(!W)return;const kx=W.z.pos[0];
+  for(const g of $$('#spl .sp.fig')){
+    const o=RAEUME[W.z.raum].orte.find(x=>x.id===g.dataset.id),i=g.querySelector('image');if(!o||!i)continue;
+    const b=blickVon(o.figur),weg=b==='rechts'?kx<o.x:b==='links'?kx>o.x:false;
+    if(weg)i.setAttribute('transform','scale(-1 1)');else i.removeAttribute('transform');
+    g.classList.toggle('gespiegelt',weg)}}
 /* Pip als Tippziel (A19): eine unsichtbare Fläche über Pip, mindestens so groß wie eine Tippstelle, unter allen Orten und ihren Flächen
    (#piptipp liegt vor #flaechen und #spl: andere Orte gehen vor).
    Sichtbar und erreichbar nur, wenn Pip da ist (pip_da) und das Spiel frei ist; ein Tipp tut dasselbe wie der Pip-Knopf (pipFragt). */
@@ -841,7 +862,7 @@ function gehe(ziel,fertig){
     const h=$('#held');if(!h)return;
     h.setAttribute('transform',heldTransform(x,y));
     $('#heldk').setAttribute('transform',links?'scale(-1 1)':'');pipStellen(x,y,links)},
-  ()=>{z.pos=pts[pts.length-1].slice();fertig()})}
+  ()=>{z.pos=pts[pts.length-1].slice();figurenBlick();fertig()})}
 
 /* Klick ins Leere (kein Ort getroffen): eine kurze, freundliche Antwort aus LEER (WELT.leer: nie dieselbe zweimal hintereinander, Pip erst ab pip_da)
    in einer kleinen Sprechblase an der Stelle. Die Figur läuft nicht hin, das Spiel bleibt frei (kein busy), die Blase fängt keine Klicks.
@@ -884,7 +905,7 @@ function tippe(id,laufen=true,stelle=null){
   if(!WELT.sichtbar(z,o))return;
   W.busy=true;W.zuletzt=id;leerWeg();
   /* zu einer Figur: neben sie, nicht in sie hinein (auch wenn auf die Figur selbst getippt wurde) */
-  const neben=o.figur?nebenFigur(RAEUME[z.raum].weg,z.pos[0],[o.x,o.y],NEBEN_FIGUR*raumMass()):null;
+  const neben=o.figur?nebenFigur(RAEUME[z.raum].weg,z.pos[0],[o.x,o.y],abstandZu(o)):null;
   const ziel=neben?[neben.x,neben.y]:stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
   if(laufen)schimmer(...(ziel!==stelle&&o.figur?[o.x,o.y-figurHoehe(o,raumMass())/2]:ziel));
   const los=()=>{
@@ -896,13 +917,14 @@ function tippe(id,laufen=true,stelle=null){
   const dann=neben?()=>{zurFigurSchauen(neben.figurLinks);los()}:los;
   if(laufen)gehe(ziel,dann);else los()}
 /* angekommen bei einer Figur: das Kind schaut zu ihr, Pip steht auf der anderen Seite (wenn er dort ins Bild passt) */
+const abstandZu=o=>nebenAbstand(figurHoehe(o,raumMass()),skala(o.y,raumMass())/PROPORTION.HELD_BASIS*20,raumMass());
 function zurFigurSchauen(figurLinks){
   const k=$('#heldk');if(!k)return;
   k.setAttribute('transform',figurLinks?'scale(-1 1)':'');
   const p=$('#heldpip'),sch=$('#heldk .schatten');if(!p)return;
   const z=W.z,f=skala(z.pos[1],raumMass())/PROPORTION.HELD_BASIS;
   const links=!figurLinks,passt=links?z.pos[0]-14*f>=0:z.pos[0]+14*f<=160;
-  const px=pipX(passt?links:!links,figurLinks);p.setAttribute('x',px);if(sch)sch.setAttribute('cx',px+3.05);
+  const px=pipX(passt?links:!links,figurLinks);pipSetzen(p,px);if(sch)sch.setAttribute('cx',px+3.05);
   pipTippStellen()}
 
 function antwort(r,id,von){
@@ -921,7 +943,7 @@ function antwort(r,id,von){
       if(!r.von||r.ort===id)return gespraech(r);
       /* Umleitung (leitet): ein anderer Ort führt ins Gespräch; die Figur geht zum Gesprächspartner */
       const p=WELT.ort(RAEUME,W.z.raum,r.ort);W.zuletzt=r.ort;
-      const n=nebenFigur(RAEUME[W.z.raum].weg,W.z.pos[0],[p.x,p.y],NEBEN_FIGUR*raumMass());
+      const n=nebenFigur(RAEUME[W.z.raum].weg,W.z.pos[0],[p.x,p.y],abstandZu(p));
       return gehe([n.x,n.y],()=>{zurFigurSchauen(n.figurLinks);gespraech(r)})}
     case 'raetsel':return loese(r.raetsel,id);
     case 'ausgang':return wechsle(r,von);
@@ -1138,4 +1160,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
