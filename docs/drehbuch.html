@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Drehbuch: Das Nussknacker-Abenteuer, Akt 1</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#222;--mut:#5f5f5f;--lin:#e2ddd2;--acc:#2f5597;--kart:#fff;--mark:#fff1a8;--wirk:#f1efe8;--warn:#9b1c1c;--E:#55595e;--T:#1f3b7a;--P:#7a4e22;--B:#2e6b31;--D:#a14b00;--K:#7b3fa0}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--fg:#e8e6e1;--mut:#a7adb4;--lin:#30343b;--acc:#9ab7ff;--kart:#1c1f24;--mark:#5c4f00;--wirk:#23272e;--warn:#ff8a80;--E:#b8bdc2;--T:#9ab7ff;--P:#e0a96d;--B:#86d18b;--D:#ffad5c;--K:#cfa5f5}}
+*{box-sizing:border-box}html{scroll-padding-top:4rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc)}
+header.bar{position:sticky;top:0;z-index:5;background:var(--kart);border-bottom:1px solid var(--lin);padding:.45rem 1rem;display:flex;gap:.4rem .8rem;align-items:center;flex-wrap:wrap}
+.achtung{color:var(--warn);font-weight:700}
+#suche{flex:1 1 12rem;min-width:9rem;padding:.35rem .55rem;border:1px solid var(--lin);border-radius:.4rem;background:var(--bg);color:var(--fg);font:inherit}
+#info{font-size:.85rem;color:var(--mut)}
+.seite{display:flex;align-items:flex-start;max-width:1300px;margin:0 auto}
+nav.toc{flex:0 0 260px;position:sticky;top:3.1rem;max-height:calc(100vh - 3.2rem);overflow:auto;padding:1rem;font-size:.88rem;border-right:1px solid var(--lin)}
+nav.toc ul,details.mobil ul{list-style:none;margin:0;padding:0}nav.toc li.t2,details.mobil li.t2{margin-top:.6rem;font-weight:650}nav.toc li.t3,details.mobil li.t3{padding-left:.8rem}
+nav.toc a,details.mobil a{text-decoration:none;display:block;padding:.08rem 0}
+details.mobil{display:none;background:var(--kart);border:1px solid var(--lin);border-radius:.4rem;padding:.3rem .8rem;margin:.6rem 0}
+main{flex:1 1 auto;min-width:0;padding:1rem 1.5rem 4rem;max-width:940px}
+h1{font-size:1.8rem;margin:.5rem 0}h2{font-size:1.45rem;margin:2.4rem 0 .6rem;border-bottom:2px solid var(--lin);padding-bottom:.2rem}
+h3{font-size:1.2rem;margin:1.8rem 0 .5rem}h4{font-size:1.02rem;margin:1.4rem 0 .3rem;padding:.35rem .6rem;background:var(--wirk);border-radius:.4rem}
+p{margin:.45rem 0}p.warnung{color:var(--warn);font-weight:700;font-size:1.1rem}
+.note,.cond{color:var(--mut);font-size:.9rem}.cond{font-style:italic}
+.wirk{font-size:.88rem;background:var(--wirk);border-radius:.3rem;padding:.15rem .5rem}
+.e{margin:.18rem 0 .18rem calc(var(--d,0)*1.15rem);padding-left:.45rem;border-left:2px solid var(--lin)}
+.e.wirk{border-left-color:var(--mut)}
+.z{display:flex;flex-wrap:wrap;gap:0 .55rem;align-items:baseline}
+.z .k{flex:0 0 8.8rem;font:.74rem ui-monospace,Menlo,monospace;color:var(--mut);text-decoration:none}
+.sp{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-right:.45rem}.z .sp{flex:0 0 8.2rem}
+.z .tx{flex:1 1 16rem;min-width:11rem}
+.s-E .sp,.s-E .tx{color:var(--E)}.s-E .tx{font-style:italic}.s-T .sp,.s-T .tx{color:var(--T)}.s-P .sp,.s-P .tx{color:var(--P)}
+.s-B .sp,.s-B .tx{color:var(--B)}.s-D .sp,.s-D .tx{color:var(--D)}.s-K .sp,.s-K .tx{color:var(--K)}
+.tag{font-size:.7rem;border:1px solid var(--lin);border-radius:.7rem;padding:0 .4rem;color:var(--mut);background:var(--wirk);font-style:normal;white-space:nowrap}
+.kn{font-weight:650;margin-top:.7rem;border-left:3px solid var(--acc)}.antwort .sp{color:var(--mut)}.bed{color:var(--mut);font-size:.88rem}.ziel{color:var(--mut);font-size:.9rem}
+code{font:.82em ui-monospace,Menlo,monospace;background:var(--wirk);padding:0 .3rem;border-radius:.25rem}
+figure{margin:.4rem 0}figure img{max-width:100%;height:auto;border-radius:.5rem;border:1px solid var(--lin)}
+.tw{overflow-x:auto;margin:.6rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--kart)}
+th,td{border:1px solid var(--lin);padding:.35rem .5rem;text-align:left;vertical-align:top}th{background:var(--wirk)}
+pre{white-space:pre-wrap;word-break:break-word;font:.8rem ui-monospace,Menlo,monospace;background:var(--kart);padding:.4rem;border-radius:.3rem}
+.unb{border:1px dashed var(--lin);padding:.2rem .8rem;border-radius:.5rem}.warn{color:var(--warn);font-size:.9rem}
+.stand{color:var(--mut);font-size:.9rem}
+.treffer{background:var(--mark)!important}.aktiv{outline:2px solid var(--acc)}
+@media (max-width:900px){header.bar{flex-wrap:nowrap;padding:.35rem .6rem}header.bar .achtung{display:none}header.bar b{font-size:.9rem;white-space:nowrap}#suche{min-width:0}nav.toc{display:none}details.mobil{display:block}main{padding:.8rem}.z .k{flex-basis:100%}.z .sp{flex-basis:auto}.e{margin-left:calc(var(--d,0)*.6rem)}}
+@media print{header.bar,nav.toc,details.mobil{display:none}main{max-width:none;padding:0}h4,.z,figure,tr{break-inside:avoid}a{color:inherit;text-decoration:none}body{font-size:11pt;background:#fff;color:#000}}
+</style></head>
+<body>
+<header class="bar"><b>Drehbuch Akt 1</b><span class="achtung">Achtung, verrät alle Lösungen.</span><input id="suche" type="search" placeholder="Suchen (Text oder Kennung) …" aria-label="Im Drehbuch suchen"><span id="info" aria-live="polite"></span></header>
+<div class="seite"><nav class="toc" aria-label="Inhalt"><ul><li class="t2"><a href="#ueberblick">Überblick: der rote Faden von Akt 1</a></li><li class="t2"><a href="#lesehilfe">So liest man das Drehbuch</a></li><li class="t2"><a href="#sprecher">Sprecher</a></li><li class="t2"><a href="#raeume">Räume</a></li><li class="t3"><a href="#raum-foyer">Foyer des Theaters</a></li><li class="t3"><a href="#raum-theater_aussen">Vor dem Mariinski-Theater</a></li><li class="t3"><a href="#raum-markt">Weihnachtsmarkt</a></li><li class="t3"><a href="#raum-buero">Theaterbüro</a></li><li class="t3"><a href="#raum-arbeitszimmer">Tschaikowskis Arbeitszimmer</a></li><li class="t3"><a href="#raum-buchladen_aussen">Vor dem Buchladen</a></li><li class="t3"><a href="#raum-buchladen">Buchladen</a></li><li class="t2"><a href="#kombi">Blätter zusammensetzen</a></li><li class="t3"><a href="#kombi-b1">Notenblatt 1 aus zwei Stücken</a></li><li class="t2"><a href="#ueberall">Überall gleich</a></li><li class="t3"><a href="#leer-allgemein">Klick ins Leere, in jedem Raum</a></li><li class="t3"><a href="#pip-warte">Pip wartet</a></li><li class="t3"><a href="#karte-drinnen">Stadtplan drinnen</a></li><li class="t3"><a href="#nuss-gemeinsam">Versteckte Nussknacker: nach dem Fund</a></li><li class="t2"><a href="#notizbuch">Notizbuch</a></li><li class="t3"><a href="#nb-gelernt">Gelernt</a></li><li class="t3"><a href="#nb-melodien">Melodien</a></li><li class="t3"><a href="#nb-instrumente">Instrumente</a></li><li class="t3"><a href="#nb-fragen">Offene Fragen</a></li><li class="t2"><a href="#gegenstaende">Gegenstände in der Tasche</a></li><li class="t3"><a href="#geg-blatt_a">📄 Halbes Notenblatt vom Markt</a></li><li class="t3"><a href="#geg-blatt_b">📃 Halbes Notenblatt aus dem Büro</a></li><li class="t3"><a href="#geg-notenblatt">📜 Notenblatt</a></li><li class="t3"><a href="#geg-schluessel">🔑 Schlüssel</a></li><li class="t3"><a href="#geg-karte">🗺️ Stadtplan</a></li><li class="t2"><a href="#karte">Stadtkarte</a></li><li class="t2"><a href="#merkzeichen">Merkzeichen</a></li><li class="t2"><a href="#unbeschrieben">Noch nicht beschrieben</a></li><li class="t2"><a href="#zahlen">Zahlen und Stand</a></li></ul></nav>
+<main>
+<details class="mobil"><summary>Inhalt</summary><ul><li class="t2"><a href="#ueberblick">Überblick: der rote Faden von Akt 1</a></li><li class="t2"><a href="#lesehilfe">So liest man das Drehbuch</a></li><li class="t2"><a href="#sprecher">Sprecher</a></li><li class="t2"><a href="#raeume">Räume</a></li><li class="t3"><a href="#raum-foyer">Foyer des Theaters</a></li><li class="t3"><a href="#raum-theater_aussen">Vor dem Mariinski-Theater</a></li><li class="t3"><a href="#raum-markt">Weihnachtsmarkt</a></li><li class="t3"><a href="#raum-buero">Theaterbüro</a></li><li class="t3"><a href="#raum-arbeitszimmer">Tschaikowskis Arbeitszimmer</a></li><li class="t3"><a href="#raum-buchladen_aussen">Vor dem Buchladen</a></li><li class="t3"><a href="#raum-buchladen">Buchladen</a></li><li class="t2"><a href="#kombi">Blätter zusammensetzen</a></li><li class="t3"><a href="#kombi-b1">Notenblatt 1 aus zwei Stücken</a></li><li class="t2"><a href="#ueberall">Überall gleich</a></li><li class="t3"><a href="#leer-allgemein">Klick ins Leere, in jedem Raum</a></li><li class="t3"><a href="#pip-warte">Pip wartet</a></li><li class="t3"><a href="#karte-drinnen">Stadtplan drinnen</a></li><li class="t3"><a href="#nuss-gemeinsam">Versteckte Nussknacker: nach dem Fund</a></li><li class="t2"><a href="#notizbuch">Notizbuch</a></li><li class="t3"><a href="#nb-gelernt">Gelernt</a></li><li class="t3"><a href="#nb-melodien">Melodien</a></li><li class="t3"><a href="#nb-instrumente">Instrumente</a></li><li class="t3"><a href="#nb-fragen">Offene Fragen</a></li><li class="t2"><a href="#gegenstaende">Gegenstände in der Tasche</a></li><li class="t3"><a href="#geg-blatt_a">📄 Halbes Notenblatt vom Markt</a></li><li class="t3"><a href="#geg-blatt_b">📃 Halbes Notenblatt aus dem Büro</a></li><li class="t3"><a href="#geg-notenblatt">📜 Notenblatt</a></li><li class="t3"><a href="#geg-schluessel">🔑 Schlüssel</a></li><li class="t3"><a href="#geg-karte">🗺️ Stadtplan</a></li><li class="t2"><a href="#karte">Stadtkarte</a></li><li class="t2"><a href="#merkzeichen">Merkzeichen</a></li><li class="t2"><a href="#unbeschrieben">Noch nicht beschrieben</a></li><li class="t2"><a href="#zahlen">Zahlen und Stand</a></li></ul></details>
+<h1 id="titel">Drehbuch: Das Nussknacker-Abenteuer, Akt 1</h1>
+<p class="warnung">Achtung, verrät alle Lösungen.</p>
+<p>Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten des Spiels (<code>raeume.js</code>). Jede gesprochene Zeile steht hier mit Sprecher und einer festen Kennung (zum Beispiel <code>MAR-stand-01</code>: Raum, Ort, laufende Nummer). Was das Kind als Antwort auswählt, steht in Anführungszeichen hinter „Das Kind“.</p>
+<p>Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.</p>
+<p class="stand">Stand der Daten: Commit e675489 vom 2026-12-15</p>
+<h2 id="ueberblick">Überblick: der rote Faden von Akt 1</h2>
+<div class="e" style="--d:0"><b>1. Anfangsszene im Foyer (geführt): </b>Tschaikowski stellt sich vor. Seine Notenblätter sind verschwunden, zuletzt hatte er sie auf dem Weihnachtsmarkt. Er gibt den Stadtplan und bittet: „Komm zu mir, sobald du etwas Neues gefunden hast“ (sein Arbeitszimmer liegt hinter dem Büro). Das Kind stolpert über Pip, Pip gibt das Notizbuch.</div>
+<div class="e" style="--d:0"><b>2. Hinaus in die Stadt: </b>Durch die Eingangstür, draußen den Stadtplan aufschlagen und zum Weihnachtsmarkt fahren.</div>
+<div class="e" style="--d:0"><b>3. Markt: </b>Unter dem Marktstand liegt ein halbes Notenblatt. Die Drehorgel spielt den Marsch (hier erfährt das Kind den Namen). Der Drehorgelspieler gibt einen Tipp zum Zahlenschloss im Büro.</div>
+<div class="e" style="--d:0"><b>4. Zehn-Uhr-Tor: </b>Beim Fund am Marktstand schlägt die Turmuhr zehn. Erst danach geht im Foyer die Tür zum Büro auf.</div>
+<div class="e" style="--d:0"><b>5. Büro: </b>Am Kalender steht das Jahr 1892; das ist die Zahl für das Schloss der Schublade, darin liegt der Schlüssel. Im Papierkorb liegt das andere halbe Notenblatt.</div>
+<div class="e" style="--d:0"><b>6. Zusammensetzen: </b>Das Kind tippt die beiden Stücke an und legt sie in die richtige Reihenfolge und richtig herum (das Stück mit dem Notenschlüssel zuerst). So entsteht das ganze Notenblatt.</div>
+<div class="e" style="--d:0"><b>7. Arbeitszimmer, die Anlaufstelle: </b>Mit dem Schlüssel geht es hinein. Das Kind zeigt Tschaikowski das ganze Blatt („Ich habe etwas gefunden!“); erst danach öffnet sich das Notenpult. Legt das Kind das Blatt vorher aufs Pult, spricht Tschaikowski es von selbst darauf an.</div>
+<div class="e" style="--d:0"><b>8. Notenpult: </b>Tschaikowski lässt das Blatt summen, spielt es vor und fragt, wie das Stück heißt.</div>
+<div class="e" style="--d:0"><b>9. Spieluhr: </b>Wer den Namen noch nicht kennt, findet ihn an der Spieluhr im Büro (Schildchen „Blumenwalzer“).</div>
+<div class="e" style="--d:0"><b>10. Lösung: </b>„Blumenwalzer“ ist richtig. Das erste von acht Blättern bleibt auf dem Pult, damit endet der Ausschnitt. Nebenbei: der Buchladen (Hoffmanns Märchen, die Musikdose), versteckte Nussknacker in jedem Raum, Pips Hilfe in drei Stufen.</div>
+<p class="note">Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte darunter, die aus den Daten entstehen.</p>
+<h2 id="lesehilfe">So liest man das Drehbuch</h2>
+<div class="e" style="--d:0"><b>Kennung:</b> Jede gesprochene Zeile hat eine feste Kennung aus Raum, Ort und Nummer, zum Beispiel <code>BUE-kalender-01</code>. Wer eine Zeile ändern lassen will, nennt die Kennung.</div>
+<div class="e" style="--d:0"><b>Gespräche</b> stehen als Baum: Unter einem Abschnitt stehen die Zeilen der Figur, darunter die Antworten, die das Kind wählen kann („Das Kind: …“), und darunter, wie es weitergeht. Steht ein Abschnitt schon an anderer Stelle, heißt es „weiter bei …“.</div>
+<div class="e" style="--d:0"><b>Bedingungen</b> stehen kursiv („Geht erst, wenn …“, „Nur zu sehen, solange …“). Ein Pfeil (→) nennt, was danach gilt: was ins Notizbuch kommt, welcher Gegenstand in die Tasche kommt, welches Merkzeichen gesetzt wird.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe:</b> Tippt das Kind auf Pip, hilft er beim ersten offenen Ort des Raums (Zusammensetzen geht vor) in bis zu drei Stufen, erst vage, dann deutlicher. Die nächste Stufe gibt es erst, wenn das Kind inzwischen etwas Neues getan hat; sonst kommt ein Satz aus „Pip wartet“. Selten führt Pip kurz in die Irre und gesteht es beim nächsten Mal.</div>
+<div class="e" style="--d:0"><b>Erinnerung:</b> Manche Orte erinnern ans Notizbuch, solange das passende Rätsel noch offen ist (die ersten drei Male immer, danach manchmal).</div>
+<div class="e" style="--d:0"><b>Randnotiz:</b> Angaben zur Darstellung (Figurengröße, große Tippflächen) sind nur technische Hinweise.</div>
+<h2 id="sprecher">Sprecher</h2>
+<div class="tw"><table><thead><tr><th>Kürzel</th><th>Sprecher</th><th>Zeilen im Drehbuch</th></tr></thead><tbody><tr><td><code>E</code></td><td>Erzählerin</td><td>87</td></tr><tr><td><code>T</code></td><td>Tschaikowski</td><td>41</td></tr><tr><td><code>P</code></td><td>Pip</td><td>93</td></tr><tr><td><code>K</code></td><td>Mäusekönig</td><td>0</td></tr><tr><td><code>B</code></td><td>Buchhändler</td><td>12</td></tr><tr><td><code>D</code></td><td>Drehorgelspieler</td><td>9</td></tr></tbody></table></div>
+<h2 id="raeume">Räume</h2>
+<p>Das Spiel beginnt in „Foyer des Theaters“. Die Räume stehen hier in der Reihenfolge, in der ein Kind sie meist betritt.</p>
+<h3 id="raum-foyer">Foyer des Theaters</h3>
+<figure><img src="drehbuch-bilder/foyer.jpg" alt="Bild: Foyer des Theaters" width="480" loading="lazy"></figure>
+<p class="note">Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,05</p>
+<p><b>Beim Betreten: </b>Solange Pip noch nicht dabei ist (während der Anfangsszene), beginnt sofort <a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a> (ohne Antippen, auch nach dem Neuladen).</p>
+<h4 id="ort-foyer-tsch_anfang">Tschaikowski · Gespräch</h4>
+<p class="note">Figur, unten in der Mitte im Bild · Kennung <code>foyer.tsch_anfang</code></p>
+<p class="cond">Nur zu sehen, solange Pip noch nicht dabei ist (während der Anfangsszene).</p>
+<div class="e note" style="--d:0">Geführte Szene: kein „Gespräch beenden“, jede Antwort führt weiter, bis die Szene endet. Wer neu lädt oder zurückgeht, beginnt sie beim nächsten Betreten neu (nach dem Stadtplan bei „Stolpern über Pip“).</div>
+<div class="e" style="--d:0"><b>Das Gespräch beginnt</b> – Wenn das Kind den Stadtplan hat: „Stolpern über Pip“. Sonst: „Das Foyer, kurz vor Weihnachten“.</div>
+<div class="e kn" id="kn-foyer-tsch_anfang-anfang" style="--d:0">Abschnitt „Das Foyer, kurz vor Weihnachten“ <code>anfang</code></div>
+<div class="e z s-E" id="z-FOY-tsch_anfang-01" style="--d:1"><a class="k" href="#z-FOY-tsch_anfang-01">FOY-tsch_anfang-01</a><span class="sp">Erzählerin</span><span class="tx">Sankt Petersburg, kurz vor Weihnachten. Im Foyer des Mariinski-Theaters ist es warm und hell.</span></div>
+<div class="e z s-E" id="z-FOY-tsch_anfang-02" style="--d:1"><a class="k" href="#z-FOY-tsch_anfang-02">FOY-tsch_anfang-02</a><span class="sp">Erzählerin</span><span class="tx">Du tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ geprobt.</span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Wer kommt denn da so eilig?“</b></div>
+<div class="e kn" id="kn-foyer-tsch_anfang-tsch" style="--d:2">Abschnitt „Tschaikowski stellt sich vor“ <code>tsch</code></div>
+<div class="e z s-T" id="z-FOY-tsch_anfang-03" style="--d:3"><a class="k" href="#z-FOY-tsch_anfang-03">FOY-tsch_anfang-03</a><span class="sp">Tschaikowski</span><span class="tx">Ah, du bist aus der Kindergruppe! Ich bin Peter Tschaikowski, der Komponist.</span></div>
+<div class="e z s-T" id="z-FOY-tsch_anfang-04" style="--d:3"><a class="k" href="#z-FOY-tsch_anfang-04">FOY-tsch_anfang-04</a><span class="sp">Tschaikowski</span><span class="tx">Ich habe die Musik zum Nussknacker geschrieben. Und jetzt ist etwas Schlimmes passiert!</span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Was ist denn passiert?“</b></div>
+<div class="e kn" id="kn-foyer-tsch_anfang-weg" style="--d:4">Abschnitt „Die Notenblätter sind verschwunden“ <code>weg</code></div>
+<div class="e z s-T" id="z-FOY-tsch_anfang-05" style="--d:5"><a class="k" href="#z-FOY-tsch_anfang-05">FOY-tsch_anfang-05</a><span class="sp">Tschaikowski</span><span class="tx">Meine Notenblätter sind verschwunden! Bald ist die Aufführung, und ohne Noten kann das Orchester nicht spielen.</span></div>
+<div class="e z s-T" id="z-FOY-tsch_anfang-06" style="--d:5"><a class="k" href="#z-FOY-tsch_anfang-06">FOY-tsch_anfang-06</a><span class="sp">Tschaikowski</span><span class="tx">Zuletzt hatte ich sie auf dem Weihnachtsmarkt. Wenn du mich fragst: Das war der Mäusekönig.</span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Kann ich Ihnen helfen?“</b></div>
+<div class="e wirk" style="--d:6">Das Kind kennt Tschaikowski: Er ist der Komponist und bittet um Hilfe. Das Kind hat den Stadtplan; draußen öffnet sich damit die Stadtkarte. Das Kind weiß, dass die Notenblätter verschwunden sind. Das Kind weiß, dass „Der Nussknacker“ ein Ballett ist. Das Kind bekommt „Stadtplan“.</div>
+<div class="e kn" id="kn-foyer-tsch_anfang-karte" style="--d:6">Abschnitt „Der Stadtplan und die Bitte“ <code>karte</code></div>
+<div class="e z s-T" id="z-FOY-tsch_anfang-07" style="--d:7"><a class="k" href="#z-FOY-tsch_anfang-07">FOY-tsch_anfang-07</a><span class="sp">Tschaikowski</span><span class="tx">Das wäre wunderbar! Fang auf dem Weihnachtsmarkt an. Hier ist ein Stadtplan, damit du dich in Sankt Petersburg nicht verirrst.</span></div>
+<div class="e z s-T" id="z-FOY-tsch_anfang-08" style="--d:7"><a class="k" href="#z-FOY-tsch_anfang-08">FOY-tsch_anfang-08</a><span class="sp">Tschaikowski</span><span class="tx">Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimmer ist gleich hinter dem Büro.</span></div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Warum der Mäusekönig?“</b></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Der Mäusekönig?“ (<a href="#kn-foyer-tsch_anfang-koenig">steht unten</a>)</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Bis bald!“</b></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Stolpern über Pip“ (<a href="#kn-foyer-tsch_anfang-stolpern">steht unten</a>)</div>
+<div class="e kn" id="kn-foyer-tsch_anfang-stolpern" style="--d:0">Abschnitt „Stolpern über Pip“ <code>stolpern</code></div>
+<div class="e z s-E" id="z-FOY-tsch_anfang-09" style="--d:1"><a class="k" href="#z-FOY-tsch_anfang-09">FOY-tsch_anfang-09</a><span class="sp">Erzählerin</span><span class="tx">Tschaikowski eilt zur Probe. Du drehst dich um und stolperst fast über etwas Kleines, Graues.</span></div>
+<div class="e z s-P" id="z-FOY-tsch_anfang-10" style="--d:1"><a class="k" href="#z-FOY-tsch_anfang-10">FOY-tsch_anfang-10</a><span class="sp">Pip</span><span class="tx">Hoppla! Vorsicht, hier unten wohne ich!</span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Eine Maus!“</b></div>
+<div class="e kn" id="kn-foyer-tsch_anfang-pip" style="--d:2">Abschnitt „Pip stellt sich vor“ <code>pip</code></div>
+<div class="e z s-P" id="z-FOY-tsch_anfang-11" style="--d:3"><a class="k" href="#z-FOY-tsch_anfang-11">FOY-tsch_anfang-11</a><span class="sp">Pip</span><span class="tx">Ich bin Pip, die Theatermaus. Ich habe alles gehört, und ich helfe dir suchen!</span></div>
+<div class="e z s-P" id="z-FOY-tsch_anfang-12" style="--d:3"><a class="k" href="#z-FOY-tsch_anfang-12">FOY-tsch_anfang-12</a><span class="sp">Pip</span><span class="tx">Nach jeder Vorstellung finde ich Krümel von den Gästen. Davon wird meine ganze Familie satt!</span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Erzähl mir von deiner Familie!“</b></div>
+<div class="e kn" id="kn-foyer-tsch_anfang-reste" style="--d:4">Abschnitt „Pips Familie“ <code>reste</code></div>
+<div class="e z s-P" id="z-FOY-tsch_anfang-13" style="--d:5"><a class="k" href="#z-FOY-tsch_anfang-13">FOY-tsch_anfang-13</a><span class="sp">Pip</span><span class="tx">Wir sind elf Mäuse und wohnen unter der Bühne. Meine Oma schläft in einem alten Ballettschuh.</span></div>
+<div class="e z s-P" id="z-FOY-tsch_anfang-14" style="--d:5"><a class="k" href="#z-FOY-tsch_anfang-14">FOY-tsch_anfang-14</a><span class="sp">Pip</span><span class="tx">Wird das Ballett ein Erfolg, kommen viele Gäste. Und viele Gäste machen viele Krümel!</span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Dann suchen wir zusammen!“</b></div>
+<div class="e kn" id="kn-foyer-tsch_anfang-notiz" style="--d:6">Abschnitt „Das Notizbuch“ <code>notiz</code></div>
+<div class="e z s-P" id="z-FOY-tsch_anfang-15" style="--d:7"><a class="k" href="#z-FOY-tsch_anfang-15">FOY-tsch_anfang-15</a><span class="sp">Pip</span><span class="tx">Hier ist dein Notizbuch. Schreib dir alles auf, dann vergisst du nichts.</span></div>
+<div class="e z s-P" id="z-FOY-tsch_anfang-16" style="--d:7"><a class="k" href="#z-FOY-tsch_anfang-16">FOY-tsch_anfang-16</a><span class="sp">Pip</span><span class="tx">Komm, wir schauen uns um!</span></div>
+<div class="e wirk" style="--d:7">Notizbuch: „Worum es geht“ wird eingetragen (Grundwissen).</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Los geht’s!“</b></div>
+<div class="e wirk" style="--d:8">Pip ist dabei: Die Anfangsszene ist vorbei. Das Notizbuch ist da (Pip hat es überreicht).</div>
+<div class="e ziel" style="--d:8">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Gern, Pip!“</b></div>
+<div class="e ziel" style="--d:4">→ weiter bei „Das Notizbuch“ (<a href="#kn-foyer-tsch_anfang-notiz">steht oben</a>)</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Entschuldigung!“</b></div>
+<div class="e ziel" style="--d:2">→ weiter bei „Pip stellt sich vor“ (<a href="#kn-foyer-tsch_anfang-pip">steht oben</a>)</div>
+<div class="e kn" id="kn-foyer-tsch_anfang-koenig" style="--d:0">Abschnitt „Der Mäusekönig?“ <code>koenig</code></div>
+<div class="e z s-T" id="z-FOY-tsch_anfang-17" style="--d:1"><a class="k" href="#z-FOY-tsch_anfang-17">FOY-tsch_anfang-17</a><span class="sp">Tschaikowski</span><span class="tx">In der Geschichte vom Nussknacker will der Mäusekönig immer etwas haben, mal Zuckerwerk, mal Marzipan.</span></div>
+<div class="e z s-T" id="z-FOY-tsch_anfang-18" style="--d:1"><a class="k" href="#z-FOY-tsch_anfang-18">FOY-tsch_anfang-18</a><span class="sp">Tschaikowski</span><span class="tx">Warum also nicht meine Noten? Nun ja, vielleicht ist er auch unschuldig.</span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Bis bald!“</b></div>
+<div class="e ziel" style="--d:2">→ weiter bei „Stolpern über Pip“ (<a href="#kn-foyer-tsch_anfang-stolpern">steht oben</a>)</div>
+<h4 id="ort-foyer-eingangstuer">Eingangstür · Ausgang</h4>
+<p class="note">Links im Bild · Kennung <code>foyer.eingangstuer</code></p>
+<div class="e cond" style="--d:0">Geht erst, wenn Pip dabei ist (nach der Anfangsszene). Vorher:</div>
+<div class="e z s-E" id="z-FOY-eingangstuer-01" style="--d:1"><a class="k" href="#z-FOY-eingangstuer-01">FOY-eingangstuer-01</a><span class="sp">Erzählerin</span><span class="tx">Halt! Hier im Foyer wartet noch jemand auf dich. <span class="tag">gesperrt</span></span></div>
+<div class="e" style="--d:0"><b>Führt nach </b><a href="#raum-theater_aussen">Vor dem Mariinski-Theater</a>.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-FOY-eingangstuer-02" style="--d:1"><a class="k" href="#z-FOY-eingangstuer-02">FOY-eingangstuer-02</a><span class="sp">Pip</span><span class="tx">Die Notenblätter liegen bestimmt nicht alle hier im Foyer. <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-FOY-eingangstuer-03" style="--d:1"><a class="k" href="#z-FOY-eingangstuer-03">FOY-eingangstuer-03</a><span class="sp">Pip</span><span class="tx">Mit dem Stadtplan kommen wir in die Stadt. Aber erst müssen wir hinaus. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-FOY-eingangstuer-04" style="--d:1"><a class="k" href="#z-FOY-eingangstuer-04">FOY-eingangstuer-04</a><span class="sp">Pip</span><span class="tx">Tschaikowski war zuletzt auf dem Weihnachtsmarkt. Geh links durch die Eingangstür hinaus. <span class="tag">Stufe 3</span></span></div>
+<h4 id="ort-foyer-garderobe">Garderobe · Ansehen</h4>
+<p class="note">Links im Bild · Kennung <code>foyer.garderobe</code></p>
+<p class="cond">Nur zu sehen, solange Pip dabei ist (nach der Anfangsszene).</p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-FOY-garderobe-01" style="--d:1"><a class="k" href="#z-FOY-garderobe-01">FOY-garderobe-01</a><span class="sp">Erzählerin</span><span class="tx">Am Garderobentresen geben die Gäste im Winter ihre dicken Mäntel ab.</span></div>
+<div class="e z s-E" id="z-FOY-garderobe-02" style="--d:1"><a class="k" href="#z-FOY-garderobe-02">FOY-garderobe-02</a><span class="sp">Erzählerin</span><span class="tx">Auf dem Tresen steht eine kleine Glocke. Ding!</span></div>
+<div class="e wirk" style="--d:1">Notizbuch: „Die Garderobe“ wird eingetragen (<a href="#nb-garderobe">Zusatzwissen</a>).</div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-FOY-garderobe-03" style="--d:1"><a class="k" href="#z-FOY-garderobe-03">FOY-garderobe-03</a><span class="sp">Erzählerin</span><span class="tx">Ding! Die Glocke klingt hell durch das Foyer.</span></div>
+<div class="e z s-E" id="z-FOY-garderobe-04" style="--d:1"><a class="k" href="#z-FOY-garderobe-04">FOY-garderobe-04</a><span class="sp">Erzählerin</span><span class="tx">An den Haken hängt gerade kein einziger Mantel.</span></div>
+<h4 id="ort-foyer-hausplan">Hausplan · Ansehen</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>foyer.hausplan</code></p>
+<p class="cond">Nur zu sehen, solange Pip dabei ist (nach der Anfangsszene).</p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-FOY-hausplan-01" style="--d:1"><a class="k" href="#z-FOY-hausplan-01">FOY-hausplan-01</a><span class="sp">Erzählerin</span><span class="tx">Eine Skizze des Hauses, in einen Rahmen gehängt.</span></div>
+<div class="e z s-P" id="z-FOY-hausplan-02" style="--d:1"><a class="k" href="#z-FOY-hausplan-02">FOY-hausplan-02</a><span class="sp">Pip</span><span class="tx">Siehst du die vielen Räume? Nicht alle kennen wir schon. Das Theater ist größer, als es von außen aussieht.</span></div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-FOY-hausplan-03" style="--d:1"><a class="k" href="#z-FOY-hausplan-03">FOY-hausplan-03</a><span class="sp">Erzählerin</span><span class="tx">Zimmer neben Zimmer: Der Plan sieht aus wie ein Labyrinth.</span></div>
+<div class="e z s-P" id="z-FOY-hausplan-04" style="--d:1"><a class="k" href="#z-FOY-hausplan-04">FOY-hausplan-04</a><span class="sp">Pip</span><span class="tx">Auf dem Plan finde ich jeden Weg, nur den zum Käse nicht.</span></div>
+<h4 id="ort-foyer-buerotuer">Tür zum Büro · Ausgang</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>foyer.buerotuer</code></p>
+<div class="e cond" style="--d:0">Geht erst, wenn Pip dabei ist (nach der Anfangsszene) und die Turmuhr zehn geschlagen hat. Vorher:</div>
+<div class="e z s-E" id="z-FOY-buerotuer-01" style="--d:1"><a class="k" href="#z-FOY-buerotuer-01">FOY-buerotuer-01</a><span class="sp">Erzählerin</span><span class="tx">Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr. <span class="tag">gesperrt</span></span></div>
+<div class="e" style="--d:0"><b>Führt nach </b><a href="#raum-buero">Theaterbüro</a>.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-FOY-buerotuer-02" style="--d:1"><a class="k" href="#z-FOY-buerotuer-02">FOY-buerotuer-02</a><span class="sp">Pip</span><span class="tx">Im Theater gibt es mehr als dieses Foyer. <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-FOY-buerotuer-03" style="--d:1"><a class="k" href="#z-FOY-buerotuer-03">FOY-buerotuer-03</a><span class="sp">Pip</span><span class="tx">Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-FOY-buerotuer-04" style="--d:1"><a class="k" href="#z-FOY-buerotuer-04">FOY-buerotuer-04</a><span class="sp">Pip</span><span class="tx">Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Weihnachtsmarkt. <span class="tag">Stufe 3</span></span></div>
+<h4 id="ort-foyer-probensaal">Rundbogentür · Ansehen</h4>
+<p class="note">Rechts im Bild · Kennung <code>foyer.probensaal</code></p>
+<p class="cond">Nur zu sehen, solange Pip dabei ist (nach der Anfangsszene).</p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-FOY-probensaal-01" style="--d:1"><a class="k" href="#z-FOY-probensaal-01">FOY-probensaal-01</a><span class="sp">Erzählerin</span><span class="tx">Über der Rundbogentür hängen zwei Ballettschuhe. Die Tür ist verschlossen.</span></div>
+<div class="e z s-P" id="z-FOY-probensaal-02" style="--d:1"><a class="k" href="#z-FOY-probensaal-02">FOY-probensaal-02</a><span class="sp">Pip</span><span class="tx">Da drin probt gerade das Ballett. Heute ohne dich, du hast Wichtigeres zu tun!</span></div>
+<div class="e wirk" style="--d:1">Notizbuch: „Spitzenschuhe“ wird eingetragen (<a href="#nb-spitzenschuhe">Zusatzwissen</a>).</div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-FOY-probensaal-03" style="--d:1"><a class="k" href="#z-FOY-probensaal-03">FOY-probensaal-03</a><span class="sp">Erzählerin</span><span class="tx">Die Tür bleibt zu. Leise klingt Klaviermusik hindurch.</span></div>
+<div class="e z s-P" id="z-FOY-probensaal-04" style="--d:1"><a class="k" href="#z-FOY-probensaal-04">FOY-probensaal-04</a><span class="sp">Pip</span><span class="tx">Noch ist es nicht Zeit für den Probensaal.</span></div>
+<h4 id="ort-foyer-buehne">Schmale Tür · Ansehen</h4>
+<p class="note">Rechts im Bild · Kennung <code>foyer.buehne</code></p>
+<p class="cond">Nur zu sehen, solange Pip dabei ist (nach der Anfangsszene).</p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-FOY-buehne-01" style="--d:1"><a class="k" href="#z-FOY-buehne-01">FOY-buehne-01</a><span class="sp">Erzählerin</span><span class="tx">Die schmale Tür in der Seitenwand führt zur Bühne. Sie ist verschlossen.</span></div>
+<div class="e z s-P" id="z-FOY-buehne-02" style="--d:1"><a class="k" href="#z-FOY-buehne-02">FOY-buehne-02</a><span class="sp">Pip</span><span class="tx">Dahinter wird gebaut und gemalt, bevor der Vorhang aufgeht.</span></div>
+<div class="e wirk" style="--d:1">Notizbuch: „Hinter der Bühne“ wird eingetragen (<a href="#nb-buehne">Zusatzwissen</a>).</div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-FOY-buehne-03" style="--d:1"><a class="k" href="#z-FOY-buehne-03">FOY-buehne-03</a><span class="sp">Erzählerin</span><span class="tx">Von der Bühne dringt ein dumpfes Hämmern herüber.</span></div>
+<div class="e z s-P" id="z-FOY-buehne-04" style="--d:1"><a class="k" href="#z-FOY-buehne-04">FOY-buehne-04</a><span class="sp">Pip</span><span class="tx">Die schmale Tür geht heute nicht auf.</span></div>
+<h4 id="ort-foyer-nuss">Versteckter Nussknacker</h4>
+<p class="note">Oben rechts im Bild · Kennung <code>foyer.nuss</code></p>
+<p class="cond">Nur zu sehen, solange Pip dabei ist (nach der Anfangsszene).</p>
+<div class="e" style="--d:0"><b>Beim ersten Fund:</b> Er schenkt das Instrument „Triangel“; das Notizbuch zeigt dann die Sammlung. Der Fund zählt im Notizbuch („Nussknacker n von 7“).</div>
+<div class="e z s-E" id="z-FOY-nuss-01" style="--d:1"><a class="k" href="#z-FOY-nuss-01">FOY-nuss-01</a><span class="sp">Erzählerin</span><span class="tx">Hoch über der Rundbogentür steht ein winziger Nussknacker. In der Hand hält er eine Triangel.</span></div>
+<div class="e z s-E" id="z-FOY-nuss-02" style="--d:1"><a class="k" href="#z-FOY-nuss-02">FOY-nuss-02</a><span class="sp">Erzählerin</span><span class="tx">Ting! Er schenkt sie dir für deine Sammlung.</span></div>
+<div class="e note" style="--d:0">Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker (<a href="#nuss-gemeinsam">siehe „Überall gleich“</a>).</div>
+<h4 id="ort-foyer-zuschauerraum">Blaue Tür · Ansehen</h4>
+<p class="note">Rechts im Bild · Kennung <code>foyer.zuschauerraum</code></p>
+<p class="cond">Nur zu sehen, solange Pip dabei ist (nach der Anfangsszene).</p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-FOY-zuschauerraum-01" style="--d:1"><a class="k" href="#z-FOY-zuschauerraum-01">FOY-zuschauerraum-01</a><span class="sp">Erzählerin</span><span class="tx">Die blaugoldene Doppeltür öffnet erst zur Vorstellung.</span></div>
+<div class="e z s-P" id="z-FOY-zuschauerraum-02" style="--d:1"><a class="k" href="#z-FOY-zuschauerraum-02">FOY-zuschauerraum-02</a><span class="sp">Pip</span><span class="tx">Dahinter sitzen abends die Gäste.</span></div>
+<div class="e wirk" style="--d:1">Notizbuch: „Der Orchestergraben“ wird eingetragen (<a href="#nb-orchestergraben">Zusatzwissen</a>).</div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-FOY-zuschauerraum-03" style="--d:1"><a class="k" href="#z-FOY-zuschauerraum-03">FOY-zuschauerraum-03</a><span class="sp">Erzählerin</span><span class="tx">Die blauen Flügel der Tür glänzen golden im Licht des Kronleuchters.</span></div>
+<div class="e z s-P" id="z-FOY-zuschauerraum-04" style="--d:1"><a class="k" href="#z-FOY-zuschauerraum-04">FOY-zuschauerraum-04</a><span class="sp">Pip</span><span class="tx">Bis zur Vorstellung bleibt diese Tür zu.</span></div>
+<h4 id="leer-foyer">Klick ins Leere in diesem Raum</h4>
+<p class="note">Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist.</p>
+<div class="e z s-E" id="z-LEER-FOY-01" style="--d:0"><a class="k" href="#z-LEER-FOY-01">LEER-FOY-01</a><span class="sp">Erzählerin</span><span class="tx">Über dir funkelt der Kronleuchter.</span></div>
+<div class="e z s-P" id="z-LEER-FOY-02" style="--d:0"><a class="k" href="#z-LEER-FOY-02">LEER-FOY-02</a><span class="sp">Pip</span><span class="tx">Im Theater flüstert man. Ich flüstere sogar beim Niesen.</span></div>
+<div class="e z s-E" id="z-LEER-FOY-03" style="--d:0"><a class="k" href="#z-LEER-FOY-03">LEER-FOY-03</a><span class="sp">Erzählerin</span><span class="tx">Der rote Teppich ist ganz weich.</span></div>
+<div class="e z s-E" id="z-LEER-FOY-04" style="--d:0"><a class="k" href="#z-LEER-FOY-04">LEER-FOY-04</a><span class="sp">Erzählerin</span><span class="tx">Deine Schritte hallen leise durch das Foyer.</span></div>
+<div class="e z s-P" id="z-LEER-FOY-05" style="--d:0"><a class="k" href="#z-LEER-FOY-05">LEER-FOY-05</a><span class="sp">Pip</span><span class="tx">Hier habe ich mal einen ganzen Keks gefunden. Heute leider nicht.</span></div>
+<h3 id="raum-theater_aussen">Vor dem Mariinski-Theater</h3>
+<figure><img src="drehbuch-bilder/aussen-theater.jpg" alt="Bild: Vor dem Mariinski-Theater" width="480" loading="lazy"></figure>
+<p class="note">Entwurf · mit Schneefall · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 0,95</p>
+<h4 id="ort-theater_aussen-plakat">Plakat · Ansehen</h4>
+<p class="note">Rechts im Bild · Kennung <code>theater_aussen.plakat</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-THA-plakat-01" style="--d:1"><a class="k" href="#z-THA-plakat-01">THA-plakat-01</a><span class="sp">Erzählerin</span><span class="tx">Ein großes Plakat zeigt eine Tänzerin im weißen Tutu, die auf den Zehenspitzen tanzt.</span></div>
+<div class="e z s-P" id="z-THA-plakat-02" style="--d:1"><a class="k" href="#z-THA-plakat-02">THA-plakat-02</a><span class="sp">Pip</span><span class="tx">Mein Zuhause, das Mariinski-Theater! Es wurde 1860 eröffnet. Bald wird hier der Nussknacker zum ersten Mal getanzt.</span></div>
+<div class="e wirk" style="--d:1">Notizbuch: „Das Mariinski-Theater“ wird eingetragen (<a href="#nb-mariinski">Grundwissen</a>).</div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-THA-plakat-03" style="--d:1"><a class="k" href="#z-THA-plakat-03">THA-plakat-03</a><span class="sp">Erzählerin</span><span class="tx">Die Tänzerin auf dem Plakat balanciert auf den Zehenspitzen.</span></div>
+<div class="e z s-E" id="z-THA-plakat-04" style="--d:1"><a class="k" href="#z-THA-plakat-04">THA-plakat-04</a><span class="sp">Erzählerin</span><span class="tx">Schnee fällt auf die Laternen vor dem Theater.</span></div>
+<h4 id="ort-theater_aussen-tuer">Tür zum Theater · Ausgang</h4>
+<p class="note">Rechts im Bild · Kennung <code>theater_aussen.tuer</code></p>
+<div class="e" style="--d:0"><b>Führt nach </b><a href="#raum-foyer">Foyer des Theaters</a>.</div>
+<h4 id="ort-theater_aussen-nuss">Versteckter Nussknacker</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>theater_aussen.nuss</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Fund:</b> Er gibt den Tipp „Menschen fragen“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 7“).</div>
+<div class="e z s-E" id="z-THA-nuss-01" style="--d:1"><a class="k" href="#z-THA-nuss-01">THA-nuss-01</a><span class="sp">Erzählerin</span><span class="tx">Auf einer Stufe der Treppe steht ein winziger Nussknacker.</span></div>
+<div class="e z s-P" id="z-THA-nuss-02" style="--d:1"><a class="k" href="#z-THA-nuss-02">THA-nuss-02</a><span class="sp">Pip</span><span class="tx">Er gibt dir einen Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.</span></div>
+<div class="e note" style="--d:0">Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker (<a href="#nuss-gemeinsam">siehe „Überall gleich“</a>).</div>
+<h4 id="ort-theater_aussen-strasse">Zurück in die Stadt · Ausgang</h4>
+<p class="note">Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung <code>theater_aussen.strasse</code></p>
+<div class="e cond" style="--d:0">Geht erst, wenn das Kind den Stadtplan hat. Vorher:</div>
+<div class="e z s-E" id="z-THA-strasse-01" style="--d:1"><a class="k" href="#z-THA-strasse-01">THA-strasse-01</a><span class="sp">Erzählerin</span><span class="tx">Ohne Stadtplan verläufst du dich in der großen Stadt. <span class="tag">gesperrt</span></span></div>
+<div class="e" style="--d:0"><b>Öffnet die Stadtkarte</b> (alle Stationen; ein Tipp auf eine Station fährt dorthin). Der Stadtplan in der Leiste tut hier dasselbe.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-THA-strasse-02" style="--d:1"><a class="k" href="#z-THA-strasse-02">THA-strasse-02</a><span class="sp">Pip</span><span class="tx">Das Theater ist groß, aber die Stadt ist noch größer. <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-THA-strasse-03" style="--d:1"><a class="k" href="#z-THA-strasse-03">THA-strasse-03</a><span class="sp">Pip</span><span class="tx">Mit dem Stadtplan kommen wir überall hin. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-THA-strasse-04" style="--d:1"><a class="k" href="#z-THA-strasse-04">THA-strasse-04</a><span class="sp">Pip</span><span class="tx">Tipp links auf die Straße, dann öffnet sich der Stadtplan. <span class="tag">Stufe 3</span></span></div>
+<h4 id="leer-theater_aussen">Klick ins Leere in diesem Raum</h4>
+<p class="note">Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist.</p>
+<div class="e z s-E" id="z-LEER-THA-01" style="--d:0"><a class="k" href="#z-LEER-THA-01">LEER-THA-01</a><span class="sp">Erzählerin</span><span class="tx">Die Laternen werfen gelbes Licht auf den Schnee.</span></div>
+<div class="e z s-P" id="z-LEER-THA-02" style="--d:0"><a class="k" href="#z-LEER-THA-02">LEER-THA-02</a><span class="sp">Pip</span><span class="tx">Brr, ist das kalt! Meine Pfoten frieren.</span></div>
+<div class="e z s-E" id="z-LEER-THA-03" style="--d:0"><a class="k" href="#z-LEER-THA-03">LEER-THA-03</a><span class="sp">Erzählerin</span><span class="tx">Eine Kutsche rattert über das Pflaster.</span></div>
+<div class="e z s-P" id="z-LEER-THA-04" style="--d:0"><a class="k" href="#z-LEER-THA-04">LEER-THA-04</a><span class="sp">Pip</span><span class="tx">Ich baue mir eine Schneemaus. Na ja, eine sehr kleine.</span></div>
+<h3 id="raum-markt">Weihnachtsmarkt</h3>
+<figure><img src="drehbuch-bilder/markt.jpg" alt="Bild: Weihnachtsmarkt" width="480" loading="lazy"></figure>
+<p class="note">Entwurf · mit Schneefall · auf der Karte: Weihnachtsmarkt · Randnotiz: Figurengröße in diesem Bild Faktor 1,1</p>
+<h4 id="ort-markt-hebel">Nussknacker · Ansehen</h4>
+<p class="note">Rechts im Bild · Kennung <code>markt.hebel</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-MAR-hebel-01" style="--d:1"><a class="k" href="#z-MAR-hebel-01">MAR-hebel-01</a><span class="sp">Erzählerin</span><span class="tx">Neben einem Stand steht ein großer, geschnitzter Nussknacker. Du drückst den Hebel in seinem Rücken. Knack!</span></div>
+<div class="e z s-P" id="z-MAR-hebel-02" style="--d:1"><a class="k" href="#z-MAR-hebel-02">MAR-hebel-02</a><span class="sp">Pip</span><span class="tx">Huch! Mit dem lege ich mich lieber nicht an. Der knackt sogar Mäuse!</span></div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-MAR-hebel-03" style="--d:1"><a class="k" href="#z-MAR-hebel-03">MAR-hebel-03</a><span class="sp">Erzählerin</span><span class="tx">Knack! Der Nussknacker beißt auf eine Nuss, die gar nicht da ist.</span></div>
+<div class="e z s-E" id="z-MAR-hebel-04" style="--d:1"><a class="k" href="#z-MAR-hebel-04">MAR-hebel-04</a><span class="sp">Erzählerin</span><span class="tx">Der Nussknacker schaut grimmig. Das gehört zu seinem Beruf.</span></div>
+<h4 id="ort-markt-stand">Marktstand · Fundstelle</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>markt.stand</code></p>
+<div class="e" style="--d:0"><b>Beim Fund</b> (nur einmal; danach ist hier nichts mehr):</div>
+<div class="e z s-E" id="z-MAR-stand-01" style="--d:1"><a class="k" href="#z-MAR-stand-01">MAR-stand-01</a><span class="sp">Erzählerin</span><span class="tx">Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.</span></div>
+<div class="e z s-P" id="z-MAR-stand-02" style="--d:1"><a class="k" href="#z-MAR-stand-02">MAR-stand-02</a><span class="sp">Pip</span><span class="tx">Das war bestimmt der Mäusekönig! Heb es gut auf, jedes Stück zählt.</span></div>
+<div class="e z s-E" id="z-MAR-stand-03" style="--d:1"><a class="k" href="#z-MAR-stand-03">MAR-stand-03</a><span class="sp">Erzählerin</span><span class="tx">Irgendwo schlägt die Turmuhr zehn.</span></div>
+<div class="e z s-P" id="z-MAR-stand-04" style="--d:1"><a class="k" href="#z-MAR-stand-04">MAR-stand-04</a><span class="sp">Pip</span><span class="tx">Zehn Uhr! Jetzt ist das Büro im Theater offen.</span></div>
+<div class="e wirk" style="--d:0">Das Kind bekommt „Halbes Notenblatt vom Markt“. Merkzeichen: Die Turmuhr hat zehn geschlagen (beim Fund am Marktstand). Erst jetzt geht die Tür vom Foyer ins Büro auf (Zehn-Uhr-Tor).</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-MAR-stand-05" style="--d:1"><a class="k" href="#z-MAR-stand-05">MAR-stand-05</a><span class="sp">Pip</span><span class="tx">Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf? <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-MAR-stand-06" style="--d:1"><a class="k" href="#z-MAR-stand-06">MAR-stand-06</a><span class="sp">Pip</span><span class="tx">Unter einem der Stände liegt etwas, das nicht dorthin gehört. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-MAR-stand-07" style="--d:1"><a class="k" href="#z-MAR-stand-07">MAR-stand-07</a><span class="sp">Pip</span><span class="tx">Der Drehorgelspieler sieht den ganzen Tag, was auf dem Markt passiert. Frag ihn doch mal! <span class="tag">Stufe 3</span></span></div>
+<h4 id="ort-markt-drehorgel">Drehorgel · Hören</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>markt.drehorgel</code></p>
+<div class="e" style="--d:0"><b>Es erklingt </b>„Marsch“ (Orchesterfassung, Datei marsch-orchester-1-16.mp3). Das Kind kann so oft hören, wie es will.</div>
+<div class="e" style="--d:0"><b>Nur beim ersten Hören dieser Melodie</b> (gleich an welchem Ort):</div>
+<div class="e z s-E" id="z-MAR-drehorgel-01" style="--d:1"><a class="k" href="#z-MAR-drehorgel-01">MAR-drehorgel-01</a><span class="sp">Erzählerin</span><span class="tx">Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.</span></div>
+<div class="e z s-D" id="z-MAR-drehorgel-02" style="--d:1"><a class="k" href="#z-MAR-drehorgel-02">MAR-drehorgel-02</a><span class="sp">Drehorgelspieler</span><span class="tx">Das ist der Marsch aus dem neuen Ballett! Schreib dir die Noten ruhig auf.</span></div>
+<div class="e wirk" style="--d:1">Die Melodie kommt ins Notizbuch („Eine Melodie vom Weihnachtsmarkt“, mit Noten). Hier erfährt das Kind den Namen „Marsch“: Ab jetzt steht er im Notizbuch und als Antwort am Notenpult.</div>
+<h4 id="ort-markt-spieler">Drehorgelspieler · Gespräch</h4>
+<p class="note">Figur, unten links im Bild · Kennung <code>markt.spieler</code></p>
+<div class="e" style="--d:0"><b>Das Gespräch beginnt</b> – Immer: „Begrüßung“.</div>
+<div class="e kn" id="kn-markt-spieler-hallo" style="--d:0">Abschnitt „Begrüßung“ <code>hallo</code></div>
+<div class="e z s-D" id="z-MAR-spieler-01" style="--d:1"><a class="k" href="#z-MAR-spieler-01">MAR-spieler-01</a><span class="sp">Drehorgelspieler</span><span class="tx">Guten Tag! Kalt heute, was? Da helfen nur Musik und gebrannte Mandeln.</span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Spielen Sie etwas?“</b></div>
+<div class="e kn" id="kn-markt-spieler-spielen" style="--d:2">Abschnitt „Die Melodie der Drehorgel“ <code>spielen</code></div>
+<div class="e z s-D" id="z-MAR-spieler-02" style="--d:3"><a class="k" href="#z-MAR-spieler-02">MAR-spieler-02</a><span class="sp">Drehorgelspieler</span><span class="tx">Dreh ruhig selbst an der Kurbel! Die Melodie stammt aus dem neuen Ballett.</span></div>
+<div class="e z s-D" id="z-MAR-spieler-03" style="--d:3"><a class="k" href="#z-MAR-spieler-03">MAR-spieler-03</a><span class="sp">Drehorgelspieler</span><span class="tx">Im Frühjahr hat man sie schon im Konzert gespielt. Jetzt summt sie die halbe Stadt.</span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Haben Sie hier Papier gesehen?“</b></div>
+<div class="e kn" id="kn-markt-spieler-blatt" style="--d:2">Abschnitt „Das Blatt Papier“ <code>blatt</code></div>
+<div class="e z s-D" id="z-MAR-spieler-04" style="--d:3"><a class="k" href="#z-MAR-spieler-04">MAR-spieler-04</a><span class="sp">Drehorgelspieler</span><span class="tx">Papier? Heute Morgen flog ein Blatt über den Platz.</span></div>
+<div class="e z s-D" id="z-MAR-spieler-05" style="--d:3"><a class="k" href="#z-MAR-spieler-05">MAR-spieler-05</a><span class="sp">Drehorgelspieler</span><span class="tx">Es blieb bei einem Stand mit Laternen hängen.</span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Kennen Sie jemanden vom Theater?“</b></div>
+<div class="e kn" id="kn-markt-spieler-gehilfe" style="--d:2">Abschnitt „Tschaikowskis Gehilfe (Tipp zum Schloss)“ <code>gehilfe</code></div>
+<div class="e z s-D" id="z-MAR-spieler-06" style="--d:3"><a class="k" href="#z-MAR-spieler-06">MAR-spieler-06</a><span class="sp">Drehorgelspieler</span><span class="tx">Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.</span></div>
+<div class="e z s-D" id="z-MAR-spieler-07" style="--d:3"><a class="k" href="#z-MAR-spieler-07">MAR-spieler-07</a><span class="sp">Drehorgelspieler</span><span class="tx">Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.</span></div>
+<div class="e wirk" style="--d:3">Notizbuch: „Die Zahlen des Gehilfen“ wird eingetragen (Tipp).</div>
+<div class="e note" style="--d:3">Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:</div>
+<div class="e z s-D" id="z-MAR-spieler-08" style="--d:4"><a class="k" href="#z-MAR-spieler-08">MAR-spieler-08</a><span class="sp">Drehorgelspieler</span><span class="tx">Den Gehilfen? Von dem habe ich dir schon erzählt. Steht bestimmt in deinem Notizbuch! <span class="tag">Wiederholung</span></span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Danke für den Tipp!“</b></div>
+<div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Frohe Weihnachten!“</b></div>
+<div class="e ziel" style="--d:2">→ Ende des Gesprächs</div>
+<h4 id="ort-markt-nuss">Versteckter Nussknacker</h4>
+<p class="note">Links im Bild · Kennung <code>markt.nuss</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Fund:</b> Er verrät Zusatzwissen „Der Dresdner Striezelmarkt“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 7“).</div>
+<div class="e z s-E" id="z-MAR-nuss-01" style="--d:1"><a class="k" href="#z-MAR-nuss-01">MAR-nuss-01</a><span class="sp">Erzählerin</span><span class="tx">In der Auslage eines kleinen Standes steht, zwischen den Waren, ein winziger Nussknacker.</span></div>
+<div class="e z s-P" id="z-MAR-nuss-02" style="--d:1"><a class="k" href="#z-MAR-nuss-02">MAR-nuss-02</a><span class="sp">Pip</span><span class="tx">Er flüstert: Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt.</span></div>
+<div class="e note" style="--d:0">Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker (<a href="#nuss-gemeinsam">siehe „Überall gleich“</a>).</div>
+<h4 id="ort-markt-wegweiser">Wegweiser · Ausgang</h4>
+<p class="note">Oben in der Mitte im Bild · Randnotiz: große Tippfläche aus vier Rechtecken · Kennung <code>markt.wegweiser</code></p>
+<div class="e cond" style="--d:0">Geht erst, wenn das Kind den Stadtplan hat. Vorher:</div>
+<div class="e z s-E" id="z-MAR-wegweiser-01" style="--d:1"><a class="k" href="#z-MAR-wegweiser-01">MAR-wegweiser-01</a><span class="sp">Erzählerin</span><span class="tx">Ohne Stadtplan verläufst du dich in der großen Stadt. <span class="tag">gesperrt</span></span></div>
+<div class="e" style="--d:0"><b>Öffnet die Stadtkarte</b> (alle Stationen; ein Tipp auf eine Station fährt dorthin). Der Stadtplan in der Leiste tut hier dasselbe.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-MAR-wegweiser-02" style="--d:1"><a class="k" href="#z-MAR-wegweiser-02">MAR-wegweiser-02</a><span class="sp">Pip</span><span class="tx">Der Markt ist schön, aber hier finden wir nicht alles. <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-MAR-wegweiser-03" style="--d:1"><a class="k" href="#z-MAR-wegweiser-03">MAR-wegweiser-03</a><span class="sp">Pip</span><span class="tx">Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-MAR-wegweiser-04" style="--d:1"><a class="k" href="#z-MAR-wegweiser-04">MAR-wegweiser-04</a><span class="sp">Pip</span><span class="tx">Denk an den Stadtplan von Tschaikowski! Am Wegweiser kannst du ihn aufschlagen. <span class="tag">Stufe 3</span></span></div>
+<h4 id="leer-markt">Klick ins Leere in diesem Raum</h4>
+<p class="note">Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist.</p>
+<div class="e z s-E" id="z-LEER-MAR-01" style="--d:0"><a class="k" href="#z-LEER-MAR-01">LEER-MAR-01</a><span class="sp">Erzählerin</span><span class="tx">Eine Schneeflocke landet auf deiner Nase.</span></div>
+<div class="e z s-P" id="z-LEER-MAR-02" style="--d:0"><a class="k" href="#z-LEER-MAR-02">LEER-MAR-02</a><span class="sp">Pip</span><span class="tx">Hier duftet es nach Zimt und Zucker. Mein Magen knurrt!</span></div>
+<div class="e z s-E" id="z-LEER-MAR-03" style="--d:0"><a class="k" href="#z-LEER-MAR-03">LEER-MAR-03</a><span class="sp">Erzählerin</span><span class="tx">In der Ferne klingeln die Glöckchen eines Schlittens.</span></div>
+<div class="e z s-E" id="z-LEER-MAR-04" style="--d:0"><a class="k" href="#z-LEER-MAR-04">LEER-MAR-04</a><span class="sp">Erzählerin</span><span class="tx">Ein Hund schnuppert an deinem Schuh und trottet weiter.</span></div>
+<div class="e z s-P" id="z-LEER-MAR-05" style="--d:0"><a class="k" href="#z-LEER-MAR-05">LEER-MAR-05</a><span class="sp">Pip</span><span class="tx">So viele Leute! Pass auf, dass dir keiner auf den Schwanz tritt. Äh, auf die Füße!</span></div>
+<h3 id="raum-buero">Theaterbüro</h3>
+<figure><img src="drehbuch-bilder/buero.jpg" alt="Bild: Theaterbüro" width="480" loading="lazy"></figure>
+<p class="note">Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,7</p>
+<h4 id="ort-buero-kalender">Kalender · Ansehen</h4>
+<p class="note">Oben rechts im Bild · Kennung <code>buero.kalender</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-BUE-kalender-01" style="--d:1"><a class="k" href="#z-BUE-kalender-01">BUE-kalender-01</a><span class="sp">Erzählerin</span><span class="tx">Ein Wandkalender. Oben steht das Jahr: 1892.</span></div>
+<div class="e z s-P" id="z-BUE-kalender-02" style="--d:1"><a class="k" href="#z-BUE-kalender-02">BUE-kalender-02</a><span class="sp">Pip</span><span class="tx">Das merken wir uns!</span></div>
+<div class="e wirk" style="--d:1">Notizbuch: „Das Jahr 1892“ wird eingetragen (<a href="#nb-jahr1892">Grundwissen</a>).</div>
+<div class="e note" style="--d:1">Tippt das Kind später wieder hierher, solange das passende Rätsel noch offen ist (die ersten drei Male immer, danach manchmal), statt der Zeilen oben:</div>
+<div class="e z s-P" id="z-BUE-kalender-03" style="--d:2"><a class="k" href="#z-BUE-kalender-03">BUE-kalender-03</a><span class="sp">Pip</span><span class="tx">Hast du dir dazu nicht etwas aufgeschrieben? Vielleicht steht im Notizbuch die Lösung. <span class="tag">Erinnerung</span></span></div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-BUE-kalender-04" style="--d:1"><a class="k" href="#z-BUE-kalender-04">BUE-kalender-04</a><span class="sp">Erzählerin</span><span class="tx">Die Tage sind mit Bleistift durchgestrichen.</span></div>
+<div class="e z s-E" id="z-BUE-kalender-05" style="--d:1"><a class="k" href="#z-BUE-kalender-05">BUE-kalender-05</a><span class="sp">Erzählerin</span><span class="tx">Ein ganz normaler Wandkalender.</span></div>
+<h4 id="ort-buero-bild">Gemälde · Ansehen</h4>
+<p class="note">Oben in der Mitte im Bild · Kennung <code>buero.bild</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-BUE-bild-01" style="--d:1"><a class="k" href="#z-BUE-bild-01">BUE-bild-01</a><span class="sp">Erzählerin</span><span class="tx">Ein Gemälde: ein ernster Mann in Uniform, mit Bart und vielen Orden.</span></div>
+<div class="e z s-P" id="z-BUE-bild-02" style="--d:1"><a class="k" href="#z-BUE-bild-02">BUE-bild-02</a><span class="sp">Pip</span><span class="tx">Das ist der Zar! Bis 1917 regierte in Russland ein Zar.</span></div>
+<div class="e wirk" style="--d:1">Notizbuch: „Der Zar“ wird eingetragen (<a href="#nb-zar">Zusatzwissen</a>).</div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-BUE-bild-03" style="--d:1"><a class="k" href="#z-BUE-bild-03">BUE-bild-03</a><span class="sp">Erzählerin</span><span class="tx">Der Zar schaut streng.</span></div>
+<div class="e z s-E" id="z-BUE-bild-04" style="--d:1"><a class="k" href="#z-BUE-bild-04">BUE-bild-04</a><span class="sp">Erzählerin</span><span class="tx">Die Orden auf seiner Uniform glänzen im Lampenlicht.</span></div>
+<h4 id="ort-buero-schublade">Schublade · Rätsel</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>buero.schublade</code></p>
+<div class="e" style="--d:0"><b>Zahlenschloss: </b>„Das Zahlenschloss hat vier Stellen. Welche Zahl öffnet es?“ Lösung: <b>1892</b>.</div>
+<div class="e" style="--d:0">Bei einer falschen Antwort:</div>
+<div class="e z s-P" id="z-BUE-schublade-01" style="--d:1"><a class="k" href="#z-BUE-schublade-01">BUE-schublade-01</a><span class="sp">Pip</span><span class="tx">Schau dir die Dinge im Raum genau an. <span class="tag">falsch</span></span></div>
+<div class="e" style="--d:0"><b>Gelöst:</b></div>
+<div class="e z s-E" id="z-BUE-schublade-02" style="--d:1"><a class="k" href="#z-BUE-schublade-02">BUE-schublade-02</a><span class="sp">Erzählerin</span><span class="tx">Klick! In der Schublade liegt ein kleiner Schlüssel.</span></div>
+<div class="e wirk" style="--d:0">Das Kind bekommt „Schlüssel“. Das Rätsel zu „Das Jahr 1892“ gilt als gelöst.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-BUE-schublade-03" style="--d:1"><a class="k" href="#z-BUE-schublade-03">BUE-schublade-03</a><span class="sp">Pip</span><span class="tx">Ein Zahlenschloss mit vier Stellen … wer sperrt so etwas ab? <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-BUE-schublade-04" style="--d:1"><a class="k" href="#z-BUE-schublade-04">BUE-schublade-04</a><span class="sp">Pip</span><span class="tx">Vielleicht steht die Zahl ja irgendwo hier im Raum. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-BUE-schublade-05" style="--d:1"><a class="k" href="#z-BUE-schublade-05">BUE-schublade-05</a><span class="sp">Pip</span><span class="tx">Frag mal auf dem Markt, wer hier so alles zum Theater kommt. <span class="tag">Stufe 3</span></span></div>
+<div class="e" style="--d:0"><b>Pips Irrweg</b> (selten, höchstens einmal, nie auf der letzten Stufe; schickt zu <a href="#ort-buero-bild">Gemälde (Theaterbüro)</a>):</div>
+<div class="e z s-P" id="z-BUE-schublade-06" style="--d:1"><a class="k" href="#z-BUE-schublade-06">BUE-schublade-06</a><span class="sp">Pip</span><span class="tx">Ich wette, die Zahl steht auf dem Gemälde an der Wand! <span class="tag">Irrweg</span></span></div>
+<div class="e z s-P" id="z-BUE-schublade-07" style="--d:1"><a class="k" href="#z-BUE-schublade-07">BUE-schublade-07</a><span class="sp">Pip</span><span class="tx">Äh … da war keine Zahl. Das war nur ein kleiner Scherz. Fast. <span class="tag">Geständnis beim nächsten Tipp auf Pip</span></span></div>
+<h4 id="ort-buero-spieluhr">Spieluhr · Hören</h4>
+<p class="note">Links im Bild · Kennung <code>buero.spieluhr</code></p>
+<div class="e" style="--d:0"><b>Es erklingt </b>„Blumenwalzer“ (Spieluhrfassung, Datei walzer-spieluhr-38-60.mp3). Das Kind kann so oft hören, wie es will.</div>
+<div class="e" style="--d:0"><b>Nur beim ersten Hören dieser Melodie</b> (gleich an welchem Ort):</div>
+<div class="e z s-E" id="z-BUE-spieluhr-01" style="--d:1"><a class="k" href="#z-BUE-spieluhr-01">BUE-spieluhr-01</a><span class="sp">Erzählerin</span><span class="tx">Auf dem Regal steht eine Spieluhr. Du ziehst sie auf, und eine Melodie zum Drehen erklingt.</span></div>
+<div class="e z s-E" id="z-BUE-spieluhr-02" style="--d:1"><a class="k" href="#z-BUE-spieluhr-02">BUE-spieluhr-02</a><span class="sp">Erzählerin</span><span class="tx">Auf dem Deckel ist ein Schildchen eingraviert: Blumenwalzer.</span></div>
+<div class="e wirk" style="--d:1">Die Melodie kommt ins Notizbuch („Eine Melodie aus der Spieluhr“, mit Noten). Hier erfährt das Kind den Namen „Blumenwalzer“: Ab jetzt steht er im Notizbuch und als Antwort am Notenpult.</div>
+<h4 id="ort-buero-papierkorb">Papierkorb · Fundstelle</h4>
+<p class="note">Unten links im Bild · Kennung <code>buero.papierkorb</code></p>
+<div class="e" style="--d:0"><b>Beim Fund</b> (nur einmal; danach ist hier nichts mehr):</div>
+<div class="e z s-E" id="z-BUE-papierkorb-01" style="--d:1"><a class="k" href="#z-BUE-papierkorb-01">BUE-papierkorb-01</a><span class="sp">Erzählerin</span><span class="tx">Im Papierkorb liegt ein zerrissenes Stück Notenpapier: eine halbe Seite!</span></div>
+<div class="e wirk" style="--d:0">Das Kind bekommt „Halbes Notenblatt aus dem Büro“.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-BUE-papierkorb-02" style="--d:1"><a class="k" href="#z-BUE-papierkorb-02">BUE-papierkorb-02</a><span class="sp">Pip</span><span class="tx">Manchmal landet etwas Wichtiges, wo man es nicht erwartet. <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-BUE-papierkorb-03" style="--d:1"><a class="k" href="#z-BUE-papierkorb-03">BUE-papierkorb-03</a><span class="sp">Pip</span><span class="tx">Ein zerrissenes Blatt will doch keiner mehr haben, oder? <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-BUE-papierkorb-04" style="--d:1"><a class="k" href="#z-BUE-papierkorb-04">BUE-papierkorb-04</a><span class="sp">Pip</span><span class="tx">Was macht man im Büro mit Papier, das keiner mehr will? Schau dort nach, wo es landet. <span class="tag">Stufe 3</span></span></div>
+<h4 id="ort-buero-nuss">Versteckter Nussknacker</h4>
+<p class="note">Rechts im Bild · Kennung <code>buero.nuss</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Fund:</b> Er verrät Zusatzwissen „Wie eine Spieluhr funktioniert“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 7“).</div>
+<div class="e z s-E" id="z-BUE-nuss-01" style="--d:1"><a class="k" href="#z-BUE-nuss-01">BUE-nuss-01</a><span class="sp">Erzählerin</span><span class="tx">Am oberen Rand eines Plakats sitzt ein winziger Nussknacker.</span></div>
+<div class="e z s-P" id="z-BUE-nuss-02" style="--d:1"><a class="k" href="#z-BUE-nuss-02">BUE-nuss-02</a><span class="sp">Pip</span><span class="tx">Er hat die Spieluhr durchschaut: Eine Walze mit kleinen Stiften zupft die dünnen Metallzinken eines Kamms. So entsteht die Melodie.</span></div>
+<div class="e note" style="--d:0">Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker (<a href="#nuss-gemeinsam">siehe „Überall gleich“</a>).</div>
+<h4 id="ort-buero-tuer">Tür · Ausgang</h4>
+<p class="note">Rechts im Bild · Kennung <code>buero.tuer</code></p>
+<div class="e cond" style="--d:0">Geht erst, wenn das Kind „Schlüssel“ aus der Tasche benutzt (erst den Gegenstand in der Leiste antippen, dann hier). Vorher:</div>
+<div class="e z s-P" id="z-BUE-tuer-01" style="--d:1"><a class="k" href="#z-BUE-tuer-01">BUE-tuer-01</a><span class="sp">Pip</span><span class="tx">Die Tür zu Tschaikowskis Arbeitszimmer ist abgeschlossen. Wir brauchen einen Schlüssel! <span class="tag">gesperrt</span></span></div>
+<div class="e" style="--d:0"><b>Führt nach </b><a href="#raum-arbeitszimmer">Tschaikowskis Arbeitszimmer</a>.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-BUE-tuer-02" style="--d:1"><a class="k" href="#z-BUE-tuer-02">BUE-tuer-02</a><span class="sp">Pip</span><span class="tx">Hinter dieser Tür arbeitet Tschaikowski. Aber sie ist abgeschlossen. <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-BUE-tuer-03" style="--d:1"><a class="k" href="#z-BUE-tuer-03">BUE-tuer-03</a><span class="sp">Pip</span><span class="tx">Eine abgeschlossene Tür wartet auf etwas aus deiner Tasche. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-BUE-tuer-04" style="--d:1"><a class="k" href="#z-BUE-tuer-04">BUE-tuer-04</a><span class="sp">Pip</span><span class="tx">Erinnerst du dich, was in der Schublade lag? Genau das braucht die Tür. <span class="tag">Stufe 3</span></span></div>
+<h4 id="ort-buero-strasse">Ins Foyer · Ausgang</h4>
+<p class="note">Links im Bild · Kennung <code>buero.strasse</code></p>
+<div class="e" style="--d:0"><b>Führt nach </b><a href="#raum-foyer">Foyer des Theaters</a>.</div>
+<h4 id="leer-buero">Klick ins Leere in diesem Raum</h4>
+<p class="note">Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist.</p>
+<div class="e z s-E" id="z-LEER-BUE-01" style="--d:0"><a class="k" href="#z-LEER-BUE-01">LEER-BUE-01</a><span class="sp">Erzählerin</span><span class="tx">Papier, Papier und noch mehr Papier.</span></div>
+<div class="e z s-P" id="z-LEER-BUE-02" style="--d:0"><a class="k" href="#z-LEER-BUE-02">LEER-BUE-02</a><span class="sp">Pip</span><span class="tx">Hier riecht es nach Tinte und Staub. Hatschi!</span></div>
+<div class="e z s-E" id="z-LEER-BUE-03" style="--d:0"><a class="k" href="#z-LEER-BUE-03">LEER-BUE-03</a><span class="sp">Erzählerin</span><span class="tx">Ein Stuhl knarrt, obwohl niemand darauf sitzt. Seltsam.</span></div>
+<div class="e z s-P" id="z-LEER-BUE-04" style="--d:0"><a class="k" href="#z-LEER-BUE-04">LEER-BUE-04</a><span class="sp">Pip</span><span class="tx">Ordnung ist hier wohl ein Fremdwort. Gefällt mir!</span></div>
+<h3 id="raum-arbeitszimmer">Tschaikowskis Arbeitszimmer</h3>
+<figure><img src="drehbuch-bilder/arbeitszimmer.jpg" alt="Bild: Tschaikowskis Arbeitszimmer" width="480" loading="lazy"></figure>
+<p class="note">Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,45</p>
+<h4 id="ort-arbeitszimmer-tsch">Tschaikowski · Gespräch</h4>
+<p class="note">Figur, unten in der Mitte im Bild · Kennung <code>arbeitszimmer.tsch</code></p>
+<div class="e" style="--d:0"><b>Das Gespräch beginnt</b> – Wenn das Kind schon einmal mit Tschaikowski im Arbeitszimmer gesprochen hat: „Wiederkehr“. Sonst: „Erster Besuch“.</div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-hallo" style="--d:0">Abschnitt „Erster Besuch“ <code>hallo</code></div>
+<div class="e z s-T" id="z-ARB-tsch-01" style="--d:1"><a class="k" href="#z-ARB-tsch-01">ARB-tsch-01</a><span class="sp">Tschaikowski</span><span class="tx">Schön, dass du vorbeischaust! Hast du schon etwas gefunden?</span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Ich habe etwas gefunden!“</b> <span class="bed">(nur, wenn Tschaikowski das ganze erste Blatt noch nicht gesehen hat)</span></div>
+<div class="e wirk" style="--d:2">Tschaikowski hat das Kind im Arbeitszimmer schon begrüßt (danach beginnt das Gespräch mit „Da bist du ja wieder“).</div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-fund" style="--d:2">Abschnitt „Was hast du gefunden?“ <code>fund</code></div>
+<div class="e z s-T" id="z-ARB-tsch-02" style="--d:3"><a class="k" href="#z-ARB-tsch-02">ARB-tsch-02</a><span class="sp">Tschaikowski</span><span class="tx">Zeig her! Was hast du denn?</span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Ein ganzes Notenblatt!“</b> <span class="bed">(nur, wenn das Kind das erste Notenblatt zusammengesetzt hat)</span></div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-gefunden" style="--d:4">Abschnitt „Das ganze Notenblatt (Anlaufstelle)“ <code>gefunden</code></div>
+<div class="e z s-T" id="z-ARB-tsch-03" style="--d:5"><a class="k" href="#z-ARB-tsch-03">ARB-tsch-03</a><span class="sp">Tschaikowski</span><span class="tx">Zeig her! Das ist ein Stück aus meinem Ballett!</span></div>
+<div class="e z s-T" id="z-ARB-tsch-04" style="--d:5"><a class="k" href="#z-ARB-tsch-04">ARB-tsch-04</a><span class="sp">Tschaikowski</span><span class="tx">Leg es auf das Notenpult, dann spiele ich es dir vor.</span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Gern!“</b></div>
+<div class="e wirk" style="--d:6">Das Kind hat Tschaikowski das ganze erste Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult.</div>
+<div class="e ziel" style="--d:6">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Ein zerrissenes Stück Notenblatt.“</b> <span class="bed">(nur, wenn das erste Notenblatt noch nicht zusammengesetzt ist)</span></div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-stueck" style="--d:4">Abschnitt „Ein Stück Notenblatt“ <code>stueck</code></div>
+<div class="e z s-T" id="z-ARB-tsch-05" style="--d:5"><a class="k" href="#z-ARB-tsch-05">ARB-tsch-05</a><span class="sp">Tschaikowski</span><span class="tx">Ein zerrissenes Notenblatt! Wo ein Stück ist, sind die anderen nicht weit.</span></div>
+<div class="e z s-T" id="z-ARB-tsch-06" style="--d:5"><a class="k" href="#z-ARB-tsch-06">ARB-tsch-06</a><span class="sp">Tschaikowski</span><span class="tx">Such alle Stücke und setz sie zusammen. Dann zeig mir das ganze Blatt!</span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Mach ich!“</b></div>
+<div class="e ziel" style="--d:6">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Ach, doch noch nichts.“</b></div>
+<div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Wie sind Sie Komponist geworden?“</b></div>
+<div class="e wirk" style="--d:2">Tschaikowski hat das Kind im Arbeitszimmer schon begrüßt (danach beginnt das Gespräch mit „Da bist du ja wieder“).</div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-leben" style="--d:2">Abschnitt „Lebenslauf“ <code>leben</code></div>
+<div class="e z s-T" id="z-ARB-tsch-07" style="--d:3"><a class="k" href="#z-ARB-tsch-07">ARB-tsch-07</a><span class="sp">Tschaikowski</span><span class="tx">Ich wurde 1840 in Wotkinsk geboren, einer kleinen Stadt weit weg von hier.</span></div>
+<div class="e z s-T" id="z-ARB-tsch-08" style="--d:3"><a class="k" href="#z-ARB-tsch-08">ARB-tsch-08</a><span class="sp">Tschaikowski</span><span class="tx">Als Kind hörte ich ein Orchestrion, eine große mechanische Orgel. Später lernte ich bei Anton Rubinstein.</span></div>
+<div class="e wirk" style="--d:3">Notizbuch: „Tschaikowskis Lebenslauf“ wird eingetragen (Grundwissen).</div>
+<div class="e note" style="--d:3">Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:</div>
+<div class="e z s-T" id="z-ARB-tsch-09" style="--d:4"><a class="k" href="#z-ARB-tsch-09">ARB-tsch-09</a><span class="sp">Tschaikowski</span><span class="tx">Meine Kindheit in Wotkinsk? Davon habe ich dir schon erzählt. Schau in dein Notizbuch! <span class="tag">Wiederholung</span></span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Und was haben Sie komponiert?“</b></div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-werke" style="--d:4">Abschnitt „Werke“ <code>werke</code></div>
+<div class="e z s-T" id="z-ARB-tsch-10" style="--d:5"><a class="k" href="#z-ARB-tsch-10">ARB-tsch-10</a><span class="sp">Tschaikowski</span><span class="tx">Ich schrieb Schwanensee und Dornröschen. Jetzt wird der Nussknacker einstudiert.</span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Wie kam der Nussknacker zu Ihnen?“</b></div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-auftrag" style="--d:6">Abschnitt „Der Auftrag für das Ballett“ <code>auftrag</code></div>
+<div class="e z s-T" id="z-ARB-tsch-11" style="--d:7"><a class="k" href="#z-ARB-tsch-11">ARB-tsch-11</a><span class="sp">Tschaikowski</span><span class="tx">Der Leiter der Theater in Sankt Petersburg bat mich um ein neues Ballett. Es erzählt vom Nussknacker.</span></div>
+<div class="e z s-T" id="z-ARB-tsch-12" style="--d:7"><a class="k" href="#z-ARB-tsch-12">ARB-tsch-12</a><span class="sp">Tschaikowski</span><span class="tx">1891 begann ich mit der Musik. Bald wird im Mariinski-Theater dazu getanzt.</span></div>
+<div class="e wirk" style="--d:7">Notizbuch: „Der Auftrag für den Nussknacker“ wird eingetragen (Grundwissen).</div>
+<div class="e note" style="--d:7">Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:</div>
+<div class="e z s-T" id="z-ARB-tsch-13" style="--d:8"><a class="k" href="#z-ARB-tsch-13">ARB-tsch-13</a><span class="sp">Tschaikowski</span><span class="tx">Den Auftrag für das Ballett kennst du schon. Er steht in deinem Notizbuch. <span class="tag">Wiederholung</span></span></div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Das Märchen kenne ich aus dem Buchladen!“</b> <span class="bed">(nur, wenn das Kind „Hoffmanns Märchen“ gelesen hat)</span></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Das Märchen (nach dem Buchladen)“ (<a href="#kn-arbeitszimmer-tsch-maerchen">steht unten</a>)</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Danke, das merke ich mir.“</b></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Wiederkehr“ (<a href="#kn-arbeitszimmer-tsch-wieder">steht unten</a>)</div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-wieder" style="--d:6">Abschnitt „Wiederkehr“ <code>wieder</code></div>
+<div class="e z s-T" id="z-ARB-tsch-14" style="--d:7"><a class="k" href="#z-ARB-tsch-14">ARB-tsch-14</a><span class="sp">Tschaikowski</span><span class="tx">Da bist du ja wieder! Hast du etwas Neues gefunden?</span></div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Ich habe etwas gefunden!“</b> <span class="bed">(nur, wenn Tschaikowski das ganze erste Blatt noch nicht gesehen hat)</span></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Was hast du gefunden?“ (<a href="#kn-arbeitszimmer-tsch-fund">steht oben</a>)</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Wie sind Sie Komponist geworden?“</b></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Lebenslauf“ (<a href="#kn-arbeitszimmer-tsch-leben">steht oben</a>)</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Ich habe unterwegs Melodien gehört.“</b> <span class="bed">(nur, wenn das Kind schon eine Melodie gehört hat)</span></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Melodien“ (<a href="#kn-arbeitszimmer-tsch-melodien">steht unten</a>)</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Ich schaue mich noch um.“</b></div>
+<div class="e ziel" style="--d:8">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Wie kam der Nussknacker zu Ihnen?“</b></div>
+<div class="e ziel" style="--d:4">→ weiter bei „Der Auftrag für das Ballett“ (<a href="#kn-arbeitszimmer-tsch-auftrag">steht oben</a>)</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Danke, das merke ich mir.“</b></div>
+<div class="e ziel" style="--d:4">→ weiter bei „Wiederkehr“ (<a href="#kn-arbeitszimmer-tsch-wieder">steht oben</a>)</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Ich habe unterwegs Melodien gehört.“</b> <span class="bed">(nur, wenn das Kind schon eine Melodie gehört hat)</span></div>
+<div class="e wirk" style="--d:2">Tschaikowski hat das Kind im Arbeitszimmer schon begrüßt (danach beginnt das Gespräch mit „Da bist du ja wieder“).</div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-melodien" style="--d:2">Abschnitt „Melodien“ <code>melodien</code></div>
+<div class="e z s-T" id="z-ARB-tsch-15" style="--d:3"><a class="k" href="#z-ARB-tsch-15">ARB-tsch-15</a><span class="sp">Tschaikowski</span><span class="tx">Melodien? Die liebe ich! Welche ist dir im Kopf geblieben?</span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Den Marsch von der Drehorgel.“</b> <span class="bed">(nur, wenn das Kind den Namen „Marsch“ kennt)</span></div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-marsch" style="--d:4">Abschnitt „Der Marsch“ <code>marsch</code></div>
+<div class="e z s-T" id="z-ARB-tsch-16" style="--d:5"><a class="k" href="#z-ARB-tsch-16">ARB-tsch-16</a><span class="sp">Tschaikowski</span><span class="tx">Der Marsch! So beginnt im Ballett die Weihnachtsfeier der Kinder. Hör den gleichmäßigen Schritt.</span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e ziel" style="--d:6">→ weiter bei „Melodien“ (<a href="#kn-arbeitszimmer-tsch-melodien">steht oben</a>)</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Den Blumenwalzer aus der Spieluhr.“</b> <span class="bed">(nur, wenn das Kind den Namen „Blumenwalzer“ kennt)</span></div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-walzer" style="--d:4">Abschnitt „Der Blumenwalzer“ <code>walzer</code></div>
+<div class="e z s-T" id="z-ARB-tsch-17" style="--d:5"><a class="k" href="#z-ARB-tsch-17">ARB-tsch-17</a><span class="sp">Tschaikowski</span><span class="tx">Der Blumenwalzer! Im Ballett tanzen dazu die Blumen.</span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e ziel" style="--d:6">→ weiter bei „Melodien“ (<a href="#kn-arbeitszimmer-tsch-melodien">steht oben</a>)</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Den Tanz der Zuckerfee aus der Musikdose.“</b> <span class="bed">(nur, wenn das Kind den Namen „Tanz der Zuckerfee“ kennt)</span></div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-zuckerfee" style="--d:4">Abschnitt „Der Tanz der Zuckerfee“ <code>zuckerfee</code></div>
+<div class="e z s-T" id="z-ARB-tsch-18" style="--d:5"><a class="k" href="#z-ARB-tsch-18">ARB-tsch-18</a><span class="sp">Tschaikowski</span><span class="tx">Der Tanz der Zuckerfee! Es klingt, als würden kleine Glöckchen tanzen.</span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e ziel" style="--d:6">→ weiter bei „Melodien“ (<a href="#kn-arbeitszimmer-tsch-melodien">steht oben</a>)</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Ich überlege noch.“</b></div>
+<div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Ich schaue mich noch um.“</b></div>
+<div class="e wirk" style="--d:2">Tschaikowski hat das Kind im Arbeitszimmer schon begrüßt (danach beginnt das Gespräch mit „Da bist du ja wieder“).</div>
+<div class="e ziel" style="--d:2">→ Ende des Gesprächs</div>
+<div class="e kn" id="kn-arbeitszimmer-tsch-maerchen" style="--d:0">Abschnitt „Das Märchen (nach dem Buchladen)“ <code>maerchen</code></div>
+<div class="e z s-T" id="z-ARB-tsch-19" style="--d:1"><a class="k" href="#z-ARB-tsch-19">ARB-tsch-19</a><span class="sp">Tschaikowski</span><span class="tx">Ah, du warst im Buchladen! Ja, Hoffmanns Märchen ist der Anfang von allem.</span></div>
+<div class="e z s-T" id="z-ARB-tsch-20" style="--d:1"><a class="k" href="#z-ARB-tsch-20">ARB-tsch-20</a><span class="sp">Tschaikowski</span><span class="tx">Im Ballett tanzt ihr die Geschichte, und das Orchester erzählt sie mit Musik.</span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e ziel" style="--d:2">→ weiter bei „Wiederkehr“ (<a href="#kn-arbeitszimmer-tsch-wieder">steht oben</a>)</div>
+<h4 id="ort-arbeitszimmer-klavier">Klavier · Ansehen</h4>
+<p class="note">Rechts im Bild · Kennung <code>arbeitszimmer.klavier</code></p>
+<div class="e" style="--d:0"><b>Bei jedem Antippen</b>, wenn das Stück auf dem ersten Blatt benannt ist und das Kind den Namen „Blumenwalzer“ kennt:</div>
+<div class="e z s-T" id="z-ARB-klavier-01" style="--d:1"><a class="k" href="#z-ARB-klavier-01">ARB-klavier-01</a><span class="sp">Tschaikowski</span><span class="tx">Noch einmal der Blumenwalzer? Gern!</span></div>
+<div class="e wirk" style="--d:1">Tschaikowski spielt dazu „Blumenwalzer“ auf dem Klavier.</div>
+<div class="e" style="--d:0"><b>Bei jedem Antippen</b>, wenn das Stück auf dem ersten Blatt noch nicht benannt ist:</div>
+<div class="e z s-T" id="z-ARB-klavier-02" style="--d:1"><a class="k" href="#z-ARB-klavier-02">ARB-klavier-02</a><span class="sp">Tschaikowski</span><span class="tx">Am Klavier spiele ich dir gern vor. Leg dein Notenblatt auf das Pult daneben!</span></div>
+<h4 id="ort-arbeitszimmer-notenpult">Notenpult · Rätsel</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>arbeitszimmer.notenpult</code></p>
+<p class="cond">Solange das Kind das erste Notenblatt zusammengesetzt hat und Tschaikowski das ganze erste Blatt noch nicht gesehen hat: Wer hier tippt, kommt ins Gespräch mit <a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a>, Abschnitt „Das ganze Notenblatt (Anlaufstelle)“ (das geht vor der Sperre).</p>
+<div class="e cond" style="--d:0">Geht erst, wenn Tschaikowski das ganze erste Blatt gesehen hat. Vorher:</div>
+<div class="e z s-E" id="z-ARB-notenpult-01" style="--d:1"><a class="k" href="#z-ARB-notenpult-01">ARB-notenpult-01</a><span class="sp">Erzählerin</span><span class="tx">Auf das Notenpult gehört ein ganzes Notenblatt. Noch hast du keins. <span class="tag">gesperrt</span></span></div>
+<div class="e" style="--d:0"><b>Das Stück benennen</b> (gesucht ist „Blumenwalzer“). Ablauf am Pult:</div>
+<div class="e" style="--d:1">Schritt 1: Summen (gesummte Fassung, walzer-summen-38-60.mp3):</div>
+<div class="e z s-T" id="z-ARB-notenpult-02" style="--d:2"><a class="k" href="#z-ARB-notenpult-02">ARB-notenpult-02</a><span class="sp">Tschaikowski</span><span class="tx">Summ doch erst einmal, was auf dem Blatt steht.</span></div>
+<div class="e" style="--d:1">Schritt 2: Vorspielen (Klavierfassung, walzer-klavier-34-60.mp3):</div>
+<div class="e z s-T" id="z-ARB-notenpult-03" style="--d:2"><a class="k" href="#z-ARB-notenpult-03">ARB-notenpult-03</a><span class="sp">Tschaikowski</span><span class="tx">Jetzt spiele ich es dir vor. Hör gut zu!</span></div>
+<div class="e" style="--d:1">Schritt 3: Frage</div>
+<div class="e z s-T" id="z-ARB-notenpult-04" style="--d:2"><a class="k" href="#z-ARB-notenpult-04">ARB-notenpult-04</a><span class="sp">Tschaikowski</span><span class="tx">Hast du diese Melodie in der Stadt schon gehört? Weißt du, wie das Stück heißt?</span></div>
+<div class="e note" style="--d:1">Zur Wahl stehen jeder Melodienname, den das Kind schon kennt (von den Hören-Orten), dazu „Bitte noch einmal vorspielen.“ und „Ich weiß es noch nicht.“; vorspielen lassen geht jederzeit wieder.</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Blumenwalzer“</b> <span class="bed">(richtig)</span></div>
+<div class="e z s-T" id="z-ARB-notenpult-05" style="--d:2"><a class="k" href="#z-ARB-notenpult-05">ARB-notenpult-05</a><span class="sp">Tschaikowski</span><span class="tx">Richtig, der Blumenwalzer! Hör nur: eins, zwei, drei, eins, zwei, drei. So zählt man den Walzer. <span class="tag">richtig</span></span></div>
+<div class="e z s-T" id="z-ARB-notenpult-06" style="--d:2"><a class="k" href="#z-ARB-notenpult-06">ARB-notenpult-06</a><span class="sp">Tschaikowski</span><span class="tx">Das Blatt bleibt hier auf dem Pult. Das erste von acht! <span class="tag">richtig</span></span></div>
+<div class="e wirk" style="--d:2">Notizbuch: „Das erste Notenblatt“ wird eingetragen. Notenblatt 1 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des ersten Blatts richtig benannt: Das Rätsel ist gelöst.</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Marsch“</b> <span class="bed">(falsch; Tschaikowski spielt zum Vergleich „Marsch“)</span></div>
+<div class="e z s-T" id="z-ARB-notenpult-07" style="--d:2"><a class="k" href="#z-ARB-notenpult-07">ARB-notenpult-07</a><span class="sp">Tschaikowski</span><span class="tx">So klingt der Marsch. Zähl mit: eins, zwei, eins, zwei. Und jetzt hör noch einmal mein Blatt! <span class="tag">falsch</span></span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Tanz der Zuckerfee“</b> <span class="bed">(falsch; Tschaikowski spielt zum Vergleich „Tanz der Zuckerfee“)</span></div>
+<div class="e z s-T" id="z-ARB-notenpult-08" style="--d:2"><a class="k" href="#z-ARB-notenpult-08">ARB-notenpult-08</a><span class="sp">Tschaikowski</span><span class="tx">So klingt der Tanz der Zuckerfee, wie kleine Glöckchen. Hörst du den Unterschied zu meinem Blatt? <span class="tag">falsch</span></span></div>
+<div class="e note" style="--d:1">Für jeden anderen falschen Namen (heute gibt es keinen weiteren):</div>
+<div class="e z s-T" id="z-ARB-notenpult-09" style="--d:2"><a class="k" href="#z-ARB-notenpult-09">ARB-notenpult-09</a><span class="sp">Tschaikowski</span><span class="tx">Hm, das klingt anders. Hör noch einmal genau hin! <span class="tag">falsch</span></span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Bitte noch einmal vorspielen.“</b> <span class="bed">(Tschaikowski spielt noch einmal)</span></div>
+<div class="e z s-T" id="z-ARB-notenpult-10" style="--d:2"><a class="k" href="#z-ARB-notenpult-10">ARB-notenpult-10</a><span class="sp">Tschaikowski</span><span class="tx">Gern! Hör noch einmal genau hin.</span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Ich weiß es noch nicht.“</b> <span class="bed">(das Pult bleibt offen, später geht es weiter)</span></div>
+<div class="e z s-T" id="z-ARB-notenpult-11" style="--d:2"><a class="k" href="#z-ARB-notenpult-11">ARB-notenpult-11</a><span class="sp">Tschaikowski</span><span class="tx">Dann hör dich um. Irgendwo in der Stadt spielt jemand genau diese Melodie.</span></div>
+<div class="e z s-T" id="z-ARB-notenpult-12" style="--d:2"><a class="k" href="#z-ARB-notenpult-12">ARB-notenpult-12</a><span class="sp">Tschaikowski</span><span class="tx">Das Blatt bleibt so lange hier auf dem Pult.</span></div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-ARB-notenpult-13" style="--d:1"><a class="k" href="#z-ARB-notenpult-13">ARB-notenpult-13</a><span class="sp">Pip</span><span class="tx">In der Stadt spielt überall Musik. Hast du gut hingehört? <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-ARB-notenpult-14" style="--d:1"><a class="k" href="#z-ARB-notenpult-14">ARB-notenpult-14</a><span class="sp">Pip</span><span class="tx">Jede Melodie hat einen Namen. Manchmal steht er sogar dabei. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-ARB-notenpult-15" style="--d:1"><a class="k" href="#z-ARB-notenpult-15">ARB-notenpult-15</a><span class="sp">Pip</span><span class="tx">Im Büro nebenan klimpert etwas. Hör doch mal hin! <span class="tag">Stufe 3</span></span></div>
+<h4 id="ort-arbeitszimmer-nuss">Versteckter Nussknacker</h4>
+<p class="note">Oben links im Bild · Kennung <code>arbeitszimmer.nuss</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Fund:</b> Er gibt den Tipp „Musik vorher hören“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 7“).</div>
+<div class="e z s-E" id="z-ARB-nuss-01" style="--d:1"><a class="k" href="#z-ARB-nuss-01">ARB-nuss-01</a><span class="sp">Erzählerin</span><span class="tx">Auf einem Regalbrett zwischen den Büchern steht ein winziger Nussknacker.</span></div>
+<div class="e z s-P" id="z-ARB-nuss-02" style="--d:1"><a class="k" href="#z-ARB-nuss-02">ARB-nuss-02</a><span class="sp">Pip</span><span class="tx">Er gibt dir einen Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.</span></div>
+<div class="e note" style="--d:0">Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker (<a href="#nuss-gemeinsam">siehe „Überall gleich“</a>).</div>
+<h4 id="ort-arbeitszimmer-treppe">Zurück ins Büro · Ausgang</h4>
+<p class="note">Unten links im Bild · Kennung <code>arbeitszimmer.treppe</code></p>
+<div class="e" style="--d:0"><b>Führt nach </b><a href="#raum-buero">Theaterbüro</a>.</div>
+<h4 id="leer-arbeitszimmer">Klick ins Leere in diesem Raum</h4>
+<p class="note">Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist.</p>
+<div class="e z s-E" id="z-LEER-ARB-01" style="--d:0"><a class="k" href="#z-LEER-ARB-01">LEER-ARB-01</a><span class="sp">Erzählerin</span><span class="tx">Die Dielen knarren leise unter deinen Füßen.</span></div>
+<div class="e z s-P" id="z-LEER-ARB-02" style="--d:0"><a class="k" href="#z-LEER-ARB-02">LEER-ARB-02</a><span class="sp">Pip</span><span class="tx">Still, hier wird komponiert!</span></div>
+<div class="e z s-E" id="z-LEER-ARB-03" style="--d:0"><a class="k" href="#z-LEER-ARB-03">LEER-ARB-03</a><span class="sp">Erzählerin</span><span class="tx">Es riecht nach Tinte und ein bisschen nach Tee.</span></div>
+<div class="e z s-P" id="z-LEER-ARB-04" style="--d:0"><a class="k" href="#z-LEER-ARB-04">LEER-ARB-04</a><span class="sp">Pip</span><span class="tx">Hier klingt sogar die Stille ein bisschen nach Musik.</span></div>
+<h3 id="raum-buchladen_aussen">Vor dem Buchladen</h3>
+<figure><img src="drehbuch-bilder/aussen-buchladen.jpg" alt="Bild: Vor dem Buchladen" width="480" loading="lazy"></figure>
+<p class="note">Entwurf · mit Schneefall · auf der Karte: Buchladen · Randnotiz: Figurengröße in diesem Bild Faktor 1,05</p>
+<h4 id="ort-buchladen_aussen-schaufenster">Schaufenster · Ansehen</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>buchladen_aussen.schaufenster</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-BUA-schaufenster-01" style="--d:1"><a class="k" href="#z-BUA-schaufenster-01">BUA-schaufenster-01</a><span class="sp">Erzählerin</span><span class="tx">Im Schaufenster stehen Bücher, und mittendrin ein geschnitzter Nussknacker mit roter Jacke.</span></div>
+<div class="e z s-E" id="z-BUA-schaufenster-02" style="--d:1"><a class="k" href="#z-BUA-schaufenster-02">BUA-schaufenster-02</a><span class="sp">Erzählerin</span><span class="tx">Solche Figuren kommen aus dem Erzgebirge und sind weltberühmt.</span></div>
+<div class="e wirk" style="--d:1">Notizbuch: „Nussknacker aus dem Erzgebirge“ wird eingetragen (<a href="#nb-erzgebirge">Zusatzwissen</a>).</div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-BUA-schaufenster-03" style="--d:1"><a class="k" href="#z-BUA-schaufenster-03">BUA-schaufenster-03</a><span class="sp">Erzählerin</span><span class="tx">Im Fenster liegen Bücher über Bücher.</span></div>
+<div class="e z s-E" id="z-BUA-schaufenster-04" style="--d:1"><a class="k" href="#z-BUA-schaufenster-04">BUA-schaufenster-04</a><span class="sp">Erzählerin</span><span class="tx">Der kleine Nussknacker schaut dich streng an.</span></div>
+<h4 id="ort-buchladen_aussen-tuer">Tür zum Buchladen · Ausgang</h4>
+<p class="note">In der Mitte im Bild · Kennung <code>buchladen_aussen.tuer</code></p>
+<div class="e" style="--d:0"><b>Führt nach </b><a href="#raum-buchladen">Buchladen</a>.</div>
+<h4 id="ort-buchladen_aussen-nuss">Versteckter Nussknacker</h4>
+<p class="note">Unten in der Mitte im Bild · Kennung <code>buchladen_aussen.nuss</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Fund:</b> Er schenkt das Instrument „Tamburin“; das Notizbuch zeigt dann die Sammlung. Der Fund zählt im Notizbuch („Nussknacker n von 7“).</div>
+<div class="e z s-E" id="z-BUA-nuss-01" style="--d:1"><a class="k" href="#z-BUA-nuss-01">BUA-nuss-01</a><span class="sp">Erzählerin</span><span class="tx">Auf der Fensterbank des Schaufensters steht ein winziger Nussknacker mit einem Tamburin.</span></div>
+<div class="e z s-E" id="z-BUA-nuss-02" style="--d:1"><a class="k" href="#z-BUA-nuss-02">BUA-nuss-02</a><span class="sp">Erzählerin</span><span class="tx">Rassel, rassel! Dann schenkt er es dir für deine Sammlung.</span></div>
+<div class="e note" style="--d:0">Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker (<a href="#nuss-gemeinsam">siehe „Überall gleich“</a>).</div>
+<h4 id="ort-buchladen_aussen-strasse">Zurück in die Stadt · Ausgang</h4>
+<p class="note">Unten rechts im Bild · Randnotiz: große Tippfläche aus zwei Rechtecken · Kennung <code>buchladen_aussen.strasse</code></p>
+<div class="e cond" style="--d:0">Geht erst, wenn das Kind den Stadtplan hat. Vorher:</div>
+<div class="e z s-E" id="z-BUA-strasse-01" style="--d:1"><a class="k" href="#z-BUA-strasse-01">BUA-strasse-01</a><span class="sp">Erzählerin</span><span class="tx">Ohne Stadtplan verläufst du dich in der großen Stadt. <span class="tag">gesperrt</span></span></div>
+<div class="e" style="--d:0"><b>Öffnet die Stadtkarte</b> (alle Stationen; ein Tipp auf eine Station fährt dorthin). Der Stadtplan in der Leiste tut hier dasselbe.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (Stufe 1 bis 3):</div>
+<div class="e z s-P" id="z-BUA-strasse-02" style="--d:1"><a class="k" href="#z-BUA-strasse-02">BUA-strasse-02</a><span class="sp">Pip</span><span class="tx">Hier draußen ist es kalt. Hinein oder weiter? <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-BUA-strasse-03" style="--d:1"><a class="k" href="#z-BUA-strasse-03">BUA-strasse-03</a><span class="sp">Pip</span><span class="tx">Der Laden hat offen, und die Stadt hat noch mehr Ecken. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-BUA-strasse-04" style="--d:1"><a class="k" href="#z-BUA-strasse-04">BUA-strasse-04</a><span class="sp">Pip</span><span class="tx">Tipp rechts auf die Straße, dann öffnet sich der Stadtplan. <span class="tag">Stufe 3</span></span></div>
+<h4 id="leer-buchladen_aussen">Klick ins Leere in diesem Raum</h4>
+<p class="note">Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist.</p>
+<div class="e z s-E" id="z-LEER-BUA-01" style="--d:0"><a class="k" href="#z-LEER-BUA-01">LEER-BUA-01</a><span class="sp">Erzählerin</span><span class="tx">Der Schnee knirscht unter deinen Schuhen.</span></div>
+<div class="e z s-P" id="z-LEER-BUA-02" style="--d:0"><a class="k" href="#z-LEER-BUA-02">LEER-BUA-02</a><span class="sp">Pip</span><span class="tx">Meine Schnurrhaare sind steif gefroren. Wie kleine Eiszapfen!</span></div>
+<div class="e z s-E" id="z-LEER-BUA-03" style="--d:0"><a class="k" href="#z-LEER-BUA-03">LEER-BUA-03</a><span class="sp">Erzählerin</span><span class="tx">Ein Kind zieht einen Schlitten vorbei und winkt dir zu.</span></div>
+<div class="e z s-E" id="z-LEER-BUA-04" style="--d:0"><a class="k" href="#z-LEER-BUA-04">LEER-BUA-04</a><span class="sp">Erzählerin</span><span class="tx">Aus einem Schornstein steigt Rauch in den grauen Himmel.</span></div>
+<h3 id="raum-buchladen">Buchladen</h3>
+<figure><img src="drehbuch-bilder/buchladen.jpg" alt="Bild: Buchladen" width="480" loading="lazy"></figure>
+<p class="note">Entwurf · auf der Karte: Buchladen · Randnotiz: Figurengröße in diesem Bild Faktor 0,8</p>
+<h4 id="ort-buchladen-regal">Bücherregal · Ansehen</h4>
+<p class="note">Oben links im Bild · Kennung <code>buchladen.regal</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Antippen</b>:</div>
+<div class="e z s-E" id="z-BUC-regal-01" style="--d:1"><a class="k" href="#z-BUC-regal-01">BUC-regal-01</a><span class="sp">Erzählerin</span><span class="tx">Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern.</span></div>
+<div class="e z s-E" id="z-BUC-regal-02" style="--d:1"><a class="k" href="#z-BUC-regal-02">BUC-regal-02</a><span class="sp">Erzählerin</span><span class="tx">Ein zweiter Nussknacker steht draußen im Schaufenster.</span></div>
+<div class="e" style="--d:0"><b>Danach</b> bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):</div>
+<div class="e z s-E" id="z-BUC-regal-03" style="--d:1"><a class="k" href="#z-BUC-regal-03">BUC-regal-03</a><span class="sp">Erzählerin</span><span class="tx">Bücher über Bücher. Hier könntest du Stunden verbringen.</span></div>
+<div class="e z s-E" id="z-BUC-regal-04" style="--d:1"><a class="k" href="#z-BUC-regal-04">BUC-regal-04</a><span class="sp">Erzählerin</span><span class="tx">Es riecht nach altem Papier.</span></div>
+<h4 id="ort-buchladen-musikdose">Musikdose · Hören</h4>
+<p class="note">Oben rechts im Bild · Kennung <code>buchladen.musikdose</code></p>
+<div class="e" style="--d:0"><b>Es erklingt </b>„Tanz der Zuckerfee“ (Spieluhrfassung, Datei zuckerfee-spieluhr-5-16.mp3). Das Kind kann so oft hören, wie es will.</div>
+<div class="e" style="--d:0"><b>Nur beim ersten Hören dieser Melodie</b> (gleich an welchem Ort):</div>
+<div class="e z s-E" id="z-BUC-musikdose-01" style="--d:1"><a class="k" href="#z-BUC-musikdose-01">BUC-musikdose-01</a><span class="sp">Erzählerin</span><span class="tx">Auf dem Regal steht eine Musikdose. Du drehst an der Kurbel, und kleine Glöckchen spielen eine zarte Melodie.</span></div>
+<div class="e z s-B" id="z-BUC-musikdose-02" style="--d:1"><a class="k" href="#z-BUC-musikdose-02">BUC-musikdose-02</a><span class="sp">Buchhändler</span><span class="tx">Das ist der Tanz der Zuckerfee aus dem neuen Ballett. Hübsch, nicht wahr?</span></div>
+<div class="e wirk" style="--d:1">Die Melodie kommt ins Notizbuch („Eine Melodie aus der Musikdose“, mit Noten). Hier erfährt das Kind den Namen „Tanz der Zuckerfee“: Ab jetzt steht er im Notizbuch und als Antwort am Notenpult.</div>
+<h4 id="ort-buchladen-buchhaendler">Buchhändler · Gespräch</h4>
+<p class="note">Figur, unten in der Mitte im Bild · Kennung <code>buchladen.buchhaendler</code></p>
+<div class="e" style="--d:0"><b>Das Gespräch beginnt</b> – Wenn das Kind schon mit dem Buchhändler gesprochen hat: „Wiederkehr“. Sonst: „Begrüßung“.</div>
+<div class="e kn" id="kn-buchladen-buchhaendler-hallo" style="--d:0">Abschnitt „Begrüßung“ <code>hallo</code></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-01" style="--d:1"><a class="k" href="#z-BUC-buchhaendler-01">BUC-buchhaendler-01</a><span class="sp">Buchhändler</span><span class="tx">Willkommen in meinem Buchladen! Die ganze Stadt redet vom neuen Ballett im Theater.</span></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-02" style="--d:1"><a class="k" href="#z-BUC-buchhaendler-02">BUC-buchhaendler-02</a><span class="sp">Buchhändler</span><span class="tx">Am Fenster liegt das Buch mit der Geschichte dazu.</span></div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Was ist das für ein Buch?“</b></div>
+<div class="e wirk" style="--d:2">Der Buchhändler hat das Kind schon begrüßt (danach beginnt das Gespräch anders).</div>
+<div class="e kn" id="kn-buchladen-buchhaendler-hoffmann" style="--d:2">Abschnitt „Das Buch von Hoffmann“ <code>hoffmann</code></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-03" style="--d:3"><a class="k" href="#z-BUC-buchhaendler-03">BUC-buchhaendler-03</a><span class="sp">Buchhändler</span><span class="tx">Das ist „Nussknacker und Mausekönig“ von E. T. A. Hoffmann, geschrieben 1816.</span></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-04" style="--d:3"><a class="k" href="#z-BUC-buchhaendler-04">BUC-buchhaendler-04</a><span class="sp">Buchhändler</span><span class="tx">Ein Märchen über ein Mädchen, einen Nussknacker und einen Mäusekönig mit sieben Köpfen.</span></div>
+<div class="e wirk" style="--d:3">Notizbuch: „Hoffmanns Märchen“ wird eingetragen (Grundwissen).</div>
+<div class="e note" style="--d:3">Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:</div>
+<div class="e z s-B" id="z-BUC-buchhaendler-05" style="--d:4"><a class="k" href="#z-BUC-buchhaendler-05">BUC-buchhaendler-05</a><span class="sp">Buchhändler</span><span class="tx">Das Buch am Fenster? Das hast du dir doch schon aufgeschrieben. Schau in dein Notizbuch! <span class="tag">Wiederholung</span></span></div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Und wie wird das Märchen zum Ballett?“</b></div>
+<div class="e kn" id="kn-buchladen-buchhaendler-ballett" style="--d:4">Abschnitt „Vom Märchen zum Ballett“ <code>ballett</code></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-06" style="--d:5"><a class="k" href="#z-BUC-buchhaendler-06">BUC-buchhaendler-06</a><span class="sp">Buchhändler</span><span class="tx">Das Ballett im Theater erzählt diese Geschichte.</span></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-07" style="--d:5"><a class="k" href="#z-BUC-buchhaendler-07">BUC-buchhaendler-07</a><span class="sp">Buchhändler</span><span class="tx">Und zwar so, wie sie der Franzose Alexandre Dumas nacherzählt hat.</span></div>
+<div class="e wirk" style="--d:5">Notizbuch: „Vom Märchen zum Ballett“ wird eingetragen (Grundwissen).</div>
+<div class="e note" style="--d:5">Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:</div>
+<div class="e z s-B" id="z-BUC-buchhaendler-08" style="--d:6"><a class="k" href="#z-BUC-buchhaendler-08">BUC-buchhaendler-08</a><span class="sp">Buchhändler</span><span class="tx">Wie das Märchen zum Ballett wird? Das weißt du schon, es steht in deinem Notizbuch. <span class="tag">Wiederholung</span></span></div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Und die Musik dazu?“</b></div>
+<div class="e kn" id="kn-buchladen-buchhaendler-musik" style="--d:6">Abschnitt „Die Musik zum Ballett“ <code>musik</code></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-09" style="--d:7"><a class="k" href="#z-BUC-buchhaendler-09">BUC-buchhaendler-09</a><span class="sp">Buchhändler</span><span class="tx">Hör dir die Musikdose dort auf dem Regal an.</span></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-10" style="--d:7"><a class="k" href="#z-BUC-buchhaendler-10">BUC-buchhaendler-10</a><span class="sp">Buchhändler</span><span class="tx">Sie spielt ein Stück aus Herrn Tschaikowskis neuem Ballett!</span></div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Wiederkehr“ (<a href="#kn-buchladen-buchhaendler-wieder">steht unten</a>)</div>
+<div class="e antwort" style="--d:5"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e kn" id="kn-buchladen-buchhaendler-wieder" style="--d:6">Abschnitt „Wiederkehr“ <code>wieder</code></div>
+<div class="e z s-B" id="z-BUC-buchhaendler-11" style="--d:7"><a class="k" href="#z-BUC-buchhaendler-11">BUC-buchhaendler-11</a><span class="sp">Buchhändler</span><span class="tx">Schön, dass du wiederkommst! Was darf es sein?</span></div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Erzählen Sie mir von dem Buch am Fenster.“</b></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Das Buch von Hoffmann“ (<a href="#kn-buchladen-buchhaendler-hoffmann">steht oben</a>)</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Und wie wird das Märchen zum Ballett?“</b> <span class="bed">(nur, wenn das Kind „Hoffmanns Märchen“ gelesen hat)</span></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Vom Märchen zum Ballett“ (<a href="#kn-buchladen-buchhaendler-ballett">steht oben</a>)</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Und die Musik dazu?“</b> <span class="bed">(nur, wenn das Kind „Vom Märchen zum Ballett“ gelesen hat)</span></div>
+<div class="e ziel" style="--d:8">→ weiter bei „Die Musik zum Ballett“ (<a href="#kn-buchladen-buchhaendler-musik">steht oben</a>)</div>
+<div class="e antwort" style="--d:7"><span class="sp">Das Kind</span><b>„Ich schaue mich nur um.“</b></div>
+<div class="e ziel" style="--d:8">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Danke!“</b></div>
+<div class="e ziel" style="--d:4">→ weiter bei „Wiederkehr“ (<a href="#kn-buchladen-buchhaendler-wieder">steht oben</a>)</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Ich schaue mich nur um.“</b></div>
+<div class="e wirk" style="--d:2">Der Buchhändler hat das Kind schon begrüßt (danach beginnt das Gespräch anders).</div>
+<div class="e ziel" style="--d:2">→ Ende des Gesprächs</div>
+<h4 id="ort-buchladen-nuss">Versteckter Nussknacker</h4>
+<p class="note">Unten in der Mitte im Bild · Kennung <code>buchladen.nuss</code></p>
+<div class="e" style="--d:0"><b>Beim ersten Fund:</b> Er verrät Zusatzwissen „Hoffmann war vielseitig“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 7“).</div>
+<div class="e z s-E" id="z-BUC-nuss-01" style="--d:1"><a class="k" href="#z-BUC-nuss-01">BUC-nuss-01</a><span class="sp">Erzählerin</span><span class="tx">Am Ende des Ladentischs steht ein winziger Nussknacker, gleich neben dem Tintenfass.</span></div>
+<div class="e z s-P" id="z-BUC-nuss-02" style="--d:1"><a class="k" href="#z-BUC-nuss-02">BUC-nuss-02</a><span class="sp">Pip</span><span class="tx">Er flüstert: E. T. A. Hoffmann hat nicht nur das Märchen vom Nussknacker geschrieben. Er war auch Richter, hat Musik komponiert und gezeichnet.</span></div>
+<div class="e note" style="--d:0">Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker (<a href="#nuss-gemeinsam">siehe „Überall gleich“</a>).</div>
+<h4 id="ort-buchladen-tuer_raus">Hinaus auf die Straße · Ausgang</h4>
+<p class="note">Links im Bild · Kennung <code>buchladen.tuer_raus</code></p>
+<div class="e" style="--d:0"><b>Führt nach </b><a href="#raum-buchladen_aussen">Vor dem Buchladen</a>.</div>
+<h4 id="leer-buchladen">Klick ins Leere in diesem Raum</h4>
+<p class="note">Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist.</p>
+<div class="e z s-E" id="z-LEER-BUC-01" style="--d:0"><a class="k" href="#z-LEER-BUC-01">LEER-BUC-01</a><span class="sp">Erzählerin</span><span class="tx">Irgendwo raschelt eine Buchseite.</span></div>
+<div class="e z s-P" id="z-LEER-BUC-02" style="--d:0"><a class="k" href="#z-LEER-BUC-02">LEER-BUC-02</a><span class="sp">Pip</span><span class="tx">So viele Bücher! Eins davon würde ich gern anknabbern.</span></div>
+<div class="e z s-E" id="z-LEER-BUC-03" style="--d:0"><a class="k" href="#z-LEER-BUC-03">LEER-BUC-03</a><span class="sp">Erzählerin</span><span class="tx">Staub tanzt im Licht der Lampe.</span></div>
+<div class="e z s-P" id="z-LEER-BUC-04" style="--d:0"><a class="k" href="#z-LEER-BUC-04">LEER-BUC-04</a><span class="sp">Pip</span><span class="tx">Ich dachte kurz, da sitzt eine Katze. Zum Glück war es nur ein Schatten!</span></div>
+<h2 id="kombi">Blätter zusammensetzen</h2>
+<h3 id="kombi-b1">Notenblatt 1 aus zwei Stücken</h3>
+<p>Tippt das Kind nacheinander zwei Stücke in der Tasche an, öffnet sich das Zusammensetzen: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.</p>
+<p><b>Richtige Lage, von links nach rechts: </b>1. „Halbes Notenblatt aus dem Büro“ (Takt 1 bis 2, mit Notenschlüssel und Taktangabe); 2. „Halbes Notenblatt vom Markt“ (Takt 3, mit Schlussstrich). Alle Stücke richtig herum.</p>
+<p class="note">Auf dem Blatt steht „Blumenwalzer“ (den Namen erfährt das Kind erst am Notenpult).</p>
+<div class="e" style="--d:0"><b>Gelungen:</b></div>
+<div class="e z s-E" id="z-KOMBI-b1-01" style="--d:1"><a class="k" href="#z-KOMBI-b1-01">KOMBI-b1-01</a><span class="sp">Erzählerin</span><span class="tx">Die beiden Hälften passen genau zusammen: ein ganzes Notenblatt!</span></div>
+<div class="e wirk" style="--d:1">Das Kind bekommt „Notenblatt“, die Einzelteile sind weg. Merkzeichen: Das erste Notenblatt ist aus seinen Stücken zusammengesetzt.</div>
+<div class="e" style="--d:0"><b>Pips Hilfe</b> (solange die Stücke in der Tasche liegen, vor allen anderen Hinweisen; hier steigert Pip auch ohne neue Handlung):</div>
+<div class="e z s-P" id="z-KOMBI-b1-02" style="--d:1"><a class="k" href="#z-KOMBI-b1-02">KOMBI-b1-02</a><span class="sp">Pip</span><span class="tx">Wo fängt man beim Lesen an? <span class="tag">Stufe 1</span></span></div>
+<div class="e z s-P" id="z-KOMBI-b1-03" style="--d:1"><a class="k" href="#z-KOMBI-b1-03">KOMBI-b1-03</a><span class="sp">Pip</span><span class="tx">Notenhälse und Schlüssel zeigen, wo oben ist. <span class="tag">Stufe 2</span></span></div>
+<div class="e z s-P" id="z-KOMBI-b1-04" style="--d:1"><a class="k" href="#z-KOMBI-b1-04">KOMBI-b1-04</a><span class="sp">Pip</span><span class="tx">Such das Stück mit dem geschwungenen Schlüssel. Damit fängt das Blatt an. <span class="tag">Stufe 3</span></span></div>
+<h2 id="ueberall">Überall gleich</h2>
+<h3 id="leer-allgemein">Klick ins Leere, in jedem Raum</h3>
+<p class="note">Diese Antworten kommen in jedem Raum dazu (Pip erst, wenn er dabei ist).</p>
+<div class="e z s-E" id="z-LEER-ALL-01" style="--d:0"><a class="k" href="#z-LEER-ALL-01">LEER-ALL-01</a><span class="sp">Erzählerin</span><span class="tx">Hier gibt es nichts. Nicht mal Mäuse.</span></div>
+<div class="e z s-P" id="z-LEER-ALL-02" style="--d:0"><a class="k" href="#z-LEER-ALL-02">LEER-ALL-02</a><span class="sp">Pip</span><span class="tx">Da ist nichts. Ich habe extra geschnuppert.</span></div>
+<div class="e z s-E" id="z-LEER-ALL-03" style="--d:0"><a class="k" href="#z-LEER-ALL-03">LEER-ALL-03</a><span class="sp">Erzählerin</span><span class="tx">Du schaust ganz genau hin. Da ist wirklich nichts.</span></div>
+<div class="e z s-P" id="z-LEER-ALL-04" style="--d:0"><a class="k" href="#z-LEER-ALL-04">LEER-ALL-04</a><span class="sp">Pip</span><span class="tx">Leer. Nicht mal ein Krümel.</span></div>
+<div class="e z s-E" id="z-LEER-ALL-05" style="--d:0"><a class="k" href="#z-LEER-ALL-05">LEER-ALL-05</a><span class="sp">Erzählerin</span><span class="tx">Nur Luft. Sehr schöne Luft, aber eben nur Luft.</span></div>
+<div class="e z s-P" id="z-LEER-ALL-06" style="--d:0"><a class="k" href="#z-LEER-ALL-06">LEER-ALL-06</a><span class="sp">Pip</span><span class="tx">Wäre da etwas, hätte ich es längst gefressen. Äh, gefunden!</span></div>
+<h3 id="pip-warte">Pip wartet</h3>
+<p class="note">Tippt das Kind auf Pip, ohne seit dem letzten Hinweis etwas Neues getan zu haben, steigert Pip die Hilfe nicht, sondern sagt einen dieser Sätze (nie zweimal denselben hintereinander):</p>
+<div class="e z s-P" id="z-WARTE-01" style="--d:0"><a class="k" href="#z-WARTE-01">WARTE-01</a><span class="sp">Pip</span><span class="tx">Ich glaube, du hast dich noch nicht überall umgesehen.</span></div>
+<div class="e z s-P" id="z-WARTE-02" style="--d:0"><a class="k" href="#z-WARTE-02">WARTE-02</a><span class="sp">Pip</span><span class="tx">Mein Schnurrhaar sagt: Schau dich erst noch ein bisschen um.</span></div>
+<div class="e z s-P" id="z-WARTE-03" style="--d:0"><a class="k" href="#z-WARTE-03">WARTE-03</a><span class="sp">Pip</span><span class="tx">Ich denke noch nach. Tipp doch inzwischen mal etwas Neues an!</span></div>
+<div class="e z s-P" id="z-WARTE-04" style="--d:0"><a class="k" href="#z-WARTE-04">WARTE-04</a><span class="sp">Pip</span><span class="tx">Hmm. Mir fällt erst wieder etwas ein, wenn du etwas Neues entdeckt hast.</span></div>
+<div class="e z s-P" id="z-WARTE-05" style="--d:0"><a class="k" href="#z-WARTE-05">WARTE-05</a><span class="sp">Pip</span><span class="tx">Mäuse denken besser mit vollem Bauch. Und Kinder mit offenen Augen!</span></div>
+<div class="e z s-P" id="z-WARTE-06" style="--d:0"><a class="k" href="#z-WARTE-06">WARTE-06</a><span class="sp">Pip</span><span class="tx">Wer viel fragt, erfährt viel. Das sagt meine Oma immer.</span></div>
+<div class="e z s-P" id="z-WARTE-07" style="--d:0"><a class="k" href="#z-WARTE-07">WARTE-07</a><span class="sp">Pip</span><span class="tx">Vielleicht hilft ein Blick in dein Notizbuch?</span></div>
+<div class="e z s-P" id="z-WARTE-08" style="--d:0"><a class="k" href="#z-WARTE-08">WARTE-08</a><span class="sp">Pip</span><span class="tx">Mein Kopf ist gerade so leer wie meine Käsedose. Entdeck erst noch etwas!</span></div>
+<div class="e z s-P" id="z-WARTE-09" style="--d:0"><a class="k" href="#z-WARTE-09">WARTE-09</a><span class="sp">Pip</span><span class="tx">Manchmal hilft ein zweiter Blick. Oder ein ganz neuer Ort.</span></div>
+<h3 id="karte-drinnen">Stadtplan drinnen</h3>
+<p class="note">Tippt das Kind drinnen auf den Stadtplan in der Leiste, öffnet sich keine Karte, sondern es kommt einer dieser Sätze (Pip erst, wenn er dabei ist):</p>
+<div class="e z s-E" id="z-DRINNEN-01" style="--d:0"><a class="k" href="#z-DRINNEN-01">DRINNEN-01</a><span class="sp">Erzählerin</span><span class="tx">Den Stadtplan brauchst du draußen. Geh erst vor die Tür.</span></div>
+<div class="e z s-P" id="z-DRINNEN-02" style="--d:0"><a class="k" href="#z-DRINNEN-02">DRINNEN-02</a><span class="sp">Pip</span><span class="tx">Hier drinnen verlaufen wir uns nicht. Den Stadtplan brauchen wir erst draußen!</span></div>
+<div class="e z s-E" id="z-DRINNEN-03" style="--d:0"><a class="k" href="#z-DRINNEN-03">DRINNEN-03</a><span class="sp">Erzählerin</span><span class="tx">Drinnen hilft der Stadtplan nicht weiter. Draußen auf der Straße schon.</span></div>
+<div class="e z s-P" id="z-DRINNEN-04" style="--d:0"><a class="k" href="#z-DRINNEN-04">DRINNEN-04</a><span class="sp">Pip</span><span class="tx">Erst hinaus, dann aufklappen! So macht man das mit Stadtplänen.</span></div>
+<h3 id="nuss-gemeinsam">Versteckte Nussknacker: nach dem Fund</h3>
+<p class="note">Tippt das Kind einen schon gefundenen Nussknacker noch einmal an, kommt eine dieser Antworten (für alle Räume gleich):</p>
+<div class="e z s-E" id="z-NUSS-01" style="--d:0"><a class="k" href="#z-NUSS-01">NUSS-01</a><span class="sp">Erzählerin</span><span class="tx">Der kleine Nussknacker nickt dir zu. Den hast du schon gefunden.</span></div>
+<div class="e z s-E" id="z-NUSS-02" style="--d:0"><a class="k" href="#z-NUSS-02">NUSS-02</a><span class="sp">Erzählerin</span><span class="tx">Er zwinkert dir zu: Du hast ihn längst entdeckt.</span></div>
+<div class="e z s-P" id="z-NUSS-03" style="--d:0"><a class="k" href="#z-NUSS-03">NUSS-03</a><span class="sp">Pip</span><span class="tx">Gut gesehen! Aber diesen Nussknacker kennst du schon.</span></div>
+<h2 id="notizbuch">Notizbuch</h2>
+<p>Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumente und der Zähler der Nussknacker) und offene Fragen.</p>
+<h3 id="nb-gelernt">Gelernt</h3>
+<div class="tw"><table><thead><tr><th>Eintrag</th><th>Art</th><th>Text im Notizbuch</th><th>Wo das Kind es erfährt</th></tr></thead><tbody><tr><td><span id="nb-anfang"></span><b>Worum es geht</b></td><td>Grundwissen</td><td>Peter Tschaikowski hat die Musik zum Ballett Der Nussknacker geschrieben. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Weihnachtsmarkt. Alles Neue, das du findest, zeigst du ihm.</td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a></td></tr><tr><td><span id="nb-jahr1892"></span><b>Das Jahr 1892</b></td><td>Grundwissen</td><td>Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.</td><td><a href="#ort-buero-kalender">Kalender (Theaterbüro)</a></td></tr><tr><td><span id="nb-lebenslauf"></span><b>Tschaikowskis Lebenslauf</b></td><td>Grundwissen</td><td>Peter Tschaikowski wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.</td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><span id="nb-hoffmann"></span><b>Hoffmanns Märchen</b></td><td>Grundwissen</td><td>Das Märchen „Nussknacker und Mausekönig“ schrieb E. T. A. Hoffmann im Jahr 1816.</td><td><a href="#ort-buchladen-buchhaendler">Buchhändler (Buchladen)</a></td></tr><tr><td><span id="nb-ballett"></span><b>Vom Märchen zum Ballett</b></td><td>Grundwissen</td><td>Das Ballett Der Nussknacker erzählt Hoffmanns Märchen so, wie der Franzose Alexandre Dumas es nacherzählt hat.</td><td><a href="#ort-buchladen-buchhaendler">Buchhändler (Buchladen)</a></td></tr><tr><td><span id="nb-mariinski"></span><b>Das Mariinski-Theater</b></td><td>Grundwissen</td><td>Das Mariinski-Theater in Sankt Petersburg wurde 1860 eröffnet. Dort wird der Nussknacker zum ersten Mal aufgeführt.</td><td><a href="#ort-theater_aussen-plakat">Plakat (Vor dem Mariinski-Theater)</a></td></tr><tr><td><span id="nb-auftrag"></span><b>Der Auftrag für den Nussknacker</b></td><td>Grundwissen</td><td>Der Leiter der kaiserlichen Theater in Sankt Petersburg bat Tschaikowski um das Ballett Der Nussknacker. 1891 begann Tschaikowski mit der Musik. Das Ballett wird im Mariinski-Theater aufgeführt.</td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><span id="nb-garderobe"></span><b>Die Garderobe</b></td><td>Zusatzwissen</td><td>Im Theater geben die Gäste ihre Mäntel an der Garderobe ab. So müssen sie die dicken Wintersachen nicht mit auf ihren Platz nehmen.</td><td><a href="#ort-foyer-garderobe">Garderobe (Foyer des Theaters)</a></td></tr><tr><td><span id="nb-spitzenschuhe"></span><b>Spitzenschuhe</b></td><td>Zusatzwissen</td><td>Ballerinas tanzen auf den Zehenspitzen. Dafür ist die Spitze ihrer Schuhe innen hart: Sie besteht aus Schichten von Stoff, Papier und Leim.</td><td><a href="#ort-foyer-probensaal">Rundbogentür (Foyer des Theaters)</a></td></tr><tr><td><span id="nb-buehne"></span><b>Hinter der Bühne</b></td><td>Zusatzwissen</td><td>Hinter der Bühne arbeiten viele Menschen, die das Publikum nie sieht, zum Beispiel Bühnenbauer und Menschen für Licht und Kostüme.</td><td><a href="#ort-foyer-buehne">Schmale Tür (Foyer des Theaters)</a></td></tr><tr><td><span id="nb-orchestergraben"></span><b>Der Orchestergraben</b></td><td>Zusatzwissen</td><td>Das Orchester sitzt im Theater nicht auf der Bühne, sondern in einem tiefer liegenden Raum davor, dem Orchestergraben.</td><td><a href="#ort-foyer-zuschauerraum">Blaue Tür (Foyer des Theaters)</a></td></tr><tr><td><span id="nb-striezelmarkt"></span><b>Der Dresdner Striezelmarkt</b></td><td>Zusatzwissen</td><td>Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt.</td><td><a href="#ort-markt-nuss">Versteckter Nussknacker (Weihnachtsmarkt)</a></td></tr><tr><td><span id="nb-spieluhr"></span><b>Wie eine Spieluhr funktioniert</b></td><td>Zusatzwissen</td><td>In einer Spieluhr dreht sich eine Walze mit kleinen Stiften. Die Stifte zupfen die dünnen Metallzinken eines Kamms, und so entsteht die Melodie.</td><td><a href="#ort-buero-nuss">Versteckter Nussknacker (Theaterbüro)</a></td></tr><tr><td><span id="nb-hoffmann_vielseitig"></span><b>Hoffmann war vielseitig</b></td><td>Zusatzwissen</td><td>E. T. A. Hoffmann war nicht nur Schriftsteller. Er arbeitete als Richter, hat Musik komponiert und gezeichnet.</td><td><a href="#ort-buchladen-nuss">Versteckter Nussknacker (Buchladen)</a></td></tr><tr><td><span id="nb-tipp_fragen"></span><b>Menschen fragen</b></td><td>Tipp</td><td>Ein kleiner Nussknacker vor dem Theater hat verraten: Menschen wissen oft mehr, als sie von selbst erzählen.</td><td><a href="#ort-theater_aussen-nuss">Versteckter Nussknacker (Vor dem Mariinski-Theater)</a></td></tr><tr><td><span id="nb-tipp_musik"></span><b>Musik vorher hören</b></td><td>Tipp</td><td>Ein kleiner Nussknacker im Arbeitszimmer hat verraten: Wer Musik gut erkennen will, muss sie vorher gehört haben.</td><td><a href="#ort-arbeitszimmer-nuss">Versteckter Nussknacker (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><span id="nb-tipp_gehilfe"></span><b>Die Zahlen des Gehilfen</b></td><td>Tipp</td><td>Der Drehorgelspieler hat erzählt: Tschaikowskis Gehilfe kann sich keine Zahlen merken. Für seine Schlösser nimmt er Zahlen, die er im Raum vor Augen hat.</td><td><a href="#ort-markt-spieler">Drehorgelspieler (Weihnachtsmarkt)</a></td></tr><tr><td><span id="nb-blatt1"></span><b>Das erste Notenblatt</b></td><td>Grundwissen</td><td>Auf dem ersten Notenblatt steht der Blumenwalzer. Einen Walzer zählt man so: eins, zwei, drei, eins, zwei, drei.</td><td><a href="#ort-arbeitszimmer-notenpult">Notenpult (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><span id="nb-zar"></span><b>Der Zar</b></td><td>Zusatzwissen</td><td>Bis 1917 wurde Russland von einem Zaren regiert.</td><td><a href="#ort-buero-bild">Gemälde (Theaterbüro)</a></td></tr><tr><td><span id="nb-erzgebirge"></span><b>Nussknacker aus dem Erzgebirge</b></td><td>Zusatzwissen</td><td>Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt.</td><td><a href="#ort-buchladen_aussen-schaufenster">Schaufenster (Vor dem Buchladen)</a></td></tr></tbody></table></div>
+<h3 id="nb-melodien">Melodien</h3>
+<p class="note">Töne in deutscher Schreibweise mit Oktave (′ eingestrichen, ″ zweigestrichen) und Notenwert; dahinter die Schreibweise der Daten.</p>
+<h4 id="nb-mel-marsch">Marsch</h4>
+<div class="e" style="--d:0">Im Notizbuch zuerst als „Eine Melodie vom Weihnachtsmarkt“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 4/4.</div>
+<div class="e" style="--d:0"><b>Noten: </b>d″ (Viertel) · d″ (Viertel) · e″ (Viertel) · e″ (Viertel) · fis″ (Viertel) · d″ (Viertel) · e″ (Halbe)  <code>d5:2 d5:2 e5:2 e5:2 f#5:2 d5:2 e5:4</code></div>
+<div class="e note" style="--d:0"><b>Klänge: </b>Orchesterfassung (marsch-orchester-1-16.mp3), Klavierfassung (marsch-klavier-1-16.mp3), Spieluhrfassung (marsch-spieluhr-1-16.mp3), gesummte Fassung (marsch-summen-1-16.mp3)</div>
+<div class="e" style="--d:0">Zu hören: <a href="#ort-markt-drehorgel">Drehorgel (Weihnachtsmarkt)</a>. Den Namen erfährt das Kind: <a href="#ort-markt-drehorgel">Drehorgel (Weihnachtsmarkt)</a>.</div>
+<h4 id="nb-mel-walzer">Blumenwalzer</h4>
+<div class="e" style="--d:0">Im Notizbuch zuerst als „Eine Melodie aus der Spieluhr“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/4.</div>
+<div class="e" style="--d:0"><b>Noten: </b>a′ (Viertel) · d″ (Viertel) · fis″ (Viertel) · g″ (punktierte Halbe) · fis″ (punktierte Halbe)  <code>a4:2 d5:2 f#5:2 g5:6 f#5:6</code></div>
+<div class="e note" style="--d:0"><b>Klänge: </b>Orchesterfassung (walzer-orchester-34-60.mp3), Klavierfassung (walzer-klavier-34-60.mp3), Spieluhrfassung (walzer-spieluhr-38-60.mp3), gesummte Fassung (walzer-summen-38-60.mp3)</div>
+<div class="e" style="--d:0">Zu hören: <a href="#ort-buero-spieluhr">Spieluhr (Theaterbüro)</a>. Den Namen erfährt das Kind: <a href="#ort-buero-spieluhr">Spieluhr (Theaterbüro)</a>.</div>
+<div class="e note" style="--d:0">Ähnlich klingt: Tanz der Zuckerfee.</div>
+<h4 id="nb-mel-zuckerfee">Tanz der Zuckerfee</h4>
+<div class="e" style="--d:0">Im Notizbuch zuerst als „Eine Melodie aus der Musikdose“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/2.</div>
+<div class="e" style="--d:0"><b>Noten: </b>g″ (Achtel) · e″ (Achtel) · g″ (Viertel) · fis″ (Viertel) · dis″ (Viertel) · e″ (Viertel) · d″ (punktierte Halbe)  <code>g5:1 e5:1 g5:2 f#5:2 d#5:2 e5:2 d5:6</code></div>
+<div class="e note" style="--d:0"><b>Klänge: </b>Orchesterfassung (zuckerfee-orchester-1-16.mp3), Klavierfassung (zuckerfee-klavier-1-16.mp3), Spieluhrfassung (zuckerfee-spieluhr-5-16.mp3), gesummte Fassung (zuckerfee-summen-5-16.mp3)</div>
+<div class="e" style="--d:0">Zu hören: <a href="#ort-buchladen-musikdose">Musikdose (Buchladen)</a>. Den Namen erfährt das Kind: <a href="#ort-buchladen-musikdose">Musikdose (Buchladen)</a>.</div>
+<div class="e note" style="--d:0">Ähnlich klingt: Blumenwalzer.</div>
+<h3 id="nb-instrumente">Instrumente</h3>
+<div class="tw"><table><thead><tr><th>Instrument</th><th>Familie</th><th>Text im Notizbuch</th><th>Wo</th></tr></thead><tbody><tr><td><b>Triangel</b></td><td>Schlagwerk</td><td>Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.</td><td><a href="#ort-foyer-nuss">Versteckter Nussknacker (Foyer des Theaters)</a></td></tr><tr><td><b>Tamburin</b></td><td>Schlagwerk</td><td>Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.</td><td><a href="#ort-buchladen_aussen-nuss">Versteckter Nussknacker (Vor dem Buchladen)</a></td></tr></tbody></table></div>
+<h3 id="nb-fragen">Offene Fragen</h3>
+<div class="tw"><table><thead><tr><th>Frage</th><th>Steht im Notizbuch</th></tr></thead><tbody><tr><td>Wie heißt das Stück auf dem ersten Notenblatt?</td><td>Wenn Tschaikowski das ganze erste Blatt gesehen hat und das Stück auf dem ersten Blatt noch nicht benannt ist</td></tr><tr><td>Welche Zahl öffnet das Schloss an der Schublade?</td><td>Wenn das Kind „Das Jahr 1892“ gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist</td></tr></tbody></table></div>
+<h2 id="gegenstaende">Gegenstände in der Tasche</h2>
+<p class="note">Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, kommen diese Sätze. Stücke und Blätter zeigen dazu ihre Noten.</p>
+<h3 id="geg-blatt_a">📄 Halbes Notenblatt vom Markt</h3>
+<div class="e" style="--d:0">Woher: <a href="#ort-markt-stand">Marktstand (Weihnachtsmarkt)</a>. Gebraucht für: <a href="#kombi">Zusammensetzen</a>.</div>
+<div class="e" style="--d:0"><b>Groß ansehen:</b></div>
+<div class="e z s-E" id="z-GEG-blatt_a-01" style="--d:1"><a class="k" href="#z-GEG-blatt_a-01">GEG-blatt_a-01</a><span class="sp">Erzählerin</span><span class="tx">Ein halbes Notenblatt vom Markt. Ein paar Noten, dann ein dicker Doppelstrich.</span></div>
+<div class="e note" style="--d:1"><b>Noten: </b>Takt 3: fis″; mit Schlussstrich; Risskante links.</div>
+<h3 id="geg-blatt_b">📃 Halbes Notenblatt aus dem Büro</h3>
+<div class="e" style="--d:0">Woher: <a href="#ort-buero-papierkorb">Papierkorb (Theaterbüro)</a>. Gebraucht für: <a href="#kombi">Zusammensetzen</a>.</div>
+<div class="e" style="--d:0"><b>Groß ansehen:</b></div>
+<div class="e z s-E" id="z-GEG-blatt_b-01" style="--d:1"><a class="k" href="#z-GEG-blatt_b-01">GEG-blatt_b-01</a><span class="sp">Erzählerin</span><span class="tx">Ein halbes Notenblatt aus dem Büro. Vorn steht ein geschwungener Schlüssel, daneben eine Drei über einer Vier.</span></div>
+<div class="e note" style="--d:1"><b>Noten: </b>Takt 1 bis 2: a′ · d″ · fis″ · g″; mit Notenschlüssel und Taktangabe 3/4; Risskante rechts.</div>
+<h3 id="geg-notenblatt">📜 Notenblatt</h3>
+<div class="e" style="--d:0">Woher: <a href="#kombi">Zusammensetzen</a>. Gebraucht für: <a href="#ort-arbeitszimmer-notenpult">Notenpult (Tschaikowskis Arbeitszimmer)</a>.</div>
+<div class="e" style="--d:0"><b>Groß ansehen:</b></div>
+<div class="e z s-E" id="z-GEG-notenblatt-01" style="--d:1"><a class="k" href="#z-GEG-notenblatt-01">GEG-notenblatt-01</a><span class="sp">Erzählerin</span><span class="tx">Das ganze Notenblatt. Die Noten laufen über die Risskante hinweg.</span></div>
+<div class="e z s-P" id="z-GEG-notenblatt-02" style="--d:1"><a class="k" href="#z-GEG-notenblatt-02">GEG-notenblatt-02</a><span class="sp">Pip</span><span class="tx">Wie das wohl klingt?</span></div>
+<div class="e note" style="--d:1"><b>Noten: </b>Takt 1 bis 3: a′ · d″ · fis″ · g″ · fis″; mit Notenschlüssel, Taktangabe 3/4 und Schlussstrich.</div>
+<div class="e note" style="--d:0">Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze erste Blatt gesehen hat.</div>
+<h3 id="geg-schluessel">🔑 Schlüssel</h3>
+<div class="e" style="--d:0">Woher: <a href="#ort-buero-schublade">Schublade (Theaterbüro)</a>. Gebraucht für: <a href="#ort-buero-tuer">Tür (Theaterbüro)</a>.</div>
+<div class="e" style="--d:0"><b>Groß ansehen:</b></div>
+<div class="e z s-E" id="z-GEG-schluessel-01" style="--d:1"><a class="k" href="#z-GEG-schluessel-01">GEG-schluessel-01</a><span class="sp">Erzählerin</span><span class="tx">Ein kleiner Schlüssel aus Messing. Er lag in der Schublade im Büro.</span></div>
+<div class="e note" style="--d:0">Kein Ansehen.</div>
+<h3 id="geg-karte">🗺️ Stadtplan</h3>
+<div class="e" style="--d:0">Woher: <a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a>. Gebraucht für: –.</div>
+<div class="e note" style="--d:0">Kein Ansehen: Draußen öffnet ein Tipp die Stadtkarte, drinnen kommt ein Satz (siehe „Stadtplan drinnen“).</div>
+<h2 id="karte">Stadtkarte</h2>
+<figure><img src="drehbuch-bilder/karte.jpg" alt="Die Stadtkarte" width="480" loading="lazy"></figure>
+<p>Alle Stationen sind von Anfang an da. Draußen öffnet ein Ausgang zur Stadt (oder der Stadtplan in der Leiste) die Karte; ein Tipp auf eine Station fährt dorthin.</p>
+<div class="tw"><table><thead><tr><th>Station</th><th>Man kommt an</th><th>Wege nach</th></tr></thead><tbody><tr><td><b>Weihnachtsmarkt</b></td><td><a href="#raum-markt">Weihnachtsmarkt</a></td><td>Mariinski-Theater, Buchladen</td></tr><tr><td><b>Mariinski-Theater</b></td><td><a href="#raum-theater_aussen">Vor dem Mariinski-Theater</a></td><td>Weihnachtsmarkt, Buchladen</td></tr><tr><td><b>Buchladen</b></td><td><a href="#raum-buchladen_aussen">Vor dem Buchladen</a></td><td>Weihnachtsmarkt, Mariinski-Theater</td></tr></tbody></table></div>
+<h2 id="merkzeichen">Merkzeichen</h2>
+<p>Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was das Kind schon getan oder erfahren hat. In den Abschnitten oben stehen sie in Worten („erst wenn …“). Hier stehen ihre technischen Namen.</p>
+<div class="tw"><table><thead><tr><th>Merkzeichen</th><th>Bedeutung</th><th>Gesetzt bei</th><th>Abgefragt bei</th></tr></thead><tbody><tr><td><code>b_gruss</code></td><td>Der Buchhändler hat das Kind schon begrüßt (danach beginnt das Gespräch anders).</td><td><a href="#ort-buchladen-buchhaendler">Buchhändler (Buchladen)</a></td><td><a href="#ort-buchladen-buchhaendler">Buchhändler (Buchladen)</a></td></tr><tr><td><code>blatt_ganz</code></td><td>Das erste Notenblatt ist aus seinen Stücken zusammengesetzt.</td><td><a href="#kombi">Zusammensetzen</a></td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a>; <a href="#ort-arbeitszimmer-notenpult">Notenpult (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><code>blatt_geklaut</code></td><td>Das Kind weiß, dass die Notenblätter verschwunden sind.</td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>blatt1_benannt</code></td><td>Am Notenpult ist das Stück des ersten Blatts richtig benannt: Das Rätsel ist gelöst.</td><td><a href="#ort-arbeitszimmer-notenpult">Notenpult (Tschaikowskis Arbeitszimmer)</a></td><td><a href="#ort-arbeitszimmer-klavier">Klavier (Tschaikowskis Arbeitszimmer)</a>; <a href="#nb-fragen">Notizbuch, offene Frage</a></td></tr><tr><td><code>hat_gehoert</code></td><td>Das Kind hat mindestens eine Melodie gehört.</td><td><a href="#ort-markt-drehorgel">Drehorgel (Weihnachtsmarkt)</a>; <a href="#ort-buero-spieluhr">Spieluhr (Theaterbüro)</a>; <a href="#ort-buchladen-musikdose">Musikdose (Buchladen)</a></td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><code>hat_karte</code></td><td>Das Kind hat den Stadtplan; draußen öffnet sich damit die Stadtkarte.</td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a></td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a>; <a href="#ort-theater_aussen-strasse">Zurück in die Stadt (Vor dem Mariinski-Theater)</a>; <a href="#ort-markt-wegweiser">Wegweiser (Weihnachtsmarkt)</a>; <a href="#ort-buchladen_aussen-strasse">Zurück in die Stadt (Vor dem Buchladen)</a></td></tr><tr><td><code>kennt_ballett</code></td><td>Das Kind weiß, dass „Der Nussknacker“ ein Ballett ist.</td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>kennt_tsch</code></td><td>Das Kind kennt Tschaikowski: Er ist der Komponist und bittet um Hilfe.</td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>nb_da</code></td><td>Das Notizbuch ist da (Pip hat es überreicht).</td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>pip_da</code></td><td>Pip ist dabei: Die Anfangsszene ist vorbei.</td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a></td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a>; <a href="#ort-foyer-eingangstuer">Eingangstür (Foyer des Theaters)</a>; <a href="#ort-foyer-garderobe">Garderobe (Foyer des Theaters)</a>; <a href="#ort-foyer-hausplan">Hausplan (Foyer des Theaters)</a>; <a href="#ort-foyer-buerotuer">Tür zum Büro (Foyer des Theaters)</a>; <a href="#ort-foyer-probensaal">Rundbogentür (Foyer des Theaters)</a>; <a href="#ort-foyer-buehne">Schmale Tür (Foyer des Theaters)</a>; <a href="#ort-foyer-nuss">Versteckter Nussknacker (Foyer des Theaters)</a>; <a href="#ort-foyer-zuschauerraum">Blaue Tür (Foyer des Theaters)</a></td></tr><tr><td><code>t_gruss</code></td><td>Tschaikowski hat das Kind im Arbeitszimmer schon begrüßt (danach beginnt das Gespräch mit „Da bist du ja wieder“).</td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><code>tsch_blatt1</code></td><td>Das Kind hat Tschaikowski das ganze erste Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult.</td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a>; <a href="#ort-arbeitszimmer-notenpult">Notenpult (Tschaikowskis Arbeitszimmer)</a>; <a href="#nb-fragen">Notizbuch, offene Frage</a>; <a href="#geg-notenblatt">Notenblatt</a></td></tr><tr><td><code>zehn_uhr</code></td><td>Die Turmuhr hat zehn geschlagen (beim Fund am Marktstand). Erst jetzt geht die Tür vom Foyer ins Büro auf (Zehn-Uhr-Tor).</td><td><a href="#ort-markt-stand">Marktstand (Weihnachtsmarkt)</a></td><td><a href="#ort-foyer-buerotuer">Tür zum Büro (Foyer des Theaters)</a></td></tr><tr><td><code>gehoert:marsch</code></td><td>Die Melodie „Marsch“ wurde gehört (sie steht im Notizbuch).</td><td><a href="#ort-markt-drehorgel">Drehorgel (Weihnachtsmarkt)</a></td><td>–</td></tr><tr><td><code>gehoert:walzer</code></td><td>Die Melodie „Blumenwalzer“ wurde gehört (sie steht im Notizbuch).</td><td><a href="#ort-buero-spieluhr">Spieluhr (Theaterbüro)</a></td><td>–</td></tr><tr><td><code>gehoert:zuckerfee</code></td><td>Die Melodie „Tanz der Zuckerfee“ wurde gehört (sie steht im Notizbuch).</td><td><a href="#ort-buchladen-musikdose">Musikdose (Buchladen)</a></td><td>–</td></tr><tr><td><code>geklaert:jahr1892</code></td><td>Das Rätsel zu „Das Jahr 1892“ ist gelöst; Erinnerungen ans Notizbuch dazu hören auf.</td><td><a href="#ort-buero-schublade">Schublade (Theaterbüro)</a></td><td><a href="#nb-fragen">Notizbuch, offene Frage</a></td></tr><tr><td><code>gelernt:anfang</code></td><td>„Worum es geht“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-foyer-tsch_anfang">Tschaikowski (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>gelernt:auftrag</code></td><td>„Der Auftrag für den Nussknacker“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td><td>–</td></tr><tr><td><code>gelernt:ballett</code></td><td>„Vom Märchen zum Ballett“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-buchladen-buchhaendler">Buchhändler (Buchladen)</a></td><td><a href="#ort-buchladen-buchhaendler">Buchhändler (Buchladen)</a></td></tr><tr><td><code>gelernt:blatt1</code></td><td>„Das erste Notenblatt“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-arbeitszimmer-notenpult">Notenpult (Tschaikowskis Arbeitszimmer)</a></td><td>–</td></tr><tr><td><code>gelernt:buehne</code></td><td>„Hinter der Bühne“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-foyer-buehne">Schmale Tür (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>gelernt:erzgebirge</code></td><td>„Nussknacker aus dem Erzgebirge“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-buchladen_aussen-schaufenster">Schaufenster (Vor dem Buchladen)</a></td><td>–</td></tr><tr><td><code>gelernt:garderobe</code></td><td>„Die Garderobe“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-foyer-garderobe">Garderobe (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>gelernt:hoffmann</code></td><td>„Hoffmanns Märchen“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-buchladen-buchhaendler">Buchhändler (Buchladen)</a></td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a>; <a href="#ort-buchladen-buchhaendler">Buchhändler (Buchladen)</a></td></tr><tr><td><code>gelernt:hoffmann_vielseitig</code></td><td>„Hoffmann war vielseitig“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-buchladen-nuss">Versteckter Nussknacker (Buchladen)</a></td><td>–</td></tr><tr><td><code>gelernt:jahr1892</code></td><td>„Das Jahr 1892“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-buero-kalender">Kalender (Theaterbüro)</a></td><td><a href="#nb-fragen">Notizbuch, offene Frage</a></td></tr><tr><td><code>gelernt:lebenslauf</code></td><td>„Tschaikowskis Lebenslauf“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td><td>–</td></tr><tr><td><code>gelernt:mariinski</code></td><td>„Das Mariinski-Theater“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-theater_aussen-plakat">Plakat (Vor dem Mariinski-Theater)</a></td><td>–</td></tr><tr><td><code>gelernt:orchestergraben</code></td><td>„Der Orchestergraben“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-foyer-zuschauerraum">Blaue Tür (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>gelernt:spieluhr</code></td><td>„Wie eine Spieluhr funktioniert“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-buero-nuss">Versteckter Nussknacker (Theaterbüro)</a></td><td>–</td></tr><tr><td><code>gelernt:spitzenschuhe</code></td><td>„Spitzenschuhe“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-foyer-probensaal">Rundbogentür (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>gelernt:striezelmarkt</code></td><td>„Der Dresdner Striezelmarkt“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-markt-nuss">Versteckter Nussknacker (Weihnachtsmarkt)</a></td><td>–</td></tr><tr><td><code>gelernt:tipp_fragen</code></td><td>„Menschen fragen“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-theater_aussen-nuss">Versteckter Nussknacker (Vor dem Mariinski-Theater)</a></td><td>–</td></tr><tr><td><code>gelernt:tipp_gehilfe</code></td><td>„Die Zahlen des Gehilfen“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-markt-spieler">Drehorgelspieler (Weihnachtsmarkt)</a></td><td>–</td></tr><tr><td><code>gelernt:tipp_musik</code></td><td>„Musik vorher hören“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-arbeitszimmer-nuss">Versteckter Nussknacker (Tschaikowskis Arbeitszimmer)</a></td><td>–</td></tr><tr><td><code>gelernt:zar</code></td><td>„Der Zar“ ist gelesen und steht im Notizbuch.</td><td><a href="#ort-buero-bild">Gemälde (Theaterbüro)</a></td><td>–</td></tr><tr><td><code>instrument:tamburin</code></td><td>Das Instrument „Tamburin“ ist in der Sammlung.</td><td><a href="#ort-buchladen_aussen-nuss">Versteckter Nussknacker (Vor dem Buchladen)</a></td><td>–</td></tr><tr><td><code>instrument:triangel</code></td><td>Das Instrument „Triangel“ ist in der Sammlung.</td><td><a href="#ort-foyer-nuss">Versteckter Nussknacker (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>kennt:marsch</code></td><td>Das Kind kennt den Namen der Melodie „Marsch“.</td><td><a href="#ort-markt-drehorgel">Drehorgel (Weihnachtsmarkt)</a></td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><code>kennt:walzer</code></td><td>Das Kind kennt den Namen der Melodie „Blumenwalzer“.</td><td><a href="#ort-buero-spieluhr">Spieluhr (Theaterbüro)</a></td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a>; <a href="#ort-arbeitszimmer-klavier">Klavier (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><code>kennt:zuckerfee</code></td><td>Das Kind kennt den Namen der Melodie „Tanz der Zuckerfee“.</td><td><a href="#ort-buchladen-musikdose">Musikdose (Buchladen)</a></td><td><a href="#ort-arbeitszimmer-tsch">Tschaikowski (Tschaikowskis Arbeitszimmer)</a></td></tr><tr><td><code>nuss:arbeitszimmer</code></td><td>Der versteckte Nussknacker in „Tschaikowskis Arbeitszimmer“ ist gefunden.</td><td><a href="#ort-arbeitszimmer-nuss">Versteckter Nussknacker (Tschaikowskis Arbeitszimmer)</a></td><td>–</td></tr><tr><td><code>nuss:buchladen</code></td><td>Der versteckte Nussknacker in „Buchladen“ ist gefunden.</td><td><a href="#ort-buchladen-nuss">Versteckter Nussknacker (Buchladen)</a></td><td>–</td></tr><tr><td><code>nuss:buchladen_aussen</code></td><td>Der versteckte Nussknacker in „Vor dem Buchladen“ ist gefunden.</td><td><a href="#ort-buchladen_aussen-nuss">Versteckter Nussknacker (Vor dem Buchladen)</a></td><td>–</td></tr><tr><td><code>nuss:buero</code></td><td>Der versteckte Nussknacker in „Theaterbüro“ ist gefunden.</td><td><a href="#ort-buero-nuss">Versteckter Nussknacker (Theaterbüro)</a></td><td>–</td></tr><tr><td><code>nuss:foyer</code></td><td>Der versteckte Nussknacker in „Foyer des Theaters“ ist gefunden.</td><td><a href="#ort-foyer-nuss">Versteckter Nussknacker (Foyer des Theaters)</a></td><td>–</td></tr><tr><td><code>nuss:markt</code></td><td>Der versteckte Nussknacker in „Weihnachtsmarkt“ ist gefunden.</td><td><a href="#ort-markt-nuss">Versteckter Nussknacker (Weihnachtsmarkt)</a></td><td>–</td></tr><tr><td><code>nuss:theater_aussen</code></td><td>Der versteckte Nussknacker in „Vor dem Mariinski-Theater“ ist gefunden.</td><td><a href="#ort-theater_aussen-nuss">Versteckter Nussknacker (Vor dem Mariinski-Theater)</a></td><td>–</td></tr></tbody></table></div>
+<h2 id="unbeschrieben">Noch nicht beschrieben</h2>
+<div class="unb">
+<p>Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.</p>
+</div>
+<h2 id="zahlen">Zahlen und Stand</h2>
+<div class="tw"><table><thead><tr><th>Was</th><th>Anzahl</th></tr></thead><tbody><tr><td>Räume</td><td>7</td></tr><tr><td>Orte</td><td>41</td></tr><tr><td>Gespräche</td><td>4</td></tr><tr><td>Gesprächsabschnitte</td><td>31</td></tr><tr><td>Antworten des Kindes in Gesprächen</td><td>58</td></tr><tr><td>Gesprochene Zeilen in den Daten (Stellen)</td><td>260</td></tr><tr><td>davon im Drehbuch beschrieben</td><td>260</td></tr><tr><td>davon unter „Noch nicht beschrieben“</td><td>0</td></tr><tr><td>Verschiedene Zeilen</td><td>240</td></tr><tr><td>Zeilen im Drehbuch (gemeinsame Zeilen einmal)</td><td>242</td></tr><tr><td>Gegenprobe mit welt.js (Stellen)</td><td>260</td></tr><tr><td>Zeilen mit eigener Aufnahme</td><td>0</td></tr><tr><td>Einträge „Gelernt“</td><td>20</td></tr><tr><td>Melodien</td><td>3</td></tr><tr><td>Instrumente</td><td>2</td></tr><tr><td>Gegenstände</td><td>5</td></tr><tr><td>Versteckte Nussknacker</td><td>7</td></tr><tr><td>Merkzeichen</td><td>49</td></tr><tr><td>Warnungen</td><td>0</td></tr></tbody></table></div>
+<p class="stand">Stand der Daten: Commit e675489 vom 2026-12-15</p>
+<p class="note">Erzeugt mit <code>node tools/drehbuch.js</code> aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: <code>node tools/drehbuch.js --pruefen</code>).</p>
+</main></div>
+<script>(function(){var q=document.getElementById('suche'),info=document.getElementById('info'),t=[],i=-1;
+function weg(){t.forEach(function(e){e.classList.remove('treffer','aktiv')});t=[];i=-1}
+function such(){weg();var s=q.value.trim().toLowerCase();if(s.length<2){info.textContent='';return}
+document.querySelectorAll('main .e, main p, main td, main h4').forEach(function(e){if(e.textContent.toLowerCase().indexOf(s)>=0)t.push(e)});
+t.forEach(function(e){e.classList.add('treffer')});info.textContent=t.length?t.length+' Treffer':'nichts gefunden';geh(1)}
+function geh(r){if(!t.length)return;if(i>=0)t[i].classList.remove('aktiv');i=(i+r+t.length)%t.length;t[i].classList.add('aktiv');t[i].scrollIntoView({block:'center'});info.textContent=(i+1)+' von '+t.length+' (Enter: weiter)'}
+var z;q.addEventListener('input',function(){clearTimeout(z);z=setTimeout(such,250)});
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();geh(e.shiftKey?-1:1)}})})();</script>
+</body></html>
