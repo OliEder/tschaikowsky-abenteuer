@@ -1674,3 +1674,12 @@ test('Probe: nicht in der Bedingung sperrt das Spielen ebenfalls; ein Hören-Ort
   assert.equal(WELT.ausloesen(y,R,'h_walzer',null).art,'pause');
   assert.equal(WELT.ausloesen(y,R,'h_marsch',null).art,'hoeren');
 });
+
+/* ---- K27: Knoten mit takt (Taktspiel der Ansicht) und zeigt ---- */
+test('knoten: takt und zeigt eines Knotens gehen an die Ansicht, sonst fehlen sie',()=>{
+  const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';z.flaggen.ganz=true;
+  const t=R.b.orte.find(o=>o.id==='tsch');Object.assign(t.knoten.fund,{takt:{melodie:'walzer',fassung:'spieluhr'},zeigt:'notizbuch:instrumente'});
+  const k=WELT.knoten(z,R,'tsch','fund');
+  assert.deepEqual(k.takt,{melodie:'walzer',fassung:'spieluhr'});assert.equal(k.zeigt,'notizbuch:instrumente');
+  const h=WELT.knoten(z,R,'tsch','hallo');assert.ok(!('takt' in h)&&!('zeigt' in h));
+});

@@ -1652,3 +1652,29 @@ test('Suchlauf: ein Stück aus einer Probe bleibt erreichbar, wenn die Probe spi
   const p=PRUEFUNG.loesbar(frei,KOMBI,START,ziel);
   assert.equal(p.loesbar,true);assert.ok(!p.nie.includes('a.h_polka'),'nach dem Ziel spielt auch die Polka-Probe');
 });
+
+/* ---- K27: Melodieinstrumente bekommt das Kind von Menschen; Knoten mit takt und zeigt ---- */
+const tschIn=R=>R.b.orte.find(o=>o.id==='tsch');
+const schenkWelt=()=>{const R=gehoertWelt(),k=tschIn(R).knoten;
+  k.fund.optionen[0].setzt=['gezeigt','instrument:glockenspiel'];Object.assign(k.fund,{zeigt:'notizbuch:instrumente',takt:{melodie:'walzer',fassung:'spieluhr'}});return R};
+test('prüfen: ein Gespräch schenkt ein Melodieinstrument, ein Knoten mit takt und zeigt ist gültig',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(schenkWelt(),KOMBI,START,{katalog:katGehoert()}),[]);
+});
+for(const[wer,aendere,meldung]of[
+ ['Melodieinstrument aus einem Versteck',R=>{R.a.orte.push({id:'nuss',art:'versteck',x:3,y:3,cap:'N',lines:['E|Ein Nussknacker.'],lohn:{art:'instrument',id:'glockenspiel'}})},'a.nuss: das Melodieinstrument glockenspiel schenkt ein Mensch (Gespräch), kein Versteck'],
+ ['Antwort schenkt ein unbekanntes Instrument',R=>{tschIn(R).knoten.fund.optionen[0].setzt=['gezeigt','instrument:geige']},'b.tsch: Antwort setzt instrument:geige, das Instrument gibt es nicht im Katalog'],
+ ['Antwort schenkt das Klavier, das an seinem Ort bleibt',R=>{tschIn(R).knoten.fund.optionen[0].setzt=['gezeigt','instrument:klavier']},'b.tsch: klavier steht an seinem Ort und wird nicht verschenkt'],
+ ['zeigt mit unbekanntem Ziel',R=>{tschIn(R).knoten.fund.zeigt='karte'},"b.tsch: Knoten fund: zeigt kennt nur notizbuch:instrumente"],
+ ['takt ohne fassung',R=>{delete tschIn(R).knoten.fund.takt.fassung},'b.tsch: Knoten fund: takt braucht melodie und fassung'],
+ ['takt als Text',R=>{tschIn(R).knoten.fund.takt='walzer'},'b.tsch: Knoten fund: takt braucht melodie und fassung'],
+ ['takt mit unbekannter Melodie',R=>{tschIn(R).knoten.fund.takt.melodie='tango'},'b.tsch: Knoten fund: takt nennt unbekannte Melodie tango'],
+ ['takt mit einer Fassung, die die Melodie nicht hat',R=>{tschIn(R).knoten.fund.takt.fassung='drehorgel'},'b.tsch: Knoten fund: takt: fassung drehorgel gibt es für walzer nicht (klang)'],
+])test('prüfen: '+wer,()=>{const R=schenkWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),meldung)});
+test('prüfen: ein Instrument steht in keiner Bedingung außer im nicht eines start-Eintrags (das Geschenk kommt nur einmal); dort zählt es nicht zum Zustand',()=>{
+  const R=schenkWelt(),t=tschIn(R);t.start.unshift({nicht:['instrument:glockenspiel'],knoten:'fund'});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),[]);
+  assert.ok(!PRUEFUNG.wirksameFlaggen(R).has('instrument:glockenspiel'),'ein Instrument lenkt keinen Zug des Hauptwegs');
+  for(const aendere of[R=>{tschIn(R).knoten.hallo.optionen[0].braucht=['ganz','instrument:glockenspiel']},R=>{tschIn(R).start.unshift({wenn:['instrument:glockenspiel'],knoten:'fund'})},
+    R=>{R.b.orte.find(o=>o.id==='pult').zeige={nicht:['instrument:glockenspiel']}}]){
+    const S=schenkWelt();aendere(S);hat(PRUEFUNG.pruefen(S,KOMBI,START,{katalog:katGehoert()}),'Hauptweg darf nicht vom Instrument abhängen: instrument:glockenspiel')}
+});

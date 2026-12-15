@@ -66,7 +66,8 @@
    Gegenstand- oder Rätsel-Ort mit nachFund:[{hat,ohne,wenn,nicht,setzt,lines}]: Passen nach dem Fund Tasche und Flaggen, kommen lines an die Zeilen des Funds
    (zweites Stück eines Blatts, erste Erklärung der Tasche). Eine Antwort oder Reaktion mit akt_ende:<n> meldet es im Ergebnis (Ende eines Akts).
    Ein Versteck, das ein Instrument schenkt, meldet beim ersten Fund zeigt:'notizbuch:instrumente' (die Ansicht zeigt das Notizbuch dort oder lässt den Knopf leuchten).
-   Ein Gesprächsknoten mit leuchtet:['pip'|'notizbuch'|'karte'] meldet es in knoten (die Ansicht lässt diese Knöpfe einmal aufleuchten). Rat eines Gesprächspartners: ratGeben.
+   Ein Gesprächsknoten mit leuchtet:['pip'|'notizbuch'|'karte'] meldet es in knoten (die Ansicht lässt diese Knöpfe einmal aufleuchten).
+   Ebenso meldet knoten takt:{melodie,fassung} (die Ansicht spielt die Melodie in dieser Fassung, später mit dem Taktspiel) und zeigt:'notizbuch:instrumente' (nach einem Geschenk). Rat eines Gesprächspartners: ratGeben.
    Hand und Tasche (K23): z.hand, nimm, zurueck, ausloesen benutzt die Hand; nimmt:true behält den Gegenstand; taschenInhalt und notenblaetter für die Ansicht.
    Rätsel „Reihenfolge“ (Bildkarten): karten, lege (siehe dort).
    Tippfläche: Ein Ort kann flaeche:[[x1,y1,x2,y2],…] tragen (ein bis vier Rechtecke der Szene); x,y bleiben Laufziel und Ankerpunkt und liegen in einem davon.
@@ -171,7 +172,8 @@ const WELT=(()=>{
     if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
     const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
     return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
-      optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[]),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{})}}
+      optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[]),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{}),
+      ...(einfach(n.takt)?{takt:n.takt}:{}),...(typeof n.zeigt==='string'?{zeigt:n.zeigt}:{})}}
   function waehle(z,R,id,kid,i){
     const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
     if(!a||!antwortDa(z,a))return{ok:false};

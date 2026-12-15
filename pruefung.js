@@ -137,6 +137,8 @@ function pruefeGespraech(o,fe){
     if(Array.isArray(n.lines)&&n.lines.length){if(n.lines.length>2)m('höchstens zwei Zeilen am Stück');zl.push(...n.lines)}else m('lines fehlt (ein bis zwei Zeilen)');
     if(n.wissen!==undefined&&!text(n.wissen))m('wissen muss ein Text sein');
     if(n.leuchtet!==undefined&&!(Array.isArray(n.leuchtet)&&n.leuchtet.length&&n.leuchtet.every(x=>LEUCHTET.includes(x))))m('leuchtet kennt nur pip, notizbuch und karte');
+    if(n.zeigt!==undefined&&n.zeigt!=='notizbuch:instrumente')m('zeigt kennt nur notizbuch:instrumente'); // nach einem Geschenk zeigt die Ansicht die Instrumente
+    if(n.takt!==undefined&&!(obj(n.takt)&&text(n.takt.melodie)&&text(n.takt.fassung)))m('takt braucht melodie und fassung'); // Taktspiel der Ansicht; den Katalog prüft pruefeVerweise
     if(n.verweis!==undefined){
       if(!text(n.wissen))m('verweis braucht wissen');
       if(Array.isArray(n.verweis)&&n.verweis.length)zl.push(...n.verweis);else m('verweis muss eine nichtleere Liste sein')}
@@ -330,6 +332,13 @@ function pruefeVerweise(R,K,extra={}){
   const nurVersteck=new Set([...orte.filter(([,o])=>o.art==='versteck').map(([rid])=>'nuss:'+rid),
     ...orte.filter(([,o])=>lohn(o).art==='instrument'&&text(lohn(o).id)).map(([,o])=>'instrument:'+lohn(o).id),
     ...orte.filter(([,o])=>['wissen','tipp'].includes(lohn(o).art)&&text(lohn(o).id)&&!gelehrt.has(lohn(o).id)).map(([,o])=>'gelernt:'+lohn(o).id)]);
+  /* Instrumente sind freiwillig: instrument:<id> darf nur im nicht eines start-Eintrags stehen (ein Geschenk kommt nur einmal), in keiner anderen Bedingung,
+     die einen Zug lenkt. Dort zählt es nicht zum Zustand (wirksameFlaggen), denn der Knoten bietet immer den Weg zum übrigen Gespräch. */
+  const instrumentLesen=o=>[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),
+    ...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>liste(e.wenn)),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),
+    ...(obj(o.probe)?[...liste(o.probe.wenn),...liste(o.probe.nicht)]:[])].filter(n=>text(n)&&n.startsWith('instrument:'));
+  for(const[,o,k]of orte)for(const n of new Set(instrumentLesen(o)))f.push(k+': Hauptweg darf nicht vom Instrument abhängen: '+n);
+  for(const[rid,r]of Object.entries(R))if(obj(r))for(const e of liste(r.eintritt).filter(obj))for(const n of[...liste(e.wenn),...liste(e.nicht)])if(text(n)&&n.startsWith('instrument:'))f.push(rid+': eintritt: Hauptweg darf nicht vom Instrument abhängen: '+n);
   for(const[rid,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
@@ -367,6 +376,17 @@ function pruefeVerweise(R,K,extra={}){
       if(o.fassung==='orchester'||(o.fassung===undefined&&obj(m.klang)&&hat(m.klang,'orchester')))f.push(k+': Orchester nur bei einer Probe (probe)');
       if(text(m.gehoertAls)&&fa!==m.gehoertAls)f.push(k+': spielt '+fa+', im Notizbuch steht '+o.melodie+' aber als '+m.gehoertAls+' (gehoertAls)')}}
   const instr=KAT&&obj(KAT.instrumente)?KAT.instrumente:{};
+  /* Melodieinstrumente bekommt das Kind von Menschen (Entwurf, Drehbuch-Gerüst, Auftraggeber 16.12.2026): ein Gespräch setzt instrument:<id>, kein Versteck;
+     ein Instrument mit ort (das Klavier) wird nie verschenkt. Ein Knoten mit takt nennt eine Melodie und eine ihrer Fassungen. */
+  if(KAT)for(const[,o,k]of orte){
+    if(o.art==='versteck'&&obj(o.lohn)&&o.lohn.art==='instrument'&&hat(instr,o.lohn.id)&&obj(instr[o.lohn.id])&&instr[o.lohn.id].art==='melodie'&&!instr[o.lohn.id].ort)
+      f.push(k+': das Melodieinstrument '+o.lohn.id+' schenkt ein Mensch (Gespräch), kein Versteck');
+    for(const a of antworten(o))for(const n of liste(a.setzt).filter(x=>text(x)&&x.startsWith('instrument:'))){const id=n.slice(11);
+      if(!hat(instr,id))f.push(k+': Antwort setzt '+n+', das Instrument gibt es nicht im Katalog');
+      else if(obj(instr[id])&&instr[id].ort)f.push(k+': '+id+' steht an seinem Ort und wird nicht verschenkt')}
+    for(const[kid,n]of knoten(o))if(obj(n.takt)&&text(n.takt.melodie)&&text(n.takt.fassung)){const m=obj(KAT.melodien)&&hat(KAT.melodien,n.takt.melodie)?KAT.melodien[n.takt.melodie]:null;
+      if(!m)f.push(k+': Knoten '+kid+': takt nennt unbekannte Melodie '+n.takt.melodie);
+      else if(!(obj(m.klang)&&hat(m.klang,n.takt.fassung)))f.push(k+': Knoten '+kid+': takt: fassung '+n.takt.fassung+' gibt es für '+n.takt.melodie+' nicht (klang)')}}
   for(const[rid,o,k]of orte)if(text(o.spielbar)&&KAT){ // spielbar nennt ein Melodieinstrument des Katalogs; je Melodie des Katalogs ein Satz
     const i=hat(instr,o.spielbar)&&obj(instr[o.spielbar])?instr[o.spielbar]:null;
     if(!i||i.art!=='melodie')f.push(k+': spielbar '+o.spielbar+' ist kein Melodieinstrument im Katalog');
@@ -663,7 +683,9 @@ const texteGegenstaende=G=>obj(G)?Object.values(G).flatMap(g=>obj(g)&&Array.isAr
    gehoert:<melodie> für erstmals bei einem Hören-Ort, nuss:<raum> und instrument:<id> der Verstecke (nur Anzeige und Zähler; das Versteck liest gelernt:<wissen> nur, um das Wissen beim nächsten Antippen noch einmal zu zeigen) und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
    Steht eine davon zugleich in einer der Bedingungen oben (zum Beispiel braucht eines Tors), zählt sie dort. Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
    Seit K20 auch leitet (wenn, nicht: Umleitung ins Gespräch vor der Sperre) und kennt:<lösung> eines Rätsels benennen (geloest und benenne lesen es).
-   Seit K23 auch abgelegt:<raum.ort> eines Orts mit nimmt (fehlt liest es). Seit K26 auch wenn und nicht einer Probe an einem Hören-Ort. Die Hand (z.hand) zählt nicht zum Zustand: Der Suchlauf übergibt den benutzten
+   Seit K23 auch abgelegt:<raum.ort> eines Orts mit nimmt (fehlt liest es). Seit K26 auch wenn und nicht einer Probe an einem Hören-Ort.
+   Seit K27 nicht instrument:<id> im nicht eines start-Eintrags: pruefen lässt Instrumente nur dort zu, und der Startknoten des Geschenks führt immer auch zum übrigen
+   Gespräch (Test in raeume.test.js); ein Zustand mit und einer ohne Instrument unterscheiden sich in keinem Zug außer dem Geschenk selbst. Die Hand (z.hand) zählt nicht zum Zustand: Der Suchlauf übergibt den benutzten
    Gegenstand selbst (jeder Gegenstand der Tasche, der zum mit eines Orts passt), die Hand wählt ihn in der Ansicht nur aus.
    Keine Lesestelle sind nachFund (Bedingungen nur für Zeilen) und rat (Reihen mit wenn, nicht, hat, ohne): Der Rat ändert nur gesprochene Zeilen und Zähler außerhalb des Zustandsschlüssels, keinen Zug.
    Keine Lesestelle sind die flagge einer Kombination (kombinieren setzt sie nur) und migriere (liest Flaggen beim Laden eines Spielstands, nie im Suchlauf).
@@ -681,7 +703,7 @@ function wirksameFlaggen(R){
     for(const x of liste(o.reaktionen))if(obj(x)){nimm(x.wenn);nimm(x.nicht)}
     const mitWissen=liste(o.reaktionen).filter(x=>obj(x)&&x.wissen);
     if(mitWissen.length>1)for(const x of mitWissen)s.add('gelernt:'+x.wissen);
-    for(const e of liste(o.start))if(obj(e)){nimm(e.wenn);nimm(e.nicht)}
+    for(const e of liste(o.start))if(obj(e)){nimm(e.wenn);nimm(liste(e.nicht).filter(n=>!(typeof n==='string'&&n.startsWith('instrument:'))))} // ein Geschenk (instrument:<id>) lenkt keinen Zug, pruefen sichert das
     if(obj(o.knoten))for(const n of Object.values(o.knoten))for(const a of liste(n.optionen)){nimm(a.braucht);nimm(a.nicht)}}
   return s}
 /* Suchlauf über alle Zustände. Ein Zustand ohne Weg zum Ziel ist eine Sackgasse.
