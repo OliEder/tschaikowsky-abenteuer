@@ -2,7 +2,7 @@
 /* Akt-1-Ausschnitt der Spielwelt (Prototyp 2): Markt, Theater (Außenansicht, Foyer als Verteiler, Büro, Arbeitszimmer), Buchladen (Außenansicht, Laden). Koordinaten 160×100.
    Die Lagen der Orte, Wege und Stationen sind aus den Bildern unter img/szenen/ und img/karte.jpg gelesen (Spielkoordinate x = Pixel/8, y = Pixel/7,14 bei 1280×714).
    Die Texte laufen ohne Aufnahme (fertig:false). Sprecher wie in data.js: E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler.
-   K16: Das Spiel beginnt im Foyer mit der Anfangsszene (foyer.tsch_anfang, ausgelöst durch eintritt beim Betreten, bis pip_da). Sie setzt das Vorwissen
+   Das Spiel beginnt im Foyer mit der Anfangsszene (foyer.tsch_anfang, ausgelöst durch eintritt beim Betreten, bis pip_da). Sie setzt das Vorwissen
    (kennt_tsch, hat_karte, pip_da, nb_da, blatt_geklaut, kennt_ballett) und gibt den Stadtplan; erst danach öffnen sich die Türen des Foyers.
    Alle Texte außerhalb des Foyers dürfen dieses Wissen voraussetzen (Entwurf 2026-12-15-akt1-ablauf-und-dramaturgie.md).
    Figuren (figur:'<name>', Bild img/fig/<name>.webp) stehen mit dem Fußpunkt x,y auf dem Boden. */
@@ -15,7 +15,7 @@ const RAEUME={
   eingaenge:{start:[60,88]},
   orte:[
    {id:'hebel',art:'ansehen',x:128,y:63,cap:'Nussknacker',
-    reaktionen:[{id:'knack',lines:[ // ein Spaß ohne Fortschritt (K16): Pip stellt sich in der Anfangsszene vor
+    reaktionen:[{id:'knack',lines:[ // ein Spaß ohne Fortschritt: Pip stellt sich in der Anfangsszene vor
       'E|Neben einem Stand steht ein großer, geschnitzter Nussknacker. Du drückst den Hebel in seinem Rücken. Knack!',
       'P|Huch! Mit dem lege ich mich lieber nicht an. Der knackt sogar Mäuse!']}],
     sonst:[['E|Knack! Der Nussknacker beißt auf eine Nuss, die gar nicht da ist.'],['E|Es riecht nach gebrannten Mandeln.']]},
@@ -28,17 +28,18 @@ const RAEUME={
      'E|Du schreibst dir die Noten auf, so gut du kannst.']},
    {id:'spieler',art:'gespraech',x:50,y:82,cap:'Drehorgelspieler',figur:'drehorgel',
     start:[{knoten:'hallo'}],
-    knoten:{ // der Tipp zum Schloss ist Hilfe, keine Voraussetzung: gelernt:tipp_gehilfe steht in keiner Bedingung außer der eigenen Antwort
+    knoten:{ // der Tipp zum Schloss ist Hilfe, keine Voraussetzung: gelernt:tipp_gehilfe steht in keiner Bedingung
      hallo:{lines:['D|Guten Tag! Kalt heute, was? Da helfen nur Musik und gebrannte Mandeln.'],optionen:[
        {text:'Spielen Sie etwas?',weiter:'spielen'},
        {text:'Haben Sie hier Papier gesehen?',weiter:'blatt'},
-       {text:'Kennen Sie jemanden vom Theater?',nicht:['gelernt:tipp_gehilfe'],weiter:'gehilfe'},
+       {text:'Kennen Sie jemanden vom Theater?',weiter:'gehilfe'},
        {text:'Frohe Weihnachten!',ende:true}]},
      spielen:{lines:['D|Dreh ruhig selbst an der Kurbel! Die Melodie stammt aus dem neuen Ballett.','D|Im Frühjahr hat man sie schon im Konzert gespielt. Jetzt summt sie die halbe Stadt.'],optionen:[
        {text:'Danke!',ende:true}]},
      blatt:{lines:['D|Papier? Heute Morgen flog ein Blatt über den Platz.','D|Es blieb bei einem Stand mit Laternen hängen.'],optionen:[ // eine Richtung, nicht die Stelle (Pips dritte Stufe am Marktstand verweist hierher)
        {text:'Danke!',ende:true}]},
-     gehilfe:{lines:['D|Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.','D|Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro, was an der Wand hängt.'],wissen:'tipp_gehilfe',optionen:[
+     gehilfe:{lines:['D|Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.','D|Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro, was an der Wand hängt.'],wissen:'tipp_gehilfe',
+       verweis:['D|Den Gehilfen? Von dem habe ich dir schon erzählt. Steht bestimmt in deinem Notizbuch!'],optionen:[
        {text:'Danke für den Tipp!',ende:true}]}}},
    nuss(36,59,{art:'wissen',id:'striezelmarkt'},['E|In der Auslage eines kleinen Standes steht, zwischen den Waren, ein winziger Nussknacker.','P|Er flüstert: Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt.']),
    {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
@@ -59,7 +60,7 @@ const RAEUME={
    {id:'schublade',art:'raetsel',x:73,y:61,cap:'Schublade',gibt:'schluessel',klaert:['jahr1892'],
     raetsel:{code:'Das Zahlenschloss hat vier Stellen. Welche Zahl öffnet es?',ans:'1892',why:'P|Schau dir die Dinge im Raum genau an.'},
     nach:['E|Klick! In der Schublade liegt ein kleiner Schlüssel.'],
-    hinweise:['P|Ein Zahlenschloss mit vier Stellen … wer sperrt so etwas ab?','P|Vielleicht steht die Zahl ja irgendwo hier im Raum.','P|Frag mal auf dem Markt, wer hier so alles zum Theater kommt.'], // Stufe 3: der Drehorgelspieler und sein Tipp (K16c)
+    hinweise:['P|Ein Zahlenschloss mit vier Stellen … wer sperrt so etwas ab?','P|Vielleicht steht die Zahl ja irgendwo hier im Raum.','P|Frag mal auf dem Markt, wer hier so alles zum Theater kommt.'], // Stufe 3: der Drehorgelspieler und sein Tipp
     irre:{text:'P|Ich wette, die Zahl steht auf dem Gemälde an der Wand!',ort:'bild',gestaendnis:'P|Äh … da war keine Zahl. Das war nur ein kleiner Scherz. Fast.'}},
    {id:'spieluhr',art:'hoeren',melodie:'walzer',flagge:'hat_gehoert',x:48,y:53,cap:'Spieluhr',e:'🎶',lines:[
      'E|Auf dem Regal steht eine Spieluhr. Du ziehst sie auf, und eine Melodie zum Drehen erklingt.',
@@ -80,23 +81,25 @@ const RAEUME={
     start:[{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}],
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien)
      hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon eine Spur von meinen Blättern?','T|Der Mäusekönig hat sogar mein erstes Notenblatt zerrissen.'],optionen:[
-       {text:'Wie sind Sie Komponist geworden?',nicht:['gelernt:lebenslauf'],setzt:['t_gruss'],weiter:'leben'},
-       {text:'Wie kam der Nussknacker zu Ihnen?',nicht:['gelernt:auftrag'],setzt:['t_gruss'],weiter:'auftrag'},
+       {text:'Wie sind Sie Komponist geworden?',setzt:['t_gruss'],weiter:'leben'},
+       {text:'Wie kam der Nussknacker zu Ihnen?',setzt:['t_gruss'],weiter:'auftrag'},
        {text:'Ich habe unterwegs Melodien gehört.',braucht:['hat_gehoert'],setzt:['t_gruss'],weiter:'melodien'},
        {text:'Ich schaue mich noch um.',setzt:['t_gruss'],ende:true}]},
      wieder:{lines:['T|Da bist du ja wieder! Womit kann ich helfen?'],optionen:[
-       {text:'Wie sind Sie Komponist geworden?',nicht:['gelernt:lebenslauf'],weiter:'leben'},
-       {text:'Wie kam der Nussknacker zu Ihnen?',nicht:['gelernt:auftrag'],weiter:'auftrag'},
+       {text:'Wie sind Sie Komponist geworden?',weiter:'leben'},
+       {text:'Wie kam der Nussknacker zu Ihnen?',weiter:'auftrag'},
        {text:'Ich habe unterwegs Melodien gehört.',braucht:['hat_gehoert'],weiter:'melodien'},
        {text:'Ich schaue mich noch um.',ende:true}]},
      maerchen:{lines:['T|Ah, du warst im Buchladen! Ja, Hoffmanns Märchen ist der Anfang von allem.','T|Im Ballett tanzt ihr die Geschichte, und das Orchester erzählt sie mit Musik.'],optionen:[
        {text:'Danke!',weiter:'wieder'}]},
-     leben:{lines:['T|Ich wurde 1840 in Wotkinsk geboren, einer kleinen Stadt weit weg von hier.','T|Als Kind hörte ich ein Orchestrion, eine große mechanische Orgel. Später lernte ich bei Anton Rubinstein.'],wissen:'lebenslauf',optionen:[
+     leben:{lines:['T|Ich wurde 1840 in Wotkinsk geboren, einer kleinen Stadt weit weg von hier.','T|Als Kind hörte ich ein Orchestrion, eine große mechanische Orgel. Später lernte ich bei Anton Rubinstein.'],wissen:'lebenslauf',
+       verweis:['T|Meine Kindheit in Wotkinsk? Davon habe ich dir schon erzählt. Schau in dein Notizbuch!'],optionen:[
        {text:'Und was haben Sie komponiert?',weiter:'werke'},
        {text:'Danke, das merke ich mir.',weiter:'wieder'}]},
      werke:{lines:['T|Ich schrieb Schwanensee und Dornröschen. Jetzt wird der Nussknacker einstudiert.'],optionen:[
        {text:'Danke!',weiter:'wieder'}]},
-     auftrag:{lines:['T|Der Leiter der Theater in Sankt Petersburg bat mich um ein neues Ballett. Es erzählt vom Nussknacker.','T|1891 begann ich mit der Musik. Bald wird im Mariinski-Theater dazu getanzt.'],wissen:'auftrag',optionen:[
+     auftrag:{lines:['T|Der Leiter der Theater in Sankt Petersburg bat mich um ein neues Ballett. Es erzählt vom Nussknacker.','T|1891 begann ich mit der Musik. Bald wird im Mariinski-Theater dazu getanzt.'],wissen:'auftrag',
+       verweis:['T|Den Auftrag für das Ballett kennst du schon. Er steht in deinem Notizbuch.'],optionen:[
        {text:'Das Märchen kenne ich aus dem Buchladen!',braucht:['gelernt:hoffmann'],weiter:'maerchen'}, // Variante, wer schon im Buchladen war
        {text:'Danke, das merke ich mir.',weiter:'wieder'}]},
      melodien:{lines:['T|Melodien? Die liebe ich! Welche ist dir im Kopf geblieben?'],optionen:[
@@ -133,18 +136,20 @@ const RAEUME={
    {id:'buchhaendler',art:'gespraech',x:57,y:88,cap:'Buchhändler',figur:'buch',
     start:[{wenn:['b_gruss'],knoten:'wieder'},{knoten:'hallo'}],
     knoten:{
-     hallo:{lines:['B|Willkommen in meinem Buchladen! Die ganze Stadt redet vom neuen Ballett im Theater.','B|Am Fenster liegt das Buch mit der Geschichte dazu.'],optionen:[ // er kennt das Ballett aus der Stadt und sagt es von sich aus (K16)
-       {text:'Was ist das für ein Buch?',nicht:['gelernt:hoffmann'],setzt:['b_gruss'],weiter:'hoffmann'},
+     hallo:{lines:['B|Willkommen in meinem Buchladen! Die ganze Stadt redet vom neuen Ballett im Theater.','B|Am Fenster liegt das Buch mit der Geschichte dazu.'],optionen:[ // er kennt das Ballett aus der Stadt und sagt es von sich aus
+       {text:'Was ist das für ein Buch?',setzt:['b_gruss'],weiter:'hoffmann'},
        {text:'Ich schaue mich nur um.',setzt:['b_gruss'],ende:true}]},
      wieder:{lines:['B|Schön, dass du wiederkommst! Was darf es sein?'],optionen:[
-       {text:'Erzählen Sie mir von dem Buch am Fenster.',nicht:['gelernt:hoffmann'],weiter:'hoffmann'},
-       {text:'Und wie wird das Märchen zum Ballett?',braucht:['gelernt:hoffmann'],nicht:['gelernt:ballett'],weiter:'ballett'},
+       {text:'Erzählen Sie mir von dem Buch am Fenster.',weiter:'hoffmann'},
+       {text:'Und wie wird das Märchen zum Ballett?',braucht:['gelernt:hoffmann'],weiter:'ballett'},
        {text:'Und die Musik dazu?',braucht:['gelernt:ballett'],weiter:'musik'},
        {text:'Ich schaue mich nur um.',ende:true}]},
-     hoffmann:{lines:['B|Das ist „Nussknacker und Mausekönig“ von E. T. A. Hoffmann, geschrieben 1816.','B|Ein Märchen über ein Mädchen, einen Nussknacker und einen Mäusekönig mit sieben Köpfen.'],wissen:'hoffmann',optionen:[
-       {text:'Und wie wird das Märchen zum Ballett?',nicht:['gelernt:ballett'],weiter:'ballett'},
+     hoffmann:{lines:['B|Das ist „Nussknacker und Mausekönig“ von E. T. A. Hoffmann, geschrieben 1816.','B|Ein Märchen über ein Mädchen, einen Nussknacker und einen Mäusekönig mit sieben Köpfen.'],wissen:'hoffmann',
+       verweis:['B|Das Buch am Fenster? Das hast du dir doch schon aufgeschrieben. Schau in dein Notizbuch!'],optionen:[
+       {text:'Und wie wird das Märchen zum Ballett?',weiter:'ballett'},
        {text:'Danke!',weiter:'wieder'}]},
-     ballett:{lines:['B|Das Ballett im Theater erzählt genau diese Geschichte.','B|Und zwar so, wie sie der Franzose Alexandre Dumas nacherzählt hat.'],wissen:'ballett',optionen:[
+     ballett:{lines:['B|Das Ballett im Theater erzählt genau diese Geschichte.','B|Und zwar so, wie sie der Franzose Alexandre Dumas nacherzählt hat.'],wissen:'ballett',
+       verweis:['B|Wie das Märchen zum Ballett wird? Das weißt du schon, es steht in deinem Notizbuch.'],optionen:[
        {text:'Und die Musik dazu?',weiter:'musik'},
        {text:'Danke!',weiter:'wieder'}]},
      musik:{lines:['B|Die hat Herr Tschaikowski geschrieben. Er arbeitet gerade im Theater an seinem Ballett.'],optionen:[
@@ -240,7 +245,8 @@ const RAEUME={
 
 const KOMBI=[
  {a:'blatt_a',b:'blatt_b',ergibt:'notenblatt',lines:['E|Die beiden Hälften passen genau zusammen: ein ganzes Notenblatt!'],
-  hinweise:['P|Zwei Stücke Papier, die nicht zufällig gerissen aussehen …','P|Schau dir die Risskanten an. Passen die nicht zusammen?','P|Tippe in der Leiste die eine Hälfte an und danach die andere.']} // Stufe 3 bleibt eine Bedienhilfe: Zusammensetzen ist kein Rätsel
+  hinweise:['P|Zwei Stücke Papier, die nicht zufällig gerissen aussehen …','P|Schau dir die Risskanten an. Passen die nicht zusammen?','P|Tippe in der Leiste die eine Hälfte an und danach die andere.'],
+  ohneAufwand:true} // Stufe 3 ist eine Bedienhilfe, kein Rätsel: Pip steigert hier auch ohne neue Handlung
 ];
 
 const GEGENSTAENDE={
@@ -251,12 +257,12 @@ const GEGENSTAENDE={
  karte:{name:'Stadtplan',e:'🗺️'}
 };
 
-/* Pip ohne neue Handlung des Kindes (K16c): Er steigert die Hilfe nicht, sondern stupst freundlich. WELT.hinweis wählt, nie denselben zweimal hintereinander. */
+/* Pip ohne neue Handlung des Kindes: Er steigert die Hilfe nicht, sondern stupst freundlich. WELT.hinweis wählt, nie denselben zweimal hintereinander. */
 const PIP_WARTE=['P|Ich glaube, du hast dich noch nicht überall umgesehen.','P|Hast du schon mit allen geredet, die hier herumstehen?','P|Mein Schnurrhaar sagt: Schau dich erst noch ein bisschen um.',
  'P|Ich denke noch nach. Tipp doch inzwischen mal etwas Neues an!','P|Hmm. Mir fällt erst wieder etwas ein, wenn du etwas Neues entdeckt hast.','P|Mäuse denken besser mit vollem Bauch. Und Kinder mit offenen Augen!',
  'P|Vielleicht weiß jemand anderes mehr als ich. Frag doch mal herum!'];
 
-/* Antworten auf einen Klick ohne Ort (K16): kurz, freundlich, verraten nichts. WELT.leer wählt aus allgemein und dem Vorrat des Raums,
+/* Antworten auf einen Klick ohne Ort: kurz, freundlich, verraten nichts. WELT.leer wählt aus allgemein und dem Vorrat des Raums,
    nie dieselbe zweimal hintereinander; Pip spricht erst ab pip_da. Jede Zeile braucht eine Aufnahme, sobald ihr Raum fertig ist. */
 const LEER={
  allgemein:[['E|Hier gibt es nichts. Nicht mal Mäuse.'],['P|Da ist nichts. Ich habe extra geschnuppert.'],['E|Du schaust ganz genau hin. Da ist wirklich nichts.'],
@@ -271,7 +277,7 @@ const LEER={
 };
 
 /* Katalog: Melodien (Noten als [Ton, Dauer in Achteln], füllen ganze Takte), Wissen für das Notizbuch, offene Fragen.
-   Noten (K12b): Tonhöhen der Ausschnitte audio/nk/<id>.mp3 gemessen (Spektrum, Einsätze) und mit der Partitur verglichen
+   Noten: Tonhöhen der Ausschnitte audio/nk/<id>.mp3 gemessen (Spektrum, Einsätze) und mit der Partitur verglichen
    (IMSLP, Jurgenson-Partitur und Klavierauszug Tanejew). Das Format kennt keine Pausen, Sechzehntel und Triolen, daher vereinfacht:
    - marsch: aus der Aufnahme und der Partitur belegt (G-Dur, Takt 1–2, Oberstimme; Ausschnitt 2,3–5,6 s). Achtel mit Achtelpause
      als Viertel, die Sechzehnteltriole d-d-d als ein Viertel d.

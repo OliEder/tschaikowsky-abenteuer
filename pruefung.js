@@ -207,10 +207,11 @@ function pruefeVerweise(R,K,extra={}){
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
     if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
     for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
-    for(const[kid,n]of knoten(o))if(n.verweis!==undefined&&text(n.wissen)&&!klaert.has(n.wissen))f.push(k+': Knoten '+kid+': verweis, aber kein Rätsel mit klaert '+n.wissen);
     if(o.klaert!==undefined){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
+    /* Eine Reaktion verweist aufs Notizbuch, solange ein Rätsel offen ist (braucht also eines mit klaert). Ein Gesprächsknoten zeigt seinen verweis
+       statt der vollen Wiederholung, sobald das Wissen gelesen ist, und braucht kein Rätsel. */
     for(const r of reaktionen(o))if(r.verweis!==undefined&&text(r.wissen)&&!klaert.has(r.wissen))f.push(k+': Reaktion '+r.id+': verweis, aber kein Rätsel mit klaert '+r.wissen);
     if(obj(o.irre)&&text(o.irre.ort)){
       const ziel=liste(R[rid].orte).find(x=>obj(x)&&x.id===o.irre.ort); // der Irrweg bleibt im Raum und führt zu einer Reaktion
@@ -256,6 +257,7 @@ function pruefeKombi(K){
     if(c.a===c.b)fe('a und b müssen verschieden sein');
     if(paare.has(p))fe('doppeltes Paar');paare.add(p);
     if(Array.isArray(c.hinweise)&&c.hinweise.length!==3)fe('Hinweise brauchen genau 3 Stufen');
+    if(c.ohneAufwand!==undefined&&typeof c.ohneAufwand!=='boolean')fe('ohneAufwand muss true oder false sein'); // Pip steigert diese Reihe auch ohne neue Handlung
     zeilen(zl,fe)});
   return f}
 
@@ -330,7 +332,7 @@ function pruefeKatalog(KAT){
     for(const n of['wenn','nicht'])if(q[n]!==undefined&&!(Array.isArray(q[n])&&Array.from(q[n]).every(text)))fe(n+' muss eine Liste von Flaggen sein')});
   return f}
 
-/* Vorrat der Antworten auf leere Klicks (LEER, K16): allgemein und je Raum eine nichtleere Liste nichtleerer Antworten mit gültigen Zeilen */
+/* Vorrat der Antworten auf leere Klicks (LEER): allgemein und je Raum eine nichtleere Liste nichtleerer Antworten mit gültigen Zeilen */
 function pruefeLeer(L,R){
   if(!obj(L))return['Leer: muss ein Objekt sein'];
   const f=[],fe=m=>f.push('Leer: '+m);
@@ -341,7 +343,7 @@ function pruefeLeer(L,R){
     zeilen(v.flat(),m=>fe(k+': '+m))}
   return f}
 
-/* Sätze, mit denen Pip wartet (PIP_WARTE, K16c): eine nichtleere Liste gültiger Zeilen, nur Pip spricht */
+/* Sätze, mit denen Pip wartet (PIP_WARTE): eine nichtleere Liste gültiger Zeilen, nur Pip spricht */
 function pruefeWarte(W){
   if(!(Array.isArray(W)&&W.length))return['Pip wartet: muss eine nichtleere Liste von Zeilen sein'];
   const f=[],fe=m=>f.push('Pip wartet: '+m);
@@ -349,9 +351,9 @@ function pruefeWarte(W){
   for(const z of zl)if(typeof z==='string'&&ZEILE.test(z)&&!z.startsWith('P|'))fe('nur Pip spricht: '+z);
   return f}
 
-/* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte (K7), sonst gilt ein Ausgang mit ziel karte als Fehler.
-   extra.katalog: der Katalog (K9), sonst gilt ein Hören-Ort als Fehler. extra.leer: der Vorrat für leere Klicks (K16), wird geprüft, wenn er übergeben ist.
-   extra.warte: Pips Sätze beim Warten (K16c), ebenso. */
+/* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte, sonst gilt ein Ausgang mit ziel karte als Fehler.
+   extra.katalog: der Katalog, sonst gilt ein Hören-Ort als Fehler. extra.leer: der Vorrat für leere Klicks, wird geprüft, wenn er übergeben ist.
+   extra.warte: Pips Sätze beim Warten, ebenso. */
 function pruefen(R,K,start,extra){
   extra=extra||{};
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
@@ -388,7 +390,7 @@ const texteWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(z
 
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
    Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
-   wenn und nicht von zeige an Orten (K16, sichtbar sperrt ausloesen) und von eintritt der Räume (K16, der Suchlauf löst den Ort beim Betreten aus),
+   wenn und nicht von zeige an Orten (sichtbar sperrt ausloesen) und von eintritt der Räume (der Suchlauf löst den Ort beim Betreten aus),
    dazu gelernt:<wissen> bei mehreren Wissen an einem Ort (reagiere zeigt die erste Reaktion mit noch ungelesenem Wissen, diese Flaggen steuern die Reihenfolge;
    ein einzelnes Wissen je Ort bleibt frei). Frei bleiben Flaggen, die welt.js nur für die Anzeige liest, ohne dass ein Zug davon abhängt:
    gehoert:<melodie> für erstmals bei einem Hören-Ort, nuss:<raum> und instrument:<id> der Verstecke (nur Anzeige und Zähler; das Versteck liest gelernt:<wissen> nur, um das Wissen beim nächsten Antippen noch einmal zu zeigen) und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
@@ -434,12 +436,12 @@ function gespraechZustaende(z,R,o,b,ctx){
   return aus}
 /* Alle Folgezustände von z (Schlüssel kz) als Map Schlüssel -> Zustand. erreicht sammelt die Orte, die sich auslösen ließen (nicht gesperrt, nicht unsichtbar).
    Wissen aus einer Reaktion gilt als bis zum Ende gelesen; gesehen und zaehler zählen nicht zum Zustandsschlüssel.
-   Wer einen Raum betritt (Ausgang in einen Raum, Reise über die Karte), für den löst die Ansicht sofort den Ort aus eintritt aus (K16):
+   Wer einen Raum betritt (Ausgang in einen Raum, Reise über die Karte), für den löst die Ansicht sofort den Ort aus eintritt aus:
    Statt des bloßen Raumwechsels zählen dann die Zustände danach (bei einem Gespräch jede Stelle, an der man es verlassen kann).
    Ist der Ort gesperrt, bleibt es beim Raumwechsel. Der Startzustand selbst bleibt unberührt, der Ort lässt sich dort ja antippen. */
 function schritte(z,kz,R,K,ctx,erreicht,karte){
   const aus=new Map();
-  const nimm=c=>{delete c.bekannt;const k=zk(c,ctx);if(k!==kz)aus.set(k,c)}; // bekannt (Fortschritt, K16c) lenkt keinen Zug und machte jede Kopie nur größer
+  const nimm=c=>{delete c.bekannt;const k=zk(c,ctx);if(k!==kz)aus.set(k,c)}; // bekannt (Fortschritt) lenkt keinen Zug und machte jede Kopie nur größer
   const betrete=c=>{
     const id=WELT.eintritt(c,R);
     if(!id)return nimm(c);

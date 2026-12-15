@@ -1063,3 +1063,135 @@ test('Hinweis: der Irrweg kommt nur bei einer echten Steigerung, das Geständnis
   assert.deepEqual(WELT.hinweis(z,R,[],()=>0.1,WARTE),{text:'P|h2',stufe:1},'der Irrweg war keine Steigerung, die Handlung davor zählt');
   assert.equal(WELT.hinweis(z,R,[],()=>0.1,WARTE).wartet,true);
 });
+
+/* ---- Hilfe darf nicht blockieren: Kombinationen ohne Aufwand; ist nichts Neues mehr möglich, steigert Pip auch ohne neue Handlung ---- */
+const fertigWelt=()=>{ // Raum a: ein Schloss, ein Bild mit Wissen, ein Tor nach b, das (ohne offen) zu bleibt
+  const R={a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[
+    {id:'schloss',art:'raetsel',x:10,y:50,cap:'Schloss',raetsel:{code:'?',ans:'1892'},gibt:'stein',hinweise:['P|h1','P|h2','P|h3']},
+    {id:'bild',art:'ansehen',x:40,y:50,cap:'Bild',reaktionen:[{id:'r',wissen:'w',lines:['E|Ein Bild.']}]},
+    {id:'tor',art:'ausgang',x:90,y:50,cap:'Tor',ziel:['b','e'],braucht:['offen'],sperrgrund:'P|Zu.'}]},
+   b:{titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'zurueck',art:'ausgang',x:5,y:50,cap:'Zurück',ziel:['a','start']}]}};
+  return{R,z:WELT.neu(R,START_A)}};
+const erkunde=(z,R,ids=['schloss','bild','tor'])=>{for(const id of ids)WELT.ausloesen(z,R,id)};
+
+test('neuesMoeglich: alles angetippt und gelesen, das Tor zu: nichts Neues mehr; ungelesenes Wissen ist noch neu',()=>{
+  const{R,z}=fertigWelt();
+  assert.equal(WELT.neuesMoeglich(z,R),true,'nichts angetippt');
+  erkunde(z,R);
+  assert.equal(WELT.neuesMoeglich(z,R),true,'das Wissen am Bild ist noch nicht gelesen');
+  WELT.gelesen(z,'w');
+  assert.equal(WELT.neuesMoeglich(z,R),false);
+  const vorher=JSON.stringify(z);WELT.neuesMoeglich(z,R);assert.equal(JSON.stringify(z),vorher,'ändert den Zustand nicht');
+});
+test('Hinweis: ist nichts Neues mehr möglich, steigert Pip ohne neue Handlung bis zur letzten Stufe',()=>{
+  const{R,z}=fertigWelt();erkunde(z,R);WELT.gelesen(z,'w');
+  assert.deepEqual(folge(4,()=>WELT.hinweis(z,R,[],zuf(0.5),WARTE)),['P|h1','P|h2','P|h3','P|h3']);
+  const y=fertigWelt();erkunde(y.z,y.R); // Wissen ungelesen: Pip wartet
+  assert.equal(WELT.hinweis(y.z,y.R,[],zuf(0.5),WARTE).text,'P|h1');
+  assert.equal(WELT.hinweis(y.z,y.R,[],zuf(0.5),WARTE).wartet,true);
+});
+test('neuesMoeglich: ein sichtbarer, nie angetippter Ort ist neu, ein unsichtbarer nicht',()=>{
+  const{R,z}=fertigWelt();R.a.orte.push({id:'geist',art:'ansehen',x:60,y:20,cap:'Geist',lines:['E|Huh!'],zeige:{wenn:['nacht']}});
+  erkunde(z,R);WELT.gelesen(z,'w');
+  assert.equal(WELT.neuesMoeglich(z,R),false,'unsichtbar');
+  z.flaggen.nacht=true;assert.equal(WELT.neuesMoeglich(z,R),true,'jetzt sichtbar und nie angetippt');
+  WELT.ausloesen(z,R,'geist');assert.equal(WELT.neuesMoeglich(z,R),false);
+});
+test('neuesMoeglich: ein erreichbarer, nie betretener Raum ist neu; ein Raum hinter einer Sperre nicht; Orte dort zählen erst, wenn er erreichbar ist',()=>{
+  const{R,z}=fertigWelt();erkunde(z,R);WELT.gelesen(z,'w');
+  assert.equal(WELT.neuesMoeglich(z,R),false,'b ist zu, sein Ort zurueck zählt nicht');
+  z.flaggen.offen=true;assert.equal(WELT.neuesMoeglich(z,R),true,'b ist offen und nie betreten');
+  WELT.ausloesen(z,R,'tor');assert.equal(WELT.neuesMoeglich(z,R),true,'in b: zurueck nie angetippt, a über zurueck nie betreten');
+  WELT.ausloesen(z,R,'zurueck');assert.equal(WELT.neuesMoeglich(z,R),false);
+});
+test('neuesMoeglich: eine Tür mit mit führt in einen erreichbaren Raum, sobald der Gegenstand in der Tasche liegt',()=>{
+  const{R,z}=fertigWelt(),tor=R.a.orte[2];delete tor.braucht;tor.mit='stein';
+  erkunde(z,R);WELT.gelesen(z,'w');
+  assert.equal(WELT.neuesMoeglich(z,R),false);
+  z.tasche.push('stein');assert.equal(WELT.neuesMoeglich(z,R),true);
+});
+test('neuesMoeglich: über einen offenen Kartenausgang ist jeder Raum mit Kartenausgang erreichbar, ein Raum ohne Verbindung nicht',()=>{
+  const{R,z}=fertigWelt();erkunde(z,R);WELT.gelesen(z,'w');
+  const raum=orte=>({titel:'R',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte});
+  R.c=raum([{id:'raus',art:'ausgang',x:5,y:50,cap:'Stadt',darstellung:'karte',ziel:'karte'}]);
+  R.d=raum([{id:'stein',art:'ansehen',x:5,y:50,cap:'Stein',lines:['E|Ein Stein.']}]);
+  assert.equal(WELT.neuesMoeglich(z,R),false,'a hat keinen Kartenausgang');
+  R.a.orte.push({id:'karte',art:'ausgang',x:60,y:80,cap:'Stadt',darstellung:'karte',ziel:'karte',braucht:['plan'],sperrgrund:'E|Ohne Plan nicht.'});
+  WELT.ausloesen(z,R,'karte');
+  assert.equal(WELT.neuesMoeglich(z,R),false,'der Kartenausgang ist zu');
+  z.flaggen.plan=true;assert.equal(WELT.neuesMoeglich(z,R),true,'c ist über die Karte erreichbar');
+  z.bekannt['r:c']=true;z.bekannt['o:c.raus']=true;assert.equal(WELT.neuesMoeglich(z,R),false,'d hängt an nichts');
+});
+test('neuesMoeglich: ein neuer Startknoten und ungelesenes Wissen in einem erreichbaren Knoten sind neu, ein Knoten hinter braucht nicht',()=>{
+  const{R,z}=gespraechWelt(); // hallo -> buch (Wissen hoffmann), melodie nur mit gehoert
+  WELT.ausloesen(z,R,'g');
+  assert.equal(WELT.neuesMoeglich(z,R),true,'das Wissen im Knoten buch ist ungelesen');
+  WELT.gelesen(z,'hoffmann');
+  assert.equal(WELT.neuesMoeglich(z,R),false);
+  R.a.orte[0].knoten.melodie.wissen='marsch';
+  assert.equal(WELT.neuesMoeglich(z,R),false,'melodie braucht gehoert');
+  z.flaggen.gehoert=true;assert.equal(WELT.neuesMoeglich(z,R),true);
+  delete R.a.orte[0].knoten.melodie.wissen;
+  z.flaggen.bekannt=true;assert.equal(WELT.neuesMoeglich(z,R),true,'der Startknoten wieder ist neu');
+  WELT.ausloesen(z,R,'g');assert.equal(WELT.neuesMoeglich(z,R),false);
+});
+test('neuesMoeglich: ein gefundenes Versteck mit ungelesenem Wissen ist neu; ein Gegenstand, der beim Antippen gesperrt war und jetzt offen ist, auch',()=>{
+  const{R,z}=fertigWelt();erkunde(z,R);WELT.gelesen(z,'w');
+  R.a.orte.push({id:'nuss',art:'versteck',x:70,y:20,cap:'Nussknacker',lohn:{art:'wissen',id:'nw'},lines:['P|Psst.'],sonst:[['E|a'],['E|b']]});
+  WELT.ausloesen(z,R,'nuss');
+  assert.equal(WELT.neuesMoeglich(z,R),true,'Wissen des Verstecks ungelesen');
+  WELT.gelesen(z,'nw');assert.equal(WELT.neuesMoeglich(z,R),false);
+  R.a.orte.push({id:'kiste',art:'gegenstand',x:30,y:80,cap:'Kiste',gibt:'muenze',braucht:['hell'],sperrgrund:'E|Zu dunkel.',lines:['E|Eine Münze.']});
+  WELT.ausloesen(z,R,'kiste');
+  assert.equal(WELT.neuesMoeglich(z,R),false,'gesperrt');
+  z.flaggen.hell=true;assert.equal(WELT.neuesMoeglich(z,R),true,'jetzt offen, der Fund ist neu');
+  WELT.ausloesen(z,R,'kiste');assert.equal(WELT.neuesMoeglich(z,R),false);
+});
+test('neuesMoeglich: alte Stände ohne bekannt zählen alles als neu',()=>{
+  const{R,z}=fertigWelt();delete z.bekannt;
+  assert.equal(WELT.neuesMoeglich(z,R),true);
+});
+test('Hinweis: eine Kombination mit ohneAufwand steigert auch ohne neue Handlung, eine ohne wartet',()=>{
+  const{R,z}=spiel();z.tasche=['stein','schluessel'];
+  const K=[{...KOMBI[0],ohneAufwand:true}];
+  assert.deepEqual(folge(4,()=>WELT.hinweis(z,R,K,zuf(0.5),WARTE)),['P|k1','P|k2','P|k3','P|k3']);
+  const y=spiel();y.z.tasche=['stein','schluessel'];
+  assert.equal(WELT.hinweis(y.z,y.R,KOMBI,zuf(0.5),WARTE).text,'P|k1');
+  assert.equal(WELT.hinweis(y.z,y.R,KOMBI,zuf(0.5),WARTE).wartet,true);
+  assert.equal(WELT.hinweis(y.z,y.R,[{...KOMBI[0],ohneAufwand:'ja'}],zuf(0.5),WARTE).wartet,true,'nur true zählt');
+});
+
+/* ---- Alte Spielstände: wer vor der Anfangsszene außerhalb des Foyers stand, bekommt das Vorwissen ---- */
+const ANFANG=['hat_karte','pip_da','nb_da','kennt_tsch','blatt_geklaut','kennt_ballett'];
+const alt=(raum,mehr={})=>({raum,pos:[60,88],tasche:['blatt_a'],flaggen:{hat_gehoert:true,'gehoert:marsch':true},erledigt:{'markt.stand':true},blaetter:[],stufe:{},...mehr});
+test('migriere: ein alter Stand außerhalb des Foyers ohne pip_da bekommt das Vorwissen und den Stadtplan, nichts geht verloren',()=>{
+  const z=alt('markt'),vorher=JSON.stringify(z),m=WELT.migriere(z);
+  assert.equal(JSON.stringify(z),vorher,'z bleibt unverändert');
+  assert.notEqual(m,z);
+  for(const f of ANFANG)assert.equal(m.flaggen[f],true,f);
+  assert.equal(m.flaggen.hat_gehoert,true);assert.equal(m.flaggen['gehoert:marsch'],true);
+  assert.deepEqual(m.tasche,['blatt_a','karte']);
+  assert.deepEqual(m.erledigt,{'markt.stand':true});assert.equal(m.raum,'markt');assert.deepEqual(m.pos,[60,88]);
+  assert.deepEqual(WELT.migriere(m),m,'zweimal migrieren ändert nichts mehr');
+});
+test('migriere: der Stadtplan kommt nicht doppelt; im Foyer ohne pip_da und mit pip_da bleibt alles, wie es ist',()=>{
+  assert.deepEqual(WELT.migriere(alt('buero',{tasche:['karte']})).tasche,['karte']);
+  const f=alt('foyer');assert.deepEqual(WELT.migriere(f),f,'im Foyer läuft die Szene');
+  const p=alt('markt',{flaggen:{pip_da:true}});assert.deepEqual(WELT.migriere(p),p,'ein neuer Stand');
+  assert.notEqual(WELT.migriere(p),p,'auch dann ein neues Objekt');
+});
+test('migriere: kaputte Stände ohne flaggen oder tasche werden ergänzt, kein Objekt bleibt, wie es ist',()=>{
+  const m=WELT.migriere({raum:'markt'});
+  assert.deepEqual(m.tasche,['karte']);for(const f of ANFANG)assert.equal(m.flaggen[f],true);
+  const n=WELT.migriere({raum:'markt',flaggen:null,tasche:'x'});
+  assert.deepEqual(n.tasche,['karte']);assert.equal(n.flaggen.pip_da,true);
+  assert.equal(WELT.migriere(null),null);assert.equal(WELT.migriere(7),7);
+});
+test('neuesMoeglich: auch der Startraum zählt als nie betreten, bis man über einen Ausgang hineinkommt',()=>{
+  const{R,z}=fertigWelt();R.b.orte[0].braucht=['heim'];R.b.orte[0].sperrgrund='P|Noch nicht.';
+  erkunde(z,R);WELT.gelesen(z,'w');z.flaggen.offen=true;
+  WELT.ausloesen(z,R,'tor');WELT.ausloesen(z,R,'zurueck'); // zurueck gesperrt, aber angetippt
+  assert.equal(z.raum,'b');assert.equal(WELT.neuesMoeglich(z,R),false,'a ist von b aus nicht erreichbar');
+  z.flaggen.heim=true;assert.equal(WELT.neuesMoeglich(z,R),true,'a ist erreichbar und wurde nie über einen Ausgang betreten');
+  WELT.ausloesen(z,R,'zurueck');assert.equal(WELT.neuesMoeglich(z,R),false);
+});

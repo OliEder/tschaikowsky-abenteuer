@@ -36,23 +36,26 @@
    Wer das Wissen noch nicht gelesen hat, bekommt es beim nächsten Antippen noch einmal. Danach kommt eine Antwort aus sonst (nie dieselbe zweimal hintereinander, wiederholt:true), nie eine zweite Belohnung.
    nussknacker(z,R) zählt {gefunden,gesamt} über die Verstecke aller Räume. notizbuch(z,KAT,R) liefert zusätzlich instrumente (gefundene, in Katalogreihenfolge) und nussknacker;
    ohne R ist gesamt null und gefunden zählt alle nuss:-Flaggen.
-   Sichtbarkeit (K16): Ein Ort mit zeige:{wenn,nicht} ist nur sichtbar, solange die Bedingung gilt (sichtbar(z,o)). Die Ansicht blendet einen unsichtbaren Ort aus;
+   Sichtbarkeit: Ein Ort mit zeige:{wenn,nicht} ist nur sichtbar, solange die Bedingung gilt (sichtbar(z,o)). Die Ansicht blendet einen unsichtbaren Ort aus;
    ausloesen auf ihn ist wirkungslos und meldet {art:'unsichtbar'} (noch vor einer Sperre), hinweis übergeht ihn.
-   Auslöser beim Betreten (K16): Ein Raum mit eintritt:[{wenn,nicht,ort}] nennt Orte, die die Ansicht beim Betreten des Raums (auch beim Laden eines Spielstands) sofort auslöst.
+   Auslöser beim Betreten: Ein Raum mit eintritt:[{wenn,nicht,ort}] nennt Orte, die die Ansicht beim Betreten des Raums (auch beim Laden eines Spielstands) sofort auslöst.
    eintritt(z,R) liefert die id aus der ersten Regel, deren Bedingung gilt und deren Ort sichtbar ist, sonst null; der Zustand bleibt unverändert.
-   Leere Klicks (K16): leer(z,L,raum,zufall) wählt aus L.allgemein und L[raum] (L ist LEER aus raeume.js) eine Antwort {art:'leerklick',lines}, nie dieselbe zweimal hintereinander
+   Leere Klicks: leer(z,L,raum,zufall) wählt aus L.allgemein und L[raum] (L ist LEER aus raeume.js) eine Antwort {art:'leerklick',lines}, nie dieselbe zweimal hintereinander
    (gemerkt in zaehler.zuletzt.leer, auch über Raumwechsel hinweg; gibt es nur eine, wiederholt sie sich). Vor der Flagge PIP (pip_da) kommen nur Antworten ohne Pip-Zeile.
-   Hilfe kostet Aufwand (K16c): zaehler.fortschritt zählt neue Handlungen, bekannt merkt sich, was schon zählte (Schlüssel o:<raum.ort> erstes Antippen eines sichtbaren Orts,
+   Hilfe kostet Aufwand: zaehler.fortschritt zählt neue Handlungen, bekannt merkt sich, was schon zählte (Schlüssel o:<raum.ort> erstes Antippen eines sichtbaren Orts,
    auch gesperrt; r:<raum> erstes Betreten über Ausgang oder Reise; w:<wissen> fertig gelesen; g:<raum.ort>:<knoten> Gespräch mit diesem Startknoten begonnen;
    f:<gegenstand> und b:<blatt> ein Fund, gleich ob aus Ort, Rätsel, Gespräch oder Kombination). Beides ist reiner Spielstand, fehlt in alten Ständen und beginnt dann bei 0.
    hinweis(z,R,K,zufall,warte): Die erste Stufe einer Hinweisreihe kommt immer. Eine höhere Stufe nur, wenn fortschritt seit der letzten Steigerung dieser Reihe
-   gestiegen ist (Marke in z.stufe['f:'+Reihe]; ein alter Stand ohne Marke darf steigern). Sonst meldet hinweis {text,stufe,wartet:true} mit einem Satz aus warte
+   gestiegen ist (Marke in z.stufe['f:'+Reihe]; ein alter Stand ohne Marke darf steigern), wenn neuesMoeglich(z,R) nichts Neues mehr findet (wer alles
+   erkundet hat, bekommt trotzdem Hilfe) oder wenn die Reihe zu einer Kombination mit ohneAufwand:true gehört (eine Bedienhilfe, kein Rätsel). Sonst meldet hinweis {text,stufe,wartet:true} mit einem Satz aus warte
    (PIP_WARTE aus raeume.js, nie zweimal derselbe hintereinander, gemerkt in zaehler.zuletzt.warte) oder ohne Vorrat mit der zuletzt gegebenen Stufe; die Stufe bleibt.
    Die letzte Stufe darf Pip ohne neue Handlung wiederholen. Der Irrweg ist nur bei einer echten Steigerung möglich, das Geständnis kommt immer.
    Der Suchlauf kennt hinweis, fortschritt und bekannt nicht (sie stehen nicht im Zustandsschlüssel).
+   Alte Spielstände: migriere(z) ergänzt beim Laden, was ein Stand aus der Zeit vor der Anfangsszene braucht (siehe dort).
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5,PIP='pip_da'; // PIP: ab dieser Flagge ist Pip dabei (leere Klicks)
+  const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett'],gibt:'karte'}; // Raum, Flaggen und Gabe der Anfangsszene (migriere)
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
   const eigen=(o,k)=>Object.prototype.hasOwnProperty.call(o,k); // kein Object.hasOwn: ältere iPads
@@ -141,7 +144,7 @@ const WELT=(()=>{
   const gelesen=(z,wissen)=>{z.flaggen['gelernt:'+wissen]=true;neuGetan(z,'w:'+wissen)};
   /* Zähler im Spielstand (zaehler); fehlende oder kaputte Werte beginnen bei 0 */
   const zaehle=(z,name)=>{merke(z);z.zaehler[name]=(Number.isFinite(z.zaehler[name])?z.zaehler[name]:0)+1;return z.zaehler[name]};
-  /* Fortschritt (K16c): eine neue Handlung zählt einmal (Schlüssel in bekannt), fehlende oder kaputte Werte beginnen bei 0 */
+  /* Fortschritt: eine neue Handlung zählt einmal (Schlüssel in bekannt), fehlende oder kaputte Werte beginnen bei 0 */
   const fortschritt=z=>einfach(z.zaehler)&&Number.isFinite(z.zaehler.fortschritt)?z.zaehler.fortschritt:0;
   function neuGetan(z,s){
     if(!einfach(z.bekannt))z.bekannt={};
@@ -238,7 +241,7 @@ const WELT=(()=>{
     else{o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]&&sichtbar(z,x));if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
     if(!h)return null;
     const gegeben=z.stufe[kk]||0,n=Math.min(gegeben,h.length-1),fk='f:'+kk;
-    if(gegeben>0&&gegeben<h.length&&Number.isFinite(z.stufe[fk])&&fortschritt(z)<=z.stufe[fk]){ // keine neue Handlung seit der letzten Steigerung: Pip wartet
+    if(gegeben>0&&gegeben<h.length&&Number.isFinite(z.stufe[fk])&&fortschritt(z)<=z.stufe[fk]&&!(kb&&kb.ohneAufwand===true)&&neuesMoeglich(z,R)){ // keine neue Handlung seit der letzten Steigerung, aber eine wäre möglich: Pip wartet
       merke(z);
       const W=Array.isArray(warte)?warte:[],last=z.zaehler.zuletzt.warte,da=W.map((_,i)=>i),wahl=da.length>1?da.filter(i=>i!==last):da;
       if(!wahl.length)return{text:h[gegeben-1],stufe:gegeben-1,wartet:true};
@@ -249,6 +252,51 @@ const WELT=(()=>{
       if(!z.stufe[ik]&&n<h.length-1&&zufall()<IRRE_CHANCE){z.stufe[ik]=1;return{text:o.irre.text,stufe:n,irre:true,ort:o.irre.ort}}}
     z.stufe[kk]=n+1;z.stufe[fk]=fortschritt(z);
     return{text:h[n],stufe:n}}
+
+  /* Ist noch eine Handlung möglich, die als Fortschritt zählt? Ändert z nicht. Betrachtet die erreichbaren Räume: den aktuellen, alle hinter einem Ausgang,
+     der jetzt offen ist (eine Tür mit mit gilt als offen, wenn der Gegenstand in der Tasche liegt), und über einen offenen Kartenausgang jeden Raum mit Kartenausgang
+     (die Einstiege der Stationen haben einen). Neu ist dort: ein nie betretener Raum, ein sichtbarer, nie angetippter Ort, ein Gespräch mit einem nie begonnenen
+     Startknoten, ungelesenes Wissen (Reaktion, deren Bedingung gilt; Knoten, den man mit den jetzigen Flaggen erreicht; gefundenes Versteck) und ein Fund an einem Ort,
+     der beim Antippen gesperrt war und jetzt offen ist. Rätsel zählen nicht als möglicher Fund: an ihnen hängt die Hilfe. */
+  function neuesMoeglich(z,R){
+    const b=einfach(z.bekannt)?z.bekannt:{},gelernt=w=>!!z.flaggen['gelernt:'+w];
+    const offen=(o,k)=>!fehlt(z,o,k,o.mit).length;
+    const karte=Object.keys(R).filter(rid=>(R[rid].orte||[]).some(o=>o.art==='ausgang'&&o.ziel==='karte'));
+    const erreicht=new Set([z.raum]),warte=[z.raum];
+    while(warte.length){const rid=warte.shift();
+      for(const o of R[rid].orte||[])if(o.art==='ausgang'&&sichtbar(z,o)&&offen(o,key(rid,o.id)))
+        for(const ziel of o.ziel==='karte'?karte:Array.isArray(o.ziel)&&R[o.ziel[0]]?[o.ziel[0]]:[])if(!erreicht.has(ziel)){erreicht.add(ziel);warte.push(ziel)}}
+    for(const rid of erreicht){
+      if(rid!==z.raum&&!b['r:'+rid])return true;
+      for(const o of R[rid].orte||[]){
+        const k=key(rid,o.id);
+        if(!sichtbar(z,o))continue;
+        if(!b['o:'+k])return true;
+        if((o.art==='ansehen'||o.art==='figur')&&Array.isArray(o.reaktionen)&&o.reaktionen.some(r=>einfach(r)&&r.wissen&&gilt(z,r)&&!gelernt(r.wissen)))return true;
+        if(o.art==='versteck'&&z.flaggen['nuss:'+rid]&&einfach(o.lohn)&&o.lohn.art!=='instrument'&&o.lohn.id&&!gelernt(o.lohn.id))return true;
+        if(o.art!=='raetsel'&&o.art!=='ausgang'&&(o.gibt||o.blatt)&&!z.erledigt[k]&&offen(o,k))return true;
+        if(o.art==='gespraech'){
+          const s=startKnoten(z,o);
+          if(s===undefined)continue;
+          if(!b['g:'+k+':'+s])return true;
+          const da=new Set([s]),w=[s];
+          while(w.length){const n=knotenVon(o,w.shift());if(!n)continue;
+            if(n.wissen&&!gelernt(n.wissen))return true;
+            for(const a of n.optionen||[])if(antwortDa(z,a)&&a.weiter&&!da.has(a.weiter)){da.add(a.weiter);w.push(a.weiter)}}}}}
+    return false}
+
+  /* Ein Spielstand aus der Zeit, als das Spiel auf dem Markt begann (ohne Anfangsszene), käme nie aus seinem Raum: Steht er außerhalb des Foyers ohne pip_da,
+     bekommt er das Vorwissen der Anfangsszene (ANFANG.flaggen) und den Stadtplan. Im Foyer ohne pip_da läuft die Szene ohnehin. Gibt immer ein neues Objekt
+     zurück und ändert z nicht; die Ansicht ruft es beim Laden auf. Was die Anfangsszene setzt, prüft tests/raeume.test.js gegen ANFANG. */
+  function migriere(z){
+    if(!einfach(z))return z;
+    const m=klon(z);
+    if(!einfach(m.flaggen))m.flaggen={};
+    if(!Array.isArray(m.tasche))m.tasche=[];
+    if(m.flaggen[PIP]||m.raum===ANFANG.raum)return m;
+    for(const f of ANFANG.flaggen)m.flaggen[f]=true;
+    if(!m.tasche.includes(ANFANG.gibt))m.tasche.push(ANFANG.gibt);
+    return m}
 
   /* Beim Betreten eines Raums: der Ort, den die Ansicht sofort auslöst, oder null */
   function eintritt(z,R){
@@ -290,6 +338,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,ort,sichtbar,eintritt,leer,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

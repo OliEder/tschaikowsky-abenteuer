@@ -66,6 +66,7 @@ const FAELLE=[
  ['Kombination doppelt, vertauscht',(R,K)=>{K.push({a:'schluessel',b:'stein',ergibt:'anderes',lines:['E|x']})},'Kombination schluessel+stein: doppeltes Paar'],
  ['Kombination mit lines als Text',(R,K)=>{K[0].lines='E|Zusammen.'},'Kombination stein+schluessel: lines muss eine Liste sein'],
  ['Kombination ist kein Objekt',(R,K)=>{K.push(null)},'Kombination Nr. 2: kein Objekt'],
+ ['Kombination mit ohneAufwand als Text',(R,K)=>{K[0].ohneAufwand='ja'},'Kombination stein+schluessel: ohneAufwand muss true oder false sein'],
  ['orte ist keine Liste',R=>{R.b.orte='x'},'b: orte muss eine Liste sein'],
  ['eingaenge ist keine Tabelle',R=>{R.b.eingaenge=[]},'b: eingaenge muss ein Objekt sein'],
  ['weg fehlt',R=>{delete R.b.weg},'b: weg muss eine Liste sein'],
@@ -355,7 +356,6 @@ const GESPRAECHSFAELLE=[
  ['unbekannte Flagge im start',R=>{gIn(R).start[0].wenn=['gibt_es_nicht']},'b.g: unbekannte Flagge gibt_es_nicht'],
  ['wissen kein Text',R=>{gIn(R).knoten.buch.wissen=5},'b.g: Knoten buch: wissen muss ein Text sein'],
  ['verweis ohne wissen',R=>{delete gIn(R).knoten.buch.wissen},'b.g: Knoten buch: verweis braucht wissen'],
- ['verweis ohne Rätsel mit klaert',R=>{delete R.b.orte.find(o=>o.id==='raetsel').klaert},'b.g: Knoten buch: verweis, aber kein Rätsel mit klaert hoffmann'],
  ['klaert nennt Wissen aus einem Knoten nicht',R=>{R.b.orte.find(o=>o.id==='raetsel').klaert=['hoffmann','anderes']},'b.raetsel: klaert nennt unbekanntes Wissen anderes'],
 ];
 
@@ -1261,3 +1261,16 @@ const WARTEFAELLE=[
  ['Erzählerin statt Pip',['P|Hm.','E|Pip denkt nach.'],'Pip wartet: nur Pip spricht: E|Pip denkt nach.'],
 ];
 for(const[wer,W,meldung]of WARTEFAELLE)test('prüfen: Pip wartet, '+wer,()=>{hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{warte:W}),meldung)});
+
+/* Hilfe ohne Aufwand an Kombinationen; Verweis an Gesprächsknoten auch ohne Rätsel */
+test('prüfen: ohneAufwand an einer Kombination ist mit true und false gültig',()=>{
+  for(const w of[true,false]){const K=kopie(KOMBI);K[0].ohneAufwand=w;assert.deepEqual(PRUEFUNG.pruefen(welt(),K,START),[],String(w))}
+});
+test('prüfen: ein Gesprächsknoten darf einen verweis tragen, auch wenn kein Rätsel sein Wissen klärt; eine Reaktion nicht',()=>{
+  const R=gespraechsWelt();delete R.b.orte.find(o=>o.id==='raetsel').klaert;
+  const f=PRUEFUNG.pruefen(R,KOMBI,START);
+  assert.ok(!f.some(m=>m.includes('Knoten buch')),f.join('\n'));
+  const Z=gespraechsWelt();Z.b.orte.push({id:'frau',art:'ansehen',x:1,y:1,cap:'Frau',reaktionen:[{id:'r',wissen:'hoffmann',lines:['T|a'],verweis:['T|b']}]});
+  delete Z.b.orte.find(o=>o.id==='raetsel').klaert;
+  hat(PRUEFUNG.pruefen(Z,KOMBI,START),'b.frau: Reaktion r: verweis, aber kein Rätsel mit klaert hoffmann');
+});
