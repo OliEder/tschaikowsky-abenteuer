@@ -109,7 +109,7 @@ const RAEUME={
      {id:'stueck_a',hat:['blatt_a'],ohne:['blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein? Papier fliegt ja nicht weit.','T|Im Büro nebenan liegt so viel Papier herum. Hast du dort schon überall nachgesehen?']},
      {id:'stueck_b',hat:['blatt_b'],ohne:['blatt_a'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein?','T|Ich war zuletzt auf dem Weihnachtsmarkt. Vielleicht liegt dort noch etwas?']},
      {id:'kein',ohne:['blatt_a','blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Meine Notenblätter, meine Notenblätter … Wo hatte ich sie nur zuletzt?','T|Auf dem Weihnachtsmarkt! Da war ich zuletzt. Such dort einmal ganz genau.']}]},
-    start:[{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
+    start:[{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien); er ist die Anlaufstelle für jeden Fund
      hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?'],optionen:[
        {text:'Ich habe etwas gefunden!',nicht:['blatt2_benannt'],setzt:['t_gruss'],weiter:'fund'}, // Anlaufstelle: ein ganzes Blatt oder ein Stück (Zwischenknoten fund, höchstens vier Antworten)
@@ -130,6 +130,9 @@ const RAEUME={
        {text:'Mach ich!',ende:true}]}, // verrät nicht, wo die Stücke liegen
      blatt2:{lines:['T|Danke dir! Ich fürchte, meine anderen Blätter liegen auch zerrissen irgendwo in der Stadt.','T|Das nächste gehört zum Anfang der Geschichte, zur Weihnachtsfeier. Wer die Geschichte kennt, findet es vielleicht.'],optionen:[
        {text:'Ich suche es!',setzt:['blatt2_suche','t_gruss'],ende:true}]}, // Auslöser für Blatt 2
+     ende1:{lines:['T|Zwei Blätter liegen wieder auf meinem Pult! Jetzt kennst du den Nussknacker: ein Ballett in zwei Akten, nach einem alten Märchen, mit meiner Musik.','T|Gleich beginnt im Probensaal die Probe. Die übrigen Blätter suchen wir danach. Danke dir!'],wissen:'akt1',
+       verweis:['T|Was wir zusammen geschafft haben, steht in deinem Notizbuch.'],optionen:[ // Ende von Akt 1
+       {text:'Auf zur Probe!',setzt:['akt1_ende'],ende:true}]},
      gefunden2:{lines:['T|Wunderbar, das zweite Blatt! Wieder ein Stück aus meinem Ballett.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
        {text:'Gern!',setzt:['tsch_blatt2'],ende:true}]},
      gefunden:{lines:['T|Zeig her! Das ist ein Stück aus meinem Ballett!','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[ // auch das Notenpult führt hierher (leitet)
@@ -308,7 +311,8 @@ const RAEUME={
    {id:'buerotuer',art:'ausgang',x:96,y:63,cap:'Tür zum Büro',darstellung:'tuer',ziel:['buero','strasse'],braucht:['pip_da','zehn_uhr'],fuehrt:'Büro',flaeche:[[90,49,101,77]],sperrgrund:'E|Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr.',
     hinweise:['P|Im Theater gibt es mehr als dieses Foyer.','P|Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr.','P|Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Weihnachtsmarkt.']},
    {id:'probensaal',art:'ansehen',x:116,y:50,cap:'Rundbogentür',zeige:{wenn:['pip_da']},fuehrt:'Probensaal',flaeche:[[108,38,124,77]],
-    reaktionen:[{id:'tuer',wissen:'spitzenschuhe',lines:['E|Über der Rundbogentür hängen zwei Ballettschuhe. Hier geht es zum Probensaal.','P|Da drin probt heute das Ballett, ohne dich. Komm später wieder!']}],
+    reaktionen:[{id:'probe',wenn:['akt1_ende'],immer:true,akt_ende:1,lines:['E|Hier geht es zum Probensaal. Gleich beginnt dort die Probe!','P|Hier geht unser Abenteuer bald weiter. Bis dahin: Gut gemacht!']}, // Ende von Akt 1 (bis Akt 2 gebaut ist)
+     {id:'tuer',wissen:'spitzenschuhe',nicht:['akt1_ende'],lines:['E|Über der Rundbogentür hängen zwei Ballettschuhe. Hier geht es zum Probensaal.','P|Da drin probt heute das Ballett, ohne dich. Komm später wieder!']}],
     sonst:[['E|Die Tür zum Probensaal bleibt zu. Leise klingt Klaviermusik hindurch.'],['P|Noch ist es nicht Zeit für den Probensaal.']]},
    {id:'buehne',art:'ansehen',x:136,y:63,cap:'Schmale Tür',zeige:{wenn:['pip_da']},fuehrt:'Bühne',flaeche:[[133,49,140,77]],
     reaktionen:[{id:'tuer',wissen:'buehne',lines:['E|Die schmale Tür in der Seitenwand führt zur Bühne. Sie ist verschlossen.','P|Dahinter wird heute noch gebaut und gemalt. Komm später wieder!']}],
@@ -467,6 +471,7 @@ const KATALOG={
   tipp_musik:{text:'Ein kleiner Nussknacker im Arbeitszimmer hat verraten: Wer Musik gut erkennen will, muss sie vorher gehört haben.',tipp:true},
   tipp_gehilfe:{text:'Der Drehorgelspieler hat erzählt: Tschaikowskis Gehilfe kann sich keine Zahlen merken. Für seine Schlösser nimmt er Zahlen, die er im Raum vor Augen hat.',tipp:true},
   handlung1:{text:'Die Geschichte, erster Teil: Am Weihnachtsabend schenkt der Pate Droßelmeier dem Mädchen einen Nussknacker. Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig. Im Ballett wird er danach ein Prinz und reist mit dem Mädchen durch einen verschneiten Wald. Bei Hoffmann heißt das Mädchen Marie, im Ballett Clara.'},
+  akt1:{text:'Akt 1 geschafft! Der Nussknacker ist ein Ballett in zwei Akten mit Musik von Tschaikowski, nach dem Märchen von E. T. A. Hoffmann. Auf dem Pult liegen wieder zwei Blätter: der Blumenwalzer und der Marsch.'},
   blatt2:{text:'Auf dem zweiten Notenblatt steht der Marsch. Man zählt ihn: eins, zwei, eins, zwei, wie Schritte. Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu.'},
   blatt1:{text:'Auf dem ersten Notenblatt steht der Blumenwalzer. Einen Walzer zählt man so: eins, zwei, drei, eins, zwei, drei.'},
   zar:{text:'Bis 1917 wurde Russland von einem Zaren regiert.',zusatz:true},

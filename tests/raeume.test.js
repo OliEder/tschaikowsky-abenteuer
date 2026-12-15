@@ -671,7 +671,7 @@ test('Pip wartet: mindestens sechs freundliche Sätze, nur Pip, ohne etwas zu ve
   assert.ok(PIP_WARTE.some(t=>/umgesehen|umsehen|schau dich/i.test(t))&&PIP_WARTE.some(t=>/geredet|frag/i.test(t)),'Pip stupst zum Umsehen und zum Fragen');
 });
 
-const ZUSTAENDE=6470; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
+const ZUSTAENDE=6498; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
 test('Die Zustandszahl des Suchlaufs ändert sich durch Pips Warten nicht (der Suchlauf kennt hinweis nicht)',()=>{
   assert.equal(hauptlauf().zustaende,ZUSTAENDE);
 });
@@ -1207,7 +1207,7 @@ test('Jeder Ausgang sagt mit fuehrt, wohin er führt; jede Tür ist auf ihrem ga
 test('Verschlossene Türen sagen, wohin sie führen und wann oder ob man hindurch kann',()=>{
   for(const[rid,o]of alleOrte())if(o.sperrgrund&&o.fuehrt)assert.ok(o.sperrgrund.includes(o.fuehrt),rid+'.'+o.id+': '+o.sperrgrund);
   for(const id of['probensaal','buehne','zuschauerraum']){const o=ort('foyer',id),erst=o.reaktionen[0].lines.join(' ');
-    assert.ok(erst.includes(o.fuehrt),id);assert.match(erst,/später|Vorstellung|heute|abends/,id+': wann? '+erst)}
+    assert.ok(erst.includes(o.fuehrt),id);assert.match(erst,/später|Vorstellung|heute|abends|Gleich/,id+': wann? '+erst)}
   assert.match(ort('foyer','buerotuer').sperrgrund,/Büro/);assert.match(ort('foyer','buerotuer').sperrgrund,/zehn Uhr/);
   assert.match(ort('foyer','eingangstuer').sperrgrund,/hinaus|Platz/);
 });
@@ -1373,4 +1373,22 @@ test('Suchläufe Blatt 2: jedes Stück ist nötig, die Reihenfolge der drei ist 
 });
 test('Bildkarten liegen im Projekt (medien liefert sie)',{todo:'bis der Strang medien die acht Bildkarten liefert; bis dahin Platzhalter mit Kurztext'},()=>{
   for(const[,o]of alleOrte())if(o.raetsel&&o.raetsel.karten)for(const k of o.raetsel.karten)da(k.bild);
+});
+
+/* ---- K24d: Ende von Akt 1 ---- */
+test('Ende von Akt 1: Tschaikowski fasst zusammen (Ballett, zwei Akte, Märchen, Musik), Notizbuch-Eintrag, Ausblick auf die Probe',()=>{
+  const t=ort('arbeitszimmer','tsch'),e=t.knoten.ende1;
+  assert.deepEqual(t.start[0],{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'});
+  const g=e.lines.join(' ');for(const w of['zwei Akten','Märchen','Musik','Probensaal'])assert.ok(g.includes(w),w);
+  assert.equal(e.wissen,'akt1');assert.match(KATALOG.wissen.akt1.text,/Blumenwalzer/);assert.match(KATALOG.wissen.akt1.text,/Marsch/);
+  assert.deepEqual(e.optionen.map(a=>a.setzt),[['akt1_ende']]);
+  const z=nachBlatt1({blatt2_suche:true,blatt2_benannt:true,tsch_blatt2:true});z.blaetter=['b1','b2'];
+  assert.equal(WELT.ausloesen(z,RAEUME,'tsch').knoten,'ende1');WELT.waehle(z,RAEUME,'tsch','ende1',0);assert.equal(z.flaggen.akt1_ende,true);
+  assert.notEqual(WELT.ausloesen(z,RAEUME,'tsch').knoten,'ende1','danach wie gewohnt');
+});
+test('Die Tür zum Probensaal kündigt nach Akt 1 die Probe an und meldet akt_ende; vorher wie bisher',()=>{
+  const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;
+  const vor=WELT.ausloesen(z,RAEUME,'probensaal',null,()=>0);assert.equal(vor.akt_ende,undefined);
+  z.flaggen.akt1_ende=true;
+  for(let i=0;i<2;i++){const r=WELT.ausloesen(z,RAEUME,'probensaal',null,()=>0);assert.equal(r.akt_ende,1);assert.match(r.lines.join(' '),/Gleich beginnt dort die Probe/)}
 });
