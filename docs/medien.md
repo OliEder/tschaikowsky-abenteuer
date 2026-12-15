@@ -626,5 +626,24 @@ Aus den Herkunftsprotokollen; nichts davon stört das Spiel.
 
 Alle Bilder sind KI-erzeugt. Ein Hinweis in `CREDITS` (`data.js`) ist nicht angelegt; die Bedingungen von Artlist muss zuerst der Auftraggeber bestätigen.
 
+## Musikstücke aus der Klangwerkstatt (`audio/stuecke/`)
+Selbst gerenderte Ausschnitte (15.12.2026), je Stück vier Fassungen: `orchester`, `klavier`, `spieluhr`, `summen`. Mono, 44,1 kHz, 96 kbit/s, Lautheit etwa −18 LUFS, 24 bis 34 Sekunden. Der Dateiname nennt Stück, Fassung und Takte (zum Beispiel `walzer-spieluhr-38-60.mp3`).
+
+| Stück | Takte | Dateien |
+|---|---|---|
+| Marsch (Nr. 2) | 1–16 | `marsch/marsch-{orchester,klavier,spieluhr,summen}-1-16.mp3` |
+| Blumenwalzer (Valse des fleurs) | 34–60 (Orchester, Klavier), 38–60 (Spieluhr, Summen: ab dem Einsatz der Melodie) | `walzer/walzer-orchester-34-60.mp3`, `walzer-klavier-34-60.mp3`, `walzer-spieluhr-38-60.mp3`, `walzer-summen-38-60.mp3` |
+| Tanz der Zuckerfee | 1–16 (Orchester, Klavier), 5–16 (Spieluhr, Summen) | `zuckerfee/zuckerfee-orchester-1-16.mp3`, `zuckerfee-klavier-1-16.mp3`, `zuckerfee-spieluhr-5-16.mp3`, `zuckerfee-summen-5-16.mp3` |
+
+**Herkunft:** Das Werk (Tschaikowski, „Der Nussknacker“ op. 71 und Suite op. 71a, 1892) ist gemeinfrei. Die Noten sind eine eigene Abschrift nach der Erstausgabe von P. Jurgenson (IMSLP), abgeglichen mit der mit LilyPond gesetzten Ausgabe der Suite von Daniel Rosen (IMSLP #263374, CC BY-NC-SA 4.0; übernommen sind nur die Töne und Zeichen des gemeinfreien Werks, nicht der Notensatz). Gerendert mit einem eigenen Sampler (Python, NumPy). Werkzeug, Notentexte, Profile, MusicXML und die Messberichte liegen noch außerhalb des Repositorys unter `craft-out/klangwerkstatt/` (künftiger Strang `klang`); dort steht je Datei die genaue Liste der Samples (`audio/stuecke/index.json`).
+
+**Samples und Lizenzen der hier abgelegten Dateien:**
+- VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell), CC0: Streicher, Holz- und Blechbläser, Becken, Glockenspiel (Spieluhr), Klavier (Upright Piano).
+- Celesta: stamperadam (freesound.org, Pack 6166), CC0.
+- Sonatina Symphonic Orchestra (Mattias Westlund), CC Sampling Plus 1.0, https://creativecommons.org/licenses/sampling+/1.0/, bearbeitet: Bassklarinette in `zuckerfee-orchester-1-16.mp3`. **Nennung nötig.**
+- VocalSet (J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo, 2018), CC BY 4.0, https://zenodo.org/records/1442513: Einzeltöne einer Sängerin, ausgeschnitten und bearbeitet, in den drei `summen`-Dateien. **Nennung nötig.**
+
+Die Nennungen gehören in `CREDITS` (`data.js`, gemeinsame Datei, trägt die Integration ein). Nicht abgelegt ist der Arabische Tanz: Seine Orchesterfassung nutzt ein Englischhorn-Sample ungeklärter Herkunft und bleibt draußen, bis das geklärt oder ersetzt ist. Die alten Ausschnitte unter `audio/nk/` (Schellack-Aufnahmen) bleiben für die Kapitel der bisherigen Reise.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
