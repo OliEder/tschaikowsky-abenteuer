@@ -79,6 +79,10 @@ Allgemeine Antworten wählt das Spiel zufällig, nie dieselbe zweimal hintereina
 - Der Nussknacker ist kein Hinweis für das Hauptziel: Der zusätzliche Hinweis ist eine Hilfestufe, nie die Lösung. Für Kinder mit Leseschwäche trägt die Figur eine Beschriftung für Screenreader („Versteckter Nussknacker“) und ist per Tastatur erreichbar.
 
 ### Hinweise und Pip
+- **Hilfe ist subtil und kostet Aufwand (Auftraggeber, 15.12.2026).** Damit Kinder nicht einfach so lange herumtippen, bis die Hilfe kommt:
+  1. Pips Stufen werden feiner: Stufe 1 Stimmung, Stufe 2 Richtung, Stufe 3 ein **Verweis auf einen anderen Ort oder Menschen** („Hast du auf dem Markt mal gefragt …?“), nie die Lösung.
+  2. **Pip steigert die Stufe nur, wenn das Kind seit der letzten Hilfe etwas Neues getan hat** (einen neuen Ort angetippt, mit jemandem gesprochen, einen neuen Raum betreten, ein neues Wissen). Sonst gibt er einen freundlichen, humorvollen Satz („Ich glaube, du hast dich noch nicht überall umgesehen.“) und die Stufe bleibt. Eine Zeit-Hilfe („nach zwei Minuten kommt ein Hinweis“) gibt es nicht.
+  3. **Die stärkste Hilfe liegt in der Welt, nicht bei Pip:** Menschen und versteckte Nussknacker geben Tipps (`tipp:true` im Katalog), Pip stupst nur dorthin. Wer neugierig ist, andere anspricht und Dinge antippt, wird belohnt.
 - Drei Stufen: laut denken, Richtung, Ort. Nie die Lösung. Bei Musikrätseln heißt die letzte Stufe „Hast du dir die Melodie nicht aufgeschrieben?“.
 - Irreführende Hinweise tragen `irre:true`. Sie sind selten (etwa jeder fünfte), nie die letzte Stufe, nie bei Fakten, führen zu einem Ort mit Reaktion oder Zusatzwissen, und Pip gesteht beim nächsten Antippen.
 - Offen, nicht in dieser Fassung: Pip irrt bei Fakten und ein Mensch stellt es sofort mit Humor richtig. Das wird nur gebaut, wenn die Richtigstellung gelingt und nicht belehrend wirkt.
