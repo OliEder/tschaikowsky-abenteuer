@@ -476,9 +476,9 @@ test('Figuren im Raum: Tschaikowski im Foyer und im Arbeitszimmer, Buchhändler,
   for(const k of Object.keys(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);assert.ok(o.y>=75&&o.y<=95,k+': Fußpunkt auf dem Boden ('+o.y+')')}
 });
 
-test('Leerklicks: mindestens sechs allgemeine Antworten, je Raum zwei bis drei, nur Erzählerin und Pip, ohne Schimpfen',()=>{
+test('Leerklicks: mindestens sechs allgemeine Antworten, je Raum vier bis sechs, nur Erzählerin und Pip, ohne Schimpfen',()=>{
   assert.ok(LEER.allgemein.length>=6);
-  for(const rid of Object.keys(RAEUME))assert.ok(LEER[rid]&&LEER[rid].length>=2&&LEER[rid].length<=3,rid);
+  for(const rid of Object.keys(RAEUME))assert.ok(LEER[rid]&&LEER[rid].length>=4&&LEER[rid].length<=6,rid);
   assert.deepEqual(Object.keys(LEER).sort(),['allgemein',...Object.keys(RAEUME)].sort());
   for(const z of WELT.zeilenLeer(LEER)){
     assert.ok(/^[EP]\|/.test(z),z);
@@ -740,4 +740,72 @@ test('Alte Spielstände (vor der Anfangsszene, ohne Stadtplan) kommen nach migri
   }
   const f=WELT.migriere(altStand('foyer'));
   assert.equal(WELT.eintritt(f,RAEUME),'tsch_anfang','im Foyer läuft die Szene');
+});
+
+/* ---- Texte von Akt 1 nach der Prüfung der Dramaturgie ---- */
+const knotenText=(rid,id,kid)=>ort(rid,id).knoten[kid].lines.join(' ');
+test('Der Tipp des Drehorgelspielers nennt nur die Art der Zahl, der Nussknacker vor dem Theater sagt etwas anderes; kein Tipp nennt die Wand',()=>{
+  const g=knotenText('markt','spieler','gehilfe');
+  assert.ok(!/Wand|Kalender|\d/.test(g),g);
+  assert.ok(/vor Augen/.test(g)&&/hereinkommt|hineinkommt/.test(g),'die Art: Zahlen, die man beim Hereinkommen sieht');
+  const l=ort('theater_aussen','nuss').lohn,t=KATALOG.wissen[l.id].text+' '+zeilen(ort('theater_aussen','nuss'));
+  assert.ok(!/Wand|Büro|Zahl|Schloss/.test(t),t);
+  assert.equal(KATALOG.wissen.tipp_wand,undefined);
+  for(const[id,w]of Object.entries(KATALOG.wissen))assert.ok(!/Wand/.test(w.text),id);
+});
+test('Tipps im Notizbuch beginnen mit ihrer Quelle, damit Kinder sie von Wissen unterscheiden',()=>{
+  const tipps=Object.entries(KATALOG.wissen).filter(([,w])=>w.tipp);
+  assert.ok(tipps.length>=3);
+  for(const[id,w]of tipps)assert.match(w.text,/^(Der|Die|Ein|Eine) [^:.]+ hat (erzählt|verraten): /,id);
+  assert.match(KATALOG.wissen.tipp_gehilfe.text,/^Der Drehorgelspieler hat erzählt: /);
+  for(const[id,w]of Object.entries(KATALOG.wissen))if(!w.tipp)assert.ok(!/hat (erzählt|verraten):/.test(w.text),id+': Wissen klingt wie ein Tipp');
+});
+test('Die Hälften des Notenblatts passen zu jeder Reihenfolge: keine Zeile spricht von der anderen Hälfte',()=>{
+  const p=zeilen(ort('buero','papierkorb')),s=zeilen(ort('markt','stand'));
+  assert.ok(!/andere Hälfte/.test(p+s),p+' | '+s);
+  assert.ok(/halbe Seite|halbes/.test(p)&&/halbes Notenblatt/.test(s));
+});
+test('Tschaikowski im Arbeitszimmer scherzt über den Mäusekönig wie im Foyer, statt ihn anzuklagen',()=>{
+  const h=knotenText('arbeitszimmer','tsch','hallo');
+  assert.ok(!/Der Mäusekönig hat/.test(h),h);
+  assert.ok(/Ich fürchte, mein erstes Notenblatt ist sogar zerrissen worden/.test(h));
+});
+test('Anfangsszene: kein Durchlaufknoten bitte, „Das wäre wunderbar!“ eröffnet den Knoten karte, den nur die Antwort mit dem Stadtplan erreicht',()=>{
+  const o=ort('foyer','tsch_anfang');
+  assert.equal(o.knoten.bitte,undefined);
+  assert.match(o.knoten.karte.lines[0],/^T\|Das wäre wunderbar! /);
+  assert.match(o.knoten.karte.lines.join(' '),/Stadtplan/);
+  const zu=antworten(o).filter(a=>a.weiter==='karte');
+  assert.equal(zu.length,1,'genau eine Antwort führt zum Stadtplan');
+  assert.equal(zu[0].gibt,'karte');
+});
+test('Der Mäusekönig kommt aus der Geschichte vom Nussknacker, nicht aus einem unbekannten Märchen',()=>{
+  const k=knotenText('foyer','tsch_anfang','koenig');
+  assert.ok(!/Im Märchen/.test(k));
+  assert.match(k,/In der Geschichte vom Nussknacker will der Mäusekönig/);
+});
+test('Buchhändler: die Musik führt zur Musikdose, und das Ballett erzählt „diese“ Geschichte (nicht „genau diese“)',()=>{
+  assert.match(knotenText('buchladen','buchhaendler','musik'),/Musikdose/);
+  const b=knotenText('buchladen','buchhaendler','ballett');
+  assert.ok(!/genau diese/.test(b));assert.match(b,/erzählt diese Geschichte/);
+});
+test('Leerklicks: mindestens vier je Raum, keine Dopplung, keine Wendung zweimal, die gebrannten Mandeln nur einmal am Markt',()=>{
+  for(const rid of Object.keys(RAEUME))assert.ok(LEER[rid].length>=4,rid+': '+LEER[rid].length);
+  const alle=WELT.zeilenLeer(LEER);
+  assert.equal(new Set(alle).size,alle.length,'eine Antwort doppelt');
+  for(const w of[/\bPst\b/,/\bBrr\b/,/Hatschi/])assert.ok(alle.filter(z=>w.test(z)).length<=1,String(w));
+  const markt=[...RAEUME.markt.orte.flatMap(o=>WELT.zeilenVon(o)),...WELT.zeilenLeer(LEER,'markt')];
+  assert.ok(markt.filter(z=>/gebrannte/.test(z)).length<=1,markt.filter(z=>/gebrannte/.test(z)).join(' | '));
+  assert.ok(markt.filter(z=>/Mandeln/.test(z)).length<=2);
+});
+test('Pip wartet mit mindestens acht Sätzen, die in jedem Raum passen, auch ohne Menschen',()=>{
+  assert.ok(PIP_WARTE.length>=8,PIP_WARTE.length);
+  for(const t of PIP_WARTE)assert.ok(!/herumstehen|herum!|mit allen|hier .*(steh|red)/.test(t),'setzt Menschen im Raum voraus: '+t);
+});
+test('Pips Motiv gehört zur Szene: Er nennt es gleich bei der Vorstellung, die Antwort dazu vertieft es nur',()=>{
+  const o=ort('foyer','tsch_anfang'),p=o.knoten.pip.lines.join(' ');
+  assert.ok(/Krümel/.test(p)&&/Familie/.test(p),p);
+  const zu=antworten(o).filter(a=>a.weiter==='reste');
+  assert.ok(zu.length===1&&antworten(o).some(a=>a.weiter==='notiz'&&o.knoten.pip.optionen.includes(a)),'die Vertiefung bleibt freiwillig');
+  for(const z of o.knoten.reste.lines)assert.ok(!o.knoten.pip.lines.includes(z),'Wiederholung: '+z);
 });
