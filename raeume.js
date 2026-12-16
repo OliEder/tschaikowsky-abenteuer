@@ -24,6 +24,21 @@
 const nuss=(x,y,lohn,lines)=>({id:'nuss',art:'versteck',x,y,cap:'Versteckter Nussknacker',lohn,lines});
 /* Pips Weg-Hinweis zu einem Raum (WELT.hinweis, wenn im aktuellen Raum nichts offen ist): Stufe 1 fertig hier, Stufe 2 die Richtung, Stufe 3 der Raum. */
 const weiter=(richtung,raum)=>['P|Hier bist du fertig. Schau einmal auf den Stadtplan.','P|'+richtung,'P|'+raum];
+/* K31c: Die drei Kinder, aus denen das Kind einen Ersatz für Kolja wählt (Entwurf Akt 3, Entscheidung 3): Das zuletzt besuchte der drei trifft den Takt.
+   Jedes Kind steht in seinem Raum; nach Koljas Unfall (kolja_aus) lässt es das Kind den Takt des Chinesischen Tanzes probieren (Knoten mit takt, die Ansicht spielt die Melodie
+   und zeigt das Mittippen) und setzt am Ende probiert_<id> (erst mit der letzten Antwort, damit ein Abbruch mitten im Knoten keine Sackgasse macht). Sind die beiden anderen schon probiert, trifft dieses den Takt (ersatz_gefunden, ersatz_<id>) und steht danach im Ballettsaal.
+   Niemand scheitert: Wer den Takt nicht trifft, hilft später anders. a und b sind die beiden anderen Kinder, t die Texte. */
+const ersatz=(id,cap,x,y,a,b,t)=>{const p='probiert_'+id,pa='probiert_'+a,pb='probiert_'+b,takt={melodie:'chinesisch',fassung:t.fassung};
+  return{id,art:'gespraech',x,y,cap,figur:id,zeige:{nicht:['ersatz_'+id]},
+   start:[{wenn:['ersatz_gefunden'],knoten:'danach'},{wenn:['kolja_aus',pa,pb],nicht:[p],knoten:'treffer'},{wenn:['kolja_aus'],nicht:[p],knoten:'frage'},{wenn:['kolja_aus',p],knoten:'nochmal'},{knoten:'hallo'}],
+   knoten:{
+    hallo:{lines:t.hallo,optionen:[{text:'Bis bald!',ende:true}]},
+    frage:{lines:t.frage,optionen:[{text:'Probieren wir den Takt!',weiter:'fehl'},{text:'Später vielleicht.',ende:true}]},
+    fehl:{takt,lines:t.fehl,optionen:[{text:'Das üben wir noch!',setzt:[p],ende:true}]},
+    treffer:{lines:t.frage,optionen:[{text:'Probieren wir den Takt!',weiter:'trifft'},{text:'Später vielleicht.',ende:true}]},
+    trifft:{takt,lines:t.trifft,optionen:[{text:'Komm mit in den Ballettsaal!',setzt:['ersatz_gefunden','ersatz_'+id,p],ende:true}]},
+    nochmal:{lines:t.nochmal,optionen:[{text:'Bis bald!',ende:true}]},
+    danach:{lines:t.danach,optionen:[{text:'Danke!',ende:true}]}}}};
 const RAEUME={
  markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,weiter:weiter('Ich glaube, es geht auf dem Weihnachtsmarkt weiter.','Lass uns zum Weihnachtsmarkt gehen und uns dort noch einmal genau umsehen.'),massstab:1.1,snow:18,
   weg:[[10,88],[80,88],[150,88]],
@@ -487,7 +502,9 @@ const RAEUME={
   eingaenge:{tuer:[46,92]},
   /* Akt 3: Beim ersten Betreten nach dem Ende von Akt 2 probt Ballettmeister Iwanow mit den Kindern (der Pianist spielt den Trepak), dann gibt er den Auftrag (geführt).
      Im Ballettsaal steht nur ein Klavier (musik:'klavier'): Jede Musik hier spielt der Pianist am Klavier. */
-  eintritt:[{akt:3,wenn:['akt2_ende'],nicht:['gehoert:trepak'],ort:'korrepetitor'},{akt:3,wenn:['akt2_ende'],nicht:['auftrag3'],ort:'iwanow_auftakt'}],
+  eintritt:[{akt:3,wenn:['akt2_ende'],nicht:['gehoert:trepak'],ort:'korrepetitor'},{akt:3,wenn:['akt2_ende'],nicht:['auftrag3'],ort:'iwanow_auftakt'},
+   {akt:3,wenn:['tee_gehoert','tanztafel'],nicht:['kolja_aus'],ort:'iwanow'}, // Koljas Unfall, sobald die Stücke A und B gefunden sind
+   {akt:3,wenn:['ersatz_gefunden'],nicht:['kolja_lohn'],ort:'kolja_bank'}],
   orte:[
    {id:'tuer',art:'ausgang',x:5,y:74,cap:'Zurück ins Foyer',darstellung:'platz',fuehrt:'Foyer',flaeche:[[0,68,12,100]],ziel:['foyer','ballettsaal']},
    {id:'korrepetitor',art:'hoeren',melodie:'trepak',fassung:'klavier',nennt:true,flagge:'hat_gehoert',x:139,y:87,cap:'Pianist',figur:'korrepetitor',
@@ -505,14 +522,25 @@ const RAEUME={
      auftrag:{lines:['I|Für zwei Tänze fehlen mir die Noten, und keiner weiß mehr genau, wie sie klingen.','I|Hör dich in der Stadt um, wo Kaffee und Tee herkommen. Vielleicht spielt dort jemand diese Musik.'],optionen:[
        {text:'Ich höre mich um!',setzt:['auftrag3'],ende:true}]}}},
    {id:'iwanow',akt:3,art:'gespraech',x:120,y:78,cap:'Iwanow',figur:'iwanow',zeige:{wenn:['auftrag3']},
-    start:[{knoten:'hallo'}],
+    start:[{wenn:['tee_gehoert','tanztafel'],nicht:['kolja_aus'],knoten:'unfall'},{wenn:['ersatz_gefunden'],knoten:'ersatz_da'},{wenn:['kolja_aus'],knoten:'suche'},{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['I|Na, was hast du in der Stadt gehört? Kaffee, Tee, Schokolade?'],optionen:[
        {text:'Welche Tänze gibt es noch einmal?',weiter:'taenze'},
        {text:'Bis später!',ende:true}]},
      taenze:{lines:['I|Jeder Tanz steht für eine Köstlichkeit aus einem fernen Land: Schokolade, Kaffee, Tee und noch mehr.','I|Diese Länder hat sich Tschaikowski in seiner Musik ausgedacht, wie in einem Märchen.'],wissen:'taenze_laender',
        verweis:['I|Das habe ich dir schon erzählt. Schau in dein Notizbuch!'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]}}},
+       {text:'Danke!',weiter:'hallo'}]},
+     /* K31c, die Katastrophe: Kolja kommt bei einem Sprung unglücklich auf (niemand ist schuld), er tanzt im Chinesischen Tanz, in zwei Tagen ist Hauptprobe */
+     unfall:{lines:['I|Halt, halt, halt! Das ist ein Unglück: Kolja ist bei einem Sprung unglücklich aufgekommen.','I|Sein Bein steckt in einer Schiene. Schuld ist niemand, so etwas passiert.'],optionen:[
+       {text:'Was bedeutet das für den Tanz?',weiter:'tanz'}]},
+     tanz:{lines:['I|Kolja tanzt im Chinesischen Tanz, und in zwei Tagen ist Hauptprobe!','I|Wer soll nur für ihn springen?'],optionen:[
+       {text:'Kann ich helfen?',weiter:'hilfe'}]},
+     hilfe:{lines:['I|Such in der Stadt ein Kind, das den Takt des Chinesischen Tanzes trifft. Der Sohn des Kaffeehauswirts, die Tochter der Teedame und der Schiffsjunge kommen in Frage.','I|Probier mit jedem den Takt. Du hörst und siehst, wer ihn trifft: Die betonten Zählzeiten leuchten.'],optionen:[
+       {text:'Ich suche Ersatz!',setzt:['kolja_aus'],ende:true}]},
+     suche:{lines:['I|Hast du schon jemanden gefunden? Probier den Takt mit dem Sohn des Kaffeehauswirts, mit der Tochter der Teedame und mit dem Schiffsjungen.'],optionen:[
+       {text:'Ich suche weiter!',ende:true}]},
+     ersatz_da:{lines:['I|Du hast ein Kind gefunden, das den Takt trifft! Wunderbar. Kolja zeigt ihm von der Bank aus die Schritte.','I|Die anderen beiden helfen auf ihre Art. Hier ist niemand schlecht, jeder hat seine Aufgabe.'],optionen:[
+       {text:'Gern geschehen!',ende:true}]}}},
    /* Stück B von Blatt 5: Iwanows Tafel mit den Tänzen, vier Tänze den Ländern zuordnen (nur wer alle vier gehört und benannt bekam). Entwurf: Die Tafel soll im Lauf des Akts wachsen. */
    {id:'tafel',akt:3,art:'raetsel',x:14,y:26,cap:'Tafel mit den Tänzen',flaeche:[[4,8,23,40]],zeige:{wenn:['auftrag3']},braucht:['kennt:trepak','kennt:chinesisch','kennt:arabisch','kennt:spanisch'],gibt:'blatt5_b',flagge:'tanztafel',
     sperrgrund:'P|Iwanows Tafel ist ganz durcheinander. Hör dich erst nach allen vier Tänzen um: Trepak, Chinesischer, Arabischer und Spanischer Tanz.',
@@ -532,12 +560,11 @@ const RAEUME={
        {text:'Bis später!',ende:true}]},
      tanz:{lines:['W|Ich bin eine Schneeflocke! Wir wirbeln über die Bühne, so schnell wir können.','W|Iwanow ruft dann immer: Leichter, Warja, leichter!'],optionen:[
        {text:'Viel Spaß!',ende:true}]}}},
-   {id:'kolja',art:'gespraech',x:88,y:80,cap:'Kolja',figur:'kolja',
+   {id:'kolja',art:'gespraech',x:88,y:80,cap:'Kolja',figur:'kolja',zeige:{nicht:['kolja_aus']},
     start:[{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['N|Oh, hallo. Entschuldige, ich habe gerade geträumt.','N|Ich bin Kolja. Ich tanze einen Zinnsoldaten in der Schlacht gegen die Mäuse.'],optionen:[
        {text:'Wovon hast du geträumt?',weiter:'traum'},
-       {text:'Hast du ein Notenstück?',braucht:['tee_gehoert','tanztafel'],gibt:'blatt5_c',ende:true}, // vorläufig (K31b): Stück C kommt mit der Katastrophe (K31c) aus Koljas Schuhbeutel
        {text:'Bis später!',ende:true}]},
      traum:{lines:['N|Von Schiffen! Im Hafen liegen Schiffe aus aller Welt.','N|Beim Tanzen denke ich manchmal auch daran. Dann stolpere ich fast über meine eigenen Füße.'],optionen:[
        {text:'Pass gut auf dich auf!',ende:true}]}}},
@@ -549,7 +576,24 @@ const RAEUME={
        {text:'Bis später!',ende:true}]},
      zaehlen:{lines:['S|Ein bisschen. Darum zähle ich immer leise mit: eins, zwei, drei.','S|Wer gut zuhört, verpasst keinen Einsatz.'],optionen:[
        {text:'Das merke ich mir!',ende:true}]}}},
-   {id:'bank',art:'ansehen',x:48,y:66,cap:'Bank mit Ballettschuhen',flaeche:[[35,60,62,76]],
+   /* K31c: nach dem Unfall sitzt Kolja mit geschientem Bein auf der Bank; mit dem Ersatzkind gibt er Stück C von Blatt 5 aus seinem Schuhbeutel */
+   {id:'kolja_bank',akt:3,art:'gespraech',x:48,y:78,cap:'Kolja auf der Bank',figur:'kolja-bank',zeige:{wenn:['kolja_aus']},
+    start:[{wenn:['kolja_lohn'],knoten:'danach'},{wenn:['ersatz_gefunden'],knoten:'lohn'},{knoten:'hallo'}],
+    knoten:{
+     hallo:{lines:['N|Autsch! Ich bin bei einem Sprung unglücklich aufgekommen. Niemand ist schuld, so etwas passiert.','N|Jetzt sitze ich mit meiner Schiene auf der Bank und schaue nur zu. Dabei tanze ich im Chinesischen Tanz!'],optionen:[
+       {text:'Gute Besserung!',ende:true}]},
+     lohn:{lines:['N|Du hast jemanden gefunden, der den Takt trifft! Ich zeige ihm von der Bank aus alle Schritte.','N|Warte, in meinem Schuhbeutel steckt noch ein Notenstück. Ich hatte es zum Glück nicht verloren. Nimm es!'],optionen:[
+       {text:'Danke, Kolja!',gibt:'blatt5_c',setzt:['kolja_lohn'],ende:true}]},
+     danach:{lines:['N|Es geht schon ein bisschen besser. Von der Bank aus zähle ich die Schritte mit: eins, zwei, drei, vier.'],optionen:[
+       {text:'Weiter so!',ende:true}]}}},
+   {id:'ersatz_wirtssohn',akt:3,art:'gespraech',x:88,y:80,cap:'Sohn des Wirts',figur:'wirtssohn',zeige:{wenn:['kolja_aus','ersatz_wirtssohn'],nicht:['ersatz_teetochter','ersatz_schiffsjunge']},
+    start:[{knoten:'hallo'}],knoten:{hallo:{lines:['U|Kolja zeigt mir die Schritte von der Bank aus. Eins, zwei, drei, vier, und hopp!','U|Ich bin ein bisschen aufgeregt, aber es macht Spaß. Mein Vater bringt den Tänzern heißen Kaffee.'],optionen:[{text:'Viel Erfolg!',ende:true}]}}},
+   {id:'ersatz_teetochter',akt:3,art:'gespraech',x:88,y:80,cap:'Tochter der Teedame',figur:'teetochter',zeige:{wenn:['kolja_aus','ersatz_teetochter'],nicht:['ersatz_wirtssohn','ersatz_schiffsjunge']},
+    start:[{knoten:'hallo'}],knoten:{hallo:{lines:['Y|Kolja zeigt mir die Schritte von der Bank aus. Ich zähle laut mit, dann verliere ich den Takt nicht.','Y|Ich bin ein bisschen aufgeregt, aber es macht Spaß. Meine Mutter schickt Tee für alle.'],optionen:[{text:'Viel Erfolg!',ende:true}]}}},
+   {id:'ersatz_schiffsjunge',akt:3,art:'gespraech',x:88,y:80,cap:'Schiffsjunge',figur:'schiffsjunge',zeige:{wenn:['kolja_aus','ersatz_schiffsjunge'],nicht:['ersatz_wirtssohn','ersatz_teetochter']},
+    start:[{knoten:'hallo'}],knoten:{hallo:{lines:['J|Kolja zeigt mir die Schritte von der Bank aus. Hier schaukelt zum Glück nichts!','J|Ich bin ein bisschen aufgeregt, aber es macht Spaß. Aufs Tanzen freue ich mich mehr als auf jede Seefahrt.'],optionen:[{text:'Viel Erfolg!',ende:true}]}}},
+   {id:'bank',art:'ansehen',x:48,y:66,cap:'Bank mit Ballettschuhen',zeige:{nicht:['kolja_aus']}, // nach dem Unfall sitzt Kolja dort (kolja_bank)
+    flaeche:[[35,60,62,76]],
     reaktionen:[{id:'schuhe',wissen:'spitzenschuhe',lines:['E|Auf der Bank liegen Ballettschuhe. Bei einigen ist die Spitze ganz hart.','P|Damit tanzen die großen Ballerinas auf den Zehenspitzen!']}],
     sonst:[['E|Ein Paar Schuhe ist mit Bändern zusammengeknotet.'],['P|Wie die wohl riechen? Lieber nicht schnuppern.']]},
    /* Im Ballettsaal steht nur ein Klavier (musik:'klavier'): Jede Probe hier spielt der Pianist am Klavier, nie das Orchester. */
@@ -845,6 +889,13 @@ const RAEUME={
    {id:'schach',art:'ansehen',x:142,y:72,cap:'Schachbrett',flaeche:[[134,66,154,78]],
     reaktionen:[{id:'spiel',lines:['E|Auf einem Marmortisch steht ein Schachbrett. Jemand hat mitten im Spiel aufgehört.','P|Der Springer hüpft wie ich!']}],
     sonst:[['E|Neben dem Schachbrett liegt eine Zeitung.'],['E|Die Figuren warten auf den nächsten Zug.']]},
+   ersatz('wirtssohn','Sohn des Wirts',100,93,'teetochter','schiffsjunge',{fassung:'summen',
+    hallo:['U|Hallo! Ich bringe die Tabletts zu den Gästen. Heute ist es voll.','U|Wenn niemand zuschaut, tanze ich manchmal zwischen den Tischen.'],
+    frage:['U|Kolja hat sich das Bein verletzt? Das tut mir leid! Tanzen habe ich nie gelernt, aber Takt halten kann ich bestimmt.','U|Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu.'],
+    fehl:['E|Der Chinesische Tanz klingt, du tippst den Takt, und der Sohn des Wirts hüpft dazu. Er ist immer ein bisschen zu früh dran.','U|Huch, das war zu schnell! Ich muss noch lernen zu warten.'],
+    trifft:['E|Der Chinesische Tanz klingt, du tippst den Takt, und der Sohn des Wirts hüpft dazu. Seine Füße landen genau auf den betonten Zählzeiten.','U|Eins, zwei, drei, vier! Es klappt, es klappt wirklich!'],
+    nochmal:['U|Ich übe weiter, bis ich nicht mehr zu früh komme.','U|Und vielleicht kann ich auf andere Art helfen: Ich bringe den Tänzern heißen Kaffee.'],
+    danach:['U|Ein anderes Kind tanzt jetzt für Kolja? Dann bringe ich den Tänzern heißen Kaffee ins Theater!']}),
    nuss(88,30,{art:'instrument',id:'becken'},['E|Zwischen den Tassen im Regal steht ein winziger Nussknacker mit zwei kleinen Becken. Er schenkt sie dir.','P|Sie liegen jetzt in deiner Tasche. Und jetzt weiter mit den Notenblättern!'])]},
 
  teestube:{titel:'Teestube',bild:'img/szenen/teestube.jpg',fertig:false,weiter:weiter('Ich glaube, es geht in der Teestube weiter, hinter dem Kaffeehaus.','Lass uns in die Teestube gehen und uns dort noch einmal genau umsehen.'),massstab:1.15,
@@ -877,6 +928,13 @@ const RAEUME={
    {id:'teekisten',art:'ansehen',x:32,y:62,cap:'Teekisten',flaeche:[[22,48,44,80]],
     reaktionen:[{id:'kisten',lines:['E|Bemalte Teekisten stehen übereinander. Es duftet nach Blüten und Rauch.','P|Ob da auch Kekse drin sind?']}],
     sonst:[['E|Auf einer Kiste ist ein Vogel gemalt.'],['E|Die Kisten sind schwer und alt.']]},
+   ersatz('teetochter','Tochter der Teedame',52,92,'wirtssohn','schiffsjunge',{fassung:'floete-pizzicato',
+    hallo:['Y|Guten Tag! Ich helfe meiner Mutter in der Teestube. Ich gieße Tee ein und sticke zwischendurch.','Y|Zur Spieluhr tanze ich manchmal in der Küche, wenn Mutter nicht hinschaut.'],
+    frage:['Y|Kolja hat sich verletzt? Das tut mir leid! Auf einer Bühne stand ich noch nie.','Y|Aber zum Tanz der Spieluhr kenne ich die Schritte. Soll ich es probieren?'],
+    fehl:['E|Der Chinesische Tanz klingt, du tippst den Takt, und die Tochter der Teedame dreht sich dazu. Mitten im Lauf verliert sie den Takt.','Y|Oje, jetzt weiß ich nicht mehr, wo die Eins ist. Ich schaue zu viel auf meine Füße!'],
+    trifft:['E|Der Chinesische Tanz klingt, du tippst den Takt, und die Tochter der Teedame dreht sich dazu. Ihre Schritte fallen genau auf die betonten Zählzeiten.','Y|Eins, zwei, drei, vier: Ich habe ihn!'],
+    nochmal:['Y|Ich zähle zu Hause weiter mit, bis ich den Takt nicht mehr verliere.','Y|Und fürs Ballett kann ich Kostüme nähen. Ich sticke gern Sterne auf Jacken.'],
+    danach:['Y|Jemand anderes tanzt für Kolja? Gut! Dann nähe ich dem Tanzkind ein Kostüm mit Sternen.']}),
    nuss(40,8,{art:'wissen',id:'samowar'},['E|Auf einer Papierlaterne sitzt ein winziger Nussknacker. Er flüstert: Im Samowar wird Wasser für den Tee heiß gehalten, den ganzen Tag lang.','P|Heiß! Ich bleibe lieber auf Abstand. Jetzt weiter!'])]},
 
  hafen:{titel:'Hafen',bild:'img/szenen/aussen-hafen.jpg',fertig:false,weiter:weiter('Ich glaube, es geht am Hafen weiter.','Lass uns zum Hafen gehen und uns dort noch einmal genau umsehen.'),massstab:0.85,snow:18,
@@ -904,6 +962,13 @@ const RAEUME={
    {id:'kakaosaecke',art:'ansehen',x:142,y:80,cap:'Kakaosäcke',flaeche:[[128,72,160,92]],
     reaktionen:[{id:'bohnen',lines:['E|Aus einem offenen Sack schauen braune Bohnen hervor.','P|Die riechen ein bisschen nach Schokolade!']}],
     sonst:[['E|Die Säcke sind schwer und nass vom Schnee.'],['E|Eine Bohne ist herausgekullert.']]},
+   ersatz('schiffsjunge','Schiffsjunge',96,92,'wirtssohn','teetochter',{fassung:'summen',
+    hallo:['J|Ahoi! Ich bin der Schiffsjunge. Ich putze das Deck und hole die Taue ein.','J|Der Wind pfeift, da muss man gut festhalten.'],
+    frage:['J|Tanzen? Auf dem Schiff tanzen wir bei Seegang, das zählt bestimmt!','J|Du gibst den Takt an, ich mache mit. Ahoi!'],
+    fehl:['E|Der Chinesische Tanz klingt, du tippst den Takt, und der Schiffsjunge schaukelt dazu wie auf Wellen, mal zu früh, mal zu spät.','J|Hoppla, bei mir wackelt der Boden immer! Ich brauche mehr Übung.'],
+    trifft:['E|Der Chinesische Tanz klingt, du tippst den Takt, und der Schiffsjunge hüpft dazu. Er trifft jede betonte Zählzeit.','J|Ahoi, ich hab ihn! Eins, zwei, drei, vier!'],
+    nochmal:['J|Ich übe an Deck weiter, bis der Takt sitzt.','J|Und wenn du jemanden zum Tragen brauchst: Kisten schleppe ich gern.'],
+    danach:['J|Jemand anderes tanzt für Kolja? Dann helfe ich dem Hafenarbeiter, die Kiste aus Paris zu tragen!']}),
    nuss(100,40,{art:'wissen',id:'schiff'},['E|Auf der Laterne sitzt ein winziger Nussknacker. Er flüstert: Segelschiffe brauchten Wind, darum waren sie oft wochenlang unterwegs.','P|Wochenlang? Da würde ich seekrank. Jetzt weiter!'])]},
 
  instrumentenbauer_aussen:{titel:'Vor der Werkstatt des Instrumentenbauers',bild:'img/szenen/aussen-instrumentenbauer.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Instrumentenbauer weiter, draußen vor der Tür.','Lass uns vor die Werkstatt des Instrumentenbauers gehen und uns dort noch einmal genau umsehen.'),massstab:0.9,snow:18,
@@ -1202,7 +1267,8 @@ const KATALOG={
    {blatt:'b3',akt:2,ordnung:'dritte',bekannt:['auftrag2']},
    {id:'kulissen',akt:2,text:'Hilf dem Bühnenbauer, die Kulissen wieder aufzustellen.',bekannt:['gelernt:handlung2'],erledigt:['buehnenbild_steht']},
    {blatt:'b4',akt:2,ordnung:'vierte',bekannt:['blatt3_benannt']},
-   {blatt:'b5',akt:3,ordnung:'fünfte',bekannt:['auftrag3']}]}
+   {blatt:'b5',akt:3,ordnung:'fünfte',bekannt:['auftrag3']},
+   {id:'ersatz',akt:3,text:'Finde ein Kind, das im Chinesischen Tanz für Kolja tanzen kann.',bekannt:['kolja_aus'],erledigt:['ersatz_gefunden']}]}
 };
 
 /* Karte (Bild img/karte.jpg, 1280×714, in der Kartenansicht ebenso mit slice gezeigt, also dieselbe Umrechnung wie bei den Räumen): Stationen auf den gezeichneten Wahrzeichen, Wege mit Wegpunkten entlang der Straßen, Raum → Station.
@@ -1242,5 +1308,5 @@ const AKTE=[
  {akt:3,titel:'Im Reich der Süßigkeiten',raeume:['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'],ziel:ZIEL_AKT3,freigegeben:false,ausblick:['E|Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.']}];
 /* Größe der Figuren gegen einen stehenden Erwachsenen (die Bilder in img/fig sind alle gleich hoch, die Menschen darauf nicht): der Pianist sitzt, die Kinder der
    Tanzgruppe sind so groß wie das Spielkind (1/1,22), am Kontrabass ragt die Schnecke über den Kopf des Bühnenbauers. Ohne Eintrag gilt 1. */
-const FIGUREN={korrepetitor:{groesse:0.85},warja:{groesse:0.82},kolja:{groesse:0.82},sonja:{groesse:0.82},'buehnenbauer-bass':{groesse:1.07}};
+const FIGUREN={'kolja-bank':{groesse:0.66},wirtssohn:{groesse:0.82},teetochter:{groesse:0.82},schiffsjunge:{groesse:0.82},korrepetitor:{groesse:0.85},warja:{groesse:0.82},kolja:{groesse:0.82},sonja:{groesse:0.82},'buehnenbauer-bass':{groesse:1.07}};
 if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,ZIEL_AKT3,AKTE,BLAETTER_GESAMT,FIGUREN};

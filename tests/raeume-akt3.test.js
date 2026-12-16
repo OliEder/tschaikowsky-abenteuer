@@ -75,7 +75,7 @@ test('Belegte Sachverhalte im Notizbuch: Newa im Winter zu, das Café Dominique,
 test('Suchlauf Akt 3 ab dem Ende von Akt 2: der Auftrag ist erreichbar, ohne Sackgasse, jeder Ort von Akt 3 wird erreicht',()=>{
   const r=akt3Lauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
   assert.deepEqual(r.nie.filter(akt3Ort),[]);assert.deepEqual(AKT3.filter(rid=>!r.raeume.includes(rid)),[]);
-  assert.equal(AKT3_ORTE().length,40,"sechs Räume mit 34 Orten (mit der Teekarte) und sechs neue Orte in alten Räumen");
+  assert.equal(AKT3_ORTE().length,47,"sechs Räume mit 37 Orten (mit der Teekarte und den drei Kindern) und zehn neue Orte in alten Räumen (mit Kolja auf der Bank und den drei Ersatzkindern)");
 });
 test('Akt 3: Jeder Nussknacker ist im Suchlauf von Akt 3 erreichbar',()=>{
   for(const rid of AKT3)assert.equal(akt3Lauf(z=>z.flaggen['nuss:'+rid]===true,RAEUME,'nuss:'+rid).loesbar,true,rid);
@@ -145,4 +145,56 @@ test('Katalog Akt 3: klang nennt die Dateien der Lieferung (Fassung und Takte im
   assert.deepEqual(Object.keys(K.arabisch.klang).sort(),['celesta','klarinette','klavier','orchester','spieluhr','summen']);assert.equal(K.arabisch.klang.klarinette,d('arabisch','klarinette','5-32'));
   for(const[rid,id]of[['teestube','spieluhr'],['kaffeehaus','musiker'],['markt','drehorgel_trepak'],['ballettsaal','korrepetitor']]){const o=ort(rid,id);assert.ok(K[o.melodie].klang[o.fassung],rid+'.'+id+': '+o.fassung)}
   assert.equal(K.spanisch.klang,undefined,'für den Spanischen Tanz stehen die Takte der Dateien (hafen, klavier) noch nicht fest');
+});
+
+/* ---- K31c: Kolja fällt aus, drei Ersatzkinder (Entscheidung 3: das zuletzt besuchte trifft den Takt) ---- */
+const KINDER={wirtssohn:'kaffeehaus',teetochter:'teestube',schiffsjunge:'hafen'};
+/* Antwort für Antwort durch ein Gespräch, immer die erste Antwort; die Knoten, die dabei vorkamen */
+const durch=(z,rid,id)=>{z.raum=rid;let k=WELT.ausloesen(z,RAEUME,id,null).knoten;const weg=[];for(let n=0;k&&n<10;n++){weg.push(k);k=WELT.waehle(z,RAEUME,id,k,0).weiter}return weg};
+const mitUnfall=()=>{const z=imAkt3();z.flaggen.tee_gehoert=true;z.flaggen.tanztafel=true;return z};
+test('Koljas Unfall: Mit den Stücken A und B löst Iwanow beim Betreten aus (nur die Anfangsfrage, kein Scheitern); danach sitzt Kolja geschient auf der Bank, die Bank mit den Schuhen ist verdeckt',()=>{
+  const z=mitUnfall();z.raum='ballettsaal';assert.equal(WELT.eintritt(z,RAEUME),'iwanow');
+  assert.ok(WELT.sichtbar(z,ort('ballettsaal','kolja'),'ballettsaal')&&!WELT.sichtbar(z,ort('ballettsaal','kolja_bank'),'ballettsaal'));
+  assert.deepEqual(durch(z,'ballettsaal','iwanow'),['unfall','tanz','hilfe']);assert.equal(z.flaggen.kolja_aus,true);
+  assert.ok(!WELT.sichtbar(z,ort('ballettsaal','kolja'),'ballettsaal')&&WELT.sichtbar(z,ort('ballettsaal','kolja_bank'),'ballettsaal'));
+  assert.ok(!WELT.sichtbar(z,ort('ballettsaal','bank'),'ballettsaal'));assert.equal(ort('ballettsaal','kolja_bank').figur,'kolja-bank');
+  assert.equal(WELT.eintritt(z,RAEUME),null);assert.match(zeilen(ort('ballettsaal','iwanow')),/Unglück/);assert.match(zeilen(ort('ballettsaal','kolja_bank')),/Niemand ist schuld/);
+  const y=imAkt3();y.flaggen.tee_gehoert=true;y.raum='ballettsaal';assert.equal(WELT.eintritt(y,RAEUME),null,'ohne Stück B kein Unfall');
+});
+test('Ersatzkinder: Das zuletzt besuchte der drei trifft den Takt, in jeder Reihenfolge; die ersten beiden bekommen ein Üben und helfen später anders',()=>{
+  const ids=Object.keys(KINDER);
+  for(const reihe of[[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].map(r=>r.map(i=>ids[i]))){
+    const z=mitUnfall();z.flaggen.kolja_aus=true;
+    reihe.forEach((id,i)=>{
+      assert.equal(z.flaggen.ersatz_gefunden,undefined,reihe+': vor dem dritten Kind ist noch niemand gefunden');
+      const weg=durch(z,KINDER[id],id);assert.deepEqual(weg,i<2?['frage','fehl']:['treffer','trifft'],reihe+' '+id);
+      assert.equal(z.flaggen['probiert_'+id],true,id)});
+    assert.equal(z.flaggen.ersatz_gefunden,true,reihe);assert.equal(z.flaggen['ersatz_'+reihe[2]],true,reihe);
+    for(const id of reihe.slice(0,2))assert.equal(z.flaggen['ersatz_'+id],undefined,reihe+' '+id);
+    /* das gewählte Kind steht im Ballettsaal und nicht mehr in seinem Raum; die beiden anderen bleiben und helfen */
+    for(const id of ids){const gewaehlt=id===reihe[2];
+      assert.equal(WELT.sichtbar(z,ort(KINDER[id],id),KINDER[id]),!gewaehlt,reihe+' '+id+' in seinem Raum');
+      assert.equal(WELT.sichtbar(z,ort('ballettsaal','ersatz_'+id),'ballettsaal'),gewaehlt,reihe+' '+id+' im Ballettsaal')}
+    const a=reihe[0];assert.equal(durch(z,KINDER[a],a)[0],'danach',reihe);
+    assert.equal(WELT.sichtbar(z,ort('ballettsaal','kolja_bank'),'ballettsaal'),true);
+  }
+});
+test('Ersatzkinder: vor dem Unfall nur ein Gruß, nie das Probieren; Kinder sind Figuren mit eigenem Zeichen und eigener Größe; die Teestube spielt die Flötenfassung, die anderen summen',()=>{
+  for(const[id,rid]of Object.entries(KINDER)){const z=imAkt3();assert.deepEqual(durch(z,rid,id),['hallo'],id);assert.equal(z.flaggen['probiert_'+id],undefined);
+    const o=ort(rid,id),S={wirtssohn:'U',teetochter:'Y',schiffsjunge:'J'}[id];da('img/fig/'+id+'.webp');assert.equal(o.figur,id);assert.equal(o.akt,undefined,'der Raum gehört schon zu Akt 3');
+    for(const n of Object.values(o.knoten))for(const l of n.lines)assert.ok(l.startsWith(S+'|')||l.startsWith('E|'),id+': '+l);
+    assert.deepEqual(o.knoten.fehl.takt,{melodie:'chinesisch',fassung:id==='teetochter'?'floete-pizzicato':'summen'},id);assert.deepEqual(o.knoten.fehl.takt,o.knoten.trifft.takt,id);
+    assert.ok(Object.values(o.knoten).every(n=>n.optionen.length<=3),id)}
+  assert.equal(WELT.figurBild(ort('ballettsaal','kolja_bank')),'kolja-bank');
+});
+test('Stück C von Blatt 5 gibt nur Kolja auf der Bank, nachdem ein Ersatz gefunden ist, und nur einmal; sonst kein Ort',()=>{
+  const gibt=alleOrte().filter(([,o])=>JSON.stringify(o).includes('"gibt":"blatt5_c"')).map(([rid,o])=>rid+'.'+o.id);assert.deepEqual(gibt,['ballettsaal.kolja_bank']);
+  const z=mitUnfall();z.flaggen.kolja_aus=true;assert.deepEqual(durch(z,'ballettsaal','kolja_bank'),['hallo']);assert.ok(!z.tasche.includes('blatt5_c'));
+  z.flaggen.ersatz_gefunden=true;z.flaggen.ersatz_schiffsjunge=true;z.raum='ballettsaal';assert.equal(WELT.eintritt(z,RAEUME),'kolja_bank');
+  assert.deepEqual(durch(z,'ballettsaal','kolja_bank'),['lohn']);assert.ok(z.tasche.includes('blatt5_c'));assert.equal(z.flaggen.kolja_lohn,true);
+  assert.equal(WELT.eintritt(z,RAEUME),null);assert.deepEqual(durch(z,'ballettsaal','kolja_bank'),['danach']);assert.equal(z.tasche.filter(g=>g==='blatt5_c').length,1);
+});
+test('Ersatz im Aufgabenbuch: erst mit dem Unfall bekannt, mit dem gefundenen Kind erledigt',()=>{
+  const von=z=>WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).haupt.find(a=>a.id==='ersatz');
+  const z=imAkt3();assert.equal(von(z),undefined);z.flaggen.kolja_aus=true;assert.notEqual(von(z).status,'erledigt');z.flaggen.ersatz_gefunden=true;assert.equal(von(z).status,'erledigt');
 });

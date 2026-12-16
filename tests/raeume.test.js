@@ -445,7 +445,7 @@ test('Aus dem Foyer kommt man erst nach der Anfangsszene; vorher sind die übrig
 
 test('Figuren im Raum: Tschaikowski im Foyer und im Arbeitszimmer, Buchhändler, Drehorgelspieler; die Drehorgel bleibt der Hören-Ort',()=>{
   const soll={'foyer.tsch_anfang':'tsch','arbeitszimmer.tsch':'tsch','buchladen.buchhaendler':'buch','markt.spieler':'drehorgel',
-    'orchestergraben.dirigent_auftakt':'dirigent','orchestergraben.dirigent':'dirigent','ballettsaal.warja':'warja','ballettsaal.kolja':'kolja','ballettsaal.sonja':'sonja',
+    'orchestergraben.dirigent_auftakt':'dirigent','orchestergraben.dirigent':'dirigent','ballettsaal.warja':'warja','ballettsaal.kolja':'kolja','ballettsaal.sonja':'sonja','ballettsaal.kolja_bank':'kolja-bank','ballettsaal.ersatz_wirtssohn':'wirtssohn','ballettsaal.ersatz_teetochter':'teetochter','ballettsaal.ersatz_schiffsjunge':'schiffsjunge','kaffeehaus.wirtssohn':'wirtssohn','teestube.teetochter':'teetochter','hafen.schiffsjunge':'schiffsjunge',
     'suesswaren.haendlerin':'haendlerin','buehnenbau.buehnenbauer':'buehnenbauer',
     'ballettsaal.iwanow_auftakt':'iwanow','ballettsaal.iwanow':'iwanow','kaffeehaus.wirt':'wirt','teestube.teedame':'teedame','hafen.hafenarbeiter':'hafenarbeiter','instrumentenbauer.instrumentenbauer':'instrumentenbauer'};
   const spielen={'ballettsaal.korrepetitor':'korrepetitor','kaffeehaus.musiker':'musiker','hafen.matrose':'matrose'}; // K31: wer Musik macht, ist der Hören-Ort selbst

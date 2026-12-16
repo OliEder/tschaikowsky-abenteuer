@@ -346,7 +346,7 @@ const groesse=f=>(FIGUREN[f]||{}).groesse??1,ERWACHSEN=1.22; // PROPORTION.ERWAC
 const figurKasten=(rid,o)=>{const h=kind(rid,o.y)*ERWACHSEN*groesse(o.figur),b=0.2*h;return[o.x-b,o.y-h,o.x+b,o.y]};
 test('Ballettsaal: keine Figur steht vor der Bank (weder vor ihrem Anker noch vor ihrer Fläche); die drei Kinder stehen vor dem Spiegel',()=>{
   const bank=ort('ballettsaal','bank'),[bx1,by1,bx2,by2]=bank.flaeche[0];
-  for(const o of RAEUME.ballettsaal.orte.filter(o=>o.figur)){const[x1,y1,x2,y2]=figurKasten('ballettsaal',o);
+  for(const o of RAEUME.ballettsaal.orte.filter(o=>o.figur&&!nieZugleich(o,bank))){const[x1,y1,x2,y2]=figurKasten('ballettsaal',o); // Akt 3: Kolja sitzt auf der Bank, die dann (kolja_aus) nicht mehr zu sehen ist
     assert.ok(!kastenKreis([x1,y1,x2,y2],bank),o.id+' verdeckt den Anker der Bank');
     assert.ok(x2<bx1||x1>bx2||y2<by1||y1>by2,o.id+' steht vor der Fläche der Bank')}
   for(const id of['warja','kolja','sonja']){const o=ort('ballettsaal',id);assert.ok(o.x>bx2+6&&o.x<130,id)}
@@ -358,7 +358,7 @@ test('In keinem Raum verdeckt eine Figur den Anker eines Orts, der zugleich zu s
 test('Größe der Figuren (FIGUREN): der sitzende Pianist 0,85, die Kinder so groß wie das Spielkind, Kolja auf der Bank 0,8 davon, der Bühnenbauer am Bass 1,07; jede Datei liegt vor',()=>{
   assert.equal(FIGUREN.korrepetitor.groesse,0.85);assert.equal(FIGUREN['buehnenbauer-bass'].groesse,1.07);
   for(const k of['warja','kolja','sonja'])assert.equal(FIGUREN[k].groesse,0.82,k);
-  assert.equal(FIGUREN['kolja-bank'],undefined,'kommt mit Akt 3 (0,8 eines stehenden Kindes)');
+  assert.equal(FIGUREN['kolja-bank'].groesse,0.66,'Akt 3: Kolja sitzt, 0,8 eines stehenden Kindes (0,82)');for(const k of['wirtssohn','teetochter','schiffsjunge'])assert.equal(FIGUREN[k].groesse,0.82,k);
   for(const f of Object.keys(FIGUREN))da('img/fig/'+f+'.webp');
   assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,{...extra,figuren:FIGUREN}),[]);
 });
