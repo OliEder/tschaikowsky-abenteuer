@@ -96,6 +96,11 @@ const WELT=(()=>{
   const raumVon=(R,raum)=>{if(!R[raum])throw new Error('Raum fehlt: '+raum);return R[raum]};
   const eingang=(R,raum,e)=>{const p=raumVon(R,raum).eingaenge[e];if(!p)throw new Error('Eingang fehlt: '+key(raum,e));return p.slice()};
   const neu=(R,start)=>({raum:start.raum,pos:eingang(R,start.raum,start.eingang),tasche:[],hand:null,flaggen:{},erledigt:{},blaetter:[],stufe:{},gesehen:{},zaehler:{verweise:0,zuletzt:{}}});
+  /* Maßstab der Figuren auf der Höhe y im Raum (B19): mit tiefe linear zwischen massUnten bei yUnten und massOben bei yOben (außerhalb begrenzt), sonst der massstab des Raums (Standard 1) */
+  function massstabBei(R,raum,y){
+    const r=raumVon(R,raum),t=r.tiefe,m=Number.isFinite(r.massstab)?r.massstab:1;
+    if(!einfach(t))return m;
+    const f=Math.max(0,Math.min(1,(t.yUnten-y)/(t.yUnten-t.yOben)));return t.massUnten+(t.massOben-t.massUnten)*f}
   const ort=(R,raum,id)=>{const o=raumVon(R,raum).orte.find(x=>x.id===id);if(!o)throw new Error('Ort fehlt: '+key(raum,id));return o};
   /* Bedingung aus wenn (alle gesetzt) und nicht (keine gesetzt); fehlende Listen gelten als erfüllt */
   /* Freigabe-Schnitt (K31): z.frei ist der letzte freigegebene Akt (WELT.freigabe setzt ihn beim Laden aus AKTE; fehlt er, ist alles frei: Tests, Suchlauf, Entwurf).
@@ -801,6 +806,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,freigabe,migriere,ort,sichtbar,versteckt,figurLage,figurBild,VORSPIEL_TEMPO,vorspielTempo,aufgaben,spieleMit,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,freigabe,massstabBei,migriere,ort,sichtbar,versteckt,figurLage,figurBild,VORSPIEL_TEMPO,vorspielTempo,aufgaben,spieleMit,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

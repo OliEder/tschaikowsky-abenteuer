@@ -1982,3 +1982,12 @@ test('Freigabe-Schnitt: ein Ort mit akt über z.frei ist unsichtbar, eine Beding
   z.frei=2;assert.deepEqual([WELT.sichtbar(z,R.b.orte[2]),WELT.sichtbar(z,R.b.orte[4]),WELT.eintritt(z,R)],[true,true,'hans']);
   assert.equal(WELT.sichtbar(Object.assign(WELT.klon(z),{frei:1}),R.b.orte[1]),true,'Orte ohne akt bleiben');
 });
+
+test('massstabBei (B19): ohne tiefe der Maßstab des Raums (Standard 1); mit tiefe linear zwischen unten und oben, außerhalb des Gangs begrenzt',()=>{
+  const R=welt();R.a.massstab=1.2;
+  assert.equal(WELT.massstabBei(R,'a',50),1.2);delete R.a.massstab;assert.equal(WELT.massstabBei(R,'a',50),1);
+  R.a.massstab=1.2;R.a.tiefe={gang:[[50,90],[50,70]],yUnten:90,massUnten:1.2,yOben:70,massOben:0.6};
+  assert.equal(WELT.massstabBei(R,'a',90),1.2);assert.equal(WELT.massstabBei(R,'a',70),0.6);
+  assert.ok(Math.abs(WELT.massstabBei(R,'a',80)-0.9)<1e-9);
+  assert.equal(WELT.massstabBei(R,'a',99),1.2);assert.equal(WELT.massstabBei(R,'a',10),0.6);
+});

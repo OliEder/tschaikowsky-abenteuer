@@ -33,6 +33,7 @@ const text=s=>typeof s==='string'&&s.trim()!=='';
 const zahl=(n,max)=>Number.isFinite(n)&&n>=0&&n<=max;
 const hat=(o,k)=>obj(o)&&Object.hasOwn(o,k);
 const paar=p=>Array.isArray(p)&&p.length===2&&p.every(text);
+const distSeg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}; // Abstand eines Punkts von einer Strecke
 const punkt=p=>Array.isArray(p)&&p.length===2&&zahl(p[0],BREITE)&&zahl(p[1],HOEHE);
 const orteOk=r=>obj(r)&&Array.isArray(r.orte); // mehr setzen Quellen und Ortprüfung nicht voraus: ein Formfehler im Raum erzeugt keine Folgefehler
 const name=(rid,o,i)=>WELT.key(rid,obj(o)&&text(o.id)?o.id:'#'+(i+1));
@@ -129,6 +130,20 @@ function pruefeRaum(rid,r){
   if(!Array.isArray(r.weg))fe('weg muss eine Liste sein');
   else{if(r.weg.length<2)fe('Laufbahn braucht mindestens 2 Punkte');
     r.weg.forEach((p,i)=>{if(!punkt(p))fe('weg-Punkt '+(i+1)+' muss [x,y] im Bereich sein')})}
+  if(r.tiefe!==undefined){ // Weg in die Tiefe (B19): ein Gang von unten nach oben, auf dem die Figuren nach oben kleiner werden; die Ansicht zeigt dabei die Rückansicht
+    const t=r.tiefe;
+    if(!obj(t))fe('tiefe muss ein Objekt sein');
+    else{
+      if(r.nah===true)fe('eine Nahansicht hat keine tiefe');
+      const g=t.gang,gutG=Array.isArray(g)&&g.length>=2&&g.every(punkt);
+      if(!gutG)fe('tiefe.gang braucht mindestens 2 Punkte im Bereich');
+      else if(!g.slice(1).every((p,i)=>p[1]<g[i][1]))fe('tiefe.gang muss von unten nach oben führen (y wird kleiner)');
+      else if(Array.isArray(r.weg)&&r.weg.length>=2&&r.weg.every(punkt)&&Math.min(...r.weg.slice(1).map((b,i)=>distSeg(g[0],r.weg[i],b)))>0.5)fe('tiefe.gang beginnt nicht auf dem Weg des Raums');
+      if(!(zahl(t.yUnten,HOEHE)&&zahl(t.yOben,HOEHE)&&t.yUnten>t.yOben&&(!gutG||(g[0][1]===t.yUnten&&g[g.length-1][1]===t.yOben))))fe('tiefe.yUnten und yOben müssen Zahlen sein, yUnten größer als yOben, und der Gang beginnt bei yUnten und endet bei yOben');
+      const ms=m=>typeof m==='number'&&m>=MASSSTAB_MIN&&m<=MASSSTAB_MAX;
+      if(!(ms(t.massUnten)&&ms(t.massOben)))fe('tiefe.massUnten und massOben müssen Zahlen von '+MASSSTAB_MIN+' bis '+MASSSTAB_MAX+' sein');
+      else{if(!(t.massOben<t.massUnten))fe('tiefe.massOben muss kleiner sein als massUnten');
+        if(t.massUnten!==(r.massstab===undefined?1:r.massstab))fe('tiefe.massUnten muss der massstab des Raums sein (ohne massstab 1)')}}}
   if(r.weiter!==undefined&&!(Array.isArray(r.weiter)&&r.weiter.length===3&&r.weiter.every(z=>typeof z==='string'&&/^P\|\S/.test(z))))fe('weiter braucht drei Zeilen von Pip'); // Weg-Hinweis zu diesem Raum (WELT.hinweis)
   if(r.nah!==undefined){ // Nahansicht (B11): ein Raum ohne Figuren und ohne Laufen; die Ansicht zeigt Bild und Orte, ein Ausgang führt zurück in einen Raum
     if(r.nah!==true)fe('nah muss true sein oder fehlen');

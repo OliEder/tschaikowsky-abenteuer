@@ -380,3 +380,10 @@ test('Zuschauerraum: Bild und Satz passen zusammen: steht das Bühnenbild (Vorha
   const y=imAkt2();y.raum='zuschauerraum';assert.equal(WELT.raumBild(y,RAEUME),'img/szenen/zuschauerraum.jpg');
   assert.equal(WELT.sichtbar(y,ort('zuschauerraum','vorhang')),true);assert.match(zeilen(ort('zuschauerraum','vorhang')),/Vorhang ist zu/);assert.equal(WELT.sichtbar(y,ort('zuschauerraum','probe2')),false);
 });
+test('Zuschauerraum (B19): der Mittelgang ist ein Weg in die Tiefe, nach oben werden die Figuren kleiner; sonst hat kein Raum eine tiefe',()=>{
+  const t=RAEUME.zuschauerraum.tiefe;assert.ok(t);assert.equal(t.massUnten,RAEUME.zuschauerraum.massstab);
+  assert.deepEqual(t.gang[0],[80,95],'der Gang beginnt auf dem Weg');assert.ok(t.gang[t.gang.length-1][1]>77,'er endet unterhalb der Fläche des Grabens (y 70 bis 77)');
+  assert.equal(WELT.massstabBei(RAEUME,'zuschauerraum',95),1.2);assert.equal(WELT.massstabBei(RAEUME,'zuschauerraum',80),0.6);
+  assert.ok(WELT.massstabBei(RAEUME,'zuschauerraum',88)<1.2&&WELT.massstabBei(RAEUME,'zuschauerraum',88)>0.6);
+  assert.deepEqual(Object.keys(RAEUME).filter(r=>RAEUME[r].tiefe),['zuschauerraum']);
+});

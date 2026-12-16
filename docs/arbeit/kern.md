@@ -1,6 +1,6 @@
 # Strang kern
 
-Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32: Befunde B4, B8, B12, B13, B14 aus dem Spielen von Version 15; K29: Auflagen der Prüfung; K30: Ballettsaal, Zuschauerraum und Orchestergraben, Musik zu den Kulissen, im Ballettsaal nur das Klavier); K31a (Akt 3: Räume und Auftakt) ist erledigt (17.12., Stash aufgelöst), K31b bis e folgen; Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K30 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32: Befunde B4, B8, B12, B13, B14 aus dem Spielen von Version 15; K29: Auflagen der Prüfung; K30: Ballettsaal, Zuschauerraum und Orchestergraben, Musik zu den Kulissen, im Ballettsaal nur das Klavier); K31a (Akt 3: Räume und Auftakt) und B19 (Weg in die Tiefe) sind erledigt (17.12., Stash aufgelöst), K31b bis e folgen; Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K30 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
 `npm test` (Stand K29): alle Tests grün, kein `todo`, Laufzeit etwa 19 Sekunden (die Raum-Tests laufen in drei Dateien parallel). Die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt seit K22a. Suchlauf mit Ziel Akt 2 (vier Blätter): 8438 Zustände (K28: 10430; seit K29 sind Laden und Werkstatt bis zum Auftrag gesperrt).
 
@@ -197,6 +197,12 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   Zuschauerraum: `zuschauerraum-probe.jpg` mit `buehnenbild_steht` bis `akt2_ende`.
 - Übergang in Akt 2 jetzt an der blau-goldenen Tür (`foyer.zuschauerraum`, `akt_ende:1`); die Rundbogentür `foyer.ballettsaal` öffnet mit `auftrag2`.
 - Eine Melodie mit `vorlaeufig:true` hat noch keine Noten und Klänge (derzeit keine; der Schneeflockenwalzer hat seit dem Nachtrag K30 Noten).
+
+**B19, für die Ansicht (Weg in die Tiefe, `zuschauerraum`; Wunsch 2 von K31, Satz zur Bühne ist schon angeglichen, Test in `raeume-akt2.test.js`):**
+- Raumfeld `tiefe:{gang:[[80,95],[80,80]],yUnten:95,massUnten:1.2,yOben:80,massOben:0.6}`. `gang`: Punktfolge von unten nach oben (y wird kleiner), der erste Punkt liegt auf dem `weg` des Raums.
+  Dort tritt die Figur vom Weg in den Gang und geht ihn hinauf (Rückansicht `img/spieler/maedchen-rueck.webp`, `junge-rueck.webp`, `img/fig/pip-rueck.webp`; die Dateien liegen in den Zweigen `ansicht` und `medien`, noch nicht in `kern`).
+  `WELT.massstabBei(R,raum,y)` liefert den Maßstab auf der Höhe y (linear zwischen `massUnten` bei `yUnten` und `massOben` bei `yOben`, außerhalb begrenzt; ohne `tiefe` der `massstab` des Raums, Standard 1).
+  Prüfung: `massUnten` ist der `massstab` des Raums, `massOben` kleiner (Grenzen 0.6 bis 2.2, darum endet der Gang bei 0.6), keine Nahansicht. Kein anderer Raum hat eine `tiefe`.
 
 **K31a, für die Ansicht (Akt 3, Freigabe-Schnitt):**
 - `WELT.freigabe(z,AKTE,{entwurf})` setzt `z.frei` (letzter lückenlos freigegebener Akt) und gehört nach `WELT.neu`/`migriere` beim Laden; mit `entwurf:true` fällt die Grenze weg. Ohne `z.frei` gilt alles (Tests, Suchlauf).

@@ -2091,3 +2091,24 @@ test('prüfen (K31): eine Station eines späteren Akts trägt akt und die Auskun
   K=karte();delete K.stationen.b.akt;hat(fehler(K),'akt muss eine ganze Zahl ab 2 sein');
   K=karte();K.stationen.b.akt=1;hat(fehler(K),'akt muss eine ganze Zahl ab 2 sein');
 });
+
+/* B19 (K31): Weg in die Tiefe, ein Gang von unten nach oben, in dem die Figuren kleiner werden */
+test('prüfen: tiefe (B19) ist optional; ein Gang auf dem Weg, nach oben kleiner, im Maßstab des Raums',()=>{
+  const gut=()=>({gang:[[50,90],[50,70]],yUnten:90,massUnten:1.2,yOben:70,massOben:0.6});
+  const mit=(f,t)=>{const R=welt();R.a.massstab=1.2;R.a.weg=[[10,90],[50,90],[90,90]];R.a.tiefe=gut();f&&f(R.a.tiefe,R.a);return PRUEFUNG.pruefen(R,KOMBI,START)};
+  assert.deepEqual(mit(),[]);
+  const hat=(f,t)=>assert.ok(mit(f).includes(t),t+' in '+mit(f).join(' | '));
+  hat(t=>{t.gang=[[50,90]]},'a: tiefe.gang braucht mindestens 2 Punkte im Bereich');
+  hat(t=>{t.gang=[[50,90],[50,101]]},'a: tiefe.gang braucht mindestens 2 Punkte im Bereich');
+  hat(t=>{t.gang=[[50,90],[50,80],[50,85]]},'a: tiefe.gang muss von unten nach oben führen (y wird kleiner)');
+  hat(t=>{t.gang=[[20,85],[50,70]]},'a: tiefe.gang beginnt nicht auf dem Weg des Raums');
+  hat(t=>{t.yUnten=80},'a: tiefe.yUnten und yOben müssen Zahlen sein, yUnten größer als yOben, und der Gang beginnt bei yUnten und endet bei yOben');
+  hat(t=>{t.yOben='70'},'a: tiefe.yUnten und yOben müssen Zahlen sein, yUnten größer als yOben, und der Gang beginnt bei yUnten und endet bei yOben');
+  hat(t=>{t.gang[1][1]=60},'a: tiefe.yUnten und yOben müssen Zahlen sein, yUnten größer als yOben, und der Gang beginnt bei yUnten und endet bei yOben');
+  hat(t=>{t.massOben=0.59},'a: tiefe.massUnten und massOben müssen Zahlen von 0.6 bis 2.2 sein');
+  hat(t=>{t.massUnten=2.3},'a: tiefe.massUnten und massOben müssen Zahlen von 0.6 bis 2.2 sein');
+  hat(t=>{t.massOben=1.2},'a: tiefe.massOben muss kleiner sein als massUnten');
+  hat((t,a)=>{a.massstab=1},'a: tiefe.massUnten muss der massstab des Raums sein (ohne massstab 1)');
+  hat((t,a)=>{a.tiefe='ja'},'a: tiefe muss ein Objekt sein');
+  hat((t,a)=>{a.nah=true},'a: eine Nahansicht hat keine tiefe');
+});
