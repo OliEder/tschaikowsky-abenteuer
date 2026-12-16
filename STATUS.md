@@ -46,7 +46,17 @@ Rangfolge: Zuerst die Akte spielbar machen; Stufe 1 sofort, Stufe 2 in die näch
 - [ ] B10 Emojis sind nur Platzhalter; die Liste der noch zu ersetzenden Icons führt *ansicht* hier:
 
 ### Icons, die noch Emojis sind
-(Liste folgt vom Strang ansicht: jedes Emoji der Bedienung mit Ort und gewünschtem Motiv.)
+Stand 16.12.2026 (Strang ansicht, 4bb94de). Motive: im Stil der Raumbilder, ohne Schrift; fertig sind bisher `img/ui/tasche-icon.webp`, `tasche.webp`, `notizbuch-icon.webp` (noch nicht eingebaut). Ersetztes hier streichen.
+- **Tippkreise im Raum:** 🔍 ansehen, ✨ Gegenstand, 💬 Figur und Gespräch, 🎵 Hören, ❓ Rätsel, 🚪 Tür, ⬅️ Weg, 🗺️ Karte.
+- **Leiste:** 🎒 Tasche (Bild liegt vor), ✋ Hand, ❔ unbekannter Gegenstand in der Hand, 📒 Notizbuch (Bild liegt vor).
+- **Kopfleiste:** 👁 Tippstellen, 🔁 Vorlesen, 🔇/🔊 Ton, ⏸ Anhalten, ⛶ Vollbild, ← Zurück, ⏹ Stopp.
+- **Knöpfe:** ⏭ Weiter, ✕ Schließen, ↩ Zurück, ➜ Weiter am Pult, ✔ Prüfen, ✅/✓ Haken.
+- **Notizbuch:** 📖 Gelernt, 🎵 Melodien, 🎻 Instrumente, 📜 Notenblätter, 💡 Tipp, 📝 Notiert.
+- **Gegenstand und Pult:** 🧩 Zusammensetzen, 🎶 Ich summe es, 🔊 Anhören, ♪ am Pult.
+- **Spielen:** 🎼 Spielen, 🥁 Mittippen, 👆 Nächste Note bzw. Im Takt tippen, 🎹 Selbst spielen, 🔄 Im Takt drehen.
+- **Stadtplan und Aktende:** 📍 hier, 🔒 gesperrt, 🎭 Aktende, 🥜 Nussknacker-Zähler, 🖼️ Bilder ordnen, 🧭 Startkarte.
+- **Sprecher in `WHO` (`data.js`, bisherige Reise und Namensschilder):** 📖 🐭 👑 📚 🎶 🎼 🍬 🔨 🩰: durch die Porträts der Figuren ersetzen (Befund B5).
+- **Noten:** Violinschlüssel, ♯ und ♭ werden mit B9 zu eigenen Zeichnungen.
 
 ## Erledigt
 - Geschichte mit Schlüsselrätseln, Vertonung, sieben Minispiele, Orchesterkunde mit Klang, Üben-Bereich.
