@@ -1742,3 +1742,27 @@ test('prüfen: vorspiel an einem Knoten und ein großes Instrument',()=>{
     const alt=JSON.stringify([T.vorspiel,K.instrumente.glockenspiel.gross]);aendere();hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:K}),meldung);
     [T.vorspiel,K.instrumente.glockenspiel.gross]=JSON.parse(alt)}
 });
+
+/* ---- K28c: Zuordnen, Auswahl mit Klängen ---- */
+const{zuordWelt}=require('./beispielwelt.js');
+const zuIn=R=>R.b.orte.find(o=>o.id==='zu').raetsel;
+test('prüfen: ein Rätsel Zuordnen und eine Auswahl mit Klängen in gültiger Form; die Zeilen werden gesprochen',()=>{
+  const R=zuordWelt();R.b.orte[1].raetsel={choice:'Was hörst du?',a:['Marsch','Walzer'],klaenge:[{melodie:'walzer',fassung:'klavier'}]};
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),[]);
+  assert.ok(PRUEFUNG.texte(zuordWelt().b).includes('Welche Musik passt wozu?'));
+});
+for(const[wer,aendere,meldung]of[
+ ['zu wenige Paare',R=>{zuIn(R).paare.pop();zuIn(R).antworten.pop()},'b.zu: zuordnen braucht drei bis sechs Paare'],
+ ['eine Antwort zu viel',R=>{zuIn(R).antworten.push({id:'x',text:'x'})},'b.zu: zuordnen braucht so viele Antworten wie Paare'],
+ ['Paar passt zu keiner Antwort',R=>{zuIn(R).paare[0].passt='nix'},'b.zu: zuordnen: Paar wald passt zu keiner Antwort'],
+ ['zwei Paare zur selben Antwort',R=>{zuIn(R).paare[1].passt='leise'},'b.zu: zuordnen: jede Antwort passt zu genau einem Paar'],
+ ['Paar doppelt',R=>{zuIn(R).paare[1].id='wald'},'b.zu: zuordnen: Paar wald doppelt'],
+ ['Paar ohne Text',R=>{zuIn(R).paare[2].text=''},'b.zu: zuordnen: Paar garten braucht text'],
+ ['Paar mit falschem Bild',R=>{zuIn(R).paare[0].bild='img/wald.webp'},'b.zu: zuordnen: Paar wald braucht bild img/karten/wald.webp'],
+ ['vorspiel ohne Melodie',R=>{zuIn(R).paare[0].vorspiel={instrument:'glockenspiel'}},'b.zu: zuordnen: Paar wald: vorspiel braucht instrument und melodie'],
+ ['vorspiel mit Schlagwerk',R=>{zuIn(R).paare[0].vorspiel={instrument:'triangel',melodie:'walzer'}},'b.zu: zuordnen: Paar wald: vorspiel triangel ist kein Melodieinstrument im Katalog'],
+ ['ohne frage',R=>{delete zuIn(R).frage},'b.zu: zuordnen braucht frage und falsch'],
+ ['falsch ohne Sprecher',R=>{zuIn(R).falsch=['Nein.']},'b.zu: Zeile ohne gültigen Sprecher: Nein.'],
+ ['Klänge mit unbekannter Melodie',R=>{R.b.orte[1].raetsel={choice:'?',a:['x','y'],klaenge:[{melodie:'tango',fassung:'klavier'}]}},'b.raetsel: klaenge nennt unbekannte Melodie tango'],
+ ['Klänge mit fehlender Fassung',R=>{R.b.orte[1].raetsel={choice:'?',a:['x','y'],klaenge:[{melodie:'walzer',fassung:'drehorgel'}]}},'b.raetsel: klaenge: fassung drehorgel gibt es für walzer nicht (klang)'],
+])test('prüfen: '+wer,()=>{const R=zuordWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),meldung)});

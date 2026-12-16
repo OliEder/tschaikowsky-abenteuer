@@ -104,7 +104,7 @@ const WELT=(()=>{
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
-  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...zeilenDirigieren(o.raetsel),...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
+  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...zeilenDirigieren(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.zuordnen?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
     ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...(Array.isArray(o.uebergang)?o.uebergang:[]),...Object.values(einfach(o.spielsaetze)?o.spielsaetze:{}).filter(Array.isArray).flat(),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
   /* Zeilen eines Dirigentenpults */
   const zeilenDirigieren=q=>{
@@ -350,6 +350,27 @@ const WELT=(()=>{
     if(lines.length)return{art:'noch',lines,passt:{tempo:st.tempo>=d.ziel.tempo[0]&&st.tempo<=d.ziel.tempo[1],laut:st.laut>=d.ziel.laut[0]&&st.laut<=d.ziel.laut[1]}};
     if(i<q.durchgaenge.length-1){merke(z);z.zaehler['dirigent:'+k]=i+1;return{art:'weiter',lines:[...d.geschafft,...q.durchgaenge[i+1].auftrag],durchgang:i+1}}
     const r=geloest(z,R,id);return{art:'richtig',lines:[...d.geschafft,...r.lines],gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
+
+  /* Rätsel „Zuordnen“: raetsel:{zuordnen:<name>,frage,paare:[{id,text,bild?,vorspiel?,passt}],antworten:[{id,text}],falsch}; jede Antwort passt zu genau einem Paar.
+     zuordnung beschreibt das Rätsel (die Antworten gemischt, nie in der Reihenfolge der Paare), ordneZu prüft {paarId:antwortId}: falsch ändert nichts
+     ({art:'falsch',lines,stimmt:{paarId:true/false}}), richtig wirkt wie geloest. */
+  const zuordOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.zuordnen?o:null};
+  function zuordnung(z,R,id,zufall=Math.random){
+    const o=zuordOrt(R,z,id);if(!o)throw new Error('kein Zuordnen: '+key(z.raum,id));
+    const q=o.raetsel,A=q.antworten.map(a=>({id:a.id,text:a.text})),a=A.slice(),soll=q.paare.map(p=>p.passt);
+    for(let i=a.length-1;i>0;i--){const j=Math.min(Math.floor(zufall()*(i+1)),i);[a[i],a[j]]=[a[j],a[i]]}
+    if(a.every((x,i)=>x.id===soll[i]))a.push(a.shift());
+    return{art:'zuordnen',ort:id,frage:q.frage,paare:q.paare.map(p=>({id:p.id,text:p.text,...(p.bild?{bild:p.bild}:{}),...(einfach(p.vorspiel)?{vorspiel:p.vorspiel}:{})})),antworten:a,geloest:!!z.erledigt[key(z.raum,id)]}}
+  function ordneZu(z,R,id,wahl){
+    const o=zuordOrt(R,z,id);if(!o)return{art:'ungueltig'};
+    const k=key(z.raum,id),q=o.raetsel;
+    if(!sichtbar(z,o)||fehlt(z,o,k,null).length)return{art:'gesperrt'};
+    if(z.erledigt[k])return{art:'leer'};
+    const ids=q.antworten.map(a=>a.id);
+    if(!einfach(wahl)||!q.paare.every(p=>eigen(wahl,p.id)&&ids.includes(wahl[p.id]))||Object.keys(wahl).length!==q.paare.length)return{art:'ungueltig'};
+    const stimmt=Object.fromEntries(q.paare.map(p=>[p.id,wahl[p.id]===p.passt]));
+    if(Object.values(stimmt).some(x=>!x))return{art:'falsch',lines:q.falsch,stimmt};
+    const r=geloest(z,R,id);return{art:'richtig',lines:r.lines,gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
 
   /* Selbst spielen an einem Ort mit spielbar (zum Beispiel das Klavier bei Tschaikowski): alle gehörten und benannten Melodien mit Noten, in der Reihenfolge
      des Katalogs, je mit Name, Takt, Noten und dem Satz nach dem Spielen (spielsaetze[<melodie>] des Orts). Eine reine Abfrage: Spielen ändert den Zustand nicht,
@@ -623,6 +644,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,spielen,dirigieren,dirigiere,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

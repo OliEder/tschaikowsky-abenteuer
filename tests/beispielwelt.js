@@ -82,3 +82,9 @@ const STAEBE=()=>({reihenfolge:'staebe',instrument:'glockenspiel',frage:['E|Leg 
  karten:[{id:'s1',ton:'c6',klang:'audio/spiel/glockenspiel/c6.mp3',laenge:10,text:'langer Stab'},{id:'s2',ton:'f#6',klang:'audio/spiel/glockenspiel/fis6.mp3',laenge:8,text:'mittlerer Stab'},{id:'s3',ton:'c7',klang:'audio/spiel/glockenspiel/c7.mp3',laenge:7,text:'kurzer Stab'}]});
 const stabWelt=()=>{const R=welt();R.b.orte[1].raetsel=STAEBE();return R};
 module.exports.dirigentWelt=dirigentWelt;module.exports.stabWelt=stabWelt;
+/* K28c: Rätsel „Zuordnen“ (Kulisse und Stimmung) */
+const ZUORDNEN=()=>({zuordnen:'stimmung',frage:['E|Welche Musik passt wozu?'],falsch:['E|Hör noch einmal.'],
+ paare:[{id:'wald',text:'Wald',vorspiel:{instrument:'glockenspiel',melodie:'walzer'},passt:'leise'},{id:'fest',text:'Fest',passt:'laut'},{id:'garten',text:'Garten',passt:'schwingend'}],
+ antworten:[{id:'leise',text:'leise und wirbelnd'},{id:'laut',text:'laut und festlich'},{id:'schwingend',text:'weit und schwingend'}]});
+const zuordWelt=()=>{const R=gehoertWelt();R.b.orte.push({id:'zu',art:'raetsel',x:130,y:30,cap:'Kulissen',gibt:'stueckchen',flagge:'steht',raetsel:ZUORDNEN(),nach:['E|Alles passt.']});return R};
+module.exports.zuordWelt=zuordWelt;

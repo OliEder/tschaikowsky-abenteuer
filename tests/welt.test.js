@@ -1737,3 +1737,18 @@ test('dirigiere: ein gesperrtes Dirigentenpult (braucht) nimmt keine Einstellung
   const R=dirigentWelt(),z=WELT.neu(R,START);z.raum='b';const o=R.b.orte.find(x=>x.id==='dir');o.braucht=['offen'];o.sperrgrund='T|Noch nicht.';
   assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:2,laut:0}),{art:'gesperrt'});assert.deepEqual(z.tasche,[]);
 });
+
+/* ---- K28c: Zuordnen, Stationen späterer Akte ---- */
+const{zuordWelt}=require('./beispielwelt.js');
+test('zuordnung: Paare mit Vorspiel, Antworten gemischt (nie schon richtig); ordneZu meldet je Paar, ob es stimmt, richtig wirkt wie gelöst',()=>{
+  const R=zuordWelt(),z=WELT.neu(R,START);z.raum='b';
+  const d=WELT.zuordnung(z,R,'zu',()=>0.99);
+  assert.deepEqual(d.paare.map(p=>p.id),['wald','fest','garten']);assert.deepEqual(d.paare[0].vorspiel,{instrument:'glockenspiel',melodie:'walzer'});
+  assert.notDeepEqual(d.antworten.map(a=>a.id),['leise','laut','schwingend']);
+  assert.deepEqual(WELT.ordneZu(z,R,'zu',{wald:'laut',fest:'leise',garten:'schwingend'}),{art:'falsch',lines:['E|Hör noch einmal.'],stimmt:{wald:false,fest:false,garten:true}});
+  assert.equal(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut'}).art,'ungueltig');
+  assert.equal(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'nix'}).art,'ungueltig');
+  const r=WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'schwingend'});
+  assert.equal(r.art,'richtig');assert.equal(r.gibt,'stueckchen');assert.ok(z.flaggen.steht);
+  assert.deepEqual(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'schwingend'}),{art:'leer'});
+});
