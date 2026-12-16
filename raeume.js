@@ -19,9 +19,8 @@
    (Fluchtpunkt von Türkanten, zwei gleiche Laternen), auf die Tiefe des Laufwegs umgerechnet. Sollhöhe des Kindes = 1,375 m mal Pixel je Meter durch 7,14
    (Pixel je Einheit, das Bild füllt die Szenenhöhe); massstab = Sollhöhe durch die Höhe des Kindes am Laufweg, auf 0,05 gerundet (Messwerte in docs/arbeit/kern.md).
    Die Ausgänge zur Stadt (ziel:'karte') haben eine große Tippfläche (flaeche) über Straße oder Weg aus dem Bild; andere Orte darin gehen vor. */
-/* Zweites Antippen eines versteckten Nussknackers: freundlich und für alle Räume gleich (eine Aufnahme je Satz) */
-const NUSS_SONST=[['E|Der kleine Nussknacker nickt dir zu. Den hast du schon gefunden.'],['E|Er zwinkert dir zu: Du hast ihn längst entdeckt.'],['P|Gut gesehen! Aber diesen Nussknacker kennst du schon.']];
-const nuss=(x,y,lohn,lines)=>({id:'nuss',art:'versteck',x,y,cap:'Versteckter Nussknacker',lohn,lines,sonst:NUSS_SONST});
+/* Versteckter Nussknacker: nach dem Fund ist er am Fundort fort (B15), gesammelt zeigt ihn das Aufgabenbuch */
+const nuss=(x,y,lohn,lines)=>({id:'nuss',art:'versteck',x,y,cap:'Versteckter Nussknacker',lohn,lines});
 /* Pips Weg-Hinweis zu einem Raum (WELT.hinweis, wenn im aktuellen Raum nichts offen ist): Stufe 1 fertig hier, Stufe 2 die Richtung, Stufe 3 der Raum. */
 const weiter=(richtung,raum)=>['P|Hier bist du fertig. Schau einmal auf den Stadtplan.','P|'+richtung,'P|'+raum];
 const RAEUME={

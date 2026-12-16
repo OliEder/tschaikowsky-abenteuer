@@ -759,7 +759,7 @@ test('Hören-Ort: nur ein Ort der Art hoeren setzt gehoert, ein Feld melodie an 
 /* K14 Versteckte Nussknacker */
 const KAT_N={melodien:{},wissen:{kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
   instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',text:'Ein Fell mit Schellen.'}},fragen:[]};
-const nuss=(lohn,mehr={})=>ortWelt({art:'versteck',cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.'],['E|Schon gefunden!']],lohn,...mehr});
+const nuss=(lohn,mehr={})=>ortWelt({art:'versteck',cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],lohn,...mehr});
 const IN={art:'instrument',id:'triangel'},WI={art:'wissen',id:'kutsche'},TI={art:'tipp',id:'tippbuero'};
 const versteckErgebnis=(lines,lohn,wissen=null,wiederholt=false)=>({art:'versteck',lines,reaktion:null,wissen,verweis:false,lohn,wiederholt});
 
@@ -780,31 +780,28 @@ test('Versteck, Wissen und Tipp: der Fund meldet das Wissen, gelernt: setzt erst
   }
 });
 
-test('Versteck: wer das Wissen noch nicht zu Ende gelesen hat, bekommt es beim nächsten Antippen noch einmal',()=>{
+test('Versteck: wer das Wissen noch nicht zu Ende gelesen hat, bekommt es beim nächsten Antippen noch einmal; danach ist der Nussknacker fort (B15)',()=>{
   const{R,z}=nuss(WI);
   tipp(z,R);
-  assert.deepEqual(tipp(z,R),versteckErgebnis(['E|Ein winziger Nussknacker!'],WI,'kutsche'));
+  assert.deepEqual(tipp(z,R),versteckErgebnis(['E|Ein winziger Nussknacker!'],WI,'kutsche'));assert.equal(WELT.sichtbar(z,R.a.orte.find(o=>o.id==='k')),true);
   WELT.gelesen(z,'kutsche');
-  assert.equal(tipp(z,R).wiederholt,true);
+  assert.deepEqual(tipp(z,R),{art:'unsichtbar'});assert.equal(WELT.sichtbar(z,R.a.orte.find(o=>o.id==='k')),false);
 });
 
-test('Versteck: das zweite Antippen gibt eine freundliche Antwort aus sonst, nie dieselbe zweimal hintereinander, und keine zweite Belohnung',()=>{
+test('Versteck (B15): ein gefundener Nussknacker ist am Fundort fort: unsichtbar, ohne zweite Antwort und ohne zweite Belohnung; in einem anderen Raum zählt dessen eigener Fund',()=>{
   const{R,z}=nuss(IN);
   tipp(z,R);
   const vorher=JSON.stringify([z.flaggen,z.tasche,z.blaetter]);
-  let zuletzt=null;
-  for(const w of[0,0.4,0.99,0,0.5,0.7,0.1,0.9]){
-    const r=tipp(z,R,()=>w);
-    assert.equal(r.art,'versteck');assert.equal(r.wiederholt,true);assert.equal(r.wissen,null);assert.deepEqual(r.lohn,IN);
-    assert.ok(['Den hast du schon.','Den kennst du schon.','Schon gefunden!'].some(s=>r.lines[0].endsWith(s)));
-    assert.notDeepEqual(r.lines,zuletzt);zuletzt=r.lines;
-  }
+  assert.deepEqual(tipp(z,R),{art:'unsichtbar'});assert.equal(WELT.sichtbar(z,R.a.orte.find(o=>o.id==='k')),false);
   assert.equal(JSON.stringify([z.flaggen,z.tasche,z.blaetter]),vorher);
+  const b={id:'n',art:'versteck',x:20,y:20,cap:'Nussknacker',lines:['E|x'],lohn:IN};
+  assert.equal(WELT.sichtbar(z,b,'b'),true,'der Nussknacker in Raum b ist noch da');assert.equal(WELT.sichtbar(z,b),false,'ohne Raum gilt der aktuelle Raum a');
+  const{R:R2,z:z2}=nuss(IN,{sonst:undefined});delete R2.a.orte.find(o=>o.id==='k').sonst;assert.deepEqual(require('../pruefung.js').pruefen(R2,KOMBI,START,{katalog:KAT_N}).filter(m=>/sonst/.test(m)),[],'ein Versteck braucht kein sonst mehr');
 });
 
 test('Versteck: Zähler nussknacker zählt Verstecke aller Räume und gefundene Flaggen, gibt frische Objekte zurück',()=>{
   const{R,z}=nuss(IN);
-  R.b={titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'n',art:'versteck',x:20,y:20,cap:'Nussknacker',lines:['E|x'],sonst:[['E|a'],['E|b']],lohn:WI}]};
+  R.b={titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'n',art:'versteck',x:20,y:20,cap:'Nussknacker',lines:['E|x'],lohn:WI}]};
   assert.deepEqual(WELT.nussknacker(z,R),{gefunden:0,gesamt:2});
   tipp(z,R);
   assert.deepEqual(WELT.nussknacker(z,R),{gefunden:1,gesamt:2});
@@ -838,7 +835,7 @@ test('notizbuch ohne Räume: der Zähler zählt nuss:-Flaggen, gesamt ist unbeka
 
 test('Versteck: die gesprochenen Zeilen stehen in zeilenVon (jede braucht eine Aufnahme)',()=>{
   const{R}=nuss(IN);
-  assert.deepEqual(WELT.zeilenVon(R.a.orte[0]),['E|Ein winziger Nussknacker!','E|Den hast du schon.','E|Den kennst du schon.','E|Schon gefunden!']);
+  assert.deepEqual(WELT.zeilenVon(R.a.orte[0]),['E|Ein winziger Nussknacker!']);
 });
 
 /* ---- K16: Sichtbarkeit von Orten (zeige), Auslöser beim Betreten (eintritt), Antworten auf leere Klicks (leer) ---- */

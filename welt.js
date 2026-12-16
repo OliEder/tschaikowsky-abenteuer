@@ -37,7 +37,7 @@
    (wenn und nicht des Katalogs); ihre Listen und Noten sind Verweise in den Katalog. Die Flaggen, die nur das Notizbuch liest, zählt pruefung.js nicht als wirksam.
    Versteck (art versteck, lines, sonst, lohn {art instrument|wissen|tipp, id}): der kleine Nussknacker eines Raums. Der erste Fund setzt nuss:<raum> (und instrument:<id> bei einem Instrument)
    und meldet {art:'versteck',lines,lohn,wissen,wiederholt:false}; bei wissen und tipp trägt wissen die id, gelernt:<id> setzt wie sonst gelesen() am Ende des Lesens.
-   Wer das Wissen noch nicht gelesen hat, bekommt es beim nächsten Antippen noch einmal. Danach kommt eine Antwort aus sonst (nie dieselbe zweimal hintereinander, wiederholt:true), nie eine zweite Belohnung.
+   Wer das Wissen noch nicht gelesen hat, bekommt es beim nächsten Antippen noch einmal. Danach ist der Nussknacker am Fundort fort (sichtbar falsch, ausloesen meldet unsichtbar, B15).
    nussknacker(z,R) zählt {gefunden,gesamt} über die Verstecke aller Räume. notizbuch(z,KAT,R) liefert zusätzlich instrumente (gefundene, in Katalogreihenfolge) und nussknacker;
    ohne R ist gesamt null und gefunden zählt alle nuss:-Flaggen.
    Sichtbarkeit: Ein Ort mit zeige:{wenn,nicht} ist nur sichtbar, solange die Bedingung gilt (sichtbar(z,o)). Die Ansicht blendet einen unsichtbaren Ort aus;
@@ -98,7 +98,9 @@ const WELT=(()=>{
   const ort=(R,raum,id)=>{const o=raumVon(R,raum).orte.find(x=>x.id===id);if(!o)throw new Error('Ort fehlt: '+key(raum,id));return o};
   /* Bedingung aus wenn (alle gesetzt) und nicht (keine gesetzt); fehlende Listen gelten als erfüllt */
   const gilt=(z,b)=>(b.wenn||[]).every(f=>z.flaggen[f])&&!(b.nicht||[]).some(f=>z.flaggen[f]);
-  const sichtbar=(z,o)=>!einfach(o.zeige)||gilt(z,o.zeige);
+  /* B15 (K32): Ein gefundener Nussknacker (nuss:<raum>, Instrument erhalten oder Wissen gelesen) ist am Fundort fort. raum: der Raum des Orts (Standard der aktuelle). */
+  const nussFort=(z,o,raum)=>{const l=einfach(o.lohn)?o.lohn:{};return!!z.flaggen['nuss:'+raum]&&(l.art==='instrument'||!!z.flaggen['gelernt:'+l.id])};
+  const sichtbar=(z,o,raum=z.raum)=>(!einfach(o.zeige)||gilt(z,o.zeige))&&!(o.art==='versteck'&&nussFort(z,o,raum));
   /* Versteckte Orte (B8, K32): Nussknacker (art versteck) und Orte mit versteckt:true. Die Ansicht zeigt sie nie an (kein Tippkreis, keine Fläche bei „Tippstellen zeigen“,
      nicht in der Tastaturfolge); antippen lassen sie sich trotzdem. */
   const versteckt=o=>!!o&&(o.art==='versteck'||o.versteckt===true);
@@ -320,7 +322,7 @@ const WELT=(()=>{
         if(neu||offen){
           if(neu){wirkung(z,raum,o);z.flaggen[nf]=true;if(l.art==='instrument')z.flaggen['instrument:'+l.id]=true}
           return{...antwort('versteck',o.lines||[],null,l.art==='instrument'?null:l.id||null),lohn:l,wiederholt:false,...(neu&&l.art==='instrument'?{zeigt:'notizbuch:instrumente'}:{})}}
-        return{...allgemein(z,k,o,'versteck',zufall),lohn:l,wiederholt:true}}
+        return{art:'unsichtbar'}} // nicht erreichbar: sichtbar() blendet den gefundenen Nussknacker vorher aus
       case 'raetsel':
         if(z.erledigt[k])return{art:'leer'};
         return{art:'raetsel',raetsel:o.raetsel,ort:id};
@@ -535,15 +537,15 @@ const WELT=(()=>{
      sichtbare, nicht gesperrte Stationen; ohne KA gilt jeder Raum mit Kartenausgang als erreichbar). Ziel ist der erste offene Ort mit hinweise (nicht erledigt,
      sichtbar), der sich jetzt auslösen lässt, sonst der erste offene überhaupt, sonst die Anlaufstelle (ein Gespräch mit rat). Ergebnis {raum,ort} oder null. */
   function weiterZiel(z,R,KA){
-    const offenOrt=(rid,o)=>sichtbar(z,o)&&(!fehlt(z,o,key(rid,o.id),null).length||(o.mit&&z.tasche.includes(o.mit)&&!fehlt(z,o,key(rid,o.id),o.mit).length));
+    const offenOrt=(rid,o)=>sichtbar(z,o,rid)&&(!fehlt(z,o,key(rid,o.id),null).length||(o.mit&&z.tasche.includes(o.mit)&&!fehlt(z,o,key(rid,o.id),o.mit).length));
     const kartenRaeume=()=>einfach(KA)&&einfach(KA.stationen)?Object.values(KA.stationen).filter(st=>einfach(st)&&Array.isArray(st.einstieg)&&stationSichtbar(z,st)&&!stationSperre(z,st)).map(st=>st.einstieg[0])
       :Object.keys(R).filter(rid=>(R[rid].orte||[]).some(o=>o.art==='ausgang'&&o.ziel==='karte'));
     const reihe=[z.raum],da=new Set(reihe);
     for(let i=0;i<reihe.length;i++){const rid=reihe[i];
       for(const o of R[rid].orte||[])if(o.art==='ausgang'&&offenOrt(rid,o))for(const n of o.ziel==='karte'?kartenRaeume():[o.ziel[0]])if(eigen(R,n)&&!da.has(n)){da.add(n);reihe.push(n)}}
-    const offen=(rid,o)=>o.hinweise&&!z.erledigt[key(rid,o.id)]&&sichtbar(z,o);
+    const offen=(rid,o)=>o.hinweise&&!z.erledigt[key(rid,o.id)]&&sichtbar(z,o,rid);
     for(const nur of[true,false])for(const rid of reihe)for(const o of R[rid].orte||[])if(offen(rid,o)&&(!nur||offenOrt(rid,o)))return{raum:rid,ort:o.id};
-    for(const rid of reihe)for(const o of R[rid].orte||[])if(o.art==='gespraech'&&einfach(o.rat)&&sichtbar(z,o))return{raum:rid,ort:o.id};
+    for(const rid of reihe)for(const o of R[rid].orte||[])if(o.art==='gespraech'&&einfach(o.rat)&&sichtbar(z,o,rid))return{raum:rid,ort:o.id};
     return null}
   /* hinweis: KA (optional) ist die Karte; mit ihr kennt Pips Weg-Hinweis auch gesperrte Stationen. Ist im Raum nichts offen, gibt Pip die Zeilen weiter des Zielraums
      (Stufe 1 fertig hier, Stufe 2 Richtung, Stufe 3 der Raum) und meldet das Ziel in weiter:{raum,ort}. */
@@ -583,13 +585,13 @@ const WELT=(()=>{
     const karte=Object.keys(R).filter(rid=>(R[rid].orte||[]).some(o=>o.art==='ausgang'&&o.ziel==='karte'));
     const erreicht=new Set([z.raum]),warte=[z.raum];
     while(warte.length){const rid=warte.shift();
-      for(const o of R[rid].orte||[])if(o.art==='ausgang'&&sichtbar(z,o)&&offen(o,key(rid,o.id)))
+      for(const o of R[rid].orte||[])if(o.art==='ausgang'&&sichtbar(z,o,rid)&&offen(o,key(rid,o.id)))
         for(const ziel of o.ziel==='karte'?karte:Array.isArray(o.ziel)&&R[o.ziel[0]]?[o.ziel[0]]:[])if(!erreicht.has(ziel)){erreicht.add(ziel);warte.push(ziel)}}
     for(const rid of erreicht){
       if(rid!==z.raum&&!b['r:'+rid])return true;
       for(const o of R[rid].orte||[]){
         const k=key(rid,o.id);
-        if(!sichtbar(z,o))continue;
+        if(!sichtbar(z,o,rid))continue;
         if(!b['o:'+k])return true;
         if((o.art==='ansehen'||o.art==='figur')&&Array.isArray(o.reaktionen)&&o.reaktionen.some(r=>einfach(r)&&r.wissen&&gilt(z,r)&&!gelernt(r.wissen)))return true;
         if(o.art==='versteck'&&z.flaggen['nuss:'+rid]&&einfach(o.lohn)&&o.lohn.art!=='instrument'&&o.lohn.id&&!gelernt(o.lohn.id))return true;

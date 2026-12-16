@@ -328,7 +328,7 @@ function pruefeOrt(k,o){
     if(!(obj(l)&&text(l.art)&&text(l.id)))fe('lohn braucht art und id');
     else if(!LOEHNE.includes(l.art))fe('lohn art muss '+LOEHNE.slice(0,-1).join(', ')+' oder '+LOEHNE[LOEHNE.length-1]+' sein');
     if(!(Array.isArray(o.lines)&&o.lines.length))fe('lines fehlt (Pflicht bei versteck)');
-    if(Array.isArray(o.sonst)&&o.sonst.length>=2&&o.sonst.every(l=>Array.isArray(l)&&l.length))zl.push(...o.sonst.flat());else fe('sonst braucht mindestens zwei Antworten (Liste nichtleerer Listen)')}
+    if(o.sonst!==undefined)fe('ein Versteck hat kein sonst mehr: ein gefundener Nussknacker ist fort (B15)')}
   if(o.art==='ausgang'){
     if(o.ziel!=='karte'&&!paar(o.ziel))fe('ziel fehlt oder ist kein Paar [Raum, Eingang] (oder "karte")');
     if(o.darstellung!==undefined&&!DARSTELLUNGEN.includes(o.darstellung))fe('unbekannte darstellung '+o.darstellung)}

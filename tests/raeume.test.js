@@ -323,7 +323,7 @@ test('Die Zahl der Nussknacker ist 14 (sieben in Akt 1, sieben in Akt 2), alle l
     assert.equal(r.art,'versteck');assert.equal(r.wiederholt,false);
     if(r.wissen)WELT.gelesen(z,r.wissen);
     assert.equal(WELT.nussknacker(z,RAEUME).gefunden,++n);
-    assert.equal(WELT.ausloesen(z,RAEUME,'nuss').wiederholt,true,rid+': zweites Antippen');
+    assert.deepEqual(WELT.ausloesen(z,RAEUME,'nuss'),{art:'unsichtbar'},rid+': danach ist er fort');assert.equal(WELT.sichtbar(z,ort(rid,'nuss')),false,rid);
   }
   assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:14,gesamt:14});
   const nb=WELT.notizbuch(z,KATALOG,RAEUME);
@@ -354,8 +354,8 @@ test('Katalog: Instrumente mit Bild, die Tipps verraten keine Lösung, das Wisse
   }
 });
 
-test('Die Zeilen der Verstecke sind für alle Räume gleich freundlich: mindestens drei Antworten für das zweite Antippen',()=>{
-  for(const[rid,[o]]of verstecke())assert.ok(o.sonst.length>=3,rid);
+test('B15: Kein Versteck hat Sätze für ein zweites Antippen; nach dem Fund ist der Nussknacker fort',()=>{
+  for(const[rid,[o]]of verstecke())assert.equal(o.sonst,undefined,rid);
 });
 
 test('Versteckte Nussknacker liegen im Bild und nicht auf dem Rand',()=>{

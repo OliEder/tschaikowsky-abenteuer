@@ -43,6 +43,9 @@ Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K33a (B15)** Ein gefundener Nussknacker ist am Fundort fort: `WELT.sichtbar(z,o,raum=z.raum)` ist falsch, sobald `nuss:<raum>` gesetzt und das Instrument
+  erhalten oder das Wissen gelesen ist (vorher bleibt er, damit ungelesenes Wissen nicht verloren geht); `ausloesen` meldet dann `{art:'unsichtbar'}`. Die Sätze für das zweite
+  Antippen (`NUSS_SONST`, `sonst` am Versteck) entfallen, `pruefung.js` verbietet `sonst` am Versteck. Die Ansicht braucht nichts zu ändern (sie zeichnet nur sichtbare Orte).
 - **K32** Befunde des Auftraggebers aus Version 15 (STATUS.md auf `integration/prototyp`): **B13** Pip ist in der Anfangsszene „etwas Kleines, Braunes“
   (Figur: braunes Fell, rotes Halstuch); Farbangaben aller Texte gegen `docs/medien.md` und die Bilder geprüft: „blaue Tür“ → „blau-goldene Tür“ (Übergang, Hinweis),
   „grauer Himmel“ vor dem Buchladen → „Abendhimmel“; stimmen: roter Teppich im Foyer, blauer Vorhang im Zuschauerraum, roter Vorhang am Modelltheater, rote Jacke des

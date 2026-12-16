@@ -1028,7 +1028,7 @@ test('prüfen: der Sprecher B (Buchhändler) ist gültig',()=>{
 const nussKat=()=>({...katOk(),
   wissen:{...katOk().wissen,kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
   instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'}}});
-const nussWelt=()=>{const R=hoerWelt();R.a.orte.push({id:'nuss',art:'versteck',x:60,y:20,cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.']],lohn:{art:'instrument',id:'triangel'}});return R};
+const nussWelt=()=>{const R=hoerWelt();R.a.orte.push({id:'nuss',art:'versteck',x:60,y:20,cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],lohn:{art:'instrument',id:'triangel'}});return R};
 const nussIn=R=>R.a.orte.find(o=>o.id==='nuss');
 const NUSSFAELLE=[
  ['lohn fehlt',(R,E)=>{delete nussIn(R).lohn},'a.nuss: lohn braucht art und id'],
@@ -1046,10 +1046,7 @@ const NUSSFAELLE=[
  ['lines fehlen',(R,E)=>{delete nussIn(R).lines},'a.nuss: lines fehlt (Pflicht bei versteck)'],
  ['lines leer',(R,E)=>{nussIn(R).lines=[]},'a.nuss: lines fehlt (Pflicht bei versteck)'],
  ['lines ohne Sprecher',(R,E)=>{nussIn(R).lines=['Ein Nussknacker']},'a.nuss: Zeile ohne gültigen Sprecher: Ein Nussknacker'],
- ['sonst fehlt',(R,E)=>{delete nussIn(R).sonst},'a.nuss: sonst braucht mindestens zwei Antworten'],
- ['sonst hat nur eine Antwort',(R,E)=>{nussIn(R).sonst=[['E|Schon gefunden.']]},'a.nuss: sonst braucht mindestens zwei Antworten'],
- ['sonst mit leerer Antwort',(R,E)=>{nussIn(R).sonst=[['E|a'],[]]},'a.nuss: sonst braucht mindestens zwei Antworten'],
- ['sonst ohne Sprecher',(R,E)=>{nussIn(R).sonst=[['E|a'],['b']]},'a.nuss: Zeile ohne gültigen Sprecher: b'],
+ ['sonst an einem Versteck (B15: gefunden ist er fort)',(R,E)=>{nussIn(R).sonst=[['E|a'],['E|b']]},'a.nuss: ein Versteck hat kein sonst mehr'],
  ['zwei Verstecke in einem Raum',(R,E)=>{R.a.orte.push({...nussIn(R),id:'nuss2',x:90,y:20})},'a: höchstens ein Versteck je Raum'],
  ['Katalog fehlt',(R,E)=>{delete E.katalog},'a.nuss: art versteck, aber kein Katalog übergeben'],
  ['Koordinate außerhalb',(R,E)=>{nussIn(R).x=200},'a.nuss: x muss eine Zahl von 0 bis 160 sein'],
@@ -1088,7 +1085,7 @@ test('prüfen: nuss:<raum>, instrument:<id> und gelernt:<wissen> des Verstecks s
 
 test('texte: die Zeilen des Verstecks sind gesprochene Sätze (Aufnahme nötig)',()=>{
   const t=PRUEFUNG.texte(nussWelt().a);
-  for(const s of['Ein winziger Nussknacker!','Den hast du schon.','Den kennst du schon.'])assert.ok(t.includes(s),'fehlt: '+s);
+  for(const s of['Ein winziger Nussknacker!'])assert.ok(t.includes(s),'fehlt: '+s);
 });
 
 test('loesbar: ein Versteck ist erreichbar, ändert nichts am Zustandsraum und blockiert das Ziel nicht',()=>{
