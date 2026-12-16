@@ -1,8 +1,8 @@
 /* Raum-Tests: Akt 2 (K28) und die Auflagen K29 (aufgeteilt in K29, damit node --test die Dateien parallel ausführt; gemeinsame Hilfen in tests/raeume-hilfen.js) */
-const{test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
+const{MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
 /* Suchläufe über eine veränderte Welt beginnen bei einem echten Stand aus dem Hauptlauf am Anfang des Blatts (Suchlauf je Abschnitt, schneller) */
 const ab=(n,R,start,ziel)=>PRUEFUNG.loesbar(R,KOMBI,start,ziel,{karte:KARTE,max:50000});
-const start3=()=>hauptAlle().find(z=>z.flaggen.auftrag2&&z.raum==='probensaal'&&!z.tasche.some(g=>/^blatt3_|^requisiten$/.test(g))&&!z.flaggen.staebe_geordnet);
+const start3=()=>hauptAlle().find(z=>z.flaggen.auftrag2&&z.raum==='orchestergraben'&&!z.tasche.some(g=>/^blatt3_|^requisiten$/.test(g))&&!z.flaggen.staebe_geordnet);
 const ziel3=z=>z.blaetter.includes('b3');
 const start4=()=>hauptAlle().find(z=>z.flaggen.blatt3_benannt&&!z.flaggen['gelernt:handlung2']&&!z.tasche.some(g=>/^blatt4_/.test(g))&&!z.flaggen['gelernt:suessigkeiten']);
 
@@ -11,7 +11,7 @@ test('Akt 2: fünf neue Räume, alle noch ohne Aufnahmen; zwei neue Stationen au
   for(const rid of AKT2){assert.equal(RAEUME[rid].fertig,false,rid);assert.ok(RAEUME[rid].massstab,rid)}
   assert.deepEqual(KARTE.stationen.suesswaren.einstieg,['suesswaren_aussen','strasse']);assert.deepEqual(KARTE.stationen.buehnenbau.einstieg,['buehnenbau_aussen','strasse']);
   for(const s of['suesswaren','buehnenbau'])assert.ok(WELT.karteWeg(KARTE,'markt',s),s+' ohne Weg');
-  assert.equal(KARTE.raumStation.probensaal,'theater');
+  for(const r of['ballettsaal','zuschauerraum','orchestergraben'])assert.equal(KARTE.raumStation[r],'theater',r);
 });
 test('Akt 2: Laden und Werkstatt sind vor dem Auftrag des Dirigenten zu und sagen, wohin und wann; danach offen',()=>{
   for(const[rid,id]of[['suesswaren_aussen','tuer'],['buehnenbau_aussen','tor']]){
@@ -22,39 +22,41 @@ test('Akt 2: Laden und Werkstatt sind vor dem Auftrag des Dirigenten zu und sage
     assert.equal(WELT.ausloesen(y,RAEUME,id,rid==='buehnenbau_aussen'?'requisiten':null).art,'ausgang',rid)}
 });
 test('Auftakt: beim ersten Betreten probt das Orchester (Streicher, Probe), dann gibt der Dirigent den Auftrag und erklärt die drei Wortpaare',()=>{
-  const z=nachAkt1();z.raum='foyer';WELT.ausloesen(z,RAEUME,'probensaal',null);
-  assert.equal(z.raum,'probensaal');assert.equal(WELT.eintritt(z,RAEUME),'orchester');
-  const o=ort('probensaal','orchester');assert.equal(o.fassung,'streicher');assert.ok(o.probe);assert.equal(o.nennt,true);
+  const z=nachAkt1();z.raum='foyer';WELT.ausloesen(z,RAEUME,'zuschauerraum',null);assert.equal(z.raum,'zuschauerraum');
+  WELT.ausloesen(z,RAEUME,'graben',null);assert.equal(z.raum,'orchestergraben');assert.equal(WELT.eintritt(z,RAEUME),'orchester');
+  assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/orchestergraben-probe.jpg','während der Probe sitzen Musiker im Bild');
+  const o=ort('orchestergraben','orchester');assert.equal(o.fassung,'streicher');assert.ok(o.probe);assert.equal(o.nennt,true);
   const h=WELT.ausloesen(z,RAEUME,'orchester',null);assert.equal(h.art,'hoeren');assert.match(h.lines.join(' '),/Ouvertüre/);assert.ok(z.flaggen['kennt:ouverture']);
   assert.equal(WELT.eintritt(z,RAEUME),'dirigent_auftakt');
-  const d=ort('probensaal','dirigent_auftakt');assert.equal(d.gefuehrt,true);
+  const d=ort('orchestergraben','dirigent_auftakt');assert.equal(d.gefuehrt,true);
   let k='abbruch',schritte=0;
   while(k&&schritte++<10){const n=WELT.knoten(z,RAEUME,'dirigent_auftakt',k);if(n.wissen)WELT.gelesen(z,n.wissen);const a=WELT.waehle(z,RAEUME,'dirigent_auftakt',k,0);k=a.weiter}
   assert.ok(z.flaggen.auftrag2&&z.flaggen['gelernt:beschreiben']&&z.flaggen['gelernt:ouverture']);
+  assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/orchestergraben.jpg','in der Pause liegen die Instrumente auf den Stühlen');
   assert.equal(WELT.eintritt(z,RAEUME),null);
   assert.equal(WELT.ausloesen(z,RAEUME,'orchester',null).art,'pause','zwischen den Proben stimmen die Musiker');
   assert.match(KATALOG.wissen.ouverture.text,/Celli und die Kontrabässe/);
-  assert.match(ort('probensaal','dirigent_auftakt').knoten.hell.lines.join(' '),/tiefsten Streicher Pause, die Celli und die Kontrabässe/,'der Dirigent begründet den hellen Klang');
+  assert.match(ort('orchestergraben','dirigent_auftakt').knoten.hell.lines.join(' '),/tiefsten Streicher Pause, die Celli und die Kontrabässe/,'der Dirigent begründet den hellen Klang');
 });
 test('Auftakt: die Frage nach der Ouvertüre hat drei Antworten, jede führt weiter, ohne Tadel',()=>{
-  const n=ort('probensaal','dirigent_auftakt').knoten.frage;
+  const n=ort('orchestergraben','dirigent_auftakt').knoten.frage;
   assert.equal(n.optionen.length,3);assert.ok(n.optionen.every(a=>a.weiter));
-  assert.ok(!/falsch|nein/i.test(ort('probensaal','dirigent_auftakt').knoten.anders.lines.join(' ')));
+  assert.ok(!/falsch|nein/i.test(ort('orchestergraben','dirigent_auftakt').knoten.anders.lines.join(' ')));
 });
 test('Kinder der Tanzgruppe: Warja, Kolja und Sonja mit Bild und eigenem Sprecher; Sonja tanzt die Clara, Kolja träumt',()=>{
   const k={warja:'W',kolja:'N',sonja:'S'};
-  for(const[id,sp]of Object.entries(k)){const o=ort('probensaal',id);assert.equal(o.figur,id);da('img/fig/'+id+'.webp');
+  for(const[id,sp]of Object.entries(k)){const o=ort('ballettsaal',id);assert.equal(o.figur,id);da('img/fig/'+id+'.webp');
     for(const n of Object.values(o.knoten))for(const l of n.lines)assert.ok(l.startsWith(sp+'|'),id+': '+l)}
-  assert.match(zeilen(ort('probensaal','sonja')),/tanze die Clara/);assert.match(zeilen(ort('probensaal','kolja')),/geträumt/);
-  assert.match(zeilen(ort('probensaal','warja')),/Tante hat den Süßwarenladen/);
+  assert.match(zeilen(ort('ballettsaal','sonja')),/tanze die Clara/);assert.match(zeilen(ort('ballettsaal','kolja')),/geträumt/);
+  assert.match(zeilen(ort('ballettsaal','warja')),/Tante hat den Süßwarenladen/);
 });
-test('Akt 2 beginnt nicht vor Akt 1: kein Ort im Probensaal, im Laden oder in der Werkstatt ist vor akt1_ende erreichbar',()=>{
-  assert.equal(irgendwo(z=>!z.flaggen.akt1_ende&&['probensaal','suesswaren','buehnenbau'].includes(z.raum)),false);
+test('Akt 2 beginnt nicht vor Akt 1: kein Ort im Theater von Akt 2, im Laden oder in der Werkstatt ist vor akt1_ende erreichbar',()=>{
+  assert.equal(irgendwo(z=>!z.flaggen.akt1_ende&&['ballettsaal','zuschauerraum','orchestergraben','suesswaren','buehnenbau'].includes(z.raum)),false);
 });
 
 /* ---- K28 Etappe b: Blatt 3, die Ouvertüre ---- */
 test('Blatt 3, Stück A: am Dirigentenpult zwei Durchgänge (leise und schnell, dann langsam und laut) mit Rückmeldung je Abweichung',()=>{
-  const z=imAkt2();z.raum='probensaal';
+  const z=imAkt2();z.raum='orchestergraben';
   const d=WELT.dirigieren(z,RAEUME,'pult',KATALOG);assert.equal(d.fassung,'orchester');assert.equal(d.durchgaenge,2);da(d.klang);
   assert.equal(WELT.dirigiere(z,RAEUME,'pult',d.start).art,'noch','der Start passt nie');
   assert.match(WELT.dirigiere(z,RAEUME,'pult',{tempo:4,laut:4}).lines.join(' '),/Donnerwetter/);
@@ -114,7 +116,7 @@ test('Suchläufe Blatt 3: jedes Stück ist nötig (ab dem Auftrag des Dirigenten
   assert.equal(ab('k28b:mit',RAEUME,start3(),ziel3).loesbar,true,'vom Startstand aus ist Blatt 3 erreichbar');
   const ziel=z=>z.blaetter.includes('b3');
   assert.equal(irgendwo(ziel),true);
-  for(const[rid,id,feld]of[['probensaal','pult','gibt'],['suesswaren','ladentisch','gibt']]){const R=kopie(RAEUME);delete R[rid].orte.find(o=>o.id===id)[feld];assert.equal(ab('k28b:ohne:'+id,R,start3(),ziel).loesbar,false,id)}
+  for(const[rid,id,feld]of[['orchestergraben','pult','gibt'],['suesswaren','ladentisch','gibt']]){const R=kopie(RAEUME);delete R[rid].orte.find(o=>o.id===id)[feld];assert.equal(ab('k28b:ohne:'+id,R,start3(),ziel).loesbar,false,id)}
   const R=kopie(RAEUME);for(const a of R.buehnenbau.orte.find(o=>o.id==='buehnenbauer').knoten.brummen.optionen)delete a.gibt;assert.equal(ab('k28b:ohne:brummen',R,start3(),ziel).loesbar,false,'brummen');
   const S=['blatt3_a','blatt3_b','blatt3_c'];
   for(const s of S)assert.equal(irgendwo(z=>z.tasche.includes(s)&&S.filter(x=>x!==s).every(x=>!z.tasche.includes(x))),true,s+' als erstes Stück');
@@ -138,8 +140,8 @@ test('Katastrophe: Kulissen ordnen (vier Bildkarten in der Reihenfolge der Gesch
   assert.equal(WELT.ordneZu(z,RAEUME,'stimmung',{}).art,'gesperrt','erst ordnen');
   assert.equal(WELT.lege(z,RAEUME,'modell_ordnen',['k_wald','k_schloss','k_fest','k_blumen']).art,'richtig');
   const zu=WELT.zuordnung(z,RAEUME,'stimmung',()=>0);assert.equal(zu.paare.length,4);assert.ok(zu.paare.every(p=>p.vorspiel.instrument==='kontrabass'));
-  assert.equal(WELT.ordneZu(z,RAEUME,'stimmung',{k_wald:'festlich',k_schloss:'zart',k_fest:'wirbelnd',k_blumen:'schwingend'}).art,'falsch');
-  const r=WELT.ordneZu(z,RAEUME,'stimmung',{k_wald:'wirbelnd',k_schloss:'zart',k_fest:'festlich',k_blumen:'schwingend'});
+  assert.equal(WELT.ordneZu(z,RAEUME,'stimmung',{k_wald:'leicht',k_schloss:'zart',k_fest:'wirbelnd',k_blumen:'schwingend'}).art,'falsch');
+  const r=WELT.ordneZu(z,RAEUME,'stimmung',{k_wald:'wirbelnd',k_schloss:'zart',k_fest:'leicht',k_blumen:'schwingend'});
   assert.equal(r.art,'richtig');assert.equal(r.gibt,'blatt4_a');assert.ok(z.flaggen.buehnenbild_steht);
   assert.equal(WELT.ausloesen(z,RAEUME,'buehnenbauer').knoten,'bass');
   assert.equal(WELT.waehle(z,RAEUME,'buehnenbauer','bass',0).weiter,'bass2');assert.ok(z.flaggen['instrument:kontrabass']);
@@ -147,11 +149,13 @@ test('Katastrophe: Kulissen ordnen (vier Bildkarten in der Reihenfolge der Gesch
   assert.ok(!/Süskind/.test(zeilen(ort('buehnenbau','buehnenbauer'))));
 });
 test('Blatt 4, Stück B: nach der Katastrophe proben die Flöten (Ortsfassung, nennt den Tanz der Rohrflöten), die Probe mit Bühnenbild spielt zwei Ausschnitte',()=>{
-  const z=nachBlatt3({buehnenbild_steht:true,'gelernt:handlung2':true,kulissen_geordnet:true});z.raum='probensaal';
+  const z=nachBlatt3({buehnenbild_steht:true,'gelernt:handlung2':true,kulissen_geordnet:true});z.raum='orchestergraben';
   assert.equal(WELT.eintritt(z,RAEUME),'floeten');
-  const h=WELT.ausloesen(z,RAEUME,'floeten',null);assert.equal(h.art,'hoeren');assert.ok(z.flaggen['kennt:rohrfloeten']);assert.equal(ort('probensaal','floeten').fassung,'floeten');
-  const p=ort('probensaal','probe2');assert.deepEqual(p.raetsel.klaenge.map(k=>k.fassung),['orchester','orchester']);
+  const h=WELT.ausloesen(z,RAEUME,'floeten',null);assert.equal(h.art,'hoeren');assert.ok(z.flaggen['kennt:rohrfloeten']);assert.equal(ort('orchestergraben','floeten').fassung,'floeten');
+  const p=ort('zuschauerraum','probe2');assert.deepEqual(p.raetsel.klaenge.map(k=>k.fassung),['orchester','orchester']);
   for(const k of p.raetsel.klaenge)da(KATALOG.melodien[k.melodie].klang[k.fassung]);
+  assert.match(h.lines.join(' '),/Zuschauerraum/,'der Dirigent schickt das Kind hinauf');z.raum='zuschauerraum';
+  assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/zuschauerraum-probe.jpg','der Vorhang ist offen');
   assert.equal(WELT.ausloesen(z,RAEUME,'probe2',null).art,'raetsel');assert.equal(WELT.geloest(z,RAEUME,'probe2').gibt,'blatt4_b');
 });
 test('Blatt 4, Stück C: die Händlerin erzählt von den Süßigkeiten der Tänze, in der Marzipanschachtel liegt das Stück',()=>{
@@ -174,7 +178,7 @@ test('Suchläufe Blatt 4: jedes Stück nötig (ab Blatt 3), Reihenfolge frei, ke
   assert.equal(ab('k28c:mit',RAEUME,start4(),z=>z.blaetter.includes('b4')).loesbar,true,'vom Startstand aus ist Blatt 4 erreichbar');
   const ziel=z=>z.blaetter.includes('b4');
   assert.equal(irgendwo(ziel),true);
-  for(const[rid,id]of[['buehnenbau','stimmung'],['probensaal','probe2'],['suesswaren','schachtel']]){const R=kopie(RAEUME);delete R[rid].orte.find(o=>o.id===id).gibt;assert.equal(ab('k28c:ohne:'+id,R,start4(),ziel).loesbar,false,id)}
+  for(const[rid,id]of[['buehnenbau','stimmung'],['zuschauerraum','probe2'],['suesswaren','schachtel']]){const R=kopie(RAEUME);delete R[rid].orte.find(o=>o.id===id).gibt;assert.equal(ab('k28c:ohne:'+id,R,start4(),ziel).loesbar,false,id)}
   const S=['blatt4_a','blatt4_b','blatt4_c'];
   for(const s of S)if(s!=='blatt4_b')assert.equal(irgendwo(z=>z.tasche.includes(s)&&S.filter(x=>x!==s).every(x=>!z.tasche.includes(x))),true,s+' als erstes Stück');
   assert.equal(irgendwo(z=>S.some(x=>z.tasche.includes(x))&&!z.flaggen.blatt3_benannt),false);
@@ -202,16 +206,16 @@ test('Ende von Akt 2: Hafen und Instrumentenbauer erscheinen auf der Karte, gesp
 test('Die Akte: Ziel je Akt, Akt 2 ist noch nicht freigegeben (der Ausschnitt endet nach Akt 1)',()=>{
   assert.deepEqual(AKTE.map(a=>[a.akt,a.freigegeben]),[[1,true],[2,false]]);
   assert.equal(AKTE[0].ziel,ZIEL_AKT1);assert.equal(AKTE[1].ziel,ZIEL);
-  assert.equal(ort('foyer','probensaal').akt_ende,1,'die Tür in Akt 2 trägt das Ende von Akt 1');
+  assert.equal(ort('foyer','zuschauerraum').akt_ende,1,'die Tür in Akt 2 trägt das Ende von Akt 1');
 });
 test('Suchlauf Akt 2: vier Blätter sind erreichbar, ohne Sackgasse; kein Ort bleibt unerreicht',()=>{
   const r=hauptlauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
 });
 test('Alte Stände am Ende von Akt 1 (Rundbogentür schon als Ansehen-Ort angetippt) bekommen den Übergang in Akt 2',()=>{
-  const alt={raum:'foyer',pos:[60,88],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,blatt1_benannt:true,blatt2_benannt:true},erledigt:{'foyer.probensaal':true},stufe:{}};
-  const m=WELT.migriere(alt);assert.equal(m.erledigt['foyer.probensaal'],undefined);assert.equal(alt.erledigt['foyer.probensaal'],true,'migriere ändert den alten Stand nicht');
-  assert.equal(WELT.ausloesen(m,RAEUME,'probensaal',null).akt_ende,1);
-  const drin=WELT.migriere({...alt,flaggen:{...alt.flaggen,'gehoert:ouverture':true}});assert.equal(drin.erledigt['foyer.probensaal'],true,'wer schon im Probensaal war, behält den Stand');
+  const alt={raum:'foyer',pos:[60,88],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,blatt1_benannt:true,blatt2_benannt:true},erledigt:{'foyer.zuschauerraum':true,'foyer.probensaal':true},stufe:{}};
+  const m=WELT.migriere(alt);assert.equal(m.erledigt['foyer.zuschauerraum'],undefined);assert.equal(m.erledigt['foyer.probensaal'],undefined);assert.equal(alt.erledigt['foyer.zuschauerraum'],true,'migriere ändert den alten Stand nicht');
+  assert.equal(WELT.ausloesen(m,RAEUME,'zuschauerraum',null).akt_ende,1);
+  const drin=WELT.migriere({...alt,flaggen:{...alt.flaggen,'gehoert:ouverture':true}});assert.equal(drin.erledigt['foyer.zuschauerraum'],true,'wer schon im Orchestergraben war, behält den Stand');
 });
 test('ZIEL von Akt 2 braucht alle vier Blätter, ZIEL_AKT1 die ersten zwei',()=>{
   const z=WELT.neu(RAEUME,START);
@@ -221,15 +225,15 @@ test('ZIEL von Akt 2 braucht alle vier Blätter, ZIEL_AKT1 die ersten zwei',()=>
 
 /* ---- K29 B1: Freigabe-Schnitt nach Akt 1 ---- */
 test('Solange Akt 2 nicht freigegeben ist (die Rundbogentür führt nicht hinein), ist kein Ort eines Raums von Akt 2 auslösbar',()=>{
-  const R=kopie(RAEUME);R.foyer.orte.find(o=>o.id==='probensaal').braucht=['akt2_freigegeben']; // die Ansicht tritt nicht ein
+  const R=kopie(RAEUME);R.foyer.orte.find(o=>o.id==='zuschauerraum').braucht=['akt2_freigegeben']; // die Ansicht tritt nicht ein
   const r=PRUEFUNG.loesbar(R,KOMBI,START,ZIEL_AKT1,{karte:KARTE,max:50000});
   assert.equal(r.loesbar,true,'Akt 1 bleibt lösbar');
   const akt2=AKT2.flatMap(rid=>RAEUME[rid].orte.map(o=>rid+'.'+o.id));
   assert.deepEqual(akt2.filter(k=>!r.nie.includes(k)),[],'auslösbar, obwohl Akt 2 nicht freigegeben ist');
   for(const id of['hafen','instrumentenbauer','suesswaren','buehnenbau'])assert.ok(KARTE.stationen[id].gesperrt||KARTE.stationen[id].braucht,id+' ist nicht gesperrt');
 });
-test('Ohne den Auftrag des Dirigenten ist kein Raum von Akt 2 außer dem Probensaal betretbar; Laden und Werkstatt sind auf der Karte gesperrt mit Auskunft',()=>{
-  assert.ok(!hauptAlle().some(z=>!z.flaggen.auftrag2&&AKT2.filter(r=>r!=='probensaal').includes(z.raum)));
+test('Ohne den Auftrag des Dirigenten ist kein Raum von Akt 2 außer Zuschauerraum und Orchestergraben betretbar; Laden und Werkstatt sind auf der Karte gesperrt mit Auskunft',()=>{
+  assert.ok(!hauptAlle().some(z=>!z.flaggen.auftrag2&&AKT2.filter(r=>!['zuschauerraum','orchestergraben'].includes(r)).includes(z.raum)));
   for(const s of['suesswaren','buehnenbau']){assert.deepEqual(KARTE.stationen[s].braucht,['auftrag2'],s);assert.match(KARTE.stationen[s].sperrgrund,/^E\|/)}
   for(const[rid,id]of[['suesswaren_aussen','tuer'],['buehnenbau_aussen','tor']])assert.ok(ort(rid,id).braucht.includes('auftrag2'),rid+'.'+id);
   const z=nachAkt1();const s=WELT.reise(z,RAEUME,KARTE,'suesswaren');assert.equal(s.gesperrt,true);
@@ -256,14 +260,14 @@ test('Pips Weg-Hinweis: drei Stufen, die erste sagt nur, dass es hier nichts meh
 /* ---- K29 B5: Sachtests statt Zustandszahl ---- */
 test('Voraussetzungen von Akt 2 halten in jedem Zustand des Hauptlaufs (Pult, Klangstäbe, Kulissen, Schachtel)',()=>{
   const Z=hauptAlle(),nie=(p,was)=>assert.ok(!Z.some(p),was);
-  assert.ok(ort('probensaal','pult').braucht.includes('auftrag2'),'das Dirigentenpult braucht den Auftrag');
-  nie(z=>z.erledigt['probensaal.pult']&&!z.flaggen.auftrag2,'Dirigentenpult ohne Auftrag gelöst');
+  assert.ok(ort('orchestergraben','pult').braucht.includes('auftrag2'),'das Dirigentenpult braucht den Auftrag');
+  nie(z=>z.erledigt['orchestergraben.pult']&&!z.flaggen.auftrag2,'Dirigentenpult ohne Auftrag gelöst');
   nie(z=>z.flaggen.staebe_geordnet&&!z.flaggen['gelernt:beschreiben'],'Klangstäbe ohne die Wortpaare');
   nie(z=>z.flaggen.buehnenbild_steht&&!z.flaggen.kulissen_geordnet,'Stimmung ohne geordnete Kulissen');
   nie(z=>z.flaggen.kulissen_geordnet&&!z.flaggen['gelernt:handlung2'],'Kulissen ohne die zweite Hälfte der Geschichte');
   nie(z=>z.tasche.includes('blatt4_c')&&!z.flaggen['gelernt:suessigkeiten'],'Marzipanstück ohne das Wissen der Händlerin');
   nie(z=>['suesswaren','buehnenbau','suesswaren_aussen','buehnenbau_aussen'].includes(z.raum)&&!z.flaggen.akt1_ende,'Laden oder Werkstatt in Akt 1');
-  assert.ok(Z.some(z=>z.erledigt['probensaal.pult'])&&Z.some(z=>z.flaggen.buehnenbild_steht),'die Rätsel werden im Lauf gelöst');
+  assert.ok(Z.some(z=>z.erledigt['orchestergraben.pult'])&&Z.some(z=>z.flaggen.buehnenbild_steht),'die Rätsel werden im Lauf gelöst');
 });
 test('Die Akte tragen Titel und Ausblick; das ganze Spiel hat acht Blätter; der Ausblick nach Akt 1 verspricht nichts, solange Akt 2 nicht freigegeben ist',()=>{
   const{BLAETTER_GESAMT}=require('../raeume.js');assert.equal(BLAETTER_GESAMT,8);
@@ -271,4 +275,49 @@ test('Die Akte tragen Titel und Ausblick; das ganze Spiel hat acht Blätter; der
   for(const a of AKTE)assert.ok(a.ausblick.length>=1&&a.ausblick.length<=2,a.akt);
   if(!AKTE[1].freigegeben)assert.ok(!/Probe|Akt 2|Süßwaren|Werkstatt|geht es weiter|gleich/i.test(AKTE[0].ausblick.join(' ')),'Ausblick verspricht Akt 2: '+AKTE[0].ausblick);
   assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,{...extra,akte:AKTE,blaetterGesamt:BLAETTER_GESAMT}),[]);
+});
+test('K30: Dev-Stände aus dem Probensaal (K28) werden auf Ballettsaal, Orchestergraben und Zuschauerraum umgehängt',()=>{
+  const alt={raum:'probensaal',pos:[46,92],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,auftrag2:true,'gehoert:ouverture':true,'nuss:probensaal':true},
+    erledigt:{'probensaal.pult':true,'probensaal.probe2':true,'probensaal.bank':true,'foyer.probensaal':true,'markt.stand':true},stufe:{}};
+  const m=WELT.migriere(alt);
+  assert.equal(m.raum,'ballettsaal');assert.deepEqual(m.pos,RAEUME.ballettsaal.eingaenge.tuer);
+  assert.deepEqual(Object.keys(m.erledigt).filter(k=>!k.startsWith('arbeitszimmer.')).sort(),['ballettsaal.bank','markt.stand','orchestergraben.pult','zuschauerraum.probe2']);
+  assert.ok(m.flaggen['nuss:orchestergraben']&&!m.flaggen['nuss:probensaal']);
+  const g=WELT.migriere({...alt,flaggen:{pip_da:true,akt1_ende:true}});assert.equal(g.raum,'orchestergraben');assert.deepEqual(g.pos,RAEUME.orchestergraben.eingaenge.treppe);
+  for(const z of[m,g])assert.ok(RAEUME[z.raum],'der Raum gibt es');
+});
+
+/* ---- K30b: Musik zu den Kulissen ---- */
+test('Kulissen und ihre Musik (Entscheidung des Auftraggebers): Wald Schneeflockenwalzer, Schloss Zuckerfee, Festsaal Rohrflöten, Blumengarten Blumenwalzer',()=>{
+  const q=ort('buehnenbau','stimmung').raetsel,A=Object.fromEntries(q.antworten.map(a=>[a.id,a.text]));
+  assert.deepEqual(Object.fromEntries(q.paare.map(p=>[p.id,[p.vorspiel.melodie,A[p.passt]]])),{k_wald:['schneeflocken','wirbelnd und leise'],k_schloss:['zuckerfee','zart und geheimnisvoll'],k_fest:['rohrfloeten','tänzerisch und leicht'],k_blumen:['walzer','weit und schwingend']});
+  assert.match(q.frage.join(' '),/Schneeflocken einen Walzer/);
+  const s=KATALOG.melodien.schneeflocken;assert.equal(s.ohneBlatt,true);assert.ok(!KOMBI.some(k=>k.melodie==='schneeflocken'),'kein Blatt');
+});
+test('Schneeflockenwalzer: leggiero-Thema der Klangwerkstatt (Tanejew S. 77, Takte 37 bis 44), 3/2 in doppelten Notenwerten, ganz im Umfang des gezupften Kontrabasses',()=>{
+  const s=KATALOG.melodien.schneeflocken;assert.equal(s.vorlaeufig,undefined);assert.equal(s.takt,'3/2');assert.equal(s.noten.length,34);
+  assert.equal(s.noten.reduce((a,[,d])=>a+d,0),96,'acht Takte zu zwölf');assert.deepEqual(s.noten[0],['g5',2]);assert.deepEqual(s.noten[33],['b4',12]);
+  assert.deepEqual([...new Set(s.noten.map(([t])=>t))].sort(),['a#4','b4','c#5','c5','e4','e5','f#5','g4','g5'],'neun Töne, mit cis″ und ais′ wie im Klavierauszug');
+  assert.equal(s.klang,undefined,'nur Vorspiel, kein Hören-Ort');assert.equal(s.ausschnitt,undefined);
+  const k=KATALOG.instrumente.kontrabass,mid=t=>{const m=t.match(/^([a-g])(#|b)?(\d)$/);return 12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)};
+  for(const[t]of s.noten){const x=mid(t)+12*k.lage;assert.ok(x>=mid(k.umfang[0])&&x<=mid(k.umfang[1]),t)}
+});
+
+/* ---- K30: Musik je Raum, Korrepetitor, Bild des Zuschauerraums, alte Stände ---- */
+test("Im Ballettsaal steht nur ein Klavier (musik:'klavier'), der Pianist sitzt daran; Orchester gibt es nur im Orchestergraben und im Zuschauerraum",()=>{
+  assert.equal(RAEUME.ballettsaal.musik,'klavier');assert.equal(RAEUME.orchestergraben.musik,'orchester');assert.equal(RAEUME.zuschauerraum.musik,'orchester');
+  for(const[rid,r]of Object.entries(RAEUME))if(!['ballettsaal','orchestergraben','zuschauerraum'].includes(rid))assert.equal(r.musik,undefined,rid);
+  const k=ort('ballettsaal','korrepetitor');assert.equal(k.art,'figur');assert.equal(k.figur,'korrepetitor');da('img/fig/korrepetitor.webp');
+  assert.ok(k.x<ort('ballettsaal','klavier').flaeche[0][0],'links vor dem Klavier am rechten Bildrand');
+  const R=kopie(RAEUME);R.ballettsaal.orte.push({id:'probe',art:'hoeren',x:100,y:60,cap:'Probe',melodie:'walzer',fassung:'orchester',probe:{wenn:['auftrag2']},lines:['E|Das Orchester spielt.']});
+  assert.ok(PRUEFUNG.pruefen(R,KOMBI,START,extra).some(m=>m.includes("ballettsaal: probe: Fassung orchester nur in einem Raum mit Orchester")));
+});
+test('Zuschauerraum: der Vorhang ist nur bei der Probe mit Bühnenbild offen, vorher und nach Akt 2 zeigt das Bild ihn zu',()=>{
+  const z=imAkt2();z.raum='zuschauerraum';assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/zuschauerraum.jpg','vor dem Bühnenbild ist der Vorhang zu');
+  z.flaggen.buehnenbild_steht=true;assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/zuschauerraum-probe.jpg');
+  z.flaggen.akt2_ende=true;assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/zuschauerraum.jpg');
+});
+test('Ganz alte Stände (die blau-goldene Tür nur als Ansehen-Ort angetippt, ohne Rundbogentür) bekommen den Übergang in Akt 2',()=>{
+  const alt={raum:'foyer',pos:[60,88],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,blatt1_benannt:true,blatt2_benannt:true},erledigt:{'foyer.zuschauerraum':true},stufe:{}};
+  const m=WELT.migriere(alt);assert.equal(m.erledigt['foyer.zuschauerraum'],undefined);assert.equal(WELT.ausloesen(m,RAEUME,'zuschauerraum',null).akt_ende,1);
 });

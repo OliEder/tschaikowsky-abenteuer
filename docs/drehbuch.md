@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 919542b vom 2026-12-16
+Stand der Daten: Commit 21cf5af vom 2026-12-16
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -25,8 +25,8 @@ Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele 
 - **2. Akt 1, Markt und Büro:** Unter dem Marktstand liegt ein halbes Notenblatt (Pip erklärt Tasche und Hand), dabei schlägt die Turmuhr zehn: Erst jetzt geht im Foyer die Bürotür auf (Zehn-Uhr-Tor). Die Drehorgel spielt den Marsch; wer für den Drehorgelspieler die Kurbel dreht, bekommt seine Flöte. Im Büro: Kalender 1892 öffnet die Schublade (Schlüssel), im Papierkorb liegt das andere halbe Blatt, die Spieluhr spielt den „Blumenwalzer“.
 - **3. Akt 1, Blatt 1:** Zusammensetzen, Tschaikowski im Arbeitszimmer zeigen (Anlaufstelle), am Notenpult summen, vorspielen, benennen: „Blumenwalzer“.
 - **4. Akt 1, Blatt 2:** Tschaikowski schickt das Kind los: Das nächste Blatt gehört zum Anfang der Geschichte. Drei Stücke: Bilder der Geschichte ordnen (Buchladen), Bilder von Tschaikowskis Leben ordnen (Fotoalbum), Pips Frage am losen Plakat. Zusammensetzen, zeigen, benennen: „Marsch“.
-- **5. Ende von Akt 1:** Tschaikowski dankt, „Auf zur Probe!“; die Tür zum Probensaal führt in Akt 2. Im veröffentlichten Spiel endet der Ausschnitt hier.
-- **6. Akt 2 (noch nicht freigegeben), Probensaal:** Das Orchester probt die Ouvertüre. Der Dirigent bittet um zwei weitere Blätter und lehrt drei Wortpaare, um Musik zu beschreiben: schnell oder langsam, laut oder leise, hoch oder tief.
+- **5. Ende von Akt 1:** Tschaikowski dankt, „Auf zur Probe!“; die Tür zum Zuschauerraum führt in Akt 2. Im veröffentlichten Spiel endet der Ausschnitt hier.
+- **6. Akt 2 (noch nicht freigegeben), Orchestergraben:** Das Orchester probt die Ouvertüre. Der Dirigent bittet um zwei weitere Blätter und lehrt drei Wortpaare, um Musik zu beschreiben: schnell oder langsam, laut oder leise, hoch oder tief.
 - **7. Akt 2 (noch nicht freigegeben), Blatt 3:** Drei Stücke: am Dirigentenpult zweimal richtig dirigieren (Schnee: schnell und leise; Riese: langsam und laut), im Süßwarenladen die Klangstäbe des Glockenspiels von tief nach hoch legen (die Händlerin schenkt das Glockenspiel), beim Bühnenbauer das Brummen seines Kontrabasses beschreiben (tief und langsam). Die Requisiten der Händlerin öffnen das Tor der Werkstatt. Zusammensetzen, zeigen, benennen: „Ouvertüre“.
 - **8. Akt 2 (noch nicht freigegeben), die Katastrophe:** Beim Bühnenbauer sind alle Kulissen umgefallen. Er erzählt den zweiten Teil der Geschichte; das Kind ordnet die Kulissen im Modelltheater und gibt jeder Kulisse ihre Musik. Das Bühnenbild steht, als Dank gibt es den Kontrabass.
 - **9. Akt 2 (noch nicht freigegeben), Blatt 4:** Bei der Probe mit Bühnenbild spielt das Orchester den Tanz der Rohrflöten; Frage, wie sich die Musik verändert. In der Marzipanschachtel im Süßwarenladen liegt ein weiteres Stück. Zusammensetzen, zeigen, benennen: „Tanz der Rohrflöten“.
@@ -38,7 +38,7 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 ## So liest man das Drehbuch
 
 - **Kennung:** Jede gesprochene Zeile hat eine feste Kennung aus Raum, Ort und Nummer, zum Beispiel `BUE-kalender-01`. Wer eine Zeile ändern lassen will, nennt die Kennung.
-- **Gespräche** stehen als Baum: Unter einem Abschnitt stehen die Zeilen der Figur, darunter die Antworten, die das Kind wählen kann („Das Kind: …“), und darunter, wie es weitergeht. Steht ein Abschnitt schon an anderer Stelle, heißt es „weiter bei …“.
+- **Gespräche** stehen als Baum: Unter einem Abschnitt stehen die Zeilen der Figur, darunter die Antworten, die das Kind wählen kann („Das Kind: …“), und darunter, wie es weitergeht. Steht ein Abschnitt schon an anderer Stelle, heißt es „weiter bei …“. Eine Frage, deren Antwort das Kind schon gehört hat und die nichts Neues bringt, verschwindet beim nächsten Mal (Abschiede und der Weg zurück bleiben, Fragen mit „bleibt immer stehen“ auch); das Drehbuch zeigt trotzdem alle Fragen.
 - **Bedingungen** stehen kursiv („Geht erst, wenn …“, „Zu sehen, wenn …“). Ein Pfeil (→) nennt, was danach gilt: was ins Notizbuch kommt, welcher Gegenstand in die Tasche kommt, welches Merkzeichen gesetzt wird.
 - **Pips Hilfe:** Tippt das Kind auf Pip, hilft er beim ersten offenen Ort des Raums (Zusammensetzen geht vor) in bis zu drei Stufen, erst vage, dann deutlicher. Die nächste Stufe gibt es erst, wenn das Kind inzwischen etwas Neues getan hat; sonst kommt ein Satz aus „Pip wartet“. Selten führt Pip kurz in die Irre und gesteht es beim nächsten Mal.
 - **Erinnerung:** Manche Orte erinnern ans Notizbuch, solange das passende Rätsel noch offen ist (die ersten drei Male immer, danach manchmal).
@@ -52,15 +52,15 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 
 | Kürzel | Sprecher | Zeilen im Drehbuch |
 | --- | --- | --- |
-| `E` | Erzählerin | 160 |
-| `T` | Tschaikowski | 142 |
-| `P` | Pip | 252 |
+| `E` | Erzählerin | 180 |
+| `T` | Tschaikowski | 144 |
+| `P` | Pip | 269 |
 | `K` | Mäusekönig | 0 |
 | `B` | Buchhändler | 22 |
 | `D` | Drehorgelspieler | 13 |
 | `G` | Dirigent | 35 |
 | `H` | Händlerin | 18 |
-| `Z` | Bühnenbauer | 28 |
+| `Z` | Bühnenbauer | 29 |
 | `W` | Warja | 4 |
 | `N` | Kolja | 4 |
 | `S` | Sonja | 4 |
@@ -99,17 +99,15 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
         - <a id="kn-foyer-tsch_anfang-weg"></a>**Abschnitt „Die Notenblätter sind verschwunden“** `weg`
           - `FOY-tsch_anfang-05` **Tschaikowski:** Meine Notenblätter sind verschwunden! Bald ist die Aufführung, und ohne Noten kann das Orchester nicht spielen.
           - `FOY-tsch_anfang-06` **Tschaikowski:** Zuletzt hatte ich sie auf dem Weihnachtsmarkt. Wenn du mich fragst: Das war der Mäusekönig.
-          - Das Kind: **„Kann ich Ihnen helfen?“**
-            - → Das Kind kennt Tschaikowski: Er ist der Komponist und bittet um Hilfe. Das Kind hat den Stadtplan; draußen öffnet sich damit die Stadtkarte. Das Kind weiß, dass die Notenblätter verschwunden sind. Das Kind weiß, dass „Der Nussknacker“ ein Ballett ist. Das Kind bekommt „Stadtplan“.
-            - <a id="kn-foyer-tsch_anfang-karte"></a>**Abschnitt „Der Stadtplan und die Bitte“** `karte`
-              - `FOY-tsch_anfang-07` **Tschaikowski:** Das wäre wunderbar! Fang auf dem Weihnachtsmarkt an. Hier ist ein Stadtplan, damit du dich in Sankt Petersburg nicht verirrst.
-              - `FOY-tsch_anfang-08` **Tschaikowski:** Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimmer ist gleich hinter dem Büro.
-              - Das Kind: **„Warum der Mäusekönig?“**
-                - → weiter bei „Der Mäusekönig?“ ([steht unten](#kn-foyer-tsch_anfang-koenig))
-              - Das Kind: **„Bis bald!“**
-                - → weiter bei „Stolpern über Pip“ ([steht unten](#kn-foyer-tsch_anfang-stolpern))
+          - Das Kind: **„Was hat es mit dem Mäusekönig auf sich?“**
+            - <a id="kn-foyer-tsch_anfang-koenig"></a>**Abschnitt „Der Mäusekönig?“** `koenig`
+              - `FOY-tsch_anfang-07` **Tschaikowski:** In der Geschichte vom Nussknacker will der Mäusekönig immer etwas haben, mal Zuckerwerk, mal Marzipan.
+              - `FOY-tsch_anfang-08` **Tschaikowski:** Warum also nicht meine Noten? Nun ja, vielleicht ist er auch unschuldig.
+              - Das Kind: **„Kann ich Ihnen helfen?“**
+                - → Das Kind kennt Tschaikowski: Er ist der Komponist und bittet um Hilfe. Das Kind hat den Stadtplan; draußen öffnet sich damit die Stadtkarte. Das Kind weiß, dass die Notenblätter verschwunden sind. Das Kind weiß, dass „Der Nussknacker“ ein Ballett ist. Das Kind bekommt „Stadtplan“.
+                - → weiter bei „Der Stadtplan und die Bitte“ ([steht unten](#kn-foyer-tsch_anfang-karte))
 - <a id="kn-foyer-tsch_anfang-stolpern"></a>**Abschnitt „Stolpern über Pip“** `stolpern`
-  - `FOY-tsch_anfang-09` **Erzählerin:** Tschaikowski eilt zur Probe. Du drehst dich um und stolperst fast über etwas Kleines, Graues.
+  - `FOY-tsch_anfang-09` **Erzählerin:** Tschaikowski eilt zur Probe. Du drehst dich um und stolperst fast über etwas Kleines, Braunes.
   - `FOY-tsch_anfang-10` **Pip:** Hoppla! Vorsicht, hier unten wohne ich!
   - Das Kind: **„Eine Maus!“**
     - <a id="kn-foyer-tsch_anfang-pip"></a>**Abschnitt „Pip stellt sich vor“** `pip`
@@ -132,9 +130,9 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
         - → weiter bei „Das Notizbuch“ ([steht oben](#kn-foyer-tsch_anfang-notiz))
   - Das Kind: **„Entschuldigung!“**
     - → weiter bei „Pip stellt sich vor“ ([steht oben](#kn-foyer-tsch_anfang-pip))
-- <a id="kn-foyer-tsch_anfang-koenig"></a>**Abschnitt „Der Mäusekönig?“** `koenig`
-  - `FOY-tsch_anfang-17` **Tschaikowski:** In der Geschichte vom Nussknacker will der Mäusekönig immer etwas haben, mal Zuckerwerk, mal Marzipan.
-  - `FOY-tsch_anfang-18` **Tschaikowski:** Warum also nicht meine Noten? Nun ja, vielleicht ist er auch unschuldig.
+- <a id="kn-foyer-tsch_anfang-karte"></a>**Abschnitt „Der Stadtplan und die Bitte“** `karte`
+  - `FOY-tsch_anfang-17` **Tschaikowski:** Das wäre wunderbar! Fang auf dem Weihnachtsmarkt an. Hier ist ein Stadtplan, damit du dich in Sankt Petersburg nicht verirrst.
+  - `FOY-tsch_anfang-18` **Tschaikowski:** Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimmer ist gleich hinter dem Büro.
   - Das Kind: **„Bis bald!“**
     - → weiter bei „Stolpern über Pip“ ([steht oben](#kn-foyer-tsch_anfang-stolpern))
 
@@ -193,25 +191,20 @@ _In der Mitte im Bild · führt: Büro · Randnotiz: große Tippfläche aus eine
   - `FOY-buerotuer-03` **Pip:** Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr. _(Stufe 2)_
   - `FOY-buerotuer-04` **Pip:** Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Weihnachtsmarkt. _(Stufe 3)_
 
-<a id="ort-foyer-probensaal"></a>
+<a id="ort-foyer-ballettsaal"></a>
 #### Rundbogentür · Ausgang
 
-_Rechts im Bild · führt: Probensaal · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `foyer.probensaal`_
+_Rechts im Bild · führt: Ballettsaal · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `foyer.ballettsaal`_
 
 _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
 
-- _Geht erst, wenn Akt 1 abgeschlossen ist. Vorher:_
-  - `FOY-probensaal-01` **Erzählerin:** Über der Rundbogentür hängen zwei Ballettschuhe. Hier geht es zum Probensaal, aber heute probt das Ballett noch ohne dich. _(gesperrt)_
-- **Führt nach** [Probensaal](#raum-probensaal).
-- **Ende von Akt 1:** Beim ersten Durchgehen zeigt das Spiel den Abschluss des Akts. Akt 2 ist noch nicht freigegeben: Im veröffentlichten Spiel endet der Ausschnitt hier, die Tür führt dann nicht weiter.
-  - `FOY-probensaal-02` **Erzählerin:** Zwei Blätter liegen wieder auf Tschaikowskis Pult. Der erste Akt ist geschafft! _(Übergang)_
-  - `FOY-probensaal-03` **Pip:** Hör mal, da drin spielt schon das Orchester. Komm, wir gehen hinein! _(Übergang)_
-  - <a id="abschluss-akt1"></a>**Abschluss von Akt 1 „Ankunft und Auftrag“:** Das Spiel zeigt die geretteten Blätter (… von 8), was das Kind gelernt hat, die gefundenen Nussknacker und Instrumente, dazu den Ausblick:
-    - `AKT1-01` **Erzählerin:** Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut. _(Ausblick)_
+- _Geht erst, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat. Vorher:_
+  - `FOY-ballettsaal-01` **Erzählerin:** Über der Rundbogentür hängen zwei geschnitzte Ballettschuhe. Hier geht es zum Ballettsaal, aber heute üben die Kinder noch ohne dich. _(gesperrt)_
+- **Führt nach** [Ballettsaal](#raum-ballettsaal).
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `FOY-probensaal-04` **Pip:** Hinter dieser Tür wird getanzt. _(Stufe 1)_
-  - `FOY-probensaal-05` **Pip:** Die Probe beginnt erst, wenn Tschaikowski seine ersten Blätter zurückhat. _(Stufe 2)_
-  - `FOY-probensaal-06` **Pip:** Bring Tschaikowski zwei ganze Blätter. Danach geht die Tür zum Probensaal auf. _(Stufe 3)_
+  - `FOY-ballettsaal-02` **Pip:** Hinter dieser Tür wird getanzt. _(Stufe 1)_
+  - `FOY-ballettsaal-03` **Pip:** Erst braucht das Orchester deine Hilfe. _(Stufe 2)_
+  - `FOY-ballettsaal-04` **Pip:** Wenn dir der Dirigent im Orchestergraben einen Auftrag gegeben hat, geht die Tür zum Ballettsaal auf. _(Stufe 3)_
 
 <a id="ort-foyer-buehne"></a>
 #### Schmale Tür · Ansehen
@@ -235,25 +228,30 @@ _Oben rechts im Bild · Kennung `foyer.nuss`_
 
 _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
 
-- **Beim ersten Fund:** Er schenkt das Instrument „Triangel“; das Notizbuch zeigt dann die Sammlung. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er schenkt das Instrument „Triangel“; das Notizbuch zeigt dann die Sammlung. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `FOY-nuss-01` **Erzählerin:** Hoch über der Rundbogentür steht ein winziger Nussknacker mit einer Triangel. Ting! Er schenkt sie dir.
   - `FOY-nuss-02` **Pip:** Im Notizbuch kannst du sie dir anhören. Und jetzt weiter mit den Notenblättern!
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
 
 <a id="ort-foyer-zuschauerraum"></a>
-#### Blaue Tür · Ansehen
+#### Blaue Tür · Ausgang
 
 _Rechts im Bild · führt: Zuschauerraum · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `foyer.zuschauerraum`_
 
 _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
 
-- **Beim ersten Antippen**:
-  - `FOY-zuschauerraum-01` **Erzählerin:** Hier geht es in den Zuschauerraum. Die blaugoldene Doppeltür öffnet erst zur Vorstellung.
-  - `FOY-zuschauerraum-02` **Pip:** Dahinter sitzen abends die Gäste.
-  - → Notizbuch: „Der Orchestergraben“ wird eingetragen ([Zusatzwissen](#nb-orchestergraben)).
-- **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `FOY-zuschauerraum-03` **Erzählerin:** Die blauen Flügel der Tür zum Zuschauerraum glänzen golden im Licht des Kronleuchters.
-  - `FOY-zuschauerraum-04` **Pip:** Bis zur Vorstellung bleibt der Zuschauerraum zu.
+- _Geht erst, wenn Akt 1 abgeschlossen ist. Vorher:_
+  - `FOY-zuschauerraum-01` **Erzählerin:** Hier geht es in den Zuschauerraum. Die blau-goldene Doppeltür öffnet erst, wenn Tschaikowski seine ersten Blätter zurückhat. _(gesperrt)_
+- **Führt nach** [Zuschauerraum](#raum-zuschauerraum).
+- **Ende von Akt 1:** Beim ersten Durchgehen zeigt das Spiel den Abschluss des Akts. Akt 2 ist noch nicht freigegeben: Im veröffentlichten Spiel endet der Ausschnitt hier, die Tür führt dann nicht weiter.
+  - `FOY-zuschauerraum-02` **Erzählerin:** Zwei Blätter liegen wieder auf Tschaikowskis Pult. Der erste Akt ist geschafft! _(Übergang)_
+  - `FOY-zuschauerraum-03` **Pip:** Hörst du? Hinter der blau-goldenen Tür stimmt das Orchester. Komm, wir gehen hinein! _(Übergang)_
+  - <a id="abschluss-akt1"></a>**Abschluss von Akt 1 „Ankunft und Auftrag“:** Das Spiel zeigt die geretteten Blätter (… von 8), was das Kind gelernt hat, die gefundenen Nussknacker und Instrumente, dazu den Ausblick:
+    - `AKT1-01` **Erzählerin:** Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut. _(Ausblick)_
+- **Pips Hilfe** (Stufe 1 bis 3):
+  - `FOY-zuschauerraum-04` **Pip:** Hinter dieser Tür sitzen abends die Gäste. _(Stufe 1)_
+  - `FOY-zuschauerraum-05` **Pip:** Die Tür geht auf, wenn die erste Probe beginnt. _(Stufe 2)_
+  - `FOY-zuschauerraum-06` **Pip:** Bring Tschaikowski zwei ganze Blätter. Danach geht die blau-goldene Tür auf. _(Stufe 3)_
 
 <a id="leer-foyer"></a>
 #### Klick ins Leere in diesem Raum
@@ -308,7 +306,7 @@ _Rechts im Bild · führt: Foyer · Randnotiz: große Tippfläche aus einem Rech
 
 _In der Mitte im Bild · Kennung `theater_aussen.nuss`_
 
-- **Beim ersten Fund:** Er gibt den Tipp „Menschen fragen“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er gibt den Tipp „Menschen fragen“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `THA-nuss-01` **Erzählerin:** Auf einer Stufe der Treppe steht ein winziger Nussknacker. Sein Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.
   - `THA-nuss-02` **Pip:** Gut zu wissen! Und jetzt weiter.
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -475,7 +473,7 @@ _Figur, unten links im Bild · Kennung `markt.spieler`_
 
 _Links im Bild · Kennung `markt.nuss`_
 
-- **Beim ersten Fund:** Er verrät Zusatzwissen „Der Dresdner Striezelmarkt“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Der Dresdner Striezelmarkt“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `MAR-nuss-01` **Erzählerin:** Zwischen den Waren eines Standes steht ein winziger Nussknacker. Er flüstert: Den Dresdner Striezelmarkt gab es schon 1434.
   - `MAR-nuss-02` **Pip:** Ein Fund für dein Notizbuch! Und jetzt weiter mit den Notenblättern.
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -601,7 +599,7 @@ _Unten links im Bild · Kennung `buero.papierkorb`_
 
 _Rechts im Bild · Kennung `buero.nuss`_
 
-- **Beim ersten Fund:** Er verrät Zusatzwissen „Wie eine Spieluhr funktioniert“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Wie eine Spieluhr funktioniert“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `BUE-nuss-01` **Erzählerin:** Am oberen Rand eines Plakats sitzt ein winziger Nussknacker. Er verrät: In einer Spieluhr zupfen kleine Stifte feine Metallzinken.
   - `BUE-nuss-02` **Pip:** Steht jetzt im Notizbuch. Weiter, die Notenblätter warten!
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -688,7 +686,7 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
     - `ARB-tsch-16` **Tschaikowski:** Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende. _(Rat 2)_
   - _Wenn der Dirigent das Kind um die nächsten Blätter gebeten hat und das dritte Notenblatt noch nicht zusammengesetzt ist:_
     - `ARB-tsch-17` **Tschaikowski:** Der Dirigent wartet auf das nächste Blatt? Dann sprich mit allen, die heute für die Probe arbeiten. _(Rat 1)_
-    - `ARB-tsch-18` **Tschaikowski:** Im Probensaal, im Süßwarenladen und in der Werkstatt wird für die Probe gearbeitet. Überall dort kannst du helfen. _(Rat 2)_
+    - `ARB-tsch-18` **Tschaikowski:** Im Orchestergraben, im Süßwarenladen und in der Werkstatt wird für die Probe gearbeitet. Überall dort kannst du helfen. _(Rat 2)_
   - _Wenn Tschaikowski das ganze zweite Blatt gesehen hat, das Kind den Namen „Marsch“ kennt und das Stück auf dem zweiten Blatt noch nicht benannt ist:_
     - `ARB-tsch-19` **Tschaikowski:** Mein zweites Blatt auf dem Pult … klingt es nicht nach Schritten? _(Rat 1)_
     - `ARB-tsch-20` **Tschaikowski:** Diese Melodie hast du schon gehört, da bin ich sicher. Sag mir am Pult, wie sie heißt! _(Rat 2)_
@@ -773,6 +771,8 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
                 - `ARB-tsch-57` **Tschaikowski:** Den Auftrag für das Ballett kennst du schon. Er steht in deinem Notizbuch. _(Wiederholung)_
               - Das Kind: **„Das Märchen kenne ich aus dem Buchladen!“** _(nur, wenn das Kind „Hoffmanns Märchen“ gelesen hat)_
                 - → weiter bei „Das Märchen (nach dem Buchladen)“ ([steht unten](#kn-arbeitszimmer-tsch-maerchen))
+              - Das Kind: **„Erzählen Sie mir die ganze Geschichte?“** _(nur, wenn Tschaikowski das Kind nach dem zweiten Blatt geschickt hat)_
+                - → weiter bei „Keine Zeit für die ganze Geschichte“ ([steht unten](#kn-arbeitszimmer-tsch-keine_zeit))
               - Das Kind: **„Danke, das merke ich mir.“**
                 - → weiter bei „Wiederkehr“ ([steht unten](#kn-arbeitszimmer-tsch-wieder))
           - Das Kind: **„Danke!“**
@@ -845,7 +845,7 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
     - → Ende des Gesprächs
 - <a id="kn-arbeitszimmer-tsch-ende1"></a>**Abschnitt „Ende von Akt 1“** `ende1`
   - `ARB-tsch-72` **Tschaikowski:** Zwei Blätter liegen wieder auf meinem Pult! Jetzt kennst du den Nussknacker: ein Ballett in zwei Akten, nach einem alten Märchen, mit meiner Musik.
-  - `ARB-tsch-73` **Tschaikowski:** Gleich beginnt im Probensaal die Probe. Die übrigen Blätter suchen wir danach. Danke dir!
+  - `ARB-tsch-73` **Tschaikowski:** Gleich beginnt im Orchestergraben die Probe. Die übrigen Blätter suchen wir danach. Danke dir!
   - → Notizbuch: „Akt 1 geschafft“ wird eingetragen (Grundwissen).
   - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
     - `ARB-tsch-74` **Tschaikowski:** Was wir zusammen geschafft haben, steht in deinem Notizbuch. _(Wiederholung)_
@@ -856,6 +856,11 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
   - `ARB-tsch-75` **Tschaikowski:** Ah, du warst im Buchladen! Ja, Hoffmanns Märchen ist der Anfang von allem.
   - `ARB-tsch-76` **Tschaikowski:** Im Ballett tanzt ihr die Geschichte, und das Orchester erzählt sie mit Musik.
   - Das Kind: **„Danke!“**
+    - → weiter bei „Wiederkehr“ ([steht oben](#kn-arbeitszimmer-tsch-wieder))
+- <a id="kn-arbeitszimmer-tsch-keine_zeit"></a>**Abschnitt „Keine Zeit für die ganze Geschichte“** `keine_zeit`
+  - `ARB-tsch-77` **Tschaikowski:** Ach, das würde ich gern! Aber gleich beginnt die Probe, und auf meinem Pult wartet so viel Arbeit.
+  - `ARB-tsch-78` **Tschaikowski:** Frag den Buchhändler. Er hat Zeit, und er kennt das Märchen ganz genau.
+  - Das Kind: **„Das mache ich!“**
     - → weiter bei „Wiederkehr“ ([steht oben](#kn-arbeitszimmer-tsch-wieder))
 
 <a id="ort-arbeitszimmer-klavier"></a>
@@ -917,7 +922,7 @@ _Wenn das Kind das erste Notenblatt zusammengesetzt hat und Tschaikowski das gan
     - `ARB-notenpult-07` **Tschaikowski:** So klingt der Marsch. Zähl mit: eins, zwei, eins, zwei. Und jetzt hör noch einmal mein Blatt! _(falsch)_
   - Das Kind: **„Tanz der Zuckerfee“** _(falsch; Tschaikowski spielt zum Vergleich „Tanz der Zuckerfee“)_
     - `ARB-notenpult-08` **Tschaikowski:** So klingt der Tanz der Zuckerfee, wie kleine Glöckchen. Hörst du den Unterschied zu meinem Blatt? _(falsch)_
-  - Das Kind: **„Ouvertüre“ oder „Tanz der Rohrflöten“** _(falsch)_
+  - Das Kind: **„Ouvertüre“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
     - `ARB-notenpult-09` **Tschaikowski:** Hm, das klingt anders. Hör noch einmal genau hin! _(falsch)_
   - Das Kind: **„Bitte noch einmal vorspielen.“** _(Tschaikowski spielt noch einmal)_
     - `ARB-notenpult-10` **Tschaikowski:** Gern! Hör noch einmal genau hin.
@@ -957,7 +962,7 @@ _Wenn das Kind das zweite Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult2-07` **Tschaikowski:** So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt geht anders, hör noch einmal! _(falsch)_
   - Das Kind: **„Tanz der Zuckerfee“** _(falsch; Tschaikowski spielt zum Vergleich „Tanz der Zuckerfee“)_
     - `ARB-notenpult2-08` **Tschaikowski:** So klingt der Tanz der Zuckerfee, wie kleine Glöckchen. Hörst du den Unterschied zu meinem Blatt? _(falsch)_
-  - Das Kind: **„Ouvertüre“ oder „Tanz der Rohrflöten“** _(falsch)_
+  - Das Kind: **„Ouvertüre“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
     - `ARB-notenpult2-09` **Tschaikowski:** Hm, das klingt anders. Hör noch einmal genau hin! _(falsch)_
   - Das Kind: **„Bitte noch einmal vorspielen.“** _(Tschaikowski spielt noch einmal)_
     - `ARB-notenpult2-10` **Tschaikowski:** Gern! Hör noch einmal genau hin.
@@ -997,7 +1002,7 @@ _Wenn das Kind das dritte Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult3-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt wirbelt viel leichter, hör noch einmal! _(falsch)_
   - Das Kind: **„Blumenwalzer“** _(falsch; Tschaikowski spielt zum Vergleich „Blumenwalzer“)_
     - `ARB-notenpult3-08` **Tschaikowski:** So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt hüpft im Zweiertakt. Hör noch einmal! _(falsch)_
-  - Das Kind: **„Tanz der Zuckerfee“ oder „Tanz der Rohrflöten“** _(falsch)_
+  - Das Kind: **„Tanz der Zuckerfee“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
     - `ARB-notenpult3-09` **Tschaikowski:** Hm, das klingt anders. Hör noch einmal genau hin! _(falsch)_
   - Das Kind: **„Bitte noch einmal vorspielen.“** _(Tschaikowski spielt noch einmal)_
     - `ARB-notenpult3-10` **Tschaikowski:** Gern! Hör noch einmal genau hin.
@@ -1007,7 +1012,7 @@ _Wenn das Kind das dritte Notenblatt zusammengesetzt hat und Tschaikowski das ga
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `ARB-notenpult3-13` **Pip:** Auf dem Pult ist Platz für das nächste Blatt. Und jede Musik hat einen Namen. _(Stufe 1)_
   - `ARB-notenpult3-14` **Pip:** Wer hat dir den Namen dieser Musik gesagt? Jemand, der probt. _(Stufe 2)_
-  - `ARB-notenpult3-15` **Pip:** Denk an die Probe im Probensaal. Wie hat der Dirigent das Stück genannt? _(Stufe 3)_
+  - `ARB-notenpult3-15` **Pip:** Denk an die Probe im Orchestergraben. Wie hat der Dirigent das Stück genannt? _(Stufe 3)_
 
 <a id="ort-arbeitszimmer-notenpult4"></a>
 #### Notenpult · Rätsel
@@ -1037,7 +1042,7 @@ _Wenn das Kind das vierte Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult4-07` **Tschaikowski:** So klingt die Ouvertüre: Sie wirbelt wie Schnee. Mein Blatt hüpft eher wie ein kleiner Vogel. Hör noch einmal! _(falsch)_
   - Das Kind: **„Blumenwalzer“** _(falsch; Tschaikowski spielt zum Vergleich „Blumenwalzer“)_
     - `ARB-notenpult4-08` **Tschaikowski:** So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt geht im Zweiertakt. Hör noch einmal! _(falsch)_
-  - Das Kind: **„Marsch“ oder „Tanz der Zuckerfee“** _(falsch)_
+  - Das Kind: **„Marsch“ oder „Tanz der Zuckerfee“ oder „Schneeflockenwalzer“** _(falsch)_
     - `ARB-notenpult4-09` **Tschaikowski:** Hm, das klingt anders. Hör noch einmal genau hin! _(falsch)_
   - Das Kind: **„Bitte noch einmal vorspielen.“** _(Tschaikowski spielt noch einmal)_
     - `ARB-notenpult4-10` **Tschaikowski:** Gern! Hör noch einmal genau hin.
@@ -1047,7 +1052,7 @@ _Wenn das Kind das vierte Notenblatt zusammengesetzt hat und Tschaikowski das ga
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `ARB-notenpult4-13` **Pip:** Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen. _(Stufe 1)_
   - `ARB-notenpult4-14` **Pip:** Wer hat dir den Namen dieser Melodie gesagt? Jemand, der probt. _(Stufe 2)_
-  - `ARB-notenpult4-15` **Pip:** Denk an die Flöten im Probensaal. Wie hat der Dirigent das Stück genannt? _(Stufe 3)_
+  - `ARB-notenpult4-15` **Pip:** Denk an die Flöten im Orchestergnsaal. Wie hat der Dirigent das Stück genannt? _(Stufe 3)_
 
 <a id="ort-arbeitszimmer-album"></a>
 #### Fotoalbum · Rätsel
@@ -1087,7 +1092,7 @@ _Zu sehen, wenn Tschaikowski das Kind nach dem zweiten Blatt geschickt hat._
 
 _Oben links im Bild · Kennung `arbeitszimmer.nuss`_
 
-- **Beim ersten Fund:** Er gibt den Tipp „Musik vorher hören“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er gibt den Tipp „Musik vorher hören“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `ARB-nuss-01` **Erzählerin:** Auf einem Regalbrett steht ein winziger Nussknacker. Sein Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.
   - `ARB-nuss-02` **Pip:** Merk dir das! Und jetzt weiter.
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -1150,7 +1155,7 @@ _In der Mitte im Bild · führt: Buchladen · Randnotiz: große Tippfläche aus 
 
 _Unten in der Mitte im Bild · Kennung `buchladen_aussen.nuss`_
 
-- **Beim ersten Fund:** Er schenkt das Instrument „Tamburin“; das Notizbuch zeigt dann die Sammlung. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er schenkt das Instrument „Tamburin“; das Notizbuch zeigt dann die Sammlung. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `BUA-nuss-01` **Erzählerin:** Auf der Fensterbank steht ein winziger Nussknacker mit einem Tamburin. Er schenkt es dir.
   - `BUA-nuss-02` **Pip:** Im Notizbuch kannst du es dir anhören. Und jetzt weiter!
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -1176,7 +1181,7 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-BUA-01` **Erzählerin:** Der Schnee knirscht unter deinen Schuhen.
 - `LEER-BUA-02` **Pip:** Meine Schnurrhaare sind steif gefroren. Wie kleine Eiszapfen!
 - `LEER-BUA-03` **Erzählerin:** Ein Kind zieht einen Schlitten vorbei und winkt dir zu.
-- `LEER-BUA-04` **Erzählerin:** Aus einem Schornstein steigt Rauch in den grauen Himmel.
+- `LEER-BUA-04` **Erzählerin:** Aus einem Schornstein steigt Rauch in den Abendhimmel.
 
 <a id="weiter-buchladen_aussen"></a>
 #### Wohin jetzt? Pips Hinweis zu diesem Raum
@@ -1222,6 +1227,7 @@ _Oben rechts im Bild · Kennung `buchladen.musikdose`_
 
 _Figur, unten in der Mitte im Bild · Kennung `buchladen.buchhaendler`_
 
+- _Wenn Tschaikowski das Kind nach dem zweiten Blatt geschickt hat: Die Figur steht an einer anderen Stelle (in der Mitte im Bild), unten verdeckt (zum Beispiel hinter einem Tresen)._
 - **Das Gespräch beginnt** – Wenn das Kind schon mit dem Buchhändler gesprochen hat: „Wiederkehr“. Sonst: „Begrüßung“.
 - <a id="kn-buchladen-buchhaendler-hallo"></a>**Abschnitt „Begrüßung“** `hallo`
   - `BUC-buchhaendler-01` **Buchhändler:** Willkommen in meinem Buchladen! Die ganze Stadt redet vom neuen Ballett im Theater.
@@ -1282,7 +1288,7 @@ _Figur, unten in der Mitte im Bild · Kennung `buchladen.buchhaendler`_
 
 _Unten in der Mitte im Bild · Kennung `buchladen.nuss`_
 
-- **Beim ersten Fund:** Er verrät Zusatzwissen „Hoffmann war vielseitig“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Hoffmann war vielseitig“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `BUC-nuss-01` **Erzählerin:** Gleich neben dem Tintenfass steht ein winziger Nussknacker. Er flüstert: Hoffmann war auch Richter, Komponist und Zeichner.
   - `BUC-nuss-02` **Pip:** Ein Fund für dein Notizbuch. Weiter geht’s!
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -1348,307 +1354,468 @@ _Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Z
 
 > **Ab hier: die Räume von Akt 2, noch nicht freigegeben (im veröffentlichten Spiel endet der Ausschnitt vorher).**
 
-<a id="raum-probensaal"></a>
-### Probensaal (Akt 2)
+<a id="raum-zuschauerraum"></a>
+### Zuschauerraum (Akt 2)
 
-![Bild: Probensaal](drehbuch-bilder/probensaal.jpg)
+![Bild: Zuschauerraum](drehbuch-bilder/zuschauerraum.jpg)
 
-_Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,4_
+_Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,2 · Musik: Hier spielt das Orchester (bei Proben)_
 
-**Beim Betreten:** Wenn das Kind die Melodie „Ouvertüre“ noch nicht gehört hat, beginnt sofort [Orchester (Probensaal)](#ort-probensaal-orchester) (ohne Antippen, auch nach dem Neuladen).
+- **Anderes Raumbild,** wenn das Bühnenbild steht und Akt 2 noch nicht abgeschlossen ist:
 
-**Beim Betreten:** Wenn der Dirigent das Kind noch nicht um die nächsten Blätter gebeten hat, beginnt sofort [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt) (ohne Antippen, auch nach dem Neuladen).
+![Bild: Zuschauerraum, wenn das Bühnenbild steht und Akt 2 noch nicht abgeschlossen ist](drehbuch-bilder/zuschauerraum-probe.jpg)
 
-**Beim Betreten:** Wenn das Bühnenbild steht und das Kind die Melodie „Tanz der Rohrflöten“ noch nicht gehört hat, beginnt sofort [Flöten (Probensaal)](#ort-probensaal-floeten) (ohne Antippen, auch nach dem Neuladen).
-
-<a id="ort-probensaal-tuer"></a>
+<a id="ort-zuschauerraum-tuer"></a>
 #### Zurück ins Foyer · Ausgang
 
-_Unten links im Bild · führt: Foyer · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `probensaal.tuer`_
+_Unten links im Bild · führt: Foyer · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `zuschauerraum.tuer`_
 
 - **Führt nach** [Foyer des Theaters](#raum-foyer).
 
-<a id="ort-probensaal-orchester"></a>
+<a id="ort-zuschauerraum-graben"></a>
+#### Hinunter in den Orchestergraben · Ausgang
+
+_Unten in der Mitte im Bild · führt: Orchestergraben · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `zuschauerraum.graben`_
+
+- **Führt nach** [Orchestergraben](#raum-orchestergraben).
+
+<a id="ort-zuschauerraum-vorhang"></a>
+#### Vorhang · Ansehen
+
+_In der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `zuschauerraum.vorhang`_
+
+_Zu sehen, wenn das Bühnenbild noch nicht steht._
+
+- **Beim ersten Antippen**:
+  - `ZUS-vorhang-01` **Erzählerin:** Der blaue Vorhang ist zu. Dahinter liegt die Bühne.
+  - `ZUS-vorhang-02` **Pip:** Wenn er aufgeht, beginnt das Ballett!
+- **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
+  - `ZUS-vorhang-03` **Erzählerin:** Goldene Fransen hängen am Vorhang.
+  - `ZUS-vorhang-04` **Pip:** Ich würde so gern einmal dahinter schauen.
+
+<a id="ort-zuschauerraum-probe2"></a>
+#### Bühne · Rätsel
+
+_In der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `zuschauerraum.probe2`_
+
+_Zu sehen, wenn das Bühnenbild steht._
+
+- _Geht erst, wenn das Kind den Namen „Tanz der Rohrflöten“ kennt und das Kind den Namen „Marsch“ kennt. Vorher:_
+  - `ZUS-probe2-01` **Erzählerin:** Der Vorhang ist noch zu. Unten im Orchestergraben proben erst die Flöten. _(gesperrt)_
+- **Frage:** „Das Orchester spielt erst ein Stück vom Weihnachtsfest, dann eins aus dem Reich der Süßigkeiten. Wie verändert sich die Musik?“ Richtig: **Erst laut und kräftig, dann leicht und hoch**. Zur Wahl außerdem: „Erst leicht und hoch, dann laut und kräftig“, „Sie bleibt gleich“.
+  - _Vorher erklingen nacheinander: „Marsch“ (Orchesterfassung), dann „Tanz der Rohrflöten“ (Orchesterfassung)._
+- Bei einer falschen Antwort:
+  - `ZUS-probe2-02` **Dirigent:** Hör noch einmal: Der Marsch stampft kräftig, dann hüpfen die Flöten leicht und hoch. _(falsch)_
+- **Gelöst:**
+  - `ZUS-probe2-03` **Dirigent:** Genau, ein richtiger Stimmungswechsel! Das ruft dir der Dirigent von unten zu.
+  - `ZUS-probe2-04` **Dirigent:** Übrigens: Das hier lag in meinem falschen Notenstapel. Gehört es zu Tschaikowskis Blättern?
+  - _Beim zweiten Stück von Notenblatt 4 (wenn schon „Notenstück hinter der Kulisse“ in der Tasche liegt), kommt dazu:_
+    - `ZUS-probe2-05` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
+  - _Beim zweiten Stück von Notenblatt 4 (wenn schon „Notenstück aus der Marzipanschachtel“ in der Tasche liegt), kommt dazu:_
+    - `ZUS-probe2-06` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
+  - _Beim dritten und letzten Stück von Notenblatt 4 (wenn schon „Notenstück hinter der Kulisse“ und „Notenstück aus der Marzipanschachtel“ in der Tasche liegen), kommt dazu:_
+    - `ZUS-probe2-07` **Pip:** Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!
+- → Das Kind bekommt „Notenstück aus dem Notenstapel“.
+- **Pips Hilfe** (Stufe 1 bis 3):
+  - `ZUS-probe2-08` **Pip:** Der Vorhang ist offen, jetzt wird mit dem Bühnenbild geprobt. _(Stufe 1)_
+  - `ZUS-probe2-09` **Pip:** Erst klingt die Musik so, dann ganz anders. Wie genau? _(Stufe 2)_
+  - `ZUS-probe2-10` **Pip:** Erst klingt es laut und kräftig, dann leicht und hoch. Sag das dem Dirigenten. _(Stufe 3)_
+
+<a id="ort-zuschauerraum-kronleuchter"></a>
+#### Kronleuchter · Ansehen
+
+_Oben in der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `zuschauerraum.kronleuchter`_
+
+- **Beim ersten Antippen**:
+  - `ZUS-kronleuchter-01` **Erzählerin:** Über dem Saal hängt ein riesiger Kronleuchter mit vielen Kerzen.
+  - `ZUS-kronleuchter-02` **Pip:** Wer den wohl anzündet? Bestimmt jemand mit einer sehr langen Leiter.
+- **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
+  - `ZUS-kronleuchter-03` **Erzählerin:** Die Kristalle funkeln.
+  - `ZUS-kronleuchter-04` **Erzählerin:** Ganz still ist es im leeren Saal.
+
+<a id="ort-zuschauerraum-nuss"></a>
+#### Versteckter Nussknacker
+
+_Links im Bild · Kennung `zuschauerraum.nuss`_
+
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Im Zuschauerraum liegen die Plätze …“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
+  - `ZUS-nuss-01` **Erzählerin:** Auf einem Rang sitzt ein winziger Nussknacker. Er flüstert: Die Plätze liegen in Rängen übereinander, damit alle auf die Bühne sehen.
+  - `ZUS-nuss-02` **Pip:** Und ich sehe alles von ganz unten! Jetzt weiter.
+- _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
+
+<a id="leer-zuschauerraum"></a>
+#### Klick ins Leere in diesem Raum
+
+_Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist._
+
+- `LEER-ZUS-01` **Erzählerin:** Die leeren Sitze warten auf die Gäste.
+- `LEER-ZUS-02` **Pip:** Hier ist es so still, ich höre mein eigenes Herz.
+- `LEER-ZUS-03` **Erzählerin:** Der Teppich im Mittelgang dämpft jeden Schritt.
+- `LEER-ZUS-04` **Erzählerin:** Goldene Verzierungen glänzen an den Rängen.
+
+<a id="weiter-zuschauerraum"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `ZUS-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `ZUS-weiter-02` **Pip:** Ich glaube, es geht im Theater weiter, im Zuschauerraum. _(Stufe 2)_
+- `ZUS-weiter-03` **Pip:** Lass uns in den Zuschauerraum gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
+
+<a id="raum-orchestergraben"></a>
+### Orchestergraben (Akt 2)
+
+![Bild: Orchestergraben](drehbuch-bilder/orchestergraben.jpg)
+
+_Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,3 · Musik: Hier spielt das Orchester (bei Proben)_
+
+- **Anderes Raumbild,** wenn der Dirigent das Kind noch nicht um die nächsten Blätter gebeten hat:
+
+![Bild: Orchestergraben, wenn der Dirigent das Kind noch nicht um die nächsten Blätter gebeten hat](drehbuch-bilder/orchestergraben-probe.jpg)
+
+- **Anderes Raumbild,** wenn das Bühnenbild steht und das Stück auf dem vierten Blatt noch nicht benannt ist (und keine Zeile davor gilt):
+
+![Bild: Orchestergraben, wenn das Bühnenbild steht und das Stück auf dem vierten Blatt noch nicht benannt ist](drehbuch-bilder/orchestergraben-probe.jpg)
+
+**Beim Betreten:** Wenn das Kind die Melodie „Ouvertüre“ noch nicht gehört hat, beginnt sofort [Orchester (Orchestergraben)](#ort-orchestergraben-orchester) (ohne Antippen, auch nach dem Neuladen).
+
+**Beim Betreten:** Wenn der Dirigent das Kind noch nicht um die nächsten Blätter gebeten hat, beginnt sofort [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt) (ohne Antippen, auch nach dem Neuladen).
+
+**Beim Betreten:** Wenn das Bühnenbild steht und das Kind die Melodie „Tanz der Rohrflöten“ noch nicht gehört hat, beginnt sofort [Flöten (Orchestergraben)](#ort-orchestergraben-floeten) (ohne Antippen, auch nach dem Neuladen).
+
+<a id="ort-orchestergraben-treppe"></a>
+#### Hinauf in den Zuschauerraum · Ausgang
+
+_Links im Bild · führt: Zuschauerraum · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.treppe`_
+
+- **Führt nach** [Zuschauerraum](#raum-zuschauerraum).
+
+<a id="ort-orchestergraben-orchester"></a>
 #### Orchester · Hören
 
-_Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `probensaal.orchester`_
+_Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.orchester`_
 
 _Zu sehen, wenn das Bühnenbild noch nicht steht._
 
 - **Es erklingt** „Ouvertüre“ (Streicherfassung, Datei ouverture-streicher-1-32.mp3). Das Kind kann so oft hören, wie es will.
 - _Eine Probe: Gespielt wird nur, wenn der Dirigent das Kind noch nicht um die nächsten Blätter gebeten hat. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
-  - `PRS-orchester-01` **Erzählerin:** Die Musiker stimmen gerade ihre Instrumente. Gleich wird weitergeprobt. _(Pause)_
+  - `ORG-orchester-01` **Erzählerin:** Die Musiker stimmen gerade ihre Instrumente. Gleich wird weitergeprobt. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
-  - `PRS-orchester-02` **Erzählerin:** Die Geigen spielen eine schnelle, leichte Musik. Sie klingt hell, fast wie Schneeflocken im Wind.
-  - `PRS-orchester-03` **Dirigent:** Halt, halt! Noch einmal die Ouvertüre, und leichter, bitte!
-  - → Die Melodie kommt ins Notizbuch („Eine Melodie aus dem Probensaal“, mit Noten). Hier erfährt das Kind den Namen „Ouvertüre“: Ab jetzt steht er im Notizbuch und als Antwort am Notenpult.
+  - `ORG-orchester-02` **Erzählerin:** Im Orchestergraben proben die Streicher. Die Geigen spielen eine schnelle, leichte Musik. Sie klingt hell, fast wie Schneeflocken im Wind.
+  - `ORG-orchester-03` **Dirigent:** Halt, halt! Noch einmal die Ouvertüre, und leichter, bitte!
+  - → Die Melodie kommt ins Notizbuch („Eine Melodie aus dem Orchestergraben“, mit Noten). Hier erfährt das Kind den Namen „Ouvertüre“: Ab jetzt steht er im Notizbuch und als Antwort am Notenpult.
 
-<a id="ort-probensaal-floeten"></a>
+<a id="ort-orchestergraben-floeten"></a>
 #### Flöten · Hören
 
-_Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `probensaal.floeten`_
+_Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.floeten`_
 
 _Zu sehen, wenn das Bühnenbild steht._
 
 - **Es erklingt** „Tanz der Rohrflöten“ (Flötenfassung, Datei rohrfloeten-floeten-3-18.mp3). Das Kind kann so oft hören, wie es will.
 - _Eine Probe: Gespielt wird nur, wenn das Stück auf dem vierten Blatt noch nicht benannt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
-  - `PRS-floeten-01` **Erzählerin:** Die Flötenspieler machen gerade Pause und putzen ihre Flöten. _(Pause)_
+  - `ORG-floeten-01` **Erzählerin:** Die Flötenspieler machen gerade Pause und putzen ihre Flöten. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
-  - `PRS-floeten-02` **Erzählerin:** Drei Flöten spielen eine helle, hüpfende Melodie, wie kleine Vögel.
-  - `PRS-floeten-03` **Dirigent:** Schön! Gleich proben wir den Tanz der Rohrflöten mit dem ganzen Orchester.
-  - → Die Melodie kommt ins Notizbuch („Eine Melodie aus dem Probensaal“, mit Noten). Hier erfährt das Kind den Namen „Tanz der Rohrflöten“: Ab jetzt steht er im Notizbuch und als Antwort am Notenpult.
+  - `ORG-floeten-02` **Erzählerin:** Drei Flöten spielen eine helle, hüpfende Melodie, wie kleine Vögel.
+  - `ORG-floeten-03` **Dirigent:** Schön! Geh hinauf in den Zuschauerraum: Gleich geht der Vorhang auf, und wir proben den Tanz der Rohrflöten mit Bühnenbild.
+  - → Die Melodie kommt ins Notizbuch („Eine Melodie aus dem Orchestergraben“, mit Noten). Hier erfährt das Kind den Namen „Tanz der Rohrflöten“: Ab jetzt steht er im Notizbuch und als Antwort am Notenpult.
 
-<a id="ort-probensaal-probe2"></a>
-#### Probe mit Bühnenbild · Rätsel
-
-_Oben in der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `probensaal.probe2`_
-
-_Zu sehen, wenn das Bühnenbild steht._
-
-- _Geht erst, wenn das Kind den Namen „Tanz der Rohrflöten“ kennt und das Kind den Namen „Marsch“ kennt. Vorher:_
-  - `PRS-probe2-01` **Dirigent:** Gleich proben wir mit dem Bühnenbild. Hör erst den Flöten zu! _(gesperrt)_
-- **Frage:** „Das Orchester spielt erst ein Stück vom Weihnachtsfest, dann eins aus dem Reich der Süßigkeiten. Wie verändert sich die Musik?“ Richtig: **Erst laut und kräftig, dann leicht und hoch**. Zur Wahl außerdem: „Erst leicht und hoch, dann laut und kräftig“, „Sie bleibt gleich“.
-  - _Vorher erklingen nacheinander: „Marsch“ (Orchesterfassung), dann „Tanz der Rohrflöten“ (Orchesterfassung)._
-- Bei einer falschen Antwort:
-  - `PRS-probe2-02` **Dirigent:** Hör noch einmal: Der Marsch stampft kräftig, dann hüpfen die Flöten leicht und hoch. _(falsch)_
-- **Gelöst:**
-  - `PRS-probe2-03` **Dirigent:** Genau, ein richtiger Stimmungswechsel! Übrigens: Das hier lag in meinem falschen Notenstapel. Gehört es zu Tschaikowskis Blättern?
-  - _Beim zweiten Stück von Notenblatt 4 (wenn schon „Notenstück hinter der Kulisse“ in der Tasche liegt), kommt dazu:_
-    - `PRS-probe2-04` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
-  - _Beim zweiten Stück von Notenblatt 4 (wenn schon „Notenstück aus der Marzipanschachtel“ in der Tasche liegt), kommt dazu:_
-    - `PRS-probe2-05` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
-  - _Beim dritten und letzten Stück von Notenblatt 4 (wenn schon „Notenstück hinter der Kulisse“ und „Notenstück aus der Marzipanschachtel“ in der Tasche liegen), kommt dazu:_
-    - `PRS-probe2-06` **Pip:** Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!
-- → Das Kind bekommt „Notenstück aus dem Notenstapel“.
-- **Pips Hilfe** (Stufe 1 bis 3):
-  - `PRS-probe2-07` **Pip:** Jetzt wird mit dem Bühnenbild geprobt. _(Stufe 1)_
-  - `PRS-probe2-08` **Pip:** Erst klingt die Musik so, dann ganz anders. Wie genau? _(Stufe 2)_
-  - `PRS-probe2-09` **Pip:** Erst klingt es laut und kräftig, dann leicht und hoch. Sag das dem Dirigenten. _(Stufe 3)_
-
-<a id="ort-probensaal-dirigent_auftakt"></a>
+<a id="ort-orchestergraben-dirigent_auftakt"></a>
 #### Dirigent · Gespräch
 
-_Figur, unten in der Mitte im Bild · Kennung `probensaal.dirigent_auftakt`_
+_Figur, unten in der Mitte im Bild · Kennung `orchestergraben.dirigent_auftakt`_
 
 _Zu sehen, wenn das Kind den Namen „Ouvertüre“ kennt und der Dirigent das Kind noch nicht um die nächsten Blätter gebeten hat._
 
 - _Geführte Szene: kein „Gespräch beenden“, jede Antwort führt weiter, bis die Szene endet. Wer neu lädt oder zurückgeht, beginnt sie beim nächsten Betreten neu._
 - **Das Gespräch beginnt** – Immer: „Die Probe macht Pause“.
-- <a id="kn-probensaal-dirigent_auftakt-abbruch"></a>**Abschnitt „Die Probe macht Pause“** `abbruch`
-  - `PRS-dirigent_auftakt-01` **Dirigent:** Danke, kurze Pause! Die Ouvertüre klappt schon gut.
-  - `PRS-dirigent_auftakt-02` **Dirigent:** Ach, du bist das Kind aus der Tanzgruppe, das Tschaikowskis Notenblätter sucht?
+- <a id="kn-orchestergraben-dirigent_auftakt-abbruch"></a>**Abschnitt „Die Probe macht Pause“** `abbruch`
+  - `ORG-dirigent_auftakt-01` **Dirigent:** Danke, kurze Pause! Die Ouvertüre klappt schon gut.
+  - `ORG-dirigent_auftakt-02` **Dirigent:** Ach, du bist das Kind aus der Tanzgruppe, das Tschaikowskis Notenblätter sucht?
   - Das Kind: **„Ja! Zwei habe ich schon gefunden.“**
-    - <a id="kn-probensaal-dirigent_auftakt-auftrag"></a>**Abschnitt „Der Auftrag des Dirigenten“** `auftrag`
-      - `PRS-dirigent_auftakt-03` **Dirigent:** Wunderbar! Ohne die übrigen Blätter kann ich die nächsten Stücke nämlich nicht proben.
-      - `PRS-dirigent_auftakt-04` **Dirigent:** Bring Tschaikowski noch zwei, bevor wir mit dem Bühnenbild proben. Ballettmeister Iwanow wartet schon darauf.
+    - <a id="kn-orchestergraben-dirigent_auftakt-auftrag"></a>**Abschnitt „Der Auftrag des Dirigenten“** `auftrag`
+      - `ORG-dirigent_auftakt-03` **Dirigent:** Wunderbar! Ohne die übrigen Blätter kann ich die nächsten Stücke nämlich nicht proben.
+      - `ORG-dirigent_auftakt-04` **Dirigent:** Bring Tschaikowski noch zwei, bevor wir mit dem Bühnenbild proben. Ballettmeister Iwanow wartet schon darauf.
       - Das Kind: **„Das mache ich!“**
-        - <a id="kn-probensaal-dirigent_auftakt-woerter"></a>**Abschnitt „Drei Wortpaare“** `woerter`
-          - `PRS-dirigent_auftakt-05` **Dirigent:** Eins noch: Wer Musik macht, muss sagen können, wie sie klingt. Ist sie schnell oder langsam? Laut oder leise? Hoch oder tief?
-          - `PRS-dirigent_auftakt-06` **Dirigent:** Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.
+        - <a id="kn-orchestergraben-dirigent_auftakt-woerter"></a>**Abschnitt „Drei Wortpaare“** `woerter`
+          - `ORG-dirigent_auftakt-05` **Dirigent:** Eins noch: Wer Musik macht, muss sagen können, wie sie klingt. Ist sie schnell oder langsam? Laut oder leise? Hoch oder tief?
+          - `ORG-dirigent_auftakt-06` **Dirigent:** Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.
           - → Notizbuch: „Musik beschreiben“ wird eingetragen (Grundwissen).
           - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
-            - `PRS-dirigent_auftakt-07` **Dirigent:** Die drei Wortpaare kennst du ja schon. Sie stehen in deinem Notizbuch. _(Wiederholung)_
+            - `ORG-dirigent_auftakt-07` **Dirigent:** Die drei Wortpaare kennst du ja schon. Sie stehen in deinem Notizbuch. _(Wiederholung)_
           - Das Kind: **„Verstanden!“**
-            - <a id="kn-probensaal-dirigent_auftakt-frage"></a>**Abschnitt „Wie war die Ouvertüre?“** `frage`
-              - `PRS-dirigent_auftakt-08` **Dirigent:** Dann sag du mir: Wie war die Ouvertüre eben?
+            - <a id="kn-orchestergraben-dirigent_auftakt-frage"></a>**Abschnitt „Wie war die Ouvertüre?“** `frage`
+              - `ORG-dirigent_auftakt-08` **Dirigent:** Dann sag du mir: Wie war die Ouvertüre eben?
               - Das Kind: **„Schnell und leise“**
-                - → weiter bei „Richtig“ ([steht unten](#kn-probensaal-dirigent_auftakt-richtig))
+                - → weiter bei „Richtig“ ([steht unten](#kn-orchestergraben-dirigent_auftakt-richtig))
               - Das Kind: **„Langsam und laut“**
-                - → weiter bei „Fast richtig“ ([steht unten](#kn-probensaal-dirigent_auftakt-anders))
+                - → weiter bei „Fast richtig“ ([steht unten](#kn-orchestergraben-dirigent_auftakt-anders))
               - Das Kind: **„Langsam und leise“**
-                - → weiter bei „Fast richtig“ ([steht unten](#kn-probensaal-dirigent_auftakt-anders))
-- <a id="kn-probensaal-dirigent_auftakt-richtig"></a>**Abschnitt „Richtig“** `richtig`
-  - `PRS-dirigent_auftakt-09` **Dirigent:** Genau! Schnell und eher leise. Dazu klang sie hoch und hell.
+                - → weiter bei „Fast richtig“ ([steht unten](#kn-orchestergraben-dirigent_auftakt-anders))
+- <a id="kn-orchestergraben-dirigent_auftakt-richtig"></a>**Abschnitt „Richtig“** `richtig`
+  - `ORG-dirigent_auftakt-09` **Dirigent:** Genau! Schnell und eher leise. Dazu klang sie hoch und hell.
   - Das Kind: **„Und warum hell?“**
-    - <a id="kn-probensaal-dirigent_auftakt-hell"></a>**Abschnitt „Warum hell?“** `hell`
-      - `PRS-dirigent_auftakt-10` **Dirigent:** In der Ouvertüre haben die tiefsten Streicher Pause, die Celli und die Kontrabässe.
-      - `PRS-dirigent_auftakt-11` **Dirigent:** Darum klingt sie so leicht. Und jetzt: Viel Glück bei der Suche!
+    - <a id="kn-orchestergraben-dirigent_auftakt-hell"></a>**Abschnitt „Warum hell?“** `hell`
+      - `ORG-dirigent_auftakt-10` **Dirigent:** In der Ouvertüre haben die tiefsten Streicher Pause, die Celli und die Kontrabässe.
+      - `ORG-dirigent_auftakt-11` **Dirigent:** Darum klingt sie so leicht. Und jetzt: Viel Glück bei der Suche!
       - → Notizbuch: „Die Ouvertüre“ wird eingetragen (Grundwissen).
       - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
-        - `PRS-dirigent_auftakt-12` **Dirigent:** Warum die Ouvertüre so hell klingt, steht in deinem Notizbuch. Viel Glück bei der Suche! _(Wiederholung)_
+        - `ORG-dirigent_auftakt-12` **Dirigent:** Warum die Ouvertüre so hell klingt, steht in deinem Notizbuch. Viel Glück bei der Suche! _(Wiederholung)_
       - Das Kind: **„Ich helfe Ihnen!“**
         - → Der Dirigent hat das Kind gebeten, Tschaikowski noch zwei Blätter zu bringen (Auslöser für Blatt 3 und 4).
         - → Ende des Gesprächs
-- <a id="kn-probensaal-dirigent_auftakt-anders"></a>**Abschnitt „Fast richtig“** `anders`
-  - `PRS-dirigent_auftakt-13` **Dirigent:** Fast! Die Geigen sind gelaufen, nicht geschritten, also schnell. Und laut wurde es nie.
-  - `PRS-dirigent_auftakt-14` **Dirigent:** Schnell und eher leise. Dazu klang sie hoch und hell.
+- <a id="kn-orchestergraben-dirigent_auftakt-anders"></a>**Abschnitt „Fast richtig“** `anders`
+  - `ORG-dirigent_auftakt-13` **Dirigent:** Fast! Die Geigen sind gelaufen, nicht geschritten, also schnell. Und laut wurde es nie.
+  - `ORG-dirigent_auftakt-14` **Dirigent:** Schnell und eher leise. Dazu klang sie hoch und hell.
   - Das Kind: **„Und warum hell?“**
-    - → weiter bei „Warum hell?“ ([steht oben](#kn-probensaal-dirigent_auftakt-hell))
+    - → weiter bei „Warum hell?“ ([steht oben](#kn-orchestergraben-dirigent_auftakt-hell))
 
-<a id="ort-probensaal-dirigent"></a>
+<a id="ort-orchestergraben-dirigent"></a>
 #### Dirigent · Gespräch
 
-_Figur, unten in der Mitte im Bild · Kennung `probensaal.dirigent`_
+_Figur, unten in der Mitte im Bild · Kennung `orchestergraben.dirigent`_
 
 _Zu sehen, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat._
 
 - **Das Gespräch beginnt** – Immer: „Begrüßung“.
-- <a id="kn-probensaal-dirigent-hallo"></a>**Abschnitt „Begrüßung“** `hallo`
-  - `PRS-dirigent-01` **Dirigent:** Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.
+- <a id="kn-orchestergraben-dirigent-hallo"></a>**Abschnitt „Begrüßung“** `hallo`
+  - `ORG-dirigent-01` **Dirigent:** Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.
   - Das Kind: **„Wie beschreibt man Musik?“**
-    - <a id="kn-probensaal-dirigent-woerter"></a>**Abschnitt „Drei Wortpaare“** `woerter`
-      - `PRS-dirigent-02` **Dirigent:** Schnell oder langsam, laut oder leise, hoch oder tief.
-      - `PRS-dirigent-03` **Dirigent:** Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.
+    - <a id="kn-orchestergraben-dirigent-woerter"></a>**Abschnitt „Drei Wortpaare“** `woerter`
+      - `ORG-dirigent-02` **Dirigent:** Schnell oder langsam, laut oder leise, hoch oder tief.
+      - `ORG-dirigent-03` **Dirigent:** Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.
       - → Notizbuch: „Musik beschreiben“ wird eingetragen (Grundwissen).
       - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
-        - `PRS-dirigent-04` **Dirigent:** Die drei Wortpaare? Die stehen in deinem Notizbuch. _(Wiederholung)_
+        - `ORG-dirigent-04` **Dirigent:** Die drei Wortpaare? Die stehen in deinem Notizbuch. _(Wiederholung)_
       - Das Kind: **„Danke!“**
-        - → weiter bei „Begrüßung“ ([steht oben](#kn-probensaal-dirigent-hallo))
+        - → weiter bei „Begrüßung“ ([steht oben](#kn-orchestergraben-dirigent-hallo))
   - Das Kind: **„Wer ist Iwanow?“**
-    - <a id="kn-probensaal-dirigent-iwanow"></a>**Abschnitt „Ballettmeister Iwanow“** `iwanow`
-      - `PRS-dirigent-05` **Dirigent:** Lew Iwanow ist unser Ballettmeister. Er denkt sich die Tänze aus und übt sie mit euch Kindern.
-      - `PRS-dirigent-06` **Dirigent:** Heute probt er mit den Tänzern aus dem Reich der Süßigkeiten.
+    - <a id="kn-orchestergraben-dirigent-iwanow"></a>**Abschnitt „Ballettmeister Iwanow“** `iwanow`
+      - `ORG-dirigent-05` **Dirigent:** Lew Iwanow ist unser Ballettmeister. Er denkt sich die Tänze aus und übt sie mit euch Kindern.
+      - `ORG-dirigent-06` **Dirigent:** Heute probt er mit den Tänzern aus dem Reich der Süßigkeiten.
       - Das Kind: **„Danke!“**
-        - → weiter bei „Begrüßung“ ([steht oben](#kn-probensaal-dirigent-hallo))
+        - → weiter bei „Begrüßung“ ([steht oben](#kn-orchestergraben-dirigent-hallo))
   - Das Kind: **„Bis später!“**
     - → Ende des Gesprächs
 
-<a id="ort-probensaal-pult"></a>
+<a id="ort-orchestergraben-pult"></a>
 #### Dirigentenpult · Rätsel
 
-_Rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `probensaal.pult`_
+_In der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.pult`_
 
 - _Geht erst, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat. Vorher:_
-  - `PRS-pult-01` **Dirigent:** Das Pult brauche ich gleich selbst. Einen Moment noch! _(gesperrt)_
+  - `ORG-pult-01` **Dirigent:** Das Pult brauche ich gleich selbst. Einen Moment noch! _(gesperrt)_
 - **Dirigieren:** Am Pult spielt das Orchester „Ouvertüre“ (Orchesterfassung). Das Kind stellt Tempo (sehr langsam, langsam, mittel, schnell, sehr schnell) und Lautstärke (sehr leise, leise, mittel, laut, sehr laut) ein; am Anfang steht beides auf „mittel“ und „mittel“. Scheitern kann man nicht, der Dirigent hilft weiter.
   - **Durchgang 1:** Ziel: Tempo schnell bis sehr schnell, Lautstärke sehr leise bis leise.
-    - `PRS-pult-02` **Dirigent:** Du darfst ans Pult! Stell dir Schnee vor, der leise und schnell durch die Luft wirbelt. Dirigiere so! _(Auftrag)_
-    - `PRS-pult-03` **Dirigent:** Genau so! Leise und schnell, wie Schneeflocken. _(geschafft)_
+    - `ORG-pult-02` **Dirigent:** Du darfst ans Pult! Stell dir Schnee vor, der leise und schnell durch die Luft wirbelt. Dirigiere so! _(Auftrag)_
+    - `ORG-pult-03` **Dirigent:** Genau so! Leise und schnell, wie Schneeflocken. _(geschafft)_
   - **Durchgang 2:** Ziel: Tempo sehr langsam bis langsam, Lautstärke laut bis sehr laut.
-    - `PRS-pult-04` **Dirigent:** Und jetzt ein Riese, der durch den Schnee stapft: langsam und ganz laut! _(Auftrag)_
-    - `PRS-pult-05` **Dirigent:** Bravo! Langsam und laut, da wackeln die Fenster. _(geschafft)_
+    - `ORG-pult-04` **Dirigent:** Und jetzt ein Riese, der durch den Schnee stapft: langsam und ganz laut! _(Auftrag)_
+    - `ORG-pult-05` **Dirigent:** Bravo! Langsam und laut, da wackeln die Fenster. _(geschafft)_
 - Passt die Einstellung noch nicht, sagt der Dirigent je Abweichung einen Satz:
-  - `PRS-pult-06` **Dirigent:** Das schleicht ja! Etwas schneller. _(zu langsam)_
-  - `PRS-pult-07` **Dirigent:** Das war eher ein Schneesturm! Etwas langsamer. _(zu schnell)_
-  - `PRS-pult-08` **Dirigent:** Ich höre fast nichts. Etwas lauter! _(zu leise)_
-  - `PRS-pult-09` **Dirigent:** Das ist ja ein Donnerwetter! Etwas leiser. _(zu laut)_
+  - `ORG-pult-06` **Dirigent:** Das schleicht ja! Etwas schneller. _(zu langsam)_
+  - `ORG-pult-07` **Dirigent:** Das war eher ein Schneesturm! Etwas langsamer. _(zu schnell)_
+  - `ORG-pult-08` **Dirigent:** Ich höre fast nichts. Etwas lauter! _(zu leise)_
+  - `ORG-pult-09` **Dirigent:** Das ist ja ein Donnerwetter! Etwas leiser. _(zu laut)_
 - **Nach dem letzten Durchgang:**
-  - `PRS-pult-10` **Dirigent:** Du bist ein geborener Dirigent! Hier, das lag in meiner Mappe. Es gehört bestimmt zu Tschaikowskis Blättern.
+  - `ORG-pult-10` **Dirigent:** Du bist ein geborener Dirigent! Hier, das lag in meiner Mappe. Es gehört bestimmt zu Tschaikowskis Blättern.
   - _Beim zweiten Stück von Notenblatt 3 (wenn schon „Notenstück aus der Bonbontüte“ in der Tasche liegt), kommt dazu:_
-    - `PRS-pult-11` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
+    - `ORG-pult-11` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
   - _Beim zweiten Stück von Notenblatt 3 (wenn schon „Notenstück vom Farbtopf“ in der Tasche liegt), kommt dazu:_
-    - `PRS-pult-12` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
+    - `ORG-pult-12` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
   - _Beim dritten und letzten Stück von Notenblatt 3 (wenn schon „Notenstück aus der Bonbontüte“ und „Notenstück vom Farbtopf“ in der Tasche liegen), kommt dazu:_
-    - `PRS-pult-13` **Pip:** Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!
+    - `ORG-pult-13` **Pip:** Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!
 - → Das Kind bekommt „Notenstück aus der Mappe“.
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `PRS-pult-14` **Pip:** Am Pult liegt ein Taktstock. _(Stufe 1)_
-  - `PRS-pult-15` **Pip:** Der Dirigent sagt genau, wie die Musik klingen soll: schnell oder langsam, laut oder leise. _(Stufe 2)_
-  - `PRS-pult-16` **Pip:** Erst leise und schnell, dann langsam und laut. Stell die Regler so ein, wie der Dirigent es sagt. _(Stufe 3)_
+  - `ORG-pult-14` **Pip:** Am Pult liegt ein Taktstock. _(Stufe 1)_
+  - `ORG-pult-15` **Pip:** Der Dirigent sagt genau, wie die Musik klingen soll: schnell oder langsam, laut oder leise. _(Stufe 2)_
+  - `ORG-pult-16` **Pip:** Erst leise und schnell, dann langsam und laut. Stell die Regler so ein, wie der Dirigent es sagt. _(Stufe 3)_
 
-<a id="ort-probensaal-warja"></a>
+<a id="ort-orchestergraben-buehnenkante"></a>
+#### Rand der Bühne · Ansehen
+
+_Oben in der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.buehnenkante`_
+
+- **Beim ersten Antippen**:
+  - `ORG-buehnenkante-01` **Erzählerin:** Über dir ist der Rand der Bühne mit seinen Lampen. Das Orchester sitzt tiefer, im Orchestergraben.
+  - `ORG-buehnenkante-02` **Pip:** So sehen die Gäste die Tänzer und hören trotzdem jeden Ton.
+  - → Notizbuch: „Der Orchestergraben“ wird eingetragen ([Zusatzwissen](#nb-orchestergraben)).
+- **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
+  - `ORG-buehnenkante-03` **Erzählerin:** Die Lampen am Bühnenrand leuchten warm.
+  - `ORG-buehnenkante-04` **Pip:** Da oben tanzen sie. Hier unten spielt die Musik.
+
+<a id="ort-orchestergraben-pauken"></a>
+#### Pauken · Ansehen
+
+_Rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.pauken`_
+
+- **Beim ersten Antippen**:
+  - `ORG-pauken-01` **Erzählerin:** Hinten stehen große Kesselpauken. Man stimmt sie, dann klingen sie wie tiefer Donner.
+  - `ORG-pauken-02` **Pip:** Bumm! Ich habe nur ganz leise geklopft.
+- **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
+  - `ORG-pauken-03` **Erzählerin:** Die Felle der Pauken glänzen.
+  - `ORG-pauken-04` **Erzählerin:** Neben den Pauken lehnen Kontrabässe.
+
+<a id="ort-orchestergraben-nuss"></a>
+#### Versteckter Nussknacker
+
+_Oben rechts im Bild · Kennung `orchestergraben.nuss`_
+
+- **Beim ersten Fund:** Er schenkt das Instrument „Kleine Trommel“; das Notizbuch zeigt dann die Sammlung. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
+  - `ORG-nuss-01` **Erzählerin:** Neben den Pauken steht ein winziger Nussknacker mit einer kleinen Trommel. Er schenkt sie dir.
+  - `ORG-nuss-02` **Pip:** Im Notizbuch kannst du sie dir anhören. Und jetzt weiter mit den Notenblättern!
+- _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
+
+<a id="leer-orchestergraben"></a>
+#### Klick ins Leere in diesem Raum
+
+_Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist._
+
+- `LEER-ORG-01` **Erzählerin:** Ein Notenständer quietscht leise.
+- `LEER-ORG-02` **Pip:** So viele Stühle! Und keiner ist für eine Maus.
+- `LEER-ORG-03` **Erzählerin:** Über dir leuchten die Lampen am Rand der Bühne.
+- `LEER-ORG-04` **Erzählerin:** Es riecht nach Holz und Kolophonium für die Geigenbögen.
+
+<a id="weiter-orchestergraben"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `ORG-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `ORG-weiter-02` **Pip:** Ich glaube, es geht im Theater weiter, im Orchestergraben. _(Stufe 2)_
+- `ORG-weiter-03` **Pip:** Lass uns hinunter in den Orchestergraben gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
+
+<a id="raum-ballettsaal"></a>
+### Ballettsaal (Akt 2)
+
+![Bild: Ballettsaal](drehbuch-bilder/ballettsaal.jpg)
+
+_Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,4 · Musik: Hier gibt es nur ein Klavier, jede Probe spielt der Pianist_
+
+<a id="ort-ballettsaal-tuer"></a>
+#### Zurück ins Foyer · Ausgang
+
+_Unten links im Bild · führt: Foyer · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `ballettsaal.tuer`_
+
+- **Führt nach** [Foyer des Theaters](#raum-foyer).
+
+<a id="ort-ballettsaal-warja"></a>
 #### Warja · Gespräch
 
-_Figur, unten links im Bild · Kennung `probensaal.warja`_
-
-_Zu sehen, wenn das Kind die Melodie „Ouvertüre“ gehört hat._
+_Figur, unten links im Bild · Kennung `ballettsaal.warja`_
 
 - **Das Gespräch beginnt** – Immer: „Hallo“.
-- <a id="kn-probensaal-warja-hallo"></a>**Abschnitt „Hallo“** `hallo`
-  - `PRS-warja-01` **Warja:** Hallo! Ich bin Warja. Du bist doch die mit den Notenblättern, oder?
-  - `PRS-warja-02` **Warja:** Meine Tante hat den Süßwarenladen in der Stadt. Da gibt es Marzipan in allen Farben!
+- <a id="kn-ballettsaal-warja-hallo"></a>**Abschnitt „Hallo“** `hallo`
+  - `BAL-warja-01` **Warja:** Hallo! Ich bin Warja. Du bist doch die mit den Notenblättern, oder?
+  - `BAL-warja-02` **Warja:** Meine Tante hat den Süßwarenladen in der Stadt. Da gibt es Marzipan in allen Farben!
   - Das Kind: **„Was tanzt du?“**
-    - <a id="kn-probensaal-warja-tanz"></a>**Abschnitt „Tanz“** `tanz`
-      - `PRS-warja-03` **Warja:** Ich bin eine Schneeflocke! Wir wirbeln über die Bühne, so schnell wir können.
-      - `PRS-warja-04` **Warja:** Iwanow ruft dann immer: Leichter, Warja, leichter!
+    - <a id="kn-ballettsaal-warja-tanz"></a>**Abschnitt „Tanz“** `tanz`
+      - `BAL-warja-03` **Warja:** Ich bin eine Schneeflocke! Wir wirbeln über die Bühne, so schnell wir können.
+      - `BAL-warja-04` **Warja:** Iwanow ruft dann immer: Leichter, Warja, leichter!
       - Das Kind: **„Viel Spaß!“**
         - → Ende des Gesprächs
   - Das Kind: **„Bis später!“**
     - → Ende des Gesprächs
 
-<a id="ort-probensaal-kolja"></a>
+<a id="ort-ballettsaal-kolja"></a>
 #### Kolja · Gespräch
 
-_Figur, unten in der Mitte im Bild · Kennung `probensaal.kolja`_
-
-_Zu sehen, wenn das Kind die Melodie „Ouvertüre“ gehört hat._
+_Figur, unten in der Mitte im Bild · Kennung `ballettsaal.kolja`_
 
 - **Das Gespräch beginnt** – Immer: „Hallo“.
-- <a id="kn-probensaal-kolja-hallo"></a>**Abschnitt „Hallo“** `hallo`
-  - `PRS-kolja-01` **Kolja:** Oh, hallo. Entschuldige, ich habe gerade geträumt.
-  - `PRS-kolja-02` **Kolja:** Ich bin Kolja. Ich tanze einen Zinnsoldaten in der Schlacht gegen die Mäuse.
+- <a id="kn-ballettsaal-kolja-hallo"></a>**Abschnitt „Hallo“** `hallo`
+  - `BAL-kolja-01` **Kolja:** Oh, hallo. Entschuldige, ich habe gerade geträumt.
+  - `BAL-kolja-02` **Kolja:** Ich bin Kolja. Ich tanze einen Zinnsoldaten in der Schlacht gegen die Mäuse.
   - Das Kind: **„Wovon hast du geträumt?“**
-    - <a id="kn-probensaal-kolja-traum"></a>**Abschnitt „Traum“** `traum`
-      - `PRS-kolja-03` **Kolja:** Von Schiffen! Im Hafen liegen Schiffe aus aller Welt.
-      - `PRS-kolja-04` **Kolja:** Beim Tanzen denke ich manchmal auch daran. Dann stolpere ich fast über meine eigenen Füße.
+    - <a id="kn-ballettsaal-kolja-traum"></a>**Abschnitt „Traum“** `traum`
+      - `BAL-kolja-03` **Kolja:** Von Schiffen! Im Hafen liegen Schiffe aus aller Welt.
+      - `BAL-kolja-04` **Kolja:** Beim Tanzen denke ich manchmal auch daran. Dann stolpere ich fast über meine eigenen Füße.
       - Das Kind: **„Pass gut auf dich auf!“**
         - → Ende des Gesprächs
   - Das Kind: **„Bis später!“**
     - → Ende des Gesprächs
 
-<a id="ort-probensaal-sonja"></a>
+<a id="ort-ballettsaal-sonja"></a>
 #### Sonja · Gespräch
 
-_Figur, unten in der Mitte im Bild · Kennung `probensaal.sonja`_
-
-_Zu sehen, wenn das Kind die Melodie „Ouvertüre“ gehört hat._
+_Figur, unten in der Mitte im Bild · Kennung `ballettsaal.sonja`_
 
 - **Das Gespräch beginnt** – Immer: „Hallo“.
-- <a id="kn-probensaal-sonja-hallo"></a>**Abschnitt „Hallo“** `hallo`
-  - `PRS-sonja-01` **Sonja:** Psst, ich übe gerade. Ich bin Sonja und tanze die Clara.
-  - `PRS-sonja-02` **Sonja:** Clara ist das Mädchen, das den Nussknacker geschenkt bekommt.
+- <a id="kn-ballettsaal-sonja-hallo"></a>**Abschnitt „Hallo“** `hallo`
+  - `BAL-sonja-01` **Sonja:** Psst, ich übe gerade. Ich bin Sonja und tanze die Clara.
+  - `BAL-sonja-02` **Sonja:** Clara ist das Mädchen, das den Nussknacker geschenkt bekommt.
   - Das Kind: **„Bist du aufgeregt?“**
-    - <a id="kn-probensaal-sonja-zaehlen"></a>**Abschnitt „Zaehlen“** `zaehlen`
-      - `PRS-sonja-03` **Sonja:** Ein bisschen. Darum zähle ich immer leise mit: eins, zwei, drei.
-      - `PRS-sonja-04` **Sonja:** Wer gut zuhört, verpasst keinen Einsatz.
+    - <a id="kn-ballettsaal-sonja-zaehlen"></a>**Abschnitt „Zaehlen“** `zaehlen`
+      - `BAL-sonja-03` **Sonja:** Ein bisschen. Darum zähle ich immer leise mit: eins, zwei, drei.
+      - `BAL-sonja-04` **Sonja:** Wer gut zuhört, verpasst keinen Einsatz.
       - Das Kind: **„Das merke ich mir!“**
         - → Ende des Gesprächs
   - Das Kind: **„Bis später!“**
     - → Ende des Gesprächs
 
-<a id="ort-probensaal-bank"></a>
+<a id="ort-ballettsaal-bank"></a>
 #### Bank mit Ballettschuhen · Ansehen
 
-_Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `probensaal.bank`_
+_Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `ballettsaal.bank`_
 
 - **Beim ersten Antippen**:
-  - `PRS-bank-01` **Erzählerin:** Auf der Bank liegen Ballettschuhe. Bei einigen ist die Spitze ganz hart.
-  - `PRS-bank-02` **Pip:** Damit tanzen die großen Ballerinas auf den Zehenspitzen!
+  - `BAL-bank-01` **Erzählerin:** Auf der Bank liegen Ballettschuhe. Bei einigen ist die Spitze ganz hart.
+  - `BAL-bank-02` **Pip:** Damit tanzen die großen Ballerinas auf den Zehenspitzen!
   - → Notizbuch: „Spitzenschuhe“ wird eingetragen ([Zusatzwissen](#nb-spitzenschuhe)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `PRS-bank-03` **Erzählerin:** Ein Paar Schuhe ist mit Bändern zusammengeknotet.
-  - `PRS-bank-04` **Pip:** Wie die wohl riechen? Lieber nicht schnuppern.
+  - `BAL-bank-03` **Erzählerin:** Ein Paar Schuhe ist mit Bändern zusammengeknotet.
+  - `BAL-bank-04` **Pip:** Wie die wohl riechen? Lieber nicht schnuppern.
 
-<a id="ort-probensaal-klavier"></a>
+<a id="ort-ballettsaal-korrepetitor"></a>
+#### Pianist · Figur
+
+_Figur, unten rechts im Bild · Kennung `ballettsaal.korrepetitor`_
+
+- **Reihum, 1. Mal:**
+  - `BAL-korrepetitor-01` **Erzählerin:** Der Pianist blättert in seinen Noten. Er wartet auf die nächste Probe.
+- **Reihum, 2. Mal:**
+  - `BAL-korrepetitor-02` **Erzählerin:** Der Pianist lächelt dir zu und legt einen Finger auf die Lippen.
+
+<a id="ort-ballettsaal-klavier"></a>
 #### Klavier · Ansehen
 
-_Rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `probensaal.klavier`_
+_Rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `ballettsaal.klavier`_
 
 - **Beim ersten Antippen**:
-  - `PRS-klavier-01` **Erzählerin:** An diesem Klavier wird geübt, wenn das Orchester Pause hat.
-  - `PRS-klavier-02` **Pip:** Pst, das Klavier macht auch gerade Pause.
+  - `BAL-klavier-01` **Erzählerin:** Im Ballettsaal steht nur ein Klavier. Zu jeder Probe spielt der Pianist darauf die Musik.
+  - `BAL-klavier-02` **Pip:** Pst, das Klavier macht gerade Pause.
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `PRS-klavier-03` **Erzählerin:** Auf dem Notenständer des Klaviers liegt ein Blatt mit Tanzschritten.
-  - `PRS-klavier-04` **Erzählerin:** Eine Taste klemmt ein bisschen.
+  - `BAL-klavier-03` **Erzählerin:** Auf dem Notenständer des Klaviers liegt ein Blatt mit Tanzschritten.
+  - `BAL-klavier-04` **Erzählerin:** Eine Taste klemmt ein bisschen.
 
-<a id="ort-probensaal-nuss"></a>
+<a id="ort-ballettsaal-nuss"></a>
 #### Versteckter Nussknacker
 
-_Rechts im Bild · Kennung `probensaal.nuss`_
+_Rechts im Bild · Kennung `ballettsaal.nuss`_
 
-- **Beim ersten Fund:** Er schenkt das Instrument „Kleine Trommel“; das Notizbuch zeigt dann die Sammlung. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
-  - `PRS-nuss-01` **Erzählerin:** Auf dem Klavier steht ein winziger Nussknacker mit einer kleinen Trommel. Er schenkt sie dir.
-  - `PRS-nuss-02` **Pip:** Im Notizbuch kannst du sie dir anhören. Und jetzt weiter mit den Notenblättern!
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Kolophonium ist ein Harz. Tänzerinnen …“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
+  - `BAL-nuss-01` **Erzählerin:** Auf dem Klavier sitzt ein winziger Nussknacker. Er flüstert: Tänzer reiben ihre Schuhsohlen mit Kolophonium ein, dann rutschen sie nicht.
+  - `BAL-nuss-02` **Pip:** Gut zu wissen! Und jetzt weiter.
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
 
-<a id="leer-probensaal"></a>
+<a id="leer-ballettsaal"></a>
 #### Klick ins Leere in diesem Raum
 
 _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine allgemeine (siehe „Überall gleich“), nie zweimal dieselbe hintereinander. Pip spricht erst, wenn er dabei ist._
 
-- `LEER-PRS-01` **Erzählerin:** Die Papierschneeflocken drehen sich leise an ihren Fäden.
-- `LEER-PRS-02` **Pip:** Im Spiegel sehe ich zwei Pips. Einer reicht eigentlich!
-- `LEER-PRS-03` **Erzählerin:** Es riecht nach Kolophonium, dem Harz für die Geigenbögen.
-- `LEER-PRS-04` **Erzählerin:** Der Boden ist glatt getanzt.
+- `LEER-BAL-01` **Erzählerin:** Die Papierschneeflocken drehen sich leise an ihren Fäden.
+- `LEER-BAL-02` **Pip:** Im Spiegel sehe ich zwei Pips. Einer reicht eigentlich!
+- `LEER-BAL-03` **Erzählerin:** Es riecht nach Kolophonium, dem Harz für die Schuhsohlen.
+- `LEER-BAL-04` **Erzählerin:** Der Boden ist glatt getanzt.
 
-<a id="weiter-probensaal"></a>
+<a id="weiter-ballettsaal"></a>
 #### Wohin jetzt? Pips Hinweis zu diesem Raum
 
 _Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
 
-- `PRS-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
-- `PRS-weiter-02` **Pip:** Ich glaube, es geht im Theater weiter, im Probensaal. _(Stufe 2)_
-- `PRS-weiter-03` **Pip:** Lass uns in den Probensaal gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
+- `BAL-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `BAL-weiter-02` **Pip:** Ich glaube, es geht im Theater weiter, im Ballettsaal. _(Stufe 2)_
+- `BAL-weiter-03` **Pip:** Lass uns in den Ballettsaal gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 <a id="raum-suesswaren_aussen"></a>
 ### Vor dem Süßwarengeschäft (Akt 2)
@@ -1687,7 +1854,7 @@ _In der Mitte im Bild · führt: Süßwarenladen · Randnotiz: große Tippfläch
 
 _Oben rechts im Bild · Kennung `suesswaren_aussen.nuss`_
 
-- **Beim ersten Fund:** Er verrät Zusatzwissen „Marzipan“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Marzipan“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `SWA-nuss-01` **Erzählerin:** Oben auf dem Ladenschild sitzt ein winziger Nussknacker. Er flüstert: Marzipan macht man aus Mandeln und Zucker.
   - `SWA-nuss-02` **Pip:** Lecker! Und jetzt weiter.
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -1856,7 +2023,7 @@ _Oben rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
 
 _Links im Bild · Kennung `suesswaren.nuss`_
 
-- **Beim ersten Fund:** Er gibt den Tipp „Musik beschreiben (Tipp)“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er gibt den Tipp „Musik beschreiben (Tipp)“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `SWL-nuss-01` **Erzählerin:** Zwischen zwei Gläsern steht ein winziger Nussknacker. Sein Tipp: Sag in Gedanken, wie die Musik klingt, schnell oder langsam, laut oder leise.
   - `SWL-nuss-02` **Pip:** Gut zu wissen! Und jetzt weiter.
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -1918,7 +2085,7 @@ _In der Mitte im Bild · führt: Werkstatt · Randnotiz: große Tippfläche aus 
 
 _Rechts im Bild · Kennung `buehnenbau_aussen.nuss`_
 
-- **Beim ersten Fund:** Er verrät Zusatzwissen „Kulissen“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Kulissen“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `BBA-nuss-01` **Erzählerin:** Auf der Laterne sitzt ein winziger Nussknacker. Er flüstert: Im Theater hängen viele Kulissen an Seilen über der Bühne.
   - `BBA-nuss-02` **Pip:** Hoffentlich halten die Seile gut! Und jetzt weiter.
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -2084,28 +2251,29 @@ _Zu sehen, wenn das Stück auf dem dritten Blatt benannt ist._
   - `BBW-stimmung-01` **Bühnenbauer:** Erst müssen die Kulissen in die richtige Reihenfolge. Das probieren wir am Modelltheater aus. _(gesperrt)_
 - **Zuordnen:** Zu jedem Bild gehört eine Beschreibung; das Kind ordnet sie zu (`stimmung`).
   - `BBW-stimmung-02` **Bühnenbauer:** Zu jeder Kulisse gehört eine Musik. Ich zupfe sie dir vor, und du sagst mir, wie sie klingt! _(Frage)_
+  - `BBW-stimmung-03` **Bühnenbauer:** Im Wald zum Beispiel tanzen die Schneeflocken einen Walzer. _(Frage)_
 - **Richtige Zuordnung:**
-  - Karte 1: ![Der verschneite Wald](drehbuch-bilder/karten/k_wald.jpg) Der verschneite Wald → „wirbelnd und leise“. Dazu erklingt „Ouvertüre“ auf dem Instrument „Kontrabass“. `k_wald`
+  - Karte 1: ![Der verschneite Wald](drehbuch-bilder/karten/k_wald.jpg) Der verschneite Wald → „wirbelnd und leise“. Dazu erklingt „Schneeflockenwalzer“ auf dem Instrument „Kontrabass“. `k_wald`
   - Karte 2: ![Das Zuckerschloss](drehbuch-bilder/karten/k_schloss.jpg) Das Zuckerschloss → „zart und geheimnisvoll“. Dazu erklingt „Tanz der Zuckerfee“ auf dem Instrument „Kontrabass“. `k_schloss`
-  - Karte 3: ![Der Festsaal](drehbuch-bilder/karten/k_fest.jpg) Der Festsaal → „festlich und laut“. Dazu erklingt „Marsch“ auf dem Instrument „Kontrabass“. `k_fest`
+  - Karte 3: ![Der Festsaal](drehbuch-bilder/karten/k_fest.jpg) Der Festsaal → „tänzerisch und leicht“. Dazu erklingt „Tanz der Rohrflöten“ auf dem Instrument „Kontrabass“. `k_fest`
   - Karte 4: ![Der Blumengarten](drehbuch-bilder/karten/k_blumen.jpg) Der Blumengarten → „weit und schwingend“. Dazu erklingt „Blumenwalzer“ auf dem Instrument „Kontrabass“. `k_blumen`
 - Bei einer falschen Zuordnung:
-  - `BBW-stimmung-03` **Bühnenbauer:** Hm, hör noch einmal hin. Im Wald wirbelt der Schnee leise, im Festsaal geht es laut zu. _(falsch)_
-  - `BBW-stimmung-04` **Bühnenbauer:** Und im Blumengarten schwingt die Musik im Dreiertakt. _(falsch)_
+  - `BBW-stimmung-04` **Bühnenbauer:** Hm, hör noch einmal hin. Im Wald wirbeln die Schneeflocken leise, im Festsaal hüpft die Musik tänzerisch und leicht. _(falsch)_
+  - `BBW-stimmung-05` **Bühnenbauer:** Im Schloss klingt es zart, und im Blumengarten schwingt ein großer Walzer. _(falsch)_
 - **Gelöst:**
-  - `BBW-stimmung-05` **Bühnenbauer:** Jetzt passt alles zusammen! Die Bühne ist gerettet.
-  - `BBW-stimmung-06` **Bühnenbauer:** Und schau: Hinter der letzten Kulisse klebt ein Stück Notenpapier.
+  - `BBW-stimmung-06` **Bühnenbauer:** Jetzt passt alles zusammen! Die Bühne ist gerettet.
+  - `BBW-stimmung-07` **Bühnenbauer:** Und schau: Hinter der letzten Kulisse klebt ein Stück Notenpapier.
   - _Beim zweiten Stück von Notenblatt 4 (wenn schon „Notenstück aus dem Notenstapel“ in der Tasche liegt), kommt dazu:_
-    - `BBW-stimmung-07` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
-  - _Beim zweiten Stück von Notenblatt 4 (wenn schon „Notenstück aus der Marzipanschachtel“ in der Tasche liegt), kommt dazu:_
     - `BBW-stimmung-08` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
+  - _Beim zweiten Stück von Notenblatt 4 (wenn schon „Notenstück aus der Marzipanschachtel“ in der Tasche liegt), kommt dazu:_
+    - `BBW-stimmung-09` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
   - _Beim dritten und letzten Stück von Notenblatt 4 (wenn schon „Notenstück aus dem Notenstapel“ und „Notenstück aus der Marzipanschachtel“ in der Tasche liegen), kommt dazu:_
-    - `BBW-stimmung-09` **Pip:** Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!
+    - `BBW-stimmung-10` **Pip:** Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!
 - → Das Kind bekommt „Notenstück hinter der Kulisse“. Merkzeichen: Das Bühnenbild steht: Jede Kulisse hat ihre Musik. Danach probt das Orchester mit Bühnenbild.
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `BBW-stimmung-10` **Pip:** Die Kulissen liegen kreuz und quer. _(Stufe 1)_
-  - `BBW-stimmung-11` **Pip:** Zu jeder Kulisse gehört eine Stimmung. Hör genau hin, wie die Musik klingt. _(Stufe 2)_
-  - `BBW-stimmung-12` **Pip:** Im Wald wirbelt es leise, im Schloss klingt es zart, im Festsaal laut, im Blumengarten schwingt ein Walzer. _(Stufe 3)_
+  - `BBW-stimmung-11` **Pip:** Die Kulissen liegen kreuz und quer. _(Stufe 1)_
+  - `BBW-stimmung-12` **Pip:** Zu jeder Kulisse gehört eine Stimmung. Hör genau hin, wie die Musik klingt. _(Stufe 2)_
+  - `BBW-stimmung-13` **Pip:** Im Wald wirbelt es leise, im Schloss klingt es zart, im Festsaal tänzerisch und leicht, im Blumengarten schwingt ein Walzer. _(Stufe 3)_
 
 <a id="ort-buehnenbau-kulissen"></a>
 #### Kulissen · Ansehen
@@ -2126,7 +2294,7 @@ _Zu sehen, wenn das Stück auf dem dritten Blatt noch nicht benannt ist._
 
 _Oben links im Bild · Kennung `buehnenbau.nuss`_
 
-- **Beim ersten Fund:** Er verrät Zusatzwissen „Der Tanz der Schneeflocken“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 12“).
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Der Tanz der Schneeflocken“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 14“).
   - `BBW-nuss-01` **Erzählerin:** Auf der Leiter sitzt ein winziger Nussknacker. Er flüstert: Beim Tanz der Schneeflocken rieselt oft Papierschnee auf die Bühne.
   - `BBW-nuss-02` **Pip:** Papierschnee! Den mag ich lieber als echten. Und jetzt weiter.
 - _Danach: eine der gemeinsamen Antworten aller versteckten Nussknacker ([siehe „Überall gleich“](#nuss-gemeinsam))._
@@ -2221,12 +2389,12 @@ _Auf dem Blatt steht „Marsch“ (den Namen erfährt das Kind erst am Notenpult
 
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
-| **Notenstück aus der Mappe** | [Dirigentenpult (Probensaal)](#ort-probensaal-pult) | Erst wenn der Dirigent das Kind um die nächsten Blätter gebeten hat |
+| **Notenstück aus der Mappe** | [Dirigentenpult (Orchestergraben)](#ort-orchestergraben-pult) | Erst wenn der Dirigent das Kind um die nächsten Blätter gebeten hat |
 | **Notenstück aus der Bonbontüte** | [Klangstäbe (Süßwarenladen)](#ort-suesswaren-ladentisch) | Erst wenn das Kind „Musik beschreiben“ gelesen hat; Bilder ordnen |
 | **Notenstück vom Farbtopf** | – | – |
 
 - Notenpult: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3). Lösung: **Ouvertüre**. Bei „Marsch“ oder „Blumenwalzer“ spielt Tschaikowski die falsche Melodie zum Vergleich vor.
-- Den Namen „Ouvertüre“ erfährt das Kind bei [Orchester (Probensaal)](#ort-probensaal-orchester).
+- Den Namen „Ouvertüre“ erfährt das Kind bei [Orchester (Orchestergraben)](#ort-orchestergraben-orchester).
 - Tschaikowskis Rat zu diesem Blatt (Kennungen): ARB-tsch-07, ARB-tsch-08; ARB-tsch-09, ARB-tsch-10; ARB-tsch-11, ARB-tsch-12; ARB-tsch-13, ARB-tsch-14; ARB-tsch-15, ARB-tsch-16; ARB-tsch-17, ARB-tsch-18.
 
 **Zusammensetzen**
@@ -2251,13 +2419,13 @@ _Auf dem Blatt steht „Ouvertüre“ (den Namen erfährt das Kind erst am Noten
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
 | **Notenstück hinter der Kulisse** | [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung) | Erst wenn die Kulissen im Modelltheater geordnet sind |
-| **Notenstück aus dem Notenstapel** | [Probe mit Bühnenbild (Probensaal)](#ort-probensaal-probe2) | Erst wenn das Kind den Namen „Tanz der Rohrflöten“ kennt und das Kind den Namen „Marsch“ kennt; Frage beantworten |
+| **Notenstück aus dem Notenstapel** | [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2) | Erst wenn das Kind den Namen „Tanz der Rohrflöten“ kennt und das Kind den Namen „Marsch“ kennt; Frage beantworten |
 | **Notenstück aus der Marzipanschachtel** | [Marzipanschachtel (Süßwarenladen)](#ort-suesswaren-schachtel) | Erst wenn das Kind „Das Reich der Süßigkeiten“ gelesen hat; Frage beantworten |
 
 _Die Fundstellen erscheinen erst, wenn das Bühnenbild steht und das Stück auf dem dritten Blatt benannt ist (gesetzt bei [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung), [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3))._
 
 - Notenpult: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4). Lösung: **Tanz der Rohrflöten**. Bei „Ouvertüre“ oder „Blumenwalzer“ spielt Tschaikowski die falsche Melodie zum Vergleich vor.
-- Den Namen „Tanz der Rohrflöten“ erfährt das Kind bei [Flöten (Probensaal)](#ort-probensaal-floeten).
+- Den Namen „Tanz der Rohrflöten“ erfährt das Kind bei [Flöten (Orchestergraben)](#ort-orchestergraben-floeten).
 - Tschaikowskis Rat zu diesem Blatt (Kennungen): ARB-tsch-01, ARB-tsch-02; ARB-tsch-03, ARB-tsch-04; ARB-tsch-05, ARB-tsch-06; ARB-tsch-07, ARB-tsch-08; ARB-tsch-09, ARB-tsch-10; ARB-tsch-11, ARB-tsch-12.
 
 **Zusammensetzen**
@@ -2370,14 +2538,16 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | <a id="nb-mariinski"></a>**Das Mariinski-Theater** | Grundwissen | Das Mariinski-Theater in Sankt Petersburg wurde 1860 eröffnet. Dort wird der Nussknacker zum ersten Mal aufgeführt, ein Ballett in zwei Akten mit Musik von Tschaikowski. Ein Ballett ist eine Geschichte, die getanzt wird, zur Musik eines Orchesters. | [Plakat (Vor dem Mariinski-Theater)](#ort-theater_aussen-plakat) |
 | <a id="nb-auftrag"></a>**Der Auftrag für den Nussknacker** | Grundwissen | Der Leiter der kaiserlichen Theater in Sankt Petersburg bat Tschaikowski um das Ballett Der Nussknacker. 1891 begann Tschaikowski mit der Musik. Das Ballett wird im Mariinski-Theater aufgeführt. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
 | <a id="nb-garderobe"></a>**Die Garderobe** | Zusatzwissen | Im Theater geben die Gäste ihre Mäntel an der Garderobe ab. So müssen sie die dicken Wintersachen nicht mit auf ihren Platz nehmen. | [Garderobe (Foyer des Theaters)](#ort-foyer-garderobe) |
-| <a id="nb-spitzenschuhe"></a>**Spitzenschuhe** | Zusatzwissen | Ballerinas tanzen auf den Zehenspitzen. Dafür ist die Spitze ihrer Schuhe innen hart: Sie besteht aus Schichten von Stoff, Papier und Leim. | [Bank mit Ballettschuhen (Probensaal)](#ort-probensaal-bank) |
+| <a id="nb-spitzenschuhe"></a>**Spitzenschuhe** | Zusatzwissen | Ballerinas tanzen auf den Zehenspitzen. Dafür ist die Spitze ihrer Schuhe innen hart: Sie besteht aus Schichten von Stoff, Papier und Leim. | [Bank mit Ballettschuhen (Ballettsaal)](#ort-ballettsaal-bank) |
 | <a id="nb-buehne"></a>**Hinter der Bühne** | Zusatzwissen | Hinter der Bühne arbeiten viele Menschen, die das Publikum nie sieht, zum Beispiel Bühnenbauer und Menschen für Licht und Kostüme. | [Schmale Tür (Foyer des Theaters)](#ort-foyer-buehne) |
-| <a id="nb-orchestergraben"></a>**Der Orchestergraben** | Zusatzwissen | Das Orchester sitzt im Theater nicht auf der Bühne, sondern in einem tiefer liegenden Raum davor, dem Orchestergraben. | [Blaue Tür (Foyer des Theaters)](#ort-foyer-zuschauerraum) |
-| <a id="nb-beschreiben"></a>**Musik beschreiben** | Grundwissen | Musik beschreibt man mit drei Wortpaaren: schnell oder langsam, laut oder leise, hoch oder tief. | [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt); [Dirigent (Probensaal)](#ort-probensaal-dirigent) |
-| <a id="nb-ouverture"></a>**Die Ouvertüre** | Grundwissen | Die Ouvertüre ist das Stück ganz am Anfang des Balletts, bevor der Vorhang aufgeht. Sie klingt hell und leicht, denn die tiefsten Streicher, die Celli und die Kontrabässe, haben Pause. | [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt) |
+| <a id="nb-orchestergraben"></a>**Der Orchestergraben** | Zusatzwissen | Das Orchester sitzt im Theater nicht auf der Bühne, sondern in einem tiefer liegenden Raum davor, dem Orchestergraben. | [Rand der Bühne (Orchestergraben)](#ort-orchestergraben-buehnenkante) |
+| <a id="nb-beschreiben"></a>**Musik beschreiben** | Grundwissen | Musik beschreibt man mit drei Wortpaaren: schnell oder langsam, laut oder leise, hoch oder tief. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
+| <a id="nb-ouverture"></a>**Die Ouvertüre** | Grundwissen | Die Ouvertüre ist das Stück ganz am Anfang des Balletts, bevor der Vorhang aufgeht. Sie klingt hell und leicht, denn die tiefsten Streicher, die Celli und die Kontrabässe, haben Pause. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt) |
 | <a id="nb-marzipan"></a>**Marzipan** | Zusatzwissen | Marzipan macht man aus gemahlenen Mandeln und Zucker. Man kann es formen und bemalen wie Knete. | [Versteckter Nussknacker (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-nuss) |
 | <a id="nb-tipp_beschreiben"></a>**Musik beschreiben (Tipp)** | Tipp | Ein Nussknacker im Süßwarenladen hat verraten: Sag in Gedanken, was du hörst, schnell oder langsam, laut oder leise, hoch oder tief. | [Versteckter Nussknacker (Süßwarenladen)](#ort-suesswaren-nuss) |
 | <a id="nb-kulissen"></a>**Kulissen** | Zusatzwissen | Im Theater hängen viele Kulissen an Seilen über der Bühne. So kann man sie schnell herablassen und wieder hochziehen. | [Versteckter Nussknacker (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-nuss) |
+| <a id="nb-kolophonium"></a>**Kolophonium ist ein Harz. Tänzerinnen …** | Zusatzwissen | Kolophonium ist ein Harz. Tänzerinnen und Tänzer reiben ihre Schuhsohlen damit ein, dann rutschen sie auf dem glatten Boden nicht. | [Versteckter Nussknacker (Ballettsaal)](#ort-ballettsaal-nuss) |
+| <a id="nb-raenge"></a>**Im Zuschauerraum liegen die Plätze …** | Zusatzwissen | Im Zuschauerraum liegen die Plätze in mehreren Rängen übereinander, damit alle Gäste gut auf die Bühne sehen. | [Versteckter Nussknacker (Zuschauerraum)](#ort-zuschauerraum-nuss) |
 | <a id="nb-schneeflocken"></a>**Der Tanz der Schneeflocken** | Zusatzwissen | In vielen Aufführungen rieselt beim Tanz der Schneeflocken Schnee aus Papier auf die Bühne. | [Versteckter Nussknacker (Werkstatt des Bühnenbauers)](#ort-buehnenbau-nuss) |
 | <a id="nb-striezelmarkt"></a>**Der Dresdner Striezelmarkt** | Zusatzwissen | Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt. | [Versteckter Nussknacker (Weihnachtsmarkt)](#ort-markt-nuss) |
 | <a id="nb-spieluhr"></a>**Wie eine Spieluhr funktioniert** | Zusatzwissen | In einer Spieluhr dreht sich eine Walze mit kleinen Stiften. Die Stifte zupfen die dünnen Metallzinken eines Kamms, und so entsteht die Melodie. | [Versteckter Nussknacker (Theaterbüro)](#ort-buero-nuss) |
@@ -2436,18 +2606,26 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 <a id="nb-mel-ouverture"></a>
 #### Ouvertüre
 
-- Im Notizbuch zuerst als „Eine Melodie aus dem Probensaal“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/4.
+- Im Notizbuch zuerst als „Eine Melodie aus dem Orchestergraben“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/4.
 - **Noten:** b′ (Viertel) · es″ (Viertel) · c″ (Achtel) · g″ (Achtel) · f″ (Achtel) · b′ (Achtel) · es″ (Achtel) · d″ (Achtel) · c″ (Achtel) · b′ (Achtel) · d″ (Viertel) · c″ (Viertel) · b′ (Viertel) · es″ (Viertel) · c″ (Achtel) · g″ (Achtel) · f″ (Achtel) · b″ (Achtel) · g″ (Achtel) · f″ (Achtel) · es″ (Achtel) · d″ (Achtel) · c″ (Achtel) · d″ (Achtel) · b′ (Viertel)  `bb4:2 eb5:2 c5:1 g5:1 f5:1 bb4:1 eb5:1 d5:1 c5:1 bb4:1 d5:2 c5:2 bb4:2 eb5:2 c5:1 g5:1 f5:1 bb5:1 g5:1 f5:1 eb5:1 d5:1 c5:1 d5:1 bb4:2`
 - _**Klänge:** Orchesterfassung (ouverture-orchester-1-32.mp3), Klavierfassung (ouverture-klavier-1-32.mp3), gesummte Fassung (ouverture-summen-1-32.mp3), Streicherfassung (ouverture-streicher-1-32.mp3)_
-- Zu hören: [Orchester (Probensaal)](#ort-probensaal-orchester). Den Namen erfährt das Kind: [Orchester (Probensaal)](#ort-probensaal-orchester).
+- Zu hören: [Orchester (Orchestergraben)](#ort-orchestergraben-orchester). Den Namen erfährt das Kind: [Orchester (Orchestergraben)](#ort-orchestergraben-orchester).
+- _Ohne Notenblatt: Diese Melodie gehört zu keinem Blatt; sie erklingt nur, wenn jemand sie vorspielt, und ist nicht zu summen._
+
+<a id="nb-mel-schneeflocken"></a>
+#### Schneeflockenwalzer
+
+- Im Notizbuch zuerst als „Eine Melodie aus der Werkstatt des Bühnenbauers“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/2.
+- **Noten:** g″ (Viertel) · g″ (Achtel) · e″ (Achtel) · g″ (punktierte Halbe) · fis″ (Achtel) · cis″ (Achtel) · fis″ (punktierte Halbe) · e″ (Achtel) · c″ (Achtel) · e″ (punktierte Halbe) · e″ (Achtel) · h′ (Achtel) · e″ (punktierte Halbe) · c″ (Achtel) · ais′ (Achtel) · c″ (punktierte Halbe) · h′ (Achtel) · g′ (Achtel) · h′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · g′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · g′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · g′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · g′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · h′ (12 Achtel)  `g5:2 g5:1 e5:1 g5:6 f#5:1 c#5:1 f#5:6 e5:1 c5:1 e5:6 e5:1 b4:1 e5:6 c5:1 a#4:1 c5:6 b4:1 g4:1 b4:6 g4:1 e4:1 g4:6 g4:1 e4:1 g4:6 g4:1 e4:1 g4:6 g4:1 e4:1 g4:6 g4:1 e4:1 b4:12`
+- Zu hören: –. Den Namen erfährt das Kind: –.
 
 <a id="nb-mel-rohrfloeten"></a>
 #### Tanz der Rohrflöten
 
-- Im Notizbuch zuerst als „Eine Melodie aus dem Probensaal“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/2.
+- Im Notizbuch zuerst als „Eine Melodie aus dem Orchestergraben“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/2.
 - **Noten:** d′ (Achtel) · cis′ (Achtel) · d′ (Achtel) · cis′ (Achtel) · d′ (Viertel) · cis′ (Viertel) · e′ (Viertel) · d′ (Viertel) · fis″ (Halbe) · g″ (Achtel) · fis″ (Achtel) · g″ (Achtel) · fis″ (Achtel) · e″ (Achtel) · d″ (Achtel) · a′ (Achtel) · fis′ (Achtel) · d′ (Halbe) · cis″ (Halbe)  `d4:1 c#4:1 d4:1 c#4:1 d4:2 c#4:2 e4:2 d4:2 f#5:4 g5:1 f#5:1 g5:1 f#5:1 e5:1 d5:1 a4:1 f#4:1 d4:4 c#5:4`
 - _**Klänge:** Orchesterfassung (rohrfloeten-orchester-1-18.mp3), Klavierfassung (rohrfloeten-klavier-1-18.mp3), gesummte Fassung (rohrfloeten-summen-3-18.mp3), Flötenfassung (rohrfloeten-floeten-3-18.mp3)_
-- Zu hören: [Flöten (Probensaal)](#ort-probensaal-floeten). Den Namen erfährt das Kind: [Flöten (Probensaal)](#ort-probensaal-floeten).
+- Zu hören: [Flöten (Orchestergraben)](#ort-orchestergraben-floeten). Den Namen erfährt das Kind: [Flöten (Orchestergraben)](#ort-orchestergraben-floeten).
 
 <a id="nb-instrumente"></a>
 ### Instrumente
@@ -2458,7 +2636,7 @@ Melodieinstrumente schenken Menschen (nach einem Gespräch oder einer Hilfe), Sc
 | --- | --- | --- | --- |
 | **Triangel** | Schlagwerk zum Mittippen | Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang. | [Versteckter Nussknacker (Foyer des Theaters)](#ort-foyer-nuss) |
 | **Tamburin** | Schlagwerk zum Mittippen | Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf. | [Versteckter Nussknacker (Vor dem Buchladen)](#ort-buchladen_aussen-nuss) |
-| **Kleine Trommel** | Schlagwerk zum Mittippen | Die kleine Trommel hat zwei Felle. Unten liegen Drahtsaiten, die beim Schlagen mitrasseln. Darum klingt sie hell und knackig. | [Versteckter Nussknacker (Probensaal)](#ort-probensaal-nuss) |
+| **Kleine Trommel** | Schlagwerk zum Mittippen | Die kleine Trommel hat zwei Felle. Unten liegen Drahtsaiten, die beim Schlagen mitrasseln. Darum klingt sie hell und knackig. | [Versteckter Nussknacker (Orchestergraben)](#ort-orchestergraben-nuss) |
 | **Glockenspiel** | Melodieinstrument; Schlagwerk; Tonraum c″ bis c′′′′; klingt eine Oktave höher als notiert | Das Glockenspiel hat Metallplatten in einer Reihe. Man schlägt sie mit kleinen Schlägeln an. Lange Platten klingen tief, kurze hoch. | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) |
 | **Kontrabass** | Melodieinstrument; Streicher; Tonraum E, bis c′; klingt zwei Oktaven tiefer als notiert; groß (passt nicht in die Tasche, spielt trotzdem im Notizbuch) | Der Kontrabass ist das größte Streichinstrument im Orchester. Er ist etwa so groß wie ein Erwachsener und klingt sehr tief. | [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) |
 | **Querflöte** | Melodieinstrument; Holzbläser; Tonraum c′ bis c′′′′; klingt wie notiert | Die Querflöte hält man quer vor den Mund und bläst über ein Loch, wie über den Rand einer Flasche. Sie ist heute meist aus Metall, gehört aber zu den Holzbläsern. Sie klingt hell und weich. | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) |
@@ -2532,7 +2710,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt3_a"></a>
 ### 📄 Notenstück aus der Mappe
 
-- Woher: [Dirigentenpult (Probensaal)](#ort-probensaal-pult). Gebraucht für: [Zusammensetzen](#kombi).
+- Woher: [Dirigentenpult (Orchestergraben)](#ort-orchestergraben-pult). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt3_a-01` **Erzählerin:** Ein Notenstück aus der Mappe des Dirigenten. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.
   - _**Noten:** Takt 1 bis 2: b′ · es″ · c″ · g″ · f″ · b′; mit Notenschlüssel und Taktangabe 2/4; Risskante rechts._
@@ -2574,7 +2752,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt4_b"></a>
 ### 📃 Notenstück aus dem Notenstapel
 
-- Woher: [Probe mit Bühnenbild (Probensaal)](#ort-probensaal-probe2). Gebraucht für: [Zusammensetzen](#kombi).
+- Woher: [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt4_b-01` **Erzählerin:** Ein Notenstück aus dem Stapel des Dirigenten. An beiden Seiten ist es abgerissen.
   - _**Noten:** Takt 2 bis 3: e′ · d′ · fis″ · g″ · fis″ · g″ · fis″ · e″ · d″ · a′ · fis′; Risskante links und rechts._
@@ -2668,9 +2846,9 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 
 | Merkzeichen | Bedeutung | Gesetzt bei | Abgefragt bei |
 | --- | --- | --- | --- |
-| `akt1_ende` | Akt 1 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe; „Ankunft und Auftrag“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Rundbogentür (Foyer des Theaters)](#ort-foyer-probensaal); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
-| `akt2_ende` | Akt 2 ist abgeschlossen (Tschaikowski hat sich bedankt; „Durch den Schnee ins Süßigkeitenreich“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte) |
-| `auftrag2` | Der Dirigent hat das Kind gebeten, Tschaikowski noch zwei Blätter zu bringen (Auslöser für Blatt 3 und 4). | [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt); [Orchester (Probensaal)](#ort-probensaal-orchester); [Dirigent (Probensaal)](#ort-probensaal-dirigent); [Dirigentenpult (Probensaal)](#ort-probensaal-pult); [Tür zum Süßwarenladen (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-tuer); [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin); [Tor der Werkstatt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-tor); [Karte, Station Süßwarengeschäft](#karte); [Karte, Station Werkstatt des Bühnenbauers](#karte) |
+| `akt1_ende` | Akt 1 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe; „Ankunft und Auftrag“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Blaue Tür (Foyer des Theaters)](#ort-foyer-zuschauerraum); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
+| `akt2_ende` | Akt 2 ist abgeschlossen (Tschaikowski hat sich bedankt; „Durch den Schnee ins Süßigkeitenreich“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Zuschauerraum (Raumbild)](#raum-zuschauerraum); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte) |
+| `auftrag2` | Der Dirigent hat das Kind gebeten, Tschaikowski noch zwei Blätter zu bringen (Auslöser für Blatt 3 und 4). | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt) | [Rundbogentür (Foyer des Theaters)](#ort-foyer-ballettsaal); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Orchestergraben (Raumbild)](#raum-orchestergraben); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent); [Dirigentenpult (Orchestergraben)](#ort-orchestergraben-pult); [Tür zum Süßwarenladen (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-tuer); [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin); [Tor der Werkstatt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-tor); [Karte, Station Süßwarengeschäft](#karte); [Karte, Station Werkstatt des Bühnenbauers](#karte) |
 | `b_gruss` | Der Buchhändler hat das Kind schon begrüßt (danach beginnt das Gespräch anders). | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
 | `blatt_ganz` | Das erste Notenblatt ist aus seinen Stücken zusammengesetzt. | [Zusammensetzen](#kombi) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) |
 | `blatt_geklaut` | Das Kind weiß, dass die Notenblätter verschwunden sind. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
@@ -2680,16 +2858,16 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `blatt2_suche` | Tschaikowski hat das Kind losgeschickt, das zweite Blatt zu suchen (Auslöser). Erst jetzt erscheinen die Fundstellen dieses Blatts. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Loses Plakat (Vor dem Mariinski-Theater)](#ort-theater_aussen-plakat2); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Fotoalbum (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-album); [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler); [Buch am Fenster (Buchladen)](#ort-buchladen-buch) |
 | `blatt3_benannt` | Am Notenpult ist das Stück des dritten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4); [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin); [Marzipanschachtel (Süßwarenladen)](#ort-suesswaren-schachtel); [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer); [Modelltheater (Werkstatt des Bühnenbauers)](#ort-buehnenbau-modell_ordnen); [Modelltheater (Werkstatt des Bühnenbauers)](#ort-buehnenbau-modell); [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung); [Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-kulissen); [Notizbuch, offene Frage](#nb-fragen) |
 | `blatt3_ganz` | Das dritte Notenblatt ist aus seinen Stücken zusammengesetzt. | [Zusammensetzen](#kombi) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3) |
-| `blatt4_benannt` | Am Notenpult ist das Stück des vierten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Flöten (Probensaal)](#ort-probensaal-floeten); [Notizbuch, offene Frage](#nb-fragen) |
+| `blatt4_benannt` | Am Notenpult ist das Stück des vierten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Orchestergraben (Raumbild)](#raum-orchestergraben); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [Notizbuch, offene Frage](#nb-fragen) |
 | `blatt4_ganz` | Das vierte Notenblatt ist aus seinen Stücken zusammengesetzt. | [Zusammensetzen](#kombi) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4) |
-| `buehnenbild_steht` | Das Bühnenbild steht: Jede Kulisse hat ihre Musik. Danach probt das Orchester mit Bühnenbild. | [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Flöten (Probensaal)](#ort-probensaal-floeten); [Orchester (Probensaal)](#ort-probensaal-orchester); [Probe mit Bühnenbild (Probensaal)](#ort-probensaal-probe2); [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) |
-| `hat_gehoert` | Das Kind hat mindestens eine Melodie gehört. | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [Spieluhr (Theaterbüro)](#ort-buero-spieluhr); [Musikdose (Buchladen)](#ort-buchladen-musikdose); [Orchester (Probensaal)](#ort-probensaal-orchester); [Flöten (Probensaal)](#ort-probensaal-floeten) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
+| `buehnenbild_steht` | Das Bühnenbild steht: Jede Kulisse hat ihre Musik. Danach probt das Orchester mit Bühnenbild. | [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Zuschauerraum (Raumbild)](#raum-zuschauerraum); [Vorhang (Zuschauerraum)](#ort-zuschauerraum-vorhang); [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2); [Orchestergraben (Raumbild)](#raum-orchestergraben); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) |
+| `hat_gehoert` | Das Kind hat mindestens eine Melodie gehört. | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [Spieluhr (Theaterbüro)](#ort-buero-spieluhr); [Musikdose (Buchladen)](#ort-buchladen-musikdose); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
 | `hat_karte` | Das Kind hat den Stadtplan; draußen öffnet sich damit die Stadtkarte. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang); [Zurück in die Stadt (Vor dem Mariinski-Theater)](#ort-theater_aussen-strasse); [Wegweiser (Weihnachtsmarkt)](#ort-markt-wegweiser); [Zurück in die Stadt (Vor dem Buchladen)](#ort-buchladen_aussen-strasse); [Zurück in die Stadt (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-strasse); [Zurück in die Stadt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-strasse) |
 | `kennt_ballett` | Das Kind weiß, dass „Der Nussknacker“ ein Ballett ist. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
 | `kennt_tsch` | Das Kind kennt Tschaikowski: Er ist der Komponist und bittet um Hilfe. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
 | `kulissen_geordnet` | Die Kulissen im Modelltheater stehen in der Reihenfolge der Geschichte. | [Modelltheater (Werkstatt des Bühnenbauers)](#ort-buehnenbau-modell_ordnen) | [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung) |
 | `nb_da` | Das Notizbuch ist da (Pip hat es überreicht). | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
-| `pip_da` | Pip ist dabei: Die Anfangsszene ist vorbei. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang); [Eingangstür (Foyer des Theaters)](#ort-foyer-eingangstuer); [Garderobe (Foyer des Theaters)](#ort-foyer-garderobe); [Hausplan (Foyer des Theaters)](#ort-foyer-hausplan); [Tür zum Büro (Foyer des Theaters)](#ort-foyer-buerotuer); [Rundbogentür (Foyer des Theaters)](#ort-foyer-probensaal); [Schmale Tür (Foyer des Theaters)](#ort-foyer-buehne); [Versteckter Nussknacker (Foyer des Theaters)](#ort-foyer-nuss); [Blaue Tür (Foyer des Theaters)](#ort-foyer-zuschauerraum) |
+| `pip_da` | Pip ist dabei: Die Anfangsszene ist vorbei. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang); [Eingangstür (Foyer des Theaters)](#ort-foyer-eingangstuer); [Garderobe (Foyer des Theaters)](#ort-foyer-garderobe); [Hausplan (Foyer des Theaters)](#ort-foyer-hausplan); [Tür zum Büro (Foyer des Theaters)](#ort-foyer-buerotuer); [Rundbogentür (Foyer des Theaters)](#ort-foyer-ballettsaal); [Schmale Tür (Foyer des Theaters)](#ort-foyer-buehne); [Versteckter Nussknacker (Foyer des Theaters)](#ort-foyer-nuss); [Blaue Tür (Foyer des Theaters)](#ort-foyer-zuschauerraum) |
 | `staebe_geordnet` | Die Klangstäbe des Glockenspiels liegen von tief nach hoch (Rätsel am Ladentisch gelöst). | [Klangstäbe (Süßwarenladen)](#ort-suesswaren-ladentisch) | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) |
 | `t_gruss` | Tschaikowski hat das Kind im Arbeitszimmer schon begrüßt (danach beginnt das Gespräch mit „Da bist du ja wieder“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
 | `tasche_erklaert` | Pip hat beim ersten Fund erklärt, wie Tasche und Hand funktionieren (nur einmal im Spiel). | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand); [Papierkorb (Theaterbüro)](#ort-buero-papierkorb) | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand); [Papierkorb (Theaterbüro)](#ort-buero-papierkorb) |
@@ -2705,8 +2883,8 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `abgelegt:buehnenbau_aussen.tor` | Der Gegenstand ist an „Tor der Werkstatt“ abgegeben und bleibt dort. | [Tor der Werkstatt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-tor) | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) |
 | `abgelegt:buero.tuer` | Der Gegenstand ist an „Tür“ abgegeben und bleibt dort. | [Tür (Theaterbüro)](#ort-buero-tuer) | – |
 | `gehoert:marsch` | Die Melodie „Marsch“ wurde gehört (sie steht im Notizbuch). | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel) | – |
-| `gehoert:ouverture` | Die Melodie „Ouvertüre“ wurde gehört (sie steht im Notizbuch). | [Orchester (Probensaal)](#ort-probensaal-orchester) | [Orchester (Probensaal)](#ort-probensaal-orchester); [Warja (Probensaal)](#ort-probensaal-warja); [Kolja (Probensaal)](#ort-probensaal-kolja); [Sonja (Probensaal)](#ort-probensaal-sonja) |
-| `gehoert:rohrfloeten` | Die Melodie „Tanz der Rohrflöten“ wurde gehört (sie steht im Notizbuch). | [Flöten (Probensaal)](#ort-probensaal-floeten) | [Flöten (Probensaal)](#ort-probensaal-floeten) |
+| `gehoert:ouverture` | Die Melodie „Ouvertüre“ wurde gehört (sie steht im Notizbuch). | [Orchester (Orchestergraben)](#ort-orchestergraben-orchester) | [Orchester (Orchestergraben)](#ort-orchestergraben-orchester) |
+| `gehoert:rohrfloeten` | Die Melodie „Tanz der Rohrflöten“ wurde gehört (sie steht im Notizbuch). | [Flöten (Orchestergraben)](#ort-orchestergraben-floeten) | [Flöten (Orchestergraben)](#ort-orchestergraben-floeten) |
 | `gehoert:walzer` | Die Melodie „Blumenwalzer“ wurde gehört (sie steht im Notizbuch). | [Spieluhr (Theaterbüro)](#ort-buero-spieluhr) | – |
 | `gehoert:zuckerfee` | Die Melodie „Tanz der Zuckerfee“ wurde gehört (sie steht im Notizbuch). | [Musikdose (Buchladen)](#ort-buchladen-musikdose) | – |
 | `geklaert:jahr1892` | Das Rätsel zu „Das Jahr 1892“ ist gelöst; Erinnerungen ans Notizbuch dazu hören auf. | [Schublade (Theaterbüro)](#ort-buero-schublade) | [Notizbuch, offene Frage](#nb-fragen) |
@@ -2715,7 +2893,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gelernt:anfang` | „Worum es geht“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
 | `gelernt:auftrag` | „Der Auftrag für den Nussknacker“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | – |
 | `gelernt:ballett` | „Vom Märchen zum Ballett“ ist gelesen und steht im Notizbuch. | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
-| `gelernt:beschreiben` | „Musik beschreiben“ ist gelesen und steht im Notizbuch. | [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt); [Dirigent (Probensaal)](#ort-probensaal-dirigent) | [Klangstäbe (Süßwarenladen)](#ort-suesswaren-ladentisch); [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) |
+| `gelernt:beschreiben` | „Musik beschreiben“ ist gelesen und steht im Notizbuch. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) | [Klangstäbe (Süßwarenladen)](#ort-suesswaren-ladentisch); [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) |
 | `gelernt:blatt1` | „Das erste Notenblatt“ ist gelesen und steht im Notizbuch. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) | – |
 | `gelernt:blatt2` | „Das zweite Notenblatt“ ist gelesen und steht im Notizbuch. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2) | – |
 | `gelernt:blatt3` | „Das dritte Notenblatt“ ist gelesen und steht im Notizbuch. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3) | – |
@@ -2728,15 +2906,17 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gelernt:hoffmann` | „Hoffmanns Märchen“ ist gelesen und steht im Notizbuch. | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
 | `gelernt:hoffmann_vielseitig` | „Hoffmann war vielseitig“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Buchladen)](#ort-buchladen-nuss) | – |
 | `gelernt:jahr1892` | „Das Jahr 1892“ ist gelesen und steht im Notizbuch. | [Kalender (Theaterbüro)](#ort-buero-kalender) | [Notizbuch, offene Frage](#nb-fragen) |
+| `gelernt:kolophonium` | „Kolophonium ist ein Harz. Tänzerinnen …“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Ballettsaal)](#ort-ballettsaal-nuss) | – |
 | `gelernt:kulissen` | „Kulissen“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-nuss) | – |
 | `gelernt:lebenslauf` | „Tschaikowskis Lebenslauf“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Fotoalbum (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-album) |
 | `gelernt:mariinski` | „Das Mariinski-Theater“ ist gelesen und steht im Notizbuch. | [Plakat (Vor dem Mariinski-Theater)](#ort-theater_aussen-plakat) | – |
 | `gelernt:marzipan` | „Marzipan“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-nuss) | – |
-| `gelernt:orchestergraben` | „Der Orchestergraben“ ist gelesen und steht im Notizbuch. | [Blaue Tür (Foyer des Theaters)](#ort-foyer-zuschauerraum) | – |
-| `gelernt:ouverture` | „Die Ouvertüre“ ist gelesen und steht im Notizbuch. | [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt) | – |
+| `gelernt:orchestergraben` | „Der Orchestergraben“ ist gelesen und steht im Notizbuch. | [Rand der Bühne (Orchestergraben)](#ort-orchestergraben-buehnenkante) | – |
+| `gelernt:ouverture` | „Die Ouvertüre“ ist gelesen und steht im Notizbuch. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt) | – |
+| `gelernt:raenge` | „Im Zuschauerraum liegen die Plätze …“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Zuschauerraum)](#ort-zuschauerraum-nuss) | – |
 | `gelernt:schneeflocken` | „Der Tanz der Schneeflocken“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Werkstatt des Bühnenbauers)](#ort-buehnenbau-nuss) | – |
 | `gelernt:spieluhr` | „Wie eine Spieluhr funktioniert“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Theaterbüro)](#ort-buero-nuss) | – |
-| `gelernt:spitzenschuhe` | „Spitzenschuhe“ ist gelesen und steht im Notizbuch. | [Bank mit Ballettschuhen (Probensaal)](#ort-probensaal-bank) | – |
+| `gelernt:spitzenschuhe` | „Spitzenschuhe“ ist gelesen und steht im Notizbuch. | [Bank mit Ballettschuhen (Ballettsaal)](#ort-ballettsaal-bank) | – |
 | `gelernt:striezelmarkt` | „Der Dresdner Striezelmarkt“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Weihnachtsmarkt)](#ort-markt-nuss) | – |
 | `gelernt:suessigkeiten` | „Das Reich der Süßigkeiten“ ist gelesen und steht im Notizbuch. | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) | [Marzipanschachtel (Süßwarenladen)](#ort-suesswaren-schachtel) |
 | `gelernt:tipp_beschreiben` | „Musik beschreiben (Tipp)“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Süßwarenladen)](#ort-suesswaren-nuss) | – |
@@ -2746,16 +2926,17 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gelernt:zar` | „Der Zar“ ist gelesen und steht im Notizbuch. | [Gemälde (Theaterbüro)](#ort-buero-bild) | – |
 | `instrument:floete` | Das Instrument „Querflöte“ ist in der Sammlung. | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) |
 | `instrument:glockenspiel` | Das Instrument „Glockenspiel“ ist in der Sammlung. | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) |
-| `instrument:kleinetrommel` | Das Instrument „Kleine Trommel“ ist in der Sammlung. | [Versteckter Nussknacker (Probensaal)](#ort-probensaal-nuss) | – |
+| `instrument:kleinetrommel` | Das Instrument „Kleine Trommel“ ist in der Sammlung. | [Versteckter Nussknacker (Orchestergraben)](#ort-orchestergraben-nuss) | – |
 | `instrument:kontrabass` | Das Instrument „Kontrabass“ ist in der Sammlung. | [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) | [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) |
 | `instrument:tamburin` | Das Instrument „Tamburin“ ist in der Sammlung. | [Versteckter Nussknacker (Vor dem Buchladen)](#ort-buchladen_aussen-nuss) | – |
 | `instrument:triangel` | Das Instrument „Triangel“ ist in der Sammlung. | [Versteckter Nussknacker (Foyer des Theaters)](#ort-foyer-nuss) | – |
-| `kennt:marsch` | Das Kind kennt den Namen der Melodie „Marsch“. | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Probe mit Bühnenbild (Probensaal)](#ort-probensaal-probe2) |
-| `kennt:ouverture` | Das Kind kennt den Namen der Melodie „Ouvertüre“. | [Orchester (Probensaal)](#ort-probensaal-orchester) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt) |
-| `kennt:rohrfloeten` | Das Kind kennt den Namen der Melodie „Tanz der Rohrflöten“. | [Flöten (Probensaal)](#ort-probensaal-floeten) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Probe mit Bühnenbild (Probensaal)](#ort-probensaal-probe2) |
+| `kennt:marsch` | Das Kind kennt den Namen der Melodie „Marsch“. | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2) |
+| `kennt:ouverture` | Das Kind kennt den Namen der Melodie „Ouvertüre“. | [Orchester (Orchestergraben)](#ort-orchestergraben-orchester) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt) |
+| `kennt:rohrfloeten` | Das Kind kennt den Namen der Melodie „Tanz der Rohrflöten“. | [Flöten (Orchestergraben)](#ort-orchestergraben-floeten) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2) |
 | `kennt:walzer` | Das Kind kennt den Namen der Melodie „Blumenwalzer“. | [Spieluhr (Theaterbüro)](#ort-buero-spieluhr) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier) |
 | `kennt:zuckerfee` | Das Kind kennt den Namen der Melodie „Tanz der Zuckerfee“. | [Musikdose (Buchladen)](#ort-buchladen-musikdose) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
 | `nuss:arbeitszimmer` | Der versteckte Nussknacker in „Tschaikowskis Arbeitszimmer“ ist gefunden. | [Versteckter Nussknacker (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-nuss) | – |
+| `nuss:ballettsaal` | Der versteckte Nussknacker in „Ballettsaal“ ist gefunden. | [Versteckter Nussknacker (Ballettsaal)](#ort-ballettsaal-nuss) | – |
 | `nuss:buchladen` | Der versteckte Nussknacker in „Buchladen“ ist gefunden. | [Versteckter Nussknacker (Buchladen)](#ort-buchladen-nuss) | – |
 | `nuss:buchladen_aussen` | Der versteckte Nussknacker in „Vor dem Buchladen“ ist gefunden. | [Versteckter Nussknacker (Vor dem Buchladen)](#ort-buchladen_aussen-nuss) | – |
 | `nuss:buehnenbau` | Der versteckte Nussknacker in „Werkstatt des Bühnenbauers“ ist gefunden. | [Versteckter Nussknacker (Werkstatt des Bühnenbauers)](#ort-buehnenbau-nuss) | – |
@@ -2763,10 +2944,11 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `nuss:buero` | Der versteckte Nussknacker in „Theaterbüro“ ist gefunden. | [Versteckter Nussknacker (Theaterbüro)](#ort-buero-nuss) | – |
 | `nuss:foyer` | Der versteckte Nussknacker in „Foyer des Theaters“ ist gefunden. | [Versteckter Nussknacker (Foyer des Theaters)](#ort-foyer-nuss) | – |
 | `nuss:markt` | Der versteckte Nussknacker in „Weihnachtsmarkt“ ist gefunden. | [Versteckter Nussknacker (Weihnachtsmarkt)](#ort-markt-nuss) | – |
-| `nuss:probensaal` | Der versteckte Nussknacker in „Probensaal“ ist gefunden. | [Versteckter Nussknacker (Probensaal)](#ort-probensaal-nuss) | – |
+| `nuss:orchestergraben` | Der versteckte Nussknacker in „Orchestergraben“ ist gefunden. | [Versteckter Nussknacker (Orchestergraben)](#ort-orchestergraben-nuss) | – |
 | `nuss:suesswaren` | Der versteckte Nussknacker in „Süßwarenladen“ ist gefunden. | [Versteckter Nussknacker (Süßwarenladen)](#ort-suesswaren-nuss) | – |
 | `nuss:suesswaren_aussen` | Der versteckte Nussknacker in „Vor dem Süßwarengeschäft“ ist gefunden. | [Versteckter Nussknacker (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-nuss) | – |
 | `nuss:theater_aussen` | Der versteckte Nussknacker in „Vor dem Mariinski-Theater“ ist gefunden. | [Versteckter Nussknacker (Vor dem Mariinski-Theater)](#ort-theater_aussen-nuss) | – |
+| `nuss:zuschauerraum` | Der versteckte Nussknacker in „Zuschauerraum“ ist gefunden. | [Versteckter Nussknacker (Zuschauerraum)](#ort-zuschauerraum-nuss) | – |
 
 <a id="bedienung"></a>
 ## Texte der Bedienung
@@ -2776,129 +2958,130 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 <a id="bedienung-gesprochen"></a>
 ### Gesprochene Sätze
 
-- **Pip:** Da fehlt noch ein Stück. Such weiter! _(ansicht.js, Zeile 640)_
-- **Erzählerin:** Das hast du schon geordnet. _(ansicht.js, Zeile 758)_
-- **Pip:** Das hast du schon erledigt. _(ansicht.js, Zeile 1428)_
-- **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht.js, Zeile 1635)_
+- **Pip:** Da fehlt noch ein Stück. Such weiter! _(ansicht.js, Zeile 682)_
+- **Erzählerin:** Das hast du schon geordnet. _(ansicht.js, Zeile 800)_
+- **Pip:** Gerade ist Pause. _(ansicht.js, Zeile 1454)_
+- **Pip:** Das hast du schon erledigt. _(ansicht.js, Zeile 1473)_
+- **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht.js, Zeile 1680)_
 
 <a id="bedienung-sonst"></a>
 ### Knöpfe, Überschriften und Hinweise
 
-- Mädchen _(ansicht.js, Zeile 219)_
-- Junge _(ansicht.js, Zeile 220)_
-- Weiter spielen _(ansicht.js, Zeile 244, 1652)_
-- Los geht’s _(ansicht.js, Zeile 244)_
-- 🧭 Neues Abenteuer (Prototyp) _(ansicht.js, Zeile 244)_
-- Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit. _(ansicht.js, Zeile 244)_
-- Neu beginnen _(ansicht.js, Zeile 244)_
-- Wirklich neu beginnen? Der bisherige Fortschritt geht verloren. _(ansicht.js, Zeile 246)_
-- Leiste _(ansicht.js, Zeile 254)_
-- Pip um einen Tipp bitten _(ansicht.js, Zeile 254)_
-- Notizbuch öffnen _(ansicht.js, Zeile 254, 1594)_
-- Tippstellen zeigen _(ansicht.js, Zeile 265)_
-- Math.abs(o.x-x) _(ansicht.js, Zeile 285)_
-- Eingabe _(ansicht.js, Zeile 347)_
-- Stadtplan (draußen) · _(ansicht.js, Zeile 347)_
-- Notizbuch · _(ansicht.js, Zeile 347)_
-- Tasche · _(ansicht.js, Zeile 347)_
-- Fassung: _(ansicht.js, Zeile 353)_
-- Wer tanzt am Theater? _(ansicht.js, Zeile 429)_
-- Pip um Hilfe bitten _(ansicht.js, Zeile 445)_
-- Stadtplan öffnen _(ansicht.js, Zeile 564)_
-- Stadtplan _(ansicht.js, Zeile 564)_
-- Tasche, … … _(ansicht.js, Zeile 565)_
-- Tasche _(ansicht.js, Zeile 584)_
-- 🎒 Tasche _(ansicht.js, Zeile 585)_
-- ✕ Schließen _(ansicht.js, Zeile 585, 632, 687, 762, 819, 989)_
-- Die Tasche ist leer. _(ansicht.js, Zeile 585)_
-- Das Notenbild fehlt gerade. _(ansicht.js, Zeile 612, 1474)_
-- Gegenstand _(ansicht.js, Zeile 629)_
-- 🧩 Zusammensetzen _(ansicht.js, Zeile 631)_
-- 🎶 Ich summe es _(ansicht.js, Zeile 631, 917, 944, 947, 1501)_
-- ✋ In die Hand nehmen _(ansicht.js, Zeile 632)_
-- ↩ Zurück in die Tasche _(ansicht.js, Zeile 632)_
-- Die gezackte Kante ist die Risskante. _(ansicht.js, Zeile 633)_
-- Spielen _(ansicht.js, Zeile 684)_
-- Zum Spielen den Ton einschalten: oben 🔇 antippen. _(ansicht.js, Zeile 688)_
-- Wie spielen? _(ansicht.js, Zeile 690)_
-- Mit Hilfe _(ansicht.js, Zeile 690)_
-- Frei _(ansicht.js, Zeile 690)_
-- 👆 Nächste Note _(ansicht.js, Zeile 691)_
-- 👆 Im Takt tippen _(ansicht.js, Zeile 691)_
-- 🔁 Anhören _(ansicht.js, Zeile 692)_
-- Ton … _(ansicht.js, Zeile 702)_
-- Hör genau: Welcher Ton kommt jetzt? _(ansicht.js, Zeile 709)_
-- Geschafft! Du hast die Melodie gespielt. _(ansicht.js, Zeile 711)_
-- Tipp beim nächsten Mal mit! _(ansicht.js, Zeile 734)_
-- Selbst spielen _(ansicht.js, Zeile 743)_
-- 🎹 Selbst spielen? _(ansicht.js, Zeile 744)_
-- Nein, danke _(ansicht.js, Zeile 744)_
-- Bilder ordnen _(ansicht.js, Zeile 760)_
-- Bilder in einer Reihe, von links nach rechts _(ansicht.js, Zeile 762)_
-- 🖼️ Bilder ordnen _(ansicht.js, Zeile 762)_
-- ✔ So ist es richtig? _(ansicht.js, Zeile 762)_
-- Stück _(ansicht.js, Zeile 813)_
-- Zusammensetzen _(ansicht.js, Zeile 818)_
-- Tisch mit … Stücken _(ansicht.js, Zeile 819)_
-- 🧩 Notenblatt zusammensetzen _(ansicht.js, Zeile 819)_
-- Schieb die Stücke an ihren Platz und dreh sie richtig herum. _(ansicht.js, Zeile 819)_
-- Pip fragen _(ansicht.js, Zeile 819)_
-- Stück auf Platz … drehen _(ansicht.js, Zeile 824)_
-- 📝 Notiert _(ansicht.js, Zeile 884)_
-- Neues Instrument: … _(ansicht.js, Zeile 906)_
-- Fortsetzen _(ansicht.js, Zeile 925)_
-- Notizbuch _(ansicht.js, Zeile 928, 1594)_
-- Gelernt _(ansicht.js, Zeile 933)_
-- Melodien _(ansicht.js, Zeile 933)_
-- Instrumente _(ansicht.js, Zeile 933)_
-- Notenblätter _(ansicht.js, Zeile 933, 1648)_
-- Fragen _(ansicht.js, Zeile 933)_
-- Nussknacker … von … _(ansicht.js, Zeile 939)_
-- 🎼 Spielen: … _(ansicht.js, Zeile 944)_
-- 🥁 Mittippen: … _(ansicht.js, Zeile 944)_
-- 💡 Tipp _(ansicht.js, Zeile 945)_
-- Zusatz _(ansicht.js, Zeile 945)_
-- … anhören _(ansicht.js, Zeile 946)_
-- 🔊 Anhören _(ansicht.js, Zeile 946)_
-- Notenblatt _(ansicht.js, Zeile 947, 1648)_
-- Noch keine Melodie notiert. Hör dich in der Stadt um! _(ansicht.js, Zeile 949)_
-- Noch nichts notiert. _(ansicht.js, Zeile 949)_
-- Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker? _(ansicht.js, Zeile 949)_
-- Noch kein Notenblatt gefunden. _(ansicht.js, Zeile 949)_
-- Gerade keine offenen Fragen. Schau dich weiter um! _(ansicht.js, Zeile 949)_
-- Notizbuch schließen _(ansicht.js, Zeile 989)_
-- Teile des Notizbuchs _(ansicht.js, Zeile 989)_
-- Seite zurück _(ansicht.js, Zeile 989)_
-- Seite weiter _(ansicht.js, Zeile 989)_
-- 📒 Notizbuch _(ansicht.js, Zeile 989)_
-- Musik anhalten _(ansicht.js, Zeile 1085)_
-- … und so geht es weiter _(ansicht.js, Zeile 1141)_
-- 🔄 Im Takt drehen _(ansicht.js, Zeile 1164)_
-- Eine Melodie _(ansicht.js, Zeile 1191)_
-- Antworten _(ansicht.js, Zeile 1230)_
-- Gespräch beenden _(ansicht.js, Zeile 1234)_
-- In deiner Tasche _(ansicht.js, Zeile 1284)_
-- ↩ Zurück zum Raum _(ansicht.js, Zeile 1446, 1475)_
-- Das Notenblatt auf dem Pult _(ansicht.js, Zeile 1475)_
-- Am Notenpult _(ansicht.js, Zeile 1475)_
-- Mit Ton klingt das Blatt: oben 🔇 antippen. _(ansicht.js, Zeile 1475)_
-- ⏭ Weiter _(ansicht.js, Zeile 1488)_
-- Weiter: vorspielen ➜ _(ansicht.js, Zeile 1501)_
-- Tschaikowski spielt am Klavier. _(ansicht.js, Zeile 1505)_
-- Weiter ➜ _(ansicht.js, Zeile 1506, 1514)_
-- Das Notenbild fehlt gerade. Hör dir die Klänge an! _(ansicht.js, Zeile 1543)_
-- Die Klänge _(ansicht.js, Zeile 1544)_
-- Klang … anhören _(ansicht.js, Zeile 1544)_
-- Das ist Klang … _(ansicht.js, Zeile 1544)_
-- Welcher Klang passt zu den Noten? _(ansicht.js, Zeile 1544)_
-- Karte _(ansicht.js, Zeile 1591)_
-- Ziele _(ansicht.js, Zeile 1594)_
-- 🗺️ Karte _(ansicht.js, Zeile 1594)_
-- ↩ Zurück _(ansicht.js, Zeile 1594)_
-- Ende von Akt _(ansicht.js, Zeile 1645)_
-- 📖 Das hast du gelernt _(ansicht.js, Zeile 1649)_
-- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 1649)_
-- 🥜 Nussknacker … von … _(ansicht.js, Zeile 1650)_
+- Mädchen _(ansicht.js, Zeile 229)_
+- Junge _(ansicht.js, Zeile 230)_
+- Weiter spielen _(ansicht.js, Zeile 254, 1697)_
+- Los geht’s _(ansicht.js, Zeile 254)_
+- 🧭 Neues Abenteuer (Prototyp) _(ansicht.js, Zeile 254)_
+- Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit. _(ansicht.js, Zeile 254)_
+- Neu beginnen _(ansicht.js, Zeile 254)_
+- Wirklich neu beginnen? Der bisherige Fortschritt geht verloren. _(ansicht.js, Zeile 256)_
+- Leiste _(ansicht.js, Zeile 264)_
+- Pip um einen Tipp bitten _(ansicht.js, Zeile 264)_
+- Notizbuch öffnen _(ansicht.js, Zeile 264, 1639)_
+- Tippstellen zeigen _(ansicht.js, Zeile 275)_
+- Math.abs(o.x-x) _(ansicht.js, Zeile 295)_
+- Eingabe _(ansicht.js, Zeile 359)_
+- Stadtplan (draußen) · _(ansicht.js, Zeile 359)_
+- Notizbuch · _(ansicht.js, Zeile 359)_
+- Tasche · _(ansicht.js, Zeile 359)_
+- Fassung: _(ansicht.js, Zeile 365)_
+- Wer tanzt am Theater? _(ansicht.js, Zeile 446)_
+- Pip um Hilfe bitten _(ansicht.js, Zeile 462)_
+- Stadtplan öffnen _(ansicht.js, Zeile 606)_
+- Stadtplan _(ansicht.js, Zeile 606)_
+- Tasche, … … _(ansicht.js, Zeile 607)_
+- Tasche _(ansicht.js, Zeile 626)_
+- 🎒 Tasche _(ansicht.js, Zeile 627)_
+- ✕ Schließen _(ansicht.js, Zeile 627, 674, 729, 804, 861, 1031)_
+- Die Tasche ist leer. _(ansicht.js, Zeile 627)_
+- Das Notenbild fehlt gerade. _(ansicht.js, Zeile 654, 1519)_
+- Gegenstand _(ansicht.js, Zeile 671)_
+- 🧩 Zusammensetzen _(ansicht.js, Zeile 673)_
+- 🎶 Ich summe es _(ansicht.js, Zeile 673, 959, 986, 989, 1546)_
+- ✋ In die Hand nehmen _(ansicht.js, Zeile 674)_
+- ↩ Zurück in die Tasche _(ansicht.js, Zeile 674)_
+- Die gezackte Kante ist die Risskante. _(ansicht.js, Zeile 675)_
+- Spielen _(ansicht.js, Zeile 726)_
+- Zum Spielen den Ton einschalten: oben 🔇 antippen. _(ansicht.js, Zeile 730)_
+- Wie spielen? _(ansicht.js, Zeile 732)_
+- Mit Hilfe _(ansicht.js, Zeile 732)_
+- Frei _(ansicht.js, Zeile 732)_
+- 👆 Nächste Note _(ansicht.js, Zeile 733)_
+- 👆 Im Takt tippen _(ansicht.js, Zeile 733)_
+- 🔁 Anhören _(ansicht.js, Zeile 734)_
+- Ton … _(ansicht.js, Zeile 744)_
+- Hör genau: Welcher Ton kommt jetzt? _(ansicht.js, Zeile 751)_
+- Geschafft! Du hast die Melodie gespielt. _(ansicht.js, Zeile 753)_
+- Tipp beim nächsten Mal mit! _(ansicht.js, Zeile 776)_
+- Selbst spielen _(ansicht.js, Zeile 785)_
+- 🎹 Selbst spielen? _(ansicht.js, Zeile 786)_
+- Nein, danke _(ansicht.js, Zeile 786)_
+- Bilder ordnen _(ansicht.js, Zeile 802)_
+- Bilder in einer Reihe, von links nach rechts _(ansicht.js, Zeile 804)_
+- 🖼️ Bilder ordnen _(ansicht.js, Zeile 804)_
+- ✔ So ist es richtig? _(ansicht.js, Zeile 804)_
+- Stück _(ansicht.js, Zeile 855)_
+- Zusammensetzen _(ansicht.js, Zeile 860)_
+- Tisch mit … Stücken _(ansicht.js, Zeile 861)_
+- 🧩 Notenblatt zusammensetzen _(ansicht.js, Zeile 861)_
+- Schieb die Stücke an ihren Platz und dreh sie richtig herum. _(ansicht.js, Zeile 861)_
+- Pip fragen _(ansicht.js, Zeile 861)_
+- Stück auf Platz … drehen _(ansicht.js, Zeile 866)_
+- 📝 Notiert _(ansicht.js, Zeile 926)_
+- Neues Instrument: … _(ansicht.js, Zeile 948)_
+- Fortsetzen _(ansicht.js, Zeile 967)_
+- Notizbuch _(ansicht.js, Zeile 970, 1639)_
+- Gelernt _(ansicht.js, Zeile 975)_
+- Melodien _(ansicht.js, Zeile 975)_
+- Instrumente _(ansicht.js, Zeile 975)_
+- Notenblätter _(ansicht.js, Zeile 975, 1693)_
+- Fragen _(ansicht.js, Zeile 975)_
+- Nussknacker … von … _(ansicht.js, Zeile 981)_
+- 🎼 Spielen: … _(ansicht.js, Zeile 986)_
+- 🥁 Mittippen: … _(ansicht.js, Zeile 986)_
+- 💡 Tipp _(ansicht.js, Zeile 987)_
+- Zusatz _(ansicht.js, Zeile 987)_
+- … anhören _(ansicht.js, Zeile 988)_
+- 🔊 Anhören _(ansicht.js, Zeile 988)_
+- Notenblatt _(ansicht.js, Zeile 989, 1693)_
+- Noch keine Melodie notiert. Hör dich in der Stadt um! _(ansicht.js, Zeile 991)_
+- Noch nichts notiert. _(ansicht.js, Zeile 991)_
+- Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker? _(ansicht.js, Zeile 991)_
+- Noch kein Notenblatt gefunden. _(ansicht.js, Zeile 991)_
+- Gerade keine offenen Fragen. Schau dich weiter um! _(ansicht.js, Zeile 991)_
+- Notizbuch schließen _(ansicht.js, Zeile 1031)_
+- Teile des Notizbuchs _(ansicht.js, Zeile 1031)_
+- Seite zurück _(ansicht.js, Zeile 1031)_
+- Seite weiter _(ansicht.js, Zeile 1031)_
+- 📒 Notizbuch _(ansicht.js, Zeile 1031)_
+- Musik anhalten _(ansicht.js, Zeile 1127)_
+- … und so geht es weiter _(ansicht.js, Zeile 1183)_
+- 🔄 Im Takt drehen _(ansicht.js, Zeile 1206)_
+- Eine Melodie _(ansicht.js, Zeile 1233)_
+- Antworten _(ansicht.js, Zeile 1272)_
+- Gespräch beenden _(ansicht.js, Zeile 1276)_
+- In deiner Tasche _(ansicht.js, Zeile 1326)_
+- ↩ Zurück zum Raum _(ansicht.js, Zeile 1491, 1520)_
+- Das Notenblatt auf dem Pult _(ansicht.js, Zeile 1520)_
+- Am Notenpult _(ansicht.js, Zeile 1520)_
+- Mit Ton klingt das Blatt: oben 🔇 antippen. _(ansicht.js, Zeile 1520)_
+- ⏭ Weiter _(ansicht.js, Zeile 1533)_
+- Weiter: vorspielen ➜ _(ansicht.js, Zeile 1546)_
+- Tschaikowski spielt am Klavier. _(ansicht.js, Zeile 1550)_
+- Weiter ➜ _(ansicht.js, Zeile 1551, 1559)_
+- Das Notenbild fehlt gerade. Hör dir die Klänge an! _(ansicht.js, Zeile 1588)_
+- Die Klänge _(ansicht.js, Zeile 1589)_
+- Klang … anhören _(ansicht.js, Zeile 1589)_
+- Das ist Klang … _(ansicht.js, Zeile 1589)_
+- Welcher Klang passt zu den Noten? _(ansicht.js, Zeile 1589)_
+- Karte _(ansicht.js, Zeile 1636)_
+- Ziele _(ansicht.js, Zeile 1639)_
+- 🗺️ Karte _(ansicht.js, Zeile 1639)_
+- ↩ Zurück _(ansicht.js, Zeile 1639)_
+- Ende von Akt _(ansicht.js, Zeile 1690)_
+- 📖 Das hast du gelernt _(ansicht.js, Zeile 1694)_
+- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 1694)_
+- 🥜 Nussknacker … von … _(ansicht.js, Zeile 1695)_
 
 <a id="unbeschrieben"></a>
 ## Noch nicht beschrieben
@@ -2910,26 +3093,26 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 
 | Was | Anzahl |
 | --- | --- |
-| Räume | 12 |
-| Orte | 81 |
+| Räume | 14 |
+| Orte | 91 |
 | Gespräche | 11 |
-| Gesprächsabschnitte | 74 |
-| Antworten des Kindes in Gesprächen | 119 |
-| Gesprochene Zeilen in den Daten (Stellen) | 715 |
-| davon im Drehbuch beschrieben | 715 |
+| Gesprächsabschnitte | 75 |
+| Antworten des Kindes in Gesprächen | 120 |
+| Gesprochene Zeilen in den Daten (Stellen) | 761 |
+| davon im Drehbuch beschrieben | 761 |
 | davon unter „Noch nicht beschrieben“ | 0 |
-| Verschiedene Zeilen | 603 |
-| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 682 |
-| Gegenprobe mit welt.js (Stellen) | 715 |
+| Verschiedene Zeilen | 640 |
+| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 722 |
+| Gegenprobe mit welt.js (Stellen) | 761 |
 | Zeilen mit eigener Aufnahme | 0 |
-| Einträge „Gelernt“ | 34 |
-| Melodien | 5 |
+| Einträge „Gelernt“ | 36 |
+| Melodien | 6 |
 | Instrumente | 7 |
 | Gegenstände | 18 |
-| Versteckte Nussknacker | 12 |
-| Merkzeichen | 99 |
+| Versteckte Nussknacker | 14 |
+| Merkzeichen | 103 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 919542b vom 2026-12-16
+Stand der Daten: Commit 21cf5af vom 2026-12-16
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

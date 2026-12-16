@@ -1,5 +1,5 @@
 {
- "version": "4f306de49474",
+ "version": "0e77e6af599a",
  "grund": [
   "index.html",
   "app.js",
@@ -496,7 +496,6 @@
   "img/szenen/orchestergraben-probe.jpg",
   "img/szenen/orchestergraben.jpg",
   "img/szenen/probebuehne.jpg",
-  "img/szenen/probensaal.jpg",
   "img/szenen/suesswaren.jpg",
   "img/szenen/teestube.jpg",
   "img/szenen/zuschauerraum-probe.jpg",
@@ -504,7 +503,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 30584542,
+  "grund": 30432365,
   "musik": 0
  }
 }

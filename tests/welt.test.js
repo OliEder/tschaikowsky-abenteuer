@@ -1799,3 +1799,81 @@ test('hinweis: der Weg-Hinweis zieht einen Ort vor, der sich jetzt auslösen lä
   const z=WELT.neu(R,START);z.raum='b';z.erledigt['b.raetsel']=true;z.erledigt['b.tor']=true;
   assert.deepEqual(WELT.hinweis(z,R,KOMBI).weiter,{raum:'a',ort:'dose'});
 });
+
+/* ---- K30: Bild eines Raums je Zustand ---- */
+test('raumBild: die erste passende Zeile aus bilder gilt, sonst bild',()=>{
+  const R=welt();R.b.bilder=[{wenn:['offen'],nicht:['pause'],bild:'img/szenen/b-probe.jpg'},{wenn:['nacht'],bild:'img/szenen/b-nacht.jpg'}];
+  const z=WELT.neu(R,START);
+  assert.equal(WELT.raumBild(z,R,'b'),'y.jpg');assert.equal(WELT.raumBild(z,R,'a'),'x.jpg');
+  z.flaggen.nacht=true;assert.equal(WELT.raumBild(z,R,'b'),'img/szenen/b-nacht.jpg');
+  z.flaggen.offen=true;assert.equal(WELT.raumBild(z,R,'b'),'img/szenen/b-probe.jpg');
+  z.flaggen.pause=true;assert.equal(WELT.raumBild(z,R,'b'),'img/szenen/b-nacht.jpg');
+  z.raum='b';assert.equal(WELT.raumBild(z,R),'img/szenen/b-nacht.jpg','ohne Raum der aktuelle');
+});
+
+/* ---- K32 B4: schon gestellte Fragen verschwinden ---- */
+const fragWelt=(mitImmer=true)=>{const R=welt();R.a.orte.push({id:'g',art:'gespraech',x:40,y:50,cap:'G',start:[{knoten:'hallo'}],knoten:{
+  hallo:{lines:['T|Hallo.'],optionen:[{text:'Wer bist du?',weiter:'wer'},{text:'Was machst du?',weiter:'was'},...(mitImmer?[{text:'Spiel mir vor!',immer:true,weiter:'lied'}]:[]),{text:'Tschüs.',ende:true}]},
+  wer:{lines:['T|Ich bin G.'],optionen:[{text:'Danke!',weiter:'hallo'}]},
+  was:{lines:['T|Ich arbeite.'],optionen:[{text:'Und dann?',weiter:'dann'},{text:'Danke!',weiter:'hallo'}]},
+  dann:{lines:['T|Dann ruhe ich.'],optionen:[{text:'Danke!',weiter:'was'}]},
+  lied:{lines:['T|La la.'],optionen:[{text:'Danke!',weiter:'hallo'}]}}});return R};
+const texte=(z,R,kid)=>WELT.knoten(z,R,'g',kid).optionen.map(o=>o.text);
+test('knoten (B4): eine Frage, deren Antwort das Kind ganz gehört hat und die nichts Neues setzt oder öffnet, verschwindet; Wiederhol-Wünsche (immer) und Abschied bleiben',()=>{
+  const R=fragWelt(),z=WELT.neu(R,START);
+  assert.deepEqual(texte(z,R,'hallo'),['Wer bist du?','Was machst du?','Spiel mir vor!','Tschüs.']);
+  WELT.waehle(z,R,'g','hallo',0);WELT.waehle(z,R,'g','wer',0);
+  assert.deepEqual(texte(z,R,'hallo'),['Was machst du?','Spiel mir vor!','Tschüs.'],'„Wer bist du?“ ist beantwortet');
+  WELT.waehle(z,R,'g','hallo',1);WELT.waehle(z,R,'g','was',1);
+  assert.deepEqual(texte(z,R,'hallo'),['Was machst du?','Spiel mir vor!','Tschüs.'],'unter „Was machst du?“ ist „Und dann?“ noch offen');
+  WELT.waehle(z,R,'g','was',0);WELT.waehle(z,R,'g','dann',0);
+  assert.deepEqual(texte(z,R,'hallo'),['Spiel mir vor!','Tschüs.']);
+  WELT.waehle(z,R,'g','hallo',2);WELT.waehle(z,R,'g','lied',0);assert.deepEqual(texte(z,R,'hallo'),['Spiel mir vor!','Tschüs.'],'Vorspielen lässt sich immer wünschen');
+  assert.deepEqual(texte(z,R,'dann'),['Danke!'],'ein Knoten behält immer einen Weg zurück');assert.deepEqual(texte(z,R,'wer'),['Danke!'],'zurück zum Startknoten bleibt');
+});
+test('knoten (B4): bliebe keine Frage übrig, bleibt die erste der Form halber; Antworten mit neuen Flaggen, Gaben oder ungelesenem Wissen bleiben',()=>{
+  const R=fragWelt(false),z=WELT.neu(R,START);
+  for(const[k,i]of[['hallo',0],['wer',0],['hallo',1],['was',0],['dann',0],['was',1]])WELT.waehle(z,R,'g',k,i);
+  assert.deepEqual(texte(z,R,'hallo'),['Wer bist du?','Tschüs.']);
+  const S=fragWelt(false),y=WELT.neu(S,START);S.a.orte.at(-1).knoten.hallo.optionen[0].setzt=['neu'];
+  WELT.waehle(y,S,'g','wer',0);assert.ok(texte(y,S,'hallo').includes('Wer bist du?'),'setzt noch etwas Neues');
+  WELT.waehle(y,S,'g','hallo',0);assert.ok(y.flaggen.neu);
+  const T=fragWelt(false),x=WELT.neu(T,START);T.a.orte.at(-1).knoten.wer.wissen='w';T.a.orte.at(-1).knoten.wer.verweis=['T|Steht im Notizbuch.'];
+  WELT.waehle(x,T,'g','wer',0);assert.ok(texte(x,T,'hallo').includes('Wer bist du?'),'das Wissen ist noch nicht gelesen');
+  WELT.gelesen(x,'w');assert.ok(!texte(x,T,'hallo').includes('Wer bist du?'));
+  const G=fragWelt(false),g=WELT.neu(G,START);G.a.orte.at(-1).knoten.hallo.optionen[0].gibt='brief';
+  WELT.waehle(g,G,'g','wer',0);assert.ok(texte(g,G,'hallo').includes('Wer bist du?'),'gibt noch etwas');
+  WELT.waehle(g,G,'g','hallo',0);g.tasche=[];assert.ok(!texte(g,G,'hallo').includes('Wer bist du?'),'gegeben ist gegeben, auch wenn der Brief nicht mehr in der Tasche ist');
+  const V=fragWelt(false),v=WELT.neu(V,START);V.a.orte.at(-1).knoten.wer.vorspiel={instrument:'floete',melodie:'marsch'};
+  WELT.waehle(v,V,'g','wer',0);assert.ok(texte(v,V,'hallo').includes('Wer bist du?'),'ein Vorspiel lässt sich wieder hören');
+});
+test('knoten (B4): gehört ist ein Knoten, sobald das Kind darin eine Antwort wählt; das steht in gesehen und ändert keine Flagge; alte Stände ohne gesehen gehen',()=>{
+  const R=fragWelt(),z=WELT.neu(R,START);delete z.gesehen;
+  WELT.waehle(z,R,'g','wer',0);assert.deepEqual(z.gesehen['a.g'],['k:wer']);assert.deepEqual(z.flaggen,{});
+  WELT.waehle(z,R,'g','wer',0);assert.deepEqual(z.gesehen['a.g'],['k:wer'],'einmal');
+});
+
+/* ---- K32 B8: versteckte Orte ---- */
+test('versteckt (B8): Nussknacker (art versteck) und Orte mit versteckt:true sind versteckt, alle anderen nicht',()=>{
+  assert.equal(WELT.versteckt({art:'versteck'}),true);assert.equal(WELT.versteckt({art:'gegenstand',versteckt:true}),true);
+  assert.equal(WELT.versteckt({art:'gegenstand'}),false);assert.equal(WELT.versteckt({art:'ansehen',versteckt:false}),false);
+});
+
+/* ---- K32 B14: Lage einer Figur je Zustand ---- */
+test('figurLage (B14): die erste passende Zeile aus figurBei gibt x, y und bis (Unterkante, darunter verdeckt); sonst x und y des Orts',()=>{
+  const o={id:'b',art:'gespraech',x:54,y:88,figur:'buch',figurBei:[{wenn:['f'],x:84,y:84,bis:71},{nicht:['f'],wenn:['g'],x:10,y:90}]};
+  const z=WELT.neu(welt(),START);
+  assert.deepEqual(WELT.figurLage(z,o),{x:54,y:88});
+  z.flaggen.g=true;assert.deepEqual(WELT.figurLage(z,o),{x:10,y:90});
+  z.flaggen.f=true;assert.deepEqual(WELT.figurLage(z,o),{x:84,y:84,bis:71});
+  assert.deepEqual(WELT.figurLage(z,{x:1,y:2}),{x:1,y:2});
+});
+test('knoten (B4): der Weg zurück zu einem Startknoten zählt beim Ausschöpfen nicht, auch wenn dort noch ein Wiederhol-Wunsch steht',()=>{
+  const R=welt();R.a.orte.push({id:'g',art:'gespraech',x:40,y:50,cap:'G',start:[{wenn:['gruss'],knoten:'wieder'},{knoten:'hallo'}],knoten:{
+    hallo:{lines:['T|Hallo.'],optionen:[{text:'Spiel mir vor!',immer:true,weiter:'hallo'},{text:'Tschüs.',setzt:['gruss'],ende:true}]},
+    wieder:{lines:['T|Wieder da?'],optionen:[{text:'Wer bist du?',weiter:'wer'},{text:'Was gibt es Neues?',weiter:'neu'},{text:'Tschüs.',ende:true}]},
+    wer:{lines:['T|Ich bin G.'],optionen:[{text:'Danke!',weiter:'hallo'}]},
+    neu:{lines:['T|Nichts.'],optionen:[{text:'Danke!',weiter:'wieder'}]}}});
+  const z=WELT.neu(R,START);z.flaggen.gruss=true;WELT.waehle(z,R,'g','wer',0);
+  assert.deepEqual(WELT.knoten(z,R,'g','wieder').optionen.map(o=>o.text),['Was gibt es Neues?','Tschüs.']);
+});

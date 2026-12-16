@@ -86,7 +86,7 @@ const WELT=(()=>{
   const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
   const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
   const TUER={ort:'buero.tuer',gegenstand:'schluessel'};
-  const UEBERGANG={ort:'foyer.probensaal',flagge:'akt1_ende',drinnen:'gehoert:ouverture'}; // K28: die Rundbogentür ist der Übergang in Akt 2 (vorher ein Ansehen-Ort) // der Schlüssel bleibt seit K23 in der Tür (nimmt)
+  const UEBERGANG={ort:'foyer.zuschauerraum',flagge:'akt1_ende',drinnen:'gehoert:ouverture',alt:'foyer.probensaal'}; // K30: die blau-goldene Tür ist der Übergang in Akt 2 (vorher ein Ansehen-Ort; in K28 die Rundbogentür) // der Schlüssel bleibt seit K23 in der Tür (nimmt)
   const BLATT1={gegenstand:'notenblatt',ganz:'blatt_ganz',gespielt:'klavier_gespielt',gezeigt:'tsch_blatt1',benannt:'blatt1_benannt',blatt:'b1',pult:'arbeitszimmer.notenpult',melodie:'walzer'}; // erstes Blatt: Kombination, Klavier (alt), Anlaufstelle und Pult (migriere)
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
@@ -99,6 +99,12 @@ const WELT=(()=>{
   /* Bedingung aus wenn (alle gesetzt) und nicht (keine gesetzt); fehlende Listen gelten als erfüllt */
   const gilt=(z,b)=>(b.wenn||[]).every(f=>z.flaggen[f])&&!(b.nicht||[]).some(f=>z.flaggen[f]);
   const sichtbar=(z,o)=>!einfach(o.zeige)||gilt(z,o.zeige);
+  /* Versteckte Orte (B8, K32): Nussknacker (art versteck) und Orte mit versteckt:true. Die Ansicht zeigt sie nie an (kein Tippkreis, keine Fläche bei „Tippstellen zeigen“,
+     nicht in der Tastaturfolge); antippen lassen sie sich trotzdem. */
+  const versteckt=o=>!!o&&(o.art==='versteck'||o.versteckt===true);
+  /* Lage einer Figur je Zustand (B14, K32): die erste Zeile aus figurBei, deren wenn und nicht gelten, gibt {x,y} und optional bis (die Figur ist unterhalb von bis verdeckt,
+     z. B. hinter einem Tresen); sonst {x,y} des Orts. Laufziel und Ankerpunkt bleiben x und y des Orts nur, wenn keine Zeile gilt. */
+  const figurLage=(z,o)=>{const b=(Array.isArray(o.figurBei)?o.figurBei:[]).find(e=>einfach(e)&&gilt(z,e));return b?{x:b.x,y:b.y,...(Number.isFinite(b.bis)?{bis:b.bis}:{})}:{x:o.x,y:o.y}};
   const fehlt=(z,o,k,benutzt)=>{
     const f=(o.braucht||[]).filter(n=>!z.flaggen[n]);
     if(o.mit&&!z.erledigt[k]&&!z.flaggen['abgelegt:'+k]&&!(benutzt===o.mit&&z.tasche.includes(o.mit)))f.push(o.mit); // abgelegt: mit nimmt schon abgegeben
@@ -175,16 +181,41 @@ const WELT=(()=>{
   const startKnoten=(z,o)=>(o.start.find(s=>gilt(z,s))||{}).knoten;
   const knotenVon=(o,kid)=>einfach(o.knoten)&&eigen(o.knoten,kid)?o.knoten[kid]:null;
   const keyAntwort=(raum,id,kid,i)=>key(raum,id)+':'+kid+':'+i;
+  /* Schon gestellte Fragen (B4, K32): Ein Knoten gilt als gehört, sobald das Kind darin eine Antwort wählt (gesehen[raum.ort] enthält 'k:<knoten>').
+     Eine Antwort ist ausgeschöpft, wenn sie nichts Neues setzt oder gibt, kein Akt endet, sie nicht immer:true trägt (Wiederhol-Wunsch) und ihr Zielknoten gehört ist,
+     sein Wissen gelesen, ohne takt und vorspiel, und jede seiner Antworten wieder ausgeschöpft ist (ein Abschied mit ende, der Weg zurück zu einem Startknoten und ein
+     Knoten auf dem eigenen Weg zählen als ausgeschöpft). knoten() lässt ausgeschöpfte Fragen weg: Abschiede und der Weg zurück zum Startknoten bleiben immer;
+     bliebe von den Fragen keine übrig, bleibt die erste der Form halber. Die Fragen ändern keinen Zustand, darum ändert das weder Suchlauf noch Fortschritt. */
+  const gehoertK=(z,id,kid)=>einfach(z.gesehen)&&Array.isArray(z.gesehen[key(z.raum,id)])&&z.gesehen[key(z.raum,id)].includes('k:'+kid);
+  const startKnotenVon=o=>new Set((Array.isArray(o.start)?o.start:[]).map(s=>s&&s.knoten));
+  function ausgeschoepft(z,o,id,kid,i,a,starts,weg){
+    if(a.immer===true||Number.isInteger(a.akt_ende))return false;
+    if((a.setzt||[]).some(f=>!z.flaggen[f]))return false;
+    if(a.gibt&&!z.erledigt[keyAntwort(z.raum,id,kid,i)])return false;
+    if(!a.weiter||starts.has(a.weiter)||weg.has(a.weiter))return true;
+    const n=knotenVon(o,a.weiter);
+    if(!n||!gehoertK(z,id,a.weiter))return false;
+    if((n.wissen&&!z.flaggen['gelernt:'+n.wissen])||n.takt||n.vorspiel)return false;
+    const w=new Set(weg).add(a.weiter);
+    return n.optionen.every((b,j)=>!antwortDa(z,b)||ausgeschoepft(z,o,id,a.weiter,j,b,starts,w))}
+  function offeneAntworten(z,o,id,kid,n){
+    const starts=startKnotenVon(o),da=n.optionen.map((a,i)=>[a,i]).filter(([a])=>antwortDa(z,a));
+    const frage=a=>!!a.weiter&&!starts.has(a.weiter),weg=new Set([kid]);
+    const raus=new Set(da.filter(([a,i])=>frage(a)&&ausgeschoepft(z,o,id,kid,i,a,starts,weg)).map(([,i])=>i));
+    const rest=da.filter(([,i])=>!raus.has(i));
+    if(raus.size&&!rest.some(([a])=>frage(a))){const erste=da.find(([,i])=>raus.has(i));rest.push(erste);rest.sort((x,y)=>x[1]-y[1])}
+    return rest.map(([a,i])=>({i,text:a.text}))}
   function knoten(z,R,id,kid){
-    const n=knotenVon(ort(R,z.raum,id),kid);
+    const o=ort(R,z.raum,id),n=knotenVon(o,kid);
     if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
     const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
     return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
-      optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[]),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{}),
+      optionen:offeneAntworten(z,o,id,kid,n),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{}),
       ...(einfach(n.takt)?{takt:n.takt}:{}),...(einfach(n.vorspiel)?{vorspiel:n.vorspiel}:{}),...(typeof n.zeigt==='string'?{zeigt:n.zeigt}:{})}}
   function waehle(z,R,id,kid,i){
     const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
     if(!a||!antwortDa(z,a))return{ok:false};
+    merke(z);const gk=key(z.raum,id);if(!Array.isArray(z.gesehen[gk]))z.gesehen[gk]=[];if(!z.gesehen[gk].includes('k:'+kid))z.gesehen[gk].push('k:'+kid); // der Knoten ist gehört (B4)
     for(const f of a.setzt||[])z.flaggen[f]=true;
     const k=keyAntwort(z.raum,id,kid,i);
     if(a.gibt&&!z.erledigt[k]&&!z.tasche.includes(a.gibt)){z.tasche.push(a.gibt);neuGetan(z,'f:'+a.gibt)}
@@ -581,8 +612,10 @@ const WELT=(()=>{
         der Stand käme nie mehr ins Büro. Er bekommt zehn_uhr.
      3. Das ganze Notenblatt ohne blatt_ganz oder klavier_gespielt ohne tsch_blatt1 stammt aus der Zeit vor der Anlaufstelle (heute setzt die Kombination
         blatt_ganz, und das Klavier braucht tsch_blatt1). Der Stand bekommt beides, das Klavier ist offen. Wer heute das Blatt hat, zeigt es erst Tschaikowski.
-     4. Seit K28 ist die Rundbogentür im Foyer ein Ausgang, der beim ersten Durchgehen den Abschluss von Akt 1 zeigt (erledigt noch nicht gesetzt). Ein Stand, der die
-        Tür als Ansehen-Ort schon angetippt hat (erledigt) und noch nie im Probensaal war (ohne gehoert:ouverture), bekommt den Übergang wieder.
+     4. Seit K30 ist die blau-goldene Tür im Foyer der Übergang in Akt 2 (in K28 die Rundbogentür), ein Ausgang, der beim ersten Durchgehen den Abschluss von Akt 1
+        zeigt (erledigt noch nicht gesetzt). Ein Stand, der eine der beiden Türen schon angetippt hat (erledigt) und noch nie im Orchestergraben war (ohne
+        gehoert:ouverture), bekommt den Übergang wieder.
+     5. K30: Den Probensaal gibt es nicht mehr (Ballettsaal, Zuschauerraum, Orchestergraben); Dev-Stände aus K28 werden umgehängt (Raum, Platz, erledigt, nuss).
      Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR, BLATT1 und UEBERGANG gegen den Inhalt. */
   function migriere(z){
     if(!einfach(z))return z;
@@ -604,7 +637,12 @@ const WELT=(()=>{
       m.erledigt={...erledigt,[BLATT1.pult]:true}}
     if(f[BLATT1.benannt]){f['abgelegt:'+BLATT1.pult]=true;m.tasche=m.tasche.filter(g=>g!==BLATT1.gegenstand)} // K23: das Blatt liegt auf dem Pult
     if((einfach(m.erledigt)?m.erledigt:{})[TUER.ort]===true){f['abgelegt:'+TUER.ort]=true;m.tasche=m.tasche.filter(g=>g!==TUER.gegenstand)}
-    if(einfach(m.erledigt)&&m.erledigt[UEBERGANG.ort]===true&&!f[UEBERGANG.drinnen]){const e={...m.erledigt};delete e[UEBERGANG.ort];m.erledigt=e}
+    if(einfach(m.erledigt)&&!f[UEBERGANG.drinnen]&&(m.erledigt[UEBERGANG.ort]===true||m.erledigt[UEBERGANG.alt]===true)){const e={...m.erledigt};delete e[UEBERGANG.ort];delete e[UEBERGANG.alt];m.erledigt=e}
+    if(m.raum==='probensaal'||(einfach(m.erledigt)&&Object.keys(m.erledigt).some(k=>k.startsWith('probensaal.')))){ // K30: der Probensaal aus Dev-Ständen von K28 ist geteilt
+      const wohin=id=>['orchester','floeten','dirigent_auftakt','dirigent','pult'].includes(id)?'orchestergraben':id==='probe2'?'zuschauerraum':'ballettsaal';
+      if(einfach(m.erledigt)){const e={};for(const[k,v]of Object.entries(m.erledigt)){const t=k.startsWith('probensaal.')?wohin(k.slice(11))+'.'+k.slice(11):k==='foyer.probensaal'?null:k;if(t)e[t]=v}m.erledigt=e}
+      if(f['nuss:probensaal']){delete f['nuss:probensaal'];f['nuss:orchestergraben']=true}
+      if(m.raum==='probensaal'){m.raum=f.auftrag2?'ballettsaal':'orchestergraben';m.pos=f.auftrag2?[46,92]:[24,93]}} // die Eingänge tuer und treppe
     handPruefen(m);if(m.hand===undefined)m.hand=null;
     return m}
 
@@ -662,6 +700,11 @@ const WELT=(()=>{
     for(let s=nach;vor.get(s);s=vor.get(s)[0])kette.unshift([vor.get(s)[1],s]);
     return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)]).map(p=>[...p])}
   const stationVon=(K,raum)=>eigen(K.raumStation,raum)?K.raumStation[raum]:null;
+  /* Bild eines Raums je Zustand: bilder:[{wenn,nicht,bild}], die erste passende Zeile gilt, sonst bild (zum Beispiel der Orchestergraben während einer Probe mit Musikern). */
+  function raumBild(z,R,raum=z.raum){
+    const r=raumVon(R,raum);
+    for(const b of Array.isArray(r.bilder)?r.bilder:[])if(einfach(b)&&gilt(z,b)&&typeof b.bild==='string')return b.bild;
+    return r.bild}
   /* Stationen eines späteren Akts: zeige (wann sie auf der Karte erscheint) und gesperrt (Zeile mit Auskunft, solange der Akt nicht gebaut ist; dann ohne einstieg).
      stationen liefert die sichtbaren Stationen für die Karte; reise zu einer gesperrten oder unsichtbaren Station gelingt nicht und meldet die Auskunft.
      Eine Station mit braucht (Flaggen) und sperrgrund ist gesperrt, bis alle Flaggen gesetzt sind (Stationen eines Akts, der erst mit dem Auftrag beginnt). */
@@ -677,6 +720,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

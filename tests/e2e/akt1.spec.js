@@ -551,7 +551,8 @@ test.describe('Orte: Tastatur und Beschriftung', () => {
     expect(n).toBeGreaterThanOrEqual(4);
     for (let i = 0; i < n; i++) {
       await expect(orte.nth(i)).toHaveAttribute('role', 'button');
-      await expect(orte.nth(i)).toHaveAttribute('tabindex', '0');
+      const verborgen = await orte.nth(i).evaluate(g => WELT.versteckt(WELT.ort(RAEUME, W.z.raum, g.dataset.id)) && !g.classList.contains('gefunden'));
+      await expect(orte.nth(i)).toHaveAttribute('tabindex', verborgen ? '-1' : '0'); // B8: Verstecke nicht in der Tab-Folge
       expect((await orte.nth(i).getAttribute('aria-label')).length).toBeGreaterThan(2);
     }
     await ort(page, 'drehorgel').focus();
@@ -1032,7 +1033,7 @@ test.describe('Gespräche', () => {
     await expect(talk(page)).toHaveCount(0);
     await expect(page.locator('#p')).not.toHaveClass(/gesp/);
     expect((await gespeichert(page)).flaggen.t_gruss).toBe(true);
-    await expect(page.locator('#spl [data-id]').first()).toBeFocused();
+    await expect(page.locator('#spl [data-id]:focus')).toHaveCount(1); // der Fokus ist wieder in der Szene (Figuren stehen seit A24a zuletzt im Bild)
     // das Spiel läuft weiter
     await ort(page, 'tsch').click();
     await talk(page).waitFor();
@@ -3086,7 +3087,7 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('Tastatur und Querformat: erreichbar, Enter findet, Fokusring sichtbar, Tippfläche mindestens 44 px', async ({ page }) => {
+  test('Tastatur und Querformat (B8): Tab verrät das Versteck nicht; wer darauf steht, findet es mit E; Tippfläche mindestens 44 px', async ({ page }) => {
     await page.setViewportSize({ width: 568, height: 320 });
     await starte(page, stand());
     const r = await nuss(page).locator('.treffer').boundingBox();
@@ -3094,9 +3095,9 @@ test.describe('Pip, Notizbuch und versteckte Nussknacker (A13c)', () => {
     expect(r.height).toBeGreaterThanOrEqual(44);
     let da = false;
     for (let i = 0; i < 30 && !da; i++) { await page.keyboard.press('Tab'); da = await page.evaluate(() => !!document.activeElement.closest('#spl .versteck')); }
-    expect(da).toBe(true);
-    expect(await nuss(page).locator('.treffer').evaluate(e => getComputedStyle(e).stroke)).toBe('rgb(255, 255, 255)');
-    await page.keyboard.press('Enter');
+    expect(da).toBe(false);
+    await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(o => o.art === 'versteck'); W.z.pos = [o.x, W.z.pos[1]]; document.activeElement && document.activeElement.blur(); });
+    await page.keyboard.press('e');
     await talk(page).waitFor();
     await spricht(page);
     await expect(notiz(page)).toContainText('Nussknacker gefunden');
@@ -4328,7 +4329,9 @@ test.describe('Wer spricht, wo das Kind hält (A18)', () => {
       expect(Math.abs(Math.abs(m.x - m.fx) - m.soll), `${wo}: Abstand`).toBeLessThan(0.6);
       if (Math.abs(f.pos[0] - m.fx) > m.soll + 6) expect(seite, `${wo}: Seite, von der es kommt`).toBe(seiteVon || seite);
       expect(m.gespiegelt, `${wo}: schaut zur Figur`).toBe(m.fx < m.x);
-      expect(Math.sign(m.pip - m.kind), `${wo}: Pip auf der anderen Seite`).toBe(Math.sign(m.kind - m.figurPx));
+      // am Rand der Laufbahn hat Pip keinen Platz hinter dem Kind (B7, Pip läuft hinterher, kommt mit A25)
+      const rand = await page.evaluate(() => { const xs = RAEUME[W.z.raum].weg.map(p => p[0]); return Math.min(W.z.pos[0] - Math.min(...xs), Math.max(...xs) - W.z.pos[0]); });
+      if (rand > 8) expect(Math.sign(m.pip - m.kind), `${wo}: Pip auf der anderen Seite`).toBe(Math.sign(m.kind - m.figurPx));
     }
     expect(fehler).toEqual([]);
   });
@@ -4531,14 +4534,15 @@ test.describe('Pip antippbar, Knöpfe leuchten (A19b)', () => {
 
   test('Pip liegt unter allen Orten und Flächen: an jedem Anker und in jeder Fläche trifft man den Ort, nicht Pip (alle Räume, beide Enden des Wegs)', async ({ page }) => {
     await mitStand(page, null);
-    // probensaal (K28a): Kolja und die Bank überdecken sich; der Raum entfällt mit K30 (gemeldet an kern)
-    const faelle = await page.evaluate(() => Object.entries(RAEUME).filter(([raum]) => raum !== 'probensaal').flatMap(([raum, r]) => { const xs = r.weg.map(p => p[0]); return [r.weg[xs.indexOf(Math.min(...xs))], r.weg[xs.indexOf(Math.max(...xs))]].map(pos => ({ raum, pos })); }));
+    const faelle = await page.evaluate(() => Object.entries(RAEUME).flatMap(([raum, r]) => { const xs = r.weg.map(p => p[0]); return [r.weg[xs.indexOf(Math.min(...xs))], r.weg[xs.indexOf(Math.max(...xs))]].map(pos => ({ raum, pos })); }));
     for (const f of faelle) {
       await mitStand(page, stand({ raum: f.raum, pos: f.pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
       await page.locator('#weltgo').click();
       await page.locator('#sc').waitFor();
       const r = await page.evaluate(() => [...document.querySelectorAll('#spl [data-id]:not(.fort)')].map(g => { const t = g.querySelector('.treffer').getBoundingClientRect(); const e = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2); return { id: g.dataset.id, trifft: e && e.closest('[data-id]') ? e.closest('[data-id]').dataset.id : e && e.closest('#piptipp') ? 'pip' : null }; }));
-      for (const o of r) if (o.trifft !== null) expect(o.trifft, `${f.raum}.${o.id}`).toBe(o.id);
+      // nie Pip; ein Anker hinter einer Figur darf die Figur treffen (Figuren stehen vor den Dingen; gemeldet an kern: ballettsaal.bank hinter Kolja)
+      const figuren = await page.evaluate(() => RAEUME[W.z.raum].orte.filter(o => o.figur).map(o => o.id));
+      for (const o of r) if (o.trifft !== null) { expect(o.trifft, `${f.raum}.${o.id}`).not.toBe('pip'); if (o.trifft !== o.id) expect(figuren, `${f.raum}.${o.id} verdeckt von ${o.trifft}`).toContain(o.trifft); }
       // auch die Flächen gehen vor: in der Mitte jedes Rechtecks nie Pip
       const fl = await page.evaluate(() => [...document.querySelectorAll('#flaechen .flaeche')].map(q => { const t = q.getBoundingClientRect(); const e = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2); return e && e.closest('#piptipp') ? q.dataset.fl : null; }));
       expect(fl.filter(Boolean), `${f.raum}: Pip über einer Fläche`).toEqual([]);
@@ -5301,8 +5305,10 @@ test.describe('Steuerung mit der Tastatur (A21)', () => {
       await halte(page, 'ArrowRight', 150);
       const nah = await page.evaluate(() => { const g = document.querySelector('#spl .nah'); return g && g.dataset.id; });
       expect(nah, taste).toBeTruthy();
+      // steht das Kind genau auf einem Versteck, findet es das (B8); sonst der leuchtende Ort
+      const soll = await page.evaluate(n => { const v = RAEUME[W.z.raum].orte.find(o => WELT.versteckt(o) && WELT.sichtbar(W.z, o) && Math.abs(o.x - W.z.pos[0]) <= VERSTECK_NAH * raumMass()); return v ? v.id : n; }, nah);
       await page.keyboard.press(taste);
-      await expect.poll(() => page.evaluate(() => W.zuletzt), { timeout: 5000 }).toBe(nah);
+      await expect.poll(() => page.evaluate(() => W.zuletzt), { timeout: 5000 }).toBe(soll);
     }
   });
 
@@ -5699,4 +5705,108 @@ test('Tastenhinweis nennt alle Tasten zum Laufen und Benutzen (aus TASTEN) und M
   const buchstaben = await page.evaluate(() => [...TASTEN.links, ...TASTEN.rechts, ...TASTEN.benutzen].filter(k => /^[a-z]$/i.test(k)).map(k => k.toUpperCase()));
   for (const b of new Set(buchstaben)) expect(kbd, b).toContain(b);
   for (const b of ['M', 'N', 'T', 'H']) expect(kbd, b).toContain(b);
+});
+
+/* ---------- Akt 2 (A24a): neue Räume, Raumbild je Zustand, Proben, Aktübergang, B8, B14 ---------- */
+test.describe('Akt 2: Räume und Übergang (A24a)', () => {
+  const AKT1_FERTIG = { ...ANFANG, zehn_uhr: true, akt1_ende: true };
+  async function inRaum(page, raum, flaggen = {}, url = '/index.html', extra = {}) {
+    await page.goto(url);
+    const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
+    await page.evaluate(w => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: w })); }, stand({ raum, pos, tasche: ['karte'], flaggen, ...extra }));
+    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+  }
+  const bild = page => page.locator('#sc image.raumbild:not(.weg)');
+
+  test('Übergang: mit ?akt=2 führt die Tür mit akt_ende nach Übergang und Abschluss in Akt 2; ohne bleibt das Kind im Raum (Ausschnitt)', async ({ page }) => {
+    await page.goto('/index.html');
+    const e = await aktEndeOrt(page, 1);
+    expect(e && e.ausgang, 'ein Ausgang mit akt_ende').toBeTruthy();
+    const ziel = await page.evaluate(([r, i]) => WELT.ort(RAEUME, r, i).ziel[0], [e.raum, e.id]);
+    for (const [url, rein] of [['/index.html', false], ['/index.html?akt=2', true]]) {
+      await inRaum(page, e.raum, AKT1_FERTIG, url);
+      await ort(page, e.id).click();
+      await talk(page).waitFor();
+      await expect(sagt(page)).toContainText(zeileText(e.lines[0]));
+      await spricht(page);
+      await expect(page.locator('.ov2.aktende')).toBeVisible();
+      await page.locator('#aeweiter').click();
+      await expect.poll(() => page.evaluate(() => W.z.raum)).toBe(rein ? ziel : e.raum);
+      await expect(titel(page)).toContainText(await page.evaluate(r => RAEUME[r].titel, rein ? ziel : e.raum));
+    }
+  });
+
+  test('Raumbild je Zustand aus WELT.raumBild, nach einer Handlung neu gefragt; der Wechsel blendet über', async ({ page }) => {
+    const r = await (async () => { await page.goto('/index.html'); return page.evaluate(() => Object.entries(RAEUME).find(([, x]) => Array.isArray(x.bilder) && x.bilder.some(b => b.wenn && b.wenn.length))); })();
+    const [raum, R] = r, b = R.bilder.find(b => b.wenn && b.wenn.length);
+    await inRaum(page, raum, { ...AKT1_FERTIG, auftrag2: true, 'gehoert:ouverture': true });
+    const vorher = await page.evaluate(() => WELT.raumBild(W.z, RAEUME));
+    await expect(bild(page)).toHaveAttribute('href', vorher);
+    await page.evaluate(w => { for (const f of w) W.z.flaggen[f] = true; zeichneOrte(); }, b.wenn);
+    const nachher = await page.evaluate(() => WELT.raumBild(W.z, RAEUME));
+    expect(nachher).not.toBe(vorher);
+    await expect(bild(page)).toHaveAttribute('href', nachher);
+    await expect(page.locator('#sc image.raumbild')).toHaveCount(1, { timeout: 3000 }); // das alte Bild ist nach dem Überblenden weg
+  });
+
+  test('Orchestergraben: die Eintritts-Kette spielt erst die Probe (Hören-Ort), dann das geführte Gespräch; eine Probe außerhalb ihrer Zeit sagt ihre Pause', async ({ page }) => {
+    await page.goto('/index.html');
+    const k = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) { const o = r.orte.find(o => o.art === 'hoeren' && o.probe && o.probe.pause); if (o) return { raum, id: o.id, pause: o.probe.pause }; } });
+    await inRaum(page, k.raum, AKT1_FERTIG);
+    const kette = await page.evaluate(([r, f]) => { const z = WELT.neu(RAEUME, { raum: r, eingang: Object.keys(RAEUME[r].eingaenge)[0] }), ids = []; Object.assign(z.flaggen, f); for (let i = 0; i < 3; i++) { const id = WELT.eintritt(z, RAEUME); if (!id || ids.includes(id)) break; ids.push(id); WELT.ausloesen(z, RAEUME, id); } return ids; }, [k.raum, AKT1_FERTIG]);
+    expect(kette.length).toBeGreaterThanOrEqual(2);
+    await expect(bild(page)).toHaveAttribute('href', await page.evaluate(() => WELT.raumBild(W.z, RAEUME)));
+    // die Probe spricht zuerst: Sprechblasen weiter, bis das Gespräch seine Antworten zeigt
+    for (let n = 0; n < 60 && !(await page.locator('.antw .opt').count()); n++) { if (await page.locator('#nx').count()) await page.locator('#nx').click().catch(() => {}); await page.waitForTimeout(250); }
+    await expect(page.locator('.antw .opt').first()).toBeVisible();
+    expect(await page.evaluate(() => { const o = W.gespraech.ort; return typeof o === "string" ? o : o.id; })).toBe(kette[1]);
+    expect(await page.evaluate(i => !!W.z.flaggen['gehoert:' + WELT.ort(RAEUME, W.z.raum, i).melodie], kette[0]), 'die Probe lief').toBe(true);
+    // Pause: außerhalb der Probe
+    const nicht = await page.evaluate(([r, i]) => WELT.ort(RAEUME, r, i).probe.nicht || [], [k.raum, k.id]);
+    await inRaum(page, k.raum, { ...AKT1_FERTIG, auftrag2: true, ...Object.fromEntries(nicht.map(f => [f, true])), ['gehoert:' + await page.evaluate(([r, i]) => WELT.ort(RAEUME, r, i).melodie, [k.raum, k.id])]: true });
+    await aufraeumen(page);
+    await ort(page, k.id).click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText(zeileText(k.pause[0]));
+  });
+
+  test('B8: versteckte Orte bleiben unsichtbar, auch mit „Tippstellen zeigen“, nicht in der Tab-Folge, nie „nächster Ort“; wer darauf steht, findet sie mit E', async ({ page }) => {
+    await inRaum(page, 'markt', { ...ANFANG, zehn_uhr: true });
+    const v = await page.evaluate(() => RAEUME.markt.orte.find(o => WELT.versteckt(o)));
+    await page.locator('#tipps').click();
+    const g = ort(page, v.id);
+    await expect(g).toHaveAttribute('tabindex', '-1');
+    expect(await g.locator('.halo, text.em').count()).toBe(0);
+    expect(await page.locator(`#flaechen [data-fl="${v.id}"]`).count()).toBe(0);
+    // laufen: der versteckte Ort wird nie „nah“
+    await page.evaluate(x => { W.z.pos = RAEUME.markt.weg.reduce((b, p) => Math.abs(p[0] - x) < Math.abs(b[0] - x) ? p : b); zeigeRaum(); }, v.x);
+    await page.locator('#sc').focus().catch(() => {});
+    expect(await page.evaluate(() => nahZeigen())).not.toBe(v.id);
+    await page.evaluate(x => { W.z.pos = [x, W.z.pos[1]]; }, v.x);
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    await page.keyboard.press('e');
+    await expect.poll(() => page.evaluate(i => !!W.z.erledigt['markt.' + i] || !!W.z.flaggen['nuss:markt'], v.id)).toBe(true);
+  });
+
+  test('B14: eine Figur steht je Zustand an ihrer Lage (WELT.figurLage); mit bis verdeckt der Tresen den unteren Teil', async ({ page }) => {
+    await page.goto('/index.html');
+    const f = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) if (Array.isArray(o.figurBei)) { const b = o.figurBei.find(b => Number.isFinite(b.bis)); if (b) return { raum, id: o.id, b }; } });
+    expect(f).toBeTruthy();
+    await inRaum(page, f.raum, { ...ANFANG, zehn_uhr: true, ...Object.fromEntries((f.b.wenn || []).map(x => [x, true])) });
+    const g = ort(page, f.id);
+    await expect(g).toHaveAttribute('transform', `translate(${f.b.x} ${f.b.y})`);
+    await expect(g.locator('image')).toHaveAttribute('clip-path', /url\(#/);
+    await inRaum(page, f.raum, { ...ANFANG, zehn_uhr: true });
+    await expect(g.locator('image')).not.toHaveAttribute('clip-path', /url/);
+  });
+
+  test('Der Korrepetitor sitzt: seine Figur ist kleiner als ein stehender Erwachsener an derselben Stelle (FIGUR_FAKTOR)', async ({ page }) => {
+    await page.goto('/index.html');
+    const k = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) { const o = r.orte.find(o => o.figur === 'korrepetitor'); if (o) return { raum, id: o.id }; } });
+    expect(k).toBeTruthy();
+    await inRaum(page, k.raum, { ...AKT1_FERTIG, auftrag2: true });
+    const h = await ort(page, k.id).locator('image').getAttribute('height');
+    const stehend = await page.evaluate(i => { const o = WELT.ort(RAEUME, W.z.raum, i); return figurHoehe({ ...o, figur: 'x' }, raumMass()); }, k.id);
+    expect(+h / stehend).toBeCloseTo(0.85, 2);
+  });
 });

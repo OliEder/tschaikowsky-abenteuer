@@ -10,6 +10,7 @@ const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen','reihenfolge','dirigieren','zuordnen']; // order: Texte in Reihenfolge (alte Reise), reihenfolge: Bildkarten (welt.js)
 const LEUCHTET=['pip','notizbuch','karte']; // Knöpfe, die ein Gesprächsknoten einmal aufleuchten lassen kann
 const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel','streicher','floeten']; // streicher: Probe der Streicher (Ouvertüre im Auftakt von Akt 2) // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
+const ORCHESTER_FASSUNGEN=['orchester','streicher','floeten']; // nur in Räumen mit musik:'orchester' (Orchestergraben, Zuschauerraum)
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBDGHZWNS]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar
@@ -22,7 +23,7 @@ const tonDatei=t=>t.replace('#','is'); // Dateiname eines Einzeltons: cis5 statt
 const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
 const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln
 const FIGUR=/^[a-z0-9_-]+$/; // Name eines Figurenbilds img/fig/<name>.webp (ob die Datei da ist, prüft tests/raeume.test.js)
-const FIGUR_ARTEN=['gespraech','hoeren'],EINTRITT_ARTEN=['gespraech','ansehen','figur','hoeren']; // Orte mit Figurenbild; Orte, die eintritt beim Betreten auslösen darf
+const FIGUR_ARTEN=['gespraech','hoeren','figur'],EINTRITT_ARTEN=['gespraech','ansehen','figur','hoeren']; // Orte mit Figurenbild; Orte, die eintritt beim Betreten auslösen darf
 
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const text=s=>typeof s==='string'&&s.trim()!=='';
@@ -125,6 +126,25 @@ function pruefeRaum(rid,r){
   else{if(r.weg.length<2)fe('Laufbahn braucht mindestens 2 Punkte');
     r.weg.forEach((p,i)=>{if(!punkt(p))fe('weg-Punkt '+(i+1)+' muss [x,y] im Bereich sein')})}
   if(r.weiter!==undefined&&!(Array.isArray(r.weiter)&&r.weiter.length===3&&r.weiter.every(z=>typeof z==='string'&&/^P\|\S/.test(z))))fe('weiter braucht drei Zeilen von Pip'); // Weg-Hinweis zu diesem Raum (WELT.hinweis)
+  if(r.musik!==undefined&&!['orchester','klavier'].includes(r.musik))fe("musik muss 'orchester' oder 'klavier' sein");
+  else if(Array.isArray(r.orte))for(const o of r.orte.filter(obj)){ // Orchester nur an Orchester-Orten; im Raum mit musik:'klavier' (Ballettsaal) nur das Klavier
+    const om=t=>fe(o.id+': '+t),q=obj(o.raetsel)?o.raetsel:{},kn=obj(o.knoten)?Object.values(o.knoten).filter(obj):[];
+    const fassungen=[o.art==='hoeren'?(text(o.fassung)?o.fassung:o.probe!==undefined?'orchester':null):null, // eine Probe ohne fassung spielt das Orchester
+      ...(Array.isArray(q.klaenge)?q.klaenge.filter(obj).map(x=>x.fassung):[]),q.fassung,...kn.map(n=>obj(n.takt)?n.takt.fassung:null)].filter(text);
+    const vorspiele=[...kn.map(n=>n.vorspiel),...(Array.isArray(q.paare)?q.paare.filter(obj).map(x=>x.vorspiel):[])].filter(v=>obj(v)&&text(v.instrument)).map(v=>v.instrument);
+    for(const fa of new Set(fassungen)){
+      if(ORCHESTER_FASSUNGEN.includes(fa)&&r.musik!=='orchester')om('Fassung '+fa+" nur in einem Raum mit Orchester (musik:'orchester')");
+      else if(r.musik==='klavier'&&fa!=='klavier')om('Fassung '+fa+': in diesem Raum spielt nur das Klavier')}
+    if(r.musik==='klavier'){
+      if(o.art==='hoeren'&&!text(o.fassung)&&o.probe===undefined)om('Hören-Ort braucht fassung klavier: in diesem Raum spielt nur das Klavier');
+      for(const i of new Set(vorspiele))if(i!=='klavier')om('Vorspiel auf '+i+': in diesem Raum spielt nur das Klavier')}}
+  if(r.bilder!==undefined){ // Bild je Zustand (WELT.raumBild); die Flaggen prüft pruefeVerweise
+    if(!Array.isArray(r.bilder))fe('bilder muss eine Liste sein');
+    else Array.from(r.bilder).forEach((b,i)=>{const m=t=>fe('bilder Nr. '+(i+1)+': '+t);
+      if(!obj(b))return m('ist kein Objekt');
+      if(!(text(b.bild)&&/^img\/szenen\/[^\s]+\.jpg$/.test(b.bild)))m('bild muss unter img/szenen/ liegen und auf .jpg enden');
+      if(b.wenn===undefined&&b.nicht===undefined)m('braucht wenn oder nicht');
+      for(const n of['wenn','nicht'])if(b[n]!==undefined&&!flaggenListe(b[n]))m(n+' muss eine Liste von Flaggen sein')})}
   if(r.eintritt!==undefined){ // Orte, die die Ansicht beim Betreten auslöst; die Flaggen prüft pruefeVerweise
     if(!Array.isArray(r.eintritt))fe('eintritt muss eine Liste sein');
     else Array.from(r.eintritt).forEach((e,i)=>{
@@ -196,7 +216,8 @@ function pruefeGespraech(o,fe){
       if(a.weiter!==undefined&&!hatK(a.weiter))ma('weiter nennt unbekannten Knoten '+a.weiter);
       for(const f of['braucht','nicht','setzt'])if(a[f]!==undefined&&!flaggen(a[f]))ma(f+' muss eine Liste von Flaggen sein');
       if(a.gibt!==undefined&&!text(a.gibt))ma('gibt muss ein Text sein');
-      if(a.akt_ende!==undefined&&!(Number.isInteger(a.akt_ende)&&a.akt_ende>=1))ma('akt_ende muss eine ganze Zahl ab 1 sein')});
+      if(a.akt_ende!==undefined&&!(Number.isInteger(a.akt_ende)&&a.akt_ende>=1))ma('akt_ende muss eine ganze Zahl ab 1 sein');
+      if(a.immer!==undefined&&a.immer!==true)ma('immer muss true sein oder fehlen')}); // immer: ein Wiederhol-Wunsch, den knoten nie als schon gestellt weglässt (B4)
     if(!n.optionen.some(a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length))m('braucht eine Antwort ohne Bedingung')}
   if(o.gefuehrt===true){ // keine Sackgasse: von jedem Knoten führen Antworten ohne Bedingung zu einem gewollten Ende
     const offen=a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length,zumEnde=new Set();
@@ -269,6 +290,17 @@ function pruefeOrt(k,o){
     if(!FIGUR_ARTEN.includes(o.art))fe('figur nur bei '+FIGUR_ARTEN.join(' und '));
     if(!(typeof o.figur==='string'&&FIGUR.test(o.figur)))fe('figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)')}
   if(o.flaeche!==undefined)pruefeFlaeche(o,fe);
+  if(o.versteckt!==undefined&&o.versteckt!==true)fe('versteckt muss true sein oder fehlen'); // versteckt (B8): die Ansicht zeigt den Ort nie an, ebenso jeden Nussknacker (art versteck)
+  if((o.versteckt===true||o.art==='versteck')&&o.flaeche!==undefined)fe('ein versteckter Ort hat keine Fläche');
+  if(o.figurBei!==undefined){ // Lage der Figur je Zustand (B14, WELT.figurLage); die Flaggen prüft pruefeVerweise
+    if(o.figur===undefined)fe('figurBei nur mit figur');
+    if(!Array.isArray(o.figurBei))fe('figurBei muss eine Liste sein');
+    else Array.from(o.figurBei).forEach((e,i)=>{const m=t=>fe('figurBei Nr. '+(i+1)+': '+t);
+      if(!obj(e))return m('ist kein Objekt');
+      if(e.wenn===undefined&&e.nicht===undefined)m('braucht wenn oder nicht');
+      for(const n of['wenn','nicht'])if(e[n]!==undefined&&!flaggenListe(e[n]))m(n+' muss eine Liste von Flaggen sein');
+      if(!punkt([e.x,e.y]))m('x und y müssen im Bild liegen');
+      if(e.bis!==undefined&&!(typeof e.bis==='number'&&e.bis>0&&e.bis<e.y))m('bis muss eine Zahl über 0 und unter y sein')})}
   if(o.hoehe!==undefined){
     if(o.figur===undefined)fe('hoehe nur mit figur');
     if(!(Number.isFinite(o.hoehe)&&o.hoehe>0&&o.hoehe<=HOEHE))fe('hoehe muss eine Zahl über 0 bis '+HOEHE+' sein')}
@@ -399,7 +431,7 @@ function pruefeVerweise(R,K,extra={}){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
     if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
-    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[]),...liste(o.nachFund).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.probe)?[...liste(o.probe.wenn),...liste(o.probe.nicht)]:[])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
+    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[]),...liste(o.nachFund).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.probe)?[...liste(o.probe.wenn),...liste(o.probe.nicht)]:[]),...liste(o.figurBei).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
     if(o.klaert!==undefined){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
@@ -419,6 +451,8 @@ function pruefeVerweise(R,K,extra={}){
       if(!g)f.push(k+': leitet nennt unbekannten Ort '+o.leitet.ort);
       else if(g.art!=='gespraech'||g===o)f.push(k+': leitet führt zu '+o.leitet.ort+', das ist kein Gespräch');
       else if(!(obj(g.knoten)&&hat(g.knoten,o.leitet.knoten)))f.push(k+': leitet nennt unbekannten Knoten '+o.leitet.ort+'.'+o.leitet.knoten)}}
+  for(const[rid,r]of Object.entries(R))if(obj(r)&&Array.isArray(r.bilder))Array.from(r.bilder).forEach((b,i)=>{
+    if(obj(b))for(const n of[...liste(b.wenn),...liste(b.nicht)].filter(text))if(!flaggen.has(n))f.push(rid+': bilder Nr. '+(i+1)+': unbekannte Flagge '+n)});
   for(const[rid,r]of Object.entries(R))if(obj(r)&&Array.isArray(r.eintritt))Array.from(r.eintritt).forEach((e,i)=>{
     if(obj(e))for(const n of[...liste(e.wenn),...liste(e.nicht)].filter(text))
       if(!flaggen.has(n))f.push(rid+': eintritt Nr. '+(i+1)+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(rid+': eintritt Nr. '+(i+1)+': Hauptweg darf nicht vom Versteck abhängen: '+n)});
@@ -462,7 +496,7 @@ function pruefeVerweise(R,K,extra={}){
     const i=hat(instr,o.spielbar)&&obj(instr[o.spielbar])?instr[o.spielbar]:null;
     if(!i||i.art!=='melodie')f.push(k+': spielbar '+o.spielbar+' ist kein Melodieinstrument im Katalog');
     if(obj(o.spielsaetze)&&obj(KAT.melodien)){
-      for(const m of Object.keys(KAT.melodien))if(!hat(o.spielsaetze,m))f.push(k+': spielsaetze: Satz fehlt für '+m);
+      for(const[m,x]of Object.entries(KAT.melodien))if(!(obj(x)&&(x.vorlaeufig===true||x.ohneBlatt===true))&&!hat(o.spielsaetze,m))f.push(k+': spielsaetze: Satz fehlt für '+m); // eine vorläufige Melodie hat noch keine Noten, eine ohne Blatt lernt das Kind nie kennen
       for(const m of Object.keys(o.spielsaetze))if(!hat(KAT.melodien,m))f.push(k+': spielsaetze: unbekannte Melodie '+m)}}
   for(const[id,i]of Object.entries(instr))if(obj(i)&&text(i.ort)){ // ein Instrument mit ort steht dort und wird nicht gefunden
     const[r,oid]=i.ort.split('.'),o=hat(R,r)&&obj(R[r])&&Array.isArray(R[r].orte)?R[r].orte.find(x=>obj(x)&&x.id===oid):null;
@@ -588,7 +622,13 @@ function pruefeKatalog(KAT){
   for(const[id,m]of Object.entries(KAT.melodien)){
     const fe=t=>f.push('Katalog: Melodie '+id+': '+t);
     if(!obj(m)){fe('kein Objekt');continue}
-    for(const n of['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt');
+    if(m.vorlaeufig!==undefined&&m.vorlaeufig!==true)fe('vorlaeufig muss true sein oder fehlen');
+    if(m.ohneBlatt!==undefined&&m.ohneBlatt!==true)fe('ohneBlatt muss true sein oder fehlen'); // eine Melodie nur als Stimmung, ohne Notenblatt
+    if(m.vorlaeufig===true){ // Noten und Klänge kommen später (Klangwerkstatt): nur Name, Fundort und aehnlich
+      for(const n of['name','fundort'])if(!text(m[n]))fe(n+' fehlt');
+      if(!Array.isArray(m.aehnlich))fe('aehnlich muss eine Liste sein');
+      continue}
+    for(const n of m.ohneBlatt===true?['name','fundort']:['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt'); // ohne Blatt: nur Noten für ein Vorspiel, kein Ausschnitt, kein Summen
     const t=typeof m.takt==='string'?m.takt.match(TAKT):null;
     if(!t)fe('takt muss wie 4/4 aussehen (Nenner 2, 4 oder 8)');
     if(!Array.isArray(m.noten)||m.noten.length<4)fe('noten brauchen mindestens 4 Töne');
@@ -598,7 +638,7 @@ function pruefeKatalog(KAT){
         const wer='Note '+(i+1);
         if(!(Array.isArray(n)&&n.length===2)){schlecht++;return fe(wer+' muss [Ton, Dauer] sein')}
         if(!(typeof n[0]==='string'&&TON.test(n[0])))fe(wer+' hat einen ungültigen Ton '+n[0]);
-        if(DAUERN.includes(n[1]))summe+=n[1];else{schlecht++;fe(wer+' hat eine ungültige Dauer '+n[1])}});
+        if(DAUERN.includes(n[1])||(m.ohneBlatt===true&&n[1]===12))summe+=n[1];else{schlecht++;fe(wer+' hat eine ungültige Dauer '+n[1])}}); // 12 (punktierte Ganze im 3/2) nur ohne Blatt: kein Notenbild
       if(t&&!schlecht&&summe%((+t[1])*8/(+t[2]))!==0)fe('Noten füllen keine ganzen Takte ('+summe+' Achtel, Takt '+m.takt+')')}
     if(m.klang!==undefined){
       if(!obj(m.klang))fe('klang muss ein Objekt sein');
