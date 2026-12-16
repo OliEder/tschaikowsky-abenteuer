@@ -1,6 +1,6 @@
 # Strang ansicht
 
-Stand (2026-12-17): Stabilität und **B18 (Mittippen mit Einzählen und Zielkreis)** sind erledigt; als Nächstes A25 (kern 8f85397 zuerst mergen, dann B15, B17, B5, B6, B7, B16, B1, B11, B2/B3, B19; kern ist bei 8f85397, noch nicht eingemischt). Aufgaben A0 bis A13, A10, A15 bis A23 und A24a bis A24e sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `integration/prototyp` (Version 0.17.0-alpha, Akt 2 freigegeben). Reihenfolge danach (Koordinator): Befunde der unabhängigen Prüfung (Stabilität), **B18 Mittippen verständlich machen** (Entwurf auf `design/ueberarbeitung`, Zielkreis), dann A25 (B15, B5, B6, B7, B16, B1, B2/B3, B17, B11). Meine Dateien: Tabelle in `AGENTS.md`, dazu neu `tests/e2e/akt2.spec.js`.
+Stand (2026-12-17, Übergabe an eine neue Sitzung): Letzter Code-Commit dc4361f (B18), danach nur Dokumentation. **Fertig:** Stabilität (793b981: Tastensperre nach der Sprechblase, Spielstand mit unbekanntem Raum bleibt, Spielerwahl merkt einen zu schnellen Tipp vor) und **B18 Mittippen mit Einzählen und Zielkreis** (`taktSpiel` in `ansicht.js`, Notizbuch und Drehorgel; Zeile B18 in der Tabelle unten). Gemergt: `integration/prototyp` (0.18.1-alpha) und `strang/medien` (Rückansichten `img/spieler/*-rueck.webp`, `img/fig/pip-rueck.webp`, Plakatbilder). **Nicht begonnen: A25.** Tests: `npm test` 1230 grün; Browser 396 grün (`--shard=1/3` 309, `--shard=3/3` 87; Shard 2/3 enthält keine Tests). `pruefe:paket` meldet „veraltet“ (erzeugte Dateien, macht die Integration). Ein echtes iPhone oder iPad: noch nicht. Meine Dateien: Tabelle in `AGENTS.md`, dazu `tests/e2e/akt2.spec.js`.
 
 Tests nach A24e: Zahlen im Abschnitt „Durchspiel über Akt 2 (A24e)“. `pruefe:paket` meldet „veraltet“ (erzeugte Dateien der Integration). Ein echtes iPhone oder iPad: noch nicht.
 
@@ -133,11 +133,20 @@ Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden 
 - In akt1 wurden Tests mit festen Texten auf Daten umgestellt (Tschaikowski-Gespräch, Hebel), weil sich die Texte in `kern` ändern (K18). Die Anfangsszene prüft keine Texte und keine Knotennamen außer `stolpern` (an ihm hängt `AUFTRITT`).
 
 ## Nächster Schritt
-1. (erledigt) Befunde der unabhängigen Prüfung. Zu (iv): Ursache war nicht das Rollen, sondern der Doppelklick-Schutz (400 ms, 24 Pixel): Nach dem Rollen liegt „Los geht’s“ genau über der ersten Figur. Ein Tipp in dieser Zeit an dieser Stelle kann der zweite eines Doppeltipps sein; er wählt deshalb nicht, merkt die Figur aber sichtbar vor, und der nächste Tipp wählt.
-2. **B18 Mittippen verständlich machen** (Entwurf `design/ueberarbeitung`, Abschnitt „Mittippen verständlich machen (Befund B18)“): Erklärung, Einzählen (ein Takt, große Zahlen), fester Zielkreis mit zulaufenden Punkten, erst nur die Eins, Schleife, Zusammenfassung; auch „Im Takt drehen“ an der Drehorgel.
-3. A25 in dieser Reihenfolge, je Punkt ein Commit: `git merge strang/kern` (K33, K34), dann B15, B5, B6, B7, B16, B1, B2/B3, B17, B11.
-4. Nach jedem weiteren Merge von `kern`: `npx playwright test`; die Tests lesen Texte, Reihenfolge und Räume aus den Daten.
-5. **`ansicht.js` aufteilen** (über 1800 Zeilen): reine Teile in eine eigene Datei. Braucht `index.html` und `tools/paket.js`: Absprache mit dem Auftraggeber.
+**Genau der nächste Punkt: A25, zuerst `git merge strang/kern`** (kern war am 17.12. bei 8f85397: Akt 3 Etappen a und b, Akt 3 bleibt gesperrt; `tiefe` am Zuschauerraum, `WELT.massstabBei` für B19, `FIGUREN` für alle Figurenbilder, `WELT.figurBild`, `WELT.vorspielTempo`, `WELT.aufgaben`, `WELT.spieleMit`). Vorher in `docs/arbeit/kern.md` nur die Abschnitte „K33, für die Ansicht“, „K34, für die Ansicht“, „K33d, für die Ansicht“ lesen. Dann je Punkt ein Commit, in dieser Reihenfolge (Liste und Wortlaut der Befunde in `STATUS.md`, „Befunde aus den Spieltests“):
+1. B15: gefundene Nussknacker verschwinden vom Fundort, kein Haken.
+2. B17: `WELT.figurBild` (Bühnenbauer beim Vorspielen mit Kontrabass, `img/fig/buehnenbauer-bass.webp`), Figurengrößen aus `FIGUREN`, `WELT.vorspielTempo`.
+3. B5: in jeder Sprechblase das Bild des Sprechers; bei der Antwortauswahl der Angesprochene, nicht das Kind.
+4. B6: die gewählte Antwort nicht noch einmal als Text zeigen.
+5. B7: Pip läuft hinterher, nie rückwärts.
+6. B16: Seite „Fragen“ im Notizbuch wird das Aufgabenbuch aus `WELT.aufgaben` (Notenblätter als acht Felder mit Zahl, Nussknacker als Sammlung ohne Gesamtzahl, Prozent nur am Aktende).
+7. B1: kleine Instrumente als Gegenstände aus der Tasche spielen (`WELT.spieleMit`), große an ihrem Ort.
+8. B11: loses Plakat (Raum mit `nah:true`, `folgt`, `schau`, flaches Plakat mit gesetztem Text); `tests/e2e/akt1.spec.js` an den neuen Weg zu Stück C anpassen.
+9. B2/B3: Icons und Fensterhintergründe aus `img/ui/`, Beschreibung in `docs/medien.md`.
+10. B19: Im Zuschauerraum gehen Kind und Pip den Mittelgang von unten nach oben (Rückansichten, kleiner werdend, `tiefe`, `WELT.massstabBei`); fehlt eine Datenform, als Wunsch beschreiben und nur bauen, was ohne sie geht.
+Fassungen ohne Datei (noch `vorlaeufig`) fallen still auf den Ausschnitt zurück. Danach: `npx playwright test` (Dritteln, Ausgabe in eine Datei, `test-results` löschen: die Festplatte war voll), die Tests lesen Texte, Reihenfolge und Räume aus den Daten.
+Später: **`ansicht.js` aufteilen** (über 2000 Zeilen): reine Teile in eine eigene Datei; braucht `index.html` und `tools/paket.js`, Absprache mit dem Auftraggeber.
+B18, offen: die Schwelle für Aufgaben in Akt 3 und 4 („die Hälfte der betonten Zählzeiten genau oder fast“, Hilfe in Stufen) ist nicht gebaut; `taktFazit` und `S.rGenau/rFast/rZiele` in `taktSpiel` sind die Stelle. Die Drehorgel-Musik beginnt erst nach „Los“ (die Notenzeile dort ist entfallen).
 
 ## Blockiert durch
 - **`paket.json` und `sw.js`** sind nach dem Merge von K22a veraltet (neue Klangdateien); `npm run paket` macht die Integration.
