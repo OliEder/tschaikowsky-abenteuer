@@ -658,8 +658,18 @@ Der Auftraggeber am 16.12.2026: Der Graben passte mit rotem Vorhang und brauner 
 | `img/szenen/orchestergraben-probe.jpg` | `01a27e32-22cf-7be0-83ca-50d69afe6d10` | der neue Graben | derselbe Graben während der Probe: Musiker in dunklen Anzügen der Zeit, Harfenist links, Pauker hinten rechts, zwei Kontrabassisten rechts, das Dirigentenpult leer. Ersetzt die Fassung aus Welle 6. |
 | `img/fig/korrepetitor.webp` | `01a27e30-dd77-7360-82e5-581701742d86` | Stil: Bühnenbauer | Korrepetitor des Ballettsaals, um die fünfunddreißig, Zwicker, kleiner Schnurrbart, weißes Hemd, graue Weste, sitzt im Profil nach rechts auf einem Klavierhocker, die Hände wie auf Tasten (345×620; gehört an das Klavier am rechten Bildrand des Ballettsaals, etwa mit 0,85 der Höhe eines stehenden Erwachsenen) |
 
+## Rückansichten der Spielfigur und von Pip (Welle 12, Befund B19)
+Wunsch des Auftraggebers: Im Zuschauerraum gehen Kind und Pip den Mittelgang von unten nach oben; dafür braucht es Rückansichten (und sie werden nach oben hin kleiner). Erzeugt mit Artlist, Nano Banana 2 (Bild-zu-Bild, jede Figur aus ihrer eigenen Vorlage, 16:9, 2K), drei Erzeugungen zu je 130 Credits, zusammen 390.
+| Datei | Erzeugungs-Id | Vorlage | Aufbereitung |
+|---|---|---|---|
+| `img/spieler/maedchen-rueck.webp` | `01a28010-674e-74cf-adc8-9dc491c800e4` | das Mädchen `01a2751a-72cc-7074-978a-f0d7224d72ce` | freigestellt vor Magenta, Höhe 496 auf 300×500 wie die Vorderansicht (Füße 2 Pixel über dem Rand) |
+| `img/spieler/junge-rueck.webp` | `01a28010-6750-7def-9e76-c14d4021207a` | der Junge `01a2751a-76e9-7662-9204-1d9491de8877` | wie oben |
+| `img/fig/pip-rueck.webp` | `01a28010-675e-7f8e-8fef-2752951facaf` | Pip `01a27615-708d-7f3c-bafb-7556443faac6` | freigestellt vor Grün (wegen der rosa Ohren), 411×620 |
+
+Gleiche Kleidung, Zöpfe, Schal, Tasche und Proportionen wie von vorn; das Gesicht ist nicht zu sehen.
+
 ## Vorläufiges App-Icon (`img/icon/`)
-Wunsch des Auftraggebers (17.12.2026): ein provisorisches Icon. `img/icon/icon-512.png`, `icon-192.png`, `icon-180.png` (Apple), `icon-32.png` (Reiter im Browser) sind Verkleinerungen bzw. eine Vergrößerung von `img/portraet.jpg` (Tschaikowski, 320×320, KI-erzeugt, wie in `CREDITS` genannt). Vorläufig: Die Vergrößerung auf 512 ist etwas weich; ein eigenes Icon im Stil des Spiels folgt mit dem Icon-Satz.
+Wunsch des Auftraggebers: ein provisorisches Icon. `img/icon/icon-512.png`, `icon-192.png`, `icon-180.png` (Apple), `icon-32.png` (Reiter im Browser) sind Verkleinerungen bzw. eine Vergrößerung von `img/portraet.jpg` (Tschaikowski, 320×320, KI-erzeugt, wie in `CREDITS` genannt). Vorläufig: Die Vergrößerung auf 512 ist etwas weich; ein eigenes Icon im Stil des Spiels folgt mit dem Icon-Satz.
 
 ## Das lose Plakat vor dem Theater (Welle 11, Befund B11)
 Nach der Regel des Auftraggebers vom 16.12.2026: Varianten eines vorhandenen Bildes entstehen durch direktes Bearbeiten, Eigenständiges wird erzeugt, Schrift wird gesetzt (keine der Dateien enthält Schrift).
@@ -736,6 +746,64 @@ Die Nennungen gehören in `CREDITS` (`data.js`, gemeinsame Datei, trägt die Int
 
 ### Lizenzprüfung am Inhalt (16.12.2026)
 Jede Sample-Datei aus der Sammlung „DS Orchestra Complete“, die eine Projektdatei benutzt, ist am Inhalt mit ihrer Quelle verglichen worden (Kreuzkorrelation gegen die Originale von VSCO 2 CE, Sonatina und das Celesta-Paket von stamperadam; Werkzeug `klang/lizenz.py` der Klangwerkstatt, Bericht `craft-out/klangwerkstatt/abgabe-lizenz/bericht.md`). 16 der 21 Stück-Dateien und alle Einzeltöne waren belegt. Fünf Dateien nutzten einzelne Flöten-, Bratschen- und Bassklarinetten-Samples, die sich nicht zweifelsfrei zuordnen ließen (sehr wahrscheinlich bearbeitete Kopien derselben Aufnahmen): Sie sind **neu gerendert**, jetzt unmittelbar aus den Quellen (VSCO 2 CE, CC0; Sonatina Symphonic Orchestra, CC Sampling Plus 1.0, unveränderte Dateien aus github.com/peastman/sso), bei gleichen Noten, Längen und Zeiten: `zuckerfee-orchester-1-16`, `rohrfloeten-orchester-1-18`, `rohrfloeten-floeten-3-18`, `ouverture-orchester-1-32`, `ouverture-streicher-1-32`. `zeiten.json` bleibt gültig. Das Klavier gilt als belegt (bearbeitete Kopie der VSCO-Aufnahmen: 16 statt 24 Bit, lauter; Korrelation 0,95 bis 1,00). Neue Fassungen werden vor der Abgabe mit demselben Werkzeug geprüft. Die Klangfarbe der neuen Dateien ist gemessen, nicht gehört.
+
+### Klänge für Akt 3 (Lieferung der Klangwerkstatt, alle Fassungen am Inhalt auf belegte Quellen geprüft)
+# Ergänzung für `docs/medien.md` (Akt 3, Klangwerkstatt, 16.12.2026)
+
+Fertige Absätze. Abschnitt 1 gehört unter „Musikstücke aus der Klangwerkstatt (`audio/stuecke/`)“, Abschnitt 2 unter „Einzeltöne zum Selberspielen (`audio/spiel/`)“, Abschnitt 3 nennt die Zeilen für `CREDITS`.
+
+## 1. Musikstücke für Akt 3 (`audio/stuecke/`)
+
+Selbst gerenderte Ausschnitte (16.12.2026). Mono, 44,1 kHz, 96 kbit/s, Lautheit etwa −18 LUFS. Der Dateiname nennt Stück, Fassung und Takte. Im Ballettsaal (nur ein Klavier) laufen die Proben in der Fassung `klavier`: Sie liegt für Chinesischen Tanz, Arabischen Tanz, Trepak und Spanischen Tanz bei.
+
+| Stück | Takte | Dateien | Dauer | Noten |
+|---|---|---|---|---|
+| Chinesischer Tanz (Le thé) | 1–16, 2–16 | `chinesisch/chinesisch-floete-pizzicato-1-16.mp3`, `chinesisch/chinesisch-klavier-1-16.mp3`, `chinesisch/chinesisch-orchester-1-16.mp3`, `chinesisch/chinesisch-summen-2-16.mp3` | 34 s, 33 s, 34 s, 31 s | maschinelle Abschrift der gesetzten Suite op. 71a (IMSLP #263374, S. 70–75) |
+| Trepak | 1–48 | `trepak/trepak-drehorgel-1-48.mp3`, `trepak/trepak-klavier-1-48.mp3`, `trepak/trepak-orchester-1-48.mp3`, `trepak/trepak-summen-1-48.mp3` | 38 s, 39 s, 40 s, 41 s | maschinelle Abschrift der gesetzten Suite op. 71a (IMSLP #263374); 7 Takte Innenstimmen unsicher |
+| Arabischer Tanz (Le café) | 5–32 | `arabisch/arabisch-klarinette-5-32.mp3`, `arabisch/arabisch-klavier-5-32.mp3`, `arabisch/arabisch-orchester-5-32.mp3`, `arabisch/arabisch-summen-5-32.mp3` | 37 s, 36 s, 38 s, 37 s | Abschrift nach der Partitur (Jurgenson), abgeglichen mit der gesetzten Suite |
+| Spanischer Tanz (Le chocolat) | 1–28 | `spanisch/spanisch-hafen-1-28.mp3`, `spanisch/spanisch-klavier-1-28.mp3` | 31 s, 30 s | **Bearbeitung nach dem Klavierauszug von S. I. Tanejew** (IMSLP30803, S. 112, Takte 1–28), keine Orchesterabschrift |
+
+**Spanischer Tanz, Fassungen `hafen` und `klavier`** (`spanisch/spanisch-hafen-1-28.mp3`, `spanisch/spanisch-klavier-1-28.mp3`): Ortsfassung für den Hafen (Matrosen eines Kakaoschiffs) und Klavierfassung für den Ballettsaal, gleicher Ausschnitt, gleiches Tempo. Eigene schlichte Bearbeitung nach dem Klavierauszug von S. I. Tanejew, keine Orchesterabschrift: Melodie (Trompete bzw. rechte Hand), Bass auf eins und drei, Akkord auf zwei wie im Klavierauszug; Tamburin und Kastagnetten sind Zutat. Das Thema erklingt dreimal (die Verzierungen des zweiten Mals und die Oktavlage des dritten Mals sind vereinfacht, der Schluss ist ergänzt). Samples `hafen`: Trompete, Harfe, Celli pizzicato, Tamburin aus VSCO 2 CE (CC0); Kastagnetten aus dem Sonatina Symphonic Orchestra (`castanets-rr1.wav`, `castanets-rr2.wav`, CC Sampling Plus 1.0, **Nennung nötig**). Samples `klavier`: VSCO 2 CE Upright Piano (CC0).
+
+**Chinesischer Tanz, Trepak, Arabischer Tanz:** Fassungen vom 16.12.2026. Chinesischer Tanz (`orchester`, `floete-pizzicato`, `klavier`) am 16.12. nachmittags neu gerendert: Flöte 1 nimmt jetzt die Originaldateien von VSCO 2 CE (vorher bearbeitete Kopie aus „DS Orchestra Complete“, nicht deckungsgleich), im Klavier fehlt die Zone `Player_dyn3_rr1_030.wav` (Korrelation 0,87 mit dem Original). Noten, Tempo und Zeiten unverändert.
+
+**Arabischer Tanz, Fassung `klarinette`** (`arabisch/arabisch-klarinette-5-32.mp3`): Ortsfassung für einen Kaffeehausmusiker. Melodie auf der Klarinette (VSCO 2 CE, CC0), darunter leise gezupfte Bratschen und Celli (VSCO 2 CE bzw. Cello Pizzicato, belegt) im Rhythmus der Begleitung und das Tamburin (VSCO 2 CE). Sonst nichts. Gleiche Takte (5–32) und gleiche Struktur in `zeiten.json` wie die übrigen Arabisch-Fassungen.
+
+Quellen je Datei:
+
+- `chinesisch/chinesisch-floete-pizzicato-1-16.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman)); CC0 1.0 (VSCO 2 Community Edition).
+- `chinesisch/chinesisch-klavier-1-16.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `chinesisch/chinesisch-orchester-1-16.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman)); CC0 1.0 (VSCO 2 Community Edition).
+- `chinesisch/chinesisch-summen-2-16.mp3`: CC BY 4.0 (Summen (Solostimme)).
+- `trepak/trepak-drehorgel-1-48.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `trepak/trepak-klavier-1-48.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `trepak/trepak-orchester-1-48.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman)); CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra); CC0 1.0 (VSCO 2 Community Edition).
+- `trepak/trepak-summen-1-48.mp3`: CC BY 4.0 (Summen (Solostimme)).
+- `arabisch/arabisch-klarinette-5-32.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `arabisch/arabisch-klavier-5-32.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `arabisch/arabisch-orchester-5-32.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra); CC0 1.0 (VSCO 2 Community Edition).
+- `arabisch/arabisch-summen-5-32.mp3`: CC BY 4.0 (Summen (Solostimme)).
+
+Sonatina (CC Sampling Plus 1.0) und VocalSet (CC BY 4.0) verlangen die Nennung; VSCO 2 CE und die Celesta von stamperadam sind CC0 (Nennung erbeten). Jede Datei wurde am Inhalt gegen die Quelle geprüft (`python3 -I klang/lizenz.py`, Bericht `lizenz-pruefung.json`).
+
+**`zeiten.json`** enthält die bisherigen Einträge unverändert und für die neuen Dateien zusätzlich `ereignisse` (Melodie des ganzen Ausschnitts als Töne und Pausen mit Notenwert, Takt, Zählzeit und Zeit), `mittippen` (betonte Zählzeiten mit Zeit) und beim Chinesischen Tanz `spuren` (Fagotte auf eins und zwei, Kontrabass). Zeiten der Töne aus dem Renderer, an der dekodierten MP3 nachgemessen (`klang/berichte/zeiten.txt`); Zeiten der Pausen aus dem Zeitraster.
+
+## 2. Einzeltöne für Akt 3 und 4 (`audio/spiel/`)
+
+67 neue Dateien, mit zusammengeführter `audio/spiel/index.json` (die bisherigen Instrumente unverändert). Mono, 44,1 kHz, auf 440 Hz gestimmt, Einsatz nach höchstens 4 Millisekunden, gleiche Lautheit je Instrumentart. Dateinamen ohne Kreuz (`cis5`, `fis5`).
+
+- `harfe/` (42 Töne g3 bis c7, 363 KB): Strings/Harp KSHarp_* (VSCO 2 CE). CC0 1.0. c#6 bis c7 am 16.12.2026 ergänzt.
+- `celesta/` (25 Töne c5 bis c7, 231 KB): celesta Samples/*-PB.wav (DS, aus stamperadam/Freesound über VPO). CC0 1.0.
+
+Alles in diesem Abschnitt ist CC0 (VSCO 2 Community Edition, Versilian Studios; Celesta von stamperadam); Nennung erbeten, nicht nötig. Das Offline-Paket muss die neuen Ordner unter `audio/spiel` und `audio/stuecke` aufnehmen (`tools/paket.js`, Strang offline).
+
+## 3. Nennungen für `CREDITS` (`data.js`)
+
+- VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell), CC0
+- Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman), CC Sampling Plus 1.0, https://creativecommons.org/licenses/sampling+/1.0/ – bearbeitet
+- Summen (Solostimme): VocalSet, J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo (2018), CC BY 4.0, https://zenodo.org/records/1442513 – Einzeltöne ausgeschnitten und bearbeitet
+- Sonatina Symphonic Orchestra, Mattias Westlund (Dateien unverändert aus github.com/peastman/sso), CC Sampling Plus 1.0, https://creativecommons.org/licenses/sampling+/1.0/ – belegt
+- Noten: Peter Tschaikowski, „Der Nussknacker“ op. 71 (1892), gemeinfrei; Spanischer Tanz und Schneeflockenwalzer: Bearbeitung nach dem Klavierauszug von S. I. Tanejew (P. Jurgenson, Moskau 1892; IMSLP30803), gemeinfrei.
 
 ## Einzeltöne zum Selberspielen (`audio/spiel/`)
 Kurze Einzeltöne und Schläge je Instrument, die das Spiel im Browser einzeln abspielt (Klangstäbe ordnen, später Mittippen und Melodien spielen). Aus der Klangwerkstatt (`craft-out/klangwerkstatt/audio/spiel/`, dort `index.json` mit Tonumfang, Vorlauf, Stimmung, Quelle und Lizenz je Datei), auf 440 Hz gestimmt, Einsatz nach höchstens 3 Millisekunden, gleiche Lautheit. Dateinamen ohne Kreuz (`cis5`, `fis5`), Oktave dahinter.
