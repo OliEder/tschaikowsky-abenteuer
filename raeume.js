@@ -861,16 +861,16 @@ const RAEUME={
      tee:{lines:['L|Mein Tee kommt aus China, auf einem langen Weg über Land, mit Kamelkarawanen.','L|Darum heißt er bei uns auch Karawanentee.'],wissen:'tee_herkunft',
        verweis:['L|Woher der Tee kommt, steht in deinem Notizbuch.'],optionen:[
        {text:'Danke!',weiter:'hallo'}]}}},
-   {id:'spieluhr',art:'hoeren',melodie:'chinesisch',fassung:'spieluhr',nennt:true,flagge:'hat_gehoert',x:122,y:58,cap:'Spieluhr',e:'🎶',flaeche:[[114,48,130,66]],lines:[
-     'E|Die Teedame zieht eine Spieluhr auf. Eine hohe, hüpfende Melodie klingt durch den Raum.',
+   {id:'spieluhr',art:'hoeren',melodie:'chinesisch',fassung:'floete-pizzicato',nennt:true,flagge:'hat_gehoert',x:122,y:58,cap:'Spieluhr',e:'🎶',flaeche:[[114,48,130,66]],lines:[
+     'E|Die Teedame lässt auf dem Tischchen eine Spieluhr spielen. Eine Flöte hüpft hoch hinauf, dazu zupfen leise die Streicher.',
      'L|Das ist der Chinesische Tanz. Im Ballett steht er für den Tee.']},
-   /* Stück A von Blatt 5: die Teekarte auf dem Tresen. Statt des Taktmittippens (später mit Zielkreis, Entwurf Akt 3) vorerst eine Hörfrage mit der Spieluhr. */
+   /* Stück A von Blatt 5: die Teekarte auf dem Tresen. Statt des Taktmittippens (später mit Zielkreis, Entwurf Akt 3) vorerst eine Hörfrage mit der Flötenfassung. */
    {id:'teekarte',art:'raetsel',x:102,y:68,cap:'Teekarte',flaeche:[[92,62,110,78]],braucht:['kennt:chinesisch'],gibt:'blatt5_a',flagge:'tee_gehoert',
     sperrgrund:'P|Das ist die Teekarte der Teedame. Hast du schon die Spieluhr gehört? Dann frag sie doch nach dem Tanz.',
     nachFund:[{hat:['blatt5_b'],ohne:['blatt5_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_c'],ohne:['blatt5_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_b','blatt5_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
     raetsel:{choice:'Die Teedame lässt die Spieluhr noch einmal spielen. Wie klingt der Chinesische Tanz?',
      a:['Hoch und hüpfend','Tief und schwer','Langsam und ruhig'],
-     klaenge:[{melodie:'chinesisch',fassung:'spieluhr'}],
+     klaenge:[{melodie:'chinesisch',fassung:'floete-pizzicato'}],
      why:'L|Hör noch einmal: Die Melodie springt hoch hinauf und hüpft, fast wie ein kleiner Vogel.'},
     nach:['L|Hoch und hüpfend, genau! Und schau: In meiner Teekarte steckt ein Lesezeichen.','P|Das ist ein Notenstück!'],
     hinweise:['P|Auf dem Tresen liegt die Teekarte der Teedame.','P|Die Teedame lässt eine Spieluhr spielen. Hör genau hin, wie der Tanz klingt.','P|Wenn du den Tanz gehört hast, sag der Teedame, wie er klingt: hoch und hüpfend oder tief und schwer?']},
@@ -895,8 +895,8 @@ const RAEUME={
      kakao:{lines:['F|Kakaobohnen! Daraus macht man Schokolade.','F|Die Bohnen wachsen weit weg in warmen Ländern. Das Schiff kommt über Spanien.'],wissen:'kakao',
        verweis:['F|Kakao für Schokolade, das steht schon in deinem Notizbuch.'],optionen:[
        {text:'Danke!',weiter:'hallo'}]}}},
-   {id:'matrose',art:'hoeren',melodie:'spanisch',fassung:'gitarre',nennt:true,flagge:'hat_gehoert',x:118,y:92,cap:'Matrose',figur:'matrose',lines:[
-     'E|Ein Matrose sitzt auf einem Sack und spielt Gitarre, damit ihm warm wird. Die Musik klingt feurig.',
+   {id:'matrose',art:'hoeren',melodie:'spanisch',fassung:'hafen',nennt:true,flagge:'hat_gehoert',x:118,y:92,cap:'Matrose',figur:'matrose',lines:[
+     'E|Ein Matrose sitzt auf einem Sack und zupft seine Gitarre, damit ihm warm wird. Dazu klappern Kastagnetten und eine Trompete spielt feurig mit.',
      'M|Das ist der Spanische Tanz! Im Ballett tanzt dazu die Schokolade.']},
    {id:'kiste',art:'ansehen',x:74,y:70,cap:'Große Kiste',flaeche:[[64,62,84,79]],
     reaktionen:[{id:'paris',lines:['E|Eine große Holzkiste mit Seilgriffen. Ein Zettel daran sagt: Paris.','P|Was da wohl drin ist? Sie ist größer als ich!']}],
@@ -1086,8 +1086,7 @@ const LEER={
    und .mp3, aus klang abgeleitet) und dient der Ansicht nur als Rückfallklang, wenn eine Datei nicht lädt. Das Notizbuch gibt ausschnitt nicht weiter: dort
    gibt es nur das Summen und die gesammelten Melodieinstrumente. */
 const gehoert=m=>({...m,ausschnitt:m.klang[m.gehoertAls].slice('audio/'.length,-'.mp3'.length)});
-const klang=(m,{orchester,klavier,spieluhr,summen,drehorgel,streicher,floeten})=>{const d=(f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3';
-  return{orchester:d('orchester',orchester),klavier:d('klavier',klavier),...(spieluhr?{spieluhr:d('spieluhr',spieluhr)}:{}),summen:d('summen',summen),...(drehorgel?{drehorgel:d('drehorgel',drehorgel)}:{}),...(streicher?{streicher:d('streicher',streicher)}:{}),...(floeten?{floeten:d('floeten',floeten)}:{})}}; // drehorgel nur beim Marsch
+const klang=(m,fassungen)=>Object.fromEntries(Object.entries(fassungen).map(([f,takte])=>[f,'audio/stuecke/'+m+'/'+m+'-'+f+'-'+takte+'.mp3'])); // {Fassung:'Takte'} → audio/stuecke/<melodie>/<melodie>-<fassung>-<takte>.mp3; die Fassungen eines Stücks sind verschieden (Akt 3: floete-pizzicato, klarinette, hafen)
 const KATALOG={
  melodien:{
   marsch:gehoert({name:'Marsch',fundort:'vom Weihnachtsmarkt',gehoertAls:'drehorgel',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16',drehorgel:'1-16'}),takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4],['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]}),
@@ -1103,14 +1102,18 @@ const KATALOG={
   /* Akt 3: Ausschnitte und Noten kommen von der Klangwerkstatt; bis die Klänge im Projekt liegen, sind die Melodien vorläufig.
      Trepak (Blatt 7 in Akt 4) hat einen Vorschlag der Klangwerkstatt, der Chinesische Tanz (Blatt 5) auch; beide noch ohne Pausen und ohne Klänge im Projekt.
      Arabischer Tanz (Blatt 6): Aufnahme ungeklärt. ausschnitt 'nk/…' ist der alte Klang aus der Reise (audio/nk, Rückfall der Ansicht), bis die Klänge der Klangwerkstatt im Projekt liegen. Der Spanische Tanz bekommt kein Blatt. */
-  trepak:{name:'Trepak',fundort:'vom Weihnachtsmarkt',vorlaeufig:true,ausschnitt:'nk/trepak',aehnlich:[]},
+  /* Klangdateien (so liefert sie die Klangwerkstatt; sie liegen noch nicht im Projekt, darum bleiben die Melodien vorläufig und der Ausschnitt 'nk/…' der Rückfall):
+     trepak drehorgel, klavier, orchester, summen (alle Takte 1–48); chinesisch floete-pizzicato (Ortsfassung der Teestube), klavier, orchester (1–16), summen (2–16);
+     arabisch klavier, orchester, summen, spieluhr, celesta, klarinette (5–32); spanisch hafen (Trompete, gezupfte Begleitung, Kastagnetten) und klavier (Takte noch offen).
+     Sobald die Dateien liegen: vorlaeufig weg, gehoert({…gehoertAls,summen}) wie bei den Stücken von Akt 1 und 2. */
+  trepak:{name:'Trepak',fundort:'vom Weihnachtsmarkt',vorlaeufig:true,ausschnitt:'nk/trepak',klang:klang('trepak',{drehorgel:'1-48',klavier:'1-48',orchester:'1-48',summen:'1-48'}),aehnlich:[]},
   /* Chinesischer Tanz (Blatt 5): Vorschlag der Klangwerkstatt (klang/stuecke/chinesisch.json, B-Dur, Flöte 1, die zweitaktige Melodie der Takte 3–4, die im Stück
      viermal kommt; hier zweimal hintereinander, vier Takte wie Blatt 2). Auftaktlauf (Septole) und Quintolen-Abgang weggelassen, die Pause nach dem g dem Ton zugeschlagen
      (das Notenbild kennt noch keine Pausen), eine Oktave tiefer notiert als der Vorschlag (b4 bis b5). Einheit Achtel, 4/4. Klänge fehlen noch: vorlaeufig bleibt,
-     ausschnitt ist der alte Klang aus der Reise. Erwartet werden audio/stuecke/chinesisch/chinesisch-<fassung>-<takte>.mp3 für spieluhr, klavier, summen. */
-  chinesisch:{name:'Chinesischer Tanz',fundort:'aus der Teestube',vorlaeufig:true,ausschnitt:'nk/chinesisch',takt:'4/4',
+     ausschnitt ist der alte Klang aus der Reise. */
+  chinesisch:{name:'Chinesischer Tanz',fundort:'aus der Teestube',vorlaeufig:true,ausschnitt:'nk/chinesisch',klang:klang('chinesisch',{'floete-pizzicato':'1-16',klavier:'1-16',orchester:'1-16',summen:'2-16'}),takt:'4/4',
    noten:[['bb5',2],['a5',1],['g5',1],['f5',4],['g5',2],['f5',4],['bb4',2],['bb5',2],['a5',1],['g5',1],['f5',4],['g5',2],['f5',4],['bb4',2]],aehnlich:['rohrfloeten']},
-  arabisch:{name:'Arabischer Tanz',fundort:'aus dem Kaffeehaus',vorlaeufig:true,ausschnitt:'nk/arabisch',aehnlich:[]},
+  arabisch:{name:'Arabischer Tanz',fundort:'aus dem Kaffeehaus',vorlaeufig:true,ausschnitt:'nk/arabisch',klang:klang('arabisch',{klavier:'5-32',orchester:'5-32',summen:'5-32',spieluhr:'5-32',celesta:'5-32',klarinette:'5-32'}),aehnlich:[]},
   spanisch:{name:'Spanischer Tanz',fundort:'vom Hafen',vorlaeufig:true,ohneBlatt:true,aehnlich:[]},
   /* Schneeflockenwalzer: kein Blatt, nur Stimmung (der Bühnenbauer zupft ihn zum verschneiten Wald). leggiero-Thema, Klavierauszug Tanejew
      S. 77, Takte 37–44 der Nr. 9, e-Moll; in doppelten Notenwerten als 3/2 notiert (im Original 3/4 mit Sechzehnteln). Kontrabass: lage -2 (e2 bis g3).

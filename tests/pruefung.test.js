@@ -1868,9 +1868,9 @@ test('prüfen: ein Hören-Ort mit vorläufiger Melodie nennt eine bekannte Fassu
   const R=hoerWelt();R.a.orte.push({id:'teedose',art:'hoeren',x:20,y:50,cap:'Spieluhr',melodie:'tanz',fassung:'spieluhr',lines:['E|Eine Spieluhr spielt.']});
   const dose=R.a.orte.find(o=>o.id==='teedose');
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),[]);
-  dose.fassung='gitarre';assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),[]);
+  dose.fassung='hafen';assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),[]);
   dose.fassung='kazoo';hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),'a.teedose: fassung kazoo ist keine Fassung');
-  dose.fassung='gitarre';delete k.melodien.tanz.vorlaeufig;hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),'a.teedose: fassung gitarre gibt es für tanz nicht (klang)');
+  dose.fassung='hafen';delete k.melodien.tanz.vorlaeufig;hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),'a.teedose: fassung hafen gibt es für tanz nicht (klang)');
 });
 
 /* ---- K31: Suchlauf je Akt (halt) ---- */
