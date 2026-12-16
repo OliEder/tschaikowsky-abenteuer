@@ -1,6 +1,6 @@
 # Strang kern
 
-Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32: Befunde B4, B8, B12, B13, B14 aus dem Spielen von Version 15; K29: Auflagen der Prüfung; K30: Ballettsaal, Zuschauerraum und Orchestergraben, Musik zu den Kulissen, im Ballettsaal nur das Klavier); K31 (Akt 3) ist pausiert, Vorarbeit im Stash; Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K30 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32: Befunde B4, B8, B12, B13, B14 aus dem Spielen von Version 15; K29: Auflagen der Prüfung; K30: Ballettsaal, Zuschauerraum und Orchestergraben, Musik zu den Kulissen, im Ballettsaal nur das Klavier); K31a (Akt 3: Räume und Auftakt) ist erledigt (17.12., Stash aufgelöst), K31b bis e folgen; Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K30 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
 `npm test` (Stand K29): alle Tests grün, kein `todo`, Laufzeit etwa 19 Sekunden (die Raum-Tests laufen in drei Dateien parallel). Die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt seit K22a. Suchlauf mit Ziel Akt 2 (vier Blätter): 8438 Zustände (K28: 10430; seit K29 sind Laden und Werkstatt bis zum Auftrag gesperrt).
 
@@ -43,6 +43,13 @@ Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K31a** Akt 3, Räume und Auftakt (Entwurf `2026-12-16-akt3-ablauf.md`): sechs Räume (Kaffeehaus außen und innen, Teestube, Hafen, Werkstatt des Instrumentenbauers außen und innen),
+  drei Stationen mit `akt:3`, `spaeter`, `braucht:['auftrag3']`. Auftakt im Ballettsaal: `eintritt` löst die Probe des Pianisten (Trepak am Klavier, Hören-Ort `korrepetitor` mit `probe`)
+  und danach den geführten Iwanow aus (Auftrag `auftrag3`, Wissen `petipa`, `taenze_laender`); danach steht Iwanow als Gesprächspartner da. Hören-Orte: Chinesischer Tanz (Teestube,
+  Spieluhr), Arabischer Tanz (Kaffeehaus, Musiker mit Klarinette), Spanischer Tanz (Hafen, Matrose mit Gitarre), Trepak (neue Walze des Drehorgelspielers, `akt:3`). Die vier Melodien sind
+  `vorlaeufig:true` (nur Name, Fundort, `ausschnitt:'nk/…'` als Rückfall auf den alten Klang). **Freigabe-Schnitt** (`z.frei`, `WELT.freigabe`): Akt 3 bleibt in `AKTE` nicht freigegeben;
+  Ort, Station, Bedingung (`zeige`, `probe`, `eintritt`) mit `akt:n` gelten erst, wenn Akt n freigegeben ist. `PRUEFUNG.loesbar` mit `halt(z)` (der Hauptlauf hält am Ende von Akt 2,
+  Akt 3 hat einen eigenen Suchlauf ab einem Stand am Ende von Akt 2). `tests/raeume-akt3.test.js`. Das Ende von Akt 2 schickt jetzt in den Ballettsaal statt zum Hafen (`ende2`).
 - **K33d (B11)** Das lose Plakat (Entwurf „Befunde nach Version 15“): Vor dem Theater zeigt das Raumbild ab `blatt2_suche` die lose Ecke und nach dem Abnehmen
   die leere Tafel (`bilder`). `theater_aussen.plakat_lose` (Ausgang) führt in die **Nahansicht**, einen eigenen kleinen Raum `plakatwand` mit `nah:true`. Dort:
   `plakat` (Gegenstand, mit leerer Hand: gibt `plakat`, setzt `plakat_ab`, `folgt:'fetzen'`), dann `fetzen` (Pips Frage als `choice`, gibt `blatt2_c`, setzt
@@ -139,11 +146,7 @@ Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32
 - Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu), K21 5 von 5, K22 (Teil B) 18 von 18, K23 22 von 22 (zwei überlebten zuerst: Abgeben trotz Sperre, Zusammensetzen mit einem Stück; Tests dazu), K24 27 von 27 (eine überlebte zuerst: eine Lage mit einer Karte zu viel; Test dazu).
 
 ## Nächster Schritt
-1. **Akt 3 (K31) ist pausiert** (Koordinator, 17.12.: zuerst ein spielbarer Akt 2). Die Vorarbeit von Etappe a liegt im Stash `kern-akt3-vorarbeit`
-   (a57aec3; Sicherung zusätzlich als Diff im Scratchpad): sechs Räume (Kaffeehaus außen und innen, Teestube, Hafen, Instrumentenbauer außen und innen), Stationen
-   mit `braucht:['auftrag3']`, Auftakt mit Iwanow und dem Pianisten (Trepak am Klavier), Hören-Orte (Spieluhr, Musiker, Matrose, Drehorgel mit Trepak), Wissen mit Belegen,
-   `loesbar` mit `halt` (Hauptlauf hält am Ende von Akt 2), `akt_ende` an Antworten in `WELT.knoten`, `tests/raeume-akt3.test.js`. Weiter mit `git stash apply a57aec3`
-   (enthält auch die K30-Regel; beim Anwenden die Konflikte in `pruefung.js` und den Tests zugunsten des Commits von K30 lösen).
+1. **Akt 3 (K31):** a erledigt. Weiter mit K31 b (Blatt 5, Chinesischer Tanz), c (Kolja fällt aus, drei Ersatzkinder), d (Blatt 6), e (Ende von Akt 3, Probebühne).
 3. **K15 Hausplan:** Bühne und Zuschauerraum im Foyer werden Ausgänge, sobald ihre Räume stehen (die Rundbogentür zum Probensaal ist seit K28 ein Ausgang); Hausplan als
    eigene `KARTE`-Instanz „haus“.
 4. **Textstudio:** alle gesprochenen Texte in eine Textdatei `texte.js` (Schlüssel je Zeile), damit Auftraggeber und Sprecher sie ohne Code lesen und ändern können.
@@ -194,6 +197,13 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   Zuschauerraum: `zuschauerraum-probe.jpg` mit `buehnenbild_steht` bis `akt2_ende`.
 - Übergang in Akt 2 jetzt an der blau-goldenen Tür (`foyer.zuschauerraum`, `akt_ende:1`); die Rundbogentür `foyer.ballettsaal` öffnet mit `auftrag2`.
 - Eine Melodie mit `vorlaeufig:true` hat noch keine Noten und Klänge (derzeit keine; der Schneeflockenwalzer hat seit dem Nachtrag K30 Noten).
+
+**K31a, für die Ansicht (Akt 3, Freigabe-Schnitt):**
+- `WELT.freigabe(z,AKTE,{entwurf})` setzt `z.frei` (letzter lückenlos freigegebener Akt) und gehört nach `WELT.neu`/`migriere` beim Laden; mit `entwurf:true` fällt die Grenze weg. Ohne `z.frei` gilt alles (Tests, Suchlauf).
+  Ort, Station und Bedingungen (`zeige`, `probe`, `eintritt`) mit `akt:n` gibt es erst bei `z.frei>=n`. Eine Station mit `akt` und `spaeter` ist gesperrt mit dieser Auskunft (`WELT.stationen`, `reise`).
+- `WELT.knoten(...).optionen[i].akt_ende`: die Ansicht prüft vor dem Wählen, ob der nächste Akt freigegeben ist.
+- Neue Figurenbilder (liegen vor): `iwanow`, `wirt`, `teedame`, `matrose`, `hafenarbeiter`, `instrumentenbauer`, `musiker`, `schiffsjunge`, `wirtssohn`, `tochter` (siehe `FIGUREN` und `docs/medien.md`).
+- Neue Klangfassungen: `klarinette`, `gitarre` (Menschen am Ort); noch keine Dateien, die Ansicht fällt auf `ausschnitt` zurück.
 
 **K33d, für die Ansicht (B11, das lose Plakat; betrifft auch `tests/e2e/akt1.spec.js`: der Weg zu Stück C von Blatt 2 hat sich geändert):**
 - **Nahansicht:** `RAEUME[raum].nah===true` (heute nur `plakatwand`) ist ein Raum wie jeder andere (Raumbild über `WELT.raumBild`, Orte, Flächen, `ausloesen`,

@@ -1,10 +1,10 @@
 /* Raum-Tests: Akt 1 ab K19 (Karte, Maßstab, Lagen, Pult, Hand, Blatt 2, Instrumente) (aufgeteilt in K29, damit node --test die Dateien parallel ausführt; gemeinsame Hilfen in tests/raeume-hilfen.js) */
-const{RAUM_IDS,MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
+const{RAUM_IDS,MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort}=require('./raeume-hilfen.js');
 
 /* ---- K19: Ausgänge zur Stadt mit großer Tippfläche ---- */
 test('Die Ausgänge zur Stadt haben eine Fläche am Bildrand, ihr Ankerpunkt liegt darin, und kein anderer Ankerpunkt liegt darin',()=>{
   const k=alleOrte().filter(([,o])=>o.ziel==='karte');
-  assert.equal(k.length,5);
+  assert.equal(k.length,8);
   const drin=(f,x,y)=>f.some(([x1,y1,x2,y2])=>x>=x1&&x<=x2&&y>=y1&&y<=y2);
   for(const[rid,o]of k){
     assert.ok(Array.isArray(o.flaeche)&&o.flaeche.length>=1,rid);
@@ -28,7 +28,7 @@ test('Die Fläche ändert den Suchlauf nicht: gleiche Zustandszahl, gleiche wirk
 /* ---- K19: Stadtplan in der Leiste, drinnen eine Antwort ---- */
 test('Stadtplan in der Leiste: draußen ist es der Ausgang zur Stadt des Raums, drinnen gibt es keinen',()=>{
   const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;z.tasche=['karte'];
-  const soll={markt:'wegweiser',theater_aussen:'strasse',buchladen_aussen:'strasse',suesswaren_aussen:'strasse',buehnenbau_aussen:'strasse'};
+  const soll={markt:'wegweiser',theater_aussen:'strasse',buchladen_aussen:'strasse',suesswaren_aussen:'strasse',buehnenbau_aussen:'strasse',kaffeehaus_aussen:'strasse',hafen:'wegweiser',instrumentenbauer_aussen:'strasse'};
   for(const rid of Object.keys(RAEUME)){
     z.raum=rid;const o=WELT.karteHier(RAEUME,z);
     if(RAEUME[rid].nah){assert.equal(o.id,'zurueck',rid+': aus der Nahansicht führt der Stadtplan erst zurück');continue}
@@ -226,9 +226,10 @@ test('Die Regel der Anlaufstelle sagt, wo Tschaikowski zu finden ist, ohne das Z
   assert.match(r,/^T\|Komm zu mir, sobald du etwas Neues gefunden hast\./);assert.match(r,/Arbeitszimmer/);assert.match(r,/hinter dem Büro/);
   assert.ok(!/zehn|Uhr|zugesperrt/i.test(r),r);
 });
-test('Die Anfangsszene und der Auftakt von Akt 2 sind geführt (gefuehrt:true): die Ansicht bietet kein Beenden; nur sie',()=>{
+test('Die Anfangsszene und die Auftakte von Akt 2 und 3 sind geführt (gefuehrt:true): die Ansicht bietet kein Beenden; nur sie',()=>{
   assert.equal(ort('foyer','tsch_anfang').gefuehrt,true);assert.equal(ort('orchestergraben','dirigent_auftakt').gefuehrt,true,'K28: der Auftakt von Akt 2 ebenso');
-  for(const[rid,o]of alleOrte())if(!['foyer.tsch_anfang','orchestergraben.dirigent_auftakt'].includes(rid+'.'+o.id))assert.equal(o.gefuehrt,undefined,rid+'.'+o.id);
+  assert.equal(ort('ballettsaal','iwanow_auftakt').gefuehrt,true,'K31: und der von Akt 3');
+  for(const[rid,o]of alleOrte())if(!['foyer.tsch_anfang','orchestergraben.dirigent_auftakt','ballettsaal.iwanow_auftakt'].includes(rid+'.'+o.id))assert.equal(o.gefuehrt,undefined,rid+'.'+o.id);
 });
 
 /* ---- K22a: Hören-Orte spielen ihre Fassung ---- */
@@ -537,7 +538,7 @@ test('Notizbuch: kein Eintrag liefert eine Fassung eines Orts (Orchester, Drehor
 test('Notizbuch: die Flöte ist ein Melodieinstrument, Triangel und Tamburin tippen mit; erst gesammelt, und nur bei benannten Melodien',()=>{
   const z=alleFlaggen(),m=WELT.notizbuch(z,KATALOG,RAEUME).melodien[0];
   assert.deepEqual(m.spielbarMit,[{id:'glockenspiel',name:'Glockenspiel'},{id:'kontrabass',name:'Kontrabass'},{id:'floete',name:'Querflöte'}],'das Klavier zählt nicht, es bleibt bei Tschaikowski');
-  assert.deepEqual(m.mittippenMit.map(i=>i.id),['triangel','tamburin','kleinetrommel']);
+  assert.deepEqual(m.mittippenMit.map(i=>i.id),['triangel','tamburin','kleinetrommel','becken']);
   delete z.flaggen['instrument:floete'];assert.deepEqual(WELT.notizbuch(z,KATALOG,RAEUME).melodien[0].spielbarMit.map(i=>i.id),['glockenspiel','kontrabass'],'ohne Flöte die übrigen');
   const f=KATALOG.instrumente.floete;assert.deepEqual([f.art,f.lage,f.umfang],['melodie',0,['c4','c7']]); // K28: Flöte wie notiert (Klangwerkstatt)da(f.bild);da(f.klang);
 });

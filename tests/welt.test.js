@@ -1960,3 +1960,25 @@ test('migriere (B11): die beantwortete alte Frage am losen Plakat wird zum neuen
   assert.ok(!n.flaggen.plakat_ab&&!n.tasche.includes('plakat')&&n.erledigt['theater_aussen.plakat_lose']);
   const hat={...alt,tasche:['karte','plakat','blatt2_c']};assert.equal(WELT.migriere(hat).tasche.filter(g=>g==='plakat').length,1,'kein zweites Plakat');
 });
+/* ---- K31: eine Antwort, die einen Akt beendet, zeigt das schon in knoten ---- */
+test('knoten: eine Antwort mit akt_ende trägt es in der Liste der Antworten (die Ansicht kann vorher entscheiden, ob der nächste Akt freigegeben ist)',()=>{
+  const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';R.b.orte.find(o=>o.id==='tsch').knoten.hallo.optionen[1].akt_ende=2;
+  const k=WELT.knoten(z,R,'tsch','hallo');
+  assert.equal(k.optionen.find(o=>o.i===1).akt_ende,2);assert.ok(k.optionen.filter(o=>o.i!==1).every(o=>!('akt_ende' in o)));
+});
+
+/* ---- K31: Freigabe-Schnitt (z.frei, akt an Orten, Bedingungen und Stationen) ---- */
+test('freigabe: z.frei ist der letzte Akt einer lückenlosen Reihe freigegebener Akte; mit entwurf fällt die Grenze weg',()=>{
+  const A=n=>[1,2,3].map(a=>({akt:a,freigegeben:a<=n})),z=WELT.neu(welt(),START);
+  assert.equal(WELT.freigabe(z,A(1)).frei,1);assert.equal(WELT.freigabe(z,A(3)).frei,3);assert.equal(WELT.freigabe(z,[{akt:1,freigegeben:true},{akt:2,freigegeben:false},{akt:3,freigegeben:true}]).frei,1);
+  assert.equal(WELT.freigabe(z,A(2),{entwurf:true}).frei,undefined);assert.equal(WELT.freigabe(z,null).frei,0);
+});
+test('Freigabe-Schnitt: ein Ort mit akt über z.frei ist unsichtbar, eine Bedingung (zeige, eintritt, probe) mit akt gilt nicht; ohne z.frei oder mit freiem Akt gilt alles wie sonst',()=>{
+  const R=welt();R.b.eintritt=[{akt:2,ort:'hans'}];R.b.orte[2].akt=2;R.b.orte.push({id:'bild',art:'ansehen',x:120,y:50,cap:'Bild',lines:['E|Ein Bild.'],zeige:{akt:2}});
+  const z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual([WELT.sichtbar(z,R.b.orte[2]),WELT.sichtbar(z,R.b.orte[4]),WELT.eintritt(z,R)],[true,true,'hans']);
+  z.frei=1;assert.deepEqual([WELT.sichtbar(z,R.b.orte[2]),WELT.sichtbar(z,R.b.orte[4]),WELT.eintritt(z,R)],[false,false,null]);
+  assert.deepEqual(WELT.ausloesen(z,R,'hans',null),{art:'unsichtbar'});
+  z.frei=2;assert.deepEqual([WELT.sichtbar(z,R.b.orte[2]),WELT.sichtbar(z,R.b.orte[4]),WELT.eintritt(z,R)],[true,true,'hans']);
+  assert.equal(WELT.sichtbar(Object.assign(WELT.klon(z),{frei:1}),R.b.orte[1]),true,'Orte ohne akt bleiben');
+});

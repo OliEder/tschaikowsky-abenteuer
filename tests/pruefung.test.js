@@ -1861,6 +1861,29 @@ test('prüfen: eine Melodie ohne Blatt (ohneBlatt:true) mit Noten braucht weder 
 });
 
 /* ---- K30: im Ballettsaal spielt nur das Klavier, Orchester nur an Orchester-Orten ---- */
+
+/* ---- K31: Hören-Ort mit vorläufiger Melodie ---- */
+test('prüfen: ein Hören-Ort mit vorläufiger Melodie nennt eine bekannte Fassung; der Klang kommt mit der Melodie',()=>{
+  const k=katOk();k.melodien.tanz={name:'Tanz',fundort:'aus der Teestube',vorlaeufig:true,aehnlich:[]};
+  const R=hoerWelt();R.a.orte.push({id:'teedose',art:'hoeren',x:20,y:50,cap:'Spieluhr',melodie:'tanz',fassung:'spieluhr',lines:['E|Eine Spieluhr spielt.']});
+  const dose=R.a.orte.find(o=>o.id==='teedose');
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),[]);
+  dose.fassung='gitarre';assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),[]);
+  dose.fassung='kazoo';hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),'a.teedose: fassung kazoo ist keine Fassung');
+  dose.fassung='gitarre';delete k.melodien.tanz.vorlaeufig;hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),'a.teedose: fassung gitarre gibt es für tanz nicht (klang)');
+});
+
+/* ---- K31: Suchlauf je Akt (halt) ---- */
+test('Suchlauf: an einem Stand mit halt endet der Suchlauf (Ende eines Akts); der Stand selbst zählt, weiter geht es nicht',()=>{
+  const R=welt();
+  const voll=PRUEFUNG.loesbar(R,KOMBI,START,imB,{max:1000,alle:true});
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,imB,{max:1000,alle:true,halt:imB});
+  assert.equal(r.loesbar,true);assert.ok(r.zustaende<voll.zustaende,'hinter b geht es nicht weiter');
+  assert.ok(r.alle.some(imB));assert.ok(r.nie.includes('b.raetsel'),'in b wird nichts mehr ausgelöst');
+  assert.throws(()=>PRUEFUNG.loesbar(R,KOMBI,START,imB,{halt:true}),/halt muss eine Funktion sein/);
+});
+
+/* ---- K31: im Ballettsaal spielt nur das Klavier, Orchester nur an Orchester-Orten ---- */
 const musikWelt=()=>{const R=hoerWelt();Object.assign(orgelIn(R),{fassung:'klavier'});return R};
 const katMusik=()=>{const k=katOk();k.melodien.marsch.klang=Object.fromEntries(['klavier','drehorgel','spieluhr','orchester','streicher','floeten'].map(f=>[f,'audio/stuecke/marsch/marsch-'+f+'.mp3']));return k};
 const pm=R=>PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katMusik()});
@@ -1994,6 +2017,7 @@ for(const[wer,aendere,meldung]of[
  ['figurVorspiel mit Pfad statt Name',R=>{tschIn(R).figurVorspiel={glockenspiel:'img/fig/x.webp'}},'b.tsch: figurVorspiel muss je Instrument den Namen einer Figur nennen'],
  ['figurVorspiel für ein Instrument, das es nicht gibt',R=>{tschIn(R).figurVorspiel={geige:'tsch-glocken'}},'b.tsch: figurVorspiel: geige ist kein Melodieinstrument im Katalog'],
  ['figurVorspiel für ein Instrument, das im Raum niemand vorspielt',R=>{delete tschIn(R).knoten.hallo.vorspiel},'b.tsch: figurVorspiel: im Raum b spielt niemand glockenspiel vor'],
+ ['figurVorspiel, wenn nur in einem anderen Raum jemand vorspielt',R=>{const v=tschIn(R).knoten.hallo.vorspiel;delete tschIn(R).knoten.hallo.vorspiel;R.a.orte.push({id:'mann',art:'gespraech',x:30,y:30,cap:'Mann',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hör mal.'],vorspiel:v,optionen:[{text:'Tschüs.',ende:true}]}}})},'b.tsch: figurVorspiel: im Raum b spielt niemand glockenspiel vor'],
 ])test('prüfen: '+wer,()=>{const R=vorspielWelt();aendere(R);hat(pruefVorspiel(R),meldung)});
 test('prüfen: tempo auch am vorspiel eines Paars (zuordnen)',()=>{
   const R=zuordWelt();zuIn(R).paare[0].vorspiel.tempo=125;assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),[]);
@@ -2049,4 +2073,21 @@ test('Suchlauf: kommt das große Instrument nur auf einem einmaligen Weg in eine
   k.danke={lines:['T|Nimm es.'],optionen:[{text:'Danke!',setzt:['instrument:glockenspiel'],ende:true},{text:'Lieber nicht.',ende:true}]};
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),[]);
   const l=PRUEFUNG.loesbar(R,KOMBI,START,ziel);assert.ok(!l.nie.includes('a.gs'),'der Spielort ist erreichbar: '+l.nie);
+});
+
+test('prüfen (K31): ein Ort mit akt gehört zu einem späteren Akt als sein Raum; der Akt steht in AKTE',()=>{
+  const ak=[{akt:1,titel:'A',raeume:['a','b'],ziel:()=>true,freigegeben:true,ausblick:['E|Ende.']},{akt:2,titel:'B',raeume:[],ziel:()=>true,freigegeben:false,ausblick:['E|Ende.']}];
+  delete ak[1].raeume;const R=welt();R.b.orte[2].akt=2;assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{akte:ak}),[]);
+  R.b.orte[2].akt=1;hat(PRUEFUNG.pruefen(R,KOMBI,START,{akte:ak}),'b.hans: akt 1 muss ein späterer Akt aus AKTE sein als der des Raums (1)');
+  R.b.orte[2].akt=3;hat(PRUEFUNG.pruefen(R,KOMBI,START,{akte:ak}),'b.hans: akt 3 muss ein späterer Akt aus AKTE sein als der des Raums (1)');
+  R.b.orte[2].akt='zwei';hat(PRUEFUNG.pruefen(R,KOMBI,START,{akte:ak}),'b.hans: akt muss eine ganze Zahl ab 1 sein');
+});
+
+test('prüfen (K31): eine Station eines späteren Akts trägt akt und die Auskunft spaeter für die Zeit vor der Freigabe',()=>{
+  const karte=()=>({bild:'k.jpg',stationen:{a:{name:'A',x:10,y:10,einstieg:['a','start']},b:{name:'B',x:90,y:10,einstieg:['b','tuer'],akt:2,spaeter:'E|Dieser Teil kommt noch.'}},wege:[['a','b',[[20,10],[80,10]]]],raumStation:{a:'a',b:'b'}});
+  const fehler=K=>PRUEFUNG.pruefen(welt(),KOMBI,START,{karte:K}).filter(m=>/akt|spaeter/.test(m));
+  assert.deepEqual(fehler(karte()),[]);
+  let K=karte();delete K.stationen.b.spaeter;hat(fehler(K),'eine Station mit akt braucht spaeter');
+  K=karte();delete K.stationen.b.akt;hat(fehler(K),'akt muss eine ganze Zahl ab 2 sein');
+  K=karte();K.stationen.b.akt=1;hat(fehler(K),'akt muss eine ganze Zahl ab 2 sein');
 });

@@ -9,10 +9,11 @@ const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nuss
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen','reihenfolge','dirigieren','zuordnen']; // order: Texte in Reihenfolge (alte Reise), reihenfolge: Bildkarten (welt.js)
 const LEUCHTET=['pip','notizbuch','karte']; // Knöpfe, die ein Gesprächsknoten einmal aufleuchten lassen kann
-const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel','streicher','floeten']; // streicher: Probe der Streicher (Ouvertüre im Auftakt von Akt 2) // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
+const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel','streicher','floeten','klarinette','gitarre']; // streicher: Probe der Streicher (Ouvertüre im Auftakt von Akt 2) // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
 const ORCHESTER_FASSUNGEN=['orchester','streicher','floeten']; // nur in Räumen mit musik:'orchester' (Orchestergraben, Zuschauerraum)
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
-const ZEILE=/^[ETPKBDGHZWNS]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja, dann "|" und Text
+const ZEILE=/^[ETPKBDGHZWNSIRLMFCOJUY]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja;
+// Akt 3: I Iwanow, R Kaffeehauswirt, L Teedame, M Matrose, F Hafenarbeiter, C Instrumentenbauer, O Kaffeehausmusiker, J Schiffsjunge, U Wirtssohn, Y Tochter der Teedame; dann "|" und Text
 const tempoOk=t=>t===undefined||(Number.isInteger(t)&&t>=60&&t<=400); // tempo eines vorspiel: Millisekunden je Einheit der Katalognoten (Vorgabe WELT.VORSPIEL_TEMPO)
 const FIGURNAME=/^[a-z0-9]+(-[a-z0-9]+)*$/; // Name einer Figur (Bild img/fig/<name>.webp)
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar
@@ -299,6 +300,7 @@ function pruefeOrt(k,o){
     if(!FIGUR_ARTEN.includes(o.art))fe('figur nur bei '+FIGUR_ARTEN.join(' und '));
     if(!(typeof o.figur==='string'&&FIGUR.test(o.figur)))fe('figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)')}
   if(o.flaeche!==undefined)pruefeFlaeche(o,fe);
+  if(o.akt!==undefined&&!(Number.isInteger(o.akt)&&o.akt>=1))fe('akt muss eine ganze Zahl ab 1 sein'); // der Ort gehört zu einem späteren Akt als sein Raum (Aufgabenbuch); gegen AKTE prüft pruefen
   if(o.versteckt!==undefined&&o.versteckt!==true)fe('versteckt muss true sein oder fehlen'); // versteckt (B8): die Ansicht zeigt den Ort nie an, ebenso jeden Nussknacker (art versteck)
   if((o.versteckt===true||o.art==='versteck')&&o.flaeche!==undefined)fe('ein versteckter Ort hat keine Fläche');
   if(o.figurBei!==undefined){ // Lage der Figur je Zustand (B14, WELT.figurLage); die Flaggen prüft pruefeVerweise
@@ -478,7 +480,9 @@ function pruefeVerweise(R,K,extra={}){
   for(const[,o,k]of orte)if(o.art==='hoeren'){
     if(!KAT)f.push(k+': art hoeren, aber kein Katalog übergeben');
     else if(obj(KAT.melodien)&&text(o.melodie)&&!hat(KAT.melodien,o.melodie))f.push(k+': unbekannte Melodie '+o.melodie);
-    else if(text(o.fassung)&&obj(KAT.melodien)){const m=KAT.melodien[o.melodie];if(!(obj(m)&&obj(m.klang)&&hat(m.klang,o.fassung)))f.push(k+': fassung '+o.fassung+' gibt es für '+o.melodie+' nicht (klang)')}
+    else if(text(o.fassung)&&obj(KAT.melodien)){const m=KAT.melodien[o.melodie];
+      if(obj(m)&&m.vorlaeufig===true){if(!FASSUNGEN.includes(o.fassung))f.push(k+': fassung '+o.fassung+' ist keine Fassung')} // vorläufig: der Klang kommt mit der Melodie aus der Klangwerkstatt
+      else if(!(obj(m)&&obj(m.klang)&&hat(m.klang,o.fassung)))f.push(k+': fassung '+o.fassung+' gibt es für '+o.melodie+' nicht (klang)')}
     if(KAT&&obj(KAT.melodien)&&text(o.melodie)&&hat(KAT.melodien,o.melodie)&&o.probe===undefined){ // außerhalb einer Probe: kein Orchester, und es klingt wie im Notizbuch
       const m=obj(KAT.melodien[o.melodie])?KAT.melodien[o.melodie]:{},fa=text(o.fassung)?o.fassung:'orchester';
       if(o.fassung==='orchester'||(o.fassung===undefined&&obj(m.klang)&&hat(m.klang,'orchester')))f.push(k+': Orchester nur bei einer Probe (probe)');
@@ -630,6 +634,9 @@ function pruefeKarte(K,R){
     if(!obj(s)){m('kein Objekt');continue}
     if(!text(s.name))m('name fehlt');
     for(const[n,max]of[['x',BREITE],['y',HOEHE]])if(!zahl(s[n],max))m(n+' muss eine Zahl von 0 bis '+max+' sein');
+    if(s.akt!==undefined||s.spaeter!==undefined){ // Freigabe-Schnitt (K31): eine Station eines späteren Akts; ist der Akt nicht freigegeben, ist sie gesperrt mit der Auskunft spaeter
+      if(!(Number.isInteger(s.akt)&&s.akt>=2))m('akt muss eine ganze Zahl ab 2 sein');
+      if(!(typeof s.spaeter==='string'&&ZEILE.test(s.spaeter)))m('eine Station mit akt braucht spaeter (Zeile mit Sprecher, solange der Akt nicht freigegeben ist)')}
     if(s.gesperrt!==undefined){ // Station eines späteren Akts: gesperrt mit Auskunft, ohne einstieg
       if(!(typeof s.gesperrt==='string'&&ZEILE.test(s.gesperrt)))m('gesperrt muss eine Zeile mit Sprecher sein');
       if(s.einstieg!==undefined)m('eine gesperrte Station hat keinen einstieg')}
@@ -862,7 +869,9 @@ function pruefen(R,K,start,extra){
   if(extra.akte!==undefined||extra.blaetterGesamt!==undefined)f.push(...pruefeAkte(extra.akte===undefined?[]:extra.akte,extra.blaetterGesamt));
   if(Array.isArray(extra.akte)&&extra.akte.some(a=>obj(a)&&a.raeume!==undefined)){ // Räume je Akt (Aufgabenbuch): jeder Raum in genau einem Akt
     const wo={};for(const a of extra.akte.filter(obj))for(const rid of(Array.isArray(a.raeume)?a.raeume:[])){if(!hat(R,rid))f.push('Akte: Akt '+a.akt+': unbekannter Raum '+rid);if(wo[rid])f.push('Akte: Raum '+rid+' steht in Akt '+wo[rid]+' und '+a.akt);wo[rid]=a.akt}
-    for(const rid of Object.keys(R))if(!wo[rid])f.push('Akte: Raum '+rid+' gehört zu keinem Akt')}
+    for(const rid of Object.keys(R))if(!wo[rid])f.push('Akte: Raum '+rid+' gehört zu keinem Akt');
+    for(const[rid,r]of Object.entries(R))if(obj(r)&&Array.isArray(r.orte))for(const o of r.orte)if(obj(o)&&Number.isInteger(o.akt)&&wo[rid]&&!(o.akt>wo[rid]&&extra.akte.some(a=>obj(a)&&a.akt===o.akt)))
+      f.push(rid+'.'+o.id+': akt '+o.akt+' muss ein späterer Akt aus AKTE sein als der des Raums ('+wo[rid]+')')}
   if(obj(extra.katalog)&&extra.katalog.aufgaben!==undefined)f.push(...pruefeAufgaben(extra.katalog.aufgaben,extra.akte));
   if(!Array.isArray(K)){f.push('Kombinationen fehlen (K muss eine Liste sein)');K=[]}
   for(const[rid,r]of Object.entries(R)){
@@ -1013,6 +1022,8 @@ function loesbar(R,K,start,ziel,opt=50000){
   const an=opt!==null&&typeof opt==='object'?opt:{max:opt},karte=an.karte||null;
   if(an.max!==undefined&&an.max!==null&&!(typeof an.max==='number'&&an.max>=0))throw new Error('loesbar: max muss eine Zahl ab 0 sein');
   const max=an.max==null?50000:an.max;
+  if(an.halt!==undefined&&typeof an.halt!=='function')throw new Error('loesbar: halt muss eine Funktion sein');
+  const halt=an.halt||null; // halt(z): an diesem Stand endet der Suchlauf (Ende eines Akts; der nächste Akt hat einen eigenen Suchlauf ab einem Stand)
   const orte=Object.entries(R).flatMap(([rid,r])=>r.orte.map(o=>[WELT.key(rid,o.id),o]));
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
   for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')
@@ -1023,6 +1034,7 @@ function loesbar(R,K,start,ziel,opt=50000){
     k0=zk(z0,ctx),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
   while(warte.length){
     const[kz,z]=warte.pop();
+    if(halt&&halt(z))continue;
     for(const[kc,c]of schritte(z,kz,R,K,ctx,erreicht,karte)){
       if(!vor.has(kc))vor.set(kc,[]);vor.get(kc).push(kz);
       if(!zust.has(kc)){

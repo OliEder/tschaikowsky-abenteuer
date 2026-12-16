@@ -98,10 +98,18 @@ const WELT=(()=>{
   const neu=(R,start)=>({raum:start.raum,pos:eingang(R,start.raum,start.eingang),tasche:[],hand:null,flaggen:{},erledigt:{},blaetter:[],stufe:{},gesehen:{},zaehler:{verweise:0,zuletzt:{}}});
   const ort=(R,raum,id)=>{const o=raumVon(R,raum).orte.find(x=>x.id===id);if(!o)throw new Error('Ort fehlt: '+key(raum,id));return o};
   /* Bedingung aus wenn (alle gesetzt) und nicht (keine gesetzt); fehlende Listen gelten als erfüllt */
-  const gilt=(z,b)=>(b.wenn||[]).every(f=>z.flaggen[f])&&!(b.nicht||[]).some(f=>z.flaggen[f]);
+  /* Freigabe-Schnitt (K31): z.frei ist der letzte freigegebene Akt (WELT.freigabe setzt ihn beim Laden aus AKTE; fehlt er, ist alles frei: Tests, Suchlauf, Entwurf).
+     Alles, was akt:n trägt (ein Ort, eine Bedingung in zeige, probe oder eintritt, eine Station), gibt es erst, wenn Akt n freigegeben ist. So bleibt ein späterer Akt
+     auch in alten Räumen unsichtbar, gleich welche Flaggen ein Stand schon trägt. */
+  const frei=(z,x)=>!(einfach(x)&&Number.isInteger(x.akt)&&Number.isInteger(z.frei)&&x.akt>z.frei);
+  function freigabe(z,AKTE,opt={}){
+    if(opt.entwurf===true){delete z.frei;return z}
+    let n=0;for(const a of Array.isArray(AKTE)?AKTE:[]){if(einfach(a)&&a.freigegeben===true&&a.akt===n+1)n=a.akt;else break}
+    z.frei=n;return z}
+  const gilt=(z,b)=>frei(z,b)&&(b.wenn||[]).every(f=>z.flaggen[f])&&!(b.nicht||[]).some(f=>z.flaggen[f]);
   /* B15 (K32): Ein gefundener Nussknacker (nuss:<raum>, Instrument erhalten oder Wissen gelesen) ist am Fundort fort. raum: der Raum des Orts (Standard der aktuelle). */
   const nussFort=(z,o,raum)=>{const l=einfach(o.lohn)?o.lohn:{};return!!z.flaggen['nuss:'+raum]&&(l.art==='instrument'||!!z.flaggen['gelernt:'+l.id])};
-  const sichtbar=(z,o,raum=z.raum)=>(!einfach(o.zeige)||gilt(z,o.zeige))&&!(o.art==='versteck'&&nussFort(z,o,raum));
+  const sichtbar=(z,o,raum=z.raum)=>frei(z,o)&&(!einfach(o.zeige)||gilt(z,o.zeige))&&!(o.art==='versteck'&&nussFort(z,o,raum));
   /* Versteckte Orte (B8, K32): Nussknacker (art versteck) und Orte mit versteckt:true. Die Ansicht zeigt sie nie an (kein Tippkreis, keine Fläche bei „Tippstellen zeigen“,
      nicht in der Tastaturfolge); antippen lassen sie sich trotzdem. */
   const versteckt=o=>!!o&&(o.art==='versteck'||o.versteckt===true);
@@ -207,7 +215,7 @@ const WELT=(()=>{
     const raus=new Set(da.filter(([a,i])=>frage(a)&&ausgeschoepft(z,o,id,kid,i,a,starts,weg)).map(([,i])=>i));
     const rest=da.filter(([,i])=>!raus.has(i));
     if(raus.size&&!rest.some(([a])=>frage(a))){const erste=da.find(([,i])=>raus.has(i));rest.push(erste);rest.sort((x,y)=>x[1]-y[1])}
-    return rest.map(([a,i])=>({i,text:a.text}))}
+    return rest.map(([a,i])=>({i,text:a.text,...(Number.isInteger(a.akt_ende)?{akt_ende:a.akt_ende}:{})}))} // akt_ende (K31): die Ansicht entscheidet vor dem Wählen, ob der nächste Akt freigegeben ist
   function knoten(z,R,id,kid){
     const o=ort(R,z.raum,id),n=knotenVon(o,kid);
     if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
@@ -277,16 +285,21 @@ const WELT=(()=>{
       return['finden','zusammen','zeigen','benennen'].map((s,i)=>({id:e.blatt+'_'+s,akt:e.akt,text:fuell(M[s],akk,gen),bekannt:bek[i]||fertig[i],erledigt:fertig[i],...(i===0?{teil:{hat,von}}:{})}))};
     const alleHaupt=(Array.isArray(A.haupt)?A.haupt:[]).filter(e=>einfach(e)&&nr.has(e.akt)).flatMap(schritte);
     const haupt=alleHaupt.filter(x=>opt.alle===true||x.bekannt||x.erledigt).map(({bekannt,erledigt,...x})=>({...x,status:erledigt?'erledigt':'offen'}));
-    const zaehl=(vorhandenIn,gefunden,eintrag)=>{const je={},liste=[];let g=0,v=0;
-      for(const a of akte){const ids=[...new Set((a.raeume||[]).filter(rid=>R[rid]).flatMap(rid=>vorhandenIn(rid)))],gef=ids.filter(gefunden);
+    /* Ein Ort zählt zu dem Akt seines Raums (AKTE[i].raeume), außer er trägt selbst akt (ein Ort von Akt 3 in einem Raum von Akt 1, etwa die neue Walze der Drehorgel):
+       sonst wäre die Sammlung eines Akts erst in einem späteren Akt vollständig. */
+    const aktVon={};for(const a of Array.isArray(AKTE)?AKTE:[])if(einfach(a))for(const rid of a.raeume||[])aktVon[rid]=a.akt;
+    const ortAkt=(rid,o)=>Number.isInteger(o.akt)?o.akt:einfach(o.probe)&&Number.isInteger(o.probe.akt)?o.probe.akt:aktVon[rid]; // eine Probe eines späteren Akts (der Pianist im Ballettsaal)
+    const orteVon=a=>Object.entries(R).flatMap(([rid,r])=>(r.orte||[]).filter(o=>ortAkt(rid,o)===a.akt).map(o=>[rid,o]));
+    const zaehl=(vorhanden,gefunden,eintrag)=>{const je={},liste=[];let g=0,v=0;
+      for(const a of akte){const ids=[...new Set(orteVon(a).flatMap(([rid,o])=>vorhanden(rid,o)))],gef=ids.filter(gefunden);
         je[a.akt]={gefunden:gef.length,vorhanden:ids.length};g+=gef.length;v+=ids.length;for(const id of gef)liste.push({...eintrag(id),akt:a.akt})}
       return{gefunden:g,vorhanden:v,je,liste}};
-    const orteIn=rid=>R[rid].orte||[],I=KAT.instrumente||{};
-    const nussknacker=zaehl(rid=>orteIn(rid).some(o=>o.art==='versteck')?[rid]:[],rid=>f('nuss:'+rid),rid=>({raum:rid,fundort:R[rid].titel}));
-    const instrumente=zaehl(rid=>orteIn(rid).flatMap(o=>[...(o.art==='versteck'&&einfach(o.lohn)&&o.lohn.art==='instrument'?[o.lohn.id]:[]),
-        ...Object.values(einfach(o.knoten)?o.knoten:{}).flatMap(n=>(n.optionen||[]).flatMap(x=>(x.setzt||[]).filter(t=>t.startsWith('instrument:')).map(t=>t.slice(11))))]).filter(id=>einfach(I[id])&&!I[id].ort),
+    const I=KAT.instrumente||{};
+    const nussknacker=zaehl((rid,o)=>o.art==='versteck'?[rid]:[],rid=>f('nuss:'+rid),rid=>({raum:rid,fundort:R[rid].titel}));
+    const instrumente=zaehl((rid,o)=>[...(o.art==='versteck'&&einfach(o.lohn)&&o.lohn.art==='instrument'?[o.lohn.id]:[]),
+        ...Object.values(einfach(o.knoten)?o.knoten:{}).flatMap(n=>(n.optionen||[]).flatMap(x=>(x.setzt||[]).filter(t=>t.startsWith('instrument:')).map(t=>t.slice(11))))].filter(id=>einfach(I[id])&&!I[id].ort),
       id=>f('instrument:'+id),id=>({id,name:I[id].name}));
-    const stuecke=zaehl(rid=>orteIn(rid).filter(o=>o.art==='hoeren'&&o.melodie).map(o=>o.melodie),id=>f('gehoert:'+id),id=>({id,name:f('kennt:'+id)&&(KAT.melodien||{})[id]?KAT.melodien[id].name:null}));
+    const stuecke=zaehl((rid,o)=>o.art==='hoeren'&&o.melodie?[o.melodie]:[],id=>f('gehoert:'+id),id=>({id,name:f('kennt:'+id)&&(KAT.melodien||{})[id]?KAT.melodien[id].name:null}));
     const G=einfach(A.gewichte)?A.gewichte:{haupt:1},erl=alleHaupt.filter(x=>x.erledigt).length;
     const teile=[['haupt',erl,alleHaupt.length],['nussknacker',nussknacker.gefunden,nussknacker.vorhanden],['instrumente',instrumente.gefunden,instrumente.vorhanden],['stuecke',stuecke.gefunden,stuecke.vorhanden]].filter(([n,,v])=>v>0&&Number(G[n])>0);
     const summe=teile.reduce((s,[n])=>s+G[n],0),anteil=summe?teile.reduce((s,[n,g,v])=>s+G[n]*g/v,0)/summe:0;
@@ -777,7 +790,7 @@ const WELT=(()=>{
      stationen liefert die sichtbaren Stationen für die Karte; reise zu einer gesperrten oder unsichtbaren Station gelingt nicht und meldet die Auskunft.
      Eine Station mit braucht (Flaggen) und sperrgrund ist gesperrt, bis alle Flaggen gesetzt sind (Stationen eines Akts, der erst mit dem Auftrag beginnt). */
   const stationSichtbar=(z,s)=>!einfach(s.zeige)||gilt(z,s.zeige);
-  const stationSperre=(z,s)=>typeof s.gesperrt==='string'?s.gesperrt:Array.isArray(s.braucht)&&!s.braucht.every(f=>z.flaggen[f])?s.sperrgrund:null;
+  const stationSperre=(z,s)=>!frei(z,s)?(typeof s.spaeter==='string'?s.spaeter:'E|Dieser Teil des Abenteuers kommt noch.'):typeof s.gesperrt==='string'?s.gesperrt:Array.isArray(s.braucht)&&!s.braucht.every(f=>z.flaggen[f])?s.sperrgrund:null;
   function stationen(z,K){
     return Object.entries(K.stationen).filter(([,s])=>einfach(s)&&stationSichtbar(z,s)).map(([id,s])=>{const g=stationSperre(z,s);return{id,name:s.name,x:s.x,y:s.y,gesperrt:!!g,...(g?{lines:[g]}:{})}})}
   function reise(z,R,K,station){
@@ -788,6 +801,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,figurBild,VORSPIEL_TEMPO,vorspielTempo,aufgaben,spieleMit,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,freigabe,migriere,ort,sichtbar,versteckt,figurLage,figurBild,VORSPIEL_TEMPO,vorspielTempo,aufgaben,spieleMit,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;
