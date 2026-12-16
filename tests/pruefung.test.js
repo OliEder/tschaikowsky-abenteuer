@@ -1812,3 +1812,8 @@ test('prüfen: weiter eines Raums sind drei Zeilen von Pip; sie werden gesproche
   R.a.weiter=['P|x','P|y'];hat(PRUEFUNG.pruefen(R,KOMBI,START),'a: weiter braucht drei Zeilen von Pip');
   R.a.weiter=['P|x','E|y','P|z'];hat(PRUEFUNG.pruefen(R,KOMBI,START),'a: weiter braucht drei Zeilen von Pip');
 });
+test('loesbar: der Suchlauf kann bei einem Spielstand beginnen (zum Beispiel am Anfang eines Akts)',()=>{
+  const R=welt(),z=require('../welt.js').neu(R,START);z.tasche=['schluessel'];
+  const r=PRUEFUNG.loesbar(R,KOMBI,z,y=>y.raum==='b');assert.equal(r.loesbar,true);
+  assert.deepEqual(z.tasche,['schluessel'],'der Stand selbst bleibt unverändert');
+});

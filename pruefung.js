@@ -842,6 +842,7 @@ function schritte(z,kz,R,K,ctx,erreicht,karte){
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).
    opt: eine Zahl ist die Obergrenze max der Zustände, ein Objekt {max,karte} gibt zusätzlich die Karte an (der Suchlauf reist dann über sie); ohne Angabe gilt max 50000.
+   start ist ein Eingang {raum,eingang} oder ein ganzer Spielstand (dann beginnt der Suchlauf dort, zum Beispiel am Anfang eines Akts).
    Mit alle:true liefert das Ergebnis zusätzlich alle erreichten Zustände (je Schlüssel der zuerst gefundene) in alle, damit Tests mehrere Fragen an einem Lauf prüfen.
    Mehr als max Zustände: Fehler, nie ein Ergebnis. nie: Orte, die in keinem erreichten Zustand auslösbar waren.
    sackgassen: Tasche und alle Flaggen (auch die ohne Bedingung) des zuerst gefundenen Zustands je Schlüssel; zwei Wege, die sich nur in solchen Flaggen unterscheiden, erscheinen als eine Sackgasse. */
@@ -855,7 +856,8 @@ function loesbar(R,K,start,ziel,opt=50000){
     for(const[kid,n]of Object.entries(o.knoten))n.optionen.forEach((a,i)=>{if(a.gibt)wichtig.add(WELT.keyAntwort(rid,o.id,kid,i))}); // ein gibt aus einem Gespräch kommt nur einmal
   const ctx={wichtig,wirksam:wirksameFlaggen(R),ziel};
   if(karte)for(const s of Object.values(karte.stationen||{}))for(const f of Array.isArray(s&&s.braucht)?s.braucht:[])ctx.wirksam.add(f); // eine Station mit braucht lenkt die Reise
-  const z0=WELT.neu(R,start),k0=zk(z0,ctx),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
+  const z0=start&&typeof start==='object'&&start.flaggen?WELT.klon(start):WELT.neu(R,start), // start: Eingang {raum,eingang} oder ein Spielstand (Suchlauf ab einem Akt)
+    k0=zk(z0,ctx),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
   while(warte.length){
     const[kz,z]=warte.pop();
     for(const[kc,c]of schritte(z,kz,R,K,ctx,erreicht,karte)){
