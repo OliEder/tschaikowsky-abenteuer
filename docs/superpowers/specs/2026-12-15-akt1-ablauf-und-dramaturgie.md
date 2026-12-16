@@ -153,3 +153,12 @@ Die Seite „Fragen“ im Notizbuch war fast immer leer. Sie wird zum **Aufgaben
 
 ### Kleinere Punkte
 Gestellte Fragen verschwinden (B4), Pflichtfrage nach dem Mäusekönig in der Anfangsszene und Tschaikowskis „keine Zeit“ (B12), versteckte Orte werden nie eingeblendet (B8), immer das Bild des Sprechers, bei der Auswahl der Angesprochene (B5), gewählte Antwort nicht wiederholen (B6), Pip läuft hinterher (B7), Buchhändler hinter dem Tresen (B14), Icons statt Emojis (B2, B3, B10), Violinschlüssel als eigene Zeichnung (B9).
+
+### Mittippen verständlich machen (Befund B18, Auftraggeber, 17.12.2026)
+Beobachtung: Beim Mittippen mit eigenen Instrumenten fehlt eine Erklärung und vor allem ein Einzählen, so verpasst man mindestens die ersten Takte; am schlimmsten: **Man weiß nicht, worauf man tippen soll.** Mittippen wird in Akt 3 und 4 zur Aufgabe, deshalb muss es vorher stimmen.
+- **Erklärung vor dem ersten Mal:** ein Satz und ein Bild, was zu tun ist („Tippe immer, wenn der Punkt die Linie trifft“), mit dem Instrument, das gleich klingt. Sie lässt sich wieder aufrufen.
+- **Einzählen:** Vor der Musik zählt ein deutlicher Klick einen ganzen Takt vor, im Tempo des Stücks, mit großen Zahlen („1 – 2 – 3“ im Dreiertakt); erst dann setzt die Musik ein, und der erste Tipp fällt auf die erste betonte Zählzeit.
+- **Man sieht, worauf man tippt:** eine Zählzeiten-Leiste. Die Zählzeiten kommen als Punkte auf eine feste Linie zu (oder eine Marke läuft über eine Reihe von Punkten), die betonten sind größer. Getroffen leuchtet ein Punkt auf („genau“ oder „fast“), verpasst bleibt er blass, ohne Tadel.
+- **Erst leicht, dann mehr:** zuerst nur die betonte Zählzeit („die Eins“), danach alle Zählzeiten; das Kind wählt, oder die Aufgabe gibt es vor.
+- **Üben ohne Ende:** Das Stück läuft in einer Schleife über wenige Takte, bis das Kind stoppt; am Ende eine freundliche Zusammenfassung (wie viele genau), keine Note.
+- Wo Mittippen eine Aufgabe ist, genügt eine erreichbare Schwelle (etwa die Hälfte der betonten Zählzeiten „genau“ oder „fast“), mit Hilfe in Stufen (langsamer, nur die Eins).
