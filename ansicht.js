@@ -431,7 +431,7 @@ function tabFalle(ov,beiEscape){
     if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(beiEscape)beiEscape();return}
     if(e.key!=='Tab')return;
     e.preventDefault();
-    const k=[...ov.querySelectorAll('button:not(:disabled),[tabindex="0"]')],n=k.length,i=k.indexOf(document.activeElement);
+    const k=[...ov.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),[tabindex="0"]')],n=k.length,i=k.indexOf(document.activeElement); // auch Regler und Auswahlfelder (Dirigentenpult, Zuordnen)
     if(!n)return ov.focus();
     k[i<0?(e.shiftKey?n-1:0):(i+(e.shiftKey?-1:1)+n)%n].focus()};
   document.addEventListener('keydown',h,true);
@@ -807,7 +807,7 @@ function reihenfolge(id){
   const reihe=f.ov.querySelector('#kreihe');
   /* Klangstäbe (K28b): statt eines Bilds ein Stab nach seiner Länge; Antippen spielt seinen Ton (Einzelton über Web Audio) */
   const maxL=Math.max(...K.karten.map(k=>Number.isFinite(k.laenge)?k.laenge:0),1);
-  const bildVon=k=>Number.isFinite(k.laenge)?`<svg class="stab" viewBox="0 0 40 44" aria-hidden="true"><rect x="${(20-18*k.laenge/maxL).toFixed(1)}" y="16" width="${(36*k.laenge/maxL).toFixed(1)}" height="12" rx="2"/><circle cx="${(20-18*k.laenge/maxL+3).toFixed(1)}" cy="22" r="1.3"/><circle cx="${(20+18*k.laenge/maxL-3).toFixed(1)}" cy="22" r="1.3"/></svg><span class="stabtext">${esc(k.text)}</span>`
+  const bildVon=k=>Number.isFinite(k.laenge)?`<svg class="stab" viewBox="0 10 40 24" aria-hidden="true"><rect x="${(20-18*k.laenge/maxL).toFixed(1)}" y="16" width="${(36*k.laenge/maxL).toFixed(1)}" height="12" rx="2"/><circle cx="${(20-18*k.laenge/maxL+3).toFixed(1)}" cy="22" r="1.3"/><circle cx="${(20+18*k.laenge/maxL-3).toFixed(1)}" cy="22" r="1.3"/></svg><span class="stabtext">${esc(k.text)}</span>`
     :k.bild?`<img src="${esc(k.bild)}" alt="${esc(k.text)}">`:`<span class="kplatzhalter">${esc(k.text)}</span>`;
   const stabTon=k=>{if(!k||typeof k.klang!=='string')return;const datei=k.klang.replace(/^audio\/spiel\//,'');
     spielIndex().then(I=>{let v=0;if(I)for(const ins of Object.values(I.instrumente||{}))for(const t of Object.values(ins.toene||{}))if(t.datei===datei)v=t.vorlauf_ms||0;tonSpielen({datei,vorlauf_ms:v})})};
@@ -1772,6 +1772,11 @@ function karteOeffnen(von){
   document.body.appendChild(ov);
   /* Wächter: Wird das Spiel verlassen (gen ändert sich) oder die Karte aus dem Dokument genommen, räumt er auf. */
   wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
+  /* A24e: Die Karte bekommt die Höhe, die Kopf und Ziele übrig lassen (--karte-rest in welt.css), auch wenn die Ziele in mehrere Zeilen umbrechen */
+  const mass=()=>{const m=ov.querySelector('.mbox'),s=ov.querySelector('.kartesvg');if(!m||!s||!ov.isConnected)return;
+    const st=getComputedStyle(ov),rest=m.getBoundingClientRect().height-s.getBoundingClientRect().height+(parseFloat(st.paddingTop)||0)+(parseFloat(st.paddingBottom)||0);
+    ov.style.setProperty('--karte-rest',Math.ceil(rest+1)+'px')};
+  mass();addEventListener('resize',mass);const ab0=ab;ab=()=>{removeEventListener('resize',mass);ab0()};
   ov.querySelector('button[data-st]:not(.alt)').focus()}
 
 /* Knöpfe einmal aufleuchten lassen (leuchtet am Gesprächsknoten, K22): pip, notizbuch, karte. Der Pip-Knopf erscheint dafür schon in der Szene
