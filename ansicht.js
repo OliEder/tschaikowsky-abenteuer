@@ -83,6 +83,10 @@ const inFlaeche=(o,[x,y])=>flaechen(o).some(q=>x>=q.x&&x<=q.x+q.w&&y>=q.y&&y<=q.
 /* ---------- Karte (rein, in Node testbar) ---------- */
 /* Linien der Wege (als Punktliste für polyline) und Pins mit Beschriftung. Karte: 160×100. Ein Zeichen der Beschriftung ist etwa 2,9 breit.
    anker: Die Beschriftung bleibt im Bild (am Rand beginnt oder endet der Text am Pin). ly: über dem Pin, ganz oben darunter. */
+/* Die Karte mit den sichtbaren Stationen (WELT.stationen, K29) und nur den Wegen zwischen ihnen; die aktuelle Station ist immer dabei (rein, in Node testbar) */
+function sichtbareKarte(K,ST,aktuell){
+  const da=new Set((ST||[]).map(x=>x.id));da.add(aktuell);
+  return{...K,stationen:Object.fromEntries(Object.entries(K.stationen).filter(([id])=>da.has(id))),wege:K.wege.filter(([a,b])=>da.has(a)&&da.has(b))}}
 function karteGeometrie(K,aktuell){
   if(!Object.prototype.hasOwnProperty.call(K.stationen,aktuell))throw new Error('Station unbekannt: '+aktuell);
   const S=K.stationen,pkt=id=>[S[id].x,S[id].y];
@@ -107,6 +111,8 @@ function karteGeometrie(K,aktuell){
     if(2+w>=s.x-8)for(const dy of[-14.5,-10,-5.5,8.5,12.5])kandidaten.push({anker:'start',lx:2,ly:s.y+dy}); // links am Bildrand bündig, nur wenn der Text bis nahe an den Pin reicht
     for(const dy of[17,-18.5,21])for(const[anker,dx]of[['middle',0],['start',4.5],['end',-4.5]])kandidaten.push({anker,lx:s.x+dx,ly:s.y+dy}); // weiter weg, wenn nahe Wege alles belegen (Station am Rand, K19d)
     if(2+w>=s.x-8)for(const dy of[17,-18.5,21])kandidaten.push({anker:'start',lx:2,ly:s.y+dy});
+    /* bei vielen Stationen (seit K29) noch weiter suchen: seitlich versetzt, dann in einem größeren Umkreis */
+    for(const dy of[-5.5,8.5,1.5,-10,12.5,-14.5,17,-18.5,21,-23,25])for(const dx of[8,-8,14,-14,20,-20])kandidaten.push({anker:dx>0?'start':'end',lx:s.x+dx,ly:s.y+dy});
     const wahl=kandidaten.find(c=>frei(kasten(c.anker,c.lx,c.ly)))||standard;
     belegt.push(kasten(wahl.anker,wahl.lx,wahl.ly));
     return{id,name:s.name,x:s.x,y:s.y,hier:id===aktuell,anker:wahl.anker,lx:wahl.lx,ly:wahl.ly}});
@@ -337,7 +343,8 @@ function tastHinweis(){
   if(P.tastenGezeigt||typeof matchMedia!=='function'||!matchMedia('(pointer:fine) and (hover:hover)').matches)return;
   const w=$('.world');if(!w||$('#tasthinweis'))return;
   const d=document.createElement('div');d.id='tasthinweis';d.className='tasthinweis';d.setAttribute('role','note');
-  setHTML(d,'⌨️ <b>Pfeiltasten</b>: laufen · <b>Eingabe</b>: benutzen · <b>N</b> Notizbuch · <b>T</b> Tasche · <b>H</b> Pip');
+  /* A und D laufen, W und E benutzen wie Eingabe (TASTEN); S hat keine Aufgabe, darum steht hier nicht „WASD“ */
+  setHTML(d,'⌨️ Pfeiltasten oder <kbd>A</kbd> <kbd>D</kbd>: laufen · <kbd>Eingabe</kbd>, <kbd>E</kbd> oder <kbd>W</kbd>: benutzen · <kbd>M</kbd> Stadtplan (draußen) · <kbd>N</kbd> Notizbuch · <kbd>T</kbd> Tasche · <kbd>H</kbd> Pip');
   w.appendChild(d);P.tastenGezeigt=true;save();later(tastHinweisWeg,9000)}
 function tastHinweisWeg(){const d=$('#tasthinweis');if(d)d.remove()}
 /* Fassung im Kopf (A19, Wunsch des Auftraggebers): klein neben dem Titel, damit man sieht, welche Fassung läuft (versionText aus app.js) */
@@ -515,6 +522,7 @@ function zeichneOrte(){
   if(auf.length)$('#spl').append(...fragment(auf.map((b,k)=>{const o=r.orte.find(x=>x.id===b.wo.ort);if(!o)return'';
     const oy=zeigen?-11:0; // mit „Tippstellen zeigen“ über dem Ring, damit er die Blätter nicht verdeckt
     return `<g class="aufpult" data-blatt="${esc(b.id)}" aria-hidden="true" transform="translate(${(o.x+k*1.6).toFixed(2)} ${(o.y+oy-k*1.1).toFixed(2)})"><rect x="-4.2" y="-5.6" width="8.4" height="6" rx=".4"/><path d="M-3.2 -4.2h6.4M-3.2 -3h6.4M-3.2 -1.8h6.4M-3.2 -.6h6.4"/></g>`}).join(''),true)); // im SVG-Namensraum
+  const zl=W.zielLeuchten;if(zl&&zl.raum===z.raum&&zl.ort){const g=$(`#spl [data-id="${CSS.escape(zl.ort)}"]`);if(g)g.classList.add('zielort')}
   figurenBlick();if(tastLauf.nah)nahZeigen();
   sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ausrichtung der Szene (A18): auf dem Telefon quer links (rechts bleibt der Streifen für das Gesprächsfeld), hoch oben (das Feld liegt darunter), sonst mittig.
@@ -625,7 +633,7 @@ function ansehen(g){
   setHTML(f.ov,`<div class="mbox"><div class="q" id="ansicht-titel">${esc(a.name)}</div><div class="anbild">${a.noten?notenbildVon(a.noten):`<div class="anzeichen" aria-hidden="true">${a.e}</div>`}</div>${a.noten&&(a.noten.riss.links||a.noten.riss.rechts)?'<p class="note anhinweis">Die gezackte Kante ist die Risskante.</p>':''}<div class="ansaetze">${(a.lines||[]).map(l=>{const[w,x]=split(l);return bubble(w,x)}).join('')}</div><div class="row2 anknoepfe">${knoepfe}</div></div>`);
   f.ov.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
     const was=b.dataset.a;
-    if(was==='summen'){melodieKlang(su.melodie,'summen');return mitlesen(f.ov.querySelector('.anbild svg.noten'),klangQuellen(KATALOG.melodien[su.melodie],'summen')[0])}
+    if(was==='summen'){melodieKlang(su.melodie,'summen',b);return mitlesen(f.ov.querySelector('.anbild svg.noten'),klangQuellen(KATALOG.melodien[su.melodie],'summen')[0])}
     if(was==='zu')return f.zu();
     if(was==='nehmen'){WELT.nimm(W.z,g,GEGENSTAENDE);speichere();f.zu();zeichneLeiste();const h=$('#hand');if(h)h.focus();return}
     if(was==='weglegen'){WELT.zurueck(W.z);speichere();f.zu();zeichneLeiste();return}
@@ -664,12 +672,16 @@ function tonSpielen(ton){
   if(!ton)return null;
   (window.__toene=window.__toene||[]).push(ton.datei);
   if(P.mute)return ton.datei;
-  tonPuffer(ton.datei).then(buf=>{const c=ktx();if(!buf||!c)return;const q=c.createBufferSource();q.buffer=buf;q.connect(c.destination);q.start(0,Math.max(0,(ton.vorlauf_ms||0)/1000))});
+  tonPuffer(ton.datei).then(buf=>{const c=ktx();if(!buf||!c)return;const q=c.createBufferSource();q.buffer=buf;q.connect(c.destination);q.start(0,Math.max(0,(ton.vorlauf_ms||0)/1000));
+    TOENE_AN.add(q);q.onended=()=>TOENE_AN.delete(q)});
   return ton.datei}
+/* die gerade klingenden Einzeltöne (für Stopp) */
+const TOENE_AN=new Set();
+function toeneStill(){TOENE_AN.forEach(q=>{try{q.stop()}catch(e){}});TOENE_AN.clear()}
 /* Das Fenster zum Spielen. art 'melodie' (ins: Instrument-id mit Tönen, mel: Melodie-id) oder 'takt' (ins: Schlaginstrument). nachher: nach dem Ende (Klavier: Tschaikowskis Satz). */
 function spielFenster(art,insId,melId,nachher,abbruch){
   const m=KATALOG.melodien[melId],K=KATALOG.instrumente[insId]||{};if(!m)return;
-  const f=fenster('spielen','Spielen',()=>{stopVoice();stopClip();document.removeEventListener('keydown',taste,true);if(fertig&&nachher)nachher();else if(abbruch)abbruch()});
+  const f=fenster('spielen','Spielen',()=>{stopVoice();stopClip();stoppZurueck();toeneStill();document.removeEventListener('keydown',taste,true);if(fertig&&nachher)nachher();else if(abbruch)abbruch()});
   let fertig=false,modus='gefuehrt',i=0,start=0,aufnahme=[],treffer=0,schlaege=0;
   const noten=m.noten,titel=art==='takt'?`🥁 Mittippen: ${esc(m.name)} mit ${esc(K.name||insId)}`:`🎶 ${esc(m.name)} auf ${insId==='klavier'?'dem Klavier':'der '+esc(K.name||insId)}`;
   setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="spielen-titel">${titel}</div><button class="btn sm alt" data-a="zu">✕ Schließen</button></div>
@@ -701,7 +713,10 @@ ${art==='melodie'?`<div class="row2 spmodus" role="group" aria-label="Wie spiele
       f.ov.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{modus=b.dataset.m;zeigeModus()});
       f.ov.querySelector('#sptipp').onclick=()=>spiele(i,null);
       f.ov.querySelectorAll('.sptaste').forEach(b=>b.onclick=()=>spiele(i,+b.dataset.midi));
-      f.ov.querySelector('[data-a="nochmal"]').onclick=()=>{const a=aufnahme.slice();a.forEach(([t,ton])=>later(()=>tonSpielen(ton),t))};
+      /* Anhören: die gespielte Melodie in derselben Zeit; der Knopf wird zum Stopp (halt: geplante Töne verwerfen, klingende anhalten) */
+      f.ov.querySelector('[data-a="nochmal"]').onclick=e=>{const b=e.currentTarget,a=aufnahme.slice();let aus=false;
+        const uhr=a.map(([t,ton])=>later(()=>{if(!aus)tonSpielen(ton)},t)),bis=performance.now()+(a.length?a[a.length-1][0]:0)+1200;
+        stoppKnopf(b,()=>{aus=true;uhr.forEach(clearTimeout);toeneStill()},()=>!aus&&performance.now()<bis)};
       zeigeModus();f.ov.querySelector('#sptipp').focus()}
     else{
       /* Mittippen: die Summen-Fassung läuft (Klänge an ihrem Ort: das Kind summt selbst), die Zählzeiten aus zeiten.json */
@@ -845,7 +860,7 @@ function legen(id,vonG){
   f.ov.querySelector('#lzu').onclick=()=>f.zu();
   f.ov.querySelector('#lpip').onclick=()=>{
     if(fertig||G!==gen)return;
-    const h=WELT.hinweis(W.z,RAEUME,KOMBI,Math.random,PIP_WARTE);speichere();
+    const h=WELT.hinweis(W.z,RAEUME,KOMBI,Math.random,PIP_WARTE,KARTE);speichere();
     if(!h)return;const[w,t]=split(h.text);setHTML(f.ov.querySelector('#lhilfe'),bubble(w,t));speak(t)};
   zeichne('.stueck[data-i="0"]')}
 
@@ -964,7 +979,7 @@ function notizbuch(tab='melodien'){
   /* Spielen und Mittippen mit gesammelten Instrumenten (A23): das Notizbuch schließt, das Spielfenster öffnet */
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-spiel],[data-tipp]');if(!b)return;const art=b.dataset.spiel?'melodie':'takt',ins=b.dataset.spiel||b.dataset.tipp,mel=b.dataset.mel;zu();spielFenster(art,ins,mel)});
   /* Summen eines Notenblatts: die Summen-Fassung, die Marke läuft im Notenbild des Blatts mit */
-  ov.addEventListener('click',e=>{const b=e.target.closest('[data-nbsummen]');if(!b)return;spielte=true;const m=b.dataset.nbsummen;melodieKlang(m,'summen');mitlesen(b.closest('.mel').querySelector('svg.noten'),klangQuellen(KATALOG.melodien[m],'summen')[0])});
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-nbsummen]');if(!b)return;spielte=true;const m=b.dataset.nbsummen;melodieKlang(m,'summen',b);mitlesen(b.closest('.mel').querySelector('svg.noten'),klangQuellen(KATALOG.melodien[m],'summen')[0])});
   /* Rahmen (Kopf, Lesezeichen, Blättern) nur einmal; danach wechseln nur Seiten und Zustände. So bleiben die Knöpfe dieselben Elemente, und ein schneller
      zweiter Tipp auf „Seite weiter“ zählt (der Doppelklick-Schutz verwirft sonst Tipps auf eben ersetzte Knöpfe). */
   const zeichne=(n,richtung=0,neuPos=null)=>{
@@ -1028,9 +1043,9 @@ function klangQuellen(mel,fassung){
 /* Spielt die erste Quelle, die sich laden lässt; schlägt eine fehl (404, Fehler), kommt ohne Hänger die nächste. Bei Ton aus nichts.
    Gibt die gewählte Quelle zurück (für Tests über mu.src sichtbar). */
 let klangNr=0;
-function spieleKlang(quellen){
+function spieleKlang(quellen,knopf){
   if(P.mute||!quellen||!quellen.length)return;
-  stopVoice();stopClip();
+  stopVoice();stopClip();stoppZurueck();
   const nr=++klangNr,g=gen;let i=0,versuch=0;
   /* Fehler und abgelehntes play() melden denselben Fehlschlag: weiter nur einmal je Versuch und nur, solange die Quelle noch gilt */
   const naechste=()=>{
@@ -1038,8 +1053,57 @@ function spieleKlang(quellen){
     const q=quellen[i++],v=++versuch,fehl=()=>{if(v===versuch&&nr===klangNr&&decodeURI(mu.src).endsWith(q))naechste()};
     mu.onerror=fehl;
     mu.src=q;const pr=mu.play();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name!=='AbortError')fehl()})};
-  naechste()}
-const melodieKlang=(id,fassung)=>spieleKlang(klangQuellen(KATALOG.melodien[id],fassung));
+  naechste();stoppKnopf(knopf)}
+const melodieKlang=(id,fassung,knopf)=>spieleKlang(klangQuellen(KATALOG.melodien[id],fassung),knopf);
+
+/* ---------- Stopp (Wunsch des Auftraggebers: jedes Stück lässt sich beenden) ----------
+   Der Knopf, der ein Stück gestartet hat, wird zum „⏹ Stopp“, solange es klingt; ein zweiter Tipp hält es an, danach steht wieder der alte Text da.
+   Startet ein Stück ohne Knopf (Hören-Ort, Klavier, Drehorgel, Vorspiel am Pult, Mittippen), erscheint ein eigener Stopp-Knopf dort, wo das Kind gerade
+   ist: im obersten Fenster oder in der Szene. Esc hält den Klang an, bevor es ein Fenster schließt. Es klingt immer nur ein Stück (mu, ein Element);
+   halt und laeuft erlauben auch andere Klänge (die Einzeltöne beim Nachspielen über Web Audio). */
+let stoppAn=null,stoppWache=0;
+const STOPP_TEXT='<span aria-hidden="true">⏹</span> Stopp';
+function muLaeuft(){return!!mu.src&&!/^data:/.test(mu.src)&&!mu.paused&&!mu.ended}
+/* in der Szene steht der eigene Stopp-Knopf in der Kopfleiste (dort verdeckt er keinen Ort) */
+function stoppOrt(){const o=[...document.querySelectorAll('.ov2')].pop();return o?o.querySelector('.mbox')||o:$('#pknoepfe')||$('.play .hud')||$('.world')}
+function stoppZurueck(){
+  if(!stoppAn)return;const s=stoppAn;stoppAn=null;clearInterval(stoppWache);
+  if(s.eigen){s.knopf.remove();return}
+  if(!s.knopf.isConnected)return;
+  setHTML(s.knopf,s.inhalt);s.knopf.classList.remove('stoppt');
+  if(s.label===null)s.knopf.removeAttribute('aria-label');else s.knopf.setAttribute('aria-label',s.label)}
+function klangStopp(){if(!stoppAn){stopClip();return}const s=stoppAn;stoppZurueck();s.halt()}
+function stoppKnopf(knopf,halt=stopClip,laeuft=muLaeuft){
+  stoppZurueck();
+  if(P.mute)return;
+  let eigen=false;
+  if(!knopf||!knopf.isConnected||knopf.tagName!=='BUTTON'){ // ohne Startknopf (oder mit einem Behälter als Ort): ein eigener Stopp-Knopf
+    const ort=knopf&&knopf.isConnected&&knopf.tagName!=='BUTTON'?knopf:stoppOrt();if(!ort)return;
+    knopf=document.createElement('button');knopf.className='btn sm gold klangstopp';knopf.id='klangstopp';eigen=true;
+    if(ort.classList.contains('hud')){knopf.className='hb klangstopp';const rp=ort.querySelector('#rp');ort.insertBefore(knopf,rp||null)}else ort.appendChild(knopf)}
+  stoppAn={knopf,eigen,halt,laeuft,inhalt:knopf.innerHTML,label:knopf.getAttribute('aria-label')};
+  setHTML(knopf,STOPP_TEXT);knopf.setAttribute('aria-label','Musik anhalten');knopf.classList.add('stoppt');
+  /* zurück, sobald das Stück vorbei ist; ein eigener Knopf zieht mit, wenn sein Fenster zugeht und der Klang weiterläuft */
+  let still=0;const g=gen;
+  stoppWache=setInterval(()=>{
+    const s=stoppAn;if(!s){clearInterval(stoppWache);return}
+    if(g!==gen){stoppZurueck();return}
+    if(!s.laeuft()){if(++still>=3)stoppZurueck();return}
+    still=0;
+    if(s.eigen&&!s.knopf.isConnected){const o=stoppOrt();if(!o)return stoppZurueck();s.knopf.className=o.classList.contains('hud')?'hb klangstopp stoppt':'btn sm gold klangstopp stoppt';o.appendChild(s.knopf)}
+    else if(!s.eigen&&!s.knopf.isConnected)stoppZurueck()},200)}
+/* ein Tipp auf den Stopp-Knopf hält an, bevor der Knopf seine eigentliche Aufgabe tut; Esc ebenso, bevor ein Fenster zugeht */
+if(typeof document!=='undefined'){ // nur im Browser (in Node werden nur die reinen Teile geprüft)
+addEventListener('click',e=>{
+  const s=stoppAn,b=e.target&&e.target.closest&&e.target.closest('button');
+  if(!s||!b||b!==s.knopf)return;
+  e.preventDefault();e.stopImmediatePropagation();klangStopp()},true);
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  const an=stoppAn?stoppAn.laeuft():muLaeuft();if(!an)return;
+  e.preventDefault();e.stopImmediatePropagation();klangStopp()},true);
+/* die Anhören-Knöpfe (data-clip, Klang aus app.js) werden ebenso zum Stopp */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-clip]');if(b&&!P.mute)stoppKnopf(b)});}
 
 /* ---------- Mitlaufende Noten (A19) ----------
    Während eine Fassung klingt, läuft im Notenbild eine Marke mit und die klingende Note leuchtet. Die Zeiten liefert die Klangwerkstatt je Datei
@@ -1102,7 +1166,7 @@ function taktKnopf(m,quelle){
   let ziele=[],treffer=0,n=0;const g=gen;
   zeitenHolen().then(()=>{const k=zeitenSchluessel(quelle),e=ZEITEN&&k&&ZEITEN.dateien[k];ziele=e?zielSchlaege(e.takte,m.takt,e.dauer):[]});
   b.onclick=()=>{n++;const r=taktBewertung(mu.currentTime,ziele);if(r.art!=='nichts')treffer++;b.classList.remove('genau','fast');void b.offsetWidth;if(r.art!=='nichts')b.classList.add(r.art);anz.textContent=`${treffer} von ${n} im Takt`};
-  const weg=()=>{if(!b.isConnected)return;if(g!==gen||!$('.play[data-mode="talk"], #p.gesp')||mu.ended){b.remove();anz.remove();return}later(weg,400)};later(weg,800)}
+  const weg=()=>{if(!b.isConnected)return;if(g!==gen||!$('.play[data-mode="talk"], #p.gesp')||mu.ended||(!P.mute&&mu.paused)){b.remove();anz.remove();return}later(weg,400)};later(weg,800)}
 function notenzeile(m,quelle){
   const welt=$('.world');if(!welt)return;
   let z=$('#notenzeile');if(!z){z=document.createElement('div');z.id='notenzeile';z.className='notenzeile';z.setAttribute('aria-hidden','true');welt.appendChild(z)}
@@ -1294,11 +1358,17 @@ function tippe(id,laufen=true,stelle=null){
   const z=W.z,o=WELT.ort(RAEUME,z.raum,id),von=z.raum;
   if(!WELT.sichtbar(z,o))return;
   W.busy=true;W.zuletzt=id;leerWeg();
+  if(W.zielLeuchten&&W.zielLeuchten.raum===z.raum&&W.zielLeuchten.ort===id)W.zielLeuchten=null; // angekommen: das Leuchten endet
   /* zu einer Figur: neben sie, nicht in sie hinein (auch wenn auf die Figur selbst getippt wurde) */
   const neben=o.figur?nebenFigur(RAEUME[z.raum].weg,z.pos[0],[o.x,o.y],abstandZu(o)):null;
   const ziel=neben?[neben.x,neben.y]:stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
   if(laufen)schimmer(...(ziel!==stelle&&o.figur?[o.x,o.y-figurHoehe(o,raumMass())/2]:ziel));
   const los=()=>{
+    /* Ausschnitt (K28d): führt ein Ausgang mit akt_ende:n in einen Akt, der nicht freigegeben ist, zeigt die Ansicht nur den Abschluss von Akt n und bleibt im Raum */
+    if(o.art==='ausgang'&&Number.isInteger(o.akt_ende)&&typeof AKTE!=='undefined'){
+      const naechster=AKTE.find(a=>a.akt===o.akt_ende+1),probe=WELT.ausloesen(WELT.klon(z),RAEUME,id,undefined,Math.random,null);
+      if(naechster&&naechster.freigegeben===false&&probe.art==='ausgang')
+        return sprich(Array.isArray(o.uebergang)?o.uebergang:[],()=>aktEnde(o.akt_ende,()=>{W.busy=false;pruefeEnde()}))}
     const nuss='nuss:'+z.raum,vorher=!!z.flaggen[nuss],hand=z.hand,r=WELT.ausloesen(z,RAEUME,id,undefined,Math.random,typeof HAND_SAETZE!=='undefined'?HAND_SAETZE:null);
     if(r.art==='versteck')r.erstfund=!vorher&&!!z.flaggen[nuss];
     if(r.art==='unsichtbar'){W.busy=false;return zeichneOrte()}
@@ -1350,7 +1420,10 @@ function antwort(r,id,von){
       const n=nebenFigur(RAEUME[W.z.raum].weg,W.z.pos[0],[p.x,p.y],abstandZu(p));
       return gehe([n.x,n.y],()=>{zurFigurSchauen(n.figurLinks);gespraech(r)})}
     case 'raetsel':return loese(r.raetsel,id);
-    case 'ausgang':return wechsle(r,von);
+    case 'ausgang':
+      /* Ausgang mit akt_ende (beim ersten Durchgehen): erst die Übergangszeilen, dann der Abschluss des Akts, dann der neue Raum */
+      if(Number.isInteger(r.akt_ende))return sprich(Array.isArray(r.lines)?r.lines:[],()=>aktEnde(r.akt_ende,()=>wechsle(r,von)));
+      return wechsle(r,von);
     case 'karte':return karteOeffnen(r.von);
     case 'leer':return sprich(['P|Das hast du schon erledigt.'],weiter);
     default:return weiter()}}
@@ -1402,7 +1475,7 @@ function pultAblauf(id){
   setHTML(box,`<div class="pult" data-schritt="summen"><div class="pblatt" role="img" aria-label="Das Notenblatt auf dem Pult">${bild}<span class="pklang" aria-hidden="true">♪</span></div><div class="pfeld" id="pfeld" aria-live="polite"></div><div class="pknoepfe" id="pknoepfe" role="group" aria-label="Am Notenpult"></div>${P.mute?'<p class="note pton">Mit Ton klingt das Blatt: oben 🔇 antippen.</p>':''}</div><button class="btn sm alt" id="zurueck">↩ Zurück zum Raum</button>`);
   const feld=$('#pfeld'),knoepfe=$('#pknoepfe'),pult=box.querySelector('.pult');
   const zu=(dann)=>{
-    if(!offen)return;offen=false;pultAb();stopClip();stopVoice();
+    if(!offen)return;offen=false;pultAb();stopClip();stoppZurueck();stopVoice();
     welt.classList.remove('raetsel','nachhoeren');setHTML(box,'');mode('task');zeichneOrte();zeichneLeiste();speichere();
     if(dann)dann();else{W.busy=false;fokus()}};
   /* Sätze nacheinander im Feld: Weiter-Knopf, mit Ton nach der Aufnahme bzw. Lesezeit von selbst (wie die Sprechblasen), dann fertig() */
@@ -1419,18 +1492,18 @@ function pultAblauf(id){
       speak(t,()=>{if(P.auto)eins()})};
     zeig()};
   const knopf=(id2,text,cls='alt')=>`<button class="btn sm ${cls}" data-p="${esc(id2)}">${esc(text)}</button>`;
-  const binde=f=>{knoepfe.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>f(b.dataset.p));const e=knoepfe.querySelector('[data-p]');if(e)e.focus()};
-  const klang=(fassung,mel=p.melodie)=>{melodieKlang(mel,fassung);
+  const binde=f=>{knoepfe.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>f(b.dataset.p,b));const e=knoepfe.querySelector('[data-p]');if(e)e.focus()};
+  const klang=(fassung,mel=p.melodie,knopf)=>{melodieKlang(mel,fassung,knopf);
     if(mel===p.melodie)mitlesen(pult.querySelector('.pblatt svg.noten'),klangQuellen(KATALOG.melodien[mel],fassung)[0]); // der Vergleich (anderes Stück) passt nicht zum Blatt
     if(P.mute)return;pult.classList.add('klingt');later(()=>pult.classList.remove('klingt'),2500)};
   const schritt=n=>{pult.dataset.schritt=n};
   const summen=()=>{schritt('summen');sage(p.summen.lines,()=>{
     setHTML(feld,'');setHTML(knoepfe,knopf('summen','🎶 Ich summe es','gold')+knopf('weiter','Weiter: vorspielen ➜'));
-    binde(a=>{if(a==='summen')return klang('summen');vorspielen()})})};
+    binde((a,b)=>{if(a==='summen')return klang('summen',p.melodie,b);vorspielen()})})};
   const vorspielen=()=>{schritt('vorspielen');sage(p.vorspielen.lines,()=>{
-    pult.classList.add('amklavier');klang('klavier');
+    pult.classList.add('amklavier');
     setHTML(feld,`<p class="note pspielt"><span aria-hidden="true">🎹</span> Tschaikowski spielt am Klavier.</p>`);
-    setHTML(knoepfe,knopf('frage','Weiter ➜','gold'));binde(()=>frage())})};
+    setHTML(knoepfe,knopf('frage','Weiter ➜','gold'));binde(()=>frage());klang('klavier',p.melodie,knoepfe)})};
   const frage=()=>{schritt('frage');p=WELT.pult(W.z,RAEUME,id,KATALOG);sage(p.frage.lines,()=>{
     setHTML(knoepfe,p.frage.optionen.map((o,n)=>`<button class="opt" data-p="${esc(o.id)}">${n+1}. ${esc(o.text)}</button>`).join(''));
     binde(antworte)})};
@@ -1438,7 +1511,7 @@ function pultAblauf(id){
     const r=WELT.benenne(W.z,RAEUME,id,KATALOG,a);speichere();
     switch(r.art){
       case 'nochmal':return sage(r.lines,()=>{klang('klavier');frage()});
-      case 'falsch':return sage(r.lines,()=>{klang('klavier',r.vergleich);setHTML(knoepfe,knopf('frage','Weiter ➜','gold'));binde(()=>frage())});
+      case 'falsch':return sage(r.lines,()=>{setHTML(knoepfe,knopf('frage','Weiter ➜','gold'));binde(()=>frage());klang('klavier',r.vergleich,knoepfe)});
       case 'spaeter':return sage(r.lines,()=>zu());
       case 'richtig':return sage(r.lines,()=>zu(()=>{if(r.wissen)notiereWissen(r.wissen);W.busy=false;pruefeEnde()}));
       default:return}};
@@ -1507,19 +1580,25 @@ function wechsle(r,von){
 
 /* Karte: alle Stationen sichtbar, Antippen schickt die Figur dorthin. Die Textliste darunter ist der Weg für Tastatur und Vorlesen (die Zeichnung ist aria-hidden). */
 function karteOeffnen(von){
-  const aktuell=WELT.stationVon(KARTE,von),S=KARTE.stationen,g=gen,play=$('.play');
-  const geo=karteGeometrie(KARTE,aktuell);
+  const aktuell=WELT.stationVon(KARTE,von),g=gen,play=$('.play');
+  /* K29: nur sichtbare Stationen; eine gesperrte zeigt ein Schloss und gibt Auskunft (lines), statt hinzufahren */
+  const ST=typeof WELT.stationen==='function'?WELT.stationen(W.z,KARTE):Object.entries(KARTE.stationen).map(([id,s])=>({id,...s}));
+  const KS=sichtbareKarte(KARTE,ST,aktuell),S=KS.stationen;
+  const zu2=id=>ST.find(x=>x.id===id&&x.gesperrt);
+  const zielSt=W.zielLeuchten?WELT.stationVon(KARTE,W.zielLeuchten.raum):null;
+  const geo=karteGeometrie(KS,aktuell);
   const ov=document.createElement('div');
   ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Karte');ov.tabIndex=-1;
   const wege=geo.wege.map(w=>`<polyline class="kunter" points="${w}"/><polyline class="kpfad" points="${w}"/>`).join('');
-  const pins=geo.pins.map(p=>`<g class="pin${p.hier?' hier':''}" data-st="${p.id}" transform="translate(${p.x} ${p.y})"><circle class="punkt" r="3.4"/><text x="${(p.lx-p.x).toFixed(1)}" y="${(p.ly-p.y).toFixed(1)}" text-anchor="${p.anker}">${esc(p.name)}</text><circle class="treffer" r="7"/></g>`).join('');
-  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><image href="img/karte.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${wege}${pins}<g id="kmarke" transform="translate(${S[aktuell].x} ${S[aktuell].y})"><circle r="2.4"/></g></svg><div class="kfuss"><div class="ziele" role="group" aria-label="Ziele">${Object.entries(S).map(([id,s])=>`<button class="btn sm${id===aktuell?' alt':''}" data-st="${id}"${id===aktuell?' aria-label="'+esc(s.name)+' (hier)"':''}>${id===aktuell?'📍 ':''}${esc(s.name)}</button>`).join('')}</div><button class="btn sm alt" id="knb" aria-label="Notizbuch öffnen"><span aria-hidden="true">📒</span> Notizbuch</button><button class="btn sm alt" id="kzu">↩ Zurück</button></div></div>`);
+  const pins=geo.pins.map(p=> `<g class="pin${p.hier?' hier':''}${zu2(p.id)?' gesperrt':''}${p.id===zielSt?' ziel':''}" data-st="${p.id}" transform="translate(${p.x} ${p.y})"><circle class="punkt" r="3.4"/><text x="${(p.lx-p.x).toFixed(1)}" y="${(p.ly-p.y).toFixed(1)}" text-anchor="${p.anker}">${esc(p.name)}</text><circle class="treffer" r="7"/></g>`).join('');
+  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><image href="img/karte.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${wege}${pins}<g id="kmarke" transform="translate(${S[aktuell].x} ${S[aktuell].y})"><circle r="2.4"/></g></svg><div class="kfuss"><div class="ziele" role="group" aria-label="Ziele">${Object.entries(S).map(([id,s])=>`<button class="btn sm${id===aktuell?' alt':''}${zu2(id)?' gesperrt':''}" data-st="${id}"${id===aktuell?' aria-label="'+esc(s.name)+' (hier)"':zu2(id)?' aria-label="'+esc(s.name)+' (noch zu)" title="'+esc(s.name)+'"':''}>${id===aktuell?'📍 '+esc(s.name):zu2(id)?'<span aria-hidden="true">🔒</span>':esc(s.name)}</button>`).join('')}</div><button class="btn sm alt" id="knb" aria-label="Notizbuch öffnen"><span aria-hidden="true">📒</span> Notizbuch</button><button class="btn sm alt" id="kzu">↩ Zurück</button></div></div>`);
   let wache=0,unterwegs=false,ab=()=>{};
   const zu=()=>{clearInterval(wache);ab();ov.remove();if(play)play.inert=false};
   const bleibe=()=>{zu();W.busy=false;fokus()};
   const fahre=id=>{
     if(unterwegs)return;
     if(id===aktuell)return bleibe();
+    const gs=zu2(id);if(gs){zu();W.busy=true;return sprich(gs.lines||[],()=>{W.busy=false;fokus()})}
     const pts=WELT.karteWeg(KARTE,aktuell,id);if(!pts)return;
     unterwegs=true;ov.querySelectorAll('button').forEach(b=>b.disabled=true);ov.focus(); // der Fokus bleibt im Fenster, auch wenn der angeklickte Knopf gesperrt wird
     animiere(pts,Math.max(60,laenge(pts)/2.5),(x,y)=>{const m=$('#kmarke');if(m)m.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)})`)},
@@ -1550,7 +1629,9 @@ function pipFragt(){
   leerWeg();
   /* Hilfe kostet Aufwand: ohne neue Handlung seit der letzten Stufe stupst Pip nur (wartet:true, ein Satz aus PIP_WARTE, die Stufe bleibt).
      Fortschritt, bekannte Handlungen und Stufe stehen im Zustand und werden gleich gespeichert. */
-  const h=WELT.hinweis(W.z,RAEUME,KOMBI,Math.random,PIP_WARTE);speichere();
+  const h=WELT.hinweis(W.z,RAEUME,KOMBI,Math.random,PIP_WARTE,KARTE);speichere();
+  /* K29: nennt Pip den nächsten Raum und ist er bei der dritten Stufe, leuchtet die Stelle dort (und auf dem Stadtplan die Station), bis das Kind sie antippt */
+  if(h&&h.weiter&&h.stufe>=2){W.zielLeuchten=h.weiter;zeichneOrte()}
   sprich([h?h.text:'P|Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum!'])}
 
 /* Ziel des Prototyps: das erste Notenblatt. Ist die Antwort zu Ende (busy aus), bekommt ein Ort den Fokus. */
@@ -1559,13 +1640,19 @@ function pipFragt(){
    Instrumente. Danach bleibt das Spiel offen. Die Gesamtzahl der Blätter (acht) steht noch nicht in den Daten (Wunsch an kern). */
 function aktEnde(n,weiter){
   const z=W.z,nb=WELT.notizbuch(z,KATALOG,RAEUME),bl=WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE).filter(b=>b.benannt);
+  const A=typeof AKTE!=='undefined'&&Array.isArray(AKTE)?AKTE.find(a=>a.akt===n):null,gesamt=typeof BLAETTER_GESAMT==='number'?BLAETTER_GESAMT:null;
+  const ZAHL=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn'],zahl=k=>k===1?'ein':ZAHL[k]||String(k);
   const f=fenster('aktende','Ende von Akt '+n,()=>{W.busy=false;if(weiter)weiter()});
   const nk=nb.nussknacker,ins=(nb.instrumente||[]);
-  setHTML(f.ov,`<div class="mbox"><div class="q" id="aktende-titel">🎭 Ende von Akt ${n}</div>
-<div class="aeblock"><h3>📜 ${bl.length} ${bl.length===1?'Notenblatt':'Notenblätter'} gerettet</h3><div class="aeblaetter">${bl.map(b=>`<div class="aeblatt"><b>${esc(KATALOG.melodien[b.melodie]?KATALOG.melodien[b.melodie].name:'Notenblatt')}</b>${b.noten?notenbildVon(b.noten):''}</div>`).join('')}</div></div>
+  setHTML(f.ov,`<div class="mbox"><div class="q" id="aktende-titel">🎭 Ende von Akt ${n}${A&&A.titel?`: ${esc(A.titel)}`:''}</div>
+<div class="aeblock"><h3>📜 ${gesamt?`${zahl(bl.length)[0].toUpperCase()+zahl(bl.length).slice(1)} von ${zahl(gesamt)} Notenblättern gerettet`:`${bl.length} ${bl.length===1?'Notenblatt':'Notenblätter'} gerettet`}</h3><div class="aeblaetter">${bl.map(b=>`<div class="aeblatt"><b>${esc(KATALOG.melodien[b.melodie]?KATALOG.melodien[b.melodie].name:'Notenblatt')}</b>${b.noten?notenbildVon(b.noten):''}</div>`).join('')}</div></div>
 <div class="aeblock"><h3>📖 Das hast du gelernt</h3><ul class="gel">${nb.gelernt.slice(0,4).map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>${nb.gelernt.length>4?`<p class="note">… und noch ${nb.gelernt.length-4} mehr im Notizbuch.</p>`:''}</div>
 <div class="aeblock aeklein">${nk&&nk.gesamt?`<span>🥜 Nussknacker ${nk.gefunden} von ${nk.gesamt}</span>`:''}${ins.length?`<span>🎻 Instrumente: ${ins.map(i=>esc(i.name)).join(', ')}</span>`:''}</div>
+${A&&Array.isArray(A.ausblick)&&A.ausblick.length?`<div class="aeblock aeausblick">${A.ausblick.map(l=>{const[w,t]=split(l);return bubble(w,t)}).join('')}</div>`:''}
 <div class="row2"><button class="btn gold" id="aeweiter">Weiter spielen</button></div></div>`);
+  /* der Ausblick wird nacheinander vorgelesen, solange das Fenster offen ist */
+  const vor=(L,i)=>{if(i>=L.length||!f.offen())return;speak(split(L[i])[1],()=>vor(L,i+1))};
+  if(A&&Array.isArray(A.ausblick))later(()=>vor(A.ausblick,0),300);
   f.ov.querySelector('#aeweiter').onclick=()=>f.zu();
   f.ov.querySelector('#aeweiter').focus()}
 function pruefeEnde(){
@@ -1579,4 +1666,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=="undefined")module.exports={sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

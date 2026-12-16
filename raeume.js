@@ -4,7 +4,8 @@
    seitlich beschnitten (image 160×100, preserveAspectRatio xMidYMid slice): y = Pixel/7,14 und x = (Pixel − 640)/7,14 + 80; sichtbar sind die Pixel 69 bis 1211.
    Was links oder rechts davon liegt, gibt es im Spiel nicht (abgeschnitten sind die rechte Tür im Büro zur Hälfte, die linke Tür im Arbeitszimmer fast ganz,
    die blaue Tür im Foyer zur Hälfte). Wege und Eingänge liegen so, dass die Figur mit dem Maßstab des Raums ganz im Bild steht.
-   Die Texte laufen ohne Aufnahme (fertig:false). Sprecher wie in data.js: E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler.
+   Die Texte laufen ohne Aufnahme (fertig:false). Sprecher wie in data.js: E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler;
+   seit Akt 2 G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja.
    Das Spiel beginnt im Foyer mit der Anfangsszene (foyer.tsch_anfang, ausgelöst durch eintritt beim Betreten, bis pip_da). Sie setzt das Vorwissen
    (kennt_tsch, hat_karte, pip_da, nb_da, blatt_geklaut, kennt_ballett) und gibt den Stadtplan; erst danach öffnen sich die Türen des Foyers.
    Alle Texte außerhalb des Foyers dürfen dieses Wissen voraussetzen (Entwurf 2026-12-15-akt1-ablauf-und-dramaturgie.md).
@@ -21,8 +22,10 @@
 /* Zweites Antippen eines versteckten Nussknackers: freundlich und für alle Räume gleich (eine Aufnahme je Satz) */
 const NUSS_SONST=[['E|Der kleine Nussknacker nickt dir zu. Den hast du schon gefunden.'],['E|Er zwinkert dir zu: Du hast ihn längst entdeckt.'],['P|Gut gesehen! Aber diesen Nussknacker kennst du schon.']];
 const nuss=(x,y,lohn,lines)=>({id:'nuss',art:'versteck',x,y,cap:'Versteckter Nussknacker',lohn,lines,sonst:NUSS_SONST});
+/* Pips Weg-Hinweis zu einem Raum (WELT.hinweis, wenn im aktuellen Raum nichts offen ist): Stufe 1 fertig hier, Stufe 2 die Richtung, Stufe 3 der Raum. */
+const weiter=(richtung,raum)=>['P|Hier bist du fertig. Schau einmal auf den Stadtplan.','P|'+richtung,'P|'+raum];
 const RAEUME={
- markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,massstab:1.1,snow:18,
+ markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,weiter:weiter('Ich glaube, es geht auf dem Weihnachtsmarkt weiter.','Lass uns zum Weihnachtsmarkt gehen und uns dort noch einmal genau umsehen.'),massstab:1.1,snow:18,
   weg:[[10,88],[80,88],[150,88]],
   eingaenge:{start:[58,88]},
   orte:[
@@ -69,7 +72,7 @@ const RAEUME={
    {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[70,13,92,30],[79,30,86,76],[35,57,51,64],[6,91,66,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Denk an den Stadtplan von Tschaikowski! Am Wegweiser kannst du ihn aufschlagen.']}]},
 
- buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,massstab:1.7,
+ buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Büro.','Lass uns ins Theaterbüro gehen und uns dort noch einmal genau umsehen.'),massstab:1.7,
   weg:[[20,92],[69,92],[144,92]],
   eingaenge:{strasse:[115,92],tuer:[116,92]}, // Kind und Pip (massstab 1.7) stehen rechts der Kommode, nicht vor Papierkorb, Schublade oder Türen
   orte:[
@@ -97,7 +100,7 @@ const RAEUME={
     hinweise:['P|Hinter dieser Tür arbeitet Tschaikowski. Aber sie ist abgeschlossen.','P|Eine abgeschlossene Tür wartet auf etwas aus deiner Tasche.','P|Erinnerst du dich, was in der Schublade lag? Nimm es in die Hand und tipp dann auf die Tür.']}, // der Schlüssel bleibt danach in der Tür (nimmt)
    {id:'strasse',art:'ausgang',x:8,y:50,cap:'Ins Foyer',darstellung:'tuer',ziel:['foyer','buero'],fuehrt:'Foyer',flaeche:[[0,6,17,88]]}]},
 
- arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,massstab:1.45,
+ arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, bei Tschaikowski.','Lass uns zu Tschaikowski ins Arbeitszimmer gehen. Erzähl ihm, was du gefunden hast.'),massstab:1.45,
   weg:[[15,92],[69,92],[134,92]],
   eingaenge:{tuer:[30,92]}, // Pip steht rechts (links ragte er aus dem Bild), nicht vor „Zurück ins Büro“ (massstab 1.45)
   eintritt:[{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],ort:'tsch'}], // nach Blatt 1 spricht Tschaikowski das Kind an (auch alte Stände beim nächsten Besuch)
@@ -105,7 +108,16 @@ const RAEUME={
    /* rat: Kommt das Kind zum dritten Mal ohne Neues, gibt Tschaikowski von sich aus einen Hinweis (zerstreuter Lehrer, erst allgemein, dann genauer),
       passend zum Stand; die erste passende Reihe zählt. Für spätere Blätter kommen Reihen dazu. */
    {id:'tsch',art:'gespraech',x:68,y:86,cap:'Tschaikowski',figur:'tsch',
-    rat:{ab:3,reihen:[ // Blatt 2 zuerst: seine Reihen gelten erst nach Blatt 1
+    rat:{ab:3,reihen:[ // das jüngste Blatt zuerst: seine Reihen gelten erst nach dem vorigen
+     {id:'b4_nennen',wenn:['tsch_blatt4','kennt:rohrfloeten'],nicht:['blatt4_benannt'],hinweise:['T|Mein viertes Blatt … hüpft es nicht wie kleine Flöten?','T|Diese Melodie hast du bei einer Probe gehört. Sag mir am Pult, wie sie heißt!']},
+     {id:'b4_zeigen',wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],hinweise:['T|Hast du etwa schon wieder ein ganzes Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
+     {id:'b4_zusammen',hat:['blatt4_a','blatt4_b','blatt4_c'],nicht:['blatt4_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
+     {id:'unglueck',wenn:['blatt3_benannt'],nicht:['buehnenbild_steht'],hinweise:['T|Ich habe gehört, in der Werkstatt ist etwas passiert. Der Bühnenbauer ist ganz verzweifelt.','T|Hilf ihm, die Kulissen so aufzustellen, wie die Geschichte weitergeht, und jeder ihre Stimmung zu geben.']},
+     {id:'b4_suchen',wenn:['blatt3_benannt'],nicht:['blatt4_ganz'],hinweise:['T|Das nächste Blatt? Vielleicht bei der Probe mit dem Bühnenbild, oder dort, wo es nach Marzipan duftet.','T|Frag den Dirigenten nach der Probe und die Händlerin nach ihren Süßigkeiten.']},
+     {id:'b3_nennen',wenn:['tsch_blatt3','kennt:ouverture'],nicht:['blatt3_benannt'],hinweise:['T|Mein drittes Blatt … klingt es nicht wie ein Wirbel aus Schnee?','T|Diese Musik hast du bei einer Probe gehört. Sag mir am Pult, wie sie heißt!']},
+     {id:'b3_zeigen',wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],hinweise:['T|Hast du etwa schon wieder ein ganzes Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
+     {id:'b3_zusammen',hat:['blatt3_a','blatt3_b','blatt3_c'],nicht:['blatt3_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
+     {id:'b3_suchen',wenn:['auftrag2'],nicht:['blatt3_ganz'],hinweise:['T|Der Dirigent wartet auf das nächste Blatt? Dann sprich mit allen, die heute für die Probe arbeiten.','T|Im Probensaal, im Süßwarenladen und in der Werkstatt wird für die Probe gearbeitet. Überall dort kannst du helfen.']},
      {id:'b2_nennen',wenn:['tsch_blatt2','kennt:marsch'],nicht:['blatt2_benannt'],hinweise:['T|Mein zweites Blatt auf dem Pult … klingt es nicht nach Schritten?','T|Diese Melodie hast du schon gehört, da bin ich sicher. Sag mir am Pult, wie sie heißt!']},
      {id:'b2_hoeren',wenn:['tsch_blatt2'],nicht:['blatt2_benannt','kennt:marsch'],hinweise:['T|Eins, zwei, eins, zwei … Wo habe ich diese Melodie nur gehört? Irgendwo draußen.','T|Jetzt weiß ich es wieder: Auf dem Weihnachtsmarkt dreht jemand eine Kurbel!']},
      {id:'b2_zeigen',wenn:['blatt2_ganz'],nicht:['tsch_blatt2'],hinweise:['T|Du schaust schon wieder so geheimnisvoll drein. Hast du etwas für mich?','T|Noch ein ganzes Notenblatt? Dann leg es doch aufs Notenpult. Oder zeig es mir!']},
@@ -118,7 +130,7 @@ const RAEUME={
      {id:'stueck_a',hat:['blatt_a'],ohne:['blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein? Papier fliegt ja nicht weit.','T|Im Büro nebenan liegt so viel Papier herum. Hast du dort schon überall nachgesehen?']},
      {id:'stueck_b',hat:['blatt_b'],ohne:['blatt_a'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein?','T|Ich war zuletzt auf dem Weihnachtsmarkt. Vielleicht liegt dort noch etwas?']},
      {id:'kein',ohne:['blatt_a','blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Meine Notenblätter, meine Notenblätter … Wo hatte ich sie nur zuletzt?','T|Auf dem Weihnachtsmarkt! Da war ich zuletzt. Such dort einmal ganz genau.']}]},
-    start:[{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
+    start:[{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['blatt4_benannt'],nicht:['akt2_ende'],knoten:'ende2'},{wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],knoten:'gefunden3'},{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],knoten:'gefunden4'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien); er ist die Anlaufstelle für jeden Fund
      hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?'],optionen:[
        {text:'Ich habe etwas gefunden!',nicht:['blatt2_benannt'],setzt:['t_gruss'],weiter:'fund'}, // Anlaufstelle: ein ganzes Blatt oder ein Stück (Zwischenknoten fund, höchstens vier Antworten)
@@ -142,6 +154,13 @@ const RAEUME={
      ende1:{lines:['T|Zwei Blätter liegen wieder auf meinem Pult! Jetzt kennst du den Nussknacker: ein Ballett in zwei Akten, nach einem alten Märchen, mit meiner Musik.','T|Gleich beginnt im Probensaal die Probe. Die übrigen Blätter suchen wir danach. Danke dir!'],wissen:'akt1',
        verweis:['T|Was wir zusammen geschafft haben, steht in deinem Notizbuch.'],optionen:[ // Ende von Akt 1
        {text:'Auf zur Probe!',setzt:['akt1_ende'],ende:true}]},
+     ende2:{lines:['T|Vier Blätter liegen auf meinem Pult, die Hälfte ist geschafft! Jetzt kannst du Musik beschreiben, und du kennst die ganze Geschichte.','T|Die Tänzer aus dem Reich der Süßigkeiten proben schon. Und im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet!'],wissen:'akt2',
+       verweis:['T|Was wir in diesem Akt geschafft haben, steht in deinem Notizbuch.'],optionen:[ // Ende von Akt 2
+       {text:'Auf zum Hafen!',setzt:['akt2_ende'],akt_ende:2,ende:true}]},
+     gefunden4:{lines:['T|Das vierte Blatt! Jetzt fehlen nur noch vier.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
+       {text:'Gern!',setzt:['tsch_blatt4'],ende:true}]},
+     gefunden3:{lines:['T|Das dritte Blatt! Da wird sich der Dirigent aber freuen.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[ // Akt 2: Tschaikowski erkennt ein ganzes Blatt sofort (start), statt eines Zwischenknotens
+       {text:'Gern!',setzt:['tsch_blatt3'],ende:true}]},
      gefunden2:{lines:['T|Wunderbar, das zweite Blatt! Wieder ein Stück aus meinem Ballett.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
        {text:'Gern!',setzt:['tsch_blatt2'],ende:true}]},
      gefunden:{lines:['T|Zeig her! Das ist ein Stück aus meinem Ballett!','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[ // auch das Notenpult führt hierher (leitet)
@@ -174,7 +193,11 @@ const RAEUME={
    {id:'klavier',art:'ansehen',x:136,y:66,cap:'Klavier',spielbar:'klavier',spielsaetze:{
      marsch:['T|Bravo! Eins, zwei, eins, zwei: Bei dir marschiert die Musik richtig los.'],
      walzer:['T|Wunderbar! Eins, zwei, drei, eins, zwei, drei: Da möchte man sich gleich im Kreis drehen.'],
-     zuckerfee:['T|Wie zart das klingt! Ganz leise und geheimnisvoll, wie ein Glitzern in der Nacht.']},reaktionen:[
+     zuckerfee:['T|Wie zart das klingt! Ganz leise und geheimnisvoll, wie ein Glitzern in der Nacht.'],
+     ouverture:['T|Schnell und leicht, ganz ohne tiefe Töne. So wirbelt der Schnee!'],
+     rohrfloeten:['T|Wie das hüpft! Hell und leicht, wie drei kleine Flöten.']},reaktionen:[
+     {id:'rohr',wenn:['blatt4_benannt','kennt:rohrfloeten'],immer:true,spielt:'rohrfloeten',lines:['T|Noch einmal der Tanz der Rohrflöten? Gern!']},
+     {id:'ouv',wenn:['blatt3_benannt','kennt:ouverture'],immer:true,spielt:'ouverture',lines:['T|Noch einmal die Ouvertüre? Gern!']},
      {id:'marsch',wenn:['blatt2_benannt','kennt:marsch'],immer:true,spielt:'marsch',lines:['T|Noch einmal den Marsch? Gern!']},
      {id:'nochmal',wenn:['blatt1_benannt','kennt:walzer'],immer:true,spielt:'walzer',lines:['T|Noch einmal der Blumenwalzer? Gern!']},
      {id:'pult',nicht:['blatt1_benannt'],immer:true,lines:['T|Am Klavier spiele ich dir gern vor. Leg dein Notenblatt auf das Pult daneben!']}]},
@@ -195,7 +218,7 @@ const RAEUME={
     nach:['T|Richtig, der Blumenwalzer! Hör nur: eins, zwei, drei, eins, zwei, drei. So zählt man den Walzer.','T|Das Blatt bleibt hier auf dem Pult. Das erste von acht! Komm, ich muss dir noch etwas sagen.'],
     hinweise:['P|In der Stadt spielt überall Musik. Hast du gut hingehört?','P|Jede Melodie hat einen Namen. Manchmal steht er sogar dabei.','P|Im Büro nebenan klimpert etwas. Hör doch mal hin!']},
    /* Notenpult für Blatt 2: dieselbe Stelle, sichtbar nach Blatt 1 (Blatt 1 liegt weiter darauf, WELT.notenblaetter). Lösung: der Marsch (Name vom Drehorgelspieler). */
-   {id:'notenpult2',art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt']},braucht:['tsch_blatt2'],mit:'notenblatt2',nimmt:true,blatt:'b2',flagge:'blatt2_benannt',
+   {id:'notenpult2',art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt'],nicht:['blatt2_benannt']},braucht:['tsch_blatt2'],mit:'notenblatt2',nimmt:true,blatt:'b2',flagge:'blatt2_benannt',
     leitet:{wenn:['blatt2_ganz'],nicht:['tsch_blatt2'],ort:'tsch',knoten:'gefunden2'},
     sperrgrund:'E|Auf dem Pult liegt das erste Blatt. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
     raetsel:{benennen:'marsch',nachhoeren:true,wissen:'blatt2',
@@ -209,6 +232,36 @@ const RAEUME={
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
     nach:['T|Richtig, der Marsch! Hör nur: eins, zwei, eins, zwei, wie Schritte.','T|Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. Das zweite Blatt liegt auf dem Pult!'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir unterwegs eine Melodie vorgespielt und ihren Namen gesagt?','P|Auf dem Weihnachtsmarkt dreht sich eine Kurbel. Hör noch einmal hin!']},
+   /* Notenpult für Blatt 3: dieselbe Stelle, sichtbar nach Blatt 2 (die Blätter darauf meldet WELT.notenblaetter). Lösung: die Ouvertüre (Name vom Dirigenten). */
+   {id:'notenpult3',art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt'],nicht:['blatt3_benannt']},braucht:['tsch_blatt3'],mit:'notenblatt3',nimmt:true,blatt:'b3',flagge:'blatt3_benannt',
+    leitet:{wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],ort:'tsch',knoten:'gefunden3'},
+    sperrgrund:'E|Auf dem Pult liegen schon zwei Blätter. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
+    raetsel:{benennen:'ouverture',nachhoeren:true,wissen:'blatt3',
+     summen:['T|Summ erst einmal, was auf diesem Blatt steht.'],
+     vorspielen:['T|Und jetzt spiele ich es dir vor. Hör gut zu!'],
+     frage:['T|Diese Musik hast du bestimmt schon gehört. Wie heißt das Stück?'],
+     nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
+     spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich um, wo geprobt wird. Dort spielt man genau diese Musik.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
+     vergleich:{marsch:['T|So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt wirbelt viel leichter, hör noch einmal!'],
+      walzer:['T|So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt hüpft im Zweiertakt. Hör noch einmal!']},
+     falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
+    nach:['T|Richtig, die Ouvertüre! Sie ist das Stück ganz am Anfang, bevor der Vorhang aufgeht.','T|Hörst du, wie hell sie klingt? Die tiefen Streicher haben Pause. Das dritte Blatt liegt auf dem Pult!'],
+    hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Musik hat einen Namen.','P|Wer hat dir den Namen dieser Musik gesagt? Jemand, der probt.','P|Denk an die Probe im Probensaal. Wie hat der Dirigent das Stück genannt?']},
+   /* Notenpult für Blatt 4: dieselbe Stelle, sichtbar nach Blatt 3. Lösung: der Tanz der Rohrflöten (Name vom Dirigenten bei der Flötenprobe). */
+   {id:'notenpult4',art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt']},braucht:['tsch_blatt4'],mit:'notenblatt4',nimmt:true,blatt:'b4',flagge:'blatt4_benannt',
+    leitet:{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],ort:'tsch',knoten:'gefunden4'},
+    sperrgrund:'E|Auf dem Pult liegen schon drei Blätter. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
+    raetsel:{benennen:'rohrfloeten',nachhoeren:true,wissen:'blatt4',
+     summen:['T|Summ erst einmal, was auf diesem Blatt steht.'],
+     vorspielen:['T|Und jetzt spiele ich es dir vor. Hör gut zu!'],
+     frage:['T|Diese Melodie hüpft ganz schön. Wie heißt das Stück?'],
+     nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
+     spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich bei der Probe um. Dort spielt man genau diese Melodie.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
+     vergleich:{ouverture:['T|So klingt die Ouvertüre: Sie wirbelt wie Schnee. Mein Blatt hüpft eher wie ein kleiner Vogel. Hör noch einmal!'],
+      walzer:['T|So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt geht im Zweiertakt. Hör noch einmal!']},
+     falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
+    nach:['T|Richtig, der Tanz der Rohrflöten! Drei Flöten spielen die Melodie, hell und hüpfend.','T|Wenn du eine Flöte hast, spiel sie im Notizbuch nach! Das vierte Blatt liegt auf dem Pult.'],
+    hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der probt.','P|Denk an die Flöten im Probensaal. Wie hat der Dirigent das Stück genannt?']},
    /* Stück B von Blatt 2: Tschaikowskis Fotoalbum auf dem Klavier, Bilder seines Lebens ordnen (braucht sein Gespräch über den Lebenslauf) */
    {id:'album',art:'raetsel',x:126,y:39,cap:'Fotoalbum',zeige:{wenn:['blatt2_suche']},flaeche:[[120,34,146,42]],braucht:['gelernt:lebenslauf'],gibt:'blatt2_b',
     sperrgrund:'P|Das ist Tschaikowskis Fotoalbum. Frag ihn doch erst, wie er Komponist geworden ist!',
@@ -224,7 +277,7 @@ const RAEUME={
    nuss(46,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett steht ein winziger Nussknacker. Sein Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.','P|Merk dir das! Und jetzt weiter.']),
    {id:'treppe',art:'ausgang',x:6,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer'],fuehrt:'Büro',flaeche:[[0,18,6,76],[0,76,14,90]]}]}, // Tür und Stufe links, im Ausschnitt nur schmal zu sehen
 
- buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,massstab:0.8,
+ buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Buchladen weiter.','Lass uns in den Buchladen gehen und uns dort noch einmal genau umsehen.'),massstab:0.8,
   weg:[[8,92],[69,92],[152,92]],
   eingaenge:{tuer:[28,92]}, // neben der Tür, nicht davor
   orte:[
@@ -276,9 +329,9 @@ const RAEUME={
     hinweise:['P|Im Buch am Fenster steckt etwas zwischen den Seiten.','P|Wer die Geschichte kennt, kann die Bilder ordnen.','P|Frag den Buchhändler, wie die Geschichte geht. Dann leg die Bilder in dieselbe Reihenfolge.']},
    {id:'tuer_raus',art:'ausgang',x:14,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',fuehrt:'Straße',flaeche:[[5,49,22,90]],ziel:['buchladen_aussen','tuer']}]},
 
- foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,massstab:1.05,
+ foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Foyer.','Lass uns ins Foyer gehen und uns dort noch einmal genau umsehen.'),massstab:1.05,
   weg:[[10,88],[80,88],[150,88]],
-  eingaenge:{eingang:[24,88],buero:[112,88]}, // neben den Türen, nicht davor
+  eingaenge:{eingang:[24,88],buero:[112,88],probensaal:[127,88]}, // neben den Türen, nicht davor
   eintritt:[{nicht:['pip_da'],ort:'tsch_anfang'}],
   orte:[
    /* Anfangsszene: geführt, wenige Antworten. Die Gabe des Stadtplans setzt das Wissen über Tschaikowski, Ballett und Blätter; Pip setzt am Ende pip_da und nb_da.
@@ -324,10 +377,11 @@ const RAEUME={
    /* Zehn-Uhr-Tor: der Sperrgrund passt vor und nach der Anfangsszene; die Hinweise passen vor und nach zehn Uhr (Stufe 3 führt zum Markt) */
    {id:'buerotuer',art:'ausgang',x:96,y:63,cap:'Tür zum Büro',darstellung:'tuer',ziel:['buero','strasse'],braucht:['pip_da','zehn_uhr'],fuehrt:'Büro',flaeche:[[90,49,101,77]],sperrgrund:'E|Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr.',
     hinweise:['P|Im Theater gibt es mehr als dieses Foyer.','P|Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr.','P|Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Weihnachtsmarkt.']},
-   {id:'probensaal',art:'ansehen',x:116,y:50,cap:'Rundbogentür',zeige:{wenn:['pip_da']},fuehrt:'Probensaal',flaeche:[[108,38,124,77]],
-    reaktionen:[{id:'probe',wenn:['akt1_ende'],immer:true,akt_ende:1,lines:['E|Hier geht es zum Probensaal. Gleich beginnt dort die Probe!','P|Hier geht unser Abenteuer bald weiter. Bis dahin: Gut gemacht!']}, // Ende von Akt 1 (bis Akt 2 gebaut ist)
-     {id:'tuer',wissen:'spitzenschuhe',nicht:['akt1_ende'],lines:['E|Über der Rundbogentür hängen zwei Ballettschuhe. Hier geht es zum Probensaal.','P|Da drin probt heute das Ballett, ohne dich. Komm später wieder!']}],
-    sonst:[['E|Die Tür zum Probensaal bleibt zu. Leise klingt Klaviermusik hindurch.'],['P|Noch ist es nicht Zeit für den Probensaal.']]},
+   /* Übergang in Akt 2: mit akt1_ende geht die Tür auf; beim ersten Durchgehen zeigt die Ansicht den Abschluss von Akt 1 (akt_ende, uebergang) */
+   {id:'probensaal',art:'ausgang',x:116,y:46,cap:'Rundbogentür',zeige:{wenn:['pip_da']},darstellung:'tuer',fuehrt:'Probensaal',flaeche:[[108,38,124,77]],ziel:['probensaal','tuer'],braucht:['akt1_ende'],
+    akt_ende:1,uebergang:['E|Zwei Blätter liegen wieder auf Tschaikowskis Pult. Der erste Akt ist geschafft!','P|Hör mal, da drin spielt schon das Orchester. Komm, wir gehen hinein!'],
+    sperrgrund:'E|Über der Rundbogentür hängen zwei Ballettschuhe. Hier geht es zum Probensaal, aber heute probt das Ballett noch ohne dich.',
+    hinweise:['P|Hinter dieser Tür wird getanzt.','P|Die Probe beginnt erst, wenn Tschaikowski seine ersten Blätter zurückhat.','P|Bring Tschaikowski zwei ganze Blätter. Danach geht die Tür zum Probensaal auf.']},
    {id:'buehne',art:'ansehen',x:136,y:63,cap:'Schmale Tür',zeige:{wenn:['pip_da']},fuehrt:'Bühne',flaeche:[[133,49,140,77]],
     reaktionen:[{id:'tuer',wissen:'buehne',lines:['E|Die schmale Tür in der Seitenwand führt zur Bühne. Sie ist verschlossen.','P|Dahinter wird heute noch gebaut und gemalt. Komm später wieder!']}],
     sonst:[['E|Von der Bühne dringt ein dumpfes Hämmern herüber.'],['P|Die Tür zur Bühne geht heute nicht auf.']]},
@@ -336,7 +390,7 @@ const RAEUME={
     reaktionen:[{id:'tuer',wissen:'orchestergraben',lines:['E|Hier geht es in den Zuschauerraum. Die blaugoldene Doppeltür öffnet erst zur Vorstellung.','P|Dahinter sitzen abends die Gäste.']}],
     sonst:[['E|Die blauen Flügel der Tür zum Zuschauerraum glänzen golden im Licht des Kronleuchters.'],['P|Bis zur Vorstellung bleibt der Zuschauerraum zu.']]}]},
 
- theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,massstab:0.95,snow:18,
+ theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,weiter:weiter('Ich glaube, es geht vor dem Theater weiter.','Lass uns vor das Theater gehen und uns dort noch einmal genau umsehen.'),massstab:0.95,snow:18,
   weg:[[10,90],[80,90],[150,90]],
   eingaenge:{strasse:[37,90],tuer:[136,90]}, // vor der Treppe und rechts der Tür, nicht vor Tür und Straße
   orte:[
@@ -359,7 +413,7 @@ const RAEUME={
    {id:'strasse',art:'ausgang',x:22,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[0,60,33,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Das Theater ist groß, aber die Stadt ist noch größer.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links auf die Straße, dann öffnet sich der Stadtplan.']}]},
 
- buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,massstab:1.05,snow:18,
+ buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Buchladen weiter, draußen vor der Tür.','Lass uns vor den Buchladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.05,snow:18,
   weg:[[10,92],[80,92],[150,92]],
   eingaenge:{strasse:[133,92],tuer:[120,92]}, // neben Tür und Straße, nicht davor
   orte:[
@@ -372,7 +426,255 @@ const RAEUME={
    nuss(82,73,{art:'instrument',id:'tamburin'},['E|Auf der Fensterbank steht ein winziger Nussknacker mit einem Tamburin. Er schenkt es dir.','P|Im Notizbuch kannst du es dir anhören. Und jetzt weiter!']),
    /* Fläche: die Straße rechts neben dem Haus zur Stadt mit den Kuppeln, bis an den rechten Bildrand, dazu der Gehweg unter dem Aufsteller */
    {id:'strasse',art:'ausgang',x:149,y:72,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[145,56,160,100],[116,91,145,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
-    hinweise:['P|Hier draußen ist es kalt. Hinein oder weiter?','P|Der Laden hat offen, und die Stadt hat noch mehr Ecken.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]}
+    hinweise:['P|Hier draußen ist es kalt. Hinein oder weiter?','P|Der Laden hat offen, und die Stadt hat noch mehr Ecken.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]},
+
+ /* ======== Akt 2: Durch den Schnee ins Süßigkeitenreich (Entwurf docs/superpowers/specs/2026-12-16-akt2-ablauf.md) ========
+    Sprecher: G Dirigent, H Händlerin, Z Bühnenbauer, Kinder der Tanzgruppe W Warja, N Kolja (Nikolai), S Sonja. Kolja fällt in Akt 3 aus (nur vorgemerkt). */
+ probensaal:{titel:'Probensaal',bild:'img/szenen/probensaal.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Probensaal.','Lass uns in den Probensaal gehen und uns dort noch einmal genau umsehen.'),massstab:1.4,
+  weg:[[14,92],[80,92],[146,92]],
+  eingaenge:{tuer:[46,92]},
+  /* Auftakt: beim ersten Betreten probt das Orchester (Streicher), dann bricht der Dirigent ab und gibt den Auftrag (geführt). */
+  eintritt:[{nicht:['gehoert:ouverture'],ort:'orchester'},{nicht:['auftrag2'],ort:'dirigent_auftakt'},{wenn:['buehnenbild_steht'],nicht:['gehoert:rohrfloeten'],ort:'floeten'}],
+  orte:[
+   {id:'tuer',art:'ausgang',x:5,y:74,cap:'Zurück ins Foyer',darstellung:'platz',fuehrt:'Foyer',flaeche:[[0,68,12,100]],ziel:['foyer','probensaal']},
+   /* Die Musiker sitzen links vor dem Bild; geprobt wird nur, wenn die Geschichte es vorsieht (probe), dazwischen stimmen sie. */
+   {id:'orchester',art:'hoeren',melodie:'ouverture',fassung:'streicher',nennt:true,flagge:'hat_gehoert',x:24,y:62,cap:'Orchester',e:'🎻',flaeche:[[14,40,32,66]],zeige:{nicht:['buehnenbild_steht']},
+    probe:{nicht:['auftrag2'],pause:['E|Die Musiker stimmen gerade ihre Instrumente. Gleich wird weitergeprobt.']},
+    lines:['E|Die Geigen spielen eine schnelle, leichte Musik. Sie klingt hell, fast wie Schneeflocken im Wind.','G|Halt, halt! Noch einmal die Ouvertüre, und leichter, bitte!']},
+   /* Nach der Katastrophe: Die Kulissen stehen, die drei Flöten proben (Ortsfassung floeten), der Dirigent nennt den Tanz der Rohrflöten. */
+   {id:'floeten',art:'hoeren',melodie:'rohrfloeten',fassung:'floeten',nennt:true,flagge:'hat_gehoert',x:24,y:62,cap:'Flöten',e:'🎶',flaeche:[[14,40,32,66]],zeige:{wenn:['buehnenbild_steht']},
+    probe:{nicht:['blatt4_benannt'],pause:['E|Die Flötenspieler machen gerade Pause und putzen ihre Flöten.']},
+    lines:['E|Drei Flöten spielen eine helle, hüpfende Melodie, wie kleine Vögel.','G|Schön! Gleich proben wir den Tanz der Rohrflöten mit dem ganzen Orchester.']},
+   /* Stück B von Blatt 4: die Probe mit Bühnenbild, zwei Ausschnitte nacheinander, den Wechsel beschreiben */
+   {id:'probe2',art:'raetsel',x:66,y:36,cap:'Probe mit Bühnenbild',flaeche:[[36,26,98,46]],zeige:{wenn:['buehnenbild_steht']},braucht:['kennt:rohrfloeten','kennt:marsch'],gibt:'blatt4_b',
+    sperrgrund:'G|Gleich proben wir mit dem Bühnenbild. Hör erst den Flöten zu!',
+    nachFund:[{hat:['blatt4_a'],ohne:['blatt4_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_c'],ohne:['blatt4_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_a','blatt4_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{choice:'Das Orchester spielt erst ein Stück vom Weihnachtsfest, dann eins aus dem Reich der Süßigkeiten. Wie verändert sich die Musik?',
+     a:['Erst laut und kräftig, dann leicht und hoch','Erst leicht und hoch, dann laut und kräftig','Sie bleibt gleich'],
+     klaenge:[{melodie:'marsch',fassung:'orchester'},{melodie:'rohrfloeten',fassung:'orchester'}],
+     why:'G|Hör noch einmal: Der Marsch stampft kräftig, dann hüpfen die Flöten leicht und hoch.'},
+    nach:['G|Genau, ein richtiger Stimmungswechsel! Übrigens: Das hier lag in meinem falschen Notenstapel. Gehört es zu Tschaikowskis Blättern?'],
+    hinweise:['P|Jetzt wird mit dem Bühnenbild geprobt.','P|Erst klingt die Musik so, dann ganz anders. Wie genau?','P|Erst klingt es laut und kräftig, dann leicht und hoch. Sag das dem Dirigenten.']},
+   {id:'dirigent_auftakt',art:'gespraech',x:98,y:92,cap:'Dirigent',figur:'dirigent',zeige:{wenn:['kennt:ouverture'],nicht:['auftrag2']},gefuehrt:true,
+    start:[{knoten:'abbruch'}],
+    knoten:{
+     abbruch:{lines:['G|Danke, kurze Pause! Die Ouvertüre klappt schon gut.','G|Ach, du bist das Kind aus der Tanzgruppe, das Tschaikowskis Notenblätter sucht?'],optionen:[
+       {text:'Ja! Zwei habe ich schon gefunden.',weiter:'auftrag'}]},
+     auftrag:{lines:['G|Wunderbar! Ohne die übrigen Blätter kann ich die nächsten Stücke nämlich nicht proben.','G|Bring Tschaikowski noch zwei, bevor wir mit dem Bühnenbild proben. Ballettmeister Iwanow wartet schon darauf.'],optionen:[
+       {text:'Das mache ich!',weiter:'woerter'}]},
+     woerter:{lines:['G|Eins noch: Wer Musik macht, muss sagen können, wie sie klingt. Ist sie schnell oder langsam? Laut oder leise? Hoch oder tief?','G|Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.'],wissen:'beschreiben',
+       verweis:['G|Die drei Wortpaare kennst du ja schon. Sie stehen in deinem Notizbuch.'],optionen:[
+       {text:'Verstanden!',weiter:'frage'}]},
+     frage:{lines:['G|Dann sag du mir: Wie war die Ouvertüre eben?'],optionen:[
+       {text:'Schnell und leise',weiter:'richtig'},
+       {text:'Langsam und laut',weiter:'anders'},
+       {text:'Langsam und leise',weiter:'anders'}]},
+     anders:{lines:['G|Fast! Die Geigen sind gelaufen, nicht geschritten, also schnell. Und laut wurde es nie.','G|Schnell und eher leise. Dazu klang sie hoch und hell.'],optionen:[
+       {text:'Und warum hell?',weiter:'hell'}]},
+     richtig:{lines:['G|Genau! Schnell und eher leise. Dazu klang sie hoch und hell.'],optionen:[
+       {text:'Und warum hell?',weiter:'hell'}]},
+     hell:{lines:['G|In der Ouvertüre haben die tiefsten Streicher Pause, die Celli und die Kontrabässe.','G|Darum klingt sie so leicht. Und jetzt: Viel Glück bei der Suche!'],wissen:'ouverture',
+       verweis:['G|Warum die Ouvertüre so hell klingt, steht in deinem Notizbuch. Viel Glück bei der Suche!'],optionen:[
+       {text:'Ich helfe Ihnen!',setzt:['auftrag2'],ende:true}]}}},
+   {id:'dirigent',art:'gespraech',x:98,y:92,cap:'Dirigent',figur:'dirigent',zeige:{wenn:['auftrag2']},
+    start:[{knoten:'hallo'}],
+    knoten:{
+     hallo:{lines:['G|Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.'],optionen:[
+       {text:'Wie beschreibt man Musik?',weiter:'woerter'},
+       {text:'Wer ist Iwanow?',weiter:'iwanow'},
+       {text:'Bis später!',ende:true}]},
+     woerter:{lines:['G|Schnell oder langsam, laut oder leise, hoch oder tief.','G|Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.'],wissen:'beschreiben',
+       verweis:['G|Die drei Wortpaare? Die stehen in deinem Notizbuch.'],optionen:[
+       {text:'Danke!',weiter:'hallo'}]},
+     iwanow:{lines:['G|Lew Iwanow ist unser Ballettmeister. Er denkt sich die Tänze aus und übt sie mit euch Kindern.','G|Heute probt er mit den Tänzern aus dem Reich der Süßigkeiten.'],optionen:[
+       {text:'Danke!',weiter:'hallo'}]}}},
+   /* Stück A von Blatt 3: das Dirigentenpult (schnell und langsam, laut und leise), zwei Durchgänge, kein Scheitern; das Orchester probt dabei */
+   {id:'pult',art:'raetsel',x:112,y:58,cap:'Dirigentenpult',flaeche:[[100,46,125,78]],braucht:['auftrag2'],gibt:'blatt3_a',
+    sperrgrund:'G|Das Pult brauche ich gleich selbst. Einen Moment noch!',
+    nachFund:[{hat:['blatt3_b'],ohne:['blatt3_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt3_c'],ohne:['blatt3_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt3_b','blatt3_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{dirigieren:'ouverture',fassung:'orchester',regler:{tempo:['sehr langsam','langsam','mittel','schnell','sehr schnell'],laut:['sehr leise','leise','mittel','laut','sehr laut']},start:{tempo:2,laut:2},
+     durchgaenge:[{auftrag:['G|Du darfst ans Pult! Stell dir Schnee vor, der leise und schnell durch die Luft wirbelt. Dirigiere so!'],ziel:{tempo:[3,4],laut:[0,1]},geschafft:['G|Genau so! Leise und schnell, wie Schneeflocken.']},
+      {auftrag:['G|Und jetzt ein Riese, der durch den Schnee stapft: langsam und ganz laut!'],ziel:{tempo:[0,1],laut:[3,4]},geschafft:['G|Bravo! Langsam und laut, da wackeln die Fenster.']}],
+     rueckmeldung:{tempo:{zu_langsam:['G|Das schleicht ja! Etwas schneller.'],zu_schnell:['G|Das war eher ein Schneesturm! Etwas langsamer.']},laut:{zu_leise:['G|Ich höre fast nichts. Etwas lauter!'],zu_laut:['G|Das ist ja ein Donnerwetter! Etwas leiser.']}}},
+    nach:['G|Du bist ein geborener Dirigent! Hier, das lag in meiner Mappe. Es gehört bestimmt zu Tschaikowskis Blättern.'],
+    hinweise:['P|Am Pult liegt ein Taktstock.','P|Der Dirigent sagt genau, wie die Musik klingen soll: schnell oder langsam, laut oder leise.','P|Erst leise und schnell, dann langsam und laut. Stell die Regler so ein, wie der Dirigent es sagt.']},
+   /* Kinder der Tanzgruppe: Warja (lebhaft, vorlaut, herzlich), Kolja (verträumt), Sonja (ernst, fleißig, tanzt die Clara) */
+   {id:'warja',art:'gespraech',x:36,y:90,cap:'Warja',figur:'warja',zeige:{wenn:['gehoert:ouverture']},
+    start:[{knoten:'hallo'}],
+    knoten:{
+     hallo:{lines:['W|Hallo! Ich bin Warja. Du bist doch die mit den Notenblättern, oder?','W|Meine Tante hat den Süßwarenladen in der Stadt. Da gibt es Marzipan in allen Farben!'],optionen:[
+       {text:'Was tanzt du?',weiter:'tanz'},
+       {text:'Bis später!',ende:true}]},
+     tanz:{lines:['W|Ich bin eine Schneeflocke! Wir wirbeln über die Bühne, so schnell wir können.','W|Iwanow ruft dann immer: Leichter, Warja, leichter!'],optionen:[
+       {text:'Viel Spaß!',ende:true}]}}},
+   {id:'kolja',art:'gespraech',x:56,y:88,cap:'Kolja',figur:'kolja',zeige:{wenn:['gehoert:ouverture']},
+    start:[{knoten:'hallo'}],
+    knoten:{
+     hallo:{lines:['N|Oh, hallo. Entschuldige, ich habe gerade geträumt.','N|Ich bin Kolja. Ich tanze einen Zinnsoldaten in der Schlacht gegen die Mäuse.'],optionen:[
+       {text:'Wovon hast du geträumt?',weiter:'traum'},
+       {text:'Bis später!',ende:true}]},
+     traum:{lines:['N|Von Schiffen! Im Hafen liegen Schiffe aus aller Welt.','N|Beim Tanzen denke ich manchmal auch daran. Dann stolpere ich fast über meine eigenen Füße.'],optionen:[
+       {text:'Pass gut auf dich auf!',ende:true}]}}},
+   {id:'sonja',art:'gespraech',x:76,y:90,cap:'Sonja',figur:'sonja',zeige:{wenn:['gehoert:ouverture']},
+    start:[{knoten:'hallo'}],
+    knoten:{
+     hallo:{lines:['S|Psst, ich übe gerade. Ich bin Sonja und tanze die Clara.','S|Clara ist das Mädchen, das den Nussknacker geschenkt bekommt.'],optionen:[
+       {text:'Bist du aufgeregt?',weiter:'zaehlen'},
+       {text:'Bis später!',ende:true}]},
+     zaehlen:{lines:['S|Ein bisschen. Darum zähle ich immer leise mit: eins, zwei, drei.','S|Wer gut zuhört, verpasst keinen Einsatz.'],optionen:[
+       {text:'Das merke ich mir!',ende:true}]}}},
+   {id:'bank',art:'ansehen',x:48,y:66,cap:'Bank mit Ballettschuhen',flaeche:[[35,60,62,76]],
+    reaktionen:[{id:'schuhe',wissen:'spitzenschuhe',lines:['E|Auf der Bank liegen Ballettschuhe. Bei einigen ist die Spitze ganz hart.','P|Damit tanzen die großen Ballerinas auf den Zehenspitzen!']}],
+    sonst:[['E|Ein Paar Schuhe ist mit Bändern zusammengeknotet.'],['P|Wie die wohl riechen? Lieber nicht schnuppern.']]},
+   {id:'klavier',art:'ansehen',x:150,y:70,cap:'Klavier',flaeche:[[146,48,160,88]],
+    reaktionen:[{id:'still',lines:['E|An diesem Klavier wird geübt, wenn das Orchester Pause hat.','P|Pst, das Klavier macht auch gerade Pause.']}],
+    sonst:[['E|Auf dem Notenständer des Klaviers liegt ein Blatt mit Tanzschritten.'],['E|Eine Taste klemmt ein bisschen.']]},
+   nuss(150,40,{art:'instrument',id:'kleinetrommel'},['E|Auf dem Klavier steht ein winziger Nussknacker mit einer kleinen Trommel. Er schenkt sie dir.','P|Im Notizbuch kannst du sie dir anhören. Und jetzt weiter mit den Notenblättern!'])]},
+
+ suesswaren_aussen:{titel:'Vor dem Süßwarengeschäft',bild:'img/szenen/aussen-suesswaren.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Süßwarenladen weiter, draußen vor der Tür.','Lass uns vor den Süßwarenladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.15,snow:18,
+  weg:[[13,93],[80,93],[147,93]],
+  eingaenge:{strasse:[136,93],tuer:[110,93]}, // neben Tür und Straße, nicht davor
+  orte:[
+   {id:'schaufenster',art:'ansehen',x:44,y:58,cap:'Schaufenster',flaeche:[[18,33,70,74]],
+    reaktionen:[{id:'torte',lines:['E|Im Schaufenster stehen Lebkuchen, Zuckerstangen und eine Torte aus Marzipanfrüchten.','P|Mir läuft das Wasser im Mund zusammen!']}],
+    sonst:[['E|Ein Lebkuchenmann lächelt dich durch die Scheibe an.'],['P|Wenn ich groß bin, wohne ich in einem Schaufenster.']]},
+   {id:'tuer',art:'ausgang',x:96,y:48,cap:'Tür zum Süßwarenladen',darstellung:'tuer',ziel:['suesswaren','tuer'],braucht:['auftrag2'],fuehrt:'Süßwarenladen',flaeche:[[90,32,102,82]],
+    sperrgrund:'E|Hier geht es in den Süßwarenladen. An der Tür hängt ein Schild: Heute erst ab der Probe im Theater geöffnet.',
+    hinweise:['P|Der Laden hat heute noch zu.','P|Auf dem Schild steht, wann er aufmacht.','P|Erst wenn im Theater geprobt wird, geht der Laden auf. Bring zuerst Tschaikowski seine Blätter!']},
+   nuss(114,28,{art:'wissen',id:'marzipan'},['E|Oben auf dem Ladenschild sitzt ein winziger Nussknacker. Er flüstert: Marzipan macht man aus Mandeln und Zucker.','P|Lecker! Und jetzt weiter.']),
+   {id:'strasse',art:'ausgang',x:152,y:76,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[122,66,160,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+    hinweise:['P|Die Stadt ist groß.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]},
+
+ suesswaren:{titel:'Süßwarenladen',bild:'img/szenen/suesswaren.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Süßwarenladen weiter.','Lass uns in den Süßwarenladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.2,
+  weg:[[12,93],[80,93],[144,93]],
+  eingaenge:{tuer:[138,93]},
+  orte:[
+   {id:'tuer',art:'ausgang',x:155,y:56,cap:'Hinaus auf die Straße',darstellung:'tuer',fuehrt:'Straße',flaeche:[[150,22,160,88]],ziel:['suesswaren_aussen','tuer']},
+   /* Die Händlerin schenkt das Glockenspiel, sobald die Klangstäbe geordnet sind (Melodieinstrumente kommen von Menschen); sie gibt die Requisiten für den Botengang. */
+   {id:'haendlerin',art:'gespraech',x:62,y:92,cap:'Händlerin',figur:'haendlerin',
+    start:[{wenn:['staebe_geordnet'],nicht:['instrument:glockenspiel'],knoten:'glocken'},{knoten:'hallo'}],
+    knoten:{
+     hallo:{lines:['H|Willkommen! Heute ist viel los, das ganze Theater will Süßes für die Weihnachtsfeier.','H|Du bist doch eine Freundin von meiner Warja aus der Tanzgruppe?'],optionen:[
+       {text:'Was verkaufen Sie?',weiter:'laden'},
+       {text:'Brauchen Sie Hilfe?',braucht:['auftrag2'],nicht:['abgelegt:buehnenbau_aussen.tor'],weiter:'hilfe'},
+       {text:'Was hat Süßes mit dem Ballett zu tun?',braucht:['blatt3_benannt'],weiter:'taenze'},
+       {text:'Auf Wiedersehen!',ende:true}]},
+     taenze:{lines:['H|Im Reich der Süßigkeiten tanzen Schokolade, Kaffee und Tee, jeder einen Tanz aus einem fernen Land.','H|Und beim Tanz der Rohrflöten tanzt in vielen Aufführungen Marzipan. In meiner Marzipanschachtel habe ich etwas gesehen …'],wissen:'suessigkeiten',
+       verweis:['H|Welche Süßigkeit wozu tanzt, steht in deinem Notizbuch.'],optionen:[
+       {text:'Ich schaue nach!',weiter:'hallo'}]},
+     hilfe:{lines:['H|Oh ja! Diese Requisiten müssen in die Werkstatt des Bühnenbauers: Zuckerstangen aus Holz und Bonbons aus Papier.','H|Er macht das Tor nur auf, wenn jemand etwas bringt. Nimmst du sie mit?'],optionen:[
+       {text:'Mach ich!',gibt:'requisiten',ende:true},
+       {text:'Vielleicht später.',ende:true}]},
+     glocken:{lines:['H|Danke, dass du meine Klangstäbe sortiert hast! Das Glockenspiel habe ich als Mädchen auf dem Jahrmarkt gewonnen.','H|Es klingt hell und glitzernd, wie Zucker im Lampenlicht. Nimm es, es soll wieder spielen!'],optionen:[
+       {text:'Danke schön!',setzt:['instrument:glockenspiel'],weiter:'glocken2'}]},
+     glocken2:{zeigt:'notizbuch:instrumente',lines:['P|Ein Glockenspiel! Im Notizbuch kannst du damit deine Melodien spielen.'],optionen:[
+       {text:'Toll!',weiter:'hallo'}]},
+     laden:{lines:['H|Lebkuchen, Zuckerstangen, Marzipan und Zuckerpflaumen.','H|Und für das Theater mache ich Requisiten, Süßigkeiten aus Holz und Papier für die Bühne.'],optionen:[
+       {text:'Danke!',weiter:'hallo'}]}}},
+   /* Stück B von Blatt 3: Klangstäbe des Glockenspiels von tief nach hoch (hoch und tief; lange Stäbe klingen tiefer) */
+   {id:'ladentisch',art:'raetsel',x:82,y:61,cap:'Klangstäbe',flaeche:[[70,56,92,66]],braucht:['gelernt:beschreiben'],gibt:'blatt3_b',flagge:'staebe_geordnet',
+    sperrgrund:'H|Ach, mein kleines Glockenspiel ist in Stücke gefallen. Ich weiß gar nicht mehr, welcher Stab wohin gehört.',
+    nachFund:[{hat:['blatt3_a'],ohne:['blatt3_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt3_c'],ohne:['blatt3_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt3_a','blatt3_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{reihenfolge:'klangstaebe',instrument:'glockenspiel',frage:['H|Mein Glockenspiel ist auseinandergefallen! Kannst du die Stäbe von tief nach hoch legen? Tipp sie an, dann klingen sie.'],
+     karten:[{id:'stab_c6',ton:'c6',klang:'audio/spiel/glockenspiel/c6.mp3',laenge:12,text:'ein sehr langer Stab'},{id:'stab_e6',ton:'e6',klang:'audio/spiel/glockenspiel/e6.mp3',laenge:10.7,text:'ein langer Stab'},
+      {id:'stab_g6',ton:'g6',klang:'audio/spiel/glockenspiel/g6.mp3',laenge:9.8,text:'ein kurzer Stab'},{id:'stab_c7',ton:'c7',klang:'audio/spiel/glockenspiel/c7.mp3',laenge:8.5,text:'ein sehr kurzer Stab'}],
+     falsch:['H|Hör noch einmal hin: Der längste Stab klingt am tiefsten, der kürzeste am höchsten.']},
+    nach:['H|Von tief nach hoch, wunderbar! Und schau: Dieses Notenpapier hatte ich zu einer Bonbontüte gefaltet. Gehört es dir?'],
+    hinweise:['P|Auf dem Ladentisch liegen kleine Metallstäbe.','P|Tipp die Stäbe an. Welcher klingt tief, welcher hoch?','P|Der längste Stab klingt am tiefsten. Leg sie vom längsten bis zum kürzesten.']},
+   /* Stück C von Blatt 4: in der Marzipanschachtel (welche Süßigkeit tanzt beim Tanz der Rohrflöten?) */
+   {id:'schachtel',art:'raetsel',x:120,y:55,cap:'Marzipanschachtel',flaeche:[[114,51,138,64]],zeige:{wenn:['blatt3_benannt']},braucht:['gelernt:suessigkeiten'],gibt:'blatt4_c',
+    sperrgrund:'H|Das sind meine Geschenkschachteln. Frag mich ruhig, was Süßes mit dem Ballett zu tun hat!',
+    nachFund:[{hat:['blatt4_a'],ohne:['blatt4_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_b'],ohne:['blatt4_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_a','blatt4_b'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{choice:'Welche Süßigkeit tanzt in vielen Aufführungen beim Tanz der Rohrflöten?',a:['Marzipan','Schokolade','Tee'],
+     why:'H|Denk an das, was ich dir erzählt habe. Schokolade, Kaffee und Tee tanzen andere Tänze.'},
+    nach:['H|Marzipan, genau! Und schau: In der Marzipanschachtel liegt tatsächlich ein Notenstück.'],
+    hinweise:['P|Auf dem Ladentisch stehen Geschenkschachteln.','P|Die Händlerin weiß, welche Süßigkeit zu welchem Tanz gehört.','P|Frag die Händlerin, was Süßes mit dem Ballett zu tun hat. Dann öffne die Schachtel mit dem Marzipan.']},
+   {id:'regal',art:'ansehen',x:110,y:36,cap:'Regal mit Dosen',flaeche:[[98,22,124,50]],
+    reaktionen:[{id:'dosen',lines:['E|Bunte Dosen voller Bonbons stehen im Regal, eine schöner als die andere.']}],
+    sonst:[['E|Auf einer Dose ist eine tanzende Fee gemalt.'],['P|Wenn ich nur an das oberste Brett käme!']]},
+   nuss(30,40,{art:'tipp',id:'tipp_beschreiben'},['E|Zwischen zwei Gläsern steht ein winziger Nussknacker. Sein Tipp: Sag in Gedanken, wie die Musik klingt, schnell oder langsam, laut oder leise.','P|Gut zu wissen! Und jetzt weiter.'])]},
+
+ buehnenbau_aussen:{titel:'Vor der Werkstatt des Bühnenbauers',bild:'img/szenen/aussen-buehnenbau.jpg',fertig:false,weiter:weiter('Ich glaube, es geht bei der Werkstatt des Bühnenbauers weiter, draußen vor dem Tor.','Lass uns vor die Werkstatt gehen und uns dort noch einmal genau umsehen.'),massstab:1.05,snow:18,
+  weg:[[10,93],[80,93],[150,93]],
+  eingaenge:{strasse:[46,93],tor:[100,93]}, // neben Tor und Straße, nicht davor
+  orte:[
+   {id:'kulissen',art:'ansehen',x:36,y:62,cap:'Bemalte Wände',flaeche:[[25,48,54,70]],
+    reaktionen:[{id:'wald',lines:['E|An der Wand lehnen bemalte Holzwände: ein dunkler Wald und ein Turm mit roten Dächern.','P|Die sind ja riesig! Und so echt gemalt.']}],
+    sonst:[['E|Schnee liegt auf dem gemalten Wald. Echter Schnee auf falschen Bäumen.'],['P|Hinter dem Turm würde ich mich gern verstecken.']]},
+   /* Botengang (Stück C von Blatt 3): das Tor geht nur mit den Requisiten der Händlerin auf; sie bleiben in der Werkstatt (nimmt) */
+   {id:'tor',art:'ausgang',x:73,y:60,cap:'Tor der Werkstatt',darstellung:'tuer',ziel:['buehnenbau','tor'],braucht:['auftrag2'],mit:'requisiten',nimmt:true,fuehrt:'Werkstatt',flaeche:[[55,42,92,78]],
+    sperrgrund:'E|Das Tor zur Werkstatt ist zu. Ein Zettel hängt daran: Heute nur für Lieferungen aus dem Theater!',
+    hinweise:['P|Das Tor ist zu.','P|Auf dem Zettel steht, für wen es aufgeht.','P|Bring dem Bühnenbauer etwas für das Theater. Im Süßwarenladen wartet bestimmt etwas auf ihn.']},
+   nuss(124,42,{art:'wissen',id:'kulissen'},['E|Auf der Laterne sitzt ein winziger Nussknacker. Er flüstert: Im Theater hängen viele Kulissen an Seilen über der Bühne.','P|Hoffentlich halten die Seile gut! Und jetzt weiter.']),
+   {id:'strasse',art:'ausgang',x:8,y:78,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[0,74,22,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+    hinweise:['P|Die Stadt ist groß.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links auf die Straße, dann öffnet sich der Stadtplan.']}]},
+
+ buehnenbau:{titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenbau.jpg',fertig:false,weiter:weiter('Ich glaube, es geht in der Werkstatt des Bühnenbauers weiter.','Lass uns in die Werkstatt des Bühnenbauers gehen und uns dort noch einmal genau umsehen.'),massstab:1.0,
+  weg:[[14,94],[80,94],[138,94]],
+  eingaenge:{tor:[130,94]},
+  orte:[
+   {id:'tor',art:'ausgang',x:150,y:52,cap:'Hinaus vor die Werkstatt',darstellung:'tuer',fuehrt:'Hof',flaeche:[[142,14,160,90]],ziel:['buehnenbau_aussen','tor']},
+   {id:'buehnenbauer',art:'gespraech',x:100,y:93,cap:'Bühnenbauer',figur:'buehnenbauer',
+    /* Die Katastrophe nach Blatt 3: ein Seil ist gerissen, die Kulissen der zweiten Hälfte liegen durcheinander. Danach schenkt er den Kontrabass. */
+    start:[{wenn:['blatt3_benannt'],nicht:['gelernt:handlung2'],knoten:'unglueck'},{wenn:['buehnenbild_steht'],nicht:['instrument:kontrabass'],knoten:'bass'},{knoten:'hallo'}],
+    knoten:{
+     unglueck:{lines:['Z|Oh nein, oh nein! Ein Seil ist gerissen, und alle Kulissen für den zweiten Akt sind umgefallen.','Z|Jetzt weiß ich nicht mehr, was wohin gehört. Und heute Abend ist Probe mit Bühnenbild!'],optionen:[
+       {text:'Ich helfe Ihnen! Wie geht die Geschichte weiter?',weiter:'handlung2a'}]},
+     handlung2a:{lines:['Z|Danke! Nach dem Schneewald kommen Clara und der Prinz ins Reich der Süßigkeiten.','Z|Die Fee dieses Reichs empfängt sie in ihrem Schloss, und zu ihren Ehren gibt es ein großes Fest.'],optionen:[
+       {text:'Und dann?',weiter:'handlung2b'}]},
+     handlung2b:{lines:['Z|Süßigkeiten aus aller Welt tanzen, und zum Schluss tanzen die Blumen einen großen Walzer.','Z|Am Ende ist Clara wieder zu Hause. Wie genau, das zeigt jede Aufführung ein bisschen anders.'],wissen:'handlung2',
+       verweis:['Z|Die zweite Hälfte der Geschichte steht in deinem Notizbuch.'],optionen:[
+       {text:'Dann stelle ich die Kulissen auf!',ende:true}]},
+     bass:{lines:['Z|Du hast mich gerettet! Nimm zum Dank meinen alten Kontrabass. Den habe ich früher selbst gespielt.','Z|Seit zwanzig Jahren stolpere ich jeden Morgen über ihn. Ich werde ihn vermissen. Ein bisschen. Nein, gar nicht!'],optionen:[
+       {text:'Vielen Dank!',setzt:['instrument:kontrabass'],weiter:'bass2'}]},
+     bass2:{zeigt:'notizbuch:instrumente',lines:['P|Ein Kontrabass! Der passt nie im Leben in die Tasche.','P|Im Notizbuch kannst du ihn trotzdem spielen. Er klingt ganz tief.'],optionen:[
+       {text:'Toll!',weiter:'hallo'}]},
+     hallo:{lines:['Z|Herein, herein! Danke für die Requisiten. Pass auf die Farbe auf, die ist noch nass.','Z|Hier baue ich alles, was auf der Bühne steht: Wälder, Schlösser, Wolken.'],optionen:[
+       {text:'Was bauen Sie gerade?',weiter:'bauen'},
+       {text:'Was brummen Sie da?',braucht:['gelernt:beschreiben'],weiter:'brummen'},
+       {text:'Auf Wiedersehen!',ende:true}]},
+     /* Stück C von Blatt 3: beschreiben, was er auf dem Kontrabass zupft (tief und langsam) */
+     brummen:{vorspiel:{instrument:'kontrabass',melodie:'walzer'},lines:['E|Der Bühnenbauer zupft auf einem alten Kontrabass und brummt dazu.','Z|Na, wie klingt meine Musik? Wer sie beschreiben kann, bekommt etwas von mir.'],optionen:[
+       {text:'Hoch und schnell',weiter:'nochmal'},
+       {text:'Tief und langsam',gibt:'blatt3_c',weiter:'richtig'},
+       {text:'Hoch und langsam',weiter:'nochmal'}]},
+     nochmal:{lines:['Z|Hoch? Hör noch einmal genau hin. Das brummt doch wie ein Bär im Winterschlaf!'],optionen:[
+       {text:'Noch einmal, bitte!',weiter:'brummen'}]},
+     richtig:{lines:['Z|Genau, tief und langsam! Hier, das klebte an einem Farbtopf. Sieht aus wie Noten.'],optionen:[
+       {text:'Danke!',weiter:'hallo'}]},
+     bauen:{lines:['Z|Den Winterwald und das Zuckerschloss für den zweiten Akt.','Z|Heute Abend wird mit dem Bühnenbild geprobt. Bis dahin muss alles fertig sein!'],optionen:[
+       {text:'Viel Erfolg!',weiter:'hallo'}]}}},
+   /* Die Kulissen im Modelltheater ordnen (nach der Katastrophe), Bildkarten k_wald, k_schloss, k_fest, k_blumen */
+   {id:'modell_ordnen',art:'raetsel',x:12,y:56,cap:'Modelltheater',flaeche:[[0,46,22,68]],zeige:{wenn:['blatt3_benannt']},braucht:['gelernt:handlung2'],flagge:'kulissen_geordnet',
+    sperrgrund:'Z|Ach, mein Modelltheater! Erst muss ich dir erzählen, wie die Geschichte weitergeht.',
+    raetsel:{reihenfolge:'kulissen',frage:['Z|Hilf mir, die Kulissen im Modelltheater so aufzustellen, wie die Geschichte weitergeht!'],
+     karten:[{id:'k_wald',bild:'img/karten/k_wald.webp',text:'Ein verschneiter Tannenwald bei Nacht, über den Bäumen der Mond.'},
+      {id:'k_schloss',bild:'img/karten/k_schloss.webp',text:'Ein Schloss aus Zuckerwerk mit gestreiften Säulen, einer Treppe und einer goldenen Brücke.'},
+      {id:'k_fest',bild:'img/karten/k_fest.webp',text:'Ein Festsaal mit gedrehten Säulen, Girlanden, Kerzenleuchtern und einem Thron.'},
+      {id:'k_blumen',bild:'img/karten/k_blumen.webp',text:'Ein Garten mit Bögen voller Rosen, in der Mitte ein Brunnen.'}],
+     falsch:['Z|Denk an die Geschichte: Erst geht es durch den Schneewald, dann zum Schloss.','Z|Im Schloss feiern sie ein Fest, und zum Schluss tanzen die Blumen.']},
+    nach:['Z|Genau so! Wald, Schloss, Fest und Blumen. Jetzt fehlt nur noch die richtige Stimmung.'],
+    hinweise:['P|Im Modelltheater stehen die Kulissen durcheinander.','P|Die Kulissen gehören in die Reihenfolge der Geschichte.','P|Erst der Schneewald, dann das Schloss, dann das Fest und zum Schluss der Blumengarten.']},
+   {id:'modell',art:'ansehen',x:12,y:56,cap:'Modelltheater',flaeche:[[0,46,22,68]],zeige:{nicht:['blatt3_benannt']},
+    reaktionen:[{id:'klein',lines:['E|Ein Theater im Kleinen, mit Vorhang und winzigen Kulissen.','Z|Daran probiere ich aus, wie alles auf der großen Bühne aussieht.']}],
+    sonst:[['E|Der kleine rote Vorhang ist halb offen.'],['P|Das ist genau meine Größe!']]},
+   /* Stimmung zuordnen: zu jeder Kulisse die passende Musik (er zupft sie auf dem Kontrabass an) und ihre Beschreibung; Lohn: Stück A von Blatt 4 */
+   {id:'stimmung',art:'raetsel',x:82,y:40,cap:'Umgestürzte Kulissen',flaeche:[[46,24,118,62]],zeige:{wenn:['blatt3_benannt']},braucht:['kulissen_geordnet'],gibt:'blatt4_a',flagge:'buehnenbild_steht',
+    sperrgrund:'Z|Erst müssen die Kulissen in die richtige Reihenfolge. Das probieren wir am Modelltheater aus.',
+    nachFund:[{hat:['blatt4_b'],ohne:['blatt4_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_c'],ohne:['blatt4_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_b','blatt4_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{zuordnen:'stimmung',frage:['Z|Zu jeder Kulisse gehört eine Musik. Ich zupfe sie dir vor, und du sagst mir, wie sie klingt!'],
+     paare:[{id:'k_wald',bild:'img/karten/k_wald.webp',text:'Der verschneite Wald',vorspiel:{instrument:'kontrabass',melodie:'ouverture'},passt:'wirbelnd'},
+      {id:'k_schloss',bild:'img/karten/k_schloss.webp',text:'Das Zuckerschloss',vorspiel:{instrument:'kontrabass',melodie:'zuckerfee'},passt:'zart'},
+      {id:'k_fest',bild:'img/karten/k_fest.webp',text:'Der Festsaal',vorspiel:{instrument:'kontrabass',melodie:'marsch'},passt:'festlich'},
+      {id:'k_blumen',bild:'img/karten/k_blumen.webp',text:'Der Blumengarten',vorspiel:{instrument:'kontrabass',melodie:'walzer'},passt:'schwingend'}],
+     antworten:[{id:'wirbelnd',text:'wirbelnd und leise'},{id:'zart',text:'zart und geheimnisvoll'},{id:'festlich',text:'festlich und laut'},{id:'schwingend',text:'weit und schwingend'}],
+     falsch:['Z|Hm, hör noch einmal hin. Im Wald wirbelt der Schnee leise, im Festsaal geht es laut zu.','Z|Und im Blumengarten schwingt die Musik im Dreiertakt.']},
+    nach:['Z|Jetzt passt alles zusammen! Die Bühne ist gerettet.','Z|Und schau: Hinter der letzten Kulisse klebt ein Stück Notenpapier.'],
+    hinweise:['P|Die Kulissen liegen kreuz und quer.','P|Zu jeder Kulisse gehört eine Stimmung. Hör genau hin, wie die Musik klingt.','P|Im Wald wirbelt es leise, im Schloss klingt es zart, im Festsaal laut, im Blumengarten schwingt ein Walzer.']},
+   {id:'kulissen',art:'ansehen',x:82,y:40,cap:'Kulissen',flaeche:[[46,24,118,62]],zeige:{nicht:['blatt3_benannt']},
+    reaktionen:[{id:'wald',lines:['E|Zwei große Kulissen stehen fast fertig da: ein verschneiter Wald und ein Schloss.','P|Wie im Märchen!']}],
+    sonst:[['E|Der gemalte Schnee glitzert im Licht der Lampen.'],['E|Am Schloss fehlt noch die Farbe.']]},
+   nuss(34,35,{art:'wissen',id:'schneeflocken'},['E|Auf der Leiter sitzt ein winziger Nussknacker. Er flüstert: Beim Tanz der Schneeflocken rieselt oft Papierschnee auf die Bühne.','P|Papierschnee! Den mag ich lieber als echten. Und jetzt weiter.'])]},
 };
 
 /* Kombinationen. Blatt 1 setzt das Kind selbst zusammen (stuecke von links nach rechts, mit den Takten der Katalog-Melodie): Antippen zweier Stücke öffnet das Rätsel,
@@ -385,6 +687,14 @@ const KOMBI=[
  {id:'b2',ergibt:'notenblatt2',flagge:'blatt2_ganz',melodie:'marsch',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
   stuecke:[{gegenstand:'blatt2_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt2_b',takte:[2,3]},{gegenstand:'blatt2_c',takte:[4,4],schluss:true}],
   hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ {id:'b3',ergibt:'notenblatt3',flagge:'blatt3_ganz',melodie:'ouverture',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt3_a',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt3_b',takte:[3,5]},{gegenstand:'blatt3_c',takte:[6,8],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ {id:'b4',ergibt:'notenblatt4',flagge:'blatt4_ganz',melodie:'rohrfloeten',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt4_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt4_b',takte:[2,3]},{gegenstand:'blatt4_c',takte:[4,4],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
   ohneAufwand:true}
 ];
 
@@ -396,6 +706,15 @@ const GEGENSTAENDE={
  blatt2_a:{name:'Notenstück aus dem Buch',e:'📄',ansehen:['E|Das Lesezeichen aus dem Buch: Vorn steht ein geschwungener Schlüssel, daneben eine Vier über einer Vier.']},
  blatt2_b:{name:'Notenstück aus dem Album',e:'📃',ansehen:['E|Ein Notenstück aus dem Fotoalbum. An beiden Seiten ist es abgerissen.']},
  blatt2_c:{name:'Notenstück hinter dem Plakat',e:'📄',ansehen:['E|Ein Notenstück hinter dem Plakat. Ein paar Noten, dann ein dicker Doppelstrich.']},
+ requisiten:{name:'Requisiten',e:'🍭',ansehen:['E|Zuckerstangen aus Holz und Bonbons aus Papier, bunt bemalt.','P|Sehen fast echt aus. Aber nur fast!']},
+ blatt3_a:{name:'Notenstück aus der Mappe',e:'📄',ansehen:['E|Ein Notenstück aus der Mappe des Dirigenten. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.']},
+ blatt3_b:{name:'Notenstück aus der Bonbontüte',e:'📃',ansehen:['E|Ein Notenstück, gefaltet wie eine Bonbontüte. Es riecht nach Zucker.']},
+ blatt3_c:{name:'Notenstück vom Farbtopf',e:'📄',ansehen:['E|Ein Notenstück mit einem Farbklecks. Am Ende steht ein dicker Doppelstrich.']},
+ notenblatt3:{name:'Drittes Notenblatt',e:'📜',ansehen:['E|Das dritte Notenblatt, aus drei Stücken zusammengesetzt.','P|Schon das dritte! Wir sind richtig gut.'],summen:{wenn:['tsch_blatt3']}},
+ blatt4_a:{name:'Notenstück hinter der Kulisse',e:'📄',ansehen:['E|Ein Notenstück mit einem Klecks Leim. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
+ blatt4_b:{name:'Notenstück aus dem Notenstapel',e:'📃',ansehen:['E|Ein Notenstück aus dem Stapel des Dirigenten. An beiden Seiten ist es abgerissen.']},
+ blatt4_c:{name:'Notenstück aus der Marzipanschachtel',e:'📄',ansehen:['E|Ein Notenstück, ein bisschen klebrig. Am Ende steht ein dicker Doppelstrich.']},
+ notenblatt4:{name:'Viertes Notenblatt',e:'📜',ansehen:['E|Das vierte Notenblatt, aus drei Stücken zusammengesetzt.','P|Vier Blätter! Die Hälfte ist geschafft.'],summen:{wenn:['tsch_blatt4']}},
  notenblatt2:{name:'Zweites Notenblatt',e:'📜',ansehen:['E|Das zweite Notenblatt, aus drei Stücken zusammengesetzt.','P|Drei Stücke, ein Blatt. Gut gemacht!'],summen:{wenn:['tsch_blatt2']}},
  notenblatt:{name:'Notenblatt',e:'📜',ansehen:['E|Das ganze Notenblatt. Die Noten laufen über die Risskante hinweg.','P|Wie das wohl klingt?'],summen:{wenn:['tsch_blatt1']}},
  schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein kleiner Schlüssel aus Messing. Er lag in der Schublade im Büro.']},
@@ -435,6 +754,16 @@ const LEER={
   ['P|Ich dachte kurz, da sitzt eine Katze. Zum Glück war es nur ein Schatten!']],
  theater_aussen:[['E|Die Laternen werfen gelbes Licht auf den Schnee.'],['P|Brr, ist das kalt! Meine Pfoten frieren.'],['E|Eine Kutsche rattert über das Pflaster.'],
   ['P|Ich baue mir eine Schneemaus. Na ja, eine sehr kleine.']],
+ probensaal:[['E|Die Papierschneeflocken drehen sich leise an ihren Fäden.'],['P|Im Spiegel sehe ich zwei Pips. Einer reicht eigentlich!'],['E|Es riecht nach Kolophonium, dem Harz für die Geigenbögen.'],
+  ['E|Der Boden ist glatt getanzt.']],
+ suesswaren_aussen:[['E|Die Glocke über der Tür bimmelt im Wind.'],['P|Hier riecht sogar der Schnee nach Zucker.'],['E|Ein Junge drückt die Nase an die Scheibe.'],
+  ['E|Die Kuppeln der Kirche glänzen golden.']],
+ suesswaren:[['E|Bonbongläser glitzern in allen Farben.'],['P|Nur ein Krümel, bitte! Nur ein ganz kleiner!'],['E|Die Waage auf dem Ladentisch wippt ein wenig.'],
+  ['E|Über dir schaukeln Papiersterne.']],
+ buehnenbau_aussen:[['E|Frischer Schnee knirscht unter deinen Schuhen.'],['P|Hier riecht es nach Holz und Farbe.'],['E|Aus der Werkstatt klingt leises Klopfen.'],
+  ['E|Ein Pinsel ist im Farbeimer eingefroren.']],
+ buehnenbau:[['E|Sägespäne liegen auf dem Boden.'],['P|Vorsicht, nasse Farbe! Meine Pfoten sind schon grün.'],['E|Eine Lampe schaukelt leise an ihrer Kette.'],
+  ['E|Es riecht nach Leim und frischem Holz.']],
  buchladen_aussen:[['E|Der Schnee knirscht unter deinen Schuhen.'],['P|Meine Schnurrhaare sind steif gefroren. Wie kleine Eiszapfen!'],['E|Ein Kind zieht einen Schlitten vorbei und winkt dir zu.'],
   ['E|Aus einem Schornstein steigt Rauch in den grauen Himmel.']]
 };
@@ -461,19 +790,32 @@ const LEER={
    und .mp3, aus klang abgeleitet) und dient der Ansicht nur als Rückfallklang, wenn eine Datei nicht lädt. Das Notizbuch gibt ausschnitt nicht weiter: dort
    gibt es nur das Summen und die gesammelten Melodieinstrumente. */
 const gehoert=m=>({...m,ausschnitt:m.klang[m.gehoertAls].slice('audio/'.length,-'.mp3'.length)});
-const klang=(m,{orchester,klavier,spieluhr,summen,drehorgel})=>{const d=(f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3';
-  return{orchester:d('orchester',orchester),klavier:d('klavier',klavier),spieluhr:d('spieluhr',spieluhr),summen:d('summen',summen),...(drehorgel?{drehorgel:d('drehorgel',drehorgel)}:{})}}; // drehorgel nur beim Marsch
+const klang=(m,{orchester,klavier,spieluhr,summen,drehorgel,streicher,floeten})=>{const d=(f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3';
+  return{orchester:d('orchester',orchester),klavier:d('klavier',klavier),...(spieluhr?{spieluhr:d('spieluhr',spieluhr)}:{}),summen:d('summen',summen),...(drehorgel?{drehorgel:d('drehorgel',drehorgel)}:{}),...(streicher?{streicher:d('streicher',streicher)}:{}),...(floeten?{floeten:d('floeten',floeten)}:{})}}; // drehorgel nur beim Marsch
 const KATALOG={
  melodien:{
   marsch:gehoert({name:'Marsch',fundort:'vom Weihnachtsmarkt',gehoertAls:'drehorgel',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16',drehorgel:'1-16'}),takt:'4/4',noten:[['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4],['d5',2],['d5',2],['e5',2],['e5',2],['f#5',2],['d5',2],['e5',4]],aehnlich:[]}),
   walzer:gehoert({name:'Blumenwalzer',fundort:'aus der Spieluhr',gehoertAls:'spieluhr',summen:'stuecke/walzer/walzer-summen-38-60',klang:klang('walzer',{orchester:'34-60',klavier:'34-60',spieluhr:'38-60',summen:'38-60'}),takt:'3/4',noten:[['a4',2],['d5',2],['f#5',2],['g5',6],['f#5',6]],aehnlich:['zuckerfee']}),
-  zuckerfee:gehoert({name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',gehoertAls:'spieluhr',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']})},
+  zuckerfee:gehoert({name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',gehoertAls:'spieluhr',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),takt:'2/2',noten:[['g5',1],['e5',1],['g5',2],['f#5',2],['d#5',2],['e5',2],['d5',6]],aehnlich:['walzer']}),
+  /* Akt 2. Ouvertüre: Vorschlag der Klangwerkstatt, Violinen I, Takte 1–8, 2/4, B-Dur, Dauern in Achteln; gehört nur bei der Probe (keine Ortsfassung außerhalb
+     einer Probe, darum kein gehoertAls); ausschnitt (Rückfall) ist die Probe der Streicher. */
+  ouverture:{name:'Ouvertüre',fundort:'aus dem Probensaal',ausschnitt:'stuecke/ouverture/ouverture-streicher-1-32',summen:'stuecke/ouverture/ouverture-summen-1-32',
+   klang:klang('ouverture',{orchester:'1-32',klavier:'1-32',summen:'1-32',streicher:'1-32'}),takt:'2/4',
+   noten:[['bb4',2],['eb5',2],['c5',1],['g5',1],['f5',1],['bb4',1],['eb5',1],['d5',1],['c5',1],['bb4',1],['d5',2],['c5',2],['bb4',2],['eb5',2],['c5',1],['g5',1],['f5',1],['bb5',1],['g5',1],['f5',1],['eb5',1],['d5',1],['c5',1],['d5',1],['bb4',2]],aehnlich:[]},
+  /* Tanz der Rohrflöten: Vorschlag der Klangwerkstatt (Flöten-Oberstimme), davon die Takte 3–6 der Partitur; wie bei der Zuckerfee mit doppelten Notenwerten als 2/2
+     und eine Oktave tiefer notiert, als es klingt (so bleibt das Notenbild bis c6, und Glockenspiel und Kontrabass liegen in ihrem Umfang). Gehört nur bei der Probe. */
+  rohrfloeten:{name:'Tanz der Rohrflöten',fundort:'aus dem Probensaal',ausschnitt:'stuecke/rohrfloeten/rohrfloeten-floeten-3-18',summen:'stuecke/rohrfloeten/rohrfloeten-summen-3-18',
+   klang:klang('rohrfloeten',{orchester:'1-18',klavier:'1-18',summen:'3-18',floeten:'3-18'}),takt:'2/2',
+   noten:[['d4',1],['c#4',1],['d4',1],['c#4',1],['d4',2],['c#4',2],['e4',2],['d4',2],['f#5',4],['g5',1],['f#5',1],['g5',1],['f#5',1],['e5',1],['d5',1],['a4',1],['f#4',1],['d4',4],['c#5',4]],aehnlich:[]}},
  instrumente:{
   triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',klang:'audio/instr/triangel.mp3',text:'Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang.'},
   tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',klang:'audio/instr/tamburin.mp3',text:'Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf.'},
+  kleinetrommel:{name:'Kleine Trommel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/kleine-trommel.webp',klang:'audio/instr/kleinetrommel.mp3',text:'Die kleine Trommel hat zwei Felle. Unten liegen Drahtsaiten, die beim Schlagen mitrasseln. Darum klingt sie hell und knackig.'},
   /* Melodieinstrumente: lage ist der Oktavversatz gegen die Noten des Katalogs (a4 bis g5), umfang der Tonraum, den das Spiel nutzt.
-     Querflöte (schenkt der Drehorgelspieler): real c4 bis c7, im Spiel eine Oktave höher als notiert (a5 bis g6), dort klingt sie hell. Klavier: 88 Tasten, a0 bis c8; es bleibt bei Tschaikowski (ort). */
-  floete:{name:'Querflöte',familie:'Holzbläser',art:'melodie',lage:1,umfang:['c5','c7'],bild:'img/instrumente/floete.webp',klang:'audio/instr/floete.mp3',text:'Die Querflöte hält man quer vor den Mund und bläst über ein Loch, wie über den Rand einer Flasche. Sie ist heute meist aus Metall, gehört aber zu den Holzbläsern. Sie klingt hell und weich.'},
+     Querflöte (schenkt der Drehorgelspieler): c4 bis c7, im Spiel wie notiert (Vorschlag der Klangwerkstatt). Klavier: 88 Tasten, a0 bis c8; es bleibt bei Tschaikowski (ort). */
+  glockenspiel:{name:'Glockenspiel',familie:'Schlagwerk',art:'melodie',lage:1,umfang:['c5','c7'],bild:'img/instrumente/glockenspiel.webp',klang:'audio/instr/glockenspiel.mp3',text:'Das Glockenspiel hat Metallplatten in einer Reihe. Man schlägt sie mit kleinen Schlägeln an. Lange Platten klingen tief, kurze hoch.'},
+  kontrabass:{name:'Kontrabass',familie:'Streicher',art:'melodie',lage:-2,umfang:['e1','c4'],gross:true,bild:'img/instrumente/kontrabass.webp',klang:'audio/instr/kontrabass.mp3',text:'Der Kontrabass ist das größte Streichinstrument im Orchester. Er ist etwa so groß wie ein Erwachsener und klingt sehr tief.'},
+  floete:{name:'Querflöte',familie:'Holzbläser',art:'melodie',lage:0,umfang:['c4','c7'],bild:'img/instrumente/floete.webp',klang:'audio/instr/floete.mp3',text:'Die Querflöte hält man quer vor den Mund und bläst über ein Loch, wie über den Rand einer Flasche. Sie ist heute meist aus Metall, gehört aber zu den Holzbläsern. Sie klingt hell und weich.'},
   klavier:{name:'Klavier',familie:'Tasteninstrumente',art:'melodie',lage:0,umfang:['a0','c8'],ort:'arbeitszimmer.klavier',text:'Das Klavier hat 88 Tasten. Drückt man eine Taste, schlägt ein kleiner Hammer auf eine Saite.'}},
  wissen:{
   anfang:{text:'Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett Der Nussknacker geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Weihnachtsmarkt. Alles Neue, das du findest, zeigst du ihm.'},
@@ -487,6 +829,12 @@ const KATALOG={
   spitzenschuhe:{text:'Ballerinas tanzen auf den Zehenspitzen. Dafür ist die Spitze ihrer Schuhe innen hart: Sie besteht aus Schichten von Stoff, Papier und Leim.',zusatz:true},
   buehne:{text:'Hinter der Bühne arbeiten viele Menschen, die das Publikum nie sieht, zum Beispiel Bühnenbauer und Menschen für Licht und Kostüme.',zusatz:true},
   orchestergraben:{text:'Das Orchester sitzt im Theater nicht auf der Bühne, sondern in einem tiefer liegenden Raum davor, dem Orchestergraben.',zusatz:true},
+  beschreiben:{text:'Musik beschreibt man mit drei Wortpaaren: schnell oder langsam, laut oder leise, hoch oder tief.'},
+  ouverture:{text:'Die Ouvertüre ist das Stück ganz am Anfang des Balletts, bevor der Vorhang aufgeht. Sie klingt hell und leicht, denn die tiefsten Streicher, die Celli und die Kontrabässe, haben Pause.'},
+  marzipan:{text:'Marzipan macht man aus gemahlenen Mandeln und Zucker. Man kann es formen und bemalen wie Knete.',zusatz:true},
+  tipp_beschreiben:{text:'Ein Nussknacker im Süßwarenladen hat verraten: Sag in Gedanken, was du hörst, schnell oder langsam, laut oder leise, hoch oder tief.',tipp:true},
+  kulissen:{text:'Im Theater hängen viele Kulissen an Seilen über der Bühne. So kann man sie schnell herablassen und wieder hochziehen.',zusatz:true},
+  schneeflocken:{text:'In vielen Aufführungen rieselt beim Tanz der Schneeflocken Schnee aus Papier auf die Bühne.',zusatz:true},
   striezelmarkt:{text:'Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt.',zusatz:true},
   spieluhr:{text:'In einer Spieluhr dreht sich eine Walze mit kleinen Stiften. Die Stifte zupfen die dünnen Metallzinken eines Kamms, und so entsteht die Melodie.',zusatz:true},
   hoffmann_vielseitig:{text:'E. T. A. Hoffmann war nicht nur Schriftsteller. Er arbeitete als Richter, hat Musik komponiert und gezeichnet.',zusatz:true},
@@ -495,11 +843,18 @@ const KATALOG={
   tipp_gehilfe:{text:'Der Drehorgelspieler hat erzählt: Tschaikowskis Gehilfe kann sich keine Zahlen merken. Für seine Schlösser nimmt er Zahlen, die er im Raum vor Augen hat.',tipp:true},
   handlung1:{text:'Die Geschichte, erster Teil: Am Weihnachtsabend schenkt der Pate Droßelmeier dem Mädchen einen Nussknacker. Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig. Im Ballett wird er danach ein Prinz und reist mit dem Mädchen durch einen verschneiten Wald. Bei Hoffmann heißt das Mädchen Marie, im Ballett Clara.'},
   akt1:{text:'Akt 1 geschafft! Der Nussknacker ist ein Ballett in zwei Akten mit Musik von Tschaikowski, nach dem Märchen von E. T. A. Hoffmann. Auf dem Pult liegen wieder zwei Blätter: der Blumenwalzer und der Marsch.'},
+  akt2:{text:'Akt 2 ist geschafft: Vier Blätter liegen auf Tschaikowskis Pult. Musik beschreibt man mit schnell oder langsam, laut oder leise, hoch oder tief, und du kennst die ganze Geschichte des Balletts. Im Hafen wird eine Kiste aus Paris erwartet.'},
+  blatt4:{text:'Auf dem vierten Notenblatt steht der Tanz der Rohrflöten. Drei Flöten spielen die Melodie, hell und hüpfend.'},
+  handlung2:{text:'Die zweite Hälfte der Geschichte: Nach dem Schneewald kommen Clara und der Prinz ins Reich der Süßigkeiten. Die Fee empfängt sie in ihrem Schloss, es gibt ein Fest mit Tänzen aus aller Welt, und zum Schluss tanzen die Blumen einen Walzer. Am Ende ist Clara wieder zu Hause; jede Aufführung zeigt das ein wenig anders.'},
+  suessigkeiten:{text:'Im Reich der Süßigkeiten tanzen Schokolade (spanischer Tanz), Kaffee (arabischer Tanz) und Tee (chinesischer Tanz). Beim Tanz der Rohrflöten tanzt in vielen Aufführungen Marzipan.'},
+  blatt3:{text:'Auf dem dritten Notenblatt steht die Ouvertüre, das Stück ganz am Anfang, bevor der Vorhang aufgeht. Sie klingt hell und leicht, weil die tiefen Streicher Pause haben.'},
   blatt2:{text:'Auf dem zweiten Notenblatt steht der Marsch. Man zählt ihn: eins, zwei, eins, zwei, wie Schritte. Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu.'},
   blatt1:{text:'Auf dem ersten Notenblatt steht der Blumenwalzer. Einen Walzer zählt man so: eins, zwei, drei, eins, zwei, drei.'},
   zar:{text:'Bis 1917 wurde Russland von einem Zaren regiert.',zusatz:true},
   erzgebirge:{text:'Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt.',zusatz:true}},
  fragen:[
+  {id:'f_blatt4',text:'Wie heißt das Stück auf dem vierten Notenblatt?',wenn:['tsch_blatt4'],nicht:['blatt4_benannt']},
+  {id:'f_blatt3',text:'Wie heißt das Stück auf dem dritten Notenblatt?',wenn:['tsch_blatt3'],nicht:['blatt3_benannt']},
   {id:'f_blatt2',text:'Wie heißt das Stück auf dem zweiten Notenblatt?',wenn:['tsch_blatt2'],nicht:['blatt2_benannt']},
   {id:'f_blatt1',text:'Wie heißt das Stück auf dem ersten Notenblatt?',wenn:['tsch_blatt1'],nicht:['blatt1_benannt']}, // die Namen der Melodien stehen seit K20 an den Hören-Orten
   {id:'f_schloss',text:'Welche Zahl öffnet das Schloss an der Schublade?',wenn:['gelernt:jahr1892'],nicht:['geklaert:jahr1892']}]
@@ -511,11 +866,29 @@ const KARTE={
  stationen:{
   markt:{name:'Weihnachtsmarkt',x:28,y:73,einstieg:['markt','start']},
   theater:{name:'Mariinski-Theater',x:136,y:29,einstieg:['theater_aussen','strasse']},
-  buchladen:{name:'Buchladen',x:80,y:75,einstieg:['buchladen_aussen','strasse']}},
- wege:[['markt','theater',[[40,63],[53,56],[65,51],[76,55],[95,55],[104,50],[106,43],[115,36]]],['markt','buchladen',[[43,84],[60,89],[73,88]]],['buchladen','theater',[[95,81],[97,70],[98,62],[102,56],[105,49],[107,43],[116,36]]]],
- raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',foyer:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen'}
+  buchladen:{name:'Buchladen',x:80,y:75,einstieg:['buchladen_aussen','strasse']},
+  /* Akt 2: sichtbar von Anfang an, gesperrt mit Auskunft, bis der Dirigent den Auftrag gibt (Freigabe-Schnitt nach Akt 1) */
+  suesswaren:{name:'Süßwarengeschäft',x:83,y:52,einstieg:['suesswaren_aussen','strasse'],braucht:['auftrag2'],sperrgrund:'E|Der Süßwarenladen hat heute erst ab der Probe im Theater geöffnet.'},
+  buehnenbau:{name:'Werkstatt des Bühnenbauers',x:97,y:28,einstieg:['buehnenbau_aussen','strasse'],braucht:['auftrag2'],sperrgrund:'E|In der Werkstatt des Bühnenbauers wird erst nach der Probe im Theater gearbeitet.'},
+  /* Akt 3: erscheinen nach dem Ende von Akt 2, gesperrt mit Auskunft, bis Akt 3 gebaut ist */
+  hafen:{name:'Hafen',x:48,y:30,zeige:{wenn:['akt2_ende']},gesperrt:'E|Im Hafen wird bald eine geheimnisvolle Kiste aus Paris erwartet. Dieser Teil des Abenteuers kommt noch.'},
+  instrumentenbauer:{name:'Instrumentenbauer',x:126,y:56,zeige:{wenn:['akt2_ende']},gesperrt:'E|Beim Instrumentenbauer wird gehämmert und gestimmt. Dieser Teil des Abenteuers kommt noch.'}},
+ wege:[['markt','theater',[[40,63],[53,56],[65,51],[76,55],[95,55],[104,50],[106,43],[115,36]]],['markt','buchladen',[[43,84],[60,89],[73,88]]],['buchladen','theater',[[95,81],[97,70],[98,62],[102,56],[105,49],[107,43],[116,36]]],
+  ['markt','suesswaren',[[40,63],[53,56],[65,51],[76,55]]],['suesswaren','theater',[[90,55],[95,55],[104,50],[106,43],[115,36]]],
+  ['suesswaren','buehnenbau',[[90,47],[96,40],[99,33]]],
+  ['markt','hafen',[[36,62],[44,52],[50,42],[50,35]]],['theater','instrumentenbauer',[[128,40],[124,47],[125,52]]],['buehnenbau','theater',[[104,31],[110,34],[116,36]]]],
+ raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',foyer:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen',
+  probensaal:'theater',suesswaren_aussen:'suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'buehnenbau',buehnenbau:'buehnenbau'}
 };
 
 const START={raum:'foyer',eingang:'eingang'};
-const ZIEL=z=>z.blaetter.includes('b1')&&z.blaetter.includes('b2'); // Akt 1: beide Blätter benannt
-if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL};
+/* Die Akte: je ein Ziel (die Blätter auf dem Pult) und ob der Akt im Spiel freigegeben ist. Ein Ausgang mit akt_ende:n führt in Akt n+1;
+   ist Akt n+1 nicht freigegeben, zeigt die Ansicht dort nur den Abschluss von Akt n und tritt nicht ein (der veröffentlichte Ausschnitt endet nach Akt n). */
+const ZIEL_AKT1=z=>z.blaetter.includes('b1')&&z.blaetter.includes('b2');
+const ZIEL=z=>['b1','b2','b3','b4'].every(b=>z.blaetter.includes(b)); // Akt 2: vier Blätter benannt
+/* Szene „Ende von Akt n“: titel und ausblick je Akt (der Ausblick verspricht nichts, was noch nicht freigegeben ist), BLAETTER_GESAMT für „zwei von acht Notenblättern“ */
+const BLAETTER_GESAMT=8;
+const AKTE=[
+ {akt:1,titel:'Ankunft und Auftrag',ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
+ {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',ziel:ZIEL,freigegeben:false,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']}];
+if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,BLAETTER_GESAMT};

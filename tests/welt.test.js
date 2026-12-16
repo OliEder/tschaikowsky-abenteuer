@@ -1683,3 +1683,119 @@ test('knoten: takt und zeigt eines Knotens gehen an die Ansicht, sonst fehlen si
   assert.deepEqual(k.takt,{melodie:'walzer',fassung:'spieluhr'});assert.equal(k.zeigt,'notizbuch:instrumente');
   const h=WELT.knoten(z,R,'tsch','hallo');assert.ok(!('takt' in h)&&!('zeigt' in h));
 });
+
+/* ---- K28: Tür mit Aktende, Probe beim Betreten ---- */
+const{aktWelt}=require('./beispielwelt.js');
+test('Tür mit akt_ende: beim ersten Durchgehen meldet sie das Ende des Akts mit den Zeilen des Übergangs, danach nicht mehr',()=>{
+  const R=aktWelt(),z=WELT.neu(R,START);z.tasche=['schluessel'];
+  const r=WELT.ausloesen(z,R,'tuer','schluessel');
+  assert.equal(r.art,'ausgang');assert.equal(r.raum,'b');assert.equal(r.akt_ende,1);assert.deepEqual(r.lines,['E|Der erste Akt ist geschafft.','P|Weiter geht’s!']);
+  z.raum='a';const s=WELT.ausloesen(z,R,'tuer',null);
+  assert.equal(s.art,'ausgang');assert.ok(!('akt_ende' in s)&&!('lines' in s),'nur beim ersten Mal');
+});
+test('eintritt: auch ein Hören-Ort kann beim Betreten auslösen; danach gilt die nächste Regel (Kette Probe, Gespräch)',()=>{
+  const R=aktWelt(),z=WELT.neu(R,START);z.raum='b';
+  assert.equal(WELT.eintritt(z,R),'probe');
+  assert.equal(WELT.ausloesen(z,R,'probe',null).art,'hoeren');
+  assert.equal(WELT.eintritt(z,R),'chef');
+  WELT.waehle(z,R,'chef','a',0);assert.equal(WELT.eintritt(z,R),null);
+  assert.equal(WELT.ausloesen(z,R,'probe',null).art,'pause','nach dem Auftrag stimmen die Musiker');
+});
+
+/* ---- K28b: Dirigentenpult, Klangstäbe, vorspiel ---- */
+const{dirigentWelt,stabWelt}=require('./beispielwelt.js');
+test('dirigieren: beschreibt den Durchgang (Auftrag, Regler, Start, Klang der Fassung), ohne den Zustand zu ändern',()=>{
+  const R=dirigentWelt(),z=WELT.neu(R,START);z.raum='b';const vor=JSON.stringify(z);
+  const d=WELT.dirigieren(z,R,'dir',katPult());
+  assert.deepEqual([d.art,d.melodie,d.fassung,d.klang,d.durchgang,d.durchgaenge,d.auftrag,d.geloest],['dirigieren','walzer','klavier','audio/stuecke/walzer/walzer-klavier.mp3',0,2,['T|Leise und schnell!'],false]);
+  assert.deepEqual(d.start,{tempo:1,laut:1});assert.equal(JSON.stringify(z),vor);
+});
+test('dirigiere: je Abweichung ein Satz des Dirigenten, kein Scheitern; im Ziel der nächste Durchgang, nach dem letzten gelöst mit Lohn',()=>{
+  const R=dirigentWelt(),z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:1,laut:1}),{art:'noch',lines:['T|Schneller!','T|Leiser!'],passt:{tempo:false,laut:false}});
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:2,laut:2}).lines,['T|Leiser!']);
+  assert.equal(WELT.dirigiere(z,R,'dir',{tempo:5,laut:0}).art,'ungueltig');
+  const w=WELT.dirigiere(z,R,'dir',{tempo:2,laut:0});
+  assert.deepEqual(w,{art:'weiter',lines:['T|Genau so!','T|Jetzt langsam und laut!'],durchgang:1});
+  assert.deepEqual(z.tasche,[],'noch kein Lohn');assert.equal(WELT.dirigieren(z,R,'dir',katPult()).durchgang,1);
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:2,laut:0}).lines,['T|Langsamer!','T|Lauter!'],'zweites Ziel gilt jetzt');
+  const r=WELT.dirigiere(z,R,'dir',{tempo:0,laut:2});
+  assert.equal(r.art,'richtig');assert.deepEqual(r.lines,['T|Bravo!','T|Hier, für dich.']);assert.equal(r.gibt,'stueckchen');assert.deepEqual(z.tasche,['stueckchen']);
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:0,laut:2}),{art:'leer'});
+});
+test('karten: Klangstäbe tragen Ton, Klang und Länge statt eines Bilds',()=>{
+  const R=stabWelt(),z=WELT.neu(R,START);z.raum='b';
+  const k=WELT.karten(z,R,'raetsel',()=>0);
+  assert.ok(k.karten.every(c=>c.ton&&c.klang&&c.laenge&&!('bild' in c)));
+  assert.equal(WELT.lege(z,R,'raetsel',['s1','s2','s3']).art,'richtig');
+});
+test('knoten: vorspiel (jemand spielt eine Melodie auf einem Instrument) geht an die Ansicht',()=>{
+  const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';R.b.orte.find(o=>o.id==='tsch').knoten.hallo.vorspiel={instrument:'glockenspiel',melodie:'walzer'};
+  assert.deepEqual(WELT.knoten(z,R,'tsch','hallo').vorspiel,{instrument:'glockenspiel',melodie:'walzer'});
+});
+test('dirigiere: ein gesperrtes Dirigentenpult (braucht) nimmt keine Einstellung an und gibt nichts',()=>{
+  const R=dirigentWelt(),z=WELT.neu(R,START);z.raum='b';const o=R.b.orte.find(x=>x.id==='dir');o.braucht=['offen'];o.sperrgrund='T|Noch nicht.';
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:2,laut:0}),{art:'gesperrt'});assert.deepEqual(z.tasche,[]);
+});
+
+/* ---- K28c: Zuordnen, Stationen späterer Akte ---- */
+const{zuordWelt}=require('./beispielwelt.js');
+test('zuordnung: Paare mit Vorspiel, Antworten gemischt (nie schon richtig); ordneZu meldet je Paar, ob es stimmt, richtig wirkt wie gelöst',()=>{
+  const R=zuordWelt(),z=WELT.neu(R,START);z.raum='b';
+  const d=WELT.zuordnung(z,R,'zu',()=>0.99);
+  assert.deepEqual(d.paare.map(p=>p.id),['wald','fest','garten']);assert.deepEqual(d.paare[0].vorspiel,{instrument:'glockenspiel',melodie:'walzer'});
+  assert.notDeepEqual(d.antworten.map(a=>a.id),['leise','laut','schwingend']);
+  assert.deepEqual(WELT.ordneZu(z,R,'zu',{wald:'laut',fest:'leise',garten:'schwingend'}),{art:'falsch',lines:['E|Hör noch einmal.'],stimmt:{wald:false,fest:false,garten:true}});
+  assert.equal(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut'}).art,'ungueltig');
+  assert.equal(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'nix'}).art,'ungueltig');
+  const r=WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'schwingend'});
+  assert.equal(r.art,'richtig');assert.equal(r.gibt,'stueckchen');assert.ok(z.flaggen.steht);
+  assert.deepEqual(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'schwingend'}),{art:'leer'});
+});
+
+/* ---- K28d: Stationen späterer Akte ---- */
+test('stationen: eine Station erscheint erst mit zeige; gesperrt meldet die Auskunft, die Reise gelingt nicht',()=>{
+  const K={stationen:{a:{name:'A',x:1,y:1,einstieg:['a','start']},b:{name:'B',x:2,y:2,zeige:{wenn:['akt2_ende']},gesperrt:'E|Kommt noch.'}},wege:[['a','b',[]]],raumStation:{a:'a',b:'a'}};
+  const R=welt(),z=WELT.neu(R,START);
+  assert.deepEqual(WELT.stationen(z,K).map(s=>s.id),['a']);
+  assert.deepEqual(WELT.reise(z,R,K,'b'),{ok:false});
+  z.flaggen.akt2_ende=true;
+  assert.deepEqual(WELT.stationen(z,K)[1],{id:'b',name:'B',x:2,y:2,gesperrt:true,lines:['E|Kommt noch.']});
+  assert.deepEqual(WELT.reise(z,R,K,'b'),{ok:false,gesperrt:true,lines:['E|Kommt noch.']});assert.equal(z.raum,'a');
+  assert.equal(WELT.reise(z,R,K,'a').ok,true);
+});
+test('ordneZu: eine Wahl mit zusätzlichen Schlüsseln ist ungültig',()=>{
+  const R=zuordWelt(),z=WELT.neu(R,START);z.raum='b';
+  assert.equal(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'schwingend',extra:'leise'}).art,'ungueltig');assert.ok(!z.flaggen.steht);
+});
+
+/* ---- K29: Station, die erst mit einer Flagge aufgeht (braucht, sperrgrund) ---- */
+test('reise: eine Station mit braucht ist bis dahin gesperrt und nennt ihren Sperrgrund; danach geht die Reise',()=>{
+  const K={stationen:{a:{name:'A',x:1,y:1,einstieg:['a','start']},b:{name:'B',x:2,y:2,einstieg:['b','tuer'],braucht:['offen'],sperrgrund:'E|Erst später.'}},wege:[['a','b',[]]],raumStation:{a:'a',b:'b'}};
+  const R=welt(),z=WELT.neu(R,START);
+  assert.deepEqual(WELT.stationen(z,K)[1],{id:'b',name:'B',x:2,y:2,gesperrt:true,lines:['E|Erst später.']});
+  assert.deepEqual(WELT.reise(z,R,K,'b'),{ok:false,gesperrt:true,lines:['E|Erst später.']});assert.equal(z.raum,'a');
+  z.flaggen.offen=true;
+  assert.equal(WELT.stationen(z,K)[1].gesperrt,false);assert.equal(WELT.reise(z,R,K,'b').ok,true);assert.equal(z.raum,'b');
+});
+
+/* ---- K29 B3: Pip kennt jeden Stand: Gibt es im Raum nichts zu tun, weist er zum nächsten offenen Ort ---- */
+test('hinweis: im Raum ist nichts mehr offen: Pip weist in drei Stufen zum nächsten erreichbaren Raum mit offenem Ort (weiter)',()=>{
+  const R=welt();
+  R.a.weiter=['P|Hier bist du fertig.','P|Es geht in A weiter.','P|Geh nach A.'];R.b.weiter=['P|Hier bist du fertig.','P|Es geht in B weiter.','P|Geh nach B.'];
+  const z=WELT.neu(R,START);z.raum='b';z.flaggen.offen=true;z.erledigt['b.raetsel']=true;z.erledigt['b.tor']=true;
+  const ers=[];for(let i=0;i<3;i++){tat(z);ers.push(WELT.hinweis(z,R,KOMBI))}
+  assert.deepEqual(ers.map(h=>h.text),['P|Hier bist du fertig.','P|Es geht in A weiter.','P|Geh nach A.']);
+  assert.deepEqual(ers[2].weiter,{raum:'a',ort:'dose'});
+});
+test('hinweis: ein Raum hinter einer verschlossenen Tür ist kein Ziel; ohne offenen Ort führt Pip zur Anlaufstelle (Ort mit rat)',()=>{
+  const R=welt();R.a.weiter=['P|a1','P|a2','P|a3'];R.b.weiter=['P|b1','P|b2','P|b3'];
+  R.a.orte.push({id:'rat',art:'gespraech',x:50,y:20,cap:'Rat',rat:{ab:3,reihen:[{id:'r',hinweise:['T|x','T|y']}]},start:[{knoten:'h'}],knoten:{h:{lines:['T|Hallo.'],optionen:[{text:'Tschüs.',ende:true}]}}});
+  const z=WELT.neu(R,START);z.raum='a';z.erledigt['a.dose']=true;z.erledigt['a.tuer']=true; // Tür ohne Schlüssel zu, b nicht erreichbar
+  const h=WELT.hinweis(z,R,KOMBI);assert.equal(h.text,'P|a1');assert.deepEqual(h.weiter,{raum:'a',ort:'rat'});
+});
+test('hinweis: der Weg-Hinweis zieht einen Ort vor, der sich jetzt auslösen lässt, vor einem gesperrten',()=>{
+  const R=welt();R.a.weiter=['P|a1','P|a2','P|a3'];R.b.weiter=['P|b1','P|b2','P|b3'];R.a.orte.reverse(); // die Tür (gesperrt) steht vor der Dose
+  const z=WELT.neu(R,START);z.raum='b';z.erledigt['b.raetsel']=true;z.erledigt['b.tor']=true;
+  assert.deepEqual(WELT.hinweis(z,R,KOMBI).weiter,{raum:'a',ort:'dose'});
+});

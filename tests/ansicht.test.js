@@ -350,10 +350,12 @@ test('passtOptionen: aufgefüllt wird nur mit gehörten Stücken (gehoert), die 
   assert.ok(passtOptionen({passt:'a',optionen:['a']},MEL,LCG(4)).includes('b'));
 });
 
-test('passtOptionen: mit den Melodien des echten Katalogs drei Klänge, Marsch, Walzer und Zuckerfee (seit K20 hat das Klavier kein solches Rätsel mehr; die Art bleibt erlaubt)',()=>{
+test('passtOptionen: mit den Melodien des echten Katalogs drei bis vier Klänge, der gesuchte dabei (seit K20 hat das Klavier kein solches Rätsel mehr; die Art bleibt erlaubt)',()=>{
   const q={passt:'walzer',optionen:Object.keys(KAT.melodien)};
   const r=passtOptionen(q,KAT.melodien,LCG(6));
-  assert.deepEqual([...r].sort(),['marsch','walzer','zuckerfee']);
+  // seit K29 kennt der Katalog auch die Melodien von Akt 2: drei Klänge aus dem Katalog, der gesuchte ist dabei
+  assert.ok(r.length>=3&&r.length<=4,String(r.length));assert.equal(new Set(r).size,r.length); // PASST_MIN bis PASST_MAX
+  for(const m of r)assert.ok(KAT.melodien[m],m);
   assert.ok(r.includes(q.passt));
 });
 
@@ -621,4 +623,15 @@ test('noteMidi, tonFuer, zielSchlaege, taktBewertung (A23)',()=>{
   assert.deepEqual(A.zielSchlaege([[1,0],[2,2]],'4/4',4),[0,1,2,3]);
   assert.deepEqual(A.zielSchlaege([[1,0],[2,1.5]],'3/4',3),[0,1.5]);
   assert.equal(A.taktBewertung(1.05,[0,1,2]).art,'genau');assert.equal(A.taktBewertung(1.2,[0,1,2]).art,'fast');assert.equal(A.taktBewertung(1.5,[0,1,2]).art,'nichts');
+});
+
+test('sichtbareKarte: nur die gemeldeten Stationen und die aktuelle, nur Wege zwischen ihnen; karteGeometrie läuft darauf (K29)',()=>{
+  const{sichtbareKarte}=require('../ansicht.js');
+  const ids=Object.keys(KARTE.stationen),[a,b]=KARTE.wege[0];
+  const k=sichtbareKarte(KARTE,[{id:b}],a);
+  assert.deepEqual(Object.keys(k.stationen).sort(),[a,b].sort());
+  assert.ok(k.wege.length>=1&&k.wege.every(([x,y])=>[a,b].includes(x)&&[a,b].includes(y)));
+  assert.equal(Object.keys(sichtbareKarte(KARTE,ids.map(id=>({id})),a).stationen).length,ids.length);
+  assert.equal(karteGeometrie(k,a).pins.length,2);
+  assert.equal(KARTE.stationen[a]===k.stationen[a],true); // die Daten bleiben unverändert
 });

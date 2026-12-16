@@ -65,3 +65,26 @@ const gehoertWelt=()=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').fa
 const PAUSE=['E|Die Musiker stimmen gerade. Komm später wieder.'];
 const probeWelt=(wenn=['ganz'])=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').probe={wenn,pause:PAUSE.slice()};return R}; // eine Probe spielt ihre Fassung (ohne Angabe orchester)
 module.exports.SPIELSAETZE=SPIELSAETZE;module.exports.katGehoert=katGehoert;module.exports.gehoertWelt=gehoertWelt;module.exports.probeWelt=probeWelt;module.exports.PAUSE=PAUSE;
+/* K28: Tür, die einen Akt beendet (akt_ende, uebergang), Probe beim Betreten mit anschließendem Gespräch (eintritt-Kette) */
+const aktWelt=()=>{const R=welt();
+ Object.assign(R.a.orte[1],{akt_ende:1,uebergang:['E|Der erste Akt ist geschafft.','P|Weiter geht’s!']});
+ R.b.eintritt=[{nicht:['gehoert:marsch'],ort:'probe'},{nicht:['auftrag'],ort:'chef'}];
+ R.b.orte.push({id:'probe',art:'hoeren',x:20,y:20,cap:'Orchester',melodie:'marsch',nennt:true,probe:{nicht:['auftrag'],pause:['E|Die Musiker stimmen.']},lines:['E|Das Orchester probt.']},
+  {id:'chef',art:'gespraech',x:40,y:20,cap:'Dirigent',zeige:{nicht:['auftrag']},gefuehrt:true,start:[{knoten:'a'}],knoten:{a:{lines:['T|Halt!'],optionen:[{text:'Gern!',setzt:['auftrag'],ende:true}]}}});
+ return R};
+module.exports.aktWelt=aktWelt;
+/* K28b: Dirigentenpult, Klangstäbe (Reihenfolge mit Tönen), Knoten mit vorspiel */
+const DIRIGIEREN=()=>({dirigieren:'walzer',fassung:'klavier',regler:{tempo:['langsam','mittel','schnell'],laut:['leise','mittel','laut']},start:{tempo:1,laut:1},
+ durchgaenge:[{auftrag:['T|Leise und schnell!'],ziel:{tempo:[2,2],laut:[0,0]},geschafft:['T|Genau so!']},{auftrag:['T|Jetzt langsam und laut!'],ziel:{tempo:[0,0],laut:[2,2]},geschafft:['T|Bravo!']}],
+ rueckmeldung:{tempo:{zu_langsam:['T|Schneller!'],zu_schnell:['T|Langsamer!']},laut:{zu_leise:['T|Lauter!'],zu_laut:['T|Leiser!']}}});
+const dirigentWelt=()=>{const R=welt();R.b.orte.push({id:'dir',art:'raetsel',x:130,y:30,cap:'Pult',gibt:'stueckchen',raetsel:DIRIGIEREN(),nach:['T|Hier, für dich.']});return R};
+const STAEBE=()=>({reihenfolge:'staebe',instrument:'glockenspiel',frage:['E|Leg die Stäbe von tief nach hoch.'],falsch:['E|Lange Stäbe klingen tief.'],
+ karten:[{id:'s1',ton:'c6',klang:'audio/spiel/glockenspiel/c6.mp3',laenge:10,text:'langer Stab'},{id:'s2',ton:'f#6',klang:'audio/spiel/glockenspiel/fis6.mp3',laenge:8,text:'mittlerer Stab'},{id:'s3',ton:'c7',klang:'audio/spiel/glockenspiel/c7.mp3',laenge:7,text:'kurzer Stab'}]});
+const stabWelt=()=>{const R=welt();R.b.orte[1].raetsel=STAEBE();return R};
+module.exports.dirigentWelt=dirigentWelt;module.exports.stabWelt=stabWelt;
+/* K28c: Rätsel „Zuordnen“ (Kulisse und Stimmung) */
+const ZUORDNEN=()=>({zuordnen:'stimmung',frage:['E|Welche Musik passt wozu?'],falsch:['E|Hör noch einmal.'],
+ paare:[{id:'wald',text:'Wald',vorspiel:{instrument:'glockenspiel',melodie:'walzer'},passt:'leise'},{id:'fest',text:'Fest',passt:'laut'},{id:'garten',text:'Garten',passt:'schwingend'}],
+ antworten:[{id:'leise',text:'leise und wirbelnd'},{id:'laut',text:'laut und festlich'},{id:'schwingend',text:'weit und schwingend'}]});
+const zuordWelt=()=>{const R=gehoertWelt();R.b.orte.push({id:'zu',art:'raetsel',x:130,y:30,cap:'Kulissen',gibt:'stueckchen',flagge:'steht',raetsel:ZUORDNEN(),nach:['E|Alles passt.']});return R};
+module.exports.zuordWelt=zuordWelt;

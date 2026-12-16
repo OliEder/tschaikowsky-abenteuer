@@ -31,6 +31,8 @@
    (an welchem Ort auch immer). erstmals steuert nur, was die Ansicht zeigt, und ändert keinen Zug im Spiel.
    Probe (probe:{wenn,nicht,pause} an einem Hören-Ort): gespielt wird nur, wenn wenn und nicht gelten; sonst meldet der Ort {art:'pause',ort,melodie,lines:pause}
    und setzt nichts (keine Melodie gehört, keine Flagge, nicht erledigt).
+   Ausgang mit akt_ende (und uebergang, Zeilen): beim ersten Durchgehen trägt das Ergebnis akt_ende und lines (die Ansicht zeigt den Abschluss des Akts und tritt dann ein).
+   eintritt darf auch einen Hören-Ort auslösen (eine Probe beim Betreten); nach einem Ort, der kein Gespräch ist, fragt die Ansicht eintritt noch einmal (Kette Probe, Gespräch).
    notizbuch(z,KAT) ist eine Ansicht auf Flaggen und Katalog, kein eigener Speicher: Melodien (gehoert, erst mit kennt:<id> samt Namen), Gelerntes (gelernt:<id>) und offene Fragen
    (wenn und nicht des Katalogs); ihre Listen und Noten sind Verweise in den Katalog. Die Flaggen, die nur das Notizbuch liest, zählt pruefung.js nicht als wirksam.
    Versteck (art versteck, lines, sonst, lohn {art instrument|wissen|tipp, id}): der kleine Nussknacker eines Raums. Der erste Fund setzt nuss:<raum> (und instrument:<id> bei einem Instrument)
@@ -83,7 +85,8 @@ const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5,PIP='pip_da'; // PIP: ab dieser Flagge ist Pip dabei (leere Klicks)
   const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
   const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
-  const TUER={ort:'buero.tuer',gegenstand:'schluessel'}; // der Schlüssel bleibt seit K23 in der Tür (nimmt)
+  const TUER={ort:'buero.tuer',gegenstand:'schluessel'};
+  const UEBERGANG={ort:'foyer.probensaal',flagge:'akt1_ende',drinnen:'gehoert:ouverture'}; // K28: die Rundbogentür ist der Übergang in Akt 2 (vorher ein Ansehen-Ort) // der Schlüssel bleibt seit K23 in der Tür (nimmt)
   const BLATT1={gegenstand:'notenblatt',ganz:'blatt_ganz',gespielt:'klavier_gespielt',gezeigt:'tsch_blatt1',benannt:'blatt1_benannt',blatt:'b1',pult:'arbeitszimmer.notenpult',melodie:'walzer'}; // erstes Blatt: Kombination, Klavier (alt), Anlaufstelle und Pult (migriere)
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
@@ -102,8 +105,13 @@ const WELT=(()=>{
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
-  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
-    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...Object.values(einfach(o.spielsaetze)?o.spielsaetze:{}).filter(Array.isArray).flat(),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
+  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...zeilenDirigieren(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.zuordnen?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
+    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...(Array.isArray(o.uebergang)?o.uebergang:[]),...Object.values(einfach(o.spielsaetze)?o.spielsaetze:{}).filter(Array.isArray).flat(),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
+  /* Zeilen eines Dirigentenpults */
+  const zeilenDirigieren=q=>{
+    if(!einfach(q)||!q.dirigieren)return[];
+    const L=x=>Array.isArray(x)?x:[],rm=einfach(q.rueckmeldung)?q.rueckmeldung:{},T=einfach(rm.tempo)?rm.tempo:{},V=einfach(rm.laut)?rm.laut:{};
+    return[...L(q.durchgaenge).filter(einfach).flatMap(d=>[...L(d.auftrag),...L(d.geschafft)]),...L(T.zu_langsam),...L(T.zu_schnell),...L(V.zu_leise),...L(V.zu_laut)]};
   /* Zeilen eines Rätsels benennen (am Notenpult) */
   const zeilenBenennen=q=>{
     if(!einfach(q)||!q.benennen)return[];
@@ -173,7 +181,7 @@ const WELT=(()=>{
     const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
     return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
       optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[]),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{}),
-      ...(einfach(n.takt)?{takt:n.takt}:{}),...(typeof n.zeigt==='string'?{zeigt:n.zeigt}:{})}}
+      ...(einfach(n.takt)?{takt:n.takt}:{}),...(einfach(n.vorspiel)?{vorspiel:n.vorspiel}:{}),...(typeof n.zeigt==='string'?{zeigt:n.zeigt}:{})}}
   function waehle(z,R,id,kid,i){
     const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
     if(!a||!antwortDa(z,a))return{ok:false};
@@ -220,7 +228,7 @@ const WELT=(()=>{
 
   /* Tippen auf einen Ort. benutzt: der benutzte Gegenstand; fehlt er (undefined), gilt der in der Hand (z.hand), null heißt ohne Gegenstand (Tests, Suchlauf).
      V (optional, HAND_SAETZE aus raeume.js) liefert die Sätze passt (Gegenstand passt nicht) und tasche (ein Gegenstand aus der Tasche würde helfen).
-     Mit einem Gegenstand in der Hand: Braucht der Ort genau ihn (mit), wird er benutzt; Ausgänge ohne mit und Gespräche verhalten sich wie sonst;
+     Mit einem Gegenstand in der Hand: Braucht der Ort genau ihn (mit), wird er benutzt; Ausgänge (auch einer, der einen anderen Gegenstand braucht: er bleibt dann gesperrt) und Gespräche verhalten sich wie sonst;
      an allen anderen Orten passt er nicht ({art:'passt_nicht',gegenstand,lines}, der Gegenstand bleibt in der Hand, kein Fortschritt).
      Ein Ort mit nimmt:true behält seinen Gegenstand (mit) beim ersten erfolgreichen Benutzen: er verlässt Tasche und Hand, abgelegt:<raum.ort> gilt danach als mit,
      das Ergebnis trägt abgelegt. Zählt danach den Fortschritt (wirft ausloesen, zählt nichts). */
@@ -265,8 +273,8 @@ const WELT=(()=>{
     switch(o.art){
       case 'ausgang':{
         if(o.ziel==='karte'){wirkung(z,raum,o);return{art:'karte',von:raum}}
-        const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
-        return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
+        const[r,e]=o.ziel,p=eingang(R,r,e),erst=!z.erledigt[k];wirkung(z,raum,o);z.raum=r;z.pos=p;
+        return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz',...(erst&&Number.isInteger(o.akt_ende)?{akt_ende:o.akt_ende,lines:o.uebergang||[]}:{})}}
       case 'gespraech':wirkung(z,raum,o);return{art:'gespraech',ort:id,knoten:startKnoten(z,o)};
       case 'hoeren':{
         if(einfach(o.probe)&&!gilt(z,o.probe))return{art:'pause',ort:id,melodie:o.melodie,lines:o.probe.pause||[]};
@@ -304,7 +312,7 @@ const WELT=(()=>{
   const reihenOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.reihenfolge?o:null};
   function karten(z,R,id,zufall=Math.random){
     const o=reihenOrt(R,z,id);if(!o)throw new Error('keine Reihenfolge: '+key(z.raum,id));
-    const K=o.raetsel.karten.map(k=>({id:k.id,bild:k.bild,text:k.text})),a=K.slice();
+    const K=o.raetsel.karten.map(k=>({id:k.id,text:k.text,...(k.bild?{bild:k.bild}:{}),...(k.ton?{ton:k.ton,klang:k.klang,laenge:k.laenge}:{})})),a=K.slice();
     for(let i=a.length-1;i>0;i--){const j=Math.min(Math.floor(zufall()*(i+1)),i);[a[i],a[j]]=[a[j],a[i]]}
     if(a.every((k,i)=>k.id===K[i].id))a.push(a.shift());
     return{art:'reihenfolge',ort:id,frage:o.raetsel.frage,karten:a,geloest:!!z.erledigt[key(z.raum,id)]}}
@@ -315,6 +323,54 @@ const WELT=(()=>{
     if(z.erledigt[k])return{art:'leer'};
     if(!Array.isArray(ordnung)||ordnung.length!==soll.length||new Set(ordnung).size!==soll.length||!ordnung.every(x=>soll.includes(x)))return{art:'ungueltig'};
     if(ordnung.some((x,i)=>x!==soll[i]))return{art:'falsch',lines:o.raetsel.falsch,stimmt:ordnung.map((x,i)=>x===soll[i])};
+    const r=geloest(z,R,id);return{art:'richtig',lines:r.lines,gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
+
+  /* Dirigentenpult (Rätsel dirigieren): raetsel:{dirigieren:<melodie>,fassung,regler:{tempo:[Stufen],laut:[Stufen]},start:{tempo,laut},
+     durchgaenge:[{auftrag,ziel:{tempo:[von,bis],laut:[von,bis]},geschafft}],rueckmeldung:{tempo:{zu_langsam,zu_schnell},laut:{zu_leise,zu_laut}}}.
+     dirigieren beschreibt den aktuellen Durchgang (der Zähler liegt in z.zaehler, nicht im Zustand); dirigiere prüft eine Einstellung {tempo,laut}:
+     außerhalb des Ziels {art:'noch',lines,passt:{tempo,laut}} (je Abweichung ein Satz, ändert nichts), im Ziel der nächste Durchgang {art:'weiter',lines,durchgang}
+     oder nach dem letzten wie geloest {art:'richtig',lines,gibt,blatt,wissen}. Kein Scheitern. */
+  const dirigentOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.dirigieren?o:null};
+  const durchgang=(z,k)=>{const n=einfach(z.zaehler)&&Number.isInteger(z.zaehler['dirigent:'+k])?z.zaehler['dirigent:'+k]:0;return n};
+  function dirigieren(z,R,id,KAT){
+    const o=dirigentOrt(R,z,id);if(!o)throw new Error('kein Dirigentenpult: '+key(z.raum,id));
+    const q=o.raetsel,k=key(z.raum,id),i=Math.min(durchgang(z,k),q.durchgaenge.length-1);
+    return{art:'dirigieren',ort:id,melodie:q.dirigieren,fassung:q.fassung,klang:fassung(KAT,q.dirigieren,q.fassung),regler:q.regler,start:q.start,
+      durchgang:i,durchgaenge:q.durchgaenge.length,auftrag:q.durchgaenge[i].auftrag,geloest:!!z.erledigt[k]}}
+  function dirigiere(z,R,id,stellung){
+    const o=dirigentOrt(R,z,id);if(!o)return{art:'ungueltig'};
+    const q=o.raetsel,k=key(z.raum,id);
+    if(!sichtbar(z,o)||fehlt(z,o,k,null).length)return{art:'gesperrt'};
+    if(z.erledigt[k])return{art:'leer'};
+    const st=einfach(stellung)?stellung:{},ok=n=>Number.isInteger(st[n])&&st[n]>=0&&st[n]<q.regler[n].length;
+    if(!ok('tempo')||!ok('laut'))return{art:'ungueltig'};
+    const i=Math.min(durchgang(z,k),q.durchgaenge.length-1),d=q.durchgaenge[i],rm=q.rueckmeldung;
+    const lines=[];
+    if(st.tempo<d.ziel.tempo[0])lines.push(...rm.tempo.zu_langsam);else if(st.tempo>d.ziel.tempo[1])lines.push(...rm.tempo.zu_schnell);
+    if(st.laut<d.ziel.laut[0])lines.push(...rm.laut.zu_leise);else if(st.laut>d.ziel.laut[1])lines.push(...rm.laut.zu_laut);
+    if(lines.length)return{art:'noch',lines,passt:{tempo:st.tempo>=d.ziel.tempo[0]&&st.tempo<=d.ziel.tempo[1],laut:st.laut>=d.ziel.laut[0]&&st.laut<=d.ziel.laut[1]}};
+    if(i<q.durchgaenge.length-1){merke(z);z.zaehler['dirigent:'+k]=i+1;return{art:'weiter',lines:[...d.geschafft,...q.durchgaenge[i+1].auftrag],durchgang:i+1}}
+    const r=geloest(z,R,id);return{art:'richtig',lines:[...d.geschafft,...r.lines],gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
+
+  /* Rätsel „Zuordnen“: raetsel:{zuordnen:<name>,frage,paare:[{id,text,bild?,vorspiel?,passt}],antworten:[{id,text}],falsch}; jede Antwort passt zu genau einem Paar.
+     zuordnung beschreibt das Rätsel (die Antworten gemischt, nie in der Reihenfolge der Paare), ordneZu prüft {paarId:antwortId}: falsch ändert nichts
+     ({art:'falsch',lines,stimmt:{paarId:true/false}}), richtig wirkt wie geloest. */
+  const zuordOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.zuordnen?o:null};
+  function zuordnung(z,R,id,zufall=Math.random){
+    const o=zuordOrt(R,z,id);if(!o)throw new Error('kein Zuordnen: '+key(z.raum,id));
+    const q=o.raetsel,A=q.antworten.map(a=>({id:a.id,text:a.text})),a=A.slice(),soll=q.paare.map(p=>p.passt);
+    for(let i=a.length-1;i>0;i--){const j=Math.min(Math.floor(zufall()*(i+1)),i);[a[i],a[j]]=[a[j],a[i]]}
+    if(a.every((x,i)=>x.id===soll[i]))a.push(a.shift());
+    return{art:'zuordnen',ort:id,frage:q.frage,paare:q.paare.map(p=>({id:p.id,text:p.text,...(p.bild?{bild:p.bild}:{}),...(einfach(p.vorspiel)?{vorspiel:p.vorspiel}:{})})),antworten:a,geloest:!!z.erledigt[key(z.raum,id)]}}
+  function ordneZu(z,R,id,wahl){
+    const o=zuordOrt(R,z,id);if(!o)return{art:'ungueltig'};
+    const k=key(z.raum,id),q=o.raetsel;
+    if(!sichtbar(z,o)||fehlt(z,o,k,null).length)return{art:'gesperrt'};
+    if(z.erledigt[k])return{art:'leer'};
+    const ids=q.antworten.map(a=>a.id);
+    if(!einfach(wahl)||!q.paare.every(p=>eigen(wahl,p.id)&&ids.includes(wahl[p.id]))||Object.keys(wahl).length!==q.paare.length)return{art:'ungueltig'};
+    const stimmt=Object.fromEntries(q.paare.map(p=>[p.id,wahl[p.id]===p.passt]));
+    if(Object.values(stimmt).some(x=>!x))return{art:'falsch',lines:q.falsch,stimmt};
     const r=geloest(z,R,id);return{art:'richtig',lines:r.lines,gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
 
   /* Selbst spielen an einem Ort mit spielbar (zum Beispiel das Klavier bei Tschaikowski): alle gehörten und benannten Melodien mit Noten, in der Reihenfolge
@@ -444,7 +500,23 @@ const WELT=(()=>{
      an jeder Sperre und in jedem Raum, vor allem anderen. Stand in z.stufe['i:'+Schlüssel der Sperre]: 1 Irrweg gegeben, Geständnis offen, 2 gestanden.
      Ein Kombinationshinweis führt nie in die Irre. */
   const IRRE_CHANCE=0.2;
-  function hinweis(z,R,K,zufall=Math.random,warte=null){
+  /* Gibt es im Raum nichts mehr zu tun: das nächste Ziel in einem erreichbaren Raum (Breitensuche über offene Ausgänge, mit KA auch über die Karte:
+     sichtbare, nicht gesperrte Stationen; ohne KA gilt jeder Raum mit Kartenausgang als erreichbar). Ziel ist der erste offene Ort mit hinweise (nicht erledigt,
+     sichtbar), der sich jetzt auslösen lässt, sonst der erste offene überhaupt, sonst die Anlaufstelle (ein Gespräch mit rat). Ergebnis {raum,ort} oder null. */
+  function weiterZiel(z,R,KA){
+    const offenOrt=(rid,o)=>sichtbar(z,o)&&(!fehlt(z,o,key(rid,o.id),null).length||(o.mit&&z.tasche.includes(o.mit)&&!fehlt(z,o,key(rid,o.id),o.mit).length));
+    const kartenRaeume=()=>einfach(KA)&&einfach(KA.stationen)?Object.values(KA.stationen).filter(st=>einfach(st)&&Array.isArray(st.einstieg)&&stationSichtbar(z,st)&&!stationSperre(z,st)).map(st=>st.einstieg[0])
+      :Object.keys(R).filter(rid=>(R[rid].orte||[]).some(o=>o.art==='ausgang'&&o.ziel==='karte'));
+    const reihe=[z.raum],da=new Set(reihe);
+    for(let i=0;i<reihe.length;i++){const rid=reihe[i];
+      for(const o of R[rid].orte||[])if(o.art==='ausgang'&&offenOrt(rid,o))for(const n of o.ziel==='karte'?kartenRaeume():[o.ziel[0]])if(eigen(R,n)&&!da.has(n)){da.add(n);reihe.push(n)}}
+    const offen=(rid,o)=>o.hinweise&&!z.erledigt[key(rid,o.id)]&&sichtbar(z,o);
+    for(const nur of[true,false])for(const rid of reihe)for(const o of R[rid].orte||[])if(offen(rid,o)&&(!nur||offenOrt(rid,o)))return{raum:rid,ort:o.id};
+    for(const rid of reihe)for(const o of R[rid].orte||[])if(o.art==='gespraech'&&einfach(o.rat)&&sichtbar(z,o))return{raum:rid,ort:o.id};
+    return null}
+  /* hinweis: KA (optional) ist die Karte; mit ihr kennt Pips Weg-Hinweis auch gesperrte Stationen. Ist im Raum nichts offen, gibt Pip die Zeilen weiter des Zielraums
+     (Stufe 1 fertig hier, Stufe 2 Richtung, Stufe 3 der Raum) und meldet das Ziel in weiter:{raum,ort}. */
+  function hinweis(z,R,K,zufall=Math.random,warte=null,KA=null){
     for(const[rid,r]of Object.entries(R))for(const x of r.orte||[])if(x.irre&&x.hinweise&&z.stufe['i:h:'+key(rid,x.id)]===1){
       z.stufe['i:h:'+key(rid,x.id)]=2;
       return{text:x.irre.gestaendnis,stufe:Math.min(z.stufe['h:'+key(rid,x.id)]||0,x.hinweise.length-1),gestaendnis:true}}
@@ -452,19 +524,22 @@ const WELT=(()=>{
     const kb=K.find(k=>k.hinweise&&teile(k).every(t=>z.tasche.includes(t)));
     if(kb){h=kb.hinweise;kk='h:k:'+(Array.isArray(kb.stuecke)?kb.id:kb.a+'+'+kb.b)}
     else{o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]&&sichtbar(z,x));if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
+    let ziel=null;
+    if(!h){ziel=weiterZiel(z,R,KA);if(ziel&&Array.isArray(R[ziel.raum].weiter)){h=R[ziel.raum].weiter;kk='h:w:'+key(ziel.raum,ziel.ort)}else ziel=null}
     if(!h)return null;
+    const mitZiel=x=>ziel?{...x,weiter:ziel}:x;
     const gegeben=z.stufe[kk]||0,n=Math.min(gegeben,h.length-1),fk='f:'+kk;
     if(gegeben>0&&gegeben<h.length&&Number.isFinite(z.stufe[fk])&&fortschritt(z)<=z.stufe[fk]&&!(kb&&kb.ohneAufwand===true)&&neuesMoeglich(z,R)){ // keine neue Handlung seit der letzten Steigerung, aber eine wäre möglich: Pip wartet
       merke(z);
       const W=Array.isArray(warte)?warte:[],last=z.zaehler.zuletzt.warte,da=W.map((_,i)=>i),wahl=da.length>1?da.filter(i=>i!==last):da;
-      if(!wahl.length)return{text:h[gegeben-1],stufe:gegeben-1,wartet:true};
+      if(!wahl.length)return mitZiel({text:h[gegeben-1],stufe:gegeben-1,wartet:true});
       const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];
-      z.zaehler.zuletzt.warte=i;return{text:W[i],stufe:gegeben-1,wartet:true}}
+      z.zaehler.zuletzt.warte=i;return mitZiel({text:W[i],stufe:gegeben-1,wartet:true})}
     if(o&&o.irre){
       const ik='i:'+kk;
       if(!z.stufe[ik]&&n<h.length-1&&zufall()<IRRE_CHANCE){z.stufe[ik]=1;return{text:o.irre.text,stufe:n,irre:true,ort:o.irre.ort}}}
     z.stufe[kk]=n+1;z.stufe[fk]=fortschritt(z);
-    return{text:h[n],stufe:n}}
+    return mitZiel({text:h[n],stufe:n})}
 
   /* Ist noch eine Handlung möglich, die als Fortschritt zählt? Ändert z nicht. Betrachtet die erreichbaren Räume: den aktuellen, alle hinter einem Ausgang,
      der jetzt offen ist (eine Tür mit mit gilt als offen, wenn der Gegenstand in der Tasche liegt), und über einen offenen Kartenausgang jeden Raum mit Kartenausgang
@@ -506,7 +581,9 @@ const WELT=(()=>{
         der Stand käme nie mehr ins Büro. Er bekommt zehn_uhr.
      3. Das ganze Notenblatt ohne blatt_ganz oder klavier_gespielt ohne tsch_blatt1 stammt aus der Zeit vor der Anlaufstelle (heute setzt die Kombination
         blatt_ganz, und das Klavier braucht tsch_blatt1). Der Stand bekommt beides, das Klavier ist offen. Wer heute das Blatt hat, zeigt es erst Tschaikowski.
-     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR und BLATT1 gegen den Inhalt. */
+     4. Seit K28 ist die Rundbogentür im Foyer ein Ausgang, der beim ersten Durchgehen den Abschluss von Akt 1 zeigt (erledigt noch nicht gesetzt). Ein Stand, der die
+        Tür als Ansehen-Ort schon angetippt hat (erledigt) und noch nie im Probensaal war (ohne gehoert:ouverture), bekommt den Übergang wieder.
+     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR, BLATT1 und UEBERGANG gegen den Inhalt. */
   function migriere(z){
     if(!einfach(z))return z;
     const m=klon(z);
@@ -527,6 +604,7 @@ const WELT=(()=>{
       m.erledigt={...erledigt,[BLATT1.pult]:true}}
     if(f[BLATT1.benannt]){f['abgelegt:'+BLATT1.pult]=true;m.tasche=m.tasche.filter(g=>g!==BLATT1.gegenstand)} // K23: das Blatt liegt auf dem Pult
     if((einfach(m.erledigt)?m.erledigt:{})[TUER.ort]===true){f['abgelegt:'+TUER.ort]=true;m.tasche=m.tasche.filter(g=>g!==TUER.gegenstand)}
+    if(einfach(m.erledigt)&&m.erledigt[UEBERGANG.ort]===true&&!f[UEBERGANG.drinnen]){const e={...m.erledigt};delete e[UEBERGANG.ort];m.erledigt=e}
     handPruefen(m);if(m.hand===undefined)m.hand=null;
     return m}
 
@@ -584,11 +662,21 @@ const WELT=(()=>{
     for(let s=nach;vor.get(s);s=vor.get(s)[0])kette.unshift([vor.get(s)[1],s]);
     return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)]).map(p=>[...p])}
   const stationVon=(K,raum)=>eigen(K.raumStation,raum)?K.raumStation[raum]:null;
+  /* Stationen eines späteren Akts: zeige (wann sie auf der Karte erscheint) und gesperrt (Zeile mit Auskunft, solange der Akt nicht gebaut ist; dann ohne einstieg).
+     stationen liefert die sichtbaren Stationen für die Karte; reise zu einer gesperrten oder unsichtbaren Station gelingt nicht und meldet die Auskunft.
+     Eine Station mit braucht (Flaggen) und sperrgrund ist gesperrt, bis alle Flaggen gesetzt sind (Stationen eines Akts, der erst mit dem Auftrag beginnt). */
+  const stationSichtbar=(z,s)=>!einfach(s.zeige)||gilt(z,s.zeige);
+  const stationSperre=(z,s)=>typeof s.gesperrt==='string'?s.gesperrt:Array.isArray(s.braucht)&&!s.braucht.every(f=>z.flaggen[f])?s.sperrgrund:null;
+  function stationen(z,K){
+    return Object.entries(K.stationen).filter(([,s])=>einfach(s)&&stationSichtbar(z,s)).map(([id,s])=>{const g=stationSperre(z,s);return{id,name:s.name,x:s.x,y:s.y,gesperrt:!!g,...(g?{lines:[g]}:{})}})}
   function reise(z,R,K,station){
     if(!istStation(K,station))return{ok:false};
+    const st=K.stationen[station];
+    if(!stationSichtbar(z,st))return{ok:false};
+    const g=stationSperre(z,st);if(g)return{ok:false,gesperrt:true,lines:[g]};
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,spielen,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;
