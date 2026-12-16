@@ -1183,7 +1183,7 @@ const K16FAELLE=[
  ['eintritt: nicht mit Zahl',(R,E)=>{R.a.eintritt[0].nicht=[1]},'a: eintritt Nr. 1: nicht muss eine Liste von Flaggen sein'],
  ['eintritt mit unbekannter Flagge',(R,E)=>{R.a.eintritt[0].wenn=['nirgends']},'a: eintritt Nr. 1: unbekannte Flagge nirgends'],
  ['eintritt in einem Raum ohne orte-Liste',(R,E)=>{R.b.orte='x';R.b.eintritt=[{ort:'hans'}]},'b: orte muss eine Liste sein'],
- ['figur an einem Gegenstand',(R,E)=>{R.a.orte[0].figur='tsch'},'a.dose: figur nur bei gespraech und hoeren'],
+ ['figur an einem Gegenstand',(R,E)=>{R.a.orte[0].figur='tsch'},'a.dose: figur nur bei gespraech und hoeren und figur'],
  ['figur als Zahl',(R,E)=>{gastIn(R).figur=5},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
  ['figur mit Pfad',(R,E)=>{gastIn(R).figur='../tsch'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
  ['figur mit Endung',(R,E)=>{gastIn(R).figur='tsch.webp'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
@@ -1479,7 +1479,7 @@ const fassungWelt=f=>{const R=hoerWelt();orgelIn(R).fassung=f;return R};
 const katFassung=()=>{const k=katOk();k.melodien.marsch.klang={orchester:'audio/stuecke/marsch/m-orchester-1-2.mp3',spieluhr:'audio/stuecke/marsch/m-spieluhr-1-2.mp3'};return k};
 test('prüfen: ein Hören-Ort mit einer Fassung seiner Melodie ist gültig (das Orchester seit K26 nur bei einer Probe)',()=>{
   assert.deepEqual(PRUEFUNG.pruefen(fassungWelt('spieluhr'),KOMBI,START,{katalog:katFassung()}),[]);
-  const R=fassungWelt('orchester');orgelIn(R).probe={wenn:['offen'],pause:['E|Die Musiker stimmen gerade. Komm später wieder.']};
+  const R=fassungWelt('orchester');orgelIn(R).probe={wenn:['offen'],pause:['E|Die Musiker stimmen gerade. Komm später wieder.']};R.a.musik='orchester';
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katFassung()}),[]);
 });
 for(const[wer,R,meldung]of[
@@ -1837,3 +1837,72 @@ for(const[wer,aendere,meldung]of[
  ['freigegeben nach einem gesperrten Akt',(A,E)=>{A[0].freigegeben=false;A[1].freigegeben=true},'Akte: Akt 2 ist freigegeben, Akt 1 aber nicht'],
  ['Blätter keine Zahl',(A,E)=>{E.blaetterGesamt='acht'},'Akte: blaetterGesamt muss eine ganze Zahl ab 1 sein'],
 ])test('prüfen: '+wer,()=>{const A=akteOk(),E={akte:A,blaetterGesamt:8};aendere(A,E);hat(PRUEFUNG.pruefen(welt(),KOMBI,START,E),meldung)});
+
+/* ---- K30: bilder eines Raums ---- */
+test('prüfen: bilder eines Raums sind Zeilen mit Bild unter img/szenen/ und bekannten Flaggen',()=>{
+  const R=welt();R.b.bilder=[{wenn:['offen'],bild:'img/szenen/b-probe.jpg'}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  R.b.bilder=[{wenn:['offen'],bild:'b.png'}];hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder Nr. 1: bild muss unter img/szenen/ liegen und auf .jpg enden');
+  R.b.bilder=[{bild:'img/szenen/b.jpg'}];hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder Nr. 1: braucht wenn oder nicht');
+  R.b.bilder=[{wenn:['gibtsnicht'],bild:'img/szenen/b.jpg'}];hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder Nr. 1: unbekannte Flagge gibtsnicht');
+  R.b.bilder='x';hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder muss eine Liste sein');
+});
+
+/* ---- K30b: vorläufige Melodie ohne Noten ---- */
+test('prüfen: eine vorläufige Melodie (vorlaeufig:true) braucht nur Namen und Fundort; Noten, Takt und Klänge kommen später',()=>{
+  const k=katOk();k.melodien.schnee={name:'Schneeflockenwalzer',fundort:'aus der Werkstatt',vorlaeufig:true,ohneBlatt:true,aehnlich:[]};
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[]);
+  k.melodien.schnee.vorlaeufig='ja';hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: vorlaeufig muss true sein oder fehlen');
+  k.melodien.schnee.vorlaeufig=true;k.melodien.schnee.ohneBlatt=1;hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: ohneBlatt muss true sein oder fehlen');
+});
+test('prüfen: eine Melodie ohne Blatt (ohneBlatt:true) mit Noten braucht weder ausschnitt noch summen; Takt und Noten werden geprüft',()=>{
+  const k=katOk();k.melodien.schnee={name:'Schneeflockenwalzer',fundort:'aus der Werkstatt',ohneBlatt:true,takt:'3/2',noten:[['g5',2],['g5',1],['e5',1],['g5',8]],aehnlich:[]};
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[]);
+  k.melodien.schnee.takt='3';hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: takt muss wie 4/4 aussehen');
+  k.melodien.schnee.takt='3/2';k.melodien.schnee.noten=[['g5',12],['e5',6],['g5',6],['b4',12]];assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[],'punktierte Ganze im 3/2 ohne Notenbild');
+  delete k.melodien.schnee.ohneBlatt;const f=PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k});hat(f,'Katalog: Melodie schnee: ausschnitt fehlt');hat(f,'Katalog: Melodie schnee: Note 1 hat eine ungültige Dauer 12');
+});
+
+/* ---- K30: im Ballettsaal spielt nur das Klavier, Orchester nur an Orchester-Orten ---- */
+const musikWelt=()=>{const R=hoerWelt();Object.assign(orgelIn(R),{fassung:'klavier'});return R};
+const katMusik=()=>{const k=katOk();k.melodien.marsch.klang=Object.fromEntries(['klavier','drehorgel','spieluhr','orchester','streicher','floeten'].map(f=>[f,'audio/stuecke/marsch/marsch-'+f+'.mp3']));return k};
+const pm=R=>PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katMusik()});
+test("prüfen: musik am Raum ist 'orchester' oder 'klavier'; Orchesterfassungen nur in einem Raum mit musik:'orchester'",()=>{
+  const R=musikWelt();assert.deepEqual(pm(R),[]);
+  R.a.musik='laut';hat(pm(R),"a: musik muss 'orchester' oder 'klavier' sein");
+  for(const fa of['orchester','streicher','floeten']){
+    const W=musikWelt();Object.assign(orgelIn(W),{fassung:fa,probe:{wenn:['offen']}});
+    hat(pm(W),"a: orgel: Fassung "+fa+" nur in einem Raum mit Orchester (musik:'orchester')");
+    W.a.musik='orchester';assert.ok(!pm(W).some(m=>/nur in einem Raum mit Orchester/.test(m)),fa)}
+  const P=musikWelt();Object.assign(orgelIn(P),{probe:{wenn:['offen']}});delete orgelIn(P).fassung;
+  hat(pm(P),"a: orgel: Fassung orchester nur in einem Raum mit Orchester (musik:'orchester')"); // eine Probe ohne fassung spielt das Orchester
+});
+test("prüfen: in einem Raum mit musik:'klavier' klingt jede Fassung, jedes Rätsel, jeder Takt und jedes Vorspiel auf dem Klavier",()=>{
+  const R=musikWelt();R.a.musik='klavier';assert.deepEqual(pm(R),[]);
+  orgelIn(R).fassung='drehorgel';hat(pm(R),'a: orgel: Fassung drehorgel: in diesem Raum spielt nur das Klavier');
+  delete orgelIn(R).fassung;hat(pm(R),'a: orgel: Hören-Ort braucht fassung klavier: in diesem Raum spielt nur das Klavier');
+  const Q=musikWelt();Q.a.musik='klavier';Q.a.orte.push({id:'quiz',art:'raetsel',x:30,y:30,cap:'Quiz',raetsel:{choice:'?',a:['x','y'],klaenge:[{melodie:'marsch',fassung:'spieluhr'}]},flagge:'quiz',nach:['E|Gut.']});
+  hat(pm(Q),'a: quiz: Fassung spieluhr: in diesem Raum spielt nur das Klavier');
+  const T=musikWelt();T.a.musik='klavier';T.a.orte.push({id:'mann',art:'gespraech',x:30,y:30,cap:'Mann',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hör mal.'],takt:{melodie:'marsch',fassung:'drehorgel'},vorspiel:{instrument:'floete',melodie:'marsch'},optionen:[{text:'Tschüs.',ende:true}]}}});
+  const m=pm(T);hat(m,'a: mann: Fassung drehorgel: in diesem Raum spielt nur das Klavier');hat(m,'a: mann: Vorspiel auf floete: in diesem Raum spielt nur das Klavier');
+  const D=musikWelt();D.a.musik='klavier';D.a.orte.push({id:'pult',art:'raetsel',x:30,y:30,cap:'Pult',raetsel:{dirigieren:'marsch',fassung:'orchester'},flagge:'dir',nach:['E|Gut.']});
+  hat(pm(D),"a: pult: Fassung orchester nur in einem Raum mit Orchester (musik:'orchester')");
+});
+
+/* ---- K32: immer an Antworten (B4), versteckte Orte (B8), Lage der Figur je Zustand (B14) ---- */
+const k32Welt=()=>{const R=welt();R.b.orte.push({id:'mann',art:'gespraech',x:30,y:80,cap:'Mann',figur:'buch',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[{text:'Noch einmal!',immer:true,weiter:'k'},{text:'Tschüs.',ende:true}]}}});return R};
+const mannIn=R=>R.b.orte.find(o=>o.id==='mann');
+test('prüfen (K32): immer an einer Antwort ist true; versteckt ist true und ohne Fläche; figurBei braucht figur und Zeilen mit Bedingung, x, y und bis über y',()=>{
+  const R=k32Welt();assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  mannIn(R).knoten.k.optionen[0].immer='ja';hat(PRUEFUNG.pruefen(R,KOMBI,START),'b.mann: Knoten k: Antwort Nr. 1: immer muss true sein oder fehlen');
+  const V=welt();V.a.orte[0].versteckt=true;assert.deepEqual(PRUEFUNG.pruefen(V,KOMBI,START),[]);
+  V.a.orte[0].versteckt='ja';hat(PRUEFUNG.pruefen(V,KOMBI,START),'a.dose: versteckt muss true sein oder fehlen');
+  V.a.orte[0].versteckt=true;V.a.orte[0].flaeche=[[0,40,20,60]];hat(PRUEFUNG.pruefen(V,KOMBI,START),'a.dose: ein versteckter Ort hat keine Fläche');
+  const F=k32Welt();mannIn(F).figurBei=[{wenn:['offen'],x:40,y:70,bis:60}];assert.deepEqual(PRUEFUNG.pruefen(F,KOMBI,START),[]);
+  mannIn(F).figurBei=[{x:40,y:70}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei Nr. 1: braucht wenn oder nicht');
+  mannIn(F).figurBei=[{wenn:['offen'],x:400,y:70}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei Nr. 1: x und y müssen im Bild liegen');
+  mannIn(F).figurBei=[{wenn:['offen'],x:40,y:70,bis:75}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei Nr. 1: bis muss eine Zahl über 0 und unter y sein');
+  mannIn(F).figurBei=[{wenn:['gibtsnicht'],x:40,y:70}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: unbekannte Flagge gibtsnicht');
+  mannIn(F).figurBei='x';hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei muss eine Liste sein');
+  const O=welt();O.a.orte[0].figurBei=[{wenn:['offen'],x:40,y:70}];hat(PRUEFUNG.pruefen(O,KOMBI,START),'a.dose: figurBei nur mit figur');
+});

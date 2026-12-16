@@ -1,5 +1,5 @@
 /* Raum-Tests: Akt 1 ab K19 (Karte, Maßstab, Lagen, Pult, Hand, Blatt 2, Instrumente) (aufgeteilt in K29, damit node --test die Dateien parallel ausführt; gemeinsame Hilfen in tests/raeume-hilfen.js) */
-const{test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
+const{MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
 
 /* ---- K19: Ausgänge zur Stadt mit großer Tippfläche ---- */
 test('Die Ausgänge zur Stadt haben eine Fläche am Bildrand, ihr Ankerpunkt liegt darin, und kein anderer Ankerpunkt liegt darin',()=>{
@@ -163,14 +163,14 @@ test('Suchlauf: Vorspielen geht ohne einen einzigen Hören-Ort, die Lösung brau
   assert.equal(ohneB1(R=>{R.markt.orte=R.markt.orte.filter(o=>o.id!=='drehorgel');R.buchladen.orte=R.buchladen.orte.filter(o=>o.id!=='musikdose')},'k20:nurSpieluhr'),true,'Drehorgel und Musikdose sind nicht nötig');
 });
 test('Katalog: jede Melodie hat Klangfassungen aus der Klangwerkstatt (summen, klavier, spieluhr)',()=>{
-  for(const[id,m]of Object.entries(KATALOG.melodien)){
+  for(const[id,m]of Object.entries(MELODIEN)){
     for(const f of['orchester','summen','klavier',...(AKT1_MELODIEN.includes(id)?['spieluhr']:[])])assert.match(m.klang[f],new RegExp('^audio/stuecke/'+id+'/'+id+'-'+f+'-\\d+-\\d+\\.mp3$'),id+'.'+f);
   }
   assert.deepEqual(KATALOG.fragen.map(q=>q.id).filter(i=>/^f_(marsch|walzer|zuckerfee)$/.test(i)),[],'die alten Namensfragen sind überholt');
   assert.deepEqual(KATALOG.fragen.find(q=>q.id==='f_blatt1'),{id:'f_blatt1',text:'Wie heißt das Stück auf dem ersten Notenblatt?',wenn:['tsch_blatt1'],nicht:['blatt1_benannt']});
 });
 test('Klangdateien der Klangwerkstatt liegen im Projekt',()=>{
-  for(const m of Object.values(KATALOG.melodien))for(const d of Object.values(m.klang))da(d);
+  for(const m of Object.values(MELODIEN))for(const d of Object.values(m.klang))da(d);
 });
 
 /* ---- K20 Teil B: Gegenstände ansehen, Blatt 1 selbst zusammensetzen ---- */
@@ -227,8 +227,8 @@ test('Die Regel der Anlaufstelle sagt, wo Tschaikowski zu finden ist, ohne das Z
   assert.ok(!/zehn|Uhr|zugesperrt/i.test(r),r);
 });
 test('Die Anfangsszene und der Auftakt von Akt 2 sind geführt (gefuehrt:true): die Ansicht bietet kein Beenden; nur sie',()=>{
-  assert.equal(ort('foyer','tsch_anfang').gefuehrt,true);assert.equal(ort('probensaal','dirigent_auftakt').gefuehrt,true,'K28: der Auftakt von Akt 2 ebenso');
-  for(const[rid,o]of alleOrte())if(!['foyer.tsch_anfang','probensaal.dirigent_auftakt'].includes(rid+'.'+o.id))assert.equal(o.gefuehrt,undefined,rid+'.'+o.id);
+  assert.equal(ort('foyer','tsch_anfang').gefuehrt,true);assert.equal(ort('orchestergraben','dirigent_auftakt').gefuehrt,true,'K28: der Auftakt von Akt 2 ebenso');
+  for(const[rid,o]of alleOrte())if(!['foyer.tsch_anfang','orchestergraben.dirigent_auftakt'].includes(rid+'.'+o.id))assert.equal(o.gefuehrt,undefined,rid+'.'+o.id);
 });
 
 /* ---- K22a: Hören-Orte spielen ihre Fassung ---- */
@@ -249,7 +249,7 @@ test('Jeder Ausgang sagt mit fuehrt, wohin er führt; jede Tür ist auf ihrem ga
 });
 test('Verschlossene Türen sagen, wohin sie führen und wann oder ob man hindurch kann',()=>{
   for(const[rid,o]of alleOrte())if(o.sperrgrund&&o.fuehrt)assert.ok(o.sperrgrund.includes(o.fuehrt),rid+'.'+o.id+': '+o.sperrgrund);
-  for(const id of['buehne','zuschauerraum']){const o=ort('foyer',id),erst=o.reaktionen[0].lines.join(' ');
+  for(const id of['buehne']){const o=ort('foyer',id),erst=o.reaktionen[0].lines.join(' ');
     assert.ok(erst.includes(o.fuehrt),id);assert.match(erst,/später|Vorstellung|heute|abends|Gleich/,id+': wann? '+erst)}
   assert.match(ort('foyer','buerotuer').sperrgrund,/Büro/);assert.match(ort('foyer','buerotuer').sperrgrund,/zehn Uhr/);
   assert.match(ort('foyer','eingangstuer').sperrgrund,/hinaus|Platz/);
@@ -434,26 +434,27 @@ test('Bildkarten: Schwan und Schloss sind ohne Lesen den Balletten zuzuordnen, d
 test('Ende von Akt 1: Tschaikowski fasst zusammen (Ballett, zwei Akte, Märchen, Musik), Notizbuch-Eintrag, Ausblick auf die Probe',()=>{
   const t=ort('arbeitszimmer','tsch'),e=t.knoten.ende1;
   assert.deepEqual(t.start[0],{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'});
-  const g=e.lines.join(' ');for(const w of['zwei Akten','Märchen','Musik','Probensaal'])assert.ok(g.includes(w),w);
+  const g=e.lines.join(' ');for(const w of['zwei Akten','Märchen','Musik','Orchestergraben'])assert.ok(g.includes(w),w);
   assert.equal(e.wissen,'akt1');assert.match(KATALOG.wissen.akt1.text,/Blumenwalzer/);assert.match(KATALOG.wissen.akt1.text,/Marsch/);
   assert.deepEqual(e.optionen.map(a=>a.setzt),[['akt1_ende']]);
   const z=nachBlatt1({blatt2_suche:true,blatt2_benannt:true,tsch_blatt2:true});z.blaetter=['b1','b2'];
   assert.equal(WELT.ausloesen(z,RAEUME,'tsch').knoten,'ende1');WELT.waehle(z,RAEUME,'tsch','ende1',0);assert.equal(z.flaggen.akt1_ende,true);
   assert.notEqual(WELT.ausloesen(z,RAEUME,'tsch').knoten,'ende1','danach wie gewohnt');
 });
-test('Die Tür zum Probensaal ist der Übergang: vor dem Ende von Akt 1 zu (mit Auskunft), danach führt sie hinein und meldet einmal akt_ende 1',()=>{
+test('Die blau-goldene Tür zum Zuschauerraum ist der Übergang: vor dem Ende von Akt 1 zu (mit Auskunft), danach führt sie hinein und meldet einmal akt_ende 1',()=>{
   const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;
-  const vor=WELT.ausloesen(z,RAEUME,'probensaal',null);assert.equal(vor.art,'gesperrt');assert.match(vor.sperrgrund,/Probensaal/);assert.equal(vor.akt_ende,undefined);
+  const vor=WELT.ausloesen(z,RAEUME,'zuschauerraum',null);assert.equal(vor.art,'gesperrt');assert.match(vor.sperrgrund,/Zuschauerraum/);assert.equal(vor.akt_ende,undefined);
   z.flaggen.akt1_ende=true;
-  const r=WELT.ausloesen(z,RAEUME,'probensaal',null);
-  assert.equal(r.art,'ausgang');assert.equal(r.raum,'probensaal');assert.equal(r.akt_ende,1);assert.match(r.lines.join(' '),/erste Akt ist geschafft/);
-  z.raum='foyer';assert.equal(WELT.ausloesen(z,RAEUME,'probensaal',null).akt_ende,undefined,'nur beim ersten Mal');
+  const r=WELT.ausloesen(z,RAEUME,'zuschauerraum',null);
+  assert.equal(r.art,'ausgang');assert.equal(r.raum,'zuschauerraum');assert.equal(r.akt_ende,1);assert.match(r.lines.join(' '),/erste Akt ist geschafft/);
+  z.raum='foyer';assert.equal(WELT.ausloesen(z,RAEUME,'zuschauerraum',null).akt_ende,undefined,'nur beim ersten Mal');
+  z.raum='foyer';assert.equal(WELT.ausloesen(z,RAEUME,'ballettsaal',null).art,'gesperrt','der Ballettsaal öffnet erst mit dem Auftrag');
 });
 
 /* ---- K26: Ganze Stücke nur im Finale, Orchester nur bei Proben, Klänge gehören an ihren Ort; Instrumente spielen ---- */
 test('Katalog: gehoertAls ist die Fassung des Hören-Orts (Marsch Drehorgel, Walzer und Zuckerfee Spieluhr), ausschnitt (Rückfallklang) ist diese Fassung',()=>{
-  assert.deepEqual(Object.fromEntries(Object.entries(KATALOG.melodien).filter(([id])=>AKT1_MELODIEN.includes(id)).map(([id,m])=>[id,m.gehoertAls])),{marsch:'drehorgel',walzer:'spieluhr',zuckerfee:'spieluhr'});
-  for(const[id,m]of Object.entries(KATALOG.melodien).filter(([id])=>AKT1_MELODIEN.includes(id)))assert.equal(m.ausschnitt,m.klang[m.gehoertAls].replace(/^audio\//,'').replace(/\.mp3$/,''),id);
+  assert.deepEqual(Object.fromEntries(Object.entries(MELODIEN).filter(([id])=>AKT1_MELODIEN.includes(id)).map(([id,m])=>[id,m.gehoertAls])),{marsch:'drehorgel',walzer:'spieluhr',zuckerfee:'spieluhr'});
+  for(const[id,m]of Object.entries(MELODIEN).filter(([id])=>AKT1_MELODIEN.includes(id)))assert.equal(m.ausschnitt,m.klang[m.gehoertAls].replace(/^audio\//,'').replace(/\.mp3$/,''),id);
 });
 test('Akt 1: kein Ort spielt das Orchester, es gibt noch keine Probe; die Orchesterfassung bleibt im Katalog (für Proben und Tests)',()=>{
   for(const[rid,o]of akt1Orte()){
@@ -461,7 +462,7 @@ test('Akt 1: kein Ort spielt das Orchester, es gibt noch keine Probe; die Orches
     if(o.art==='hoeren')assert.ok(o.fassung&&o.fassung!=='orchester',rid+'.'+o.id+': spielt '+(o.fassung||'orchester (Standard)'));
     assert.ok(!/-orchester-|fassung":"orchester/.test(JSON.stringify(o)),rid+'.'+o.id+' verweist auf eine Orchesterfassung');
   }
-  for(const[id,m]of Object.entries(KATALOG.melodien)){assert.ok(m.klang.orchester,id+': Orchesterfassung fehlt im Katalog');da(m.klang.orchester)}
+  for(const[id,m]of Object.entries(MELODIEN)){assert.ok(m.klang.orchester,id+': Orchesterfassung fehlt im Katalog');da(m.klang.orchester)}
 });
 test('Notizbuch: kein Eintrag liefert eine Fassung eines Orts (Orchester, Drehorgel, Spieluhr, Klavier); je Melodie nur Notenbild und Summen',()=>{
   const n=WELT.notizbuch(alleFlaggen(),KATALOG,RAEUME),alles=JSON.stringify(n);
@@ -481,7 +482,7 @@ test('Notizbuch: die Flöte ist ein Melodieinstrument, Triangel und Tamburin tip
 test('Klavier bei Tschaikowski: selbst spielen alle gehörten und benannten Melodien; Tschaikowskis Satz verrät kein Blatt; Spielen ändert nichts',()=>{
   const o=ort('arbeitszimmer','klavier');
   assert.equal(o.spielbar,'klavier');assert.equal(KATALOG.instrumente.klavier.ort,'arbeitszimmer.klavier');
-  assert.deepEqual(Object.keys(o.spielsaetze).sort(),Object.keys(KATALOG.melodien).sort());
+  assert.deepEqual(Object.keys(o.spielsaetze).sort(),Object.keys(MELODIEN).sort());
   for(const[m,l]of Object.entries(o.spielsaetze)){assert.equal(l.length,1,m);assert.match(l[0],/^T\|/);assert.ok(!/Blatt|Pult|Notenblatt/.test(l[0]),m+' verrät das Blatt: '+l[0])}
   const z=WELT.neu(RAEUME,START);z.raum='arbeitszimmer';z.flaggen['gehoert:walzer']=true;z.flaggen['kennt:walzer']=true;
   const vorher=JSON.stringify(z),r=WELT.spielen(z,RAEUME,'klavier',KATALOG);
