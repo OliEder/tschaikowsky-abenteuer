@@ -246,7 +246,7 @@ function startWelt(){
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
   W={z,busy:false,sel:null,zuletzt:null,zurueck:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Leiste"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
-  hudWire();tippstellenSchalter();sprecherBeobachten();fassungZeigen();$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>{const t=W.nbSeite;W.nbSeite=null;notizbuch(t||undefined)};knoepfe();
+  hudWire();tippstellenSchalter();sprecherBeobachten();fassungZeigen();tastStop();later(tastHinweis,600);$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>{const t=W.nbSeite;W.nbSeite=null;notizbuch(t||undefined)};knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
   else waehleSpieler(()=>{zeigeRaum();if(!betrete())fokus()})}
 
@@ -261,6 +261,85 @@ function tippstellenSchalter(){
   b.onclick=()=>{P.tippstellen=!tippstellenZeigen();save();stand();if(W&&$('#spl'))zeichneOrte()};
   stand();rp.before(b)}
 
+/* ---------- Steuerung mit der Tastatur am Rechner (A21) ----------
+   Pfeil links/rechts oder A/D: das Kind läuft den Weg des Raums entlang (gedrückt halten läuft weiter, loslassen hält an). Der nächste Ort in Reichweite
+   (waagrecht, großzügig, auch Bilder über dem Weg; bei mehreren der nächste in Laufrichtung) leuchtet dezent. Eingabe, Leertaste, E, Pfeil hoch oder W
+   benutzen ihn. M Stadtplan (draußen), N Notizbuch, T Tasche, H oder P Pip. Gespräche haben ihre eigenen Tasten (Ziffern, Eingabe).
+   Nie, wenn ein Fenster offen ist (dort gelten seine Tasten), im Rätsel, im Gespräch, während des Laufens zu einem Ort, in Eingabefeldern, mit Strg, Alt oder
+   Befehlstaste, und nie Eingabe oder Leertaste auf einem Bedienelement außerhalb der Szene (Tab-Bedienung und Vorlesegeräte bleiben unberührt). */
+const TASTEN={links:['ArrowLeft','a','A'],rechts:['ArrowRight','d','D'],benutzen:['Enter',' ','e','E','ArrowUp','w','W']};
+const tastLauf={links:false,rechts:false,richtung:1,id:0,nah:null};
+const tastFrei=e=>{
+  if(!W||!$('.play.welt')||$('.ov2')||$('.world.raetsel')||e.ctrlKey||e.metaKey||e.altKey)return false;
+  const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"]'))return false;
+  return true};
+/* Orte in Reichweite: waagrechter Abstand zum Kind höchstens REICH mal Maßstab; bevorzugt in Laufrichtung (rein, in Node testbar) */
+const REICH=18;
+function naechsterOrt(orte,x,richtung,reich){
+  const da=orte.filter(o=>Math.abs(o.x-x)<=reich);if(!da.length)return null;
+  const vor=da.filter(o=>(o.x-x)*richtung>=-2);
+  return(vor.length?vor:da).slice().sort((a,b)=>Math.abs(a.x-x)-Math.abs(b.x-x))[0].id}
+function nahZeigen(){
+  $$('#spl .nah').forEach(g=>g.classList.remove('nah'));
+  if(!W||!$('#sc'))return null;
+  const sichtbar=RAEUME[W.z.raum].orte.filter(o=>WELT.sichtbar(W.z,o)&&$(`#spl [data-id="${CSS.escape(o.id)}"]:not(.fort)`));
+  const id=naechsterOrt(sichtbar,W.z.pos[0],tastLauf.richtung,REICH*raumMass());
+  tastLauf.nah=id;
+  if(id){const g=$(`#spl [data-id="${CSS.escape(id)}"]`);if(g)g.classList.add('nah')}
+  /* der Name steht über allem (auch über dem Kind, das oft davor steht) */
+  const c=$('#nahcap');
+  if(c){const o=id&&WELT.ort(RAEUME,W.z.raum,id);if(o){const y=o.figur?o.y-figurHoehe(o,raumMass())-2:o.y-tipp/2-2;c.setAttribute('x',String(Math.max(14,Math.min(146,o.x))));c.setAttribute('y',String(Math.max(5,y).toFixed(1)));c.textContent=beschriftung(o)}else c.textContent=''}
+  return id}
+function tastSchritt(){
+  if(!W||!$('#held'))return;
+  const z=W.z,weg=RAEUME[z.raum].weg,dir=(tastLauf.rechts?1:0)-(tastLauf.links?1:0);
+  if(!dir||W.busy||$('.ov2')||$('.world.raetsel')){tastLauf.id=0;speichere();nahZeigen();return}
+  tastLauf.richtung=dir;
+  const n=naechster(weg,z.pos),L=laenge(weg);let s=0;for(let i=0;i<n.i;i++)s+=Math.hypot(weg[i+1][0]-weg[i][0],weg[i+1][1]-weg[i][1]);
+  s+=n.t*Math.hypot(weg[n.i+1][0]-weg[n.i][0],weg[n.i+1][1]-weg[n.i][1]);
+  const jetzt=performance.now(),dt=Math.min(.05,(jetzt-(tastLauf.t||jetzt))/1000);tastLauf.t=jetzt;
+  /* die Laufbahn hat ihre eigene Richtung: „rechts“ heißt zunehmendes x; läuft sie nach links, geht es auf ihr rückwärts */
+  const ab=weg[weg.length-1][0]>=weg[0][0]?1:-1;
+  s=Math.max(0,Math.min(L,s+dir*ab*40*raumMass()*dt));
+  const[x,y]=punktBei(weg,s);z.pos=[x,y];
+  $('#held').setAttribute('transform',heldTransform(x,y));$('#heldk').setAttribute('transform',dir<0?'scale(-1 1)':'');pipStellen(x,y,dir<0);
+  nahZeigen();
+  tastLauf.id=requestAnimationFrame(tastSchritt)}
+function tastLos(){if(!tastLauf.id){tastLauf.t=performance.now();tastLauf.id=requestAnimationFrame(tastSchritt)}}
+function tastStop(){tastLauf.links=tastLauf.rechts=false}
+if(typeof document!=='undefined'){
+  document.addEventListener('keydown',e=>{
+    if(!tastFrei(e))return;
+    const k=e.key,aufKnopf=e.target&&e.target.closest&&e.target.closest('button,a,[role="button"],[role="tab"]')&&!e.target.closest('#sc');
+    if(TASTEN.links.includes(k)||TASTEN.rechts.includes(k)){
+      if(W.busy)return;
+      e.preventDefault();tastHinweisWeg();
+      if(e.repeat)return; // gedrückt halten: der Lauf läuft schon
+      if(TASTEN.links.includes(k))tastLauf.links=true;else tastLauf.rechts=true;
+      return tastLos()}
+    if(W.busy)return;
+    if(TASTEN.benutzen.includes(k)){
+      if(aufKnopf&&(k==='Enter'||k===' '))return; // ein Knopf mit Fokus bekommt seine Taste
+      if(e.target&&e.target.closest&&e.target.closest('#sc [data-id]')&&(k==='Enter'||k===' '))return; // ein Ort mit Fokus: wie bisher (sc.onkeydown)
+      const id=tastLauf.nah||nahZeigen();if(!id)return;
+      e.preventDefault();tastHinweisWeg();if(e.repeat)return;
+      return tippe(id)}
+    if(e.repeat)return;
+    const kl=k.length===1?k.toLowerCase():'';
+    if(kl==='m'){const pb=$('#inv .slot.plan');if(pb&&planAusgang()){e.preventDefault();stadtplan(pb)}return}
+    if(kl==='n'){const nb=$('#nbbtn');if(nb&&!nb.hidden){e.preventDefault();nb.click()}return}
+    if(kl==='t'){if($('#tasche')){e.preventDefault();taschenFenster()}return}
+    if(kl==='h'||kl==='p'){if(W.z.flaggen.pip_da){e.preventDefault();pipFragt()}return}});
+  document.addEventListener('keyup',e=>{if(TASTEN.links.includes(e.key))tastLauf.links=false;if(TASTEN.rechts.includes(e.key))tastLauf.rechts=false});
+  addEventListener('blur',tastStop)}
+/* Einmaliger Hinweis am Rechner (feiner Zeiger mit Schwebezustand, also nicht auf Tablets und Telefonen); weg nach der ersten Taste oder nach einer Weile */
+function tastHinweis(){
+  if(P.tastenGezeigt||typeof matchMedia!=='function'||!matchMedia('(pointer:fine) and (hover:hover)').matches)return;
+  const w=$('.world');if(!w||$('#tasthinweis'))return;
+  const d=document.createElement('div');d.id='tasthinweis';d.className='tasthinweis';d.setAttribute('role','note');
+  setHTML(d,'⌨️ <b>Pfeiltasten</b>: laufen · <b>Eingabe</b>: benutzen · <b>N</b> Notizbuch · <b>T</b> Tasche · <b>H</b> Pip');
+  w.appendChild(d);P.tastenGezeigt=true;save();later(tastHinweisWeg,9000)}
+function tastHinweisWeg(){const d=$('#tasthinweis');if(d)d.remove()}
 /* Fassung im Kopf (A19, Wunsch des Auftraggebers): klein neben dem Titel, damit man sieht, welche Fassung läuft (versionText aus app.js) */
 function fassungZeigen(){
   const t=typeof versionText==='function'?versionText():'',h=$('.play.welt .hud b');if(!t||!h||$('.play.welt .hud .fassung'))return;
@@ -356,7 +435,7 @@ function zeigeRaum(){
   leerWeg();
   $('.hud b').textContent='🧭 '+r.titel;
   $('.world').style.setProperty('--raumbild',`url(${r.bild})`); // nur weichgezeichnet hinter der Szene (welt.css), nie als zweites scharfes Bild (Safari kennt backdrop-filter nicht überall)
-  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="piptipp" class="sp pipfig" tabindex="0" role="button" aria-label="Pip um Hilfe bitten" display="none"><rect class="treffer"/></g><g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/><text id="handding" x="4.6" y="-7" font-size="4.6" text-anchor="middle" visibility="hidden" aria-hidden="true"></text></g></g></svg>`);
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="piptipp" class="sp pipfig" tabindex="0" role="button" aria-label="Pip um Hilfe bitten" display="none"><rect class="treffer"/></g><g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/><text id="handding" x="4.6" y="-7" font-size="4.6" text-anchor="middle" visibility="hidden" aria-hidden="true"></text></g></g><text id="nahcap" class="nahcap" text-anchor="middle" aria-hidden="true"></text></svg>`);
   const sc=$('#sc');
   szeneAusrichten();
   /* Ein Tipp in die Fläche eines Orts löst ihn aus (die Figur läuft zur Stelle des Tipps auf ihrem Weg); andere Orte liegen darüber und gehen vor */
@@ -434,8 +513,9 @@ function zeichneOrte(){
      (je Blatt ein Pult-Ort an derselben Stelle, nur einer zugleich sichtbar) */
   const auf=WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE).filter(b=>b.wo&&b.wo.art==='pult'&&b.wo.raum===z.raum);
   if(auf.length)$('#spl').append(...fragment(auf.map((b,k)=>{const o=r.orte.find(x=>x.id===b.wo.ort);if(!o)return'';
-    return `<g class="aufpult" data-blatt="${esc(b.id)}" aria-hidden="true" transform="translate(${(o.x+k*1.6).toFixed(2)} ${(o.y-k*1.1).toFixed(2)})"><rect x="-4.2" y="-5.6" width="8.4" height="6" rx=".4"/><path d="M-3.2 -4.2h6.4M-3.2 -3h6.4M-3.2 -1.8h6.4M-3.2 -.6h6.4"/></g>`}).join(''),true)); // im SVG-Namensraum
-  figurenBlick();
+    const oy=zeigen?-11:0; // mit „Tippstellen zeigen“ über dem Ring, damit er die Blätter nicht verdeckt
+    return `<g class="aufpult" data-blatt="${esc(b.id)}" aria-hidden="true" transform="translate(${(o.x+k*1.6).toFixed(2)} ${(o.y+oy-k*1.1).toFixed(2)})"><rect x="-4.2" y="-5.6" width="8.4" height="6" rx=".4"/><path d="M-3.2 -4.2h6.4M-3.2 -3h6.4M-3.2 -1.8h6.4M-3.2 -.6h6.4"/></g>`}).join(''),true)); // im SVG-Namensraum
+  figurenBlick();if(tastLauf.nah)nahZeigen();
   sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ausrichtung der Szene (A18): auf dem Telefon quer links (rechts bleibt der Streifen für das Gesprächsfeld), hoch oben (das Feld liegt darunter), sonst mittig.
    Dazu zwei Maße für welt.css: --frei (Breite rechts neben der Szene) und --szeneh (Höhe der Szene). Die Tippflächen folgen von selbst (getScreenCTM). */
@@ -1387,4 +1467,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=='undefined')module.exports={markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=='undefined')module.exports={naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

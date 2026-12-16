@@ -604,3 +604,11 @@ test('markeBei: vor der ersten Note am Anfang, in einer Note mit Anteil, nach de
   assert.equal(zeitenSchluessel('http://x/audio/stuecke/walzer/walzer-summen-38-60.mp3?v=2'),'walzer/walzer-summen-38-60.mp3');
   assert.equal(zeitenSchluessel('audio/nk/marsch.mp3'),null);
 });
+
+test('naechsterOrt: nur in Reichweite (waagrecht), in Laufrichtung bevorzugt, sonst der nächste',()=>{
+  const{naechsterOrt}=require('../ansicht.js'),O=[{id:'a',x:40},{id:'b',x:58},{id:'c',x:70}];
+  assert.equal(naechsterOrt(O,62,1,18),'c');
+  assert.equal(naechsterOrt(O,62,-1,18),'b');
+  assert.equal(naechsterOrt(O,100,1,18),null);
+  assert.equal(naechsterOrt(O,75,1,18),'c'); // nichts voraus: der nächste
+});

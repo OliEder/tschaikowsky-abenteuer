@@ -472,3 +472,8 @@
 .ov2.aktende .aeblatt svg.noten{height:70px;width:auto;max-width:100%;display:block}
 .ov2.aktende .aeklein{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;opacity:.85}
 @media (orientation:portrait) and (max-width:520px){.ov2.reihe .rfrage{max-height:24dvh;overflow:auto}.ov2.reihe .rfrage .say{font-size:15px;line-height:1.25}.ov2.reihe .mbox{padding:8px 10px}}
+/* Tastatur (A21): der nächste Ort leuchtet dezent; einmaliger Hinweis */
+.welt #sc .sp.nah .treffer{stroke:#ffd76a;stroke-width:.8;stroke-dasharray:2 1.2;filter:drop-shadow(0 0 1px #000)}
+.welt #sc .nahcap{font-size:3.8px;fill:#fff;stroke:#101a3a;stroke-width:1.1px;paint-order:stroke;font-weight:700;pointer-events:none}
+.welt .tasthinweis{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;background:#101a3ae6;border:2px solid var(--gold);border-radius:12px;padding:6px 12px;color:var(--ink);font-size:14px;pointer-events:none;white-space:nowrap}
+@media (max-width:640px){.welt .tasthinweis{white-space:normal;max-width:90%}}
