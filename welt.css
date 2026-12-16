@@ -520,3 +520,62 @@
 @media (prefers-reduced-motion:reduce){#sc image.raumbild{transition:none}}
 /* versteckte Orte (B8): kein Fokusring, bevor sie gefunden sind */
 #sc .sp.versteck:not(.gefunden):focus,#sc .sp.versteck:not(.gefunden):focus-visible{outline:none}
+/* Dirigentenpult (A24b): Regler mit Stufen als Wörtern, Häkchen bei passendem Regler */
+.ov2.dirigieren .mbox{max-width:560px}
+.ov2.dirigieren .dregler{margin:8px 0}
+.ov2.dirigieren .dregler label{display:block;font-size:16px}
+.ov2.dirigieren .dregler input[type=range]{width:100%;min-height:44px;accent-color:#c9a227}
+.ov2.dirigieren .dstufen{display:flex;justify-content:space-between;font-size:12px;opacity:.75;gap:4px}
+.ov2.dirigieren .dregler.passt .dok::before{content:' ✓';color:#2e7d32;font-weight:700}
+.ov2.dirigieren .row2 .btn{min-height:44px}
+@media (max-height:480px){
+  .ov2.dirigieren .mbox{padding:6px 12px;max-width:min(720px,96vw)}
+  .ov2.dirigieren .kopf .btn{min-height:44px}
+  .ov2.dirigieren #ddurch{margin:0;font-size:12px}
+  .ov2.dirigieren .rfrage{margin:0}
+  .ov2.dirigieren .rfrage .bub{font-size:14px;margin:2px 0}
+  .ov2.dirigieren .rfrage .bub .av{width:32px;height:32px}
+  /* die beiden Regler nebeneinander, die Stufen stehen im Wort über dem Regler */
+  .ov2.dirigieren .dregs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ov2.dirigieren .dregler{margin:0}
+  .ov2.dirigieren .dregler label{font-size:14px}
+  .ov2.dirigieren .dstufen{display:none}
+  .ov2.dirigieren .row2{margin-top:2px}
+}
+.ov2.dirigieren .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.dirigieren .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (max-height:480px){.ov2.dirigieren .kopf .q{font-size:16px}.ov2.dirigieren .row2 .btn{padding:6px 14px}}
+/* Klangstäbe (A24c): Stäbe nach Länge, darunter der Name */
+.ov2.reihe .karte .stab{width:100%;height:auto;max-height:70%;display:block}
+.ov2.reihe .karte .stab rect{fill:#d8d2c4;stroke:#6b5e3f;stroke-width:.8}
+.ov2.reihe .karte .stab circle{fill:#6b5e3f}
+.ov2.reihe .karte .stabtext{display:block;font-size:13px;line-height:1.15;text-align:center}
+/* Zuordnen (A24d): je Kulisse Bild, Text, Vorspielen und Auswahl */
+.ov2.zuordnen .mbox{max-width:640px}
+.ov2.zuordnen .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.zuordnen .zpaare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.ov2.zuordnen .zpaar{display:flex;gap:8px;align-items:center;padding:6px;border-radius:10px;background:#ffffff14;border:2px solid transparent}
+.ov2.zuordnen .zpaar img{width:64px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+.ov2.zuordnen .ztext{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.ov2.zuordnen .zwahl{min-height:44px;font-size:15px;max-width:100%}
+.ov2.zuordnen .zhoer{min-height:44px}
+.ov2.zuordnen .zpaar.stimmt{border-color:#2e7d32}.ov2.zuordnen .zpaar.stimmt .zok::before{content:'✓';color:#7bd88f;font-weight:700}
+.ov2.zuordnen .zpaar.stimmtnicht{border-color:#c0392b}.ov2.zuordnen .zpaar.stimmtnicht .zok::before{content:'?';color:#ff9a8a;font-weight:700}
+.ov2.zuordnen .row2{display:flex;justify-content:center}
+@media (max-width:560px){.ov2.zuordnen .zpaare{grid-template-columns:1fr}}
+@media (max-height:480px){
+  .ov2.zuordnen .mbox{padding:4px 10px;max-width:min(780px,97vw)}
+  .ov2.zuordnen .kopf .q{font-size:15px}
+  .ov2.zuordnen .rfrage{max-height:56px;overflow:auto}
+  .ov2.zuordnen .rfrage .bub{font-size:13px;margin:1px 0}.ov2.zuordnen .rfrage .bub .av{width:28px;height:28px}
+  .ov2.zuordnen .zpaare{gap:4px;margin:2px 0}
+  .ov2.zuordnen .zpaar{padding:2px 4px;gap:6px}
+  .ov2.zuordnen .zpaar img{width:44px;height:44px}
+  /* ein Paar in einer Zeile: Bild, Text, ▶, Auswahl */
+  .ov2.zuordnen .ztext{flex-direction:row;align-items:center;gap:4px}
+  .ov2.zuordnen .ztext b{font-size:12px;line-height:1.1;flex:1 1 60px;min-width:0}
+  .ov2.zuordnen .zhoer{min-width:44px;padding:0 8px}.ov2.zuordnen .zhoer .zlang{display:none}
+  .ov2.zuordnen .zwahl{font-size:13px;flex:0 1 135px;min-width:0}
+  .ov2.zuordnen .ztext b{hyphens:auto;overflow-wrap:anywhere}
+  .ov2.zuordnen .row2 .btn{min-height:44px;padding:6px 16px}
+}

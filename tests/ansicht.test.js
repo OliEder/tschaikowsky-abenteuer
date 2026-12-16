@@ -655,3 +655,13 @@ test('Violinschlüssel und Vorzeichen sind gezeichnet (B9): der Schlüssel ist e
   assert.ok(A>0);
   assert.equal((svg.match(/<path class="vz"/g)||[]).length,2);
 });
+
+test('spielInstrument: unter der id oder in einer Spielart, die gewünschte zuerst',()=>{
+  const{spielInstrument}=require('../ansicht.js');
+  const I={instrumente:{floete:{a:1},'kontrabass-gestrichen':{b:1},'kontrabass-gezupft':{c:1}}};
+  assert.deepEqual(spielInstrument(I,'floete','gezupft'),{a:1});
+  assert.deepEqual(spielInstrument(I,'kontrabass','gezupft'),{c:1});
+  assert.deepEqual(spielInstrument(I,'kontrabass','gestrichen'),{b:1});
+  assert.ok(spielInstrument(I,'kontrabass',null));
+  assert.equal(spielInstrument(I,'tuba','gezupft'),null);assert.equal(spielInstrument(null,'floete'),null);
+});

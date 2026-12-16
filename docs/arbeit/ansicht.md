@@ -1,8 +1,8 @@
 # Strang ansicht
 
-Stand (2026-12-16): Aufgaben A0 bis A13, A10, A15 bis A22 sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `integration/prototyp` (neueste Fassung des Drehbuch-Generators), `strang/kern` bis K27 (ac239a3, Akt 1 vollständig) und `strang/medien` (Bildkarten, Zeiten, Einzeltöne). Als Nächstes K29 einmischen (3a3911e: Hinweis mit `weiter` und `KARTE`, `AKTE` und `BLAETTER_GESAMT`, Stationen mit `braucht`), dann A23 (Instrumente spielen), dann A24 (Akt 2). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16, abends): Aufgaben A0 bis A13, A10, A15 bis A23 und A24a bis A24d sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `integration/prototyp` (Version 0.16.0), `strang/kern` bis K30 und K32 (9c152a4) und `strang/medien`. In Arbeit: A24e (Durchspiel über Akt 2, Telefon, Tastatur). Danach A25 (Befunde B2, B3, B5, B6, B7, B10). Meine Dateien: Tabelle in `AGENTS.md`.
 
-Tests nach A21: `npm test` 1092 grün. Browser: zusammen 339 grün (etwa 7 Minuten); die Tastatur-Tests auch in WebKit grün. `pruefe:paket` und `pruefe:drehbuch` melden „veraltet“ (erzeugte Dateien der Integration). Ein echtes iPhone oder iPad: noch nicht.
+Tests nach A24d: `npm test` 1224 grün, Browser 366 grün (etwa 7 Minuten). `pruefe:paket` meldet „veraltet“ (erzeugte Dateien der Integration). Ein echtes iPhone oder iPad: noch nicht.
 
 ## Erledigt
 | Aufgabe | Commit | Inhalt |
@@ -31,6 +31,11 @@ Tests nach A21: `npm test` 1092 grün. Browser: zusammen 339 grün (etwa 7 Minut
 | A20 | b54dbc5, 910194e | Merge integration/prototyp und K23; Leiste mit Stadtplan, Tasche und Hand, Fenster der Tasche, Ansicht mit den Aktionen aus `taschenInhalt`, Hand an der Figur, `passt_nicht`, Tasche-Satz statt Sperrgrund, `abgelegt` (Blatt auf dem Pult), Notizbuch-Seite Notenblätter; Mutationen 14 von 14 |
 | A22 | 482bed6, 1b527a7, 8b165e0 | Merge K24 bis K27, medien und integration; Bildkarten ordnen (Knopf zum Prüfen), mehrere Blätter auf dem Pult, Aktende als kleine Szene, Klänge an ihrem Ort (kein Anhören im Notizbuch), Knoten mit takt und zeigt; Durchspiel über beide Blätter bis zum Aktende; Mutationen 13 von 13 |
 | A21 | 2889019, 460e46f | Steuerung mit der Tastatur (laufen, nächster Ort leuchtet, benutzen, M/N/T/H), keine Übernahme in Fenstern, Feldern, auf Knöpfen; einmaliger Hinweis am Rechner; Blätter auf dem Pult über dem Ring; Test für zeigt am Geschenk; Mutationen 14 von 14 |
+| A23 | d16f249 | Instrumente spielen: Melodie geführt oder frei (Einzeltöne aus `audio/spiel`), Mittippen mit Triangel und Tamburin, Klavier bei Tschaikowski („Selbst spielen?“), Drehorgel im Takt |
+| K29, Stopp | 4bb94de | Merge K29: Hinweis mit `KARTE`, Ziel leuchtet (`weiter.ort`), Aktende aus `AKTE` und `BLAETTER_GESAMT`, Stationen mit Sperre (`sichtbareKarte`); Stopp für jeden Klang (Startknopf wird „⏹ Stopp“, sonst eigener Knopf; Esc hält zuerst an); Tastenhinweis mit A, D, E, W, M |
+| A24a | 5606807 | Merge integration 0.16.0 und kern 9c152a4 (K30, K32); Raumbild je Zustand mit Überblenden, Proben mit Pause, Eintritts-Kette, Aktübergang mit Ausschnitt, Schalter `?akt=2` (nicht auf github.io), Korrepetitor sitzt, Figuren vorn und an `figurLage` (B14), Verstecke unsichtbar und nicht in der Tab-Folge (B8), Violinschlüssel und Vorzeichen gezeichnet (B9), Kopfleiste einzeilig |
+| A24b, A24c | 29908af | Dirigentenpult (Regler mit Wörtern, Probe mit Tempo und Lautstärke, Durchgänge), Klangstäbe nach Länge mit Ton, Auswahl mit `klaenge` nacheinander |
+| A24d | 9c971d7 | Zuordnen mit Vorspiel auf dem Kontrabass (Einzeltöne, Schneeflocken 125 ms je Einheit), Vorspiel im Gesprächsknoten, `spielInstrument` (Spielarten im Tonindex) |
 | K18 eingemischt | 2667f20, 1d1a613 | Merge von `strang/kern` (K18a bis K18d); Gesprächs- und Notizbuchtests lesen die sichtbaren Antworten und das Vorwissen aus den Daten, das Durchspiel prüft das Zehn-Uhr-Tor und kommt über die Anlaufstelle zum Klavier |
 
 ### Messwerte und Entscheidungen (A13)
@@ -116,11 +121,10 @@ Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden 
 - In akt1 wurden Tests mit festen Texten auf Daten umgestellt (Tschaikowski-Gespräch, Hebel), weil sich die Texte in `kern` ändern (K18). Die Anfangsszene prüft keine Texte und keine Knotennamen außer `stolpern` (an ihm hängt `AUFTRITT`).
 
 ## Nächster Schritt
-1. Nach jedem weiteren Merge von `kern`: `npx playwright test`; prüfen, dass `stolpern` noch der Knoten des Auftritts ist (`AUFTRITT` in `ansicht.js`). Die Tests der Anfangsszene und das Durchspiel lesen Texte und Reihenfolge aus den Daten.
-2. **Akt 2 bis 4** nach dem Drehbuch: K15 Hausplan (eigene Karte „haus“ mit denselben Funktionen wie die Stadtkarte; `karteOeffnen` dafür verallgemeinern), Instrumentensammlung und Reiter „Orchester“ im Notizbuch (heute nur die Zeile oben in „Gelernt“), Celesta-Aufgabe (Rätselart „zusammensetzen“), Rätselart „Die andere Hälfte“.
-3. **Notenformat** um Pausen, Sechzehntel und Triolen erweitern (`notenbild`, `DAUERN`), zusammen mit kern (Daten) und medien (Partiturabgleich).
-4. **`ansicht.js` aufteilen** (heute etwa 700 Zeilen): reine Teile (Geometrie, Karte, Notenbild, Rätsel-Hilfen, `skala`) in eine eigene Datei. Braucht eine Änderung an `index.html` (neues Skript mit `?v=`) und `tools/paket.js`: Absprache mit dem Auftraggeber.
-5. Danach der Test mit Kindern (M1 in `ROADMAP.md`).
+1. A24e abschließen: Durchspiel über Akt 2 aus den Daten. Der erste Versuch (Start im Zuschauerraum mit einem Spielstand am Ende von Akt 1 aus `PRUEFUNG.loesbar(…,{alle:true})`, dann `geheNach`/`erkunde`/`kombiniere` über die Räume von Akt 2) blieb in einem Raum hängen (vermutlich ein Gespräch ohne Ende oder eine Eintritts-Kette, die `spieleAus` nicht kennt); er ist nicht eingecheckt. `spieleAus` kennt schon Dirigentenpult (`dirigiereAus`) und Zuordnen (`ordneZuAus`). Telefon-Größen und Tastatur der neuen Fenster sind einzeln geprüft (A24b bis A24d).
+2. A25: B5 (immer das Bild des Sprechers; bei der Antwortauswahl der Angesprochene), B6 (gewählte Antwort nicht wiederholen), B7 (Pip läuft hinterher, nie rückwärts; am Rand der Laufbahn ist die Prüfung der Seite bis dahin ausgesetzt), B2/B3 (Bilder aus `strang/medien` 2ab1025, `img/ui/`), B10 (Emojis durch Bilder, Liste im Bericht zu K29).
+3. Nach jedem weiteren Merge von `kern`: `npx playwright test`; die Tests lesen Texte, Reihenfolge und Räume aus den Daten.
+4. **`ansicht.js` aufteilen** (heute über 1700 Zeilen): reine Teile in eine eigene Datei. Braucht `index.html` und `tools/paket.js`: Absprache mit dem Auftraggeber.
 
 ## Blockiert durch
 - **`paket.json` und `sw.js`** sind nach dem Merge von K22a veraltet (neue Klangdateien); `npm run paket` macht die Integration.
@@ -129,6 +133,8 @@ Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden 
 - **`paket.json` und `sw.js`**: `npm run pruefe:paket` meldet „veraltet“ (erzeugte Dateien, Strang offline); nach dem Zusammenführen `npm run paket`.
 
 ## Wünsche an andere Stränge
+**kern (aus A24a):** Der Anker von `ballettsaal.bank` (48, 66) liegt hinter Kolja (56, 88); weil Figuren jetzt vorn stehen, trifft ein Tipp dort Kolja. Bank oder Kolja etwas auseinander. Optional ein Feld `tempo` an `vorspiel` (heute `VORSPIEL_MS` in `ansicht.js`: 180 ms je Einheit, Schneeflocken 125 ms) und ein Höhenfaktor für sitzende Figuren als Datum (heute `FIGUR_FAKTOR` in `ansicht.js`).
+**Auftraggeber (aus A24):** eine eigene Datei `tests/e2e/akt2.spec.js` für den Strang ansicht (heute stehen die Tests von Akt 2 in `akt1.spec.js`, über 6000 Zeilen).
 **kern (aus A16):** Im Büro steht Pip am Eingang `strasse` (102, 92) bei Maßstab 1,7 von x 66 bis 82 vor der Kommode mit der Schublade und verdeckt sie im Bild (getippt wird trotzdem richtig, die Figur fängt keine Klicks); ein Eingang ab etwa x 112 oder ein Laufweg weiter vorn hälfe. Im Arbeitszimmer steht Pip am Eingang (35, 92) vor dem Ring „Zurück ins Büro“; die Tür links ist im Ausschnitt kaum zu erkennen (ein Bild mit der Tür weiter innen wäre ein Wunsch an medien). Vor dem Theater (13, 90) und im Foyer (17, 88) rückt Pip jetzt auf die rechte Seite.
 **kern:** Für den Auftritt einer Figur in Gesprächen ein Datenfeld am Knoten (zum Beispiel `auftritt:{fort:'tsch_anfang',pip:true}`), dann entfällt die Tabelle `AUFTRITT` in `ansicht.js`. Optional `hoehe` an Figuren, die deutlich größer oder kleiner sind als ein Erwachsener (die Ansicht nimmt sonst 1,22 mal das Kind).
 
