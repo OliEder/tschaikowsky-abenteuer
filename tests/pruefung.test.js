@@ -1661,7 +1661,7 @@ for(const[wer,aendere,meldung]of[
  ['Melodieinstrument aus einem Versteck',R=>{R.a.orte.push({id:'nuss',art:'versteck',x:3,y:3,cap:'N',lines:['E|Ein Nussknacker.'],lohn:{art:'instrument',id:'glockenspiel'}})},'a.nuss: das Melodieinstrument glockenspiel schenkt ein Mensch (Gespräch), kein Versteck'],
  ['Antwort schenkt ein unbekanntes Instrument',R=>{tschIn(R).knoten.fund.optionen[0].setzt=['gezeigt','instrument:geige']},'b.tsch: Antwort setzt instrument:geige, das Instrument gibt es nicht im Katalog'],
  ['Antwort schenkt das Klavier, das an seinem Ort bleibt',R=>{tschIn(R).knoten.fund.optionen[0].setzt=['gezeigt','instrument:klavier']},'b.tsch: klavier steht an seinem Ort und wird nicht verschenkt'],
- ['zeigt mit unbekanntem Ziel',R=>{tschIn(R).knoten.fund.zeigt='karte'},"b.tsch: Knoten fund: zeigt kennt nur notizbuch:instrumente"],
+ ['zeigt mit unbekanntem Ziel',R=>{tschIn(R).knoten.fund.zeigt='karte'},"b.tsch: Knoten fund: zeigt kennt nur tasche und notizbuch:instrumente"],
  ['takt ohne fassung',R=>{delete tschIn(R).knoten.fund.takt.fassung},'b.tsch: Knoten fund: takt braucht melodie und fassung'],
  ['takt als Text',R=>{tschIn(R).knoten.fund.takt='walzer'},'b.tsch: Knoten fund: takt braucht melodie und fassung'],
  ['takt mit unbekannter Melodie',R=>{tschIn(R).knoten.fund.takt.melodie='tango'},'b.tsch: Knoten fund: takt nennt unbekannte Melodie tango'],

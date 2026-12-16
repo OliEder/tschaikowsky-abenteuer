@@ -51,8 +51,8 @@ const RAEUME={
        {text:'Ja, gern!',weiter:'drehen'},
        {text:'Später vielleicht.',weiter:'hallo'}]},
      drehen:{takt:{melodie:'marsch',fassung:'drehorgel'},lines:['E|Du drehst die Kurbel, ganz gleichmäßig: eins, zwei, eins, zwei. Der Marsch klingt über den Markt.','D|Genau im Takt! Jetzt sind meine Finger wieder warm.'],optionen:[
-       {text:'Gern geschehen!',setzt:['instrument:floete'],weiter:'geschenk'}]},
-     geschenk:{zeigt:'notizbuch:instrumente',lines:['D|Zum Dank schenke ich dir meine alte Flöte. Die habe ich als Junge gespielt, sie klingt hell wie ein Vogel.','P|Eine Flöte! Im Notizbuch kannst du damit deine Melodien spielen.'],optionen:[
+       {text:'Gern geschehen!',setzt:['instrument:floete'],gibt:'floete',weiter:'geschenk'}]},
+     geschenk:{zeigt:'tasche',lines:['D|Zum Dank schenke ich dir meine alte Flöte. Die habe ich als Junge gespielt, sie klingt hell wie ein Vogel.','P|Eine Flöte! Sie steckt in deiner Tasche. Nimm sie in die Hand, dann kannst du deine Melodien spielen.'],optionen:[
        {text:'Vielen Dank!',ende:true}]},
      hallo:{lines:['D|Guten Tag! Kalt heute, was? Da helfen nur Musik und gebrannte Mandeln.'],optionen:[
        {text:'Spielen Sie etwas?',weiter:'spielen'},
@@ -262,7 +262,7 @@ const RAEUME={
      vergleich:{ouverture:['T|So klingt die Ouvertüre: Sie wirbelt wie Schnee. Mein Blatt hüpft eher wie ein kleiner Vogel. Hör noch einmal!'],
       walzer:['T|So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt geht im Zweiertakt. Hör noch einmal!']},
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
-    nach:['T|Richtig, der Tanz der Rohrflöten! Drei Flöten spielen die Melodie, hell und hüpfend.','T|Wenn du eine Flöte hast, spiel sie im Notizbuch nach! Das vierte Blatt liegt auf dem Pult.'],
+    nach:['T|Richtig, der Tanz der Rohrflöten! Drei Flöten spielen die Melodie, hell und hüpfend.','T|Wenn du eine Flöte hast, nimm sie aus der Tasche und spiel es nach! Das vierte Blatt liegt auf dem Pult.'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der probt.','P|Denk an die Flöten im Orchestergnsaal. Wie hat der Dirigent das Stück genannt?']},
    /* Stück B von Blatt 2: Tschaikowskis Fotoalbum auf dem Klavier, Bilder seines Lebens ordnen (braucht sein Gespräch über den Lebenslauf) */
    {id:'album',art:'raetsel',x:126,y:39,cap:'Fotoalbum',zeige:{wenn:['blatt2_suche']},flaeche:[[120,34,146,42]],braucht:['gelernt:lebenslauf'],gibt:'blatt2_b',
@@ -387,7 +387,7 @@ const RAEUME={
    {id:'buehne',art:'ansehen',x:136,y:63,cap:'Schmale Tür',zeige:{wenn:['pip_da']},fuehrt:'Bühne',flaeche:[[133,49,140,77]],
     reaktionen:[{id:'tuer',wissen:'buehne',lines:['E|Die schmale Tür in der Seitenwand führt zur Bühne. Sie ist verschlossen.','P|Dahinter wird heute noch gebaut und gemalt. Komm später wieder!']}],
     sonst:[['E|Von der Bühne dringt ein dumpfes Hämmern herüber.'],['P|Die Tür zur Bühne geht heute nicht auf.']]},
-   {...nuss(116,25,{art:'instrument',id:'triangel'},['E|Hoch über der Rundbogentür steht ein winziger Nussknacker mit einer Triangel. Ting! Er schenkt sie dir.','P|Im Notizbuch kannst du sie dir anhören. Und jetzt weiter mit den Notenblättern!']),zeige:{wenn:['pip_da']}},
+   {...nuss(116,25,{art:'instrument',id:'triangel'},['E|Hoch über der Rundbogentür steht ein winziger Nussknacker mit einer Triangel. Ting! Er schenkt sie dir.','P|Sie steckt jetzt in deiner Tasche. Und jetzt weiter mit den Notenblättern!']),zeige:{wenn:['pip_da']}},
    /* Übergang in Akt 2: Mit akt1_ende geht die blau-goldene Tür auf (dahinter stimmt das Orchester); beim ersten Durchgehen zeigt die Ansicht den Abschluss von Akt 1 */
    {id:'zuschauerraum',art:'ausgang',x:155,y:45,cap:'Blaue Tür',zeige:{wenn:['pip_da']},darstellung:'tuer',fuehrt:'Zuschauerraum',flaeche:[[147,30,160,85]],ziel:['zuschauerraum','tuer'],braucht:['akt1_ende'],
     akt_ende:1,uebergang:['E|Zwei Blätter liegen wieder auf Tschaikowskis Pult. Der erste Akt ist geschafft!','P|Hörst du? Hinter der blau-goldenen Tür stimmt das Orchester. Komm, wir gehen hinein!'],
@@ -427,7 +427,7 @@ const RAEUME={
       'E|Solche Figuren kommen aus dem Erzgebirge und sind weltberühmt.']}],
     sonst:[['E|Im Fenster liegen Bücher über Bücher.'],['E|Der kleine Nussknacker schaut dich streng an.']]},
    {id:'tuer',art:'ausgang',x:104,y:62,cap:'Tür zum Buchladen',darstellung:'tuer',ziel:['buchladen','tuer'],fuehrt:'Buchladen',flaeche:[[95,42,113,84]]},
-   nuss(82,73,{art:'instrument',id:'tamburin'},['E|Auf der Fensterbank steht ein winziger Nussknacker mit einem Tamburin. Er schenkt es dir.','P|Im Notizbuch kannst du es dir anhören. Und jetzt weiter!']),
+   nuss(82,73,{art:'instrument',id:'tamburin'},['E|Auf der Fensterbank steht ein winziger Nussknacker mit einem Tamburin. Er schenkt es dir.','P|Es steckt jetzt in deiner Tasche. Und jetzt weiter!']),
    /* Fläche: die Straße rechts neben dem Haus zur Stadt mit den Kuppeln, bis an den rechten Bildrand, dazu der Gehweg unter dem Aufsteller */
    {id:'strasse',art:'ausgang',x:149,y:72,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[145,56,160,100],[116,91,145,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Hier draußen ist es kalt. Hinein oder weiter?','P|Der Laden hat offen, und die Stadt hat noch mehr Ecken.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]},
@@ -569,7 +569,13 @@ const RAEUME={
    {id:'pauken',art:'ansehen',x:130,y:40,cap:'Pauken',flaeche:[[114,32,150,48]],
     reaktionen:[{id:'bumm',lines:['E|Hinten stehen große Kesselpauken. Man stimmt sie, dann klingen sie wie tiefer Donner.','P|Bumm! Ich habe nur ganz leise geklopft.']}],
     sonst:[['E|Die Felle der Pauken glänzen.'],['E|Neben den Pauken lehnen Kontrabässe.']]},
-   nuss(150,30,{art:'instrument',id:'kleinetrommel'},['E|Neben den Pauken steht ein winziger Nussknacker mit einer kleinen Trommel. Er schenkt sie dir.','P|Im Notizbuch kannst du sie dir anhören. Und jetzt weiter mit den Notenblättern!'])]},
+   /* B1: Der Kontrabass des Bühnenbauers steht nach dem Geschenk hier bei den anderen Bässen und ist spielbar (WELT.spielen) */
+   {id:'kontrabass',art:'ansehen',x:155,y:66,cap:'Kontrabass',flaeche:[[151,49,160,74]],zeige:{wenn:['instrument:kontrabass']},spielbar:'kontrabass',
+    reaktionen:[{id:'da',lines:['E|Rechts bei den anderen Bässen lehnt jetzt der Kontrabass des Bühnenbauers.','P|Tipp ihn an, dann kannst du auf ihm spielen.']}],
+    sonst:[['E|Der Kontrabass ist größer als du.'],['E|Seine dicken Saiten brummen leise.']],
+    spielsaetze:{walzer:['P|Ein Walzer, ganz tief gebrummt!'],marsch:['P|Ein Marsch für Riesen!'],zuckerfee:['P|Die Zuckerfee, aber ganz tief. Lustig!'],
+     ouverture:['P|Die Ouvertüre klingt jetzt wie ein Bär.'],rohrfloeten:['P|Rohrflöten auf dem Kontrabass? Das brummt!']}},
+   nuss(150,30,{art:'instrument',id:'kleinetrommel'},['E|Neben den Pauken steht ein winziger Nussknacker mit einer kleinen Trommel. Er schenkt sie dir.','P|Sie steckt jetzt in deiner Tasche. Und jetzt weiter mit den Notenblättern!'])]},
 
  suesswaren_aussen:{titel:'Vor dem Süßwarengeschäft',bild:'img/szenen/aussen-suesswaren.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Süßwarenladen weiter, draußen vor der Tür.','Lass uns vor den Süßwarenladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.15,snow:18,
   weg:[[13,93],[80,93],[147,93]],
@@ -606,8 +612,8 @@ const RAEUME={
        {text:'Mach ich!',gibt:'requisiten',ende:true},
        {text:'Vielleicht später.',ende:true}]},
      glocken:{lines:['H|Danke, dass du meine Klangstäbe sortiert hast! Das Glockenspiel habe ich als Mädchen auf dem Jahrmarkt gewonnen.','H|Es klingt hell und glitzernd, wie Zucker im Lampenlicht. Nimm es, es soll wieder spielen!'],optionen:[
-       {text:'Danke schön!',setzt:['instrument:glockenspiel'],weiter:'glocken2'}]},
-     glocken2:{zeigt:'notizbuch:instrumente',lines:['P|Ein Glockenspiel! Im Notizbuch kannst du damit deine Melodien spielen.'],optionen:[
+       {text:'Danke schön!',setzt:['instrument:glockenspiel'],gibt:'glockenspiel',weiter:'glocken2'}]},
+     glocken2:{zeigt:'tasche',lines:['P|Ein Glockenspiel! Es steckt in deiner Tasche. Nimm es in die Hand, dann kannst du deine Melodien spielen.'],optionen:[
        {text:'Toll!',weiter:'hallo'}]},
      laden:{lines:['H|Lebkuchen, Zuckerstangen, Marzipan und Zuckerpflaumen.','H|Und für das Theater mache ich Requisiten, Süßigkeiten aus Holz und Papier für die Bühne.'],optionen:[
        {text:'Danke!',weiter:'hallo'}]}}},
@@ -667,7 +673,7 @@ const RAEUME={
        {text:'Dann stelle ich die Kulissen auf!',ende:true}]},
      bass:{lines:['Z|Du hast mich gerettet! Nimm zum Dank meinen alten Kontrabass. Den habe ich früher selbst gespielt.','Z|Seit zwanzig Jahren stolpere ich jeden Morgen über ihn. Ich werde ihn vermissen. Ein bisschen. Nein, gar nicht!'],optionen:[
        {text:'Vielen Dank!',setzt:['instrument:kontrabass'],weiter:'bass2'}]},
-     bass2:{zeigt:'notizbuch:instrumente',lines:['P|Ein Kontrabass! Der passt nie im Leben in die Tasche.','P|Im Notizbuch kannst du ihn trotzdem spielen. Er klingt ganz tief.'],optionen:[
+     bass2:{lines:['P|Ein Kontrabass! Der passt nie im Leben in die Tasche.','Z|Ich lasse ihn in den Orchestergraben bringen. Dort kannst du auf ihm spielen.'],optionen:[
        {text:'Toll!',weiter:'hallo'}]},
      hallo:{lines:['Z|Herein, herein! Danke für die Requisiten. Pass auf die Farbe auf, die ist noch nass.','Z|Hier baue ich alles, was auf der Bühne steht: Wälder, Schlösser, Wolken.'],optionen:[
        {text:'Was bauen Sie gerade?',weiter:'bauen'},
@@ -741,6 +747,12 @@ const KOMBI=[
 /* Gegenstände der Leiste: Name, Zeichen und die Sätze, wenn das Kind ihn groß ansieht (ansehen). Der Stadtplan hat keine Ansicht, er öffnet draußen die Karte.
    Stücke und das ganze Blatt zeigen dazu ihre Noten (WELT.gegenstand); summen: ab wann das ganze Blatt einen Knopf zum Summen zeigt. */
 const GEGENSTAENDE={
+ /* B1: kleine Instrumente sind Gegenstände gleichen Namens (instrument); in die Hand nehmen und spielen (WELT.spieleMit) */
+ triangel:{name:'Triangel',e:'🔺',instrument:'triangel',ansehen:['E|Eine kleine Triangel aus Stahl. Tipp sie an, und sie klingt hell: Ting!']},
+ tamburin:{name:'Tamburin',e:'🪘',instrument:'tamburin',ansehen:['E|Ein Tamburin mit Schellen am Rand. Es rasselt bei jeder Bewegung.']},
+ kleinetrommel:{name:'Kleine Trommel',e:'🥁',instrument:'kleinetrommel',ansehen:['E|Eine kleine Trommel mit zwei Stöcken. Sie klingt kurz und trocken.']},
+ glockenspiel:{name:'Glockenspiel',e:'🎼',instrument:'glockenspiel',ansehen:['E|Das Glockenspiel der Händlerin. Die kurzen Stäbe klingen hoch, die langen tief.']},
+ floete:{name:'Querflöte',e:'🎶',instrument:'floete',ansehen:['E|Eine alte Querflöte aus Holz. Sie klingt hell wie ein Vogel.']},
  blatt_a:{name:'Halbes Notenblatt vom Markt',e:'📄',ansehen:['E|Ein halbes Notenblatt vom Markt. Ein paar Noten, dann ein dicker Doppelstrich.']},
  blatt_b:{name:'Halbes Notenblatt aus dem Büro',e:'📃',ansehen:['E|Ein halbes Notenblatt aus dem Büro. Vorn steht ein geschwungener Schlüssel, daneben eine Drei über einer Vier.']},
  blatt2_a:{name:'Notenstück aus dem Buch',e:'📄',ansehen:['E|Das Lesezeichen aus dem Buch: Vorn steht ein geschwungener Schlüssel, daneben eine Vier über einer Vier.']},

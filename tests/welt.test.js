@@ -763,11 +763,11 @@ const nuss=(lohn,mehr={})=>ortWelt({art:'versteck',cap:'Versteckter Nussknacker'
 const IN={art:'instrument',id:'triangel'},WI={art:'wissen',id:'kutsche'},TI={art:'tipp',id:'tippbuero'};
 const versteckErgebnis=(lines,lohn,wissen=null,wiederholt=false)=>({art:'versteck',lines,reaktion:null,wissen,verweis:false,lohn,wiederholt});
 
-test('Versteck, Instrument: der erste Fund setzt nuss:<raum> und instrument:<id>, bringt nichts in die Tasche',()=>{
+test('Versteck, Instrument (B1): der erste Fund setzt nuss:<raum> und instrument:<id> und legt das Instrument in die Tasche; die Ansicht zeigt die Tasche',()=>{
   const{R,z}=nuss(IN);
-  assert.deepEqual(tipp(z,R),{...versteckErgebnis(['E|Ein winziger Nussknacker!'],IN),zeigt:'notizbuch:instrumente'}); // K22: die Ansicht zeigt das Notizbuch, Seite Instrumente
+  assert.deepEqual(tipp(z,R),{...versteckErgebnis(['E|Ein winziger Nussknacker!'],IN),zeigt:'tasche'});
   assert.equal(z.flaggen['nuss:a'],true);assert.equal(z.flaggen['instrument:triangel'],true);
-  assert.deepEqual(z.tasche,[]);assert.deepEqual(Object.keys(z.flaggen).sort(),['instrument:triangel','nuss:a']);
+  assert.deepEqual(z.tasche,['triangel']);assert.deepEqual(Object.keys(z.flaggen).sort(),['instrument:triangel','nuss:a']);
 });
 
 test('Versteck, Wissen und Tipp: der Fund meldet das Wissen, gelernt: setzt erst gelesen()',()=>{
@@ -1422,8 +1422,8 @@ test('ansehen: Beschreibung, Noten eines Stücks mit Takten, Schlüssel, Taktang
 
 
 /* ---- K22 Teil B2 bis B6: Instrument zeigt das Notizbuch, Knoten mit leuchtet, Tschaikowskis Rat, Zeile beim zweiten Stück ---- */
-test('Versteck: nur ein geschenktes Instrument zeigt das Notizbuch (zeigt), Wissen und Tipp nicht, das zweite Antippen auch nicht',()=>{
-  let{R,z}=nuss(IN);assert.equal(tipp(z,R).zeigt,'notizbuch:instrumente');assert.equal(tipp(z,R).zeigt,undefined);
+test('Versteck: nur ein geschenktes Instrument zeigt die Tasche (zeigt, B1), Wissen und Tipp nicht, das zweite Antippen auch nicht',()=>{
+  let{R,z}=nuss(IN);assert.equal(tipp(z,R).zeigt,'tasche');assert.equal(tipp(z,R).zeigt,undefined);
   ({R,z}=nuss(WI));assert.equal(tipp(z,R).zeigt,undefined);
 });
 test('knoten: ein Knoten mit leuchtet meldet es (die Ansicht lässt diese Knöpfe einmal aufleuchten), andere nicht',()=>{
@@ -1873,4 +1873,25 @@ test('knoten (B4): der Weg zurück zu einem Startknoten zählt beim Ausschöpfen
     neu:{lines:['T|Nichts.'],optionen:[{text:'Danke!',weiter:'wieder'}]}}});
   const z=WELT.neu(R,START);z.flaggen.gruss=true;WELT.waehle(z,R,'g','wer',0);
   assert.deepEqual(WELT.knoten(z,R,'g','wieder').optionen.map(o=>o.text),['Was gibt es Neues?','Tschüs.']);
+});
+
+/* ---- K33c: Instrumente in der Tasche (B1) ---- */
+const KAT_S={melodien:{marsch:{name:'Marsch',takt:'4/4',noten:[['c5',2],['e5',2],['g5',2],['e5',2]]},walzer:{name:'Walzer',takt:'3/4',noten:[['g4',2],['a4',2],['b4',2]]}},wissen:{},
+  instrumente:{triangel:{name:'Triangel',art:'schlag'},floete:{name:'Querflöte',art:'melodie',lage:0,umfang:['c4','c7']},kontrabass:{name:'Kontrabass',art:'melodie',gross:true},klavier:{name:'Klavier',art:'melodie',ort:'a.klavier'}}};
+test('spieleMit (B1): mit einem Instrument in der Hand: Melodieinstrument spielt benannte Melodien, Schlagwerk tippt zu gehörten mit; sonst ungueltig',()=>{
+  const z=WELT.neu(welt(),START);
+  assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'ungueltig'});
+  z.flaggen['gehoert:marsch']=true;z.flaggen['gehoert:walzer']=true;z.flaggen['kennt:marsch']=true;
+  z.tasche=['triangel'];z.flaggen['instrument:triangel']=true;z.hand='triangel';
+  assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'spielen',instrument:'triangel',spielart:'mittippen',melodien:[{id:'marsch',name:'Marsch',takt:'4/4',noten:KAT_S.melodien.marsch.noten},{id:'walzer',name:null,takt:'3/4',noten:KAT_S.melodien.walzer.noten}]});
+  z.flaggen['instrument:floete']=true;z.hand='floete';
+  assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'spielen',instrument:'floete',spielart:'melodie',melodien:[{id:'marsch',name:'Marsch',takt:'4/4',noten:KAT_S.melodien.marsch.noten}]});
+  delete z.flaggen['instrument:floete'];assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'ungueltig'},'nur gesammelte Instrumente');
+  z.hand='karte';assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'ungueltig'});
+});
+test('migriere (B1): mit Katalog kommen gesammelte kleine Instrumente in die Tasche (nicht große, nicht solche mit Ort, nicht doppelt); ohne Katalog bleibt alles',()=>{
+  const alt={raum:'a',pos:[5,50],tasche:['karte','triangel'],hand:'triangel',blaetter:[],flaggen:{pip_da:true,'instrument:triangel':true,'instrument:floete':true,'instrument:kontrabass':true,'instrument:klavier':true},erledigt:{},stufe:{}};
+  assert.deepEqual(WELT.migriere(alt,KAT_S).tasche,['karte','triangel','floete']);assert.equal(WELT.migriere(alt,KAT_S).hand,'triangel');
+  assert.deepEqual(WELT.migriere(alt).tasche,['karte','triangel']);assert.deepEqual(alt.tasche,['karte','triangel'],'der alte Stand bleibt');
+  const n=WELT.migriere(WELT.migriere(alt,KAT_S),KAT_S);assert.deepEqual(n.tasche,['karte','triangel','floete']);
 });

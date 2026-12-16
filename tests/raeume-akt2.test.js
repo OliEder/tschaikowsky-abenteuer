@@ -72,7 +72,7 @@ test('Blatt 3, Stück B: Klangstäbe von tief nach hoch (Töne c6, e6, g6, c7 de
   const r=WELT.lege(z,RAEUME,'ladentisch',['stab_c6','stab_e6','stab_g6','stab_c7']);assert.equal(r.art,'richtig');assert.equal(r.gibt,'blatt3_b');
   assert.equal(WELT.ausloesen(z,RAEUME,'haendlerin').knoten,'glocken');
   assert.equal(WELT.waehle(z,RAEUME,'haendlerin','glocken',0).weiter,'glocken2');assert.ok(z.flaggen['instrument:glockenspiel']);
-  assert.equal(WELT.knoten(z,RAEUME,'haendlerin','glocken2').zeigt,'notizbuch:instrumente');
+  assert.equal(WELT.knoten(z,RAEUME,'haendlerin','glocken2').zeigt,'tasche');
   assert.equal(WELT.ausloesen(z,RAEUME,'haendlerin').knoten,'hallo','das Geschenk kommt nur einmal');
   const g=KATALOG.instrumente.glockenspiel;assert.deepEqual([g.art,g.lage],['melodie',1]);
 });
@@ -145,7 +145,8 @@ test('Katastrophe: Kulissen ordnen (vier Bildkarten in der Reihenfolge der Gesch
   assert.equal(r.art,'richtig');assert.equal(r.gibt,'blatt4_a');assert.ok(z.flaggen.buehnenbild_steht);
   assert.equal(WELT.ausloesen(z,RAEUME,'buehnenbauer').knoten,'bass');
   assert.equal(WELT.waehle(z,RAEUME,'buehnenbauer','bass',0).weiter,'bass2');assert.ok(z.flaggen['instrument:kontrabass']);
-  assert.equal(WELT.knoten(z,RAEUME,'buehnenbauer','bass2').zeigt,'notizbuch:instrumente');assert.match(zeilen(ort('buehnenbau','buehnenbauer')),/passt nie im Leben in die Tasche/);
+  assert.equal(WELT.knoten(z,RAEUME,'buehnenbauer','bass2').zeigt,undefined);assert.match(zeilen(ort('buehnenbau','buehnenbauer')),/in den Orchestergraben bringen/);
+  const k=ort('orchestergraben','kontrabass');assert.deepEqual([k.spielbar,k.zeige],['kontrabass',{wenn:['instrument:kontrabass']}]);assert.match(zeilen(ort('buehnenbau','buehnenbauer')),/passt nie im Leben in die Tasche/);
   assert.ok(!/Süskind/.test(zeilen(ort('buehnenbau','buehnenbauer'))));
 });
 test('Blatt 4, Stück B: nach der Katastrophe proben die Flöten (Ortsfassung, nennt den Tanz der Rohrflöten), die Probe mit Bühnenbild spielt zwei Ausschnitte',()=>{

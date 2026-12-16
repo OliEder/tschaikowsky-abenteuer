@@ -201,7 +201,7 @@ function pruefeGespraech(o,fe){
     if(Array.isArray(n.lines)&&n.lines.length){if(n.lines.length>2)m('höchstens zwei Zeilen am Stück');zl.push(...n.lines)}else m('lines fehlt (ein bis zwei Zeilen)');
     if(n.wissen!==undefined&&!text(n.wissen))m('wissen muss ein Text sein');
     if(n.leuchtet!==undefined&&!(Array.isArray(n.leuchtet)&&n.leuchtet.length&&n.leuchtet.every(x=>LEUCHTET.includes(x))))m('leuchtet kennt nur pip, notizbuch und karte');
-    if(n.zeigt!==undefined&&n.zeigt!=='notizbuch:instrumente')m('zeigt kennt nur notizbuch:instrumente'); // nach einem Geschenk zeigt die Ansicht die Instrumente
+    if(n.zeigt!==undefined&&!['tasche','notizbuch:instrumente'].includes(n.zeigt))m('zeigt kennt nur tasche und notizbuch:instrumente'); // nach einem Geschenk zeigt die Ansicht die Tasche (B1; notizbuch:instrumente bis zur Umstellung der Ansicht)
     if(n.takt!==undefined&&!(obj(n.takt)&&text(n.takt.melodie)&&text(n.takt.fassung)))m('takt braucht melodie und fassung');
     if(n.vorspiel!==undefined&&!(obj(n.vorspiel)&&text(n.vorspiel.instrument)&&text(n.vorspiel.melodie)))m('vorspiel braucht instrument und melodie'); // jemand spielt eine Melodie auf einem Instrument (Einzeltöne) // Taktspiel der Ansicht; den Katalog prüft pruefeVerweise
     if(n.verweis!==undefined){
@@ -425,7 +425,7 @@ function pruefeVerweise(R,K,extra={}){
   const instrumentLesen=o=>[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),
     ...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>liste(e.wenn)),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),
     ...(obj(o.probe)?[...liste(o.probe.wenn),...liste(o.probe.nicht)]:[])].filter(n=>text(n)&&n.startsWith('instrument:'));
-  for(const[,o,k]of orte)for(const n of new Set(instrumentLesen(o)))f.push(k+': Hauptweg darf nicht vom Instrument abhängen: '+n);
+  for(const[,o,k]of orte)if(!text(o.spielbar))for(const n of new Set(instrumentLesen(o)))f.push(k+': Hauptweg darf nicht vom Instrument abhängen: '+n); // ein Spielort (der Kontrabass im Graben, B1) erscheint mit seinem Instrument
   for(const[rid,r]of Object.entries(R))if(obj(r))for(const e of liste(r.eintritt).filter(obj))for(const n of[...liste(e.wenn),...liste(e.nicht)])if(text(n)&&n.startsWith('instrument:'))f.push(rid+': eintritt: Hauptweg darf nicht vom Instrument abhängen: '+n);
   for(const[rid,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
@@ -892,7 +892,7 @@ function wirksameFlaggen(R){
    ohne gibt und mit), dann nur diese und sonst nichts aus dem Zustand: keine zweite solche Größe, nicht Raum, Tasche, Blätter, auch keine Flagge aus einer Bedingung.
    Sonst kann der Suchlauf ein erreichbares Ziel übersehen (Fehlbild: falsch „unlösbar“). Eine weitere Größe gehört in eine Bedingung, die wirksam sieht.
    Alles steht im Kontext ctx={wichtig,wirksam,ziel}. */
-const zk=(z,ctx)=>JSON.stringify([z.raum,[...z.tasche].sort(),Object.keys(z.flaggen).filter(f=>ctx.wirksam.has(f)).sort(),Object.keys(z.erledigt).filter(k=>ctx.wichtig.has(k)).sort(),[...z.blaetter].sort(),!!ctx.ziel(z)]);
+const zk=(z,ctx)=>JSON.stringify([z.raum,[...z.tasche].filter(g=>!z.flaggen['instrument:'+g]).sort(),Object.keys(z.flaggen).filter(f=>ctx.wirksam.has(f)).sort(),Object.keys(z.erledigt).filter(k=>ctx.wichtig.has(k)).sort(),[...z.blaetter].sort(),!!ctx.ziel(z)]);
 /* Gespräch als Folge von Zuständen: Von jedem Knoten aus ist jede sichtbare Antwort ein Zug, danach geht es im selben Gespräch beim nächsten Knoten weiter,
    mit den Flaggen, die die Antwort gesetzt hat. Wissen eines Knotens gilt als gelesen, sobald man ihn besucht. Ergebnis: alle Zustände, in denen das Kind
    das Gespräch an irgendeiner Stelle verlassen kann. */
@@ -951,7 +951,7 @@ function loesbar(R,K,start,ziel,opt=50000){
   const orte=Object.entries(R).flatMap(([rid,r])=>r.orte.map(o=>[WELT.key(rid,o.id),o]));
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
   for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')
-    for(const[kid,n]of Object.entries(o.knoten))n.optionen.forEach((a,i)=>{if(a.gibt)wichtig.add(WELT.keyAntwort(rid,o.id,kid,i))}); // ein gibt aus einem Gespräch kommt nur einmal
+    for(const[kid,n]of Object.entries(o.knoten))n.optionen.forEach((a,i)=>{if(a.gibt&&!(Array.isArray(a.setzt)&&a.setzt.includes('instrument:'+a.gibt)))wichtig.add(WELT.keyAntwort(rid,o.id,kid,i))}); // ein gibt aus einem Gespräch kommt nur einmal; ein geschenktes Instrument (B1) öffnet nichts
   const ctx={wichtig,wirksam:wirksameFlaggen(R),ziel};
   if(karte)for(const s of Object.values(karte.stationen||{}))for(const f of Array.isArray(s&&s.braucht)?s.braucht:[])ctx.wirksam.add(f); // eine Station mit braucht lenkt die Reise
   const z0=start&&typeof start==='object'&&start.flaggen?WELT.klon(start):WELT.neu(R,start), // start: Eingang {raum,eingang} oder ein Spielstand (Suchlauf ab einem Akt)

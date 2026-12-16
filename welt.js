@@ -357,8 +357,8 @@ const WELT=(()=>{
         merke(z);
         const l=einfach(o.lohn)?o.lohn:{},nf='nuss:'+raum,neu=!z.flaggen[nf],offen=l.art!=='instrument'&&!z.flaggen['gelernt:'+l.id];
         if(neu||offen){
-          if(neu){wirkung(z,raum,o);z.flaggen[nf]=true;if(l.art==='instrument')z.flaggen['instrument:'+l.id]=true}
-          return{...antwort('versteck',o.lines||[],null,l.art==='instrument'?null:l.id||null),lohn:l,wiederholt:false,...(neu&&l.art==='instrument'?{zeigt:'notizbuch:instrumente'}:{})}}
+          if(neu){wirkung(z,raum,o);z.flaggen[nf]=true;if(l.art==='instrument'){z.flaggen['instrument:'+l.id]=true;if(!z.tasche.includes(l.id)&&z.hand!==l.id)z.tasche.push(l.id)}} // B1: das kleine Instrument kommt in die Tasche
+          return{...antwort('versteck',o.lines||[],null,l.art==='instrument'?null:l.id||null),lohn:l,wiederholt:false,...(neu&&l.art==='instrument'?{zeigt:'tasche'}:{})}}
         return{art:'unsichtbar'}} // nicht erreichbar: sichtbar() blendet den gefundenen Nussknacker vorher aus
       case 'raetsel':
         if(z.erledigt[k])return{art:'leer'};
@@ -453,6 +453,18 @@ const WELT=(()=>{
     const melodien=Object.entries(M).filter(([m,x])=>z.flaggen['gehoert:'+m]&&z.flaggen['kennt:'+m]&&einfach(x)&&Array.isArray(x.noten))
       .map(([m,x])=>({id:m,name:x.name,takt:x.takt,noten:x.noten,lines:eigen(S,m)&&Array.isArray(S[m])?S[m]:[]}));
     return{art:'spielen',ort:id,instrument:o.spielbar,melodien}}
+
+  /* Instrumente in der Tasche (B1, K33): Ein kleines Instrument (im Katalog ohne gross und ohne ort) ist ein Gegenstand gleichen Namens; liegt es in der Hand,
+     liefert spieleMit, was sich damit spielen lässt: ein Melodieinstrument die gehörten und benannten Melodien (spielart melodie), Schlagwerk alle gehörten
+     Melodien zum Mittippen (spielart mittippen, Name erst, wenn bekannt). Große Instrumente spielt das Kind an ihrem Ort (spielbar, WELT.spielen). */
+  const kleinesInstrument=i=>einfach(i)&&i.gross!==true&&!i.ort;
+  function spieleMit(z,KAT){
+    const I=einfach(KAT)&&einfach(KAT.instrumente)?KAT.instrumente:{},id=z.hand,i=typeof id==='string'&&eigen(I,id)?I[id]:null;
+    if(!i||!kleinesInstrument(i)||!z.flaggen['instrument:'+id])return{art:'ungueltig'};
+    const M=einfach(KAT.melodien)?KAT.melodien:{},kennt=m=>!!z.flaggen['kennt:'+m],melodie=i.art==='melodie';
+    const melodien=Object.entries(M).filter(([m,x])=>einfach(x)&&Array.isArray(x.noten)&&z.flaggen['gehoert:'+m]&&(!melodie||kennt(m)))
+      .map(([m,x])=>({id:m,name:kennt(m)?x.name:null,takt:x.takt,noten:x.noten}));
+    return{art:'spielen',instrument:id,spielart:melodie?'melodie':'mittippen',melodien}}
 
   /* Notenpult (Rätsel benennen): pult beschreibt die Schritte für die Ansicht, benenne wertet eine Antwort aus. KAT ist der Katalog (Namen, Noten, Klänge). */
   const pultOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.benennen?o:null};
@@ -656,7 +668,7 @@ const WELT=(()=>{
         gehoert:ouverture), bekommt den Übergang wieder.
      5. K30: Den Probensaal gibt es nicht mehr (Ballettsaal, Zuschauerraum, Orchestergraben); Dev-Stände aus K28 werden umgehängt (Raum, Platz, erledigt, nuss).
      Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR, BLATT1 und UEBERGANG gegen den Inhalt. */
-  function migriere(z){
+  function migriere(z,KAT){
     if(!einfach(z))return z;
     const m=klon(z);
     if(!einfach(m.flaggen))m.flaggen={};
@@ -683,6 +695,8 @@ const WELT=(()=>{
       if(f['nuss:probensaal']){delete f['nuss:probensaal'];f['nuss:orchestergraben']=true}
       if(m.raum==='probensaal'){m.raum=f.auftrag2?'ballettsaal':'orchestergraben';m.pos=f.auftrag2?[46,92]:[24,93]}} // die Eingänge tuer und treppe
     handPruefen(m);if(m.hand===undefined)m.hand=null;
+    if(einfach(KAT)&&einfach(KAT.instrumente)) // B1: gesammelte kleine Instrumente liegen in der Tasche (große stehen an ihrem Spielort)
+      for(const[id,i]of Object.entries(KAT.instrumente))if(f['instrument:'+id]&&kleinesInstrument(i)&&!m.tasche.includes(id)&&m.hand!==id)m.tasche.push(id);
     return m}
 
   /* Beim Betreten eines Raums: der Ort, den die Ansicht sofort auslöst, oder null */
@@ -759,6 +773,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,aufgaben,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,aufgaben,spieleMit,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

@@ -259,10 +259,10 @@ test('Nussknacker drängen sich nicht vor: höchstens zwei Zeilen, Pip lenkt zur
   for(const[rid,[o]]of verstecke()){
     assert.ok(o.lines.length<=2,rid);assert.match(o.lines[o.lines.length-1],/^P\|.*weiter/i,rid+': Pip lenkt zurück');
     for(const t of o.lines)assert.ok(t.length<=150,rid+': zu lang: '+t);
-    if(o.lohn.art==='instrument'){assert.match(o.lines.join(' '),/Im Notizbuch kannst du/,rid);const k=KATALOG.instrumente[o.lohn.id].klang;assert.equal(k,'audio/instr/'+o.lohn.id+'.mp3');da(k)}
+    if(o.lohn.art==='instrument'){assert.match(o.lines.join(' '),/in deiner Tasche/,rid);assert.equal(GEGENSTAENDE[o.lohn.id].instrument,o.lohn.id,rid);const k=KATALOG.instrumente[o.lohn.id].klang;assert.equal(k,'audio/instr/'+o.lohn.id+'.mp3');da(k)}
   }
   const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;
-  assert.equal(WELT.ausloesen(z,RAEUME,'nuss').zeigt,'notizbuch:instrumente','die Triangel im Foyer zeigt das Notizbuch');
+  const r=WELT.ausloesen(z,RAEUME,'nuss');assert.equal(r.zeigt,'tasche','die Triangel im Foyer kommt in die Tasche (B1)');assert.ok(z.tasche.includes('triangel'));
 });
 test('Pip sagt in der Anfangsszene, dass man ihn antippen kann, und der Knoten lässt den Pip-Knopf aufleuchten',()=>{
   const n=ort('foyer','tsch_anfang').knoten.notiz;
@@ -506,7 +506,7 @@ test('Drehorgelspieler: erst nach dem Hören der Drehorgel bittet er ums Drehen;
   assert.equal(WELT.waehle(z,RAEUME,'spieler','drehen',0).weiter,'geschenk');
   assert.equal(z.flaggen['instrument:floete'],true);
   const g=WELT.knoten(z,RAEUME,'spieler','geschenk');
-  assert.equal(g.zeigt,'notizbuch:instrumente');assert.match(g.lines.join(' '),/Im Notizbuch kannst du damit deine Melodien spielen\./);assert.match(g.lines[0],/^D\|.*als Junge/);
+  assert.equal(g.zeigt,'tasche');assert.match(g.lines.join(' '),/steckt in deiner Tasche/);assert.match(g.lines[0],/^D\|.*als Junge/);
   assert.deepEqual(WELT.notizbuch(z,KATALOG,RAEUME).melodien.find(m=>m.id==='marsch').spielbarMit,[{id:'floete',name:'Querflöte'}]);
   assert.equal(WELT.ausloesen(z,RAEUME,'spieler').knoten,'hallo','die Bitte kommt nur einmal');
 });
