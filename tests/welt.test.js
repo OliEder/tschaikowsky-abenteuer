@@ -1799,3 +1799,14 @@ test('hinweis: der Weg-Hinweis zieht einen Ort vor, der sich jetzt auslösen lä
   const z=WELT.neu(R,START);z.raum='b';z.erledigt['b.raetsel']=true;z.erledigt['b.tor']=true;
   assert.deepEqual(WELT.hinweis(z,R,KOMBI).weiter,{raum:'a',ort:'dose'});
 });
+
+/* ---- K30: Bild eines Raums je Zustand ---- */
+test('raumBild: die erste passende Zeile aus bilder gilt, sonst bild',()=>{
+  const R=welt();R.b.bilder=[{wenn:['offen'],nicht:['pause'],bild:'img/szenen/b-probe.jpg'},{wenn:['nacht'],bild:'img/szenen/b-nacht.jpg'}];
+  const z=WELT.neu(R,START);
+  assert.equal(WELT.raumBild(z,R,'b'),'y.jpg');assert.equal(WELT.raumBild(z,R,'a'),'x.jpg');
+  z.flaggen.nacht=true;assert.equal(WELT.raumBild(z,R,'b'),'img/szenen/b-nacht.jpg');
+  z.flaggen.offen=true;assert.equal(WELT.raumBild(z,R,'b'),'img/szenen/b-probe.jpg');
+  z.flaggen.pause=true;assert.equal(WELT.raumBild(z,R,'b'),'img/szenen/b-nacht.jpg');
+  z.raum='b';assert.equal(WELT.raumBild(z,R),'img/szenen/b-nacht.jpg','ohne Raum der aktuelle');
+});

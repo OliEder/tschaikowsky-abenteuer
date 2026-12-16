@@ -1837,3 +1837,13 @@ for(const[wer,aendere,meldung]of[
  ['freigegeben nach einem gesperrten Akt',(A,E)=>{A[0].freigegeben=false;A[1].freigegeben=true},'Akte: Akt 2 ist freigegeben, Akt 1 aber nicht'],
  ['Blätter keine Zahl',(A,E)=>{E.blaetterGesamt='acht'},'Akte: blaetterGesamt muss eine ganze Zahl ab 1 sein'],
 ])test('prüfen: '+wer,()=>{const A=akteOk(),E={akte:A,blaetterGesamt:8};aendere(A,E);hat(PRUEFUNG.pruefen(welt(),KOMBI,START,E),meldung)});
+
+/* ---- K30: bilder eines Raums ---- */
+test('prüfen: bilder eines Raums sind Zeilen mit Bild unter img/szenen/ und bekannten Flaggen',()=>{
+  const R=welt();R.b.bilder=[{wenn:['offen'],bild:'img/szenen/b-probe.jpg'}];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  R.b.bilder=[{wenn:['offen'],bild:'b.png'}];hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder Nr. 1: bild muss unter img/szenen/ liegen und auf .jpg enden');
+  R.b.bilder=[{bild:'img/szenen/b.jpg'}];hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder Nr. 1: braucht wenn oder nicht');
+  R.b.bilder=[{wenn:['gibtsnicht'],bild:'img/szenen/b.jpg'}];hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder Nr. 1: unbekannte Flagge gibtsnicht');
+  R.b.bilder='x';hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder muss eine Liste sein');
+});

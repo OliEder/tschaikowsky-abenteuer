@@ -125,6 +125,13 @@ function pruefeRaum(rid,r){
   else{if(r.weg.length<2)fe('Laufbahn braucht mindestens 2 Punkte');
     r.weg.forEach((p,i)=>{if(!punkt(p))fe('weg-Punkt '+(i+1)+' muss [x,y] im Bereich sein')})}
   if(r.weiter!==undefined&&!(Array.isArray(r.weiter)&&r.weiter.length===3&&r.weiter.every(z=>typeof z==='string'&&/^P\|\S/.test(z))))fe('weiter braucht drei Zeilen von Pip'); // Weg-Hinweis zu diesem Raum (WELT.hinweis)
+  if(r.bilder!==undefined){ // Bild je Zustand (WELT.raumBild); die Flaggen prüft pruefeVerweise
+    if(!Array.isArray(r.bilder))fe('bilder muss eine Liste sein');
+    else Array.from(r.bilder).forEach((b,i)=>{const m=t=>fe('bilder Nr. '+(i+1)+': '+t);
+      if(!obj(b))return m('ist kein Objekt');
+      if(!(text(b.bild)&&/^img\/szenen\/[^\s]+\.jpg$/.test(b.bild)))m('bild muss unter img/szenen/ liegen und auf .jpg enden');
+      if(b.wenn===undefined&&b.nicht===undefined)m('braucht wenn oder nicht');
+      for(const n of['wenn','nicht'])if(b[n]!==undefined&&!flaggenListe(b[n]))m(n+' muss eine Liste von Flaggen sein')})}
   if(r.eintritt!==undefined){ // Orte, die die Ansicht beim Betreten auslöst; die Flaggen prüft pruefeVerweise
     if(!Array.isArray(r.eintritt))fe('eintritt muss eine Liste sein');
     else Array.from(r.eintritt).forEach((e,i)=>{
@@ -419,6 +426,8 @@ function pruefeVerweise(R,K,extra={}){
       if(!g)f.push(k+': leitet nennt unbekannten Ort '+o.leitet.ort);
       else if(g.art!=='gespraech'||g===o)f.push(k+': leitet führt zu '+o.leitet.ort+', das ist kein Gespräch');
       else if(!(obj(g.knoten)&&hat(g.knoten,o.leitet.knoten)))f.push(k+': leitet nennt unbekannten Knoten '+o.leitet.ort+'.'+o.leitet.knoten)}}
+  for(const[rid,r]of Object.entries(R))if(obj(r)&&Array.isArray(r.bilder))Array.from(r.bilder).forEach((b,i)=>{
+    if(obj(b))for(const n of[...liste(b.wenn),...liste(b.nicht)].filter(text))if(!flaggen.has(n))f.push(rid+': bilder Nr. '+(i+1)+': unbekannte Flagge '+n)});
   for(const[rid,r]of Object.entries(R))if(obj(r)&&Array.isArray(r.eintritt))Array.from(r.eintritt).forEach((e,i)=>{
     if(obj(e))for(const n of[...liste(e.wenn),...liste(e.nicht)].filter(text))
       if(!flaggen.has(n))f.push(rid+': eintritt Nr. '+(i+1)+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(rid+': eintritt Nr. '+(i+1)+': Hauptweg darf nicht vom Versteck abhängen: '+n)});

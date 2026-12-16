@@ -662,6 +662,11 @@ const WELT=(()=>{
     for(let s=nach;vor.get(s);s=vor.get(s)[0])kette.unshift([vor.get(s)[1],s]);
     return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)]).map(p=>[...p])}
   const stationVon=(K,raum)=>eigen(K.raumStation,raum)?K.raumStation[raum]:null;
+  /* Bild eines Raums je Zustand: bilder:[{wenn,nicht,bild}], die erste passende Zeile gilt, sonst bild (zum Beispiel der Orchestergraben während einer Probe mit Musikern). */
+  function raumBild(z,R,raum=z.raum){
+    const r=raumVon(R,raum);
+    for(const b of Array.isArray(r.bilder)?r.bilder:[])if(einfach(b)&&gilt(z,b)&&typeof b.bild==='string')return b.bild;
+    return r.bild}
   /* Stationen eines späteren Akts: zeige (wann sie auf der Karte erscheint) und gesperrt (Zeile mit Auskunft, solange der Akt nicht gebaut ist; dann ohne einstieg).
      stationen liefert die sichtbaren Stationen für die Karte; reise zu einer gesperrten oder unsichtbaren Station gelingt nicht und meldet die Auskunft.
      Eine Station mit braucht (Flaggen) und sperrgrund ist gesperrt, bis alle Flaggen gesetzt sind (Stationen eines Akts, der erst mit dem Auftrag beginnt). */
@@ -677,6 +682,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;
