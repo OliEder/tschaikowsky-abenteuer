@@ -497,3 +497,13 @@
 @media (max-height:480px){.ov2.spielen .sptipp{min-height:48px;font-size:17px;margin:2px 0}.ov2.spielen .spblatt{margin:4px 0;padding:2px 6px}
   .ov2.spielen .spblatt svg.noten{max-height:20dvh}.ov2.spielen .mbox{padding:6px 10px}.ov2.spielen .pton{margin:0;font-size:13px}
   .ov2.spielen .kopf .q{font-size:16px}.ov2.spielen .sptasten{margin:4px 0}.ov2.spielen .sptaste{min-height:calc(44px + var(--hoehe,0) * 3px)}.ov2.spielen .spmodus{margin:0}}
+/* K29: Ziel aus Pips dritter Stufe leuchtet; gesperrte Stationen */
+.welt #sc .sp.zielort .treffer{stroke:#ffd76a;stroke-width:1.2;filter:drop-shadow(0 0 2px #ffd76a)}
+@media (prefers-reduced-motion:no-preference){.welt #sc .sp.zielort .treffer{animation:zielpuls 1.2s ease-in-out infinite alternate}@keyframes zielpuls{to{stroke-width:.4}}}
+.karte .pin.gesperrt .punkt{fill:#888}.karte .pin.gesperrt text{opacity:.7}
+.karte .pin.ziel .punkt{stroke:#ffd76a;stroke-width:1.4}
+.karte .ziele .btn.gesperrt{opacity:.8;min-width:44px;padding-left:0;padding-right:0}
+/* Stopp: der Startknopf wird zum Stopp-Knopf; ohne Startknopf ein eigener (in der Szene oben links, im Fenster und am Pult in der Reihe) */
+.btn.stoppt{background:#7a1f2b;color:#fff;border-color:#f3c9cf}
+.klangstopp{min-height:44px;min-width:44px}
+.hud .klangstopp{width:auto;min-width:44px;padding:0 10px;white-space:nowrap}
