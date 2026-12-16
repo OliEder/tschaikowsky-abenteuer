@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 21cf5af vom 2026-12-16
+Stand der Daten: Commit dacf98b vom 2026-12-16
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -15,22 +15,20 @@ Stand der Daten: Commit 21cf5af vom 2026-12-16
 | Akt | Titel | im Spiel | Ziel |
 | --- | --- | --- | --- |
 | **Akt 1** | Ankunft und Auftrag | freigegeben | Notenblatt 1, Notenblatt 2 benannt |
-| **Akt 2** | Durch den Schnee ins Süßigkeitenreich | noch nicht freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4 benannt |
+| **Akt 2** | Durch den Schnee ins Süßigkeitenreich | freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4 benannt |
 
 Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele davon gerettet sind (zum Beispiel „2 von 8“). Was das Spiel beim Abschluss eines Akts zeigt und sagt, steht dort, wo der Akt endet (siehe „Abschluss von Akt …“).
-
-> **Nicht freigegebene Akte sind fertig beschrieben, im veröffentlichten Spiel aber noch nicht zu erreichen.**
 
 - **1. Akt 1, Anfangsszene im Foyer (geführt):** Tschaikowski stellt sich vor; seine Notenblätter sind verschwunden, zuletzt hatte er sie auf dem Weihnachtsmarkt. Er gibt den Stadtplan und bittet: „Komm zu mir, sobald du etwas Neues gefunden hast.“ Das Kind stolpert über Pip, Pip gibt das Notizbuch.
 - **2. Akt 1, Markt und Büro:** Unter dem Marktstand liegt ein halbes Notenblatt (Pip erklärt Tasche und Hand), dabei schlägt die Turmuhr zehn: Erst jetzt geht im Foyer die Bürotür auf (Zehn-Uhr-Tor). Die Drehorgel spielt den Marsch; wer für den Drehorgelspieler die Kurbel dreht, bekommt seine Flöte. Im Büro: Kalender 1892 öffnet die Schublade (Schlüssel), im Papierkorb liegt das andere halbe Blatt, die Spieluhr spielt den „Blumenwalzer“.
 - **3. Akt 1, Blatt 1:** Zusammensetzen, Tschaikowski im Arbeitszimmer zeigen (Anlaufstelle), am Notenpult summen, vorspielen, benennen: „Blumenwalzer“.
 - **4. Akt 1, Blatt 2:** Tschaikowski schickt das Kind los: Das nächste Blatt gehört zum Anfang der Geschichte. Drei Stücke: Bilder der Geschichte ordnen (Buchladen), Bilder von Tschaikowskis Leben ordnen (Fotoalbum), Pips Frage am losen Plakat. Zusammensetzen, zeigen, benennen: „Marsch“.
-- **5. Ende von Akt 1:** Tschaikowski dankt, „Auf zur Probe!“; die Tür zum Zuschauerraum führt in Akt 2. Im veröffentlichten Spiel endet der Ausschnitt hier.
-- **6. Akt 2 (noch nicht freigegeben), Orchestergraben:** Das Orchester probt die Ouvertüre. Der Dirigent bittet um zwei weitere Blätter und lehrt drei Wortpaare, um Musik zu beschreiben: schnell oder langsam, laut oder leise, hoch oder tief.
-- **7. Akt 2 (noch nicht freigegeben), Blatt 3:** Drei Stücke: am Dirigentenpult zweimal richtig dirigieren (Schnee: schnell und leise; Riese: langsam und laut), im Süßwarenladen die Klangstäbe des Glockenspiels von tief nach hoch legen (die Händlerin schenkt das Glockenspiel), beim Bühnenbauer das Brummen seines Kontrabasses beschreiben (tief und langsam). Die Requisiten der Händlerin öffnen das Tor der Werkstatt. Zusammensetzen, zeigen, benennen: „Ouvertüre“.
-- **8. Akt 2 (noch nicht freigegeben), die Katastrophe:** Beim Bühnenbauer sind alle Kulissen umgefallen. Er erzählt den zweiten Teil der Geschichte; das Kind ordnet die Kulissen im Modelltheater und gibt jeder Kulisse ihre Musik. Das Bühnenbild steht, als Dank gibt es den Kontrabass.
-- **9. Akt 2 (noch nicht freigegeben), Blatt 4:** Bei der Probe mit Bühnenbild spielt das Orchester den Tanz der Rohrflöten; Frage, wie sich die Musik verändert. In der Marzipanschachtel im Süßwarenladen liegt ein weiteres Stück. Zusammensetzen, zeigen, benennen: „Tanz der Rohrflöten“.
-- **10. Ende von Akt 2 (noch nicht freigegeben):** Tschaikowski: Vier Blätter liegen auf dem Pult, „Auf zum Hafen!“ Auf der Karte erscheinen Hafen und Instrumentenbauer, betreten kann man sie noch nicht. Nebenbei: versteckte Nussknacker in jedem Raum, Pips Hilfe in drei Stufen.
+- **5. Ende von Akt 1:** Tschaikowski dankt, „Auf zur Probe!“; die Tür zum Zuschauerraum führt in Akt 2.
+- **6. Akt 2, Orchestergraben:** Das Orchester probt die Ouvertüre. Der Dirigent bittet um zwei weitere Blätter und lehrt drei Wortpaare, um Musik zu beschreiben: schnell oder langsam, laut oder leise, hoch oder tief.
+- **7. Akt 2, Blatt 3:** Drei Stücke: am Dirigentenpult zweimal richtig dirigieren (Schnee: schnell und leise; Riese: langsam und laut), im Süßwarenladen die Klangstäbe des Glockenspiels von tief nach hoch legen (die Händlerin schenkt das Glockenspiel), beim Bühnenbauer das Brummen seines Kontrabasses beschreiben (tief und langsam). Die Requisiten der Händlerin öffnen das Tor der Werkstatt. Zusammensetzen, zeigen, benennen: „Ouvertüre“.
+- **8. Akt 2, die Katastrophe:** Beim Bühnenbauer sind alle Kulissen umgefallen. Er erzählt den zweiten Teil der Geschichte; das Kind ordnet die Kulissen im Modelltheater und gibt jeder Kulisse ihre Musik. Das Bühnenbild steht, als Dank gibt es den Kontrabass.
+- **9. Akt 2, Blatt 4:** Bei der Probe mit Bühnenbild spielt das Orchester den Tanz der Rohrflöten; Frage, wie sich die Musik verändert. In der Marzipanschachtel im Süßwarenladen liegt ein weiteres Stück. Zusammensetzen, zeigen, benennen: „Tanz der Rohrflöten“.
+- **10. Ende von Akt 2:** Tschaikowski: Vier Blätter liegen auf dem Pult, „Auf zum Hafen!“ Auf der Karte erscheinen Hafen und Instrumentenbauer, betreten kann man sie noch nicht. Nebenbei: versteckte Nussknacker in jedem Raum, Pips Hilfe in drei Stufen.
 
 _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte darunter, die aus den Daten entstehen._
 
@@ -243,7 +241,7 @@ _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
 - _Geht erst, wenn Akt 1 abgeschlossen ist. Vorher:_
   - `FOY-zuschauerraum-01` **Erzählerin:** Hier geht es in den Zuschauerraum. Die blau-goldene Doppeltür öffnet erst, wenn Tschaikowski seine ersten Blätter zurückhat. _(gesperrt)_
 - **Führt nach** [Zuschauerraum](#raum-zuschauerraum).
-- **Ende von Akt 1:** Beim ersten Durchgehen zeigt das Spiel den Abschluss des Akts. Akt 2 ist noch nicht freigegeben: Im veröffentlichten Spiel endet der Ausschnitt hier, die Tür führt dann nicht weiter.
+- **Ende von Akt 1:** Beim ersten Durchgehen zeigt das Spiel den Abschluss des Akts und führt dann hinein.
   - `FOY-zuschauerraum-02` **Erzählerin:** Zwei Blätter liegen wieder auf Tschaikowskis Pult. Der erste Akt ist geschafft! _(Übergang)_
   - `FOY-zuschauerraum-03` **Pip:** Hörst du? Hinter der blau-goldenen Tür stimmt das Orchester. Komm, wir gehen hinein! _(Übergang)_
   - <a id="abschluss-akt1"></a>**Abschluss von Akt 1 „Ankunft und Auftrag“:** Das Spiel zeigt die geretteten Blätter (… von 8), was das Kind gelernt hat, die gefundenen Nussknacker und Instrumente, dazu den Ausblick:
@@ -1352,7 +1350,7 @@ _Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Z
 - `BUC-weiter-02` **Pip:** Ich glaube, es geht beim Buchladen weiter. _(Stufe 2)_
 - `BUC-weiter-03` **Pip:** Lass uns in den Buchladen gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
-> **Ab hier: die Räume von Akt 2, noch nicht freigegeben (im veröffentlichten Spiel endet der Ausschnitt vorher).**
+> **Ab hier: die Räume von Akt 2.**
 
 <a id="raum-zuschauerraum"></a>
 ### Zuschauerraum (Akt 2)
@@ -2385,7 +2383,7 @@ _Auf dem Blatt steht „Marsch“ (den Namen erfährt das Kind erst am Notenpult
   - `KOMBI-b2-04` **Pip:** Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte. _(Stufe 3)_
 
 <a id="kombi-b3"></a>
-### Notenblatt 3: Ouvertüre (drei Stücke · Akt 2, noch nicht freigegeben)
+### Notenblatt 3: Ouvertüre (drei Stücke · Akt 2)
 
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
@@ -2414,7 +2412,7 @@ _Auf dem Blatt steht „Ouvertüre“ (den Namen erfährt das Kind erst am Noten
   - `KOMBI-b3-04` **Pip:** Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte. _(Stufe 3)_
 
 <a id="kombi-b4"></a>
-### Notenblatt 4: Tanz der Rohrflöten (drei Stücke · Akt 2, noch nicht freigegeben)
+### Notenblatt 4: Tanz der Rohrflöten (drei Stücke · Akt 2)
 
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
@@ -2959,17 +2957,20 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 ### Gesprochene Sätze
 
 - **Pip:** Da fehlt noch ein Stück. Such weiter! _(ansicht.js, Zeile 682)_
-- **Erzählerin:** Das hast du schon geordnet. _(ansicht.js, Zeile 800)_
-- **Pip:** Gerade ist Pause. _(ansicht.js, Zeile 1454)_
-- **Pip:** Das hast du schon erledigt. _(ansicht.js, Zeile 1473)_
-- **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht.js, Zeile 1680)_
+- **Erzählerin:** Das hast du schon geordnet. _(ansicht.js, Zeile 802)_
+- **Erzählerin:** Das hast du schon zugeordnet. _(ansicht.js, Zeile 896)_
+- **Pip:** Wähl zuerst zu jeder Kulisse eine Musik aus. _(ansicht.js, Zeile 910)_
+- **Erzählerin:** Das Orchester hat schon so gespielt, wie der Dirigent es wollte. _(ansicht.js, Zeile 931)_
+- **Pip:** Gerade ist Pause. _(ansicht.js, Zeile 1566)_
+- **Pip:** Das hast du schon erledigt. _(ansicht.js, Zeile 1585)_
+- **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht.js, Zeile 1795)_
 
 <a id="bedienung-sonst"></a>
 ### Knöpfe, Überschriften und Hinweise
 
 - Mädchen _(ansicht.js, Zeile 229)_
 - Junge _(ansicht.js, Zeile 230)_
-- Weiter spielen _(ansicht.js, Zeile 254, 1697)_
+- Weiter spielen _(ansicht.js, Zeile 254, 1812)_
 - Los geht’s _(ansicht.js, Zeile 254)_
 - 🧭 Neues Abenteuer (Prototyp) _(ansicht.js, Zeile 254)_
 - Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit. _(ansicht.js, Zeile 254)_
@@ -2977,7 +2978,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Wirklich neu beginnen? Der bisherige Fortschritt geht verloren. _(ansicht.js, Zeile 256)_
 - Leiste _(ansicht.js, Zeile 264)_
 - Pip um einen Tipp bitten _(ansicht.js, Zeile 264)_
-- Notizbuch öffnen _(ansicht.js, Zeile 264, 1639)_
+- Notizbuch öffnen _(ansicht.js, Zeile 264, 1754)_
 - Tippstellen zeigen _(ansicht.js, Zeile 275)_
 - Math.abs(o.x-x) _(ansicht.js, Zeile 295)_
 - Eingabe _(ansicht.js, Zeile 359)_
@@ -2992,96 +2993,111 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Tasche, … … _(ansicht.js, Zeile 607)_
 - Tasche _(ansicht.js, Zeile 626)_
 - 🎒 Tasche _(ansicht.js, Zeile 627)_
-- ✕ Schließen _(ansicht.js, Zeile 627, 674, 729, 804, 861, 1031)_
+- ✕ Schließen _(ansicht.js, Zeile 627, 674, 731, 806, 901, 937, 972, 1142)_
 - Die Tasche ist leer. _(ansicht.js, Zeile 627)_
-- Das Notenbild fehlt gerade. _(ansicht.js, Zeile 654, 1519)_
+- Das Notenbild fehlt gerade. _(ansicht.js, Zeile 654, 1634)_
 - Gegenstand _(ansicht.js, Zeile 671)_
 - 🧩 Zusammensetzen _(ansicht.js, Zeile 673)_
-- 🎶 Ich summe es _(ansicht.js, Zeile 673, 959, 986, 989, 1546)_
+- 🎶 Ich summe es _(ansicht.js, Zeile 673, 1070, 1097, 1100, 1661)_
 - ✋ In die Hand nehmen _(ansicht.js, Zeile 674)_
 - ↩ Zurück in die Tasche _(ansicht.js, Zeile 674)_
 - Die gezackte Kante ist die Risskante. _(ansicht.js, Zeile 675)_
-- Spielen _(ansicht.js, Zeile 726)_
-- Zum Spielen den Ton einschalten: oben 🔇 antippen. _(ansicht.js, Zeile 730)_
-- Wie spielen? _(ansicht.js, Zeile 732)_
-- Mit Hilfe _(ansicht.js, Zeile 732)_
-- Frei _(ansicht.js, Zeile 732)_
-- 👆 Nächste Note _(ansicht.js, Zeile 733)_
-- 👆 Im Takt tippen _(ansicht.js, Zeile 733)_
-- 🔁 Anhören _(ansicht.js, Zeile 734)_
-- Ton … _(ansicht.js, Zeile 744)_
-- Hör genau: Welcher Ton kommt jetzt? _(ansicht.js, Zeile 751)_
-- Geschafft! Du hast die Melodie gespielt. _(ansicht.js, Zeile 753)_
-- Tipp beim nächsten Mal mit! _(ansicht.js, Zeile 776)_
-- Selbst spielen _(ansicht.js, Zeile 785)_
-- 🎹 Selbst spielen? _(ansicht.js, Zeile 786)_
-- Nein, danke _(ansicht.js, Zeile 786)_
-- Bilder ordnen _(ansicht.js, Zeile 802)_
-- Bilder in einer Reihe, von links nach rechts _(ansicht.js, Zeile 804)_
-- 🖼️ Bilder ordnen _(ansicht.js, Zeile 804)_
-- ✔ So ist es richtig? _(ansicht.js, Zeile 804)_
-- Stück _(ansicht.js, Zeile 855)_
-- Zusammensetzen _(ansicht.js, Zeile 860)_
-- Tisch mit … Stücken _(ansicht.js, Zeile 861)_
-- 🧩 Notenblatt zusammensetzen _(ansicht.js, Zeile 861)_
-- Schieb die Stücke an ihren Platz und dreh sie richtig herum. _(ansicht.js, Zeile 861)_
-- Pip fragen _(ansicht.js, Zeile 861)_
-- Stück auf Platz … drehen _(ansicht.js, Zeile 866)_
-- 📝 Notiert _(ansicht.js, Zeile 926)_
-- Neues Instrument: … _(ansicht.js, Zeile 948)_
-- Fortsetzen _(ansicht.js, Zeile 967)_
-- Notizbuch _(ansicht.js, Zeile 970, 1639)_
-- Gelernt _(ansicht.js, Zeile 975)_
-- Melodien _(ansicht.js, Zeile 975)_
-- Instrumente _(ansicht.js, Zeile 975)_
-- Notenblätter _(ansicht.js, Zeile 975, 1693)_
-- Fragen _(ansicht.js, Zeile 975)_
-- Nussknacker … von … _(ansicht.js, Zeile 981)_
-- 🎼 Spielen: … _(ansicht.js, Zeile 986)_
-- 🥁 Mittippen: … _(ansicht.js, Zeile 986)_
-- 💡 Tipp _(ansicht.js, Zeile 987)_
-- Zusatz _(ansicht.js, Zeile 987)_
-- … anhören _(ansicht.js, Zeile 988)_
-- 🔊 Anhören _(ansicht.js, Zeile 988)_
-- Notenblatt _(ansicht.js, Zeile 989, 1693)_
-- Noch keine Melodie notiert. Hör dich in der Stadt um! _(ansicht.js, Zeile 991)_
-- Noch nichts notiert. _(ansicht.js, Zeile 991)_
-- Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker? _(ansicht.js, Zeile 991)_
-- Noch kein Notenblatt gefunden. _(ansicht.js, Zeile 991)_
-- Gerade keine offenen Fragen. Schau dich weiter um! _(ansicht.js, Zeile 991)_
-- Notizbuch schließen _(ansicht.js, Zeile 1031)_
-- Teile des Notizbuchs _(ansicht.js, Zeile 1031)_
-- Seite zurück _(ansicht.js, Zeile 1031)_
-- Seite weiter _(ansicht.js, Zeile 1031)_
-- 📒 Notizbuch _(ansicht.js, Zeile 1031)_
-- Musik anhalten _(ansicht.js, Zeile 1127)_
-- … und so geht es weiter _(ansicht.js, Zeile 1183)_
-- 🔄 Im Takt drehen _(ansicht.js, Zeile 1206)_
-- Eine Melodie _(ansicht.js, Zeile 1233)_
-- Antworten _(ansicht.js, Zeile 1272)_
-- Gespräch beenden _(ansicht.js, Zeile 1276)_
-- In deiner Tasche _(ansicht.js, Zeile 1326)_
-- ↩ Zurück zum Raum _(ansicht.js, Zeile 1491, 1520)_
-- Das Notenblatt auf dem Pult _(ansicht.js, Zeile 1520)_
-- Am Notenpult _(ansicht.js, Zeile 1520)_
-- Mit Ton klingt das Blatt: oben 🔇 antippen. _(ansicht.js, Zeile 1520)_
-- ⏭ Weiter _(ansicht.js, Zeile 1533)_
-- Weiter: vorspielen ➜ _(ansicht.js, Zeile 1546)_
-- Tschaikowski spielt am Klavier. _(ansicht.js, Zeile 1550)_
-- Weiter ➜ _(ansicht.js, Zeile 1551, 1559)_
-- Das Notenbild fehlt gerade. Hör dir die Klänge an! _(ansicht.js, Zeile 1588)_
-- Die Klänge _(ansicht.js, Zeile 1589)_
-- Klang … anhören _(ansicht.js, Zeile 1589)_
-- Das ist Klang … _(ansicht.js, Zeile 1589)_
-- Welcher Klang passt zu den Noten? _(ansicht.js, Zeile 1589)_
-- Karte _(ansicht.js, Zeile 1636)_
-- Ziele _(ansicht.js, Zeile 1639)_
-- 🗺️ Karte _(ansicht.js, Zeile 1639)_
-- ↩ Zurück _(ansicht.js, Zeile 1639)_
-- Ende von Akt _(ansicht.js, Zeile 1690)_
-- 📖 Das hast du gelernt _(ansicht.js, Zeile 1694)_
-- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 1694)_
-- 🥜 Nussknacker … von … _(ansicht.js, Zeile 1695)_
+- Spielen _(ansicht.js, Zeile 728, 937)_
+- Zum Spielen den Ton einschalten: oben 🔇 antippen. _(ansicht.js, Zeile 732)_
+- Wie spielen? _(ansicht.js, Zeile 734)_
+- Mit Hilfe _(ansicht.js, Zeile 734)_
+- Frei _(ansicht.js, Zeile 734)_
+- 👆 Nächste Note _(ansicht.js, Zeile 735)_
+- 👆 Im Takt tippen _(ansicht.js, Zeile 735)_
+- 🔁 Anhören _(ansicht.js, Zeile 736)_
+- Ton … _(ansicht.js, Zeile 746)_
+- Hör genau: Welcher Ton kommt jetzt? _(ansicht.js, Zeile 753)_
+- Geschafft! Du hast die Melodie gespielt. _(ansicht.js, Zeile 755)_
+- Tipp beim nächsten Mal mit! _(ansicht.js, Zeile 778)_
+- Selbst spielen _(ansicht.js, Zeile 787)_
+- 🎹 Selbst spielen? _(ansicht.js, Zeile 788)_
+- Nein, danke _(ansicht.js, Zeile 788)_
+- Klangstäbe ordnen _(ansicht.js, Zeile 804)_
+- Bilder ordnen _(ansicht.js, Zeile 804)_
+- 🔔 Klangstäbe ordnen _(ansicht.js, Zeile 806)_
+- 🖼️ Bilder ordnen _(ansicht.js, Zeile 806)_
+- Bilder in einer Reihe, von links nach rechts _(ansicht.js, Zeile 806)_
+- ✔ So ist es richtig? _(ansicht.js, Zeile 806)_
+- Number.isFinite(k.laenge)?\` _(ansicht.js, Zeile 810)_
+- Zuordnen _(ansicht.js, Zeile 898)_
+- …: wie klingt die Musik? _(ansicht.js, Zeile 900)_
+- … bitte wählen _(ansicht.js, Zeile 900)_
+- …: vorspielen _(ansicht.js, Zeile 901)_
+- 🎭 Zuordnen _(ansicht.js, Zeile 901)_
+- Vorspielen _(ansicht.js, Zeile 901)_
+- ✔ Passt das so? _(ansicht.js, Zeile 901)_
+- Dirigentenpult _(ansicht.js, Zeile 934)_
+- Tempo _(ansicht.js, Zeile 937)_
+- Lautstärke _(ansicht.js, Zeile 937)_
+- 🎼 Dirigieren _(ansicht.js, Zeile 937)_
+- 🎼 So dirigiere ich! _(ansicht.js, Zeile 937)_
+- Stück _(ansicht.js, Zeile 966)_
+- Zusammensetzen _(ansicht.js, Zeile 971)_
+- Tisch mit … Stücken _(ansicht.js, Zeile 972)_
+- 🧩 Notenblatt zusammensetzen _(ansicht.js, Zeile 972)_
+- Schieb die Stücke an ihren Platz und dreh sie richtig herum. _(ansicht.js, Zeile 972)_
+- Pip fragen _(ansicht.js, Zeile 972)_
+- Stück auf Platz … drehen _(ansicht.js, Zeile 977)_
+- 📝 Notiert _(ansicht.js, Zeile 1037)_
+- Neues Instrument: … _(ansicht.js, Zeile 1059)_
+- Fortsetzen _(ansicht.js, Zeile 1078)_
+- Notizbuch _(ansicht.js, Zeile 1081, 1754)_
+- Gelernt _(ansicht.js, Zeile 1086)_
+- Melodien _(ansicht.js, Zeile 1086)_
+- Instrumente _(ansicht.js, Zeile 1086)_
+- Notenblätter _(ansicht.js, Zeile 1086, 1808)_
+- Fragen _(ansicht.js, Zeile 1086)_
+- Nussknacker … von … _(ansicht.js, Zeile 1092)_
+- 🎼 Spielen: … _(ansicht.js, Zeile 1097)_
+- 🥁 Mittippen: … _(ansicht.js, Zeile 1097)_
+- 💡 Tipp _(ansicht.js, Zeile 1098)_
+- Zusatz _(ansicht.js, Zeile 1098)_
+- … anhören _(ansicht.js, Zeile 1099)_
+- 🔊 Anhören _(ansicht.js, Zeile 1099)_
+- Notenblatt _(ansicht.js, Zeile 1100, 1808)_
+- Noch keine Melodie notiert. Hör dich in der Stadt um! _(ansicht.js, Zeile 1102)_
+- Noch nichts notiert. _(ansicht.js, Zeile 1102)_
+- Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker? _(ansicht.js, Zeile 1102)_
+- Noch kein Notenblatt gefunden. _(ansicht.js, Zeile 1102)_
+- Gerade keine offenen Fragen. Schau dich weiter um! _(ansicht.js, Zeile 1102)_
+- Notizbuch schließen _(ansicht.js, Zeile 1142)_
+- Teile des Notizbuchs _(ansicht.js, Zeile 1142)_
+- Seite zurück _(ansicht.js, Zeile 1142)_
+- Seite weiter _(ansicht.js, Zeile 1142)_
+- 📒 Notizbuch _(ansicht.js, Zeile 1142)_
+- Musik anhalten _(ansicht.js, Zeile 1238)_
+- … und so geht es weiter _(ansicht.js, Zeile 1294)_
+- 🔄 Im Takt drehen _(ansicht.js, Zeile 1317)_
+- Eine Melodie _(ansicht.js, Zeile 1344)_
+- Antworten _(ansicht.js, Zeile 1384)_
+- Gespräch beenden _(ansicht.js, Zeile 1388)_
+- In deiner Tasche _(ansicht.js, Zeile 1438)_
+- ↩ Zurück zum Raum _(ansicht.js, Zeile 1603, 1635)_
+- Das Notenblatt auf dem Pult _(ansicht.js, Zeile 1635)_
+- Am Notenpult _(ansicht.js, Zeile 1635)_
+- Mit Ton klingt das Blatt: oben 🔇 antippen. _(ansicht.js, Zeile 1635)_
+- ⏭ Weiter _(ansicht.js, Zeile 1648)_
+- Weiter: vorspielen ➜ _(ansicht.js, Zeile 1661)_
+- Tschaikowski spielt am Klavier. _(ansicht.js, Zeile 1665)_
+- Weiter ➜ _(ansicht.js, Zeile 1666, 1674)_
+- Das Notenbild fehlt gerade. Hör dir die Klänge an! _(ansicht.js, Zeile 1703)_
+- Die Klänge _(ansicht.js, Zeile 1704)_
+- Klang … anhören _(ansicht.js, Zeile 1704)_
+- Das ist Klang … _(ansicht.js, Zeile 1704)_
+- Welcher Klang passt zu den Noten? _(ansicht.js, Zeile 1704)_
+- Karte _(ansicht.js, Zeile 1751)_
+- Ziele _(ansicht.js, Zeile 1754)_
+- 🗺️ Karte _(ansicht.js, Zeile 1754)_
+- ↩ Zurück _(ansicht.js, Zeile 1754)_
+- Ende von Akt _(ansicht.js, Zeile 1805)_
+- 📖 Das hast du gelernt _(ansicht.js, Zeile 1809)_
+- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 1809)_
+- 🥜 Nussknacker … von … _(ansicht.js, Zeile 1810)_
 
 <a id="unbeschrieben"></a>
 ## Noch nicht beschrieben
@@ -3113,6 +3129,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 103 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 21cf5af vom 2026-12-16
+Stand der Daten: Commit dacf98b vom 2026-12-16
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

@@ -24,13 +24,13 @@ texts.forEach(t=>file(`audio/vo/${hash(t)}.mp3`));
 /* Versionsanzeige: alle ?v= in index.html tragen dieselbe Version (semantisch: Haupt.Neben.Fehler, z. B. 0.16.0), der Stand (Datum) steht daneben, und app.js zeigt beides an */
 {const html=fs.readFileSync('index.html','utf8'),vs=[...html.matchAll(/\?v=([\w.-]+)/g)].map(m=>m[1]);
  if(!vs.length||new Set(vs).size!==1)errors.push('index.html: ?v= fehlt oder ist nicht überall gleich: '+[...new Set(vs)].join(', '));
- else if(!/^\d+\.\d+\.\d+$/.test(vs[0]))errors.push('index.html: ?v= ist keine semantische Version (Haupt.Neben.Fehler): '+vs[0]);
+ else if(!/^\d+\.\d+\.\d+(-[0-9a-z.]+)?$/.test(vs[0]))errors.push('index.html: ?v= ist keine semantische Version (Haupt.Neben.Fehler, wahlweise mit Zusatz wie -alpha): '+vs[0]);
  /* Was ist neu: der oberste Eintrag gehört zur Version und zum Stand in index.html, die Versionen fallen von oben nach unten, kein Eintrag ist leer */
- try{const{NEUIGKEITEN:N}=require('../neuigkeiten.js'),stand=(html.match(/<meta name="stand" content="([^"]*)"/)||[])[1],zahl=v=>v.split('.').reduce((a,x)=>a*1000+ +x,0);
+ try{const{NEUIGKEITEN:N}=require('../neuigkeiten.js'),stand=(html.match(/<meta name="stand" content="([^"]*)"/)||[])[1],zahl=v=>{const[k,zusatz]=v.split('-');return k.split('.').reduce((a,x)=>a*1000+ +x,0)-(zusatz?0.5:0)}; /* eine Vorabversion (0.17.0-alpha) liegt vor ihrer fertigen Version (0.17.0) */
   if(!Array.isArray(N)||!N.length)errors.push('neuigkeiten.js: kein Eintrag');
   else{if(N[0].version!==vs[0])errors.push('neuigkeiten.js: oberster Eintrag ('+N[0].version+') passt nicht zur Version in index.html ('+vs[0]+')');
    if(N[0].datum!==stand)errors.push('neuigkeiten.js: Datum des obersten Eintrags ('+N[0].datum+') passt nicht zum Stand in index.html ('+stand+')');
-   N.forEach((n,i)=>{if(!/^\d+\.\d+\.\d+$/.test(n.version||'')||!/^\d\d\.\d\d\.\d{4}$/.test(n.datum||''))errors.push('neuigkeiten.js: Eintrag '+i+' ohne gültige Version oder Datum');
+   N.forEach((n,i)=>{if(!/^\d+\.\d+\.\d+(-[0-9a-z.]+)?$/.test(n.version||'')||!/^\d\d\.\d\d\.\d{4}$/.test(n.datum||''))errors.push('neuigkeiten.js: Eintrag '+i+' ohne gültige Version oder Datum');
     else if(i&&zahl(n.version)>=zahl(N[i-1].version))errors.push('neuigkeiten.js: Versionen nicht absteigend bei '+n.version);
     const zeilen=['neu','besser','bekannt'].flatMap(k=>n[k]||[]);if(!(n.neu||[]).length&&!(n.besser||[]).length)errors.push('neuigkeiten.js: '+n.version+' nennt nichts Neues und nichts Verbessertes');
     if(zeilen.some(z=>typeof z!=='string'||z.trim().length<8))errors.push('neuigkeiten.js: '+n.version+' hat eine leere oder zu kurze Zeile')})}

@@ -1,5 +1,5 @@
 {
- "version": "24cd33709dfa",
+ "version": "911be85e8993",
  "grund": [
   "index.html",
   "app.js",
@@ -398,6 +398,7 @@
   "img/celesta/offen-defekt.jpg",
   "img/celesta/offen-heil.jpg",
   "img/fig/buch.webp",
+  "img/fig/buehnenbauer-bass.webp",
   "img/fig/buehnenbauer.webp",
   "img/fig/clara.webp",
   "img/fig/dirigent.webp",
@@ -499,11 +500,16 @@
   "img/szenen/suesswaren.jpg",
   "img/szenen/teestube.jpg",
   "img/szenen/zuschauerraum-probe.jpg",
-  "img/szenen/zuschauerraum.jpg"
+  "img/szenen/zuschauerraum.jpg",
+  "img/ui/notizbuch-icon.webp",
+  "img/ui/notizbuch-offen.jpg",
+  "img/ui/tasche-icon.webp",
+  "img/ui/tasche-innen.jpg",
+  "img/ui/tasche.webp"
  ],
  "musik": [],
  "bytes": {
-  "grund": 30432580,
+  "grund": 30783664,
   "musik": 0
  }
 }

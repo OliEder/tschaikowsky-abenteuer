@@ -20,6 +20,9 @@ Hier steht in Kürze, was der Auftraggeber entschieden hat und wie wir arbeiten,
 ## Inhalt und Gestaltung
 | Datum | Entscheidung | Steht ausführlich in |
 |---|---|---|
+| 16.12.2026 | **Vorabversionen heißen `-alpha`** (z. B. `0.17.0-alpha`): veröffentlicht, aber noch nicht durchgeprüft. | `STATUS.md` (Karte) |
+| 16.12.2026 | **Akt 2 wird mit 0.17.0-alpha veröffentlicht**, bevor der Durchspiel-Test fertig ist: Noch kennt kaum jemand den Link, die Kinder sollen weiterkommen, Fehler findet man so schneller. | `STATUS.md` |
+| 16.12.2026 | **Fortschritt im Aufgabenbuch:** Die Notenblätter mit Zahl („4 von 8“, sie sind die Hauptgeschichte und dürfen bekannt sein), die Nussknacker als Sammlung ohne Gesamtzahl, ein Gesamtanteil in Prozent erst am Ende eines Akts. | Entwurf Akt 1, „Befunde nach Version 15“ |
 | 16.12.2026 | Die Seite „Fragen“ im Notizbuch wird ein **Aufgabenbuch** (bekannte und erledigte Aufgaben, Nebenaufgaben, gefundene Nussknacker); gefundene Nussknacker verschwinden vom Fundort. Offen: Zahlen oder Gesamtfortschritt. | `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`, „Befunde nach Version 15“ |
 | 16.12.2026 | Instrumente kommen in die **Tasche**: kleine als Gegenstände für Tasche und Hand, große bleiben an ihrem Ort (Klavier, Harfe, der Kontrabass im Orchestergraben); im Notizbuch nur Instrumentenkunde. | wie oben |
 | 16.12.2026 | Das **lose Plakat** hängt vor dem Theater: Nahansicht, einrollen mit der Hand, der Notenfetzen fällt heraus, leere Wand; Text gesetzt. | wie oben |

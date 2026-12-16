@@ -2,13 +2,13 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
- {version:'0.17.0',datum:'16.12.2026',
+ {version:'0.17.0-alpha',datum:'16.12.2026',
   neu:['Akt 2 ist da: Durch die blau-goldene Tür im Foyer geht es in den Zuschauerraum und in den Orchestergraben. Dort probt das Orchester.',
    'Am Dirigentenpult bestimmst du Tempo und Lautstärke.',
    'Im Süßwarengeschäft ordnest du Klangstäbe von tief nach hoch und bekommst ein Glockenspiel.',
    'In der Werkstatt des Bühnenbauers ist ein Unglück geschehen: Hilf ihm, die Kulissen zu retten. Er zupft dir dazu auf seinem alten Kontrabass vor.',
    'Zwei neue Notenblätter: die Ouvertüre und der Tanz der Rohrflöten.'],
-  bekannt:['Akt 2 ist ganz frisch und noch nicht fertig geprüft: Es kann sein, dass es irgendwo hakt. Sag bitte Bescheid, wo.',
+  bekannt:['Dies ist eine Vorabversion (alpha): Akt 2 ist ganz frisch und noch nicht fertig geprüft. Es kann sein, dass es irgendwo hakt. Sag bitte Bescheid, wo.',
    'Die Texte von Akt 2 sind noch nicht eingesprochen.',
    'Gefundene Instrumente stehen noch im Notizbuch; bald wandern sie in die Tasche.',
    'Gefundene Nussknacker bleiben noch mit einem Haken am Fundort stehen.']},
