@@ -644,7 +644,7 @@ Erzeugt am 16.12.2026 mit Artlist (Modell Nano Banana 2, Bild-zu-Bild, 16:9, 2K)
 Am 16.12.2026 hat der Auftraggeber entschieden: Der bisherige „Probensaal“ ist ein Ballettsaal, das Orchester probt im Orchestergraben. Erzeugt mit Artlist, Modell Nano Banana 2 (Bild-zu-Bild aus den vorhandenen Räumen, 16:9, 2K), je 130 Credits, zusammen 390. Aufbereitung: auf 1280×714, JPEG.
 | Datei | Erzeugungs-Id | Vorlage | Inhalt |
 |---|---|---|---|
-| `img/szenen/ballettsaal.jpg` | `01a27e1a-04d1-794a-9cca-310b41df43d9` | Probensaal `01a278b1-59b8-7113-abab-8f2d5d110d73` | wie `probensaal.jpg`, aber ohne Dirigentenpult, Notenständer und Taktstock: Spiegelwand mit Ballettstange, Bank mit Ballettschuhen, Klavier rechts, Papierschneeflocken. Ersetzt `probensaal.jpg`, sobald der Strang kern den Raum umbenannt hat (dann löschen). |
+| `img/szenen/ballettsaal.jpg` | `01a27e1a-04d1-794a-9cca-310b41df43d9` | Probensaal `01a278b1-59b8-7113-abab-8f2d5d110d73` | wie `probensaal.jpg`, aber ohne Dirigentenpult, Notenständer und Taktstock: Spiegelwand mit Ballettstange, Bank mit Ballettschuhen, Klavier rechts, Papierschneeflocken. `probensaal.jpg` ist seit K30 gelöscht. |
 | `img/szenen/orchestergraben-probe.jpg` | `01a27e1a-050f-7067-9557-ea20dab390a1` | Orchestergraben `01a275fb-548c-7f49-b13d-b8a6836607f7` | derselbe Graben aus derselben Sicht während einer Probe: Musiker in dunklen Anzügen der Zeit auf den Stühlen, Pauker hinten rechts, Kontrabässe rechts, die Harfe links ohne Spieler, das Dirigentenpult vorn in der Mitte leer (der Dirigent ist eine Figur des Spiels). `orchestergraben.jpg` (leer) zeigt die Pause. **Ersetzt in Welle 8.** |
 | `img/szenen/zuschauerraum-probe.jpg` | `01a27e1a-04d2-7bef-9135-7a174ad634df` | Zuschauerraum `01a275fb-5f1e-7df3-8fa8-b03e73f2d0de` | derselbe Saal mit offenem Vorhang: auf der Bühne der gemalte Festsaal aus dem Reich der Süßigkeiten (gestreifte gedrehte Säulen, Girlanden, Leuchter, Thron), für die Probe mit Bühnenbild und später für die Aufführung. |
 
@@ -657,6 +657,24 @@ Der Auftraggeber am 16.12.2026: Der Graben passte mit rotem Vorhang und brauner 
 | `img/szenen/orchestergraben.jpg` | `01a27e30-dd6e-750d-a55f-50fc0b07001b` | bisheriger Graben `01a275fb-548c-7f49-b13d-b8a6836607f7`, Farben nach dem Zuschauerraum `01a275fb-5f1e-7df3-8fa8-b03e73f2d0de` | gleiche Sicht und gleiche Gegenstände wie bisher (leere Stühle, Instrumente, Harfe links, Pauken hinten rechts, Kontrabässe rechts, Dirigentenpult vorn Mitte, Tür links), jetzt mit blau-goldenem Vorhang über der Bühnenkante, heller Vertäfelung mit Goldornamenten und blauer Samtbrüstung. Ersetzt die frühere Fassung. |
 | `img/szenen/orchestergraben-probe.jpg` | `01a27e32-22cf-7be0-83ca-50d69afe6d10` | der neue Graben | derselbe Graben während der Probe: Musiker in dunklen Anzügen der Zeit, Harfenist links, Pauker hinten rechts, zwei Kontrabassisten rechts, das Dirigentenpult leer. Ersetzt die Fassung aus Welle 6. |
 | `img/fig/korrepetitor.webp` | `01a27e30-dd77-7360-82e5-581701742d86` | Stil: Bühnenbauer | Korrepetitor des Ballettsaals, um die fünfunddreißig, Zwicker, kleiner Schnurrbart, weißes Hemd, graue Weste, sitzt im Profil nach rechts auf einem Klavierhocker, die Hände wie auf Tasten (345×620; gehört an das Klavier am rechten Bildrand des Ballettsaals, etwa mit 0,85 der Höhe eines stehenden Erwachsenen) |
+
+## Der Bühnenbauer am Kontrabass (Welle 10)
+Wunsch des Auftraggebers (16.12.2026): ein Bild, wie der Bühnenbauer den Kontrabass spielt. Erzeugt mit Artlist, Nano Banana 2 (Bild-zu-Bild aus der Figur des Bühnenbauers `01a27615-a2c1-77dd-9427-766a4d12b330`, 16:9, 2K), 130 Credits.
+| Datei | Erzeugungs-Id | Inhalt | Aufbereitung |
+|---|---|---|---|
+| `img/fig/buehnenbauer-bass.webp` | `01a27f9a-b358-73f1-a2a7-2836607dba94` | derselbe Mann (Mütze, Strickpullover, Latzhose mit Farbflecken, Lachen), ohne Pinsel: Er steht neben dem alten Kontrabass, die linke Hand am Hals, die rechte zupft die Saiten (ohne Bogen) | freigestellt vor Magenta, 334×620, WebP. Die Schnecke des Kontrabasses ragt über den Kopf: Der Mann ist in dieser Datei etwa 0,93 so hoch wie in `buehnenbauer.webp`, im Raum also etwa 1,07-fach zeigen. |
+
+Gedacht für die Werkstatt, solange er vorspielt (Vorspiel im Gespräch und beim Zuordnen der Stimmungen), sonst die bisherige Figur.
+
+## Tasche und Notizbuch: Icons und Fensterhintergründe (Welle 9, `img/ui/`)
+Für die Befunde B2 und B3 des Auftraggebers (16.12.2026). Erzeugt mit Artlist, Modell Nano Banana 2 (Bild-zu-Bild mit der Spielfigur `01a2751a-72cc-7074-978a-f0d7224d72ce` als Stilvorlage, 16:9, 2K), drei Erzeugungen zu je 130 Credits, zusammen 390. Ohne Schrift (Text kommt immer von der Seite).
+| Datei | Erzeugungs-Id | Inhalt | Aufbereitung |
+|---|---|---|---|
+| `img/ui/tasche-icon.webp` | `01a27f42-a7bc-7462-beaa-8304b7a9a3ff` (Blatt mit Tasche und Notizbuch vor Magenta) | die graubraune Umhängetasche der Spielfigur, geschlossen, ohne die Schlaufe des Riemens: für den Knopf in der Leiste | freigestellt, 197×160, WebP |
+| `img/ui/tasche.webp` | wie oben | dieselbe Tasche mit Riemen | freigestellt, 213×256, WebP |
+| `img/ui/notizbuch-icon.webp` | wie oben | geschlossenes Notizbuch, roter Leineneinband mit Lederecken, leeres Etikett, Lesebändchen, Bleistift | freigestellt, 146×160, WebP |
+| `img/ui/tasche-innen.jpg` | `01a27f42-a7cc-71ae-9862-d5657c4974ac` | die offene Tasche von oben: Lederrand mit Naht rundum, Klappe mit Schnalle oben, innen eine große leere dunkelgrüne Fläche für die Gegenstände | auf die Tasche zugeschnitten (ohne Riemenschlaufe links), 1280×888, JPEG |
+| `img/ui/notizbuch-offen.jpg` | `01a27f42-a901-7a74-8f00-fcfdd88ff241` | aufgeschlagenes Notizbuch von oben, zwei leere cremefarbene Seiten, Falz genau in der Mitte, roter Einbandrand mit Lederecken | Tischkante und Bleistift unten abgeschnitten, 1280×674, JPEG |
 
 ## Räume und Figuren für Akt 3 (Welle 7)
 Erzeugt am 16.12.2026 mit Artlist, Modell Nano Banana 2 (Bild-zu-Bild, 16:9, 2K), sieben Erzeugungen zu je 130 Credits, zusammen 910. Räume auf 1280×714 (JPEG), Figuren freigestellt vor Magenta, 620 Pixel hoch (WebP Qualität 85).
@@ -699,6 +717,9 @@ Dazu `marsch/marsch-drehorgel-1-16.mp3` (Fassung `drehorgel` für die Drehorgel 
 - VocalSet (J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo, 2018), CC BY 4.0, https://zenodo.org/records/1442513: Einzeltöne einer Sängerin, ausgeschnitten und bearbeitet, in den drei `summen`-Dateien. **Nennung nötig.**
 
 Die Nennungen gehören in `CREDITS` (`data.js`, gemeinsame Datei, trägt die Integration ein). Nicht abgelegt ist der Arabische Tanz: Seine Orchesterfassung nutzt ein Englischhorn-Sample ungeklärter Herkunft und bleibt draußen, bis das geklärt oder ersetzt ist. Die alten Ausschnitte unter `audio/nk/` (Schellack-Aufnahmen) bleiben für die Kapitel der bisherigen Reise.
+
+### Lizenzprüfung am Inhalt (16.12.2026)
+Jede Sample-Datei aus der Sammlung „DS Orchestra Complete“, die eine Projektdatei benutzt, ist am Inhalt mit ihrer Quelle verglichen worden (Kreuzkorrelation gegen die Originale von VSCO 2 CE, Sonatina und das Celesta-Paket von stamperadam; Werkzeug `klang/lizenz.py` der Klangwerkstatt, Bericht `craft-out/klangwerkstatt/abgabe-lizenz/bericht.md`). 16 der 21 Stück-Dateien und alle Einzeltöne waren belegt. Fünf Dateien nutzten einzelne Flöten-, Bratschen- und Bassklarinetten-Samples, die sich nicht zweifelsfrei zuordnen ließen (sehr wahrscheinlich bearbeitete Kopien derselben Aufnahmen): Sie sind **neu gerendert**, jetzt unmittelbar aus den Quellen (VSCO 2 CE, CC0; Sonatina Symphonic Orchestra, CC Sampling Plus 1.0, unveränderte Dateien aus github.com/peastman/sso), bei gleichen Noten, Längen und Zeiten: `zuckerfee-orchester-1-16`, `rohrfloeten-orchester-1-18`, `rohrfloeten-floeten-3-18`, `ouverture-orchester-1-32`, `ouverture-streicher-1-32`. `zeiten.json` bleibt gültig. Das Klavier gilt als belegt (bearbeitete Kopie der VSCO-Aufnahmen: 16 statt 24 Bit, lauter; Korrelation 0,95 bis 1,00). Neue Fassungen werden vor der Abgabe mit demselben Werkzeug geprüft. Die Klangfarbe der neuen Dateien ist gemessen, nicht gehört.
 
 ## Einzeltöne zum Selberspielen (`audio/spiel/`)
 Kurze Einzeltöne und Schläge je Instrument, die das Spiel im Browser einzeln abspielt (Klangstäbe ordnen, später Mittippen und Melodien spielen). Aus der Klangwerkstatt (`craft-out/klangwerkstatt/audio/spiel/`, dort `index.json` mit Tonumfang, Vorlauf, Stimmung, Quelle und Lizenz je Datei), auf 440 Hz gestimmt, Einsatz nach höchstens 3 Millisekunden, gleiche Lautheit. Dateinamen ohne Kreuz (`cis5`, `fis5`), Oktave dahinter.

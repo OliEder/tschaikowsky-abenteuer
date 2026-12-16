@@ -56,7 +56,7 @@ test('notenbild: fünf Linien, Köpfe, Hilfslinien, Stiele und Taktzahlen',()=>{
 });
 test('notenbild: Vorzeichen, Punkt und Fähnchen',()=>{
   const s=notenbild([['f#4',1],['bb4',3],['d5',2],['e5',2]],'3/4');
-  assert.ok(s.includes('♯')&&s.includes('♭'));
+  assert.ok(s.includes('data-vz="kreuz"')&&s.includes('data-vz="be"')); // gezeichnet (B9)
   assert.equal((s.match(/class="pk"/g)||[]).length,1);
   assert.equal((s.match(/class="fl"/g)||[]).length,1);
 });
@@ -150,9 +150,10 @@ test('notenbild: Taktzahlen stehen in der richtigen Reihenfolge, das aria-label 
   assert.ok(m&&+m[1]<+m[2],'Zähler liegt über dem Nenner');
 });
 test('notenbild: ♯ und ♭ stehen bei den richtigen Noten und nicht vertauscht',()=>{
-  assert.deepEqual(textInhalte(notenbild([['f#4',2],['bb4',2]],'4/4'),'vz'),['♯','♭']);
-  assert.deepEqual(textInhalte(notenbild([['bb4',2],['e4',2],['f#4',2]],'4/4'),'vz'),['♭','♯']);
-  assert.deepEqual(textInhalte(notenbild([['e4',2],['g4',2]],'4/4'),'vz'),[]);
+  const vz=svg=>[...svg.matchAll(/data-vz="(\w+)"/g)].map(m=>m[1]);
+  assert.deepEqual(vz(notenbild([['f#4',2],['bb4',2]],'4/4')),['kreuz','be']);
+  assert.deepEqual(vz(notenbild([['bb4',2],['e4',2],['f#4',2]],'4/4')),['be','kreuz']);
+  assert.deepEqual(vz(notenbild([['e4',2],['g4',2]],'4/4')),[]);
 });
 test('notenbild: ungültiger Takt wirft',()=>{
   for(const takt of[undefined,null,4,'','4','4abc/4','-4/4','4/4/4','4/','/4','100/4','4/100','4/4\n',' 4/4','a/b',['4/4']])
@@ -350,10 +351,12 @@ test('passtOptionen: aufgefüllt wird nur mit gehörten Stücken (gehoert), die 
   assert.ok(passtOptionen({passt:'a',optionen:['a']},MEL,LCG(4)).includes('b'));
 });
 
-test('passtOptionen: mit den Melodien des echten Katalogs drei Klänge, Marsch, Walzer und Zuckerfee (seit K20 hat das Klavier kein solches Rätsel mehr; die Art bleibt erlaubt)',()=>{
+test('passtOptionen: mit den Melodien des echten Katalogs drei bis vier Klänge, der gesuchte dabei (seit K20 hat das Klavier kein solches Rätsel mehr; die Art bleibt erlaubt)',()=>{
   const q={passt:'walzer',optionen:Object.keys(KAT.melodien)};
   const r=passtOptionen(q,KAT.melodien,LCG(6));
-  assert.deepEqual([...r].sort(),['marsch','walzer','zuckerfee']);
+  // seit K29 kennt der Katalog auch die Melodien von Akt 2: drei Klänge aus dem Katalog, der gesuchte ist dabei
+  assert.ok(r.length>=3&&r.length<=4,String(r.length));assert.equal(new Set(r).size,r.length); // PASST_MIN bis PASST_MAX
+  for(const m of r)assert.ok(KAT.melodien[m],m);
   assert.ok(r.includes(q.passt));
 });
 
@@ -522,9 +525,11 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
     assert.deepEqual(klangQuellen(null,'summen'),[]);
     assert.deepEqual(klangQuellen({klang:{klavier:'audio/a.mp3'},ausschnitt:'a'},'klavier'),['audio/a.mp3']); // keine doppelten Quellen
   });
-  test('klangQuellen: jede Melodie des Katalogs hat für summen und klavier mindestens einen Klang, der im Projekt liegt',()=>{
+  test('klangQuellen: jede Melodie des Katalogs mit Blatt hat für summen und klavier mindestens einen Klang, der im Projekt liegt',()=>{
     const fs=require('node:fs'),path=require('node:path');
-    for(const[id,m]of Object.entries(KATALOG.melodien))for(const f of['summen','klavier']){
+    const mitBlatt=Object.entries(KATALOG.melodien).filter(([,m])=>m.ohneBlatt!==true); // ohneBlatt (K30, etwa schneeflocken): nur als Vorspiel mit Einzeltönen
+    assert.ok(mitBlatt.length>=4);
+    for(const[id,m]of mitBlatt)for(const f of['summen','klavier']){
       const q=klangQuellen(m,f);assert.ok(q.length,id);
       assert.ok(q.some(x=>fs.existsSync(path.join(__dirname,'..',x))),id+' '+f+': keine Quelle vorhanden')}
   });
@@ -621,4 +626,42 @@ test('noteMidi, tonFuer, zielSchlaege, taktBewertung (A23)',()=>{
   assert.deepEqual(A.zielSchlaege([[1,0],[2,2]],'4/4',4),[0,1,2,3]);
   assert.deepEqual(A.zielSchlaege([[1,0],[2,1.5]],'3/4',3),[0,1.5]);
   assert.equal(A.taktBewertung(1.05,[0,1,2]).art,'genau');assert.equal(A.taktBewertung(1.2,[0,1,2]).art,'fast');assert.equal(A.taktBewertung(1.5,[0,1,2]).art,'nichts');
+});
+
+test('sichtbareKarte: nur die gemeldeten Stationen und die aktuelle, nur Wege zwischen ihnen; karteGeometrie läuft darauf (K29)',()=>{
+  const{sichtbareKarte}=require('../ansicht.js');
+  const ids=Object.keys(KARTE.stationen),[a,b]=KARTE.wege[0];
+  const k=sichtbareKarte(KARTE,[{id:b}],a);
+  assert.deepEqual(Object.keys(k.stationen).sort(),[a,b].sort());
+  assert.ok(k.wege.length>=1&&k.wege.every(([x,y])=>[a,b].includes(x)&&[a,b].includes(y)));
+  assert.equal(Object.keys(sichtbareKarte(KARTE,ids.map(id=>({id})),a).stationen).length,ids.length);
+  assert.equal(karteGeometrie(k,a).pins.length,2);
+  assert.equal(KARTE.stationen[a]===k.stationen[a],true); // die Daten bleiben unverändert
+});
+
+test('Violinschlüssel und Vorzeichen sind gezeichnet (B9): der Schlüssel ist ein Pfad, kein Text, seine Schnecke liegt um die g-Linie',()=>{
+  const svg=notenbild([['g4',2],['f#4',2],['bb4',2]],'3/4',null,{schluessel:true});
+  assert.ok(!/<text[^>]*class="sl"/.test(svg)&&!/𝄞|♯|♭/.test(svg));
+  const m=/<path class="sl" d="([^"]+)" transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)"/.exec(svg);assert.ok(m,'Pfad mit Lage');
+  const A=+m[4],y0=+m[3];
+  // die g-Linie ist die zweite Linie von unten: Linien liegen bei y(0..8), die g-Linie bei y(2) = unterste Linie minus ein Abstand
+  const linien=[...svg.matchAll(/<line class="ls"[^>]*y1="([-\d.]+)"/g)].map(x=>+x[1]).sort((a,b)=>b-a);
+  assert.equal(linien.length,5);assert.equal(y0,linien[1]);
+  // Schnecke: die ersten Punkte des Pfads umschließen y=0 (die g-Linie)
+  const z=m[1].match(/-?\d*\.?\d+/g).map(Number),ys=z.filter((_,i)=>i%2===1).slice(0,7);
+  assert.ok(Math.min(...ys)<0&&Math.max(...ys)>0,'Schnecke um die g-Linie');
+  // Ausdehnung: knapp unter der untersten (1) bis knapp über die oberste Linie (−3)
+  const alleY=z.filter((_,i)=>i%2===1);assert.ok(Math.max(...alleY)>1&&Math.max(...alleY)<2);assert.ok(Math.min(...alleY)<-3&&Math.min(...alleY)>-4);
+  assert.ok(A>0);
+  assert.equal((svg.match(/<path class="vz"/g)||[]).length,2);
+});
+
+test('spielInstrument: unter der id oder in einer Spielart, die gewünschte zuerst',()=>{
+  const{spielInstrument}=require('../ansicht.js');
+  const I={instrumente:{floete:{a:1},'kontrabass-gestrichen':{b:1},'kontrabass-gezupft':{c:1}}};
+  assert.deepEqual(spielInstrument(I,'floete','gezupft'),{a:1});
+  assert.deepEqual(spielInstrument(I,'kontrabass','gezupft'),{c:1});
+  assert.deepEqual(spielInstrument(I,'kontrabass','gestrichen'),{b:1});
+  assert.ok(spielInstrument(I,'kontrabass',null));
+  assert.equal(spielInstrument(I,'tuba','gezupft'),null);assert.equal(spielInstrument(null,'floete'),null);
 });

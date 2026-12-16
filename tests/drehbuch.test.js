@@ -95,3 +95,29 @@ test('„Texte der Bedienung“ liest ansicht.js, zählt nicht zu den Zeilen der
     assert.equal(e.zahlen.stellenDaten,E.zahlen.stellenDaten)}
   finally{fs.rmSync(tmp,{force:true})}
 });
+
+test('K29: Wohin-jetzt-Hinweise je Raum, Titel und Ausblick der Akte, Gesamtzahl der Blätter, später betretbare Stationen sind beschrieben',()=>{
+  const R=JSON.parse(JSON.stringify(DATEN.RAEUME)),r0=Object.keys(R)[0],KA=JSON.parse(JSON.stringify(DATEN.KARTE||{stationen:{}})),st=Object.keys(KA.stationen||{})[0];
+  R[r0].weiter=['P|Weiter eins im Test.','P|Weiter zwei im Test.','P|Weiter drei im Test.'];
+  if(st)Object.assign(KA.stationen[st],{braucht:['testflagge'],sperrgrund:'E|Station im Test noch zu.'});
+  const AKTE=[{akt:1,titel:'Testakt eins',ziel:()=>true,freigegeben:true,ausblick:['E|Ausblick im Test.']}];
+  const e=lauf({daten:{...DATEN,RAEUME:R,KARTE:KA,AKTE,BLAETTER_GESAMT:8},welt:WELT}),md=ausserhalb(e.md);
+  for(const s of['Weiter eins im Test.','Weiter drei im Test.','Ausblick im Test.','Testakt eins','8 Notenblätter',...(st?['Station im Test noch zu.']:[])])assert.ok(md.includes(s),s);
+  for(const w of[/\.weiter/,/ausblick/,/sperrgrund/,/BLAETTER_GESAMT/,/AKTE\[0\]\.titel/])assert.ok(!e.warnungen.some(x=>w.test(x)),String(w)+': '+e.warnungen.filter(x=>w.test(x)).join(' | '));
+  assert.equal(e.zahlen.stellenDrehbuch,e.zahlen.stellenDaten);
+});
+
+test('K30 und K32: Musik und Raumbilder je Zustand, versteckte Orte, Lage je Zustand, Melodie ohne Blatt, Frage mit immer; Akt der Räume aus den Daten',()=>{
+  const R=JSON.parse(JSON.stringify(DATEN.RAEUME)),ids=Object.keys(R),r0=R[ids[0]],o0=r0.orte.find(o=>o.art!=='ausgang')||r0.orte[0];
+  r0.musik='klavier';r0.bilder=[{wenn:['testbild'],bild:r0.bild}];o0.versteckt=true;o0.figurBei=[{wenn:['testlage'],x:20,y:80,bis:70}];
+  const g=Object.values(R).flatMap(r=>r.orte).find(o=>o.knoten);const n=Object.values(g.knoten).find(k=>Array.isArray(k.optionen)&&k.optionen.length);n.optionen[0].immer=true;
+  const KAT=JSON.parse(JSON.stringify(DATEN.KATALOG));const m=Object.keys(KAT.melodien)[0];KAT.melodien.testmel={name:'Testwalzer',fundort:'im Test',ohneBlatt:true,takt:'3/4',noten:[['c5',2]]};
+  // ein Raum hinter einer Tür mit akt_ende 1 gehört zu Akt 2
+  const tuerRaum=ids[0];R[tuerRaum].orte.push({id:'testtuer',art:'ausgang',x:5,y:90,cap:'Testtür',ziel:['testraum','ein'],akt_ende:1});
+  R.testraum={titel:'Testraum',orte:[{id:'zurueck',art:'ausgang',x:5,y:90,cap:'Zurück',ziel:[tuerRaum,ids[0]]}],eingaenge:{ein:[5,90]}};
+  const AKTE=[{akt:1,titel:'Eins',ziel:()=>true,freigegeben:true},{akt:2,titel:'Zwei',ziel:()=>true,freigegeben:false}];
+  const e=lauf({daten:{...DATEN,RAEUME:R,KATALOG:KAT,AKTE},welt:WELT}),md=ausserhalb(e.md);
+  for(const s of['nur ein Klavier','Anderes Raumbild','versteckt: kein Tippkreis','an einer anderen Stelle','bleibt immer stehen','Ohne Notenblatt','### Testraum (Akt 2)'])assert.ok(md.includes(s),s);
+  for(const w of[/musik/,/bilder/,/versteckt/,/figurBei/,/ohneBlatt/,/\.immer/])assert.ok(!e.warnungen.some(x=>w.test(x)),String(w)+': '+e.warnungen.filter(x=>w.test(x)).join(' | '));
+  assert.ok(!/undefined|\[object/.test(md));
+});

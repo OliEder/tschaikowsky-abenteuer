@@ -887,6 +887,8 @@ test('B14: Erzählt der Buchhändler die Geschichte (ab blatt2_suche), steht er 
 
 /* ---- K33b: Aufgabenbuch (B16) ---- */
 const aufg=(z,opt)=>WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,opt);
+/* die Regel der Freigabe hängt nicht am heutigen Stand: Ausschnitt, in dem nur Akt 1 freigegeben ist */
+const NUR_AKT1=AKTE.map(a=>({...a,freigegeben:a.akt===1})),aufg1=(z,opt)=>WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,NUR_AKT1,opt);
 test('B16: Vor der Anfangsszene steht nichts im Aufgabenbuch; danach der Auftrag und die Suche nach dem ersten Notenblatt (0 von 2), sonst nichts',()=>{
   const z=WELT.neu(RAEUME,START);assert.deepEqual(aufg(z).haupt,[]);
   for(const f of SZENE)z.flaggen[f]=true;
@@ -908,8 +910,9 @@ test('B16: Die alten offenen Fragen sind Aufgaben; der Katalog hat keine eigene 
   for(const e of KATALOG.aufgaben.haupt)if(e.text)assert.ok(!/\?$/.test(e.text)&&e.text.length<=90,e.id);
 });
 test('B16: Nicht freigegebene Akte tauchen nicht auf (Akt 2), mit entwurf:true schon',()=>{
-  const z=imAkt2();assert.ok(!aufg(z).haupt.some(a=>a.akt===2));assert.ok(aufg(z,{entwurf:true}).haupt.some(a=>a.id==='auftrag2'));
-  assert.deepEqual(Object.keys(aufg(z).neben.nussknacker.je),['1']);assert.deepEqual(Object.keys(aufg(z,{entwurf:true}).neben.nussknacker.je),['1','2']);
+  const z=imAkt2();assert.ok(!aufg1(z).haupt.some(a=>a.akt===2));assert.ok(aufg1(z,{entwurf:true}).haupt.some(a=>a.id==='auftrag2'));
+  assert.deepEqual(Object.keys(aufg1(z).neben.nussknacker.je),['1']);assert.deepEqual(Object.keys(aufg1(z,{entwurf:true}).neben.nussknacker.je),['1','2']);
+  assert.ok(aufg(z).haupt.some(a=>a.id==='auftrag2'),'Akt 2 ist seit 0.17.0-alpha freigegeben');
 });
 test('B16: Nebenaufgaben zählen je Akt, was es gibt und was gefunden ist: Nussknacker mit Fundort, Instrumente, gehörte Stücke (Namen erst, wenn bekannt)',()=>{
   const z=WELT.neu(RAEUME,START),n=aufg(z,{entwurf:true}).neben;
@@ -920,10 +923,11 @@ test('B16: Nebenaufgaben zählen je Akt, was es gibt und was gefunden ist: Nussk
   z.flaggen['kennt:marsch']=true;assert.equal(aufg(z).neben.stuecke.liste[0].name,'Marsch');
 });
 test('B16: Fortschritt: gewichteter Anteil (Haupt 0,7, je Nebenaufgabe 0,1), 0 am Anfang, wächst mit jeder Aufgabe',()=>{
-  const z=WELT.neu(RAEUME,START),a0=aufg(z).fortschritt;assert.deepEqual([a0.anteil,a0.haupt],[0,{erledigt:0,gesamt:10}]);
+  const z=WELT.neu(RAEUME,START),a0=aufg1(z).fortschritt;assert.deepEqual([a0.anteil,a0.haupt],[0,{erledigt:0,gesamt:10}]);
   assert.deepEqual(a0.gewichte,{haupt:0.7,nussknacker:0.1,instrumente:0.1,stuecke:0.1});
-  z.flaggen['nuss:markt']=true;assert.equal(aufg(z).fortschritt.anteil,Math.round(0.1/7*1000)/1000);
-  const y=nachBlatt1();assert.deepEqual(aufg(y).fortschritt.haupt,{erledigt:4,gesamt:10});assert.equal(aufg(y).fortschritt.anteil,0.28,'vier von zehn Hauptaufgaben, 0,7 mal 0,4');
+  z.flaggen['nuss:markt']=true;assert.equal(aufg1(z).fortschritt.anteil,Math.round(0.1/7*1000)/1000);
+  const y=nachBlatt1();assert.deepEqual(aufg1(y).fortschritt.haupt,{erledigt:4,gesamt:10});assert.equal(aufg1(y).fortschritt.anteil,0.28,'vier von zehn Hauptaufgaben, 0,7 mal 0,4');
+  assert.equal(aufg(WELT.neu(RAEUME,START)).fortschritt.haupt.gesamt,20,'mit Akt 2 (freigegeben) zwanzig Hauptaufgaben');
 });
 test('B16 im Suchlauf: jede Hauptaufgabe wird erledigt, und jede außer dem Auftrag ist erledigt, sobald das Ziel ihres Akts gilt',()=>{
   const von=z=>aufg(z,{entwurf:true}).haupt,alle=aufg(WELT.neu(RAEUME,START),{entwurf:true,alle:true}).haupt;

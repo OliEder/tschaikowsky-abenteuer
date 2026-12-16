@@ -6,7 +6,7 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 - Spielen: https://olieder.github.io/tschaikowsky-abenteuer/ (GitHub Pages, Branch `main`, Wurzelordner).
 - `data.js` – Inhalt: Kapitel `CH[]` mit Schritten, Instrumente `INSTR`, Tänze `STUECKE`, Fragen `QUIZ`. Koordinaten 160×100.
 - `app.js` – Ablauf, Rätsel, Spiele (`GAMES`), Seiten. `index.html` – Gerüst und CSS; die Version steht als `?v=` an den Skripten (siehe Versionsanzeige).
-- Versionsanzeige und Versionierung: Startseite (unten) und Info zeigen „Version <Version> vom <Datum>“. Die Version ist das `?v=` in `index.html` (an allen sieben Stellen gleich), das Datum steht in `<meta name="stand">`. **Semantische Versionierung seit dem 16.12.2026 (Entscheidung des Auftraggebers): `0.x.y`, bis alle vier Akte fertig sind, dann `1.0.0`.** Neues für die Spielenden (Blatt, Akt, Bedienung): mittlere Zahl hoch, letzte auf 0. Nur Korrekturen: letzte Zahl hoch. Die früheren Versionen 12 bis 15 gelten als 0.12.0 bis 0.15.0; die nächste ist 0.16.0. **Bei jeder Veröffentlichung Version und Datum setzen**; `tests/check.js` prüft Form, Gleichheit und Datum. Außerhalb von GitHub Pages (Testserver) hängt die Anzeige „· Entwicklungsstand (Port …)“ an. Testserver im WLAN, solange die Integrationssitzung läuft: Port 8100 liefert den Ordner `.worktrees/integration` (Stand der nächsten Version), Port 8002 den Ordner `.worktrees/ansicht` (neueste Darstellung, kann mitten im Umbau kurz kaputt sein); der Ordner von kern ist allein nicht spielbar. Offline-Paket: `tools/paket.js` nimmt `audio/vo`, `audio/instr`, `audio/nk`, `audio/stuecke`, `audio/spiel` und `img` ins Grundpaket.
+- Versionsanzeige und Versionierung: Startseite (unten) und Info zeigen „Version <Version> vom <Datum>“. Die Version ist das `?v=` in `index.html` (an allen sieben Stellen gleich), das Datum steht in `<meta name="stand">`. **Semantische Versionierung seit dem 16.12.2026 (Entscheidung des Auftraggebers): `0.x.y`, bis alle vier Akte fertig sind, dann `1.0.0`.** Neues für die Spielenden (Blatt, Akt, Bedienung): mittlere Zahl hoch, letzte auf 0. Nur Korrekturen: letzte Zahl hoch. **Vorabversionen** tragen den Zusatz `-alpha` (z. B. `0.17.0-alpha`): Etwas Neues ist veröffentlicht, aber noch nicht durchgeprüft (fehlender Durchspiel-Test, fehlende unabhängige Prüfung); ist es geprüft, erscheint dieselbe Zahl ohne Zusatz. Die früheren Versionen 12 bis 15 gelten als 0.12.0 bis 0.15.0; die nächste ist 0.16.0. **Bei jeder Veröffentlichung Version und Datum setzen und in `neuigkeiten.js` oben einen Eintrag schreiben** (neu, besser, bekannt; für Kinder und Eltern formuliert: Die Startseite zeigt ihn nach einem Update einmal als Karte, „Info“ zeigt alle; die Versionszeile führt dorthin), danach den Stand mit `git tag -a v<Version>` kennzeichnen und den Tag mit pushen; `tests/check.js` prüft Form, Gleichheit und Datum. Außerhalb von GitHub Pages (Testserver) hängt die Anzeige „· Entwicklungsstand (Port …)“ an. Testserver im WLAN, solange die Integrationssitzung läuft: Port 8100 liefert den Ordner `.worktrees/integration` (Stand der nächsten Version), Port 8002 den Ordner `.worktrees/ansicht` (neueste Darstellung, kann mitten im Umbau kurz kaputt sein); der Ordner von kern ist allein nicht spielbar. Offline-Paket: `tools/paket.js` nimmt `audio/vo`, `audio/instr`, `audio/nk`, `audio/stuecke`, `audio/spiel` und `img` ins Grundpaket.
 - `audio/vo/` eine Datei je Text, Name = Hash (`hash()` in app.js). `audio/instr/`, `audio/nk/` Ausschnitte. Binär, nicht lesen.
 - `img/` KI-erzeugte Hintergründe und Porträt, `harfe.svg`.
 - `img/fig/` Figuren (KI, Grün freigestellt), `CREDITS` am Ende von `data.js`.
@@ -21,7 +21,8 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 ## Text ändern
 Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzählerin „Susi“, Pip „Curiosity“, Tschaikowski „Professor“, Mäusekönig „Keen“ (nachträglich tiefer: `asetrate=44100*0.9,atempo=1.08`). Mehrere Sätze in einem Auftrag mit `<break time="2.0s" />` trennen und an den Pausen schneiden (ffmpeg `silencedetect`, -35 dB).
 
-## Stand der Spielwelt (16.12.2026, Version 15, künftig gezählt als 0.15.0)
+## Stand der Spielwelt (16.12.2026, Version 0.17.0-alpha: Akt 1 und Akt 2 freigegeben)
+**Akt 2 ist seit 0.17.0-alpha auf ausdrückliche Anweisung des Auftraggebers veröffentlicht, obwohl der Durchspiel-Test über den ganzen Akt (A24e) noch fehlt und die Darstellung nicht unabhängig geprüft ist: Die Testkinder sollen weiterkommen und Fehler finden. Offen danach: A24e, die Befunde unten, K33 in der Darstellung.** Der folgende Absatz beschreibt den Stand von Version 15:
 Akt 1 der überarbeiteten Spielwelt ist mit zwei Notenblättern spielbar („Neues Abenteuer (Prototyp)“ auf der Startseite): geführte Anfangsszene, Markt zuerst (Zehn-Uhr-Tor), Blatt 1 (Blumenwalzer) und Blatt 2 (Marsch, mit Bildkarten zum Ordnen), Tschaikowski als Anlaufstelle mit Rat, Notenpult für mehrere Blätter, Tasche und Hand, Notizbuch als Buch (dort nur Notenbild und Summen), mitlaufende Noten, Klänge an ihrem Ort (Drehorgel nur am Markt), die Flöte vom Drehorgelspieler, Ende von Akt 1 als eigene Szene, Steuerung mit der Tastatur am Rechner. Neu in Version 15: gefundene Instrumente spielen (A23). Enthalten: kern bis K27, ansicht bis A23, medien mit Bildkarten, Stücken und Einzeltönen (`audio/spiel/`, noch ungenutzt). Auf den Strängen fertig oder in Arbeit, aber noch nicht hier: kern K28 bis K30 (Akt 2 in Regeln und Texten, Auflagen der Prüfung, Ballettsaal und Orchestergraben), ansicht A23 (Instrumente spielen, Stopp-Knopf) und A24 (Darstellung von Akt 2); Akt 3 ist entworfen und freigegeben (`docs/superpowers/specs/2026-12-16-akt3-ablauf.md` auf `design/ueberarbeitung`). Unabhängig geprüft: kern bis K28 (Auflagen in K29 erledigt); ansicht A16 bis A22 wird geprüft, Befunde fließen in die nächste Version. Alle neuen Texte sind Entwürfe ohne Aufnahme (Räume `fertig:false`).
 **Veröffentlichen:** Der Auftraggeber hat am 16.12.2026 eine Dauerfreigabe gegeben: Jede Version, die Neues bietet und deren Qualitätstor grün ist (`npm test`, `npm run pruefe:paket`, `npm run pruefe:drehbuch:streng`, `npm run test:e2e`), wird von der Integrationssitzung veröffentlicht (`integration/prototyp` → `main` per Fast-Forward → `git push origin main`), danach die Seite prüfen.
 
@@ -29,7 +30,7 @@ Akt 1 der überarbeiteten Spielwelt ist mit zwei Notenblättern spielbar („Neu
 Rangfolge: Zuerst die Akte spielbar machen; Stufe 1 sofort, Stufe 2 in die nächste Version neben dem Akt, Stufe 3 gesammelt. Entscheidungen und Regeln dazu: `docs/entscheidungen.md`. Erledigtes hier abhaken und die Version nennen.
 **Stufe 1 (sachlich falsch oder blockiert):**
 - [ ] B9 Der Violinschlüssel sitzt im Notenbild falsch (er kommt als Schriftzeichen des Geräts): als eigene Zeichnung setzen, die Schnecke um die g-Linie. *ansicht*
-- [ ] B13 Die Erzählerin sagt in der Anfangsszene „etwas kleines Graues“, Pip ist braun. *kern*
+- [ ] B13 Die Erzählerin sagt in der Anfangsszene „etwas kleines Graues“, Pip ist braun. *kern: erledigt in K32 (9c152a4), noch nicht veröffentlicht*
 **Stufe 2 (stört die Kinder):**
 - [ ] B8 Versteckte Orte (Nussknacker) dürfen nie angezeigt werden: nicht beim Laufen mit der Tastatur, nicht mit dem Auge („Tippstellen zeigen“). Beim Laufen mit den Pfeiltasten keine Tippstellen einblenden. *ansicht, Kennzeichen aus kern*
 - [ ] B4 Schon gestellte Fragen nicht noch einmal anbieten; nur wenn sonst nichts zu fragen wäre, bleibt eine Frage der Form halber. *kern*
@@ -37,16 +38,29 @@ Rangfolge: Zuerst die Akte spielbar machen; Stufe 1 sofort, Stufe 2 in die näch
 - [ ] B5 In jeder Sprechblase das Bild des Sprechers; bei der Auswahl der Antworten und danach ist der Angesprochene zu sehen, nicht das Kind. *ansicht*
 - [ ] B6 Die gewählte Antwort nicht noch einmal als Text zeigen, wenn die Auswahl schon klar zu sehen war. *ansicht*
 - [ ] B7 Pip springt und läuft zum Teil rückwärts (z. B. nach einer Tür links): Das Kind geht immer an Pip vorbei, Pip läuft hinterher. *ansicht*
-- [ ] B1 Instrumente in die Tasche statt ins Notizbuch (kleine Instrumente als Gegenstände, in die Hand nehmen und spielen; große bleiben an ihrem Ort). *Entwurf, kern, ansicht*
+- [ ] B17 Der Bühnenbauer ist beim Vorspielen mit dem Kontrabass zu sehen (`img/fig/buehnenbauer-bass.webp` liegt auf `strang/medien`): Figur je Zustand bzw. während des Vorspiels. *kern (Datenform), ansicht*
+- [ ] B15 Gefundene Nussknacker verschwinden vom Fundort; kein grüner Haken dort. *kern, ansicht*
+- [ ] B16 Die Seite „Fragen“ im Notizbuch wird ein Aufgabenbuch (bekannte und erledigte Aufgaben, abgehakt; Nebenaufgaben mit den gefundenen Nussknackern). Offen beim Auftraggeber: Zahlen je Nebenaufgabe oder nur ein Gesamtfortschritt. *Entwurf, kern, ansicht*
+- [ ] B1 Instrumente in die Tasche statt ins Notizbuch (kleine Instrumente als Gegenstände, in die Hand nehmen und spielen; große bleiben an ihrem Ort, der Kontrabass im Orchestergraben; im Notizbuch nur noch Instrumentenkunde). Vom Auftraggeber bestätigt am 16.12.2026. *kern, ansicht*
 **Stufe 3 (Rundschleifen):**
 - [ ] B14 Buchladen, zweiter Besuch („Wie geht die Geschichte?“): Der Buchhändler steht hinter dem Tresen. *kern, ansicht*
-- [ ] B11 Das lose Plakat: am Markt erkennbar (abstehende Ecke); eigene Nahansicht, in der man es mit der Hand einrollt und in die Tasche steckt, dabei fällt der Notenfetzen heraus, Pip hebt ihn auf; danach ist die Plakatwand leer. Das Plakat bleibt ansehbar (Hinweis: vom Komponisten von Schwanensee und Dornröschen) und kann später gebraucht werden (jemandem geben oder ein neues aufhängen). *Entwurf, medien (zwei bis drei Bilder), kern, ansicht*
+- [ ] B11 Das lose Plakat (hängt vor dem Theater): erkennbar (abstehende Ecke); eigene Nahansicht, in der man es mit der Hand einrollt und in die Tasche steckt, dabei fällt der Notenfetzen heraus, Pip hebt ihn auf; danach ist die Plakatwand leer. Das Plakat bleibt ansehbar (Hinweis: vom Komponisten von Schwanensee und Dornröschen) und kann später gebraucht werden (jemandem geben oder ein neues aufhängen). *Entwurf, medien (zwei bis drei Bilder), kern, ansicht*
 - [ ] B2 Icon und Hintergrund für die Tasche (Ledertasche wie die Umhängetasche der Spielfigur). *medien, ansicht*
 - [ ] B3 Schöneres Icon und passender Hintergrund für das Notizbuch. *medien, ansicht*
 - [ ] B10 Emojis sind nur Platzhalter; die Liste der noch zu ersetzenden Icons führt *ansicht* hier:
 
 ### Icons, die noch Emojis sind
-(Liste folgt vom Strang ansicht: jedes Emoji der Bedienung mit Ort und gewünschtem Motiv.)
+Stand 16.12.2026 (Strang ansicht, 4bb94de). Motive: im Stil der Raumbilder, ohne Schrift; fertig sind bisher `img/ui/tasche-icon.webp`, `tasche.webp`, `notizbuch-icon.webp` (noch nicht eingebaut). Ersetztes hier streichen.
+- **Tippkreise im Raum:** 🔍 ansehen, ✨ Gegenstand, 💬 Figur und Gespräch, 🎵 Hören, ❓ Rätsel, 🚪 Tür, ⬅️ Weg, 🗺️ Karte.
+- **Leiste:** 🎒 Tasche (Bild liegt vor), ✋ Hand, ❔ unbekannter Gegenstand in der Hand, 📒 Notizbuch (Bild liegt vor).
+- **Kopfleiste:** 👁 Tippstellen, 🔁 Vorlesen, 🔇/🔊 Ton, ⏸ Anhalten, ⛶ Vollbild, ← Zurück, ⏹ Stopp.
+- **Knöpfe:** ⏭ Weiter, ✕ Schließen, ↩ Zurück, ➜ Weiter am Pult, ✔ Prüfen, ✅/✓ Haken.
+- **Notizbuch:** 📖 Gelernt, 🎵 Melodien, 🎻 Instrumente, 📜 Notenblätter, 💡 Tipp, 📝 Notiert.
+- **Gegenstand und Pult:** 🧩 Zusammensetzen, 🎶 Ich summe es, 🔊 Anhören, ♪ am Pult.
+- **Spielen:** 🎼 Spielen, 🥁 Mittippen, 👆 Nächste Note bzw. Im Takt tippen, 🎹 Selbst spielen, 🔄 Im Takt drehen.
+- **Stadtplan und Aktende:** 📍 hier, 🔒 gesperrt, 🎭 Aktende, 🥜 Nussknacker-Zähler, 🖼️ Bilder ordnen, 🧭 Startkarte.
+- **Sprecher in `WHO` (`data.js`, bisherige Reise und Namensschilder):** 📖 🐭 👑 📚 🎶 🎼 🍬 🔨 🩰: durch die Porträts der Figuren ersetzen (Befund B5).
+- **Noten:** Violinschlüssel, ♯ und ♭ werden mit B9 zu eigenen Zeichnungen.
 
 ## Erledigt
 - Geschichte mit Schlüsselrätseln, Vertonung, sieben Minispiele, Orchesterkunde mit Klang, Üben-Bereich.
