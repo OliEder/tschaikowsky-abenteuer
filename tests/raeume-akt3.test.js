@@ -1,6 +1,6 @@
 /* Raum-Tests: Akt 3 (K31, Entwurf docs/superpowers/specs/2026-12-16-akt3-ablauf.md). Der Hauptlauf hält am Ende von Akt 2; Akt 3 hat einen eigenen Suchlauf ab einem Stand am Ende von Akt 2. */
 const{test,assert,PRUEFUNG,WELT,RAEUME,KOMBI,KATALOG,KARTE,LEER,AKTE,extra,hauptAlle,irgendwo,da,alleOrte,AKT1,AKT2,AKT3,AKT3_ALT,akt3Ort,ort,zeilen,knoten,MASSSTAB}=require('./raeume-hilfen.js');
-const{nieZugleich}=require("./raeume-hilfen.js");
+const{nieZugleich,AKT3_MELODIEN,fs,path}=require("./raeume-hilfen.js");
 const{ZIEL_AKT3}=require('../raeume.js');
 
 /* Stand am Ende von Akt 2 aus dem Hauptlauf; Suchlauf von Akt 3 ab diesem Stand */
@@ -55,10 +55,10 @@ test("Auftakt von Akt 3: Der Pianist spielt am Klavier den Trepak (Probe), Iwano
   assert.equal(WELT.eintritt(z,RAEUME),null);assert.equal(WELT.ausloesen(z,RAEUME,'korrepetitor',null).art,'pause','zwischen den Proben blättert der Pianist in den Noten');
   assert.match(zeilen(ort('ballettsaal','iwanow_auftakt')),/fehlen mir die Noten/);assert.match(KATALOG.wissen.taenze_laender.text,/ausgedacht/,'die Länder sind Tschaikowskis Fantasie');
 });
-test('Hören-Orte von Akt 3: jeder Tanz an seinem Ort und von einem Menschen gespielt, mit Namen; die Melodien sind vorläufig, bis die Klangwerkstatt liefert',()=>{
+test('Hören-Orte von Akt 3: jeder Tanz an seinem Ort und von einem Menschen gespielt, mit Namen; die Klangwerkstatt hat geliefert, keine Melodie ist mehr vorläufig',()=>{
   const soll={'teestube.spieluhr':['chinesisch','floete-pizzicato'],'kaffeehaus.musiker':['arabisch','klarinette'],'hafen.matrose':['spanisch','hafen'],'markt.drehorgel_trepak':['trepak','drehorgel'],'ballettsaal.korrepetitor':['trepak','klavier']};
   for(const[k,[m,f]]of Object.entries(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);assert.equal(o.art,'hoeren',k);assert.deepEqual([o.melodie,o.fassung],[m,f],k);assert.equal(o.nennt,true,k);assert.equal(o.probe===undefined,k!=='ballettsaal.korrepetitor',k)}
-  for(const m of['chinesisch','arabisch','spanisch','trepak'])assert.equal(KATALOG.melodien[m].vorlaeufig,true,m);
+  for(const[m,f]of[['chinesisch','floete-pizzicato'],['arabisch','klarinette'],['spanisch','hafen'],['trepak','drehorgel']]){assert.equal(KATALOG.melodien[m].vorlaeufig,undefined,m);assert.equal(KATALOG.melodien[m].gehoertAls,f,m)}
   assert.equal(KATALOG.melodien.spanisch.ohneBlatt,true,'der Spanische Tanz bekommt kein Blatt');
   assert.deepEqual(ort('markt','drehorgel_trepak').zeige,{wenn:['auftrag3']});assert.deepEqual(ort('markt','drehorgel').zeige,{nicht:['auftrag3']},'die Drehorgel hat eine neue Walze');
 });
@@ -129,22 +129,33 @@ test('Blatt 5 ohne Freigabe von Akt 3: Teestube, Tafel und Pult 5 gibt es nicht;
   assert.equal(WELT.sichtbar(z,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),false,'mit auftrag3 weicht es; auftrag3 setzt nur Iwanow, und den gibt es ohne Freigabe nicht');
   const y=endeAkt2();WELT.freigabe(y,AKTE);assert.equal(WELT.sichtbar(y,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),true);
 });
-test('Blatt 5: der Chinesische Tanz hat Noten (vier Takte, Achtel, 4/4); Stück A fragt mit der Spieluhr, Stück B ordnet vier Tänze vier Ländern zu; keine Hörfrage mit Takt-Mittippen vorerst',()=>{
-  const m=KATALOG.melodien.chinesisch;assert.equal(m.takt,'4/4');assert.equal(m.noten.reduce((a,n)=>a+n[1],0),32);assert.equal(m.vorlaeufig,true);
+test('Blatt 5: der Chinesische Tanz hat Noten (sieben Töne, vier Takte in doppelten Notenwerten als 2/2); Stück A fragt mit der Flötenfassung, Stück B ordnet vier Tänze vier Ländern zu; keine Hörfrage mit Takt-Mittippen vorerst',()=>{
+  const m=KATALOG.melodien.chinesisch;assert.equal(m.takt,'2/2');assert.equal(m.noten.length,7,'wie melodie in zeiten.json');assert.equal(m.noten.reduce((a,n)=>a+n[1],0),32);assert.equal(m.vorlaeufig,undefined);
   assert.deepEqual(ort('teestube','teekarte').raetsel.klaenge,[{melodie:'chinesisch',fassung:'floete-pizzicato'}]);
   const q=ort('ballettsaal','tafel').raetsel;assert.equal(q.paare.length,4);assert.deepEqual(q.paare.map(p=>p.passt).sort(),q.antworten.map(a=>a.id).sort());
   assert.deepEqual(ort('ballettsaal','tafel').braucht.sort(),['kennt:arabisch','kennt:chinesisch','kennt:spanisch','kennt:trepak'],'nur, was das Kind gehört und benannt bekam');
   const k=KOMBI.find(x=>x.id==='b5');assert.equal(k.melodie,'chinesisch');assert.deepEqual(k.stuecke.map(s=>s.takte),[[1,1],[2,3],[4,4]]);
 });
 
-/* ---- Klangdateien der Klangwerkstatt für Akt 3: die Namen im Katalog sind die der Lieferung (die Dateien selbst liegen noch nicht im Projekt, die Melodien bleiben vorläufig) ---- */
-test('Katalog Akt 3: klang nennt die Dateien der Lieferung (Fassung und Takte im Namen); jeder Hören-Ort spielt eine Fassung aus klang',()=>{
+/* ---- Klangdateien der Klangwerkstatt für Akt 3 (Abgabe vom 16.12.2026, auf strang/medien) ---- */
+test('Katalog Akt 3: klang nennt die gelieferten Dateien (Fassung und Takte im Namen), alle liegen im Projekt; Ausschnitt ist die gehörte Fassung, summen die Summen-Fassung; jeder Hören-Ort spielt eine Fassung aus klang',()=>{
   const d=(m,f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3',K=KATALOG.melodien;
   assert.deepEqual(K.chinesisch.klang,{'floete-pizzicato':d('chinesisch','floete-pizzicato','1-16'),klavier:d('chinesisch','klavier','1-16'),orchester:d('chinesisch','orchester','1-16'),summen:d('chinesisch','summen','2-16')});
   assert.deepEqual(K.trepak.klang,{drehorgel:d('trepak','drehorgel','1-48'),klavier:d('trepak','klavier','1-48'),orchester:d('trepak','orchester','1-48'),summen:d('trepak','summen','1-48')});
-  assert.deepEqual(Object.keys(K.arabisch.klang).sort(),['celesta','klarinette','klavier','orchester','spieluhr','summen']);assert.equal(K.arabisch.klang.klarinette,d('arabisch','klarinette','5-32'));
-  for(const[rid,id]of[['teestube','spieluhr'],['kaffeehaus','musiker'],['markt','drehorgel_trepak'],['ballettsaal','korrepetitor']]){const o=ort(rid,id);assert.ok(K[o.melodie].klang[o.fassung],rid+'.'+id+': '+o.fassung)}
-  assert.equal(K.spanisch.klang,undefined,'für den Spanischen Tanz stehen die Takte der Dateien (hafen, klavier) noch nicht fest');
+  assert.deepEqual(K.arabisch.klang,{klavier:d('arabisch','klavier','5-32'),orchester:d('arabisch','orchester','5-32'),summen:d('arabisch','summen','5-32'),klarinette:d('arabisch','klarinette','5-32')});
+  assert.deepEqual(K.spanisch.klang,{hafen:d('spanisch','hafen','1-28'),klavier:d('spanisch','klavier','1-28')});
+  for(const m of AKT3_MELODIEN){for(const f of Object.values(K[m].klang))da(f);assert.equal('audio/'+K[m].ausschnitt+'.mp3',K[m].klang[K[m].gehoertAls],m);
+    if(m!=='spanisch')assert.equal('audio/'+K[m].summen+'.mp3',K[m].klang.summen,m);else assert.equal(K[m].summen,undefined,'kein Summen')}
+  for(const[rid,id]of[['teestube','spieluhr'],['kaffeehaus','musiker'],['hafen','matrose'],['markt','drehorgel_trepak'],['ballettsaal','korrepetitor']]){const o=ort(rid,id);assert.ok(K[o.melodie].klang[o.fassung],rid+'.'+id+': '+o.fassung)}
+  assert.equal(KATALOG.melodien.spanisch.ohneBlatt,true);
+});
+test('Katalog Akt 3: Note i der Melodie gehört zum Eintrag melodie[i] in zeiten.json jeder Klangdatei (mitlaufende Marke, Mittippen); die Töne stimmen mit der Tonhöhe der Fassung überein (bis auf Oktaven)',()=>{
+  const Z=JSON.parse(fs.readFileSync(path.join(__dirname,'../audio/stuecke/zeiten.json'),'utf8')).dateien,K=KATALOG.melodien;
+  const midi=t=>{const[,n,v,o]=t.match(/^([a-g])([#b]?)(\d)$/),b={c:0,d:2,e:4,f:5,g:7,a:9,b:11}[n];return(+o+1)*12+b+(v==='#'?1:v==='b'?-1:0)};
+  for(const m of AKT3_MELODIEN)for(const[f,pfad]of Object.entries(K[m].klang)){const e=Z[pfad.slice('audio/stuecke/'.length)];assert.ok(e,pfad+' fehlt in zeiten.json');
+    if(f==='summen'||!e.melodie)continue;
+    assert.ok(e.melodie.length>=K[m].noten.length,pfad+': melodie hat '+e.melodie.length+' Einträge, die Noten '+K[m].noten.length);
+    K[m].noten.forEach((n,i)=>assert.equal(Math.abs(midi(n[0])-e.melodie[i].midi)%12,0,pfad+': Note '+(i+1)+' '+n[0]+' gegen midi '+e.melodie[i].midi))}
 });
 
 /* ---- K31c: Kolja fällt aus, drei Ersatzkinder (Entscheidung 3: das zuletzt besuchte trifft den Takt) ---- */

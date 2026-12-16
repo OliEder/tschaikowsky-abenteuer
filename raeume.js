@@ -223,7 +223,10 @@ const RAEUME={
      walzer:['T|Wunderbar! Eins, zwei, drei, eins, zwei, drei: Da möchte man sich gleich im Kreis drehen.'],
      zuckerfee:['T|Wie zart das klingt! Ganz leise und geheimnisvoll, wie ein Glitzern in der Nacht.'],
      ouverture:['T|Schnell und leicht, ganz ohne tiefe Töne. So wirbelt der Schnee!'],
-     rohrfloeten:['T|Wie das hüpft! Hell und leicht, wie drei kleine Flöten.']},reaktionen:[
+     rohrfloeten:['T|Wie das hüpft! Hell und leicht, wie drei kleine Flöten.'],
+     trepak:['T|Das ist der Trepak! Schnell und wild, so tanzen die Russen.'],
+     chinesisch:['T|Hoch und hüpfend, und unten tupfen die Fagotte immer dasselbe Muster. Der Tee tanzt!'],
+     arabisch:['T|Langsam und geheimnisvoll, fast wie ein Schlaflied. So duftet der Kaffee.']},reaktionen:[
      {id:'rohr',wenn:['blatt4_benannt','kennt:rohrfloeten'],immer:true,spielt:'rohrfloeten',lines:['T|Noch einmal der Tanz der Rohrflöten? Gern!']},
      {id:'ouv',wenn:['blatt3_benannt','kennt:ouverture'],immer:true,spielt:'ouverture',lines:['T|Noch einmal die Ouvertüre? Gern!']},
      {id:'marsch',wenn:['blatt2_benannt','kennt:marsch'],immer:true,spielt:'marsch',lines:['T|Noch einmal den Marsch? Gern!']},
@@ -700,7 +703,8 @@ const RAEUME={
     reaktionen:[{id:'da',lines:['E|Rechts bei den anderen Bässen lehnt jetzt der Kontrabass des Bühnenbauers.','P|Tipp ihn an, dann kannst du auf ihm spielen.']}],
     sonst:[['E|Der Kontrabass ist größer als du.'],['E|Seine dicken Saiten brummen leise.']],
     spielsaetze:{walzer:['P|Ein Walzer, ganz tief gebrummt!'],marsch:['P|Ein Marsch für Riesen!'],zuckerfee:['P|Die Zuckerfee, aber ganz tief. Lustig!'],
-     ouverture:['P|Die Ouvertüre klingt jetzt wie ein Bär.'],rohrfloeten:['P|Rohrflöten auf dem Kontrabass? Das brummt!']}},
+     ouverture:['P|Die Ouvertüre klingt jetzt wie ein Bär.'],rohrfloeten:['P|Rohrflöten auf dem Kontrabass? Das brummt!'],
+     trepak:['P|Der Trepak auf dem Kontrabass? Da stolpert der Bär!'],chinesisch:['P|Der Chinesische Tanz, ganz tief. Wie ein hüpfender Bär!'],arabisch:['P|Der Arabische Tanz klingt auf dem Kontrabass wie ein Brummen im Schlaf.']}},
    nuss(150,30,{art:'instrument',id:'kleinetrommel'},['E|Neben den Pauken steht ein winziger Nussknacker mit einer kleinen Trommel. Er schenkt sie dir.','P|Sie steckt jetzt in deiner Tasche. Und jetzt weiter mit den Notenblättern!'])]},
 
  suesswaren_aussen:{titel:'Vor dem Süßwarengeschäft',bild:'img/szenen/aussen-suesswaren.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Süßwarenladen weiter, draußen vor der Tür.','Lass uns vor den Süßwarenladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.15,snow:18,
@@ -1060,7 +1064,7 @@ const GEGENSTAENDE={
  blatt4_a:{name:'Notenstück hinter der Kulisse',e:'📄',ansehen:['E|Ein Notenstück mit einem Klecks Leim. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
  blatt4_b:{name:'Notenstück aus dem Notenstapel',e:'📃',ansehen:['E|Ein Notenstück aus dem Stapel des Dirigenten. An beiden Seiten ist es abgerissen.']},
  blatt4_c:{name:'Notenstück aus der Marzipanschachtel',e:'📄',ansehen:['E|Ein Notenstück, ein bisschen klebrig. Am Ende steht ein dicker Doppelstrich.']},
- blatt5_a:{name:'Notenstück aus der Teekarte',e:'📄',ansehen:['E|Ein Notenstück aus der Teekarte. Vorn steht ein Schlüssel, daneben eine Vier über einer Vier.']},
+ blatt5_a:{name:'Notenstück aus der Teekarte',e:'📄',ansehen:['E|Ein Notenstück aus der Teekarte. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
  blatt5_b:{name:'Notenstück von der Tanztafel',e:'📃',ansehen:['E|Ein Notenstück, hinter der Tafel mit den Tänzen eingeklemmt. An beiden Seiten ist es abgerissen.']},
  blatt5_c:{name:'Notenstück aus dem Schuhbeutel',e:'📄',ansehen:['E|Ein Notenstück, zerknittert vom Beutel. Am Ende steht ein dicker Doppelstrich.']},
  notenblatt5:{name:'Fünftes Notenblatt',e:'📜',ansehen:['E|Das fünfte Notenblatt, aus drei Stücken zusammengesetzt.','P|Schon das fünfte! Es fehlen nur noch drei.'],summen:{wenn:['tsch_blatt5']}},
@@ -1164,22 +1168,28 @@ const KATALOG={
    noten:[['bb4',2],['eb5',2],['c5',1],['g5',1],['f5',1],['bb4',1],['eb5',1],['d5',1],['c5',1],['bb4',1],['d5',2],['c5',2],['bb4',2],['eb5',2],['c5',1],['g5',1],['f5',1],['bb5',1],['g5',1],['f5',1],['eb5',1],['d5',1],['c5',1],['d5',1],['bb4',2]],aehnlich:[]},
   /* Tanz der Rohrflöten: Vorschlag der Klangwerkstatt (Flöten-Oberstimme), davon die Takte 3–6 der Partitur; wie bei der Zuckerfee mit doppelten Notenwerten als 2/2
      und eine Oktave tiefer notiert, als es klingt (so bleibt das Notenbild bis c6, und Glockenspiel und Kontrabass liegen in ihrem Umfang). Gehört nur bei der Probe. */
-  /* Akt 3: Ausschnitte und Noten kommen von der Klangwerkstatt; bis die Klänge im Projekt liegen, sind die Melodien vorläufig.
-     Trepak (Blatt 7 in Akt 4) hat einen Vorschlag der Klangwerkstatt, der Chinesische Tanz (Blatt 5) auch; beide noch ohne Pausen und ohne Klänge im Projekt.
-     Arabischer Tanz (Blatt 6): Aufnahme ungeklärt. ausschnitt 'nk/…' ist der alte Klang aus der Reise (audio/nk, Rückfall der Ansicht), bis die Klänge der Klangwerkstatt im Projekt liegen. Der Spanische Tanz bekommt kein Blatt. */
-  /* Klangdateien (so liefert sie die Klangwerkstatt; sie liegen noch nicht im Projekt, darum bleiben die Melodien vorläufig und der Ausschnitt 'nk/…' der Rückfall):
-     trepak drehorgel, klavier, orchester, summen (alle Takte 1–48); chinesisch floete-pizzicato (Ortsfassung der Teestube), klavier, orchester (1–16), summen (2–16);
-     arabisch klavier, orchester, summen, spieluhr, celesta, klarinette (5–32); spanisch hafen (Trompete, gezupfte Begleitung, Kastagnetten) und klavier (Takte noch offen).
-     Sobald die Dateien liegen: vorlaeufig weg, gehoert({…gehoertAls,summen}) wie bei den Stücken von Akt 1 und 2. */
-  trepak:{name:'Trepak',fundort:'vom Weihnachtsmarkt',vorlaeufig:true,ausschnitt:'nk/trepak',klang:klang('trepak',{drehorgel:'1-48',klavier:'1-48',orchester:'1-48',summen:'1-48'}),aehnlich:[]},
-  /* Chinesischer Tanz (Blatt 5): Vorschlag der Klangwerkstatt (klang/stuecke/chinesisch.json, B-Dur, Flöte 1, die zweitaktige Melodie der Takte 3–4, die im Stück
-     viermal kommt; hier zweimal hintereinander, vier Takte wie Blatt 2). Auftaktlauf (Septole) und Quintolen-Abgang weggelassen, die Pause nach dem g dem Ton zugeschlagen
-     (das Notenbild kennt noch keine Pausen), eine Oktave tiefer notiert als der Vorschlag (b4 bis b5). Einheit Achtel, 4/4. Klänge fehlen noch: vorlaeufig bleibt,
-     ausschnitt ist der alte Klang aus der Reise. */
-  chinesisch:{name:'Chinesischer Tanz',fundort:'aus der Teestube',vorlaeufig:true,ausschnitt:'nk/chinesisch',klang:klang('chinesisch',{'floete-pizzicato':'1-16',klavier:'1-16',orchester:'1-16',summen:'2-16'}),takt:'4/4',
-   noten:[['bb5',2],['a5',1],['g5',1],['f5',4],['g5',2],['f5',4],['bb4',2],['bb5',2],['a5',1],['g5',1],['f5',4],['g5',2],['f5',4],['bb4',2]],aehnlich:['rohrfloeten']},
-  arabisch:{name:'Arabischer Tanz',fundort:'aus dem Kaffeehaus',vorlaeufig:true,ausschnitt:'nk/arabisch',klang:klang('arabisch',{klavier:'5-32',orchester:'5-32',summen:'5-32',spieluhr:'5-32',celesta:'5-32',klarinette:'5-32'}),aehnlich:[]},
-  spanisch:{name:'Spanischer Tanz',fundort:'vom Hafen',vorlaeufig:true,ohneBlatt:true,aehnlich:[]},
+  /* Akt 3: Noten und Klänge der Klangwerkstatt (Abgabe Akt 3, Dateien unter audio/stuecke/<melodie>/, Zeiten in zeiten.json). Alle Töne klingend, keine Pausen (der Note davor
+     zugeschlagen); Note i gehört zum Eintrag melodie[i] jeder Datei in zeiten.json (Mittippen, mitlaufende Marke).
+     Chinesischer Tanz (Blatt 5): Flöte 1, Takte 3–4 (B-Dur, im Stück 4/4), sieben Töne, in doppelten Notenwerten als 2/2 notiert (wie die Zuckerfee; so füllen sie vier Takte und tragen drei Stücke von Blatt 5; die betonten Zählzeiten 1 und 3 sind die Taktanfänge): nur der erste Durchgang hat Zeiten (die Melodie kommt im Stück viermal; eine zweite Hälfte
+     hätte keine mitlaufende Marke). Auftaktlauf (Septole) und Quintolen-Abgang weggelassen, die Pause nach dem g dem Ton zugeschlagen; die ersten sechs Töne stehen eine Oktave tiefer
+     (bb5 bis f5), damit das Notenbild bis c6 reicht. Ortsfassung der Teestube ist floete-pizzicato (Flöte mit gezupften Streichern, keine Spieluhr-Fassung).
+     Arabischer Tanz (Blatt 6): Violinen I, Takte 14–21 der Suite (g-Moll, 3/4 in doppelten Notenwerten statt 3/8), 14 Töne; das g4 ist über die Takte 19–21 gebunden (die Katalogdauer kennt höchstens 8, darum ist es auf 8 gekürzt: sieben Takte statt acht). Gehört beim Musiker mit der Klarinette.
+     Trepak (Blatt 7 in Akt 4, hier nur Hören-Ort): Violinen I, Takte 1–2 (G-Dur, 2/2 in doppelten Notenwerten statt 2/4 mit Sechzehnteln), 9 Töne; die Walze der Drehorgel spielt ihn, der Pianist am Klavier.
+     Spanischer Tanz (Schokolade, kein Blatt): Thema, Klavierauszug Tanejew S. 112, Takte 5–8 (Es-Dur, 3/4, 13 Töne); im Stück setzt das Thema erst in Takt 5 des Ausschnitts ein (Takte 1–4 der Fassungen:
+     Begleitung, Melodie in zeiten.json ab etwa 4,5 s). Das erste f5 trägt die Pause des Auftakts (der Takt ist sonst nicht voll). hafen = Trompete, gezupfte Begleitung, Kastagnetten (der Matrose hat im Bild eine Gitarre);
+     klavier für den Ballettsaal. Kein Summen. */
+  trepak:gehoert({name:'Trepak',fundort:'vom Weihnachtsmarkt',gehoertAls:'drehorgel',summen:'stuecke/trepak/trepak-summen-1-48',
+   klang:klang('trepak',{drehorgel:'1-48',klavier:'1-48',orchester:'1-48',summen:'1-48'}),takt:'2/2',
+   noten:[['g5',2],['g5',1],['f#5',1],['g5',2],['g5',2],['e5',2],['d5',2],['c5',2],['e5',2]],aehnlich:[]}),
+  chinesisch:gehoert({name:'Chinesischer Tanz',fundort:'aus der Teestube',gehoertAls:'floete-pizzicato',summen:'stuecke/chinesisch/chinesisch-summen-2-16',
+   klang:klang('chinesisch',{'floete-pizzicato':'1-16',klavier:'1-16',orchester:'1-16',summen:'2-16'}),takt:'2/2',
+   noten:[['bb5',4],['a5',2],['g5',2],['f5',8],['g5',4],['f5',8],['bb4',4]],aehnlich:['rohrfloeten']}),
+  arabisch:gehoert({name:'Arabischer Tanz',fundort:'aus dem Kaffeehaus',gehoertAls:'klarinette',summen:'stuecke/arabisch/arabisch-summen-5-32',
+   klang:klang('arabisch',{klavier:'5-32',orchester:'5-32',summen:'5-32',klarinette:'5-32'}),takt:'3/4',
+   noten:[['bb4',4],['c5',2],['d5',2],['d5',4],['d5',3],['c5',1],['d5',2],['c5',2],['bb4',4],['c5',4],['d5',2],['bb4',2],['a4',2],['g4',8]],aehnlich:[]}),
+  spanisch:gehoert({name:'Spanischer Tanz',fundort:'vom Hafen',gehoertAls:'hafen',ohneBlatt:true,
+   klang:klang('spanisch',{hafen:'1-28',klavier:'1-28'}),takt:'3/4',
+   noten:[['f5',8],['eb5',1],['d5',1],['c#5',1],['d5',1],['eb5',2],['g5',3],['eb5',1],['bb4',2],['g4',1],['g4',1],['g4',1],['bb4',1]],aehnlich:[]}),
   /* Schneeflockenwalzer: kein Blatt, nur Stimmung (der Bühnenbauer zupft ihn zum verschneiten Wald). leggiero-Thema, Klavierauszug Tanejew
      S. 77, Takte 37–44 der Nr. 9, e-Moll; in doppelten Notenwerten als 3/2 notiert (im Original 3/4 mit Sechzehnteln). Kontrabass: lage -2 (e2 bis g3).
      Pausen sind dem Ton davor zugeschlagen. Kein Klang und kein Ausschnitt: nur das Vorspiel aus Einzeltönen. */
