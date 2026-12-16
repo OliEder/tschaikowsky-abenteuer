@@ -35,6 +35,15 @@ texts.forEach(t=>file(`audio/vo/${hash(t)}.mp3`));
     const zeilen=['neu','besser','bekannt'].flatMap(k=>n[k]||[]);if(!(n.neu||[]).length&&!(n.besser||[]).length)errors.push('neuigkeiten.js: '+n.version+' nennt nichts Neues und nichts Verbessertes');
     if(zeilen.some(z=>typeof z!=='string'||z.trim().length<8))errors.push('neuigkeiten.js: '+n.version+' hat eine leere oder zu kurze Zeile')})}
   if(!/neuigkeiten\.js\?v=/.test(html))errors.push('index.html lädt neuigkeiten.js nicht')}catch(e){errors.push('neuigkeiten.js nicht lesbar: '+e.message)}
+ /* Update-Hinweis und App-Icon: die drei Teile des Hinweises sind da (sw.js wechselt auf Bitte, offline.js meldet und löst aus, app.js zeigt den Balken), das Manifest ist gültig und seine Icons liegen vor */
+ {const sw=fs.readFileSync('sw.js','utf8'),off=fs.readFileSync('offline.js','utf8'),app=fs.readFileSync('app.js','utf8');
+  if(!/addEventListener\('message'[\s\S]{0,120}skipWaiting\(\)/.test(sw))errors.push('sw.js: wechselt nicht auf Bitte der Seite (message → skipWaiting)');
+  if(!/function offUpdateJetzt\(/.test(off)||!/updateBereit\(\)/.test(off))errors.push('offline.js: meldet eine wartende neue Fassung nicht (offUpdateJetzt, updateBereit)');
+  if(!/function updateBereit\(/.test(app)||!/offUpdateJetzt\(\)/.test(app))errors.push('app.js: zeigt den Update-Hinweis nicht (updateBereit)');
+  for(const m of html.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g))file(m[1]);
+  const mf=(html.match(/<link rel="manifest" href="([^"]+)"/)||[])[1];
+  if(!mf)errors.push('index.html: kein Manifest verlinkt');
+  else try{const j=JSON.parse(fs.readFileSync(mf,'utf8'));if(!j.name||!Array.isArray(j.icons)||!j.icons.length)errors.push(mf+': Name oder Icons fehlen');for(const i of j.icons||[])file(i.src)}catch(e){errors.push(mf+' nicht lesbar: '+e.message)}}
  if(!/<meta name="stand" content="\d{2}\.\d{2}\.\d{4}">/.test(html))errors.push('index.html: <meta name="stand" content="TT.MM.JJJJ"> fehlt');
  const app=fs.readFileSync('app.js','utf8');
  if(!/versionZeile\(\)/.test(app.slice(app.indexOf('function map()'),app.indexOf('function training()'))))errors.push('app.js: die Startseite zeigt die Version nicht (versionText)');

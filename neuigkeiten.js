@@ -2,6 +2,11 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.18.0-alpha',datum:'16.12.2026',
+  neu:['Hinweis auf Updates: Liegt eine neue Version bereit, erscheint auf der Startseite unten ein Balken mit dem Knopf „Jetzt aktualisieren“.',
+   'Die App hat ein (vorläufiges) Icon: Tschaikowski. Legst du die Seite auf den Home-Bildschirm, sieht sie aus wie eine App.'],
+  besser:['Akt 2 beginnt jetzt wirklich für alle: Die blau-goldene Tür im Foyer führt in den Zuschauerraum.'],
+  bekannt:['Akt 2 ist weiter eine Vorabversion (alpha) und noch nicht fertig geprüft. Sag bitte Bescheid, wenn etwas hakt.']},
  {version:'0.17.0-alpha',datum:'16.12.2026',
   neu:['Akt 2 ist da: Durch die blau-goldene Tür im Foyer geht es in den Zuschauerraum und in den Orchestergraben. Dort probt das Orchester.',
    'Am Dirigentenpult bestimmst du Tempo und Lautstärke.',
