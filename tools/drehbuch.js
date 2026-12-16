@@ -3,6 +3,9 @@
 /* Drehbuch: lesbare Fassung aller Texte und Abläufe der Spielwelt (ohne die App), für den Auftraggeber.
    Aufruf: node tools/drehbuch.js            schreibt docs/drehbuch.md, docs/drehbuch.html und docs/drehbuch-bilder/*.jpg
            node tools/drehbuch.js --pruefen  meldet mit Exit-Code 1, wenn die Dateien nicht zu den Daten passen (die Standzeile zählt nicht)
+           node tools/drehbuch.js --pruefen --streng  dazu Exit-Code 1 bei Warnungen oder Zeilen unter „Noch nicht beschrieben“ (für die Integration;
+                                             tests/drehbuch.test.js prüft nur, dass keine Zeile fehlt und nichts kaputt ist)
+           Am Ende steht immer eine Zeile „n Warnungen, m Zeilen noch nicht beschrieben“.
            weitere Schalter: --quelle <Ordner> (Projekt, Standard: der Ordner über tools/), --ziel <Ordner> (Standard: <quelle>/docs),
                              --stand "<Text>" (statt git log -1, zum Beispiel für einen Export ohne .git),
                              --ansicht <Datei> (Quelltext der Ansicht für „Texte der Bedienung“, Standard: <quelle>/ansicht.js)
@@ -860,12 +863,17 @@ if(require.main===module){
   let e;
   try{e=erzeuge({quelle,stand,ansicht:argument('--ansicht')})}catch(err){console.error('Drehbuch: Fehler beim Erzeugen: '+(err&&err.stack||err));process.exit(2)}
   const dMd=path.join(ziel,'drehbuch.md'),dHtml=path.join(ziel,'drehbuch.html'),dBild=path.join(ziel,'drehbuch-bilder');
+  const streng=process.argv.includes('--streng');
+  const bilanz=()=>{const n=e.warnungen.length,m=e.zahlen.ohneBeschreibung;console.log(n+' Warnung'+(n===1?'':'en')+', '+m+' Zeile'+(m===1?'':'n')+' noch nicht beschrieben');return n===0&&m===0};
   if(process.argv.includes('--pruefen')){
     const fehler=[];
     for(const[d,s]of[[dMd,e.md],[dHtml,e.html]])if(!fs.existsSync(d)||ohneStand(fs.readFileSync(d,'utf8'))!==ohneStand(s))fehler.push(path.relative(quelle,d));
     for(const b of e.bilder)if(!fs.existsSync(path.join(dBild,b.ziel)))fehler.push(path.relative(quelle,path.join(dBild,b.ziel)));
-    if(fehler.length){console.log('Drehbuch veraltet: '+fehler.join(', ')+'. Neu erzeugen mit: node tools/drehbuch.js');process.exit(1)}
-    console.log('Drehbuch ist aktuell ('+e.zahlen.stellenDaten+' Zeilen).');process.exit(0)}
+    if(fehler.length)console.log('Drehbuch veraltet: '+fehler.join(', ')+'. Neu erzeugen mit: node tools/drehbuch.js');
+    else console.log('Drehbuch ist aktuell ('+e.zahlen.stellenDaten+' Zeilen).');
+    if(streng)for(const w of e.warnungen)console.log('Warnung: '+w);
+    const sauber=bilanz();
+    process.exit(fehler.length||(streng&&!sauber)?1:0)}
   fs.mkdirSync(dBild,{recursive:true});
   for(const b of e.bilder){const z=path.join(dBild,b.ziel),q=path.join(quelle,b.quelle);
     if(!fs.existsSync(q)){e.warnungen.push('Bild fehlt: '+b.quelle);continue}
@@ -874,5 +882,7 @@ if(require.main===module){
   fs.writeFileSync(dMd,e.md);fs.writeFileSync(dHtml,e.html);
   const z=e.zahlen;
   console.log('Drehbuch geschrieben: '+path.relative(process.cwd(),dMd)+', '+path.relative(process.cwd(),dHtml)+', '+e.bilder.length+' Bilder. Zeilen: '+z.stellenDaten+' in den Daten, '+(z.stellenDrehbuch-z.ohneBeschreibung)+' beschrieben, '+z.ohneBeschreibung+' noch nicht beschrieben.');
-  for(const w of e.warnungen)console.warn('Warnung: '+w)}
+  for(const w of e.warnungen)console.warn('Warnung: '+w);
+  const sauber=bilanz();
+  if(streng&&!sauber)process.exit(1)}
 module.exports={erzeuge,ohneStand,gitStand,mdEsc,esc};
