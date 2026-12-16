@@ -705,10 +705,10 @@ test('notizbuch: Melodien erst ohne Namen, dann mit Namen; Gelerntes; offene Fra
   assert.deepEqual(n.fragen,[]);
 });
 
-test('notizbuch: eine Melodie trägt Ausschnitt, Summen, Takt und Noten für die Ansicht',()=>{
+test('notizbuch: eine Melodie trägt Summen, Takt und Noten für die Ansicht, keinen Ausschnitt (K26: Klänge gehören an ihren Ort)',()=>{
   const{z}=ortWelt({});z.flaggen['gehoert:marsch']=true;
   const m=WELT.notizbuch(z,KAT_T).melodien[0];
-  assert.deepEqual(m,{id:'marsch',name:null,titel:'Eine Melodie vom Weihnachtsmarkt',ausschnitt:'nk/marsch',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2]]});
+  assert.deepEqual(m,{id:'marsch',name:null,titel:'Eine Melodie vom Weihnachtsmarkt',summen:'mel/marsch-summen',takt:'4/4',noten:[['c5',2]],spielbarMit:[],mittippenMit:[]});
 });
 
 test('notizbuch: der Name allein genügt nicht, die Melodie muss auch gehört sein',()=>{
@@ -758,14 +758,14 @@ test('Hören-Ort: nur ein Ort der Art hoeren setzt gehoert, ein Feld melodie an 
 
 /* K14 Versteckte Nussknacker */
 const KAT_N={melodien:{},wissen:{kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
-  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},tamburin:{name:'Tamburin',familie:'Schlagwerk',bild:'img/instrumente/tamburin.webp',text:'Ein Fell mit Schellen.'}},fragen:[]};
+  instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',text:'Ein Fell mit Schellen.'}},fragen:[]};
 const nuss=(lohn,mehr={})=>ortWelt({art:'versteck',cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.'],['E|Schon gefunden!']],lohn,...mehr});
 const IN={art:'instrument',id:'triangel'},WI={art:'wissen',id:'kutsche'},TI={art:'tipp',id:'tippbuero'};
 const versteckErgebnis=(lines,lohn,wissen=null,wiederholt=false)=>({art:'versteck',lines,reaktion:null,wissen,verweis:false,lohn,wiederholt});
 
 test('Versteck, Instrument: der erste Fund setzt nuss:<raum> und instrument:<id>, bringt nichts in die Tasche',()=>{
   const{R,z}=nuss(IN);
-  assert.deepEqual(tipp(z,R),versteckErgebnis(['E|Ein winziger Nussknacker!'],IN));
+  assert.deepEqual(tipp(z,R),{...versteckErgebnis(['E|Ein winziger Nussknacker!'],IN),zeigt:'notizbuch:instrumente'}); // K22: die Ansicht zeigt das Notizbuch, Seite Instrumente
   assert.equal(z.flaggen['nuss:a'],true);assert.equal(z.flaggen['instrument:triangel'],true);
   assert.deepEqual(z.tasche,[]);assert.deepEqual(Object.keys(z.flaggen).sort(),['instrument:triangel','nuss:a']);
 });
@@ -823,7 +823,7 @@ test('notizbuch: gefundene Instrumente in Katalogreihenfolge, Zähler, Tipp-Mark
   z.flaggen['instrument:tamburin']=true;z.flaggen['instrument:triangel']=true;z.flaggen['nuss:a']=true;
   const n=WELT.notizbuch(z,KAT_N,R);
   assert.deepEqual(n.instrumente.map(i=>i.id),['triangel','tamburin']);
-  assert.deepEqual(n.instrumente[0],{id:'triangel',name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'});
+  assert.deepEqual(n.instrumente[0],{id:'triangel',name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.',klang:null}); // klang seit K22 (audio/instr/), art seit K26
   assert.deepEqual(n.nussknacker,{gefunden:1,gesamt:1});
   z.flaggen['gelernt:tippbuero']=true;z.flaggen['gelernt:kutsche']=true;
   assert.deepEqual(WELT.notizbuch(z,KAT_N,R).gelernt.map(w=>[w.id,w.zusatz,w.tipp]),[['kutsche',true,false],['tippbuero',false,true]]);
@@ -1173,7 +1173,7 @@ test('Hinweis: eine Kombination mit ohneAufwand steigert auch ohne neue Handlung
 
 /* ---- Alte Spielstände: wer vor der Anfangsszene außerhalb des Foyers stand, bekommt das Vorwissen ---- */
 const ANFANG=['hat_karte','pip_da','nb_da','kennt_tsch','blatt_geklaut','kennt_ballett'];
-const alt=(raum,mehr={})=>({raum,pos:[60,88],tasche:['blatt_a'],flaggen:{hat_gehoert:true,'gehoert:marsch':true},erledigt:{'markt.stand':true},blaetter:[],stufe:{},...mehr});
+const alt=(raum,mehr={})=>({raum,pos:[60,88],tasche:['blatt_a'],hand:null,flaggen:{hat_gehoert:true,'gehoert:marsch':true},erledigt:{'markt.stand':true},blaetter:[],stufe:{},...mehr}); // hand:null ergänzt migriere seit K23
 test('migriere: ein alter Stand außerhalb des Foyers ohne pip_da bekommt das Vorwissen und den Stadtplan, nichts geht verloren',()=>{
   const z=alt('markt'),vorher=JSON.stringify(z),m=WELT.migriere(z);
   assert.equal(JSON.stringify(z),vorher,'z bleibt unverändert');
@@ -1350,10 +1350,10 @@ test('migriere: gehörte Melodien sind beim Namen bekannt; gespieltes Klavier od
   assert.equal(m.flaggen['kennt:walzer'],true);assert.equal(m.flaggen['kennt:marsch'],true);assert.equal(m.flaggen['kennt:zuckerfee'],undefined);
   const k=WELT.migriere({raum:'arbeitszimmer',flaggen:{pip_da:true,zehn_uhr:true,klavier_gespielt:true},tasche:['notenblatt'],erledigt:{},blaetter:[]});
   assert.equal(k.flaggen.blatt1_benannt,true);assert.equal(k.flaggen['kennt:walzer'],true);assert.equal(k.flaggen.tsch_blatt1,true);
-  assert.deepEqual(k.blaetter,['b1']);assert.equal(k.erledigt['arbeitszimmer.notenpult'],true);
+  assert.deepEqual(k.blaetter,['b1']);assert.equal(k.erledigt['arbeitszimmer.notenpult'],true);assert.deepEqual(k.tasche,[],'das Blatt liegt auf dem Pult (K23)');
   const b=WELT.migriere({raum:'arbeitszimmer',flaggen:{pip_da:true,zehn_uhr:true,blatt_ganz:true,tsch_blatt1:true},tasche:['notenblatt'],erledigt:{},blaetter:['b1']});
   assert.equal(b.flaggen.blatt1_benannt,true);assert.deepEqual(b.blaetter,['b1']);
-  const neu={raum:'arbeitszimmer',flaggen:{pip_da:true,zehn_uhr:true,blatt_ganz:true,tsch_blatt1:true},tasche:['notenblatt'],erledigt:{},blaetter:[]};
+  const neu={raum:'arbeitszimmer',hand:null,flaggen:{pip_da:true,zehn_uhr:true,blatt_ganz:true,tsch_blatt1:true},tasche:['notenblatt'],erledigt:{},blaetter:[]};
   assert.deepEqual(WELT.migriere(neu),neu,'ein heutiger Stand vor der Antwort am Pult bleibt, wie er ist');
   for(const x of[m,k,b])assert.deepEqual(WELT.migriere(x),x,'zweimal migrieren ändert nichts mehr');
 });
@@ -1421,4 +1421,265 @@ test('ansehen: Beschreibung, Noten eines Stücks mit Takten, Schlüssel, Taktang
   assert.deepEqual(g.noten,{melodie:'walzer',takt:'3/4',takte:[1,3],noten:K.melodien.walzer.noten,schluessel:true,taktangabe:true,schluss:true,riss:{links:false,rechts:false}});
   assert.equal(g.summen,null,'Summen erst, wenn das Kind das Blatt gezeigt hat');
   z.flaggen.gezeigt=true;assert.equal(WELT.gegenstand(z,G,KS,K,'blatt_ganz_x').summen,'walzer');
+});
+
+
+/* ---- K22 Teil B2 bis B6: Instrument zeigt das Notizbuch, Knoten mit leuchtet, Tschaikowskis Rat, Zeile beim zweiten Stück ---- */
+test('Versteck: nur ein geschenktes Instrument zeigt das Notizbuch (zeigt), Wissen und Tipp nicht, das zweite Antippen auch nicht',()=>{
+  let{R,z}=nuss(IN);assert.equal(tipp(z,R).zeigt,'notizbuch:instrumente');assert.equal(tipp(z,R).zeigt,undefined);
+  ({R,z}=nuss(WI));assert.equal(tipp(z,R).zeigt,undefined);
+});
+test('knoten: ein Knoten mit leuchtet meldet es (die Ansicht lässt diese Knöpfe einmal aufleuchten), andere nicht',()=>{
+  const R=pultWelt(),z=WELT.neu(R,START);z.raum='b';R.b.orte.find(o=>o.id==='tsch').knoten.fund.leuchtet=['pip'];
+  assert.deepEqual(WELT.knoten(z,R,'tsch','fund').leuchtet,['pip']);assert.equal(WELT.knoten(z,R,'tsch','hallo').leuchtet,undefined);
+});
+/* Tschaikowskis Rat: rat:{ab,reihen:[{id,wenn,nicht,hat,ohne,hinweise}]} am Gespräch */
+const ratWelt=()=>{const R=pultWelt(),t=R.b.orte.find(o=>o.id==='tsch');
+  t.rat={ab:3,reihen:[{id:'zeigen',wenn:['ganz'],nicht:['gezeigt'],hinweise:['T|Zeigen 1.','T|Zeigen 2.']},{id:'suchen',ohne:['schluessel'],hinweise:['T|Such 1.','T|Such 2.','T|Such 3.']},{id:'sonst',hinweise:['T|Sonst.']}]};
+  const z=WELT.neu(R,START);z.raum='b';return{R,z}};
+const besuch=(z,R)=>WELT.ausloesen(z,R,'tsch').rat;
+test('Rat: beim dritten Besuch ohne Neues gibt Tschaikowski einen Hinweis, beim nächsten Mal den genaueren; Neues setzt zurück',()=>{
+  const{R,z}=ratWelt();z.tasche=['schluessel'];z.flaggen.ganz=true;
+  assert.equal(besuch(z,R),undefined,'erster Besuch');assert.equal(besuch(z,R),undefined,'zweiter Besuch ohne Neues');
+  assert.deepEqual(besuch(z,R),{reihe:'zeigen',stufe:0,lines:['T|Zeigen 1.']},'dritter Besuch ohne Neues');
+  assert.deepEqual(besuch(z,R),{reihe:'zeigen',stufe:1,lines:['T|Zeigen 2.']});
+  assert.deepEqual(besuch(z,R),{reihe:'zeigen',stufe:1,lines:['T|Zeigen 2.']},'bleibt auf der letzten Stufe');
+  WELT.ausloesen(z,R,'hans');assert.equal(besuch(z,R),undefined,'nach etwas Neuem beginnt die Zählung neu');
+  assert.equal(besuch(z,R),undefined);assert.equal(besuch(z,R).stufe,1,'die Stufe der Reihe bleibt');
+});
+test('Rat: die erste Reihe, deren Bedingung (Flaggen und Tasche) gilt; Pips Stufen und der Fortschritt bleiben unberührt; ohne rat nie',()=>{
+  const{R,z}=ratWelt();
+  for(let i=0;i<2;i++)besuch(z,R);
+  const f=WELT.fortschritt(z),stufe=JSON.stringify(z.stufe);
+  assert.equal(besuch(z,R).reihe,'suchen','ohne Schlüssel in der Tasche');
+  assert.equal(WELT.fortschritt(z),f);assert.equal(JSON.stringify(z.stufe),stufe,'Pips Stufen bleiben');
+  z.tasche=['schluessel'];assert.equal(besuch(z,R).reihe,'sonst');
+  const y=WELT.neu(R,START);y.raum='b';delete R.b.orte.find(o=>o.id==='tsch').rat;
+  for(let i=0;i<5;i++)assert.equal(besuch(y,R),undefined);
+});
+test('Rat: über die Umleitung am Pult gibt es keinen Rat; alte Stände ohne Zähler gehen',()=>{
+  const{R,z}=ratWelt();z.flaggen.ganz=true;
+  for(let i=0;i<4;i++)assert.equal(WELT.ausloesen(z,R,'pult').rat,undefined);
+  const alt={raum:'b',pos:[5,50],tasche:[],flaggen:{},erledigt:{},blaetter:[],stufe:{}};
+  for(let i=0;i<3;i++)WELT.ausloesen(alt,R,'tsch');assert.ok(alt.zaehler&&alt.zaehler['besuch:b.tsch']);
+});
+test('nachFund: eine Zeile am Fund, wenn die anderen genannten Gegenstände schon in der Tasche liegen',()=>{
+  const R=welt();R.a.orte[0].nachFund=[{hat:['stein'],lines:['P|Das passt zum Stein!']}];
+  let z=WELT.neu(R,START);assert.deepEqual(WELT.ausloesen(z,R,'dose').lines,['E|Eine Dose.']);
+  z=WELT.neu(R,START);z.tasche=['stein'];assert.deepEqual(WELT.ausloesen(z,R,'dose').lines,['E|Eine Dose.','P|Das passt zum Stein!']);
+  assert.deepEqual(R.a.orte[0].lines,['E|Eine Dose.'],'die Daten bleiben unverändert');
+});
+
+/* ---- K23: Hand, nimmt, Antworten aus Vorräten ---- */
+const HS={passt:['E|Das passt hier nicht.','P|Damit kommen wir hier nicht weiter.'],tasche:['E|Vielleicht hilft etwas aus deiner Tasche.','P|Schau mal in deine Tasche!']};
+const handSpiel=()=>{const R=welt();R.a.orte[1].nimmt=true;const z=WELT.neu(R,START);return{R,z}};
+test('neu: die Hand ist leer; nimm und zurueck legen einen Gegenstand aus der Tasche in die Hand und zurück',()=>{
+  const{z}=handSpiel();assert.equal(z.hand,null);
+  assert.deepEqual(WELT.nimm(z,'schluessel'),{ok:false},'nicht in der Tasche');
+  z.tasche=['schluessel','plan'];
+  assert.deepEqual(WELT.nimm(z,'schluessel'),{ok:true,hand:'schluessel'});assert.equal(z.hand,'schluessel');
+  assert.deepEqual(WELT.nimm(z,'plan',{plan:{name:'Plan',e:'🗺️',knopf:'karte'}}),{ok:false},'der Stadtplan hat einen eigenen Knopf');
+  assert.equal(z.hand,'schluessel');
+  WELT.zurueck(z);assert.equal(z.hand,null);assert.deepEqual(z.tasche,['schluessel','plan'],'zurückstecken ändert die Tasche nicht');
+});
+test('ausloesen nimmt den Gegenstand in der Hand; nimmt:true entfernt ihn nach dem Benutzen aus Tasche und Hand, die Tür bleibt offen',()=>{
+  const{R,z}=handSpiel();WELT.ausloesen(z,R,'dose');WELT.nimm(z,'schluessel');
+  const r=WELT.ausloesen(z,R,'tuer');
+  assert.equal(r.art,'ausgang');assert.equal(r.abgelegt,'schluessel');assert.deepEqual(z.tasche,[]);assert.equal(z.hand,null);
+  assert.equal(z.flaggen['abgelegt:a.tuer'],true);
+  z.raum='a';assert.equal(WELT.ausloesen(z,R,'tuer').art,'ausgang','ohne Schlüssel offen');
+});
+test('Ohne Gegenstand in der Hand: gesperrt mit hatGegenstand und einem Satz aus dem Vorrat tasche; nichts wird von selbst benutzt',()=>{
+  const{R,z}=handSpiel();WELT.ausloesen(z,R,'dose');
+  const r=WELT.ausloesen(z,R,'tuer',undefined,()=>0,HS);
+  assert.equal(r.art,'gesperrt');assert.equal(r.hatGegenstand,true);assert.deepEqual(r.lines,['E|Vielleicht hilft etwas aus deiner Tasche.'],'vor pip_da nur die Erzählerin');
+  assert.deepEqual(z.tasche,['schluessel']);assert.equal(z.raum,'a');
+  assert.equal(WELT.ausloesen(z,R,'tuer').lines,undefined,'ohne Vorrat keine Zeile (Suchlauf)');
+});
+test('Passt der Gegenstand in der Hand nicht, bleibt er dort: passt_nicht mit einem Satz, nie zweimal derselbe, kein Fortschritt',()=>{
+  const{R,z}=handSpiel();WELT.ausloesen(z,R,'dose');z.flaggen.pip_da=true;WELT.nimm(z,'schluessel');
+  z.raum='b';const f=WELT.fortschritt(z);
+  const a=WELT.ausloesen(z,R,'raetsel',undefined,()=>0,HS),b=WELT.ausloesen(z,R,'raetsel',undefined,()=>0,HS);
+  assert.equal(a.art,'passt_nicht');assert.equal(a.gegenstand,'schluessel');assert.notDeepEqual(a.lines,b.lines);
+  assert.equal(z.hand,'schluessel');assert.equal(WELT.fortschritt(z),f);assert.equal(z.erledigt['b.raetsel'],undefined);
+  assert.equal(WELT.ausloesen(z,R,'zurueck').art,'ausgang','ein Ausgang ohne mit lässt einen durch, die Hand bleibt');assert.equal(z.hand,'schluessel');
+  z.raum='b';assert.equal(WELT.ausloesen(z,R,'raetsel',null).art,'raetsel','benutzt null übergeht die Hand (Tests, Suchlauf)');
+});
+test('nimmt an einem Rätsel: Ablegen beim ersten Benutzen vor der Lösung; danach ist das mit erfüllt, auch für benenne',()=>{
+  const R=pultWelt(),p=R.b.orte.find(o=>o.id==='pult');p.mit='blatt';p.nimmt=true;R.a.orte[0].gibt='blatt';R.b.orte[0].mit=undefined;
+  const z=WELT.neu(R,START);z.raum='b';z.tasche=['blatt'];Object.assign(z.flaggen,{gezeigt:true,'kennt:walzer':true});
+  const K=katPult();
+  assert.equal(WELT.ausloesen(z,R,'pult').art,'gesperrt');assert.deepEqual(WELT.benenne(z,R,'pult',K,'walzer'),{art:'gesperrt'},'erst ablegen');
+  WELT.nimm(z,'blatt');const r=WELT.ausloesen(z,R,'pult');
+  assert.equal(r.art,'raetsel');assert.equal(r.abgelegt,'blatt');assert.deepEqual(z.tasche,[]);assert.equal(z.hand,null);assert.deepEqual(z.blaetter,[],'noch nicht benannt');
+  assert.equal(WELT.ausloesen(z,R,'pult').art,'raetsel','liegt auf dem Pult');
+  assert.equal(WELT.benenne(z,R,'pult',K,'walzer').art,'richtig');assert.deepEqual(z.blaetter,['p1']);
+  const y=WELT.neu(R,START);y.raum='b';y.tasche=['blatt'];WELT.nimm(y,'blatt');
+  assert.equal(WELT.ausloesen(y,R,'pult').art,'gesperrt','ohne Gespräch gesperrt');assert.deepEqual(y.tasche,['blatt'],'gesperrt: nichts wird abgegeben');assert.equal(y.hand,'blatt');
+});
+test('Die Hand wird leer, wenn ihr Gegenstand verbraucht ist (Kombination, Zusammensetzen)',()=>{
+  const z=WELT.neu(welt(),START);z.tasche=['stein','schluessel'];WELT.nimm(z,'stein');
+  WELT.kombinieren(z,KOMBI,'stein','schluessel');assert.equal(z.hand,null);
+  const y=WELT.neu(welt(),START);y.tasche=['st1','st2','st3'];WELT.nimm(y,'st2');
+  WELT.zusammensetzen(y,KOMBI_STUECKE,'bx',WELT.loesung(KOMBI_STUECKE,'bx'));assert.equal(y.hand,null);
+});
+test('nachFund mit Flaggenbedingung und setzt: eine Zeile nur beim ersten Mal',()=>{
+  const R=welt();R.a.orte[0].nachFund=[{nicht:['erklaert'],setzt:['erklaert'],lines:['P|Das kommt in die Tasche.']}];
+  R.b.orte[1].nachFund=undefined;
+  let z=WELT.neu(R,START);assert.deepEqual(WELT.ausloesen(z,R,'dose').lines,['E|Eine Dose.','P|Das kommt in die Tasche.']);assert.equal(z.flaggen.erklaert,true);
+  z=WELT.neu(R,START);z.flaggen.erklaert=true;assert.deepEqual(WELT.ausloesen(z,R,'dose').lines,['E|Eine Dose.']);
+});
+test('migriere: Hand ergänzt, abgegebenes Blatt und verbrauchter Schlüssel verlassen die Tasche, Stände mitten im Ablauf bleiben',()=>{
+  const a=WELT.migriere({raum:'arbeitszimmer',flaggen:{pip_da:true,zehn_uhr:true,blatt1_benannt:true,tsch_blatt1:true,blatt_ganz:true},tasche:['karte','notenblatt','schluessel'],erledigt:{'buero.tuer':true,'arbeitszimmer.notenpult':true},blaetter:['b1']});
+  assert.equal(a.hand,null);assert.deepEqual(a.tasche,['karte']);assert.equal(a.flaggen['abgelegt:arbeitszimmer.notenpult'],true);assert.equal(a.flaggen['abgelegt:buero.tuer'],true);
+  const mitten={raum:'arbeitszimmer',hand:'notenblatt',flaggen:{pip_da:true,zehn_uhr:true,tsch_blatt1:true,blatt_ganz:true},tasche:['karte','notenblatt'],erledigt:{},blaetter:[]};
+  assert.deepEqual(WELT.migriere(mitten),mitten,'ein Stand vor dem Ablegen bleibt, wie er ist');
+  const kaputt=WELT.migriere({raum:'markt',hand:'nichts',flaggen:{pip_da:true},tasche:['karte'],erledigt:{},blaetter:[]});
+  assert.equal(kaputt.hand,null,'eine Hand mit etwas, das nicht in der Tasche liegt, wird leer');
+  for(const m of[a,kaputt])assert.deepEqual(WELT.migriere(m),m);
+});
+
+/* ---- K23b: Tasche und Notenblätter für die Ansicht ---- */
+test('taschenInhalt: Gegenstände der Tasche ohne den Stadtplan, mit Aktionen (ansehen, Hand, zusammensetzen, summen)',()=>{
+  const G=gegenstaende(),K=katPult(),z=WELT.neu(welt(),START);
+  z.tasche=['plan','st1','schluessel','st2'];WELT.nimm(z,'st1');
+  const t=WELT.taschenInhalt(z,G,KOMBI_STUECKE,K);
+  assert.equal(t.anzahl,3);assert.equal(t.hand,'st1');
+  assert.deepEqual(t.gegenstaende.map(g=>g.id),['st1','schluessel','st2'],'der Stadtplan hat einen eigenen Knopf');
+  assert.deepEqual(t.gegenstaende[0],{id:'st1',name:'Stück eins',e:'📄',bild:null,inHand:true,aktionen:[{art:'ansehen'},{art:'zurueck'},{art:'zusammensetzen',blatt:'bx',vollstaendig:false}]});
+  assert.deepEqual(t.gegenstaende[1].aktionen,[{art:'ansehen'},{art:'hand'}]);
+  z.tasche=['blatt_ganz_x'];z.hand=null;
+  assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[0].aktionen,[{art:'ansehen'},{art:'hand'}],'summen erst nach dem Zeigen');
+  z.flaggen.gezeigt=true;assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[0].aktionen.at(-1),{art:'summen',melodie:'walzer'});
+  z.tasche=['st1','st2','st3'];assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[2].aktionen.at(-1),{art:'zusammensetzen',blatt:'bx',vollstaendig:true});
+  z.tasche=['st1'];assert.deepEqual(WELT.taschenInhalt(z,G,KOMBI_STUECKE,K).gegenstaende[0].aktionen,[{art:'ansehen'},{art:'hand'}],'mit einem Stück nichts zusammenzusetzen');
+});
+test('notenblaetter: jedes gefundene Blatt mit seinem Ort (Stücke, Tasche, Pult), Noten und Summen; nicht gefundene fehlen',()=>{
+  const G=gegenstaende(),K=katPult(),R=pultWelt(),KS=[{...KOMBI_STUECKE[0],id:'p1'}],z=WELT.neu(R,START);
+  assert.deepEqual(WELT.notenblaetter(z,R,KS,K,G),[]);
+  z.tasche=['st2'];assert.deepEqual(WELT.notenblaetter(z,R,KS,K,G),[{id:'p1',melodie:'walzer',wo:{art:'stuecke',anzahl:1,gesamt:3},noten:null,summen:null,benannt:false}]);
+  z.tasche=['blatt_ganz_x'];let b=WELT.notenblaetter(z,R,KS,K,G)[0];
+  assert.deepEqual(b.wo,{art:'tasche'});assert.deepEqual(b.noten.takte,[1,3]);assert.equal(b.summen,null);
+  z.flaggen.gezeigt=true;z.tasche=[];z.flaggen['abgelegt:b.pult']=true;b=WELT.notenblaetter(z,R,KS,K,G)[0];
+  assert.deepEqual(b.wo,{art:'pult',raum:'b',ort:'pult'});assert.equal(b.summen,'walzer','am Pult und im Notizbuch weiter summen');assert.equal(b.benannt,false);
+  z.blaetter=['p1'];assert.equal(WELT.notenblaetter(z,R,KS,K,G)[0].benannt,true);
+});
+
+/* ---- K24a: nachFund mit ohne und an Rätseln, Ende eines Akts ---- */
+test('nachFund: ohne (diese Gegenstände nicht in der Tasche) und auch beim Lösen eines Rätsels',()=>{
+  const R=welt(),r=R.b.orte[1];r.nachFund=[{hat:['schluessel'],ohne:['plan'],lines:['P|Zwei!']},{hat:['schluessel','plan'],lines:['P|Alle!']}];
+  let z=WELT.neu(R,START);z.raum='b';z.tasche=['schluessel'];
+  assert.deepEqual(WELT.geloest(z,R,'raetsel').lines,['E|Klick.','P|Zwei!']);
+  z=WELT.neu(R,START);z.raum='b';z.tasche=['schluessel','plan'];assert.deepEqual(WELT.geloest(z,R,'raetsel').lines,['E|Klick.','P|Alle!']);
+  z=WELT.neu(R,START);z.raum='b';assert.deepEqual(WELT.geloest(z,R,'raetsel').lines,['E|Klick.']);
+  assert.deepEqual(r.nach,['E|Klick.'],'die Daten bleiben unverändert');
+});
+test('akt_ende: eine Antwort und eine Reaktion können das Ende eines Akts melden',()=>{
+  const R=pultWelt(),t=R.b.orte.find(o=>o.id==='tsch');t.knoten.hallo.optionen[1].akt_ende=1;
+  R.b.orte.find(o=>o.id==='klavier').reaktionen[1].akt_ende=1;
+  const z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.waehle(z,R,'tsch','hallo',1),{ok:true,weiter:null,ende:true,akt_ende:1});
+  assert.deepEqual(WELT.waehle(z,R,'tsch','fund',0).akt_ende,undefined);
+  assert.equal(WELT.ausloesen(z,R,'klavier',null,()=>0).akt_ende,1);
+});
+
+/* ---- K24b: Rätsel „Reihenfolge“ ---- */
+const{reihenWelt}=require('./beispielwelt.js');
+const reihenSpiel=()=>{const R=reihenWelt(),z=WELT.neu(R,START);z.raum='b';return{R,z}};
+test('karten: Frage und Bildkarten gemischt, nie schon richtig, der Zufall ist einspeisbar',()=>{
+  const{R,z}=reihenSpiel();
+  const folge=w=>{let i=0;return()=>w[i++%w.length]};
+  for(const w of[[0],[0.99],[0.5,0.2],[0.9,0.9,0.1],[0.7]]){
+    const k=WELT.karten(z,R,'raetsel',folge(w));
+    assert.equal(k.art,'reihenfolge');assert.deepEqual(k.frage,['E|Leg die Bilder in die richtige Reihenfolge.']);assert.equal(k.geloest,false);
+    assert.deepEqual(k.karten.map(x=>x.id).sort(),['abend','mittag','morgen']);
+    assert.notDeepEqual(k.karten.map(x=>x.id),['morgen','mittag','abend'],'nie schon richtig: '+w);
+    assert.deepEqual(WELT.karten(z,R,'raetsel',folge(w)).karten,k.karten,'derselbe Zufall, dieselbe Lage');
+    assert.deepEqual(k.karten.find(x=>x.id==='abend'),{id:'abend',bild:'img/karten/abend.webp',text:'Abend: schlafen'});
+  }
+  assert.throws(()=>WELT.karten(z,R,'hans'),/keine Reihenfolge/);
+});
+test('lege: falsch ändert nichts und sagt, welche Plätze stimmen; richtig löst das Rätsel; ungültige Lagen werden abgewiesen',()=>{
+  const{R,z}=reihenSpiel(),vorher=JSON.stringify(z);
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','abend','mittag']),{art:'falsch',lines:['E|Hör noch einmal: erst der Morgen, dann der Mittag, dann der Abend.'],stimmt:[true,false,false]});
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag']),{art:'ungueltig'},'eine Karte fehlt');
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','morgen','abend']),{art:'ungueltig'},'doppelt');
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag','abend','abend']),{art:'ungueltig'},'eine Karte zu viel');
+  assert.deepEqual(WELT.lege(z,R,'raetsel','quatsch'),{art:'ungueltig'});
+  assert.deepEqual(WELT.lege(z,R,'hans',['morgen']),{art:'ungueltig'});
+  assert.equal(JSON.stringify(z),vorher);
+  const r=WELT.lege(z,R,'raetsel',['morgen','mittag','abend']);
+  assert.deepEqual(r,{art:'richtig',lines:['E|Klick.'],gibt:'stein',blatt:null,wissen:null});
+  assert.ok(z.tasche.includes('stein'));assert.equal(z.flaggen.offen,true);
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag','abend']),{art:'leer'});assert.equal(WELT.karten(z,R,'raetsel').geloest,true);
+});
+test('lege: ein gesperrtes Rätsel Reihenfolge gibt nichts',()=>{
+  const{R,z}=reihenSpiel();const o=R.b.orte[1];o.braucht=['erzaehlt'];o.sperrgrund='E|Erst erzählen.';
+  assert.deepEqual(WELT.lege(z,R,'raetsel',['morgen','mittag','abend']),{art:'gesperrt'});assert.deepEqual(z.tasche,[]);
+});
+
+/* ---- K26: Das Notizbuch spielt die gehörte Fassung; Hören-Ort als Probe ---- */
+const{katGehoert,gehoertWelt,probeWelt,PAUSE,SPIELSAETZE}=require('./beispielwelt.js');
+test('notizbuch: je Melodie nur Notenbild und Summen, kein Klang eines Orts; gesammelte Instrumente nach Art, erst wenn die Melodie benannt ist',()=>{
+  const R=gehoertWelt(),K=katGehoert(),z=WELT.neu(R,START);z.flaggen['gehoert:walzer']=true;z.flaggen['instrument:triangel']=true;z.flaggen['instrument:glockenspiel']=true;
+  let m=WELT.notizbuch(z,K,R).melodien[0];
+  assert.deepEqual(Object.keys(m).sort(),['id','mittippenMit','name','noten','spielbarMit','summen','takt','titel']);
+  assert.deepEqual([m.spielbarMit,m.mittippenMit],[[],[]],'noch nicht benannt');
+  z.flaggen['kennt:walzer']=true;m=WELT.notizbuch(z,K,R).melodien[0];
+  assert.deepEqual(m.spielbarMit,[{id:'glockenspiel',name:'Glockenspiel'}]);
+  assert.deepEqual(m.mittippenMit,[{id:'triangel',name:'Triangel'}]);
+  delete z.flaggen['instrument:glockenspiel'];
+  assert.deepEqual(WELT.notizbuch(z,K,R).melodien[0].spielbarMit,[],'nur gesammelte Instrumente');
+  assert.deepEqual(WELT.notizbuch(z,K,R).instrumente.map(i=>[i.id,i.art]),[['triangel','schlag']]);
+});
+test('spielen: am Klavier alle gehörten und benannten Melodien mit Noten, Takt, Name und Tschaikowskis Satz; der Zustand bleibt gleich',()=>{
+  const R=gehoertWelt(),K=katGehoert(),z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.spielen(z,R,'klavier',K),{art:'spielen',ort:'klavier',instrument:'klavier',melodien:[]});
+  z.flaggen['gehoert:walzer']=true;z.flaggen['kennt:walzer']=true;z.flaggen['gehoert:marsch']=true; // der Marsch ist gehört, aber nicht benannt
+  const vorher=JSON.stringify(z),r=WELT.spielen(z,R,'klavier',K);
+  assert.deepEqual(r.melodien,[{id:'walzer',name:'Blumenwalzer',takt:'3/4',noten:K.melodien.walzer.noten,lines:SPIELSAETZE.walzer}]);
+  assert.equal(JSON.stringify(z),vorher,'Spielen ändert nichts');
+  z.flaggen['kennt:marsch']=true;
+  assert.deepEqual(WELT.spielen(z,R,'klavier',K).melodien.map(m=>m.id),['marsch','walzer'],'Reihenfolge des Katalogs');
+  delete R.b.orte.find(o=>o.id==='klavier').spielsaetze.marsch;
+  assert.deepEqual(WELT.spielen(z,R,'klavier',K).melodien[0].lines,[],'ohne Satz bleibt Tschaikowski still');
+});
+test('spielen: ein Ort ohne spielbar oder ein unsichtbarer Ort bietet nichts an',()=>{
+  const R=gehoertWelt(),K=katGehoert(),z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.spielen(z,R,'hans',K),{art:'ungueltig'});
+  assert.deepEqual(WELT.spielen(z,R,'gibtsnicht',K),{art:'ungueltig'});
+  R.b.orte.find(o=>o.id==='klavier').zeige={wenn:['offen']};
+  assert.deepEqual(WELT.spielen(z,R,'klavier',K),{art:'ungueltig'});
+});
+test('Klavier: die bisherigen Reaktionen bleiben neben dem Spielmodus',()=>{
+  const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.ausloesen(z,R,'klavier',null).lines,['T|Leg dein Blatt aufs Pult.']);
+  z.flaggen.benannt=true;z.flaggen['kennt:walzer']=true;
+  const r=WELT.ausloesen(z,R,'klavier',null);assert.equal(r.spielt,'walzer');
+});
+test('Probe: ein Hören-Ort mit probe spielt nur, wenn die Bedingung gilt; sonst kommt die Pausen-Zeile und nichts wird gehört',()=>{
+  const R=probeWelt(),z=WELT.neu(R,START);
+  const r=WELT.ausloesen(z,R,'h_walzer',null);
+  assert.deepEqual(r,{art:'pause',ort:'h_walzer',melodie:'walzer',lines:PAUSE});
+  assert.ok(!z.flaggen['gehoert:walzer']&&!z.flaggen['kennt:walzer']&&!z.erledigt['a.h_walzer'],'in der Pause wird nichts gehört');
+  z.flaggen.ganz=true;
+  const s=WELT.ausloesen(z,R,'h_walzer',null);
+  assert.equal(s.art,'hoeren');assert.equal(s.erstmals,true);assert.ok(z.flaggen['gehoert:walzer']&&z.flaggen['kennt:walzer']);
+});
+test('Probe: nicht in der Bedingung sperrt das Spielen ebenfalls; ein Hören-Ort ohne probe spielt immer',()=>{
+  const R=probeWelt([]);R.a.orte.find(o=>o.id==='h_walzer').probe.nicht=['ganz'];
+  const z=WELT.neu(R,START);
+  assert.equal(WELT.ausloesen(z,R,'h_walzer',null).art,'hoeren');
+  const y=WELT.neu(R,START);y.flaggen.ganz=true;
+  assert.equal(WELT.ausloesen(y,R,'h_walzer',null).art,'pause');
+  assert.equal(WELT.ausloesen(y,R,'h_marsch',null).art,'hoeren');
+});
+
+/* ---- K27: Knoten mit takt (Taktspiel der Ansicht) und zeigt ---- */
+test('knoten: takt und zeigt eines Knotens gehen an die Ansicht, sonst fehlen sie',()=>{
+  const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';z.flaggen.ganz=true;
+  const t=R.b.orte.find(o=>o.id==='tsch');Object.assign(t.knoten.fund,{takt:{melodie:'walzer',fassung:'spieluhr'},zeigt:'notizbuch:instrumente'});
+  const k=WELT.knoten(z,R,'tsch','fund');
+  assert.deepEqual(k.takt,{melodie:'walzer',fassung:'spieluhr'});assert.equal(k.zeigt,'notizbuch:instrumente');
+  const h=WELT.knoten(z,R,'tsch','hallo');assert.ok(!('takt' in h)&&!('zeigt' in h));
 });

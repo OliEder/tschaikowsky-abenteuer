@@ -42,5 +42,26 @@ const KOMBI_STUECKE=[{id:'bx',ergibt:'blatt_ganz_x',flagge:'ganz_x',melodie:'wal
 const gegenstaende=()=>({
  st1:{name:'Stück eins',e:'📄',ansehen:['E|Vorn ein Schlüssel.']},st2:{name:'Stück zwei',e:'📄',ansehen:['E|Ein Stück.']},st3:{name:'Stück drei',e:'📄',ansehen:['E|Ein Doppelstrich.']},
  blatt_ganz_x:{name:'Ganzes Blatt',e:'📜',ansehen:['E|Ganz.','P|Schön!'],summen:{wenn:['gezeigt']}},
- schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein Schlüssel.']},plan:{name:'Plan',e:'🗺️'}});
+ schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein Schlüssel.']},plan:{name:'Plan',e:'🗺️',knopf:'karte'}}); // wie der Stadtplan: eigener Knopf, keine Ansicht
 module.exports.KOMBI_STUECKE=KOMBI_STUECKE;module.exports.gegenstaende=gegenstaende;
+/* K24: Rätsel „Reihenfolge“ mit Bildkarten */
+const reihenWelt=()=>{const R=welt(),r=R.b.orte[1];
+ r.raetsel={reihenfolge:'tag',frage:['E|Leg die Bilder in die richtige Reihenfolge.'],
+  karten:[{id:'morgen',bild:'img/karten/morgen.webp',text:'Morgen: aufstehen'},{id:'mittag',bild:'img/karten/mittag.webp',text:'Mittag: essen'},{id:'abend',bild:'img/karten/abend.webp',text:'Abend: schlafen'}],
+  falsch:['E|Hör noch einmal: erst der Morgen, dann der Mittag, dann der Abend.']};
+ return R};
+module.exports.reihenWelt=reihenWelt;
+/* K26: gehoertAls (Fassung des Hören-Orts, ausschnitt daraus abgeleitet: Rückfallklang für Orte und Pult), Instrumente mit Art, Selbst spielen am Klavier; Hören-Ort als Probe */
+const katGehoert=()=>{const K=katPult(),w=K.melodien.walzer;
+ w.klang.spieluhr='audio/stuecke/walzer/walzer-spieluhr.mp3';w.klang.orchester='audio/stuecke/walzer/walzer-orchester.mp3';
+ w.gehoertAls='spieluhr';w.ausschnitt='stuecke/walzer/walzer-spieluhr';
+ K.instrumente={triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},
+  glockenspiel:{name:'Glockenspiel',familie:'Schlagwerk',art:'melodie',lage:1,umfang:['g5','c8'],bild:'img/instrumente/glockenspiel.webp',text:'Metallplatten mit Tönen.'},
+  klavier:{name:'Klavier',familie:'Tasteninstrumente',art:'melodie',lage:0,umfang:['a0','c8'],ort:'b.klavier',text:'Das Klavier bleibt an seinem Ort.'}};
+ return K};
+const SPIELSAETZE={marsch:['T|Eins, zwei, eins, zwei!'],walzer:['T|Eins, zwei, drei!'],polka:['T|Wie lustig!']};
+const gehoertWelt=()=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').fassung='spieluhr';
+ Object.assign(R.b.orte.find(o=>o.id==='klavier'),{spielbar:'klavier',spielsaetze:JSON.parse(JSON.stringify(SPIELSAETZE))});return R};
+const PAUSE=['E|Die Musiker stimmen gerade. Komm später wieder.'];
+const probeWelt=(wenn=['ganz'])=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').probe={wenn,pause:PAUSE.slice()};return R}; // eine Probe spielt ihre Fassung (ohne Angabe orchester)
+module.exports.SPIELSAETZE=SPIELSAETZE;module.exports.katGehoert=katGehoert;module.exports.gehoertWelt=gehoertWelt;module.exports.probeWelt=probeWelt;module.exports.PAUSE=PAUSE;

@@ -24,7 +24,9 @@ async function starte(page, [w, h], stand) {
 /* Soll-Mitte jeder Tippfläche aus den Daten und ihrer Form (viewBox 160×100, meet) gegen die gezeichnete Mitte; elementFromPoint muss den Ort treffen */
 const pruefeOrte = page => page.evaluate(() => {
   const r = document.querySelector('#sc').getBoundingClientRect(), s = Math.min(r.width / 160, r.height / 100);
-  const ox = (r.width - 160 * s) / 2, oy = (r.height - 100 * s) / 2;
+  /* Ausrichtung aus dem Attribut der Szene (A18: Telefon quer links, hoch oben, sonst mittig) */
+  const par = document.querySelector('#sc').getAttribute('preserveAspectRatio') || 'xMidYMid meet', anteil = a => a === 'Min' ? 0 : a === 'Max' ? 1 : 0.5;
+  const ox = (r.width - 160 * s) * anteil(par.slice(1, 4)), oy = (r.height - 100 * s) * anteil(par.slice(5, 8));
   return RAEUME[W.z.raum].orte.filter(o => document.querySelector(`#spl [data-id="${o.id}"]:not(.fort)`)).map(o => {
     const t = document.querySelector(`#spl [data-id="${o.id}"] .treffer`), b = t.getBBox(), h = t.getBoundingClientRect();
     const x = r.left + ox + (o.x + b.x + b.width / 2) * s, y = r.top + oy + (o.y + b.y + b.height / 2) * s, el = document.elementFromPoint(x, y);
@@ -39,6 +41,34 @@ const sprecher = page => page.evaluate(() => {
   return { castSichtbar, bild: a ? Math.round(a.getBoundingClientRect().width) : 0, spricht: [...document.querySelectorAll('#spl .spricht')].map(e => e.dataset.id), pip: !!document.querySelector('#heldpip.spricht') };
 });
 const figurBereit = page => page.waitForFunction(() => [...document.querySelectorAll('#p .av')].every(i => i.complete));
+
+/* Das Gesprächsfeld verdeckt weder das Kind noch die Figur, mit der es spricht (höchstens 15 %), in den Sätzen und bei den Antworten (A18) */
+async function pruefeVerdeckt(page, groesse) {
+  const quer = groesse[0] > groesse[1];
+  for (const [raum, wer] of [['buchladen', 'buchhaendler'], ['arbeitszimmer', 'tsch']]) {
+    const pos = await page.goto('/index.html').then(() => page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum));
+    await starte(page, groesse, STAND(raum, pos, { zehn_uhr: true }));
+    const par = await page.locator('#sc').getAttribute('preserveAspectRatio');
+    expect(par, 'Ausrichtung der Szene').toBe(quer && groesse[1] <= 430 ? 'xMinYMid meet' : !quer ? 'xMidYMin meet' : 'xMidYMid meet');
+    await page.locator(`#spl [data-id="${wer}"] .treffer`).click();
+    await expect(page.locator('#p .bub')).toHaveCount(1);
+    const verdeckt = () => page.evaluate(w => {
+      const p = document.querySelector('#p').getBoundingClientRect();
+      const teil = b => { const ix = Math.max(0, Math.min(b.right, p.right) - Math.max(b.left, p.left)), iy = Math.max(0, Math.min(b.bottom, p.bottom) - Math.max(b.top, p.top)); return ix * iy / (b.width * b.height); };
+      return { kind: teil(document.querySelector('#heldk image:not(#heldpip)').getBoundingClientRect()), figur: teil(document.querySelector(`#spl [data-id="${w}"] .treffer`).getBoundingClientRect()) };
+    }, wer);
+    let v = await verdeckt();
+    expect(v.kind, `${raum}: Kind in den Sätzen`).toBeLessThanOrEqual(0.15);
+    expect(v.figur, `${raum}: Figur in den Sätzen`).toBeLessThanOrEqual(0.15);
+    while (!(await page.locator('#p .antw').count())) { await page.click('#nx'); await page.waitForTimeout(60); }
+    v = await verdeckt();
+    expect(v.kind, `${raum}: Kind bei den Antworten`).toBeLessThanOrEqual(0.15);
+    expect(v.figur, `${raum}: Figur bei den Antworten`).toBeLessThanOrEqual(0.15);
+    // alle Antworten und „Gespräch beenden“ liegen im Bild und sind mindestens 44 px hoch
+    const k = await page.evaluate(() => [...document.querySelectorAll('#p .opt, #gend')].map(e => { const b = e.getBoundingClientRect(); return { h: b.height, t: b.top, b: b.bottom, l: b.left, r: b.right }; }));
+    for (const b of k) { expect(b.h).toBeGreaterThanOrEqual(44 - 0.5); expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(groesse[0]); expect(b.t).toBeGreaterThanOrEqual(0); }
+  }
+}
 
 for (const [name, groesse] of Object.entries(GROESSEN)) {
   test(`${name}: wer spricht, ist einmal zu sehen: die Raumfigur leuchtet, im Feld das runde Bild, keine große Figur (auch während der Antworten)`, async ({ page }) => {
@@ -61,6 +91,30 @@ for (const [name, groesse] of Object.entries(GROESSEN)) {
     await page.locator('#gend').click();
     await expect(page.locator('#spl .spricht, #heldpip.spricht')).toHaveCount(0);
     expect(fehler).toEqual([]);
+  });
+
+  test(`${name}: kein Doppeltipp-Zoom und kein Scrollen beim Tippen (touch-action berechnet), im Hochformat nie eine große Figur`, async ({ page }) => {
+    await starte(page, groesse, STAND('buchladen', [28, 92]));
+    /* touch-action erbt sich nicht, der Browser nimmt die Schnittmenge über alle Vorfahren: Es zählt, dass auf dem Weg zum Element
+       ein berechnetes manipulation (oder none) steht und nichts davon Zoom wieder erlaubt ('auto' erlaubt nichts zusätzlich) */
+    const ta = sel => page.evaluate(x => [...document.querySelectorAll(x)].map(e => { const k = []; for (let n = e; n && n.nodeType === 1; n = n.parentElement) k.push(getComputedStyle(n).touchAction); return k; }), sel);
+    for (const sel of ['.play', '#sc', '#inv button', '.hud .hb']) {
+      const ketten = await ta(sel);
+      expect(ketten.length, sel).toBeGreaterThan(0);
+      for (const k of ketten) expect(k.some(w => w === 'manipulation' || w === 'none'), `${sel}: ${k.join(' < ')}`).toBe(true);
+    }
+    expect((await ta('.play'))[0][0], '.play selbst').toBe('manipulation');
+    await page.locator('#spl [data-id="buchhaendler"] .treffer').click();
+    await expect(page.locator('#p .bub, #p .antw')).not.toHaveCount(0);
+    expect((await ta('#p .opt, #p #nx')).every(k => k.some(w => w === 'manipulation' || w === 'none')), 'Gesprächsfeld').toBe(true);
+    if (groesse[1] > groesse[0]) {
+      const c = await page.evaluate(() => { const e = document.querySelector('#cast'), r = e.getBoundingClientRect(); return { display: getComputedStyle(e).display, flaeche: r.width * r.height }; });
+      expect(c.display === 'none' || c.flaeche === 0, 'große Figur im Hochformat').toBe(true);
+    }
+  });
+
+  test(`${name}: das Gesprächsfeld verdeckt weder das Kind noch die Figur, mit der es spricht (höchstens 15 %), in den Sätzen und bei den Antworten`, async ({ page }) => {
+    await pruefeVerdeckt(page, groesse);
   });
 
   test(`${name}: kein zweites, scharfes Raumbild hinter der Szene`, async ({ page }) => {
@@ -213,13 +267,14 @@ for (const [name, groesse] of Object.entries({ 'iPhone 13 quer': [750, 342], 'iP
       for (const x of m.bilder) { expect(x.left, wann).toBeGreaterThanOrEqual(-.5); expect(x.right, wann).toBeLessThanOrEqual(m.w + .5); expect(x.height, wann).toBeGreaterThanOrEqual(40); }
     };
     // Pult
+    await page.evaluate(() => { W.z.hand = 'notenblatt'; zeichneLeiste(); }); // seit K23 kommt das Blatt mit der Hand aufs Pult
     await page.locator('#spl [data-id="notenpult"] .treffer').click();
     await page.locator('#p .pult').waitFor();
     await pruefe('#p', 'Pult');
     await page.locator('#zurueck').click();
     // Ansicht eines Stücks
     await page.waitForTimeout(450);
-    await page.locator(`#inv [data-g="${k.stuecke[0].gegenstand}"]`).click();
+    await page.locator('#tasche').click(); await page.locator(`.ov2.tasche .ding[data-g="${k.stuecke[0].gegenstand}"]`).click();
     await page.locator('.ov2.ansicht').waitFor();
     await pruefe('.ov2.ansicht', 'Ansicht');
     // Zusammensetzen
@@ -229,5 +284,11 @@ for (const [name, groesse] of Object.entries({ 'iPhone 13 quer': [750, 342], 'iP
     const box = await page.locator('.ov2.legen .mbox').boundingBox();
     expect(box.y + box.height).toBeLessThanOrEqual(groesse[1] + 1);
     expect(fehler).toEqual([]);
+  });
+}
+
+for (const groesse of [[1100, 700], [1000, 560], [1366, 768]]) {
+  test(`großer Bildschirm ${groesse.join('×')}: das Gesprächsfeld verdeckt weder das Kind noch die Figur, mit der es spricht`, async ({ page }) => {
+    await pruefeVerdeckt(page, groesse);
   });
 }

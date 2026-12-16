@@ -17,6 +17,8 @@ async function spricht(page) {
   }
 }
 
+/* Tasche und Hand (A20): Inhalt laut Zustand, die Tasche ist ein Knopf mit Zahl */
+const inTasche = (page, g) => page.evaluate(g => W.z.tasche.includes(g), g);
 const ANFANG = { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true };
 /* Ein Spiel nach der Anfangsszene auf dem Markt, ohne gewählte Figur (die Spielerwahl erscheint) */
 async function neuesSpiel(page) {
@@ -72,9 +74,11 @@ test.describe('Spielstand aus dem Speicher', () => {
     await expect(page.locator('#weltgo')).toContainText('Weiter');
     await page.locator('#weltgo').click();
     await expect(titel(page)).toContainText('Theaterbüro');
-    await expect(page.locator('#inv .slot')).toHaveCount(2); // der Schlüssel und der Stadtplan (ein alter Stand bekommt ihn mit WELT.migriere)
-    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
-    await expect(page.locator('#inv [data-g="gibtsnicht"]')).toHaveCount(0);
+    // der Schlüssel in der Tasche, der Stadtplan als eigener Knopf (ein alter Stand bekommt ihn mit WELT.migriere), der unbekannte fehlt
+    await expect(page.locator('#tasche')).toHaveAttribute('aria-label', 'Tasche, 1 Gegenstand');
+    await expect(page.locator('#inv .slot.plan')).toHaveCount(1);
+    expect(await inTasche(page, 'schluessel')).toBe(true);
+    expect(await inTasche(page, 'gibtsnicht')).toBe(false);
     await ort(page, 'kalender').click();
     await talk(page).waitFor();
     expect(fehler).toEqual([]);
@@ -91,7 +95,7 @@ test.describe('Spielstand aus dem Speicher', () => {
     await page.locator('#weltgo').click();
     await page.locator('[data-sp="maedchen"]').click();
     await expect(titel(page)).toContainText(await page.evaluate(() => RAEUME[START.raum].titel));
-    await expect(page.locator('#inv .slot')).toHaveCount(0);
+    await expect(page.locator('#inv .slot')).toHaveCount(0); // vor der Anfangsszene: weder Tasche noch Stadtplan
     await talk(page).waitFor(); // die Anfangsszene beginnt von selbst
     expect(fehler).toEqual([]);
   });
@@ -159,7 +163,8 @@ test.describe('Rätsel im kleinen Querformat', () => {
     await expect(page.locator('#zurueck')).toBeHidden();
     await page.locator('#nx').click();
     await spricht(page);
-    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveCount(1);
+    expect(await inTasche(page, 'schluessel')).toBe(true);
+    await expect(page.locator('#tasche')).toHaveAttribute('aria-label', /^Tasche, \d+ Gegenst/);
     await expect(page.locator('#inv')).toBeVisible();
     await expect(page.locator('.world')).not.toHaveClass(/raetsel/);
     const welt = await gespeichert(page);
@@ -187,7 +192,7 @@ test.describe('Tastatur und Fokus', () => {
     await page.keyboard.press(' ');
     if (zeilen > 2) await expect(page.locator('#p .say')).not.toHaveText(zeile2);
     else await expect(talk(page)).toHaveCount(0); // zwei Zeilen: die Leertaste beendet die Erzählung
-    await expect(page.locator('#inv [data-g="blatt_a"]')).toHaveCount(0); // der Marktstand wurde dabei nicht ausgelöst
+    expect(await inTasche(page, 'blatt_a')).toBe(false); // der Marktstand wurde dabei nicht ausgelöst
   });
 
   test('eine gehaltene Taste löst einen Ort nicht immer wieder aus', async ({ page }) => {
@@ -228,16 +233,20 @@ test.describe('Tastatur und Fokus', () => {
     await expect(ort(page, 'schublade')).toBeFocused();
   });
 
-  test('die Leiste behält den Fokus: Enter öffnet die Ansicht, „In die Hand nehmen“ wählt, der Fokus kehrt auf den Gegenstand zurück', async ({ page }) => {
+  test('mit der Tastatur: Enter auf der Tasche öffnet sie, Enter auf dem Gegenstand die Ansicht, „In die Hand nehmen“, der Fokus landet auf der Hand', async ({ page }) => {
     await mitStand(page, stand({ tasche: ['schluessel', 'blatt_b'] }));
     await page.locator('#weltgo').click();
-    await page.locator('#inv [data-g="schluessel"]').focus();
+    await page.locator('#tasche').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.ov2.tasche')).toBeVisible();
+    await page.locator('.ov2.tasche .ding[data-g="schluessel"]').focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('.ov2.ansicht')).toBeVisible();
     await page.locator('.ov2.ansicht [data-a="nehmen"]').focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#inv [data-g="schluessel"]')).toBeFocused();
-    await expect(page.locator('#inv [data-g="schluessel"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#hand')).toBeFocused();
+    await expect(page.locator('#hand')).toHaveAttribute('aria-label', /In der Hand: /);
+    expect(await page.evaluate(() => W.z.hand)).toBe('schluessel');
   });
 
   test('der Fokusring ist auf hellem Hintergrund sichtbar (weiß mit dunklem Schatten)', async ({ page }) => {
@@ -301,7 +310,9 @@ test.describe('Kleinigkeiten', () => {
   test('die Leiste ist als Gruppe beschriftet', async ({ page }) => {
     await neuesSpiel(page);
     await expect(page.locator('#inv')).toHaveAttribute('role', 'group');
-    await expect(page.locator('#inv')).toHaveAttribute('aria-label', 'Tasche');
+    await expect(page.locator('#inv')).toHaveAttribute('aria-label', 'Leiste');
+    await expect(page.locator('#tasche')).toHaveAttribute('aria-label', /^Tasche, \d+ Gegenst/);
+    await expect(page.locator('#hand')).toHaveAttribute('aria-label', 'Hand: leer');
   });
 });
 
