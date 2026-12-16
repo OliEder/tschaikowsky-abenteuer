@@ -1,5 +1,5 @@
 {
- "version": "911be85e8993",
+ "version": "be977dc43958",
  "grund": [
   "index.html",
   "app.js",
@@ -10,6 +10,7 @@
   "ansicht.js",
   "offline.js",
   "welt.css",
+  "manifest.webmanifest",
   "audio/vo/00614744.mp3",
   "audio/vo/00bdddcb.mp3",
   "audio/vo/028df92c.mp3",
@@ -426,8 +427,14 @@
   "img/fig/warja.webp",
   "img/fig/wirt.webp",
   "img/fig/wirtssohn.webp",
+  "img/gegenstaende/plakat-rolle.webp",
+  "img/gegenstaende/plakat.jpg",
   "img/harfe.svg",
   "img/held.svg",
+  "img/icon/icon-180.png",
+  "img/icon/icon-192.png",
+  "img/icon/icon-32.png",
+  "img/icon/icon-512.png",
   "img/instrumente/becken.webp",
   "img/instrumente/bratsche.webp",
   "img/instrumente/celesta.webp",
@@ -484,6 +491,8 @@
   "img/szenen/aussen-instrumentenbauer.jpg",
   "img/szenen/aussen-kaffeehaus.jpg",
   "img/szenen/aussen-suesswaren.jpg",
+  "img/szenen/aussen-theater-ohne-plakat.jpg",
+  "img/szenen/aussen-theater-plakat-lose.jpg",
   "img/szenen/aussen-theater.jpg",
   "img/szenen/ballettsaal.jpg",
   "img/szenen/buchladen.jpg",
@@ -496,6 +505,8 @@
   "img/szenen/markt.jpg",
   "img/szenen/orchestergraben-probe.jpg",
   "img/szenen/orchestergraben.jpg",
+  "img/szenen/plakatwand-leer.jpg",
+  "img/szenen/plakatwand.jpg",
   "img/szenen/probebuehne.jpg",
   "img/szenen/suesswaren.jpg",
   "img/szenen/teestube.jpg",
@@ -509,7 +520,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 30783664,
+  "grund": 31976412,
   "musik": 0
  }
 }

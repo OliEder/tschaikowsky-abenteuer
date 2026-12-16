@@ -658,6 +658,22 @@ Der Auftraggeber am 16.12.2026: Der Graben passte mit rotem Vorhang und brauner 
 | `img/szenen/orchestergraben-probe.jpg` | `01a27e32-22cf-7be0-83ca-50d69afe6d10` | der neue Graben | derselbe Graben während der Probe: Musiker in dunklen Anzügen der Zeit, Harfenist links, Pauker hinten rechts, zwei Kontrabassisten rechts, das Dirigentenpult leer. Ersetzt die Fassung aus Welle 6. |
 | `img/fig/korrepetitor.webp` | `01a27e30-dd77-7360-82e5-581701742d86` | Stil: Bühnenbauer | Korrepetitor des Ballettsaals, um die fünfunddreißig, Zwicker, kleiner Schnurrbart, weißes Hemd, graue Weste, sitzt im Profil nach rechts auf einem Klavierhocker, die Hände wie auf Tasten (345×620; gehört an das Klavier am rechten Bildrand des Ballettsaals, etwa mit 0,85 der Höhe eines stehenden Erwachsenen) |
 
+## Vorläufiges App-Icon (`img/icon/`)
+Wunsch des Auftraggebers (17.12.2026): ein provisorisches Icon. `img/icon/icon-512.png`, `icon-192.png`, `icon-180.png` (Apple), `icon-32.png` (Reiter im Browser) sind Verkleinerungen bzw. eine Vergrößerung von `img/portraet.jpg` (Tschaikowski, 320×320, KI-erzeugt, wie in `CREDITS` genannt). Vorläufig: Die Vergrößerung auf 512 ist etwas weich; ein eigenes Icon im Stil des Spiels folgt mit dem Icon-Satz.
+
+## Das lose Plakat vor dem Theater (Welle 11, Befund B11)
+Nach der Regel des Auftraggebers vom 16.12.2026: Varianten eines vorhandenen Bildes entstehen durch direktes Bearbeiten, Eigenständiges wird erzeugt, Schrift wird gesetzt (keine der Dateien enthält Schrift).
+| Datei | Herkunft | Inhalt |
+|---|---|---|
+| `img/szenen/aussen-theater-plakat-lose.jpg` | direkt bearbeitet aus `aussen-theater.jpg` (nur die Ecke gezeichnet) | die Theaterfront wie bisher, am linken Plakat steht die untere rechte Ecke ab |
+| `img/szenen/aussen-theater-ohne-plakat.jpg` | direkt bearbeitet aus `aussen-theater.jpg` (nur die Papierfläche im linken Rahmen ersetzt, die Fläche stammt aus dem Bild selbst) | die Theaterfront wie bisher, die linke Tafel ist leer (blankes Brett mit Kleisterresten) |
+| `img/szenen/plakatwand.jpg` | erzeugt mit Artlist, Nano Banana 2, Bild-zu-Bild aus der Theaterfront `01a27521-ab34-7208-aed0-1f407660468d`: Erzeugung `01a27fc8-a496-7687-a0b1-e70ee1355233`, 130 Credits | Nahansicht der linken Tafel, frontal: geschnitzter Rahmen, das Plakat mit der Tänzerin, oben und unten ein leeres cremefarbenes Band für gesetzten Text, die untere rechte Ecke steht ab; rechts die Wandlaterne |
+| `img/szenen/plakatwand-leer.jpg` | direkt bearbeitet aus `plakatwand.jpg` (Innenfläche des Rahmens, in 1280er Pixeln 440,146 bis 839,656) | dieselbe Nahansicht mit leerem Brett |
+| `img/gegenstaende/plakat.jpg` | Ausschnitt des Papiers aus der Nahansicht, die abstehende Ecke aus den Flächenfarben geschlossen | das flache Plakat zum Ansehen (720×922): oben und unten je ein leeres Band, in das die Ansicht den Text setzt (Titel des Balletts, „vom Komponisten von Schwanensee und Dornröschen“, Ort und Datum) |
+| `img/gegenstaende/plakat-rolle.webp` | erzeugt mit Artlist, Nano Banana 2 (Stil: Icons `01a27f42-a7bc-7462-beaa-8304b7a9a3ff`): Erzeugung `01a27fc8-a4be-7726-bfe5-fbb20a327cce`, 130 Credits; freigestellt vor Magenta | das eingerollte Plakat mit Schnur, am offenen Ende ein Stück der Tänzerin (579×300) |
+
+Die Tafel liegt im Raumbild bei etwa x 705 bis 788, y 313 bis 490 (Pixel), das entspricht der Fläche des Orts `theater_aussen.plakat2`.
+
 ## Der Bühnenbauer am Kontrabass (Welle 10)
 Wunsch des Auftraggebers (16.12.2026): ein Bild, wie der Bühnenbauer den Kontrabass spielt. Erzeugt mit Artlist, Nano Banana 2 (Bild-zu-Bild aus der Figur des Bühnenbauers `01a27615-a2c1-77dd-9427-766a4d12b330`, 16:9, 2K), 130 Credits.
 | Datei | Erzeugungs-Id | Inhalt | Aufbereitung |

@@ -102,6 +102,21 @@ async function offPruefen(){
   }catch(e){OFF.status='unvollstaendig'}
   offZeigen();offFrage()}
 
+/* Update: Wartet eine fertig geladene neue Fassung, bietet die Seite an, sofort zu wechseln (updateBereit in app.js zeigt den Hinweis).
+   Beim allerersten Laden (noch keine Fassung aktiv) gibt es nichts zu melden. */
+let offWartend=null;
+function offUpdateMelden(reg){
+  if(!reg||!reg.waiting||!navigator.serviceWorker.controller)return;
+  offWartend=reg.waiting;OFF.neueVersion=true;if(typeof updateBereit==='function')updateBereit()}
+function offUpdateJetzt(){
+  let neu=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!neu){neu=true;location.reload()}});
+  if(offWartend)offWartend.postMessage({typ:'jetzt'});else location.reload()}
+function offUpdateBeobachten(reg){
+  offUpdateMelden(reg);
+  reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed')offUpdateMelden(reg)})});
+  /* kommt die Seite wieder nach vorn (iPad, lange offener Reiter), nach einer neuen Fassung sehen */
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}
+
 function offStart(){
   if(!offMoeglich()){OFF.status='nicht-moeglich';return}
   const mit=/[?&]sw=1\b/.test(location.search);
@@ -114,7 +129,7 @@ function offStart(){
       if(update){if(m.n===m.von){OFF.neueVersion=true;offPruefen()}}
       else{OFF.status='laedt';OFF.n=m.n;OFF.von=m.von;OFF.neuGeladen=true;offZeigen();if(m.n===m.von)offPruefen()}}
     if(m.typ==='fehler'&&!update){OFF.status='fehler';OFF.fehler=m.text;offZeigen()}});
-  navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});return navigator.serviceWorker.ready}).then(offPruefen)
+  navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});offUpdateBeobachten(reg);return navigator.serviceWorker.ready}).then(offPruefen)
     .catch(e=>{OFF.status='fehler';OFF.fehler=String(e);offZeigen()})}
 
 /* Einhängepunkt für app.js: Karte auf der Seite „Info" */
