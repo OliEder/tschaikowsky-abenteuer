@@ -55,6 +55,10 @@ Stand (2026-12-17): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auf
   in einem Raum mit `musik:'klavier'` jede Fassung (Hören-Ort, `klaenge`, `dirigieren`, `takt`) nur `klavier`, jedes `vorspiel` nur auf dem Klavier, ein Hören-Ort nennt
   `fassung` ausdrücklich. Der Pianist (`ballettsaal.korrepetitor`, `art:'figur'`, Bild `img/fig/korrepetitor.webp`) sitzt stumm links vor dem Klavier; `figur`-Bilder
   sind jetzt auch an `art:'figur'` erlaubt. Ganz alte Stände mit angetippter blau-goldener Tür bekommen den Übergang (Test zur Mutante).
+  Wald fertig: `schneeflocken` mit Noten der Klangwerkstatt (Abgabe `craft-out/klangwerkstatt/abgabe-akt3/noten-schneeflocken.md`): leggiero-Thema, Takte 37 bis 44 der
+  Nr. 9 „Valse des flocons de neige“, Klavierauszug von S. I. Tanejew (P. Jurgenson, gemeinfrei, IMSLP30803), S. 77, e-Moll, 3/4, hier in doppelten Notenwerten als 3/2,
+  34 Töne (Pausen dem Ton davor zugeschlagen), kein Ton unsicher; auf dem gezupften Kontrabass mit `lage:-2` (e2 bis g3). `pruefung.js`: Eine Melodie mit `ohneBlatt:true`
+  braucht weder `ausschnitt` noch `summen` noch einen Klaviersatz bei Tschaikowski und darf als einzige die Dauer 12 (punktierte Ganze im 3/2) haben, denn sie hat kein Notenbild.
 - **K29** Auflagen der Prüfung: Freigabe-Schnitt (Stationen Süßwaren und Bühnenbau mit `braucht:['auftrag2']` und `sperrgrund`, Ladentür und Werkstatttor ebenso),
   Pips Weg-Hinweis (`weiter` je Raum, `WELT.hinweis` nie leer), Sachtests statt Zustandszahl, Raum-Tests in drei Dateien mit `raeume-hilfen.js`, `loesbar` mit
   `alle:true` und Spielstand als Start, Belege K28 nachgetragen, `AKTE` mit `titel` und `ausblick`, `BLAETTER_GESAMT`, kleine Korrekturen (Kontrabass, Kommentar).
@@ -92,7 +96,7 @@ Stand (2026-12-17): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auf
 
 ## Kosten und Messwerte
 - Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). K20 3250 (das Pult braucht keine drei Melodien mehr, `kennt:` hängt an `gehoert:`, das Zusammensetzen ist ein Zug wie die Kombination). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
-- Zustände K30: 8770 (Hauptlauf, unverändert durch die Regel zur Musik je Raum). Mutationen K30: 10 an den Räumen (zwei überlebten zuerst: Vorhang immer offen, Übergang nur für K28-Stände; Tests dazu), 10 an der Regel zur Musik je Raum.
+- Zustände K30: 8770 (Hauptlauf, unverändert durch die Regel zur Musik je Raum und die Noten des Walds). Tests K30 (Abschluss): 1132 grün, kein `todo`. Mutationen K30: 10 an den Räumen (zwei überlebten zuerst: Vorhang immer offen, Übergang nur für K28-Stände; Tests dazu), 10 an der Regel zur Musik je Raum (alle getötet), 10 am Schneeflockenwalzer und an `ohneBlatt` (eine überlebte zuerst: ais′ statt a′; Test der neun Töne dazu).
 - Laufzeit `npm test`: K29 etwa 19 Sekunden (K28 etwa 55, darum K29 die Teilung der Raum-Tests und Fragen an den Hauptlauf statt eigener Läufe); K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
 - Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`); K20 839, K21 849 (je dazu 2 `todo`); K22 889 (ohne `todo`); K23 915; K24 944 (dazu 1 `todo`); K25 946 (ohne `todo`); K26 1006; K27 1018; K28 1097 (Zustände: Ende Etappe a 8522, b 9434, c 10382, d mit Ziel Akt 2 10430; Mutationen K28 a 20, b 20, c 21, d 15, je Überlebende durch Tests getötet). Zustände K26 und K27 unverändert 6498 (K27: mit instrument:floete im Schlüssel wären es 9774, ebenfalls lösbar ohne Sackgasse; die Flagge lenkt keinen Zug außer dem Geschenk) (Instrumente, Klavierspiel und Probe ändern keinen Zug des Hauptwegs). Zustände K21 und K22 unverändert 3250, K23 3698 (das Ablegen am Pult ist ein eigener Zug vor der Frage). K24 6498: Blatt 2 folgt auf Blatt 1, darum wächst der Suchraum nur additiv; gekürzt ist die Erzählung des Buchhändlers (erst nach `blatt2_suche`), sonst wäre `gelernt:handlung1` schon in der Zeit von Blatt 1 wirksam. Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
 - Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu), K21 5 von 5, K22 (Teil B) 18 von 18, K23 22 von 22 (zwei überlebten zuerst: Abgeben trotz Sperre, Zusammensetzen mit einem Stück; Tests dazu), K24 27 von 27 (eine überlebte zuerst: eine Lage mit einer Karte zu viel; Test dazu).
@@ -103,8 +107,6 @@ Stand (2026-12-17): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auf
    mit `braucht:['auftrag3']`, Auftakt mit Iwanow und dem Pianisten (Trepak am Klavier), Hören-Orte (Spieluhr, Musiker, Matrose, Drehorgel mit Trepak), Wissen mit Belegen,
    `loesbar` mit `halt` (Hauptlauf hält am Ende von Akt 2), `akt_ende` an Antworten in `WELT.knoten`, `tests/raeume-akt3.test.js`. Weiter mit `git stash apply a57aec3`
    (enthält auch die K30-Regel; beim Anwenden die Konflikte in `pruefung.js` und den Tests zugunsten des Commits von K30 lösen).
-2. **Wald (Schneeflockenwalzer):** sobald die Klangwerkstatt Noten liefert, `schneeflocken` ohne `vorlaeufig` mit `takt`, `noten` (Lage für den Kontrabass) und
-   Klängen eintragen; der `todo`-Test in `tests/raeume-akt2.test.js` wird dann ein echter Test.
 3. **K15 Hausplan:** Bühne und Zuschauerraum im Foyer werden Ausgänge, sobald ihre Räume stehen (die Rundbogentür zum Probensaal ist seit K28 ein Ausgang); Hausplan als
    eigene `KARTE`-Instanz „haus“.
 4. **Textstudio:** alle gesprochenen Texte in eine Textdatei `texte.js` (Schlüssel je Zeile), damit Auftraggeber und Sprecher sie ohne Code lesen und ändern können.
@@ -113,7 +115,6 @@ Stand (2026-12-17): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auf
    je Blatt ein Notenpult-Ort an derselben Stelle (`zeige` mit den Flaggen der vorigen Blätter, nie zugleich sichtbar), ein Hören-Ort mit `nennt:true`, Rat-Reihen.
 
 ## Blockiert durch
-- **Schneeflockenwalzer:** Noten und Klänge von der Klangwerkstatt (bis dahin spielt das `vorspiel` des Walds nichts).
 - **Sprecher G, H, Z, W, N, S** (Akt 2) fehlen noch in `WHO` (`data.js`) und `FIG` (`app.js`); B und D stehen dort seit Version 13. Trägt die Integration ein.
 - **Aufnahmen:** Alle Texte von Akt 1 sind Entwürfe ohne Aufnahme. Erst wenn der Auftraggeber einen Raum auf `fertig:true` setzt, braucht jeder seiner Sätze (samt Leerklicks und `PIP_WARTE`) eine Aufnahme (`tests/vertonung.test.js`).
 
@@ -152,7 +153,7 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   beginnt oder endet mit einer Flagge. Orchestergraben: `orchestergraben-probe.jpg` während der Proben (bis `auftrag2`; mit `buehnenbild_steht` bis `blatt4_benannt`),
   Zuschauerraum: `zuschauerraum-probe.jpg` mit `buehnenbild_steht` bis `akt2_ende`.
 - Übergang in Akt 2 jetzt an der blau-goldenen Tür (`foyer.zuschauerraum`, `akt_ende:1`); die Rundbogentür `foyer.ballettsaal` öffnet mit `auftrag2`.
-- Eine Melodie mit `vorlaeufig:true` (Schneeflockenwalzer) hat noch keine Noten und Klänge: ein `vorspiel` damit spielt die Ansicht erst, wenn die Noten da sind.
+- Eine Melodie mit `vorlaeufig:true` hat noch keine Noten und Klänge (derzeit keine; der Schneeflockenwalzer hat seit dem Nachtrag K30 Noten).
 
 **K30, vollständige Schnittstellen für A24 (Darstellung von Akt 2):**
 - **Raum-Ids:** `probensaal` gibt es nicht mehr. Akt 2 spielt in `ballettsaal` (Bild `ballettsaal.jpg`, Maßstab 1.4, Eingang `tuer` [46,92]), `zuschauerraum`
@@ -169,8 +170,11 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   `o.figur` schon unabhängig von der Art (ansicht.js `figurSvg`). Er sitzt im Profil nach rechts auf einem Hocker, etwa 0,85 der Höhe eines stehenden Erwachsenen:
   Wunsch an die Ansicht, sitzende Figuren kleiner zu zeichnen (z. B. eine Tabelle Figur → Höhenfaktor), sonst ist er so groß wie ein Stehender. Antippen: `reaktionen`.
 - **Hören-Orte als Probe:** `probe:{wenn,nicht,pause}`; außerhalb der Bedingung liefert `ausloesen` `{art:'pause',lines}`.
-- **Kulissen:** `buehnenbau.stimmung` (Rätselart `zuordnen`) spielt je Paar ein `vorspiel` auf dem Kontrabass; der Wald (`k_wald`) nennt `schneeflocken`, eine vorläufige
-  Melodie ohne Noten: dieses `vorspiel` stumm lassen (oder nur das Instrument zeigen), bis die Noten kommen.
+- **Kulissen:** `buehnenbau.stimmung` (Rätselart `zuordnen`) spielt je Paar ein `vorspiel` auf dem Kontrabass (Einzeltöne, `lage` des Instruments); der Wald (`k_wald`)
+  spielt `schneeflocken` (34 Töne, `takt:'3/2'`, letzte Dauer 12 = punktierte Ganze; die Melodie hat kein Blatt, kein `ausschnitt`, kein `klang`).
+  **Wunsch Tempo:** Im Originaltempo dauert eine Einheit (Sechzehntel des Originals) nur 69 ms, gezupft verwischt das. `vorspiel` kennt kein Tempo; bitte den Schneeflockenwalzer
+  langsamer zupfen, etwa 125 ms je Einheit (Viertel des Originals = 120, wie die Hörprobe der Klangwerkstatt, Abschnitt 1). Gilt das Tempo der Ansicht für alle Vorspiele, genügt
+  eine Ausnahme für `schneeflocken`; sonst kann `vorspiel` ein Feld `tempo` bekommen (Wunsch an kern).
 - **Gegenüber K28/K29 geändert:** Raum `probensaal` → `ballettsaal`, `zuschauerraum`, `orchestergraben` (Orte: `orchester`, `floeten`, `dirigent_auftakt`, `dirigent`,
   `pult` im Graben, `probe2` im Zuschauerraum); Übergang in Akt 2 an `foyer.zuschauerraum` statt an `foyer.probensaal`; neue Felder `bilder` und `musik` am Raum;
   `WELT.raumBild`; `vorlaeufig`/`ohneBlatt` an Melodien. `WELT.migriere` hängt alte Stände um (Raum, `erledigt`, `nuss:probensaal`, Position).

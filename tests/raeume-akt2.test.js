@@ -294,8 +294,13 @@ test('Kulissen und ihre Musik (Entscheidung des Auftraggebers): Wald Schneeflock
   assert.match(q.frage.join(' '),/Schneeflocken einen Walzer/);
   const s=KATALOG.melodien.schneeflocken;assert.equal(s.ohneBlatt,true);assert.ok(!KOMBI.some(k=>k.melodie==='schneeflocken'),'kein Blatt');
 });
-test('Offen: die Noten des Schneeflockenwalzers liefert die Klangwerkstatt',{todo:'bis die Klangwerkstatt Noten und Klänge liefert'},()=>{
-  const s=KATALOG.melodien.schneeflocken;assert.ok(!s.vorlaeufig&&Array.isArray(s.noten)&&s.klang);
+test('Schneeflockenwalzer: leggiero-Thema der Klangwerkstatt (Tanejew S. 77, Takte 37 bis 44), 3/2 in doppelten Notenwerten, ganz im Umfang des gezupften Kontrabasses',()=>{
+  const s=KATALOG.melodien.schneeflocken;assert.equal(s.vorlaeufig,undefined);assert.equal(s.takt,'3/2');assert.equal(s.noten.length,34);
+  assert.equal(s.noten.reduce((a,[,d])=>a+d,0),96,'acht Takte zu zwölf');assert.deepEqual(s.noten[0],['g5',2]);assert.deepEqual(s.noten[33],['b4',12]);
+  assert.deepEqual([...new Set(s.noten.map(([t])=>t))].sort(),['a#4','b4','c#5','c5','e4','e5','f#5','g4','g5'],'neun Töne, mit cis″ und ais′ wie im Klavierauszug');
+  assert.equal(s.klang,undefined,'nur Vorspiel, kein Hören-Ort');assert.equal(s.ausschnitt,undefined);
+  const k=KATALOG.instrumente.kontrabass,mid=t=>{const m=t.match(/^([a-g])(#|b)?(\d)$/);return 12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)};
+  for(const[t]of s.noten){const x=mid(t)+12*k.lage;assert.ok(x>=mid(k.umfang[0])&&x<=mid(k.umfang[1]),t)}
 });
 
 /* ---- K30: Musik je Raum, Korrepetitor, Bild des Zuschauerraums, alte Stände ---- */

@@ -484,7 +484,7 @@ function pruefeVerweise(R,K,extra={}){
     const i=hat(instr,o.spielbar)&&obj(instr[o.spielbar])?instr[o.spielbar]:null;
     if(!i||i.art!=='melodie')f.push(k+': spielbar '+o.spielbar+' ist kein Melodieinstrument im Katalog');
     if(obj(o.spielsaetze)&&obj(KAT.melodien)){
-      for(const[m,x]of Object.entries(KAT.melodien))if(!(obj(x)&&x.vorlaeufig===true)&&!hat(o.spielsaetze,m))f.push(k+': spielsaetze: Satz fehlt für '+m); // eine vorläufige Melodie hat noch keine Noten
+      for(const[m,x]of Object.entries(KAT.melodien))if(!(obj(x)&&(x.vorlaeufig===true||x.ohneBlatt===true))&&!hat(o.spielsaetze,m))f.push(k+': spielsaetze: Satz fehlt für '+m); // eine vorläufige Melodie hat noch keine Noten, eine ohne Blatt lernt das Kind nie kennen
       for(const m of Object.keys(o.spielsaetze))if(!hat(KAT.melodien,m))f.push(k+': spielsaetze: unbekannte Melodie '+m)}}
   for(const[id,i]of Object.entries(instr))if(obj(i)&&text(i.ort)){ // ein Instrument mit ort steht dort und wird nicht gefunden
     const[r,oid]=i.ort.split('.'),o=hat(R,r)&&obj(R[r])&&Array.isArray(R[r].orte)?R[r].orte.find(x=>obj(x)&&x.id===oid):null;
@@ -616,7 +616,7 @@ function pruefeKatalog(KAT){
       for(const n of['name','fundort'])if(!text(m[n]))fe(n+' fehlt');
       if(!Array.isArray(m.aehnlich))fe('aehnlich muss eine Liste sein');
       continue}
-    for(const n of['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt');
+    for(const n of m.ohneBlatt===true?['name','fundort']:['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt'); // ohne Blatt: nur Noten für ein Vorspiel, kein Ausschnitt, kein Summen
     const t=typeof m.takt==='string'?m.takt.match(TAKT):null;
     if(!t)fe('takt muss wie 4/4 aussehen (Nenner 2, 4 oder 8)');
     if(!Array.isArray(m.noten)||m.noten.length<4)fe('noten brauchen mindestens 4 Töne');
@@ -626,7 +626,7 @@ function pruefeKatalog(KAT){
         const wer='Note '+(i+1);
         if(!(Array.isArray(n)&&n.length===2)){schlecht++;return fe(wer+' muss [Ton, Dauer] sein')}
         if(!(typeof n[0]==='string'&&TON.test(n[0])))fe(wer+' hat einen ungültigen Ton '+n[0]);
-        if(DAUERN.includes(n[1]))summe+=n[1];else{schlecht++;fe(wer+' hat eine ungültige Dauer '+n[1])}});
+        if(DAUERN.includes(n[1])||(m.ohneBlatt===true&&n[1]===12))summe+=n[1];else{schlecht++;fe(wer+' hat eine ungültige Dauer '+n[1])}}); // 12 (punktierte Ganze im 3/2) nur ohne Blatt: kein Notenbild
       if(t&&!schlecht&&summe%((+t[1])*8/(+t[2]))!==0)fe('Noten füllen keine ganzen Takte ('+summe+' Achtel, Takt '+m.takt+')')}
     if(m.klang!==undefined){
       if(!obj(m.klang))fe('klang muss ein Objekt sein');

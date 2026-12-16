@@ -1855,6 +1855,13 @@ test('prüfen: eine vorläufige Melodie (vorlaeufig:true) braucht nur Namen und 
   k.melodien.schnee.vorlaeufig='ja';hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: vorlaeufig muss true sein oder fehlen');
   k.melodien.schnee.vorlaeufig=true;k.melodien.schnee.ohneBlatt=1;hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: ohneBlatt muss true sein oder fehlen');
 });
+test('prüfen: eine Melodie ohne Blatt (ohneBlatt:true) mit Noten braucht weder ausschnitt noch summen; Takt und Noten werden geprüft',()=>{
+  const k=katOk();k.melodien.schnee={name:'Schneeflockenwalzer',fundort:'aus der Werkstatt',ohneBlatt:true,takt:'3/2',noten:[['g5',2],['g5',1],['e5',1],['g5',8]],aehnlich:[]};
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[]);
+  k.melodien.schnee.takt='3';hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: takt muss wie 4/4 aussehen');
+  k.melodien.schnee.takt='3/2';k.melodien.schnee.noten=[['g5',12],['e5',6],['g5',6],['b4',12]];assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[],'punktierte Ganze im 3/2 ohne Notenbild');
+  delete k.melodien.schnee.ohneBlatt;const f=PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k});hat(f,'Katalog: Melodie schnee: ausschnitt fehlt');hat(f,'Katalog: Melodie schnee: Note 1 hat eine ungültige Dauer 12');
+});
 
 /* ---- K30: im Ballettsaal spielt nur das Klavier, Orchester nur an Orchester-Orten ---- */
 const musikWelt=()=>{const R=hoerWelt();Object.assign(orgelIn(R),{fassung:'klavier'});return R};

@@ -14,7 +14,7 @@ const irgendwo=p=>hauptAlle().some(p); // gibt es im Hauptlauf einen erreichbare
 const wurzel=path.join(__dirname,'..');
 const da=f=>assert.ok(fs.existsSync(path.join(wurzel,f)),'Datei fehlt: '+f);
 const alleOrte=()=>Object.entries(RAEUME).flatMap(([rid,r])=>r.orte.map(o=>[rid,o]));
-const MELODIEN=Object.fromEntries(Object.entries(KATALOG.melodien).filter(([,m])=>!m.vorlaeufig)); // ohne vorläufige Melodien (noch ohne Noten und Klänge)
+const MELODIEN=Object.fromEntries(Object.entries(KATALOG.melodien).filter(([,m])=>!m.vorlaeufig&&!m.ohneBlatt)); // Melodien mit Blatt, Hören-Ort und Klängen (ohne vorläufige und ohne die nur für ein Vorspiel, wie den Schneeflockenwalzer)
 const AKT1=['markt','buero','arbeitszimmer','buchladen','foyer','theater_aussen','buchladen_aussen'],AKT2=['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'];
 const akt1Orte=()=>alleOrte().filter(([rid])=>AKT1.includes(rid)),AKT1_MELODIEN=['marsch','walzer','zuckerfee'];
 const knoten=o=>Object.values(o.knoten||{});

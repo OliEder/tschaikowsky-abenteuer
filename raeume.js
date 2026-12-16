@@ -845,8 +845,11 @@ const KATALOG={
    noten:[['bb4',2],['eb5',2],['c5',1],['g5',1],['f5',1],['bb4',1],['eb5',1],['d5',1],['c5',1],['bb4',1],['d5',2],['c5',2],['bb4',2],['eb5',2],['c5',1],['g5',1],['f5',1],['bb5',1],['g5',1],['f5',1],['eb5',1],['d5',1],['c5',1],['d5',1],['bb4',2]],aehnlich:[]},
   /* Tanz der Rohrflöten: Vorschlag der Klangwerkstatt (Flöten-Oberstimme), davon die Takte 3–6 der Partitur; wie bei der Zuckerfee mit doppelten Notenwerten als 2/2
      und eine Oktave tiefer notiert, als es klingt (so bleibt das Notenbild bis c6, und Glockenspiel und Kontrabass liegen in ihrem Umfang). Gehört nur bei der Probe. */
-  /* Schneeflockenwalzer: kein Blatt, nur Stimmung (der Bühnenbauer zupft ihn zum verschneiten Wald). Die Noten liefert die Klangwerkstatt (vorlaeufig: ohne Noten und Klänge). */
-  schneeflocken:{name:'Schneeflockenwalzer',fundort:'aus der Werkstatt des Bühnenbauers',vorlaeufig:true,ohneBlatt:true,aehnlich:[]},
+  /* Schneeflockenwalzer: kein Blatt, nur Stimmung (der Bühnenbauer zupft ihn zum verschneiten Wald). leggiero-Thema, Klavierauszug Tanejew
+     S. 77, Takte 37–44 der Nr. 9, e-Moll; in doppelten Notenwerten als 3/2 notiert (im Original 3/4 mit Sechzehnteln). Kontrabass: lage -2 (e2 bis g3).
+     Pausen sind dem Ton davor zugeschlagen. Kein Klang und kein Ausschnitt: nur das Vorspiel aus Einzeltönen. */
+  schneeflocken:{name:'Schneeflockenwalzer',fundort:'aus der Werkstatt des Bühnenbauers',ohneBlatt:true,takt:'3/2',
+   noten:[['g5',2],['g5',1],['e5',1],['g5',6],['f#5',1],['c#5',1],['f#5',6],['e5',1],['c5',1],['e5',6],['e5',1],['b4',1],['e5',6],['c5',1],['a#4',1],['c5',6],['b4',1],['g4',1],['b4',6],['g4',1],['e4',1],['g4',6],['g4',1],['e4',1],['g4',6],['g4',1],['e4',1],['g4',6],['g4',1],['e4',1],['g4',6],['g4',1],['e4',1],['b4',12]],aehnlich:[]},
   rohrfloeten:{name:'Tanz der Rohrflöten',fundort:'aus dem Orchestergraben',ausschnitt:'stuecke/rohrfloeten/rohrfloeten-floeten-3-18',summen:'stuecke/rohrfloeten/rohrfloeten-summen-3-18',
    klang:klang('rohrfloeten',{orchester:'1-18',klavier:'1-18',summen:'3-18',floeten:'3-18'}),takt:'2/2',
    noten:[['d4',1],['c#4',1],['d4',1],['c#4',1],['d4',2],['c#4',2],['e4',2],['d4',2],['f#5',4],['g5',1],['f#5',1],['g5',1],['f#5',1],['e5',1],['d5',1],['a4',1],['f#4',1],['d4',4],['c#5',4]],aehnlich:[]}},
