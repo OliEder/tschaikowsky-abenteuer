@@ -1817,3 +1817,23 @@ test('loesbar: der Suchlauf kann bei einem Spielstand beginnen (zum Beispiel am 
   const r=PRUEFUNG.loesbar(R,KOMBI,z,y=>y.raum==='b');assert.equal(r.loesbar,true);
   assert.deepEqual(z.tasche,['schluessel'],'der Stand selbst bleibt unverändert');
 });
+test('loesbar: eine Flagge, die nur eine Station liest (braucht), zählt zum Zustand; sonst fände der Suchlauf den Weg nicht',()=>{
+  const R=welt();R.a.orte=[{id:'schild',art:'ansehen',x:20,y:50,cap:'Schild',flagge:'frei',lines:['E|Ein Schild.']},{id:'weg',art:'ausgang',x:90,y:50,cap:'Stadt',ziel:'karte',fuehrt:'Stadt'}];
+  const K={stationen:{a:{name:'A',x:1,y:1,einstieg:['a','start']},b:{name:'B',x:2,y:2,einstieg:['b','tuer'],braucht:['frei'],sperrgrund:'E|Erst später.'}},wege:[['a','b',[]]],raumStation:{a:'a',b:'b'}};
+  assert.equal(PRUEFUNG.loesbar(R,KOMBI,START,z=>z.raum==='b',{karte:K}).loesbar,true);
+});
+
+/* ---- K29 Zusatz: Akte mit Titel und Ausblick, Zahl der Blätter im ganzen Spiel ---- */
+const akteOk=()=>[{akt:1,titel:'Eins',ziel:z=>true,freigegeben:true,ausblick:['E|Bald geht es weiter.']},{akt:2,titel:'Zwei',ziel:z=>true,freigegeben:false,ausblick:['E|Mehr kommt noch.','P|Ich freu mich!']}];
+test('prüfen: Akte mit Titel, Ziel, Freigabe und Ausblick und die Zahl der Blätter sind gültig',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:akteOk(),blaetterGesamt:8}),[]);
+});
+for(const[wer,aendere,meldung]of[
+ ['Akt ohne Titel',(A,E)=>{A[0].titel=''},'Akte: Akt 1: titel fehlt'],
+ ['Akt ohne Ziel',(A,E)=>{delete A[1].ziel},'Akte: Akt 2: ziel muss eine Funktion sein'],
+ ['Nummern nicht fortlaufend',(A,E)=>{A[1].akt=3},'Akte: Akt Nr. 2 muss akt 2 haben'],
+ ['Ausblick zu lang',(A,E)=>{A[0].ausblick=['E|a','E|b','E|c']},'Akte: Akt 1: ausblick braucht ein bis zwei Zeilen'],
+ ['Ausblick ohne Sprecher',(A,E)=>{A[0].ausblick=['Bald.']},'Akte: Akt 1: Zeile ohne gültigen Sprecher: Bald.'],
+ ['freigegeben nach einem gesperrten Akt',(A,E)=>{A[0].freigegeben=false;A[1].freigegeben=true},'Akte: Akt 2 ist freigegeben, Akt 1 aber nicht'],
+ ['Blätter keine Zahl',(A,E)=>{E.blaetterGesamt='acht'},'Akte: blaetterGesamt muss eine ganze Zahl ab 1 sein'],
+])test('prüfen: '+wer,()=>{const A=akteOk(),E={akte:A,blaetterGesamt:8};aendere(A,E);hat(PRUEFUNG.pruefen(welt(),KOMBI,START,E),meldung)});

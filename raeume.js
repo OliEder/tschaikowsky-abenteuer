@@ -814,7 +814,7 @@ const KATALOG={
   /* Melodieinstrumente: lage ist der Oktavversatz gegen die Noten des Katalogs (a4 bis g5), umfang der Tonraum, den das Spiel nutzt.
      Querflöte (schenkt der Drehorgelspieler): c4 bis c7, im Spiel wie notiert (Vorschlag der Klangwerkstatt). Klavier: 88 Tasten, a0 bis c8; es bleibt bei Tschaikowski (ort). */
   glockenspiel:{name:'Glockenspiel',familie:'Schlagwerk',art:'melodie',lage:1,umfang:['c5','c7'],bild:'img/instrumente/glockenspiel.webp',klang:'audio/instr/glockenspiel.mp3',text:'Das Glockenspiel hat Metallplatten in einer Reihe. Man schlägt sie mit kleinen Schlägeln an. Lange Platten klingen tief, kurze hoch.'},
-  kontrabass:{name:'Kontrabass',familie:'Streicher',art:'melodie',lage:-2,umfang:['e1','c4'],gross:true,bild:'img/instrumente/kontrabass.webp',klang:'audio/instr/kontrabass.mp3',text:'Der Kontrabass ist das größte Streichinstrument im Orchester. Er ist größer als ein Erwachsener und klingt sehr tief.'},
+  kontrabass:{name:'Kontrabass',familie:'Streicher',art:'melodie',lage:-2,umfang:['e1','c4'],gross:true,bild:'img/instrumente/kontrabass.webp',klang:'audio/instr/kontrabass.mp3',text:'Der Kontrabass ist das größte Streichinstrument im Orchester. Er ist etwa so groß wie ein Erwachsener und klingt sehr tief.'},
   floete:{name:'Querflöte',familie:'Holzbläser',art:'melodie',lage:0,umfang:['c4','c7'],bild:'img/instrumente/floete.webp',klang:'audio/instr/floete.mp3',text:'Die Querflöte hält man quer vor den Mund und bläst über ein Loch, wie über den Rand einer Flasche. Sie ist heute meist aus Metall, gehört aber zu den Holzbläsern. Sie klingt hell und weich.'},
   klavier:{name:'Klavier',familie:'Tasteninstrumente',art:'melodie',lage:0,umfang:['a0','c8'],ort:'arbeitszimmer.klavier',text:'Das Klavier hat 88 Tasten. Drückt man eine Taste, schlägt ein kleiner Hammer auf eine Saite.'}},
  wissen:{
@@ -886,5 +886,9 @@ const START={raum:'foyer',eingang:'eingang'};
    ist Akt n+1 nicht freigegeben, zeigt die Ansicht dort nur den Abschluss von Akt n und tritt nicht ein (der veröffentlichte Ausschnitt endet nach Akt n). */
 const ZIEL_AKT1=z=>z.blaetter.includes('b1')&&z.blaetter.includes('b2');
 const ZIEL=z=>['b1','b2','b3','b4'].every(b=>z.blaetter.includes(b)); // Akt 2: vier Blätter benannt
-const AKTE=[{akt:1,ziel:ZIEL_AKT1,freigegeben:true},{akt:2,ziel:ZIEL,freigegeben:false}];
-if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE};
+/* Szene „Ende von Akt n“: titel und ausblick je Akt (der Ausblick verspricht nichts, was noch nicht freigegeben ist), BLAETTER_GESAMT für „zwei von acht Notenblättern“ */
+const BLAETTER_GESAMT=8;
+const AKTE=[
+ {akt:1,titel:'Ankunft und Auftrag',ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
+ {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',ziel:ZIEL,freigegeben:false,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']}];
+if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,BLAETTER_GESAMT};

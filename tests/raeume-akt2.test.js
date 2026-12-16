@@ -265,3 +265,10 @@ test('Voraussetzungen von Akt 2 halten in jedem Zustand des Hauptlaufs (Pult, Kl
   nie(z=>['suesswaren','buehnenbau','suesswaren_aussen','buehnenbau_aussen'].includes(z.raum)&&!z.flaggen.akt1_ende,'Laden oder Werkstatt in Akt 1');
   assert.ok(Z.some(z=>z.erledigt['probensaal.pult'])&&Z.some(z=>z.flaggen.buehnenbild_steht),'die Rätsel werden im Lauf gelöst');
 });
+test('Die Akte tragen Titel und Ausblick; das ganze Spiel hat acht Blätter; der Ausblick nach Akt 1 verspricht nichts, solange Akt 2 nicht freigegeben ist',()=>{
+  const{BLAETTER_GESAMT}=require('../raeume.js');assert.equal(BLAETTER_GESAMT,8);
+  assert.deepEqual(AKTE.map(a=>a.titel),['Ankunft und Auftrag','Durch den Schnee ins Süßigkeitenreich']);
+  for(const a of AKTE)assert.ok(a.ausblick.length>=1&&a.ausblick.length<=2,a.akt);
+  if(!AKTE[1].freigegeben)assert.ok(!/Probe|Akt 2|Süßwaren|Werkstatt|geht es weiter|gleich/i.test(AKTE[0].ausblick.join(' ')),'Ausblick verspricht Akt 2: '+AKTE[0].ausblick);
+  assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,{...extra,akte:AKTE,blaetterGesamt:BLAETTER_GESAMT}),[]);
+});

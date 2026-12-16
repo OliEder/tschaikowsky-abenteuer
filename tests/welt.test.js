@@ -1794,3 +1794,8 @@ test('hinweis: ein Raum hinter einer verschlossenen Tür ist kein Ziel; ohne off
   const z=WELT.neu(R,START);z.raum='a';z.erledigt['a.dose']=true;z.erledigt['a.tuer']=true; // Tür ohne Schlüssel zu, b nicht erreichbar
   const h=WELT.hinweis(z,R,KOMBI);assert.equal(h.text,'P|a1');assert.deepEqual(h.weiter,{raum:'a',ort:'rat'});
 });
+test('hinweis: der Weg-Hinweis zieht einen Ort vor, der sich jetzt auslösen lässt, vor einem gesperrten',()=>{
+  const R=welt();R.a.weiter=['P|a1','P|a2','P|a3'];R.b.weiter=['P|b1','P|b2','P|b3'];R.a.orte.reverse(); // die Tür (gesperrt) steht vor der Dose
+  const z=WELT.neu(R,START);z.raum='b';z.erledigt['b.raetsel']=true;z.erledigt['b.tor']=true;
+  assert.deepEqual(WELT.hinweis(z,R,KOMBI).weiter,{raum:'a',ort:'dose'});
+});

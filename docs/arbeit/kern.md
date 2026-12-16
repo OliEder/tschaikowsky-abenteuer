@@ -1,8 +1,8 @@
 # Strang kern
 
-Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K28 sind erledigt; Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K28 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K29 sind erledigt (K29: Auflagen aus der Prüfung von K19 bis K28); Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K29 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
-`npm test`: 1097 Tests, alle grün, kein `todo` (Laufzeit etwa 60 Sekunden, davon die meisten in den Suchläufen zu Blatt 3 und 4) (die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf mit Ziel Akt 2 (vier Blätter): 10430 Zustände (zuvor Akt 1: 6498), lösbar, keine Sackgasse, jeder Ort erreichbar.
+`npm test` (Stand K29): alle Tests grün, kein `todo`, Laufzeit etwa 19 Sekunden (die Raum-Tests laufen in drei Dateien parallel). Die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt seit K22a. Suchlauf mit Ziel Akt 2 (vier Blätter): 8438 Zustände (K28: 10430; seit K29 sind Laden und Werkstatt bis zum Auftrag gesperrt).
 
 ## Erledigt
 - **K5** Reaktionen mit Zustand (`reaktionen` als Objekte, `sonst`, `wissen`, `verweis`, `wenn`/`nicht`, `gelernt:`/`geklaert:`, `gelesen()`, Rätsel mit `klaert`).
@@ -43,6 +43,9 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K28 sind erledigt; Akt 1 (B
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K29** Auflagen der Prüfung: Freigabe-Schnitt (Stationen Süßwaren und Bühnenbau mit `braucht:['auftrag2']` und `sperrgrund`, Ladentür und Werkstatttor ebenso),
+  Pips Weg-Hinweis (`weiter` je Raum, `WELT.hinweis` nie leer), Sachtests statt Zustandszahl, Raum-Tests in drei Dateien mit `raeume-hilfen.js`, `loesbar` mit
+  `alle:true` und Spielstand als Start, Belege K28 nachgetragen, `AKTE` mit `titel` und `ausblick`, `BLAETTER_GESAMT`, kleine Korrekturen (Kontrabass, Kommentar).
 - **K28c** Katastrophe und Blatt 4 (Tanz der Rohrflöten): Seil gerissen, der Bühnenbauer erzählt die zweite Hälfte (`handlung2`), Kulissen ordnen
   (`reihenfolge` mit `k_wald`, `k_schloss`, `k_fest`, `k_blumen`), Stimmung zuordnen (neue Rätselart `zuordnen`, je Kulisse ein `vorspiel` auf dem Kontrabass),
   Lohn Stück A und der Kontrabass (`gross:true`); Flötenprobe im Probensaal (`floeten`, nennt den Tanz), Probe mit Bühnenbild (Auswahl mit `klaenge`: Marsch, dann
@@ -77,26 +80,24 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K28 sind erledigt; Akt 1 (B
 
 ## Kosten und Messwerte
 - Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). K20 3250 (das Pult braucht keine drei Melodien mehr, `kennt:` hängt an `gehoert:`, das Zusammensetzen ist ein Zug wie die Kombination). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
-- Laufzeit `npm test`: K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
+- Laufzeit `npm test`: K29 etwa 19 Sekunden (K28 etwa 55, darum K29 die Teilung der Raum-Tests und Fragen an den Hauptlauf statt eigener Läufe); K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
 - Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`); K20 839, K21 849 (je dazu 2 `todo`); K22 889 (ohne `todo`); K23 915; K24 944 (dazu 1 `todo`); K25 946 (ohne `todo`); K26 1006; K27 1018; K28 1097 (Zustände: Ende Etappe a 8522, b 9434, c 10382, d mit Ziel Akt 2 10430; Mutationen K28 a 20, b 20, c 21, d 15, je Überlebende durch Tests getötet). Zustände K26 und K27 unverändert 6498 (K27: mit instrument:floete im Schlüssel wären es 9774, ebenfalls lösbar ohne Sackgasse; die Flagge lenkt keinen Zug außer dem Geschenk) (Instrumente, Klavierspiel und Probe ändern keinen Zug des Hauptwegs). Zustände K21 und K22 unverändert 3250, K23 3698 (das Ablegen am Pult ist ein eigener Zug vor der Frage). K24 6498: Blatt 2 folgt auf Blatt 1, darum wächst der Suchraum nur additiv; gekürzt ist die Erzählung des Buchhändlers (erst nach `blatt2_suche`), sonst wäre `gelernt:handlung1` schon in der Zeit von Blatt 1 wirksam. Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
 - Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu), K21 5 von 5, K22 (Teil B) 18 von 18, K23 22 von 22 (zwei überlebten zuerst: Abgeben trotz Sperre, Zusammensetzen mit einem Stück; Tests dazu), K24 27 von 27 (eine überlebte zuerst: eine Lage mit einer Karte zu viel; Test dazu).
 
 ## Nächster Schritt
-1. **Akte 3 und 4** nach dem Drehbuch-Gerüst (`docs/superpowers/specs/`). Akt 2 passt mit 10430 Zuständen noch in einen Suchlauf; ab Akt 3 je Akt ein eigener Suchlauf mit dem Endzustand des vorigen Akts als Start (dafür braucht `loesbar` einen Startzustand statt eines Eingangs); vorher prüfen, dass jede neue Flagge wirklich in einer Bedingung stehen muss (sonst `verweis` am Knoten).
-2. **K15 Hausplan:** Türen des Foyers (Probensaal, Bühne, Zuschauerraum) zu Ausgängen, sobald ihre Räume stehen; Hausplan als eigene `KARTE`-Instanz „haus“.
-3. **Textstudio:** alle gesprochenen Texte in eine Textdatei `texte.js` (Schlüssel je Zeile), damit Auftraggeber und Sprecher sie ohne Code lesen und ändern können; `zeilenVon`, `texte` und die Aufnahmeprüfung lesen dann von dort.
-4. **Instrumentensammlung und Reiter Orchester:** weitere Instrumente als Funde (Gespräch, Laden, Tür), Daten in `KATALOG.instrumente` (die Bilder liegen in `img/instrumente/`).
-5. **Celesta-Aufgabe** (Hauptpfad Akt 3): Rätselart „zusammensetzen“ mit Teilen und Plätzen, dazu Rätselart „Die andere Hälfte“, verwehtes Blatt, Pools allgemeiner Antworten je Art.
-6. Offene Frage an den Auftraggeber: Das Zahlenschloss ist eher zu leicht (Prüfung D11, nicht geändert).
-7. Muster für Blatt 2 bis 8 (K20): je Blatt eine Kombination mit `stuecke` (zwei bis vier, Takte der Katalog-Melodie, `flagge:'blatt<n>_ganz'`), eine Flagge `tsch_blatt<n>`
-   aus Tschaikowskis Gespräch (eigener Startknoten oder Zwischenknoten mit „Ich habe etwas gefunden!“, `hallo` und `wieder` haben schon vier Antworten), ein Rätsel
-   `benennen` am Pult (braucht `tsch_blatt<n>`, `leitet` mit `wenn:['blatt<n>_ganz']`, `nicht:['tsch_blatt<n>']`, `flagge:'blatt<n>_benannt'`, `blatt:'b<n>'`)
-   und ein Hören-Ort mit `nennt:true` für die Melodie. Liegen mehrere Blätter auf einem Pult, braucht das Pult je Blatt einen eigenen Ort oder die Rätsel nacheinander
-   (`zeige` mit der Flagge des vorigen Blatts); das ist noch offen.
+1. **Akt 3** erst nach Freigabe seines Entwurfs (`docs/superpowers/specs/2026-12-16-akt3-ablauf.md`) durch den Auftraggeber. Der Suchlauf kann seit K29 bei einem
+   Spielstand beginnen (`loesbar(R,K,stand,ziel)`); ab Akt 3 je Akt ein Lauf ab dem Endzustand des vorigen Akts.
+2. **Entscheidung B2 (Kulissen und ihre Musik):** Vorschlag Koordinator: Schloss mit Zuckerfee, Fest mit Rohrflöten („tänzerisch und leicht“), Blumengarten mit Blumenwalzer,
+   Wald mit einer frei gezupften Figur. Technisch dafür vorbereitet ist nichts; Aufwand siehe Notizen (K29, `vorspiel` mit eigener Tonfolge).
+3. **K15 Hausplan:** Bühne und Zuschauerraum im Foyer werden Ausgänge, sobald ihre Räume stehen (die Rundbogentür zum Probensaal ist seit K28 ein Ausgang); Hausplan als
+   eigene `KARTE`-Instanz „haus“.
+4. **Textstudio:** alle gesprochenen Texte in eine Textdatei `texte.js` (Schlüssel je Zeile), damit Auftraggeber und Sprecher sie ohne Code lesen und ändern können.
+5. Offene Frage an den Auftraggeber: Das Zahlenschloss ist eher zu leicht (Prüfung D11, nicht geändert).
+6. Muster je Blatt (K20, umgesetzt für Blatt 1 bis 4): Kombination mit `stuecke`, Flagge `tsch_blatt<n>` aus einem start-Eintrag Tschaikowskis (`gefunden<n>`),
+   je Blatt ein Notenpult-Ort an derselben Stelle (`zeige` mit den Flaggen der vorigen Blätter, nie zugleich sichtbar), ein Hören-Ort mit `nennt:true`, Rat-Reihen.
 
 ## Blockiert durch
-- **Sprecher B und D in `app.js` und `data.js`:** `FIG` (`app.js`) und `WHO` (`data.js`) kennen nur E, T, P, K. Buchhändler (B) und Drehorgelspieler (D) sprechen in `raeume.js`; ohne Eintrag fehlen Bild und Name in der Sprechblase. Gemeinsame Dateien, nur der Auftraggeber oder die Integration Z.
-- **Summen-Dateien** `audio/mel/<id>-summen.mp3` (Strang medien); bis dahin steht der Test „Summen-Dateien existieren“ auf `todo`.
+- **Sprecher G, H, Z, W, N, S** (Akt 2) fehlen noch in `WHO` (`data.js`) und `FIG` (`app.js`); B und D stehen dort seit Version 13. Trägt die Integration ein.
 - **Aufnahmen:** Alle Texte von Akt 1 sind Entwürfe ohne Aufnahme. Erst wenn der Auftraggeber einen Raum auf `fertig:true` setzt, braucht jeder seiner Sätze (samt Leerklicks und `PIP_WARTE`) eine Aufnahme (`tests/vertonung.test.js`).
 
 ## Wünsche an andere Stränge
@@ -129,12 +130,21 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
 
+**K29, für die Ansicht:**
+- Pips Hilfe: `WELT.hinweis(z,RAEUME,KOMBI,Math.random,PIP_WARTE,KARTE)`, neues sechstes Argument `KARTE` (optional; ohne sie gilt jeder Raum mit Kartenausgang als
+  erreichbar, dann kann der Weg-Hinweis eine gesperrte Station nennen). Gibt es im Raum nichts mehr zu tun, ist das Ergebnis wie bisher `{text,stufe}` mit den Zeilen
+  `weiter` des Zielraums (Stufe 1 „Hier bist du fertig. Schau einmal auf den Stadtplan.“, Stufe 2 die Richtung, Stufe 3 der Raum) und zusätzlich `weiter:{raum,ort}`
+  (die Ansicht darf den Ort auf der Karte oder im Raum zeigen). Nie mehr `null` vor dem Ziel; „Hier gibt es gerade nichts mehr zu tun“ entfällt.
+- Stationen mit `braucht` und `sperrgrund` (Süßwaren, Bühnenbau bis `auftrag2`): `WELT.stationen` meldet sie `gesperrt` mit `lines`, `WELT.reise` wie bei Hafen.
+- Szene „Ende von Akt n“: `AKTE[n-1]` hat `titel` und `ausblick` (ein bis zwei Zeilen), `BLAETTER_GESAMT` (8) aus `raeume.js`: „zwei von acht Notenblättern“.
+  Die Zeilen von `ausblick` und `weiter` sind Entwürfe ohne Aufnahme (die von `weiter` zählen zu den Texten ihres Raums).
+
 **K28d, für A24 (Ende von Akt 2, Stationen von Akt 3, Ausschnitt):**
 - Ende von Akt 2: Mit vier Blättern beginnt Tschaikowskis Gespräch mit `ende2` (Wissen `akt2`); die Antwort „Auf zum Hafen!“ setzt `akt2_ende` und meldet in
   `WELT.waehle` `akt_ende:2` (Abschluss von Akt 2 zeigen).
 - Stationen: `WELT.stationen(z,KARTE)` liefert die sichtbaren Stationen `{id,name,x,y,gesperrt,lines}`. Hafen und Instrumentenbauer erscheinen mit `akt2_ende` und sind
   gesperrt; `WELT.reise` zu ihnen meldet `{ok:false,gesperrt:true,lines}` (die Auskunft sprechen, auf der Karte bleiben). Die Karte zeichnet nur, was `stationen` liefert.
-- Ausschnitt: `AKTE` aus `raeume.js` (`[{akt,ziel,freigegeben}]`). Tippt das Kind einen Ausgang mit `akt_ende:n` und ist der Akt n+1 nicht freigegeben, ruft die
+- Ausschnitt: `AKTE` aus `raeume.js` (`[{akt,titel,ziel,freigegeben,ausblick}]`). Tippt das Kind einen Ausgang mit `akt_ende:n` und ist der Akt n+1 nicht freigegeben, ruft die
   Ansicht `ausloesen` nicht auf, sondern zeigt nur den Abschluss von Akt n (`uebergang`) und bleibt im Raum. Heute: Akt 2 ist nicht freigegeben, der veröffentlichte
   Ausschnitt endet also wie bisher nach Akt 1 an der Rundbogentür. `ZIEL` ist jetzt das Ziel von Akt 2 (vier Blätter), `ZIEL_AKT1` das von Akt 1.
 
@@ -300,11 +310,30 @@ zwei Takte: genug für ein Blatt aus zwei Stücken, für drei oder vier Stücke 
 
 **Strang medien (K19d):** Im gezeigten Ausschnitt abgeschnitten: die rechte Tür im Büro (etwa zur Hälfte, Klinke sichtbar, reicht zum Tippen), die linke Tür im Arbeitszimmer samt Treppe (nur etwa 6 Einheiten sichtbar; der Ausgang liegt auf der Stufe, Wunsch: Bild so beschneiden oder neu erzeugen, dass Tür und Stufe sichtbar sind), die blaue Tür rechts im Foyer (etwa zur Hälfte, reicht vorerst).
 
-**Strang medien:** Summen-Dateien `audio/mel/marsch-summen.mp3`, `walzer-summen.mp3`, `zuckerfee-summen.mp3`. Szenenbilder müssen zeigen, was die Tippstellen versprechen (Tür im Büro rechts, Papierkorb unten links, Notenpult am Klavier, Musikdose auf dem Regal im Buchladen). Aufnahmen der Texte erst nach Freigabe (`fertig:true`).
+**Strang medien:** (Summen-Dateien geliefert, seit K22a unter `audio/stuecke/`.) Szenenbilder müssen zeigen, was die Tippstellen versprechen (Tür im Büro rechts, Papierkorb unten links, Notenpult am Klavier, Musikdose auf dem Regal im Buchladen). Aufnahmen der Texte erst nach Freigabe (`fertig:true`).
 
-**Auftraggeber (Integration Z):** `strang/kern` mit `strang/ansicht` (A13) zusammenführen; Sprecher B (Buchhändler) und D (Drehorgelspieler) in `FIG` (`app.js`) und `WHO` (`data.js`) eintragen (Bilder `img/fig/buch.webp`, `img/fig/drehorgel.webp`); `?v=` von `welt.js` und `raeume.js` in `index.html` hochzählen; `npm run paket` (`paket.json` und `sw.js` nicht von Hand mischen); danach `npm run pruefe:paket` und `npm run test:e2e`.
+**Auftraggeber (Integration Z):** `strang/kern` mit `strang/ansicht` (A13) zusammenführen; Sprecher G, H, Z, W, N, S in `FIG` (`app.js`) und `WHO` (`data.js`) eintragen (B und D stehen dort seit Version 13); `?v=` von `welt.js` und `raeume.js` in `index.html` hochzählen; `npm run paket` (`paket.json` und `sw.js` nicht von Hand mischen); danach `npm run pruefe:paket` und `npm run test:e2e`.
 
 ## Notizen
+- K28, Belege (nachgetragen in K29):
+  - Ouvertüre ohne Celli und Kontrabässe: IMSLP 263374 (PMLP03607), „The Nutcracker Suite, Op. 71a“, LilyPond-Satz von 2016 (`klangbibliothek/IMSLP263374-PMLP03607-The_Nutcracker_Suite.pdf`
+    im Hauptordner). PDF-Seite 1, „I. Overture miniature“: Besetzung Flute I und II, Piccolo, Oboe I und II, Clarinet I und II in B, Bassoon I und II, Horn I und II in F,
+    Triangle, Violin I, Violin II, Viola; auf den Seiten 1 bis 21 (die ganze Ouvertüre) steht kein Violoncello und kein Kontrabass, die tiefsten Streicher sind die Bratschen
+    (Vla.); ab Seite 22 („II. Characteristic Dances“, der Marsch) erscheint der Kontrabass (Cb.). Die Abschrift der Klangwerkstatt
+    (`craft-out/klangwerkstatt/klang/stuecke/ouverture.json`, Takte 1 bis 32) hat die Stimmen Violinen I und II, Bratschen, Flöten, Oboen, Klarinetten, ebenfalls ohne
+    Celli und Kontrabässe. Der Satz „die tiefsten Streicher haben Pause“ stimmt also; Fagotte spielen mit, darum heißt es nicht „keine tiefen Instrumente“.
+  - Rohrflöten und Marzipan: en.wikipedia.org/wiki/The_Nutcracker (abgerufen 16.12.2026): Rollen im zweiten Akt „French mirliton players (Marzipan)“, im Verzeichnis der
+    Nummern der russische Titel „Танец пастушков (Датский марципан)“; flutetunes.com/tunes.php?id=283 nennt als andere Titel „Dance of the Reed-Flutes“ und „Marzipan“.
+    Die Seite des Hollywood Bowl (theford.com/musicdb/pieces/4951) nennt nur „Dance of the Mirlitons, also known as the Dance of the Reed Pipes“, kein Marzipan; sie taugt
+    nicht als Beleg. Darum vorsichtig: „in vielen Aufführungen tanzt Marzipan“.
+  - Schokolade, Kaffee, Tee: Programm des Kaiserlichen Balletts 1892 (Wikipedia, ebenda): „Chocolat – Danse espagnole“, „Café – Danse arabe“, „Thé – Danse chinoise“,
+    „Danse des mirlitons“.
+- K29, Abweichung vom Entwurf (dem Auftraggeber vorzulegen): An den Klangstäben des Glockenspiels ordnet das Kind nur; das Nachspielen einer kurzen Tonfolge (Entwurf Akt 2,
+  Stück B) entfällt vorerst (so mit dem Koordinator abgesprochen).
+- K29, B2 vorbereitet (nur Aufwand, keine Daten geändert): Ein `vorspiel` mit eigener Tonfolge statt einer Katalogmelodie, zum Beispiel
+  `vorspiel:{instrument:'kontrabass',noten:[['d4',2],['a3',2],…],takt:'3/4'}`, braucht in `welt.js` nichts (die Knoten und Paare geben `vorspiel` unverändert weiter),
+  in `pruefung.js` eine Prüfung der Noten (Ton, Dauer, ganze Takte, im Umfang des Instruments mit seiner Lage; die Prüfungen gibt es schon für den Katalog) und in der
+  Ansicht dieselbe Abspielfunktion wie für eine Katalogmelodie (Einzeltöne des Instruments). Etwa eine Stunde in kern samt Tests, in der Ansicht wenig.
 - Flöte (K27, Entscheidung des Auftraggebers): der Drehorgelspieler schenkt sie für das Drehen der Kurbel. Seine Bitte kommt beim nächsten Gespräch, sobald das Kind die Drehorgel
   gehört hat (`kennt:marsch`, setzt die Drehorgel selbst), also schon vor dem Fund am Marktstand; „Später vielleicht.“ führt zu den übrigen Fragen. Spielen und Mittippen
   sind freiwillig, kein Zug hängt an einem Instrument.

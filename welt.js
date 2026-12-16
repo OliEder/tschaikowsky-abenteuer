@@ -228,7 +228,7 @@ const WELT=(()=>{
 
   /* Tippen auf einen Ort. benutzt: der benutzte Gegenstand; fehlt er (undefined), gilt der in der Hand (z.hand), null heißt ohne Gegenstand (Tests, Suchlauf).
      V (optional, HAND_SAETZE aus raeume.js) liefert die Sätze passt (Gegenstand passt nicht) und tasche (ein Gegenstand aus der Tasche würde helfen).
-     Mit einem Gegenstand in der Hand: Braucht der Ort genau ihn (mit), wird er benutzt; Ausgänge ohne mit und Gespräche verhalten sich wie sonst;
+     Mit einem Gegenstand in der Hand: Braucht der Ort genau ihn (mit), wird er benutzt; Ausgänge (auch einer, der einen anderen Gegenstand braucht: er bleibt dann gesperrt) und Gespräche verhalten sich wie sonst;
      an allen anderen Orten passt er nicht ({art:'passt_nicht',gegenstand,lines}, der Gegenstand bleibt in der Hand, kein Fortschritt).
      Ein Ort mit nimmt:true behält seinen Gegenstand (mit) beim ersten erfolgreichen Benutzen: er verlässt Tasche und Hand, abgelegt:<raum.ort> gilt danach als mit,
      das Ergebnis trägt abgelegt. Zählt danach den Fortschritt (wirft ausloesen, zählt nichts). */

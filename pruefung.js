@@ -711,10 +711,27 @@ function pruefeDrinnen(V){
 /* Strukturfehler in den Daten, als Liste von Sätzen. Leer heißt: in Ordnung. extra.karte: die Karte, sonst gilt ein Ausgang mit ziel karte als Fehler.
    extra.katalog: der Katalog, sonst gilt ein Hören-Ort als Fehler. extra.leer: der Vorrat für leere Klicks, wird geprüft, wenn er übergeben ist.
    extra.warte: Pips Sätze beim Warten, ebenso; extra.drinnen: die Sätze zum Stadtplan im Innenraum, ebenso; extra.gegenstaende: GEGENSTAENDE mit ihren Ansichten, ebenso. */
+/* Akte (AKTE aus raeume.js): fortlaufend nummeriert, je titel, ziel (Funktion), freigegeben, ausblick (ein bis zwei Zeilen für die Szene „Ende von Akt n“);
+   freigegeben ist ein Anfang der Liste (kein freigegebener Akt nach einem gesperrten). blaetterGesamt: Zahl der Blätter im ganzen Spiel. */
+function pruefeAkte(A,gesamt){
+  const f=[],fe=t=>f.push('Akte: '+t);
+  if(!Array.isArray(A))return['Akte: akte muss eine Liste sein'];
+  A.forEach((a,i)=>{const m=t=>fe('Akt '+(i+1)+': '+t);
+    if(!obj(a))return m('kein Objekt');
+    if(a.akt!==i+1)fe('Akt Nr. '+(i+1)+' muss akt '+(i+1)+' haben');
+    if(!text(a.titel))m('titel fehlt');
+    if(typeof a.ziel!=='function')m('ziel muss eine Funktion sein');
+    if(typeof a.freigegeben!=='boolean')m('freigegeben muss true oder false sein');
+    if(!(Array.isArray(a.ausblick)&&a.ausblick.length>=1&&a.ausblick.length<=2))m('ausblick braucht ein bis zwei Zeilen');
+    else for(const z of a.ausblick)if(!(typeof z==='string'&&ZEILE.test(z)))m('Zeile ohne gültigen Sprecher: '+z);
+    if(i&&a.freigegeben===true&&obj(A[i-1])&&A[i-1].freigegeben!==true)fe('Akt '+(i+1)+' ist freigegeben, Akt '+i+' aber nicht')});
+  if(gesamt!==undefined&&!(Number.isInteger(gesamt)&&gesamt>=1))fe('blaetterGesamt muss eine ganze Zahl ab 1 sein');
+  return f}
 function pruefen(R,K,start,extra){
   extra=extra||{};
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
   const f=[];
+  if(extra.akte!==undefined||extra.blaetterGesamt!==undefined)f.push(...pruefeAkte(extra.akte===undefined?[]:extra.akte,extra.blaetterGesamt));
   if(!Array.isArray(K)){f.push('Kombinationen fehlen (K muss eine Liste sein)');K=[]}
   for(const[rid,r]of Object.entries(R)){
     f.push(...pruefeRaum(rid,r));
