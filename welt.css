@@ -7,7 +7,7 @@
 .slot{min-width:48px;min-height:48px}
 .pipbtn{position:absolute;right:8px;top:8px;z-index:3;width:56px;height:56px;padding:2px;border-radius:50%;background:var(--card);border:2px solid var(--gold)}
 .pipbtn img{width:100%;height:100%;object-fit:contain;object-position:center top}
-.kartesvg{width:min(100%,calc((100vh - 190px)*1.6));width:min(100%,calc((100dvh - 190px)*1.6));height:auto;display:block;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
+.kartesvg{width:min(100%,calc((100vh - var(--karte-rest,190px))*1.6));width:min(100%,calc((100dvh - var(--karte-rest,190px))*1.6));min-width:min(100%,180px);height:auto;display:block;margin:0 auto;border-radius:14px;background:linear-gradient(160deg,#1c2f7a,#2c4aa8 60%,#7fb5ff)}
 .kartesvg .kunter{fill:none;stroke:#101a3a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
 .kartesvg .kpfad{fill:none;stroke:#fff;stroke-width:1.1;stroke-dasharray:.1 2.4;stroke-linecap:round;stroke-linejoin:round}
 .kartesvg .pin{cursor:pointer}
@@ -17,15 +17,40 @@
 .kartesvg .pin text{font-size:5px;fill:#fff;stroke:#101a3a;stroke-width:1.4px;paint-order:stroke;stroke-linejoin:round;font-weight:700}
 .kartesvg #kmarke circle{fill:#fff;stroke:#101a3a;stroke-width:.9}
 .ov2.karte .mbox{max-width:860px}
-.ov2.karte .kfuss{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center;margin-top:8px}
 .ov2.karte .ziele{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .ov2.karte .btn.sm{margin:0;min-height:44px}
+/* Titel, Notizbuch und Zurück in einer Zeile über der Karte, die Ziele darunter (A24e: in jeder Größe, mit fünf und mehr Stationen ragte der Fuß sonst aus dem Bild).
+   Die Karte nimmt die Höhe, die Kopf und Ziele übrig lassen: --karte-rest misst karteOeffnen (ansicht.js), auch wenn die Ziele in zwei Zeilen umbrechen. */
+.ov2.karte .mbox{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;align-items:center}
+.ov2.karte .kfuss{display:contents}
+.ov2.karte .mbox>.q{grid-column:1;grid-row:1;margin:0}
+.ov2.karte #knb{grid-column:2;grid-row:1}
+.ov2.karte #kzu{grid-column:3;grid-row:1}
+.ov2.karte .kartesvg{grid-column:1/-1;grid-row:2;margin-top:6px}
+.ov2.karte .ziele{grid-column:1/-1;grid-row:3;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.welt #stage{transition:none}}
 /* Rätsel: Leiste und Pip weichen der Frage, ein Knopf führt zurück in den Raum (wie #skip in index.html, nur breiter) */
 .world.raetsel #inv,.world.raetsel #pip{display:none}
 .play #zurueck{position:absolute;top:6px;right:8px;margin:0}
 .play #p:has(#zurueck)>.q{padding-right:278px;min-height:40px}
 .play #p:has(#nx) #zurueck{display:none}
+/* Auswahlfrage mit Klängen (A24e): „Noch einmal hören“ steht rechts unter „Zurück zum Raum“, die Frage links daneben; so bleiben alle Antworten im Bild */
+.play.welt #p:has(#knochmal){display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,auto);grid-template-rows:44px auto;column-gap:10px;align-content:start}
+.play.welt #p:has(#knochmal)>.q{grid-column:1;grid-row:1/3;padding-right:0;margin:0;min-height:0}
+.play.welt #p:has(#knochmal)>#knochmal{grid-column:2;grid-row:2;margin:6px 0 0;min-height:44px;justify-self:end}
+.play.welt #p:has(#knochmal)>.opts,.play.welt #p:has(#knochmal)>#fb,.play.welt #p:has(#knochmal)>.row2{grid-column:1/-1}
+.play.welt #p:has(#knochmal):has(#nx)>#knochmal{display:none}
+.play.welt .world.raetsel #p .opts .opt{min-height:44px}
+/* Schmal und hoch (Telefon hoch, A24e und Befund der Prüfung): „Zurück zum Raum“ steht in einer eigenen Zeile über der Frage, statt sie zu einer
+   Wortspalte zu quetschen oder zu verdecken */
+@media (max-width:520px){
+  .play #p:has(#zurueck):not(:has(.passt))>.q{padding-right:0;padding-top:50px;min-height:0} /* das Rätsel „Welches Stück passt?“ hat seine eigene Lösung (unten) */
+  .play.welt #p:has(#knochmal){grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  .play.welt #p:has(#knochmal)>.q{grid-row:1;padding-top:50px}
+  .play.welt #p:has(#knochmal)>#knochmal{grid-column:1;grid-row:2;justify-self:start}
+  .play.welt .world.raetsel #p .opts{gap:6px}
+  .play.welt .world.raetsel #p .opts .opt{padding:8px 10px}
+}
 /* Fokusring auf hellem Hintergrund: weiß mit dunklem Schatten. Die zweite Auswahl schlägt die pulsierende goldene Umrandung in index.html. */
 .welt .sp:focus-visible .halo,.welt .sp:not(.done):not(.lock):not(.opt):focus-visible .halo{stroke:#fff;stroke-width:1.6;stroke-dasharray:none;filter:drop-shadow(0 0 1.2px #000)}
 /* Niedriges Querformat: Der Ziffernblock des Zahlenschlosses (11 Tasten) liegt in zwei Reihen zu sechs, damit er samt Frage und Zurück-Knopf ins Panel passt */
@@ -35,6 +60,11 @@
   .welt .lockd{font-size:26px;padding:2px 8px}
   .play.welt #p:has(#zurueck)>.q{font-size:16px;margin:0 0 4px;padding-right:243px;min-height:36px}
   .welt #zurueck{min-height:44px;padding:4px 10px;font-size:15px}
+  .play.welt .world.raetsel #p .opts{gap:6px;margin-top:6px}
+  .play.welt .world.raetsel #p .opts .opt{padding:4px 10px;font-size:15px;line-height:1.25}
+  .play.welt #p:has(#knochmal){grid-template-columns:minmax(0,1fr) minmax(236px,auto)}
+  .play.welt #p:has(#knochmal)>.q{font-size:15px;line-height:1.25;padding-right:0;margin:0}
+  .play.welt #p:has(#knochmal)>#knochmal{margin-top:4px;padding:4px 10px;font-size:15px}
 }
 .sp2{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.sp2 .btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:140px}.sp2 img{width:110px;height:110px;object-fit:contain}
 /* Niedriges Querformat: Die Karte nimmt die Höhe, Ziele und Zurück stehen eng darunter */
@@ -42,17 +72,9 @@
   .ov2.karte{padding:6px}
   .ov2.karte .mbox{padding:6px 10px}
   .ov2.karte .mbox .q{margin:0 0 4px;font-size:16px}
-  .ov2.karte .kartesvg{width:min(100%,calc((100vh - 128px)*1.6));width:min(100%,calc((100dvh - 128px)*1.6))}
-  .ov2.karte .kfuss{margin-top:6px}
-  .ov2.karte .btn.sm{min-height:44px;padding:4px 10px;font-size:15px}
-  /* Titel, Notizbuch und Zurück in einer Zeile über der Karte, die Ziele darunter */
-  .ov2.karte .mbox{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;align-items:center}
-  .ov2.karte .kfuss{display:contents}
-  .ov2.karte .mbox>.q{grid-column:1;grid-row:1}
-  .ov2.karte #knb{grid-column:2;grid-row:1}
-  .ov2.karte #kzu{grid-column:3;grid-row:1}
-  .ov2.karte .kartesvg{grid-column:1/-1;grid-row:2}
-  .ov2.karte .ziele{grid-column:1/-1;grid-row:3;margin-top:4px}
+  .ov2.karte .btn.sm{min-height:44px;padding:4px 8px;font-size:14px}
+  .ov2.karte .kartesvg{margin-top:2px}
+  .ov2.karte .ziele{margin-top:4px;gap:4px}
 }
 .spielerwahl:focus{outline:none}
 /* „Notiert“-Hinweis und Notizbuch-Knopf */
@@ -253,6 +275,12 @@
 .welt .pult .pknoepfe{grid-area:knoepfe;display:flex;flex-direction:column;gap:6px;min-width:0}
 .welt .pult .pknoepfe .btn.sm,.welt .pult .pknoepfe .opt{margin:0;min-height:44px;text-align:left}
 .welt .pult .pton{grid-area:ton;margin:0}
+/* Frage am Pult (A24e): Mit jedem Blatt kommt ein Name dazu. Die Antworten stehen als Raster über die ganze Breite, das Blatt ist dabei kleiner,
+   damit auch der richtige Name ohne Rollen zu sehen ist (mit vier Blättern sieben Knöpfe). */
+.welt .pult[data-schritt="frage"]{grid-template-areas:"blatt blatt" "feld feld" "knoepfe knoepfe" "ton ton";gap:6px 16px}
+.welt .pult[data-schritt="frage"] .pblatt svg.noten{height:clamp(84px,22vh,200px)}
+.welt .pult[data-schritt="frage"] .pknoepfe{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}
+.welt .pult[data-schritt="frage"] .pknoepfe .opt{padding:8px 10px}
 .welt .pult .pspielt{margin:0}
 .welt .aufpult rect{fill:#fff;stroke:#5a4630;stroke-width:.3}
 .welt .aufpult path{stroke:#333;stroke-width:.15}
@@ -260,6 +288,9 @@
   .welt .pult{grid-template-columns:1fr;grid-template-areas:"blatt" "feld" "knoepfe" "ton";padding-top:50px}
   .welt .pult .pblatt{overflow-x:auto}
   .welt .pult .pblatt svg.noten{height:110px;max-width:none}
+  .welt .pult[data-schritt="frage"]{grid-template-areas:"blatt" "feld" "knoepfe" "ton"}
+  .welt .pult[data-schritt="frage"] .pblatt svg.noten{height:84px}
+  .welt .pult[data-schritt="frage"] .pknoepfe{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-height:480px) and (orientation:landscape){
   .welt .pult{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"blatt feld" "blatt knoepfe" "ton knoepfe";padding-top:44px;gap:4px 10px}
@@ -268,6 +299,12 @@
   .welt .pult .pfeld .av{width:34px;height:34px}
   .welt .pult .pknoepfe .opt{font-size:14px;padding:4px 8px}
   .welt .pult .pton{font-size:13px}
+  /* Frage: Blatt und Tschaikowskis Satz nebeneinander, die Antworten darunter über die ganze Breite */
+  .welt .pult[data-schritt="frage"]{grid-template-areas:"blatt feld" "knoepfe knoepfe" "ton ton";gap:4px 10px}
+  .welt .pult[data-schritt="frage"] .pblatt svg.noten{height:auto;width:100%;max-height:74px}
+  .welt .pult[data-schritt="frage"] .pknoepfe{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:4px}
+  .welt .pult[data-schritt="frage"] .pknoepfe .opt{padding:2px 8px;line-height:1.15}
+  .welt .pult[data-schritt="frage"] .pton{display:none}
 }
 /* Notenbild: Schlüssel, Taktstriche, Schlussstrich, Risskanten (A17b) */
 .noten .sl{fill:none;stroke:#222;stroke-linecap:round;stroke-linejoin:round}
@@ -443,10 +480,11 @@
 .ov2.tasche .taschen{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
 .ov2.tasche .ding{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:110px;min-height:110px;padding:8px;border-radius:12px;border:2px solid #4a5fae;background:#1b2a63;color:var(--ink);font-size:15px}
 .ov2.tasche .ding.inhand{border-color:var(--gold)}
+.ov2.tasche .ding{max-width:150px}.ov2.tasche .dname{overflow-wrap:anywhere;hyphens:auto;line-height:1.15}
 .ov2.tasche .ding img{width:64px;height:64px;object-fit:contain}
 .ov2.tasche .dzeichen{font-size:52px;line-height:1}
 .ov2.tasche .dhand{position:absolute;right:6px;top:4px}
-@media (max-height:480px){.ov2.tasche .ding{min-width:88px;min-height:88px}.ov2.tasche .dzeichen{font-size:38px}}
+@media (max-height:480px){.ov2.tasche .ding{min-width:88px;min-height:88px;max-width:104px;padding:4px;font-size:13px}.ov2.tasche .dzeichen{font-size:34px}.ov2.tasche .taschen{gap:6px;margin-top:6px}.ov2.tasche .mbox{padding:8px 10px}}
 .welt #handding{filter:drop-shadow(0 0 .4px #000)}
 .welt #fx .flug{pointer-events:none}
 .ov2.notizbuch .buch .wo{font-size:13px;margin:2px 0 0}
@@ -473,6 +511,8 @@
 /* Ende eines Akts (A22) */
 .ov2.aktende .mbox{max-width:820px;max-height:calc(100dvh - 24px);overflow:auto}
 .ov2.aktende .aeblock{margin:8px 0}
+.ov2.aktende .row2{position:sticky;bottom:-14px;background:var(--card);padding:6px 0 14px;margin:0 0 -14px}
+.ov2.aktende .row2 .btn{margin-top:0}
 .ov2.aktende h3{margin:6px 0;font-size:18px;color:var(--gold)}
 .ov2.aktende .aeblaetter{display:flex;flex-wrap:wrap;gap:10px}
 .ov2.aktende .aeblatt{background:#fffdf5;color:#2d2a4a;border-radius:10px;padding:6px 10px}
@@ -544,9 +584,10 @@
 }
 .ov2.dirigieren .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ov2.dirigieren .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media (max-height:480px){.ov2.dirigieren .kopf .q{font-size:16px}.ov2.dirigieren .row2 .btn{padding:6px 14px}}
+@media (max-height:480px){.ov2.dirigieren .kopf .q{font-size:16px}.ov2.dirigieren .row2{flex-wrap:nowrap}.ov2.dirigieren .row2 .btn{padding:6px 14px;margin:0}.ov2.dirigieren .row2 .btn.gold{width:auto;flex:1 1 auto}.ov2.dirigieren{padding:6px}}
 /* Klangstäbe (A24c): Stäbe nach Länge, darunter der Name */
-.ov2.reihe .karte .stab{width:100%;height:auto;max-height:70%;display:block}
+.ov2.reihe .karte .stab{width:100%;height:auto;display:block}
+@media (max-height:480px){.ov2.reihe .karte .stab{height:52px}.ov2.reihe{padding:6px}.ov2.reihe .mbox{padding:8px 12px;max-height:calc(100dvh - 12px)}.ov2.reihe .row2 .btn{margin-top:4px;padding:8px}}
 .ov2.reihe .karte .stab rect{fill:#d8d2c4;stroke:#6b5e3f;stroke-width:.8}
 .ov2.reihe .karte .stab circle{fill:#6b5e3f}
 .ov2.reihe .karte .stabtext{display:block;font-size:13px;line-height:1.15;text-align:center}
@@ -562,20 +603,36 @@
 .ov2.zuordnen .zpaar.stimmt{border-color:#2e7d32}.ov2.zuordnen .zpaar.stimmt .zok::before{content:'✓';color:#7bd88f;font-weight:700}
 .ov2.zuordnen .zpaar.stimmtnicht{border-color:#c0392b}.ov2.zuordnen .zpaar.stimmtnicht .zok::before{content:'?';color:#ff9a8a;font-weight:700}
 .ov2.zuordnen .row2{display:flex;justify-content:center}
-@media (max-width:560px){.ov2.zuordnen .zpaare{grid-template-columns:1fr}}
+/* knappe Fassung (A24e): ein Paar in einer Zeile (Bild, Text, ▶, Auswahl), wo Höhe oder Breite knapp sind; so bleibt „Passt das so?“ im Bild */
+@media (max-height:640px),(max-width:560px){
+  .ov2.zuordnen .mbox{max-width:min(860px,97vw)}
+  .ov2.zuordnen .rfrage .bub{font-size:15px;margin:2px 0}.ov2.zuordnen .rfrage .bub .av{width:32px;height:32px}
+  .ov2.zuordnen .zpaare{gap:6px;margin:4px 0}
+  .ov2.zuordnen .zpaar{padding:3px 6px;gap:6px}
+  .ov2.zuordnen .zpaar img{width:44px;height:44px}
+  .ov2.zuordnen .ztext{flex-direction:row;align-items:center;gap:4px}
+  .ov2.zuordnen .ztext b{font-size:14px;line-height:1.1;flex:1 1 60px;min-width:0;hyphens:auto;overflow-wrap:anywhere}
+  .ov2.zuordnen .zhoer{min-width:44px;padding:0 8px;margin:0}.ov2.zuordnen .zhoer .zlang{display:none}
+  .ov2.zuordnen .zwahl{font-size:14px;flex:0 1 170px;min-width:0}
+  .ov2.zuordnen .row2 .btn{min-height:44px;padding:8px 16px;margin-top:4px}
+}
+@media (max-width:560px){.ov2.zuordnen .zpaare{grid-template-columns:1fr}.ov2.zuordnen .zwahl{flex-basis:140px}.ov2.zuordnen .mbox{padding:10px}}
 @media (max-height:480px){
-  .ov2.zuordnen .mbox{padding:4px 10px;max-width:min(780px,97vw)}
+  .ov2.zuordnen{padding:4px}
+  .ov2.zuordnen .mbox{padding:4px 10px}
   .ov2.zuordnen .kopf .q{font-size:15px}
-  .ov2.zuordnen .rfrage{max-height:56px;overflow:auto}
+  .ov2.zuordnen .rfrage{max-height:52px;overflow:auto}
   .ov2.zuordnen .rfrage .bub{font-size:13px;margin:1px 0}.ov2.zuordnen .rfrage .bub .av{width:28px;height:28px}
   .ov2.zuordnen .zpaare{gap:4px;margin:2px 0}
-  .ov2.zuordnen .zpaar{padding:2px 4px;gap:6px}
-  .ov2.zuordnen .zpaar img{width:44px;height:44px}
-  /* ein Paar in einer Zeile: Bild, Text, ▶, Auswahl */
-  .ov2.zuordnen .ztext{flex-direction:row;align-items:center;gap:4px}
-  .ov2.zuordnen .ztext b{font-size:12px;line-height:1.1;flex:1 1 60px;min-width:0}
-  .ov2.zuordnen .zhoer{min-width:44px;padding:0 8px}.ov2.zuordnen .zhoer .zlang{display:none}
-  .ov2.zuordnen .zwahl{font-size:13px;flex:0 1 135px;min-width:0}
-  .ov2.zuordnen .ztext b{hyphens:auto;overflow-wrap:anywhere}
-  .ov2.zuordnen .row2 .btn{min-height:44px;padding:6px 16px}
+  .ov2.zuordnen .zpaar{padding:2px 4px}
+  .ov2.zuordnen .ztext b{font-size:12px}
+  .ov2.zuordnen .zwahl{font-size:13px;flex-basis:135px}
+  .ov2.zuordnen .row2 .btn{padding:6px 16px;margin-top:2px}
+}
+/* kleinstes Telefon quer: der Name steht als Zeile über Vorspielen und Auswahl, damit die gewählte Antwort ganz zu lesen ist */
+@media (max-height:480px) and (max-width:640px){
+  .ov2.zuordnen .rfrage{max-height:40px}
+  .ov2.zuordnen .ztext{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"name name" "hoer wahl";gap:0 4px}
+  .ov2.zuordnen .ztext b{grid-area:name;font-size:12px;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;hyphens:none}
+  .ov2.zuordnen .zhoer{grid-area:hoer}.ov2.zuordnen .zwahl{grid-area:wahl;width:100%}
 }

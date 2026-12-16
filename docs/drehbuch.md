@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit f9f2e9a vom 2026-12-16
+Stand der Daten: Commit c802f2d vom 2026-12-16
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -2963,14 +2963,14 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - **Erzählerin:** Das Orchester hat schon so gespielt, wie der Dirigent es wollte. _(ansicht.js, Zeile 931)_
 - **Pip:** Gerade ist Pause. _(ansicht.js, Zeile 1566)_
 - **Pip:** Das hast du schon erledigt. _(ansicht.js, Zeile 1585)_
-- **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht.js, Zeile 1795)_
+- **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht.js, Zeile 1800)_
 
 <a id="bedienung-sonst"></a>
 ### Knöpfe, Überschriften und Hinweise
 
 - Mädchen _(ansicht.js, Zeile 229)_
 - Junge _(ansicht.js, Zeile 230)_
-- Weiter spielen _(ansicht.js, Zeile 254, 1812)_
+- Weiter spielen _(ansicht.js, Zeile 254, 1817)_
 - Los geht’s _(ansicht.js, Zeile 254)_
 - 🧭 Neues Abenteuer (Prototyp) _(ansicht.js, Zeile 254)_
 - Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit. _(ansicht.js, Zeile 254)_
@@ -3050,7 +3050,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Gelernt _(ansicht.js, Zeile 1086)_
 - Melodien _(ansicht.js, Zeile 1086)_
 - Instrumente _(ansicht.js, Zeile 1086)_
-- Notenblätter _(ansicht.js, Zeile 1086, 1808)_
+- Notenblätter _(ansicht.js, Zeile 1086, 1813)_
 - Fragen _(ansicht.js, Zeile 1086)_
 - Nussknacker … von … _(ansicht.js, Zeile 1092)_
 - 🎼 Spielen: … _(ansicht.js, Zeile 1097)_
@@ -3059,7 +3059,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Zusatz _(ansicht.js, Zeile 1098)_
 - … anhören _(ansicht.js, Zeile 1099)_
 - 🔊 Anhören _(ansicht.js, Zeile 1099)_
-- Notenblatt _(ansicht.js, Zeile 1100, 1808)_
+- Notenblatt _(ansicht.js, Zeile 1100, 1813)_
 - Noch keine Melodie notiert. Hör dich in der Stadt um! _(ansicht.js, Zeile 1102)_
 - Noch nichts notiert. _(ansicht.js, Zeile 1102)_
 - Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker? _(ansicht.js, Zeile 1102)_
@@ -3094,10 +3094,10 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Ziele _(ansicht.js, Zeile 1754)_
 - 🗺️ Karte _(ansicht.js, Zeile 1754)_
 - ↩ Zurück _(ansicht.js, Zeile 1754)_
-- Ende von Akt _(ansicht.js, Zeile 1805)_
-- 📖 Das hast du gelernt _(ansicht.js, Zeile 1809)_
-- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 1809)_
-- 🥜 Nussknacker … von … _(ansicht.js, Zeile 1810)_
+- Ende von Akt _(ansicht.js, Zeile 1810)_
+- 📖 Das hast du gelernt _(ansicht.js, Zeile 1814)_
+- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 1814)_
+- 🥜 Nussknacker … von … _(ansicht.js, Zeile 1815)_
 
 <a id="unbeschrieben"></a>
 ## Noch nicht beschrieben
@@ -3129,6 +3129,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 103 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit f9f2e9a vom 2026-12-16
+Stand der Daten: Commit c802f2d vom 2026-12-16
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
