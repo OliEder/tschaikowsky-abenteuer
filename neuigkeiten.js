@@ -2,6 +2,16 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.19.0-alpha',datum:'16.12.2026',
+  neu:['Im Takt mittippen ist neu gebaut: Zuerst wird erklärt, was zu tun ist, dann zählt ein Klick einen Takt vor, und erst dann beginnt die Musik.',
+   'Ein Zielkreis zeigt, wann du tippst: Die Punkte laufen auf den Kreis zu. Tippe genau dann, wenn ein Punkt in der Mitte liegt (oder drücke die Leertaste).',
+   'Du beginnst mit der „Eins“ und kannst auf alle Zählzeiten umschalten. Das Stück läuft im Kreis, bis du „Stopp“ drückst.',
+   'An der Drehorgel drehst du jetzt genauso im Takt.'],
+  besser:['Wer am Ende einer Sprechblase noch einmal die Eingabetaste drückt, löst den Ort nicht mehr sofort wieder aus.',
+   'Ein Spielstand geht nicht mehr verloren, wenn er einen Raum enthält, den es in der neuen Version nicht mehr gibt.',
+   'Die Wahl der Spielfigur geht nicht mehr verloren, wenn man direkt nach dem Scrollen tippt.'],
+  bekannt:['Akt 2 bleibt eine Vorabversion (alpha), bis er unabhängig geprüft ist.',
+   'Akt 3 ist im Bau und noch gesperrt.']},
  {version:'0.18.1-alpha',datum:'16.12.2026',
   besser:['Akt 2 ist jetzt einmal ganz durchgespielt worden, mit Maus, nur mit Tastatur und am Telefon: Er lässt sich bis zum Ende spielen.',
    'Am Dirigentenpult und beim Zuordnen der Stimmungen erreicht man jetzt alles auch mit der Tastatur.',

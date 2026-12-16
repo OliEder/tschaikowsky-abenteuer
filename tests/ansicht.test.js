@@ -665,3 +665,38 @@ test('spielInstrument: unter der id oder in einer Spielart, die gewünschte zuer
   assert.ok(spielInstrument(I,'kontrabass',null));
   assert.equal(spielInstrument(I,'tuba','gezupft'),null);assert.equal(spielInstrument(null,'floete'),null);
 });
+
+/* ---------- Mittippen mit Zielkreis (B18) ---------- */
+test('taktPlan: Zählzeiten, Gewicht, Takt und Ende aus zeiten.json; ohne Zählzeiten null',()=>{
+  const{taktPlan}=require('../ansicht.js'),Z=require('../audio/stuecke/zeiten.json').dateien;
+  assert.equal(taktPlan(null),null);assert.equal(taktPlan({}),null);assert.equal(taktPlan({zaehlzeiten:[[1,1,0]]}),null);
+  const e=Z['marsch/marsch-summen-1-16.mp3'],p=taktPlan(e,'4/4');
+  assert.equal(p.z,4);assert.equal(p.beats.length,16); // vier Takte zu vier Zählzeiten
+  assert.deepEqual(p.beats.slice(0,4).map(b=>b.gewicht),['stark','leicht','mittel','leicht']);
+  assert.ok(Math.abs(p.p-60/e.tempo.wert)<.02,'Zählzeit im Tempo des Stücks: '+p.p);
+  assert.equal(p.t0,e.zaehlzeiten[0][2]);assert.ok(p.tEnde>p.beats[15].t);
+  // Walzer: drei Zählzeiten, nur die Eins betont; Zweivierteltakt: acht Takte
+  const w=taktPlan(Z['walzer/walzer-summen-38-60.mp3'],'3/4');assert.equal(w.z,3);assert.equal(w.beats.length,12);assert.equal(w.beats.filter(b=>b.gewicht==='stark').length,4);
+  const o=taktPlan(Z['ouverture/ouverture-summen-1-32.mp3'],'2/4');assert.equal(o.z,2);assert.equal(o.beats.length,16);
+  // Teilstück, das nicht bei Takt 1 beginnt
+  assert.equal(taktPlan(Z['rohrfloeten/rohrfloeten-summen-3-18.mp3'],'2/4').beats[0].takt,3);
+});
+
+test('taktPlan: jede Klangdatei mit Zeiten ergibt einen Plan (sonst bietet die Ansicht das Mittippen nicht an)',()=>{
+  const{taktPlan}=require('../ansicht.js'),Z=require('../audio/stuecke/zeiten.json').dateien;
+  for(const[k,e]of Object.entries(Z)){const p=taktPlan(e);assert.ok(p,k);assert.ok(p.p>.3&&p.p<2,k+' p='+p.p);assert.equal(p.beats.filter(b=>b.gewicht==='stark').length,p.beats.filter(b=>b.zz===1).length,k)}
+});
+
+test('tippZiel: nächste Zählzeit, einmal getroffen zählt nicht noch einmal, „nur die Eins“ ignoriert die anderen',()=>{
+  const{tippZiel}=require('../ansicht.js'),b=[{t:0,gewicht:'stark'},{t:.5,gewicht:'leicht'},{t:1,gewicht:'mittel'},{t:1.5,gewicht:'leicht'}];
+  assert.deepEqual([tippZiel(.04,b,new Set(),'alle').art,tippZiel(.04,b,new Set(),'alle').i],['genau',0]);
+  assert.equal(tippZiel(.65,b,new Set(),'alle').art,'fast');assert.equal(tippZiel(.65,b,new Set(),'alle').i,1);
+  assert.equal(tippZiel(.5,b,new Set(),'eins').art,'nichts'); // die Zwei zählt in „nur die Eins“ nicht
+  assert.equal(tippZiel(.04,b,new Set([0]),'eins').art,'nichts'); // die Eins ist schon getroffen
+  assert.equal(tippZiel(.04,[],new Set(),'alle').art,'nichts');
+});
+
+test('taktFazit: freundlich, ohne Note, nennt die Zahlen',()=>{
+  const{taktFazit}=require('../ansicht.js');
+  assert.match(taktFazit(3,1,4),/Alle 4 getroffen, 3 davon ganz genau/);assert.match(taktFazit(1,1,4),/2 von 4/);assert.match(taktFazit(0,0,4),/0 von 4/);assert.match(taktFazit(0,0,0),/mit/);
+});

@@ -658,8 +658,18 @@ Der Auftraggeber am 16.12.2026: Der Graben passte mit rotem Vorhang und brauner 
 | `img/szenen/orchestergraben-probe.jpg` | `01a27e32-22cf-7be0-83ca-50d69afe6d10` | der neue Graben | derselbe Graben während der Probe: Musiker in dunklen Anzügen der Zeit, Harfenist links, Pauker hinten rechts, zwei Kontrabassisten rechts, das Dirigentenpult leer. Ersetzt die Fassung aus Welle 6. |
 | `img/fig/korrepetitor.webp` | `01a27e30-dd77-7360-82e5-581701742d86` | Stil: Bühnenbauer | Korrepetitor des Ballettsaals, um die fünfunddreißig, Zwicker, kleiner Schnurrbart, weißes Hemd, graue Weste, sitzt im Profil nach rechts auf einem Klavierhocker, die Hände wie auf Tasten (345×620; gehört an das Klavier am rechten Bildrand des Ballettsaals, etwa mit 0,85 der Höhe eines stehenden Erwachsenen) |
 
+## Rückansichten der Spielfigur und von Pip (Welle 12, Befund B19)
+Wunsch des Auftraggebers: Im Zuschauerraum gehen Kind und Pip den Mittelgang von unten nach oben; dafür braucht es Rückansichten (und sie werden nach oben hin kleiner). Erzeugt mit Artlist, Nano Banana 2 (Bild-zu-Bild, jede Figur aus ihrer eigenen Vorlage, 16:9, 2K), drei Erzeugungen zu je 130 Credits, zusammen 390.
+| Datei | Erzeugungs-Id | Vorlage | Aufbereitung |
+|---|---|---|---|
+| `img/spieler/maedchen-rueck.webp` | `01a28010-674e-74cf-adc8-9dc491c800e4` | das Mädchen `01a2751a-72cc-7074-978a-f0d7224d72ce` | freigestellt vor Magenta, Höhe 496 auf 300×500 wie die Vorderansicht (Füße 2 Pixel über dem Rand) |
+| `img/spieler/junge-rueck.webp` | `01a28010-6750-7def-9e76-c14d4021207a` | der Junge `01a2751a-76e9-7662-9204-1d9491de8877` | wie oben |
+| `img/fig/pip-rueck.webp` | `01a28010-675e-7f8e-8fef-2752951facaf` | Pip `01a27615-708d-7f3c-bafb-7556443faac6` | freigestellt vor Grün (wegen der rosa Ohren), 411×620 |
+
+Gleiche Kleidung, Zöpfe, Schal, Tasche und Proportionen wie von vorn; das Gesicht ist nicht zu sehen.
+
 ## Vorläufiges App-Icon (`img/icon/`)
-Wunsch des Auftraggebers (17.12.2026): ein provisorisches Icon. `img/icon/icon-512.png`, `icon-192.png`, `icon-180.png` (Apple), `icon-32.png` (Reiter im Browser) sind Verkleinerungen bzw. eine Vergrößerung von `img/portraet.jpg` (Tschaikowski, 320×320, KI-erzeugt, wie in `CREDITS` genannt). Vorläufig: Die Vergrößerung auf 512 ist etwas weich; ein eigenes Icon im Stil des Spiels folgt mit dem Icon-Satz.
+Wunsch des Auftraggebers: ein provisorisches Icon. `img/icon/icon-512.png`, `icon-192.png`, `icon-180.png` (Apple), `icon-32.png` (Reiter im Browser) sind Verkleinerungen bzw. eine Vergrößerung von `img/portraet.jpg` (Tschaikowski, 320×320, KI-erzeugt, wie in `CREDITS` genannt). Vorläufig: Die Vergrößerung auf 512 ist etwas weich; ein eigenes Icon im Stil des Spiels folgt mit dem Icon-Satz.
 
 ## Das lose Plakat vor dem Theater (Welle 11, Befund B11)
 Nach der Regel des Auftraggebers vom 16.12.2026: Varianten eines vorhandenen Bildes entstehen durch direktes Bearbeiten, Eigenständiges wird erzeugt, Schrift wird gesetzt (keine der Dateien enthält Schrift).

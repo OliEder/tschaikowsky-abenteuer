@@ -292,3 +292,26 @@ for (const groesse of [[1100, 700], [1000, 560], [1366, 768]]) {
     await pruefeVerdeckt(page, groesse);
   });
 }
+
+/* Befund der unabhängigen Prüfung: Im Hochformat verdeckte „Zurück zum Raum“ die Frage des Zahlenschlosses (und quetschte lange Fragen zu einer Wortspalte).
+   Jetzt steht der Knopf in einer eigenen Zeile über der Frage. Ort und Flaggen aus den Daten (der erste Ort mit einem Zahlenschloss). */
+for (const [name, groesse] of Object.entries({ 'iPhone 13 hoch': [390, 664], 'iPhone SE hoch': [320, 568] })) {
+  test(`${name}: Zahlenschloss, „Zurück zum Raum“ verdeckt die Frage nicht und lässt ihr die ganze Breite`, async ({ page }) => {
+    await page.setViewportSize({ width: groesse[0], height: groesse[1] });
+    await page.goto('/index.html');
+    const c = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) if (o.raetsel && o.raetsel.code) return { raum, id: o.id, pos: Object.values(r.eingaenge)[0], flaggen: Object.fromEntries([...((o.zeige || {}).wenn || []), ...(o.braucht || [])].map(f => [f, true])) }; });
+    expect(c, 'ein Ort mit Zahlenschloss').toBeTruthy();
+    await starte(page, groesse, STAND(c.raum, c.pos, { zehn_uhr: true, ...c.flaggen }));
+    await page.locator(`#spl [data-id="${c.id}"]`).click();
+    await page.locator('.world.raetsel #p .keys').waitFor();
+    const m = await page.evaluate(() => {
+      const q = document.querySelector('#p > .q'), z = document.querySelector('#zurueck').getBoundingClientRect(), p = document.querySelector('#p').getBoundingClientRect();
+      const r = document.createRange(); r.selectNodeContents(q);
+      const zeilen = [...r.getClientRects()].filter(x => x.width > 0);
+      return { zeilen: zeilen.map(x => ({ l: x.left, r: x.right, t: x.top, b: x.bottom })), z: { l: z.left, r: z.right, t: z.top, b: z.bottom }, breite: Math.max(...zeilen.map(x => x.right)) - Math.min(...zeilen.map(x => x.left)), p: p.width, text: q.textContent.length };
+    });
+    for (const x of m.zeilen) expect(x.r <= m.z.l || m.z.r <= x.l || x.b <= m.z.t || m.z.b <= x.t, 'eine Zeile der Frage liegt unter dem Knopf').toBe(true);
+    if (m.text > 30) expect(m.breite, 'die Frage nutzt die Breite des Felds').toBeGreaterThan(m.p * 0.6);
+    for (const k of await page.locator('#p .keys .opt').evaluateAll(l => l.map(b => { const r = b.getBoundingClientRect(); return [r.width, r.height]; }))) { expect(k[0]).toBeGreaterThanOrEqual(43.5); expect(k[1]).toBeGreaterThanOrEqual(39.5); }
+  });
+}

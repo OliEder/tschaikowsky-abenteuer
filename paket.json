@@ -1,5 +1,5 @@
 {
- "version": "be977dc43958",
+ "version": "38578e37f684",
  "grund": [
   "index.html",
   "app.js",
@@ -418,6 +418,7 @@
   "img/fig/maus.webp",
   "img/fig/musiker.webp",
   "img/fig/nuss.webp",
+  "img/fig/pip-rueck.webp",
   "img/fig/pip.webp",
   "img/fig/schiffsjunge.webp",
   "img/fig/sonja.webp",
@@ -472,8 +473,10 @@
   "img/karten/l_wotkinsk.webp",
   "img/portraet.jpg",
   "img/spieler/junge-portrait.webp",
+  "img/spieler/junge-rueck.webp",
   "img/spieler/junge.webp",
   "img/spieler/maedchen-portrait.webp",
+  "img/spieler/maedchen-rueck.webp",
   "img/spieler/maedchen.webp",
   "img/szene0.jpg",
   "img/szene1.jpg",
@@ -520,7 +523,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 31976412,
+  "grund": 32084221,
   "musik": 0
  }
 }
