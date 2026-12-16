@@ -202,7 +202,7 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
 - `WELT.freigabe(z,AKTE,{entwurf})` setzt `z.frei` (letzter lückenlos freigegebener Akt) und gehört nach `WELT.neu`/`migriere` beim Laden; mit `entwurf:true` fällt die Grenze weg. Ohne `z.frei` gilt alles (Tests, Suchlauf).
   Ort, Station und Bedingungen (`zeige`, `probe`, `eintritt`) mit `akt:n` gibt es erst bei `z.frei>=n`. Eine Station mit `akt` und `spaeter` ist gesperrt mit dieser Auskunft (`WELT.stationen`, `reise`).
 - `WELT.knoten(...).optionen[i].akt_ende`: die Ansicht prüft vor dem Wählen, ob der nächste Akt freigegeben ist.
-- Neue Figurenbilder (liegen vor): `iwanow`, `wirt`, `teedame`, `matrose`, `hafenarbeiter`, `instrumentenbauer`, `musiker`, `schiffsjunge`, `wirtssohn`, `tochter` (siehe `FIGUREN` und `docs/medien.md`).
+- Neue Figurenbilder (liegen vor): `iwanow`, `wirt`, `teedame`, `matrose`, `hafenarbeiter`, `instrumentenbauer`, `musiker`, `schiffsjunge`, `wirtssohn`, `teetochter` (siehe `FIGUREN` und `docs/medien.md`).
 - Neue Klangfassungen: `klarinette`, `gitarre` (Menschen am Ort); noch keine Dateien, die Ansicht fällt auf `ausschnitt` zurück.
 
 **K33d, für die Ansicht (B11, das lose Plakat; betrifft auch `tests/e2e/akt1.spec.js`: der Weg zu Stück C von Blatt 2 hat sich geändert):**
