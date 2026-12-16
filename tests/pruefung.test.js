@@ -1766,3 +1766,9 @@ for(const[wer,aendere,meldung]of[
  ['Klänge mit unbekannter Melodie',R=>{R.b.orte[1].raetsel={choice:'?',a:['x','y'],klaenge:[{melodie:'tango',fassung:'klavier'}]}},'b.raetsel: klaenge nennt unbekannte Melodie tango'],
  ['Klänge mit fehlender Fassung',R=>{R.b.orte[1].raetsel={choice:'?',a:['x','y'],klaenge:[{melodie:'walzer',fassung:'drehorgel'}]}},'b.raetsel: klaenge: fassung drehorgel gibt es für walzer nicht (klang)'],
 ])test('prüfen: '+wer,()=>{const R=zuordWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),meldung)});
+test('prüfen: zwei Orte an derselben Stelle, die nie zugleich sichtbar sind (zeige), dürfen dieselbe Fläche haben',()=>{
+  const R=welt();R.b.orte.push({id:'vor',art:'ansehen',x:60,y:60,cap:'Vorher',zeige:{nicht:['offen']},flaeche:[[50,50,70,70]],lines:['E|Vorher.']},
+    {id:'nach',art:'ansehen',x:60,y:60,cap:'Nachher',zeige:{wenn:['offen']},flaeche:[[50,50,70,70]],lines:['E|Nachher.']});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  delete R.b.orte.find(o=>o.id==='nach').zeige;hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: die Flächen von nach und vor überdecken sich');
+});

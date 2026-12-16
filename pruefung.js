@@ -231,8 +231,9 @@ function pruefeFlaeche(o,fe){
 function pruefeFlaechen(rid,r){
   const f=[],orte=Array.from(r.orte).filter(o=>obj(o)&&text(o.id)),gueltig=o=>{const n=[];if(o.flaeche!==undefined)pruefeFlaeche(o,t=>n.push(t));return o.flaeche!==undefined&&!n.length};
   const mit=orte.filter(gueltig),ueber=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
+  const nieZugleich=(a,b)=>[[a,b],[b,a]].some(([x,y])=>obj(x.zeige)&&obj(y.zeige)&&Array.isArray(x.zeige.nicht)&&Array.isArray(y.zeige.wenn)&&x.zeige.nicht.some(n=>y.zeige.wenn.includes(n))); // dieselbe Stelle, nie zugleich sichtbar (vorher, nachher)
   mit.forEach((a,i)=>mit.slice(i+1).forEach(b=>{
-    if(a.flaeche.some(p=>b.flaeche.some(q=>ueber(p,q))))f.push(rid+': die Flächen von '+[a.id,b.id].sort().join(' und ')+' überdecken sich')}));
+    if(!nieZugleich(a,b)&&a.flaeche.some(p=>b.flaeche.some(q=>ueber(p,q))))f.push(rid+': die Flächen von '+[a.id,b.id].sort().join(' und ')+' überdecken sich')}));
   for(const o of mit){
     const andere=orte.filter(x=>x!==o&&Number.isFinite(x.x)&&Number.isFinite(x.y)),frei=(x,y)=>andere.every(a=>Math.hypot(a.x-x,a.y-y)>TIPPKREIS);
     const da=o.flaeche.some(([x1,y1,x2,y2])=>{for(let x=x1;x<=x2;x+=0.5)for(let y=y1;y<=y2;y+=0.5)if(frei(x,y))return true;return frei(x2,y2)});
