@@ -612,3 +612,13 @@ test('naechsterOrt: nur in Reichweite (waagrecht), in Laufrichtung bevorzugt, so
   assert.equal(naechsterOrt(O,100,1,18),null);
   assert.equal(naechsterOrt(O,75,1,18),'c'); // nichts voraus: der nächste
 });
+
+test('noteMidi, tonFuer, zielSchlaege, taktBewertung (A23)',()=>{
+  const A=require('../ansicht.js');
+  assert.equal(A.noteMidi('c4'),60);assert.equal(A.noteMidi('f#5'),78);assert.equal(A.noteMidi('bb4'),70);assert.equal(A.noteMidi('x'),null);
+  const I={toene:{a:{datei:'f/c6.mp3',midi:84},b:{datei:'f/d6.mp3',midi:86}}};
+  assert.equal(A.tonFuer(I,'c5',1).datei,'f/c6.mp3');assert.equal(A.tonFuer(I,'c5',0),null);
+  assert.deepEqual(A.zielSchlaege([[1,0],[2,2]],'4/4',4),[0,1,2,3]);
+  assert.deepEqual(A.zielSchlaege([[1,0],[2,1.5]],'3/4',3),[0,1.5]);
+  assert.equal(A.taktBewertung(1.05,[0,1,2]).art,'genau');assert.equal(A.taktBewertung(1.2,[0,1,2]).art,'fast');assert.equal(A.taktBewertung(1.5,[0,1,2]).art,'nichts');
+});

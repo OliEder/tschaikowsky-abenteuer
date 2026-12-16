@@ -477,3 +477,23 @@
 .welt #sc .nahcap{font-size:3.8px;fill:#fff;stroke:#101a3a;stroke-width:1.1px;paint-order:stroke;font-weight:700;pointer-events:none}
 .welt .tasthinweis{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;background:#101a3ae6;border:2px solid var(--gold);border-radius:12px;padding:6px 12px;color:var(--ink);font-size:14px;pointer-events:none;white-space:nowrap}
 @media (max-width:640px){.welt .tasthinweis{white-space:normal;max-width:90%}}
+/* Instrumente spielen (A23) */
+.ov2.spielen .mbox,.ov2.spielwahl .mbox{max-width:820px;max-height:calc(100dvh - 24px);overflow:auto}
+.ov2.spielen .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.spielen .spblatt{background:#fffdf5;border-radius:10px;padding:6px;margin:8px 0}
+.ov2.spielen .spblatt svg.noten{width:100%;height:auto;max-height:min(30dvh,180px);display:block}
+.noten ellipse.n.gespielt{fill:#3f7f5f}
+.ov2.spielen .sptasten{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap;margin:8px 0}
+.ov2.spielen .sptaste{min-width:52px;min-height:calc(48px + var(--hoehe,0) * 6px);background:#e8e2cf;color:#2d2a4a;border:2px solid #b9a77a}
+.ov2.spielen .sptaste.naechste{border-color:var(--gold);box-shadow:0 0 0 4px #f2c14e88}
+.ov2.spielen .sptipp{width:100%;min-height:64px;font-size:20px;margin:6px 0}
+.ov2.spielen .spzz{display:flex;gap:8px;justify-content:center;margin:6px 0;min-height:22px}
+.ov2.spielen .spzz .zz{width:18px;height:18px;border-radius:50%;background:#ffffff33}
+.ov2.spielen .spzz .zz.genau{background:var(--gold)}.ov2.spielen .spzz .zz.fast{background:#c9c9c9}
+.ov2.spielwahl .spwahl{flex-wrap:wrap;gap:8px}
+.welt .taktknopf{position:absolute;right:10px;top:70px;z-index:6;min-height:56px;font-size:18px}
+.welt .taktknopf.genau{box-shadow:0 0 0 6px #f2c14eaa}.welt .taktknopf.fast{box-shadow:0 0 0 6px #ffffff66}
+.welt .taktanz{position:absolute;right:12px;top:132px;z-index:6;color:var(--ink);font-size:14px;text-shadow:0 1px 2px #000}
+@media (max-height:480px){.ov2.spielen .sptipp{min-height:48px;font-size:17px;margin:2px 0}.ov2.spielen .spblatt{margin:4px 0;padding:2px 6px}
+  .ov2.spielen .spblatt svg.noten{max-height:20dvh}.ov2.spielen .mbox{padding:6px 10px}.ov2.spielen .pton{margin:0;font-size:13px}
+  .ov2.spielen .kopf .q{font-size:16px}.ov2.spielen .sptasten{margin:4px 0}.ov2.spielen .sptaste{min-height:calc(44px + var(--hoehe,0) * 3px)}.ov2.spielen .spmodus{margin:0}}

@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 7027345 vom 2026-12-16
+Stand der Daten: Commit a456525 vom 2026-12-16
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden von Akt 1
@@ -1534,16 +1534,16 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 ### Gesprochene Sätze
 
 - **Pip:** Da fehlt noch ein Stück. Such weiter! _(ansicht.js, Zeile 632)_
-- **Erzählerin:** Das hast du schon geordnet. _(ansicht.js, Zeile 645)_
-- **Pip:** Das hast du schon erledigt. _(ansicht.js, Zeile 1243)_
-- **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht.js, Zeile 1442)_
+- **Erzählerin:** Das hast du schon geordnet. _(ansicht.js, Zeile 743)_
+- **Pip:** Das hast du schon erledigt. _(ansicht.js, Zeile 1355)_
+- **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht.js, Zeile 1554)_
 
 <a id="bedienung-sonst"></a>
 ### Knöpfe, Überschriften und Hinweise
 
 - Mädchen _(ansicht.js, Zeile 213)_
 - Junge _(ansicht.js, Zeile 214)_
-- Weiter spielen _(ansicht.js, Zeile 238, 1456)_
+- Weiter spielen _(ansicht.js, Zeile 238, 1568)_
 - Los geht’s _(ansicht.js, Zeile 238)_
 - 🧭 Neues Abenteuer (Prototyp) _(ansicht.js, Zeile 238)_
 - Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit. _(ansicht.js, Zeile 238)_
@@ -1551,7 +1551,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Wirklich neu beginnen? Der bisherige Fortschritt geht verloren. _(ansicht.js, Zeile 240)_
 - Leiste _(ansicht.js, Zeile 248)_
 - Pip um einen Tipp bitten _(ansicht.js, Zeile 248)_
-- Notizbuch öffnen _(ansicht.js, Zeile 248, 1404)_
+- Notizbuch öffnen _(ansicht.js, Zeile 248, 1516)_
 - Tippstellen zeigen _(ansicht.js, Zeile 259)_
 - Math.abs(o.x-x) _(ansicht.js, Zeile 279)_
 - Pfeiltasten _(ansicht.js, Zeile 340)_
@@ -1566,79 +1566,97 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Tasche, … … _(ansicht.js, Zeile 557)_
 - Tasche _(ansicht.js, Zeile 576)_
 - 🎒 Tasche _(ansicht.js, Zeile 577)_
-- ✕ Schließen _(ansicht.js, Zeile 577, 624, 649, 706, 874)_
+- ✕ Schließen _(ansicht.js, Zeile 577, 624, 675, 747, 804, 974)_
 - Die Tasche ist leer. _(ansicht.js, Zeile 577)_
-- Das Notenbild fehlt gerade. _(ansicht.js, Zeile 604, 1289)_
+- Das Notenbild fehlt gerade. _(ansicht.js, Zeile 604, 1401)_
 - Gegenstand _(ansicht.js, Zeile 621)_
 - 🧩 Zusammensetzen _(ansicht.js, Zeile 623)_
-- 🎶 Ich summe es _(ansicht.js, Zeile 623, 804, 831, 834, 1316)_
+- 🎶 Ich summe es _(ansicht.js, Zeile 623, 902, 929, 932, 1428)_
 - ✋ In die Hand nehmen _(ansicht.js, Zeile 624)_
 - ↩ Zurück in die Tasche _(ansicht.js, Zeile 624)_
 - Die gezackte Kante ist die Risskante. _(ansicht.js, Zeile 625)_
-- Bilder ordnen _(ansicht.js, Zeile 647)_
-- Bilder in einer Reihe, von links nach rechts _(ansicht.js, Zeile 649)_
-- 🖼️ Bilder ordnen _(ansicht.js, Zeile 649)_
-- ✔ So ist es richtig? _(ansicht.js, Zeile 649)_
-- Stück _(ansicht.js, Zeile 700)_
-- Zusammensetzen _(ansicht.js, Zeile 705)_
-- Tisch mit … Stücken _(ansicht.js, Zeile 706)_
-- 🧩 Notenblatt zusammensetzen _(ansicht.js, Zeile 706)_
-- Schieb die Stücke an ihren Platz und dreh sie richtig herum. _(ansicht.js, Zeile 706)_
-- Pip fragen _(ansicht.js, Zeile 706)_
-- Stück auf Platz … drehen _(ansicht.js, Zeile 711)_
-- 📝 Notiert _(ansicht.js, Zeile 771)_
-- Neues Instrument: … _(ansicht.js, Zeile 793)_
-- Fortsetzen _(ansicht.js, Zeile 812)_
-- Notizbuch _(ansicht.js, Zeile 815, 1404)_
-- Gelernt _(ansicht.js, Zeile 820)_
-- Melodien _(ansicht.js, Zeile 820)_
-- Instrumente _(ansicht.js, Zeile 820)_
-- Notenblätter _(ansicht.js, Zeile 820, 1453)_
-- Fragen _(ansicht.js, Zeile 820)_
-- Nussknacker … von … _(ansicht.js, Zeile 826)_
-- 💡 Tipp _(ansicht.js, Zeile 832)_
-- Zusatz _(ansicht.js, Zeile 832)_
-- … anhören _(ansicht.js, Zeile 833)_
-- 🔊 Anhören _(ansicht.js, Zeile 833)_
-- Notenblatt _(ansicht.js, Zeile 834, 1453)_
-- Noch keine Melodie notiert. Hör dich in der Stadt um! _(ansicht.js, Zeile 836)_
-- Noch nichts notiert. _(ansicht.js, Zeile 836)_
-- Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker? _(ansicht.js, Zeile 836)_
-- Noch kein Notenblatt gefunden. _(ansicht.js, Zeile 836)_
-- Gerade keine offenen Fragen. Schau dich weiter um! _(ansicht.js, Zeile 836)_
-- Notizbuch schließen _(ansicht.js, Zeile 874)_
-- Teile des Notizbuchs _(ansicht.js, Zeile 874)_
-- Seite zurück _(ansicht.js, Zeile 874)_
-- Seite weiter _(ansicht.js, Zeile 874)_
-- 📒 Notizbuch _(ansicht.js, Zeile 874)_
-- … und so geht es weiter _(ansicht.js, Zeile 977)_
-- Eine Melodie _(ansicht.js, Zeile 1017)_
-- Antworten _(ansicht.js, Zeile 1056)_
-- Gespräch beenden _(ansicht.js, Zeile 1060)_
-- In deiner Tasche _(ansicht.js, Zeile 1110)_
-- ↩ Zurück zum Raum _(ansicht.js, Zeile 1261, 1290)_
-- Das Notenblatt auf dem Pult _(ansicht.js, Zeile 1290)_
-- Am Notenpult _(ansicht.js, Zeile 1290)_
-- Mit Ton klingt das Blatt: oben 🔇 antippen. _(ansicht.js, Zeile 1290)_
-- ⏭ Weiter _(ansicht.js, Zeile 1303)_
-- Weiter: vorspielen ➜ _(ansicht.js, Zeile 1316)_
-- Tschaikowski spielt am Klavier. _(ansicht.js, Zeile 1320)_
-- Weiter ➜ _(ansicht.js, Zeile 1321, 1329)_
-- Das Notenbild fehlt gerade. Hör dir die Klänge an! _(ansicht.js, Zeile 1358)_
-- Die Klänge _(ansicht.js, Zeile 1359)_
-- Klang … anhören _(ansicht.js, Zeile 1359)_
-- Das ist Klang … _(ansicht.js, Zeile 1359)_
-- Welcher Klang passt zu den Noten? _(ansicht.js, Zeile 1359)_
-- Karte _(ansicht.js, Zeile 1401)_
-- Ziele _(ansicht.js, Zeile 1404)_
-- 🗺️ Karte _(ansicht.js, Zeile 1404)_
-- ↩ Zurück _(ansicht.js, Zeile 1404)_
-- Ende von Akt _(ansicht.js, Zeile 1450)_
-- 🎭 Ende von Akt … _(ansicht.js, Zeile 1452)_
-- 📜 … … gerettet _(ansicht.js, Zeile 1453)_
-- 📖 Das hast du gelernt _(ansicht.js, Zeile 1454)_
-- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 1454)_
-- 🥜 Nussknacker … von … _(ansicht.js, Zeile 1455)_
+- Spielen _(ansicht.js, Zeile 672)_
+- Zum Spielen den Ton einschalten: oben 🔇 antippen. _(ansicht.js, Zeile 676)_
+- Wie spielen? _(ansicht.js, Zeile 678)_
+- Mit Hilfe _(ansicht.js, Zeile 678)_
+- Frei _(ansicht.js, Zeile 678)_
+- 👆 Nächste Note _(ansicht.js, Zeile 679)_
+- 👆 Im Takt tippen _(ansicht.js, Zeile 679)_
+- 🔁 Anhören _(ansicht.js, Zeile 680)_
+- Ton … _(ansicht.js, Zeile 690)_
+- Hör genau: Welcher Ton kommt jetzt? _(ansicht.js, Zeile 697)_
+- Geschafft! Du hast die Melodie gespielt. _(ansicht.js, Zeile 699)_
+- Tipp beim nächsten Mal mit! _(ansicht.js, Zeile 719)_
+- Selbst spielen _(ansicht.js, Zeile 728)_
+- 🎹 Selbst spielen? _(ansicht.js, Zeile 729)_
+- Nein, danke _(ansicht.js, Zeile 729)_
+- Bilder ordnen _(ansicht.js, Zeile 745)_
+- Bilder in einer Reihe, von links nach rechts _(ansicht.js, Zeile 747)_
+- 🖼️ Bilder ordnen _(ansicht.js, Zeile 747)_
+- ✔ So ist es richtig? _(ansicht.js, Zeile 747)_
+- Stück _(ansicht.js, Zeile 798)_
+- Zusammensetzen _(ansicht.js, Zeile 803)_
+- Tisch mit … Stücken _(ansicht.js, Zeile 804)_
+- 🧩 Notenblatt zusammensetzen _(ansicht.js, Zeile 804)_
+- Schieb die Stücke an ihren Platz und dreh sie richtig herum. _(ansicht.js, Zeile 804)_
+- Pip fragen _(ansicht.js, Zeile 804)_
+- Stück auf Platz … drehen _(ansicht.js, Zeile 809)_
+- 📝 Notiert _(ansicht.js, Zeile 869)_
+- Neues Instrument: … _(ansicht.js, Zeile 891)_
+- Fortsetzen _(ansicht.js, Zeile 910)_
+- Notizbuch _(ansicht.js, Zeile 913, 1516)_
+- Gelernt _(ansicht.js, Zeile 918)_
+- Melodien _(ansicht.js, Zeile 918)_
+- Instrumente _(ansicht.js, Zeile 918)_
+- Notenblätter _(ansicht.js, Zeile 918, 1565)_
+- Fragen _(ansicht.js, Zeile 918)_
+- Nussknacker … von … _(ansicht.js, Zeile 924)_
+- 🎼 Spielen: … _(ansicht.js, Zeile 929)_
+- 🥁 Mittippen: … _(ansicht.js, Zeile 929)_
+- 💡 Tipp _(ansicht.js, Zeile 930)_
+- Zusatz _(ansicht.js, Zeile 930)_
+- … anhören _(ansicht.js, Zeile 931)_
+- 🔊 Anhören _(ansicht.js, Zeile 931)_
+- Notenblatt _(ansicht.js, Zeile 932, 1565)_
+- Noch keine Melodie notiert. Hör dich in der Stadt um! _(ansicht.js, Zeile 934)_
+- Noch nichts notiert. _(ansicht.js, Zeile 934)_
+- Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker? _(ansicht.js, Zeile 934)_
+- Noch kein Notenblatt gefunden. _(ansicht.js, Zeile 934)_
+- Gerade keine offenen Fragen. Schau dich weiter um! _(ansicht.js, Zeile 934)_
+- Notizbuch schließen _(ansicht.js, Zeile 974)_
+- Teile des Notizbuchs _(ansicht.js, Zeile 974)_
+- Seite zurück _(ansicht.js, Zeile 974)_
+- Seite weiter _(ansicht.js, Zeile 974)_
+- 📒 Notizbuch _(ansicht.js, Zeile 974)_
+- … und so geht es weiter _(ansicht.js, Zeile 1077)_
+- 🔄 Im Takt drehen _(ansicht.js, Zeile 1100)_
+- Eine Melodie _(ansicht.js, Zeile 1127)_
+- Antworten _(ansicht.js, Zeile 1166)_
+- Gespräch beenden _(ansicht.js, Zeile 1170)_
+- In deiner Tasche _(ansicht.js, Zeile 1220)_
+- ↩ Zurück zum Raum _(ansicht.js, Zeile 1373, 1402)_
+- Das Notenblatt auf dem Pult _(ansicht.js, Zeile 1402)_
+- Am Notenpult _(ansicht.js, Zeile 1402)_
+- Mit Ton klingt das Blatt: oben 🔇 antippen. _(ansicht.js, Zeile 1402)_
+- ⏭ Weiter _(ansicht.js, Zeile 1415)_
+- Weiter: vorspielen ➜ _(ansicht.js, Zeile 1428)_
+- Tschaikowski spielt am Klavier. _(ansicht.js, Zeile 1432)_
+- Weiter ➜ _(ansicht.js, Zeile 1433, 1441)_
+- Das Notenbild fehlt gerade. Hör dir die Klänge an! _(ansicht.js, Zeile 1470)_
+- Die Klänge _(ansicht.js, Zeile 1471)_
+- Klang … anhören _(ansicht.js, Zeile 1471)_
+- Das ist Klang … _(ansicht.js, Zeile 1471)_
+- Welcher Klang passt zu den Noten? _(ansicht.js, Zeile 1471)_
+- Karte _(ansicht.js, Zeile 1513)_
+- Ziele _(ansicht.js, Zeile 1516)_
+- 🗺️ Karte _(ansicht.js, Zeile 1516)_
+- ↩ Zurück _(ansicht.js, Zeile 1516)_
+- Ende von Akt _(ansicht.js, Zeile 1562)_
+- 🎭 Ende von Akt … _(ansicht.js, Zeile 1564)_
+- 📜 … … gerettet _(ansicht.js, Zeile 1565)_
+- 📖 Das hast du gelernt _(ansicht.js, Zeile 1566)_
+- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 1566)_
+- 🥜 Nussknacker … von … _(ansicht.js, Zeile 1567)_
 
 <a id="unbeschrieben"></a>
 ## Noch nicht beschrieben
@@ -1670,6 +1688,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 62 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 7027345 vom 2026-12-16
+Stand der Daten: Commit a456525 vom 2026-12-16
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
