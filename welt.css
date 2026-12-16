@@ -84,7 +84,7 @@
 .notizbuch svg.noten{height:90px;width:auto;max-width:100%;display:block;background:#fff;border-radius:8px;margin:6px 0} /* feste Höhe: Noten sind bei jedem Stück gleich groß */
 .noten .ls,.noten .hl,.noten .st,.noten .fl{stroke:#222;stroke-width:.35;fill:none}
 .noten .n{fill:#222}.noten .n.offen{fill:none;stroke:#222;stroke-width:.5}
-.noten .tk{font-size:6px;font-weight:700;fill:#222}.noten .vz{font-size:6px;fill:#222}.noten .pk{fill:#222}
+.noten .tk{font-size:6px;font-weight:700;fill:#222}.noten .vz{fill:none;stroke:#222;stroke-width:.55;stroke-linecap:round}.noten .pk{fill:#222}
 .notizbuch .gel{padding-left:20px}.notizbuch .gel li{margin:6px 0}
 .notizbuch:focus{outline:none}
 /* Im Rätsel bleibt der Notizbuch-Knopf oben rechts, der Zurück-Knopf rückt links daneben (Frage und Platz dafür: 220 + 58 px) */
@@ -270,7 +270,7 @@
   .welt .pult .pton{font-size:13px}
 }
 /* Notenbild: Schlüssel, Taktstriche, Schlussstrich, Risskanten (A17b) */
-.noten .sl{font-size:15px;fill:#222}
+.noten .sl{fill:none;stroke:#222;stroke-linecap:round;stroke-linejoin:round}
 .noten .tl{stroke:#222;stroke-width:.35}
 .noten .ss{fill:#222}
 .noten .riss{fill:none;stroke:#8a6d3b;stroke-width:.6;stroke-dasharray:1.2 .6}
@@ -340,6 +340,9 @@
   .play.welt #p.gesp .wer .av{width:40px;height:40px}
   .welt #p.gesp .antw{display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-height:0;overflow:auto}
   .welt #p.gesp .antw .opt{font-size:14px;line-height:1.2;padding:4px 8px}
+  /* das Gesprächsfeld nutzt die ganze Höhe, damit vier Antworten und „Gespräch beenden“ ohne Rollen passen */
+  .play.welt[data-mode=task] #p.gesp,.play.welt[data-mode=talk] #p.gesp{max-height:calc(100% - 12px)!important}
+  .welt #p.gesp .antw{gap:4px}
 }
 @media (orientation:portrait){
   .play.welt[data-mode=talk] #p,.play.welt[data-mode=task] #p.gesp{top:auto;bottom:6px;max-height:max(45%,calc(100% - var(--szeneh,0px) - 12px))}
@@ -421,7 +424,11 @@
 /* A19 Kleinigkeiten: Weiter mit Wort, Zusammensetzen als Hauptknopf, Fassung im Kopf, Gesprächsfeld im Hochformat direkt unter der Szene */
 .play.welt #nx::after{content:" Weiter";font-size:.8em;font-weight:700}
 .ov2.ansicht .haupt{font-size:20px;padding:10px 18px;min-height:52px;box-shadow:0 0 0 4px #f2c14e66}
-.play.welt .hud .fassung{font-size:11px;opacity:.6;white-space:nowrap;margin-left:4px}
+.play.welt .hud .fassung{font-size:11px;opacity:.6;white-space:nowrap;margin-left:4px;min-width:0;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+/* die Kopfleiste bleibt einzeilig, auch mit langer Fassung („Entwicklungsstand (Port …)“): Titel und Fassung kürzen sich mit „…“ */
+.play.welt .hud{flex-wrap:nowrap}
+.play.welt .hud>b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+.play.welt .hud .hb{flex:none}
 @media (max-width:520px){.play.welt .hud .fassung{display:none}}
 @media (orientation:portrait){.play.welt[data-mode=talk] #p,.play.welt[data-mode=task] #p.gesp{top:calc(var(--szeneh,0px) + 6px);bottom:auto}}
 /* Tasche und Hand (A20) */
@@ -507,3 +514,9 @@
 .btn.stoppt{background:#7a1f2b;color:#fff;border-color:#f3c9cf}
 .klangstopp{min-height:44px;min-width:44px}
 .hud .klangstopp{width:auto;min-width:44px;padding:0 10px;white-space:nowrap}
+/* Raumbild je Zustand: weiches Überblenden (K30) */
+#sc image.raumbild{transition:opacity .8s ease}
+#sc image.raumbild.kommt{opacity:0}
+@media (prefers-reduced-motion:reduce){#sc image.raumbild{transition:none}}
+/* versteckte Orte (B8): kein Fokusring, bevor sie gefunden sind */
+#sc .sp.versteck:not(.gefunden):focus,#sc .sp.versteck:not(.gefunden):focus-visible{outline:none}

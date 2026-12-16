@@ -66,7 +66,9 @@ function pipLinks(x,y,m=1){
 /* lokales x des Pip-Bilds im Kind (#heldk), das beim Gehen nach links gespiegelt wird (scale(-1 1)) */
 const pipX=(links,gespiegelt)=>links!==gespiegelt?-14:7.9;
 /* Höhe einer Figur der Daten: eigene Höhe (hoehe, eine positive Zahl, in Einheiten der Szene und ohne Maßstab), sonst ein Erwachsener an seinem Fußpunkt im Maßstab des Raums */
-const figurHoehe=(o,m=1)=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y,m)*PROPORTION.ERWACHSEN;
+/* Höhe je Figur im Verhältnis zu einem stehenden Erwachsenen (K30: der Korrepetitor sitzt am Klavier, etwa 0,85) */
+const FIGUR_FAKTOR={korrepetitor:.85};
+const figurHoehe=(o,m=1)=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y,m)*PROPORTION.ERWACHSEN*(FIGUR_FAKTOR[o.figur]||1);
 
 /* ---------- Flächen der Orte (rein, in Node testbar) ---------- */
 /* Ein Ort kann eine Fläche haben (flaeche:[[x1,y1,x2,y2],…], Rechtecke in Einheiten der Szene 160×100, zum Beispiel die Straße eines Ausgangs zur Stadt).
@@ -133,6 +135,12 @@ function tonStufe(ton){
 /* noten: [[Ton, Dauer in Achteln]], takt: '4/4', name (optional, nur wenn der Name bekannt ist) kommt in die Beschriftung. Rückgabe: SVG als Text. Ungültige Eingaben werfen einen Fehler. */
 /* opt (alles freiwillig, ohne opt wie bisher): schluessel (Violinschlüssel vorn), taktangabe:false (ohne Taktzahlen), taktstriche (zwischen den Takten),
    schluss (Schlussstrich), riss:{links,rechts} (gezackte Risskante am Rand). So zeigt ein Stück eines Blatts, was auf ihm steht und wo es abgerissen ist. */
+/* Violinschlüssel in Linienabständen (1 = Abstand zweier Linien), y nach unten, 0 = g-Linie: Schnecke um die g-Linie, oben bis −3,4 (oberste Linie −3),
+   unten bis 1,5 (unterste Linie 1) mit Haken */
+const SCHLUESSEL_PFAD='M0.15 0.05C0.15 -0.35 -0.45 -0.35 -0.45 0.15C-0.45 0.75 0.75 0.85 0.8 0.05C0.85 -0.85 -0.1 -1.2 -0.5 -1.7C-0.95 -2.25 -0.55 -3.0 0.05 -3.4C0.35 -3.1 0.25 -2.4 -0.15 -1.9L0.15 1.1C0.2 1.45 -0.15 1.55 -0.35 1.3';
+/* Kreuz und Be in Einheiten der Szene, Mitte auf der Höhe der Note */
+const KREUZ_PFAD='M-0.8 -2.8V3.2M0.8 -3.2V2.8M-1.8 -0.4L1.8 -1.4M-1.8 1.4L1.8 0.4';
+const BE_PFAD='M-1 -4.4V1.2C0.6 0.4 1.5 -0.6 0.9 -1.3C0.3 -1.9 -0.4 -1.5 -1 -0.8';
 function notenbild(noten,takt,name,opt){
   if(!Array.isArray(noten)||!noten.every(Array.isArray))throw new Error('Ungültige Noten');
   const t=typeof takt==='string'?takt.match(/^(\d{1,2})\/(\d{1,2})$/):null;
@@ -145,7 +153,9 @@ function notenbild(noten,takt,name,opt){
   const X0=vorn+8,breite=X0+noten.length*DX+4+(o.schluss?3:0);
   let svg=`<svg class="noten" viewBox="0 0 ${breite} 40" role="img" aria-label="Notenbild${name?' '+String(name).replace(/[&<>"]/g,' '):''} im ${zaehler}/${nenner}-Takt, ${noten.length} Noten${mitSchl?', mit Schlüssel':''}${o.schluss?', mit Schlussstrich':''}${riss.links?', links abgerissen':''}${riss.rechts?', rechts abgerissen':''}">`;
   for(let i=0;i<5;i++)svg+=`<line class="ls" x1="2" x2="${breite-2}" y1="${y(i*2)}" y2="${y(i*2)}"/>`;
-  if(mitSchl)svg+=`<text class="sl" x="${sx0}" y="${y(0)+4.2}" text-anchor="middle">𝄞</text>`;
+  /* Violinschlüssel als eigene Zeichnung (B9: ein Schriftzeichen sitzt je nach Gerät anders): in Linienabständen gezeichnet, Ursprung auf der g-Linie,
+     die Schnecke umschließt sie; er reicht von knapp unter der untersten bis knapp über die oberste Linie */
+  if(mitSchl)svg+=`<path class="sl" d="${SCHLUESSEL_PFAD}" transform="translate(${sx0} ${y(2)}) scale(${A})" stroke-width="${(0.75/A).toFixed(3)}"/>`;
   if(mitTakt)svg+=`<text class="tk" x="${tx}" y="${y(6)+2}" text-anchor="middle">${zaehler}</text><text class="tk" x="${tx}" y="${y(2)+2}" text-anchor="middle">${nenner}</text>`;
   if(o.taktstriche){const j=zaehler*8/nenner;let pos=0;noten.forEach(([,d],i)=>{pos+=d;if(j>0&&Math.abs(pos/j-Math.round(pos/j))<1e-9&&i<noten.length-1){const x=X0+i*DX+DX/2;svg+=`<line class="tl" x1="${x}" x2="${x}" y1="${y(8)}" y2="${y(0)}"/>`}})}
   if(o.schluss)svg+=`<line class="tl" x1="${breite-5}" x2="${breite-5}" y1="${y(8)}" y2="${y(0)}"/><rect class="ss" x="${breite-3.6}" y="${y(8)}" width="1.4" height="${A*4}"/>`;
@@ -157,7 +167,7 @@ function notenbild(noten,takt,name,opt){
     if(!DAUERN.includes(d))throw new Error('Ungültige Dauer: '+d);
     /* r: 1 = Stiel nach oben rechts (unterhalb der mittleren Linie), -1 = nach unten links; der Stiel reicht mindestens bis zur mittleren Linie */
     const x=X0+i*DX,yy=y(stufe),r=stufe>=4?-1:1,sx=x+r*2.3,ende=yy-r*Math.max(STIEL,Math.abs(yy-y(4)));
-    if(vorzeichen)svg+=`<text class="vz" x="${x-6}" y="${yy+1.6}" text-anchor="middle">${vorzeichen==='#'?'♯':'♭'}</text>`;
+    if(vorzeichen)svg+=`<path class="vz" data-vz="${vorzeichen==='#'?'kreuz':'be'}" d="${vorzeichen==='#'?KREUZ_PFAD:BE_PFAD}" transform="translate(${x-6} ${yy})"/>`; // gezeichnet wie der Schlüssel (B9)
     for(let s=-2;s>=stufe;s-=2)svg+=`<line class="hl" x1="${x-4}" x2="${x+4}" y1="${y(s)}" y2="${y(s)}"/>`;
     for(let s=10;s<=stufe;s+=2)svg+=`<line class="hl" x1="${x-4}" x2="${x+4}" y1="${y(s)}" y2="${y(s)}"/>`;
     svg+=`<ellipse class="n${d>=4?' offen':''}" cx="${x}" cy="${yy}" rx="2.4" ry="1.7" transform="rotate(-20 ${x} ${yy})"/>`;
@@ -288,7 +298,7 @@ function naechsterOrt(orte,x,richtung,reich){
 function nahZeigen(){
   $$('#spl .nah').forEach(g=>g.classList.remove('nah'));
   if(!W||!$('#sc'))return null;
-  const sichtbar=RAEUME[W.z.raum].orte.filter(o=>WELT.sichtbar(W.z,o)&&$(`#spl [data-id="${CSS.escape(o.id)}"]:not(.fort)`));
+  const sichtbar=RAEUME[W.z.raum].orte.filter(o=>WELT.sichtbar(W.z,o)&&!verborgen(o)&&$(`#spl [data-id="${CSS.escape(o.id)}"]:not(.fort)`)).map(o=>o.figur?{...o,...lageVon(o)}:o);
   const id=naechsterOrt(sichtbar,W.z.pos[0],tastLauf.richtung,REICH*raumMass());
   tastLauf.nah=id;
   if(id){const g=$(`#spl [data-id="${CSS.escape(id)}"]`);if(g)g.classList.add('nah')}
@@ -327,7 +337,9 @@ if(typeof document!=='undefined'){
     if(TASTEN.benutzen.includes(k)){
       if(aufKnopf&&(k==='Enter'||k===' '))return; // ein Knopf mit Fokus bekommt seine Taste
       if(e.target&&e.target.closest&&e.target.closest('#sc [data-id]')&&(k==='Enter'||k===' '))return; // ein Ort mit Fokus: wie bisher (sc.onkeydown)
-      const id=tastLauf.nah||nahZeigen();if(!id)return;
+      /* steht das Kind genau auf einem Versteck, findet es das (B8: mit der Tastatur suchen, ohne dass Tab es verrät) */
+      const vs=RAEUME[W.z.raum].orte.find(o=>verborgen(o)&&WELT.sichtbar(W.z,o)&&Math.abs(o.x-W.z.pos[0])<=VERSTECK_NAH*raumMass());
+      const id=(vs&&vs.id)||tastLauf.nah||nahZeigen();if(!id)return;
       e.preventDefault();tastHinweisWeg();if(e.repeat)return;
       return tippe(id)}
     if(e.repeat)return;
@@ -389,7 +401,12 @@ function sprecherBeobachten(){
 function betrete(){
   const id=WELT.eintritt(W.z,RAEUME);
   if(!id)return false;
-  W.busy=false;tippe(id,false);return true}
+  W.eintrittVon=id;W.busy=false;tippe(id,false);return true}
+/* Kette beim Betreten (K28a): nach einem ausgelösten Ort, der kein Gespräch ist, fragt die Ansicht WELT.eintritt noch einmal (nur ein anderer Ort) */
+function eintrittWeiter(id){
+  if(W.eintrittVon!==id)return false;W.eintrittVon=null;
+  const n=WELT.eintritt(W.z,RAEUME);if(!n||n===id)return false;
+  W.eintrittVon=n;W.busy=false;tippe(n,false);return true}
 
 /* Pip-Knopf erst ab pip_da, Notizbuch-Knopf erst ab nb_da (beim ersten Erscheinen pulsiert er einmal), Pip neben der Figur ab pip_da
    oder ab dem Stolpern in der Anfangsszene (W.pipSzene). */
@@ -438,11 +455,11 @@ function waehleSpieler(fertig){
   knoepfe[0].focus()}
 
 function zeigeRaum(){
-  const z=W.z,r=RAEUME[z.raum];
+  const z=W.z,r=RAEUME[z.raum],bild=raumBildJetzt();
   leerWeg();
   $('.hud b').textContent='🧭 '+r.titel;
-  $('.world').style.setProperty('--raumbild',`url(${r.bild})`); // nur weichgezeichnet hinter der Szene (welt.css), nie als zweites scharfes Bild (Safari kennt backdrop-filter nicht überall)
-  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image href="${r.bild}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="piptipp" class="sp pipfig" tabindex="0" role="button" aria-label="Pip um Hilfe bitten" display="none"><rect class="treffer"/></g><g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/><text id="handding" x="4.6" y="-7" font-size="4.6" text-anchor="middle" visibility="hidden" aria-hidden="true"></text></g></g><text id="nahcap" class="nahcap" text-anchor="middle" aria-hidden="true"></text></svg>`);
+  $('.world').style.setProperty('--raumbild',`url(${bild})`); // nur weichgezeichnet hinter der Szene (welt.css), nie als zweites scharfes Bild (Safari kennt backdrop-filter nicht überall)
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image class="raumbild" href="${esc(bild)}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="piptipp" class="sp pipfig" tabindex="0" role="button" aria-label="Pip um Hilfe bitten" display="none"><rect class="treffer"/></g><g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/><text id="handding" x="4.6" y="-7" font-size="4.6" text-anchor="middle" visibility="hidden" aria-hidden="true"></text></g></g><text id="nahcap" class="nahcap" text-anchor="middle" aria-hidden="true"></text></svg>`);
   const sc=$('#sc');
   szeneAusrichten();
   /* Ein Tipp in die Fläche eines Orts löst ihn aus (die Figur läuft zur Stelle des Tipps auf ihrem Weg); andere Orte liegen darüber und gehen vor */
@@ -483,16 +500,19 @@ const capSvg=(o,y)=>{const z=capZeilen(o),[a,dx]=capAnker(o.x,z.reduce((m,l)=>l.
 /* Auftritte in Gesprächen: Erreicht das Gespräch dieses Orts den Knoten, blendet die Figur aus (fort) und Pip erscheint neben dem Kind (pip).
    Anfangsszene: Tschaikowski eilt davon, das Kind stolpert über Pip (die Flagge pip_da kommt erst mit der letzten Antwort). */
 const AUFTRITT={'foyer.tsch_anfang':{knoten:'stolpern',fort:true,pip:true}};
-function figurSvg(o,klasse,fort){
+function figurSvg(o,klasse,fort,bis){
   const h=figurHoehe(o,raumMass()),bw=Math.max(tipp,h*.45),bh=Math.max(tipp,h);
-  return `<g class="sp fig${klasse}${fort?' fort':''}" data-id="${esc(o.id)}" tabindex="${fort?-1:0}" role="button" aria-label="${esc(o.cap)}"${fort?' aria-hidden="true"':''} transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${(h*.2).toFixed(2)}" ry="${(h*.045).toFixed(2)}"/><image href="img/fig/${esc(o.figur)}.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><rect class="treffer" x="${(-bw/2).toFixed(2)}" y="${(-bh).toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}"/>${capSvg(o,4.5)}</g>`}
+  /* bis (B14): unterhalb dieser Höhe verdeckt der Tresen die Figur; dann ohne Schatten und nur der Teil darüber */
+  const deckt=Number.isFinite(bis)&&bis<o.y,cid='fl-'+String(o.id).replace(/[^\w-]/g,'');
+  const clip=deckt?`<clipPath id="${cid}"><rect x="${(-h).toFixed(2)}" y="${(-h-2).toFixed(2)}" width="${(2*h).toFixed(2)}" height="${(h+2+bis-o.y).toFixed(2)}"/></clipPath>`:'';
+  return `<g class="sp fig${klasse}${fort?' fort':''}" data-id="${esc(o.id)}" tabindex="${fort?-1:0}" role="button" aria-label="${esc(o.cap)}"${fort?' aria-hidden="true"':''} transform="translate(${o.x} ${o.y})">${clip}${deckt?'':`<ellipse class="schatten" rx="${(h*.2).toFixed(2)}" ry="${(h*.045).toFixed(2)}"/>`}<image href="img/fig/${esc(o.figur)}.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"${deckt?` clip-path="url(#${cid})"`:''}/><rect class="treffer" x="${(-bw/2).toFixed(2)}" y="${(-bh).toFixed(2)}" width="${bw.toFixed(2)}" height="${bh.toFixed(2)}"/>${capSvg(o,4.5)}</g>`}
 
 /* Versteckter Nussknacker: kleine Figur (NUSS_HOEHE Einheiten) am Fußpunkt mit weichem Schatten, ohne Ring und Beschriftung (auch nicht mit „Tippstellen zeigen“),
    Tippfläche wie bei allen Orten. Nach dem Fund bleibt er sichtbar, ruhig, mit einem kleinen Häkchen. */
 const NUSS_HOEHE=5;
 function versteckSvg(o,gefunden){
   const h=NUSS_HOEHE;
-  return `<g class="sp versteck${gefunden?' gefunden':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(o.cap||'Versteckter Nussknacker')}" transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${h*.32}" ry="${h*.09}"/><image href="img/fig/nuss.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><circle class="treffer" cy="${-h/2}" r="${(tipp/2).toFixed(2)}"/>${gefunden?`<text class="nck" x="1.4" y="${-h+.6}" aria-hidden="true">✓</text>`:''}</g>`}
+ return `<g class="sp versteck${gefunden?' gefunden':''}" data-id="${esc(o.id)}" tabindex="${gefunden?0:-1}" role="button" aria-label="${esc(o.cap||'Versteckter Nussknacker')}" transform="translate(${o.x} ${o.y})"><ellipse class="schatten" rx="${h*.32}" ry="${h*.09}"/><image href="img/fig/nuss.webp" x="${-h/2}" y="${-h}" width="${h}" height="${h}" preserveAspectRatio="xMidYMax meet"/><circle class="treffer" cy="${-h/2}" r="${(tipp/2).toFixed(2)}"/>${gefunden?`<text class="nck" x="1.4" y="${-h+.6}" aria-hidden="true">✓</text>`:''}</g>`}
 
 /* Bildschirmpunkt eines Klicks in Einheiten der Szene, oder null */
 function szenenPunkt(e){
@@ -500,18 +520,40 @@ function szenenPunkt(e){
   if(!m||!Number.isFinite(e.clientX))return null;
   const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());
   return[p.x,p.y]}
+/* Freigabe eines Akts (AKTE); zum Testen von Entwicklungsständen gilt mit ?akt=n an der Adresse Akt n als freigegeben, nie auf github.io */
+function entwicklungsAkt(){
+  try{if(typeof location==='undefined'||/(^|\.)github\.io$/i.test(location.hostname))return 0;const a=Number(new URLSearchParams(location.search).get('akt'));return Number.isInteger(a)&&a>0?a:0}catch(e){return 0}}
+function aktFrei(n){const a=typeof AKTE!=='undefined'&&Array.isArray(AKTE)?AKTE.find(x=>x.akt===n):null;return!a||a.freigegeben!==false||entwicklungsAkt()>=n}
+/* Raumbild je Zustand (K30): immer aus WELT.raumBild, nach jeder Handlung neu gefragt; ein Wechsel blendet weich über (bei reduzierter Bewegung hart) */
+const raumBildJetzt=()=>typeof WELT.raumBild==='function'?WELT.raumBild(W.z,RAEUME):RAEUME[W.z.raum].bild;
+function raumBildPruefen(){
+  const sc=$('#sc'),alt=sc&&sc.querySelector('image.raumbild:not(.weg)'),neu=raumBildJetzt();
+  if(!alt||alt.getAttribute('href')===neu)return;
+  $('.world').style.setProperty('--raumbild',`url(${neu})`);
+  if(ruhig()){alt.setAttribute('href',neu);return}
+  const n=alt.cloneNode(false);n.setAttribute('href',neu);n.classList.add('kommt');alt.after(n);alt.classList.add('weg');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('kommt')));
+  setTimeout(()=>alt.remove(),900)}
+/* Lage einer Figur je Zustand (B14): {x,y} oder {x,y,bis}; unterhalb von bis verdeckt der Tresen die Figur */
+const lageVon=o=>{const L=typeof WELT.figurLage==='function'&&W?WELT.figurLage(W.z,o):null;return L&&Number.isFinite(L.x)&&Number.isFinite(L.y)?L:{x:o.x,y:o.y}};
+/* versteckte Orte (B8): nie einblenden, nicht in der Tab-Folge, nie „nächster Ort“; mit der Tastatur findet man sie, wenn das Kind darauf steht */
+const verborgen=o=>typeof WELT.versteckt==='function'?!!WELT.versteckt(o):o.art==='versteck';
+const VERSTECK_NAH=4;
 function zeichneOrte(){
+  raumBildPruefen();
   const z=W.z,r=RAEUME[z.raum],zeigen=tippstellenZeigen(),sc=$('#sc');
   if(sc){sc.classList.toggle('zeigen',zeigen);const b=sc.getBoundingClientRect();tipp=tippMass(b.width,b.height)}
   const da=r.orte.filter(o=>WELT.sichtbar(z,o)&&!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)]));
   /* Flächen in einer eigenen Ebene unter allen Tippflächen (#flaechen vor #spl): Türen, Figuren und Gegenstände darin bleiben treffbar.
      Sie sind kein eigenes Fokusziel (aria-hidden); die Tastatur erreicht den Ort an seinem Anker wie jeden anderen. */
   const fl=$('#flaechen');
-  if(fl)setHTML(fl,da.flatMap(o=>flaechen(o).map(q=>`<rect class="flaeche" data-fl="${esc(o.id)}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`)).join(''));
-  setHTML($('#spl'),da.map(o=>{
+  if(fl)setHTML(fl,da.filter(o=>!verborgen(o)).flatMap(o=>flaechen(o).map(q=>`<rect class="flaeche" data-fl="${esc(o.id)}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`)).join(''));
+  /* Figuren stehen vor den Dingen: sie kommen zuletzt (oben), damit ein Ort dahinter (Bank, Tür) sie nicht verdeckt */
+  const reihe=[...da.filter(o=>!o.figur),...da.filter(o=>o.figur)];
+  setHTML($('#spl'),reihe.map(o=>{
     const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
-    if(o.figur)return figurSvg(o,'',W.fort.has(WELT.key(z.raum,o.id)));
-    if(o.art==='versteck')return versteckSvg(o,!!z.flaggen['nuss:'+z.raum]);
+    if(o.figur){const L=lageVon(o);return figurSvg({...o,x:L.x,y:L.y},'',W.fort.has(WELT.key(z.raum,o.id)),L.bis)}
+    if(o.art==='versteck'||verborgen(o))return versteckSvg(o,!!z.flaggen['nuss:'+z.raum]);
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
@@ -1360,14 +1402,15 @@ function tippe(id,laufen=true,stelle=null){
   W.busy=true;W.zuletzt=id;leerWeg();
   if(W.zielLeuchten&&W.zielLeuchten.raum===z.raum&&W.zielLeuchten.ort===id)W.zielLeuchten=null; // angekommen: das Leuchten endet
   /* zu einer Figur: neben sie, nicht in sie hinein (auch wenn auf die Figur selbst getippt wurde) */
-  const neben=o.figur?nebenFigur(RAEUME[z.raum].weg,z.pos[0],[o.x,o.y],abstandZu(o)):null;
+  const lo=o.figur?lageVon(o):o; // zum Sprechen an die Lage je Zustand (B14)
+  const neben=o.figur?nebenFigur(RAEUME[z.raum].weg,z.pos[0],[lo.x,lo.y],abstandZu(o)):null;
   const ziel=neben?[neben.x,neben.y]:stelle&&inFlaeche(o,stelle)?stelle:[o.x,o.y];
-  if(laufen)schimmer(...(ziel!==stelle&&o.figur?[o.x,o.y-figurHoehe(o,raumMass())/2]:ziel));
+  if(laufen)schimmer(...(ziel!==stelle&&o.figur?[lo.x,lo.y-figurHoehe({...o,...lo},raumMass())/2]:ziel));
   const los=()=>{
     /* Ausschnitt (K28d): führt ein Ausgang mit akt_ende:n in einen Akt, der nicht freigegeben ist, zeigt die Ansicht nur den Abschluss von Akt n und bleibt im Raum */
     if(o.art==='ausgang'&&Number.isInteger(o.akt_ende)&&typeof AKTE!=='undefined'){
-      const naechster=AKTE.find(a=>a.akt===o.akt_ende+1),probe=WELT.ausloesen(WELT.klon(z),RAEUME,id,undefined,Math.random,null);
-      if(naechster&&naechster.freigegeben===false&&probe.art==='ausgang')
+      const probe=WELT.ausloesen(WELT.klon(z),RAEUME,id,undefined,Math.random,null);
+      if(!aktFrei(o.akt_ende+1)&&probe.art==='ausgang')
         return sprich(Array.isArray(o.uebergang)?o.uebergang:[],()=>aktEnde(o.akt_ende,()=>{W.busy=false;pruefeEnde()}))}
     const nuss='nuss:'+z.raum,vorher=!!z.flaggen[nuss],hand=z.hand,r=WELT.ausloesen(z,RAEUME,id,undefined,Math.random,typeof HAND_SAETZE!=='undefined'?HAND_SAETZE:null);
     if(r.art==='versteck')r.erstfund=!vorher&&!!z.flaggen[nuss];
@@ -1399,14 +1442,16 @@ function ablegen(g,o){
 
 function antwort(r,id,von){
   if($('.ov2.notizbuch')){W.busy=true;return later(()=>antwort(r,id,von),200)} // das Notizbuch war schon offen, als die Figur ankam: erst danach geht es weiter
-  const weiter=()=>{W.busy=false;pruefeEnde()};
+  const weiter=()=>{W.busy=false;if(eintrittWeiter(id))return;pruefeEnde()};
+  if(r.art==='gespraech'&&W.eintrittVon===id)W.eintrittVon=null;
   switch(r.art){
     case 'gesperrt':{
       /* K23: Würde ein Gegenstand der Tasche helfen, kommen statt des Sperrgrunds die Sätze dazu, und die Tasche wackelt */
       const L=r.hatGegenstand&&Array.isArray(r.lines)&&r.lines.length?r.lines:[r.sperrgrund];
       if(r.hatGegenstand)taschWackeln();
       return sprich(L,weiter)}
-    case 'passt_nicht':return sprich(r.lines,weiter); // der Gegenstand in der Hand passt hier nicht; er bleibt in der Hand
+    case 'passt_nicht':return sprich(r.lines,weiter);
+    case 'pause':return sprich(Array.isArray(r.lines)&&r.lines.length?r.lines:['P|Gerade ist Pause.'],weiter); // Probe außerhalb ihrer Zeit (K28a) // der Gegenstand in der Hand passt hier nicht; er bleibt in der Hand
     case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);if(r.spielt)melodieKlang(r.spielt,'klavier');if(Number.isInteger(r.akt_ende))return aktEnde(r.akt_ende,weiter);
       const o=WELT.ort(RAEUME,W.z.raum,id);if(typeof o.spielbar==='string')return selbstSpielenAnbieten(id,weiter); // A23: das Klavier bei Tschaikowski
       weiter()});
@@ -1417,7 +1462,7 @@ function antwort(r,id,von){
       if(!r.von||r.ort===id)return gespraech(r);
       /* Umleitung (leitet): ein anderer Ort führt ins Gespräch; die Figur geht zum Gesprächspartner */
       const p=WELT.ort(RAEUME,W.z.raum,r.ort);W.zuletzt=r.ort;
-      const n=nebenFigur(RAEUME[W.z.raum].weg,W.z.pos[0],[p.x,p.y],abstandZu(p));
+      const pl=p.figur?lageVon(p):p,n=nebenFigur(RAEUME[W.z.raum].weg,W.z.pos[0],[pl.x,pl.y],abstandZu(p));
       return gehe([n.x,n.y],()=>{zurFigurSchauen(n.figurLinks);gespraech(r)})}
     case 'raetsel':return loese(r.raetsel,id);
     case 'ausgang':
