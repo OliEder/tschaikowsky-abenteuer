@@ -77,6 +77,7 @@
   .ov2.karte .ziele{margin-top:4px;gap:4px}
 }
 .spielerwahl:focus{outline:none}
+.spielerwahl .btn.vorgemerkt{outline:4px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 8px #f2c14e55} /* vorgemerkt nach einem zu schnellen Tipp: der nächste Tipp wählt */
 /* „Notiert“-Hinweis und Notizbuch-Knopf */
 #notizen{position:absolute;left:0;right:0;top:10px;z-index:4;display:flex;justify-content:center;pointer-events:none} /* feste Live-Region, nur ein Hinweis zurzeit */
 .welt .notiz{max-width:80%;background:var(--card);border:2px solid var(--gold);border-radius:12px;padding:6px 12px;font-size:15px;text-align:center}

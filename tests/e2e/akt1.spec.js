@@ -6037,3 +6037,91 @@ test.describe('Akt 2: Zuordnen und Vorspiel (A24d)', () => {
     await expect(page.locator('#klangstopp')).toHaveCount(0);
   });
 });
+
+/* ---------- Befunde der unabhängigen Prüfung: Stabilität ---------- */
+test.describe('Befunde der unabhängigen Prüfung: Stabilität', () => {
+  /* zählt, wie oft ein Ort wirklich ausgelöst wird (tippe läuft nur an, wenn das Spiel frei ist) */
+  const zaehleTipps = page => page.evaluate(() => { window.__tipps = []; const t = tippe; tippe = function (id, ...a) { if (!W.busy) window.__tipps.push(id); return t.call(this, id, ...a); }; });
+  const tipps = page => page.evaluate(() => window.__tipps.slice());
+  const frei = page => expect.poll(() => page.evaluate(() => !W.busy && !document.querySelector('#nx'))).toBe(true);
+
+  test('Eingabe am Ende einer Sprechblase löst den Ort nicht gleich wieder aus: schnelles Drücken ergibt keine Schleife', async ({ page }) => {
+    await neuesSpiel(page);
+    const o = await page.evaluate(() => RAEUME[W.z.raum].orte.find(o => o.art === 'ansehen' && WELT.sichtbar(W.z, o) && !WELT.versteckt(o)).id);
+    await zaehleTipps(page);
+    await ort(page, o).focus();
+    for (let i = 0; i < 40; i++) { await page.keyboard.press('Enter'); await page.waitForTimeout(50); } // ein Kind, das die Eingabetaste hämmert
+    expect(await tipps(page), 'einmal ausgelöst, nicht wieder und wieder').toEqual([o]);
+    await frei(page);
+    await expect(ort(page, o)).toBeFocused();
+    // dasselbe mit der Leertaste und mit E (benutzen): weiter keine Auslösung, solange gehämmert wird
+    for (const taste of [' ', 'e']) for (let i = 0; i < 8; i++) { await page.keyboard.press(taste); await page.waitForTimeout(50); }
+    expect(await tipps(page)).toEqual([o]);
+    // nach einer kurzen Pause geht derselbe Ort wieder
+    await page.waitForTimeout(800);
+    await page.keyboard.press('Enter');
+    await talk(page).waitFor();
+    expect(await tipps(page)).toEqual([o, o]);
+  });
+
+  test('eine andere Taste hebt die Sperre auf: nach dem Gespräch mit Tab zum nächsten Ort und sofort Eingabe; auch zurück zum selben Ort', async ({ page }) => {
+    await neuesSpiel(page);
+    const o = await page.evaluate(() => RAEUME[W.z.raum].orte.find(o => o.art === 'ansehen' && WELT.sichtbar(W.z, o) && !WELT.versteckt(o)).id);
+    await zaehleTipps(page);
+    await ort(page, o).focus();
+    await page.keyboard.press('Enter');
+    for (let i = 0; i < 20 && (await page.evaluate(() => W.busy)); i++) { await page.keyboard.press('Enter'); await page.waitForTimeout(40); }
+    await frei(page);
+    // Tab und zurück: wieder derselbe Ort, aber mit einer neuen Taste dazwischen
+    await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
+    await expect(ort(page, o)).toBeFocused();
+    await page.keyboard.press('Enter');
+    await talk(page).waitFor();
+    expect(await tipps(page)).toEqual([o, o]);
+    // mit der Maus weitergeklickt gibt es keine Sperre: Eingabe gleich danach löst aus
+    await spricht(page);
+    await frei(page);
+    await page.keyboard.press('Enter');
+    await talk(page).waitFor();
+    expect((await tipps(page)).length).toBe(3);
+  });
+
+  test.describe('Telefon quer (750×342)', () => {
+    test.use({ viewport: { width: 750, height: 342 }, hasTouch: true });
+    test('Spielerwahl gleich nach „Los geht’s“ an derselben Stelle: Der Tipp geht nicht verloren, die Figur wird vorgemerkt (kein versehentlicher Doppeltipp wählt), der nächste Tipp wählt', async ({ page }) => {
+      const neu = async () => { await page.goto('/index.html'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true })); }); await page.reload(); };
+      const mitte = async sel => { const k = await page.locator(sel).boundingBox(); return [k.x + k.width / 2, k.y + k.height / 2]; };
+      // erst messen, wo die erste Figur liegen wird; dann die Startseite so rollen, dass „Los geht’s“ genau dort liegt (wie beim Befund)
+      await neu();
+      await page.locator('#weltgo').click();
+      const erste = await page.evaluate(() => document.querySelector('.spielerwahl [data-sp]').dataset.sp), andere = await page.evaluate(() => document.querySelectorAll('.spielerwahl [data-sp]')[1].dataset.sp);
+      const [fx, fy] = await mitte(`[data-sp="${erste}"]`);
+      await neu();
+      const [, gy0] = await mitte('#weltgo');
+      await page.evaluate(d => scrollBy(0, d), gy0 - fy);
+      const [gx, gy] = await mitte('#weltgo');
+      expect(Math.hypot(gx - fx, gy - fy), '„Los geht’s“ liegt über der ersten Figur').toBeLessThan(20);
+      await page.touchscreen.tap(gx, gy);
+      await page.locator('.spielerwahl').waitFor();
+      await page.touchscreen.tap(fx, fy); // sofort, an fast derselben Stelle
+      const b = page.locator(`.spielerwahl [data-sp="${erste}"]`);
+      await expect(b).toHaveClass(/vorgemerkt/);
+      await expect(b).toBeFocused();
+      expect(await page.evaluate(() => W.z.spieler), 'noch nicht gewählt').toBeUndefined();
+      await expect(page.locator('.spielerwahl')).toHaveCount(1);
+      // der nächste Tipp wählt, auch sofort
+      await page.touchscreen.tap(fx, fy);
+      await expect(page.locator('.spielerwahl')).toHaveCount(0);
+      expect(await page.evaluate(() => W.z.spieler)).toBe(erste);
+      // und: vorgemerkt ist nicht gewählt, die andere Figur lässt sich nehmen
+      await neu();
+      await page.evaluate(d => scrollBy(0, d), gy0 - fy);
+      await page.touchscreen.tap(gx, gy);
+      await page.locator('.spielerwahl').waitFor();
+      await page.touchscreen.tap(fx, fy);
+      await expect(b).toHaveClass(/vorgemerkt/);
+      await page.locator(`.spielerwahl [data-sp="${andere}"]`).tap();
+      expect(await page.evaluate(() => W.z.spieler)).toBe(andere);
+    });
+  });
+});

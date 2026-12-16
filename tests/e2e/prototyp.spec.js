@@ -100,13 +100,45 @@ test.describe('Spielstand aus dem Speicher', () => {
     expect(fehler).toEqual([]);
   });
 
+  /* Befund der unabhängigen Prüfung: Ein unbekannter Raum (oder eine kaputte Position) verwirft nicht mehr den ganzen Spielstand. Der Fortschritt bleibt,
+     das Kind steht an einem sicheren Ort: im Startraum, wenn es den Raum nicht gibt, sonst am ersten Eingang seines Raums. */
+  const FORTSCHRITT = { flaggen: { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true, zehn_uhr: true, 'gehoert:marsch': true, blatt_ganz: true }, blaetter: ['b1'], tasche: ['karte', 'schluessel'], erledigt: { 'markt.stand': true } };
+  const versetzt = {
+    'Raum ist ein geerbter Schlüssel': [stand({ ...FORTSCHRITT, raum: 'constructor' }), null],
+    'Raum gibt es nicht': [stand({ ...FORTSCHRITT, raum: 'keller' }), null],
+    'Raum ist ein alter Name ohne Umzug': [stand({ ...FORTSCHRITT, raum: 'dachboden', pos: [1] }), null],
+    'Position mit nur einer Zahl': [stand({ ...FORTSCHRITT, pos: [24] }), 'buero'],
+    'Position mit drei Zahlen': [stand({ ...FORTSCHRITT, pos: [24, 88, 5] }), 'buero'],
+    'Position mit Text': [stand({ ...FORTSCHRITT, pos: ['a', 'b'] }), 'buero'],
+    'Position mit null': [stand({ ...FORTSCHRITT, pos: [null, 88] }), 'buero'],
+    'Position fehlt': [(() => { const s = stand({ ...FORTSCHRITT }); delete s.pos; return s; })(), 'buero'],
+  };
+  for (const [name, [welt, raum]] of Object.entries(versetzt)) {
+    test('Spielstand mit Fehler am Ort (' + name + '): der Fortschritt bleibt, das Kind steht an einem sicheren Ort', async ({ page }) => {
+      const fehler = [];
+      page.on('pageerror', e => fehler.push(e.message));
+      await mitStand(page, welt);
+      await expect(page.locator('#weltgo')).toContainText('Weiter');
+      await page.locator('#weltgo').click();
+      await page.locator('#sc').waitFor();
+      const soll = raum || await page.evaluate(() => START.raum);
+      await expect(titel(page)).toContainText(await page.evaluate(r => RAEUME[r].titel, soll));
+      const z = await page.evaluate(() => W.z);
+      expect(z.raum).toBe(soll);
+      expect(await page.evaluate(([r, p]) => Object.values(RAEUME[r].eingaenge).some(e => e[0] === p[0] && e[1] === p[1]), [soll, z.pos]), 'an einem Eingang des Raums').toBe(true);
+      expect(z.blaetter).toEqual(['b1']);
+      expect(z.flaggen['gehoert:marsch']).toBe(true);
+      expect(z.erledigt['markt.stand']).toBe(true);
+      expect(z.tasche).toContain('schluessel');
+      expect(z.spieler).toBe('maedchen');
+      expect(await page.evaluate(() => W.busy), 'keine Anfangsszene, das Spiel ist frei').toBe(false);
+      await expect(page.locator('#held')).toHaveAttribute('transform', new RegExp('^translate\\(' + z.pos[0].toFixed(2).replace('.', '\\.') + ' '));
+      expect(fehler).toEqual([]);
+    });
+  }
+
   const kaputt = {
-    'Raum ist ein geerbter Schlüssel': stand({ raum: 'constructor' }),
-    'Raum gibt es nicht': stand({ raum: 'keller' }),
-    'Position mit nur einer Zahl': stand({ pos: [24] }),
-    'Position mit drei Zahlen': stand({ pos: [24, 88, 5] }),
-    'Position mit Text': stand({ pos: ['a', 'b'] }),
-    'Position mit null': stand({ pos: [null, 88] }),
+    'Raum ist keine Zeichenkette': stand({ raum: 7 }),
     'Tasche ist ein Objekt': stand({ tasche: {} }),
     'Blätter sind ein Text': stand({ blaetter: 'b1' }),
     'Flaggen sind ein Array': stand({ flaggen: [] }),

@@ -233,17 +233,21 @@ const gueltigerSpieler=s=>typeof s==='string'&&Object.prototype.hasOwnProperty.c
 const heldBild=()=>{const s=W&&gueltigerSpieler(W.z.spieler);return s?SPIELER[s].bild:'img/held.svg'};
 let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand, zuletzt: zuletzt angetippter Ort}
 
-/* Gespeicherter Spielstand, voll geprüft. Ist er beschädigt oder veraltet, gibt es null (das Spiel beginnt neu).
-   Unbekannte Gegenstände in der Tasche werden entfernt, der übrige Fortschritt bleibt. */
+/* Gespeicherter Spielstand, voll geprüft. Ist er beschädigt (Tasche, Blätter, Flaggen, Erledigtes oder Stufen haben die falsche Form), gibt es null
+   (das Spiel beginnt neu). Unbekannte Gegenstände in der Tasche werden entfernt, der übrige Fortschritt bleibt.
+   Ein Fehler nur am Ort verwirft den Fortschritt nicht (Befund der Prüfung): Gibt es den Raum nicht (auch nach WELT.migriere nicht, das alte Räume umhängt),
+   steht das Kind im Startraum; ist nur die Position kaputt, am ersten Eingang seines Raums. */
 const einfach=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 /* Erst prüfen, dann ergänzen: WELT.migriere gibt einem Stand aus der Zeit vor der Anfangsszene das Vorwissen und den Stadtplan
    (sonst käme er nie aus seinem Raum). Geprüft wird vorher, weil migriere fehlende Listen still ergänzen würde und ein beschädigter Stand dann als gültig gälte. */
 const weltZustand=()=>{
   const z=P.welt;
-  if(!einfach(z)||typeof z.raum!=='string'||!Object.prototype.hasOwnProperty.call(RAEUME,z.raum))return null;
-  if(!Array.isArray(z.pos)||z.pos.length!==2||!z.pos.every(n=>Number.isFinite(n)))return null;
+  if(!einfach(z)||typeof z.raum!=='string')return null;
   if(!Array.isArray(z.tasche)||!Array.isArray(z.blaetter)||![z.flaggen,z.erledigt,z.stufe].every(einfach))return null;
-  const m=WELT.migriere(z);
+  const m=WELT.migriere(z),kennt=r=>typeof r==='string'&&Object.prototype.hasOwnProperty.call(RAEUME,r);
+  const posGut=p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n));
+  if(!kennt(m.raum)){const s=WELT.neu(RAEUME,START);m.raum=s.raum;m.pos=s.pos.slice()}
+  else if(!posGut(m.pos))m.pos=Object.values(RAEUME[m.raum].eingaenge)[0].slice();
   return{...m,tasche:m.tasche.filter(g=>Object.prototype.hasOwnProperty.call(GEGENSTAENDE,g))}};
 const speichere=()=>{P.welt=W.z;save()};
 const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -285,6 +289,13 @@ function tippstellenSchalter(){
    Befehlstaste, und nie Eingabe oder Leertaste auf einem Bedienelement außerhalb der Szene (Tab-Bedienung und Vorlesegeräte bleiben unberührt). */
 const TASTEN={links:['ArrowLeft','a','A'],rechts:['ArrowRight','d','D'],benutzen:['Enter',' ','e','E','ArrowUp','w','W']};
 const tastLauf={links:false,rechts:false,richtung:1,id:0,nah:null};
+/* Befund der Prüfung: Wer am Ende einer Sprechblase noch einmal Eingabe drückt, löste den Ort sofort wieder aus; schnelles Drücken ergab eine Schleife.
+   Drückt das Kind eine Benutzen-Taste, während etwas läuft (Sprechblase, Gespräch, Pult), merkt sich die Ansicht Ort und Zeit. Derselbe Ort wird mit einer
+   Benutzen-Taste erst wieder ausgelöst, wenn TAST_RUHE_MS lang keine gedrückt wurde (jeder abgewiesene Druck zählt neu) oder eine andere Taste kam
+   (Tab, Pfeil links oder rechts: eine neue Absicht). Maus und Finger sind nicht betroffen. */
+const TAST_RUHE_MS=700;
+let tastRuhe={id:null,t:-1e9};
+const tastGesperrt=id=>{if(id!==tastRuhe.id||performance.now()-tastRuhe.t>=TAST_RUHE_MS)return false;tastRuhe.t=performance.now();return true};
 const tastFrei=e=>{
   if(!W||!$('.play.welt')||$('.ov2')||$('.world.raetsel')||e.ctrlKey||e.metaKey||e.altKey)return false;
   const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"]'))return false;
@@ -324,6 +335,10 @@ function tastSchritt(){
 function tastLos(){if(!tastLauf.id){tastLauf.t=performance.now();tastLauf.id=requestAnimationFrame(tastSchritt)}}
 function tastStop(){tastLauf.links=tastLauf.rechts=false}
 if(typeof document!=='undefined'){
+  document.addEventListener('keydown',e=>{ // in der Aufnahmephase: vor allen anderen Tastenhörern, solange busy noch den Stand vor diesem Druck zeigt
+    if(!W||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!TASTEN.benutzen.includes(e.key)){tastRuhe.id=null;return}
+    if(W.busy)tastRuhe={id:W.zuletzt,t:performance.now()}},true);
   document.addEventListener('keydown',e=>{
     if(!tastFrei(e))return;
     const k=e.key,aufKnopf=e.target&&e.target.closest&&e.target.closest('button,a,[role="button"],[role="tab"]')&&!e.target.closest('#sc');
@@ -340,7 +355,7 @@ if(typeof document!=='undefined'){
       /* steht das Kind genau auf einem Versteck, findet es das (B8: mit der Tastatur suchen, ohne dass Tab es verrät) */
       const vs=RAEUME[W.z.raum].orte.find(o=>verborgen(o)&&WELT.sichtbar(W.z,o)&&Math.abs(o.x-W.z.pos[0])<=VERSTECK_NAH*raumMass());
       const id=(vs&&vs.id)||tastLauf.nah||nahZeigen();if(!id)return;
-      e.preventDefault();tastHinweisWeg();if(e.repeat)return;
+      e.preventDefault();tastHinweisWeg();if(e.repeat||tastGesperrt(id))return;
       return tippe(id)}
     if(e.repeat)return;
     const kl=k.length===1?k.toLowerCase():'';
@@ -465,7 +480,7 @@ function zeigeRaum(){
   /* Ein Tipp in die Fläche eines Orts löst ihn aus (die Figur läuft zur Stelle des Tipps auf ihrem Weg); andere Orte liegen darüber und gehen vor */
   sc.onclick=e=>{const g=e.target.closest('[data-id]'),f=e.target.closest('[data-fl]');if(g)tippe(g.dataset.id);else if(e.target.closest('#piptipp'))pipFragt();else if(f)tippe(f.dataset.fl,true,szenenPunkt(e));else leerKlick(e)};
   sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
-    const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}
+    const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();if(!tastGesperrt(g.dataset.id))tippe(g.dataset.id)}
     else if(e.target.closest('#piptipp')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();pipFragt()}};
   zeichneOrte();zeichneLeiste();knoepfe();pipStellen(z.pos[0],z.pos[1],false)}
 
@@ -1829,6 +1844,10 @@ let letzterKlick=null;
 if(typeof document!=='undefined')document.addEventListener('click',e=>{
   if(e.detail===0){letzterKlick=null;return} // über die Tastatur ausgelöst (Enter, Leertaste): nie ein Doppelklick, und kein Bezugspunkt für den nächsten Klick
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
-  if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
+  if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault();
+    /* Befund der Prüfung: Lag „Los geht’s“ (nach dem Rollen der Startseite) genau über einer Figur der Spielerwahl, ging ein schneller Tipp auf die Figur
+       spurlos verloren. Er wählt weiter nicht (es könnte der zweite Tipp eines Doppeltipps sein), aber die Figur wird sichtbar vorgemerkt; der nächste Tipp wählt. */
+    const sp=e.target.closest&&e.target.closest('.spielerwahl [data-sp]');
+    if(sp){document.querySelectorAll('.spielerwahl [data-sp]').forEach(b=>b.classList.toggle('vorgemerkt',b===sp));sp.focus()}}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
 if(typeof module!=="undefined")module.exports={spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
