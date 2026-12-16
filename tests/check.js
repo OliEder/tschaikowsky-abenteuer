@@ -21,9 +21,10 @@ for(const w of sprecher){if(!WHO[w])errors.push('Spielwelt: Sprecher ohne Namen 
 for(const[q,a]of QUIZ){texts.push(q);if(new Set(a).size!==4)errors.push('keine 4 verschiedenen Antworten: '+q)}
 texts.push('Richtig!','Super gemacht!','Nicht ganz. Versuch es noch einmal.','Du hast ein Notenblatt zurückgeholt!');
 texts.forEach(t=>file(`audio/vo/${hash(t)}.mp3`));
-/* Versionsanzeige: alle ?v= in index.html tragen dieselbe Zahl, der Stand (Datum) steht daneben, und app.js zeigt beides an */
-{const html=fs.readFileSync('index.html','utf8'),vs=[...html.matchAll(/\?v=(\d+)/g)].map(m=>m[1]);
+/* Versionsanzeige: alle ?v= in index.html tragen dieselbe Version (semantisch: Haupt.Neben.Fehler, z. B. 0.16.0), der Stand (Datum) steht daneben, und app.js zeigt beides an */
+{const html=fs.readFileSync('index.html','utf8'),vs=[...html.matchAll(/\?v=([\w.-]+)/g)].map(m=>m[1]);
  if(!vs.length||new Set(vs).size!==1)errors.push('index.html: ?v= fehlt oder ist nicht überall gleich: '+[...new Set(vs)].join(', '));
+ else if(!/^\d+\.\d+\.\d+$/.test(vs[0]))errors.push('index.html: ?v= ist keine semantische Version (Haupt.Neben.Fehler): '+vs[0]);
  if(!/<meta name="stand" content="\d{2}\.\d{2}\.\d{4}">/.test(html))errors.push('index.html: <meta name="stand" content="TT.MM.JJJJ"> fehlt');
  const app=fs.readFileSync('app.js','utf8');
  if(!/versionZeile\(\)/.test(app.slice(app.indexOf('function map()'),app.indexOf('function training()'))))errors.push('app.js: die Startseite zeigt die Version nicht (versionText)');

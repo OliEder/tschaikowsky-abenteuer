@@ -12,7 +12,7 @@ Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für de
 1. **Ein Strang pro Sitzung, ein Branch pro Strang.** Stränge: `kern`, `ansicht`, `offline`, `medien`. Branch `strang/<name>`. Nie direkt auf `main` arbeiten. GitHub Pages liefert `main` aus, und zwei Sitzungen auf einem Branch überschreiben sich.
 2. **Ein Arbeitsordner pro Sitzung** unter `.worktrees/<strang>`, angelegt mit `git worktree add` (`docs/arbeit/README.md`). Nie zwei Sitzungen im selben Ordner. Der Hauptordner bleibt auf `main` und gehört dem Auftraggeber.
 3. **Jeder Strang ändert nur seine Dateien** (Tabelle unten). In gemeinsame Dateien nur über die vorbereiteten Einhängestellen `weltKnopf()` und `offlineKarte()`. Brauchst du etwas von einem anderen Strang, schreibe es unter „Wünsche" in deine Strangdatei.
-4. **`main` ändert nur der Auftraggeber**, oder eine Sitzung auf dessen ausdrückliche Anweisung, und nur nach grünem Qualitätstor. Pushen nur mit Freigabe.
+4. **`main` ändert nur der Auftraggeber**, oder eine Sitzung auf dessen ausdrückliche Anweisung, und nur nach grünem Qualitätstor. Pushen nur mit Freigabe. Dauerfreigabe des Auftraggebers vom 16.12.2026 für die Integrationssitzung: Jede Version, die Neues bietet und deren Qualitätstor ganz grün ist, wird veröffentlicht (Ablauf in `STATUS.md`); Stränge pushen weiterhin nicht selbst.
 5. **Vor jeder neuen Aufgabe:** `git fetch --all --prune`, dann `git merge main`. So bleiben Stränge nah beieinander und Konflikte klein.
 6. **Qualitätstor vor jedem Commit:** `npm test`. Vor dem Zusammenführen zusätzlich `npm run pruefe:paket` und `npm run test:e2e`. Ein roter Test wird behoben, nicht übersprungen.
 7. **Strangdatei pflegen:** `docs/arbeit/<strang>.md` (Stand, Nächster Schritt, Blockiert durch, Wünsche) spätestens im Abschlusscommit des Strangs aktualisieren und immer dann, wenn man den Strang für längere Zeit verlässt. Die Pläne führen es als letzte Aufgabe.
@@ -21,7 +21,7 @@ Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für de
 10. **HTML nur über `setHTML`**, das Ausführbares entfernt. Orte, Leiste und Karte sind per Tastatur bedienbar und beschriftet.
 11. **Keine fremden Anfragen.** Schriften, Bilder und Skripte liegen im Projekt. Fotos und Aufnahmen nur mit freier Lizenz, Urheber in `data.js` (`CREDITS`) und `docs/medien.md`.
 12. **Der Entwurf gilt.** Eine Abweichung vom Entwurf wird nicht stillschweigend gemacht, der Auftraggeber entscheidet; Änderungen am Entwurf stehen in einem eigenen Commit.
-13. **Deutsch** für Texte, Bezeichner und Commit-Nachrichten, wie bisher. Bei `?v=` an Skripten die Zahl hochzählen, wenn sich ein Skript ändert.
+13. **Deutsch** für Texte, Bezeichner und Commit-Nachrichten, wie bisher. Die Version steht als `?v=` an den Skripten in `index.html` und folgt der semantischen Versionierung `Haupt.Neben.Fehler` (bis alle vier Akte fertig sind `0.x.y`): Die Integrationssitzung zählt bei einer Veröffentlichung mit Neuem die mittlere Zahl hoch, bei reinen Korrekturen die letzte; Stränge ändern die Version nicht.
 
 ## Qualitätstor
 ```sh
