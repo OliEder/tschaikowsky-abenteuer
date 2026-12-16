@@ -1,8 +1,8 @@
 # Strang ansicht
 
-Stand (2026-12-15): Aufgaben A0 bis A13, A10, A15 bis A19 sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `main` (553c097, Version 13), `strang/kern` bis K22c (39d1c87) und `strang/medien` (2f5825a, Zeiten). K23 (Tasche und Hand) kommt mit A20. Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16): Aufgaben A0 bis A13, A10, A15 bis A20 sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `integration/prototyp` (1c76778, Drehbuch-Generator), `strang/kern` bis K23 (567e9f6, Tasche und Hand) und `strang/medien` (2f5825a). K24 bis K27 kommen mit A22 (Spitze für Akt 1: ac239a3), K28 (Akt 2) erst mit A24. Meine Dateien: Tabelle in `AGENTS.md`.
 
-Tests nach A19: `npm test` 962 grün. Browser: zusammen 319 grün (Laufzeit etwa 5 Minuten); `mobil.spec.js` und die Tests der mitlaufenden Noten auch mit `--browser=webkit` grün. Ein echtes iPhone oder iPad: noch nicht.
+Tests nach A20: `npm test` 989 grün (auch `tests/drehbuch.test.js`). Browser: zusammen 327 grün (Laufzeit etwa 5,5 Minuten). `pruefe:paket` und `pruefe:drehbuch` melden „veraltet“ (erzeugte Dateien der Integration). Ein echtes iPhone oder iPad: noch nicht.
 
 ## Erledigt
 | Aufgabe | Commit | Inhalt |
@@ -28,6 +28,7 @@ Tests nach A19: `npm test` 962 grün. Browser: zusammen 319 grün (Laufzeit etwa
 | A17c | 3ac8ce1 | Notenblatt zusammensetzen (`WELT.auslage`, `lageRichtig`, `zusammensetzen`): Ziehen, Antippen, Tastatur, Prüfung nach jedem Zug; Durchspiel auf dem neuen Weg; Mutationen A17 27 von 27 (nach drei geschärften Tests) |
 | A18 | 01f6a57, d347ebc, 579b8f5, 1963899, 7b255d6, 959fc08, 1dddd3e, 8b203aa | Wer spricht, ist einmal zu sehen (keine große Figur, die Raumfigur bzw. Pip leuchtet); das Kind hält neben der Figur; geführte Anfangsszene ohne Beenden; Merge K22a mit Hören-Orten in ihrer Fassung; touch-action berechnet geprüft; Telefon quer Szene links und Gespräch rechts, hoch Szene oben, großer Bildschirm Feld neben Kind und Figur; Kleinigkeiten (title, Blase, Fokusfalle, esc); Tests von Wartezeiten und Raumtiteln entkoppelt; Mutationen 23 von 24 (eine gleichwertig: das Leuchten nach dem Gespräch räumt auch der Beobachter ab; die Fokusfalle wurde erst nach dem Schärfen des Tests erkannt) |
 | A19 | a5d120b, 07b54ca, c9184be, 07952af, 743a5cf, 2372bd0, fd2e092, 2bfb733 | Merge main und K22b/c; Türen sagen, wohin sie führen; Pip antippbar, Knöpfe leuchten, Tschaikowskis Rat; Blickrichtung und Mindestabstand; mitlaufende Noten (zeiten.json); Notizbuch als Buch; Fassung im Kopf, „Ich summe es“, „Weiter“ mit Wort, Feld im Hochformat unter der Szene; Mutationen 26 von 26 (zwei erst nach geschärften Tests, eine im Node-Test) |
+| A20 | b54dbc5, 910194e | Merge integration/prototyp und K23; Leiste mit Stadtplan, Tasche und Hand, Fenster der Tasche, Ansicht mit den Aktionen aus `taschenInhalt`, Hand an der Figur, `passt_nicht`, Tasche-Satz statt Sperrgrund, `abgelegt` (Blatt auf dem Pult), Notizbuch-Seite Notenblätter; Mutationen 14 von 14 |
 | K18 eingemischt | 2667f20, 1d1a613 | Merge von `strang/kern` (K18a bis K18d); Gesprächs- und Notizbuchtests lesen die sichtbaren Antworten und das Vorwissen aus den Daten, das Durchspiel prüft das Zehn-Uhr-Tor und kommt über die Anlaufstelle zum Klavier |
 
 ### Messwerte und Entscheidungen (A13)
@@ -80,6 +81,13 @@ Bildschirmfotos (Scratchpad der Sitzung, `a17/`): `pult-<schritt>-{1100x700,750x
 - **Mitlaufende Noten:** `mitlesen(svg,quelle)` und `markeBei` (rein). Zeiten aus `audio/stuecke/zeiten.json`, Zuordnung über den Index, nur so viele wie das Bild Noten zeigt. `kodierversatz_roh_s` wird nicht angewandt: Chromium dekodiert den Einsatz auf wenige Millisekunden genau, WebKit etwa 12 ms später. Ton aus: die Marke läuft stumm. Der Testserver kann keine Bereiche liefern (kein Springen in der Datei), deshalb beobachten die Tests die laufende Wiedergabe Bild für Bild.
 - **Notizbuch als Buch:** Seiten nach Maß (an einer unsichtbaren Seite gemessen, `SEITEN`), Doppelseite quer, eine Seite hoch, Rahmen bleibt beim Blättern stehen (sonst verschluckt der Doppelklick-Schutz schnelle Tipps). Platzhalter für „Ich summe es“, damit das Maß stimmt. Notenblätter-Seite erscheint, sobald `WELT.notenblaetter` da ist (A20). Tests zählen über die Seiten mit `imAbschnitt`.
 - **Am Klavier im Raum** gibt es kein Notenbild, dort keine Marke.
+
+### Tasche und Hand (A20)
+- **Leiste** (`zeichneLeiste`): Stadtplan (`knopf:'karte'`), Tasche `#tasche` („Tasche, n Gegenstände“, Klasse `neu` wackelt, wenn die Zahl steigt oder eine Sperre auf die Tasche verweist), Hand `#hand`. Tasche und Hand erscheinen ab `pip_da` oder sobald etwas darin ist. Die Gruppe heißt „Leiste“.
+- **Fenster der Tasche** (`taschenFenster`) und **Ansicht** (`ansehen`): Aktionen nur aus `WELT.taschenInhalt`. „In die Hand nehmen“ setzt den Fokus auf die Hand.
+- **Tippen**: `WELT.ausloesen(z,RAEUME,id,undefined,Math.random,HAND_SAETZE)`. `passt_nicht` gibt es nur an Orten, die weder Ausgang noch Gespräch sind (Regel von kern). `abgelegt`: kurzer Flug des Zeichens (`ablegen`), das Blatt liegt danach auf dem Pult (`.aufpult` auch mit der Flagge `abgelegt:<raum.ort>`).
+- **Tests**: `tascheAuf`, `ansehenG`, `nimm`, `inTasche`, `pultTippen` in akt1; das Durchspiel protokolliert `hand:<id>` und prüft es für jeden Gegenstand mit `nimmt`.
+- **Notizbuch, Notenblätter**: `WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE)`, Ort als Satz (`woText`), Summen mit Marke. Die neue Regel „Klänge gehören an ihren Ort“ (K26) ist noch nicht umgesetzt; heute hat jede Melodie im Notizbuch noch „Anhören“.
 
 ### Ersetzte Tests (A10)
 Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden Dateien viele Tests rot (der Vergleichslauf wurde nach 28 Roten abgebrochen: die 9 aus dem Auftrag, die übrigen durch den neuen Start, je zur Hälfte in `prototyp.spec.js` und `akt1.spec.js`). Verbleib in `prototyp.spec.js`:
