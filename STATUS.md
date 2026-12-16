@@ -29,7 +29,7 @@ Akt 1 der überarbeiteten Spielwelt ist mit zwei Notenblättern spielbar („Neu
 Rangfolge: Zuerst die Akte spielbar machen; Stufe 1 sofort, Stufe 2 in die nächste Version neben dem Akt, Stufe 3 gesammelt. Entscheidungen und Regeln dazu: `docs/entscheidungen.md`. Erledigtes hier abhaken und die Version nennen.
 **Stufe 1 (sachlich falsch oder blockiert):**
 - [ ] B9 Der Violinschlüssel sitzt im Notenbild falsch (er kommt als Schriftzeichen des Geräts): als eigene Zeichnung setzen, die Schnecke um die g-Linie. *ansicht*
-- [ ] B13 Die Erzählerin sagt in der Anfangsszene „etwas kleines Graues“, Pip ist braun. *kern*
+- [ ] B13 Die Erzählerin sagt in der Anfangsszene „etwas kleines Graues“, Pip ist braun. *kern: erledigt in K32 (9c152a4), noch nicht veröffentlicht*
 **Stufe 2 (stört die Kinder):**
 - [ ] B8 Versteckte Orte (Nussknacker) dürfen nie angezeigt werden: nicht beim Laufen mit der Tastatur, nicht mit dem Auge („Tippstellen zeigen“). Beim Laufen mit den Pfeiltasten keine Tippstellen einblenden. *ansicht, Kennzeichen aus kern*
 - [ ] B4 Schon gestellte Fragen nicht noch einmal anbieten; nur wenn sonst nichts zu fragen wäre, bleibt eine Frage der Form halber. *kern*
@@ -37,10 +37,12 @@ Rangfolge: Zuerst die Akte spielbar machen; Stufe 1 sofort, Stufe 2 in die näch
 - [ ] B5 In jeder Sprechblase das Bild des Sprechers; bei der Auswahl der Antworten und danach ist der Angesprochene zu sehen, nicht das Kind. *ansicht*
 - [ ] B6 Die gewählte Antwort nicht noch einmal als Text zeigen, wenn die Auswahl schon klar zu sehen war. *ansicht*
 - [ ] B7 Pip springt und läuft zum Teil rückwärts (z. B. nach einer Tür links): Das Kind geht immer an Pip vorbei, Pip läuft hinterher. *ansicht*
-- [ ] B1 Instrumente in die Tasche statt ins Notizbuch (kleine Instrumente als Gegenstände, in die Hand nehmen und spielen; große bleiben an ihrem Ort). *Entwurf, kern, ansicht*
+- [ ] B15 Gefundene Nussknacker verschwinden vom Fundort; kein grüner Haken dort. *kern, ansicht*
+- [ ] B16 Die Seite „Fragen“ im Notizbuch wird ein Aufgabenbuch (bekannte und erledigte Aufgaben, abgehakt; Nebenaufgaben mit den gefundenen Nussknackern). Offen beim Auftraggeber: Zahlen je Nebenaufgabe oder nur ein Gesamtfortschritt. *Entwurf, kern, ansicht*
+- [ ] B1 Instrumente in die Tasche statt ins Notizbuch (kleine Instrumente als Gegenstände, in die Hand nehmen und spielen; große bleiben an ihrem Ort, der Kontrabass im Orchestergraben; im Notizbuch nur noch Instrumentenkunde). Vom Auftraggeber bestätigt am 16.12.2026. *kern, ansicht*
 **Stufe 3 (Rundschleifen):**
 - [ ] B14 Buchladen, zweiter Besuch („Wie geht die Geschichte?“): Der Buchhändler steht hinter dem Tresen. *kern, ansicht*
-- [ ] B11 Das lose Plakat: am Markt erkennbar (abstehende Ecke); eigene Nahansicht, in der man es mit der Hand einrollt und in die Tasche steckt, dabei fällt der Notenfetzen heraus, Pip hebt ihn auf; danach ist die Plakatwand leer. Das Plakat bleibt ansehbar (Hinweis: vom Komponisten von Schwanensee und Dornröschen) und kann später gebraucht werden (jemandem geben oder ein neues aufhängen). *Entwurf, medien (zwei bis drei Bilder), kern, ansicht*
+- [ ] B11 Das lose Plakat (hängt vor dem Theater): erkennbar (abstehende Ecke); eigene Nahansicht, in der man es mit der Hand einrollt und in die Tasche steckt, dabei fällt der Notenfetzen heraus, Pip hebt ihn auf; danach ist die Plakatwand leer. Das Plakat bleibt ansehbar (Hinweis: vom Komponisten von Schwanensee und Dornröschen) und kann später gebraucht werden (jemandem geben oder ein neues aufhängen). *Entwurf, medien (zwei bis drei Bilder), kern, ansicht*
 - [ ] B2 Icon und Hintergrund für die Tasche (Ledertasche wie die Umhängetasche der Spielfigur). *medien, ansicht*
 - [ ] B3 Schöneres Icon und passender Hintergrund für das Notizbuch. *medien, ansicht*
 - [ ] B10 Emojis sind nur Platzhalter; die Liste der noch zu ersetzenden Icons führt *ansicht* hier:

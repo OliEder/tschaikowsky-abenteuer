@@ -19,7 +19,9 @@ Hier steht in Kürze, was der Auftraggeber entschieden hat und wie wir arbeiten,
 ## Inhalt und Gestaltung
 | Datum | Entscheidung | Steht ausführlich in |
 |---|---|---|
-| 16.12.2026 | Instrumente kommen in die **Tasche**, nicht ins Notizbuch (Umsetzung offen, siehe Befunde). | `STATUS.md`, Befund 1 |
+| 16.12.2026 | Die Seite „Fragen“ im Notizbuch wird ein **Aufgabenbuch** (bekannte und erledigte Aufgaben, Nebenaufgaben, gefundene Nussknacker); gefundene Nussknacker verschwinden vom Fundort. Offen: Zahlen oder Gesamtfortschritt. | `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`, „Befunde nach Version 15“ |
+| 16.12.2026 | Instrumente kommen in die **Tasche**: kleine als Gegenstände für Tasche und Hand, große bleiben an ihrem Ort (Klavier, Harfe, der Kontrabass im Orchestergraben); im Notizbuch nur Instrumentenkunde. | wie oben |
+| 16.12.2026 | Das **lose Plakat** hängt vor dem Theater: Nahansicht, einrollen mit der Hand, der Notenfetzen fällt heraus, leere Wand; Text gesetzt. | wie oben |
 | 16.12.2026 | Im **Ballettsaal nur Klavier**; das Orchester probt im Orchestergraben (blau-gold, hinter dem Zuschauerraum). | `docs/superpowers/specs/2026-12-16-akt2-ablauf.md` |
 | 16.12.2026 | Kulissenmusik: Schneeflockenwalzer (Wald), Zuckerfee (Schloss), Rohrflöten (Fest), Blumenwalzer (Garten). | wie oben |
 | 16.12.2026 | Akt 3 freigegeben (Kaffeehaus mit Teestube, Kolja fällt aus, das zuletzt besuchte Ersatzkind trifft den Takt, Pausen im Notenbild, Harfe vom Instrumentenbauer, Spanischer Tanz am Hafen). | `docs/superpowers/specs/2026-12-16-akt3-ablauf.md` |
