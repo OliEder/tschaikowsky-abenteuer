@@ -649,6 +649,7 @@ Selbst gerenderte Ausschnitte (15.12.2026), je Stück vier Fassungen: `orchester
 | Blumenwalzer (Valse des fleurs) | 34–60 (Orchester, Klavier), 38–60 (Spieluhr, Summen: ab dem Einsatz der Melodie) | `walzer/walzer-orchester-34-60.mp3`, `walzer-klavier-34-60.mp3`, `walzer-spieluhr-38-60.mp3`, `walzer-summen-38-60.mp3` |
 | Tanz der Zuckerfee | 1–16 (Orchester, Klavier), 5–16 (Spieluhr, Summen) | `zuckerfee/zuckerfee-orchester-1-16.mp3`, `zuckerfee-klavier-1-16.mp3`, `zuckerfee-spieluhr-5-16.mp3`, `zuckerfee-summen-5-16.mp3` |
 | Ouverture miniature (für Akt 2) | 1–32 | `ouverture/ouverture-{orchester,klavier,summen,streicher}-1-32.mp3`; `streicher` ist die Ortsfassung „Probe der Streicher“. Vollständig maschinell aus der gesetzten Partitur abgeschrieben, alle Instrumente aus VSCO 2 CE (CC0) bzw. VocalSet (Summen). |
+| Tanz der Rohrflöten (für Akt 2) | 1–18 (Orchester, Klavier), 3–18 (Summen, Flöten: ab dem Thema) | `rohrfloeten/rohrfloeten-orchester-1-18.mp3`, `rohrfloeten-klavier-1-18.mp3`, `rohrfloeten-summen-3-18.mp3`, `rohrfloeten-floeten-3-18.mp3` (Ortsfassung: die drei Flöten allein). Maschinell aus der gesetzten Partitur abgeschrieben; Flöten, Fagotte, Violinen, Bratschen, Celli aus VSCO 2 CE (CC0), Kontrabässe aus Sonatina (Nennung). |
 
 Dazu `marsch/marsch-drehorgel-1-16.mp3` (Fassung `drehorgel` für die Drehorgel auf dem Weihnachtsmarkt: Querflöte, Klarinette und Fagott aus VSCO 2 CE (CC0), mechanisch gespielt, mit leichter Tonhöhenschwankung wie von einer Kurbel, fast ohne Hall) und `zeiten.json`: je Klangdatei die Einsatzzeit und Länge jeder Note der Katalogmelodie und aller Töne der Melodiestimme (Sekunden ab Dateibeginn), die Taktanfänge und das Tempo. Damit lässt die Ansicht im Notenbild eine Marke mitlaufen. Gemessene Abweichung der Einsätze: im Median unter 16 ms, höchstens 79 ms.
 
@@ -661,6 +662,11 @@ Dazu `marsch/marsch-drehorgel-1-16.mp3` (Fassung `drehorgel` für die Drehorgel 
 - VocalSet (J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo, 2018), CC BY 4.0, https://zenodo.org/records/1442513: Einzeltöne einer Sängerin, ausgeschnitten und bearbeitet, in den drei `summen`-Dateien. **Nennung nötig.**
 
 Die Nennungen gehören in `CREDITS` (`data.js`, gemeinsame Datei, trägt die Integration ein). Nicht abgelegt ist der Arabische Tanz: Seine Orchesterfassung nutzt ein Englischhorn-Sample ungeklärter Herkunft und bleibt draußen, bis das geklärt oder ersetzt ist. Die alten Ausschnitte unter `audio/nk/` (Schellack-Aufnahmen) bleiben für die Kapitel der bisherigen Reise.
+
+## Einzeltöne zum Selberspielen (`audio/spiel/`)
+Kurze Einzeltöne und Schläge je Instrument, die das Spiel im Browser einzeln abspielt (Klangstäbe ordnen, später Mittippen und Melodien spielen). Aus der Klangwerkstatt (`craft-out/klangwerkstatt/audio/spiel/`, dort `index.json` mit Tonumfang, Vorlauf, Stimmung, Quelle und Lizenz je Datei), auf 440 Hz gestimmt, Einsatz nach höchstens 3 Millisekunden, gleiche Lautheit. Dateinamen ohne Kreuz (`cis5`, `fis5`), Oktave dahinter.
+- `glockenspiel/c6.mp3`, `e6.mp3`, `g6.mp3`, `c7.mp3` (für die Klangstäbe im Süßwarengeschäft, Akt 2): VSCO 2 CE Glockenspiel, CC0.
+Die übrigen Instrumente (Klavier, Flöte, Triangel, Tamburin, Kontrabass und weitere) folgen, wenn die Ansicht das Spielen baut; das Offline-Paket muss dann `audio/spiel` aufnehmen (`tools/paket.js`, Integration).
 
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
