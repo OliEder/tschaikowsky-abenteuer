@@ -520,3 +520,33 @@
 @media (prefers-reduced-motion:reduce){#sc image.raumbild{transition:none}}
 /* versteckte Orte (B8): kein Fokusring, bevor sie gefunden sind */
 #sc .sp.versteck:not(.gefunden):focus,#sc .sp.versteck:not(.gefunden):focus-visible{outline:none}
+/* Dirigentenpult (A24b): Regler mit Stufen als Wörtern, Häkchen bei passendem Regler */
+.ov2.dirigieren .mbox{max-width:560px}
+.ov2.dirigieren .dregler{margin:8px 0}
+.ov2.dirigieren .dregler label{display:block;font-size:16px}
+.ov2.dirigieren .dregler input[type=range]{width:100%;min-height:44px;accent-color:#c9a227}
+.ov2.dirigieren .dstufen{display:flex;justify-content:space-between;font-size:12px;opacity:.75;gap:4px}
+.ov2.dirigieren .dregler.passt .dok::before{content:' ✓';color:#2e7d32;font-weight:700}
+.ov2.dirigieren .row2 .btn{min-height:44px}
+@media (max-height:480px){
+  .ov2.dirigieren .mbox{padding:6px 12px;max-width:min(720px,96vw)}
+  .ov2.dirigieren .kopf .btn{min-height:44px}
+  .ov2.dirigieren #ddurch{margin:0;font-size:12px}
+  .ov2.dirigieren .rfrage{margin:0}
+  .ov2.dirigieren .rfrage .bub{font-size:14px;margin:2px 0}
+  .ov2.dirigieren .rfrage .bub .av{width:32px;height:32px}
+  /* die beiden Regler nebeneinander, die Stufen stehen im Wort über dem Regler */
+  .ov2.dirigieren .dregs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ov2.dirigieren .dregler{margin:0}
+  .ov2.dirigieren .dregler label{font-size:14px}
+  .ov2.dirigieren .dstufen{display:none}
+  .ov2.dirigieren .row2{margin-top:2px}
+}
+.ov2.dirigieren .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.dirigieren .row2{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@media (max-height:480px){.ov2.dirigieren .kopf .q{font-size:16px}.ov2.dirigieren .row2 .btn{padding:6px 14px}}
+/* Klangstäbe (A24c): Stäbe nach Länge, darunter der Name */
+.ov2.reihe .karte .stab{width:100%;height:auto;max-height:70%;display:block}
+.ov2.reihe .karte .stab rect{fill:#d8d2c4;stroke:#6b5e3f;stroke-width:.8}
+.ov2.reihe .karte .stab circle{fill:#6b5e3f}
+.ov2.reihe .karte .stabtext{display:block;font-size:13px;line-height:1.15;text-align:center}
