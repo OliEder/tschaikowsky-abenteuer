@@ -666,7 +666,10 @@ Die Nennungen gehören in `CREDITS` (`data.js`, gemeinsame Datei, trägt die Int
 ## Einzeltöne zum Selberspielen (`audio/spiel/`)
 Kurze Einzeltöne und Schläge je Instrument, die das Spiel im Browser einzeln abspielt (Klangstäbe ordnen, später Mittippen und Melodien spielen). Aus der Klangwerkstatt (`craft-out/klangwerkstatt/audio/spiel/`, dort `index.json` mit Tonumfang, Vorlauf, Stimmung, Quelle und Lizenz je Datei), auf 440 Hz gestimmt, Einsatz nach höchstens 3 Millisekunden, gleiche Lautheit. Dateinamen ohne Kreuz (`cis5`, `fis5`), Oktave dahinter.
 - `glockenspiel/c6.mp3`, `e6.mp3`, `g6.mp3`, `c7.mp3` (für die Klangstäbe im Süßwarengeschäft, Akt 2): VSCO 2 CE Glockenspiel, CC0.
-Die übrigen Instrumente (Klavier, Flöte, Triangel, Tamburin, Kontrabass und weitere) folgen, wenn die Ansicht das Spielen baut; das Offline-Paket muss dann `audio/spiel` aufnehmen (`tools/paket.js`, Integration).
+- Seit dem 16.12.2026 liegen alle Töne für Akt 1 und der Kontrabass für Akt 2 im Projekt (162 Dateien, 1,7 MB), mit `audio/spiel/index.json` (je Instrument Art, Töne mit Datei, Tonumfang, Vorlauf, Quelle, Lizenz):
+  - `klavier/` (37 Töne c3 bis c6, VSCO 2 CE Upright Piano, jeder Ton einzeln gesampelt), `floete/` (30 Töne g4 bis c7, VSCO 2 CE Querflöte ohne Vibrato, g4 bis h4 hochgerechnet), `glockenspiel/` (25 Töne c5 bis c7, VSCO 2 CE; c5 bis fis5 tiefer gerechnet und etwas dumpfer), `triangel/` (`offen`, `gedaempft`), `tamburin/` (`schlag`, `schuettler`), `kontrabass-gezupft/` und `kontrabass-gestrichen/` (je 33 Töne e1 bis c4, VSCO 2 CE Solo Contrabass; gespielt werden die Melodien zwei Oktaven unter dem Katalog). Alles CC0.
+  - Weitere vorbereitete Instrumente (Klarinette, Oboe, Fagott, Piccolo, Celesta, Harfe, Trompete, Horn, Violine, kleine Trommel, Becken, Pauke) liegen in der Klangwerkstatt und kommen mit Akt 3 und 4.
+  - Das Offline-Paket muss `audio/spiel` aufnehmen (`tools/paket.js`, Integration).
 
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
