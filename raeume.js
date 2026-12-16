@@ -113,6 +113,10 @@ const RAEUME={
       passend zum Stand; die erste passende Reihe zählt. Für spätere Blätter kommen Reihen dazu. */
    {id:'tsch',art:'gespraech',x:68,y:86,cap:'Tschaikowski',figur:'tsch',
     rat:{ab:3,reihen:[ // das jüngste Blatt zuerst: seine Reihen gelten erst nach dem vorigen
+     {id:'b5_nennen',wenn:['tsch_blatt5','kennt:chinesisch'],nicht:['blatt5_benannt'],hinweise:['T|Mein fünftes Blatt … klingt es nicht hoch und hüpfend, und unten tupft immer dasselbe Muster?','T|Diese Melodie hast du in der Stadt gehört. Sag mir am Pult, wie sie heißt!']},
+     {id:'b5_zeigen',wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],hinweise:['T|Hast du etwa schon wieder ein ganzes Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
+     {id:'b5_zusammen',hat:['blatt5_a','blatt5_b','blatt5_c'],nicht:['blatt5_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
+     {id:'b5_suchen',wenn:['auftrag3'],nicht:['blatt5_ganz'],hinweise:['T|Das nächste Blatt? Iwanow sucht Noten für Tänze aus fernen Ländern.','T|Hör dich dort um, wo Tee und Kaffee zu Hause sind, und frag im Ballettsaal nach.']},
      {id:'b4_nennen',wenn:['tsch_blatt4','kennt:rohrfloeten'],nicht:['blatt4_benannt'],hinweise:['T|Mein viertes Blatt … hüpft es nicht wie kleine Flöten?','T|Diese Melodie hast du bei einer Probe gehört. Sag mir am Pult, wie sie heißt!']},
      {id:'b4_zeigen',wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],hinweise:['T|Hast du etwa schon wieder ein ganzes Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
      {id:'b4_zusammen',hat:['blatt4_a','blatt4_b','blatt4_c'],nicht:['blatt4_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
@@ -134,7 +138,7 @@ const RAEUME={
      {id:'stueck_a',hat:['blatt_a'],ohne:['blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein? Papier fliegt ja nicht weit.','T|Im Büro nebenan liegt so viel Papier herum. Hast du dort schon überall nachgesehen?']},
      {id:'stueck_b',hat:['blatt_b'],ohne:['blatt_a'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein?','T|Ich war zuletzt auf dem Weihnachtsmarkt. Vielleicht liegt dort noch etwas?']},
      {id:'kein',ohne:['blatt_a','blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Meine Notenblätter, meine Notenblätter … Wo hatte ich sie nur zuletzt?','T|Auf dem Weihnachtsmarkt! Da war ich zuletzt. Such dort einmal ganz genau.']}]},
-    start:[{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['blatt4_benannt'],nicht:['akt2_ende'],knoten:'ende2'},{wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],knoten:'gefunden3'},{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],knoten:'gefunden4'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
+    start:[{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['blatt4_benannt'],nicht:['akt2_ende'],knoten:'ende2'},{wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],knoten:'gefunden3'},{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],knoten:'gefunden4'},{wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],knoten:'gefunden5'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien); er ist die Anlaufstelle für jeden Fund
      hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?'],optionen:[
        {text:'Ich habe etwas gefunden!',nicht:['blatt2_benannt'],setzt:['t_gruss'],weiter:'fund'}, // Anlaufstelle: ein ganzes Blatt oder ein Stück (Zwischenknoten fund, höchstens vier Antworten)
@@ -161,6 +165,8 @@ const RAEUME={
      ende2:{lines:['T|Vier Blätter liegen auf meinem Pult, die Hälfte ist geschafft! Jetzt kannst du Musik beschreiben, und du kennst die ganze Geschichte.','T|Im Ballettsaal proben schon die Tänze aus dem Reich der Süßigkeiten. Und im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet!'],wissen:'akt2',
        verweis:['T|Was wir in diesem Akt geschafft haben, steht in deinem Notizbuch.'],optionen:[ // Ende von Akt 2
        {text:'Auf in den Ballettsaal!',setzt:['akt2_ende'],akt_ende:2,ende:true}]},
+     gefunden5:{lines:['T|Das fünfte Blatt! Ein Tanz aus dem Reich der Süßigkeiten, jetzt fehlt nur noch ein Blatt, bevor es richtig losgeht.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
+       {text:'Gern!',setzt:['tsch_blatt5'],ende:true}]},
      gefunden4:{lines:['T|Das vierte Blatt! Jetzt fehlen nur noch vier.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
        {text:'Gern!',setzt:['tsch_blatt4'],ende:true}]},
      gefunden3:{lines:['T|Das dritte Blatt! Da wird sich der Dirigent aber freuen.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[ // Akt 2: Tschaikowski erkennt ein ganzes Blatt sofort (start), statt eines Zwischenknotens
@@ -255,7 +261,7 @@ const RAEUME={
     nach:['T|Richtig, die Ouvertüre! Sie ist das Stück ganz am Anfang, bevor der Vorhang aufgeht.','T|Hörst du, wie hell sie klingt? Die tiefen Streicher haben Pause. Das dritte Blatt liegt auf dem Pult!'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Musik hat einen Namen.','P|Wer hat dir den Namen dieser Musik gesagt? Jemand, der probt.','P|Denk an die Probe im Orchestergraben. Wie hat der Dirigent das Stück genannt?']},
    /* Notenpult für Blatt 4: dieselbe Stelle, sichtbar nach Blatt 3. Lösung: der Tanz der Rohrflöten (Name vom Dirigenten bei der Flötenprobe). */
-   {id:'notenpult4',art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt']},braucht:['tsch_blatt4'],mit:'notenblatt4',nimmt:true,blatt:'b4',flagge:'blatt4_benannt',
+   {id:'notenpult4',art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt'],nicht:['auftrag3']},braucht:['tsch_blatt4'],mit:'notenblatt4',nimmt:true,blatt:'b4',flagge:'blatt4_benannt',
     leitet:{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],ort:'tsch',knoten:'gefunden4'},
     sperrgrund:'E|Auf dem Pult liegen schon drei Blätter. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
     raetsel:{benennen:'rohrfloeten',nachhoeren:true,wissen:'blatt4',
@@ -269,6 +275,20 @@ const RAEUME={
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
     nach:['T|Richtig, der Tanz der Rohrflöten! Drei Flöten spielen die Melodie, hell und hüpfend.','T|Wenn du eine Flöte hast, nimm sie aus der Tasche und spiel es nach! Das vierte Blatt liegt auf dem Pult.'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der probt.','P|Denk an die Flöten im Orchestergnsaal. Wie hat der Dirigent das Stück genannt?']},
+   {id:'notenpult5',akt:3,art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt','blatt4_benannt','auftrag3']},braucht:['tsch_blatt5'],mit:'notenblatt5',nimmt:true,blatt:'b5',flagge:'blatt5_benannt',
+    leitet:{wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],ort:'tsch',knoten:'gefunden5'},
+    sperrgrund:'E|Auf dem Pult liegen schon vier Blätter. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
+    raetsel:{benennen:'chinesisch',nachhoeren:true,wissen:'blatt5',
+     summen:['T|Summ erst einmal, was auf diesem Blatt steht.'],
+     vorspielen:['T|Und jetzt spiele ich es dir vor. Hör gut zu!'],
+     frage:['T|Diese Melodie ist hoch und hüpft ganz leicht. Wie heißt das Stück?'],
+     nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
+     spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich in der Stadt um, wo Tee und Kaffee herkommen.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
+     vergleich:{rohrfloeten:['T|So klingen die Rohrflöten: Sie hüpfen auch, aber ohne das tupfende Muster darunter. Hör noch einmal!'],
+      walzer:['T|So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt geht im Vierertakt. Hör noch einmal!']},
+     falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
+    nach:['T|Richtig, der Chinesische Tanz! Die Flöten spielen hoch und hüpfend, darunter tupfen die Fagotte immer dasselbe Muster.','T|Im Ballett steht er für den Tee. Das fünfte Blatt liegt auf dem Pult.'],
+    hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der Tee ausschenkt.','P|Denk an die Spieluhr in der Teestube. Wie hat die Teedame das Stück genannt?']},
    /* Stück B von Blatt 2: Tschaikowskis Fotoalbum auf dem Klavier, Bilder seines Lebens ordnen (braucht sein Gespräch über den Lebenslauf) */
    {id:'album',art:'raetsel',x:126,y:39,cap:'Fotoalbum',zeige:{wenn:['blatt2_suche']},flaeche:[[120,34,146,42]],braucht:['gelernt:lebenslauf'],gibt:'blatt2_b',
     sperrgrund:'P|Das ist Tschaikowskis Fotoalbum. Frag ihn doch erst, wie er Komponist geworden ist!',
@@ -493,6 +513,16 @@ const RAEUME={
      taenze:{lines:['I|Jeder Tanz steht für eine Köstlichkeit aus einem fernen Land: Schokolade, Kaffee, Tee und noch mehr.','I|Diese Länder hat sich Tschaikowski in seiner Musik ausgedacht, wie in einem Märchen.'],wissen:'taenze_laender',
        verweis:['I|Das habe ich dir schon erzählt. Schau in dein Notizbuch!'],optionen:[
        {text:'Danke!',weiter:'hallo'}]}}},
+   /* Stück B von Blatt 5: Iwanows Tafel mit den Tänzen, vier Tänze den Ländern zuordnen (nur wer alle vier gehört und benannt bekam). Entwurf: Die Tafel soll im Lauf des Akts wachsen. */
+   {id:'tafel',akt:3,art:'raetsel',x:14,y:26,cap:'Tafel mit den Tänzen',flaeche:[[4,8,23,40]],zeige:{wenn:['auftrag3']},braucht:['kennt:trepak','kennt:chinesisch','kennt:arabisch','kennt:spanisch'],gibt:'blatt5_b',flagge:'tanztafel',
+    sperrgrund:'P|Iwanows Tafel ist ganz durcheinander. Hör dich erst nach allen vier Tänzen um: Trepak, Chinesischer, Arabischer und Spanischer Tanz.',
+    nachFund:[{hat:['blatt5_a'],ohne:['blatt5_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_c'],ohne:['blatt5_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_a','blatt5_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{zuordnen:'taenze',frage:['I|Jeder Tanz steht für ein Land, das sich Tschaikowski ausgedacht hat. Ordne sie mir zu!','I|Du hast sie alle schon gehört.'],
+     paare:[{id:'t_trepak',text:'Der Trepak',passt:'russland'},{id:'t_chinesisch',text:'Der Chinesische Tanz',passt:'china'},{id:'t_arabisch',text:'Der Arabische Tanz',passt:'arabien'},{id:'t_spanisch',text:'Der Spanische Tanz',passt:'spanien'}],
+     antworten:[{id:'russland',text:'Russland'},{id:'china',text:'China'},{id:'arabien',text:'Arabien'},{id:'spanien',text:'Spanien'}],
+     falsch:['I|Hm, denk an die Orte: Der Tee kam aus China, der Kaffee aus Arabien, die Schokolade aus Spanien.','I|Und der Trepak ist ein russischer Tanz.'],wissen:'taenze_zugeordnet'},
+    nach:['I|Alles am richtigen Platz! Und schau: Hinter der Tafel steckt ein Notenstück.'],
+    hinweise:['P|An der Wand hängt Iwanows Tafel.','P|Zu jedem Tanz gehört ein Land. Hast du schon alle vier Tänze gehört?','P|Der Tee kam aus China, der Kaffee aus Arabien, die Schokolade aus Spanien, und der Trepak ist russisch.']},
    /* Kinder der Tanzgruppe: Warja (lebhaft, vorlaut, herzlich), Kolja (verträumt), Sonja (ernst, fleißig, tanzt die Clara) */
    {id:'warja',art:'gespraech',x:72,y:92,cap:'Warja',figur:'warja',
     start:[{knoten:'hallo'}],
@@ -507,6 +537,7 @@ const RAEUME={
     knoten:{
      hallo:{lines:['N|Oh, hallo. Entschuldige, ich habe gerade geträumt.','N|Ich bin Kolja. Ich tanze einen Zinnsoldaten in der Schlacht gegen die Mäuse.'],optionen:[
        {text:'Wovon hast du geträumt?',weiter:'traum'},
+       {text:'Hast du ein Notenstück?',braucht:['tee_gehoert','tanztafel'],gibt:'blatt5_c',ende:true}, // vorläufig (K31b): Stück C kommt mit der Katastrophe (K31c) aus Koljas Schuhbeutel
        {text:'Bis später!',ende:true}]},
      traum:{lines:['N|Von Schiffen! Im Hafen liegen Schiffe aus aller Welt.','N|Beim Tanzen denke ich manchmal auch daran. Dann stolpere ich fast über meine eigenen Füße.'],optionen:[
        {text:'Pass gut auf dich auf!',ende:true}]}}},
@@ -833,6 +864,16 @@ const RAEUME={
    {id:'spieluhr',art:'hoeren',melodie:'chinesisch',fassung:'spieluhr',nennt:true,flagge:'hat_gehoert',x:122,y:58,cap:'Spieluhr',e:'🎶',flaeche:[[114,48,130,66]],lines:[
      'E|Die Teedame zieht eine Spieluhr auf. Eine hohe, hüpfende Melodie klingt durch den Raum.',
      'L|Das ist der Chinesische Tanz. Im Ballett steht er für den Tee.']},
+   /* Stück A von Blatt 5: die Teekarte auf dem Tresen. Statt des Taktmittippens (später mit Zielkreis, Entwurf Akt 3) vorerst eine Hörfrage mit der Spieluhr. */
+   {id:'teekarte',art:'raetsel',x:102,y:68,cap:'Teekarte',flaeche:[[92,62,110,78]],braucht:['kennt:chinesisch'],gibt:'blatt5_a',flagge:'tee_gehoert',
+    sperrgrund:'P|Das ist die Teekarte der Teedame. Hast du schon die Spieluhr gehört? Dann frag sie doch nach dem Tanz.',
+    nachFund:[{hat:['blatt5_b'],ohne:['blatt5_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_c'],ohne:['blatt5_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_b','blatt5_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{choice:'Die Teedame lässt die Spieluhr noch einmal spielen. Wie klingt der Chinesische Tanz?',
+     a:['Hoch und hüpfend','Tief und schwer','Langsam und ruhig'],
+     klaenge:[{melodie:'chinesisch',fassung:'spieluhr'}],
+     why:'L|Hör noch einmal: Die Melodie springt hoch hinauf und hüpft, fast wie ein kleiner Vogel.'},
+    nach:['L|Hoch und hüpfend, genau! Und schau: In meiner Teekarte steckt ein Lesezeichen.','P|Das ist ein Notenstück!'],
+    hinweise:['P|Auf dem Tresen liegt die Teekarte der Teedame.','P|Die Teedame lässt eine Spieluhr spielen. Hör genau hin, wie der Tanz klingt.','P|Wenn du den Tanz gehört hast, sag der Teedame, wie er klingt: hoch und hüpfend oder tief und schwer?']},
    {id:'teekisten',art:'ansehen',x:32,y:62,cap:'Teekisten',flaeche:[[22,48,44,80]],
     reaktionen:[{id:'kisten',lines:['E|Bemalte Teekisten stehen übereinander. Es duftet nach Blüten und Rauch.','P|Ob da auch Kekse drin sind?']}],
     sonst:[['E|Auf einer Kiste ist ein Vogel gemalt.'],['E|Die Kisten sind schwer und alt.']]},
@@ -920,6 +961,10 @@ const KOMBI=[
  {id:'b4',ergibt:'notenblatt4',flagge:'blatt4_ganz',melodie:'rohrfloeten',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
   stuecke:[{gegenstand:'blatt4_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt4_b',takte:[2,3]},{gegenstand:'blatt4_c',takte:[4,4],schluss:true}],
   hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ {id:'b5',ergibt:'notenblatt5',flagge:'blatt5_ganz',melodie:'chinesisch',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt5_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt5_b',takte:[2,3]},{gegenstand:'blatt5_c',takte:[4,4],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
   ohneAufwand:true}
 ];
 
@@ -950,6 +995,10 @@ const GEGENSTAENDE={
  blatt4_a:{name:'Notenstück hinter der Kulisse',e:'📄',ansehen:['E|Ein Notenstück mit einem Klecks Leim. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
  blatt4_b:{name:'Notenstück aus dem Notenstapel',e:'📃',ansehen:['E|Ein Notenstück aus dem Stapel des Dirigenten. An beiden Seiten ist es abgerissen.']},
  blatt4_c:{name:'Notenstück aus der Marzipanschachtel',e:'📄',ansehen:['E|Ein Notenstück, ein bisschen klebrig. Am Ende steht ein dicker Doppelstrich.']},
+ blatt5_a:{name:'Notenstück aus der Teekarte',e:'📄',ansehen:['E|Ein Notenstück aus der Teekarte. Vorn steht ein Schlüssel, daneben eine Vier über einer Vier.']},
+ blatt5_b:{name:'Notenstück von der Tanztafel',e:'📃',ansehen:['E|Ein Notenstück, hinter der Tafel mit den Tänzen eingeklemmt. An beiden Seiten ist es abgerissen.']},
+ blatt5_c:{name:'Notenstück aus dem Schuhbeutel',e:'📄',ansehen:['E|Ein Notenstück, zerknittert vom Beutel. Am Ende steht ein dicker Doppelstrich.']},
+ notenblatt5:{name:'Fünftes Notenblatt',e:'📜',ansehen:['E|Das fünfte Notenblatt, aus drei Stücken zusammengesetzt.','P|Schon das fünfte! Es fehlen nur noch drei.'],summen:{wenn:['tsch_blatt5']}},
  notenblatt4:{name:'Viertes Notenblatt',e:'📜',ansehen:['E|Das vierte Notenblatt, aus drei Stücken zusammengesetzt.','P|Vier Blätter! Die Hälfte ist geschafft.'],summen:{wenn:['tsch_blatt4']}},
  notenblatt2:{name:'Zweites Notenblatt',e:'📜',ansehen:['E|Das zweite Notenblatt, aus drei Stücken zusammengesetzt.','P|Drei Stücke, ein Blatt. Gut gemacht!'],summen:{wenn:['tsch_blatt2']}},
  notenblatt:{name:'Notenblatt',e:'📜',ansehen:['E|Das ganze Notenblatt. Die Noten laufen über die Risskante hinweg.','P|Wie das wohl klingt?'],summen:{wenn:['tsch_blatt1']}},
@@ -1055,7 +1104,12 @@ const KATALOG={
      Trepak (Blatt 7 in Akt 4) hat einen Vorschlag der Klangwerkstatt, der Chinesische Tanz (Blatt 5) auch; beide noch ohne Pausen und ohne Klänge im Projekt.
      Arabischer Tanz (Blatt 6): Aufnahme ungeklärt. ausschnitt 'nk/…' ist der alte Klang aus der Reise (audio/nk, Rückfall der Ansicht), bis die Klänge der Klangwerkstatt im Projekt liegen. Der Spanische Tanz bekommt kein Blatt. */
   trepak:{name:'Trepak',fundort:'vom Weihnachtsmarkt',vorlaeufig:true,ausschnitt:'nk/trepak',aehnlich:[]},
-  chinesisch:{name:'Chinesischer Tanz',fundort:'aus der Teestube',vorlaeufig:true,ausschnitt:'nk/chinesisch',aehnlich:[]},
+  /* Chinesischer Tanz (Blatt 5): Vorschlag der Klangwerkstatt (klang/stuecke/chinesisch.json, B-Dur, Flöte 1, die zweitaktige Melodie der Takte 3–4, die im Stück
+     viermal kommt; hier zweimal hintereinander, vier Takte wie Blatt 2). Auftaktlauf (Septole) und Quintolen-Abgang weggelassen, die Pause nach dem g dem Ton zugeschlagen
+     (das Notenbild kennt noch keine Pausen), eine Oktave tiefer notiert als der Vorschlag (b4 bis b5). Einheit Achtel, 4/4. Klänge fehlen noch: vorlaeufig bleibt,
+     ausschnitt ist der alte Klang aus der Reise. Erwartet werden audio/stuecke/chinesisch/chinesisch-<fassung>-<takte>.mp3 für spieluhr, klavier, summen. */
+  chinesisch:{name:'Chinesischer Tanz',fundort:'aus der Teestube',vorlaeufig:true,ausschnitt:'nk/chinesisch',takt:'4/4',
+   noten:[['bb5',2],['a5',1],['g5',1],['f5',4],['g5',2],['f5',4],['bb4',2],['bb5',2],['a5',1],['g5',1],['f5',4],['g5',2],['f5',4],['bb4',2]],aehnlich:['rohrfloeten']},
   arabisch:{name:'Arabischer Tanz',fundort:'aus dem Kaffeehaus',vorlaeufig:true,ausschnitt:'nk/arabisch',aehnlich:[]},
   spanisch:{name:'Spanischer Tanz',fundort:'vom Hafen',vorlaeufig:true,ohneBlatt:true,aehnlich:[]},
   /* Schneeflockenwalzer: kein Blatt, nur Stimmung (der Bühnenbauer zupft ihn zum verschneiten Wald). leggiero-Thema, Klavierauszug Tanejew
@@ -1096,6 +1150,8 @@ const KATALOG={
   tipp_beschreiben:{text:'Ein Nussknacker im Süßwarenladen hat verraten: Sag in Gedanken, was du hörst, schnell oder langsam, laut oder leise, hoch oder tief.',tipp:true},
   kulissen:{text:'Im Theater hängen viele Kulissen an Seilen über der Bühne. So kann man sie schnell herablassen und wieder hochziehen.',zusatz:true},
   petipa:{text:'Die Tänze im Nussknacker hat Lew Iwanow einstudiert, weil Ballettmeister Marius Petipa krank war. So steht es in vielen Berichten; manche zweifeln daran.',zusatz:true},
+  blatt5:{text:'Auf dem fünften Notenblatt steht der Chinesische Tanz. Hoch und hüpfend spielen die Flöten die Melodie, und unten tupfen die Fagotte immer dasselbe Muster.'},
+  taenze_zugeordnet:{text:'Jeder Tanz im Reich der Süßigkeiten steht für ein Land: Der Trepak für Russland, der Chinesische Tanz für China, der Arabische Tanz für Arabien und der Spanische Tanz für Spanien.'},
   taenze_laender:{text:'Im Reich der Süßigkeiten steht jeder Tanz für eine Köstlichkeit aus einem fernen Land. Diese Länder hat sich Tschaikowski in seiner Musik ausgedacht, wie in einem Märchen.'},
   kaffee_herkunft:{text:'Kaffee kommt ursprünglich aus Afrika und Arabien. Im Ballett steht der Arabische Tanz für den Kaffee.'},
   tee_herkunft:{text:'Tee kam aus China auf einem langen Weg über Land, mit Karawanen. Im Ballett steht der Chinesische Tanz für den Tee.'},
@@ -1142,7 +1198,8 @@ const KATALOG={
    {id:'auftrag2',akt:2,ende:true,text:'Hilf dem Dirigenten: Für die Proben braucht er die übrigen Notenblätter.',bekannt:['auftrag2'],erledigt:['akt2_ende']},
    {blatt:'b3',akt:2,ordnung:'dritte',bekannt:['auftrag2']},
    {id:'kulissen',akt:2,text:'Hilf dem Bühnenbauer, die Kulissen wieder aufzustellen.',bekannt:['gelernt:handlung2'],erledigt:['buehnenbild_steht']},
-   {blatt:'b4',akt:2,ordnung:'vierte',bekannt:['blatt3_benannt']}]}
+   {blatt:'b4',akt:2,ordnung:'vierte',bekannt:['blatt3_benannt']},
+   {blatt:'b5',akt:3,ordnung:'fünfte',bekannt:['auftrag3']}]}
 };
 
 /* Karte (Bild img/karte.jpg, 1280×714, in der Kartenansicht ebenso mit slice gezeigt, also dieselbe Umrechnung wie bei den Räumen): Stationen auf den gezeichneten Wahrzeichen, Wege mit Wegpunkten entlang der Straßen, Raum → Station.

@@ -940,7 +940,7 @@ test('B16: Fortschritt ohne eine Nebenaufgabe (eine Welt ohne Nussknacker): der 
   assert.equal(a.fortschritt.anteil,Math.round((0.7*4/10+0.1*n.instrumente.gefunden/n.instrumente.vorhanden+0.1*n.stuecke.gefunden/n.stuecke.vorhanden)/0.9*1000)/1000);
 });
 test('B16 im Suchlauf: jede Hauptaufgabe wird erledigt, und jede außer dem Auftrag ist erledigt, sobald das Ziel ihres Akts gilt',()=>{
-  const von=z=>aufg(z,{entwurf:true}).haupt,alle=aufg(WELT.neu(RAEUME,START),{entwurf:true,alle:true}).haupt;
+  const von=z=>aufg(z,{entwurf:true}).haupt,alle=aufg(WELT.neu(RAEUME,START),{entwurf:true,alle:true}).haupt.filter(a=>a.akt<=2); // der Hauptlauf hält am Ende von Akt 2; die Aufgaben von Akt 3 prüft tests/raeume-akt3.test.js
   assert.equal(alle.length,20);assert.deepEqual(PRUEFUNG.pruefeAufgabenLauf(hauptAlle(),von,AKTE,alle),[]);
   const R=kopie(RAEUME);
   assert.ok(PRUEFUNG.pruefeAufgabenLauf(hauptAlle(),z=>von(z).map(a=>a.id==='kulissen'?{...a,status:'offen'}:a),AKTE,alle).includes('Aufgabe kulissen: im Suchlauf nie erledigt'));

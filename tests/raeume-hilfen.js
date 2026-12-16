@@ -18,7 +18,7 @@ const MELODIEN=Object.fromEntries(Object.entries(KATALOG.melodien).filter(([,m])
 const AKT1=['markt','buero','arbeitszimmer','buchladen','foyer','theater_aussen','plakatwand','buchladen_aussen'],AKT2=['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'];
   AKT3=['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'];
 /* Orte von Akt 3: die neuen Räume und die Orte, die in alten Räumen erst nach dem Ende von Akt 2 erscheinen (der Hauptlauf hält am Ende von Akt 2, Akt 3 hat einen eigenen Suchlauf) */
-const AKT3_ALT=['markt.drehorgel_trepak','ballettsaal.korrepetitor','ballettsaal.iwanow_auftakt','ballettsaal.iwanow'];
+const AKT3_ALT=['markt.drehorgel_trepak','ballettsaal.korrepetitor','ballettsaal.iwanow_auftakt','ballettsaal.iwanow','ballettsaal.tafel','arbeitszimmer.notenpult5'];
 const akt3Ort=k=>AKT3.includes(k.split('.')[0])||AKT3_ALT.includes(k);
 const akt1Orte=()=>alleOrte().filter(([rid])=>AKT1.includes(rid)),AKT1_MELODIEN=['marsch','walzer','zuckerfee'];
 const knoten=o=>Object.values(o.knoten||{});

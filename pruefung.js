@@ -517,7 +517,7 @@ function pruefeVerweise(R,K,extra={}){
     if(obj(o.raetsel)&&o.raetsel.klaenge!==undefined){ // eine Auswahlfrage mit Klängen, die die Ansicht nacheinander spielt (Probe)
       if(!(Array.isArray(o.raetsel.klaenge)&&o.raetsel.klaenge.length))f.push(k+': klaenge muss eine Liste von {melodie,fassung} sein');
       else for(const x of o.raetsel.klaenge){const m=obj(x)&&obj(KAT.melodien)&&hat(KAT.melodien,x.melodie)?KAT.melodien[x.melodie]:null;
-        if(!m)f.push(k+': klaenge nennt unbekannte Melodie '+(obj(x)?x.melodie:x));else if(!(obj(m.klang)&&hat(m.klang,x.fassung)))f.push(k+': klaenge: fassung '+x.fassung+' gibt es für '+x.melodie+' nicht (klang)')}}
+        if(!m)f.push(k+': klaenge nennt unbekannte Melodie '+(obj(x)?x.melodie:x));else if(!(m.vorlaeufig===true&&FASSUNGEN.includes(x.fassung))&&!(obj(m.klang)&&hat(m.klang,x.fassung)))f.push(k+': klaenge: fassung '+x.fassung+' gibt es für '+x.melodie+' nicht (klang)')}}
     if(obj(o.raetsel)&&text(o.raetsel.dirigieren)){const q=o.raetsel,m=obj(KAT.melodien)&&hat(KAT.melodien,q.dirigieren)?KAT.melodien[q.dirigieren]:null;
       if(!m)f.push(k+': dirigieren nennt unbekannte Melodie '+q.dirigieren);
       else if(text(q.fassung)&&!(obj(m.klang)&&hat(m.klang,q.fassung)))f.push(k+': dirigieren: fassung '+q.fassung+' gibt es für '+q.dirigieren+' nicht (klang)')}
@@ -526,7 +526,7 @@ function pruefeVerweise(R,K,extra={}){
       if(!(obj(KAT.melodien)&&hat(KAT.melodien,n.vorspiel.melodie)))f.push(k+': Knoten '+kid+': vorspiel nennt unbekannte Melodie '+n.vorspiel.melodie)}
     for(const[kid,n]of knoten(o))if(obj(n.takt)&&text(n.takt.melodie)&&text(n.takt.fassung)){const m=obj(KAT.melodien)&&hat(KAT.melodien,n.takt.melodie)?KAT.melodien[n.takt.melodie]:null;
       if(!m)f.push(k+': Knoten '+kid+': takt nennt unbekannte Melodie '+n.takt.melodie);
-      else if(!(obj(m.klang)&&hat(m.klang,n.takt.fassung)))f.push(k+': Knoten '+kid+': takt: fassung '+n.takt.fassung+' gibt es für '+n.takt.melodie+' nicht (klang)')}}
+      else if(!(m.vorlaeufig===true&&FASSUNGEN.includes(n.takt.fassung))&&!(obj(m.klang)&&hat(m.klang,n.takt.fassung)))f.push(k+': Knoten '+kid+': takt: fassung '+n.takt.fassung+' gibt es für '+n.takt.melodie+' nicht (klang)')}}
   /* B1 (K33): Jedes Instrument, das das Kind bekommt (Versteck oder Antwort mit setzt instrument:<id>), ist entweder klein und liegt dann als Gegenstand gleichen
      Namens in der Tasche (GEGENSTAENDE.<id>.instrument, die Antwort gibt ihn; das Versteck legt ihn selbst hinein), oder groß (gross:true) und steht dann an einem
      Spielort (spielbar <id>, zeige wenn instrument:<id>). Die Gegenstände zählen nur, wenn extra.gegenstaende übergeben ist. */
@@ -689,8 +689,8 @@ function pruefeKatalog(KAT){
     if(m.vorlaeufig===true){ // Noten und Klänge kommen später (Klangwerkstatt): nur Name, Fundort und aehnlich
       for(const n of['name','fundort'])if(!text(m[n]))fe(n+' fehlt');
       if(!Array.isArray(m.aehnlich))fe('aehnlich muss eine Liste sein');
-      continue}
-    for(const n of m.ohneBlatt===true?['name','fundort']:['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt'); // ohne Blatt: nur Noten für ein Vorspiel, kein Ausschnitt, kein Summen
+      if(m.takt===undefined&&m.noten===undefined)continue} // mit takt und noten (Blatt 5 vor den Klängen): sie werden wie sonst geprüft, ausschnitt und summen fehlen noch
+    for(const n of m.vorlaeufig===true||m.ohneBlatt===true?['name','fundort']:['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt'); // ohne Blatt: nur Noten für ein Vorspiel, kein Ausschnitt, kein Summen
     const t=typeof m.takt==='string'?m.takt.match(TAKT):null;
     if(!t)fe('takt muss wie 4/4 aussehen (Nenner 2, 4 oder 8)');
     if(!Array.isArray(m.noten)||m.noten.length<4)fe('noten brauchen mindestens 4 Töne');

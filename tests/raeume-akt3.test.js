@@ -1,5 +1,6 @@
 /* Raum-Tests: Akt 3 (K31, Entwurf docs/superpowers/specs/2026-12-16-akt3-ablauf.md). Der Hauptlauf hält am Ende von Akt 2; Akt 3 hat einen eigenen Suchlauf ab einem Stand am Ende von Akt 2. */
 const{test,assert,PRUEFUNG,WELT,RAEUME,KOMBI,KATALOG,KARTE,LEER,AKTE,extra,hauptAlle,irgendwo,da,alleOrte,AKT1,AKT2,AKT3,AKT3_ALT,akt3Ort,ort,zeilen,knoten,MASSSTAB}=require('./raeume-hilfen.js');
+const{nieZugleich}=require("./raeume-hilfen.js");
 const{ZIEL_AKT3}=require('../raeume.js');
 
 /* Stand am Ende von Akt 2 aus dem Hauptlauf; Suchlauf von Akt 3 ab diesem Stand */
@@ -74,7 +75,7 @@ test('Belegte Sachverhalte im Notizbuch: Newa im Winter zu, das Café Dominique,
 test('Suchlauf Akt 3 ab dem Ende von Akt 2: der Auftrag ist erreichbar, ohne Sackgasse, jeder Ort von Akt 3 wird erreicht',()=>{
   const r=akt3Lauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
   assert.deepEqual(r.nie.filter(akt3Ort),[]);assert.deepEqual(AKT3.filter(rid=>!r.raeume.includes(rid)),[]);
-  assert.equal(AKT3_ORTE().length,37,"sechs Räume mit 33 Orten und vier neue Orte in alten Räumen");
+  assert.equal(AKT3_ORTE().length,40,"sechs Räume mit 34 Orten (mit der Teekarte) und sechs neue Orte in alten Räumen");
 });
 test('Akt 3: Jeder Nussknacker ist im Suchlauf von Akt 3 erreichbar',()=>{
   for(const rid of AKT3)assert.equal(akt3Lauf(z=>z.flaggen['nuss:'+rid]===true,RAEUME,'nuss:'+rid).loesbar,true,rid);
@@ -110,4 +111,28 @@ test('Freigabe-Schnitt: mit entwurf:true oder freigegebenem Akt 3 gilt nichts da
   const A=AKTE.map(a=>({...a,freigegeben:true}));WELT.freigabe(z,A);assert.equal(z.frei,3);assert.equal(WELT.eintritt(z,RAEUME),'korrepetitor');
   WELT.freigabe(z,AKTE.map(a=>({...a,freigegeben:a.akt===1})));assert.equal(z.frei,1);
   const s=WELT.stationen(endeAkt2(),KARTE).find(t=>t.id==='hafen');assert.match(s.lines[0],/Iwanow/,'freigegeben: die Auskunft nennt Iwanow');
+});
+
+/* ---- K31b: Blatt 5, Chinesischer Tanz ---- */
+const bis5=()=>akt3Lauf(z=>z.blaetter.includes('b5'),RAEUME,'b5');
+test('Blatt 5: drei Stücke (Teekarte, Tafel mit den Tänzen, vorläufig Koljas Beutel), ein Notenpult, Hauptaufgaben im Aufgabenbuch; im Suchlauf von Akt 3 wird das Blatt benannt',()=>{
+  const r=bis5();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
+  const von=z=>WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).haupt;
+  for(const s of['finden','zusammen','zeigen','benennen'])assert.ok(r.alle.some(z=>von(z).some(a=>a.id==='b5_'+s&&a.status==='erledigt')),'b5_'+s+' wird erledigt');
+  assert.equal(ort('teestube','teekarte').gibt,'blatt5_a');assert.equal(ort('ballettsaal','tafel').gibt,'blatt5_b');
+  assert.equal(ort('arbeitszimmer','notenpult5').raetsel.benennen,'chinesisch');assert.equal(ort('arbeitszimmer','notenpult5').akt,3);
+  assert.ok(nieZugleich(ort('arbeitszimmer','notenpult4'),ort('arbeitszimmer','notenpult5')),'pult 4 weicht pult 5, sobald Akt 3 begonnen hat');
+});
+test('Blatt 5 ohne Freigabe von Akt 3: Teestube, Tafel und Pult 5 gibt es nicht; das Pult 4 bleibt sichtbar',()=>{
+  const z=endeAkt2();WELT.freigabe(z,AKTE);z.flaggen.auftrag3=true;
+  assert.equal(WELT.sichtbar(z,ort('ballettsaal','tafel'),'ballettsaal'),false);assert.equal(WELT.sichtbar(z,ort('arbeitszimmer','notenpult5'),'arbeitszimmer'),false);
+  assert.equal(WELT.sichtbar(z,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),false,'mit auftrag3 weicht es; auftrag3 setzt nur Iwanow, und den gibt es ohne Freigabe nicht');
+  const y=endeAkt2();WELT.freigabe(y,AKTE);assert.equal(WELT.sichtbar(y,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),true);
+});
+test('Blatt 5: der Chinesische Tanz hat Noten (vier Takte, Achtel, 4/4); Stück A fragt mit der Spieluhr, Stück B ordnet vier Tänze vier Ländern zu; keine Hörfrage mit Takt-Mittippen vorerst',()=>{
+  const m=KATALOG.melodien.chinesisch;assert.equal(m.takt,'4/4');assert.equal(m.noten.reduce((a,n)=>a+n[1],0),32);assert.equal(m.vorlaeufig,true);
+  assert.deepEqual(ort('teestube','teekarte').raetsel.klaenge,[{melodie:'chinesisch',fassung:'spieluhr'}]);
+  const q=ort('ballettsaal','tafel').raetsel;assert.equal(q.paare.length,4);assert.deepEqual(q.paare.map(p=>p.passt).sort(),q.antworten.map(a=>a.id).sort());
+  assert.deepEqual(ort('ballettsaal','tafel').braucht.sort(),['kennt:arabisch','kennt:chinesisch','kennt:spanisch','kennt:trepak'],'nur, was das Kind gehört und benannt bekam');
+  const k=KOMBI.find(x=>x.id==='b5');assert.equal(k.melodie,'chinesisch');assert.deepEqual(k.stuecke.map(s=>s.takte),[[1,1],[2,3],[4,4]]);
 });
