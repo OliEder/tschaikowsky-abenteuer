@@ -443,7 +443,7 @@ const RAEUME={
   orte:[
    {id:'tuer',art:'ausgang',x:5,y:74,cap:'Zurück ins Foyer',darstellung:'platz',fuehrt:'Foyer',flaeche:[[0,68,12,100]],ziel:['foyer','ballettsaal']},
    /* Kinder der Tanzgruppe: Warja (lebhaft, vorlaut, herzlich), Kolja (verträumt), Sonja (ernst, fleißig, tanzt die Clara) */
-   {id:'warja',art:'gespraech',x:36,y:90,cap:'Warja',figur:'warja',
+   {id:'warja',art:'gespraech',x:72,y:92,cap:'Warja',figur:'warja',
     start:[{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['W|Hallo! Ich bin Warja. Du bist doch die mit den Notenblättern, oder?','W|Meine Tante hat den Süßwarenladen in der Stadt. Da gibt es Marzipan in allen Farben!'],optionen:[
@@ -451,7 +451,7 @@ const RAEUME={
        {text:'Bis später!',ende:true}]},
      tanz:{lines:['W|Ich bin eine Schneeflocke! Wir wirbeln über die Bühne, so schnell wir können.','W|Iwanow ruft dann immer: Leichter, Warja, leichter!'],optionen:[
        {text:'Viel Spaß!',ende:true}]}}},
-   {id:'kolja',art:'gespraech',x:56,y:88,cap:'Kolja',figur:'kolja',
+   {id:'kolja',art:'gespraech',x:88,y:80,cap:'Kolja',figur:'kolja',
     start:[{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['N|Oh, hallo. Entschuldige, ich habe gerade geträumt.','N|Ich bin Kolja. Ich tanze einen Zinnsoldaten in der Schlacht gegen die Mäuse.'],optionen:[
@@ -459,7 +459,7 @@ const RAEUME={
        {text:'Bis später!',ende:true}]},
      traum:{lines:['N|Von Schiffen! Im Hafen liegen Schiffe aus aller Welt.','N|Beim Tanzen denke ich manchmal auch daran. Dann stolpere ich fast über meine eigenen Füße.'],optionen:[
        {text:'Pass gut auf dich auf!',ende:true}]}}},
-   {id:'sonja',art:'gespraech',x:76,y:90,cap:'Sonja',figur:'sonja',
+   {id:'sonja',art:'gespraech',x:104,y:92,cap:'Sonja',figur:'sonja',
     start:[{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['S|Psst, ich übe gerade. Ich bin Sonja und tanze die Clara.','S|Clara ist das Mädchen, das den Nussknacker geschenkt bekommt.'],optionen:[

@@ -6,7 +6,7 @@ Stand: 17.12.2026 abends (Systemdatum des Macs: `date`). Diese Datei übergibt d
 Du koordinierst: Du sprichst mit dem Auftraggeber (Vater, testet mit zwei Söhnen), vergibst Aufträge an Agenten je Strang, führst in `.worktrees/integration` (Branch `integration/prototyp`) zusammen, änderst die gemeinsamen Dateien und veröffentlichst. Du schreibst selbst keinen Code der Stränge.
 
 ## Veröffentlicht
-- `main` = `origin/main` = Tag `v0.19.0-alpha` (Mittippen mit Erklärung, Einzählen und Zielkreis; Stabilität): Akt 1 und Akt 2 spielbar (Akt 2 als Vorabversion: einmal automatisch durchgespielt, aber nicht unabhängig geprüft), „Was ist neu?“, Update-Hinweis, vorläufiges App-Icon. Live: https://olieder.github.io/tschaikowsky-abenteuer/
+- `main` = `origin/main` = Tag `v0.19.1-alpha` (Mittippen mit Erklärung, Einzählen und Zielkreis; Stabilität; Ballettsaal: Kinder stehen nicht mehr vor der Bank): Akt 1 und Akt 2 spielbar (Akt 2 als Vorabversion: einmal automatisch durchgespielt, aber nicht unabhängig geprüft), „Was ist neu?“, Update-Hinweis, vorläufiges App-Icon. Live: https://olieder.github.io/tschaikowsky-abenteuer/
 - Alle Arbeitszweige liegen als Sicherung auf GitHub (`git push origin <branch>` nach jedem Bericht).
 
 ## So veröffentlichst du (Dauerfreigabe des Auftraggebers: jede Version, die Neues bietet und grün ist)
@@ -29,6 +29,8 @@ Abgekoppelte Prozesse (`nohup … &`) überleben in dieser Umgebung nicht; lange
 - **Klangwerkstatt** (außerhalb des Repositorys: `/Users/oliver-marcuseder/craft-out/klangwerkstatt/`): Die drei Solofassungen sind geliefert und liegen auf `strang/medien`: `chinesisch-floete-2-16` (nur Flöte), `arabisch-klarinette-5-32` (nur Klarinette), `spanisch-hafen-5-28` (Strumstick als Gitarre). **kern muss `git merge strang/medien` und `klang()` anpassen** (Chinesisch: `floete` mit Takten 2-16, dann `vorlaeufig` entfernen; Spanisch: `hafen` 5-28; `floete-pizzicato` gibt es nicht mehr). Der Auftraggeber soll die drei anhören (Flöte allein zu trocken oder zu hoch? Klarinette als durchgehende Stimme? Strumstick als Gitarre, gleicher Anschlag bei Tonwiederholungen?). Nicht solo und zu klären: `rohrfloeten-floeten-3-18` (Flöte mit Flötenchor; im Graben probt aber die Flötengruppe, das passt). Später: Schneeflocken-Stimmungsfassung, Klangfarben-Tonfolgen, die ganzen Stücke fürs Finale.
 - **Entwürfe** (`.worktrees/ueberarbeitung`, Branch `design/ueberarbeitung`): Akt 1 bis 3 freigegeben; Akt 4 (`2026-12-16-akt4-ablauf.md`) mit den Fragen 1 bis 3 entschieden, 4 bis 6 gelten als Vorschlag.
 - **Unabhängige Prüfung** der Darstellung (A16 bis A22) ist pausiert; ihr Zwischenstand mit zwölf Befunden lag im Scratchpad der alten Sitzung (`…/15f85f9b-ed3d-4709-b001-5738ae4b2cc1/scratchpad/pruef-a16-a22/STAND.md`). Geprüft wird künftig einmal je fertigem Akt.
+
+**Hinweis zum nächsten Merge von `strang/kern`:** In 0.19.1-alpha hat die Integration in `raeume.js` die Plätze von Warja, Kolja und Sonja im Ballettsaal von Hand auf die Werte von kern gesetzt (72/92, 88/80, 104/92), weil am Telefon die Bank mit den Ballettschuhen verdeckt war. Bei einem Konflikt an diesen Zeilen gilt die Fassung von kern.
 
 ## Als Nächstes, in dieser Reihenfolge
 1. Berichte der drei zuletzt laufenden Agenten einsammeln: Sie gehören zur alten Sitzung und melden sich dort; in der neuen Sitzung zählt, was committet ist und in den Strangdateien steht. Nicht committete Arbeit in den Ordnern ansehen, fertig machen oder als Diff sichern.
