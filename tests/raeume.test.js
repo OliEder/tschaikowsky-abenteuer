@@ -1,5 +1,5 @@
 /* Raum-Tests: Grundlagen und Akt 1 bis K18 (aufgeteilt in K29, damit node --test die Dateien parallel ausführt; gemeinsame Hilfen in tests/raeume-hilfen.js) */
-const{MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
+const{RAUM_IDS,MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
 
 test('Struktur der Räume, der Karte und des Katalogs ist in Ordnung',()=>{
   assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,extra),[]);
@@ -50,7 +50,7 @@ test('Bilder, Ausschnitte und Figuren existieren',()=>{
 });
 
 test('Die Räume zeigen die neuen Bilder unter img/szenen',()=>{
-  const bild={markt:'markt',buero:'buero',arbeitszimmer:'arbeitszimmer',buchladen:'buchladen',theater_aussen:'aussen-theater',buchladen_aussen:'aussen-buchladen',foyer:'foyer',
+  const bild={markt:'markt',buero:'buero',arbeitszimmer:'arbeitszimmer',buchladen:'buchladen',theater_aussen:'aussen-theater',plakatwand:'plakatwand',buchladen_aussen:'aussen-buchladen',foyer:'foyer',
     ballettsaal:'ballettsaal',zuschauerraum:'zuschauerraum',orchestergraben:'orchestergraben',suesswaren_aussen:'aussen-suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'aussen-buehnenbau',buehnenbau:'buehnenbau'};
   assert.deepEqual(Object.keys(RAEUME).sort(),Object.keys(bild).sort());
   for(const[rid,n]of Object.entries(bild))assert.equal(RAEUME[rid].bild,'img/szenen/'+n+'.jpg');
@@ -305,7 +305,7 @@ test('Jeder Raum hat genau einen versteckten Nussknacker, die Belohnungen sind g
     assert.equal(v[0].id,'nuss');
   }
   const soll={foyer:['instrument','triangel'],markt:['wissen'],theater_aussen:['tipp'],buero:['wissen'],arbeitszimmer:['tipp'],buchladen_aussen:['instrument','tamburin'],buchladen:['wissen'],ballettsaal:['wissen'],zuschauerraum:['wissen'],orchestergraben:['instrument','kleinetrommel'],suesswaren_aussen:['wissen'],suesswaren:['tipp'],buehnenbau_aussen:['wissen'],buehnenbau:['wissen']};
-  assert.deepEqual(Object.keys(soll).sort(),Object.keys(RAEUME).sort());
+  assert.deepEqual(Object.keys(soll).sort(),RAUM_IDS.slice().sort());
   for(const[rid,[art,id]]of Object.entries(soll)){
     const l=ort(rid,'nuss').lohn;
     assert.equal(l.art,art,rid);
@@ -317,7 +317,7 @@ test('Die Zahl der Nussknacker ist 14 (sieben in Akt 1, sieben in Akt 2), alle l
   const z=WELT.neu(RAEUME,START);z.flaggen.pip_da=true; // im Foyer ist der Nussknacker erst nach der Anfangsszene sichtbar
   assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:0,gesamt:14});
   let n=0;
-  for(const rid of Object.keys(RAEUME)){
+  for(const rid of RAUM_IDS){
     z.raum=rid;
     const r=WELT.ausloesen(z,RAEUME,'nuss');
     assert.equal(r.art,'versteck');assert.equal(r.wiederholt,false);
@@ -334,7 +334,7 @@ test('Die Zahl der Nussknacker ist 14 (sieben in Akt 1, sieben in Akt 2), alle l
 
 test('Jeder Nussknacker ist im Suchlauf erreichbar und nichts hängt von ihm ab',()=>{
   assert.deepEqual(hauptlauf().nie,[]);
-  for(const rid of Object.keys(RAEUME)){
+  for(const rid of RAUM_IDS){
     const R=ohneGespraeche(kopie(RAEUME),AKT2.includes(rid));for(const r of Object.values(R))r.orte=r.orte.filter(o=>!(o.art==='versteck'&&r!==R[rid])); // Akt 2 erst nach dem Ende von Akt 1 (Tschaikowski)
     const l=lauf('nuss:'+rid,R,KOMBI,z=>z.flaggen['nuss:'+rid]===true);
     assert.equal(l.loesbar,true,'nuss:'+rid+' nicht erreichbar');

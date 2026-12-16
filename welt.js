@@ -87,6 +87,7 @@ const WELT=(()=>{
   const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
   const TUER={ort:'buero.tuer',gegenstand:'schluessel'};
   const UEBERGANG={ort:'foyer.zuschauerraum',flagge:'akt1_ende',drinnen:'gehoert:ouverture',alt:'foyer.probensaal'}; // K30: die blau-goldene Tür ist der Übergang in Akt 2 (vorher ein Ansehen-Ort; in K28 die Rundbogentür) // der Schlüssel bleibt seit K23 in der Tür (nimmt)
+  const PLAKAT={alt:'theater_aussen.plakat2',orte:['plakatwand.plakat','plakatwand.fetzen'],flaggen:['plakat_ab','plakat_frage'],gibt:'plakat'}; // B11: die alte Frage am losen Plakat und was der neue Ablauf dafür setzt (migriere)
   const BLATT1={gegenstand:'notenblatt',ganz:'blatt_ganz',gespielt:'klavier_gespielt',gezeigt:'tsch_blatt1',benannt:'blatt1_benannt',blatt:'b1',pult:'arbeitszimmer.notenpult',melodie:'walzer'}; // erstes Blatt: Kombination, Klavier (alt), Anlaufstelle und Pult (migriere)
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
@@ -352,7 +353,7 @@ const WELT=(()=>{
       case 'gegenstand':
         if(z.erledigt[k])return{art:'leer'};
         wirkung(z,raum,o);
-        return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:mitNachFund(z,o,o.lines||[])};
+        return{art:'gegenstand',gibt:o.gibt||null,blatt:o.blatt||null,lines:mitNachFund(z,o,o.lines||[]),...(typeof o.folgt==='string'?{folgt:o.folgt}:{})}; // folgt: den genannten Ort löst die Ansicht gleich danach aus (B11: Pips Frage nach dem Einrollen)
       case 'versteck':{
         merke(z);
         const l=einfach(o.lohn)?o.lohn:{},nf='nuss:'+raum,neu=!z.flaggen[nf],offen=l.art!=='instrument'&&!z.flaggen['gelernt:'+l.id];
@@ -374,7 +375,7 @@ const WELT=(()=>{
     if(o.art!=='raetsel'||z.erledigt[key(z.raum,id)]||(q.benennen&&!z.flaggen['kennt:'+q.benennen]))return{art:'geloest',gibt:null,blatt:null,lines:[],wissen:null};
     const tasche=z.tasche.slice(),blaetter=z.blaetter.slice();
     wirkung(z,z.raum,o);funde(z,tasche,blaetter);
-    return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:mitNachFund(z,o,o.nach||[]),wissen:q.wissen||null}}
+    return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:mitNachFund(z,o,o.nach||[]),wissen:q.wissen||null,...(typeof o.folgt==='string'?{folgt:o.folgt}:{})}} // folgt wie beim Gegenstand (B11: nach Pips Frage zurück auf den Platz)
 
   /* Rätsel „Reihenfolge“ (Bildkarten ordnen): raetsel:{reihenfolge:<name>,frage,karten:[{id,bild,text}],falsch}, karten in der richtigen Reihenfolge.
      karten(z,R,id,zufall) liefert Frage und Karten gemischt (nie schon richtig: wäre die Mischung richtig, rückt die erste Karte ans Ende).
@@ -555,7 +556,7 @@ const WELT=(()=>{
       else if(k.ergibt===id){
         noten=notenbild(KAT,k.melodie,S[0].takte[0],S[n-1].takte[1],!!S[0].schluessel,!!S[0].taktangabe,!!S[n-1].schluss,{links:false,rechts:false});
         if(einfach(g.summen)&&gilt(z,g.summen))summen=k.melodie}}
-    return{art:'gegenstand',id,name:g.name,e:g.e,lines:g.ansehen,noten,summen}}
+    return{art:'gegenstand',id,name:g.name,e:g.e,lines:g.ansehen,noten,summen,...(einfach(g.schau)?{schau:g.schau}:{})}} // schau: großes Bild mit gesetztem Text (das Plakat, B11)
 
   /* Fenster der Tasche: die Gegenstände der Tasche ohne die mit eigenem Knopf (Stadtplan), je mit den Aktionen, die die Ansicht anbietet:
      ansehen (es gibt eine Ansicht), hand oder zurueck, zusammensetzen (ab zwei Stücken desselben Blatts; vollstaendig, wenn alle da sind), summen (ganzes Blatt, gezeigt). */
@@ -674,7 +675,10 @@ const WELT=(()=>{
         zeigt (erledigt noch nicht gesetzt). Ein Stand, der eine der beiden Türen schon angetippt hat (erledigt) und noch nie im Orchestergraben war (ohne
         gehoert:ouverture), bekommt den Übergang wieder.
      5. K30: Den Probensaal gibt es nicht mehr (Ballettsaal, Zuschauerraum, Orchestergraben); Dev-Stände aus K28 werden umgehängt (Raum, Platz, erledigt, nuss).
-     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR, BLATT1 und UEBERGANG gegen den Inhalt. */
+     6. B11 (K33d): Das lose Plakat war ein Rätsel vor dem Theater (theater_aussen.plakat2), heute ist es eine Nahansicht mit Einrollen und Pips Frage. Wer die alte
+        Frage beantwortet hat (erledigt des alten Orts, den es nicht mehr gibt), hat Stück C schon bekommen: Er bekommt das Plakat in die Tasche, die Merker des
+        neuen Ablaufs und dessen Orte als erledigt (kein zweites Stück C); der alte Eintrag verschwindet.
+     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR, BLATT1, UEBERGANG und PLAKAT gegen den Inhalt. */
   function migriere(z,KAT){
     if(!einfach(z))return z;
     const m=klon(z);
@@ -701,6 +705,9 @@ const WELT=(()=>{
       if(einfach(m.erledigt)){const e={};for(const[k,v]of Object.entries(m.erledigt)){const t=k.startsWith('probensaal.')?wohin(k.slice(11))+'.'+k.slice(11):k==='foyer.probensaal'?null:k;if(t)e[t]=v}m.erledigt=e}
       if(f['nuss:probensaal']){delete f['nuss:probensaal'];f['nuss:orchestergraben']=true}
       if(m.raum==='probensaal'){m.raum=f.auftrag2?'ballettsaal':'orchestergraben';m.pos=f.auftrag2?[46,92]:[24,93]}} // die Eingänge tuer und treppe
+    if(einfach(m.erledigt)&&m.erledigt[PLAKAT.alt]===true){ // B11: die alte Frage am losen Plakat ist beantwortet
+      const e={...m.erledigt};delete e[PLAKAT.alt];for(const k of PLAKAT.orte)e[k]=true;m.erledigt=e;
+      for(const n of PLAKAT.flaggen)f[n]=true;if(!m.tasche.includes(PLAKAT.gibt))m.tasche.push(PLAKAT.gibt)}
     handPruefen(m);if(m.hand===undefined)m.hand=null;
     if(einfach(KAT)&&einfach(KAT.instrumente)) // B1: gesammelte kleine Instrumente liegen in der Tasche (große stehen an ihrem Spielort)
       for(const[id,i]of Object.entries(KAT.instrumente))if(f['instrument:'+id]&&kleinesInstrument(i)&&!m.tasche.includes(id)&&m.hand!==id)m.tasche.push(id);
@@ -725,7 +732,8 @@ const WELT=(()=>{
     z.zaehler.zuletzt.leer=i;return{art:'leerklick',lines:S[i]}}
 
   /* Stadtplan in der Leiste: der Ausgang zur Stadt hier (oder null) und die Antwort drinnen */
-  const karteHier=(R,z)=>raumVon(R,z.raum).orte.find(o=>o.art==='ausgang'&&o.ziel==='karte'&&sichtbar(z,o))||null;
+  const karteHier=(R,z)=>{const r=raumVon(R,z.raum); // in einer Nahansicht (nah:true) führt der Stadtplan erst einmal zurück: ihr Ausgang
+    return r.orte.find(o=>o.art==='ausgang'&&o.ziel==='karte'&&sichtbar(z,o))||(r.nah===true?r.orte.find(o=>o.art==='ausgang'&&sichtbar(z,o)):null)||null};
   /* Ein Satz aus einem Vorrat V (Liste von Zeilen), nie derselbe zweimal hintereinander (gemerkt in zaehler.zuletzt[name]); Pip erst ab pip_da. [] ohne passenden Satz. */
   function satz(z,V,name,zufall=Math.random){
     merke(z);

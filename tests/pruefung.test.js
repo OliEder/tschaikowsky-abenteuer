@@ -2006,3 +2006,40 @@ test('prüfen: FIGUREN nennt je Figur eine Größe (0,3 bis 1,5) und nur Figuren
   hat(pruefVorspiel(vorspielWelt(),['tsch']),'Figuren: muss ein Objekt sein');
   const F=FIG();delete F['tsch-glocken'];assert.deepEqual(pruefVorspiel(vorspielWelt(),F),[],'eine Figur ohne Eintrag hat die Größe 1');
 });
+
+/* ---- K33d (B11): Nahansicht (nah), folgt am Gegenstand, Bild und Schaubild eines Gegenstands ---- */
+const nahWelt=()=>{const R=welt();
+  R.nah={nah:true,titel:'Nah',bild:'n.jpg',weg:[[70,96],[90,96]],eingaenge:{nah:[80,96]},orte:[
+    {id:'zurueck',art:'ausgang',x:10,y:50,cap:'Zurück',darstellung:'platz',ziel:['a','start']},
+    {id:'zettel',art:'gegenstand',x:80,y:50,cap:'Zettel',gibt:'zettel',folgt:'bild',lines:['E|Ein Zettel.']},
+    {id:'bild',art:'ansehen',x:120,y:50,cap:'Bild',lines:['E|Ein Bild.']}]};
+  R.a.orte.push({id:'lupe',art:'ausgang',x:50,y:20,cap:'Näher',darstellung:'platz',ziel:['nah','nah']});return R};
+const nahIn=R=>R.nah;
+test('prüfen: eine Nahansicht (nah:true) mit Ausgang zurück und ein Gegenstand mit folgt sind gültig; folgt auch an einem Rätsel mit code',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(nahWelt(),KOMBI,START),[]);const R=nahWelt();R.b.orte[1].folgt='hans';assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
+for(const[wer,aendere,meldung]of[
+ ['nah als Text',R=>{nahIn(R).nah='ja'},'nah: nah muss true sein oder fehlen'],
+ ['Nahansicht ohne Ausgang zurück',R=>{nahIn(R).orte.shift();nahIn(R).orte[0].folgt='bild'},'nah: eine Nahansicht braucht einen Ausgang zurück, der immer offen ist'],
+ ['Nahansicht, deren Ausgang gesperrt sein kann',R=>{Object.assign(nahIn(R).orte[0],{braucht:['offen'],sperrgrund:'E|Zu.'})},'nah: eine Nahansicht braucht einen Ausgang zurück, der immer offen ist'],
+ ['Nahansicht, deren Ausgang nur zur Karte führt',R=>{nahIn(R).orte[0].ziel='karte'},'nah: eine Nahansicht braucht einen Ausgang zurück, der immer offen ist'],
+ ['Figur in der Nahansicht',R=>{nahIn(R).orte[2].figur='tsch'},'nah: bild: in einer Nahansicht steht keine Figur, kein Gespräch und kein Versteck'],
+ ['folgt an einem Ort, der kein Gegenstand ist',R=>{nahIn(R).orte[2].folgt='zettel'},'nah.bild: folgt nennt einen Ort und steht nur an einem Gegenstand oder einem Rätsel mit code, choice oder hear'],
+ ['folgt an einem Rätsel, das nicht über geloest endet',R=>{Object.assign(R.b.orte[1],{folgt:'hans',raetsel:require('./beispielwelt.js').reihenWelt().b.orte[1].raetsel})},'b.raetsel: folgt nennt einen Ort und steht nur an einem Gegenstand oder einem Rätsel mit code, choice oder hear'],
+ ['folgt nennt einen Ort, den es im Raum nicht gibt',R=>{nahIn(R).orte[1].folgt='dose'},'nah.zettel: folgt nennt keinen anderen Ort des Raums: dose'],
+ ['folgt nennt sich selbst',R=>{nahIn(R).orte[1].folgt='zettel'},'nah.zettel: folgt nennt keinen anderen Ort des Raums: zettel'],
+])test('prüfen: '+wer,()=>{const R=nahWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+const gegSchau=()=>({rolle:{name:'Rolle',e:'📜',bild:'img/gegenstaende/rolle.webp',ansehen:['E|Eine Rolle.'],schau:{bild:'img/gegenstaende/flach.jpg',oben:['Titel'],unten:['Zeile eins','Zeile zwei']}}});
+const pruefGeg=G=>PRUEFUNG.pruefen(welt(),KOMBI,START,{gegenstaende:G});
+test('prüfen: ein Gegenstand mit Bild und Schaubild (gesetzter Text oben und unten) ist gültig',()=>{assert.deepEqual(pruefGeg(gegSchau()),[])});
+for(const[wer,aendere,meldung]of[
+ ['Bild außerhalb von img/gegenstaende',G=>{G.rolle.bild='img/fig/pip.webp'},'Gegenstand rolle: bild muss unter img/gegenstaende/ liegen'],
+ ['Schaubild ohne ansehen',G=>{delete G.rolle.ansehen},'Gegenstand rolle: schau nur mit ansehen'],
+ ['Schaubild ohne Bild',G=>{delete G.rolle.schau.bild},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen'],
+ ['Schaubild mit drei Zeilen oben',G=>{G.rolle.schau.oben=['a','b','c']},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen'],
+ ['Schaubild ohne Text unten',G=>{G.rolle.schau.unten=[]},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen'],
+ ['Schaubild mit zu langer Zeile',G=>{G.rolle.schau.unten=['x'.repeat(61)]},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen'],
+])test('prüfen: '+wer,()=>{const G=gegSchau();aendere(G);hat(pruefGeg(G),meldung)});
+test('Suchlauf: eine Nahansicht ist ein Raum wie jeder andere (betreten, Fund, zurück)',()=>{
+  const l=PRUEFUNG.loesbar(nahWelt(),KOMBI,START,z=>z.tasche.includes('zettel')&&z.raum==='a');assert.deepEqual([l.loesbar,l.nie],[true,[]]);
+});

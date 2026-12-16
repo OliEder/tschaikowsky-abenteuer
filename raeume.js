@@ -396,7 +396,8 @@ const RAEUME={
 
  theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,weiter:weiter('Ich glaube, es geht vor dem Theater weiter.','Lass uns vor das Theater gehen und uns dort noch einmal genau umsehen.'),massstab:0.95,snow:18,
   weg:[[10,90],[80,90],[150,90]],
-  eingaenge:{strasse:[37,90],tuer:[136,90]}, // vor der Treppe und rechts der Tür, nicht vor Tür und Straße
+  bilder:[{wenn:['plakat_ab'],bild:'img/szenen/aussen-theater-ohne-plakat.jpg'},{wenn:['blatt2_suche'],bild:'img/szenen/aussen-theater-plakat-lose.jpg'}], // B11: das lose Plakat links, danach die leere Tafel
+  eingaenge:{strasse:[37,90],tuer:[136,90],plakat:[76,90]}, // vor der Treppe und rechts der Tür, nicht vor Tür und Straße; plakat: links neben der Tafel (Rückkehr aus der Nahansicht)
   orte:[
    {id:'plakat',art:'ansehen',x:150,y:55,cap:'Plakat',
     reaktionen:[{id:'mariinski',wissen:'mariinski',lines:[
@@ -407,15 +408,35 @@ const RAEUME={
    {id:'tuer',art:'ausgang',x:121,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['foyer','eingang'],fuehrt:'Foyer',flaeche:[[113,34,130,84]]},
    nuss(58,66,{art:'tipp',id:'tipp_fragen'},['E|Auf einer Stufe der Treppe steht ein winziger Nussknacker. Sein Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.','P|Gut zu wissen! Und jetzt weiter.']),
    /* Fläche: der Platz links mit der Straße zu den Kutschen und der Stadt im Hintergrund, bis an den linken und unteren Bildrand (vor der Treppe) */
-   /* Stück C von Blatt 2: hinter dem losen linken Plakat, für Titel und Komponist (Pips Frage, drei Möglichkeiten) */
-   {id:'plakat2',art:'raetsel',x:95,y:53,cap:'Loses Plakat',zeige:{wenn:['blatt2_suche']},flaeche:[[88,40,102,67]],gibt:'blatt2_c',
-    nachFund:[{hat:['blatt2_a'],ohne:['blatt2_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt2_b'],ohne:['blatt2_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt2_a','blatt2_b'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
-    raetsel:{choice:'Wie heißt das Ballett, und wer hat die Musik dazu geschrieben?',a:['Der Nussknacker, Musik von Tschaikowski','Schwanensee, Musik von Tschaikowski','Der Nussknacker, Musik von Mozart'],
-     why:'P|Schau noch einmal auf das große Plakat rechts. Da steht es!'},
-    nach:['P|Richtig! Und schau mal: Hinter dem Plakat steckt ein Notenstück!'],
-    hinweise:['P|Das linke Plakat hängt ein bisschen schief.','P|Hinter einem losen Plakat kann sich etwas verstecken.','P|Lies das große Plakat rechts. Dann weißt du die Antwort auf meine Frage am linken Plakat.']},
+   /* Stück C von Blatt 2 (B11): Das linke Plakat hängt lose (abstehende Ecke im Raumbild ab blatt2_suche). Antippen öffnet die Nahansicht (Raum plakatwand);
+      dort rollt das Kind das Plakat ein, der Notenfetzen fällt heraus, Pip stellt seine Frage und gibt ihn her (plakat_frage). Danach ist die Tafel leer. */
+   {id:'plakat_lose',art:'ausgang',x:95,y:53,cap:'Plakat mit loser Ecke',darstellung:'platz',fuehrt:'Plakattafel',zeige:{wenn:['blatt2_suche'],nicht:['plakat_frage']},flaeche:[[88,40,102,67]],ziel:['plakatwand','nah'],
+    hinweise:['P|Das linke Plakat hängt ein bisschen schief.','P|An dem Plakat links steht unten eine Ecke ab.','P|Sieh dir das linke Plakat einmal ganz aus der Nähe an.']},
+   {id:'tafel',art:'ansehen',x:95,y:53,cap:'Leere Plakattafel',zeige:{wenn:['plakat_frage']},flaeche:[[88,40,102,67]],
+    reaktionen:[{id:'leer',lines:['E|Die Tafel ist leer. Das Plakat steckt eingerollt in deiner Tasche.']}],
+    sonst:[['E|Am leeren Brett kleben noch Reste vom Kleister.'],['P|Ob hier bald ein neues Plakat hängt?']]},
    {id:'strasse',art:'ausgang',x:22,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[0,60,33,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Das Theater ist groß, aber die Stadt ist noch größer.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links auf die Straße, dann öffnet sich der Stadtplan.']}]},
+
+ /* Nahansicht der Plakattafel vor dem Theater (B11). nah:true: ein Raum ohne Figuren und ohne Laufen, die Ansicht zeigt nur das Bild und die Orte; der Ausgang
+    führt zurück. Bild 1280×714: das Papier liegt bei x 440 bis 839, y 146 bis 656, die abstehende Ecke unten rechts. */
+ plakatwand:{nah:true,titel:'An der Plakattafel',bild:'img/szenen/plakatwand.jpg',bilder:[{wenn:['plakat_ab'],bild:'img/szenen/plakatwand-leer.jpg'}],fertig:false,snow:18,
+  weiter:weiter('Ich glaube, es geht vor dem Theater weiter, an der Plakattafel.','Lass uns vor das Theater gehen und die Plakattafel links noch einmal aus der Nähe ansehen.'),
+  weg:[[70,96],[90,96]],
+  eingaenge:{nah:[80,96]},
+  orte:[
+   {id:'zurueck',art:'ausgang',x:16,y:80,cap:'Zurück auf den Platz',darstellung:'platz',fuehrt:'Theaterplatz',flaeche:[[0,0,34,100]],ziel:['theater_aussen','plakat']},
+   {id:'plakat',art:'gegenstand',x:98,y:82,cap:'Loses Plakat',zeige:{nicht:['plakat_ab']},flaeche:[[53,21,107,92]],gibt:'plakat',flagge:'plakat_ab',folgt:'fetzen',
+    lines:['E|Du rollst das Plakat vorsichtig ein und steckst es in deine Tasche. Da flattert ein Fetzen Papier heraus!','P|Hab ihn! Moment, was stand da? „Vom Komponisten von Schwanensee und Dornröschen“ … Hm.'],
+    hinweise:['P|Sieh mal, unten rechts!','P|Die Ecke steht ab. Das Plakat hält kaum noch.','P|Mit leeren Händen kannst du es einrollen und mitnehmen.']},
+   /* Pips Frage (Entwurf, 16.12.2026): Er hat das Plakat gelesen und grübelt. Die drei Ballette Tschaikowskis nennt das Plakat (GEGENSTAENDE.plakat.schau), das vierte
+      ist von Léo Delibes. Ohne Scheitern: Bei einer falschen Antwort schaut Pip noch einmal aufs Plakat (why). */
+   {id:'fetzen',art:'raetsel',x:80,y:86,cap:'Pip mit dem Notenfetzen',zeige:{wenn:['plakat_ab']},flaeche:[[60,76,100,96]],gibt:'blatt2_c',flagge:'plakat_frage',folgt:'zurueck',
+    nachFund:[{hat:['blatt2_a'],ohne:['blatt2_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt2_b'],ohne:['blatt2_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt2_a','blatt2_b'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{choice:'Pip grübelt: Welches dieser Ballette war gleich noch einmal nicht von Tschaikowski?',a:['Coppélia','Schwanensee','Dornröschen','Der Nussknacker'],wissen:'delibes',
+     why:'P|Moment, auf dem Plakat steht es doch: vom Komponisten von Schwanensee und Dornröschen. Und der Nussknacker ist sein neues Ballett!'},
+    nach:['P|Genau, „Coppélia“! Das hat der Franzose Léo Delibes geschrieben. In Sankt Petersburg wurde es auch getanzt, darum bringe ich es immer durcheinander.','P|Ach ja, dein Notenfetzen! Hier, bitte.'],
+    hinweise:['P|Was stand noch gleich auf dem Plakat?','P|Sieh dir das Plakat in deiner Tasche noch einmal an.','P|Drei der Ballette nennt das Plakat selbst. Auch Tschaikowski und der Buchhändler haben von ihnen erzählt.']}]},
 
  buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Buchladen weiter, draußen vor der Tür.','Lass uns vor den Buchladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.05,snow:18,
   weg:[[10,92],[80,92],[150,92]],
@@ -757,7 +778,11 @@ const GEGENSTAENDE={
  blatt_b:{name:'Halbes Notenblatt aus dem Büro',e:'📃',ansehen:['E|Ein halbes Notenblatt aus dem Büro. Vorn steht ein geschwungener Schlüssel, daneben eine Drei über einer Vier.']},
  blatt2_a:{name:'Notenstück aus dem Buch',e:'📄',ansehen:['E|Das Lesezeichen aus dem Buch: Vorn steht ein geschwungener Schlüssel, daneben eine Vier über einer Vier.']},
  blatt2_b:{name:'Notenstück aus dem Album',e:'📃',ansehen:['E|Ein Notenstück aus dem Fotoalbum. An beiden Seiten ist es abgerissen.']},
- blatt2_c:{name:'Notenstück hinter dem Plakat',e:'📄',ansehen:['E|Ein Notenstück hinter dem Plakat. Ein paar Noten, dann ein dicker Doppelstrich.']},
+ blatt2_c:{name:'Notenfetzen aus dem Plakat',e:'📄',ansehen:['E|Der Notenfetzen, der aus dem Plakat gefallen ist. Ein paar Noten, dann ein dicker Doppelstrich.']},
+ /* B11: das eingerollte Plakat. bild: das Zeichen in der Tasche; schau: das flache Plakat zum Ansehen, in dessen leere Bänder oben und unten die Ansicht den Text setzt
+    (Uraufführung am 18. Dezember 1892 nach heutigem Kalender im Mariinski-Theater; die Zeile zum Komponisten ist ein erfundener Werbesatz, Belege in docs/arbeit/kern.md) */
+ plakat:{name:'Plakat',e:'📜',bild:'img/gegenstaende/plakat-rolle.webp',ansehen:['E|Ein Theaterplakat mit einer Tänzerin auf den Zehenspitzen. Es kündigt das neue Ballett an.','P|Heb es gut auf! Vielleicht will es jemand wieder aufhängen.'],
+  schau:{bild:'img/gegenstaende/plakat.jpg',oben:['Der Nussknacker','Ballett in zwei Akten'],unten:['Musik vom Komponisten von „Schwanensee“ und „Dornröschen“','Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892']}},
  requisiten:{name:'Requisiten',e:'🍭',ansehen:['E|Zuckerstangen aus Holz und Bonbons aus Papier, bunt bemalt.','P|Sehen fast echt aus. Aber nur fast!']},
  blatt3_a:{name:'Notenstück aus der Mappe',e:'📄',ansehen:['E|Ein Notenstück aus der Mappe des Dirigenten. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.']},
  blatt3_b:{name:'Notenstück aus der Bonbontüte',e:'📃',ansehen:['E|Ein Notenstück, gefaltet wie eine Bonbontüte. Es riecht nach Zucker.']},
@@ -804,6 +829,7 @@ const LEER={
   ['P|Hier klingt sogar die Stille ein bisschen nach Musik.']],
  buchladen:[['E|Irgendwo raschelt eine Buchseite.'],['P|So viele Bücher! Eins davon würde ich gern anknabbern.'],['E|Staub tanzt im Licht der Lampe.'],
   ['P|Ich dachte kurz, da sitzt eine Katze. Zum Glück war es nur ein Schatten!']],
+ plakatwand:[['E|An der Hauswand glitzert der Reif.'],['P|Die Laterne ist schön warm. Hier bleibe ich stehen.'],['E|Der geschnitzte Rahmen trägt eine kleine Haube aus Schnee.'],['E|Die Bretter der Wand sind blassgrün gestrichen.']],
  theater_aussen:[['E|Die Laternen werfen gelbes Licht auf den Schnee.'],['P|Brr, ist das kalt! Meine Pfoten frieren.'],['E|Eine Kutsche rattert über das Pflaster.'],
   ['P|Ich baue mir eine Schneemaus. Na ja, eine sehr kleine.']],
  ballettsaal:[['E|Die Papierschneeflocken drehen sich leise an ihren Fäden.'],['P|Im Spiegel sehe ich zwei Pips. Einer reicht eigentlich!'],['E|Es riecht nach Kolophonium, dem Harz für die Schuhsohlen.'],
@@ -884,6 +910,7 @@ const KATALOG={
   lebenslauf:{text:'Pjotr Iljitsch Tschaikowski (im Deutschen oft Peter) wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.'},
   hoffmann:{text:'Das Märchen „Nussknacker und Mausekönig“ schrieb E. T. A. Hoffmann im Jahr 1816.'},
   ballett:{text:'Das Ballett Der Nussknacker erzählt Hoffmanns Märchen so, wie der Franzose Alexandre Dumas es nacherzählt hat.'},
+  delibes:{zusatz:true,text:'„Coppélia“ ist ein Ballett des französischen Komponisten Léo Delibes. In Sankt Petersburg wurde es seit 1884 getanzt. Tschaikowski schätzte die Ballettmusik von Delibes sehr: Über dessen Ballett „Sylvia“ schrieb er 1877 begeistert an einen Freund.'},
   mariinski:{text:'Das Mariinski-Theater in Sankt Petersburg wurde 1860 eröffnet. Dort wird der Nussknacker zum ersten Mal aufgeführt, ein Ballett in zwei Akten mit Musik von Tschaikowski. Ein Ballett ist eine Geschichte, die getanzt wird, zur Musik eines Orchesters.'},
   auftrag:{text:'Der Leiter der kaiserlichen Theater in Sankt Petersburg bat Tschaikowski um das Ballett Der Nussknacker. 1891 begann Tschaikowski mit der Musik. Das Ballett wird im Mariinski-Theater aufgeführt.'},
   garderobe:{text:'Im Theater geben die Gäste ihre Mäntel an der Garderobe ab. So müssen sie die dicken Wintersachen nicht mit auf ihren Platz nehmen.',zusatz:true},
@@ -951,7 +978,7 @@ const KARTE={
   ['markt','suesswaren',[[40,63],[53,56],[65,51],[76,55]]],['suesswaren','theater',[[90,55],[95,55],[104,50],[106,43],[115,36]]],
   ['suesswaren','buehnenbau',[[90,47],[96,40],[99,33]]],
   ['markt','hafen',[[36,62],[44,52],[50,42],[50,35]]],['theater','instrumentenbauer',[[128,40],[124,47],[125,52]]],['buehnenbau','theater',[[104,31],[110,34],[116,36]]]],
- raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',foyer:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen',
+ raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',plakatwand:'theater',foyer:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen',
   ballettsaal:'theater',zuschauerraum:'theater',orchestergraben:'theater',suesswaren_aussen:'suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'buehnenbau',buehnenbau:'buehnenbau'}
 };
 
@@ -963,7 +990,7 @@ const ZIEL=z=>['b1','b2','b3','b4'].every(b=>z.blaetter.includes(b)); // Akt 2: 
 /* Szene „Ende von Akt n“: titel und ausblick je Akt (der Ausblick verspricht nichts, was noch nicht freigegeben ist), BLAETTER_GESAMT für „zwei von acht Notenblättern“ */
 const BLAETTER_GESAMT=8;
 const AKTE=[
- {akt:1,titel:'Ankunft und Auftrag',raeume:['foyer','theater_aussen','markt','buero','arbeitszimmer','buchladen_aussen','buchladen'],ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
+ {akt:1,titel:'Ankunft und Auftrag',raeume:['foyer','theater_aussen','plakatwand','markt','buero','arbeitszimmer','buchladen_aussen','buchladen'],ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
  {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',raeume:['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'],ziel:ZIEL,freigegeben:true,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']}];
 /* Größe der Figuren gegen einen stehenden Erwachsenen (die Bilder in img/fig sind alle gleich hoch, die Menschen darauf nicht): der Pianist sitzt, die Kinder der
    Tanzgruppe sind so groß wie das Spielkind (1/1,22), am Kontrabass ragt die Schnecke über den Kopf des Bühnenbauers. Ohne Eintrag gilt 1. */

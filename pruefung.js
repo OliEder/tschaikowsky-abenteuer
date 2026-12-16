@@ -129,6 +129,11 @@ function pruefeRaum(rid,r){
   else{if(r.weg.length<2)fe('Laufbahn braucht mindestens 2 Punkte');
     r.weg.forEach((p,i)=>{if(!punkt(p))fe('weg-Punkt '+(i+1)+' muss [x,y] im Bereich sein')})}
   if(r.weiter!==undefined&&!(Array.isArray(r.weiter)&&r.weiter.length===3&&r.weiter.every(z=>typeof z==='string'&&/^P\|\S/.test(z))))fe('weiter braucht drei Zeilen von Pip'); // Weg-Hinweis zu diesem Raum (WELT.hinweis)
+  if(r.nah!==undefined){ // Nahansicht (B11): ein Raum ohne Figuren und ohne Laufen; die Ansicht zeigt Bild und Orte, ein Ausgang führt zurück in einen Raum
+    if(r.nah!==true)fe('nah muss true sein oder fehlen');
+    else if(Array.isArray(r.orte)){
+      if(!r.orte.some(o=>obj(o)&&o.art==='ausgang'&&paar(o.ziel)&&o.zeige===undefined&&o.braucht===undefined&&o.mit===undefined))fe('eine Nahansicht braucht einen Ausgang zurück, der immer offen ist');
+      for(const o of r.orte.filter(obj))if(o.figur!==undefined||o.art==='gespraech'||o.art==='figur'||o.art==='versteck')fe(o.id+': in einer Nahansicht steht keine Figur, kein Gespräch und kein Versteck')}}
   if(r.musik!==undefined&&!['orchester','klavier'].includes(r.musik))fe("musik muss 'orchester' oder 'klavier' sein");
   else if(Array.isArray(r.orte))for(const o of r.orte.filter(obj)){ // Orchester nur an Orchester-Orten; im Raum mit musik:'klavier' (Ballettsaal) nur das Klavier
     const om=t=>fe(o.id+': '+t),q=obj(o.raetsel)?o.raetsel:{},kn=obj(o.knoten)?Object.values(o.knoten).filter(obj):[];
@@ -308,6 +313,7 @@ function pruefeOrt(k,o){
   if(o.figurVorspiel!==undefined){ // B17: die Figur, die der Ort zeigt, solange im Raum jemand auf diesem Instrument vorspielt (Bild img/fig/<name>.webp); den Katalog prüft pruefeVerweise
     if(o.figur===undefined)fe('figurVorspiel nur mit figur');
     if(!(obj(o.figurVorspiel)&&Object.keys(o.figurVorspiel).length&&Object.values(o.figurVorspiel).every(n=>text(n)&&FIGURNAME.test(n))))fe('figurVorspiel muss je Instrument den Namen einer Figur nennen')}
+  if(o.folgt!==undefined&&!(text(o.folgt)&&(o.art==='gegenstand'||(o.art==='raetsel'&&obj(o.raetsel)&&['code','choice','hear'].some(a=>o.raetsel[a]!==undefined)))))fe('folgt nennt einen Ort und steht nur an einem Gegenstand oder einem Rätsel mit code, choice oder hear'); // den Ort löst die Ansicht gleich nach dem Fund oder der Lösung aus (WELT.ausloesen, WELT.geloest); dass es ihn gibt, prüft pruefeVerweise
   if(o.hoehe!==undefined){
     if(o.figur===undefined)fe('hoehe nur mit figur');
     if(!(Number.isFinite(o.hoehe)&&o.hoehe>0&&o.hoehe<=HOEHE))fe('hoehe muss eine Zahl über 0 bis '+HOEHE+' sein')}
@@ -516,6 +522,7 @@ function pruefeVerweise(R,K,extra={}){
       if(i.gross===true){if(!orte.some(([,o])=>o.spielbar===id&&obj(o.zeige)&&liste(o.zeige.wenn).includes('instrument:'+id)))f.push('Katalog: Instrument '+id+': ein großes Instrument braucht einen Spielort (spielbar '+id+', zeige wenn instrument:'+id+')')}
       else if(G&&!(hat(G,id)&&obj(G[id])&&G[id].instrument===id))f.push('Katalog: Instrument '+id+': ein kleines Instrument braucht den Gegenstand '+id+' mit instrument '+id+' (Tasche)')}
     if(G)for(const[id,g]of Object.entries(G))if(obj(g)&&g.instrument!==undefined&&!(g.instrument===id&&frei(id)&&frei(id).gross!==true))f.push('Gegenstand '+id+': instrument muss das kleine Instrument '+id+' des Katalogs sein')}
+  for(const[rid,o,k]of orte)if(text(o.folgt)&&(o.folgt===o.id||!orte.some(([r2,v])=>r2===rid&&v.id===o.folgt)))f.push(k+': folgt nennt keinen anderen Ort des Raums: '+o.folgt);
   if(KAT)for(const[rid,o,k]of orte)if(obj(o.figurVorspiel))for(const id of Object.keys(o.figurVorspiel)){ // B17: das Instrument gibt es, und im selben Raum spielt jemand darauf vor (Knoten oder Paar)
     if(!(hat(instr,id)&&obj(instr[id])&&instr[id].art==='melodie'))f.push(k+': figurVorspiel: '+id+' ist kein Melodieinstrument im Katalog');
     else if(!orte.some(([r2,v])=>r2===rid&&[...knoten(v).map(([,n])=>n.vorspiel),...(obj(v.raetsel)?liste(v.raetsel.paare).filter(obj).map(p=>p.vorspiel):[])].some(x=>obj(x)&&x.instrument===id)))f.push(k+': figurVorspiel: im Raum '+rid+' spielt niemand '+id+' vor')}
@@ -755,6 +762,12 @@ function pruefeGegenstaende(G,K){
       if(!(Array.isArray(g.ansehen)&&g.ansehen.length>=1&&g.ansehen.length<=2))fe('ansehen braucht ein bis zwei Zeilen');
       else{zeilen(g.ansehen,fe);for(const z of g.ansehen)if(typeof z==='string'&&ZEILE.test(z)&&!/^[EP]\|/.test(z))fe('ansehen spricht nur Erzählerin oder Pip: '+z)}}
     else if(stuecke.has(id))fe('ein Stück oder Blatt braucht ansehen');
+    const imOrdner=b=>text(b)&&/^img\/gegenstaende\/[a-z0-9-]+\.(webp|jpg|png)$/.test(b);
+    if(g.bild!==undefined&&!imOrdner(g.bild))fe('bild muss unter img/gegenstaende/ liegen'); // das Zeichen in der Tasche (sonst e)
+    if(g.schau!==undefined){ // großes Bild zum Ansehen mit gesetztem Text in den Bändern oben und unten (das Plakat, B11)
+      const band=l=>Array.isArray(l)&&l.length>=1&&l.length<=2&&l.every(t=>text(t)&&t.length<=60);
+      if(g.ansehen===undefined)fe('schau nur mit ansehen');
+      if(!(obj(g.schau)&&imOrdner(g.schau.bild)&&band(g.schau.oben)&&band(g.schau.unten)))fe('schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen (höchstens 60 Zeichen)')}
     if(g.summen!==undefined){
       if(!ganz.has(id))fe('summen nur an einem ganzen Blatt');
       if(!obj(g.summen))fe('summen muss ein Objekt mit wenn und nicht sein');

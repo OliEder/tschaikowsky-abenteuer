@@ -1931,3 +1931,32 @@ test('figurBild (B17): beim Vorspielen auf einem Instrument zeigt der Ort seine 
   assert.equal(WELT.figurBild(o,{instrument:'floete',melodie:'walzer'}),'buehnenbauer','ein anderes Instrument: die gewöhnliche Figur');
   assert.equal(WELT.figurBild({id:'x',figur:'tsch'},{instrument:'kontrabass'}),'tsch');assert.equal(WELT.figurBild({id:'x'}),null);
 });
+
+/* ---- K33d (B11): folgt am Gegenstand, Stadtplan in der Nahansicht, alte Stände am losen Plakat ---- */
+const nahR=()=>({a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[{id:'lupe',art:'ausgang',x:50,y:20,cap:'Näher',ziel:['n','nah']},{id:'stadt',art:'ausgang',x:90,y:50,cap:'Stadt',ziel:'karte'}]},
+  n:{nah:true,titel:'Nah',bild:'n.jpg',weg:[[70,96],[90,96]],eingaenge:{nah:[80,96]},orte:[
+    {id:'zettel',art:'gegenstand',x:80,y:50,cap:'Zettel',gibt:'zettel',folgt:'bild',lines:['E|Ein Zettel.']},{id:'bild',art:'ansehen',x:120,y:50,cap:'Bild',lines:['E|Ein Bild.']},
+    {id:'zurueck',art:'ausgang',x:10,y:50,cap:'Zurück',ziel:['a','start']}]}});
+test('folgt (B11): der Fund eines Gegenstands nennt den Ort, den die Ansicht gleich danach auslöst; beim zweiten Antippen (leer) nicht mehr, ohne folgt nie',()=>{
+  const R=nahR(),z=WELT.neu(R,START_A);WELT.ausloesen(z,R,'lupe');assert.equal(z.raum,'n');
+  assert.deepEqual(WELT.ausloesen(z,R,'zettel'),{art:'gegenstand',gibt:'zettel',blatt:null,lines:['E|Ein Zettel.'],folgt:'bild'});
+  assert.deepEqual(WELT.ausloesen(z,R,'zettel'),{art:'leer'});
+  const S=nahR();delete S.n.orte[0].folgt;const y=WELT.neu(S,START_A);y.raum='n';assert.equal('folgt' in WELT.ausloesen(y,S,'zettel'),false);
+  const T=nahR();T.n.orte[1]={id:'bild',art:'raetsel',x:120,y:50,cap:'Schloss',raetsel:{code:'?',ans:'1234'},folgt:'zurueck',nach:['E|Klick.']};const x=WELT.neu(T,START_A);x.raum='n';
+  assert.equal(WELT.geloest(x,T,'bild').folgt,'zurueck','auch die Lösung eines Rätsels nennt den Ort danach');assert.equal('folgt' in WELT.geloest(x,T,'bild'),false,'ein gelöstes Rätsel löst nichts mehr aus');
+});
+test('karteHier (B11): in einer Nahansicht führt der Stadtplan zum Ausgang zurück; draußen zum Kartenausgang, in einem gewöhnlichen Raum ohne Kartenausgang zu nichts',()=>{
+  const R=nahR(),z=WELT.neu(R,START_A);assert.equal(WELT.karteHier(R,z).id,'stadt');
+  z.raum='n';assert.equal(WELT.karteHier(R,z).id,'zurueck');
+  delete R.n.nah;assert.equal(WELT.karteHier(R,z),null);
+});
+test('migriere (B11): die beantwortete alte Frage am losen Plakat wird zum neuen Ablauf (Plakat in der Tasche, Merker, Orte erledigt), genau einmal; andere Stände bleiben',()=>{
+  const alt={raum:'theater_aussen',pos:[37,90],tasche:['karte','blatt2_c'],hand:null,blaetter:[],flaggen:{pip_da:true,zehn_uhr:true,blatt2_suche:true},erledigt:{'theater_aussen.plakat2':true,'markt.stand':true},stufe:{}};
+  const m=WELT.migriere(alt);
+  assert.deepEqual(m.tasche,['karte','blatt2_c','plakat']);assert.deepEqual([m.flaggen.plakat_ab,m.flaggen.plakat_frage],[true,true]);
+  assert.deepEqual(Object.keys(m.erledigt).sort(),['markt.stand','plakatwand.fetzen','plakatwand.plakat']);
+  assert.deepEqual(alt.tasche,['karte','blatt2_c'],'der alte Stand bleibt');assert.deepEqual(WELT.migriere(m),m,'ein zweites Laden ändert nichts');
+  const neu={...alt,tasche:['karte'],erledigt:{'theater_aussen.plakat_lose':true}};const n=WELT.migriere(neu);
+  assert.ok(!n.flaggen.plakat_ab&&!n.tasche.includes('plakat')&&n.erledigt['theater_aussen.plakat_lose']);
+  const hat={...alt,tasche:['karte','plakat','blatt2_c']};assert.equal(WELT.migriere(hat).tasche.filter(g=>g==='plakat').length,1,'kein zweites Plakat');
+});

@@ -43,6 +43,12 @@ Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K33d (B11)** Das lose Plakat (Entwurf „Befunde nach Version 15“): Vor dem Theater zeigt das Raumbild ab `blatt2_suche` die lose Ecke und nach dem Abnehmen
+  die leere Tafel (`bilder`). `theater_aussen.plakat_lose` (Ausgang) führt in die **Nahansicht**, einen eigenen kleinen Raum `plakatwand` mit `nah:true`. Dort:
+  `plakat` (Gegenstand, mit leerer Hand: gibt `plakat`, setzt `plakat_ab`, `folgt:'fetzen'`), dann `fetzen` (Pips Frage als `choice`, gibt `blatt2_c`, setzt
+  `plakat_frage`, Wissen `delibes`, `folgt:'zurueck'`), `zurueck` (Ausgang auf den Platz, Eingang `plakat`). Danach steht vor dem Theater `tafel` (Ansehen, leer).
+  Gegenstand `plakat` mit `bild` (Rolle) und `schau` (flaches Plakat mit gesetztem Text). `migriere` Regel 6 für Stände mit der alten Frage (`theater_aussen.plakat2`).
+  Suchlauf 9738 Zustände (vorher 8770: drei Schritte statt einem), keine Sackgasse. Schnittstelle unten („K33d, für die Ansicht“), Belege unter „Notizen“.
 - **K34** Kleine Wünsche der Darstellung (aus A24): Im Ballettsaal stehen Warja, Kolja, Sonja jetzt rechts der Bank vor dem Spiegel (x 74, 94, 114), keine Figur steht
   mehr vor einem Anker (Test über alle Räume). `vorspiel.tempo` (Millisekunden je Einheit, 60 bis 400; Vorgabe `WELT.VORSPIEL_TEMPO` 180, `WELT.vorspielTempo(v)`),
   der Schneeflockenwalzer 125. `FIGUREN` (Größe je Figurenbild gegen einen stehenden Erwachsenen). **B17:** `figurVorspiel` am Ort und `WELT.figurBild(o,v)`.
@@ -188,6 +194,21 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   Zuschauerraum: `zuschauerraum-probe.jpg` mit `buehnenbild_steht` bis `akt2_ende`.
 - Übergang in Akt 2 jetzt an der blau-goldenen Tür (`foyer.zuschauerraum`, `akt_ende:1`); die Rundbogentür `foyer.ballettsaal` öffnet mit `auftrag2`.
 - Eine Melodie mit `vorlaeufig:true` hat noch keine Noten und Klänge (derzeit keine; der Schneeflockenwalzer hat seit dem Nachtrag K30 Noten).
+
+**K33d, für die Ansicht (B11, das lose Plakat; betrifft auch `tests/e2e/akt1.spec.js`: der Weg zu Stück C von Blatt 2 hat sich geändert):**
+- **Nahansicht:** `RAEUME[raum].nah===true` (heute nur `plakatwand`) ist ein Raum wie jeder andere (Raumbild über `WELT.raumBild`, Orte, Flächen, `ausloesen`,
+  Pip-Knopf, Leerklicks), aber **ohne Figuren und ohne Laufen**: Kind und Pip nicht zeichnen, ein Tipp löst den Ort sofort aus, kein Maßstab (`massstab` fehlt).
+  Betreten und Verlassen sind gewöhnliche Ausgänge (`theater_aussen.plakat_lose` hinein, `plakatwand.zurueck` hinaus zum Eingang `plakat`); die Ansicht darf das als
+  Heranholen statt als Raumwechsel zeigen (erkennbar an `RAEUME[r.raum].nah`). `WELT.karteHier` liefert in einer Nahansicht deren Ausgang (der Stadtplan führt erst zurück).
+- **Ablauf:** Tipp auf `plakat` mit leerer Hand: `{art:'gegenstand',gibt:'plakat',lines,folgt:'fetzen'}` (mit einem Gegenstand in der Hand wie überall `passt_nicht`).
+  **`folgt`** (neu, an Gegenständen und an Rätseln mit `choice`, `code`, `hear`; bei Rätseln im Ergebnis von `WELT.geloest`): Nach den Zeilen löst die Ansicht den
+  genannten Ort desselben Raums aus, als hätte das Kind ihn angetippt (wie die Kette bei `eintritt`). Hier: nach dem Einrollen Pips Frage (`fetzen`, Rätsel `choice`
+  mit vier Antworten, die richtige zuerst in den Daten, `why` bei einer falschen), nach der Lösung `folgt:'zurueck'`, also zurück auf den Platz. Ohne `folgt` in der
+  Ansicht bleibt alles spielbar (das Kind tippt den Ort selbst an). Raumbild danach neu fragen: Tafel leer (`plakatwand-leer.jpg`, `aussen-theater-ohne-plakat.jpg`).
+- **Plakat ansehen:** `WELT.gegenstand(...,'plakat')` trägt zusätzlich `schau:{bild,oben:[…],unten:[…]}`: das flache Plakat (`img/gegenstaende/plakat.jpg`, 720×922) groß zeigen
+  und die Zeilen in das leere Band oben (y 0 bis etwa 80 von 922) und unten (ab etwa 842) setzen, die erste Zeile jeweils größer. `taschenInhalt` liefert `bild`
+  (`img/gegenstaende/plakat-rolle.webp`) für das Zeichen in der Tasche; andere Gegenstände haben weiter nur `e`.
+- **Laden:** wie bisher `WELT.migriere(z,KATALOG)`; Stände mit der alten Frage bekommen das Plakat und die neuen Merker (kein zweites Stück C).
 
 **K34, für die Ansicht (ersetzt `VORSPIEL_MS` und `FIGUR_FAKTOR` in `ansicht.js`):**
 - **Tempo eines Vorspiels:** `WELT.vorspielTempo(v)` liefert die Millisekunden je Einheit der Katalognoten (`v.tempo`, sonst 180); `v` ist das `vorspiel` aus
@@ -442,6 +463,24 @@ zwei Takte: genug für ein Blatt aus zwei Stücken, für drei oder vier Stücke 
 **Auftraggeber (Integration Z):** `strang/kern` mit `strang/ansicht` (A13) zusammenführen; Sprecher G, H, Z, W, N, S in `FIG` (`app.js`) und `WHO` (`data.js`) eintragen (B und D stehen dort seit Version 13); `?v=` von `welt.js` und `raeume.js` in `index.html` hochzählen; `npm run paket` (`paket.json` und `sw.js` nicht von Hand mischen); danach `npm run pruefe:paket` und `npm run test:e2e`.
 
 ## Notizen
+- K33d, Belege (abgerufen 16.12.2026):
+  - „Coppélia“ in Sankt Petersburg vor Dezember 1892: The Marius Petipa Society, https://petipasociety.com/coppelia/ : Petipas Fassung hatte am 7. Dezember 1884
+    (25. November nach altem Kalender) im Kaiserlichen Bolschoi-Kamenny-Theater Premiere, zur Benefizvorstellung von Warwara Nikitina (Swanilda), mit Pawel Gerdt
+    und Timofei Stukolkin; 1894 wurde sie an den Kaiserlichen Theatern wieder aufgenommen. Dasselbe Datum und Haus nennt das Mariinski-Theater,
+    https://www.mariinsky.ru/en/news1/2024/july/10 . Uraufführung in Paris am 25. Mai 1870, Petipas Fassung 1884: https://en.wikipedia.org/wiki/Coppélia .
+    **Nicht belegt** ist, dass das Stück zwischen 1886 und 1892 im Mariinski-Theater selbst lief (das Ballett zog erst 1886 dorthin). Pip sagt darum nur
+    „In Sankt Petersburg wurde es auch getanzt“, nicht „hier im Theater“ und nicht „so oft gehört“; das Zusatzwissen sagt „seit 1884“.
+  - Tschaikowski und Delibes: Tchaikovsky Research, https://en.tchaikovsky-research.net/pages/Delibes : Brief 681 an Sergei Tanejew vom 7./19. Dezember 1877 über
+    „Sylvia“ („What charm, what gracefulness, what melodic, rhythmic, and harmonic richness!“; hätte er die Musik früher gekannt, hätte er den Schwanensee nicht
+    geschrieben); Brief 724 vom 11./23. Januar 1878: „I don't know Coppélia“; Brief 4298 von 1891: Delibes sei sein Liebling unter den französischen Komponisten.
+    Im Spiel darum nur: Er schätzte die Ballettmusik von Delibes und schrieb 1877 begeistert über „Sylvia“ an einen Freund. Keine Aussage, er habe „Coppélia“ gespielt.
+  - Text des Plakats: Titel und „Ballett in zwei Akten“ wie am großen Plakat (Wissen `mariinski`); Mariinski-Theater, 18. Dezember 1892 (heutiger Kalender, wie im
+    ganzen Spiel; nach altem Kalender der 6. Dezember, `STATUS.md`). Die Zeile „Musik vom Komponisten von Schwanensee und Dornröschen“ ist ein erfundener Werbesatz
+    (Schwanensee 1877 in Moskau, Dornröschen 1890 im Mariinski-Theater), kein Zitat eines echten Plakats.
+- K33d, Entscheidungen im Ablauf (dem Auftraggeber vorzulegen): (1) Reihenfolge wie im Entwurf: erst einrollen, dann fällt der Fetzen, Pip hebt ihn auf, liest das
+  Plakat und fragt; **er gibt den Fetzen erst nach der Antwort her** (die Frage ist also kein Tor vor dem Einrollen, aber auch nicht zu überspringen; ohne Scheitern).
+  (2) Die Nahansicht ist ein eigener Raum mit `nah:true`, keine neue Datenform am Ort: Die Ansicht zeichnet ihn mit allem, was sie hat, und lässt nur die Figuren weg.
+  (3) Verlässt das Kind die Nahansicht zwischen Einrollen und Antwort, bleibt der Weg hinein offen, bis Pip den Fetzen hergegeben hat.
 - K28, Belege (nachgetragen in K29):
   - Ouvertüre ohne Celli und Kontrabässe: IMSLP 263374 (PMLP03607), „The Nutcracker Suite, Op. 71a“, LilyPond-Satz von 2016 (`klangbibliothek/IMSLP263374-PMLP03607-The_Nutcracker_Suite.pdf`
     im Hauptordner). PDF-Seite 1, „I. Overture miniature“: Besetzung Flute I und II, Piccolo, Oboe I und II, Clarinet I und II in B, Bassoon I und II, Horn I und II in F,
