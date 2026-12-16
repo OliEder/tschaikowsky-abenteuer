@@ -57,14 +57,14 @@ test('unbekanntes Feld, unbekannte Ort-Art, unbekannter Export und neues Spreche
   r0.orte[0].glitzer={farbe:'gold'};
   r0.orte.push({id:'zauberstab',art:'zauber',x:10,y:10,cap:'Zauberstab',lines:['P|Ein Satz an einem neuen Ort.']});
   r1.orte[0].neueZeilen=['E|Ein Satz in einem neuen Feld.'];
-  r1.orte[0].lines=[...(Array.isArray(r1.orte[0].lines)?r1.orte[0].lines:[]),'Z|Ein neuer Sprecher.'];
+  r1.orte[0].lines=[...(Array.isArray(r1.orte[0].lines)?r1.orte[0].lines:[]),'XQ|Ein neuer Sprecher.'];
   const e=lauf({daten:{...DATEN,RAEUME:R,NEU:{saetze:['T|Ein Satz aus einem neuen Export.']}},welt:WELT});
   const rest=e.md.slice(e.md.indexOf('## Noch nicht beschrieben'));
   for(const s of['glitzer','zauber','neueZeilen','NEU'])assert.ok(rest.includes(s),s);
   for(const s of['Ein Satz an einem neuen Ort.','Ein Satz in einem neuen Feld.','Ein Satz aus einem neuen Export.','Ein neuer Sprecher.'])assert.ok(e.md.includes(s),s);
   assert.equal(e.zahlen.stellenDrehbuch,e.zahlen.stellenDaten,'auch die neuen Zeilen zählen');
   assert.ok(e.zahlen.ohneBeschreibung>=e.zahlen.ohneBeschreibung&&e.zahlen.ohneBeschreibung>E.zahlen.ohneBeschreibung);
-  for(const w of[/glitzer/,/zauber/,/neueZeilen/,/NEU/,/Sprecherkürzel „Z“/])assert.ok(e.warnungen.some(x=>w.test(x)),String(w));
+  for(const w of[/glitzer/,/zauber/,/neueZeilen/,/NEU/,/Sprecherkürzel „XQ“/])assert.ok(e.warnungen.some(x=>w.test(x)),String(w));
   assert.ok(e.warnungen.length>E.warnungen.length);
 });
 

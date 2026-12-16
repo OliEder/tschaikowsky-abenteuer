@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 1c76778 vom 2026-12-16
+Stand der Daten: Commit 1180cc6 vom 2026-12-16
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden von Akt 1
@@ -30,7 +30,7 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 
 - **Kennung:** Jede gesprochene Zeile hat eine feste Kennung aus Raum, Ort und Nummer, zum Beispiel `BUE-kalender-01`. Wer eine Zeile ändern lassen will, nennt die Kennung.
 - **Gespräche** stehen als Baum: Unter einem Abschnitt stehen die Zeilen der Figur, darunter die Antworten, die das Kind wählen kann („Das Kind: …“), und darunter, wie es weitergeht. Steht ein Abschnitt schon an anderer Stelle, heißt es „weiter bei …“.
-- **Bedingungen** stehen kursiv („Geht erst, wenn …“, „Nur zu sehen, solange …“). Ein Pfeil (→) nennt, was danach gilt: was ins Notizbuch kommt, welcher Gegenstand in die Tasche kommt, welches Merkzeichen gesetzt wird.
+- **Bedingungen** stehen kursiv („Geht erst, wenn …“, „Zu sehen, wenn …“). Ein Pfeil (→) nennt, was danach gilt: was ins Notizbuch kommt, welcher Gegenstand in die Tasche kommt, welches Merkzeichen gesetzt wird.
 - **Pips Hilfe:** Tippt das Kind auf Pip, hilft er beim ersten offenen Ort des Raums (Zusammensetzen geht vor) in bis zu drei Stufen, erst vage, dann deutlicher. Die nächste Stufe gibt es erst, wenn das Kind inzwischen etwas Neues getan hat; sonst kommt ein Satz aus „Pip wartet“. Selten führt Pip kurz in die Irre und gesteht es beim nächsten Mal.
 - **Erinnerung:** Manche Orte erinnern ans Notizbuch, solange das passende Rätsel noch offen ist (die ersten drei Male immer, danach manchmal).
 - **Randnotiz:** Angaben zur Darstellung (Figurengröße, große Tippflächen) sind nur technische Hinweise.
@@ -46,6 +46,12 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 | `K` | Mäusekönig | 0 |
 | `B` | Buchhändler | 12 |
 | `D` | Drehorgelspieler | 9 |
+| `G` | Dirigent | 0 |
+| `H` | Händlerin | 0 |
+| `Z` | Bühnenbauer | 0 |
+| `W` | Warja | 0 |
+| `N` | Kolja | 0 |
+| `S` | Sonja | 0 |
 
 <a id="raeume"></a>
 ## Räume
@@ -1028,7 +1034,7 @@ _Töne in deutscher Schreibweise mit Oktave (′ eingestrichen, ″ zweigestrich
 <a id="nb-instrumente"></a>
 ### Instrumente
 
-| Instrument | Familie | Text im Notizbuch | Wo |
+| Instrument | Art und Familie | Text im Notizbuch | Wo |
 | --- | --- | --- | --- |
 | **Triangel** | Schlagwerk | Die Triangel ist ein Stahlstab, der zu einem Dreieck gebogen ist. Man schlägt sie mit einem kleinen Metallstab an, dann klingt sie hell und lang. | [Versteckter Nussknacker (Foyer des Theaters)](#ort-foyer-nuss) |
 | **Tamburin** | Schlagwerk | Das Tamburin ist ein Rahmen mit einem Fell und kleinen Metallplättchen, den Schellen. Man schüttelt es oder schlägt mit der Hand darauf. | [Versteckter Nussknacker (Vor dem Buchladen)](#ort-buchladen_aussen-nuss) |
@@ -1093,11 +1099,11 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 Alle Stationen sind von Anfang an da. Draußen öffnet ein Ausgang zur Stadt (oder der Stadtplan in der Leiste) die Karte; ein Tipp auf eine Station fährt dorthin.
 
-| Station | Man kommt an | Wege nach |
-| --- | --- | --- |
-| **Weihnachtsmarkt** | [Weihnachtsmarkt](#raum-markt) | Mariinski-Theater, Buchladen |
-| **Mariinski-Theater** | [Vor dem Mariinski-Theater](#raum-theater_aussen) | Weihnachtsmarkt, Buchladen |
-| **Buchladen** | [Vor dem Buchladen](#raum-buchladen_aussen) | Weihnachtsmarkt, Mariinski-Theater |
+| Station | Man kommt an | Wege nach | Zu sehen |
+| --- | --- | --- | --- |
+| **Weihnachtsmarkt** | [Weihnachtsmarkt](#raum-markt) | Mariinski-Theater, Buchladen | von Anfang an |
+| **Mariinski-Theater** | [Vor dem Mariinski-Theater](#raum-theater_aussen) | Weihnachtsmarkt, Buchladen | von Anfang an |
+| **Buchladen** | [Vor dem Buchladen](#raum-buchladen_aussen) | Weihnachtsmarkt, Mariinski-Theater | von Anfang an |
 
 <a id="merkzeichen"></a>
 ## Merkzeichen
@@ -1274,6 +1280,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 49 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 1c76778 vom 2026-12-16
+Stand der Daten: Commit 1180cc6 vom 2026-12-16
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
