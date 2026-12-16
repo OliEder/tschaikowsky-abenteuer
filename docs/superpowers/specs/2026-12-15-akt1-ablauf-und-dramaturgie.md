@@ -141,7 +141,7 @@ Ein gefundener Nussknacker bleibt nicht am Fundort stehen und bekommt dort keine
 Die Seite „Fragen“ im Notizbuch war fast immer leer. Sie wird zum **Aufgabenbuch**: Es zeigt, was das Kind gerade vorhat und was es schon geschafft hat.
 - **Hauptaufgaben** in der Reihenfolge, in der das Kind von ihnen erfährt, je Blatt und Auftrag in Schritten (zum Beispiel „Finde die Stücke des zweiten Notenblatts (2 von 3)“, „Setze das Blatt zusammen“, „Zeig es Tschaikowski“, „Lege es auf das Notenpult und finde heraus, wie das Stück heißt“; in Akt 2 „Hilf dem Bühnenbauer, die Kulissen zu retten“). Erledigtes ist abgehakt und bleibt lesbar; Künftiges, von dem das Kind noch nichts weiß, steht nicht da. Die offenen Fragen von bisher („Wie heißt das Stück?“) sind Aufgaben wie alle anderen.
 - **Nebenaufgaben:** die gefundenen Nussknacker (als kleine Sammlung), die gesammelten Instrumente, die gehörten Stücke.
-- **Fortschritt:** Ob die Nebenaufgaben mit Zahlen („3 von 9“) oder nur als Gesamtfortschritt gezeigt werden, entscheidet der Auftraggeber noch. Die Regeln liefern beides (gefunden, vorhanden, Anteil), die Darstellung wählt.
+- **Fortschritt (entschieden am 16.12.2026):** Die Notenblätter mit Zahl („4 von 8“, als acht Felder, die sich füllen: Sie sind die Hauptgeschichte und dürfen bekannt sein). Die Nussknacker als Sammlung ohne Gesamtzahl. Ein Gesamtanteil in Prozent erst am Ende eines Akts. Die Regeln liefern alles (gefunden, vorhanden, Anteil).
 - Die Texte der Aufgaben stehen in den Daten (kurz, in der Du-Form, ohne Lösung), nicht in der Darstellung.
 
 ### Das lose Plakat (B11)
