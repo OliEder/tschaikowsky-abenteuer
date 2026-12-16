@@ -648,6 +648,7 @@ Selbst gerenderte Ausschnitte (15.12.2026), je Stück vier Fassungen: `orchester
 | Marsch (Nr. 2) | 1–16 | `marsch/marsch-{orchester,klavier,spieluhr,summen}-1-16.mp3` |
 | Blumenwalzer (Valse des fleurs) | 34–60 (Orchester, Klavier), 38–60 (Spieluhr, Summen: ab dem Einsatz der Melodie) | `walzer/walzer-orchester-34-60.mp3`, `walzer-klavier-34-60.mp3`, `walzer-spieluhr-38-60.mp3`, `walzer-summen-38-60.mp3` |
 | Tanz der Zuckerfee | 1–16 (Orchester, Klavier), 5–16 (Spieluhr, Summen) | `zuckerfee/zuckerfee-orchester-1-16.mp3`, `zuckerfee-klavier-1-16.mp3`, `zuckerfee-spieluhr-5-16.mp3`, `zuckerfee-summen-5-16.mp3` |
+| Ouverture miniature (für Akt 2) | 1–32 | `ouverture/ouverture-{orchester,klavier,summen,streicher}-1-32.mp3`; `streicher` ist die Ortsfassung „Probe der Streicher“. Vollständig maschinell aus der gesetzten Partitur abgeschrieben, alle Instrumente aus VSCO 2 CE (CC0) bzw. VocalSet (Summen). |
 
 Dazu `marsch/marsch-drehorgel-1-16.mp3` (Fassung `drehorgel` für die Drehorgel auf dem Weihnachtsmarkt: Querflöte, Klarinette und Fagott aus VSCO 2 CE (CC0), mechanisch gespielt, mit leichter Tonhöhenschwankung wie von einer Kurbel, fast ohne Hall) und `zeiten.json`: je Klangdatei die Einsatzzeit und Länge jeder Note der Katalogmelodie und aller Töne der Melodiestimme (Sekunden ab Dateibeginn), die Taktanfänge und das Tempo. Damit lässt die Ansicht im Notenbild eine Marke mitlaufen. Gemessene Abweichung der Einsätze: im Median unter 16 ms, höchstens 79 ms.
 
