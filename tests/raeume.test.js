@@ -1702,3 +1702,8 @@ test('Alte Stände am Ende von Akt 1 (Rundbogentür schon als Ansehen-Ort angeti
   assert.equal(WELT.ausloesen(m,RAEUME,'probensaal',null).akt_ende,1);
   const drin=WELT.migriere({...alt,flaggen:{...alt.flaggen,'gehoert:ouverture':true}});assert.equal(drin.erledigt['foyer.probensaal'],true,'wer schon im Probensaal war, behält den Stand');
 });
+test('ZIEL von Akt 2 braucht alle vier Blätter, ZIEL_AKT1 die ersten zwei',()=>{
+  const z=WELT.neu(RAEUME,START);
+  for(const[b,akt1,akt2]of[[['b1'],false,false],[['b1','b2'],true,false],[['b1','b2','b3'],true,false],[['b1','b2','b4'],true,false],[['b1','b2','b3','b4'],true,true]]){
+    z.blaetter=b;assert.equal(ZIEL_AKT1(z),akt1,b.join());assert.equal(ZIEL(z),akt2,b.join())}
+});
