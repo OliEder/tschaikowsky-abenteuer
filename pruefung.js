@@ -9,8 +9,10 @@ const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nuss
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen','reihenfolge','dirigieren','zuordnen']; // order: Texte in Reihenfolge (alte Reise), reihenfolge: Bildkarten (welt.js)
 const LEUCHTET=['pip','notizbuch','karte']; // Knöpfe, die ein Gesprächsknoten einmal aufleuchten lassen kann
-const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel','streicher','floeten','klarinette','floete-pizzicato','hafen']; // streicher: Probe der Streicher (Ouvertüre im Auftakt von Akt 2) // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
+const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel','streicher','floeten','klarinette','floete','floete-pizzicato','hafen']; // streicher: Probe der Streicher (Ouvertüre im Auftakt von Akt 2) // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
 const ORCHESTER_FASSUNGEN=['orchester','streicher','floeten']; // nur in Räumen mit musik:'orchester' (Orchestergraben, Zuschauerraum)
+/* Wo eine einzelne Figur spielt (Hören-Ort mit figur: Musiker, Matrose, Pianist), klingt nur ihr Instrument (Hörurteil des Auftraggebers 17.12.2026): eine Solofassung, nie Orchester, Streicher, Flötengruppe oder die Mischung floete-pizzicato */
+const SOLO_FASSUNGEN=['floete','klarinette','hafen','klavier','spieluhr','drehorgel','summen','celesta'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBDGHZWNSIRLMFCOJUY]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja;
 // Akt 3: I Iwanow, R Kaffeehauswirt, L Teedame, M Matrose, F Hafenarbeiter, C Instrumentenbauer, O Kaffeehausmusiker, J Schiffsjunge, U Wirtssohn, Y Tochter der Teedame; dann "|" und Text
@@ -496,6 +498,7 @@ function pruefeVerweise(R,K,extra={}){
     if(!KAT)f.push(k+': art hoeren, aber kein Katalog übergeben');
     else if(obj(KAT.melodien)&&text(o.melodie)&&!hat(KAT.melodien,o.melodie))f.push(k+': unbekannte Melodie '+o.melodie);
     else if(text(o.fassung)&&obj(KAT.melodien)){const m=KAT.melodien[o.melodie];
+      if(text(o.figur)&&!SOLO_FASSUNGEN.includes(o.fassung))f.push(k+': an einem Hören-Ort mit Figur spielt nur ihr Instrument: fassung '+o.fassung+' ist keine Solofassung ('+SOLO_FASSUNGEN.join(', ')+')');
       if(obj(m)&&m.vorlaeufig===true){if(!FASSUNGEN.includes(o.fassung))f.push(k+': fassung '+o.fassung+' ist keine Fassung')} // vorläufig: der Klang kommt mit der Melodie aus der Klangwerkstatt
       else if(!(obj(m)&&obj(m.klang)&&hat(m.klang,o.fassung)))f.push(k+': fassung '+o.fassung+' gibt es für '+o.melodie+' nicht (klang)')}
     if(KAT&&obj(KAT.melodien)&&text(o.melodie)&&hat(KAT.melodien,o.melodie)&&o.probe===undefined){ // außerhalb einer Probe: kein Orchester, und es klingt wie im Notizbuch

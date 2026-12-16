@@ -916,8 +916,8 @@ const RAEUME={
      tee:{lines:['L|Mein Tee kommt aus China, auf einem langen Weg über Land, mit Kamelkarawanen.','L|Darum heißt er bei uns auch Karawanentee.'],wissen:'tee_herkunft',
        verweis:['L|Woher der Tee kommt, steht in deinem Notizbuch.'],optionen:[
        {text:'Danke!',weiter:'hallo'}]}}},
-   {id:'spieluhr',art:'hoeren',melodie:'chinesisch',fassung:'floete-pizzicato',nennt:true,flagge:'hat_gehoert',x:122,y:58,cap:'Spieluhr',e:'🎶',flaeche:[[114,48,130,66]],lines:[
-     'E|Die Teedame lässt auf dem Tischchen eine Spieluhr spielen. Eine Flöte hüpft hoch hinauf, dazu zupfen leise die Streicher.',
+   {id:'spieluhr',art:'hoeren',melodie:'chinesisch',fassung:'floete',nennt:true,flagge:'hat_gehoert',x:122,y:58,cap:'Spieluhr',e:'🎶',flaeche:[[114,48,130,66]],lines:[
+     'E|Auf dem Tischchen steht ein Flötenspieler aus Holz, den die Teedame aufgezogen hat. Er spielt eine hohe, hüpfende Melodie, nur mit seiner Flöte.',
      'L|Das ist der Chinesische Tanz. Im Ballett steht er für den Tee.']},
    /* Stück A von Blatt 5: die Teekarte auf dem Tresen. Statt des Taktmittippens (später mit Zielkreis, Entwurf Akt 3) vorerst eine Hörfrage mit der Flötenfassung. */
    {id:'teekarte',art:'raetsel',x:102,y:68,cap:'Teekarte',flaeche:[[92,62,110,78]],braucht:['kennt:chinesisch'],gibt:'blatt5_a',flagge:'tee_gehoert',
@@ -925,14 +925,14 @@ const RAEUME={
     nachFund:[{hat:['blatt5_b'],ohne:['blatt5_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_c'],ohne:['blatt5_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_b','blatt5_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
     raetsel:{choice:'Die Teedame lässt die Spieluhr noch einmal spielen. Wie klingt der Chinesische Tanz?',
      a:['Hoch und hüpfend','Tief und schwer','Langsam und ruhig'],
-     klaenge:[{melodie:'chinesisch',fassung:'floete-pizzicato'}],
+     klaenge:[{melodie:'chinesisch',fassung:'floete'}],
      why:'L|Hör noch einmal: Die Melodie springt hoch hinauf und hüpft, fast wie ein kleiner Vogel.'},
     nach:['L|Hoch und hüpfend, genau! Und schau: In meiner Teekarte steckt ein Lesezeichen.','P|Das ist ein Notenstück!'],
     hinweise:['P|Auf dem Tresen liegt die Teekarte der Teedame.','P|Die Teedame lässt eine Spieluhr spielen. Hör genau hin, wie der Tanz klingt.','P|Wenn du den Tanz gehört hast, sag der Teedame, wie er klingt: hoch und hüpfend oder tief und schwer?']},
    {id:'teekisten',art:'ansehen',x:32,y:62,cap:'Teekisten',flaeche:[[22,48,44,80]],
     reaktionen:[{id:'kisten',lines:['E|Bemalte Teekisten stehen übereinander. Es duftet nach Blüten und Rauch.','P|Ob da auch Kekse drin sind?']}],
     sonst:[['E|Auf einer Kiste ist ein Vogel gemalt.'],['E|Die Kisten sind schwer und alt.']]},
-   ersatz('teetochter','Tochter der Teedame',52,92,'wirtssohn','schiffsjunge',{fassung:'floete-pizzicato',
+   ersatz('teetochter','Tochter der Teedame',52,92,'wirtssohn','schiffsjunge',{fassung:'floete',
     hallo:['Y|Guten Tag! Ich helfe meiner Mutter in der Teestube. Ich gieße Tee ein und sticke zwischendurch.','Y|Zur Spieluhr tanze ich manchmal in der Küche, wenn Mutter nicht hinschaut.'],
     frage:['Y|Kolja hat sich verletzt? Das tut mir leid! Auf einer Bühne stand ich noch nie.','Y|Aber zum Tanz der Spieluhr kenne ich die Schritte. Soll ich es probieren?'],
     fehl:['E|Der Chinesische Tanz klingt, du tippst den Takt, und die Tochter der Teedame dreht sich dazu. Mitten im Lauf verliert sie den Takt.','Y|Oje, jetzt weiß ich nicht mehr, wo die Eins ist. Ich schaue zu viel auf meine Füße!'],
@@ -1172,7 +1172,7 @@ const KATALOG={
      zugeschlagen); Note i gehört zum Eintrag melodie[i] jeder Datei in zeiten.json (Mittippen, mitlaufende Marke).
      Chinesischer Tanz (Blatt 5): Flöte 1, Takte 3–4 (B-Dur, im Stück 4/4), sieben Töne, in doppelten Notenwerten als 2/2 notiert (wie die Zuckerfee; so füllen sie vier Takte und tragen drei Stücke von Blatt 5; die betonten Zählzeiten 1 und 3 sind die Taktanfänge): nur der erste Durchgang hat Zeiten (die Melodie kommt im Stück viermal; eine zweite Hälfte
      hätte keine mitlaufende Marke). Auftaktlauf (Septole) und Quintolen-Abgang weggelassen, die Pause nach dem g dem Ton zugeschlagen; die ersten sechs Töne stehen eine Oktave tiefer
-     (bb5 bis f5), damit das Notenbild bis c6 reicht. Ortsfassung der Teestube ist floete-pizzicato (Flöte mit gezupften Streichern, keine Spieluhr-Fassung).
+     (bb5 bis f5), damit das Notenbild bis c6 reicht. Ortsfassung der Teestube ist die Solofassung floete (nur die Flöte; die Mischung floete-pizzicato spielt dort nicht, wo eine einzelne Figur spielt). Hörurteil des Auftraggebers: Wo eine Figur spielt, klingt nur ihr Instrument (SOLO_FASSUNGEN in pruefung.js).
      Arabischer Tanz (Blatt 6): Violinen I, Takte 14–21 der Suite (g-Moll, 3/4 in doppelten Notenwerten statt 3/8), 14 Töne; das g4 ist über die Takte 19–21 gebunden (die Katalogdauer kennt höchstens 8, darum ist es auf 8 gekürzt: sieben Takte statt acht). Gehört beim Musiker mit der Klarinette.
      Trepak (Blatt 7 in Akt 4, hier nur Hören-Ort): Violinen I, Takte 1–2 (G-Dur, 2/2 in doppelten Notenwerten statt 2/4 mit Sechzehnteln), 9 Töne; die Walze der Drehorgel spielt ihn, der Pianist am Klavier.
      Spanischer Tanz (Schokolade, kein Blatt): Thema, Klavierauszug Tanejew S. 112, Takte 5–8 (Es-Dur, 3/4, 13 Töne); im Stück setzt das Thema erst in Takt 5 des Ausschnitts ein (Takte 1–4 der Fassungen:
@@ -1181,9 +1181,9 @@ const KATALOG={
   trepak:gehoert({name:'Trepak',fundort:'vom Weihnachtsmarkt',gehoertAls:'drehorgel',summen:'stuecke/trepak/trepak-summen-1-48',
    klang:klang('trepak',{drehorgel:'1-48',klavier:'1-48',orchester:'1-48',summen:'1-48'}),takt:'2/2',
    noten:[['g5',2],['g5',1],['f#5',1],['g5',2],['g5',2],['e5',2],['d5',2],['c5',2],['e5',2]],aehnlich:[]}),
-  chinesisch:gehoert({name:'Chinesischer Tanz',fundort:'aus der Teestube',gehoertAls:'floete-pizzicato',summen:'stuecke/chinesisch/chinesisch-summen-2-16',
+  chinesisch:{name:'Chinesischer Tanz',fundort:'aus der Teestube',vorlaeufig:true,ausschnitt:'nk/chinesisch',summen:'stuecke/chinesisch/chinesisch-summen-2-16', // vorläufig, bis die Solofassung floete (nur die Flöte, Teestube) im Projekt liegt; dann gehoert() mit gehoertAls:'floete'
    klang:klang('chinesisch',{'floete-pizzicato':'1-16',klavier:'1-16',orchester:'1-16',summen:'2-16'}),takt:'2/2',
-   noten:[['bb5',4],['a5',2],['g5',2],['f5',8],['g5',4],['f5',8],['bb4',4]],aehnlich:['rohrfloeten']}),
+   noten:[['bb5',4],['a5',2],['g5',2],['f5',8],['g5',4],['f5',8],['bb4',4]],aehnlich:['rohrfloeten']},
   arabisch:gehoert({name:'Arabischer Tanz',fundort:'aus dem Kaffeehaus',gehoertAls:'klarinette',summen:'stuecke/arabisch/arabisch-summen-5-32',
    klang:klang('arabisch',{klavier:'5-32',orchester:'5-32',summen:'5-32',klarinette:'5-32'}),takt:'3/4',
    noten:[['bb4',4],['c5',2],['d5',2],['d5',4],['d5',3],['c5',1],['d5',2],['c5',2],['bb4',4],['c5',4],['d5',2],['bb4',2],['a4',2],['g4',8]],aehnlich:[]}),

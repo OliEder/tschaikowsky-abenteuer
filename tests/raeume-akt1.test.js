@@ -545,7 +545,7 @@ test('Notizbuch: die Flöte ist ein Melodieinstrument, Triangel und Tamburin tip
 test('Klavier bei Tschaikowski: selbst spielen alle gehörten und benannten Melodien; Tschaikowskis Satz verrät kein Blatt; Spielen ändert nichts',()=>{
   const o=ort('arbeitszimmer','klavier');
   assert.equal(o.spielbar,'klavier');assert.equal(KATALOG.instrumente.klavier.ort,'arbeitszimmer.klavier');
-  assert.deepEqual(Object.keys(o.spielsaetze).sort(),Object.keys(MELODIEN_ALLE).sort());
+  assert.deepEqual(Object.keys(o.spielsaetze).sort(),Object.keys(KATALOG.melodien).filter(id=>!KATALOG.melodien[id].ohneBlatt&&(!KATALOG.melodien[id].vorlaeufig||id==='chinesisch')).sort(),'jede Melodie mit Blatt (der Chinesische Tanz hat auch vorläufig Noten und einen Satz)');
   for(const[m,l]of Object.entries(o.spielsaetze)){assert.equal(l.length,1,m);assert.match(l[0],/^T\|/);assert.ok(!/Blatt|Pult|Notenblatt/.test(l[0]),m+' verrät das Blatt: '+l[0])}
   const z=WELT.neu(RAEUME,START);z.raum='arbeitszimmer';z.flaggen['gehoert:walzer']=true;z.flaggen['kennt:walzer']=true;
   const vorher=JSON.stringify(z),r=WELT.spielen(z,RAEUME,'klavier',KATALOG);
