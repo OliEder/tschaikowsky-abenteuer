@@ -658,6 +658,14 @@ Der Auftraggeber am 16.12.2026: Der Graben passte mit rotem Vorhang und brauner 
 | `img/szenen/orchestergraben-probe.jpg` | `01a27e32-22cf-7be0-83ca-50d69afe6d10` | der neue Graben | derselbe Graben während der Probe: Musiker in dunklen Anzügen der Zeit, Harfenist links, Pauker hinten rechts, zwei Kontrabassisten rechts, das Dirigentenpult leer. Ersetzt die Fassung aus Welle 6. |
 | `img/fig/korrepetitor.webp` | `01a27e30-dd77-7360-82e5-581701742d86` | Stil: Bühnenbauer | Korrepetitor des Ballettsaals, um die fünfunddreißig, Zwicker, kleiner Schnurrbart, weißes Hemd, graue Weste, sitzt im Profil nach rechts auf einem Klavierhocker, die Hände wie auf Tasten (345×620; gehört an das Klavier am rechten Bildrand des Ballettsaals, etwa mit 0,85 der Höhe eines stehenden Erwachsenen) |
 
+## Der Bühnenbauer am Kontrabass (Welle 10)
+Wunsch des Auftraggebers (16.12.2026): ein Bild, wie der Bühnenbauer den Kontrabass spielt. Erzeugt mit Artlist, Nano Banana 2 (Bild-zu-Bild aus der Figur des Bühnenbauers `01a27615-a2c1-77dd-9427-766a4d12b330`, 16:9, 2K), 130 Credits.
+| Datei | Erzeugungs-Id | Inhalt | Aufbereitung |
+|---|---|---|---|
+| `img/fig/buehnenbauer-bass.webp` | `01a27f9a-b358-73f1-a2a7-2836607dba94` | derselbe Mann (Mütze, Strickpullover, Latzhose mit Farbflecken, Lachen), ohne Pinsel: Er steht neben dem alten Kontrabass, die linke Hand am Hals, die rechte zupft die Saiten (ohne Bogen) | freigestellt vor Magenta, 334×620, WebP. Die Schnecke des Kontrabasses ragt über den Kopf: Der Mann ist in dieser Datei etwa 0,93 so hoch wie in `buehnenbauer.webp`, im Raum also etwa 1,07-fach zeigen. |
+
+Gedacht für die Werkstatt, solange er vorspielt (Vorspiel im Gespräch und beim Zuordnen der Stimmungen), sonst die bisherige Figur.
+
 ## Tasche und Notizbuch: Icons und Fensterhintergründe (Welle 9, `img/ui/`)
 Für die Befunde B2 und B3 des Auftraggebers (16.12.2026). Erzeugt mit Artlist, Modell Nano Banana 2 (Bild-zu-Bild mit der Spielfigur `01a2751a-72cc-7074-978a-f0d7224d72ce` als Stilvorlage, 16:9, 2K), drei Erzeugungen zu je 130 Credits, zusammen 390. Ohne Schrift (Text kommt immer von der Seite).
 | Datei | Erzeugungs-Id | Inhalt | Aufbereitung |
