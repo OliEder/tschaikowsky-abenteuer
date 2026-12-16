@@ -43,6 +43,10 @@ Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K33b (B16)** Aufgabenbuch statt der Seite „Fragen“: `KATALOG.aufgaben` (Muster je Blatt-Schritt, Gewichte, Hauptaufgaben in der Reihenfolge des Erfahrens), `WELT.aufgaben`,
+  `AKTE[i].raeume` (jeder Raum in genau einem Akt), `KATALOG.fragen` ist leer (die Namensfragen sind die Schritte `b<n>_benennen`, das Schloss die Aufgabe `schloss`).
+  `pruefung.js`: Form der Aufgaben, Flaggen, Notenpult je Blatt, Räume je Akt; `PRUEFUNG.pruefeAufgabenLauf`: jede Hauptaufgabe wird im Suchlauf erledigt, jede außer dem
+  Auftrag (`ende:true`) ist erledigt, sobald das Ziel ihres Akts gilt.
 - **K33a (B15)** Ein gefundener Nussknacker ist am Fundort fort: `WELT.sichtbar(z,o,raum=z.raum)` ist falsch, sobald `nuss:<raum>` gesetzt und das Instrument
   erhalten oder das Wissen gelesen ist (vorher bleibt er, damit ungelesenes Wissen nicht verloren geht); `ausloesen` meldet dann `{art:'unsichtbar'}`. Die Sätze für das zweite
   Antippen (`NUSS_SONST`, `sonst` am Versteck) entfallen, `pruefung.js` verbietet `sonst` am Versteck. Die Ansicht braucht nichts zu ändern (sie zeichnet nur sichtbare Orte).
@@ -168,6 +172,17 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   Zuschauerraum: `zuschauerraum-probe.jpg` mit `buehnenbild_steht` bis `akt2_ende`.
 - Übergang in Akt 2 jetzt an der blau-goldenen Tür (`foyer.zuschauerraum`, `akt_ende:1`); die Rundbogentür `foyer.ballettsaal` öffnet mit `auftrag2`.
 - Eine Melodie mit `vorlaeufig:true` hat noch keine Noten und Klänge (derzeit keine; der Schneeflockenwalzer hat seit dem Nachtrag K30 Noten).
+
+**K33, für die Ansicht:**
+- **B15:** keine Änderung nötig. Ein gefundener Nussknacker ist nicht mehr `WELT.sichtbar` (wie jeder unsichtbare Ort nicht zeichnen); `ausloesen` meldet `{art:'unsichtbar'}`.
+- **B16, Aufgabenbuch** (statt der Seite „Fragen“): `WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf})` liefert
+  `{haupt:[{id,akt,text,status:'offen'|'erledigt',teil?:{hat,von},ende?}], neben:{nussknacker,instrumente,stuecke}, fortschritt:{anteil,haupt:{erledigt,gesamt},gewichte}}`.
+  `haupt` steht in der Reihenfolge, in der das Kind davon erfährt; nur Bekanntes, Erledigtes bleibt stehen. `teil` gibt es beim Schritt „Stücke finden“: die Ansicht hängt
+  „(hat von von)“ an den Text. `ende:true` ist der Auftrag des Akts (erst mit dem Aktende erledigt; z. B. als Überschrift zeigen). Je Nebenaufgabe
+  `{gefunden,vorhanden,je:{<akt>:{gefunden,vorhanden}},liste}`: Nussknacker `liste:[{raum,fundort,akt}]` (fundort ist der Raumtitel), Instrumente `[{id,name,akt}]`,
+  Stücke `[{id,name|null,akt}]` (Name erst, wenn das Kind ihn kennt). `fortschritt.anteil` (0 bis 1, auf drei Stellen): 0,7 Hauptaufgaben (erledigte durch alle der Akte, auch
+  noch unbekannte, damit der Anteil nie zurückgeht) und je 0,1 Nussknacker, Instrumente, Stücke (gefunden durch vorhanden); ob Zahlen oder nur der Anteil gezeigt werden,
+  entscheidet der Auftraggeber. Nur freigegebene Akte; `{entwurf:true}` zeigt auch Akt 2 (Entwicklungsstand). `notizbuch().fragen` bleibt als leere Liste bis zur Umstellung.
 
 **K32, für die Ansicht (Befunde aus Version 15):**
 - **B4, schon gestellte Fragen:** keine neue Schnittstelle. `WELT.knoten(z,R,id,kid).optionen` lässt Fragen weg, deren Antwort das Kind schon ganz gehört hat; die Ansicht

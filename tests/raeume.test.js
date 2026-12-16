@@ -884,3 +884,53 @@ test('B14: Erzählt der Buchhändler die Geschichte (ab blatt2_suche), steht er 
   z.flaggen.blatt2_suche=true;const l=WELT.figurLage(z,o);assert.deepEqual(l,{x:84,y:84,bis:71});
   assert.ok(l.x>61&&l.x<107,'zwischen den Enden des Tresens');
 });
+
+/* ---- K33b: Aufgabenbuch (B16) ---- */
+const aufg=(z,opt)=>WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,opt);
+test('B16: Vor der Anfangsszene steht nichts im Aufgabenbuch; danach der Auftrag und die Suche nach dem ersten Notenblatt (0 von 2), sonst nichts',()=>{
+  const z=WELT.neu(RAEUME,START);assert.deepEqual(aufg(z).haupt,[]);
+  for(const f of SZENE)z.flaggen[f]=true;
+  assert.deepEqual(aufg(z).haupt,[{id:'auftrag1',akt:1,text:'Hilf Tschaikowski, seine verschwundenen Notenblätter wiederzufinden.',ende:true,status:'offen'},
+    {id:'b1_finden',akt:1,text:'Finde die Stücke des ersten Notenblatts.',teil:{hat:0,von:2},status:'offen'}]);
+  z.tasche.push('blatt_a');assert.deepEqual(aufg(z).haupt[1].teil,{hat:1,von:2});
+});
+test('B16: Die Schritte eines Blatts kommen nacheinander dazu, Erledigtes bleibt stehen; benannt trägt das Blatt seinen Namen',()=>{
+  const z=nachBlatt1(),H=aufg(z).haupt,b1=H.filter(a=>a.id.startsWith('b1_'));
+  assert.deepEqual(b1.map(a=>[a.id,a.status]),[['b1_finden','erledigt'],['b1_zusammen','erledigt'],['b1_zeigen','erledigt'],['b1_benennen','erledigt']]);
+  assert.deepEqual(b1.map(a=>a.text),['Finde die Stücke des Notenblatts „Blumenwalzer“.','Setze das Notenblatt „Blumenwalzer“ zusammen.','Zeig das Notenblatt „Blumenwalzer“ Tschaikowski.','Leg das Notenblatt „Blumenwalzer“ auf das Notenpult und finde heraus, wie das Stück heißt.']);
+  assert.ok(!H.some(a=>a.id.startsWith('b2_')),'vom zweiten Blatt weiß das Kind noch nichts');
+  z.flaggen.blatt2_suche=true;assert.deepEqual(aufg(z).haupt.filter(a=>a.id.startsWith('b2_')).map(a=>[a.text,a.teil]),[['Finde die Stücke des zweiten Notenblatts.',{hat:0,von:3}]]);
+});
+test('B16: Die alten offenen Fragen sind Aufgaben; der Katalog hat keine eigene Liste mehr',()=>{
+  assert.deepEqual(KATALOG.fragen,[]);
+  const z=nachBlatt1();z.flaggen['gelernt:jahr1892']=true;delete z.flaggen['geklaert:jahr1892'];
+  assert.equal(aufg(z).haupt.find(a=>a.id==='schloss').status,'offen');z.flaggen['geklaert:jahr1892']=true;assert.equal(aufg(z).haupt.find(a=>a.id==='schloss').status,'erledigt');
+  for(const e of KATALOG.aufgaben.haupt)if(e.text)assert.ok(!/\?$/.test(e.text)&&e.text.length<=90,e.id);
+});
+test('B16: Nicht freigegebene Akte tauchen nicht auf (Akt 2), mit entwurf:true schon',()=>{
+  const z=imAkt2();assert.ok(!aufg(z).haupt.some(a=>a.akt===2));assert.ok(aufg(z,{entwurf:true}).haupt.some(a=>a.id==='auftrag2'));
+  assert.deepEqual(Object.keys(aufg(z).neben.nussknacker.je),['1']);assert.deepEqual(Object.keys(aufg(z,{entwurf:true}).neben.nussknacker.je),['1','2']);
+});
+test('B16: Nebenaufgaben zählen je Akt, was es gibt und was gefunden ist: Nussknacker mit Fundort, Instrumente, gehörte Stücke (Namen erst, wenn bekannt)',()=>{
+  const z=WELT.neu(RAEUME,START),n=aufg(z,{entwurf:true}).neben;
+  assert.deepEqual([n.nussknacker.je,n.instrumente.je,n.stuecke.je],[{1:{gefunden:0,vorhanden:7},2:{gefunden:0,vorhanden:7}},{1:{gefunden:0,vorhanden:3},2:{gefunden:0,vorhanden:3}},{1:{gefunden:0,vorhanden:3},2:{gefunden:0,vorhanden:2}}]);
+  z.flaggen['nuss:markt']=true;z.flaggen['instrument:floete']=true;z.flaggen['gehoert:marsch']=true;
+  const m=aufg(z).neben;assert.deepEqual(m.nussknacker.liste,[{raum:'markt',fundort:'Weihnachtsmarkt',akt:1}]);
+  assert.deepEqual(m.instrumente.liste,[{id:'floete',name:'Querflöte',akt:1}]);assert.deepEqual(m.stuecke.liste,[{id:'marsch',name:null,akt:1}]);
+  z.flaggen['kennt:marsch']=true;assert.equal(aufg(z).neben.stuecke.liste[0].name,'Marsch');
+});
+test('B16: Fortschritt: gewichteter Anteil (Haupt 0,7, je Nebenaufgabe 0,1), 0 am Anfang, wächst mit jeder Aufgabe',()=>{
+  const z=WELT.neu(RAEUME,START),a0=aufg(z).fortschritt;assert.deepEqual([a0.anteil,a0.haupt],[0,{erledigt:0,gesamt:10}]);
+  assert.deepEqual(a0.gewichte,{haupt:0.7,nussknacker:0.1,instrumente:0.1,stuecke:0.1});
+  z.flaggen['nuss:markt']=true;assert.equal(aufg(z).fortschritt.anteil,Math.round(0.1/7*1000)/1000);
+  const y=nachBlatt1();assert.deepEqual(aufg(y).fortschritt.haupt,{erledigt:4,gesamt:10});assert.equal(aufg(y).fortschritt.anteil,0.28,'vier von zehn Hauptaufgaben, 0,7 mal 0,4');
+});
+test('B16 im Suchlauf: jede Hauptaufgabe wird erledigt, und jede außer dem Auftrag ist erledigt, sobald das Ziel ihres Akts gilt',()=>{
+  const von=z=>aufg(z,{entwurf:true}).haupt,alle=aufg(WELT.neu(RAEUME,START),{entwurf:true,alle:true}).haupt;
+  assert.equal(alle.length,20);assert.deepEqual(PRUEFUNG.pruefeAufgabenLauf(hauptAlle(),von,AKTE,alle),[]);
+  const R=kopie(RAEUME);
+  assert.ok(PRUEFUNG.pruefeAufgabenLauf(hauptAlle(),z=>von(z).map(a=>a.id==='kulissen'?{...a,status:'offen'}:a),AKTE,alle).includes('Aufgabe kulissen: im Suchlauf nie erledigt'));
+});
+test('B16: Räume je Akt: jeder Raum gehört zu genau einem Akt',()=>{
+  assert.deepEqual([...AKTE.flatMap(a=>a.raeume)].sort(),Object.keys(RAEUME).sort());
+});

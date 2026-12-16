@@ -1903,3 +1903,28 @@ test('prüfen (K32): immer an einer Antwort ist true; versteckt ist true und ohn
   mannIn(F).figurBei='x';hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei muss eine Liste sein');
   const O=welt();O.a.orte[0].figurBei=[{wenn:['offen'],x:40,y:70}];hat(PRUEFUNG.pruefen(O,KOMBI,START),'a.dose: figurBei nur mit figur');
 });
+
+/* ---- K33b: Aufgabenbuch und Räume je Akt ---- */
+const aufgOk=()=>({muster:{finden:'Finde die Stücke {gen}.',zusammen:'Setze {akk} zusammen.',zeigen:'Zeig {akk} her.',benennen:'Benenne {akk}.'},gewichte:{haupt:0.7,nussknacker:0.1,instrumente:0.1,stuecke:0.1},
+  haupt:[{id:'a1',akt:1,ende:true,text:'Hilf mir.',bekannt:['offen'],erledigt:['offen']}]});
+const mitAufg=A=>{const k=katOk();k.aufgaben=A;return PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k})};
+test('prüfen (B16): Aufgaben brauchen Muster, Gewichte mit Summe 1 und je Eintrag id, akt, bekannt und erledigt (oder ein Blatt mit Notenpult)',()=>{
+  assert.deepEqual(mitAufg(aufgOk()),[]);
+  let A=aufgOk();delete A.muster.zeigen;hat(mitAufg(A),'Aufgaben: muster zeigen fehlt');
+  A=aufgOk();A.gewichte.haupt=0.5;hat(mitAufg(A),'Aufgaben: gewichte braucht haupt, nussknacker, instrumente und stuecke, zusammen 1');
+  A=aufgOk();A.haupt[0].bekannt=[];hat(mitAufg(A),'Aufgaben: Nr. 1: bekannt braucht eine Liste von Flaggen');
+  A=aufgOk();delete A.haupt[0].erledigt;hat(mitAufg(A),'Aufgaben: Nr. 1: erledigt braucht eine Liste von Flaggen');
+  A=aufgOk();A.haupt[0].text='Was ist los?';hat(mitAufg(A),'Aufgaben: Nr. 1: text ist eine Aufgabe, keine Frage');
+  A=aufgOk();A.haupt.push({...A.haupt[0]});hat(mitAufg(A),'Aufgaben: Nr. 2: doppelte id a1');
+  A=aufgOk();A.haupt[0].bekannt=['gibtsnicht'];hat(mitAufg(A),'Aufgabe a1: unbekannte Flagge gibtsnicht');
+  A=aufgOk();A.haupt.push({blatt:'b9',akt:1,ordnung:'neunte',bekannt:['offen']});hat(mitAufg(A),'Aufgabe b9: kein Notenpult für b9');
+  A=aufgOk();A.haupt.push({blatt:'b9',akt:1,bekannt:['offen'],text:'x'});const f=mitAufg(A);hat(f,'Aufgaben: Nr. 2: ordnung fehlt');hat(f,'Aufgaben: Nr. 2: ein Blatt hat kein text');
+});
+test('prüfen (B16): Räume je Akt sind bekannte Räume, jeder in genau einem Akt',()=>{
+  const ak=r=>[{akt:1,titel:'A',raeume:r,ziel:()=>true,freigegeben:true,ausblick:['E|Ende.']}];
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak(['a','b'])}),[]);
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak(['a'])}),'Akte: Raum b gehört zu keinem Akt');
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak(['a','b','c'])}),'Akte: Akt 1: unbekannter Raum c');
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:[...ak(['a','b']),{akt:2,titel:'B',raeume:['b'],ziel:()=>true,freigegeben:false,ausblick:['E|x']}]}),'Akte: Raum b steht in Akt 1 und 2');
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak('a')}),'Akte: Akt 1: raeume muss eine Liste von Raum-ids sein');
+});

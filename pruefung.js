@@ -531,6 +531,12 @@ function pruefeVerweise(R,K,extra={}){
   if(KAT)for(const[,o,k]of orte)for(const r of reaktionen(o))if(text(r.spielt)&&!(obj(KAT.melodien)&&hat(KAT.melodien,r.spielt)))f.push(k+': Reaktion '+r.id+': spielt nennt unbekannte Melodie '+r.spielt);
   if(KAT)liste(KAT.fragen).forEach((q,i)=>{
     if(obj(q))for(const n of[...liste(q.wenn),...liste(q.nicht)].filter(text))if(!flaggen.has(n))f.push('Katalog: Frage '+(text(q.id)?q.id:'Nr. '+(i+1))+': unbekannte Flagge '+n)});
+  if(KAT&&obj(KAT.aufgaben))liste(KAT.aufgaben.haupt).forEach((e,i)=>{ // Aufgabenbuch (B16): Flaggen und Blätter
+    if(!obj(e))return;const wer='Aufgabe '+(text(e.id)?e.id:text(e.blatt)?e.blatt:'Nr. '+(i+1));
+    for(const n of[...liste(e.bekannt),...liste(e.erledigt)].filter(text))if(!flaggen.has(n))f.push(wer+': unbekannte Flagge '+n);
+    if(text(e.blatt)){const p=orte.map(([,o])=>o).find(o=>o.blatt===e.blatt);
+      if(!p)f.push(wer+': kein Notenpult für '+e.blatt);
+      else if(!(obj(p.raetsel)&&ks.some(c=>c.melodie===p.raetsel.benennen&&Array.isArray(c.stuecke))&&liste(p.braucht).length&&text(p.flagge)))f.push(wer+': das Notenpult braucht benennen, braucht und flagge, die Melodie Stücke in KOMBI')}});
   for(const c of ks)if(!Array.isArray(c.stuecke)){if(!gibt.has(c.a)||!gibt.has(c.b))f.push('Kombination '+c.a+'+'+c.b+': unbekannter Gegenstand')}
     else{ // Stücke eines Blatts: jedes Stück hat eine Quelle, die Melodie steht im Katalog, die Stücke reichen bis zum letzten Takt der Melodie
       const fe=m=>f.push('Kombination '+kombiName(c)+': '+m),S=c.stuecke.filter(obj);
@@ -753,6 +759,36 @@ function pruefeDrinnen(V){
    extra.warte: Pips Sätze beim Warten, ebenso; extra.drinnen: die Sätze zum Stadtplan im Innenraum, ebenso; extra.gegenstaende: GEGENSTAENDE mit ihren Ansichten, ebenso. */
 /* Akte (AKTE aus raeume.js): fortlaufend nummeriert, je titel, ziel (Funktion), freigegeben, ausblick (ein bis zwei Zeilen für die Szene „Ende von Akt n“);
    freigegeben ist ein Anfang der Liste (kein freigegebener Akt nach einem gesperrten). blaetterGesamt: Zahl der Blätter im ganzen Spiel. */
+/* Aufgabenbuch (B16, WELT.aufgaben): Form der Einträge; Flaggen und Blätter prüft pruefeVerweise, Erreichbarkeit pruefeAufgabenLauf */
+function pruefeAufgaben(A,akte){
+  const liste=x=>Array.isArray(x)?x:[],f=[],fe=t=>f.push('Aufgaben: '+t);
+  if(!obj(A))return['Aufgaben: aufgaben muss ein Objekt sein'];
+  const M=obj(A.muster)?A.muster:{};
+  for(const n of['finden','zusammen','zeigen','benennen'])if(!(text(M[n])&&/\{(akk|gen)\}/.test(M[n])))fe('muster '+n+' fehlt oder nennt weder {akk} noch {gen}');
+  const G=obj(A.gewichte)?A.gewichte:null;
+  if(!G||!['haupt','nussknacker','instrumente','stuecke'].every(n=>typeof G[n]==='number'&&G[n]>=0)||Math.abs(Object.values(G).reduce((x,y)=>x+y,0)-1)>1e-9)fe('gewichte braucht haupt, nussknacker, instrumente und stuecke, zusammen 1');
+  const akt=new Set(liste(akte).filter(obj).map(a=>a.akt)),ids=new Set();
+  if(!Array.isArray(A.haupt)||!A.haupt.length)return[...f,'Aufgaben: haupt muss eine nichtleere Liste sein'];
+  Array.from(A.haupt).forEach((e,i)=>{const m=t=>fe('Nr. '+(i+1)+': '+t);
+    if(!obj(e))return m('kein Objekt');
+    const id=text(e.blatt)?e.blatt:e.id;if(!text(id))m('braucht id oder blatt');else if(ids.has(id))m('doppelte id '+id);else ids.add(id);
+    if(!(Number.isInteger(e.akt)&&(!akt.size||akt.has(e.akt))))m('akt muss ein Akt aus AKTE sein');
+    if(!flaggenListe(e.bekannt)||!e.bekannt.length)m('bekannt braucht eine Liste von Flaggen (wann das Kind davon weiß)');
+    if(text(e.blatt)){if(!text(e.ordnung))m('ordnung fehlt (z. B. zweite)');for(const n of['text','erledigt','ende'])if(e[n]!==undefined)m('ein Blatt hat kein '+n)}
+    else{if(!text(e.text))m('text fehlt');else if(/\?$/.test(e.text.trim()))m('text ist eine Aufgabe, keine Frage');
+      if(!flaggenListe(e.erledigt)||!e.erledigt.length)m('erledigt braucht eine Liste von Flaggen');
+      if(e.ende!==undefined&&e.ende!==true)m('ende muss true sein oder fehlen')}});
+  return f}
+/* Aufgaben im Suchlauf (B16): jede Hauptaufgabe ist in einem erreichbaren Stand erledigt, und jede außer dem Auftrag (ende) ist erledigt, sobald das Ziel ihres Akts gilt.
+   zustaende: alle Stände eines Laufs (loesbar mit alle:true), aufgabenVon(z): WELT.aufgaben(...,{entwurf:true}).haupt, akte: AKTE,
+   alle: die Hauptaufgaben ohne Rücksicht auf bekannt (WELT.aufgaben(...,{entwurf:true,alle:true}).haupt). */
+function pruefeAufgabenLauf(zustaende,aufgabenVon,akte,alle){
+  const liste=x=>Array.isArray(x)?x:[],f=[],erledigt=new Set(),gesehen=new Set(),zuSpaet=new Set();
+  for(const z of zustaende){const H=aufgabenVon(z);
+    for(const a of H){gesehen.add(a.id);if(a.status==='erledigt')erledigt.add(a.id)}
+    for(const ak of liste(akte))if(obj(ak)&&typeof ak.ziel==='function'&&ak.ziel(z))for(const a of H)if(a.akt===ak.akt&&!a.ende&&a.status!=='erledigt')zuSpaet.add(a.id)}
+  for(const a of liste(alle)){if(!erledigt.has(a.id))f.push('Aufgabe '+a.id+': im Suchlauf nie erledigt');if(zuSpaet.has(a.id))f.push('Aufgabe '+a.id+': das Ziel des Akts gilt, die Aufgabe ist noch offen')}
+  return f}
 function pruefeAkte(A,gesamt){
   const f=[],fe=t=>f.push('Akte: '+t);
   if(!Array.isArray(A))return['Akte: akte muss eine Liste sein'];
@@ -760,6 +796,7 @@ function pruefeAkte(A,gesamt){
     if(!obj(a))return m('kein Objekt');
     if(a.akt!==i+1)fe('Akt Nr. '+(i+1)+' muss akt '+(i+1)+' haben');
     if(!text(a.titel))m('titel fehlt');
+    if(a.raeume!==undefined&&!(Array.isArray(a.raeume)&&a.raeume.length&&a.raeume.every(text)))m('raeume muss eine Liste von Raum-ids sein');
     if(typeof a.ziel!=='function')m('ziel muss eine Funktion sein');
     if(typeof a.freigegeben!=='boolean')m('freigegeben muss true oder false sein');
     if(!(Array.isArray(a.ausblick)&&a.ausblick.length>=1&&a.ausblick.length<=2))m('ausblick braucht ein bis zwei Zeilen');
@@ -772,6 +809,10 @@ function pruefen(R,K,start,extra){
   if(!obj(R))return['Räume fehlen (R muss ein Objekt sein)'];
   const f=[];
   if(extra.akte!==undefined||extra.blaetterGesamt!==undefined)f.push(...pruefeAkte(extra.akte===undefined?[]:extra.akte,extra.blaetterGesamt));
+  if(Array.isArray(extra.akte)&&extra.akte.some(a=>obj(a)&&a.raeume!==undefined)){ // Räume je Akt (Aufgabenbuch): jeder Raum in genau einem Akt
+    const wo={};for(const a of extra.akte.filter(obj))for(const rid of(Array.isArray(a.raeume)?a.raeume:[])){if(!hat(R,rid))f.push('Akte: Akt '+a.akt+': unbekannter Raum '+rid);if(wo[rid])f.push('Akte: Raum '+rid+' steht in Akt '+wo[rid]+' und '+a.akt);wo[rid]=a.akt}
+    for(const rid of Object.keys(R))if(!wo[rid])f.push('Akte: Raum '+rid+' gehört zu keinem Akt')}
+  if(obj(extra.katalog)&&extra.katalog.aufgaben!==undefined)f.push(...pruefeAufgaben(extra.katalog.aufgaben,extra.akte));
   if(!Array.isArray(K)){f.push('Kombinationen fehlen (K muss eine Liste sein)');K=[]}
   for(const[rid,r]of Object.entries(R)){
     f.push(...pruefeRaum(rid,r));
@@ -931,4 +972,4 @@ function loesbar(R,K,start,ziel,opt=50000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,texteHand,loesbar,wirksameFlaggen,SPIELE};
+module.exports={pruefeAufgabenLauf,pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,texteHand,loesbar,wirksameFlaggen,SPIELE};

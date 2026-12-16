@@ -166,8 +166,7 @@ test('Katalog: jede Melodie hat Klangfassungen aus der Klangwerkstatt (summen, k
   for(const[id,m]of Object.entries(MELODIEN)){
     for(const f of['orchester','summen','klavier',...(AKT1_MELODIEN.includes(id)?['spieluhr']:[])])assert.match(m.klang[f],new RegExp('^audio/stuecke/'+id+'/'+id+'-'+f+'-\\d+-\\d+\\.mp3$'),id+'.'+f);
   }
-  assert.deepEqual(KATALOG.fragen.map(q=>q.id).filter(i=>/^f_(marsch|walzer|zuckerfee)$/.test(i)),[],'die alten Namensfragen sind überholt');
-  assert.deepEqual(KATALOG.fragen.find(q=>q.id==='f_blatt1'),{id:'f_blatt1',text:'Wie heißt das Stück auf dem ersten Notenblatt?',wenn:['tsch_blatt1'],nicht:['blatt1_benannt']});
+  assert.deepEqual(KATALOG.fragen,[],'K33 (B16): die Fragen nach den Namen der Blätter sind Schritte im Aufgabenbuch (b<n>_benennen)');
 });
 test('Klangdateien der Klangwerkstatt liegen im Projekt',()=>{
   for(const m of Object.values(MELODIEN))for(const d of Object.values(m.klang))da(d);

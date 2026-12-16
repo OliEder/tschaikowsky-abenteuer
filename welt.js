@@ -253,6 +253,43 @@ const WELT=(()=>{
     const fragen=(KAT.fragen||[]).filter(ok).map(q=>({id:q.id,text:q.text}));
     const instrumente=Object.entries(KAT.instrumente||{}).filter(([id,i])=>f('instrument:'+id)&&!(einfach(i)&&i.ort)).map(([id,i])=>({id,name:i.name,familie:i.familie,art:i.art||null,bild:i.bild,text:i.text,klang:i.klang||null}));
     return{melodien,gelernt,fragen,instrumente,nussknacker:R?nussknacker(z,R):{gefunden:Object.keys(z.flaggen).filter(n=>n.startsWith('nuss:')&&z.flaggen[n]).length,gesamt:null}}}
+  /* Aufgabenbuch (B16, K33): aufgaben(z,R,K,KAT,AKTE,{entwurf,alle}) ist eine Ansicht auf den Stand wie notizbuch, kein Speicher. Es zählen nur freigegebene Akte
+     (mit entwurf:true auch die übrigen, für die Entwicklung; mit alle:true auch noch unbekannte Aufgaben, für die Prüfung).
+     haupt: [{id,akt,text,status:'offen'|'erledigt',teil?:{hat,von},ende?}] in der Reihenfolge von KAT.aufgaben.haupt; nur Aufgaben, die bekannt oder erledigt sind.
+       Ein Eintrag mit blatt ergibt die Schritte <blatt>_finden (teil: gefundene Stücke, die Stücke aus KOMBI), _zusammen (Flagge der Kombination), _zeigen (braucht des
+       Notenpults) und _benennen (flagge des Notenpults); jeder Schritt wird mit dem vorigen erledigten bekannt, der erste mit bekannt.
+     neben: {nussknacker,instrumente,stuecke}, je {gefunden,vorhanden,je:{<akt>:{gefunden,vorhanden}},liste}; vorhanden zählt, was es in den Räumen der Akte gibt
+       (AKTE[i].raeume): Verstecke; Instrumente aus Verstecken, Antworten (setzt instrument:<id>) und Gegenständen mit instrument; Melodien der Hören-Orte.
+     fortschritt: {anteil (0 bis 1), haupt:{erledigt,gesamt}, gewichte}: gewichteter Anteil aus allen Hauptaufgaben der Akte (auch noch unbekannten) und den drei Nebenaufgaben. */
+  function aufgaben(z,R,K,KAT,AKTE,opt={}){
+    const A=einfach(KAT.aufgaben)?KAT.aufgaben:{},f=n=>!!z.flaggen[n],alle=l=>(Array.isArray(l)?l:[]).every(f);
+    const akte=(Array.isArray(AKTE)?AKTE:[]).filter(a=>einfach(a)&&(a.freigegeben===true||opt.entwurf===true)),nr=new Set(akte.map(a=>a.akt));
+    const M=einfach(A.muster)?A.muster:{},fuell=(t,akk,gen)=>String(t||'').replace('{akk}',akk).replace('{gen}',gen);
+    const pultVon=b=>{for(const r of Object.values(R))for(const o of r.orte||[])if(o.blatt===b)return o;return null};
+    const schritte=e=>{
+      if(!e.blatt)return[{id:e.id,akt:e.akt,text:e.text,bekannt:alle(e.bekannt),erledigt:alle(e.erledigt),...(e.ende===true?{ende:true}:{})}];
+      const p=pultVon(e.blatt),mel=p&&einfach(p.raetsel)?p.raetsel.benennen:null,k=(K||[]).find(x=>x.melodie===mel)||{},st=(k.stuecke||[]).map(x=>x.gegenstand);
+      const gezeigt=(p.braucht||[])[0],benannt=p.flagge,ganz=k.flagge,m=(KAT.melodien||{})[mel]||{};
+      const name=f(benannt)&&m.name?'„'+m.name+'“':null,akk=name?'das Notenblatt '+name:'das '+e.ordnung+' Notenblatt',gen=name?'des Notenblatts '+name:'des '+e.ordnung+'n Notenblatts';
+      const von=st.length,hat=f(ganz)||f(benannt)?von:st.filter(g=>z.tasche.includes(g)||z.hand===g).length;
+      const fertig=[hat===von,f(ganz),f(gezeigt),f(benannt)],bek=[alle(e.bekannt),fertig[0],fertig[1],fertig[2]];
+      return['finden','zusammen','zeigen','benennen'].map((s,i)=>({id:e.blatt+'_'+s,akt:e.akt,text:fuell(M[s],akk,gen),bekannt:bek[i]||fertig[i],erledigt:fertig[i],...(i===0?{teil:{hat,von}}:{})}))};
+    const alleHaupt=(Array.isArray(A.haupt)?A.haupt:[]).filter(e=>einfach(e)&&nr.has(e.akt)).flatMap(schritte);
+    const haupt=alleHaupt.filter(x=>opt.alle===true||x.bekannt||x.erledigt).map(({bekannt,erledigt,...x})=>({...x,status:erledigt?'erledigt':'offen'}));
+    const zaehl=(vorhandenIn,gefunden,eintrag)=>{const je={},liste=[];let g=0,v=0;
+      for(const a of akte){const ids=[...new Set((a.raeume||[]).filter(rid=>R[rid]).flatMap(rid=>vorhandenIn(rid)))],gef=ids.filter(gefunden);
+        je[a.akt]={gefunden:gef.length,vorhanden:ids.length};g+=gef.length;v+=ids.length;for(const id of gef)liste.push({...eintrag(id),akt:a.akt})}
+      return{gefunden:g,vorhanden:v,je,liste}};
+    const orteIn=rid=>R[rid].orte||[],I=KAT.instrumente||{};
+    const nussknacker=zaehl(rid=>orteIn(rid).some(o=>o.art==='versteck')?[rid]:[],rid=>f('nuss:'+rid),rid=>({raum:rid,fundort:R[rid].titel}));
+    const instrumente=zaehl(rid=>orteIn(rid).flatMap(o=>[...(o.art==='versteck'&&einfach(o.lohn)&&o.lohn.art==='instrument'?[o.lohn.id]:[]),
+        ...Object.values(einfach(o.knoten)?o.knoten:{}).flatMap(n=>(n.optionen||[]).flatMap(x=>(x.setzt||[]).filter(t=>t.startsWith('instrument:')).map(t=>t.slice(11))))]).filter(id=>einfach(I[id])&&!I[id].ort),
+      id=>f('instrument:'+id),id=>({id,name:I[id].name}));
+    const stuecke=zaehl(rid=>orteIn(rid).filter(o=>o.art==='hoeren'&&o.melodie).map(o=>o.melodie),id=>f('gehoert:'+id),id=>({id,name:f('kennt:'+id)&&(KAT.melodien||{})[id]?KAT.melodien[id].name:null}));
+    const G=einfach(A.gewichte)?A.gewichte:{haupt:1},erl=alleHaupt.filter(x=>x.erledigt).length;
+    const teile=[['haupt',erl,alleHaupt.length],['nussknacker',nussknacker.gefunden,nussknacker.vorhanden],['instrumente',instrumente.gefunden,instrumente.vorhanden],['stuecke',stuecke.gefunden,stuecke.vorhanden]].filter(([n,,v])=>v>0&&Number(G[n])>0);
+    const summe=teile.reduce((s,[n])=>s+G[n],0),anteil=summe?teile.reduce((s,[n,g,v])=>s+G[n]*g/v,0)/summe:0;
+    return{haupt,neben:{nussknacker,instrumente,stuecke},fortschritt:{anteil:Math.round(anteil*1000)/1000,haupt:{erledigt:erl,gesamt:alleHaupt.length},gewichte:{...G}}}}
   /* Verstecke aller Räume und wie viele davon gefunden sind (Flagge nuss:<raum>); gibt jedes Mal ein neues Objekt zurück */
   function nussknacker(z,R){
     let gefunden=0,gesamt=0;
@@ -722,6 +759,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,aufgaben,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

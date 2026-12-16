@@ -903,12 +903,23 @@ const KATALOG={
   blatt1:{text:'Auf dem ersten Notenblatt steht der Blumenwalzer. Einen Walzer zählt man so: eins, zwei, drei, eins, zwei, drei.'},
   zar:{text:'Bis 1917 wurde Russland von einem Zaren regiert.',zusatz:true},
   erzgebirge:{text:'Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt.',zusatz:true}},
- fragen:[
-  {id:'f_blatt4',text:'Wie heißt das Stück auf dem vierten Notenblatt?',wenn:['tsch_blatt4'],nicht:['blatt4_benannt']},
-  {id:'f_blatt3',text:'Wie heißt das Stück auf dem dritten Notenblatt?',wenn:['tsch_blatt3'],nicht:['blatt3_benannt']},
-  {id:'f_blatt2',text:'Wie heißt das Stück auf dem zweiten Notenblatt?',wenn:['tsch_blatt2'],nicht:['blatt2_benannt']},
-  {id:'f_blatt1',text:'Wie heißt das Stück auf dem ersten Notenblatt?',wenn:['tsch_blatt1'],nicht:['blatt1_benannt']}, // die Namen der Melodien stehen seit K20 an den Hören-Orten
-  {id:'f_schloss',text:'Welche Zahl öffnet das Schloss an der Schublade?',wenn:['gelernt:jahr1892'],nicht:['geklaert:jahr1892']}]
+ fragen:[], // B16: die offenen Fragen („Wie heißt das Stück …?“, das Schloss) sind Aufgaben im Aufgabenbuch (aufgaben)
+ /* Aufgabenbuch (B16, WELT.aufgaben): Hauptaufgaben in der Reihenfolge, in der das Kind von ihnen erfährt. Ein Eintrag mit blatt ergibt vier Schritte nach den Mustern
+    (Stücke finden, zusammensetzen, Tschaikowski zeigen, aufs Pult legen und benennen); {akk} und {gen} sind „das zweite Notenblatt“ und „des zweiten Notenblatts“,
+    sobald das Blatt benannt ist, „das Notenblatt „Marsch““. Die Aufgaben mit ende:true sind der Auftrag des Akts; sie sind erst mit dem Ende des Akts erledigt.
+    gewichte: Anteil der Haupt- und der drei Nebenaufgaben am Fortschritt (Summe 1). */
+ aufgaben:{
+  muster:{finden:'Finde die Stücke {gen}.',zusammen:'Setze {akk} zusammen.',zeigen:'Zeig {akk} Tschaikowski.',benennen:'Leg {akk} auf das Notenpult und finde heraus, wie das Stück heißt.'},
+  gewichte:{haupt:0.7,nussknacker:0.1,instrumente:0.1,stuecke:0.1},
+  haupt:[
+   {id:'auftrag1',akt:1,ende:true,text:'Hilf Tschaikowski, seine verschwundenen Notenblätter wiederzufinden.',bekannt:['blatt_geklaut'],erledigt:['akt1_ende']},
+   {blatt:'b1',akt:1,ordnung:'erste',bekannt:['blatt_geklaut']},
+   {id:'schloss',akt:1,text:'Finde heraus, welche Zahl das Schloss der Schublade öffnet.',bekannt:['gelernt:jahr1892'],erledigt:['geklaert:jahr1892']},
+   {blatt:'b2',akt:1,ordnung:'zweite',bekannt:['blatt2_suche']},
+   {id:'auftrag2',akt:2,ende:true,text:'Hilf dem Dirigenten: Für die Proben braucht er die übrigen Notenblätter.',bekannt:['auftrag2'],erledigt:['akt2_ende']},
+   {blatt:'b3',akt:2,ordnung:'dritte',bekannt:['auftrag2']},
+   {id:'kulissen',akt:2,text:'Hilf dem Bühnenbauer, die Kulissen wieder aufzustellen.',bekannt:['gelernt:handlung2'],erledigt:['buehnenbild_steht']},
+   {blatt:'b4',akt:2,ordnung:'vierte',bekannt:['blatt3_benannt']}]}
 };
 
 /* Karte (Bild img/karte.jpg, 1280×714, in der Kartenansicht ebenso mit slice gezeigt, also dieselbe Umrechnung wie bei den Räumen): Stationen auf den gezeichneten Wahrzeichen, Wege mit Wegpunkten entlang der Straßen, Raum → Station.
@@ -940,6 +951,6 @@ const ZIEL=z=>['b1','b2','b3','b4'].every(b=>z.blaetter.includes(b)); // Akt 2: 
 /* Szene „Ende von Akt n“: titel und ausblick je Akt (der Ausblick verspricht nichts, was noch nicht freigegeben ist), BLAETTER_GESAMT für „zwei von acht Notenblättern“ */
 const BLAETTER_GESAMT=8;
 const AKTE=[
- {akt:1,titel:'Ankunft und Auftrag',ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
- {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',ziel:ZIEL,freigegeben:false,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']}];
+ {akt:1,titel:'Ankunft und Auftrag',raeume:['foyer','theater_aussen','markt','buero','arbeitszimmer','buchladen_aussen','buchladen'],ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
+ {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',raeume:['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'],ziel:ZIEL,freigegeben:false,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']}];
 if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,BLAETTER_GESAMT};
