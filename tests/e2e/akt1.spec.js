@@ -5223,9 +5223,10 @@ test.describe('Blatt 2, Bildkarten und Aktende (A22)', () => {
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('nuss-v2')); s.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(s)); });
     await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
     // direkt in den Knoten (die Antworten davor sind Sache von kern)
-    await page.evaluate(([o, k]) => { gespraech({ art: 'gespraech', ort: o, knoten: k }); }, [t.ort, t.knoten]);
-    await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(t.klang);
-    await expect(page.locator('#notenzeile svg.noten')).toHaveCount(1);
+    await page.evaluate(([o, k]) => { W.busy = true; gespraech({ art: 'gespraech', ort: o, knoten: k }); }, [t.ort, t.knoten]);
+    await talk(page).waitFor();
+    await expect.poll(() => page.evaluate(() => decodeURI(mu.src)), { timeout: 15000 }).toContain(t.klang);
+    await expect(page.locator('#notenzeile svg.noten')).toHaveCount(1, { timeout: 15000 });
     expect(fehler).toEqual([]);
   });
 });

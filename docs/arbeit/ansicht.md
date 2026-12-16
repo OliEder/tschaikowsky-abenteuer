@@ -1,8 +1,8 @@
 # Strang ansicht
 
-Stand (2026-12-16): Aufgaben A0 bis A13, A10, A15 bis A20 sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `integration/prototyp` (1c76778, Drehbuch-Generator), `strang/kern` bis K23 (567e9f6, Tasche und Hand) und `strang/medien` (2f5825a). K24 bis K27 kommen mit A22 (Spitze für Akt 1: ac239a3), K28 (Akt 2) erst mit A24. Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16): Aufgaben A0 bis A13, A10, A15 bis A20 und A22 sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `integration/prototyp` (neueste Fassung des Drehbuch-Generators), `strang/kern` bis K27 (ac239a3, Akt 1 vollständig) und `strang/medien` (Bildkarten, Zeiten, Einzeltöne). Als Nächstes A21 (Tastatur), dann A23 (Instrumente spielen); K28 (Akt 2) erst mit A24. Meine Dateien: Tabelle in `AGENTS.md`.
 
-Tests nach A20: `npm test` 989 grün (auch `tests/drehbuch.test.js`). Browser: zusammen 327 grün (Laufzeit etwa 5,5 Minuten). `pruefe:paket` und `pruefe:drehbuch` melden „veraltet“ (erzeugte Dateien der Integration). Ein echtes iPhone oder iPad: noch nicht.
+Tests nach A22: `npm test` 1091 grün (auch `tests/drehbuch.test.js`). Browser: zusammen 332 grün (etwa 6 Minuten; das Durchspiel über beide Blätter bis zum Aktende etwa 70 Sekunden). `pruefe:paket` und `pruefe:drehbuch` melden „veraltet“ (erzeugte Dateien der Integration). Ein echtes iPhone oder iPad: noch nicht.
 
 ## Erledigt
 | Aufgabe | Commit | Inhalt |
@@ -29,6 +29,7 @@ Tests nach A20: `npm test` 989 grün (auch `tests/drehbuch.test.js`). Browser: z
 | A18 | 01f6a57, d347ebc, 579b8f5, 1963899, 7b255d6, 959fc08, 1dddd3e, 8b203aa | Wer spricht, ist einmal zu sehen (keine große Figur, die Raumfigur bzw. Pip leuchtet); das Kind hält neben der Figur; geführte Anfangsszene ohne Beenden; Merge K22a mit Hören-Orten in ihrer Fassung; touch-action berechnet geprüft; Telefon quer Szene links und Gespräch rechts, hoch Szene oben, großer Bildschirm Feld neben Kind und Figur; Kleinigkeiten (title, Blase, Fokusfalle, esc); Tests von Wartezeiten und Raumtiteln entkoppelt; Mutationen 23 von 24 (eine gleichwertig: das Leuchten nach dem Gespräch räumt auch der Beobachter ab; die Fokusfalle wurde erst nach dem Schärfen des Tests erkannt) |
 | A19 | a5d120b, 07b54ca, c9184be, 07952af, 743a5cf, 2372bd0, fd2e092, 2bfb733 | Merge main und K22b/c; Türen sagen, wohin sie führen; Pip antippbar, Knöpfe leuchten, Tschaikowskis Rat; Blickrichtung und Mindestabstand; mitlaufende Noten (zeiten.json); Notizbuch als Buch; Fassung im Kopf, „Ich summe es“, „Weiter“ mit Wort, Feld im Hochformat unter der Szene; Mutationen 26 von 26 (zwei erst nach geschärften Tests, eine im Node-Test) |
 | A20 | b54dbc5, 910194e | Merge integration/prototyp und K23; Leiste mit Stadtplan, Tasche und Hand, Fenster der Tasche, Ansicht mit den Aktionen aus `taschenInhalt`, Hand an der Figur, `passt_nicht`, Tasche-Satz statt Sperrgrund, `abgelegt` (Blatt auf dem Pult), Notizbuch-Seite Notenblätter; Mutationen 14 von 14 |
+| A22 | 482bed6, 1b527a7, 8b165e0 | Merge K24 bis K27, medien und integration; Bildkarten ordnen (Knopf zum Prüfen), mehrere Blätter auf dem Pult, Aktende als kleine Szene, Klänge an ihrem Ort (kein Anhören im Notizbuch), Knoten mit takt und zeigt; Durchspiel über beide Blätter bis zum Aktende; Mutationen 13 von 13 |
 | K18 eingemischt | 2667f20, 1d1a613 | Merge von `strang/kern` (K18a bis K18d); Gesprächs- und Notizbuchtests lesen die sichtbaren Antworten und das Vorwissen aus den Daten, das Durchspiel prüft das Zehn-Uhr-Tor und kommt über die Anlaufstelle zum Klavier |
 
 ### Messwerte und Entscheidungen (A13)
@@ -89,6 +90,14 @@ Bildschirmfotos (Scratchpad der Sitzung, `a17/`): `pult-<schritt>-{1100x700,750x
 - **Tests**: `tascheAuf`, `ansehenG`, `nimm`, `inTasche`, `pultTippen` in akt1; das Durchspiel protokolliert `hand:<id>` und prüft es für jeden Gegenstand mit `nimmt`.
 - **Notizbuch, Notenblätter**: `WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE)`, Ort als Satz (`woText`), Summen mit Marke. Die neue Regel „Klänge gehören an ihren Ort“ (K26) ist noch nicht umgesetzt; heute hat jede Melodie im Notizbuch noch „Anhören“.
 
+### Blatt 2, Bildkarten und Aktende (A22)
+- **Bildkarten** (`reihenfolge(id)`): Fenster `.ov2.reihe`, Karten mit Bild und Kurztext als `alt`, `aria-label` „Platz i von n: Text“. Geprüft wird mit „So ist es richtig?“ (24 Lagen bei vier Karten: Durchprobieren ohne Hinsehen soll sich nicht lohnen); `stimmt` je Platz wird nicht gezeigt (das verriete die Lösung schrittweise). Im Hochformat zwei Spalten; die Sätze der Figur rollen in ihrem Feld, damit Karten und Knopf im Bild bleiben.
+- **Blätter auf dem Pult**: aus `WELT.notenblaetter` (`wo.art==='pult'`), gestapelt am Pult-Ort, auch wenn der Ort unsichtbar ist (`.aufpult[data-blatt]`, `pointer-events:none`).
+- **Aktende** (`aktEnde(n)`): nach den Zeilen des Orts mit `akt_ende` ein Fenster mit geretteten Blättern (Name und Notenbild), den ersten vier Einträgen aus Gelernt, Nussknackern und Instrumenten; „Weiter spielen“. Überschriften der Szene stehen in `ansicht.js`; die Gesamtzahl der Blätter (acht) fehlt in den Daten (Wunsch an kern).
+- **Klänge an ihrem Ort** (K26): Das Notizbuch bietet kein Anhören mehr; „Spielen mit …“ zeigt die Ansicht erst mit A23.
+- **Durchspiel**: Wählt an einem Knoten, an dem alles schon gewählt ist, eine Antwort, hinter der laut Daten noch eine neue wartet (sonst die letzte); löst Bildkarten (`ordneKarten`) und `choice` aus den Daten; erspielt die Bedingung des Aktendes und prüft den Abschluss.
+- **Vorzeichnung** (B vorn statt an jeder Note): verschoben, bis Akt 2 Daten mit Tonart liefert (nach A24).
+
 ### Ersetzte Tests (A10)
 Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden Dateien viele Tests rot (der Vergleichslauf wurde nach 28 Roten abgebrochen: die 9 aus dem Auftrag, die übrigen durch den neuen Start, je zur Hälfte in `prototyp.spec.js` und `akt1.spec.js`). Verbleib in `prototyp.spec.js`:
 - „Prototyp: vom Markt bis zum ersten Notenblatt“ → ersetzt durch „Akt 1 vom Start bis zum ersten Notenblatt auf dem Pult“ (akt1, A10).
@@ -121,6 +130,8 @@ Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden 
 **Frage an den Auftraggeber (A17):** Der Schlüssel muss jetzt erst in der Ansicht „in die Hand genommen“ werden, bevor er die Bürotür öffnet. Soll die Tür ihn stattdessen von selbst nehmen, wenn er in der Tasche liegt (eine Datenfrage für kern: `mit` ohne Auswahl)? Und soll der Knopf am Pult „🎶 Summen anhören“ heißen (das Kind summt ja nicht selbst)?
 
 **medien oder kern (aus A19):** die Blickrichtung je Figurenbild als Datum (heute `BLICK` in `ansicht.js`: alle nach rechts, der Nussknacker nach vorn). Eine Handschrift mit freier Lizenz im Projekt (heute Systemschriften: Bradley Hand, Segoe Print, Chalkboard SE, Comic Sans).
+
+**kern (aus A22):** die Gesamtzahl der Blätter und gern Titel und Ausblick des Aktendes als Daten (zum Beispiel `AKTE[1]={titel, blaetterGesamt:8, ausblick}`), damit die Szene nichts selbst formulieren muss.
 
 **Auftraggeber (aus A18):** `tests/e2e/akt1.spec.js` und `tests/e2e/mobil.spec.js` in die Tabelle von `AGENTS.md` beim Strang ansicht aufnehmen. In `app.js` eine Option für `dialog()` und `cast()` (zum Beispiel `dialog(box,lines,done,extra,{cast:false})` und ein Ereignis oder Rückruf je Zeile mit der Sprecherkennung), damit die Welt keine große Figur ausblendet und den Sprecher nicht aus dem Bild der Sprechblase lesen muss.
 
