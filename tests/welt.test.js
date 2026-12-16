@@ -1894,6 +1894,7 @@ test('migriere (B1): mit Katalog kommen gesammelte kleine Instrumente in die Tas
   assert.deepEqual(WELT.migriere(alt,KAT_S).tasche,['karte','triangel','floete']);assert.equal(WELT.migriere(alt,KAT_S).hand,'triangel');
   assert.deepEqual(WELT.migriere(alt).tasche,['karte','triangel']);assert.deepEqual(alt.tasche,['karte','triangel'],'der alte Stand bleibt');
   const n=WELT.migriere(WELT.migriere(alt,KAT_S),KAT_S);assert.deepEqual(n.tasche,['karte','triangel','floete']);
+  const ohne=JSON.parse(JSON.stringify(alt));delete ohne.flaggen['instrument:floete'];assert.deepEqual(WELT.migriere(ohne,KAT_S).tasche,['karte','triangel'],'ein Instrument, das das Kind nie bekommen hat, kommt nicht in die Tasche');
 });
 
 /* ---- K33 (Rest): Gegenversuche zu B15 und B16 ---- */
@@ -1915,4 +1916,18 @@ test('Weg-Hinweis (B15): Pips Ziel im Nachbarraum ist der offene, sichtbare Ort 
   const{R,z}=zweiNuesse();erkunde(z,R,['schloss','bild','n']);WELT.geloest(z,R,'schloss');WELT.gelesen(z,'w');
   assert.deepEqual(WELT.hinweis(z,R,[],zuf(0.5),WARTE).weiter,{raum:'b',ort:'n'});
   z.flaggen['nuss:b']=true;assert.deepEqual(WELT.hinweis(z,R,[],zuf(0.5),WARTE).weiter,{raum:'b',ort:'kiste'},'ist auch der gefunden, bleibt die gesperrte Kiste');
+});
+
+/* ---- Wünsche der Darstellung: Tempo eines Vorspiels, Figur beim Vorspielen (B17) ---- */
+test('vorspielTempo: Millisekunden je Einheit aus dem vorspiel, sonst die Vorgabe 180',()=>{
+  assert.equal(WELT.VORSPIEL_TEMPO,180);
+  assert.equal(WELT.vorspielTempo({instrument:'kontrabass',melodie:'walzer'}),180);assert.equal(WELT.vorspielTempo({instrument:'kontrabass',melodie:'schneeflocken',tempo:125}),125);
+  assert.equal(WELT.vorspielTempo(null),180);assert.equal(WELT.vorspielTempo({tempo:'x'}),180);
+});
+test('figurBild (B17): beim Vorspielen auf einem Instrument zeigt der Ort seine Figur dafür (figurVorspiel), sonst die gewöhnliche; ein Ort ohne Figur null',()=>{
+  const o={id:'bb',figur:'buehnenbauer',figurVorspiel:{kontrabass:'buehnenbauer-bass'}};
+  assert.equal(WELT.figurBild(o),'buehnenbauer');assert.equal(WELT.figurBild(o,null),'buehnenbauer');
+  assert.equal(WELT.figurBild(o,{instrument:'kontrabass',melodie:'walzer'}),'buehnenbauer-bass');
+  assert.equal(WELT.figurBild(o,{instrument:'floete',melodie:'walzer'}),'buehnenbauer','ein anderes Instrument: die gewöhnliche Figur');
+  assert.equal(WELT.figurBild({id:'x',figur:'tsch'},{instrument:'kontrabass'}),'tsch');assert.equal(WELT.figurBild({id:'x'}),null);
 });

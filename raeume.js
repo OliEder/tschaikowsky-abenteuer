@@ -442,7 +442,7 @@ const RAEUME={
   orte:[
    {id:'tuer',art:'ausgang',x:5,y:74,cap:'Zurück ins Foyer',darstellung:'platz',fuehrt:'Foyer',flaeche:[[0,68,12,100]],ziel:['foyer','ballettsaal']},
    /* Kinder der Tanzgruppe: Warja (lebhaft, vorlaut, herzlich), Kolja (verträumt), Sonja (ernst, fleißig, tanzt die Clara) */
-   {id:'warja',art:'gespraech',x:36,y:90,cap:'Warja',figur:'warja',
+   {id:'warja',art:'gespraech',x:74,y:90,cap:'Warja',figur:'warja',
     start:[{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['W|Hallo! Ich bin Warja. Du bist doch die mit den Notenblättern, oder?','W|Meine Tante hat den Süßwarenladen in der Stadt. Da gibt es Marzipan in allen Farben!'],optionen:[
@@ -450,7 +450,7 @@ const RAEUME={
        {text:'Bis später!',ende:true}]},
      tanz:{lines:['W|Ich bin eine Schneeflocke! Wir wirbeln über die Bühne, so schnell wir können.','W|Iwanow ruft dann immer: Leichter, Warja, leichter!'],optionen:[
        {text:'Viel Spaß!',ende:true}]}}},
-   {id:'kolja',art:'gespraech',x:56,y:88,cap:'Kolja',figur:'kolja',
+   {id:'kolja',art:'gespraech',x:94,y:88,cap:'Kolja',figur:'kolja',
     start:[{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['N|Oh, hallo. Entschuldige, ich habe gerade geträumt.','N|Ich bin Kolja. Ich tanze einen Zinnsoldaten in der Schlacht gegen die Mäuse.'],optionen:[
@@ -458,7 +458,7 @@ const RAEUME={
        {text:'Bis später!',ende:true}]},
      traum:{lines:['N|Von Schiffen! Im Hafen liegen Schiffe aus aller Welt.','N|Beim Tanzen denke ich manchmal auch daran. Dann stolpere ich fast über meine eigenen Füße.'],optionen:[
        {text:'Pass gut auf dich auf!',ende:true}]}}},
-   {id:'sonja',art:'gespraech',x:76,y:90,cap:'Sonja',figur:'sonja',
+   {id:'sonja',art:'gespraech',x:114,y:90,cap:'Sonja',figur:'sonja',
     start:[{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['S|Psst, ich übe gerade. Ich bin Sonja und tanze die Clara.','S|Clara ist das Mädchen, das den Nussknacker geschenkt bekommt.'],optionen:[
@@ -660,7 +660,7 @@ const RAEUME={
   eingaenge:{tor:[130,94]},
   orte:[
    {id:'tor',art:'ausgang',x:150,y:52,cap:'Hinaus vor die Werkstatt',darstellung:'tuer',fuehrt:'Hof',flaeche:[[142,14,160,90]],ziel:['buehnenbau_aussen','tor']},
-   {id:'buehnenbauer',art:'gespraech',x:100,y:93,cap:'Bühnenbauer',figur:'buehnenbauer',
+   {id:'buehnenbauer',art:'gespraech',x:100,y:93,cap:'Bühnenbauer',figur:'buehnenbauer',figurVorspiel:{kontrabass:'buehnenbauer-bass'},
     /* Die Katastrophe nach Blatt 3: ein Seil ist gerissen, die Kulissen der zweiten Hälfte liegen durcheinander. Danach schenkt er den Kontrabass. */
     start:[{wenn:['blatt3_benannt'],nicht:['gelernt:handlung2'],knoten:'unglueck'},{wenn:['buehnenbild_steht'],nicht:['instrument:kontrabass'],knoten:'bass'},{knoten:'hallo'}],
     knoten:{
@@ -709,7 +709,7 @@ const RAEUME={
     sperrgrund:'Z|Erst müssen die Kulissen in die richtige Reihenfolge. Das probieren wir am Modelltheater aus.',
     nachFund:[{hat:['blatt4_b'],ohne:['blatt4_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_c'],ohne:['blatt4_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_b','blatt4_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
     raetsel:{zuordnen:'stimmung',frage:['Z|Zu jeder Kulisse gehört eine Musik. Ich zupfe sie dir vor, und du sagst mir, wie sie klingt!','Z|Im Wald zum Beispiel tanzen die Schneeflocken einen Walzer.'],
-     paare:[{id:'k_wald',bild:'img/karten/k_wald.webp',text:'Der verschneite Wald',vorspiel:{instrument:'kontrabass',melodie:'schneeflocken'},passt:'wirbelnd'},
+     paare:[{id:'k_wald',bild:'img/karten/k_wald.webp',text:'Der verschneite Wald',vorspiel:{instrument:'kontrabass',melodie:'schneeflocken',tempo:125},passt:'wirbelnd'},
       {id:'k_schloss',bild:'img/karten/k_schloss.webp',text:'Das Zuckerschloss',vorspiel:{instrument:'kontrabass',melodie:'zuckerfee'},passt:'zart'},
       {id:'k_fest',bild:'img/karten/k_fest.webp',text:'Der Festsaal',vorspiel:{instrument:'kontrabass',melodie:'rohrfloeten'},passt:'leicht'},
       {id:'k_blumen',bild:'img/karten/k_blumen.webp',text:'Der Blumengarten',vorspiel:{instrument:'kontrabass',melodie:'walzer'},passt:'schwingend'}],
@@ -965,4 +965,7 @@ const BLAETTER_GESAMT=8;
 const AKTE=[
  {akt:1,titel:'Ankunft und Auftrag',raeume:['foyer','theater_aussen','markt','buero','arbeitszimmer','buchladen_aussen','buchladen'],ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
  {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',raeume:['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'],ziel:ZIEL,freigegeben:true,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']}];
-if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,BLAETTER_GESAMT};
+/* Größe der Figuren gegen einen stehenden Erwachsenen (die Bilder in img/fig sind alle gleich hoch, die Menschen darauf nicht): der Pianist sitzt, die Kinder der
+   Tanzgruppe sind so groß wie das Spielkind (1/1,22), am Kontrabass ragt die Schnecke über den Kopf des Bühnenbauers. Ohne Eintrag gilt 1. */
+const FIGUREN={korrepetitor:{groesse:0.85},warja:{groesse:0.82},kolja:{groesse:0.82},sonja:{groesse:0.82},'buehnenbauer-bass':{groesse:1.07}};
+if(typeof module!=='undefined')module.exports={RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,BLAETTER_GESAMT,FIGUREN};

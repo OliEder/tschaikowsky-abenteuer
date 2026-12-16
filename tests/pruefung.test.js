@@ -1979,3 +1979,30 @@ for(const[wer,baue,meldung]of[
  ['Spielort des großen Instruments ohne zeige',()=>{const R=grossWelt();delete R.a.orte.find(o=>o.id==='gs').zeige;return[R,katGross(),gegInstr0()]},'Katalog: Instrument glockenspiel: ein großes Instrument braucht einen Spielort (spielbar glockenspiel, zeige wenn instrument:glockenspiel)'],
  ['Antwort gibt ein großes Instrument in die Tasche',()=>{const R=grossWelt();tschIn(R).knoten.hallo.optionen[0].gibt='glockenspiel';return[R,katGross(),gegInstr()]},'b.tsch: das große Instrument glockenspiel passt nicht in die Tasche (kein gibt)'],
 ])test('prüfen (B1): '+wer,()=>{const[R,K,G]=baue();hat(pruefInstr(R,K,G),meldung)});
+
+/* ---- Wünsche der Darstellung: tempo am vorspiel, Größe je Figur (FIGUREN), Figur beim Vorspielen (figurVorspiel, B17) ---- */
+const vorspielWelt=()=>{const R=gehoertWelt(),t=tschIn(R);t.figur='tsch';t.knoten.hallo.vorspiel={instrument:'glockenspiel',melodie:'walzer',tempo:125};t.figurVorspiel={glockenspiel:'tsch-glocken'};return R};
+const FIG=()=>({tsch:{groesse:1},'tsch-glocken':{groesse:1.07}});
+const pruefVorspiel=(R,F=FIG())=>PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert(),figuren:F});
+test('prüfen: vorspiel mit tempo, eine Figur beim Vorspielen und die Größen der Figuren sind gültig',()=>{assert.deepEqual(pruefVorspiel(vorspielWelt()),[])});
+for(const[wer,aendere,meldung]of[
+ ['tempo als Text',R=>{tschIn(R).knoten.hallo.vorspiel.tempo='schnell'},'b.tsch: Knoten hallo: vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)'],
+ ['tempo zu schnell',R=>{tschIn(R).knoten.hallo.vorspiel.tempo=20},'b.tsch: Knoten hallo: vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)'],
+ ['tempo mit Komma',R=>{tschIn(R).knoten.hallo.vorspiel.tempo=125.5},'b.tsch: Knoten hallo: vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)'],
+ ['figurVorspiel ohne figur',R=>{delete tschIn(R).figur},'b.tsch: figurVorspiel nur mit figur'],
+ ['figurVorspiel als Text',R=>{tschIn(R).figurVorspiel='tsch-glocken'},'b.tsch: figurVorspiel muss je Instrument den Namen einer Figur nennen'],
+ ['figurVorspiel mit Pfad statt Name',R=>{tschIn(R).figurVorspiel={glockenspiel:'img/fig/x.webp'}},'b.tsch: figurVorspiel muss je Instrument den Namen einer Figur nennen'],
+ ['figurVorspiel für ein Instrument, das es nicht gibt',R=>{tschIn(R).figurVorspiel={geige:'tsch-glocken'}},'b.tsch: figurVorspiel: geige ist kein Melodieinstrument im Katalog'],
+ ['figurVorspiel für ein Instrument, das im Raum niemand vorspielt',R=>{delete tschIn(R).knoten.hallo.vorspiel},'b.tsch: figurVorspiel: im Raum b spielt niemand glockenspiel vor'],
+])test('prüfen: '+wer,()=>{const R=vorspielWelt();aendere(R);hat(pruefVorspiel(R),meldung)});
+test('prüfen: tempo auch am vorspiel eines Paars (zuordnen)',()=>{
+  const R=zuordWelt();zuIn(R).paare[0].vorspiel.tempo=125;assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),[]);
+  zuIn(R).paare[0].vorspiel.tempo=0;hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),'b.zu: zuordnen: Paar wald: vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)');
+});
+test('prüfen: FIGUREN nennt je Figur eine Größe (0,3 bis 1,5) und nur Figuren, die in den Räumen vorkommen',()=>{
+  hat(pruefVorspiel(vorspielWelt(),{...FIG(),tsch:{groesse:2}}),'Figuren: tsch: groesse muss eine Zahl von 0.3 bis 1.5 sein');
+  hat(pruefVorspiel(vorspielWelt(),{...FIG(),tsch:{}}),'Figuren: tsch: groesse muss eine Zahl von 0.3 bis 1.5 sein');
+  hat(pruefVorspiel(vorspielWelt(),{...FIG(),geist:{groesse:1}}),'Figuren: geist kommt in keinem Raum vor');
+  hat(pruefVorspiel(vorspielWelt(),['tsch']),'Figuren: muss ein Objekt sein');
+  const F=FIG();delete F['tsch-glocken'];assert.deepEqual(pruefVorspiel(vorspielWelt(),F),[],'eine Figur ohne Eintrag hat die Größe 1');
+});

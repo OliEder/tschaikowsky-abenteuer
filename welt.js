@@ -454,6 +454,13 @@ const WELT=(()=>{
       .map(([m,x])=>({id:m,name:x.name,takt:x.takt,noten:x.noten,lines:eigen(S,m)&&Array.isArray(S[m])?S[m]:[]}));
     return{art:'spielen',ort:id,instrument:o.spielbar,melodien}}
 
+  /* Vorspiel (jemand spielt eine Melodie auf einem Instrument, vorspiel:{instrument,melodie,tempo}): tempo in Millisekunden je Einheit der Katalognoten, ohne Angabe 180.
+     figurBild: das Bild, das ein Ort mit Figur zeigt; solange im Raum ein Vorspiel v klingt und der Ort für dessen Instrument eine eigene Figur hat (figurVorspiel), diese (B17). */
+  const VORSPIEL_TEMPO=180;
+  const vorspielTempo=v=>einfach(v)&&Number.isInteger(v.tempo)&&v.tempo>0?v.tempo:VORSPIEL_TEMPO;
+  const figurBild=(o,v=null)=>{if(!einfach(o)||typeof o.figur!=='string')return null;
+    const F=einfach(o.figurVorspiel)?o.figurVorspiel:{};return einfach(v)&&typeof v.instrument==='string'&&eigen(F,v.instrument)?F[v.instrument]:o.figur};
+
   /* Instrumente in der Tasche (B1, K33): Ein kleines Instrument (im Katalog ohne gross und ohne ort) ist ein Gegenstand gleichen Namens; liegt es in der Hand,
      liefert spieleMit, was sich damit spielen lässt: ein Melodieinstrument die gehörten und benannten Melodien (spielart melodie), Schlagwerk alle gehörten
      Melodien zum Mittippen (spielart mittippen, Name erst, wenn bekannt). Große Instrumente spielt das Kind an ihrem Ort (spielbar, WELT.spielen). */
@@ -773,6 +780,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,aufgaben,spieleMit,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,figurBild,VORSPIEL_TEMPO,vorspielTempo,aufgaben,spieleMit,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

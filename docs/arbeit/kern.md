@@ -43,6 +43,10 @@ Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K34** Kleine Wünsche der Darstellung (aus A24): Im Ballettsaal stehen Warja, Kolja, Sonja jetzt rechts der Bank vor dem Spiegel (x 74, 94, 114), keine Figur steht
+  mehr vor einem Anker (Test über alle Räume). `vorspiel.tempo` (Millisekunden je Einheit, 60 bis 400; Vorgabe `WELT.VORSPIEL_TEMPO` 180, `WELT.vorspielTempo(v)`),
+  der Schneeflockenwalzer 125. `FIGUREN` (Größe je Figurenbild gegen einen stehenden Erwachsenen). **B17:** `figurVorspiel` am Ort und `WELT.figurBild(o,v)`.
+  Schnittstelle unten („K34, für die Ansicht“).
 - **K33 Rest** (nach der Übergabe): (1) **Suchlauf wieder 8770 Zustände.** Ursache des Wachstums auf 9486: `zeige:{wenn:['instrument:kontrabass']}` am Spielort im
   Graben machte die Flagge wirksam; das Geschenk des Bühnenbauers ist freiwillig, also gab es alle Stände danach doppelt. Jetzt läuft das Instrument eines Spielorts
   **neben** dem Schlüssel mit (`PRUEFUNG.nebenFlaggen`, `mehrNeben`): Kommt ein Stand mit dem Instrument an einem schon bekannten Schlüssel an, wird der Schlüssel einmal
@@ -184,6 +188,21 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   Zuschauerraum: `zuschauerraum-probe.jpg` mit `buehnenbild_steht` bis `akt2_ende`.
 - Übergang in Akt 2 jetzt an der blau-goldenen Tür (`foyer.zuschauerraum`, `akt_ende:1`); die Rundbogentür `foyer.ballettsaal` öffnet mit `auftrag2`.
 - Eine Melodie mit `vorlaeufig:true` hat noch keine Noten und Klänge (derzeit keine; der Schneeflockenwalzer hat seit dem Nachtrag K30 Noten).
+
+**K34, für die Ansicht (ersetzt `VORSPIEL_MS` und `FIGUR_FAKTOR` in `ansicht.js`):**
+- **Tempo eines Vorspiels:** `WELT.vorspielTempo(v)` liefert die Millisekunden je Einheit der Katalognoten (`v.tempo`, sonst 180); `v` ist das `vorspiel` aus
+  `WELT.knoten(...)` oder aus einem Paar von `WELT.zuordnung(...)`. Der Schneeflockenwalzer (Kulisse Wald) trägt `tempo:125`.
+- **Größe der Figuren:** `FIGUREN` aus `raeume.js` (`{<figur>:{groesse}}`, Faktor gegen einen stehenden Erwachsenen, ohne Eintrag 1): Höhe einer Figur =
+  `skala(y,massstab)*PROPORTION.ERWACHSEN*((FIGUREN[name]||{}).groesse||1)`, `name` aus `WELT.figurBild`. Die Größe hängt am Bild, nicht am Ort (die Bilder sind alle
+  620 Pixel hoch, die Menschen darauf nicht): `korrepetitor` 0.85 (sitzt), `warja`, `kolja`, `sonja` 0.82 (so groß wie das Spielkind, 1/1,22; **bisher zeichnet die
+  Ansicht sie so groß wie Erwachsene**), `buehnenbauer-bass` 1.07 (die Schnecke ragt über den Kopf); mit Akt 3 kommen `kolja-bank` (0,8 eines stehenden Kindes) und die
+  Ersatzkinder dazu. Das alte Feld `hoehe` am Ort (feste Höhe in Einheiten) bleibt erlaubt, kein Ort nutzt es.
+- **B17, Figur beim Vorspielen:** `WELT.figurBild(o,v)` gibt den Namen des Bilds (`img/fig/<name>.webp`): ohne `v` die gewöhnliche Figur `o.figur`; mit einem laufenden
+  Vorspiel `v` die Figur aus `o.figurVorspiel[v.instrument]`, wenn der Ort eine hat. Regel für die Ansicht: Solange in einem Raum ein Vorspiel klingt (Knoten mit `vorspiel`
+  oder das Hören eines Paars am Rätsel `zuordnen`), jede Figur des Raums mit `WELT.figurBild(o,v)` zeichnen, danach wieder mit `WELT.figurBild(o)`. Heute:
+  `buehnenbau.buehnenbauer` mit `figurVorspiel:{kontrabass:'buehnenbauer-bass'}` (Knoten `brummen` und die vier Kulissen an `buehnenbau.stimmung`). Fußpunkt und Lage
+  bleiben (`WELT.figurLage`). `pruefung.js`: nur mit `figur`, das Instrument ist ein Melodieinstrument, und im selben Raum spielt jemand darauf vor.
+- **Ballettsaal:** neue Lagen der Kinder (Warja 74/90, Kolja 94/88, Sonja 114/90); die Bank (Anker 48/66) ist frei.
 
 **K33, für die Ansicht:**
 - **B1, Übergang:** Die alten Felder bleiben eine Version lang: `notizbuch().melodien[].spielbarMit`/`mittippenMit` und `notizbuch().instrumente` (künftig nur Instrumentenkunde).

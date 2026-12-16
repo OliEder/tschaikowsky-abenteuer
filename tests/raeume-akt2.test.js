@@ -337,3 +337,35 @@ test('B1 in den Daten: jedes Instrument, das das Kind bekommt, ist ein Gegenstan
   for(const g of klein){assert.equal(GEGENSTAENDE[g].instrument,g);assert.ok(I[g]&&!I[g].gross&&!I[g].ort,g)}
   assert.deepEqual(Object.keys(I).filter(i=>I[i].gross),['kontrabass']);
 });
+
+/* ---- Wünsche der Darstellung (A24): Bank frei, Tempo des Vorspiels, Größe der Figuren, Bühnenbauer am Kontrabass (B17) ---- */
+const{FIGUREN}=require('../raeume.js');
+const groesse=f=>(FIGUREN[f]||{}).groesse??1,ERWACHSEN=1.22; // PROPORTION.ERWACHSEN in ansicht.js
+const figurKasten=(rid,o)=>{const h=kind(rid,o.y)*ERWACHSEN*groesse(o.figur),b=0.2*h;return[o.x-b,o.y-h,o.x+b,o.y]};
+test('Ballettsaal: keine Figur steht vor der Bank (weder vor ihrem Anker noch vor ihrer Fläche); die drei Kinder stehen vor dem Spiegel',()=>{
+  const bank=ort('ballettsaal','bank'),[bx1,by1,bx2,by2]=bank.flaeche[0];
+  for(const o of RAEUME.ballettsaal.orte.filter(o=>o.figur)){const[x1,y1,x2,y2]=figurKasten('ballettsaal',o);
+    assert.ok(!kastenKreis([x1,y1,x2,y2],bank),o.id+' verdeckt den Anker der Bank');
+    assert.ok(x2<bx1||x1>bx2||y2<by1||y1>by2,o.id+' steht vor der Fläche der Bank')}
+  for(const id of['warja','kolja','sonja']){const o=ort('ballettsaal',id);assert.ok(o.x>bx2+6&&o.x<130,id)}
+});
+test('In keinem Raum verdeckt eine Figur den Anker eines Orts, der zugleich zu sehen ist (Figuren stehen vorn und fangen den Tipp)',()=>{
+  for(const[rid,r]of Object.entries(RAEUME))for(const f of r.orte.filter(o=>o.figur))for(const o of r.orte)if(o!==f&&!o.figur&&!nieZugleich(f,o)&&o.art!=='versteck'){
+    const[x1,y1,x2,y2]=figurKasten(rid,f);assert.ok(!(o.x>x1&&o.x<x2&&o.y>y1&&o.y<y2),rid+': '+f.id+' steht vor dem Anker von '+o.id)}
+});
+test('Größe der Figuren (FIGUREN): der sitzende Pianist 0,85, die Kinder so groß wie das Spielkind, Kolja auf der Bank 0,8 davon, der Bühnenbauer am Bass 1,07; jede Datei liegt vor',()=>{
+  assert.equal(FIGUREN.korrepetitor.groesse,0.85);assert.equal(FIGUREN['buehnenbauer-bass'].groesse,1.07);
+  for(const k of['warja','kolja','sonja'])assert.equal(FIGUREN[k].groesse,0.82,k);
+  assert.equal(FIGUREN['kolja-bank'],undefined,'kommt mit Akt 3 (0,8 eines stehenden Kindes)');
+  for(const f of Object.keys(FIGUREN))da('img/fig/'+f+'.webp');
+  assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,{...extra,figuren:FIGUREN}),[]);
+});
+test('B17: Beim Vorspielen steht der Bühnenbauer mit dem Kontrabass da (figurVorspiel); der Schneeflockenwalzer wird langsamer gezupft (125 ms je Einheit, sonst 180)',()=>{
+  const b=ort('buehnenbau','buehnenbauer');assert.deepEqual(b.figurVorspiel,{kontrabass:'buehnenbauer-bass'});da('img/fig/buehnenbauer-bass.webp');
+  assert.equal(WELT.figurBild(b,b.knoten.brummen.vorspiel),'buehnenbauer-bass');assert.equal(WELT.figurBild(b),'buehnenbauer');
+  const paare=ort('buehnenbau','stimmung').raetsel.paare;
+  assert.deepEqual(paare.map(p=>[p.id,WELT.vorspielTempo(p.vorspiel)]),[['k_wald',125],['k_schloss',180],['k_fest',180],['k_blumen',180]]);
+  for(const p of paare)assert.equal(WELT.figurBild(b,p.vorspiel),'buehnenbauer-bass',p.id);
+  const z=imAkt2({buehnenbild_steht:true});z.raum='buehnenbau';
+  assert.equal(WELT.zuordnung(z,RAEUME,'stimmung',()=>0.5).paare.find(p=>p.id==='k_wald').vorspiel.tempo,125,'zuordnung reicht das Tempo durch');
+});

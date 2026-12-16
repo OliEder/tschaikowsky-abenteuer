@@ -13,6 +13,8 @@ const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel'
 const ORCHESTER_FASSUNGEN=['orchester','streicher','floeten']; // nur in Räumen mit musik:'orchester' (Orchestergraben, Zuschauerraum)
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBDGHZWNS]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja, dann "|" und Text
+const tempoOk=t=>t===undefined||(Number.isInteger(t)&&t>=60&&t<=400); // tempo eines vorspiel: Millisekunden je Einheit der Katalognoten (Vorgabe WELT.VORSPIEL_TEMPO)
+const FIGURNAME=/^[a-z0-9]+(-[a-z0-9]+)*$/; // Name einer Figur (Bild img/fig/<name>.webp)
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar
 const MASSSTAB_MIN=0.6,MASSSTAB_MAX=2.2; // Faktor für die Größe der Figuren eines Raums (Standard 1)
 const FLAECHE_MAX=4,TIPPKREIS=9; // höchstens vier Rechtecke je Fläche; Radius der kleinsten Tippstelle eines Orts in der Ansicht (TIPP_MIN 18 in ansicht.js)
@@ -78,6 +80,7 @@ function pruefeRaetsel(q,fe){
         if(!text(p.text))fe('zuordnen: Paar '+n+' braucht text');
         if(p.bild!==undefined&&p.bild!=='img/karten/'+n+'.webp')fe('zuordnen: Paar '+n+' braucht bild img/karten/'+n+'.webp');
         if(p.vorspiel!==undefined&&!(obj(p.vorspiel)&&text(p.vorspiel.instrument)&&text(p.vorspiel.melodie)))fe('zuordnen: Paar '+n+': vorspiel braucht instrument und melodie');
+        else if(obj(p.vorspiel)&&!tempoOk(p.vorspiel.tempo))fe('zuordnen: Paar '+n+': vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)');
         if(!aids.includes(p.passt))fe('zuordnen: Paar '+n+' passt zu keiner Antwort')}
       if(new Set(P.map(p=>p.passt)).size!==P.length)fe('zuordnen: jede Antwort passt zu genau einem Paar')}}
   if(a==='dirigieren'){ // Tempo und Lautstärke in Stufen, Ziele je Durchgang, Rückmeldung je Abweichung; Melodie und Fassung prüft pruefeVerweise
@@ -203,7 +206,8 @@ function pruefeGespraech(o,fe){
     if(n.leuchtet!==undefined&&!(Array.isArray(n.leuchtet)&&n.leuchtet.length&&n.leuchtet.every(x=>LEUCHTET.includes(x))))m('leuchtet kennt nur pip, notizbuch und karte');
     if(n.zeigt!==undefined&&!['tasche','notizbuch:instrumente'].includes(n.zeigt))m('zeigt kennt nur tasche und notizbuch:instrumente'); // nach einem Geschenk zeigt die Ansicht die Tasche (B1; notizbuch:instrumente bis zur Umstellung der Ansicht)
     if(n.takt!==undefined&&!(obj(n.takt)&&text(n.takt.melodie)&&text(n.takt.fassung)))m('takt braucht melodie und fassung');
-    if(n.vorspiel!==undefined&&!(obj(n.vorspiel)&&text(n.vorspiel.instrument)&&text(n.vorspiel.melodie)))m('vorspiel braucht instrument und melodie'); // jemand spielt eine Melodie auf einem Instrument (Einzeltöne) // Taktspiel der Ansicht; den Katalog prüft pruefeVerweise
+    if(n.vorspiel!==undefined&&!(obj(n.vorspiel)&&text(n.vorspiel.instrument)&&text(n.vorspiel.melodie)))m('vorspiel braucht instrument und melodie');
+    else if(obj(n.vorspiel)&&!tempoOk(n.vorspiel.tempo))m('vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)'); // jemand spielt eine Melodie auf einem Instrument (Einzeltöne) // Taktspiel der Ansicht; den Katalog prüft pruefeVerweise
     if(n.verweis!==undefined){
       if(!text(n.wissen))m('verweis braucht wissen');
       if(Array.isArray(n.verweis)&&n.verweis.length)zl.push(...n.verweis);else m('verweis muss eine nichtleere Liste sein')}
@@ -301,6 +305,9 @@ function pruefeOrt(k,o){
       for(const n of['wenn','nicht'])if(e[n]!==undefined&&!flaggenListe(e[n]))m(n+' muss eine Liste von Flaggen sein');
       if(!punkt([e.x,e.y]))m('x und y müssen im Bild liegen');
       if(e.bis!==undefined&&!(typeof e.bis==='number'&&e.bis>0&&e.bis<e.y))m('bis muss eine Zahl über 0 und unter y sein')})}
+  if(o.figurVorspiel!==undefined){ // B17: die Figur, die der Ort zeigt, solange im Raum jemand auf diesem Instrument vorspielt (Bild img/fig/<name>.webp); den Katalog prüft pruefeVerweise
+    if(o.figur===undefined)fe('figurVorspiel nur mit figur');
+    if(!(obj(o.figurVorspiel)&&Object.keys(o.figurVorspiel).length&&Object.values(o.figurVorspiel).every(n=>text(n)&&FIGURNAME.test(n))))fe('figurVorspiel muss je Instrument den Namen einer Figur nennen')}
   if(o.hoehe!==undefined){
     if(o.figur===undefined)fe('hoehe nur mit figur');
     if(!(Number.isFinite(o.hoehe)&&o.hoehe>0&&o.hoehe<=HOEHE))fe('hoehe muss eine Zahl über 0 bis '+HOEHE+' sein')}
@@ -509,6 +516,9 @@ function pruefeVerweise(R,K,extra={}){
       if(i.gross===true){if(!orte.some(([,o])=>o.spielbar===id&&obj(o.zeige)&&liste(o.zeige.wenn).includes('instrument:'+id)))f.push('Katalog: Instrument '+id+': ein großes Instrument braucht einen Spielort (spielbar '+id+', zeige wenn instrument:'+id+')')}
       else if(G&&!(hat(G,id)&&obj(G[id])&&G[id].instrument===id))f.push('Katalog: Instrument '+id+': ein kleines Instrument braucht den Gegenstand '+id+' mit instrument '+id+' (Tasche)')}
     if(G)for(const[id,g]of Object.entries(G))if(obj(g)&&g.instrument!==undefined&&!(g.instrument===id&&frei(id)&&frei(id).gross!==true))f.push('Gegenstand '+id+': instrument muss das kleine Instrument '+id+' des Katalogs sein')}
+  if(KAT)for(const[rid,o,k]of orte)if(obj(o.figurVorspiel))for(const id of Object.keys(o.figurVorspiel)){ // B17: das Instrument gibt es, und im selben Raum spielt jemand darauf vor (Knoten oder Paar)
+    if(!(hat(instr,id)&&obj(instr[id])&&instr[id].art==='melodie'))f.push(k+': figurVorspiel: '+id+' ist kein Melodieinstrument im Katalog');
+    else if(!orte.some(([r2,v])=>r2===rid&&[...knoten(v).map(([,n])=>n.vorspiel),...(obj(v.raetsel)?liste(v.raetsel.paare).filter(obj).map(p=>p.vorspiel):[])].some(x=>obj(x)&&x.instrument===id)))f.push(k+': figurVorspiel: im Raum '+rid+' spielt niemand '+id+' vor')}
   for(const[rid,o,k]of orte)if(text(o.spielbar)&&KAT){ // spielbar nennt ein Melodieinstrument des Katalogs; je Melodie des Katalogs ein Satz
     const i=hat(instr,o.spielbar)&&obj(instr[o.spielbar])?instr[o.spielbar]:null;
     if(!i||i.art!=='melodie')f.push(k+': spielbar '+o.spielbar+' ist kein Melodieinstrument im Katalog');
@@ -752,6 +762,17 @@ function pruefeGegenstaende(G,K){
   for(const id of stuecke)if(!hat(G,id))f.push('Gegenstand '+id+' fehlt');
   return f}
 
+/* Größe der Figuren (FIGUREN aus raeume.js): je Figur (Bild img/fig/<name>.webp) groesse als Faktor gegen einen stehenden Erwachsenen (0,3 bis 1,5; ohne Eintrag 1).
+   Die Größe gehört zum Bild, nicht zum Ort: dieselbe Figur kann an mehreren Orten stehen (figur, figurVorspiel). Jeder Eintrag kommt in den Räumen vor. */
+function pruefeFiguren(F,R){
+  if(!obj(F))return['Figuren: muss ein Objekt sein'];
+  const f=[],da=new Set();
+  for(const r of Object.values(R))if(obj(r)&&Array.isArray(r.orte))for(const o of r.orte)if(obj(o)){if(text(o.figur))da.add(o.figur);if(obj(o.figurVorspiel))for(const n of Object.values(o.figurVorspiel))da.add(n)}
+  for(const[id,e]of Object.entries(F)){
+    if(!(obj(e)&&typeof e.groesse==='number'&&e.groesse>=0.3&&e.groesse<=1.5))f.push('Figuren: '+id+': groesse muss eine Zahl von 0.3 bis 1.5 sein');
+    if(!da.has(id))f.push('Figuren: '+id+' kommt in keinem Raum vor')}
+  return f}
+
 /* Sätze der Hand (HAND_SAETZE): passt (Gegenstand in der Hand passt nicht) und tasche (ein Gegenstand aus der Tasche würde helfen), je eine nichtleere Liste,
    nur Erzählerin und Pip, mindestens ein Satz der Erzählerin (vor pip_da) */
 function pruefeHand(H){
@@ -848,6 +869,7 @@ function pruefen(R,K,start,extra){
   if(extra.drinnen!==undefined)f.push(...pruefeDrinnen(extra.drinnen));
   if(extra.gegenstaende!==undefined)f.push(...pruefeGegenstaende(extra.gegenstaende,K));
   if(extra.hand!==undefined)f.push(...pruefeHand(extra.hand));
+  if(extra.figuren!==undefined)f.push(...pruefeFiguren(extra.figuren,R));
   return f}
 
 /* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
