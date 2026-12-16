@@ -1,8 +1,8 @@
 # Strang ansicht
 
-Stand (2026-12-16): Aufgaben A0 bis A13, A10, A15 bis A20 und A22 sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `integration/prototyp` (neueste Fassung des Drehbuch-Generators), `strang/kern` bis K27 (ac239a3, Akt 1 vollständig) und `strang/medien` (Bildkarten, Zeiten, Einzeltöne). Als Nächstes A21 (Tastatur), dann A23 (Instrumente spielen); K28 (Akt 2) erst mit A24. Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16): Aufgaben A0 bis A13, A10, A15 bis A22 sind erledigt und liegen auf `strang/ansicht`. Der Strang enthält `integration/prototyp` (neueste Fassung des Drehbuch-Generators), `strang/kern` bis K27 (ac239a3, Akt 1 vollständig) und `strang/medien` (Bildkarten, Zeiten, Einzeltöne). Als Nächstes K29 einmischen (3a3911e: Hinweis mit `weiter` und `KARTE`, `AKTE` und `BLAETTER_GESAMT`, Stationen mit `braucht`), dann A23 (Instrumente spielen), dann A24 (Akt 2). Meine Dateien: Tabelle in `AGENTS.md`.
 
-Tests nach A22: `npm test` 1091 grün (auch `tests/drehbuch.test.js`). Browser: zusammen 332 grün (etwa 6 Minuten; das Durchspiel über beide Blätter bis zum Aktende etwa 70 Sekunden). `pruefe:paket` und `pruefe:drehbuch` melden „veraltet“ (erzeugte Dateien der Integration). Ein echtes iPhone oder iPad: noch nicht.
+Tests nach A21: `npm test` 1092 grün. Browser: zusammen 339 grün (etwa 7 Minuten); die Tastatur-Tests auch in WebKit grün. `pruefe:paket` und `pruefe:drehbuch` melden „veraltet“ (erzeugte Dateien der Integration). Ein echtes iPhone oder iPad: noch nicht.
 
 ## Erledigt
 | Aufgabe | Commit | Inhalt |
@@ -30,6 +30,7 @@ Tests nach A22: `npm test` 1091 grün (auch `tests/drehbuch.test.js`). Browser: 
 | A19 | a5d120b, 07b54ca, c9184be, 07952af, 743a5cf, 2372bd0, fd2e092, 2bfb733 | Merge main und K22b/c; Türen sagen, wohin sie führen; Pip antippbar, Knöpfe leuchten, Tschaikowskis Rat; Blickrichtung und Mindestabstand; mitlaufende Noten (zeiten.json); Notizbuch als Buch; Fassung im Kopf, „Ich summe es“, „Weiter“ mit Wort, Feld im Hochformat unter der Szene; Mutationen 26 von 26 (zwei erst nach geschärften Tests, eine im Node-Test) |
 | A20 | b54dbc5, 910194e | Merge integration/prototyp und K23; Leiste mit Stadtplan, Tasche und Hand, Fenster der Tasche, Ansicht mit den Aktionen aus `taschenInhalt`, Hand an der Figur, `passt_nicht`, Tasche-Satz statt Sperrgrund, `abgelegt` (Blatt auf dem Pult), Notizbuch-Seite Notenblätter; Mutationen 14 von 14 |
 | A22 | 482bed6, 1b527a7, 8b165e0 | Merge K24 bis K27, medien und integration; Bildkarten ordnen (Knopf zum Prüfen), mehrere Blätter auf dem Pult, Aktende als kleine Szene, Klänge an ihrem Ort (kein Anhören im Notizbuch), Knoten mit takt und zeigt; Durchspiel über beide Blätter bis zum Aktende; Mutationen 13 von 13 |
+| A21 | 2889019, … | Steuerung mit der Tastatur (laufen, nächster Ort leuchtet, benutzen, M/N/T/H), keine Übernahme in Fenstern, Feldern, auf Knöpfen; einmaliger Hinweis am Rechner; Blätter auf dem Pult über dem Ring; Test für zeigt am Geschenk; Mutationen 14 von 14 |
 | K18 eingemischt | 2667f20, 1d1a613 | Merge von `strang/kern` (K18a bis K18d); Gesprächs- und Notizbuchtests lesen die sichtbaren Antworten und das Vorwissen aus den Daten, das Durchspiel prüft das Zehn-Uhr-Tor und kommt über die Anlaufstelle zum Klavier |
 
 ### Messwerte und Entscheidungen (A13)
@@ -97,6 +98,12 @@ Bildschirmfotos (Scratchpad der Sitzung, `a17/`): `pult-<schritt>-{1100x700,750x
 - **Klänge an ihrem Ort** (K26): Das Notizbuch bietet kein Anhören mehr; „Spielen mit …“ zeigt die Ansicht erst mit A23.
 - **Durchspiel**: Wählt an einem Knoten, an dem alles schon gewählt ist, eine Antwort, hinter der laut Daten noch eine neue wartet (sonst die letzte); löst Bildkarten (`ordneKarten`) und `choice` aus den Daten; erspielt die Bedingung des Aktendes und prüft den Abschluss.
 - **Vorzeichnung** (B vorn statt an jeder Note): verschoben, bis Akt 2 Daten mit Tonart liefert (nach A24).
+
+### Tastatur am Rechner (A21)
+- Ein Hörer auf `document` (Bubbling-Phase): Fenster mit eigenen Tasten (Notizbuch fängt sie in der Capture-Phase ab, die anderen `.ov2` werden über `tastFrei` ausgeschlossen) gehen vor. Eingabe und Leertaste auf Knöpfen und auf fokussierten Orten bleiben bei ihnen.
+- Laufen: eigener Schritt mit `requestAnimationFrame` entlang der Laufbahn (`punktBei`), Tempo wie beim Gehen, gespeichert nach dem Anhalten. Die Laufbahn kann rückwärts liegen (x fällt): dann geht „rechts“ auf ihr rückwärts.
+- Der nächste Ort (`naechsterOrt`, rein): waagrecht in 18 mal Maßstab, in Laufrichtung bevorzugt. Sein Name steht als `#nahcap` über allem, weil das Kind oft davor steht.
+- Hinweis: `P.tastenGezeigt`, nur bei `(pointer:fine) and (hover:hover)`.
 
 ### Ersetzte Tests (A10)
 Nach dem Merge von `kern` (Start im Foyer, Karte mit Stationen) waren in beiden Dateien viele Tests rot (der Vergleichslauf wurde nach 28 Roten abgebrochen: die 9 aus dem Auftrag, die übrigen durch den neuen Start, je zur Hälfte in `prototyp.spec.js` und `akt1.spec.js`). Verbleib in `prototyp.spec.js`:

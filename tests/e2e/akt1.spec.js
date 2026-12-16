@@ -5244,6 +5244,8 @@ test.describe('Steuerung mit der Tastatur (A21)', () => {
 
   test('Pfeile und A/D laufen den Weg entlang (halten läuft weiter, loslassen hält an), der nächste Ort leuchtet, die Seite rollt nicht', async ({ page }) => {
     await im(page, 'markt');
+    // ob die Taste der Seite entzogen wird (sonst rollte sie in einem längeren Dokument): am Fenster nachsehen, nach der Ansicht
+    await page.evaluate(() => { window.__verhindert = []; window.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') window.__verhindert.push(e.defaultPrevented); }); });
     const x0 = await x(page);
     await halte(page, 'ArrowRight', 500);
     const x1 = await x(page);
@@ -5253,6 +5255,7 @@ test.describe('Steuerung mit der Tastatur (A21)', () => {
     await halte(page, 'a', 300);
     expect(await x(page)).toBeLessThan(x1);
     expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0]);
+    expect(await page.evaluate(() => window.__verhindert.length && window.__verhindert.every(Boolean))).toBe(true);
     const nah = await page.evaluate(() => { const g = document.querySelector('#spl .nah'); return g && g.dataset.id; });
     expect(nah, 'ein Ort leuchtet').toBeTruthy();
     // der leuchtende Ort ist laut Daten in Reichweite
@@ -5279,7 +5282,13 @@ test.describe('Steuerung mit der Tastatur (A21)', () => {
     await halte(page, 'ArrowRight', 300);
     expect(await x(page)).toBe(x0);
     await page.keyboard.press('Escape');
-    await page.keyboard.press('t'); await expect(page.locator('.ov2.tasche')).toBeVisible(); await page.keyboard.press('Escape');
+    await page.keyboard.press('t'); await expect(page.locator('.ov2.tasche')).toBeVisible();
+    // in der offenen Tasche läuft das Kind nicht, und N öffnet nicht das Notizbuch darüber
+    await halte(page, 'ArrowRight', 300);
+    await page.keyboard.press('n');
+    expect(await x(page)).toBe(x0);
+    await expect(page.locator('.ov2.notizbuch')).toHaveCount(0);
+    await page.keyboard.press('Escape');
     await page.keyboard.press('h'); await talk(page).waitFor(); await expect(page.locator('#heldpip.spricht')).toHaveCount(1); await spricht(page);
     await page.keyboard.press('m'); await expect(karte(page)).toBeVisible(); await page.keyboard.press('Escape');
     await im(page, 'buero');
