@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 /* Klänge laut Katalog (raeume.js), statt fester Pfade: seit K22a liegen sie unter audio/stuecke/ */
 const KAT = require('../../raeume.js').KATALOG;
 const A = m => KAT.melodien[m].ausschnitt;
+const klingt = page => page.evaluate(() => !!mu.src && !/^data:/.test(mu.src) && !mu.paused && !mu.ended);
 const S = m => KAT.melodien[m].summen; // seit K26 im Notizbuch nur noch Summen (Klänge gehören an ihren Ort)
 const R = require('../../raeume.js').RAEUME; // Raumtitel aus den Daten statt Wortlaut
 /* Notizbuch als Buch (A19): Anzahl der Treffer über alle Seiten des aktuellen Abschnitts (blättert mit „Seite weiter“ und zurück an den Anfang) */
@@ -5271,7 +5272,7 @@ test.describe('Blatt 2, Bildkarten und Aktende (A22)', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('Drehorgelspieler: der Knoten mit takt spielt die Melodie in seiner Fassung (Daten); notiert, läuft die Notenzeile mit; das Geschenk (zeigt) lässt das Notizbuch leuchten', async ({ page }) => {
+  test('Drehorgelspieler: der Knoten mit takt spielt die Melodie in seiner Fassung (Daten) nach dem Einzählen (B18: „Los“ am Zielkreis); das Geschenk (zeigt) lässt das Notizbuch leuchten', async ({ page }) => {
     const fehler = ohneFehler(page);
     await page.goto('/index.html');
     const t = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) for (const [k, n] of Object.entries(o.knoten || {})) if (n.takt) return { raum, ort: o.id, knoten: k, takt: n.takt, klang: KATALOG.melodien[n.takt.melodie].klang[n.takt.fassung] }; });
@@ -5282,8 +5283,8 @@ test.describe('Blatt 2, Bildkarten und Aktende (A22)', () => {
     // direkt in den Knoten (die Antworten davor sind Sache von kern)
     await page.evaluate(([o, k]) => { W.busy = true; gespraech({ art: 'gespraech', ort: o, knoten: k }); }, [t.ort, t.knoten]);
     await talk(page).waitFor();
+    await page.locator('#taktspiel [data-tz="los"]').click();
     await expect.poll(() => page.evaluate(() => decodeURI(mu.src)), { timeout: 15000 }).toContain(t.klang);
-    await expect(page.locator('#notenzeile svg.noten')).toHaveCount(1, { timeout: 15000 });
     expect(fehler).toEqual([]);
   });
 });
@@ -5501,18 +5502,130 @@ test.describe('Instrumente spielen (A23)', () => {
     for (const b of m) { expect(b.u).toBeLessThanOrEqual(342.5); expect(b.h).toBeGreaterThanOrEqual(44 - .5); }
   });
 
-  test('Mittippen mit der Triangel: die Summen-Fassung läuft, Zählzeiten aus zeiten.json; jeder Tipp klingt, ohne Scheitern', async ({ page }) => {
+  /* Mittippen mit Zielkreis (B18): geprüft über die Zustandsvariablen (window.__takt, window.__klicks), kein Hörtest */
+  async function mittippenOeffnen(page, ins = 'triangel') {
     await mitInstrumenten(page, 'markt', GEFUNDEN);
     await page.locator('#nbbtn').click();
-    await page.locator('[data-tipp="triangel"][data-mel="marsch"]').click();
+    await page.locator(`[data-tipp="${ins}"][data-mel="marsch"]`).click();
     const f = page.locator('.ov2.spielen');
-    await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(S('marsch'));
-    await expect(f.locator('.spzz .zz')).not.toHaveCount(0);
-    for (let i = 0; i < 3; i++) { await f.locator('#sptipp').click(); await page.waitForTimeout(150); }
-    await expect(f.locator('#spstand')).toContainText(/von 3 Schlägen/);
-    const t = await page.evaluate(() => window.__toene);
-    expect(t.length).toBe(3);
-    expect(t.every(x => x.startsWith('triangel/'))).toBe(true);
+    await expect(f.locator('.tz-kreis')).toBeVisible();
+    await page.waitForFunction(() => window.__takt && window.__takt.plan);
+    return f;
+  }
+
+  test('Mittippen (B18): erst die Erklärung, nichts läuft von selbst; „Wie geht das?“ ruft sie wieder auf', async ({ page }) => {
+    const f = await mittippenOeffnen(page);
+    await expect(f.locator('.tz-erkl')).toBeVisible();
+    await expect(f.locator('.tz-erkl')).toContainText('Kreis');
+    expect(await page.evaluate(() => window.__takt.phase)).toBe('bereit');
+    expect(await klingt(page)).toBe(false);
+    await expect(f.locator('[data-tzm="eins"]')).toHaveAttribute('aria-pressed', 'true'); // der Anfang: nur die Eins
+    await f.locator('[data-tz="los"]').click();
+    await expect(f.locator('.tz-erkl')).toBeHidden();
+    await f.locator('[data-tz="hilfe"]').click();
+    await expect(f.locator('.tz-erkl')).toBeVisible();
+    expect(await page.evaluate(() => window.__takt.aktiv)).toBe(false);
+  });
+
+  test('Mittippen (B18): Einzählen dauert einen ganzen Takt (Klicks im Tempo des Stücks), erst danach setzt die Musik ein', async ({ page }) => {
+    const f = await mittippenOeffnen(page);
+    const plan = await page.evaluate(() => ({ z: window.__takt.plan.z, p: window.__takt.plan.p }));
+    await page.evaluate(() => { window.__klicks = []; window.__t0 = performance.now(); });
+    await f.locator('[data-tz="los"]').click();
+    await expect.poll(() => page.evaluate(() => window.__takt.phase)).toBe('einzaehlen');
+    expect(await klingt(page)).toBe(false); // beim Einzählen schweigt die Musik
+    await expect(f.locator('.tz-zahl')).not.toBeEmpty(); // große Zahlen
+    await page.waitForFunction(() => window.__takt.phase === 'spielt', null, { timeout: 8000 });
+    const dauer = await page.evaluate(() => (performance.now() - window.__t0) / 1000);
+    expect(dauer).toBeGreaterThan(plan.z * plan.p - 0.25); expect(dauer).toBeLessThan(plan.z * plan.p + 1.2);
+    expect((await page.evaluate(() => window.__klicks)).length).toBe(plan.z); // ein Klick je Zählzeit, die Eins anders
+    expect((await page.evaluate(() => window.__klicks))[0]).not.toBe((await page.evaluate(() => window.__klicks))[1]);
+    await expect.poll(() => klingt(page)).toBe(true);
+    expect(await page.evaluate(() => decodeURI(mu.src))).toContain(S('marsch'));
+  });
+
+  test('Mittippen (B18): so viele Punkte wie Zählzeiten in den Daten, die Eins größer; „Alle Zählzeiten“ macht die übrigen zu Zielen', async ({ page }) => {
+    const f = await mittippenOeffnen(page);
+    const d = await page.evaluate(async () => { const z = (await (await fetch('audio/stuecke/zeiten.json')).json()).dateien[zeitenSchluessel(klangQuellen(KATALOG.melodien.marsch, 'summen')[0])]; const ersterTakt = z.zaehlzeiten[0][0]; return { n: z.zaehlzeiten.filter(x => x[0] < ersterTakt + 4).length, eins: z.zaehlzeiten.filter(x => x[0] < ersterTakt + 4 && x[1] === 1).length }; });
+    expect(await f.locator('.tz-p').count()).toBe(d.n);
+    expect(await f.locator('.tz-p.stark').count()).toBe(d.eins);
+    const gr = await f.locator('.tz-p').evaluateAll(l => l.map(e => ({ k: e.className.split(' ')[1], w: parseFloat(getComputedStyle(e).width) })));
+    expect(gr.find(x => x.k === 'stark').w).toBeGreaterThan(gr.find(x => x.k === 'leicht').w);
+    expect(await f.locator('.tz-p.nebenher').count()).toBe(d.n - d.eins); // nur die Eins: die anderen laufen blass mit
+    await f.locator('[data-tzm="alle"]').click();
+    await expect(f.locator('[data-tzm="alle"]')).toHaveAttribute('aria-pressed', 'true');
+    expect(await f.locator('.tz-p.nebenher').count()).toBe(0);
+  });
+
+  test('Mittippen (B18): ein Tipp, wenn der Punkt in der Mitte liegt, färbt genau diesen Punkt und lässt den Kreis leuchten; ein verpasster Punkt läuft blass hindurch; am Rundenende steht ein freundlicher Satz', async ({ page }) => {
+    const f = await mittippenOeffnen(page);
+    await f.locator('[data-tz="los"]').click();
+    await page.waitForFunction(() => window.__takt.phase === 'spielt', null, { timeout: 8000 });
+    // die zweite Eins: genau dann tippen, wenn die Musik dort ist
+    const idx = await page.evaluate(() => window.__takt.plan.beats.findIndex((b, i) => b.gewicht === 'stark' && i > 0));
+    await page.waitForFunction(i => { const S = window.__takt, b = S.plan.beats[i]; if (Math.abs(b.t - mu.currentTime) > 0.03) return false; document.querySelector('#sptipp').dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 })); return true; }, idx, { timeout: 8000, polling: 'raf' });
+    await expect(f.locator('.tz-p.genau')).toHaveCount(1);
+    expect(await f.locator('.tz-p').nth(idx).getAttribute('class')).toContain('genau');
+    await expect(f.locator('.tz-kreis')).toHaveClass(/genau/);
+    expect(await page.evaluate(() => window.__takt.genau)).toBe(1);
+    // keinen weiteren Tipp: die übrigen Einsen laufen blass durch, danach kommt das Fazit
+    await page.waitForFunction(() => window.__takt.phase === 'pause', null, { timeout: 15000 });
+    const n = await page.evaluate(() => window.__takt.plan.beats.filter(b => b.gewicht === 'stark').length);
+    expect(await page.evaluate(() => window.__takt.verpasst)).toBe(n - 1);
+    expect(await f.locator('.tz-p.verpasst').count()).toBe(n - 1);
+    await expect(f.locator('#spstand')).toContainText(`1 von ${n} getroffen`);
+    await expect(f.locator('#spstand')).not.toContainText(/falsch|Fehler|schade/i); // ohne Tadel
+    // die Schleife: nach der Pause eine zweite Runde mit neuem Einzählen
+    await page.waitForFunction(() => window.__takt.runde === 2 && window.__takt.phase === 'einzaehlen', null, { timeout: 8000 });
+  });
+
+  test('Mittippen (B18): die Leertaste tippt wie der Kreis; Stopp beendet die Schleife und fasst zusammen', async ({ page }) => {
+    const f = await mittippenOeffnen(page);
+    await f.locator('[data-tz="los"]').click();
+    await page.waitForFunction(() => window.__takt.phase === 'einzaehlen');
+    await page.keyboard.press('Space');
+    await page.keyboard.press('Space');
+    expect(await page.evaluate(() => window.__takt.tipps)).toBe(2);
+    const n = await page.evaluate(() => window.__toene.length);
+    expect(n).toBe(2); // die Tipps klingen mit dem Instrument
+    await f.locator('[data-tz="los"]').click(); // der Knopf ist jetzt „Stopp“
+    expect(await page.evaluate(() => window.__takt.aktiv)).toBe(false);
+    await expect(f.locator('#spstand')).toContainText(/Runde.*geübt/);
+    expect(await klingt(page)).toBe(false);
+  });
+
+  test('Mittippen (B18): „Bewegung reduzieren“: die Punkte rücken in Stufen vor, die Zählzeiten bleiben bedienbar', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const f = await mittippenOeffnen(page);
+    await f.locator('[data-tz="los"]').click();
+    await page.waitForFunction(() => window.__takt.phase === 'spielt', null, { timeout: 8000 });
+    const lage = () => f.locator('.tz-p:not([hidden])').evaluateAll(l => l.map(e => e.style.transform).join('|'));
+    let gleich = 0, a = await lage();
+    for (let i = 0; i < 10; i++) { await page.waitForTimeout(40); const b = await lage(); if (a && b === a) gleich++; a = b; }
+    expect(gleich).toBeGreaterThanOrEqual(5); // ohne Stufen änderte sich die Lage in jedem Bild
+  });
+
+  test('Mittippen (B18): Zielkreis mindestens 64 Pixel, Fenster ohne Scrollen auf dem Telefon quer (vor und nach „Los“)', async ({ page }) => {
+    for (const [w, h] of [[750, 342], [568, 320]]) {
+      await page.setViewportSize({ width: w, height: h });
+      const f = await mittippenOeffnen(page);
+      for (const phase of ['vorher', 'nachher']) {
+        if (phase === 'nachher') { await f.locator('[data-tz="los"]').click(); await page.waitForFunction(() => window.__takt.phase === 'einzaehlen'); }
+        const m = await page.evaluate(() => { const b = document.querySelector('.ov2.spielen .mbox'), k = document.querySelector('.ov2.spielen .tz-kreis').getBoundingClientRect(); return { zu: b.scrollHeight <= b.clientHeight + 1, kreis: Math.min(k.width, k.height), knoepfe: [...document.querySelectorAll('.ov2.spielen button')].filter(x => x.offsetParent).map(x => { const r = x.getBoundingClientRect(); return { u: r.bottom, h: Math.min(r.width, r.height) }; }) }; });
+        await page.screenshot({ path: `/private/tmp/claude-501/-Users-oliver-marcuseder-01-vibe-coding-tschaikowsky-abenteuer/15f85f9b-ed3d-4709-b001-5738ae4b2cc1/scratchpad/ansicht3/mittippen-${w}x${h}-${phase}.png` });
+        expect(m.zu, `${w}x${h} ${phase}: scrollt`).toBe(true);
+        expect(m.kreis).toBeGreaterThanOrEqual(64);
+        for (const k of m.knoepfe) { expect(k.u).toBeLessThanOrEqual(h + .5); expect(k.h).toBeGreaterThanOrEqual(44 - .5); }
+      }
+      await page.screenshot({ path: `/private/tmp/claude-501/-Users-oliver-marcuseder-01-vibe-coding-tschaikowsky-abenteuer/15f85f9b-ed3d-4709-b001-5738ae4b2cc1/scratchpad/ansicht3/mittippen-${w}x${h}.png` });
+    }
+  });
+
+  test('Mittippen (B18): fehlen für ein Stück die Zählzeiten, sagt der Kreis es und bietet nichts an', async ({ page }) => {
+    await mitInstrumenten(page, 'markt', GEFUNDEN);
+    await page.evaluate(() => { const d = document.createElement('div'); d.id = 'probe'; document.body.appendChild(d); window.__probe = taktSpiel(d, { quelle: 'audio/stuecke/x/y.mp3', schluessel: 'x/y.mp3', takt: '4/4', kreisId: 'probekreis', stand: null }); });
+    await expect.poll(() => page.evaluate(() => window.__takt.phase)).toBe('fehlt');
+    await expect(page.locator('#probe .tz-erkl')).toContainText('keine Zählzeiten');
   });
 
   test('Klavier bei Tschaikowski: nach seiner Antwort „Selbst spielen?“ mit den gesammelten Melodien; zu Ende gespielt sagt er seinen Satz (Daten), „Nein, danke“ gibt das Spiel frei', async ({ page }) => {
@@ -5542,18 +5655,36 @@ test.describe('Instrumente spielen (A23)', () => {
     await expect(sagt(page)).toContainText(zeileText(k.saetze[mel][0]));
   });
 
-  test('Drehorgel: beim Knoten mit takt ein Knopf „Im Takt drehen“, jeder Tipp wird gezählt, ohne Scheitern; er geht mit dem Gespräch', async ({ page }) => {
+  test('Drehorgel (B18): beim Knoten mit takt der Zielkreis „Im Takt drehen“ mit Erklärung, Einzählen und Punkten, ohne Scheitern; er geht mit dem Gespräch', async ({ page }) => {
+    await page.setViewportSize({ width: 568, height: 320 }); // Telefon quer
     await mitInstrumenten(page, 'markt', { 'gehoert:marsch': true, 'notiert:marsch': true });
     const t = await page.evaluate(() => { for (const r of Object.values(RAEUME)) for (const o of r.orte) for (const [k, n] of Object.entries(o.knoten || {})) if (n.takt) return { ort: o.id, knoten: k }; });
     await page.evaluate(([o, k]) => { W.busy = true; gespraech({ art: 'gespraech', ort: o, knoten: k }); }, [t.ort, t.knoten]);
     await talk(page).waitFor();
-    await expect(page.locator('#taktknopf')).toBeVisible();
-    await page.locator('#taktknopf').click(); await page.locator('#taktknopf').click();
-    await expect(page.locator('#taktanz')).toContainText('von 2');
+    await expect(page.locator('#taktspiel')).toBeVisible();
+    await expect(page.locator('#taktspiel .tz-kreis')).toBeHidden(); // Telefon quer: erst nur der Knopf, das Gespräch bleibt frei
+    await page.locator('#taktoeffne').click();
+    await expect(page.locator('#taktspiel .tz-erkl')).toBeVisible();
+    const k = await page.locator('#taktknopf').boundingBox();
+    expect(Math.min(k.width, k.height)).toBeGreaterThanOrEqual(64);
+    await page.waitForFunction(() => window.__takt && window.__takt.plan);
+    expect(await klingt(page)).toBe(false); // ohne „Los“ läuft nichts von selbst
+    await page.locator('#taktspiel [data-tz="los"]').click();
+    await page.waitForFunction(() => window.__takt.phase === 'spielt', null, { timeout: 8000 });
+    await page.waitForTimeout(900);
+    await page.screenshot({ path: '/private/tmp/claude-501/-Users-oliver-marcuseder-01-vibe-coding-tschaikowsky-abenteuer/15f85f9b-ed3d-4709-b001-5738ae4b2cc1/scratchpad/ansicht3/drehorgel-568x320.png' });
+    await page.locator('#taktknopf').click();
+    await expect(page.locator('#taktanz')).not.toBeEmpty();
+    expect(await page.evaluate(() => window.__takt.tipps)).toBe(1);
+    await page.screenshot({ path: '/private/tmp/claude-501/-Users-oliver-marcuseder-01-vibe-coding-tschaikowsky-abenteuer/15f85f9b-ed3d-4709-b001-5738ae4b2cc1/scratchpad/ansicht3/drehorgel-568x320-offen.png' });
+    await page.locator('[data-tz="zurueck"]').click(); // das Gespräch ist wieder frei
+    expect(await page.evaluate(() => window.__takt.aktiv)).toBe(false);
+    expect(await klingt(page)).toBe(false);
     await page.waitForFunction(() => document.querySelector('#p .antw .opt') || document.querySelector('#nx'));
     while (await page.locator('#nx').count()) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
     await page.locator('#gend').click();
-    await expect.poll(() => page.evaluate(() => !!document.querySelector('#taktknopf')), { timeout: 5000 }).toBe(false);
+    await expect.poll(() => page.evaluate(() => !!document.querySelector('#taktspiel')), { timeout: 5000 }).toBe(false);
+    expect(await page.evaluate(() => window.__takt.aktiv)).toBe(false);
   });
 });
 
@@ -5682,12 +5813,13 @@ test.describe('Stopp: jedes Stück lässt sich beenden', () => {
     await t.click();
     const f = page.locator('.ov2.spielen');
     await expect(f).toBeVisible();
-    await expect.poll(() => klingt(page)).toBe(true);
-    await expect(f.locator('#klangstopp')).toBeVisible();
+    await f.locator('[data-tz="los"]').click(); // erst die Erklärung, dann „Los“ (B18): ein Takt Einzählen, dann die Musik
+    await expect.poll(() => klingt(page), { timeout: 8000 }).toBe(true);
+    await expect(f.locator('[data-tz="los"]')).toHaveClass(/stoppt/); // der Startknopf ist jetzt der Stopp-Knopf
     await page.keyboard.press('Escape');
     await expect.poll(() => klingt(page)).toBe(false);
     await expect(f).toBeVisible();
-    await expect(f.locator('#klangstopp')).toHaveCount(0);
+    await expect(f.locator('[data-tz="los"]')).not.toHaveClass(/stoppt/);
     await page.keyboard.press('Escape');
     await expect(f).toHaveCount(0);
   });
