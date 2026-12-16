@@ -1895,3 +1895,24 @@ test('migriere (B1): mit Katalog kommen gesammelte kleine Instrumente in die Tas
   assert.deepEqual(WELT.migriere(alt).tasche,['karte','triangel']);assert.deepEqual(alt.tasche,['karte','triangel'],'der alte Stand bleibt');
   const n=WELT.migriere(WELT.migriere(alt,KAT_S),KAT_S);assert.deepEqual(n.tasche,['karte','triangel','floete']);
 });
+
+/* ---- K33 (Rest): Gegenversuche zu B15 und B16 ---- */
+const zweiNuesse=()=>{const{R,z}=fertigWelt(); // Raum a: Nussknacker mit Instrument; Raum b: eine gesperrte Kiste und ein Nussknacker, beide mit Hinweisen
+  R.a.orte.push({id:'n',art:'versteck',x:60,y:20,cap:'Nussknacker',lines:['E|Ein Nussknacker!'],lohn:{art:'instrument',id:'triangel'}});
+  R.b.weiter=['P|Hier bist du fertig.','P|Drüben wartet noch etwas.','P|Geh in Raum B.'];
+  R.b.orte.push({id:'kiste',art:'gegenstand',x:40,y:50,cap:'Kiste',gibt:'seil',braucht:['nie'],sperrgrund:'E|Zu.',lines:['E|Ein Seil.'],hinweise:['P|k1','P|k2','P|k3']},
+    {id:'n',art:'versteck',x:60,y:20,cap:'Nussknacker',lines:['E|Noch einer!'],lohn:{art:'instrument',id:'tamburin'},hinweise:['P|n1','P|n2','P|n3']});
+  z.flaggen.offen=true;return{R,z}};
+test('neuesMoeglich (B15): der gefundene Nussknacker im eigenen Raum verdeckt nicht den ungefundenen im Nachbarraum (sichtbar mit dem Raum des Orts)',()=>{
+  const{R,z}=zweiNuesse();erkunde(z,R,['schloss','bild','n']);WELT.geloest(z,R,'schloss');WELT.gelesen(z,'w');
+  WELT.ausloesen(z,R,'tor');assert.equal(z.raum,'b');WELT.ausloesen(z,R,'kiste');WELT.ausloesen(z,R,'zurueck');assert.equal(z.raum,'a');
+  assert.ok(z.flaggen['nuss:a']&&!z.flaggen['nuss:b']);
+  assert.equal(WELT.neuesMoeglich(z,R),true,'der Nussknacker in b ist nie angetippt');
+  WELT.ausloesen(z,R,'tor');WELT.ausloesen(z,R,'n');WELT.ausloesen(z,R,'zurueck');
+  assert.equal(WELT.neuesMoeglich(z,R),false,'jetzt sind beide gefunden und fort');
+});
+test('Weg-Hinweis (B15): Pips Ziel im Nachbarraum ist der offene, sichtbare Ort (der Nussknacker dort), nicht der gesperrte; der Fund im eigenen Raum zählt dafür nicht',()=>{
+  const{R,z}=zweiNuesse();erkunde(z,R,['schloss','bild','n']);WELT.geloest(z,R,'schloss');WELT.gelesen(z,'w');
+  assert.deepEqual(WELT.hinweis(z,R,[],zuf(0.5),WARTE).weiter,{raum:'b',ort:'n'});
+  z.flaggen['nuss:b']=true;assert.deepEqual(WELT.hinweis(z,R,[],zuf(0.5),WARTE).weiter,{raum:'b',ort:'kiste'},'ist auch der gefunden, bleibt die gesperrte Kiste');
+});

@@ -1928,3 +1928,54 @@ test('prüfen (B16): Räume je Akt sind bekannte Räume, jeder in genau einem Ak
   hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:[...ak(['a','b']),{akt:2,titel:'B',raeume:['b'],ziel:()=>true,freigegeben:false,ausblick:['E|x']}]}),'Akte: Raum b steht in Akt 1 und 2');
   hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak('a')}),'Akte: Akt 1: raeume muss eine Liste von Raum-ids sein');
 });
+
+/* ---- K33 (Rest): Spielort eines großen Instruments im Suchlauf, Prüfregel „kleines Instrument: Gegenstand, großes: Spielort“ ---- */
+const SPIELORT=()=>({id:'gs',art:'ansehen',x:60,y:60,cap:'Glockenspiel',zeige:{wenn:['instrument:glockenspiel']},spielbar:'glockenspiel',spielsaetze:JSON.parse(JSON.stringify(require('./beispielwelt.js').SPIELSAETZE)),reaktionen:[{id:'r',immer:true,lines:['E|Da steht es.']}]});
+/* das Geschenk kommt im Raum b, sonst ändert die Antwort nichts; der Spielort steht im Raum a */
+const grossWelt=(geschenk=true,spielort=true)=>{const R=gehoertWelt();
+  if(geschenk)tschIn(R).knoten.hallo.optionen.unshift({text:'Darf ich es haben?',setzt:['instrument:glockenspiel'],weiter:'hallo'});
+  if(spielort)R.a.orte.push(SPIELORT());return R};
+const katGross=()=>{const K=katGehoert();K.instrumente.glockenspiel.gross=true;return K};
+test('prüfen: ein großes Instrument mit Spielort (zeige wenn instrument:<id>) ist gültig; der Spielort liest nur sein eigenes Instrument und nur in zeige.wenn',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(grossWelt(),KOMBI,START,{katalog:katGross()}),[]);
+  let R=grossWelt();R.a.orte.find(o=>o.id==='gs').zeige={nicht:['instrument:glockenspiel']};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),'a.gs: Hauptweg darf nicht vom Instrument abhängen: instrument:glockenspiel');
+  R=grossWelt();R.a.orte.find(o=>o.id==='gs').zeige={wenn:['instrument:glockenspiel','instrument:triangel']};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),'a.gs: Hauptweg darf nicht vom Instrument abhängen: instrument:triangel');
+  R=grossWelt();R.a.orte.find(o=>o.id==='gs').braucht=['instrument:glockenspiel'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),'a.gs: Hauptweg darf nicht vom Instrument abhängen: instrument:glockenspiel');
+});
+test('Suchlauf: das Instrument eines Spielorts zählt nicht zum Zustandsschlüssel; der Spielort ist trotzdem als erreichbar bewiesen (das Geschenk wandert mit)',()=>{
+  const ohne=PRUEFUNG.loesbar(grossWelt(true,false),KOMBI,START,ziel),mit=PRUEFUNG.loesbar(grossWelt(),KOMBI,START,ziel,{alle:true});
+  assert.ok(!PRUEFUNG.wirksameFlaggen(grossWelt()).has('instrument:glockenspiel'));
+  assert.equal(mit.zustaende,ohne.zustaende,'der Spielort vergrößert den Suchraum nicht');
+  assert.deepEqual([mit.loesbar,mit.sackgassen,mit.nie],[true,ohne.sackgassen,ohne.nie],'der Spielort im anderen Raum wird erreicht');
+  assert.ok(mit.alle.some(z=>z.raum==='a'&&z.flaggen['instrument:glockenspiel']),'ein Stand im Raum des Spielorts trägt das Instrument');
+  assert.ok(mit.alle.some(z=>!z.flaggen['instrument:glockenspiel']),'der Start trägt es nicht');
+});
+test('Suchlauf: ohne das Geschenk ist der Spielort nie erreichbar (nie nennt ihn)',()=>{
+  assert.ok(PRUEFUNG.loesbar(grossWelt(false),KOMBI,START,ziel).nie.includes('a.gs'));
+  assert.ok(!PRUEFUNG.loesbar(grossWelt(),KOMBI,START,ziel).nie.includes('a.gs'));
+});
+/* B1: kleine Instrumente sind Gegenstände gleichen Namens, große stehen an einem Spielort */
+const gegInstr=()=>({schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein Schlüssel.']},stein:{name:'Stein',e:'🪨'},zauberstein:{name:'Zauberstein',e:'✨'},glockenspiel:{name:'Glockenspiel',e:'🎼',instrument:'glockenspiel',ansehen:['E|Ein Glockenspiel.']},triangel:{name:'Triangel',e:'🔺',instrument:'triangel',ansehen:['E|Eine Triangel.']}});
+const kleinWelt=()=>{const R=schenkWelt();tschIn(R).knoten.fund.optionen[0].gibt='glockenspiel';
+  R.a.orte.push({id:'nuss',art:'versteck',x:3,y:3,cap:'N',lines:['E|Ein Nussknacker.'],lohn:{art:'instrument',id:'triangel'}});return R};
+const pruefInstr=(R,K,G)=>PRUEFUNG.pruefen(R,KOMBI,START,{katalog:K,gegenstaende:G});
+test('prüfen (B1): jedes kleine Instrument, das das Kind bekommt, hat einen Gegenstand gleichen Namens, und die Antwort gibt ihn; jedes große hat einen Spielort',()=>{
+  assert.deepEqual(pruefInstr(kleinWelt(),katGehoert(),gegInstr()),[]);
+  assert.deepEqual(pruefInstr(grossWelt(),katGross(),gegInstr0()),[]);
+});
+const gegInstr0=()=>{const G=gegInstr();delete G.glockenspiel;return G};
+for(const[wer,baue,meldung]of[
+ ['kleines Instrument aus dem Versteck ohne Gegenstand',()=>{const G=gegInstr();delete G.triangel;return[kleinWelt(),katGehoert(),G]},'Katalog: Instrument triangel: ein kleines Instrument braucht den Gegenstand triangel mit instrument triangel (Tasche)'],
+ ['geschenktes kleines Instrument ohne Gegenstand',()=>[kleinWelt(),katGehoert(),gegInstr0()],'Katalog: Instrument glockenspiel: ein kleines Instrument braucht den Gegenstand glockenspiel mit instrument glockenspiel (Tasche)'],
+ ['Gegenstand ohne das Kennzeichen instrument',()=>{const G=gegInstr();delete G.triangel.instrument;return[kleinWelt(),katGehoert(),G]},'Katalog: Instrument triangel: ein kleines Instrument braucht den Gegenstand triangel mit instrument triangel (Tasche)'],
+ ['Antwort schenkt ein kleines Instrument ohne gibt',()=>{const R=kleinWelt();delete tschIn(R).knoten.fund.optionen[0].gibt;return[R,katGehoert(),gegInstr()]},'b.tsch: Antwort schenkt glockenspiel ohne gibt glockenspiel (kleine Instrumente kommen in die Tasche)'],
+ ['Gegenstand nennt ein anderes Instrument',()=>{const G=gegInstr();G.triangel.instrument='glockenspiel';return[kleinWelt(),katGehoert(),G]},'Gegenstand triangel: instrument muss das kleine Instrument triangel des Katalogs sein'],
+ ['Gegenstand nennt ein Instrument, das es nicht gibt',()=>{const G=gegInstr();G.stein.instrument='stein';return[kleinWelt(),katGehoert(),G]},'Gegenstand stein: instrument muss das kleine Instrument stein des Katalogs sein'],
+ ['großes Instrument als Gegenstand',()=>[grossWelt(),katGross(),gegInstr()],'Gegenstand glockenspiel: instrument muss das kleine Instrument glockenspiel des Katalogs sein'],
+ ['großes Instrument ohne Spielort',()=>[grossWelt(true,false),katGross(),gegInstr0()],'Katalog: Instrument glockenspiel: ein großes Instrument braucht einen Spielort (spielbar glockenspiel, zeige wenn instrument:glockenspiel)'],
+ ['Spielort des großen Instruments ohne zeige',()=>{const R=grossWelt();delete R.a.orte.find(o=>o.id==='gs').zeige;return[R,katGross(),gegInstr0()]},'Katalog: Instrument glockenspiel: ein großes Instrument braucht einen Spielort (spielbar glockenspiel, zeige wenn instrument:glockenspiel)'],
+ ['Antwort gibt ein großes Instrument in die Tasche',()=>{const R=grossWelt();tschIn(R).knoten.hallo.optionen[0].gibt='glockenspiel';return[R,katGross(),gegInstr()]},'b.tsch: das große Instrument glockenspiel passt nicht in die Tasche (kein gibt)'],
+])test('prüfen (B1): '+wer,()=>{const[R,K,G]=baue();hat(pruefInstr(R,K,G),meldung)});

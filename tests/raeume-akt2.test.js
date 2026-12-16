@@ -322,3 +322,18 @@ test('Ganz alte Stände (die blau-goldene Tür nur als Ansehen-Ort angetippt, oh
   const alt={raum:'foyer',pos:[60,88],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,blatt1_benannt:true,blatt2_benannt:true},erledigt:{'foyer.zuschauerraum':true},stufe:{}};
   const m=WELT.migriere(alt);assert.equal(m.erledigt['foyer.zuschauerraum'],undefined);assert.equal(WELT.ausloesen(m,RAEUME,'zuschauerraum',null).akt_ende,1);
 });
+
+/* ---- K33 (Rest): Instrumente und Suchlauf ---- */
+test('B1 im Suchlauf: kein Instrument zählt zum Zustandsschlüssel; der Kontrabass läuft als Nebenflagge mit, sein Spielort im Graben wird erreicht',()=>{
+  assert.deepEqual([...PRUEFUNG.wirksameFlaggen(RAEUME)].filter(f=>f.startsWith('instrument:')),[]);
+  assert.deepEqual([...PRUEFUNG.nebenFlaggen(RAEUME)],['instrument:kontrabass']);
+  assert.ok(!hauptlauf().nie.includes('orchestergraben.kontrabass'));
+  assert.ok(irgendwo(z=>z.raum==='orchestergraben'&&z.flaggen['instrument:kontrabass']&&WELT.sichtbar(z,ort('orchestergraben','kontrabass'))));
+  assert.ok(irgendwo(z=>z.raum==='orchestergraben'&&!z.flaggen['instrument:kontrabass']),'vor dem Geschenk steht er nicht im Graben');
+});
+test('B1 in den Daten: jedes Instrument, das das Kind bekommt, ist ein Gegenstand der Tasche (klein) oder hat einen Spielort (groß)',()=>{
+  const I=KATALOG.instrumente,klein=Object.keys(GEGENSTAENDE).filter(g=>GEGENSTAENDE[g].instrument);
+  assert.deepEqual(klein.sort(),['floete','glockenspiel','kleinetrommel','tamburin','triangel']);
+  for(const g of klein){assert.equal(GEGENSTAENDE[g].instrument,g);assert.ok(I[g]&&!I[g].gross&&!I[g].ort,g)}
+  assert.deepEqual(Object.keys(I).filter(i=>I[i].gross),['kontrabass']);
+});

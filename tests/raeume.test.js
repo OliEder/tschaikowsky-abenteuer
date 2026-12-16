@@ -929,6 +929,12 @@ test('B16: Fortschritt: gewichteter Anteil (Haupt 0,7, je Nebenaufgabe 0,1), 0 a
   const y=nachBlatt1();assert.deepEqual(aufg1(y).fortschritt.haupt,{erledigt:4,gesamt:10});assert.equal(aufg1(y).fortschritt.anteil,0.28,'vier von zehn Hauptaufgaben, 0,7 mal 0,4');
   assert.equal(aufg(WELT.neu(RAEUME,START)).fortschritt.haupt.gesamt,20,'mit Akt 2 (freigegeben) zwanzig Hauptaufgaben');
 });
+test('B16: Fortschritt ohne eine Nebenaufgabe (eine Welt ohne Nussknacker): der Teil fällt weg, die übrigen Gewichte teilen sich den Anteil',()=>{
+  const R=kopie(RAEUME);for(const r of Object.values(R))r.orte=r.orte.filter(o=>o.art!=='versteck');
+  const y=nachBlatt1(),a=WELT.aufgaben(y,R,KOMBI,KATALOG,NUR_AKT1),n=a.neben;
+  assert.deepEqual([n.nussknacker.vorhanden,a.fortschritt.haupt],[0,{erledigt:4,gesamt:10}]);assert.ok(n.instrumente.vorhanden>0&&n.stuecke.vorhanden>0);
+  assert.equal(a.fortschritt.anteil,Math.round((0.7*4/10+0.1*n.instrumente.gefunden/n.instrumente.vorhanden+0.1*n.stuecke.gefunden/n.stuecke.vorhanden)/0.9*1000)/1000);
+});
 test('B16 im Suchlauf: jede Hauptaufgabe wird erledigt, und jede außer dem Auftrag ist erledigt, sobald das Ziel ihres Akts gilt',()=>{
   const von=z=>aufg(z,{entwurf:true}).haupt,alle=aufg(WELT.neu(RAEUME,START),{entwurf:true,alle:true}).haupt;
   assert.equal(alle.length,20);assert.deepEqual(PRUEFUNG.pruefeAufgabenLauf(hauptAlle(),von,AKTE,alle),[]);

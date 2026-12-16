@@ -425,7 +425,10 @@ function pruefeVerweise(R,K,extra={}){
   const instrumentLesen=o=>[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),
     ...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>liste(e.wenn)),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),
     ...(obj(o.probe)?[...liste(o.probe.wenn),...liste(o.probe.nicht)]:[])].filter(n=>text(n)&&n.startsWith('instrument:'));
-  for(const[,o,k]of orte)if(!text(o.spielbar))for(const n of new Set(instrumentLesen(o)))f.push(k+': Hauptweg darf nicht vom Instrument abhängen: '+n); // ein Spielort (der Kontrabass im Graben, B1) erscheint mit seinem Instrument
+  /* Ausnahme (B1): Ein Spielort (spielbar, der Kontrabass im Graben) erscheint mit seinem eigenen Instrument, und nur so: zeige.wenn mit instrument:<spielbar>.
+     Das ist monoton (mit dem Instrument kommt nur ein Ort dazu, der nichts ändert); der Suchlauf führt diese Flagge neben dem Zustandsschlüssel mit (nebenFlaggen). */
+  const ohneEigenes=o=>text(o.spielbar)&&obj(o.zeige)?{...o,zeige:{...o.zeige,wenn:liste(o.zeige.wenn).filter(n=>n!=='instrument:'+o.spielbar)}}:o;
+  for(const[,o,k]of orte)for(const n of new Set(instrumentLesen(ohneEigenes(o))))f.push(k+': Hauptweg darf nicht vom Instrument abhängen: '+n);
   for(const[rid,r]of Object.entries(R))if(obj(r))for(const e of liste(r.eintritt).filter(obj))for(const n of[...liste(e.wenn),...liste(e.nicht)])if(text(n)&&n.startsWith('instrument:'))f.push(rid+': eintritt: Hauptweg darf nicht vom Instrument abhängen: '+n);
   for(const[rid,o,k]of orte){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
@@ -492,6 +495,20 @@ function pruefeVerweise(R,K,extra={}){
     for(const[kid,n]of knoten(o))if(obj(n.takt)&&text(n.takt.melodie)&&text(n.takt.fassung)){const m=obj(KAT.melodien)&&hat(KAT.melodien,n.takt.melodie)?KAT.melodien[n.takt.melodie]:null;
       if(!m)f.push(k+': Knoten '+kid+': takt nennt unbekannte Melodie '+n.takt.melodie);
       else if(!(obj(m.klang)&&hat(m.klang,n.takt.fassung)))f.push(k+': Knoten '+kid+': takt: fassung '+n.takt.fassung+' gibt es für '+n.takt.melodie+' nicht (klang)')}}
+  /* B1 (K33): Jedes Instrument, das das Kind bekommt (Versteck oder Antwort mit setzt instrument:<id>), ist entweder klein und liegt dann als Gegenstand gleichen
+     Namens in der Tasche (GEGENSTAENDE.<id>.instrument, die Antwort gibt ihn; das Versteck legt ihn selbst hinein), oder groß (gross:true) und steht dann an einem
+     Spielort (spielbar <id>, zeige wenn instrument:<id>). Die Gegenstände zählen nur, wenn extra.gegenstaende übergeben ist. */
+  if(KAT){
+    const G=obj(extra.gegenstaende)?extra.gegenstaende:null,frei=id=>hat(instr,id)&&obj(instr[id])&&!instr[id].ort?instr[id]:null,bekommt=new Set();
+    for(const[,o,k]of orte){
+      if(o.art==='versteck'&&lohn(o).art==='instrument'&&text(lohn(o).id))bekommt.add(lohn(o).id);
+      for(const a of antworten(o))for(const n of liste(a.setzt).filter(x=>text(x)&&x.startsWith('instrument:'))){const id=n.slice(11),i=frei(id);bekommt.add(id);
+        if(i&&i.gross===true&&a.gibt===id)f.push(k+': das große Instrument '+id+' passt nicht in die Tasche (kein gibt)');
+        if(i&&i.gross!==true&&G&&a.gibt!==id)f.push(k+': Antwort schenkt '+id+' ohne gibt '+id+' (kleine Instrumente kommen in die Tasche)')}}
+    for(const id of bekommt){const i=frei(id);if(!i)continue;
+      if(i.gross===true){if(!orte.some(([,o])=>o.spielbar===id&&obj(o.zeige)&&liste(o.zeige.wenn).includes('instrument:'+id)))f.push('Katalog: Instrument '+id+': ein großes Instrument braucht einen Spielort (spielbar '+id+', zeige wenn instrument:'+id+')')}
+      else if(G&&!(hat(G,id)&&obj(G[id])&&G[id].instrument===id))f.push('Katalog: Instrument '+id+': ein kleines Instrument braucht den Gegenstand '+id+' mit instrument '+id+' (Tasche)')}
+    if(G)for(const[id,g]of Object.entries(G))if(obj(g)&&g.instrument!==undefined&&!(g.instrument===id&&frei(id)&&frei(id).gross!==true))f.push('Gegenstand '+id+': instrument muss das kleine Instrument '+id+' des Katalogs sein')}
   for(const[rid,o,k]of orte)if(text(o.spielbar)&&KAT){ // spielbar nennt ein Melodieinstrument des Katalogs; je Melodie des Katalogs ein Satz
     const i=hat(instr,o.spielbar)&&obj(instr[o.spielbar])?instr[o.spielbar]:null;
     if(!i||i.art!=='melodie')f.push(k+': spielbar '+o.spielbar+' ist kein Melodieinstrument im Katalog');
@@ -874,7 +891,7 @@ function wirksameFlaggen(R){
   for(const r of Object.values(R))for(const e of liste(r.eintritt))if(obj(e)){nimm(e.wenn);nimm(e.nicht)}
   for(const[rid,r]of Object.entries(R))for(const o of r.orte){
     nimm(o.braucht);
-    if(obj(o.zeige)){nimm(o.zeige.wenn);nimm(o.zeige.nicht)}
+    if(obj(o.zeige)){nimm(liste(o.zeige.wenn).filter(n=>!(text(o.spielbar)&&n==='instrument:'+o.spielbar)));nimm(o.zeige.nicht)} // das Instrument eines Spielorts läuft neben dem Schlüssel mit (nebenFlaggen)
     if(obj(o.leitet)){nimm(o.leitet.wenn);nimm(o.leitet.nicht)}
     if(obj(o.probe)){nimm(o.probe.wenn);nimm(o.probe.nicht)} // eine Probe in der Pause setzt gehoert und kennt nicht
     if(o.nimmt===true&&o.mit)s.add('abgelegt:'+WELT.key(rid,o.id)); // fehlt liest es: der abgegebene Gegenstand gilt als mit
@@ -885,6 +902,17 @@ function wirksameFlaggen(R){
     for(const e of liste(o.start))if(obj(e)){nimm(e.wenn);nimm(liste(e.nicht).filter(n=>!(typeof n==='string'&&n.startsWith('instrument:'))))} // ein Geschenk (instrument:<id>) lenkt keinen Zug, pruefen sichert das
     if(obj(o.knoten))for(const n of Object.values(o.knoten))for(const a of liste(n.optionen)){nimm(a.braucht);nimm(a.nicht)}}
   return s}
+/* Flaggen neben dem Zustandsschlüssel (B1): das Instrument eines Spielorts (zeige.wenn mit instrument:<spielbar>). Es lenkt keinen Zug (pruefen sichert das), es lässt nur
+   den Spielort erscheinen, und der ändert nichts. Zählte es zum Schlüssel, verdoppelte jedes große Instrument einen Teil des Suchraums (K33c: 9486 statt 8770 Zustände).
+   Der Suchlauf führt es darum je Schlüssel mit: Erreicht ein Stand einen bekannten Schlüssel mit einer Nebenflagge, die dort noch fehlt, wird der Schlüssel noch einmal
+   mit ihr durchsucht (höchstens einmal je Nebenflagge). So ist der Spielort als erreichbar bewiesen, ohne dass der Suchraum wächst. Je Flagge ist das genau; für mehrere
+   zugleich gilt die Vereinigung (ein Ort, der zwei große Instrumente zugleich verlangte, wäre zu großzügig bewiesen; so einen Ort verbietet pruefen). */
+function nebenFlaggen(R){
+  const s=new Set();
+  for(const r of Object.values(R))for(const o of r.orte)if(text(o.spielbar)&&obj(o.zeige)&&Array.isArray(o.zeige.wenn)&&o.zeige.wenn.includes('instrument:'+o.spielbar))s.add('instrument:'+o.spielbar);
+  return s}
+const mehrNeben=(a,b,ctx)=>{for(const f of ctx.neben||[])if(b.flaggen[f]&&!a.flaggen[f])return true;return false};
+const nimmNeben=(a,b,ctx)=>{for(const f of ctx.neben||[])if(b.flaggen[f])a.flaggen[f]=true;return a};
 /* Suchlauf über alle Zustände. Ein Zustand ohne Weg zum Ziel ist eine Sackgasse.
    Zustandsschlüssel: erledigt zählt nur für Orte mit gibt oder mit (wichtig), nur diese lesen es in welt.js;
    so verdoppelt ein bloß angesehener Ort die Zustände nicht. Ebenso zählen nur die Flaggen, die irgendwo in einer Bedingung stehen (wirksam).
@@ -919,7 +947,9 @@ function gespraechZustaende(z,R,o,b,ctx){
    Ist der Ort gesperrt, bleibt es beim Raumwechsel. Eine Probe in der Pause zählt nicht als erreicht (nie nennt eine Probe, die nie spielt). Der Startzustand selbst bleibt unberührt, der Ort lässt sich dort ja antippen. */
 function schritte(z,kz,R,K,ctx,erreicht,karte){
   const aus=new Map();
-  const nimm=c=>{delete c.bekannt;const k=zk(c,ctx);if(k!==kz)aus.set(k,c)}; // bekannt (Fortschritt) lenkt keinen Zug und machte jede Kopie nur größer
+  const nimm=c=>{delete c.bekannt;const k=zk(c,ctx),alt=aus.get(k); // bekannt (Fortschritt) lenkt keinen Zug und machte jede Kopie nur größer
+    if(alt){if(mehrNeben(alt,c,ctx))aus.set(k,nimmNeben(c,alt,ctx))} // derselbe Schlüssel zweimal: der Stand mit mehr Nebenflaggen zählt
+    else if(k!==kz||mehrNeben(z,c,ctx))aus.set(k,c)}; // gleicher Schlüssel wie der Ausgangsstand: nur, wenn ein großes Instrument dazugekommen ist
   const betrete=c=>{
     const id=WELT.eintritt(c,R);
     if(!id)return nimm(c);
@@ -952,7 +982,7 @@ function loesbar(R,K,start,ziel,opt=50000){
   const wichtig=new Set(orte.filter(([,o])=>o.gibt||o.mit).map(([k])=>k)),erreicht=new Set();
   for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')
     for(const[kid,n]of Object.entries(o.knoten))n.optionen.forEach((a,i)=>{if(a.gibt&&!(Array.isArray(a.setzt)&&a.setzt.includes('instrument:'+a.gibt)))wichtig.add(WELT.keyAntwort(rid,o.id,kid,i))}); // ein gibt aus einem Gespräch kommt nur einmal; ein geschenktes Instrument (B1) öffnet nichts
-  const ctx={wichtig,wirksam:wirksameFlaggen(R),ziel};
+  const ctx={wichtig,wirksam:wirksameFlaggen(R),neben:nebenFlaggen(R),ziel};
   if(karte)for(const s of Object.values(karte.stationen||{}))for(const f of Array.isArray(s&&s.braucht)?s.braucht:[])ctx.wirksam.add(f); // eine Station mit braucht lenkt die Reise
   const z0=start&&typeof start==='object'&&start.flaggen?WELT.klon(start):WELT.neu(R,start), // start: Eingang {raum,eingang} oder ein Spielstand (Suchlauf ab einem Akt)
     k0=zk(z0,ctx),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
@@ -962,7 +992,8 @@ function loesbar(R,K,start,ziel,opt=50000){
       if(!vor.has(kc))vor.set(kc,[]);vor.get(kc).push(kz);
       if(!zust.has(kc)){
         if(zust.size>=max)throw new Error('Suchlauf abgebrochen: mehr als '+max+' Zustände');
-        zust.set(kc,c);warte.push([kc,c])}}}
+        zust.set(kc,c);warte.push([kc,c])}
+      else if(mehrNeben(zust.get(kc),c,ctx)){const m=nimmNeben(WELT.klon(zust.get(kc)),c,ctx);zust.set(kc,m);warte.push([kc,m])}}} // ein großes Instrument ist dazugekommen: den Schlüssel mit ihm noch einmal durchsuchen
   const gut=new Set(),stapel=[...zust].filter(([,z])=>ziel(z)).map(([k])=>k);
   while(stapel.length){const k=stapel.pop();if(gut.has(k))continue;gut.add(k);for(const v of vor.get(k)||[])stapel.push(v)}
   const sack=new Map();
@@ -972,4 +1003,4 @@ function loesbar(R,K,start,ziel,opt=50000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefeAufgabenLauf,pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,texteHand,loesbar,wirksameFlaggen,SPIELE};
+module.exports={pruefeAufgabenLauf,pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,texteHand,loesbar,wirksameFlaggen,nebenFlaggen,SPIELE};

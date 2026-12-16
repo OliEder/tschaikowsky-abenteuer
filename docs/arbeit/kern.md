@@ -43,11 +43,18 @@ Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K33 Rest** (nach der Übergabe): (1) **Suchlauf wieder 8770 Zustände.** Ursache des Wachstums auf 9486: `zeige:{wenn:['instrument:kontrabass']}` am Spielort im
+  Graben machte die Flagge wirksam; das Geschenk des Bühnenbauers ist freiwillig, also gab es alle Stände danach doppelt. Jetzt läuft das Instrument eines Spielorts
+  **neben** dem Schlüssel mit (`PRUEFUNG.nebenFlaggen`, `mehrNeben`): Kommt ein Stand mit dem Instrument an einem schon bekannten Schlüssel an, wird der Schlüssel einmal
+  mit ihm nachgesucht. So ist der Spielort weiter als erreichbar bewiesen (nicht in `nie`), ohne dass der Suchraum wächst; das gilt gleich für Harfe und Celesta.
+  Ein Spielort darf nur sein eigenes Instrument lesen und nur in `zeige.wenn`. (2) **Prüfregel B1** in `pruefeVerweise`: Jedes Instrument, das das Kind bekommt
+  (Versteck oder Antwort), ist klein und hat den Gegenstand gleichen Namens mit `instrument:<id>` (die Antwort trägt `gibt`), oder groß (`gross:true`) und hat einen
+  Spielort (`spielbar`, `zeige.wenn` mit `instrument:<id>`), ohne `gibt`; ein Gegenstand mit `instrument` nennt ein kleines Instrument des Katalogs.
+  (3) **Gegenversuche** zu K33 a bis c und zum Rest (Zahlen unter „Kosten und Messwerte“). Die Tests des Aufgabenbuchs hängen nicht mehr am Stand der Freigabe (`NUR_AKT1`).
 - **K33c (B1)** Instrumente in der Tasche: kleine Instrumente sind Gegenstände gleichen Namens (`GEGENSTAENDE.<id>.instrument`), Verstecke und Geschenke legen sie in die
   Tasche (Flöte und Glockenspiel mit `gibt`), `WELT.spieleMit(z,KAT)` für das Instrument in der Hand, `WELT.migriere(z,KAT)` legt gesammelte kleine Instrumente in die Tasche,
   der Kontrabass ist ein Spielort im Orchestergraben (`orchestergraben.kontrabass`, sichtbar mit `instrument:kontrabass`), `zeigt:'tasche'`. Suchschlüssel ohne Instrumente in
-  der Tasche, ein geschenktes Instrument ist kein wichtiger Zug; Zustände 9486 (vorher 8770; der neue Spielort). Offen: Prüfregel „jedes kleine gesammelte Instrument hat
-  einen Gegenstand, jedes große einen Spielort“, Mutationen.
+  der Tasche, ein geschenktes Instrument ist kein wichtiger Zug; Zustände 9486 (vorher 8770; der neue Spielort; behoben im Rest von K33, siehe dort).
 - **K33b (B16)** Aufgabenbuch statt der Seite „Fragen“: `KATALOG.aufgaben` (Muster je Blatt-Schritt, Gewichte, Hauptaufgaben in der Reihenfolge des Erfahrens), `WELT.aufgaben`,
   `AKTE[i].raeume` (jeder Raum in genau einem Akt), `KATALOG.fragen` ist leer (die Namensfragen sind die Schritte `b<n>_benennen`, das Schloss die Aufgabe `schloss`).
   `pruefung.js`: Form der Aufgaben, Flaggen, Notenpult je Blatt, Räume je Akt; `PRUEFUNG.pruefeAufgabenLauf`: jede Hauptaufgabe wird im Suchlauf erledigt, jede außer dem
