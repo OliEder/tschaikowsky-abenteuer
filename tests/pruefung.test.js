@@ -2043,3 +2043,10 @@ for(const[wer,aendere,meldung]of[
 test('Suchlauf: eine Nahansicht ist ein Raum wie jeder andere (betreten, Fund, zurück)',()=>{
   const l=PRUEFUNG.loesbar(nahWelt(),KOMBI,START,z=>z.tasche.includes('zettel')&&z.raum==='a');assert.deepEqual([l.loesbar,l.nie],[true,[]]);
 });
+test('Suchlauf: kommt das große Instrument nur auf einem einmaligen Weg in einem Gespräch (derselbe Schlüssel, erst ohne, dann mit), zählt der Stand mit dem Instrument',()=>{
+  const R=grossWelt(false),k=tschIn(R).knoten; // „Bitte!“ geht nur einmal (setzt bitte); nur danach bietet der Knoten danke das Instrument an
+  k.hallo.optionen.unshift({text:'Bitte!',setzt:['bitte'],nicht:['bitte'],weiter:'danke'});
+  k.danke={lines:['T|Nimm es.'],optionen:[{text:'Danke!',setzt:['instrument:glockenspiel'],ende:true},{text:'Lieber nicht.',ende:true}]};
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),[]);
+  const l=PRUEFUNG.loesbar(R,KOMBI,START,ziel);assert.ok(!l.nie.includes('a.gs'),'der Spielort ist erreichbar: '+l.nie);
+});
