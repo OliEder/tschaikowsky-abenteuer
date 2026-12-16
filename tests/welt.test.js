@@ -1701,3 +1701,35 @@ test('eintritt: auch ein Hören-Ort kann beim Betreten auslösen; danach gilt di
   WELT.waehle(z,R,'chef','a',0);assert.equal(WELT.eintritt(z,R),null);
   assert.equal(WELT.ausloesen(z,R,'probe',null).art,'pause','nach dem Auftrag stimmen die Musiker');
 });
+
+/* ---- K28b: Dirigentenpult, Klangstäbe, vorspiel ---- */
+const{dirigentWelt,stabWelt}=require('./beispielwelt.js');
+test('dirigieren: beschreibt den Durchgang (Auftrag, Regler, Start, Klang der Fassung), ohne den Zustand zu ändern',()=>{
+  const R=dirigentWelt(),z=WELT.neu(R,START);z.raum='b';const vor=JSON.stringify(z);
+  const d=WELT.dirigieren(z,R,'dir',katPult());
+  assert.deepEqual([d.art,d.melodie,d.fassung,d.klang,d.durchgang,d.durchgaenge,d.auftrag,d.geloest],['dirigieren','walzer','klavier','audio/stuecke/walzer/walzer-klavier.mp3',0,2,['T|Leise und schnell!'],false]);
+  assert.deepEqual(d.start,{tempo:1,laut:1});assert.equal(JSON.stringify(z),vor);
+});
+test('dirigiere: je Abweichung ein Satz des Dirigenten, kein Scheitern; im Ziel der nächste Durchgang, nach dem letzten gelöst mit Lohn',()=>{
+  const R=dirigentWelt(),z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:1,laut:1}),{art:'noch',lines:['T|Schneller!','T|Leiser!'],passt:{tempo:false,laut:false}});
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:2,laut:2}).lines,['T|Leiser!']);
+  assert.equal(WELT.dirigiere(z,R,'dir',{tempo:5,laut:0}).art,'ungueltig');
+  const w=WELT.dirigiere(z,R,'dir',{tempo:2,laut:0});
+  assert.deepEqual(w,{art:'weiter',lines:['T|Genau so!','T|Jetzt langsam und laut!'],durchgang:1});
+  assert.deepEqual(z.tasche,[],'noch kein Lohn');assert.equal(WELT.dirigieren(z,R,'dir',katPult()).durchgang,1);
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:2,laut:0}).lines,['T|Langsamer!','T|Lauter!'],'zweites Ziel gilt jetzt');
+  const r=WELT.dirigiere(z,R,'dir',{tempo:0,laut:2});
+  assert.equal(r.art,'richtig');assert.deepEqual(r.lines,['T|Bravo!','T|Hier, für dich.']);assert.equal(r.gibt,'stueckchen');assert.deepEqual(z.tasche,['stueckchen']);
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:0,laut:2}),{art:'leer'});
+});
+test('karten: Klangstäbe tragen Ton, Klang und Länge statt eines Bilds',()=>{
+  const R=stabWelt(),z=WELT.neu(R,START);z.raum='b';
+  const k=WELT.karten(z,R,'raetsel',()=>0);
+  assert.ok(k.karten.every(c=>c.ton&&c.klang&&c.laenge&&!('bild' in c)));
+  assert.equal(WELT.lege(z,R,'raetsel',['s1','s2','s3']).art,'richtig');
+});
+test('knoten: vorspiel (jemand spielt eine Melodie auf einem Instrument) geht an die Ansicht',()=>{
+  const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';R.b.orte.find(o=>o.id==='tsch').knoten.hallo.vorspiel={instrument:'glockenspiel',melodie:'walzer'};
+  assert.deepEqual(WELT.knoten(z,R,'tsch','hallo').vorspiel,{instrument:'glockenspiel',melodie:'walzer'});
+});

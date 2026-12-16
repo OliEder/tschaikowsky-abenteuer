@@ -104,8 +104,13 @@ const WELT=(()=>{
     return f};
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
-  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
+  const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...zeilenDirigieren(o.raetsel),...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
     ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...(Array.isArray(o.uebergang)?o.uebergang:[]),...Object.values(einfach(o.spielsaetze)?o.spielsaetze:{}).filter(Array.isArray).flat(),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
+  /* Zeilen eines Dirigentenpults */
+  const zeilenDirigieren=q=>{
+    if(!einfach(q)||!q.dirigieren)return[];
+    const L=x=>Array.isArray(x)?x:[],rm=einfach(q.rueckmeldung)?q.rueckmeldung:{},T=einfach(rm.tempo)?rm.tempo:{},V=einfach(rm.laut)?rm.laut:{};
+    return[...L(q.durchgaenge).filter(einfach).flatMap(d=>[...L(d.auftrag),...L(d.geschafft)]),...L(T.zu_langsam),...L(T.zu_schnell),...L(V.zu_leise),...L(V.zu_laut)]};
   /* Zeilen eines Rätsels benennen (am Notenpult) */
   const zeilenBenennen=q=>{
     if(!einfach(q)||!q.benennen)return[];
@@ -175,7 +180,7 @@ const WELT=(()=>{
     const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
     return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
       optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[]),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{}),
-      ...(einfach(n.takt)?{takt:n.takt}:{}),...(typeof n.zeigt==='string'?{zeigt:n.zeigt}:{})}}
+      ...(einfach(n.takt)?{takt:n.takt}:{}),...(einfach(n.vorspiel)?{vorspiel:n.vorspiel}:{}),...(typeof n.zeigt==='string'?{zeigt:n.zeigt}:{})}}
   function waehle(z,R,id,kid,i){
     const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
     if(!a||!antwortDa(z,a))return{ok:false};
@@ -306,7 +311,7 @@ const WELT=(()=>{
   const reihenOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.reihenfolge?o:null};
   function karten(z,R,id,zufall=Math.random){
     const o=reihenOrt(R,z,id);if(!o)throw new Error('keine Reihenfolge: '+key(z.raum,id));
-    const K=o.raetsel.karten.map(k=>({id:k.id,bild:k.bild,text:k.text})),a=K.slice();
+    const K=o.raetsel.karten.map(k=>({id:k.id,text:k.text,...(k.bild?{bild:k.bild}:{}),...(k.ton?{ton:k.ton,klang:k.klang,laenge:k.laenge}:{})})),a=K.slice();
     for(let i=a.length-1;i>0;i--){const j=Math.min(Math.floor(zufall()*(i+1)),i);[a[i],a[j]]=[a[j],a[i]]}
     if(a.every((k,i)=>k.id===K[i].id))a.push(a.shift());
     return{art:'reihenfolge',ort:id,frage:o.raetsel.frage,karten:a,geloest:!!z.erledigt[key(z.raum,id)]}}
@@ -318,6 +323,33 @@ const WELT=(()=>{
     if(!Array.isArray(ordnung)||ordnung.length!==soll.length||new Set(ordnung).size!==soll.length||!ordnung.every(x=>soll.includes(x)))return{art:'ungueltig'};
     if(ordnung.some((x,i)=>x!==soll[i]))return{art:'falsch',lines:o.raetsel.falsch,stimmt:ordnung.map((x,i)=>x===soll[i])};
     const r=geloest(z,R,id);return{art:'richtig',lines:r.lines,gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
+
+  /* Dirigentenpult (Rätsel dirigieren): raetsel:{dirigieren:<melodie>,fassung,regler:{tempo:[Stufen],laut:[Stufen]},start:{tempo,laut},
+     durchgaenge:[{auftrag,ziel:{tempo:[von,bis],laut:[von,bis]},geschafft}],rueckmeldung:{tempo:{zu_langsam,zu_schnell},laut:{zu_leise,zu_laut}}}.
+     dirigieren beschreibt den aktuellen Durchgang (der Zähler liegt in z.zaehler, nicht im Zustand); dirigiere prüft eine Einstellung {tempo,laut}:
+     außerhalb des Ziels {art:'noch',lines,passt:{tempo,laut}} (je Abweichung ein Satz, ändert nichts), im Ziel der nächste Durchgang {art:'weiter',lines,durchgang}
+     oder nach dem letzten wie geloest {art:'richtig',lines,gibt,blatt,wissen}. Kein Scheitern. */
+  const dirigentOrt=(R,z,id)=>{const o=raumVon(R,z.raum).orte.find(x=>x.id===id);return o&&o.art==='raetsel'&&einfach(o.raetsel)&&o.raetsel.dirigieren?o:null};
+  const durchgang=(z,k)=>{const n=einfach(z.zaehler)&&Number.isInteger(z.zaehler['dirigent:'+k])?z.zaehler['dirigent:'+k]:0;return n};
+  function dirigieren(z,R,id,KAT){
+    const o=dirigentOrt(R,z,id);if(!o)throw new Error('kein Dirigentenpult: '+key(z.raum,id));
+    const q=o.raetsel,k=key(z.raum,id),i=Math.min(durchgang(z,k),q.durchgaenge.length-1);
+    return{art:'dirigieren',ort:id,melodie:q.dirigieren,fassung:q.fassung,klang:fassung(KAT,q.dirigieren,q.fassung),regler:q.regler,start:q.start,
+      durchgang:i,durchgaenge:q.durchgaenge.length,auftrag:q.durchgaenge[i].auftrag,geloest:!!z.erledigt[k]}}
+  function dirigiere(z,R,id,stellung){
+    const o=dirigentOrt(R,z,id);if(!o)return{art:'ungueltig'};
+    const q=o.raetsel,k=key(z.raum,id);
+    if(!sichtbar(z,o)||fehlt(z,o,k,null).length)return{art:'gesperrt'};
+    if(z.erledigt[k])return{art:'leer'};
+    const st=einfach(stellung)?stellung:{},ok=n=>Number.isInteger(st[n])&&st[n]>=0&&st[n]<q.regler[n].length;
+    if(!ok('tempo')||!ok('laut'))return{art:'ungueltig'};
+    const i=Math.min(durchgang(z,k),q.durchgaenge.length-1),d=q.durchgaenge[i],rm=q.rueckmeldung;
+    const lines=[];
+    if(st.tempo<d.ziel.tempo[0])lines.push(...rm.tempo.zu_langsam);else if(st.tempo>d.ziel.tempo[1])lines.push(...rm.tempo.zu_schnell);
+    if(st.laut<d.ziel.laut[0])lines.push(...rm.laut.zu_leise);else if(st.laut>d.ziel.laut[1])lines.push(...rm.laut.zu_laut);
+    if(lines.length)return{art:'noch',lines,passt:{tempo:st.tempo>=d.ziel.tempo[0]&&st.tempo<=d.ziel.tempo[1],laut:st.laut>=d.ziel.laut[0]&&st.laut<=d.ziel.laut[1]}};
+    if(i<q.durchgaenge.length-1){merke(z);z.zaehler['dirigent:'+k]=i+1;return{art:'weiter',lines:[...d.geschafft,...q.durchgaenge[i+1].auftrag],durchgang:i+1}}
+    const r=geloest(z,R,id);return{art:'richtig',lines:[...d.geschafft,...r.lines],gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
 
   /* Selbst spielen an einem Ort mit spielbar (zum Beispiel das Klavier bei Tschaikowski): alle gehörten und benannten Melodien mit Noten, in der Reihenfolge
      des Katalogs, je mit Name, Takt, Noten und dem Satz nach dem Spielen (spielsaetze[<melodie>] des Orts). Eine reine Abfrage: Spielen ändert den Zustand nicht,
@@ -591,6 +623,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,spielen,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,spielen,dirigieren,dirigiere,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

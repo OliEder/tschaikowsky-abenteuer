@@ -1698,3 +1698,47 @@ test('Suchlauf: nach einer Probe beim Betreten folgt das Gespräch der nächsten
   assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
   assert.ok(!r.nie.includes('b.chef'),'das Gespräch nach der Probe ist erreicht');
 });
+
+/* ---- K28b: Dirigentenpult, Klangstäbe, vorspiel, großes Instrument ---- */
+const{dirigentWelt,stabWelt}=require('./beispielwelt.js');
+const dirIn=R=>R.b.orte.find(o=>o.id==='dir').raetsel;
+test('prüfen: Dirigentenpult und Klangstäbe in gültiger Form; ihre Zeilen werden gesprochen',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(dirigentWelt(),KOMBI,START,{katalog:katPult()}),[]);
+  assert.deepEqual(PRUEFUNG.pruefen(stabWelt(),KOMBI,START),[]);
+  const t=PRUEFUNG.texte(dirigentWelt().b);for(const x of['Leise und schnell!','Genau so!','Schneller!','Leiser!'])assert.ok(t.includes(x),x);
+});
+for(const[wer,aendere,meldung]of[
+ ['dirigieren ohne fassung',R=>{delete dirIn(R).fassung},'b.dir: dirigieren braucht fassung'],
+ ['dirigieren mit zwei Stufen',R=>{dirIn(R).regler.tempo=['langsam','schnell']},'b.dir: dirigieren braucht regler tempo und laut mit mindestens drei Stufen'],
+ ['Start außerhalb der Stufen',R=>{dirIn(R).start.laut=3},'b.dir: dirigieren: start braucht tempo und laut innerhalb der Stufen'],
+ ['ohne Durchgänge',R=>{dirIn(R).durchgaenge=[]},'b.dir: dirigieren braucht durchgaenge'],
+ ['Durchgang ohne geschafft',R=>{delete dirIn(R).durchgaenge[1].geschafft},'b.dir: dirigieren: Durchgang 2: braucht auftrag und geschafft'],
+ ['Ziel verkehrt',R=>{dirIn(R).durchgaenge[0].ziel.tempo=[2,1]},'b.dir: dirigieren: Durchgang 1: ziel braucht tempo und laut'],
+ ['Ziel außerhalb',R=>{dirIn(R).durchgaenge[0].ziel.laut=[0,3]},'b.dir: dirigieren: Durchgang 1: ziel braucht tempo und laut'],
+ ['Start im ersten Ziel',R=>{dirIn(R).start={tempo:2,laut:0}},'b.dir: dirigieren: Durchgang 1: der Start liegt schon im Ziel'],
+ ['Rückmeldung fehlt',R=>{delete dirIn(R).rueckmeldung.laut.zu_laut},'b.dir: dirigieren braucht rueckmeldung'],
+ ['Rückmeldung ohne Sprecher',R=>{dirIn(R).rueckmeldung.tempo.zu_langsam=['Schneller!']},'b.dir: Zeile ohne gültigen Sprecher: Schneller!'],
+ ['unbekannte Melodie',R=>{dirIn(R).dirigieren='tango'},'b.dir: dirigieren nennt unbekannte Melodie tango'],
+ ['Fassung, die die Melodie nicht hat',R=>{dirIn(R).fassung='orchester'},'b.dir: dirigieren: fassung orchester gibt es für walzer nicht (klang)'],
+])test('prüfen: '+wer,()=>{const R=dirigentWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
+const stabIn=R=>R.b.orte[1].raetsel;
+for(const[wer,aendere,meldung]of[
+ ['Stab mit ungültigem Ton',R=>{stabIn(R).karten[0].ton='h6'},'b.raetsel: reihenfolge: Karte s1 hat einen ungültigen Ton h6'],
+ ['Stab mit falschem Klang',R=>{stabIn(R).karten[1].klang='audio/spiel/glockenspiel/f#6.mp3'},'b.raetsel: reihenfolge: Karte s2 braucht klang audio/spiel/glockenspiel/fis6.mp3'],
+ ['Stab ohne Länge',R=>{delete stabIn(R).karten[2].laenge},'b.raetsel: reihenfolge: Karte s3 braucht eine Länge'],
+ ['Stäbe nicht von tief nach hoch',R=>{const k=stabIn(R).karten;[k[0].ton,k[0].klang]=['c#7','audio/spiel/glockenspiel/cis7.mp3']},'b.raetsel: reihenfolge: die Stäbe müssen von tief nach hoch liegen'],
+ ['ein höherer Stab ist länger',R=>{stabIn(R).karten[2].laenge=12},'b.raetsel: reihenfolge: ein höherer Stab muss kürzer sein'],
+ ['Stäbe ohne Instrument',R=>{delete stabIn(R).instrument},'b.raetsel: reihenfolge mit Tönen braucht instrument'],
+ ['gemischt Stab und Bild',R=>{const k=stabIn(R).karten[0];delete k.ton;k.bild='img/karten/s1.webp'},'b.raetsel: reihenfolge: entweder alle Karten mit ton oder keine'],
+])test('prüfen: '+wer,()=>{const R=stabWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+test('prüfen: vorspiel an einem Knoten und ein großes Instrument',()=>{
+  const R=gehoertWelt(),K=katGehoert();R.b.orte.find(o=>o.id==='tsch').knoten.hallo.vorspiel={instrument:'glockenspiel',melodie:'walzer'};K.instrumente.glockenspiel.gross=true;
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:K}),[]);
+  const T=tschIn(R).knoten.hallo;
+  for(const[aendere,meldung]of[[()=>{T.vorspiel={instrument:'glockenspiel'}},'b.tsch: Knoten hallo: vorspiel braucht instrument und melodie'],
+    [()=>{T.vorspiel={instrument:'triangel',melodie:'walzer'}},'b.tsch: Knoten hallo: vorspiel triangel ist kein Melodieinstrument im Katalog'],
+    [()=>{T.vorspiel={instrument:'glockenspiel',melodie:'tango'}},'b.tsch: Knoten hallo: vorspiel nennt unbekannte Melodie tango'],
+    [()=>{K.instrumente.glockenspiel.gross='ja'},'Katalog: Instrument glockenspiel: gross ist true oder fehlt']]){
+    const alt=JSON.stringify([T.vorspiel,K.instrumente.glockenspiel.gross]);aendere();hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:K}),meldung);
+    [T.vorspiel,K.instrumente.glockenspiel.gross]=JSON.parse(alt)}
+});
