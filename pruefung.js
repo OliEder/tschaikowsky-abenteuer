@@ -553,7 +553,12 @@ function pruefeKarte(K,R){
     if(!obj(s)){m('kein Objekt');continue}
     if(!text(s.name))m('name fehlt');
     for(const[n,max]of[['x',BREITE],['y',HOEHE]])if(!zahl(s[n],max))m(n+' muss eine Zahl von 0 bis '+max+' sein');
-    if(!paar(s.einstieg)||!hat((R[s.einstieg[0]]||{}).eingaenge,s.einstieg[1]))m('einstieg '+(Array.isArray(s.einstieg)?s.einstieg.join('.'):s.einstieg)+' fehlt');
+    if(s.gesperrt!==undefined){ // Station eines späteren Akts: gesperrt mit Auskunft, ohne einstieg
+      if(!(typeof s.gesperrt==='string'&&ZEILE.test(s.gesperrt)))m('gesperrt muss eine Zeile mit Sprecher sein');
+      if(s.einstieg!==undefined)m('eine gesperrte Station hat keinen einstieg')}
+    if(s.zeige!==undefined&&!(obj(s.zeige)&&['wenn','nicht'].every(n=>s.zeige[n]===undefined||flaggenListe(s.zeige[n]))))m('zeige muss wenn und nicht als Listen von Flaggen haben');
+    if(s.gesperrt!==undefined);
+    else if(!paar(s.einstieg)||!hat((R[s.einstieg[0]]||{}).eingaenge,s.einstieg[1]))m('einstieg '+(Array.isArray(s.einstieg)?s.einstieg.join('.'):s.einstieg)+' fehlt');
     else if(hat(K.raumStation,s.einstieg[0])&&K.raumStation[s.einstieg[0]]!==id)m('einstieg '+s.einstieg.join('.')+' gehört laut raumStation zu '+K.raumStation[s.einstieg[0]])}
   const vorWegen=f.length;
   K.wege.forEach((w,i)=>{

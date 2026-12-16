@@ -1772,3 +1772,20 @@ test('prüfen: zwei Orte an derselben Stelle, die nie zugleich sichtbar sind (ze
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
   delete R.b.orte.find(o=>o.id==='nach').zeige;hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: die Flächen von nach und vor überdecken sich');
 });
+
+/* ---- K28d: gesperrte Stationen ---- */
+const karteMit=s=>({stationen:{a:{name:'A',x:1,y:1,einstieg:['a','start']},b:Object.assign({name:'B',x:2,y:2},s)},wege:[['a','b',[]]],raumStation:{a:'a',b:'a'}});
+test('prüfen: eine gesperrte Station mit Auskunft und zeige ist gültig, ohne einstieg',()=>{
+  const R=welt();R.a.orte[0].flagge='offen2';
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{karte:karteMit({zeige:{wenn:['offen2']},gesperrt:'E|Kommt noch.'})}),[]);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{karte:karteMit({gesperrt:'Kommt noch.'})}),'Karte: Station b: gesperrt muss eine Zeile mit Sprecher sein');
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{karte:karteMit({gesperrt:'E|x',einstieg:['a','start']})}),'Karte: Station b: eine gesperrte Station hat keinen einstieg');
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{karte:karteMit({zeige:{wenn:'x'},gesperrt:'E|x'})}),'Karte: Station b: zeige muss wenn und nicht als Listen von Flaggen haben');
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{karte:karteMit({})}),'Karte: Station b: einstieg');
+});
+test('prüfen: zwei Orte mit zeige, die zugleich sichtbar sein können, dürfen sich die Fläche nicht teilen',()=>{
+  const R=welt();R.b.orte.push({id:'vor',art:'ansehen',x:60,y:60,cap:'Vorher',zeige:{nicht:['offen']},flaeche:[[50,50,70,70]],lines:['E|Vorher.']},
+    {id:'nach',art:'ansehen',x:60,y:60,cap:'Nachher',zeige:{wenn:['nacht'],nicht:['tag']},flaeche:[[50,50,70,70]],lines:['E|Nachher.']});
+  R.a.orte[0].flagge='nacht';R.a.orte[1].flagge='tag';
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: die Flächen von nach und vor überdecken sich');
+});

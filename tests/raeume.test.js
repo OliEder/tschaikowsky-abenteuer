@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const PRUEFUNG=require('../pruefung.js');
 const WELT=require('../welt.js');
-const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL}=require('../raeume.js');
+const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE}=require('../raeume.js');
 const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN,gegenstaende:GEGENSTAENDE,hand:HAND_SAETZE};
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
@@ -678,7 +678,7 @@ test('Pip wartet: mindestens sechs freundliche Sätze, nur Pip, ohne etwas zu ve
   assert.ok(PIP_WARTE.some(t=>/umgesehen|umsehen|schau dich/i.test(t))&&PIP_WARTE.some(t=>/geredet|frag/i.test(t)),'Pip stupst zum Umsehen und zum Fragen');
 });
 
-const ZUSTAENDE=10382; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
+const ZUSTAENDE=10430; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
 test('Die Zustandszahl des Suchlaufs ändert sich durch Pips Warten nicht (der Suchlauf kennt hinweis nicht)',()=>{
   assert.equal(hauptlauf().zustaende,ZUSTAENDE);
 });
@@ -900,7 +900,7 @@ test('Zehn-Uhr-Tor: die Bürotür ist beim Start zu, die Turmuhr schlägt beim F
 test('Zehn-Uhr-Tor: ins Büro und ins Arbeitszimmer geht es nur über die Bürotür und nur nach zehn Uhr, der Buchladen ist frei',()=>{
   const zu=alleOrte().filter(([rid,o])=>o.art==='ausgang'&&Array.isArray(o.ziel)&&o.ziel[0]==='buero'&&rid!=='arbeitszimmer').map(([rid,o])=>rid+'.'+o.id);
   assert.deepEqual(zu,['foyer.buerotuer'],'der einzige Weg ins Büro (außer zurück aus dem Arbeitszimmer)');
-  assert.ok(!Object.values(KARTE.stationen).some(s=>['buero','arbeitszimmer'].includes(s.einstieg[0])),'keine Station führt direkt hinein');
+  assert.ok(!Object.values(KARTE.stationen).some(s=>s.einstieg&&['buero','arbeitszimmer'].includes(s.einstieg[0])),'keine Station führt direkt hinein');
   const R=ohneGespraeche(kopie(RAEUME)),vor10=(n,ziel)=>lauf('vor10:'+n,R,KOMBI,z=>ziel(z)&&!z.flaggen.zehn_uhr).loesbar; // die Nebengespräche öffnen keine Tür
   assert.equal(vor10('innen',z=>z.raum==='buero'||z.raum==='arbeitszimmer'),false,'Büro oder Arbeitszimmer vor zehn Uhr');
   assert.equal(vor10('buchladen',z=>z.raum==='buchladen'&&z.flaggen['gehoert:zuckerfee']===true),true,'Buchladen samt Musikdose vor dem Markt');
@@ -1365,7 +1365,7 @@ test('Am Pult für Blatt 2: der Marsch, Vergleiche mit Walzer und Zuckerfee, Ler
   WELT.waehle(z,RAEUME,'tsch','gefunden2',0);assert.equal(z.flaggen.tsch_blatt2,true);
   WELT.nimm(z,'notenblatt2');assert.equal(WELT.ausloesen(z,RAEUME,'notenpult2').abgelegt,'notenblatt2');
   assert.equal(WELT.benenne(z,RAEUME,'notenpult2',KATALOG,'walzer').art,'falsch');
-  assert.equal(WELT.benenne(z,RAEUME,'notenpult2',KATALOG,'marsch').art,'richtig');assert.ok(ZIEL(z));
+  assert.equal(WELT.benenne(z,RAEUME,'notenpult2',KATALOG,'marsch').art,'richtig');assert.ok(ZIEL_AKT1(z));
   const nb=WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE);assert.deepEqual(nb.map(b=>[b.id,b.wo.art,b.benannt]),[['b1','pult',true],['b2','pult',true]],'beide Blätter liegen auf dem Pult');
 });
 test('Tschaikowski nimmt das zweite ganze Blatt im Zwischenknoten an; sein Rat kennt den Stand von Blatt 2',()=>{
@@ -1668,4 +1668,37 @@ test('Suchläufe Blatt 4: jedes Stück nötig, Reihenfolge frei, kein Stück vor
   for(const s of S)if(s!=='blatt4_b')assert.equal(lauf('k28c:zuerst:'+s,RAEUME,KOMBI,z=>z.tasche.includes(s)&&S.filter(x=>x!==s).every(x=>!z.tasche.includes(x))).loesbar,true,s+' als erstes Stück');
   assert.equal(lauf('k28c:vorKatastrophe',RAEUME,KOMBI,z=>S.some(x=>z.tasche.includes(x))&&!z.flaggen.blatt3_benannt).loesbar,false);
   assert.equal(lauf('k28c:bVorBild',RAEUME,KOMBI,z=>z.tasche.includes('blatt4_b')&&!z.flaggen.buehnenbild_steht).loesbar,false);
+});
+
+/* ---- K28 Etappe d: Ende von Akt 2 ---- */
+test('Ende von Akt 2: mit vier Blättern fasst Tschaikowski zusammen, schickt zum Hafen und meldet akt_ende 2',()=>{
+  const z=nachBlatt3({blatt4_benannt:true,tsch_blatt4:true,blatt4_ganz:true,buehnenbild_steht:true});z.blaetter.push('b4');z.raum='arbeitszimmer';
+  assert.ok(ZIEL(z)&&ZIEL_AKT1(z));
+  assert.equal(WELT.ausloesen(z,RAEUME,'tsch').knoten,'ende2');
+  const n=ort('arbeitszimmer','tsch').knoten.ende2;assert.equal(n.wissen,'akt2');assert.match(n.lines.join(' '),/Hafen/);assert.match(n.lines.join(' '),/Paris/);
+  const a=WELT.waehle(z,RAEUME,'tsch','ende2',0);assert.equal(a.akt_ende,2);assert.ok(z.flaggen.akt2_ende);
+  assert.notEqual(WELT.ausloesen(z,RAEUME,'tsch').knoten,'ende2','danach wie gewohnt');
+});
+test('Ende von Akt 2: Hafen und Instrumentenbauer erscheinen auf der Karte, gesperrt mit Auskunft',()=>{
+  const z=nachBlatt3();
+  assert.ok(!WELT.stationen(z,KARTE).some(s=>['hafen','instrumentenbauer'].includes(s.id)),'vorher unsichtbar');
+  z.flaggen.akt2_ende=true;
+  const s=WELT.stationen(z,KARTE).filter(x=>['hafen','instrumentenbauer'].includes(x.id));
+  assert.equal(s.length,2);assert.ok(s.every(x=>x.gesperrt&&x.lines.length));
+  assert.equal(WELT.reise(z,RAEUME,KARTE,'hafen').gesperrt,true);
+  for(const id of['hafen','instrumentenbauer'])assert.ok(WELT.karteWeg(KARTE,'markt',id),id+' ohne Weg');
+});
+test('Die Akte: Ziel je Akt, Akt 2 ist noch nicht freigegeben (der Ausschnitt endet nach Akt 1)',()=>{
+  assert.deepEqual(AKTE.map(a=>[a.akt,a.freigegeben]),[[1,true],[2,false]]);
+  assert.equal(AKTE[0].ziel,ZIEL_AKT1);assert.equal(AKTE[1].ziel,ZIEL);
+  assert.equal(ort('foyer','probensaal').akt_ende,1,'die Tür in Akt 2 trägt das Ende von Akt 1');
+});
+test('Suchlauf Akt 2: vier Blätter sind erreichbar, ohne Sackgasse; kein Ort bleibt unerreicht',()=>{
+  const r=hauptlauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+});
+test('Alte Stände am Ende von Akt 1 (Rundbogentür schon als Ansehen-Ort angetippt) bekommen den Übergang in Akt 2',()=>{
+  const alt={raum:'foyer',pos:[60,88],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,blatt1_benannt:true,blatt2_benannt:true},erledigt:{'foyer.probensaal':true},stufe:{}};
+  const m=WELT.migriere(alt);assert.equal(m.erledigt['foyer.probensaal'],undefined);assert.equal(alt.erledigt['foyer.probensaal'],true,'migriere ändert den alten Stand nicht');
+  assert.equal(WELT.ausloesen(m,RAEUME,'probensaal',null).akt_ende,1);
+  const drin=WELT.migriere({...alt,flaggen:{...alt.flaggen,'gehoert:ouverture':true}});assert.equal(drin.erledigt['foyer.probensaal'],true,'wer schon im Probensaal war, behält den Stand');
 });

@@ -1,6 +1,6 @@
 # Strang kern
 
-Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt 2) ist in Arbeit (Etappen a und b erledigt); Akt 1 ist mit Blatt 2 vollständig. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K27 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt 2) ist in Arbeit (Etappen a bis c erledigt); Akt 1 ist mit Blatt 2 vollständig. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K27 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
 `npm test`: 1018 Tests, alle grün, kein `todo` (die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 6498 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
@@ -43,6 +43,11 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K28c** Katastrophe und Blatt 4 (Tanz der Rohrflöten): Seil gerissen, der Bühnenbauer erzählt die zweite Hälfte (`handlung2`), Kulissen ordnen
+  (`reihenfolge` mit `k_wald`, `k_schloss`, `k_fest`, `k_blumen`), Stimmung zuordnen (neue Rätselart `zuordnen`, je Kulisse ein `vorspiel` auf dem Kontrabass),
+  Lohn Stück A und der Kontrabass (`gross:true`); Flötenprobe im Probensaal (`floeten`, nennt den Tanz), Probe mit Bühnenbild (Auswahl mit `klaenge`: Marsch, dann
+  Rohrflöten, Stück B), Marzipanschachtel im Laden (Stück C nach dem Gespräch über die Süßigkeiten der Tänze), `notenpult4`, Rat-Reihen und `unglueck`.
+  Rohrflöten im Katalog: Takte 3 bis 6, 19 Noten, 2/2 mit doppelten Notenwerten, eine Oktave tiefer notiert. Glockenspiel jetzt `umfang:['c5','c7']`.
 - **K28b** Blatt 3, die Ouvertüre: Dirigentenpult (Rätselart `dirigieren`, zwei Durchgänge, Rückmeldung je Abweichung), Klangstäbe des Glockenspiels
   (`reihenfolge` mit Ton, Klang, Länge; c6, e6, g6, c7), Glockenspiel als Geschenk der Händlerin, Botengang (Requisiten, Tor mit `mit` und `nimmt`), Beschreibungsfrage
   beim Bühnenbauer (Knoten mit `vorspiel` auf dem Kontrabass), drei Stücke, `notenpult3`, Tschaikowski erkennt ein ganzes Blatt per start-Eintrag (statt `fund2`).
@@ -116,6 +121,22 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt
 - Bildausschnitt (K19d): Es gilt die Abbildung der Ansicht (`slice`, x = (Pixel − 640)/7,14 + 80). Alle Lagen in `raeume.js` sind darauf umgerechnet. Geänderte Eingänge:
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
+
+**K28d, für A24 (Ende von Akt 2, Stationen von Akt 3, Ausschnitt):**
+- Ende von Akt 2: Mit vier Blättern beginnt Tschaikowskis Gespräch mit `ende2` (Wissen `akt2`); die Antwort „Auf zum Hafen!“ setzt `akt2_ende` und meldet in
+  `WELT.waehle` `akt_ende:2` (Abschluss von Akt 2 zeigen).
+- Stationen: `WELT.stationen(z,KARTE)` liefert die sichtbaren Stationen `{id,name,x,y,gesperrt,lines}`. Hafen und Instrumentenbauer erscheinen mit `akt2_ende` und sind
+  gesperrt; `WELT.reise` zu ihnen meldet `{ok:false,gesperrt:true,lines}` (die Auskunft sprechen, auf der Karte bleiben). Die Karte zeichnet nur, was `stationen` liefert.
+- Ausschnitt: `AKTE` aus `raeume.js` (`[{akt,ziel,freigegeben}]`). Tippt das Kind einen Ausgang mit `akt_ende:n` und ist der Akt n+1 nicht freigegeben, ruft die
+  Ansicht `ausloesen` nicht auf, sondern zeigt nur den Abschluss von Akt n (`uebergang`) und bleibt im Raum. Heute: Akt 2 ist nicht freigegeben, der veröffentlichte
+  Ausschnitt endet also wie bisher nach Akt 1 an der Rundbogentür. `ZIEL` ist jetzt das Ziel von Akt 2 (vier Blätter), `ZIEL_AKT1` das von Akt 1.
+
+**K28c, für A24 (Zuordnen, Probe mit Klängen):**
+- Zuordnen: Tippen liefert `{art:'raetsel',raetsel}` mit `raetsel.zuordnen`. `WELT.zuordnung(z,RAEUME,id,Math.random)` → `{frage,paare:[{id,text,bild,vorspiel}],antworten:[{id,text}]}`
+  (Antworten gemischt); `WELT.ordneZu(z,RAEUME,id,{paarId:antwortId})` → `falsch` mit `stimmt` je Paar (ändert nichts) oder `richtig` (wie `geloest`). Bei der Stimmung
+  spielt die Ansicht je Kulisse ihr `vorspiel` (Kontrabass, Einzeltöne) und zeigt die Bildkarte.
+- Auswahlfrage mit `klaenge:[{melodie,fassung}]`: die Ansicht spielt die Klänge nacheinander (Probe mit Bühnenbild: Marsch, dann Rohrflöten im Orchester) und zeigt dann die Auswahl.
+- Probe beim Betreten nach der Katastrophe: `eintritt` löst die Flötenprobe aus (Hören-Ort `floeten`, Fassung `floeten`).
 
 **K28b, für A24 (Dirigentenpult, Klangstäbe, vorspiel):**
 - Dirigentenpult: Tippen liefert `{art:'raetsel',raetsel}` mit `raetsel.dirigieren`. `WELT.dirigieren(z,RAEUME,id,KATALOG)` → `{melodie,fassung,klang,regler:{tempo,laut},start,

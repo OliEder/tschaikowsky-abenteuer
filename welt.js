@@ -85,7 +85,8 @@ const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5,PIP='pip_da'; // PIP: ab dieser Flagge ist Pip dabei (leere Klicks)
   const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
   const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
-  const TUER={ort:'buero.tuer',gegenstand:'schluessel'}; // der Schlüssel bleibt seit K23 in der Tür (nimmt)
+  const TUER={ort:'buero.tuer',gegenstand:'schluessel'};
+  const UEBERGANG={ort:'foyer.probensaal',flagge:'akt1_ende',drinnen:'gehoert:ouverture'}; // K28: die Rundbogentür ist der Übergang in Akt 2 (vorher ein Ansehen-Ort) // der Schlüssel bleibt seit K23 in der Tür (nimmt)
   const BLATT1={gegenstand:'notenblatt',ganz:'blatt_ganz',gespielt:'klavier_gespielt',gezeigt:'tsch_blatt1',benannt:'blatt1_benannt',blatt:'b1',pult:'arbeitszimmer.notenpult',melodie:'walzer'}; // erstes Blatt: Kombination, Klavier (alt), Anlaufstelle und Pult (migriere)
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
@@ -561,7 +562,9 @@ const WELT=(()=>{
         der Stand käme nie mehr ins Büro. Er bekommt zehn_uhr.
      3. Das ganze Notenblatt ohne blatt_ganz oder klavier_gespielt ohne tsch_blatt1 stammt aus der Zeit vor der Anlaufstelle (heute setzt die Kombination
         blatt_ganz, und das Klavier braucht tsch_blatt1). Der Stand bekommt beides, das Klavier ist offen. Wer heute das Blatt hat, zeigt es erst Tschaikowski.
-     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR und BLATT1 gegen den Inhalt. */
+     4. Seit K28 ist die Rundbogentür im Foyer ein Ausgang, der beim ersten Durchgehen den Abschluss von Akt 1 zeigt (erledigt noch nicht gesetzt). Ein Stand, der die
+        Tür als Ansehen-Ort schon angetippt hat (erledigt) und noch nie im Probensaal war (ohne gehoert:ouverture), bekommt den Übergang wieder.
+     Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR, BLATT1 und UEBERGANG gegen den Inhalt. */
   function migriere(z){
     if(!einfach(z))return z;
     const m=klon(z);
@@ -582,6 +585,7 @@ const WELT=(()=>{
       m.erledigt={...erledigt,[BLATT1.pult]:true}}
     if(f[BLATT1.benannt]){f['abgelegt:'+BLATT1.pult]=true;m.tasche=m.tasche.filter(g=>g!==BLATT1.gegenstand)} // K23: das Blatt liegt auf dem Pult
     if((einfach(m.erledigt)?m.erledigt:{})[TUER.ort]===true){f['abgelegt:'+TUER.ort]=true;m.tasche=m.tasche.filter(g=>g!==TUER.gegenstand)}
+    if(einfach(m.erledigt)&&m.erledigt[UEBERGANG.ort]===true&&!f[UEBERGANG.drinnen]){const e={...m.erledigt};delete e[UEBERGANG.ort];m.erledigt=e}
     handPruefen(m);if(m.hand===undefined)m.hand=null;
     return m}
 
@@ -639,11 +643,19 @@ const WELT=(()=>{
     for(let s=nach;vor.get(s);s=vor.get(s)[0])kette.unshift([vor.get(s)[1],s]);
     return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)]).map(p=>[...p])}
   const stationVon=(K,raum)=>eigen(K.raumStation,raum)?K.raumStation[raum]:null;
+  /* Stationen eines späteren Akts: zeige (wann sie auf der Karte erscheint) und gesperrt (Zeile mit Auskunft, solange der Akt nicht gebaut ist; dann ohne einstieg).
+     stationen liefert die sichtbaren Stationen für die Karte; reise zu einer gesperrten oder unsichtbaren Station gelingt nicht und meldet die Auskunft. */
+  const stationSichtbar=(z,s)=>!einfach(s.zeige)||gilt(z,s.zeige);
+  function stationen(z,K){
+    return Object.entries(K.stationen).filter(([,s])=>einfach(s)&&stationSichtbar(z,s)).map(([id,s])=>({id,name:s.name,x:s.x,y:s.y,gesperrt:typeof s.gesperrt==='string',...(typeof s.gesperrt==='string'?{lines:[s.gesperrt]}:{})}))}
   function reise(z,R,K,station){
     if(!istStation(K,station))return{ok:false};
+    const st=K.stationen[station];
+    if(!stationSichtbar(z,st))return{ok:false};
+    if(typeof st.gesperrt==='string')return{ok:false,gesperrt:true,lines:[st.gesperrt]};
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

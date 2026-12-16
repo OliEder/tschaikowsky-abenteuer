@@ -1752,3 +1752,19 @@ test('zuordnung: Paare mit Vorspiel, Antworten gemischt (nie schon richtig); ord
   assert.equal(r.art,'richtig');assert.equal(r.gibt,'stueckchen');assert.ok(z.flaggen.steht);
   assert.deepEqual(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'schwingend'}),{art:'leer'});
 });
+
+/* ---- K28d: Stationen späterer Akte ---- */
+test('stationen: eine Station erscheint erst mit zeige; gesperrt meldet die Auskunft, die Reise gelingt nicht',()=>{
+  const K={stationen:{a:{name:'A',x:1,y:1,einstieg:['a','start']},b:{name:'B',x:2,y:2,zeige:{wenn:['akt2_ende']},gesperrt:'E|Kommt noch.'}},wege:[['a','b',[]]],raumStation:{a:'a',b:'a'}};
+  const R=welt(),z=WELT.neu(R,START);
+  assert.deepEqual(WELT.stationen(z,K).map(s=>s.id),['a']);
+  assert.deepEqual(WELT.reise(z,R,K,'b'),{ok:false});
+  z.flaggen.akt2_ende=true;
+  assert.deepEqual(WELT.stationen(z,K)[1],{id:'b',name:'B',x:2,y:2,gesperrt:true,lines:['E|Kommt noch.']});
+  assert.deepEqual(WELT.reise(z,R,K,'b'),{ok:false,gesperrt:true,lines:['E|Kommt noch.']});assert.equal(z.raum,'a');
+  assert.equal(WELT.reise(z,R,K,'a').ok,true);
+});
+test('ordneZu: eine Wahl mit zusätzlichen Schlüsseln ist ungültig',()=>{
+  const R=zuordWelt(),z=WELT.neu(R,START);z.raum='b';
+  assert.equal(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'schwingend',extra:'leise'}).art,'ungueltig');assert.ok(!z.flaggen.steht);
+});
