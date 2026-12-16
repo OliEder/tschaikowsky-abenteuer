@@ -39,6 +39,7 @@ Rangfolge: Zuerst die Akte spielbar machen; Stufe 1 sofort, Stufe 2 in die näch
 - [ ] B5 In jeder Sprechblase das Bild des Sprechers; bei der Auswahl der Antworten und danach ist der Angesprochene zu sehen, nicht das Kind. *ansicht*
 - [ ] B6 Die gewählte Antwort nicht noch einmal als Text zeigen, wenn die Auswahl schon klar zu sehen war. *ansicht*
 - [ ] B7 Pip springt und läuft zum Teil rückwärts (z. B. nach einer Tür links): Das Kind geht immer an Pip vorbei, Pip läuft hinterher. *ansicht*
+- [ ] B18 **Mittippen verständlich machen** (hoher Rang, wird in Akt 3 und 4 zur Aufgabe): Erklärung vor dem ersten Mal, Einzählen über einen Takt mit großen Zahlen, fester Zielkreis wie in Rhythmusspielen (Punkte laufen darauf zu, je näher an der Mitte, desto besser), erst nur die Eins, Schleife bis Stopp. *ansicht*
 - [ ] B17 Der Bühnenbauer ist beim Vorspielen mit dem Kontrabass zu sehen (`img/fig/buehnenbauer-bass.webp` liegt auf `strang/medien`): Figur je Zustand bzw. während des Vorspiels. *kern (Datenform), ansicht*
 - [ ] B15 Gefundene Nussknacker verschwinden vom Fundort; kein grüner Haken dort. *kern, ansicht*
 - [ ] B16 Die Seite „Fragen“ im Notizbuch wird ein Aufgabenbuch (bekannte und erledigte Aufgaben, abgehakt; Nebenaufgaben mit den gefundenen Nussknackern). Offen beim Auftraggeber: Zahlen je Nebenaufgabe oder nur ein Gesamtfortschritt. *Entwurf, kern, ansicht*
