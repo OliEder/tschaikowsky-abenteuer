@@ -35,7 +35,7 @@ Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einm
 | Strang | Dateien |
 |---|---|
 | kern | `welt.js`, `pruefung.js`, `raeume.js`, `tests/welt.test.js`, `tests/pruefung.test.js`, `tests/raeume.test.js`, `tests/raeume-akt1.test.js`, `tests/raeume-akt2.test.js`, `tests/raeume-hilfen.js`, `tests/vertonung.test.js`, `tests/beispielwelt.js` |
-| ansicht | `ansicht.js`, `welt.css`, `img/held.svg`, `tests/ansicht.test.js`, `tests/e2e/prototyp.spec.js`, `tests/e2e/akt1.spec.js`, `tests/e2e/mobil.spec.js` |
+| ansicht | `ansicht.js`, `welt.css`, `img/held.svg`, `tests/ansicht.test.js`, `tests/e2e/prototyp.spec.js`, `tests/e2e/akt1.spec.js`, `tests/e2e/akt2.spec.js`, `tests/e2e/mobil.spec.js` |
 | offline | `sw.js`, `offline.js`, `tools/paket.js`, `paket.json`, `tests/paket.test.js`, `tests/offline.test.js`, `tests/e2e/offline.spec.js` |
 | medien | `img/**` (außer `img/held.svg`), `audio/**`, `docs/medien.md` |
 | gemeinsam (nur Auftraggeber oder Absprache) | `app.js`, `data.js`, `index.html`, `README.md`, `CLAUDE.md`, `package.json`, `package-lock.json`, `tests/check.js`, `docs/arbeit/README.md`, `playwright.config.js`, `AGENTS.md`, `STATUS.md`, `ROADMAP.md`, `docs/superpowers/**` |
