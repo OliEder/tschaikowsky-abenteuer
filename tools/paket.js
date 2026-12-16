@@ -5,7 +5,7 @@
    Nach jeder Änderung an Code, Bildern oder Aufnahmen neu ausführen. Nach einem Merge nie von Hand auflösen, sondern neu erzeugen. */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 
-const WURZEL=['index.html','app.js','data.js','neuigkeiten.js','raeume.js','welt.js','ansicht.js','offline.js','welt.css'];
+const WURZEL=['index.html','app.js','data.js','neuigkeiten.js','raeume.js','welt.js','ansicht.js','offline.js','welt.css','manifest.webmanifest'];
 const ORDNER=['audio/vo','audio/instr','audio/nk','audio/stuecke','audio/spiel','img']; // audio/stuecke: Musik der Spielwelt samt zeiten.json
 const MUSIK='audio/nk/ganz'; // gehört zum Musikpaket, nicht zum Grundpaket, und ist freiwillig
 

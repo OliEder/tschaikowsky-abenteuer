@@ -1,4 +1,4 @@
-const VERSION='911be85e8993';
+const VERSION='6333b4f34eba';
 /* Service Worker: legt das Grundpaket beim Installieren in den Speicher und bedient danach alles von dort.
    Das Musikpaket (Speicher "nuss-musik") füllt die Seite selbst (offline.js). Die Zeile VERSION trägt tools/paket.js ein. */
 const GRUND='nuss-grund-'+VERSION,MUSIK='nuss-musik';
@@ -22,6 +22,9 @@ if(typeof self!=='undefined'&&self.addEventListener){
     for(const k of await caches.keys())if(k.startsWith('nuss-grund-')&&k!==GRUND)await caches.delete(k);
     await self.clients.claim();
   })()));
+
+  /* Die Seite bittet darum, sofort zu wechseln (Knopf „Jetzt aktualisieren“): die wartende Fassung übernimmt */
+  self.addEventListener('message',e=>{if(e.data&&e.data.typ==='jetzt')self.skipWaiting()});
 
   self.addEventListener('fetch',e=>{
     const r=e.request;

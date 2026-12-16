@@ -64,7 +64,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-clip]');if
 
 /* ============ Sprechblasen ============ */
 const split=l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]};
-const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r'],B:['buch','l'],D:['drehorgel','l'],G:['dirigent','l'],H:['haendlerin','l'],Z:['buehnenbauer','l'],W:['warja','l'],N:['kolja','l'],S:['sonja','l']};
+const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r'],B:['buch','l'],D:['drehorgel','l'],G:['dirigent','l'],H:['haendlerin','l'],Z:['buehnenbauer','l'],W:['warja','l'],N:['kolja','l'],S:['sonja','l'],I:['iwanow','l'],R:['wirt','l'],L:['teedame','l'],M:['matrose','l'],F:['hafenarbeiter','l'],C:['instrumentenbauer','l'],O:['musiker','l'],J:['schiffsjunge','l'],U:['wirtssohn','l'],Y:['teetochter','l']};
 const bubble=(w,t)=>`<div class="bub"><img class="av" src="img/fig/${FIG[w][0]}.webp" alt=""><div class="say"><span class="who">${WHO[w][1]}</span>${esc(t)}</div></div>`;
 /* Figur, die gerade spricht, groß ins Bild stellen */
 function cast(w,guest){
@@ -110,6 +110,15 @@ const APPVERSION=(()=>{const s=document.currentScript,m=s&&/[?&]v=([\w.-]+)/.exe
 /* Außerhalb der veröffentlichten Seite (Testserver im WLAN, localhost) steht dabei, dass es ein Entwicklungsstand ist, und von welchem Port */
 const ENTWICKLUNG=/github\.io$/.test(location.hostname)?'':' · Entwicklungsstand'+(location.port?' (Port '+location.port+')':'');
 const versionText=()=>'Version '+APPVERSION.nr+(APPVERSION.stand?' vom '+APPVERSION.stand:'')+ENTWICKLUNG;
+/* Update-Hinweis: offline.js ruft updateBereit(), sobald eine neue Fassung fertig geladen ist und wartet. Ein Balken am unteren Rand, nicht während des Spiels
+   (welt.css blendet ihn mit body.playing aus); „Jetzt aktualisieren“ lässt die neue Fassung übernehmen und lädt die Seite neu. */
+function updateBereit(){
+  if($('#updbalken'))return;
+  const b=document.createElement('div');b.id='updbalken';b.setAttribute('role','status');
+  setHTML(b,'<span>Es gibt eine neue Version.</span> <button class="btn" id="updjetzt">Jetzt aktualisieren</button> <button class="btn alt" id="updspaeter">Später</button>');
+  document.body.appendChild(b);
+  $('#updjetzt').onclick=()=>{$('#updjetzt').disabled=true;if(typeof offUpdateJetzt==='function')offUpdateJetzt();else location.reload()};
+  $('#updspaeter').onclick=()=>b.remove()}
 /* Was ist neu (NEUIGKEITEN aus neuigkeiten.js, neueste Version zuerst): immer unter „Info“, auf der Startseite einmal nach einem Update als Karte. Die Versionszeile führt dorthin. */
 const NEU_TITEL={neu:'Neu',besser:'Verbessert',bekannt:'Noch nicht fertig'};
 const neuListe=n=>Object.keys(NEU_TITEL).filter(k=>(n[k]||[]).length).map(k=>`<p class="note"><b>${NEU_TITEL[k]}</b></p><ul>${n[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`).join('');
