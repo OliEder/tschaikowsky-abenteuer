@@ -640,6 +640,16 @@ Erzeugt am 16.12.2026 mit Artlist (Modell Nano Banana 2, Bild-zu-Bild, 16:9, 2K)
 - **Drei Kinder der Tanzgruppe** `img/fig/warja.webp` (223×620), `kolja.webp` (229×620), `sonja.webp` (207×620): Warja (zwei dunkelblonde Zöpfe, weißes Übungskleid, hellblaue Schärpe, keckes Lächeln), Kolja (schwarzes Strubbelhaar, weißes Hemd, dunkelblaue Kniehose, verträumt, Hand am Hinterkopf), Sonja (kastanienbrauner Dutt mit dunkelroter Schleife, graues Wolltuch, dunkelrote Schärpe, ernst und aufmerksam). Erzeugungs-Id `01a27c2f-2820-74a8-a26c-d90541639325`, Stilvorlage die Heldin; alle drei auf einem Blatt vor Magenta, damit die Größenverhältnisse stimmen. Freistellen mit Python und PIL: Magenta-Anteil `min(R,B) − G` zwischen 70 und 150 wird zur Durchsichtigkeit, an Rändern werden Rot und Blau auf `G + 40` begrenzt (Farbsaum), dann Zuschnitt auf die Figur und 620 Pixel Höhe, WebP Qualität 85. Geprüft vor dunklem und hellem Grund: kein Magenta-Rand. Alle drei schauen nach rechts (Dreiviertelansicht).
 - Kleidung nach Übungskleidung der Zeit frei gezeichnet (weißes Kleid mit Schärpe, Hemd und Kniehose), nicht nach einer Quelle belegt.
 
+## Räume von Akt 2: Ballettsaal und Orchestergraben (Welle 6)
+Am 16.12.2026 hat der Auftraggeber entschieden: Der bisherige „Probensaal“ ist ein Ballettsaal, das Orchester probt im Orchestergraben. Erzeugt mit Artlist, Modell Nano Banana 2 (Bild-zu-Bild aus den vorhandenen Räumen, 16:9, 2K), je 130 Credits, zusammen 390. Aufbereitung: auf 1280×714, JPEG.
+| Datei | Erzeugungs-Id | Vorlage | Inhalt |
+|---|---|---|---|
+| `img/szenen/ballettsaal.jpg` | `01a27e1a-04d1-794a-9cca-310b41df43d9` | Probensaal `01a278b1-59b8-7113-abab-8f2d5d110d73` | wie `probensaal.jpg`, aber ohne Dirigentenpult, Notenständer und Taktstock: Spiegelwand mit Ballettstange, Bank mit Ballettschuhen, Klavier rechts, Papierschneeflocken. Ersetzt `probensaal.jpg`, sobald der Strang kern den Raum umbenannt hat (dann löschen). |
+| `img/szenen/orchestergraben-probe.jpg` | `01a27e1a-050f-7067-9557-ea20dab390a1` | Orchestergraben `01a275fb-548c-7f49-b13d-b8a6836607f7` | derselbe Graben aus derselben Sicht während einer Probe: Musiker in dunklen Anzügen der Zeit auf den Stühlen, Pauker hinten rechts, Kontrabässe rechts, die Harfe links ohne Spieler, das Dirigentenpult vorn in der Mitte leer (der Dirigent ist eine Figur des Spiels). `orchestergraben.jpg` (leer) zeigt die Pause. |
+| `img/szenen/zuschauerraum-probe.jpg` | `01a27e1a-04d2-7bef-9135-7a174ad634df` | Zuschauerraum `01a275fb-5f1e-7df3-8fa8-b03e73f2d0de` | derselbe Saal mit offenem Vorhang: auf der Bühne der gemalte Festsaal aus dem Reich der Süßigkeiten (gestreifte gedrehte Säulen, Girlanden, Leuchter, Thron), für die Probe mit Bühnenbild und später für die Aufführung. |
+
+Geprüft: Blickwinkel und Raum stimmen mit den Vorlagen überein (Türen, Lampen, Stuhlreihen an derselben Stelle), der Spiegel im Ballettsaal zeigt den Raum ohne Pult, keine Gegenstände, die es 1892 nicht gab. Kleiner Mangel: Im Graben sitzt ein Bläser zwischen den Celli.
+
 ## Musikstücke aus der Klangwerkstatt (`audio/stuecke/`)
 Selbst gerenderte Ausschnitte (15.12.2026), je Stück vier Fassungen: `orchester`, `klavier`, `spieluhr`, `summen`. Mono, 44,1 kHz, 96 kbit/s, Lautheit etwa −18 LUFS, 24 bis 34 Sekunden. Der Dateiname nennt Stück, Fassung und Takte (zum Beispiel `walzer-spieluhr-38-60.mp3`).
 
