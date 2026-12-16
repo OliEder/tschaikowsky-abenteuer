@@ -22,8 +22,10 @@
 /* Zweites Antippen eines versteckten Nussknackers: freundlich und für alle Räume gleich (eine Aufnahme je Satz) */
 const NUSS_SONST=[['E|Der kleine Nussknacker nickt dir zu. Den hast du schon gefunden.'],['E|Er zwinkert dir zu: Du hast ihn längst entdeckt.'],['P|Gut gesehen! Aber diesen Nussknacker kennst du schon.']];
 const nuss=(x,y,lohn,lines)=>({id:'nuss',art:'versteck',x,y,cap:'Versteckter Nussknacker',lohn,lines,sonst:NUSS_SONST});
+/* Pips Weg-Hinweis zu einem Raum (WELT.hinweis, wenn im aktuellen Raum nichts offen ist): Stufe 1 fertig hier, Stufe 2 die Richtung, Stufe 3 der Raum. */
+const weiter=(richtung,raum)=>['P|Hier bist du fertig. Schau einmal auf den Stadtplan.','P|'+richtung,'P|'+raum];
 const RAEUME={
- markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,massstab:1.1,snow:18,
+ markt:{titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,weiter:weiter('Ich glaube, es geht auf dem Weihnachtsmarkt weiter.','Lass uns zum Weihnachtsmarkt gehen und uns dort noch einmal genau umsehen.'),massstab:1.1,snow:18,
   weg:[[10,88],[80,88],[150,88]],
   eingaenge:{start:[58,88]},
   orte:[
@@ -70,7 +72,7 @@ const RAEUME={
    {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[70,13,92,30],[79,30,86,76],[35,57,51,64],[6,91,66,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Denk an den Stadtplan von Tschaikowski! Am Wegweiser kannst du ihn aufschlagen.']}]},
 
- buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,massstab:1.7,
+ buero:{titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Büro.','Lass uns ins Theaterbüro gehen und uns dort noch einmal genau umsehen.'),massstab:1.7,
   weg:[[20,92],[69,92],[144,92]],
   eingaenge:{strasse:[115,92],tuer:[116,92]}, // Kind und Pip (massstab 1.7) stehen rechts der Kommode, nicht vor Papierkorb, Schublade oder Türen
   orte:[
@@ -98,7 +100,7 @@ const RAEUME={
     hinweise:['P|Hinter dieser Tür arbeitet Tschaikowski. Aber sie ist abgeschlossen.','P|Eine abgeschlossene Tür wartet auf etwas aus deiner Tasche.','P|Erinnerst du dich, was in der Schublade lag? Nimm es in die Hand und tipp dann auf die Tür.']}, // der Schlüssel bleibt danach in der Tür (nimmt)
    {id:'strasse',art:'ausgang',x:8,y:50,cap:'Ins Foyer',darstellung:'tuer',ziel:['foyer','buero'],fuehrt:'Foyer',flaeche:[[0,6,17,88]]}]},
 
- arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,massstab:1.45,
+ arbeitszimmer:{titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbeitszimmer.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, bei Tschaikowski.','Lass uns zu Tschaikowski ins Arbeitszimmer gehen. Erzähl ihm, was du gefunden hast.'),massstab:1.45,
   weg:[[15,92],[69,92],[134,92]],
   eingaenge:{tuer:[30,92]}, // Pip steht rechts (links ragte er aus dem Bild), nicht vor „Zurück ins Büro“ (massstab 1.45)
   eintritt:[{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],ort:'tsch'}], // nach Blatt 1 spricht Tschaikowski das Kind an (auch alte Stände beim nächsten Besuch)
@@ -275,7 +277,7 @@ const RAEUME={
    nuss(46,28,{art:'tipp',id:'tipp_musik'},['E|Auf einem Regalbrett steht ein winziger Nussknacker. Sein Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben.','P|Merk dir das! Und jetzt weiter.']),
    {id:'treppe',art:'ausgang',x:6,y:80,cap:'Zurück ins Büro',darstellung:'platz',ziel:['buero','tuer'],fuehrt:'Büro',flaeche:[[0,18,6,76],[0,76,14,90]]}]}, // Tür und Stufe links, im Ausschnitt nur schmal zu sehen
 
- buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,massstab:0.8,
+ buchladen:{titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Buchladen weiter.','Lass uns in den Buchladen gehen und uns dort noch einmal genau umsehen.'),massstab:0.8,
   weg:[[8,92],[69,92],[152,92]],
   eingaenge:{tuer:[28,92]}, // neben der Tür, nicht davor
   orte:[
@@ -327,7 +329,7 @@ const RAEUME={
     hinweise:['P|Im Buch am Fenster steckt etwas zwischen den Seiten.','P|Wer die Geschichte kennt, kann die Bilder ordnen.','P|Frag den Buchhändler, wie die Geschichte geht. Dann leg die Bilder in dieselbe Reihenfolge.']},
    {id:'tuer_raus',art:'ausgang',x:14,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',fuehrt:'Straße',flaeche:[[5,49,22,90]],ziel:['buchladen_aussen','tuer']}]},
 
- foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,massstab:1.05,
+ foyer:{titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Foyer.','Lass uns ins Foyer gehen und uns dort noch einmal genau umsehen.'),massstab:1.05,
   weg:[[10,88],[80,88],[150,88]],
   eingaenge:{eingang:[24,88],buero:[112,88],probensaal:[127,88]}, // neben den Türen, nicht davor
   eintritt:[{nicht:['pip_da'],ort:'tsch_anfang'}],
@@ -388,7 +390,7 @@ const RAEUME={
     reaktionen:[{id:'tuer',wissen:'orchestergraben',lines:['E|Hier geht es in den Zuschauerraum. Die blaugoldene Doppeltür öffnet erst zur Vorstellung.','P|Dahinter sitzen abends die Gäste.']}],
     sonst:[['E|Die blauen Flügel der Tür zum Zuschauerraum glänzen golden im Licht des Kronleuchters.'],['P|Bis zur Vorstellung bleibt der Zuschauerraum zu.']]}]},
 
- theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,massstab:0.95,snow:18,
+ theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,weiter:weiter('Ich glaube, es geht vor dem Theater weiter.','Lass uns vor das Theater gehen und uns dort noch einmal genau umsehen.'),massstab:0.95,snow:18,
   weg:[[10,90],[80,90],[150,90]],
   eingaenge:{strasse:[37,90],tuer:[136,90]}, // vor der Treppe und rechts der Tür, nicht vor Tür und Straße
   orte:[
@@ -411,7 +413,7 @@ const RAEUME={
    {id:'strasse',art:'ausgang',x:22,y:62,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[0,60,33,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Das Theater ist groß, aber die Stadt ist noch größer.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links auf die Straße, dann öffnet sich der Stadtplan.']}]},
 
- buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,massstab:1.05,snow:18,
+ buchladen_aussen:{titel:'Vor dem Buchladen',bild:'img/szenen/aussen-buchladen.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Buchladen weiter, draußen vor der Tür.','Lass uns vor den Buchladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.05,snow:18,
   weg:[[10,92],[80,92],[150,92]],
   eingaenge:{strasse:[133,92],tuer:[120,92]}, // neben Tür und Straße, nicht davor
   orte:[
@@ -428,7 +430,7 @@ const RAEUME={
 
  /* ======== Akt 2: Durch den Schnee ins Süßigkeitenreich (Entwurf docs/superpowers/specs/2026-12-16-akt2-ablauf.md) ========
     Sprecher: G Dirigent, H Händlerin, Z Bühnenbauer, Kinder der Tanzgruppe W Warja, N Kolja (Nikolai), S Sonja. Kolja fällt in Akt 3 aus (nur vorgemerkt). */
- probensaal:{titel:'Probensaal',bild:'img/szenen/probensaal.jpg',fertig:false,massstab:1.4,
+ probensaal:{titel:'Probensaal',bild:'img/szenen/probensaal.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Probensaal.','Lass uns in den Probensaal gehen und uns dort noch einmal genau umsehen.'),massstab:1.4,
   weg:[[14,92],[80,92],[146,92]],
   eingaenge:{tuer:[46,92]},
   /* Auftakt: beim ersten Betreten probt das Orchester (Streicher), dann bricht der Dirigent ab und gibt den Auftrag (geführt). */
@@ -529,7 +531,7 @@ const RAEUME={
     sonst:[['E|Auf dem Notenständer des Klaviers liegt ein Blatt mit Tanzschritten.'],['E|Eine Taste klemmt ein bisschen.']]},
    nuss(150,40,{art:'instrument',id:'kleinetrommel'},['E|Auf dem Klavier steht ein winziger Nussknacker mit einer kleinen Trommel. Er schenkt sie dir.','P|Im Notizbuch kannst du sie dir anhören. Und jetzt weiter mit den Notenblättern!'])]},
 
- suesswaren_aussen:{titel:'Vor dem Süßwarengeschäft',bild:'img/szenen/aussen-suesswaren.jpg',fertig:false,massstab:1.15,snow:18,
+ suesswaren_aussen:{titel:'Vor dem Süßwarengeschäft',bild:'img/szenen/aussen-suesswaren.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Süßwarenladen weiter, draußen vor der Tür.','Lass uns vor den Süßwarenladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.15,snow:18,
   weg:[[13,93],[80,93],[147,93]],
   eingaenge:{strasse:[136,93],tuer:[110,93]}, // neben Tür und Straße, nicht davor
   orte:[
@@ -543,7 +545,7 @@ const RAEUME={
    {id:'strasse',art:'ausgang',x:152,y:76,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[122,66,160,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Die Stadt ist groß.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]},
 
- suesswaren:{titel:'Süßwarenladen',bild:'img/szenen/suesswaren.jpg',fertig:false,massstab:1.2,
+ suesswaren:{titel:'Süßwarenladen',bild:'img/szenen/suesswaren.jpg',fertig:false,weiter:weiter('Ich glaube, es geht beim Süßwarenladen weiter.','Lass uns in den Süßwarenladen gehen und uns dort noch einmal genau umsehen.'),massstab:1.2,
   weg:[[12,93],[80,93],[144,93]],
   eingaenge:{tuer:[138,93]},
   orte:[
@@ -592,7 +594,7 @@ const RAEUME={
     sonst:[['E|Auf einer Dose ist eine tanzende Fee gemalt.'],['P|Wenn ich nur an das oberste Brett käme!']]},
    nuss(30,40,{art:'tipp',id:'tipp_beschreiben'},['E|Zwischen zwei Gläsern steht ein winziger Nussknacker. Sein Tipp: Sag in Gedanken, wie die Musik klingt, schnell oder langsam, laut oder leise.','P|Gut zu wissen! Und jetzt weiter.'])]},
 
- buehnenbau_aussen:{titel:'Vor der Werkstatt des Bühnenbauers',bild:'img/szenen/aussen-buehnenbau.jpg',fertig:false,massstab:1.05,snow:18,
+ buehnenbau_aussen:{titel:'Vor der Werkstatt des Bühnenbauers',bild:'img/szenen/aussen-buehnenbau.jpg',fertig:false,weiter:weiter('Ich glaube, es geht bei der Werkstatt des Bühnenbauers weiter, draußen vor dem Tor.','Lass uns vor die Werkstatt gehen und uns dort noch einmal genau umsehen.'),massstab:1.05,snow:18,
   weg:[[10,93],[80,93],[150,93]],
   eingaenge:{strasse:[46,93],tor:[100,93]}, // neben Tor und Straße, nicht davor
   orte:[
@@ -607,7 +609,7 @@ const RAEUME={
    {id:'strasse',art:'ausgang',x:8,y:78,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[0,74,22,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Die Stadt ist groß.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links auf die Straße, dann öffnet sich der Stadtplan.']}]},
 
- buehnenbau:{titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenbau.jpg',fertig:false,massstab:1.0,
+ buehnenbau:{titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenbau.jpg',fertig:false,weiter:weiter('Ich glaube, es geht in der Werkstatt des Bühnenbauers weiter.','Lass uns in die Werkstatt des Bühnenbauers gehen und uns dort noch einmal genau umsehen.'),massstab:1.0,
   weg:[[14,94],[80,94],[138,94]],
   eingaenge:{tor:[130,94]},
   orte:[

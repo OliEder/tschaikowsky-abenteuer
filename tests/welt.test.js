@@ -1778,3 +1778,19 @@ test('reise: eine Station mit braucht ist bis dahin gesperrt und nennt ihren Spe
   z.flaggen.offen=true;
   assert.equal(WELT.stationen(z,K)[1].gesperrt,false);assert.equal(WELT.reise(z,R,K,'b').ok,true);assert.equal(z.raum,'b');
 });
+
+/* ---- K29 B3: Pip kennt jeden Stand: Gibt es im Raum nichts zu tun, weist er zum nächsten offenen Ort ---- */
+test('hinweis: im Raum ist nichts mehr offen: Pip weist in drei Stufen zum nächsten erreichbaren Raum mit offenem Ort (weiter)',()=>{
+  const R=welt();
+  R.a.weiter=['P|Hier bist du fertig.','P|Es geht in A weiter.','P|Geh nach A.'];R.b.weiter=['P|Hier bist du fertig.','P|Es geht in B weiter.','P|Geh nach B.'];
+  const z=WELT.neu(R,START);z.raum='b';z.flaggen.offen=true;z.erledigt['b.raetsel']=true;z.erledigt['b.tor']=true;
+  const ers=[];for(let i=0;i<3;i++){tat(z);ers.push(WELT.hinweis(z,R,KOMBI))}
+  assert.deepEqual(ers.map(h=>h.text),['P|Hier bist du fertig.','P|Es geht in A weiter.','P|Geh nach A.']);
+  assert.deepEqual(ers[2].weiter,{raum:'a',ort:'dose'});
+});
+test('hinweis: ein Raum hinter einer verschlossenen Tür ist kein Ziel; ohne offenen Ort führt Pip zur Anlaufstelle (Ort mit rat)',()=>{
+  const R=welt();R.a.weiter=['P|a1','P|a2','P|a3'];R.b.weiter=['P|b1','P|b2','P|b3'];
+  R.a.orte.push({id:'rat',art:'gespraech',x:50,y:20,cap:'Rat',rat:{ab:3,reihen:[{id:'r',hinweise:['T|x','T|y']}]},start:[{knoten:'h'}],knoten:{h:{lines:['T|Hallo.'],optionen:[{text:'Tschüs.',ende:true}]}}});
+  const z=WELT.neu(R,START);z.raum='a';z.erledigt['a.dose']=true;z.erledigt['a.tuer']=true; // Tür ohne Schlüssel zu, b nicht erreichbar
+  const h=WELT.hinweis(z,R,KOMBI);assert.equal(h.text,'P|a1');assert.deepEqual(h.weiter,{raum:'a',ort:'rat'});
+});

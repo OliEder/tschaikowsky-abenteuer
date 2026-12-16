@@ -1726,3 +1726,28 @@ test('Ohne den Auftrag des Dirigenten ist kein Raum von Akt 2 außer dem Probens
   const z=nachAkt1();const s=WELT.reise(z,RAEUME,KARTE,'suesswaren');assert.equal(s.gesperrt,true);
   z.flaggen.auftrag2=true;assert.equal(WELT.reise(z,RAEUME,KARTE,'suesswaren').ok,true);
 });
+
+/* ---- K29 B3: Pips Hilfe kennt jeden Stand ---- */
+const erreichbareRaeume=z=>{ // unabhängig von welt.js nachgespielt: Ausgänge antippen (mit passendem Gegenstand), über die Karte reisen
+  const da=new Set([z.raum]),warte=[WELT.klon(z)];
+  while(warte.length){const c=warte.pop();
+    for(const o of RAEUME[c.raum].orte)if(o.art==='ausgang')for(const b of[null,...(o.mit&&c.tasche.includes(o.mit)?[o.mit]:[])]){
+      const d=WELT.klon(c),r=WELT.ausloesen(d,RAEUME,o.id,b);
+      const ziele=r.art==='ausgang'?[d]:r.art==='karte'?Object.keys(KARTE.stationen).map(s=>{const e=WELT.klon(c);return WELT.reise(e,RAEUME,KARTE,s).ok?e:null}).filter(Boolean):[];
+      for(const e of ziele)if(!da.has(e.raum)){da.add(e.raum);warte.push(e)}}}
+  return da};
+test('Pips Hilfe: in keinem Zustand vor dem Ziel ist der Hinweis leer; ein Weg-Hinweis nennt einen erreichbaren Raum mit sichtbarem Ziel',()=>{
+  for(const rid of Object.keys(RAEUME))assert.equal(RAEUME[rid].weiter.length,3,rid+' ohne weiter');
+  let weg=0;
+  for(const z of hauptAlle()){if(ZIEL(z))continue;
+    const h=WELT.hinweis(WELT.klon(z),RAEUME,KOMBI,()=>0.5,null,KARTE);
+    assert.ok(h&&h.text,'kein Hinweis in '+z.raum+' '+Object.keys(z.flaggen).join(','));
+    if(h.weiter){weg++;
+      assert.ok(erreichbareRaeume(z).has(h.weiter.raum),h.weiter.raum+' ist von '+z.raum+' aus nicht erreichbar');
+      assert.ok(WELT.sichtbar(z,ort(h.weiter.raum,h.weiter.ort)),h.weiter.raum+'.'+h.weiter.ort+' ist nicht sichtbar')}}
+  assert.ok(weg>1000,'der Weg-Hinweis wird geprüft ('+weg+')');
+});
+test('Pips Weg-Hinweis: drei Stufen, die erste sagt nur, dass es hier nichts mehr gibt; keine Stufe nennt eine Lösung',()=>{
+  for(const[rid,r]of Object.entries(RAEUME)){assert.match(r.weiter[0],/Hier bist du fertig/);assert.match(r.weiter[1],/Ich glaube, es geht/,rid);
+    assert.ok(!/\d|Schlüssel|Zahl|heißt/.test(r.weiter.join(' ')),rid)}
+});

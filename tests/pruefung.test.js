@@ -1804,3 +1804,11 @@ test('loesbar: mit alle:true liefert der Suchlauf alle erreichten Zustände',()=
   const r=PRUEFUNG.loesbar(welt(),KOMBI,START,z=>z.raum==='b',{alle:true});
   assert.ok(Array.isArray(r.alle)&&r.alle.length===r.zustaende);assert.ok(r.alle.some(z=>z.raum==='b'));
 });
+
+/* ---- K29 B3: Zeilen weiter eines Raums ---- */
+test('prüfen: weiter eines Raums sind drei Zeilen von Pip; sie werden gesprochen',()=>{
+  const R=welt();R.a.weiter=['P|Hier bist du fertig.','P|Es geht in A weiter.','P|Geh nach A.'];
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);assert.ok(PRUEFUNG.texte(R.a).includes('Geh nach A.'));
+  R.a.weiter=['P|x','P|y'];hat(PRUEFUNG.pruefen(R,KOMBI,START),'a: weiter braucht drei Zeilen von Pip');
+  R.a.weiter=['P|x','E|y','P|z'];hat(PRUEFUNG.pruefen(R,KOMBI,START),'a: weiter braucht drei Zeilen von Pip');
+});

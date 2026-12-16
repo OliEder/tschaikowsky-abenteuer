@@ -500,7 +500,23 @@ const WELT=(()=>{
      an jeder Sperre und in jedem Raum, vor allem anderen. Stand in z.stufe['i:'+Schlüssel der Sperre]: 1 Irrweg gegeben, Geständnis offen, 2 gestanden.
      Ein Kombinationshinweis führt nie in die Irre. */
   const IRRE_CHANCE=0.2;
-  function hinweis(z,R,K,zufall=Math.random,warte=null){
+  /* Gibt es im Raum nichts mehr zu tun: das nächste Ziel in einem erreichbaren Raum (Breitensuche über offene Ausgänge, mit KA auch über die Karte:
+     sichtbare, nicht gesperrte Stationen; ohne KA gilt jeder Raum mit Kartenausgang als erreichbar). Ziel ist der erste offene Ort mit hinweise (nicht erledigt,
+     sichtbar), der sich jetzt auslösen lässt, sonst der erste offene überhaupt, sonst die Anlaufstelle (ein Gespräch mit rat). Ergebnis {raum,ort} oder null. */
+  function weiterZiel(z,R,KA){
+    const offenOrt=(rid,o)=>sichtbar(z,o)&&(!fehlt(z,o,key(rid,o.id),null).length||(o.mit&&z.tasche.includes(o.mit)&&!fehlt(z,o,key(rid,o.id),o.mit).length));
+    const kartenRaeume=()=>einfach(KA)&&einfach(KA.stationen)?Object.values(KA.stationen).filter(st=>einfach(st)&&Array.isArray(st.einstieg)&&stationSichtbar(z,st)&&!stationSperre(z,st)).map(st=>st.einstieg[0])
+      :Object.keys(R).filter(rid=>(R[rid].orte||[]).some(o=>o.art==='ausgang'&&o.ziel==='karte'));
+    const reihe=[z.raum],da=new Set(reihe);
+    for(let i=0;i<reihe.length;i++){const rid=reihe[i];
+      for(const o of R[rid].orte||[])if(o.art==='ausgang'&&offenOrt(rid,o))for(const n of o.ziel==='karte'?kartenRaeume():[o.ziel[0]])if(eigen(R,n)&&!da.has(n)){da.add(n);reihe.push(n)}}
+    const offen=(rid,o)=>o.hinweise&&!z.erledigt[key(rid,o.id)]&&sichtbar(z,o);
+    for(const nur of[true,false])for(const rid of reihe)for(const o of R[rid].orte||[])if(offen(rid,o)&&(!nur||offenOrt(rid,o)))return{raum:rid,ort:o.id};
+    for(const rid of reihe)for(const o of R[rid].orte||[])if(o.art==='gespraech'&&einfach(o.rat)&&sichtbar(z,o))return{raum:rid,ort:o.id};
+    return null}
+  /* hinweis: KA (optional) ist die Karte; mit ihr kennt Pips Weg-Hinweis auch gesperrte Stationen. Ist im Raum nichts offen, gibt Pip die Zeilen weiter des Zielraums
+     (Stufe 1 fertig hier, Stufe 2 Richtung, Stufe 3 der Raum) und meldet das Ziel in weiter:{raum,ort}. */
+  function hinweis(z,R,K,zufall=Math.random,warte=null,KA=null){
     for(const[rid,r]of Object.entries(R))for(const x of r.orte||[])if(x.irre&&x.hinweise&&z.stufe['i:h:'+key(rid,x.id)]===1){
       z.stufe['i:h:'+key(rid,x.id)]=2;
       return{text:x.irre.gestaendnis,stufe:Math.min(z.stufe['h:'+key(rid,x.id)]||0,x.hinweise.length-1),gestaendnis:true}}
@@ -508,19 +524,22 @@ const WELT=(()=>{
     const kb=K.find(k=>k.hinweise&&teile(k).every(t=>z.tasche.includes(t)));
     if(kb){h=kb.hinweise;kk='h:k:'+(Array.isArray(kb.stuecke)?kb.id:kb.a+'+'+kb.b)}
     else{o=raumVon(R,z.raum).orte.find(x=>x.hinweise&&!z.erledigt[key(z.raum,x.id)]&&sichtbar(z,x));if(o){h=o.hinweise;kk='h:'+key(z.raum,o.id)}}
+    let ziel=null;
+    if(!h){ziel=weiterZiel(z,R,KA);if(ziel&&Array.isArray(R[ziel.raum].weiter)){h=R[ziel.raum].weiter;kk='h:w:'+key(ziel.raum,ziel.ort)}else ziel=null}
     if(!h)return null;
+    const mitZiel=x=>ziel?{...x,weiter:ziel}:x;
     const gegeben=z.stufe[kk]||0,n=Math.min(gegeben,h.length-1),fk='f:'+kk;
     if(gegeben>0&&gegeben<h.length&&Number.isFinite(z.stufe[fk])&&fortschritt(z)<=z.stufe[fk]&&!(kb&&kb.ohneAufwand===true)&&neuesMoeglich(z,R)){ // keine neue Handlung seit der letzten Steigerung, aber eine wäre möglich: Pip wartet
       merke(z);
       const W=Array.isArray(warte)?warte:[],last=z.zaehler.zuletzt.warte,da=W.map((_,i)=>i),wahl=da.length>1?da.filter(i=>i!==last):da;
-      if(!wahl.length)return{text:h[gegeben-1],stufe:gegeben-1,wartet:true};
+      if(!wahl.length)return mitZiel({text:h[gegeben-1],stufe:gegeben-1,wartet:true});
       const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];
-      z.zaehler.zuletzt.warte=i;return{text:W[i],stufe:gegeben-1,wartet:true}}
+      z.zaehler.zuletzt.warte=i;return mitZiel({text:W[i],stufe:gegeben-1,wartet:true})}
     if(o&&o.irre){
       const ik='i:'+kk;
       if(!z.stufe[ik]&&n<h.length-1&&zufall()<IRRE_CHANCE){z.stufe[ik]=1;return{text:o.irre.text,stufe:n,irre:true,ort:o.irre.ort}}}
     z.stufe[kk]=n+1;z.stufe[fk]=fortschritt(z);
-    return{text:h[n],stufe:n}}
+    return mitZiel({text:h[n],stufe:n})}
 
   /* Ist noch eine Handlung möglich, die als Fortschritt zählt? Ändert z nicht. Betrachtet die erreichbaren Räume: den aktuellen, alle hinter einem Ausgang,
      der jetzt offen ist (eine Tür mit mit gilt als offen, wenn der Gegenstand in der Tasche liegt), und über einen offenen Kartenausgang jeden Raum mit Kartenausgang

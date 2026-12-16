@@ -124,6 +124,7 @@ function pruefeRaum(rid,r){
   if(!Array.isArray(r.weg))fe('weg muss eine Liste sein');
   else{if(r.weg.length<2)fe('Laufbahn braucht mindestens 2 Punkte');
     r.weg.forEach((p,i)=>{if(!punkt(p))fe('weg-Punkt '+(i+1)+' muss [x,y] im Bereich sein')})}
+  if(r.weiter!==undefined&&!(Array.isArray(r.weiter)&&r.weiter.length===3&&r.weiter.every(z=>typeof z==='string'&&/^P\|\S/.test(z))))fe('weiter braucht drei Zeilen von Pip'); // Weg-Hinweis zu diesem Raum (WELT.hinweis)
   if(r.eintritt!==undefined){ // Orte, die die Ansicht beim Betreten auslöst; die Flaggen prüft pruefeVerweise
     if(!Array.isArray(r.eintritt))fe('eintritt muss eine Liste sein');
     else Array.from(r.eintritt).forEach((e,i)=>{
@@ -738,6 +739,7 @@ function pruefen(R,K,start,extra){
    Die hear-Frage zählt mit, obwohl app.js nur den Klang abspielt (entspricht tests/check.js). */
 function texte(r){
   const aus=[];
+  for(const z of Array.isArray(r.weiter)?r.weiter:[])if(typeof z==='string')aus.push(z.slice(z.indexOf('|')+1)); // Pips Weg-Hinweis zu diesem Raum
   for(const o of r.orte){
     for(const z of WELT.zeilenVon(o))aus.push(z.slice(z.indexOf('|')+1));
     const q=o.raetsel,frage=q&&(q.code||q.choice||q.hear||q.order||q.pairs);
