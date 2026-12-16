@@ -14,6 +14,7 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 - Spielwelt (Umbau zum Adventure): Regeln `welt.js`, Datenprüfung und Lösbarkeitssuche `pruefung.js` (nur Tests), Inhalt `raeume.js`, Darstellung `ansicht.js` und `welt.css`, Offline `offline.js`, `sw.js`, `tools/paket.js`, `paket.json` (erzeugt mit `npm run paket`). Regeln für mehrere Sitzungen in `AGENTS.md`, Fahrplan in `ROADMAP.md`, Pläne (Verlauf) in `docs/superpowers/plans/`, Stand je Strang in `docs/arbeit/`.
 - Musik der Spielwelt: `audio/stuecke/<stück>/` (selbst gerenderte Fassungen orchester, klavier, spieluhr, summen; Herkunft und Lizenzen in `docs/medien.md`). `audio/nk/` nutzt nur noch die bisherige Reise. Binär, nicht lesen.
 - Drehbuch: `docs/drehbuch.html` und `docs/drehbuch.md` (Bilder in `docs/drehbuch-bilder/`) sind die lesbare Fassung aller Texte und Abläufe, erzeugt aus `raeume.js` mit `npm run drehbuch` (`tools/drehbuch.js`). Verrät alle Lösungen (`noindex`). Nach jeder Änderung der Daten neu erzeugen; `npm run pruefe:drehbuch` meldet, ob es veraltet ist; `tests/drehbuch.test.js` sichert nur, dass der Generator nicht abbricht und keine Zeile verloren geht (ein neues Datenfeld macht keinen Strang rot, es wird als Warnung unter „Noch nicht beschrieben“ geführt). Vor jeder Veröffentlichung zusätzlich `npm run pruefe:drehbuch:streng` (null Warnungen, nichts unbeschrieben): Ist es rot, erst den Generator nachziehen. Beide Dateien sind groß und erzeugt: nicht lesen, nicht von Hand ändern.
+- Entscheidungen und Arbeitsweise mit Datum: `docs/entscheidungen.md` (Logbuch, bei jeder Entscheidung des Auftraggebers ergänzen).
 - Entwürfe der Überarbeitung: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md`, `2026-12-15-akt1-ablauf-und-dramaturgie.md` (Ablauf von Akt 1, Rückmeldungen aus den Spieltests), `…-textstudio-design.md`, `…-klangwerkstatt-design.md`; Stand je Strang in `docs/arbeit/<strang>.md`.
 - Spielstand: localStorage `nuss-v2`.
 
@@ -23,6 +24,29 @@ Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzä
 ## Stand der Spielwelt (16.12.2026, Version 15, künftig gezählt als 0.15.0)
 Akt 1 der überarbeiteten Spielwelt ist mit zwei Notenblättern spielbar („Neues Abenteuer (Prototyp)“ auf der Startseite): geführte Anfangsszene, Markt zuerst (Zehn-Uhr-Tor), Blatt 1 (Blumenwalzer) und Blatt 2 (Marsch, mit Bildkarten zum Ordnen), Tschaikowski als Anlaufstelle mit Rat, Notenpult für mehrere Blätter, Tasche und Hand, Notizbuch als Buch (dort nur Notenbild und Summen), mitlaufende Noten, Klänge an ihrem Ort (Drehorgel nur am Markt), die Flöte vom Drehorgelspieler, Ende von Akt 1 als eigene Szene, Steuerung mit der Tastatur am Rechner. Neu in Version 15: gefundene Instrumente spielen (A23). Enthalten: kern bis K27, ansicht bis A23, medien mit Bildkarten, Stücken und Einzeltönen (`audio/spiel/`, noch ungenutzt). Auf den Strängen fertig oder in Arbeit, aber noch nicht hier: kern K28 bis K30 (Akt 2 in Regeln und Texten, Auflagen der Prüfung, Ballettsaal und Orchestergraben), ansicht A23 (Instrumente spielen, Stopp-Knopf) und A24 (Darstellung von Akt 2); Akt 3 ist entworfen und freigegeben (`docs/superpowers/specs/2026-12-16-akt3-ablauf.md` auf `design/ueberarbeitung`). Unabhängig geprüft: kern bis K28 (Auflagen in K29 erledigt); ansicht A16 bis A22 wird geprüft, Befunde fließen in die nächste Version. Alle neuen Texte sind Entwürfe ohne Aufnahme (Räume `fertig:false`).
 **Veröffentlichen:** Der Auftraggeber hat am 16.12.2026 eine Dauerfreigabe gegeben: Jede Version, die Neues bietet und deren Qualitätstor grün ist (`npm test`, `npm run pruefe:paket`, `npm run pruefe:drehbuch:streng`, `npm run test:e2e`), wird von der Integrationssitzung veröffentlicht (`integration/prototyp` → `main` per Fast-Forward → `git push origin main`), danach die Seite prüfen.
+
+## Befunde aus den Spieltests (Auftraggeber, 16.12.2026, nach Version 15)
+Rangfolge: Zuerst die Akte spielbar machen; Stufe 1 sofort, Stufe 2 in die nächste Version neben dem Akt, Stufe 3 gesammelt. Entscheidungen und Regeln dazu: `docs/entscheidungen.md`. Erledigtes hier abhaken und die Version nennen.
+**Stufe 1 (sachlich falsch oder blockiert):**
+- [ ] B9 Der Violinschlüssel sitzt im Notenbild falsch (er kommt als Schriftzeichen des Geräts): als eigene Zeichnung setzen, die Schnecke um die g-Linie. *ansicht*
+- [ ] B13 Die Erzählerin sagt in der Anfangsszene „etwas kleines Graues“, Pip ist braun. *kern*
+**Stufe 2 (stört die Kinder):**
+- [ ] B8 Versteckte Orte (Nussknacker) dürfen nie angezeigt werden: nicht beim Laufen mit der Tastatur, nicht mit dem Auge („Tippstellen zeigen“). Beim Laufen mit den Pfeiltasten keine Tippstellen einblenden. *ansicht, Kennzeichen aus kern*
+- [ ] B4 Schon gestellte Fragen nicht noch einmal anbieten; nur wenn sonst nichts zu fragen wäre, bleibt eine Frage der Form halber. *kern*
+- [ ] B12 Anfangsszene: Das Kind fragt Tschaikowski gleich nach dem Mäusekönig; danach lässt sich das nicht mehr fragen. Später nach der Geschichte gefragt, wiegelt er ab (er muss gleich weg). *kern*
+- [ ] B5 In jeder Sprechblase das Bild des Sprechers; bei der Auswahl der Antworten und danach ist der Angesprochene zu sehen, nicht das Kind. *ansicht*
+- [ ] B6 Die gewählte Antwort nicht noch einmal als Text zeigen, wenn die Auswahl schon klar zu sehen war. *ansicht*
+- [ ] B7 Pip springt und läuft zum Teil rückwärts (z. B. nach einer Tür links): Das Kind geht immer an Pip vorbei, Pip läuft hinterher. *ansicht*
+- [ ] B1 Instrumente in die Tasche statt ins Notizbuch (kleine Instrumente als Gegenstände, in die Hand nehmen und spielen; große bleiben an ihrem Ort). *Entwurf, kern, ansicht*
+**Stufe 3 (Rundschleifen):**
+- [ ] B14 Buchladen, zweiter Besuch („Wie geht die Geschichte?“): Der Buchhändler steht hinter dem Tresen. *kern, ansicht*
+- [ ] B11 Das lose Plakat: am Markt erkennbar (abstehende Ecke); eigene Nahansicht, in der man es mit der Hand einrollt und in die Tasche steckt, dabei fällt der Notenfetzen heraus, Pip hebt ihn auf; danach ist die Plakatwand leer. Das Plakat bleibt ansehbar (Hinweis: vom Komponisten von Schwanensee und Dornröschen) und kann später gebraucht werden (jemandem geben oder ein neues aufhängen). *Entwurf, medien (zwei bis drei Bilder), kern, ansicht*
+- [ ] B2 Icon und Hintergrund für die Tasche (Ledertasche wie die Umhängetasche der Spielfigur). *medien, ansicht*
+- [ ] B3 Schöneres Icon und passender Hintergrund für das Notizbuch. *medien, ansicht*
+- [ ] B10 Emojis sind nur Platzhalter; die Liste der noch zu ersetzenden Icons führt *ansicht* hier:
+
+### Icons, die noch Emojis sind
+(Liste folgt vom Strang ansicht: jedes Emoji der Bedienung mit Ort und gewünschtem Motiv.)
 
 ## Erledigt
 - Geschichte mit Schlüsselrätseln, Vertonung, sieben Minispiele, Orchesterkunde mit Klang, Üben-Bereich.
