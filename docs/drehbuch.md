@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 553c097 vom 2026-12-15
+Stand der Daten: Commit 1c76778 vom 2026-12-16
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden von Akt 1
@@ -1274,6 +1274,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 49 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 553c097 vom 2026-12-15
+Stand der Daten: Commit 1c76778 vom 2026-12-16
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
