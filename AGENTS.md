@@ -21,7 +21,7 @@ Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für de
 10. **HTML nur über `setHTML`**, das Ausführbares entfernt. Orte, Leiste und Karte sind per Tastatur bedienbar und beschriftet.
 11. **Keine fremden Anfragen.** Schriften, Bilder und Skripte liegen im Projekt. Fotos und Aufnahmen nur mit freier Lizenz, Urheber in `data.js` (`CREDITS`) und `docs/medien.md`.
 12. **Der Entwurf gilt.** Eine Abweichung vom Entwurf wird nicht stillschweigend gemacht, der Auftraggeber entscheidet; Änderungen am Entwurf stehen in einem eigenen Commit.
-13. **Deutsch** für Texte, Bezeichner und Commit-Nachrichten, wie bisher. Bei `?v=` an Skripten die Zahl hochzählen, wenn sich ein Skript ändert.
+13. **Deutsch** für Texte, Bezeichner und Commit-Nachrichten, wie bisher. Die Version steht als `?v=` an den Skripten in `index.html` und folgt der semantischen Versionierung `Haupt.Neben.Fehler` (bis alle vier Akte fertig sind `0.x.y`): Die Integrationssitzung zählt bei einer Veröffentlichung mit Neuem die mittlere Zahl hoch, bei reinen Korrekturen die letzte; Stränge ändern die Version nicht.
 
 ## Qualitätstor
 ```sh

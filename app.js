@@ -106,7 +106,9 @@ const app=()=>$('#app');
 /* Versionsanzeige: die Zahl hinter ?v= am eigenen Skript (zählt bei jeder Veröffentlichung hoch) und der Stand aus index.html.
    So sieht man, welche Fassung wirklich läuft, auch wenn der Browser oder das Offline-Paket noch eine ältere hält. */
 const APPVERSION=(()=>{const s=document.currentScript,m=s&&/[?&]v=([\w.-]+)/.exec(s.src||''),d=document.querySelector('meta[name="stand"]');return{nr:m?m[1]:'?',stand:d?d.content:''}})();
-const versionText=()=>'Version '+APPVERSION.nr+(APPVERSION.stand?' vom '+APPVERSION.stand:'');
+/* Außerhalb der veröffentlichten Seite (Testserver im WLAN, localhost) steht dabei, dass es ein Entwicklungsstand ist, und von welchem Port */
+const ENTWICKLUNG=/github\.io$/.test(location.hostname)?'':' · Entwicklungsstand'+(location.port?' (Port '+location.port+')':'');
+const versionText=()=>'Version '+APPVERSION.nr+(APPVERSION.stand?' vom '+APPVERSION.stand:'')+ENTWICKLUNG;
 const versionZeile=()=>{const v=document.createElement('div');v.className='vers';v.textContent=versionText();return v};
 const stage=()=>$('#stage'), panel=()=>$('#p');
 let _sd=7;const rnd=()=>{_sd=(_sd*16807)%2147483647;return _sd/2147483647};
