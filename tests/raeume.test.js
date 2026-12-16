@@ -7,7 +7,8 @@ const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
 const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
-const hauptlauf=()=>lauf('haupt',RAEUME,KOMBI,ZIEL);
+const hauptlauf=()=>{if(!laeufe.has('haupt'))laeufe.set('haupt',PRUEFUNG.loesbar(RAEUME,KOMBI,START,ZIEL,{karte:KARTE,max:50000,alle:true}));return laeufe.get('haupt')};
+const hauptAlle=()=>hauptlauf().alle; // alle Zustände des Hauptlaufs: Fragen „gibt es einen Zustand, in dem …“ ohne eigenen Lauf
 const wurzel=path.join(__dirname,'..');
 const da=f=>assert.ok(fs.existsSync(path.join(wurzel,f)),'Datei fehlt: '+f);
 const alleOrte=()=>Object.entries(RAEUME).flatMap(([rid,r])=>r.orte.map(o=>[rid,o]));
@@ -678,7 +679,7 @@ test('Pip wartet: mindestens sechs freundliche Sätze, nur Pip, ohne etwas zu ve
   assert.ok(PIP_WARTE.some(t=>/umgesehen|umsehen|schau dich/i.test(t))&&PIP_WARTE.some(t=>/geredet|frag/i.test(t)),'Pip stupst zum Umsehen und zum Fragen');
 });
 
-const ZUSTAENDE=10430; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
+const ZUSTAENDE=8438; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
 test('Die Zustandszahl des Suchlaufs ändert sich durch Pips Warten nicht (der Suchlauf kennt hinweis nicht)',()=>{
   assert.equal(hauptlauf().zustaende,ZUSTAENDE);
 });
@@ -1504,11 +1505,12 @@ test('Akt 2: fünf neue Räume, alle noch ohne Aufnahmen; zwei neue Stationen au
   for(const s of['suesswaren','buehnenbau'])assert.ok(WELT.karteWeg(KARTE,'markt',s),s+' ohne Weg');
   assert.equal(KARTE.raumStation.probensaal,'theater');
 });
-test('Akt 2: Laden und Werkstatt sind vor dem Ende von Akt 1 zu und sagen, wohin und wann; danach offen',()=>{
+test('Akt 2: Laden und Werkstatt sind vor dem Auftrag des Dirigenten zu und sagen, wohin und wann; danach offen',()=>{
   for(const[rid,id]of[['suesswaren_aussen','tuer'],['buehnenbau_aussen','tor']]){
     const z=WELT.neu(RAEUME,START);for(const f of SZENE)z.flaggen[f]=true;z.raum=rid;
     const r=WELT.ausloesen(z,RAEUME,id,null);assert.equal(r.art,'gesperrt',rid);assert.ok(r.sperrgrund.includes(ort(rid,id).fuehrt),rid);
-    const y=nachAkt1();y.raum=rid;if(rid==='buehnenbau_aussen')y.tasche.push('requisiten'); // K28b: die Werkstatt öffnet mit den Requisiten der Händlerin
+    const y=nachAkt1();y.raum=rid;const u=WELT.klon(y);assert.equal(WELT.ausloesen(u,RAEUME,id,rid==='buehnenbau_aussen'?'requisiten':null).art==='ausgang',false,rid+': nicht schon mit dem Ende von Akt 1');
+    y.flaggen.auftrag2=true;if(rid==='buehnenbau_aussen')y.tasche.push('requisiten'); // K28b: die Werkstatt öffnet mit den Requisiten der Händlerin
     assert.equal(WELT.ausloesen(y,RAEUME,id,rid==='buehnenbau_aussen'?'requisiten':null).art,'ausgang',rid)}
 });
 test('Auftakt: beim ersten Betreten probt das Orchester (Streicher, Probe), dann gibt der Dirigent den Auftrag und erklärt die drei Wortpaare',()=>{
@@ -1706,4 +1708,21 @@ test('ZIEL von Akt 2 braucht alle vier Blätter, ZIEL_AKT1 die ersten zwei',()=>
   const z=WELT.neu(RAEUME,START);
   for(const[b,akt1,akt2]of[[['b1'],false,false],[['b1','b2'],true,false],[['b1','b2','b3'],true,false],[['b1','b2','b4'],true,false],[['b1','b2','b3','b4'],true,true]]){
     z.blaetter=b;assert.equal(ZIEL_AKT1(z),akt1,b.join());assert.equal(ZIEL(z),akt2,b.join())}
+});
+
+/* ---- K29 B1: Freigabe-Schnitt nach Akt 1 ---- */
+test('Solange Akt 2 nicht freigegeben ist (die Rundbogentür führt nicht hinein), ist kein Ort eines Raums von Akt 2 auslösbar',()=>{
+  const R=kopie(RAEUME);R.foyer.orte.find(o=>o.id==='probensaal').braucht=['akt2_freigegeben']; // die Ansicht tritt nicht ein
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ZIEL_AKT1,{karte:KARTE,max:50000});
+  assert.equal(r.loesbar,true,'Akt 1 bleibt lösbar');
+  const akt2=AKT2.flatMap(rid=>RAEUME[rid].orte.map(o=>rid+'.'+o.id));
+  assert.deepEqual(akt2.filter(k=>!r.nie.includes(k)),[],'auslösbar, obwohl Akt 2 nicht freigegeben ist');
+  for(const id of['hafen','instrumentenbauer','suesswaren','buehnenbau'])assert.ok(KARTE.stationen[id].gesperrt||KARTE.stationen[id].braucht,id+' ist nicht gesperrt');
+});
+test('Ohne den Auftrag des Dirigenten ist kein Raum von Akt 2 außer dem Probensaal betretbar; Laden und Werkstatt sind auf der Karte gesperrt mit Auskunft',()=>{
+  assert.ok(!hauptAlle().some(z=>!z.flaggen.auftrag2&&AKT2.filter(r=>r!=='probensaal').includes(z.raum)));
+  for(const s of['suesswaren','buehnenbau']){assert.deepEqual(KARTE.stationen[s].braucht,['auftrag2'],s);assert.match(KARTE.stationen[s].sperrgrund,/^E\|/)}
+  for(const[rid,id]of[['suesswaren_aussen','tuer'],['buehnenbau_aussen','tor']])assert.ok(ort(rid,id).braucht.includes('auftrag2'),rid+'.'+id);
+  const z=nachAkt1();const s=WELT.reise(z,RAEUME,KARTE,'suesswaren');assert.equal(s.gesperrt,true);
+  z.flaggen.auftrag2=true;assert.equal(WELT.reise(z,RAEUME,KARTE,'suesswaren').ok,true);
 });

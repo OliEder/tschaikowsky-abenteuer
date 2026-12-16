@@ -1768,3 +1768,13 @@ test('ordneZu: eine Wahl mit zusätzlichen Schlüsseln ist ungültig',()=>{
   const R=zuordWelt(),z=WELT.neu(R,START);z.raum='b';
   assert.equal(WELT.ordneZu(z,R,'zu',{wald:'leise',fest:'laut',garten:'schwingend',extra:'leise'}).art,'ungueltig');assert.ok(!z.flaggen.steht);
 });
+
+/* ---- K29: Station, die erst mit einer Flagge aufgeht (braucht, sperrgrund) ---- */
+test('reise: eine Station mit braucht ist bis dahin gesperrt und nennt ihren Sperrgrund; danach geht die Reise',()=>{
+  const K={stationen:{a:{name:'A',x:1,y:1,einstieg:['a','start']},b:{name:'B',x:2,y:2,einstieg:['b','tuer'],braucht:['offen'],sperrgrund:'E|Erst später.'}},wege:[['a','b',[]]],raumStation:{a:'a',b:'b'}};
+  const R=welt(),z=WELT.neu(R,START);
+  assert.deepEqual(WELT.stationen(z,K)[1],{id:'b',name:'B',x:2,y:2,gesperrt:true,lines:['E|Erst später.']});
+  assert.deepEqual(WELT.reise(z,R,K,'b'),{ok:false,gesperrt:true,lines:['E|Erst später.']});assert.equal(z.raum,'a');
+  z.flaggen.offen=true;
+  assert.equal(WELT.stationen(z,K)[1].gesperrt,false);assert.equal(WELT.reise(z,R,K,'b').ok,true);assert.equal(z.raum,'b');
+});

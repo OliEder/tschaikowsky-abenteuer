@@ -536,7 +536,7 @@ const RAEUME={
    {id:'schaufenster',art:'ansehen',x:44,y:58,cap:'Schaufenster',flaeche:[[18,33,70,74]],
     reaktionen:[{id:'torte',lines:['E|Im Schaufenster stehen Lebkuchen, Zuckerstangen und eine Torte aus Marzipanfrüchten.','P|Mir läuft das Wasser im Mund zusammen!']}],
     sonst:[['E|Ein Lebkuchenmann lächelt dich durch die Scheibe an.'],['P|Wenn ich groß bin, wohne ich in einem Schaufenster.']]},
-   {id:'tuer',art:'ausgang',x:96,y:48,cap:'Tür zum Süßwarenladen',darstellung:'tuer',ziel:['suesswaren','tuer'],braucht:['akt1_ende'],fuehrt:'Süßwarenladen',flaeche:[[90,32,102,82]],
+   {id:'tuer',art:'ausgang',x:96,y:48,cap:'Tür zum Süßwarenladen',darstellung:'tuer',ziel:['suesswaren','tuer'],braucht:['auftrag2'],fuehrt:'Süßwarenladen',flaeche:[[90,32,102,82]],
     sperrgrund:'E|Hier geht es in den Süßwarenladen. An der Tür hängt ein Schild: Heute erst ab der Probe im Theater geöffnet.',
     hinweise:['P|Der Laden hat heute noch zu.','P|Auf dem Schild steht, wann er aufmacht.','P|Erst wenn im Theater geprobt wird, geht der Laden auf. Bring zuerst Tschaikowski seine Blätter!']},
    nuss(114,28,{art:'wissen',id:'marzipan'},['E|Oben auf dem Ladenschild sitzt ein winziger Nussknacker. Er flüstert: Marzipan macht man aus Mandeln und Zucker.','P|Lecker! Und jetzt weiter.']),
@@ -600,7 +600,7 @@ const RAEUME={
     reaktionen:[{id:'wald',lines:['E|An der Wand lehnen bemalte Holzwände: ein dunkler Wald und ein Turm mit roten Dächern.','P|Die sind ja riesig! Und so echt gemalt.']}],
     sonst:[['E|Schnee liegt auf dem gemalten Wald. Echter Schnee auf falschen Bäumen.'],['P|Hinter dem Turm würde ich mich gern verstecken.']]},
    /* Botengang (Stück C von Blatt 3): das Tor geht nur mit den Requisiten der Händlerin auf; sie bleiben in der Werkstatt (nimmt) */
-   {id:'tor',art:'ausgang',x:73,y:60,cap:'Tor der Werkstatt',darstellung:'tuer',ziel:['buehnenbau','tor'],mit:'requisiten',nimmt:true,fuehrt:'Werkstatt',flaeche:[[55,42,92,78]],
+   {id:'tor',art:'ausgang',x:73,y:60,cap:'Tor der Werkstatt',darstellung:'tuer',ziel:['buehnenbau','tor'],braucht:['auftrag2'],mit:'requisiten',nimmt:true,fuehrt:'Werkstatt',flaeche:[[55,42,92,78]],
     sperrgrund:'E|Das Tor zur Werkstatt ist zu. Ein Zettel hängt daran: Heute nur für Lieferungen aus dem Theater!',
     hinweise:['P|Das Tor ist zu.','P|Auf dem Zettel steht, für wen es aufgeht.','P|Bring dem Bühnenbauer etwas für das Theater. Im Süßwarenladen wartet bestimmt etwas auf ihn.']},
    nuss(124,42,{art:'wissen',id:'kulissen'},['E|Auf der Laterne sitzt ein winziger Nussknacker. Er flüstert: Im Theater hängen viele Kulissen an Seilen über der Bühne.','P|Hoffentlich halten die Seile gut! Und jetzt weiter.']),
@@ -865,8 +865,9 @@ const KARTE={
   markt:{name:'Weihnachtsmarkt',x:28,y:73,einstieg:['markt','start']},
   theater:{name:'Mariinski-Theater',x:136,y:29,einstieg:['theater_aussen','strasse']},
   buchladen:{name:'Buchladen',x:80,y:75,einstieg:['buchladen_aussen','strasse']},
-  suesswaren:{name:'Süßwarengeschäft',x:83,y:52,einstieg:['suesswaren_aussen','strasse']},
-  buehnenbau:{name:'Werkstatt des Bühnenbauers',x:97,y:28,einstieg:['buehnenbau_aussen','strasse']},
+  /* Akt 2: sichtbar von Anfang an, gesperrt mit Auskunft, bis der Dirigent den Auftrag gibt (Freigabe-Schnitt nach Akt 1) */
+  suesswaren:{name:'Süßwarengeschäft',x:83,y:52,einstieg:['suesswaren_aussen','strasse'],braucht:['auftrag2'],sperrgrund:'E|Der Süßwarenladen hat heute erst ab der Probe im Theater geöffnet.'},
+  buehnenbau:{name:'Werkstatt des Bühnenbauers',x:97,y:28,einstieg:['buehnenbau_aussen','strasse'],braucht:['auftrag2'],sperrgrund:'E|In der Werkstatt des Bühnenbauers wird erst nach der Probe im Theater gearbeitet.'},
   /* Akt 3: erscheinen nach dem Ende von Akt 2, gesperrt mit Auskunft, bis Akt 3 gebaut ist */
   hafen:{name:'Hafen',x:48,y:30,zeige:{wenn:['akt2_ende']},gesperrt:'E|Im Hafen wird bald eine geheimnisvolle Kiste aus Paris erwartet. Dieser Teil des Abenteuers kommt noch.'},
   instrumentenbauer:{name:'Instrumentenbauer',x:126,y:56,zeige:{wenn:['akt2_ende']},gesperrt:'E|Beim Instrumentenbauer wird gehämmert und gestimmt. Dieser Teil des Abenteuers kommt noch.'}},

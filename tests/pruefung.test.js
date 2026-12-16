@@ -1789,3 +1789,18 @@ test('prüfen: zwei Orte mit zeige, die zugleich sichtbar sein können, dürfen 
   R.a.orte[0].flagge='nacht';R.a.orte[1].flagge='tag';
   hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: die Flächen von nach und vor überdecken sich');
 });
+
+/* ---- K29: Station mit braucht ---- */
+test('prüfen: eine Station mit braucht braucht einen Sperrgrund und bekannte Flaggen; braucht zählt zum Zustand des Suchlaufs',()=>{
+  const R=welt(),K=s=>({stationen:{a:{name:'A',x:1,y:1,einstieg:['a','start']},b:Object.assign({name:'B',x:2,y:2,einstieg:['b','tuer']},s)},wege:[['a','b',[]]],raumStation:{a:'a',b:'b'}});
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{karte:K({braucht:['offen'],sperrgrund:'E|Erst später.'})}),[]);
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{karte:K({braucht:['offen']})}),'Karte: Station b: braucht einen sperrgrund (Zeile mit Sprecher)');
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{karte:K({braucht:'offen',sperrgrund:'E|x'})}),'Karte: Station b: braucht muss eine Liste von Flaggen sein');
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{karte:K({braucht:['gibts_nicht'],sperrgrund:'E|x'})}),'Karte: Station b: unbekannte Flagge gibts_nicht');
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,z=>z.raum==='b'&&z.flaggen.offen===true,{karte:K({braucht:['offen'],sperrgrund:'E|x'})});
+  assert.equal(r.loesbar,true,'der Suchlauf unterscheidet vor und nach offen');
+});
+test('loesbar: mit alle:true liefert der Suchlauf alle erreichten Zustände',()=>{
+  const r=PRUEFUNG.loesbar(welt(),KOMBI,START,z=>z.raum==='b',{alle:true});
+  assert.ok(Array.isArray(r.alle)&&r.alle.length===r.zustaende);assert.ok(r.alle.some(z=>z.raum==='b'));
+});

@@ -421,6 +421,8 @@ function pruefeVerweise(R,K,extra={}){
   for(const[rid,r]of Object.entries(R))if(obj(r)&&Array.isArray(r.eintritt))Array.from(r.eintritt).forEach((e,i)=>{
     if(obj(e))for(const n of[...liste(e.wenn),...liste(e.nicht)].filter(text))
       if(!flaggen.has(n))f.push(rid+': eintritt Nr. '+(i+1)+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(rid+': eintritt Nr. '+(i+1)+': Hauptweg darf nicht vom Versteck abhängen: '+n)});
+  if(obj(extra.karte)&&obj(extra.karte.stationen))for(const[id,s]of Object.entries(extra.karte.stationen))if(obj(s))for(const n of[...(flaggenListe(s.braucht)?s.braucht:[]),...(obj(s.zeige)?[...liste(s.zeige.wenn),...liste(s.zeige.nicht)]:[])].filter(text))
+    if(!flaggen.has(n))f.push('Karte: Station '+id+': unbekannte Flagge '+n);
   const KAT=extra.katalog; // Hören-Orte und Fragen des Notizbuchs; den Katalog selbst prüft pruefeKatalog
   for(const[,o,k]of orte)if(o.art==='hoeren'){
     if(!KAT)f.push(k+': art hoeren, aber kein Katalog übergeben');
@@ -557,6 +559,9 @@ function pruefeKarte(K,R){
       if(!(typeof s.gesperrt==='string'&&ZEILE.test(s.gesperrt)))m('gesperrt muss eine Zeile mit Sprecher sein');
       if(s.einstieg!==undefined)m('eine gesperrte Station hat keinen einstieg')}
     if(s.zeige!==undefined&&!(obj(s.zeige)&&['wenn','nicht'].every(n=>s.zeige[n]===undefined||flaggenListe(s.zeige[n]))))m('zeige muss wenn und nicht als Listen von Flaggen haben');
+    if(s.braucht!==undefined){ // gesperrt, bis die Flaggen gesetzt sind; die Flaggen prüft pruefeVerweise
+      if(!flaggenListe(s.braucht))m('braucht muss eine Liste von Flaggen sein');
+      if(!(typeof s.sperrgrund==='string'&&ZEILE.test(s.sperrgrund)))m('braucht einen sperrgrund (Zeile mit Sprecher)')}
     if(s.gesperrt!==undefined);
     else if(!paar(s.einstieg)||!hat((R[s.einstieg[0]]||{}).eingaenge,s.einstieg[1]))m('einstieg '+(Array.isArray(s.einstieg)?s.einstieg.join('.'):s.einstieg)+' fehlt');
     else if(hat(K.raumStation,s.einstieg[0])&&K.raumStation[s.einstieg[0]]!==id)m('einstieg '+s.einstieg.join('.')+' gehört laut raumStation zu '+K.raumStation[s.einstieg[0]])}
@@ -835,6 +840,7 @@ function schritte(z,kz,R,K,ctx,erreicht,karte){
   return aus}
 /* Setzt voraus, dass pruefen keine Fehler meldet (zuerst pruefen, dann loesbar).
    opt: eine Zahl ist die Obergrenze max der Zustände, ein Objekt {max,karte} gibt zusätzlich die Karte an (der Suchlauf reist dann über sie); ohne Angabe gilt max 50000.
+   Mit alle:true liefert das Ergebnis zusätzlich alle erreichten Zustände (je Schlüssel der zuerst gefundene) in alle, damit Tests mehrere Fragen an einem Lauf prüfen.
    Mehr als max Zustände: Fehler, nie ein Ergebnis. nie: Orte, die in keinem erreichten Zustand auslösbar waren.
    sackgassen: Tasche und alle Flaggen (auch die ohne Bedingung) des zuerst gefundenen Zustands je Schlüssel; zwei Wege, die sich nur in solchen Flaggen unterscheiden, erscheinen als eine Sackgasse. */
 function loesbar(R,K,start,ziel,opt=50000){
@@ -846,6 +852,7 @@ function loesbar(R,K,start,ziel,opt=50000){
   for(const[rid,r]of Object.entries(R))for(const o of r.orte)if(o.art==='gespraech')
     for(const[kid,n]of Object.entries(o.knoten))n.optionen.forEach((a,i)=>{if(a.gibt)wichtig.add(WELT.keyAntwort(rid,o.id,kid,i))}); // ein gibt aus einem Gespräch kommt nur einmal
   const ctx={wichtig,wirksam:wirksameFlaggen(R),ziel};
+  if(karte)for(const s of Object.values(karte.stationen||{}))for(const f of Array.isArray(s&&s.braucht)?s.braucht:[])ctx.wirksam.add(f); // eine Station mit braucht lenkt die Reise
   const z0=WELT.neu(R,start),k0=zk(z0,ctx),zust=new Map([[k0,z0]]),vor=new Map(),warte=[[k0,z0]];
   while(warte.length){
     const[kz,z]=warte.pop();
@@ -859,7 +866,7 @@ function loesbar(R,K,start,ziel,opt=50000){
   const sack=new Map();
   for(const[k,z]of zust)if(!gut.has(k)){const t=[...z.tasche].sort(),fl=Object.keys(z.flaggen).sort();sack.set(JSON.stringify([z.raum,t,fl]),{raum:z.raum,tasche:t,flaggen:fl})}
   return{
-    loesbar:gut.has(k0),zustaende:zust.size,sackgassen:[...sack.values()],
+    loesbar:gut.has(k0),zustaende:zust.size,sackgassen:[...sack.values()],...(an.alle===true?{alle:[...zust.values()]}:{}),
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 

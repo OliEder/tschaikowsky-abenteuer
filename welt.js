@@ -644,15 +644,17 @@ const WELT=(()=>{
     return kette.reduce((pts,[via,s])=>[...pts,...via,pkt(s)],[pkt(von)]).map(p=>[...p])}
   const stationVon=(K,raum)=>eigen(K.raumStation,raum)?K.raumStation[raum]:null;
   /* Stationen eines späteren Akts: zeige (wann sie auf der Karte erscheint) und gesperrt (Zeile mit Auskunft, solange der Akt nicht gebaut ist; dann ohne einstieg).
-     stationen liefert die sichtbaren Stationen für die Karte; reise zu einer gesperrten oder unsichtbaren Station gelingt nicht und meldet die Auskunft. */
+     stationen liefert die sichtbaren Stationen für die Karte; reise zu einer gesperrten oder unsichtbaren Station gelingt nicht und meldet die Auskunft.
+     Eine Station mit braucht (Flaggen) und sperrgrund ist gesperrt, bis alle Flaggen gesetzt sind (Stationen eines Akts, der erst mit dem Auftrag beginnt). */
   const stationSichtbar=(z,s)=>!einfach(s.zeige)||gilt(z,s.zeige);
+  const stationSperre=(z,s)=>typeof s.gesperrt==='string'?s.gesperrt:Array.isArray(s.braucht)&&!s.braucht.every(f=>z.flaggen[f])?s.sperrgrund:null;
   function stationen(z,K){
-    return Object.entries(K.stationen).filter(([,s])=>einfach(s)&&stationSichtbar(z,s)).map(([id,s])=>({id,name:s.name,x:s.x,y:s.y,gesperrt:typeof s.gesperrt==='string',...(typeof s.gesperrt==='string'?{lines:[s.gesperrt]}:{})}))}
+    return Object.entries(K.stationen).filter(([,s])=>einfach(s)&&stationSichtbar(z,s)).map(([id,s])=>{const g=stationSperre(z,s);return{id,name:s.name,x:s.x,y:s.y,gesperrt:!!g,...(g?{lines:[g]}:{})}})}
   function reise(z,R,K,station){
     if(!istStation(K,station))return{ok:false};
     const st=K.stationen[station];
     if(!stationSichtbar(z,st))return{ok:false};
-    if(typeof st.gesperrt==='string')return{ok:false,gesperrt:true,lines:[st.gesperrt]};
+    const g=stationSperre(z,st);if(g)return{ok:false,gesperrt:true,lines:[g]};
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
