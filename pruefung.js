@@ -216,7 +216,8 @@ function pruefeGespraech(o,fe){
       if(a.weiter!==undefined&&!hatK(a.weiter))ma('weiter nennt unbekannten Knoten '+a.weiter);
       for(const f of['braucht','nicht','setzt'])if(a[f]!==undefined&&!flaggen(a[f]))ma(f+' muss eine Liste von Flaggen sein');
       if(a.gibt!==undefined&&!text(a.gibt))ma('gibt muss ein Text sein');
-      if(a.akt_ende!==undefined&&!(Number.isInteger(a.akt_ende)&&a.akt_ende>=1))ma('akt_ende muss eine ganze Zahl ab 1 sein')});
+      if(a.akt_ende!==undefined&&!(Number.isInteger(a.akt_ende)&&a.akt_ende>=1))ma('akt_ende muss eine ganze Zahl ab 1 sein');
+      if(a.immer!==undefined&&a.immer!==true)ma('immer muss true sein oder fehlen')}); // immer: ein Wiederhol-Wunsch, den knoten nie als schon gestellt weglässt (B4)
     if(!n.optionen.some(a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length))m('braucht eine Antwort ohne Bedingung')}
   if(o.gefuehrt===true){ // keine Sackgasse: von jedem Knoten führen Antworten ohne Bedingung zu einem gewollten Ende
     const offen=a=>obj(a)&&!liste(a.braucht).length&&!liste(a.nicht).length,zumEnde=new Set();
@@ -289,6 +290,17 @@ function pruefeOrt(k,o){
     if(!FIGUR_ARTEN.includes(o.art))fe('figur nur bei '+FIGUR_ARTEN.join(' und '));
     if(!(typeof o.figur==='string'&&FIGUR.test(o.figur)))fe('figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)')}
   if(o.flaeche!==undefined)pruefeFlaeche(o,fe);
+  if(o.versteckt!==undefined&&o.versteckt!==true)fe('versteckt muss true sein oder fehlen'); // versteckt (B8): die Ansicht zeigt den Ort nie an, ebenso jeden Nussknacker (art versteck)
+  if((o.versteckt===true||o.art==='versteck')&&o.flaeche!==undefined)fe('ein versteckter Ort hat keine Fläche');
+  if(o.figurBei!==undefined){ // Lage der Figur je Zustand (B14, WELT.figurLage); die Flaggen prüft pruefeVerweise
+    if(o.figur===undefined)fe('figurBei nur mit figur');
+    if(!Array.isArray(o.figurBei))fe('figurBei muss eine Liste sein');
+    else Array.from(o.figurBei).forEach((e,i)=>{const m=t=>fe('figurBei Nr. '+(i+1)+': '+t);
+      if(!obj(e))return m('ist kein Objekt');
+      if(e.wenn===undefined&&e.nicht===undefined)m('braucht wenn oder nicht');
+      for(const n of['wenn','nicht'])if(e[n]!==undefined&&!flaggenListe(e[n]))m(n+' muss eine Liste von Flaggen sein');
+      if(!punkt([e.x,e.y]))m('x und y müssen im Bild liegen');
+      if(e.bis!==undefined&&!(typeof e.bis==='number'&&e.bis>0&&e.bis<e.y))m('bis muss eine Zahl über 0 und unter y sein')})}
   if(o.hoehe!==undefined){
     if(o.figur===undefined)fe('hoehe nur mit figur');
     if(!(Number.isFinite(o.hoehe)&&o.hoehe>0&&o.hoehe<=HOEHE))fe('hoehe muss eine Zahl über 0 bis '+HOEHE+' sein')}
@@ -419,7 +431,7 @@ function pruefeVerweise(R,K,extra={}){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
     if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
-    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[]),...liste(o.nachFund).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.probe)?[...liste(o.probe.wenn),...liste(o.probe.nicht)]:[])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
+    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[]),...liste(o.nachFund).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.probe)?[...liste(o.probe.wenn),...liste(o.probe.nicht)]:[]),...liste(o.figurBei).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
     if(o.klaert!==undefined){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}

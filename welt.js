@@ -99,6 +99,12 @@ const WELT=(()=>{
   /* Bedingung aus wenn (alle gesetzt) und nicht (keine gesetzt); fehlende Listen gelten als erfüllt */
   const gilt=(z,b)=>(b.wenn||[]).every(f=>z.flaggen[f])&&!(b.nicht||[]).some(f=>z.flaggen[f]);
   const sichtbar=(z,o)=>!einfach(o.zeige)||gilt(z,o.zeige);
+  /* Versteckte Orte (B8, K32): Nussknacker (art versteck) und Orte mit versteckt:true. Die Ansicht zeigt sie nie an (kein Tippkreis, keine Fläche bei „Tippstellen zeigen“,
+     nicht in der Tastaturfolge); antippen lassen sie sich trotzdem. */
+  const versteckt=o=>!!o&&(o.art==='versteck'||o.versteckt===true);
+  /* Lage einer Figur je Zustand (B14, K32): die erste Zeile aus figurBei, deren wenn und nicht gelten, gibt {x,y} und optional bis (die Figur ist unterhalb von bis verdeckt,
+     z. B. hinter einem Tresen); sonst {x,y} des Orts. Laufziel und Ankerpunkt bleiben x und y des Orts nur, wenn keine Zeile gilt. */
+  const figurLage=(z,o)=>{const b=(Array.isArray(o.figurBei)?o.figurBei:[]).find(e=>einfach(e)&&gilt(z,e));return b?{x:b.x,y:b.y,...(Number.isFinite(b.bis)?{bis:b.bis}:{})}:{x:o.x,y:o.y}};
   const fehlt=(z,o,k,benutzt)=>{
     const f=(o.braucht||[]).filter(n=>!z.flaggen[n]);
     if(o.mit&&!z.erledigt[k]&&!z.flaggen['abgelegt:'+k]&&!(benutzt===o.mit&&z.tasche.includes(o.mit)))f.push(o.mit); // abgelegt: mit nimmt schon abgegeben
@@ -175,16 +181,41 @@ const WELT=(()=>{
   const startKnoten=(z,o)=>(o.start.find(s=>gilt(z,s))||{}).knoten;
   const knotenVon=(o,kid)=>einfach(o.knoten)&&eigen(o.knoten,kid)?o.knoten[kid]:null;
   const keyAntwort=(raum,id,kid,i)=>key(raum,id)+':'+kid+':'+i;
+  /* Schon gestellte Fragen (B4, K32): Ein Knoten gilt als gehört, sobald das Kind darin eine Antwort wählt (gesehen[raum.ort] enthält 'k:<knoten>').
+     Eine Antwort ist ausgeschöpft, wenn sie nichts Neues setzt oder gibt, kein Akt endet, sie nicht immer:true trägt (Wiederhol-Wunsch) und ihr Zielknoten gehört ist,
+     sein Wissen gelesen, ohne takt und vorspiel, und jede seiner Antworten wieder ausgeschöpft ist (ein Abschied mit ende, der Weg zurück zu einem Startknoten und ein
+     Knoten auf dem eigenen Weg zählen als ausgeschöpft). knoten() lässt ausgeschöpfte Fragen weg: Abschiede und der Weg zurück zum Startknoten bleiben immer;
+     bliebe von den Fragen keine übrig, bleibt die erste der Form halber. Die Fragen ändern keinen Zustand, darum ändert das weder Suchlauf noch Fortschritt. */
+  const gehoertK=(z,id,kid)=>einfach(z.gesehen)&&Array.isArray(z.gesehen[key(z.raum,id)])&&z.gesehen[key(z.raum,id)].includes('k:'+kid);
+  const startKnotenVon=o=>new Set((Array.isArray(o.start)?o.start:[]).map(s=>s&&s.knoten));
+  function ausgeschoepft(z,o,id,kid,i,a,starts,weg){
+    if(a.immer===true||Number.isInteger(a.akt_ende))return false;
+    if((a.setzt||[]).some(f=>!z.flaggen[f]))return false;
+    if(a.gibt&&!z.erledigt[keyAntwort(z.raum,id,kid,i)])return false;
+    if(!a.weiter||starts.has(a.weiter)||weg.has(a.weiter))return true;
+    const n=knotenVon(o,a.weiter);
+    if(!n||!gehoertK(z,id,a.weiter))return false;
+    if((n.wissen&&!z.flaggen['gelernt:'+n.wissen])||n.takt||n.vorspiel)return false;
+    const w=new Set(weg).add(a.weiter);
+    return n.optionen.every((b,j)=>!antwortDa(z,b)||ausgeschoepft(z,o,id,a.weiter,j,b,starts,w))}
+  function offeneAntworten(z,o,id,kid,n){
+    const starts=startKnotenVon(o),da=n.optionen.map((a,i)=>[a,i]).filter(([a])=>antwortDa(z,a));
+    const frage=a=>!!a.weiter&&!starts.has(a.weiter),weg=new Set([kid]);
+    const raus=new Set(da.filter(([a,i])=>frage(a)&&ausgeschoepft(z,o,id,kid,i,a,starts,weg)).map(([,i])=>i));
+    const rest=da.filter(([,i])=>!raus.has(i));
+    if(raus.size&&!rest.some(([a])=>frage(a))){const erste=da.find(([,i])=>raus.has(i));rest.push(erste);rest.sort((x,y)=>x[1]-y[1])}
+    return rest.map(([a,i])=>({i,text:a.text}))}
   function knoten(z,R,id,kid){
-    const n=knotenVon(ort(R,z.raum,id),kid);
+    const o=ort(R,z.raum,id),n=knotenVon(o,kid);
     if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
     const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
     return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
-      optionen:n.optionen.flatMap((a,i)=>antwortDa(z,a)?[{i,text:a.text}]:[]),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{}),
+      optionen:offeneAntworten(z,o,id,kid,n),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{}),
       ...(einfach(n.takt)?{takt:n.takt}:{}),...(einfach(n.vorspiel)?{vorspiel:n.vorspiel}:{}),...(typeof n.zeigt==='string'?{zeigt:n.zeigt}:{})}}
   function waehle(z,R,id,kid,i){
     const n=knotenVon(ort(R,z.raum,id),kid),a=n&&Number.isInteger(i)?n.optionen[i]:null;
     if(!a||!antwortDa(z,a))return{ok:false};
+    merke(z);const gk=key(z.raum,id);if(!Array.isArray(z.gesehen[gk]))z.gesehen[gk]=[];if(!z.gesehen[gk].includes('k:'+kid))z.gesehen[gk].push('k:'+kid); // der Knoten ist gehört (B4)
     for(const f of a.setzt||[])z.flaggen[f]=true;
     const k=keyAntwort(z.raum,id,kid,i);
     if(a.gibt&&!z.erledigt[k]&&!z.tasche.includes(a.gibt)){z.tasche.push(a.gibt);neuGetan(z,'f:'+a.gibt)}
@@ -689,6 +720,6 @@ const WELT=(()=>{
     const[r,e]=K.stationen[station].einstieg;z.pos=eingang(R,r,e);z.raum=r;neuGetan(z,'r:'+r);
     return{ok:true,raum:r,eingang:e}}
 
-  return{neu,klon,migriere,ort,sichtbar,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
+  return{neu,klon,migriere,ort,sichtbar,versteckt,figurLage,eintritt,neuesMoeglich,leer,karteHier,karteDrinnen,satz,nimm,zurueck,raumBild,stationen,spielen,dirigieren,dirigiere,zuordnung,ordneZu,pult,benenne,karten,lege,teile,loesung,lageRichtig,auslage,zusammensetzen,gegenstand,taschenInhalt,notenblaetter,ausloesen,geloest,gelesen,zaehle,fortschritt,notizbuch,nussknacker,knoten,waehle,kombinieren,hinweis,karteWeg,stationVon,reise,key,keyAntwort,zeilenVon,zeilenKombi,zeilenLeer,zustand};
 })();
 if(typeof module!=='undefined')module.exports=WELT;

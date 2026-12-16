@@ -766,7 +766,7 @@ test('Anfangsszene: die Regel hört jedes Kind, das den Stadtplan bekommt, und d
   while(warte.length){const[k,d]=warte.shift();if(k in tiefe)continue;tiefe[k]=d;
     for(const a of o.knoten[k].optionen){if(a.ende&&(a.setzt||[]).includes('pip_da')){tiefe.ende=tiefe.ende??d+1}if(a.weiter)warte.push([a.weiter,d+1])}}
   assert.ok(tiefe.ende<=9,'kürzester Weg: '+tiefe.ende+' Klicks');
-  assert.ok(tiefe.ende<=7,'nicht länger als vor K18 (7 Klicks): '+tiefe.ende);
+  assert.equal(tiefe.ende,8,'vor K18 7 Klicks; seit K32 (B12) einer mehr für die Pflichtfrage zum Mäusekönig: '+tiefe.ende);
 });
 test('Zehn-Uhr-Tor: die Bürotür ist beim Start zu, die Turmuhr schlägt beim Fund am Marktstand, danach ist sie offen',()=>{
   const t=ort('foyer','buerotuer');
@@ -836,4 +836,51 @@ test('Pip im Foyer verweist auf den Markt, solange die Bürotür zu ist; am Mark
   assert.match(ort('foyer','eingangstuer').hinweise[2],/Weihnachtsmarkt/,'die erste Reihe im Foyer führt zum Markt');
   const s=ort('markt','stand').lines,uhr=s.indexOf('E|Irgendwo schlägt die Turmuhr zehn.');
   for(const[i,l]of s.entries())if(/zehn Uhr/i.test(l))assert.ok(i>uhr,'zehn Uhr vor der Turmuhr: '+l);
+});
+
+/* ---- K32: Befunde aus dem Spielen von Version 15 ---- */
+test('B13: Pip ist braun, die Tür zum Zuschauerraum blau-golden; kein Text nennt etwas Graues oder die Tür nur blau',()=>{
+  assert.match(knotenText('foyer','tsch_anfang','stolpern'),/Kleines, Braunes/);
+  const alle=zeilenMitWissen().map(z=>typeof z==='string'?z:JSON.stringify(z));
+  assert.deepEqual(alle.filter(t=>/grau/i.test(t)&&!/graues Haar/.test(t)),[]);
+  assert.deepEqual(alle.filter(t=>/blaue[n]? (Doppel)?[Tt]ür/.test(t)),[]);
+  assert.match(ort('foyer','zuschauerraum').uebergang.join(' '),/blau-goldenen Tür/);
+});
+test('B12: In der Anfangsszene fragt das Kind gleich nach dem Mäusekönig (einziger Weg), erst dann gibt es den Stadtplan; die Frage kommt nicht wieder',()=>{
+  const o=ort('foyer','tsch_anfang');
+  assert.deepEqual(o.knoten.weg.optionen.map(a=>[a.text,a.weiter]),[['Was hat es mit dem Mäusekönig auf sich?','koenig']]);
+  assert.deepEqual(o.knoten.koenig.optionen.map(a=>[a.gibt,a.weiter]),[['karte','karte']]);
+  assert.ok(!o.knoten.karte.optionen.some(a=>a.weiter==='koenig'),'nach dem Stadtplan nicht noch einmal');
+  assert.deepEqual(antworten(o).filter(a=>a.weiter==='koenig').length,1);
+});
+test('B12: Um die ganze Geschichte gebeten, hat Tschaikowski keine Zeit (Probe, viel Arbeit) und schickt zum Buchhändler; erst wenn die Geschichte gesucht wird',()=>{
+  const t=ort('arbeitszimmer','tsch'),a=t.knoten.auftrag.optionen.find(x=>x.weiter==='keine_zeit');
+  assert.deepEqual(a.braucht,['blatt2_suche']);assert.equal(a.setzt,undefined);
+  const n=t.knoten.keine_zeit;assert.match(n.lines.join(' '),/Probe.*Arbeit.*Buchhändler/s);assert.equal(n.wissen,undefined);
+  assert.deepEqual(n.optionen.map(x=>x.weiter),['wieder']);assert.ok(t.knoten.auftrag.optionen.length<=4);
+});
+test('B4 im Inhalt: von jedem Knoten jedes Gesprächs führen Antworten ohne Bedingung zu einem Abschied; knoten() lässt nie die letzte Antwort weg, so bleibt immer ein Ausweg',()=>{
+  for(const[rid,o]of alleOrte())if(o.art==='gespraech')for(const k of Object.keys(o.knoten)){
+    const da=new Set([k]),warte=[k];let raus=false;
+    while(warte.length&&!raus){const n=o.knoten[warte.pop()];for(const a of n.optionen){if((a.braucht||[]).length||(a.nicht||[]).length)continue;if(a.ende)raus=true;else if(!da.has(a.weiter)){da.add(a.weiter);warte.push(a.weiter)}}}
+    assert.ok(raus,rid+'.'+o.id+':'+k)}
+});
+test('B4 im Spiel: Bei Tschaikowski verschwindet „Wie sind Sie Komponist geworden?“, wenn Lebenslauf, Werke und Auftrag gehört sind; der Abschied bleibt',()=>{
+  const z=nachBlatt1();z.raum='arbeitszimmer';z.flaggen.t_gruss=true;
+  const frag=()=>WELT.knoten(z,RAEUME,'tsch','wieder').optionen.map(o=>o.text);
+  assert.ok(frag().includes('Wie sind Sie Komponist geworden?'));
+  for(const k of['leben','werke','auftrag']){const n=WELT.knoten(z,RAEUME,'tsch',k);if(n.wissen)WELT.gelesen(z,n.wissen);WELT.waehle(z,RAEUME,'tsch',k,n.optionen.at(-1).i)}
+  WELT.waehle(z,RAEUME,'tsch','wieder',RAEUME.arbeitszimmer.orte.find(o=>o.id==='tsch').knoten.wieder.optionen.findIndex(a=>a.weiter==='leben'));
+  assert.ok(!frag().includes('Wie sind Sie Komponist geworden?'),frag().join(' / '));assert.ok(frag().includes('Ich schaue mich noch um.'));
+});
+test('B8: jeder Nussknacker ist versteckt (WELT.versteckt) und hat keine Fläche; sonst ist kein Ort versteckt',()=>{
+  const v=alleOrte().filter(([,o])=>WELT.versteckt(o)).map(([rid,o])=>rid+'.'+o.id);
+  assert.deepEqual(v,alleOrte().filter(([,o])=>o.art==='versteck').map(([rid,o])=>rid+'.'+o.id));
+  for(const[rid,o]of alleOrte())if(WELT.versteckt(o))assert.equal(o.flaeche,undefined,rid);
+});
+test('B14: Erzählt der Buchhändler die Geschichte (ab blatt2_suche), steht er hinter dem Tresen; vorher vorn im Laden',()=>{
+  const o=ort('buchladen','buchhaendler'),z=WELT.neu(RAEUME,START);z.raum='buchladen';
+  assert.deepEqual(WELT.figurLage(z,o),{x:54,y:88});
+  z.flaggen.blatt2_suche=true;const l=WELT.figurLage(z,o);assert.deepEqual(l,{x:84,y:84,bis:71});
+  assert.ok(l.x>61&&l.x<107,'zwischen den Enden des Tresens');
 });

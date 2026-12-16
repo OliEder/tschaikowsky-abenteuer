@@ -1,6 +1,6 @@
 # Strang kern
 
-Stand (2026-12-17): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auflagen der Prüfung; K30: Ballettsaal, Zuschauerraum und Orchestergraben, Musik zu den Kulissen, im Ballettsaal nur das Klavier); K31 (Akt 3) ist pausiert, Vorarbeit im Stash; Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K30 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-17): Aufgaben K1 bis K16e, K18 bis K30 und K32 sind erledigt (K32: Befunde B4, B8, B12, B13, B14 aus dem Spielen von Version 15; K29: Auflagen der Prüfung; K30: Ballettsaal, Zuschauerraum und Orchestergraben, Musik zu den Kulissen, im Ballettsaal nur das Klavier); K31 (Akt 3) ist pausiert, Vorarbeit im Stash; Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K30 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
 `npm test` (Stand K29): alle Tests grün, kein `todo`, Laufzeit etwa 19 Sekunden (die Raum-Tests laufen in drei Dateien parallel). Die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt seit K22a. Suchlauf mit Ziel Akt 2 (vier Blätter): 8438 Zustände (K28: 10430; seit K29 sind Laden und Werkstatt bis zum Auftrag gesperrt).
 
@@ -43,6 +43,13 @@ Stand (2026-12-17): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auf
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K32** Befunde des Auftraggebers aus Version 15 (STATUS.md auf `integration/prototyp`): **B13** Pip ist in der Anfangsszene „etwas Kleines, Braunes“
+  (Figur: braunes Fell, rotes Halstuch); Farbangaben aller Texte gegen `docs/medien.md` und die Bilder geprüft: „blaue Tür“ → „blau-goldene Tür“ (Übergang, Hinweis),
+  „grauer Himmel“ vor dem Buchladen → „Abendhimmel“; stimmen: roter Teppich im Foyer, blauer Vorhang im Zuschauerraum, roter Vorhang am Modelltheater, rote Jacke des
+  Nussknackers im Schaufenster, Turm mit roten Dächern, goldene Kuppeln. **B12** Pflichtfrage in der Anfangsszene („Was hat es mit dem Mäusekönig auf sich?“, einziger Weg
+  von `weg`, danach erst der Stadtplan; die Szene läuft einmal, die Frage kommt nicht wieder; der kürzeste Weg hat jetzt 8 statt 7 Klicks). Tschaikowski, um die ganze
+  Geschichte gebeten (`auftrag`, ab `blatt2_suche`), hat keine Zeit und schickt zum Buchhändler (`keine_zeit`). **B4** schon gestellte Fragen verschwinden (`WELT.knoten`,
+  Regel unten). **B8** `WELT.versteckt(o)`, Feld `versteckt:true`, versteckte Orte ohne Fläche. **B14** `figurBei` und `WELT.figurLage`: der Buchhändler hinter dem Tresen.
 - **K30** Entscheidung des Auftraggebers: Der Probensaal ist geteilt in **Ballettsaal** (Rundbogentür, öffnet mit `auftrag2`; Kinder, Bank, Klavier,
   Nussknacker mit Wissen `kolophonium`), **Zuschauerraum** (blau-goldene Tür, Übergang mit `akt_ende:1`; Probe mit Bühnenbild `probe2` auf der Bühne, Nussknacker `raenge`)
   und **Orchestergraben** (Treppe aus dem Zuschauerraum; Probe der Streicher, Dirigent mit Auftrag, Dirigentenpult, Probe der Flöten, Pauken, Bühnenkante mit
@@ -97,6 +104,7 @@ Stand (2026-12-17): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auf
 ## Kosten und Messwerte
 - Zustände des Hauptlaufs: K12 rund 3100; jede Antwort mit `nicht:['gelernt:…']` verdoppelte ungefähr (mit `lebenslauf` rund 9800). K16a (Start im Foyer) 20010; mit zwei Antworten, die den Stadtplan geben, waren es 40019. K16b 40018 (Merkflagge `gelernt:tipp_gehilfe`). K16d 7326. K18 5378 (das Zehn-Uhr-Tor schließt Reihenfolgen aus; `zehn_uhr` hängt am Marktstand, `blatt_ganz` am Notenblatt, nur `tsch_blatt1` ist ein neues Bit). K20 3250 (das Pult braucht keine drei Melodien mehr, `kennt:` hängt an `gehoert:`, das Zusammensetzen ist ein Zug wie die Kombination). Grenze im Test: unter 25000 (`loesbar` bricht bei 50000 ab).
 - Zustände K30: 8770 (Hauptlauf, unverändert durch die Regel zur Musik je Raum und die Noten des Walds). Tests K30 (Abschluss): 1132 grün, kein `todo`. Mutationen K30: 10 an den Räumen (zwei überlebten zuerst: Vorhang immer offen, Übergang nur für K28-Stände; Tests dazu), 10 an der Regel zur Musik je Raum (alle getötet), 10 am Schneeflockenwalzer und an `ohneBlatt` (eine überlebte zuerst: ais′ statt a′; Test der neun Töne dazu).
+- K32: Zustände unverändert 8770; Mutationen 19 (eine überlebte zuerst: der Weg zurück zu einem Startknoten zählte beim Ausschöpfen mit; Test dazu).
 - Laufzeit `npm test`: K29 etwa 19 Sekunden (K28 etwa 55, darum K29 die Teilung der Raum-Tests und Fragen an den Hauptlauf statt eigener Läufe); K16c etwa 22,6 Sekunden, K16d und K16e etwa 4,5 Sekunden, K18 etwa 4 bis 4,5 Sekunden (der Hauptlauf allein etwa 1 Sekunde). Die Nebenläufe in `tests/raeume.test.js` rechnen auf `ohneGespraeche` (Anfangsszene und nur die Anlaufstelle Tschaikowskis; mit `false` ohne sie).
 - Testzahlen: K16c 668 grün; K16d 689; K16e 699; K18 715; K19 757; K19d 759 (je dazu 1 `todo`); K20 839, K21 849 (je dazu 2 `todo`); K22 889 (ohne `todo`); K23 915; K24 944 (dazu 1 `todo`); K25 946 (ohne `todo`); K26 1006; K27 1018; K28 1097 (Zustände: Ende Etappe a 8522, b 9434, c 10382, d mit Ziel Akt 2 10430; Mutationen K28 a 20, b 20, c 21, d 15, je Überlebende durch Tests getötet). Zustände K26 und K27 unverändert 6498 (K27: mit instrument:floete im Schlüssel wären es 9774, ebenfalls lösbar ohne Sackgasse; die Flagge lenkt keinen Zug außer dem Geschenk) (Instrumente, Klavierspiel und Probe ändern keinen Zug des Hauptwegs). Zustände K21 und K22 unverändert 3250, K23 3698 (das Ablegen am Pult ist ein eigener Zug vor der Frage). K24 6498: Blatt 2 folgt auf Blatt 1, darum wächst der Suchraum nur additiv; gekürzt ist die Erzählung des Buchhändlers (erst nach `blatt2_suche`), sonst wäre `gelernt:handlung1` schon in der Zeit von Blatt 1 wirksam. Zustände K19 unverändert 5378 (`flaeche`, `massstab` und der Stadtplan in der Leiste ändern keine Regel).
 - Mutationen (Kopie im Scratchpad, Befehl wie `npm test`, vorher ein Kontrolllauf ohne Mutation): K16d 27 von 27 getötet (eine überlebte zuerst, „nie betretener Raum“; dafür kam der Test „auch der Startraum zählt als nie betreten“ dazu), K16e 19 von 19 getötet, K18 27 von 27 getötet, K19 23 von 23 getötet (Flächen, Stadtplan drinnen, Maßstab, Eingänge; eine Mutante passte zuerst nicht auf den Quelltext und lief mit richtigem Text nach)), K19d 12 von 13 (überlebt: Tschaikowski im Arbeitszimmer bei x 64 statt 68, eine Feinlage vor Fenster und Schreibtisch ohne festen Maßstab; der Plakat-Test wurde nach einem ersten Überleben verschärft)), K20 27 von 27 (zwei überlebten zuerst: eine Flagge, die nur `leitet` liest, und eine Zufallsfolge, die ohne Schutz die gelöste Lage würfelt; für beide kamen Tests dazu), K21 5 von 5, K22 (Teil B) 18 von 18, K23 22 von 22 (zwei überlebten zuerst: Abgeben trotz Sperre, Zusammensetzen mit einem Stück; Tests dazu), K24 27 von 27 (eine überlebte zuerst: eine Lage mit einer Karte zu viel; Test dazu).
@@ -115,6 +123,9 @@ Stand (2026-12-17): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auf
    je Blatt ein Notenpult-Ort an derselben Stelle (`zeige` mit den Flaggen der vorigen Blätter, nie zugleich sichtbar), ein Hören-Ort mit `nennt:true`, Rat-Reihen.
 
 ## Blockiert durch
+- **Drei Tests des Strangs ansicht** (`tests/ansicht.test.js`, mit `integration/prototyp` eingemischt) passen nicht zum Inhalt seit K28/K30: Kartenbeschriftung
+  „Süßwaren“ auf einem Weg, `passtOptionen` mit der Ouvertüre, `klangQuellen` für den Schneeflockenwalzer (eine Melodie ohne Blatt hat kein `summen` und kein `klavier`).
+  Nicht meine Dateien; die Ansicht passt sie mit A24 an. Alle Tests des Strangs kern sind grün.
 - **Sprecher G, H, Z, W, N, S** (Akt 2) fehlen noch in `WHO` (`data.js`) und `FIG` (`app.js`); B und D stehen dort seit Version 13. Trägt die Integration ein.
 - **Aufnahmen:** Alle Texte von Akt 1 sind Entwürfe ohne Aufnahme. Erst wenn der Auftraggeber einen Raum auf `fertig:true` setzt, braucht jeder seiner Sätze (samt Leerklicks und `PIP_WARTE`) eine Aufnahme (`tests/vertonung.test.js`).
 
@@ -154,6 +165,20 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
   Zuschauerraum: `zuschauerraum-probe.jpg` mit `buehnenbild_steht` bis `akt2_ende`.
 - Übergang in Akt 2 jetzt an der blau-goldenen Tür (`foyer.zuschauerraum`, `akt_ende:1`); die Rundbogentür `foyer.ballettsaal` öffnet mit `auftrag2`.
 - Eine Melodie mit `vorlaeufig:true` hat noch keine Noten und Klänge (derzeit keine; der Schneeflockenwalzer hat seit dem Nachtrag K30 Noten).
+
+**K32, für die Ansicht (Befunde aus Version 15):**
+- **B4, schon gestellte Fragen:** keine neue Schnittstelle. `WELT.knoten(z,R,id,kid).optionen` lässt Fragen weg, deren Antwort das Kind schon ganz gehört hat; die Ansicht
+  zeigt wie bisher genau diese Liste (mit `i` für `WELT.waehle`). Gehört ist ein Knoten, sobald das Kind darin eine Antwort wählt (`WELT.waehle` merkt es in
+  `z.gesehen['<raum.ort>']` als `'k:<knoten>'`; also nach jeder Antwort speichern, wie bisher). Regel: Eine Antwort mit `weiter` verschwindet, wenn sie nichts Neues setzt
+  oder gibt, keinen Akt beendet, nicht `immer:true` trägt (Wiederhol-Wunsch) und ihr Zielknoten gehört ist, sein Wissen gelesen, ohne `takt`/`vorspiel`, und jede seiner
+  Antworten wieder verschwinden würde. Nie verschwinden: Abschiede (`ende`), der Weg zurück zu einem Startknoten, die letzte Antwort eines Knotens; bliebe keine Frage
+  übrig, bleibt die erste der Form halber. Gespräche, Suchlauf (8770 Zustände) und alte Stände ändern sich dadurch nicht.
+- **B8, versteckte Orte:** `WELT.versteckt(o)` ist wahr für jeden Nussknacker (`art:'versteck'`) und jeden Ort mit `versteckt:true` (derzeit nur die Nussknacker).
+  Solche Orte nie anzeigen: kein Tippkreis, keine Fläche bei „Tippstellen zeigen“, nicht in der Tastaturfolge, nicht beim Laufen mit den Pfeiltasten. Antippen geht weiter.
+  `pruefung.js`: `versteckt` ist `true` oder fehlt, ein versteckter Ort hat keine `flaeche`.
+- **B14, Lage der Figur je Zustand:** `WELT.figurLage(z,o)` gibt `{x,y}` oder `{x,y,bis}` (erste passende Zeile aus `o.figurBei:[{wenn,nicht,x,y,bis}]`, sonst `x,y` des Orts).
+  Die Figur steht mit dem Fußpunkt bei `x,y`; mit `bis` zeichnet die Ansicht sie nur oberhalb von `bis` (darunter verdeckt sie der Tresen) und läuft zum Sprechen an die
+  Lage aus `figurLage`. Buchhändler: ab `blatt2_suche` bei (84, 84), `bis:71`, sonst vorn bei (54, 88).
 
 **K30, vollständige Schnittstellen für A24 (Darstellung von Akt 2):**
 - **Raum-Ids:** `probensaal` gibt es nicht mehr. Akt 2 spielt in `ballettsaal` (Bild `ballettsaal.jpg`, Maßstab 1.4, Eingang `tuer` [46,92]), `zuschauerraum`

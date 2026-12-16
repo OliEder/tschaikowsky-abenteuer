@@ -1888,3 +1888,21 @@ test("prüfen: in einem Raum mit musik:'klavier' klingt jede Fassung, jedes Rät
   const D=musikWelt();D.a.musik='klavier';D.a.orte.push({id:'pult',art:'raetsel',x:30,y:30,cap:'Pult',raetsel:{dirigieren:'marsch',fassung:'orchester'},flagge:'dir',nach:['E|Gut.']});
   hat(pm(D),"a: pult: Fassung orchester nur in einem Raum mit Orchester (musik:'orchester')");
 });
+
+/* ---- K32: immer an Antworten (B4), versteckte Orte (B8), Lage der Figur je Zustand (B14) ---- */
+const k32Welt=()=>{const R=welt();R.b.orte.push({id:'mann',art:'gespraech',x:30,y:80,cap:'Mann',figur:'buch',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hallo.'],optionen:[{text:'Noch einmal!',immer:true,weiter:'k'},{text:'Tschüs.',ende:true}]}}});return R};
+const mannIn=R=>R.b.orte.find(o=>o.id==='mann');
+test('prüfen (K32): immer an einer Antwort ist true; versteckt ist true und ohne Fläche; figurBei braucht figur und Zeilen mit Bedingung, x, y und bis über y',()=>{
+  const R=k32Welt();assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+  mannIn(R).knoten.k.optionen[0].immer='ja';hat(PRUEFUNG.pruefen(R,KOMBI,START),'b.mann: Knoten k: Antwort Nr. 1: immer muss true sein oder fehlen');
+  const V=welt();V.a.orte[0].versteckt=true;assert.deepEqual(PRUEFUNG.pruefen(V,KOMBI,START),[]);
+  V.a.orte[0].versteckt='ja';hat(PRUEFUNG.pruefen(V,KOMBI,START),'a.dose: versteckt muss true sein oder fehlen');
+  V.a.orte[0].versteckt=true;V.a.orte[0].flaeche=[[0,40,20,60]];hat(PRUEFUNG.pruefen(V,KOMBI,START),'a.dose: ein versteckter Ort hat keine Fläche');
+  const F=k32Welt();mannIn(F).figurBei=[{wenn:['offen'],x:40,y:70,bis:60}];assert.deepEqual(PRUEFUNG.pruefen(F,KOMBI,START),[]);
+  mannIn(F).figurBei=[{x:40,y:70}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei Nr. 1: braucht wenn oder nicht');
+  mannIn(F).figurBei=[{wenn:['offen'],x:400,y:70}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei Nr. 1: x und y müssen im Bild liegen');
+  mannIn(F).figurBei=[{wenn:['offen'],x:40,y:70,bis:75}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei Nr. 1: bis muss eine Zahl über 0 und unter y sein');
+  mannIn(F).figurBei=[{wenn:['gibtsnicht'],x:40,y:70}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: unbekannte Flagge gibtsnicht');
+  mannIn(F).figurBei='x';hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei muss eine Liste sein');
+  const O=welt();O.a.orte[0].figurBei=[{wenn:['offen'],x:40,y:70}];hat(PRUEFUNG.pruefen(O,KOMBI,START),'a.dose: figurBei nur mit figur');
+});
