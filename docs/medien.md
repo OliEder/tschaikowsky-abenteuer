@@ -663,5 +663,10 @@ Dazu `marsch/marsch-drehorgel-1-16.mp3` (Fassung `drehorgel` für die Drehorgel 
 
 Die Nennungen gehören in `CREDITS` (`data.js`, gemeinsame Datei, trägt die Integration ein). Nicht abgelegt ist der Arabische Tanz: Seine Orchesterfassung nutzt ein Englischhorn-Sample ungeklärter Herkunft und bleibt draußen, bis das geklärt oder ersetzt ist. Die alten Ausschnitte unter `audio/nk/` (Schellack-Aufnahmen) bleiben für die Kapitel der bisherigen Reise.
 
+## Einzeltöne zum Selberspielen (`audio/spiel/`)
+Kurze Einzeltöne und Schläge je Instrument, die das Spiel im Browser einzeln abspielt (Klangstäbe ordnen, später Mittippen und Melodien spielen). Aus der Klangwerkstatt (`craft-out/klangwerkstatt/audio/spiel/`, dort `index.json` mit Tonumfang, Vorlauf, Stimmung, Quelle und Lizenz je Datei), auf 440 Hz gestimmt, Einsatz nach höchstens 3 Millisekunden, gleiche Lautheit. Dateinamen ohne Kreuz (`cis5`, `fis5`), Oktave dahinter.
+- `glockenspiel/c6.mp3`, `e6.mp3`, `g6.mp3`, `c7.mp3` (für die Klangstäbe im Süßwarengeschäft, Akt 2): VSCO 2 CE Glockenspiel, CC0.
+Die übrigen Instrumente (Klavier, Flöte, Triangel, Tamburin, Kontrabass und weitere) folgen, wenn die Ansicht das Spielen baut; das Offline-Paket muss dann `audio/spiel` aufnehmen (`tools/paket.js`, Integration).
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
