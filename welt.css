@@ -443,3 +443,32 @@
 .welt #handding{filter:drop-shadow(0 0 .4px #000)}
 .welt #fx .flug{pointer-events:none}
 .ov2.notizbuch .buch .wo{font-size:13px;margin:2px 0 0}
+/* Bildkarten ordnen (A22) */
+.ov2.reihe .mbox{max-width:900px;max-height:calc(100dvh - 24px);overflow:auto}
+.ov2.reihe .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.reihe .rfrage .bub{margin:6px 0}
+.ov2.reihe .kartenreihe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
+.ov2.reihe .kplatz{position:relative;border:2px dashed #ffffff44;border-radius:12px;padding:6px;min-width:0}
+.ov2.reihe .knr{position:absolute;left:6px;top:4px;z-index:1;background:#101a3acc;color:var(--gold);border-radius:8px;padding:0 6px;font-weight:700}
+.ov2.reihe .karte{display:block;width:100%;min-height:44px;padding:0;border:3px solid transparent;border-radius:10px;background:#fffdf5;touch-action:none;cursor:grab;overflow:hidden}
+.ov2.reihe .karte img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;pointer-events:none}
+.ov2.reihe .kplatzhalter{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;padding:6px;color:#2d2a4a;font-size:14px}
+.ov2.reihe .karte.gewaehlt{border-color:var(--gold);box-shadow:0 0 0 4px #f2c14e66}
+.ov2.reihe .karte.zieht{position:relative;z-index:5;cursor:grabbing;box-shadow:0 8px 20px #000a}
+.ov2.reihe .kartenreihe.geordnet .karte{border-color:#3fbf6f}
+@media (prefers-reduced-motion:no-preference){.ov2.reihe .kartenreihe.falsch{animation:reihewackeln .3s ease-in-out 2}@keyframes reihewackeln{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}}
+@media (orientation:portrait) and (max-width:520px){.ov2.reihe .kartenreihe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:480px){.ov2.reihe .karte img,.ov2.reihe .kplatzhalter{aspect-ratio:16/10}.ov2.reihe .rfrage .say{font-size:14px;line-height:1.25}.ov2.reihe .kartenreihe{gap:6px;margin:6px 0}
+  /* die Sätze der Figur rollen in ihrem Feld, die Karten bleiben ganz im Bild */
+  .ov2.reihe .rfrage{max-height:22dvh;overflow:auto}.ov2.reihe .rfrage .bub{margin:2px 0}.ov2.reihe .rfrage .av{width:30px;height:30px}
+  .ov2.reihe .kopf .q{font-size:16px}.ov2.reihe .mbox{padding:6px 10px}}
+.welt #spl .aufpult{pointer-events:none} /* das Blatt auf dem Pult fängt keine Tipps: das Pult darunter bleibt antippbar */
+/* Ende eines Akts (A22) */
+.ov2.aktende .mbox{max-width:820px;max-height:calc(100dvh - 24px);overflow:auto}
+.ov2.aktende .aeblock{margin:8px 0}
+.ov2.aktende h3{margin:6px 0;font-size:18px;color:var(--gold)}
+.ov2.aktende .aeblaetter{display:flex;flex-wrap:wrap;gap:10px}
+.ov2.aktende .aeblatt{background:#fffdf5;color:#2d2a4a;border-radius:10px;padding:6px 10px}
+.ov2.aktende .aeblatt svg.noten{height:70px;width:auto;max-width:100%;display:block}
+.ov2.aktende .aeklein{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;opacity:.85}
+@media (orientation:portrait) and (max-width:520px){.ov2.reihe .rfrage{max-height:24dvh;overflow:auto}.ov2.reihe .rfrage .say{font-size:15px;line-height:1.25}.ov2.reihe .mbox{padding:8px 10px}}

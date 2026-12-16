@@ -426,11 +426,15 @@ function zeichneOrte(){
     const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
     if(o.figur)return figurSvg(o,'',W.fort.has(WELT.key(z.raum,o.id)));
     if(o.art==='versteck')return versteckSvg(o,!!z.flaggen['nuss:'+z.raum]);
-    const liegt=o.blatt&&(z.blaetter.includes(o.blatt)||z.flaggen['abgelegt:'+WELT.key(z.raum,o.id)])?`<g class="aufpult" aria-hidden="true"><rect x="-4.2" y="-5.6" width="8.4" height="6" rx=".4"/><path d="M-3.2 -4.2h6.4M-3.2 -3h6.4M-3.2 -1.8h6.4M-3.2 -.6h6.4"/></g>`:'';
     const e=o.e||SYMBOL[o.art==='ausgang'?o.darstellung||'platz':o.art];
     /* Standard: nur eine unsichtbare Tippfläche, die Beschriftung erscheint im Tastaturfokus. Mit „Tippstellen zeigen“ wie früher Ring, Symbol und Häkchen. */
     const zeichen=zeigen?`<circle class="halo" r="9"/><text class="em" font-size="13" text-anchor="middle" dominant-baseline="central">${e}</text>${fertig?'<text class="ck" x="4" y="-5">✅</text>':''}`:'';
-    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(beschriftung(o))}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${liegt}${zeichen}${capSvg(o,12)}</g>`}).join(''));
+    return `<g class="sp${o.art==='gegenstand'?'':' obj'}${fertig?' done':''}" data-id="${esc(o.id)}" tabindex="0" role="button" aria-label="${esc(beschriftung(o))}" transform="translate(${o.x} ${o.y})"><circle class="treffer" r="${(tipp/2).toFixed(2)}"/>${zeichen}${capSvg(o,12)}</g>`}).join(''));
+  /* Blätter auf dem Pult (A22, K24): was WELT.notenblaetter dort meldet, sichtbar gestapelt an seinem Pult-Ort, auch wenn dieser Ort gerade unsichtbar ist
+     (je Blatt ein Pult-Ort an derselben Stelle, nur einer zugleich sichtbar) */
+  const auf=WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE).filter(b=>b.wo&&b.wo.art==='pult'&&b.wo.raum===z.raum);
+  if(auf.length)$('#spl').append(...fragment(auf.map((b,k)=>{const o=r.orte.find(x=>x.id===b.wo.ort);if(!o)return'';
+    return `<g class="aufpult" data-blatt="${esc(b.id)}" aria-hidden="true" transform="translate(${(o.x+k*1.6).toFixed(2)} ${(o.y-k*1.1).toFixed(2)})"><rect x="-4.2" y="-5.6" width="8.4" height="6" rx=".4"/><path d="M-3.2 -4.2h6.4M-3.2 -3h6.4M-3.2 -1.8h6.4M-3.2 -.6h6.4"/></g>`}).join(''),true)); // im SVG-Namensraum
   figurenBlick();
   sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ausrichtung der Szene (A18): auf dem Telefon quer links (rechts bleibt der Streifen für das Gesprächsfeld), hoch oben (das Feld liegt darunter), sonst mittig.
@@ -549,6 +553,63 @@ function ansehen(g){
   /* die Sätze vorlesen (mit Ton), nacheinander */
   const L=(a.lines||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;speak(L[i++][1],lies)};lies();
   (f.ov.querySelector('[data-a]')||f.ov).focus()}
+
+/* ---------- Bildkarten ordnen (A22, K24/K25) ----------
+   Ein Fenster mit großen Bildkarten (WELT.karten: gemischt, nie schon richtig), die das Kind in eine Reihe legt: Ziehen auf einen anderen Platz, Antippen und dann
+   den Platz antippen, Tastatur (Pfeil links und rechts verschiebt die Karte). Geprüft wird erst mit dem Knopf „So ist es richtig?“ (WELT.lege): Bei vier Karten gibt
+   es 24 Lagen, eine Prüfung nach jedem Zug lohnte das Durchprobieren ohne Hinsehen. Falsch: die Figur sagt ihre Zeilen (kein Tadel), die Karten bleiben liegen;
+   richtig: Fenster zu, die Zeilen, Fund und Wissen wie bei jedem gelösten Rätsel. Die Bilder tragen ihren Kurztext als alt. */
+function reihenfolge(id){
+  const welt=$('.world'),G=gen;
+  let K=WELT.karten(W.z,RAEUME,id,Math.random),lage=K.karten.slice(),gewaehlt=-1,fertig=false;
+  if(K.geloest){W.busy=false;return sprich(['E|Das hast du schon geordnet.'],()=>pruefeEnde())}
+  const n=lage.length,zu=f2=>{};
+  const f=fenster('reihe','Bilder ordnen',()=>{stopVoice();if(G!==gen)return;W.busy=false;zeichneOrte();if(!fertig){const b=$(`#spl [data-id="${id}"]`);if(b)b.focus()}});
+  W.busy=true;
+  setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="reihe-titel">🖼️ Bilder ordnen</div><button class="btn sm alt" id="rzu">✕ Schließen</button></div><div class="rfrage" id="rfrage" aria-live="polite">${(K.frage||[]).map(l=>{const[w,t]=split(l);return bubble(w,t)}).join('')}</div><div class="kartenreihe" id="kreihe" role="list" aria-label="Bilder in einer Reihe, von links nach rechts">${lage.map((k,i)=>`<div class="kplatz" role="listitem" data-platz="${i}"><span class="knr" aria-hidden="true">${i+1}</span><button class="karte" data-i="${i}"></button></div>`).join('')}</div><div class="row2"><button class="btn gold" id="rpruef">✔ So ist es richtig?</button></div></div>`);
+  const reihe=f.ov.querySelector('#kreihe');
+  const bildVon=k=>k.bild?`<img src="${esc(k.bild)}" alt="${esc(k.text)}">`:`<span class="kplatzhalter">${esc(k.text)}</span>`;
+  const zeichne=fokusAuf=>{
+    lage.forEach((k,i)=>{const b=reihe.querySelector(`.karte[data-i="${i}"]`);
+      if(b.dataset.k!==k.id){setHTML(b,bildVon(k));b.dataset.k=k.id}
+      b.classList.toggle('gewaehlt',gewaehlt===i);b.setAttribute('aria-pressed',String(gewaehlt===i));
+      b.setAttribute('aria-label',`Platz ${i+1} von ${n}: ${k.text}`)});
+    if(fokusAuf!=null){const b=reihe.querySelector(fokusAuf);if(b)b.focus()}};
+  const tausche=(i,j,fokusI=j)=>{if(fertig||i===j||j<0||j>=n)return;[lage[i],lage[j]]=[lage[j],lage[i]];gewaehlt=-1;zeichne(`.karte[data-i="${fokusI}"]`)};
+  const waehle=i=>{if(fertig)return;if(gewaehlt<0||gewaehlt===i){gewaehlt=gewaehlt===i?-1:i;return zeichne(`.karte[data-i="${i}"]`)}tausche(gewaehlt,i,i)};
+  const ziehen=(e,b,i)=>{
+    if(fertig||e.button>0)return;
+    const x0=e.clientX,y0=e.clientY;let gezogen=false;
+    b.setPointerCapture&&b.setPointerCapture(e.pointerId);
+    const weg=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(!gezogen&&Math.hypot(dx,dy)<8)return;gezogen=true;b.classList.add('zieht');b.style.transform=`translate(${dx}px,${dy}px)`};
+    const los=ev=>{
+      b.removeEventListener('pointermove',weg);b.removeEventListener('pointerup',los);b.removeEventListener('pointercancel',los);
+      b.classList.remove('zieht');b.style.transform='';
+      if(!gezogen)return;b.dataset.gezogen='1';
+      const unter=document.elementsFromPoint(ev.clientX,ev.clientY).map(x=>x.closest&&x.closest('.kplatz')).find(x=>x&&x.dataset.platz!==String(i));
+      if(unter)tausche(i,+unter.dataset.platz)};
+    b.addEventListener('pointermove',weg);b.addEventListener('pointerup',los);b.addEventListener('pointercancel',los)};
+  reihe.querySelectorAll('.karte').forEach(b=>{const i=+b.dataset.i;
+    b.onclick=()=>{if(b.dataset.gezogen){delete b.dataset.gezogen;return}waehle(i)};
+    b.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();tausche(i,i+(e.key==='ArrowLeft'?-1:1))}};
+    b.onpointerdown=e=>ziehen(e,b,i)});
+  f.ov.querySelector('#rzu').onclick=()=>f.zu();
+  const frageFeld=f.ov.querySelector('#rfrage');
+  f.ov.querySelector('#rpruef').onclick=()=>{
+    if(fertig)return;
+    const r=WELT.lege(W.z,RAEUME,id,lage.map(k=>k.id));speichere();
+    if(r.art==='falsch'){
+      setHTML(frageFeld,(r.lines||[]).map(l=>{const[w,t]=split(l);return bubble(w,t)}).join(''));
+      reihe.classList.remove('falsch');void reihe.offsetWidth;reihe.classList.add('falsch');
+      const L=(r.lines||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;speak(L[i++][1],lies)};lies();return}
+    if(r.art!=='richtig'){f.zu();return}
+    fertig=true;reihe.classList.add('geordnet');f.ov.querySelectorAll('button').forEach(b=>b.disabled=true);
+    later(()=>{f.zu();zeichneOrte();zeichneLeiste();W.busy=true;
+      sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);W.busy=false;speichere();pruefeEnde()})},ruhig()?150:700)};
+  zeichne();
+  /* die Frage vorlesen */
+  const L=(K.frage||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;speak(L[i++][1],lies)};lies();
+  reihe.querySelector('.karte').focus()}
 
 /* ---------- Notenblatt zusammensetzen (A17c) ----------
    Die Stücke liegen durcheinander auf einem Tisch (WELT.auslage, nie gelöst), einzelne auf dem Kopf. Verschieben: Ziehen (Zeiger und Touch) auf einen anderen Platz,
@@ -685,7 +746,9 @@ function notizbuch(tab='melodien'){
     return n&&n.gesamt?`<div class="sammlung"><span class="nzahl"><img src="img/fig/nuss.webp" alt="">Nussknacker ${n.gefunden} von ${n.gesamt}</span></div>`:''};
   /* Einträge je Abschnitt (jeder ein Stück HTML) und wie viele auf eine Seite passen; ein leerer Abschnitt hat eine Seite mit einem Satz */
   const eintraege={
-    melodien:()=>nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"><span class="btn sm alt platzhalter" aria-hidden="true">🎶 Ich summe es</span></span>`:''}${zeigtAnhoeren(m,imRaetsel)?clipBtn(esc(m.ausschnitt),'🔊 Anhören'):''}</div></div></div>`),
+    /* K26: Klänge gehören an ihren Ort; im Notizbuch je Melodie nur Notenbild und „Ich summe es“. „Spielen mit …“ (spielbarMit, mittippenMit) zeigt die
+       Ansicht erst mit A23, wenn es auch klingt: eine stumme Anzeige verwirrte ein Kind mehr, als sie hilft. */
+    melodien:()=>nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"><span class="btn sm alt platzhalter" aria-hidden="true">🎶 Ich summe es</span></span>`:''}</div></div></div>`),
     gelernt:()=>nb.gelernt.map(x=>`<li>${esc(x.text)}${x.tipp?' <small class="marke tipp" role="img" aria-label="Tipp">💡 Tipp</small>':x.zusatz?' <small class="marke" role="img" aria-label="Zusatz">Zusatz</small>':''}</li>`),
     instrumente:()=>nb.instrumente.map(x=>`<div class="ins"><img src="${esc(x.bild)}" alt=""><b>${esc(x.name)}</b>${typeof x.klang==='string'&&/^audio\/.+\.mp3$/.test(x.klang)?`<button class="btn sm alt" data-clip="${esc(x.klang.slice(6,-4))}" aria-label="${esc(x.name)} anhören">🔊 Anhören</button>`:''}</div>`),
     notenblaetter:()=>nb.notenblaetter.map(x=>`<div class="mel blatt" data-blatt="${esc(x.id)}"><b>${esc(x.benannt&&KATALOG.melodien[x.melodie]?KATALOG.melodien[x.melodie].name:'Notenblatt')}</b><div class="zeile">${x.noten?notenbildVon(x.noten):''}<div class="row2">${x.summen?`<button class="btn sm alt" data-nbsummen="${esc(x.summen)}">🎶 Ich summe es</button>`:''}</div></div><p class="note wo">${esc(woText(x.wo))}</p></div>`),
@@ -896,6 +959,10 @@ function gespraech(r){
     W.gespraech={ort:o,knoten:kid}; // der laufende Knoten (für Auftritte und Tests)
     auftritt(kid);
     if(Array.isArray(k.leuchtet))aufleuchten(k.leuchtet);
+    /* K27: ein Knoten mit takt spielt die Melodie in dieser Fassung (das Taktspiel kommt mit A23); ist sie notiert, läuft die kleine Notenzeile mit.
+       zeigt: nach dem Geschenk leuchtet der Notizbuch-Knopf und öffnet die Seite der Instrumente. */
+    if(k.takt&&KATALOG.melodien[k.takt.melodie]){const m=KATALOG.melodien[k.takt.melodie];if(!P.mute)melodieKlang(k.takt.melodie,k.takt.fassung);if(W.z.flaggen['notiert:'+k.takt.melodie]&&Array.isArray(m.noten))notenzeile(m,klangQuellen(m,k.takt.fassung)[0])}
+    if(k.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}
     sprich(k.lines,()=>{
       if(g!==gen)return;
       if(k.wissen)notiereWissen(k.wissen);
@@ -921,7 +988,7 @@ function gespraech(r){
       speichere();zeichneOrte();knoepfe(); // Flaggen der Antwort: Orte erscheinen oder verschwinden, Knöpfe nach pip_da und nb_da (die Leiste erst am Ende)
       box.querySelector('.antw').remove();const ge=$('#gend');if(ge)ge.remove();
       setHTML($('#du'),esc(a.text)); // die Live-Region war schon da: nur ihr Inhalt wechselt
-      later(()=>{if(w.ende||!w.weiter)ende();else zeige(w.weiter)},700)};
+      later(()=>{if(Number.isInteger(w.akt_ende)){ende();return aktEnde(w.akt_ende,()=>{})}if(w.ende||!w.weiter)ende();else zeige(w.weiter)},700)};
     box.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>waehle(+b.dataset.i));
     if($('#gend'))$('#gend').onclick=ende;
     document.onkeydown=e=>{
@@ -1080,7 +1147,7 @@ function antwort(r,id,von){
       if(r.hatGegenstand)taschWackeln();
       return sprich(L,weiter)}
     case 'passt_nicht':return sprich(r.lines,weiter); // der Gegenstand in der Hand passt hier nicht; er bleibt in der Hand
-    case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);if(r.spielt)melodieKlang(r.spielt,'klavier');weiter()});
+    case 'ansehen':case 'figur':return sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);if(r.spielt)melodieKlang(r.spielt,'klavier');if(Number.isInteger(r.akt_ende))return aktEnde(r.akt_ende,weiter);weiter()});
     case 'gegenstand':return sprich(r.lines,weiter);
     case 'versteck':return sprich(r.lines,()=>{fund(r);if(r.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}weiter()});
     case 'hoeren':return hoeren(r,weiter,WELT.ort(RAEUME,W.z.raum,id).fassung);
@@ -1115,6 +1182,7 @@ function loese(q,id){
     $('#zurueck').onclick=()=>{leave();setHTML(panel(),'');mode('task');W.busy=false;aus();fokus()};
     fokusFrage()};
   if(q.benennen)return pultAblauf(id);
+  if(q.reihenfolge)return reihenfolge(id);
   welt.classList.add('raetsel');mode('task');
   if(q.code){code(q,ende);return zurueck()}
   if(q.choice){choice(panel(),{q:q.choice,a:q.a,why:q.why},ende);return zurueck()}
@@ -1294,11 +1362,23 @@ function pipFragt(){
   sprich([h?h.text:'P|Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum!'])}
 
 /* Ziel des Prototyps: das erste Notenblatt. Ist die Antwort zu Ende (busy aus), bekommt ein Ort den Fokus. */
+/* Abschluss eines Akts (A22, K24): eine kleine Szene in einem Fenster, nach den Zeilen des Orts (dem Ausblick). Was gezeigt wird, kommt aus den Daten:
+   die geretteten Notenblätter (WELT.notenblaetter, benannt, mit Notenbild und Namen), was das Kind gelernt hat (WELT.notizbuch), gefundene Nussknacker und
+   Instrumente. Danach bleibt das Spiel offen. Die Gesamtzahl der Blätter (acht) steht noch nicht in den Daten (Wunsch an kern). */
+function aktEnde(n,weiter){
+  const z=W.z,nb=WELT.notizbuch(z,KATALOG,RAEUME),bl=WELT.notenblaetter(z,RAEUME,KOMBI,KATALOG,GEGENSTAENDE).filter(b=>b.benannt);
+  const f=fenster('aktende','Ende von Akt '+n,()=>{W.busy=false;if(weiter)weiter()});
+  const nk=nb.nussknacker,ins=(nb.instrumente||[]);
+  setHTML(f.ov,`<div class="mbox"><div class="q" id="aktende-titel">🎭 Ende von Akt ${n}</div>
+<div class="aeblock"><h3>📜 ${bl.length} ${bl.length===1?'Notenblatt':'Notenblätter'} gerettet</h3><div class="aeblaetter">${bl.map(b=>`<div class="aeblatt"><b>${esc(KATALOG.melodien[b.melodie]?KATALOG.melodien[b.melodie].name:'Notenblatt')}</b>${b.noten?notenbildVon(b.noten):''}</div>`).join('')}</div></div>
+<div class="aeblock"><h3>📖 Das hast du gelernt</h3><ul class="gel">${nb.gelernt.slice(0,4).map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>${nb.gelernt.length>4?`<p class="note">… und noch ${nb.gelernt.length-4} mehr im Notizbuch.</p>`:''}</div>
+<div class="aeblock aeklein">${nk&&nk.gesamt?`<span>🥜 Nussknacker ${nk.gefunden} von ${nk.gesamt}</span>`:''}${ins.length?`<span>🎻 Instrumente: ${ins.map(i=>esc(i.name)).join(', ')}</span>`:''}</div>
+<div class="row2"><button class="btn gold" id="aeweiter">Weiter spielen</button></div></div>`);
+  f.ov.querySelector('#aeweiter').onclick=()=>f.zu();
+  f.ov.querySelector('#aeweiter').focus()}
 function pruefeEnde(){
   const z=W.z;
-  if(ZIEL(z)&&!z.flaggen.ende_gezeigt){
-    z.flaggen.ende_gezeigt=true;speichere();
-    return sprich(['P|Geschafft! Das erste von acht Notenblättern ist gerettet.','E|Hier endet der Ausschnitt. Die ganze Geschichte folgt.'],fokus)}
+  /* Das Ende eines Akts meldet seit K24 der Ort (akt_ende), nicht mehr diese Stelle: hier nur der Fokus */
   fokus()}
 /* Der Wächter hört in der Aufnahmephase, also vor dem Ort-Handler der Szene (sc.onclick). Er schützt die Szene und die Fenster (.ov2: Karte, Notizbuch). */
 let letzterKlick=null;

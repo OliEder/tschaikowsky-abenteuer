@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 /* Klänge laut Katalog (raeume.js), statt fester Pfade: seit K22a liegen sie unter audio/stuecke/ */
 const KAT = require('../../raeume.js').KATALOG;
 const A = m => KAT.melodien[m].ausschnitt;
+const S = m => KAT.melodien[m].summen; // seit K26 im Notizbuch nur noch Summen (Klänge gehören an ihren Ort)
 const R = require('../../raeume.js').RAEUME; // Raumtitel aus den Daten statt Wortlaut
 /* Notizbuch als Buch (A19): Anzahl der Treffer über alle Seiten des aktuellen Abschnitts (blättert mit „Seite weiter“ und zurück an den Anfang) */
 async function imAbschnitt(page, sel) {
@@ -751,8 +752,9 @@ test.describe('Notizbuch', () => {
     const d = await page.evaluate(() => ({ nennt: RAEUME.markt.orte.find(o => o.id === 'drehorgel').nennt === true, m: KATALOG.melodien.marsch }));
     await expect(inh).toContainText(d.nennt ? d.m.name : 'Eine Melodie ' + d.m.fundort);
     await expect(inh.locator('svg.noten')).toHaveCount(1);
-    await expect(inh.locator('svg.noten ellipse')).toHaveCount(7);
-    await expect(inh.locator(`[data-clip="${A('marsch')}"]`)).toHaveCount(1);
+    await expect(inh.locator('svg.noten ellipse')).toHaveCount(KAT.melodien.marsch.noten.length);
+    // seit K26 gehören Klänge an ihren Ort: im Notizbuch kein Anhören einer Aufnahme, nur Summen
+    await expect(inh.locator(MEL_CLIPS)).toHaveCount(0);
     const sv = await inh.locator('svg.noten').boundingBox();
     expect(sv.height).toBeGreaterThanOrEqual(80);
     await page.keyboard.press('Escape');
@@ -769,11 +771,13 @@ test.describe('Notizbuch', () => {
     await expect(nb(page).locator('[role="tabpanel"]')).not.toContainText('Eine Melodie');
   });
 
-  test('Anhören spielt den Ausschnitt', async ({ page }) => {
+  test('kein Anhören einer Aufnahme (K26: Klänge gehören an ihren Ort); „Ich summe es“ spielt die Summen-Fassung', async ({ page }) => {
     await mitTon(page, marktStand({ flaggen: gehoert('marsch') }), false);
     await nbk(page).click();
-    await nb(page).locator(`[data-clip="${A('marsch')}"]`).click();
-    expect(await page.evaluate(() => mu.src)).toContain('audio/' + A('marsch') + '.mp3');
+    await expect(nb(page).locator(MEL_CLIPS)).toHaveCount(0);
+    await expect(nb(page)).not.toContainText('Anhören');
+    await nb(page).locator(`[data-clip="${S('marsch')}"]`).click();
+    expect(decodeURI(await page.evaluate(() => mu.src))).toContain('audio/' + S('marsch') + '.mp3');
   });
 
   test('Summen: ohne Datei gibt es keinen Knopf, mit Datei erscheint er', async ({ page }) => {
@@ -781,7 +785,7 @@ test.describe('Notizbuch', () => {
     await fehltDatei(page, 'audio/' + summen + '.mp3'); // die Summen-Datei fällt gezielt aus
     await starte(page, marktStand({ flaggen: gehoert('marsch') }));
     await nbk(page).click();
-    await expect(nb(page).locator(`[data-clip="${A('marsch')}"]`)).toHaveCount(1);
+    await expect(nb(page).locator('.mel svg.noten')).toHaveCount(1);
     await page.waitForTimeout(600);
     await expect(nb(page).locator(`[data-clip="${summen}"]`)).toHaveCount(0);
     await page.keyboard.press('Escape');
@@ -1997,7 +2001,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await expect(page.locator('#pz')).toHaveAttribute('aria-label', 'Anhalten');
       await nbk(page).click();
       await expect(page.locator('#pz')).toHaveAttribute('aria-label', 'Fortsetzen');
-      await nb(page).locator(`[data-clip="${A('marsch')}"]`).click();
+      await nb(page).locator(`[data-clip="${S('marsch')}"]`).click(); // ein Klang im Notizbuch (Summen)
       await page.keyboard.press('Escape');
       await expect(nb(page)).toHaveCount(0);
       await expect(sagt(page)).toHaveText(zeile);
@@ -2015,7 +2019,7 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       expect(await imAbschnitt(page, '.mel')).toBe(3);
       expect(await imAbschnitt(page, 'svg.noten')).toBe(2); // nur das Bild des kaputten Stücks fehlt
       await expect(panelNb(page).locator('.mel').first()).toContainText(KAT.melodien.marsch.name);
-      await expect(panelNb(page).locator('.mel').first().locator(`[data-clip="${A('marsch')}"]`)).toHaveCount(1); // Anhören bleibt (daneben Summen, seit die Datei da ist)
+      await expect(panelNb(page).locator('.mel').first().locator(`[data-clip="${S('marsch')}"]`)).toHaveCount(1); // Summen bleibt
       await page.locator('[data-t="gelernt"]').click();
       await expect(panelNb(page)).toContainText('Kalender');
       await page.keyboard.press('Escape');
@@ -2033,8 +2037,9 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await page.evaluate(() => { delete W.z.flaggen['kennt:walzer']; delete W.z.flaggen['kennt:zuckerfee']; }); // migriere ergänzt kennt zu jedem gehört; hier der Fall ohne Namen
       await nbk(page).click();
       const bilder = panelNb(page).locator('svg.noten');
-      await expect(bilder.nth(0)).toHaveAttribute('aria-label', 'Notenbild Marsch im 4/4-Takt, 7 Noten');
-      await expect(bilder.nth(1)).toHaveAttribute('aria-label', 'Notenbild im 3/4-Takt, 5 Noten');
+      const m = KAT.melodien;
+      await expect(bilder.nth(0)).toHaveAttribute('aria-label', `Notenbild ${m.marsch.name} im ${m.marsch.takt}-Takt, ${m.marsch.noten.length} Noten`);
+      await expect(bilder.nth(1)).toHaveAttribute('aria-label', `Notenbild im ${m.walzer.takt}-Takt, ${m.walzer.noten.length} Noten`);
     });
 
     test('Gespräch: die Frage bleibt als Beschriftung der Antworten, „Du“ wechselt nur den Inhalt einer festen Live-Region', async ({ page }) => {
@@ -2081,7 +2086,7 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
   }
   const imFenster = (page, sel) => page.evaluate(s => !!document.activeElement.closest(s), sel);
 
-  test.describe('Rätselstärke: kein Anhören im Notizbuch, solange ein Rätsel offen ist', () => {
+  test.describe('Rätselstärke: kein Anhören im Notizbuch (seit K26 überhaupt nicht mehr)', () => {
     test('im Rätsel zeigt das Notizbuch Notenbild und Fundort, aber keinen Anhören-Knopf; außerhalb schon; nach der Lösung wieder', async ({ page }) => {
       const fehler = ohneFehler(page);
       await amKlavier(page);
@@ -2094,12 +2099,12 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await expect(panelNb(page)).not.toContainText('Anhören');
       await page.keyboard.press('Escape');
       await expect(nb(page)).toHaveCount(0);
-      // zurück in den Raum: das Rätsel ist zu, das Notizbuch bietet das Anhören wieder an
+      // zurück in den Raum: auch dort kein Anhören (K26), Summen bleibt
       await page.locator('#zurueck').click();
       await expect(page.locator('.world.raetsel')).toHaveCount(0);
       await nbk(page).click();
-      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(3);
-      await expect(panelNb(page).locator(MEL_CLIPS).first()).toHaveText(/Anhören/);
+      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(0);
+      expect(await imAbschnitt(page, '.mel svg.noten')).toBe(3);
       await page.keyboard.press('Escape');
       // gelöst: auch dann wieder
       await nimm(page, 'notenblatt');
@@ -2110,14 +2115,14 @@ test.describe('Rätsel, Notizbuch und Fokus nachgebessert nach der Prüfung (A9b
       await page.locator('#nx').click();
       await expect(page.locator('.world.raetsel')).toHaveCount(0);
       await nbk(page).click();
-      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(3);
+      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(0);
       expect(fehler).toEqual([]);
     });
 
     test('auch beim Zahlenschloss gibt es im Notizbuch kein Anhören', async ({ page }) => {
       await starte(page, stand({ flaggen: GEHOERT }));
       await nbk(page).click();
-      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(3);
+      expect(await imAbschnitt(page, MEL_CLIPS)).toBe(0);
       await page.keyboard.press('Escape');
       await ort(page, 'schublade').click();
       await page.locator('#p .lockd').waitFor();
@@ -3152,10 +3157,13 @@ async function aufraeumen(page) {
 async function spieleAus(page, D, o, gewaehlt) {
   for (let i = 0; i < 400; i++) {
     if (await page.locator('#p .pult').count()) { await amPultSpielen(page, D, o.id); continue; }
+    if (await page.locator('.ov2.reihe').count()) { await ordneKarten(page, o); if (D.log) D.log.push('geordnet:' + o.id); continue; }
+    if (await page.locator('.ov2.aktende').count()) { if (D.log) D.log.push('aktende'); await page.locator('.ov2.aktende #aeweiter').click(); continue; }
     if (await page.locator('.world.raetsel').count()) {
       const q = o.raetsel;
       if (await page.locator('#nx').count()) { await page.locator('#nx').click(); continue; } // nach „Richtig!“
       if (q && q.code) for (const k of String(q.ans)) await page.locator(`.keys [data-k="${k}"]`).click();
+      else if (q && q.choice) await page.locator('#p .opt').filter({ hasText: q.a[0] }).first().click(); // die erste Antwort der Daten ist die richtige
       else if (q && q.passt) {
         const clips = await page.locator('.passt .kl [data-clip]').evaluateAll(l => l.map(b => b.dataset.clip));
         const n = clips.indexOf(D.mel[q.passt].ausschnitt);
@@ -3171,7 +3179,20 @@ async function spieleAus(page, D, o, gewaehlt) {
       const k = await page.evaluate(() => W.gespraech ? W.z.raum + '.' + W.gespraech.ort + ':' + W.gespraech.knoten : '');
       const texte = await a.allTextContents();
       let n = texte.findIndex(t => !gewaehlt.has(k + ':' + t));
-      if (n < 0) n = texte.length - 1;
+      if (n < 0) {
+        // alles hier schon gewählt: eine Antwort, hinter der (laut Daten) noch eine neue Antwort wartet; sonst die letzte
+        n = await page.evaluate(([texte, schon]) => {
+          const g = W.gespraech, o = WELT.ort(RAEUME, W.z.raum, g.ort), opt = WELT.knoten(WELT.klon(W.z), RAEUME, g.ort, g.knoten).optionen;
+          for (let i = 0; i < opt.length; i++) {
+            const w = o.knoten[g.knoten].optionen[opt[i].i].weiter; if (!w || !o.knoten[w]) continue;
+            const pre = W.z.raum + '.' + g.ort + ':' + w + ':'; // die gewählten Texte tragen die Nummer der Antwort („1. …“)
+            const neu = WELT.knoten(WELT.klon(W.z), RAEUME, g.ort, w).optionen.some(x => !schon.some(t => t.startsWith(pre) && t.endsWith(x.text)));
+            if (neu) return texte.findIndex(t => t.endsWith(opt[i].text));
+          }
+          return -1;
+        }, [texte, [...gewaehlt]]);
+        if (n < 0) n = texte.length - 1;
+      }
       gewaehlt.add(k + ':' + texte[n]);
       await a.nth(n).click();
       await expect(page.locator('.antw')).toHaveCount(0);
@@ -3182,6 +3203,21 @@ async function spieleAus(page, D, o, gewaehlt) {
     await page.waitForTimeout(40);
   }
   throw new Error('die Antwort an ' + o.id + ' endet nicht');
+}
+/* Bildkarten in die Reihenfolge der Daten bringen (Tastatur: Pfeil links), dann „So ist es richtig?“ */
+async function ordneKarten(page, o) {
+  const soll = o.raetsel.karten.map(k => k.text);
+  for (let i = 0; i < soll.length; i++) {
+    for (let n = 0; n < soll.length; n++) {
+      const da = await page.locator('.ov2.reihe .karte').evaluateAll(l => l.map(b => b.getAttribute('aria-label')));
+      const j = da.findIndex(t => t.endsWith(': ' + soll[i]));
+      if (j <= i) break;
+      await page.locator(`.ov2.reihe .karte[data-i="${j}"]`).focus();
+      await page.keyboard.press('ArrowLeft');
+    }
+  }
+  await page.locator('.ov2.reihe #rpruef').click();
+  await expect(page.locator('.ov2.reihe')).toHaveCount(0);
 }
 /* Geht in den Raum ziel: Türen antippen (mit dem nötigen Gegenstand), über die Karte fahren */
 async function geheNach(page, D, ziel) {
@@ -3240,8 +3276,8 @@ async function amPultSpielen(page, D, id) {
 }
 
 test.describe('Durchspiel und alle Räume (A10)', () => {
-  test('Akt 1 vom Start bis zum ersten Notenblatt auf dem Pult, wie ein Kind (Daten statt Texte)', async ({ page }) => {
-    test.setTimeout(300000);
+  test('Akt 1 vom Start über beide Notenblätter bis zum Aktende, wie ein Kind (Daten statt Texte)', async ({ page }) => {
+    test.setTimeout(600000);
     const fehler = ohneFehler(page);
     konsoleUndDateien(page, fehler);
     await ganzNeu(page);
@@ -3258,7 +3294,7 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
     D.ueberspringe = namensOrt[0] + '.' + namensOrt[1].id;
     const reihe = ['markt', 'buchladen_aussen', 'buchladen', 'theater_aussen', 'foyer', 'buero', 'arbeitszimmer'];
     for (const r of reihe) expect(D.R[r], r).toBeTruthy();
-    for (let runde = 0; runde < 2 && !(await page.evaluate(() => ZIEL(W.z))); runde++) {
+    for (let runde = 0; runde < 4 && !(await page.evaluate(() => ZIEL(W.z))); runde++) {
       await erkunde(page, D, gewaehlt); // auch der Startraum nach der Anfangsszene
       for (const r of reihe) {
         if (await page.evaluate(() => ZIEL(W.z))) break;
@@ -3269,11 +3305,23 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
       }
       if (D.log.includes('spaeter')) D.ueberspringe = null; // jetzt darf das Kind den Namen erfahren
     }
-    expect(await page.evaluate(() => ZIEL(W.z)), 'Ziel erreicht; besucht: ' + besucht.join(' → ')).toBe(true);
-    await aufraeumen(page); // die Schlusszeilen
+    expect(await page.evaluate(() => ZIEL(W.z)), 'Ziel erreicht; ' + D.log.join(' ') + ' | ' + JSON.stringify(await page.evaluate(() => ({ t: W.z.tasche, h: W.z.hand, f: Object.keys(W.z.flaggen).filter(k => /blatt|buch|album|plakat|suche|ende/.test(k)), e: Object.keys(W.z.erledigt) })))).toBe(true);
+    await aufraeumen(page);
+    // Aktende (K24): der Ort mit akt_ende (Daten) zeigt den Abschluss von Akt 1; danach bleibt das Spiel offen
+    const ende = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) { const x = (o.reaktionen || []).find(x => x.akt_ende === 1); if (x) return { raum, id: o.id, wenn: x.wenn || [] }; } return null; });
+    expect(ende, 'ein Ort mit akt_ende').toBeTruthy();
+    // die Bedingung des Aktendes (Daten, etwa Tschaikowskis Dank nach dem letzten Blatt) erspielen: weiter erkunden, bis sie gilt
+    for (let runde = 0; runde < 2 && !(await page.evaluate(w => w.every(f => W.z.flaggen[f]), ende.wenn)); runde++)
+      for (const r of reihe) { if (await page.evaluate(w => w.every(f => W.z.flaggen[f]), ende.wenn)) break; await geheNach(page, D, r); await erkunde(page, D, gewaehlt); }
+    expect(await page.evaluate(w => w.every(f => W.z.flaggen[f]), ende.wenn), 'Bedingung des Aktendes').toBe(true);
+    await geheNach(page, D, ende.raum);
+    await ort(page, ende.id).click();
+    await spieleAus(page, D, D.R[ende.raum].orte.find(o => o.id === ende.id), gewaehlt);
+    expect(D.log, 'Abschluss gezeigt').toContain('aktende');
+    expect(await page.evaluate(() => W.busy)).toBe(false);
     const s = await gespeichert(page);
-    expect(s.flaggen.ende_gezeigt).toBe(true);
-    expect(s.blaetter.length).toBeGreaterThan(0);
+    for (const b of await page.evaluate(() => KOMBI.filter(k => k.stuecke).map(k => k.id))) expect(s.blaetter, b).toContain(b);
+    for (const k of await page.evaluate(() => Object.values(RAEUME).flatMap(x => x.orte.filter(o => o.raetsel && o.raetsel.reihenfolge).map(o => o.id)))) expect(D.log, 'geordnet: ' + k).toContain('geordnet:' + k);
     for (const m of Object.keys(D.mel)) expect(s.flaggen['gehoert:' + m], m).toBe(true);
     expect(besucht.indexOf('markt')).toBeLessThan(besucht.indexOf('buero'));
     // der neue Weg (K20, A17): zusammensetzen, am Pult summen und vorspielen, erst „noch nicht“ (mit Vergleich), dann richtig
@@ -3811,12 +3859,13 @@ test.describe('Notenpult (A17a)', () => {
     await pultWeiter(page);
     await expect(pult(page)).toHaveCount(0);
     await expect(notiz(page)).toContainText(await page.evaluate(w => KATALOG.wissen[w].text, d.q.wissen));
-    await expect(page.locator(`#spl [data-id="${d.id}"] .aufpult`)).toHaveCount(1);
-    await spricht(page); // die Schlusszeilen
+    await expect(page.locator(`#spl .aufpult[data-blatt="${d.blatt}"]`)).toHaveCount(1); // seit K24 am Pult-Ort, auch wenn dort jetzt das nächste Pult steht
+    await expect.poll(() => page.evaluate(() => W.busy)).toBe(false);
     const s = await gespeichert(page);
     expect(s.blaetter).toContain(d.blatt);
     expect(s.flaggen['gelernt:' + d.q.wissen]).toBe(true);
-    expect(await page.evaluate(() => ZIEL(W.z))).toBe(true);
+    // seit K24 endet Akt 1 erst nach dem letzten Blatt an der Tür zum Probensaal (akt_ende), nicht mit dem ersten Blatt
+    expect(await page.evaluate(() => ZIEL(W.z))).toBe(false);
     expect(fehler).toEqual([]);
   });
 
@@ -3871,13 +3920,14 @@ test.describe('Notenpult (A17a)', () => {
     await expect(pult(page)).not.toHaveClass(/klingt/);
   });
 
-  test('Nachhören: während der Frage spielt das Notizbuch die gehörten Melodien', async ({ page }) => {
+  test('Nachhören: während der Frage öffnet das Notizbuch, dort kann das Kind die gehörten Melodien summen', async ({ page }) => {
     const d = await amPult(page, { 'kennt:marsch': true, 'gehoert:marsch': true });
     expect(d.q.nachhoeren).toBe(true);
     await oeffnen(page, d);
     await pultWeiter(page); await page.locator('[data-p="weiter"]').click(); await pultWeiter(page); await page.locator('#pknoepfe [data-p]').first().click(); await pultWeiter(page);
     await page.locator('#nbbtn').click();
-    await expect(page.locator('.ov2.notizbuch [data-clip="' + d.mel.marsch.ausschnitt + '"]')).toHaveCount(1);
+    await expect(page.locator('.ov2.notizbuch')).toBeVisible();
+    await expect(page.locator(`.ov2.notizbuch [data-clip="${S('marsch')}"]`)).toHaveCount(1);
   });
 
   test('Klavier: vor der Lösung verweist es aufs Pult (ohne Klang), nach der Lösung spielt es die Melodie noch einmal', async ({ page }) => {
@@ -4766,7 +4816,7 @@ test.describe('Mitlaufende Noten (A19e)', () => {
     for (const p of mitten) expect(p.x).toBeCloseTo(p.xs[sollBei(e.melodie, p.t)], 2);
   });
 
-  test('Notizbuch „Anhören“, Ansicht „Summen“ und Hören-Ort mit Notenzeile: die Marke läuft im passenden Notenbild', async ({ page }) => {
+  test('Notizbuch „Ich summe es“, Ansicht „Summen“ und Hören-Ort mit Notenzeile: die Marke läuft im passenden Notenbild', async ({ page }) => {
     const fehler = ohneFehler(page);
     // Notizbuch
     await page.goto('/index.html');
@@ -4774,7 +4824,7 @@ test.describe('Mitlaufende Noten (A19e)', () => {
     await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('nuss-v2')); s.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(s)); });
     await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
     await page.locator('#nbbtn').click();
-    await page.locator(`.ov2.notizbuch [data-clip="${A('marsch')}"]`).click();
+    await page.locator(`.ov2.notizbuch [data-clip="${S('marsch')}"]`).click();
     await expect.poll(async () => (await marke(page, '.ov2.notizbuch .mel svg.noten')).mit, { timeout: 5000 }).toBe(true);
     await page.keyboard.press('Escape');
     // Hören-Ort, schon notiert: kleine Notenzeile mit Marke
@@ -4987,7 +5037,7 @@ test.describe('Tasche und Hand (A20)', () => {
     expect(await page.evaluate(() => [W.z.hand, W.z.tasche])).toEqual([null, ['karte']]);
     await expect(page.locator('#hand')).toHaveAttribute('aria-label', 'Hand: leer');
     await page.keyboard.press('Escape');
-    await expect(ort(page, d.id).locator('.aufpult')).toHaveCount(1); // liegt sichtbar auf dem Pult
+    await expect(page.locator(`#spl .aufpult[data-blatt="${d.blatt}"]`)).toHaveCount(1); // liegt sichtbar auf dem Pult
     await klickSchutzVorbei(page);
     await ort(page, d.id).click(); // ohne Hand weiter
     await pult(page).waitFor();
@@ -5016,8 +5066,10 @@ test.describe('Tasche und Hand (A20)', () => {
     const z = await page.evaluate(() => ({ t: W.z.tasche, h: W.z.hand }));
     expect(z.h ?? null).toBeNull();
     await expect(page.locator('#tasche')).toHaveAttribute('aria-label', new RegExp(`Tasche, ${(z.t.filter(x => x !== 'karte')).length} `));
-    await ort(page, d.id).click();
-    await expect(page.locator('#p, .play[data-mode="talk"]')).not.toHaveCount(0);
+    // das Blatt liegt auf dem Pult; sichtbar ist jetzt das Pult für das nächste Blatt (K24)
+    await expect(page.locator(`#spl .aufpult[data-blatt="${d.blatt}"]`)).toHaveCount(1);
+    const sichtbar = await page.evaluate(() => RAEUME[W.z.raum].orte.filter(o => o.raetsel && o.raetsel.benennen && WELT.sichtbar(W.z, o)).map(o => o.id));
+    if (sichtbar.length) { await ort(page, sichtbar[0]).click(); await expect(page.locator('#p, .play[data-mode="talk"]')).not.toHaveCount(0); }
     // mitten im Ablauf: das Blatt in der Hand, Tschaikowski hat es gesehen
     await im(page, d.raum, { tasche: ['karte', d.mit], hand: d.mit, flaggen: { blatt_ganz: true, tsch_blatt1: true } });
     await expect(page.locator('#hand')).toHaveAttribute('aria-label', /In der Hand:/);
@@ -5042,5 +5094,138 @@ test.describe('Tasche und Hand (A20)', () => {
       expect(n.r).toBeLessThanOrEqual(n.vw + .5); expect(n.u).toBeLessThanOrEqual(n.vh + .5);
       await page.keyboard.press('Escape');
     }
+  });
+});
+
+test.describe('Blatt 2, Bildkarten und Aktende (A22)', () => {
+  const reiheOrt = page => page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) { const o = r.orte.find(x => x.raetsel && x.raetsel.reihenfolge); if (o) return { raum, id: o.id, braucht: o.braucht || [], zeige: (o.zeige && o.zeige.wenn) || [], karten: o.raetsel.karten, falsch: o.raetsel.falsch, nach: o.nach }; } });
+  async function amAlbum(page, groesse) {
+    if (groesse) await page.setViewportSize({ width: groesse[0], height: groesse[1] });
+    await page.goto('/index.html');
+    const o = await reiheOrt(page);
+    const f = { ...ANFANG, zehn_uhr: true, ...Object.fromEntries([...o.braucht, ...o.zeige].map(x => [x, true])) };
+    await mitStand(page, stand({ raum: o.raum, pos: await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], o.raum), tasche: ['karte'], flaggen: f }));
+    await page.locator('#weltgo').click();
+    if (await page.locator('#anyway').isVisible()) await page.locator('#anyway').click();
+    await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    await ort(page, o.id).click();
+    await page.locator('.ov2.reihe').waitFor();
+    return o;
+  }
+  const lage = page => page.locator('.ov2.reihe .karte').evaluateAll(l => l.map(b => b.getAttribute('aria-label').replace(/^Platz \d+ von \d+: /, '')));
+
+  test('Karten groß mit Bild und Kurztext als alt, gemischt (nie schon richtig); Prüfen mit Knopf: falsch spricht die Zeilen der Daten, die Karten bleiben; richtig gibt das Stück', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const o = await amAlbum(page);
+    await expect(page.locator('.ov2.reihe')).toHaveAttribute('role', 'dialog');
+    const imgs = await page.locator('.ov2.reihe .karte img').evaluateAll(l => l.map(i => ({ src: i.getAttribute('src'), alt: i.alt, w: i.getBoundingClientRect().width })));
+    expect(imgs.length).toBe(o.karten.length);
+    for (const i of imgs) { expect(o.karten.some(k => k.bild === i.src && k.text === i.alt)).toBe(true); expect(i.w).toBeGreaterThanOrEqual(120); }
+    const vorher = await lage(page);
+    expect(vorher).not.toEqual(o.karten.map(k => k.text));
+    await page.locator('#rpruef').click();
+    await expect(page.locator('.ov2.reihe .rfrage')).toContainText(zeileText(o.falsch[0]));
+    expect(await lage(page)).toEqual(vorher); // die Karten bleiben liegen
+    expect((await gespeichert(page)).erledigt[o.raum + '.' + o.id]).toBeFalsy();
+    // ordnen mit der Tastatur, dann richtig
+    await ordneKarten(page, { raetsel: { karten: o.karten } });
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText(zeileText(o.nach[0]));
+    await spricht(page);
+    const s = await gespeichert(page);
+    expect(s.erledigt[o.raum + '.' + o.id]).toBe(true);
+    const gibt = await page.evaluate(([r, i]) => RAEUME[r].orte.find(x => x.id === i).gibt, [o.raum, o.id]);
+    expect(s.tasche).toContain(gibt);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Antippen und Platz antippen tauscht, Ziehen tauscht; „Schließen“ ohne Wirkung; Telefon-Größen ohne Überlauf, Ziele mindestens 44 px', async ({ page }) => {
+    for (const g of [[1100, 700], [750, 342], [390, 664], [320, 568]]) {
+      const o = await amAlbum(page, g);
+      const a = await lage(page);
+      await page.locator('.ov2.reihe .karte[data-i="0"]').click();
+      await expect(page.locator('.ov2.reihe .karte[data-i="0"]')).toHaveAttribute('aria-pressed', 'true');
+      await page.locator('.ov2.reihe .karte[data-i="1"]').click();
+      expect(await lage(page)).toEqual([a[1], a[0], ...a.slice(2)]);
+      if (g[0] === 1100) {
+        const b0 = await page.locator('.ov2.reihe .karte[data-i="0"]').boundingBox(), b2 = await page.locator('.ov2.reihe .kplatz[data-platz="2"]').boundingBox();
+        await page.mouse.move(b0.x + b0.width / 2, b0.y + b0.height / 2); await page.mouse.down();
+        await page.mouse.move(b2.x + b2.width / 2, b2.y + b2.height / 2, { steps: 8 }); await page.mouse.up();
+        expect((await lage(page))[2]).toBe(a[1]);
+      }
+      const m = await page.evaluate(() => { const b = document.querySelector('.ov2.reihe .mbox').getBoundingClientRect(); return { r: b.right, u: b.bottom, vw: innerWidth, vh: innerHeight, doc: document.documentElement.scrollHeight - innerHeight, k: [...document.querySelectorAll('.ov2.reihe button')].map(x => { const r = x.getBoundingClientRect(); return Math.min(r.width, r.height); }) }; });
+      expect(m.r).toBeLessThanOrEqual(m.vw + .5); expect(m.u).toBeLessThanOrEqual(m.vh + .5); expect(m.doc).toBeLessThanOrEqual(0);
+      for (const k of m.k) expect(k, g.join('×')).toBeGreaterThanOrEqual(44 - .5);
+      // nach „falsch“ (zwei Sätze) bleiben Karten und Knopf ganz im Bild
+      await page.locator('#rpruef').click();
+      await expect(page.locator('.ov2.reihe .rfrage .bub')).not.toHaveCount(0);
+      const sicht = await page.evaluate(() => [...document.querySelectorAll('.ov2.reihe .karte, #rpruef')].every(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + .5; }));
+      expect(sicht, g.join('×') + ': Karten und Knopf im Bild nach falsch').toBe(true);
+      await page.locator('#rzu').click();
+      await expect(page.locator('.ov2.reihe')).toHaveCount(0);
+      expect((await gespeichert(page)).erledigt[o.raum + '.' + o.id]).toBeFalsy();
+    }
+  });
+
+  test('mehrere Blätter: was WELT.notenblaetter auf dem Pult meldet, liegt sichtbar dort; das Notizbuch zeigt beide Blätter', async ({ page }) => {
+    await page.goto('/index.html');
+    const d = await pultDaten(page);
+    const bl = await page.evaluate(() => KOMBI.filter(k => k.stuecke).map(k => k.id));
+    expect(bl.length).toBeGreaterThanOrEqual(2);
+    await mitStand(page, stand({ raum: d.raum, pos: await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], d.raum), tasche: ['karte'], blaetter: bl, flaggen: { ...ANFANG, zehn_uhr: true, blatt_ganz: true, tsch_blatt1: true, blatt1_benannt: true } }));
+    await page.locator('#weltgo').click(); await page.locator('#sc').waitFor();
+    const soll = await page.evaluate(() => WELT.notenblaetter(W.z, RAEUME, KOMBI, KATALOG, GEGENSTAENDE).filter(b => b.wo.art === 'pult' && b.wo.raum === W.z.raum).map(b => b.id));
+    expect(soll.length).toBe(bl.length);
+    expect(await page.locator('#spl .aufpult').evaluateAll(l => l.map(e => e.dataset.blatt))).toEqual(soll);
+    await page.locator('#nbbtn').click();
+    await page.locator('[data-t="notenblaetter"]').click();
+    expect(await imAbschnitt(page, '.mel.blatt')).toBe(bl.length);
+  });
+
+  test('Aktende: der Ort mit akt_ende spricht seine Zeilen, dann der Abschluss mit den geretteten Blättern und dem Gelernten aus den Daten; danach bleibt das Spiel offen', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.goto('/index.html');
+    const e = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) { const x = (o.reaktionen || []).find(x => x.akt_ende === 1); if (x) return { raum, id: o.id, wenn: x.wenn || [], lines: x.lines }; } });
+    const bl = await page.evaluate(() => KOMBI.filter(k => k.stuecke).map(k => k.id));
+    await mitStand(page, stand({ raum: e.raum, pos: await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], e.raum), tasche: ['karte'], blaetter: bl, flaggen: { ...ANFANG, zehn_uhr: true, 'gelernt:lebenslauf': true, ...Object.fromEntries(e.wenn.map(f => [f, true])) } }));
+    await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    await ort(page, e.id).click();
+    await talk(page).waitFor();
+    await expect(sagt(page)).toContainText(zeileText(e.lines[0]));
+    await spricht(page);
+    const ae = page.locator('.ov2.aktende');
+    await expect(ae).toBeVisible();
+    await expect(ae).toHaveAttribute('role', 'dialog');
+    await expect(ae.locator('.aeblatt')).toHaveCount(bl.length);
+    const namen = await page.evaluate(b => b.map(id => KATALOG.melodien[KOMBI.find(k => k.id === id).melodie].name), bl);
+    for (const n of namen) await expect(ae).toContainText(n);
+    await expect(ae.locator('.gel li').first()).toContainText(await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).gelernt[0].text.slice(0, 20)));
+    await expect(page.locator('#aeweiter')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(ae).toHaveCount(0);
+    expect(await page.evaluate(() => W.busy)).toBe(false);
+    // das Spiel bleibt offen: ein anderer Ort antwortet
+    await klickSchutzVorbei(page);
+    const anders = await page.evaluate(i => RAEUME[W.z.raum].orte.find(o => o.id !== i && o.art === 'ansehen' && WELT.sichtbar(W.z, o)).id, e.id);
+    await ort(page, anders).click();
+    await talk(page).waitFor();
+    // kein alter Schlusssatz mehr in ansicht.js
+    expect(require('fs').readFileSync(require('path').join(__dirname, '../../ansicht.js'), 'utf8')).not.toContain('Das erste von acht');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Drehorgelspieler: der Knoten mit takt spielt die Melodie in seiner Fassung (Daten); notiert, läuft die Notenzeile mit; das Geschenk (zeigt) lässt das Notizbuch leuchten', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.goto('/index.html');
+    const t = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) for (const [k, n] of Object.entries(o.knoten || {})) if (n.takt) return { raum, ort: o.id, knoten: k, takt: n.takt, klang: KATALOG.melodien[n.takt.melodie].klang[n.takt.fassung] }; });
+    expect(t).toBeTruthy();
+    await mitStand(page, stand({ raum: t.raum, pos: await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], t.raum), tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ['gehoert:' + t.takt.melodie]: true, ['notiert:' + t.takt.melodie]: true } }));
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('nuss-v2')); s.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(s)); });
+    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+    // direkt in den Knoten (die Antworten davor sind Sache von kern)
+    await page.evaluate(([o, k]) => { gespraech({ art: 'gespraech', ort: o, knoten: k }); }, [t.ort, t.knoten]);
+    await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(t.klang);
+    await expect(page.locator('#notenzeile svg.noten')).toHaveCount(1);
+    expect(fehler).toEqual([]);
   });
 });
