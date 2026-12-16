@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-clip]');if
 
 /* ============ Sprechblasen ============ */
 const split=l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]};
-const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r'],B:['buch','l'],D:['drehorgel','l']};
+const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r'],B:['buch','l'],D:['drehorgel','l'],G:['dirigent','l'],H:['haendlerin','l'],Z:['buehnenbauer','l'],W:['warja','l'],N:['kolja','l'],S:['sonja','l']};
 const bubble=(w,t)=>`<div class="bub"><img class="av" src="img/fig/${FIG[w][0]}.webp" alt=""><div class="say"><span class="who">${WHO[w][1]}</span>${esc(t)}</div></div>`;
 /* Figur, die gerade spricht, groß ins Bild stellen */
 function cast(w,guest){
