@@ -100,7 +100,7 @@ const FAELLE=[
  ['Zeile nur aus Leerzeichen',R=>{R.a.orte[0].lines=['E| ']},'a.dose: Zeile ohne gültigen Sprecher: E| '],
  ['Sprecher Q',R=>{R.a.orte[0].lines=['Q|x']},'a.dose: Zeile ohne gültigen Sprecher: Q|x'],
  ['Sprecher XE',R=>{R.a.orte[0].lines=['XE|x']},'a.dose: Zeile ohne gültigen Sprecher: XE|x'],
- ['why ohne gültigen Sprecher',R=>{R.b.orte[1].raetsel.why='Z|falsch'},'b.raetsel: Zeile ohne gültigen Sprecher: Z|falsch'],
+ ['why ohne gültigen Sprecher',R=>{R.b.orte[1].raetsel.why='X|falsch'},'b.raetsel: Zeile ohne gültigen Sprecher: X|falsch'],
  ['intro ohne gültigen Sprecher',R=>{R.b.orte[1].raetsel.intro='falsch'},'b.raetsel: Zeile ohne gültigen Sprecher: falsch'],
  ['hear mit nur einer Antwort',R=>{R.b.orte[1].raetsel={hear:'?',clip:'c',a:['x']}},'a braucht mindestens zwei verschiedene Antworten'],
  ['hear mit Nicht-Text in a',R=>{R.b.orte[1].raetsel={hear:'?',clip:'c',a:['x',5]}},'a braucht mindestens zwei verschiedene Antworten'],
@@ -250,9 +250,9 @@ test('Suchlauf: nie meldet Orte, die sich nie auslösen lassen',()=>{
 
 test('prüfen: erkennt ungültige Sprecherzeilen',()=>{
   const R=welt(),K=[{...KOMBI[0],lines:['X|auch falsch']}];
-  R.a.orte[0].lines=['Z|falscher Sprecher','ohne Trennstrich'];
+  R.a.orte[0].lines=['X|falscher Sprecher','ohne Trennstrich'];
   const f=PRUEFUNG.pruefen(R,K,START);
-  hat(f,'Zeile ohne gültigen Sprecher: Z|falscher Sprecher');
+  hat(f,'Zeile ohne gültigen Sprecher: X|falscher Sprecher');
   hat(f,'Zeile ohne gültigen Sprecher: ohne Trennstrich');
   hat(f,'Kombination stein+schluessel: Zeile ohne gültigen Sprecher: X|auch falsch');
   assert.equal(KOMBI[0].lines[0],'E|Zusammen.'); // die gemeinsame Kombination bleibt unverändert
@@ -1176,8 +1176,8 @@ const K16FAELLE=[
  ['eintritt mit unbekanntem Ort',(R,E)=>{R.a.eintritt[0].ort='nirgends'},'a: eintritt Nr. 1 nennt unbekannten Ort nirgends'],
  ['eintritt mit Ort aus einem anderen Raum',(R,E)=>{R.a.eintritt[0].ort='hans'},'a: eintritt Nr. 1 nennt unbekannten Ort hans'],
  ['eintritt mit geerbtem Namen',(R,E)=>{R.a.eintritt[0].ort='constructor'},'a: eintritt Nr. 1 nennt unbekannten Ort constructor'],
- ['eintritt auf einen Ausgang',(R,E)=>{R.a.eintritt[0].ort='tuer'},'a: eintritt Nr. 1: Ort tuer muss gespraech, ansehen oder figur sein'],
- ['eintritt auf einen Gegenstand',(R,E)=>{R.a.eintritt[0].ort='dose'},'a: eintritt Nr. 1: Ort dose muss gespraech, ansehen oder figur sein'],
+ ['eintritt auf einen Ausgang',(R,E)=>{R.a.eintritt[0].ort='tuer'},'a: eintritt Nr. 1: Ort tuer muss gespraech, ansehen, figur oder hoeren sein'],
+ ['eintritt auf einen Gegenstand',(R,E)=>{R.a.eintritt[0].ort='dose'},'a: eintritt Nr. 1: Ort dose muss gespraech, ansehen, figur oder hoeren sein'],
  ['eintritt auf einen Ort mit mit',(R,E)=>{gastIn(R).mit='schluessel';gastIn(R).sperrgrund='P|Zu.'},'a: eintritt Nr. 1: Ort gast darf kein mit tragen'],
  ['eintritt: wenn keine Liste',(R,E)=>{R.a.eintritt[0].wenn='offen'},'a: eintritt Nr. 1: wenn muss eine Liste von Flaggen sein'],
  ['eintritt: nicht mit Zahl',(R,E)=>{R.a.eintritt[0].nicht=[1]},'a: eintritt Nr. 1: nicht muss eine Liste von Flaggen sein'],
@@ -1263,8 +1263,8 @@ test('Suchlauf: ein Gespräch beim Betreten lässt sich durchlaufen oder gleich 
 test('prüfen: der Sprecher D (Drehorgelspieler) ist gültig, andere Buchstaben nicht',()=>{
   const R=welt();R.a.orte[0].lines=['D|Frohe Weihnachten!'];
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
-  R.a.orte[0].lines=['Z|Frohe Weihnachten!'];
-  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a.dose: Zeile ohne gültigen Sprecher: Z|Frohe Weihnachten!');
+  R.a.orte[0].lines=['X|Frohe Weihnachten!'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a.dose: Zeile ohne gültigen Sprecher: X|Frohe Weihnachten!');
 });
 
 /* K16c: Sätze, mit denen Pip wartet (PIP_WARTE) */
@@ -1677,4 +1677,24 @@ test('prüfen: ein Instrument steht in keiner Bedingung außer im nicht eines st
   for(const aendere of[R=>{tschIn(R).knoten.hallo.optionen[0].braucht=['ganz','instrument:glockenspiel']},R=>{tschIn(R).start.unshift({wenn:['instrument:glockenspiel'],knoten:'fund'})},
     R=>{R.b.orte.find(o=>o.id==='pult').zeige={nicht:['instrument:glockenspiel']}}]){
     const S=schenkWelt();aendere(S);hat(PRUEFUNG.pruefen(S,KOMBI,START,{katalog:katGehoert()}),'Hauptweg darf nicht vom Instrument abhängen: instrument:glockenspiel')}
+});
+
+/* ---- K28: Tür mit Aktende, Probe beim Betreten, Suchlauf mit eintritt-Kette ---- */
+const{aktWelt}=require('./beispielwelt.js');
+test('prüfen: eine Tür mit akt_ende und Übergang und eine Probe beim Betreten sind gültig; die Zeilen des Übergangs werden gesprochen',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(aktWelt(),KOMBI,START,{katalog:katPult()}),[]);
+  assert.ok(PRUEFUNG.texte(aktWelt().a).includes('Der erste Akt ist geschafft.'));
+});
+for(const[wer,aendere,meldung]of[
+ ['akt_ende an einem Ort, der kein Ausgang ist',R=>{R.a.orte[0].akt_ende=1},'a.dose: akt_ende nur an einem Ausgang'],
+ ['akt_ende 0',R=>{R.a.orte[1].akt_ende=0},'a.tuer: akt_ende muss eine ganze Zahl ab 1 sein'],
+ ['uebergang ohne akt_ende',R=>{delete R.a.orte[1].akt_ende},'a.tuer: uebergang nur mit akt_ende'],
+ ['uebergang ohne Sprecher',R=>{R.a.orte[1].uebergang=['Geschafft.']},'a.tuer: Zeile ohne gültigen Sprecher: Geschafft.'],
+ ['eintritt auf einen Ausgang',R=>{R.b.eintritt[0].ort='tor'},'b: eintritt Nr. 1: Ort tor muss gespraech, ansehen, figur oder hoeren sein'],
+])test('prüfen: '+wer,()=>{const R=aktWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
+test('Suchlauf: nach einer Probe beim Betreten folgt das Gespräch der nächsten eintritt-Regel; der Auftrag ist erreichbar',()=>{
+  const R=aktWelt();R.a.orte[0].flagge='ganz';
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,z=>z.flaggen.auftrag===true);
+  assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
+  assert.ok(!r.nie.includes('b.chef'),'das Gespräch nach der Probe ist erreicht');
 });

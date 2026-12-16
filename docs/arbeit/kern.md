@@ -1,6 +1,6 @@
 # Strang kern
 
-Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt; Akt 1 ist mit Blatt 2 vollständig. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K27 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt 2) ist in Arbeit (Etappe a erledigt); Akt 1 ist mit Blatt 2 vollständig. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K27 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
 `npm test`: 1018 Tests, alle grün, kein `todo` (die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 6498 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
@@ -38,6 +38,11 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt; Akt 1 is
 - **K24** Blatt 2, der Marsch, Abschluss von Akt 1 (Entwurf d265146): K24a `nachFund` mit `ohne` und an Rätseln, `akt_ende` an Antworten und Reaktionen;
   K24b Rätselart `reihenfolge` (Bildkarten, `WELT.karten`, `WELT.lege`); K24c Blatt 2 (Auslöser `blatt2_suche`, Stück A Buch und Geschichte, Stück B Fotoalbum und
   Lebenslauf, Stück C loses Plakat mit Frage, drei Stücke, zweites Notenpult, Marsch vier Takte, Rat, ZIEL beide Blätter); K24d Ende von Akt 1 (`ende1`, `akt1_ende`, Probensaal).
+- **K28a** Akt 2, Räume und Auftakt (Entwurf `2026-12-16-akt2-ablauf.md`): Probensaal, Süßwarengeschäft (außen, Laden), Werkstatt des Bühnenbauers (außen, Halle),
+  Stationen `suesswaren` und `buehnenbau` mit Wegen; die Rundbogentür im Foyer ist der Übergang (Ausgang mit `braucht:['akt1_ende']`, `akt_ende:1`, `uebergang`);
+  Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
+  danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
+  Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
 - **K27** Melodieinstrumente bekommt das Kind von Menschen (Drehbuch-Gerüst, Auftraggeber): Der Drehorgelspieler bittet nach dem Hören der Drehorgel
   (`kennt:marsch`) ums Drehen (`bitte`, `drehen` mit `takt`, `geschenk` mit `zeigt`) und schenkt die Flöte (`instrument:floete`); der Markt-Nussknacker gibt wieder das
   Striezelmarkt-Wissen, die `migriere`-Regel aus K26 entfällt. `pruefung.js`: kein Melodieinstrument aus einem Versteck, verschenkte Instrumente gibt es und sie
@@ -108,6 +113,16 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt; Akt 1 is
 - Bildausschnitt (K19d): Es gilt die Abbildung der Ansicht (`slice`, x = (Pixel − 640)/7,14 + 80). Alle Lagen in `raeume.js` sind darauf umgerechnet. Geänderte Eingänge:
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
+
+**K28a, für A24 (Akt 2: Übergang, Probe beim Betreten, neue Räume):**
+- Aktübergang: Die Rundbogentür im Foyer ist ein Ausgang. Beim ersten Durchgehen trägt das Ergebnis von `ausloesen` `akt_ende:1` und `lines` (Übergang): Abschluss von
+  Akt 1 zeigen, die Zeilen sprechen, dann den Probensaal betreten. Danach ist es eine gewöhnliche Tür.
+- Kette beim Betreten: `eintritt` kann jetzt auch einen Hören-Ort nennen. Nach einem ausgelösten Ort, der kein Gespräch ist, fragt die Ansicht `WELT.eintritt` noch
+  einmal und löst den nächsten aus (im Probensaal: erst die Probe `orchester`, dann der geführte `dirigent_auftakt`). Nur ein anderer Ort als zuvor, sonst Schluss.
+- Probe: `{art:'pause',ort,melodie,lines}` in der Pause; sonst wie jeder Hören-Ort, mit `fassung` (hier `streicher`, die Probe der Streicher).
+- Neue Sprecherkürzel (Strang Integration, `WHO`/`FIG`): G Dirigent (`dirigent`), H Händlerin (`haendlerin`), Z Bühnenbauer (`buehnenbauer`), W Warja (`warja`),
+  N Kolja (`kolja`), S Sonja (`sonja`). Kolja fällt in Akt 3 aus (vorgemerkt: er träumt beim Tanzen und stolpert fast).
+- Ausschnitt bis Akt 1: `AKTE` (Etappe d) sagt, welche Akte freigegeben sind; ist Akt 2 nicht freigegeben, zeigt die Ansicht an der Rundbogentür nur den Abschluss.
 
 **K27, für A23 (Geschenk und Taktspiel):**
 - Gespräch mit dem Drehorgelspieler: `WELT.knoten(z,RAEUME,'spieler','drehen')` trägt `takt:{melodie:'marsch',fassung:'drehorgel'}`. Die Ansicht spielt beim Knoten den Marsch

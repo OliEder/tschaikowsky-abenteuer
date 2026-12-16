@@ -31,6 +31,8 @@
    (an welchem Ort auch immer). erstmals steuert nur, was die Ansicht zeigt, und ändert keinen Zug im Spiel.
    Probe (probe:{wenn,nicht,pause} an einem Hören-Ort): gespielt wird nur, wenn wenn und nicht gelten; sonst meldet der Ort {art:'pause',ort,melodie,lines:pause}
    und setzt nichts (keine Melodie gehört, keine Flagge, nicht erledigt).
+   Ausgang mit akt_ende (und uebergang, Zeilen): beim ersten Durchgehen trägt das Ergebnis akt_ende und lines (die Ansicht zeigt den Abschluss des Akts und tritt dann ein).
+   eintritt darf auch einen Hören-Ort auslösen (eine Probe beim Betreten); nach einem Ort, der kein Gespräch ist, fragt die Ansicht eintritt noch einmal (Kette Probe, Gespräch).
    notizbuch(z,KAT) ist eine Ansicht auf Flaggen und Katalog, kein eigener Speicher: Melodien (gehoert, erst mit kennt:<id> samt Namen), Gelerntes (gelernt:<id>) und offene Fragen
    (wenn und nicht des Katalogs); ihre Listen und Noten sind Verweise in den Katalog. Die Flaggen, die nur das Notizbuch liest, zählt pruefung.js nicht als wirksam.
    Versteck (art versteck, lines, sonst, lohn {art instrument|wissen|tipp, id}): der kleine Nussknacker eines Raums. Der erste Fund setzt nuss:<raum> (und instrument:<id> bei einem Instrument)
@@ -103,7 +105,7 @@ const WELT=(()=>{
 
   /* Alle gesprochenen Zeilen ("X|Text") eines Orts beziehungsweise einer Kombination */
   const zeilenVon=o=>[o.sperrgrund,...(o.lines||[]),...(o.nach||[]),...(o.hinweise||[]),einfach(o.irre)&&o.irre.text,einfach(o.irre)&&o.irre.gestaendnis,...(o.reaktionen||[]).flatMap(r=>Array.isArray(r)?r:[...(r.lines||[]),...(r.verweis||[])]),...(o.sonst||[]).flat(),...Object.values(einfach(o.knoten)?o.knoten:{}).filter(einfach).flatMap(n=>[...(n.lines||[]),...(n.verweis||[])]),o.raetsel&&o.raetsel.why,o.raetsel&&o.raetsel.intro,...zeilenBenennen(o.raetsel),...(einfach(o.raetsel)&&o.raetsel.reihenfolge?[...(o.raetsel.frage||[]),...(o.raetsel.falsch||[])]:[]),
-    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...Object.values(einfach(o.spielsaetze)?o.spielsaetze:{}).filter(Array.isArray).flat(),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
+    ...(Array.isArray(o.nachFund)?o.nachFund:[]).filter(einfach).flatMap(e=>e.lines||[]),...(einfach(o.probe)&&Array.isArray(o.probe.pause)?o.probe.pause:[]),...(Array.isArray(o.uebergang)?o.uebergang:[]),...Object.values(einfach(o.spielsaetze)?o.spielsaetze:{}).filter(Array.isArray).flat(),...(einfach(o.rat)&&Array.isArray(o.rat.reihen)?o.rat.reihen:[]).filter(einfach).flatMap(r=>r.hinweise||[])].filter(Boolean);
   /* Zeilen eines Rätsels benennen (am Notenpult) */
   const zeilenBenennen=q=>{
     if(!einfach(q)||!q.benennen)return[];
@@ -265,8 +267,8 @@ const WELT=(()=>{
     switch(o.art){
       case 'ausgang':{
         if(o.ziel==='karte'){wirkung(z,raum,o);return{art:'karte',von:raum}}
-        const[r,e]=o.ziel,p=eingang(R,r,e);wirkung(z,raum,o);z.raum=r;z.pos=p;
-        return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz'}}
+        const[r,e]=o.ziel,p=eingang(R,r,e),erst=!z.erledigt[k];wirkung(z,raum,o);z.raum=r;z.pos=p;
+        return{art:'ausgang',raum:r,eingang:e,darstellung:o.darstellung||'platz',...(erst&&Number.isInteger(o.akt_ende)?{akt_ende:o.akt_ende,lines:o.uebergang||[]}:{})}}
       case 'gespraech':wirkung(z,raum,o);return{art:'gespraech',ort:id,knoten:startKnoten(z,o)};
       case 'hoeren':{
         if(einfach(o.probe)&&!gilt(z,o.probe))return{art:'pause',ort:id,melodie:o.melodie,lines:o.probe.pause||[]};

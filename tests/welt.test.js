@@ -1683,3 +1683,21 @@ test('knoten: takt und zeigt eines Knotens gehen an die Ansicht, sonst fehlen si
   assert.deepEqual(k.takt,{melodie:'walzer',fassung:'spieluhr'});assert.equal(k.zeigt,'notizbuch:instrumente');
   const h=WELT.knoten(z,R,'tsch','hallo');assert.ok(!('takt' in h)&&!('zeigt' in h));
 });
+
+/* ---- K28: Tür mit Aktende, Probe beim Betreten ---- */
+const{aktWelt}=require('./beispielwelt.js');
+test('Tür mit akt_ende: beim ersten Durchgehen meldet sie das Ende des Akts mit den Zeilen des Übergangs, danach nicht mehr',()=>{
+  const R=aktWelt(),z=WELT.neu(R,START);z.tasche=['schluessel'];
+  const r=WELT.ausloesen(z,R,'tuer','schluessel');
+  assert.equal(r.art,'ausgang');assert.equal(r.raum,'b');assert.equal(r.akt_ende,1);assert.deepEqual(r.lines,['E|Der erste Akt ist geschafft.','P|Weiter geht’s!']);
+  z.raum='a';const s=WELT.ausloesen(z,R,'tuer',null);
+  assert.equal(s.art,'ausgang');assert.ok(!('akt_ende' in s)&&!('lines' in s),'nur beim ersten Mal');
+});
+test('eintritt: auch ein Hören-Ort kann beim Betreten auslösen; danach gilt die nächste Regel (Kette Probe, Gespräch)',()=>{
+  const R=aktWelt(),z=WELT.neu(R,START);z.raum='b';
+  assert.equal(WELT.eintritt(z,R),'probe');
+  assert.equal(WELT.ausloesen(z,R,'probe',null).art,'hoeren');
+  assert.equal(WELT.eintritt(z,R),'chef');
+  WELT.waehle(z,R,'chef','a',0);assert.equal(WELT.eintritt(z,R),null);
+  assert.equal(WELT.ausloesen(z,R,'probe',null).art,'pause','nach dem Auftrag stimmen die Musiker');
+});

@@ -65,3 +65,11 @@ const gehoertWelt=()=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').fa
 const PAUSE=['E|Die Musiker stimmen gerade. Komm später wieder.'];
 const probeWelt=(wenn=['ganz'])=>{const R=pultWelt();R.a.orte.find(o=>o.id==='h_walzer').probe={wenn,pause:PAUSE.slice()};return R}; // eine Probe spielt ihre Fassung (ohne Angabe orchester)
 module.exports.SPIELSAETZE=SPIELSAETZE;module.exports.katGehoert=katGehoert;module.exports.gehoertWelt=gehoertWelt;module.exports.probeWelt=probeWelt;module.exports.PAUSE=PAUSE;
+/* K28: Tür, die einen Akt beendet (akt_ende, uebergang), Probe beim Betreten mit anschließendem Gespräch (eintritt-Kette) */
+const aktWelt=()=>{const R=welt();
+ Object.assign(R.a.orte[1],{akt_ende:1,uebergang:['E|Der erste Akt ist geschafft.','P|Weiter geht’s!']});
+ R.b.eintritt=[{nicht:['gehoert:marsch'],ort:'probe'},{nicht:['auftrag'],ort:'chef'}];
+ R.b.orte.push({id:'probe',art:'hoeren',x:20,y:20,cap:'Orchester',melodie:'marsch',nennt:true,probe:{nicht:['auftrag'],pause:['E|Die Musiker stimmen.']},lines:['E|Das Orchester probt.']},
+  {id:'chef',art:'gespraech',x:40,y:20,cap:'Dirigent',zeige:{nicht:['auftrag']},gefuehrt:true,start:[{knoten:'a'}],knoten:{a:{lines:['T|Halt!'],optionen:[{text:'Gern!',setzt:['auftrag'],ende:true}]}}});
+ return R};
+module.exports.aktWelt=aktWelt;

@@ -9,9 +9,9 @@ const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nuss
 const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen','reihenfolge']; // order: Texte in Reihenfolge (alte Reise), reihenfolge: Bildkarten (welt.js)
 const LEUCHTET=['pip','notizbuch','karte']; // Knöpfe, die ein Gesprächsknoten einmal aufleuchten lassen kann
-const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel']; // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
+const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel','streicher']; // streicher: Probe der Streicher (Ouvertüre im Auftakt von Akt 2) // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
-const ZEILE=/^[ETPKBD]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, dann "|" und Text
+const ZEILE=/^[ETPKBDGHZWNS]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar
 const MASSSTAB_MIN=0.6,MASSSTAB_MAX=2.2; // Faktor für die Größe der Figuren eines Raums (Standard 1)
 const FLAECHE_MAX=4,TIPPKREIS=9; // höchstens vier Rechtecke je Fläche; Radius der kleinsten Tippstelle eines Orts in der Ansicht (TIPP_MIN 18 in ansicht.js)
@@ -21,7 +21,7 @@ const INSTRUMENT_ARTEN=['schlag','melodie']; // Schlagwerk tippt mit, ein Melodi
 const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
 const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln
 const FIGUR=/^[a-z0-9_-]+$/; // Name eines Figurenbilds img/fig/<name>.webp (ob die Datei da ist, prüft tests/raeume.test.js)
-const FIGUR_ARTEN=['gespraech','hoeren'],EINTRITT_ARTEN=['gespraech','ansehen','figur']; // Orte mit Figurenbild; Orte, die eintritt beim Betreten auslösen darf
+const FIGUR_ARTEN=['gespraech','hoeren'],EINTRITT_ARTEN=['gespraech','ansehen','figur','hoeren']; // Orte mit Figurenbild; Orte, die eintritt beim Betreten auslösen darf
 
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const text=s=>typeof s==='string'&&s.trim()!=='';
@@ -297,6 +297,12 @@ function pruefeOrt(k,o){
   if(o.spielsaetze!==undefined){
     if(o.spielbar===undefined)fe('spielsaetze nur mit spielbar');
     if(obj(o.spielsaetze))for(const[m,l]of Object.entries(o.spielsaetze)){if(Array.isArray(l)&&l.length)zl.push(...l);else fe('spielsaetze: '+m+' braucht eine Liste von Zeilen')}}
+  if(o.akt_ende!==undefined){ // eine Tür, die einen Akt beendet: beim ersten Durchgehen meldet sie akt_ende und spricht uebergang
+    if(o.art!=='ausgang')fe('akt_ende nur an einem Ausgang');
+    if(!(Number.isInteger(o.akt_ende)&&o.akt_ende>=1))fe('akt_ende muss eine ganze Zahl ab 1 sein')}
+  if(o.uebergang!==undefined){
+    if(o.akt_ende===undefined)fe('uebergang nur mit akt_ende');
+    if(Array.isArray(o.uebergang)&&o.uebergang.length)zl.push(...o.uebergang);else fe('uebergang muss eine Liste von Zeilen sein')}
   if(o.probe!==undefined){ // Hören-Ort als Probe: spielt nur, wenn wenn und nicht gelten, sonst die Pausen-Zeilen; die Flaggen prüft pruefeVerweise
     if(o.art!=='hoeren')fe('probe nur bei hoeren');
     if(!obj(o.probe))fe('probe muss ein Objekt mit wenn, nicht und pause sein');
