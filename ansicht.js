@@ -694,6 +694,8 @@ const NOTE_PC={c:0,d:2,e:4,f:5,g:7,a:9,b:11,h:11};
 /* MIDI-Nummer einer Note wie 'f#5', 'bb4', 'c5' (rein, in Node testbar) */
 function noteMidi(n){const m=/^([a-h])(#|b|is|es)?(-?\d)$/i.exec(String(n||''));if(!m)return null;const a=m[2]==='#'||m[2]==='is'?1:m[2]==='b'||m[2]==='es'?-1:0;return 12*(+m[3]+1)+NOTE_PC[m[1].toLowerCase()]+a}
 /* Ton eines Instruments für eine Katalognote: Note plus 12·lage Halbtöne, im Index nach midi gesucht (rein) */
+/* Töne eines Instruments im Index: unter seiner id oder in einer Spielart (kontrabass-gezupft, kontrabass-gestrichen); art wird bevorzugt (rein) */
+function spielInstrument(I,id,art){const A=I&&I.instrumente;if(!A||!id)return null;if(A[id])return A[id];if(art&&A[id+'-'+art])return A[id+'-'+art];const k=Object.keys(A).find(x=>x.startsWith(id+'-'));return k?A[k]:null}
 function tonFuer(ins,note,lage=0){const t=noteMidi(note);if(t==null||!ins||!ins.toene)return null;const ziel=t+12*(lage||0);return Object.values(ins.toene).find(x=>x.midi===ziel)||null}
 /* Zielschläge zum Mittippen aus den Takten der Zeiten (rein): Marsch und 2/2 auf eins und zwei (halbe Takte), Walzer (3/4) auf eins */
 function zielSchlaege(takte,takt,dauer){
@@ -736,7 +738,7 @@ ${art==='melodie'?`<div class="row2 spmodus" role="group" aria-label="Wie spiele
   const leuchte=j=>ellipsen.forEach((e,k)=>{e.classList.toggle('klingt',k===j);e.classList.toggle('gespielt',k<j)});
   f.ov.querySelector('[data-a="zu"]').onclick=()=>f.zu();
   spielIndex().then(()=>{
-    const I=SPIEL&&SPIEL.instrumente[insId];
+    const I=spielInstrument(SPIEL,insId,'gestrichen');
     if(art==='melodie'){
       const toene=noten.map(([n])=>tonFuer(I,n,K.lage||0));
       const tasten=[...new Set(noten.map(([n])=>noteMidi(n)))].sort((a,b)=>a-b);
@@ -866,6 +868,56 @@ function klaengeKnopf(q){
   const b=document.createElement('button');b.className='btn sm alt';b.id='knochmal';setHTML(b,'<span aria-hidden="true">🔁</span> Noch einmal hören');
   const box=panel();box.insertBefore(b,box.querySelector('.q')?box.querySelector('.q').nextSibling:box.firstChild);
   b.onclick=()=>klaengeFolge(q,b,null);return b}
+
+/* ---------- Vorspiel mit Einzeltönen (A24d, K28b/K28c) ----------
+   Jemand spielt eine Melodie auf einem Instrument (vorspiel:{instrument,melodie}): die Töne der Melodie aus audio/spiel in der Lage des Instruments,
+   die Dauern aus dem Katalog. Tempo je Einheit: VORSPIEL_MS (der Schneeflockenwalzer langsamer gezupft, Wunsch aus K30). Der Knopf wird zum Stopp,
+   ohne Knopf erscheint der eigene. Gibt true zurück, wenn etwas spielt. */
+const VORSPIEL_MS={standard:180,schneeflocken:125};
+function vorspielen(v,knopf){
+  const m=v&&KATALOG.melodien[v.melodie],K=v&&KATALOG.instrumente[v.instrument];
+  if(!m||!Array.isArray(m.noten)||!K||P.mute)return false;
+  const G=gen,ms=VORSPIEL_MS[v.melodie]||VORSPIEL_MS.standard;let aus=false,uhr=[],bis=0;
+  stoppKnopf(knopf,()=>{aus=true;uhr.forEach(clearTimeout);toeneStill()},()=>!aus&&performance.now()<bis);
+  stopClip();
+  spielIndex().then(I=>{
+    if(aus||G!==gen)return;const ins=spielInstrument(I,v.instrument,'gezupft');if(!ins){aus=true;return}
+    let t=0;for(const[n,d]of m.noten){const ton=tonFuer(ins,n,K.lage||0);if(ton)uhr.push(later(()=>{if(!aus)tonSpielen(ton)},t));t+=d*ms}
+    bis=performance.now()+t+600});
+  bis=performance.now()+60000; // bis der Index da ist
+  return true}
+
+/* ---------- Zuordnen (A24d, K28c) ----------
+   Je Paar (Kulisse) eine Bildkarte mit Text und „▶ Vorspielen“ (der Bühnenbauer zupft die Musik auf dem Kontrabass), dazu eine Auswahl der Antworten
+   (gemischt aus WELT.zuordnung). „✔ Passt das so?“ fragt WELT.ordneZu: falsch markiert je Paar, ob es stimmt, richtig wirkt wie gelöst. */
+function zuordnen(id){
+  const G=gen;let Z;
+  try{Z=WELT.zuordnung(W.z,RAEUME,id,Math.random)}catch(e){console.error(e);W.busy=false;return}
+  if(Z.geloest){W.busy=false;return sprich(['E|Das hast du schon zugeordnet.'],()=>pruefeEnde())}
+  let fertig=false;
+  const f=fenster('zuordnen','Zuordnen',()=>{stopVoice();toeneStill();if(G!==gen)return;W.busy=false;zeichneOrte();if(!fertig){const b=$(`#spl [data-id="${id}"]`);if(b)b.focus()}});
+  W.busy=true;
+  const wahl=p=>`<select class="zwahl" id="zw-${esc(p.id)}" aria-label="${esc(p.text)}: wie klingt die Musik?"><option value="">… bitte wählen</option>${Z.antworten.map(a=>`<option value="${esc(a.id)}">${esc(a.text)}</option>`).join('')}</select>`;
+  setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="zuordnen-titel">🎭 Zuordnen</div><button class="btn sm alt" id="zzu">✕ Schließen</button></div><div class="rfrage" id="zfrage" aria-live="polite"></div><div class="zpaare">${Z.paare.map(p=>`<div class="zpaar" data-p="${esc(p.id)}">${p.bild?`<img src="${esc(p.bild)}" alt="">`:''}<div class="ztext"><b>${esc(p.text)}</b>${p.vorspiel?`<button class="btn sm alt zhoer" data-v="${esc(p.id)}" aria-label="${esc(p.text)}: vorspielen"><span aria-hidden="true">▶</span><span class="zlang"> Vorspielen</span></button>`:''}${wahl(p)}</div><span class="zok" aria-hidden="true"></span></div>`).join('')}</div><div class="row2"><button class="btn gold" id="zpruef">✔ Passt das so?</button></div></div>`);
+  const frage=f.ov.querySelector('#zfrage');
+  const zeigeZeilen=L=>{setHTML(frage,(L||[]).map(l=>{const[w,t]=split(l);return bubble(w,t)}).join(''));const T=(L||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=T.length)return;speak(T[i++][1],lies)};lies()};
+  f.ov.querySelectorAll('.zhoer').forEach(b=>b.onclick=()=>{const p=Z.paare.find(x=>x.id===b.dataset.v);stopVoice();vorspielen(p&&p.vorspiel,b)});
+  f.ov.querySelectorAll('.zwahl').forEach(s=>s.onchange=()=>s.closest('.zpaar').classList.remove('stimmt','stimmtnicht'));
+  f.ov.querySelector('#zzu').onclick=()=>f.zu();
+  f.ov.querySelector('#zpruef').onclick=()=>{
+    if(fertig)return;
+    const w=Object.fromEntries(Z.paare.map(p=>[p.id,f.ov.querySelector('#zw-'+CSS.escape(p.id)).value]));
+    if(Object.values(w).some(x=>!x)){const leer=Z.paare.find(p=>!w[p.id]);const sel=f.ov.querySelector('#zw-'+CSS.escape(leer.id));if(sel)sel.focus();return zeigeZeilen(['P|Wähl zuerst zu jeder Kulisse eine Musik aus.'])}
+    const e=WELT.ordneZu(W.z,RAEUME,id,w);speichere();
+    if(e.art==='falsch'){
+      for(const p of Z.paare){const row=f.ov.querySelector(`.zpaar[data-p="${CSS.escape(p.id)}"]`);row.classList.toggle('stimmt',!!e.stimmt[p.id]);row.classList.toggle('stimmtnicht',!e.stimmt[p.id])}
+      return zeigeZeilen(e.lines)}
+    if(e.art!=='richtig'){f.zu();return}
+    fertig=true;toeneStill();f.ov.querySelectorAll('button,select').forEach(b=>b.disabled=true);
+    later(()=>{f.zu();zeichneOrte();zeichneLeiste();W.busy=true;
+      sprich(e.lines,()=>{if(e.wissen)notiereWissen(e.wissen);W.busy=false;speichere();pruefeEnde()})},ruhig()?150:500)};
+  zeigeZeilen(Z.frage);
+  const b0=f.ov.querySelector('.zhoer,.zwahl');if(b0)b0.focus()}
 
 /* ---------- Dirigentenpult (A24b, K28b) ----------
    Ein Fenster mit dem Auftrag des Dirigenten, zwei Reglern (Tempo und Lautstärke, Stufen als Wörter aus den Daten) und „▶ Spielen“: die Probe klingt
@@ -1318,6 +1370,7 @@ function gespraech(r){
        zeigt: nach dem Geschenk leuchtet der Notizbuch-Knopf und öffnet die Seite der Instrumente. */
     if(k.takt&&KATALOG.melodien[k.takt.melodie]){const m=KATALOG.melodien[k.takt.melodie];if(!P.mute)melodieKlang(k.takt.melodie,k.takt.fassung);if(W.z.flaggen['notiert:'+k.takt.melodie]&&Array.isArray(m.noten))notenzeile(m,klangQuellen(m,k.takt.fassung)[0]);taktKnopf(m,klangQuellen(m,k.takt.fassung)[0])}
     if(k.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}
+    if(k.vorspiel)vorspielen(k.vorspiel,null); // K28b: jemand spielt die Melodie auf seinem Instrument (eigener Stopp-Knopf)
     sprich(k.lines,()=>{
       if(g!==gen)return;
       if(k.wissen)notiereWissen(k.wissen);
@@ -1553,6 +1606,7 @@ function loese(q,id){
   if(q.benennen)return pultAblauf(id);
   if(q.reihenfolge)return reihenfolge(id);
   if(q.dirigieren)return dirigentenpult(id);
+  if(q.zuordnen)return zuordnen(id);
   welt.classList.add('raetsel');mode('task');
   if(q.code){code(q,ende);return zurueck()}
   if(q.choice&&Array.isArray(q.klaenge)&&q.klaenge.length){choice(panel(),{q:q.choice,a:q.a,why:q.why},()=>{stopClip();mu.onended=null;ende()});const kb=klaengeKnopf(q);zurueck();klaengeFolge(q,kb,null);return}
@@ -1772,4 +1826,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
   if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=="undefined")module.exports={sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=="undefined")module.exports={spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
