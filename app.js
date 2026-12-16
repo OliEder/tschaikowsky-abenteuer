@@ -63,7 +63,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-clip]');if
 
 /* ============ Sprechblasen ============ */
 const split=l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]};
-const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r']};
+const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r'],B:['buch','l'],D:['drehorgel','l'],G:['dirigent','l'],H:['haendlerin','l'],Z:['buehnenbauer','l'],W:['warja','l'],N:['kolja','l'],S:['sonja','l']};
 const bubble=(w,t)=>`<div class="bub"><img class="av" src="img/fig/${FIG[w][0]}.webp" alt=""><div class="say"><span class="who">${WHO[w][1]}</span>${esc(t)}</div></div>`;
 /* Figur, die gerade spricht, groß ins Bild stellen */
 function cast(w,guest){
@@ -103,6 +103,13 @@ function onward(box,next,ms){
 /* ============ Kapitel-Ablauf ============ */
 let ch=-1,si=0,view='map';
 const app=()=>$('#app');
+/* Versionsanzeige: die Zahl hinter ?v= am eigenen Skript (zählt bei jeder Veröffentlichung hoch) und der Stand aus index.html.
+   So sieht man, welche Fassung wirklich läuft, auch wenn der Browser oder das Offline-Paket noch eine ältere hält. */
+const APPVERSION=(()=>{const s=document.currentScript,m=s&&/[?&]v=([\w.-]+)/.exec(s.src||''),d=document.querySelector('meta[name="stand"]');return{nr:m?m[1]:'?',stand:d?d.content:''}})();
+/* Außerhalb der veröffentlichten Seite (Testserver im WLAN, localhost) steht dabei, dass es ein Entwicklungsstand ist, und von welchem Port */
+const ENTWICKLUNG=/github\.io$/.test(location.hostname)?'':' · Entwicklungsstand'+(location.port?' (Port '+location.port+')':'');
+const versionText=()=>'Version '+APPVERSION.nr+(APPVERSION.stand?' vom '+APPVERSION.stand:'')+ENTWICKLUNG;
+const versionZeile=()=>{const v=document.createElement('div');v.className='vers';v.textContent=versionText();return v};
 const stage=()=>$('#stage'), panel=()=>$('#p');
 let _sd=7;const rnd=()=>{_sd=(_sd*16807)%2147483647;return _sd/2147483647};
 const flakes=n=>{_sd=11;let o='';for(let i=0;i<n;i++)o+=`<circle class="fl" cx="${(rnd()*160).toFixed(1)}" cy="0" r="${(.5+rnd()*.9).toFixed(1)}" style="animation-duration:${(4+rnd()*5).toFixed(1)}s;animation-delay:-${(rnd()*6).toFixed(1)}s"/>`;return o};
@@ -369,7 +376,8 @@ function map(){
   const got=CH.filter((c,i)=>i&&i<8&&P.done[i]).length;
   setHTML(app(),`<div class="card"><b>Der Mäusekönig hat die Notenblätter gestohlen!</b><div class="note">Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton und quer gehaltenem Gerät spielen!</div><div class="pages">${CH.slice(1,8).map((c,i)=>`<span class="${P.done[i+1]?'on':''}">📜</span>`).join('')}</div><div class="note">${got} von 7 Blättern</div></div>${CH.map((c,i)=>{const lock=!(P.open||i===0||P.done[i-1]||P.done[i]);return `<button class="chap${P.done[i]?' done':''}${lock?' lock':''}" data-c="${i}" ${lock?'disabled':''}><span class="em">${P.done[i]?'✅':lock?'🔒':'▶️'}</span><span><small>${chName(i)}</small>${esc(c.t)}</span></button>`}).join('')}`);
   $$('[data-c]').forEach(b=>b.onclick=()=>startChapter(+b.dataset.c));
-  if(typeof weltKnopf==='function')weltKnopf()}
+  if(typeof weltKnopf==='function')weltKnopf();
+  app().appendChild(versionZeile())}
 function training(){
   setHTML(app(),`<div class="card"><b>Üben für die Prüfung</b><div class="note">Alles ist sofort offen, ohne Geschichte.</div>
   <button class="btn" data-t="quiz">❓ Alle ${QUIZ.length} Fragen</button>
@@ -398,9 +406,11 @@ const SRC=[['Klexikon: Peter Tschaikowski','https://klexikon.zum.de/wiki/Peter_T
 function info(){
   setHTML(app(),`<div class="card"><p>Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.</p><p>Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte und Instrumente sind recherchiert.</p>
   <p><b>Musik:</b> Nussknacker-Ausschnitte aus einer gemeinfreien Aufnahme (National Symphony Orchestra of London, Dirigent Stanford Robinson, Decca), von Wikimedia Commons.</p>
+  <p><b>Musik im neuen Abenteuer:</b> selbst aus den Noten gerendert (eigene Abschrift nach der Erstausgabe), mit frei lizenzierten Einzeltönen (siehe Liste unten).</p>
   <p><b>Instrumente:</b> Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzeltöne aus VSCO 2 Community Edition (CC0).</p>
   <details><summary>Alle Aufnahmen mit Urhebern und Lizenzen</summary><ul>${CREDITS.map(c=>`<li>${esc(c[0])}: <a href="${c[3]}" target="_blank" rel="noopener noreferrer">${esc(c[1])}</a>, ${esc(c[2])}</li>`).join('')}</ul></details>
   <p><b>Stimmen und Bilder:</b> mit KI erzeugt.</p>
+  <p><b>Fassung:</b> <span id="vers">${esc(versionText())}</span></p>
   <p><b>Datenschutz:</b> Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand liegt nur auf deinem Gerät.</p><button class="btn alt" id="au" aria-pressed="${P.auto}">Dialoge laufen von selbst: ${P.auto?'an':'aus'}</button><button class="btn alt" id="sl" aria-pressed="${P.slow}">Spiele langsamer: ${P.slow?'an':'aus'}</button><button class="btn alt" id="op">${P.open?'Kapitel wieder der Reihe nach':'Alle Kapitel freischalten'}</button><button class="btn alt" id="rs">Spielstand löschen</button></div><div class="card"><b>Quellen zum Weiterlesen</b><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a></li>`).join('')}</ul></div>`);
   $('#op').onclick=()=>{P.open=!P.open;save();info()};
   $('#au').onclick=()=>{P.auto=!P.auto;save();info();$('#au').focus()};
