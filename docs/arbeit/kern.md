@@ -1,6 +1,6 @@
 # Strang kern
 
-Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt 2) ist in Arbeit (Etappe a erledigt); Akt 1 ist mit Blatt 2 vollständig. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K27 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt 2) ist in Arbeit (Etappen a und b erledigt); Akt 1 ist mit Blatt 2 vollständig. K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K27 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
 `npm test`: 1018 Tests, alle grün, kein `todo` (die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt liegen seit K22a im Projekt), Laufzeit etwa 4 bis 5 Sekunden bei ruhiger Maschine. Suchlauf des Akt-1-Ausschnitts: 6498 Zustände, lösbar, keine Sackgasse, jeder Ort erreichbar.
 
@@ -43,6 +43,9 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K28b** Blatt 3, die Ouvertüre: Dirigentenpult (Rätselart `dirigieren`, zwei Durchgänge, Rückmeldung je Abweichung), Klangstäbe des Glockenspiels
+  (`reihenfolge` mit Ton, Klang, Länge; c6, e6, g6, c7), Glockenspiel als Geschenk der Händlerin, Botengang (Requisiten, Tor mit `mit` und `nimmt`), Beschreibungsfrage
+  beim Bühnenbauer (Knoten mit `vorspiel` auf dem Kontrabass), drei Stücke, `notenpult3`, Tschaikowski erkennt ein ganzes Blatt per start-Eintrag (statt `fund2`).
 - **K27** Melodieinstrumente bekommt das Kind von Menschen (Drehbuch-Gerüst, Auftraggeber): Der Drehorgelspieler bittet nach dem Hören der Drehorgel
   (`kennt:marsch`) ums Drehen (`bitte`, `drehen` mit `takt`, `geschenk` mit `zeigt`) und schenkt die Flöte (`instrument:floete`); der Markt-Nussknacker gibt wieder das
   Striezelmarkt-Wissen, die `migriere`-Regel aus K26 entfällt. `pruefung.js`: kein Melodieinstrument aus einem Versteck, verschenkte Instrumente gibt es und sie
@@ -113,6 +116,15 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K27 sind erledigt, K28 (Akt
 - Bildausschnitt (K19d): Es gilt die Abbildung der Ansicht (`slice`, x = (Pixel − 640)/7,14 + 80). Alle Lagen in `raeume.js` sind darauf umgerechnet. Geänderte Eingänge:
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
+
+**K28b, für A24 (Dirigentenpult, Klangstäbe, vorspiel):**
+- Dirigentenpult: Tippen liefert `{art:'raetsel',raetsel}` mit `raetsel.dirigieren`. `WELT.dirigieren(z,RAEUME,id,KATALOG)` → `{melodie,fassung,klang,regler:{tempo,laut},start,
+  durchgang,durchgaenge,auftrag,geloest}`; die Ansicht zeigt zwei Regler (Stufen als Wörter), spielt `klang` (Orchester, Probe) und ändert dabei Tempo und Lautstärke,
+  dann `WELT.dirigiere(z,RAEUME,id,{tempo,laut})` → `noch` (Zeilen je Abweichung, `passt`), `weiter` (nächster Auftrag) oder `richtig` (Lohn wie `geloest`). Kein Scheitern.
+- Klangstäbe: `WELT.karten` liefert je Karte `ton`, `klang` (`audio/spiel/glockenspiel/<ton>.mp3`) und `laenge` statt `bild`; die Ansicht zeichnet Stäbe nach Länge,
+  spielt beim Antippen den Ton und legt mit `WELT.lege` wie bei den Bildkarten.
+- `WELT.knoten` meldet `vorspiel:{instrument,melodie}`: jemand spielt die Melodie auf diesem Instrument (Einzeltöne, Lage des Instruments); beim Bühnenbauer der Kontrabass.
+- Großes Instrument: `KATALOG.instrumente.kontrabass.gross:true` (passt nicht in die Tasche; im Notizbuch normal spielbar).
 
 **K28a, für A24 (Akt 2: Übergang, Probe beim Betreten, neue Räume):**
 - Aktübergang: Die Rundbogentür im Foyer ist ein Ausgang. Beim ersten Durchgehen trägt das Ergebnis von `ausloesen` `akt_ende:1` und `lines` (Übergang): Abschluss von

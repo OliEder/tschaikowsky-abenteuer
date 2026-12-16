@@ -362,6 +362,7 @@ function pruefeVerweise(R,K,extra={}){
     flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...ks.map(c=>c.flagge).filter(text),...gesetzt,...nennt,...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w),
       ...orte.filter(([,o])=>o.art==='hoeren'&&text(o.melodie)).map(([,o])=>'gehoert:'+o.melodie),
       ...orte.filter(([,o])=>o.art==='versteck').map(([rid])=>'nuss:'+rid),
+      ...orte.filter(([,o])=>o.nimmt===true&&text(o.mit)).map(([,,k])=>'abgelegt:'+k), // ein Ort mit nimmt behält seinen Gegenstand (welt.js setzt abgelegt:<raum.ort>)
       ...orte.filter(([,o])=>lohn(o).art==='instrument'&&text(lohn(o).id)).map(([,o])=>'instrument:'+lohn(o).id)]);
   /* Flaggen, die nur ein Versteck setzt: nuss:<raum>, instrument:<id> und das Wissen eines Verstecks, soweit es sonst nirgends gelehrt wird.
      Keine Bedingung des Hauptwegs darf sie lesen (Verstecke sind freiwillig); nur die Katalogfragen dürfen sie zur Anzeige lesen. */

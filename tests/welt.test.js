@@ -1733,3 +1733,7 @@ test('knoten: vorspiel (jemand spielt eine Melodie auf einem Instrument) geht an
   const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';R.b.orte.find(o=>o.id==='tsch').knoten.hallo.vorspiel={instrument:'glockenspiel',melodie:'walzer'};
   assert.deepEqual(WELT.knoten(z,R,'tsch','hallo').vorspiel,{instrument:'glockenspiel',melodie:'walzer'});
 });
+test('dirigiere: ein gesperrtes Dirigentenpult (braucht) nimmt keine Einstellung an und gibt nichts',()=>{
+  const R=dirigentWelt(),z=WELT.neu(R,START);z.raum='b';const o=R.b.orte.find(x=>x.id==='dir');o.braucht=['offen'];o.sperrgrund='T|Noch nicht.';
+  assert.deepEqual(WELT.dirigiere(z,R,'dir',{tempo:2,laut:0}),{art:'gesperrt'});assert.deepEqual(z.tasche,[]);
+});
