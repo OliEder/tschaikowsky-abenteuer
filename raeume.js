@@ -433,7 +433,7 @@ const RAEUME={
     Sprecher: G Dirigent, H Händlerin, Z Bühnenbauer, Kinder der Tanzgruppe W Warja, N Kolja (Nikolai), S Sonja. Kolja fällt in Akt 3 aus.
     Ballettsaal (hinter der Rundbogentür): Hier üben die Kinder, am Klavier begleitet; er öffnet mit dem Auftrag des Dirigenten (auftrag2). Das Orchester probt im
     Orchestergraben unter dem Zuschauerraum (hinter der blau-goldenen Tür, dem Übergang von Akt 1 zu Akt 2). */
- ballettsaal:{titel:'Ballettsaal',bild:'img/szenen/ballettsaal.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Ballettsaal.','Lass uns in den Ballettsaal gehen und uns dort noch einmal genau umsehen.'),massstab:1.4,
+ ballettsaal:{musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballettsaal.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Ballettsaal.','Lass uns in den Ballettsaal gehen und uns dort noch einmal genau umsehen.'),massstab:1.4,
   weg:[[14,92],[80,92],[146,92]],
   eingaenge:{tuer:[46,92]},
   orte:[
@@ -466,12 +466,15 @@ const RAEUME={
    {id:'bank',art:'ansehen',x:48,y:66,cap:'Bank mit Ballettschuhen',flaeche:[[35,60,62,76]],
     reaktionen:[{id:'schuhe',wissen:'spitzenschuhe',lines:['E|Auf der Bank liegen Ballettschuhe. Bei einigen ist die Spitze ganz hart.','P|Damit tanzen die großen Ballerinas auf den Zehenspitzen!']}],
     sonst:[['E|Ein Paar Schuhe ist mit Bändern zusammengeknotet.'],['P|Wie die wohl riechen? Lieber nicht schnuppern.']]},
+   /* Im Ballettsaal steht nur ein Klavier (musik:'klavier'): Jede Probe hier spielt der Pianist am Klavier, nie das Orchester. */
+   {id:'korrepetitor',art:'figur',x:139,y:87,cap:'Pianist',figur:'korrepetitor',
+    reaktionen:[['E|Der Pianist blättert in seinen Noten. Er wartet auf die nächste Probe.'],['E|Der Pianist lächelt dir zu und legt einen Finger auf die Lippen.']]},
    {id:'klavier',art:'ansehen',x:150,y:70,cap:'Klavier',flaeche:[[146,48,160,88]],
-    reaktionen:[{id:'still',lines:['E|Am Klavier spielt sonst jemand die Musik, zu der die Kinder üben.','P|Pst, das Klavier macht gerade Pause.']}],
+    reaktionen:[{id:'still',lines:['E|Im Ballettsaal steht nur ein Klavier. Zu jeder Probe spielt der Pianist darauf die Musik.','P|Pst, das Klavier macht gerade Pause.']}],
     sonst:[['E|Auf dem Notenständer des Klaviers liegt ein Blatt mit Tanzschritten.'],['E|Eine Taste klemmt ein bisschen.']]},
    nuss(150,40,{art:'wissen',id:'kolophonium'},['E|Auf dem Klavier sitzt ein winziger Nussknacker. Er flüstert: Tänzer reiben ihre Schuhsohlen mit Kolophonium ein, dann rutschen sie nicht.','P|Gut zu wissen! Und jetzt weiter.'])]},
 
- zuschauerraum:{titel:'Zuschauerraum',bild:'img/szenen/zuschauerraum.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Zuschauerraum.','Lass uns in den Zuschauerraum gehen und uns dort noch einmal genau umsehen.'),massstab:1.2,
+ zuschauerraum:{musik:'orchester',titel:'Zuschauerraum',bild:'img/szenen/zuschauerraum.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Zuschauerraum.','Lass uns in den Zuschauerraum gehen und uns dort noch einmal genau umsehen.'),massstab:1.2,
   /* Probe mit Bühnenbild: solange die Kulissen stehen und Akt 2 läuft, ist der Vorhang offen (Festsaal auf der Bühne) */
   bilder:[{wenn:['buehnenbild_steht'],nicht:['akt2_ende'],bild:'img/szenen/zuschauerraum-probe.jpg'}],
   weg:[[56,95],[80,95],[104,95]],
@@ -497,7 +500,7 @@ const RAEUME={
     sonst:[['E|Die Kristalle funkeln.'],['E|Ganz still ist es im leeren Saal.']]},
    nuss(30,45,{art:'wissen',id:'raenge'},['E|Auf einem Rang sitzt ein winziger Nussknacker. Er flüstert: Die Plätze liegen in Rängen übereinander, damit alle auf die Bühne sehen.','P|Und ich sehe alles von ganz unten! Jetzt weiter.'])]},
 
- orchestergraben:{titel:'Orchestergraben',bild:'img/szenen/orchestergraben.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Orchestergraben.','Lass uns hinunter in den Orchestergraben gehen und uns dort noch einmal genau umsehen.'),massstab:1.3,
+ orchestergraben:{musik:'orchester',titel:'Orchestergraben',bild:'img/szenen/orchestergraben.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Orchestergraben.','Lass uns hinunter in den Orchestergraben gehen und uns dort noch einmal genau umsehen.'),massstab:1.3,
   /* Während einer Probe sitzen die Musiker im Bild (die Probe der Streicher bis zum Auftrag, die der Flöten nach den Kulissen bis Blatt 4), sonst liegen die Instrumente auf den Stühlen */
   bilder:[{nicht:['auftrag2'],bild:'img/szenen/orchestergraben-probe.jpg'},{wenn:['buehnenbild_steht'],nicht:['blatt4_benannt'],bild:'img/szenen/orchestergraben-probe.jpg'}],
   weg:[[14,93],[80,93],[146,93]],

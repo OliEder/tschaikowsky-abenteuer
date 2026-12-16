@@ -445,8 +445,9 @@ test('Figuren im Raum: Tschaikowski im Foyer und im Arbeitszimmer, Buchhändler,
   const soll={'foyer.tsch_anfang':'tsch','arbeitszimmer.tsch':'tsch','buchladen.buchhaendler':'buch','markt.spieler':'drehorgel',
     'orchestergraben.dirigent_auftakt':'dirigent','orchestergraben.dirigent':'dirigent','ballettsaal.warja':'warja','ballettsaal.kolja':'kolja','ballettsaal.sonja':'sonja',
     'suesswaren.haendlerin':'haendlerin','buehnenbau.buehnenbauer':'buehnenbauer'};
-  const ist=Object.fromEntries(alleOrte().filter(([,o])=>o.figur).map(([rid,o])=>[rid+'.'+o.id,o.figur]));
+  const ist=Object.fromEntries(alleOrte().filter(([,o])=>o.figur&&o.art!=='figur').map(([rid,o])=>[rid+'.'+o.id,o.figur]));
   assert.deepEqual(ist,soll);
+  assert.deepEqual(alleOrte().filter(([,o])=>o.figur&&o.art==='figur').map(([rid,o])=>rid+'.'+o.id),['ballettsaal.korrepetitor'],'K30: der Pianist ist eine stumme Figur am Klavier');
   for(const k of Object.keys(soll)){const[rid,id]=k.split('.');assert.equal(ort(rid,id).art,'gespraech',k)}
   assert.equal(ort('markt','drehorgel').art,'hoeren');assert.equal(ort('markt','drehorgel').figur,undefined);
   assert.equal(ort('arbeitszimmer','tsch').zeige,undefined,'im Arbeitszimmer ist Tschaikowski immer da');

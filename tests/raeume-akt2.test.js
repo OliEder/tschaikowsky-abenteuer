@@ -297,3 +297,22 @@ test('Kulissen und ihre Musik (Entscheidung des Auftraggebers): Wald Schneeflock
 test('Offen: die Noten des Schneeflockenwalzers liefert die Klangwerkstatt',{todo:'bis die Klangwerkstatt Noten und Klänge liefert'},()=>{
   const s=KATALOG.melodien.schneeflocken;assert.ok(!s.vorlaeufig&&Array.isArray(s.noten)&&s.klang);
 });
+
+/* ---- K30: Musik je Raum, Korrepetitor, Bild des Zuschauerraums, alte Stände ---- */
+test("Im Ballettsaal steht nur ein Klavier (musik:'klavier'), der Pianist sitzt daran; Orchester gibt es nur im Orchestergraben und im Zuschauerraum",()=>{
+  assert.equal(RAEUME.ballettsaal.musik,'klavier');assert.equal(RAEUME.orchestergraben.musik,'orchester');assert.equal(RAEUME.zuschauerraum.musik,'orchester');
+  for(const[rid,r]of Object.entries(RAEUME))if(!['ballettsaal','orchestergraben','zuschauerraum'].includes(rid))assert.equal(r.musik,undefined,rid);
+  const k=ort('ballettsaal','korrepetitor');assert.equal(k.art,'figur');assert.equal(k.figur,'korrepetitor');da('img/fig/korrepetitor.webp');
+  assert.ok(k.x<ort('ballettsaal','klavier').flaeche[0][0],'links vor dem Klavier am rechten Bildrand');
+  const R=kopie(RAEUME);R.ballettsaal.orte.push({id:'probe',art:'hoeren',x:100,y:60,cap:'Probe',melodie:'walzer',fassung:'orchester',probe:{wenn:['auftrag2']},lines:['E|Das Orchester spielt.']});
+  assert.ok(PRUEFUNG.pruefen(R,KOMBI,START,extra).some(m=>m.includes("ballettsaal: probe: Fassung orchester nur in einem Raum mit Orchester")));
+});
+test('Zuschauerraum: der Vorhang ist nur bei der Probe mit Bühnenbild offen, vorher und nach Akt 2 zeigt das Bild ihn zu',()=>{
+  const z=imAkt2();z.raum='zuschauerraum';assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/zuschauerraum.jpg','vor dem Bühnenbild ist der Vorhang zu');
+  z.flaggen.buehnenbild_steht=true;assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/zuschauerraum-probe.jpg');
+  z.flaggen.akt2_ende=true;assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/zuschauerraum.jpg');
+});
+test('Ganz alte Stände (die blau-goldene Tür nur als Ansehen-Ort angetippt, ohne Rundbogentür) bekommen den Übergang in Akt 2',()=>{
+  const alt={raum:'foyer',pos:[60,88],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,blatt1_benannt:true,blatt2_benannt:true},erledigt:{'foyer.zuschauerraum':true},stufe:{}};
+  const m=WELT.migriere(alt);assert.equal(m.erledigt['foyer.zuschauerraum'],undefined);assert.equal(WELT.ausloesen(m,RAEUME,'zuschauerraum',null).akt_ende,1);
+});

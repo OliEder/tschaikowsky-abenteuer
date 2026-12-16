@@ -1183,7 +1183,7 @@ const K16FAELLE=[
  ['eintritt: nicht mit Zahl',(R,E)=>{R.a.eintritt[0].nicht=[1]},'a: eintritt Nr. 1: nicht muss eine Liste von Flaggen sein'],
  ['eintritt mit unbekannter Flagge',(R,E)=>{R.a.eintritt[0].wenn=['nirgends']},'a: eintritt Nr. 1: unbekannte Flagge nirgends'],
  ['eintritt in einem Raum ohne orte-Liste',(R,E)=>{R.b.orte='x';R.b.eintritt=[{ort:'hans'}]},'b: orte muss eine Liste sein'],
- ['figur an einem Gegenstand',(R,E)=>{R.a.orte[0].figur='tsch'},'a.dose: figur nur bei gespraech und hoeren'],
+ ['figur an einem Gegenstand',(R,E)=>{R.a.orte[0].figur='tsch'},'a.dose: figur nur bei gespraech und hoeren und figur'],
  ['figur als Zahl',(R,E)=>{gastIn(R).figur=5},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
  ['figur mit Pfad',(R,E)=>{gastIn(R).figur='../tsch'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
  ['figur mit Endung',(R,E)=>{gastIn(R).figur='tsch.webp'},'a.gast: figur muss ein einfacher Name sein (Bild img/fig/<name>.webp)'],
@@ -1479,7 +1479,7 @@ const fassungWelt=f=>{const R=hoerWelt();orgelIn(R).fassung=f;return R};
 const katFassung=()=>{const k=katOk();k.melodien.marsch.klang={orchester:'audio/stuecke/marsch/m-orchester-1-2.mp3',spieluhr:'audio/stuecke/marsch/m-spieluhr-1-2.mp3'};return k};
 test('prüfen: ein Hören-Ort mit einer Fassung seiner Melodie ist gültig (das Orchester seit K26 nur bei einer Probe)',()=>{
   assert.deepEqual(PRUEFUNG.pruefen(fassungWelt('spieluhr'),KOMBI,START,{katalog:katFassung()}),[]);
-  const R=fassungWelt('orchester');orgelIn(R).probe={wenn:['offen'],pause:['E|Die Musiker stimmen gerade. Komm später wieder.']};
+  const R=fassungWelt('orchester');orgelIn(R).probe={wenn:['offen'],pause:['E|Die Musiker stimmen gerade. Komm später wieder.']};R.a.musik='orchester';
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katFassung()}),[]);
 });
 for(const[wer,R,meldung]of[
@@ -1854,4 +1854,30 @@ test('prüfen: eine vorläufige Melodie (vorlaeufig:true) braucht nur Namen und 
   assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[]);
   k.melodien.schnee.vorlaeufig='ja';hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: vorlaeufig muss true sein oder fehlen');
   k.melodien.schnee.vorlaeufig=true;k.melodien.schnee.ohneBlatt=1;hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: ohneBlatt muss true sein oder fehlen');
+});
+
+/* ---- K30: im Ballettsaal spielt nur das Klavier, Orchester nur an Orchester-Orten ---- */
+const musikWelt=()=>{const R=hoerWelt();Object.assign(orgelIn(R),{fassung:'klavier'});return R};
+const katMusik=()=>{const k=katOk();k.melodien.marsch.klang=Object.fromEntries(['klavier','drehorgel','spieluhr','orchester','streicher','floeten'].map(f=>[f,'audio/stuecke/marsch/marsch-'+f+'.mp3']));return k};
+const pm=R=>PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katMusik()});
+test("prüfen: musik am Raum ist 'orchester' oder 'klavier'; Orchesterfassungen nur in einem Raum mit musik:'orchester'",()=>{
+  const R=musikWelt();assert.deepEqual(pm(R),[]);
+  R.a.musik='laut';hat(pm(R),"a: musik muss 'orchester' oder 'klavier' sein");
+  for(const fa of['orchester','streicher','floeten']){
+    const W=musikWelt();Object.assign(orgelIn(W),{fassung:fa,probe:{wenn:['offen']}});
+    hat(pm(W),"a: orgel: Fassung "+fa+" nur in einem Raum mit Orchester (musik:'orchester')");
+    W.a.musik='orchester';assert.ok(!pm(W).some(m=>/nur in einem Raum mit Orchester/.test(m)),fa)}
+  const P=musikWelt();Object.assign(orgelIn(P),{probe:{wenn:['offen']}});delete orgelIn(P).fassung;
+  hat(pm(P),"a: orgel: Fassung orchester nur in einem Raum mit Orchester (musik:'orchester')"); // eine Probe ohne fassung spielt das Orchester
+});
+test("prüfen: in einem Raum mit musik:'klavier' klingt jede Fassung, jedes Rätsel, jeder Takt und jedes Vorspiel auf dem Klavier",()=>{
+  const R=musikWelt();R.a.musik='klavier';assert.deepEqual(pm(R),[]);
+  orgelIn(R).fassung='drehorgel';hat(pm(R),'a: orgel: Fassung drehorgel: in diesem Raum spielt nur das Klavier');
+  delete orgelIn(R).fassung;hat(pm(R),'a: orgel: Hören-Ort braucht fassung klavier: in diesem Raum spielt nur das Klavier');
+  const Q=musikWelt();Q.a.musik='klavier';Q.a.orte.push({id:'quiz',art:'raetsel',x:30,y:30,cap:'Quiz',raetsel:{choice:'?',a:['x','y'],klaenge:[{melodie:'marsch',fassung:'spieluhr'}]},flagge:'quiz',nach:['E|Gut.']});
+  hat(pm(Q),'a: quiz: Fassung spieluhr: in diesem Raum spielt nur das Klavier');
+  const T=musikWelt();T.a.musik='klavier';T.a.orte.push({id:'mann',art:'gespraech',x:30,y:30,cap:'Mann',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hör mal.'],takt:{melodie:'marsch',fassung:'drehorgel'},vorspiel:{instrument:'floete',melodie:'marsch'},optionen:[{text:'Tschüs.',ende:true}]}}});
+  const m=pm(T);hat(m,'a: mann: Fassung drehorgel: in diesem Raum spielt nur das Klavier');hat(m,'a: mann: Vorspiel auf floete: in diesem Raum spielt nur das Klavier');
+  const D=musikWelt();D.a.musik='klavier';D.a.orte.push({id:'pult',art:'raetsel',x:30,y:30,cap:'Pult',raetsel:{dirigieren:'marsch',fassung:'orchester'},flagge:'dir',nach:['E|Gut.']});
+  hat(pm(D),"a: pult: Fassung orchester nur in einem Raum mit Orchester (musik:'orchester')");
 });

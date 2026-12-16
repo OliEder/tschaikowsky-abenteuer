@@ -10,6 +10,7 @@ const DARSTELLUNGEN=['platz','tuer','karte'];
 const RAETSEL=['code','choice','hear','order','pairs','game','passt','benennen','reihenfolge','dirigieren','zuordnen']; // order: Texte in Reihenfolge (alte Reise), reihenfolge: Bildkarten (welt.js)
 const LEUCHTET=['pip','notizbuch','karte']; // Knöpfe, die ein Gesprächsknoten einmal aufleuchten lassen kann
 const FASSUNGEN=['summen','klavier','spieluhr','orchester','celesta','drehorgel','streicher','floeten']; // streicher: Probe der Streicher (Ouvertüre im Auftakt von Akt 2) // Klangfassungen einer Melodie im Katalog (klang), Dateien unter audio/stuecke/
+const ORCHESTER_FASSUNGEN=['orchester','streicher','floeten']; // nur in Räumen mit musik:'orchester' (Orchestergraben, Zuschauerraum)
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
 const ZEILE=/^[ETPKBDGHZWNS]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja, dann "|" und Text
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar
@@ -22,7 +23,7 @@ const tonDatei=t=>t.replace('#','is'); // Dateiname eines Einzeltons: cis5 statt
 const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
 const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln
 const FIGUR=/^[a-z0-9_-]+$/; // Name eines Figurenbilds img/fig/<name>.webp (ob die Datei da ist, prüft tests/raeume.test.js)
-const FIGUR_ARTEN=['gespraech','hoeren'],EINTRITT_ARTEN=['gespraech','ansehen','figur','hoeren']; // Orte mit Figurenbild; Orte, die eintritt beim Betreten auslösen darf
+const FIGUR_ARTEN=['gespraech','hoeren','figur'],EINTRITT_ARTEN=['gespraech','ansehen','figur','hoeren']; // Orte mit Figurenbild; Orte, die eintritt beim Betreten auslösen darf
 
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const text=s=>typeof s==='string'&&s.trim()!=='';
@@ -125,6 +126,18 @@ function pruefeRaum(rid,r){
   else{if(r.weg.length<2)fe('Laufbahn braucht mindestens 2 Punkte');
     r.weg.forEach((p,i)=>{if(!punkt(p))fe('weg-Punkt '+(i+1)+' muss [x,y] im Bereich sein')})}
   if(r.weiter!==undefined&&!(Array.isArray(r.weiter)&&r.weiter.length===3&&r.weiter.every(z=>typeof z==='string'&&/^P\|\S/.test(z))))fe('weiter braucht drei Zeilen von Pip'); // Weg-Hinweis zu diesem Raum (WELT.hinweis)
+  if(r.musik!==undefined&&!['orchester','klavier'].includes(r.musik))fe("musik muss 'orchester' oder 'klavier' sein");
+  else if(Array.isArray(r.orte))for(const o of r.orte.filter(obj)){ // Orchester nur an Orchester-Orten; im Raum mit musik:'klavier' (Ballettsaal) nur das Klavier
+    const om=t=>fe(o.id+': '+t),q=obj(o.raetsel)?o.raetsel:{},kn=obj(o.knoten)?Object.values(o.knoten).filter(obj):[];
+    const fassungen=[o.art==='hoeren'?(text(o.fassung)?o.fassung:o.probe!==undefined?'orchester':null):null, // eine Probe ohne fassung spielt das Orchester
+      ...(Array.isArray(q.klaenge)?q.klaenge.filter(obj).map(x=>x.fassung):[]),q.fassung,...kn.map(n=>obj(n.takt)?n.takt.fassung:null)].filter(text);
+    const vorspiele=[...kn.map(n=>n.vorspiel),...(Array.isArray(q.paare)?q.paare.filter(obj).map(x=>x.vorspiel):[])].filter(v=>obj(v)&&text(v.instrument)).map(v=>v.instrument);
+    for(const fa of new Set(fassungen)){
+      if(ORCHESTER_FASSUNGEN.includes(fa)&&r.musik!=='orchester')om('Fassung '+fa+" nur in einem Raum mit Orchester (musik:'orchester')");
+      else if(r.musik==='klavier'&&fa!=='klavier')om('Fassung '+fa+': in diesem Raum spielt nur das Klavier')}
+    if(r.musik==='klavier'){
+      if(o.art==='hoeren'&&!text(o.fassung)&&o.probe===undefined)om('Hören-Ort braucht fassung klavier: in diesem Raum spielt nur das Klavier');
+      for(const i of new Set(vorspiele))if(i!=='klavier')om('Vorspiel auf '+i+': in diesem Raum spielt nur das Klavier')}}
   if(r.bilder!==undefined){ // Bild je Zustand (WELT.raumBild); die Flaggen prüft pruefeVerweise
     if(!Array.isArray(r.bilder))fe('bilder muss eine Liste sein');
     else Array.from(r.bilder).forEach((b,i)=>{const m=t=>fe('bilder Nr. '+(i+1)+': '+t);
