@@ -748,9 +748,11 @@ Die Nennungen gehören in `CREDITS` (`data.js`, gemeinsame Datei, trägt die Int
 Jede Sample-Datei aus der Sammlung „DS Orchestra Complete“, die eine Projektdatei benutzt, ist am Inhalt mit ihrer Quelle verglichen worden (Kreuzkorrelation gegen die Originale von VSCO 2 CE, Sonatina und das Celesta-Paket von stamperadam; Werkzeug `klang/lizenz.py` der Klangwerkstatt, Bericht `craft-out/klangwerkstatt/abgabe-lizenz/bericht.md`). 16 der 21 Stück-Dateien und alle Einzeltöne waren belegt. Fünf Dateien nutzten einzelne Flöten-, Bratschen- und Bassklarinetten-Samples, die sich nicht zweifelsfrei zuordnen ließen (sehr wahrscheinlich bearbeitete Kopien derselben Aufnahmen): Sie sind **neu gerendert**, jetzt unmittelbar aus den Quellen (VSCO 2 CE, CC0; Sonatina Symphonic Orchestra, CC Sampling Plus 1.0, unveränderte Dateien aus github.com/peastman/sso), bei gleichen Noten, Längen und Zeiten: `zuckerfee-orchester-1-16`, `rohrfloeten-orchester-1-18`, `rohrfloeten-floeten-3-18`, `ouverture-orchester-1-32`, `ouverture-streicher-1-32`. `zeiten.json` bleibt gültig. Das Klavier gilt als belegt (bearbeitete Kopie der VSCO-Aufnahmen: 16 statt 24 Bit, lauter; Korrelation 0,95 bis 1,00). Neue Fassungen werden vor der Abgabe mit demselben Werkzeug geprüft. Die Klangfarbe der neuen Dateien ist gemessen, nicht gehört.
 
 ### Klänge für Akt 3 (Lieferung der Klangwerkstatt, alle Fassungen am Inhalt auf belegte Quellen geprüft)
+Regel des Auftraggebers: Wo eine einzelne Figur spielt, klingt nur ihr Instrument. Deshalb sind die Ortsfassungen `chinesisch-floete-2-16` (nur Flöte), `arabisch-klarinette-5-32` (nur Klarinette) und `spanisch-hafen-5-28` (ein Zupfinstrument: Strumstick aus VCSL, CC0, als Gitarre des Matrosen) neu; `chinesisch-floete-pizzicato-1-16` und `spanisch-hafen-1-28` sind entfernt.
+
 # Ergänzung für `docs/medien.md` (Akt 3, Klangwerkstatt, 16.12.2026)
 
-Fertige Absätze. Abschnitt 1 gehört unter „Musikstücke aus der Klangwerkstatt (`audio/stuecke/`)“, Abschnitt 2 unter „Einzeltöne zum Selberspielen (`audio/spiel/`)“, Abschnitt 3 nennt die Zeilen für `CREDITS`.
+Fertige Absätze. Abschnitt 1 gehört unter „Musikstücke aus der Klangwerkstatt (`audio/stuecke/`)“, Abschnitt 2 nennt die Zeilen für `CREDITS`. Nachbesserung vom 16.12. abends: neu sind `chinesisch-floete-2-16`, `arabisch-klarinette-5-32` (ersetzt) und `spanisch-hafen-5-28`; im Projekt zu löschen: `chinesisch-floete-pizzicato-1-16.mp3`, `spanisch-hafen-1-28.mp3`.
 
 ## 1. Musikstücke für Akt 3 (`audio/stuecke/`)
 
@@ -758,22 +760,26 @@ Selbst gerenderte Ausschnitte (16.12.2026). Mono, 44,1 kHz, 96 kbit/s, Lautheit 
 
 | Stück | Takte | Dateien | Dauer | Noten |
 |---|---|---|---|---|
-| Chinesischer Tanz (Le thé) | 1–16, 2–16 | `chinesisch/chinesisch-floete-pizzicato-1-16.mp3`, `chinesisch/chinesisch-klavier-1-16.mp3`, `chinesisch/chinesisch-orchester-1-16.mp3`, `chinesisch/chinesisch-summen-2-16.mp3` | 34 s, 33 s, 34 s, 31 s | maschinelle Abschrift der gesetzten Suite op. 71a (IMSLP #263374, S. 70–75) |
+| Chinesischer Tanz (Le thé) | 1–16, 2–16 | `chinesisch/chinesisch-klavier-1-16.mp3`, `chinesisch/chinesisch-orchester-1-16.mp3`, `chinesisch/chinesisch-floete-2-16.mp3`, `chinesisch/chinesisch-summen-2-16.mp3` | 33 s, 34 s, 30 s, 31 s | maschinelle Abschrift der gesetzten Suite op. 71a (IMSLP #263374, S. 70–75) |
 | Trepak | 1–48 | `trepak/trepak-drehorgel-1-48.mp3`, `trepak/trepak-klavier-1-48.mp3`, `trepak/trepak-orchester-1-48.mp3`, `trepak/trepak-summen-1-48.mp3` | 38 s, 39 s, 40 s, 41 s | maschinelle Abschrift der gesetzten Suite op. 71a (IMSLP #263374); 7 Takte Innenstimmen unsicher |
-| Arabischer Tanz (Le café) | 5–32 | `arabisch/arabisch-klarinette-5-32.mp3`, `arabisch/arabisch-klavier-5-32.mp3`, `arabisch/arabisch-orchester-5-32.mp3`, `arabisch/arabisch-summen-5-32.mp3` | 37 s, 36 s, 38 s, 37 s | Abschrift nach der Partitur (Jurgenson), abgeglichen mit der gesetzten Suite |
-| Spanischer Tanz (Le chocolat) | 1–28 | `spanisch/spanisch-hafen-1-28.mp3`, `spanisch/spanisch-klavier-1-28.mp3` | 31 s, 30 s | **Bearbeitung nach dem Klavierauszug von S. I. Tanejew** (IMSLP30803, S. 112, Takte 1–28), keine Orchesterabschrift |
+| Arabischer Tanz (Le café) | 5–32 | `arabisch/arabisch-klarinette-5-32.mp3`, `arabisch/arabisch-klavier-5-32.mp3`, `arabisch/arabisch-orchester-5-32.mp3`, `arabisch/arabisch-summen-5-32.mp3` | 36 s, 36 s, 38 s, 37 s | Abschrift nach der Partitur (Jurgenson), abgeglichen mit der gesetzten Suite |
+| Spanischer Tanz (Le chocolat) | 1–28, 5–28 | `spanisch/spanisch-klavier-1-28.mp3`, `spanisch/spanisch-hafen-5-28.mp3` | 30 s, 27 s | **Bearbeitung nach dem Klavierauszug von S. I. Tanejew** (IMSLP30803, S. 112, Takte 1–28), keine Orchesterabschrift |
 
-**Spanischer Tanz, Fassungen `hafen` und `klavier`** (`spanisch/spanisch-hafen-1-28.mp3`, `spanisch/spanisch-klavier-1-28.mp3`): Ortsfassung für den Hafen (Matrosen eines Kakaoschiffs) und Klavierfassung für den Ballettsaal, gleicher Ausschnitt, gleiches Tempo. Eigene schlichte Bearbeitung nach dem Klavierauszug von S. I. Tanejew, keine Orchesterabschrift: Melodie (Trompete bzw. rechte Hand), Bass auf eins und drei, Akkord auf zwei wie im Klavierauszug; Tamburin und Kastagnetten sind Zutat. Das Thema erklingt dreimal (die Verzierungen des zweiten Mals und die Oktavlage des dritten Mals sind vereinfacht, der Schluss ist ergänzt). Samples `hafen`: Trompete, Harfe, Celli pizzicato, Tamburin aus VSCO 2 CE (CC0); Kastagnetten aus dem Sonatina Symphonic Orchestra (`castanets-rr1.wav`, `castanets-rr2.wav`, CC Sampling Plus 1.0, **Nennung nötig**). Samples `klavier`: VSCO 2 CE Upright Piano (CC0).
+**Spanischer Tanz, Fassung `hafen`** (`spanisch/spanisch-hafen-5-28.mp3`, Takte 5–28 der Bearbeitung, 27 s): Ortsfassung für den Matrosen im Hafen, der Gitarre spielt. Ein einziges gezupftes Soloinstrument, kein anderes: die Strumstick (dreisaitiges Zupfinstrument mit Bünden, fingergezupft) aus der Versilian Community Sample Library (VCSL), Chordophones/Composite Chordophones/Strumstick/Finger, 57 Dateien unverändert aus github.com/sgossner/VCSL (Stand siehe `dl/vcsl/COMMIT`), **CC0 1.0**, Nennung erbeten: „Gitarre (Strumstick): Versilian Community Sample Library (VCSL), Versilian Studios (Sam Gossner), CC0“. Eine echte Gitarre gibt es in VCSL und VSCO nicht. Melodie der Trompetenstimme eine Oktave tiefer (Gitarrenlage) mit sparsamen Basstönen auf der Eins; die Datei beginnt mit dem Thema (die vier Takte Vorspiel der Klavierfassung entfallen). Ersetzt die erste Hafenfassung mit Trompete, Harfe, Cello-Pizzicato, Tamburin und Kastagnetten (`alt-trompete/`, nicht ausgeliefert).
 
-**Chinesischer Tanz, Trepak, Arabischer Tanz:** Fassungen vom 16.12.2026. Chinesischer Tanz (`orchester`, `floete-pizzicato`, `klavier`) am 16.12. nachmittags neu gerendert: Flöte 1 nimmt jetzt die Originaldateien von VSCO 2 CE (vorher bearbeitete Kopie aus „DS Orchestra Complete“, nicht deckungsgleich), im Klavier fehlt die Zone `Player_dyn3_rr1_030.wav` (Korrelation 0,87 mit dem Original). Noten, Tempo und Zeiten unverändert.
+**Spanischer Tanz, Fassung `klavier`** (`spanisch/spanisch-klavier-1-28.mp3`): Klavierfassung für den Ballettsaal (Takte 1–28, vier Takte Vorspiel). Eigene schlichte Bearbeitung nach dem Klavierauszug von S. I. Tanejew, keine Orchesterabschrift. Samples: VSCO 2 CE Upright Piano (CC0).
 
-**Arabischer Tanz, Fassung `klarinette`** (`arabisch/arabisch-klarinette-5-32.mp3`): Ortsfassung für einen Kaffeehausmusiker. Melodie auf der Klarinette (VSCO 2 CE, CC0), darunter leise gezupfte Bratschen und Celli (VSCO 2 CE bzw. Cello Pizzicato, belegt) im Rhythmus der Begleitung und das Tamburin (VSCO 2 CE). Sonst nichts. Gleiche Takte (5–32) und gleiche Struktur in `zeiten.json` wie die übrigen Arabisch-Fassungen.
+**Chinesischer Tanz, Trepak, Arabischer Tanz:** Fassungen vom 16.12.2026. Chinesischer Tanz `orchester` und `klavier` am 16.12. nachmittags neu gerendert: Flöte 1 nimmt jetzt die Originaldateien von VSCO 2 CE (vorher bearbeitete Kopie aus „DS Orchestra Complete“, nicht deckungsgleich), im Klavier fehlt die Zone `Player_dyn3_rr1_030.wav` (Korrelation 0,87 mit dem Original). Noten, Tempo und Zeiten unverändert.
+
+**Chinesischer Tanz, Fassung `floete`** (`chinesisch/chinesisch-floete-2-16.mp3`, Takte 2–16, 30 s; ersetzt `floete-pizzicato` als Ortsfassung der Teestube): nur die Querflöte, eine Stimme, die Flötenstimme des Stücks (VSCO 2 CE, Originaldateien, CC0) mit etwas Raum; kein Pizzicato, kein Fagott, keine Begleitung. Die Datei beginnt mit dem ersten Flötenton (Auftakt in Takt 2). Die Pausen der Flöte (je 7,5 Viertel) bleiben, sie sind kürzer als zwei Takte.
+
+**Arabischer Tanz, Fassung `klarinette`** (`arabisch/arabisch-klarinette-5-32.mp3`, Takte 5–32, 36 s): Ortsfassung für einen Kaffeehausmusiker. Nur die Klarinette (VSCO 2 CE, CC0), eine Stimme: das Klarinettenmotiv der Takte 5–13 und ab Takt 14 die Melodie der ersten Violinen. Keine Streicher, kein Tamburin, kein Bordun. Gleiche Takte und gleiche Struktur in `zeiten.json` wie die übrigen Arabisch-Fassungen.
 
 Quellen je Datei:
 
-- `chinesisch/chinesisch-floete-pizzicato-1-16.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman)); CC0 1.0 (VSCO 2 Community Edition).
 - `chinesisch/chinesisch-klavier-1-16.mp3`: CC0 1.0 (VSCO 2 Community Edition).
 - `chinesisch/chinesisch-orchester-1-16.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman)); CC0 1.0 (VSCO 2 Community Edition).
+- `chinesisch/chinesisch-floete-2-16.mp3`: CC0 1.0 (VSCO 2 Community Edition).
 - `chinesisch/chinesisch-summen-2-16.mp3`: CC BY 4.0 (Summen (Solostimme)).
 - `trepak/trepak-drehorgel-1-48.mp3`: CC0 1.0 (VSCO 2 Community Edition).
 - `trepak/trepak-klavier-1-48.mp3`: CC0 1.0 (VSCO 2 Community Edition).
@@ -788,21 +794,13 @@ Sonatina (CC Sampling Plus 1.0) und VocalSet (CC BY 4.0) verlangen die Nennung; 
 
 **`zeiten.json`** enthält die bisherigen Einträge unverändert und für die neuen Dateien zusätzlich `ereignisse` (Melodie des ganzen Ausschnitts als Töne und Pausen mit Notenwert, Takt, Zählzeit und Zeit), `mittippen` (betonte Zählzeiten mit Zeit) und beim Chinesischen Tanz `spuren` (Fagotte auf eins und zwei, Kontrabass). Zeiten der Töne aus dem Renderer, an der dekodierten MP3 nachgemessen (`klang/berichte/zeiten.txt`); Zeiten der Pausen aus dem Zeitraster.
 
-## 2. Einzeltöne für Akt 3 und 4 (`audio/spiel/`)
-
-67 neue Dateien, mit zusammengeführter `audio/spiel/index.json` (die bisherigen Instrumente unverändert). Mono, 44,1 kHz, auf 440 Hz gestimmt, Einsatz nach höchstens 4 Millisekunden, gleiche Lautheit je Instrumentart. Dateinamen ohne Kreuz (`cis5`, `fis5`).
-
-- `harfe/` (42 Töne g3 bis c7, 363 KB): Strings/Harp KSHarp_* (VSCO 2 CE). CC0 1.0. c#6 bis c7 am 16.12.2026 ergänzt.
-- `celesta/` (25 Töne c5 bis c7, 231 KB): celesta Samples/*-PB.wav (DS, aus stamperadam/Freesound über VPO). CC0 1.0.
-
-Alles in diesem Abschnitt ist CC0 (VSCO 2 Community Edition, Versilian Studios; Celesta von stamperadam); Nennung erbeten, nicht nötig. Das Offline-Paket muss die neuen Ordner unter `audio/spiel` und `audio/stuecke` aufnehmen (`tools/paket.js`, Strang offline).
-
-## 3. Nennungen für `CREDITS` (`data.js`)
+## 2. Nennungen für `CREDITS` (`data.js`)
 
 - VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell), CC0
 - Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman), CC Sampling Plus 1.0, https://creativecommons.org/licenses/sampling+/1.0/ – bearbeitet
 - Summen (Solostimme): VocalSet, J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo (2018), CC BY 4.0, https://zenodo.org/records/1442513 – Einzeltöne ausgeschnitten und bearbeitet
 - Sonatina Symphonic Orchestra, Mattias Westlund (Dateien unverändert aus github.com/peastman/sso), CC Sampling Plus 1.0, https://creativecommons.org/licenses/sampling+/1.0/ – belegt
+- Gitarre (Strumstick): Versilian Community Sample Library (VCSL), Versilian Studios (Sam Gossner), CC0, github.com/sgossner/VCSL
 - Noten: Peter Tschaikowski, „Der Nussknacker“ op. 71 (1892), gemeinfrei; Spanischer Tanz und Schneeflockenwalzer: Bearbeitung nach dem Klavierauszug von S. I. Tanejew (P. Jurgenson, Moskau 1892; IMSLP30803), gemeinfrei.
 
 ## Einzeltöne zum Selberspielen (`audio/spiel/`)
