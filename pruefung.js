@@ -254,10 +254,14 @@ function pruefeOrt(k,o){
         if(ids.has(x.id))fe('rat: Reihe '+x.id+' doppelt');ids.add(x.id);
         if(!(Array.isArray(x.hinweise)&&x.hinweise.length>=1&&x.hinweise.length<=3))m('braucht ein bis drei hinweise');else zl.push(...x.hinweise);
         for(const n of['wenn','nicht','hat','ohne'])if(x[n]!==undefined&&!flaggenListe(x[n]))m(n+' muss eine Liste sein')})}}
-  if(o.nachFund!==undefined){ // Zeilen am Fund, wenn andere Gegenstände schon in der Tasche liegen
+  if(o.nachFund!==undefined){ // Zeilen am Fund, wenn Gegenstände (hat) in der Tasche liegen und die Flaggen (wenn, nicht) passen; setzt Flaggen (zum Beispiel: nur einmal)
     if(o.art!=='gegenstand')fe('nachFund nur bei gegenstand');
-    if(!(Array.isArray(o.nachFund)&&o.nachFund.length&&o.nachFund.every(e=>obj(e)&&Array.isArray(e.hat)&&e.hat.length&&e.hat.every(text)&&Array.isArray(e.lines)&&e.lines.length)))fe('nachFund braucht hat (Gegenstände) und lines');
+    const ok=e=>obj(e)&&Array.isArray(e.lines)&&e.lines.length&&['hat','wenn','nicht','setzt'].every(n=>e[n]===undefined||flaggenListe(e[n]))&&['hat','wenn','nicht'].some(n=>Array.isArray(e[n])&&e[n].length);
+    if(!(Array.isArray(o.nachFund)&&o.nachFund.length&&o.nachFund.every(ok)))fe('nachFund braucht lines und eine Bedingung (hat, wenn oder nicht)');
     else for(const e of o.nachFund)zl.push(...e.lines)}
+  if(o.nimmt!==undefined){ // der Ort behält seinen Gegenstand (mit) beim ersten Benutzen
+    if(typeof o.nimmt!=='boolean')fe('nimmt muss true oder false sein');
+    else if(o.nimmt&&!text(o.mit))fe('nimmt braucht mit (der Gegenstand, der abgegeben wird)')}
   if(o.fuehrt!==undefined){ // wohin ein Ausgang oder eine (verschlossene) Tür führt; jeder Sperrgrund und jede Antwort einer verschlossenen Tür nennt es
     if(!text(o.fuehrt))fe('fuehrt muss ein Text sein (wohin es geht)');
     else{
@@ -285,7 +289,7 @@ function pruefeVerweise(R,K,extra={}){
   const wissen=new Set(orte.flatMap(([,o])=>[...reaktionen(o).map(r=>r.wissen),...knoten(o).map(([,n])=>n.wissen),['wissen','tipp'].includes(lohn(o).art)?lohn(o).id:null,raetselWissen(o)].filter(text))),klaert=new Set(orte.flatMap(([,o])=>liste(o.klaert).filter(text)));
   /* gelernt:<wissen> setzt gelesen() nach einer Reaktion oder einem Knoten mit wissen, geklaert:<wissen> ein Rätsel mit klaert, gehoert:<melodie> ein Hören-Ort,
      setzt eine Antwort im Gespräch, die flagge einer Kombination setzt kombinieren */
-  const gesetzt=new Set(orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text)))); // was eine Antwort im Gespräch setzt (kennt:<melodie> kommt nur von dort)
+  const gesetzt=new Set([...orte.flatMap(([,o])=>antworten(o).flatMap(a=>liste(a.setzt).filter(text))),...orte.flatMap(([,o])=>liste(o.nachFund).filter(obj).flatMap(e=>liste(e.setzt).filter(text)))]); // was eine Antwort im Gespräch setzt (kennt:<melodie> kommt nur von dort)
   const gibt=new Set([...orte.map(([,o])=>o.gibt),...orte.flatMap(([,o])=>antworten(o).map(a=>a.gibt)),...ks.map(c=>c.ergibt)].filter(Boolean)),
     flaggen=new Set([...orte.map(([,o])=>o.flagge).filter(Boolean),...ks.map(c=>c.flagge).filter(text),...gesetzt,...nennt,...[...wissen].map(w=>'gelernt:'+w),...[...klaert].map(w=>'geklaert:'+w),
       ...orte.filter(([,o])=>o.art==='hoeren'&&text(o.melodie)).map(([,o])=>'gehoert:'+o.melodie),
@@ -301,7 +305,7 @@ function pruefeVerweise(R,K,extra={}){
     if(o.art==='ausgang'&&paar(o.ziel)){const[zr,ze]=o.ziel;
       if(!hat(R,zr))f.push(k+': Zielraum fehlt: '+zr);else if(!hat((R[zr]||{}).eingaenge,ze))f.push(k+': Eingang fehlt: '+zr+'.'+ze)}
     if(o.art==='ausgang'&&o.ziel==='karte'&&!extra.karte)f.push(k+': ziel karte, aber keine Karte übergeben');
-    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
+    for(const n of[...liste(o.braucht),...(obj(o.zeige)?[...liste(o.zeige.wenn),...liste(o.zeige.nicht)]:[]),...reaktionen(o).flatMap(r=>[...liste(r.wenn),...liste(r.nicht)]),...antworten(o).flatMap(a=>[...liste(a.braucht),...liste(a.nicht)]),...liste(o.start).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)]),...(obj(o.leitet)?[...liste(o.leitet.wenn),...liste(o.leitet.nicht)]:[]),...(obj(o.rat)?liste(o.rat.reihen).filter(obj).flatMap(x=>[...liste(x.wenn),...liste(x.nicht)]):[]),...liste(o.nachFund).filter(obj).flatMap(e=>[...liste(e.wenn),...liste(e.nicht)])])if(!flaggen.has(n))f.push(k+': unbekannte Flagge '+n);else if(nurVersteck.has(n))f.push(k+': '+'Hauptweg darf nicht vom Versteck abhängen: '+n);
     if(o.klaert!==undefined){
       if(!(Array.isArray(o.klaert)&&o.klaert.every(text)))f.push(k+': klaert muss eine Liste von Texten sein');
       else for(const w of o.klaert)if(!wissen.has(w))f.push(k+': klaert nennt unbekanntes Wissen '+w)}
@@ -522,6 +526,16 @@ function pruefeGegenstaende(G,K){
   for(const id of stuecke)if(!hat(G,id))f.push('Gegenstand '+id+' fehlt');
   return f}
 
+/* Sätze der Hand (HAND_SAETZE): passt (Gegenstand in der Hand passt nicht) und tasche (ein Gegenstand aus der Tasche würde helfen), je eine nichtleere Liste,
+   nur Erzählerin und Pip, mindestens ein Satz der Erzählerin (vor pip_da) */
+function pruefeHand(H){
+  const f=[],fe=m=>f.push('Hand: '+m);
+  if(!(obj(H)&&['passt','tasche'].every(n=>Array.isArray(H[n])&&H[n].length)))return['Hand: passt und tasche müssen nichtleere Listen von Zeilen sein'];
+  for(const n of['passt','tasche']){const zl=Array.from(H[n]);zeilen(zl,fe);
+    for(const z of zl)if(typeof z==='string'&&ZEILE.test(z)&&!/^[EP]\|/.test(z))fe('nur Erzählerin und Pip: '+z);
+    if(!zl.some(z=>typeof z==='string'&&/^E\|\S/.test(z)))fe(n+' braucht einen Satz der Erzählerin (vor pip_da)')}
+  return f}
+
 /* Sätze zum Stadtplan im Innenraum (KARTE_DRINNEN): nichtleere Liste gültiger Zeilen, nur Erzählerin und Pip, mindestens ein Satz der Erzählerin
    (karteDrinnen zeigt Pip erst ab pip_da) */
 function pruefeDrinnen(V){
@@ -555,6 +569,7 @@ function pruefen(R,K,start,extra){
   if(extra.warte!==undefined)f.push(...pruefeWarte(extra.warte));
   if(extra.drinnen!==undefined)f.push(...pruefeDrinnen(extra.drinnen));
   if(extra.gegenstaende!==undefined)f.push(...pruefeGegenstaende(extra.gegenstaende,K));
+  if(extra.hand!==undefined)f.push(...pruefeHand(extra.hand));
   return f}
 
 /* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
@@ -573,6 +588,8 @@ const texteWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(z
 /* Sätze zum Stadtplan im Innenraum (ohne Sprecherkürzel) */
 const texteDrinnen=texteWarte;
 /* Die gesprochenen Sätze der Ansichten von Gegenständen (ohne Sprecherkürzel), in der Reihenfolge der Gegenstände */
+/* Sätze der Hand (ohne Sprecherkürzel) */
+const texteHand=H=>obj(H)?[...texteWarte(H.passt),...texteWarte(H.tasche)]:[];
 const texteGegenstaende=G=>obj(G)?Object.values(G).flatMap(g=>obj(g)&&Array.isArray(g.ansehen)?texteWarte(g.ansehen):[]):[];
 
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
@@ -583,16 +600,19 @@ const texteGegenstaende=G=>obj(G)?Object.values(G).flatMap(g=>obj(g)&&Array.isAr
    gehoert:<melodie> für erstmals bei einem Hören-Ort, nuss:<raum> und instrument:<id> der Verstecke (nur Anzeige und Zähler; das Versteck liest gelernt:<wissen> nur, um das Wissen beim nächsten Antippen noch einmal zu zeigen) und alles, was notizbuch liest (gehoert, kennt, gelernt, wenn und nicht der Katalogfragen).
    Steht eine davon zugleich in einer der Bedingungen oben (zum Beispiel braucht eines Tors), zählt sie dort. Nur eine Abkürzung für den Suchlauf: sie ändert nichts an den Spielregeln, nur daran, welche Zustände er unterscheidet.
    Seit K20 auch leitet (wenn, nicht: Umleitung ins Gespräch vor der Sperre) und kennt:<lösung> eines Rätsels benennen (geloest und benenne lesen es).
-   Keine Lesestelle ist rat (Reihen mit wenn, nicht, hat, ohne): Der Rat ändert nur gesprochene Zeilen und Zähler außerhalb des Zustandsschlüssels, keinen Zug.
+   Seit K23 auch abgelegt:<raum.ort> eines Orts mit nimmt (fehlt liest es). Die Hand (z.hand) zählt nicht zum Zustand: Der Suchlauf übergibt den benutzten
+   Gegenstand selbst (jeder Gegenstand der Tasche, der zum mit eines Orts passt), die Hand wählt ihn in der Ansicht nur aus.
+   Keine Lesestelle sind nachFund (Bedingungen nur für Zeilen) und rat (Reihen mit wenn, nicht, hat, ohne): Der Rat ändert nur gesprochene Zeilen und Zähler außerhalb des Zustandsschlüssels, keinen Zug.
    Keine Lesestelle sind die flagge einer Kombination (kombinieren setzt sie nur) und migriere (liest Flaggen beim Laden eines Spielstands, nie im Suchlauf).
    Wer in welt.js eine neue Stelle einführt, die Flaggen liest, ergänzt sie hier, sonst meldet der Suchlauf falsche Sackgassen oder unlösbare Orte. */
 function wirksameFlaggen(R){
   const s=new Set(),liste=x=>Array.isArray(x)?x:[],nimm=x=>liste(x).forEach(f=>s.add(f));
   for(const r of Object.values(R))for(const e of liste(r.eintritt))if(obj(e)){nimm(e.wenn);nimm(e.nicht)}
-  for(const r of Object.values(R))for(const o of r.orte){
+  for(const[rid,r]of Object.entries(R))for(const o of r.orte){
     nimm(o.braucht);
     if(obj(o.zeige)){nimm(o.zeige.wenn);nimm(o.zeige.nicht)}
     if(obj(o.leitet)){nimm(o.leitet.wenn);nimm(o.leitet.nicht)}
+    if(o.nimmt===true&&o.mit)s.add('abgelegt:'+WELT.key(rid,o.id)); // fehlt liest es: der abgegebene Gegenstand gilt als mit
     if(obj(o.raetsel)&&text(o.raetsel.benennen))s.add('kennt:'+o.raetsel.benennen); // geloest löst ein Rätsel benennen nur mit dem Namen
     for(const x of liste(o.reaktionen))if(obj(x)){nimm(x.wenn);nimm(x.nicht)}
     const mitWissen=liste(o.reaktionen).filter(x=>obj(x)&&x.wissen);
@@ -683,4 +703,4 @@ function loesbar(R,K,start,ziel,opt=50000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,loesbar,wirksameFlaggen,SPIELE};
+module.exports={pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,texteHand,loesbar,wirksameFlaggen,SPIELE};

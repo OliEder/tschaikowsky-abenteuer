@@ -267,13 +267,14 @@ for (const [name, groesse] of Object.entries({ 'iPhone 13 quer': [750, 342], 'iP
       for (const x of m.bilder) { expect(x.left, wann).toBeGreaterThanOrEqual(-.5); expect(x.right, wann).toBeLessThanOrEqual(m.w + .5); expect(x.height, wann).toBeGreaterThanOrEqual(40); }
     };
     // Pult
+    await page.evaluate(() => { W.z.hand = 'notenblatt'; zeichneLeiste(); }); // seit K23 kommt das Blatt mit der Hand aufs Pult
     await page.locator('#spl [data-id="notenpult"] .treffer').click();
     await page.locator('#p .pult').waitFor();
     await pruefe('#p', 'Pult');
     await page.locator('#zurueck').click();
     // Ansicht eines Stücks
     await page.waitForTimeout(450);
-    await page.locator(`#inv [data-g="${k.stuecke[0].gegenstand}"]`).click();
+    await page.locator('#tasche').click(); await page.locator(`.ov2.tasche .ding[data-g="${k.stuecke[0].gegenstand}"]`).click();
     await page.locator('.ov2.ansicht').waitFor();
     await pruefe('.ov2.ansicht', 'Ansicht');
     // Zusammensetzen

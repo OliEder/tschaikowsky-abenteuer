@@ -424,3 +424,22 @@
 .play.welt .hud .fassung{font-size:11px;opacity:.6;white-space:nowrap;margin-left:4px}
 @media (max-width:520px){.play.welt .hud .fassung{display:none}}
 @media (orientation:portrait){.play.welt[data-mode=talk] #p,.play.welt[data-mode=task] #p.gesp{top:calc(var(--szeneh,0px) + 6px);bottom:auto}}
+/* Tasche und Hand (A20) */
+.welt #inv .slot.tasche{position:relative}
+.welt #inv .slot.tasche .zahl{position:absolute;right:-4px;top:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--gold);color:#101a3a;font-size:13px;font-weight:700;line-height:20px;text-align:center}
+.welt #inv .slot.hand{border-style:dashed}
+.welt #inv .slot.hand.voll{border-style:solid;border-color:var(--gold);box-shadow:0 0 0 3px #f2c14e55}
+.welt #inv .slot.tasche.neu{outline:3px solid var(--gold)}
+@media (prefers-reduced-motion:no-preference){.welt #inv .slot.tasche.neu{animation:wackeln .18s ease-in-out 4 alternate}@keyframes wackeln{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}}
+.ov2.tasche .mbox{max-width:760px}
+.ov2.tasche .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.tasche .taschen{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+.ov2.tasche .ding{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:110px;min-height:110px;padding:8px;border-radius:12px;border:2px solid #4a5fae;background:#1b2a63;color:var(--ink);font-size:15px}
+.ov2.tasche .ding.inhand{border-color:var(--gold)}
+.ov2.tasche .ding img{width:64px;height:64px;object-fit:contain}
+.ov2.tasche .dzeichen{font-size:52px;line-height:1}
+.ov2.tasche .dhand{position:absolute;right:6px;top:4px}
+@media (max-height:480px){.ov2.tasche .ding{min-width:88px;min-height:88px}.ov2.tasche .dzeichen{font-size:38px}}
+.welt #handding{filter:drop-shadow(0 0 .4px #000)}
+.welt #fx .flug{pointer-events:none}
+.ov2.notizbuch .buch .wo{font-size:13px;margin:2px 0 0}

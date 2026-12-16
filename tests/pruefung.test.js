@@ -1517,7 +1517,7 @@ for(const[wer,aendere,meldung]of[
  ['Reihe mit unbekanntem Gegenstand',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen[1].hat=['nix']},'b.tsch: rat: unbekannter Gegenstand nix'],
  ['Hinweis ohne Sprecher',R=>{R.b.orte.find(o=>o.id==='tsch').rat.reihen[1].hinweise=['Such.']},'b.tsch: Zeile ohne gültigen Sprecher: Such.'],
  ['leuchtet unbekannt',R=>{R.b.orte.find(o=>o.id==='tsch').knoten.fund.leuchtet=['blitz']},'b.tsch: Knoten fund: leuchtet kennt nur pip, notizbuch und karte'],
- ['nachFund ohne Zeilen',R=>{R.a.orte[0].nachFund=[{hat:['stein'],lines:[]}]},'a.dose: nachFund braucht hat (Gegenstände) und lines'],
+ ['nachFund ohne Zeilen',R=>{R.a.orte[0].nachFund=[{hat:['stein'],lines:[]}]},'a.dose: nachFund braucht lines und eine Bedingung (hat, wenn oder nicht)'],
  ['nachFund an einem Ausgang',R=>{R.a.orte[1].nachFund=[{hat:['stein'],lines:['P|x']}]},'a.tuer: nachFund nur bei gegenstand'],
  ['nachFund mit unbekanntem Gegenstand',R=>{R.a.orte[0].nachFund=[{hat:['nix'],lines:['P|x']}]},'a.dose: nachFund: unbekannter Gegenstand nix'],
 ])test('prüfen: '+wer,()=>{const R=ratW();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katPult()}),meldung)});
@@ -1525,4 +1525,25 @@ test('prüfen: ein Instrument darf einen Klang unter audio/instr/ haben',()=>{
   const k={melodien:{},wissen:{},fragen:[]};k.instrumente={triangel:{name:'Triangel',familie:'Schlagwerk',bild:'img/instrumente/triangel.webp',text:'Ting.',klang:'audio/instr/triangel.mp3'}};
   assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{katalog:k}),[]);
   k.instrumente.triangel.klang='audio/nk/x.mp3';hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{katalog:k}),'Katalog: Instrument triangel: klang muss unter audio/instr/ liegen und auf .mp3 enden');
+});
+
+/* ---- K23: nimmt, Vorrat der Hand-Sätze, nachFund mit Flaggen ---- */
+test('prüfen: nimmt an einem Ort mit mit ist gültig, die Hand-Sätze werden geprüft',()=>{
+  const R=welt();R.a.orte[1].nimmt=true;
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{hand:{passt:['E|Passt nicht.'],tasche:['E|Tasche!']}}),[]);
+  assert.deepEqual(PRUEFUNG.texteHand({passt:['E|Passt nicht.','P|Nö.'],tasche:['E|Tasche!']}),['Passt nicht.','Nö.','Tasche!']);
+});
+for(const[wer,aendere,E,meldung]of[
+ ['nimmt ohne mit',R=>{R.a.orte[0].nimmt=true},{},'a.dose: nimmt braucht mit (der Gegenstand, der abgegeben wird)'],
+ ['nimmt als Text',R=>{R.a.orte[1].nimmt='ja'},{},'a.tuer: nimmt muss true oder false sein'],
+ ['Hand-Sätze ohne passt',R=>{},{hand:{tasche:['E|T.']}},'Hand: passt und tasche müssen nichtleere Listen von Zeilen sein'],
+ ['Hand-Sätze nur von Pip',R=>{},{hand:{passt:['P|Nö.'],tasche:['E|T.']}},'Hand: passt braucht einen Satz der Erzählerin (vor pip_da)'],
+ ['Hand-Satz von Tschaikowski',R=>{},{hand:{passt:['E|Nö.','T|Nein.'],tasche:['E|T.']}},'Hand: nur Erzählerin und Pip: T|Nein.'],
+ ['nachFund ohne Bedingung',R=>{R.a.orte[0].nachFund=[{lines:['P|x']}]},{},'a.dose: nachFund braucht lines und eine Bedingung (hat, wenn oder nicht)'],
+ ['nachFund mit unbekannter Flagge',R=>{R.a.orte[0].nachFund=[{wenn:['nirgends'],lines:['P|x']}]},{},'a.dose: unbekannte Flagge nirgends'],
+])test('prüfen: '+wer,()=>{const R=welt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START,E),meldung)});
+test('wirksameFlaggen: abgelegt:<ort> eines Orts mit nimmt zählt; Suchlauf: ohne abgegebenen Schlüssel bleibt die Welt lösbar',()=>{
+  const R=welt();R.a.orte[1].nimmt=true;
+  assert.ok(PRUEFUNG.wirksameFlaggen(R).has('abgelegt:a.tuer'));
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ziel);assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
 });
