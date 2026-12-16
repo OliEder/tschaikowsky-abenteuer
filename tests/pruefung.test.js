@@ -1847,3 +1847,11 @@ test('prüfen: bilder eines Raums sind Zeilen mit Bild unter img/szenen/ und bek
   R.b.bilder=[{wenn:['gibtsnicht'],bild:'img/szenen/b.jpg'}];hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder Nr. 1: unbekannte Flagge gibtsnicht');
   R.b.bilder='x';hat(PRUEFUNG.pruefen(R,KOMBI,START),'b: bilder muss eine Liste sein');
 });
+
+/* ---- K30b: vorläufige Melodie ohne Noten ---- */
+test('prüfen: eine vorläufige Melodie (vorlaeufig:true) braucht nur Namen und Fundort; Noten, Takt und Klänge kommen später',()=>{
+  const k=katOk();k.melodien.schnee={name:'Schneeflockenwalzer',fundort:'aus der Werkstatt',vorlaeufig:true,ohneBlatt:true,aehnlich:[]};
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[]);
+  k.melodien.schnee.vorlaeufig='ja';hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: vorlaeufig muss true sein oder fehlen');
+  k.melodien.schnee.vorlaeufig=true;k.melodien.schnee.ohneBlatt=1;hat(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),'Katalog: Melodie schnee: ohneBlatt muss true sein oder fehlen');
+});

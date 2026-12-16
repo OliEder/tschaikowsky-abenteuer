@@ -1,5 +1,5 @@
 /* Raum-Tests: Grundlagen und Akt 1 bis K18 (aufgeteilt in K29, damit node --test die Dateien parallel ausführt; gemeinsame Hilfen in tests/raeume-hilfen.js) */
-const{test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
+const{MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
 
 test('Struktur der Räume, der Karte und des Katalogs ist in Ordnung',()=>{
   assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,extra),[]);
@@ -15,13 +15,13 @@ test('Der Ausschnitt ist lösbar, ohne Sackgasse, jeder Ort erreichbar, alle Rä
 });
 
 test('Die kennt:-Antworten sind im Suchlauf erreichbar, jede Melodie lässt sich benennen',()=>{
-  const ids=Object.keys(KATALOG.melodien);
+  const ids=Object.keys(MELODIEN);
   assert.equal(irgendwo(z=>ids.every(id=>z.flaggen['kennt:'+id]===true)),true,'nicht alle kennt:-Flaggen erreichbar'); // alle Namen lassen sich im selben Spiel nennen
 });
 
 test('Zu jeder Melodie gibt es genau einen Hören-Ort, der sie spielt und ihren Namen nennt (gehoert und kennt)',()=>{
   const hoeren=alleOrte().filter(([,o])=>o.art==='hoeren');
-  for(const id of Object.keys(KATALOG.melodien)){
+  for(const id of Object.keys(MELODIEN)){
     const h=hoeren.filter(([,o])=>o.melodie===id);
     assert.equal(h.length,1,'Hören-Orte für '+id);assert.equal(h[0][1].nennt,true,id);
   }
@@ -43,7 +43,7 @@ test('Katalog-Ids sind nicht numerisch (die Reihenfolge der Schlüssel bliebe so
 
 test('Bilder, Ausschnitte und Figuren existieren',()=>{
   for(const r of Object.values(RAEUME))da(r.bild);
-  for(const m of Object.values(KATALOG.melodien))da('audio/'+m.ausschnitt+'.mp3');
+  for(const m of Object.values(MELODIEN))da('audio/'+m.ausschnitt+'.mp3');
   for(const f of['pip','tsch','erz','koenig','buch','drehorgel'])da('img/fig/'+f+'.webp');
   for(const[,o]of alleOrte())if(o.figur)da('img/fig/'+o.figur+'.webp');
   da('img/karte.jpg');
@@ -51,13 +51,13 @@ test('Bilder, Ausschnitte und Figuren existieren',()=>{
 
 test('Die Räume zeigen die neuen Bilder unter img/szenen',()=>{
   const bild={markt:'markt',buero:'buero',arbeitszimmer:'arbeitszimmer',buchladen:'buchladen',theater_aussen:'aussen-theater',buchladen_aussen:'aussen-buchladen',foyer:'foyer',
-    probensaal:'probensaal',suesswaren_aussen:'aussen-suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'aussen-buehnenbau',buehnenbau:'buehnenbau'};
+    ballettsaal:'ballettsaal',zuschauerraum:'zuschauerraum',orchestergraben:'orchestergraben',suesswaren_aussen:'aussen-suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'aussen-buehnenbau',buehnenbau:'buehnenbau'};
   assert.deepEqual(Object.keys(RAEUME).sort(),Object.keys(bild).sort());
   for(const[rid,n]of Object.entries(bild))assert.equal(RAEUME[rid].bild,'img/szenen/'+n+'.jpg');
 });
 
 test('Summen- und Ausschnitt-Dateien existieren und kommen aus der Klangwerkstatt (audio/stuecke)',()=>{
-  for(const[id,m]of Object.entries(KATALOG.melodien)){
+  for(const[id,m]of Object.entries(MELODIEN)){
     da('audio/'+m.summen+'.mp3');da('audio/'+m.ausschnitt+'.mp3');
     if(m.gehoertAls)assert.equal('audio/'+m.ausschnitt+'.mp3',m.klang[m.gehoertAls],id+': der Ausschnitt ist die gehörte Fassung (K26)');
     else assert.ok(Object.values(m.klang).includes('audio/'+m.ausschnitt+'.mp3'),id+': der Ausschnitt ist eine Fassung aus klang (nur bei Proben gehört)');
@@ -137,7 +137,7 @@ test('Die Lösung des Zahlenschlosses steht im Kalender und im Wissen dazu',()=>
 });
 
 test('Die Anfänge der drei Melodien (erste drei Töne) sind paarweise verschieden',()=>{
-  const anfang=Object.values(KATALOG.melodien).map(m=>m.noten.slice(0,3).map(n=>n[0]).join(' '));
+  const anfang=Object.values(MELODIEN).map(m=>m.noten.slice(0,3).map(n=>n[0]).join(' '));
   assert.equal(new Set(anfang).size,anfang.length,'gleiche Anfänge: '+anfang.join(' | '));
 });
 
@@ -274,8 +274,8 @@ test('Das Foyer verteilt: Eingangstür nach draußen, Tür ins Büro, Türen zu 
   assert.deepEqual(ort('foyer','eingangstuer').ziel,['theater_aussen','tuer']);
   assert.equal(ort('foyer','eingangstuer').darstellung,'tuer');
   assert.deepEqual(ort('foyer','buerotuer').ziel,['buero','strasse']);
-  assert.deepEqual(Object.keys(f.eingaenge).sort(),['buero','eingang','probensaal']);
-  for(const id of['buehne','zuschauerraum']){
+  assert.deepEqual(Object.keys(f.eingaenge).sort(),['ballettsaal','buero','eingang','zuschauerraum']);
+  for(const id of['buehne']){
     const o=ort('foyer',id);
     assert.equal(o.art,'ansehen',id+' ist noch kein Ausgang');
     assert.ok(o.reaktionen.some(r=>r.wissen),id+' ohne Wissensstück');
@@ -304,7 +304,7 @@ test('Jeder Raum hat genau einen versteckten Nussknacker, die Belohnungen sind g
     assert.equal(v[0].cap,'Versteckter Nussknacker');
     assert.equal(v[0].id,'nuss');
   }
-  const soll={foyer:['instrument','triangel'],markt:['wissen'],theater_aussen:['tipp'],buero:['wissen'],arbeitszimmer:['tipp'],buchladen_aussen:['instrument','tamburin'],buchladen:['wissen'],probensaal:['instrument','kleinetrommel'],suesswaren_aussen:['wissen'],suesswaren:['tipp'],buehnenbau_aussen:['wissen'],buehnenbau:['wissen']};
+  const soll={foyer:['instrument','triangel'],markt:['wissen'],theater_aussen:['tipp'],buero:['wissen'],arbeitszimmer:['tipp'],buchladen_aussen:['instrument','tamburin'],buchladen:['wissen'],ballettsaal:['wissen'],zuschauerraum:['wissen'],orchestergraben:['instrument','kleinetrommel'],suesswaren_aussen:['wissen'],suesswaren:['tipp'],buehnenbau_aussen:['wissen'],buehnenbau:['wissen']};
   assert.deepEqual(Object.keys(soll).sort(),Object.keys(RAEUME).sort());
   for(const[rid,[art,id]]of Object.entries(soll)){
     const l=ort(rid,'nuss').lohn;
@@ -313,9 +313,9 @@ test('Jeder Raum hat genau einen versteckten Nussknacker, die Belohnungen sind g
   }
 });
 
-test('Die Zahl der Nussknacker ist 12 (sieben in Akt 1, fünf in Akt 2), alle lassen sich in einem Spiel finden, und der Zähler stimmt',()=>{
+test('Die Zahl der Nussknacker ist 14 (sieben in Akt 1, sieben in Akt 2), alle lassen sich in einem Spiel finden, und der Zähler stimmt',()=>{
   const z=WELT.neu(RAEUME,START);z.flaggen.pip_da=true; // im Foyer ist der Nussknacker erst nach der Anfangsszene sichtbar
-  assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:0,gesamt:12});
+  assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:0,gesamt:14});
   let n=0;
   for(const rid of Object.keys(RAEUME)){
     z.raum=rid;
@@ -325,10 +325,10 @@ test('Die Zahl der Nussknacker ist 12 (sieben in Akt 1, fünf in Akt 2), alle la
     assert.equal(WELT.nussknacker(z,RAEUME).gefunden,++n);
     assert.equal(WELT.ausloesen(z,RAEUME,'nuss').wiederholt,true,rid+': zweites Antippen');
   }
-  assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:12,gesamt:12});
+  assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:14,gesamt:14});
   const nb=WELT.notizbuch(z,KATALOG,RAEUME);
   assert.deepEqual(nb.instrumente.map(i=>i.id),['triangel','tamburin','kleinetrommel'],'die Verstecke schenken nur Schlagwerk; das Klavier bleibt an seinem Ort');
-  assert.deepEqual(nb.nussknacker,{gefunden:12,gesamt:12});
+  assert.deepEqual(nb.nussknacker,{gefunden:14,gesamt:14});
   assert.equal(nb.gelernt.filter(w=>w.tipp).length,3);
 });
 
@@ -403,7 +403,7 @@ test('Das Spiel beginnt im Foyer; beim Betreten löst die Ansicht die Anfangssze
   assert.equal(WELT.eintritt(z,RAEUME),null,'die Szene läuft nur einmal');
   assert.equal(WELT.sichtbar(z,a),false,'Tschaikowski ist danach fort');
   assert.equal(WELT.ausloesen(z,RAEUME,'tsch_anfang').art,'unsichtbar');
-  for(const rid of Object.keys(RAEUME))if(rid!=='foyer'&&rid!=='probensaal'){const y=WELT.neu(RAEUME,START);y.raum=rid;assert.equal(WELT.eintritt(y,RAEUME),null,rid)}
+  for(const rid of Object.keys(RAEUME))if(rid!=='foyer'&&rid!=='orchestergraben'){const y=WELT.neu(RAEUME,START);y.raum=rid;assert.equal(WELT.eintritt(y,RAEUME),null,rid)}
 });
 
 test('Die Anfangsszene ist in einem Durchlauf beendbar und setzt alle Flaggen samt Stadtplan; Pip ist erst dabei, wenn alles andere gesetzt ist',()=>{
@@ -443,7 +443,7 @@ test('Aus dem Foyer kommt man erst nach der Anfangsszene; vorher sind die übrig
 
 test('Figuren im Raum: Tschaikowski im Foyer und im Arbeitszimmer, Buchhändler, Drehorgelspieler; die Drehorgel bleibt der Hören-Ort',()=>{
   const soll={'foyer.tsch_anfang':'tsch','arbeitszimmer.tsch':'tsch','buchladen.buchhaendler':'buch','markt.spieler':'drehorgel',
-    'probensaal.dirigent_auftakt':'dirigent','probensaal.dirigent':'dirigent','probensaal.warja':'warja','probensaal.kolja':'kolja','probensaal.sonja':'sonja',
+    'orchestergraben.dirigent_auftakt':'dirigent','orchestergraben.dirigent':'dirigent','ballettsaal.warja':'warja','ballettsaal.kolja':'kolja','ballettsaal.sonja':'sonja',
     'suesswaren.haendlerin':'haendlerin','buehnenbau.buehnenbauer':'buehnenbauer'};
   const ist=Object.fromEntries(alleOrte().filter(([,o])=>o.figur).map(([rid,o])=>[rid+'.'+o.id,o.figur]));
   assert.deepEqual(ist,soll);
@@ -664,7 +664,7 @@ test('Alte Spielstände (vor der Anfangsszene, ohne Stadtplan) kommen nach migri
   const raus=z=>{ // Breitensuche über Ausgänge ohne Gegenstand: öffnet sich irgendwo der Stadtplan?
     const warte=[z],gesehen=new Set();
     while(warte.length){const c=warte.shift();if(gesehen.has(c.raum))continue;gesehen.add(c.raum);
-      if(c.raum!=='probensaal')assert.equal(WELT.eintritt(c,RAEUME),null,c.raum+': die Anfangsszene startet nicht noch einmal');
+      if(c.raum!=='orchestergraben')assert.equal(WELT.eintritt(c,RAEUME),null,c.raum+': die Anfangsszene startet nicht noch einmal');
       for(const o of RAEUME[c.raum].orte)if(o.art==='ausgang'&&!o.mit){const d=WELT.klon(c),r=WELT.ausloesen(d,RAEUME,o.id);
         if(r.art==='karte')return true;if(r.art==='ausgang')warte.push(d)}}
     return false};

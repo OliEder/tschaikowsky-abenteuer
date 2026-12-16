@@ -471,7 +471,7 @@ function pruefeVerweise(R,K,extra={}){
     const i=hat(instr,o.spielbar)&&obj(instr[o.spielbar])?instr[o.spielbar]:null;
     if(!i||i.art!=='melodie')f.push(k+': spielbar '+o.spielbar+' ist kein Melodieinstrument im Katalog');
     if(obj(o.spielsaetze)&&obj(KAT.melodien)){
-      for(const m of Object.keys(KAT.melodien))if(!hat(o.spielsaetze,m))f.push(k+': spielsaetze: Satz fehlt für '+m);
+      for(const[m,x]of Object.entries(KAT.melodien))if(!(obj(x)&&x.vorlaeufig===true)&&!hat(o.spielsaetze,m))f.push(k+': spielsaetze: Satz fehlt für '+m); // eine vorläufige Melodie hat noch keine Noten
       for(const m of Object.keys(o.spielsaetze))if(!hat(KAT.melodien,m))f.push(k+': spielsaetze: unbekannte Melodie '+m)}}
   for(const[id,i]of Object.entries(instr))if(obj(i)&&text(i.ort)){ // ein Instrument mit ort steht dort und wird nicht gefunden
     const[r,oid]=i.ort.split('.'),o=hat(R,r)&&obj(R[r])&&Array.isArray(R[r].orte)?R[r].orte.find(x=>obj(x)&&x.id===oid):null;
@@ -597,6 +597,12 @@ function pruefeKatalog(KAT){
   for(const[id,m]of Object.entries(KAT.melodien)){
     const fe=t=>f.push('Katalog: Melodie '+id+': '+t);
     if(!obj(m)){fe('kein Objekt');continue}
+    if(m.vorlaeufig!==undefined&&m.vorlaeufig!==true)fe('vorlaeufig muss true sein oder fehlen');
+    if(m.ohneBlatt!==undefined&&m.ohneBlatt!==true)fe('ohneBlatt muss true sein oder fehlen'); // eine Melodie nur als Stimmung, ohne Notenblatt
+    if(m.vorlaeufig===true){ // Noten und Klänge kommen später (Klangwerkstatt): nur Name, Fundort und aehnlich
+      for(const n of['name','fundort'])if(!text(m[n]))fe(n+' fehlt');
+      if(!Array.isArray(m.aehnlich))fe('aehnlich muss eine Liste sein');
+      continue}
     for(const n of['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt');
     const t=typeof m.takt==='string'?m.takt.match(TAKT):null;
     if(!t)fe('takt muss wie 4/4 aussehen (Nenner 2, 4 oder 8)');

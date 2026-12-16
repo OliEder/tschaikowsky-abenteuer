@@ -86,7 +86,7 @@ const WELT=(()=>{
   const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
   const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
   const TUER={ort:'buero.tuer',gegenstand:'schluessel'};
-  const UEBERGANG={ort:'foyer.probensaal',flagge:'akt1_ende',drinnen:'gehoert:ouverture'}; // K28: die Rundbogentür ist der Übergang in Akt 2 (vorher ein Ansehen-Ort) // der Schlüssel bleibt seit K23 in der Tür (nimmt)
+  const UEBERGANG={ort:'foyer.zuschauerraum',flagge:'akt1_ende',drinnen:'gehoert:ouverture',alt:'foyer.probensaal'}; // K30: die blau-goldene Tür ist der Übergang in Akt 2 (vorher ein Ansehen-Ort; in K28 die Rundbogentür) // der Schlüssel bleibt seit K23 in der Tür (nimmt)
   const BLATT1={gegenstand:'notenblatt',ganz:'blatt_ganz',gespielt:'klavier_gespielt',gezeigt:'tsch_blatt1',benannt:'blatt1_benannt',blatt:'b1',pult:'arbeitszimmer.notenpult',melodie:'walzer'}; // erstes Blatt: Kombination, Klavier (alt), Anlaufstelle und Pult (migriere)
   const key=(raum,id)=>raum+'.'+id;
   const einfach=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
@@ -581,8 +581,10 @@ const WELT=(()=>{
         der Stand käme nie mehr ins Büro. Er bekommt zehn_uhr.
      3. Das ganze Notenblatt ohne blatt_ganz oder klavier_gespielt ohne tsch_blatt1 stammt aus der Zeit vor der Anlaufstelle (heute setzt die Kombination
         blatt_ganz, und das Klavier braucht tsch_blatt1). Der Stand bekommt beides, das Klavier ist offen. Wer heute das Blatt hat, zeigt es erst Tschaikowski.
-     4. Seit K28 ist die Rundbogentür im Foyer ein Ausgang, der beim ersten Durchgehen den Abschluss von Akt 1 zeigt (erledigt noch nicht gesetzt). Ein Stand, der die
-        Tür als Ansehen-Ort schon angetippt hat (erledigt) und noch nie im Probensaal war (ohne gehoert:ouverture), bekommt den Übergang wieder.
+     4. Seit K30 ist die blau-goldene Tür im Foyer der Übergang in Akt 2 (in K28 die Rundbogentür), ein Ausgang, der beim ersten Durchgehen den Abschluss von Akt 1
+        zeigt (erledigt noch nicht gesetzt). Ein Stand, der eine der beiden Türen schon angetippt hat (erledigt) und noch nie im Orchestergraben war (ohne
+        gehoert:ouverture), bekommt den Übergang wieder.
+     5. K30: Den Probensaal gibt es nicht mehr (Ballettsaal, Zuschauerraum, Orchestergraben); Dev-Stände aus K28 werden umgehängt (Raum, Platz, erledigt, nuss).
      Was die Anfangsszene setzt und lehrt, prüft tests/raeume.test.js gegen ANFANG, ebenso TOR, BLATT1 und UEBERGANG gegen den Inhalt. */
   function migriere(z){
     if(!einfach(z))return z;
@@ -604,7 +606,12 @@ const WELT=(()=>{
       m.erledigt={...erledigt,[BLATT1.pult]:true}}
     if(f[BLATT1.benannt]){f['abgelegt:'+BLATT1.pult]=true;m.tasche=m.tasche.filter(g=>g!==BLATT1.gegenstand)} // K23: das Blatt liegt auf dem Pult
     if((einfach(m.erledigt)?m.erledigt:{})[TUER.ort]===true){f['abgelegt:'+TUER.ort]=true;m.tasche=m.tasche.filter(g=>g!==TUER.gegenstand)}
-    if(einfach(m.erledigt)&&m.erledigt[UEBERGANG.ort]===true&&!f[UEBERGANG.drinnen]){const e={...m.erledigt};delete e[UEBERGANG.ort];m.erledigt=e}
+    if(einfach(m.erledigt)&&!f[UEBERGANG.drinnen]&&(m.erledigt[UEBERGANG.ort]===true||m.erledigt[UEBERGANG.alt]===true)){const e={...m.erledigt};delete e[UEBERGANG.ort];delete e[UEBERGANG.alt];m.erledigt=e}
+    if(m.raum==='probensaal'||(einfach(m.erledigt)&&Object.keys(m.erledigt).some(k=>k.startsWith('probensaal.')))){ // K30: der Probensaal aus Dev-Ständen von K28 ist geteilt
+      const wohin=id=>['orchester','floeten','dirigent_auftakt','dirigent','pult'].includes(id)?'orchestergraben':id==='probe2'?'zuschauerraum':'ballettsaal';
+      if(einfach(m.erledigt)){const e={};for(const[k,v]of Object.entries(m.erledigt)){const t=k.startsWith('probensaal.')?wohin(k.slice(11))+'.'+k.slice(11):k==='foyer.probensaal'?null:k;if(t)e[t]=v}m.erledigt=e}
+      if(f['nuss:probensaal']){delete f['nuss:probensaal'];f['nuss:orchestergraben']=true}
+      if(m.raum==='probensaal'){m.raum=f.auftrag2?'ballettsaal':'orchestergraben';m.pos=f.auftrag2?[46,92]:[24,93]}} // die Eingänge tuer und treppe
     handPruefen(m);if(m.hand===undefined)m.hand=null;
     return m}
 

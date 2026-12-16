@@ -1,6 +1,6 @@
 # Strang kern
 
-Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K29 sind erledigt (K29: Auflagen aus der Prüfung von K19 bis K28); Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K29 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
+Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K30 sind erledigt (K29: Auflagen der Prüfung; K30: Ballettsaal, Zuschauerraum und Orchestergraben, Musik zu den Kulissen); Akt 1 (Blatt 1 und 2) und Akt 2 (Blatt 3 und 4) sind als Entwurf vollständig, Akt 2 ist noch nicht freigegeben (`AKTE`). K1 bis K4 (Prototyp 1) und K5 bis K12d (Prototyp 2) sind in `main`, K14 bis K30 liegen auf `strang/kern` und warten auf die Zusammenführung (Integration Z, siehe „Wünsche“). Entwurf: `docs/superpowers/specs/2026-12-14-spielwelt-ueberarbeitung-design.md` und `docs/superpowers/specs/2026-12-15-akt1-ablauf-und-dramaturgie.md`. Pläne: `docs/superpowers/plans/2026-12-14-ueberarbeitung-02-kern.md` (K7 bis K13) und `docs/superpowers/plans/2026-12-15-foyer-und-nussknacker.md` (K14, K15). Meine Dateien: Tabelle in `AGENTS.md`.
 
 `npm test` (Stand K29): alle Tests grün, kein `todo`, Laufzeit etwa 19 Sekunden (die Raum-Tests laufen in drei Dateien parallel). Die Bildkarten liegen seit K25 im Projekt, die Klänge der Klangwerkstatt seit K22a. Suchlauf mit Ziel Akt 2 (vier Blätter): 8438 Zustände (K28: 10430; seit K29 sind Laden und Werkstatt bis zum Auftrag gesperrt).
 
@@ -43,6 +43,13 @@ Stand (2026-12-16): Aufgaben K1 bis K16e und K18 bis K29 sind erledigt (K29: Auf
   Laden und Werkstatt sind in Akt 1 zu (mit Auskunft). Auftakt: `eintritt` löst die Probe der Streicher aus (Hören-Ort `orchester` mit `probe`, nennt die Ouvertüre),
   danach den geführten Dirigenten (`dirigent_auftakt`: Auftrag `auftrag2`, Wissen `beschreiben` und `ouverture`). Kinder Warja, Kolja, Sonja; fünf neue Nussknacker.
   Katalog: Ouvertüre (Vorschlag der Klangwerkstatt, 8 Takte, 25 Noten, B-Dur mit `bb`/`eb`), Fassung `streicher`, kleine Trommel; Flöte jetzt `lage:0`, `umfang:['c4','c7']`.
+- **K30** Entscheidung des Auftraggebers: Der Probensaal ist geteilt in **Ballettsaal** (Rundbogentür, öffnet mit `auftrag2`; Kinder, Bank, Klavier,
+  Nussknacker mit Wissen `kolophonium`), **Zuschauerraum** (blau-goldene Tür, Übergang mit `akt_ende:1`; Probe mit Bühnenbild `probe2` auf der Bühne, Nussknacker `raenge`)
+  und **Orchestergraben** (Treppe aus dem Zuschauerraum; Probe der Streicher, Dirigent mit Auftrag, Dirigentenpult, Probe der Flöten, Pauken, Bühnenkante mit
+  `orchestergraben`, Nussknacker mit der kleinen Trommel). Bild je Zustand (`bilder` am Raum, `WELT.raumBild`): Graben mit Musikern während der Proben, Zuschauerraum mit
+  offenem Vorhang, solange die Kulissen stehen und Akt 2 läuft. `migriere` hängt Dev-Stände aus K28 um. Kulissen-Musik: Wald Schneeflockenwalzer (neue Melodie
+  `schneeflocken`, `vorlaeufig:true`, `ohneBlatt:true`, Noten von der Klangwerkstatt offen), Schloss Zuckerfee, Festsaal Rohrflöten „tänzerisch und leicht“,
+  Blumengarten Blumenwalzer.
 - **K29** Auflagen der Prüfung: Freigabe-Schnitt (Stationen Süßwaren und Bühnenbau mit `braucht:['auftrag2']` und `sperrgrund`, Ladentür und Werkstatttor ebenso),
   Pips Weg-Hinweis (`weiter` je Raum, `WELT.hinweis` nie leer), Sachtests statt Zustandszahl, Raum-Tests in drei Dateien mit `raeume-hilfen.js`, `loesbar` mit
   `alle:true` und Spielstand als Start, Belege K28 nachgetragen, `AKTE` mit `titel` und `ausblick`, `BLAETTER_GESAMT`, kleine Korrekturen (Kontrabass, Kommentar).
@@ -129,6 +136,13 @@ Notenstücke von Blatt 3 und 4 (Leiste). (4) Kinderfiguren Warja, Kolja, Sonja u
 - Bildausschnitt (K19d): Es gilt die Abbildung der Ansicht (`slice`, x = (Pixel − 640)/7,14 + 80). Alle Lagen in `raeume.js` sind darauf umgerechnet. Geänderte Eingänge:
   Markt `start` 60 → 58; Büro `strasse` 100 → 102, `tuer` 112 → 116; Arbeitszimmer `tuer` 40 → 35; Buchladen `tuer` 28 → 22; Foyer `eingang` 24 → 17, `buero` 96 → 98;
   vor dem Theater `strasse` 20 → 13, `tuer` 117 → 121; vor dem Buchladen `strasse` 136 → 143, `tuer` 101 → 104 (y jeweils gleich). Die Wege enden jetzt bei 8 bis 20 und 144 bis 152.
+
+**K30, für die Ansicht:**
+- Raumbild: `WELT.raumBild(z,RAEUME,raum)` statt `RAEUME[raum].bild` (erste passende Zeile aus `bilder`, sonst `bild`); nach jeder Handlung neu fragen, denn eine Probe
+  beginnt oder endet mit einer Flagge. Orchestergraben: `orchestergraben-probe.jpg` während der Proben (bis `auftrag2`; mit `buehnenbild_steht` bis `blatt4_benannt`),
+  Zuschauerraum: `zuschauerraum-probe.jpg` mit `buehnenbild_steht` bis `akt2_ende`.
+- Übergang in Akt 2 jetzt an der blau-goldenen Tür (`foyer.zuschauerraum`, `akt_ende:1`); die Rundbogentür `foyer.ballettsaal` öffnet mit `auftrag2`.
+- Eine Melodie mit `vorlaeufig:true` (Schneeflockenwalzer) hat noch keine Noten und Klänge: ein `vorspiel` damit spielt die Ansicht erst, wenn die Noten da sind.
 
 **K29, für die Ansicht:**
 - Pips Hilfe: `WELT.hinweis(z,RAEUME,KOMBI,Math.random,PIP_WARTE,KARTE)`, neues sechstes Argument `KARTE` (optional; ohne sie gilt jeder Raum mit Kartenausgang als
