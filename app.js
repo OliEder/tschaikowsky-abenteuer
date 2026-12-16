@@ -119,7 +119,8 @@ function neuKarte(){
   if(ERSTBESUCH){P.vneu=n.version;ERSTBESUCH=false;save();return}
   const k=document.createElement('div');k.className='card';k.id='neukarte';
   setHTML(k,`<b>Neu in Version ${esc(n.version)}</b><ul>${(n.neu&&n.neu.length?n.neu:n.besser||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" id="neuok">Verstanden</button> <button class="btn alt" id="neualles">Alles ansehen</button>`);
-  app().prepend(k);
+  /* unter die Karte des neuen Abenteuers, nicht davor: Der Start-Knopf bleibt auch auf kleinen Bildschirmen oben im Bild */
+  const start=$('#weltgo'),anker=start&&start.closest('.card');if(anker)anker.after(k);else app().prepend(k);
   const weg=()=>{P.vneu=n.version;save()};
   $('#neuok').onclick=()=>{weg();k.remove()};
   $('#neualles').onclick=()=>{weg();view='info';draw()}}
