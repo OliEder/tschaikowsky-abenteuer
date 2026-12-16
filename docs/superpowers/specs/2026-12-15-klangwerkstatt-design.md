@@ -33,3 +33,9 @@ Jedes Stück erst mit der Partitur (IMSLP) abgleichen, unsichere Takte kennzeich
 
 ## Dateien und Zuständigkeit
 Neuer Strang `klang` (Werkzeuge und Notentexte): `klang/**` (Notentexte, Profile, Skripte), `tests/klang.test.js`; die gerenderten Dateien liegen in `audio/stuecke/**` (Strang `medien`). `AGENTS.md` wird mit der Integration ergänzt.
+
+## Entscheidungen vom 16.12.2026
+- **Die jetzigen Fassungen bleiben.** Die dunkleren Varianten von Marsch und Zuckerfee, die Drehorgel mit Pfeifenorgel und andere Summen-Varianten werden nicht weiterverfolgt.
+- **Schneeflockenwalzer:** kommt als Stimmung (der Bühnenbauer zupft ihn zum verschneiten Wald) und als Hintergrundmusik ins Spiel, ohne Notenblatt. Vorlage ist die vollständige Partitur des Balletts.
+- **Spanischer Tanz:** schlichte Ortsfassung für den Hafen, wird fertiggestellt.
+- **Jedes Stück lässt sich beenden:** Wo ein Stück oder eine Fassung spielt (Hören-Ort, Probe, Summen, Vorspiel, eigenes Spiel), gibt es einen deutlichen Knopf „Stopp“ und die Taste Esc.
