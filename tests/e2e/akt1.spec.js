@@ -5740,12 +5740,13 @@ test.describe('Akt 2: Räume und Übergang (A24a)', () => {
   }
   const bild = page => page.locator('#sc image.raumbild:not(.weg)');
 
-  test('Übergang: mit ?akt=2 führt die Tür mit akt_ende nach Übergang und Abschluss in Akt 2; ohne bleibt das Kind im Raum (Ausschnitt)', async ({ page }) => {
+  test('Übergang: die Tür mit akt_ende führt nach Übergang und Abschluss in Akt 2, wenn Akt 2 freigegeben ist (Daten) oder ?akt=2 an der Adresse steht; sonst bleibt das Kind im Raum (Ausschnitt)', async ({ page }) => {
     await page.goto('/index.html');
     const e = await aktEndeOrt(page, 1);
     expect(e && e.ausgang, 'ein Ausgang mit akt_ende').toBeTruthy();
     const ziel = await page.evaluate(([r, i]) => WELT.ort(RAEUME, r, i).ziel[0], [e.raum, e.id]);
-    for (const [url, rein] of [['/index.html', false], ['/index.html?akt=2', true]]) {
+    const frei = await page.evaluate(() => AKTE.find(a => a.akt === 2).freigegeben !== false); // seit 0.17.0-alpha ist Akt 2 in den Daten freigegeben
+    for (const [url, rein] of [['/index.html', frei], ['/index.html?akt=2', true]]) {
       await inRaum(page, e.raum, AKT1_FERTIG, url);
       await ort(page, e.id).click();
       await talk(page).waitFor();
