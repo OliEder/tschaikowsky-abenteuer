@@ -17,6 +17,7 @@ const addHTML=(el,str)=>el.append(...fragment(str));
 const preHTML=(el,str)=>el.prepend(...fragment(str));
 
 let P={st:0,done:{},open:false,mute:false,auto:true,slow:false};
+let ERSTBESUCH=true;try{ERSTBESUCH=localStorage.getItem('nuss-v2')===null}catch(e){} // wer zum ersten Mal da ist, braucht keine Karte „Neu in dieser Version“
 try{const r=JSON.parse(localStorage.getItem('nuss-v2'));if(r)P=Object.assign(P,r)}catch(e){}
 const save=()=>{try{localStorage.setItem('nuss-v2',JSON.stringify(P))}catch(e){}$('#st').textContent='⭐ '+P.st};
 const inst=id=>INSTR.find(i=>i[0]===id);
@@ -109,7 +110,20 @@ const APPVERSION=(()=>{const s=document.currentScript,m=s&&/[?&]v=([\w.-]+)/.exe
 /* Außerhalb der veröffentlichten Seite (Testserver im WLAN, localhost) steht dabei, dass es ein Entwicklungsstand ist, und von welchem Port */
 const ENTWICKLUNG=/github\.io$/.test(location.hostname)?'':' · Entwicklungsstand'+(location.port?' (Port '+location.port+')':'');
 const versionText=()=>'Version '+APPVERSION.nr+(APPVERSION.stand?' vom '+APPVERSION.stand:'')+ENTWICKLUNG;
-const versionZeile=()=>{const v=document.createElement('div');v.className='vers';v.textContent=versionText();return v};
+/* Was ist neu (NEUIGKEITEN aus neuigkeiten.js, neueste Version zuerst): immer unter „Info“, auf der Startseite einmal nach einem Update als Karte. Die Versionszeile führt dorthin. */
+const NEU_TITEL={neu:'Neu',besser:'Verbessert',bekannt:'Noch nicht fertig'};
+const neuListe=n=>Object.keys(NEU_TITEL).filter(k=>(n[k]||[]).length).map(k=>`<p class="note"><b>${NEU_TITEL[k]}</b></p><ul>${n[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`).join('');
+const neuAlle=()=>typeof NEUIGKEITEN==='undefined'?'':NEUIGKEITEN.map((n,i)=>`<details${i?'':' open'}><summary>Version ${esc(n.version)} vom ${esc(n.datum)}</summary>${neuListe(n)}</details>`).join('');
+function neuKarte(){
+  const n=typeof NEUIGKEITEN!=='undefined'&&NEUIGKEITEN[0];if(!n||P.vneu===n.version)return;
+  if(ERSTBESUCH){P.vneu=n.version;ERSTBESUCH=false;save();return}
+  const k=document.createElement('div');k.className='card';k.id='neukarte';
+  setHTML(k,`<b>Neu in Version ${esc(n.version)}</b><ul>${(n.neu&&n.neu.length?n.neu:n.besser||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" id="neuok">Verstanden</button> <button class="btn alt" id="neualles">Alles ansehen</button>`);
+  app().prepend(k);
+  const weg=()=>{P.vneu=n.version;save()};
+  $('#neuok').onclick=()=>{weg();k.remove()};
+  $('#neualles').onclick=()=>{weg();view='info';draw()}}
+const versionZeile=()=>{const v=document.createElement('button');v.type='button';v.className='vers';v.textContent=versionText()+' · Was ist neu?';v.onclick=()=>{view='info';draw()};return v};
 const stage=()=>$('#stage'), panel=()=>$('#p');
 let _sd=7;const rnd=()=>{_sd=(_sd*16807)%2147483647;return _sd/2147483647};
 const flakes=n=>{_sd=11;let o='';for(let i=0;i<n;i++)o+=`<circle class="fl" cx="${(rnd()*160).toFixed(1)}" cy="0" r="${(.5+rnd()*.9).toFixed(1)}" style="animation-duration:${(4+rnd()*5).toFixed(1)}s;animation-delay:-${(rnd()*6).toFixed(1)}s"/>`;return o};
@@ -377,6 +391,7 @@ function map(){
   setHTML(app(),`<div class="card"><b>Der Mäusekönig hat die Notenblätter gestohlen!</b><div class="note">Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton und quer gehaltenem Gerät spielen!</div><div class="pages">${CH.slice(1,8).map((c,i)=>`<span class="${P.done[i+1]?'on':''}">📜</span>`).join('')}</div><div class="note">${got} von 7 Blättern</div></div>${CH.map((c,i)=>{const lock=!(P.open||i===0||P.done[i-1]||P.done[i]);return `<button class="chap${P.done[i]?' done':''}${lock?' lock':''}" data-c="${i}" ${lock?'disabled':''}><span class="em">${P.done[i]?'✅':lock?'🔒':'▶️'}</span><span><small>${chName(i)}</small>${esc(c.t)}</span></button>`}).join('')}`);
   $$('[data-c]').forEach(b=>b.onclick=()=>startChapter(+b.dataset.c));
   if(typeof weltKnopf==='function')weltKnopf();
+  neuKarte();
   app().appendChild(versionZeile())}
 function training(){
   setHTML(app(),`<div class="card"><b>Üben für die Prüfung</b><div class="note">Alles ist sofort offen, ohne Geschichte.</div>
@@ -404,7 +419,7 @@ function sheets(){
   $('#all').onclick=()=>{P.open=!P.open;save();sheets()};$('#pr').onclick=()=>print()}
 const SRC=[['Klexikon: Peter Tschaikowski','https://klexikon.zum.de/wiki/Peter_Tschaikowski'],['Klexikon: Ballett','https://klexikon.zum.de/wiki/Ballett'],['Klexikon: Orchester','https://klexikon.zum.de/wiki/Orchester'],['Klexikon: Streichinstrument','https://klexikon.zum.de/wiki/Streichinstrument'],['Bachtrack: Der Nussknacker','https://bachtrack.com/de_DE/nutcracker-christmas-tchaikovsky-december-2014'],['WILL Clef Notes: The Nutcracker (englisch)','https://will.illinois.edu/clefnotes/entry/how-the-nutcracker-became-a-holiday-tradition'],['EBSCO: First Performance (englisch)','https://ebsco.com/research-starters/history/first-performance-tchaikovskys-nutcracker']];
 function info(){
-  setHTML(app(),`<div class="card"><p>Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.</p><p>Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte und Instrumente sind recherchiert.</p>
+  setHTML(app(),`<div class="card" id="neu"><b>Was ist neu?</b>${neuAlle()}</div><div class="card"><p>Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.</p><p>Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte und Instrumente sind recherchiert.</p>
   <p><b>Musik:</b> Nussknacker-Ausschnitte aus einer gemeinfreien Aufnahme (National Symphony Orchestra of London, Dirigent Stanford Robinson, Decca), von Wikimedia Commons.</p>
   <p><b>Musik im neuen Abenteuer:</b> selbst aus den Noten gerendert (eigene Abschrift nach der Erstausgabe), mit frei lizenzierten Einzeltönen (siehe Liste unten).</p>
   <p><b>Instrumente:</b> Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzeltöne aus VSCO 2 Community Edition (CC0).</p>

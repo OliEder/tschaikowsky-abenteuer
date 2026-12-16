@@ -7,15 +7,17 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit e24ed8e vom 2026-12-16
+Stand der Daten: Commit 919542b vom 2026-12-16
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
 
-| Akt | im Spiel | Ziel |
-| --- | --- | --- |
-| **Akt 1** | freigegeben | Notenblatt 1, Notenblatt 2 benannt |
-| **Akt 2** | noch nicht freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4 benannt |
+| Akt | Titel | im Spiel | Ziel |
+| --- | --- | --- | --- |
+| **Akt 1** | Ankunft und Auftrag | freigegeben | Notenblatt 1, Notenblatt 2 benannt |
+| **Akt 2** | Durch den Schnee ins Süßigkeitenreich | noch nicht freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4 benannt |
+
+Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele davon gerettet sind (zum Beispiel „2 von 8“). Was das Spiel beim Abschluss eines Akts zeigt und sagt, steht dort, wo der Akt endet (siehe „Abschluss von Akt …“).
 
 > **Nicht freigegebene Akte sind fertig beschrieben, im veröffentlichten Spiel aber noch nicht zu erreichen.**
 
@@ -204,6 +206,8 @@ _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
 - **Ende von Akt 1:** Beim ersten Durchgehen zeigt das Spiel den Abschluss des Akts. Akt 2 ist noch nicht freigegeben: Im veröffentlichten Spiel endet der Ausschnitt hier, die Tür führt dann nicht weiter.
   - `FOY-probensaal-02` **Erzählerin:** Zwei Blätter liegen wieder auf Tschaikowskis Pult. Der erste Akt ist geschafft! _(Übergang)_
   - `FOY-probensaal-03` **Pip:** Hör mal, da drin spielt schon das Orchester. Komm, wir gehen hinein! _(Übergang)_
+  - <a id="abschluss-akt1"></a>**Abschluss von Akt 1 „Ankunft und Auftrag“:** Das Spiel zeigt die geretteten Blätter (… von 8), was das Kind gelernt hat, die gefundenen Nussknacker und Instrumente, dazu den Ausblick:
+    - `AKT1-01` **Erzählerin:** Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut. _(Ausblick)_
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `FOY-probensaal-04` **Pip:** Hinter dieser Tür wird getanzt. _(Stufe 1)_
   - `FOY-probensaal-05` **Pip:** Die Probe beginnt erst, wenn Tschaikowski seine ersten Blätter zurückhat. _(Stufe 2)_
@@ -261,6 +265,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-FOY-03` **Erzählerin:** Der rote Teppich ist ganz weich.
 - `LEER-FOY-04` **Erzählerin:** Deine Schritte hallen leise durch das Foyer.
 - `LEER-FOY-05` **Pip:** Hier habe ich mal einen ganzen Keks gefunden. Heute leider nicht.
+
+<a id="weiter-foyer"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `FOY-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `FOY-weiter-02` **Pip:** Ich glaube, es geht im Theater weiter, im Foyer. _(Stufe 2)_
+- `FOY-weiter-03` **Pip:** Lass uns ins Foyer gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 <a id="raum-theater_aussen"></a>
 ### Vor dem Mariinski-Theater
@@ -346,6 +359,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-THA-02` **Pip:** Brr, ist das kalt! Meine Pfoten frieren.
 - `LEER-THA-03` **Erzählerin:** Eine Kutsche rattert über das Pflaster.
 - `LEER-THA-04` **Pip:** Ich baue mir eine Schneemaus. Na ja, eine sehr kleine.
+
+<a id="weiter-theater_aussen"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `THA-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `THA-weiter-02` **Pip:** Ich glaube, es geht vor dem Theater weiter. _(Stufe 2)_
+- `THA-weiter-03` **Pip:** Lass uns vor das Theater gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 <a id="raum-markt"></a>
 ### Weihnachtsmarkt
@@ -482,6 +504,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-MAR-04` **Erzählerin:** Ein Hund schnuppert an deinem Schuh und trottet weiter.
 - `LEER-MAR-05` **Pip:** So viele Leute! Pass auf, dass dir keiner auf den Schwanz tritt. Äh, auf die Füße!
 
+<a id="weiter-markt"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `MAR-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `MAR-weiter-02` **Pip:** Ich glaube, es geht auf dem Weihnachtsmarkt weiter. _(Stufe 2)_
+- `MAR-weiter-03` **Pip:** Lass uns zum Weihnachtsmarkt gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
+
 <a id="raum-buero"></a>
 ### Theaterbüro
 
@@ -605,6 +636,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-BUE-02` **Pip:** Hier riecht es nach Tinte und Staub. Hatschi!
 - `LEER-BUE-03` **Erzählerin:** Ein Stuhl knarrt, obwohl niemand darauf sitzt. Seltsam.
 - `LEER-BUE-04` **Pip:** Ordnung ist hier wohl ein Fremdwort. Gefällt mir!
+
+<a id="weiter-buero"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `BUE-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `BUE-weiter-02` **Pip:** Ich glaube, es geht im Theater weiter, im Büro. _(Stufe 2)_
+- `BUE-weiter-03` **Pip:** Lass uns ins Theaterbüro gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 <a id="raum-arbeitszimmer"></a>
 ### Tschaikowskis Arbeitszimmer
@@ -793,7 +833,9 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
   - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
     - `ARB-tsch-69` **Tschaikowski:** Was wir in diesem Akt geschafft haben, steht in deinem Notizbuch. _(Wiederholung)_
   - Das Kind: **„Auf zum Hafen!“**
-    - → Akt 2 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe). Hier endet Akt 2: Das Spiel zeigt den Abschluss des Akts.
+    - → Akt 2 ist abgeschlossen (Tschaikowski hat sich bedankt; „Durch den Schnee ins Süßigkeitenreich“). Hier endet Akt 2: Das Spiel zeigt den Abschluss des Akts.
+    - <a id="abschluss-akt2"></a>**Abschluss von Akt 2 „Durch den Schnee ins Süßigkeitenreich“:** Das Spiel zeigt die geretteten Blätter (… von 8), was das Kind gelernt hat, die gefundenen Nussknacker und Instrumente, dazu den Ausblick:
+      - `AKT2-01` **Erzählerin:** Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet. _(Ausblick)_
     - → Ende des Gesprächs
 - <a id="kn-arbeitszimmer-tsch-blatt2"></a>**Abschnitt „Das nächste Blatt (Auslöser für Blatt 2)“** `blatt2`
   - `ARB-tsch-70` **Tschaikowski:** Danke dir! Ich fürchte, meine anderen Blätter liegen auch zerrissen irgendwo in der Stadt.
@@ -808,7 +850,7 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
   - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
     - `ARB-tsch-74` **Tschaikowski:** Was wir zusammen geschafft haben, steht in deinem Notizbuch. _(Wiederholung)_
   - Das Kind: **„Auf zur Probe!“**
-    - → Akt 1 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe).
+    - → Akt 1 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe; „Ankunft und Auftrag“).
     - → Ende des Gesprächs
 - <a id="kn-arbeitszimmer-tsch-maerchen"></a>**Abschnitt „Das Märchen (nach dem Buchladen)“** `maerchen`
   - `ARB-tsch-75` **Tschaikowski:** Ah, du warst im Buchladen! Ja, Hoffmanns Märchen ist der Anfang von allem.
@@ -1067,6 +1109,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-ARB-03` **Erzählerin:** Es riecht nach Tinte und ein bisschen nach Tee.
 - `LEER-ARB-04` **Pip:** Hier klingt sogar die Stille ein bisschen nach Musik.
 
+<a id="weiter-arbeitszimmer"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `ARB-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `ARB-weiter-02` **Pip:** Ich glaube, es geht im Theater weiter, bei Tschaikowski. _(Stufe 2)_
+- `ARB-weiter-03` **Pip:** Lass uns zu Tschaikowski ins Arbeitszimmer gehen. Erzähl ihm, was du gefunden hast. _(Stufe 3)_
+
 <a id="raum-buchladen_aussen"></a>
 ### Vor dem Buchladen
 
@@ -1126,6 +1177,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-BUA-02` **Pip:** Meine Schnurrhaare sind steif gefroren. Wie kleine Eiszapfen!
 - `LEER-BUA-03` **Erzählerin:** Ein Kind zieht einen Schlitten vorbei und winkt dir zu.
 - `LEER-BUA-04` **Erzählerin:** Aus einem Schornstein steigt Rauch in den grauen Himmel.
+
+<a id="weiter-buchladen_aussen"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `BUA-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `BUA-weiter-02` **Pip:** Ich glaube, es geht beim Buchladen weiter, draußen vor der Tür. _(Stufe 2)_
+- `BUA-weiter-03` **Pip:** Lass uns vor den Buchladen gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 <a id="raum-buchladen"></a>
 ### Buchladen
@@ -1276,6 +1336,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-BUC-02` **Pip:** So viele Bücher! Eins davon würde ich gern anknabbern.
 - `LEER-BUC-03` **Erzählerin:** Staub tanzt im Licht der Lampe.
 - `LEER-BUC-04` **Pip:** Ich dachte kurz, da sitzt eine Katze. Zum Glück war es nur ein Schatten!
+
+<a id="weiter-buchladen"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `BUC-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `BUC-weiter-02` **Pip:** Ich glaube, es geht beim Buchladen weiter. _(Stufe 2)_
+- `BUC-weiter-03` **Pip:** Lass uns in den Buchladen gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 > **Ab hier: die Räume von Akt 2, noch nicht freigegeben (im veröffentlichten Spiel endet der Ausschnitt vorher).**
 
@@ -1572,6 +1641,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-PRS-03` **Erzählerin:** Es riecht nach Kolophonium, dem Harz für die Geigenbögen.
 - `LEER-PRS-04` **Erzählerin:** Der Boden ist glatt getanzt.
 
+<a id="weiter-probensaal"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `PRS-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `PRS-weiter-02` **Pip:** Ich glaube, es geht im Theater weiter, im Probensaal. _(Stufe 2)_
+- `PRS-weiter-03` **Pip:** Lass uns in den Probensaal gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
+
 <a id="raum-suesswaren_aussen"></a>
 ### Vor dem Süßwarengeschäft (Akt 2)
 
@@ -1636,6 +1714,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-SWA-02` **Pip:** Hier riecht sogar der Schnee nach Zucker.
 - `LEER-SWA-03` **Erzählerin:** Ein Junge drückt die Nase an die Scheibe.
 - `LEER-SWA-04` **Erzählerin:** Die Kuppeln der Kirche glänzen golden.
+
+<a id="weiter-suesswaren_aussen"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `SWA-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `SWA-weiter-02` **Pip:** Ich glaube, es geht beim Süßwarenladen weiter, draußen vor der Tür. _(Stufe 2)_
+- `SWA-weiter-03` **Pip:** Lass uns vor den Süßwarenladen gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 <a id="raum-suesswaren"></a>
 ### Süßwarenladen (Akt 2)
@@ -1784,6 +1871,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-SWL-03` **Erzählerin:** Die Waage auf dem Ladentisch wippt ein wenig.
 - `LEER-SWL-04` **Erzählerin:** Über dir schaukeln Papiersterne.
 
+<a id="weiter-suesswaren"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `SWL-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `SWL-weiter-02` **Pip:** Ich glaube, es geht beim Süßwarenladen weiter. _(Stufe 2)_
+- `SWL-weiter-03` **Pip:** Lass uns in den Süßwarenladen gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
+
 <a id="raum-buehnenbau_aussen"></a>
 ### Vor der Werkstatt des Bühnenbauers (Akt 2)
 
@@ -1849,6 +1945,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-BBA-02` **Pip:** Hier riecht es nach Holz und Farbe.
 - `LEER-BBA-03` **Erzählerin:** Aus der Werkstatt klingt leises Klopfen.
 - `LEER-BBA-04` **Erzählerin:** Ein Pinsel ist im Farbeimer eingefroren.
+
+<a id="weiter-buehnenbau_aussen"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `BBA-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `BBA-weiter-02` **Pip:** Ich glaube, es geht bei der Werkstatt des Bühnenbauers weiter, draußen vor dem Tor. _(Stufe 2)_
+- `BBA-weiter-03` **Pip:** Lass uns vor die Werkstatt gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 <a id="raum-buehnenbau"></a>
 ### Werkstatt des Bühnenbauers (Akt 2)
@@ -2035,6 +2140,15 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 - `LEER-BBW-02` **Pip:** Vorsicht, nasse Farbe! Meine Pfoten sind schon grün.
 - `LEER-BBW-03` **Erzählerin:** Eine Lampe schaukelt leise an ihrer Kette.
 - `LEER-BBW-04` **Erzählerin:** Es riecht nach Leim und frischem Holz.
+
+<a id="weiter-buehnenbau"></a>
+#### Wohin jetzt? Pips Hinweis zu diesem Raum
+
+_Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
+
+- `BBW-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1)_
+- `BBW-weiter-02` **Pip:** Ich glaube, es geht in der Werkstatt des Bühnenbauers weiter. _(Stufe 2)_
+- `BBW-weiter-03` **Pip:** Lass uns in die Werkstatt des Bühnenbauers gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
 
 <a id="kombi"></a>
 ## Blätter
@@ -2530,8 +2644,8 @@ Die meisten Stationen sind von Anfang an da, einige erscheinen später (Spalte �
 | **Weihnachtsmarkt** | [Weihnachtsmarkt](#raum-markt) | Mariinski-Theater, Buchladen, Süßwarengeschäft, Hafen | von Anfang an |
 | **Mariinski-Theater** | [Vor dem Mariinski-Theater](#raum-theater_aussen) | Weihnachtsmarkt, Buchladen, Süßwarengeschäft, Instrumentenbauer, Werkstatt des Bühnenbauers | von Anfang an |
 | **Buchladen** | [Vor dem Buchladen](#raum-buchladen_aussen) | Weihnachtsmarkt, Mariinski-Theater | von Anfang an |
-| **Süßwarengeschäft** | [Vor dem Süßwarengeschäft](#raum-suesswaren_aussen) | Weihnachtsmarkt, Mariinski-Theater, Werkstatt des Bühnenbauers | von Anfang an |
-| **Werkstatt des Bühnenbauers** | [Vor der Werkstatt des Bühnenbauers](#raum-buehnenbau_aussen) | Süßwarengeschäft, Mariinski-Theater | von Anfang an |
+| **Süßwarengeschäft** | [Vor dem Süßwarengeschäft](#raum-suesswaren_aussen) | Weihnachtsmarkt, Mariinski-Theater, Werkstatt des Bühnenbauers | von Anfang an; betreten erst, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat |
+| **Werkstatt des Bühnenbauers** | [Vor der Werkstatt des Bühnenbauers](#raum-buehnenbau_aussen) | Süßwarengeschäft, Mariinski-Theater | von Anfang an; betreten erst, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat |
 | **Hafen** | noch nicht betretbar | Weihnachtsmarkt | Wenn Akt 2 abgeschlossen ist |
 | **Instrumentenbauer** | noch nicht betretbar | Mariinski-Theater | Wenn Akt 2 abgeschlossen ist |
 
@@ -2540,6 +2654,13 @@ Stationen, die man sieht, aber noch nicht betreten kann (ein Tipp darauf ergibt 
 - `KARTE-hafen-01` **Erzählerin:** Im Hafen wird bald eine geheimnisvolle Kiste aus Paris erwartet. Dieser Teil des Abenteuers kommt noch. _(Hafen)_
 - `KARTE-instrumentenbauer-01` **Erzählerin:** Beim Instrumentenbauer wird gehämmert und gestimmt. Dieser Teil des Abenteuers kommt noch. _(Instrumentenbauer)_
 
+Stationen, die man erst später betreten kann (bis dahin ergibt ein Tipp darauf diesen Satz, und die Fahrt fällt aus):
+
+- **Süßwarengeschäft:** Gesperrt, bis der Dirigent das Kind um die nächsten Blätter gebeten hat.
+  - `KARTE-suesswaren-01` **Erzählerin:** Der Süßwarenladen hat heute erst ab der Probe im Theater geöffnet. _(gesperrt)_
+- **Werkstatt des Bühnenbauers:** Gesperrt, bis der Dirigent das Kind um die nächsten Blätter gebeten hat.
+  - `KARTE-buehnenbau-01` **Erzählerin:** In der Werkstatt des Bühnenbauers wird erst nach der Probe im Theater gearbeitet. _(gesperrt)_
+
 <a id="merkzeichen"></a>
 ## Merkzeichen
 
@@ -2547,9 +2668,9 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 
 | Merkzeichen | Bedeutung | Gesetzt bei | Abgefragt bei |
 | --- | --- | --- | --- |
-| `akt1_ende` | Akt 1 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Rundbogentür (Foyer des Theaters)](#ort-foyer-probensaal); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
-| `akt2_ende` | Akt 2 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte) |
-| `auftrag2` | Der Dirigent hat das Kind gebeten, Tschaikowski noch zwei Blätter zu bringen (Auslöser für Blatt 3 und 4). | [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt); [Orchester (Probensaal)](#ort-probensaal-orchester); [Dirigent (Probensaal)](#ort-probensaal-dirigent); [Dirigentenpult (Probensaal)](#ort-probensaal-pult); [Tür zum Süßwarenladen (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-tuer); [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin); [Tor der Werkstatt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-tor) |
+| `akt1_ende` | Akt 1 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe; „Ankunft und Auftrag“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Rundbogentür (Foyer des Theaters)](#ort-foyer-probensaal); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
+| `akt2_ende` | Akt 2 ist abgeschlossen (Tschaikowski hat sich bedankt; „Durch den Schnee ins Süßigkeitenreich“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte) |
+| `auftrag2` | Der Dirigent hat das Kind gebeten, Tschaikowski noch zwei Blätter zu bringen (Auslöser für Blatt 3 und 4). | [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Dirigent (Probensaal)](#ort-probensaal-dirigent_auftakt); [Orchester (Probensaal)](#ort-probensaal-orchester); [Dirigent (Probensaal)](#ort-probensaal-dirigent); [Dirigentenpult (Probensaal)](#ort-probensaal-pult); [Tür zum Süßwarenladen (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-tuer); [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin); [Tor der Werkstatt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-tor); [Karte, Station Süßwarengeschäft](#karte); [Karte, Station Werkstatt des Bühnenbauers](#karte) |
 | `b_gruss` | Der Buchhändler hat das Kind schon begrüßt (danach beginnt das Gespräch anders). | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
 | `blatt_ganz` | Das erste Notenblatt ist aus seinen Stücken zusammengesetzt. | [Zusammensetzen](#kombi) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) |
 | `blatt_geklaut` | Das Kind weiß, dass die Notenblätter verschwunden sind. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
@@ -2782,191 +2903,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 <a id="unbeschrieben"></a>
 ## Noch nicht beschrieben
 
-<a id="unb-zeilen"></a>
-### Zeilen ohne Beschreibung
-
-_Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht kennt. Sie stehen hier mit ihrem Fundort._
-
-- _`RAEUME.markt.weiter[0]`_
-  - `ROH-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.markt.weiter[1]`_
-  - `ROH-02` **Pip:** Ich glaube, es geht auf dem Weihnachtsmarkt weiter.
-- _`RAEUME.markt.weiter[2]`_
-  - `ROH-03` **Pip:** Lass uns zum Weihnachtsmarkt gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.buero.weiter[0]`_
-  - `ROH-04` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.buero.weiter[1]`_
-  - `ROH-05` **Pip:** Ich glaube, es geht im Theater weiter, im Büro.
-- _`RAEUME.buero.weiter[2]`_
-  - `ROH-06` **Pip:** Lass uns ins Theaterbüro gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.arbeitszimmer.weiter[0]`_
-  - `ROH-07` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.arbeitszimmer.weiter[1]`_
-  - `ROH-08` **Pip:** Ich glaube, es geht im Theater weiter, bei Tschaikowski.
-- _`RAEUME.arbeitszimmer.weiter[2]`_
-  - `ROH-09` **Pip:** Lass uns zu Tschaikowski ins Arbeitszimmer gehen. Erzähl ihm, was du gefunden hast.
-- _`RAEUME.buchladen.weiter[0]`_
-  - `ROH-10` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.buchladen.weiter[1]`_
-  - `ROH-11` **Pip:** Ich glaube, es geht beim Buchladen weiter.
-- _`RAEUME.buchladen.weiter[2]`_
-  - `ROH-12` **Pip:** Lass uns in den Buchladen gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.foyer.weiter[0]`_
-  - `ROH-13` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.foyer.weiter[1]`_
-  - `ROH-14` **Pip:** Ich glaube, es geht im Theater weiter, im Foyer.
-- _`RAEUME.foyer.weiter[2]`_
-  - `ROH-15` **Pip:** Lass uns ins Foyer gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.theater_aussen.weiter[0]`_
-  - `ROH-16` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.theater_aussen.weiter[1]`_
-  - `ROH-17` **Pip:** Ich glaube, es geht vor dem Theater weiter.
-- _`RAEUME.theater_aussen.weiter[2]`_
-  - `ROH-18` **Pip:** Lass uns vor das Theater gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.buchladen_aussen.weiter[0]`_
-  - `ROH-19` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.buchladen_aussen.weiter[1]`_
-  - `ROH-20` **Pip:** Ich glaube, es geht beim Buchladen weiter, draußen vor der Tür.
-- _`RAEUME.buchladen_aussen.weiter[2]`_
-  - `ROH-21` **Pip:** Lass uns vor den Buchladen gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.probensaal.weiter[0]`_
-  - `ROH-22` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.probensaal.weiter[1]`_
-  - `ROH-23` **Pip:** Ich glaube, es geht im Theater weiter, im Probensaal.
-- _`RAEUME.probensaal.weiter[2]`_
-  - `ROH-24` **Pip:** Lass uns in den Probensaal gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.suesswaren_aussen.weiter[0]`_
-  - `ROH-25` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.suesswaren_aussen.weiter[1]`_
-  - `ROH-26` **Pip:** Ich glaube, es geht beim Süßwarenladen weiter, draußen vor der Tür.
-- _`RAEUME.suesswaren_aussen.weiter[2]`_
-  - `ROH-27` **Pip:** Lass uns vor den Süßwarenladen gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.suesswaren.weiter[0]`_
-  - `ROH-28` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.suesswaren.weiter[1]`_
-  - `ROH-29` **Pip:** Ich glaube, es geht beim Süßwarenladen weiter.
-- _`RAEUME.suesswaren.weiter[2]`_
-  - `ROH-30` **Pip:** Lass uns in den Süßwarenladen gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.buehnenbau_aussen.weiter[0]`_
-  - `ROH-31` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.buehnenbau_aussen.weiter[1]`_
-  - `ROH-32` **Pip:** Ich glaube, es geht bei der Werkstatt des Bühnenbauers weiter, draußen vor dem Tor.
-- _`RAEUME.buehnenbau_aussen.weiter[2]`_
-  - `ROH-33` **Pip:** Lass uns vor die Werkstatt gehen und uns dort noch einmal genau umsehen.
-- _`RAEUME.buehnenbau.weiter[0]`_
-  - `ROH-34` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan.
-- _`RAEUME.buehnenbau.weiter[1]`_
-  - `ROH-35` **Pip:** Ich glaube, es geht in der Werkstatt des Bühnenbauers weiter.
-- _`RAEUME.buehnenbau.weiter[2]`_
-  - `ROH-36` **Pip:** Lass uns in die Werkstatt des Bühnenbauers gehen und uns dort noch einmal genau umsehen.
-- _`KARTE.stationen.suesswaren.sperrgrund`_
-  - `ROH-37` **Erzählerin:** Der Süßwarenladen hat heute erst ab der Probe im Theater geöffnet.
-- _`KARTE.stationen.buehnenbau.sperrgrund`_
-  - `ROH-38` **Erzählerin:** In der Werkstatt des Bühnenbauers wird erst nach der Probe im Theater gearbeitet.
-- _`AKTE[0].ausblick[0]`_
-  - `ROH-39` **Erzählerin:** Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.
-- _`AKTE[1].ausblick[0]`_
-  - `ROH-40` **Erzählerin:** Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.
-
-<a id="unb-felder"></a>
-### Felder und Arten ohne Beschreibung
-
-- **Unbekanntes Feld** `RAEUME.foyer.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht im Theater weiter, im Foyer.","P|Lass uns ins Foyer gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.theater_aussen.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht vor dem Theater weiter.","P|Lass uns vor das Theater gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.markt.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht auf dem Weihnachtsmarkt weiter.","P|Lass uns zum Weihnachtsmarkt gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.buero.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht im Theater weiter, im Büro.","P|Lass uns ins Theaterbüro gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.arbeitszimmer.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht im Theater weiter, bei Tschaikowski.","P|Lass uns zu Tschaikowski ins Arbeitszimmer gehen. Erzähl ihm, was du gefunden hast."]`
-- **Unbekanntes Feld** `RAEUME.buchladen_aussen.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht beim Buchladen weiter, draußen vor der Tür.","P|Lass uns vor den Buchladen gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.buchladen.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht beim Buchladen weiter.","P|Lass uns in den Buchladen gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.probensaal.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht im Theater weiter, im Probensaal.","P|Lass uns in den Probensaal gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.suesswaren_aussen.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht beim Süßwarenladen weiter, draußen vor der Tür.","P|Lass uns vor den Süßwarenladen gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.suesswaren.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht beim Süßwarenladen weiter.","P|Lass uns in den Süßwarenladen gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.buehnenbau_aussen.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht bei der Werkstatt des Bühnenbauers weiter, draußen vor dem Tor.","P|Lass uns vor die Werkstatt gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `RAEUME.buehnenbau.weiter`
-  - `["P|Hier bist du fertig. Schau einmal auf den Stadtplan.","P|Ich glaube, es geht in der Werkstatt des Bühnenbauers weiter.","P|Lass uns in die Werkstatt des Bühnenbauers gehen und uns dort noch einmal genau umsehen."]`
-- **Unbekanntes Feld** `KARTE.stationen.suesswaren.braucht`
-  - `["auftrag2"]`
-- **Unbekanntes Feld** `KARTE.stationen.suesswaren.sperrgrund`
-  - `"E|Der Süßwarenladen hat heute erst ab der Probe im Theater geöffnet."`
-- **Unbekanntes Feld** `KARTE.stationen.buehnenbau.braucht`
-  - `["auftrag2"]`
-- **Unbekanntes Feld** `KARTE.stationen.buehnenbau.sperrgrund`
-  - `"E|In der Werkstatt des Bühnenbauers wird erst nach der Probe im Theater gearbeitet."`
-- **Unbekannter Export von raeume.js** `BLAETTER_GESAMT`
-  - `8`
-
-<a id="warnungen"></a>
-### Warnungen
-
-- Unbekanntes Feld: RAEUME.foyer.weiter
-- Unbekanntes Feld: RAEUME.theater\_aussen.weiter
-- Unbekanntes Feld: RAEUME.markt.weiter
-- Unbekanntes Feld: RAEUME.buero.weiter
-- Unbekanntes Feld: RAEUME.arbeitszimmer.weiter
-- Unbekanntes Feld: RAEUME.buchladen\_aussen.weiter
-- Unbekanntes Feld: RAEUME.buchladen.weiter
-- Unbekanntes Feld: RAEUME.probensaal.weiter
-- Unbekanntes Feld: RAEUME.suesswaren\_aussen.weiter
-- Unbekanntes Feld: RAEUME.suesswaren.weiter
-- Unbekanntes Feld: RAEUME.buehnenbau\_aussen.weiter
-- Unbekanntes Feld: RAEUME.buehnenbau.weiter
-- Unbekanntes Feld: KARTE.stationen.suesswaren.braucht
-- Unbekanntes Feld: KARTE.stationen.suesswaren.sperrgrund
-- Unbekanntes Feld: KARTE.stationen.buehnenbau.braucht
-- Unbekanntes Feld: KARTE.stationen.buehnenbau.sperrgrund
-- Unbekannter Export von raeume.js: BLAETTER\_GESAMT
-- Gegenprobe: welt.js zählt 675 Stellen, die Suche in den Daten 715 (ein Feld mit Zeilen, das welt.js nicht kennt?)
-- Zeile ohne Beschreibung: RAEUME.markt.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.markt.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.markt.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.buero.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.buero.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.buero.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.arbeitszimmer.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.arbeitszimmer.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.arbeitszimmer.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.buchladen.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.buchladen.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.buchladen.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.foyer.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.foyer.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.foyer.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.theater\_aussen.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.theater\_aussen.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.theater\_aussen.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.buchladen\_aussen.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.buchladen\_aussen.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.buchladen\_aussen.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.probensaal.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.probensaal.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.probensaal.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.suesswaren\_aussen.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.suesswaren\_aussen.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.suesswaren\_aussen.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.suesswaren.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.suesswaren.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.suesswaren.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.buehnenbau\_aussen.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.buehnenbau\_aussen.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.buehnenbau\_aussen.weiter\[2\]
-- Zeile ohne Beschreibung: RAEUME.buehnenbau.weiter\[0\]
-- Zeile ohne Beschreibung: RAEUME.buehnenbau.weiter\[1\]
-- Zeile ohne Beschreibung: RAEUME.buehnenbau.weiter\[2\]
-- Zeile ohne Beschreibung: KARTE.stationen.suesswaren.sperrgrund
-- Zeile ohne Beschreibung: KARTE.stationen.buehnenbau.sperrgrund
-- Zeile ohne Beschreibung: AKTE\[0\].ausblick\[0\]
-- Zeile ohne Beschreibung: AKTE\[1\].ausblick\[0\]
+Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 
 <a id="zahlen"></a>
 ## Zahlen und Stand
@@ -2979,11 +2916,11 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
 | Gesprächsabschnitte | 74 |
 | Antworten des Kindes in Gesprächen | 119 |
 | Gesprochene Zeilen in den Daten (Stellen) | 715 |
-| davon im Drehbuch beschrieben | 675 |
-| davon unter „Noch nicht beschrieben“ | 40 |
+| davon im Drehbuch beschrieben | 715 |
+| davon unter „Noch nicht beschrieben“ | 0 |
 | Verschiedene Zeilen | 603 |
 | Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 682 |
-| Gegenprobe mit welt.js (Stellen) | 675 |
+| Gegenprobe mit welt.js (Stellen) | 715 |
 | Zeilen mit eigener Aufnahme | 0 |
 | Einträge „Gelernt“ | 34 |
 | Melodien | 5 |
@@ -2991,8 +2928,8 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
 | Gegenstände | 18 |
 | Versteckte Nussknacker | 12 |
 | Merkzeichen | 99 |
-| Warnungen | 58 |
+| Warnungen | 0 |
 
-Stand der Daten: Commit e24ed8e vom 2026-12-16
+Stand der Daten: Commit 919542b vom 2026-12-16
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

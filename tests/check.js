@@ -25,6 +25,16 @@ texts.forEach(t=>file(`audio/vo/${hash(t)}.mp3`));
 {const html=fs.readFileSync('index.html','utf8'),vs=[...html.matchAll(/\?v=([\w.-]+)/g)].map(m=>m[1]);
  if(!vs.length||new Set(vs).size!==1)errors.push('index.html: ?v= fehlt oder ist nicht überall gleich: '+[...new Set(vs)].join(', '));
  else if(!/^\d+\.\d+\.\d+$/.test(vs[0]))errors.push('index.html: ?v= ist keine semantische Version (Haupt.Neben.Fehler): '+vs[0]);
+ /* Was ist neu: der oberste Eintrag gehört zur Version und zum Stand in index.html, die Versionen fallen von oben nach unten, kein Eintrag ist leer */
+ try{const{NEUIGKEITEN:N}=require('../neuigkeiten.js'),stand=(html.match(/<meta name="stand" content="([^"]*)"/)||[])[1],zahl=v=>v.split('.').reduce((a,x)=>a*1000+ +x,0);
+  if(!Array.isArray(N)||!N.length)errors.push('neuigkeiten.js: kein Eintrag');
+  else{if(N[0].version!==vs[0])errors.push('neuigkeiten.js: oberster Eintrag ('+N[0].version+') passt nicht zur Version in index.html ('+vs[0]+')');
+   if(N[0].datum!==stand)errors.push('neuigkeiten.js: Datum des obersten Eintrags ('+N[0].datum+') passt nicht zum Stand in index.html ('+stand+')');
+   N.forEach((n,i)=>{if(!/^\d+\.\d+\.\d+$/.test(n.version||'')||!/^\d\d\.\d\d\.\d{4}$/.test(n.datum||''))errors.push('neuigkeiten.js: Eintrag '+i+' ohne gültige Version oder Datum');
+    else if(i&&zahl(n.version)>=zahl(N[i-1].version))errors.push('neuigkeiten.js: Versionen nicht absteigend bei '+n.version);
+    const zeilen=['neu','besser','bekannt'].flatMap(k=>n[k]||[]);if(!(n.neu||[]).length&&!(n.besser||[]).length)errors.push('neuigkeiten.js: '+n.version+' nennt nichts Neues und nichts Verbessertes');
+    if(zeilen.some(z=>typeof z!=='string'||z.trim().length<8))errors.push('neuigkeiten.js: '+n.version+' hat eine leere oder zu kurze Zeile')})}
+  if(!/neuigkeiten\.js\?v=/.test(html))errors.push('index.html lädt neuigkeiten.js nicht')}catch(e){errors.push('neuigkeiten.js nicht lesbar: '+e.message)}
  if(!/<meta name="stand" content="\d{2}\.\d{2}\.\d{4}">/.test(html))errors.push('index.html: <meta name="stand" content="TT.MM.JJJJ"> fehlt');
  const app=fs.readFileSync('app.js','utf8');
  if(!/versionZeile\(\)/.test(app.slice(app.indexOf('function map()'),app.indexOf('function training()'))))errors.push('app.js: die Startseite zeigt die Version nicht (versionText)');
