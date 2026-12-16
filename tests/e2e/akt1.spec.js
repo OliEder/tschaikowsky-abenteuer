@@ -3164,6 +3164,8 @@ async function spieleAus(page, D, o, gewaehlt) {
     if (await page.locator('.ov2.spielwahl').count()) { if (D.log) D.log.push('spielwahl'); await page.locator('.ov2.spielwahl [data-a="nein"]').click(); continue; } // A23: Klavier selbst spielen (freiwillig)
     if (await page.locator('.ov2.spielen').count()) { await page.locator('.ov2.spielen [data-a="zu"]').click(); continue; }
     if (await page.locator('.ov2.aktende').count()) { if (D.log) D.log.push('aktende'); await page.locator('.ov2.aktende #aeweiter').click(); continue; }
+    if (await page.locator('.ov2.dirigieren').count()) { await dirigiereAus(page, D); if (D.log) D.log.push('dirigiert'); continue; } // A24b
+    if (await page.locator('.ov2.zuordnen').count()) { await ordneZuAus(page, D); if (D.log) D.log.push('zugeordnet'); continue; } // A24d
     if (await page.locator('.world.raetsel').count()) {
       const q = o.raetsel;
       if (await page.locator('#nx').count()) { await page.locator('#nx').click(); continue; } // nach „Richtig!“
@@ -3208,6 +3210,26 @@ async function spieleAus(page, D, o, gewaehlt) {
     await page.waitForTimeout(40);
   }
   throw new Error('die Antwort an ' + o.id + ' endet nicht');
+}
+/* Dirigentenpult wie ein Kind mit der Tastatur: je Durchgang die Regler auf das Ziel der Daten, dann „So dirigiere ich!“ (A24b) */
+async function dirigiereAus(page, D) {
+  for (let n = 0; n < 6 && (await page.locator('.ov2.dirigieren').count()); n++) {
+    const d = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(o => o.raetsel && o.raetsel.dirigieren && WELT.sichtbar(W.z, o)); const x = WELT.dirigieren(W.z, RAEUME, o.id, KATALOG); return o.raetsel.durchgaenge[x.durchgang].ziel; });
+    for (const art of ['tempo', 'laut']) {
+      const r = page.locator('#dr-' + art); await r.focus();
+      for (let i = 0; i < 8 && +(await r.inputValue()) !== d[art][0]; i++) await page.keyboard.press(+(await r.inputValue()) < d[art][0] ? 'ArrowRight' : 'ArrowLeft');
+    }
+    await page.locator('#dpruef').click();
+    await page.waitForTimeout(150);
+  }
+  await expect(page.locator('.ov2.dirigieren')).toHaveCount(0);
+}
+/* Zuordnen aus den Daten (passt je Paar), dann „Passt das so?“ (A24d) */
+async function ordneZuAus(page, D) {
+  const paare = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(o => o.raetsel && o.raetsel.zuordnen && WELT.sichtbar(W.z, o)); return o.raetsel.paare.map(p => [p.id, p.passt]); });
+  for (const [id, passt] of paare) await page.locator('#zw-' + id).selectOption(passt);
+  await page.locator('#zpruef').click();
+  await expect(page.locator('.ov2.zuordnen')).toHaveCount(0);
 }
 /* Bildkarten in die Reihenfolge der Daten bringen (Tastatur: Pfeil links), dann „So ist es richtig?“ */
 async function ordneKarten(page, o) {
