@@ -124,3 +124,32 @@ Klick auf eine Stelle ohne Ort: eine kurze, freundliche Antwort der Erzählerin 
 ## Technik (Umsetzung)
 - `kern` (K16): `START` ist das Foyer; die Anfangsszene als geführtes Gespräch mit Tschaikowski (Figur im Foyer, nur bis `pip_da`) und Pip, mit Gabe der Karte (`hat_karte`, Gegenstand `karte`); Flaggen (`kennt_tsch`, `hat_karte`, `pip_da`, `nb_da`, `blatt_geklaut`, `kennt_ballett`) und die Texte aller Orte und Gespräche mit Varianten; Leerklick-Vorrat (`LEER`); Figuren als `gespraech`-Orte mit `figur:'<bild>'` (Bild `img/fig/<id>.webp`).
 - `ansicht` (A13): Anfangsszene (Gespräch im Foyer, Stolpern über Pip); Figuren im Raum (Sprite, antippbar); Notizbuch-Knopf erst bei `nb_da`, Kartenzugang erst bei `hat_karte`; Held und Pip größer mit Tiefenskalierung; Ringe und Beschriftungen weg, Schalter „Tippstellen zeigen“; Leerklick-Antworten.
+
+## Befunde nach Version 15 (Auftraggeber, 16.12.2026, entschieden)
+Die ganze Liste mit Rang steht in `STATUS.md` („Befunde aus den Spieltests“). Hier, was den Entwurf ändert.
+
+### Instrumente in der Tasche (B1)
+- **Kleine Instrumente sind Gegenstände** (Triangel, Tamburin, kleine Trommel, Becken, Glockenspiel, Flöte): Sie liegen in der Tasche, das Kind nimmt eines in die Hand und spielt (Melodieinstrument: eine benannte Melodie geführt oder frei; Schlagwerk: zu einer gehörten Melodie mittippen), danach steckt es das Instrument zurück.
+- **Große Instrumente bleiben an einem Ort** und sind dort spielbar: das Klavier bei Tschaikowski, die Harfe beim Instrumentenbauer, der **Kontrabass im Orchestergraben** (der Bühnenbauer schenkt ihn weiterhin und lässt ihn dorthin bringen: So wird er ihn los, und das Kind muss ihn nicht tragen).
+- **Im Notizbuch** bleibt eine Instrumentenkunde zum Nachlesen (Bild, Text, Klang), gespielt wird dort nicht mehr.
+- Alte Spielstände bekommen ihre gesammelten Instrumente in die Tasche.
+
+### Gefundene Nussknacker verschwinden (B15)
+Ein gefundener Nussknacker bleibt nicht am Fundort stehen und bekommt dort keinen Haken: Die Stelle ist danach leer. Gesammelt sieht man ihn im Aufgabenbuch.
+
+### Aufgabenbuch statt der Seite „Fragen“ (B16)
+Die Seite „Fragen“ im Notizbuch war fast immer leer. Sie wird zum **Aufgabenbuch**: Es zeigt, was das Kind gerade vorhat und was es schon geschafft hat.
+- **Hauptaufgaben** in der Reihenfolge, in der das Kind von ihnen erfährt, je Blatt und Auftrag in Schritten (zum Beispiel „Finde die Stücke des zweiten Notenblatts (2 von 3)“, „Setze das Blatt zusammen“, „Zeig es Tschaikowski“, „Lege es auf das Notenpult und finde heraus, wie das Stück heißt“; in Akt 2 „Hilf dem Bühnenbauer, die Kulissen zu retten“). Erledigtes ist abgehakt und bleibt lesbar; Künftiges, von dem das Kind noch nichts weiß, steht nicht da. Die offenen Fragen von bisher („Wie heißt das Stück?“) sind Aufgaben wie alle anderen.
+- **Nebenaufgaben:** die gefundenen Nussknacker (als kleine Sammlung), die gesammelten Instrumente, die gehörten Stücke.
+- **Fortschritt:** Ob die Nebenaufgaben mit Zahlen („3 von 9“) oder nur als Gesamtfortschritt gezeigt werden, entscheidet der Auftraggeber noch. Die Regeln liefern beides (gefunden, vorhanden, Anteil), die Darstellung wählt.
+- Die Texte der Aufgaben stehen in den Daten (kurz, in der Du-Form, ohne Lösung), nicht in der Darstellung.
+
+### Das lose Plakat (B11)
+- Es hängt **vor dem Theater** (dort liegt es in den Daten) und ist an einer abstehenden Ecke zu erkennen.
+- Antippen öffnet eine **Nahansicht** der Plakatwand. Mit leerer Hand rollt das Kind das Plakat ein und steckt es in die Tasche; dabei fällt der Notenfetzen heraus, Pip hebt ihn auf und gibt ihn dem Kind. Danach steht das Kind wieder auf dem Platz, die Plakatwand ist an der Stelle leer.
+- Das Plakat bleibt als Gegenstand ansehbar: ein Theaterzettel für das neue Ballett, „vom Komponisten von Schwanensee und Dornröschen“ (echter, gesetzter Text). Pips bisherige Frage nach Titel und Komponist entfällt als Abfrage: Das Kind liest beides auf dem Plakat, und Pip sagt einen Satz dazu.
+- Später kann das Plakat gebraucht werden (jemandem geben, der es wieder aufhängt, oder ein neues aufhängen): eigener Schritt, noch nicht entworfen.
+- Bilder: Nahansicht und Plakat werden erzeugt (ohne Schrift), die leere Wand und das Theaterbild ohne Plakat entstehen durch Bearbeiten der vorhandenen Bilder.
+
+### Kleinere Punkte
+Gestellte Fragen verschwinden (B4), Pflichtfrage nach dem Mäusekönig in der Anfangsszene und Tschaikowskis „keine Zeit“ (B12), versteckte Orte werden nie eingeblendet (B8), immer das Bild des Sprechers, bei der Auswahl der Angesprochene (B5), gewählte Antwort nicht wiederholen (B6), Pip läuft hinterher (B7), Buchhändler hinter dem Tresen (B14), Icons statt Emojis (B2, B3, B10), Violinschlüssel als eigene Zeichnung (B9).

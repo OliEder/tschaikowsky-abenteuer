@@ -121,3 +121,9 @@ Vorhanden sind Ausschnitte für Marsch, Zuckerfee, Trepak, Arabisch, Chinesisch 
 - **Stimmen für Nebenfiguren** sind offen (Buchhändler, Instrumentenbauer, Bühnenbauer, Ballettmeister, Dirigent, Händlerin, Hafenarbeiter, Drehorgelspieler). Jede Stimme und jeder Satz kostet eine Aufnahme. Vorschlag für die zweite Stufe: Kernpersonen mit eigener Stimme, übrige mit Erzählerin oder als Text.
 - **Der Spieler im Anime-Stil mit Geschlechtswahl** (Entwurf C) ist nicht Teil dieses Gerüsts. Texte bleiben geschlechtsneutral.
 - Der Entwurf vom 13.12. nennt „drei bis vier Akte“ und „sieben Notenblätter“. Dieses Gerüst bestätigt vier Akte und ändert die Zahl der Blätter auf acht.
+
+## Akt 4: Wer hat die Celesta beschädigt? (Entscheidung des Auftraggebers, 16.12.2026)
+- **Der Mäusekönig war es.** Nach Blatt 8, als alle glauben, es könne losgehen, fehlt in der Celesta ein Teil (ein Klangplättchen oder ein Hämmerchen): Er hat es gestohlen.
+- **Das Kind fordert ihn noch einmal heraus.** Er gibt das Teil erst her, wenn alle seine Rätsel gelöst sind. Dafür braucht das Kind sein ganzes Wissen aus dem Spiel (Instrumente und ihre Familien, die Tänze, hoch und tief, schnell und langsam, die Geschichte, wie die Celesta gebaut ist), ähnlich wie im Finale der ersten Fassung (Kapitelreise).
+- Ohne Scheitern: Wer eine Antwort nicht weiß, darf nachsehen (Notizbuch) und es wieder versuchen; der Mäusekönig ist ein Angeber, kein Schrecken.
+- Mit dem Teil setzt das Kind die Celesta instand (lange Plättchen klingen tiefer), dann beginnt die Aufführung.
