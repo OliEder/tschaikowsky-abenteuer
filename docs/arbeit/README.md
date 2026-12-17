@@ -7,12 +7,12 @@ Der Hauptordner selbst bleibt auf `main` und gehört dem Auftraggeber. Dort wird
 ## Arbeitsordner anlegen
 Im Hauptordner einmal je Strang:
 ```sh
-git worktree add .worktrees/kern -b strang/kern design/spielwelt
-git worktree add .worktrees/ansicht -b strang/ansicht design/spielwelt
-git worktree add .worktrees/offline -b strang/offline design/spielwelt
-git worktree add .worktrees/medien -b strang/medien design/spielwelt
+git worktree add .worktrees/kern -b strang/kern main
+git worktree add .worktrees/ansicht -b strang/ansicht main
+git worktree add .worktrees/offline -b strang/offline main
+git worktree add .worktrees/medien -b strang/medien main
 ```
-`design/spielwelt` ist die Grundlage, bis der Auftraggeber sie nach `main` übernommen hat; danach `main`. In jedem neuen Arbeitsordner einmal `npm install`, dann Claude Code dort starten. Aus einem Arbeitsordner findet man den Hauptordner mit `cd "$(git rev-parse --path-format=absolute --git-common-dir)/.."`.
+Grundlage ist `main`. In jedem neuen Arbeitsordner einmal `npm install`, dann Claude Code dort starten. Einmal je Klon `git config core.hooksPath tools/hooks` (prüft vor jedem Commit, ob Drehbuch und Block „Stand“ aktuell sind; gilt für alle Arbeitsordner). Aus einem Arbeitsordner findet man den Hauptordner mit `cd "$(git rev-parse --path-format=absolute --git-common-dir)/.."`.
 
 Alle Arbeitsordner teilen dasselbe Git-Verzeichnis. Branches und Commits sind sofort überall sichtbar, ohne Push. Mit `git merge strang/kern` holt man fertige Arbeit eines anderen Strangs in den eigenen Ordner. `.worktrees/` ist in `.gitignore` eingetragen.
 
