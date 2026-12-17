@@ -811,5 +811,23 @@ Kurze Einzeltöne und Schläge je Instrument, die das Spiel im Browser einzeln a
   - Weitere vorbereitete Instrumente (Klarinette, Oboe, Fagott, Piccolo, Celesta, Harfe, Trompete, Horn, Violine, kleine Trommel, Becken, Pauke) liegen in der Klangwerkstatt und kommen mit Akt 3 und 4.
   - Das Offline-Paket muss `audio/spiel` aufnehmen (`tools/paket.js`, Integration).
 
+## Das Nussknacker-Plakat und erste Bildfolgen (Welle 13, 17.12.2026)
+Entscheidung des Auftraggebers: Das Plakat vor dem Theater zeigt statt der Ballerina den Nussknacker mit Clara vor dem Weihnachtsbaum, druckfrisch, im Jugendstil. Bewusste Abweichung von „Sankt Petersburg 1892“: Bildplakate dieser Art wurden dort erst 1897 in der ersten internationalen Plakatausstellung gezeigt; das Spiel soll darauf hinweisen (`docs/entscheidungen.md`). Das Plakat hängt von Anfang an, lose wird es erst später.
+
+| Datei | Herkunft | Inhalt |
+|---|---|---|
+| Motiv (nicht im Projekt, Original 1792×2400) | Artlist, Nano Banana 2, Bild-zu-Bild: Rahmen und Schriftfelder aus Erzeugung `01a28340-9898-7a1e-8657-7b44d4f9ea4e` (Ausgabe 1, Stilvorlage Plakatwand `01a27fc8-a496-7687-a0b1-e70ee1355233`), Mittelbild ersetzt in Erzeugung `01a28347-2bfc-7126-8649-4a39f081c3d3` (Ausgabe 0); je 260 Credits für zwei Bilder | Nussknacker und Clara, ohne Schrift |
+| `img/gegenstaende/plakat.jpg` | das Motiv mit gesetztem Text, 720×964, JPEG Qualität 88 | flaches Plakat zum Ansehen. Der Text steht jetzt im Bild: „Der Nussknacker“, „Ballett in zwei Akten“, „Musik vom Komponisten von „Schwanensee“ und „Dornröschen““, „Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892“. Schrift Federo (Cyreal, SIL Open Font License 1.1, aus google/fonts), 132, 64, 41 und 41 Pixel bei 1792×2400, Farbe 46/36/40. Die Felder `oben` und `unten` in `GEGENSTAENDE.plakat.schau` (`kern`) entfallen damit. |
+| `img/szenen/plakatwand.jpg` | direkt bearbeitet: das Plakat auf der Fläche des alten Papiers (440,146 bis 840,656); die abstehende Ecke und das Brett dahinter stammen aus dem bisherigen Bild | Nahansicht mit neuem Plakat |
+| `img/szenen/aussen-theater.jpg`, `img/szenen/aussen-theater-plakat-lose.jpg` | direkt bearbeitet: das Plakat perspektivisch auf die Kanten des alten Papiers gesetzt (Ecken 705,318.8; 786,302.1; 786,490.4; 705,481.5), nur dort, wo vorher Papier war (die Laterne bleibt davor); in der losen Fassung bleibt die abstehende Ecke des bisherigen Bildes | Theaterfront mit neuem Plakat, einmal glatt, einmal mit loser Ecke |
+| `img/anim/plakat-ecke-theater.webp` | SpriteCook (Tarif Starter, Ergebnisse privat): Ausschnitt 640,260 bis 860,540 der losen Fassung dreifach vergrößert hochgeladen (Asset `ffecb7a2-ed59-4a9c-98ea-a34736f11cb0`), Animation `2bfa690d-9f2f-44be-8ffa-a7faeef3ae1c` (8 Bilder, 20 Credits); daraus nur das Feld der Ecke mit weichem Rand | Streifen aus 8 Bildern je 88×88 (gezeigt 44×44 an Szenenpixel 750, 451.67). Nur die Bilder 0 bis 2 taugen: Folge 0,1,0,1,0 (dezent) oder 0,1,2,1,0,1,0, dazwischen Pause. Ab Bild 3 klappt die Ecke um. |
+| `img/anim/pip-fetzen.webp` | SpriteCook: `img/fig/pip.webp` hochgeladen (Asset `620c30bc-9138-4be3-9516-7ff2cb0c5b91`), Standbild mit angehobener Pfote und Notenfetzen `85b38dfd-afe5-4e11-ad1c-ec2e4624a112` (12 Credits), Animation `524e3aba-41d0-4d96-b1b3-d43643683d8e` (8 Bilder, 20 Credits) | Streifen aus 8 Bildern je 360×640, Schleife bei 8 Bildern je Sekunde: Pip hält den Notenfetzen in der Pfote und winkt leicht. Die Füße sind unten knapp angeschnitten (Pip kommt von unten ins Bild). |
+
+Unverändert: `img/szenen/plakatwand-leer.jpg` (zeigt noch den Abdruck des alten Plakats, sollte geglättet werden), `img/szenen/aussen-theater-ohne-plakat.jpg`, `img/gegenstaende/plakat-rolle.webp` (im Rollenende ist noch ein Stück der rosa Ballerina zu sehen).
+
+Das Skript, das die vier Bilder aus dem Motiv und den bisherigen Fassungen erzeugt hat, liegt als `docs/medien-quellen/plakat-einbau.py` (Aufruf: `python3 plakat-einbau.py <Ordner mit plakat-c-text.png und pip-winkt-sheet.png> <Projektordner>`; es braucht die Fassungen vor diesem Commit als Eingang).
+
+Lehren zu SpriteCook: Helles Papier immer mit seinem Hintergrund und ohne Freistellung animieren (sonst wird das Papier weggeschnitten). Erzeugte Bildfolgen verschieben Motiv und Schrift, deshalb nur den bewegten Bereich übernehmen und das Einrollen des Plakats rechnen statt erzeugen. Im kostenlosen Tarif sind Ergebnisse öffentlich; die zwei Proben mit der Spielerin (`586fb5df-7172-448f-8386-6a99563f8c52`, `bbe271f7-6e27-4db3-88b2-d6bb7a051784`) sind es noch.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
