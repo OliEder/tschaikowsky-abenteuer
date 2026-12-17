@@ -20,6 +20,34 @@ Eine Uhr (Nummer 1 unten): Musik im selben `AudioContext` abspielen und dessen U
 - Die Balken in der Notenzeile bleiben vorerst so (Überlappen der Enden bei dichten Vierteln, Rasseln oben und Schlagen unten, Note bleibt bis zum Loslassen stehen). **Kurz vor dem Erzeugen der Sprachaufnahmen** wird entschieden, ob noch einmal umgestellt wird (auch: Schlag als gewöhnliche Note oder als Kreuz; Pip erklärt das Tamburin nach dem ersten Spielen, `docs/entscheidungen.md`).
 - **Länger spielen:** Die Runde bricht ab, wenn man gerade im Fluss ist. Heute: 8 Takte voreingestellt, 16 wählbar; die Aufnahmen sind kurz (Marsch 16 Takte, Walzer 27). Gewünscht ist, weiterspielen zu können. Wege: Voreinstellung auf die ganze Aufnahme; nahtlos im Kreis weiterspielen, solange man will (wie beim alten Mittippen), mit Wertung je Durchgang; längere Aufnahmen aus der Klangwerkstatt.
 
+## Bestandsaufnahme der Einzeltöne (18.12.2026, Schritt 0)
+Quelle: `audio/spiel/index.json` (je Ton `midi`, `datei`, optional `vorlauf_ms`), im Spiel `toeneFuer`, `tonWaehlen` (schiebt in Oktaven in den Umfang, dann nächster vorhandener Ton), `SPIEL` (geladener Index). Töne liegen chromatisch, jeder Halbton.
+
+| Instrument | Umfang (MIDI) | Töne |
+|---|---|---|
+| Flöte | 67 (g4) bis 96 (c7) | 30 |
+| Klavier | 48 (c3) bis 84 (c6) | 37 |
+| Harfe | 55 (g3) bis 96 (c7) | 42 |
+| Celesta, Glockenspiel | 72 (c5) bis 96 (c7) | je 25 |
+| Kontrabass (gestrichen, gezupft) | 28 (e1) bis 60 (c4) | je 33 |
+| Triangel | ohne Tonhöhe | `offen`, `gedaempft` |
+| Tamburin | ohne Tonhöhe | `schlag`, `schuettler` |
+
+Tonhöhen der Melodien (`KATALOG.melodien`, tiefster bis höchster Ton) und wer sie ohne Umstimmen und ohne Oktavsprung spielen kann:
+
+| Stück | Umfang (MIDI) | Flöte | Klavier | Harfe | Celesta/Glockenspiel |
+|---|---|---|---|---|---|
+| Marsch | 74 bis 78 | ja | ja | ja | ja |
+| Walzer | 69 bis 79 | ja | ja | ja | nein (a4 fehlt, 3 Halbtöne) |
+| Zuckerfee | 74 bis 79 | ja | ja | ja | ja |
+| Trepak | 72 bis 79 | ja | ja | ja | ja |
+| Ouvertüre, Chinesisch | 70 bis 82 | ja | ja | ja | nein (2 Halbtöne) |
+| Arabisch, Spanisch | 67 bis 79 | ja | ja | ja | nein (5 Halbtöne) |
+| Schneeflocken | 64 bis 79 | nein, e4 fehlt (3 Halbtöne) | ja | ja | nein |
+| Rohrflöten | 61 bis 79 | nein, c#4 fehlt (6 Halbtöne) | ja | ja | nein |
+
+Folgerung: Für Marsch und Walzer reichen die Flötentöne ohne Lücke. Für Triangel und Tamburin (Begleitmelodie aus Einzeltönen) nimmt das Spiel das Klavier: es deckt alle zehn Melodien vollständig ab. Umstimmen ist nicht nötig; wo ein Ton unter dem Umfang liegt (Flöte bei Schneeflocken und Rohrflöten), springt `tonWaehlen` eine Oktave hoch. Es fehlen keine Klangdateien für die Prototypen. Wünsche an die Klangwerkstatt: Flöte ab d4 abwärts ergänzen (Rohrflöten, Schneeflocken), tiefere Celesta- und Glockenspieltöne (a4 und tiefer).
+
 ## Blockiert durch
 nichts
 
