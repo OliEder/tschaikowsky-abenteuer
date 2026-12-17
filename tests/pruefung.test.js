@@ -1846,6 +1846,28 @@ test('prüfen: bilder eines Raums sind Zeilen mit Bild unter img/szenen/ und bek
 });
 
 /* ---- K30b: vorläufige Melodie ohne Noten ---- */
+/* ---- Plakat: bildfolge (Raumzustand und Ort) und einrollen (Ort) ---- */
+const FOLGE=()=>({bild:'img/anim/plakat-ecke-theater.webp',bilder:8,px:[750,451.67,44,44],folge:[0,1,0,1,0],takt:160,pause:2200});
+test('prüfen: bildfolge an einem Raumzustand und an einem Ort, einrollen an einem Gegenstand sind gültig',()=>{
+  const R=welt();R.b.bilder=[{wenn:['offen'],bild:'img/szenen/b-probe.jpg',bildfolge:FOLGE()}];
+  R.a.orte[0].einrollen={px:[440,146,400,510],fetzen:[645,408]};
+  R.b.orte[3].bildfolge={bild:'img/anim/pip-fetzen.webp',bilder:8,folge:[0,1,2,3,4,5,6,7],takt:125,pause:0};
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
+for(const[wer,aendere,meldung]of[
+ ['Raumzustand ohne px',R=>{delete R.b.bilder[0].bildfolge.px},'b: bilder Nr. 1: bildfolge am Raumbild braucht px'],
+ ['Bild nicht unter img/anim',R=>{R.b.bilder[0].bildfolge.bild='img/szenen/x.webp'},'b: bilder Nr. 1: bildfolge: bild muss unter img/anim/ liegen und auf .webp enden'],
+ ['bilder keine Zahl',R=>{R.b.bilder[0].bildfolge.bilder='8'},'b: bilder Nr. 1: bildfolge: bilder muss eine ganze Zahl von 2 bis 64 sein'],
+ ['folge über das Ende',R=>{R.b.bilder[0].bildfolge.folge=[0,8]},'b: bilder Nr. 1: bildfolge: folge muss eine Liste von Bildnummern von 0 bis bilder-1 sein'],
+ ['folge leer',R=>{R.b.bilder[0].bildfolge.folge=[]},'b: bilder Nr. 1: bildfolge: folge muss eine Liste von Bildnummern von 0 bis bilder-1 sein'],
+ ['takt zu klein',R=>{R.b.bilder[0].bildfolge.takt=5},'b: bilder Nr. 1: bildfolge: takt muss eine ganze Zahl von 40 bis 2000 sein (Millisekunden je Bild)'],
+ ['pause negativ',R=>{R.b.bilder[0].bildfolge.pause=-1},'b: bilder Nr. 1: bildfolge: pause muss eine ganze Zahl von 0 bis 20000 sein (Millisekunden)'],
+ ['px mit drei Zahlen',R=>{R.b.bilder[0].bildfolge.px=[1,2,3]},'b: bilder Nr. 1: bildfolge: px muss [links, oben, Breite, Höhe] sein (Breite und Höhe größer 0)'],
+ ['Ort: Bild fehlt',R=>{R.b.orte[3].bildfolge=FOLGE();delete R.b.orte[3].bildfolge.bild},'b.tor: bildfolge: bild muss unter img/anim/ liegen und auf .webp enden'],
+ ['einrollen ohne fetzen',R=>{R.a.orte[0].einrollen={px:[1,2,3,4]}},'a.dose: einrollen braucht px [links, oben, Breite, Höhe] und fetzen [x, y] innerhalb von px'],
+ ['fetzen außerhalb',R=>{R.a.orte[0].einrollen={px:[440,146,400,510],fetzen:[100,100]}},'a.dose: einrollen braucht px [links, oben, Breite, Höhe] und fetzen [x, y] innerhalb von px'],
+ ['einrollen an einer Figur',R=>{R.b.orte[3].einrollen={px:[440,146,400,510],fetzen:[645,408]}},'b.tor: einrollen nur an einem Gegenstand'],
+]){test('prüfen: Plakat-Felder: '+wer,()=>{const R=welt();R.b.bilder=[{wenn:['offen'],bild:'img/szenen/b-probe.jpg',bildfolge:FOLGE()}];aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)})}
 test('prüfen: eine vorläufige Melodie (vorlaeufig:true) braucht nur Namen und Fundort; Noten, Takt und Klänge kommen später',()=>{
   const k=katOk();k.melodien.schnee={name:'Schneeflockenwalzer',fundort:'aus der Werkstatt',vorlaeufig:true,ohneBlatt:true,aehnlich:[]};
   assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[]);
@@ -2059,10 +2081,10 @@ test('prüfen: ein Gegenstand mit Bild und Schaubild (gesetzter Text oben und un
 for(const[wer,aendere,meldung]of[
  ['Bild außerhalb von img/gegenstaende',G=>{G.rolle.bild='img/fig/pip.webp'},'Gegenstand rolle: bild muss unter img/gegenstaende/ liegen'],
  ['Schaubild ohne ansehen',G=>{delete G.rolle.ansehen},'Gegenstand rolle: schau nur mit ansehen'],
- ['Schaubild ohne Bild',G=>{delete G.rolle.schau.bild},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen'],
- ['Schaubild mit drei Zeilen oben',G=>{G.rolle.schau.oben=['a','b','c']},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen'],
- ['Schaubild ohne Text unten',G=>{G.rolle.schau.unten=[]},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen'],
- ['Schaubild mit zu langer Zeile',G=>{G.rolle.schau.unten=['x'.repeat(61)]},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen'],
+ ['Schaubild ohne Bild',G=>{delete G.rolle.schau.bild},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/'],
+ ['Schaubild mit drei Zeilen oben',G=>{G.rolle.schau.oben=['a','b','c']},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/'],
+ ['Schaubild ohne Text unten',G=>{G.rolle.schau.unten=[]},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/'],
+ ['Schaubild mit zu langer Zeile',G=>{G.rolle.schau.unten=['x'.repeat(61)]},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/'],
 ])test('prüfen: '+wer,()=>{const G=gegSchau();aendere(G);hat(pruefGeg(G),meldung)});
 test('Suchlauf: eine Nahansicht ist ein Raum wie jeder andere (betreten, Fund, zurück)',()=>{
   const l=PRUEFUNG.loesbar(nahWelt(),KOMBI,START,z=>z.tasche.includes('zettel')&&z.raum==='a');assert.deepEqual([l.loesbar,l.nie],[true,[]]);

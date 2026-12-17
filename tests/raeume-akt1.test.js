@@ -416,8 +416,9 @@ test('B11: Wer die Nahansicht nach dem Einrollen verlässt, kommt wieder hinein 
   assert.equal(WELT.karteHier(RAEUME,z).id,'zurueck');assert.equal(KARTE.raumStation.plakatwand,'theater');
   z.raum='buero';assert.equal(WELT.karteHier(RAEUME,z),null,'ein gewöhnlicher Innenraum bleibt ohne Karte');
 });
+const PLAKATTEXT='Der Nussknacker Ballett in zwei Akten Musik vom Komponisten von „Schwanensee“ und „Dornröschen“ Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892';
 test('B11: Pips Frage: welches Ballett war nicht von Tschaikowski (Coppélia von Delibes); die drei anderen nennt das Plakat; ohne Scheitern (Pip schaut noch einmal hin); drei Hinweisstufen',()=>{
-  const o=ort('plakatwand','fetzen'),q=o.raetsel,s=GEGENSTAENDE.plakat.schau,text=[...s.oben,...s.unten].join(' ');
+  const o=ort('plakatwand','fetzen'),q=o.raetsel,text=PLAKATTEXT; // der Text steht im Bild img/gegenstaende/plakat.jpg, nicht mehr in den Daten
   assert.equal(q.a[0],'Coppélia');assert.deepEqual(q.a.slice(1).sort(),['Der Nussknacker','Dornröschen','Schwanensee']);
   for(const b of q.a.slice(1))assert.ok(text.includes(b),'das Plakat nennt '+b);assert.ok(!text.includes('Coppélia'));
   assert.match(q.why,/^P\|/);assert.match(q.why,/Schwanensee und Dornröschen/);assert.match(o.nach.join(' '),/Delibes/);assert.match(o.nach.join(' '),/Sankt Petersburg/);
@@ -426,9 +427,9 @@ test('B11: Pips Frage: welches Ballett war nicht von Tschaikowski (Coppélia von
   for(const id of['plakat','fetzen'])assert.equal(ort('plakatwand',id).hinweise.length,3,id);
   assert.ok(!/Coppélia|Delibes/.test(o.hinweise.join(' ')),'kein Hinweis verrät die Antwort');
 });
-test('B11: Das Plakat bleibt als Gegenstand ansehbar: als Rolle in der Tasche, flach mit gesetztem Text aus den Daten (Titel, Komponist von Schwanensee und Dornröschen, Ort und Datum der Uraufführung)',()=>{
+test('B11: Das Plakat bleibt als Gegenstand ansehbar: als Rolle in der Tasche, flach, der Text steht im Bild',()=>{
   const z=vorDemTheater();z.tasche.push('plakat');const g=WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,'plakat');
-  assert.deepEqual(g.schau,{bild:'img/gegenstaende/plakat.jpg',oben:['Der Nussknacker','Ballett in zwei Akten'],unten:['Musik vom Komponisten von „Schwanensee“ und „Dornröschen“','Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892']});
+  assert.deepEqual(g.schau,{bild:'img/gegenstaende/plakat.jpg'},'der Text steht im Bild');
   assert.ok(g.lines.length>=1&&g.lines.length<=2);
   const t=WELT.taschenInhalt(z,GEGENSTAENDE,KOMBI,KATALOG).gegenstaende.find(x=>x.id==='plakat');assert.equal(t.bild,'img/gegenstaende/plakat-rolle.webp');
   assert.ok(t.aktionen.some(a=>a.art==='ansehen')&&t.aktionen.some(a=>a.art==='hand'));
@@ -584,4 +585,36 @@ test('Suchlauf: die Flöte ist schon vor dem Fund am Marktstand zu haben; sie ä
   assert.equal(lauf('k27:floete_vor_stand',R,KOMBI,z=>z.flaggen['instrument:floete']===true&&!z.erledigt['markt.stand']).loesbar,true);
   const ohne=kopie(RAEUME);ohne.markt.orte.find(o=>o.id==='spieler').start.shift();
   assert.equal(lauf('k27:ohne_floete',ohne,KOMBI,ZIEL).loesbar,true,'ohne die Bitte bleibt das Spiel lösbar');
+});
+
+/* ---- Auftrag „Plakat“ (17.12.2026): Nussknacker und Clara statt Ballerina, Notenstück fällt, Pip hebt es auf, Bildfolgen und einrollen als Daten ---- */
+const zeilenText=o=>JSON.stringify(o);
+test('Plakat: keine Ballerina und keine Tänzerin auf dem Plakat; der Nussknacker mit Clara vor dem Weihnachtsbaum; der Wortlaut auf dem Plakat bleibt',()=>{
+  const gross=ort('theater_aussen','plakat'),t=zeilenText([gross.reaktionen,gross.sonst,GEGENSTAENDE.plakat.ansehen]);
+  assert.ok(!/Ballerina|Tänzerin|Zehenspitzen/.test(t),t);assert.match(t,/Nussknacker/);assert.match(t,/Clara/);assert.match(t,/Weihnachtsbaum/);
+  const p=gross.reaktionen[0].lines.join(' ');assert.match(p,/Der Nussknacker\. Ballett in zwei Akten\. Musik: P\. Tschaikowski\./);
+  assert.ok(!('oben'in GEGENSTAENDE.plakat.schau)&&!('unten'in GEGENSTAENDE.plakat.schau),'der Text steht im Bild');
+  assert.equal(RAEUME.theater_aussen.fertig,false);assert.equal(RAEUME.plakatwand.fertig,false);
+});
+test('Plakat: Beim Einrollen fällt das Notenstück zu Boden, Pip hebt es auf und gibt es erst nach der richtigen Antwort her',()=>{
+  const e=ort('plakatwand','plakat'),f=ort('plakatwand','fetzen'),t=e.lines.join(' ');
+  assert.match(t,/zu Boden/);assert.match(f.cap,/Pip/);assert.ok(/heb|hebe/.test(t),'Pip hebt es auf');assert.ok(!e.gibt||e.gibt==='plakat','das Einrollen gibt nur das Plakat');
+  assert.equal(f.gibt,'blatt2_c','erst die Antwort gibt das Stück');assert.match(f.nach.join(' '),/Hier, bitte/);
+  const z=vorDemTheater();WELT.ausloesen(z,RAEUME,'plakat_lose');WELT.ausloesen(z,RAEUME,'plakat',undefined,()=>0,HAND_SAETZE);
+  assert.ok(!z.tasche.includes('blatt2_c'),'nach dem Einrollen hat Pip das Stück');WELT.ausloesen(z,RAEUME,'fetzen');WELT.geloest(z,RAEUME,'fetzen');assert.ok(z.tasche.includes('blatt2_c'));
+});
+test('Plakat, Regel 15: die Antwort auf eine falsche Frage gehört zum Rätsel, ohne Sonderhilfe: kein „Ich helfe“, kein „noch einmal“, kein Zähler',()=>{
+  const f=ort('plakatwand','fetzen'),why=f.raetsel.why;
+  assert.ok(!/helf|noch einmal|nochmal|versuch|Versuch|Moment|doch|\d/.test(why),why);assert.match(why,/Schwanensee und Dornröschen/);
+  assert.equal(f.raetsel.zaehler,undefined);assert.equal(f.hinweise.length,3);
+});
+const bildDa=f=>assert.ok(fs.existsSync(path.join(__dirname,'..',f)),'Datei fehlt: '+f);
+test('Plakat: bildfolge am Raumzustand (lose Ecke), einrollen an der Nahansicht und bildfolge für Pip mit dem Stück, mit den vereinbarten Werten; die Bilder liegen vor',()=>{
+  const b=RAEUME.theater_aussen.bilder.find(x=>x.bild==='img/szenen/aussen-theater-plakat-lose.jpg');
+  assert.deepEqual(b.bildfolge,{bild:'img/anim/plakat-ecke-theater.webp',bilder:8,px:[750,451.67,44,44],folge:[0,1,0,1,0],takt:160,pause:2200});
+  assert.deepEqual(b.nicht,['plakat_ab'],'nur solange das Plakat lose hängt');
+  assert.deepEqual(ort('plakatwand','plakat').einrollen,{px:[440,146,400,510],fetzen:[645,408]});
+  assert.deepEqual(ort('plakatwand','fetzen').bildfolge,{bild:'img/anim/pip-fetzen.webp',bilder:8,folge:[0,1,2,3,4,5,6,7],takt:125,pause:0});
+  for(const f of['img/anim/plakat-ecke-theater.webp','img/anim/pip-fetzen.webp'])bildDa(f);
+  for(const[,r]of Object.entries(RAEUME)){for(const x of r.bilder||[])if(x.bildfolge)bildDa(x.bildfolge.bild);for(const o of r.orte)if(o.bildfolge)bildDa(o.bildfolge.bild)}
 });

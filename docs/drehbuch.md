@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 4cc18b4 vom 2026-12-17
+Stand der Daten: Commit 11beda7 vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -293,9 +293,9 @@ _Entwurf · mit Schneefall · auf der Karte: Mariinski-Theater · Randnotiz: Fig
 
 ![Bild: Vor dem Mariinski-Theater, wenn das Merkzeichen „plakat\_ab“ gesetzt ist](drehbuch-bilder/aussen-theater-ohne-plakat.jpg)
 
-- **Anderes Raumbild,** wenn Tschaikowski das Kind nach dem zweiten Blatt geschickt hat (und keine Zeile davor gilt):
+- **Anderes Raumbild,** wenn Tschaikowski das Kind nach dem zweiten Blatt geschickt hat und das Merkzeichen „plakat\_ab“ nicht gesetzt ist (und keine Zeile davor gilt):
 
-![Bild: Vor dem Mariinski-Theater, wenn Tschaikowski das Kind nach dem zweiten Blatt geschickt hat](drehbuch-bilder/aussen-theater-plakat-lose.jpg)
+![Bild: Vor dem Mariinski-Theater, wenn Tschaikowski das Kind nach dem zweiten Blatt geschickt hat und das Merkzeichen „plakat\_ab“ nicht gesetzt ist](drehbuch-bilder/aussen-theater-plakat-lose.jpg)
 
 <a id="ort-theater_aussen-plakat"></a>
 #### Plakat · Ansehen
@@ -303,12 +303,12 @@ _Entwurf · mit Schneefall · auf der Karte: Mariinski-Theater · Randnotiz: Fig
 _Rechts im Bild · Kennung `theater_aussen.plakat`_
 
 - **Beim ersten Antippen**:
-  - `THA-plakat-01` **Erzählerin:** Auf dem Plakat tanzt eine Ballerina. Darüber steht: Der Nussknacker. Ballett in zwei Akten. Musik: P. Tschaikowski.
+  - `THA-plakat-01` **Erzählerin:** Auf dem Plakat stehen der Nussknacker und Clara vor einem Weihnachtsbaum. Dazu steht dort: Der Nussknacker. Ballett in zwei Akten. Musik: P. Tschaikowski.
   - `THA-plakat-02` **Erzählerin:** Ein Ballett ist eine Geschichte, die getanzt wird, zur Musik eines Orchesters.
   - `THA-plakat-03` **Pip:** Mein Zuhause, das Mariinski-Theater! Es wurde 1860 eröffnet.
   - → Notizbuch: „Das Mariinski-Theater“ wird eingetragen ([Grundwissen](#nb-mariinski)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `THA-plakat-04` **Erzählerin:** Die Tänzerin auf dem Plakat balanciert auf den Zehenspitzen.
+  - `THA-plakat-04` **Erzählerin:** Hinter Clara und dem Nussknacker auf dem Plakat leuchtet der Weihnachtsbaum.
   - `THA-plakat-05` **Erzählerin:** Schnee fällt auf die Laternen vor dem Theater.
 
 <a id="ort-theater_aussen-tuer"></a>
@@ -2649,8 +2649,8 @@ _Unten in der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck 
 _Zu sehen, wenn das Merkzeichen „plakat\_ab“ nicht gesetzt ist._
 
 - **Beim Fund** (nur einmal; danach ist hier nichts mehr):
-  - `PLA-plakat-01` **Erzählerin:** Du rollst das Plakat vorsichtig ein und steckst es in deine Tasche. Da flattert ein Fetzen Papier heraus!
-  - `PLA-plakat-02` **Pip:** Hab ihn! Moment, was stand da? „Vom Komponisten von Schwanensee und Dornröschen“ … Hm.
+  - `PLA-plakat-01` **Erzählerin:** Du rollst das Plakat vorsichtig ein und steckst es in deine Tasche. Dabei löst sich ein Fetzen Papier und fällt zu Boden.
+  - `PLA-plakat-02` **Pip:** Den hebe ich auf! Was stand da denn? „Vom Komponisten von Schwanensee und Dornröschen“ … Hm.
 - → Das Kind bekommt „Plakat“. Merkzeichen: Noch ohne Beschreibung im Drehbuch.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `PLA-plakat-03` **Pip:** Sieh mal, unten rechts! _(Stufe 1)_
@@ -2666,7 +2666,7 @@ _Zu sehen, wenn das Merkzeichen „plakat\_ab“ gesetzt ist._
 
 - **Frage:** „Pip grübelt: Welches dieser Ballette war gleich noch einmal nicht von Tschaikowski?“ Richtig: **Coppélia**. Zur Wahl außerdem: „Schwanensee“, „Dornröschen“, „Der Nussknacker“.
 - Bei einer falschen Antwort:
-  - `PLA-fetzen-01` **Pip:** Moment, auf dem Plakat steht es doch: vom Komponisten von Schwanensee und Dornröschen. Und der Nussknacker ist sein neues Ballett! _(falsch)_
+  - `PLA-fetzen-01` **Pip:** Auf dem Plakat steht: vom Komponisten von Schwanensee und Dornröschen. Und der Nussknacker ist sein neues Ballett. _(falsch)_
 - **Gelöst:**
   - `PLA-fetzen-02` **Pip:** Genau, „Coppélia“! Das hat der Franzose Léo Delibes geschrieben. In Sankt Petersburg wurde es auch getanzt, darum bringe ich es immer durcheinander.
   - `PLA-fetzen-03` **Pip:** Ach ja, dein Notenfetzen! Hier, bitte.
@@ -3931,7 +3931,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 - Woher: [Loses Plakat (An der Plakattafel)](#ort-plakatwand-plakat). Gebraucht für: –.
 - **Groß ansehen:**
-  - `GEG-plakat-01` **Erzählerin:** Ein Theaterplakat mit einer Tänzerin auf den Zehenspitzen. Es kündigt das neue Ballett an.
+  - `GEG-plakat-01` **Erzählerin:** Ein Theaterplakat: der Nussknacker und Clara vor dem Weihnachtsbaum. Es kündigt das neue Ballett an.
   - `GEG-plakat-02` **Pip:** Heb es gut auf! Vielleicht will es jemand wieder aufhängen.
 - _Kein Ansehen._
 
@@ -4461,6 +4461,8 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
   - `["ballettsaal","zuschauerraum","orchestergraben","suesswaren_aussen","suesswaren","buehnenbau_aussen","buehnenbau"]`
 - **Unbekanntes Feld** `AKTE[2].raeume`
   - `["kaffeehaus_aussen","kaffeehaus","teestube","hafen","instrumentenbauer_aussen","instrumentenbauer"]`
+- **Unbekanntes Feld** `RAEUME.theater_aussen.bilder[1].bildfolge`
+  - `{"bild":"img/anim/plakat-ecke-theater.webp","bilder":8,"px":[750,451.67,44,44],"folge":[0,1,0,1,0],"takt":160,"pause":2200}`
 - **Unbekanntes Feld** `RAEUME.markt.orte[3].akt`
   - `3`
 - **Unbekanntes Feld** `RAEUME.arbeitszimmer.orte[6].akt`
@@ -4497,8 +4499,12 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
   - `true`
 - **Unbekanntes Feld** `RAEUME.plakatwand.orte[1].folgt`
   - `"fetzen"`
+- **Unbekanntes Feld** `RAEUME.plakatwand.orte[1].einrollen`
+  - `{"px":[440,146,400,510],"fetzen":[645,408]}`
 - **Unbekanntes Feld** `RAEUME.plakatwand.orte[2].folgt`
   - `"zurueck"`
+- **Unbekanntes Feld** `RAEUME.plakatwand.orte[2].bildfolge`
+  - `{"bild":"img/anim/pip-fetzen.webp","bilder":8,"folge":[0,1,2,3,4,5,6,7],"takt":125,"pause":0}`
 - **Unbekanntes Feld** `KATALOG.aufgaben`
   - `{"muster":{"finden":"Finde die Stücke {gen}.","zusammen":"Setze {akk} zusammen.","zeigen":"Zeig {akk} Tschaikowski.","benennen":"Leg {akk} auf das Notenpult und finde heraus, wie das Stück heißt."},"gewichte":{"haupt":0.7,"nussknacker":0.1,"instrumente":0.1,"stuecke":0.1},"haupt":[{"id":"auftrag1","akt":1,"ende":true,"text":"Hilf Tschaikowski, seine verschwundenen Notenblätter wiederzufinden.","bekannt":["blatt_geklaut"],"erledigt":["akt1_ende"]},{"blatt":"b1","akt":1,"ordnung":"erste","bekannt":["blatt_geklaut"]},{"id":"schloss","akt":1,"text":"Finde heraus, welche Zahl das Schloss der Schublade öffnet.","bekannt":["gelernt:jahr1892"],"erledigt":["geklaert:jahr1892"]},{"blatt":"b2","akt":1,"ordnung":"zweite","bekannt":["blatt2_suche"]},{"id":"auftrag2","akt":2,"ende":true,"text":"Hilf dem Dirigenten: Für die Proben braucht er die übrigen Notenblätter.","bekannt":["auftrag2"],"erledigt":["akt2_ende"]},{"blatt":"b3","akt":2,"ordnung":"dritte","bekannt":["auftrag2"]},{"id":"kulissen","akt":2,"text":"Hilf dem Bühnenbauer, die Kulissen wieder aufzustellen.","bekannt":["gelernt:handlung2"],"erledigt":["buehnenbild_steht"]},{"blatt":"b4","akt":2,"ordnung":"vierte","bekannt":["blatt3_bena …`
 - **Unbekanntes Feld** `GEGENSTAENDE.triangel.instrument`
@@ -4516,7 +4522,7 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
 - **Unbekanntes Feld** `GEGENSTAENDE.plakat.bild`
   - `"img/gegenstaende/plakat-rolle.webp"`
 - **Unbekanntes Feld** `GEGENSTAENDE.plakat.schau`
-  - `{"bild":"img/gegenstaende/plakat.jpg","oben":["Der Nussknacker","Ballett in zwei Akten"],"unten":["Musik vom Komponisten von „Schwanensee“ und „Dornröschen“","Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892"]}`
+  - `{"bild":"img/gegenstaende/plakat.jpg"}`
 - **Unbekanntes Feld** `KARTE.stationen.hafen.akt`
   - `3`
 - **Unbekanntes Feld** `KARTE.stationen.hafen.spaeter`
@@ -4542,6 +4548,7 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
 - Unbekanntes Feld: AKTE\[2\].raeume
 - Überblick veraltet: es fehlen theater\_aussen.plakat2
 - Merkzeichen ohne Beschreibung: plakat\_ab
+- Unbekanntes Feld: RAEUME.theater\_aussen.bilder\[1\].bildfolge
 - Merkzeichen ohne Beschreibung: plakat\_frage
 - Merkzeichen ohne Beschreibung: auftrag3
 - Unbekanntes Feld: RAEUME.markt.orte\[3\].akt
@@ -4603,7 +4610,9 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
 - Unbekanntes Feld: RAEUME.buehnenbau.orte\[1\].figurVorspiel
 - Unbekanntes Feld: RAEUME.plakatwand.nah
 - Unbekanntes Feld: RAEUME.plakatwand.orte\[1\].folgt
+- Unbekanntes Feld: RAEUME.plakatwand.orte\[1\].einrollen
 - Unbekanntes Feld: RAEUME.plakatwand.orte\[2\].folgt
+- Unbekanntes Feld: RAEUME.plakatwand.orte\[2\].bildfolge
 - Unbekanntes Sprecherkürzel „R“ in RAEUME.kaffeehaus.orte\[2\].knoten.hallo.lines\[0\]
 - Unbekanntes Sprecherkürzel „R“ in RAEUME.kaffeehaus.orte\[2\].knoten.hallo.lines\[1\]
 - Unbekanntes Sprecherkürzel „R“ in RAEUME.kaffeehaus.orte\[2\].knoten.kaffee.lines\[0\]
@@ -4710,8 +4719,8 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
 | Gegenstände | 29 |
 | Versteckte Nussknacker | 20 |
 | Merkzeichen | 148 |
-| Warnungen | 149 |
+| Warnungen | 152 |
 
-Stand der Daten: Commit 4cc18b4 vom 2026-12-17
+Stand der Daten: Commit 11beda7 vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

@@ -439,15 +439,15 @@ const RAEUME={
 
  theater_aussen:{titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen-theater.jpg',fertig:false,weiter:weiter('Ich glaube, es geht vor dem Theater weiter.','Lass uns vor das Theater gehen und uns dort noch einmal genau umsehen.'),massstab:0.95,snow:18,
   weg:[[10,90],[80,90],[150,90]],
-  bilder:[{wenn:['plakat_ab'],bild:'img/szenen/aussen-theater-ohne-plakat.jpg'},{wenn:['blatt2_suche'],bild:'img/szenen/aussen-theater-plakat-lose.jpg'}], // B11: das lose Plakat links, danach die leere Tafel
+  bilder:[{wenn:['plakat_ab'],bild:'img/szenen/aussen-theater-ohne-plakat.jpg'},{wenn:['blatt2_suche'],nicht:['plakat_ab'],bild:'img/szenen/aussen-theater-plakat-lose.jpg',bildfolge:{bild:'img/anim/plakat-ecke-theater.webp',bilder:8,px:[750,451.67,44,44],folge:[0,1,0,1,0],takt:160,pause:2200}}], // B11: das lose Plakat links, danach die leere Tafel
   eingaenge:{strasse:[37,90],tuer:[136,90],plakat:[76,90]}, // vor der Treppe und rechts der Tür, nicht vor Tür und Straße; plakat: links neben der Tafel (Rückkehr aus der Nahansicht)
   orte:[
    {id:'plakat',art:'ansehen',x:150,y:55,cap:'Plakat',
     reaktionen:[{id:'mariinski',wissen:'mariinski',lines:[
-      'E|Auf dem Plakat tanzt eine Ballerina. Darüber steht: Der Nussknacker. Ballett in zwei Akten. Musik: P. Tschaikowski.',
+      'E|Auf dem Plakat stehen der Nussknacker und Clara vor einem Weihnachtsbaum. Dazu steht dort: Der Nussknacker. Ballett in zwei Akten. Musik: P. Tschaikowski.',
       'E|Ein Ballett ist eine Geschichte, die getanzt wird, zur Musik eines Orchesters.',
       'P|Mein Zuhause, das Mariinski-Theater! Es wurde 1860 eröffnet.']}],
-    sonst:[['E|Die Tänzerin auf dem Plakat balanciert auf den Zehenspitzen.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},
+    sonst:[['E|Hinter Clara und dem Nussknacker auf dem Plakat leuchtet der Weihnachtsbaum.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},
    {id:'tuer',art:'ausgang',x:121,y:60,cap:'Tür zum Theater',darstellung:'tuer',ziel:['foyer','eingang'],fuehrt:'Foyer',flaeche:[[113,34,130,84]]},
    nuss(58,66,{art:'tipp',id:'tipp_fragen'},['E|Auf einer Stufe der Treppe steht ein winziger Nussknacker. Sein Tipp: Menschen wissen oft mehr, als sie von selbst erzählen.','P|Gut zu wissen! Und jetzt weiter.']),
    /* Fläche: der Platz links mit der Straße zu den Kutschen und der Stadt im Hintergrund, bis an den linken und unteren Bildrand (vor der Treppe) */
@@ -469,15 +469,15 @@ const RAEUME={
   eingaenge:{nah:[80,96]},
   orte:[
    {id:'zurueck',art:'ausgang',x:16,y:80,cap:'Zurück auf den Platz',darstellung:'platz',fuehrt:'Theaterplatz',flaeche:[[0,0,34,100]],ziel:['theater_aussen','plakat']},
-   {id:'plakat',art:'gegenstand',x:98,y:82,cap:'Loses Plakat',zeige:{nicht:['plakat_ab']},flaeche:[[53,21,107,92]],gibt:'plakat',flagge:'plakat_ab',folgt:'fetzen',
-    lines:['E|Du rollst das Plakat vorsichtig ein und steckst es in deine Tasche. Da flattert ein Fetzen Papier heraus!','P|Hab ihn! Moment, was stand da? „Vom Komponisten von Schwanensee und Dornröschen“ … Hm.'],
+   {id:'plakat',art:'gegenstand',x:98,y:82,cap:'Loses Plakat',zeige:{nicht:['plakat_ab']},flaeche:[[53,21,107,92]],gibt:'plakat',flagge:'plakat_ab',folgt:'fetzen',einrollen:{px:[440,146,400,510],fetzen:[645,408]},
+    lines:['E|Du rollst das Plakat vorsichtig ein und steckst es in deine Tasche. Dabei löst sich ein Fetzen Papier und fällt zu Boden.','P|Den hebe ich auf! Was stand da denn? „Vom Komponisten von Schwanensee und Dornröschen“ … Hm.'],
     hinweise:['P|Sieh mal, unten rechts!','P|Die Ecke steht ab. Das Plakat hält kaum noch.','P|Mit leeren Händen kannst du es einrollen und mitnehmen.']},
    /* Pips Frage (Entwurf, 16.12.2026): Er hat das Plakat gelesen und grübelt. Die drei Ballette Tschaikowskis nennt das Plakat (GEGENSTAENDE.plakat.schau), das vierte
-      ist von Léo Delibes. Ohne Scheitern: Bei einer falschen Antwort schaut Pip noch einmal aufs Plakat (why). */
-   {id:'fetzen',art:'raetsel',x:80,y:86,cap:'Pip mit dem Notenfetzen',zeige:{wenn:['plakat_ab']},flaeche:[[60,76,100,96]],gibt:'blatt2_c',flagge:'plakat_frage',folgt:'zurueck',
+      ist von Léo Delibes. Ohne Scheitern (Regel 15): Auf eine falsche Antwort folgt für alle derselbe Satz (why), kein Zähler, keine Sonderhilfe. Pip hat das Stück aufgehoben und gibt es nach der richtigen Antwort. */
+   {id:'fetzen',art:'raetsel',x:80,y:86,cap:'Pip mit dem Notenfetzen',zeige:{wenn:['plakat_ab']},flaeche:[[60,76,100,96]],gibt:'blatt2_c',flagge:'plakat_frage',folgt:'zurueck',bildfolge:{bild:'img/anim/pip-fetzen.webp',bilder:8,folge:[0,1,2,3,4,5,6,7],takt:125,pause:0},
     nachFund:[{hat:['blatt2_a'],ohne:['blatt2_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt2_b'],ohne:['blatt2_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt2_a','blatt2_b'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
     raetsel:{choice:'Pip grübelt: Welches dieser Ballette war gleich noch einmal nicht von Tschaikowski?',a:['Coppélia','Schwanensee','Dornröschen','Der Nussknacker'],wissen:'delibes',
-     why:'P|Moment, auf dem Plakat steht es doch: vom Komponisten von Schwanensee und Dornröschen. Und der Nussknacker ist sein neues Ballett!'},
+     why:'P|Auf dem Plakat steht: vom Komponisten von Schwanensee und Dornröschen. Und der Nussknacker ist sein neues Ballett.'},
     nach:['P|Genau, „Coppélia“! Das hat der Franzose Léo Delibes geschrieben. In Sankt Petersburg wurde es auch getanzt, darum bringe ich es immer durcheinander.','P|Ach ja, dein Notenfetzen! Hier, bitte.'],
     hinweise:['P|Was stand noch gleich auf dem Plakat?','P|Sieh dir das Plakat in deiner Tasche noch einmal an.','P|Drei der Ballette nennt das Plakat selbst. Auch Tschaikowski und der Buchhändler haben von ihnen erzählt.']}]},
 
@@ -1052,10 +1052,10 @@ const GEGENSTAENDE={
  blatt2_a:{name:'Notenstück aus dem Buch',e:'📄',ansehen:['E|Das Lesezeichen aus dem Buch: Vorn steht ein geschwungener Schlüssel, daneben eine Vier über einer Vier.']},
  blatt2_b:{name:'Notenstück aus dem Album',e:'📃',ansehen:['E|Ein Notenstück aus dem Fotoalbum. An beiden Seiten ist es abgerissen.']},
  blatt2_c:{name:'Notenfetzen aus dem Plakat',e:'📄',ansehen:['E|Der Notenfetzen, der aus dem Plakat gefallen ist. Ein paar Noten, dann ein dicker Doppelstrich.']},
- /* B11: das eingerollte Plakat. bild: das Zeichen in der Tasche; schau: das flache Plakat zum Ansehen, in dessen leere Bänder oben und unten die Ansicht den Text setzt
+ /* B11: das eingerollte Plakat. bild: das Zeichen in der Tasche; schau: das flache Plakat zum Ansehen, der Text steht im Bild (Wortlaut: Der Nussknacker, Ballett in zwei Akten, Musik vom Komponisten von „Schwanensee“ und „Dornröschen“, Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892)
     (Uraufführung am 18. Dezember 1892 nach heutigem Kalender im Mariinski-Theater; die Zeile zum Komponisten ist ein erfundener Werbesatz, Belege in docs/arbeit/kern.md) */
- plakat:{name:'Plakat',e:'📜',bild:'img/gegenstaende/plakat-rolle.webp',ansehen:['E|Ein Theaterplakat mit einer Tänzerin auf den Zehenspitzen. Es kündigt das neue Ballett an.','P|Heb es gut auf! Vielleicht will es jemand wieder aufhängen.'],
-  schau:{bild:'img/gegenstaende/plakat.jpg',oben:['Der Nussknacker','Ballett in zwei Akten'],unten:['Musik vom Komponisten von „Schwanensee“ und „Dornröschen“','Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892']}},
+ plakat:{name:'Plakat',e:'📜',bild:'img/gegenstaende/plakat-rolle.webp',ansehen:['E|Ein Theaterplakat: der Nussknacker und Clara vor dem Weihnachtsbaum. Es kündigt das neue Ballett an.','P|Heb es gut auf! Vielleicht will es jemand wieder aufhängen.'],
+  schau:{bild:'img/gegenstaende/plakat.jpg'}},
  requisiten:{name:'Requisiten',e:'🍭',ansehen:['E|Zuckerstangen aus Holz und Bonbons aus Papier, bunt bemalt.','P|Sehen fast echt aus. Aber nur fast!']},
  blatt3_a:{name:'Notenstück aus der Mappe',e:'📄',ansehen:['E|Ein Notenstück aus der Mappe des Dirigenten. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.']},
  blatt3_b:{name:'Notenstück aus der Bonbontüte',e:'📃',ansehen:['E|Ein Notenstück, gefaltet wie eine Bonbontüte. Es riecht nach Zucker.']},

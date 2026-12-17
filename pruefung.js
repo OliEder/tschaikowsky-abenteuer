@@ -170,7 +170,8 @@ function pruefeRaum(rid,r){
       if(!obj(b))return m('ist kein Objekt');
       if(!(text(b.bild)&&/^img\/szenen\/[^\s]+\.jpg$/.test(b.bild)))m('bild muss unter img/szenen/ liegen und auf .jpg enden');
       if(b.wenn===undefined&&b.nicht===undefined)m('braucht wenn oder nicht');
-      for(const n of['wenn','nicht'])if(b[n]!==undefined&&!flaggenListe(b[n]))m(n+' muss eine Liste von Flaggen sein')})}
+      for(const n of['wenn','nicht'])if(b[n]!==undefined&&!flaggenListe(b[n]))m(n+' muss eine Liste von Flaggen sein');
+      if(b.bildfolge!==undefined)pruefeBildfolge(b.bildfolge,m,true)})}
   if(r.eintritt!==undefined){ // Orte, die die Ansicht beim Betreten auslöst; die Flaggen prüft pruefeVerweise
     if(!Array.isArray(r.eintritt))fe('eintritt muss eine Liste sein');
     else Array.from(r.eintritt).forEach((e,i)=>{
@@ -300,6 +301,19 @@ const zeilenBenennen=q=>{
   return[...L(q.summen),...L(q.vorspielen),...L(q.frage),...T(q.nochmal),...T(q.spaeter),...(obj(q.vergleich)?Object.values(q.vergleich).flatMap(L):[]),...L(q.falsch)]};
 
 /* Ein Ort für sich: Pflichtfelder, Typen, Bereiche, Zeilen. Verweise auf anderes prüft pruefeVerweise. */
+/* Bildfolge (Plakat, Version 0.20): Streifen aus gleich großen Einzelbildern unter img/anim/ (.webp), Folge der Bildnummern, Takt je Bild und Pause nach der Folge in
+   Millisekunden. px (Pixel des Raumbilds 1280×714: links, oben, Breite, Höhe) braucht nur die Bildfolge an einem Raumzustand. Die Datei prüft der Test, nicht diese Form. */
+function pruefeBildfolge(b,m,mitPx){
+  if(!obj(b))return m('bildfolge ist kein Objekt');
+  const ganz=(x,a,z)=>Number.isInteger(x)&&x>=a&&x<=z;
+  if(!(text(b.bild)&&/^img\/anim\/[a-z0-9-]+\.webp$/.test(b.bild)))m('bildfolge: bild muss unter img/anim/ liegen und auf .webp enden');
+  if(!ganz(b.bilder,2,64))m('bildfolge: bilder muss eine ganze Zahl von 2 bis 64 sein');
+  if(!(Array.isArray(b.folge)&&b.folge.length>=1&&b.folge.every(i=>ganz(i,0,ganz(b.bilder,2,64)?b.bilder-1:-1))))m('bildfolge: folge muss eine Liste von Bildnummern von 0 bis bilder-1 sein');
+  if(!ganz(b.takt,40,2000))m('bildfolge: takt muss eine ganze Zahl von 40 bis 2000 sein (Millisekunden je Bild)');
+  if(!ganz(b.pause,0,20000))m('bildfolge: pause muss eine ganze Zahl von 0 bis 20000 sein (Millisekunden)');
+  if(b.px===undefined){if(mitPx)m('bildfolge am Raumbild braucht px')}
+  else if(!(Array.isArray(b.px)&&b.px.length===4&&b.px.every(x=>typeof x==='number'&&Number.isFinite(x))&&b.px[2]>0&&b.px[3]>0))m('bildfolge: px muss [links, oben, Breite, Höhe] sein (Breite und Höhe größer 0)')}
+
 function pruefeOrt(k,o){
   if(!obj(o))return[k+': Ort ist kein Objekt'];
   const f=[],fe=m=>f.push(k+': '+m),zl=sammle(o,['lines','nach','hinweise'],fe);
@@ -329,6 +343,11 @@ function pruefeOrt(k,o){
       for(const n of['wenn','nicht'])if(e[n]!==undefined&&!flaggenListe(e[n]))m(n+' muss eine Liste von Flaggen sein');
       if(!punkt([e.x,e.y]))m('x und y müssen im Bild liegen');
       if(e.bis!==undefined&&!(typeof e.bis==='number'&&e.bis>0&&e.bis<e.y))m('bis muss eine Zahl über 0 und unter y sein')})}
+  if(o.bildfolge!==undefined)pruefeBildfolge(o.bildfolge,fe,false);
+  if(o.einrollen!==undefined){ // das Plakat der Nahansicht: Fläche des Papiers (px) und Stelle des Notenstücks dahinter (fetzen) in Bildpixeln
+    const e=o.einrollen,p=obj(e)&&e.px,q=obj(e)&&e.fetzen,zz=l=>Array.isArray(l)&&l.every(x=>typeof x==='number'&&Number.isFinite(x));
+    if(o.art!=='gegenstand')fe('einrollen nur an einem Gegenstand');
+    else if(!(zz(p)&&p.length===4&&p[2]>0&&p[3]>0&&zz(q)&&q.length===2&&q[0]>=p[0]&&q[0]<=p[0]+p[2]&&q[1]>=p[1]&&q[1]<=p[1]+p[3]))fe('einrollen braucht px [links, oben, Breite, Höhe] und fetzen [x, y] innerhalb von px')}
   if(o.figurVorspiel!==undefined){ // B17: die Figur, die der Ort zeigt, solange im Raum jemand auf diesem Instrument vorspielt (Bild img/fig/<name>.webp); den Katalog prüft pruefeVerweise
     if(o.figur===undefined)fe('figurVorspiel nur mit figur');
     if(!(obj(o.figurVorspiel)&&Object.keys(o.figurVorspiel).length&&Object.values(o.figurVorspiel).every(n=>text(n)&&FIGURNAME.test(n))))fe('figurVorspiel muss je Instrument den Namen einer Figur nennen')}
@@ -792,7 +811,7 @@ function pruefeGegenstaende(G,K){
     if(g.schau!==undefined){ // großes Bild zum Ansehen mit gesetztem Text in den Bändern oben und unten (das Plakat, B11)
       const band=l=>Array.isArray(l)&&l.length>=1&&l.length<=2&&l.every(t=>text(t)&&t.length<=60);
       if(g.ansehen===undefined)fe('schau nur mit ansehen');
-      if(!(obj(g.schau)&&imOrdner(g.schau.bild)&&band(g.schau.oben)&&band(g.schau.unten)))fe('schau braucht bild unter img/gegenstaende/ und oben und unten je ein bis zwei kurze Zeilen (höchstens 60 Zeichen)')}
+      if(!(obj(g.schau)&&imOrdner(g.schau.bild)&&(g.schau.oben===undefined||band(g.schau.oben))&&(g.schau.unten===undefined||band(g.schau.unten))))fe('schau braucht bild unter img/gegenstaende/; oben und unten sind frei (der Text steht im Bild), je ein bis zwei kurze Zeilen (höchstens 60 Zeichen)')}
     if(g.summen!==undefined){
       if(!ganz.has(id))fe('summen nur an einem ganzen Blatt');
       if(!obj(g.summen))fe('summen muss ein Objekt mit wenn und nicht sein');
