@@ -1,8 +1,8 @@
 "use strict";
 /* Rätselart „Zuordnen“ (A24d, K28c): Kulissen und Musik einander zuordnen, aus ansicht.js unverändert hierher verschoben.
-   Enthält: zuordnen(id), aufgerufen von raetsel() in ansicht.js (q.zuordnen), erst zur Laufzeit; auf oberster Ebene läuft hier nichts.
-   Braucht aus ansicht.js und app.js: gen, W, WELT, RAEUME, fenster, stopVoice, toeneStill, zeichneOrte, zeichneLeiste, sprich, speak, bubble, split, vorspielen,
-   speichere, pruefeEnde, notiereWissen, later, ruhig, setHTML, esc, $. Wird nach ansicht.js geladen (skripte.json). */
+   Enthält: zuordnen(id), aufgerufen von loese() in ansicht/raetsel/loese.js (q.zuordnen), erst zur Laufzeit; auf oberster Ebene läuft hier nichts.
+   Braucht aus den anderen Teilen unter ansicht/ und aus app.js: gen, W, WELT, RAEUME, fenster, stopVoice, toeneStill, zeichneOrte, zeichneLeiste, sprich, speak, bubble, split, vorspielen,
+   speichere, pruefeEnde, notiereWissen, later, ruhig, setHTML, esc, $. Steht in skripte.json zwischen auswahl.js und dirigent.js, wo früher die Marke stand. */
 
 /* ---------- Zuordnen (A24d, K28c) ----------
    Je Paar (Kulisse) eine Bildkarte mit Text und „▶ Vorspielen“ (der Bühnenbauer zupft die Musik auf dem Kontrabass), dazu eine Auswahl der Antworten
@@ -35,3 +35,4 @@ function zuordnen(id){
       sprich(e.lines,()=>{if(e.wissen)notiereWissen(e.wissen);W.busy=false;speichere();pruefeEnde()})},ruhig()?150:500)};
   zeigeZeilen(Z.frage);
   const b0=f.ov.querySelector('.zhoer,.zwahl');if(b0)b0.focus()}
+

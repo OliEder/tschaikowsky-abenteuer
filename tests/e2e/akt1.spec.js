@@ -5279,8 +5279,10 @@ test.describe('Blatt 2, Bildkarten und Aktende (A22)', () => {
     const anders = await page.evaluate(i => RAEUME[W.z.raum].orte.find(o => o.id !== i && o.art === 'ansehen' && WELT.sichtbar(W.z, o)).id, e.id);
     await ort(page, anders).click();
     await talk(page).waitFor();
-    // kein alter Schlusssatz mehr in ansicht.js
-    expect(require('fs').readFileSync(require('path').join(__dirname, '../../ansicht.js'), 'utf8')).not.toContain('Das erste von acht');
+    // kein alter Schlusssatz mehr in den Teilen von ansicht/
+    const wurzel = require('path').join(__dirname, '../../');
+    const teile = JSON.parse(require('fs').readFileSync(wurzel + 'skripte.json', 'utf8')).filter((f) => f.startsWith('ansicht/'));
+    expect(teile.map((f) => require('fs').readFileSync(wurzel + f, 'utf8')).join('\n')).not.toContain('Das erste von acht');
     expect(fehler).toEqual([]);
   });
 

@@ -3,8 +3,8 @@
    in Ladereihenfolge, in EINEM gemeinsamen Kontext; was ein Skript auf oberster Ebene mit const, let, function oder class deklariert,
    sehen die folgenden Skripte. Rückgabe: ein Objekt mit den verlangten Namen.
    Aufruf:  const{massstab,RAEUME}=lade(['massstab','RAEUME']);
-            lade(['naechster'],{bis:'ansicht.js'})     nur die Skripte bis einschließlich dieser Datei (Präfix der Liste)
-            lade(['abspannZeilen'],{nur:['ansicht.js']})  nur diese Skripte, in der Reihenfolge der Liste
+            lade(['naechster'],{bis:'ansicht/rein.js'})   nur die Skripte bis einschließlich dieser Datei (Präfix der Liste)
+            lade(['abspannZeilen'],{nur:['ansicht/ende.js']})  nur diese Skripte, in der Reihenfolge der Liste
             lade([],{root:Ordner,isoliert:true})       Skripte eines anderen Ordners, in einem frischen Kontext
    Ohne bis und nur werden alle Skripte außer denen in NUR_BROWSER geladen (siehe dort).
    Zwei Arten des Kontexts:

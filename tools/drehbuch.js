@@ -8,7 +8,7 @@
            Am Ende steht immer eine Zeile „n Warnungen, m Zeilen noch nicht beschrieben“.
            weitere Schalter: --quelle <Ordner> (Projekt, Standard: der Ordner über tools/), --ziel <Ordner> (Standard: <quelle>/docs),
                              --stand "<Text>" (statt git log -1, zum Beispiel für einen Export ohne .git),
-                             --ansicht <Datei> (Quelltext der Ansicht für „Texte der Bedienung“, Standard: <quelle>/ansicht.js)
+                             --ansicht <Datei> (Quelltext der Ansicht für „Texte der Bedienung“, Standard: alle Teile unter ansicht/ aus <quelle>/skripte.json)
    Nur Standardbibliothek. Liest raeume.js (Daten) und welt.js (Regeln, für die Gegenprobe der Zeilen).
    Grundsatz: Jede gesprochene Zeile der Daten steht im Drehbuch. Der Generator sucht dafür alle Texte der Form „X|…“ in allen Daten (mit ihrem Pfad)
    und zeigt jede, die keine Beschreibung aufgenommen hat, im Abschnitt „Noch nicht beschrieben“, ebenso unbekannte Felder und Ort-Arten (mit Rohdaten).
@@ -928,14 +928,14 @@ function erzeuge(opt={}){
   const nieGesetzt=alle.filter(f=>GELESEN.has(f)&&!GESETZT.has(f));
   if(nieGesetzt.length){NOTE(['Abgefragt, aber nirgends gesetzt: '+nieGesetzt.join(', ')+'.']);warn('Merkzeichen abgefragt, aber nirgends gesetzt: '+nieGesetzt.join(', '))}
 
-  /* ================= Texte der Bedienung (aus ansicht.js, nur zum Lesen, zählen nicht zu den Zeilen der Daten) ================= */
+  /* ================= Texte der Bedienung (aus den Teilen unter ansicht/, nur zum Lesen, zählen nicht zu den Zeilen der Daten) ================= */
   {
     const quellen=ansichtQuellen(opt.ansicht,quelle);
     const T=quellen.length?bedienTexte(quellen):null;
     H(2,'Texte der Bedienung','bedienung');
-    if(!T)NOTE(['Die Datei der Ansicht (ansicht.js) lag beim Erzeugen nicht vor.']);
+    if(!T)NOTE(['Die Dateien der Ansicht (ansicht/) lagen beim Erzeugen nicht vor.']);
     else{
-      P(['Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm der Ansicht (',{code:'ansicht.js'},'). Sie sind hier nur zum Lesen gesammelt, mit der Zeile, in der sie stehen; Ändern geht nur im Programm. Platzhalter für Zahlen oder Namen stehen als „…“.']);
+      P(['Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm der Ansicht (',{code:'ansicht/'},'). Sie sind hier nur zum Lesen gesammelt, mit der Zeile, in der sie stehen; Ändern geht nur im Programm. Platzhalter für Zahlen oder Namen stehen als „…“.']);
       if(T.gesprochen.length){H(3,'Gesprochene Sätze','bedienung-gesprochen');add({t:'bedien',items:T.gesprochen})}
       if(T.sonst.length){H(3,'Knöpfe, Überschriften und Hinweise','bedienung-sonst');add({t:'bedien',items:T.sonst})}}
   }
@@ -1015,7 +1015,7 @@ function erzeuge(opt={}){
 /* Texte der Bedienung aus dem Quelltext der Ansicht: gesprochene Sätze („X|…“) und sichtbare Beschriftungen (Text zwischen > und <, Zeichenketten
    mit einem Großbuchstaben oder Zeichen am Anfang). Ausgelassen: Kommentare, Fehlermeldungen (Error), Tastennamen, Code und Dateinamen. Platzhalter ${…} werden zu „…“. */
 const TASTEN=/^(Arrow\w+|Escape|Enter|Home|End|Tab|Page(Up|Down)|AbortError|Backspace|Space)$/;
-/* Dateien der Ansicht: ansicht.js und die Teildateien unter ansicht/, die skripte.json im Quellordner nennt, in Ladereihenfolge (ohne skripte.json nur ansicht.js);
+/* Dateien der Ansicht: die Teildateien unter ansicht/, die skripte.json im Quellordner nennt, in Ladereihenfolge (ohne skripte.json nur ansicht.js, den Einstieg für Node, der keine Texte enthält; ein älterer Stand mit der ganzen Datei ansicht.js in der Liste wird ebenfalls gelesen);
    eine mit --ansicht genannte Datei ersetzt alle. Ergebnis: [{datei, text}], fehlende Dateien fehlen. */
 function ansichtQuellen(explizit,quelle){
   if(explizit){const d=path.resolve(explizit);return fs.existsSync(d)?[{datei:'ansicht.js',text:fs.readFileSync(d,'utf8')}]:[]}

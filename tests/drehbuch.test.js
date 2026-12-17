@@ -98,7 +98,7 @@ test('„Texte der Bedienung“ liest ansicht.js, zählt nicht zu den Zeilen der
 
 test('„Texte der Bedienung“ liest auch die Teildateien unter ansicht/ aus skripte.json und nennt sie mit Dateinamen',()=>{
   assert.match(E.md,/Das hast du schon zugeordnet\. _\(ansicht\/raetsel\/zuordnen\.js, Zeile \d+\)_/);
-  assert.match(E.md,/Das hast du schon geordnet\. _\(ansicht\.js, Zeile \d+\)_/);
+  assert.match(E.md,/Das hast du schon geordnet\. _\(ansicht\/raetsel\/ordnen\.js, Zeile \d+\)_/);
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'drehbuch-quelle-'));
   try{
     fs.mkdirSync(path.join(tmp,'ansicht'));
