@@ -767,3 +767,26 @@ test('fetzenFall und pipAuftritt: Schlüsselbilder wachsen mit dem Maßstab und 
   assert.ok(408*100/714+400*100/714>100);
   const p=PL.pipAuftritt(.14);assert.equal(p[0].transform,'translateY(0px)');assert.match(p[1].transform,/-29\.680px/);
 });
+
+/* ---------- Plakatstrecke im Spiel (B11): ansicht.js trägt dieselben Bausteine wie die Werkstatt ---------- */
+test('Plakat in ansicht.js: die rechnenden Funktionen sind dieselben wie in werkstatt/plakat/plakat.js',()=>{
+  const{Plakat}=require('../ansicht.js');
+  for(const n of['szeneAbbildung','pxZuSzene','bildfolgeDaten','bildfolgeBild','einrollenFortschritt','einrollenLage','fetzenFrei','fetzenFall','pipAuftritt'])
+    assert.equal(Plakat[n].toString(),PL[n].toString(),n+' weicht von der Werkstatt ab');
+  assert.equal(Plakat.EINROLLEN_MS,PL.EINROLLEN_MS);
+});
+test('ortFolgePx: Pip mit dem Fetzen steht mittig über dem Ort, 42 Einheiten hoch; die Strecke setzt ihn 200 Pixel tiefer an',()=>{
+  const{ortFolgePx,PIP_FOLGE,Plakat}=require('../ansicht.js'),ab=Plakat.szeneAbbildung(),o={x:80,y:86};
+  const p=ortFolgePx(o),r=Plakat.pxZuSzene(p,ab);
+  assert.ok(Math.abs(r.x+r.w/2-80)<1e-9,'mittig');assert.ok(Math.abs(r.y-72)<1e-9,'Oberkante 14 über dem Ort … unter ihm');assert.ok(Math.abs(r.h-PIP_FOLGE.h)<1e-9);
+  assert.ok(Math.abs(p[2]/p[3]-360/640)<0.01,'Seitenverhältnis eines Bildes der Folge (360×640)');
+});
+test('Daten der Plakatstrecke: Fläche, Fetzen und Bildfolgen von kern sind für die Bausteine gültig',()=>{
+  const{RAEUME,GEGENSTAENDE}=require('../raeume.js'),{Plakat,ortFolgePx}=require('../ansicht.js'),fs=require('node:fs'),path=require('node:path');
+  const nah=RAEUME.plakatwand,pl=nah.orte.find(o=>o.id==='plakat'),pip=nah.orte.find(o=>o.id==='fetzen');
+  assert.ok(Plakat.plakatStrecke&&pl.einrollen&&pl.folgt==='fetzen');
+  const ecke=RAEUME.theater_aussen.bilder.find(b=>b.bildfolge).bildfolge;
+  assert.ok(Plakat.bildfolgeDaten(ecke),'Ecke am Raumbild');assert.ok(Plakat.bildfolgeDaten({...pip.bildfolge,px:ortFolgePx(pip)}),'Pip am Ort');
+  for(const f of[ecke.bild,pip.bildfolge.bild,nah.bild,'img/szenen/plakatwand-leer.jpg',GEGENSTAENDE.plakat.schau.bild])assert.ok(fs.existsSync(path.join(__dirname,'..',f)),f);
+  assert.deepEqual(Object.keys(GEGENSTAENDE.plakat.schau),['bild'],'der Plakattext steht im Bild, nicht in der Ansicht');
+});
