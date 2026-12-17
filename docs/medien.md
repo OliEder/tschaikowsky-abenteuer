@@ -747,6 +747,62 @@ Die Nennungen gehören in `CREDITS` (`data.js`, gemeinsame Datei, trägt die Int
 ### Lizenzprüfung am Inhalt (16.12.2026)
 Jede Sample-Datei aus der Sammlung „DS Orchestra Complete“, die eine Projektdatei benutzt, ist am Inhalt mit ihrer Quelle verglichen worden (Kreuzkorrelation gegen die Originale von VSCO 2 CE, Sonatina und das Celesta-Paket von stamperadam; Werkzeug `klang/lizenz.py` der Klangwerkstatt, Bericht `craft-out/klangwerkstatt/abgabe-lizenz/bericht.md`). 16 der 21 Stück-Dateien und alle Einzeltöne waren belegt. Fünf Dateien nutzten einzelne Flöten-, Bratschen- und Bassklarinetten-Samples, die sich nicht zweifelsfrei zuordnen ließen (sehr wahrscheinlich bearbeitete Kopien derselben Aufnahmen): Sie sind **neu gerendert**, jetzt unmittelbar aus den Quellen (VSCO 2 CE, CC0; Sonatina Symphonic Orchestra, CC Sampling Plus 1.0, unveränderte Dateien aus github.com/peastman/sso), bei gleichen Noten, Längen und Zeiten: `zuckerfee-orchester-1-16`, `rohrfloeten-orchester-1-18`, `rohrfloeten-floeten-3-18`, `ouverture-orchester-1-32`, `ouverture-streicher-1-32`. `zeiten.json` bleibt gültig. Das Klavier gilt als belegt (bearbeitete Kopie der VSCO-Aufnahmen: 16 statt 24 Bit, lauter; Korrelation 0,95 bis 1,00). Neue Fassungen werden vor der Abgabe mit demselben Werkzeug geprüft. Die Klangfarbe der neuen Dateien ist gemessen, nicht gehört.
 
+### Klänge für Akt 3 (Lieferung der Klangwerkstatt, alle Fassungen am Inhalt auf belegte Quellen geprüft)
+Regel des Auftraggebers: Wo eine einzelne Figur spielt, klingt nur ihr Instrument. Deshalb sind die Ortsfassungen `chinesisch-floete-2-16` (nur Flöte), `arabisch-klarinette-5-32` (nur Klarinette) und `spanisch-hafen-5-28` (ein Zupfinstrument: Strumstick aus VCSL, CC0, als Gitarre des Matrosen) neu; `chinesisch-floete-pizzicato-1-16` und `spanisch-hafen-1-28` sind entfernt.
+
+# Ergänzung für `docs/medien.md` (Akt 3, Klangwerkstatt, 16.12.2026)
+
+Fertige Absätze. Abschnitt 1 gehört unter „Musikstücke aus der Klangwerkstatt (`audio/stuecke/`)“, Abschnitt 2 nennt die Zeilen für `CREDITS`. Nachbesserung vom 16.12. abends: neu sind `chinesisch-floete-2-16`, `arabisch-klarinette-5-32` (ersetzt) und `spanisch-hafen-5-28`; im Projekt zu löschen: `chinesisch-floete-pizzicato-1-16.mp3`, `spanisch-hafen-1-28.mp3`.
+
+## 1. Musikstücke für Akt 3 (`audio/stuecke/`)
+
+Selbst gerenderte Ausschnitte (16.12.2026). Mono, 44,1 kHz, 96 kbit/s, Lautheit etwa −18 LUFS. Der Dateiname nennt Stück, Fassung und Takte. Im Ballettsaal (nur ein Klavier) laufen die Proben in der Fassung `klavier`: Sie liegt für Chinesischen Tanz, Arabischen Tanz, Trepak und Spanischen Tanz bei.
+
+| Stück | Takte | Dateien | Dauer | Noten |
+|---|---|---|---|---|
+| Chinesischer Tanz (Le thé) | 1–16, 2–16 | `chinesisch/chinesisch-klavier-1-16.mp3`, `chinesisch/chinesisch-orchester-1-16.mp3`, `chinesisch/chinesisch-floete-2-16.mp3`, `chinesisch/chinesisch-summen-2-16.mp3` | 33 s, 34 s, 30 s, 31 s | maschinelle Abschrift der gesetzten Suite op. 71a (IMSLP #263374, S. 70–75) |
+| Trepak | 1–48 | `trepak/trepak-drehorgel-1-48.mp3`, `trepak/trepak-klavier-1-48.mp3`, `trepak/trepak-orchester-1-48.mp3`, `trepak/trepak-summen-1-48.mp3` | 38 s, 39 s, 40 s, 41 s | maschinelle Abschrift der gesetzten Suite op. 71a (IMSLP #263374); 7 Takte Innenstimmen unsicher |
+| Arabischer Tanz (Le café) | 5–32 | `arabisch/arabisch-klarinette-5-32.mp3`, `arabisch/arabisch-klavier-5-32.mp3`, `arabisch/arabisch-orchester-5-32.mp3`, `arabisch/arabisch-summen-5-32.mp3` | 36 s, 36 s, 38 s, 37 s | Abschrift nach der Partitur (Jurgenson), abgeglichen mit der gesetzten Suite |
+| Spanischer Tanz (Le chocolat) | 1–28, 5–28 | `spanisch/spanisch-klavier-1-28.mp3`, `spanisch/spanisch-hafen-5-28.mp3` | 30 s, 27 s | **Bearbeitung nach dem Klavierauszug von S. I. Tanejew** (IMSLP30803, S. 112, Takte 1–28), keine Orchesterabschrift |
+
+**Spanischer Tanz, Fassung `hafen`** (`spanisch/spanisch-hafen-5-28.mp3`, Takte 5–28 der Bearbeitung, 27 s): Ortsfassung für den Matrosen im Hafen, der Gitarre spielt. Ein einziges gezupftes Soloinstrument, kein anderes: die Strumstick (dreisaitiges Zupfinstrument mit Bünden, fingergezupft) aus der Versilian Community Sample Library (VCSL), Chordophones/Composite Chordophones/Strumstick/Finger, 57 Dateien unverändert aus github.com/sgossner/VCSL (Stand siehe `dl/vcsl/COMMIT`), **CC0 1.0**, Nennung erbeten: „Gitarre (Strumstick): Versilian Community Sample Library (VCSL), Versilian Studios (Sam Gossner), CC0“. Eine echte Gitarre gibt es in VCSL und VSCO nicht. Melodie der Trompetenstimme eine Oktave tiefer (Gitarrenlage) mit sparsamen Basstönen auf der Eins; die Datei beginnt mit dem Thema (die vier Takte Vorspiel der Klavierfassung entfallen). Ersetzt die erste Hafenfassung mit Trompete, Harfe, Cello-Pizzicato, Tamburin und Kastagnetten (`alt-trompete/`, nicht ausgeliefert).
+
+**Spanischer Tanz, Fassung `klavier`** (`spanisch/spanisch-klavier-1-28.mp3`): Klavierfassung für den Ballettsaal (Takte 1–28, vier Takte Vorspiel). Eigene schlichte Bearbeitung nach dem Klavierauszug von S. I. Tanejew, keine Orchesterabschrift. Samples: VSCO 2 CE Upright Piano (CC0).
+
+**Chinesischer Tanz, Trepak, Arabischer Tanz:** Fassungen vom 16.12.2026. Chinesischer Tanz `orchester` und `klavier` am 16.12. nachmittags neu gerendert: Flöte 1 nimmt jetzt die Originaldateien von VSCO 2 CE (vorher bearbeitete Kopie aus „DS Orchestra Complete“, nicht deckungsgleich), im Klavier fehlt die Zone `Player_dyn3_rr1_030.wav` (Korrelation 0,87 mit dem Original). Noten, Tempo und Zeiten unverändert.
+
+**Chinesischer Tanz, Fassung `floete`** (`chinesisch/chinesisch-floete-2-16.mp3`, Takte 2–16, 30 s; ersetzt `floete-pizzicato` als Ortsfassung der Teestube): nur die Querflöte, eine Stimme, die Flötenstimme des Stücks (VSCO 2 CE, Originaldateien, CC0) mit etwas Raum; kein Pizzicato, kein Fagott, keine Begleitung. Die Datei beginnt mit dem ersten Flötenton (Auftakt in Takt 2). Die Pausen der Flöte (je 7,5 Viertel) bleiben, sie sind kürzer als zwei Takte.
+
+**Arabischer Tanz, Fassung `klarinette`** (`arabisch/arabisch-klarinette-5-32.mp3`, Takte 5–32, 36 s): Ortsfassung für einen Kaffeehausmusiker. Nur die Klarinette (VSCO 2 CE, CC0), eine Stimme: das Klarinettenmotiv der Takte 5–13 und ab Takt 14 die Melodie der ersten Violinen. Keine Streicher, kein Tamburin, kein Bordun. Gleiche Takte und gleiche Struktur in `zeiten.json` wie die übrigen Arabisch-Fassungen.
+
+Quellen je Datei:
+
+- `chinesisch/chinesisch-klavier-1-16.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `chinesisch/chinesisch-orchester-1-16.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman)); CC0 1.0 (VSCO 2 Community Edition).
+- `chinesisch/chinesisch-floete-2-16.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `chinesisch/chinesisch-summen-2-16.mp3`: CC BY 4.0 (Summen (Solostimme)).
+- `trepak/trepak-drehorgel-1-48.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `trepak/trepak-klavier-1-48.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `trepak/trepak-orchester-1-48.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman)); CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra); CC0 1.0 (VSCO 2 Community Edition).
+- `trepak/trepak-summen-1-48.mp3`: CC BY 4.0 (Summen (Solostimme)).
+- `arabisch/arabisch-klarinette-5-32.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `arabisch/arabisch-klavier-5-32.mp3`: CC0 1.0 (VSCO 2 Community Edition).
+- `arabisch/arabisch-orchester-5-32.mp3`: CC Sampling Plus 1.0 (Sonatina Symphonic Orchestra); CC0 1.0 (VSCO 2 Community Edition).
+- `arabisch/arabisch-summen-5-32.mp3`: CC BY 4.0 (Summen (Solostimme)).
+
+Sonatina (CC Sampling Plus 1.0) und VocalSet (CC BY 4.0) verlangen die Nennung; VSCO 2 CE und die Celesta von stamperadam sind CC0 (Nennung erbeten). Jede Datei wurde am Inhalt gegen die Quelle geprüft (`python3 -I klang/lizenz.py`, Bericht `lizenz-pruefung.json`).
+
+**`zeiten.json`** enthält die bisherigen Einträge unverändert und für die neuen Dateien zusätzlich `ereignisse` (Melodie des ganzen Ausschnitts als Töne und Pausen mit Notenwert, Takt, Zählzeit und Zeit), `mittippen` (betonte Zählzeiten mit Zeit) und beim Chinesischen Tanz `spuren` (Fagotte auf eins und zwei, Kontrabass). Zeiten der Töne aus dem Renderer, an der dekodierten MP3 nachgemessen (`klang/berichte/zeiten.txt`); Zeiten der Pausen aus dem Zeitraster.
+
+## 2. Nennungen für `CREDITS` (`data.js`)
+
+- VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell), CC0
+- Sonatina Symphonic Orchestra (Mattias Westlund / Peter Eastman), CC Sampling Plus 1.0, https://creativecommons.org/licenses/sampling+/1.0/ – bearbeitet
+- Summen (Solostimme): VocalSet, J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo (2018), CC BY 4.0, https://zenodo.org/records/1442513 – Einzeltöne ausgeschnitten und bearbeitet
+- Sonatina Symphonic Orchestra, Mattias Westlund (Dateien unverändert aus github.com/peastman/sso), CC Sampling Plus 1.0, https://creativecommons.org/licenses/sampling+/1.0/ – belegt
+- Gitarre (Strumstick): Versilian Community Sample Library (VCSL), Versilian Studios (Sam Gossner), CC0, github.com/sgossner/VCSL
+- Noten: Peter Tschaikowski, „Der Nussknacker“ op. 71 (1892), gemeinfrei; Spanischer Tanz und Schneeflockenwalzer: Bearbeitung nach dem Klavierauszug von S. I. Tanejew (P. Jurgenson, Moskau 1892; IMSLP30803), gemeinfrei.
+
 ## Einzeltöne zum Selberspielen (`audio/spiel/`)
 Kurze Einzeltöne und Schläge je Instrument, die das Spiel im Browser einzeln abspielt (Klangstäbe ordnen, später Mittippen und Melodien spielen). Aus der Klangwerkstatt (`craft-out/klangwerkstatt/audio/spiel/`, dort `index.json` mit Tonumfang, Vorlauf, Stimmung, Quelle und Lizenz je Datei), auf 440 Hz gestimmt, Einsatz nach höchstens 3 Millisekunden, gleiche Lautheit. Dateinamen ohne Kreuz (`cis5`, `fis5`), Oktave dahinter.
 - `glockenspiel/c6.mp3`, `e6.mp3`, `g6.mp3`, `c7.mp3` (für die Klangstäbe im Süßwarengeschäft, Akt 2): VSCO 2 CE Glockenspiel, CC0.
@@ -754,6 +810,24 @@ Kurze Einzeltöne und Schläge je Instrument, die das Spiel im Browser einzeln a
   - `klavier/` (37 Töne c3 bis c6, VSCO 2 CE Upright Piano, jeder Ton einzeln gesampelt), `floete/` (30 Töne g4 bis c7, VSCO 2 CE Querflöte ohne Vibrato, g4 bis h4 hochgerechnet), `glockenspiel/` (25 Töne c5 bis c7, VSCO 2 CE; c5 bis fis5 tiefer gerechnet und etwas dumpfer), `triangel/` (`offen`, `gedaempft`), `tamburin/` (`schlag`, `schuettler`), `kontrabass-gezupft/` und `kontrabass-gestrichen/` (je 33 Töne e1 bis c4, VSCO 2 CE Solo Contrabass; gespielt werden die Melodien zwei Oktaven unter dem Katalog). Alles CC0.
   - Weitere vorbereitete Instrumente (Klarinette, Oboe, Fagott, Piccolo, Celesta, Harfe, Trompete, Horn, Violine, kleine Trommel, Becken, Pauke) liegen in der Klangwerkstatt und kommen mit Akt 3 und 4.
   - Das Offline-Paket muss `audio/spiel` aufnehmen (`tools/paket.js`, Integration).
+
+## Das Nussknacker-Plakat und erste Bildfolgen (Welle 13, 17.12.2026)
+Entscheidung des Auftraggebers: Das Plakat vor dem Theater zeigt statt der Ballerina den Nussknacker mit Clara vor dem Weihnachtsbaum, druckfrisch, im Jugendstil. Bewusste Abweichung von „Sankt Petersburg 1892“: Bildplakate dieser Art wurden dort erst 1897 in der ersten internationalen Plakatausstellung gezeigt; das Spiel soll darauf hinweisen (`docs/entscheidungen.md`). Das Plakat hängt von Anfang an, lose wird es erst später.
+
+| Datei | Herkunft | Inhalt |
+|---|---|---|
+| Motiv (nicht im Projekt, Original 1792×2400) | Artlist, Nano Banana 2, Bild-zu-Bild: Rahmen und Schriftfelder aus Erzeugung `01a28340-9898-7a1e-8657-7b44d4f9ea4e` (Ausgabe 1, Stilvorlage Plakatwand `01a27fc8-a496-7687-a0b1-e70ee1355233`), Mittelbild ersetzt in Erzeugung `01a28347-2bfc-7126-8649-4a39f081c3d3` (Ausgabe 0); je 260 Credits für zwei Bilder | Nussknacker und Clara, ohne Schrift |
+| `img/gegenstaende/plakat.jpg` | das Motiv mit gesetztem Text, 720×964, JPEG Qualität 88 | flaches Plakat zum Ansehen. Der Text steht jetzt im Bild: „Der Nussknacker“, „Ballett in zwei Akten“, „Musik vom Komponisten von „Schwanensee“ und „Dornröschen““, „Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892“. Schrift Federo (Cyreal, SIL Open Font License 1.1, aus google/fonts), 132, 64, 41 und 41 Pixel bei 1792×2400, Farbe 46/36/40. Die Felder `oben` und `unten` in `GEGENSTAENDE.plakat.schau` (`kern`) entfallen damit. |
+| `img/szenen/plakatwand.jpg` | direkt bearbeitet: das Plakat auf der Fläche des alten Papiers (440,146 bis 840,656); die abstehende Ecke und das Brett dahinter stammen aus dem bisherigen Bild | Nahansicht mit neuem Plakat |
+| `img/szenen/aussen-theater.jpg`, `img/szenen/aussen-theater-plakat-lose.jpg` | direkt bearbeitet: das Plakat perspektivisch auf die Kanten des alten Papiers gesetzt (Ecken 705,318.8; 786,302.1; 786,490.4; 705,481.5), nur dort, wo vorher Papier war (die Laterne bleibt davor); in der losen Fassung bleibt die abstehende Ecke des bisherigen Bildes | Theaterfront mit neuem Plakat, einmal glatt, einmal mit loser Ecke |
+| `img/anim/plakat-ecke-theater.webp` | SpriteCook (Tarif Starter, Ergebnisse privat): Ausschnitt 640,260 bis 860,540 der losen Fassung dreifach vergrößert hochgeladen (Asset `ffecb7a2-ed59-4a9c-98ea-a34736f11cb0`), Animation `2bfa690d-9f2f-44be-8ffa-a7faeef3ae1c` (8 Bilder, 20 Credits); daraus nur das Feld der Ecke mit weichem Rand | Streifen aus 8 Bildern je 88×88 (gezeigt 44×44 an Szenenpixel 750, 451.67). Nur die Bilder 0 bis 2 taugen: Folge 0,1,0,1,0 (dezent) oder 0,1,2,1,0,1,0, dazwischen Pause. Ab Bild 3 klappt die Ecke um. |
+| `img/anim/pip-fetzen.webp` | SpriteCook: `img/fig/pip.webp` hochgeladen (Asset `620c30bc-9138-4be3-9516-7ff2cb0c5b91`), Standbild mit angehobener Pfote und Notenfetzen `85b38dfd-afe5-4e11-ad1c-ec2e4624a112` (12 Credits), Animation `524e3aba-41d0-4d96-b1b3-d43643683d8e` (8 Bilder, 20 Credits) | Streifen aus 8 Bildern je 360×640, Schleife bei 8 Bildern je Sekunde: Pip hält den Notenfetzen in der Pfote und winkt leicht. Die Füße sind unten knapp angeschnitten (Pip kommt von unten ins Bild). |
+
+Unverändert: `img/szenen/plakatwand-leer.jpg` (zeigt noch den Abdruck des alten Plakats, sollte geglättet werden), `img/szenen/aussen-theater-ohne-plakat.jpg`, `img/gegenstaende/plakat-rolle.webp` (im Rollenende ist noch ein Stück der rosa Ballerina zu sehen).
+
+Das Skript, das die vier Bilder aus dem Motiv und den bisherigen Fassungen erzeugt hat, liegt als `docs/medien-quellen/plakat-einbau.py` (Aufruf: `python3 plakat-einbau.py <Ordner mit plakat-c-text.png und pip-winkt-sheet.png> <Projektordner>`; es braucht die Fassungen vor diesem Commit als Eingang).
+
+Lehren zu SpriteCook: Helles Papier immer mit seinem Hintergrund und ohne Freistellung animieren (sonst wird das Papier weggeschnitten). Erzeugte Bildfolgen verschieben Motiv und Schrift, deshalb nur den bewegten Bereich übernehmen und das Einrollen des Plakats rechnen statt erzeugen. Im kostenlosen Tarif sind Ergebnisse öffentlich; die zwei Proben mit der Spielerin (`586fb5df-7172-448f-8386-6a99563f8c52`, `bbe271f7-6e27-4db3-88b2-d6bb7a051784`) sind es noch.
 
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
