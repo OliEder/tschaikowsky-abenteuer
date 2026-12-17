@@ -474,7 +474,7 @@ test('Leerklicks: mindestens sechs allgemeine Antworten, je Raum vier bis sechs,
 });
 
 test('Der Stadtplan ist eine Gabe der Anfangsszene: ohne hat_karte öffnet kein Ausgang die Karte',()=>{
-  assert.deepEqual(GEGENSTAENDE.karte,{name:'Stadtplan',e:'🗺️',knopf:'karte'});
+  assert.deepEqual(GEGENSTAENDE.karte,{name:'Stadtplan',e:'🗺️',bild:'img/gegenstaende/stadtplan.webp',knopf:'karte'});
   const k=alleOrte().filter(([,o])=>o.ziel==='karte');
   assert.deepEqual(k.map(([rid,o])=>rid+'.'+o.id).sort(),['buchladen_aussen.strasse','buehnenbau_aussen.strasse','hafen.wegweiser','instrumentenbauer_aussen.strasse','kaffeehaus_aussen.strasse','markt.wegweiser','suesswaren_aussen.strasse','theater_aussen.strasse']);
   for(const[rid,o]of k){

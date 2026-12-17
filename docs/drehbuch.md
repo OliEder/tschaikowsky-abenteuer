@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 617a738 vom 2026-12-17
+Stand der Daten: Commit 0a7dd7e vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -5443,6 +5443,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt_a"></a>
 ### 📄 Halbes Notenblatt vom Markt
 
+![Bild in der Tasche: Halbes Notenblatt vom Markt](drehbuch-bilder/notenblatt-halb.jpg)
+
 - Woher: [Marktstand (Weihnachtsmarkt)](#ort-markt-stand). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt_a-01` **Erzählerin:** Ein halbes Notenblatt vom Markt. Ein paar Noten, dann ein dicker Doppelstrich.
@@ -5450,6 +5452,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt_b"></a>
 ### 📃 Halbes Notenblatt aus dem Büro
+
+![Bild in der Tasche: Halbes Notenblatt aus dem Büro](drehbuch-bilder/notenblatt-halb.jpg)
 
 - Woher: [Papierkorb (Theaterbüro)](#ort-buero-papierkorb). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5459,6 +5463,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt2_a"></a>
 ### 📄 Notenstück aus dem Buch
 
+![Bild in der Tasche: Notenstück aus dem Buch](drehbuch-bilder/notenstueck-a.jpg)
+
 - Woher: [Buch am Fenster (Buchladen)](#ort-buchladen-buch). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt2_a-01` **Erzählerin:** Das Lesezeichen aus dem Buch: Vorn steht ein geschwungener Schlüssel, daneben eine Vier über einer Vier.
@@ -5467,6 +5473,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt2_b"></a>
 ### 📃 Notenstück aus dem Album
 
+![Bild in der Tasche: Notenstück aus dem Album](drehbuch-bilder/notenstueck-b.jpg)
+
 - Woher: [Fotoalbum (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-album). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt2_b-01` **Erzählerin:** Ein Notenstück aus dem Fotoalbum. An beiden Seiten ist es abgerissen.
@@ -5474,6 +5482,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt2_c"></a>
 ### 📄 Notenfetzen aus dem Plakat
+
+![Bild in der Tasche: Notenfetzen aus dem Plakat](drehbuch-bilder/notenstueck-c.jpg)
 
 - Woher: [Pip mit dem Notenfetzen (An der Plakattafel)](#ort-plakatwand-fetzen). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5498,6 +5508,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-requisiten"></a>
 ### 🍭 Requisiten
 
+![Bild in der Tasche: Requisiten](drehbuch-bilder/requisiten.jpg)
+
 - Woher: [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin). Gebraucht für: [Tor der Werkstatt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-tor).
 - **Groß ansehen:**
   - `GEG-requisiten-01` **Erzählerin:** Zuckerstangen aus Holz und Bonbons aus Papier, bunt bemalt.
@@ -5507,6 +5519,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt3_a"></a>
 ### 📄 Notenstück aus der Mappe
 
+![Bild in der Tasche: Notenstück aus der Mappe](drehbuch-bilder/notenstueck-a.jpg)
+
 - Woher: [Dirigentenpult (Orchestergraben)](#ort-orchestergraben-pult). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt3_a-01` **Erzählerin:** Ein Notenstück aus der Mappe des Dirigenten. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.
@@ -5514,6 +5528,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt3_b"></a>
 ### 📃 Notenstück aus der Bonbontüte
+
+![Bild in der Tasche: Notenstück aus der Bonbontüte](drehbuch-bilder/notenstueck-b.jpg)
 
 - Woher: [Klangstäbe (Süßwarenladen)](#ort-suesswaren-ladentisch). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5523,6 +5539,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt3_c"></a>
 ### 📄 Notenstück vom Farbtopf
 
+![Bild in der Tasche: Notenstück vom Farbtopf](drehbuch-bilder/notenstueck-c.jpg)
+
 - Woher: [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt3_c-01` **Erzählerin:** Ein Notenstück mit einem Farbklecks. Am Ende steht ein dicker Doppelstrich.
@@ -5530,6 +5548,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-notenblatt3"></a>
 ### 📜 Drittes Notenblatt
+
+![Bild in der Tasche: Drittes Notenblatt](drehbuch-bilder/notenblatt.jpg)
 
 - Woher: [Zusammensetzen](#kombi). Gebraucht für: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3).
 - **Groß ansehen:**
@@ -5541,6 +5561,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt4_a"></a>
 ### 📄 Notenstück hinter der Kulisse
 
+![Bild in der Tasche: Notenstück hinter der Kulisse](drehbuch-bilder/notenstueck-a.jpg)
+
 - Woher: [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt4_a-01` **Erzählerin:** Ein Notenstück mit einem Klecks Leim. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.
@@ -5548,6 +5570,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt4_b"></a>
 ### 📃 Notenstück aus dem Notenstapel
+
+![Bild in der Tasche: Notenstück aus dem Notenstapel](drehbuch-bilder/notenstueck-b.jpg)
 
 - Woher: [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5557,6 +5581,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt4_c"></a>
 ### 📄 Notenstück aus der Marzipanschachtel
 
+![Bild in der Tasche: Notenstück aus der Marzipanschachtel](drehbuch-bilder/notenstueck-c.jpg)
+
 - Woher: [Marzipanschachtel (Süßwarenladen)](#ort-suesswaren-schachtel). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt4_c-01` **Erzählerin:** Ein Notenstück, ein bisschen klebrig. Am Ende steht ein dicker Doppelstrich.
@@ -5564,6 +5590,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt5_a"></a>
 ### 📄 Notenstück aus der Teekarte
+
+![Bild in der Tasche: Notenstück aus der Teekarte](drehbuch-bilder/notenstueck-a.jpg)
 
 - Woher: [Teekarte (Teestube)](#ort-teestube-teekarte). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5573,6 +5601,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt5_b"></a>
 ### 📃 Notenstück von der Tanztafel
 
+![Bild in der Tasche: Notenstück von der Tanztafel](drehbuch-bilder/notenstueck-b.jpg)
+
 - Woher: [Tafel mit den Tänzen (Ballettsaal)](#ort-ballettsaal-tafel). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt5_b-01` **Erzählerin:** Ein Notenstück, hinter der Tafel mit den Tänzen eingeklemmt. An beiden Seiten ist es abgerissen.
@@ -5580,6 +5610,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt5_c"></a>
 ### 📄 Notenstück aus dem Schuhbeutel
+
+![Bild in der Tasche: Notenstück aus dem Schuhbeutel](drehbuch-bilder/notenstueck-c.jpg)
 
 - Woher: [Kolja auf der Bank (Ballettsaal)](#ort-ballettsaal-kolja_bank). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5589,6 +5621,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt6_a"></a>
 ### 📄 Notenstück von den Kaffeesäcken
 
+![Bild in der Tasche: Notenstück von den Kaffeesäcken](drehbuch-bilder/notenstueck-a.jpg)
+
 - Woher: [Kaffeesäcke (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-kaffeesaecke). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt6_a-01` **Erzählerin:** Ein Notenstück, das zwischen den Kaffeesäcken steckte. Vorn steht ein Schlüssel, daneben eine Drei über einer Vier.
@@ -5596,6 +5630,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt6_b"></a>
 ### 📃 Notenstück aus der Kiste
+
+![Bild in der Tasche: Notenstück aus der Kiste](drehbuch-bilder/notenstueck-b.jpg)
 
 - Woher: [Kiste aus Paris (Hafen)](#ort-hafen-kiste_offen). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5605,6 +5641,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt6_c"></a>
 ### 📄 Notenstück aus dem Schnittmodell
 
+![Bild in der Tasche: Notenstück aus dem Schnittmodell](drehbuch-bilder/notenstueck-c.jpg)
+
 - Woher: [Vorhang (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-vorhang). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt6_c-01` **Erzählerin:** Ein Notenstück, mit dem jemand eine wackelnde Taste unterlegt hatte. Am Ende steht ein dicker Doppelstrich.
@@ -5612,6 +5650,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-frachtbrief"></a>
 ### 📨 Frachtbrief
+
+![Bild in der Tasche: Frachtbrief](drehbuch-bilder/frachtbrief.jpg)
 
 - Woher: [Frachtbrief (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-frachtbrief). Gebraucht für: [Kiste aus Paris (Hafen)](#ort-hafen-kiste_offen).
 - **Groß ansehen:**
@@ -5631,6 +5671,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt7_a"></a>
 ### 📄 Notenstück vom Schlägel-Etui
 
+![Bild in der Tasche: Notenstück vom Schlägel-Etui](drehbuch-bilder/notenstueck-a.jpg)
+
 - Woher: [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt7_a-01` **Erzählerin:** Ein Notenstück, unter einem Etui hervorgezogen. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.
@@ -5638,6 +5680,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt7_b"></a>
 ### 📄 Notenstück vom Klavier
+
+![Bild in der Tasche: Notenstück vom Klavier](drehbuch-bilder/notenstueck-b.jpg)
 
 - Woher: [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5647,6 +5691,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-blatt8_a"></a>
 ### 📄 Notenstück von Warja
 
+![Bild in der Tasche: Notenstück von Warja](drehbuch-bilder/notenstueck-a.jpg)
+
 - Woher: [Warja am Klavier (Ballettsaal)](#ort-ballettsaal-warja_ueben). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt8_a-01` **Erzählerin:** Ein Notenstück aus Warjas Heft. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.
@@ -5654,6 +5700,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-blatt8_b"></a>
 ### 📄 Notenstück aus dem Notenkasten
+
+![Bild in der Tasche: Notenstück aus dem Notenkasten](drehbuch-bilder/notenstueck-b.jpg)
 
 - Woher: [Celesta (Probebühne)](#ort-probebuehne-celesta_b). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
@@ -5663,6 +5711,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-plaettchen"></a>
 ### 🔩 Klangplättchen
 
+![Bild in der Tasche: Klangplättchen](drehbuch-bilder/klangplaettchen.jpg)
+
 - Woher: [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig). Gebraucht für: [Celesta (Probebühne)](#ort-probebuehne-reparatur).
 - **Groß ansehen:**
   - `GEG-plaettchen-01` **Erzählerin:** Ein kleines Plättchen aus Stahl, das glänzt wie ein Spiegel. Es gehört in die Celesta.
@@ -5671,6 +5721,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-notenblatt8"></a>
 ### 📜 Achtes Notenblatt
+
+![Bild in der Tasche: Achtes Notenblatt](drehbuch-bilder/notenblatt.jpg)
 
 - Woher: [Zusammensetzen](#kombi). Gebraucht für: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8).
 - **Groß ansehen:**
@@ -5682,6 +5734,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-notenblatt7"></a>
 ### 📜 Siebtes Notenblatt
 
+![Bild in der Tasche: Siebtes Notenblatt](drehbuch-bilder/notenblatt.jpg)
+
 - Woher: [Zusammensetzen](#kombi). Gebraucht für: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7).
 - **Groß ansehen:**
   - `GEG-notenblatt7-01` **Erzählerin:** Das siebte Notenblatt, aus zwei Stücken zusammengesetzt.
@@ -5691,6 +5745,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-notenblatt6"></a>
 ### 📜 Sechstes Notenblatt
+
+![Bild in der Tasche: Sechstes Notenblatt](drehbuch-bilder/notenblatt.jpg)
 
 - Woher: [Zusammensetzen](#kombi). Gebraucht für: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6).
 - **Groß ansehen:**
@@ -5702,6 +5758,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-notenblatt5"></a>
 ### 📜 Fünftes Notenblatt
 
+![Bild in der Tasche: Fünftes Notenblatt](drehbuch-bilder/notenblatt.jpg)
+
 - Woher: [Zusammensetzen](#kombi). Gebraucht für: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult5).
 - **Groß ansehen:**
   - `GEG-notenblatt5-01` **Erzählerin:** Das fünfte Notenblatt, aus drei Stücken zusammengesetzt.
@@ -5711,6 +5769,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-notenblatt4"></a>
 ### 📜 Viertes Notenblatt
+
+![Bild in der Tasche: Viertes Notenblatt](drehbuch-bilder/notenblatt.jpg)
 
 - Woher: [Zusammensetzen](#kombi). Gebraucht für: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4).
 - **Groß ansehen:**
@@ -5722,6 +5782,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-notenblatt2"></a>
 ### 📜 Zweites Notenblatt
 
+![Bild in der Tasche: Zweites Notenblatt](drehbuch-bilder/notenblatt.jpg)
+
 - Woher: [Zusammensetzen](#kombi). Gebraucht für: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2).
 - **Groß ansehen:**
   - `GEG-notenblatt2-01` **Erzählerin:** Das zweite Notenblatt, aus drei Stücken zusammengesetzt.
@@ -5731,6 +5793,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-notenblatt"></a>
 ### 📜 Notenblatt
+
+![Bild in der Tasche: Notenblatt](drehbuch-bilder/notenblatt.jpg)
 
 - Woher: [Zusammensetzen](#kombi). Gebraucht für: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult).
 - **Groß ansehen:**
@@ -5742,6 +5806,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 <a id="geg-schluessel"></a>
 ### 🔑 Schlüssel
 
+![Bild in der Tasche: Schlüssel](drehbuch-bilder/schluessel.jpg)
+
 - Woher: [Schublade (Theaterbüro)](#ort-buero-schublade). Gebraucht für: [Tür (Theaterbüro)](#ort-buero-tuer).
 - **Groß ansehen:**
   - `GEG-schluessel-01` **Erzählerin:** Ein kleiner Schlüssel aus Messing. Er lag in der Schublade im Büro.
@@ -5749,6 +5815,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 <a id="geg-karte"></a>
 ### 🗺️ Stadtplan
+
+![Bild in der Tasche: Stadtplan](drehbuch-bilder/stadtplan.jpg)
 
 - Woher: [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang). Gebraucht für: –.
 - _Kein Ansehen: Draußen öffnet ein Tipp die Stadtkarte, drinnen kommt ein Satz (siehe „Stadtplan drinnen“)._
@@ -6248,6 +6316,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 617a738 vom 2026-12-17
+Stand der Daten: Commit 0a7dd7e vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

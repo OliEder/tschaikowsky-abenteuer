@@ -952,5 +952,24 @@ Verworfen (90 Credits): erster Marsch (`01a28466-d645-75db-a327-8a945062be65`), 
 
 Ersetzt in der Tafel „Ende“ die Schrift des Geräts (Snell Roundhand gibt es nur auf Apple-Geräten), damit die Tafel überall gleich aussieht. Rahmen, Ranken, Korn und Flackern der Tafel bleiben in der Darstellung gezeichnet.
 
+## Gegenstände für die Tasche (Welle 20, 17.12.2026)
+
+Ein Blatt mit zehn Gegenständen vor Magenta: Artlist `01a285a9-39a2-7765-a0cb-dd0531ce4832` (Nano Banana 2, Bild-zu-Bild mit Blatt D der Instrumente `01a27615-41af-76a8-8ebd-45504d6f68be` als Stilvorlage, 2K, 16:9, 130 Credits, erster Versuch). Geschnitten und freigestellt mit `docs/medien-quellen/gegenstaende-blatt.py` (Deckkraft aus dem Abstand zu Magenta, Magentastich am Rand entfernt), längste Seite 360 Pixel, WebP Qualität 88, zusammen 212 KB.
+
+| Datei | Zu sehen | Gedacht für die Gegenstände |
+|---|---|---|
+| `img/gegenstaende/notenblatt-halb.webp` | linke Hälfte eines Notenblatts, rechts abgerissen | `blatt_a`, `blatt_b` |
+| `img/gegenstaende/notenstueck-a.webp` | dreieckiges Stück Notenpapier | `blatt2_a` bis `blatt8_a` |
+| `img/gegenstaende/notenstueck-b.webp` | fast quadratisches Stück Notenpapier | `blatt2_b` bis `blatt8_b` |
+| `img/gegenstaende/notenstueck-c.webp` | schmaler Streifen Notenpapier | `blatt2_c` bis `blatt6_c` |
+| `img/gegenstaende/notenblatt.webp` | ganzes, aus Stücken zusammengesetztes Notenblatt mit feinen Rissen | `notenblatt`, `notenblatt2` bis `notenblatt8` |
+| `img/gegenstaende/schluessel.webp` | kleiner Messingschlüssel | `schluessel` |
+| `img/gegenstaende/stadtplan.webp` | gefalteter alter Stadtplan mit Fluss und Kanälen | `karte` |
+| `img/gegenstaende/frachtbrief.webp` | vergilbtes Formular mit rotem Stempel und Unterschrift, ohne lesbare Wörter | `frachtbrief` |
+| `img/gegenstaende/klangplaettchen.webp` | glänzendes Stahlplättchen mit zwei Löchern | `plaettchen` |
+| `img/gegenstaende/requisiten.webp` | zwei Zuckerstangen aus Holz, drei Bonbons aus Papier | `requisiten` |
+
+Die Noten auf den Blättern sind Zeichnung, keine lesbare Musik.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
