@@ -925,5 +925,24 @@ Abweichungen vom echten Haus, bewusst hingenommen: im Zuschauerraum drei statt f
 
 Noch offen für Akt 4: Celesta von innen (zeichnen, nicht erzeugen, die Längen der Plättchen müssen stimmen), acht Sinnbilder fürs Finale, drei Musiker (Geigerin, Hornist, Pauker), ein Becken-Nussknacker.
 
+## Bühnenfelder für das Finale in der Loge (Welle 18, 17.12.2026)
+
+Acht Bilder der Bühne, die über `img/szenen/loge.jpg` gelegt werden, je Stück des Finales eines (Reihenfolge im Ballett). Alle erzeugt mit Artlist, Nano Banana 2 (1K, je 90 Credits), Bild-zu-Bild aus der Loge (`01a28430-e01b-75a8-9639-54d674225e9b`) mit dem Auftrag, nur die Bühne zu ändern. Übernommen ist nur, was sich im Feld um die Bühnenöffnung geändert hat (Maske aus dem Unterschied zur Loge, weicher Rand); der Rand jedes Felds ist Bild für Bild die Loge. Verfahren: `docs/medien-quellen/loge-buehne.py`.
+
+Lage im Bild der Loge (1280×714): links 770, oben 290, Breite 445, Höhe 285 (in der Schreibweise der Bildfolgen `px:[770,290,445,285]`). Zusammen 346 KB.
+
+| Datei | Artlist | Stück | Zu sehen |
+|---|---|---|---|
+| `img/szenen/loge-buehne/ouverture.webp` | `01a28466-d64c-7cc7-be10-3e0f5bc79133` | Ouvertüre | Prospekt mit verschneitem Haus bei Nacht, erleuchtete Fenster, keine Tänzer |
+| `img/szenen/loge-buehne/marsch.webp` | `01a28468-710a-7d83-bedf-8377599c9508` | Marsch | sechs Kinder marschieren um den Weihnachtsbaum, eines mit Trommel |
+| `img/szenen/loge-buehne/arabisch.webp` | `01a28466-d648-7644-bc72-9bcadcbbcc15` | Arabischer Tanz | Tänzerin mit langem Schleier, dampfende Kaffeekanne |
+| `img/szenen/loge-buehne/chinesisch.webp` | `01a28466-d64a-799d-a87f-989a73bbf7b4` | Chinesischer Tanz | zwei Tänzer springen hinter einer großen Teekanne hervor |
+| `img/szenen/loge-buehne/trepak.webp` | `01a28466-d658-73fd-b728-576786f8eba9` | Trepak | drei Tänzer in roten Hemden im Sprung |
+| `img/szenen/loge-buehne/rohrfloeten.webp` | `01a28466-d807-7871-9fc8-0bd0c25ffaf6` | Tanz der Rohrflöten | drei Tänzerinnen mit Flöten zwischen Schilf |
+| `img/szenen/loge-buehne/walzer.webp` | `01a28466-d762-7e16-96f9-fca9383781de` | Blumenwalzer | Kreis von Tänzerinnen in Blütenröcken, ein Paar in der Mitte, Blumengirlande |
+| `img/szenen/loge-buehne/zuckerfee.webp` | `01a28466-d792-7276-80bc-bd0dfb0951d2` | Tanz der Zuckerfee | die Zuckerfee allein, um sie schwebende Glöckchen |
+
+Verworfen (90 Credits): erster Marsch (`01a28466-d645-75db-a327-8a945062be65`), ein Salon ohne Baum und ohne Kinder. Bekannte Schwäche: Die Girlande im Blumenwalzer hängt vor den Vorhängen statt dahinter. Kosten der Welle: 810 Credits.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
