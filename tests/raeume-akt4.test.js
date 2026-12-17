@@ -102,7 +102,7 @@ test('Mäusekönig: neun Rätsel (acht Blätter und Tschaikowski) in fester Reih
 });
 test('Finale: die Uraufführung in der Loge; acht Stücke in der Reihenfolge des Balletts, vom Orchester, auf der Bühne im Bild; Abschluss mit akt_ende 4 und Spielende',()=>{
   const prog=Array.from({length:8},(_,i)=>ort('loge','prog'+(i+1)));
-  assert.deepEqual(prog.map(o=>o.melodie),['ouverture','marsch','zuckerfee','trepak','arabisch','chinesisch','rohrfloeten','walzer']);
+  assert.deepEqual(prog.map(o=>o.melodie),['ouverture','marsch','arabisch','chinesisch','trepak','rohrfloeten','walzer','zuckerfee']);
   for(const o of prog){assert.equal(o.fassung,'orchester');assert.ok(o.probe&&o.probe.wenn.includes('finale'));assert.ok(KATALOG.melodien[o.melodie].klang.orchester);assert.ok(o.zeige.wenn.includes('finale'));assert.equal(o.akt,undefined)}
   assert.equal(RAEUME.loge.musik,'orchester');assert.equal(RAEUME.loge.bild,'img/szenen/loge.jpg');
   assert.deepEqual(prog.map(o=>o.cap.slice(0,2)),['1.','2.','3.','4.','5.','6.','7.','8.'],'die Reihenfolge im Programm');
@@ -115,7 +115,7 @@ test('Finale: die Uraufführung in der Loge; acht Stücke in der Reihenfolge des
   let r=sprich(z,'tsch_loge');assert.equal(r.ende,true);assert.ok(z.flaggen.finale);assert.equal(WELT.eintritt(z,RAEUME),null);
   assert.equal(WELT.raumBild(z,RAEUME,'zuschauerraum'),'img/szenen/zuschauerraum-probe.jpg','Vorhang auf');assert.equal(WELT.raumBild(z,RAEUME,'loge'),'img/szenen/loge.jpg');
   for(const o of prog)assert.equal(WELT.sichtbar({...z,flaggen:{...z.flaggen,['kennt:'+o.melodie]:true}},o,'loge'),true,o.id);
-  z.flaggen['kennt:trepak']=true;const h4=WELT.ausloesen(WELT.klon(z),RAEUME,'prog4');assert.equal(h4.art,'hoeren');assert.equal(h4.melodie,'trepak');
+  z.flaggen['kennt:trepak']=true;const h4=WELT.ausloesen(WELT.klon(z),RAEUME,'prog5');assert.equal(h4.art,'hoeren');assert.equal(h4.melodie,'trepak');
   assert.equal(WELT.knoten(z,RAEUME,'tsch_loge','zettel').optionen.length,2);
   const ab=WELT.waehle(z,RAEUME,'tsch_loge','zettel',1);assert.equal(ab.weiter,'applaus');WELT.waehle(z,RAEUME,'tsch_loge','applaus',0);
   assert.match(WELT.knoten(z,RAEUME,'tsch_loge','echt').lines.join(' '),/Mariinski/);assert.ok(!/1892/.test(zeilen(l)),'das Jahr steht nur im Wissen');assert.match(KATALOG.wissen.urauffuehrung.text,/18\. Dezember 1892.*Mariinski-Theater/);
