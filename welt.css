@@ -237,7 +237,9 @@
 .welt #flaechen .flaeche{fill:transparent;stroke:none;cursor:pointer}
 .welt #sc.zeigen #flaechen .flaeche{fill:#ffffff1f;stroke:#fff;stroke-width:.5;stroke-dasharray:1.6 1.2;filter:drop-shadow(0 0 .4px #000)}
 /* Stadtplan in der Leiste (A16): ein Knopf mit dem Kartenbild, Beschriftung im Fokus */
-.welt #inv .slot.plan{position:relative;background:#22346e url(img/karte.jpg) center/cover;border-color:var(--gold)}
+.welt #inv .slot.plan{position:relative;border-color:var(--gold);padding:1px 4px;min-width:52px;min-height:48px}
+.welt #inv .slot.plan .pz{display:block;height:36px;width:auto;max-width:44px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
+.welt #inv .slot.plan:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px #000}
 .welt #inv .slot.plan .pe{filter:drop-shadow(0 1px 2px #000)}
 .welt #inv .slot.plan .plancap{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;padding:1px 6px;border-radius:6px;background:#101a3af2;color:var(--ink);font-size:13px;white-space:nowrap;opacity:0;pointer-events:none}
 .welt #inv .slot.plan:focus-visible .plancap,.welt #inv .slot.plan:hover .plancap{opacity:1}
@@ -733,8 +735,8 @@
 @media (prefers-reduced-motion:reduce){.ov2.spielende,.ov2.aktende.schluss,.ov2.spielende .etweiter{animation:none}}
 
 /* ---------- Leiste: Tasche und Notizbuch mit ihren Bildern ---------- */
-.welt #inv .slot.tasche{padding:2px 4px;min-width:56px;min-height:52px}
-.welt #inv .slot.tasche>img{display:block;height:40px;width:auto;max-width:48px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
+.welt #inv .slot.tasche{padding:1px 4px;min-width:52px;min-height:48px}
+.welt #inv .slot.tasche>img{display:block;height:36px;width:auto;max-width:44px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
 .welt #inv .slot.tasche:focus-visible,.welt .nbbtn:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px #000}
 .nbbtn>img{display:block;height:40px;width:auto;margin:0 auto;filter:drop-shadow(0 1px 1px #0008)}
 .welt #inv .slot.hand .hz{width:36px;height:36px;object-fit:contain;display:block}

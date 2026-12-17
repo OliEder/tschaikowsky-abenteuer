@@ -878,3 +878,8 @@ test('seitenAufteilen: ein zu großer Eintrag bekommt eine eigene Seite, leer er
   assert.deepEqual(seitenAufteilen([1,2],()=>false),[[1],[2]]);
   assert.deepEqual(seitenAufteilen([],()=>true),[[]]);
 });
+
+test('gegenstandBild: jeder Gegenstand hat ein Bild, und die Datei liegt im Projekt',()=>{
+  const fs=require('node:fs'),path=require('node:path');
+  for(const id of Object.keys(GG)){const b=gegenstandBild(GG,KK,id);assert.ok(b,id+' ohne Bild');assert.ok(fs.existsSync(path.join(__dirname,'..',b.src)),id+': '+b.src);assert.ok(b.alt)}
+});

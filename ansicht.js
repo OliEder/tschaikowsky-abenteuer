@@ -910,7 +910,7 @@ function zeichneLeiste(){
   const t=WELT.taschenInhalt(W.z,GEGENSTAENDE,KOMBI,KATALOG),hand=W.z.hand,hg=hand&&GEGENSTAENDE[hand]||null;
   const neu=W.taschenZahl!=null&&t.anzahl>W.taschenZahl;W.taschenZahl=t.anzahl;
   const zeig=t.anzahl>0||!!hand||!!W.z.flaggen.pip_da;
-  const plan=W.z.tasche.includes(PLAN)&&GEGENSTAENDE[PLAN]?`<button class="slot plan" data-g="${esc(PLAN)}" aria-label="Stadtplan öffnen"><span class="pe" aria-hidden="true">${GEGENSTAENDE[PLAN].e}</span><span class="plancap" aria-hidden="true">Stadtplan</span></button>`:'';
+  const plan=W.z.tasche.includes(PLAN)&&GEGENSTAENDE[PLAN]?`<button class="slot plan" data-g="${esc(PLAN)}" aria-label="Stadtplan öffnen">${dingZeichen(PLAN,"pz")}<span class="plancap" aria-hidden="true">Stadtplan</span></button>`:'';
   setHTML($('#inv'),plan+(zeig?`<button class="slot tasche${neu?' neu':''}" id="tasche" aria-label="Tasche, ${t.anzahl} ${t.anzahl===1?'Gegenstand':'Gegenstände'}"><img src="img/ui/tasche-icon.webp" alt=""><span class="zahl" aria-hidden="true">${t.anzahl}</span></button><button class="slot hand${hand?' voll':''}" id="hand" aria-label="${hand?'In der Hand: '+esc(hg?hg.name:hand):'Hand: leer'}">${hand?dingZeichen(hand,'hz'):'<span aria-hidden="true">✋</span>'}</button>`:''));
   const pb=$('#inv .slot.plan');if(pb)pb.onclick=()=>stadtplan(pb);
   const tb=$('#tasche');if(tb)tb.onclick=()=>taschenFenster();

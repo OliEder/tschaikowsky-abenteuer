@@ -38,7 +38,8 @@ test.describe('Tasche und Notizbuch mit Bildern', () => {
     await expect(t).toHaveAttribute('alt', 'Kleine Trommel');
     await expect(t).toHaveAttribute('src', 'img/instrumente/kleine-trommel.webp');
     expect(await t.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
-    await expect(page.locator('.ov2.tasche .ding[data-g="blatt_a"] .muenze')).toBeVisible();
+    await expect(page.locator('.ov2.tasche .ding[data-g="blatt_a"] img.gbild')).toHaveAttribute('src', 'img/gegenstaende/notenblatt-halb.webp'); // jeder Gegenstand hat sein Bild (eigenes Feld bild)
+    await expect(page.locator('#inv .slot.plan img.pz')).toHaveAttribute('src', 'img/gegenstaende/stadtplan.webp');
     for (const b of await page.locator('.ov2.tasche .ding').all()) { const r = await b.boundingBox(); expect(Math.min(r.width, r.height)).toBeGreaterThanOrEqual(44); }
     await page.locator('.ov2.tasche .ding[data-g="triangel"]').click();
     await expect(page.locator('.ov2.ansicht img.gz')).toHaveAttribute('alt', 'Triangel');
