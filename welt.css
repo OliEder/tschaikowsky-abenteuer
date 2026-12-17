@@ -755,7 +755,7 @@
 }
 
 /* ---------- Spielende: Tafel „Ende“ wie ein Zwischentitel im Stummfilm, Abspann, Schlussbild ---------- */
-.nurlesen{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nurlesen{position:absolute;width:1px;height:1px;margin:0;clip-path:inset(50%);white-space:nowrap}
 .ov2.spielende{--et-creme:#efe6cc;--et-dunkel:#0b0b0a;background:#0b0b0a;padding:0;overflow:hidden;color:var(--et-creme);outline:none;animation:etein 1.6s ease-out both}
 @keyframes etein{from{opacity:0}to{opacity:1}}
 .ov2.spielende .et,.ov2.spielende .ab{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 62% at 50% 50%,#4a4841 0%,#2b2a26 45%,#10100e 100%)}

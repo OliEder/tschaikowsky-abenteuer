@@ -1,5 +1,5 @@
 {
- "version": "2b43145d06aa",
+ "version": "03c2642e0c0b",
  "grund": [
   "index.html",
   "app.js",
@@ -620,7 +620,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 41926824,
+  "grund": 41926819,
   "musik": 0
  }
 }
