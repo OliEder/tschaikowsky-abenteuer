@@ -10,8 +10,8 @@
     "drehbuch": "node tools/drehbuch.js",
     "pruefe:drehbuch": "node tools/drehbuch.js --pruefen",
     "pruefe:drehbuch:streng": "node tools/drehbuch.js --pruefen --streng",
-    "doku": "node tools/drehbuch.js && node tools/stand.js",
-    "pruefe:doku": "node tools/stand.js --pruefen && node tools/drehbuch.js --pruefen",
+    "doku": "node tools/skripte.js && node tools/drehbuch.js && node tools/stand.js",
+    "pruefe:doku": "node tools/skripte.js --pruefen && node tools/stand.js --pruefen && node tools/drehbuch.js --pruefen",
     "stand": "node tools/stand.js --branches"
   },
   "devDependencies": {

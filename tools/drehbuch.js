@@ -930,8 +930,8 @@ function erzeuge(opt={}){
 
   /* ================= Texte der Bedienung (aus ansicht.js, nur zum Lesen, zählen nicht zu den Zeilen der Daten) ================= */
   {
-    const datei=opt.ansicht?path.resolve(opt.ansicht):quelle?path.join(quelle,'ansicht.js'):null;
-    const T=datei&&fs.existsSync(datei)?bedienTexte(fs.readFileSync(datei,'utf8')):null;
+    const quellen=ansichtQuellen(opt.ansicht,quelle);
+    const T=quellen.length?bedienTexte(quellen):null;
     H(2,'Texte der Bedienung','bedienung');
     if(!T)NOTE(['Die Datei der Ansicht (ansicht.js) lag beim Erzeugen nicht vor.']);
     else{
@@ -1015,9 +1015,17 @@ function erzeuge(opt={}){
 /* Texte der Bedienung aus dem Quelltext der Ansicht: gesprochene Sätze („X|…“) und sichtbare Beschriftungen (Text zwischen > und <, Zeichenketten
    mit einem Großbuchstaben oder Zeichen am Anfang). Ausgelassen: Kommentare, Fehlermeldungen (Error), Tastennamen, Code und Dateinamen. Platzhalter ${…} werden zu „…“. */
 const TASTEN=/^(Arrow\w+|Escape|Enter|Home|End|Tab|Page(Up|Down)|AbortError|Backspace|Space)$/;
-function bedienTexte(quelltext){
+/* Dateien der Ansicht: ansicht.js und die Teildateien unter ansicht/, die skripte.json im Quellordner nennt, in Ladereihenfolge (ohne skripte.json nur ansicht.js);
+   eine mit --ansicht genannte Datei ersetzt alle. Ergebnis: [{datei, text}], fehlende Dateien fehlen. */
+function ansichtQuellen(explizit,quelle){
+  if(explizit){const d=path.resolve(explizit);return fs.existsSync(d)?[{datei:'ansicht.js',text:fs.readFileSync(d,'utf8')}]:[]}
+  if(!quelle)return[];
+  let namen=['ansicht.js'];
+  try{namen=JSON.parse(fs.readFileSync(path.join(quelle,'skripte.json'),'utf8')).filter(f=>f==='ansicht.js'||f.startsWith('ansicht/'))}catch(e){}
+  return namen.filter(f=>fs.existsSync(path.join(quelle,f))).map(f=>({datei:f,text:fs.readFileSync(path.join(quelle,f),'utf8')}))}
+function bedienTexte(quellen){
   const gespr=new Map(),sonst=new Map();
-  quelltext.split('\n').forEach((l,i)=>{
+  for(const{datei,text}of quellen)text.split('\n').forEach((l,i)=>{
     if(/^\s*(\/\*|\/\/|\*)/.test(l)||/Error\(/.test(l))return;
     const code=l.replace(/\/\*.*?\*\//g,'').replace(/\/\/ .*$/,''),kand=[];
     for(const m of code.matchAll(/'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"/g))kand.push(m[1]!==undefined?m[1]:m[2]);
@@ -1025,12 +1033,12 @@ function bedienTexte(quelltext){
     for(const roh of kand){
       const t=roh.replace(/\$\{[^}]*\}/g,'…').replace(/\\(['"])/g,'$1').trim();
       const z=ZEILE_RE.exec(t);
-      if(z){if(!gespr.has(t))gespr.set(t,{sp:z[1],tx:z[2],z:[]});gespr.get(t).z.push(i+1);continue}
+      if(z){if(!gespr.has(t))gespr.set(t,{sp:z[1],tx:z[2],z:[]});gespr.get(t).z.push([datei,i+1]);continue}
       if(!/[a-zäöüß]{2}/.test(t)||TASTEN.test(t)||!/^[\p{Lu}\p{Extended_Pictographic}„…↩✕⏭▶➜]/u.test(t))continue;
       if(/[<>=;{}|\\]|\.(js|mp3|webp|jpg|png)\b|^[A-Za-z]+\(/.test(t))continue;
       if(!/\s/.test(t)&&t.length<4)continue;
-      if(!sonst.has(t))sonst.set(t,{tx:t,z:[]});sonst.get(t).z.push(i+1)}});
-  const wo=x=>'ansicht.js, Zeile '+[...new Set(x.z)].join(', ');
+      if(!sonst.has(t))sonst.set(t,{tx:t,z:[]});sonst.get(t).z.push([datei,i+1])}});
+  const wo=x=>{const je=new Map();for(const[d,n]of x.z){if(!je.has(d))je.set(d,new Set());je.get(d).add(n)}return[...je].map(([d,n])=>d+', Zeile '+[...n].join(', ')).join('; ')};
   return{gesprochen:[...gespr.values()].map(x=>({sp:x.sp,tx:x.tx,wo:wo(x)})),sonst:[...sonst.values()].map(x=>({tx:x.tx,wo:wo(x)}))}}
 
 /* ================= Markdown ================= */

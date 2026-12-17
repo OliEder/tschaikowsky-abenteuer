@@ -4,8 +4,10 @@
            npm run pruefe:paket    prüft nur, ob beides zum Ordnerinhalt passt (Exit 1 sonst); andere Argumente: Exit 2
    Nach jeder Änderung an Code, Bildern oder Aufnahmen neu ausführen. Nach einem Merge nie von Hand auflösen, sondern neu erzeugen. */
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const{liste}=require('./skripte.js');
 
-const WURZEL=['index.html','app.js','data.js','neuigkeiten.js','abspann.js','raeume.js','welt.js','ansicht.js','offline.js','welt.css','manifest.webmanifest'];
+const FEST=['index.html','welt.css','manifest.webmanifest']; // dazu kommen die Skripte aus skripte.json (Quelle der Liste; so geht keine Teildatei vergessen)
+const wurzel=root=>[...FEST,...liste(root)];
 const ORDNER=['audio/vo','audio/instr','audio/nk','audio/stuecke','audio/spiel','img']; // audio/stuecke: Musik der Spielwelt samt zeiten.json
 const MUSIK='audio/nk/ganz'; // gehört zum Musikpaket, nicht zum Grundpaket, und ist freiwillig
 /* Noch nicht im Spiel verwendet und deshalb nicht im Paket (zusammen rund 8 MB): die Ruhebewegungen und das Laufen der Figuren.
@@ -24,6 +26,7 @@ function dateien(root,ordner){
   return aus.sort()}
 
 function baue(root){
+  const WURZEL=wurzel(root);
   for(const p of[...WURZEL,...ORDNER])if(!fs.existsSync(path.join(root,p)))throw new Error('fehlt: '+p);
   const grund=[...WURZEL,...ORDNER.flatMap(o=>dateien(root,o))];
   const musik=fs.existsSync(path.join(root,MUSIK))?dateien(root,MUSIK):[];
@@ -63,4 +66,4 @@ if(require.main===module){
     const p=schreibe(root),mb=b=>(b/1e6).toFixed(1);
     console.log(`Version ${p.version}: Grundpaket ${p.grund.length} Dateien (${mb(p.bytes.grund)} MB), Musikpaket ${p.musik.length} Dateien (${mb(p.bytes.musik)} MB)`)
   }catch(e){console.error(e.message);process.exit(1)}}
-module.exports={baue,schreibe,aktuell,WURZEL,ORDNER};
+module.exports={baue,schreibe,aktuell,wurzel,ORDNER};

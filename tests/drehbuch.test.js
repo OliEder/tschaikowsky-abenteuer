@@ -96,6 +96,21 @@ test('„Texte der Bedienung“ liest ansicht.js, zählt nicht zu den Zeilen der
   finally{fs.rmSync(tmp,{force:true})}
 });
 
+test('„Texte der Bedienung“ liest auch die Teildateien unter ansicht/ aus skripte.json und nennt sie mit Dateinamen',()=>{
+  assert.match(E.md,/Das hast du schon zugeordnet\. _\(ansicht\/raetsel\/zuordnen\.js, Zeile \d+\)_/);
+  assert.match(E.md,/Das hast du schon geordnet\. _\(ansicht\.js, Zeile \d+\)_/);
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'drehbuch-quelle-'));
+  try{
+    fs.mkdirSync(path.join(tmp,'ansicht'));
+    fs.writeFileSync(path.join(tmp,'skripte.json'),JSON.stringify(['raeume.js','ansicht.js','ansicht/teil.js']));
+    fs.writeFileSync(path.join(tmp,'ansicht.js'),"const a='P|Satz im Hauptteil.';\n");
+    fs.writeFileSync(path.join(tmp,'ansicht/teil.js'),"\nconst b='P|Satz im Hauptteil.';const c='P|Satz im Teil.';\n");
+    const e=DB.erzeuge({quelle:tmp,daten:DATEN,stand:'Test'});
+    assert.ok(e.md.includes('Satz im Hauptteil. _(ansicht.js, Zeile 1; ansicht/teil.js, Zeile 2)_'),'ein Satz in zwei Dateien nennt beide Fundstellen');
+    assert.ok(e.md.includes('Satz im Teil. _(ansicht/teil.js, Zeile 2)_'))}
+  finally{fs.rmSync(tmp,{recursive:true,force:true})}
+});
+
 test('K29: Wohin-jetzt-Hinweise je Raum, Titel und Ausblick der Akte, Gesamtzahl der Blätter, später betretbare Stationen sind beschrieben',()=>{
   const R=JSON.parse(JSON.stringify(DATEN.RAEUME)),r0=Object.keys(R)[0],KA=JSON.parse(JSON.stringify(DATEN.KARTE||{stationen:{}})),st=Object.keys(KA.stationen||{})[0];
   R[r0].weiter=['P|Weiter eins im Test.','P|Weiter zwei im Test.','P|Weiter drei im Test.'];
