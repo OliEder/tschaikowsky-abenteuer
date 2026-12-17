@@ -893,7 +893,7 @@ SpriteCook, je 8 Bilder nebeneinander, Höhe 640, WebP Qualität 88, auf den gem
 Guthaben bei SpriteCook danach: 6 Credits (Erneuerung monatlich).
 
 ## Drehorgelspieler an der großen Orgel (Welle 16, 17.12.2026)
-Entscheidung des Auftraggebers: Der Drehorgelspieler trägt keine kleine Orgel mehr. Er steht links an der großen Orgel auf Rädern vor dem Wegweiser, seitlich zu ihr, und bedient die Kurbel mit der rechten Hand; angesprochen dreht er sich zu uns. Orgel und Spieler sind in die Szene gezeichnet (Fluchtlinien, Schatten, Spuren im Schnee). Aus den erzeugten Bildern ist jeweils nur die Gruppe mit Schatten und Spuren übernommen (gemeinsame weiche Maske, Bildpixel 316,356 bis 814,714, leicht weichgezeichnet); der Rest ist das bisherige Marktbild.
+Entscheidung des Auftraggebers: Der Drehorgelspieler trägt keine kleine Orgel mehr. Er steht links an der großen Orgel auf Rädern vor dem Wegweiser, seitlich zu ihr, und bedient die Kurbel mit der rechten Hand; angesprochen dreht er sich zu uns. Orgel und Spieler sind in die Szene gezeichnet (Fluchtlinien, Schatten, Spuren im Schnee). Aus den erzeugten Bildern ist jeweils nur die Gruppe mit Schatten und Spuren übernommen (gemeinsame weiche Maske, Bildpixel 316,356 bis 814,714; zunächst leicht weichgezeichnet, auf Wunsch des Auftraggebers vom 17.12.2026 wieder so scharf wie erzeugt: `docs/medien-quellen/markt-gruppe.py`, JPEG Qualität 89); der Rest ist das bisherige Marktbild.
 
 | Datei | Herkunft (Artlist, Nano Banana 2) | Inhalt |
 |---|---|---|
