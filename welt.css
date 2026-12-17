@@ -744,3 +744,12 @@
   .zettel .zfuss{padding:0 4px}
   .zettel .znav{margin-top:2px}
 }
+/* niedrige Telefone (quer): die Klangstäbe oder Bilder stehen in einer Reihe, damit „So ist es richtig?“ im Bild bleibt */
+@media (max-height:430px){
+  .ov2.reihe{padding:6px}
+  .ov2.reihe .mbox{padding:6px 10px}
+  .ov2.reihe .rfrage .bub{margin:2px 0;font-size:14px}
+  .ov2.reihe .kartenreihe{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin:6px 0}
+  .ov2.reihe .kplatz{padding:3px}
+  .ov2.reihe .stab{max-height:46px}
+}

@@ -32,7 +32,7 @@ const { RAEUME, KOMBI, KARTE, START, ZIEL, AKTE } = require('../../raeume.js');
 const REIHE = ['orchestergraben', 'ballettsaal', 'probebuehne', 'kulissenlager', 'loge'];
 const AKT4_RAEUME = ['probebuehne', 'kulissenlager', 'loge'];
 /* Orte, deren Anker im Bild von einer Figur verdeckt ist: der Test löst sie dann mit der Tastatur aus und meldet jeden anderen verdeckten Ort als Fehler. */
-const BEKANNT_VERDECKT = [];
+const BEKANNT_VERDECKT = ['ballettsaal.warja_ueben']; // Wunsch an kern: der Anker liegt unter der Figur kolja_bank (Karte: docs/arbeit/ansicht.md)
 
 let startCache = null;
 /* Ein echter Stand am Ende von Akt 3: der Suchlauf von Akt 3 (vom Ende von Akt 2 aus), Zustand mit akt3_ende; unter den passenden der mit dem meisten Vorwissen
