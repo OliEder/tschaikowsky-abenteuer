@@ -103,3 +103,11 @@ test('baue: der Ordner werkstatt gehört nicht zum Paket',(t)=>{
   datei('werkstatt/index.html','w');datei('werkstatt/takt/index.html','w');
   assert.equal(baue(root).grund.some(f=>f.startsWith('werkstatt')),false);
 });
+
+test('baue: Bildfolgen der Figuren, die das Spiel noch nicht zeigt, sind nicht im Paket; andere Bildfolgen schon',(t)=>{
+  const{root,datei}=werkstatt(t);
+  datei('img/anim/fig/pip-ruhe.webp','a');datei('img/anim/spieler/junge-lauf-vorn.webp','b');datei('img/anim/pip-fetzen.webp','c');
+  const g=baue(root).grund;
+  assert.equal(g.some(f=>f.startsWith('img/anim/fig/')||f.startsWith('img/anim/spieler/')),false);
+  assert.ok(g.includes('img/anim/pip-fetzen.webp'));
+});

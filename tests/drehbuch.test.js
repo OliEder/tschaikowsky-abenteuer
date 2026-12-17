@@ -121,3 +121,55 @@ test('K30 und K32: Musik und Raumbilder je Zustand, versteckte Orte, Lage je Zus
   for(const w of[/musik/,/bilder/,/versteckt/,/figurBei/,/ohneBlatt/,/\.immer/])assert.ok(!e.warnungen.some(x=>w.test(x)),String(w)+': '+e.warnungen.filter(x=>w.test(x)).join(' | '));
   assert.ok(!/undefined|\[object/.test(md));
 });
+
+/* Akt 3 und Plakat (Stand 17.12.2026): neue Sprecher, Felder bildfolge, einrollen, folgt, spaeter, akt, Merkzeichen und Exporte sind beschrieben */
+test('Akt 3: alle Sprecher haben Namen, die neuen Exporte und Merkzeichen sind bekannt',()=>{
+  const md=ausserhalb(E.md);
+  for(const w of[/Sprecherkürzel/,/Unbekannter Export/,/Merkzeichen ohne Beschreibung/])assert.ok(!E.warnungen.some(x=>w.test(x)),String(w)+': '+E.warnungen.filter(x=>w.test(x)).slice(0,3).join(' | '));
+  for(const n of['Iwanow','Kaffeehauswirt','Teedame','Matrose','Hafenarbeiter','Instrumentenbauer','Schiffsjunge','Sohn des Kaffeehauswirts'])assert.ok(md.includes(n),n);
+  assert.ok(!/\| unbekannt \|/.test(md));
+  assert.ok(md.includes('sechs Notenblätter')||md.includes('Notenblatt 6'),'Ziel von Akt 3');
+});
+
+test('bildfolge: eine kleine Bewegung im Raumbild und am Ort ist beschrieben (Datei, Bilder, Folge, Takt, Pause)',()=>{
+  const R=JSON.parse(JSON.stringify(DATEN.RAEUME)),ids=Object.keys(R),r0=R[ids[0]],o0=r0.orte.find(o=>o.art!=='ausgang')||r0.orte[0];
+  r0.bilder=[{wenn:['testbild'],bild:r0.bild,bildfolge:{bild:'img/anim/test-ecke.webp',bilder:4,px:[10,20,30,40],folge:[0,1,2,1],takt:200,pause:1500}}];
+  o0.bildfolge={bild:'img/anim/test-ort.webp',bilder:3,folge:[0,1,2],takt:100,pause:0};
+  const e=lauf({daten:{...DATEN,RAEUME:R},welt:WELT}),md=ausserhalb(e.md);
+  for(const s of['Im Bild bewegt sich','Bildfolge','test-ecke.webp','4 Bilder','200 Millisekunden','1,5 Sekunden Pause','test-ort.webp','ohne Pause'])assert.ok(md.includes(s),s);
+  assert.ok(!e.warnungen.some(x=>/bildfolge/.test(x)),e.warnungen.filter(x=>/bildfolge/.test(x)).join(' | '));
+  assert.ok(!/undefined|\[object/.test(md));
+  // im Drehbuch des Projekts: das lose Plakat vor dem Theater
+  assert.ok(ausserhalb(E.md).includes('plakat-ecke-theater.webp'));
+});
+
+test('einrollen und folgt: das Plakat rollt sich ein, der Notenfetzen fällt, danach geht es am nächsten Ort weiter',()=>{
+  const md=ausserhalb(E.md);
+  for(const s of['rollt sich ein','Notenfetzen','fällt','geht es gleich weiter bei'])assert.ok(md.includes(s),s);
+  assert.ok(!E.warnungen.some(x=>/einrollen|\.folgt/.test(x)),E.warnungen.filter(x=>/einrollen|\.folgt/.test(x)).join(' | '));
+  // ein erfundenes einrollen an einem anderen Gegenstand wird ebenfalls beschrieben, nicht verschwiegen
+  const R=JSON.parse(JSON.stringify(DATEN.RAEUME)),o=Object.values(R).flatMap(r=>r.orte).find(x=>x.art==='gegenstand'&&!x.einrollen);
+  o.einrollen={px:[1,2,3,4],fetzen:[5,6]};
+  const e=lauf({daten:{...DATEN,RAEUME:R},welt:WELT});
+  assert.ok(!e.warnungen.some(x=>/einrollen/.test(x)));
+  assert.ok((ausserhalb(e.md).match(/rollt sich ein/g)||[]).length>(md.match(/rollt sich ein/g)||[]).length);
+});
+
+test('spaeter, akt und Verwandtes: Stationen, Orte, Eintritte und Proben eines späteren Akts sind beschrieben',()=>{
+  const md=ausserhalb(E.md);
+  for(const s of['Dieser Teil des Abenteuers kommt noch','Gehört zu Akt 3','Solange Akt 3 nicht freigegeben ist'])assert.ok(md.includes(s),s);
+  for(const w of[/\.spaeter/,/\.akt\b/,/figurVorspiel/,/\.tiefe/,/\.nah\b/,/AKTE\[\d+\]\.raeume/,/Zeile ohne Beschreibung/])assert.ok(!E.warnungen.some(x=>w.test(x)),String(w)+': '+E.warnungen.filter(x=>w.test(x)).slice(0,3).join(' | '));
+  assert.equal(E.zahlen.ohneBeschreibung,0);
+  const KA=JSON.parse(JSON.stringify(DATEN.KARTE)),st=Object.keys(KA.stationen)[0];
+  Object.assign(KA.stationen[st],{akt:3,spaeter:'E|Später im Test.'});
+  const e=lauf({daten:{...DATEN,KARTE:KA},welt:WELT});
+  assert.ok(ausserhalb(e.md).includes('Später im Test.'));
+  assert.equal(e.zahlen.stellenDrehbuch,e.zahlen.stellenDaten);
+});
+
+test('Gegenstände mit Instrument, Bild und Schau, das Aufgabenbuch und die Figurengrößen sind beschrieben',()=>{
+  const md=ausserhalb(E.md);
+  for(const s of['Aufgabenbuch','Hilf Iwanow','Finde ein Kind, das im Chinesischen Tanz','Leg das ','Figurengröße'])assert.ok(md.includes(s),s);
+  for(const w of[/KATALOG\.aufgaben/,/GEGENSTAENDE\.\w+\.(instrument|bild|schau)/])assert.ok(!E.warnungen.some(x=>w.test(x)),String(w));
+  assert.deepEqual(E.warnungen,[]);
+});

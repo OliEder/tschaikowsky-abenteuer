@@ -1,5 +1,5 @@
 /* Raum-Tests: Akt 2 (K28) und die Auflagen K29 (aufgeteilt in K29, damit node --test die Dateien parallel ausführt; gemeinsame Hilfen in tests/raeume-hilfen.js) */
-const{MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume}=require('./raeume-hilfen.js');
+const{RAUM_IDS,MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort}=require('./raeume-hilfen.js');
 /* Suchläufe über eine veränderte Welt beginnen bei einem echten Stand aus dem Hauptlauf am Anfang des Blatts (Suchlauf je Abschnitt, schneller) */
 const ab=(n,R,start,ziel)=>PRUEFUNG.loesbar(R,KOMBI,start,ziel,{karte:KARTE,max:50000});
 const start3=()=>hauptAlle().find(z=>z.flaggen.auftrag2&&z.raum==='orchestergraben'&&!z.tasche.some(g=>/^blatt3_|^requisiten$/.test(g))&&!z.flaggen.staebe_geordnet);
@@ -72,7 +72,7 @@ test('Blatt 3, Stück B: Klangstäbe von tief nach hoch (Töne c6, e6, g6, c7 de
   const r=WELT.lege(z,RAEUME,'ladentisch',['stab_c6','stab_e6','stab_g6','stab_c7']);assert.equal(r.art,'richtig');assert.equal(r.gibt,'blatt3_b');
   assert.equal(WELT.ausloesen(z,RAEUME,'haendlerin').knoten,'glocken');
   assert.equal(WELT.waehle(z,RAEUME,'haendlerin','glocken',0).weiter,'glocken2');assert.ok(z.flaggen['instrument:glockenspiel']);
-  assert.equal(WELT.knoten(z,RAEUME,'haendlerin','glocken2').zeigt,'notizbuch:instrumente');
+  assert.equal(WELT.knoten(z,RAEUME,'haendlerin','glocken2').zeigt,'tasche');
   assert.equal(WELT.ausloesen(z,RAEUME,'haendlerin').knoten,'hallo','das Geschenk kommt nur einmal');
   const g=KATALOG.instrumente.glockenspiel;assert.deepEqual([g.art,g.lage],['melodie',1]);
 });
@@ -145,7 +145,8 @@ test('Katastrophe: Kulissen ordnen (vier Bildkarten in der Reihenfolge der Gesch
   assert.equal(r.art,'richtig');assert.equal(r.gibt,'blatt4_a');assert.ok(z.flaggen.buehnenbild_steht);
   assert.equal(WELT.ausloesen(z,RAEUME,'buehnenbauer').knoten,'bass');
   assert.equal(WELT.waehle(z,RAEUME,'buehnenbauer','bass',0).weiter,'bass2');assert.ok(z.flaggen['instrument:kontrabass']);
-  assert.equal(WELT.knoten(z,RAEUME,'buehnenbauer','bass2').zeigt,'notizbuch:instrumente');assert.match(zeilen(ort('buehnenbau','buehnenbauer')),/passt nie im Leben in die Tasche/);
+  assert.equal(WELT.knoten(z,RAEUME,'buehnenbauer','bass2').zeigt,undefined);assert.match(zeilen(ort('buehnenbau','buehnenbauer')),/in den Orchestergraben bringen/);
+  const k=ort('orchestergraben','kontrabass');assert.deepEqual([k.spielbar,k.zeige],['kontrabass',{wenn:['instrument:kontrabass']}]);assert.match(zeilen(ort('buehnenbau','buehnenbauer')),/passt nie im Leben in die Tasche/);
   assert.ok(!/Süskind/.test(zeilen(ort('buehnenbau','buehnenbauer'))));
 });
 test('Blatt 4, Stück B: nach der Katastrophe proben die Flöten (Ortsfassung, nennt den Tanz der Rohrflöten), die Probe mit Bühnenbild spielt zwei Ausschnitte',()=>{
@@ -203,13 +204,14 @@ test('Ende von Akt 2: Hafen und Instrumentenbauer erscheinen auf der Karte, gesp
   assert.equal(WELT.reise(z,RAEUME,KARTE,'hafen').gesperrt,true);
   for(const id of['hafen','instrumentenbauer'])assert.ok(WELT.karteWeg(KARTE,'markt',id),id+' ohne Weg');
 });
-test('Die Akte: Ziel je Akt, Akt 1 und Akt 2 sind freigegeben (Akt 2 seit Version 0.17.0-alpha, Entscheidung des Auftraggebers vom 16.12.2026)',()=>{
-  assert.deepEqual(AKTE.map(a=>[a.akt,a.freigegeben]),[[1,true],[2,true]]);
-  assert.equal(AKTE[0].ziel,ZIEL_AKT1);assert.equal(AKTE[1].ziel,ZIEL);
+test('Die Akte: Ziel je Akt, Akt 1 und Akt 2 sind freigegeben (Akt 2 seit Version 0.17.0-alpha, Entscheidung des Auftraggebers vom 16.12.2026), Akt 3 noch nicht',()=>{
+  assert.deepEqual(AKTE.map(a=>[a.akt,a.freigegeben]),[[1,true],[2,true],[3,false]]);
+  assert.equal(AKTE[0].ziel,ZIEL_AKT1);assert.equal(AKTE[1].ziel,ZIEL);assert.equal(AKTE[2].ziel,require('../raeume.js').ZIEL_AKT3);
   assert.equal(ort('foyer','zuschauerraum').akt_ende,1,'die Tür in Akt 2 trägt das Ende von Akt 1');
 });
 test('Suchlauf Akt 2: vier Blätter sind erreichbar, ohne Sackgasse; kein Ort bleibt unerreicht',()=>{
-  const r=hauptlauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie,[]);
+  const r=hauptlauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie.filter(k=>!akt3Ort(k)),[]);
+  assert.ok(r.alle.some(z=>z.flaggen.akt2_ende),'das Ende von Akt 2 wird erreicht');assert.ok(!r.alle.some(z=>z.flaggen.auftrag3),'der Hauptlauf hält am Ende von Akt 2');
 });
 test('Alte Stände am Ende von Akt 1 (Rundbogentür schon als Ansehen-Ort angetippt) bekommen den Übergang in Akt 2',()=>{
   const alt={raum:'foyer',pos:[60,88],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,blatt1_benannt:true,blatt2_benannt:true},erledigt:{'foyer.zuschauerraum':true,'foyer.probensaal':true},stufe:{}};
@@ -271,7 +273,7 @@ test('Voraussetzungen von Akt 2 halten in jedem Zustand des Hauptlaufs (Pult, Kl
 });
 test('Die Akte tragen Titel und Ausblick; das ganze Spiel hat acht Blätter; der Ausblick nach Akt 1 verspricht nichts, solange Akt 2 nicht freigegeben ist',()=>{
   const{BLAETTER_GESAMT}=require('../raeume.js');assert.equal(BLAETTER_GESAMT,8);
-  assert.deepEqual(AKTE.map(a=>a.titel),['Ankunft und Auftrag','Durch den Schnee ins Süßigkeitenreich']);
+  assert.deepEqual(AKTE.map(a=>a.titel),['Ankunft und Auftrag','Durch den Schnee ins Süßigkeitenreich','Im Reich der Süßigkeiten']);
   for(const a of AKTE)assert.ok(a.ausblick.length>=1&&a.ausblick.length<=2,a.akt);
   if(!AKTE[1].freigegeben)assert.ok(!/Probe|Akt 2|Süßwaren|Werkstatt|geht es weiter|gleich/i.test(AKTE[0].ausblick.join(' ')),'Ausblick verspricht Akt 2: '+AKTE[0].ausblick);
   assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,{...extra,akte:AKTE,blaetterGesamt:BLAETTER_GESAMT}),[]);
@@ -307,7 +309,8 @@ test('Schneeflockenwalzer: leggiero-Thema der Klangwerkstatt (Tanejew S. 77, Tak
 test("Im Ballettsaal steht nur ein Klavier (musik:'klavier'), der Pianist sitzt daran; Orchester gibt es nur im Orchestergraben und im Zuschauerraum",()=>{
   assert.equal(RAEUME.ballettsaal.musik,'klavier');assert.equal(RAEUME.orchestergraben.musik,'orchester');assert.equal(RAEUME.zuschauerraum.musik,'orchester');
   for(const[rid,r]of Object.entries(RAEUME))if(!['ballettsaal','orchestergraben','zuschauerraum'].includes(rid))assert.equal(r.musik,undefined,rid);
-  const k=ort('ballettsaal','korrepetitor');assert.equal(k.art,'figur');assert.equal(k.figur,'korrepetitor');da('img/fig/korrepetitor.webp');
+  const k=ort('ballettsaal','korrepetitor');assert.deepEqual([k.art,k.fassung,k.figur],['hoeren','klavier','korrepetitor']);da('img/fig/korrepetitor.webp'); // K31: er spielt im Auftakt von Akt 3 (Probe), sonst hat er Pause
+  const zk=imAkt2();zk.raum='ballettsaal';assert.equal(WELT.ausloesen(zk,RAEUME,'korrepetitor').art,'pause','in Akt 2 spielt er nicht');
   assert.ok(k.x<ort('ballettsaal','klavier').flaeche[0][0],'links vor dem Klavier am rechten Bildrand');
   const R=kopie(RAEUME);R.ballettsaal.orte.push({id:'probe',art:'hoeren',x:100,y:60,cap:'Probe',melodie:'walzer',fassung:'orchester',probe:{wenn:['auftrag2']},lines:['E|Das Orchester spielt.']});
   assert.ok(PRUEFUNG.pruefen(R,KOMBI,START,extra).some(m=>m.includes("ballettsaal: probe: Fassung orchester nur in einem Raum mit Orchester")));
@@ -320,4 +323,67 @@ test('Zuschauerraum: der Vorhang ist nur bei der Probe mit Bühnenbild offen, vo
 test('Ganz alte Stände (die blau-goldene Tür nur als Ansehen-Ort angetippt, ohne Rundbogentür) bekommen den Übergang in Akt 2',()=>{
   const alt={raum:'foyer',pos:[60,88],tasche:['karte'],blaetter:['b1','b2'],flaggen:{pip_da:true,hat_karte:true,akt1_ende:true,blatt1_benannt:true,blatt2_benannt:true},erledigt:{'foyer.zuschauerraum':true},stufe:{}};
   const m=WELT.migriere(alt);assert.equal(m.erledigt['foyer.zuschauerraum'],undefined);assert.equal(WELT.ausloesen(m,RAEUME,'zuschauerraum',null).akt_ende,1);
+});
+
+/* ---- K33 (Rest): Instrumente und Suchlauf ---- */
+test('B1 im Suchlauf: kein Instrument zählt zum Zustandsschlüssel; der Kontrabass läuft als Nebenflagge mit, sein Spielort im Graben wird erreicht',()=>{
+  assert.deepEqual([...PRUEFUNG.wirksameFlaggen(RAEUME)].filter(f=>f.startsWith('instrument:')),[]);
+  assert.deepEqual([...PRUEFUNG.nebenFlaggen(RAEUME)],['instrument:kontrabass']);
+  assert.ok(!hauptlauf().nie.includes('orchestergraben.kontrabass'));
+  assert.ok(irgendwo(z=>z.raum==='orchestergraben'&&z.flaggen['instrument:kontrabass']&&WELT.sichtbar(z,ort('orchestergraben','kontrabass'))));
+  assert.ok(irgendwo(z=>z.raum==='orchestergraben'&&!z.flaggen['instrument:kontrabass']),'vor dem Geschenk steht er nicht im Graben');
+});
+test('B1 in den Daten: jedes Instrument, das das Kind bekommt, ist ein Gegenstand der Tasche (klein) oder hat einen Spielort (groß)',()=>{
+  const I=KATALOG.instrumente,klein=Object.keys(GEGENSTAENDE).filter(g=>GEGENSTAENDE[g].instrument);
+  assert.deepEqual(klein.sort(),['becken','floete','glockenspiel','harfe','kleinetrommel','tamburin','triangel']);
+  for(const g of klein){assert.equal(GEGENSTAENDE[g].instrument,g);assert.ok(I[g]&&!I[g].gross&&!I[g].ort,g)}
+  assert.deepEqual(Object.keys(I).filter(i=>I[i].gross),['kontrabass']);
+});
+
+/* ---- Wünsche der Darstellung (A24): Bank frei, Tempo des Vorspiels, Größe der Figuren, Bühnenbauer am Kontrabass (B17) ---- */
+const{FIGUREN}=require('../raeume.js');
+const groesse=f=>(FIGUREN[f]||{}).groesse??1,ERWACHSEN=1.22; // PROPORTION.ERWACHSEN in ansicht.js
+const figurKasten=(rid,o)=>{const h=kind(rid,o.y)*ERWACHSEN*groesse(o.figur),b=0.2*h;return[o.x-b,o.y-h,o.x+b,o.y]};
+test('Ballettsaal: keine Figur steht vor der Bank (weder vor ihrem Anker noch vor ihrer Fläche); die drei Kinder stehen vor dem Spiegel',()=>{
+  const bank=ort('ballettsaal','bank'),[bx1,by1,bx2,by2]=bank.flaeche[0];
+  for(const o of RAEUME.ballettsaal.orte.filter(o=>o.figur&&!nieZugleich(o,bank))){const[x1,y1,x2,y2]=figurKasten('ballettsaal',o); // Akt 3: Kolja sitzt auf der Bank, die dann (kolja_aus) nicht mehr zu sehen ist
+    assert.ok(!kastenKreis([x1,y1,x2,y2],bank),o.id+' verdeckt den Anker der Bank');
+    assert.ok(x2<bx1||x1>bx2||y2<by1||y1>by2,o.id+' steht vor der Fläche der Bank')}
+  for(const id of['warja','kolja','sonja']){const o=ort('ballettsaal',id);assert.ok(o.x>bx2+6&&o.x<130,id)}
+});
+test('In keinem Raum verdeckt eine Figur den Anker eines Orts, der zugleich zu sehen ist (Figuren stehen vorn und fangen den Tipp)',()=>{
+  for(const[rid,r]of Object.entries(RAEUME))for(const f of r.orte.filter(o=>o.figur))for(const o of r.orte)if(o!==f&&!o.figur&&!nieZugleich(f,o)&&o.art!=='versteck'){
+    const[x1,y1,x2,y2]=figurKasten(rid,f);assert.ok(!(o.x>x1&&o.x<x2&&o.y>y1&&o.y<y2),rid+': '+f.id+' steht vor dem Anker von '+o.id)}
+});
+test('Größe der Figuren (FIGUREN): der sitzende Pianist 0,85, die Kinder so groß wie das Spielkind, Kolja auf der Bank 0,8 davon, der Bühnenbauer am Bass 1,07; jede Datei liegt vor',()=>{
+  assert.equal(FIGUREN.korrepetitor.groesse,0.85);assert.equal(FIGUREN['buehnenbauer-bass'].groesse,1.07);
+  for(const k of['warja','kolja','sonja'])assert.equal(FIGUREN[k].groesse,0.82,k);
+  assert.equal(FIGUREN['kolja-bank'].groesse,0.66,'Akt 3: Kolja sitzt, 0,8 eines stehenden Kindes (0,82)');for(const k of['wirtssohn','teetochter','schiffsjunge'])assert.equal(FIGUREN[k].groesse,0.82,k);
+  for(const f of Object.keys(FIGUREN))da('img/fig/'+f+'.webp');
+  assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,{...extra,figuren:FIGUREN}),[]);
+});
+test('B17: Beim Vorspielen steht der Bühnenbauer mit dem Kontrabass da (figurVorspiel); der Schneeflockenwalzer wird langsamer gezupft (125 ms je Einheit, sonst 180)',()=>{
+  const b=ort('buehnenbau','buehnenbauer');assert.deepEqual(b.figurVorspiel,{kontrabass:'buehnenbauer-bass'});da('img/fig/buehnenbauer-bass.webp');
+  assert.equal(WELT.figurBild(b,b.knoten.brummen.vorspiel),'buehnenbauer-bass');assert.equal(WELT.figurBild(b),'buehnenbauer');
+  const paare=ort('buehnenbau','stimmung').raetsel.paare;
+  assert.deepEqual(paare.map(p=>[p.id,WELT.vorspielTempo(p.vorspiel)]),[['k_wald',125],['k_schloss',180],['k_fest',180],['k_blumen',180]]);
+  for(const p of paare)assert.equal(WELT.figurBild(b,p.vorspiel),'buehnenbauer-bass',p.id);
+  const z=imAkt2({buehnenbild_steht:true});z.raum='buehnenbau';
+  assert.equal(WELT.zuordnung(z,RAEUME,'stimmung',()=>0.5).paare.find(p=>p.id==='k_wald').vorspiel.tempo,125,'zuordnung reicht das Tempo durch');
+});
+test('Zuschauerraum: Bild und Satz passen zusammen: steht das Bühnenbild (Vorhang offen), spricht die gesperrte Bühne nicht von einem geschlossenen Vorhang; der Ort Vorhang gibt es nur zum Bild mit geschlossenem Vorhang',()=>{
+  const z=imAkt2({buehnenbild_steht:true});z.raum='zuschauerraum';delete z.flaggen['kennt:rohrfloeten'];
+  assert.equal(WELT.raumBild(z,RAEUME),'img/szenen/zuschauerraum-probe.jpg');
+  const r=WELT.ausloesen(WELT.klon(z),RAEUME,'probe2',null);assert.equal(r.art,'gesperrt');
+  assert.ok(!/Vorhang/.test(r.sperrgrund),'der Vorhang ist im Bild offen: '+r.sperrgrund);assert.match(r.sperrgrund,/Bühnenbild/);assert.match(r.sperrgrund,/Orchestergraben/);
+  assert.equal(WELT.sichtbar(z,ort('zuschauerraum','vorhang')),false);
+  const y=imAkt2();y.raum='zuschauerraum';assert.equal(WELT.raumBild(y,RAEUME),'img/szenen/zuschauerraum.jpg');
+  assert.equal(WELT.sichtbar(y,ort('zuschauerraum','vorhang')),true);assert.match(zeilen(ort('zuschauerraum','vorhang')),/Vorhang ist zu/);assert.equal(WELT.sichtbar(y,ort('zuschauerraum','probe2')),false);
+});
+test('Zuschauerraum (B19): der Mittelgang ist ein Weg in die Tiefe, nach oben werden die Figuren kleiner; sonst hat kein Raum eine tiefe',()=>{
+  const t=RAEUME.zuschauerraum.tiefe;assert.ok(t);assert.equal(t.massUnten,RAEUME.zuschauerraum.massstab);
+  assert.deepEqual(t.gang[0],[80,95],'der Gang beginnt auf dem Weg');assert.ok(t.gang[t.gang.length-1][1]>77,'er endet unterhalb der Fläche des Grabens (y 70 bis 77)');
+  assert.equal(WELT.massstabBei(RAEUME,'zuschauerraum',95),1.2);assert.equal(WELT.massstabBei(RAEUME,'zuschauerraum',80),0.6);
+  assert.ok(WELT.massstabBei(RAEUME,'zuschauerraum',88)<1.2&&WELT.massstabBei(RAEUME,'zuschauerraum',88)>0.6);
+  assert.deepEqual(Object.keys(RAEUME).filter(r=>RAEUME[r].tiefe),['zuschauerraum']);
 });

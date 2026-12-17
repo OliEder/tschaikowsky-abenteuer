@@ -1028,7 +1028,7 @@ test('prüfen: der Sprecher B (Buchhändler) ist gültig',()=>{
 const nussKat=()=>({...katOk(),
   wissen:{...katOk().wissen,kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
   instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'}}});
-const nussWelt=()=>{const R=hoerWelt();R.a.orte.push({id:'nuss',art:'versteck',x:60,y:20,cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.']],lohn:{art:'instrument',id:'triangel'}});return R};
+const nussWelt=()=>{const R=hoerWelt();R.a.orte.push({id:'nuss',art:'versteck',x:60,y:20,cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],lohn:{art:'instrument',id:'triangel'}});return R};
 const nussIn=R=>R.a.orte.find(o=>o.id==='nuss');
 const NUSSFAELLE=[
  ['lohn fehlt',(R,E)=>{delete nussIn(R).lohn},'a.nuss: lohn braucht art und id'],
@@ -1046,10 +1046,7 @@ const NUSSFAELLE=[
  ['lines fehlen',(R,E)=>{delete nussIn(R).lines},'a.nuss: lines fehlt (Pflicht bei versteck)'],
  ['lines leer',(R,E)=>{nussIn(R).lines=[]},'a.nuss: lines fehlt (Pflicht bei versteck)'],
  ['lines ohne Sprecher',(R,E)=>{nussIn(R).lines=['Ein Nussknacker']},'a.nuss: Zeile ohne gültigen Sprecher: Ein Nussknacker'],
- ['sonst fehlt',(R,E)=>{delete nussIn(R).sonst},'a.nuss: sonst braucht mindestens zwei Antworten'],
- ['sonst hat nur eine Antwort',(R,E)=>{nussIn(R).sonst=[['E|Schon gefunden.']]},'a.nuss: sonst braucht mindestens zwei Antworten'],
- ['sonst mit leerer Antwort',(R,E)=>{nussIn(R).sonst=[['E|a'],[]]},'a.nuss: sonst braucht mindestens zwei Antworten'],
- ['sonst ohne Sprecher',(R,E)=>{nussIn(R).sonst=[['E|a'],['b']]},'a.nuss: Zeile ohne gültigen Sprecher: b'],
+ ['sonst an einem Versteck (B15: gefunden ist er fort)',(R,E)=>{nussIn(R).sonst=[['E|a'],['E|b']]},'a.nuss: ein Versteck hat kein sonst mehr'],
  ['zwei Verstecke in einem Raum',(R,E)=>{R.a.orte.push({...nussIn(R),id:'nuss2',x:90,y:20})},'a: höchstens ein Versteck je Raum'],
  ['Katalog fehlt',(R,E)=>{delete E.katalog},'a.nuss: art versteck, aber kein Katalog übergeben'],
  ['Koordinate außerhalb',(R,E)=>{nussIn(R).x=200},'a.nuss: x muss eine Zahl von 0 bis 160 sein'],
@@ -1088,7 +1085,7 @@ test('prüfen: nuss:<raum>, instrument:<id> und gelernt:<wissen> des Verstecks s
 
 test('texte: die Zeilen des Verstecks sind gesprochene Sätze (Aufnahme nötig)',()=>{
   const t=PRUEFUNG.texte(nussWelt().a);
-  for(const s of['Ein winziger Nussknacker!','Den hast du schon.','Den kennst du schon.'])assert.ok(t.includes(s),'fehlt: '+s);
+  for(const s of['Ein winziger Nussknacker!'])assert.ok(t.includes(s),'fehlt: '+s);
 });
 
 test('loesbar: ein Versteck ist erreichbar, ändert nichts am Zustandsraum und blockiert das Ziel nicht',()=>{
@@ -1664,7 +1661,7 @@ for(const[wer,aendere,meldung]of[
  ['Melodieinstrument aus einem Versteck',R=>{R.a.orte.push({id:'nuss',art:'versteck',x:3,y:3,cap:'N',lines:['E|Ein Nussknacker.'],lohn:{art:'instrument',id:'glockenspiel'}})},'a.nuss: das Melodieinstrument glockenspiel schenkt ein Mensch (Gespräch), kein Versteck'],
  ['Antwort schenkt ein unbekanntes Instrument',R=>{tschIn(R).knoten.fund.optionen[0].setzt=['gezeigt','instrument:geige']},'b.tsch: Antwort setzt instrument:geige, das Instrument gibt es nicht im Katalog'],
  ['Antwort schenkt das Klavier, das an seinem Ort bleibt',R=>{tschIn(R).knoten.fund.optionen[0].setzt=['gezeigt','instrument:klavier']},'b.tsch: klavier steht an seinem Ort und wird nicht verschenkt'],
- ['zeigt mit unbekanntem Ziel',R=>{tschIn(R).knoten.fund.zeigt='karte'},"b.tsch: Knoten fund: zeigt kennt nur notizbuch:instrumente"],
+ ['zeigt mit unbekanntem Ziel',R=>{tschIn(R).knoten.fund.zeigt='karte'},"b.tsch: Knoten fund: zeigt kennt nur tasche und notizbuch:instrumente"],
  ['takt ohne fassung',R=>{delete tschIn(R).knoten.fund.takt.fassung},'b.tsch: Knoten fund: takt braucht melodie und fassung'],
  ['takt als Text',R=>{tschIn(R).knoten.fund.takt='walzer'},'b.tsch: Knoten fund: takt braucht melodie und fassung'],
  ['takt mit unbekannter Melodie',R=>{tschIn(R).knoten.fund.takt.melodie='tango'},'b.tsch: Knoten fund: takt nennt unbekannte Melodie tango'],
@@ -1849,6 +1846,28 @@ test('prüfen: bilder eines Raums sind Zeilen mit Bild unter img/szenen/ und bek
 });
 
 /* ---- K30b: vorläufige Melodie ohne Noten ---- */
+/* ---- Plakat: bildfolge (Raumzustand und Ort) und einrollen (Ort) ---- */
+const FOLGE=()=>({bild:'img/anim/plakat-ecke-theater.webp',bilder:8,px:[750,451.67,44,44],folge:[0,1,0,1,0],takt:160,pause:2200});
+test('prüfen: bildfolge an einem Raumzustand und an einem Ort, einrollen an einem Gegenstand sind gültig',()=>{
+  const R=welt();R.b.bilder=[{wenn:['offen'],bild:'img/szenen/b-probe.jpg',bildfolge:FOLGE()}];
+  R.a.orte[0].einrollen={px:[440,146,400,510],fetzen:[645,408]};
+  R.b.orte[3].bildfolge={bild:'img/anim/pip-fetzen.webp',bilder:8,folge:[0,1,2,3,4,5,6,7],takt:125,pause:0};
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
+for(const[wer,aendere,meldung]of[
+ ['Raumzustand ohne px',R=>{delete R.b.bilder[0].bildfolge.px},'b: bilder Nr. 1: bildfolge am Raumbild braucht px'],
+ ['Bild nicht unter img/anim',R=>{R.b.bilder[0].bildfolge.bild='img/szenen/x.webp'},'b: bilder Nr. 1: bildfolge: bild muss unter img/anim/ liegen und auf .webp enden'],
+ ['bilder keine Zahl',R=>{R.b.bilder[0].bildfolge.bilder='8'},'b: bilder Nr. 1: bildfolge: bilder muss eine ganze Zahl von 2 bis 64 sein'],
+ ['folge über das Ende',R=>{R.b.bilder[0].bildfolge.folge=[0,8]},'b: bilder Nr. 1: bildfolge: folge muss eine Liste von Bildnummern von 0 bis bilder-1 sein'],
+ ['folge leer',R=>{R.b.bilder[0].bildfolge.folge=[]},'b: bilder Nr. 1: bildfolge: folge muss eine Liste von Bildnummern von 0 bis bilder-1 sein'],
+ ['takt zu klein',R=>{R.b.bilder[0].bildfolge.takt=5},'b: bilder Nr. 1: bildfolge: takt muss eine ganze Zahl von 40 bis 2000 sein (Millisekunden je Bild)'],
+ ['pause negativ',R=>{R.b.bilder[0].bildfolge.pause=-1},'b: bilder Nr. 1: bildfolge: pause muss eine ganze Zahl von 0 bis 20000 sein (Millisekunden)'],
+ ['px mit drei Zahlen',R=>{R.b.bilder[0].bildfolge.px=[1,2,3]},'b: bilder Nr. 1: bildfolge: px muss [links, oben, Breite, Höhe] sein (Breite und Höhe größer 0)'],
+ ['Ort: Bild fehlt',R=>{R.b.orte[3].bildfolge=FOLGE();delete R.b.orte[3].bildfolge.bild},'b.tor: bildfolge: bild muss unter img/anim/ liegen und auf .webp enden'],
+ ['einrollen ohne fetzen',R=>{R.a.orte[0].einrollen={px:[1,2,3,4]}},'a.dose: einrollen braucht px [links, oben, Breite, Höhe] und fetzen [x, y] innerhalb von px'],
+ ['fetzen außerhalb',R=>{R.a.orte[0].einrollen={px:[440,146,400,510],fetzen:[100,100]}},'a.dose: einrollen braucht px [links, oben, Breite, Höhe] und fetzen [x, y] innerhalb von px'],
+ ['einrollen an einer Figur',R=>{R.b.orte[3].einrollen={px:[440,146,400,510],fetzen:[645,408]}},'b.tor: einrollen nur an einem Gegenstand'],
+]){test('prüfen: Plakat-Felder: '+wer,()=>{const R=welt();R.b.bilder=[{wenn:['offen'],bild:'img/szenen/b-probe.jpg',bildfolge:FOLGE()}];aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)})}
 test('prüfen: eine vorläufige Melodie (vorlaeufig:true) braucht nur Namen und Fundort; Noten, Takt und Klänge kommen später',()=>{
   const k=katOk();k.melodien.schnee={name:'Schneeflockenwalzer',fundort:'aus der Werkstatt',vorlaeufig:true,ohneBlatt:true,aehnlich:[]};
   assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k}),[]);
@@ -1864,6 +1883,29 @@ test('prüfen: eine Melodie ohne Blatt (ohneBlatt:true) mit Noten braucht weder 
 });
 
 /* ---- K30: im Ballettsaal spielt nur das Klavier, Orchester nur an Orchester-Orten ---- */
+
+/* ---- K31: Hören-Ort mit vorläufiger Melodie ---- */
+test('prüfen: ein Hören-Ort mit vorläufiger Melodie nennt eine bekannte Fassung; der Klang kommt mit der Melodie',()=>{
+  const k=katOk();k.melodien.tanz={name:'Tanz',fundort:'aus der Teestube',vorlaeufig:true,aehnlich:[]};
+  const R=hoerWelt();R.a.orte.push({id:'teedose',art:'hoeren',x:20,y:50,cap:'Spieluhr',melodie:'tanz',fassung:'spieluhr',lines:['E|Eine Spieluhr spielt.']});
+  const dose=R.a.orte.find(o=>o.id==='teedose');
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),[]);
+  dose.fassung='hafen';assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),[]);
+  dose.fassung='kazoo';hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),'a.teedose: fassung kazoo ist keine Fassung');
+  dose.fassung='hafen';delete k.melodien.tanz.vorlaeufig;hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:k}),'a.teedose: fassung hafen gibt es für tanz nicht (klang)');
+});
+
+/* ---- K31: Suchlauf je Akt (halt) ---- */
+test('Suchlauf: an einem Stand mit halt endet der Suchlauf (Ende eines Akts); der Stand selbst zählt, weiter geht es nicht',()=>{
+  const R=welt();
+  const voll=PRUEFUNG.loesbar(R,KOMBI,START,imB,{max:1000,alle:true});
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,imB,{max:1000,alle:true,halt:imB});
+  assert.equal(r.loesbar,true);assert.ok(r.zustaende<voll.zustaende,'hinter b geht es nicht weiter');
+  assert.ok(r.alle.some(imB));assert.ok(r.nie.includes('b.raetsel'),'in b wird nichts mehr ausgelöst');
+  assert.throws(()=>PRUEFUNG.loesbar(R,KOMBI,START,imB,{halt:true}),/halt muss eine Funktion sein/);
+});
+
+/* ---- K31: im Ballettsaal spielt nur das Klavier, Orchester nur an Orchester-Orten ---- */
 const musikWelt=()=>{const R=hoerWelt();Object.assign(orgelIn(R),{fassung:'klavier'});return R};
 const katMusik=()=>{const k=katOk();k.melodien.marsch.klang=Object.fromEntries(['klavier','drehorgel','spieluhr','orchester','streicher','floeten'].map(f=>[f,'audio/stuecke/marsch/marsch-'+f+'.mp3']));return k};
 const pm=R=>PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katMusik()});
@@ -1905,4 +1947,190 @@ test('prüfen (K32): immer an einer Antwort ist true; versteckt ist true und ohn
   mannIn(F).figurBei=[{wenn:['gibtsnicht'],x:40,y:70}];hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: unbekannte Flagge gibtsnicht');
   mannIn(F).figurBei='x';hat(PRUEFUNG.pruefen(F,KOMBI,START),'b.mann: figurBei muss eine Liste sein');
   const O=welt();O.a.orte[0].figurBei=[{wenn:['offen'],x:40,y:70}];hat(PRUEFUNG.pruefen(O,KOMBI,START),'a.dose: figurBei nur mit figur');
+});
+
+/* ---- K33b: Aufgabenbuch und Räume je Akt ---- */
+const aufgOk=()=>({muster:{finden:'Finde die Stücke {gen}.',zusammen:'Setze {akk} zusammen.',zeigen:'Zeig {akk} her.',benennen:'Benenne {akk}.'},gewichte:{haupt:0.7,nussknacker:0.1,instrumente:0.1,stuecke:0.1},
+  haupt:[{id:'a1',akt:1,ende:true,text:'Hilf mir.',bekannt:['offen'],erledigt:['offen']}]});
+const mitAufg=A=>{const k=katOk();k.aufgaben=A;return PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,{katalog:k})};
+test('prüfen (B16): Aufgaben brauchen Muster, Gewichte mit Summe 1 und je Eintrag id, akt, bekannt und erledigt (oder ein Blatt mit Notenpult)',()=>{
+  assert.deepEqual(mitAufg(aufgOk()),[]);
+  let A=aufgOk();delete A.muster.zeigen;hat(mitAufg(A),'Aufgaben: muster zeigen fehlt');
+  A=aufgOk();A.gewichte.haupt=0.5;hat(mitAufg(A),'Aufgaben: gewichte braucht haupt, nussknacker, instrumente und stuecke, zusammen 1');
+  A=aufgOk();A.haupt[0].bekannt=[];hat(mitAufg(A),'Aufgaben: Nr. 1: bekannt braucht eine Liste von Flaggen');
+  A=aufgOk();delete A.haupt[0].erledigt;hat(mitAufg(A),'Aufgaben: Nr. 1: erledigt braucht eine Liste von Flaggen');
+  A=aufgOk();A.haupt[0].text='Was ist los?';hat(mitAufg(A),'Aufgaben: Nr. 1: text ist eine Aufgabe, keine Frage');
+  A=aufgOk();A.haupt.push({...A.haupt[0]});hat(mitAufg(A),'Aufgaben: Nr. 2: doppelte id a1');
+  A=aufgOk();A.haupt[0].bekannt=['gibtsnicht'];hat(mitAufg(A),'Aufgabe a1: unbekannte Flagge gibtsnicht');
+  A=aufgOk();A.haupt.push({blatt:'b9',akt:1,ordnung:'neunte',bekannt:['offen']});hat(mitAufg(A),'Aufgabe b9: kein Notenpult für b9');
+  A=aufgOk();A.haupt.push({blatt:'b9',akt:1,bekannt:['offen'],text:'x'});const f=mitAufg(A);hat(f,'Aufgaben: Nr. 2: ordnung fehlt');hat(f,'Aufgaben: Nr. 2: ein Blatt hat kein text');
+});
+test('prüfen (B16): Räume je Akt sind bekannte Räume, jeder in genau einem Akt',()=>{
+  const ak=r=>[{akt:1,titel:'A',raeume:r,ziel:()=>true,freigegeben:true,ausblick:['E|Ende.']}];
+  assert.deepEqual(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak(['a','b'])}),[]);
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak(['a'])}),'Akte: Raum b gehört zu keinem Akt');
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak(['a','b','c'])}),'Akte: Akt 1: unbekannter Raum c');
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:[...ak(['a','b']),{akt:2,titel:'B',raeume:['b'],ziel:()=>true,freigegeben:false,ausblick:['E|x']}]}),'Akte: Raum b steht in Akt 1 und 2');
+  hat(PRUEFUNG.pruefen(welt(),KOMBI,START,{akte:ak('a')}),'Akte: Akt 1: raeume muss eine Liste von Raum-ids sein');
+});
+
+/* ---- K33 (Rest): Spielort eines großen Instruments im Suchlauf, Prüfregel „kleines Instrument: Gegenstand, großes: Spielort“ ---- */
+const SPIELORT=()=>({id:'gs',art:'ansehen',x:60,y:60,cap:'Glockenspiel',zeige:{wenn:['instrument:glockenspiel']},spielbar:'glockenspiel',spielsaetze:JSON.parse(JSON.stringify(require('./beispielwelt.js').SPIELSAETZE)),reaktionen:[{id:'r',immer:true,lines:['E|Da steht es.']}]});
+/* das Geschenk kommt im Raum b, sonst ändert die Antwort nichts; der Spielort steht im Raum a */
+const grossWelt=(geschenk=true,spielort=true)=>{const R=gehoertWelt();
+  if(geschenk)tschIn(R).knoten.hallo.optionen.unshift({text:'Darf ich es haben?',setzt:['instrument:glockenspiel'],weiter:'hallo'});
+  if(spielort)R.a.orte.push(SPIELORT());return R};
+const katGross=()=>{const K=katGehoert();K.instrumente.glockenspiel.gross=true;return K};
+test('prüfen: ein großes Instrument mit Spielort (zeige wenn instrument:<id>) ist gültig; der Spielort liest nur sein eigenes Instrument und nur in zeige.wenn',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(grossWelt(),KOMBI,START,{katalog:katGross()}),[]);
+  let R=grossWelt();R.a.orte.find(o=>o.id==='gs').zeige={nicht:['instrument:glockenspiel']};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),'a.gs: Hauptweg darf nicht vom Instrument abhängen: instrument:glockenspiel');
+  R=grossWelt();R.a.orte.find(o=>o.id==='gs').zeige={wenn:['instrument:glockenspiel','instrument:triangel']};
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),'a.gs: Hauptweg darf nicht vom Instrument abhängen: instrument:triangel');
+  R=grossWelt();R.a.orte.find(o=>o.id==='gs').braucht=['instrument:glockenspiel'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),'a.gs: Hauptweg darf nicht vom Instrument abhängen: instrument:glockenspiel');
+});
+test('Suchlauf: das Instrument eines Spielorts zählt nicht zum Zustandsschlüssel; der Spielort ist trotzdem als erreichbar bewiesen (das Geschenk wandert mit)',()=>{
+  const ohne=PRUEFUNG.loesbar(grossWelt(true,false),KOMBI,START,ziel),mit=PRUEFUNG.loesbar(grossWelt(),KOMBI,START,ziel,{alle:true});
+  assert.ok(!PRUEFUNG.wirksameFlaggen(grossWelt()).has('instrument:glockenspiel'));
+  assert.equal(mit.zustaende,ohne.zustaende,'der Spielort vergrößert den Suchraum nicht');
+  assert.deepEqual([mit.loesbar,mit.sackgassen,mit.nie],[true,ohne.sackgassen,ohne.nie],'der Spielort im anderen Raum wird erreicht');
+  assert.ok(mit.alle.some(z=>z.raum==='a'&&z.flaggen['instrument:glockenspiel']),'ein Stand im Raum des Spielorts trägt das Instrument');
+  assert.ok(mit.alle.some(z=>!z.flaggen['instrument:glockenspiel']),'der Start trägt es nicht');
+});
+test('Suchlauf: ohne das Geschenk ist der Spielort nie erreichbar (nie nennt ihn)',()=>{
+  assert.ok(PRUEFUNG.loesbar(grossWelt(false),KOMBI,START,ziel).nie.includes('a.gs'));
+  assert.ok(!PRUEFUNG.loesbar(grossWelt(),KOMBI,START,ziel).nie.includes('a.gs'));
+});
+/* B1: kleine Instrumente sind Gegenstände gleichen Namens, große stehen an einem Spielort */
+const gegInstr=()=>({schluessel:{name:'Schlüssel',e:'🔑',ansehen:['E|Ein Schlüssel.']},stein:{name:'Stein',e:'🪨'},zauberstein:{name:'Zauberstein',e:'✨'},glockenspiel:{name:'Glockenspiel',e:'🎼',instrument:'glockenspiel',ansehen:['E|Ein Glockenspiel.']},triangel:{name:'Triangel',e:'🔺',instrument:'triangel',ansehen:['E|Eine Triangel.']}});
+const kleinWelt=()=>{const R=schenkWelt();tschIn(R).knoten.fund.optionen[0].gibt='glockenspiel';
+  R.a.orte.push({id:'nuss',art:'versteck',x:3,y:3,cap:'N',lines:['E|Ein Nussknacker.'],lohn:{art:'instrument',id:'triangel'}});return R};
+const pruefInstr=(R,K,G)=>PRUEFUNG.pruefen(R,KOMBI,START,{katalog:K,gegenstaende:G});
+test('prüfen (B1): jedes kleine Instrument, das das Kind bekommt, hat einen Gegenstand gleichen Namens, und die Antwort gibt ihn; jedes große hat einen Spielort',()=>{
+  assert.deepEqual(pruefInstr(kleinWelt(),katGehoert(),gegInstr()),[]);
+  assert.deepEqual(pruefInstr(grossWelt(),katGross(),gegInstr0()),[]);
+});
+const gegInstr0=()=>{const G=gegInstr();delete G.glockenspiel;return G};
+for(const[wer,baue,meldung]of[
+ ['kleines Instrument aus dem Versteck ohne Gegenstand',()=>{const G=gegInstr();delete G.triangel;return[kleinWelt(),katGehoert(),G]},'Katalog: Instrument triangel: ein kleines Instrument braucht den Gegenstand triangel mit instrument triangel (Tasche)'],
+ ['geschenktes kleines Instrument ohne Gegenstand',()=>[kleinWelt(),katGehoert(),gegInstr0()],'Katalog: Instrument glockenspiel: ein kleines Instrument braucht den Gegenstand glockenspiel mit instrument glockenspiel (Tasche)'],
+ ['Gegenstand ohne das Kennzeichen instrument',()=>{const G=gegInstr();delete G.triangel.instrument;return[kleinWelt(),katGehoert(),G]},'Katalog: Instrument triangel: ein kleines Instrument braucht den Gegenstand triangel mit instrument triangel (Tasche)'],
+ ['Antwort schenkt ein kleines Instrument ohne gibt',()=>{const R=kleinWelt();delete tschIn(R).knoten.fund.optionen[0].gibt;return[R,katGehoert(),gegInstr()]},'b.tsch: Antwort schenkt glockenspiel ohne gibt glockenspiel (kleine Instrumente kommen in die Tasche)'],
+ ['Gegenstand nennt ein anderes Instrument',()=>{const G=gegInstr();G.triangel.instrument='glockenspiel';return[kleinWelt(),katGehoert(),G]},'Gegenstand triangel: instrument muss das kleine Instrument triangel des Katalogs sein'],
+ ['Gegenstand nennt ein Instrument, das es nicht gibt',()=>{const G=gegInstr();G.stein.instrument='stein';return[kleinWelt(),katGehoert(),G]},'Gegenstand stein: instrument muss das kleine Instrument stein des Katalogs sein'],
+ ['großes Instrument als Gegenstand',()=>[grossWelt(),katGross(),gegInstr()],'Gegenstand glockenspiel: instrument muss das kleine Instrument glockenspiel des Katalogs sein'],
+ ['großes Instrument ohne Spielort',()=>[grossWelt(true,false),katGross(),gegInstr0()],'Katalog: Instrument glockenspiel: ein großes Instrument braucht einen Spielort (spielbar glockenspiel, zeige wenn instrument:glockenspiel)'],
+ ['Spielort des großen Instruments ohne zeige',()=>{const R=grossWelt();delete R.a.orte.find(o=>o.id==='gs').zeige;return[R,katGross(),gegInstr0()]},'Katalog: Instrument glockenspiel: ein großes Instrument braucht einen Spielort (spielbar glockenspiel, zeige wenn instrument:glockenspiel)'],
+ ['Antwort gibt ein großes Instrument in die Tasche',()=>{const R=grossWelt();tschIn(R).knoten.hallo.optionen[0].gibt='glockenspiel';return[R,katGross(),gegInstr()]},'b.tsch: das große Instrument glockenspiel passt nicht in die Tasche (kein gibt)'],
+])test('prüfen (B1): '+wer,()=>{const[R,K,G]=baue();hat(pruefInstr(R,K,G),meldung)});
+
+/* ---- Wünsche der Darstellung: tempo am vorspiel, Größe je Figur (FIGUREN), Figur beim Vorspielen (figurVorspiel, B17) ---- */
+const vorspielWelt=()=>{const R=gehoertWelt(),t=tschIn(R);t.figur='tsch';t.knoten.hallo.vorspiel={instrument:'glockenspiel',melodie:'walzer',tempo:125};t.figurVorspiel={glockenspiel:'tsch-glocken'};return R};
+const FIG=()=>({tsch:{groesse:1},'tsch-glocken':{groesse:1.07}});
+const pruefVorspiel=(R,F=FIG())=>PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert(),figuren:F});
+test('prüfen: vorspiel mit tempo, eine Figur beim Vorspielen und die Größen der Figuren sind gültig',()=>{assert.deepEqual(pruefVorspiel(vorspielWelt()),[])});
+for(const[wer,aendere,meldung]of[
+ ['tempo als Text',R=>{tschIn(R).knoten.hallo.vorspiel.tempo='schnell'},'b.tsch: Knoten hallo: vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)'],
+ ['tempo zu schnell',R=>{tschIn(R).knoten.hallo.vorspiel.tempo=20},'b.tsch: Knoten hallo: vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)'],
+ ['tempo mit Komma',R=>{tschIn(R).knoten.hallo.vorspiel.tempo=125.5},'b.tsch: Knoten hallo: vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)'],
+ ['figurVorspiel ohne figur',R=>{delete tschIn(R).figur},'b.tsch: figurVorspiel nur mit figur'],
+ ['figurVorspiel als Text',R=>{tschIn(R).figurVorspiel='tsch-glocken'},'b.tsch: figurVorspiel muss je Instrument den Namen einer Figur nennen'],
+ ['figurVorspiel mit Pfad statt Name',R=>{tschIn(R).figurVorspiel={glockenspiel:'img/fig/x.webp'}},'b.tsch: figurVorspiel muss je Instrument den Namen einer Figur nennen'],
+ ['figurVorspiel für ein Instrument, das es nicht gibt',R=>{tschIn(R).figurVorspiel={geige:'tsch-glocken'}},'b.tsch: figurVorspiel: geige ist kein Melodieinstrument im Katalog'],
+ ['figurVorspiel für ein Instrument, das im Raum niemand vorspielt',R=>{delete tschIn(R).knoten.hallo.vorspiel},'b.tsch: figurVorspiel: im Raum b spielt niemand glockenspiel vor'],
+ ['figurVorspiel, wenn nur in einem anderen Raum jemand vorspielt',R=>{const v=tschIn(R).knoten.hallo.vorspiel;delete tschIn(R).knoten.hallo.vorspiel;R.a.orte.push({id:'mann',art:'gespraech',x:30,y:30,cap:'Mann',start:[{knoten:'k'}],knoten:{k:{lines:['T|Hör mal.'],vorspiel:v,optionen:[{text:'Tschüs.',ende:true}]}}})},'b.tsch: figurVorspiel: im Raum b spielt niemand glockenspiel vor'],
+])test('prüfen: '+wer,()=>{const R=vorspielWelt();aendere(R);hat(pruefVorspiel(R),meldung)});
+test('prüfen: tempo auch am vorspiel eines Paars (zuordnen)',()=>{
+  const R=zuordWelt();zuIn(R).paare[0].vorspiel.tempo=125;assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),[]);
+  zuIn(R).paare[0].vorspiel.tempo=0;hat(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGehoert()}),'b.zu: zuordnen: Paar wald: vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)');
+});
+test('prüfen: FIGUREN nennt je Figur eine Größe (0,3 bis 1,5) und nur Figuren, die in den Räumen vorkommen',()=>{
+  hat(pruefVorspiel(vorspielWelt(),{...FIG(),tsch:{groesse:2}}),'Figuren: tsch: groesse muss eine Zahl von 0.3 bis 1.5 sein');
+  hat(pruefVorspiel(vorspielWelt(),{...FIG(),tsch:{}}),'Figuren: tsch: groesse muss eine Zahl von 0.3 bis 1.5 sein');
+  hat(pruefVorspiel(vorspielWelt(),{...FIG(),geist:{groesse:1}}),'Figuren: geist kommt in keinem Raum vor');
+  hat(pruefVorspiel(vorspielWelt(),['tsch']),'Figuren: muss ein Objekt sein');
+  const F=FIG();delete F['tsch-glocken'];assert.deepEqual(pruefVorspiel(vorspielWelt(),F),[],'eine Figur ohne Eintrag hat die Größe 1');
+});
+
+/* ---- K33d (B11): Nahansicht (nah), folgt am Gegenstand, Bild und Schaubild eines Gegenstands ---- */
+const nahWelt=()=>{const R=welt();
+  R.nah={nah:true,titel:'Nah',bild:'n.jpg',weg:[[70,96],[90,96]],eingaenge:{nah:[80,96]},orte:[
+    {id:'zurueck',art:'ausgang',x:10,y:50,cap:'Zurück',darstellung:'platz',ziel:['a','start']},
+    {id:'zettel',art:'gegenstand',x:80,y:50,cap:'Zettel',gibt:'zettel',folgt:'bild',lines:['E|Ein Zettel.']},
+    {id:'bild',art:'ansehen',x:120,y:50,cap:'Bild',lines:['E|Ein Bild.']}]};
+  R.a.orte.push({id:'lupe',art:'ausgang',x:50,y:20,cap:'Näher',darstellung:'platz',ziel:['nah','nah']});return R};
+const nahIn=R=>R.nah;
+test('prüfen: eine Nahansicht (nah:true) mit Ausgang zurück und ein Gegenstand mit folgt sind gültig; folgt auch an einem Rätsel mit code',()=>{
+  assert.deepEqual(PRUEFUNG.pruefen(nahWelt(),KOMBI,START),[]);const R=nahWelt();R.b.orte[1].folgt='hans';assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
+});
+for(const[wer,aendere,meldung]of[
+ ['nah als Text',R=>{nahIn(R).nah='ja'},'nah: nah muss true sein oder fehlen'],
+ ['Nahansicht ohne Ausgang zurück',R=>{nahIn(R).orte.shift();nahIn(R).orte[0].folgt='bild'},'nah: eine Nahansicht braucht einen Ausgang zurück, der immer offen ist'],
+ ['Nahansicht, deren Ausgang gesperrt sein kann',R=>{Object.assign(nahIn(R).orte[0],{braucht:['offen'],sperrgrund:'E|Zu.'})},'nah: eine Nahansicht braucht einen Ausgang zurück, der immer offen ist'],
+ ['Nahansicht, deren Ausgang nur zur Karte führt',R=>{nahIn(R).orte[0].ziel='karte'},'nah: eine Nahansicht braucht einen Ausgang zurück, der immer offen ist'],
+ ['Figur in der Nahansicht',R=>{nahIn(R).orte[2].figur='tsch'},'nah: bild: in einer Nahansicht steht keine Figur, kein Gespräch und kein Versteck'],
+ ['folgt an einem Ort, der kein Gegenstand ist',R=>{nahIn(R).orte[2].folgt='zettel'},'nah.bild: folgt nennt einen Ort und steht nur an einem Gegenstand oder einem Rätsel mit code, choice oder hear'],
+ ['folgt an einem Rätsel, das nicht über geloest endet',R=>{Object.assign(R.b.orte[1],{folgt:'hans',raetsel:require('./beispielwelt.js').reihenWelt().b.orte[1].raetsel})},'b.raetsel: folgt nennt einen Ort und steht nur an einem Gegenstand oder einem Rätsel mit code, choice oder hear'],
+ ['folgt nennt einen Ort, den es im Raum nicht gibt',R=>{nahIn(R).orte[1].folgt='dose'},'nah.zettel: folgt nennt keinen anderen Ort des Raums: dose'],
+ ['folgt nennt sich selbst',R=>{nahIn(R).orte[1].folgt='zettel'},'nah.zettel: folgt nennt keinen anderen Ort des Raums: zettel'],
+])test('prüfen: '+wer,()=>{const R=nahWelt();aendere(R);hat(PRUEFUNG.pruefen(R,KOMBI,START),meldung)});
+const gegSchau=()=>({rolle:{name:'Rolle',e:'📜',bild:'img/gegenstaende/rolle.webp',ansehen:['E|Eine Rolle.'],schau:{bild:'img/gegenstaende/flach.jpg',oben:['Titel'],unten:['Zeile eins','Zeile zwei']}}});
+const pruefGeg=G=>PRUEFUNG.pruefen(welt(),KOMBI,START,{gegenstaende:G});
+test('prüfen: ein Gegenstand mit Bild und Schaubild (gesetzter Text oben und unten) ist gültig',()=>{assert.deepEqual(pruefGeg(gegSchau()),[])});
+for(const[wer,aendere,meldung]of[
+ ['Bild außerhalb von img/gegenstaende',G=>{G.rolle.bild='img/fig/pip.webp'},'Gegenstand rolle: bild muss unter img/gegenstaende/ liegen'],
+ ['Schaubild ohne ansehen',G=>{delete G.rolle.ansehen},'Gegenstand rolle: schau nur mit ansehen'],
+ ['Schaubild ohne Bild',G=>{delete G.rolle.schau.bild},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/'],
+ ['Schaubild mit drei Zeilen oben',G=>{G.rolle.schau.oben=['a','b','c']},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/'],
+ ['Schaubild ohne Text unten',G=>{G.rolle.schau.unten=[]},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/'],
+ ['Schaubild mit zu langer Zeile',G=>{G.rolle.schau.unten=['x'.repeat(61)]},'Gegenstand rolle: schau braucht bild unter img/gegenstaende/'],
+])test('prüfen: '+wer,()=>{const G=gegSchau();aendere(G);hat(pruefGeg(G),meldung)});
+test('Suchlauf: eine Nahansicht ist ein Raum wie jeder andere (betreten, Fund, zurück)',()=>{
+  const l=PRUEFUNG.loesbar(nahWelt(),KOMBI,START,z=>z.tasche.includes('zettel')&&z.raum==='a');assert.deepEqual([l.loesbar,l.nie],[true,[]]);
+});
+test('Suchlauf: kommt das große Instrument nur auf einem einmaligen Weg in einem Gespräch (derselbe Schlüssel, erst ohne, dann mit), zählt der Stand mit dem Instrument',()=>{
+  const R=grossWelt(false),k=tschIn(R).knoten; // „Bitte!“ geht nur einmal (setzt bitte); nur danach bietet der Knoten danke das Instrument an
+  k.hallo.optionen.unshift({text:'Bitte!',setzt:['bitte'],nicht:['bitte'],weiter:'danke'});
+  k.danke={lines:['T|Nimm es.'],optionen:[{text:'Danke!',setzt:['instrument:glockenspiel'],ende:true},{text:'Lieber nicht.',ende:true}]};
+  assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{katalog:katGross()}),[]);
+  const l=PRUEFUNG.loesbar(R,KOMBI,START,ziel);assert.ok(!l.nie.includes('a.gs'),'der Spielort ist erreichbar: '+l.nie);
+});
+
+test('prüfen (K31): ein Ort mit akt gehört zu einem späteren Akt als sein Raum; der Akt steht in AKTE',()=>{
+  const ak=[{akt:1,titel:'A',raeume:['a','b'],ziel:()=>true,freigegeben:true,ausblick:['E|Ende.']},{akt:2,titel:'B',raeume:[],ziel:()=>true,freigegeben:false,ausblick:['E|Ende.']}];
+  delete ak[1].raeume;const R=welt();R.b.orte[2].akt=2;assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,{akte:ak}),[]);
+  R.b.orte[2].akt=1;hat(PRUEFUNG.pruefen(R,KOMBI,START,{akte:ak}),'b.hans: akt 1 muss ein späterer Akt aus AKTE sein als der des Raums (1)');
+  R.b.orte[2].akt=3;hat(PRUEFUNG.pruefen(R,KOMBI,START,{akte:ak}),'b.hans: akt 3 muss ein späterer Akt aus AKTE sein als der des Raums (1)');
+  R.b.orte[2].akt='zwei';hat(PRUEFUNG.pruefen(R,KOMBI,START,{akte:ak}),'b.hans: akt muss eine ganze Zahl ab 1 sein');
+});
+
+test('prüfen (K31): eine Station eines späteren Akts trägt akt und die Auskunft spaeter für die Zeit vor der Freigabe',()=>{
+  const karte=()=>({bild:'k.jpg',stationen:{a:{name:'A',x:10,y:10,einstieg:['a','start']},b:{name:'B',x:90,y:10,einstieg:['b','tuer'],akt:2,spaeter:'E|Dieser Teil kommt noch.'}},wege:[['a','b',[[20,10],[80,10]]]],raumStation:{a:'a',b:'b'}});
+  const fehler=K=>PRUEFUNG.pruefen(welt(),KOMBI,START,{karte:K}).filter(m=>/akt|spaeter/.test(m));
+  assert.deepEqual(fehler(karte()),[]);
+  let K=karte();delete K.stationen.b.spaeter;hat(fehler(K),'eine Station mit akt braucht spaeter');
+  K=karte();delete K.stationen.b.akt;hat(fehler(K),'akt muss eine ganze Zahl ab 2 sein');
+  K=karte();K.stationen.b.akt=1;hat(fehler(K),'akt muss eine ganze Zahl ab 2 sein');
+});
+
+/* B19 (K31): Weg in die Tiefe, ein Gang von unten nach oben, in dem die Figuren kleiner werden */
+test('prüfen: tiefe (B19) ist optional; ein Gang auf dem Weg, nach oben kleiner, im Maßstab des Raums',()=>{
+  const gut=()=>({gang:[[50,90],[50,70]],yUnten:90,massUnten:1.2,yOben:70,massOben:0.6});
+  const mit=(f,t)=>{const R=welt();R.a.massstab=1.2;R.a.weg=[[10,90],[50,90],[90,90]];R.a.tiefe=gut();f&&f(R.a.tiefe,R.a);return PRUEFUNG.pruefen(R,KOMBI,START)};
+  assert.deepEqual(mit(),[]);
+  const hat=(f,t)=>assert.ok(mit(f).includes(t),t+' in '+mit(f).join(' | '));
+  hat(t=>{t.gang=[[50,90]]},'a: tiefe.gang braucht mindestens 2 Punkte im Bereich');
+  hat(t=>{t.gang=[[50,90],[50,101]]},'a: tiefe.gang braucht mindestens 2 Punkte im Bereich');
+  hat(t=>{t.gang=[[50,90],[50,80],[50,85]]},'a: tiefe.gang muss von unten nach oben führen (y wird kleiner)');
+  hat(t=>{t.gang=[[20,85],[50,70]]},'a: tiefe.gang beginnt nicht auf dem Weg des Raums');
+  hat(t=>{t.yUnten=80},'a: tiefe.yUnten und yOben müssen Zahlen sein, yUnten größer als yOben, und der Gang beginnt bei yUnten und endet bei yOben');
+  hat(t=>{t.yOben='70'},'a: tiefe.yUnten und yOben müssen Zahlen sein, yUnten größer als yOben, und der Gang beginnt bei yUnten und endet bei yOben');
+  hat(t=>{t.gang[1][1]=60},'a: tiefe.yUnten und yOben müssen Zahlen sein, yUnten größer als yOben, und der Gang beginnt bei yUnten und endet bei yOben');
+  hat(t=>{t.massOben=0.59},'a: tiefe.massUnten und massOben müssen Zahlen von 0.6 bis 2.2 sein');
+  hat(t=>{t.massUnten=2.3},'a: tiefe.massUnten und massOben müssen Zahlen von 0.6 bis 2.2 sein');
+  hat(t=>{t.massOben=1.2},'a: tiefe.massOben muss kleiner sein als massUnten');
+  hat((t,a)=>{a.massstab=1},'a: tiefe.massUnten muss der massstab des Raums sein (ohne massstab 1)');
+  hat((t,a)=>{a.tiefe='ja'},'a: tiefe muss ein Objekt sein');
+  hat((t,a)=>{a.nah=true},'a: eine Nahansicht hat keine tiefe');
 });

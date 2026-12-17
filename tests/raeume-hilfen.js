@@ -3,19 +3,25 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const PRUEFUNG=require('../pruefung.js');
 const WELT=require('../welt.js');
-const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE}=require('../raeume.js');
-const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN,gegenstaende:GEGENSTAENDE,hand:HAND_SAETZE};
+const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,FIGUREN}=require('../raeume.js');
+const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN,gegenstaende:GEGENSTAENDE,hand:HAND_SAETZE,figuren:FIGUREN};
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
 const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
-const hauptlauf=()=>{if(!laeufe.has('haupt'))laeufe.set('haupt',PRUEFUNG.loesbar(RAEUME,KOMBI,START,ZIEL,{karte:KARTE,max:50000,alle:true}));return laeufe.get('haupt')};
+const hauptlauf=()=>{if(!laeufe.has('haupt'))laeufe.set('haupt',PRUEFUNG.loesbar(RAEUME,KOMBI,START,ZIEL,{karte:KARTE,max:50000,alle:true,halt:z=>!!z.flaggen.akt2_ende}));return laeufe.get('haupt')};
 const hauptAlle=()=>hauptlauf().alle;
 const irgendwo=p=>hauptAlle().some(p); // gibt es im Hauptlauf einen erreichbaren Zustand mit p? (dasselbe wie ein eigener Lauf mit Ziel p über die unveränderte Welt) // alle Zustände des Hauptlaufs: Fragen „gibt es einen Zustand, in dem …“ ohne eigenen Lauf
 const wurzel=path.join(__dirname,'..');
 const da=f=>assert.ok(fs.existsSync(path.join(wurzel,f)),'Datei fehlt: '+f);
 const alleOrte=()=>Object.entries(RAEUME).flatMap(([rid,r])=>r.orte.map(o=>[rid,o]));
-const MELODIEN=Object.fromEntries(Object.entries(KATALOG.melodien).filter(([,m])=>!m.vorlaeufig&&!m.ohneBlatt)); // Melodien mit Blatt, Hören-Ort und Klängen (ohne vorläufige und ohne die nur für ein Vorspiel, wie den Schneeflockenwalzer)
-const AKT1=['markt','buero','arbeitszimmer','buchladen','foyer','theater_aussen','buchladen_aussen'],AKT2=['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'];
+const AKT3_MELODIEN=['trepak','chinesisch','arabisch','spanisch']; // Akt 3: Hören-Orte erst nach dem Ende von Akt 2 (eigener Suchlauf), der Trepak hat zwei (Pianist und Drehorgel), der Spanische Tanz kein Blatt
+const MELODIEN_ALLE=Object.fromEntries(Object.entries(KATALOG.melodien).filter(([,m])=>!m.vorlaeufig&&!m.ohneBlatt)); // Melodien mit Blatt, Hören-Ort und Klängen (ohne vorläufige und ohne die nur für ein Vorspiel, wie den Schneeflockenwalzer)
+const MELODIEN=Object.fromEntries(Object.entries(MELODIEN_ALLE).filter(([id])=>!AKT3_MELODIEN.includes(id))); // die Melodien von Akt 1 und 2 (der Hauptlauf hält am Ende von Akt 2)
+const AKT1=['markt','buero','arbeitszimmer','buchladen','foyer','theater_aussen','plakatwand','buchladen_aussen'],AKT2=['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'];
+  AKT3=['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'];
+/* Orte von Akt 3: die neuen Räume und die Orte, die in alten Räumen erst nach dem Ende von Akt 2 erscheinen (der Hauptlauf hält am Ende von Akt 2, Akt 3 hat einen eigenen Suchlauf) */
+const AKT3_ALT=['markt.drehorgel_trepak','ballettsaal.korrepetitor','ballettsaal.iwanow_auftakt','ballettsaal.iwanow','ballettsaal.tafel','ballettsaal.kolja_bank','ballettsaal.ersatz_wirtssohn','ballettsaal.ersatz_teetochter','ballettsaal.ersatz_schiffsjunge','arbeitszimmer.notenpult5','arbeitszimmer.notenpult6','arbeitszimmer.frachtbrief'];
+const akt3Ort=k=>AKT3.includes(k.split('.')[0])||AKT3_ALT.includes(k);
 const akt1Orte=()=>alleOrte().filter(([rid])=>AKT1.includes(rid)),AKT1_MELODIEN=['marsch','walzer','zuckerfee'];
 const knoten=o=>Object.values(o.knoten||{});
 const antworten=o=>knoten(o).flatMap(n=>n.optionen);
@@ -40,7 +46,9 @@ const ohneGespraeche=(R,anlauf=true)=>{
   for(const[,r]of Object.entries(R))for(const o of r.orte)if(o.leitet&&!r.orte.some(x=>x.id===o.leitet.ort))delete o.leitet; // ohne das Gespräch keine Umleitung dorthin
   return R};
 const loesbarOhne=(f,n)=>{const R=ohneGespraeche(kopie(RAEUME)),K=kopie(KOMBI);f(R,K);return lauf('ohne:'+n,R,K,ZIEL).loesbar};
-const verstecke=()=>Object.entries(RAEUME).map(([rid,r])=>[rid,r.orte.filter(o=>o.art==='versteck')]);
+/* Räume, in denen das Kind steht und geht; eine Nahansicht (nah:true, B11) hat keine Figuren, keinen Maßstab und kein Versteck */
+const RAUM_IDS=Object.keys(RAEUME).filter(rid=>RAEUME[rid].nah!==true);
+const verstecke=()=>RAUM_IDS.map(rid=>[rid,RAEUME[rid].orte.filter(o=>o.art==='versteck')]);
 
 const SZENE=['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett'];
 /* Alle Stände eines Gesprächs: [Knoten, Zustand] für jede Stelle, die man erreichen kann, und die Zustände nach jedem Ende */
@@ -104,7 +112,7 @@ const fehlerWissen=(...a)=>{const fehler=[];
   for(const{wo,t,G,lehrt}of zeilenMitWissen(...a))for(const[m,f,erlaubt=[]]of VORAUS)if(m.test(t)&&!G.has(f)&&!lehrt.some(w=>erlaubt.includes(w)))fehler.push(wo+' braucht '+f+': '+t);
   return fehler};
 
-const ZUSTAENDE=8770; // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
+const ZUSTAENDE=9686; // K31: der Hauptlauf hält am Ende von Akt 2 (halt), Akt 3 hat eigene Läufe; K33d: das lose Plakat hat drei Schritte statt einem (9738, vorher 8770) // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
 /* Grenze für Akt 1: loesbar bricht bei 50000 Zuständen ab. Jede weitere Flagge, die in einer Bedingung steht (wirksam), verdoppelt die Zahl ungefähr,
    ebenso jede weitere Antwort, die etwas gibt. Mit 25000 bleibt Akt 1 genau eine solche Verdopplung Luft. Die Akte 2 bis 4 werden je Akt mit eigenem
    Start und Ziel geprüft (eigener Lauf, eigene Grenze), ihr Wachstum zählt also nicht hier. Wer die Grenze reißt, prüft zuerst, ob die neue Flagge wirklich
@@ -123,7 +131,8 @@ const REGEL='Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimme
 /* Höhe des Kindes wie in ansicht.js (PROPORTION: vorn y 92 30 Einheiten, hinten y 64 22, dazwischen linear) mal massstab des Raums */
 const skala=y=>22+Math.min(1,Math.max(0,(y-64)/28))*8,kind=(rid,y)=>skala(y)*(RAEUME[rid].massstab??1);
 const MASSSTAB={foyer:1.05,theater_aussen:0.95,buero:1.7,arbeitszimmer:1.45,markt:1.1,buchladen_aussen:1.05,buchladen:0.8,
-  ballettsaal:1.4,zuschauerraum:1.2,orchestergraben:1.3,suesswaren_aussen:1.15,suesswaren:1.2,buehnenbau_aussen:1.05,buehnenbau:1.0}; // gemessen an den Bildern (docs/arbeit/kern.md, K19c)
+  ballettsaal:1.4,zuschauerraum:1.2,orchestergraben:1.3,suesswaren_aussen:1.15,suesswaren:1.2,buehnenbau_aussen:1.05,buehnenbau:1.0,
+  kaffeehaus_aussen:0.9,kaffeehaus:1.3,teestube:1.15,hafen:0.85,instrumentenbauer_aussen:0.9,instrumentenbauer:1.6}; // gemessen an den Bildern (docs/arbeit/kern.md, K19c)
 /* Maße aus ansicht.js (strang/ansicht, A16c): PROPORTION.HELD_BASIS 20 (Kind 12 breit, 20 hoch im Grundmaß), Pip 6,1 breit und 10 hoch, 7,9 bis 14 neben der Mitte,
    links vom Kind (pipLinks), rechts, wenn er links aus dem Bild ragte. Der sichtbare Körper des Kindes ist etwa 0,4 seiner Höhe breit. */
 const HELD_BASIS=20,PIP_NAH=7.9,PIP_FERN=14,PIP_HOCH=10,TIPPKREIS=9;
@@ -133,7 +142,8 @@ const figurenAm=(rid,[x,y])=>{const h=kind(rid,y),f=h/HELD_BASIS,links=x-PIP_FER
 const pultSoll=()=>ort('arbeitszimmer','notenpult');
 const imZimmer=(flaggen={})=>{const z=WELT.neu(RAEUME,START);for(const f of[...SZENE,'zehn_uhr'])z.flaggen[f]=true;Object.assign(z.flaggen,flaggen);z.raum='arbeitszimmer';z.tasche=['karte','schluessel','notenblatt'];z.flaggen.blatt_ganz=true;return z};
 const TUEREN=['foyer.eingangstuer','foyer.buerotuer','foyer.ballettsaal','foyer.buehne','foyer.zuschauerraum','orchestergraben.treppe','buero.strasse','buero.tuer','arbeitszimmer.treppe','buchladen.tuer_raus','theater_aussen.tuer','buchladen_aussen.tuer',
-  'suesswaren_aussen.tuer','suesswaren.tuer','buehnenbau_aussen.tor','buehnenbau.tor'];
+  'suesswaren_aussen.tuer','suesswaren.tuer','buehnenbau_aussen.tor','buehnenbau.tor',
+  'kaffeehaus_aussen.tuer','kaffeehaus.tuer','kaffeehaus.vorhang','teestube.bogen','instrumentenbauer_aussen.tuer','instrumentenbauer.tuer'];
 const nachBlatt1=(f={})=>{const z=imZimmer({tsch_blatt1:true,'kennt:walzer':true,blatt1_benannt:true,...f});z.tasche=['karte'];z.blaetter=['b1'];z.flaggen['abgelegt:arbeitszimmer.notenpult']=true;return z};
 const alleFlaggen=()=>{const z=WELT.neu(RAEUME,START);
   for(const id of Object.keys(MELODIEN)){z.flaggen['gehoert:'+id]=true;z.flaggen['kennt:'+id]=true}
@@ -152,4 +162,4 @@ const erreichbareRaeume=z=>{ // unabhängig von welt.js nachgespielt: Ausgänge 
       const ziele=r.art==='ausgang'?[d]:r.art==='karte'?Object.keys(KARTE.stationen).map(s=>{const e=WELT.klon(c);return WELT.reise(e,RAEUME,KARTE,s).ok?e:null}).filter(Boolean):[];
       for(const e of ziele)if(!da.has(e.raum)){da.add(e.raum);warte.push(e)}}}
   return da};
-module.exports={MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume};
+module.exports={RAUM_IDS,FIGUREN,MELODIEN,MELODIEN_ALLE,AKT3_MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort};

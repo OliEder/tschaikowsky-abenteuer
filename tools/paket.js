@@ -8,6 +8,9 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const WURZEL=['index.html','app.js','data.js','neuigkeiten.js','raeume.js','welt.js','ansicht.js','offline.js','welt.css','manifest.webmanifest'];
 const ORDNER=['audio/vo','audio/instr','audio/nk','audio/stuecke','audio/spiel','img']; // audio/stuecke: Musik der Spielwelt samt zeiten.json
 const MUSIK='audio/nk/ganz'; // gehört zum Musikpaket, nicht zum Grundpaket, und ist freiwillig
+/* Noch nicht im Spiel verwendet und deshalb nicht im Paket (zusammen rund 8 MB): die Ruhebewegungen und das Laufen der Figuren.
+   Sobald die Darstellung sie zeigt, hier streichen (vorher auf Spielgröße verkleinern, siehe docs/medien.md). */
+const NICHT_IM_PAKET=['img/anim/fig','img/anim/spieler'];
 
 function dateien(root,ordner){
   const aus=[];
@@ -15,7 +18,7 @@ function dateien(root,ordner){
     for(const e of fs.readdirSync(path.join(root,d),{withFileTypes:true})){
       const rel=d+'/'+e.name;
       if(e.name.startsWith('.'))continue;
-      if(e.isDirectory()){if(rel!==MUSIK)gehe(rel)}
+      if(e.isDirectory()){if(rel!==MUSIK&&!NICHT_IM_PAKET.includes(rel))gehe(rel)}
       else if(e.isFile())aus.push(rel)}};
   gehe(ordner);
   return aus.sort()}

@@ -1,5 +1,5 @@
 {
- "version": "b365b94de3bd",
+ "version": "1d865cd2c1ca",
  "grund": [
   "index.html",
   "app.js",
@@ -588,6 +588,9 @@
   "img/szenen/instrumentenbauer.jpg",
   "img/szenen/kaffeehaus.jpg",
   "img/szenen/kulissenlager.jpg",
+  "img/szenen/markt-ohne-orgel.jpg",
+  "img/szenen/markt-schaut.jpg",
+  "img/szenen/markt-spielt.jpg",
   "img/szenen/markt.jpg",
   "img/szenen/orchestergraben-probe.jpg",
   "img/szenen/orchestergraben.jpg",
@@ -606,7 +609,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 39607847,
+  "grund": 40627212,
   "musik": 0
  }
 }

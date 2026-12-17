@@ -759,15 +759,15 @@ test('Hören-Ort: nur ein Ort der Art hoeren setzt gehoert, ein Feld melodie an 
 /* K14 Versteckte Nussknacker */
 const KAT_N={melodien:{},wissen:{kutsche:{text:'Kutschen fuhren im Winter auf Kufen.',zusatz:true},tippbuero:{text:'Schau an die Wand.',tipp:true}},
   instrumente:{triangel:{name:'Triangel',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/triangel.webp',text:'Ein Dreieck aus Stahl.'},tamburin:{name:'Tamburin',familie:'Schlagwerk',art:'schlag',bild:'img/instrumente/tamburin.webp',text:'Ein Fell mit Schellen.'}},fragen:[]};
-const nuss=(lohn,mehr={})=>ortWelt({art:'versteck',cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],sonst:[['E|Den hast du schon.'],['E|Den kennst du schon.'],['E|Schon gefunden!']],lohn,...mehr});
+const nuss=(lohn,mehr={})=>ortWelt({art:'versteck',cap:'Versteckter Nussknacker',lines:['E|Ein winziger Nussknacker!'],lohn,...mehr});
 const IN={art:'instrument',id:'triangel'},WI={art:'wissen',id:'kutsche'},TI={art:'tipp',id:'tippbuero'};
 const versteckErgebnis=(lines,lohn,wissen=null,wiederholt=false)=>({art:'versteck',lines,reaktion:null,wissen,verweis:false,lohn,wiederholt});
 
-test('Versteck, Instrument: der erste Fund setzt nuss:<raum> und instrument:<id>, bringt nichts in die Tasche',()=>{
+test('Versteck, Instrument (B1): der erste Fund setzt nuss:<raum> und instrument:<id> und legt das Instrument in die Tasche; die Ansicht zeigt die Tasche',()=>{
   const{R,z}=nuss(IN);
-  assert.deepEqual(tipp(z,R),{...versteckErgebnis(['E|Ein winziger Nussknacker!'],IN),zeigt:'notizbuch:instrumente'}); // K22: die Ansicht zeigt das Notizbuch, Seite Instrumente
+  assert.deepEqual(tipp(z,R),{...versteckErgebnis(['E|Ein winziger Nussknacker!'],IN),zeigt:'tasche'});
   assert.equal(z.flaggen['nuss:a'],true);assert.equal(z.flaggen['instrument:triangel'],true);
-  assert.deepEqual(z.tasche,[]);assert.deepEqual(Object.keys(z.flaggen).sort(),['instrument:triangel','nuss:a']);
+  assert.deepEqual(z.tasche,['triangel']);assert.deepEqual(Object.keys(z.flaggen).sort(),['instrument:triangel','nuss:a']);
 });
 
 test('Versteck, Wissen und Tipp: der Fund meldet das Wissen, gelernt: setzt erst gelesen()',()=>{
@@ -780,31 +780,28 @@ test('Versteck, Wissen und Tipp: der Fund meldet das Wissen, gelernt: setzt erst
   }
 });
 
-test('Versteck: wer das Wissen noch nicht zu Ende gelesen hat, bekommt es beim nächsten Antippen noch einmal',()=>{
+test('Versteck: wer das Wissen noch nicht zu Ende gelesen hat, bekommt es beim nächsten Antippen noch einmal; danach ist der Nussknacker fort (B15)',()=>{
   const{R,z}=nuss(WI);
   tipp(z,R);
-  assert.deepEqual(tipp(z,R),versteckErgebnis(['E|Ein winziger Nussknacker!'],WI,'kutsche'));
+  assert.deepEqual(tipp(z,R),versteckErgebnis(['E|Ein winziger Nussknacker!'],WI,'kutsche'));assert.equal(WELT.sichtbar(z,R.a.orte.find(o=>o.id==='k')),true);
   WELT.gelesen(z,'kutsche');
-  assert.equal(tipp(z,R).wiederholt,true);
+  assert.deepEqual(tipp(z,R),{art:'unsichtbar'});assert.equal(WELT.sichtbar(z,R.a.orte.find(o=>o.id==='k')),false);
 });
 
-test('Versteck: das zweite Antippen gibt eine freundliche Antwort aus sonst, nie dieselbe zweimal hintereinander, und keine zweite Belohnung',()=>{
+test('Versteck (B15): ein gefundener Nussknacker ist am Fundort fort: unsichtbar, ohne zweite Antwort und ohne zweite Belohnung; in einem anderen Raum zählt dessen eigener Fund',()=>{
   const{R,z}=nuss(IN);
   tipp(z,R);
   const vorher=JSON.stringify([z.flaggen,z.tasche,z.blaetter]);
-  let zuletzt=null;
-  for(const w of[0,0.4,0.99,0,0.5,0.7,0.1,0.9]){
-    const r=tipp(z,R,()=>w);
-    assert.equal(r.art,'versteck');assert.equal(r.wiederholt,true);assert.equal(r.wissen,null);assert.deepEqual(r.lohn,IN);
-    assert.ok(['Den hast du schon.','Den kennst du schon.','Schon gefunden!'].some(s=>r.lines[0].endsWith(s)));
-    assert.notDeepEqual(r.lines,zuletzt);zuletzt=r.lines;
-  }
+  assert.deepEqual(tipp(z,R),{art:'unsichtbar'});assert.equal(WELT.sichtbar(z,R.a.orte.find(o=>o.id==='k')),false);
   assert.equal(JSON.stringify([z.flaggen,z.tasche,z.blaetter]),vorher);
+  const b={id:'n',art:'versteck',x:20,y:20,cap:'Nussknacker',lines:['E|x'],lohn:IN};
+  assert.equal(WELT.sichtbar(z,b,'b'),true,'der Nussknacker in Raum b ist noch da');assert.equal(WELT.sichtbar(z,b),false,'ohne Raum gilt der aktuelle Raum a');
+  const{R:R2,z:z2}=nuss(IN,{sonst:undefined});delete R2.a.orte.find(o=>o.id==='k').sonst;assert.deepEqual(require('../pruefung.js').pruefen(R2,KOMBI,START,{katalog:KAT_N}).filter(m=>/sonst/.test(m)),[],'ein Versteck braucht kein sonst mehr');
 });
 
 test('Versteck: Zähler nussknacker zählt Verstecke aller Räume und gefundene Flaggen, gibt frische Objekte zurück',()=>{
   const{R,z}=nuss(IN);
-  R.b={titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'n',art:'versteck',x:20,y:20,cap:'Nussknacker',lines:['E|x'],sonst:[['E|a'],['E|b']],lohn:WI}]};
+  R.b={titel:'B',bild:'y.jpg',weg:[[0,50],[100,50]],eingaenge:{e:[5,50]},orte:[{id:'n',art:'versteck',x:20,y:20,cap:'Nussknacker',lines:['E|x'],lohn:WI}]};
   assert.deepEqual(WELT.nussknacker(z,R),{gefunden:0,gesamt:2});
   tipp(z,R);
   assert.deepEqual(WELT.nussknacker(z,R),{gefunden:1,gesamt:2});
@@ -838,7 +835,7 @@ test('notizbuch ohne Räume: der Zähler zählt nuss:-Flaggen, gesamt ist unbeka
 
 test('Versteck: die gesprochenen Zeilen stehen in zeilenVon (jede braucht eine Aufnahme)',()=>{
   const{R}=nuss(IN);
-  assert.deepEqual(WELT.zeilenVon(R.a.orte[0]),['E|Ein winziger Nussknacker!','E|Den hast du schon.','E|Den kennst du schon.','E|Schon gefunden!']);
+  assert.deepEqual(WELT.zeilenVon(R.a.orte[0]),['E|Ein winziger Nussknacker!']);
 });
 
 /* ---- K16: Sichtbarkeit von Orten (zeige), Auslöser beim Betreten (eintritt), Antworten auf leere Klicks (leer) ---- */
@@ -1425,8 +1422,8 @@ test('ansehen: Beschreibung, Noten eines Stücks mit Takten, Schlüssel, Taktang
 
 
 /* ---- K22 Teil B2 bis B6: Instrument zeigt das Notizbuch, Knoten mit leuchtet, Tschaikowskis Rat, Zeile beim zweiten Stück ---- */
-test('Versteck: nur ein geschenktes Instrument zeigt das Notizbuch (zeigt), Wissen und Tipp nicht, das zweite Antippen auch nicht',()=>{
-  let{R,z}=nuss(IN);assert.equal(tipp(z,R).zeigt,'notizbuch:instrumente');assert.equal(tipp(z,R).zeigt,undefined);
+test('Versteck: nur ein geschenktes Instrument zeigt die Tasche (zeigt, B1), Wissen und Tipp nicht, das zweite Antippen auch nicht',()=>{
+  let{R,z}=nuss(IN);assert.equal(tipp(z,R).zeigt,'tasche');assert.equal(tipp(z,R).zeigt,undefined);
   ({R,z}=nuss(WI));assert.equal(tipp(z,R).zeigt,undefined);
 });
 test('knoten: ein Knoten mit leuchtet meldet es (die Ansicht lässt diese Knöpfe einmal aufleuchten), andere nicht',()=>{
@@ -1876,4 +1873,121 @@ test('knoten (B4): der Weg zurück zu einem Startknoten zählt beim Ausschöpfen
     neu:{lines:['T|Nichts.'],optionen:[{text:'Danke!',weiter:'wieder'}]}}});
   const z=WELT.neu(R,START);z.flaggen.gruss=true;WELT.waehle(z,R,'g','wer',0);
   assert.deepEqual(WELT.knoten(z,R,'g','wieder').optionen.map(o=>o.text),['Was gibt es Neues?','Tschüs.']);
+});
+
+/* ---- K33c: Instrumente in der Tasche (B1) ---- */
+const KAT_S={melodien:{marsch:{name:'Marsch',takt:'4/4',noten:[['c5',2],['e5',2],['g5',2],['e5',2]]},walzer:{name:'Walzer',takt:'3/4',noten:[['g4',2],['a4',2],['b4',2]]}},wissen:{},
+  instrumente:{triangel:{name:'Triangel',art:'schlag'},floete:{name:'Querflöte',art:'melodie',lage:0,umfang:['c4','c7']},kontrabass:{name:'Kontrabass',art:'melodie',gross:true},klavier:{name:'Klavier',art:'melodie',ort:'a.klavier'}}};
+test('spieleMit (B1): mit einem Instrument in der Hand: Melodieinstrument spielt benannte Melodien, Schlagwerk tippt zu gehörten mit; sonst ungueltig',()=>{
+  const z=WELT.neu(welt(),START);
+  assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'ungueltig'});
+  z.flaggen['gehoert:marsch']=true;z.flaggen['gehoert:walzer']=true;z.flaggen['kennt:marsch']=true;
+  z.tasche=['triangel'];z.flaggen['instrument:triangel']=true;z.hand='triangel';
+  assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'spielen',instrument:'triangel',spielart:'mittippen',melodien:[{id:'marsch',name:'Marsch',takt:'4/4',noten:KAT_S.melodien.marsch.noten},{id:'walzer',name:null,takt:'3/4',noten:KAT_S.melodien.walzer.noten}]});
+  z.flaggen['instrument:floete']=true;z.hand='floete';
+  assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'spielen',instrument:'floete',spielart:'melodie',melodien:[{id:'marsch',name:'Marsch',takt:'4/4',noten:KAT_S.melodien.marsch.noten}]});
+  delete z.flaggen['instrument:floete'];assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'ungueltig'},'nur gesammelte Instrumente');
+  z.hand='karte';assert.deepEqual(WELT.spieleMit(z,KAT_S),{art:'ungueltig'});
+});
+test('migriere (B1): mit Katalog kommen gesammelte kleine Instrumente in die Tasche (nicht große, nicht solche mit Ort, nicht doppelt); ohne Katalog bleibt alles',()=>{
+  const alt={raum:'a',pos:[5,50],tasche:['karte','triangel'],hand:'triangel',blaetter:[],flaggen:{pip_da:true,'instrument:triangel':true,'instrument:floete':true,'instrument:kontrabass':true,'instrument:klavier':true},erledigt:{},stufe:{}};
+  assert.deepEqual(WELT.migriere(alt,KAT_S).tasche,['karte','triangel','floete']);assert.equal(WELT.migriere(alt,KAT_S).hand,'triangel');
+  assert.deepEqual(WELT.migriere(alt).tasche,['karte','triangel']);assert.deepEqual(alt.tasche,['karte','triangel'],'der alte Stand bleibt');
+  const n=WELT.migriere(WELT.migriere(alt,KAT_S),KAT_S);assert.deepEqual(n.tasche,['karte','triangel','floete']);
+  const ohne=JSON.parse(JSON.stringify(alt));delete ohne.flaggen['instrument:floete'];assert.deepEqual(WELT.migriere(ohne,KAT_S).tasche,['karte','triangel'],'ein Instrument, das das Kind nie bekommen hat, kommt nicht in die Tasche');
+});
+
+/* ---- K33 (Rest): Gegenversuche zu B15 und B16 ---- */
+const zweiNuesse=()=>{const{R,z}=fertigWelt(); // Raum a: Nussknacker mit Instrument; Raum b: eine gesperrte Kiste und ein Nussknacker, beide mit Hinweisen
+  R.a.orte.push({id:'n',art:'versteck',x:60,y:20,cap:'Nussknacker',lines:['E|Ein Nussknacker!'],lohn:{art:'instrument',id:'triangel'}});
+  R.b.weiter=['P|Hier bist du fertig.','P|Drüben wartet noch etwas.','P|Geh in Raum B.'];
+  R.b.orte.push({id:'kiste',art:'gegenstand',x:40,y:50,cap:'Kiste',gibt:'seil',braucht:['nie'],sperrgrund:'E|Zu.',lines:['E|Ein Seil.'],hinweise:['P|k1','P|k2','P|k3']},
+    {id:'n',art:'versteck',x:60,y:20,cap:'Nussknacker',lines:['E|Noch einer!'],lohn:{art:'instrument',id:'tamburin'},hinweise:['P|n1','P|n2','P|n3']});
+  z.flaggen.offen=true;return{R,z}};
+test('neuesMoeglich (B15): der gefundene Nussknacker im eigenen Raum verdeckt nicht den ungefundenen im Nachbarraum (sichtbar mit dem Raum des Orts)',()=>{
+  const{R,z}=zweiNuesse();erkunde(z,R,['schloss','bild','n']);WELT.geloest(z,R,'schloss');WELT.gelesen(z,'w');
+  WELT.ausloesen(z,R,'tor');assert.equal(z.raum,'b');WELT.ausloesen(z,R,'kiste');WELT.ausloesen(z,R,'zurueck');assert.equal(z.raum,'a');
+  assert.ok(z.flaggen['nuss:a']&&!z.flaggen['nuss:b']);
+  assert.equal(WELT.neuesMoeglich(z,R),true,'der Nussknacker in b ist nie angetippt');
+  WELT.ausloesen(z,R,'tor');WELT.ausloesen(z,R,'n');WELT.ausloesen(z,R,'zurueck');
+  assert.equal(WELT.neuesMoeglich(z,R),false,'jetzt sind beide gefunden und fort');
+});
+test('Weg-Hinweis (B15): Pips Ziel im Nachbarraum ist der offene, sichtbare Ort (der Nussknacker dort), nicht der gesperrte; der Fund im eigenen Raum zählt dafür nicht',()=>{
+  const{R,z}=zweiNuesse();erkunde(z,R,['schloss','bild','n']);WELT.geloest(z,R,'schloss');WELT.gelesen(z,'w');
+  assert.deepEqual(WELT.hinweis(z,R,[],zuf(0.5),WARTE).weiter,{raum:'b',ort:'n'});
+  z.flaggen['nuss:b']=true;assert.deepEqual(WELT.hinweis(z,R,[],zuf(0.5),WARTE).weiter,{raum:'b',ort:'kiste'},'ist auch der gefunden, bleibt die gesperrte Kiste');
+});
+
+/* ---- Wünsche der Darstellung: Tempo eines Vorspiels, Figur beim Vorspielen (B17) ---- */
+test('vorspielTempo: Millisekunden je Einheit aus dem vorspiel, sonst die Vorgabe 180',()=>{
+  assert.equal(WELT.VORSPIEL_TEMPO,180);
+  assert.equal(WELT.vorspielTempo({instrument:'kontrabass',melodie:'walzer'}),180);assert.equal(WELT.vorspielTempo({instrument:'kontrabass',melodie:'schneeflocken',tempo:125}),125);
+  assert.equal(WELT.vorspielTempo(null),180);assert.equal(WELT.vorspielTempo({tempo:'x'}),180);
+});
+test('figurBild (B17): beim Vorspielen auf einem Instrument zeigt der Ort seine Figur dafür (figurVorspiel), sonst die gewöhnliche; ein Ort ohne Figur null',()=>{
+  const o={id:'bb',figur:'buehnenbauer',figurVorspiel:{kontrabass:'buehnenbauer-bass'}};
+  assert.equal(WELT.figurBild(o),'buehnenbauer');assert.equal(WELT.figurBild(o,null),'buehnenbauer');
+  assert.equal(WELT.figurBild(o,{instrument:'kontrabass',melodie:'walzer'}),'buehnenbauer-bass');
+  assert.equal(WELT.figurBild(o,{instrument:'floete',melodie:'walzer'}),'buehnenbauer','ein anderes Instrument: die gewöhnliche Figur');
+  assert.equal(WELT.figurBild({id:'x',figur:'tsch'},{instrument:'kontrabass'}),'tsch');assert.equal(WELT.figurBild({id:'x'}),null);
+});
+
+/* ---- K33d (B11): folgt am Gegenstand, Stadtplan in der Nahansicht, alte Stände am losen Plakat ---- */
+const nahR=()=>({a:{titel:'A',bild:'x.jpg',weg:[[0,50],[100,50]],eingaenge:{start:[5,50]},orte:[{id:'lupe',art:'ausgang',x:50,y:20,cap:'Näher',ziel:['n','nah']},{id:'stadt',art:'ausgang',x:90,y:50,cap:'Stadt',ziel:'karte'}]},
+  n:{nah:true,titel:'Nah',bild:'n.jpg',weg:[[70,96],[90,96]],eingaenge:{nah:[80,96]},orte:[
+    {id:'zettel',art:'gegenstand',x:80,y:50,cap:'Zettel',gibt:'zettel',folgt:'bild',lines:['E|Ein Zettel.']},{id:'bild',art:'ansehen',x:120,y:50,cap:'Bild',lines:['E|Ein Bild.']},
+    {id:'zurueck',art:'ausgang',x:10,y:50,cap:'Zurück',ziel:['a','start']}]}});
+test('folgt (B11): der Fund eines Gegenstands nennt den Ort, den die Ansicht gleich danach auslöst; beim zweiten Antippen (leer) nicht mehr, ohne folgt nie',()=>{
+  const R=nahR(),z=WELT.neu(R,START_A);WELT.ausloesen(z,R,'lupe');assert.equal(z.raum,'n');
+  assert.deepEqual(WELT.ausloesen(z,R,'zettel'),{art:'gegenstand',gibt:'zettel',blatt:null,lines:['E|Ein Zettel.'],folgt:'bild'});
+  assert.deepEqual(WELT.ausloesen(z,R,'zettel'),{art:'leer'});
+  const S=nahR();delete S.n.orte[0].folgt;const y=WELT.neu(S,START_A);y.raum='n';assert.equal('folgt' in WELT.ausloesen(y,S,'zettel'),false);
+  const T=nahR();T.n.orte[1]={id:'bild',art:'raetsel',x:120,y:50,cap:'Schloss',raetsel:{code:'?',ans:'1234'},folgt:'zurueck',nach:['E|Klick.']};const x=WELT.neu(T,START_A);x.raum='n';
+  assert.equal(WELT.geloest(x,T,'bild').folgt,'zurueck','auch die Lösung eines Rätsels nennt den Ort danach');assert.equal('folgt' in WELT.geloest(x,T,'bild'),false,'ein gelöstes Rätsel löst nichts mehr aus');
+});
+test('karteHier (B11): in einer Nahansicht führt der Stadtplan zum Ausgang zurück; draußen zum Kartenausgang, in einem gewöhnlichen Raum ohne Kartenausgang zu nichts',()=>{
+  const R=nahR(),z=WELT.neu(R,START_A);assert.equal(WELT.karteHier(R,z).id,'stadt');
+  z.raum='n';assert.equal(WELT.karteHier(R,z).id,'zurueck');
+  delete R.n.nah;assert.equal(WELT.karteHier(R,z),null);
+});
+test('migriere (B11): die beantwortete alte Frage am losen Plakat wird zum neuen Ablauf (Plakat in der Tasche, Merker, Orte erledigt), genau einmal; andere Stände bleiben',()=>{
+  const alt={raum:'theater_aussen',pos:[37,90],tasche:['karte','blatt2_c'],hand:null,blaetter:[],flaggen:{pip_da:true,zehn_uhr:true,blatt2_suche:true},erledigt:{'theater_aussen.plakat2':true,'markt.stand':true},stufe:{}};
+  const m=WELT.migriere(alt);
+  assert.deepEqual(m.tasche,['karte','blatt2_c','plakat']);assert.deepEqual([m.flaggen.plakat_ab,m.flaggen.plakat_frage],[true,true]);
+  assert.deepEqual(Object.keys(m.erledigt).sort(),['markt.stand','plakatwand.fetzen','plakatwand.plakat']);
+  assert.deepEqual(alt.tasche,['karte','blatt2_c'],'der alte Stand bleibt');assert.deepEqual(WELT.migriere(m),m,'ein zweites Laden ändert nichts');
+  const neu={...alt,tasche:['karte'],erledigt:{'theater_aussen.plakat_lose':true}};const n=WELT.migriere(neu);
+  assert.ok(!n.flaggen.plakat_ab&&!n.tasche.includes('plakat')&&n.erledigt['theater_aussen.plakat_lose']);
+  const hat={...alt,tasche:['karte','plakat','blatt2_c']};assert.equal(WELT.migriere(hat).tasche.filter(g=>g==='plakat').length,1,'kein zweites Plakat');
+});
+/* ---- K31: eine Antwort, die einen Akt beendet, zeigt das schon in knoten ---- */
+test('knoten: eine Antwort mit akt_ende trägt es in der Liste der Antworten (die Ansicht kann vorher entscheiden, ob der nächste Akt freigegeben ist)',()=>{
+  const R=gehoertWelt(),z=WELT.neu(R,START);z.raum='b';R.b.orte.find(o=>o.id==='tsch').knoten.hallo.optionen[1].akt_ende=2;
+  const k=WELT.knoten(z,R,'tsch','hallo');
+  assert.equal(k.optionen.find(o=>o.i===1).akt_ende,2);assert.ok(k.optionen.filter(o=>o.i!==1).every(o=>!('akt_ende' in o)));
+});
+
+/* ---- K31: Freigabe-Schnitt (z.frei, akt an Orten, Bedingungen und Stationen) ---- */
+test('freigabe: z.frei ist der letzte Akt einer lückenlosen Reihe freigegebener Akte; mit entwurf fällt die Grenze weg',()=>{
+  const A=n=>[1,2,3].map(a=>({akt:a,freigegeben:a<=n})),z=WELT.neu(welt(),START);
+  assert.equal(WELT.freigabe(z,A(1)).frei,1);assert.equal(WELT.freigabe(z,A(3)).frei,3);assert.equal(WELT.freigabe(z,[{akt:1,freigegeben:true},{akt:2,freigegeben:false},{akt:3,freigegeben:true}]).frei,1);
+  assert.equal(WELT.freigabe(z,A(2),{entwurf:true}).frei,undefined);assert.equal(WELT.freigabe(z,null).frei,0);
+});
+test('Freigabe-Schnitt: ein Ort mit akt über z.frei ist unsichtbar, eine Bedingung (zeige, eintritt, probe) mit akt gilt nicht; ohne z.frei oder mit freiem Akt gilt alles wie sonst',()=>{
+  const R=welt();R.b.eintritt=[{akt:2,ort:'hans'}];R.b.orte[2].akt=2;R.b.orte.push({id:'bild',art:'ansehen',x:120,y:50,cap:'Bild',lines:['E|Ein Bild.'],zeige:{akt:2}});
+  const z=WELT.neu(R,START);z.raum='b';
+  assert.deepEqual([WELT.sichtbar(z,R.b.orte[2]),WELT.sichtbar(z,R.b.orte[4]),WELT.eintritt(z,R)],[true,true,'hans']);
+  z.frei=1;assert.deepEqual([WELT.sichtbar(z,R.b.orte[2]),WELT.sichtbar(z,R.b.orte[4]),WELT.eintritt(z,R)],[false,false,null]);
+  assert.deepEqual(WELT.ausloesen(z,R,'hans',null),{art:'unsichtbar'});
+  z.frei=2;assert.deepEqual([WELT.sichtbar(z,R.b.orte[2]),WELT.sichtbar(z,R.b.orte[4]),WELT.eintritt(z,R)],[true,true,'hans']);
+  assert.equal(WELT.sichtbar(Object.assign(WELT.klon(z),{frei:1}),R.b.orte[1]),true,'Orte ohne akt bleiben');
+});
+
+test('massstabBei (B19): ohne tiefe der Maßstab des Raums (Standard 1); mit tiefe linear zwischen unten und oben, außerhalb des Gangs begrenzt',()=>{
+  const R=welt();R.a.massstab=1.2;
+  assert.equal(WELT.massstabBei(R,'a',50),1.2);delete R.a.massstab;assert.equal(WELT.massstabBei(R,'a',50),1);
+  R.a.massstab=1.2;R.a.tiefe={gang:[[50,90],[50,70]],yUnten:90,massUnten:1.2,yOben:70,massOben:0.6};
+  assert.equal(WELT.massstabBei(R,'a',90),1.2);assert.equal(WELT.massstabBei(R,'a',70),0.6);
+  assert.ok(Math.abs(WELT.massstabBei(R,'a',80)-0.9)<1e-9);
+  assert.equal(WELT.massstabBei(R,'a',99),1.2);assert.equal(WELT.massstabBei(R,'a',10),0.6);
 });
