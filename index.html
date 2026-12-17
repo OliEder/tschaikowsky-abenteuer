@@ -6,6 +6,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="stand" content="17.12.2026">
 <meta name="theme-color" content="#101a3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nussknacker">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
 <link rel="apple-touch-icon" href="img/icon/icon-180.png">
@@ -15,6 +17,8 @@
 <style>
 :root{--bg:#101a3a;--bg2:#1b2a5c;--card:#22346e;--ink:#f4f1e8;--soft:#b9c3e6;--gold:#f2c14e;--ok:#4cc38a;--bad:#ef6f6f;--acc:#7fb5ff}
 *{box-sizing:border-box}
+/* kein Zoom beim Doppeltipp im mobilen Browser (zwei Finger zum Vergrößern bleiben erlaubt) */
+html{touch-action:manipulation}
 html,body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#2a3f8f,var(--bg) 60%) fixed;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:18px;line-height:1.45}
 .wrap{max-width:560px;margin:0 auto;padding:12px 14px 60px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0 10px}

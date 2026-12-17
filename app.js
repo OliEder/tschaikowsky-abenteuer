@@ -144,7 +144,11 @@ function hudWire(){
   document.body.classList.add('playing');muteBtn();
   $('#sbk').onclick=()=>draw();$('#pz').onclick=()=>talk&&talk.toggle();
   $('#rp').onclick=()=>{if(talk)talk.replay();else if(voText)speak(voText)};
-  const f=$('#fs');if(f)f.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}}
+  /* Vollbild: mit dem Präfix älterer Safari-Fassungen (iPad); wo der Browser kein Vollbild kennt (iPhone), ist der Knopf nicht zu sehen, dort geht es nur über „Zum Home-Bildschirm“ */
+  const f=$('#fs');if(f){const el=document.documentElement,an=el.requestFullscreen||el.webkitRequestFullscreen,aus=document.exitFullscreen||document.webkitExitFullscreen;
+    if(!an)f.hidden=true;
+    else f.onclick=()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)aus.call(document);
+      else Promise.resolve(an.call(el)).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}}}
 function startChapter(i){
   leave();ch=i;si=0;const c=CH[i];
   setHTML(app(),`<div class="play" data-mode="task">${hud(`${chName(i)}: ${esc(c.t)}`)}<div class="prog" id="cp"><i></i></div><div class="world"><div id="stage">${sceneSvg(c)}</div><div id="cast" aria-hidden="true"></div><div id="p" aria-live="polite"></div></div></div>`);
@@ -430,6 +434,7 @@ function sheets(){
 const SRC=[['Klexikon: Peter Tschaikowski','https://klexikon.zum.de/wiki/Peter_Tschaikowski'],['Klexikon: Ballett','https://klexikon.zum.de/wiki/Ballett'],['Klexikon: Orchester','https://klexikon.zum.de/wiki/Orchester'],['Klexikon: Streichinstrument','https://klexikon.zum.de/wiki/Streichinstrument'],['Bachtrack: Der Nussknacker','https://bachtrack.com/de_DE/nutcracker-christmas-tchaikovsky-december-2014'],['WILL Clef Notes: The Nutcracker (englisch)','https://will.illinois.edu/clefnotes/entry/how-the-nutcracker-became-a-holiday-tradition'],['EBSCO: First Performance (englisch)','https://ebsco.com/research-starters/history/first-performance-tchaikovskys-nutcracker']];
 function info(){
   setHTML(app(),`<div class="card" id="neu"><b>Was ist neu?</b>${neuAlle()}</div><div class="card"><p>Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.</p><p>Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte und Instrumente sind recherchiert.</p>
+  <p><b>Vollbild:</b> Im Spiel gibt es in der Leiste oben einen Knopf für das Vollbild. Auf dem iPhone kann der Browser kein Vollbild: Tippe dort auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Von dort startet das Spiel wie eine App, ohne Adressleiste.</p>
   <p><b>Musik:</b> Nussknacker-Ausschnitte aus einer gemeinfreien Aufnahme (National Symphony Orchestra of London, Dirigent Stanford Robinson, Decca), von Wikimedia Commons.</p>
   <p><b>Musik im neuen Abenteuer:</b> selbst aus den Noten gerendert (eigene Abschrift nach der Erstausgabe), mit frei lizenzierten Einzeltönen (siehe Liste unten).</p>
   <p><b>Instrumente:</b> Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzeltöne aus VSCO 2 Community Edition (CC0).</p>

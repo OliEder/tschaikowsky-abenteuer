@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 4b8eb83 vom 2026-12-17
+Stand der Daten: Commit c3860da vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -2446,7 +2446,7 @@ _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
   - Karte 3: Der Arabische Tanz → „Arabien“. `t_arabisch`
   - Karte 4: Der Spanische Tanz → „Spanien“. `t_spanisch`
 - Bei einer falschen Zuordnung:
-  - `BAL-tafel-04` **Iwanow:** Hm, denk an die Orte: Der Tee kam aus China, der Kaffee aus Arabien, die Schokolade aus Spanien. _(falsch)_
+  - `BAL-tafel-04` **Iwanow:** Hm, denk an die Orte: Der Tee kam aus China, der Kaffee aus Arabien, und zur Schokolade gehört der Spanische Tanz. _(falsch)_
   - `BAL-tafel-05` **Iwanow:** Und der Trepak ist ein russischer Tanz. _(falsch)_
 - **Gelöst:**
   - `BAL-tafel-06` **Iwanow:** Alles am richtigen Platz! Und schau: Hinter der Tafel steckt ein Notenstück.
@@ -2460,7 +2460,7 @@ _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `BAL-tafel-10` **Pip:** An der Wand hängt Iwanows Tafel. _(Stufe 1)_
   - `BAL-tafel-11` **Pip:** Zu jedem Tanz gehört ein Land. Hast du schon alle vier Tänze gehört? _(Stufe 2)_
-  - `BAL-tafel-12` **Pip:** Der Tee kam aus China, der Kaffee aus Arabien, die Schokolade aus Spanien, und der Trepak ist russisch. _(Stufe 3)_
+  - `BAL-tafel-12` **Pip:** Der Tee kam aus China, der Kaffee aus Arabien, zur Schokolade gehört der Spanische Tanz, und der Trepak ist russisch. _(Stufe 3)_
 
 <a id="ort-ballettsaal-warja"></a>
 #### Warja · Gespräch
@@ -6239,6 +6239,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 4b8eb83 vom 2026-12-17
+Stand der Daten: Commit c3860da vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
