@@ -1,5 +1,5 @@
 {
- "version": "646372bfc06c",
+ "version": "fd89113074b2",
  "grund": [
   "index.html",
   "app.js",
@@ -589,6 +589,14 @@
   "img/szenen/kaffeehaus.jpg",
   "img/szenen/kulissenlager-koenig.jpg",
   "img/szenen/kulissenlager.jpg",
+  "img/szenen/loge-buehne/arabisch.webp",
+  "img/szenen/loge-buehne/chinesisch.webp",
+  "img/szenen/loge-buehne/marsch.webp",
+  "img/szenen/loge-buehne/ouverture.webp",
+  "img/szenen/loge-buehne/rohrfloeten.webp",
+  "img/szenen/loge-buehne/trepak.webp",
+  "img/szenen/loge-buehne/walzer.webp",
+  "img/szenen/loge-buehne/zuckerfee.webp",
   "img/szenen/loge.jpg",
   "img/szenen/markt-ohne-orgel.jpg",
   "img/szenen/markt-schaut.jpg",
@@ -611,7 +619,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 41535142,
+  "grund": 41889954,
   "musik": 0
  }
 }
