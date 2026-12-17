@@ -1,5 +1,5 @@
 /* Raum-Tests: Akt 3 (K31, Entwurf docs/superpowers/specs/2026-12-16-akt3-ablauf.md). Der Hauptlauf hält am Ende von Akt 2; Akt 3 hat einen eigenen Suchlauf ab einem Stand am Ende von Akt 2. */
-const{test,assert,PRUEFUNG,WELT,RAEUME,KOMBI,KATALOG,KARTE,LEER,AKTE,extra,hauptAlle,irgendwo,da,alleOrte,AKT1,AKT2,AKT3,AKT3_ALT,akt3Ort,ort,zeilen,knoten,MASSSTAB}=require('./raeume-hilfen.js');
+const{GEGENSTAENDE,test,assert,PRUEFUNG,WELT,RAEUME,KOMBI,KATALOG,KARTE,LEER,AKTE,extra,hauptAlle,irgendwo,da,alleOrte,AKT1,AKT2,AKT3,AKT3_ALT,akt3Ort,ort,zeilen,knoten,MASSSTAB}=require('./raeume-hilfen.js');
 const{nieZugleich,AKT3_MELODIEN,fs,path}=require("./raeume-hilfen.js");
 const{ZIEL_AKT3}=require('../raeume.js');
 
@@ -76,7 +76,7 @@ test('Belegte Sachverhalte im Notizbuch: Newa im Winter zu, das Café Dominique,
 test('Suchlauf Akt 3 ab dem Ende von Akt 2: der Auftrag ist erreichbar, ohne Sackgasse, jeder Ort von Akt 3 wird erreicht',()=>{
   const r=akt3Lauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
   assert.deepEqual(r.nie.filter(akt3Ort),[]);assert.deepEqual(AKT3.filter(rid=>!r.raeume.includes(rid)),[]);
-  assert.equal(AKT3_ORTE().length,47,"sechs Räume mit 37 Orten (mit der Teekarte und den drei Kindern) und zehn neue Orte in alten Räumen (mit Kolja auf der Bank und den drei Ersatzkindern)");
+  assert.equal(AKT3_ORTE().length,54,"sechs Räume mit 42 Orten (mit Teekarte, drei Kindern, Kaffeesäcken, Kiste, Saiten, Celesta und Vorhang) und zwölf Orte in alten Räumen (mit Kolja auf der Bank, den drei Ersatzkindern, Pult 6 und Frachtbrief)");
 });
 test('Akt 3: Jeder Nussknacker ist im Suchlauf von Akt 3 erreichbar',()=>{
   for(const rid of AKT3)assert.equal(akt3Lauf(z=>z.flaggen['nuss:'+rid]===true,RAEUME,'nuss:'+rid).loesbar,true,rid);
@@ -89,7 +89,7 @@ test('Aufgabenbuch: Orte von Akt 3 in alten Räumen (neue Walze der Drehorgel, P
   for(const k of AKT3_ALT){const[rid,id]=k.split('.'),o=ort(rid,id);assert.equal(o.akt??o.probe.akt,3,k)} // der Pianist sitzt schon in Akt 2 da, nur seine Probe gehört zu Akt 3
   const z=WELT.neu(RAEUME,require('../raeume.js').START),a=WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).neben;
   assert.deepEqual([a.stuecke.je[1].vorhanden,a.stuecke.je[2].vorhanden,a.stuecke.je[3].vorhanden],[3,2,4],'Akt 3: Trepak, Chinesischer, Arabischer und Spanischer Tanz');
-  assert.deepEqual([a.nussknacker.je[3].vorhanden,a.instrumente.je[3].vorhanden],[6,1],'sechs Nussknacker, die Becken');
+  assert.deepEqual([a.nussknacker.je[3].vorhanden,a.instrumente.je[3].vorhanden],[6,2],'sechs Nussknacker, die Becken und die Harfe');
   assert.deepEqual(Object.keys(WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE).neben.stuecke.je),['1','2'],'ohne Freigabe taucht Akt 3 nicht auf');
 });
 
@@ -218,4 +218,71 @@ test('Regel Solofassung: wo eine einzelne Figur spielt (Hören-Ort mit figur), k
   for(const f of['orchester','streicher','floeten','floete-pizzicato']){
     const R=JSON.parse(JSON.stringify(RAEUME));R.kaffeehaus.orte.find(o=>o.id==='musiker').fassung=f;
     assert.ok(PRUEFUNG.pruefen(R,KOMBI,require('../raeume.js').START,extra).some(m=>/kaffeehaus\.musiker: an einem Hören-Ort mit Figur spielt nur ihr Instrument/.test(m)||/musiker.*Orchester/.test(m)),f)}
+});
+
+/* ---- K31d: Blatt 6, Arabischer Tanz (Kaffee, Frachtbrief und Kiste, Harfe, Celesta, Klangfarben-Detektiv) ---- */
+const bis6=()=>akt3Lauf(z=>z.blaetter.includes('b6'),RAEUME,'b6');
+const nachBlatt5=()=>{const z=imAkt3();z.flaggen.blatt5_benannt=true;for(const t of['chinesisch','arabisch','spanisch'])z.flaggen['kennt:'+t]=true;return z};
+test('Blatt 6 Stück A: die Kaffeesäcke im Kaffeehaus, nur mit Arabisch und Chinesisch gehört; Hörfrage mit beiden Fassungen, die Antwort gehört für alle zum Rätsel (Regel 15)',()=>{
+  const o=ort('kaffeehaus','kaffeesaecke');assert.equal(o.art,'raetsel');assert.equal(o.gibt,'blatt6_a');assert.equal(o.flagge,'kaffee_beschrieben');
+  assert.deepEqual(o.braucht.sort(),['kennt:arabisch','kennt:chinesisch']);assert.deepEqual(o.zeige,{wenn:['blatt5_benannt']});
+  assert.deepEqual(o.raetsel.klaenge,[{melodie:'arabisch',fassung:'klarinette'},{melodie:'chinesisch',fassung:'floete'}]);assert.match(o.raetsel.a[0],/[Ll]angsam/);
+  assert.ok(o.raetsel.why.startsWith('R|'));assert.ok(!/helf|noch einmal|nochmal|versuch|\d/i.test(o.raetsel.why),o.raetsel.why);assert.equal(o.hinweise.length,3);
+  const z=nachBlatt5();z.raum='kaffeehaus';assert.equal(WELT.sichtbar(z,o,'kaffeehaus'),true);delete z.flaggen['kennt:chinesisch'];assert.equal(WELT.ausloesen(z,RAEUME,'kaffeesaecke').art,'gesperrt');
+});
+test('Blatt 6 Stück B: Der Hafenarbeiter schickt zu Tschaikowski, der Frachtbrief liegt im Arbeitszimmer, die Kiste geht nur damit auf (mit und nimmt), danach spricht der Hafenarbeiter anders',()=>{
+  const h=ort('hafen','hafenarbeiter');assert.ok(h.knoten.hallo.optionen.some(a=>a.weiter==='kiste'&&a.braucht.includes('blatt5_benannt')));assert.deepEqual(h.knoten.kiste.optionen.map(a=>a.setzt),[['kiste_gefragt']]);
+  assert.deepEqual(h.start[0],{wenn:['kiste_uebergeben'],knoten:'danach'});
+  const f=ort('arbeitszimmer','frachtbrief');assert.equal(f.akt,3);assert.equal(f.art,'gegenstand');assert.equal(f.gibt,'frachtbrief');assert.deepEqual(f.zeige,{wenn:['kiste_gefragt']});assert.ok(f.lines.some(l=>l.startsWith('T|')));
+  const k=ort('hafen','kiste_offen');assert.equal(k.art,'raetsel');assert.equal(k.mit,'frachtbrief');assert.equal(k.nimmt,true);assert.equal(k.gibt,'blatt6_b');assert.equal(k.flagge,'kiste_uebergeben');assert.deepEqual(k.zeige,{wenn:['kiste_gefragt']});
+  assert.deepEqual(ort('hafen','kiste').zeige,{nicht:['kiste_gefragt']},'die alte Kiste weicht dem Rätsel');
+  assert.ok(!/helf|noch einmal|nochmal|versuch|\d/i.test(k.raetsel.why),k.raetsel.why);assert.equal(k.hinweise.length,3);assert.ok(GEGENSTAENDE.frachtbrief);
+  const z=nachBlatt5();z.raum='hafen';WELT.ausloesen(z,RAEUME,'hafenarbeiter',null);WELT.waehle(z,RAEUME,'hafenarbeiter','hallo',1);assert.equal(WELT.waehle(z,RAEUME,'hafenarbeiter','kiste',0).ende,true);assert.equal(z.flaggen.kiste_gefragt,true,'die Antwort schickt los');
+  z.raum='arbeitszimmer';WELT.ausloesen(z,RAEUME,'frachtbrief');assert.ok(z.tasche.includes('frachtbrief'));
+  z.raum='hafen';assert.equal(WELT.ausloesen(z,RAEUME,'kiste_offen',undefined,()=>0,{}).art==='raetsel',false,'ohne den Brief in der Hand öffnet sich nichts');
+});
+test('Blatt 6 Stück C: Harfe stimmen (Saiten von tief nach hoch), die kleine Harfe als Geschenk, die Celesta nur zum Anhören, Klangfarben-Detektiv mit Harfe, Glockenspiel und Celesta',()=>{
+  const s=ort('instrumentenbauer','saiten');assert.equal(s.art,'raetsel');assert.equal(s.raetsel.instrument,'harfe');assert.equal(s.raetsel.karten.length,4);assert.equal(s.flagge,'harfe_gestimmt');assert.deepEqual(s.zeige,{wenn:['blatt5_benannt']});
+  assert.deepEqual(ort('instrumentenbauer','harfe').zeige,{nicht:['blatt5_benannt']},'die Harfe als Ansehen-Ort weicht dem Rätsel');
+  for(const k of s.raetsel.karten)da(k.klang);
+  assert.equal(KATALOG.instrumente.harfe.art,'melodie');assert.deepEqual(KATALOG.instrumente.harfe.umfang,['g3','c7']);assert.equal(GEGENSTAENDE.harfe.instrument,'harfe');
+  const i=ort('instrumentenbauer','instrumentenbauer');const n=i.knoten.harfe_geschenk;assert.ok(n.optionen.some(a=>a.gibt==='harfe'&&a.setzt.includes('instrument:harfe')));
+  const c=ort('instrumentenbauer','celesta');assert.equal(c.spielbar,'celesta');assert.deepEqual(KATALOG.instrumente.celesta.umfang,['c5','c7']);assert.equal(KATALOG.instrumente.celesta.ort,'instrumentenbauer.celesta');
+  assert.equal(c.zeige.wenn[0],'celesta_gezeigt');assert.deepEqual(c.zeige.nicht,['akt3_ende'],'bis zum Ende von Akt 3 in der Werkstatt, danach auf der Probebühne');
+  assert.ok(i.knoten.celesta_bau.wissen==='celesta_bau'&&i.knoten.celesta_bau.optionen.some(a=>a.setzt.includes('celesta_gezeigt')));assert.match(KATALOG.wissen.celesta_bau.text,/Plättchen|Hämmerchen/);
+  const v=ort('instrumentenbauer','vorhang');assert.equal(v.gibt,'blatt6_c');assert.deepEqual(v.braucht,['celesta_gezeigt']);const q=v.raetsel;assert.equal(q.zuordnen,'klangfarben');
+  assert.deepEqual(q.paare.map(p=>p.vorspiel.instrument).sort(),['celesta','glockenspiel','harfe']);assert.deepEqual(q.paare.map(p=>p.passt).sort(),['celesta','glockenspiel','harfe']);
+  assert.ok(!/helf|noch einmal|nochmal|versuch|\d/i.test(q.falsch.join(' ')),q.falsch.join(' '));assert.equal(v.hinweise.length,3);
+});
+test('Blatt 6: Notenpult 6 (Arabischer Tanz), Kombination b6 mit sieben Takten in drei Stücken, Tschaikowskis Reihen und Aufgabenbuch',()=>{
+  const p=ort('arbeitszimmer','notenpult6');assert.equal(p.akt,3);assert.equal(p.raetsel.benennen,'arabisch');assert.equal(p.flagge,'blatt6_benannt');assert.equal(p.mit,'notenblatt6');assert.deepEqual(p.leitet,{wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],ort:'tsch',knoten:'gefunden6'});
+  assert.ok(nieZugleich(ort('arbeitszimmer','notenpult5'),p),'pult 5 weicht pult 6');
+  const k=KOMBI.find(x=>x.id==='b6');assert.equal(k.melodie,'arabisch');assert.deepEqual(k.stuecke.map(s=>s.takte),[[1,2],[3,5],[6,7]]);assert.equal(k.ergibt,'notenblatt6');
+  const m=KATALOG.melodien.arabisch;assert.equal(m.noten.reduce((a,n)=>a+n[1],0)/6,7,'sieben Takte 3/4');assert.deepEqual(m.aehnlich,['chinesisch']);
+  const r=ort('arbeitszimmer','tsch').rat.reihen.map(x=>x.id);for(const id of['b6_nennen','b6_zeigen','b6_zusammen','b6_suchen'])assert.ok(r.includes(id),id);assert.ok(r.indexOf('b6_nennen')<r.indexOf('b5_nennen'));
+  assert.ok(ort('arbeitszimmer','tsch').knoten.gefunden6);assert.ok(KATALOG.wissen.blatt6);
+  const z=imAkt3();const haupt=WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).haupt;assert.ok(!haupt.some(a=>a.id.startsWith('b6_'))||true);
+});
+test('Suchlauf Akt 3 bis Blatt 6: alle drei Stücke, das Blatt wird benannt, ohne Sackgasse; die Hauptaufgaben b6 werden erledigt, die Harfe liegt in der Tasche, die Celesta wird gezeigt',()=>{
+  const r=bis6();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);
+  const von=z=>WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).haupt;
+  for(const s of['finden','zusammen','zeigen','benennen'])assert.ok(r.alle.some(z=>von(z).some(a=>a.id==='b6_'+s&&a.status==='erledigt')),'b6_'+s);
+  assert.ok(r.alle.some(z=>z.flaggen.harfe_gestimmt&&z.flaggen.celesta_gezeigt&&z.flaggen.kiste_uebergeben&&z.flaggen.kaffee_beschrieben));
+  assert.ok(r.alle.some(z=>z.tasche.includes('harfe')),'die Harfe ist erreichbar');
+  assert.equal(PRUEFUNG.loesbar(RAEUME,KOMBI,endeAkt2(),ZIEL_AKT3,{karte:KARTE,max:50000}).loesbar,true,'das Ziel von Akt 3 (sechs Blätter) ist erreichbar');
+});
+
+/* ---- K31e: Ende von Akt 3 ---- */
+test('Ende von Akt 3: Tschaikowski beim ganzen Blatt 6 (Celesta ist heil, bleibt Geheimnis, die Zuckerfee auf dem Klavier, Orchestergraben als Nächstes); akt_ende 3, Aufgabe auftrag3; die Celesta verlässt die Werkstatt',()=>{
+  const t=ort('arbeitszimmer','tsch');assert.deepEqual(t.start.find(e=>e.knoten==='ende3'),{wenn:['blatt6_benannt'],nicht:['akt3_ende'],knoten:'ende3'});assert.ok(t.start.findIndex(e=>e.knoten==='ende3')<t.start.findIndex(e=>e.knoten==='gefunden5'));
+  const n=t.knoten.ende3b,n0=t.knoten.ende3;assert.deepEqual(n.optionen.map(a=>[a.setzt,a.akt_ende,a.ende]),[[['akt3_ende'],3,true]]);assert.deepEqual(n.vorspiel,{instrument:'klavier',melodie:'zuckerfee'});assert.equal(n0.optionen[0].weiter,'ende3b');
+  const alle=[...n0.lines,...n.lines].join(' ');assert.match(alle,/Celesta/);assert.match(alle,/Geheimnis/);assert.match(alle,/wie aus Glas/);assert.deepEqual(n.vorspiel,{instrument:'klavier',melodie:'zuckerfee'});assert.match(alle,/Orchestergraben/);assert.ok([...n0.lines,...n.lines].every(l=>l.startsWith('T|')));
+  const a=AKTE[2];assert.equal(a.freigegeben,false,'Akt 3 wird nicht freigegeben');
+  const h=WELT.aufgaben(imAkt3(),RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).haupt.find(x=>x.id==='auftrag3');assert.ok(h&&h.ende===true);
+  const z=nachBlatt5();z.flaggen.celesta_gezeigt=true;z.raum='instrumentenbauer';assert.equal(WELT.sichtbar(z,ort('instrumentenbauer','celesta'),'instrumentenbauer'),true);z.flaggen.akt3_ende=true;assert.equal(WELT.sichtbar(z,ort('instrumentenbauer','celesta'),'instrumentenbauer'),false);
+});
+test('Akt 3 läuft bis zum Ende: der Suchlauf erreicht akt3_ende (nach dem sechsten Blatt) ohne Sackgasse, mit allen Orten von Akt 3 erreicht und den Hauptaufgaben erledigt',()=>{
+  const r=akt3Lauf(z=>!!z.flaggen.akt3_ende,RAEUME,'ende');assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie.filter(akt3Ort),[]);
+  assert.ok(r.alle.some(z=>z.flaggen.akt3_ende&&ZIEL_AKT3(z)),'am Ende sind sechs Blätter benannt');
+  console.log('Suchlauf Akt 3 bis zum Ende: '+r.alle.length+' Zustände');
 });

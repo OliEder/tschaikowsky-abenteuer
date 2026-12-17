@@ -335,7 +335,7 @@ test('B1 im Suchlauf: kein Instrument zählt zum Zustandsschlüssel; der Kontrab
 });
 test('B1 in den Daten: jedes Instrument, das das Kind bekommt, ist ein Gegenstand der Tasche (klein) oder hat einen Spielort (groß)',()=>{
   const I=KATALOG.instrumente,klein=Object.keys(GEGENSTAENDE).filter(g=>GEGENSTAENDE[g].instrument);
-  assert.deepEqual(klein.sort(),['becken','floete','glockenspiel','kleinetrommel','tamburin','triangel']);
+  assert.deepEqual(klein.sort(),['becken','floete','glockenspiel','harfe','kleinetrommel','tamburin','triangel']);
   for(const g of klein){assert.equal(GEGENSTAENDE[g].instrument,g);assert.ok(I[g]&&!I[g].gross&&!I[g].ort,g)}
   assert.deepEqual(Object.keys(I).filter(i=>I[i].gross),['kontrabass']);
 });

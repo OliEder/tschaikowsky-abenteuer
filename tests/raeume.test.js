@@ -344,7 +344,7 @@ test('Jeder Nussknacker ist im Suchlauf erreichbar und nichts hängt von ihm ab 
 });
 
 test('Katalog: Instrumente mit Bild, die Tipps verraten keine Lösung, das Wissen der Verstecke ist belegt (Zusatz oder Tipp)',()=>{
-  assert.deepEqual(Object.keys(KATALOG.instrumente),['triangel','tamburin','kleinetrommel','becken','glockenspiel','kontrabass','floete','klavier']);
+  assert.deepEqual(Object.keys(KATALOG.instrumente),['triangel','tamburin','kleinetrommel','becken','glockenspiel','kontrabass','floete','harfe','celesta','klavier']);
   for(const i of Object.values(KATALOG.instrumente))if(!i.ort)da(i.bild);
   for(const[,o]of alleOrte().filter(([,o])=>o.art==='versteck')){
     const l=o.lohn;

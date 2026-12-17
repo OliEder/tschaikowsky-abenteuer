@@ -128,6 +128,10 @@ const RAEUME={
       passend zum Stand; die erste passende Reihe zählt. Für spätere Blätter kommen Reihen dazu. */
    {id:'tsch',art:'gespraech',x:68,y:86,cap:'Tschaikowski',figur:'tsch',
     rat:{ab:3,reihen:[ // das jüngste Blatt zuerst: seine Reihen gelten erst nach dem vorigen
+     {id:'b6_nennen',wenn:['tsch_blatt6','kennt:arabisch'],nicht:['blatt6_benannt'],hinweise:['T|Mein sechstes Blatt … ist die Melodie nicht langsam und geheimnisvoll, fast wie ein Schlaflied?','T|Diese Melodie hast du im Kaffeehaus gehört. Sag mir am Pult, wie sie heißt!']},
+     {id:'b6_zeigen',wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],hinweise:['T|Schon wieder ein ganzes Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
+     {id:'b6_zusammen',hat:['blatt6_a','blatt6_b','blatt6_c'],nicht:['blatt6_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
+     {id:'b6_suchen',wenn:['blatt5_benannt'],nicht:['blatt6_ganz'],hinweise:['T|Das sechste Blatt? Im Kaffeehaus, im Hafen und beim Instrumentenbauer liegt bestimmt noch etwas.','T|Meine Kiste aus Paris wartet im Hafen. Frag den Hafenarbeiter danach!']},
      {id:'b5_nennen',wenn:['tsch_blatt5','kennt:chinesisch'],nicht:['blatt5_benannt'],hinweise:['T|Mein fünftes Blatt … klingt es nicht hoch und hüpfend, und unten tupft immer dasselbe Muster?','T|Diese Melodie hast du in der Stadt gehört. Sag mir am Pult, wie sie heißt!']},
      {id:'b5_zeigen',wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],hinweise:['T|Hast du etwa schon wieder ein ganzes Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
      {id:'b5_zusammen',hat:['blatt5_a','blatt5_b','blatt5_c'],nicht:['blatt5_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
@@ -153,7 +157,7 @@ const RAEUME={
      {id:'stueck_a',hat:['blatt_a'],ohne:['blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein? Papier fliegt ja nicht weit.','T|Im Büro nebenan liegt so viel Papier herum. Hast du dort schon überall nachgesehen?']},
      {id:'stueck_b',hat:['blatt_b'],ohne:['blatt_a'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein?','T|Ich war zuletzt auf dem Weihnachtsmarkt. Vielleicht liegt dort noch etwas?']},
      {id:'kein',ohne:['blatt_a','blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Meine Notenblätter, meine Notenblätter … Wo hatte ich sie nur zuletzt?','T|Auf dem Weihnachtsmarkt! Da war ich zuletzt. Such dort einmal ganz genau.']}]},
-    start:[{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['blatt4_benannt'],nicht:['akt2_ende'],knoten:'ende2'},{wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],knoten:'gefunden3'},{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],knoten:'gefunden4'},{wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],knoten:'gefunden5'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
+    start:[{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['blatt4_benannt'],nicht:['akt2_ende'],knoten:'ende2'},{wenn:['blatt6_benannt'],nicht:['akt3_ende'],knoten:'ende3'},{wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],knoten:'gefunden3'},{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],knoten:'gefunden4'},{wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],knoten:'gefunden5'},{wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],knoten:'gefunden6'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien); er ist die Anlaufstelle für jeden Fund
      hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?'],optionen:[
        {text:'Ich habe etwas gefunden!',nicht:['blatt2_benannt'],setzt:['t_gruss'],weiter:'fund'}, // Anlaufstelle: ein ganzes Blatt oder ein Stück (Zwischenknoten fund, höchstens vier Antworten)
@@ -180,6 +184,14 @@ const RAEUME={
      ende2:{lines:['T|Vier Blätter liegen auf meinem Pult, die Hälfte ist geschafft! Jetzt kannst du Musik beschreiben, und du kennst die ganze Geschichte.','T|Im Ballettsaal proben schon die Tänze aus dem Reich der Süßigkeiten. Und im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet!'],wissen:'akt2',
        verweis:['T|Was wir in diesem Akt geschafft haben, steht in deinem Notizbuch.'],optionen:[ // Ende von Akt 2
        {text:'Auf in den Ballettsaal!',setzt:['akt2_ende'],akt_ende:2,ende:true}]},
+     /* K31e: Ende von Akt 3 (wie ende2): Die Celesta ist heil und bleibt Tschaikowskis Geheimnis; die Antwort meldet akt_ende 3 (die Ansicht prüft die Freigabe vorher) */
+     ende3:{lines:['T|Sechs Blätter liegen auf meinem Pult! Und die Celesta ist heil angekommen, niemand hat sie vor mir benutzt.','T|Sie steht jetzt auf der Probebühne und bleibt bis zur Aufführung unser Geheimnis.'],optionen:[
+       {text:'Wie klingt sie denn?',weiter:'ende3b'}]},
+     ende3b:{lines:['T|Hör einmal, so ähnlich klingt der Tanz der Fee im Reich der Süßigkeiten, nur wie aus Glas.','T|Als Nächstes probt das Orchester im Orchestergraben. Komm mit!'],vorspiel:{instrument:'klavier',melodie:'zuckerfee'},wissen:'akt3',
+       verweis:['T|Alles, was wir in diesem Akt entdeckt haben, steht in deinem Notizbuch.'],optionen:[
+       {text:'Auf zum Orchestergraben!',setzt:['akt3_ende'],akt_ende:3,ende:true}]},
+     gefunden6:{lines:['T|Das sechste Blatt! Jetzt fehlen nur noch zwei.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
+       {text:'Gern!',setzt:['tsch_blatt6'],ende:true}]},
      gefunden5:{lines:['T|Das fünfte Blatt! Ein Tanz aus dem Reich der Süßigkeiten, jetzt fehlt nur noch ein Blatt, bevor es richtig losgeht.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
        {text:'Gern!',setzt:['tsch_blatt5'],ende:true}]},
      gefunden4:{lines:['T|Das vierte Blatt! Jetzt fehlen nur noch vier.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
@@ -293,7 +305,7 @@ const RAEUME={
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
     nach:['T|Richtig, der Tanz der Rohrflöten! Drei Flöten spielen die Melodie, hell und hüpfend.','T|Wenn du eine Flöte hast, nimm sie aus der Tasche und spiel es nach! Das vierte Blatt liegt auf dem Pult.'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der probt.','P|Denk an die Flöten im Orchestergnsaal. Wie hat der Dirigent das Stück genannt?']},
-   {id:'notenpult5',akt:3,art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt','blatt4_benannt','auftrag3']},braucht:['tsch_blatt5'],mit:'notenblatt5',nimmt:true,blatt:'b5',flagge:'blatt5_benannt',
+   {id:'notenpult5',akt:3,art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt','blatt4_benannt','auftrag3'],nicht:['blatt5_benannt']},braucht:['tsch_blatt5'],mit:'notenblatt5',nimmt:true,blatt:'b5',flagge:'blatt5_benannt',
     leitet:{wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],ort:'tsch',knoten:'gefunden5'},
     sperrgrund:'E|Auf dem Pult liegen schon vier Blätter. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
     raetsel:{benennen:'chinesisch',nachhoeren:true,wissen:'blatt5',
@@ -308,6 +320,24 @@ const RAEUME={
     nach:['T|Richtig, der Chinesische Tanz! Die Flöten spielen hoch und hüpfend, darunter tupfen die Fagotte immer dasselbe Muster.','T|Im Ballett steht er für den Tee. Das fünfte Blatt liegt auf dem Pult.'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der Tee ausschenkt.','P|Denk an die Spieluhr in der Teestube. Wie hat die Teedame das Stück genannt?']},
    /* Stück B von Blatt 2: Tschaikowskis Fotoalbum auf dem Klavier, Bilder seines Lebens ordnen (braucht sein Gespräch über den Lebenslauf) */
+   {id:'notenpult6',akt:3,art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt','blatt4_benannt','auftrag3','blatt5_benannt']},braucht:['tsch_blatt6'],mit:'notenblatt6',nimmt:true,blatt:'b6',flagge:'blatt6_benannt',
+    leitet:{wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],ort:'tsch',knoten:'gefunden6'},
+    sperrgrund:'E|Auf dem Pult liegen schon fünf Blätter. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
+    raetsel:{benennen:'arabisch',nachhoeren:true,wissen:'blatt6',
+     summen:['T|Summ erst einmal, was auf diesem Blatt steht.'],
+     vorspielen:['T|Und jetzt spiele ich es dir vor. Hör gut zu!'],
+     frage:['T|Diese Melodie ist langsam und geheimnisvoll, fast wie ein Schlaflied. Wie heißt das Stück?'],
+     nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
+     spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich noch einmal dort um, wo der Kaffee herkommt.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
+     vergleich:{chinesisch:['T|So klingt der Chinesische Tanz: hoch und hüpfend. Mein Blatt ist langsamer und dunkler. Hör noch einmal!'],
+      walzer:['T|So klingt der Blumenwalzer: eins, zwei, drei, schwingend und weit. Mein Blatt klingt leiser und geheimnisvoller. Hör noch einmal!']},
+     falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
+    nach:['T|Richtig, der Arabische Tanz! Die Streicher spielen gedämpft, und darüber seufzen die Holzbläser.','T|Im Ballett steht er für den Kaffee. Das sechste Blatt liegt auf dem Pult.'],
+    hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der Kaffee ausschenkt.','P|Denk an den Musiker im Kaffeehaus. Wie hat der Wirt das Stück genannt?']},
+   /* K31d, Stück B von Blatt 6: Tschaikowskis Frachtbrief für die Kiste aus Paris; er liegt erst da, wenn der Hafenarbeiter nach ihm gefragt hat (kiste_gefragt) */
+   {id:'frachtbrief',akt:3,art:'gegenstand',x:90,y:66,cap:'Frachtbrief',zeige:{wenn:['kiste_gefragt']},gibt:'frachtbrief',flagge:'frachtbrief_da',
+    lines:['E|Auf dem Schreibtisch liegt ein Zettel mit Stempel und Unterschrift: der Frachtbrief für die Kiste aus Paris.','T|Ach, du holst meine Kiste? Hier ist der Frachtbrief, ich habe ihn schon unterschrieben. Aber verrate niemandem, was darin ist!'],
+    hinweise:['P|Tschaikowski hat etwas auf den Schreibtisch gelegt.','P|Der Hafenarbeiter hat nach einem Brief verlangt.','P|Nimm den Frachtbrief vom Schreibtisch mit, dann gibt der Hafenarbeiter die Kiste heraus.']},
    {id:'album',art:'raetsel',x:126,y:39,cap:'Fotoalbum',zeige:{wenn:['blatt2_suche']},flaeche:[[120,34,146,42]],braucht:['gelernt:lebenslauf'],gibt:'blatt2_b',
     sperrgrund:'P|Das ist Tschaikowskis Fotoalbum. Frag ihn doch erst, wie er Komponist geworden ist!',
     nachFund:[{hat:['blatt2_a'],ohne:['blatt2_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt2_c'],ohne:['blatt2_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt2_a','blatt2_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
@@ -887,6 +917,16 @@ const RAEUME={
    {id:'musiker',art:'hoeren',melodie:'arabisch',fassung:'klarinette',nennt:true,flagge:'hat_gehoert',x:124,y:93,cap:'Musiker',figur:'musiker',lines:[
      'E|In der Ecke spielt ein alter Musiker auf seiner Klarinette. Die Melodie ist langsam und geheimnisvoll.',
      'R|Das ist der Arabische Tanz aus dem neuen Ballett. Er spielt ihn jeden Abend für meine Gäste.']},
+   /* K31d, Stück A von Blatt 6: Kaffeesäcke; Musik beschreiben und den Arabischen Tanz vom Chinesischen unterscheiden (statt des späteren Vergleichs mit Wörtern eine Hörfrage mit beiden Fassungen) */
+   {id:'kaffeesaecke',art:'raetsel',x:60,y:78,cap:'Kaffeesäcke',flaeche:[[50,70,70,86]],zeige:{wenn:['blatt5_benannt']},braucht:['kennt:arabisch','kennt:chinesisch'],gibt:'blatt6_a',flagge:'kaffee_beschrieben',
+    sperrgrund:'P|Das sind die Kaffeesäcke des Wirts. Hast du den Musiker in der Ecke schon gehört? Und die Spieluhr in der Teestube?',
+    nachFund:[{hat:['blatt6_b'],ohne:['blatt6_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt6_c'],ohne:['blatt6_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt6_b','blatt6_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{choice:'Der Wirt lässt den Musiker und die Spieluhr noch einmal spielen. Wie klingt der Arabische Tanz im Vergleich zum Chinesischen Tanz?',
+     a:['Langsamer, leiser und dunkler, fast wie ein Schlaflied','Schneller, lauter und heller, fast wie ein Marsch','Ganz genauso hoch und hüpfend'],
+     klaenge:[{melodie:'arabisch',fassung:'klarinette'},{melodie:'chinesisch',fassung:'floete'}],
+     why:'R|Der Arabische Tanz wiegt sich langsam und leise, der Chinesische Tanz hüpft hoch und hell.'},
+    nach:['R|Genau, fast wie ein Schlaflied! Und schau: Zwischen den Kaffeesäcken steckt ein Stück Notenpapier.'],
+    hinweise:['P|Im Kaffeehaus stapeln sich Säcke.','P|Der Wirt wüsste gern, wie die Musik des Musikers klingt, im Vergleich zur Spieluhr.','P|Der Arabische Tanz ist langsam, leise und dunkel. Der Chinesische hüpft hoch und hell.']},
    {id:'ofen',art:'ansehen',x:45,y:40,cap:'Kachelofen',flaeche:[[34,20,56,70]],
     reaktionen:[{id:'warm',lines:['E|Der weiße Kachelofen strahlt Wärme in den ganzen Raum.','P|Hier bleibe ich. Mir ist so schön warm!']}],
     sonst:[['E|Im Ofen knistert das Holz.'],['P|Noch fünf Minuten am Ofen, bitte!']]},
@@ -948,11 +988,17 @@ const RAEUME={
    {id:'wegweiser',art:'ausgang',x:34,y:44,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[26,30,42,82],[26,82,42,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
     hinweise:['P|Der Hafen liegt am Rand der Stadt.','P|Der Wegweiser zeigt in die Stadt.','P|Am Wegweiser kannst du den Stadtplan aufschlagen.']},
    {id:'hafenarbeiter',art:'gespraech',x:58,y:92,cap:'Hafenarbeiter',figur:'hafenarbeiter',
-    start:[{knoten:'hallo'}],
+    start:[{wenn:['kiste_uebergeben'],knoten:'danach'},{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['F|Brr! Das da drüben ist das letzte Schiff vor dem Eis. Bald friert die Newa zu.','F|Die Matrosen laden noch schnell aus. Danach liegt das Schiff fest bis zum Frühling.'],wissen:'newa_eis',
        verweis:['F|Das mit dem Eis steht schon in deinem Notizbuch. Schnell, schnell!'],optionen:[
        {text:'Was ist in den Säcken?',weiter:'kakao'},
+       {text:'Wartet hier eine Kiste aus Paris?',braucht:['blatt5_benannt'],nicht:['kiste_gefragt'],weiter:'kiste'},
+       {text:'Auf Wiedersehen!',ende:true}]},
+     /* K31d, Stück B von Blatt 6: Botengang. Die Kiste geht nur gegen Tschaikowskis Frachtbrief heraus; kiste_gefragt setzt erst die letzte Antwort */
+     kiste:{lines:['F|Die Kiste aus Paris? Die steht dort drüben. Ich gebe sie nur gegen einen Frachtbrief heraus, den Herr Tschaikowski selbst unterschrieben hat.','F|Hol ihn bei ihm im Arbeitszimmer im Theater und bring ihn mir.'],optionen:[
+       {text:'Ich hole den Brief!',setzt:['kiste_gefragt'],ende:true}]},
+     danach:{lines:['F|Die Kiste ist beim Instrumentenbauer gut angekommen. Gut, dass der Brief stimmte!','F|Jetzt muss ich schnell weiter, das Schiff liegt bald fest.'],optionen:[
        {text:'Auf Wiedersehen!',ende:true}]},
      kakao:{lines:['F|Kakaobohnen! Daraus macht man Schokolade.','F|Die Bohnen wachsen weit weg in warmen Ländern. Das Schiff kommt über Spanien.'],wissen:'kakao',
        verweis:['F|Kakao für Schokolade, das steht schon in deinem Notizbuch.'],optionen:[
@@ -960,9 +1006,16 @@ const RAEUME={
    {id:'matrose',art:'hoeren',melodie:'spanisch',fassung:'hafen',nennt:true,flagge:'hat_gehoert',x:118,y:92,cap:'Matrose',figur:'matrose',lines:[
      'E|Ein Matrose sitzt auf einem Sack und zupft seine Gitarre, damit ihm warm wird. Dazu klappern Kastagnetten und eine Trompete spielt feurig mit.',
      'M|Das ist der Spanische Tanz! Im Ballett tanzt dazu die Schokolade.']},
-   {id:'kiste',art:'ansehen',x:74,y:70,cap:'Große Kiste',flaeche:[[64,62,84,79]],
+   {id:'kiste',art:'ansehen',x:74,y:70,cap:'Große Kiste',flaeche:[[64,62,84,79]],zeige:{nicht:['kiste_gefragt']},
     reaktionen:[{id:'paris',lines:['E|Eine große Holzkiste mit Seilgriffen. Ein Zettel daran sagt: Paris.','P|Was da wohl drin ist? Sie ist größer als ich!']}],
     sonst:[['E|Die Kiste ist fest verschlossen.'],['P|Ich höre nichts darin. Gar nichts.']]},
+   {id:'kiste_offen',art:'raetsel',x:74,y:70,cap:'Kiste aus Paris',flaeche:[[64,62,84,79]],zeige:{wenn:['kiste_gefragt']},mit:'frachtbrief',nimmt:true,gibt:'blatt6_b',flagge:'kiste_uebergeben',
+    sperrgrund:'P|Der Hafenarbeiter gibt die Kiste nur gegen einen Frachtbrief heraus. Den hat Herr Tschaikowski im Arbeitszimmer.',
+    nachFund:[{hat:['blatt6_a'],ohne:['blatt6_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt6_c'],ohne:['blatt6_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt6_a','blatt6_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{choice:'Der Hafenarbeiter prüft den Frachtbrief und fragt: Woher kommt diese Kiste?',a:['Aus Paris','Aus China','Aus Spanien'],
+     why:'F|Auf dem Zettel an der Kiste steht der Name der Stadt.'},
+    nach:['F|Stimmt, aus Paris! Der Brief ist in Ordnung. Und schau: In den Ritzen der Kiste klemmt ein Stück Notenpapier.','F|Der Schiffsjunge und ich bringen die Kiste gleich zum Instrumentenbauer.'],
+    hinweise:['P|Die große Kiste hat einen Zettel.','P|Der Hafenarbeiter will wissen, woher die Kiste kommt.','P|Lies den Zettel an der Kiste noch einmal. Dort steht die Stadt.']},
    {id:'kakaosaecke',art:'ansehen',x:142,y:80,cap:'Kakaosäcke',flaeche:[[128,72,160,92]],
     reaktionen:[{id:'bohnen',lines:['E|Aus einem offenen Sack schauen braune Bohnen hervor.','P|Die riechen ein bisschen nach Schokolade!']}],
     sonst:[['E|Die Säcke sind schwer und nass vom Schnee.'],['E|Eine Bohne ist herausgekullert.']]},
@@ -993,22 +1046,61 @@ const RAEUME={
   orte:[
    {id:'tuer',art:'ausgang',x:8,y:52,cap:'Hinaus auf die Straße',darstellung:'tuer',fuehrt:'Straße',flaeche:[[0,10,17,95]],ziel:['instrumentenbauer_aussen','tuer']},
    {id:'instrumentenbauer',art:'gespraech',x:138,y:93,cap:'Instrumentenbauer',figur:'instrumentenbauer',
-    start:[{knoten:'hallo'}],
+    start:[{wenn:['harfe_gestimmt'],nicht:['instrument:harfe'],knoten:'harfe_geschenk'},{wenn:['celesta_gezeigt'],knoten:'danach'},{wenn:['kiste_uebergeben','harfe_gestimmt'],nicht:['celesta_gezeigt'],knoten:'celesta'},{knoten:'hallo'}], // das Geschenk (instrument:harfe) lenkt im Suchlauf keinen Zug: sein Knoten führt darum auch zur Celesta und zum übrigen Gespräch
     knoten:{
      hallo:{lines:['C|Guten Tag! Vorsicht, die Harfe ist frisch gestimmt. Fast jedenfalls.','C|Hier baue und repariere ich Instrumente, von der Geige bis zum Klavier.'],optionen:[
        {text:'Was machen Sie gerade?',weiter:'arbeit'},
        {text:'Auf Wiedersehen!',ende:true}]},
+     /* K31d, Stück C von Blatt 6: Harfe stimmen (Rätsel saiten), die kleine Harfe als Geschenk, die Kiste aus Paris und die Celesta; setzt celesta_gezeigt erst die letzte Antwort */
+     harfe_geschenk:{lines:['C|Wunderbar, jetzt klingt die große Harfe wieder rein! Die lange Saite brummt tief, die kurze singt hell.','C|Für dich habe ich eine kleine Harfe. Nimm sie, sie soll bei dir weiterspielen!'],optionen:[
+       {text:'Danke schön!',setzt:['instrument:harfe'],gibt:'harfe',weiter:'harfe2'}]},
+     harfe2:{zeigt:'tasche',lines:['C|Sie steckt jetzt in deiner Tasche. Nimm sie in die Hand, dann kannst du deine Melodien spielen.'],optionen:[
+       {text:'Ist die Kiste aus Paris schon da?',braucht:['kiste_uebergeben'],nicht:['celesta_gezeigt'],weiter:'celesta'},
+       {text:'Toll!',weiter:'hallo'}]},
+     celesta:{lines:['C|Da ist sie, die Kiste aus Paris! Der Schiffsjunge hat sie hergetragen. Ich öffne sie vorsichtig.','C|Eine Celesta! Das ist ein ganz neues Instrument. Es sieht aus wie ein kleines Klavier, aber es klingt wie Glas.'],optionen:[
+       {text:'Wie ist sie gebaut?',weiter:'celesta_bau'}]},
+     celesta_bau:{lines:['C|Hier am Schnittmodell siehst du es: Drückst du eine Taste, schlägt ein Hämmerchen auf ein Klangplättchen aus Stahl. Jedes Plättchen liegt über einem Holzkästchen.','C|Lange Plättchen klingen tiefer, kurze höher, wie bei deinen Klangstäben. Probier sie am Instrument selbst aus!'],wissen:'celesta_bau',
+       verweis:['C|Wie die Celesta gebaut ist, steht schon in deinem Notizbuch.'],optionen:[
+       {text:'Danke, das ist spannend!',setzt:['celesta_gezeigt'],weiter:'hallo'}]},
+     danach:{lines:['C|Die Celesta ist wirklich ein Wunderwerk. Aber sag es niemandem: Herr Tschaikowski will sie erst zur Aufführung zeigen!'],optionen:[
+       {text:'Mein Mund ist verschlossen!',weiter:'hallo'}]},
      arbeit:{lines:['C|Ich warte auf eine Kiste aus Paris. Herr Tschaikowski sagt, sie ist sehr wertvoll.','C|Mehr verrät er nicht. Geheimnisvoll, nicht wahr?'],optionen:[
        {text:'Danke!',weiter:'hallo'}]}}},
-   {id:'harfe',art:'ansehen',x:78,y:46,cap:'Große Harfe',flaeche:[[62,22,95,86]],
+   {id:'harfe',art:'ansehen',x:78,y:46,cap:'Große Harfe',flaeche:[[62,22,95,86]],zeige:{nicht:['blatt5_benannt']},
     reaktionen:[{id:'saiten',lines:['E|Eine große goldene Harfe mit vielen Saiten. Die langen Saiten klingen tief, die kurzen hoch.','P|Wie bei den Klangstäben im Süßwarenladen!']}],
     sonst:[['E|Eine Saite summt leise nach.'],['E|Am Fuß der Harfe liegt ein Stimmschlüssel.']]},
+   {id:'saiten',art:'raetsel',x:78,y:46,cap:'Große Harfe',flaeche:[[62,22,95,86]],zeige:{wenn:['blatt5_benannt']},flagge:'harfe_gestimmt',
+    sperrgrund:'P|Die große Harfe ist noch verstimmt.',
+    raetsel:{reihenfolge:'saiten',instrument:'harfe',frage:['C|Meine Harfe ist verstimmt! Kannst du die Saiten von tief nach hoch legen? Tipp sie an, dann klingen sie.'],
+     karten:[{id:'saite_g3',ton:'g3',klang:'audio/spiel/harfe/g3.mp3',laenge:14,text:'eine sehr lange Saite'},{id:'saite_c4',ton:'c4',klang:'audio/spiel/harfe/c4.mp3',laenge:11,text:'eine lange Saite'},
+      {id:'saite_g4',ton:'g4',klang:'audio/spiel/harfe/g4.mp3',laenge:8,text:'eine kurze Saite'},{id:'saite_c5',ton:'c5',klang:'audio/spiel/harfe/c5.mp3',laenge:5.5,text:'eine sehr kurze Saite'}],
+     falsch:['C|Hör noch einmal hin: Die längste Saite klingt am tiefsten, die kürzeste am höchsten.']},
+    nach:['C|Von tief nach hoch, wunderbar! Jetzt klingt sie wieder rein.'],
+    hinweise:['P|Die große Harfe hat viele Saiten.','P|Tipp die Saiten an. Welche klingt tief, welche hoch?','P|Die längste Saite klingt am tiefsten. Leg sie von der längsten bis zur kürzesten.']},
    {id:'werkbank',art:'ansehen',x:40,y:64,cap:'Werkbank',flaeche:[[20,56,60,82]],
     reaktionen:[{id:'geigen',lines:['E|Auf der Werkbank liegt eine halb fertige Geige. Darunter häufen sich Hobelspäne.','P|Das riecht nach Wald!']}],
     sonst:[['E|Ein Hobel liegt neben der Geige.'],['E|An der Wand hängen Geigen und Lauten.']]},
    {id:'modell',art:'ansehen',x:108,y:50,cap:'Offenes Tasteninstrument',flaeche:[[100,40,146,72]],
     reaktionen:[{id:'innen',lines:['E|Ein Tasteninstrument ohne Deckel. Man sieht hinein: Hinter jeder Taste sitzt ein kleiner Hammer.','P|Wie ein Klavier von innen!']}],
     sonst:[['E|Die kleinen Hämmer sind mit Filz bezogen.'],['E|Eine Taste wackelt ein bisschen.']]},
+   /* K31d: Die Celesta steht nach dem Öffnen der Kiste hier, nur zum Anhören und Spielen (nicht zum Mitnehmen); am Ende von Akt 3 kommt sie auf die Probebühne */
+   {id:'celesta',art:'ansehen',x:153,y:66,cap:'Celesta',flaeche:[[147,52,160,76]],zeige:{wenn:['celesta_gezeigt'],nicht:['akt3_ende']},spielbar:'celesta',
+    reaktionen:[{id:'da',lines:['E|Die Celesta steht auf einem Tischchen. Ihre Tasten glänzen, und in ihrem Holzkasten sitzen die Klangplättchen.','P|Tipp sie an, dann kannst du auf ihr spielen. Sie klingt wie Glas!']}],
+    sonst:[['E|Die Celesta schimmert im Lampenlicht.'],['P|Pst, die Celesta ist ein Geheimnis!']],
+    spielsaetze:{marsch:['C|Ein Marsch auf Glas! Das klingt, als marschierten Zinnsoldaten aus Eis.'],walzer:['C|Der Walzer klingt auf der Celesta ganz zart, wie Schneeflocken.'],
+     zuckerfee:['C|Die Zuckerfee! Auf der Celesta glitzert sie wie Zucker.'],ouverture:['C|Die Ouvertüre klingt auf der Celesta wie ein Windspiel.'],
+     rohrfloeten:['C|Die Rohrflöten auf Glas, das klingt lustig!'],trepak:['C|Der Trepak ganz leise gespielt, fast wie ein Schlittenglöckchen.'],
+     chinesisch:['C|Der Chinesische Tanz klingt auf der Celesta fast wie eine Spieluhr.'],arabisch:['C|Der Arabische Tanz klingt auf der Celesta wie ein Schlaflied aus Glas.']}},
+   {id:'vorhang',art:'raetsel',x:38,y:30,cap:'Vorhang',flaeche:[[18,10,60,50]],braucht:['celesta_gezeigt'],gibt:'blatt6_c',flagge:'klangfarben_erkannt',
+    sperrgrund:'P|Hinter dem Vorhang wird etwas vorbereitet. Der Instrumentenbauer wollte dir erst noch die Kiste aus Paris zeigen.',
+    nachFund:[{hat:['blatt6_a'],ohne:['blatt6_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt6_b'],ohne:['blatt6_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt6_a','blatt6_b'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{zuordnen:'klangfarben',frage:['C|Ich spiele dir hinter dem Vorhang drei kurze Tonfolgen vor, auf der Harfe, auf dem Glockenspiel und auf der Celesta.','C|Hör genau hin, welcher Klang zu welchem Instrument gehört. Du kannst sie so oft hören, wie du willst.'],
+     paare:[{id:'f_eins',text:'Der erste Klang',vorspiel:{instrument:'harfe',melodie:'walzer'},passt:'harfe'},{id:'f_zwei',text:'Der zweite Klang',vorspiel:{instrument:'glockenspiel',melodie:'marsch'},passt:'glockenspiel'},
+      {id:'f_drei',text:'Der dritte Klang',vorspiel:{instrument:'celesta',melodie:'zuckerfee'},passt:'celesta'}],
+     antworten:[{id:'harfe',text:'Die Harfe: weich, mit langem Nachklang'},{id:'glockenspiel',text:'Das Glockenspiel: hell, wie kleine Glöckchen'},{id:'celesta',text:'Die Celesta: zart, wie aus Glas'}],
+     falsch:['C|Die Harfe klingt weich und schwingt lange nach, das Glockenspiel hell und klingend, die Celesta zart wie Glas.']},
+    nach:['C|Alle drei erkannt! Und schau: Unter einer wackelnden Taste im Schnittmodell steckt ein Stück Notenpapier. Damit hat jemand sie unterlegt.'],
+    hinweise:['P|Hinter dem Vorhang klingt es nach Musik.','P|Jedes Instrument hat seine eigene Klangfarbe. Hör genau hin.','P|Die Harfe klingt weich und lang, das Glockenspiel hell, die Celesta zart wie Glas.']},
    nuss(150,22,{art:'wissen',id:'geigenholz'},['E|Auf dem Wandbrett neben der Trommel sitzt ein winziger Nussknacker. Er flüstert: Geigen baut man oft aus Fichte und Ahorn.','P|Holz, das singt! Jetzt weiter.'])]},
 };
 
@@ -1033,6 +1125,10 @@ const KOMBI=[
   ohneAufwand:true},
  {id:'b5',ergibt:'notenblatt5',flagge:'blatt5_ganz',melodie:'chinesisch',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
   stuecke:[{gegenstand:'blatt5_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt5_b',takte:[2,3]},{gegenstand:'blatt5_c',takte:[4,4],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ {id:'b6',ergibt:'notenblatt6',flagge:'blatt6_ganz',melodie:'arabisch',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt6_a',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt6_b',takte:[3,5]},{gegenstand:'blatt6_c',takte:[6,7],schluss:true}],
   hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
   ohneAufwand:true}
 ];
@@ -1067,6 +1163,12 @@ const GEGENSTAENDE={
  blatt5_a:{name:'Notenstück aus der Teekarte',e:'📄',ansehen:['E|Ein Notenstück aus der Teekarte. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
  blatt5_b:{name:'Notenstück von der Tanztafel',e:'📃',ansehen:['E|Ein Notenstück, hinter der Tafel mit den Tänzen eingeklemmt. An beiden Seiten ist es abgerissen.']},
  blatt5_c:{name:'Notenstück aus dem Schuhbeutel',e:'📄',ansehen:['E|Ein Notenstück, zerknittert vom Beutel. Am Ende steht ein dicker Doppelstrich.']},
+ blatt6_a:{name:'Notenstück von den Kaffeesäcken',e:'📄',ansehen:['E|Ein Notenstück, das zwischen den Kaffeesäcken steckte. Vorn steht ein Schlüssel, daneben eine Drei über einer Vier.']},
+ blatt6_b:{name:'Notenstück aus der Kiste',e:'📃',ansehen:['E|Ein Notenstück, in den Ritzen der Kiste aus Paris eingeklemmt. An beiden Seiten ist es abgerissen.']},
+ blatt6_c:{name:'Notenstück aus dem Schnittmodell',e:'📄',ansehen:['E|Ein Notenstück, mit dem jemand eine wackelnde Taste unterlegt hatte. Am Ende steht ein dicker Doppelstrich.']},
+ frachtbrief:{name:'Frachtbrief',e:'📨',ansehen:['E|Ein Frachtbrief mit Stempel und der Unterschrift von Herrn Tschaikowski.','P|Damit gibt der Hafenarbeiter die Kiste heraus!']},
+ harfe:{name:'Harfe',e:'🪕',instrument:'harfe',ansehen:['E|Eine kleine Harfe, die der Instrumentenbauer dir geliehen hat. Lange Saiten klingen tief, kurze hoch.']},
+ notenblatt6:{name:'Sechstes Notenblatt',e:'📜',ansehen:['E|Das sechste Notenblatt, aus drei Stücken zusammengesetzt.','P|Sechs von acht! Es fehlen nur noch zwei.'],summen:{wenn:['tsch_blatt6']}},
  notenblatt5:{name:'Fünftes Notenblatt',e:'📜',ansehen:['E|Das fünfte Notenblatt, aus drei Stücken zusammengesetzt.','P|Schon das fünfte! Es fehlen nur noch drei.'],summen:{wenn:['tsch_blatt5']}},
  notenblatt4:{name:'Viertes Notenblatt',e:'📜',ansehen:['E|Das vierte Notenblatt, aus drei Stücken zusammengesetzt.','P|Vier Blätter! Die Hälfte ist geschafft.'],summen:{wenn:['tsch_blatt4']}},
  notenblatt2:{name:'Zweites Notenblatt',e:'📜',ansehen:['E|Das zweite Notenblatt, aus drei Stücken zusammengesetzt.','P|Drei Stücke, ein Blatt. Gut gemacht!'],summen:{wenn:['tsch_blatt2']}},
@@ -1186,7 +1288,7 @@ const KATALOG={
    noten:[['bb5',4],['a5',2],['g5',2],['f5',8],['g5',4],['f5',8],['bb4',4]],aehnlich:['rohrfloeten']}),
   arabisch:gehoert({name:'Arabischer Tanz',fundort:'aus dem Kaffeehaus',gehoertAls:'klarinette',summen:'stuecke/arabisch/arabisch-summen-5-32',
    klang:klang('arabisch',{klavier:'5-32',orchester:'5-32',summen:'5-32',klarinette:'5-32'}),takt:'3/4',
-   noten:[['bb4',4],['c5',2],['d5',2],['d5',4],['d5',3],['c5',1],['d5',2],['c5',2],['bb4',4],['c5',4],['d5',2],['bb4',2],['a4',2],['g4',8]],aehnlich:[]}),
+   noten:[['bb4',4],['c5',2],['d5',2],['d5',4],['d5',3],['c5',1],['d5',2],['c5',2],['bb4',4],['c5',4],['d5',2],['bb4',2],['a4',2],['g4',8]],aehnlich:['chinesisch']}),
   spanisch:gehoert({name:'Spanischer Tanz',fundort:'vom Hafen',gehoertAls:'hafen',ohneBlatt:true,
    klang:klang('spanisch',{hafen:'5-28',klavier:'1-28'}),takt:'3/4',
    noten:[['f5',8],['eb5',1],['d5',1],['c#5',1],['d5',1],['eb5',2],['g5',3],['eb5',1],['bb4',2],['g4',1],['g4',1],['g4',1],['bb4',1]],aehnlich:[]}),
@@ -1208,6 +1310,8 @@ const KATALOG={
   glockenspiel:{name:'Glockenspiel',familie:'Schlagwerk',art:'melodie',lage:1,umfang:['c5','c7'],bild:'img/instrumente/glockenspiel.webp',klang:'audio/instr/glockenspiel.mp3',text:'Das Glockenspiel hat Metallplatten in einer Reihe. Man schlägt sie mit kleinen Schlägeln an. Lange Platten klingen tief, kurze hoch.'},
   kontrabass:{name:'Kontrabass',familie:'Streicher',art:'melodie',lage:-2,umfang:['e1','c4'],gross:true,bild:'img/instrumente/kontrabass.webp',klang:'audio/instr/kontrabass.mp3',text:'Der Kontrabass ist das größte Streichinstrument im Orchester. Er ist etwa so groß wie ein Erwachsener und klingt sehr tief.'},
   floete:{name:'Querflöte',familie:'Holzbläser',art:'melodie',lage:0,umfang:['c4','c7'],bild:'img/instrumente/floete.webp',klang:'audio/instr/floete.mp3',text:'Die Querflöte hält man quer vor den Mund und bläst über ein Loch, wie über den Rand einer Flasche. Sie ist heute meist aus Metall, gehört aber zu den Holzbläsern. Sie klingt hell und weich.'},
+  harfe:{name:'Harfe',familie:'Streicher',art:'melodie',lage:0,umfang:['g3','c7'],bild:'img/instrumente/harfe.webp',klang:'audio/instr/harfe.mp3',text:'Die Harfe hat viele Saiten, die man mit den Fingern zupft. Lange Saiten klingen tief, kurze hoch. Ihr Klang ist weich und schwingt lange nach.'},
+  celesta:{name:'Celesta',familie:'Tasteninstrumente',art:'melodie',lage:1,umfang:['c5','c7'],ort:'instrumentenbauer.celesta',bild:'img/instrumente/celesta.webp',klang:'audio/instr/celesta.mp3',text:'Die Celesta sieht aus wie ein kleines Klavier. Hämmerchen schlagen auf Klangplättchen aus Stahl, darum klingt sie zart wie Glas.'},
   klavier:{name:'Klavier',familie:'Tasteninstrumente',art:'melodie',lage:0,umfang:['a0','c8'],ort:'arbeitszimmer.klavier',text:'Das Klavier hat 88 Tasten. Drückt man eine Taste, schlägt ein kleiner Hammer auf eine Saite.'}},
  wissen:{
   anfang:{text:'Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett Der Nussknacker geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Weihnachtsmarkt. Alles Neue, das du findest, zeigst du ihm.'},
@@ -1228,6 +1332,9 @@ const KATALOG={
   tipp_beschreiben:{text:'Ein Nussknacker im Süßwarenladen hat verraten: Sag in Gedanken, was du hörst, schnell oder langsam, laut oder leise, hoch oder tief.',tipp:true},
   kulissen:{text:'Im Theater hängen viele Kulissen an Seilen über der Bühne. So kann man sie schnell herablassen und wieder hochziehen.',zusatz:true},
   petipa:{text:'Die Tänze im Nussknacker hat Lew Iwanow einstudiert, weil Ballettmeister Marius Petipa krank war. So steht es in vielen Berichten; manche zweifeln daran.',zusatz:true},
+  blatt6:{text:'Auf dem sechsten Notenblatt steht der Arabische Tanz. Er ist langsam und geheimnisvoll: Die Streicher spielen gedämpft, darüber seufzen die Holzbläser. Im Ballett steht er für den Kaffee.'},
+  celesta_bau:{text:'Die Celesta sieht aus wie ein kleines Klavier. Drückt man eine Taste, schlägt ein Hämmerchen auf ein Klangplättchen aus Stahl, das über einem Holzkästchen liegt. Lange Plättchen klingen tiefer, kurze höher. So klingt sie zart wie Glas.'},
+  akt3:{text:'Akt 3 ist geschafft: Sechs Blätter liegen auf Tschaikowskis Pult. Du kennst die Tänze aus fernen Ländern, kannst Klangfarben unterscheiden und weißt, wie die Celesta gebaut ist. Die Celesta bleibt bis zur Aufführung ein Geheimnis.'},
   blatt5:{text:'Auf dem fünften Notenblatt steht der Chinesische Tanz. Hoch und hüpfend spielen die Flöten die Melodie, und unten tupfen die Fagotte immer dasselbe Muster.'},
   taenze_zugeordnet:{text:'Jeder Tanz im Reich der Süßigkeiten steht für ein Land: Der Trepak für Russland, der Chinesische Tanz für China, der Arabische Tanz für Arabien und der Spanische Tanz für Spanien.'},
   taenze_laender:{text:'Im Reich der Süßigkeiten steht jeder Tanz für eine Köstlichkeit aus einem fernen Land. Diese Länder hat sich Tschaikowski in seiner Musik ausgedacht, wie in einem Märchen.'},
@@ -1277,8 +1384,10 @@ const KATALOG={
    {blatt:'b3',akt:2,ordnung:'dritte',bekannt:['auftrag2']},
    {id:'kulissen',akt:2,text:'Hilf dem Bühnenbauer, die Kulissen wieder aufzustellen.',bekannt:['gelernt:handlung2'],erledigt:['buehnenbild_steht']},
    {blatt:'b4',akt:2,ordnung:'vierte',bekannt:['blatt3_benannt']},
+   {id:'auftrag3',akt:3,ende:true,text:'Hilf Iwanow: Für die Tänze der Süßigkeiten fehlen die Noten.',bekannt:['auftrag3'],erledigt:['akt3_ende']},
    {blatt:'b5',akt:3,ordnung:'fünfte',bekannt:['auftrag3']},
-   {id:'ersatz',akt:3,text:'Finde ein Kind, das im Chinesischen Tanz für Kolja tanzen kann.',bekannt:['kolja_aus'],erledigt:['ersatz_gefunden']}]}
+   {id:'ersatz',akt:3,text:'Finde ein Kind, das im Chinesischen Tanz für Kolja tanzen kann.',bekannt:['kolja_aus'],erledigt:['ersatz_gefunden']},
+   {blatt:'b6',akt:3,ordnung:'sechste',bekannt:['blatt5_benannt']}]}
 };
 
 /* Karte (Bild img/karte.jpg, 1280×714, in der Kartenansicht ebenso mit slice gezeigt, also dieselbe Umrechnung wie bei den Räumen): Stationen auf den gezeichneten Wahrzeichen, Wege mit Wegpunkten entlang der Straßen, Raum → Station.
