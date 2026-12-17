@@ -25,7 +25,9 @@ body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;overflow:
 #knoepfe{display:flex;gap:10px}
 .tonknopf{flex:1;min-height:88px;min-width:88px;border:0;border-radius:18px;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;box-shadow:0 5px 0 rgba(0,0,0,.25)}
 .tonknopf.k0{background:#2a6fdb}.tonknopf.k1{background:#d9731a}
-.tonknopf .gross{font-size:1.6rem;font-weight:800}.tonknopf .klein{font-size:.85rem;opacity:.9}
+.tonknopf .gross{font-size:1.5rem;font-weight:800}
+.kappe{min-width:2.4em;padding:.15em .6em;border-radius:8px;background:#fff;color:#2b2118;font-weight:800;font-size:1.25rem;border-bottom:4px solid #bbb;box-shadow:0 1px 3px rgba(0,0,0,.3)}.kappe.breit{padding:.15em 1.6em;letter-spacing:.04em}
+@media (pointer:coarse){.kappe{display:none}}
 .tonknopf.an{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25);filter:brightness(1.15)}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
 .tafel{position:absolute;inset:6px 10px;background:#fdf8ee;border:2px solid #e0d2b4;border-radius:14px;padding:10px 14px;overflow:auto;z-index:2}
@@ -77,6 +79,7 @@ a{color:#7a2e1d}
 </section>
 <section id="ergebnis" class="tafel" aria-live="polite" hidden></section>
 </main>
+<script src="../../raeume.js"></script>
 <script src="takt.js"></script>
 </body>
 </html>

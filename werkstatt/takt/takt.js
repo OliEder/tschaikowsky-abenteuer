@@ -7,18 +7,19 @@
 (function(wurzel){
 
 /* ---------- rein ---------- */
-const STANDARD={fenster:.30,schwelle:100,schritt:.1,takte:8,faktorMax:2,kurz:.25,treffer:50};
+const STANDARD={weitStart:2,startFaktor:1.5,fenster:.30,schwelle:100,schritt:.1,takte:8,faktorMax:2,kurz:.25,treffer:50};
 const TEMPI={schnecke:{name:'Schnecke',rate:.6,tempo:'Schneckentempo'},spaziergang:{name:'Spaziergang',rate:.8,tempo:'Spaziergang-Tempo'},marsch:{name:'Marsch',rate:1,tempo:'Marschtempo'}};
 const TEMPO_FOLGE=['schnecke','spaziergang','marsch'];
 const INSTRUMENTE={
   floete:{name:'Flöte',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten'},
   triangel:{name:'Triangel',knoepfe:['schlagen'],hilfe:'Nur die betonten Zählzeiten, kurze Schläge'},
   tamburin:{name:'Tamburin',knoepfe:['rasseln','schlagen'],hilfe:'Rasseln auf die leichten, schlagen auf die betonten Zählzeiten'}};
+/* katalog: Schlüssel in KATALOG.melodien (raeume.js); kreuze: Zahl der Kreuze der Tonart am Schlüssel (D-Dur: 2) */
 const STUECKE={
-  'marsch-klavier':{name:'Marsch, Klavier',datei:'marsch/marsch-klavier-1-16.mp3'},
-  'marsch-orchester':{name:'Marsch, Orchester',datei:'marsch/marsch-orchester-1-16.mp3'},
-  'walzer-klavier':{name:'Walzer, Klavier',datei:'walzer/walzer-klavier-34-60.mp3'},
-  'walzer-orchester':{name:'Walzer, Orchester',datei:'walzer/walzer-orchester-34-60.mp3'}};
+  'marsch-klavier':{name:'Marsch, Klavier',datei:'marsch/marsch-klavier-1-16.mp3',katalog:'marsch',kreuze:2},
+  'marsch-orchester':{name:'Marsch, Orchester',datei:'marsch/marsch-orchester-1-16.mp3',katalog:'marsch',kreuze:2},
+  'walzer-klavier':{name:'Walzer, Klavier',datei:'walzer/walzer-klavier-34-60.mp3',katalog:'walzer',kreuze:2},
+  'walzer-orchester':{name:'Walzer, Orchester',datei:'walzer/walzer-orchester-34-60.mp3',katalog:'walzer',kreuze:2}};
 const SPEICHER='nuss-werkstatt-takt';
 
 const runden=x=>Math.round(x*1000)/1000;
@@ -26,51 +27,97 @@ const taktBeginn=(e,t)=>{const z=(e.takte||[]).find(x=>x[0]===t);return z?z[1]:n
 /* die Runde beginnt im ersten Takt, in dem die Melodiestimme einsetzt (beim Marsch Takt 1, beim Walzer Takt 38) */
 function ersterTakt(e){const s=e.stimme||[];return s.length?Math.min(...s.map(n=>n.takt)):e.erster_takt}
 
-/* Noten einer Runde. e = Eintrag aus zeiten.json (dateien[…]); o = {instrument,takte,rate}.
-   Gibt {noten,ticks,vorTicks,vor,ende,von,takt0,takt1,rate} zurück:
-   noten: {t,d,knopf,takt,zz,midi?,ton?} nach t sortiert; ticks: alle Zählzeiten der Runde {t,stark}; vorTicks: die Zählzeiten des Einzähl-Takts (t negativ);
-   vor: Länge des Einzähl-Takts; ende: Spielzeit am Ende des letzten Takts. */
+/* ---------- Notenschrift (rein) ---------- */
+const TONSTUFE={c:0,d:1,e:2,f:3,g:4,a:5,b:6};
+const E4=4*7+TONSTUFE.e;
+const KREUZ_REIHE=['f','c','g','d','a','e','b'],KREUZ_STUFE={f:8,c:5,g:9,d:6,a:3,e:7,b:4};
+/* Ton wie im Katalog („f#5“, „bb4“) -> Stufe auf dem Fünfliniensystem: e4 (untere Linie) = 0, jede Linie und jeder Zwischenraum zählt eins */
+function tonStufe(ton){
+  const m=typeof ton==='string'?ton.match(/^([a-g])([#b]?)(\d)$/):null;
+  if(!m)throw new Error('Ungültiger Ton: '+ton);
+  return{stufe:+m[3]*7+TONSTUFE[m[1]]-E4,buchstabe:m[1],zeichen:m[2]}}
+/* welches Zeichen steht vor der Note: '#', 'b', 'auf' (Auflösung gegen die Tonart) oder '' (die Tonart gilt) */
+function vorzeichenFuer(ton,kreuze){
+  const t=tonStufe(ton),kr=KREUZ_REIHE.slice(0,kreuze||0);
+  if(t.zeichen==='#')return kr.includes(t.buchstabe)?'':'#';
+  if(t.zeichen==='b')return'b';
+  return kr.includes(t.buchstabe)?'auf':''}
+/* Notenwert in Achteln -> Zeichen */
+const NOTENFORM={1:{kopf:'voll',stiel:true,fahne:1,punkt:false},2:{kopf:'voll',stiel:true,fahne:0,punkt:false},3:{kopf:'voll',stiel:true,fahne:0,punkt:true},
+  4:{kopf:'offen',stiel:true,fahne:0,punkt:false},6:{kopf:'offen',stiel:true,fahne:0,punkt:true},8:{kopf:'ganz',stiel:false,fahne:0,punkt:false},12:{kopf:'ganz',stiel:false,fahne:0,punkt:true}};
+function notenForm(achtel){const f=NOTENFORM[achtel];if(!f)throw new Error('Ungültiger Notenwert: '+achtel);return f}
+/* Lücke in Achteln -> Pausen (größte zuerst: 8 ganze, 4 halbe, 2 Viertel, 1 Achtel) */
+function pausenZerlegen(achtel){const l=[];for(const w of[8,4,2,1])while(achtel>=w){l.push(w);achtel-=w}return l}
+const taktAchtel=takt=>{const m=String(takt).match(/^(\d+)\/(\d+)$/);if(!m)throw new Error('Ungültiger Takt: '+takt);return{zaehler:+m[1],nenner:+m[2],achtel:+m[1]*8/+m[2]}};
+
+/* Noten einer Runde. e = Eintrag aus zeiten.json; o = {instrument,takte,rate,katalog}. katalog = {takt,noten:[[Ton,Achtel]]} aus KATALOG.melodien.
+   Flöte: die Katalognoten, verbunden mit ihrem Einsatz t aus e.melodie (Notenwert und Notenbild aus dem Katalog, nicht aus der klingenden Länge d).
+   Triangel und Tamburin: die Zählzeiten (e.zaehlzeiten, e.betont). Die Runde beginnt am Anfang des Takts, in dem die erste Katalognote steht.
+   Alle Zeiten in Spielzeit: (Medienzeit − Beginn dieses Takts) / rate. Die Flöte spielt höchstens so viele Takte, wie der Katalog Noten hat.
+   Rückgabe {noten,pausen,ticks,vorTicks,taktlinien,vor,ende,von,takt0,takt1,rate,zaehler,dtMin}:
+   noten: {t,d,kurz,knopf,takt,zz,i?,ton?,midi?,achtel?,stufe?,vz?}; d ist der Notenwert in Sekunden (bei Schlag 0), kurz: Achtel und kürzer sowie Schläge.
+   vorTicks: zwei Takte Vorlauf (t negativ) {t,zahl,stark,los}; ticks: die Zählzeiten der Runde {t,zahl,stark}; taktlinien: Zeiten der Taktstriche (auch im Vorlauf). */
 function rundenNoten(e,o){
   const rate=o.rate>0?o.rate:1,inst=o.instrument||'floete',anz=Math.max(1,o.takte|0||STANDARD.takte);
-  const takt0=ersterTakt(e),takt1=Math.min(takt0+anz-1,e.letzter_takt);
-  const von=taktBeginn(e,takt0)??0;
-  const bis=taktBeginn(e,takt1+1)??e.dauer;
-  const betont=e.betont||{};
-  const innen=t=>t>=takt0&&t<=takt1;
+  const mel=e.melodie||[],kat=o.katalog;
+  if(!kat||!mel.length)throw new Error('Katalog oder Einsätze fehlen');
+  const{zaehler,achtel:barE}=taktAchtel(kat.takt);
+  const takt0=mel[0].takt,e0=Math.round(mel[0].zz*2);
+  const von=taktBeginn(e,takt0)??0,barMedia=(taktBeginn(e,takt0+1)??von+1)-von,achtelMedia=barMedia/barE;
   const zeit=s=>runden(Math.max(0,s-von)/rate);
-  let noten=[];
+  const betont=e.betont||{};
+  const n=Math.min(mel.length,kat.noten.length);
+  /* Lage jeder Katalognote in Achteln ab Taktanfang */
+  const lage=[];let pos=e0;for(let i=0;i<n;i++){lage.push(pos);pos+=kat.noten[i][1]}
+  const deckung=Math.ceil(pos/barE);
+  const takt1=Math.min(takt0+(inst==='floete'?Math.min(anz,deckung):anz)-1,e.letzter_takt);
+  const bis=taktBeginn(e,takt1+1)??e.dauer;
+  const innen=t=>t>=takt0&&t<=takt1;
+  let noten=[],pausen=[];
   if(inst==='floete'){
-    noten=(e.stimme||[]).filter(n=>innen(n.takt)).map(n=>({t:zeit(n.t),d:runden(n.d/rate),midi:n.midi,knopf:0,takt:n.takt,zz:n.zz}))}
+    for(let i=0;i<n;i++){
+      const a=kat.noten[i][1],m=mel[i],b=Math.floor(lage[i]/barE);
+      if(b>takt1-takt0)break;
+      const ts=tonStufe(kat.noten[i][0]);
+      noten.push({i,t:zeit(m.t),d:runden(a*achtelMedia/rate),kurz:a<=1,knopf:0,takt:takt0+b,zz:m.zz,midi:m.midi,ton:kat.noten[i][0],achtel:a,stufe:ts.stufe,vz:vorzeichenFuer(kat.noten[i][0],o.kreuze),pos:lage[i]})}
+    let ende=0;
+    const luecke=(von0,bis0)=>{let p=von0;for(const w of pausenZerlegen(bis0-von0)){pausen.push({t:runden(p*achtelMedia/rate),achtel:w});p+=w}};
+    noten.forEach((nt,k)=>{if(nt.pos>ende)luecke(ende,nt.pos);ende=nt.pos+nt.achtel});
+    if(noten.length&&noten[0].pos>0&&!pausen.length)luecke(0,noten[0].pos)}
   else{
     for(const z of e.zaehlzeiten||[]){
       if(!innen(z[0]))continue;
       const art=betont[String(z[1])];
-      if(inst==='triangel'){if(art)noten.push({t:zeit(z[2]),d:0,knopf:0,takt:z[0],zz:z[1],ton:art==='stark'?'offen':'gedaempft'})}
-      else noten.push({t:zeit(z[2]),d:0,knopf:art?1:0,takt:z[0],zz:z[1],ton:art?'schlag':'schuettler'})}}
+      if(inst==='triangel'){if(art)noten.push({t:zeit(z[2]),d:0,kurz:true,knopf:0,takt:z[0],zz:z[1],ton:art==='stark'?'offen':'gedaempft',stark:art==='stark'})}
+      else noten.push({t:zeit(z[2]),d:0,kurz:true,knopf:art?1:0,takt:z[0],zz:z[1],ton:art?'schlag':'schuettler',stark:!!art})}}
   noten.sort((a,b)=>a.t-b.t);
-  const ticks=(e.zaehlzeiten||[]).filter(z=>innen(z[0])).map(z=>({t:zeit(z[2]),stark:!!betont[String(z[1])],takt:z[0],zz:z[1]}));
-  const naechster=taktBeginn(e,takt0+1);
-  const takt=naechster!=null?naechster-von:(bis-von)/Math.max(1,takt1-takt0+1);
-  const vor=runden(takt/rate);
-  const vorTicks=ticks.filter(k=>k.takt===takt0).map(k=>({t:runden(k.t-vor),stark:k.stark}));
-  return{noten,ticks,vorTicks,vor,ende:runden(Math.max(0,bis-von)/rate),von,takt0,takt1,rate}}
+  const ticks=(e.zaehlzeiten||[]).filter(z=>innen(z[0])).map(z=>({t:zeit(z[2]),stark:!!betont[String(z[1])],zahl:z[1]}));
+  const vor=runden(barMedia/rate);
+  const vorTicks=[];
+  for(const bar of[-2,-1])for(let k=0;k<zaehler;k++)vorTicks.push({t:runden(bar*vor+k*vor/zaehler),zahl:k+1,stark:k===0,los:bar===-1&&k===zaehler-1});
+  const taktlinien=[-2*vor,-vor];
+  for(let t=takt0;t<=takt1+1;t++){const b=taktBeginn(e,t);if(b!=null)taktlinien.push(zeit(b))}
+  let dtMin=Infinity;for(let k=1;k<noten.length;k++)dtMin=Math.min(dtMin,noten[k].t-noten[k-1].t);
+  if(!Number.isFinite(dtMin)||dtMin<=0)dtMin=vor/zaehler;
+  return{takt:kat.takt,kreuze:o.kreuze||0,noten,pausen,ticks,vorTicks,taktlinien,vor,ende:runden(Math.max(0,bis-von)/rate),von,takt0,takt1,rate,zaehler,dtMin}}
 
 /* Tempo strecken: Zeiten und Dauern durch den Faktor teilen (0,6 = langsamer). Gibt neue Noten zurück. */
 function strecken(noten,rate){return noten.map(n=>Object.assign({},n,{t:runden(n.t/rate),d:runden(n.d/rate)}))}
 
 const einsatzPunkte=(abstand,fenster)=>Math.max(0,100*(1-Math.abs(abstand)/fenster));
-/* Halten: 60 Prozent Anteil der Dauer, der gehalten wurde, 40 Prozent Loslassen nahe am Ende */
+const HALTEN_ANTEIL=.6; // ab 60 Prozent des Notenwerts gilt das Halten als voll erfüllt (die Stücke sind abgesetzt gespielt)
+/* Halten: Anteil des Notenwerts, der gehalten wurde, geteilt durch 0,6, höchstens 100 */
 function haltenPunkte(n,druck,los,fenster){
-  const a=Math.max(druck,n.t),b=Math.min(los,n.t+n.d),gehalten=Math.min(1,Math.max(0,b-a)/n.d);
-  const ende=Number.isFinite(los)?Math.max(0,1-Math.abs(los-(n.t+n.d))/fenster):0;
-  return 100*(.6*gehalten+.4*ende)}
-/* Wertung einer Note, 0 bis 100: Einsatz 70 Prozent, Halten 30 Prozent; Noten unter o.kurz Sekunden zählen nur den Einsatz; nicht gedrückt = 0 */
-function wertungNote(n,druck,los,opt){
-  const o=Object.assign({},STANDARD,opt);
+  const a=Math.max(druck,n.t),b=Math.min(los,n.t+n.d);
+  return 100*Math.min(1,Math.max(0,b-a)/(HALTEN_ANTEIL*n.d))}
+/* Wertung einer Note, 0 bis 100: Einsatz 70 Prozent, Halten 30 Prozent; kurze Noten (n.kurz, sonst unter o.kurz Sekunden) zählen nur den Einsatz; nicht gedrückt = 0.
+   fenster: Fenster dieser Note (die ersten Noten haben ein größeres) */
+function wertungNote(n,druck,los,opt,fenster){
+  const o=Object.assign({},STANDARD,opt),f=fenster||o.fenster;
   if(druck==null)return 0;
-  const e=einsatzPunkte(druck-n.t,o.fenster);
-  if(n.d<o.kurz)return Math.round(e);
-  return Math.round(.7*e+.3*haltenPunkte(n,druck,los==null?Infinity:los,o.fenster))}
+  const e=einsatzPunkte(druck-n.t,f),kurz=n.kurz!==undefined?n.kurz:n.d<o.kurz;
+  if(kurz)return Math.round(e);
+  return Math.round(.7*e+.3*haltenPunkte(n,druck,los==null?Infinity:los,f))}
 /* Kombo: Zustand {serie,beste}. Ab o.treffer Punkten wächst die Serie; der Faktor steigt je Note der Serie um o.schritt bis o.faktorMax */
 function komboSchritt(k,punkte,opt){
   const o=Object.assign({},STANDARD,opt),ok=punkte>=o.treffer;
@@ -103,25 +150,26 @@ function zuordnen(noten,zustand,knopf,t,fenster){
   let best=-1,bd=Infinity;
   for(let i=0;i<noten.length;i++){
     if(zustand[i].fertig||zustand[i].druck!=null||noten[i].knopf!==knopf)continue;
-    const d=Math.abs(noten[i].t-t);if(d<=fenster&&d<bd){bd=d;best=i}}
+    const d=Math.abs(noten[i].t-t),f=typeof fenster==='function'?fenster(i):fenster;if(d<=f&&d<bd){bd=d;best=i}}
   return best}
 
 /* Eine Runde mit Wertung. druck(knopf,t,id) beim Drücken, los(id,t) beim Loslassen, zeit(t) lässt verpasste und zu lang gehaltene Noten fertig werden.
    Jeder Aufruf gibt die dabei fertig gewordenen Noten als Ereignisse {i,punkte,faktor,gewertet,serie,verpasst} zurück. */
 function neueRunde(noten,opt){
   const o=Object.assign({},STANDARD,opt||{});
+  const fen=i=>i<o.weitStart?o.fenster*o.startFaktor:o.fenster;
   const z=noten.map(()=>({druck:null,los:null,fertig:false,punkte:0,gewertet:0,faktor:1}));
   const offen=new Map();let k={serie:0,beste:0},summe=0,getroffen=0,fertige=0;
   function fertig(i,los){
     const n=noten[i],s=z[i];s.fertig=true;s.los=los;
-    s.punkte=wertungNote(n,s.druck,los,o);
+    s.punkte=wertungNote(n,s.druck,los,o,fen(i));
     const r=komboSchritt(k,s.punkte,o);k={serie:r.serie,beste:r.beste};
     s.faktor=r.faktor;s.gewertet=r.gewertet;summe+=r.gewertet;if(s.punkte>=o.treffer)getroffen++;fertige++;
     return{i,punkte:s.punkte,faktor:r.faktor,gewertet:r.gewertet,serie:k.serie,verpasst:s.druck==null}}
   const R={
     noten,zustand:z,optionen:o,
     druck(knopf,t,id){
-      const i=zuordnen(noten,z,knopf,t,o.fenster);if(i<0)return{i:-1};
+      const i=zuordnen(noten,z,knopf,t,fen);if(i<0)return{i:-1};
       z[i].druck=t;
       if(noten[i].d<o.kurz)return{i,ereignis:fertig(i,t)};
       offen.set(id,i);return{i,halten:true}},
@@ -132,8 +180,8 @@ function neueRunde(noten,opt){
       const aus=[];
       for(let i=0;i<noten.length;i++){
         const s=z[i];if(s.fertig)continue;
-        if(s.druck==null){if(t>noten[i].t+o.fenster)aus.push(fertig(i,null))}
-        else if(t>noten[i].t+noten[i].d+o.fenster){for(const[id,j]of offen)if(j===i)offen.delete(id);aus.push(fertig(i,Number.isFinite(t)?t:null))}}
+        if(s.druck==null){if(t>noten[i].t+fen(i))aus.push(fertig(i,null))}
+        else if(t>noten[i].t+noten[i].d+fen(i)){for(const[id,j]of offen)if(j===i)offen.delete(id);aus.push(fertig(i,Number.isFinite(t)?t:null))}}
       return aus},
     ergebnis(){
       const d=noten.length?summe/noten.length:0;
@@ -147,7 +195,7 @@ function rundeAuswerten(noten,eingaben,opt){
   for(const x of ereig){R.zeit(x.t);if(x.art===0)R.druck(x.e.knopf,x.e.druck,x.idx);else R.los(x.idx,x.e.los)}
   R.zeit(Infinity);return R.ergebnis()}
 
-const api={STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 if(typeof document==='undefined')return;
@@ -185,18 +233,20 @@ function klickTon(stark){const T=SPIEL;return stark?T.triangel&&T.triangel.toene
 /* Spielzeit */
 function jetzt(){
   if(!S)return -9;
+  if(S.phase==='laden')return -9;
   if(S.audioWartet)return 0;
   if(S.audioLaeuft){
     const a=S.aud.currentTime;if(a!==S.letzteA){S.letzteA=a;S.letzteUhr=performance.now()}
     return runden((S.letzteA-S.R.von)/S.R.rate+Math.min(.1,(performance.now()-S.letzteUhr)/1000))}
-  return(performance.now()-S.start)/1000-S.R.vor}
+  return(performance.now()-S.start)/1000-2*S.R.vor}
 
 function menueAn(an){$('menue').hidden=!an;$('ergebnis').hidden=true;$('stopp').hidden=an;$('spielkopf').classList.toggle('still',an)}
+const KAPPEN={floete:['Leertaste'],triangel:['Leertaste'],tamburin:['F','J']};
 function knoepfeBauen(){
-  const box=$('knoepfe');box.replaceChildren();const I=INSTRUMENTE[einst.instrument];
-  const tasten=I.knoepfe.length>1?['Leertaste','Taste F oder J']:['Leertaste'];
+  const box=$('knoepfe');box.replaceChildren();const I=INSTRUMENTE[einst.instrument],kappen=KAPPEN[einst.instrument];
   I.knoepfe.forEach((name,i)=>{
-    const b=knoten('button',{type:'button',class:'tonknopf k'+i,'aria-label':`${name}, ${I.name}, ${tasten[i]}`},knoten('span',{class:'gross',text:name}),knoten('span',{class:'klein',text:tasten[i]}));
+    const zusatz=kappen.length>1&&i===1?' (auch Leertaste)':'';
+    const b=knoten('button',{type:'button',class:'tonknopf k'+i,'aria-label':`${name}, ${I.name}, Taste ${kappen[i]}${zusatz}`},knoten('span',{class:'gross',text:name}),knoten('span',{class:'kappe'+(kappen[i].length>1?' breit':''),text:kappen[i]}));
     b.addEventListener('pointerdown',ev=>{ev.preventDefault();try{b.setPointerCapture(ev.pointerId)}catch(e){}b.classList.add('an');drueck(i,'p'+ev.pointerId)});
     const hoch=ev=>{b.classList.remove('an');lass('p'+ev.pointerId)};
     b.addEventListener('pointerup',hoch);b.addEventListener('pointercancel',hoch);
@@ -210,11 +260,11 @@ async function starten(probe){
   const o=einstellungen(),c=ktx();
   const e=ZEITEN&&ZEITEN[STUECKE[einst.stueck].datei];if(!e)return;
   const rate=TEMPI[einst.tempo].rate,stufe=probe?'probe':einst.stufe;
-  const R=rundenNoten(e,{instrument:einst.instrument,takte:probe?2:o.takte,rate});
+  const R=rundenNoten(e,{instrument:einst.instrument,takte:probe?2:o.takte,rate,katalog:KATALOG.melodien[STUECKE[einst.stueck].katalog],kreuze:STUECKE[einst.stueck].kreuze});
   S={R,probe:!!probe,stufe,o,inst:einst.instrument,tempo:einst.tempo,runde:neueRunde(R.noten,Object.assign({},o,{takte:undefined})),phase:'laden',worte:[],funken:[],glanz:-9,glanzFarbe:'#f2b705',halten:new Map(),
-    tickNr:0,vorNr:0,start:0,aud:null,audioWartet:false,audioLaeuft:false,letzteA:0,letzteUhr:0,hinweis:'',endeGestellt:false};
+    tickNr:0,vorNr:0,gedrueckt:0,start:0,aud:null,audioWartet:false,audioLaeuft:false,letzteA:0,letzteUhr:0,hinweis:'',endeGestellt:false};
   menueAn(false);$('ergebnis').hidden=true;knoepfeBauen();$('applaus').hidden=probe;
-  $('info').textContent=probe?'Proberunde':'';anzeige();
+  $('info').textContent=probe?'Proberunde, Taste: '+KAPPEN[einst.instrument].join(' oder '):'';anzeige();
   if(c)await Promise.all(Object.values(toeneFuer(einst.instrument)).map(t=>pufferHolen(t.datei)).concat(Object.values(SPIEL.glockenspiel?SPIEL.glockenspiel.toene:{}).map(t=>pufferHolen(t.datei)),[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)))));
   if(stufe!=='selbst'){
     const a=new Audio(WEG_STUECK+STUECKE[einst.stueck].datei);a.preload='auto';a.preservesPitch=a.webkitPreservesPitch=a.mozPreservesPitch=true;a.playbackRate=rate;a.volume=1;
@@ -232,9 +282,11 @@ function einstellungen(){
 
 function ticksPlanen(g){
   const c=ktx();if(!c||!SPIEL)return;
-  const plan=(l,nr,vorher)=>{let n=nr;while(n<l.length&&l[n].t<=g+.12){const k=l[n];if(k.t>=g-.04)klingen(klickTon(k.stark),.5,c.currentTime+Math.max(0,k.t-g));n++}return n};
-  S.vorNr=plan(S.R.vorTicks,S.vorNr);
-  if(S.stufe==='selbst')S.tickNr=plan(S.R.ticks,S.tickNr)}
+  const laut=S.stufe==='selbst'?.4:.25;
+  const plan=(l,nr,gain)=>{let n=nr;while(n<l.length&&l[n].t<=g+.12){const k=l[n];
+    if(k.t>=g-.04)klingen(k.los?(SPIEL.triangel&&SPIEL.triangel.toene.offen):klickTon(k.stark),k.los?.9:gain(k),c.currentTime+Math.max(0,k.t-g));n++}return n};
+  S.vorNr=plan(S.R.vorTicks,S.vorNr,()=>.6);
+  S.tickNr=plan(S.R.ticks,S.tickNr,()=>laut)}
 
 function schleife(){
   rahmen=0;if(!S)return;
@@ -335,68 +387,139 @@ function rueckmeldung(e){
     if(G&&c)[72,76,79,84].forEach((m,j)=>klingen(tonWaehlen(G,m),.4,c.currentTime+j*.07))}}
 
 /* ---------- Zeichnen ---------- */
-const cv=()=>$('bahn');
+const cv=()=>$('bahn');let L=null;
 function groesse(){const c=cv(),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(10,Math.round(r.width*d));c.height=Math.max(10,Math.round(r.height*d));return{w:r.width,h:r.height,d}}
+const SCHLUESSEL_PFAD='M0.15 0.05C0.15 -0.35 -0.45 -0.35 -0.45 0.15C-0.45 0.75 0.75 0.85 0.8 0.05C0.85 -0.85 -0.1 -1.2 -0.5 -1.7C-0.95 -2.25 -0.55 -3.0 0.05 -3.4C0.35 -3.1 0.25 -2.4 -0.15 -1.9L0.15 1.1C0.2 1.45 -0.15 1.55 -0.35 1.3';
+const KREUZ_PFAD='M-0.8 -2.8V3.2M0.8 -3.2V2.8M-1.8 -0.4L1.8 -1.4M-1.8 1.4L1.8 0.4';
+const BE_PFAD='M-1 -4.4V1.2C0.6 0.4 1.5 -0.6 0.9 -1.3C0.3 -1.9 -0.4 -1.5 -1 -0.8';
+const AUF_PFAD='M-0.9 -3.4V1.2L0.9 0.6M0.9 -1.2V3.4L-0.9 3.8M-0.9 -1.2L0.9 -1.8';
+const INK='#2b2118';
+/* Lage der Bahn: A = Abstand zweier Linien in Pixeln, cy = mittlere Linie, xk = Spiellinie, pps = Pixel je Sekunde */
+function lage(w,h){
+  const perk=S.inst!=='floete',A=Math.max(10,Math.min(h*.09,26)),cy=h*.62,kopfB=A*1.6;
+  const kr=perk?0:S.R.kreuze||0,uhr=A*1.7;
+  const links=8+A*2.7+kr*A*1.0+uhr,clip=links-A*.3,xk=links+A*4.2;
+  const pps=Math.max(1.8*kopfB/S.R.dtMin,(w-xk)/6.2);
+  return{A,cy,perk,xk,clip,pps,links,kopfB,y:s=>cy+2*A-s*A/2,kr}}
+function pfad(x,d,tx,ty,sk,lw,farbe){x.save();x.translate(tx,ty);x.scale(sk,sk);x.lineWidth=lw/sk;x.strokeStyle=farbe||INK;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(d));x.restore()}
+/* eine Note zeichnen: form aus notenForm(), dir 'auf'|'ab', o {scale,fill,alpha,stufe,vz,stiel(Länge)} */
+function note(x,px,py,form,dir,o){
+  const A=L.A,sc=o.scale||1,rx=A*.82*sc,ry=A*.58*sc,lw=A*.17;
+  x.save();x.globalAlpha=o.alpha===undefined?1:o.alpha;
+  if(o.stufe!==undefined){x.strokeStyle=INK;x.lineWidth=A*.12;
+    for(let s=-2;s>=o.stufe;s-=2){x.beginPath();x.moveTo(px-rx*1.6,L.y(s));x.lineTo(px+rx*1.6,L.y(s));x.stroke()}
+    for(let s=10;s<=o.stufe;s+=2){x.beginPath();x.moveTo(px-rx*1.6,L.y(s));x.lineTo(px+rx*1.6,L.y(s));x.stroke()}}
+  if(o.vz){const d=o.vz==='#'?KREUZ_PFAD:o.vz==='b'?BE_PFAD:AUF_PFAD;pfad(x,d,px-rx-A*1.1,py,A/3.2,A*.13)}
+  const sx=dir==='auf'?px+rx*.92:px-rx*.92,len=o.stiel||A*3.5;
+  if(form.stiel){x.beginPath();x.moveTo(sx,py);x.lineTo(sx,dir==='auf'?py-len:py+len);x.lineWidth=lw;x.strokeStyle=INK;x.stroke()}
+  if(form.fahne){const ye=dir==='auf'?py-len:py+len,f=dir==='auf'?1:-1;x.beginPath();x.moveTo(sx,ye);x.bezierCurveTo(sx+A*.3,ye+f*A*.9,sx+A*1.5,ye+f*A*1.2,sx+A*1.0,ye+f*A*2.4);x.lineWidth=lw*1.25;x.strokeStyle=INK;x.stroke()}
+  x.save();x.translate(px,py);if(form.kopf!=='ganz')x.rotate(-.35);
+  x.beginPath();x.ellipse(0,0,form.kopf==='ganz'?rx*1.15:rx,ry,0,0,6.2832);
+  x.fillStyle=form.kopf==='voll'?(o.fill||INK):(o.fillHell||'#fff');x.fill();x.lineWidth=form.kopf==='voll'?lw*.6:lw*1.1;x.strokeStyle=INK;x.stroke();x.restore();
+  if(form.punkt){x.beginPath();x.arc(px+rx+A*.65,py-(o.aufLinie?A*.28:0),A*.2,0,6.2832);x.fillStyle=INK;x.fill()}
+  x.restore()}
+function pause(x,px,achtel){
+  const A=L.A,cy=L.cy;x.save();x.fillStyle=INK;x.globalAlpha=.85;
+  if(achtel===8)x.fillRect(px-A*.7,L.y(6),A*1.4,A*.5);
+  else if(achtel===4)x.fillRect(px-A*.7,cy-A*.5,A*1.4,A*.5);
+  else if(achtel===2)pfad(x,'M-0.5 -1.9L0.6 -0.7L-0.4 0.5L0.5 1.8M0.5 1.8C-0.6 1.3 -0.9 2.3 -0.1 2.7',px,cy,A/1.25,A*.2);
+  else{x.beginPath();x.arc(px-A*.3,cy-A*.55,A*.24,0,6.2832);x.fill();pfad(x,'M-0.2 -0.5C0.3 -0.5 0.5 -0.7 0.6 -1.1L-0.4 1.6',px,cy,A/1.3,A*.2)}
+  x.restore()}
 function zeichne(g){
   const c=cv(),{w,h,d}=groesse(),x=c.getContext('2d');
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
-  const cy=h*.5,xk=w*.2,pps=(w-xk)/2.6,r=Math.min(h*.36,72),r0=Math.min(h*.13,26);
-  // Notenlinien
-  x.strokeStyle='rgba(43,33,24,.18)';x.lineWidth=1.5;
-  for(let k=-2;k<=2;k++){x.beginPath();x.moveTo(0,cy+k*r*.55);x.lineTo(w,cy+k*r*.55);x.stroke()}
-  if(!S){return}
-  const beat=S.R.ticks.length>1?S.R.ticks[1].t-S.R.ticks[0].t:.5,gd=ruhig()?Math.floor(g/(beat/4))*(beat/4):g;
-  const alle=S.R.noten,z=S.runde.zustand,farben=['#2a6fdb','#d9731a'];
+  if(!S){L={A:14,cy:h*.62,y:s=>h*.62+28-s*7};staffLinien(x,w,h,false);return}
+  L=lage(w,h);const{A,cy,xk,pps,clip,perk,y}=L;
+  const R=S.R,alle=R.noten,z=S.runde.zustand;
+  const ticksAlle=R.vorTicks.concat(R.ticks);
+  let gd=g;if(ruhig()){gd=ticksAlle[0].t;for(const k of ticksAlle)if(k.t<=g)gd=k.t}
+  const px=t=>xk+(t-gd)*pps;
+  staffLinien(x,w,h,perk);
+  // Schlüssel, Vorzeichen, Taktangabe
+  const ycl=perk?cy:y(2);
+  if(!perk){pfad(x,SCHLUESSEL_PFAD,8+A*1.2,ycl,A,A*.25);
+    for(let k=0;k<L.kr;k++){const b=KREUZ_REIHE[k];pfad(x,KREUZ_PFAD,8+A*2.8+k*A*1.0,y(KREUZ_STUFE[b]),A/3.2,A*.13)}}
+  else{x.fillStyle=INK;x.fillRect(8+A*.6,cy-A,A*.35,A*2);x.fillRect(8+A*1.3,cy-A,A*.35,A*2)}
+  const tkx=L.links-A*.9;x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';x.font=`800 ${Math.round(A*2.1)}px system-ui,sans-serif`;
+  const tk=String(R.takt||'4/4').split('/');x.fillText(tk[0],tkx,perk?cy-A*.95:y(6));x.fillText(tk[1],tkx,perk?cy+A*.95:y(2));
+  // alles, was läuft, hinter dem Schlüssel abschneiden
+  x.save();x.beginPath();x.rect(clip,0,w-clip,h);x.clip();
+  const oben=perk?cy-A*2:y(8),unten=perk?cy+A*2:y(0);
+  x.strokeStyle=INK;x.lineWidth=A*.14;
+  for(const t of R.taktlinien){const bx=px(t);if(bx<clip-5||bx>w+5)continue;x.beginPath();x.moveTo(bx,oben);x.lineTo(bx,unten);x.stroke()}
+  // Zählzeiten über dem Takt
+  const yn=Math.max(A*1.0,oben-A*3.6);let aktuell=null;
+  for(const k of ticksAlle)if(k.t<=g+.001)aktuell=k;
+  for(const k of ticksAlle){const bx=px(k.t);if(bx<clip-10||bx>w+10)continue;const jetzt=k===aktuell;
+    x.fillStyle=jetzt?'#d9731a':'rgba(43,33,24,.62)';x.font=`${jetzt||k.zahl===1?'800':'600'} ${Math.round(A*(jetzt?1.45:k.zahl===1?1.25:1.0))}px system-ui,sans-serif`;
+    if(!(g<0&&jetzt))x.fillText(String(k.zahl),bx,yn)}
+  for(const p of R.pausen)if(!perk){const bx=px(p.t)+A*.6;if(bx>clip-20&&bx<w+20)pause(x,bx,p.achtel)}
+  // Noten
   for(let i=0;i<alle.length;i++){
-    const n=alle[i],s=z[i],kx=xk+(n.t-gd)*pps,len=n.d*pps;
-    if(kx+len+r0<-10||kx-r0>w+10)continue;
-    const fertig=s.fertig&&s.druck!=null,verpasst=s.fertig&&s.druck==null;
-    x.globalAlpha=verpasst?.28:1;
-    const links=kx-r0,rx=(len+2*r0)/2;
-    x.beginPath();x.ellipse(links+rx,cy,rx,r0,0,0,6.2832);
-    x.fillStyle=fertig?'#ffd23f':s.druck!=null?'#ffe28a':farben[n.knopf]+'cc';x.fill();
-    x.lineWidth=2.5;x.strokeStyle=fertig?'#b8860b':'#2b2118';x.stroke();
-    x.beginPath();x.arc(kx,cy,r0*.85,0,6.2832);x.fillStyle=fertig?'#b8860b':'#2b2118';x.fill();
-    x.globalAlpha=1}
-  // Zielkreis (nur Anzeige)
-  const dt=(performance.now()-S.glanz)/1000,leuchten=ruhig()?(dt<.25?1:0):Math.max(0,1-dt/.45);
-  if(leuchten>0){x.beginPath();x.arc(xk,cy,r+8*leuchten,0,6.2832);x.fillStyle=S.glanzFarbe;x.globalAlpha=.55*leuchten;x.fill();x.globalAlpha=1}
-  x.beginPath();x.arc(xk,cy,r,0,6.2832);x.lineWidth=6;x.strokeStyle='#7a2e1d';x.stroke();
-  x.beginPath();x.arc(xk,cy,r-8,0,6.2832);x.lineWidth=2;x.strokeStyle='rgba(122,46,29,.4)';x.stroke();
-  // Einzählen
-  x.textAlign='center';x.textBaseline='middle';x.fillStyle='#2b2118';
-  if(S.phase==='einzaehlen'||g<0){
-    const l=S.R.vorTicks;let nr=0;for(let k=0;k<l.length;k++)if(g>=l[k].t-.05)nr=k+1;
-    x.font=`700 ${Math.round(r*1.1)}px system-ui,sans-serif`;x.fillText(nr>0?String(nr):'',xk,cy);
-    x.font=`600 ${Math.round(Math.min(h*.09,22))}px system-ui,sans-serif`;x.fillText(S.stufe==='selbst'?'Zähle mit …':'Gleich geht es los …',w*.62,h*.14)}
+    const n=alle[i],s=z[i],bx=px(n.t);
+    const breit=n.kurz?0:n.d*pps;if(bx+breit<clip-30||bx>w+30)continue;
+    const fertig=s.fertig&&s.druck!=null,verp=s.fertig&&s.druck==null,alpha=verp?.3:1;
+    let py,dir,form,opt={alpha,fill:fertig?'#ffb703':s.druck!=null?'#ffd23f':INK,fillHell:fertig?'#ffe9a0':'#fff'};
+    if(!perk){py=y(n.stufe);dir=n.stufe>=4?'ab':'auf';form=notenForm(n.achtel);opt.stufe=n.stufe;opt.vz=n.vz;opt.aufLinie=n.stufe%2===0;
+      opt.stiel=Math.max(A*3.5,dir==='auf'?py-cy:cy-py);
+      if(!n.kurz){x.save();x.globalAlpha=alpha*.55;x.fillStyle=s.druck!=null?'#ffb703':'#2a6fdb';x.fillRect(bx,py-A*.17,Math.max(2,breit),A*.34);x.restore();
+        if(s.druck!=null&&!s.fertig&&g>n.t){x.fillStyle='#ffb703';x.fillRect(bx,py-A*.17,Math.max(0,Math.min(breit,(g-n.t)*pps)),A*.34)}}}
+    else{form=notenForm(2);opt.scale=n.stark?1.3:1;
+      if(S.inst==='tamburin'){py=n.knopf?cy-A*1.25:cy+A*1.25;dir=n.knopf?'auf':'ab';opt.stiel=A*3}
+      else{py=cy;dir='auf';opt.stiel=A*3}
+      if(S.inst==='tamburin'&&!n.knopf)opt.fill=fertig?'#ffb703':INK}
+    note(x,bx,py,form,dir,opt)}
+  x.restore();
+  // Spiellinie und Kreis um den Notenkopf, der als Nächstes dran ist
+  let ziel=alle.findIndex((n,i)=>!z[i].fertig);let zy=cy;
+  if(ziel>=0){const n=alle[ziel];zy=!perk?y(n.stufe):S.inst==='tamburin'?(n.knopf?cy-A*1.25:cy+A*1.25):cy}
+  x.strokeStyle='rgba(122,46,29,.55)';x.lineWidth=A*.22;x.beginPath();x.moveTo(xk,perk?cy-A*3.4:y(11));x.lineTo(xk,perk?cy+A*3.4:y(-3));x.stroke();
+  const rr=A*1.55,dt=(performance.now()-S.glanz)/1000,leuchten=ruhig()?(dt<.25?1:0):Math.max(0,1-dt/.45);
+  if(leuchten>0){x.beginPath();x.arc(xk,zy,rr+A*.5*leuchten,0,6.2832);x.fillStyle=S.glanzFarbe;x.globalAlpha=.55*leuchten;x.fill();x.globalAlpha=1}
+  x.beginPath();x.arc(xk,zy,rr,0,6.2832);x.lineWidth=A*.3;x.strokeStyle='#7a2e1d';x.stroke();
+  // Vorlauf: große Zahl und „und los“
+  x.textAlign='center';x.textBaseline='middle';
+  if(g<0){
+    let vt=null;for(const k of R.vorTicks)if(k.t<=g+.001)vt=k;
+    if(vt){x.fillStyle=vt.los?'#d9731a':'#2b2118';x.font=`800 ${Math.round(A*(vt.zahl===1?4.2:3.2))}px system-ui,sans-serif`;
+      if(vt.los){x.textAlign='left';x.font=`800 ${Math.round(A*2.4)}px system-ui,sans-serif`;x.fillText('und los!',xk+A*2.2,Math.min(h-A*1.3,unten+A*2.6))}
+      else x.fillText(String(vt.zahl),xk,yn+A*.6)}
+    else{x.fillStyle=INK;x.font=`700 ${Math.round(A*1.4)}px system-ui,sans-serif`;x.textAlign='left';x.fillText('Gleich zählt es ein …',xk+A*2.2,yn+A*.6)}}
+  x.textAlign='center';
   // Hinweise der Proberunde
   if(S.probe&&S.phase==='lauf'){
     S.hinweis=S.hinweis==='halten …'?S.hinweis:hinweisFuer(g);
-    x.font=`700 ${Math.round(Math.min(h*.12,30))}px system-ui,sans-serif`;x.fillStyle='#7a2e1d';x.fillText(S.hinweis,w*.55,h*.14)}
+    x.font=`700 ${Math.round(A*1.5)}px system-ui,sans-serif`;x.fillStyle='#7a2e1d';x.fillText(S.hinweis,w*.62,h*.93)}
   // Wörter und Funken
   const jetztMs=performance.now();
   S.worte=S.worte.filter(k=>jetztMs-k.t<900);
-  for(const k of S.worte){const a=(jetztMs-k.t)/900,up=ruhig()?0:a*40;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(Math.min(h*.14,34))}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(20,cy-r-18-up-(k.hoch?34:0)))}
+  for(const k of S.worte){const a=(jetztMs-k.t)/900,up=ruhig()?0:a*A*2;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*1.9)}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(A*1.5,zy-rr-A*1.0-up-(k.hoch?A*2.2:0)))}
   x.globalAlpha=1;
   S.funken=S.funken.filter(k=>jetztMs-k.t<700);
-  for(const k of S.funken){const a=(jetztMs-k.t)/700,dd=ruhig()?k.v*.4:k.v*a;x.globalAlpha=1-a;x.fillStyle='#ffd23f';x.beginPath();x.arc(xk+Math.cos(k.w)*dd,cy+Math.sin(k.w)*dd,4,0,6.2832);x.fill()}
+  for(const k of S.funken){const a=(jetztMs-k.t)/700,dd=ruhig()?k.v*.4:k.v*a;x.globalAlpha=1-a;x.fillStyle='#ffd23f';x.beginPath();x.arc(xk+Math.cos(k.w)*dd,zy+Math.sin(k.w)*dd,4,0,6.2832);x.fill()}
   x.globalAlpha=1}
+function staffLinien(x,w,h,perk){
+  const A=L.A,cy=L.cy;x.strokeStyle=INK;x.lineWidth=A*.1;x.globalAlpha=.75;
+  const l=perk?[cy]:[0,2,4,6,8].map(s=>L.y(s));
+  for(const yy of l){x.beginPath();x.moveTo(6,yy);x.lineTo(w-4,yy);x.stroke()}x.globalAlpha=1}
 function hinweisFuer(g){
   let n=null;for(const m of S.R.noten){if(m.t+Math.max(m.d,.1)>=g-.2){n=m;break}}
-  if(!n)return'';
-  if(g<n.t-.9)return'';
+  if(!n||g<n.t-.9)return'';
   if(g<n.t-.25)return'gleich …';
-  if(g<=n.t+.25)return n.d>=S.runde.optionen.kurz?'jetzt drücken …':'jetzt drücken, gleich loslassen';
+  if(g<=n.t+.25)return!n.kurz?'jetzt drücken …':'jetzt drücken und loslassen';
   if(g<n.t+n.d-.1)return'halten …';
   return'loslassen'}
 
 /* ---------- Tastatur ---------- */
-const TASTEN={Space:0,KeyF:1,KeyJ:1};
 function taste(ev,an){
+  if(ev.code==='Escape'){if(an&&S){ev.preventDefault();stoppen();menueAn(true);$('start').focus()}return}
   if(!S||(S.phase!=='einzaehlen'&&S.phase!=='lauf'))return;
-  if(!(ev.code in TASTEN))return;
+  const viele=INSTRUMENTE[S.inst].knoepfe.length>1;
+  let k=-1;
+  if(viele){if(ev.code==='KeyF')k=0;else if(ev.code==='KeyJ'||ev.code==='Space')k=1}
+  else if(ev.code==='Space'||ev.code==='KeyF'||ev.code==='KeyJ')k=0;
+  if(k<0)return;
   ev.preventDefault();if(ev.repeat)return;
-  const viele=INSTRUMENTE[S.inst].knoepfe.length>1,k=viele?TASTEN[ev.code]:0;
   if(an){knopfAn(k,true);drueck(k,'t'+ev.code)}else{knopfAn(k,false);lass('t'+ev.code)}}
 
 /* ---------- Aufbau ---------- */
