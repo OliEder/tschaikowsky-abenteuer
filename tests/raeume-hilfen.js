@@ -18,10 +18,12 @@ const AKT3_MELODIEN=['trepak','chinesisch','arabisch','spanisch']; // Akt 3: Hö
 const MELODIEN_ALLE=Object.fromEntries(Object.entries(KATALOG.melodien).filter(([,m])=>!m.vorlaeufig&&!m.ohneBlatt)); // Melodien mit Blatt, Hören-Ort und Klängen (ohne vorläufige und ohne die nur für ein Vorspiel, wie den Schneeflockenwalzer)
 const MELODIEN=Object.fromEntries(Object.entries(MELODIEN_ALLE).filter(([id])=>!AKT3_MELODIEN.includes(id))); // die Melodien von Akt 1 und 2 (der Hauptlauf hält am Ende von Akt 2)
 const AKT1=['markt','buero','arbeitszimmer','buchladen','foyer','theater_aussen','plakatwand','buchladen_aussen'],AKT2=['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'];
-  AKT3=['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'];
+  AKT3=['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'],AKT4=['probebuehne','kulissenlager'];
 /* Orte von Akt 3: die neuen Räume und die Orte, die in alten Räumen erst nach dem Ende von Akt 2 erscheinen (der Hauptlauf hält am Ende von Akt 2, Akt 3 hat einen eigenen Suchlauf) */
 const AKT3_ALT=['markt.drehorgel_trepak','ballettsaal.korrepetitor','ballettsaal.iwanow_auftakt','ballettsaal.iwanow','ballettsaal.tafel','ballettsaal.kolja_bank','ballettsaal.ersatz_wirtssohn','ballettsaal.ersatz_teetochter','ballettsaal.ersatz_schiffsjunge','arbeitszimmer.notenpult5','arbeitszimmer.notenpult6','arbeitszimmer.frachtbrief'];
 const akt3Ort=k=>AKT3.includes(k.split('.')[0])||AKT3_ALT.includes(k);
+/* Akt 4: die neuen Räume und jeder Ort mit akt:4; der Hauptlauf hält am Ende von Akt 2, Akt 3 am Ende von Akt 3, Akt 4 hat einen eigenen Suchlauf (tests/raeume-akt4.test.js) */
+const akt4Ort=k=>{const[rid,id]=k.split('.');return AKT4.includes(rid)||((RAEUME[rid]||{orte:[]}).orte.find(o=>o.id===id)||{}).akt===4},spaeterOrt=k=>akt3Ort(k)||akt4Ort(k);
 const akt1Orte=()=>alleOrte().filter(([rid])=>AKT1.includes(rid)),AKT1_MELODIEN=['marsch','walzer','zuckerfee'];
 const knoten=o=>Object.values(o.knoten||{});
 const antworten=o=>knoten(o).flatMap(n=>n.optionen);
@@ -132,7 +134,7 @@ const REGEL='Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimme
 const skala=y=>22+Math.min(1,Math.max(0,(y-64)/28))*8,kind=(rid,y)=>skala(y)*(RAEUME[rid].massstab??1);
 const MASSSTAB={foyer:1.05,theater_aussen:0.95,buero:1.7,arbeitszimmer:1.45,markt:1.1,buchladen_aussen:1.05,buchladen:0.8,
   ballettsaal:1.4,zuschauerraum:1.2,orchestergraben:1.3,suesswaren_aussen:1.15,suesswaren:1.2,buehnenbau_aussen:1.05,buehnenbau:1.0,
-  kaffeehaus_aussen:0.9,kaffeehaus:1.3,teestube:1.15,hafen:0.85,instrumentenbauer_aussen:0.9,instrumentenbauer:1.6}; // gemessen an den Bildern (docs/arbeit/kern.md, K19c)
+  kaffeehaus_aussen:0.9,kaffeehaus:1.3,teestube:1.15,hafen:0.85,instrumentenbauer_aussen:0.9,instrumentenbauer:1.6,probebuehne:1.2,kulissenlager:1.2}; // Akt 4: probebuehne und kulissenlager sind geschätzt, nicht gemessen // gemessen an den Bildern (docs/arbeit/kern.md, K19c)
 /* Maße aus ansicht.js (strang/ansicht, A16c): PROPORTION.HELD_BASIS 20 (Kind 12 breit, 20 hoch im Grundmaß), Pip 6,1 breit und 10 hoch, 7,9 bis 14 neben der Mitte,
    links vom Kind (pipLinks), rechts, wenn er links aus dem Bild ragte. Der sichtbare Körper des Kindes ist etwa 0,4 seiner Höhe breit. */
 const HELD_BASIS=20,PIP_NAH=7.9,PIP_FERN=14,PIP_HOCH=10,TIPPKREIS=9;
@@ -143,7 +145,7 @@ const pultSoll=()=>ort('arbeitszimmer','notenpult');
 const imZimmer=(flaggen={})=>{const z=WELT.neu(RAEUME,START);for(const f of[...SZENE,'zehn_uhr'])z.flaggen[f]=true;Object.assign(z.flaggen,flaggen);z.raum='arbeitszimmer';z.tasche=['karte','schluessel','notenblatt'];z.flaggen.blatt_ganz=true;return z};
 const TUEREN=['foyer.eingangstuer','foyer.buerotuer','foyer.ballettsaal','foyer.buehne','foyer.zuschauerraum','orchestergraben.treppe','buero.strasse','buero.tuer','arbeitszimmer.treppe','buchladen.tuer_raus','theater_aussen.tuer','buchladen_aussen.tuer',
   'suesswaren_aussen.tuer','suesswaren.tuer','buehnenbau_aussen.tor','buehnenbau.tor',
-  'kaffeehaus_aussen.tuer','kaffeehaus.tuer','kaffeehaus.vorhang','teestube.bogen','instrumentenbauer_aussen.tuer','instrumentenbauer.tuer'];
+  'kaffeehaus_aussen.tuer','kaffeehaus.tuer','kaffeehaus.vorhang','teestube.bogen','instrumentenbauer_aussen.tuer','instrumentenbauer.tuer','probebuehne.luke','kulissenlager.tuer'];
 const nachBlatt1=(f={})=>{const z=imZimmer({tsch_blatt1:true,'kennt:walzer':true,blatt1_benannt:true,...f});z.tasche=['karte'];z.blaetter=['b1'];z.flaggen['abgelegt:arbeitszimmer.notenpult']=true;return z};
 const alleFlaggen=()=>{const z=WELT.neu(RAEUME,START);
   for(const id of Object.keys(MELODIEN)){z.flaggen['gehoert:'+id]=true;z.flaggen['kennt:'+id]=true}
@@ -162,4 +164,4 @@ const erreichbareRaeume=z=>{ // unabhängig von welt.js nachgespielt: Ausgänge 
       const ziele=r.art==='ausgang'?[d]:r.art==='karte'?Object.keys(KARTE.stationen).map(s=>{const e=WELT.klon(c);return WELT.reise(e,RAEUME,KARTE,s).ok?e:null}).filter(Boolean):[];
       for(const e of ziele)if(!da.has(e.raum)){da.add(e.raum);warte.push(e)}}}
   return da};
-module.exports={RAUM_IDS,FIGUREN,MELODIEN,MELODIEN_ALLE,AKT3_MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort};
+module.exports={RAUM_IDS,FIGUREN,MELODIEN,MELODIEN_ALLE,AKT3_MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,AKT4,akt4Ort,spaeterOrt,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort};

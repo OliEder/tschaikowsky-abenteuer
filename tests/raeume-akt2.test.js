@@ -1,5 +1,5 @@
 /* Raum-Tests: Akt 2 (K28) und die Auflagen K29 (aufgeteilt in K29, damit node --test die Dateien parallel ausführt; gemeinsame Hilfen in tests/raeume-hilfen.js) */
-const{RAUM_IDS,MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort}=require('./raeume-hilfen.js');
+const{spaeterOrt,AKT4,RAUM_IDS,MELODIEN,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort}=require('./raeume-hilfen.js');
 /* Suchläufe über eine veränderte Welt beginnen bei einem echten Stand aus dem Hauptlauf am Anfang des Blatts (Suchlauf je Abschnitt, schneller) */
 const ab=(n,R,start,ziel)=>PRUEFUNG.loesbar(R,KOMBI,start,ziel,{karte:KARTE,max:50000});
 const start3=()=>hauptAlle().find(z=>z.flaggen.auftrag2&&z.raum==='orchestergraben'&&!z.tasche.some(g=>/^blatt3_|^requisiten$/.test(g))&&!z.flaggen.staebe_geordnet);
@@ -205,12 +205,12 @@ test('Ende von Akt 2: Hafen und Instrumentenbauer erscheinen auf der Karte, gesp
   for(const id of['hafen','instrumentenbauer'])assert.ok(WELT.karteWeg(KARTE,'markt',id),id+' ohne Weg');
 });
 test('Die Akte: Ziel je Akt, Akt 1 und Akt 2 sind freigegeben (Akt 2 seit Version 0.17.0-alpha, Entscheidung des Auftraggebers vom 16.12.2026), Akt 3 noch nicht',()=>{
-  assert.deepEqual(AKTE.map(a=>[a.akt,a.freigegeben]),[[1,true],[2,true],[3,false]]);
-  assert.equal(AKTE[0].ziel,ZIEL_AKT1);assert.equal(AKTE[1].ziel,ZIEL);assert.equal(AKTE[2].ziel,require('../raeume.js').ZIEL_AKT3);
+  assert.deepEqual(AKTE.map(a=>[a.akt,a.freigegeben]),[[1,true],[2,true],[3,false],[4,false]]);
+  assert.equal(AKTE[0].ziel,ZIEL_AKT1);assert.equal(AKTE[1].ziel,ZIEL);assert.equal(AKTE[2].ziel,require('../raeume.js').ZIEL_AKT3);assert.equal(typeof AKTE[3].ziel,'function');
   assert.equal(ort('foyer','zuschauerraum').akt_ende,1,'die Tür in Akt 2 trägt das Ende von Akt 1');
 });
 test('Suchlauf Akt 2: vier Blätter sind erreichbar, ohne Sackgasse; kein Ort bleibt unerreicht',()=>{
-  const r=hauptlauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie.filter(k=>!akt3Ort(k)),[]);
+  const r=hauptlauf();assert.equal(r.loesbar,true);assert.deepEqual(r.sackgassen,[]);assert.deepEqual(r.nie.filter(k=>!spaeterOrt(k)),[]);
   assert.ok(r.alle.some(z=>z.flaggen.akt2_ende),'das Ende von Akt 2 wird erreicht');assert.ok(!r.alle.some(z=>z.flaggen.auftrag3),'der Hauptlauf hält am Ende von Akt 2');
 });
 test('Alte Stände am Ende von Akt 1 (Rundbogentür schon als Ansehen-Ort angetippt) bekommen den Übergang in Akt 2',()=>{
@@ -273,7 +273,7 @@ test('Voraussetzungen von Akt 2 halten in jedem Zustand des Hauptlaufs (Pult, Kl
 });
 test('Die Akte tragen Titel und Ausblick; das ganze Spiel hat acht Blätter; der Ausblick nach Akt 1 verspricht nichts, solange Akt 2 nicht freigegeben ist',()=>{
   const{BLAETTER_GESAMT}=require('../raeume.js');assert.equal(BLAETTER_GESAMT,8);
-  assert.deepEqual(AKTE.map(a=>a.titel),['Ankunft und Auftrag','Durch den Schnee ins Süßigkeitenreich','Im Reich der Süßigkeiten']);
+  assert.deepEqual(AKTE.map(a=>a.titel),['Ankunft und Auftrag','Durch den Schnee ins Süßigkeitenreich','Im Reich der Süßigkeiten','Orchester und Uraufführung']);
   for(const a of AKTE)assert.ok(a.ausblick.length>=1&&a.ausblick.length<=2,a.akt);
   if(!AKTE[1].freigegeben)assert.ok(!/Probe|Akt 2|Süßwaren|Werkstatt|geht es weiter|gleich/i.test(AKTE[0].ausblick.join(' ')),'Ausblick verspricht Akt 2: '+AKTE[0].ausblick);
   assert.deepEqual(PRUEFUNG.pruefen(RAEUME,KOMBI,START,{...extra,akte:AKTE,blaetterGesamt:BLAETTER_GESAMT}),[]);

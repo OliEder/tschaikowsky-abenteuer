@@ -6,8 +6,8 @@ const{ZIEL_AKT3}=require('../raeume.js');
 /* Stand am Ende von Akt 2 aus dem Hauptlauf; Suchlauf von Akt 3 ab diesem Stand */
 const endeAkt2=()=>WELT.klon(hauptAlle().find(z=>z.flaggen.akt2_ende));
 const L3=new Map();
-const akt3Lauf=(ziel=z=>!!z.flaggen.auftrag3,R=RAEUME,name='auftrag3')=>{if(R!==RAEUME)return PRUEFUNG.loesbar(R,KOMBI,endeAkt2(),ziel,{karte:KARTE,max:50000,alle:true});
-  if(!L3.has(name))L3.set(name,PRUEFUNG.loesbar(RAEUME,KOMBI,endeAkt2(),ziel,{karte:KARTE,max:50000,alle:true}));return L3.get(name)};
+const akt3Lauf=(ziel=z=>!!z.flaggen.auftrag3,R=RAEUME,name='auftrag3')=>{if(R!==RAEUME)return PRUEFUNG.loesbar(R,KOMBI,endeAkt2(),ziel,{karte:KARTE,max:50000,alle:true,halt:z=>!!z.flaggen.akt3_ende});
+  if(!L3.has(name))L3.set(name,PRUEFUNG.loesbar(RAEUME,KOMBI,endeAkt2(),ziel,{karte:KARTE,max:50000,alle:true,halt:z=>!!z.flaggen.akt3_ende}));return L3.get(name)};
 const imAkt3=()=>{const z=endeAkt2();z.flaggen.auftrag3=true;z.flaggen['gehoert:trepak']=true;z.flaggen['kennt:trepak']=true;z.flaggen.hat_gehoert=true;return z};
 const AKT3_ORTE=()=>alleOrte().filter(([rid,o])=>akt3Ort(rid+'.'+o.id)).map(([rid,o])=>rid+'.'+o.id);
 
@@ -109,7 +109,7 @@ test('Freigabe-Schnitt: WELT.freigabe merkt im Stand den letzten freigegebenen A
 test('Freigabe-Schnitt: mit entwurf:true oder freigegebenem Akt 3 gilt nichts davon; ein Stand ohne frei (Tests, Suchlauf) sieht alles',()=>{
   const z=endeAkt2();z.frei=2;WELT.freigabe(z,AKTE,{entwurf:true});assert.equal(z.frei,undefined);
   z.raum='ballettsaal';assert.equal(WELT.eintritt(z,RAEUME),'korrepetitor');
-  const A=AKTE.map(a=>({...a,freigegeben:true}));WELT.freigabe(z,A);assert.equal(z.frei,3);assert.equal(WELT.eintritt(z,RAEUME),'korrepetitor');
+  const A=AKTE.map(a=>({...a,freigegeben:true}));WELT.freigabe(z,A);assert.equal(z.frei,4);assert.equal(WELT.eintritt(z,RAEUME),'korrepetitor');
   WELT.freigabe(z,AKTE.map(a=>({...a,freigegeben:a.akt===1})));assert.equal(z.frei,1);
   const s=WELT.stationen(endeAkt2(),KARTE).find(t=>t.id==='hafen');assert.match(s.lines[0],/Iwanow/,'freigegeben: die Auskunft nennt Iwanow');
 });

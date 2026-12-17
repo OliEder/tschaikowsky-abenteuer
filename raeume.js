@@ -129,6 +129,14 @@ const RAEUME={
       passend zum Stand; die erste passende Reihe zählt. Für spätere Blätter kommen Reihen dazu. */
    {id:'tsch',art:'gespraech',x:68,y:86,cap:'Tschaikowski',figur:'tsch',
     rat:{ab:3,reihen:[ // das jüngste Blatt zuerst: seine Reihen gelten erst nach dem vorigen
+     {id:'b8_nennen',wenn:['tsch_blatt8','kennt:zuckerfee'],nicht:['blatt8_benannt'],hinweise:['T|Mein achtes Blatt … klingt es nicht zart und geheimnisvoll, wie kleine Glöckchen?','T|Diese Melodie hast du schon einmal gehört, in einem Laden voller Bücher. Sag mir am Pult, wie sie heißt!']},
+     {id:'b8_zeigen',wenn:['blatt8_ganz'],nicht:['tsch_blatt8'],hinweise:['T|Das letzte Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
+     {id:'b8_zusammen',hat:['blatt8_a','blatt8_b'],nicht:['blatt8_ganz'],hinweise:['T|Zwei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
+     {id:'b8_suchen',wenn:['blatt7_benannt'],nicht:['blatt8_ganz'],hinweise:['T|Das letzte Blatt? Im Ballettsaal übt Warja einen zarten Tanz am Klavier.','T|Und ich wollte dir etwas auf der Probebühne zeigen. Dort steht unser Geheimnis, die Celesta.']},
+     {id:'b7_nennen',wenn:['tsch_blatt7','kennt:trepak'],nicht:['blatt7_benannt'],hinweise:['T|Mein siebtes Blatt … ist die Melodie nicht schnell und stampfend, wie ein wilder Tanz?','T|Diese Melodie hast du auf dem Weihnachtsmarkt und im Ballettsaal gehört. Sag mir am Pult, wie sie heißt!']},
+     {id:'b7_zeigen',wenn:['blatt7_ganz'],nicht:['tsch_blatt7'],hinweise:['T|Schon wieder ein ganzes Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
+     {id:'b7_zusammen',hat:['blatt7_a','blatt7_b'],nicht:['blatt7_ganz'],hinweise:['T|Zwei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
+     {id:'b7_suchen',wenn:['auftrag4'],nicht:['blatt7_ganz'],hinweise:['T|Das siebte Blatt? Der Dirigent braucht den Trepak für das Orchester.','T|Im Orchestergraben und im Ballettsaal wird gerade dafür geübt.']},
      {id:'b6_nennen',wenn:['tsch_blatt6','kennt:arabisch'],nicht:['blatt6_benannt'],hinweise:['T|Mein sechstes Blatt … ist die Melodie nicht langsam und geheimnisvoll, fast wie ein Schlaflied?','T|Diese Melodie hast du im Kaffeehaus gehört. Sag mir am Pult, wie sie heißt!']},
      {id:'b6_zeigen',wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],hinweise:['T|Schon wieder ein ganzes Blatt? Zeig her!','T|Leg es aufs Notenpult. Dann spiele ich es dir vor.']},
      {id:'b6_zusammen',hat:['blatt6_a','blatt6_b','blatt6_c'],nicht:['blatt6_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
@@ -158,7 +166,7 @@ const RAEUME={
      {id:'stueck_a',hat:['blatt_a'],ohne:['blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein? Papier fliegt ja nicht weit.','T|Im Büro nebenan liegt so viel Papier herum. Hast du dort schon überall nachgesehen?']},
      {id:'stueck_b',hat:['blatt_b'],ohne:['blatt_a'],nicht:['blatt_ganz'],hinweise:['T|Ein halbes Blatt … Wo mag das andere Stück sein?','T|Ich war zuletzt auf dem Weihnachtsmarkt. Vielleicht liegt dort noch etwas?']},
      {id:'kein',ohne:['blatt_a','blatt_b'],nicht:['blatt_ganz'],hinweise:['T|Meine Notenblätter, meine Notenblätter … Wo hatte ich sie nur zuletzt?','T|Auf dem Weihnachtsmarkt! Da war ich zuletzt. Such dort einmal ganz genau.']}]},
-    start:[{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['blatt4_benannt'],nicht:['akt2_ende'],knoten:'ende2'},{wenn:['blatt6_benannt'],nicht:['akt3_ende'],knoten:'ende3'},{wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],knoten:'gefunden3'},{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],knoten:'gefunden4'},{wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],knoten:'gefunden5'},{wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],knoten:'gefunden6'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
+    start:[{wenn:['blatt8_benannt'],nicht:['generalprobe'],knoten:'ende4'},{wenn:['blatt8_ganz'],nicht:['tsch_blatt8'],knoten:'gefunden8'},{wenn:['blatt7_ganz'],nicht:['tsch_blatt7'],knoten:'gefunden7'},{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'},{wenn:['blatt1_benannt'],nicht:['blatt2_suche'],knoten:'blatt2'},{wenn:['blatt4_benannt'],nicht:['akt2_ende'],knoten:'ende2'},{wenn:['blatt6_benannt'],nicht:['akt3_ende'],knoten:'ende3'},{wenn:['blatt3_ganz'],nicht:['tsch_blatt3'],knoten:'gefunden3'},{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],knoten:'gefunden4'},{wenn:['blatt5_ganz'],nicht:['tsch_blatt5'],knoten:'gefunden5'},{wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],knoten:'gefunden6'},{wenn:['t_gruss'],knoten:'wieder'},{knoten:'hallo'}], // nach Blatt 1 zuerst der Auslöser für Blatt 2
     knoten:{ // man kennt sich aus der Anfangsszene: keine Vorstellung, sondern Tiefe (Lebenslauf, Auftrag, Melodien); er ist die Anlaufstelle für jeden Fund
      hallo:{lines:['T|Schön, dass du vorbeischaust! Hast du schon etwas gefunden?'],optionen:[
        {text:'Ich habe etwas gefunden!',nicht:['blatt2_benannt'],setzt:['t_gruss'],weiter:'fund'}, // Anlaufstelle: ein ganzes Blatt oder ein Stück (Zwischenknoten fund, höchstens vier Antworten)
@@ -191,6 +199,13 @@ const RAEUME={
      ende3b:{lines:['T|Hör einmal, so ähnlich klingt der Tanz der Fee im Reich der Süßigkeiten, nur wie aus Glas.','T|Als Nächstes probt das Orchester im Orchestergraben. Komm mit!'],vorspiel:{instrument:'klavier',melodie:'zuckerfee'},wissen:'akt3',
        verweis:['T|Alles, was wir in diesem Akt entdeckt haben, steht in deinem Notizbuch.'],optionen:[
        {text:'Auf zum Orchestergraben!',setzt:['akt3_ende'],akt_ende:3,ende:true}]},
+     /* Akt 4: Blatt 7 und 8, dann die Generalprobe */
+     gefunden8:{lines:['T|Das letzte Blatt! Jetzt sind es alle acht.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
+       {text:'Gern!',setzt:['tsch_blatt8'],ende:true}]},
+     gefunden7:{lines:['T|Das siebte Blatt! Jetzt fehlt nur noch eins.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
+       {text:'Gern!',setzt:['tsch_blatt7'],ende:true}]},
+     ende4:{lines:['T|Acht Blätter liegen auf meinem Pult! Du hast die ganze Stadt abgelaufen und das ganze Orchester kennengelernt.','T|Jetzt kann die Generalprobe beginnen. Komm mit auf die Probebühne, dort steht die Celesta!'],optionen:[
+       {text:'Auf zur Generalprobe!',setzt:['generalprobe'],ende:true}]},
      gefunden6:{lines:['T|Das sechste Blatt! Jetzt fehlen nur noch zwei.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
        {text:'Gern!',setzt:['tsch_blatt6'],ende:true}]},
      gefunden5:{lines:['T|Das fünfte Blatt! Ein Tanz aus dem Reich der Süßigkeiten, jetzt fehlt nur noch ein Blatt, bevor es richtig losgeht.','T|Leg es auf das Notenpult, dann spiele ich es dir vor.'],optionen:[
@@ -321,7 +336,7 @@ const RAEUME={
     nach:['T|Richtig, der Chinesische Tanz! Die Flöten spielen hoch und hüpfend, darunter tupfen die Fagotte immer dasselbe Muster.','T|Im Ballett steht er für den Tee. Das fünfte Blatt liegt auf dem Pult.'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der Tee ausschenkt.','P|Denk an die Spieluhr in der Teestube. Wie hat die Teedame das Stück genannt?']},
    /* Stück B von Blatt 2: Tschaikowskis Fotoalbum auf dem Klavier, Bilder seines Lebens ordnen (braucht sein Gespräch über den Lebenslauf) */
-   {id:'notenpult6',akt:3,art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt','blatt4_benannt','auftrag3','blatt5_benannt']},braucht:['tsch_blatt6'],mit:'notenblatt6',nimmt:true,blatt:'b6',flagge:'blatt6_benannt',
+   {id:'notenpult6',akt:3,art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt','blatt4_benannt','auftrag3','blatt5_benannt'],nicht:['blatt6_benannt']},braucht:['tsch_blatt6'],mit:'notenblatt6',nimmt:true,blatt:'b6',flagge:'blatt6_benannt',
     leitet:{wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],ort:'tsch',knoten:'gefunden6'},
     sperrgrund:'E|Auf dem Pult liegen schon fünf Blätter. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
     raetsel:{benennen:'arabisch',nachhoeren:true,wissen:'blatt6',
@@ -335,6 +350,35 @@ const RAEUME={
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
     nach:['T|Richtig, der Arabische Tanz! Die Streicher spielen gedämpft, und darüber seufzen die Holzbläser.','T|Im Ballett steht er für den Kaffee. Das sechste Blatt liegt auf dem Pult.'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der Kaffee ausschenkt.','P|Denk an den Musiker im Kaffeehaus. Wie hat der Wirt das Stück genannt?']},
+   /* Akt 4: Pult 7 (Trepak, Name vom Drehorgelspieler und vom Pianisten) und Pult 8 (Tanz der Zuckerfee, Name von der Musikdose im Buchladen) */
+   {id:'notenpult7',akt:4,art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt','blatt4_benannt','blatt5_benannt','blatt6_benannt','auftrag3','akt3_ende'],nicht:['blatt7_benannt']},braucht:['tsch_blatt7'],mit:'notenblatt7',nimmt:true,blatt:'b7',flagge:'blatt7_benannt',
+    leitet:{wenn:['blatt7_ganz'],nicht:['tsch_blatt7'],ort:'tsch',knoten:'gefunden7'},
+    sperrgrund:'E|Auf dem Pult liegen schon sechs Blätter. Für das nächste brauchst du wieder ein ganzes Notenblatt.',
+    raetsel:{benennen:'trepak',nachhoeren:true,wissen:'blatt7',
+     summen:['T|Summ erst einmal, was auf diesem Blatt steht.'],
+     vorspielen:['T|Und jetzt spiele ich es dir vor. Hör gut zu!'],
+     frage:['T|Diese Melodie ist schnell und stampfend. Wie heißt das Stück?'],
+     nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
+     spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich noch einmal um, wo man eine Kurbel dreht und wo geübt wird.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
+     vergleich:{marsch:['T|So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt ist viel wilder und schneller. Hör noch einmal!'],
+      chinesisch:['T|So klingt der Chinesische Tanz: hoch und hüpfend. Mein Blatt stampft. Hör noch einmal!']},
+     falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
+    nach:['T|Richtig, der Trepak! Ein russischer Tanz, schnell, laut und stampfend, und er wird immer schneller.','T|In vielen Aufführungen tanzen dazu Zuckerstangen. Das siebte Blatt liegt auf dem Pult!'],
+    hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der eine Kurbel dreht, oder jemand am Klavier.','P|Denk an den Weihnachtsmarkt und an den Ballettsaal. Wie wurde das Stück dort genannt?']},
+   {id:'notenpult8',akt:4,art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt','blatt3_benannt','blatt4_benannt','blatt5_benannt','blatt6_benannt','blatt7_benannt','auftrag3','akt3_ende'],nicht:['blatt8_benannt']},braucht:['tsch_blatt8'],mit:'notenblatt8',nimmt:true,blatt:'b8',flagge:'blatt8_benannt',
+    leitet:{wenn:['blatt8_ganz'],nicht:['tsch_blatt8'],ort:'tsch',knoten:'gefunden8'},
+    sperrgrund:'E|Auf dem Pult liegen schon sieben Blätter. Für das letzte brauchst du wieder ein ganzes Notenblatt.',
+    raetsel:{benennen:'zuckerfee',nachhoeren:true,wissen:'blatt8',
+     summen:['T|Summ erst einmal, was auf diesem Blatt steht.'],
+     vorspielen:['T|Und jetzt spiele ich es dir vor. Hör gut zu!'],
+     frage:['T|Diese Melodie ist zart und geheimnisvoll, wie kleine Glöckchen. Wie heißt das Stück?'],
+     nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
+     spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich noch einmal dort um, wo Bücher stehen und eine Musikdose spielt.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
+     vergleich:{walzer:['T|So klingt der Blumenwalzer: eins, zwei, drei, weit und schwingend. Mein Blatt glitzert leiser und zarter. Hör noch einmal!'],
+      trepak:['T|So klingt der Trepak: schnell und stampfend. Mein Blatt ist ganz zart. Hör noch einmal!']},
+     falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
+    nach:['T|Richtig, der Tanz der Zuckerfee! Es klingt, als würden kleine Glöckchen tanzen.','T|Alle acht Blätter liegen jetzt auf dem Pult!'],
+    hinweise:['P|Auf dem Pult ist Platz für das letzte Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir den Namen dieser Melodie gesagt? Jemand, der Bücher verkauft.','P|Denk an die Musikdose im Buchladen. Wie hat der Buchhändler das Stück genannt?']},
    /* K31d, Stück B von Blatt 6: Tschaikowskis Frachtbrief für die Kiste aus Paris; er liegt erst da, wenn der Hafenarbeiter nach ihm gefragt hat (kiste_gefragt) */
    {id:'frachtbrief',akt:3,art:'gegenstand',x:90,y:66,cap:'Frachtbrief',zeige:{wenn:['kiste_gefragt']},gibt:'frachtbrief',flagge:'frachtbrief_da',
     lines:['E|Auf dem Schreibtisch liegt ein Zettel mit Stempel und Unterschrift: der Frachtbrief für die Kiste aus Paris.','T|Ach, du holst meine Kiste? Hier ist der Frachtbrief, ich habe ihn schon unterschrieben. Aber verrate niemandem, was darin ist!'],
@@ -626,6 +670,24 @@ const RAEUME={
     start:[{knoten:'hallo'}],knoten:{hallo:{lines:['Y|Kolja zeigt mir die Schritte von der Bank aus. Ich zähle laut mit, dann verliere ich den Takt nicht.','Y|Ich bin ein bisschen aufgeregt, aber es macht Spaß. Meine Mutter schickt Tee für alle.'],optionen:[{text:'Viel Erfolg!',ende:true}]}}},
    {id:'ersatz_schiffsjunge',akt:3,art:'gespraech',x:88,y:80,cap:'Schiffsjunge',figur:'schiffsjunge',zeige:{wenn:['kolja_aus','ersatz_schiffsjunge'],nicht:['ersatz_wirtssohn','ersatz_teetochter']},
     start:[{knoten:'hallo'}],knoten:{hallo:{lines:['J|Kolja zeigt mir die Schritte von der Bank aus. Hier schaukelt zum Glück nichts!','J|Ich bin ein bisschen aufgeregt, aber es macht Spaß. Aufs Tanzen freue ich mich mehr als auf jede Seefahrt.'],optionen:[{text:'Viel Erfolg!',ende:true}]}}},
+   /* Akt 4, Blatt 7 Stück C (Entwurf: den Takt mittippen; gebaut als Hörfrage, das Notenspiel ist noch in der Werkstatt) */
+   {id:'trepak_probe',akt:4,art:'raetsel',x:100,y:32,cap:'Trepak-Probe',zeige:{wenn:['auftrag4']},braucht:['kennt:trepak'],gibt:'blatt7_b',flagge:'trepak_getippt',
+    sperrgrund:'P|Iwanow probt mit den Kindern einen wilden Tanz. Hast du ihn schon richtig gehört? Hör dich noch einmal um!',
+    nachFund:[{hat:['blatt7_a'],lines:['P|Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{choice:'Iwanow lässt den Trepak am Klavier spielen, und die Kinder stampfen im Takt. Wie viele Schläge zählt er in jedem Takt?',a:['Zwei, schnell und kräftig','Drei, schwingend wie bei einem Walzer','Vier, ruhig und langsam'],
+     klaenge:[{melodie:'trepak',fassung:'klavier'}],
+     why:'I|Hör genau hin und stampf mit: Der Trepak geht eins, zwei, eins, zwei, schnell und kräftig.'},
+    nach:['I|Zwei Schläge, genau! Und seht nur: Auf dem Klavier lag ein Notenstück, das der Pianist vergessen hat.'],
+    hinweise:['P|Iwanow probt den Trepak mit den Kindern.','P|Hör genau hin und stampf mit. Wie viele Schläge gehören zusammen?','P|Der Trepak geht eins, zwei, eins, zwei: zwei Schläge in jedem Takt.']},
+   /* Akt 4, Blatt 8 Stück A (Entwurf: vier Abschnitte der Melodie nach Gehör ordnen; gebaut als Hörfrage hoch und tief) */
+   {id:'warja_ueben',akt:4,art:'raetsel',x:44,y:34,cap:'Warja am Klavier',zeige:{wenn:['blatt7_benannt']},braucht:['kennt:zuckerfee'],gibt:'blatt8_a',flagge:'warja_geholfen',
+    sperrgrund:'P|Warja übt einen zarten Tanz am Klavier. Kennst du die Melodie schon? Hör dich in einem Laden voller Bücher um.',
+    nachFund:[{hat:['blatt8_b'],lines:['P|Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{choice:'Warja übt den Tanz der Zuckerfee am Klavier und kommt immer an derselben Stelle heraus. Hör gut zu: Klingt die Melodie am Ende höher oder tiefer als am Anfang?',a:['Tiefer: Am Schluss sinkt sie nach unten und bleibt lange liegen','Höher: Am Schluss steigt sie immer weiter nach oben','Gleich hoch: Sie bleibt immer auf demselben Ton'],
+     klaenge:[{melodie:'zuckerfee',fassung:'klavier'}],
+     why:'W|Hör auf den Schluss: Die letzten Töne sinken nach unten, und der allerletzte klingt lange.'},
+    nach:['W|Genau, tiefer! Jetzt weiß ich, wo ich herauskomme. Danke! Hier, das lag in meinem Notenheft.'],
+    hinweise:['P|Warja übt am Klavier.','P|Vergleiche den Anfang mit dem Schluss: Wo klingt es höher, wo tiefer?','P|Die Melodie beginnt hoch und sinkt am Schluss nach unten.']},
    {id:'bank',art:'ansehen',x:48,y:66,cap:'Bank mit Ballettschuhen',zeige:{nicht:['kolja_aus']}, // nach dem Unfall sitzt Kolja dort (kolja_bank)
     flaeche:[[35,60,62,76]],
     reaktionen:[{id:'schuhe',wissen:'spitzenschuhe',lines:['E|Auf der Bank liegen Ballettschuhe. Bei einigen ist die Spitze ganz hart.','P|Damit tanzen die großen Ballerinas auf den Zehenspitzen!']}],
@@ -638,10 +700,12 @@ const RAEUME={
 
  zuschauerraum:{musik:'orchester',titel:'Zuschauerraum',bild:'img/szenen/zuschauerraum.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Zuschauerraum.','Lass uns in den Zuschauerraum gehen und uns dort noch einmal genau umsehen.'),massstab:1.2,
   /* Probe mit Bühnenbild: solange die Kulissen stehen und Akt 2 läuft, ist der Vorhang offen (Festsaal auf der Bühne) */
-  bilder:[{wenn:['buehnenbild_steht'],nicht:['akt2_ende'],bild:'img/szenen/zuschauerraum-probe.jpg'}],
+  bilder:[{wenn:['buehnenbild_steht'],nicht:['akt2_ende'],bild:'img/szenen/zuschauerraum-probe.jpg'},{wenn:['finale'],bild:'img/szenen/zuschauerraum-probe.jpg'}], // Akt 4: im Finale ist der Vorhang auf (Bild der Loge folgt)
   weg:[[56,95],[80,95],[104,95]],
   tiefe:{gang:[[80,95],[80,80]],yUnten:95,massUnten:1.2,yOben:80,massOben:0.6}, // B19: der Mittelgang führt von unten nach oben zur Bühne, dabei werden Kind und Pip kleiner (Rückansicht)
-  eingaenge:{tuer:[58,95],graben:[62,95]}, // links im Mittelgang, damit Kind und Pip den Graben vorn nicht verdecken
+  eingaenge:{tuer:[58,95],graben:[62,95],buehne:[56,95]},
+  eintritt:[{akt:4,wenn:['loge_frei'],nicht:['finale'],ort:'loge'}], // Akt 4: die Uraufführung beginnt
+  // links im Mittelgang, damit Kind und Pip den Graben vorn nicht verdecken
   orte:[
    {id:'tuer',art:'ausgang',x:12,y:92,cap:'Zurück ins Foyer',darstellung:'platz',fuehrt:'Foyer',flaeche:[[0,84,28,100]],ziel:['foyer','zuschauerraum']},
    {id:'graben',art:'ausgang',x:80,y:73,cap:'Hinunter in den Orchestergraben',darstellung:'platz',fuehrt:'Orchestergraben',flaeche:[[54,70,106,77]],ziel:['orchestergraben','treppe']},
@@ -649,7 +713,7 @@ const RAEUME={
     reaktionen:[{id:'zu',lines:['E|Der blaue Vorhang ist zu. Dahinter liegt die Bühne.','P|Wenn er aufgeht, beginnt das Ballett!']}],
     sonst:[['E|Goldene Fransen hängen am Vorhang.'],['P|Ich würde so gern einmal dahinter schauen.']]},
    /* Stück B von Blatt 4: die Probe mit Bühnenbild, zwei Ausschnitte nacheinander, den Wechsel beschreiben (der Dirigent schickt das Kind hier hinauf) */
-   {id:'probe2',art:'raetsel',x:80,y:52,cap:'Bühne',flaeche:[[57,35,103,68]],zeige:{wenn:['buehnenbild_steht']},braucht:['kennt:rohrfloeten','kennt:marsch'],gibt:'blatt4_b',
+   {id:'probe2',art:'raetsel',x:80,y:52,cap:'Bühne',flaeche:[[57,35,103,68]],zeige:{wenn:['buehnenbild_steht'],nicht:['akt3_ende']},braucht:['kennt:rohrfloeten','kennt:marsch'],gibt:'blatt4_b',
     sperrgrund:'E|Auf der Bühne steht schon das Bühnenbild, aber die Probe hat noch nicht begonnen. Unten im Orchestergraben proben erst die Flöten.',
     nachFund:[{hat:['blatt4_a'],ohne:['blatt4_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_c'],ohne:['blatt4_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_a','blatt4_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
     raetsel:{choice:'Das Orchester spielt erst ein Stück vom Weihnachtsfest, dann eins aus dem Reich der Süßigkeiten. Wie verändert sich die Musik?',
@@ -658,18 +722,48 @@ const RAEUME={
      why:'G|Hör noch einmal: Der Marsch stampft kräftig, dann hüpfen die Flöten leicht und hoch.'},
     nach:['G|Genau, ein richtiger Stimmungswechsel! Das ruft dir der Dirigent von unten zu.','G|Übrigens: Das hier lag in meinem falschen Notenstapel. Gehört es zu Tschaikowskis Blättern?'],
     hinweise:['P|Der Vorhang ist offen, jetzt wird mit dem Bühnenbild geprobt.','P|Erst klingt die Musik so, dann ganz anders. Wie genau?','P|Erst klingt es laut und kräftig, dann leicht und hoch. Sag das dem Dirigenten.']},
-   {id:'kronleuchter',art:'ansehen',x:80,y:16,cap:'Kronleuchter',flaeche:[[66,6,94,28]],
-    reaktionen:[{id:'licht',lines:['E|Über dem Saal hängt ein riesiger Kronleuchter mit vielen Kerzen.','P|Wer den wohl anzündet? Bestimmt jemand mit einer sehr langen Leiter.']}],
+   /* Akt 4: zur Probebühne und zur Uraufführung */
+   {id:'buehnentreppe',akt:4,art:'ausgang',x:140,y:72,cap:'Hinauf auf die Probebühne',darstellung:'platz',fuehrt:'Probebühne',flaeche:[[132,68,150,80]],zeige:{wenn:['akt3_ende']},ziel:['probebuehne','saal']},
+   {id:'loge',akt:4,art:'gespraech',x:132,y:50,cap:'Loge',flaeche:[[122,40,146,66]],zeige:{wenn:['loge_frei']},
+    start:[{wenn:['akt4_ende'],knoten:'danach'},{wenn:['finale'],knoten:'zettel'},{knoten:'platz'}],
+    knoten:{
+     platz:{lines:['E|Die Uraufführung! Der Saal ist voll, die Lichter gehen aus. Du sitzt neben Tschaikowski in der Loge, Pip auf der Brüstung.','K|Pst! Ich sitze oben an der Kette des Kronleuchters. Von hier sieht man am besten!'],optionen:[
+       {text:'Und was spielen sie?',weiter:'programm'}]},
+     programm:{lines:['T|Hier ist der Programmzettel mit den acht Stücken, in der Reihenfolge des Balletts. Such dir aus, was du hören möchtest.','T|Auf der Bühne siehst du zu jedem Stück ein Zeichen. Tipp es an, dann spielt das Orchester.'],optionen:[
+       {text:'Vorhang auf!',setzt:['finale'],ende:true}]},
+     zettel:{lines:['T|Such dir ein Stück aus dem Programm aus. Alle acht Stücke gehören zu unserem Ballett.'],optionen:[
+       {text:'Ich möchte noch etwas hören.',ende:true},
+       {text:'Ist die Aufführung zu Ende?',weiter:'applaus'}]},
+     applaus:{lines:['E|Der Vorhang fällt, und im Saal brandet Applaus auf. Tschaikowski steht auf und verbeugt sich.','T|Danke dir! Ohne dich gäbe es heute keine Musik. Acht Blätter, alle Tänze und eine heile Celesta!'],optionen:[
+       {text:'Wie war es damals wirklich?',weiter:'echt'}]},
+     echt:{lines:['T|Die wirkliche Uraufführung war im Dezember im Mariinski-Theater in Sankt Petersburg.','T|Zuerst gefiel das Ballett nicht allen. Heute spielt man es jedes Jahr zu Weihnachten auf der ganzen Welt.'],wissen:'urauffuehrung',
+       verweis:['T|Die wirkliche Uraufführung steht in deinem Notizbuch.'],optionen:[
+       {text:'Ein schönes Ende!',weiter:'schluss'}]},
+     schluss:{lines:['T|Jetzt ist das Abenteuer zu Ende, und du hast es möglich gemacht. Danke, dass du dabei warst!','P|Und das Notizbuch kann dir zeigen, was wir alles gefunden haben.'],wissen:'akt4',
+       verweis:['T|Was wir in diesem Akt entdeckt haben, steht in deinem Notizbuch.'],optionen:[
+       {text:'Das war ein tolles Abenteuer!',setzt:['akt4_ende','spiel_ende'],akt_ende:4,ende:true}]},
+     danach:{lines:['T|Schau dich ruhig noch einmal um. Du kannst alle Orte wieder besuchen und alle Stücke noch einmal hören.','T|Vielleicht findest du noch einen Nussknacker, den du bisher übersehen hast.'],optionen:[
+       {text:'Das mache ich!',ende:true}]}}},
+   {id:'prog1',akt:4,art:'hoeren',melodie:'ouverture',fassung:'orchester',flagge:'hat_gehoert',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:50,y:32,cap:'1. Ouvertüre',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:ouverture']},lines:['E|Die Ouvertüre: Der Vorhang bleibt noch zu, und die Geigen wirbeln wie Schnee.']},
+   {id:'prog2',akt:4,art:'hoeren',melodie:'marsch',fassung:'orchester',flagge:'hat_gehoert',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:70,y:32,cap:'2. Marsch',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:marsch']},lines:['E|Der Marsch: Die Kinder marschieren auf der Weihnachtsfeier.']},
+   {id:'prog3',akt:4,art:'hoeren',melodie:'zuckerfee',fassung:'orchester',flagge:'hat_gehoert',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:90,y:32,cap:'3. Tanz der Zuckerfee',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:zuckerfee']},lines:['E|Der Tanz der Zuckerfee: Die Celesta glitzert wie Zucker.']},
+   {id:'prog4',akt:4,art:'hoeren',melodie:'trepak',fassung:'orchester',flagge:'hat_gehoert',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:110,y:32,cap:'4. Trepak',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:trepak']},lines:['E|Der Trepak: schnell, laut und stampfend, und immer schneller.']},
+   {id:'prog5',akt:4,art:'hoeren',melodie:'arabisch',fassung:'orchester',flagge:'hat_gehoert',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:50,y:54,cap:'5. Arabischer Tanz',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:arabisch']},lines:['E|Der Arabische Tanz: langsam und geheimnisvoll, wie ein Schlaflied.']},
+   {id:'prog6',akt:4,art:'hoeren',melodie:'chinesisch',fassung:'orchester',flagge:'hat_gehoert',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:70,y:54,cap:'6. Chinesischer Tanz',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:chinesisch']},lines:['E|Der Chinesische Tanz: hoch und hüpfend.']},
+   {id:'prog7',akt:4,art:'hoeren',melodie:'rohrfloeten',fassung:'orchester',flagge:'hat_gehoert',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:90,y:54,cap:'7. Tanz der Rohrflöten',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:rohrfloeten']},lines:['E|Der Tanz der Rohrflöten: drei Flöten hüpfen wie kleine Vögel.']},
+   {id:'prog8',akt:4,art:'hoeren',melodie:'walzer',fassung:'orchester',flagge:'hat_gehoert',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:110,y:54,cap:'8. Blumenwalzer',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:walzer']},lines:['E|Der Blumenwalzer: eins, zwei, drei, weit und schwingend.']},
+   {id:'kronleuchter',art:'ansehen',x:80,y:12,cap:'Kronleuchter',flaeche:[[66,6,94,28]],
+    reaktionen:[{id:'koenig',wenn:['koenig_eingeladen'],lines:['E|Oben an der Kette des Kronleuchters sitzt der Mäusekönig und winkt dir stolz zu.','K|Der Platz ist wirklich der beste! Danke für die Einladung.']},{id:'licht',lines:['E|Über dem Saal hängt ein riesiger Kronleuchter mit vielen Kerzen.','P|Wer den wohl anzündet? Bestimmt jemand mit einer sehr langen Leiter.']}],
     sonst:[['E|Die Kristalle funkeln.'],['E|Ganz still ist es im leeren Saal.']]},
    nuss(30,45,{art:'wissen',id:'raenge'},['E|Auf einem Rang sitzt ein winziger Nussknacker. Er flüstert: Die Plätze liegen in Rängen übereinander, damit alle auf die Bühne sehen.','P|Und ich sehe alles von ganz unten! Jetzt weiter.'])]},
 
  orchestergraben:{musik:'orchester',titel:'Orchestergraben',bild:'img/szenen/orchestergraben.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Orchestergraben.','Lass uns hinunter in den Orchestergraben gehen und uns dort noch einmal genau umsehen.'),massstab:1.3,
   /* Während einer Probe sitzen die Musiker im Bild (die Probe der Streicher bis zum Auftrag, die der Flöten nach den Kulissen bis Blatt 4), sonst liegen die Instrumente auf den Stühlen */
-  bilder:[{nicht:['auftrag2'],bild:'img/szenen/orchestergraben-probe.jpg'},{wenn:['buehnenbild_steht'],nicht:['blatt4_benannt'],bild:'img/szenen/orchestergraben-probe.jpg'}],
+  bilder:[{nicht:['auftrag2'],bild:'img/szenen/orchestergraben-probe.jpg'},{wenn:['buehnenbild_steht'],nicht:['blatt4_benannt'],bild:'img/szenen/orchestergraben-probe.jpg'},{wenn:['akt3_ende'],bild:'img/szenen/orchestergraben-probe.jpg'}], // Akt 4: voll besetzt
   weg:[[14,93],[80,93],[146,93]],
   eingaenge:{treppe:[24,93]},
   /* Auftakt: beim ersten Betreten probt das Orchester (Streicher), dann bricht der Dirigent ab und gibt den Auftrag (geführt); nach den Kulissen proben die Flöten. */
-  eintritt:[{nicht:['gehoert:ouverture'],ort:'orchester'},{nicht:['auftrag2'],ort:'dirigent_auftakt'},{wenn:['buehnenbild_steht'],nicht:['gehoert:rohrfloeten'],ort:'floeten'}],
+  eintritt:[{nicht:['gehoert:ouverture'],ort:'orchester'},{nicht:['auftrag2'],ort:'dirigent_auftakt'},{wenn:['buehnenbild_steht'],nicht:['gehoert:rohrfloeten'],ort:'floeten'},{akt:4,wenn:['akt3_ende'],nicht:['auftrag4'],ort:'dirigent'}],
   orte:[
    {id:'treppe',art:'ausgang',x:4,y:52,cap:'Hinauf in den Zuschauerraum',darstellung:'tuer',fuehrt:'Zuschauerraum',flaeche:[[0,32,8,72]],ziel:['zuschauerraum','graben']},
    /* Die Musiker sitzen auf den Stühlen links und in der Mitte; geprobt wird nur, wenn die Geschichte es vorsieht (probe), dazwischen stimmen sie. */
@@ -677,7 +771,7 @@ const RAEUME={
     probe:{nicht:['auftrag2'],pause:['E|Die Musiker stimmen gerade ihre Instrumente. Gleich wird weitergeprobt.']},
     lines:['E|Im Orchestergraben proben die Streicher. Die Geigen spielen eine schnelle, leichte Musik. Sie klingt hell, fast wie Schneeflocken im Wind.','G|Halt, halt! Noch einmal die Ouvertüre, und leichter, bitte!']},
    /* Nach der Katastrophe: Die Kulissen stehen, die drei Flöten proben (Ortsfassung floeten), der Dirigent nennt den Tanz der Rohrflöten. */
-   {id:'floeten',art:'hoeren',melodie:'rohrfloeten',fassung:'floeten',nennt:true,flagge:'hat_gehoert',x:40,y:58,cap:'Flöten',e:'🎶',flaeche:[[24,42,62,70]],zeige:{wenn:['buehnenbild_steht']},
+   {id:'floeten',art:'hoeren',melodie:'rohrfloeten',fassung:'floeten',nennt:true,flagge:'hat_gehoert',x:40,y:58,cap:'Flöten',e:'🎶',flaeche:[[24,42,62,70]],zeige:{wenn:['buehnenbild_steht'],nicht:['akt3_ende']},
     probe:{nicht:['blatt4_benannt'],pause:['E|Die Flötenspieler machen gerade Pause und putzen ihre Flöten.']},
     lines:['E|Drei Flöten spielen eine helle, hüpfende Melodie, wie kleine Vögel.','G|Schön! Geh hinauf in den Zuschauerraum: Gleich geht der Vorhang auf, und wir proben den Tanz der Rohrflöten mit Bühnenbild.']},
    {id:'dirigent_auftakt',art:'gespraech',x:100,y:92,cap:'Dirigent',figur:'dirigent',zeige:{wenn:['kennt:ouverture'],nicht:['auftrag2']},gefuehrt:true,
@@ -702,12 +796,24 @@ const RAEUME={
        verweis:['G|Warum die Ouvertüre so hell klingt, steht in deinem Notizbuch. Viel Glück bei der Suche!'],optionen:[
        {text:'Ich helfe Ihnen!',setzt:['auftrag2'],ende:true}]}}},
    {id:'dirigent',art:'gespraech',x:100,y:92,cap:'Dirigent',figur:'dirigent',zeige:{wenn:['auftrag2']},
-    start:[{knoten:'hallo'}],
+    start:[{wenn:['akt3_ende'],nicht:['auftrag4'],knoten:'stimmen'},{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['G|Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.'],optionen:[
        {text:'Wie beschreibt man Musik?',weiter:'woerter'},
        {text:'Wer ist Iwanow?',weiter:'iwanow'},
+       {text:'Wie sitzt ein Orchester?',braucht:['auftrag4'],weiter:'sitzen'},
        {text:'Bis später!',ende:true}]},
+     /* Akt 4, Auftakt: stimmen, der Auftrag und die vier Familien (Stunde 7) */
+     stimmen:{lines:['G|Da bist du ja! Hör einmal: Gleich stimmen sich alle Musiker. Die Oboe spielt ein einziges a, und danach richtet sich das ganze Orchester.','G|Die Oboe gibt den Ton an, und alle stimmen ihre Instrumente danach, bis alles zusammenklingt.'],optionen:[
+       {text:'Und was passiert jetzt?',weiter:'generalprobe'}]},
+     generalprobe:{lines:['G|Morgen ist Generalprobe. Für zwei Tänze fehlen mir aber noch die Noten: für einen schnellen, stampfenden und für einen ganz zarten.','G|Tschaikowski hat sechs Blätter auf seinem Pult. Hilf ihm, die letzten beiden zu finden!'],optionen:[
+       {text:'Wer sitzt hier eigentlich alles?',weiter:'familien'}]},
+     familien:{lines:['G|Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk.','G|Streicher streicht oder zupft man, Holz- und Blechbläser bläst man, und das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta.'],wissen:'familien',
+       verweis:['G|Die vier Familien stehen in deinem Notizbuch.'],optionen:[
+       {text:'Ich helfe Ihnen!',setzt:['auftrag4'],ende:true}]},
+     sitzen:{lines:['G|Jede Familie hat ihren festen Platz. Vorn bei mir sitzen die Streicher, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk.','G|Warum? Die leisen Instrumente sitzen vorn und die lauten hinten, damit sie die leisen nicht übertönen.'],wissen:'sitzordnung',
+       verweis:['G|Wer wo sitzt, steht in deinem Notizbuch.'],optionen:[
+       {text:'Danke!',weiter:'hallo'}]},
      woerter:{lines:['G|Schnell oder langsam, laut oder leise, hoch oder tief.','G|Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.'],wissen:'beschreiben',
        verweis:['G|Die drei Wortpaare? Die stehen in deinem Notizbuch.'],optionen:[
        {text:'Danke!',weiter:'hallo'}]},
@@ -723,6 +829,40 @@ const RAEUME={
      rueckmeldung:{tempo:{zu_langsam:['G|Das schleicht ja! Etwas schneller.'],zu_schnell:['G|Das war eher ein Schneesturm! Etwas langsamer.']},laut:{zu_leise:['G|Ich höre fast nichts. Etwas lauter!'],zu_laut:['G|Das ist ja ein Donnerwetter! Etwas leiser.']}}},
     nach:['G|Du bist ein geborener Dirigent! Hier, das lag in meiner Mappe. Es gehört bestimmt zu Tschaikowskis Blättern.'],
     hinweise:['P|Am Pult liegt ein Taktstock.','P|Der Dirigent sagt genau, wie die Musik klingen soll: schnell oder langsam, laut oder leise.','P|Erst leise und schnell, dann langsam und laut. Stell die Regler so ein, wie der Dirigent es sagt.']},
+   /* Akt 4: das ganze Orchester probt, sobald die Noten da sind (Trepak nach Blatt 7, Zuckerfee nach Blatt 8); sonst stimmen die Musiker */
+   {id:'orchester_trepak',akt:4,art:'hoeren',melodie:'trepak',fassung:'orchester',flagge:'hat_gehoert',x:40,y:58,cap:'Orchester',e:'🎻',flaeche:[[24,42,62,70]],zeige:{wenn:['akt3_ende','buehnenbild_steht'],nicht:['blatt8_benannt']},
+    probe:{wenn:['blatt7_benannt'],pause:['E|Die Musiker stimmen ihre Instrumente. Für den Trepak fehlen dem Orchester noch die Noten.']},
+    lines:['E|Das ganze Orchester spielt den Trepak, schnell, laut und stampfend. Ein Instrument nach dem anderen setzt ein.','G|Seht ihr, wie der Tanz immer schneller wird? Immer schneller, und am Ende fliegt alles davon!']},
+   {id:'orchester_zuckerfee',akt:4,art:'hoeren',melodie:'zuckerfee',fassung:'orchester',flagge:'hat_gehoert',x:40,y:58,cap:'Orchester',e:'🎻',flaeche:[[24,42,62,70]],zeige:{wenn:['akt3_ende','buehnenbild_steht','blatt8_benannt','kennt:zuckerfee']},
+    probe:{wenn:['blatt8_benannt'],pause:['E|Die Musiker stimmen ihre Instrumente.']},
+    lines:['E|Das ganze Orchester spielt den Tanz der Zuckerfee, ganz zart und leise.','G|Hört ihr die Lücke für die Celesta? Die brauchen wir morgen unbedingt.']},
+   /* Blatt 7, Stück B: die Koffer sind umgefallen (Familien sortieren), dann der Sitzplan; erst danach lässt der Dirigent einzelne Musiker spielen (Stück A) */
+   {id:'koffer',akt:4,art:'raetsel',x:132,y:92,cap:'Umgefallene Koffer',flaeche:[[122,84,146,98]],zeige:{wenn:['auftrag4']},braucht:['gelernt:familien'],flagge:'familien_sortiert',
+    sperrgrund:'P|Hier ist ein Stapel Instrumentenkoffer umgefallen. Frag erst den Dirigenten nach den Familien im Orchester!',
+    raetsel:{zuordnen:'familien',frage:['G|Vor der Probe ist ein Stapel Instrumentenkoffer umgefallen, und die Schilder sind abgegangen. Sortiere die Instrumente in ihre Familien!','G|Frag dich bei jedem: Wie macht es seinen Ton?'],
+     paare:[{id:'i_geige',text:'Die Geige',passt:'streicher'},{id:'i_klarinette',text:'Die Klarinette',passt:'holz'},{id:'i_trompete',text:'Die Trompete',passt:'blech'},{id:'i_pauke',text:'Die Pauke',passt:'schlag'}],
+     antworten:[{id:'streicher',text:'Streicher: mit dem Bogen gestrichen oder gezupft'},{id:'holz',text:'Holzbläser: aus Holz, geblasen'},{id:'blech',text:'Blechbläser: aus Metall, geblasen'},{id:'schlag',text:'Schlagwerk: geschlagen'}],
+     falsch:['G|Hm, überleg: Die Geige streicht man mit dem Bogen. In die Klarinette, ein Holzrohr, bläst man. Die Trompete ist aus Blech, und die Pauke schlägt man.']},
+    nach:['G|Jeder Koffer steht bei seiner Familie. Jetzt weißt du, wer zu wem gehört!'],
+    hinweise:['P|Die Koffer sind durcheinander gefallen.','P|Frag dich, wie jedes Instrument seinen Ton macht: streichen, blasen oder schlagen.','P|Die Geige gehört zu denen mit dem Bogen, die Klarinette zum Holz, die Trompete zum Blech und die Pauke zum Schlagwerk.']},
+   {id:'sitzplan',akt:4,art:'raetsel',x:66,y:86,cap:'Sitzplan',flaeche:[[56,81,78,92]],zeige:{wenn:['auftrag4']},braucht:['familien_sortiert','gelernt:sitzordnung'],flagge:'sitzplan_gelegt',
+    sperrgrund:'P|Das ist der Sitzplan des Orchesters. Sortiere erst die Koffer, und frag den Dirigenten, wie das Orchester sitzt!',
+    raetsel:{zuordnen:'sitzplan',frage:['G|Das ist mein Sitzplan, aber die Schilder sind durcheinander. Setz jede Familie an ihren Platz!','G|Denk daran: Die Leisen sitzen vorn, die Lauten hinten.'],
+     paare:[{id:'s_streicher',text:'Die Streicher',passt:'vorn'},{id:'s_holz',text:'Die Holzbläser',passt:'zweite'},{id:'s_blech',text:'Die Blechbläser',passt:'dritte'},{id:'s_schlag',text:'Das Schlagwerk',passt:'hinten'}],
+     antworten:[{id:'vorn',text:'Ganz vorn, beim Dirigenten'},{id:'zweite',text:'Dahinter, in der zweiten Reihe'},{id:'dritte',text:'Dahinter, in der dritten Reihe'},{id:'hinten',text:'Ganz hinten'}],
+     falsch:['G|Hm, die Streicher sind leise und sitzen deshalb vorn bei mir. Dahinter kommen die Holzbläser, dann die Blechbläser, und ganz hinten das laute Schlagwerk.']},
+    nach:['G|Alles am richtigen Platz! Jetzt darfst du hören, wer was spielt.'],
+    hinweise:['P|Der Sitzplan hat vier Reihen.','P|Die leisen Instrumente sitzen vorn, die lauten hinten.','P|Vorn die Streicher, dahinter die Holzbläser, dahinter die Blechbläser, ganz hinten das Schlagwerk.']},
+   {id:'solisten',akt:4,art:'raetsel',x:130,y:70,cap:'Wer spielt da?',flaeche:[[120,62,142,80]],zeige:{wenn:['auftrag4']},braucht:['sitzplan_gelegt'],gibt:'blatt7_a',flagge:'klaenge_erkannt',
+    sperrgrund:'P|Der Dirigent lässt erst einzelne Musiker spielen, wenn das Orchester auf seinen Plätzen sitzt. Leg erst den Sitzplan!',
+    nachFund:[{hat:['blatt7_b'],lines:['P|Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{zuordnen:'solisten',frage:['G|Jetzt lasse ich einzelne Musiker eine kurze Stelle spielen. Wer spielt da? Du kannst jeden Klang so oft hören, wie du willst.'],
+     paare:[{id:'w_eins',text:'Der erste Klang',vorspiel:{instrument:'floete',melodie:'rohrfloeten'},passt:'floete'},{id:'w_zwei',text:'Der zweite Klang',vorspiel:{instrument:'kontrabass',melodie:'trepak'},passt:'kontrabass'},
+      {id:'w_drei',text:'Der dritte Klang',vorspiel:{instrument:'harfe',melodie:'walzer'},passt:'harfe'},{id:'w_vier',text:'Der vierte Klang',vorspiel:{instrument:'glockenspiel',melodie:'marsch'},passt:'glockenspiel'}],
+     antworten:[{id:'floete',text:'Die Flöte: hell und luftig'},{id:'kontrabass',text:'Der Kontrabass: tief und brummig'},{id:'harfe',text:'Die Harfe: weich, mit langem Nachklang'},{id:'glockenspiel',text:'Das Glockenspiel: hell und klingend'}],
+     falsch:['G|Hör genau hin: Die Flöte klingt hell und luftig, der Kontrabass tief und brummig, die Harfe weich und das Glockenspiel hell wie kleine Glocken.']},
+    nach:['G|Alle vier erkannt! Der Pauker hat zugehört. Unter seinem Etui für die Schlägel hat er ein Notenstück gefunden.'],
+    hinweise:['P|Der Dirigent will wissen, wer da spielt.','P|Tipp jeden Klang an. Ist er tief oder hoch, weich oder hell?','P|Der Kontrabass klingt tief, die Flöte hell und luftig, die Harfe weich und das Glockenspiel wie kleine Glocken.']},
    {id:'buehnenkante',art:'ansehen',x:80,y:13,cap:'Rand der Bühne',flaeche:[[30,8,130,20]],
     reaktionen:[{id:'graben',wissen:'orchestergraben',lines:['E|Über dir ist der Rand der Bühne mit seinen Lampen. Das Orchester sitzt tiefer, im Orchestergraben.','P|So sehen die Gäste die Tänzer und hören trotzdem jeden Ton.']}],
     sonst:[['E|Die Lampen am Bühnenrand leuchten warm.'],['P|Da oben tanzen sie. Hier unten spielt die Musik.']]},
@@ -1103,6 +1243,155 @@ const RAEUME={
     nach:['C|Alle drei erkannt! Und schau: Unter einer wackelnden Taste im Schnittmodell steckt ein Stück Notenpapier. Damit hat jemand sie unterlegt.'],
     hinweise:['P|Hinter dem Vorhang klingt es nach Musik.','P|Jedes Instrument hat seine eigene Klangfarbe. Hör genau hin.','P|Die Harfe klingt weich und lang, das Glockenspiel hell, die Celesta zart wie Glas.']},
    nuss(150,22,{art:'wissen',id:'geigenholz'},['E|Auf dem Wandbrett neben der Trommel sitzt ein winziger Nussknacker. Er flüstert: Geigen baut man oft aus Fichte und Ahorn.','P|Holz, das singt! Jetzt weiter.'])]},
+ /* Akt 4: die Probebühne (die Celesta steht hier bis zur Aufführung, Bild liegt vor) */
+ probebuehne:{titel:'Probebühne',bild:'img/szenen/probebuehne.jpg',fertig:false,weiter:weiter('Ich glaube, es geht auf der Probebühne weiter.','Lass uns auf die Probebühne gehen und uns dort noch einmal genau umsehen.'),massstab:1.2,
+  weg:[[14,93],[80,93],[146,93]],
+  eingaenge:{saal:[112,93],luke:[24,93]},
+  eintritt:[{wenn:['generalprobe'],nicht:['celesta_kaputt'],ort:'tsch_buehne'}], // die Wendung: die Celesta klingt falsch
+  orte:[
+   {id:'saal',art:'ausgang',x:66,y:97,cap:'Hinunter in den Zuschauerraum',darstellung:'platz',fuehrt:'Zuschauerraum',flaeche:[[40,94,120,100]],ziel:['zuschauerraum','buehne']},
+   {id:'luke',art:'ausgang',x:8,y:52,cap:'Hinunter ins Kulissenlager',darstellung:'tuer',fuehrt:'Kulissenlager',flaeche:[[0,14,13,86]],braucht:['celesta_kaputt'],ziel:['kulissenlager','tuer'],
+    sperrgrund:'P|Unter der Bühne liegt das Kulissenlager. Ohne Grund gehen wir dort nicht hinunter.',
+    hinweise:['P|Am linken Rand der Bühne führt etwas nach unten.','P|Erst muss etwas passieren, das uns einen Grund gibt, hinunterzugehen.','P|Wenn die Celesta nicht klingt, kenne ich den Weg zum Mäusekönig: durch die Luke am linken Rand.']},
+   {id:'tsch_buehne',art:'gespraech',x:132,y:90,cap:'Tschaikowski',figur:'tsch',zeige:{wenn:['akt3_ende'],nicht:['loge_frei']},
+    start:[{wenn:['celesta_repariert','kennt:zuckerfee'],nicht:['loge_frei'],knoten:'repariert'},{wenn:['generalprobe','kennt:zuckerfee'],nicht:['celesta_kaputt'],knoten:'generalprobe'},{wenn:['celesta_kaputt'],knoten:'hilfe'},{wenn:['blatt7_benannt'],nicht:['celesta_darf'],knoten:'celesta'},{knoten:'hallo'}],
+    knoten:{
+     hallo:{lines:['T|Hier auf der Probebühne steht die Celesta, unser Geheimnis. Der Instrumentenbauer hat die Frontplatte abgenommen, damit sie sich ans Theater gewöhnt.'],optionen:[
+       {text:'Bis später!',ende:true}]},
+     celesta:{lines:['T|Jetzt darfst du es wissen: Das hier ist die Celesta, mein Geheimnis seit Paris. Ich spiele dir den Anfang eines Tanzes darauf vor.','T|Hör genau hin, wie zart sie klingt.'],vorspiel:{instrument:'celesta',melodie:'zuckerfee'},optionen:[
+       {text:'Wie schön!',weiter:'vergleich'}]},
+     vergleich:{lines:['T|Und jetzt vergleiche selbst: Klingt es wie ein Klavier, wie eine Harfe oder wie die Celesta? Tipp die Celesta an, dann probierst du es aus.'],optionen:[
+       {text:'Das mache ich!',setzt:['celesta_darf'],ende:true}]},
+     generalprobe:{lines:['E|Alle acht Blätter liegen auf dem Pult, und die Generalprobe beginnt. Das Orchester spielt den Tanz der Zuckerfee, und alle warten auf die Celesta.','E|Doch statt des zarten Glitzerns kommt nur ein dumpfes Klopfen.'],optionen:[
+       {text:'Was ist passiert?',weiter:'oeffnen'}]},
+     oeffnen:{lines:['T|Das klingt ja schrecklich! Ich schaue nach.','E|Tschaikowski öffnet die Celesta. Im Kasten liegen ein Käsekrümel und ein Zettel mit einer Krone.'],optionen:[
+       {text:'Was steht auf dem Zettel?',weiter:'zettel'}]},
+     zettel:{lines:['P|Das ist die Schrift des Mäusekönigs! Er hat ein Klangplättchen mitgenommen.'],optionen:[
+       {text:'Können wir ein neues bauen lassen?',weiter:'neu'}]},
+     neu:{lines:['T|Der Instrumentenbauer könnte ein neues gießen, aber das dauert Tage. So lange können wir nicht warten.','P|Dann holen wir das Plättchen zurück! Ich kenne den Weg durch das Kulissenlager unter der Bühne.'],optionen:[
+       {text:'Dann los!',setzt:['celesta_kaputt'],ende:true}]},
+     hilfe:{lines:['T|Ohne das Klangplättchen kann die Celesta nicht spielen. Der Mäusekönig sitzt im Kulissenlager, die Luke dorthin ist am linken Bühnenrand.'],optionen:[
+       {text:'Ich hole es zurück!',ende:true}]},
+     repariert:{lines:['T|Hör nur, die Zuckerfee klingt wieder! Du hast es geschafft.','T|Jetzt kann es beginnen. Komm in den Zuschauerraum, die Uraufführung wartet!'],vorspiel:{instrument:'celesta',melodie:'zuckerfee'},optionen:[
+       {text:'Auf zur Uraufführung!',setzt:['loge_frei'],ende:true}]}}},
+   /* Blatt 8 Stück B (Entwurf: Klavier oder Celesta?; gebaut als Zuordnen Klavier, Harfe, Celesta mit demselben Anfang) */
+   {id:'celesta_b',art:'raetsel',x:86,y:62,cap:'Celesta',zeige:{wenn:['akt3_ende'],nicht:['generalprobe']},braucht:['celesta_darf'],gibt:'blatt8_b',flagge:'klangvergleich',
+    sperrgrund:'P|Das ist die Celesta, aber Tschaikowski hat sie dir noch nicht gezeigt. Sprich erst mit ihm!',
+    nachFund:[{hat:['blatt8_a'],lines:['P|Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!']}],
+    raetsel:{zuordnen:'klangvergleich',frage:['T|Ich spiele dir dieselbe Melodie auf drei Instrumenten vor, auf dem Klavier, auf der Harfe und auf der Celesta. Welcher Klang gehört zu welchem Instrument?','T|Du kannst sie so oft hören, wie du willst.'],
+     paare:[{id:'v_eins',text:'Der erste Klang',vorspiel:{instrument:'klavier',melodie:'zuckerfee'},passt:'klavier'},{id:'v_zwei',text:'Der zweite Klang',vorspiel:{instrument:'harfe',melodie:'zuckerfee'},passt:'harfe'},{id:'v_drei',text:'Der dritte Klang',vorspiel:{instrument:'celesta',melodie:'zuckerfee'},passt:'celesta'}],
+     antworten:[{id:'klavier',text:'Das Klavier: voll und rund'},{id:'harfe',text:'Die Harfe: weich, mit langem Nachklang'},{id:'celesta',text:'Die Celesta: zart, wie aus Glas'}],
+     falsch:['T|Hör genau hin: Das Klavier klingt voll, die Harfe weich und lang, und die Celesta zart wie Glas.']},
+    nach:['T|Alle drei erkannt! Und sieh nur: Im Notenkasten der Celesta lag die ganze Zeit ein Notenstück.'],
+    hinweise:['P|Tschaikowski spielt dieselbe Melodie auf drei Instrumenten.','P|Jedes Instrument hat seine eigene Klangfarbe.','P|Die Harfe klingt weich und lang, das Klavier voll und rund, die Celesta zart wie Glas.']},
+   {id:'luecke',art:'raetsel',x:86,y:62,cap:'Celesta',zeige:{wenn:['generalprobe','celesta_kaputt'],nicht:['luecke_gefunden']},flagge:'luecke_gefunden',
+    raetsel:{choice:'Tschaikowski spielt die Tonleiter auf der Celesta, von unten nach oben: c, d, … dumpf, f, g. Das dritte Plättchen fehlt, es lag zwischen einem längeren und einem kürzeren Nachbarn. Wie lang muss das fehlende sein?',
+     a:['Kürzer als das vom d und länger als das vom f','Länger als alle anderen Plättchen','Kürzer als alle anderen Plättchen'],
+     why:'T|Denk an die Reihe: Je kürzer ein Plättchen, desto höher klingt es. Das fehlende klingt zwischen dem d und dem f.'},
+    nach:['T|Genau! Das fehlende Plättchen ist mittellang. Wir brauchen es zurück, damit die Tonleiter wieder stimmt.'],
+    hinweise:['P|Die Tonleiter hat eine Lücke.','P|Lange Plättchen klingen tief, kurze hoch. Wo liegt die Lücke?','P|Die Lücke liegt zwischen d und f. Das Plättchen muss also kürzer als das d und länger als das f sein.']},
+   {id:'reparatur',art:'raetsel',x:86,y:62,cap:'Celesta',zeige:{wenn:['generalprobe','luecke_gefunden'],nicht:['celesta_repariert']},braucht:['plaettchen_da'],mit:'plaettchen',nimmt:true,flagge:'celesta_repariert',
+    sperrgrund:'P|Hier fehlt das Plättchen. Das hat der Mäusekönig im Kulissenlager.',
+    raetsel:{reihenfolge:'plaettchen',instrument:'celesta',frage:['T|Setz das Plättchen in die Reihe und stimm die Tonleiter ab! Tipp die Plättchen an, dann klingen sie. Die langen liegen links, die kurzen rechts.'],
+     karten:[{id:'p_c5',ton:'c5',klang:'audio/spiel/celesta/c5.mp3',laenge:12,text:'ein sehr langes Plättchen'},{id:'p_d5',ton:'d5',klang:'audio/spiel/celesta/d5.mp3',laenge:11,text:'ein langes Plättchen'},{id:'p_e5',ton:'e5',klang:'audio/spiel/celesta/e5.mp3',laenge:10,text:'ein mittellanges Plättchen'},
+      {id:'p_f5',ton:'f5',klang:'audio/spiel/celesta/f5.mp3',laenge:9.2,text:'ein kurzes Plättchen'},{id:'p_g5',ton:'g5',klang:'audio/spiel/celesta/g5.mp3',laenge:8.5,text:'ein sehr kurzes Plättchen'}],
+     falsch:['T|Hör genau hin: Das längste Plättchen klingt am tiefsten, das kürzeste am höchsten.']},
+    nach:['T|Von tief nach hoch, und jetzt stimmt jeder Ton! Die Celesta ist wieder heil.'],
+    hinweise:['P|Das Plättchen passt in die Lücke der Tonleiter.','P|Tipp die Plättchen an. Welches klingt tief, welches hoch?','P|Das längste Plättchen klingt am tiefsten. Leg sie von der längsten bis zur kürzesten.']},
+   {id:'celesta_fertig',art:'ansehen',x:86,y:62,cap:'Celesta',zeige:{wenn:['generalprobe','luecke_gefunden','celesta_repariert']},
+    reaktionen:[{id:'heil',lines:['E|Die Celesta ist wieder heil. Jedes Plättchen sitzt an seinem Platz.','P|Hör nur, wie sie glitzert!']}],
+    sonst:[['E|Die Celesta schimmert im Lampenlicht.'],['P|Pst, sie ist unser Geheimnis!']]},
+   {id:'kiste',art:'ansehen',x:42,y:72,cap:'Kiste mit Stroh',flaeche:[[26,62,58,80]],
+    reaktionen:[{id:'schiff',lines:['E|Eine Holzkiste voller Stroh. Auf dem Schild ist ein Segelschiff gemalt.','P|Das ist die Kiste aus Paris! Das Stroh hat die Celesta auf der langen Reise geschützt.']}],
+    sonst:[['E|Im Stroh raschelt es. Es war nur ein Strohhalm.'],['P|Weiches Stroh! Fast zu schade für Kisten.']]},
+   nuss(40,28,{art:'wissen',id:'probebuehne'},['E|Auf einem Vorhangzipfel sitzt ein winziger Nussknacker. Er flüstert: Auf der Probebühne üben die Künstler, bevor sie auf der großen Bühne stehen.','P|Gut zu wissen! Und jetzt weiter.']),
+   {id:'tuch',art:'ansehen',x:114,y:80,cap:'Tuch mit Werkzeug',flaeche:[[96,74,134,86]],
+    reaktionen:[{id:'werkzeug',lines:['E|Auf einem dunklen Tuch liegen ein Hämmerchen und ein paar glänzende Metallstreifen.','P|Daraus macht der Instrumentenbauer die Klangplättchen. Fass sie lieber nicht an!']}],
+    sonst:[['E|Das Hämmerchen ist ganz klein, wie für eine Puppe.'],['E|Die Plättchen glänzen im Licht.']]}]},
+
+ /* Akt 4: das Kulissenlager unter der Bühne, das Reich des Mäusekönigs (Bild liegt vor; sein Thron aus Programmheften und der Spiegel an der Wand folgen) */
+ kulissenlager:{titel:'Kulissenlager unter der Bühne',bild:'img/szenen/kulissenlager.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Kulissenlager unter der Bühne weiter.','Lass uns zur Probebühne gehen und von dort hinunter ins Kulissenlager steigen.'),massstab:1.2,
+  weg:[[14,93],[80,93],[146,93]],
+  eingaenge:{tuer:[130,93]},
+  eintritt:[{wenn:['celesta_kaputt'],nicht:['k_start'],ort:'koenig'}],
+  orte:[
+   {id:'tuer',art:'ausgang',x:154,y:56,cap:'Hinauf zur Probebühne',darstellung:'tuer',fuehrt:'Probebühne',flaeche:[[148,26,160,86]],ziel:['probebuehne','luke']},
+   {id:'koenig',art:'gespraech',x:100,y:80,cap:'Mäusekönig',figur:'koenig',
+    start:[{wenn:['koenig_eingeladen'],knoten:'danach'},{wenn:['plaettchen_da'],knoten:'beleidigt'},{wenn:['k_r9'],knoten:'abgabe'},{wenn:['k_start'],knoten:'weiter'},{knoten:'auftritt'}],
+    knoten:{
+     auftritt:{lines:['K|Ho ho! Wer wagt sich in mein Reich? Ich bin der Mäusekönig, und das hier ist mein Thron aus alten Programmheften!','K|Das glänzende Plättchen? Das ist mein Spiegel, und ich gebe ihn nicht her. Es sei denn …'],optionen:[
+       {text:'Es sei denn?',weiter:'bedingung'}]},
+     bedingung:{lines:['K|Es sei denn, du löst alle meine Rätsel! Du hast die ganze Stadt abgelaufen. Mal sehen, was hängen geblieben ist!','P|Er ist gar nicht so schrecklich, glaube ich. Er will nur, dass jemand mit ihm spielt. Und im Notizbuch kannst du jederzeit nachsehen!'],optionen:[
+       {text:'Gut, ich spiele mit!',setzt:['k_start'],ende:true}]},
+     weiter:{lines:['K|Na, wie weit bist du? Die Rätsel hängen an meinem Spiegel an der Wand!'],optionen:[
+       {text:'Ich komme gleich wieder.',ende:true}]},
+     abgabe:{lines:['K|Du hast alle gelöst! Das ist ja noch nie passiert. Na gut, dann gehört das Plättchen dir.','K|Nimm es, ich will es gar nicht mehr sehen. Ich … ich habe ja niemanden zum Spielen.'],optionen:[
+       {text:'Danke!',gibt:'plaettchen',setzt:['plaettchen_da'],weiter:'beleidigt'}]},
+     beleidigt:{lines:['K|Du kannst jetzt gehen. Ich bin beleidigt.','P|Er ist so allein. Ob wir ihm etwas anbieten sollen?'],optionen:[
+       {text:'Komm doch zur Uraufführung!',setzt:['koenig_eingeladen'],weiter:'froh'},
+       {text:'Tschüss!',ende:true}]},
+     froh:{lines:['K|Ich? Zur Uraufführung? Von der Kette des Kronleuchters aus kann man bestimmt alles sehen!','K|Das war noch nie jemand nett zu mir. Ich komme!'],optionen:[
+       {text:'Bis nachher!',ende:true}]},
+     danach:{lines:['K|Ich übe schon mal das Zuschauen. Von oben, an der Kette, ganz vornehm.'],optionen:[
+       {text:'Bis gleich!',ende:true}]}}},
+   {id:'k1',art:'raetsel',x:80,y:46,cap:'Spiegel: erstes Rätsel',zeige:{wenn:['k_start'],nicht:['k_r1']},flagge:'k_r1',
+    raetsel:{choice:'Erstens! Der Blumenwalzer. Hör hin und zähl mit: Wie viele Schläge gehören in diesem Tanz zusammen?',a:['Drei: eins, zwei, drei','Zwei: eins, zwei','Vier: eins, zwei, drei, vier'],klaenge:[{melodie:'walzer',fassung:'klavier'}],
+     why:'K|Zähl beim Hören mit! Ein Walzer geht eins, zwei, drei, eins, zwei, drei.'},
+    nach:['K|Hm, richtig. Das war nur zum Aufwärmen!'],
+    hinweise:['P|Ein Walzer ist ein Tanz, den man zählt.','P|Zähl beim Hören leise mit. Wie viele Schläge gehören zusammen?','P|Beim Walzer zählt man eins, zwei, drei. Im Notizbuch steht es auch.']},
+   {id:'k2',art:'raetsel',x:80,y:46,cap:'Spiegel: zweites Rätsel',zeige:{wenn:['k_start','k_r1'],nicht:['k_r2']},flagge:'k_r2',
+    raetsel:{reihenfolge:'geschichte2',frage:['K|Zweitens! Der Marsch gehört zur Weihnachtsfeier im Ballett. Dann bring die Geschichte in Ordnung!'],
+     karten:[{id:'g_bescherung',bild:'img/karten/g_bescherung.webp',text:'Weihnachtsabend: Die Kinder bekommen Geschenke.'},
+      {id:'g_nussknacker',bild:'img/karten/g_nussknacker.webp',text:'Der Pate Droßelmeier schenkt Clara einen Nussknacker.'},
+      {id:'g_mitternacht',bild:'img/karten/g_mitternacht.webp',text:'Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig.'},
+      {id:'g_prinz',bild:'img/karten/g_prinz.webp',text:'Der Nussknacker wird ein Prinz und reist mit Clara durch den verschneiten Wald.'}],
+     falsch:['K|Das stimmt nicht ganz. Zuerst packen die Kinder Geschenke aus, dann schenkt Droßelmeier Clara den Nussknacker.','K|Um Mitternacht kommt der Kampf, und danach reist der Prinz mit Clara durch den Schnee.']},
+    nach:['K|Na gut, so geht die Geschichte. Ich kam darin ja auch vor!'],
+    hinweise:['P|Wer die Geschichte kennt, kann die Bilder ordnen.','P|Es beginnt mit dem Weihnachtsabend, und der Mäusekönig kommt um Mitternacht.','P|Zuerst Geschenke, dann der Nussknacker, dann der Kampf, zuletzt die Reise durch den Wald. Es steht auch im Notizbuch.']},
+   {id:'k3',art:'raetsel',x:80,y:46,cap:'Spiegel: drittes Rätsel',zeige:{wenn:['k_start','k_r1','k_r2','kennt:ouverture'],nicht:['k_r3']},flagge:'k_r3',
+    raetsel:{choice:'Drittens! Die Ouvertüre klang so hell und leicht. Welche Instrumente haben darin Pause?',a:['Die Celli und die Kontrabässe','Die Geigen und die Flöten','Die Pauken und die Trompeten'],klaenge:[{melodie:'ouverture',fassung:'klavier'}],
+     why:'K|Denk an den Dirigenten! In der Ouvertüre schweigen die tiefsten Streicher.'},
+    nach:['K|Hmpf. Die Tiefen haben Pause, so ist es.'],
+    hinweise:['P|Die Ouvertüre klang hell und leicht.','P|Hell klingt es, wenn die tiefen Instrumente fehlen. Welche sind das?','P|Die tiefsten Streicher haben Pause, die Celli und die Kontrabässe. Das steht in deinem Notizbuch.']},
+   {id:'k4',art:'raetsel',x:80,y:46,cap:'Spiegel: viertes Rätsel',zeige:{wenn:['k_start','k_r1','k_r2','k_r3','kennt:rohrfloeten'],nicht:['k_r4']},flagge:'k_r4',
+    raetsel:{zuordnen:'suessigkeiten2',frage:['K|Viertens! Im Reich der Süßigkeiten tanzt jede Köstlichkeit ihren eigenen Tanz. Welche gehört zu welchem?'],
+     paare:[{id:'s_marzipan',text:'Marzipan',passt:'rohrfloeten'},{id:'s_tee',text:'Tee',passt:'chinesisch'},{id:'s_kaffee',text:'Kaffee',passt:'arabisch'},{id:'s_schokolade',text:'Schokolade',passt:'spanisch'}],
+     antworten:[{id:'rohrfloeten',text:'Der Tanz der Rohrflöten'},{id:'chinesisch',text:'Der Chinesische Tanz'},{id:'arabisch',text:'Der Arabische Tanz'},{id:'spanisch',text:'Der Spanische Tanz'}],
+     falsch:['K|Nicht ganz. Der Tee kam aus China, der Kaffee aus Arabien, die Schokolade aus Spanien.','K|Und Marzipan tanzt in vielen Aufführungen beim Tanz der Rohrflöten.']},
+    nach:['K|Du kennst dich aus. Ich werde ganz kleinlaut …'],
+    hinweise:['P|Vier Köstlichkeiten, vier Tänze.','P|Die Händlerin und Iwanow haben dir erzählt, welche Köstlichkeit zu welchem Land gehört.','P|Der Tee kam aus China, der Kaffee aus Arabien, die Schokolade aus Spanien. Das Marzipan tanzt bei den Rohrflöten.']},
+   {id:'k5',art:'raetsel',x:80,y:46,cap:'Spiegel: fünftes Rätsel',zeige:{wenn:['k_start','k_r1','k_r2','k_r3','k_r4'],nicht:['k_r5']},flagge:'k_r5',
+    raetsel:{choice:'Fünftens! Der Chinesische Tanz. Hör gut hin: Wie klingt er?',a:['Hoch und hüpfend','Tief und schwer','Laut und stampfend'],klaenge:[{melodie:'chinesisch',fassung:'floete'}],
+     why:'K|Hör genau hin: Eine Flöte hüpft ganz hoch und leicht.'},
+    nach:['K|Das hatte ich fast erwartet. Aber nur fast.'],
+    hinweise:['P|Der Chinesische Tanz kommt aus der Teestube.','P|Ist die Melodie hoch oder tief? Springt sie, oder stampft sie?','P|Eine Flöte spielt hoch und hüpfend. Es steht in deinem Notizbuch.']},
+   {id:'k6',art:'raetsel',x:80,y:46,cap:'Spiegel: sechstes Rätsel',zeige:{wenn:['k_start','k_r1','k_r2','k_r3','k_r4','k_r5'],nicht:['k_r6']},flagge:'k_r6',
+    raetsel:{choice:'Sechstens! Der Arabische Tanz. Welches Instrument spielt die Melodie im Kaffeehaus?',a:['Eine Klarinette','Eine Trompete','Eine Triangel'],klaenge:[{melodie:'arabisch',fassung:'klarinette'}],
+     why:'K|Hör auf die Klangfarbe: weich und dunkel, wie ein Holzrohr mit Klappen.'},
+    nach:['K|Ach, ich dachte, die erkennst du nie.'],
+    hinweise:['P|Der Arabische Tanz kommt aus dem Kaffeehaus.','P|Der Musiker dort hat ein Blasinstrument aus Holz.','P|Es war die Klarinette. Im Notizbuch steht, wer sie gespielt hat.']},
+   {id:'k7',art:'raetsel',x:80,y:46,cap:'Spiegel: siebtes Rätsel',zeige:{wenn:['k_start','k_r1','k_r2','k_r3','k_r4','k_r5','k_r6'],nicht:['k_r7']},flagge:'k_r7',
+    raetsel:{zuordnen:'sitzplan2',frage:['K|Siebtens! Der Trepak ist laut und stampfend. Wer sitzt im Orchester wo?'],
+     paare:[{id:'o_streicher',text:'Die Streicher',passt:'vorn'},{id:'o_blech',text:'Die Blechbläser',passt:'dritte'},{id:'o_schlag',text:'Das Schlagwerk',passt:'hinten'}],
+     antworten:[{id:'vorn',text:'Ganz vorn, beim Dirigenten'},{id:'dritte',text:'In der dritten Reihe'},{id:'hinten',text:'Ganz hinten'}],
+     falsch:['K|Die Leisen sitzen vorn, die Lauten hinten. Die Streicher sind vorn, ganz hinten ist das Schlagwerk.']},
+    nach:['K|Streicher vorn, Schlagwerk hinten. Das wusste ich auch, ehrlich!'],
+    hinweise:['P|Die leisen Instrumente sitzen vorn, die lauten hinten.','P|Wer ist laut genug, um hinten zu sitzen?','P|Vorn die Streicher, in der dritten Reihe das Blech, ganz hinten das Schlagwerk. Es steht im Notizbuch.']},
+   {id:'k8',art:'raetsel',x:80,y:46,cap:'Spiegel: achtes Rätsel',zeige:{wenn:['k_start','k_r1','k_r2','k_r3','k_r4','k_r5','k_r6','k_r7'],nicht:['k_r8']},flagge:'k_r8',
+    raetsel:{choice:'Achtens! Das neue Instrument aus der Kiste aus Paris klingt wie Glas. Wie heißt es, und welche Plättchen klingen tiefer?',a:['Celesta: Die langen Plättchen klingen tiefer','Celesta: Die kurzen Plättchen klingen tiefer','Glockenspiel: Die langen Plättchen klingen tiefer'],
+     why:'K|Frag das Notizbuch! Das Instrument aus der Kiste aus Paris hat Plättchen über Holzkästchen. Lange Plättchen klingen tiefer.'},
+    nach:['K|Die Celesta … ach, ich hätte sie so gern behalten.'],
+    hinweise:['P|Das Instrument kam in einer Kiste aus Paris.','P|Es sieht aus wie ein kleines Klavier und hat Klangplättchen.','P|Es ist die Celesta, und die langen Plättchen klingen tiefer. Das steht im Notizbuch.']},
+   {id:'k9',art:'raetsel',x:80,y:46,cap:'Spiegel: letztes Rätsel',zeige:{wenn:['k_start','k_r1','k_r2','k_r3','k_r4','k_r5','k_r6','k_r7','k_r8'],nicht:['k_r9']},flagge:'k_r9',
+    raetsel:{choice:'Zum Schluss! Welche Ballette hat Tschaikowski vor dem Nussknacker noch geschrieben?',a:['Schwanensee und Dornröschen','Giselle und Coppélia','Der Feuervogel und Petruschka'],
+     why:'K|Frag das Notizbuch nach seinem Lebenslauf! Dort stehen zwei berühmte Ballette von ihm.'},
+    nach:['K|Ach … du hast alle meine Rätsel gelöst. Das ist ja noch nie passiert!'],
+    hinweise:['P|Das ist eine Frage zu Tschaikowski selbst.','P|Sein Lebenslauf steht in deinem Notizbuch. Er hat vorher schon Ballette geschrieben.','P|Ein Schwan und ein Schloss mit Rosen: Schwanensee und Dornröschen.']},
+   nuss(130,30,{art:'wissen',id:'lager'},['E|Auf einem Seilrad sitzt ein winziger Nussknacker. Er flüstert: Im Kulissenlager warten alte Kulissen, bis man sie wieder braucht.','P|Ein kluger Nussknacker! Und jetzt weiter.']),
+   {id:'wand',art:'ansehen',x:30,y:48,cap:'Kulissen an der Wand',flaeche:[[8,28,52,70]],
+    reaktionen:[{id:'kulissen',lines:['E|An der Wand lehnen alte Kulissen: ein verschneiter Wald, ein Schloss, ein Haus aus Lebkuchen.','P|Hier liegt die ganze Märchenwelt des Balletts!']}],
+    sonst:[['E|Von einer Kulisse blättert die Farbe.'],['E|Ein Pinsel liegt im Staub.']]}]},
+
 };
 
 /* Kombinationen. Blatt 1 setzt das Kind selbst zusammen (stuecke von links nach rechts, mit den Takten der Katalog-Melodie): Antippen zweier Stücke öffnet das Rätsel,
@@ -1131,6 +1420,15 @@ const KOMBI=[
  {id:'b6',ergibt:'notenblatt6',flagge:'blatt6_ganz',melodie:'arabisch',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
   stuecke:[{gegenstand:'blatt6_a',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt6_b',takte:[3,5]},{gegenstand:'blatt6_c',takte:[6,7],schluss:true}],
   hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ /* Akt 4: Trepak und Zuckerfee haben im Katalog nur zwei Takte, darum tragen zwei Stücke je ein Blatt */
+ {id:'b7',ergibt:'notenblatt7',flagge:'blatt7_ganz',melodie:'trepak',lines:['E|Die beiden Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt7_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt7_b',takte:[2,2],schluss:true}],
+  hinweise:['P|Wo fängt man beim Lesen an?','P|Notenhälse und Schlüssel zeigen, wo oben ist.','P|Such das Stück mit dem geschwungenen Schlüssel. Damit fängt das Blatt an.'],
+  ohneAufwand:true},
+ {id:'b8',ergibt:'notenblatt8',flagge:'blatt8_ganz',melodie:'zuckerfee',lines:['E|Die beiden Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt8_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt8_b',takte:[2,2],schluss:true}],
+  hinweise:['P|Wo fängt man beim Lesen an?','P|Notenhälse und Schlüssel zeigen, wo oben ist.','P|Such das Stück mit dem geschwungenen Schlüssel. Damit fängt das Blatt an.'],
   ohneAufwand:true}
 ];
 
@@ -1169,6 +1467,13 @@ const GEGENSTAENDE={
  blatt6_c:{name:'Notenstück aus dem Schnittmodell',e:'📄',ansehen:['E|Ein Notenstück, mit dem jemand eine wackelnde Taste unterlegt hatte. Am Ende steht ein dicker Doppelstrich.']},
  frachtbrief:{name:'Frachtbrief',e:'📨',ansehen:['E|Ein Frachtbrief mit Stempel und der Unterschrift von Herrn Tschaikowski.','P|Damit gibt der Hafenarbeiter die Kiste heraus!']},
  harfe:{name:'Harfe',e:'🪕',instrument:'harfe',ansehen:['E|Eine kleine Harfe, die der Instrumentenbauer dir geliehen hat. Lange Saiten klingen tief, kurze hoch.']},
+ blatt7_a:{name:'Notenstück vom Schlägel-Etui',e:'📄',ansehen:['E|Ein Notenstück, unter einem Etui hervorgezogen. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
+ blatt7_b:{name:'Notenstück vom Klavier',e:'📄',ansehen:['E|Ein Notenstück, das auf einem Klavier lag. Am Ende steht ein dicker Doppelstrich.']},
+ blatt8_a:{name:'Notenstück von Warja',e:'📄',ansehen:['E|Ein Notenstück aus Warjas Heft. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
+ blatt8_b:{name:'Notenstück aus dem Notenkasten',e:'📄',ansehen:['E|Ein Notenstück aus dem Notenkasten eines Instruments. Am Ende steht ein dicker Doppelstrich.']},
+ plaettchen:{name:'Klangplättchen',e:'🔩',ansehen:['E|Ein kleines Plättchen aus Stahl, das glänzt wie ein Spiegel. Es gehört in die Celesta.','P|Das ist das fehlende Klangplättchen! Pass gut darauf auf.']},
+ notenblatt8:{name:'Achtes Notenblatt',e:'📜',ansehen:['E|Das achte Notenblatt, aus zwei Stücken zusammengesetzt.','P|Alle acht Blätter! Jetzt kann es losgehen.'],summen:{wenn:['tsch_blatt8']}},
+ notenblatt7:{name:'Siebtes Notenblatt',e:'📜',ansehen:['E|Das siebte Notenblatt, aus zwei Stücken zusammengesetzt.','P|Sieben von acht! Es fehlt nur noch eins.'],summen:{wenn:['tsch_blatt7']}},
  notenblatt6:{name:'Sechstes Notenblatt',e:'📜',ansehen:['E|Das sechste Notenblatt, aus drei Stücken zusammengesetzt.','P|Sechs von acht! Es fehlen nur noch zwei.'],summen:{wenn:['tsch_blatt6']}},
  notenblatt5:{name:'Fünftes Notenblatt',e:'📜',ansehen:['E|Das fünfte Notenblatt, aus drei Stücken zusammengesetzt.','P|Schon das fünfte! Es fehlen nur noch drei.'],summen:{wenn:['tsch_blatt5']}},
  notenblatt4:{name:'Viertes Notenblatt',e:'📜',ansehen:['E|Das vierte Notenblatt, aus drei Stücken zusammengesetzt.','P|Vier Blätter! Die Hälfte ist geschafft.'],summen:{wenn:['tsch_blatt4']}},
@@ -1223,6 +1528,8 @@ const LEER={
  teestube:[['E|Die Papierlaternen schaukeln sacht.'],['P|Hier ist es so still, ich flüstere lieber.'],['E|Der Samowar summt leise.'],['E|Auf dem Paravent fliegen gemalte Vögel.']],
  hafen:[['E|Der Wind pfeift über den Kai.'],['P|Meine Schnurrhaare sind ganz steif vor Kälte.'],['E|Eisschollen treiben auf dem Wasser.'],['E|Eine Möwe schreit.']],
  instrumentenbauer_aussen:[['E|Die Glocke über der Tür klingelt im Wind.'],['P|Hier wohnt bestimmt jemand Musikalisches.'],['E|Schnee fällt auf die Fensterläden.'],['E|Drinnen klingt eine Saite.']],
+ probebuehne:[['E|Die Lampen am Bühnenrand werfen warmes Licht auf die Bretter.'],['P|So viel Stroh! Da könnte ich glatt ein Nickerchen machen.'],['E|Ein Vorhang aus rotem Samt bewegt sich leise.'],['E|Auf dem Boden liegen zerknüllte Papierkugeln.']],
+ kulissenlager:[['E|Von der Decke hängen Seile mit Rollen.'],['P|Hier riecht es nach Farbe und alten Kulissen.'],['E|Irgendwo knarrt eine Leiter.'],['E|Staub tanzt im Licht der Lampen.']],
  instrumentenbauer:[['E|Es riecht nach Holz und Leim.'],['P|Hobelspäne! Daraus baue ich mir ein Bett.'],['E|Eine Saite schwingt leise nach.'],['E|Die Lampen werfen warmes Licht auf die Geigen.']],
  suesswaren_aussen:[['E|Die Glocke über der Tür bimmelt im Wind.'],['P|Hier riecht sogar der Schnee nach Zucker.'],['E|Ein Junge drückt die Nase an die Scheibe.'],
   ['E|Die Kuppeln der Kirche glänzen golden.']],
@@ -1334,6 +1641,14 @@ const KATALOG={
   kulissen:{text:'Im Theater hängen viele Kulissen an Seilen über der Bühne. So kann man sie schnell herablassen und wieder hochziehen.',zusatz:true},
   petipa:{text:'Die Tänze im Nussknacker hat Lew Iwanow einstudiert, weil Ballettmeister Marius Petipa krank war. So steht es in vielen Berichten; manche zweifeln daran.',zusatz:true},
   blatt6:{text:'Auf dem sechsten Notenblatt steht der Arabische Tanz. Er ist langsam und geheimnisvoll: Die Streicher spielen gedämpft, darüber seufzen die Holzbläser. Im Ballett steht er für den Kaffee.'},
+  familien:{text:'Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk. Streicher streicht oder zupft man, Holz- und Blechbläser bläst man, das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta.'},
+  sitzordnung:{text:'Im Orchester hat jede Familie ihren Platz: Die Streicher sitzen vorn beim Dirigenten, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk. Die leisen Instrumente sitzen vorn, die lauten hinten, damit sie die leisen nicht übertönen.'},
+  blatt7:{text:'Auf dem siebten Notenblatt steht der Trepak, ein russischer Tanz. Er ist schnell, laut und stampfend, und er wird immer schneller. In vielen Aufführungen tanzen dazu Zuckerstangen.'},
+  blatt8:{text:'Auf dem achten Notenblatt steht der Tanz der Zuckerfee. Er klingt zart und geheimnisvoll, wie kleine Glöckchen, denn die Celesta spielt die Melodie.'},
+  probebuehne:{text:'Auf einer Probebühne üben die Künstler, bevor sie auf der großen Bühne stehen. Dort steht oft schon das Bühnenbild, damit alle den Platz kennen.',zusatz:true},
+  lager:{text:'Im Kulissenlager warten die alten Kulissen eines Theaters, bis man sie wieder braucht. Sie hängen oft an Seilen und lassen sich schnell wechseln.',zusatz:true},
+  urauffuehrung:{text:'Der Nussknacker wurde am 18. Dezember 1892 im Mariinski-Theater in Sankt Petersburg zum ersten Mal aufgeführt. Zuerst gefiel das Ballett nicht allen. Heute spielt man es jedes Jahr zu Weihnachten auf der ganzen Welt.'},
+  akt4:{text:'Akt 4 ist geschafft: Alle acht Blätter lagen auf Tschaikowskis Pult, die Celesta klingt wieder, und der Nussknacker wurde aufgeführt. Du kennst die Familien des Orchesters und ihre Plätze und hast viele Tänze, Instrumente und Geschichten kennengelernt.'},
   celesta_bau:{text:'Die Celesta sieht aus wie ein kleines Klavier. Drückt man eine Taste, schlägt ein Hämmerchen auf ein Klangplättchen aus Stahl, das über einem Holzkästchen liegt. Lange Plättchen klingen tiefer, kurze höher. So klingt sie zart wie Glas.'},
   akt3:{text:'Akt 3 ist geschafft: Sechs Blätter liegen auf Tschaikowskis Pult. Du kennst die Tänze aus fernen Ländern, kannst Klangfarben unterscheiden und weißt, wie die Celesta gebaut ist. Die Celesta bleibt bis zur Aufführung ein Geheimnis.'},
   blatt5:{text:'Auf dem fünften Notenblatt steht der Chinesische Tanz. Hoch und hüpfend spielen die Flöten die Melodie, und unten tupfen die Fagotte immer dasselbe Muster.'},
@@ -1388,7 +1703,11 @@ const KATALOG={
    {id:'auftrag3',akt:3,ende:true,text:'Hilf Iwanow: Für die Tänze der Süßigkeiten fehlen die Noten.',bekannt:['auftrag3'],erledigt:['akt3_ende']},
    {blatt:'b5',akt:3,ordnung:'fünfte',bekannt:['auftrag3']},
    {id:'ersatz',akt:3,text:'Finde ein Kind, das im Chinesischen Tanz für Kolja tanzen kann.',bekannt:['kolja_aus'],erledigt:['ersatz_gefunden']},
-   {blatt:'b6',akt:3,ordnung:'sechste',bekannt:['blatt5_benannt']}]}
+   {blatt:'b6',akt:3,ordnung:'sechste',bekannt:['blatt5_benannt']},
+   {id:'auftrag4',akt:4,ende:true,text:'Hilf dem Orchester: Für die Generalprobe fehlen die Noten des Trepak und der Zuckerfee.',bekannt:['auftrag4'],erledigt:['akt4_ende']},
+   {blatt:'b7',akt:4,ordnung:'siebte',bekannt:['auftrag4']},
+   {blatt:'b8',akt:4,ordnung:'achte',bekannt:['blatt7_benannt']},
+   {id:'plaettchen',akt:4,text:'Hol das Klangplättchen der Celesta vom Mäusekönig zurück.',bekannt:['celesta_kaputt'],erledigt:['celesta_repariert']}]}
 };
 
 /* Karte (Bild img/karte.jpg, 1280×714, in der Kartenansicht ebenso mit slice gezeigt, also dieselbe Umrechnung wie bei den Räumen): Stationen auf den gezeichneten Wahrzeichen, Wege mit Wegpunkten entlang der Straßen, Raum → Station.
@@ -1410,7 +1729,7 @@ const KARTE={
   ['suesswaren','buehnenbau',[[90,47],[96,40],[99,33]]],
   ['markt','hafen',[[36,62],[44,52],[50,42],[50,35]]],['markt','kaffeehaus',[[40,63],[50,52],[57,45]]],['kaffeehaus','suesswaren',[[66,44],[76,52]]],['theater','instrumentenbauer',[[128,40],[124,47],[125,52]]],['buehnenbau','theater',[[104,31],[110,34],[116,36]]]],
  raumStation:{markt:'markt',buero:'theater',arbeitszimmer:'theater',theater_aussen:'theater',plakatwand:'theater',foyer:'theater',buchladen:'buchladen',buchladen_aussen:'buchladen',
-  ballettsaal:'theater',zuschauerraum:'theater',orchestergraben:'theater',suesswaren_aussen:'suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'buehnenbau',buehnenbau:'buehnenbau',
+  ballettsaal:'theater',zuschauerraum:'theater',orchestergraben:'theater',probebuehne:'theater',kulissenlager:'theater',suesswaren_aussen:'suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'buehnenbau',buehnenbau:'buehnenbau',
   kaffeehaus_aussen:'kaffeehaus',kaffeehaus:'kaffeehaus',teestube:'kaffeehaus',hafen:'hafen',instrumentenbauer_aussen:'instrumentenbauer',instrumentenbauer:'instrumentenbauer'}
 };
 
@@ -1421,11 +1740,13 @@ const ZIEL_AKT1=z=>z.blaetter.includes('b1')&&z.blaetter.includes('b2');
 const ZIEL=z=>['b1','b2','b3','b4'].every(b=>z.blaetter.includes(b)); // Akt 2: vier Blätter benannt (Ziel des Hauptlaufs, der am Ende von Akt 2 hält)
 const ZIEL_AKT3=z=>['b1','b2','b3','b4','b5','b6'].every(b=>z.blaetter.includes(b)); // Akt 3: sechs Blätter benannt (eigener Suchlauf ab dem Ende von Akt 2)
 /* Szene „Ende von Akt n“: titel und ausblick je Akt (der Ausblick verspricht nichts, was noch nicht freigegeben ist), BLAETTER_GESAMT für „zwei von acht Notenblättern“ */
+const ZIEL_AKT4=z=>['b1','b2','b3','b4','b5','b6','b7','b8'].every(b=>z.blaetter.includes(b)); // Akt 4: alle acht Blätter benannt (eigener Suchlauf ab dem Ende von Akt 3)
 const BLAETTER_GESAMT=8;
 const AKTE=[
  {akt:1,titel:'Ankunft und Auftrag',raeume:['foyer','theater_aussen','plakatwand','markt','buero','arbeitszimmer','buchladen_aussen','buchladen'],ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
  {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',raeume:['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'],ziel:ZIEL,freigegeben:true,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']},
- {akt:3,titel:'Im Reich der Süßigkeiten',raeume:['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'],ziel:ZIEL_AKT3,freigegeben:false,ausblick:['E|Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.']}];
+ {akt:3,titel:'Im Reich der Süßigkeiten',raeume:['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'],ziel:ZIEL_AKT3,freigegeben:false,ausblick:['E|Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.']},
+ {akt:4,titel:'Orchester und Uraufführung',raeume:['probebuehne','kulissenlager'],ziel:ZIEL_AKT4,freigegeben:false,ausblick:['E|Alle acht Notenblätter liegen auf dem Pult, die Celesta klingt wieder, und der Nussknacker ist uraufgeführt.']}];
 /* Größe der Figuren gegen einen stehenden Erwachsenen (die Bilder in img/fig sind alle gleich hoch, die Menschen darauf nicht): der Pianist sitzt, die Kinder der
    Tanzgruppe sind so groß wie das Spielkind (1/1,22), am Kontrabass ragt die Schnecke über den Kopf des Bühnenbauers. Ohne Eintrag gilt 1. */
 const FIGUREN={'kolja-bank':{groesse:0.66},wirtssohn:{groesse:0.82},teetochter:{groesse:0.82},schiffsjunge:{groesse:0.82},korrepetitor:{groesse:0.85},warja:{groesse:0.82},kolja:{groesse:0.82},sonja:{groesse:0.82},'buehnenbauer-bass':{groesse:1.07}};
