@@ -1,5 +1,5 @@
 /* Akt 3 im Browser: Durchspiel vom Ende von Akt 2 bis zum Ende von Akt 3, aus den Daten, nach dem Muster von akt2.spec.js.
-   Akt 3 ist seit 0.20.0-alpha in den Daten freigegeben (AKTE[2].freigegeben:true) und läuft ohne Zusatz an der Adresse; Akt 4 ist gesperrt und wird nur mit ?akt=4 (lokal, nie auf github.io) freigegeben.
+   Akt 3 ist seit 0.20.0-alpha in den Daten freigegeben (AKTE[2].freigegeben:true) und läuft ohne Zusatz an der Adresse; Akt 4 ist seit 0.21.0-alpha ebenfalls freigegeben (AKTE[3].freigegeben:true); die Sperre als Mechanismus prüfen die Unit-Tests mit einer Kopie der Akte.
    Der Stand am Anfang ist ein echter Stand: einer der Zustände, die der Suchlauf vom Spielbeginn aus erreicht und an denen akt2_ende gesetzt ist (Tschaikowski
    hat Akt 2 beendet, das Kind steht in seinem Arbeitszimmer). Der Test liest Räume, Orte, Rätsel und Wege aus RAEUME, KOMBI, KARTE und AKTE; er kennt keinen
    Wortlaut. Er spielt wie ein Kind, das dem Lauf der Geschichte folgt, in der Reihenfolge der Räume von Akt 3. Bleibt etwas stehen, bricht er mit Raum, Ort und
@@ -447,16 +447,9 @@ async function durchspiel(page, art, opt = {}) {
   expect(S.log, 'in die Hand: frachtbrief').toContain('hand:frachtbrief');
   expect(S.log.filter(x => /^pult:.*:richtig$/.test(x)).length, 'Blätter am Pult benannt').toBeGreaterThanOrEqual(2);
   for (const m of [...new Set(AKT3_RAEUME.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'hoeren' && o.probe && o.melodie).map(o => o.melodie)))]) expect(z.flaggen['gehoert:' + m], 'gehört: ' + m).toBe(true);
-  // Akt 4 bleibt gesperrt: nichts von ihm ist in Akt 1 bis 3 zu sehen (Orte, Eintritte, Raumbilder, Stationen)
-  const akt4 = await page.evaluate(() => ({
-    frei: aktFrei(4),
-    orte: AKTE.slice(0, 3).flatMap(a => a.raeume).flatMap(r => RAEUME[r].orte.filter(o => o.akt === 4 && WELT.sichtbar({ ...W.z, raum: r }, o)).map(o => r + '.' + o.id)),
-    bilder: AKTE.slice(0, 3).flatMap(a => a.raeume).map(r => WELT.raumBild(W.z, RAEUME, r)).filter(b => /probebuehne|kulissenlager|voll/.test(b)),
-  }));
-  expect(akt4.frei, 'Akt 4 nicht freigegeben').toBe(false);
-  expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && !t.gesperrt).map(t => t.id)), 'Stationen von Akt 4').toEqual([]);
-  expect(akt4.orte, 'Orte von Akt 4 in Akt 1 bis 3').toEqual([]);
-  expect(akt4.bilder, 'Raumbilder von Akt 4').toEqual([]);
+  // Akt 4 ist freigegeben: am Ende von Akt 3 gilt er als frei, und seine Stationen sind nicht mehr wegen der Freigabe gesperrt
+  expect(await page.evaluate(() => aktFrei(4) && W.z.frei === 4), 'Akt 4 ist freigegeben').toBe(true);
+  expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && t.gesperrt).map(t => t.id)), 'gesperrte Stationen von Akt 4').toEqual([]);
   expect(await page.evaluate(() => W.busy)).toBe(false);
   expect(S.verdeckt.filter(k => !BEKANNT_VERDECKT.some(b => k.startsWith(b))), 'verdeckte Orte').toEqual([]);
   expect(S.befunde, 'Befunde der Bedienung und der Maße').toEqual([]);
@@ -486,26 +479,21 @@ test.describe('Akt 3: Durchspiel aus den Daten', () => {
   });
 });
 
-test.describe('Freigabe-Schnitt (Akt 4 ist gesperrt)', () => {
+test.describe('Freigabe von Akt 4 (seit 0.21.0-alpha)', () => {
   const sichtbar = page => page.evaluate(() => Object.entries(RAEUME).flatMap(([r, x]) => x.orte.filter(o => o.akt >= 4 && WELT.sichtbar({ ...W.z, raum: r }, o)).map(o => o.akt + ':' + r + '.' + o.id)));
   const stand = () => ({ ...standNachAkt2(), flaggen: { ...standNachAkt2().flaggen, auftrag3: true, akt3_ende: true, auftrag4: true, akt4_ende: true } });
-  test('ohne ?akt=4 ist nichts von Akt 4 zu sehen (Orte, Pult 7 und 8, Stationen, Loge), Akt 3 ist spielbar, auch mit allen Flaggen', async ({ page }) => {
+  test('ohne Zusatz an der Adresse gilt Akt 4 als freigegeben: seine Orte sind da, auch mit ?akt=4 ändert sich nichts', async ({ page }) => {
     await starte(page, stand());
-    expect(await page.evaluate(() => W.z.frei)).toBe(3);
-    expect(await sichtbar(page)).toEqual([]);
-    expect(await page.evaluate(() => ['notenpult7', 'notenpult8'].map(id => WELT.sichtbar({ ...W.z, raum: 'arbeitszimmer' }, RAEUME.arbeitszimmer.orte.find(o => o.id === id))))).toEqual([false, false]);
-    expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && !t.gesperrt).map(t => t.id))).toEqual([]);
-    expect(await page.evaluate(() => aktFrei(3) && !aktFrei(4))).toBe(true);
-  });
-  test('mit ?akt=4 gilt Akt 4 als freigegeben (nur lokal)', async ({ page }) => {
-    await starte(page, stand(), '?akt=4');
     expect(await page.evaluate(() => W.z.frei)).toBe(4);
     const v = await sichtbar(page);
     expect(v.some(x => x.startsWith('4:')), 'Orte von Akt 4 sind da').toBe(true);
+    expect(await page.evaluate(() => aktFrei(3) && aktFrei(4))).toBe(true);
+    await starte(page, stand(), '?akt=4');
+    expect(await sichtbar(page)).toEqual(v);
   });
   test('Spielstand vom Ende von Akt 2 (wie 0.19.1 ihn hinterlässt, frei:2) kommt nach dem Update in Akt 3 weiter', async ({ page }) => {
     await starte(page, { ...standNachAkt2(), frei: 2 });
-    expect(await page.evaluate(() => W.z.frei)).toBe(3);
+    expect(await page.evaluate(() => W.z.frei)).toBe(4);
     await page.evaluate(() => { W.z.raum = 'ballettsaal'; });
     expect(await page.evaluate(() => WELT.sichtbar({ ...W.z, raum: 'ballettsaal' }, RAEUME.ballettsaal.orte.find(o => o.id === 'iwanow_auftakt')))).toBe(true);
   });

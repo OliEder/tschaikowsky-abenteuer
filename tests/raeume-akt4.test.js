@@ -12,9 +12,9 @@ const AKT4_ORTE=()=>alleOrte().filter(([rid,o])=>akt4Ort(rid+'.'+o.id)).map(([ri
 const sprich=(z,id,wahl=0)=>{let k=WELT.ausloesen(z,RAEUME,id).knoten,n=0;while(k&&n++<30){const kn=WELT.knoten(z,RAEUME,id,k);if(kn.wissen)WELT.gelesen(z,kn.wissen);const a=WELT.waehle(z,RAEUME,id,k,wahl);if(a.ende)return a;k=a.weiter}return null};
 const imGraben=()=>{const z=endeAkt3();z.raum='orchestergraben';return z};
 
-test('Akt 4: zwei neue Räume ohne Aufnahmen, mit Maßstab, eigenem Bild und Leerklicks; beide gehören zur Station Theater; der Akt ist nicht freigegeben',()=>{
+test('Akt 4: zwei neue Räume ohne Aufnahmen, mit Maßstab, eigenem Bild und Leerklicks; beide gehören zur Station Theater; der Akt ist freigegeben (seit 0.21.0-alpha)',()=>{
   for(const rid of AKT4){const r=RAEUME[rid];assert.equal(r.fertig,false,rid);assert.equal(r.massstab,MASSSTAB[rid],rid);da(r.bild);assert.equal(r.weiter.length,3,rid);assert.equal(KARTE.raumStation[rid],'theater',rid);assert.ok(LEER[rid].length>=4,rid)}
-  assert.deepEqual(AKTE[3].raeume,AKT4);assert.equal(AKTE[3].akt,4);assert.equal(AKTE[3].freigegeben,false,'Akt 4 ist nicht freigegeben');assert.equal(AKTE[3].ziel,ZIEL_AKT4);
+  assert.deepEqual(AKTE[3].raeume,AKT4);assert.equal(AKTE[3].akt,4);assert.equal(AKTE[3].freigegeben,true,'Akt 4 ist freigegeben');assert.equal(AKTE[3].ziel,ZIEL_AKT4);
   assert.ok(!AKTE[3].ausblick.join(' ').includes('Orchestergraben'));
   for(const rid of AKT4)for(const o of RAEUME[rid].orte)assert.equal(o.akt,undefined,rid+'.'+o.id+': in einem Raum von Akt 4 trägt kein Ort akt');
 });
@@ -171,4 +171,20 @@ test('Finale ohne Zwang: prog_gehoert:<melodie> setzt nur das Hören in der Loge
   for(const o of prog)WELT.ausloesen(z1,RAEUME,o.id);assert.equal(Object.keys(z1.flaggen).filter(f=>f.startsWith('prog_gehoert:')).length,8);
   assert.equal(WELT.ausloesen(WELT.klon(z1),RAEUME,'tsch_loge').knoten,'zettel','auch mit allen acht bleibt der Zettel, nichts ist Pflicht');
   for(const k of['zettel','applaus','echt','schluss'])assert.ok(!JSON.stringify(ort('loge','tsch_loge').knoten[k]).includes('prog_gehoert'),k);
+});
+
+/* ---- Update von 0.20.1-alpha auf 0.21.0-alpha: gespeicherte Stände vom Ende von Akt 3 und von Akt 2 (als JSON, wie sie im Browser liegen) ---- */
+const AKTE_BIS3=AKTE.map(a=>a.akt>=4?{...a,freigegeben:false}:a);
+test('Update auf 0.21.0-alpha: ein gespeicherter Stand vom Ende von Akt 3 (frei 3) wird geladen (migriere, freigabe), Akt 4 beginnt, und der Suchlauf erreicht spiel_ende',()=>{
+  const alt=endeAkt3();WELT.freigabe(alt,AKTE_BIS3);assert.equal(alt.frei,3,'so hinterlässt ihn 0.20.1');
+  const z=WELT.migriere(JSON.parse(JSON.stringify(alt)),KATALOG);WELT.freigabe(z,AKTE);assert.equal(z.frei,4);assert.ok(z.flaggen.akt3_ende);
+  z.raum='orchestergraben';assert.notEqual(WELT.eintritt(z,RAEUME),null,'der Auftakt von Akt 4 beginnt im Graben');
+  const r=PRUEFUNG.loesbar(RAEUME,KOMBI,z,s=>!!s.flaggen.spiel_ende,{karte:KARTE,max:50000});
+  assert.equal(r.loesbar,true,'vom alten Stand aus ist das Spielende erreichbar');
+});
+test('Update auf 0.21.0-alpha: ein gespeicherter Stand vom Ende von Akt 2 (frei 2) kommt durch Akt 3 und Akt 4 bis zum Spielende',()=>{
+  const alt=WELT.klon(hauptAlle().find(s=>s.flaggen.akt2_ende));WELT.freigabe(alt,AKTE.map(a=>a.akt>=3?{...a,freigegeben:false}:a));assert.equal(alt.frei,2);
+  const z=WELT.migriere(JSON.parse(JSON.stringify(alt)),KATALOG);WELT.freigabe(z,AKTE);assert.equal(z.frei,4);
+  const r=PRUEFUNG.loesbar(RAEUME,KOMBI,z,s=>!!s.flaggen.spiel_ende,{karte:KARTE,max:200000});
+  assert.equal(r.loesbar,true,'vom Ende von Akt 2 ist das Spielende erreichbar');
 });

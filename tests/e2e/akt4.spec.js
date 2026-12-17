@@ -1,5 +1,5 @@
 /* Akt 4 im Browser: Durchspiel vom Ende von Akt 3 bis zum Spielende, aus den Daten, nach dem Muster von akt3.spec.js.
-   Akt 4 ist in den Daten noch gesperrt (AKTE[3].freigegeben:false) und läuft nur mit ?akt=4 an der Adresse (lokal, nie auf github.io).
+   Akt 4 ist seit 0.21.0-alpha in den Daten freigegeben (AKTE[3].freigegeben:true) und läuft ohne Zusatz an der Adresse.
    Der Stand am Anfang ist ein echter Stand: einer der Zustände, die der Suchlauf von Akt 3 am Ende erreicht (akt3_ende). Der Test liest Räume, Orte, Rätsel und
    Wege aus den Daten; er kennt keinen Wortlaut. Bleibt etwas stehen, bricht er mit Raum, Ort und dem Bild auf dem Schirm ab. */
 const { test, expect } = require('@playwright/test');
@@ -439,12 +439,12 @@ function spieler(page, art) {
 /* Der ganze Akt: vom Ende von Akt 3 bis zum Spielende, dann die Prüfungen */
 async function durchspiel(page, art, opt = {}) {
   const fehler = fehlerSammeln(page), stand = standNachAkt3();
-  await starte(page, stand, '?akt=4');
+  await starte(page, stand);
   const S = spieler(page, art);
   S.D = await page.evaluate(() => JSON.parse(JSON.stringify({ R: RAEUME, K: KOMBI, KARTE })));
   for (const r of REIHE) expect(S.D.R[r], 'Raum ' + r).toBeTruthy();
   await S.spieleAus({ id: 'start' });
-  expect(await page.evaluate(() => aktFrei(4)), 'Akt 4 gilt mit ?akt=4 als freigegeben').toBe(true);
+  expect(await page.evaluate(() => aktFrei(4)), 'Akt 4 ist ohne Zusatz freigegeben').toBe(true);
   const fertig = () => page.evaluate(() => { const a = AKTE.find(a => a.akt === 4); return a.ziel(W.z) && !!W.z.flaggen.spiel_ende && !W.busy && !document.querySelector('.ov2'); });
   if (opt.alles) { await S.geheNach(REIHE[0]); await S.erkunde(); }
   await S.spieleBis(fertig, opt);
@@ -518,7 +518,7 @@ test.describe('Loge: Bühnenfeld und Programmzettel', () => {
     test.use({ viewport: { width: 1440, height: 900 } });
     test('vor dem ersten Stück das Raumbild; alle acht Stücke auf einer Seite; ein Stück wechselt das Feld, setzt das Merkzeichen, der Titel steht am Bühnenrand', async ({ page }) => {
       const fehler = fehlerSammeln(page);
-      await starte(page, logeStand(), '?akt=4');
+      await starte(page, logeStand());
       expect(await feld(page), 'Raumbild vor dem ersten Stück').toEqual([]);
       expect(await page.locator('#sc [data-id^="prog"]').count(), 'die Stücke sind keine Tippstellen').toBe(0);
       await zeigeZettel(page);
@@ -553,7 +553,7 @@ test.describe('Loge: Bühnenfeld und Programmzettel', () => {
       expect(fehler).toEqual([]);
     });
     test('mit der Tastatur: Z öffnet den Zettel, Tab erreicht jedes Stück, Eingabe löst es aus; ohne Datei bleibt das Raumbild', async ({ page }) => {
-      await starte(page, logeStand(), '?akt=4');
+      await starte(page, logeStand());
       await page.keyboard.press('z');
       await page.locator('.ov2.zettelseite').waitFor();
       const k = page.locator('.ov2.zettelseite [data-hoer="prog3"]');
@@ -572,7 +572,7 @@ test.describe('Loge: Bühnenfeld und Programmzettel', () => {
   test.describe('Telefon hoch (390×844)', () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
     test('je Blatt drei Stücke, Knöpfe und Wischen, Seitenzahl sichtbar; ein Stück von Seite 3 wechselt die Bühne', async ({ page }) => {
-      await starte(page, logeStand(), '?akt=4');
+      await starte(page, logeStand());
       await page.evaluate(() => document.body.classList.add('anyway')); // „Trotzdem spielen“ im Hochformat
       await page.locator('#zettelbtn').tap(); await page.locator('.ov2.zettelseite').waitFor();
       const nr = () => page.locator('.ov2.zettelseite .znr').allTextContents();
@@ -599,7 +599,7 @@ test.describe('Loge: Bühnenfeld und Programmzettel', () => {
   test.describe('Telefon quer (750×342)', () => {
     test.use({ viewport: { width: 750, height: 342 }, hasTouch: true });
     test('je Blatt zwei Stücke, alles im Bild und groß genug', async ({ page }) => {
-      await starte(page, logeStand(), '?akt=4');
+      await starte(page, logeStand());
       await page.locator('#zettelbtn').tap(); await page.locator('.ov2.zettelseite').waitFor();
       for (let i = 1; i <= 4; i++) {
         expect(await page.locator('.zblatt').textContent()).toBe(`Seite ${i} von 4`);
@@ -615,21 +615,19 @@ test.describe('Kulissenlager: Raumbild je Zustand', () => {
   const lager = kaputt => { const s = standNachAkt3(), f = { ...s.flaggen, auftrag4: true, ...(kaputt ? { generalprobe: true, celesta_kaputt: true } : {}) }; return { ...s, raum: 'kulissenlager', pos: [80, 93], flaggen: f }; };
   for (const [name, kaputt, bild] of [['mit kaputter Celesta zeigt es den König am Thron', true, 'kulissenlager-koenig.jpg'], ['sonst das leere Lager', false, 'kulissenlager.jpg']])
     test(name, async ({ page }) => {
-      await starte(page, lager(kaputt), '?akt=4');
+      await starte(page, lager(kaputt));
       expect(await page.locator('#sc image.raumbild:not(.weg)').getAttribute('href')).toBe('img/szenen/' + bild);
     });
 });
 
-test.describe('Freigabe-Schnitt (Akt 4 ist gesperrt)', () => {
+test.describe('Update auf 0.21.0-alpha', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
-  test('ohne ?akt=4 ist nichts von Akt 4 zu sehen: keine Orte, kein Zettel, kein Bühnenfeld, die Stationen bleiben zu', async ({ page }) => {
+  test('ein gespeicherter Stand vom Ende von Akt 3 (wie 0.20.1 ihn hinterlässt, frei:3) bekommt Akt 4: frei 4, die Orte von Akt 4 sind da, keine Station ist gesperrt', async ({ page }) => {
     const s = logeStand();
-    await starte(page, { ...s, raum: 'zuschauerraum', flaggen: { ...s.flaggen, akt4_ende: true } });
-    expect(await page.evaluate(() => aktFrei(3) && !aktFrei(4))).toBe(true);
-    expect(await page.evaluate(() => Object.entries(RAEUME).flatMap(([r, x]) => x.orte.filter(o => o.akt >= 4 && WELT.sichtbar({ ...W.z, raum: r }, o)).map(o => r + '.' + o.id)))).toEqual([]);
-    expect(await page.locator('#zettelbtn').count()).toBe(0);
-    expect(await page.locator('#sc image.buehnenfeld').count()).toBe(0);
-    expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && !t.gesperrt).map(t => t.id))).toEqual([]);
+    await starte(page, { ...s, frei: 3 });
+    expect(await page.evaluate(() => W.z.frei)).toBe(4);
+    expect(await page.evaluate(() => aktFrei(3) && aktFrei(4))).toBe(true);
+    expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && t.gesperrt).map(t => t.id))).toEqual([]);
   });
 });
 
@@ -638,7 +636,7 @@ test.describe('Spielende: Tafel „Ende“, Abspann, Schlussbild', () => {
   const druecke = (loc) => loc.click();
   const ende = async (page, akt = 4, ruhig = false) => {
     await page.emulateMedia({ reducedMotion: ruhig ? 'reduce' : 'no-preference' });
-    await starte(page, logeStand(), '?akt=4');
+    await starte(page, logeStand());
     await page.evaluate(a => { W.busy = true; aktEnde(a, () => { window.__weiter = true; }); }, akt);
   };
   test('Akt 4: Tafel statt Fenster; Taste, Überspringen, Escape, „Abspann noch einmal“, „Weiter spielen“', async ({ page }) => {

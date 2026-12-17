@@ -917,7 +917,7 @@ test('B16: Die alten offenen Fragen sind Aufgaben; der Katalog hat keine eigene 
 });
 test('B16: Nicht freigegebene Akte tauchen nicht auf (Akt 2), mit entwurf:true schon',()=>{
   const z=imAkt2();assert.ok(!aufg1(z).haupt.some(a=>a.akt===2));assert.ok(aufg1(z,{entwurf:true}).haupt.some(a=>a.id==='auftrag2'));
-  assert.deepEqual(Object.keys(aufg1(z).neben.nussknacker.je),['1']);assert.deepEqual(Object.keys(aufg1(z,{entwurf:true}).neben.nussknacker.je),['1','2','3','4']);assert.deepEqual(Object.keys(aufg2(z).neben.nussknacker.je),['1','2'],'Akt 3 ist (in dieser Prüfung) gesperrt');assert.deepEqual(Object.keys(aufg(z).neben.nussknacker.je),['1','2','3'],'Akt 3 ist freigegeben, Akt 4 nicht');
+  assert.deepEqual(Object.keys(aufg1(z).neben.nussknacker.je),['1']);assert.deepEqual(Object.keys(aufg1(z,{entwurf:true}).neben.nussknacker.je),['1','2','3','4']);assert.deepEqual(Object.keys(aufg2(z).neben.nussknacker.je),['1','2'],'Akt 3 ist (in dieser Prüfung) gesperrt');assert.deepEqual(Object.keys(WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE.map(x=>x.akt>=4?{...x,freigegeben:false}:x)).neben.nussknacker.je),['1','2','3'],'Akt 3 ist freigegeben, Akt 4 (in dieser Prüfung) gesperrt');assert.deepEqual(Object.keys(aufg(z).neben.nussknacker.je),['1','2','3','4'],'seit 0.21.0-alpha auch Akt 4');
   assert.ok(aufg2(z).haupt.some(a=>a.id==='auftrag2'),'Akt 2 ist seit 0.17.0-alpha freigegeben');
 });
 test('B16: Nebenaufgaben zählen je Akt, was es gibt und was gefunden ist: Nussknacker mit Fundort, Instrumente, gehörte Stücke (Namen erst, wenn bekannt)',()=>{

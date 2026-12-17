@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit eaa2aaa vom 2026-12-17
+Stand der Daten: Commit 5a79a61 vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -17,11 +17,9 @@ Stand der Daten: Commit eaa2aaa vom 2026-12-17
 | **Akt 1** | Ankunft und Auftrag | freigegeben | Notenblatt 1, Notenblatt 2 benannt | Foyer des Theaters, Vor dem Mariinski-Theater, An der Plakattafel, Weihnachtsmarkt, Theaterbüro, Tschaikowskis Arbeitszimmer, Vor dem Buchladen, Buchladen |
 | **Akt 2** | Durch den Schnee ins Süßigkeitenreich | freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4 benannt | Ballettsaal, Zuschauerraum, Orchestergraben, Vor dem Süßwarengeschäft, Süßwarenladen, Vor der Werkstatt des Bühnenbauers, Werkstatt des Bühnenbauers |
 | **Akt 3** | Im Reich der Süßigkeiten | freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4, Notenblatt 5, Notenblatt 6 benannt | Vor dem Kaffeehaus, Kaffeehaus „Zur Silbernen Kanne“, Teestube, Hafen, Vor der Werkstatt des Instrumentenbauers, Werkstatt des Instrumentenbauers |
-| **Akt 4** | Orchester und Uraufführung | noch nicht freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4, Notenblatt 5, Notenblatt 6, Notenblatt 7, Notenblatt 8 benannt | Probebühne, Kulissenlager unter der Bühne, Loge |
+| **Akt 4** | Orchester und Uraufführung | freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4, Notenblatt 5, Notenblatt 6, Notenblatt 7, Notenblatt 8 benannt | Probebühne, Kulissenlager unter der Bühne, Loge |
 
 Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele davon gerettet sind (zum Beispiel „2 von 8“). Was das Spiel beim Abschluss eines Akts zeigt und sagt, steht dort, wo der Akt endet (siehe „Abschluss von Akt …“).
-
-> **Nicht freigegebene Akte sind fertig beschrieben, im veröffentlichten Spiel aber noch nicht zu erreichen.**
 
 - **1. Akt 1, Anfangsszene im Foyer (geführt):** Tschaikowski stellt sich vor; seine Notenblätter sind verschwunden, zuletzt hatte er sie auf dem Weihnachtsmarkt. Er gibt den Stadtplan und bittet: „Komm zu mir, sobald du etwas Neues gefunden hast.“ Das Kind stolpert über Pip, Pip gibt das Notizbuch.
 - **2. Akt 1, Markt und Büro:** Unter dem Marktstand liegt ein halbes Notenblatt (Pip erklärt Tasche und Hand), dabei schlägt die Turmuhr zehn: Erst jetzt geht im Foyer die Bürotür auf (Zehn-Uhr-Tor). Die Drehorgel spielt den Marsch; wer für den Drehorgelspieler die Kurbel dreht, bekommt seine Flöte. Im Büro: Kalender 1892 öffnet die Schublade (Schlüssel), im Papierkorb liegt das andere halbe Blatt, die Spieluhr spielt den „Blumenwalzer“.
@@ -38,13 +36,13 @@ Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele 
 - **13. Akt 3, Kolja fällt aus:** Sobald Teekarte und Tafel gelöst sind, verletzt sich Kolja (Iwanow erzählt es beim Betreten des Ballettsaals); er sitzt auf der Bank. Als Ersatz kommen der Sohn des Wirts (Kaffeehaus), die Tochter der Teedame (Teestube) und der Schiffsjunge (Hafen) in Frage. Bei jedem lässt das Kind den Takt des Chinesischen Tanzes probieren; wer zuletzt besucht wird, trifft ihn und tanzt für Kolja. Die beiden anderen helfen anders, Kolja bedankt sich mit dem dritten Stück.
 - **14. Akt 3, Blatt 6 („Arabischer Tanz“):** Drei Stücke: im Kaffeehaus an den Kaffeesäcken den Arabischen mit dem Chinesischen Tanz vergleichen; im Hafen die Kiste aus Paris, die der Hafenarbeiter nur gegen Tschaikowskis Frachtbrief herausgibt (den holt das Kind im Arbeitszimmer), und die der Instrumentenbauer bekommt; in der Werkstatt die Harfe stimmen, die Celesta ansehen und hinter dem Vorhang die Klangfarben erkennen. Zusammensetzen, zeigen, benennen.
 - **15. Ende von Akt 3:** Tschaikowski dankt: Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.
-- **16. Akt 4 (noch nicht freigegeben), Auftakt im Orchestergraben:** Das Orchester stimmt, der Dirigent bittet das Kind um das siebte Blatt, den Trepak fürs Orchester. Zwei neue Räume gehören zum Akt: die Probebühne (Tür im Zuschauerraum) und das Kulissenlager darunter.
-- **17. Akt 4 (noch nicht freigegeben), Blatt 7 („Trepak“):** Zwei Stücke: im Orchestergraben die Koffer den Instrumentenfamilien zuordnen, den Sitzplan legen und die Soloklänge erkennen („Wer spielt da?“); im Ballettsaal die Trepak-Probe (Hörfrage mit zwei Schlägen). Zusammensetzen, zeigen, benennen.
-- **18. Akt 4 (noch nicht freigegeben), Blatt 8 („Tanz der Zuckerfee“):** Zwei Stücke: im Ballettsaal Warja beim Üben helfen (hoch oder tief), auf der Probebühne an der Celesta Klavier, Harfe und Celesta am Klang unterscheiden. Zusammensetzen, zeigen, benennen; danach ruft Tschaikowski zur Generalprobe.
-- **19. Akt 4 (noch nicht freigegeben), Wendung:** Bei der Generalprobe klingt die Celesta falsch, ein Klangplättchen fehlt. Das Kind findet die Lücke (Plättchen nach der Länge vergleichen) und steigt durch die Luke ins Kulissenlager.
-- **20. Akt 4 (noch nicht freigegeben), Mäusekönig:** Im Kulissenlager sitzt der Mäusekönig auf einem Thron aus alten Programmheften und gibt das Plättchen nur her, wenn das Kind neun Rätsel am Spiegel löst. Sie wiederholen den Stoff aus dem ganzen Spiel (Walzer, Geschichte, Ouvertüre, Süßigkeiten, Chinesischer und Arabischer Tanz, Sitzplan, Celesta, Tschaikowski). Danach darf das Kind ihn freiwillig zur Uraufführung einladen.
-- **21. Akt 4 (noch nicht freigegeben), Reparatur:** Mit dem Plättchen setzt das Kind die Celesta wieder zusammen (fünf Plättchen nach der Länge ordnen). Dann ist die Loge im Zuschauerraum frei.
-- **22. Akt 4 (noch nicht freigegeben), Finale und Ende des Spiels:** In der Loge beginnt die Uraufführung. Acht Hören-Orte (Ouvertüre, Marsch, Zuckerfee, Trepak, Arabischer und Chinesischer Tanz, Rohrflöten, Walzer) spielen das Programm in der Reihenfolge des Balletts. Im Schlussgespräch endet das Spiel; danach darf das Kind weiter herumhören.
+- **16. Akt 4, Auftakt im Orchestergraben:** Das Orchester stimmt, der Dirigent bittet das Kind um das siebte Blatt, den Trepak fürs Orchester. Zwei neue Räume gehören zum Akt: die Probebühne (Tür im Zuschauerraum) und das Kulissenlager darunter.
+- **17. Akt 4, Blatt 7 („Trepak“):** Zwei Stücke: im Orchestergraben die Koffer den Instrumentenfamilien zuordnen, den Sitzplan legen und die Soloklänge erkennen („Wer spielt da?“); im Ballettsaal die Trepak-Probe (Hörfrage mit zwei Schlägen). Zusammensetzen, zeigen, benennen.
+- **18. Akt 4, Blatt 8 („Tanz der Zuckerfee“):** Zwei Stücke: im Ballettsaal Warja beim Üben helfen (hoch oder tief), auf der Probebühne an der Celesta Klavier, Harfe und Celesta am Klang unterscheiden. Zusammensetzen, zeigen, benennen; danach ruft Tschaikowski zur Generalprobe.
+- **19. Akt 4, Wendung:** Bei der Generalprobe klingt die Celesta falsch, ein Klangplättchen fehlt. Das Kind findet die Lücke (Plättchen nach der Länge vergleichen) und steigt durch die Luke ins Kulissenlager.
+- **20. Akt 4, Mäusekönig:** Im Kulissenlager sitzt der Mäusekönig auf einem Thron aus alten Programmheften und gibt das Plättchen nur her, wenn das Kind neun Rätsel am Spiegel löst. Sie wiederholen den Stoff aus dem ganzen Spiel (Walzer, Geschichte, Ouvertüre, Süßigkeiten, Chinesischer und Arabischer Tanz, Sitzplan, Celesta, Tschaikowski). Danach darf das Kind ihn freiwillig zur Uraufführung einladen.
+- **21. Akt 4, Reparatur:** Mit dem Plättchen setzt das Kind die Celesta wieder zusammen (fünf Plättchen nach der Länge ordnen). Dann ist die Loge im Zuschauerraum frei.
+- **22. Akt 4, Finale und Ende des Spiels:** In der Loge beginnt die Uraufführung. Acht Hören-Orte (Ouvertüre, Marsch, Zuckerfee, Trepak, Arabischer und Chinesischer Tanz, Rohrflöten, Walzer) spielen das Programm in der Reihenfolge des Balletts. Im Schlussgespräch endet das Spiel; danach darf das Kind weiter herumhören.
 
 _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte darunter, die aus den Daten entstehen._
 
@@ -1374,7 +1372,7 @@ _Wenn das Kind das sechste Notenblatt zusammengesetzt hat und Tschaikowski das g
 
 _In der Mitte im Bild · Kennung `arbeitszimmer.notenpult7`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn das Stück auf dem ersten Blatt benannt ist, das Stück auf dem zweiten Blatt benannt ist, das Stück auf dem dritten Blatt benannt ist, das Stück auf dem vierten Blatt benannt ist, das Stück auf dem fünften Blatt benannt ist, das Stück auf dem sechsten Blatt benannt ist, Ballettmeister Iwanow das Kind um Hilfe gebeten hat, Akt 3 abgeschlossen ist und das Stück auf dem siebten Blatt noch nicht benannt ist._
 
@@ -1416,7 +1414,7 @@ _Wenn das Kind das siebte Notenblatt zusammengesetzt hat und Tschaikowski das ga
 
 _In der Mitte im Bild · Kennung `arbeitszimmer.notenpult8`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn das Stück auf dem ersten Blatt benannt ist, das Stück auf dem zweiten Blatt benannt ist, das Stück auf dem dritten Blatt benannt ist, das Stück auf dem vierten Blatt benannt ist, das Stück auf dem fünften Blatt benannt ist, das Stück auf dem sechsten Blatt benannt ist, das Stück auf dem siebten Blatt benannt ist, Ballettmeister Iwanow das Kind um Hilfe gebeten hat, Akt 3 abgeschlossen ist und das Stück auf dem achten Blatt noch nicht benannt ist._
 
@@ -1844,7 +1842,7 @@ _Zu sehen, wenn das Bühnenbild steht und Akt 3 noch nicht abgeschlossen ist._
 
 _Unten rechts im Bild · führt: Probebühne · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `zuschauerraum.buehnentreppe`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn Akt 3 abgeschlossen ist._
 
@@ -1855,7 +1853,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist._
 
 _Rechts im Bild · führt: Loge · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `zuschauerraum.zur_loge`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn die Loge im Zuschauerraum frei ist._
 
@@ -2110,7 +2108,7 @@ _In der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Ken
 
 _Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.orchester_trepak`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht und das Stück auf dem achten Blatt noch nicht benannt ist._
 
@@ -2118,7 +2116,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht und das Stück au
 - _Eine Probe: Gespielt wird nur, wenn das Stück auf dem siebten Blatt benannt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ORG-orchester_trepak-01` **Erzählerin:** Die Musiker stimmen ihre Instrumente. Für den Trepak fehlen dem Orchester noch die Noten. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
-  - `ORG-orchester_trepak-02` **Erzählerin:** Das ganze Orchester spielt den Trepak, schnell, laut und stampfend. Ein Instrument nach dem anderen setzt ein.
+  - `ORG-orchester_trepak-02` **Erzählerin:** Das ganze Orchester spielt den Trepak, schnell, laut und stampfend.
   - `ORG-orchester_trepak-03` **Dirigent:** Seht ihr, wie der Tanz immer schneller wird? Immer schneller, und am Ende fliegt alles davon!
   - → Die Melodie kommt ins Notizbuch („Eine Melodie vom Weihnachtsmarkt“, mit Noten).
 
@@ -2127,7 +2125,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht und das Stück au
 
 _Links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.orchester_zuckerfee`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Stück auf dem achten Blatt benannt ist und das Kind den Namen „Tanz der Zuckerfee“ kennt._
 
@@ -2144,7 +2142,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Stück auf d
 
 _Unten rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.koffer`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
@@ -2173,7 +2171,7 @@ _Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
 _Unten in der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.sitzplan`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
@@ -2202,7 +2200,7 @@ _Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
 _Rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `orchestergraben.solisten`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
@@ -2597,7 +2595,7 @@ _Zu sehen, wenn Kolja sich verletzt hat und nicht tanzen kann, der Schiffsjunge 
 
 _Oben in der Mitte im Bild · Kennung `ballettsaal.trepak_probe`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
@@ -2622,7 +2620,7 @@ _Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
 _Oben in der Mitte im Bild · Kennung `ballettsaal.warja_ueben`_
 
-- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist._
 
 _Zu sehen, wenn das Stück auf dem siebten Blatt benannt ist._
 
@@ -4999,7 +4997,7 @@ _Auf dem Blatt steht „Arabischer Tanz“ (den Namen erfährt das Kind erst am 
   - `KOMBI-b6-04` **Pip:** Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte. _(Stufe 3)_
 
 <a id="kombi-b7"></a>
-### Notenblatt 7: Trepak (zwei Stücke · Akt 4, noch nicht freigegeben)
+### Notenblatt 7: Trepak (zwei Stücke · Akt 4)
 
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
@@ -5029,7 +5027,7 @@ _Auf dem Blatt steht „Trepak“ (den Namen erfährt das Kind erst am Notenpult
   - `KOMBI-b7-04` **Pip:** Such das Stück mit dem geschwungenen Schlüssel. Damit fängt das Blatt an. _(Stufe 3)_
 
 <a id="kombi-b8"></a>
-### Notenblatt 8: Tanz der Zuckerfee (zwei Stücke · Akt 4, noch nicht freigegeben)
+### Notenblatt 8: Tanz der Zuckerfee (zwei Stücke · Akt 4)
 
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
@@ -6251,6 +6249,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit eaa2aaa vom 2026-12-17
+Stand der Daten: Commit 5a79a61 vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

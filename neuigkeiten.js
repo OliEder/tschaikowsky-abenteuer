@@ -2,6 +2,15 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.21.0-alpha',datum:'17.12.2026',
+  neu:['Akt 4 ist da, und damit das Ende der Geschichte: Für die Generalprobe fehlen noch zwei Notenblätter, die Celesta geht kaputt, und unter der Bühne wartet der Mäusekönig mit neun Rätseln.',
+   'Zum Schluss sitzt du in der Loge und erlebst die Uraufführung. Auf dem Programmzettel wählst du die acht Stücke aus, und auf der Bühne siehst du zu jedem Stück ein eigenes Bild.',
+   'Am Ende gibt es eine Tafel wie im Stummfilm und einen Abspann mit allen, deren Musik und Töne im Spiel stecken.'],
+  besser:['Der Drehorgelspieler auf dem Markt ist wieder scharf gezeichnet.'],
+  bekannt:['Akt 4 ist eine Vorabversion (alpha): Er ist automatisch durchgespielt, aber noch von keinem Menschen geprüft, und alle neuen Texte sind noch nicht vertont.',
+   'Beim Reparieren der Celesta sind die fünf Klangstäbe schwer nach der Länge zu unterscheiden. Eine gezeichnete Nahansicht kommt noch.',
+   'Für Blatt 7 gibt es erst zwei Stücke, und einige Solostellen spielen noch Ersatzinstrumente.',
+   'Der Name des Spiels ist noch ein Arbeitstitel.']},
  {version:'0.20.1-alpha',datum:'17.12.2026',
   besser:['Im Zuschauerraum stehen du und Pip jetzt auf dem Läufer im Mittelgang und nicht mehr zwischen den Stühlen.',
    'Im Ballettsaal war ein Ort hinter Kolja versteckt und mit der Maus nicht zu treffen. Er liegt jetzt frei.',

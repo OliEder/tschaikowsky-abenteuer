@@ -843,7 +843,7 @@ const RAEUME={
    /* Akt 4: das ganze Orchester probt, sobald die Noten da sind (Trepak nach Blatt 7, Zuckerfee nach Blatt 8); sonst stimmen die Musiker */
    {id:'orchester_trepak',akt:4,art:'hoeren',melodie:'trepak',fassung:'orchester',flagge:'hat_gehoert',x:40,y:58,cap:'Orchester',e:'🎻',flaeche:[[24,42,62,70]],zeige:{wenn:['akt3_ende','buehnenbild_steht'],nicht:['blatt8_benannt']},
     probe:{wenn:['blatt7_benannt'],pause:['E|Die Musiker stimmen ihre Instrumente. Für den Trepak fehlen dem Orchester noch die Noten.']},
-    lines:['E|Das ganze Orchester spielt den Trepak, schnell, laut und stampfend. Ein Instrument nach dem anderen setzt ein.','G|Seht ihr, wie der Tanz immer schneller wird? Immer schneller, und am Ende fliegt alles davon!']},
+    lines:['E|Das ganze Orchester spielt den Trepak, schnell, laut und stampfend.','G|Seht ihr, wie der Tanz immer schneller wird? Immer schneller, und am Ende fliegt alles davon!']},
    {id:'orchester_zuckerfee',akt:4,art:'hoeren',melodie:'zuckerfee',fassung:'orchester',flagge:'hat_gehoert',x:40,y:58,cap:'Orchester',e:'🎻',flaeche:[[24,42,62,70]],zeige:{wenn:['akt3_ende','buehnenbild_steht','blatt8_benannt','kennt:zuckerfee']},
     probe:{wenn:['blatt8_benannt'],pause:['E|Die Musiker stimmen ihre Instrumente.']},
     lines:['E|Das ganze Orchester spielt den Tanz der Zuckerfee, ganz zart und leise.','G|Hört ihr die Lücke für die Celesta? Die brauchen wir morgen unbedingt.']},
@@ -1759,7 +1759,7 @@ const AKTE=[
  {akt:1,titel:'Ankunft und Auftrag',raeume:['foyer','theater_aussen','plakatwand','markt','buero','arbeitszimmer','buchladen_aussen','buchladen'],ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
  {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',raeume:['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'],ziel:ZIEL,freigegeben:true,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']},
  {akt:3,titel:'Im Reich der Süßigkeiten',raeume:['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'],ziel:ZIEL_AKT3,freigegeben:true,ausblick:['E|Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.']},
- {akt:4,titel:'Orchester und Uraufführung',raeume:['probebuehne','kulissenlager','loge'],ziel:ZIEL_AKT4,freigegeben:false,ausblick:['E|Alle acht Notenblätter liegen auf dem Pult, die Celesta klingt wieder, und der Nussknacker ist uraufgeführt.']}];
+ {akt:4,titel:'Orchester und Uraufführung',raeume:['probebuehne','kulissenlager','loge'],ziel:ZIEL_AKT4,freigegeben:true,ausblick:['E|Alle acht Notenblätter liegen auf dem Pult, die Celesta klingt wieder, und der Nussknacker ist uraufgeführt.']}];
 /* Größe der Figuren gegen einen stehenden Erwachsenen (die Bilder in img/fig sind alle gleich hoch, die Menschen darauf nicht): der Pianist sitzt, die Kinder der
    Tanzgruppe sind so groß wie das Spielkind (1/1,22), am Kontrabass ragt die Schnecke über den Kopf des Bühnenbauers. Ohne Eintrag gilt 1. */
 const FIGUREN={'kolja-bank':{groesse:0.66},wirtssohn:{groesse:0.82},teetochter:{groesse:0.82},schiffsjunge:{groesse:0.82},korrepetitor:{groesse:0.85},warja:{groesse:0.82},kolja:{groesse:0.82},sonja:{groesse:0.82},'buehnenbauer-bass':{groesse:1.07}};
