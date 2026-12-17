@@ -830,8 +830,8 @@
   .ov2.notizbuch .buch .lesezeichen .lz{min-width:44px;padding:2px 8px}
   .ov2.notizbuch .buch .lesezeichen{flex-wrap:nowrap}
 }
-/* niedriges Fenster (bis 620 px hoch, auch Telefon quer): Schließen, Lesezeichen und Blättern in einer Zeile über dem Buch, das Buch füllt den Rest */
-@media (max-height:620px){
+/* niedriges Fenster im Querformat (bis 620 px hoch, auch Telefon quer): Schließen, Lesezeichen und Blättern in einer Zeile über dem Buch, das Buch füllt den Rest */
+@media (max-height:620px) and (orientation:landscape){
   .ov2.notizbuch{padding:6px}
   .ov2.notizbuch .mbox.buch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:8px;align-items:end}
   .ov2.notizbuch .buch .kopf{display:contents}
@@ -847,9 +847,10 @@
   .ov2.notizbuch .buch .sammlung{font-size:13px;margin:0;padding:0 0 1px;line-height:1.15}
   .ov2.notizbuch .buch .nzahl img{width:14px;height:14px}
   .ov2.notizbuch .buch .gel li{margin:2px 0}
-  .ov2.notizbuch .buch svg.noten{height:62px;margin:2px 0}
+  .ov2.notizbuch .buch svg.noten{height:80px;margin:2px 0}
   .ov2.notizbuch .buch .mel{padding:2px 0}
   .ov2.notizbuch .buch .mel b{font-size:15px}
   .ov2.notizbuch .buch .mel .row2{gap:4px;flex-wrap:wrap}
   .ov2.notizbuch .buch .mel .row2 .btn{font-size:13px;padding:2px 8px;min-height:44px}
 }
+@media (max-height:480px) and (orientation:landscape){.ov2.notizbuch .buch svg.noten{height:62px}}
