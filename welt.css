@@ -664,12 +664,31 @@
 @media (max-height:480px){.ov2.spielen .tz ~ .spstand{margin:0}.ov2.spielen:has(.tz) .spblatt svg.noten{max-height:14dvh}.ov2.spielen:has(.tz) .spblatt{margin:2px 0}.ov2.spielen:has(.tz) .kopf .btn{min-height:44px;padding:2px 10px}.tz-erkl p{font-size:12.5px}}
 
 /* Drehorgel auf dem Telefon quer: erst nur der Knopf „Im Takt drehen“; geöffnet deckt das Taktspiel das Gespräch zu, „Zurück zum Gespräch“ gibt es frei */
-.tz-oeffne,.tz-zurueck{display:none}
+.welt .tzwelt .tz-oeffne,.welt .tzwelt .tz-zurueck{display:none}
 @media (max-height:480px){
-  .tzwelt.klein:not(.offen){width:auto;background:none;border:0;padding:0;right:8px;top:52px}
+  .tzwelt.klein:not(.offen){width:auto;background:none;border:0;padding:0;left:8px;right:auto;top:62px;bottom:auto}
   .tzwelt.klein:not(.offen) .tz-innen,.tzwelt.klein:not(.offen) .tz-stand{display:none}
-  .tzwelt.klein:not(.offen) .tz-oeffne{display:block;min-height:48px}
+  .welt .tzwelt.klein:not(.offen) .tz-oeffne{display:block;min-height:48px}
   .tzwelt.klein.offen{inset:48px 8px 8px 8px;width:auto;top:48px;z-index:9;overflow:auto;background:#1d1a2ff2}
-  .tzwelt.klein.offen .tz-zurueck{display:block;margin-top:4px}
+  .welt .tzwelt.klein.offen .tz-zurueck{display:block;margin-top:4px}
   .play:has(.tzwelt.offen) #p,.play:has(.tzwelt.offen) #p *{visibility:hidden}
+}
+
+/* Die Welt wird nie verschoben: Ein Fokus (zum Beispiel auf einen Ort am rechten Bildrand) darf sie nicht seitlich scrollen (Akt 3, 1440×900: Gespräch und Leiste ragten links aus dem Bild) */
+.play.welt .world{overflow:clip}
+
+/* Bildfolgen und die Plakatstrecke fangen keinen Tipp (B11) */
+#sc .bildfolge,#sc .plakatstrecke,#sc .strecke{pointer-events:none}
+
+/* Gegenstand mit eigenem großen Bild (schau.bild, zum Beispiel das Plakat 720×964): der Text steht im Bild; es nimmt höchstens den Platz, den Sätze und Knöpfe übrig lassen */
+.ov2.ansicht .schaubild{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:min(46dvh,460px);border-radius:6px;box-shadow:0 2px 8px #0006}
+@media (max-height:480px){.ov2.ansicht .schaubild{max-height:34dvh}}
+
+/* Telefon quer: vier Antworten und „Gespräch beenden“ passen ohne Rollen (Tschaikowski mit drei Melodien, A24e/Akt 3: bei 342 Pixeln Höhe fehlten 18 Pixel) */
+@media (orientation:landscape) and (max-height:430px){
+  .play.welt[data-mode=talk] #p.gesp,.play.welt[data-mode=task] #p.gesp{padding:2px 10px}
+  .play.welt #p.gesp .wer{margin:0 0 2px}
+  .play.welt #p.gesp .wer .av{width:40px;height:40px}
+  .welt #p.gesp .antw{gap:2px}
+  .welt #p.gesp .btn.sm{margin-top:2px}
 }

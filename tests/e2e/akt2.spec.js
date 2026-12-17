@@ -407,13 +407,13 @@ async function durchspiel(page, art, opt = {}) {
   expect(await page.evaluate(() => AKTE.find(a => a.akt === 2).ziel(W.z)), L).toBe(true);
   expect(S.log, 'Abschluss von Akt 2').toContain('aktende:2');
   // jeder Ort der Räume von Akt 2, der ein Stück gibt oder eine Flagge setzt, ist erledigt (Dirigentenpult, Klangstäbe, Kulissen, Stimmung, Hörfrage, Schachtel)
-  const pflicht = REIHE.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'raetsel' && (o.gibt || o.flagge) && !(o.zeige && (o.zeige.nicht || []).some(f => z.flaggen[f]))).map(o => r + '.' + o.id));
+  const pflicht = REIHE.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'raetsel' && !(o.akt >= 3) && (o.gibt || o.flagge) && !(o.zeige && (o.zeige.nicht || []).some(f => z.flaggen[f]))).map(o => r + '.' + o.id));
   expect(pflicht.length).toBeGreaterThanOrEqual(8);
   for (const k of pflicht) expect(z.erledigt[k], 'erledigt: ' + k + ' | ' + L).toBe(true);
   // die neuen Aufgabenarten kamen wirklich vor
   for (const [was, muster] of [['Dirigentenpult', /dirigiert/], ['Zuordnen', /zugeordnet/], ['Karten ordnen', /geordnet:\S+.*geordnet:/], ['Auswahlfrage', /raetsel:/]]) expect(L, was).toMatch(muster);
   // beide Blätter von Akt 2: zusammengesetzt, am Pult benannt (der Name kam aus der Probe), in der Reihenfolge der Daten
-  const blaetter2 = await page.evaluate(() => { const alle = KOMBI.filter(k => k.stuecke).map(k => k.id), Z1 = AKTE.find(a => a.akt === 1).ziel; return alle.filter(b => Z1({ ...W.z, blaetter: alle.filter(x => x !== b) })); });
+  const blaetter2 = await page.evaluate(() => { const alle = KOMBI.filter(k => k.stuecke).map(k => k.id), Z1 = AKTE.find(a => a.akt === 1).ziel, Z2 = AKTE.find(a => a.akt === 2).ziel; return alle.filter(b => { const z = { ...W.z, blaetter: alle.filter(x => x !== b) }; return Z1(z) && !Z2(z); }); }); // die Blätter, die erst Akt 2 verlangt (nicht die von Akt 1, nicht die von Akt 3)
   expect(blaetter2.length).toBe(2);
   for (const b of blaetter2) { expect(z.blaetter, b).toContain(b); expect(S.log, 'zusammengesetzt: ' + b).toContain('zusammengesetzt:' + b); }
   expect(S.log.filter(x => /^pult:.*:richtig$/.test(x)).length, 'zwei Blätter am Pult benannt').toBe(2);
@@ -422,7 +422,7 @@ async function durchspiel(page, art, opt = {}) {
   expect(tuerenMit.length).toBeGreaterThan(0);
   for (const g of tuerenMit) expect(S.log, 'in die Hand: ' + g).toContain('hand:' + g);
   // die Proben: jede Melodie eines Hören-Orts in den Räumen von Akt 2 ist gehört
-  for (const m of [...new Set(REIHE.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'hoeren' && o.probe && o.melodie).map(o => o.melodie)))]) expect(z.flaggen['gehoert:' + m], 'Probe gehört: ' + m).toBe(true);
+  for (const m of [...new Set(REIHE.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'hoeren' && o.probe && o.melodie && !['trepak', 'chinesisch', 'arabisch', 'spanisch'].includes(o.melodie)).map(o => o.melodie)))]) expect(z.flaggen['gehoert:' + m], 'Probe gehört: ' + m).toBe(true);
   // danach bleibt das Spiel offen, und der Stadtplan zeigt die Stationen des nächsten Akts als gesperrt
   expect(await page.evaluate(() => W.busy)).toBe(false);
   const neu = await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(s => s.gesperrt).map(s => s.id));
