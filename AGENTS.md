@@ -18,7 +18,7 @@ Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für de
 `npm run stand` zeigt alle Branches gegenüber `main`. Ein Branch, der ganz in `main` ist und ruht, wird samt Arbeitsordner gelöscht; das entscheidet der Auftraggeber.
 
 ## Regeln
-1. **Ein Strang pro Sitzung, ein Branch pro Strang.** Stränge: `kern`, `ansicht`, `offline`, `medien`. Branch `strang/<name>`. Nie direkt auf `main` arbeiten. GitHub Pages liefert `main` aus, und zwei Sitzungen auf einem Branch überschreiben sich.
+1. **Ein Strang pro Sitzung, ein Branch pro Strang.** Stränge: `kern`, `ansicht`, `offline`, `medien`, `werkstatt`. Branch `strang/<name>`. Nie direkt auf `main` arbeiten. GitHub Pages liefert `main` aus, und zwei Sitzungen auf einem Branch überschreiben sich.
 2. **Ein Arbeitsordner pro Sitzung** unter `.worktrees/<strang>`, angelegt mit `git worktree add` (`docs/arbeit/README.md`). Nie zwei Sitzungen im selben Ordner. Der Hauptordner bleibt auf `main` und gehört dem Auftraggeber.
 3. **Jeder Strang ändert nur seine Dateien** (Tabelle unten). In gemeinsame Dateien nur über die vorbereiteten Einhängestellen `weltKnopf()` und `offlineKarte()`. Brauchst du etwas von einem anderen Strang, schreibe es unter „Wünsche" in deine Strangdatei.
 4. **`main` ändert nur der Auftraggeber**, oder eine Sitzung auf dessen ausdrückliche Anweisung, und nur nach grünem Qualitätstor. Pushen nur mit Freigabe. Dauerfreigabe des Auftraggebers vom 16.12.2026 für die Integrationssitzung: Jede Version, die Neues bietet und deren Qualitätstor ganz grün ist, wird veröffentlicht (Ablauf in `STATUS.md`); Stränge pushen weiterhin nicht selbst.
@@ -42,13 +42,14 @@ npm run doku             # Drehbuch und Block „Stand“ neu erzeugen
 npm run pruefe:paket     # paket.json und sw.js passen zum Ordnerinhalt
 npm run test:e2e         # Browser-Tests (Playwright, eigener Port je Ordner)
 ```
-Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an; danach bleibt er auf diesem Port an (Merkzeichen `nuss-sw` im `localStorage`), bis die Website-Daten gelöscht werden.
+Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004, werkstatt 8005). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an; danach bleibt er auf diesem Port an (Merkzeichen `nuss-sw` im `localStorage`), bis die Website-Daten gelöscht werden.
 
 ## Dateien
 | Strang | Dateien |
 |---|---|
 | kern | `welt.js`, `pruefung.js`, `raeume.js`, `tests/welt.test.js`, `tests/pruefung.test.js`, `tests/raeume.test.js`, `tests/raeume-akt1.test.js`, `tests/raeume-akt2.test.js`, `tests/raeume-hilfen.js`, `tests/vertonung.test.js`, `tests/beispielwelt.js` |
-| ansicht | `ansicht.js`, `welt.css`, `img/held.svg`, `tests/ansicht.test.js`, `tests/e2e/prototyp.spec.js`, `tests/e2e/akt1.spec.js`, `tests/e2e/akt2.spec.js`, `tests/e2e/mobil.spec.js`, `werkstatt/**` |
+| ansicht | `ansicht.js`, `welt.css`, `img/held.svg`, `tests/ansicht.test.js`, `tests/e2e/prototyp.spec.js`, `tests/e2e/akt1.spec.js`, `tests/e2e/akt2.spec.js`, `tests/e2e/mobil.spec.js` |
+| werkstatt | `werkstatt/**`, `tests/werkstatt-*.test.js`, `docs/arbeit/werkstatt.md` (Mechaniken, die außerhalb des Spiels erprobt werden, Regel 14; ins Spiel baut sie `ansicht` ein) |
 | offline | `sw.js`, `offline.js`, `tools/paket.js`, `paket.json`, `tests/paket.test.js`, `tests/offline.test.js`, `tests/e2e/offline.spec.js` |
 | medien | `img/**` (außer `img/held.svg`), `audio/**`, `docs/medien.md` |
 | gemeinsam (nur Auftraggeber oder Absprache) | `app.js`, `data.js`, `index.html`, `README.md`, `CLAUDE.md`, `package.json`, `package-lock.json`, `tests/check.js`, `tools/stand.js`, `tools/drehbuch.js`, `tools/hooks/**`, `tests/stand.test.js`, `docs/arbeit/README.md`, `playwright.config.js`, `AGENTS.md`, `STATUS.md`, `ROADMAP.md`, `docs/superpowers/**` |
