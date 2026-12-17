@@ -1,5 +1,5 @@
 /* Raum-Tests: Akt 1 ab K19 (Karte, Maßstab, Lagen, Pult, Hand, Blatt 2, Instrumente) (aufgeteilt in K29, damit node --test die Dateien parallel ausführt; gemeinsame Hilfen in tests/raeume-hilfen.js) */
-const{RAUM_IDS,MELODIEN,MELODIEN_ALLE,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort}=require('./raeume-hilfen.js');
+const{spaeterOrt,AKT4,RAUM_IDS,MELODIEN,MELODIEN_ALLE,test,assert,fs,path,PRUEFUNG,WELT,RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_SAETZE,START,ZIEL,ZIEL_AKT1,AKTE,extra,laeufe,lauf,hauptlauf,hauptAlle,irgendwo,wurzel,da,alleOrte,AKT1,AKT2,akt1Orte,AKT1_MELODIEN,knoten,antworten,nieZugleich,ort,zeilen,kopie,HAUPTWEG_KNOTEN,ohneGespraeche,loesbarOhne,verstecke,SZENE,gespraech,abschluss,garantiert,SZENE_LEHRT,szeneSchluss,zeilenMitWissen,VORAUS,fehlerWissen,ZUSTAENDE,reihe,allesErkundet,knotenText,REGEL,skala,kind,MASSSTAB,HELD_BASIS,PIP_NAH,PIP_FERN,PIP_HOCH,TIPPKREIS,kastenKreis,figurenAm,pultSoll,imZimmer,TUEREN,nachBlatt1,alleFlaggen,amMarkt,nachAkt1,imAkt2,nachBlatt3,erreichbareRaeume,AKT3,AKT3_ALT,akt3Ort}=require('./raeume-hilfen.js');
 
 /* ---- K19: Ausgänge zur Stadt mit großer Tippfläche ---- */
 test('Die Ausgänge zur Stadt haben eine Fläche am Bildrand, ihr Ankerpunkt liegt darin, und kein anderer Ankerpunkt liegt darin',()=>{
@@ -16,7 +16,7 @@ test('Die Ausgänge zur Stadt haben eine Fläche am Bildrand, ihr Ankerpunkt lie
   }
   const markt=ort('markt','wegweiser').flaeche;
   assert.ok(drin(markt,81,20),'am Markt deckt die Fläche den Wegweiser selbst');
-  assert.ok(!akt1Orte().some(([rid,o])=>o.flaeche&&o.ziel!=='karte'&&!o.fuehrt&&!['arbeitszimmer.album','buchladen.buch','theater_aussen.plakat_lose','theater_aussen.tafel','plakatwand.plakat','plakatwand.fetzen','plakatwand.zurueck'].includes(rid+'.'+o.id)),'Flächen haben in Akt 1 die Ausgänge zur Stadt, die Türen und die Fundorte von Blatt 2');
+  assert.ok(!akt1Orte().some(([rid,o])=>o.flaeche&&o.ziel!=='karte'&&!o.fuehrt&&!['arbeitszimmer.album','buchladen.buch','theater_aussen.plakat_lose','theater_aussen.tafel','markt.spieler','plakatwand.plakat','plakatwand.fetzen','plakatwand.zurueck'].includes(rid+'.'+o.id)),'Flächen haben in Akt 1 die Ausgänge zur Stadt, die Türen und die Fundorte von Blatt 2');
   for(const[rid,o]of alleOrte().filter(([rid])=>AKT2.includes(rid)))if(o.flaeche)assert.ok(drin(o.flaeche,o.x,o.y),rid+'.'+o.id+': Ankerpunkt außerhalb der eigenen Fläche');
 });
 test('Die Fläche ändert den Suchlauf nicht: gleiche Zustandszahl, gleiche wirksame Flaggen',()=>{
@@ -480,7 +480,7 @@ test('Suchläufe Blatt 2: jedes Stück ist nötig, die Reihenfolge der drei ist 
 test('Jede in den Daten genannte Bildkarte liegt als WebP im Projekt',()=>{
   const bilder=[];
   for(const[,o]of alleOrte())if(o.raetsel&&o.raetsel.karten)for(const k of o.raetsel.karten)if(k.bild)bilder.push(k.bild); // Klangstäbe haben kein Bild
-  assert.equal(bilder.length,12,'acht Bildkarten zu Blatt 2, vier Kulissen in Akt 2');
+  assert.equal(bilder.length,16,'acht Bildkarten zu Blatt 2, vier Kulissen in Akt 2, vier Karten der Geschichte beim Mäusekönig (Akt 4, dieselben Bilder)');
   for(const b of bilder){
     da(b);
     const kopf=fs.readFileSync(path.join(wurzel,b)).subarray(0,12);
@@ -497,7 +497,7 @@ test('Bildkarten: Schwan und Schloss sind ohne Lesen den Balletten zuzuordnen, d
 /* ---- K24d: Ende von Akt 1 ---- */
 test('Ende von Akt 1: Tschaikowski fasst zusammen (Ballett, zwei Akte, Märchen, Musik), Notizbuch-Eintrag, Ausblick auf die Probe',()=>{
   const t=ort('arbeitszimmer','tsch'),e=t.knoten.ende1;
-  assert.deepEqual(t.start[0],{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'});
+  assert.deepEqual(t.start.find(e=>e.knoten==='ende1'),{wenn:['blatt2_benannt'],nicht:['akt1_ende'],knoten:'ende1'});
   const g=e.lines.join(' ');for(const w of['zwei Akten','Märchen','Musik','Orchestergraben'])assert.ok(g.includes(w),w);
   assert.equal(e.wissen,'akt1');assert.match(KATALOG.wissen.akt1.text,/Blumenwalzer/);assert.match(KATALOG.wissen.akt1.text,/Marsch/);
   assert.deepEqual(e.optionen.map(a=>a.setzt),[['akt1_ende']]);
