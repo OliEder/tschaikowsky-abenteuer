@@ -892,5 +892,22 @@ SpriteCook, je 8 Bilder nebeneinander, Höhe 640, WebP Qualität 88, auf den gem
 
 Guthaben bei SpriteCook danach: 6 Credits (Erneuerung monatlich).
 
+## Drehorgelspieler an der großen Orgel (Welle 16, 17.12.2026)
+Entscheidung des Auftraggebers: Der Drehorgelspieler trägt keine kleine Orgel mehr. Er steht links an der großen Orgel auf Rädern vor dem Wegweiser, seitlich zu ihr, und bedient die Kurbel mit der rechten Hand; angesprochen dreht er sich zu uns. Orgel und Spieler sind in die Szene gezeichnet (Fluchtlinien, Schatten, Spuren im Schnee). Aus den erzeugten Bildern ist jeweils nur die Gruppe mit Schatten und Spuren übernommen (gemeinsame weiche Maske, Bildpixel 316,356 bis 814,714, leicht weichgezeichnet); der Rest ist das bisherige Marktbild.
+
+| Datei | Herkunft (Artlist, Nano Banana 2) | Inhalt |
+|---|---|---|
+| `img/szenen/markt-ohne-orgel.jpg` | Orgel entfernt in Erzeugung `01a283a0-689b-7ea2-855a-87fdc11d157a` (130 Credits, aus dem Markt `01a27509-9d73-7e6b-b43f-548759006896`); übernommen nur der Bereich 415,370 bis 645,590 | Markt ohne Orgel und ohne Spieler (Grundlage, auch für einen späteren Walzentausch) |
+| `img/szenen/markt.jpg` | Gruppe aus Erzeugung `01a283b9-dc91-74de-a9bc-5998e80a5ac4` (130) | **neues Standardbild:** er steht an der Orgel, die Kurbel ist frei |
+| `img/szenen/markt-spielt.jpg` | Gruppe aus Erzeugung `01a283b7-1cfa-7a39-af29-02673f1a00f6` (130; leerer Markt + Gruppe `01a283a8-7fcb-7468-bd0a-3a4babc09399` + bisheriger Markt als Vorlage für Ort und Größe) | er dreht die Kurbel |
+| `img/szenen/markt-schaut.jpg` | Gruppe aus Erzeugung `01a283b9-e5a6-734c-b40a-150ba52b0884` (130) | angesprochen: er hat sich zu uns gedreht |
+| `img/fig/drehorgel.webp` | Erzeugung `01a2838b-0ddc-7d4a-9bf3-41281a56dd41` (90, aus dem Spieler `01a27615-9a55-7828-bddc-36887bf22efa`), vor Magenta freigestellt | Gesprächsfigur: derselbe Mann ohne Orgel und ohne Riemen, eine Hand in der Tasche (ersetzt die Fassung mit umgehängter Orgel) |
+
+Lage im Marktbild (Bildpixel 1280×714): der Spieler etwa 360 bis 440 × 395 bis 590, die Orgel etwa 440 bis 630 × 390 bis 595, die Kurbel bei etwa 455/450. Der Tisch am rechten Stand (Fundort von Blatt A, 811/493) und das Versteck links (290/421) sind frei.
+
+Nicht übernommene Versuche derselben Welle (zusammen 1 150 Credits): Spieler mit Kurbel ohne Orgel, Spieler im Marktbild rechts der Orgel (verdeckte den Stand), Orgel und Spieler als freigestellte Einzelteile (passten nicht in die Fluchtlinien), zwei Fassungen in der Szene mit falschem Platz oder falscher Größe. Die frontalen Standbilder von Junge, Mädchen und Pip (Vorlagen fürs Laufen) liegen noch im Scratchpad der Sitzung: Junge `01a28388-a31a-7dc8-bcb0-81c2e50851d7`, Mädchen `01a2838d-6bfc-72b3-bad5-576c9f5c49e3`, Pip `01a2838f-18e5-70d0-a467-a2b5e6987d18` (Ausgabe 0).
+
+Offen: das Kurbeln als Bildfolge (SpriteCook, die Orgel soll sich leicht mitbewegen), die Orgel ganz ohne Spieler in der Szene (für den Walzentausch).
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
