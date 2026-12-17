@@ -268,3 +268,34 @@ test('leerer Durchgang: ohne Eingabe über einen ganzen Durchgang endet das Spie
   assert.equal(T.leerlauf([3,0]),true);assert.equal(T.leerlauf([0]),true);assert.equal(T.leerlauf([0,2]),false);assert.equal(T.leerlauf([]),false);
 });
 
+
+/* ---------- Einmessen durch Mitzählen (Schritt 3) ---------- */
+const SOLL=[0,.5,1,1.5],spaet=(ms,l)=>l.map(t=>t+ms/1000);
+test('Versatz aus Tippern: Median der Abweichungen zur Zählzeit',()=>{
+  assert.equal(T.versatzAusTippern(spaet(80,SOLL),SOLL).versatz,80);
+  assert.equal(T.versatzAusTippern(spaet(-60,SOLL),SOLL).versatz,-60);
+  assert.equal(T.versatzAusTippern([.07,.59,1.09,1.58],SOLL).versatz,85);            // Abweichungen 70, 90, 90, 80: Median 85
+  assert.equal(T.versatzAusTippern(spaet(80,[0,.5,1,1.5,2,2.5]),[0,.5,1,1.5,2,2.5]).versatz,80);
+});
+test('Versatz: nur mit mindestens drei Tippern, die gleichmäßig liegen; Ausreißer zählen nicht',()=>{
+  const z=T.versatzAusTippern(spaet(80,SOLL).slice(0,2),SOLL);assert.equal(z.versatz,null);assert.equal(z.grund,'zu wenige');
+  assert.equal(T.versatzAusTippern([],SOLL).versatz,null);
+  const u=T.versatzAusTippern([-.05,.63,1.0,1.61],SOLL);assert.equal(u.versatz,null);assert.equal(u.grund,'ungleichmäßig');   // -50, 130, 0, 110
+  assert.equal(T.versatzAusTippern([.08,.58,1.08,1.9],SOLL).versatz,80);            // ein Ausreißer (400 ms) fällt heraus, drei bleiben
+  assert.equal(T.versatzAusTippern([.08,.58,1.9,2.4],[0,.5,1,1.5]).versatz,null);   // zwei Ausreißer: nur noch zwei übrig
+  assert.equal(T.versatzAusTippern([.08,.58,1.08,1.58,.31],SOLL).versatz,80);        // ein Tipper zwischen den Zählzeiten stört nicht
+  assert.equal(T.versatzAusTippern([.08,.08,.08,.58],SOLL).versatz,null);            // dreifaches Tippen auf eine Zählzeit zählt einmal
+});
+test('Versatz: auf ±250 ms begrenzt, gleitend nachgeführt (neuer Wert zu einem Drittel)',()=>{
+  const lang=[0,1,2,3];assert.equal(T.versatzAusTippern(spaet(320,lang),lang).versatz,250);assert.equal(T.versatzAusTippern(spaet(-320,lang),lang).versatz,-250);
+  assert.equal(T.begrenzen(300),250);assert.equal(T.begrenzen(-300),-250);assert.equal(T.begrenzen(12.4),12);
+  assert.equal(T.versatzNachfuehren(undefined,80),80);assert.equal(T.versatzNachfuehren(null,80),80);   // noch nichts gespeichert: der erste Wert gilt ganz
+  assert.equal(T.versatzNachfuehren(60,90),70);assert.equal(T.versatzNachfuehren(100,-200),0);assert.equal(T.versatzNachfuehren(240,300),260>250?250:260);
+  let v=20;for(let k=0;k<3;k++)v=T.versatzNachfuehren(v,200);assert.ok(v>130&&v<=200);   // Wechsel auf Bluetooth stellt sich nach ein, zwei Runden ein
+  assert.equal(T.versatzNachfuehren(70,null),70);                                      // keine Messung: alter Wert bleibt
+});
+test('Mitzähl-Fenster liegt im zweiten Vorlauftakt',()=>{
+  const R=katalogRunde(MARSCH,KM,{instrument:'floete',rate:1}),F=T.mitzaehlFenster(R);
+  assert.equal(F.soll.length,4);nah(F.soll[0],-R.vor,.002);nah(F.soll[3],-R.vor/4,.002);nah(F.von,-R.vor-R.vor/8,.002);nah(F.bis,-R.vor/4+R.vor/8,.002);
+  const W=katalogRunde(WALZER,KW,{instrument:'tamburin',rate:.6}),G=T.mitzaehlFenster(W);assert.equal(G.soll.length,3);nah(G.bis,-W.vor/3/2,.002);
+});

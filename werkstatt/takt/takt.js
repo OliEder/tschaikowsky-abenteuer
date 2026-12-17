@@ -283,7 +283,34 @@ const entscheidungsZeit=(dauer,sicht)=>Math.max(dauer-sicht,.6*dauer);
 /* Zahl der Eingaben je beendetem Durchgang; endet der letzte ohne Eingabe, hört das Spiel von selbst auf */
 const leerlauf=eingaben=>eingaben.length>0&&eingaben[eingaben.length-1]===0;
 
-const api={tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+/* ---------- Einmessen durch Mitzählen (rein) ---------- */
+const AUSREISSER=120,STREUUNG_MAX=60,TIPPER_MIN=3; // Millisekunden und Zahl
+const begrenzen=ms=>Math.min(VERSATZ_MAX,Math.max(-VERSATZ_MAX,Math.round(ms)));
+const median=l=>{const s=l.slice().sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+/* Versatz des Geräts (Verzögerung von Ton, Anzeige und Reaktion) aus den Tippern des Kindes zu den Zählzeiten (alles in Sekunden, Spielzeit):
+   Jede Zählzeit nimmt den nächsten freien Tipper in ihrem Fenster (halber Abstand der Zählzeiten, höchstens 0,35 s). Versatz = Median der Abweichungen in Millisekunden;
+   Abweichungen mehr als 120 ms vom Median zählen nicht; es müssen mindestens drei übrig sein, und ihre mittlere Abweichung vom Median darf höchstens 60 ms sein.
+   Rückgabe {versatz (ms, auf ±250 begrenzt, oder null), grund, n}. */
+function versatzAusTippern(tipper,soll){
+  const abst=soll.length>1?median(soll.slice(1).map((t,i)=>t-soll[i])):1,fenster=Math.min(.35,abst/2),frei=tipper.slice(),d=[];
+  for(const z of soll){let b=-1,bd=Infinity;frei.forEach((t,i)=>{const x=Math.abs(t-z);if(x<=fenster&&x<bd){bd=x;b=i}});if(b>=0){d.push((frei[b]-z)*1000);frei.splice(b,1)}}
+  if(d.length<TIPPER_MIN)return{versatz:null,grund:'zu wenige',n:d.length};
+  let m=median(d);const gut=d.filter(x=>Math.abs(x-m)<=AUSREISSER);
+  if(gut.length<TIPPER_MIN)return{versatz:null,grund:'zu wenige',n:gut.length};
+  m=median(gut);
+  if(durchschnitt(gut.map(x=>Math.abs(x-m)))>STREUUNG_MAX)return{versatz:null,grund:'ungleichmäßig',n:gut.length};
+  return{versatz:begrenzen(m),grund:'',n:gut.length}}
+/* Gleitend nachführen: neuer Wert zu einem Drittel, alter zu zwei Dritteln (der erste Wert gilt ganz); ohne neue Messung bleibt der alte */
+function versatzNachfuehren(alt,neu){
+  const hat=Number.isFinite(alt),neuOk=Number.isFinite(neu);
+  if(!neuOk)return hat?begrenzen(alt):null;
+  return hat?begrenzen(alt*2/3+neu/3):begrenzen(neu)}
+/* Fenster des Mitzählens: der zweite Vorlauftakt (Zählzeiten soll) und eine halbe Zählzeit davor und danach; was dort getippt wird, zählt nicht als Note */
+function mitzaehlFenster(R){
+  const soll=R.vorTicks.slice(-R.zaehler).map(k=>k.t),halb=R.vor/R.zaehler/2;
+  return{soll,von:soll[0]-halb,bis:soll[soll.length-1]+halb}}
+
+const api={begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 if(typeof document==='undefined')return;
@@ -295,7 +322,7 @@ const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(cons
 const ruhig=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 let ZEITEN=null,SPIEL=null,ktxObj=null;const puffer={},aufnahmen={};
 const ERZWINGEN=(()=>{try{return new URLSearchParams(location.search).get('zeitgeber')}catch(e){return null}})(); // ?zeitgeber=element erzwingt den Rückfall (zum Messen)
-const einst={stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier',balken:true,klick:true,halten:false};
+const einst={stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier',balken:true,klick:true,halten:false,mitzaehlen:true};
 let S=null; // laufende Runde: {R,runde,phase,…}
 let rahmen=0;
 
@@ -382,6 +409,8 @@ async function starten(probe){
   S={R,eK,kat,kreuze,nenn,kreis,melodie:[],melNr:0,dgFertig:{},dgErg:[],eingaben:[],angesagt:0,schnell:{},ansagen:[],B:laengenBalken(R.noten,{knoepfe:INSTRUMENTE[einst.instrument].knoepfe.length}),balken:!!einst.balken,probe:!!probe,stufe,o,inst:einst.instrument,tempo:einst.tempo,runde:neueRunde(R.noten,Object.assign({},o,{takte:undefined})),phase:'laden',worte:[],funken:[],ab:{},glanzKnopf:0,glanz:-9,glanzFarbe:'#f2b705',halten:new Map(),
     tickNr:0,vorNr:0,gedrueckt:0,zg:null,hinweis:'',endeGestellt:false};
   if(selbst&&einst.instrument!=='floete'){melodieAnhaengen(nenn('floete',rate),0)}
+  {const sp0=speicherLesen();S.versatz=Number.isFinite(sp0.versatz)?begrenzen(sp0.versatz):latenzStart(c&&c.outputLatency,c&&c.baseLatency);   // ms, wird von den Tippern abgezogen
+   S.mitz=Object.assign({an:!!einst.mitzaehlen,fertig:false,tipper:[]},mitzaehlFenster(R))}
   menueAn(false);$('ergebnis').hidden=true;knoepfeBauen();$('applaus').hidden=probe;
   $('info').textContent=probe?'Proberunde, Taste: '+KAPPEN[einst.instrument].join(' oder '):'';anzeige();
   if(c)await Promise.all(Object.values(toeneFuer(einst.instrument)).map(t=>pufferHolen(t.datei)).concat(Object.values(SPIEL.glockenspiel?SPIEL.glockenspiel.toene:{}).map(t=>pufferHolen(t.datei)),[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)))));
@@ -410,6 +439,10 @@ async function starten(probe){
 function melodieAnhaengen(P,off){for(const n of P.noten)S.melodie.push({t:runden(n.t+off),midi:n.midi})}
 /* Zahl der Durchgänge, die schon begonnen haben (g in Spielzeit); vor dem Start -1 */
 const durchgangBei=(G,g)=>{let k=-1;for(const d of G.durchgaenge)if(g>=d.start)k=d.dg;return k};
+/* Einstellungen: der gemessene Versatz des Geräts in Millisekunden */
+function versatzAnzeigen(){
+  const sp=speicherLesen(),c=ktxObj,a=$('e-versatz');if(!a)return;
+  a.textContent=Number.isFinite(sp.versatz)?`${sp.versatz} ms (eingemessen)`:`noch nicht eingemessen, Startwert ${latenzStart(c&&c.outputLatency,c&&c.baseLatency)} ms`}
 function einstellungen(){
   const v=id=>Number($(id).value);
   return{fenster:v('e-fenster'),schwelle:v('e-schwelle'),schritt:v('e-schritt'),takte:v('e-takte')}}
@@ -431,17 +464,31 @@ function schleife(){
     ticksPlanen(g);
     if(S.phase==='einzaehlen'&&g>=0){S.phase='lauf';S.zg.los()}
     S.zg.tick(g,S.R.ende);
-    for(const e of S.runde.zeit(g))rueckmeldung(e);
-    if(S.kreis&&g>=0)kreisSchritt(g);
-    else if(!S.kreis&&g>S.R.ende+S.o.fenster+.4&&!S.endeGestellt){S.endeGestellt=true;beenden()}}
+    if(!S.mitz.fertig&&g>=S.mitz.bis)mitzaehlenAbschliessen();
+    const gk=g-S.versatz/1000;
+    for(const e of S.runde.zeit(gk))rueckmeldung(e);
+    if(S.kreis&&g>=0)kreisSchritt(g,gk);
+    else if(!S.kreis&&gk>S.R.ende+S.o.fenster+.4&&!S.endeGestellt){S.endeGestellt=true;beenden()}}
   anzeige();zeichne(g);
   if(S&&S.phase!=='ende')rahmen=requestAnimationFrame(schleife)}
 
+/* Einmessen: nach dem Mitzähl-Takt aus den Tippern den Versatz bestimmen, speichern und gleitend nachführen */
+function mitzaehlenAbschliessen(){
+  const m=S.mitz;m.fertig=true;if(!m.an)return;
+  const r=versatzAusTippern(m.tipper,m.soll);m.ergebnis=r;
+  if(r.versatz===null)return;
+  const sp=speicherLesen();S.versatz=versatzNachfuehren(Number.isFinite(sp.versatz)?sp.versatz:null,r.versatz);sp.versatz=S.versatz;speicherSchreiben(sp);
+  versatzAnzeigen();ansagen(`Eingemessen: ${S.versatz} ms`,'#2a6fdb',false,1800)}
+/* Tipper im Mitzähl-Takt: zählt nicht als Note, klingt aber wie das Instrument */
+function mitTippen(knopf,roh){
+  S.mitz.tipper.push(roh);S.glanz=performance.now();S.glanzFarbe='#9aa7b5';S.glanzKnopf=knopf;
+  const T=toeneFuer(S.inst),t=S.inst==='floete'?tonFuerNote('floete',S.R.noten[0]):S.inst==='triangel'?T.offen:(knopf?T.schlag:T.schuettler),h=klingen(t,.45);
+  if(h&&S.inst==='floete')setTimeout(()=>h.los(),160)}
 /* Ansage im Bild (Durchgangswechsel, Punkte) */
 function ansagen(text,farbe,hoch,dauer){if(S)S.ansagen.push({text,t:performance.now(),farbe:farbe||'#2b2118',y:hoch?.2:.34,gross:hoch?2.6:1.9,dauer:dauer||1800})}
 const SICHT=6.2; // Sekunden, die man in der Notenzeile höchstens vorausschaut (lage: (w-xk)/6.2)
 /* Selbst spielen im Kreis: Durchgänge beurteilen, den nächsten ohne Lücke anhängen (eine Stufe schneller nach einem guten Durchgang), bei Leerlauf aufhören */
-function kreisSchritt(g){
+function kreisSchritt(g,gk){
   const G=S.R,ds=G.durchgaenge,cur=durchgangBei(G,g),last=ds[ds.length-1],o=S.o;
   if(S.angesagt<cur){S.angesagt=cur;const sch=S.schnell[cur];ansagen(sch?'schneller!':`Durchgang ${cur+1}`,sch?'#d9731a':'#7a2e1d',true,sch?1600:1100)}
   if(cur===last.dg&&g>=last.start+entscheidungsZeit(last.ende-last.start,SICHT)){
@@ -451,7 +498,7 @@ function kreisSchritt(g){
     if(S.inst!=='floete')melodieAnhaengen(S.nenn('floete',rate),G.durchgaenge[G.durchgaenge.length-1].start);
     S.schnell[G.durchgaenge.length-1]=rate>last.rate+1e-9}
   for(const d of ds){
-    if(S.dgFertig[d.dg]||g<d.ende+o.fenster+.05)continue;
+    if(S.dgFertig[d.dg]||gk<d.ende+o.fenster+.05)continue;
     S.dgFertig[d.dg]=true;
     const w=wertungDurchgang(G.noten,S.runde.zustand,d.dg,o),sp=speicherLesen(),neu=bestAktualisieren(sp,bestKey(S.inst,tempoName(d.rate)),w.wert);speicherSchreiben(sp);
     S.dgErg.push({dg:d.dg,rate:d.rate,wert:w.wert,getroffen:w.getroffen,gesamt:w.gesamt,serie:w.serie,geschafft:w.geschafft,best:neu.best,neuerBest:neu.neu});
@@ -529,7 +576,9 @@ function anzeige(){
 /* ---------- Eingabe und Rückmeldung ---------- */
 function drueck(knopf,id){
   if(!S||(S.phase!=='einzaehlen'&&S.phase!=='lauf')||S.halten.has(id))return;
-  const g=jetzt(),r=S.runde.druck(knopf,g,id),n=r.i>=0?S.R.noten[r.i]:null;
+  const roh=jetzt();
+  if(S.mitz.an&&roh>=S.mitz.von&&roh<S.mitz.bis){mitTippen(knopf,roh);return}
+  const g=roh-S.versatz/1000,r=S.runde.druck(knopf,g,id),n=r.i>=0?S.R.noten[r.i]:null;
   if(S.kreis&&g>=0){const k=durchgangBei(S.R,g);S.eingaben[k]=(S.eingaben[k]||0)+1}
   let ton=null,gain=S.stufe==='selbst'?.9:.35;
   if(S.stufe==='selbst'||n){
@@ -544,7 +593,7 @@ function drueck(knopf,id){
   window.__takt.letzterDruck={knopf,g,i:r.i}}
 function lass(id){
   if(!S)return;const h=S.halten.get(id);if(!h)return;S.halten.delete(id);
-  const g=jetzt(),r=S.runde.los(id,g);
+  const g=jetzt()-S.versatz/1000,r=S.runde.los(id,g);
   if(h.ton){const rest=Math.max(0,180-(performance.now()-h.seit));setTimeout(()=>h.ton.los(),rest)}
   if(r&&r.ereignis)rueckmeldung(r.ereignis);
   if(h.i>=0)abgangStart(h.i);
@@ -627,7 +676,8 @@ function zeichne(g){
   const abI=i=>S.ab[i]&&ms>=S.ab[i].t0?(ms-S.ab[i].t0)/(ruhig()?250:S.ab[i].art==='fallen'?700:260):-1;
   const nK=INSTRUMENTE[S.inst].knoepfe.length,rr=knopfLage(nK,0).r*A;
   const noteY=n=>!perk?y(n.stufe):S.inst==='tamburin'?cy+knopfLage(2,n.knopf).dy*A:cy;
-  const okI=new Set();alle.forEach((n,i)=>{if(stehtI(i)&&!n.kurz&&haltenPunkte(n,z[i].druck,g)>=99.9)okI.add(i)});
+  const gk=g-S.versatz/1000;   // Zeit der Wertung (ohne den Versatz des Geräts)
+  const okI=new Set();alle.forEach((n,i)=>{if(stehtI(i)&&!n.kurz&&haltenPunkte(n,z[i].druck,gk)>=99.9)okI.add(i)});
   staffLinien(x,w,h,perk);
   // Schlüssel, Vorzeichen, Taktangabe
   const ycl=perk?cy:y(2);
@@ -648,7 +698,7 @@ function zeichne(g){
     x.fillStyle=jetzt?'#d9731a':'rgba(43,33,24,.62)';x.font=`${jetzt||k.zahl===1?'800':'600'} ${Math.round(A*(jetzt?1.45:k.zahl===1?1.25:1.0))}px system-ui,sans-serif`;
     if(!(g<0&&jetzt))x.fillText(String(k.zahl),bx,yn)}
   for(const p of R.pausen)if(!perk){const bx=px(p.t)+A*.6;if(bx>clip-20&&bx<w+20)pause(x,bx,p.achtel)}
-  if(S.balken)balkenZeichnen(x,g,px,{stehtI,abI,noteY,rr,okI});
+  if(S.balken)balkenZeichnen(x,gk,px,{stehtI,abI,noteY,rr,okI});
   // Noten
   for(let i=0;i<alle.length;i++){
     const n=alle[i],s=z[i],bx=px(n.t);
@@ -686,6 +736,7 @@ function zeichne(g){
   x.textAlign='center';x.textBaseline='middle';
   if(g<0){
     let vt=null;for(const k of R.vorTicks)if(k.t<=g+.001)vt=k;
+    if(S.mitz.an&&g>=S.mitz.von&&g<0&&!(vt&&vt.los)){x.fillStyle='#2a6fdb';x.textAlign='left';x.font=`800 ${Math.round(A*1.5)}px system-ui,sans-serif`;x.fillText('Jetzt du: eins, zwei, …',xk+A*2.6,yn+A*2.3);x.textAlign='center'}
     if(vt){x.fillStyle=vt.los?'#d9731a':'#2b2118';x.font=`800 ${Math.round(A*(vt.zahl===1?4.2:3.2))}px system-ui,sans-serif`;
       if(vt.los){x.textAlign='left';x.font=`800 ${Math.round(A*2.4)}px system-ui,sans-serif`;x.fillText('und los!',xk+A*2.2,Math.min(h-A*1.3,unten+A*2.6))}
       else x.fillText(String(vt.zahl),xk,yn+A*.6)}
@@ -763,16 +814,17 @@ function aufbauen(){
   einst.balken=speicherLesen().balken!==false;
   {const box=$('w-balken'),b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.balken)},'Längenbalken');
    b.addEventListener('click',()=>{einst.balken=!einst.balken;b.setAttribute('aria-pressed',String(einst.balken));const j=speicherLesen();j.balken=einst.balken;speicherSchreiben(j)});box.append(b)}
-  {const sp=speicherLesen(),box=$('w-dazu');einst.klick=sp.klick!==false;
+  {const sp=speicherLesen(),box=$('w-dazu');einst.klick=sp.klick!==false;einst.mitzaehlen=sp.mitzaehlen!==false;
    const chip=(text,feld,vor,speichern)=>{const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(!!einst[feld])},text);
      b.addEventListener('click',()=>{einst[feld]=!einst[feld];b.setAttribute('aria-pressed',String(einst[feld]));if(speichern){const j=speicherLesen();j[feld]=einst[feld];speicherSchreiben(j)}});box.append(b)};
-   chip('Klick auf die Zählzeiten','klick',true,true);chip('Tempo halten','halten',false,false)}
+   chip('Mitzählen','mitzaehlen',true,true);chip('Klick auf die Zählzeiten','klick',true,true);chip('Tempo halten','halten',false,false)}
   auswahl('w-inst',Object.entries(INSTRUMENTE).map(([k,v])=>[k,v.name]),'instrument');
   $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;
   const st=$('e-stueck');for(const[k,v]of Object.entries(STUECKE))st.append(knoten('option',{value:k,text:v.name}));
   st.addEventListener('change',()=>{einst.stueck=st.value});
   for(const[id,fmt]of[['e-fenster',v=>'± '+String(v).replace('.',',')+' s'],['e-schwelle',v=>v],['e-schritt',v=>'+'+String(v).replace('.',',')]]){
     const inp=$(id),aus=$(id+'-w'),f=()=>{aus.textContent=fmt(inp.value)};inp.addEventListener('input',f);f()}
+  $('e-versatz-neu').addEventListener('click',()=>{const j=speicherLesen();delete j.versatz;speicherSchreiben(j);versatzAnzeigen()});versatzAnzeigen();
   $('start').addEventListener('click',()=>{ktx();starten(false)});
   $('probe').addEventListener('click',()=>{ktx();starten(true)});
   $('stopp').addEventListener('click',abbrechen);
