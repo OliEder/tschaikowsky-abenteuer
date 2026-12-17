@@ -909,5 +909,21 @@ Nicht übernommene Versuche derselben Welle (zusammen 1 150 Credits): Spieler mi
 
 Offen: das Kurbeln als Bildfolge (SpriteCook, die Orgel soll sich leicht mitbewegen), die Orgel ganz ohne Spieler in der Szene (für den Walzentausch).
 
+## Innenräume nach dem Mariinski-Theater, Loge, Lager des Mäusekönigs (Welle 17, 17.12.2026)
+Entscheidung des Auftraggebers nach Vergleich mit Fotos des echten Hauses: Die Innenräume sollen dem Mariinski-Theater erkennbar ähneln (nicht genau, aber nicht „total off“): elfenbeinfarbene Wände, reich vergoldete, durchgehende Ränge, türkisblauer Samt auf den Brüstungen, kleine Kristallleuchter unter den Rängen, bemalte hellblaue Decke mit tanzenden Figuren, Uhr über dem Bühnenbogen, dunkelblauer Vorhang mit Gold, im Parkett Holzstühle mit roten Polstern. Die Fotos selbst wurden nicht als Vorlage hochgeladen, nur beschrieben. Alle Bilder Artlist, Nano Banana 2, 16:9, 2K, je 130 Credits, auf 1280×714, JPEG Qualität 84. Der Bildaufbau der vier ersetzten Bilder ist gleich geblieben (Bild-zu-Bild aus der bisherigen Fassung), damit die Orte in den Räumen weiter passen.
+
+| Datei | Erzeugung | Vorlage | Inhalt |
+|---|---|---|---|
+| `img/szenen/zuschauerraum.jpg` | `01a28435-5c34-71bb-a3e2-4f939990e158` | bisheriger Zuschauerraum `01a275fb-5f1e-7df3-8fa8-b03e73f2d0de` | Saal mit geschlossenem Vorhang, ersetzt die braun-goldene Fassung |
+| `img/szenen/zuschauerraum-probe.jpg` | `01a28436-4c33-7b14-92c7-859495665745` | neuer Saal + bisherige Probe `01a27e1a-04d2-7bef-9135-7a174ad634df` | derselbe Saal, Vorhang offen, Festsaal aus dem Reich der Süßigkeiten |
+| `img/szenen/orchestergraben.jpg` | `01a28435-6008-74ac-9187-77293c5c1bd2` | bisheriger Graben `01a27e30-dd6e-750d-a55f-50fc0b07001b` | gleicher Graben, Samt türkis, Vorhangstreifen dunkelblau mit Gold |
+| `img/szenen/orchestergraben-probe.jpg` | `01a28436-508c-711b-b3bf-806f949d0103` | neuer Graben + bisherige Probe `01a27e32-22cf-7be0-83ca-50d69afe6d10` | derselbe Graben mit den Musikern |
+| `img/szenen/loge.jpg` | `01a28430-e01b-75a8-9639-54d674225e9b`, links um 8,5 Prozent beschnitten | Stil der bisherigen Probe | **neu, Akt 4:** Blick aus einer Loge links über die Brüstung schräg zur offenen Bühne (Reich der Süßigkeiten); vorn türkisblauer Samt und vergoldete Stühle |
+| `img/szenen/kulissenlager-koenig.jpg` | `01a28427-0d9a-7662-894c-7c858b09c4c8` | Kulissenlager `01a275fb-5b2f-7c8a-8587-99a669452b31` | **neu, Akt 4:** das Kulissenlager mit dem Thron des Mäusekönigs aus Programmheften (rechts unten, etwa Bildpixel 1130 bis 1200 × 470 bis 620) und dem hohen Spiegel mit Sprung (rechts, etwa 1190 bis 1270 × 300 bis 610), Käserinden und Kerzenstummel |
+
+Abweichungen vom echten Haus, bewusst hingenommen: im Zuschauerraum drei statt fünf Ränge (Bildausschnitt), in der Loge vier; neben der Bühne je eine kleine verhängte Loge. Verworfene Versuche der Loge (390 Credits): warm gold mit rotem Samt (`01a28427-09c3-…`), mit drei bekrönten Logen (`01a2842b-7266-…`, `01a2842f-f637-…`).
+
+Noch offen für Akt 4: Celesta von innen (zeichnen, nicht erzeugen, die Längen der Plättchen müssen stimmen), acht Sinnbilder fürs Finale, drei Musiker (Geigerin, Hornist, Pauker), ein Becken-Nussknacker.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
