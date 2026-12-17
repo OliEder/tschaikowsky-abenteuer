@@ -299,3 +299,20 @@ test('Mitzähl-Fenster liegt im zweiten Vorlauftakt',()=>{
   assert.equal(F.soll.length,4);nah(F.soll[0],-R.vor,.002);nah(F.soll[3],-R.vor/4,.002);nah(F.von,-R.vor-R.vor/8,.002);nah(F.bis,-R.vor/4+R.vor/8,.002);
   const W=katalogRunde(WALZER,KW,{instrument:'tamburin',rate:.6}),G=T.mitzaehlFenster(W);assert.equal(G.soll.length,3);nah(G.bis,-W.vor/3/2,.002);
 });
+
+/* ---------- Starttempo je Instrument (Schritt 4) ---------- */
+test('Einsätze je Sekunde: Zahl der Noten durch die Länge der Runde, bei jedem Tempo',()=>{
+  const R=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate:1,katalog:KM,kreuze:2}),L=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate:.6,katalog:KM,kreuze:2});
+  nah(T.einsaetzeJeSekunde(R),14/7.62,.02);nah(T.einsaetzeJeSekunde(L),T.einsaetzeJeSekunde(R)*.6,1e-3);
+});
+test('empfohlenesTempo: etwa ein Einsatz je Sekunde, wenig Einsätze bleiben im Originaltempo',()=>{
+  assert.equal(T.empfohlenesTempo(.9),'marsch');assert.equal(T.empfohlenesTempo(1.05),'marsch');
+  assert.equal(T.empfohlenesTempo(1.85),'schnecke');assert.equal(T.empfohlenesTempo(4),'schnecke');assert.equal(T.empfohlenesTempo(.3),'marsch');
+  assert.equal(T.empfohlenesTempo(1.35),'spaziergang');                          // 1,35 x 0,8 = 1,08
+  assert.equal(T.empfohlenesTempo(1.85,2),'marsch');                             // anderes Ziel
+});
+test('startTempo je Instrument und Stück: Triangel im Originaltempo, Flöte und Tamburin langsamer',()=>{
+  const s=(e,kat,inst)=>T.startTempo(e,kat,inst,2);
+  assert.equal(s(MARSCH,KM,'triangel'),'marsch');assert.equal(s(MARSCH,KM,'floete'),'schnecke');assert.equal(s(MARSCH,KM,'tamburin'),'schnecke');
+  assert.equal(s(WALZER,KW,'triangel'),'marsch');assert.equal(s(WALZER,KW,'floete'),'schnecke');assert.equal(s(WALZER,KW,'tamburin'),'schnecke');
+});

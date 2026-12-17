@@ -310,7 +310,20 @@ function mitzaehlFenster(R){
   const soll=R.vorTicks.slice(-R.zaehler).map(k=>k.t),halb=R.vor/R.zaehler/2;
   return{soll,von:soll[0]-halb,bis:soll[soll.length-1]+halb}}
 
-const api={begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+/* ---------- Starttempo (rein) ---------- */
+const ZIEL_EINSAETZE=1; // Einsätze je Sekunde, bei denen ein Kind in Ruhe mitkommt
+/* Einsätze (Noten) je Sekunde einer Runde bei ihrem Tempo */
+const einsaetzeJeSekunde=R=>R.ende>0?R.noten.length/R.ende:0;
+/* Tempostufe, bei der die Einsätze je Sekunde dem Ziel am nächsten kommen (dichte100: Einsätze je Sekunde im Originaltempo); bei Gleichstand das schnellere */
+function empfohlenesTempo(dichte100,ziel){
+  const z=ziel>0?ziel:ZIEL_EINSAETZE;let best=null,bd=Infinity;
+  for(const k of[...TEMPO_FOLGE].reverse()){const d=Math.abs(Math.log(Math.max(1e-6,dichte100)*TEMPI[k].rate/z));if(d<bd-1e-9){bd=d;best=k}}
+  return best}
+/* Starttempo für ein Instrument in einem Stück: nach der Notendichte der ersten acht Takte im Originaltempo */
+function startTempo(e,kat,inst,kreuze){
+  return empfohlenesTempo(einsaetzeJeSekunde(rundenNoten(e,{instrument:inst,takte:8,rate:1,katalog:kat,kreuze})))}
+
+const api={einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 if(typeof document==='undefined')return;
@@ -802,11 +815,20 @@ function taste(ev,an){
   if(an){knopfAn(k,true);drueck(k,'t'+ev.code)}else{knopfAn(k,false);lass('t'+ev.code)}}
 
 /* ---------- Aufbau ---------- */
+/* Starttempo: nur Voreinstellung, solange das Kind für dieses Instrument noch kein Tempo gewählt hat */
+function empfehlungAnwenden(){
+  const st=STUECKE[einst.stueck],e=ZEITEN&&ZEITEN[st.datei],kat=KATALOG.melodien[st.katalog],hilfe=$('tempo-hilfe');
+  if(!e||!kat)return;
+  const empf=startTempo(e,kat,einst.instrument,st.kreuze),wahl=(speicherLesen().tempoWahl||{})[einst.instrument];
+  einst.tempo=wahl&&TEMPI[wahl]?wahl:empf;      // eine eigene Wahl für dieses Instrument gilt, sonst die Empfehlung
+  const box=$('w-tempo');TEMPO_FOLGE.forEach((k,i)=>{if(box.children[i])box.children[i].setAttribute('aria-pressed',String(k===einst.tempo))})
+  if(hilfe)hilfe.textContent=`Empfohlen für ${INSTRUMENTE[einst.instrument].name}: ${TEMPI[empf].name}`+(wahl&&TEMPI[wahl]?` (du hast ${TEMPI[wahl].name} gewählt)`:'')}
 function auswahl(ziel,eintraege,feld,beschr){
   const box=$(ziel);box.replaceChildren();
   for(const[k,v]of eintraege){
     const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst[feld]===k)},v);
-    b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument')$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe});
+    b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument'){$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe;empfehlungAnwenden()}
+      if(feld==='tempo'){const j=speicherLesen();(j.tempoWahl=j.tempoWahl||{})[einst.instrument]=k;speicherSchreiben(j);empfehlungAnwenden()}});
     box.append(b)}}
 function aufbauen(){
   auswahl('w-stufe',[['mitspielen','Mitspielen'],['selbst','Selbst spielen']],'stufe');
@@ -821,7 +843,7 @@ function aufbauen(){
   auswahl('w-inst',Object.entries(INSTRUMENTE).map(([k,v])=>[k,v.name]),'instrument');
   $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;
   const st=$('e-stueck');for(const[k,v]of Object.entries(STUECKE))st.append(knoten('option',{value:k,text:v.name}));
-  st.addEventListener('change',()=>{einst.stueck=st.value});
+  st.addEventListener('change',()=>{einst.stueck=st.value;empfehlungAnwenden()});
   for(const[id,fmt]of[['e-fenster',v=>'± '+String(v).replace('.',',')+' s'],['e-schwelle',v=>v],['e-schritt',v=>'+'+String(v).replace('.',',')]]){
     const inp=$(id),aus=$(id+'-w'),f=()=>{aus.textContent=fmt(inp.value)};inp.addEventListener('input',f);f()}
   $('e-versatz-neu').addEventListener('click',()=>{const j=speicherLesen();delete j.versatz;speicherSchreiben(j);versatzAnzeigen()});versatzAnzeigen();
@@ -832,7 +854,7 @@ function aufbauen(){
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&S){stoppen();menueAn(true)}});
   window.addEventListener('resize',()=>{if(!S)zeichne(0)});
   window.__takt={get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst,einstellungen())},api};
-  knoepfeBauen();menueAn(true);zeichne(0)}
+  empfehlungAnwenden();knoepfeBauen();menueAn(true);zeichne(0)}
 function los(){laden().then(aufbauen).catch(err=>{const m=$('fehler');if(m){m.hidden=false;m.textContent='Die Daten konnten nicht geladen werden.'}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',los);else los();
 })(typeof window!=='undefined'?window:globalThis);
