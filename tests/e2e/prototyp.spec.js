@@ -1,36 +1,11 @@
 /* Prototyp der Spielwelt im Browser: Tastatur, Fokus, Spielstand, Rätsel im Querformat.
-   Seit A10 (Start im Foyer mit Anfangsszene, Karte mit Stationen) stehen das Durchspiel, die Karte und der Fokus nach dem Raumwechsel in akt1.spec.js
+   Seit A10 (Start im Foyer mit Anfangsszene, Karte mit Stationen) stehen das Durchspiel, die Karte und der Fokus nach dem Raumwechsel in durchspiel-akt1.spec.js und karte.spec.js
    (siehe docs/arbeit/ansicht.md, „Ersetzte Tests“). Ein Spiel beginnt hier nach der Anfangsszene auf dem Markt. */
 const { test, expect } = require('@playwright/test');
-
-const ort = (page, id) => page.locator(`#sc [data-id="${id}"]`);
-const titel = page => page.locator('.hud b');
+const { gespeichert, inTasche, mitStand, neuesSpiel, ort, spricht, stand, talk, titel } = require('./hilfen/basis');
 const wahlfenster = page => page.locator('.spielerwahl');
-const talk = page => page.locator('.play[data-mode="talk"]');
 
-/* Klickt Sprechblasen weg, solange eine offen ist. Folgt direkt ein zweites Gespräch, wird es mit weggeklickt. */
-async function spricht(page) {
-  await talk(page).waitFor({ timeout: 15000 });
-  for (let i = 0; i < 12 && (await talk(page).count()); i++) {
-    await page.locator('#nx').click();
-    await page.waitForTimeout(60);
-  }
-}
-
-/* Tasche und Hand (A20): Inhalt laut Zustand, die Tasche ist ein Knopf mit Zahl */
-const inTasche = (page, g) => page.evaluate(g => W.z.tasche.includes(g), g);
-const ANFANG = { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true };
-/* Ein Spiel nach der Anfangsszene auf dem Markt, ohne gewählte Figur (die Spielerwahl erscheint) */
-async function neuesSpiel(page) {
-  await page.goto('/index.html');
-  await page.evaluate(a => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: { raum: 'markt', pos: [60, 88], tasche: ['karte'], flaggen: a, erledigt: {}, blaetter: [], stufe: {} } })); }, ANFANG);
-  await page.reload();
-  await page.locator('#weltgo').click();
-  await page.locator('[data-sp="maedchen"]').click();
-  await page.locator('#sc').waitFor();
-}
-
-/* „Prototyp: vom Markt bis zum ersten Notenblatt“ ist ersetzt durch das Durchspiel in akt1.spec.js (A10). */
+/* „Prototyp: vom Markt bis zum ersten Notenblatt“ ist ersetzt durch das Durchspiel in durchspiel-akt1.spec.js (A10). */
 
 test('Orte lassen sich per Tastatur bedienen', async ({ page }) => {
   await neuesSpiel(page);
@@ -54,17 +29,6 @@ test.describe('mit Bewegung', () => {
     expect(da).not.toBe(unterwegs);
   });
 });
-
-/* ---------- Nachgeschärft nach der Browser-Prüfung der Darstellung ---------- */
-
-/* Startet mit einem vorgegebenen Spielstand (nuss-v2.welt) und bleibt auf der Übersicht. */
-async function mitStand(page, welt) {
-  await page.goto('/index.html');
-  await page.evaluate(w => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, welt: w })); }, welt);
-  await page.reload();
-}
-const stand = (zusatz = {}) => ({ spieler: 'maedchen', raum: 'buero', pos: [24, 88], tasche: [], flaggen: {}, erledigt: {}, blaetter: [], stufe: {}, ...zusatz });
-const gespeichert = page => page.evaluate(() => JSON.parse(localStorage.getItem('nuss-v2')).welt);
 
 test.describe('Spielstand aus dem Speicher', () => {
   test('ein unbekannter Gegenstand fliegt raus, der Fortschritt bleibt', async ({ page }) => {
@@ -159,7 +123,7 @@ test.describe('Spielstand aus dem Speicher', () => {
   }
 });
 
-/* Die Karte (sperrt die Seite, räumt sich weg, auch mitten in der Fahrt) prüft akt1.spec.js, „Karte als Mittelpunkt“ und „Karte nachgebessert“. */
+/* Die Karte (sperrt die Seite, räumt sich weg, auch mitten in der Fahrt) prüft karte.spec.js, „Karte als Mittelpunkt“ und „Karte nachgebessert“. */
 
 test.describe('Rätsel im kleinen Querformat', () => {
   test.use({ viewport: { width: 667, height: 375 } });
@@ -205,7 +169,7 @@ test.describe('Rätsel im kleinen Querformat', () => {
     expect(fehler).toEqual([]);
   });
 
-  /* „auch das Hörrätsel hat einen Weg zurück“: ersetzt durch „Welches Stück passt?“ im kleinen Querformat in akt1.spec.js (A10) */
+  /* „auch das Hörrätsel hat einen Weg zurück“: ersetzt durch „Welches Stück passt?“ im kleinen Querformat in raetsel/stueck.spec.js (A10) */
 });
 
 test.describe('Tastatur und Fokus', () => {
@@ -255,7 +219,7 @@ test.describe('Tastatur und Fokus', () => {
     await expect(page.locator('#spl [data-id]').first()).toBeFocused();
   });
 
-  /* „nach einem Raumwechsel hat der erste Ort den Fokus“: in akt1.spec.js (A10), mit Tür und Reise */
+  /* „nach einem Raumwechsel hat der erste Ort den Fokus“: in durchspiel-akt1.spec.js (A10), mit Tür und Reise */
 
   test('nach dem Zurück aus einem Rätsel ist das Rätsel wieder im Fokus', async ({ page }) => {
     await mitStand(page, stand());
@@ -297,7 +261,7 @@ test.describe('Tastatur und Fokus', () => {
   });
 });
 
-/* „Karte im kleinen Querformat“: akt1.spec.js prüft die Karte bei 1100×700, 667×375 und 568×320 */
+/* „Karte im kleinen Querformat“: karte.spec.js prüft die Karte bei 1100×700, 667×375 und 568×320 */
 
 test.describe('Kleinigkeiten', () => {
   test('nach einem Rätsel bleibt kein Tastaturhandler zurück', async ({ page }) => {

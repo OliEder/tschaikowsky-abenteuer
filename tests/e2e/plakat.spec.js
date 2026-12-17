@@ -2,7 +2,6 @@
    danach zurück auf den Platz. Die Daten kommen von kern (RAEUME.theater_aussen.bilder, RAEUME.plakatwand). */
 const { test, expect } = require('@playwright/test');
 const { RAEUME } = require('../../raeume.js');
-
 const ANFANG = { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true, zehn_uhr: true, akt1_ende: true, blatt2_suche: true };
 const inRaum = (raum, flaggen = {}, extra = {}) => ({ spieler: 'maedchen', raum, pos: Object.values(RAEUME[raum].eingaenge)[0], tasche: ['karte'], flaggen: { ...ANFANG, ...flaggen }, erledigt: {}, blaetter: [], stufe: {}, ...extra });
 async function starte(page, stand) {
@@ -18,7 +17,6 @@ async function starte(page, stand) {
   return fehler;
 }
 const weiterBis = async (page, bedingung) => { for (let i = 0; i < 200; i++) { if (await bedingung()) return; if (await page.locator('#nx').count()) await page.locator('#nx').click({ timeout: 1000 }).catch(() => {}); await page.waitForTimeout(40); } throw new Error('bedingung nicht erreicht'); };
-
 async function strecke(page, ruhig) {
   const fehler = await starte(page, inRaum('plakatwand'));
   const h = (await page.evaluate(() => ({ raum: W.z.raum, hand: W.z.hand })));

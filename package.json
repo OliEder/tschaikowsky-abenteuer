@@ -4,7 +4,9 @@
   "description": "Lernspiel zum Nussknacker. Statische Seite ohne Build; npm dient nur den Tests.",
   "scripts": {
     "test": "npm run --silent pruefe:doku && node tests/check.js && node --test \"tests/*.test.js\"",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run test:e2e:kurz && npm run test:e2e:durchspiel",
+    "test:e2e:kurz": "playwright test --project=kurz",
+    "test:e2e:durchspiel": "playwright test --project=durchspiel",
     "paket": "node tools/paket.js",
     "pruefe:paket": "node tools/paket.js --pruefen",
     "drehbuch": "node tools/drehbuch.js",

@@ -40,7 +40,10 @@ Lernspiel zu Tschaikowskis „Nussknacker" und den Orchesterinstrumenten für de
 npm test                 # pruefe:doku (Block „Stand“, Drehbuch), tests/check.js und alle tests/*.test.js
 npm run doku             # Drehbuch und Block „Stand“ neu erzeugen
 npm run pruefe:paket     # paket.json und sw.js passen zum Ordnerinhalt
-npm run test:e2e         # Browser-Tests (Playwright, eigener Port je Ordner)
+npm run test:e2e         # Browser-Tests (Playwright, eigener Port je Ordner): erst kurz, dann durchspiel, rund 8 Minuten
+npm run test:e2e:kurz    # alle Dateien außer den langen Durchspielen (423 Tests, rund 3 Minuten)
+npm run test:e2e:durchspiel  # nur durchspiel-akt1 bis -akt4 (12 Tests, rund 5 Minuten); läuft allein, weil nebenher belastete Rechner die Zeitgrenze (bis 600 s) reißen
+npx playwright test tests/e2e/raetsel/   # nur ein Bereich (eine Datei oder ein Ordner); am Ende steht die Zahl der Tests je Datei
 ```
 Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004, werkstatt 8005). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an; danach bleibt er auf diesem Port an (Merkzeichen `nuss-sw` im `localStorage`), bis die Website-Daten gelöscht werden.
 
@@ -48,7 +51,7 @@ Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einm
 | Strang | Dateien |
 |---|---|
 | kern | `welt.js`, `pruefung.js`, `raeume/**` (der Inhalt, eine Datei je Raum; `raeume.js` im Wurzelordner ist nur der Einstieg für Node), `raeume.js`, `tests/welt.test.js`, `tests/pruefung.test.js`, `tests/raeume.test.js`, `tests/raeume-akt1.test.js`, `tests/raeume-akt2.test.js`, `tests/raeume-hilfen.js`, `tests/vertonung.test.js`, `tests/beispielwelt.js` |
-| ansicht | `ansicht/**` (die Darstellung in Teilen, je Bereich eine Datei, Karte in `STATUS.md`; `ansicht.js` im Hauptordner ist nur noch der Einstieg für Node), `welt.css`, `img/held.svg`, `tests/ansicht.test.js`, `tests/e2e/prototyp.spec.js`, `tests/e2e/akt1.spec.js`, `tests/e2e/akt2.spec.js`, `tests/e2e/mobil.spec.js` |
+| ansicht | `ansicht/**` (die Darstellung in Teilen, je Bereich eine Datei, Karte in `STATUS.md`; `ansicht.js` im Hauptordner ist nur noch der Einstieg für Node), `welt.css`, `img/held.svg`, `tests/ansicht.test.js`, `tests/e2e/**` außer `tests/e2e/offline.spec.js` (die Browser-Tests, je Bereich eine Datei, gemeinsame Hilfen in `tests/e2e/hilfen/`; Zuordnung der Dateien zu den Bereichen der Darstellung in `STATUS.md`) |
 | werkstatt | `werkstatt/**`, `tests/werkstatt-*.test.js`, `docs/arbeit/werkstatt.md` (Mechaniken, die außerhalb des Spiels erprobt werden, Regel 14; ins Spiel baut sie `ansicht` ein) |
 | offline | `sw.js`, `offline.js`, `tools/paket.js`, `paket.json`, `tests/paket.test.js`, `tests/offline.test.js`, `tests/e2e/offline.spec.js` |
 | medien | `img/**` (außer `img/held.svg`), `audio/**`, `docs/medien.md` |

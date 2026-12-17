@@ -1,8 +1,7 @@
 /* Tasche und Notizbuch mit ihren gezeichneten Bildern: Knöpfe der Leiste, offene Tasche mit den Bildern der Instrumente, aufgeschlagenes Buch mit Blättern,
    dazu Telefon hochkant (390×844) und quer (844×390) ohne waagrechtes Scrollen und mit erreichbarem „Schließen“. */
 const { test, expect } = require('@playwright/test');
-
-const ANFANG = { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true };
+const { ANFANG } = require('./hilfen/basis');
 const ZEHN = ['karte', 'triangel', 'tamburin', 'kleinetrommel', 'glockenspiel', 'becken', 'floete', 'harfe', 'schluessel', 'blatt_a', 'frachtbrief'];
 async function starte(page, [w, h], tasche = ZEHN, opt = {}) {
   await page.setViewportSize({ width: w, height: h });
