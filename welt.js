@@ -295,8 +295,8 @@ const WELT=(()=>{
     const aktVon={};for(const a of Array.isArray(AKTE)?AKTE:[])if(einfach(a))for(const rid of a.raeume||[])aktVon[rid]=a.akt;
     const ortAkt=(rid,o)=>Number.isInteger(o.akt)?o.akt:einfach(o.probe)&&Number.isInteger(o.probe.akt)?o.probe.akt:aktVon[rid]; // eine Probe eines späteren Akts (der Pianist im Ballettsaal)
     const orteVon=a=>Object.entries(R).flatMap(([rid,r])=>(r.orte||[]).filter(o=>ortAkt(rid,o)===a.akt).map(o=>[rid,o]));
-    const zaehl=(vorhanden,gefunden,eintrag)=>{const je={},liste=[];let g=0,v=0;
-      for(const a of akte){const ids=[...new Set(orteVon(a).flatMap(([rid,o])=>vorhanden(rid,o)))],gef=ids.filter(gefunden);
+    const zaehl=(vorhanden,gefunden,eintrag)=>{const je={},liste=[],schon=new Set();let g=0,v=0; // schon: ein Stück zählt im ersten Akt, in dem es zu hören ist (Akt 4 spielt im Finale alle noch einmal)
+      for(const a of akte){const ids=[...new Set(orteVon(a).flatMap(([rid,o])=>vorhanden(rid,o)))].filter(id=>!schon.has(id)),gef=ids.filter(gefunden);ids.forEach(id=>schon.add(id));
         je[a.akt]={gefunden:gef.length,vorhanden:ids.length};g+=gef.length;v+=ids.length;for(const id of gef)liste.push({...eintrag(id),akt:a.akt})}
       return{gefunden:g,vorhanden:v,je,liste}};
     const I=KAT.instrumente||{};
