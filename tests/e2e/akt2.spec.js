@@ -407,7 +407,7 @@ async function durchspiel(page, art, opt = {}) {
   expect(await page.evaluate(() => AKTE.find(a => a.akt === 2).ziel(W.z)), L).toBe(true);
   expect(S.log, 'Abschluss von Akt 2').toContain('aktende:2');
   // jeder Ort der Räume von Akt 2, der ein Stück gibt oder eine Flagge setzt, ist erledigt (Dirigentenpult, Klangstäbe, Kulissen, Stimmung, Hörfrage, Schachtel)
-  const pflicht = REIHE.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'raetsel' && o.akt !== 3 && (o.gibt || o.flagge) && !(o.zeige && (o.zeige.nicht || []).some(f => z.flaggen[f]))).map(o => r + '.' + o.id));
+  const pflicht = REIHE.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'raetsel' && !(o.akt >= 3) && (o.gibt || o.flagge) && !(o.zeige && (o.zeige.nicht || []).some(f => z.flaggen[f]))).map(o => r + '.' + o.id));
   expect(pflicht.length).toBeGreaterThanOrEqual(8);
   for (const k of pflicht) expect(z.erledigt[k], 'erledigt: ' + k + ' | ' + L).toBe(true);
   // die neuen Aufgabenarten kamen wirklich vor

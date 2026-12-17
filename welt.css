@@ -686,9 +686,9 @@
 
 /* Telefon quer: vier Antworten und „Gespräch beenden“ passen ohne Rollen (Tschaikowski mit drei Melodien, A24e/Akt 3: bei 342 Pixeln Höhe fehlten 18 Pixel) */
 @media (orientation:landscape) and (max-height:430px){
-  .play.welt[data-mode=talk] #p.gesp,.play.welt[data-mode=task] #p.gesp{padding:4px 10px}
+  .play.welt[data-mode=talk] #p.gesp,.play.welt[data-mode=task] #p.gesp{padding:2px 10px}
   .play.welt #p.gesp .wer{margin:0 0 2px}
-  .play.welt #p.gesp .wer .av{width:34px;height:34px}
-  .welt #p.gesp .antw{gap:3px}
-  .welt #p.gesp .btn.sm{margin-top:3px}
+  .play.welt #p.gesp .wer .av{width:40px;height:40px}
+  .welt #p.gesp .antw{gap:2px}
+  .welt #p.gesp .btn.sm{margin-top:2px}
 }

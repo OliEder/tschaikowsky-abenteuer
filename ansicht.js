@@ -264,6 +264,9 @@ function weltKnopf(){
 function startWelt(){
   leave();
   const z=weltZustand()||(P.welt=WELT.neu(RAEUME,START));
+  /* Freigabe-Schnitt (K31): Was zu einem nicht freigegebenen Akt gehört (akt:n an Ort, Bedingung oder Station), gibt es nicht, auch nicht in alten Räumen und nicht für
+     Stände, die schon Flaggen eines späteren Akts tragen. Mit ?akt=n an der Adresse (nie auf github.io) gilt Akt n als freigegeben. */
+  WELT.freigabe(z,typeof AKTE!=='undefined'?AKTE:[]);{const e=entwicklungsAkt();if(e>z.frei)z.frei=e}
   W={z,busy:false,sel:null,zuletzt:null,zurueck:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
   setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Leiste"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();tippstellenSchalter();sprecherBeobachten();fassungZeigen();tastStop();later(tastHinweis,600);$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>{const t=W.nbSeite;W.nbSeite=null;notizbuch(t||undefined)};knoepfe();
@@ -1676,6 +1679,7 @@ function gespraech(r){
        zeigt: nach dem Geschenk leuchtet der Notizbuch-Knopf und öffnet die Seite der Instrumente. */
     if(k.takt&&KATALOG.melodien[k.takt.melodie]){const m=KATALOG.melodien[k.takt.melodie];taktKnopf(m,klangQuellen(m,k.takt.fassung)[0])}
     if(k.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}
+    if(k.zeigt==='tasche')aufleuchten(['tasche']); // das Geschenk steckt in der Tasche (K33c)
     if(k.vorspiel)vorspielen(k.vorspiel,null); // K28b: jemand spielt die Melodie auf seinem Instrument (eigener Stopp-Knopf)
     sprich(k.lines,()=>{
       if(g!==gen)return;
@@ -1874,7 +1878,8 @@ function antwort(r,id,von){
       const o=WELT.ort(RAEUME,W.z.raum,id);if(typeof o.spielbar==='string')return selbstSpielenAnbieten(id,weiter); // A23: das Klavier bei Tschaikowski
       weiter()});
     case 'gegenstand':{const o=WELT.ort(RAEUME,W.z.raum,id),ende=o.einrollen?einrollenStart(o):null,dann=()=>folgt(r,weiter);return sprich(r.lines,()=>ende?ende(dann):dann())}
-    case 'versteck':return sprich(r.lines,()=>{fund(r);if(r.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}weiter()});
+    case 'versteck':return sprich(r.lines,()=>{fund(r);zeichneOrte(); // gelesen (gelernt:): jetzt ist der Nussknacker am Fundort fort (B15)
+      if(r.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}if(r.zeigt==='tasche')aufleuchten(['tasche']);weiter()});
     case 'hoeren':return hoeren(r,weiter,WELT.ort(RAEUME,W.z.raum,id).fassung);
     case 'gespraech':{
       if(!r.von||r.ort===id)return gespraech(r);
@@ -2087,7 +2092,7 @@ function karteOeffnen(von){
 
 /* Knöpfe einmal aufleuchten lassen (leuchtet am Gesprächsknoten, K22): pip, notizbuch, karte. Der Pip-Knopf erscheint dafür schon in der Szene
    (vor pip_da), denn Pip sagt dort, dass man ihn antippen kann. Bei reduzierter Bewegung nur der Rahmen (welt.css). */
-const LEUCHT_KNOPF={pip:'#pip',notizbuch:'#nbbtn',karte:'#inv .slot.plan'};
+const LEUCHT_KNOPF={pip:'#pip',notizbuch:'#nbbtn',karte:'#inv .slot.plan',tasche:'#tasche'};
 function aufleuchten(liste){
   for(const n of liste){
     if(n==='pip'){W.pipKnopfDa=true;knoepfe()}

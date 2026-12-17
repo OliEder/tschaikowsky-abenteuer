@@ -447,6 +447,15 @@ async function durchspiel(page, art, opt = {}) {
   expect(S.log, 'in die Hand: frachtbrief').toContain('hand:frachtbrief');
   expect(S.log.filter(x => /^pult:.*:richtig$/.test(x)).length, 'Blätter am Pult benannt').toBeGreaterThanOrEqual(2);
   for (const m of [...new Set(AKT3_RAEUME.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'hoeren' && o.probe && o.melodie).map(o => o.melodie)))]) expect(z.flaggen['gehoert:' + m], 'gehört: ' + m).toBe(true);
+  // Akt 4 bleibt gesperrt: nichts von ihm ist in Akt 1 bis 3 zu sehen (Orte, Eintritte, Raumbilder, Stationen)
+  const akt4 = await page.evaluate(() => ({
+    frei: aktFrei(4),
+    orte: AKTE.slice(0, 3).flatMap(a => a.raeume).flatMap(r => RAEUME[r].orte.filter(o => o.akt === 4 && WELT.sichtbar({ ...W.z, raum: r }, o)).map(o => r + '.' + o.id)),
+    bilder: AKTE.slice(0, 3).flatMap(a => a.raeume).map(r => WELT.raumBild(W.z, RAEUME, r)).filter(b => /probebuehne|kulissenlager|voll/.test(b)),
+  }));
+  expect(akt4.frei, 'Akt 4 nicht freigegeben').toBe(false);
+  expect(akt4.orte, 'Orte von Akt 4 in Akt 1 bis 3').toEqual([]);
+  expect(akt4.bilder, 'Raumbilder von Akt 4').toEqual([]);
   expect(await page.evaluate(() => W.busy)).toBe(false);
   expect(S.verdeckt.filter(k => !BEKANNT_VERDECKT.some(b => k.startsWith(b))), 'verdeckte Orte').toEqual([]);
   expect(S.befunde, 'Befunde der Bedienung und der Maße').toEqual([]);
@@ -473,5 +482,24 @@ test.describe('Akt 3: Durchspiel aus den Daten', () => {
       test.setTimeout(600000);
       await durchspiel(page, 'tipp');
     });
+  });
+});
+
+test.describe('Freigabe-Schnitt', () => {
+  const sichtbar = page => page.evaluate(() => Object.entries(RAEUME).flatMap(([r, x]) => x.orte.filter(o => o.akt >= 3 && WELT.sichtbar({ ...W.z, raum: r }, o)).map(o => o.akt + ':' + r + '.' + o.id)));
+  test('ohne ?akt=3 ist nichts von Akt 3 und Akt 4 zu sehen, auch nicht mit allen Flaggen vom Ende von Akt 2', async ({ page }) => {
+    await page.goto('/index.html');
+    const stand = { ...standNachAkt2(), flaggen: { ...standNachAkt2().flaggen, auftrag3: true, akt3_ende: true, auftrag4: true } };
+    await page.evaluate(w => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, tastenGezeigt: true, welt: w })); }, stand);
+    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor();
+    expect(await page.evaluate(() => W.z.frei)).toBe(2);
+    expect(await sichtbar(page)).toEqual([]);
+  });
+  test('mit ?akt=3 gilt Akt 3 als freigegeben, Akt 4 bleibt gesperrt', async ({ page }) => {
+    await starte(page, { ...standNachAkt2(), flaggen: { ...standNachAkt2().flaggen, auftrag3: true, akt3_ende: true, auftrag4: true } });
+    expect(await page.evaluate(() => W.z.frei)).toBe(3);
+    const v = await sichtbar(page);
+    expect(v.filter(x => x.startsWith('4:')), 'Orte von Akt 4').toEqual([]);
+    expect(v.some(x => x.startsWith('3:')), 'Orte von Akt 3 sind da').toBe(true);
   });
 });
