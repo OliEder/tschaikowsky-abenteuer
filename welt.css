@@ -692,3 +692,55 @@
   .welt #p.gesp .antw{gap:2px}
   .welt #p.gesp .btn.sm{margin-top:2px}
 }
+
+/* Loge (Akt 4): Bühnenfeld über dem Raumbild, kleiner Titel am Bühnenrand, Knopf und Seite „Programmzettel“ */
+#sc image.buehnenfeld{transition:opacity .8s ease;pointer-events:none}
+#sc image.buehnenfeld.kommt,#sc image.buehnenfeld.weg{opacity:0}
+@media (prefers-reduced-motion:reduce){#sc image.buehnenfeld{transition:none}}
+#sc .buehnentitel{pointer-events:none}
+#sc .buehnentitel rect{fill:#2a1608;fill-opacity:.78;stroke:#e9c46a;stroke-width:.15}
+#sc .buehnentitel text{fill:#f6e7c1;font-family:Georgia,"Times New Roman",serif}
+.zettelbtn{position:absolute;right:136px;top:8px;z-index:3;min-width:56px;height:56px;padding:0 14px;border-radius:28px;background:#f3e6c4;color:#3a2412;border:2px solid var(--gold);font:700 16px Georgia,"Times New Roman",serif;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 2px 8px #0008}
+.zettelbtn span:first-child{font-size:26px}
+.world.raetsel .zettelbtn{display:none}
+@media (max-width:700px){.zettelbtn .zb{display:none}.zettelbtn{width:56px;padding:0;justify-content:center;right:136px}}
+.ov2.zettelseite{display:flex;align-items:center;justify-content:center}
+.ov2.zettelseite .mbox.zettelbox{max-width:760px;width:100%;background:transparent;padding:0;border-radius:0}
+.zettel{--papier:#f3e6c4;--tinte:#3a2412;--rot:#8c2f1b;font-family:Georgia,"Times New Roman",serif;color:var(--tinte);background:radial-gradient(ellipse at 30% 20%,#fbf1d4,var(--papier) 60%,#e6d3a3);border-radius:4px;padding:10px;box-shadow:0 12px 36px #000c}
+.zettel .zrahmen{border:4px double var(--rot);outline:1px solid var(--rot);outline-offset:-10px;padding:18px 22px 14px;text-align:center}
+.zettel .zorn{color:var(--rot);letter-spacing:.3em;font-size:16px;line-height:1}
+.zettel h2.q{font-family:Georgia,"Times New Roman",serif;font-variant:small-caps;letter-spacing:.14em;font-size:34px;margin:2px 0 0;color:var(--tinte);text-shadow:none}
+.zettel .zsub{font-style:italic;font-size:16px;margin-top:2px}
+.zettel .zklein{font-size:14px;letter-spacing:.05em;margin-bottom:8px}
+.zettel .zliste{list-style:none;margin:8px 0;padding:0;text-align:left}
+.zettel .zzeile{display:flex;align-items:center;gap:8px;min-height:52px;border-bottom:1px solid #b9a06a55}
+.zettel .znr{width:2em;text-align:right;font-weight:700;color:var(--rot);font-size:20px}
+.zettel .ztitel{font-size:20px;font-weight:700}
+.zettel .zfuell{flex:1;border-bottom:2px dotted #8a6a3a;min-width:12px;align-self:center;margin-top:8px}
+.zettel .zzust{font-style:italic;font-size:15px;white-space:nowrap}
+.zettel .zzeile.gehoert .zzust{color:#2f6b2a;font-style:normal;font-weight:700}
+.zettel .zhoer{margin:0;min-height:44px;min-width:112px;white-space:nowrap}
+.zettel .zfuss{display:flex;justify-content:space-between;font-size:14px;font-style:italic;padding:2px 4px}
+.zettel .znav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.zettel .znav .btn{margin:0;min-height:44px}
+@media (max-width:560px){
+  .ov2.zettelseite{padding:8px}
+  .zettel .zrahmen{padding:12px 10px 10px}
+  .zettel h2.q{font-size:26px}
+  .zettel .zsub{font-size:14px}
+  .zettel .zzeile{flex-wrap:wrap;row-gap:0;padding:4px 0}
+  .zettel .zfuell{display:none}
+  .zettel .ztitel{flex:1;font-size:18px}
+  .zettel .zzust{order:3;margin-left:2.5em;flex:1}
+  .zettel .zhoer{order:4}
+}
+@media (max-height:430px){
+  .zettel .zrahmen{padding:6px 14px 6px}
+  .zettel .zorn,.zettel .zklein{display:none}
+  .zettel h2.q{font-size:22px}
+  .zettel .zsub{font-size:13px}
+  .zettel .zliste{margin:2px 0}
+  .zettel .zzeile{min-height:48px}
+  .zettel .zfuss{padding:0 4px}
+  .zettel .znav{margin-top:2px}
+}

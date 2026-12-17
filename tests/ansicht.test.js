@@ -790,3 +790,25 @@ test('Daten der Plakatstrecke: Fläche, Fetzen und Bildfolgen von kern sind für
   for(const f of[ecke.bild,pip.bildfolge.bild,nah.bild,'img/szenen/plakatwand-leer.jpg',GEGENSTAENDE.plakat.schau.bild])assert.ok(fs.existsSync(path.join(__dirname,'..',f)),f);
   assert.deepEqual(Object.keys(GEGENSTAENDE.plakat.schau),['bild'],'der Plakattext steht im Bild, nicht in der Ansicht');
 });
+
+/* Loge (Akt 4): Bühnenfeld je Stück und Programmzettel (rein) */
+test('Bühnenfeld: Dateiname aus der Melodie des Orts, Lage im Raumbild; jede der acht Dateien liegt vor, jede Melodie hat ein Feld',()=>{
+  const{RAEUME}=require('../raeume.js'),{buehnenDatei,zettelOrt,buehnenLage,BUEHNE}=require('../ansicht.js'),fs=require('node:fs'),path=require('node:path');
+  const prog=RAEUME.loge.orte.filter(zettelOrt);assert.equal(prog.length,8);
+  assert.deepEqual(prog.map(o=>o.melodie),['ouverture','marsch','arabisch','chinesisch','trepak','rohrfloeten','walzer','zuckerfee']);
+  for(const o of prog)assert.ok(fs.existsSync(path.join(__dirname,'..',buehnenDatei(o.melodie))),o.melodie);
+  assert.equal(buehnenDatei('walzer'),'img/szenen/loge-buehne/walzer.webp');assert.equal(buehnenDatei('../x'),null);assert.equal(buehnenDatei(null),null);
+  assert.deepEqual(BUEHNE.px,[770,290,445,285]);
+  const L=buehnenLage();assert.ok(L.x>0&&L.x+L.w<=161&&L.y>0&&L.y+L.h<=100,'die Bühne liegt im Bild');assert.ok(Math.abs(L.w/L.h-445/285)<1e-9,'Seitenverhältnis des Felds bleibt');
+});
+test('Programmzettel: Zeilen in Reihenfolge der Daten, Titel ohne Zahl, gehört nach dem Merkzeichen; Seiten je Bildschirmgröße; Wischen',()=>{
+  const{RAEUME}=require('../raeume.js'),{zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,zettelOrt}=require('../ansicht.js');
+  const zl=zettelZeilen(RAEUME.loge.orte,()=>true,{'gehoert:walzer':true});
+  assert.equal(zl.length,8);assert.deepEqual(zl.map(x=>x.nr),[1,2,3,4,5,6,7,8]);assert.equal(zl[0].titel,'Ouvertüre');assert.equal(zl[7].titel,'Tanz der Zuckerfee');
+  assert.deepEqual(zl.filter(x=>x.gehoert).map(x=>x.melodie),['walzer']);assert.ok(zl.every(x=>zettelOrt({art:'hoeren',id:x.id})));
+  assert.equal(zettelZeilen(RAEUME.loge.orte,o=>o.id!=='prog3',{}).length,7,'nicht sichtbare Stücke fehlen');
+  assert.equal(zettelProBlatt(1440,900),8);assert.equal(zettelProBlatt(1180,820),8);assert.equal(zettelProBlatt(390,844),3);assert.equal(zettelProBlatt(750,342),2);
+  assert.equal(zettelBlaetter(8,8),1);assert.equal(zettelBlaetter(8,3),3);assert.equal(zettelBlaetter(8,2),4);assert.equal(zettelBlaetter(0,3),1);
+  assert.deepEqual(zettelTeil(zl,2,3).map(x=>x.nr),[7,8]);assert.deepEqual(zettelTeil(zl,0,3).map(x=>x.nr),[1,2,3]);
+  assert.equal(zettelWisch(-80,5),1);assert.equal(zettelWisch(80,5),-1);assert.equal(zettelWisch(20,0),0);assert.equal(zettelWisch(-60,60),0,'ein schräger Zug ist kein Wischen');
+});

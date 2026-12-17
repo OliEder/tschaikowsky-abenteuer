@@ -267,8 +267,8 @@ function startWelt(){
   /* Freigabe-Schnitt (K31): Was zu einem nicht freigegebenen Akt gehört (akt:n an Ort, Bedingung oder Station), gibt es nicht, auch nicht in alten Räumen und nicht für
      Stände, die schon Flaggen eines späteren Akts tragen. Mit ?akt=n an der Adresse (nie auf github.io) gilt Akt n als freigegeben. */
   WELT.freigabe(z,typeof AKTE!=='undefined'?AKTE:[]);{const e=entwicklungsAkt();if(e>z.frei)z.frei=e}
-  W={z,busy:false,sel:null,zuletzt:null,zurueck:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
-  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Leiste"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
+  W={z,busy:false,sel:null,zuletzt:null,zurueck:null,buehne:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
+  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Leiste"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="zettelplatz"></div><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();tippstellenSchalter();sprecherBeobachten();fassungZeigen();tastStop();later(tastHinweis,600);$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>{const t=W.nbSeite;W.nbSeite=null;notizbuch(t||undefined)};knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
   else waehleSpieler(()=>{zeigeRaum();if(!betrete())fokus()})}
@@ -363,6 +363,7 @@ if(typeof document!=='undefined'){
     if(e.repeat)return;
     const kl=k.length===1?k.toLowerCase():'';
     if(kl==='m'){const pb=$('#inv .slot.plan');if(pb&&planAusgang()){e.preventDefault();stadtplan(pb)}return}
+    if(kl==='z'){const zb=$('#zettelbtn');if(zb&&!W.busy){e.preventDefault();zb.click()}return}
     if(kl==='n'){const nb=$('#nbbtn');if(nb&&!nb.hidden){e.preventDefault();nb.click()}return}
     if(kl==='t'){if($('#tasche')){e.preventDefault();taschenFenster()}return}
     if(kl==='h'||kl==='p'){if(W.z.flaggen.pip_da){e.preventDefault();pipFragt()}return}});
@@ -724,13 +725,94 @@ function raumBildPruefen(){
   const n=alt.cloneNode(false);n.setAttribute('href',neu);n.classList.add('kommt');alt.after(n);alt.classList.add('weg');
   requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('kommt')));
   setTimeout(()=>alt.remove(),900)}
+/* ---------- Loge (Akt 4): Bühnenfeld und Programmzettel ----------
+   Zu jedem Stück des Programms gibt es ein Bild der Bühne (img/szenen/loge-buehne/<melodie>.webp), das über dem Raumbild liegt; Lage im Bild der Loge in Pixeln
+   des Raumbilds (1280×714). Die Zuordnung Melodie → Datei ist eine Regel der Darstellung; fehlt die Datei, bleibt das Raumbild. Die acht Hör-Orte prog1 bis
+   prog8 werden nicht als Tippstellen gezeichnet: Sie stehen auf dem Programmzettel (eigene Seite), und jedes „Anhören“ löst genau den Ort aus. */
+const BUEHNE={raum:'loge',px:[770,290,445,285],ordner:'img/szenen/loge-buehne/'};
+const buehnenDatei=melodie=>/^[a-z0-9_-]+$/i.test(String(melodie||''))?BUEHNE.ordner+melodie+'.webp':null;
+const zettelOrt=o=>!!o&&o.art==='hoeren'&&/^prog\d+$/.test(String(o.id));
+/* Zeilen des Zettels aus den Orten des Raums: Nummer in Reihenfolge der Daten (die des Balletts), Titel ohne die Zahl der Beschriftung, gehört oder nicht */
+function zettelZeilen(orte,sichtbar,flaggen){
+  return orte.filter(zettelOrt).map((o,i)=>({id:o.id,nr:i+1,titel:String(o.cap||o.id).replace(/^\d+\.\s*/,''),melodie:o.melodie,gehoert:!!(flaggen||{})['gehoert:'+o.melodie],da:sichtbar(o)})).filter(x=>x.da)}
+/* Stücke je Blatt: klein und niedrig (Telefon quer) zwei, schmal (Telefon hoch) drei, sonst alle acht auf einer Seite */
+const zettelProBlatt=(b,h,n=8)=>Math.max(1,h<430?2:b<560?3:n);
+const zettelBlaetter=(n,pro)=>Math.max(1,Math.ceil(n/Math.max(1,pro)));
+const zettelTeil=(zeilen,seite,pro)=>zeilen.slice(seite*pro,seite*pro+pro);
+/* Wischen: nach links vor, nach rechts zurück; nur ein deutlich waagerechter Zug */
+const zettelWisch=(dx,dy)=>Math.abs(dx)>=50&&Math.abs(dx)>Math.abs(dy)*1.5?(dx<0?1:-1):0;
+const buehnenLage=()=>Plakat.pxZuSzene(BUEHNE.px);
+function buehnePruefen(){
+  const sc=$('#sc');if(!sc)return;
+  const m=W.z.raum===BUEHNE.raum?W.buehne:null,datei=m?buehnenDatei(m):null,alt=[...sc.querySelectorAll('image.buehnenfeld:not(.weg)')].pop();
+  if(alt&&m&&alt.getAttribute('data-m')===m)return;
+  if(!datei){sc.querySelectorAll('image.buehnenfeld').forEach(n=>n.remove());return}
+  if(W.buehneLaedt===m)return; // wird schon geladen (zeichneOrte läuft oft)
+  W.buehneLaedt=m;
+  const bild=new Image();
+  bild.onerror=()=>{if(W&&W.buehneLaedt===m)W.buehneLaedt=null;if(W&&W.buehne===m)sc.querySelectorAll('image.buehnenfeld').forEach(n=>n.remove())}; // fehlt die Datei, bleibt das Raumbild
+  bild.onload=()=>{
+    if(W.buehneLaedt===m)W.buehneLaedt=null;
+    if(!sc.isConnected||W.buehne!==m||W.z.raum!==BUEHNE.raum||sc.querySelector(`image.buehnenfeld:not(.weg)[data-m="${m}"]`))return;
+    const alte=[...sc.querySelectorAll('image.buehnenfeld')],L=buehnenLage(),n=document.createElementNS(svgNS,'image');
+    for(const[k,v]of Object.entries({href:datei,x:L.x.toFixed(2),y:L.y.toFixed(2),width:L.w.toFixed(2),height:L.h.toFixed(2),preserveAspectRatio:'none','data-m':m,class:'buehnenfeld'+(ruhig()||!alte.length?'':' kommt')}))n.setAttribute(k,v);
+    (alte[alte.length-1]||sc.querySelector('image.raumbild:not(.weg)')).after(n);
+    if(ruhig()||!n.classList.contains('kommt'))alte.forEach(a=>a.remove());
+    else{alte.forEach(a=>a.classList.add('weg'));requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('kommt')));setTimeout(()=>sc.querySelectorAll('image.buehnenfeld.weg').forEach(a=>a.remove()),900)}};
+  bild.src=datei}
+/* Der zuletzt gewählte Titel steht klein am unteren Rand der Bühne (nur Zierde: der Knopf nennt ihn dem Vorlesen) */
+function buehnenTitel(){
+  const spl=$('#spl');if(!spl||W.z.raum!==BUEHNE.raum||!W.buehne)return;
+  const o=RAEUME[W.z.raum].orte.find(x=>zettelOrt(x)&&x.melodie===W.buehne);if(!o)return;
+  const L=buehnenLage(),t='♪ '+String(o.cap).replace(/^\d+\.\s*/,''),b=Math.max(14,t.length*1.5+3);
+  spl.append(...fragment(`<g class="buehnentitel" aria-hidden="true" transform="translate(${(L.x+L.w/2).toFixed(2)} ${(L.y+L.h-2.4).toFixed(2)})"><rect x="${(-b/2).toFixed(1)}" y="-2.3" width="${b.toFixed(1)}" height="3.6" rx="1.2"/><text text-anchor="middle" y=".2" font-size="2.3">${esc(t)}</text></g>`,true))}
+/* Knopf „Programmzettel“: nur in der Loge und erst, wenn die Stücke zu sehen sind */
+function zettelKnopf(){
+  const pl=$('#zettelplatz');if(!pl)return;
+  const r=RAEUME[W.z.raum],da=r.orte.some(o=>zettelOrt(o)&&WELT.sichtbar(W.z,o));
+  if(!da){if(pl.firstChild)setHTML(pl,'');return}
+  const o=W.buehne&&r.orte.find(x=>zettelOrt(x)&&x.melodie===W.buehne),ti=o?String(o.cap).replace(/^\d+\.\s*/,''):'';
+  const n=(o?ti:'')+'|'+(W.z.raum);
+  if(pl.dataset.s===n&&pl.firstChild)return;pl.dataset.s=n;
+  setHTML(pl,`<button class="zettelbtn" id="zettelbtn" aria-label="Programmzettel öffnen${ti?'. Zuletzt: '+esc(ti):''}"><span aria-hidden="true">📜</span><span class="zb" aria-hidden="true">Programmzettel</span></button>`);
+  $('#zettelbtn').onclick=()=>{if(!W.busy)programmzettel()}}
+function programmzettel(){
+  const r=RAEUME[W.z.raum];let seite=0,wisch=null;
+  const f=fenster('zettelseite','Programmzettel',()=>{removeEventListener('resize',neu);const b=$('#zettelbtn');if(b)b.focus()});
+  const zeile=x=>`<li class="zzeile${x.gehoert?' gehoert':''}" data-prog="${esc(x.id)}"><span class="znr" aria-hidden="true">${x.nr}.</span><span class="ztitel">${esc(x.titel)}</span><span class="zfuell" aria-hidden="true"></span><span class="zzust">${x.gehoert?'✔ gehört':'noch nicht'}</span><button class="btn sm zhoer" data-hoer="${esc(x.id)}" aria-label="${esc(x.nr+'. '+x.titel+' anhören'+(x.gehoert?', schon gehört':', noch nicht gehört'))}">🎵 Anhören</button></li>`;
+  function zeig(fokus){
+    const zl=zettelZeilen(r.orte,o=>WELT.sichtbar(W.z,o),W.z.flaggen),pro=zettelProBlatt(innerWidth,innerHeight,zl.length),n=zettelBlaetter(zl.length,pro);
+    seite=Math.min(Math.max(0,seite),n-1);
+    const gehoert=zl.filter(x=>x.gehoert).length;
+    setHTML(f.ov,`<div class="mbox zettelbox"><div class="zettel" id="zblatt"><div class="zrahmen">
+<div class="zkopf"><div class="zorn" aria-hidden="true">❦ ✦ ❦</div><h2 class="q" id="zettelseite-titel">Programmzettel</h2><div class="zsub">Der Nussknacker · Ballett von Pjotr Tschaikowski</div><div class="zsub zklein">Mariinski-Theater, Sankt Petersburg · 1892</div></div>
+<ol class="zliste" aria-label="Die acht Stücke des Balletts, in der Reihenfolge der Aufführung">${zettelTeil(zl,seite,pro).map(zeile).join('')}</ol>
+<div class="zfuss"><span class="zgehoert">${gehoert} von ${zl.length} gehört</span>${n>1?`<span class="zblatt" role="status" aria-live="polite">Seite ${seite+1} von ${n}</span>`:''}</div>
+<div class="znav">${n>1?`<button class="btn sm alt" id="zzurueck" aria-label="Eine Seite zurück"${seite===0?' disabled':''}>◀ Zurück</button><button class="btn sm alt" id="zvor" aria-label="Eine Seite weiter"${seite>=n-1?' disabled':''}>Weiter ▶</button>`:''}<button class="btn sm gold" id="zzu" aria-label="Programmzettel schließen">✕ Schließen</button></div>
+</div></div></div>`);
+    const blatt=n=>{seite+=n;zeig(n>0?'#zvor':'#zzurueck')};
+    f.ov.querySelectorAll('[data-hoer]').forEach(b=>b.onclick=()=>hoer(b.dataset.hoer));
+    f.ov.querySelector('#zzu').onclick=()=>f.zu();
+    const zu=f.ov.querySelector('#zzurueck'),vor=f.ov.querySelector('#zvor');
+    if(zu)zu.onclick=()=>blatt(-1);if(vor)vor.onclick=()=>blatt(1);
+    const bl=f.ov.querySelector('#zblatt');
+    bl.addEventListener('pointerdown',e=>{wisch=[e.clientX,e.clientY]});
+    bl.addEventListener('pointerup',e=>{const w=wisch&&zettelWisch(e.clientX-wisch[0],e.clientY-wisch[1]);wisch=null;if(w&&seite+w>=0&&seite+w<n)blatt(w)});
+    bl.onkeydown=e=>{if(e.key==='ArrowRight'&&seite<n-1){e.preventDefault();blatt(1)}else if(e.key==='ArrowLeft'&&seite>0){e.preventDefault();blatt(-1)}};
+    let k=fokus&&f.ov.querySelector(fokus);if(k&&k.disabled)k=f.ov.querySelector(fokus==='#zvor'?'#zzurueck':'#zvor');
+    (k&&!k.disabled?k:f.ov.querySelector('[data-hoer]')||f.ov.querySelector('#zzu')).focus()}
+  /* Anhören: die Seite schließt, die Bühne wechselt ihr Feld, und der Ort löst aus wie beim Antippen (ohne dass das Kind erst auf die Bühne läuft) */
+  function hoer(id){W.buehne=WELT.ort(RAEUME,W.z.raum,id).melodie;f.zu();W.zurueck='#zettelbtn';zettelKnopf();zeichneOrte();tippe(id,false)}
+  const neu=()=>{if(f.offen())zeig()};
+  addEventListener('resize',neu);
+  zeig()}
 /* Lage einer Figur je Zustand (B14): {x,y} oder {x,y,bis}; unterhalb von bis verdeckt der Tresen die Figur */
 const lageVon=o=>{const L=typeof WELT.figurLage==='function'&&W?WELT.figurLage(W.z,o):null;return L&&Number.isFinite(L.x)&&Number.isFinite(L.y)?L:{x:o.x,y:o.y}};
 /* versteckte Orte (B8): nie einblenden, nicht in der Tab-Folge, nie „nächster Ort“; mit der Tastatur findet man sie, wenn das Kind darauf steht */
 const verborgen=o=>typeof WELT.versteckt==='function'?!!WELT.versteckt(o):o.art==='versteck';
 const VERSTECK_NAH=4;
 function zeichneOrte(){
-  raumBildPruefen();raumFolgePruefen();
+  raumBildPruefen();raumFolgePruefen();buehnePruefen();zettelKnopf();
   const z=W.z,r=RAEUME[z.raum],zeigen=tippstellenZeigen(),sc=$('#sc');
   if(sc){sc.classList.toggle('zeigen',zeigen);const b=sc.getBoundingClientRect();tipp=tippMass(b.width,b.height)}
   const da=r.orte.filter(o=>WELT.sichtbar(z,o)&&!(o.art==='gegenstand'&&z.erledigt[WELT.key(z.raum,o.id)]));
@@ -739,7 +821,7 @@ function zeichneOrte(){
   const fl=$('#flaechen');
   if(fl)setHTML(fl,da.filter(o=>!verborgen(o)).flatMap(o=>flaechen(o).map(q=>`<rect class="flaeche" data-fl="${esc(o.id)}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`)).join(''));
   /* Figuren stehen vor den Dingen: sie kommen zuletzt (oben), damit ein Ort dahinter (Bank, Tür) sie nicht verdeckt */
-  const reihe=[...da.filter(o=>!o.figur),...da.filter(o=>o.figur)];
+  const reihe=[...da.filter(o=>!o.figur&&!zettelOrt(o)),...da.filter(o=>o.figur)]; // die Stücke der Loge stehen auf dem Programmzettel
   setHTML($('#spl'),reihe.map(o=>{
     const fertig=o.art==='raetsel'&&z.erledigt[WELT.key(z.raum,o.id)];
     if(o.figur){const L=lageVon(o);return figurSvg({...o,x:L.x,y:L.y},'',W.fort.has(WELT.key(z.raum,o.id)),L.bis)}
@@ -755,7 +837,7 @@ function zeichneOrte(){
     const oy=zeigen?-11:0; // mit „Tippstellen zeigen“ über dem Ring, damit er die Blätter nicht verdeckt
     return `<g class="aufpult" data-blatt="${esc(b.id)}" aria-hidden="true" transform="translate(${(o.x+k*1.6).toFixed(2)} ${(o.y+oy-k*1.1).toFixed(2)})"><rect x="-4.2" y="-5.6" width="8.4" height="6" rx=".4"/><path d="M-3.2 -4.2h6.4M-3.2 -3h6.4M-3.2 -1.8h6.4M-3.2 -.6h6.4"/></g>`}).join(''),true)); // im SVG-Namensraum
   const zl=W.zielLeuchten;if(zl&&zl.raum===z.raum&&zl.ort){const g=$(`#spl [data-id="${CSS.escape(zl.ort)}"]`);if(g)g.classList.add('zielort')}
-  ortFolgenZeichnen();figurenBlick();if(tastLauf.nah)nahZeigen();
+  ortFolgenZeichnen();buehnenTitel();figurenBlick();if(tastLauf.nah)nahZeigen();
   sprecherZeigen(sprecherVonBlase())} // neu gezeichnet: wer gerade spricht, leuchtet weiter
 /* Ausrichtung der Szene (A18): auf dem Telefon quer links (rechts bleibt der Streifen für das Gesprächsfeld), hoch oben (das Feld liegt darunter), sonst mittig.
    Dazu zwei Maße für welt.css: --frei (Breite rechts neben der Szene) und --szeneh (Höhe der Szene). Die Tippflächen folgen von selbst (getScreenCTM). */
@@ -2146,4 +2228,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
     const sp=e.target.closest&&e.target.closest('.spielerwahl [data-sp]');
     if(sp){document.querySelectorAll('.spielerwahl [data-sp]').forEach(b=>b.classList.toggle('vorgemerkt',b===sp));sp.focus()}}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=="undefined")module.exports={Plakat,ortFolgePx,PIP_FOLGE,taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=="undefined")module.exports={Plakat,ortFolgePx,PIP_FOLGE,taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren,buehnenDatei,zettelOrt,zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,buehnenLage,BUEHNE};
