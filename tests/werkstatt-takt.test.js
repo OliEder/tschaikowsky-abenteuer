@@ -134,3 +134,36 @@ test('die ersten zwei Noten haben ein um die Hälfte größeres Fenster',()=>{
   assert.equal(R.druck(0,1.4,'a').i,0);assert.equal(R.druck(0,2.4,'b').i,1);assert.equal(R.druck(0,3.4,'c').i,-1);assert.equal(R.druck(0,4.29,'d').i,3);
   assert.equal(T.wertungNote(noten[0],1.2,1.2,{},.45),Math.round(100*(1-.2/.45)));
 });
+
+test('laengenBalken: Länge ist HALTEN_ANTEIL mal Notenwert, kurze Noten die feste Mindestlänge',()=>{
+  const R=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate:1,katalog:KM,kreuze:2});
+  const B=T.laengenBalken(R.noten,{knoepfe:1});assert.equal(B.length,R.noten.length);
+  B.forEach((b,i)=>{const n=R.noten[i];assert.equal(b.i,i);nah(b.t,n.t);assert.equal(b.spur,0);assert.equal(b.knopf,0);assert.equal(b.kurz,false);nah(b.laenge,T.HALTEN_ANTEIL*n.d)});
+  const k=T.laengenBalken([{t:1,d:.2,kurz:true,knopf:0},{t:2,d:0,kurz:true,knopf:0}],{knoepfe:1});
+  k.forEach(b=>{assert.equal(b.kurz,true);nah(b.laenge,T.BALKEN_MIN)});
+});
+test('laengenBalken: bei der Wertung „voll gehalten“ heißt am Balkenende loslassen; Balken und haltenPunkte sagen dasselbe',()=>{
+  const n={t:1,d:1,kurz:false,knopf:0},b=T.laengenBalken([n],{knoepfe:1})[0];
+  nah(T.haltenPunkte(n,n.t,n.t+b.laenge,.3),100);assert.ok(T.haltenPunkte(n,n.t,n.t+b.laenge*.9,.3)<100);
+});
+test('laengenBalken: zwei Knöpfe ergeben zwei Spuren in der Reihenfolge der Knöpfe, ein Knopf nur eine',()=>{
+  const N=[{t:0,d:0,kurz:true,knopf:0},{t:.5,d:0,kurz:true,knopf:1},{t:1,d:0,kurz:true,knopf:0}];
+  assert.deepEqual(T.laengenBalken(N,{knoepfe:2}).map(b=>b.spur),[0,1,0]);assert.deepEqual(T.laengenBalken(N,{knoepfe:1}).map(b=>b.spur),[0,0,0]);
+  assert.deepEqual(T.laengenBalken(N,{knoepfe:2}).map(b=>b.knopf),[0,1,0]);
+});
+test('laengenBalken: aufeinanderfolgende Balken derselben Spur überlappen nie und lassen eine Lücke, auch gestreckt und dicht',()=>{
+  const luecke=(B)=>{for(const sp of[0,1]){const l=B.filter(b=>b.spur===sp);for(let i=1;i<l.length;i++)assert.ok(l[i].t-(l[i-1].t+l[i-1].laenge)>=T.BALKEN_LUECKE-1e-9,`Spur ${sp} Balken ${i}`)}};
+  for(const rate of[1,.8,.6]){
+    const R=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate,katalog:KM,kreuze:2});luecke(T.laengenBalken(R.noten,{knoepfe:1}));
+    const S=T.rundenNoten(MARSCH,{instrument:'tamburin',takte:8,rate,katalog:KM});luecke(T.laengenBalken(S.noten,{knoepfe:2}))}
+  const dicht=[0,.1,.2,.3].map(t=>({t,d:0,kurz:true,knopf:0}));luecke(T.laengenBalken(dicht,{knoepfe:1}));
+  const lang=T.laengenBalken([{t:0,d:1,kurz:false,knopf:0},{t:1.01,d:1,kurz:false,knopf:0}],{knoepfe:1});luecke(lang);
+});
+test('laengenBalken: gestrecktes Tempo streckt die Balken',()=>{
+  const R=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate:1,katalog:KM,kreuze:2});
+  const a=T.laengenBalken(R.noten,{knoepfe:1}),b=T.laengenBalken(T.strecken(R.noten,.5),{knoepfe:1});
+  a.forEach((x,i)=>{nah(b[i].laenge,x.laenge*2);nah(b[i].t,x.t*2)});
+});
+test('balkenFarbe: je Knopf eine Farbe, beide verschieden',()=>{
+  assert.notEqual(T.BALKEN_FARBEN[0],T.BALKEN_FARBEN[1]);assert.equal(T.BALKEN_FARBEN.length,2);
+});
