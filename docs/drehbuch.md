@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 5a79a61 vom 2026-12-17
+Stand der Daten: Commit f22f8c7 vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -1390,7 +1390,7 @@ _Wenn das Kind das siebte Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult7-04` **Tschaikowski:** Diese Melodie ist schnell und stampfend. Wie heißt das Stück?
   - _Zur Wahl stehen jeder Melodienname, den das Kind schon kennt (von den Hören-Orten), dazu „Bitte noch einmal vorspielen.“ und „Ich weiß es noch nicht.“; vorspielen lassen geht jederzeit wieder._
   - Das Kind: **„Trepak“** _(richtig)_
-    - `ARB-notenpult7-05` **Tschaikowski:** Richtig, der Trepak! Ein russischer Tanz, schnell, laut und stampfend, und er wird immer schneller. _(richtig)_
+    - `ARB-notenpult7-05` **Tschaikowski:** Richtig, der Trepak! Ein russischer Tanz, schnell, laut und stampfend, und am Schluss wird er immer schneller. _(richtig)_
     - `ARB-notenpult7-06` **Tschaikowski:** In vielen Aufführungen tanzen dazu Zuckerstangen. Das siebte Blatt liegt auf dem Pult! _(richtig)_
     - → Notizbuch: „Auf dem siebten Notenblatt steht …“ wird eingetragen. Notenblatt 7 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des siebten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Marsch“** _(falsch; Tschaikowski spielt zum Vergleich „Marsch“)_
@@ -2117,7 +2117,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht und das Stück au
   - `ORG-orchester_trepak-01` **Erzählerin:** Die Musiker stimmen ihre Instrumente. Für den Trepak fehlen dem Orchester noch die Noten. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ORG-orchester_trepak-02` **Erzählerin:** Das ganze Orchester spielt den Trepak, schnell, laut und stampfend.
-  - `ORG-orchester_trepak-03` **Dirigent:** Seht ihr, wie der Tanz immer schneller wird? Immer schneller, und am Ende fliegt alles davon!
+  - `ORG-orchester_trepak-03` **Dirigent:** Am Schluss wird der Tanz immer schneller, und am Ende fliegt alles davon!
   - → Die Melodie kommt ins Notizbuch („Eine Melodie vom Weihnachtsmarkt“, mit Noten).
 
 <a id="ort-orchestergraben-orchester_zuckerfee"></a>
@@ -4730,7 +4730,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur 
 - _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `LOG-prog5-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
-  - `LOG-prog5-02` **Erzählerin:** Der Trepak: schnell, laut und stampfend, und immer schneller.
+  - `LOG-prog5-02` **Erzählerin:** Der Trepak: schnell, laut und stampfend, und am Schluss immer schneller.
   - → Die Melodie kommt ins Notizbuch („Eine Melodie vom Weihnachtsmarkt“, mit Noten).
 
 <a id="ort-loge-prog6"></a>
@@ -5165,7 +5165,7 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | <a id="nb-blatt6"></a>**Auf dem sechsten Notenblatt steht …** | Grundwissen | Auf dem sechsten Notenblatt steht der Arabische Tanz. Er ist langsam und geheimnisvoll: Die Streicher spielen gedämpft, darüber seufzen die Holzbläser. Im Ballett steht er für den Kaffee. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6) |
 | <a id="nb-familien"></a>**Ein Orchester besteht aus vier …** | Grundwissen | Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk. Streicher streicht oder zupft man, Holz- und Blechbläser bläst man, das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
 | <a id="nb-sitzordnung"></a>**Im Orchester hat jede Familie …** | Grundwissen | Im Orchester hat jede Familie meistens ihren Platz: Die Streicher sitzen vorn beim Dirigenten, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk. Die leisen Instrumente sitzen vorn, die lauten hinten, damit sie die leisen nicht übertönen. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
-| <a id="nb-blatt7"></a>**Auf dem siebten Notenblatt steht …** | Grundwissen | Auf dem siebten Notenblatt steht der Trepak, ein russischer Tanz. Er ist schnell, laut und stampfend, und er wird immer schneller. In vielen Aufführungen tanzen dazu Zuckerstangen. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7) |
+| <a id="nb-blatt7"></a>**Auf dem siebten Notenblatt steht …** | Grundwissen | Auf dem siebten Notenblatt steht der Trepak, ein russischer Tanz. Er ist schnell, laut und stampfend, und am Schluss wird er immer schneller. In vielen Aufführungen tanzen dazu Zuckerstangen. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7) |
 | <a id="nb-blatt8"></a>**Auf dem achten Notenblatt steht …** | Grundwissen | Auf dem achten Notenblatt steht der Tanz der Zuckerfee. Er klingt zart und geheimnisvoll, wie kleine Glöckchen, denn die Celesta spielt die Melodie. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8) |
 | <a id="nb-probebuehne"></a>**Auf einer Probebühne üben die …** | Zusatzwissen | Auf einer Probebühne üben die Künstler, bevor sie auf der großen Bühne stehen. Dort steht oft schon das Bühnenbild, damit alle den Platz kennen. | [Versteckter Nussknacker (Probebühne)](#ort-probebuehne-nuss) |
 | <a id="nb-lager"></a>**Im Kulissenlager warten die alten …** | Zusatzwissen | Im Kulissenlager warten die alten Kulissen eines Theaters, bis man sie wieder braucht. Sie hängen oft an Seilen und lassen sich schnell wechseln. | [Versteckter Nussknacker (Kulissenlager unter der Bühne)](#ort-kulissenlager-nuss) |
@@ -6249,6 +6249,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 5a79a61 vom 2026-12-17
+Stand der Daten: Commit f22f8c7 vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
