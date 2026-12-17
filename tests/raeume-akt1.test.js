@@ -16,7 +16,7 @@ test('Die Ausgänge zur Stadt haben eine Fläche am Bildrand, ihr Ankerpunkt lie
   }
   const markt=ort('markt','wegweiser').flaeche;
   assert.ok(drin(markt,81,20),'am Markt deckt die Fläche den Wegweiser selbst');
-  assert.ok(!akt1Orte().some(([rid,o])=>o.flaeche&&o.ziel!=='karte'&&!o.fuehrt&&!['arbeitszimmer.album','buchladen.buch','theater_aussen.plakat_lose','theater_aussen.tafel','plakatwand.plakat','plakatwand.fetzen','plakatwand.zurueck'].includes(rid+'.'+o.id)),'Flächen haben in Akt 1 die Ausgänge zur Stadt, die Türen und die Fundorte von Blatt 2');
+  assert.ok(!akt1Orte().some(([rid,o])=>o.flaeche&&o.ziel!=='karte'&&!o.fuehrt&&!['arbeitszimmer.album','buchladen.buch','theater_aussen.plakat_lose','theater_aussen.tafel','markt.spieler','plakatwand.plakat','plakatwand.fetzen','plakatwand.zurueck'].includes(rid+'.'+o.id)),'Flächen haben in Akt 1 die Ausgänge zur Stadt, die Türen und die Fundorte von Blatt 2');
   for(const[rid,o]of alleOrte().filter(([rid])=>AKT2.includes(rid)))if(o.flaeche)assert.ok(drin(o.flaeche,o.x,o.y),rid+'.'+o.id+': Ankerpunkt außerhalb der eigenen Fläche');
 });
 test('Die Fläche ändert den Suchlauf nicht: gleiche Zustandszahl, gleiche wirksame Flaggen',()=>{

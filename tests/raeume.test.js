@@ -444,7 +444,7 @@ test('Aus dem Foyer kommt man erst nach der Anfangsszene; vorher sind die übrig
 });
 
 test('Figuren im Raum: Tschaikowski im Foyer und im Arbeitszimmer, Buchhändler, Drehorgelspieler; die Drehorgel bleibt der Hören-Ort',()=>{
-  const soll={'foyer.tsch_anfang':'tsch','arbeitszimmer.tsch':'tsch','buchladen.buchhaendler':'buch','markt.spieler':'drehorgel',
+  const soll={'foyer.tsch_anfang':'tsch','arbeitszimmer.tsch':'tsch','buchladen.buchhaendler':'buch',
     'orchestergraben.dirigent_auftakt':'dirigent','orchestergraben.dirigent':'dirigent','ballettsaal.warja':'warja','ballettsaal.kolja':'kolja','ballettsaal.sonja':'sonja','ballettsaal.kolja_bank':'kolja-bank','ballettsaal.ersatz_wirtssohn':'wirtssohn','ballettsaal.ersatz_teetochter':'teetochter','ballettsaal.ersatz_schiffsjunge':'schiffsjunge','kaffeehaus.wirtssohn':'wirtssohn','teestube.teetochter':'teetochter','hafen.schiffsjunge':'schiffsjunge',
     'suesswaren.haendlerin':'haendlerin','buehnenbau.buehnenbauer':'buehnenbauer',
     'ballettsaal.iwanow_auftakt':'iwanow','ballettsaal.iwanow':'iwanow','kaffeehaus.wirt':'wirt','teestube.teedame':'teedame','hafen.hafenarbeiter':'hafenarbeiter','instrumentenbauer.instrumentenbauer':'instrumentenbauer'};
@@ -454,6 +454,7 @@ test('Figuren im Raum: Tschaikowski im Foyer und im Arbeitszimmer, Buchhändler,
   for(const k of Object.keys(soll)){const[rid,id]=k.split('.');assert.equal(ort(rid,id).art,'gespraech',k)}
   for(const k of Object.keys(spielen)){const[rid,id]=k.split('.');assert.equal(ort(rid,id).art,'hoeren',k)}
   assert.equal(ort('markt','drehorgel').art,'hoeren');assert.equal(ort('markt','drehorgel').figur,undefined);
+  assert.equal(ort('markt','spieler').figur,undefined,'der Drehorgelspieler ist ins Marktbild gemalt (Welle 16)');assert.ok(ort('markt','spieler').flaeche,'er hat eine Tippfläche');
   assert.equal(ort('arbeitszimmer','tsch').zeige,undefined,'im Arbeitszimmer ist Tschaikowski immer da');
   for(const k of Object.keys(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);assert.ok(o.y>=75&&o.y<=95,k+': Fußpunkt auf dem Boden ('+o.y+')')}
 });

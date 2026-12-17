@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit c0e6ee9 vom 2026-12-17
+Stand der Daten: Commit 802b98f vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -546,7 +546,7 @@ _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
 <a id="ort-markt-spieler"></a>
 #### Drehorgelspieler · Gespräch
 
-_Figur, unten links im Bild · Kennung `markt.spieler`_
+_Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `markt.spieler`_
 
 - **Das Gespräch beginnt** – Wenn das Kind den Namen „Marsch“ kennt und das Instrument „Querflöte“ noch nicht gesammelt ist: „Bitte“. Sonst: „Begrüßung“.
 - <a id="kn-markt-spieler-hallo"></a>**Abschnitt „Begrüßung“** `hallo`
@@ -605,7 +605,7 @@ _Links im Bild · Kennung `markt.nuss`_
 <a id="ort-markt-wegweiser"></a>
 #### Wegweiser · Ausgang
 
-_Oben in der Mitte im Bild · führt: Stadt · Randnotiz: große Tippfläche aus vier Rechtecken · Kennung `markt.wegweiser`_
+_Oben in der Mitte im Bild · führt: Stadt · Randnotiz: große Tippfläche aus drei Rechtecken · Kennung `markt.wegweiser`_
 
 - _Geht erst, wenn das Kind den Stadtplan hat. Vorher:_
   - `MAR-wegweiser-01` **Erzählerin:** Ohne Stadtplan verläufst du dich in der großen Stadt. _(gesperrt)_
@@ -4942,6 +4942,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 165 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit c0e6ee9 vom 2026-12-17
+Stand der Daten: Commit 802b98f vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
