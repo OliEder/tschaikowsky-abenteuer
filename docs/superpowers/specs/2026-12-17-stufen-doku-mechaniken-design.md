@@ -72,6 +72,19 @@ Die Antworten stehen kurz im Entwurf des Akts oder in `docs/entscheidungen.md`:
 6. Können sie sich daran messen und gegenseitig anspornen?
 7. Gibt es eine bekannte Spielmechanik, die wenig Erklärung braucht?
 8. Einmalige Aufgabe oder wiederholbar und steigerbar?
+9. Wie kommt ein Kind weiter, das die Mechanik nicht meistert? (Pflicht, siehe „Immer ein Weg weiter“)
+
+### Immer ein Weg weiter
+Kein Rätsel und keine Mechanik darf ein Kind am Weiterspielen hindern. Für jede Mechanik steht deshalb vor dem Bau fest, wie ein Kind weiterkommt, das sie nicht schafft. Für diesen Weg gilt:
+- **Er kostet Aufwand** und wirkt nicht geschenkt. Kein Knopf „Überspringen“, keine Lösung, die nach Fehlversuchen von selbst erscheint.
+- **Er beschämt nicht.** Kein Text nennt ihn die leichte Fassung oder verweist auf das Scheitern; im Aufgabenbuch und am Ende zählt die Aufgabe als gelöst wie auf dem ersten Weg.
+- **Zwei Formen sind möglich:** die Mechanik selbst leichter machen (beim Mittippen etwa das Tempo senken) oder ein ganz anderer Lösungsweg.
+- **Ein anderer Lösungsweg ist ein Fund:** Er liegt in der Welt wie ein Versteck (ein Ort, eine Figur, ein Gegenstand) und bringt etwas Eigenes mit, das Kinder auf dem ersten Weg nicht bekommen, zum Beispiel ein Zusatzwissen, einen Klang oder eine kleine Szene. So hat das Kind etwas vorzuzeigen, das die anderen nicht entdeckt haben.
+- Pip führt dorthin wie zu jedem anderen Ort, in den Stufen seiner Hilfe, ohne den Grund zu nennen.
+
+Prüfung: Der Suchlauf (`PRUEFUNG.loesbar`) zeigt für jede Mechanik mit Geschick (Takt, Zeit, Gehör), dass das Ziel des Akts auch ohne ihr Gelingen erreichbar ist. Diese Prüfung baut der Strang `kern`, wenn die erste Mechanik nach dieser Regel entsteht (Wunsch in `docs/arbeit/integration.md`); bis dahin prüft es die Integration am Entwurf.
+
+Bestand: Die vorhandenen Rätsel von Akt 1 bis 3 werden bei der unabhängigen Prüfung je Akt einmal an dieser Regel gemessen; Verstöße kommen als Befunde nach `STATUS.md`.
 
 ### Drei Wege, je Rätsel gewählt
 - **Direkt einbauen:** wenn zuerst zu klären ist, ob es überhaupt ins Spiel passt.
@@ -94,6 +107,7 @@ Offene Fragen zu Konzept und Anforderungen klärt die Koordination, bevor gebaut
 ## 6. Einträge in `agent-project-setup/LESSONS.md`
 - **Drehbuch zuerst:** Bei einem Spiel mit Geschichte wird das Drehbuch (Texte, Abläufe, Rätsel) zuerst geschrieben und freigegeben. Umsetzung und Tests richten sich danach; eine Prüfung vergleicht den Code mit dem Drehbuch statt das Drehbuch aus dem Code zu erzeugen. Hier kam die Lesefassung erst aus dem fertigen Code, und der Auftraggeber sah Texte erst nach dem Bau.
 - **Mechaniken:** Fragenkatalog und drei Wege aus Abschnitt 4. Anlass: das Mittippen wurde im Spiel mehrfach umgebaut.
+- **Immer ein Weg weiter:** Jede Mechanik hat einen zweiten Weg, der Aufwand kostet, nicht beschämt und als eigener Fund etwas mitbringt.
 - **Erzeugte Dokumente mit Prüfung im Tor von Anfang an.** Anlass: `STATUS.md` nannte drei Versionen lang einen alten Stand.
 - **Stufen auf Branches von Anfang an** (Produktion, nächste Version, Entwicklung) mit einer Tabelle, wer wo schreibt.
 - **Konzeptfragen als Auswahlfragen** mit Empfehlung.
