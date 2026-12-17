@@ -829,5 +829,85 @@ Das Skript, das die vier Bilder aus dem Motiv und den bisherigen Fassungen erzeu
 
 Lehren zu SpriteCook: Helles Papier immer mit seinem Hintergrund und ohne Freistellung animieren (sonst wird das Papier weggeschnitten). Erzeugte Bildfolgen verschieben Motiv und Schrift, deshalb nur den bewegten Bereich übernehmen und das Einrollen des Plakats rechnen statt erzeugen. Im kostenlosen Tarif sind Ergebnisse öffentlich; die zwei Proben mit der Spielerin (`586fb5df-7172-448f-8386-6a99563f8c52`, `bbe271f7-6e27-4db3-88b2-d6bb7a051784`) sind es noch.
 
+## Ruhebewegungen der Figuren (Welle 14, 17.12.2026)
+SpriteCook (Tarif Apprentice, Ergebnisse privat), Animation ohne Auftragsverbesserung, Standard-Freistellung, 8 Bilder, Schleife bei 8 Bildern je Sekunde: stehen und ruhig atmen, Kopf neigt sich leicht, ein Detail (Schal, Zopf, Rocksaum, Schnurrhaare) bewegt sich, einmal blinzeln; gehaltene Gegenstände bleiben in der Hand, der Nussknacker nickt steif und klappert mit dem Kiefer. Jede Datei ist ein waagerechter Streifen aus 8 Bildern gleicher Größe (Bildbreite = Streifenbreite ÷ 8, Höhe 640 bzw. 512), freigestellt, WebP mit Transparenz, Qualität 88. Die Figur steht auf der Unterkante (Standlinie des Dienstes); die Streifen wurden nicht beschnitten. Jede Animation kostete 20 Credits. Das Laufen der Spielerfiguren gibt es als Probe schon; die Ruhebewegung gilt für die Ansicht von vorn und von hinten.
+
+Der Dienst nimmt nur Quellbilder mit Seitenverhältnis zwischen 1:2 und 2:1 und mindestens 256 Pixel Kantenlänge. Die schlanken Figuren (Höhe mehr als doppelt so groß wie die Breite) und die flache Maus wurden deshalb für den Upload auf eine Leinwand von mindestens 314×620 (die Maus 320×256, unten bündig) gestellt (mittig, unten bündig, transparent ergänzt, Kopie nur im Arbeitsordner außerhalb des Projekts); in der Spalte „Quelle“ steht dann „mit Rand“ und das Asset der erweiterten Kopie. Die Bilder des Streifens enthalten dort einen leeren Rand links und rechts. Eine erste Auftragsfassung ohne Rand wurde vom Dienst abgelehnt (keine Credits).
+
+| Datei | Quelle | Animation | Bild (Zahl × Größe) | Bemerkung |
+|---|---|---|---|---|
+| `img/anim/fig/pip-ruhe.webp` | `img/fig/pip.webp`, Asset `620c30bc-9138-4be3-9516-7ff2cb0c5b91` | `59a1f29b-125e-455a-9364-93fbcbba4af5`, 20 Credits | 8 × 392×640 | ohne Befund |
+| `img/anim/fig/tsch-ruhe.webp` | `img/fig/tsch.webp`, Asset `821235f7-1e6c-4aec-bdd9-de09a832560f` (mit Rand, 314×620) | `eb1f373a-4953-4a85-987b-a63a785f3775`, 20 Credits | 8 × 328×640 | Schnurrbart in manchen Bildern schwächer |
+| `img/anim/fig/clara-ruhe.webp` | `img/fig/clara.webp`, Asset `ad18dd8c-7cde-479b-a7bd-9e839ddfbf78` (mit Rand, 314×620) | `99c15393-c791-401f-bb57-1a73918134fb`, 20 Credits | 8 × 328×640 | Körper dreht sich leicht, Füße berühren die Unterkante nicht (kleiner Abstand) |
+| `img/anim/fig/haendlerin-ruhe.webp` | `img/fig/haendlerin.webp`, Asset `ef1e5a5c-17f4-4606-a743-ee669649f756` (mit Rand, 314×620) | `a9e15a94-fdad-44cc-a7ae-c3e1a7cc0634`, 20 Credits | 8 × 328×640 | Körper dreht sich leicht |
+| `img/anim/fig/buehnenbauer-bass-ruhe.webp` | `img/fig/buehnenbauer-bass.webp`, Asset `685650f6-fe43-4fea-a99d-9997470e0b7e` | `bc8678d9-fd3b-4323-b902-9b5e2ba22966`, 20 Credits | 8 × 344×640 | Hand am Kontrabass wechselt etwas |
+| `img/anim/fig/buehnenbauer-ruhe.webp` | `img/fig/buehnenbauer.webp`, Asset `fd913792-38f5-4acd-93b0-3a1ebeafe967` (mit Rand, 314×620) | `4f7b73b3-cfa0-4742-8408-80c23b387e4b`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/dirigent-ruhe.webp` | `img/fig/dirigent.webp`, Asset `ce55949b-0ab4-4e6f-88c8-ef74b80d08ca` | `3591d2b7-9291-423b-9b8a-d28c8b16eb6e`, 20 Credits | 8 × 336×640 | ohne Befund |
+| `img/anim/fig/erz-ruhe.webp` | `img/fig/erz.webp`, Asset `b5255dba-e2da-445c-9b98-6998d3b6de6c` (mit Rand, 314×620) | `688d2bc3-a8ed-457f-95fa-03a911287179`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/fee-ruhe.webp` | `img/fig/fee.webp`, Asset `b50a46e1-0db1-4df0-908b-ce6b7c168d96` | `621c7372-63d3-4b1b-8e8c-a9eaa0ad00b3`, 20 Credits | 8 × 400×640 | Rock schwingt, Zehenspitzen auf der Unterkante |
+| `img/anim/fig/koenig-ruhe.webp` | `img/fig/koenig.webp`, Asset `ae8b0618-b353-461e-b7d9-21df0d2e0b2b` | `c9300d1b-ede5-44ce-8526-09d705ec8b6c`, 40 Credits | 8 × 408×640 | zweiter Versuch (40 Credits). Erster Versuch `b0270ec1-d74b-4340-806b-cfec96395125` verworfen: Grinsen wich in Bild 2 bis 8 einem finsteren Blick, Bild 8 glich Bild 1 nicht |
+| `img/anim/fig/kolja-ruhe.webp` | `img/fig/kolja.webp`, Asset `db4a2f7e-d130-4931-9746-4f6d4aa05e84` (mit Rand, 314×620) | `b4b806cb-b6a0-42bc-ba8e-26ab6e9fc2dc`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/nuss-ruhe.webp` | `img/fig/nuss.webp`, Asset `63b00d7a-eb5b-42d3-940c-ca5e72c9a435` (mit Rand, 314×620) | `6d4f1f04-a075-4f1c-8832-a097884a5c64`, 20 Credits | 8 × 328×640 | Nicken und Kieferklappern statt Atmen; Kopf dreht dabei leicht |
+| `img/anim/fig/pip-rueck-ruhe.webp` | `img/fig/pip-rueck.webp`, Asset `457b9dfb-afd6-41cf-9f02-b01e9696dd7b` | `b6b29bcf-99ba-4944-a7b6-a7d6d900dcb7`, 20 Credits | 8 × 424×640 | Schwanz schwingt leicht |
+| `img/anim/fig/sonja-ruhe.webp` | `img/fig/sonja.webp`, Asset `a1f0b02f-1995-4a94-a194-1316de3d0fd9` (mit Rand, 314×620) | `f927f84f-be14-4e5f-a322-d707ddb906b7`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/warja-ruhe.webp` | `img/fig/warja.webp`, Asset `28a7ee4f-5b3c-4ef4-a2c1-b26e83dc3c3d` (mit Rand, 314×620) | `d011e904-ed21-4c80-98ff-2cf657e5e098`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/wirt-ruhe.webp` | `img/fig/wirt.webp`, Asset `2908ecc8-8afa-4518-8489-8182e18b39b1` (mit Rand, 314×620) | `d3ed74b9-028a-4696-be35-38b9d62cf689`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/wirtssohn-ruhe.webp` | `img/fig/wirtssohn.webp`, Asset `8a9df2a3-38c8-4893-8d8a-cd3b496eed1b` (mit Rand, 314×620) | `842ef1f6-df5d-4f4b-b0c3-89666de2dd08`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/teedame-ruhe.webp` | `img/fig/teedame.webp`, Asset `7760f089-04f2-4de8-b0be-e02a39449af9` (mit Rand, 314×620) | `eb2b18fe-11ce-4506-897e-b17c7d6287c5`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/teetochter-ruhe.webp` | `img/fig/teetochter.webp`, Asset `30b72ed7-8861-4082-aad7-82a91321a385` (mit Rand, 314×620) | `76511ea0-4bde-47b9-b5a0-cd1b0bb02836`, 20 Credits | 8 × 328×640 | Körper dreht sich leicht |
+| `img/anim/fig/matrose-ruhe.webp` | `img/fig/matrose.webp`, Asset `c53de496-f955-4ef8-be7f-029a609c9375` | `9c8750a2-4128-4e23-96e3-321f10685a6e`, 20 Credits | 8 × 352×640 | Gitarrenhals wechselt leicht den Winkel |
+| `img/anim/fig/schiffsjunge-ruhe.webp` | `img/fig/schiffsjunge.webp`, Asset `37ab3c8b-7735-4e1a-a1e6-48ee29f215ee` (mit Rand, 314×620) | `4121e6c3-07e7-4696-b61d-1f35bbf224ac`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/hafenarbeiter-ruhe.webp` | `img/fig/hafenarbeiter.webp`, Asset `73440f25-1896-4303-a272-eeee67071c60` (mit Rand, 314×620) | `7a83c686-2da6-4f7f-8948-04bf2f11f7e9`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/instrumentenbauer-ruhe.webp` | `img/fig/instrumentenbauer.webp`, Asset `4d9daa7f-eae9-4634-8f0a-9908258ed7d0` (mit Rand, 314×620) | `5e956e0b-69cf-498f-bf66-fff36d83687c`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/musiker-ruhe.webp` | `img/fig/musiker.webp`, Asset `dc842964-e627-4339-b4d7-d251dfbb6f49` (mit Rand, 314×620) | `5a0d4ef0-1c0f-47a5-b42b-c4904ac86ff6`, 20 Credits | 8 × 328×640 | Klarinette wippt leicht |
+| `img/anim/fig/iwanow-ruhe.webp` | `img/fig/iwanow.webp`, Asset `feba09c3-d632-4009-97d3-2c4a944f6335` (mit Rand, 314×620) | `1aca499e-b2f1-41c3-a928-49132b8b9091`, 20 Credits | 8 × 328×640 | ohne Befund |
+| `img/anim/fig/korrepetitor-ruhe.webp` | `img/fig/korrepetitor.webp`, Asset `d71617e7-f714-48ec-91e1-3f7d2c659553` | `9e46dc0f-3097-4a84-a1f5-622b54d70d57`, 20 Credits | 8 × 360×640 | Füße und Hocker unten knapp angeschnitten |
+| `img/anim/fig/kolja-bank-ruhe.webp` | `img/fig/kolja-bank.webp`, Asset `9abcc8f5-4d04-48db-bec9-95827c5a02ff` | `7decde74-95ba-4a09-b033-3609ad13a5cc`, 20 Credits | 8 × 464×640 | Krücke verschiebt sich leicht; Bänkchen unten angeschnitten |
+| `img/anim/spieler/maedchen-ruhe.webp` | `img/spieler/maedchen.webp`, Asset `5761e7fa-5e31-4c42-98f7-db77c7fbd3c0` | `5e38a557-2ba6-4214-90e8-2a9d7ac049ef`, 20 Credits | 8 × 384×640 | Körper dreht sich leicht |
+| `img/anim/spieler/maedchen-rueck-ruhe.webp` | `img/spieler/maedchen-rueck.webp`, Asset `0d1a2cbd-3da3-4a40-b546-a5d89df5209b` | `7c76db7a-0a34-4745-bba5-b054330ff553`, 20 Credits | 8 × 384×640 | ohne Befund |
+| `img/anim/spieler/junge-ruhe.webp` | `img/spieler/junge.webp`, Asset `9762d680-9f45-4c7f-966e-f7cf8747ad1c` | `84e71edf-e27d-4085-9ed3-6434d8607841`, 20 Credits | 8 × 384×640 | ohne Befund |
+| `img/anim/spieler/junge-rueck-ruhe.webp` | `img/spieler/junge-rueck.webp`, Asset `a759f069-6f9d-40ba-b02f-e6ec8cd0d785` | `0f287dbd-038b-46d9-b57a-134f85829031`, 20 Credits | 8 × 384×640 | ohne Befund |
+
+Verworfen (nicht im Projekt): `maus` (`img/fig/maus.webp`, Quelle mit Rand, Asset `4ec98f15-3db1-4b6d-b28b-1605af2ba854`, 640×512 je Bild). Zwei Versuche (`a579f1a3-f45f-423c-9afb-6eb7b1eccf43` und, mit strengerem Auftrag, `283129f2-b902-432a-9e01-ac32053fcd3b`, je 20 Credits): die Maus ändert ihre Körperhaltung (Vorderpfote erst gehoben, dann abgesetzt, Kopf und Rücken heben sich), Bild 8 gleicht Bild 1 nicht, die Schleife spränge sichtbar.
+
+Ausgelassen: `img/fig/buch.webp` (Gegenstand, keine Figur), `img/fig/drehorgel.webp` (auf Wunsch des Auftraggebers nicht animiert, siehe unten). Die Porträts (`img/spieler/*-portrait.webp`) und `img/spieler/pip-fetzen.webp` wurden nicht animiert.
+
+Vorschlag Drehorgelspieler (nicht im Projekt, Entscheidung beim Auftraggeber): Standbild mit kleiner hölzerner Drehorgel am Lederriemen vor dem Bauch und einer Hand an der Kurbel, 12 Credits, Asset `d26db6b4-5e6a-4112-a640-49bec43be037` (1376×1376, Figur 601 Pixel breit, transparent), aus `img/fig/drehorgel.webp` (Asset der erweiterten Kopie `c2df98aa-15c3-4831-9bff-552ab699d271`). Die bisherige Figur hält bereits eine kleine Orgel in der Hand, ohne Riemen.
+
+Kosten dieses Auftrags: 692 Credits (34 Animationen, davon 31 übernommen, 1 verworfener erster Versuch beim König und 2 verworfene bei der Maus; dazu 1 Standbild); Stand vorher 862, nachher 170.
+
+Nicht geprüft: die Bewegung selbst (nur Kontaktbögen der 8 Einzelbilder), der Lauf der Schleife im Spiel, die Wirkung bei Anzeigegröße.
+
+## Laufen: Junge und Pip in vier Richtungen (Welle 15, 17.12.2026)
+SpriteCook, je 8 Bilder nebeneinander, Höhe 640, WebP Qualität 88, auf den gemeinsamen Rand der acht Bilder beschnitten. Auftrag jeweils „ruhige, kleine Schritte, Arme schwingen nur leicht“ (dem Auftraggeber waren die Ruhebewegungen zu stark). „links“ ist die gespiegelte Fassung von „rechts“. Für das Mädchen fehlen Seitenansicht und ruhigere Fassungen noch (die zwei Proben vom Morgen liegen öffentlich bei SpriteCook und sind nicht im Projekt).
+
+| Datei | Quelle | Animation (Asset, Credits) | Bemerkung |
+|---|---|---|---|
+| `img/anim/spieler/junge-lauf-vorn.webp` | frontales Standbild des Jungen, erzeugt mit Artlist, Nano Banana 2, Bild-zu-Bild aus dem Jungen `01a2751a-76e9-7662-9204-1d9491de8877`: Erzeugung `01a28388-a31a-7dc8-bcb0-81c2e50851d7` (90 Credits), vor Magenta freigestellt, auf 620×1176 mit Rand hochgeladen (Asset `50327886-7309-452b-954f-ba3a198411c2`) | `31a4479f-ec2b-45f9-b3de-1ef365c9541a`, 20 | 8 × 284×640, läuft genau auf die Kamera zu, beide Füße heben sich abwechselnd. Ersetzt die erste, schräge Fassung (`c60d9369-9bed-4f6b-b193-8c5908a4091b`), die nur einen Schritt enthielt. Das Gesicht wirkt etwas ernster als im Standbild `junge.webp`. |
+| `img/anim/spieler/junge-lauf-hinten.webp` | `img/spieler/junge-rueck.webp`, Asset `a759f069-6f9d-40ba-b02f-e6ec8cd0d785` | `d2487824-c5bb-492a-9a04-eabeb81f0375`, 20 | |
+| `img/anim/spieler/junge-lauf-rechts.webp`, `…-links.webp` | Seitenansicht erzeugt aus dem Jungen: Asset `4cd2ffc6-b476-4175-8f13-47b2686760f5` (12 Credits, gemini-nano-banana-2.1) | `07f3922a-57ea-4aaf-9d87-f6559c3f7f84`, 20 | klarer Schrittwechsel |
+| `img/anim/fig/pip-lauf-vorn.webp` | `img/fig/pip.webp`, Asset `620c30bc-9138-4be3-9516-7ff2cb0c5b91` | `dab5e8ad-4769-4afd-8e65-915594b36661`, 20 | sehr kleine Schritte, eher ein Trippeln |
+| `img/anim/fig/pip-lauf-hinten.webp` | `img/fig/pip-rueck.webp`, Asset `457b9dfb-afd6-41cf-9f02-b01e9696dd7b` | `9c5f2821-a70e-432e-8ca8-214f24201e13`, 20 | sehr kleine Schritte |
+| `img/anim/fig/pip-lauf-rechts.webp`, `…-links.webp` | Seitenansicht erzeugt aus Pip: Asset `9e9a82dd-30ce-4bcc-8328-7f00331ae66a` (12 Credits) | `baba37bc-65f1-40df-a984-84e99e436132`, 20 | keine strenge Seitenansicht, eher Dreiviertel nach rechts |
+
+Guthaben bei SpriteCook danach: 6 Credits (Erneuerung monatlich).
+
+## Drehorgelspieler an der großen Orgel (Welle 16, 17.12.2026)
+Entscheidung des Auftraggebers: Der Drehorgelspieler trägt keine kleine Orgel mehr. Er steht links an der großen Orgel auf Rädern vor dem Wegweiser, seitlich zu ihr, und bedient die Kurbel mit der rechten Hand; angesprochen dreht er sich zu uns. Orgel und Spieler sind in die Szene gezeichnet (Fluchtlinien, Schatten, Spuren im Schnee). Aus den erzeugten Bildern ist jeweils nur die Gruppe mit Schatten und Spuren übernommen (gemeinsame weiche Maske, Bildpixel 316,356 bis 814,714, leicht weichgezeichnet); der Rest ist das bisherige Marktbild.
+
+| Datei | Herkunft (Artlist, Nano Banana 2) | Inhalt |
+|---|---|---|
+| `img/szenen/markt-ohne-orgel.jpg` | Orgel entfernt in Erzeugung `01a283a0-689b-7ea2-855a-87fdc11d157a` (130 Credits, aus dem Markt `01a27509-9d73-7e6b-b43f-548759006896`); übernommen nur der Bereich 415,370 bis 645,590 | Markt ohne Orgel und ohne Spieler (Grundlage, auch für einen späteren Walzentausch) |
+| `img/szenen/markt.jpg` | Gruppe aus Erzeugung `01a283b9-dc91-74de-a9bc-5998e80a5ac4` (130) | **neues Standardbild:** er steht an der Orgel, die Kurbel ist frei |
+| `img/szenen/markt-spielt.jpg` | Gruppe aus Erzeugung `01a283b7-1cfa-7a39-af29-02673f1a00f6` (130; leerer Markt + Gruppe `01a283a8-7fcb-7468-bd0a-3a4babc09399` + bisheriger Markt als Vorlage für Ort und Größe) | er dreht die Kurbel |
+| `img/szenen/markt-schaut.jpg` | Gruppe aus Erzeugung `01a283b9-e5a6-734c-b40a-150ba52b0884` (130) | angesprochen: er hat sich zu uns gedreht |
+| `img/fig/drehorgel.webp` | Erzeugung `01a2838b-0ddc-7d4a-9bf3-41281a56dd41` (90, aus dem Spieler `01a27615-9a55-7828-bddc-36887bf22efa`), vor Magenta freigestellt | Gesprächsfigur: derselbe Mann ohne Orgel und ohne Riemen, eine Hand in der Tasche (ersetzt die Fassung mit umgehängter Orgel) |
+
+Lage im Marktbild (Bildpixel 1280×714): der Spieler etwa 360 bis 440 × 395 bis 590, die Orgel etwa 440 bis 630 × 390 bis 595, die Kurbel bei etwa 455/450. Der Tisch am rechten Stand (Fundort von Blatt A, 811/493) und das Versteck links (290/421) sind frei.
+
+Nicht übernommene Versuche derselben Welle (zusammen 1 150 Credits): Spieler mit Kurbel ohne Orgel, Spieler im Marktbild rechts der Orgel (verdeckte den Stand), Orgel und Spieler als freigestellte Einzelteile (passten nicht in die Fluchtlinien), zwei Fassungen in der Szene mit falschem Platz oder falscher Größe. Die frontalen Standbilder von Junge, Mädchen und Pip (Vorlagen fürs Laufen) liegen noch im Scratchpad der Sitzung: Junge `01a28388-a31a-7dc8-bcb0-81c2e50851d7`, Mädchen `01a2838d-6bfc-72b3-bad5-576c9f5c49e3`, Pip `01a2838f-18e5-70d0-a467-a2b5e6987d18` (Ausgabe 0).
+
+Offen: das Kurbeln als Bildfolge (SpriteCook, die Orgel soll sich leicht mitbewegen), die Orgel ganz ohne Spieler in der Szene (für den Walzentausch).
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
