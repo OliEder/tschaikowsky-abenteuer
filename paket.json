@@ -1,5 +1,5 @@
 {
- "version": "cc41b2bb9f38",
+ "version": "ae1c9ca6a76d",
  "grund": [
   "index.html",
   "app.js",
@@ -282,8 +282,18 @@
   "img/fig/warja.webp",
   "img/fig/wirt.webp",
   "img/fig/wirtssohn.webp",
+  "img/gegenstaende/frachtbrief.webp",
+  "img/gegenstaende/klangplaettchen.webp",
+  "img/gegenstaende/notenblatt-halb.webp",
+  "img/gegenstaende/notenblatt.webp",
+  "img/gegenstaende/notenstueck-a.webp",
+  "img/gegenstaende/notenstueck-b.webp",
+  "img/gegenstaende/notenstueck-c.webp",
   "img/gegenstaende/plakat-rolle.webp",
   "img/gegenstaende/plakat.jpg",
+  "img/gegenstaende/requisiten.webp",
+  "img/gegenstaende/schluessel.webp",
+  "img/gegenstaende/stadtplan.webp",
   "img/harfe.svg",
   "img/held.svg",
   "img/icon/icon-180.png",
@@ -391,7 +401,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 32791777,
+  "grund": 33009481,
   "musik": 0
  }
 }
