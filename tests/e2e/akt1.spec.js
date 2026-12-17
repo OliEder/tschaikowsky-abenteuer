@@ -370,7 +370,7 @@ const altesKlavier = page => page.evaluate(() => {
 /* einen Gegenstand in die Hand nehmen (wählen): seit A17 öffnet ein Tipp in der Leiste die Ansicht, dort „In die Hand nehmen“ */
 /* Tasche und Hand (A20, K23): Tasche öffnen, einen Gegenstand ansehen, in die Hand nehmen; Inhalt laut Zustand */
 async function tascheAuf(page) { await page.locator('#tasche').click(); await page.locator('.ov2.tasche').waitFor(); }
-async function ansehenG(page, g) { await tascheAuf(page); await page.locator(`.ov2.tasche .ding[data-g="${g}"]`).click(); await page.locator('.ov2.ansicht').waitFor(); }
+async function ansehenG(page, g) { await tascheAuf(page); await page.locator(`.ov2.tasche .ding[data-g="${g}"]`).click(); await page.locator('.ov2.ansicht').waitFor(); await page.waitForTimeout(450); /* Doppelklick-Schutz: die Knöpfe der Ansicht liegen nah am Tipp auf den Gegenstand */ }
 const inTasche = (page, g) => page.evaluate(g => W.z.tasche.includes(g), g);
 async function nimm(page, g) {
   if (await page.evaluate(g => W.z.hand === g, g)) return;
@@ -850,7 +850,7 @@ test.describe('Notizbuch', () => {
     await neuesSpiel(page);
     await nbk(page).click();
     for (let i = 0; i < 7; i++) { await page.keyboard.press('Tab'); expect(await imNotizbuch(page)).toBe(true); }
-    await page.locator('.ov2.notizbuch .q').click();
+    await page.locator('.ov2.notizbuch .buchbild').click({ position: { x: 3, y: 3 } });
     await page.keyboard.press('Shift+Tab');
     expect(await imNotizbuch(page)).toBe(true);
     await page.keyboard.press('Tab');
@@ -909,7 +909,7 @@ test.describe('Notizbuch', () => {
     const zeile = await sagt(page).textContent();
     await nbk(page).click();
     await expect(page.locator('#pz')).toHaveAttribute('aria-label', 'Fortsetzen');
-    await page.locator('.ov2.notizbuch .q').click(); // der Fokus liegt jetzt auf body-nahem Bereich
+    await page.locator('.ov2.notizbuch .buchbild').click({ position: { x: 3, y: 3 } }); // der Fokus liegt jetzt auf body-nahem Bereich
     await page.keyboard.press('Space');
     await page.keyboard.press('Enter');
     await expect(sagt(page)).toHaveText(zeile); // kein Weiterschalten
@@ -1170,7 +1170,7 @@ test.describe('Gespräche', () => {
     await beginne(page);
     await page.locator('#nbbtn').click();
     await expect(page.locator('.ov2.notizbuch')).toBeVisible();
-    await page.locator('.ov2.notizbuch .q').click();
+    await page.locator('.ov2.notizbuch .buchbild').click({ position: { x: 3, y: 3 } });
     await page.keyboard.press('1');
     await page.keyboard.press('3');
     await expect(antw(page)).toHaveCount(await antwortZahl(page));
@@ -1499,7 +1499,7 @@ test.describe('Rätsel „Welches Stück passt?“', () => {
     await expect(inh).toBeVisible();
     for (const t of await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).melodien.map(m => m.titel))) expect(await imAbschnitt(page, `.mel > b:text-is("${t}")`), t).toBe(1);
     for (const k of ['1', '2', '3']) await page.keyboard.press(k);
-    await page.locator('.ov2.notizbuch .q').click();
+    await page.locator('.ov2.notizbuch .buchbild').click({ position: { x: 3, y: 3 } });
     for (const k of ['1', '2', '3', 'Enter']) await page.keyboard.press(k);
     expect(await aktuellerKlang(page)).toBe(klang0); // kein Klang aus dem Rätsel
     await expect(passt(page).locator('.opt.bad, .opt.ok')).toHaveCount(0);
@@ -2799,7 +2799,7 @@ test.describe('Proportionen, Tippstellen und Leerklicks (A13b)', () => {
     await page.locator('#tipps').click();
     await page.locator('#tipps').click();
     await page.locator('#nbbtn').click();
-    await page.locator('.ov2.notizbuch .q').click();
+    await page.locator('.ov2.notizbuch .buchbild').click({ position: { x: 3, y: 3 } });
     await page.mouse.click(5, 5);
     await page.keyboard.press('Escape');
     expect(await blase(page).count(), 'sofort, nicht erst nach dem Verschwinden von selbst').toBe(0);
@@ -3601,7 +3601,7 @@ test.describe('Stadtplan in der Leiste (A16b)', () => {
     expect(await plan(page).getAttribute('aria-pressed')).toBeNull();
     const b = await plan(page).boundingBox();
     expect(b.width).toBeGreaterThanOrEqual(44); expect(b.height).toBeGreaterThanOrEqual(44);
-    expect(await plan(page).evaluate(e => getComputedStyle(e).backgroundImage)).toContain('img/karte.jpg');
+    await expect(plan(page).locator('img.pz')).toHaveAttribute('src', 'img/gegenstaende/stadtplan.webp'); // das gezeichnete Bild des Stadtplans
     expect(await plan(page).locator('.plancap').evaluate(e => getComputedStyle(e).opacity)).toBe('0');
     let im = false;
     for (let i = 0; i < 20 && !im; i++) { await page.keyboard.press('Tab'); im = await page.evaluate(() => document.activeElement.dataset.g === 'karte'); }
@@ -4061,15 +4061,16 @@ test.describe('Gegenstände ansehen (A17b)', () => {
     await starte(page, ['karte', 'schluessel']);
     const { G } = await daten(page, 'schluessel');
     await ansehenG(page, 'schluessel');
-    await expect(ansicht(page).locator('.anzeichen')).toHaveText(G.e);
+    await expect(ansicht(page).locator('img.gz')).toHaveAttribute('alt', G.name); // jeder Gegenstand zeigt sein gezeichnetes Bild
     await ansicht(page).locator('[data-a="zu"]').click();
     await expect(ansicht(page)).toHaveCount(0);
     await ansehenG(page, 'schluessel');
     await page.mouse.click(5, 300); // neben den Kasten
     await expect(ansicht(page)).toHaveCount(0);
     await nimm(page, 'schluessel');
-    await expect(page.locator('#handding')).toHaveText(G.e); // die Figur trägt den Schlüssel sichtbar
-    await expect(page.locator('#handding')).toHaveAttribute('visibility', 'visible');
+    await expect(page.locator('#handding')).toHaveText(G.e); // die Figur trägt den Schlüssel sichtbar, als gezeichnetes Bild
+    await expect(page.locator('#handbild')).toHaveAttribute('visibility', 'visible');
+    await expect(page.locator('#handding')).toHaveAttribute('visibility', 'hidden');
     await ansehenG(page, 'schluessel'); // in der Ansicht heißt es jetzt „Zurück in die Tasche“
     await expect(ansicht(page).locator('[data-a="nehmen"]')).toHaveCount(0);
     await ansicht(page).locator('[data-a="weglegen"]').click();
@@ -5480,6 +5481,7 @@ test.describe('Instrumente spielen (A23)', () => {
     await mitInstrumenten(page, 'markt', GEFUNDEN);
     const noten = await page.evaluate(() => KATALOG.melodien.walzer.noten);
     await page.locator('#nbbtn').click();
+    for (let i = 0; i < 20 && !(await page.locator('[data-spiel="floete"][data-mel="walzer"]').count()); i++) await page.locator('#nbvor').click(); // das Buch blättert bis zum Walzer
     await page.locator('[data-spiel="floete"][data-mel="walzer"]').click();
     const f = page.locator('.ov2.spielen');
     await f.locator('[data-m="frei"]').click();
@@ -5499,6 +5501,7 @@ test.describe('Instrumente spielen (A23)', () => {
     await page.setViewportSize({ width: 750, height: 342 });
     await page.locator('.ov2.spielen [data-a="zu"]').click();
     await page.locator('#nbbtn').click();
+    for (let i = 0; i < 20 && !(await page.locator('[data-spiel="floete"][data-mel="walzer"]').count()); i++) await page.locator('#nbvor').click(); // das Buch blättert bis zum Walzer
     await page.locator('[data-spiel="floete"][data-mel="walzer"]').click();
     await page.locator('.ov2.spielen [data-m="frei"]').click();
     const m = await page.evaluate(() => [...document.querySelectorAll('.ov2.spielen button:not([hidden])')].filter(b => b.offsetParent).map(b => { const r = b.getBoundingClientRect(); return { u: r.bottom, h: Math.min(r.width, r.height) }; }));

@@ -223,6 +223,32 @@ function reiterWeiter(ids,aktuell,taste){
     case 'End':return ids[n-1];
     default:return null}}
 
+/* ---------- Bilder der Gegenstände, Raster der Tasche, Seiten des Notizbuchs (rein, in Node testbar) ---------- */
+/* Bild eines Gegenstands: ein eigenes Feld bild gilt; sonst das Bild des Instruments aus dem Katalog (GEGENSTAENDE[id].instrument → KATALOG.instrumente[…].bild);
+   sonst null (der Gegenstand zeigt dann sein Zeichen auf einer Münze). alt ist der Name des Gegenstands. */
+function gegenstandBild(G,KAT,id){
+  const g=G&&Object.prototype.hasOwnProperty.call(G,id)?G[id]:null;if(!g)return null;
+  if(typeof g.bild==='string'&&g.bild)return{src:g.bild,alt:g.name||id};
+  const k=g.instrument&&KAT&&KAT.instrumente&&Object.prototype.hasOwnProperty.call(KAT.instrumente,g.instrument)?KAT.instrumente[g.instrument]:null;
+  return k&&typeof k.bild==='string'&&k.bild?{src:k.bild,alt:g.name||k.name||id}:null}
+/* Raster der Tasche für n Gegenstände auf einer Fläche von b mal h Pixeln: Spalten, Zeilen und Kantenlänge einer Zelle (höchstens max). Wird die Zelle kleiner
+   als min, wird nicht weiter verkleinert, sondern in der Fläche gerollt (scrollt). */
+function taschenRaster(n,b,h,opt){
+  const min=(opt&&opt.min)||92,max=(opt&&opt.max)||150;
+  if(!(n>0)||!(b>0)||!(h>0))return{spalten:1,zeilen:0,zelle:max,scrollt:false};
+  let best=null;
+  for(let c=1;c<=n;c++){const z=Math.ceil(n/c),k=Math.min(b/c,h/z,max);if(!best||k>=best.zelle-1e-9)best={spalten:c,zeilen:z,zelle:k}} // bei Gleichstand mehr Spalten
+  if(best.zelle>=min)return{...best,zelle:Math.floor(best.zelle),scrollt:false};
+  const c=Math.max(1,Math.min(n,Math.floor(b/min)));
+  return{spalten:c,zeilen:Math.ceil(n/c),zelle:Math.floor(Math.min(max,b/c)),scrollt:Math.ceil(n/c)*Math.min(max,b/c)>h+1}}
+/* Einträge auf Seiten verteilen: Ein Eintrag kommt auf die Seite, solange passt(teile,erste) „ja“ sagt (erste: es ist noch keine Seite voll). Ein Eintrag,
+   der allein nicht passt, bekommt eine eigene Seite; ohne Einträge gibt es eine leere Seite. */
+function seitenAufteilen(eintraege,passt){
+  if(!eintraege.length)return[[]];
+  const out=[];let teile=[];
+  for(const x of eintraege){if(teile.length&&!passt([...teile,x],out.length===0)){out.push(teile);teile=[]}teile.push(x)}
+  out.push(teile);return out}
+
 /* ---------- Darstellung ---------- */
 const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',gespraech:'💬',hoeren:'🎵',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
 const SPIELER={
@@ -268,7 +294,7 @@ function startWelt(){
      Stände, die schon Flaggen eines späteren Akts tragen. Mit ?akt=n an der Adresse (nie auf github.io) gilt Akt n als freigegeben. */
   WELT.freigabe(z,typeof AKTE!=='undefined'?AKTE:[]);{const e=entwicklungsAkt();if(e>z.frei)z.frei=e}
   W={z,busy:false,sel:null,zuletzt:null,zurueck:null,buehne:null,fort:new Set(),pipSzene:false,gespraech:null,nbDa:!!z.flaggen.nb_da};passtReihe.clear();passtAb();
-  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Leiste"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen">📒</button><div id="zettelplatz"></div><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
+  setHTML(app(),`<div class="play welt" data-mode="task">${hud('')}<div class="world"><div id="stage"></div><div id="cast" aria-hidden="true"></div><div id="inv" role="group" aria-label="Leiste"></div><button class="pipbtn" id="pip" aria-label="Pip um einen Tipp bitten"><img src="img/fig/pip.webp" alt=""></button><button class="nbbtn" id="nbbtn" aria-label="Notizbuch öffnen"><img src="img/ui/notizbuch-icon.webp" alt=""></button><div id="zettelplatz"></div><div id="notizen" role="status" aria-live="polite" aria-atomic="true"></div><div id="leer" role="status" aria-live="polite" aria-atomic="true"></div><div id="p" aria-live="polite"></div></div></div>`);
   hudWire();tippstellenSchalter();sprecherBeobachten();fassungZeigen();tastStop();later(tastHinweis,600);$('#pip').onclick=pipFragt;$('#nbbtn').onclick=()=>{const t=W.nbSeite;W.nbSeite=null;notizbuch(t||undefined)};knoepfe();
   if(gueltigerSpieler(W.z.spieler)){zeigeRaum();betrete()}
   else waehleSpieler(()=>{zeigeRaum();if(!betrete())fokus()})}
@@ -479,7 +505,7 @@ function zeigeRaum(){
   leerWeg();
   $('.hud b').textContent='🧭 '+r.titel;
   $('.world').style.setProperty('--raumbild',`url(${bild})`); // nur weichgezeichnet hinter der Szene (welt.css), nie als zweites scharfes Bild (Safari kennt backdrop-filter nicht überall)
-  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image class="raumbild" href="${esc(bild)}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="piptipp" class="sp pipfig" tabindex="0" role="button" aria-label="Pip um Hilfe bitten" display="none"><rect class="treffer"/></g><g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/><text id="handding" x="4.6" y="-7" font-size="4.6" text-anchor="middle" visibility="hidden" aria-hidden="true"></text></g></g><text id="nahcap" class="nahcap" text-anchor="middle" aria-hidden="true"></text></svg>`);
+  setHTML($('#stage'),`<svg id="sc" viewBox="0 0 160 100" role="group" aria-label="${esc(r.titel)}"><defs><radialGradient id="schattenverlauf"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><image class="raumbild" href="${esc(bild)}" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${r.snow?flakes(r.snow):''}<g id="piptipp" class="sp pipfig" tabindex="0" role="button" aria-label="Pip um Hilfe bitten" display="none"><rect class="treffer"/></g><g id="flaechen" aria-hidden="true"></g><g id="spl"></g><g id="fx"></g><g id="held" transform="${heldTransform(z.pos[0],z.pos[1])}"><ellipse class="schatten" rx="4.6" ry="1"/><g id="heldk"><ellipse class="schatten" cx="-11" rx="3" ry=".7"/><image id="heldpip" href="img/fig/pip.webp" x="-14" y="-10" width="6.1" height="10"/><image href="${heldBild()}" x="-6" y="-20" width="12" height="20"/><circle id="handmuenze" class="muenze-svg" cx="4.6" cy="-8.4" r="2.9" visibility="hidden"/><use id="handbild" href="#handbilddef" x="1.8" y="-11.6" visibility="hidden" aria-hidden="true"/><text id="handding" x="4.6" y="-7" font-size="4.6" text-anchor="middle" visibility="hidden" aria-hidden="true"></text></g></g><text id="nahcap" class="nahcap" text-anchor="middle" aria-hidden="true"></text><defs><image id="handbilddef" width="5.6" height="5.6" preserveAspectRatio="xMidYMid meet"/></defs></svg>`);
   const sc=$('#sc');
   szeneAusrichten();
   /* Ein Tipp in die Fläche eines Orts löst ihn aus (die Figur läuft zur Stelle des Tipps auf ihrem Weg); andere Orte liegen darüber und gehen vor */
@@ -869,6 +895,14 @@ if(typeof window!=='undefined')addEventListener('resize',()=>{clearTimeout(groes
 /* Der Stadtplan in der Leiste ist ein Knopf „Stadtplan öffnen“ (A16): nicht wählbar und nicht kombinierbar (er steht in keiner KOMBI). */
 const PLAN='karte';
 const istPlan=g=>g===PLAN&&!KOMBI.some(k=>k.a===g||k.b===g);
+/* ---------- Gegenstandsbilder (Anzeige) ----------
+   Das gezeichnete Bild eines Gegenstands (Instrument aus dem Katalog oder eigenes Feld bild, gegenstandBild) mit Alternativtext; ohne Bild sein Zeichen auf
+   einer Münze (Papierschild), damit es neben den gezeichneten Bildern nicht fremd wirkt. klasse: Größe und Ort (hz Hand, dz Tasche, gz Ansicht). */
+function dingZeichen(id,klasse,mitAlt){
+  const g=GEGENSTAENDE[id]||{},b=gegenstandBild(GEGENSTAENDE,KATALOG,id);
+  return b?`<img class="gbild ${klasse}" src="${esc(b.src)}" alt="${mitAlt?esc(b.alt):''}"${mitAlt?'':' aria-hidden="true"'}>`:`<span class="muenze ${klasse}" aria-hidden="true">${g.e||'❔'}</span>`}
+
+/* ---------- Leiste ---------- */
 /* Leiste (A20, K23): der Stadtplan als eigener Knopf, die Tasche (Symbol und Zahl, wackelt kurz, wenn etwas hineinkommt) und die Hand (leer oder der
    Gegenstand darin). Tipp auf die Tasche öffnet ihr Fenster, Tipp auf die volle Hand steckt den Gegenstand zurück, auf die leere öffnet die Tasche. */
 function zeichneLeiste(){
@@ -876,8 +910,8 @@ function zeichneLeiste(){
   const t=WELT.taschenInhalt(W.z,GEGENSTAENDE,KOMBI,KATALOG),hand=W.z.hand,hg=hand&&GEGENSTAENDE[hand]||null;
   const neu=W.taschenZahl!=null&&t.anzahl>W.taschenZahl;W.taschenZahl=t.anzahl;
   const zeig=t.anzahl>0||!!hand||!!W.z.flaggen.pip_da;
-  const plan=W.z.tasche.includes(PLAN)&&GEGENSTAENDE[PLAN]?`<button class="slot plan" data-g="${esc(PLAN)}" aria-label="Stadtplan öffnen"><span class="pe" aria-hidden="true">${GEGENSTAENDE[PLAN].e}</span><span class="plancap" aria-hidden="true">Stadtplan</span></button>`:'';
-  setHTML($('#inv'),plan+(zeig?`<button class="slot tasche${neu?' neu':''}" id="tasche" aria-label="Tasche, ${t.anzahl} ${t.anzahl===1?'Gegenstand':'Gegenstände'}"><span aria-hidden="true">🎒</span><span class="zahl" aria-hidden="true">${t.anzahl}</span></button><button class="slot hand${hand?' voll':''}" id="hand" aria-label="${hand?'In der Hand: '+esc(hg?hg.name:hand):'Hand: leer'}"><span aria-hidden="true">${hand?(hg&&hg.e)||'❔':'✋'}</span></button>`:''));
+  const plan=W.z.tasche.includes(PLAN)&&GEGENSTAENDE[PLAN]?`<button class="slot plan" data-g="${esc(PLAN)}" aria-label="Stadtplan öffnen">${dingZeichen(PLAN,"pz")}<span class="plancap" aria-hidden="true">Stadtplan</span></button>`:'';
+  setHTML($('#inv'),plan+(zeig?`<button class="slot tasche${neu?' neu':''}" id="tasche" aria-label="Tasche, ${t.anzahl} ${t.anzahl===1?'Gegenstand':'Gegenstände'}"><img src="img/ui/tasche-icon.webp" alt=""><span class="zahl" aria-hidden="true">${t.anzahl}</span></button><button class="slot hand${hand?' voll':''}" id="hand" aria-label="${hand?'In der Hand: '+esc(hg?hg.name:hand):'Hand: leer'}">${hand?dingZeichen(hand,'hz'):'<span aria-hidden="true">✋</span>'}</button>`:''));
   const pb=$('#inv .slot.plan');if(pb)pb.onclick=()=>stadtplan(pb);
   const tb=$('#tasche');if(tb)tb.onclick=()=>taschenFenster();
   const hb=$('#hand');if(hb)hb.onclick=()=>handTipp();
@@ -886,18 +920,34 @@ function zeichneLeiste(){
   handZeigen();
   szeneAusrichten()}
 /* Die Spielfigur trägt den Gegenstand der Hand sichtbar (kleines Zeichen an der Hand, wächst mit dem Maßstab, weil es im Kind steckt) */
-function handZeigen(){const t=$('#handding');if(!t)return;const g=W.z.hand,e=g&&GEGENSTAENDE[g]?GEGENSTAENDE[g].e:'';t.textContent=e||'';t.setAttribute('visibility',e?'visible':'hidden')}
+function handZeigen(){
+  const t=$('#handding');if(!t)return;
+  const g=W.z.hand,e=g&&GEGENSTAENDE[g]?GEGENSTAENDE[g].e:'',b=g?gegenstandBild(GEGENSTAENDE,KATALOG,g):null,bi=$('#handbild'),bd=$('#handbilddef'),mu=$('#handmuenze');
+  t.textContent=e||'';
+  if(bi){if(b&&bd)bd.setAttribute('href',b.src);bi.setAttribute('visibility',b?'visible':'hidden')}
+  if(mu)mu.setAttribute('visibility',e&&!b?'visible':'hidden');
+  t.setAttribute('visibility',e&&!b?'visible':'hidden')}
 function taschWackeln(){const b=$('#tasche');if(!b)return;b.classList.remove('neu');void b.offsetWidth;b.classList.add('neu');later(()=>b.classList.remove('neu'),1200)}
 function handTipp(){
   if(!W||W.busy||$('.ov2')||$('.world.raetsel'))return;
   if(W.z.hand){WELT.zurueck(W.z);speichere();zeichneLeiste();const b=$('#hand');if(b)b.focus();return}
   taschenFenster()}
-/* Fenster der Tasche: die Gegenstände groß nebeneinander; ein Tipp öffnet die Ansicht des Gegenstands mit seinen Aktionen (taschenInhalt) */
+/* ---------- Tasche ----------
+   Fenster der Tasche: die offene Tasche von oben (img/ui/tasche-innen.jpg), die Gegenstände liegen auf der grünen Fläche. Das Raster passt sich der Zahl an
+   (taschenRaster, gemessen an der Fläche); bei sehr vielen Gegenständen rollt die Fläche. Ein Tipp öffnet die Ansicht des Gegenstands mit seinen Aktionen (taschenInhalt). */
 function taschenFenster(){
   if(!W||W.busy||$('.ov2'))return;
   const t=WELT.taschenInhalt(W.z,GEGENSTAENDE,KOMBI,KATALOG);
-  const f=fenster('tasche','Tasche',()=>{if(!W.naechsteAnsicht){const b=$('#tasche');if(b)b.focus()}});
-  setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="tasche-titel">🎒 Tasche</div><button class="btn sm alt" data-a="zu">✕ Schließen</button></div>${t.gegenstaende.length?`<div class="taschen" role="list">${t.gegenstaende.map(x=>`<button class="ding${x.inHand?' inhand':''}" role="listitem" data-g="${esc(x.id)}" aria-label="${esc(x.name)}${x.inHand?' (in der Hand)':''}">${x.bild?`<img src="${esc(x.bild)}" alt="">`:`<span class="dzeichen" aria-hidden="true">${x.e||'❔'}</span>`}<span class="dname">${esc(x.name)}</span>${x.inHand?'<span class="dhand" aria-hidden="true">✋</span>':''}</button>`).join('')}</div>`:'<p class="note">Die Tasche ist leer.</p>'}</div>`);
+  const f=fenster('tasche','Tasche',()=>{removeEventListener('resize',passe);if(!W.naechsteAnsicht){const b=$('#tasche');if(b)b.focus()}});
+  const ding=x=>`<button class="ding${x.inHand?' inhand':''}" role="listitem" data-g="${esc(x.id)}" aria-label="${esc(x.name)}${x.inHand?' (in der Hand)':''}">${dingZeichen(x.id,'dz',true)}<span class="dname">${esc(x.name)}</span>${x.inHand?'<span class="dhand" aria-hidden="true">✋</span>':''}</button>`;
+  setHTML(f.ov,`<div class="mbox tbox"><div class="kopf"><div class="q" id="tasche-titel"><img class="tkopf" src="img/ui/tasche.webp" alt=""> Tasche</div><button class="btn sm alt stempel" data-a="zu">✕ Schließen</button></div><div class="taschenbild"><div class="taschen">${t.gegenstaende.length?`<div class="traster" role="list" aria-label="Gegenstände in der Tasche">${t.gegenstaende.map(ding).join('')}</div>`:'<p class="leertasche">Die Tasche ist leer.</p>'}</div></div></div>`);
+  /* Raster nach Maß: Spalten und Zellgröße aus der Fläche (CSS-Variablen), neu beim Drehen */
+  function passe(){
+    if(!f.ov.isConnected)return removeEventListener('resize',passe);
+    const fl=f.ov.querySelector('.taschen'),r=f.ov.querySelector('.traster');if(!fl||!r)return;
+    const R=taschenRaster(t.gegenstaende.length,fl.clientWidth-8,fl.clientHeight-8,{min:92,max:220});
+    r.style.setProperty('--sp',R.spalten);r.style.setProperty('--zelle',R.zelle+'px')}
+  addEventListener('resize',passe);passe();
   f.ov.querySelector('[data-a="zu"]').onclick=()=>f.zu();
   f.ov.querySelectorAll('.ding').forEach(b=>b.onclick=()=>{W.naechsteAnsicht=true;f.zu();W.naechsteAnsicht=false;ansehen(b.dataset.g)});
   (f.ov.querySelector('.ding')||f.ov.querySelector('[data-a="zu"]')).focus()}
@@ -936,6 +986,10 @@ function fenster(klasse,label,beiZu,opt){
   document.body.appendChild(ov);
   wache=setInterval(()=>{if(g!==gen||!ov.isConnected)zu()},250);
   return{ov,zu,offen:()=>offen}}
+/* Bild in der Ansicht „Gegenstand ansehen“: das gezeichnete Bild (mit Alternativtext) oder das Zeichen auf einer großen Münze */
+function ansichtBild(g,a){
+  const b=gegenstandBild(GEGENSTAENDE,KATALOG,g);
+  return b?`<img class="gbild gz" src="${esc(b.src)}" alt="${esc(a.name)}">`:`<div class="anzeichen muenze gz" aria-hidden="true">${a.e}</div>`}
 function ansehen(g){
   const a=WELT.gegenstand(W.z,GEGENSTAENDE,KOMBI,KATALOG,g);if(!a)return;
   const t=WELT.taschenInhalt(W.z,GEGENSTAENDE,KOMBI,KATALOG),eintrag=t.gegenstaende.find(x=>x.id===g),akt=eintrag?eintrag.aktionen:[];
@@ -945,7 +999,7 @@ function ansehen(g){
   const zs=hat('zusammensetzen'),su=hat('summen');
   const knoepfe=[zs?'<button class="btn gold haupt" data-a="legen">🧩 Zusammensetzen</button>':'',su?'<button class="btn sm gold" data-a="summen">🎶 Ich summe es</button>':'',
     hat('hand')?'<button class="btn sm alt" data-a="nehmen">✋ In die Hand nehmen</button>':'',hat('zurueck')?'<button class="btn sm alt" data-a="weglegen">↩ Zurück in die Tasche</button>':'','<button class="btn sm alt" data-a="zu">✕ Schließen</button>'].join('');
-  setHTML(f.ov,`<div class="mbox"><div class="q" id="ansicht-titel">${esc(a.name)}</div><div class="anbild">${a.noten?notenbildVon(a.noten):a.schau&&a.schau.bild?`<img class="schaubild" src="${esc(a.schau.bild)}" alt="${esc(a.name)}: ${esc(a.schau.alt||'das Bild des Gegenstands')}">`:`<div class="anzeichen" aria-hidden="true">${a.e}</div>`}</div>${a.noten&&(a.noten.riss.links||a.noten.riss.rechts)?'<p class="note anhinweis">Die gezackte Kante ist die Risskante.</p>':''}<div class="ansaetze">${(a.lines||[]).map(l=>{const[w,x]=split(l);return bubble(w,x)}).join('')}</div><div class="row2 anknoepfe">${knoepfe}</div></div>`);
+  setHTML(f.ov,`<div class="mbox"><div class="q" id="ansicht-titel">${esc(a.name)}</div><div class="anbild">${a.noten?notenbildVon(a.noten):a.schau&&a.schau.bild?`<img class="schaubild" src="${esc(a.schau.bild)}" alt="${esc(a.name)}: ${esc(a.schau.alt||'das Bild des Gegenstands')}">`:ansichtBild(g,a)}</div>${a.noten&&(a.noten.riss.links||a.noten.riss.rechts)?'<p class="note anhinweis">Die gezackte Kante ist die Risskante.</p>':''}<div class="ansaetze">${(a.lines||[]).map(l=>{const[w,x]=split(l);return bubble(w,x)}).join('')}</div><div class="row2 anknoepfe">${knoepfe}</div></div>`);
   f.ov.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
     const was=b.dataset.a;
     if(was==='summen'){melodieKlang(su.melodie,'summen',b);return mitlesen(f.ov.querySelector('.anbild svg.noten'),klangQuellen(KATALOG.melodien[su.melodie],'summen')[0])}
@@ -1420,7 +1474,9 @@ function summenZeigen(wurzel){
   wurzel.querySelectorAll('[data-summen]').forEach(sp=>{
     const c=sp.dataset.summen;
     summenPruefung(c).then(da=>{if(!sp.isConnected||sp.querySelector('[data-clip]'))return;setHTML(sp,da?clipBtn(esc(c),'🎶 Ich summe es'):'')})})}
-/* Notizbuch: Fenster über dem Spiel mit den Reitern Melodien, Gelernt, Fragen. Immer erreichbar, auch im Rätsel und im Gespräch.
+/* ---------- Notizbuch ----------
+   Aufgeschlagenes Buch (img/ui/notizbuch-offen.jpg): Der Inhalt steht auf den beiden Seiten (querformat) oder auf einer (hochkant), die Reiter sind Lesezeichen
+   am Buchrand, vor und zurück blättert. Fenster über dem Spiel mit den Reitern Melodien, Gelernt, Fragen. Immer erreichbar, auch im Rätsel und im Gespräch.
    Die Seite dahinter ist gesperrt (inert), ein laufendes Gespräch wird angehalten, Escape schließt (und geht nie an die Seite weiter),
    die Pfeiltasten wechseln die Reiter, Tab läuft im Kreis. Wird das Spiel verlassen, räumt ein Wächter das Fenster weg. */
 function notizbuch(tab='melodien'){
@@ -1461,9 +1517,9 @@ function notizbuch(tab='melodien'){
     const passt=html=>{if(!messer)return true;setHTML(messer,html);return messer.scrollHeight<=messer.clientHeight+1};
     for(const id of IDS){const e=eintraege[id]();
       if(!e.length){out.push({id,html:seite(id,true,[])+`<p class="note">${LEER[id]}</p>`});continue}
-      let teile=[],erste=true;
-      for(const x of e){if(teile.length&&!passt(seite(id,erste,[...teile,x]))){out.push({id,html:seite(id,erste,teile)});teile=[];erste=false}teile.push(x)}
-      out.push({id,html:seite(id,erste,teile)})}
+      const kopfAllein=!passt(seite(id,true,[e[0]])); // schon der erste Eintrag passt nicht unter die Überschrift: sie bekommt eine eigene Seite
+      if(kopfAllein)out.push({id,html:seite(id,true,[])});
+      seitenAufteilen(e,(teile,erste)=>passt(seite(id,erste&&!kopfAllein,teile))).forEach((teile,i)=>out.push({id,html:seite(id,i===0&&!kopfAllein,teile)}))}
     if(messer)setHTML(messer,'');
     return out};
   /* Ansichten: im Querformat eine Doppelseite (zwei Seiten desselben Abschnitts), im Hochformat eine Seite */
@@ -1491,7 +1547,7 @@ function notizbuch(tab='melodien'){
     A=ansichtenAus(SEITEN||seiten(null));pos=neuPos!=null?Math.max(0,Math.min(A.length-1,neuPos)):Math.max(0,A.findIndex(a=>a.id===n));
     const a=A[pos],akt=a.id;
     if(!ov.querySelector('.mbox.buch')){
-      setHTML(ov,`<div class="mbox buch"><div class="kopf"><div class="q">📒 Notizbuch</div><button class="btn sm alt" id="nbzu" aria-label="Notizbuch schließen">✕ Schließen</button></div><div class="reiter lesezeichen" role="tablist" aria-label="Teile des Notizbuchs">${REITER.map(([id,e,name])=>`<button class="btn sm lz alt" role="tab" id="nbt-${id}" aria-selected="false" aria-controls="nbp" data-t="${id}"><span aria-hidden="true">${e}</span> <span class="lzname">${name}</span>${nb[id]&&nb[id].length?' ('+nb[id].length+')':''}</button>`).join('')}</div><div class="nbinhalt seiten" role="tabpanel" id="nbp" tabindex="0"></div><div class="blaettern"><button class="btn sm alt" id="nbzur" aria-label="Seite zurück">◀</button><span class="seitenzahl" aria-live="polite"></span><button class="btn sm alt" id="nbvor" aria-label="Seite weiter">▶</button></div></div>`);
+      setHTML(ov,`<div class="mbox buch"><div class="kopf"><div class="q">Notizbuch</div><button class="btn sm alt stempel" id="nbzu" aria-label="Notizbuch schließen">✕ Schließen</button></div><div class="reiter lesezeichen" role="tablist" aria-label="Teile des Notizbuchs">${REITER.map(([id,e,name])=>`<button class="btn sm lz alt" role="tab" id="nbt-${id}" aria-selected="false" aria-controls="nbp" data-t="${id}"><span aria-hidden="true">${e}</span> <span class="lzname">${name}</span>${nb[id]&&nb[id].length?' ('+nb[id].length+')':''}</button>`).join('')}</div><div class="buchbild"><div class="nbinhalt seiten" role="tabpanel" id="nbp" tabindex="0"></div></div><div class="blaettern"><button class="btn sm alt" id="nbzur" aria-label="Seite zurück">◀</button><span class="seitenzahl" aria-live="polite"></span><button class="btn sm alt" id="nbvor" aria-label="Seite weiter">▶</button></div></div>`);
       ov.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>wechsle(b.dataset.t));
       ov.querySelector('#nbzu').onclick=zu;
       ov.querySelector('#nbzur').onclick=()=>blaettere(-1);
@@ -1500,8 +1556,9 @@ function notizbuch(tab='melodien'){
       p.onpointerdown=e=>{x0=e.target.closest('button')?null:e.clientX};
       p.onpointerup=e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50)blaettere(dx<0?1:-1)}}
     ov.querySelectorAll('[data-t]').forEach(b=>{const an=b.dataset.t===akt;b.setAttribute('aria-selected',String(an));b.classList.toggle('alt',!an)});
+    ov.querySelector('.buchbild').classList.toggle('einzeln',!doppel());
     const p=ov.querySelector('#nbp');
-    p.className=`nbinhalt seiten${a.seiten.length>1?' doppel':''}`;void p.offsetWidth;
+    p.className=`nbinhalt seiten${doppel()?' doppel':''}`;void p.offsetWidth;
     if(richtung&&!ruhig())p.classList.add(richtung>0?'vor':'zurueck');
     p.setAttribute('aria-labelledby','nbt-'+akt);
     setHTML(p,a.seiten.map(x=>`<div class="seite">${x.html}</div>`).join(''));
@@ -1908,11 +1965,14 @@ function zurFigurSchauen(figurLinks){
 
 /* abgelegt (K23): ein kurzer Flug des Zeichens von der Hand zum Ort (ohne bei reduzierter Bewegung) */
 function ablegen(g,o){
-  const fx=$('#fx'),e=GEGENSTAENDE[g]&&GEGENSTAENDE[g].e;if(!fx||!e||ruhig())return;
-  const z=W.z,h=skala(z.pos[1],raumMass()),x0=z.pos[0],y0=z.pos[1]-h*.45,t=document.createElementNS('http://www.w3.org/2000/svg','text');
-  t.setAttribute('class','flug');t.setAttribute('text-anchor','middle');t.setAttribute('font-size',String((h*.25).toFixed(2)));t.textContent=e;fx.appendChild(t);
+  const fx=$('#fx'),e=GEGENSTAENDE[g]&&GEGENSTAENDE[g].e,bd=gegenstandBild(GEGENSTAENDE,KATALOG,g);if(!fx||!e||ruhig())return;
+  const z=W.z,h=skala(z.pos[1],raumMass()),x0=z.pos[0],y0=z.pos[1]-h*.45,SVGNS='http://www.w3.org/2000/svg',t=document.createElementNS(SVGNS,bd?'image':'text'),gr=h*.25;
+  t.setAttribute('class','flug');
+  if(bd){t.setAttribute('href',bd.src);t.setAttribute('width',gr.toFixed(2));t.setAttribute('height',gr.toFixed(2));t.setAttribute('preserveAspectRatio','xMidYMid meet')}
+  else{t.setAttribute('text-anchor','middle');t.setAttribute('font-size',String(gr.toFixed(2)));t.textContent=e}
+  fx.appendChild(t);
   const t0=performance.now(),D=450,y1=o.y-(o.figur?figurHoehe(o,raumMass())/2:4);
-  const f=n=>{const k=Math.min(1,(n-t0)/D),x=x0+(o.x-x0)*k,y=y0+(y1-y0)*k-Math.sin(k*Math.PI)*6;t.setAttribute('x',x.toFixed(2));t.setAttribute('y',y.toFixed(2));if(k<1)requestAnimationFrame(f);else t.remove()};
+  const f=n=>{const k=Math.min(1,(n-t0)/D),x=x0+(o.x-x0)*k,y=y0+(y1-y0)*k-Math.sin(k*Math.PI)*6;t.setAttribute('x',(bd?x-gr/2:x).toFixed(2));t.setAttribute('y',(bd?y-gr/2:y).toFixed(2));if(k<1)requestAnimationFrame(f);else t.remove()};
   requestAnimationFrame(f)}
 
 function antwort(r,id,von){
@@ -2380,4 +2440,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
     const sp=e.target.closest&&e.target.closest('.spielerwahl [data-sp]');
     if(sp){document.querySelectorAll('.spielerwahl [data-sp]').forEach(b=>b.classList.toggle('vorgemerkt',b===sp));sp.focus()}}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=="undefined")module.exports={Plakat,ortFolgePx,PIP_FOLGE,taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren,buehnenDatei,zettelOrt,zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,buehnenLage,BUEHNE,abspannZeilen,abspannLaenge,abspannTempo,abspannDauer,tafelSvg,tafelBildLage};
+if(typeof module!=="undefined")module.exports={Plakat,ortFolgePx,PIP_FOLGE,taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,gegenstandBild,taschenRaster,seitenAufteilen,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren,buehnenDatei,zettelOrt,zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,buehnenLage,BUEHNE,abspannZeilen,abspannLaenge,abspannTempo,abspannDauer,tafelSvg,tafelBildLage};
