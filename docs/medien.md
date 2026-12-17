@@ -963,7 +963,7 @@ Ein Blatt mit zehn Gegenständen vor Magenta: Artlist `01a285a9-39a2-7765-a0cb-d
 | `img/gegenstaende/notenstueck-b.webp` | fast quadratisches Stück Notenpapier | `blatt2_b` bis `blatt8_b` |
 | `img/gegenstaende/notenstueck-c.webp` | schmaler Streifen Notenpapier | `blatt2_c` bis `blatt6_c` |
 | `img/gegenstaende/notenblatt.webp` | ganzes, aus Stücken zusammengesetztes Notenblatt mit feinen Rissen | `notenblatt`, `notenblatt2` bis `notenblatt8` |
-| `img/gegenstaende/schluessel.webp` | kleiner Messingschlüssel | `schluessel` |
+| `img/gegenstaende/schluessel.webp` | kleiner Messingschlüssel, liegend: Griff links, Bart rechts unten (auf Wunsch des Auftraggebers um 90 Grad gedreht und gespiegelt, 360×157) | `schluessel` |
 | `img/gegenstaende/stadtplan.webp` | gefalteter alter Stadtplan mit Fluss und Kanälen | `karte` |
 | `img/gegenstaende/frachtbrief.webp` | vergilbtes Formular mit rotem Stempel und Unterschrift, ohne lesbare Wörter | `frachtbrief` |
 | `img/gegenstaende/klangplaettchen.webp` | glänzendes Stahlplättchen mit zwei Löchern | `plaettchen` |
