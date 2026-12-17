@@ -4,11 +4,9 @@
    Läuft mit Chromium (Standard) und ebenso mit WebKit: npx playwright test tests/e2e/mobil.spec.js --browser=webkit
    (ein WebKit-Projekt in playwright.config.js ist ein Wunsch an die Integration). */
 const { test, expect } = require('@playwright/test');
-
-const ANFANG = { kennt_tsch: true, hat_karte: true, pip_da: true, nb_da: true, blatt_geklaut: true, kennt_ballett: true };
+const { ANFANG } = require('./hilfen/basis');
 const STAND = (raum, pos, flaggen = {}) => ({ auto: false, mute: true, welt: { raum, pos, tasche: ['karte'], flaggen: { ...ANFANG, ...flaggen }, erledigt: {}, blaetter: [], stufe: {}, spieler: 'maedchen' } });
 const GROESSEN = { 'iPhone SE hoch': [320, 568], 'iPhone 13 hoch': [390, 664], 'iPhone 13 quer': [750, 342], 'iPhone SE quer': [568, 320] };
-
 async function starte(page, [w, h], stand) {
   await page.setViewportSize({ width: w, height: h });
   await page.goto('/index.html');
@@ -41,7 +39,6 @@ const sprecher = page => page.evaluate(() => {
   return { castSichtbar, bild: a ? Math.round(a.getBoundingClientRect().width) : 0, spricht: [...document.querySelectorAll('#spl .spricht')].map(e => e.dataset.id), pip: !!document.querySelector('#heldpip.spricht') };
 });
 const figurBereit = page => page.waitForFunction(() => [...document.querySelectorAll('#p .av')].every(i => i.complete));
-
 /* Das Gesprächsfeld verdeckt weder das Kind noch die Figur, mit der es spricht (höchstens 15 %), in den Sätzen und bei den Antworten (A18) */
 async function pruefeVerdeckt(page, groesse) {
   const quer = groesse[0] > groesse[1];
@@ -69,6 +66,13 @@ async function pruefeVerdeckt(page, groesse) {
     for (const b of k) { expect(b.h).toBeGreaterThanOrEqual(44 - 0.5); expect(b.l).toBeGreaterThanOrEqual(0); expect(b.r).toBeLessThanOrEqual(groesse[0]); expect(b.t).toBeGreaterThanOrEqual(0); }
   }
 }
+/* Notenpult, Ansicht und Zusammensetzen (A17) auf dem Telefon: nichts verdeckt oder abgeschnitten, Ziele ab 44 px, Notenbild ganz im Bild */
+const allesImBild = (page, sel) => page.evaluate(([s, w, h]) => {
+  const r = e => e.getBoundingClientRect(), root = document.querySelector(s);
+  const knoepfe = [...root.querySelectorAll('button')].filter(b => b.offsetParent && getComputedStyle(b).visibility !== 'hidden');
+  return { knoepfe: knoepfe.map(b => ({ t: (b.getAttribute('aria-label') || b.textContent).slice(0, 24), ...JSON.parse(JSON.stringify(r(b))) })),
+    bilder: [...root.querySelectorAll('svg.noten')].map(x => JSON.parse(JSON.stringify(r(x)))), scrollDoc: document.documentElement.scrollHeight - innerHeight, w, h };
+}, [sel, page.viewportSize().width, page.viewportSize().height]);
 
 for (const [name, groesse] of Object.entries(GROESSEN)) {
   test(`${name}: wer spricht, ist einmal zu sehen: die Raumfigur leuchtet, im Feld das runde Bild, keine große Figur (auch während der Antworten)`, async ({ page }) => {
@@ -245,13 +249,6 @@ for (const [name, groesse] of Object.entries({ 'groß': [1100, 700], ...GROESSEN
   });
 }
 
-/* Notenpult, Ansicht und Zusammensetzen (A17) auf dem Telefon: nichts verdeckt oder abgeschnitten, Ziele ab 44 px, Notenbild ganz im Bild */
-const allesImBild = (page, sel) => page.evaluate(([s, w, h]) => {
-  const r = e => e.getBoundingClientRect(), root = document.querySelector(s);
-  const knoepfe = [...root.querySelectorAll('button')].filter(b => b.offsetParent && getComputedStyle(b).visibility !== 'hidden');
-  return { knoepfe: knoepfe.map(b => ({ t: (b.getAttribute('aria-label') || b.textContent).slice(0, 24), ...JSON.parse(JSON.stringify(r(b))) })),
-    bilder: [...root.querySelectorAll('svg.noten')].map(x => JSON.parse(JSON.stringify(r(x)))), scrollDoc: document.documentElement.scrollHeight - innerHeight, w, h };
-}, [sel, page.viewportSize().width, page.viewportSize().height]);
 for (const [name, groesse] of Object.entries({ 'iPhone 13 quer': [750, 342], 'iPhone 13 hoch': [390, 664], 'iPhone SE hoch': [320, 568] })) {
   test(`${name}: Notenpult, Ansicht und Zusammensetzen passen, Ziele mindestens 44 px`, async ({ page }) => {
     const fehler = []; page.on('pageerror', e => fehler.push(e.message));

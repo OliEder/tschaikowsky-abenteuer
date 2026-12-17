@@ -1,77 +1,16 @@
-/* Akt 3 im Browser: Durchspiel vom Ende von Akt 2 bis zum Ende von Akt 3, aus den Daten, nach dem Muster von akt2.spec.js.
-   Akt 3 ist seit 0.20.0-alpha in den Daten freigegeben (AKTE[2].freigegeben:true) und läuft ohne Zusatz an der Adresse; Akt 4 ist seit 0.21.0-alpha ebenfalls freigegeben (AKTE[3].freigegeben:true); die Sperre als Mechanismus prüfen die Unit-Tests mit einer Kopie der Akte.
-   Der Stand am Anfang ist ein echter Stand: einer der Zustände, die der Suchlauf vom Spielbeginn aus erreicht und an denen akt2_ende gesetzt ist (Tschaikowski
-   hat Akt 2 beendet, das Kind steht in seinem Arbeitszimmer). Der Test liest Räume, Orte, Rätsel und Wege aus RAEUME, KOMBI, KARTE und AKTE; er kennt keinen
-   Wortlaut. Er spielt wie ein Kind, das dem Lauf der Geschichte folgt, in der Reihenfolge der Räume von Akt 3. Bleibt etwas stehen, bricht er mit Raum, Ort und
-   dem Bild auf dem Schirm ab. Unterwegs: kein Seitenfehler, keine fehlgeschlagene Anfrage, jeder Ort im Bild und antippbar, Bedienelemente im Bild und
-   groß genug, Texte nicht abgeschnitten. Die Hilfen sind die Fassung aus akt2.spec.js (die Strangliste nennt nur Spec-Dateien, keine gemeinsame Datei). */
+/* Akt 4 im Browser: Durchspiel vom Ende von Akt 3 bis zum Spielende, aus den Daten, nach dem Muster von durchspiel-akt3.spec.js.
+   Akt 4 ist seit 0.21.0-alpha in den Daten freigegeben (AKTE[3].freigegeben:true) und läuft ohne Zusatz an der Adresse.
+   Der Stand am Anfang ist ein echter Stand: einer der Zustände, die der Suchlauf von Akt 3 am Ende erreicht (akt3_ende). Der Test liest Räume, Orte, Rätsel und
+   Wege aus den Daten; er kennt keinen Wortlaut. Bleibt etwas stehen, bricht er mit Raum, Ort und dem Bild auf dem Schirm ab. */
+/* Durchspiel von Akt 4 aus den Daten */
 const { test, expect } = require('@playwright/test');
-/* Vermisst die Bedienelemente in sel (das letzte Element dieser Art): zu klein, aus dem Bild, verdeckt, überlappt, Text abgeschnitten */
-const vermiss = (page, sel) => page.evaluate(sel => {
-  const ov = [...document.querySelectorAll(sel)].pop();
-  if (!ov) return [];
-  const B = [...ov.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')].filter(b => b.getBoundingClientRect().width > 0 && !b.closest('[aria-hidden="true"]'));
-  const k = B.map(b => { const r = b.getBoundingClientRect(); return { t: (b.getAttribute('aria-label') || b.textContent || b.id || b.tagName).trim().slice(0, 30), x: r.x, y: r.y, w: r.width, h: r.height }; });
-  const aus = [];
-  k.forEach((b, i) => {
-    if (b.w < 43.5 || b.h < 43.5) aus.push(`zu klein: ${b.t} ${Math.round(b.w)}×${Math.round(b.h)}`);
-    if (b.x < -1 || b.y < -1 || b.x + b.w > innerWidth + 1 || b.y + b.h > innerHeight + 1) return aus.push(`nicht im Bild: ${b.t} bei ${Math.round(b.x)},${Math.round(b.y)} ${Math.round(b.w)}×${Math.round(b.h)}`);
-    const e = document.elementFromPoint(b.x + b.w / 2, b.y + b.h / 2);
-    if (!(e && (e === B[i] || B[i].contains(e) || e.contains(B[i])))) aus.push(`verdeckt: ${b.t} von ${e ? (e.id || e.className || e.tagName) : '?'}`);
-    for (let j = i + 1; j < k.length; j++) { const c = k[j], dx = Math.min(b.x + b.w, c.x + c.w) - Math.max(b.x, c.x), dy = Math.min(b.y + b.h, c.y + c.h) - Math.max(b.y, c.y); if (dx > 2 && dy > 2 && !B[i].contains(B[j]) && !B[j].contains(B[i])) aus.push(`überlappt: ${b.t} / ${c.t}`); }
-  });
-  // abgeschnittene Texte: ein Element mit verstecktem Überlauf, dessen Inhalt größer ist als es selbst
-  for (const e of ov.querySelectorAll('*')) {
-    const cs = getComputedStyle(e), r = e.getBoundingClientRect();
-    if (!r.width || !r.height || cs.display === 'none' || cs.visibility === 'hidden') continue;
-    if (!(e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))) continue;
-    if ((cs.overflowX === 'hidden' && e.scrollWidth > e.clientWidth + 2) || (cs.overflowY === 'hidden' && e.scrollHeight > e.clientHeight + 2) || cs.textOverflow === 'ellipsis' && e.scrollWidth > e.clientWidth + 2) aus.push(`Text abgeschnitten: ${(e.id || e.className || e.tagName).toString().slice(0, 30)} "${e.textContent.trim().slice(0, 25)}"`);
-  }
-  return aus;
-}, sel);
-const PRUEFUNG = require('../../pruefung.js');
-const { RAEUME, KOMBI, KARTE, START, ZIEL, ZIEL_AKT3 } = require('../../raeume.js');
-
-const REIHE = ['ballettsaal', 'kaffeehaus_aussen', 'kaffeehaus', 'teestube', 'hafen', 'instrumentenbauer_aussen', 'instrumentenbauer', 'arbeitszimmer'];
-const AKT3_RAEUME = ['kaffeehaus_aussen', 'kaffeehaus', 'teestube', 'hafen', 'instrumentenbauer_aussen', 'instrumentenbauer'];
+const { fehlerSammeln, ohneNummer, ort, starte, titel, vermiss } = require('./hilfen/basis');
+const { AKTE, KARTE, KOMBI, RAEUME, standNachAkt3 } = require('./hilfen/akt4');
+const REIHE = ['orchestergraben', 'ballettsaal', 'probebuehne', 'kulissenlager', 'loge'];
+const AKT4_RAEUME = ['probebuehne', 'kulissenlager', 'loge'];
 /* Orte, deren Anker im Bild von einer Figur verdeckt ist: der Test löst sie dann mit der Tastatur aus und meldet jeden anderen verdeckten Ort als Fehler. */
-const BEKANNT_VERDECKT = [];
-
-let startCache = null;
-/* Ein echter Stand am Ende von Akt 2: Ziel von Akt 2 erreicht, akt2_ende gesetzt, das Kind im Arbeitszimmer (dort endet der Hauptlauf); unter den
-   passenden Zuständen der mit dem meisten Vorwissen (fest gewählt, nicht zufällig). */
-function standNachAkt2() {
-  if (startCache) return startCache;
-  const lauf = PRUEFUNG.loesbar(RAEUME, KOMBI, START, ZIEL, { karte: KARTE, max: 50000, alle: true, halt: z => !!z.flaggen.akt2_ende });
-  const da = lauf.alle.filter(z => z.flaggen.akt2_ende && z.raum === 'arbeitszimmer' && !z.flaggen.auftrag3);
-  if (!da.length) throw new Error('der Suchlauf kennt keinen Stand am Ende von Akt 2');
-  da.sort((a, b) => Object.keys(b.flaggen).length - Object.keys(a.flaggen).length || JSON.stringify(a).localeCompare(JSON.stringify(b)));
-  startCache = { ...da[0], spieler: 'maedchen' };
-  return startCache;
-}
-
-const ort = (page, id) => page.locator(`#sc [data-id="${id}"]`);
-const titel = page => page.locator('.hud b');
-const ohneNummer = t => t.replace(/^\d+\.\s*/, '');
-
-/* Fehler im Browser sammeln: Ausnahmen, Konsole, fehlende Dateien. Ausgenommen sind Summen-Töne (audio/mel) und Aufnahmen der Texte (audio/vo, erst wenn
-   ein Raum fertig ist; ohne sie wird gelesen). */
-function fehlerSammeln(page) {
-  const fehler = [];
-  page.on('pageerror', e => fehler.push('Ausnahme: ' + e.message));
-  page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) fehler.push('Konsole: ' + m.text()); });
-  page.on('response', r => { if (r.status() >= 400 && !/\/audio\/(mel|vo)\//.test(r.url())) fehler.push(r.status() + ' ' + r.url()); });
-  return fehler;
-}
-
-async function starte(page, stand, zusatz = '') {
-  await page.goto('/index.html' + zusatz);
-  await page.evaluate(w => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, tastenGezeigt: true, welt: w })); }, stand);
-  await page.reload();
-  await page.locator('#weltgo').click();
-  await page.locator('#sc').waitFor();
-}
-
+const BEKANNT_VERDECKT = ['ballettsaal.warja_ueben']; // Wunsch an kern: der Anker liegt unter der Figur kolja_bank (Karte: docs/arbeit/ansicht.md)
+const IST_PROG = id => /^prog\d+$/.test(id);
 /* Der Spieler: bedient das Spiel mit Maus ('maus'), Finger ('tipp') oder nur mit der Tastatur ('tastatur'). */
 function spieler(page, art) {
   const S = { log: [], verdeckt: [], befunde: [], gewaehlt: new Set(), versuche: new Map(), D: null };
@@ -121,7 +60,18 @@ function spieler(page, art) {
     const r = g.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     return !!e && g.contains(e) ? null : (e ? (e.id || (e.parentNode && (e.parentNode.id || e.parentNode.getAttribute('data-id'))) || e.tagName) : 'nichts') + ' bei ' + Math.round(r.x + r.width / 2) + ',' + Math.round(r.y + r.height / 2);
   }, id);
+  /* Die Stücke der Loge stehen auf dem Programmzettel: öffnen (Knopf oder Tab und Eingabe), zur Seite mit dem Stück blättern, „Anhören“ */
+  async function ueberZettel(id) {
+    const z = await zustand(), k = z.raum + '.' + id;
+    if (tastatur) { await tabZu(page.locator('#zettelbtn'), 'Programmzettel'); await page.keyboard.press('Enter'); }
+    else await druecke(page.locator('#zettelbtn'), 'Programmzettel');
+    await page.locator('.ov2.zettelseite').waitFor({ timeout: 4000 }).catch(() => abbruch('der Programmzettel öffnet sich nicht'));
+    for (let i = 0; i < 6 && !(await page.locator(`.ov2.zettelseite [data-hoer="${id}"]`).count()); i++) await druecke(page.locator('.ov2.zettelseite #zvor'), 'Seite weiter');
+    await druecke(page.locator(`.ov2.zettelseite [data-hoer="${id}"]`), 'Anhören ' + k);
+    await expect(page.locator('.ov2.zettelseite')).toHaveCount(0);
+  }
   async function tippeOrt(id) {
+    if (IST_PROG(id)) return ueberZettel(id);
     const z = await zustand(), k = z.raum + '.' + id;
     if (tastatur) { await tabZu(ort(page, id), 'Ort ' + k); return page.keyboard.press('Enter'); }
     const von = await ankerFrei(id);
@@ -203,8 +153,8 @@ function spieler(page, art) {
     S.log.push('dirigiert');
   }
   /* Zuordnen: je Paar die passende Antwort der Daten wählen, dann „Passt das so?“ */
-  async function ordneZu() {
-    const paare = await page.evaluate(() => { const o = RAEUME[W.z.raum].orte.find(o => o.raetsel && o.raetsel.zuordnen && WELT.sichtbar(W.z, o)); return o.raetsel.paare.map(p => [p.id, p.passt]); });
+  async function ordneZu(ortId) {
+    const paare = await page.evaluate(id => { const o = RAEUME[W.z.raum].orte.find(o => o.id === id && o.raetsel && o.raetsel.zuordnen); return o.raetsel.paare.map(p => [p.id, p.passt]); }, ortId);
     for (const [id, passt] of paare) { const s = page.locator('#zw-' + id); if (tastatur) await tabZu(s, 'Auswahl ' + id); await s.selectOption(passt); }
     await druecke(page.locator('#zpruef'), 'Passt das so?');
     await expect(page.locator('.ov2.zuordnen')).toHaveCount(0);
@@ -270,9 +220,15 @@ function spieler(page, art) {
       if (hat('reihe')) { await ordneKarten(o); continue; }
       if (hat('spielwahl')) { await druecke(page.locator('.ov2.spielwahl [data-a="nein"]'), 'Nein, danke'); continue; } // freiwillig: selbst Klavier spielen
       if (hat('spielen')) { await druecke(page.locator('.ov2.spielen [data-a="zu"]'), 'Schließen'); continue; }
+      if (hat('spielende')) { // Spielende: Tafel „Ende“, ein Tastendruck, Abspann, Überspringen
+        if (await page.locator('.et').count()) { S.log.push('tafel'); await page.waitForTimeout(1200); await page.keyboard.press('Space'); await expect(page.locator('.ov2.spielende .ab')).toHaveCount(1); }
+        else { S.log.push('abspann'); await page.waitForTimeout(700); await druecke(page.locator('#abskip'), 'Überspringen'); await expect(page.locator('.ov2.spielende')).toHaveCount(0); }
+        continue;
+      }
+      if (hat('aktende') && hat('schluss')) { S.log.push('aktende:4'); await druecke(page.locator('.ov2.aktende #aeweiter'), 'Weiter spielen'); await expect(page.locator('.ov2.aktende')).toHaveCount(0); continue; }
       if (hat('aktende')) { S.log.push('aktende:' + (await page.locator('#aktende-titel').textContent()).replace(/\D+(\d+).*/, '$1')); await druecke(page.locator('.ov2.aktende #aeweiter'), 'Weiter spielen'); await expect(page.locator('.ov2.aktende')).toHaveCount(0); continue; }
       if (hat('dirigieren')) { await dirigiere(); continue; }
-      if (hat('zuordnen')) { await ordneZu(); continue; }
+      if (hat('zuordnen')) { await ordneZu(o.id); continue; }
       if (hat('karte')) { await page.keyboard.press('Escape'); continue; }
       if (s.fenster.length) await abbruch('unbekanntes Fenster ' + s.fenster.join(','));
       if (s.raetsel) {
@@ -331,6 +287,7 @@ function spieler(page, art) {
     for (const s of raumWeg((await zustand()).raum, ziel)) {
       const z = await zustand();
       if (s.mit && z.tasche.includes(s.mit) && z.hand !== s.mit) await nimm(s.mit);
+      if (!s.station && !(await ort(page, s.ort).count())) return false; // die Tür ist noch nicht zu sehen (zur_loge erst mit loge_frei)
       if (s.station) {
         if (tastatur) await page.keyboard.press('m'); else await tippeOrt(s.ort); // M öffnet den Stadtplan draußen
         await page.locator('.ov2.karte').waitFor({ timeout: 5000 }).catch(() => abbruch('der Stadtplan öffnet sich nicht in ' + z.raum));
@@ -408,7 +365,7 @@ function spieler(page, art) {
       const x = L[0], k = x.raum + '.' + x.id, vor = await abdruck();
       if (!(await geheNach(x.raum))) { zu.add(k); if (L.length === 1) await abbruch('kein Durchkommen zu ' + k); continue; }
       if (alles && !besucht.has(x.raum)) { besucht.add(x.raum); await erkunde(); }
-      else if (await ort(page, x.id).count()) { await tippeUndSpiele(S.D.R[x.raum].orte.find(o => o.id === x.id)); await kombiniere(); }
+      else if ((await ort(page, x.id).count()) || (IST_PROG(x.id) && (await page.locator('#zettelbtn').count()))) { await tippeUndSpiele(S.D.R[x.raum].orte.find(o => o.id === x.id)); await kombiniere(); }
       const nach = await abdruck();
       if (nach === vor) S.versuche.set(k, (S.versuche.get(k) || 0) + 1); else { S.versuche.clear(); zu.clear(); }
     }
@@ -416,85 +373,57 @@ function spieler(page, art) {
   }
   return Object.assign(S, { zustand, schirm, tippeOrt, spieleAus, geheNach, erkunde, spieleBis, lohnend, kombiniere, druecke, tabZu, abbruch });
 }
-
-/* Der ganze Akt: Anfangsszene im Arbeitszimmer, dann spielen bis zum Ende von Akt 3 (Aktende), dann die Prüfungen */
+/* Der ganze Akt: vom Ende von Akt 3 bis zum Spielende, dann die Prüfungen */
 async function durchspiel(page, art, opt = {}) {
-  const fehler = fehlerSammeln(page), stand = standNachAkt2();
+  const fehler = fehlerSammeln(page), stand = standNachAkt3();
   await starte(page, stand);
   const S = spieler(page, art);
   S.D = await page.evaluate(() => JSON.parse(JSON.stringify({ R: RAEUME, K: KOMBI, KARTE })));
   for (const r of REIHE) expect(S.D.R[r], 'Raum ' + r).toBeTruthy();
   await S.spieleAus({ id: 'start' });
-  expect(await page.evaluate(() => aktFrei(3)), 'Akt 3 ist ohne Zusatz freigegeben').toBe(true);
-  const fertig = () => page.evaluate(() => { const a = AKTE.find(a => a.akt === 3); return a.ziel(W.z) && !!W.z.flaggen.akt3_ende && !W.busy && !document.querySelector('.ov2'); });
+  expect(await page.evaluate(() => aktFrei(4)), 'Akt 4 ist ohne Zusatz freigegeben').toBe(true);
+  const fertig = () => page.evaluate(() => { const a = AKTE.find(a => a.akt === 4); return a.ziel(W.z) && !!W.z.flaggen.spiel_ende && !W.busy && !document.querySelector('.ov2'); });
   if (opt.alles) { await S.geheNach(REIHE[0]); await S.erkunde(); }
   await S.spieleBis(fertig, opt);
   await S.spieleAus({ id: 'ende' });
-
   const L = S.log.join(' '), z = await page.evaluate(() => JSON.parse(JSON.stringify(W.z)));
-  expect(await page.evaluate(() => AKTE.find(a => a.akt === 3).ziel(W.z)), L).toBe(true);
-  expect(S.log, 'Abschluss von Akt 3').toContain('aktende:3');
-  const pflicht = AKT3_RAEUME.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'raetsel' && (o.gibt || o.flagge) && !(o.zeige && (o.zeige.nicht || []).some(f => z.flaggen[f]))).map(o => r + '.' + o.id));
-  expect(pflicht.length).toBeGreaterThanOrEqual(5);
-  for (const k of pflicht) expect(z.erledigt[k], 'erledigt: ' + k + ' | ' + L).toBe(true);
-  for (const b of ['b3', 'b4', 'b5', 'b6']) expect(z.blaetter, b).toContain(b);
-  for (const r of AKT3_RAEUME) expect(S.log, 'betreten: ' + r).toContain('raum:' + r);
-  for (const [was, muster] of [['Zuordnen', /zugeordnet/], ['Auswahlfrage', /raetsel:/]]) expect(L, was).toMatch(muster);
-  // Rätselarten von Akt 3 (Daten: Tafel mit den Tänzen und Klangfarben-Detektiv als Zuordnen, Saiten der Harfe als Reihenfolge, Hörfragen als Auswahl), Botengang mit dem Frachtbrief, zwei Blätter am Pult
-  const arten = new Set(AKT3_RAEUME.flatMap(r => S.D.R[r].orte.filter(o => o.raetsel).map(o => o.raetsel.zuordnen ? 'zuordnen' : o.raetsel.reihenfolge ? 'reihenfolge' : o.raetsel.benennen ? 'pult' : o.raetsel.choice ? 'auswahl' : 'andere')));
-  expect([...arten].filter(a => a !== 'andere').length, 'Rätselarten in Akt 3: ' + [...arten]).toBeGreaterThanOrEqual(2);
-  if (arten.has('reihenfolge')) expect(L, 'Karten ordnen').toMatch(/geordnet:/);
-  expect(S.log, 'in die Hand: frachtbrief').toContain('hand:frachtbrief');
-  expect(S.log.filter(x => /^pult:.*:richtig$/.test(x)).length, 'Blätter am Pult benannt').toBeGreaterThanOrEqual(2);
-  for (const m of [...new Set(AKT3_RAEUME.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'hoeren' && o.probe && o.melodie).map(o => o.melodie)))]) expect(z.flaggen['gehoert:' + m], 'gehört: ' + m).toBe(true);
-  // Akt 4 ist freigegeben: am Ende von Akt 3 gilt er als frei, und seine Stationen sind nicht mehr wegen der Freigabe gesperrt
-  expect(await page.evaluate(() => aktFrei(4) && W.z.frei === 4), 'Akt 4 ist freigegeben').toBe(true);
-  expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && t.gesperrt).map(t => t.id)), 'gesperrte Stationen von Akt 4').toEqual([]);
+  expect(await page.evaluate(() => AKTE.find(a => a.akt === 4).ziel(W.z)), L).toBe(true);
+  for (const f of ['loge_frei', 'finale', 'akt4_ende', 'spiel_ende', 'celesta_repariert']) expect(z.flaggen[f], 'Merkzeichen ' + f + ' | ' + L).toBe(true);
+  for (const b of ['b7', 'b8']) expect(z.blaetter, b).toContain(b);
+  expect(S.log, 'Tafel, Abspann, Schlussbild').toEqual(expect.arrayContaining(['tafel', 'abspann', 'aktende:4']));
+  expect(S.log.indexOf('tafel') < S.log.indexOf('abspann') && S.log.indexOf('abspann') < S.log.indexOf('aktende:4'), 'Reihenfolge').toBe(true);
+  for (const r of AKT4_RAEUME) expect(S.log, 'betreten: ' + r).toContain('raum:' + r);
+  expect(L, 'Zuordnen').toMatch(/zugeordnet/); expect(L, 'Reihenfolge').toMatch(/geordnet:/); expect(L, 'Auswahlfrage').toMatch(/raetsel:/);
+  const stuecke = ['ouverture', 'marsch', 'arabisch', 'chinesisch', 'trepak', 'rohrfloeten', 'walzer', 'zuckerfee'];
+  for (const m of stuecke) expect(z.flaggen['gehoert:' + m], 'gehört: ' + m).toBe(true);
+  // das Spielende ist kein totes Ende: der Zettel ist offen für weitere Stücke, und es geht zur Karte oder durch die Tür zurück
   expect(await page.evaluate(() => W.busy)).toBe(false);
+  expect(await page.locator('#zettelbtn').count(), 'Programmzettel nach dem Ende').toBe(1);
+  expect(await page.evaluate(() => RAEUME[W.z.raum].orte.filter(o => o.art === 'ausgang' && WELT.sichtbar(W.z, o)).length), 'ein Ausgang nach dem Ende').toBeGreaterThan(0);
   expect(S.verdeckt.filter(k => !BEKANNT_VERDECKT.some(b => k.startsWith(b))), 'verdeckte Orte').toEqual([]);
   expect(S.befunde, 'Befunde der Bedienung und der Maße').toEqual([]);
   expect(fehler).toEqual([]);
   return S;
 }
 
-test.describe('Akt 3: Durchspiel aus den Daten', () => {
+test.describe('Akt 4: Durchspiel aus den Daten', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
-  test('mit der Maus (1440×900): vom Ende von Akt 2 bis zum Ende von Akt 3; beim ersten Besuch wird jeder Ort angetippt', async ({ page }) => {
+  test('mit der Maus (1440×900): vom Ende von Akt 3 bis zum Spielende; beim ersten Besuch wird jeder Ort angetippt', async ({ page }) => {
     test.setTimeout(600000);
     await durchspiel(page, 'maus', { alles: true });
   });
   test.describe('iPad (1180×820)', () => {
     test.use({ viewport: { width: 1180, height: 820 } });
-    test('nur mit der Tastatur: Tab und Eingabe, Ziffern für Antworten, M, T', async ({ page }) => {
+    test('nur mit der Tastatur: Tab und Eingabe, Ziffern für Antworten, M, T; der Programmzettel mit Tab', async ({ page }) => {
       test.setTimeout(600000);
       await durchspiel(page, 'tastatur');
     });
   });
   test.describe('Telefon quer (750×342)', () => {
     test.use({ viewport: { width: 750, height: 342 }, hasTouch: true });
-    test('mit dem Finger: der ganze Akt lässt sich antippen', async ({ page }) => {
+    test('mit dem Finger: der ganze Akt lässt sich antippen, der Programmzettel blättert', async ({ page }) => {
       test.setTimeout(600000);
       await durchspiel(page, 'tipp');
     });
-  });
-});
-
-test.describe('Freigabe von Akt 4 (seit 0.21.0-alpha)', () => {
-  const sichtbar = page => page.evaluate(() => Object.entries(RAEUME).flatMap(([r, x]) => x.orte.filter(o => o.akt >= 4 && WELT.sichtbar({ ...W.z, raum: r }, o)).map(o => o.akt + ':' + r + '.' + o.id)));
-  const stand = () => ({ ...standNachAkt2(), flaggen: { ...standNachAkt2().flaggen, auftrag3: true, akt3_ende: true, auftrag4: true, akt4_ende: true } });
-  test('ohne Zusatz an der Adresse gilt Akt 4 als freigegeben: seine Orte sind da, auch mit ?akt=4 ändert sich nichts', async ({ page }) => {
-    await starte(page, stand());
-    expect(await page.evaluate(() => W.z.frei)).toBe(4);
-    const v = await sichtbar(page);
-    expect(v.some(x => x.startsWith('4:')), 'Orte von Akt 4 sind da').toBe(true);
-    expect(await page.evaluate(() => aktFrei(3) && aktFrei(4))).toBe(true);
-    await starte(page, stand(), '?akt=4');
-    expect(await sichtbar(page)).toEqual(v);
-  });
-  test('Spielstand vom Ende von Akt 2 (wie 0.19.1 ihn hinterlässt, frei:2) kommt nach dem Update in Akt 3 weiter', async ({ page }) => {
-    await starte(page, { ...standNachAkt2(), frei: 2 });
-    expect(await page.evaluate(() => W.z.frei)).toBe(4);
-    await page.evaluate(() => { W.z.raum = 'ballettsaal'; });
-    expect(await page.evaluate(() => WELT.sichtbar({ ...W.z, raum: 'ballettsaal' }, RAEUME.ballettsaal.orte.find(o => o.id === 'iwanow_auftakt')))).toBe(true);
   });
 });
