@@ -82,6 +82,11 @@ Kein Rätsel und keine Mechanik darf ein Kind am Weiterspielen hindern. Für jed
 - **Ein anderer Lösungsweg ist ein Fund:** Er liegt in der Welt wie ein Versteck (ein Ort, eine Figur, ein Gegenstand) und bringt etwas Eigenes mit, das Kinder auf dem ersten Weg nicht bekommen, zum Beispiel ein Zusatzwissen, einen Klang oder eine kleine Szene. So hat das Kind etwas vorzuzeigen, das die anderen nicht entdeckt haben.
 - Pip führt dorthin wie zu jedem anderen Ort, in den Stufen seiner Hilfe, ohne den Grund zu nennen.
 
+**Rätsel, an denen der Fortschritt hängt** (wie das lose Plakat mit Pips Frage) haben keinen zweiten Weg. Für sie gilt stattdessen:
+- **Man kann an ihnen nicht scheitern.** Keine falsche Antwort beendet den Versuch, sperrt etwas oder kostet etwas; jede Antwort führt weiter zur richtigen.
+- **Es fühlt sich nicht nach Sonderhilfe an.** Was auf eine falsche Antwort folgt, gehört für alle Kinder zum Rätsel (die Figur fragt nach, erzählt weiter, zeigt noch einmal hin) und erscheint nicht als Hilfe, die nur bekommt, wer danebenlag. Kein Satz wie „Ich helfe dir“ oder „Versuch es noch einmal“, keine Lösung, die nach mehreren Fehlern von selbst erscheint, kein Zähler für Fehlversuche.
+- Im Entwurf des Akts ist jedes solche Rätsel als „unabdingbar“ markiert, mit dem Satz, was auf eine falsche Antwort folgt.
+
 Prüfung: Der Suchlauf (`PRUEFUNG.loesbar`) zeigt für jede Mechanik mit Geschick (Takt, Zeit, Gehör), dass das Ziel des Akts auch ohne ihr Gelingen erreichbar ist. Diese Prüfung baut der Strang `kern`, wenn die erste Mechanik nach dieser Regel entsteht (Wunsch in `docs/arbeit/integration.md`); bis dahin prüft es die Integration am Entwurf.
 
 Bestand: Die vorhandenen Rätsel von Akt 1 bis 3 werden bei der unabhängigen Prüfung je Akt einmal an dieser Regel gemessen; Verstöße kommen als Befunde nach `STATUS.md`.
