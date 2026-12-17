@@ -1,5 +1,5 @@
 {
- "version": "6e77b2b06693",
+ "version": "327b091a7e1f",
  "grund": [
   "index.html",
   "app.js",
@@ -612,6 +612,7 @@
   "img/szenen/teestube.jpg",
   "img/szenen/zuschauerraum-probe.jpg",
   "img/szenen/zuschauerraum.jpg",
+  "img/ui/ende-schriftzug.webp",
   "img/ui/notizbuch-icon.webp",
   "img/ui/notizbuch-offen.jpg",
   "img/ui/tasche-icon.webp",
@@ -620,7 +621,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 41928806,
+  "grund": 41943954,
   "musik": 0
  }
 }

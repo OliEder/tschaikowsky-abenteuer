@@ -944,5 +944,13 @@ Lage im Bild der Loge (1280×714): links 770, oben 290, Breite 445, Höhe 285 (i
 
 Verworfen (90 Credits): erster Marsch (`01a28466-d645-75db-a327-8a945062be65`), ein Salon ohne Baum und ohne Kinder. Bekannte Schwäche: Die Girlande im Blumenwalzer hängt vor den Vorhängen statt dahinter. Kosten der Welle: 810 Credits.
 
+## Schriftzug „Ende“ für die Schlusstafel (Welle 19, 17.12.2026)
+
+| Datei | Artlist | Zu sehen | Bearbeitung |
+|---|---|---|---|
+| `img/ui/ende-schriftzug.webp` | `01a28551-3601-79a0-9a6f-ca65f22e1961` (Nano Banana 2, Text zu Bild, 1K, 16:9, 90 Credits, erster Versuch) | das Wort „Ende“ als handgemalter, geschwungener Schriftzug mit Schwung am E und langem Unterstrich aus dem letzten e, wie auf der Schlusstafel eines Stummfilms | cremeweiß (236, 226, 200) auf durchsichtigem Grund: Deckkraft aus der Helligkeit des schwarzgrundigen Originals, auf den Inhalt beschnitten (862×507), WebP Qualität 90 (14 KB) |
+
+Ersetzt in der Tafel „Ende“ die Schrift des Geräts (Snell Roundhand gibt es nur auf Apple-Geräten), damit die Tafel überall gleich aussieht. Rahmen, Ranken, Korn und Flackern der Tafel bleiben in der Darstellung gezeichnet.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
