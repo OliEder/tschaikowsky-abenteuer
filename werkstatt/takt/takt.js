@@ -211,7 +211,23 @@ function rundeAuswerten(noten,eingaben,opt){
   for(const x of ereig){R.zeit(x.t);if(x.art===0)R.druck(x.e.knopf,x.e.druck,x.idx);else R.los(x.idx,x.e.los)}
   R.zeit(Infinity);return R.ergebnis()}
 
-const api={tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+/* ---------- Uhr (rein) ---------- */
+/* Spielzeit 0 = Beginn der Runde = Zeitpunkt „start“ auf der Uhr des AudioContext (currentTime). */
+const kontextSpiel=(ctxZeit,start)=>ctxZeit-start;
+const spielKontext=(spiel,start)=>start+spiel;
+const VERSATZ_MAX=250; // Millisekunden, Grenze des Ausgleichs in beide Richtungen
+/* Welche Quelle liefert die Spielzeit? 'kontext': Uhr des AudioContext (Aufnahme als Puffer, falls es eine gibt, nur im Originaltempo, denn ein Puffer senkt beim Verlangsamen die Tonhöhe);
+   'element': Audio-Element als Rückfall (langsame Tempi mit Aufnahme, Ladefehler, Kontext nicht aktiv); 'uhr': nur performance.now (ohne AudioContext, ohne Aufnahme).
+   o = {kontextLaeuft, aufnahme (Begleitung durch die Aufnahme), rate, puffer (Aufnahme als Puffer vorhanden)} */
+function zeitgeberArt(o){
+  if(o.aufnahme)return o.kontextLaeuft&&o.puffer&&o.rate>=1?'kontext':'element';
+  return o.kontextLaeuft?'kontext':'uhr'}
+/* Startwert des Ausgleichs aus der vom Gerät gemeldeten Verzögerung (Sekunden) in ganzen Millisekunden */
+function latenzStart(ausgabe,basis){
+  const s=Number.isFinite(ausgabe)&&ausgabe>0?ausgabe:Number.isFinite(basis)&&basis>0?basis:0;
+  return Math.min(VERSATZ_MAX,Math.max(0,Math.round(s*1000)))}
+
+const api={kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 if(typeof document==='undefined')return;
@@ -221,7 +237,8 @@ const WEG_SPIEL='../../audio/spiel/',WEG_STUECK='../../audio/stuecke/';
 const $=id=>document.getElementById(id);
 const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(const[a,v]of Object.entries(attr||{}))a==='text'?k.textContent=v:k.setAttribute(a,v);k.append(...kinder);return k};
 const ruhig=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-let ZEITEN=null,SPIEL=null,ktxObj=null;const puffer={};
+let ZEITEN=null,SPIEL=null,ktxObj=null;const puffer={},aufnahmen={};
+const ERZWINGEN=(()=>{try{return new URLSearchParams(location.search).get('zeitgeber')}catch(e){return null}})(); // ?zeitgeber=element erzwingt den Rückfall (zum Messen)
 const einst={stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier',balken:true};
 let S=null; // laufende Runde: {R,runde,phase,…}
 let rahmen=0;
@@ -246,15 +263,40 @@ function klingen(ton,gain,wann){
 const tonFuerNote=(inst,n)=>inst==='floete'?tonWaehlen(toeneFuer('floete'),n.midi):(toeneFuer(inst)[n.ton]||null);
 function klickTon(stark){const T=SPIEL;return stark?T.triangel&&T.triangel.toene.gedaempft:T.tamburin&&T.tamburin.toene.schuettler}
 
-/* Spielzeit */
+/* Zeitgeber: eine kleine Schnittstelle für die Quelle der Spielzeit. {art, jetzt(), zeitFuer(t) (Zeit auf der Uhr des AudioContext), beginnen(), los(), tick(g), stopp()}.
+   'kontext': die Uhr des AudioContext, die Aufnahme (falls es eine gibt) ist ein Puffer, der zu einem festen Zeitpunkt dieser Uhr startet.
+   'element': Rückfall mit dem Audio-Element der Aufnahme, die Zeit wird zwischen dessen Sprüngen mit performance.now geschätzt (höchstens 0,1 s).
+   Wer später vorab erzeugte langsame Fassungen als Puffer hat, ändert nur zeitgeberArt (rate>=1). */
+function aufnahmeHolen(datei){
+  const c=ktx();if(!c)return Promise.resolve(null);
+  if(aufnahmen[datei])return aufnahmen[datei];
+  const p=fetch(WEG_STUECK+datei).then(r=>r.ok?r.arrayBuffer():null).then(b=>b?new Promise(res=>{try{const q=c.decodeAudioData(b,res,()=>res(null));if(q&&q.catch)q.catch(()=>res(null))}catch(e){res(null)}}):null).catch(()=>null);
+  aufnahmen[datei]=p;p.then(b=>{if(!b)delete aufnahmen[datei]});return p}
+function zeitgeberKontext(c,T0,puff,von,ende){
+  const z={art:'kontext',T0,q:null,
+    jetzt:()=>kontextSpiel(c.currentTime,T0),zeitFuer:t=>spielKontext(t,T0),
+    beginnen(){if(puff){const q=c.createBufferSource();q.buffer=puff;q.connect(c.destination);q.start(T0,von);try{q.stop(T0+ende+.5)}catch(e){}z.q=q}},
+    los(){},tick(){},stopp(){if(z.q){try{z.q.stop()}catch(e){}z.q=null}}};
+  return z}
+function zeitgeberElement(c,aud,vor,von,rate){
+  const z={art:aud?'element':'uhr',aud,start:performance.now()+400,wartet:false,laeuft:false,letzteA:0,letzteUhr:0,warteBis:0,
+    jetzt(){
+      if(z.wartet)return 0;
+      if(z.laeuft){const a=aud.currentTime;if(a!==z.letzteA){z.letzteA=a;z.letzteUhr=performance.now()}
+        return runden((z.letzteA-von)/rate+Math.min(.1,(performance.now()-z.letzteUhr)/1000))}
+      return(performance.now()-z.start)/1000-2*vor},
+    zeitFuer:t=>(c?c.currentTime:0)+(t-z.jetzt()),beginnen(){},
+    los(){if(aud){z.wartet=true;aud.play().catch(()=>{z.wartet=false});z.warteBis=performance.now()+2500}},
+    tick(g,ende){
+      if(z.wartet){
+        if(aud.currentTime>von+.002){z.wartet=false;z.laeuft=true;z.letzteA=aud.currentTime;z.letzteUhr=performance.now()}
+        else if(performance.now()>z.warteBis){z.wartet=false;z.start=performance.now()-2*vor*1000;try{aud.pause()}catch(e){}}}
+      if(aud&&g>ende&&!aud.paused)aud.pause()},
+    stopp(){if(aud){try{aud.pause()}catch(e){}}}};
+  return z}
 function jetzt(){
-  if(!S)return -9;
-  if(S.phase==='laden')return -9;
-  if(S.audioWartet)return 0;
-  if(S.audioLaeuft){
-    const a=S.aud.currentTime;if(a!==S.letzteA){S.letzteA=a;S.letzteUhr=performance.now()}
-    return runden((S.letzteA-S.R.von)/S.R.rate+Math.min(.1,(performance.now()-S.letzteUhr)/1000))}
-  return(performance.now()-S.start)/1000-2*S.R.vor}
+  if(!S||S.phase==='laden'||!S.zg)return -9;
+  return S.zg.jetzt()}
 
 function menueAn(an){$('menue').hidden=!an;$('ergebnis').hidden=true;$('stopp').hidden=an;$('spielkopf').classList.toggle('still',an)}
 const KAPPEN={floete:['Leertaste'],triangel:['Leertaste'],tamburin:['F','J']};
@@ -278,17 +320,27 @@ async function starten(probe){
   const rate=TEMPI[einst.tempo].rate,stufe=probe?'probe':einst.stufe;
   const R=rundenNoten(e,{instrument:einst.instrument,takte:probe?2:o.takte,rate,katalog:KATALOG.melodien[STUECKE[einst.stueck].katalog],kreuze:STUECKE[einst.stueck].kreuze});
   S={R,B:laengenBalken(R.noten,{knoepfe:INSTRUMENTE[einst.instrument].knoepfe.length}),balken:!!einst.balken,probe:!!probe,stufe,o,inst:einst.instrument,tempo:einst.tempo,runde:neueRunde(R.noten,Object.assign({},o,{takte:undefined})),phase:'laden',worte:[],funken:[],ab:{},glanzKnopf:0,glanz:-9,glanzFarbe:'#f2b705',halten:new Map(),
-    tickNr:0,vorNr:0,gedrueckt:0,start:0,aud:null,audioWartet:false,audioLaeuft:false,letzteA:0,letzteUhr:0,hinweis:'',endeGestellt:false};
+    tickNr:0,vorNr:0,gedrueckt:0,zg:null,hinweis:'',endeGestellt:false};
   menueAn(false);$('ergebnis').hidden=true;knoepfeBauen();$('applaus').hidden=probe;
   $('info').textContent=probe?'Proberunde, Taste: '+KAPPEN[einst.instrument].join(' oder '):'';anzeige();
   if(c)await Promise.all(Object.values(toeneFuer(einst.instrument)).map(t=>pufferHolen(t.datei)).concat(Object.values(SPIEL.glockenspiel?SPIEL.glockenspiel.toene:{}).map(t=>pufferHolen(t.datei)),[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)))));
-  if(stufe!=='selbst'){
-    const a=new Audio(WEG_STUECK+STUECKE[einst.stueck].datei);a.preload='auto';a.preservesPitch=a.webkitPreservesPitch=a.mozPreservesPitch=true;a.playbackRate=rate;a.volume=1;
-    await new Promise(res=>{const t=setTimeout(res,3000);a.addEventListener('loadedmetadata',()=>{clearTimeout(t);res()},{once:true});a.load()});
-    try{a.currentTime=R.von}catch(err){}
-    a.playbackRate=rate;S.aud=a}
+  const aufn=stufe!=='selbst';let puff=null;
+  if(aufn&&c&&rate>=1&&ERZWINGEN!=='element')puff=await aufnahmeHolen(STUECKE[einst.stueck].datei);
+  if(c&&c.state!=='running')await Promise.race([Promise.resolve(c.resume()).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
   if(!S)return;
-  S.phase='einzaehlen';S.start=performance.now()+400;
+  let art=zeitgeberArt({kontextLaeuft:!!c&&c.state==='running',aufnahme:aufn,rate,puffer:!!puff});
+  if(ERZWINGEN==='element')art=aufn?'element':'uhr';
+  if(art==='kontext'){S.zg=zeitgeberKontext(c,c.currentTime+.4+2*R.vor,puff,R.von,R.ende);S.zg.beginnen()}
+  else{
+    let aud=null;
+    if(aufn){
+      const a=new Audio(WEG_STUECK+STUECKE[einst.stueck].datei);a.preload='auto';a.preservesPitch=a.webkitPreservesPitch=a.mozPreservesPitch=true;a.playbackRate=rate;a.volume=1;
+      await new Promise(res=>{const t=setTimeout(res,3000);a.addEventListener('loadedmetadata',()=>{clearTimeout(t);res()},{once:true});a.load()});
+      try{a.currentTime=R.von}catch(err){}
+      a.playbackRate=rate;aud=a}
+    if(!S)return;
+    S.zg=zeitgeberElement(c,aud,R.vor,R.von,rate)}
+  S.phase='einzaehlen';
   S.punkteAlt=-1;
   window.__takt.runde=S;cancelAnimationFrame(rahmen);rahmen=requestAnimationFrame(schleife)}
 
@@ -299,8 +351,8 @@ function einstellungen(){
 function ticksPlanen(g){
   const c=ktx();if(!c||!SPIEL)return;
   const laut=S.stufe==='selbst'?.4:.25;
-  const plan=(l,nr,gain)=>{let n=nr;while(n<l.length&&l[n].t<=g+.12){const k=l[n];
-    if(k.t>=g-.04)klingen(k.los?(SPIEL.triangel&&SPIEL.triangel.toene.offen):klickTon(k.stark),k.los?.9:gain(k),c.currentTime+Math.max(0,k.t-g));n++}return n};
+  const plan=(l,nr,gain)=>{let n=nr;while(n<l.length&&l[n].t<=g+.2){const k=l[n];
+    if(k.t>=g-.04)klingen(k.los?(SPIEL.triangel&&SPIEL.triangel.toene.offen):klickTon(k.stark),k.los?.9:gain(k),S.zg.zeitFuer(k.t));n++}return n};
   S.vorNr=plan(S.R.vorTicks,S.vorNr,()=>.6);
   S.tickNr=plan(S.R.ticks,S.tickNr,()=>laut)}
 
@@ -309,20 +361,15 @@ function schleife(){
   const g=jetzt();
   if(S.phase==='einzaehlen'||S.phase==='lauf'){
     ticksPlanen(g);
-    if(S.phase==='einzaehlen'&&g>=0){
-      S.phase='lauf';
-      if(S.aud){S.audioWartet=true;S.aud.play().catch(()=>{S.audioWartet=false});S.warteBis=performance.now()+2500}}
-    if(S.audioWartet){
-      if(S.aud.currentTime>S.R.von+.002){S.audioWartet=false;S.audioLaeuft=true;S.letzteA=S.aud.currentTime;S.letzteUhr=performance.now()}
-      else if(performance.now()>S.warteBis){S.audioWartet=false;S.aud=null;S.start=performance.now()-S.R.vor*1000}}
+    if(S.phase==='einzaehlen'&&g>=0){S.phase='lauf';S.zg.los()}
+    S.zg.tick(g,S.R.ende);
     for(const e of S.runde.zeit(g))rueckmeldung(e);
-    if(S.aud&&g>S.R.ende&&!S.aud.paused)S.aud.pause();
     if(g>S.R.ende+S.o.fenster+.4&&!S.endeGestellt){S.endeGestellt=true;beenden()}}
   anzeige();zeichne(g);
   if(S&&S.phase!=='ende')rahmen=requestAnimationFrame(schleife)}
 
 function stoppen(){
-  if(!S)return;if(S.aud){S.aud.pause();S.aud=null}
+  if(!S)return;if(S.zg)S.zg.stopp();
   for(const h of S.halten.values())h.ton&&h.ton.los();
   S.phase='ende';const alt=S;S=null;cancelAnimationFrame(rahmen);if(window.__takt)window.__takt.letzte=alt;return alt}
 
@@ -613,7 +660,7 @@ function aufbauen(){
   document.addEventListener('keydown',ev=>taste(ev,true));document.addEventListener('keyup',ev=>taste(ev,false));
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&S){stoppen();menueAn(true)}});
   window.addEventListener('resize',()=>{if(!S)zeichne(0)});
-  window.__takt={get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},jetzt,get runde(){return S},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst,einstellungen())},api};
+  window.__takt={get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst,einstellungen())},api};
   knoepfeBauen();menueAn(true);zeichne(0)}
 function los(){laden().then(aufbauen).catch(err=>{const m=$('fehler');if(m){m.hidden=false;m.textContent='Die Daten konnten nicht geladen werden.'}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',los);else los();

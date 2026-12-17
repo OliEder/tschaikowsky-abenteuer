@@ -184,3 +184,24 @@ test('abgangArt: ab 90 kräftig spritzen, ab 50 klein spritzen, darunter herunte
   assert.deepEqual(T.abgangArt(89.9),{art:'spritzen',staerke:'klein'});assert.deepEqual(T.abgangArt(50),{art:'spritzen',staerke:'klein'});
   assert.deepEqual(T.abgangArt(49.9),{art:'fallen',staerke:null});assert.deepEqual(T.abgangArt(0),{art:'fallen',staerke:null});
 });
+
+/* ---------- eine Uhr (Schritt 1) ---------- */
+test('Kontextzeit und Spielzeit rechnen sich ineinander um',()=>{
+  nah(T.kontextSpiel(12.5,10),2.5);nah(T.kontextSpiel(9,10),-1);
+  nah(T.spielKontext(2.5,10),12.5);
+  for(const t of[-3.2,0,1.234,40])nah(T.kontextSpiel(T.spielKontext(t,7.77),7.77),t);
+});
+test('zeitgeberArt: Aufnahme im Originaltempo über den Puffer, in langsamen Tempi und bei Fehlern über das Audio-Element',()=>{
+  const ok={kontextLaeuft:true,aufnahme:true,rate:1,puffer:true};
+  assert.equal(T.zeitgeberArt(ok),'kontext');
+  assert.equal(T.zeitgeberArt({...ok,rate:.8}),'element');                    // Puffer würde die Tonhöhe senken
+  assert.equal(T.zeitgeberArt({...ok,puffer:false}),'element');               // Laden oder Dekodieren schlug fehl
+  assert.equal(T.zeitgeberArt({...ok,kontextLaeuft:false}),'element');        // Kontext nicht aktiv (keine Geste)
+  assert.equal(T.zeitgeberArt({...ok,aufnahme:false,rate:.6,puffer:false}),'kontext');   // selbst spielen: nichts wird gestreckt
+  assert.equal(T.zeitgeberArt({...ok,aufnahme:false,kontextLaeuft:false}),'uhr');        // ohne Kontext nur die Uhr des Browsers
+});
+test('latenzStart: Ausgabeverzögerung des Geräts in ganzen Millisekunden, begrenzt',()=>{
+  assert.equal(T.latenzStart(.0234,.01),23);assert.equal(T.latenzStart(undefined,.0104),10);
+  assert.equal(T.latenzStart(0,0),0);assert.equal(T.latenzStart(undefined,undefined),0);
+  assert.equal(T.latenzStart(.9,0),250);assert.equal(T.latenzStart(NaN,.02),20);
+});
