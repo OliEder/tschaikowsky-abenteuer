@@ -8,7 +8,7 @@ Am 17.12.2026 wartete der Einbau der Laufanimationen, weil `ansicht.js` mit Akt 
 | Datei | Größe | Inhalt | Commits seit 14.12. |
 |---|---|---|---|
 | `ansicht.js` | 2 149 Zeilen, 190 KB | die ganze Darstellung: Laufen, Karte, Gespräche, rund zehn Rätselarten, Notenpult, Plakat, Klänge | 47 |
-| `raeume.js` | 1 766 Zeilen, 246 KB | 30 Räume aller vier Akte mit allen Texten, Katalog, Gegenstände, Karte | 67 |
+| `raeume.js` | 1 766 Zeilen, 246 KB | 24 Räume aller vier Akte mit allen Texten, Katalog, Gegenstände, Karte | 67 |
 | `tests/e2e/akt1.spec.js` | 6 262 Zeilen, 384 KB | 309 der 407 Browser-Tests, quer durch alle Bereiche | |
 
 Folgen: Aufträge an die Darstellung stehen hintereinander an (Akt 4, Laufanimationen, Programmzettel, Lexikon, Bonusspiele, Einbau des Notenspiels). Agenten lesen für kleine Änderungen große Dateien. Das Tor wartet acht Minuten auf ein einziges Testdrittel, die Drittel sind ungleich (309, 0, 98), und eine Änderung am Markt macht Tests in einer Datei rot, die „Akt 1“ heißt.
@@ -64,7 +64,7 @@ Die genaue Zuordnung jeder Funktion legt der Plan fest; die Tabelle ist die Rich
 ### Inhalt (`raeume.js` → `raeume/`)
 Ein Schnitt nach Akten ginge nicht auf: Mehrere Räume tragen Orte aus mehreren Akten (das Arbeitszimmer mit 36 KB aus Akt 1, 3 und 4, der Ballettsaal aus 2, 3 und 4, der Orchestergraben aus 2 und 4). Geschnitten wird deshalb nach Raum:
 
-- `raeume/<raum>.js`, eine Datei je Raum (30 Dateien, 1 bis 36 KB): Jede trägt ihren Raum in das gemeinsame `RAEUME` ein, in der heutigen Reihenfolge.
+- `raeume/<raum>.js`, eine Datei je Raum (24 Dateien, 1 bis 36 KB): Jede trägt ihren Raum in das gemeinsame `RAEUME` ein, in der heutigen Reihenfolge.
 - `raeume/katalog.js` (24 KB), `raeume/gegenstaende.js` (mit `KOMBI`), `raeume/karte.js`, `raeume/saetze.js` (`LEER`, `PIP_WARTE`, `HAND_SAETZE`), `raeume/akte.js` (`AKTE`, Ziele, `START`).
 - Die Werkstatt lädt nur noch `raeume/katalog.js` statt der ganzen Datei.
 

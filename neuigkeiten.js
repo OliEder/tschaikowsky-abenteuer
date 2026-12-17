@@ -2,6 +2,14 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.20.1-alpha',datum:'17.12.2026',
+  besser:['Im Zuschauerraum stehen du und Pip jetzt auf dem Läufer im Mittelgang und nicht mehr zwischen den Stühlen.',
+   'Im Ballettsaal war ein Ort hinter Kolja versteckt und mit der Maus nicht zu treffen. Er liegt jetzt frei.',
+   'Berichtigt: Schokolade kommt nicht aus Spanien. Richtig ist: Im Ballett gehört zur Schokolade der Spanische Tanz.',
+   'Am Telefon und am Tablet vergrößert ein Doppeltipp das Bild nicht mehr. Mit zwei Fingern kannst du weiter vergrößern.',
+   'Der Knopf für das Vollbild funktioniert jetzt auch auf dem iPad. Auf dem iPhone geht Vollbild nur über „Teilen“ und „Zum Home-Bildschirm“; der Hinweis steht unter „Info“.'],
+  bekannt:['Akt 2 und Akt 3 bleiben Vorabversionen (alpha), bis sie unabhängig geprüft sind. Die neuen Texte sind noch nicht vertont.',
+   'Akt 4 ist gebaut und wird noch geprüft. Er ist noch gesperrt.']},
  {version:'0.20.0-alpha',datum:'17.12.2026',
   neu:['Akt 3 ist da: Kolja fällt aus, und du suchst in der Stadt ein Kind, das für ihn tanzen kann. Dabei lernst du das Kaffeehaus, die Teestube, den Hafen und die Werkstatt des Instrumentenbauers kennen und findest die Blätter 5 und 6.',
    'Vor dem Theater hängt jetzt ein Plakat mit dem Nussknacker und Clara. Wenn eine Ecke lose ist, kannst du es einrollen: Dabei fällt ein Notenfetzen heraus, und Pip hebt ihn auf.',
