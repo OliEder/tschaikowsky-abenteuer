@@ -1,5 +1,5 @@
 {
- "version": "f825bd9d15da",
+ "version": "f8f8a0d533c8",
  "grund": [
   "index.html",
   "app.js",
@@ -587,7 +587,9 @@
   "img/szenen/foyer.jpg",
   "img/szenen/instrumentenbauer.jpg",
   "img/szenen/kaffeehaus.jpg",
+  "img/szenen/kulissenlager-koenig.jpg",
   "img/szenen/kulissenlager.jpg",
+  "img/szenen/loge.jpg",
   "img/szenen/markt-ohne-orgel.jpg",
   "img/szenen/markt-schaut.jpg",
   "img/szenen/markt-spielt.jpg",
@@ -609,7 +611,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 40678239,
+  "grund": 41515546,
   "musik": 0
  }
 }
