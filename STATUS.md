@@ -4,7 +4,7 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 
 <!-- stand:anfang -->
 <!-- Erzeugt mit `npm run doku` (tools/stand.js). Nicht von Hand ändern, nach einem Merge neu erzeugen. -->
-**Stand dieses Branches:** Version 0.19.1-alpha vom 16.12.2026 · 23 Räume der Spielwelt · freigegeben: Akt 1 „Ankunft und Auftrag“, Akt 2 „Durch den Schnee ins Süßigkeitenreich“ · noch gesperrt: Akt 3 „Im Reich der Süßigkeiten“, Akt 4 „Orchester und Uraufführung“
+**Stand dieses Branches:** Version 0.19.1-alpha vom 16.12.2026 · 24 Räume der Spielwelt · freigegeben: Akt 1 „Ankunft und Auftrag“, Akt 2 „Durch den Schnee ins Süßigkeitenreich“ · noch gesperrt: Akt 3 „Im Reich der Süßigkeiten“, Akt 4 „Orchester und Uraufführung“
 <!-- stand:ende -->
 
 ## Karte

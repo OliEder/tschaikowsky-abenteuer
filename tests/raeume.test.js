@@ -22,7 +22,7 @@ test('Die kennt:-Antworten sind im Suchlauf erreichbar, jede Melodie lässt sich
 test('Zu jeder Melodie gibt es genau einen Hören-Ort, der sie spielt und ihren Namen nennt (gehoert und kennt)',()=>{
   const hoeren=alleOrte().filter(([,o])=>o.art==='hoeren');
   for(const id of Object.keys(MELODIEN)){
-    const h=hoeren.filter(([,o])=>o.melodie===id&&o.akt!==4); // Akt 4: Probe des ganzen Orchesters und Programm des Finales spielen dieselben Melodien noch einmal
+    const h=hoeren.filter(([rid,o])=>o.melodie===id&&o.akt!==4&&rid!=='loge'); // Akt 4: Probe des ganzen Orchesters und Programm des Finales spielen dieselben Melodien noch einmal
     assert.equal(h.length,1,'Hören-Orte für '+id);assert.equal(h[0][1].nennt,true,id);
   }
 });
@@ -51,7 +51,7 @@ test('Bilder, Ausschnitte und Figuren existieren',()=>{
 
 test('Die Räume zeigen die neuen Bilder unter img/szenen',()=>{
   const bild={markt:'markt',buero:'buero',arbeitszimmer:'arbeitszimmer',buchladen:'buchladen',theater_aussen:'aussen-theater',plakatwand:'plakatwand',buchladen_aussen:'aussen-buchladen',foyer:'foyer',
-    probebuehne:'probebuehne',kulissenlager:'kulissenlager',ballettsaal:'ballettsaal',zuschauerraum:'zuschauerraum',orchestergraben:'orchestergraben',suesswaren_aussen:'aussen-suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'aussen-buehnenbau',buehnenbau:'buehnenbau',
+    probebuehne:'probebuehne',kulissenlager:'kulissenlager',loge:'loge',ballettsaal:'ballettsaal',zuschauerraum:'zuschauerraum',orchestergraben:'orchestergraben',suesswaren_aussen:'aussen-suesswaren',suesswaren:'suesswaren',buehnenbau_aussen:'aussen-buehnenbau',buehnenbau:'buehnenbau',
     kaffeehaus_aussen:'aussen-kaffeehaus',kaffeehaus:'kaffeehaus',teestube:'teestube',hafen:'aussen-hafen',instrumentenbauer_aussen:'aussen-instrumentenbauer',instrumentenbauer:'instrumentenbauer'};
   assert.deepEqual(Object.keys(RAEUME).sort(),Object.keys(bild).sort());
   for(const[rid,n]of Object.entries(bild))assert.equal(RAEUME[rid].bild,'img/szenen/'+n+'.jpg');
@@ -113,7 +113,7 @@ test('Jeder Gegenstand, den ein Ort oder eine Kombination liefert oder verlangt,
 
 test('Das Notenpult verlangt nur den Besuch bei Tschaikowski (kein gehörtes Stück), jedes Stück hat einen Hören-Ort',()=>{
   assert.deepEqual(ort('arbeitszimmer','notenpult').braucht,['tsch_blatt1']);
-  const hoeren=Object.values(RAEUME).flatMap(x=>x.orte.filter(o=>o.art==='hoeren'&&o.akt!==4).map(o=>o.melodie));
+  const hoeren=Object.entries(RAEUME).filter(([rid])=>rid!=='loge').flatMap(([,x])=>x.orte.filter(o=>o.art==='hoeren'&&o.akt!==4).map(o=>o.melodie));
   assert.deepEqual(hoeren.sort(),['arabisch','chinesisch','marsch','ouverture','rohrfloeten','spanisch','trepak','trepak','walzer','zuckerfee']); // K31: den Trepak spielen der Pianist und die Drehorgel
 });
 
@@ -177,7 +177,7 @@ test('Gespräche: Wissen kommt einmal ganz, danach ein kurzer Verweis aufs Notiz
 });
 
 test('Die Antwort „Ich habe Melodien gehört“ gibt es erst nach dem ersten Hören; jede Antwort, die eine Melodie benennt, braucht gehoert:<id>',()=>{
-  const hoeren=alleOrte().filter(([,o])=>o.art==='hoeren'&&o.akt!==4);
+  const hoeren=alleOrte().filter(([rid,o])=>o.art==='hoeren'&&o.akt!==4&&rid!=='loge');
   assert.equal(hoeren.length,10);
   for(const[rid,o]of hoeren)assert.equal(o.flagge,'hat_gehoert',rid+'.'+o.id+' setzt hat_gehoert nicht');
   const tsch=ort('arbeitszimmer','tsch');
@@ -307,7 +307,7 @@ test('Jeder Raum hat genau einen versteckten Nussknacker, die Belohnungen sind g
   }
   const soll={foyer:['instrument','triangel'],markt:['wissen'],theater_aussen:['tipp'],buero:['wissen'],arbeitszimmer:['tipp'],buchladen_aussen:['instrument','tamburin'],buchladen:['wissen'],ballettsaal:['wissen'],zuschauerraum:['wissen'],orchestergraben:['instrument','kleinetrommel'],suesswaren_aussen:['wissen'],suesswaren:['tipp'],buehnenbau_aussen:['wissen'],buehnenbau:['wissen'],
     kaffeehaus_aussen:['wissen','cafe_dominique'],kaffeehaus:['instrument','becken'],teestube:['wissen','samowar'],hafen:['wissen','schiff'],instrumentenbauer_aussen:['wissen','harfe_saiten'],instrumentenbauer:['wissen','geigenholz'],probebuehne:['wissen','probebuehne'],kulissenlager:['wissen','lager']};
-  assert.deepEqual(Object.keys(soll).sort(),RAUM_IDS.slice().sort());
+  assert.deepEqual(Object.keys(soll).sort(),RAUM_IDS.filter(r=>r!=='loge').sort()); // die Loge hat keinen Nussknacker
   for(const[rid,[art,id]]of Object.entries(soll)){
     const l=ort(rid,'nuss').lohn;
     assert.equal(l.art,art,rid);
@@ -319,7 +319,7 @@ test('Die Zahl der Nussknacker ist 22 (sieben in Akt 1, sieben in Akt 2, sechs i
   const z=WELT.neu(RAEUME,START);z.flaggen.pip_da=true; // im Foyer ist der Nussknacker erst nach der Anfangsszene sichtbar
   assert.deepEqual(WELT.nussknacker(z,RAEUME),{gefunden:0,gesamt:22});
   let n=0;
-  for(const rid of RAUM_IDS){
+  for(const rid of RAUM_IDS.filter(r=>r!=='loge')){
     z.raum=rid;
     const r=WELT.ausloesen(z,RAEUME,'nuss');
     assert.equal(r.art,'versteck');assert.equal(r.wiederholt,false);

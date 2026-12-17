@@ -85,7 +85,7 @@ test('Mäusekönig: neun Rätsel (acht Blätter und Tschaikowski) in fester Reih
   const ks=Array.from({length:9},(_,i)=>ort('kulissenlager','k'+(i+1)));
   const form=o=>Object.keys(o.raetsel).find(a=>['choice','zuordnen','reihenfolge'].includes(a));
   assert.deepEqual(ks.map(form),['choice','reihenfolge','choice','zuordnen','choice','choice','zuordnen','choice','choice']);
-  ks.forEach((o,i)=>{assert.deepEqual([o.x,o.y],[80,46]);assert.ok(o.zeige.wenn.includes(i?'k_r'+i:'k_start'),o.id);assert.deepEqual(o.zeige.nicht,['k_r'+(i+1)]);assert.equal(o.flagge,'k_r'+(i+1));assert.equal(o.hinweise.length,3,'drei Stufen');assert.ok(o.nach[0].startsWith('K|'))});
+  ks.forEach((o,i)=>{assert.deepEqual([o.x,o.y],[157,46]);assert.ok(o.zeige.wenn.includes(i?'k_r'+i:'k_start'),o.id);assert.deepEqual(o.zeige.nicht,['k_r'+(i+1)]);assert.equal(o.flagge,'k_r'+(i+1));assert.equal(o.hinweise.length,3,'drei Stufen');assert.ok(o.nach[0].startsWith('K|'))});
   /* Regel 15: kein Scheitern, nichts Sonderhilfe; die Antwort gehört für alle zum Rätsel */
   for(const o of ks){const q=o.raetsel,t=[q.why,...(q.falsch||[])].filter(Boolean).join(' ');assert.ok(t.startsWith('K|'),o.id);assert.ok(!/helf|noch einmal|nochmal|versuch|\d/i.test(t),o.id+': '+t);assert.equal(o.braucht,undefined,o.id+': die Kette hält niemanden mit einer Bedingung fest')}
   for(const m of['walzer','ouverture','chinesisch','arabisch'])assert.ok(KATALOG.melodien[m]);
@@ -100,27 +100,32 @@ test('Mäusekönig: neun Rätsel (acht Blätter und Tschaikowski) in fester Reih
   WELT.waehle(z,RAEUME,'koenig','beleidigt',0);assert.ok(z.flaggen.koenig_eingeladen);
   assert.equal(GEGENSTAENDE.plaettchen.ansehen.length,2);
 });
-test('Finale: die Uraufführung im Zuschauerraum; acht Stücke in der Reihenfolge des Balletts, vom Orchester, mit der Loge; Abschluss mit akt_ende 4 und Spielende',()=>{
-  const prog=Array.from({length:8},(_,i)=>ort('zuschauerraum','prog'+(i+1)));
+test('Finale: die Uraufführung in der Loge; acht Stücke in der Reihenfolge des Balletts, vom Orchester, auf der Bühne im Bild; Abschluss mit akt_ende 4 und Spielende',()=>{
+  const prog=Array.from({length:8},(_,i)=>ort('loge','prog'+(i+1)));
   assert.deepEqual(prog.map(o=>o.melodie),['ouverture','marsch','zuckerfee','trepak','arabisch','chinesisch','rohrfloeten','walzer']);
-  for(const o of prog){assert.equal(o.fassung,'orchester');assert.ok(o.probe&&o.probe.wenn.includes('finale'));assert.ok(KATALOG.melodien[o.melodie].klang.orchester);assert.ok(o.zeige.wenn.includes('finale'));assert.equal(o.akt,4)}
-  assert.equal(RAEUME.zuschauerraum.musik,'orchester');
-  const z=endeAkt3();Object.assign(z.flaggen,{loge_frei:true});z.raum='zuschauerraum';assert.equal(WELT.eintritt(z,RAEUME),'loge');
-  const l=ort('zuschauerraum','loge');assert.equal(l.art,'gespraech');assert.equal(l.figur,undefined);
-  let r=sprich(z,'loge');assert.equal(r.ende,true);assert.ok(z.flaggen.finale);assert.equal(WELT.eintritt(z,RAEUME),null);
-  assert.equal(WELT.raumBild(z,RAEUME,'zuschauerraum'),'img/szenen/zuschauerraum-probe.jpg','Vorhang auf');
-  for(const o of prog)assert.equal(WELT.sichtbar({...z,flaggen:{...z.flaggen,['kennt:'+o.melodie]:true}},o,'zuschauerraum'),true,o.id);
+  for(const o of prog){assert.equal(o.fassung,'orchester');assert.ok(o.probe&&o.probe.wenn.includes('finale'));assert.ok(KATALOG.melodien[o.melodie].klang.orchester);assert.ok(o.zeige.wenn.includes('finale'));assert.equal(o.akt,undefined)}
+  assert.equal(RAEUME.loge.musik,'orchester');assert.equal(RAEUME.loge.bild,'img/szenen/loge.jpg');
+  assert.deepEqual(prog.map(o=>o.cap.slice(0,2)),['1.','2.','3.','4.','5.','6.','7.','8.'],'die Reihenfolge im Programm');
+  for(const o of prog)assert.ok(o.x>=101&&o.x<=155&&o.y>=44&&o.y<=78,o.id+' liegt auf der Bühne im Bild');
+  assert.equal(RAEUME.zuschauerraum.orte.some(o=>/^prog/.test(o.id)),false);
+  const z=endeAkt3();Object.assign(z.flaggen,{loge_frei:true});z.raum='zuschauerraum';assert.equal(WELT.eintritt(z,RAEUME),null);
+  const zl=ort('zuschauerraum','zur_loge');assert.deepEqual([zl.art,zl.fuehrt,zl.ziel],['ausgang','Loge',['loge','tuer']]);assert.equal(WELT.sichtbar(z,zl,'zuschauerraum'),true);assert.equal(WELT.sichtbar(endeAkt3(),zl,'zuschauerraum'),false,'erst mit loge_frei');
+  assert.equal(ort('loge','tuer').fuehrt,'Zuschauerraum');z.raum='loge';assert.equal(WELT.eintritt(z,RAEUME),'tsch_loge');
+  const l=ort('loge','tsch_loge');assert.equal(l.art,'gespraech');assert.equal(l.figur,undefined);
+  let r=sprich(z,'tsch_loge');assert.equal(r.ende,true);assert.ok(z.flaggen.finale);assert.equal(WELT.eintritt(z,RAEUME),null);
+  assert.equal(WELT.raumBild(z,RAEUME,'zuschauerraum'),'img/szenen/zuschauerraum-probe.jpg','Vorhang auf');assert.equal(WELT.raumBild(z,RAEUME,'loge'),'img/szenen/loge.jpg');
+  for(const o of prog)assert.equal(WELT.sichtbar({...z,flaggen:{...z.flaggen,['kennt:'+o.melodie]:true}},o,'loge'),true,o.id);
   z.flaggen['kennt:trepak']=true;const h4=WELT.ausloesen(WELT.klon(z),RAEUME,'prog4');assert.equal(h4.art,'hoeren');assert.equal(h4.melodie,'trepak');
-  assert.equal(WELT.knoten(z,RAEUME,'loge','zettel').optionen.length,2);
-  const ab=WELT.waehle(z,RAEUME,'loge','zettel',1);assert.equal(ab.weiter,'applaus');WELT.waehle(z,RAEUME,'loge','applaus',0);
-  assert.match(WELT.knoten(z,RAEUME,'loge','echt').lines.join(' '),/Mariinski/);assert.ok(!/1892/.test(zeilen(l)),'das Jahr steht nur im Wissen');assert.match(KATALOG.wissen.urauffuehrung.text,/18\. Dezember 1892.*Mariinski-Theater/);
-  const e=WELT.waehle(z,RAEUME,'loge','echt',0);assert.equal(e.weiter,'schluss');const f=WELT.waehle(z,RAEUME,'loge','schluss',0);assert.equal(f.akt_ende,4);assert.ok(z.flaggen.akt4_ende&&z.flaggen.spiel_ende);assert.ok(KATALOG.wissen.akt4);
-  assert.equal(WELT.ausloesen(z,RAEUME,'loge').knoten,'danach','danach bleibt das Spiel offen');
-  const aend=[];for(const[rid,o]of alleOrte())for(const n of knoten(o))for(const a of n.optionen)if(a.akt_ende===4)aend.push(rid+'.'+o.id);assert.deepEqual(aend,['zuschauerraum.loge']);
+  assert.equal(WELT.knoten(z,RAEUME,'tsch_loge','zettel').optionen.length,2);
+  const ab=WELT.waehle(z,RAEUME,'tsch_loge','zettel',1);assert.equal(ab.weiter,'applaus');WELT.waehle(z,RAEUME,'tsch_loge','applaus',0);
+  assert.match(WELT.knoten(z,RAEUME,'tsch_loge','echt').lines.join(' '),/Mariinski/);assert.ok(!/1892/.test(zeilen(l)),'das Jahr steht nur im Wissen');assert.match(KATALOG.wissen.urauffuehrung.text,/18\. Dezember 1892.*Mariinski-Theater/);
+  const e=WELT.waehle(z,RAEUME,'tsch_loge','echt',0);assert.equal(e.weiter,'schluss');const f=WELT.waehle(z,RAEUME,'tsch_loge','schluss',0);assert.equal(f.akt_ende,4);assert.ok(z.flaggen.akt4_ende&&z.flaggen.spiel_ende);assert.ok(KATALOG.wissen.akt4);
+  assert.equal(WELT.ausloesen(z,RAEUME,'tsch_loge').knoten,'danach','danach bleibt das Spiel offen');
+  const aend=[];for(const[rid,o]of alleOrte())for(const n of knoten(o))for(const a of n.optionen)if(a.akt_ende===4)aend.push(rid+'.'+o.id);assert.deepEqual(aend,['loge.tsch_loge']);
 });
 test('Hören-Orte von Akt 4: das ganze Orchester spielt nur bei einer Probe oder im Finale; die Stücke zählen im Aufgabenbuch nur einmal',()=>{
-  const h=alleOrte().filter(([,o])=>o.art==='hoeren'&&o.akt===4);assert.equal(h.length,10);
-  for(const[rid,o]of h){assert.equal(o.fassung,'orchester',o.id);assert.ok(o.probe,o.id);assert.ok(['orchestergraben','zuschauerraum'].includes(rid),o.id)}
+  const h=alleOrte().filter(([rid,o])=>o.art==='hoeren'&&(o.akt===4||rid==='loge'));assert.equal(h.length,10);
+  for(const[rid,o]of h){assert.equal(o.fassung,'orchester',o.id);assert.ok(o.probe,o.id);assert.ok(['orchestergraben','loge'].includes(rid),o.id)}
   const z=WELT.neu(RAEUME,require('../raeume.js').START),a=WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).neben;
   assert.deepEqual([a.stuecke.je[1].vorhanden,a.stuecke.je[2].vorhanden,a.stuecke.je[3].vorhanden,a.stuecke.je[4].vorhanden],[3,2,4,0],'ein Stück zählt im ersten Akt, in dem es zu hören ist');
   assert.deepEqual([a.nussknacker.je[4].vorhanden,a.instrumente.je[4].vorhanden],[2,0]);
@@ -129,7 +134,7 @@ test('Hören-Orte von Akt 4: das ganze Orchester spielt nur bei einer Probe oder
 test('Freigabe-Schnitt: solange Akt 4 nicht freigegeben ist, gibt es keinen Auftakt, keine Treppe zur Probebühne und keine Loge',()=>{
   const z=endeAkt3();const A=AKTE.map(a=>({...a,freigegeben:a.akt<=3}));WELT.freigabe(z,A);assert.equal(z.frei,3);
   z.raum='orchestergraben';assert.equal(WELT.eintritt(z,RAEUME),null);
-  for(const k of['zuschauerraum.buehnentreppe','zuschauerraum.loge','orchestergraben.orchester_trepak','ballettsaal.trepak_probe','ballettsaal.warja_ueben','arbeitszimmer.notenpult7'])
+  for(const k of['zuschauerraum.buehnentreppe','zuschauerraum.zur_loge','orchestergraben.orchester_trepak','ballettsaal.trepak_probe','ballettsaal.warja_ueben','arbeitszimmer.notenpult7'])
     {const[rid,id]=k.split('.');assert.equal(WELT.sichtbar(z,ort(rid,id),rid),false,k)}
   assert.equal(WELT.sichtbar(z,ort('orchestergraben','floeten'),'orchestergraben'),false);
   assert.equal(WELT.sichtbar(z,ort('arbeitszimmer','notenpult6'),'arbeitszimmer'),false,'Pult 6 ist belegt');
