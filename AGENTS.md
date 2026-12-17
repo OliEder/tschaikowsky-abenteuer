@@ -63,4 +63,5 @@ Die Dateien der Stränge `kern`, `ansicht`, `offline` folgen den Plänen in `doc
 | Stand je Strang | `docs/arbeit/<strang>.md` | nach jeder Aufgabe, im selben Commit |
 | Entwurf, Pläne | `docs/superpowers/` | nur auf Anweisung des Auftraggebers |
 | Herkunft von Bildern und Aufnahmen | `docs/medien.md` | bei jedem neuen Medium |
+| Verbrauch an Credits und Tokens | `docs/kosten.md` | nach jeder Sitzung mit Erzeugungen oder Agenten, durch die Integration |
 | Block „Stand“, Drehbuch | `README.md`, `STATUS.md`, `docs/drehbuch.*` | `npm run doku` nach jeder Änderung, geprüft von `npm test` |
