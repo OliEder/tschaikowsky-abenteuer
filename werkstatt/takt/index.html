@@ -64,7 +64,7 @@ a{color:#7a2e1d}
 <div id="knoepfe" role="group" aria-label="Instrument"></div>
 
 <section id="menue" class="tafel" aria-label="Auswahl">
-  <h1>Notenspiel <a class="klein" href="../">Werkstatt</a></h1>
+  <h1>Notenspiel <a class="klein" href="../">Werkstatt</a> <button type="button" id="voll" class="knopf klein" hidden>Vollbild</button></h1>
   <div class="zeile"><span>Spielen</span><div class="zeile" id="w-stufe" role="group" aria-label="Stufe"></div></div>
   <div class="zeile"><span>Tempo</span><div class="zeile" id="w-tempo" role="group" aria-label="Tempo"></div><span class="klein" id="tempo-hilfe" style="font-weight:400"></span></div>
   <div class="zeile"><span>Instrument</span><div class="zeile" id="w-inst" role="group" aria-label="Instrument"></div><span class="klein" id="inst-hilfe" style="font-weight:400"></span></div>
@@ -85,5 +85,13 @@ a{color:#7a2e1d}
 </main>
 <script src="../../raeume.js"></script>
 <script src="takt.js"></script>
+<script>
+/* Vollbild: nur zeigen, wo der Browser es kann (am iPhone geht es nur über „Zum Home-Bildschirm“) */
+(()=>{const k=document.getElementById('voll'),el=document.documentElement,an=el.requestFullscreen||el.webkitRequestFullscreen,aus=document.exitFullscreen||document.webkitExitFullscreen;
+  if(!k||!an)return;k.hidden=false;
+  const ist=()=>document.fullscreenElement||document.webkitFullscreenElement,zeige=()=>{k.textContent=ist()?'Vollbild aus':'Vollbild'};
+  k.addEventListener('click',()=>{try{Promise.resolve(ist()?aus.call(document):an.call(el)).catch(()=>{})}catch(e){}});
+  document.addEventListener('fullscreenchange',zeige);document.addEventListener('webkitfullscreenchange',zeige)})();
+</script>
 </body>
 </html>
