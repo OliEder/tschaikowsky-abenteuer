@@ -1,14 +1,15 @@
 /* Tests für tools/paket.js: Dateilisten, Version, paket.json und die Versionszeile in sw.js. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const{spawnSync}=require('node:child_process');
-const{baue,schreibe,aktuell,WURZEL,ORDNER}=require('../tools/paket.js');
+const{baue,schreibe,aktuell,wurzel,ORDNER}=require('../tools/paket.js');
 
 const SW="const VERSION='dev';\n// Rest\n";
 function werkstatt(t){
   const root=fs.mkdtempSync(path.join(os.tmpdir(),'paket-'));
   t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
   const datei=(rel,inhalt)=>{fs.mkdirSync(path.dirname(path.join(root,rel)),{recursive:true});fs.writeFileSync(path.join(root,rel),inhalt)};
-  for(const f of WURZEL)datei(f,'x');
+  datei('skripte.json',JSON.stringify(['data.js','ansicht.js','ansicht/raetsel/zuordnen.js','app.js'])); // Skripte kommen aus skripte.json; die Teildatei in einem Unterordner muss mit
+  for(const f of wurzel(root))datei(f,'x');
   for(const o of ORDNER)fs.mkdirSync(path.join(root,o),{recursive:true});
   datei('sw.js',SW);
   datei('audio/vo/a.mp3','aaaa');datei('audio/nk/marsch.mp3','mm');datei('audio/nk/ganz/marsch.mp3','MMMMMM');
@@ -19,14 +20,14 @@ const keinePaketJson=root=>assert.equal(fs.existsSync(path.join(root,'paket.json
 
 test('baue: Grundpaket ohne ganze Stücke, versteckte Dateien und Ordner, Musikpaket getrennt',(t)=>{
   const{root}=werkstatt(t),p=baue(root);
-  assert.deepEqual(p.grund,[...WURZEL,'audio/vo/a.mp3','audio/nk/marsch.mp3','audio/stuecke/walzer/walzer-summen-38-60.mp3','audio/stuecke/zeiten.json','audio/spiel/floete/c5.mp3','img/fig/pip.webp','img/szene0.jpg']);
+  assert.deepEqual(p.grund,[...wurzel(root),'audio/vo/a.mp3','audio/nk/marsch.mp3','audio/stuecke/walzer/walzer-summen-38-60.mp3','audio/stuecke/zeiten.json','audio/spiel/floete/c5.mp3','img/fig/pip.webp','img/szene0.jpg']);
   assert.deepEqual(p.musik,['audio/nk/ganz/marsch.mp3']);
   assert.equal(p.bytes.musik,6);
 });
 
 test('baue: bytes.grund ist die Summe der Dateigrößen',(t)=>{
   const{root}=werkstatt(t);
-  assert.equal(baue(root).bytes.grund,WURZEL.length+4+2+2+2+2+2+2); // je 1 Byte pro Wurzeldatei, dann a.mp3, marsch.mp3, walzer-summen (stuecke), zeiten.json, c5.mp3 (spiel), szene0.jpg, pip.webp
+  assert.equal(baue(root).bytes.grund,wurzel(root).length+4+2+2+2+2+2+2); // je 1 Byte pro Wurzeldatei, dann a.mp3, marsch.mp3, walzer-summen (stuecke), zeiten.json, c5.mp3 (spiel), szene0.jpg, pip.webp
 });
 
 test('baue: Version ändert sich mit dem Inhalt, nicht ohne',(t)=>{
@@ -86,7 +87,7 @@ test('sw.js mit zwei Versionszeilen (Merge-Konflikt) oder fehlend: schreibe und 
 });
 
 test('Kommandozeile: unbekanntes Argument Exit 2, kaputtes sw.js Exit 1, --pruefen meldet veraltet und danach aktuell',(t)=>{
-  const{root,datei}=werkstatt(t);datei('tools/paket.js',fs.readFileSync(require.resolve('../tools/paket.js'))); // Kopie, damit nur die Werkstatt betroffen ist
+  const{root,datei}=werkstatt(t);datei('tools/paket.js',fs.readFileSync(require.resolve('../tools/paket.js')));datei('tools/skripte.js',fs.readFileSync(require.resolve('../tools/skripte.js'))); // Kopie, damit nur die Werkstatt betroffen ist
   const lauf=(...a)=>spawnSync(process.execPath,[path.join(root,'tools/paket.js'),...a],{encoding:'utf8'});
   let r=lauf('--pruefe');
   assert.equal(r.status,2);assert.match(r.stderr,/Aufruf: npm run paket \| npm run pruefe:paket/);keinePaketJson(root);
@@ -96,6 +97,19 @@ test('Kommandozeile: unbekanntes Argument Exit 2, kaputtes sw.js Exit 1, --pruef
   assert.equal(r.status,1);assert.match(r.stdout,/npm run paket/);
   assert.equal(lauf().status,0);
   assert.equal(lauf('--pruefen').status,0);
+});
+
+test('baue: jede Datei aus skripte.json ist im Grundpaket (auch in Unterordnern), vor den Ordnern, in der Reihenfolge der Liste; eine fehlende ist ein Fehler',(t)=>{
+  const{root}=werkstatt(t),g=baue(root).grund;
+  assert.deepEqual(g.slice(0,7),['index.html','welt.css','manifest.webmanifest','data.js','ansicht.js','ansicht/raetsel/zuordnen.js','app.js']);
+  fs.rmSync(path.join(root,'ansicht/raetsel/zuordnen.js'));
+  assert.throws(()=>baue(root),/fehlt: ansicht\/raetsel\/zuordnen\.js/);
+});
+
+test('wurzel: die echte skripte.json steht vollständig in der Wurzel des Pakets',()=>{
+  const root=path.join(__dirname,'..'),w=wurzel(root);
+  for(const f of JSON.parse(fs.readFileSync(path.join(root,'skripte.json'),'utf8')))assert.ok(w.includes(f),f+' fehlt in der Wurzel des Pakets');
+  assert.ok(baue(root).grund.includes('ansicht/raetsel/zuordnen.js'));
 });
 
 test('baue: der Ordner werkstatt gehört nicht zum Paket',(t)=>{

@@ -1,17 +1,18 @@
 {
- "version": "5d2c6b3aec18",
+ "version": "b717c7345714",
  "grund": [
   "index.html",
-  "app.js",
-  "data.js",
-  "neuigkeiten.js",
-  "abspann.js",
-  "raeume.js",
-  "welt.js",
-  "ansicht.js",
-  "offline.js",
   "welt.css",
   "manifest.webmanifest",
+  "data.js",
+  "raeume.js",
+  "welt.js",
+  "abspann.js",
+  "ansicht.js",
+  "ansicht/raetsel/zuordnen.js",
+  "offline.js",
+  "neuigkeiten.js",
+  "app.js",
   "audio/vo/00614744.mp3",
   "audio/vo/00bdddcb.mp3",
   "audio/vo/028df92c.mp3",
@@ -631,7 +632,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 42090756,
+  "grund": 42091630,
   "musik": 0
  }
 }
