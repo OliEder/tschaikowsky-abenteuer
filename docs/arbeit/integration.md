@@ -36,6 +36,25 @@ Abgekoppelte Prozesse (`nohup … &`) überleben in dieser Umgebung nicht; lange
 
 **Hinweis zum nächsten Merge von `strang/kern`:** In 0.19.1-alpha hat die Integration in `raeume.js` die Plätze von Warja, Kolja und Sonja im Ballettsaal von Hand auf die Werte von kern gesetzt (72/92, 88/80, 104/92), weil am Telefon die Bank mit den Ballettschuhen verdeckt war. Bei einem Konflikt an diesen Zeilen gilt die Fassung von kern.
 
+## Auftrag „Plakat“ vom 17.12.2026 (der Auftraggeber: „baue es ein“)
+Vorlage zum Ansehen: die Vorschauseiten der Sitzung (`plakat.html`, `theaterplatz.html`, im Scratchpad unter `plakat-neu/`, überleben keinen Neustart) und `docs/medien.md`, Abschnitt „Das Nussknacker-Plakat und erste Bildfolgen“. Die Bilder liegen auf `strang/medien` (43a66f6). Festgelegt: Das Nussknacker-Plakat hängt **von Anfang an**; neu ist später nur, dass es lose ist. Es wird also kein Satz „das neue Plakat wurde aufgehängt“ gebraucht.
+
+**kern** (`raeume.js`, Tests):
+1. Alle Texte durchsehen, die das Plakat beschreiben (Pips Hinweise, Ansehen, Erzählerin, Bildkarten): keine Ballerina mehr, sondern der Nussknacker mit Clara vor dem Weihnachtsbaum. Der Wortlaut auf dem Plakat bleibt.
+2. `GEGENSTAENDE.plakat.schau`: `oben` und `unten` entfallen, der Text steht im Bild `img/gegenstaende/plakat.jpg` (720×964).
+3. Ablauf am losen Plakat: Beim Einrollen fällt das Notenstück zu Boden, Pip hebt es auf und gibt es erst her, wenn seine Frage beantwortet ist. Prüfen, ob Texte und Zustände dazu passen (wer hat das Stück wann); das Rätsel ist „unabdingbar“ im Sinn von Regel 15 (kein Scheitern, keine fühlbare Sonderhilfe).
+4. Daten für die Darstellung: am Ort des losen Plakats in der Totale eine Bildfolge (`img/anim/plakat-ecke-theater.webp`, Feld 44×44 an Szenenpixel 750/451.67, Folge 0,1,0,1,0 mit Pause), am Plakat der Nahansicht „einrollen“, bei Pip mit dem Stück `img/anim/pip-fetzen.webp`. Feldnamen mit `ansicht` abstimmen (Wünsche in den Strangdateien).
+5. Später, mit Quelle: Hinweis im Spiel, dass Bildplakate in Sankt Petersburg erst 1897 gezeigt wurden (erste internationale Plakatausstellung). Der Halbsatz „1892 hatten Plakate nur Text“ ist noch nicht belegt.
+
+**ansicht** (`ansicht.js`, `welt.css`, Tests, `werkstatt/`):
+1. Bildfolgen abspielen: Streifen aus gleich großen Einzelbildern, Folge und Pause als Daten, Schleife oder einmal; bei `prefers-reduced-motion` steht das erste Bild.
+2. Einrollen gerechnet (nicht erzeugt): Das Plakat wird von unten nach oben abgedeckt, an der Kante wandert eine Papierrolle mit, die dicker wird; Motiv und Schrift stehen still. Danach liegt das leere Brett frei (`plakatwand-leer.jpg`) und die Rolle wandert als `plakat-rolle.webp` in die Tasche.
+3. Der Notenfetzen löst sich, wenn die Rolle ihn freigibt, trudelt nach unten aus dem Bild; danach kommt Pip von unten ins Bild und winkt mit dem Stück (Bildfolge), dann beginnt seine Frage.
+4. Die Strecke zuerst als Seite `werkstatt/plakat/` (Regel 14), dann Einbau; Durchspiel-Test dazu.
+5. Der Plakattext wird nicht mehr von der Ansicht gesetzt (Befund B11 ändert sich entsprechend).
+
+**medien** (Integration): `plakatwand-leer.jpg` glätten (Abdruck des alten Plakats), `plakat-rolle.webp` ohne rosa Ballerina, eine gezeichnete Papierrolle für das Einrollen, Notenfetzen als Bild passend zu den übrigen Notenstücken; Laufanimationen der Spieler (Proben liegen vor, Seitenansichten fehlen).
+
 ## Als Nächstes, in dieser Reihenfolge
 1. Berichte der drei zuletzt laufenden Agenten einsammeln: Sie gehören zur alten Sitzung und melden sich dort; in der neuen Sitzung zählt, was committet ist und in den Strangdateien steht. Nicht committete Arbeit in den Ordnern ansehen, fertig machen oder als Diff sichern.
 2. Die neuen Solofassungen sind auf `strang/medien`; kern trägt sie ein (siehe oben).
