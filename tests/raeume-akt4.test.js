@@ -85,7 +85,7 @@ test('Mäusekönig: neun Rätsel (acht Blätter und Tschaikowski) in fester Reih
   const ks=Array.from({length:9},(_,i)=>ort('kulissenlager','k'+(i+1)));
   const form=o=>Object.keys(o.raetsel).find(a=>['choice','zuordnen','reihenfolge'].includes(a));
   assert.deepEqual(ks.map(form),['choice','reihenfolge','choice','zuordnen','choice','choice','zuordnen','choice','choice']);
-  ks.forEach((o,i)=>{assert.deepEqual([o.x,o.y],[157,46]);assert.ok(o.zeige.wenn.includes(i?'k_r'+i:'k_start'),o.id);assert.deepEqual(o.zeige.nicht,['k_r'+(i+1)]);assert.equal(o.flagge,'k_r'+(i+1));assert.equal(o.hinweise.length,3,'drei Stufen');assert.ok(o.nach[0].startsWith('K|'))});
+  ks.forEach((o,i)=>{assert.deepEqual([o.x,o.y],[153,62]);assert.ok(o.zeige.wenn.includes(i?'k_r'+i:'k_start'),o.id);assert.deepEqual(o.zeige.nicht,['k_r'+(i+1)]);assert.equal(o.flagge,'k_r'+(i+1));assert.equal(o.hinweise.length,3,'drei Stufen');assert.ok(o.nach[0].startsWith('K|'))});
   /* Regel 15: kein Scheitern, nichts Sonderhilfe; die Antwort gehört für alle zum Rätsel */
   for(const o of ks){const q=o.raetsel,t=[q.why,...(q.falsch||[])].filter(Boolean).join(' ');assert.ok(t.startsWith('K|'),o.id);assert.ok(!/helf|noch einmal|nochmal|versuch|\d/i.test(t),o.id+': '+t);assert.equal(o.braucht,undefined,o.id+': die Kette hält niemanden mit einer Bedingung fest')}
   for(const m of['walzer','ouverture','chinesisch','arabisch'])assert.ok(KATALOG.melodien[m]);
@@ -155,4 +155,20 @@ test('Neue Sprecher und Figuren von Akt 4: der Mäusekönig spricht mit seinem Z
   const zl=AKT4_ORTE().flatMap(k=>{const[rid,id]=k.split('.');return WELT.zeilenVon(ort(rid,id))});assert.ok(zl.some(t=>t.startsWith('K|')));
   for(const t of zl)assert.match(t,/^[EPTGIWKCO]\|/,t);
   assert.equal(FIGUREN.koenig,undefined);
+});
+/* Programmzettel: nur das Anhören in der Loge setzt prog_gehoert:<melodie>; das Ende hängt nicht davon ab */
+test('Finale ohne Zwang: prog_gehoert:<melodie> setzt nur das Hören in der Loge, das Ende der Aufführung bleibt immer offen',()=>{
+  const prog=Array.from({length:8},(_,i)=>ort('loge','prog'+(i+1)));
+  for(const o of prog)assert.equal(o.flagge,'prog_gehoert:'+o.melodie,o.id);
+  for(const[rid,o]of alleOrte())if(rid!=='loge'||!/^prog\d$/.test(o.id))assert.ok(!String(o.flagge||'').startsWith('prog_gehoert'),rid+'.'+o.id);
+  const z=endeAkt3();Object.assign(z.flaggen,{loge_frei:true,finale:true});z.raum='loge';
+  assert.equal(Object.keys(z.flaggen).some(f=>f.startsWith('prog_gehoert:')),false,'gehoert:<melodie> aus Akt 3 zählt nicht');
+  assert.equal(WELT.ausloesen(WELT.klon(z),RAEUME,'tsch_loge').knoten,'zettel','ohne ein Stück: Zettel, das Ende ist wählbar');
+  const z1=WELT.klon(z);for(const f of Object.keys(z1.flaggen))if(f.startsWith('kennt:'))z1.flaggen[f]=true;
+  WELT.ausloesen(z1,RAEUME,'prog5');assert.ok(z1.flaggen['prog_gehoert:trepak']);assert.equal(Object.keys(z1.flaggen).filter(f=>f.startsWith('prog_gehoert:')).length,1);
+  /* ohne Zwang: das Ende hängt an keinem Merkzeichen, gleich wie viele Stücke gehört wurden */
+  const zett=WELT.knoten(z1,RAEUME,'tsch_loge','zettel');assert.equal(WELT.waehle(WELT.klon(z1),RAEUME,'tsch_loge','zettel',1).weiter,'applaus');assert.ok(!zett.optionen.some(a=>a.braucht||a.wenn));
+  for(const o of prog)WELT.ausloesen(z1,RAEUME,o.id);assert.equal(Object.keys(z1.flaggen).filter(f=>f.startsWith('prog_gehoert:')).length,8);
+  assert.equal(WELT.ausloesen(WELT.klon(z1),RAEUME,'tsch_loge').knoten,'zettel','auch mit allen acht bleibt der Zettel, nichts ist Pflicht');
+  for(const k of['zettel','applaus','echt','schluss'])assert.ok(!JSON.stringify(ort('loge','tsch_loge').knoten[k]).includes('prog_gehoert'),k);
 });

@@ -210,6 +210,7 @@ function erzeuge(opt={}){
     const m=/^([a-z_]+):(.+)$/.exec(String(n));
     if(m){const[,f,id]=m;
       if(f==='gehoert')return{ja:'das Kind die Melodie „'+melName(id)+'“ gehört hat',nein:'das Kind die Melodie „'+melName(id)+'“ noch nicht gehört hat',was:'Die Melodie „'+melName(id)+'“ wurde gehört (sie steht im Notizbuch).'};
+      if(f==='prog_gehoert')return{ja:'das Kind „'+melName(id)+'“ in der Loge gehört hat',nein:'das Kind „'+melName(id)+'“ in der Loge noch nicht gehört hat',was:'„'+melName(id)+'“ wurde in der Loge beim Finale gehört (Programmzettel).'};
       if(f==='kennt')return{ja:'das Kind den Namen „'+melName(id)+'“ kennt',nein:'das Kind den Namen „'+melName(id)+'“ noch nicht kennt',was:'Das Kind kennt den Namen der Melodie „'+melName(id)+'“.'};
       if(f==='gelernt')return{ja:'das Kind „'+wName(id)+'“ gelesen hat',nein:'das Kind „'+wName(id)+'“ noch nicht gelesen hat',was:'„'+wName(id)+'“ ist gelesen und steht im Notizbuch.'};
       if(f==='geklaert')return{ja:'das Rätsel zu „'+wName(id)+'“ gelöst ist',nein:'das Rätsel zu „'+wName(id)+'“ noch offen ist',was:'Das Rätsel zu „'+wName(id)+'“ ist gelöst; Erinnerungen ans Notizbuch dazu hören auf.'};

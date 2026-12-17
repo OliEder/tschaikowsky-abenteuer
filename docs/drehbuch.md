@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit b7adafe vom 2026-12-17
+Stand der Daten: Commit 4b8eb83 vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -2045,7 +2045,7 @@ _Zu sehen, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat._
         - → weiter bei „Begrüßung“ ([steht oben](#kn-orchestergraben-dirigent-hallo))
   - Das Kind: **„Wie sitzt ein Orchester?“** _(nur, wenn der Dirigent das Kind um das siebte Blatt gebeten hat)_
     - <a id="kn-orchestergraben-dirigent-sitzen"></a>**Abschnitt „Sitzen“** `sitzen`
-      - `ORG-dirigent-07` **Dirigent:** Jede Familie hat ihren festen Platz. Vorn bei mir sitzen die Streicher, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk.
+      - `ORG-dirigent-07` **Dirigent:** Jede Familie hat meistens ihren Platz. Vorn bei mir sitzen die Streicher, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk.
       - `ORG-dirigent-08` **Dirigent:** Warum? Die leisen Instrumente sitzen vorn und die lauten hinten, damit sie die leisen nicht übertönen.
       - → Notizbuch: „Im Orchester hat jede Familie …“ wird eingetragen (Grundwissen).
       - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
@@ -2620,7 +2620,7 @@ _Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 <a id="ort-ballettsaal-warja_ueben"></a>
 #### Warja am Klavier · Rätsel
 
-_Oben links im Bild · Kennung `ballettsaal.warja_ueben`_
+_Oben in der Mitte im Bild · Kennung `ballettsaal.warja_ueben`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
@@ -4160,7 +4160,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist und die Loge im Zuschauerraum noch nicht
           - `PRO-tsch_buehne-10` **Pip:** Das ist die Schrift des Mäusekönigs! Er hat ein Klangplättchen mitgenommen.
           - Das Kind: **„Können wir ein neues bauen lassen?“**
             - <a id="kn-probebuehne-tsch_buehne-neu"></a>**Abschnitt „Neu“** `neu`
-              - `PRO-tsch_buehne-11` **Tschaikowski:** Der Instrumentenbauer könnte ein neues gießen, aber das dauert Tage. So lange können wir nicht warten.
+              - `PRO-tsch_buehne-11` **Tschaikowski:** Der Instrumentenbauer könnte ein neues anfertigen, aber das dauert Tage. So lange können wir nicht warten.
               - `PRO-tsch_buehne-12` **Pip:** Dann holen wir das Plättchen zurück! Ich kenne den Weg durch das Kulissenlager unter der Bühne.
               - Das Kind: **„Dann los!“**
                 - → Die Celesta klingt falsch, ein Klangplättchen fehlt. Tschaikowski schickt das Kind los; durch die Luke geht es ins Kulissenlager (Wendung von Akt 4).
@@ -4336,7 +4336,7 @@ _Links im Bild · führt: Probebühne · Randnotiz: große Tippfläche aus einem
 <a id="ort-kulissenlager-koenig"></a>
 #### Mäusekönig · Gespräch
 
-_Figur, unten rechts im Bild · Kennung `kulissenlager.koenig`_
+_Figur, unten in der Mitte im Bild · Kennung `kulissenlager.koenig`_
 
 - **Das Gespräch beginnt** – Wenn das Kind den Mäusekönig zur Uraufführung eingeladen hat: „Danach“. Wenn das Kind das Klangplättchen der Celesta hat: „Beleidigt“. Wenn das Kind alle neun Rätsel des Mäusekönigs gelöst hat: „Abgabe“. Wenn das Kind beim Mäusekönig mitspielt: „Weiter“. Sonst: „Auftritt“.
 - <a id="kn-kulissenlager-koenig-auftritt"></a>**Abschnitt „Auftritt“** `auftritt`
@@ -4453,7 +4453,7 @@ _Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel
   - Karte 3: Kaffee → „Der Arabische Tanz“. `s_kaffee`
   - Karte 4: Schokolade → „Der Spanische Tanz“. `s_schokolade`
 - Bei einer falschen Zuordnung:
-  - `KUL-k4-02` **Mäusekönig:** Nicht ganz. Der Tee kam aus China, der Kaffee aus Arabien, die Schokolade aus Spanien. _(falsch)_
+  - `KUL-k4-02` **Mäusekönig:** Nicht ganz. Der Tee kam aus China, der Kaffee aus Arabien, zur Schokolade gehört der Spanische Tanz. _(falsch)_
   - `KUL-k4-03` **Mäusekönig:** Und Marzipan tanzt in vielen Aufführungen beim Tanz der Rohrflöten. _(falsch)_
 - **Gelöst:**
   - `KUL-k4-04` **Mäusekönig:** Du kennst dich aus. Ich werde ganz kleinlaut …
@@ -4461,7 +4461,7 @@ _Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k4-05` **Pip:** Vier Köstlichkeiten, vier Tänze. _(Stufe 1)_
   - `KUL-k4-06` **Pip:** Die Händlerin und Iwanow haben dir erzählt, welche Köstlichkeit zu welchem Land gehört. _(Stufe 2)_
-  - `KUL-k4-07` **Pip:** Der Tee kam aus China, der Kaffee aus Arabien, die Schokolade aus Spanien. Das Marzipan tanzt bei den Rohrflöten. _(Stufe 3)_
+  - `KUL-k4-07` **Pip:** Der Tee kam aus China, der Kaffee aus Arabien, zur Schokolade gehört der Spanische Tanz. Das Marzipan tanzt bei den Rohrflöten. _(Stufe 3)_
 
 <a id="ort-kulissenlager-k5"></a>
 #### Spiegel: fünftes Rätsel · Rätsel
@@ -4643,7 +4643,7 @@ _Unten rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Ken
       - Das Kind: **„Wie war es damals wirklich?“**
         - <a id="kn-loge-tsch_loge-echt"></a>**Abschnitt „Echt“** `echt`
           - `LOG-tsch_loge-08` **Tschaikowski:** Die wirkliche Uraufführung war im Dezember im Mariinski-Theater in Sankt Petersburg.
-          - `LOG-tsch_loge-09` **Tschaikowski:** Zuerst gefiel das Ballett nicht allen. Heute spielt man es jedes Jahr zu Weihnachten auf der ganzen Welt.
+          - `LOG-tsch_loge-09` **Tschaikowski:** Heute führt man es vielerorts zur Weihnachtszeit auf.
           - → Notizbuch: „Der Nussknacker wurde am 18. …“ wird eingetragen (Grundwissen).
           - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
             - `LOG-tsch_loge-10` **Tschaikowski:** Die wirkliche Uraufführung steht in deinem Notizbuch. _(Wiederholung)_
@@ -5166,12 +5166,12 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | <a id="nb-petipa"></a>**Die Tänze im Nussknacker hat …** | Zusatzwissen | Die Tänze im Nussknacker hat Lew Iwanow einstudiert, weil Ballettmeister Marius Petipa krank war. So steht es in vielen Berichten; manche zweifeln daran. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt) |
 | <a id="nb-blatt6"></a>**Auf dem sechsten Notenblatt steht …** | Grundwissen | Auf dem sechsten Notenblatt steht der Arabische Tanz. Er ist langsam und geheimnisvoll: Die Streicher spielen gedämpft, darüber seufzen die Holzbläser. Im Ballett steht er für den Kaffee. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6) |
 | <a id="nb-familien"></a>**Ein Orchester besteht aus vier …** | Grundwissen | Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk. Streicher streicht oder zupft man, Holz- und Blechbläser bläst man, das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
-| <a id="nb-sitzordnung"></a>**Im Orchester hat jede Familie …** | Grundwissen | Im Orchester hat jede Familie ihren Platz: Die Streicher sitzen vorn beim Dirigenten, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk. Die leisen Instrumente sitzen vorn, die lauten hinten, damit sie die leisen nicht übertönen. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
+| <a id="nb-sitzordnung"></a>**Im Orchester hat jede Familie …** | Grundwissen | Im Orchester hat jede Familie meistens ihren Platz: Die Streicher sitzen vorn beim Dirigenten, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk. Die leisen Instrumente sitzen vorn, die lauten hinten, damit sie die leisen nicht übertönen. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
 | <a id="nb-blatt7"></a>**Auf dem siebten Notenblatt steht …** | Grundwissen | Auf dem siebten Notenblatt steht der Trepak, ein russischer Tanz. Er ist schnell, laut und stampfend, und er wird immer schneller. In vielen Aufführungen tanzen dazu Zuckerstangen. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7) |
 | <a id="nb-blatt8"></a>**Auf dem achten Notenblatt steht …** | Grundwissen | Auf dem achten Notenblatt steht der Tanz der Zuckerfee. Er klingt zart und geheimnisvoll, wie kleine Glöckchen, denn die Celesta spielt die Melodie. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8) |
 | <a id="nb-probebuehne"></a>**Auf einer Probebühne üben die …** | Zusatzwissen | Auf einer Probebühne üben die Künstler, bevor sie auf der großen Bühne stehen. Dort steht oft schon das Bühnenbild, damit alle den Platz kennen. | [Versteckter Nussknacker (Probebühne)](#ort-probebuehne-nuss) |
 | <a id="nb-lager"></a>**Im Kulissenlager warten die alten …** | Zusatzwissen | Im Kulissenlager warten die alten Kulissen eines Theaters, bis man sie wieder braucht. Sie hängen oft an Seilen und lassen sich schnell wechseln. | [Versteckter Nussknacker (Kulissenlager unter der Bühne)](#ort-kulissenlager-nuss) |
-| <a id="nb-urauffuehrung"></a>**Der Nussknacker wurde am 18. …** | Grundwissen | Der Nussknacker wurde am 18. Dezember 1892 im Mariinski-Theater in Sankt Petersburg zum ersten Mal aufgeführt. Zuerst gefiel das Ballett nicht allen. Heute spielt man es jedes Jahr zu Weihnachten auf der ganzen Welt. | [Tschaikowski (Loge)](#ort-loge-tsch_loge) |
+| <a id="nb-urauffuehrung"></a>**Der Nussknacker wurde am 18. …** | Grundwissen | Der Nussknacker wurde am 18. Dezember 1892 im Mariinski-Theater in Sankt Petersburg zum ersten Mal aufgeführt. Heute führt man es vielerorts zur Weihnachtszeit auf. | [Tschaikowski (Loge)](#ort-loge-tsch_loge) |
 | <a id="nb-akt4"></a>**Akt 4 ist geschafft: Alle …** | Grundwissen | Akt 4 ist geschafft: Alle acht Blätter lagen auf Tschaikowskis Pult, die Celesta klingt wieder, und der Nussknacker wurde aufgeführt. Du kennst die Familien des Orchesters und ihre Plätze und hast viele Tänze, Instrumente und Geschichten kennengelernt. | [Tschaikowski (Loge)](#ort-loge-tsch_loge) |
 | <a id="nb-celesta_bau"></a>**Die Celesta sieht aus wie …** | Grundwissen | Die Celesta sieht aus wie ein kleines Klavier. Drückt man eine Taste, schlägt ein Hämmerchen auf ein Klangplättchen aus Stahl, das über einem Holzkästchen liegt. Lange Plättchen klingen tiefer, kurze höher. So klingt sie zart wie Glas. | [Instrumentenbauer (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-instrumentenbauer) |
 | <a id="nb-akt3"></a>**Akt 3 ist geschafft: Sechs …** | Grundwissen | Akt 3 ist geschafft: Sechs Blätter liegen auf Tschaikowskis Pult. Du kennst die Tänze aus fernen Ländern, kannst Klangfarben unterscheiden und weißt, wie die Celesta gebaut ist. Die Celesta bleibt bis zur Aufführung ein Geheimnis. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
@@ -5843,7 +5843,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `frachtbrief_da` | Das Kind hat im Arbeitszimmer den von Tschaikowski unterschriebenen Frachtbrief für die Kiste aus Paris mitgenommen. | [Frachtbrief (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-frachtbrief) | – |
 | `generalprobe` | Blatt 8 ist benannt, Tschaikowski ruft zur Generalprobe auf die Probebühne. Dort geht gleich die Celesta kaputt. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-celesta_b); [Celesta (Probebühne)](#ort-probebuehne-luecke); [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Celesta (Probebühne)](#ort-probebuehne-celesta_fertig) |
 | `harfe_gestimmt` | Das Kind hat in der Werkstatt die Saiten der großen Harfe von tief nach hoch gelegt und sie damit gestimmt; der Instrumentenbauer schenkt danach eine kleine Harfe. | [Große Harfe (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-saiten) | [Instrumentenbauer (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-instrumentenbauer) |
-| `hat_gehoert` | Das Kind hat mindestens eine Melodie gehört. | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Spieluhr (Theaterbüro)](#ort-buero-spieluhr); [Musikdose (Buchladen)](#ort-buchladen-musikdose); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [Musiker (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-musiker); [Spieluhr (Teestube)](#ort-teestube-spieluhr); [Matrose (Hafen)](#ort-hafen-matrose); [1. Ouvertüre (Loge)](#ort-loge-prog1); [2. Marsch (Loge)](#ort-loge-prog2); [3. Arabischer Tanz (Loge)](#ort-loge-prog3); [4. Chinesischer Tanz (Loge)](#ort-loge-prog4); [5. Trepak (Loge)](#ort-loge-prog5); [6. Tanz der Rohrflöten (Loge)](#ort-loge-prog6); [7. Blumenwalzer (Loge)](#ort-loge-prog7); [8. Tanz der Zuckerfee (Loge)](#ort-loge-prog8) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
+| `hat_gehoert` | Das Kind hat mindestens eine Melodie gehört. | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Spieluhr (Theaterbüro)](#ort-buero-spieluhr); [Musikdose (Buchladen)](#ort-buchladen-musikdose); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [Musiker (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-musiker); [Spieluhr (Teestube)](#ort-teestube-spieluhr); [Matrose (Hafen)](#ort-hafen-matrose) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
 | `hat_karte` | Das Kind hat den Stadtplan; draußen öffnet sich damit die Stadtkarte. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang); [Zurück in die Stadt (Vor dem Mariinski-Theater)](#ort-theater_aussen-strasse); [Wegweiser (Weihnachtsmarkt)](#ort-markt-wegweiser); [Zurück in die Stadt (Vor dem Buchladen)](#ort-buchladen_aussen-strasse); [Zurück in die Stadt (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-strasse); [Zurück in die Stadt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-strasse); [Zurück in die Stadt (Vor dem Kaffeehaus)](#ort-kaffeehaus_aussen-strasse); [Wegweiser (Hafen)](#ort-hafen-wegweiser); [Zurück in die Stadt (Vor der Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer_aussen-strasse) |
 | `k_r1` | Erstes Rätsel am Spiegel gelöst: Walzer, Mitzählen im Dreiertakt (Aufwärmen). | [Spiegel: erstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k1) | [Spiegel: erstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k1); [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2); [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
 | `k_r2` | Zweites Rätsel am Spiegel gelöst: Marsch, die Geschichte des Balletts in die richtige Reihenfolge bringen. | [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2) | [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2); [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
@@ -6015,6 +6015,14 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `nuss:teestube` | Der versteckte Nussknacker in „Teestube“ ist gefunden. | [Versteckter Nussknacker (Teestube)](#ort-teestube-nuss) | – |
 | `nuss:theater_aussen` | Der versteckte Nussknacker in „Vor dem Mariinski-Theater“ ist gefunden. | [Versteckter Nussknacker (Vor dem Mariinski-Theater)](#ort-theater_aussen-nuss) | – |
 | `nuss:zuschauerraum` | Der versteckte Nussknacker in „Zuschauerraum“ ist gefunden. | [Versteckter Nussknacker (Zuschauerraum)](#ort-zuschauerraum-nuss) | – |
+| `prog_gehoert:arabisch` | „Arabischer Tanz“ wurde in der Loge beim Finale gehört (Programmzettel). | [3. Arabischer Tanz (Loge)](#ort-loge-prog3) | – |
+| `prog_gehoert:chinesisch` | „Chinesischer Tanz“ wurde in der Loge beim Finale gehört (Programmzettel). | [4. Chinesischer Tanz (Loge)](#ort-loge-prog4) | – |
+| `prog_gehoert:marsch` | „Marsch“ wurde in der Loge beim Finale gehört (Programmzettel). | [2. Marsch (Loge)](#ort-loge-prog2) | – |
+| `prog_gehoert:ouverture` | „Ouvertüre“ wurde in der Loge beim Finale gehört (Programmzettel). | [1. Ouvertüre (Loge)](#ort-loge-prog1) | – |
+| `prog_gehoert:rohrfloeten` | „Tanz der Rohrflöten“ wurde in der Loge beim Finale gehört (Programmzettel). | [6. Tanz der Rohrflöten (Loge)](#ort-loge-prog6) | – |
+| `prog_gehoert:trepak` | „Trepak“ wurde in der Loge beim Finale gehört (Programmzettel). | [5. Trepak (Loge)](#ort-loge-prog5) | – |
+| `prog_gehoert:walzer` | „Blumenwalzer“ wurde in der Loge beim Finale gehört (Programmzettel). | [7. Blumenwalzer (Loge)](#ort-loge-prog7) | – |
+| `prog_gehoert:zuckerfee` | „Tanz der Zuckerfee“ wurde in der Loge beim Finale gehört (Programmzettel). | [8. Tanz der Zuckerfee (Loge)](#ort-loge-prog8) | – |
 
 <a id="bedienung"></a>
 ## Texte der Bedienung
@@ -6228,9 +6236,9 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Instrumente | 10 |
 | Gegenstände | 42 |
 | Versteckte Nussknacker | 22 |
-| Merkzeichen | 212 |
+| Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit b7adafe vom 2026-12-17
+Stand der Daten: Commit 4b8eb83 vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
