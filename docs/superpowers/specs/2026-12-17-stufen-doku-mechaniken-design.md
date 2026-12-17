@@ -35,7 +35,7 @@ Führt nacheinander aus:
 Nur, was aus den Dateien des Branches ablesbar ist, damit gleiche Dateien byteweise denselben Block ergeben:
 - Version (`?v=` in `index.html`) und Datum (`<meta name="stand">`),
 - freigegebene Akte (`AKTE` in `raeume.js`),
-- Zahl der Räume, Zahl der Unit-Tests (gezählte `test(`-Aufrufe in `tests/*.test.js`) und der Browser-Tests (`tests/e2e/*.spec.js`),
+- Zahl der Räume der Spielwelt (Testzahlen stehen nicht im Block: Die Browser-Tests entstehen in Schleifen und lassen sich nicht aus den Dateien zählen),
 - der Hinweis „erzeugt mit `npm run doku`, nicht von Hand ändern“.
 
 Nicht im Block: Commit-Nummern, Datum des Laufs, Stand anderer Branches. Sonst wäre der Block nach jedem Commit veraltet.
@@ -101,7 +101,7 @@ Wird eine vorhandene Mechanik überarbeitet, gilt immer der dritte Weg.
 ### Werkstatt
 - Ordner `werkstatt/<name>/` im Repository, je Mechanik eine eigenständige Seite (`index.html`, eigenes Skript), dazu `werkstatt/index.html` als Liste.
 - Wird von GitHub Pages mit ausgeliefert, damit andere sie testen können: `…/werkstatt/<name>/`. `noindex`, vom Spiel aus nicht verlinkt.
-- Nicht im Offline-Paket: `tools/paket.js` schließt `werkstatt/` aus.
+- Nicht im Offline-Paket: `tools/paket.js` nimmt nur aufgezählte Dateien und Ordner auf; ein Test hält fest, dass `werkstatt/` nicht dazugehört.
 - Gleiche Regeln wie im Spiel: keine fremden Anfragen, HTML nur über `setHTML`.
 - Zuständig ist der Strang `ansicht`; `werkstatt/**` kommt in seine Zeile der Dateitabelle.
 - Erste Anwendung: die nächste Überarbeitung des Mittippens (Schwelle `taktFazit`).
@@ -119,7 +119,7 @@ Offene Fragen zu Konzept und Anforderungen klärt die Koordination, bevor gebaut
 
 ## Umsetzung
 Alles in gemeinsamen Dateien, gebaut von der Integration auf `integration/prototyp`:
-`tools/stand.js` mit `tests/stand.test.js`, `tools/hooks/pre-commit`, `tools/paket.js` (Ausschluss, Absprache mit dem Strang `offline`, der ruht), `package.json`, `AGENTS.md`, `README.md`, `STATUS.md`, `docs/arbeit/README.md`, `werkstatt/index.html`. Veröffentlicht als 0.19.2-alpha; für die Spielenden ändert sich nichts. Die Stränge holen es mit `git merge main`.
+`tools/stand.js` mit `tests/stand.test.js`, `tools/hooks/pre-commit`, `package.json`, `AGENTS.md`, `README.md`, `STATUS.md`, `docs/arbeit/README.md`, `werkstatt/index.html`. Ohne neue Version: Nichts davon gehört zum Paket, `main` rückt mit Commits „gemeinsam: …“ vor. Die Stränge holen es mit `git merge main`.
 
 ## Prüfung des Ergebnisses
 - `tests/stand.test.js`: gleicher Inhalt ergibt denselben Block; ein geänderter `?v=` macht `--pruefen` rot; ein fehlender Block wird gemeldet; `--branches` schreibt keine Datei.
