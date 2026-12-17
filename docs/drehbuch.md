@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 4d257a3 vom 2026-12-17
+Stand der Daten: Commit 52cb8c3 vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -38,6 +38,13 @@ Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele 
 - **13. Akt 3 (noch nicht freigegeben), Kolja fällt aus:** Sobald Teekarte und Tafel gelöst sind, verletzt sich Kolja (Iwanow erzählt es beim Betreten des Ballettsaals); er sitzt auf der Bank. Als Ersatz kommen der Sohn des Wirts (Kaffeehaus), die Tochter der Teedame (Teestube) und der Schiffsjunge (Hafen) in Frage. Bei jedem lässt das Kind den Takt des Chinesischen Tanzes probieren; wer zuletzt besucht wird, trifft ihn und tanzt für Kolja. Die beiden anderen helfen anders, Kolja bedankt sich mit dem dritten Stück.
 - **14. Akt 3 (noch nicht freigegeben), Blatt 6 („Arabischer Tanz“):** Drei Stücke: im Kaffeehaus an den Kaffeesäcken den Arabischen mit dem Chinesischen Tanz vergleichen; im Hafen die Kiste aus Paris, die der Hafenarbeiter nur gegen Tschaikowskis Frachtbrief herausgibt (den holt das Kind im Arbeitszimmer), und die der Instrumentenbauer bekommt; in der Werkstatt die Harfe stimmen, die Celesta ansehen und hinter dem Vorhang die Klangfarben erkennen. Zusammensetzen, zeigen, benennen.
 - **15. Ende von Akt 3 (noch nicht freigegeben):** Tschaikowski dankt: Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.
+- **16. Akt 4 (noch nicht freigegeben), Auftakt im Orchestergraben:** Das Orchester stimmt, der Dirigent bittet das Kind um das siebte Blatt, den Trepak fürs Orchester. Zwei neue Räume gehören zum Akt: die Probebühne (Tür im Zuschauerraum) und das Kulissenlager darunter.
+- **17. Akt 4 (noch nicht freigegeben), Blatt 7 („Trepak“):** Zwei Stücke: im Orchestergraben die Koffer den Instrumentenfamilien zuordnen, den Sitzplan legen und die Soloklänge erkennen („Wer spielt da?“); im Ballettsaal die Trepak-Probe (Hörfrage mit zwei Schlägen). Zusammensetzen, zeigen, benennen.
+- **18. Akt 4 (noch nicht freigegeben), Blatt 8 („Tanz der Zuckerfee“):** Zwei Stücke: im Ballettsaal Warja beim Üben helfen (hoch oder tief), auf der Probebühne an der Celesta Klavier, Harfe und Celesta am Klang unterscheiden. Zusammensetzen, zeigen, benennen; danach ruft Tschaikowski zur Generalprobe.
+- **19. Akt 4 (noch nicht freigegeben), Wendung:** Bei der Generalprobe klingt die Celesta falsch, ein Klangplättchen fehlt. Das Kind findet die Lücke (Plättchen nach der Länge vergleichen) und steigt durch die Luke ins Kulissenlager.
+- **20. Akt 4 (noch nicht freigegeben), Mäusekönig:** Im Kulissenlager sitzt der Mäusekönig auf einem Thron aus alten Programmheften und gibt das Plättchen nur her, wenn das Kind neun Rätsel am Spiegel löst. Sie wiederholen den Stoff aus dem ganzen Spiel (Walzer, Geschichte, Ouvertüre, Süßigkeiten, Chinesischer und Arabischer Tanz, Sitzplan, Celesta, Tschaikowski). Danach darf das Kind ihn freiwillig zur Uraufführung einladen.
+- **21. Akt 4 (noch nicht freigegeben), Reparatur:** Mit dem Plättchen setzt das Kind die Celesta wieder zusammen (fünf Plättchen nach der Länge ordnen). Dann ist die Loge im Zuschauerraum frei.
+- **22. Akt 4 (noch nicht freigegeben), Finale und Ende des Spiels:** In der Loge beginnt die Uraufführung. Acht Hören-Orte (Ouvertüre, Marsch, Zuckerfee, Trepak, Arabischer und Chinesischer Tanz, Rohrflöten, Walzer) spielen das Programm in der Reihenfolge des Balletts. Im Schlussgespräch endet das Spiel; danach darf das Kind weiter herumhören.
 
 _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte darunter, die aus den Daten entstehen._
 
@@ -782,7 +789,7 @@ _Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in die
 
 _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
 
-- **Das Gespräch beginnt** – Wenn das Stück auf dem achten Blatt benannt ist und das Merkzeichen „generalprobe“ nicht gesetzt ist: „Ende4“. Wenn das Kind das achte Notenblatt zusammengesetzt hat und Tschaikowski das ganze achte Blatt noch nicht gesehen hat: „Gefunden8“. Wenn das Kind das siebte Notenblatt zusammengesetzt hat und Tschaikowski das ganze siebte Blatt noch nicht gesehen hat: „Gefunden7“. Wenn das Stück auf dem zweiten Blatt benannt ist und Akt 1 noch nicht abgeschlossen ist: „Ende von Akt 1“. Wenn das Stück auf dem ersten Blatt benannt ist und Tschaikowski das Kind noch nicht nach dem zweiten Blatt geschickt hat: „Das nächste Blatt (Auslöser für Blatt 2)“. Wenn das Stück auf dem vierten Blatt benannt ist und Akt 2 noch nicht abgeschlossen ist: „Ende von Akt 2“. Wenn das Stück auf dem sechsten Blatt benannt ist und Akt 3 noch nicht abgeschlossen ist: „Ende3“. Wenn das Kind das dritte Notenblatt zusammengesetzt hat und Tschaikowski das ganze dritte Blatt noch nicht gesehen hat: „Das dritte Notenblatt (Anlaufstelle)“. Wenn das Kind das vierte Notenblatt zusammengesetzt hat und Tschaikowski das ganze vierte Blatt noch nicht gesehen hat: „Das vierte Notenblatt (Anlaufstelle)“. Wenn das Kind das fünfte Notenblatt zusammengesetzt hat und Tschaikowski das ganze fünfte Blatt noch nicht gesehen hat: „Gefunden5“. Wenn das Kind das sechste Notenblatt zusammengesetzt hat und Tschaikowski das ganze sechste Blatt noch nicht gesehen hat: „Gefunden6“. Wenn das Kind schon einmal mit Tschaikowski im Arbeitszimmer gesprochen hat: „Wiederkehr“. Sonst: „Erster Besuch“.
+- **Das Gespräch beginnt** – Wenn das Stück auf dem achten Blatt benannt ist und die Generalprobe noch nicht begonnen hat: „Ende4“. Wenn das Kind das achte Notenblatt zusammengesetzt hat und Tschaikowski das ganze achte Blatt noch nicht gesehen hat: „Gefunden8“. Wenn das Kind das siebte Notenblatt zusammengesetzt hat und Tschaikowski das ganze siebte Blatt noch nicht gesehen hat: „Gefunden7“. Wenn das Stück auf dem zweiten Blatt benannt ist und Akt 1 noch nicht abgeschlossen ist: „Ende von Akt 1“. Wenn das Stück auf dem ersten Blatt benannt ist und Tschaikowski das Kind noch nicht nach dem zweiten Blatt geschickt hat: „Das nächste Blatt (Auslöser für Blatt 2)“. Wenn das Stück auf dem vierten Blatt benannt ist und Akt 2 noch nicht abgeschlossen ist: „Ende von Akt 2“. Wenn das Stück auf dem sechsten Blatt benannt ist und Akt 3 noch nicht abgeschlossen ist: „Ende3“. Wenn das Kind das dritte Notenblatt zusammengesetzt hat und Tschaikowski das ganze dritte Blatt noch nicht gesehen hat: „Das dritte Notenblatt (Anlaufstelle)“. Wenn das Kind das vierte Notenblatt zusammengesetzt hat und Tschaikowski das ganze vierte Blatt noch nicht gesehen hat: „Das vierte Notenblatt (Anlaufstelle)“. Wenn das Kind das fünfte Notenblatt zusammengesetzt hat und Tschaikowski das ganze fünfte Blatt noch nicht gesehen hat: „Gefunden5“. Wenn das Kind das sechste Notenblatt zusammengesetzt hat und Tschaikowski das ganze sechste Blatt noch nicht gesehen hat: „Gefunden6“. Wenn das Kind schon einmal mit Tschaikowski im Arbeitszimmer gesprochen hat: „Wiederkehr“. Sonst: „Erster Besuch“.
 - **Rat von Tschaikowski**: Kommt das Kind zum 3. Mal hintereinander, ohne inzwischen etwas Neues getan zu haben, sagt Tschaikowski vor dem Gespräch von sich aus einen Satz. Es gilt die erste passende Reihe; beim nächsten Mal kommt ihr zweiter Satz:
   - _Wenn Tschaikowski das ganze achte Blatt gesehen hat, das Kind den Namen „Tanz der Zuckerfee“ kennt und das Stück auf dem achten Blatt noch nicht benannt ist:_
     - `ARB-tsch-01` **Tschaikowski:** Mein achtes Blatt … klingt es nicht zart und geheimnisvoll, wie kleine Glöckchen? _(Rat 1)_
@@ -805,7 +812,7 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
   - _Wenn das Kind „Notenstück vom Schlägel-Etui“ in der Tasche hat, das Kind „Notenstück vom Klavier“ in der Tasche hat und das siebte Notenblatt noch nicht zusammengesetzt ist:_
     - `ARB-tsch-13` **Tschaikowski:** Zwei Stücke Papier … Ob sie zusammenpassen? _(Rat 1)_
     - `ARB-tsch-14` **Tschaikowski:** Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende. _(Rat 2)_
-  - _Wenn das Merkzeichen „auftrag4“ gesetzt ist und das siebte Notenblatt noch nicht zusammengesetzt ist:_
+  - _Wenn der Dirigent das Kind um das siebte Blatt gebeten hat und das siebte Notenblatt noch nicht zusammengesetzt ist:_
     - `ARB-tsch-15` **Tschaikowski:** Das siebte Blatt? Der Dirigent braucht den Trepak für das Orchester. _(Rat 1)_
     - `ARB-tsch-16` **Tschaikowski:** Im Orchestergraben und im Ballettsaal wird gerade dafür geübt. _(Rat 2)_
   - _Wenn Tschaikowski das ganze sechste Blatt gesehen hat, das Kind den Namen „Arabischer Tanz“ kennt und das Stück auf dem sechsten Blatt noch nicht benannt ist:_
@@ -1068,7 +1075,7 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
   - `ARB-tsch-120` **Tschaikowski:** Acht Blätter liegen auf meinem Pult! Du hast die ganze Stadt abgelaufen und das ganze Orchester kennengelernt.
   - `ARB-tsch-121` **Tschaikowski:** Jetzt kann die Generalprobe beginnen. Komm mit auf die Probebühne, dort steht die Celesta!
   - Das Kind: **„Auf zur Generalprobe!“**
-    - → Noch ohne Beschreibung im Drehbuch.
+    - → Blatt 8 ist benannt, Tschaikowski ruft zur Generalprobe auf die Probebühne. Dort geht gleich die Celesta kaputt.
     - → Ende des Gesprächs
 - <a id="kn-arbeitszimmer-tsch-maerchen"></a>**Abschnitt „Das Märchen (nach dem Buchladen)“** `maerchen`
   - `ARB-tsch-122` **Tschaikowski:** Ah, du warst im Buchladen! Ja, Hoffmanns Märchen ist der Anfang von allem.
@@ -1772,11 +1779,11 @@ _Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in die
 
 ![Bild: Zuschauerraum, wenn das Bühnenbild steht und Akt 2 noch nicht abgeschlossen ist](drehbuch-bilder/zuschauerraum-probe.jpg)
 
-- **Anderes Raumbild,** wenn das Merkzeichen „finale“ gesetzt ist (und keine Zeile davor gilt):
+- **Anderes Raumbild,** wenn der Vorhang zur Uraufführung aufgegangen ist (und keine Zeile davor gilt):
 
-![Bild: Zuschauerraum, wenn das Merkzeichen „finale“ gesetzt ist](drehbuch-bilder/zuschauerraum-probe.jpg)
+![Bild: Zuschauerraum, wenn der Vorhang zur Uraufführung aufgegangen ist](drehbuch-bilder/zuschauerraum-probe.jpg)
 
-**Beim Betreten:** Wenn das Merkzeichen „loge\_frei“ gesetzt ist und das Merkzeichen „finale“ nicht gesetzt ist, beginnt sofort [Loge (Zuschauerraum)](#ort-zuschauerraum-loge) (ohne Antippen, auch nach dem Neuladen). Gilt erst, wenn Akt 4 freigegeben ist.
+**Beim Betreten:** Wenn die Loge im Zuschauerraum frei ist und der Vorhang zur Uraufführung noch zu ist, beginnt sofort [Loge (Zuschauerraum)](#ort-zuschauerraum-loge) (ohne Antippen, auch nach dem Neuladen). Gilt erst, wenn Akt 4 freigegeben ist.
 
 <a id="ort-zuschauerraum-tuer"></a>
 #### Zurück ins Foyer · Ausgang
@@ -1852,9 +1859,9 @@ _Rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn das Merkzeichen „loge\_frei“ gesetzt ist._
+_Zu sehen, wenn die Loge im Zuschauerraum frei ist._
 
-- **Das Gespräch beginnt** – Wenn Akt 4 abgeschlossen ist: „Danach“. Wenn das Merkzeichen „finale“ gesetzt ist: „Zettel“. Sonst: „Platz“.
+- **Das Gespräch beginnt** – Wenn Akt 4 abgeschlossen ist: „Danach“. Wenn der Vorhang zur Uraufführung aufgegangen ist: „Zettel“. Sonst: „Platz“.
 - <a id="kn-zuschauerraum-loge-platz"></a>**Abschnitt „Platz“** `platz`
   - `ZUS-loge-01` **Erzählerin:** Die Uraufführung! Der Saal ist voll, die Lichter gehen aus. Du sitzt neben Tschaikowski in der Loge, Pip auf der Brüstung.
   - `ZUS-loge-02` **Mäusekönig:** Pst! Ich sitze oben an der Kette des Kronleuchters. Von hier sieht man am besten!
@@ -1863,7 +1870,7 @@ _Zu sehen, wenn das Merkzeichen „loge\_frei“ gesetzt ist._
       - `ZUS-loge-03` **Tschaikowski:** Hier ist der Programmzettel mit den acht Stücken, in der Reihenfolge des Balletts. Such dir aus, was du hören möchtest.
       - `ZUS-loge-04` **Tschaikowski:** Auf der Bühne siehst du zu jedem Stück ein Zeichen. Tipp es an, dann spielt das Orchester.
       - Das Kind: **„Vorhang auf!“**
-        - → Noch ohne Beschreibung im Drehbuch.
+        - → Das Kind sitzt in der Loge und hat den Vorhang geöffnet. Jetzt lassen sich die acht Stücke des Programms nacheinander anhören.
         - → Ende des Gesprächs
 - <a id="kn-zuschauerraum-loge-zettel"></a>**Abschnitt „Zettel“** `zettel`
   - `ZUS-loge-05` **Tschaikowski:** Such dir ein Stück aus dem Programm aus. Alle acht Stücke gehören zu unserem Ballett.
@@ -1888,7 +1895,7 @@ _Zu sehen, wenn das Merkzeichen „loge\_frei“ gesetzt ist._
               - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
                 - `ZUS-loge-13` **Tschaikowski:** Was wir in diesem Akt entdeckt haben, steht in deinem Notizbuch. _(Wiederholung)_
               - Das Kind: **„Das war ein tolles Abenteuer!“**
-                - → Akt 4 ist abgeschlossen (Tschaikowski hat sich bedankt; „Orchester und Uraufführung“). Noch ohne Beschreibung im Drehbuch. Hier endet Akt 4: Das Spiel zeigt den Abschluss des Akts.
+                - → Akt 4 ist abgeschlossen (Tschaikowski hat sich bedankt; „Orchester und Uraufführung“). Das Kind hat die Uraufführung bis zum Schluss erlebt (Schlussgespräch in der Loge). Das ist das Ende des Spiels; danach darf es weiter herumhören. Hier endet Akt 4: Das Spiel zeigt den Abschluss des Akts.
                 - <a id="abschluss-akt4"></a>**Abschluss von Akt 4 „Orchester und Uraufführung“:** Das Spiel zeigt die geretteten Blätter (… von 8), was das Kind gelernt hat, die gefundenen Nussknacker und Instrumente, dazu den Ausblick:
                   - `AKT4-01` **Erzählerin:** Alle acht Notenblätter liegen auf dem Pult, die Celesta klingt wieder, und der Nussknacker ist uraufgeführt. _(Ausblick)_
                 - → Ende des Gesprächs
@@ -1905,10 +1912,10 @@ _Oben links im Bild · Kennung `zuschauerraum.prog1`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen „finale“ gesetzt ist und das Kind den Namen „Ouvertüre“ kennt._
+_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur Uraufführung aufgegangen ist und das Kind den Namen „Ouvertüre“ kennt._
 
 - **Es erklingt** „Ouvertüre“ (Orchesterfassung, Datei ouverture-orchester-1-32.mp3). Das Kind kann so oft hören, wie es will.
-- _Eine Probe: Gespielt wird nur, wenn das Merkzeichen „finale“ gesetzt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
+- _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ZUS-prog1-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ZUS-prog1-02` **Erzählerin:** Die Ouvertüre: Der Vorhang bleibt noch zu, und die Geigen wirbeln wie Schnee.
@@ -1921,10 +1928,10 @@ _Oben in der Mitte im Bild · Kennung `zuschauerraum.prog2`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen „finale“ gesetzt ist und das Kind den Namen „Marsch“ kennt._
+_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur Uraufführung aufgegangen ist und das Kind den Namen „Marsch“ kennt._
 
 - **Es erklingt** „Marsch“ (Orchesterfassung, Datei marsch-orchester-1-16.mp3). Das Kind kann so oft hören, wie es will.
-- _Eine Probe: Gespielt wird nur, wenn das Merkzeichen „finale“ gesetzt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
+- _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ZUS-prog2-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ZUS-prog2-02` **Erzählerin:** Der Marsch: Die Kinder marschieren auf der Weihnachtsfeier.
@@ -1937,10 +1944,10 @@ _Oben in der Mitte im Bild · Kennung `zuschauerraum.prog3`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen „finale“ gesetzt ist und das Kind den Namen „Tanz der Zuckerfee“ kennt._
+_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur Uraufführung aufgegangen ist und das Kind den Namen „Tanz der Zuckerfee“ kennt._
 
 - **Es erklingt** „Tanz der Zuckerfee“ (Orchesterfassung, Datei zuckerfee-orchester-1-16.mp3). Das Kind kann so oft hören, wie es will.
-- _Eine Probe: Gespielt wird nur, wenn das Merkzeichen „finale“ gesetzt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
+- _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ZUS-prog3-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ZUS-prog3-02` **Erzählerin:** Der Tanz der Zuckerfee: Die Celesta glitzert wie Zucker.
@@ -1953,10 +1960,10 @@ _Oben rechts im Bild · Kennung `zuschauerraum.prog4`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen „finale“ gesetzt ist und das Kind den Namen „Trepak“ kennt._
+_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur Uraufführung aufgegangen ist und das Kind den Namen „Trepak“ kennt._
 
 - **Es erklingt** „Trepak“ (Orchesterfassung, Datei trepak-orchester-1-48.mp3). Das Kind kann so oft hören, wie es will.
-- _Eine Probe: Gespielt wird nur, wenn das Merkzeichen „finale“ gesetzt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
+- _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ZUS-prog4-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ZUS-prog4-02` **Erzählerin:** Der Trepak: schnell, laut und stampfend, und immer schneller.
@@ -1969,10 +1976,10 @@ _Links im Bild · Kennung `zuschauerraum.prog5`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen „finale“ gesetzt ist und das Kind den Namen „Arabischer Tanz“ kennt._
+_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur Uraufführung aufgegangen ist und das Kind den Namen „Arabischer Tanz“ kennt._
 
 - **Es erklingt** „Arabischer Tanz“ (Orchesterfassung, Datei arabisch-orchester-5-32.mp3). Das Kind kann so oft hören, wie es will.
-- _Eine Probe: Gespielt wird nur, wenn das Merkzeichen „finale“ gesetzt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
+- _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ZUS-prog5-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ZUS-prog5-02` **Erzählerin:** Der Arabische Tanz: langsam und geheimnisvoll, wie ein Schlaflied.
@@ -1985,10 +1992,10 @@ _In der Mitte im Bild · Kennung `zuschauerraum.prog6`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen „finale“ gesetzt ist und das Kind den Namen „Chinesischer Tanz“ kennt._
+_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur Uraufführung aufgegangen ist und das Kind den Namen „Chinesischer Tanz“ kennt._
 
 - **Es erklingt** „Chinesischer Tanz“ (Orchesterfassung, Datei chinesisch-orchester-1-16.mp3). Das Kind kann so oft hören, wie es will.
-- _Eine Probe: Gespielt wird nur, wenn das Merkzeichen „finale“ gesetzt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
+- _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ZUS-prog6-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ZUS-prog6-02` **Erzählerin:** Der Chinesische Tanz: hoch und hüpfend.
@@ -2001,10 +2008,10 @@ _In der Mitte im Bild · Kennung `zuschauerraum.prog7`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen „finale“ gesetzt ist und das Kind den Namen „Tanz der Rohrflöten“ kennt._
+_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur Uraufführung aufgegangen ist und das Kind den Namen „Tanz der Rohrflöten“ kennt._
 
 - **Es erklingt** „Tanz der Rohrflöten“ (Orchesterfassung, Datei rohrfloeten-orchester-1-18.mp3). Das Kind kann so oft hören, wie es will.
-- _Eine Probe: Gespielt wird nur, wenn das Merkzeichen „finale“ gesetzt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
+- _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ZUS-prog7-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ZUS-prog7-02` **Erzählerin:** Der Tanz der Rohrflöten: drei Flöten hüpfen wie kleine Vögel.
@@ -2017,10 +2024,10 @@ _Rechts im Bild · Kennung `zuschauerraum.prog8`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen „finale“ gesetzt ist und das Kind den Namen „Blumenwalzer“ kennt._
+_Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, der Vorhang zur Uraufführung aufgegangen ist und das Kind den Namen „Blumenwalzer“ kennt._
 
 - **Es erklingt** „Blumenwalzer“ (Orchesterfassung, Datei walzer-orchester-34-60.mp3). Das Kind kann so oft hören, wie es will.
-- _Eine Probe: Gespielt wird nur, wenn das Merkzeichen „finale“ gesetzt ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
+- _Eine Probe: Gespielt wird nur, wenn der Vorhang zur Uraufführung aufgegangen ist. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `ZUS-prog8-01` **Erzählerin:** Der Vorhang ist noch zu. Die Aufführung beginnt gleich. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `ZUS-prog8-02` **Erzählerin:** Der Blumenwalzer: eins, zwei, drei, weit und schwingend.
@@ -2031,7 +2038,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist, das Bühnenbild steht, das Merkzeichen 
 
 _Oben in der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `zuschauerraum.kronleuchter`_
 
-- **Beim ersten Antippen**, wenn das Merkzeichen „koenig\_eingeladen“ gesetzt ist:
+- **Beim ersten Antippen**, wenn das Kind den Mäusekönig zur Uraufführung eingeladen hat:
   - `ZUS-kronleuchter-01` **Erzählerin:** Oben an der Kette des Kronleuchters sitzt der Mäusekönig und winkt dir stolz zu.
   - `ZUS-kronleuchter-02` **Mäusekönig:** Der Platz ist wirklich der beste! Danke für die Einladung.
 - **Beim nächsten Antippen**:
@@ -2094,7 +2101,7 @@ _Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in die
 
 **Beim Betreten:** Wenn das Bühnenbild steht und das Kind die Melodie „Tanz der Rohrflöten“ noch nicht gehört hat, beginnt sofort [Flöten (Orchestergraben)](#ort-orchestergraben-floeten) (ohne Antippen, auch nach dem Neuladen).
 
-**Beim Betreten:** Wenn Akt 3 abgeschlossen ist und das Merkzeichen „auftrag4“ nicht gesetzt ist, beginnt sofort [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) (ohne Antippen, auch nach dem Neuladen). Gilt erst, wenn Akt 4 freigegeben ist.
+**Beim Betreten:** Wenn Akt 3 abgeschlossen ist und der Dirigent das Kind noch nicht um das siebte Blatt gebeten hat, beginnt sofort [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) (ohne Antippen, auch nach dem Neuladen). Gilt erst, wenn Akt 4 freigegeben ist.
 
 <a id="ort-orchestergraben-treppe"></a>
 #### Hinauf in den Zuschauerraum · Ausgang
@@ -2190,7 +2197,7 @@ _Figur, unten in der Mitte im Bild · Kennung `orchestergraben.dirigent`_
 
 _Zu sehen, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat._
 
-- **Das Gespräch beginnt** – Wenn Akt 3 abgeschlossen ist und das Merkzeichen „auftrag4“ nicht gesetzt ist: „Stimmen“. Sonst: „Begrüßung“.
+- **Das Gespräch beginnt** – Wenn Akt 3 abgeschlossen ist und der Dirigent das Kind noch nicht um das siebte Blatt gebeten hat: „Stimmen“. Sonst: „Begrüßung“.
 - <a id="kn-orchestergraben-dirigent-hallo"></a>**Abschnitt „Begrüßung“** `hallo`
   - `ORG-dirigent-01` **Dirigent:** Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.
   - Das Kind: **„Wie beschreibt man Musik?“**
@@ -2208,7 +2215,7 @@ _Zu sehen, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat._
       - `ORG-dirigent-06` **Dirigent:** Heute probt er mit den Tänzern aus dem Reich der Süßigkeiten.
       - Das Kind: **„Danke!“**
         - → weiter bei „Begrüßung“ ([steht oben](#kn-orchestergraben-dirigent-hallo))
-  - Das Kind: **„Wie sitzt ein Orchester?“** _(nur, wenn das Merkzeichen „auftrag4“ gesetzt ist)_
+  - Das Kind: **„Wie sitzt ein Orchester?“** _(nur, wenn der Dirigent das Kind um das siebte Blatt gebeten hat)_
     - <a id="kn-orchestergraben-dirigent-sitzen"></a>**Abschnitt „Sitzen“** `sitzen`
       - `ORG-dirigent-07` **Dirigent:** Jede Familie hat ihren festen Platz. Vorn bei mir sitzen die Streicher, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk.
       - `ORG-dirigent-08` **Dirigent:** Warum? Die leisen Instrumente sitzen vorn und die lauten hinten, damit sie die leisen nicht übertönen.
@@ -2234,7 +2241,7 @@ _Zu sehen, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat._
           - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
             - `ORG-dirigent-16` **Dirigent:** Die vier Familien stehen in deinem Notizbuch. _(Wiederholung)_
           - Das Kind: **„Ich helfe Ihnen!“**
-            - → Noch ohne Beschreibung im Drehbuch.
+            - → Der Dirigent hat das Kind im Orchestergraben gebeten, den Trepak fürs Orchester zu besorgen (Auslöser von Akt 4). Blatt 7 und 8 werden gesucht.
             - → Ende des Gesprächs
 
 <a id="ort-orchestergraben-pult"></a>
@@ -2311,7 +2318,7 @@ _Unten rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Ken
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn das Merkzeichen „auftrag4“ gesetzt ist._
+_Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
 - _Geht erst, wenn das Kind „Ein Orchester besteht aus vier …“ gelesen hat. Vorher:_
   - `ORG-koffer-01` **Pip:** Hier ist ein Stapel Instrumentenkoffer umgefallen. Frag erst den Dirigenten nach den Familien im Orchester! _(gesperrt)_
@@ -2327,7 +2334,7 @@ _Zu sehen, wenn das Merkzeichen „auftrag4“ gesetzt ist._
   - `ORG-koffer-04` **Dirigent:** Hm, überleg: Die Geige streicht man mit dem Bogen. In die Klarinette, ein Holzrohr, bläst man. Die Trompete ist aus Blech, und die Pauke schlägt man. _(falsch)_
 - **Gelöst:**
   - `ORG-koffer-05` **Dirigent:** Jeder Koffer steht bei seiner Familie. Jetzt weißt du, wer zu wem gehört!
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Das Kind hat im Orchestergraben die umgefallenen Instrumentenkoffer den vier Familien zugeordnet. Erst danach lässt sich der Sitzplan legen.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `ORG-koffer-06` **Pip:** Die Koffer sind durcheinander gefallen. _(Stufe 1)_
   - `ORG-koffer-07` **Pip:** Frag dich, wie jedes Instrument seinen Ton macht: streichen, blasen oder schlagen. _(Stufe 2)_
@@ -2340,9 +2347,9 @@ _Unten in der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck 
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn das Merkzeichen „auftrag4“ gesetzt ist._
+_Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
-- _Geht erst, wenn das Merkzeichen „familien\_sortiert“ gesetzt ist und das Kind „Im Orchester hat jede Familie …“ gelesen hat. Vorher:_
+- _Geht erst, wenn das Kind die Instrumentenfamilien sortiert hat und das Kind „Im Orchester hat jede Familie …“ gelesen hat. Vorher:_
   - `ORG-sitzplan-01` **Pip:** Das ist der Sitzplan des Orchesters. Sortiere erst die Koffer, und frag den Dirigenten, wie das Orchester sitzt! _(gesperrt)_
 - **Zuordnen:** Zu jedem Bild gehört eine Beschreibung; das Kind ordnet sie zu (`sitzplan`).
   - `ORG-sitzplan-02` **Dirigent:** Das ist mein Sitzplan, aber die Schilder sind durcheinander. Setz jede Familie an ihren Platz! _(Frage)_
@@ -2356,7 +2363,7 @@ _Zu sehen, wenn das Merkzeichen „auftrag4“ gesetzt ist._
   - `ORG-sitzplan-04` **Dirigent:** Hm, die Streicher sind leise und sitzen deshalb vorn bei mir. Dahinter kommen die Holzbläser, dann die Blechbläser, und ganz hinten das laute Schlagwerk. _(falsch)_
 - **Gelöst:**
   - `ORG-sitzplan-05` **Dirigent:** Alles am richtigen Platz! Jetzt darfst du hören, wer was spielt.
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Das Kind hat im Orchestergraben die Familien auf dem Sitzplan richtig platziert (Leise vorn, Laute hinten). Erst danach lässt sich „Wer spielt da?“ lösen.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `ORG-sitzplan-06` **Pip:** Der Sitzplan hat vier Reihen. _(Stufe 1)_
   - `ORG-sitzplan-07` **Pip:** Die leisen Instrumente sitzen vorn, die lauten hinten. _(Stufe 2)_
@@ -2369,9 +2376,9 @@ _Rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn das Merkzeichen „auftrag4“ gesetzt ist._
+_Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
-- _Geht erst, wenn das Merkzeichen „sitzplan\_gelegt“ gesetzt ist. Vorher:_
+- _Geht erst, wenn das Kind den Sitzplan des Orchesters gelegt hat. Vorher:_
   - `ORG-solisten-01` **Pip:** Der Dirigent lässt erst einzelne Musiker spielen, wenn das Orchester auf seinen Plätzen sitzt. Leg erst den Sitzplan! _(gesperrt)_
 - **Zuordnen:** Zu jedem Bild gehört eine Beschreibung; das Kind ordnet sie zu (`solisten`).
   - `ORG-solisten-02` **Dirigent:** Jetzt lasse ich einzelne Musiker eine kurze Stelle spielen. Wer spielt da? Du kannst jeden Klang so oft hören, wie du willst. _(Frage)_
@@ -2386,7 +2393,7 @@ _Zu sehen, wenn das Merkzeichen „auftrag4“ gesetzt ist._
   - `ORG-solisten-04` **Dirigent:** Alle vier erkannt! Der Pauker hat zugehört. Unter seinem Etui für die Schlägel hat er ein Notenstück gefunden.
   - _Beim zweiten und letzten Stück von Notenblatt 7 (wenn schon „Notenstück vom Klavier“ in der Tasche liegt), kommt dazu:_
     - `ORG-solisten-05` **Pip:** Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!
-- → Das Kind bekommt „Notenstück vom Schlägel-Etui“. Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Das Kind bekommt „Notenstück vom Schlägel-Etui“. Merkzeichen: Das Kind hat im Orchestergraben vier Soloklänge den richtigen Instrumenten zugeordnet (Stück A von Blatt 7).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `ORG-solisten-06` **Pip:** Der Dirigent will wissen, wer da spielt. _(Stufe 1)_
   - `ORG-solisten-07` **Pip:** Tipp jeden Klang an. Ist er tief oder hoch, weich oder hell? _(Stufe 2)_
@@ -2764,7 +2771,7 @@ _Oben in der Mitte im Bild · Kennung `ballettsaal.trepak_probe`_
 
 - _Gehört zu Akt 4: Gibt es erst, wenn Akt 4 freigegeben ist (zurzeit noch nicht freigegeben)._
 
-_Zu sehen, wenn das Merkzeichen „auftrag4“ gesetzt ist._
+_Zu sehen, wenn der Dirigent das Kind um das siebte Blatt gebeten hat._
 
 - _Geht erst, wenn das Kind den Namen „Trepak“ kennt. Vorher:_
   - `BAL-trepak_probe-01` **Pip:** Iwanow probt mit den Kindern einen wilden Tanz. Hast du ihn schon richtig gehört? Hör dich noch einmal um! _(gesperrt)_
@@ -2776,7 +2783,7 @@ _Zu sehen, wenn das Merkzeichen „auftrag4“ gesetzt ist._
   - `BAL-trepak_probe-03` **Iwanow:** Zwei Schläge, genau! Und seht nur: Auf dem Klavier lag ein Notenstück, das der Pianist vergessen hat.
   - _Beim zweiten und letzten Stück von Notenblatt 7 (wenn schon „Notenstück vom Schlägel-Etui“ in der Tasche liegt), kommt dazu:_
     - `BAL-trepak_probe-04` **Pip:** Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!
-- → Das Kind bekommt „Notenstück vom Klavier“. Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Das Kind bekommt „Notenstück vom Klavier“. Merkzeichen: Das Kind hat im Ballettsaal beim Trepak die zwei Schläge richtig erkannt (Stück B von Blatt 7).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `BAL-trepak_probe-05` **Pip:** Iwanow probt den Trepak mit den Kindern. _(Stufe 1)_
   - `BAL-trepak_probe-06` **Pip:** Hör genau hin und stampf mit. Wie viele Schläge gehören zusammen? _(Stufe 2)_
@@ -2801,7 +2808,7 @@ _Zu sehen, wenn das Stück auf dem siebten Blatt benannt ist._
   - `BAL-warja_ueben-03` **Warja:** Genau, tiefer! Jetzt weiß ich, wo ich herauskomme. Danke! Hier, das lag in meinem Notenheft.
   - _Beim zweiten und letzten Stück von Notenblatt 8 (wenn schon „Notenstück aus dem Notenkasten“ in der Tasche liegt), kommt dazu:_
     - `BAL-warja_ueben-04` **Pip:** Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!
-- → Das Kind bekommt „Notenstück von Warja“. Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Das Kind bekommt „Notenstück von Warja“. Merkzeichen: Das Kind hat Warja beim Üben der Zuckerfee geholfen (Hörfrage hoch oder tief; Stück A von Blatt 8).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `BAL-warja_ueben-05` **Pip:** Warja übt am Klavier. _(Stufe 1)_
   - `BAL-warja_ueben-06` **Pip:** Vergleiche den Anfang mit dem Schluss: Wo klingt es höher, wo tiefer? _(Stufe 2)_
@@ -4265,7 +4272,7 @@ _Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Z
 
 _Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,2_
 
-**Beim Betreten:** Wenn das Merkzeichen „generalprobe“ gesetzt ist und das Merkzeichen „celesta\_kaputt“ nicht gesetzt ist, beginnt sofort [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) (ohne Antippen, auch nach dem Neuladen).
+**Beim Betreten:** Wenn die Generalprobe begonnen hat und die Celesta auf der Probebühne noch heil ist, beginnt sofort [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) (ohne Antippen, auch nach dem Neuladen).
 
 <a id="ort-probebuehne-saal"></a>
 #### Hinunter in den Zuschauerraum · Ausgang
@@ -4279,7 +4286,7 @@ _Unten in der Mitte im Bild · führt: Zuschauerraum · Randnotiz: große Tippfl
 
 _Links im Bild · führt: Kulissenlager · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `probebuehne.luke`_
 
-- _Geht erst, wenn das Merkzeichen „celesta\_kaputt“ gesetzt ist. Vorher:_
+- _Geht erst, wenn die Celesta auf der Probebühne kaputt ist. Vorher:_
   - `PRO-luke-01` **Pip:** Unter der Bühne liegt das Kulissenlager. Ohne Grund gehen wir dort nicht hinunter. _(gesperrt)_
 - **Führt nach** [Kulissenlager unter der Bühne](#raum-kulissenlager).
 - **Pips Hilfe** (Stufe 1 bis 3):
@@ -4292,9 +4299,9 @@ _Links im Bild · führt: Kulissenlager · Randnotiz: große Tippfläche aus ein
 
 _Figur, unten rechts im Bild · Kennung `probebuehne.tsch_buehne`_
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist und das Merkzeichen „loge\_frei“ nicht gesetzt ist._
+_Zu sehen, wenn Akt 3 abgeschlossen ist und die Loge im Zuschauerraum noch nicht frei ist._
 
-- **Das Gespräch beginnt** – Wenn das Merkzeichen „celesta\_repariert“ gesetzt ist, das Kind den Namen „Tanz der Zuckerfee“ kennt und das Merkzeichen „loge\_frei“ nicht gesetzt ist: „Repariert“. Wenn das Merkzeichen „generalprobe“ gesetzt ist, das Kind den Namen „Tanz der Zuckerfee“ kennt und das Merkzeichen „celesta\_kaputt“ nicht gesetzt ist: „Generalprobe“. Wenn das Merkzeichen „celesta\_kaputt“ gesetzt ist: „Hilfe“. Wenn das Stück auf dem siebten Blatt benannt ist und das Merkzeichen „celesta\_darf“ nicht gesetzt ist: „Celesta“. Sonst: „Hallo“.
+- **Das Gespräch beginnt** – Wenn die Celesta repariert ist, das Kind den Namen „Tanz der Zuckerfee“ kennt und die Loge im Zuschauerraum noch nicht frei ist: „Repariert“. Wenn die Generalprobe begonnen hat, das Kind den Namen „Tanz der Zuckerfee“ kennt und die Celesta auf der Probebühne noch heil ist: „Generalprobe“. Wenn die Celesta auf der Probebühne kaputt ist: „Hilfe“. Wenn das Stück auf dem siebten Blatt benannt ist und Tschaikowski die Celesta noch nicht eingeplant hat: „Celesta“. Sonst: „Hallo“.
 - <a id="kn-probebuehne-tsch_buehne-hallo"></a>**Abschnitt „Hallo“** `hallo`
   - `PRO-tsch_buehne-01` **Tschaikowski:** Hier auf der Probebühne steht die Celesta, unser Geheimnis. Der Instrumentenbauer hat die Frontplatte abgenommen, damit sie sich ans Theater gewöhnt.
   - Das Kind: **„Bis später!“**
@@ -4307,7 +4314,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist und das Merkzeichen „loge\_frei“ nic
     - <a id="kn-probebuehne-tsch_buehne-vergleich"></a>**Abschnitt „Vergleich“** `vergleich`
       - `PRO-tsch_buehne-04` **Tschaikowski:** Und jetzt vergleiche selbst: Klingt es wie ein Klavier, wie eine Harfe oder wie die Celesta? Tipp die Celesta an, dann probierst du es aus.
       - Das Kind: **„Das mache ich!“**
-        - → Noch ohne Beschreibung im Drehbuch.
+        - → Tschaikowski hat auf der Probebühne erlaubt, dass die Celesta in der Zuckerfee mitspielt. Erst jetzt lässt sich der Klangvergleich an der Celesta machen.
         - → Ende des Gesprächs
 - <a id="kn-probebuehne-tsch_buehne-hilfe"></a>**Abschnitt „Hilfe“** `hilfe`
   - `PRO-tsch_buehne-05` **Tschaikowski:** Ohne das Klangplättchen kann die Celesta nicht spielen. Der Mäusekönig sitzt im Kulissenlager, die Luke dorthin ist am linken Bühnenrand.
@@ -4328,14 +4335,14 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist und das Merkzeichen „loge\_frei“ nic
               - `PRO-tsch_buehne-11` **Tschaikowski:** Der Instrumentenbauer könnte ein neues gießen, aber das dauert Tage. So lange können wir nicht warten.
               - `PRO-tsch_buehne-12` **Pip:** Dann holen wir das Plättchen zurück! Ich kenne den Weg durch das Kulissenlager unter der Bühne.
               - Das Kind: **„Dann los!“**
-                - → Noch ohne Beschreibung im Drehbuch.
+                - → Die Celesta klingt falsch, ein Klangplättchen fehlt. Tschaikowski schickt das Kind los; durch die Luke geht es ins Kulissenlager (Wendung von Akt 4).
                 - → Ende des Gesprächs
 - <a id="kn-probebuehne-tsch_buehne-repariert"></a>**Abschnitt „Repariert“** `repariert`
   - `PRO-tsch_buehne-13` **Tschaikowski:** Hör nur, die Zuckerfee klingt wieder! Du hast es geschafft.
   - `PRO-tsch_buehne-14` **Tschaikowski:** Jetzt kann es beginnen. Komm in den Zuschauerraum, die Uraufführung wartet!
   - → Dazu erklingt „Tanz der Zuckerfee“ auf dem Instrument „Celesta“.
   - Das Kind: **„Auf zur Uraufführung!“**
-    - → Noch ohne Beschreibung im Drehbuch.
+    - → Die Celesta ist heil, Tschaikowski schickt das Kind zur Uraufführung. Im Zuschauerraum öffnet sich die Loge, das Finale beginnt.
     - → Ende des Gesprächs
 
 <a id="ort-probebuehne-celesta_b"></a>
@@ -4343,9 +4350,9 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist und das Merkzeichen „loge\_frei“ nic
 
 _In der Mitte im Bild · Kennung `probebuehne.celesta_b`_
 
-_Zu sehen, wenn Akt 3 abgeschlossen ist und das Merkzeichen „generalprobe“ nicht gesetzt ist._
+_Zu sehen, wenn Akt 3 abgeschlossen ist und die Generalprobe noch nicht begonnen hat._
 
-- _Geht erst, wenn das Merkzeichen „celesta\_darf“ gesetzt ist. Vorher:_
+- _Geht erst, wenn Tschaikowski die Celesta für die Aufführung eingeplant hat. Vorher:_
   - `PRO-celesta_b-01` **Pip:** Das ist die Celesta, aber Tschaikowski hat sie dir noch nicht gezeigt. Sprich erst mit ihm! _(gesperrt)_
 - **Zuordnen:** Zu jedem Bild gehört eine Beschreibung; das Kind ordnet sie zu (`klangvergleich`).
   - `PRO-celesta_b-02` **Tschaikowski:** Ich spiele dir dieselbe Melodie auf drei Instrumenten vor, auf dem Klavier, auf der Harfe und auf der Celesta. Welcher Klang gehört zu welchem Instrument? _(Frage)_
@@ -4360,7 +4367,7 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist und das Merkzeichen „generalprobe“ n
   - `PRO-celesta_b-05` **Tschaikowski:** Alle drei erkannt! Und sieh nur: Im Notenkasten der Celesta lag die ganze Zeit ein Notenstück.
   - _Beim zweiten und letzten Stück von Notenblatt 8 (wenn schon „Notenstück von Warja“ in der Tasche liegt), kommt dazu:_
     - `PRO-celesta_b-06` **Pip:** Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!
-- → Das Kind bekommt „Notenstück aus dem Notenkasten“. Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Das Kind bekommt „Notenstück aus dem Notenkasten“. Merkzeichen: Das Kind hat auf der Probebühne dieselbe Melodie auf Klavier, Harfe und Celesta gehört und jeden Klang richtig zugeordnet (Stück B von Blatt 8).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `PRO-celesta_b-07` **Pip:** Tschaikowski spielt dieselbe Melodie auf drei Instrumenten. _(Stufe 1)_
   - `PRO-celesta_b-08` **Pip:** Jedes Instrument hat seine eigene Klangfarbe. _(Stufe 2)_
@@ -4371,14 +4378,14 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist und das Merkzeichen „generalprobe“ n
 
 _In der Mitte im Bild · Kennung `probebuehne.luecke`_
 
-_Zu sehen, wenn das Merkzeichen „generalprobe“ gesetzt ist, das Merkzeichen „celesta\_kaputt“ gesetzt ist und das Merkzeichen „luecke\_gefunden“ nicht gesetzt ist._
+_Zu sehen, wenn die Generalprobe begonnen hat, die Celesta auf der Probebühne kaputt ist und das Kind die Lücke in der Celesta noch nicht gefunden hat._
 
 - **Frage:** „Tschaikowski spielt die Tonleiter auf der Celesta, von unten nach oben: c, d, … dumpf, f, g. Das dritte Plättchen fehlt, es lag zwischen einem längeren und einem kürzeren Nachbarn. Wie lang muss das fehlende sein?“ Richtig: **Kürzer als das vom d und länger als das vom f**. Zur Wahl außerdem: „Länger als alle anderen Plättchen“, „Kürzer als alle anderen Plättchen“.
 - Bei einer falschen Antwort:
   - `PRO-luecke-01` **Tschaikowski:** Denk an die Reihe: Je kürzer ein Plättchen, desto höher klingt es. Das fehlende klingt zwischen dem d und dem f. _(falsch)_
 - **Gelöst:**
   - `PRO-luecke-02` **Tschaikowski:** Genau! Das fehlende Plättchen ist mittellang. Wir brauchen es zurück, damit die Tonleiter wieder stimmt.
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Das Kind hat an der Celesta aus der Länge der Nachbarplättchen erschlossen, welches Plättchen fehlt (lange Plättchen klingen tiefer). Jetzt weiß es, welches es braucht.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `PRO-luecke-03` **Pip:** Die Tonleiter hat eine Lücke. _(Stufe 1)_
   - `PRO-luecke-04` **Pip:** Lange Plättchen klingen tief, kurze hoch. Wo liegt die Lücke? _(Stufe 2)_
@@ -4389,9 +4396,9 @@ _Zu sehen, wenn das Merkzeichen „generalprobe“ gesetzt ist, das Merkzeichen 
 
 _In der Mitte im Bild · Kennung `probebuehne.reparatur`_
 
-_Zu sehen, wenn das Merkzeichen „generalprobe“ gesetzt ist, das Merkzeichen „luecke\_gefunden“ gesetzt ist und das Merkzeichen „celesta\_repariert“ nicht gesetzt ist._
+_Zu sehen, wenn die Generalprobe begonnen hat, das Kind die Lücke in der Celesta gefunden hat und die Celesta noch kaputt ist._
 
-- _Geht erst, wenn das Merkzeichen „plaettchen\_da“ gesetzt ist und wenn das Kind „Klangplättchen“ in die Hand nimmt und dann hier tippt. Vorher:_
+- _Geht erst, wenn das Kind das Klangplättchen der Celesta hat und wenn das Kind „Klangplättchen“ in die Hand nimmt und dann hier tippt. Vorher:_
   - `PRO-reparatur-01` **Pip:** Hier fehlt das Plättchen. Das hat der Mäusekönig im Kulissenlager. _(gesperrt)_
 - → „Klangplättchen“ bleibt danach hier: Beim ersten Benutzen verlässt der Gegenstand Tasche und Hand.
 - **Klangstäbe ordnen:** Die Stäbe des Instruments „Celesta“ liegen gemischt da; jeder klingt beim Antippen. Das Kind legt sie von tief nach hoch (`plaettchen`).
@@ -4406,7 +4413,7 @@ _Zu sehen, wenn das Merkzeichen „generalprobe“ gesetzt ist, das Merkzeichen 
   - `PRO-reparatur-03` **Tschaikowski:** Hör genau hin: Das längste Plättchen klingt am tiefsten, das kürzeste am höchsten. _(falsch)_
 - **Gelöst:**
   - `PRO-reparatur-04` **Tschaikowski:** Von tief nach hoch, und jetzt stimmt jeder Ton! Die Celesta ist wieder heil.
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Das Kind hat das Plättchen an der richtigen Stelle eingesetzt (fünf Plättchen von c5 bis g5, geordnet nach der Länge). Die Celesta klingt wieder. Danach geht es zur Uraufführung.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `PRO-reparatur-05` **Pip:** Das Plättchen passt in die Lücke der Tonleiter. _(Stufe 1)_
   - `PRO-reparatur-06` **Pip:** Tipp die Plättchen an. Welches klingt tief, welches hoch? _(Stufe 2)_
@@ -4417,7 +4424,7 @@ _Zu sehen, wenn das Merkzeichen „generalprobe“ gesetzt ist, das Merkzeichen 
 
 _In der Mitte im Bild · Kennung `probebuehne.celesta_fertig`_
 
-_Zu sehen, wenn das Merkzeichen „generalprobe“ gesetzt ist, das Merkzeichen „luecke\_gefunden“ gesetzt ist und das Merkzeichen „celesta\_repariert“ gesetzt ist._
+_Zu sehen, wenn die Generalprobe begonnen hat, das Kind die Lücke in der Celesta gefunden hat und die Celesta repariert ist._
 
 - **Beim ersten Antippen**:
   - `PRO-celesta_fertig-01` **Erzählerin:** Die Celesta ist wieder heil. Jedes Plättchen sitzt an seinem Platz.
@@ -4485,7 +4492,7 @@ _Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Z
 
 _Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,2_
 
-**Beim Betreten:** Wenn das Merkzeichen „celesta\_kaputt“ gesetzt ist und das Merkzeichen „k\_start“ nicht gesetzt ist, beginnt sofort [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) (ohne Antippen, auch nach dem Neuladen).
+**Beim Betreten:** Wenn die Celesta auf der Probebühne kaputt ist und das Kind beim Mäusekönig noch nicht mitspielt, beginnt sofort [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) (ohne Antippen, auch nach dem Neuladen).
 
 <a id="ort-kulissenlager-tuer"></a>
 #### Hinauf zur Probebühne · Ausgang
@@ -4499,7 +4506,7 @@ _Rechts im Bild · führt: Probebühne · Randnotiz: große Tippfläche aus eine
 
 _Figur, unten in der Mitte im Bild · Kennung `kulissenlager.koenig`_
 
-- **Das Gespräch beginnt** – Wenn das Merkzeichen „koenig\_eingeladen“ gesetzt ist: „Danach“. Wenn das Merkzeichen „plaettchen\_da“ gesetzt ist: „Beleidigt“. Wenn das Merkzeichen „k\_r9“ gesetzt ist: „Abgabe“. Wenn das Merkzeichen „k\_start“ gesetzt ist: „Weiter“. Sonst: „Auftritt“.
+- **Das Gespräch beginnt** – Wenn das Kind den Mäusekönig zur Uraufführung eingeladen hat: „Danach“. Wenn das Kind das Klangplättchen der Celesta hat: „Beleidigt“. Wenn das Kind alle neun Rätsel des Mäusekönigs gelöst hat: „Abgabe“. Wenn das Kind beim Mäusekönig mitspielt: „Weiter“. Sonst: „Auftritt“.
 - <a id="kn-kulissenlager-koenig-auftritt"></a>**Abschnitt „Auftritt“** `auftritt`
   - `KUL-koenig-01` **Mäusekönig:** Ho ho! Wer wagt sich in mein Reich? Ich bin der Mäusekönig, und das hier ist mein Thron aus alten Programmheften!
   - `KUL-koenig-02` **Mäusekönig:** Das glänzende Plättchen? Das ist mein Spiegel, und ich gebe ihn nicht her. Es sei denn …
@@ -4508,7 +4515,7 @@ _Figur, unten in der Mitte im Bild · Kennung `kulissenlager.koenig`_
       - `KUL-koenig-03` **Mäusekönig:** Es sei denn, du löst alle meine Rätsel! Du hast die ganze Stadt abgelaufen. Mal sehen, was hängen geblieben ist!
       - `KUL-koenig-04` **Pip:** Er ist gar nicht so schrecklich, glaube ich. Er will nur, dass jemand mit ihm spielt. Und im Notizbuch kannst du jederzeit nachsehen!
       - Das Kind: **„Gut, ich spiele mit!“**
-        - → Noch ohne Beschreibung im Drehbuch.
+        - → Das Kind hat dem Mäusekönig zugesagt, seine neun Rätsel zu lösen, um das Plättchen zu bekommen. Die Rätsel erscheinen nacheinander am Spiegel.
         - → Ende des Gesprächs
 - <a id="kn-kulissenlager-koenig-weiter"></a>**Abschnitt „Weiter“** `weiter`
   - `KUL-koenig-05` **Mäusekönig:** Na, wie weit bist du? Die Rätsel hängen an meinem Spiegel an der Wand!
@@ -4518,12 +4525,12 @@ _Figur, unten in der Mitte im Bild · Kennung `kulissenlager.koenig`_
   - `KUL-koenig-06` **Mäusekönig:** Du hast alle gelöst! Das ist ja noch nie passiert. Na gut, dann gehört das Plättchen dir.
   - `KUL-koenig-07` **Mäusekönig:** Nimm es, ich will es gar nicht mehr sehen. Ich … ich habe ja niemanden zum Spielen.
   - Das Kind: **„Danke!“**
-    - → Noch ohne Beschreibung im Drehbuch. Das Kind bekommt „Klangplättchen“.
+    - → Der Mäusekönig hat dem Kind das Klangplättchen gegeben, nachdem alle neun Rätsel gelöst waren. Es kommt in die Tasche. Das Kind bekommt „Klangplättchen“.
     - <a id="kn-kulissenlager-koenig-beleidigt"></a>**Abschnitt „Beleidigt“** `beleidigt`
       - `KUL-koenig-08` **Mäusekönig:** Du kannst jetzt gehen. Ich bin beleidigt.
       - `KUL-koenig-09` **Pip:** Er ist so allein. Ob wir ihm etwas anbieten sollen?
       - Das Kind: **„Komm doch zur Uraufführung!“**
-        - → Noch ohne Beschreibung im Drehbuch.
+        - → Das Kind hat den einsamen Mäusekönig freiwillig zur Uraufführung eingeladen. Im Finale sitzt er oben am Kronleuchter.
         - <a id="kn-kulissenlager-koenig-froh"></a>**Abschnitt „Froh“** `froh`
           - `KUL-koenig-10` **Mäusekönig:** Ich? Zur Uraufführung? Von der Kette des Kronleuchters aus kann man bestimmt alles sehen!
           - `KUL-koenig-11` **Mäusekönig:** Das war noch nie jemand nett zu mir. Ich komme!
@@ -4541,7 +4548,7 @@ _Figur, unten in der Mitte im Bild · Kennung `kulissenlager.koenig`_
 
 _In der Mitte im Bild · Kennung `kulissenlager.k1`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist und das Merkzeichen „k\_r1“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt und das Kind das erste Rätsel des Mäusekönigs noch nicht gelöst hat._
 
 - **Frage:** „Erstens! Der Blumenwalzer. Hör hin und zähl mit: Wie viele Schläge gehören in diesem Tanz zusammen?“ Richtig: **Drei: eins, zwei, drei**. Zur Wahl außerdem: „Zwei: eins, zwei“, „Vier: eins, zwei, drei, vier“.
   - _Vorher erklingen nacheinander: „Blumenwalzer“ (Klavierfassung)._
@@ -4549,7 +4556,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist und das Merkzeichen �
   - `KUL-k1-01` **Mäusekönig:** Zähl beim Hören mit! Ein Walzer geht eins, zwei, drei, eins, zwei, drei. _(falsch)_
 - **Gelöst:**
   - `KUL-k1-02` **Mäusekönig:** Hm, richtig. Das war nur zum Aufwärmen!
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Erstes Rätsel am Spiegel gelöst: Walzer, Mitzählen im Dreiertakt (Aufwärmen).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k1-03` **Pip:** Ein Walzer ist ein Tanz, den man zählt. _(Stufe 1)_
   - `KUL-k1-04` **Pip:** Zähl beim Hören leise mit. Wie viele Schläge gehören zusammen? _(Stufe 2)_
@@ -4560,7 +4567,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist und das Merkzeichen �
 
 _In der Mitte im Bild · Kennung `kulissenlager.k2`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k\_r1“ gesetzt ist und das Merkzeichen „k\_r2“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel des Mäusekönigs gelöst hat und das Kind das zweite Rätsel des Mäusekönigs noch nicht gelöst hat._
 
 - **Bilder ordnen:** Die Bildkarten liegen gemischt da, das Kind legt sie in die richtige Reihenfolge (`geschichte2`).
   - `KUL-k2-01` **Mäusekönig:** Zweitens! Der Marsch gehört zur Weihnachtsfeier im Ballett. Dann bring die Geschichte in Ordnung! _(Frage)_
@@ -4574,7 +4581,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
   - `KUL-k2-03` **Mäusekönig:** Um Mitternacht kommt der Kampf, und danach reist der Prinz mit Clara durch den Schnee. _(falsch)_
 - **Gelöst:**
   - `KUL-k2-04` **Mäusekönig:** Na gut, so geht die Geschichte. Ich kam darin ja auch vor!
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Zweites Rätsel am Spiegel gelöst: Marsch, die Geschichte des Balletts in die richtige Reihenfolge bringen.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k2-05` **Pip:** Wer die Geschichte kennt, kann die Bilder ordnen. _(Stufe 1)_
   - `KUL-k2-06` **Pip:** Es beginnt mit dem Weihnachtsabend, und der Mäusekönig kommt um Mitternacht. _(Stufe 2)_
@@ -4585,7 +4592,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
 
 _In der Mitte im Bild · Kennung `kulissenlager.k3`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k\_r1“ gesetzt ist, das Merkzeichen „k\_r2“ gesetzt ist, das Kind den Namen „Ouvertüre“ kennt und das Merkzeichen „k\_r3“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel des Mäusekönigs gelöst hat, das Kind das zweite Rätsel des Mäusekönigs gelöst hat, das Kind den Namen „Ouvertüre“ kennt und das Kind das dritte Rätsel des Mäusekönigs noch nicht gelöst hat._
 
 - **Frage:** „Drittens! Die Ouvertüre klang so hell und leicht. Welche Instrumente haben darin Pause?“ Richtig: **Die Celli und die Kontrabässe**. Zur Wahl außerdem: „Die Geigen und die Flöten“, „Die Pauken und die Trompeten“.
   - _Vorher erklingen nacheinander: „Ouvertüre“ (Klavierfassung)._
@@ -4593,7 +4600,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
   - `KUL-k3-01` **Mäusekönig:** Denk an den Dirigenten! In der Ouvertüre schweigen die tiefsten Streicher. _(falsch)_
 - **Gelöst:**
   - `KUL-k3-02` **Mäusekönig:** Hmpf. Die Tiefen haben Pause, so ist es.
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Drittes Rätsel am Spiegel gelöst: Ouvertüre, in der die tiefsten Streicher schweigen (Hörfrage).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k3-03` **Pip:** Die Ouvertüre klang hell und leicht. _(Stufe 1)_
   - `KUL-k3-04` **Pip:** Hell klingt es, wenn die tiefen Instrumente fehlen. Welche sind das? _(Stufe 2)_
@@ -4604,7 +4611,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
 
 _In der Mitte im Bild · Kennung `kulissenlager.k4`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k\_r1“ gesetzt ist, das Merkzeichen „k\_r2“ gesetzt ist, das Merkzeichen „k\_r3“ gesetzt ist, das Kind den Namen „Tanz der Rohrflöten“ kennt und das Merkzeichen „k\_r4“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel des Mäusekönigs gelöst hat, das Kind das zweite Rätsel des Mäusekönigs gelöst hat, das Kind das dritte Rätsel des Mäusekönigs gelöst hat, das Kind den Namen „Tanz der Rohrflöten“ kennt und das Kind das vierte Rätsel des Mäusekönigs noch nicht gelöst hat._
 
 - **Zuordnen:** Zu jedem Bild gehört eine Beschreibung; das Kind ordnet sie zu (`suessigkeiten2`).
   - `KUL-k4-01` **Mäusekönig:** Viertens! Im Reich der Süßigkeiten tanzt jede Köstlichkeit ihren eigenen Tanz. Welche gehört zu welchem? _(Frage)_
@@ -4618,7 +4625,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
   - `KUL-k4-03` **Mäusekönig:** Und Marzipan tanzt in vielen Aufführungen beim Tanz der Rohrflöten. _(falsch)_
 - **Gelöst:**
   - `KUL-k4-04` **Mäusekönig:** Du kennst dich aus. Ich werde ganz kleinlaut …
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Viertes Rätsel am Spiegel gelöst: Süßigkeiten den Ländern und Tänzen zuordnen.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k4-05` **Pip:** Vier Köstlichkeiten, vier Tänze. _(Stufe 1)_
   - `KUL-k4-06` **Pip:** Die Händlerin und Iwanow haben dir erzählt, welche Köstlichkeit zu welchem Land gehört. _(Stufe 2)_
@@ -4629,7 +4636,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
 
 _In der Mitte im Bild · Kennung `kulissenlager.k5`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k\_r1“ gesetzt ist, das Merkzeichen „k\_r2“ gesetzt ist, das Merkzeichen „k\_r3“ gesetzt ist, das Merkzeichen „k\_r4“ gesetzt ist und das Merkzeichen „k\_r5“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel des Mäusekönigs gelöst hat, das Kind das zweite Rätsel des Mäusekönigs gelöst hat, das Kind das dritte Rätsel des Mäusekönigs gelöst hat, das Kind das vierte Rätsel des Mäusekönigs gelöst hat und das Kind das fünfte Rätsel des Mäusekönigs noch nicht gelöst hat._
 
 - **Frage:** „Fünftens! Der Chinesische Tanz. Hör gut hin: Wie klingt er?“ Richtig: **Hoch und hüpfend**. Zur Wahl außerdem: „Tief und schwer“, „Laut und stampfend“.
   - _Vorher erklingen nacheinander: „Chinesischer Tanz“ (floete)._
@@ -4637,7 +4644,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
   - `KUL-k5-01` **Mäusekönig:** Hör genau hin: Eine Flöte hüpft ganz hoch und leicht. _(falsch)_
 - **Gelöst:**
   - `KUL-k5-02` **Mäusekönig:** Das hatte ich fast erwartet. Aber nur fast.
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Fünftes Rätsel am Spiegel gelöst: Chinesischer Tanz, die hohe, leichte Flöte erkennen (Hörfrage).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k5-03` **Pip:** Der Chinesische Tanz kommt aus der Teestube. _(Stufe 1)_
   - `KUL-k5-04` **Pip:** Ist die Melodie hoch oder tief? Springt sie, oder stampft sie? _(Stufe 2)_
@@ -4648,7 +4655,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
 
 _In der Mitte im Bild · Kennung `kulissenlager.k6`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k\_r1“ gesetzt ist, das Merkzeichen „k\_r2“ gesetzt ist, das Merkzeichen „k\_r3“ gesetzt ist, das Merkzeichen „k\_r4“ gesetzt ist, das Merkzeichen „k\_r5“ gesetzt ist und das Merkzeichen „k\_r6“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel des Mäusekönigs gelöst hat, das Kind das zweite Rätsel des Mäusekönigs gelöst hat, das Kind das dritte Rätsel des Mäusekönigs gelöst hat, das Kind das vierte Rätsel des Mäusekönigs gelöst hat, das Kind das fünfte Rätsel des Mäusekönigs gelöst hat und das Kind das sechste Rätsel des Mäusekönigs noch nicht gelöst hat._
 
 - **Frage:** „Sechstens! Der Arabische Tanz. Welches Instrument spielt die Melodie im Kaffeehaus?“ Richtig: **Eine Klarinette**. Zur Wahl außerdem: „Eine Trompete“, „Eine Triangel“.
   - _Vorher erklingen nacheinander: „Arabischer Tanz“ (klarinette)._
@@ -4656,7 +4663,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
   - `KUL-k6-01` **Mäusekönig:** Hör auf die Klangfarbe: weich und dunkel, wie ein Holzrohr mit Klappen. _(falsch)_
 - **Gelöst:**
   - `KUL-k6-02` **Mäusekönig:** Ach, ich dachte, die erkennst du nie.
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Sechstes Rätsel am Spiegel gelöst: Arabischer Tanz, die Klangfarbe der Klarinette erkennen (Hörfrage).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k6-03` **Pip:** Der Arabische Tanz kommt aus dem Kaffeehaus. _(Stufe 1)_
   - `KUL-k6-04` **Pip:** Der Musiker dort hat ein Blasinstrument aus Holz. _(Stufe 2)_
@@ -4667,7 +4674,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
 
 _In der Mitte im Bild · Kennung `kulissenlager.k7`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k\_r1“ gesetzt ist, das Merkzeichen „k\_r2“ gesetzt ist, das Merkzeichen „k\_r3“ gesetzt ist, das Merkzeichen „k\_r4“ gesetzt ist, das Merkzeichen „k\_r5“ gesetzt ist, das Merkzeichen „k\_r6“ gesetzt ist und das Merkzeichen „k\_r7“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel des Mäusekönigs gelöst hat, das Kind das zweite Rätsel des Mäusekönigs gelöst hat, das Kind das dritte Rätsel des Mäusekönigs gelöst hat, das Kind das vierte Rätsel des Mäusekönigs gelöst hat, das Kind das fünfte Rätsel des Mäusekönigs gelöst hat, das Kind das sechste Rätsel des Mäusekönigs gelöst hat und das Kind das siebte Rätsel des Mäusekönigs noch nicht gelöst hat._
 
 - **Zuordnen:** Zu jedem Bild gehört eine Beschreibung; das Kind ordnet sie zu (`sitzplan2`).
   - `KUL-k7-01` **Mäusekönig:** Siebtens! Der Trepak ist laut und stampfend. Wer sitzt im Orchester wo? _(Frage)_
@@ -4679,7 +4686,7 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
   - `KUL-k7-02` **Mäusekönig:** Die Leisen sitzen vorn, die Lauten hinten. Die Streicher sind vorn, ganz hinten ist das Schlagwerk. _(falsch)_
 - **Gelöst:**
   - `KUL-k7-03` **Mäusekönig:** Streicher vorn, Schlagwerk hinten. Das wusste ich auch, ehrlich!
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Siebtes Rätsel am Spiegel gelöst: Sitzplan, wer im Orchester wo sitzt.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k7-04` **Pip:** Die leisen Instrumente sitzen vorn, die lauten hinten. _(Stufe 1)_
   - `KUL-k7-05` **Pip:** Wer ist laut genug, um hinten zu sitzen? _(Stufe 2)_
@@ -4690,14 +4697,14 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
 
 _In der Mitte im Bild · Kennung `kulissenlager.k8`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k\_r1“ gesetzt ist, das Merkzeichen „k\_r2“ gesetzt ist, das Merkzeichen „k\_r3“ gesetzt ist, das Merkzeichen „k\_r4“ gesetzt ist, das Merkzeichen „k\_r5“ gesetzt ist, das Merkzeichen „k\_r6“ gesetzt ist, das Merkzeichen „k\_r7“ gesetzt ist und das Merkzeichen „k\_r8“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel des Mäusekönigs gelöst hat, das Kind das zweite Rätsel des Mäusekönigs gelöst hat, das Kind das dritte Rätsel des Mäusekönigs gelöst hat, das Kind das vierte Rätsel des Mäusekönigs gelöst hat, das Kind das fünfte Rätsel des Mäusekönigs gelöst hat, das Kind das sechste Rätsel des Mäusekönigs gelöst hat, das Kind das siebte Rätsel des Mäusekönigs gelöst hat und das Kind das achte Rätsel des Mäusekönigs noch nicht gelöst hat._
 
 - **Frage:** „Achtens! Das neue Instrument aus der Kiste aus Paris klingt wie Glas. Wie heißt es, und welche Plättchen klingen tiefer?“ Richtig: **Celesta: Die langen Plättchen klingen tiefer**. Zur Wahl außerdem: „Celesta: Die kurzen Plättchen klingen tiefer“, „Glockenspiel: Die langen Plättchen klingen tiefer“.
 - Bei einer falschen Antwort:
   - `KUL-k8-01` **Mäusekönig:** Frag das Notizbuch! Das Instrument aus der Kiste aus Paris hat Plättchen über Holzkästchen. Lange Plättchen klingen tiefer. _(falsch)_
 - **Gelöst:**
   - `KUL-k8-02` **Mäusekönig:** Die Celesta … ach, ich hätte sie so gern behalten.
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Achtes Rätsel am Spiegel gelöst: Celesta, die Länge der Plättchen und die Tonhöhe (Hörfrage).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k8-03` **Pip:** Das Instrument kam in einer Kiste aus Paris. _(Stufe 1)_
   - `KUL-k8-04` **Pip:** Es sieht aus wie ein kleines Klavier und hat Klangplättchen. _(Stufe 2)_
@@ -4708,14 +4715,14 @@ _Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k
 
 _In der Mitte im Bild · Kennung `kulissenlager.k9`_
 
-_Zu sehen, wenn das Merkzeichen „k\_start“ gesetzt ist, das Merkzeichen „k\_r1“ gesetzt ist, das Merkzeichen „k\_r2“ gesetzt ist, das Merkzeichen „k\_r3“ gesetzt ist, das Merkzeichen „k\_r4“ gesetzt ist, das Merkzeichen „k\_r5“ gesetzt ist, das Merkzeichen „k\_r6“ gesetzt ist, das Merkzeichen „k\_r7“ gesetzt ist, das Merkzeichen „k\_r8“ gesetzt ist und das Merkzeichen „k\_r9“ nicht gesetzt ist._
+_Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel des Mäusekönigs gelöst hat, das Kind das zweite Rätsel des Mäusekönigs gelöst hat, das Kind das dritte Rätsel des Mäusekönigs gelöst hat, das Kind das vierte Rätsel des Mäusekönigs gelöst hat, das Kind das fünfte Rätsel des Mäusekönigs gelöst hat, das Kind das sechste Rätsel des Mäusekönigs gelöst hat, das Kind das siebte Rätsel des Mäusekönigs gelöst hat, das Kind das achte Rätsel des Mäusekönigs gelöst hat und das Kind noch nicht alle neun Rätsel des Mäusekönigs gelöst hat._
 
 - **Frage:** „Zum Schluss! Welche Ballette hat Tschaikowski vor dem Nussknacker noch geschrieben?“ Richtig: **Schwanensee und Dornröschen**. Zur Wahl außerdem: „Giselle und Coppélia“, „Der Feuervogel und Petruschka“.
 - Bei einer falschen Antwort:
   - `KUL-k9-01` **Mäusekönig:** Frag das Notizbuch nach seinem Lebenslauf! Dort stehen zwei berühmte Ballette von ihm. _(falsch)_
 - **Gelöst:**
   - `KUL-k9-02` **Mäusekönig:** Ach … du hast alle meine Rätsel gelöst. Das ist ja noch nie passiert!
-- → Merkzeichen: Noch ohne Beschreibung im Drehbuch.
+- → Merkzeichen: Neuntes und letztes Rätsel am Spiegel gelöst: Tschaikowski, zwei seiner berühmten Ballette (Hörfrage). Jetzt gibt der Mäusekönig das Plättchen her.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `KUL-k9-03` **Pip:** Das ist eine Frage zu Tschaikowski selbst. _(Stufe 1)_
   - `KUL-k9-04` **Pip:** Sein Lebenslauf steht in deinem Notizbuch. Er hat vorher schon Ballette geschrieben. _(Stufe 2)_
@@ -4954,10 +4961,10 @@ _Auf dem Blatt steht „Arabischer Tanz“ (den Namen erfährt das Kind erst am 
 
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
-| **Notenstück vom Schlägel-Etui** | [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten) | Erst wenn das Merkzeichen „sitzplan\_gelegt“ gesetzt ist |
+| **Notenstück vom Schlägel-Etui** | [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten) | Erst wenn das Kind den Sitzplan des Orchesters gelegt hat |
 | **Notenstück vom Klavier** | [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe) | Erst wenn das Kind den Namen „Trepak“ kennt; Frage beantworten |
 
-_Die Fundstellen erscheinen erst, wenn das Merkzeichen „auftrag4“ gesetzt ist (gesetzt bei [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent))._
+_Die Fundstellen erscheinen erst, wenn der Dirigent das Kind um das siebte Blatt gebeten hat (gesetzt bei [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent))._
 
 - Notenpult: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7). Lösung: **Trepak**. Bei „Marsch“ oder „Chinesischer Tanz“ spielt Tschaikowski die falsche Melodie zum Vergleich vor.
 - Den Namen „Trepak“ erfährt das Kind bei [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak), [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor).
@@ -4985,7 +4992,7 @@ _Auf dem Blatt steht „Trepak“ (den Namen erfährt das Kind erst am Notenpult
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
 | **Notenstück von Warja** | [Warja am Klavier (Ballettsaal)](#ort-ballettsaal-warja_ueben) | Erst wenn das Kind den Namen „Tanz der Zuckerfee“ kennt; Frage beantworten |
-| **Notenstück aus dem Notenkasten** | [Celesta (Probebühne)](#ort-probebuehne-celesta_b) | Erst wenn das Merkzeichen „celesta\_darf“ gesetzt ist |
+| **Notenstück aus dem Notenkasten** | [Celesta (Probebühne)](#ort-probebuehne-celesta_b) | Erst wenn Tschaikowski die Celesta für die Aufführung eingeplant hat |
 
 _Die Fundstellen erscheinen erst, wenn das Stück auf dem siebten Blatt benannt ist und Akt 3 abgeschlossen ist (gesetzt bei [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7), [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch))._
 
@@ -5323,8 +5330,8 @@ Der Fortschrittsbalken zählt gewichtet: Hauptaufgaben 70 von 100, gefundene Nus
 | Akt 3 | Setze das sechste Notenblatt zusammen. | Wenn der Schritt davor erledigt ist | Das Blatt ist zusammengesetzt |
 | Akt 3 | Zeig das sechste Notenblatt Tschaikowski. | Wenn der Schritt davor erledigt ist | Tschaikowski hat das ganze Blatt gesehen |
 | Akt 3 | Leg das sechste Notenblatt auf das Notenpult und finde heraus, wie das Stück heißt. | Wenn der Schritt davor erledigt ist | Das Stück auf dem Pult ist benannt |
-| Akt 4 | Hilf dem Orchester: Für die Generalprobe fehlen die Noten des Trepak und der Zuckerfee. | Wenn das Merkzeichen „auftrag4“ gesetzt ist | Wenn Akt 4 abgeschlossen ist (beendet den Akt) |
-| Akt 4 | Finde die Stücke des siebten Notenblatts. | Wenn das Merkzeichen „auftrag4“ gesetzt ist | Alle Stücke in der Tasche |
+| Akt 4 | Hilf dem Orchester: Für die Generalprobe fehlen die Noten des Trepak und der Zuckerfee. | Wenn der Dirigent das Kind um das siebte Blatt gebeten hat | Wenn Akt 4 abgeschlossen ist (beendet den Akt) |
+| Akt 4 | Finde die Stücke des siebten Notenblatts. | Wenn der Dirigent das Kind um das siebte Blatt gebeten hat | Alle Stücke in der Tasche |
 | Akt 4 | Setze das siebte Notenblatt zusammen. | Wenn der Schritt davor erledigt ist | Das Blatt ist zusammengesetzt |
 | Akt 4 | Zeig das siebte Notenblatt Tschaikowski. | Wenn der Schritt davor erledigt ist | Tschaikowski hat das ganze Blatt gesehen |
 | Akt 4 | Leg das siebte Notenblatt auf das Notenpult und finde heraus, wie das Stück heißt. | Wenn der Schritt davor erledigt ist | Das Stück auf dem Pult ist benannt |
@@ -5332,7 +5339,7 @@ Der Fortschrittsbalken zählt gewichtet: Hauptaufgaben 70 von 100, gefundene Nus
 | Akt 4 | Setze das achte Notenblatt zusammen. | Wenn der Schritt davor erledigt ist | Das Blatt ist zusammengesetzt |
 | Akt 4 | Zeig das achte Notenblatt Tschaikowski. | Wenn der Schritt davor erledigt ist | Tschaikowski hat das ganze Blatt gesehen |
 | Akt 4 | Leg das achte Notenblatt auf das Notenpult und finde heraus, wie das Stück heißt. | Wenn der Schritt davor erledigt ist | Das Stück auf dem Pult ist benannt |
-| Akt 4 | Hol das Klangplättchen der Celesta vom Mäusekönig zurück. | Wenn das Merkzeichen „celesta\_kaputt“ gesetzt ist | Wenn das Merkzeichen „celesta\_repariert“ gesetzt ist |
+| Akt 4 | Hol das Klangplättchen der Celesta vom Mäusekönig zurück. | Wenn die Celesta auf der Probebühne kaputt ist | Wenn die Celesta repariert ist |
 
 <a id="gegenstaende"></a>
 ## Gegenstände in der Tasche
@@ -5760,7 +5767,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `akt4_ende` | Akt 4 ist abgeschlossen (Tschaikowski hat sich bedankt; „Orchester und Uraufführung“). | [Loge (Zuschauerraum)](#ort-zuschauerraum-loge) | [Loge (Zuschauerraum)](#ort-zuschauerraum-loge); [Aufgabenbuch](#aufgabenbuch) |
 | `auftrag2` | Der Dirigent hat das Kind gebeten, Tschaikowski noch zwei Blätter zu bringen (Auslöser für Blatt 3 und 4). | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt) | [Rundbogentür (Foyer des Theaters)](#ort-foyer-ballettsaal); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Orchestergraben (Raumbild)](#raum-orchestergraben); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent); [Dirigentenpult (Orchestergraben)](#ort-orchestergraben-pult); [Tür zum Süßwarenladen (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-tuer); [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin); [Tor der Werkstatt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-tor); [Aufgabenbuch](#aufgabenbuch); [Karte, Station Süßwarengeschäft](#karte); [Karte, Station Werkstatt des Bühnenbauers](#karte) |
 | `auftrag3` | Iwanow hat das Kind gebeten, die Noten für die Tänze der Süßigkeiten zu suchen (Auslöser von Akt 3). Jetzt öffnen sich Hafen, Instrumentenbauer und Kaffeehaus, und Blatt 5 und 6 werden gesucht. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt) | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult5); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow); [Tafel mit den Tänzen (Ballettsaal)](#ort-ballettsaal-tafel); [Aufgabenbuch](#aufgabenbuch); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte); [Karte, Station Kaffeehaus](#karte) |
-| `auftrag4` | Noch ohne Beschreibung im Drehbuch. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent); [Umgefallene Koffer (Orchestergraben)](#ort-orchestergraben-koffer); [Sitzplan (Orchestergraben)](#ort-orchestergraben-sitzplan); [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten); [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe); [Aufgabenbuch](#aufgabenbuch) |
+| `auftrag4` | Der Dirigent hat das Kind im Orchestergraben gebeten, den Trepak fürs Orchester zu besorgen (Auslöser von Akt 4). Blatt 7 und 8 werden gesucht. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent); [Umgefallene Koffer (Orchestergraben)](#ort-orchestergraben-koffer); [Sitzplan (Orchestergraben)](#ort-orchestergraben-sitzplan); [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten); [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe); [Aufgabenbuch](#aufgabenbuch) |
 | `b_gruss` | Der Buchhändler hat das Kind schon begrüßt (danach beginnt das Gespräch anders). | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
 | `blatt_ganz` | Das erste Notenblatt ist aus seinen Stücken zusammengesetzt. | [Zusammensetzen](#kombi) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) |
 | `blatt_geklaut` | Das Kind weiß, dass die Notenblätter verschwunden sind. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | [Aufgabenbuch](#aufgabenbuch) |
@@ -5781,61 +5788,61 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `blatt8_benannt` | Am Notenpult ist das Stück des achten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee) |
 | `blatt8_ganz` | Das achte Notenblatt ist aus seinen Stücken zusammengesetzt. | [Zusammensetzen](#kombi) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8) |
 | `buehnenbild_steht` | Das Bühnenbild steht: Jede Kulisse hat ihre Musik. Danach probt das Orchester mit Bühnenbild. | [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Zuschauerraum (Raumbild)](#raum-zuschauerraum); [Vorhang (Zuschauerraum)](#ort-zuschauerraum-vorhang); [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2); [1. Ouvertüre (Zuschauerraum)](#ort-zuschauerraum-prog1); [2. Marsch (Zuschauerraum)](#ort-zuschauerraum-prog2); [3. Tanz der Zuckerfee (Zuschauerraum)](#ort-zuschauerraum-prog3); [4. Trepak (Zuschauerraum)](#ort-zuschauerraum-prog4); [5. Arabischer Tanz (Zuschauerraum)](#ort-zuschauerraum-prog5); [6. Chinesischer Tanz (Zuschauerraum)](#ort-zuschauerraum-prog6); [7. Tanz der Rohrflöten (Zuschauerraum)](#ort-zuschauerraum-prog7); [8. Blumenwalzer (Zuschauerraum)](#ort-zuschauerraum-prog8); [Orchestergraben (Raumbild)](#raum-orchestergraben); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer); [Aufgabenbuch](#aufgabenbuch) |
-| `celesta_darf` | Noch ohne Beschreibung im Drehbuch. | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-celesta_b) |
+| `celesta_darf` | Tschaikowski hat auf der Probebühne erlaubt, dass die Celesta in der Zuckerfee mitspielt. Erst jetzt lässt sich der Klangvergleich an der Celesta machen. | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-celesta_b) |
 | `celesta_gezeigt` | Der Instrumentenbauer hat die Celesta aus der Kiste gezeigt. Erst jetzt öffnet sich der Vorhang mit dem Rätsel. | [Instrumentenbauer (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-instrumentenbauer) | [Instrumentenbauer (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-instrumentenbauer); [Celesta (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-celesta); [Vorhang (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-vorhang) |
-| `celesta_kaputt` | Noch ohne Beschreibung im Drehbuch. | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Hinunter ins Kulissenlager (Probebühne)](#ort-probebuehne-luke); [Celesta (Probebühne)](#ort-probebuehne-luecke); [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig); [Aufgabenbuch](#aufgabenbuch) |
-| `celesta_repariert` | Noch ohne Beschreibung im Drehbuch. | [Celesta (Probebühne)](#ort-probebuehne-reparatur) | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Celesta (Probebühne)](#ort-probebuehne-celesta_fertig); [Aufgabenbuch](#aufgabenbuch) |
+| `celesta_kaputt` | Die Celesta klingt falsch, ein Klangplättchen fehlt. Tschaikowski schickt das Kind los; durch die Luke geht es ins Kulissenlager (Wendung von Akt 4). | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Hinunter ins Kulissenlager (Probebühne)](#ort-probebuehne-luke); [Celesta (Probebühne)](#ort-probebuehne-luecke); [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig); [Aufgabenbuch](#aufgabenbuch) |
+| `celesta_repariert` | Das Kind hat das Plättchen an der richtigen Stelle eingesetzt (fünf Plättchen von c5 bis g5, geordnet nach der Länge). Die Celesta klingt wieder. Danach geht es zur Uraufführung. | [Celesta (Probebühne)](#ort-probebuehne-reparatur) | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Celesta (Probebühne)](#ort-probebuehne-celesta_fertig); [Aufgabenbuch](#aufgabenbuch) |
 | `ersatz_gefunden` | Eines der drei Kinder (Sohn des Wirts, Tochter der Teedame, Schiffsjunge) kann den Takt des Chinesischen Tanzes und tanzt für Kolja. | [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn); [Tochter der Teedame (Teestube)](#ort-teestube-teetochter); [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge) | [Kolja auf der Bank (Ballettsaal)](#ort-ballettsaal-kolja_bank); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow); [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn); [Tochter der Teedame (Teestube)](#ort-teestube-teetochter); [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge); [Aufgabenbuch](#aufgabenbuch) |
 | `ersatz_schiffsjunge` | Der Schiffsjunge ist der Ersatz für Kolja und steht danach im Ballettsaal (im Hafen ist er weg). | [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge) | [Sohn des Wirts (Ballettsaal)](#ort-ballettsaal-ersatz_wirtssohn); [Tochter der Teedame (Ballettsaal)](#ort-ballettsaal-ersatz_teetochter); [Schiffsjunge (Ballettsaal)](#ort-ballettsaal-ersatz_schiffsjunge); [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge) |
 | `ersatz_teetochter` | Die Tochter der Teedame ist der Ersatz für Kolja und steht danach im Ballettsaal (in der Teestube ist sie weg). | [Tochter der Teedame (Teestube)](#ort-teestube-teetochter) | [Sohn des Wirts (Ballettsaal)](#ort-ballettsaal-ersatz_wirtssohn); [Tochter der Teedame (Ballettsaal)](#ort-ballettsaal-ersatz_teetochter); [Schiffsjunge (Ballettsaal)](#ort-ballettsaal-ersatz_schiffsjunge); [Tochter der Teedame (Teestube)](#ort-teestube-teetochter) |
 | `ersatz_wirtssohn` | Der Sohn des Kaffeehauswirts ist der Ersatz für Kolja und steht danach im Ballettsaal (im Kaffeehaus ist er weg). | [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn) | [Sohn des Wirts (Ballettsaal)](#ort-ballettsaal-ersatz_wirtssohn); [Tochter der Teedame (Ballettsaal)](#ort-ballettsaal-ersatz_teetochter); [Schiffsjunge (Ballettsaal)](#ort-ballettsaal-ersatz_schiffsjunge); [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn) |
-| `familien_sortiert` | Noch ohne Beschreibung im Drehbuch. | [Umgefallene Koffer (Orchestergraben)](#ort-orchestergraben-koffer) | [Sitzplan (Orchestergraben)](#ort-orchestergraben-sitzplan) |
-| `finale` | Noch ohne Beschreibung im Drehbuch. | [Loge (Zuschauerraum)](#ort-zuschauerraum-loge) | [Zuschauerraum (Raumbild)](#raum-zuschauerraum); [Loge (Zuschauerraum)](#ort-zuschauerraum-loge); [1. Ouvertüre (Zuschauerraum)](#ort-zuschauerraum-prog1); [2. Marsch (Zuschauerraum)](#ort-zuschauerraum-prog2); [3. Tanz der Zuckerfee (Zuschauerraum)](#ort-zuschauerraum-prog3); [4. Trepak (Zuschauerraum)](#ort-zuschauerraum-prog4); [5. Arabischer Tanz (Zuschauerraum)](#ort-zuschauerraum-prog5); [6. Chinesischer Tanz (Zuschauerraum)](#ort-zuschauerraum-prog6); [7. Tanz der Rohrflöten (Zuschauerraum)](#ort-zuschauerraum-prog7); [8. Blumenwalzer (Zuschauerraum)](#ort-zuschauerraum-prog8) |
+| `familien_sortiert` | Das Kind hat im Orchestergraben die umgefallenen Instrumentenkoffer den vier Familien zugeordnet. Erst danach lässt sich der Sitzplan legen. | [Umgefallene Koffer (Orchestergraben)](#ort-orchestergraben-koffer) | [Sitzplan (Orchestergraben)](#ort-orchestergraben-sitzplan) |
+| `finale` | Das Kind sitzt in der Loge und hat den Vorhang geöffnet. Jetzt lassen sich die acht Stücke des Programms nacheinander anhören. | [Loge (Zuschauerraum)](#ort-zuschauerraum-loge) | [Zuschauerraum (Raumbild)](#raum-zuschauerraum); [Loge (Zuschauerraum)](#ort-zuschauerraum-loge); [1. Ouvertüre (Zuschauerraum)](#ort-zuschauerraum-prog1); [2. Marsch (Zuschauerraum)](#ort-zuschauerraum-prog2); [3. Tanz der Zuckerfee (Zuschauerraum)](#ort-zuschauerraum-prog3); [4. Trepak (Zuschauerraum)](#ort-zuschauerraum-prog4); [5. Arabischer Tanz (Zuschauerraum)](#ort-zuschauerraum-prog5); [6. Chinesischer Tanz (Zuschauerraum)](#ort-zuschauerraum-prog6); [7. Tanz der Rohrflöten (Zuschauerraum)](#ort-zuschauerraum-prog7); [8. Blumenwalzer (Zuschauerraum)](#ort-zuschauerraum-prog8) |
 | `frachtbrief_da` | Das Kind hat im Arbeitszimmer den von Tschaikowski unterschriebenen Frachtbrief für die Kiste aus Paris mitgenommen. | [Frachtbrief (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-frachtbrief) | – |
-| `generalprobe` | Noch ohne Beschreibung im Drehbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-celesta_b); [Celesta (Probebühne)](#ort-probebuehne-luecke); [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Celesta (Probebühne)](#ort-probebuehne-celesta_fertig) |
+| `generalprobe` | Blatt 8 ist benannt, Tschaikowski ruft zur Generalprobe auf die Probebühne. Dort geht gleich die Celesta kaputt. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-celesta_b); [Celesta (Probebühne)](#ort-probebuehne-luecke); [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Celesta (Probebühne)](#ort-probebuehne-celesta_fertig) |
 | `harfe_gestimmt` | Das Kind hat in der Werkstatt die Saiten der großen Harfe von tief nach hoch gelegt und sie damit gestimmt; der Instrumentenbauer schenkt danach eine kleine Harfe. | [Große Harfe (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-saiten) | [Instrumentenbauer (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-instrumentenbauer) |
 | `hat_gehoert` | Das Kind hat mindestens eine Melodie gehört. | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Spieluhr (Theaterbüro)](#ort-buero-spieluhr); [Musikdose (Buchladen)](#ort-buchladen-musikdose); [1. Ouvertüre (Zuschauerraum)](#ort-zuschauerraum-prog1); [2. Marsch (Zuschauerraum)](#ort-zuschauerraum-prog2); [3. Tanz der Zuckerfee (Zuschauerraum)](#ort-zuschauerraum-prog3); [4. Trepak (Zuschauerraum)](#ort-zuschauerraum-prog4); [5. Arabischer Tanz (Zuschauerraum)](#ort-zuschauerraum-prog5); [6. Chinesischer Tanz (Zuschauerraum)](#ort-zuschauerraum-prog6); [7. Tanz der Rohrflöten (Zuschauerraum)](#ort-zuschauerraum-prog7); [8. Blumenwalzer (Zuschauerraum)](#ort-zuschauerraum-prog8); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [Musiker (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-musiker); [Spieluhr (Teestube)](#ort-teestube-spieluhr); [Matrose (Hafen)](#ort-hafen-matrose) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
 | `hat_karte` | Das Kind hat den Stadtplan; draußen öffnet sich damit die Stadtkarte. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang); [Zurück in die Stadt (Vor dem Mariinski-Theater)](#ort-theater_aussen-strasse); [Wegweiser (Weihnachtsmarkt)](#ort-markt-wegweiser); [Zurück in die Stadt (Vor dem Buchladen)](#ort-buchladen_aussen-strasse); [Zurück in die Stadt (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-strasse); [Zurück in die Stadt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-strasse); [Zurück in die Stadt (Vor dem Kaffeehaus)](#ort-kaffeehaus_aussen-strasse); [Wegweiser (Hafen)](#ort-hafen-wegweiser); [Zurück in die Stadt (Vor der Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer_aussen-strasse) |
-| `k_r1` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: erstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k1) | [Spiegel: erstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k1); [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2); [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_r2` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2) | [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2); [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_r3` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3) | [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_r4` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4) | [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_r5` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5) | [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_r6` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6) | [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_r7` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7) | [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_r8` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8) | [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_r9` | Noch ohne Beschreibung im Drehbuch. | [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
-| `k_start` | Noch ohne Beschreibung im Drehbuch. | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig); [Spiegel: erstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k1); [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2); [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r1` | Erstes Rätsel am Spiegel gelöst: Walzer, Mitzählen im Dreiertakt (Aufwärmen). | [Spiegel: erstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k1) | [Spiegel: erstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k1); [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2); [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r2` | Zweites Rätsel am Spiegel gelöst: Marsch, die Geschichte des Balletts in die richtige Reihenfolge bringen. | [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2) | [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2); [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r3` | Drittes Rätsel am Spiegel gelöst: Ouvertüre, in der die tiefsten Streicher schweigen (Hörfrage). | [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3) | [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r4` | Viertes Rätsel am Spiegel gelöst: Süßigkeiten den Ländern und Tänzen zuordnen. | [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4) | [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r5` | Fünftes Rätsel am Spiegel gelöst: Chinesischer Tanz, die hohe, leichte Flöte erkennen (Hörfrage). | [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5) | [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r6` | Sechstes Rätsel am Spiegel gelöst: Arabischer Tanz, die Klangfarbe der Klarinette erkennen (Hörfrage). | [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6) | [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r7` | Siebtes Rätsel am Spiegel gelöst: Sitzplan, wer im Orchester wo sitzt. | [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7) | [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r8` | Achtes Rätsel am Spiegel gelöst: Celesta, die Länge der Plättchen und die Tonhöhe (Hörfrage). | [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8) | [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_r9` | Neuntes und letztes Rätsel am Spiegel gelöst: Tschaikowski, zwei seiner berühmten Ballette (Hörfrage). Jetzt gibt der Mäusekönig das Plättchen her. | [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
+| `k_start` | Das Kind hat dem Mäusekönig zugesagt, seine neun Rätsel zu lösen, um das Plättchen zu bekommen. Die Rätsel erscheinen nacheinander am Spiegel. | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig); [Spiegel: erstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k1); [Spiegel: zweites Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k2); [Spiegel: drittes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k3); [Spiegel: viertes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k4); [Spiegel: fünftes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k5); [Spiegel: sechstes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k6); [Spiegel: siebtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k7); [Spiegel: achtes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k8); [Spiegel: letztes Rätsel (Kulissenlager unter der Bühne)](#ort-kulissenlager-k9) |
 | `kaffee_beschrieben` | Das Kind hat den Arabischen Tanz mit dem Chinesischen Tanz verglichen (langsam und leise gegen hoch und hell; Stück A von Blatt 6, Rätsel an den Kaffeesäcken). | [Kaffeesäcke (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-kaffeesaecke) | – |
 | `kennt_ballett` | Das Kind weiß, dass „Der Nussknacker“ ein Ballett ist. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
 | `kennt_tsch` | Das Kind kennt Tschaikowski: Er ist der Komponist und bittet um Hilfe. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
 | `kiste_gefragt` | Der Hafenarbeiter hat gesagt, dass er die Kiste aus Paris nur gegen Tschaikowskis Frachtbrief herausgibt. Jetzt liegt der Frachtbrief im Arbeitszimmer bereit, und die Kiste im Hafen lässt sich öffnen. | [Hafenarbeiter (Hafen)](#ort-hafen-hafenarbeiter) | [Frachtbrief (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-frachtbrief); [Hafenarbeiter (Hafen)](#ort-hafen-hafenarbeiter); [Große Kiste (Hafen)](#ort-hafen-kiste); [Kiste aus Paris (Hafen)](#ort-hafen-kiste_offen) |
 | `kiste_uebergeben` | Das Kind hat dem Hafenarbeiter den Frachtbrief gegeben und die Kiste geöffnet (Stück B von Blatt 6). Die Kiste geht zum Instrumentenbauer. | [Kiste aus Paris (Hafen)](#ort-hafen-kiste_offen) | [Hafenarbeiter (Hafen)](#ort-hafen-hafenarbeiter); [Instrumentenbauer (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-instrumentenbauer) |
-| `klaenge_erkannt` | Noch ohne Beschreibung im Drehbuch. | [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten) | – |
+| `klaenge_erkannt` | Das Kind hat im Orchestergraben vier Soloklänge den richtigen Instrumenten zugeordnet (Stück A von Blatt 7). | [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten) | – |
 | `klangfarben_erkannt` | Das Kind hat hinter dem Vorhang Harfe, Glockenspiel und Celesta an ihrem Klang erkannt (Stück C von Blatt 6, Klangfarben-Detektiv). | [Vorhang (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-vorhang) | – |
-| `klangvergleich` | Noch ohne Beschreibung im Drehbuch. | [Celesta (Probebühne)](#ort-probebuehne-celesta_b) | – |
-| `koenig_eingeladen` | Noch ohne Beschreibung im Drehbuch. | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) | [Kronleuchter (Zuschauerraum)](#ort-zuschauerraum-kronleuchter); [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) |
+| `klangvergleich` | Das Kind hat auf der Probebühne dieselbe Melodie auf Klavier, Harfe und Celesta gehört und jeden Klang richtig zugeordnet (Stück B von Blatt 8). | [Celesta (Probebühne)](#ort-probebuehne-celesta_b) | – |
+| `koenig_eingeladen` | Das Kind hat den einsamen Mäusekönig freiwillig zur Uraufführung eingeladen. Im Finale sitzt er oben am Kronleuchter. | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) | [Kronleuchter (Zuschauerraum)](#ort-zuschauerraum-kronleuchter); [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) |
 | `kolja_aus` | Kolja hat sich beim Üben den Fuß verletzt (Unfall, Iwanow erzählt es beim Betreten des Ballettsaals). Er sitzt auf der Bank, ein Ersatz für den Chinesischen Tanz wird gesucht. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow) | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow); [Kolja (Ballettsaal)](#ort-ballettsaal-kolja); [Kolja auf der Bank (Ballettsaal)](#ort-ballettsaal-kolja_bank); [Sohn des Wirts (Ballettsaal)](#ort-ballettsaal-ersatz_wirtssohn); [Tochter der Teedame (Ballettsaal)](#ort-ballettsaal-ersatz_teetochter); [Schiffsjunge (Ballettsaal)](#ort-ballettsaal-ersatz_schiffsjunge); [Bank mit Ballettschuhen (Ballettsaal)](#ort-ballettsaal-bank); [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn); [Tochter der Teedame (Teestube)](#ort-teestube-teetochter); [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge); [Aufgabenbuch](#aufgabenbuch) |
 | `kolja_lohn` | Kolja hat sich für den Ersatz bedankt und das dritte Stück von Blatt 5 gegeben (Stück C). | [Kolja auf der Bank (Ballettsaal)](#ort-ballettsaal-kolja_bank) | [Kolja auf der Bank (Ballettsaal)](#ort-ballettsaal-kolja_bank) |
 | `kulissen_geordnet` | Die Kulissen im Modelltheater stehen in der Reihenfolge der Geschichte. | [Modelltheater (Werkstatt des Bühnenbauers)](#ort-buehnenbau-modell_ordnen) | [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung) |
-| `loge_frei` | Noch ohne Beschreibung im Drehbuch. | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) | [Loge (Zuschauerraum)](#ort-zuschauerraum-loge); [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) |
-| `luecke_gefunden` | Noch ohne Beschreibung im Drehbuch. | [Celesta (Probebühne)](#ort-probebuehne-luecke) | [Celesta (Probebühne)](#ort-probebuehne-luecke); [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Celesta (Probebühne)](#ort-probebuehne-celesta_fertig) |
+| `loge_frei` | Die Celesta ist heil, Tschaikowski schickt das Kind zur Uraufführung. Im Zuschauerraum öffnet sich die Loge, das Finale beginnt. | [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) | [Loge (Zuschauerraum)](#ort-zuschauerraum-loge); [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne) |
+| `luecke_gefunden` | Das Kind hat an der Celesta aus der Länge der Nachbarplättchen erschlossen, welches Plättchen fehlt (lange Plättchen klingen tiefer). Jetzt weiß es, welches es braucht. | [Celesta (Probebühne)](#ort-probebuehne-luecke) | [Celesta (Probebühne)](#ort-probebuehne-luecke); [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Celesta (Probebühne)](#ort-probebuehne-celesta_fertig) |
 | `nb_da` | Das Notizbuch ist da (Pip hat es überreicht). | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | – |
 | `pip_da` | Pip ist dabei: Die Anfangsszene ist vorbei. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang); [Eingangstür (Foyer des Theaters)](#ort-foyer-eingangstuer); [Garderobe (Foyer des Theaters)](#ort-foyer-garderobe); [Hausplan (Foyer des Theaters)](#ort-foyer-hausplan); [Tür zum Büro (Foyer des Theaters)](#ort-foyer-buerotuer); [Rundbogentür (Foyer des Theaters)](#ort-foyer-ballettsaal); [Schmale Tür (Foyer des Theaters)](#ort-foyer-buehne); [Versteckter Nussknacker (Foyer des Theaters)](#ort-foyer-nuss); [Blaue Tür (Foyer des Theaters)](#ort-foyer-zuschauerraum) |
-| `plaettchen_da` | Noch ohne Beschreibung im Drehbuch. | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) | [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) |
+| `plaettchen_da` | Der Mäusekönig hat dem Kind das Klangplättchen gegeben, nachdem alle neun Rätsel gelöst waren. Es kommt in die Tasche. | [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) | [Celesta (Probebühne)](#ort-probebuehne-reparatur); [Mäusekönig (Kulissenlager unter der Bühne)](#ort-kulissenlager-koenig) |
 | `plakat_ab` | Das Kind hat an der Plakattafel das lose Plakat eingerollt und in die Tasche gesteckt; dabei ist ein Notenfetzen herausgefallen. Vor dem Theater zeigt das Raumbild jetzt die Tafel ohne Plakat. | [Loses Plakat (An der Plakattafel)](#ort-plakatwand-plakat) | [Vor dem Mariinski-Theater (Raumbild)](#raum-theater_aussen); [An der Plakattafel (Raumbild)](#raum-plakatwand); [Loses Plakat (An der Plakattafel)](#ort-plakatwand-plakat); [Pip mit dem Notenfetzen (An der Plakattafel)](#ort-plakatwand-fetzen) |
 | `plakat_frage` | Pip hat den Notenfetzen aufgehoben, seine Frage zum Plakat (welches Ballett nicht von Tschaikowski ist) ist richtig beantwortet. Vor dem Theater ist die Tafel danach leer. | [Pip mit dem Notenfetzen (An der Plakattafel)](#ort-plakatwand-fetzen) | [Plakat mit loser Ecke (Vor dem Mariinski-Theater)](#ort-theater_aussen-plakat_lose); [Leere Plakattafel (Vor dem Mariinski-Theater)](#ort-theater_aussen-tafel) |
 | `probiert_schiffsjunge` | Das Kind hat dem Schiffsjungen den Takt des Chinesischen Tanzes vorgemacht. Erst wenn alle drei Kinder probiert haben, findet das zuletzt besuchte den Takt. | [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge) | [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn); [Tochter der Teedame (Teestube)](#ort-teestube-teetochter); [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge) |
 | `probiert_teetochter` | Das Kind hat der Tochter der Teedame den Takt des Chinesischen Tanzes vorgemacht. Erst wenn alle drei Kinder probiert haben, findet das zuletzt besuchte den Takt. | [Tochter der Teedame (Teestube)](#ort-teestube-teetochter) | [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn); [Tochter der Teedame (Teestube)](#ort-teestube-teetochter); [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge) |
 | `probiert_wirtssohn` | Das Kind hat dem Sohn des Wirts den Takt des Chinesischen Tanzes vorgemacht. Erst wenn alle drei Kinder probiert haben, findet das zuletzt besuchte den Takt. | [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn) | [Sohn des Wirts (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirtssohn); [Tochter der Teedame (Teestube)](#ort-teestube-teetochter); [Schiffsjunge (Hafen)](#ort-hafen-schiffsjunge) |
-| `sitzplan_gelegt` | Noch ohne Beschreibung im Drehbuch. | [Sitzplan (Orchestergraben)](#ort-orchestergraben-sitzplan) | [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten) |
-| `spiel_ende` | Noch ohne Beschreibung im Drehbuch. | [Loge (Zuschauerraum)](#ort-zuschauerraum-loge) | – |
+| `sitzplan_gelegt` | Das Kind hat im Orchestergraben die Familien auf dem Sitzplan richtig platziert (Leise vorn, Laute hinten). Erst danach lässt sich „Wer spielt da?“ lösen. | [Sitzplan (Orchestergraben)](#ort-orchestergraben-sitzplan) | [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten) |
+| `spiel_ende` | Das Kind hat die Uraufführung bis zum Schluss erlebt (Schlussgespräch in der Loge). Das ist das Ende des Spiels; danach darf es weiter herumhören. | [Loge (Zuschauerraum)](#ort-zuschauerraum-loge) | – |
 | `staebe_geordnet` | Die Klangstäbe des Glockenspiels liegen von tief nach hoch (Rätsel am Ladentisch gelöst). | [Klangstäbe (Süßwarenladen)](#ort-suesswaren-ladentisch) | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) |
 | `t_gruss` | Tschaikowski hat das Kind im Arbeitszimmer schon begrüßt (danach beginnt das Gespräch mit „Da bist du ja wieder“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
 | `tanztafel` | Das Kind hat im Ballettsaal vier Tänze den vier Ländern zugeordnet (Stück B von Blatt 5). Zusammen mit der Teekarte löst das den Unfall aus. | [Tafel mit den Tänzen (Ballettsaal)](#ort-ballettsaal-tafel) | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow) |
 | `tasche_erklaert` | Pip hat beim ersten Fund erklärt, wie Tasche und Hand funktionieren (nur einmal im Spiel). | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand); [Papierkorb (Theaterbüro)](#ort-buero-papierkorb) | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand); [Papierkorb (Theaterbüro)](#ort-buero-papierkorb) |
 | `tee_gehoert` | Das Kind hat in der Teestube die Teekarte gelöst (Stück A von Blatt 5, Hörfrage zur Spieluhr). Zusammen mit der Tanztafel löst das den Unfall aus. | [Teekarte (Teestube)](#ort-teestube-teekarte) | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow) |
-| `trepak_getippt` | Noch ohne Beschreibung im Drehbuch. | [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe) | – |
+| `trepak_getippt` | Das Kind hat im Ballettsaal beim Trepak die zwei Schläge richtig erkannt (Stück B von Blatt 7). | [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe) | – |
 | `tsch_blatt1` | Das Kind hat Tschaikowski das ganze erste Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult); [Notenblatt](#geg-notenblatt) |
 | `tsch_blatt2` | Das Kind hat Tschaikowski das ganze zweite Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2); [Zweites Notenblatt](#geg-notenblatt2) |
 | `tsch_blatt3` | Das Kind hat Tschaikowski das ganze dritte Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3); [Drittes Notenblatt](#geg-notenblatt3) |
@@ -5844,7 +5851,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `tsch_blatt6` | Das Kind hat Tschaikowski das ganze sechste Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6); [Sechstes Notenblatt](#geg-notenblatt6) |
 | `tsch_blatt7` | Das Kind hat Tschaikowski das ganze siebte Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Siebtes Notenblatt](#geg-notenblatt7) |
 | `tsch_blatt8` | Das Kind hat Tschaikowski das ganze achte Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8); [Achtes Notenblatt](#geg-notenblatt8) |
-| `warja_geholfen` | Noch ohne Beschreibung im Drehbuch. | [Warja am Klavier (Ballettsaal)](#ort-ballettsaal-warja_ueben) | – |
+| `warja_geholfen` | Das Kind hat Warja beim Üben der Zuckerfee geholfen (Hörfrage hoch oder tief; Stück A von Blatt 8). | [Warja am Klavier (Ballettsaal)](#ort-ballettsaal-warja_ueben) | – |
 | `zehn_uhr` | Die Turmuhr hat zehn geschlagen (beim Fund am Marktstand). Erst jetzt geht die Tür vom Foyer ins Büro auf (Zehn-Uhr-Tor). | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand) | [Tür zum Büro (Foyer des Theaters)](#ort-foyer-buerotuer) |
 | `abgelegt:arbeitszimmer.notenpult` | Der Gegenstand ist an „Notenpult“ abgegeben und bleibt dort. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) | – |
 | `abgelegt:arbeitszimmer.notenpult2` | Der Gegenstand ist an „Notenpult“ abgegeben und bleibt dort. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2) | – |
@@ -6141,37 +6148,6 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 
 Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 
-<a id="warnungen"></a>
-### Warnungen
-
-- Merkzeichen ohne Beschreibung: generalprobe
-- Merkzeichen ohne Beschreibung: auftrag4
-- Merkzeichen ohne Beschreibung: finale
-- Merkzeichen ohne Beschreibung: loge\_frei
-- Merkzeichen ohne Beschreibung: spiel\_ende
-- Merkzeichen ohne Beschreibung: koenig\_eingeladen
-- Merkzeichen ohne Beschreibung: familien\_sortiert
-- Merkzeichen ohne Beschreibung: sitzplan\_gelegt
-- Merkzeichen ohne Beschreibung: klaenge\_erkannt
-- Merkzeichen ohne Beschreibung: trepak\_getippt
-- Merkzeichen ohne Beschreibung: warja\_geholfen
-- Merkzeichen ohne Beschreibung: celesta\_kaputt
-- Merkzeichen ohne Beschreibung: celesta\_repariert
-- Merkzeichen ohne Beschreibung: celesta\_darf
-- Merkzeichen ohne Beschreibung: klangvergleich
-- Merkzeichen ohne Beschreibung: luecke\_gefunden
-- Merkzeichen ohne Beschreibung: plaettchen\_da
-- Merkzeichen ohne Beschreibung: k\_start
-- Merkzeichen ohne Beschreibung: k\_r9
-- Merkzeichen ohne Beschreibung: k\_r1
-- Merkzeichen ohne Beschreibung: k\_r2
-- Merkzeichen ohne Beschreibung: k\_r3
-- Merkzeichen ohne Beschreibung: k\_r4
-- Merkzeichen ohne Beschreibung: k\_r5
-- Merkzeichen ohne Beschreibung: k\_r6
-- Merkzeichen ohne Beschreibung: k\_r7
-- Merkzeichen ohne Beschreibung: k\_r8
-
 <a id="zahlen"></a>
 ## Zahlen und Stand
 
@@ -6195,8 +6171,8 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Gegenstände | 42 |
 | Versteckte Nussknacker | 22 |
 | Merkzeichen | 212 |
-| Warnungen | 27 |
+| Warnungen | 0 |
 
-Stand der Daten: Commit 4d257a3 vom 2026-12-17
+Stand der Daten: Commit 52cb8c3 vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
