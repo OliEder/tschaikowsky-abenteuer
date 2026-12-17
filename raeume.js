@@ -1323,7 +1323,7 @@ const RAEUME={
  /* Akt 4: das Kulissenlager unter der Bühne, das Reich des Mäusekönigs (Bild liegt vor; sein Thron aus Programmheften und der Spiegel an der Wand folgen) */
  kulissenlager:{titel:'Kulissenlager unter der Bühne',bild:'img/szenen/kulissenlager.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Kulissenlager unter der Bühne weiter.','Lass uns zur Probebühne gehen und von dort hinunter ins Kulissenlager steigen.'),massstab:1.2,
   bilder:[{wenn:['celesta_kaputt'],bild:'img/szenen/kulissenlager-koenig.jpg'}], // der Mäusekönig sitzt auf seinem Thron, rechts der Spiegel mit den Rätseln (die Tür ist verdeckt, die Leiter führt hinauf)
-  weg:[[14,93],[80,93],[84,93]],
+  weg:[[14,93],[80,93],[94,93]],
   eingaenge:{tuer:[80,93]},
   eintritt:[{wenn:['celesta_kaputt'],nicht:['k_start'],ort:'koenig'}],
   orte:[
