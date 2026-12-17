@@ -1,27 +1,68 @@
 # Arbeiten mit mehreren Sitzungen
 
-Jede Sitzung hat einen Strang (`kern`, `ansicht`, `offline`, `medien`), einen Branch `strang/<name>` und einen eigenen Arbeitsordner unter `.worktrees/` im Hauptordner des Projekts. Die Regeln stehen in `AGENTS.md`.
+Jeder Auftrag hat einen Strang (`kern`, `ansicht`, `offline`, `medien`, `werkstatt`), einen eigenen Branch und einen eigenen Arbeitsordner unter `.worktrees/` im Hauptordner des Projekts. Je Strang können mehrere Aufträge nebeneinander laufen, solange sie verschiedene Dateien ändern. Die Regeln stehen in `AGENTS.md`.
 
 Der Hauptordner selbst bleibt auf `main` und gehört dem Auftraggeber. Dort wird nicht entwickelt, sondern zusammengeführt.
 
-## Arbeitsordner anlegen
-Im Hauptordner einmal je Strang:
+## Benennung
+| Was | Muster | Beispiel |
+|---|---|---|
+| Branch | `strang/<strang>-<thema>` | `strang/ansicht-laufanimation` |
+| Arbeitsordner | `.worktrees/<strang>-<thema>` | `.worktrees/ansicht-laufanimation` |
+| Strangdatei | `docs/arbeit/<strang>.md` | `docs/arbeit/ansicht.md` (der Auftrag trägt sich dort mit seinen Dateien ein) |
+
+## Vor dem Start
+1. Dateien und Ordner des Auftrags festlegen (Regel 2 in `AGENTS.md`).
+2. Prüfen, ob sie frei sind. Das Werkzeug liest alle aktiven Branches gegenüber `integration/prototyp` und die offenen Änderungen aller Arbeitsordner:
 ```sh
-git worktree add .worktrees/kern -b strang/kern main
-git worktree add .worktrees/ansicht -b strang/ansicht main
-git worktree add .worktrees/offline -b strang/offline main
-git worktree add .worktrees/medien -b strang/medien main
+npm run stand -- --plan ansicht/figuren.js ansicht/szene.js welt.css
+npm run stand -- --plan raeume/markt.js
 ```
-Grundlage ist `main`. In jedem neuen Arbeitsordner einmal `npm install`, dann Claude Code dort starten. Einmal je Klon `git config core.hooksPath tools/hooks` (prüft vor jedem Commit, ob Drehbuch und Block „Stand“ aktuell sind; gilt für alle Arbeitsordner). Aus einem Arbeitsordner findet man den Hauptordner mit `cd "$(git rev-parse --path-format=absolute --git-common-dir)/.."`.
+„frei“: loslegen. Sonst werden die Branches genannt, die dieselben Dateien berühren; der Auftrag wartet oder wird anders geschnitten.
+3. Arbeitsordner anlegen, im Hauptordner:
+```sh
+git worktree add .worktrees/ansicht-laufanimation -b strang/ansicht-laufanimation integration/prototyp
+cd .worktrees/ansicht-laufanimation && npm install
+```
+Grundlage ist `integration/prototyp` (die nächste Version), bis die Integration etwas anderes sagt. In jedem Arbeitsordner einmal `npm install`, dann Claude Code dort starten. Einmal je Klon `git config core.hooksPath tools/hooks` (prüft vor jedem Commit, ob Drehbuch und Block „Stand“ aktuell sind; gilt für alle Arbeitsordner). Aus einem Arbeitsordner findet man den Hauptordner mit `cd "$(git rev-parse --path-format=absolute --git-common-dir)/.."`.
 
-Alle Arbeitsordner teilen dasselbe Git-Verzeichnis. Branches und Commits sind sofort überall sichtbar, ohne Push. Mit `git merge strang/kern` holt man fertige Arbeit eines anderen Strangs in den eigenen Ordner. `.worktrees/` ist in `.gitignore` eingetragen.
+Alle Arbeitsordner teilen dasselbe Git-Verzeichnis. Branches und Commits sind sofort überall sichtbar, ohne Push. `.worktrees/` ist in `.gitignore` eingetragen.
 
-Die Manga-Sitzung arbeitete bisher im Hauptordner auf `main`. Für den Strang `medien` legt sie `.worktrees/medien` an und committet dort.
+## Ports
+Jeder Arbeitsordner spielt auf einem eigenen Port (`python3 -m http.server <Port>`) und startet die Browser-Tests auf einem eigenen Port:
+
+| Port | Ordner |
+|---|---|
+| 8001 | kern |
+| 8002 | ansicht |
+| 8003 | offline |
+| 8004 | medien |
+| 8005 | werkstatt |
+| 8100 | integration |
+
+Weitere Ordner nehmen den nächsten freien Port ab 8010 und nennen ihn in ihrer Strangdatei (`docs/arbeit/<strang>.md`), damit ihn kein zweiter Ordner nimmt.
+
+## Während der Arbeit
+Vor jeder neuen Aufgabe `git fetch --all --prune`, dann `git merge integration/prototyp` (Regel 5). Die Dateien des Auftrags ändern sich nicht still: Kommt eine hinzu, noch einmal `--plan` mit der neuen Datei.
 
 ## Wer wartet auf wen
-- `kern` und `offline` sind voneinander und von allem anderen unabhängig.
-- `ansicht` beginnt sofort mit den Aufgaben A1 und A2. Für das Ausprobieren im Browser (A2, Schritt 4) und für A3 braucht es die Aufgabe K3 aus `strang/kern`: `git merge strang/kern`.
-- `medien` ist unabhängig.
+Wer dieselbe Datei braucht, läuft nacheinander. Engpässe sind heute `welt.css` (eine Datei) und `welt.js`. Alles andere ist in Dateien je Bereich geschnitten (`ansicht/`, `raeume/`).
+
+## Vor dem Zusammenführen
+```sh
+npm run stand -- --pruefen-ueberschneidung    # Exit 1, wenn zwei aktive Branches dieselbe Datei ändern
+npm run stand -- --branches                   # Tabelle der Branches und Abschnitt „Überschneidungen“
+```
+Erzeugte Dateien (`paket.json`, `sw.js`, `docs/drehbuch.*`) zählen dabei nicht, sie werden nach dem Merge neu erzeugt. `README.md`, `STATUS.md` und `index.html` zählen und sind als „enthält erzeugte Blöcke“ gekennzeichnet. Das Werkzeug sieht nur gleiche Dateien, keine Abhängigkeiten zwischen verschiedenen Dateien (eine Funktion, die ein anderer Auftrag umbenennt): dafür bleibt das Qualitätstor nach dem Merge.
+
+## Nach dem Zusammenführen aufräumen
+Im Hauptordner, wenn der Branch ganz in `integration/prototyp` (oder `main`) ist:
+```sh
+git worktree remove .worktrees/ansicht-laufanimation
+git branch -d strang/ansicht-laufanimation
+git worktree prune
+```
+`git branch -d` weigert sich, wenn der Branch noch nicht zusammengeführt ist; `-D` nur auf Anweisung des Auftraggebers. Die Strangdatei bekommt im Abschlusscommit des Auftrags ihren Stand.
 
 ## Zusammenführen (nur Auftraggeber)
 Die Stränge des Prototyps sind schon im Branch `integration/prototyp` zusammengeführt und geprüft (`?v=` hochgezählt, Paket neu erzeugt). Im Hauptordner auf `main`:

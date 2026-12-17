@@ -66,3 +66,100 @@ test('--branches: voraus, zurück, Urteil; schreibt keine Datei',(t)=>{
   assert.match(aus,/^main\s/m);
   assert.equal(git('status','--porcelain'),'');
 });
+
+/* Überschneidungen: Wegwerf-Repository mit main als Basis (Rückfall, weil es integration/prototyp nicht gibt) */
+const{ueberschneidungen,planpruefung,bericht,ERZEUGT,MIT_BLOECKEN}=require('../tools/stand.js');
+const STAND=path.join(__dirname,'../tools/stand.js');
+function repo(t){
+  const root=fs.mkdtempSync(path.join(os.tmpdir(),'stand-ue-'));
+  t.after(()=>{spawnSync('git',['worktree','prune'],{cwd:root});fs.rmSync(root,{recursive:true,force:true})});
+  const git=(...a)=>{const r=spawnSync('git',['-c','user.name=t','-c','user.email=t@t','-c','commit.gpgsign=false','-c','core.hooksPath=/dev/null',...a],{cwd:root,encoding:'utf8'});assert.equal(r.status,0,r.stderr);return r.stdout};
+  const datei=(rel,inhalt,wo=root)=>{fs.mkdirSync(path.dirname(path.join(wo,rel)),{recursive:true});fs.writeFileSync(path.join(wo,rel),inhalt)};
+  git('init','-q','-b','main');
+  for(const f of['a.js','b.js','paket.json','sw.js','README.md','ansicht/x.js'])datei(f,'0');
+  git('add','.');git('commit','-q','-m','start');
+  /* ein Branch mit Änderungen an den genannten Dateien, danach zurück auf main */
+  const zweig=(name,dateien)=>{git('checkout','-q','-b',name,'main');for(const f of dateien)datei(f,name);git('add','.');git('commit','-q','-m',name);git('checkout','-q','main')};
+  const lauf=a=>spawnSync(process.execPath,[STAND,...a,'--quelle',root],{encoding:'utf8'});
+  return{root,git,datei,zweig,lauf}}
+
+test('Überschneidung: zwei Branches ändern dieselbe Datei, gemeldet mit beiden Namen',(t)=>{
+  const{root,zweig}=repo(t);
+  zweig('strang/eins',['a.js','b.js']);zweig('strang/zwei',['a.js']);
+  const u=ueberschneidungen(root);
+  assert.equal(u.basis,'main');
+  assert.deepEqual(u.treffer.map(x=>[x.datei,x.branches]),[['a.js',['strang/eins','strang/zwei']]]);
+  assert.match(bericht(root),/a\.js\s+strang\/eins, strang\/zwei/);
+});
+test('Überschneidung: verschiedene Dateien ergeben keine',(t)=>{
+  const{root,zweig}=repo(t);
+  zweig('strang/eins',['a.js']);zweig('strang/zwei',['b.js']);
+  const u=ueberschneidungen(root);
+  assert.deepEqual(u.treffer,[]);
+  assert.deepEqual(u.quellen.map(q=>q.name),['strang/eins','strang/zwei']);
+  assert.match(bericht(root),/keine Überschneidung/);
+});
+test('Überschneidung: erzeugte Dateien zählen nicht, Dateien mit erzeugten Blöcken werden gekennzeichnet',(t)=>{
+  const{root,zweig}=repo(t);
+  assert.ok(ERZEUGT.includes('paket.json')&&ERZEUGT.includes('sw.js')&&ERZEUGT.includes('docs/drehbuch.md')&&ERZEUGT.includes('docs/drehbuch.html'));
+  assert.ok(MIT_BLOECKEN.includes('README.md')&&MIT_BLOECKEN.includes('STATUS.md')&&MIT_BLOECKEN.includes('index.html'));
+  zweig('strang/eins',['paket.json','sw.js','README.md']);zweig('strang/zwei',['paket.json','sw.js','README.md']);
+  const u=ueberschneidungen(root);
+  assert.deepEqual(u.treffer.map(x=>x.datei),['README.md']);
+  assert.equal(u.treffer[0].bloecke,true);
+  assert.match(bericht(root),/README\.md.*enthält erzeugte Blöcke/);
+});
+test('Überschneidung: ein Branch, der ganz in der Basis ist, zählt nicht; die Basis lässt sich wählen',(t)=>{
+  const{root,git,zweig}=repo(t);
+  git('branch','strang/fertig');
+  zweig('strang/eins',['a.js']);
+  git('checkout','-q','-b','basis','main');
+  git('checkout','-q','main');
+  zweig('strang/zwei',['a.js']);
+  assert.deepEqual(ueberschneidungen(root).quellen.map(q=>q.name),['strang/eins','strang/zwei']);
+  /* Basis „basis“ ist gleich main: strang/fertig und basis zählen auch dort nicht */
+  const u=ueberschneidungen(root,{basis:'basis'});
+  assert.equal(u.basis,'basis');
+  assert.ok(!u.quellen.some(q=>q.name==='strang/fertig'||q.name==='basis'));
+  assert.deepEqual(u.treffer.map(x=>x.datei),['a.js']);
+});
+test('Überschneidung: uncommittete Änderung in einem zweiten Arbeitsordner wird gemeldet und gekennzeichnet',(t)=>{
+  const{root,git,datei,zweig}=repo(t);
+  zweig('strang/eins',['a.js']);
+  const wo=fs.mkdtempSync(path.join(os.tmpdir(),'stand-wt-'));
+  t.after(()=>fs.rmSync(wo,{recursive:true,force:true}));
+  git('worktree','add','-q',path.join(wo,'z'),'-b','strang/zwei','main');
+  datei('a.js','offen',path.join(wo,'z'));datei('neu/n.js','neu',path.join(wo,'z'));
+  const u=ueberschneidungen(root);
+  assert.deepEqual(u.treffer.map(x=>[x.datei,x.branches,x.offen]),[['a.js',['strang/eins','strang/zwei'],['strang/zwei']]]);
+  assert.match(bericht(root),/a\.js\s+strang\/eins, strang\/zwei.*noch nicht committet/);
+  assert.ok(u.quellen.find(q=>q.name==='strang/zwei').dateien.has('neu/n.js'));
+});
+test('--plan: Datei und Ordner (Präfix) gegen aktive Branches und offene Änderungen',(t)=>{
+  const{root,zweig}=repo(t);
+  zweig('strang/eins',['ansicht/x.js']);zweig('strang/zwei',['b.js']);
+  assert.deepEqual(planpruefung(root,['ansicht/x.js']).map(x=>[x.branch,x.dateien]),[['strang/eins',['ansicht/x.js']]]);
+  assert.deepEqual(planpruefung(root,['ansicht/']).map(x=>x.branch),['strang/eins']);
+  assert.deepEqual(planpruefung(root,['ansicht']).map(x=>x.branch),['strang/eins']);
+  assert.deepEqual(planpruefung(root,['ans']),[]);
+  assert.deepEqual(planpruefung(root,['a.js','paket.json']),[]);
+  const r=spawnSync(process.execPath,[STAND,'--plan','ansicht/','b.js','--quelle',root],{encoding:'utf8'});
+  assert.equal(r.status,0);assert.match(r.stdout,/strang\/eins.*ansicht\/x\.js/);assert.match(r.stdout,/strang\/zwei.*b\.js/);
+  const frei=spawnSync(process.execPath,[STAND,'--plan','img/','--quelle',root],{encoding:'utf8'});
+  assert.match(frei.stdout,/frei/);
+});
+test('--pruefen-ueberschneidung: Exit 1 bei Überschneidung, sonst 0; schreibt keine Datei',(t)=>{
+  const{root,git,zweig,lauf}=repo(t);
+  zweig('strang/eins',['a.js']);zweig('strang/zwei',['b.js']);
+  assert.equal(lauf(['--pruefen-ueberschneidung']).status,0);
+  zweig('strang/drei',['a.js']);
+  const rot=lauf(['--pruefen-ueberschneidung']);
+  assert.equal(rot.status,1);assert.match(rot.stdout+rot.stderr,/a\.js/);
+  assert.equal(git('status','--porcelain'),'');
+});
+test('--branches zeigt zusätzlich den Abschnitt „Überschneidungen“, --basis wählt die Basis',(t)=>{
+  const{zweig,lauf}=repo(t);
+  zweig('strang/eins',['a.js']);
+  const r=lauf(['--branches','--basis','main']);
+  assert.equal(r.status,0);assert.match(r.stdout,/^strang\/eins\s/m);assert.match(r.stdout,/Überschneidungen \(Basis: main\)/);
+});
