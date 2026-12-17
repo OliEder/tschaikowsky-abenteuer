@@ -803,12 +803,25 @@ test('Bühnenfeld: Dateiname aus der Melodie des Orts, Lage im Raumbild; jede de
 });
 test('Programmzettel: Zeilen in Reihenfolge der Daten, Titel ohne Zahl, gehört nach dem Merkzeichen; Seiten je Bildschirmgröße; Wischen',()=>{
   const{RAEUME}=require('../raeume.js'),{zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,zettelOrt}=require('../ansicht.js');
-  const zl=zettelZeilen(RAEUME.loge.orte,()=>true,{'gehoert:walzer':true});
+  const zl=zettelZeilen(RAEUME.loge.orte,()=>true,{'prog_gehoert:walzer':true,'gehoert:ouverture':true});
   assert.equal(zl.length,8);assert.deepEqual(zl.map(x=>x.nr),[1,2,3,4,5,6,7,8]);assert.equal(zl[0].titel,'Ouvertüre');assert.equal(zl[7].titel,'Tanz der Zuckerfee');
   assert.deepEqual(zl.filter(x=>x.gehoert).map(x=>x.melodie),['walzer']);assert.ok(zl.every(x=>zettelOrt({art:'hoeren',id:x.id})));
+  assert.equal(zettelZeilen(RAEUME.loge.orte,()=>true,{'gehoert:walzer':true,'gehoert:marsch':true}).filter(x=>x.gehoert).length,0,'das frühere Merkzeichen zählt nicht');
   assert.equal(zettelZeilen(RAEUME.loge.orte,o=>o.id!=='prog3',{}).length,7,'nicht sichtbare Stücke fehlen');
   assert.equal(zettelProBlatt(1440,900),8);assert.equal(zettelProBlatt(1180,820),8);assert.equal(zettelProBlatt(390,844),3);assert.equal(zettelProBlatt(750,342),2);
   assert.equal(zettelBlaetter(8,8),1);assert.equal(zettelBlaetter(8,3),3);assert.equal(zettelBlaetter(8,2),4);assert.equal(zettelBlaetter(0,3),1);
   assert.deepEqual(zettelTeil(zl,2,3).map(x=>x.nr),[7,8]);assert.deepEqual(zettelTeil(zl,0,3).map(x=>x.nr),[1,2,3]);
   assert.equal(zettelWisch(-80,5),1);assert.equal(zettelWisch(80,5),-1);assert.equal(zettelWisch(20,0),0);assert.equal(zettelWisch(-60,60),0,'ein schräger Zug ist kein Wischen');
+});
+
+test('Tafel „Ende“: mit Bild ein <image> ohne Text, in jedem Format im Rahmen und über dem Knopf „Weiter“; ohne Bild der Text als Rückfall',()=>{
+  const{tafelSvg,tafelBildLage}=require('../ansicht.js');
+  for(const[b,h]of[[1440,900],[390,844],[844,390],[1180,820],[750,342]]){
+    const L=tafelBildLage(b,h),c=Math.max(.42,Math.min(1.25,Math.min(b,h)/860)),r3=56*c;
+    assert.ok(L.x>=r3&&L.x+L.w<=b-r3&&L.y>=r3&&L.y+L.h<=h-120,`im Rahmen und über dem Knopf (${b}×${h}): ${JSON.stringify(L)}`);
+    assert.ok(Math.abs(L.w/L.h-862/507)<.02,'Seitenverhältnis bleibt');
+    const s=tafelSvg(b,h,'img/ui/ende-schriftzug.webp');assert.ok(s.includes('<image')&&!s.includes('<text'),'mit Bild kein Text');assert.ok(!s.includes('Ende</text>'));
+    assert.ok(tafelSvg(b,h).includes('Ende</text>')&&!tafelSvg(b,h).includes('<image'),'ohne Bild der Text')}
+  const q=tafelBildLage(1440,900),hoch=tafelBildLage(390,844);
+  assert.ok(q.w/1440>.4&&q.w/1440<=.52,'Querformat etwa die halbe Breite: '+q.w/1440);assert.ok(hoch.w/390>.7&&hoch.w/390<=.8,'Hochformat etwa drei Viertel: '+hoch.w/390);
 });

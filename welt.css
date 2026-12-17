@@ -770,6 +770,7 @@
 .et-punkt{stroke-width:1.6;stroke-dasharray:1 7}
 .et-f{fill:var(--et-creme);stroke:none}
 .et-wort{font-family:"Snell Roundhand","Apple Chancery","URW Chancery L","Z003","Palatino Linotype","Book Antiqua",Palatino,"Hoefler Text",Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;letter-spacing:.02em}
+.et-bild{filter:drop-shadow(0 4px 9px #000c) drop-shadow(0 0 2px #0008)}
 .et-schatten{fill:#8d8467;opacity:.55}
 .et-haupt{fill:var(--et-creme);stroke:var(--et-dunkel);stroke-width:2.2;paint-order:stroke}
 .et-linie{fill:none;stroke:#1d1c18;stroke-width:1.1}

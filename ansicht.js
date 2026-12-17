@@ -732,9 +732,9 @@ function raumBildPruefen(){
 const BUEHNE={raum:'loge',px:[770,290,445,285],ordner:'img/szenen/loge-buehne/'};
 const buehnenDatei=melodie=>/^[a-z0-9_-]+$/i.test(String(melodie||''))?BUEHNE.ordner+melodie+'.webp':null;
 const zettelOrt=o=>!!o&&o.art==='hoeren'&&/^prog\d+$/.test(String(o.id));
-/* Zeilen des Zettels aus den Orten des Raums: Nummer in Reihenfolge der Daten (die des Balletts), Titel ohne die Zahl der Beschriftung, gehört oder nicht */
+/* Zeilen des Zettels aus den Orten des Raums (gehört = in der Loge angehört, Merkzeichen prog_gehoert:<melodie>, nicht das frühere gehoert:): Nummer in Reihenfolge der Daten (die des Balletts), Titel ohne die Zahl der Beschriftung, gehört oder nicht */
 function zettelZeilen(orte,sichtbar,flaggen){
-  return orte.filter(zettelOrt).map((o,i)=>({id:o.id,nr:i+1,titel:String(o.cap||o.id).replace(/^\d+\.\s*/,''),melodie:o.melodie,gehoert:!!(flaggen||{})['gehoert:'+o.melodie],da:sichtbar(o)})).filter(x=>x.da)}
+  return orte.filter(zettelOrt).map((o,i)=>({id:o.id,nr:i+1,titel:String(o.cap||o.id).replace(/^\d+\.\s*/,''),melodie:o.melodie,gehoert:!!(flaggen||{})['prog_gehoert:'+o.melodie],da:sichtbar(o)})).filter(x=>x.da)}
 /* Stücke je Blatt: klein und niedrig (Telefon quer) zwei, schmal (Telefon hoch) drei, sonst alle acht auf einer Seite */
 const zettelProBlatt=(b,h,n=8)=>Math.max(1,h<430?2:b<560?3:n);
 const zettelBlaetter=(n,pro)=>Math.max(1,Math.ceil(n/Math.max(1,pro)));
@@ -744,6 +744,7 @@ const zettelWisch=(dx,dy)=>Math.abs(dx)>=50&&Math.abs(dx)>Math.abs(dy)*1.5?(dx<0
 const buehnenLage=()=>Plakat.pxZuSzene(BUEHNE.px);
 function buehnePruefen(){
   const sc=$('#sc');if(!sc)return;
+  if(W.z.raum===BUEHNE.raum)tafelBildLaden(); /* der Schriftzug der Schlusstafel liegt dann schon im Speicher */
   const m=W.z.raum===BUEHNE.raum?W.buehne:null,datei=m?buehnenDatei(m):null,alt=[...sc.querySelectorAll('image.buehnenfeld:not(.weg)')].pop();
   if(alt&&m&&alt.getAttribute('data-m')===m)return;
   if(!datei){sc.querySelectorAll('image.buehnenfeld').forEach(n=>n.remove());return}
@@ -2262,11 +2263,30 @@ const TAFEL_ECKE='<path class="et-d" d="M20 150C20 74 74 20 150 20"/><path class
  +'<path class="et-f" d="M120 76C124 60 142 54 152 60C146 74 132 82 120 76Z"/><path class="et-f" d="M76 120C60 124 54 142 60 152C74 146 82 132 76 120Z"/>'
  +'<circle class="et-f" cx="262" cy="30" r="4"/><circle class="et-f" cx="30" cy="262" r="4"/><circle class="et-f" cx="110" cy="110" r="5"/>';
 /* rein: die Tafel als SVG für ein Bild der Größe b×h (Pixel). Der Rahmen folgt dem Format (Querformat, Hochformat, Telefon). */
-function tafelSvg(b,h){
+/* bild: das Bild des Schriftzugs (Pfad) oder leer; ohne Bild steht das Wort als Text (Rückfall) */
+const TAFEL_BILD='img/ui/ende-schriftzug.webp',TAFEL_BILD_MASS=[862,507];
+/* rein: Lage des Schriftzugs für ein Bild b×h: Querformat etwa die halbe Breite, Hochformat drei Viertel, Platz zwischen den Rahmenlinien und dem Knopf „Weiter“ */
+function tafelBildLage(b,h){
+  const m=Math.min(b,h),c=Math.max(.42,Math.min(1.25,m/860)),r3=Math.round(56*c),v=TAFEL_BILD_MASS[0]/TAFEL_BILD_MASS[1];
+  const oben=r3+Math.round(26*c),unten=h-(h<430?122:132),platz=Math.max(40,unten-oben),hoch=h>b;
+  let w=b*(hoch?.78:.5),ht=w/v;
+  const maxH=platz*(hoch?.5:.86);if(ht>maxH){ht=maxH;w=ht*v}
+  const mx=(oben+unten)/2,y=Math.round(mx-ht/2);
+  return{x:Math.round((b-w)/2),y,w:Math.round(w),h:Math.round(ht),oben,unten,hoch}}
+function tafelSvg(b,h,bild){
   const m=Math.min(b,h),c=Math.max(.42,Math.min(1.25,m/860)),r=Math.round(26*c),r2=Math.round(44*c),r3=Math.round(56*c),cx=b/2,cy=h/2;
   const ecke=(x,y,sx,sy)=>`<g transform="translate(${x} ${y}) scale(${sx*c} ${sy*c})" class="et-ecke">${TAFEL_ECKE}</g>`;
   const fs=Math.round(Math.min(h*.36,b*.25)),zl=Math.min(b*.34,fs*1.6);
   const raute=(x,y,k)=>`<path class="et-f" d="M${x} ${y-9*k}L${x+6*k} ${y}L${x} ${y+9*k}L${x-6*k} ${y}Z"/>`;
+  const L=bild?tafelBildLage(b,h):null;
+  const zier=(y)=>{const w=Math.min(b*.3,150*c+60);return`<g class="et-mitte"><path class="et-d" d="M${cx-w} ${y}H${cx-14*c}M${cx+14*c} ${y}H${cx+w}"/>${raute(cx,y,c*1.3)}</g>`};
+  const wort=L?`<image class="et-bild" href="${bild}" x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}" preserveAspectRatio="xMidYMid meet"/>${L.hoch?zier(Math.max(L.oben-4,L.y-Math.round(L.h*.32)))+zier(Math.min(L.unten+4,L.y+L.h+Math.round(L.h*.32))):''}`
+  :`<g class="et-schrift" transform="translate(${cx} ${cy+fs*.12})">
+<text class="et-wort et-schatten" x="${fs*.05}" y="${fs*.05}" text-anchor="middle" font-size="${fs}">Ende</text>
+<text class="et-wort et-haupt" x="0" y="0" text-anchor="middle" font-size="${fs}">Ende</text>
+<text class="et-wort et-linie" x="0" y="0" text-anchor="middle" font-size="${fs}">Ende</text>
+<g class="et-schwung" transform="translate(0 ${fs*.2})"><path class="et-d et-dick" d="M${-zl} 0C${-zl*.6} ${fs*.12} ${-zl*.3} ${-fs*.08} 0 ${fs*.02}C${zl*.3} ${fs*.12} ${zl*.6} ${-fs*.06} ${zl} ${fs*.02}"/><path class="et-d" d="M${-zl*.78} ${fs*.07}C${-zl*.4} ${fs*.17} ${zl*.4} ${fs*.17} ${zl*.78} ${fs*.07}"/>${raute(0,fs*.1,c*1.3)}</g>
+</g>`;
   return`<svg class="etsvg" viewBox="0 0 ${b} ${h}" width="${b}" height="${h}" aria-hidden="true" focusable="false">
 <rect class="et-d et-dick" x="${r}" y="${r}" width="${b-2*r}" height="${h-2*r}"/>
 <rect class="et-d" x="${r2}" y="${r2}" width="${b-2*r2}" height="${h-2*r2}"/>
@@ -2274,12 +2294,16 @@ function tafelSvg(b,h){
 ${ecke(r,r,1,1)}${ecke(b-r,r,-1,1)}${ecke(r,h-r,1,-1)}${ecke(b-r,h-r,-1,-1)}
 ${[[cx,r2],[cx,h-r2]].map(([x,y])=>`<g class="et-mitte">${raute(x,y,c*1.6)}<path class="et-d" d="M${x-70*c} ${y}H${x-14*c}M${x+14*c} ${y}H${x+70*c}"/></g>`).join('')}
 ${[[r2,cy],[b-r2,cy]].map(([x,y])=>`<g class="et-mitte">${raute(x,y,c*1.6)}<path class="et-d" d="M${x} ${y-70*c}V${y-14*c}M${x} ${y+14*c}V${y+70*c}"/></g>`).join('')}
-<g class="et-schrift" transform="translate(${cx} ${cy+fs*.12})">
-<text class="et-wort et-schatten" x="${fs*.05}" y="${fs*.05}" text-anchor="middle" font-size="${fs}">Ende</text>
-<text class="et-wort et-haupt" x="0" y="0" text-anchor="middle" font-size="${fs}">Ende</text>
-<text class="et-wort et-linie" x="0" y="0" text-anchor="middle" font-size="${fs}">Ende</text>
-<g class="et-schwung" transform="translate(0 ${fs*.2})"><path class="et-d et-dick" d="M${-zl} 0C${-zl*.6} ${fs*.12} ${-zl*.3} ${-fs*.08} 0 ${fs*.02}C${zl*.3} ${fs*.12} ${zl*.6} ${-fs*.06} ${zl} ${fs*.02}"/><path class="et-d" d="M${-zl*.78} ${fs*.07}C${-zl*.4} ${fs*.17} ${zl*.4} ${fs*.17} ${zl*.78} ${fs*.07}"/>${raute(0,fs*.1,c*1.3)}</g>
-</g></svg>`}
+${wort}</svg>`}
+/* Das Bild des Schriftzugs vorab laden (beim Betreten der Loge und beim Start der Szene); gibt wahr zurück, wenn es lädt, sonst falsch (dann gilt der Text) */
+let tafelBildP=null;
+function tafelBildLaden(){
+  if(tafelBildP)return tafelBildP;
+  tafelBildP=new Promise(ok=>{
+    if(typeof Image==='undefined'){ok(false);return}
+    const i=new Image();i.onload=()=>ok(true);i.onerror=()=>{tafelBildP=null;ok(false)};i.src=TAFEL_BILD;
+    setTimeout(()=>ok(false),4000)});
+  return tafelBildP}
 /* Feinschliff nach dem Einsetzen: Die Schwünge am E und am e gehören an die gemessenen Ränder des Worts (die Schrift der Geräte misst verschieden) */
 function tafelSchwuenge(box){
   const t=box.querySelector('.et-haupt'),g=box.querySelector('.et-schrift');if(!t||!g)return;
@@ -2295,7 +2319,7 @@ function tafelSchwuenge(box){
 /* Die Szene: Tafel, dann Abspann; fertig() läuft nach dem Schließen (ruft das Schlussbild). start: 'tafel' oder 'abspann'. */
 function endszene(fertig,start){
   const g=gen,ruhe=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let stufe='',aus=false,bereit=false,lauf=0,wechsel=0,rafId=0,taste=null,musik=false,pos=0,pausiert=false,halt=0,sicht=0,hoehe=0,tempo=0;
+  let bildDa=false,stufe='',aus=false,bereit=false,lauf=0,wechsel=0,rafId=0,taste=null,musik=false,pos=0,pausiert=false,halt=0,sicht=0,hoehe=0,tempo=0;
   const fx=fenster('spielende','Ende. Das Abenteuer ist geschafft.',null,{esc:()=>naechste(),randZu:false});
   const ov=fx.ov,$o=s=>ov.querySelector(s);
   const aufraeumen=()=>{
@@ -2304,7 +2328,7 @@ function endszene(fertig,start){
     if(musik){mu.loop=false;stopClip();stoppZurueck()}};
   const schliesse=()=>{aufraeumen();fx.zu();if(g===gen)fertig()};
   const beiGroesse=()=>{
-    if(stufe==='tafel'){const box=$o('.etbild');if(box){setHTML(box,tafelSvg(innerWidth,innerHeight));tafelSchwuenge(box)}}
+    if(stufe==='tafel'){const box=$o('.etbild');if(box){setHTML(box,tafelSvg(innerWidth,innerHeight,bildDa?TAFEL_BILD:''));tafelSchwuenge(box)}}
     else if(stufe==='abspann')messen()};
   addEventListener('resize',beiGroesse);
   const naechste=()=>{if(!bereit)return;if(stufe==='tafel')zumAbspann();else if(stufe==='abspann')schliesse()};
@@ -2315,7 +2339,7 @@ function endszene(fertig,start){
     setHTML(ov,`<div class="et${ruhe?' ruhig':''}"><h1 id="spielende-titel" class="nurlesen">Ende. Das Abenteuer ist geschafft.</h1>
 <div class="etkorn" aria-hidden="true"></div><div class="etbild" aria-hidden="true"></div><div class="etkratz k1" aria-hidden="true"></div><div class="etkratz k2" aria-hidden="true"></div>
 <button class="etweiter" id="etweiter" type="button"${ruhe?'':' hidden'}>Weiter</button></div>`);
-    const box=$o('.etbild');setHTML(box,tafelSvg(innerWidth,innerHeight));tafelSchwuenge(box);
+    const box=$o('.etbild');setHTML(box,tafelSvg(innerWidth,innerHeight,bildDa?TAFEL_BILD:''));tafelSchwuenge(box);
     ov.onclick=e=>{if(stufe==='tafel')naechste()};
     if(!ruhe){later(()=>{const b=$o('#etweiter');if(b&&stufe==='tafel')b.hidden=false},2200);wechsel=setTimeout(()=>{if(g===gen&&stufe==='tafel')zumAbspann()},5400)}
     ov.focus()};
@@ -2370,7 +2394,7 @@ function endszene(fertig,start){
     else if(k==='Home'){e.preventDefault();halt=0;setze(0)}
     else if(k==='End'){e.preventDefault();setze(abspannLaenge(hoehe,sicht))}};
   document.addEventListener('keydown',taste,true);
-  if(start==='abspann')zumAbspann();else zurTafel()}
+  if(start==='abspann')zumAbspann();else tafelBildLaden().then(ok=>{bildDa=ok;if(!aus&&g===gen)zurTafel()})}
 function pruefeEnde(){
   const z=W.z;
   /* Das Ende eines Akts meldet seit K24 der Ort (akt_ende), nicht mehr diese Stelle: hier nur der Fokus */
@@ -2386,4 +2410,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
     const sp=e.target.closest&&e.target.closest('.spielerwahl [data-sp]');
     if(sp){document.querySelectorAll('.spielerwahl [data-sp]').forEach(b=>b.classList.toggle('vorgemerkt',b===sp));sp.focus()}}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=="undefined")module.exports={Plakat,ortFolgePx,PIP_FOLGE,taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren,buehnenDatei,zettelOrt,zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,buehnenLage,BUEHNE,abspannZeilen,abspannLaenge,abspannTempo,abspannDauer,tafelSvg};
+if(typeof module!=="undefined")module.exports={Plakat,ortFolgePx,PIP_FOLGE,taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren,buehnenDatei,zettelOrt,zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,buehnenLage,BUEHNE,abspannZeilen,abspannLaenge,abspannTempo,abspannDauer,tafelSvg,tafelBildLage};

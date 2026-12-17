@@ -497,7 +497,7 @@ test.describe('Akt 4: Durchspiel aus den Daten', () => {
 const STUECKE = ['ouverture', 'marsch', 'arabisch', 'chinesisch', 'trepak', 'rohrfloeten', 'walzer', 'zuckerfee'];
 const logeStand = () => {
   const s = standNachAkt3(), f = { ...s.flaggen, auftrag4: true, buehnenbild_steht: true, loge_frei: true, finale: true };
-  for (const m of STUECKE) { f['kennt:' + m] = true; delete f['gehoert:' + m]; } // gehört wird erst in der Loge gezählt
+  for (const m of STUECKE) { f['kennt:' + m] = true; delete f['prog_gehoert:' + m]; } // wie nach Akt 3: früher gehört (gehoert:), in der Loge noch nichts
   return { ...s, raum: 'loge', pos: [20, 90], flaggen: f };
 };
 /* nach einem Stück: Sprechblasen weiterschalten, bis das Spiel wieder frei ist */
@@ -522,6 +522,8 @@ test.describe('Loge: Bühnenfeld und Programmzettel', () => {
       expect(await feld(page), 'Raumbild vor dem ersten Stück').toEqual([]);
       expect(await page.locator('#sc [data-id^="prog"]').count(), 'die Stücke sind keine Tippstellen').toBe(0);
       await zeigeZettel(page);
+      expect(await page.locator('.ov2.zettelseite .zzeile.gehoert').count(), 'nach Akt 3 noch keins in der Loge gehört').toBe(0);
+      expect(await page.locator('.ov2.zettelseite .zgehoert').textContent()).toBe('0 von 8 gehört');
       expect(await page.locator('.ov2.zettelseite .zzeile').count()).toBe(8);
       expect(await page.locator('.ov2.zettelseite #zvor').count(), 'keine Seiten nötig').toBe(0);
       expect(await vermiss(page, '.ov2.zettelseite')).toEqual([]);
@@ -533,11 +535,14 @@ test.describe('Loge: Bühnenfeld und Programmzettel', () => {
       expect(l.href).toBe('img/szenen/loge-buehne/trepak.webp');
       [l.x, l.y, l.w, l.h].forEach((v, i) => expect(Math.abs(v - P[i])).toBeLessThan(0.01));
       await ausspielen(page);
-      expect(await page.evaluate(() => W.z.flaggen['gehoert:trepak'])).toBe(true);
+      expect(await page.evaluate(() => W.z.flaggen['prog_gehoert:trepak'])).toBe(true);
       expect(await page.locator('#sc .buehnentitel').textContent()).toContain('Trepak');
       expect(await page.evaluate(() => document.activeElement.id), 'der Fokus kehrt zum Knopf zurück').toBe('zettelbtn');
       await zeigeZettel(page);
       expect(await page.locator('.ov2.zettelseite .zzeile.gehoert').count()).toBe(1);
+      expect(await page.locator('.ov2.zettelseite .zgehoert').textContent()).toBe('1 von 8 gehört');
+      await page.keyboard.press('Escape');
+      await zeigeZettel(page);
       await page.locator('.ov2.zettelseite [data-hoer="prog7"]').click();
       await expect.poll(() => feldNamen(page)).toEqual(['walzer']);
       await ausspielen(page);
@@ -663,6 +668,31 @@ test.describe('Spielende: Tafel „Ende“, Abspann, Schlussbild', () => {
     await druecke(page.locator('#aeweiter'), 'Weiter spielen');
     await expect(page.locator('.ov2')).toHaveCount(0);
     expect(await page.evaluate(() => [W.busy, window.__weiter])).toEqual([false, true]);
+  });
+  test('Tafel: der Schriftzug ist ein geladenes Bild im Rahmen und über dem Knopf; Fotos je Format', async ({ page }) => {
+    const FOTOS = process.env.TAFEL_FOTOS;
+    for (const [b, h, name] of [[1440, 900, 'gross'], [390, 844, 'hoch'], [844, 390, 'quer']]) {
+      await page.setViewportSize({ width: b, height: h });
+      await ende(page);
+      await page.evaluate(() => document.body.classList.add('anyway')); // „Trotzdem spielen“ im Hochformat
+      const bild = page.locator('.ov2.spielende .et-bild');
+      await expect(bild).toHaveCount(1);
+      await expect(page.locator('.ov2.spielende .et text')).toHaveCount(0);
+      await expect(page.locator('#etweiter')).toBeVisible({ timeout: 4000 });
+      const m = await page.evaluate(() => { const r = document.querySelector('.et-bild').getBoundingClientRect(), k = document.querySelector('#etweiter').getBoundingClientRect(); return { x: r.x, y: r.y, r: r.right, u: r.bottom, w: r.width, kopf: k.top }; });
+      expect(m.x, 'Abstand links ' + name).toBeGreaterThan(40); expect(b - m.r, 'Abstand rechts ' + name).toBeGreaterThan(40);
+      expect(m.y, 'Abstand oben ' + name).toBeGreaterThan(40); expect(m.u, 'über dem Knopf ' + name).toBeLessThan(m.kopf);
+      if (b > h) expect(m.w / b).toBeGreaterThan(.35); else expect(m.w / b).toBeGreaterThan(.65);
+      expect(await page.evaluate(() => { const i = new Image(); i.src = 'img/ui/ende-schriftzug.webp'; return i.decode().then(() => i.naturalWidth); }), 'Bild geladen').toBe(862);
+      if (FOTOS) await page.screenshot({ path: `${FOTOS}/tafel-${name}.png` });
+    }
+  });
+  test('Tafel: lädt das Bild nicht, steht das Wort als Text', async ({ page }) => {
+    await page.route('**/img/ui/ende-schriftzug.webp', r => r.abort());
+    await ende(page);
+    await expect(page.locator('.ov2.spielende .et')).toHaveCount(1, { timeout: 6000 });
+    await expect(page.locator('.ov2.spielende .et-bild')).toHaveCount(0);
+    await expect(page.locator('.ov2.spielende .et-haupt')).toHaveText('Ende');
   });
   test('die Tafel geht von selbst weiter; Escape auf der Tafel führt zum Abspann', async ({ page }) => {
     await ende(page);
