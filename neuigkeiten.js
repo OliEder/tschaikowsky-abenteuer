@@ -2,6 +2,14 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.22.1-alpha',datum:'18.12.2026',
+  besser:['Wenn du einen Gegenstand ansiehst, liegt er jetzt groß auf dem grünen Futter der Tasche, mit seinem Namen auf einem Papierschild.',
+   'Im Notizbuch füllt der Reiter „Instrumente“ jetzt beide Seiten.',
+   'Am Telefon im Querformat musst du im Notizbuch nur noch etwa halb so oft blättern.',
+   'Der Knopf für das Notizbuch in der Karte zeigt jetzt das gezeichnete Notizbuch.',
+   'Das Spiel ist im Hintergrund fertig neu geordnet. Für dich ändert sich dadurch nichts.'],
+  bekannt:['Akt 2 bis 4 sind Vorabversionen (alpha) und noch nicht vertont. Akt 4 hat noch kein Mensch geprüft.',
+   'Im Zuschauerraum laufen die Figuren noch seitwärts über den Läufer.']},
  {version:'0.22.0-alpha',datum:'17.12.2026',
   neu:['Deine Tasche ist jetzt eine richtige Tasche: Du schaust von oben hinein, und alles, was du gefunden hast, liegt auf dem grünen Futter.',
    'Alle Gegenstände haben gezeichnete Bilder: die Instrumente, die Notenstücke, der Schlüssel, der Frachtbrief und der Stadtplan.',

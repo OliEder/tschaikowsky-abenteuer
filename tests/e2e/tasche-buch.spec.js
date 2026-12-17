@@ -37,7 +37,7 @@ test.describe('Tasche und Notizbuch mit Bildern', () => {
     const t = page.locator('.ov2.tasche .ding[data-g="kleinetrommel"] img.gbild');
     await expect(t).toHaveAttribute('alt', 'Kleine Trommel');
     await expect(t).toHaveAttribute('src', 'img/instrumente/kleine-trommel.webp');
-    expect(await t.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+    await expect.poll(() => t.evaluate(i => i.complete && i.naturalWidth > 0), 'das Bild ist geladen').toBe(true);
     await expect(page.locator('.ov2.tasche .ding[data-g="blatt_a"] img.gbild')).toHaveAttribute('src', 'img/gegenstaende/notenblatt-halb.webp'); // jeder Gegenstand hat sein Bild (eigenes Feld bild)
     await expect(page.locator('#inv .slot.plan img.pz')).toHaveAttribute('src', 'img/gegenstaende/stadtplan.webp');
     for (const b of await page.locator('.ov2.tasche .ding').all()) { const r = await b.boundingBox(); expect(Math.min(r.width, r.height)).toBeGreaterThanOrEqual(44); }
@@ -125,7 +125,7 @@ test.describe('Tasche und Notizbuch mit Bildern', () => {
     expect(await box.evaluate(e => getComputedStyle(e).backgroundImage)).toContain('gradient'); // Leder, nicht die blaue Karte
     const bild = page.locator('.ov2.ansicht .anfutter img.gbild');
     await expect(bild).toHaveAttribute('alt', 'Kleine Trommel');
-    expect(await bild.evaluate(i => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().height >= 150)).toBe(true);
+    await expect.poll(() => bild.evaluate(i => i.complete && i.naturalWidth > 0 && i.getBoundingClientRect().height >= 150), 'das Bild ist geladen und groß').toBe(true);
     await expect(page.locator('.ov2.ansicht .anschild #ansicht-titel')).toHaveText('Kleine Trommel');
     expect(await page.locator('.ov2.ansicht .anschild').evaluate(e => getComputedStyle(e).color)).toBe('rgb(43, 33, 24)'); // dunkle Tinte
     await expect(page.locator('.ov2.ansicht .anknoepfe [data-a="nehmen"]')).toBeVisible();
