@@ -6,11 +6,11 @@
            weiterer Schalter: --quelle <Ordner> (Standard: der Ordner über tools/)
    Die Version steht an EINER Stelle: am Link des Stylesheets (<link rel="stylesheet" href="welt.css?v=…">). Der Block übernimmt sie für jedes Skript;
    eine Veröffentlichung zählt sie dort hoch und führt `npm run doku` aus. Gleiche Eingaben ergeben byteweise denselben Block.
-   Außerdem geprüft: Jede .js-Datei unter ansicht/ steht in der Liste (damit nichts vergessen wird, weder im Browser noch im Offline-Paket). */
+   Außerdem geprüft: Jede .js-Datei unter ansicht/ und raeume/ steht in der Liste (damit nichts vergessen wird, weder im Browser noch im Offline-Paket). */
 const fs=require('node:fs'),path=require('node:path');
 
 const ANFANG='<!-- skripte:anfang -->',ENDE='<!-- skripte:ende -->';
-const ORDNER_MIT_SKRIPTEN=['ansicht'];
+const ORDNER_MIT_SKRIPTEN=['ansicht','raeume'];
 
 function liste(root){
   let l;
@@ -25,7 +25,7 @@ function version(html){ // die eine Stelle: der Link des Stylesheets
   if(!m)throw new Error('index.html: <link rel="stylesheet" href="welt.css?v=…"> nicht gefunden (an ihm steht die Version)');
   return m[1]}
 
-function fehlende(root,l){ // Dateien der Liste, die es nicht gibt, und .js unter ansicht/, die nicht in der Liste stehen
+function fehlende(root,l){ // Dateien der Liste, die es nicht gibt, und .js unter ansicht/ und raeume/, die nicht in der Liste stehen
   const aus=l.filter(f=>!fs.existsSync(path.join(root,f))).map(f=>`skripte.json nennt ${f}, die Datei gibt es nicht`);
   const gehe=d=>{
     if(!fs.existsSync(path.join(root,d)))return;
