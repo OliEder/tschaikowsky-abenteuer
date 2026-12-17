@@ -23,7 +23,7 @@ Richtwerte je Erzeugung: Artlist, Modell „Nano Banana 2“, Bild-zu-Bild: 90 C
 | 17.12.2026 | Claude, Hauptsitzung (Koordination) | nicht gemessen | Zusammenführen, Veröffentlichung 0.19.1-alpha, Umbau der Arbeitsregeln, Bildarbeit, Gespräch | aus der Sitzung heraus nicht ablesbar; der Auftraggeber sieht den Verbrauch in seiner Nutzungsübersicht |
 
 ## Noch nicht erfasst
-- **Frühere Sitzungen (13. bis 16.12.2026):** Die Credits je Erzeugung stehen einzeln in `docs/medien.md` (dort rund 90 Fundstellen mit „Credits“), sind aber noch nicht zusammengezählt. Artlist stand am 16.12. bei etwa 26 500 Credits, am 17.12. früh bei 23 366.
+- **Frühere Sitzungen (13. bis 16.12.2026):** Die Credits je Erzeugung stehen einzeln in `docs/medien.md` (dort 29 Zeilen mit „Credits“), sind aber noch nicht zusammengezählt. Artlist stand am 16.12. bei etwa 26 500 Credits, am 17.12. früh bei 23 366.
 - **Tokens früherer Sitzungen** und der Hauptsitzungen: nicht aufgezeichnet.
 - **Klangwerkstatt:** eigene Arbeit auf dem Rechner mit freien Samples, keine Dienstkosten; der Zeitaufwand ist nicht erfasst.
 - **Arbeitszeit des Auftraggebers** (Testen mit den Kindern, Entscheidungen): nicht erfasst.
