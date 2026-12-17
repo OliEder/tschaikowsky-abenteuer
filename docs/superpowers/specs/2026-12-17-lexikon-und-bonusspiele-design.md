@@ -51,6 +51,7 @@ Regeln für den Inhalt:
 - Werke: Der Nussknacker (Ballett), die Nussknacker-Suite, Schwanensee, Dornröschen.
 - Instrumente: alle, die im Spiel vorkommen (Flöte, Glockenspiel, Kontrabass, Harfe, Celesta, Klarinette, Geige, Triangel, Tamburin, Pauke, Horn, Trompete, Drehorgel, Klavier), dazu Orchester, Dirigent, Ballett.
 - Begriffe: Takt, Note, Uraufführung.
+- Notenschrift für Schlagwerk (Ergänzung vom 17.12.2026): Tamburin-Noten, Schlag und Rassel. Belegt: eine Linie ohne Schlüssel, Schlag als kurze Note, Wirbel mit Strichen durch den Hals, keine einheitliche Schreibweise. Erfunden: unsere Schreibweise im Notenspiel (Kreuz für den Schlag, Note mit Wert für die Rassel). Schaltet sich frei, wenn Pip das Tamburin nach dem ersten Spielen erklärt.
 Welche davon einen Artikel im Klexikon haben, ist offen und wird je Eintrag geprüft.
 
 ## Bonusspiele

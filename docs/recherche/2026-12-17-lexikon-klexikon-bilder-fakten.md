@@ -100,3 +100,16 @@ Abgerufene Seiten:
 - Mariinsky-Offizialseite (Sicherheitsabfrage, nicht lesbar), Yamaha-, ClassicFM-, WQXR-, NYC-Ballet-, lernhelfer-Seiten (nur Suchtext).
 - Commons-Suche war überlastet; Bilder für Takt, Note, Schwanensee, Dornröschen, Nussknacker-Suite, Uraufführung nicht weiter gesucht.
 - Lizenz „FAL“ (A. Savin) und die Bilder mit CC BY-SA 1.0 (Pandeiro) rechtlich nicht bewertet.
+
+## Nachtrag: Wie Tamburin-Noten geschrieben werden (abgerufen am 17.12.2026)
+
+Quellen: Vienna Symphonic Library, Academy, Tambourine (https://www.vsl.co.at/academy/percussion/tambourine); Wikipedia, Percussion notation (https://en.wikipedia.org/wiki/Percussion_notation, Fassung vom 24.2.2026).
+
+- **Notenzeile:** „Since the 20th century the tambourine part has been written on a single line with no clef.“ In älteren Werken im Violinschlüssel auf c2 oder im Bassschlüssel auf c (VSL).
+- **Einzelner Schlag:** „Single beats are written with a short note value, often as an eighth note.“ (VSL). Ein Schlag hat also einen gewöhnlichen, kurzen Notenwert.
+- **Kreuz als Notenkopf:** „Cymbals are usually notated with 'x' note heads“; Kreuzköpfe auch bei Hi-Hat, Triangel und beim aufgehängten Tamburin (Wikipedia). Das Kreuz steht für die Art des Instruments oder Klangs, nicht für „ohne Länge“.
+- **Wirbel:** allgemein für Schlagwerk „Diagonal lines across the note stem“, „Usually three diagonal lines denote a roll“ (Wikipedia). Für das Schütteln des Tamburins nennt keine der beiden Quellen eine eigene Schreibweise; VSL beschreibt Schüttelwirbel und Daumenwirbel nur als Spielweisen.
+- **Einheitlich?** Nein: „The notation of non-pitched percussion instruments is less standardized“ (Wikipedia).
+
+**Folgerung für das Spiel:** Unsere Schreibweise (Kreuz für den Schlag, Note mit Wert für die Rassel) ist eine Vereinfachung des Spiels und gehört im Lexikon unter „Das haben wir erfunden“. Belegt und kindgerecht sagbar ist: Das Tamburin steht auf einer einzigen Linie ohne Schlüssel, weil es keine bestimmte Tonhöhe hat; ein Schlag wird als kurze Note geschrieben; ein Wirbel bekommt Striche durch den Notenhals; die Schreibweise ist nicht überall gleich. Nicht belegt: wie genau das Schütteln beim Tamburin geschrieben wird.
+
