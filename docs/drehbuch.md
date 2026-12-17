@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit c3860da vom 2026-12-17
+Stand der Daten: Commit 1b14532 vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6046,7 +6046,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 
 - Mädchen _(ansicht.js, Zeile 229)_
 - Junge _(ansicht.js, Zeile 230)_
-- Weiter spielen _(ansicht.js, Zeile 258, 2210)_
+- Weiter spielen _(ansicht.js, Zeile 258, 2215)_
 - Los geht’s _(ansicht.js, Zeile 258)_
 - 🧭 Neues Abenteuer (Prototyp) _(ansicht.js, Zeile 258)_
 - Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit. _(ansicht.js, Zeile 258)_
@@ -6157,7 +6157,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Gelernt _(ansicht.js, Zeile 1467)_
 - Melodien _(ansicht.js, Zeile 1467)_
 - Instrumente _(ansicht.js, Zeile 1467)_
-- Notenblätter _(ansicht.js, Zeile 1467, 2206)_
+- Notenblätter _(ansicht.js, Zeile 1467, 2211)_
 - Fragen _(ansicht.js, Zeile 1467)_
 - Nussknacker … von … _(ansicht.js, Zeile 1473)_
 - 🎼 Spielen: … _(ansicht.js, Zeile 1478)_
@@ -6166,7 +6166,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Zusatz _(ansicht.js, Zeile 1479)_
 - … anhören _(ansicht.js, Zeile 1480)_
 - 🔊 Anhören _(ansicht.js, Zeile 1480)_
-- Notenblatt _(ansicht.js, Zeile 1481, 2206)_
+- Notenblatt _(ansicht.js, Zeile 1481, 2211)_
 - Noch keine Melodie notiert. Hör dich in der Stadt um! _(ansicht.js, Zeile 1483)_
 - Noch nichts notiert. _(ansicht.js, Zeile 1483)_
 - Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker? _(ansicht.js, Zeile 1483)_
@@ -6204,10 +6204,22 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Ziele _(ansicht.js, Zeile 2147)_
 - 🗺️ Karte _(ansicht.js, Zeile 2147)_
 - ↩ Zurück _(ansicht.js, Zeile 2147)_
-- Ende von Akt _(ansicht.js, Zeile 2203)_
-- 📖 Das hast du gelernt _(ansicht.js, Zeile 2207)_
-- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 2207)_
-- 🥜 Nussknacker … von … _(ansicht.js, Zeile 2208)_
+- Ende von Akt _(ansicht.js, Zeile 2208)_
+- 🎭 Das Abenteuer ist geschafft _(ansicht.js, Zeile 2210)_
+- 📖 Das hast du gelernt _(ansicht.js, Zeile 2212)_
+- … und noch … mehr im Notizbuch. _(ansicht.js, Zeile 2212)_
+- 🥜 Nussknacker … von … _(ansicht.js, Zeile 2213)_
+- 🎬 Abspann noch einmal _(ansicht.js, Zeile 2215)_
+- Ende _(ansicht.js, Zeile 2278, 2279, 2280)_
+- Ende. Das Abenteuer ist geschafft. _(ansicht.js, Zeile 2299, 2315)_
+- Weiter _(ansicht.js, Zeile 2317)_
+- Abspann _(ansicht.js, Zeile 2333)_
+- Anhalten _(ansicht.js, Zeile 2335)_
+- Überspringen _(ansicht.js, Zeile 2335)_
+- Weiter laufen':' _(ansicht.js, Zeile 2337)_
+- Shift _(ansicht.js, Zeile 2360)_
+- Control _(ansicht.js, Zeile 2360)_
+- Meta _(ansicht.js, Zeile 2360)_
 
 <a id="unbeschrieben"></a>
 ## Noch nicht beschrieben
@@ -6239,6 +6251,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit c3860da vom 2026-12-17
+Stand der Daten: Commit 1b14532 vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

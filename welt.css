@@ -753,3 +753,63 @@
   .ov2.reihe .kplatz{padding:3px}
   .ov2.reihe .stab{max-height:46px}
 }
+
+/* ---------- Spielende: Tafel „Ende“ wie ein Zwischentitel im Stummfilm, Abspann, Schlussbild ---------- */
+.nurlesen{position:absolute;width:1px;height:1px;margin:0;clip-path:inset(50%);white-space:nowrap}
+.ov2.spielende{--et-creme:#efe6cc;--et-dunkel:#0b0b0a;background:#0b0b0a;padding:0;overflow:hidden;color:var(--et-creme);outline:none;animation:etein 1.6s ease-out both}
+@keyframes etein{from{opacity:0}to{opacity:1}}
+.ov2.spielende .et,.ov2.spielende .ab{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 62% at 50% 50%,#4a4841 0%,#2b2a26 45%,#10100e 100%)}
+/* Korn: feines Rauschen als Bild im Projekt (SVG mit Turbulenz), in Stufen verschoben wie bei altem Film */
+.ov2.spielende .etkorn,.ov2.spielende .ab::before{content:"";position:absolute;inset:-60px;pointer-events:none;opacity:.2;mix-blend-mode:screen;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.1 -.35'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>")}
+.ov2.spielende .ab::before{opacity:.12;z-index:1}
+.ov2.spielende .etbild{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ov2.spielende .etsvg{display:block;max-width:100%;max-height:100%}
+.et-d{fill:none;stroke:var(--et-creme);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.et-dick{stroke-width:5}
+.et-punkt{stroke-width:1.6;stroke-dasharray:1 7}
+.et-f{fill:var(--et-creme);stroke:none}
+.et-wort{font-family:"Snell Roundhand","Apple Chancery","URW Chancery L","Z003","Palatino Linotype","Book Antiqua",Palatino,"Hoefler Text",Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;letter-spacing:.02em}
+.et-schatten{fill:#8d8467;opacity:.55}
+.et-haupt{fill:var(--et-creme);stroke:var(--et-dunkel);stroke-width:2.2;paint-order:stroke}
+.et-linie{fill:none;stroke:#1d1c18;stroke-width:1.1}
+/* Schmutz auf dem Film: ein leises Flackern und zwei Kratzer, die langsam wandern */
+.ov2.spielende .et:not(.ruhig){animation:etflimmer 3.1s steps(1,end) infinite}
+@keyframes etflimmer{0%{filter:brightness(1)}8%{filter:brightness(.93)}9%{filter:brightness(1.04)}31%{filter:brightness(.96)}33%{filter:brightness(1)}57%{filter:brightness(1.05)}58%{filter:brightness(.95)}61%{filter:brightness(1)}83%{filter:brightness(.92)}86%{filter:brightness(1.03)}100%{filter:brightness(1)}}
+.ov2.spielende .et:not(.ruhig) .etkorn{animation:etkorn .55s steps(5,end) infinite}
+@keyframes etkorn{0%{transform:translate(0,0)}20%{transform:translate(-31px,17px)}40%{transform:translate(22px,-26px)}60%{transform:translate(-14px,-33px)}80%{transform:translate(35px,12px)}100%{transform:translate(0,0)}}
+.ov2.spielende .etkratz{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(#0000,#f4efe0b0 12%,#f4efe040 38%,#0000 40%,#f4efe080 62%,#0000);opacity:0;pointer-events:none}
+.ov2.spielende .et:not(.ruhig) .k1{left:22%;animation:etkratz1 7.3s linear infinite}
+.ov2.spielende .et:not(.ruhig) .k2{left:71%;width:1px;animation:etkratz2 11.1s linear infinite 2.4s}
+.ov2.spielende .et.ruhig .etkratz{display:none}
+@keyframes etkratz1{0%,6%{opacity:0;transform:translateX(0)}7%{opacity:.8}18%{opacity:.5;transform:translateX(9px)}19%,100%{opacity:0;transform:translateX(12px)}}
+@keyframes etkratz2{0%,10%{opacity:0;transform:translateX(0)}11%{opacity:.7}24%{opacity:.4;transform:translateX(-14px)}25%,100%{opacity:0}}
+.ov2.spielende .etweiter{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 76px);transform:translateX(-50%);min-height:44px;min-width:110px;padding:6px 22px;background:#0006;border:1px solid #efe6cc88;border-radius:999px;color:var(--et-creme);font:600 15px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;animation:etweiter 1.2s ease-out both}
+.ov2.spielende .etweiter[hidden]{display:none}
+@keyframes etweiter{from{opacity:0}to{opacity:.8}}
+.ov2.spielende .etweiter:hover,.ov2.spielende .etweiter:focus-visible{opacity:1;outline:2px solid var(--et-creme);outline-offset:3px}
+/* Abspann */
+.ov2.spielende .ab{display:flex;flex-direction:column;font-family:"Palatino Linotype","Book Antiqua",Palatino,"Hoefler Text",Georgia,"Times New Roman",serif;text-align:center}
+.ov2.spielende .abfenster{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none;cursor:grab;
+ -webkit-mask-image:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
+.ov2.spielende .ab.ruhig .abfenster{overflow:auto;touch-action:auto;cursor:auto;padding:0 16px;-webkit-mask-image:none;mask-image:none}
+.ov2.spielende .ab.ruhig .abfenster:focus-visible{outline:2px solid var(--et-creme);outline-offset:-4px}
+.ov2.spielende .abband{position:absolute;left:0;right:0;top:0;padding:0 max(16px,6vw);will-change:transform}
+.ov2.spielende .ab.ruhig .abband{position:static;padding:8vh 0 14vh}
+.ov2.spielende .abband>*{max-width:34em;margin-left:auto;margin-right:auto}
+.ov2.spielende .abtitel{margin:0 auto .3em;font-style:italic;font-weight:700;font-size:clamp(30px,6.4vw,64px);line-height:1.1;color:var(--et-creme);text-shadow:0 2px 0 #000,0 0 22px #efe6cc44}
+.ov2.spielende .abuntertitel{margin:0 auto;font-size:clamp(16px,2.6vw,22px);font-style:italic;color:#d9cfb2;letter-spacing:.04em}
+.ov2.spielende .abueber{margin:0 auto .7em;font-weight:600;font-size:clamp(14px,2.2vw,18px);line-height:1.3;font-variant:small-caps;letter-spacing:.2em;text-transform:lowercase;color:#f3ead0}
+.ov2.spielende .abzeile{margin:0 auto .55em;font-size:clamp(15px,2.3vw,20px);line-height:1.45;color:var(--et-creme)}
+.ov2.spielende .abornament{display:block;width:96px;height:20px;margin:2.2em auto 1.6em}
+.ov2.spielende .abornament path{fill:none;stroke:var(--et-creme);stroke-width:1.6;stroke-linecap:round;opacity:.85}
+.ov2.spielende .abornament path:nth-child(2){fill:var(--et-creme)}
+.ov2.spielende .abschluss{margin:1.4em auto .4em;font-style:italic;font-weight:700;font-size:clamp(24px,4.4vw,40px);line-height:1.2;color:var(--et-creme)}
+.ov2.spielende .abjahr{margin:0 auto;letter-spacing:.3em;color:#cfc5a8}
+.ov2.spielende .ableiste{position:relative;z-index:2;flex:0 0 auto;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#0000,#0b0b0acc)}
+.ov2.spielende .ableiste .btn{margin:0;min-height:44px}
+.ov2.spielende .abmusik{display:contents}
+.ov2.spielende .abmusik .klangstopp{margin:0}
+/* Schlussbild: ruhiger als das Fenster am Ende eines Akts */
+.ov2.aktende.schluss{background:radial-gradient(ellipse at 50% 30%,#2a3566 0%,#0f1730 80%);animation:etein 1.2s ease-out both}
+@media (prefers-reduced-motion:reduce){.ov2.spielende,.ov2.aktende.schluss,.ov2.spielende .etweiter{animation:none}}
