@@ -1,10 +1,11 @@
 {
- "version": "aa49c54c6b96",
+ "version": "2b43145d06aa",
  "grund": [
   "index.html",
   "app.js",
   "data.js",
   "neuigkeiten.js",
+  "abspann.js",
   "raeume.js",
   "welt.js",
   "ansicht.js",
@@ -619,7 +620,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 41902720,
+  "grund": 41926824,
   "musik": 0
  }
 }

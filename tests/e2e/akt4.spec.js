@@ -281,6 +281,12 @@ function spieler(page, art) {
       if (hat('reihe')) { await ordneKarten(o); continue; }
       if (hat('spielwahl')) { await druecke(page.locator('.ov2.spielwahl [data-a="nein"]'), 'Nein, danke'); continue; } // freiwillig: selbst Klavier spielen
       if (hat('spielen')) { await druecke(page.locator('.ov2.spielen [data-a="zu"]'), 'Schließen'); continue; }
+      if (hat('spielende')) { // Spielende: Tafel „Ende“, ein Tastendruck, Abspann, Überspringen
+        if (await page.locator('.et').count()) { S.log.push('tafel'); await page.waitForTimeout(1200); await page.keyboard.press('Space'); await expect(page.locator('.ov2.spielende .ab')).toHaveCount(1); }
+        else { S.log.push('abspann'); await page.waitForTimeout(700); await druecke(page.locator('#abskip'), 'Überspringen'); await expect(page.locator('.ov2.spielende')).toHaveCount(0); }
+        continue;
+      }
+      if (hat('aktende') && hat('schluss')) { S.log.push('aktende:4'); await druecke(page.locator('.ov2.aktende #aeweiter'), 'Weiter spielen'); await expect(page.locator('.ov2.aktende')).toHaveCount(0); continue; }
       if (hat('aktende')) { S.log.push('aktende:' + (await page.locator('#aktende-titel').textContent()).replace(/\D+(\d+).*/, '$1')); await druecke(page.locator('.ov2.aktende #aeweiter'), 'Weiter spielen'); await expect(page.locator('.ov2.aktende')).toHaveCount(0); continue; }
       if (hat('dirigieren')) { await dirigiere(); continue; }
       if (hat('zuordnen')) { await ordneZu(o.id); continue; }
@@ -447,7 +453,8 @@ async function durchspiel(page, art, opt = {}) {
   expect(await page.evaluate(() => AKTE.find(a => a.akt === 4).ziel(W.z)), L).toBe(true);
   for (const f of ['loge_frei', 'finale', 'akt4_ende', 'spiel_ende', 'celesta_repariert']) expect(z.flaggen[f], 'Merkzeichen ' + f + ' | ' + L).toBe(true);
   for (const b of ['b7', 'b8']) expect(z.blaetter, b).toContain(b);
-  expect(S.log, 'Abschluss von Akt 4').toContain('aktende:4');
+  expect(S.log, 'Tafel, Abspann, Schlussbild').toEqual(expect.arrayContaining(['tafel', 'abspann', 'aktende:4']));
+  expect(S.log.indexOf('tafel') < S.log.indexOf('abspann') && S.log.indexOf('abspann') < S.log.indexOf('aktende:4'), 'Reihenfolge').toBe(true);
   for (const r of AKT4_RAEUME) expect(S.log, 'betreten: ' + r).toContain('raum:' + r);
   expect(L, 'Zuordnen').toMatch(/zugeordnet/); expect(L, 'Reihenfolge').toMatch(/geordnet:/); expect(L, 'Auswahlfrage').toMatch(/raetsel:/);
   const stuecke = ['ouverture', 'marsch', 'arabisch', 'chinesisch', 'trepak', 'rohrfloeten', 'walzer', 'zuckerfee'];
@@ -618,5 +625,71 @@ test.describe('Freigabe-Schnitt (Akt 4 ist gesperrt)', () => {
     expect(await page.locator('#zettelbtn').count()).toBe(0);
     expect(await page.locator('#sc image.buehnenfeld').count()).toBe(0);
     expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && !t.gesperrt).map(t => t.id))).toEqual([]);
+  });
+});
+
+test.describe('Spielende: Tafel „Ende“, Abspann, Schlussbild', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  const druecke = (loc) => loc.click();
+  const ende = async (page, akt = 4, ruhig = false) => {
+    await page.emulateMedia({ reducedMotion: ruhig ? 'reduce' : 'no-preference' });
+    await starte(page, logeStand(), '?akt=4');
+    await page.evaluate(a => { W.busy = true; aktEnde(a, () => { window.__weiter = true; }); }, akt);
+  };
+  test('Akt 4: Tafel statt Fenster; Taste, Überspringen, Escape, „Abspann noch einmal“, „Weiter spielen“', async ({ page }) => {
+    await ende(page);
+    await expect(page.locator('.ov2.spielende .et')).toHaveCount(1);
+    await expect(page.locator('.ov2.aktende')).toHaveCount(0);
+    await expect(page.locator('.ov2.spielende[role="dialog"] h1.nurlesen')).toHaveText('Ende. Das Abenteuer ist geschafft.');
+    expect(await page.evaluate(() => W.busy)).toBe(true);
+    await page.waitForTimeout(1200);
+    await page.keyboard.press('x');
+    await expect(page.locator('.ov2.spielende .ab')).toHaveCount(1);
+    await expect(page.locator('.abtitel')).toHaveText(await page.evaluate(() => ABSPANN.titel));
+    // Leertaste hält an und lässt weiterlaufen
+    await page.waitForTimeout(700);
+    const y = () => page.locator('.abband').evaluate(e => e.style.transform);
+    await page.keyboard.press('Space'); await expect(page.locator('#abpause')).toHaveAttribute('aria-pressed', 'true');
+    const a = await y(); await page.waitForTimeout(500); expect(await y()).toBe(a);
+    await page.keyboard.press('ArrowDown'); expect(await y()).not.toBe(a);
+    await page.keyboard.press('Space'); await expect(page.locator('#abpause')).toHaveAttribute('aria-pressed', 'false');
+    await druecke(page.locator('#abskip'), 'Überspringen');
+    await expect(page.locator('.ov2.aktende.schluss #aktende-titel')).toContainText('geschafft');
+    await druecke(page.locator('#aeabspann'), 'Abspann noch einmal');
+    await expect(page.locator('.ov2.spielende .ab')).toHaveCount(1);
+    await page.waitForTimeout(700); await page.keyboard.press('Escape');
+    await expect(page.locator('.ov2.aktende.schluss')).toHaveCount(1);
+    expect(await page.evaluate(() => W.busy)).toBe(true);
+    await druecke(page.locator('#aeweiter'), 'Weiter spielen');
+    await expect(page.locator('.ov2')).toHaveCount(0);
+    expect(await page.evaluate(() => [W.busy, window.__weiter])).toEqual([false, true]);
+  });
+  test('die Tafel geht von selbst weiter; Escape auf der Tafel führt zum Abspann', async ({ page }) => {
+    await ende(page);
+    await expect(page.locator('.ov2.spielende .ab')).toHaveCount(1, { timeout: 9000 });
+    await page.evaluate(() => { document.querySelector('.ov2.spielende').remove(); });
+    await ende(page);
+    await page.waitForTimeout(1200); await page.keyboard.press('Escape');
+    await expect(page.locator('.ov2.spielende .ab')).toHaveCount(1);
+  });
+  test('Bewegung reduzieren: die Tafel bleibt stehen, der Abspann ist eine Seite zum Blättern', async ({ page }) => {
+    await ende(page, 4, true);
+    await page.waitForTimeout(6500);
+    await expect(page.locator('.ov2.spielende .et.ruhig')).toHaveCount(1);
+    await expect(page.locator('#etweiter')).toBeVisible();
+    await druecke(page.locator('#etweiter'), 'Weiter');
+    await expect(page.locator('.ov2.spielende .ab.ruhig')).toHaveCount(1);
+    await expect(page.locator('#abpause')).toHaveCount(0);
+    await page.waitForTimeout(3000);
+    expect(await page.locator('.abband').evaluate(e => e.style.transform)).toBe('');
+    expect(await page.locator('#abfenster').evaluate(e => [e.scrollTop, e.scrollHeight > e.clientHeight])).toEqual([0, true]);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ov2.aktende.schluss')).toHaveCount(1);
+  });
+  test('Akt 3 zeigt weiter das Fenster „Ende von Akt 3“', async ({ page }) => {
+    await ende(page, 3);
+    await expect(page.locator('.ov2.aktende #aktende-titel')).toContainText('Ende von Akt 3');
+    await expect(page.locator('.ov2.spielende')).toHaveCount(0);
+    await expect(page.locator('#aeabspann')).toHaveCount(0);
   });
 });
