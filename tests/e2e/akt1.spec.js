@@ -3168,7 +3168,7 @@ async function spieleAus(page, D, o, gewaehlt) {
     if (await page.locator('.ov2.dirigieren').count()) { await dirigiereAus(page, D); if (D.log) D.log.push('dirigiert'); continue; } // A24b
     if (await page.locator('.ov2.zuordnen').count()) { await ordneZuAus(page, D); if (D.log) D.log.push('zugeordnet'); continue; } // A24d
     if (await page.locator('.world.raetsel').count()) {
-      const q = o.raetsel;
+      const q = o.raetsel || (typeof o.folgt === 'string' ? await page.evaluate(f => { const x = RAEUME[W.z.raum].orte.find(t => t.id === f); return x && x.raetsel; }, o.folgt) : undefined); // folgt: Pips Frage nach dem Plakat
       if (await page.locator('#nx').count()) { await page.locator('#nx').click(); continue; } // nach „Richtig!“
       if (q && q.code) for (const k of String(q.ans)) await page.locator(`.keys [data-k="${k}"]`).click();
       else if (q && q.choice) await page.locator('#p .opt').filter({ hasText: q.a[0] }).first().click(); // die erste Antwort der Daten ist die richtige
@@ -5906,7 +5906,7 @@ test.describe('Akt 2: Räume und Übergang (A24a)', () => {
 
   test('Orchestergraben: die Eintritts-Kette spielt erst die Probe (Hören-Ort), dann das geführte Gespräch; eine Probe außerhalb ihrer Zeit sagt ihre Pause', async ({ page }) => {
     await page.goto('/index.html');
-    const k = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) { const o = r.orte.find(o => o.art === 'hoeren' && o.probe && o.probe.pause); if (o) return { raum, id: o.id, pause: o.probe.pause }; } });
+    const k = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) { if (raum !== 'orchestergraben') continue; const o = r.orte.find(o => o.art === 'hoeren' && o.probe && o.probe.pause); if (o) return { raum, id: o.id, pause: o.probe.pause }; } });
     await inRaum(page, k.raum, AKT1_FERTIG);
     const kette = await page.evaluate(([r, f]) => { const z = WELT.neu(RAEUME, { raum: r, eingang: Object.keys(RAEUME[r].eingaenge)[0] }), ids = []; Object.assign(z.flaggen, f); for (let i = 0; i < 3; i++) { const id = WELT.eintritt(z, RAEUME); if (!id || ids.includes(id)) break; ids.push(id); WELT.ausloesen(z, RAEUME, id); } return ids; }, [k.raum, AKT1_FERTIG]);
     expect(kette.length).toBeGreaterThanOrEqual(2);
@@ -6104,7 +6104,7 @@ test.describe('Akt 2: Zuordnen und Vorspiel (A24d)', () => {
     await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
     await aufraeumen(page);
   }
-  const zuordOrt = page => page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) if (o.raetsel && o.raetsel.zuordnen) return { raum, id: o.id, q: o.raetsel, bed: [...(o.braucht || []), ...((o.zeige && o.zeige.wenn) || [])] }; });
+  const zuordOrt = page => page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) if (o.raetsel && o.raetsel.zuordnen && o.akt !== 3 && !AKTE[2].raeume.includes(raum)) return { raum, id: o.id, q: o.raetsel, bed: [...(o.braucht || []), ...((o.zeige && o.zeige.wenn) || [])] }; });
 
   test('Zuordnen: je Kulisse Bild, Text, „Vorspielen“ (Einzeltöne des Instruments) und eine Auswahl; falsch markiert je Paar, richtig löst', async ({ page }) => {
     await page.goto('/index.html');
