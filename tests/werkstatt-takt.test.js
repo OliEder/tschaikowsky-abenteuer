@@ -167,3 +167,20 @@ test('laengenBalken: gestrecktes Tempo streckt die Balken',()=>{
 test('balkenFarbe: je Knopf eine Farbe, beide verschieden',()=>{
   assert.notEqual(T.BALKEN_FARBEN[0],T.BALKEN_FARBEN[1]);assert.equal(T.BALKEN_FARBEN.length,2);
 });
+test('balkenDeckkraft: 30 Prozent am Anfang, 100 bei erfülltem Halten, dazwischen gleichmäßig, begrenzt',()=>{
+  nah(T.balkenDeckkraft(0,1),.3);nah(T.balkenDeckkraft(.5,1),.65);nah(T.balkenDeckkraft(1,1),1);
+  nah(T.balkenDeckkraft(5,1),1);nah(T.balkenDeckkraft(-2,1),.3);nah(T.balkenDeckkraft(.3,0),1);
+});
+test('balkenRest: das rechte Ende läuft im Tempo der Musik auf den Kreis zu und bleibt bei 0',()=>{
+  nah(T.balkenRest(.6,2,1.5),.6);nah(T.balkenRest(.6,2,2),.6);nah(T.balkenRest(.6,2,2.25),.35);nah(T.balkenRest(.6,2,2.6),0);nah(T.balkenRest(.6,2,9),0);
+});
+test('knopfLage: ein Knopf auf der Mittellinie, zwei Knöpfe über und unter der Linie (erster Knopf oben), kleinere Kreise',()=>{
+  const a=T.knopfLage(1,0),o=T.knopfLage(2,0),u=T.knopfLage(2,1);
+  assert.equal(a.dy,0);assert.ok(o.dy<0&&u.dy>0);nah(o.dy,-u.dy);
+  assert.ok(o.r<a.r);assert.ok(u.dy-o.dy>=o.r*2,'die Kreise überdecken sich nicht');
+});
+test('abgangArt: ab 90 kräftig spritzen, ab 50 klein spritzen, darunter herunterfallen',()=>{
+  assert.deepEqual(T.abgangArt(100),{art:'spritzen',staerke:'kraeftig'});assert.deepEqual(T.abgangArt(90),{art:'spritzen',staerke:'kraeftig'});
+  assert.deepEqual(T.abgangArt(89.9),{art:'spritzen',staerke:'klein'});assert.deepEqual(T.abgangArt(50),{art:'spritzen',staerke:'klein'});
+  assert.deepEqual(T.abgangArt(49.9),{art:'fallen',staerke:null});assert.deepEqual(T.abgangArt(0),{art:'fallen',staerke:null});
+});
