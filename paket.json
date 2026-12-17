@@ -1,5 +1,5 @@
 {
- "version": "c88618065b33",
+ "version": "48f9a3bdf842",
  "grund": [
   "index.html",
   "app.js",
@@ -215,7 +215,7 @@
   "audio/stuecke/arabisch/arabisch-klavier-5-32.mp3",
   "audio/stuecke/arabisch/arabisch-orchester-5-32.mp3",
   "audio/stuecke/arabisch/arabisch-summen-5-32.mp3",
-  "audio/stuecke/chinesisch/chinesisch-floete-pizzicato-1-16.mp3",
+  "audio/stuecke/chinesisch/chinesisch-floete-2-16.mp3",
   "audio/stuecke/chinesisch/chinesisch-klavier-1-16.mp3",
   "audio/stuecke/chinesisch/chinesisch-orchester-1-16.mp3",
   "audio/stuecke/chinesisch/chinesisch-summen-2-16.mp3",
@@ -232,7 +232,7 @@
   "audio/stuecke/rohrfloeten/rohrfloeten-klavier-1-18.mp3",
   "audio/stuecke/rohrfloeten/rohrfloeten-orchester-1-18.mp3",
   "audio/stuecke/rohrfloeten/rohrfloeten-summen-3-18.mp3",
-  "audio/stuecke/spanisch/spanisch-hafen-1-28.mp3",
+  "audio/stuecke/spanisch/spanisch-hafen-5-28.mp3",
   "audio/stuecke/spanisch/spanisch-klavier-1-28.mp3",
   "audio/stuecke/trepak/trepak-drehorgel-1-48.mp3",
   "audio/stuecke/trepak/trepak-klavier-1-48.mp3",
@@ -477,6 +477,8 @@
   "audio/spiel/tamburin/schuettler.mp3",
   "audio/spiel/triangel/gedaempft.mp3",
   "audio/spiel/triangel/offen.mp3",
+  "img/anim/pip-fetzen.webp",
+  "img/anim/plakat-ecke-theater.webp",
   "img/celesta/offen-defekt.jpg",
   "img/celesta/offen-heil.jpg",
   "img/fig/buch.webp",
@@ -604,7 +606,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 39195770,
+  "grund": 39671954,
   "musik": 0
  }
 }

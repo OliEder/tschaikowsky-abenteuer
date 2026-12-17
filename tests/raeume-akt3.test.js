@@ -58,8 +58,8 @@ test("Auftakt von Akt 3: Der Pianist spielt am Klavier den Trepak (Probe), Iwano
 test('Hören-Orte von Akt 3: jeder Tanz an seinem Ort und von einem Menschen gespielt, mit Namen; die Klangwerkstatt hat geliefert, keine Melodie ist mehr vorläufig',()=>{
   const soll={'teestube.spieluhr':['chinesisch','floete'],'kaffeehaus.musiker':['arabisch','klarinette'],'hafen.matrose':['spanisch','hafen'],'markt.drehorgel_trepak':['trepak','drehorgel'],'ballettsaal.korrepetitor':['trepak','klavier']};
   for(const[k,[m,f]]of Object.entries(soll)){const[rid,id]=k.split('.'),o=ort(rid,id);assert.equal(o.art,'hoeren',k);assert.deepEqual([o.melodie,o.fassung],[m,f],k);assert.equal(o.nennt,true,k);assert.equal(o.probe===undefined,k!=='ballettsaal.korrepetitor',k)}
-  for(const[m,f]of[['arabisch','klarinette'],['spanisch','hafen'],['trepak','drehorgel']]){assert.equal(KATALOG.melodien[m].vorlaeufig,undefined,m);assert.equal(KATALOG.melodien[m].gehoertAls,f,m)}
-  assert.equal(KATALOG.melodien.chinesisch.vorlaeufig,true,'bis die Solofassung floete (nur die Flöte) im Projekt liegt');assert.equal(KATALOG.melodien.chinesisch.gehoertAls,undefined)
+  for(const[m,f]of[['chinesisch','floete'],['arabisch','klarinette'],['spanisch','hafen'],['trepak','drehorgel']]){assert.equal(KATALOG.melodien[m].vorlaeufig,undefined,m);assert.equal(KATALOG.melodien[m].gehoertAls,f,m)}
+  assert.equal(KATALOG.melodien.chinesisch.vorlaeufig,undefined);assert.equal(KATALOG.melodien.chinesisch.gehoertAls,'floete')
   assert.equal(KATALOG.melodien.spanisch.ohneBlatt,true,'der Spanische Tanz bekommt kein Blatt');
   assert.deepEqual(ort('markt','drehorgel_trepak').zeige,{wenn:['auftrag3']});assert.deepEqual(ort('markt','drehorgel').zeige,{nicht:['auftrag3']},'die Drehorgel hat eine neue Walze');
 });
@@ -131,7 +131,7 @@ test('Blatt 5 ohne Freigabe von Akt 3: Teestube, Tafel und Pult 5 gibt es nicht;
   const y=endeAkt2();WELT.freigabe(y,AKTE);assert.equal(WELT.sichtbar(y,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),true);
 });
 test('Blatt 5: der Chinesische Tanz hat Noten (sieben Töne, vier Takte in doppelten Notenwerten als 2/2); Stück A fragt mit der Flötenfassung, Stück B ordnet vier Tänze vier Ländern zu; keine Hörfrage mit Takt-Mittippen vorerst',()=>{
-  const m=KATALOG.melodien.chinesisch;assert.equal(m.takt,'2/2');assert.equal(m.noten.length,7,'wie melodie in zeiten.json');assert.equal(m.noten.reduce((a,n)=>a+n[1],0),32);assert.equal(m.vorlaeufig,true,'bis die Solofassung floete geliefert ist');
+  const m=KATALOG.melodien.chinesisch;assert.equal(m.takt,'2/2');assert.equal(m.noten.length,7,'wie melodie in zeiten.json');assert.equal(m.noten.reduce((a,n)=>a+n[1],0),32);assert.equal(m.vorlaeufig,undefined,'die Solofassung floete liegt vor');
   assert.deepEqual(ort('teestube','teekarte').raetsel.klaenge,[{melodie:'chinesisch',fassung:'floete'}]);
   const q=ort('ballettsaal','tafel').raetsel;assert.equal(q.paare.length,4);assert.deepEqual(q.paare.map(p=>p.passt).sort(),q.antworten.map(a=>a.id).sort());
   assert.deepEqual(ort('ballettsaal','tafel').braucht.sort(),['kennt:arabisch','kennt:chinesisch','kennt:spanisch','kennt:trepak'],'nur, was das Kind gehört und benannt bekam');
@@ -141,14 +141,14 @@ test('Blatt 5: der Chinesische Tanz hat Noten (sieben Töne, vier Takte in doppe
 /* ---- Klangdateien der Klangwerkstatt für Akt 3 (Abgabe vom 16.12.2026, auf strang/medien) ---- */
 test('Katalog Akt 3: klang nennt die gelieferten Dateien (Fassung und Takte im Namen), alle liegen im Projekt; Ausschnitt ist die gehörte Fassung, summen die Summen-Fassung; jeder Hören-Ort spielt eine Fassung aus klang',()=>{
   const d=(m,f,t)=>'audio/stuecke/'+m+'/'+m+'-'+f+'-'+t+'.mp3',K=KATALOG.melodien;
-  assert.deepEqual(K.chinesisch.klang,{'floete-pizzicato':d('chinesisch','floete-pizzicato','1-16'),klavier:d('chinesisch','klavier','1-16'),orchester:d('chinesisch','orchester','1-16'),summen:d('chinesisch','summen','2-16')});
+  assert.deepEqual(K.chinesisch.klang,{floete:d('chinesisch','floete','2-16'),klavier:d('chinesisch','klavier','1-16'),orchester:d('chinesisch','orchester','1-16'),summen:d('chinesisch','summen','2-16')});
   assert.deepEqual(K.trepak.klang,{drehorgel:d('trepak','drehorgel','1-48'),klavier:d('trepak','klavier','1-48'),orchester:d('trepak','orchester','1-48'),summen:d('trepak','summen','1-48')});
   assert.deepEqual(K.arabisch.klang,{klavier:d('arabisch','klavier','5-32'),orchester:d('arabisch','orchester','5-32'),summen:d('arabisch','summen','5-32'),klarinette:d('arabisch','klarinette','5-32')});
-  assert.deepEqual(K.spanisch.klang,{hafen:d('spanisch','hafen','1-28'),klavier:d('spanisch','klavier','1-28')});
+  assert.deepEqual(K.spanisch.klang,{hafen:d('spanisch','hafen','5-28'),klavier:d('spanisch','klavier','1-28')});
   for(const m of AKT3_MELODIEN){for(const f of Object.values(K[m].klang))da(f);if(K[m].vorlaeufig)continue;assert.equal('audio/'+K[m].ausschnitt+'.mp3',K[m].klang[K[m].gehoertAls],m);
     if(m!=='spanisch')assert.equal('audio/'+K[m].summen+'.mp3',K[m].klang.summen,m);else assert.equal(K[m].summen,undefined,'kein Summen')}
   for(const[rid,id]of[['kaffeehaus','musiker'],['hafen','matrose'],['markt','drehorgel_trepak'],['ballettsaal','korrepetitor']]){const o=ort(rid,id);assert.ok(K[o.melodie].klang[o.fassung],rid+'.'+id+': '+o.fassung)}
-  assert.equal(ort('teestube','spieluhr').fassung,'floete','die Teestube spielt die Solofassung, die Datei kommt noch (chinesisch ist bis dahin vorläufig)');
+  assert.equal(ort('teestube','spieluhr').fassung,'floete','die Teestube spielt die Solofassung');
   assert.equal(KATALOG.melodien.spanisch.ohneBlatt,true);
 });
 test('Katalog Akt 3: Note i der Melodie gehört zum Eintrag melodie[i] in zeiten.json jeder Klangdatei (mitlaufende Marke, Mittippen); die Töne stimmen mit der Tonhöhe der Fassung überein (bis auf Oktaven)',()=>{

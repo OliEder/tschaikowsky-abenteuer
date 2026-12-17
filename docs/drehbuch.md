@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit e2a7993 vom 2026-12-16
+Stand der Daten: Commit 4cc18b4 vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -2974,7 +2974,7 @@ _Figur, unten in der Mitte im Bild · Kennung `teestube.teedame`_
 
 _Rechts im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `teestube.spieluhr`_
 
-- **Es erklingt** „Chinesischer Tanz“ (floete). Das Kind kann so oft hören, wie es will.
+- **Es erklingt** „Chinesischer Tanz“ (floete, Datei chinesisch-floete-2-16.mp3). Das Kind kann so oft hören, wie es will.
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `TEE-spieluhr-01` **Erzählerin:** Auf dem Tischchen steht ein Flötenspieler aus Holz, den die Teedame aufgezogen hat. Er spielt eine hohe, hüpfende Melodie, nur mit seiner Flöte.
   - `TEE-spieluhr-02` **L:** Das ist der Chinesische Tanz. Im Ballett steht er für den Tee.
@@ -3144,7 +3144,7 @@ _Figur, unten in der Mitte im Bild · Kennung `hafen.hafenarbeiter`_
 
 _Figur, unten rechts im Bild · Kennung `hafen.matrose`_
 
-- **Es erklingt** „Spanischer Tanz“ (hafen, Datei spanisch-hafen-1-28.mp3). Das Kind kann so oft hören, wie es will.
+- **Es erklingt** „Spanischer Tanz“ (hafen, Datei spanisch-hafen-5-28.mp3). Das Kind kann so oft hören, wie es will.
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
   - `HAF-matrose-01` **Erzählerin:** Ein Matrose sitzt auf einem Sack und zupft seine Gitarre, damit ihm warm wird. Dazu klappern Kastagnetten und eine Trompete spielt feurig mit.
   - `HAF-matrose-02` **M:** Das ist der Spanische Tanz! Im Ballett tanzt dazu die Schokolade.
@@ -3771,7 +3771,8 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 
 - Im Notizbuch zuerst als „Eine Melodie aus der Teestube“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/2.
 - **Noten:** b″ (Halbe) · a″ (Viertel) · g″ (Viertel) · f″ (Ganze) · g″ (Halbe) · f″ (Ganze) · b′ (Halbe)  `bb5:4 a5:2 g5:2 f5:8 g5:4 f5:8 bb4:4`
-- _**Klänge:** floete-pizzicato (chinesisch-floete-pizzicato-1-16.mp3), Klavierfassung (chinesisch-klavier-1-16.mp3), Orchesterfassung (chinesisch-orchester-1-16.mp3), gesummte Fassung (chinesisch-summen-2-16.mp3)_
+- _**Klänge:** floete (chinesisch-floete-2-16.mp3), Klavierfassung (chinesisch-klavier-1-16.mp3), Orchesterfassung (chinesisch-orchester-1-16.mp3), gesummte Fassung (chinesisch-summen-2-16.mp3)_
+- _Das Kind hört sie als floete (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Spieluhr (Teestube)](#ort-teestube-spieluhr). Den Namen erfährt das Kind: [Spieluhr (Teestube)](#ort-teestube-spieluhr).
 - _Ähnlich klingt: Tanz der Rohrflöten._
 
@@ -3790,7 +3791,7 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 
 - Im Notizbuch zuerst als „Eine Melodie vom Hafen“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/4.
 - **Noten:** f″ (Ganze) · es″ (Achtel) · d″ (Achtel) · cis″ (Achtel) · d″ (Achtel) · es″ (Viertel) · g″ (punktierte Viertel) · es″ (Achtel) · b′ (Viertel) · g′ (Achtel) · g′ (Achtel) · g′ (Achtel) · b′ (Achtel)  `f5:8 eb5:1 d5:1 c#5:1 d5:1 eb5:2 g5:3 eb5:1 bb4:2 g4:1 g4:1 g4:1 bb4:1`
-- _**Klänge:** hafen (spanisch-hafen-1-28.mp3), Klavierfassung (spanisch-klavier-1-28.mp3)_
+- _**Klänge:** hafen (spanisch-hafen-5-28.mp3), Klavierfassung (spanisch-klavier-1-28.mp3)_
 - _Das Kind hört sie als hafen (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Matrose (Hafen)](#ort-hafen-matrose). Den Namen erfährt das Kind: [Matrose (Hafen)](#ort-hafen-matrose).
 - _Ohne Notenblatt: Diese Melodie gehört zu keinem Blatt; sie erklingt nur, wenn jemand sie vorspielt, und ist nicht zu summen._
@@ -4500,8 +4501,6 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
   - `"zurueck"`
 - **Unbekanntes Feld** `KATALOG.aufgaben`
   - `{"muster":{"finden":"Finde die Stücke {gen}.","zusammen":"Setze {akk} zusammen.","zeigen":"Zeig {akk} Tschaikowski.","benennen":"Leg {akk} auf das Notenpult und finde heraus, wie das Stück heißt."},"gewichte":{"haupt":0.7,"nussknacker":0.1,"instrumente":0.1,"stuecke":0.1},"haupt":[{"id":"auftrag1","akt":1,"ende":true,"text":"Hilf Tschaikowski, seine verschwundenen Notenblätter wiederzufinden.","bekannt":["blatt_geklaut"],"erledigt":["akt1_ende"]},{"blatt":"b1","akt":1,"ordnung":"erste","bekannt":["blatt_geklaut"]},{"id":"schloss","akt":1,"text":"Finde heraus, welche Zahl das Schloss der Schublade öffnet.","bekannt":["gelernt:jahr1892"],"erledigt":["geklaert:jahr1892"]},{"blatt":"b2","akt":1,"ordnung":"zweite","bekannt":["blatt2_suche"]},{"id":"auftrag2","akt":2,"ende":true,"text":"Hilf dem Dirigenten: Für die Proben braucht er die übrigen Notenblätter.","bekannt":["auftrag2"],"erledigt":["akt2_ende"]},{"blatt":"b3","akt":2,"ordnung":"dritte","bekannt":["auftrag2"]},{"id":"kulissen","akt":2,"text":"Hilf dem Bühnenbauer, die Kulissen wieder aufzustellen.","bekannt":["gelernt:handlung2"],"erledigt":["buehnenbild_steht"]},{"blatt":"b4","akt":2,"ordnung":"vierte","bekannt":["blatt3_bena …`
-- **Unbekanntes Feld** `KATALOG.melodien.chinesisch.vorlaeufig`
-  - `true`
 - **Unbekanntes Feld** `GEGENSTAENDE.triangel.instrument`
   - `"triangel"`
 - **Unbekanntes Feld** `GEGENSTAENDE.tamburin.instrument`
@@ -4667,7 +4666,6 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
 - Unbekanntes Sprecherkürzel „C“ in RAEUME.instrumentenbauer.orte\[1\].knoten.arbeit.lines\[0\]
 - Unbekanntes Sprecherkürzel „C“ in RAEUME.instrumentenbauer.orte\[1\].knoten.arbeit.lines\[1\]
 - Unbekanntes Feld: KATALOG.aufgaben
-- Unbekanntes Feld: KATALOG.melodien.chinesisch.vorlaeufig
 - Unbekanntes Feld: GEGENSTAENDE.triangel.instrument
 - Unbekanntes Feld: GEGENSTAENDE.tamburin.instrument
 - Unbekanntes Feld: GEGENSTAENDE.kleinetrommel.instrument
@@ -4712,8 +4710,8 @@ _Diese Zeilen stehen in den Daten an einer Stelle, die das Drehbuch noch nicht k
 | Gegenstände | 29 |
 | Versteckte Nussknacker | 20 |
 | Merkzeichen | 148 |
-| Warnungen | 150 |
+| Warnungen | 149 |
 
-Stand der Daten: Commit e2a7993 vom 2026-12-16
+Stand der Daten: Commit 4cc18b4 vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
