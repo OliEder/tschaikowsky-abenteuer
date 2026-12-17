@@ -825,3 +825,56 @@ test('Tafel „Ende“: mit Bild ein <image> ohne Text, in jedem Format im Rahme
   const q=tafelBildLage(1440,900),hoch=tafelBildLage(390,844);
   assert.ok(q.w/1440>.4&&q.w/1440<=.52,'Querformat etwa die halbe Breite: '+q.w/1440);assert.ok(hoch.w/390>.7&&hoch.w/390<=.8,'Hochformat etwa drei Viertel: '+hoch.w/390);
 });
+
+/* ---------- Bilder der Gegenstände, Raster der Tasche, Seiten des Notizbuchs ---------- */
+const{gegenstandBild,taschenRaster,seitenAufteilen}=require('../ansicht.js');
+const{GEGENSTAENDE:GG,KATALOG:KK}=require('../raeume.js');
+
+test('gegenstandBild: Instrument zeigt das Bild aus dem Katalog, Name als Alternativtext',()=>{
+  const b=gegenstandBild(GG,KK,'kleinetrommel');
+  assert.equal(b.src,KK.instrumente.kleinetrommel.bild);assert.equal(b.alt,'Kleine Trommel');
+  assert.match(b.src,/kleine-trommel\.webp$/);
+});
+
+test('gegenstandBild: jedes Instrument-Bild des Katalogs, auf das ein Gegenstand zeigt, gibt es als Datei',()=>{
+  const fs=require('node:fs'),path=require('node:path');let n=0;
+  for(const[id,g]of Object.entries(GG))if(g.instrument){const b=gegenstandBild(GG,KK,id);assert.ok(b,id+' ohne Bild');assert.ok(fs.existsSync(path.join(__dirname,'..',b.src)),b.src);n++}
+  assert.ok(n>=6);
+});
+
+test('gegenstandBild: eigenes Feld bild gilt vor dem Instrument; ohne Bild null',()=>{
+  const G={a:{name:'A',instrument:'x',bild:'img/a.webp'},b:{name:'B',e:'📄'},c:{name:'C',instrument:'fehlt'}};
+  const K={instrumente:{x:{bild:'img/x.webp'}}};
+  assert.equal(gegenstandBild(G,K,'a').src,'img/a.webp');
+  assert.equal(gegenstandBild(G,K,'b'),null);
+  assert.equal(gegenstandBild(G,K,'c'),null);
+  assert.equal(gegenstandBild(G,K,'unbekannt'),null);
+  assert.equal(gegenstandBild(G,K,'__proto__'),null);
+});
+
+test('taschenRaster: wenige Gegenstände liegen groß, ohne zu rollen',()=>{
+  const r=taschenRaster(3,1000,500);assert.deepEqual([r.spalten,r.zeilen,r.zelle,r.scrollt],[3,1,150,false]);
+});
+
+test('taschenRaster: zehn Gegenstände füllen die Fläche, Zellen bleiben bei mindestens 92',()=>{
+  const r=taschenRaster(10,1000,420);assert.ok(r.spalten*r.zeilen>=10);assert.ok(r.zelle>=92);assert.equal(r.scrollt,false);
+});
+
+test('taschenRaster: sehr viele Gegenstände auf kleiner Fläche rollen statt zu schrumpfen',()=>{
+  const r=taschenRaster(30,330,190);assert.equal(r.scrollt,true);assert.ok(r.zelle>=92);assert.equal(r.spalten,3);assert.equal(r.zeilen,10);
+});
+
+test('taschenRaster: leer und ungültige Fläche',()=>{
+  assert.equal(taschenRaster(0,500,500).zeilen,0);assert.equal(taschenRaster(5,0,500).zeilen,0);
+});
+
+test('seitenAufteilen: füllt Seiten bis passt „nein“ sagt, die erste Seite wird gemeldet',()=>{
+  const erste=[];
+  const s=seitenAufteilen([1,2,3,4,5],(t,e)=>{erste.push(e);return t.length<=2});
+  assert.deepEqual(s,[[1,2],[3,4],[5]]);assert.equal(erste[0],true);assert.equal(erste[erste.length-1],false);
+});
+
+test('seitenAufteilen: ein zu großer Eintrag bekommt eine eigene Seite, leer ergibt eine leere Seite',()=>{
+  assert.deepEqual(seitenAufteilen([1,2],()=>false),[[1],[2]]);
+  assert.deepEqual(seitenAufteilen([],()=>true),[[]]);
+});

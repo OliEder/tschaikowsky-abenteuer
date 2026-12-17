@@ -87,20 +87,9 @@
 .nbbtn.puls{box-shadow:0 0 0 6px #f2c14e88;outline:3px solid var(--gold)}
 @media (prefers-reduced-motion:no-preference){.nbbtn.puls{animation:nbpuls .8s ease-in-out infinite alternate}@keyframes nbpuls{to{transform:scale(1.12)}}}
 /* Notizbuch */
-.ov2.notizbuch .mbox{max-width:760px}
 .notizbuch .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .notizbuch .kopf .q{margin:0}
 .notizbuch .btn.sm{margin:0;min-height:44px}
-.notizbuch .reiter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.notizbuch .nbinhalt{max-height:min(60vh,calc(100vh - 190px));max-height:min(60dvh,calc(100dvh - 190px));overflow:auto;margin:8px 0 0;position:relative;
-  /* Verlaufsschatten oben und unten zeigen, dass es weitergeht (verschwinden am Rand), dazu eine immer sichtbare Rollleiste */
-  background:linear-gradient(var(--card) 30%,#0000) 0 0/100% 28px no-repeat local,linear-gradient(#0000,var(--card) 70%) 0 100%/100% 28px no-repeat local,
-    radial-gradient(farthest-side at 50% 0,#0008,#0000) 0 0/100% 10px no-repeat scroll,radial-gradient(farthest-side at 50% 100%,#0008,#0000) 0 100%/100% 10px no-repeat scroll;
-  scrollbar-color:var(--gold) #0004;scrollbar-width:auto}
-.notizbuch .nbinhalt::-webkit-scrollbar{width:12px}
-.notizbuch .nbinhalt::-webkit-scrollbar-track{background:#0004;border-radius:6px}
-.notizbuch .nbinhalt::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px;border:2px solid #0004}
-.notizbuch .nbinhalt:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .notizbuch .mel{border-bottom:1px solid #fff3;padding:8px 0}
 .notizbuch .mel .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
 .notizbuch .mel .row2{justify-content:flex-start}
@@ -124,16 +113,6 @@
 .welt #p.gesp .btn.sm{margin:4px 0 0;min-height:44px}
 /* Niedriges Querformat: Notizbuch und Antworten sparen Platz */
 @media (max-height:480px){
-  .ov2.notizbuch{padding:6px}
-  .ov2.notizbuch .mbox{padding:6px 10px}
-  /* Kopf und Reiter in einer Zeile, der Titel entfällt (das Fenster heißt „Notizbuch“): mehr Platz für den Inhalt */
-  /* „Schließen“ steht links vor den Reitern, wie im DOM (so stimmt die Tab-Reihenfolge mit dem Bild überein) und liegt nicht unter dem Notizbuch-Knopf der Karte (#knb) */
-  .notizbuch .mbox{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center}
-  .notizbuch .kopf{display:contents}
-  .notizbuch .kopf .q{display:none}
-  .notizbuch #nbzu{grid-column:1;grid-row:1}
-  .notizbuch .reiter{margin:0;grid-column:2;grid-row:1;flex-wrap:nowrap}
-  .notizbuch .nbinhalt{grid-column:1/-1;grid-row:2;max-height:calc(100vh - 102px);max-height:calc(100dvh - 102px);margin-top:6px}
   .notizbuch .mel{padding:4px 0}
   .welt .antw{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .welt .antw{margin:0}
@@ -406,59 +385,7 @@
 .noten.weiterhin .weiter{opacity:1}
 .welt .notenzeile{position:absolute;left:50%;top:66px;transform:translateX(-50%);z-index:4;width:min(380px,70%);background:#fffdf5;border:2px solid var(--gold);border-radius:10px;padding:2px 6px;pointer-events:none;box-shadow:0 4px 12px #0006}
 .welt .notenzeile svg.noten{width:100%;height:auto;display:block}
-/* Notizbuch als Buch (A19): Einband, Papier, Lesezeichen, Seiten zum Umblättern. Handschrift nur mit Systemschriften (keine fremden Anfragen). */
-.ov2.notizbuch .mbox.buch{--papier:#fbf6e6;--tinte:#2d2a4a;--hand:"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;background:#6b2c1f;border:3px solid #3f190f;border-radius:14px;box-shadow:0 10px 30px #000a,inset 0 0 0 3px #a0523a;padding:10px 12px;color:var(--tinte);display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
-.ov2.notizbuch .buch .kopf .q{color:#f6e7c1;font-family:var(--hand)}
-.ov2.notizbuch .buch .lesezeichen{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}
-.ov2.notizbuch .buch .lesezeichen .lz{border-radius:8px 8px 2px 2px;min-height:44px;padding:4px 10px;background:#d9b44a;color:#2d2a4a;border:none}
-.ov2.notizbuch .buch .lesezeichen .lz.alt{background:#8a3a28;color:#f6e7c1}
-.ov2.notizbuch .buch .seiten{display:grid;grid-template-columns:1fr;gap:0;flex:1 1 auto;min-height:0;overflow:auto;background:var(--papier);border-radius:6px;box-shadow:inset 0 0 14px #c9b98a}
-.ov2.notizbuch .buch .seiten.doppel{grid-template-columns:1fr 1fr}
-.ov2.notizbuch .buch .seite{box-sizing:border-box;padding:10px 14px;background:repeating-linear-gradient(transparent 0 27px,#c8d6ef 27px 28px);min-width:0}
-.ov2.notizbuch .buch .seiten.doppel .seite+.seite{border-left:2px solid #d8c9a0;box-shadow:inset 8px 0 10px -8px #a8956a}
-.ov2.notizbuch .buch .abschnitt{font-family:var(--hand);font-size:22px;margin:0 0 6px;color:#7a2a1a}
-.ov2.notizbuch .buch .mel b,.ov2.notizbuch .buch .ins b{font-family:var(--hand);font-size:18px}
-.ov2.notizbuch .buch .ins{display:flex;align-items:center;gap:10px;margin:6px 0}
-.ov2.notizbuch .buch .ins img{width:56px;height:56px;object-fit:contain}
-.ov2.notizbuch .buch .sammlung{font-size:13px;opacity:.75;margin:0 0 4px}
-.ov2.notizbuch .buch .nzahl img{width:18px;height:18px;vertical-align:middle}
-.ov2.notizbuch .buch .blaettern{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 0;color:#f6e7c1}
-.ov2.notizbuch .buch .blaettern .btn{min-width:56px;min-height:44px}
-.ov2.notizbuch .buch .blaettern .btn[disabled]{opacity:.4}
-@media (prefers-reduced-motion:no-preference){
-  .ov2.notizbuch .buch .seiten.vor{animation:blaettern-vor .28s ease-out}
-  .ov2.notizbuch .buch .seiten.zurueck{animation:blaettern-zurueck .28s ease-out}
-  @keyframes blaettern-vor{from{opacity:.3;transform:translateX(18px)}}
-  @keyframes blaettern-zurueck{from{opacity:.3;transform:translateX(-18px)}}
-}
-/* niedriges Querformat: Schließen links vor den Lesezeichen in einer Zeile (wie bisher), die Namen der Lesezeichen nur für Vorlesegeräte, Blättern unten */
-@media (max-height:480px){
-  .ov2.notizbuch .mbox.buch{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:8px;align-items:center;max-height:calc(100dvh - 12px)}
-  .ov2.notizbuch .buch .lesezeichen{margin:0;flex-wrap:nowrap}
-  .ov2.notizbuch .buch .lesezeichen .lz{padding:2px 10px;min-width:44px}
-  .ov2.notizbuch .buch .lzname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .ov2.notizbuch .buch .seiten{grid-column:1/-1;grid-row:2;max-height:none;height:100%;margin-top:4px;align-self:stretch}
-  .ov2.notizbuch .buch .blaettern{grid-column:1/-1;grid-row:3;margin:2px 0 0}
-  .ov2.notizbuch .buch .abschnitt{font-size:18px;margin:0 0 2px}
-  .ov2.notizbuch .buch .seite{padding:6px 10px;font-size:14px;line-height:1.3}
-  .ov2.notizbuch .buch .gel li{margin:2px 0}
-  .ov2.notizbuch .buch .sammlung{margin:0}
-  .ov2.notizbuch .buch svg.noten{height:62px;margin:2px 0}
-  .ov2.notizbuch .buch .mel{padding:2px 0}
-  .ov2.notizbuch .buch .mel b{font-size:15px}
-  .ov2.notizbuch .buch .mel .row2{gap:4px;flex-wrap:nowrap}
-  .ov2.notizbuch .buch .mel .row2 .btn{font-size:13px;padding:2px 8px;white-space:nowrap}
-}
-/* ein Eintrag, der allein größer ist als eine Seite, bleibt auf seiner Seite erreichbar (rollt in der Seite) */
-.ov2.notizbuch .buch .seite{overflow:auto}
-@media (max-width:520px){.ov2.notizbuch .buch .lzname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ov2.notizbuch .buch .lesezeichen .lz{min-width:44px;padding:2px 8px}}
-.ov2.notizbuch .buch .seiten{max-height:none}
-/* feste Höhe des Buchs: die Seiten werden nach diesem Maß gelegt (ansicht.js), der Inhalt ändert die Größe nicht */
-.ov2.notizbuch .mbox.buch{height:min(640px,calc(100dvh - 24px));box-sizing:border-box}
-@media (max-height:480px){.ov2.notizbuch .mbox.buch{height:calc(100dvh - 12px)}}
-.ov2.notizbuch .buch .seiten{position:relative}
 .notizbuch .platzhalter{visibility:hidden} /* hält den Platz für „Summen“, bis feststeht, ob die Datei da ist (Seiten nach Maß) */
-@media (max-width:360px){.ov2.notizbuch .buch .seite{font-size:15px;line-height:1.3;padding:8px 10px}.ov2.notizbuch .buch .gel{padding-left:16px}.ov2.notizbuch .buch .gel li{margin:3px 0}}
 /* A19 Kleinigkeiten: Weiter mit Wort, Zusammensetzen als Hauptknopf, Fassung im Kopf, Gesprächsfeld im Hochformat direkt unter der Szene */
 .play.welt #nx::after{content:" Weiter";font-size:.8em;font-weight:700}
 .ov2.ansicht .haupt{font-size:20px;padding:10px 18px;min-height:52px;box-shadow:0 0 0 4px #f2c14e66}
@@ -476,16 +403,6 @@
 .welt #inv .slot.hand.voll{border-style:solid;border-color:var(--gold);box-shadow:0 0 0 3px #f2c14e55}
 .welt #inv .slot.tasche.neu{outline:3px solid var(--gold)}
 @media (prefers-reduced-motion:no-preference){.welt #inv .slot.tasche.neu{animation:wackeln .18s ease-in-out 4 alternate}@keyframes wackeln{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}}
-.ov2.tasche .mbox{max-width:760px}
-.ov2.tasche .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ov2.tasche .taschen{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
-.ov2.tasche .ding{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:110px;min-height:110px;padding:8px;border-radius:12px;border:2px solid #4a5fae;background:#1b2a63;color:var(--ink);font-size:15px}
-.ov2.tasche .ding.inhand{border-color:var(--gold)}
-.ov2.tasche .ding{max-width:150px}.ov2.tasche .dname{overflow-wrap:anywhere;hyphens:auto;line-height:1.15}
-.ov2.tasche .ding img{width:64px;height:64px;object-fit:contain}
-.ov2.tasche .dzeichen{font-size:52px;line-height:1}
-.ov2.tasche .dhand{position:absolute;right:6px;top:4px}
-@media (max-height:480px){.ov2.tasche .ding{min-width:88px;min-height:88px;max-width:104px;padding:4px;font-size:13px}.ov2.tasche .dzeichen{font-size:34px}.ov2.tasche .taschen{gap:6px;margin-top:6px}.ov2.tasche .mbox{padding:8px 10px}}
 .welt #handding{filter:drop-shadow(0 0 .4px #000)}
 .welt #fx .flug{pointer-events:none}
 .ov2.notizbuch .buch .wo{font-size:13px;margin:2px 0 0}
@@ -814,3 +731,123 @@
 /* Schlussbild: ruhiger als das Fenster am Ende eines Akts */
 .ov2.aktende.schluss{background:radial-gradient(ellipse at 50% 30%,#2a3566 0%,#0f1730 80%);animation:etein 1.2s ease-out both}
 @media (prefers-reduced-motion:reduce){.ov2.spielende,.ov2.aktende.schluss,.ov2.spielende .etweiter{animation:none}}
+
+/* ---------- Leiste: Tasche und Notizbuch mit ihren Bildern ---------- */
+.welt #inv .slot.tasche{padding:2px 4px;min-width:56px;min-height:52px}
+.welt #inv .slot.tasche>img{display:block;height:40px;width:auto;max-width:48px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
+.welt #inv .slot.tasche:focus-visible,.welt .nbbtn:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px #000}
+.nbbtn>img{display:block;height:40px;width:auto;margin:0 auto;filter:drop-shadow(0 1px 1px #0008)}
+.welt #inv .slot.hand .hz{width:36px;height:36px;object-fit:contain;display:block}
+.welt #inv .slot.hand.voll:has(img.hz){background:radial-gradient(circle at 35% 30%,#fbf1d0,#e3cf9a)}
+.welt #inv .slot.hand .muenze.hz{font-size:22px}
+/* Münze: das Zeichen eines Gegenstands ohne Bild auf einem Papierschild (Stil von Tasche und Notizbuch) */
+.muenze{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbf1d0,#e3cf9a);border:.07em solid #8a5a2b;box-shadow:0 .08em .16em #0009,inset 0 0 0 .05em #fff8;font-size:30px;line-height:1;box-sizing:border-box}
+.muenze-svg{fill:#efe0b0;stroke:#8a5a2b;stroke-width:.3}
+.welt #handbild{filter:drop-shadow(0 0 .3px #000)}
+.gbild{object-fit:contain}
+.ov2.ansicht .gbild.gz{display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:32dvh;min-height:96px;filter:drop-shadow(0 6px 5px #0008)}
+.ov2.ansicht .anzeichen.muenze{width:1.6em;height:1.6em;margin:0 auto;font-size:84px}
+@media (max-height:480px){.ov2.ansicht .gbild.gz{max-height:34dvh;min-height:72px}.ov2.ansicht .anzeichen.muenze{font-size:56px}}
+
+/* ---------- Tasche (Fenster) ---------- */
+.ov2.tasche .mbox.tbox{max-width:1000px;background:none;padding:0;border-radius:0}
+.ov2.tasche .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.ov2.tasche .kopf .q{margin:0;display:flex;align-items:center;gap:8px;color:#f6e7c1;font-family:"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive}
+.ov2.tasche .tkopf{height:44px;width:auto;display:block}
+.stempel{margin:0;min-height:44px;background:#f0e2b8;color:#7a1f14;border:2px solid #8a5a2b;border-radius:6px;font-weight:700;box-shadow:0 2px 0 #5a3a1b}
+.stempel:focus-visible,.ov2.tasche .ding:focus-visible,.ov2.notizbuch .buch .btn:focus-visible,.ov2.notizbuch .buch #nbp:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px #000}
+.ov2.tasche .taschenbild{position:relative;margin:0 auto;aspect-ratio:1280/888;width:min(100%,calc((100dvh - 96px)*1.4414));background:url(img/ui/tasche-innen.jpg) center/100% 100% no-repeat;border-radius:14px;box-shadow:0 10px 30px #000a}
+/* die grüne Fläche im Bild: x 60 bis 1190, y 150 bis 810 (von 1280 mal 888), die Schnalle reicht bis y 215 */
+.ov2.tasche .taschen{position:absolute;left:6.2%;right:8%;top:19%;bottom:10%;display:flex;overflow:auto;scrollbar-color:#e3cf9a #0004;overscroll-behavior:contain}
+.ov2.tasche .traster{margin:auto;display:grid;grid-template-columns:repeat(var(--sp,3),var(--zelle,110px));grid-auto-rows:var(--zelle,110px);gap:4px;justify-content:center}
+.ov2.tasche .leertasche{margin:auto;color:#fdf6dc;font-size:20px;text-shadow:0 1px 3px #000}
+.ov2.tasche .ding{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:44px;min-height:44px;padding:4px 2px;border:2px solid transparent;border-radius:12px;background:none;color:#fdf6dc;font-size:14px;overflow:hidden}
+.ov2.tasche .ding .dz{flex:1 1 0;min-height:0;max-width:78%;width:auto;filter:drop-shadow(0 5px 3px #0009)}
+.ov2.tasche .ding .muenze.dz{flex:none;font-size:clamp(22px,calc(var(--zelle,110px)*.3),44px)}
+.ov2.tasche .ding .gbild.dz{height:100%}
+.ov2.tasche .dname{display:block;max-width:100%;line-height:1.12;text-align:center;overflow-wrap:anywhere;hyphens:auto;text-shadow:0 1px 2px #000,0 0 4px #000;font-weight:700;max-height:3.4em;overflow:hidden}
+.ov2.tasche .ding.inhand{border-color:var(--gold);background:#f2c14e26}
+.ov2.tasche .ding:hover,.ov2.tasche .ding:focus-visible{background:#ffffff1f}
+.ov2.tasche .dhand{position:absolute;right:4px;top:2px;text-shadow:0 1px 2px #000}
+/* Telefon hochkant: das Bild ist höher als breit (die Seiten der Tasche werden beschnitten), wichtig ist die grüne Fläche */
+@media (orientation:portrait) and (max-width:700px){
+  .ov2.tasche .taschenbild{width:100%;aspect-ratio:auto;height:min(calc(100dvh - 96px),680px);background-size:auto 100%}
+  .ov2.tasche .taschen{left:3%;right:3%;top:23%;bottom:9%}
+}
+/* niedriges Querformat: Schließen und Titel in einer Zeile über dem Bild; das Bild füllt die Breite, oben und unten wird beschnitten */
+@media (max-height:480px){
+  .ov2.tasche{padding:6px}
+  .ov2.tasche .tkopf{height:34px}.ov2.tasche .kopf{margin:0 0 4px}
+  .ov2.tasche .taschenbild{width:100%;aspect-ratio:auto;height:calc(100dvh - 66px);background-size:cover}
+  .ov2.tasche .taschen{left:5%;right:5%;top:8%;bottom:4%}
+  .ov2.tasche .ding{font-size:13px}
+}
+
+/* ---------- Notizbuch (aufgeschlagenes Buch) ----------
+   Das Bild notizbuch-offen.jpg (1280 mal 674): linke Seite x 60 bis 620, rechte x 660 bis 1220, Falz bei x 640, Papier y 35 bis 640. Handschrift nur mit
+   Systemschriften (keine fremden Anfragen), dunkle Tinte auf dem Papier. */
+.ov2.notizbuch .mbox.buch{--tinte:#2b2118;--hand:"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;max-width:1100px;background:none;border:0;box-shadow:none;border-radius:0;padding:0;display:flex;flex-direction:column;align-items:stretch}
+.ov2.notizbuch .buch .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.notizbuch .buch .kopf .q{margin:0;color:#f6e7c1;font-family:var(--hand);font-size:26px}
+.ov2.notizbuch .buch .lesezeichen{display:flex;flex-wrap:wrap;gap:4px;margin:6px 6px 0;align-items:flex-end}
+.ov2.notizbuch .buch .lesezeichen .lz{margin:0;min-height:44px;padding:4px 12px;border:2px solid #4a1810;border-bottom:0;border-radius:10px 10px 0 0;background:#a8382c;color:#f6e7c1;font-family:var(--hand);font-size:16px;font-weight:700;box-shadow:inset 0 -6px 8px #0004}
+.ov2.notizbuch .buch .lesezeichen .lz:not(.alt){background:#f0e2b8;color:#7a1f14;min-height:50px;box-shadow:none}
+.ov2.notizbuch .buch .buchbild{position:relative;margin:0 auto;aspect-ratio:1280/674;width:min(100%,calc((100dvh - 200px)*1.899));background:url(img/ui/notizbuch-offen.jpg) center/100% 100% no-repeat;border-radius:8px;box-shadow:0 10px 30px #000a}
+.ov2.notizbuch .buch .seiten{position:absolute;left:4.7%;right:4.7%;top:5.4%;bottom:5.4%;display:grid;grid-template-columns:1fr;overflow:hidden;color:var(--tinte);background:none;margin:0;max-height:none}
+.ov2.notizbuch .buch .seiten.doppel{grid-template-columns:1fr 1fr}
+.ov2.notizbuch .buch .seite{box-sizing:border-box;min-width:0;padding:10px 6.5% 8px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8a5a2b #0000;font-size:17px;line-height:1.35}
+.ov2.notizbuch .buch .abschnitt{font-family:var(--hand);font-size:24px;margin:0 0 6px;color:#7a1f14}
+.ov2.notizbuch .buch .mel{border-bottom:1px solid #8a5a2b55}
+.ov2.notizbuch .buch .mel b,.ov2.notizbuch .buch .ins b{font-family:var(--hand);font-size:19px}
+.ov2.notizbuch .buch .ins{display:flex;align-items:center;gap:10px;margin:6px 0}
+.ov2.notizbuch .buch .ins img{width:56px;height:56px;object-fit:contain;filter:drop-shadow(0 2px 2px #0006)}
+.ov2.notizbuch .buch .sammlung{font-size:14px;margin:0 0 4px;border-bottom:1px solid #8a5a2b55}
+.ov2.notizbuch .buch .nzahl img{width:18px;height:18px;vertical-align:middle}
+.ov2.notizbuch .buch svg.noten{background:#fffdf3;border:1px solid #b9a67a;border-radius:4px}
+.ov2.notizbuch .buch .seite .btn{margin:0;background:#e6d3a0;color:#2b2118;border:2px solid #7a5a2a;border-radius:6px;font-family:inherit;font-weight:700}
+.ov2.notizbuch .buch .marke{background:#8a3a28;color:#fdf3d8}
+.ov2.notizbuch .buch .marke.tipp{background:#e0b440;color:#2b2118}
+.ov2.notizbuch .buch .wo{font-size:14px;margin:2px 0 0}
+.ov2.notizbuch .buch .note{color:#4a3a2a;opacity:1}
+.ov2.notizbuch .buch .blaettern{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 0;color:#f6e7c1;font-family:var(--hand);font-size:18px}
+.ov2.notizbuch .buch .blaettern .btn{min-width:56px;min-height:44px;margin:0;background:#f0e2b8;color:#7a1f14;border:2px solid #8a5a2b;border-radius:6px;font-weight:700}
+.ov2.notizbuch .buch .blaettern .btn[disabled]{opacity:.4}
+.ov2.notizbuch .buch .lzname{white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  .ov2.notizbuch .buch .seiten.vor{animation:blaettern-vor .28s ease-out}
+  .ov2.notizbuch .buch .seiten.zurueck{animation:blaettern-zurueck .28s ease-out}
+  @keyframes blaettern-vor{from{opacity:.3;transform:translateX(18px)}}
+  @keyframes blaettern-zurueck{from{opacity:.3;transform:translateX(-18px)}}
+}
+/* hochkant (eine Seite): die rechte Hälfte des Bilds als Papier, in die Höhe gezogen; die Namen der Lesezeichen entfallen auf schmalen Schirmen (nur für Vorlesegeräte) */
+.ov2.notizbuch .buch .buchbild.einzeln{aspect-ratio:auto;width:100%;max-width:520px;height:min(calc(100dvh - 170px),640px);background-size:200% 100%;background-position:100% 0}
+.ov2.notizbuch .buch .einzeln .seiten{left:3%;right:9%;top:5%;bottom:5%}
+.ov2.notizbuch .buch .einzeln .seite{padding:10px 14px 8px}
+@media (max-width:520px){
+  .ov2.notizbuch .buch .lzname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ov2.notizbuch .buch .lesezeichen .lz{min-width:44px;padding:2px 8px}
+  .ov2.notizbuch .buch .lesezeichen{flex-wrap:nowrap}
+}
+/* niedriges Fenster (bis 620 px hoch, auch Telefon quer): Schließen, Lesezeichen und Blättern in einer Zeile über dem Buch, das Buch füllt den Rest */
+@media (max-height:620px){
+  .ov2.notizbuch{padding:6px}
+  .ov2.notizbuch .mbox.buch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);column-gap:8px;align-items:end}
+  .ov2.notizbuch .buch .kopf{display:contents}
+  .ov2.notizbuch .buch .kopf .q{display:none}
+  .ov2.notizbuch .buch #nbzu{grid-column:1;grid-row:1}
+  .ov2.notizbuch .buch .lesezeichen{grid-column:2;grid-row:1;margin:0;flex-wrap:nowrap;overflow:hidden}
+  .ov2.notizbuch .buch .lesezeichen .lz{padding:2px 10px;min-width:44px}
+  .ov2.notizbuch .buch .lzname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ov2.notizbuch .buch .buchbild{grid-column:1/-1;grid-row:2;aspect-ratio:auto;height:calc(100dvh - 68px);width:min(100%,calc((100dvh - 68px)*2.3));margin-top:2px;justify-self:center} /* das Bild darf hier bis um ein Fünftel breiter gezogen werden */
+  .ov2.notizbuch .buch .blaettern{grid-column:3;grid-row:1;margin:0;gap:6px;font-size:15px;align-self:end}
+  .ov2.notizbuch .buch .seite{padding:6px 4.5% 4px;font-size:14px;line-height:1.28}
+  .ov2.notizbuch .buch .abschnitt{font-size:16px;margin:0 0 1px;line-height:1.1}
+  .ov2.notizbuch .buch .sammlung{font-size:13px;margin:0;padding:0 0 1px;line-height:1.15}
+  .ov2.notizbuch .buch .nzahl img{width:14px;height:14px}
+  .ov2.notizbuch .buch .gel li{margin:2px 0}
+  .ov2.notizbuch .buch svg.noten{height:62px;margin:2px 0}
+  .ov2.notizbuch .buch .mel{padding:2px 0}
+  .ov2.notizbuch .buch .mel b{font-size:15px}
+  .ov2.notizbuch .buch .mel .row2{gap:4px;flex-wrap:wrap}
+  .ov2.notizbuch .buch .mel .row2 .btn{font-size:13px;padding:2px 8px;min-height:44px}
+}
