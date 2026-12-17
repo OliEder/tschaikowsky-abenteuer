@@ -204,8 +204,8 @@ test('Ende von Akt 2: Hafen und Instrumentenbauer erscheinen auf der Karte, gesp
   assert.equal(WELT.reise(z,RAEUME,KARTE,'hafen').gesperrt,true);
   for(const id of['hafen','instrumentenbauer'])assert.ok(WELT.karteWeg(KARTE,'markt',id),id+' ohne Weg');
 });
-test('Die Akte: Ziel je Akt, Akt 1 und Akt 2 sind freigegeben (Akt 2 seit Version 0.17.0-alpha, Entscheidung des Auftraggebers vom 16.12.2026), Akt 3 noch nicht',()=>{
-  assert.deepEqual(AKTE.map(a=>[a.akt,a.freigegeben]),[[1,true],[2,true],[3,false],[4,false]]);
+test('Die Akte: Ziel je Akt, Akt 1 und Akt 2 sind freigegeben (Akt 2 seit Version 0.17.0-alpha, Entscheidung des Auftraggebers vom 16.12.2026), Akt 3 seit 0.20.0-alpha, Akt 4 noch nicht',()=>{
+  assert.deepEqual(AKTE.map(a=>[a.akt,a.freigegeben]),[[1,true],[2,true],[3,true],[4,false]]);
   assert.equal(AKTE[0].ziel,ZIEL_AKT1);assert.equal(AKTE[1].ziel,ZIEL);assert.equal(AKTE[2].ziel,require('../raeume.js').ZIEL_AKT3);assert.equal(typeof AKTE[3].ziel,'function');
   assert.equal(ort('foyer','zuschauerraum').akt_ende,1,'die Tür in Akt 2 trägt das Ende von Akt 1');
 });

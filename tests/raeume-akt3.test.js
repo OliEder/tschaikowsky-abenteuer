@@ -5,6 +5,8 @@ const{ZIEL_AKT3}=require('../raeume.js');
 
 /* Stand am Ende von Akt 2 aus dem Hauptlauf; Suchlauf von Akt 3 ab diesem Stand */
 const endeAkt2=()=>WELT.klon(hauptAlle().find(z=>z.flaggen.akt2_ende));
+/* Die Akte, wie sie waren, solange Akt 3 gesperrt war: prüft, dass der Freigabe-Schnitt weiter wirkt (er sichert jetzt Akt 4, siehe raeume-akt4.test.js) */
+const AKTE_ZU3=AKTE.map(a=>a.akt>=3?{...a,freigegeben:false}:a);
 const L3=new Map();
 const akt3Lauf=(ziel=z=>!!z.flaggen.auftrag3,R=RAEUME,name='auftrag3')=>{if(R!==RAEUME)return PRUEFUNG.loesbar(R,KOMBI,endeAkt2(),ziel,{karte:KARTE,max:50000,alle:true,halt:z=>!!z.flaggen.akt3_ende});
   if(!L3.has(name))L3.set(name,PRUEFUNG.loesbar(RAEUME,KOMBI,endeAkt2(),ziel,{karte:KARTE,max:50000,alle:true,halt:z=>!!z.flaggen.akt3_ende}));return L3.get(name)};
@@ -30,7 +32,7 @@ test('Kaffeehaus und Teestube sind ein Haus mit erfundenem Namen; das Vorbild st
 test('Akt 3 beginnt nicht vor dem Ende von Akt 2: kein Raum und kein Ort von Akt 3 im Hauptlauf; der Hauptlauf hält am Ende von Akt 2',()=>{
   assert.equal(irgendwo(z=>AKT3.includes(z.raum)),false);assert.equal(irgendwo(z=>z.flaggen.auftrag3||z.flaggen['gehoert:trepak']),false);
   assert.ok(irgendwo(z=>z.flaggen.akt2_ende));
-  assert.equal(AKTE[2].akt,3);assert.equal(AKTE[2].freigegeben,false,'Akt 3 ist nicht freigegeben (Freigabe-Schnitt wie bei Akt 2)');assert.equal(AKTE[2].ziel,ZIEL_AKT3);
+  assert.equal(AKTE[2].akt,3);assert.equal(AKTE[2].freigegeben,true,'Akt 3 ist seit 0.20.0-alpha freigegeben');assert.equal(AKTE[3].freigegeben,false,'Akt 4 ist noch gesperrt');assert.equal(AKTE[2].ziel,ZIEL_AKT3);
   assert.ok(!/Orchesterprobe|Akt 4|Mäusekönig|geht es weiter/i.test(AKTE[2].ausblick.join(' ')),'der Ausblick verspricht nichts');
 });
 test('Ende von Akt 2: Tschaikowski schickt in den Ballettsaal; die Antwort meldet akt_ende 2 schon in knoten (die Ansicht prüft die Freigabe vorher)',()=>{
@@ -90,12 +92,12 @@ test('Aufgabenbuch: Orte von Akt 3 in alten Räumen (neue Walze der Drehorgel, P
   const z=WELT.neu(RAEUME,require('../raeume.js').START),a=WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).neben;
   assert.deepEqual([a.stuecke.je[1].vorhanden,a.stuecke.je[2].vorhanden,a.stuecke.je[3].vorhanden],[3,2,4],'Akt 3: Trepak, Chinesischer, Arabischer und Spanischer Tanz');
   assert.deepEqual([a.nussknacker.je[3].vorhanden,a.instrumente.je[3].vorhanden],[6,2],'sechs Nussknacker, die Becken und die Harfe');
-  assert.deepEqual(Object.keys(WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE).neben.stuecke.je),['1','2'],'ohne Freigabe taucht Akt 3 nicht auf');
+  assert.deepEqual(Object.keys(WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE_ZU3).neben.stuecke.je),['1','2'],'ohne Freigabe taucht Akt 3 nicht auf');assert.ok(Object.keys(WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE).neben.stuecke.je).includes('3'),'mit Freigabe schon');
 });
 
 /* ---- Freigabe-Schnitt: solange Akt 3 nicht freigegeben ist, ist nichts von ihm zu sehen, auch nicht in alten Räumen und nicht für Stände mit akt2_ende ---- */
 test('Freigabe-Schnitt: WELT.freigabe merkt im Stand den letzten freigegebenen Akt; ohne Freigabe von Akt 3 gibt es keinen Auftakt, keine neue Walze, keinen Weg in einen Raum von Akt 3',()=>{
-  const z=endeAkt2();assert.equal(WELT.freigabe(z,AKTE),z);assert.equal(z.frei,2);
+  const z=endeAkt2();assert.equal(WELT.freigabe(z,AKTE_ZU3),z);assert.equal(z.frei,2);assert.equal(WELT.freigabe(endeAkt2(),AKTE).frei,3,'freigegeben bis Akt 3');
   z.raum='ballettsaal';assert.equal(WELT.eintritt(z,RAEUME),null,'kein Auftakt');
   assert.equal(WELT.ausloesen(WELT.klon(z),RAEUME,'korrepetitor',null).art,'pause','der Pianist hat Pause');
   for(const id of['iwanow_auftakt','iwanow'])assert.equal(WELT.sichtbar(z,ort('ballettsaal',id)),false,id);
@@ -125,10 +127,10 @@ test('Blatt 5: drei Stücke (Teekarte, Tafel mit den Tänzen, vorläufig Koljas 
   assert.ok(nieZugleich(ort('arbeitszimmer','notenpult4'),ort('arbeitszimmer','notenpult5')),'pult 4 weicht pult 5, sobald Akt 3 begonnen hat');
 });
 test('Blatt 5 ohne Freigabe von Akt 3: Teestube, Tafel und Pult 5 gibt es nicht; das Pult 4 bleibt sichtbar',()=>{
-  const z=endeAkt2();WELT.freigabe(z,AKTE);z.flaggen.auftrag3=true;
+  const z=endeAkt2();WELT.freigabe(z,AKTE_ZU3);z.flaggen.auftrag3=true;
   assert.equal(WELT.sichtbar(z,ort('ballettsaal','tafel'),'ballettsaal'),false);assert.equal(WELT.sichtbar(z,ort('arbeitszimmer','notenpult5'),'arbeitszimmer'),false);
   assert.equal(WELT.sichtbar(z,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),false,'mit auftrag3 weicht es; auftrag3 setzt nur Iwanow, und den gibt es ohne Freigabe nicht');
-  const y=endeAkt2();WELT.freigabe(y,AKTE);assert.equal(WELT.sichtbar(y,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),true);
+  const y=endeAkt2();WELT.freigabe(y,AKTE_ZU3);assert.equal(WELT.sichtbar(y,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),true);
 });
 test('Blatt 5: der Chinesische Tanz hat Noten (sieben Töne, vier Takte in doppelten Notenwerten als 2/2); Stück A fragt mit der Flötenfassung, Stück B ordnet vier Tänze vier Ländern zu; keine Hörfrage mit Takt-Mittippen vorerst',()=>{
   const m=KATALOG.melodien.chinesisch;assert.equal(m.takt,'2/2');assert.equal(m.noten.length,7,'wie melodie in zeiten.json');assert.equal(m.noten.reduce((a,n)=>a+n[1],0),32);assert.equal(m.vorlaeufig,undefined,'die Solofassung floete liegt vor');
@@ -277,7 +279,7 @@ test('Ende von Akt 3: Tschaikowski beim ganzen Blatt 6 (Celesta ist heil, bleibt
   const t=ort('arbeitszimmer','tsch');assert.deepEqual(t.start.find(e=>e.knoten==='ende3'),{wenn:['blatt6_benannt'],nicht:['akt3_ende'],knoten:'ende3'});assert.ok(t.start.findIndex(e=>e.knoten==='ende3')<t.start.findIndex(e=>e.knoten==='gefunden5'));
   const n=t.knoten.ende3b,n0=t.knoten.ende3;assert.deepEqual(n.optionen.map(a=>[a.setzt,a.akt_ende,a.ende]),[[['akt3_ende'],3,true]]);assert.deepEqual(n.vorspiel,{instrument:'klavier',melodie:'zuckerfee'});assert.equal(n0.optionen[0].weiter,'ende3b');
   const alle=[...n0.lines,...n.lines].join(' ');assert.match(alle,/Celesta/);assert.match(alle,/Geheimnis/);assert.match(alle,/wie aus Glas/);assert.deepEqual(n.vorspiel,{instrument:'klavier',melodie:'zuckerfee'});assert.match(alle,/Orchestergraben/);assert.ok([...n0.lines,...n.lines].every(l=>l.startsWith('T|')));
-  const a=AKTE[2];assert.equal(a.freigegeben,false,'Akt 3 wird nicht freigegeben');
+  const a=AKTE[2];assert.equal(a.freigegeben,true,'Akt 3 ist freigegeben');assert.ok(!/Akt 4|Orchesterprobe|Mäusekönig/i.test(a.ausblick.join(' ')),'der Ausblick kündigt Akt 4 nicht als spielbar an');
   const h=WELT.aufgaben(imAkt3(),RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).haupt.find(x=>x.id==='auftrag3');assert.ok(h&&h.ende===true);
   const z=nachBlatt5();z.flaggen.celesta_gezeigt=true;z.raum='instrumentenbauer';assert.equal(WELT.sichtbar(z,ort('instrumentenbauer','celesta'),'instrumentenbauer'),true);z.flaggen.akt3_ende=true;assert.equal(WELT.sichtbar(z,ort('instrumentenbauer','celesta'),'instrumentenbauer'),false);
 });
@@ -286,3 +288,14 @@ test('Akt 3 läuft bis zum Ende: der Suchlauf erreicht akt3_ende (nach dem sechs
   assert.ok(r.alle.some(z=>z.flaggen.akt3_ende&&ZIEL_AKT3(z)),'am Ende sind sechs Blätter benannt');
   console.log('Suchlauf Akt 3 bis zum Ende: '+r.alle.length+' Zustände');
 });
+
+/* ---- Update von 0.19.1-alpha: ein Spielstand vom Ende von Akt 2 (frei 2, als JSON gespeichert) kommt in Akt 3 weiter ---- */
+test('Update auf 0.20.0-alpha: ein gespeicherter Stand vom Ende von Akt 2 wird geladen (migriere, freigabe) und kommt in Akt 3 bis zum Ende weiter',()=>{
+  const alt=endeAkt2();WELT.freigabe(alt,AKTE_ZU3);assert.equal(alt.frei,2,'so hinterlässt ihn 0.19.1');
+  const z=WELT.migriere(JSON.parse(JSON.stringify(alt)),KATALOG);WELT.freigabe(z,AKTE);assert.equal(z.frei,3);assert.ok(z.flaggen.akt2_ende);
+  z.raum='ballettsaal';assert.equal(WELT.eintritt(z,RAEUME),'korrepetitor','der Auftakt von Akt 3 beginnt im Ballettsaal');
+  assert.equal(WELT.sichtbar(z,ort('ballettsaal','iwanow_auftakt'),'ballettsaal'),true,'Iwanow gibt den Auftrag');
+  for(const id of['kaffeehaus','hafen','instrumentenbauer'])assert.doesNotMatch(WELT.stationen(z,KARTE).find(t=>t.id===id).lines[0],/kommt noch/,id+': nicht wegen fehlender Freigabe gesperrt');
+  const r=PRUEFUNG.loesbar(RAEUME,KOMBI,z,s=>!!s.flaggen.akt3_ende,{karte:KARTE,max:50000});
+  assert.equal(r.loesbar,true,'vom alten Stand aus ist das Ende von Akt 3 erreichbar');
+  });

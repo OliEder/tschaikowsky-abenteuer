@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 7a2f7f2 vom 2026-12-17
+Stand der Daten: Commit ab2965d vom 2026-12-17
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -16,7 +16,7 @@ Stand der Daten: Commit 7a2f7f2 vom 2026-12-17
 | --- | --- | --- | --- | --- |
 | **Akt 1** | Ankunft und Auftrag | freigegeben | Notenblatt 1, Notenblatt 2 benannt | Foyer des Theaters, Vor dem Mariinski-Theater, An der Plakattafel, Weihnachtsmarkt, Theaterbüro, Tschaikowskis Arbeitszimmer, Vor dem Buchladen, Buchladen |
 | **Akt 2** | Durch den Schnee ins Süßigkeitenreich | freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4 benannt | Ballettsaal, Zuschauerraum, Orchestergraben, Vor dem Süßwarengeschäft, Süßwarenladen, Vor der Werkstatt des Bühnenbauers, Werkstatt des Bühnenbauers |
-| **Akt 3** | Im Reich der Süßigkeiten | noch nicht freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4, Notenblatt 5, Notenblatt 6 benannt | Vor dem Kaffeehaus, Kaffeehaus „Zur Silbernen Kanne“, Teestube, Hafen, Vor der Werkstatt des Instrumentenbauers, Werkstatt des Instrumentenbauers |
+| **Akt 3** | Im Reich der Süßigkeiten | freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4, Notenblatt 5, Notenblatt 6 benannt | Vor dem Kaffeehaus, Kaffeehaus „Zur Silbernen Kanne“, Teestube, Hafen, Vor der Werkstatt des Instrumentenbauers, Werkstatt des Instrumentenbauers |
 | **Akt 4** | Orchester und Uraufführung | noch nicht freigegeben | Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4, Notenblatt 5, Notenblatt 6, Notenblatt 7, Notenblatt 8 benannt | Probebühne, Kulissenlager unter der Bühne, Loge |
 
 Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele davon gerettet sind (zum Beispiel „2 von 8“). Was das Spiel beim Abschluss eines Akts zeigt und sagt, steht dort, wo der Akt endet (siehe „Abschluss von Akt …“).
@@ -33,11 +33,11 @@ Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele 
 - **8. Akt 2, die Katastrophe:** Beim Bühnenbauer sind alle Kulissen umgefallen. Er erzählt den zweiten Teil der Geschichte; das Kind ordnet die Kulissen im Modelltheater und gibt jeder Kulisse ihre Musik. Das Bühnenbild steht, als Dank gibt es den Kontrabass.
 - **9. Akt 2, Blatt 4:** Bei der Probe mit Bühnenbild spielt das Orchester den Tanz der Rohrflöten; Frage, wie sich die Musik verändert. In der Marzipanschachtel im Süßwarenladen liegt ein weiteres Stück. Zusammensetzen, zeigen, benennen: „Tanz der Rohrflöten“.
 - **10. Ende von Akt 2:** Tschaikowski: Vier Blätter liegen auf dem Pult, „Auf in den Ballettsaal!“ Dort proben schon die Tänze aus dem Reich der Süßigkeiten; auf der Karte erscheinen Hafen, Instrumentenbauer und Kaffeehaus, betreten kann man sie erst nach Iwanows Auftrag. Nebenbei: versteckte Nussknacker in jedem Raum, Pips Hilfe in drei Stufen.
-- **11. Akt 3 (noch nicht freigegeben), Auftakt im Ballettsaal:** Beim Betreten probt der Pianist den Trepak am Klavier. Ballettmeister Iwanow (Petipa ist krank) erzählt, dass jeder Tanz zu einer Köstlichkeit aus einem fernen Land gehört, und bittet das Kind, sich in der Stadt nach den fehlenden Noten umzuhören. Danach sind Hafen, Instrumentenbauer und Kaffeehaus auf der Karte betretbar; die Drehorgel spielt eine neue Walze, den Trepak.
-- **12. Akt 3 (noch nicht freigegeben), Blatt 5 („Chinesischer Tanz“):** Drei Stücke: in der Teestube die Teekarte (Hörfrage mit der Spieluhr), im Ballettsaal die Tafel mit den Tänzen (vier Tänze den vier Ländern zuordnen), das dritte Stück gibt Kolja, nachdem für ihn Ersatz gefunden ist. Zusammensetzen, zeigen, benennen.
-- **13. Akt 3 (noch nicht freigegeben), Kolja fällt aus:** Sobald Teekarte und Tafel gelöst sind, verletzt sich Kolja (Iwanow erzählt es beim Betreten des Ballettsaals); er sitzt auf der Bank. Als Ersatz kommen der Sohn des Wirts (Kaffeehaus), die Tochter der Teedame (Teestube) und der Schiffsjunge (Hafen) in Frage. Bei jedem lässt das Kind den Takt des Chinesischen Tanzes probieren; wer zuletzt besucht wird, trifft ihn und tanzt für Kolja. Die beiden anderen helfen anders, Kolja bedankt sich mit dem dritten Stück.
-- **14. Akt 3 (noch nicht freigegeben), Blatt 6 („Arabischer Tanz“):** Drei Stücke: im Kaffeehaus an den Kaffeesäcken den Arabischen mit dem Chinesischen Tanz vergleichen; im Hafen die Kiste aus Paris, die der Hafenarbeiter nur gegen Tschaikowskis Frachtbrief herausgibt (den holt das Kind im Arbeitszimmer), und die der Instrumentenbauer bekommt; in der Werkstatt die Harfe stimmen, die Celesta ansehen und hinter dem Vorhang die Klangfarben erkennen. Zusammensetzen, zeigen, benennen.
-- **15. Ende von Akt 3 (noch nicht freigegeben):** Tschaikowski dankt: Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.
+- **11. Akt 3, Auftakt im Ballettsaal:** Beim Betreten probt der Pianist den Trepak am Klavier. Ballettmeister Iwanow (Petipa ist krank) erzählt, dass jeder Tanz zu einer Köstlichkeit aus einem fernen Land gehört, und bittet das Kind, sich in der Stadt nach den fehlenden Noten umzuhören. Danach sind Hafen, Instrumentenbauer und Kaffeehaus auf der Karte betretbar; die Drehorgel spielt eine neue Walze, den Trepak.
+- **12. Akt 3, Blatt 5 („Chinesischer Tanz“):** Drei Stücke: in der Teestube die Teekarte (Hörfrage mit der Spieluhr), im Ballettsaal die Tafel mit den Tänzen (vier Tänze den vier Ländern zuordnen), das dritte Stück gibt Kolja, nachdem für ihn Ersatz gefunden ist. Zusammensetzen, zeigen, benennen.
+- **13. Akt 3, Kolja fällt aus:** Sobald Teekarte und Tafel gelöst sind, verletzt sich Kolja (Iwanow erzählt es beim Betreten des Ballettsaals); er sitzt auf der Bank. Als Ersatz kommen der Sohn des Wirts (Kaffeehaus), die Tochter der Teedame (Teestube) und der Schiffsjunge (Hafen) in Frage. Bei jedem lässt das Kind den Takt des Chinesischen Tanzes probieren; wer zuletzt besucht wird, trifft ihn und tanzt für Kolja. Die beiden anderen helfen anders, Kolja bedankt sich mit dem dritten Stück.
+- **14. Akt 3, Blatt 6 („Arabischer Tanz“):** Drei Stücke: im Kaffeehaus an den Kaffeesäcken den Arabischen mit dem Chinesischen Tanz vergleichen; im Hafen die Kiste aus Paris, die der Hafenarbeiter nur gegen Tschaikowskis Frachtbrief herausgibt (den holt das Kind im Arbeitszimmer), und die der Instrumentenbauer bekommt; in der Werkstatt die Harfe stimmen, die Celesta ansehen und hinter dem Vorhang die Klangfarben erkennen. Zusammensetzen, zeigen, benennen.
+- **15. Ende von Akt 3:** Tschaikowski dankt: Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.
 - **16. Akt 4 (noch nicht freigegeben), Auftakt im Orchestergraben:** Das Orchester stimmt, der Dirigent bittet das Kind um das siebte Blatt, den Trepak fürs Orchester. Zwei neue Räume gehören zum Akt: die Probebühne (Tür im Zuschauerraum) und das Kulissenlager darunter.
 - **17. Akt 4 (noch nicht freigegeben), Blatt 7 („Trepak“):** Zwei Stücke: im Orchestergraben die Koffer den Instrumentenfamilien zuordnen, den Sitzplan legen und die Soloklänge erkennen („Wer spielt da?“); im Ballettsaal die Trepak-Probe (Hörfrage mit zwei Schlägen). Zusammensetzen, zeigen, benennen.
 - **18. Akt 4 (noch nicht freigegeben), Blatt 8 („Tanz der Zuckerfee“):** Zwei Stücke: im Ballettsaal Warja beim Üben helfen (hoch oder tief), auf der Probebühne an der Celesta Klavier, Harfe und Celesta am Klang unterscheiden. Zusammensetzen, zeigen, benennen; danach ruft Tschaikowski zur Generalprobe.
@@ -541,7 +541,7 @@ _Zu sehen, wenn Ballettmeister Iwanow das Kind noch nicht um Hilfe gebeten hat._
 
 _In der Mitte im Bild · Kennung `markt.drehorgel_trepak`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
 
@@ -1290,7 +1290,7 @@ _Wenn das Kind das vierte Notenblatt zusammengesetzt hat und Tschaikowski das ga
 
 _In der Mitte im Bild · Kennung `arbeitszimmer.notenpult5`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn das Stück auf dem ersten Blatt benannt ist, das Stück auf dem zweiten Blatt benannt ist, das Stück auf dem dritten Blatt benannt ist, das Stück auf dem vierten Blatt benannt ist, Ballettmeister Iwanow das Kind um Hilfe gebeten hat und das Stück auf dem fünften Blatt noch nicht benannt ist._
 
@@ -1332,7 +1332,7 @@ _Wenn das Kind das fünfte Notenblatt zusammengesetzt hat und Tschaikowski das g
 
 _In der Mitte im Bild · Kennung `arbeitszimmer.notenpult6`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn das Stück auf dem ersten Blatt benannt ist, das Stück auf dem zweiten Blatt benannt ist, das Stück auf dem dritten Blatt benannt ist, das Stück auf dem vierten Blatt benannt ist, Ballettmeister Iwanow das Kind um Hilfe gebeten hat, das Stück auf dem fünften Blatt benannt ist und das Stück auf dem sechsten Blatt noch nicht benannt ist._
 
@@ -1458,7 +1458,7 @@ _Wenn das Kind das achte Notenblatt zusammengesetzt hat und Tschaikowski das gan
 
 _In der Mitte im Bild · Kennung `arbeitszimmer.frachtbrief`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn das Kind den Hafenarbeiter nach der Kiste gefragt hat._
 
@@ -2339,7 +2339,7 @@ _Unten links im Bild · führt: Foyer · Randnotiz: große Tippfläche aus einem
 _Figur, unten rechts im Bild · Randnotiz: Figurengröße Faktor 0,85 gegen einen stehenden Erwachsenen · Kennung `ballettsaal.korrepetitor`_
 
 - **Es erklingt** „Trepak“ (Klavierfassung, Datei trepak-klavier-1-48.mp3). Das Kind kann so oft hören, wie es will.
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 - _Eine Probe: Gespielt wird nur, wenn Akt 2 abgeschlossen ist und Ballettmeister Iwanow das Kind noch nicht um Hilfe gebeten hat. Sonst ist Pause, es erklingt nichts und es zählt nichts:_
   - `BAL-korrepetitor-01` **Erzählerin:** Der Pianist blättert in seinen Noten. Bei jeder Probe spielt er die Musik auf dem Klavier. _(Pause)_
 - **Nur beim ersten Hören dieser Melodie** (gleich an welchem Ort):
@@ -2352,7 +2352,7 @@ _Figur, unten rechts im Bild · Randnotiz: Figurengröße Faktor 0,85 gegen eine
 
 _Figur, unten rechts im Bild · Kennung `ballettsaal.iwanow_auftakt`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn Akt 2 abgeschlossen ist und Ballettmeister Iwanow das Kind noch nicht um Hilfe gebeten hat._
 
@@ -2384,7 +2384,7 @@ _Zu sehen, wenn Akt 2 abgeschlossen ist und Ballettmeister Iwanow das Kind noch 
 
 _Figur, unten rechts im Bild · Kennung `ballettsaal.iwanow`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
 
@@ -2431,7 +2431,7 @@ _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
 
 _Oben links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `ballettsaal.tafel`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
 
@@ -2523,7 +2523,7 @@ _Figur, unten in der Mitte im Bild · Randnotiz: Figurengröße Faktor 0,82 gege
 
 _Figur, unten links im Bild · Randnotiz: Figurengröße Faktor 0,66 gegen einen stehenden Erwachsenen · Kennung `ballettsaal.kolja_bank`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn Kolja sich verletzt hat und nicht tanzen kann._
 
@@ -2549,7 +2549,7 @@ _Zu sehen, wenn Kolja sich verletzt hat und nicht tanzen kann._
 
 _Figur, unten in der Mitte im Bild · Randnotiz: Figurengröße Faktor 0,82 gegen einen stehenden Erwachsenen · Kennung `ballettsaal.ersatz_wirtssohn`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn Kolja sich verletzt hat und nicht tanzen kann, der Sohn des Wirts für Kolja tanzt, die Tochter der Teedame nicht für Kolja tanzt und der Schiffsjunge nicht für Kolja tanzt._
 
@@ -2565,7 +2565,7 @@ _Zu sehen, wenn Kolja sich verletzt hat und nicht tanzen kann, der Sohn des Wirt
 
 _Figur, unten in der Mitte im Bild · Randnotiz: Figurengröße Faktor 0,82 gegen einen stehenden Erwachsenen · Kennung `ballettsaal.ersatz_teetochter`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn Kolja sich verletzt hat und nicht tanzen kann, die Tochter der Teedame für Kolja tanzt, der Sohn des Wirts nicht für Kolja tanzt und der Schiffsjunge nicht für Kolja tanzt._
 
@@ -2581,7 +2581,7 @@ _Zu sehen, wenn Kolja sich verletzt hat und nicht tanzen kann, die Tochter der T
 
 _Figur, unten in der Mitte im Bild · Randnotiz: Figurengröße Faktor 0,82 gegen einen stehenden Erwachsenen · Kennung `ballettsaal.ersatz_schiffsjunge`_
 
-- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist (zurzeit noch nicht freigegeben)._
+- _Gehört zu Akt 3: Gibt es erst, wenn Akt 3 freigegeben ist._
 
 _Zu sehen, wenn Kolja sich verletzt hat und nicht tanzen kann, der Schiffsjunge für Kolja tanzt, der Sohn des Wirts nicht für Kolja tanzt und die Tochter der Teedame nicht für Kolja tanzt._
 
@@ -4937,7 +4937,7 @@ _Auf dem Blatt steht „Tanz der Rohrflöten“ (den Namen erfährt das Kind ers
   - `KOMBI-b4-04` **Pip:** Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte. _(Stufe 3)_
 
 <a id="kombi-b5"></a>
-### Notenblatt 5: Chinesischer Tanz (drei Stücke · Akt 3, noch nicht freigegeben)
+### Notenblatt 5: Chinesischer Tanz (drei Stücke · Akt 3)
 
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
@@ -4968,7 +4968,7 @@ _Auf dem Blatt steht „Chinesischer Tanz“ (den Namen erfährt das Kind erst a
   - `KOMBI-b5-04` **Pip:** Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte. _(Stufe 3)_
 
 <a id="kombi-b6"></a>
-### Notenblatt 6: Arabischer Tanz (drei Stücke · Akt 3, noch nicht freigegeben)
+### Notenblatt 6: Arabischer Tanz (drei Stücke · Akt 3)
 
 | Stück | Fundstelle | Wie |
 | --- | --- | --- |
@@ -6215,6 +6215,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 212 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 7a2f7f2 vom 2026-12-17
+Stand der Daten: Commit ab2965d vom 2026-12-17
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

@@ -1,5 +1,5 @@
 /* Akt 3 im Browser: Durchspiel vom Ende von Akt 2 bis zum Ende von Akt 3, aus den Daten, nach dem Muster von akt2.spec.js.
-   Akt 3 ist in den Daten nicht freigegeben (AKTE[2].freigegeben:false); die Ansicht gibt ihn mit ?akt=3 an der Adresse frei (nie auf github.io).
+   Akt 3 ist seit 0.20.0-alpha in den Daten freigegeben (AKTE[2].freigegeben:true) und läuft ohne Zusatz an der Adresse; Akt 4 ist gesperrt und wird nur mit ?akt=4 (lokal, nie auf github.io) freigegeben.
    Der Stand am Anfang ist ein echter Stand: einer der Zustände, die der Suchlauf vom Spielbeginn aus erreicht und an denen akt2_ende gesetzt ist (Tschaikowski
    hat Akt 2 beendet, das Kind steht in seinem Arbeitszimmer). Der Test liest Räume, Orte, Rätsel und Wege aus RAEUME, KOMBI, KARTE und AKTE; er kennt keinen
    Wortlaut. Er spielt wie ein Kind, das dem Lauf der Geschichte folgt, in der Reihenfolge der Räume von Akt 3. Bleibt etwas stehen, bricht er mit Raum, Ort und
@@ -64,8 +64,8 @@ function fehlerSammeln(page) {
   return fehler;
 }
 
-async function starte(page, stand) {
-  await page.goto('/index.html?akt=3');
+async function starte(page, stand, zusatz = '') {
+  await page.goto('/index.html' + zusatz);
   await page.evaluate(w => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, tastenGezeigt: true, welt: w })); }, stand);
   await page.reload();
   await page.locator('#weltgo').click();
@@ -425,7 +425,7 @@ async function durchspiel(page, art, opt = {}) {
   S.D = await page.evaluate(() => JSON.parse(JSON.stringify({ R: RAEUME, K: KOMBI, KARTE })));
   for (const r of REIHE) expect(S.D.R[r], 'Raum ' + r).toBeTruthy();
   await S.spieleAus({ id: 'start' });
-  expect(await page.evaluate(() => aktFrei(3)), 'Akt 3 ist mit ?akt=3 freigegeben').toBe(true);
+  expect(await page.evaluate(() => aktFrei(3)), 'Akt 3 ist ohne Zusatz freigegeben').toBe(true);
   const fertig = () => page.evaluate(() => { const a = AKTE.find(a => a.akt === 3); return a.ziel(W.z) && !!W.z.flaggen.akt3_ende && !W.busy && !document.querySelector('.ov2'); });
   if (opt.alles) { await S.geheNach(REIHE[0]); await S.erkunde(); }
   await S.spieleBis(fertig, opt);
@@ -454,6 +454,7 @@ async function durchspiel(page, art, opt = {}) {
     bilder: AKTE.slice(0, 3).flatMap(a => a.raeume).map(r => WELT.raumBild(W.z, RAEUME, r)).filter(b => /probebuehne|kulissenlager|voll/.test(b)),
   }));
   expect(akt4.frei, 'Akt 4 nicht freigegeben').toBe(false);
+  expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && !t.gesperrt).map(t => t.id)), 'Stationen von Akt 4').toEqual([]);
   expect(akt4.orte, 'Orte von Akt 4 in Akt 1 bis 3').toEqual([]);
   expect(akt4.bilder, 'Raumbilder von Akt 4').toEqual([]);
   expect(await page.evaluate(() => W.busy)).toBe(false);
@@ -485,21 +486,27 @@ test.describe('Akt 3: Durchspiel aus den Daten', () => {
   });
 });
 
-test.describe('Freigabe-Schnitt', () => {
-  const sichtbar = page => page.evaluate(() => Object.entries(RAEUME).flatMap(([r, x]) => x.orte.filter(o => o.akt >= 3 && WELT.sichtbar({ ...W.z, raum: r }, o)).map(o => o.akt + ':' + r + '.' + o.id)));
-  test('ohne ?akt=3 ist nichts von Akt 3 und Akt 4 zu sehen, auch nicht mit allen Flaggen vom Ende von Akt 2', async ({ page }) => {
-    await page.goto('/index.html');
-    const stand = { ...standNachAkt2(), flaggen: { ...standNachAkt2().flaggen, auftrag3: true, akt3_ende: true, auftrag4: true } };
-    await page.evaluate(w => { localStorage.clear(); localStorage.setItem('nuss-v2', JSON.stringify({ auto: false, mute: true, tastenGezeigt: true, welt: w })); }, stand);
-    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor();
-    expect(await page.evaluate(() => W.z.frei)).toBe(2);
-    expect(await sichtbar(page)).toEqual([]);
-  });
-  test('mit ?akt=3 gilt Akt 3 als freigegeben, Akt 4 bleibt gesperrt', async ({ page }) => {
-    await starte(page, { ...standNachAkt2(), flaggen: { ...standNachAkt2().flaggen, auftrag3: true, akt3_ende: true, auftrag4: true } });
+test.describe('Freigabe-Schnitt (Akt 4 ist gesperrt)', () => {
+  const sichtbar = page => page.evaluate(() => Object.entries(RAEUME).flatMap(([r, x]) => x.orte.filter(o => o.akt >= 4 && WELT.sichtbar({ ...W.z, raum: r }, o)).map(o => o.akt + ':' + r + '.' + o.id)));
+  const stand = () => ({ ...standNachAkt2(), flaggen: { ...standNachAkt2().flaggen, auftrag3: true, akt3_ende: true, auftrag4: true, akt4_ende: true } });
+  test('ohne ?akt=4 ist nichts von Akt 4 zu sehen (Orte, Pult 7 und 8, Stationen, Loge), Akt 3 ist spielbar, auch mit allen Flaggen', async ({ page }) => {
+    await starte(page, stand());
     expect(await page.evaluate(() => W.z.frei)).toBe(3);
+    expect(await sichtbar(page)).toEqual([]);
+    expect(await page.evaluate(() => ['notenpult7', 'notenpult8'].map(id => WELT.sichtbar({ ...W.z, raum: 'arbeitszimmer' }, RAEUME.arbeitszimmer.orte.find(o => o.id === id))))).toEqual([false, false]);
+    expect(await page.evaluate(() => WELT.stationen(W.z, KARTE).filter(t => t.akt >= 4 && !t.gesperrt).map(t => t.id))).toEqual([]);
+    expect(await page.evaluate(() => aktFrei(3) && !aktFrei(4))).toBe(true);
+  });
+  test('mit ?akt=4 gilt Akt 4 als freigegeben (nur lokal)', async ({ page }) => {
+    await starte(page, stand(), '?akt=4');
+    expect(await page.evaluate(() => W.z.frei)).toBe(4);
     const v = await sichtbar(page);
-    expect(v.filter(x => x.startsWith('4:')), 'Orte von Akt 4').toEqual([]);
-    expect(v.some(x => x.startsWith('3:')), 'Orte von Akt 3 sind da').toBe(true);
+    expect(v.some(x => x.startsWith('4:')), 'Orte von Akt 4 sind da').toBe(true);
+  });
+  test('Spielstand vom Ende von Akt 2 (wie 0.19.1 ihn hinterlässt, frei:2) kommt nach dem Update in Akt 3 weiter', async ({ page }) => {
+    await starte(page, { ...standNachAkt2(), frei: 2 });
+    expect(await page.evaluate(() => W.z.frei)).toBe(3);
+    await page.evaluate(() => { W.z.raum = 'ballettsaal'; });
+    expect(await page.evaluate(() => WELT.sichtbar({ ...W.z, raum: 'ballettsaal' }, RAEUME.ballettsaal.orte.find(o => o.id === 'iwanow_auftakt')))).toBe(true);
   });
 });

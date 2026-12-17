@@ -2,6 +2,16 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.20.0-alpha',datum:'17.12.2026',
+  neu:['Akt 3 ist da: Kolja fällt aus, und du suchst in der Stadt ein Kind, das für ihn tanzen kann. Dabei lernst du das Kaffeehaus, die Teestube, den Hafen und die Werkstatt des Instrumentenbauers kennen und findest die Blätter 5 und 6.',
+   'Vor dem Theater hängt jetzt ein Plakat mit dem Nussknacker und Clara. Wenn eine Ecke lose ist, kannst du es einrollen: Dabei fällt ein Notenfetzen heraus, und Pip hebt ihn auf.',
+   'Der Drehorgelspieler steht jetzt an seiner großen Drehorgel auf dem Markt.',
+   'Zuschauerraum und Orchestergraben sehen jetzt dem echten Mariinski-Theater in Sankt Petersburg ähnlicher.'],
+  besser:['Am Telefon verdeckt der Knopf „Im Takt drehen“ keine Antworten mehr, und Gespräche mit vier Antworten passen ohne Rollen ins Bild.',
+   'Gefundene Nussknacker verschwinden sofort von ihrem Fundort, und der Taschen-Knopf leuchtet, wenn du etwas bekommst.'],
+  bekannt:['Akt 3 ist eine Vorabversion (alpha): Er ist automatisch durchgespielt, aber noch nicht unabhängig geprüft, und alle neuen Texte sind noch nicht vertont.',
+   'In Akt 3 gibt es an den Stellen, an denen später mitgetippt wird, vorerst eine Hörfrage.',
+   'Akt 4 ist im Bau und noch gesperrt.']},
  {version:'0.19.1-alpha',datum:'16.12.2026',
   besser:['Im Ballettsaal standen Warja und Kolja genau vor der Bank mit den Ballettschuhen: Am Telefon kam man nicht an die Bank. Die Kinder stehen jetzt weiter rechts, die Bank ist frei.'],
   bekannt:['Akt 2 bleibt eine Vorabversion (alpha), bis er unabhängig geprüft ist.','Akt 3 ist im Bau und noch gesperrt.']},
