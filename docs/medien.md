@@ -883,14 +883,14 @@ SpriteCook, je 8 Bilder nebeneinander, Höhe 640, WebP Qualität 88, auf den gem
 
 | Datei | Quelle | Animation (Asset, Credits) | Bemerkung |
 |---|---|---|---|
-| `img/anim/spieler/junge-lauf-vorn.webp` | `img/spieler/junge.webp`, Asset `9762d680-9f45-4c7f-966e-f7cf8747ad1c` | `c60d9369-9bed-4f6b-b193-8c5908a4091b`, 20 | läuft schräg nach rechts vorn (Dreiviertelansicht) |
+| `img/anim/spieler/junge-lauf-vorn.webp` | frontales Standbild des Jungen, erzeugt mit Artlist, Nano Banana 2, Bild-zu-Bild aus dem Jungen `01a2751a-76e9-7662-9204-1d9491de8877`: Erzeugung `01a28388-a31a-7dc8-bcb0-81c2e50851d7` (90 Credits), vor Magenta freigestellt, auf 620×1176 mit Rand hochgeladen (Asset `50327886-7309-452b-954f-ba3a198411c2`) | `31a4479f-ec2b-45f9-b3de-1ef365c9541a`, 20 | 8 × 284×640, läuft genau auf die Kamera zu, beide Füße heben sich abwechselnd. Ersetzt die erste, schräge Fassung (`c60d9369-9bed-4f6b-b193-8c5908a4091b`), die nur einen Schritt enthielt. Das Gesicht wirkt etwas ernster als im Standbild `junge.webp`. |
 | `img/anim/spieler/junge-lauf-hinten.webp` | `img/spieler/junge-rueck.webp`, Asset `a759f069-6f9d-40ba-b02f-e6ec8cd0d785` | `d2487824-c5bb-492a-9a04-eabeb81f0375`, 20 | |
 | `img/anim/spieler/junge-lauf-rechts.webp`, `…-links.webp` | Seitenansicht erzeugt aus dem Jungen: Asset `4cd2ffc6-b476-4175-8f13-47b2686760f5` (12 Credits, gemini-nano-banana-2.1) | `07f3922a-57ea-4aaf-9d87-f6559c3f7f84`, 20 | klarer Schrittwechsel |
 | `img/anim/fig/pip-lauf-vorn.webp` | `img/fig/pip.webp`, Asset `620c30bc-9138-4be3-9516-7ff2cb0c5b91` | `dab5e8ad-4769-4afd-8e65-915594b36661`, 20 | sehr kleine Schritte, eher ein Trippeln |
 | `img/anim/fig/pip-lauf-hinten.webp` | `img/fig/pip-rueck.webp`, Asset `457b9dfb-afd6-41cf-9f02-b01e9696dd7b` | `9c5f2821-a70e-432e-8ca8-214f24201e13`, 20 | sehr kleine Schritte |
 | `img/anim/fig/pip-lauf-rechts.webp`, `…-links.webp` | Seitenansicht erzeugt aus Pip: Asset `9e9a82dd-30ce-4bcc-8328-7f00331ae66a` (12 Credits) | `baba37bc-65f1-40df-a984-84e99e436132`, 20 | keine strenge Seitenansicht, eher Dreiviertel nach rechts |
 
-Guthaben bei SpriteCook danach: 26 Credits (Erneuerung monatlich).
+Guthaben bei SpriteCook danach: 6 Credits (Erneuerung monatlich).
 
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
