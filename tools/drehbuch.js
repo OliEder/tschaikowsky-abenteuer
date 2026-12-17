@@ -1045,7 +1045,8 @@ if(require.main===module){
     if(!fs.existsSync(q)){e.warnungen.push('Bild fehlt: '+b.quelle);continue}
     if(fs.existsSync(z)&&fs.statSync(z).mtimeMs>=fs.statSync(q).mtimeMs)continue;
     if(!vorschau(q,z,b.breite))e.warnungen.push('Vorschaubild nicht erzeugt (sips, magick und convert fehlen?): '+b.quelle)}
-  fs.writeFileSync(dMd,e.md);fs.writeFileSync(dHtml,e.html);
+  /* Ändert sich nur die Standzeile, bleibt die Datei, wie sie ist: sonst wäre das Drehbuch nach jedem Commit „geändert“ (npm run doku läuft auf jedem Branch). */
+  for(const[d,s]of[[dMd,e.md],[dHtml,e.html]])if(!fs.existsSync(d)||ohneStand(fs.readFileSync(d,'utf8'))!==ohneStand(s))fs.writeFileSync(d,s);
   const z=e.zahlen;
   console.log('Drehbuch geschrieben: '+path.relative(process.cwd(),dMd)+', '+path.relative(process.cwd(),dHtml)+', '+e.bilder.length+' Bilder. Zeilen: '+z.stellenDaten+' in den Daten, '+(z.stellenDrehbuch-z.ohneBeschreibung)+' beschrieben, '+z.ohneBeschreibung+' noch nicht beschrieben.');
   for(const w of e.warnungen)console.warn('Warnung: '+w);

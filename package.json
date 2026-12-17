@@ -3,13 +3,16 @@
   "private": true,
   "description": "Lernspiel zum Nussknacker. Statische Seite ohne Build; npm dient nur den Tests.",
   "scripts": {
-    "test": "node tests/check.js && node --test \"tests/*.test.js\"",
+    "test": "npm run --silent pruefe:doku && node tests/check.js && node --test \"tests/*.test.js\"",
     "test:e2e": "playwright test",
     "paket": "node tools/paket.js",
     "pruefe:paket": "node tools/paket.js --pruefen",
     "drehbuch": "node tools/drehbuch.js",
     "pruefe:drehbuch": "node tools/drehbuch.js --pruefen",
-    "pruefe:drehbuch:streng": "node tools/drehbuch.js --pruefen --streng"
+    "pruefe:drehbuch:streng": "node tools/drehbuch.js --pruefen --streng",
+    "doku": "node tools/drehbuch.js && node tools/stand.js",
+    "pruefe:doku": "node tools/stand.js --pruefen && node tools/drehbuch.js --pruefen",
+    "stand": "node tools/stand.js --branches"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1"

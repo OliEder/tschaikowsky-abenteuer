@@ -1,6 +1,11 @@
-# Tschaikowsky-Abenteuer – Stand 2026-12-16
+# Tschaikowsky-Abenteuer – Stand
 
 Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.
+
+<!-- stand:anfang -->
+<!-- Erzeugt mit `npm run doku` (tools/stand.js). Nicht von Hand ändern, nach einem Merge neu erzeugen. -->
+**Stand dieses Branches:** Version 0.19.1-alpha vom 16.12.2026 · 14 Räume der Spielwelt · freigegeben: Akt 1 „Ankunft und Auftrag“, Akt 2 „Durch den Schnee ins Süßigkeitenreich“ · noch gesperrt: keine
+<!-- stand:ende -->
 
 ## Karte
 - Spielen: https://olieder.github.io/tschaikowsky-abenteuer/ (GitHub Pages, Branch `main`, Wurzelordner).
