@@ -249,6 +249,18 @@ function seitenAufteilen(eintraege,passt){
   for(const x of eintraege){if(teile.length&&!passt([...teile,x],out.length===0)){out.push(teile);teile=[]}teile.push(x)}
   out.push(teile);return out}
 
+/* Die letzte Doppelseite eines Abschnitts gleichmäßig füllen: Die Einträge der letzten d Seiten (S: Seiten, jede eine Liste von Einträgen) werden zur Hälfte
+   auf die linke, zur Hälfte auf die rechte Seite gelegt, statt links alles und rechts wenig oder nichts. ok(teile,i) sagt, ob die Einträge auf Seite i passen;
+   passt es nicht, bleibt alles, wie es war. d=1 (eine Seite) ändert nichts. (rein) */
+function seitenAusgleichen(S,ok,d=2){
+  const n=S.length;if(d!==2||n<1)return S;
+  const von=n-((n-1)%2+1),alle=S.slice(von).flat();if(alle.length<2)return S;
+  const k=Math.ceil(alle.length/2),neu=[alle.slice(0,k),alle.slice(k)];
+  if(ok&&!(ok(neu[0],von)&&ok(neu[1],von+1)))return S;
+  return[...S.slice(0,von),...neu]}
+/* Wie viele Wörter (1 bis n) passen noch? Größtes k mit passt(k), 0 wenn schon eines nicht passt (Halbieren, passt wächst nicht mit k). (rein) */
+function teilWorte(n,passt){let a=0,b=n;while(a<b){const m=Math.ceil((a+b)/2);if(passt(m))a=m;else b=m-1}return a}
+
 /* ---------- Darstellung ---------- */
 const SYMBOL={ansehen:'🔍',gegenstand:'✨',figur:'💬',gespraech:'💬',hoeren:'🎵',raetsel:'❓',tuer:'🚪',platz:'⬅️',karte:'🗺️'};
 const SPIELER={
@@ -999,7 +1011,7 @@ function ansehen(g){
   const zs=hat('zusammensetzen'),su=hat('summen');
   const knoepfe=[zs?'<button class="btn gold haupt" data-a="legen">🧩 Zusammensetzen</button>':'',su?'<button class="btn sm gold" data-a="summen">🎶 Ich summe es</button>':'',
     hat('hand')?'<button class="btn sm alt" data-a="nehmen">✋ In die Hand nehmen</button>':'',hat('zurueck')?'<button class="btn sm alt" data-a="weglegen">↩ Zurück in die Tasche</button>':'','<button class="btn sm alt" data-a="zu">✕ Schließen</button>'].join('');
-  setHTML(f.ov,`<div class="mbox"><div class="q" id="ansicht-titel">${esc(a.name)}</div><div class="anbild">${a.noten?notenbildVon(a.noten):a.schau&&a.schau.bild?`<img class="schaubild" src="${esc(a.schau.bild)}" alt="${esc(a.name)}: ${esc(a.schau.alt||'das Bild des Gegenstands')}">`:ansichtBild(g,a)}</div>${a.noten&&(a.noten.riss.links||a.noten.riss.rechts)?'<p class="note anhinweis">Die gezackte Kante ist die Risskante.</p>':''}<div class="ansaetze">${(a.lines||[]).map(l=>{const[w,x]=split(l);return bubble(w,x)}).join('')}</div><div class="row2 anknoepfe">${knoepfe}</div></div>`);
+  setHTML(f.ov,`<div class="mbox ansbox"><div class="anfutter"><div class="anbild">${a.noten?notenbildVon(a.noten):a.schau&&a.schau.bild?`<img class="schaubild" src="${esc(a.schau.bild)}" alt="${esc(a.name)}: ${esc(a.schau.alt||'das Bild des Gegenstands')}">`:ansichtBild(g,a)}</div></div><div class="anschild"><div class="q" id="ansicht-titel">${esc(a.name)}</div>${a.noten&&(a.noten.riss.links||a.noten.riss.rechts)?'<p class="note anhinweis">Die gezackte Kante ist die Risskante.</p>':''}<div class="ansaetze">${(a.lines||[]).map(l=>{const[w,x]=split(l);return bubble(w,x)}).join('')}</div></div><div class="row2 anknoepfe">${knoepfe}</div></div>`);
   f.ov.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
     const was=b.dataset.a;
     if(was==='summen'){melodieKlang(su.melodie,'summen',b);return mitlesen(f.ov.querySelector('.anbild svg.noten'),klangQuellen(KATALOG.melodien[su.melodie],'summen')[0])}
@@ -1498,15 +1510,19 @@ function notizbuch(tab='melodien'){
   const sammlung=()=>{
     const n=nb.nussknacker;
     return n&&n.gesamt?`<div class="sammlung"><span class="nzahl"><img src="img/fig/nuss.webp" alt="">Nussknacker ${n.gefunden} von ${n.gesamt}</span></div>`:''};
+  /* Listeneinträge (Gelernt, Fragen) als Teile mit Marke; ein langer Eintrag darf im niedrigen Querformat über den Seitenwechsel laufen (liHtml: weiter = Fortsetzung ohne Punkt, letzt = trägt die Marke) */
+  const LISTEN={gelernt:()=>nb.gelernt.map(x=>({text:x.text,marke:x.tipp?'tipp':x.zusatz?'zusatz':''})),fragen:()=>nb.fragen.map(q=>({text:q.text,marke:''}))};
+  const liHtml=(x,text,weiter,letzt)=>`<li${weiter?' class="weiter"':''}>${esc(text)}${letzt&&x.marke==='tipp'?' <small class="marke tipp" role="img" aria-label="Tipp">💡 Tipp</small>':letzt&&x.marke==='zusatz'?' <small class="marke" role="img" aria-label="Zusatz">Zusatz</small>':''}</li>`;
+  const eng=()=>typeof matchMedia==='function'&&matchMedia('(max-height:620px) and (orientation:landscape)').matches;
   /* Einträge je Abschnitt (jeder ein Stück HTML) und wie viele auf eine Seite passen; ein leerer Abschnitt hat eine Seite mit einem Satz */
   const eintraege={
     /* K26: Klänge gehören an ihren Ort; im Notizbuch je Melodie nur Notenbild und „Ich summe es“. „Spielen mit …“ (spielbarMit, mittippenMit) zeigt die
        Ansicht erst mit A23, wenn es auch klingt: eine stumme Anzeige verwirrte ein Kind mehr, als sie hilft. */
     melodien:()=>nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"><span class="btn sm alt platzhalter" aria-hidden="true">🎶 Ich summe es</span></span>`:''}${(m.spielbarMit||[]).map(x=>`<button class="btn sm alt" data-spiel="${esc(x.id)}" data-mel="${esc(m.id)}">🎼 Spielen: ${esc(x.name)}</button>`).join('')}${(m.mittippenMit||[]).map(x=>`<button class="btn sm alt" data-tipp="${esc(x.id)}" data-mel="${esc(m.id)}">🥁 Mittippen: ${esc(x.name)}</button>`).join('')}</div></div></div>`),
-    gelernt:()=>nb.gelernt.map(x=>`<li>${esc(x.text)}${x.tipp?' <small class="marke tipp" role="img" aria-label="Tipp">💡 Tipp</small>':x.zusatz?' <small class="marke" role="img" aria-label="Zusatz">Zusatz</small>':''}</li>`),
+    gelernt:()=>LISTEN.gelernt().map(x=>liHtml(x,x.text,false,true)),
     instrumente:()=>nb.instrumente.map(x=>`<div class="ins"><img src="${esc(x.bild)}" alt=""><b>${esc(x.name)}</b>${typeof x.klang==='string'&&/^audio\/.+\.mp3$/.test(x.klang)?`<button class="btn sm alt" data-clip="${esc(x.klang.slice(6,-4))}" aria-label="${esc(x.name)} anhören">🔊 Anhören</button>`:''}</div>`),
     notenblaetter:()=>nb.notenblaetter.map(x=>`<div class="mel blatt" data-blatt="${esc(x.id)}"><b>${esc(x.benannt&&KATALOG.melodien[x.melodie]?KATALOG.melodien[x.melodie].name:'Notenblatt')}</b><div class="zeile">${x.noten?notenbildVon(x.noten):''}<div class="row2">${x.summen?`<button class="btn sm alt" data-nbsummen="${esc(x.summen)}">🎶 Ich summe es</button>`:''}</div></div><p class="note wo">${esc(woText(x.wo))}</p></div>`),
-    fragen:()=>nb.fragen.map(q=>`<li>${esc(q.text)}</li>`)};
+    fragen:()=>LISTEN.fragen().map(x=>liHtml(x,x.text,false,true))};
   const LEER={melodien:'Noch keine Melodie notiert. Hör dich in der Stadt um!',gelernt:'Noch nichts notiert.',instrumente:'Noch kein Instrument gefunden. Vielleicht versteckt sich irgendwo ein Nussknacker?',notenblaetter:'Noch kein Notenblatt gefunden.',fragen:'Gerade keine offenen Fragen. Schau dich weiter um!'};
   const LISTE={gelernt:'gel',fragen:'gel'};
   const kopfVon=id=>`<h3 class="abschnitt">${esc(REITER.find(r=>r[0]===id)[2])}</h3>`;
@@ -1515,11 +1531,31 @@ function notizbuch(tab='melodien'){
   const seiten=messer=>{const out=[];
     const seite=(id,erste,teile)=>(erste?kopfVon(id)+(id==='gelernt'?sammlung():''):'')+(LISTE[id]?`<ul class="${LISTE[id]}">${teile.join('')}</ul>`:teile.join(''));
     const passt=html=>{if(!messer)return true;setHTML(messer,html);return messer.scrollHeight<=messer.clientHeight+1};
+    /* Gelernt und Fragen im niedrigen Querformat: Text fließt wie im Buch, ein Eintrag, der unten nicht mehr ganz passt, läuft auf der nächsten Seite weiter */
+    const fliessend=id=>{
+      const P=[];let cur=[];
+      for(const x of LISTEN[id]()){
+        let w=x.text.split(' '),weiter=false;
+        while(w.length){
+          const erste=P.length===0,ganz=liHtml(x,w.join(' '),weiter,true);
+          if(passt(seite(id,erste,[...cur,ganz]))){cur.push(ganz);break}
+          let k=teilWorte(w.length-1,n=>passt(seite(id,erste,[...cur,liHtml(x,w.slice(0,n).join(' '),weiter,false)])));
+          if(w.length-k===1&&k>3)k--; // kein einzelnes Wort allein auf der nächsten Seite
+          if(k<3&&cur.length){P.push(cur);cur=[];continue}
+          k=Math.max(k,1);
+          cur.push(liHtml(x,w.slice(0,k).join(' '),weiter,false));P.push(cur);cur=[];w=w.slice(k);weiter=true}}
+      if(cur.length)P.push(cur);
+      return P};
     for(const id of IDS){const e=eintraege[id]();
       if(!e.length){out.push({id,html:seite(id,true,[])+`<p class="note">${LEER[id]}</p>`});continue}
-      const kopfAllein=!passt(seite(id,true,[e[0]])); // schon der erste Eintrag passt nicht unter die Überschrift: sie bekommt eine eigene Seite
-      if(kopfAllein)out.push({id,html:seite(id,true,[])});
-      seitenAufteilen(e,(teile,erste)=>passt(seite(id,erste&&!kopfAllein,teile))).forEach((teile,i)=>out.push({id,html:seite(id,i===0&&!kopfAllein,teile)}))}
+      let P;
+      if(messer&&LISTEN[id]&&eng())P=fliessend(id);
+      else{
+        const kopfAllein=!passt(seite(id,true,[e[0]])); // schon der erste Eintrag passt nicht unter die Überschrift: sie bekommt eine eigene Seite
+        P=seitenAufteilen(e,(teile,erste)=>passt(seite(id,erste&&!kopfAllein,teile)));
+        if(kopfAllein)P=[[],...P]}
+      if(doppel())P=seitenAusgleichen(P,(teile,i)=>passt(seite(id,i===0,teile)));
+      P.forEach((teile,i)=>out.push({id,html:seite(id,i===0,teile)}))}
     if(messer)setHTML(messer,'');
     return out};
   /* Ansichten: im Querformat eine Doppelseite (zwei Seiten desselben Abschnitts), im Hochformat eine Seite */
@@ -2175,7 +2211,7 @@ function karteOeffnen(von){
   ov.className='ov2 karte';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Karte');ov.tabIndex=-1;
   const wege=geo.wege.map(w=>`<polyline class="kunter" points="${w}"/><polyline class="kpfad" points="${w}"/>`).join('');
   const pins=geo.pins.map(p=> `<g class="pin${p.hier?' hier':''}${zu2(p.id)?' gesperrt':''}${p.id===zielSt?' ziel':''}" data-st="${p.id}" transform="translate(${p.x} ${p.y})"><circle class="punkt" r="3.4"/><text x="${(p.lx-p.x).toFixed(1)}" y="${(p.ly-p.y).toFixed(1)}" text-anchor="${p.anker}">${esc(p.name)}</text><circle class="treffer" r="7"/></g>`).join('');
-  setHTML(ov,`<div class="mbox"><div class="q">🗺️ Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><image href="img/karte.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${wege}${pins}<g id="kmarke" transform="translate(${S[aktuell].x} ${S[aktuell].y})"><circle r="2.4"/></g></svg><div class="kfuss"><div class="ziele" role="group" aria-label="Ziele">${Object.entries(S).map(([id,s])=>`<button class="btn sm${id===aktuell?' alt':''}${zu2(id)?' gesperrt':''}" data-st="${id}"${id===aktuell?' aria-label="'+esc(s.name)+' (hier)"':zu2(id)?' aria-label="'+esc(s.name)+' (noch zu)" title="'+esc(s.name)+'"':''}>${id===aktuell?'📍 '+esc(s.name):zu2(id)?'<span aria-hidden="true">🔒</span>':esc(s.name)}</button>`).join('')}</div><button class="btn sm alt" id="knb" aria-label="Notizbuch öffnen"><span aria-hidden="true">📒</span> Notizbuch</button><button class="btn sm alt" id="kzu">↩ Zurück</button></div></div>`);
+  setHTML(ov,`<div class="mbox"><div class="q"><img class="kbild" src="img/gegenstaende/stadtplan.webp" alt=""> Karte</div><svg viewBox="0 0 160 100" class="kartesvg" aria-hidden="true"><image href="img/karte.jpg" width="160" height="100" preserveAspectRatio="xMidYMid slice"/>${wege}${pins}<g id="kmarke" transform="translate(${S[aktuell].x} ${S[aktuell].y})"><circle r="2.4"/></g></svg><div class="kfuss"><div class="ziele" role="group" aria-label="Ziele">${Object.entries(S).map(([id,s])=>`<button class="btn sm${id===aktuell?' alt':''}${zu2(id)?' gesperrt':''}" data-st="${id}"${id===aktuell?' aria-label="'+esc(s.name)+' (hier)"':zu2(id)?' aria-label="'+esc(s.name)+' (noch zu)" title="'+esc(s.name)+'"':''}>${id===aktuell?'📍 '+esc(s.name):zu2(id)?'<span aria-hidden="true">🔒</span>':esc(s.name)}</button>`).join('')}</div><button class="btn sm alt" id="knb" aria-label="Notizbuch öffnen"><img class="kbild" src="img/ui/notizbuch-icon.webp" alt=""> Notizbuch</button><button class="btn sm alt" id="kzu">↩ Zurück</button></div></div>`);
   let wache=0,unterwegs=false,ab=()=>{};
   const zu=()=>{clearInterval(wache);ab();ov.remove();if(play)play.inert=false};
   const bleibe=()=>{zu();W.busy=false;fokus()};
@@ -2440,4 +2476,4 @@ if(typeof document!=='undefined')document.addEventListener('click',e=>{
     const sp=e.target.closest&&e.target.closest('.spielerwahl [data-sp]');
     if(sp){document.querySelectorAll('.spielerwahl [data-sp]').forEach(b=>b.classList.toggle('vorgemerkt',b===sp));sp.focus()}}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=="undefined")module.exports={Plakat,ortFolgePx,PIP_FOLGE,taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,gegenstandBild,taschenRaster,seitenAufteilen,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren,buehnenDatei,zettelOrt,zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,buehnenLage,BUEHNE,abspannZeilen,abspannLaenge,abspannTempo,abspannDauer,tafelSvg,tafelBildLage};
+if(typeof module!=="undefined")module.exports={Plakat,ortFolgePx,PIP_FOLGE,taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,gegenstandBild,taschenRaster,seitenAufteilen,seitenAusgleichen,teilWorte,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren,buehnenDatei,zettelOrt,zettelZeilen,zettelProBlatt,zettelBlaetter,zettelTeil,zettelWisch,buehnenLage,BUEHNE,abspannZeilen,abspannLaenge,abspannTempo,abspannDauer,tafelSvg,tafelBildLage};

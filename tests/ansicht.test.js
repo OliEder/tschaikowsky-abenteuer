@@ -827,7 +827,7 @@ test('Tafel „Ende“: mit Bild ein <image> ohne Text, in jedem Format im Rahme
 });
 
 /* ---------- Bilder der Gegenstände, Raster der Tasche, Seiten des Notizbuchs ---------- */
-const{gegenstandBild,taschenRaster,seitenAufteilen}=require('../ansicht.js');
+const{gegenstandBild,taschenRaster,seitenAufteilen,seitenAusgleichen,teilWorte}=require('../ansicht.js');
 const{GEGENSTAENDE:GG,KATALOG:KK}=require('../raeume.js');
 
 test('gegenstandBild: Instrument zeigt das Bild aus dem Katalog, Name als Alternativtext',()=>{
@@ -882,4 +882,26 @@ test('seitenAufteilen: ein zu großer Eintrag bekommt eine eigene Seite, leer er
 test('gegenstandBild: jeder Gegenstand hat ein Bild, und die Datei liegt im Projekt',()=>{
   const fs=require('node:fs'),path=require('node:path');
   for(const id of Object.keys(GG)){const b=gegenstandBild(GG,KK,id);assert.ok(b,id+' ohne Bild');assert.ok(fs.existsSync(path.join(__dirname,'..',b.src)),id+': '+b.src);assert.ok(b.alt)}
+});
+
+test('seitenAusgleichen: die letzte Doppelseite wird je zur Hälfte links und rechts gefüllt',()=>{
+  assert.deepEqual(seitenAusgleichen([[1,2,3,4]],null),[[1,2],[3,4]],'eine volle linke Seite, rechts nichts: halbieren');
+  assert.deepEqual(seitenAusgleichen([[1,2,3]],null),[[1,2],[3]]);
+  assert.deepEqual(seitenAusgleichen([[1,2,3,4,5,6,7],[8]],null),[[1,2,3,4],[5,6,7,8]],'links sieben, rechts einer: 4 und 4');
+  assert.deepEqual(seitenAusgleichen([[1,2],[3,4],[5,6]],null),[[1,2],[3,4],[5],[6]],'nur die letzte Ansicht wird angefasst');
+  assert.deepEqual(seitenAusgleichen([[1]],null),[[1]],'ein einzelner Eintrag bleibt');
+  assert.deepEqual(seitenAusgleichen([[]],null),[[]]);
+  assert.deepEqual(seitenAusgleichen([[1,2,3,4]],null,1),[[1,2,3,4]],'bei einer Seite (hochkant) ändert sich nichts');
+});
+test('seitenAusgleichen: passt eine Hälfte nicht, bleibt alles',()=>{
+  const S=[[1,2,3],[4]];
+  assert.deepEqual(seitenAusgleichen(S,(t,i)=>false),S);
+  const ok=seitenAusgleichen([[1,2,3,4]],(t,i)=>t.length<=2&&(i===0||i===1));
+  assert.deepEqual(ok,[[1,2],[3,4]]);
+});
+test('teilWorte: größte Zahl Wörter, die noch passt (0, wenn keines passt)',()=>{
+  assert.equal(teilWorte(10,n=>n<=4),4);
+  assert.equal(teilWorte(10,n=>true),10);
+  assert.equal(teilWorte(10,n=>false),0);
+  assert.equal(teilWorte(0,n=>true),0);
 });

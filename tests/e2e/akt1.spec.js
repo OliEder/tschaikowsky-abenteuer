@@ -1845,15 +1845,16 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       for (let i = 0; i < 10 && !da; i++) { await page.keyboard.press('Tab'); da = await p.evaluate(e => e === document.activeElement); }
       expect(da).toBe(true);
       const soll = await page.evaluate(() => WELT.notizbuch(W.z, KATALOG, RAEUME).gelernt.map(x => x.text));
-      const gesehen = new Set();
-      for (let k = 0; k < 10; k++) {
+      const gesehen = new Set(), stuecke = []; // lange Einträge laufen im niedrigen Querformat über den Seitenwechsel: die Teile werden der Reihe nach zusammengesetzt
+      for (let k = 0; k < 20; k++) {
         const s2 = await p.evaluate(e => ({ sh: e.scrollHeight, ch: e.clientHeight, abschnitt: document.querySelector('.ov2.notizbuch [aria-selected="true"]').dataset.t, li: [...e.querySelectorAll('li')].map(l => l.firstChild.textContent.trim()) }));
         if (s2.abschnitt !== 'gelernt') break;
         expect(s2.sh, `Seite ${k} ohne Überlauf`).toBeLessThanOrEqual(s2.ch + 2);
-        s2.li.forEach(t => gesehen.add(t));
+        s2.li.forEach(t => { gesehen.add(t); stuecke.push(t); });
         await page.keyboard.press(k % 2 ? 'PageDown' : 'ArrowRight');
       }
-      for (const t of soll) expect(gesehen.has(t), t).toBe(true);
+      const gesamt = stuecke.join(' ');
+      for (const t of soll) expect(gesehen.has(t) || gesamt.includes(t), t).toBe(true);
       expect(await imNotizbuch(page)).toBe(true);
       expect(fehler).toEqual([]);
     });
