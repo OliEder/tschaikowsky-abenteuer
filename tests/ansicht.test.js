@@ -700,3 +700,70 @@ test('taktFazit: freundlich, ohne Note, nennt die Zahlen',()=>{
   const{taktFazit}=require('../ansicht.js');
   assert.match(taktFazit(3,1,4),/Alle 4 getroffen, 3 davon ganz genau/);assert.match(taktFazit(1,1,4),/2 von 4/);assert.match(taktFazit(0,0,4),/0 von 4/);assert.match(taktFazit(0,0,0),/mit/);
 });
+
+/* ---------- Plakat: Bildfolge, Einrollen, Fetzen (werkstatt/plakat/plakat.js, rein) ---------- */
+const PL=require('../werkstatt/plakat/plakat.js');
+const ECKE={bild:'img/anim/plakat-ecke-theater.webp',bilder:8,px:[750,451.67,44,44],folge:[0,1,0,1,0],takt:160,pause:2200};
+const ROLLE={px:[440,146,400,510],fetzen:[645,408]};
+
+test('szeneAbbildung: slice füllt die Szene 160×100 mit dem Raumbild 1280×714, mittig beschnitten',()=>{
+  const a=PL.szeneAbbildung();nah(a.s,100/714);nah(a.oy,0);nah(a.ox,(160-1280*100/714)/2);
+  const r=PL.pxZuSzene([0,0,1280,714]);nah(r.h,100);nah(r.w,1280*100/714);
+  const m=PL.pxZuSzene([640,357,0.001,0.001]);nah(m.x,80);nah(m.y,50); // die Bildmitte liegt in der Szenenmitte
+  const hoch=PL.szeneAbbildung(1000,1000);nah(hoch.s,.16);nah(hoch.ox,0);nah(hoch.oy,(100-160)/2);
+});
+
+test('bildfolgeDaten: prüft, ergänzt folge und Dauerschleife, lehnt Unbrauchbares ab',()=>{
+  assert.deepEqual(PL.bildfolgeDaten(ECKE),{...ECKE});
+  const pip=PL.bildfolgeDaten({bild:'img/anim/pip-fetzen.webp',bilder:8,takt:125,px:[545,714,170,302]});
+  assert.deepEqual(pip.folge,[0,1,2,3,4,5,6,7]);assert.equal(pip.pause,0);
+  assert.equal(PL.bildfolgeDaten({bild:'img/anim/a.webp',bilder:2}).px,null); // ohne px: füllt das Element
+  for(const schlecht of[null,{},{...ECKE,bild:'http://fremd.example/x.webp'},{...ECKE,bild:'../x.webp'},{...ECKE,bilder:0},{...ECKE,folge:[0,8]},{...ECKE,folge:[0.5]},{...ECKE,px:[1,2,3]},{...ECKE,px:[1,2,0,5]}])
+    assert.equal(PL.bildfolgeDaten(schlecht),null,JSON.stringify(schlecht));
+  assert.equal(PL.bildfolgeDaten({...ECKE,takt:-5}).takt,125);
+  assert.equal(PL.bildfolgeDaten({...ECKE,pause:-1}).pause,0);
+});
+
+test('bildfolgeBild: Folge 0,1,0,1,0 mit Pause, danach von vorn; Dauerschleife ohne Pause',()=>{
+  const d=PL.bildfolgeDaten(ECKE);
+  assert.deepEqual([0,159,160,319,320,480,640,799].map(t=>PL.bildfolgeBild(d,t)),[0,0,1,1,0,1,0,0]);
+  assert.equal(PL.bildfolgeBild(d,800),0);assert.equal(PL.bildfolgeBild(d,800+2199),0); // Pause: Ruhe auf dem ersten Bild
+  assert.equal(PL.bildfolgeBild(d,3000+160),1);assert.equal(PL.bildfolgeBild(d,-1),0); // neuer Durchlauf; Zeit vor dem Start bricht nicht
+  const pip=PL.bildfolgeDaten({bild:'img/anim/pip-fetzen.webp',bilder:8,takt:125});
+  assert.deepEqual([0,125,875,1000,1125].map(t=>PL.bildfolgeBild(pip,t)),[0,1,7,0,1]);
+});
+
+test('einrollenFortschritt: sanft von 0 bis knapp unter 1, nie rückwärts, nie außerhalb',()=>{
+  assert.equal(PL.einrollenFortschritt(-50),0);assert.equal(PL.einrollenFortschritt(0),0);
+  nah(PL.einrollenFortschritt(PL.EINROLLEN_MS),.93);nah(PL.einrollenFortschritt(99999),.93);
+  let v=-1;for(let ms=0;ms<=2000;ms+=50){const t=PL.einrollenFortschritt(ms);assert.ok(t>=v);v=t}
+  assert.ok(PL.einrollenFortschritt(PL.EINROLLEN_MS/2)>.4&&PL.einrollenFortschritt(PL.EINROLLEN_MS/2)<.5);
+});
+
+test('einrollenLage: die Kante wandert von unten nach oben, die Rolle wird dicker und bleibt im Plakat',()=>{
+  const l0=PL.einrollenLage(0,ROLLE);nah(l0.kante,656);assert.equal(l0.sichtbar,false);
+  const l1=PL.einrollenLage(1,ROLLE);nah(l1.kante,146);nah(l1.dick,36);
+  let vorher=PL.einrollenLage(0,ROLLE);
+  for(let t=.05;t<=1;t+=.05){const l=PL.einrollenLage(t,ROLLE);
+    assert.ok(l.kante<vorher.kante,'Kante steigt');assert.ok(l.dick>vorher.dick,'Rolle wird dicker');
+    assert.ok(l.rolleOben>=146-1e-9,'nie über dem Plakat');vorher=l}
+  assert.equal(PL.einrollenLage(2,ROLLE).kante,146);assert.equal(PL.einrollenLage(-1,ROLLE).kante,656); // außerhalb abgeschnitten
+});
+
+test('fetzenFrei: erst wenn die Rolle den Notenfetzen (Oberkante 408) erreicht',()=>{
+  assert.equal(PL.fetzenFrei(0,ROLLE),false);
+  assert.equal(PL.fetzenFrei(.3,ROLLE),false); // Kante 503
+  assert.equal(PL.fetzenFrei(.5,ROLLE),true); // Kante 401 < 418
+  assert.equal(PL.fetzenFrei(.93,ROLLE),true);
+  // monoton: einmal frei, bleibt frei
+  let frei=false;for(let t=0;t<=1;t+=.01){const f=PL.fetzenFrei(t,ROLLE);assert.ok(!frei||f);frei=f}
+});
+
+test('fetzenFall und pipAuftritt: Schlüsselbilder wachsen mit dem Maßstab und enden unter dem Bild',()=>{
+  const f=PL.fetzenFall(1),g=PL.fetzenFall(.14);
+  assert.equal(f.length,4);assert.equal(f[0].offset,0);assert.equal(f[3].offset,1);
+  assert.match(f[3].transform,/translate\(-4\.000px,400\.000px\)/);assert.match(g[3].transform,/translate\(-0\.560px,56\.000px\)/);
+  // vom Fetzen (Szenenhöhe 408*0.14=57) bis 57+56 > 100: er verlässt die Szene
+  assert.ok(408*100/714+400*100/714>100);
+  const p=PL.pipAuftritt(.14);assert.equal(p[0].transform,'translateY(0px)');assert.match(p[1].transform,/-29\.680px/);
+});
