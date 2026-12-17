@@ -167,3 +167,152 @@ test('laengenBalken: gestrecktes Tempo streckt die Balken',()=>{
 test('balkenFarbe: je Knopf eine Farbe, beide verschieden',()=>{
   assert.notEqual(T.BALKEN_FARBEN[0],T.BALKEN_FARBEN[1]);assert.equal(T.BALKEN_FARBEN.length,2);
 });
+test('balkenDeckkraft: 30 Prozent am Anfang, 100 bei erfülltem Halten, dazwischen gleichmäßig, begrenzt',()=>{
+  nah(T.balkenDeckkraft(0,1),.3);nah(T.balkenDeckkraft(.5,1),.65);nah(T.balkenDeckkraft(1,1),1);
+  nah(T.balkenDeckkraft(5,1),1);nah(T.balkenDeckkraft(-2,1),.3);nah(T.balkenDeckkraft(.3,0),1);
+});
+test('balkenRest: das rechte Ende läuft im Tempo der Musik auf den Kreis zu und bleibt bei 0',()=>{
+  nah(T.balkenRest(.6,2,1.5),.6);nah(T.balkenRest(.6,2,2),.6);nah(T.balkenRest(.6,2,2.25),.35);nah(T.balkenRest(.6,2,2.6),0);nah(T.balkenRest(.6,2,9),0);
+});
+test('knopfLage: ein Knopf auf der Mittellinie, zwei Knöpfe über und unter der Linie (erster Knopf oben), kleinere Kreise',()=>{
+  const a=T.knopfLage(1,0),o=T.knopfLage(2,0),u=T.knopfLage(2,1);
+  assert.equal(a.dy,0);assert.ok(o.dy<0&&u.dy>0);nah(o.dy,-u.dy);
+  assert.ok(o.r<a.r);assert.ok(u.dy-o.dy>=o.r*2,'die Kreise überdecken sich nicht');
+});
+test('abgangArt: ab 90 kräftig spritzen, ab 50 klein spritzen, darunter herunterfallen',()=>{
+  assert.deepEqual(T.abgangArt(100),{art:'spritzen',staerke:'kraeftig'});assert.deepEqual(T.abgangArt(90),{art:'spritzen',staerke:'kraeftig'});
+  assert.deepEqual(T.abgangArt(89.9),{art:'spritzen',staerke:'klein'});assert.deepEqual(T.abgangArt(50),{art:'spritzen',staerke:'klein'});
+  assert.deepEqual(T.abgangArt(49.9),{art:'fallen',staerke:null});assert.deepEqual(T.abgangArt(0),{art:'fallen',staerke:null});
+});
+
+/* ---------- eine Uhr (Schritt 1) ---------- */
+test('Kontextzeit und Spielzeit rechnen sich ineinander um',()=>{
+  nah(T.kontextSpiel(12.5,10),2.5);nah(T.kontextSpiel(9,10),-1);
+  nah(T.spielKontext(2.5,10),12.5);
+  for(const t of[-3.2,0,1.234,40])nah(T.kontextSpiel(T.spielKontext(t,7.77),7.77),t);
+});
+test('zeitgeberArt: Aufnahme im Originaltempo über den Puffer, in langsamen Tempi und bei Fehlern über das Audio-Element',()=>{
+  const ok={kontextLaeuft:true,aufnahme:true,rate:1,puffer:true};
+  assert.equal(T.zeitgeberArt(ok),'kontext');
+  assert.equal(T.zeitgeberArt({...ok,rate:.8}),'element');                    // Puffer würde die Tonhöhe senken
+  assert.equal(T.zeitgeberArt({...ok,puffer:false}),'element');               // Laden oder Dekodieren schlug fehl
+  assert.equal(T.zeitgeberArt({...ok,kontextLaeuft:false}),'element');        // Kontext nicht aktiv (keine Geste)
+  assert.equal(T.zeitgeberArt({...ok,aufnahme:false,rate:.6,puffer:false}),'kontext');   // selbst spielen: nichts wird gestreckt
+  assert.equal(T.zeitgeberArt({...ok,aufnahme:false,kontextLaeuft:false}),'uhr');        // ohne Kontext nur die Uhr des Browsers
+});
+test('latenzStart: Ausgabeverzögerung des Geräts in ganzen Millisekunden, begrenzt',()=>{
+  assert.equal(T.latenzStart(.0234,.01),23);assert.equal(T.latenzStart(undefined,.0104),10);
+  assert.equal(T.latenzStart(0,0),0);assert.equal(T.latenzStart(undefined,undefined),0);
+  assert.equal(T.latenzStart(.9,0),250);assert.equal(T.latenzStart(NaN,.02),20);
+});
+
+/* ---------- selbst spielen im Kreis (Schritt 2) ---------- */
+const katalogRunde=(e,kat,o)=>T.rundenNoten(T.eAusKatalog(e,kat),Object.assign({takte:99,katalog:kat,kreuze:2},o));
+test('tonMidi: Ton wie im Katalog in Halbtonzahl',()=>{
+  assert.equal(T.tonMidi('c4'),60);assert.equal(T.tonMidi('f#5'),78);assert.equal(T.tonMidi('bb4'),70);assert.equal(T.tonMidi('a4'),69);assert.throws(()=>T.tonMidi('x'));
+});
+test('Grundtempo aus den Zeitmarken: ein Takt in Sekunden',()=>{nah(T.grundTakt(MARSCH),1.905,1e-3);nah(T.grundTakt(WALZER),1.125,1e-3)});
+test('Noten aus dem Katalog ohne zeiten.json: Zeiten aus Takt, Achtelwerten und Grundtempo, so schnell wie die Aufnahme',()=>{
+  for(const[e,kat,inst]of[[MARSCH,KM,'floete'],[WALZER,KW,'floete'],[MARSCH,KM,'triangel'],[MARSCH,KM,'tamburin'],[WALZER,KW,'tamburin']]){
+    const B=katalogRunde(e,kat,{instrument:inst,rate:1}),A=T.rundenNoten(e,{instrument:inst,takte:B.takt1-B.takt0+1,rate:1,katalog:kat,kreuze:2});
+    assert.equal(B.noten.length,A.noten.length,inst+' '+kat.takt);
+    B.noten.forEach((n,i)=>{assert.ok(Math.abs(n.t-A.noten[i].t)<.12,`${inst} ${i}: ${n.t} gegen ${A.noten[i].t}`);assert.equal(n.knopf,A.noten[i].knopf);if(n.achtel)assert.equal(n.achtel,A.noten[i].achtel)});
+    assert.ok(Math.abs(B.ende-A.ende)<.1,`${inst}: Ende ${B.ende} gegen ${A.ende}`)}
+  const F=katalogRunde(MARSCH,KM,{instrument:'floete',rate:.6});
+  nah(F.ende,4*1.905/.6,.01);assert.equal(F.noten.length,14);assert.equal(F.noten[3].midi,76);
+  const W=katalogRunde(WALZER,KW,{instrument:'floete',rate:1});assert.equal(W.takt1-W.takt0+1,3);assert.equal(W.noten.length,5);
+});
+test('Durchgänge hängen ohne Lücke aneinander, auch bei Tempowechsel an der Naht',()=>{
+  const P1=katalogRunde(MARSCH,KM,{instrument:'floete',rate:1}),P2=katalogRunde(MARSCH,KM,{instrument:'floete',rate:1.1});
+  const G=T.gesamtRunde(P1),n1=G.noten.length;
+  assert.equal(G.durchgaenge.length,1);assert.ok(G.noten.every(n=>n.dg===0));
+  const neu=T.durchgangAnhaengen(G,P1);                    // gleiches Tempo
+  assert.equal(neu.length,n1);assert.equal(G.noten.length,2*n1);assert.equal(G.durchgaenge.length,2);
+  nah(G.noten[n1].t-G.noten[0].t,P1.ende);                 // die erste Note des nächsten Durchgangs liegt genau einen Durchgang später
+  nah(G.ende,2*P1.ende);assert.ok(G.noten.every((n,i,l)=>!i||l[i-1].t<n.t));assert.equal(G.noten[n1].dg,1);assert.equal(G.noten[n1].i,n1);
+  const alt=G.ende;T.durchgangAnhaengen(G,P2);               // schnellerer dritter Durchgang
+  nah(G.noten[2*n1].t-G.noten[n1].t,P1.ende);nah(G.noten[2*n1].t,alt+P2.noten[0].t);nah(G.ende,alt+P2.ende);
+  assert.deepEqual(G.durchgaenge.map(d=>[d.dg,Math.round(d.start*1000)/1000]),[[0,0],[1,Math.round(P1.ende*1000)/1000],[2,Math.round(alt*1000)/1000]]);
+  assert.equal(G.taktlinien.filter(t=>t>=0).length,new Set(G.taktlinien.map(t=>Math.round(t*1000))).size-G.taktlinien.filter(t=>t<0).length);   // Taktstrich an der Naht nur einmal
+  assert.equal(G.ticks.length,P1.ticks.length*2+P2.ticks.length);assert.ok(G.ticks.every((k,i,l)=>!i||l[i-1].t<k.t));
+  assert.equal(G.vorTicks.length,P1.vorTicks.length);
+});
+test('Wertung je Durchgang, die Serie läuft über die Naht weiter',()=>{
+  const P=katalogRunde(MARSCH,KM,{instrument:'floete',rate:1}),G=T.gesamtRunde(P),R=T.neueRunde(G.noten,{});
+  T.durchgangAnhaengen(G,P);R.anhaengen();assert.equal(R.zustand.length,2*P.noten.length);
+  G.noten.forEach((n,i)=>{R.druck(0,n.t,'t'+i);R.los('t'+i,n.t+n.d)});R.zeit(Infinity);
+  const w0=T.wertungDurchgang(G.noten,R.zustand,0),w1=T.wertungDurchgang(G.noten,R.zustand,1);
+  assert.equal(w0.gesamt,14);assert.equal(w1.gesamt,14);assert.equal(w0.getroffen,14);assert.equal(w1.getroffen,14);
+  assert.equal(w0.wert,Math.round(w0.durchschnitt));assert.ok(w0.geschafft);assert.equal(w1.serie,14);
+  assert.ok(R.zustand[14].faktor>R.zustand[13].faktor-1e-9);                  // der Faktor wächst über die Naht weiter
+  assert.equal(R.ergebnis().gesamt,28);
+  const R2=T.neueRunde(G.noten.slice(0,14),{});R2.zeit(Infinity);                    // gar nicht gespielt: keine Punkte
+  assert.equal(T.wertungDurchgang(G.noten.slice(0,14),R2.zustand,0).wert,0);
+});
+test('Tempo: feinere Stufen, eine Stufe schneller nur nach einem guten Durchgang und wenn nicht „Tempo halten“',()=>{
+  assert.deepEqual(T.SELBST_RATEN.slice(0,6),[.6,.7,.8,.9,1,1.1]);
+  assert.equal(T.stufeSchneller(.6),.7);assert.equal(T.stufeSchneller(.8),.9);assert.equal(T.stufeSchneller(1),1.1);assert.equal(T.stufeSchneller(1.3),1.3);
+  assert.equal(T.tempoName(.6),'schnecke');assert.equal(T.tempoName(1),'marsch');assert.equal(T.tempoName(.9),'t90');
+  const gut={gesamt:14,fertig:12,durchschnitt:110*12/14,wert:94,summe:110*12,mittelFertig:110};
+  assert.equal(T.schnellerWerden(gut,{schwelle:100}),true);
+  assert.equal(T.schnellerWerden(gut,{schwelle:100,halten:true}),false);
+  assert.equal(T.schnellerWerden({...gut,mittelFertig:80},{schwelle:100}),false);
+  assert.equal(T.schnellerWerden({...gut,fertig:5},{schwelle:100}),false);           // zu wenig beurteilt
+});
+test('Entscheidungszeit: mindestens 60 Prozent des Durchgangs sind gespielt, und die Noten des nächsten erscheinen erst nach der Entscheidung im Bild',()=>{
+  nah(T.entscheidungsZeit(7.62,6.2),.6*7.62);          // kurzer Durchgang: erst nach 60 Prozent
+  nah(T.entscheidungsZeit(30,6.2),30-6.2);             // langer Durchgang: so spät, dass die neuen Noten gerade ins Bild kommen
+  nah(T.entscheidungsZeit(3,6.2),1.8);
+});
+test('leerer Durchgang: ohne Eingabe über einen ganzen Durchgang endet das Spielen von selbst',()=>{
+  assert.equal(T.leerlauf([3,0]),true);assert.equal(T.leerlauf([0]),true);assert.equal(T.leerlauf([0,2]),false);assert.equal(T.leerlauf([]),false);
+});
+
+
+/* ---------- Einmessen durch Mitzählen (Schritt 3) ---------- */
+const SOLL=[0,.5,1,1.5],spaet=(ms,l)=>l.map(t=>t+ms/1000);
+test('Versatz aus Tippern: Median der Abweichungen zur Zählzeit',()=>{
+  assert.equal(T.versatzAusTippern(spaet(80,SOLL),SOLL).versatz,80);
+  assert.equal(T.versatzAusTippern(spaet(-60,SOLL),SOLL).versatz,-60);
+  assert.equal(T.versatzAusTippern([.07,.59,1.09,1.58],SOLL).versatz,85);            // Abweichungen 70, 90, 90, 80: Median 85
+  assert.equal(T.versatzAusTippern(spaet(80,[0,.5,1,1.5,2,2.5]),[0,.5,1,1.5,2,2.5]).versatz,80);
+});
+test('Versatz: nur mit mindestens drei Tippern, die gleichmäßig liegen; Ausreißer zählen nicht',()=>{
+  const z=T.versatzAusTippern(spaet(80,SOLL).slice(0,2),SOLL);assert.equal(z.versatz,null);assert.equal(z.grund,'zu wenige');
+  assert.equal(T.versatzAusTippern([],SOLL).versatz,null);
+  const u=T.versatzAusTippern([-.05,.63,1.0,1.61],SOLL);assert.equal(u.versatz,null);assert.equal(u.grund,'ungleichmäßig');   // -50, 130, 0, 110
+  assert.equal(T.versatzAusTippern([.08,.58,1.08,1.9],SOLL).versatz,80);            // ein Ausreißer (400 ms) fällt heraus, drei bleiben
+  assert.equal(T.versatzAusTippern([.08,.58,1.9,2.4],[0,.5,1,1.5]).versatz,null);   // zwei Ausreißer: nur noch zwei übrig
+  assert.equal(T.versatzAusTippern([.08,.58,1.08,1.58,.31],SOLL).versatz,80);        // ein Tipper zwischen den Zählzeiten stört nicht
+  assert.equal(T.versatzAusTippern([.08,.08,.08,.58],SOLL).versatz,null);            // dreifaches Tippen auf eine Zählzeit zählt einmal
+});
+test('Versatz: auf ±250 ms begrenzt, gleitend nachgeführt (neuer Wert zu einem Drittel)',()=>{
+  const lang=[0,1,2,3];assert.equal(T.versatzAusTippern(spaet(320,lang),lang).versatz,250);assert.equal(T.versatzAusTippern(spaet(-320,lang),lang).versatz,-250);
+  assert.equal(T.begrenzen(300),250);assert.equal(T.begrenzen(-300),-250);assert.equal(T.begrenzen(12.4),12);
+  assert.equal(T.versatzNachfuehren(undefined,80),80);assert.equal(T.versatzNachfuehren(null,80),80);   // noch nichts gespeichert: der erste Wert gilt ganz
+  assert.equal(T.versatzNachfuehren(60,90),70);assert.equal(T.versatzNachfuehren(100,-200),0);assert.equal(T.versatzNachfuehren(240,300),260>250?250:260);
+  let v=20;for(let k=0;k<3;k++)v=T.versatzNachfuehren(v,200);assert.ok(v>130&&v<=200);   // Wechsel auf Bluetooth stellt sich nach ein, zwei Runden ein
+  assert.equal(T.versatzNachfuehren(70,null),70);                                      // keine Messung: alter Wert bleibt
+});
+test('Mitzähl-Fenster liegt im zweiten Vorlauftakt',()=>{
+  const R=katalogRunde(MARSCH,KM,{instrument:'floete',rate:1}),F=T.mitzaehlFenster(R);
+  assert.equal(F.soll.length,4);nah(F.soll[0],-R.vor,.002);nah(F.soll[3],-R.vor/4,.002);nah(F.von,-R.vor-R.vor/8,.002);nah(F.bis,-R.vor/4+R.vor/8,.002);
+  const W=katalogRunde(WALZER,KW,{instrument:'tamburin',rate:.6}),G=T.mitzaehlFenster(W);assert.equal(G.soll.length,3);nah(G.bis,-W.vor/3/2,.002);
+});
+
+/* ---------- Starttempo je Instrument (Schritt 4) ---------- */
+test('Einsätze je Sekunde: Zahl der Noten durch die Länge der Runde, bei jedem Tempo',()=>{
+  const R=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate:1,katalog:KM,kreuze:2}),L=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate:.6,katalog:KM,kreuze:2});
+  nah(T.einsaetzeJeSekunde(R),14/7.62,.02);nah(T.einsaetzeJeSekunde(L),T.einsaetzeJeSekunde(R)*.6,1e-3);
+});
+test('empfohlenesTempo: etwa ein Einsatz je Sekunde, wenig Einsätze bleiben im Originaltempo',()=>{
+  assert.equal(T.empfohlenesTempo(.9),'marsch');assert.equal(T.empfohlenesTempo(1.05),'marsch');
+  assert.equal(T.empfohlenesTempo(1.85),'schnecke');assert.equal(T.empfohlenesTempo(4),'schnecke');assert.equal(T.empfohlenesTempo(.3),'marsch');
+  assert.equal(T.empfohlenesTempo(1.35),'spaziergang');                          // 1,35 x 0,8 = 1,08
+  assert.equal(T.empfohlenesTempo(1.85,2),'marsch');                             // anderes Ziel
+});
+test('startTempo je Instrument und Stück: Triangel im Originaltempo, Flöte und Tamburin langsamer',()=>{
+  const s=(e,kat,inst)=>T.startTempo(e,kat,inst,2);
+  assert.equal(s(MARSCH,KM,'triangel'),'marsch');assert.equal(s(MARSCH,KM,'floete'),'schnecke');assert.equal(s(MARSCH,KM,'tamburin'),'schnecke');
+  assert.equal(s(WALZER,KW,'triangel'),'marsch');assert.equal(s(WALZER,KW,'floete'),'schnecke');assert.equal(s(WALZER,KW,'tamburin'),'schnecke');
+});
