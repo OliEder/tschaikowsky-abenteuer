@@ -233,17 +233,21 @@ const gueltigerSpieler=s=>typeof s==='string'&&Object.prototype.hasOwnProperty.c
 const heldBild=()=>{const s=W&&gueltigerSpieler(W.z.spieler);return s?SPIELER[s].bild:'img/held.svg'};
 let W=null; // laufendes Spiel: {z: Zustand, busy, sel: gewählter Gegenstand, zuletzt: zuletzt angetippter Ort}
 
-/* Gespeicherter Spielstand, voll geprüft. Ist er beschädigt oder veraltet, gibt es null (das Spiel beginnt neu).
-   Unbekannte Gegenstände in der Tasche werden entfernt, der übrige Fortschritt bleibt. */
+/* Gespeicherter Spielstand, voll geprüft. Ist er beschädigt (Tasche, Blätter, Flaggen, Erledigtes oder Stufen haben die falsche Form), gibt es null
+   (das Spiel beginnt neu). Unbekannte Gegenstände in der Tasche werden entfernt, der übrige Fortschritt bleibt.
+   Ein Fehler nur am Ort verwirft den Fortschritt nicht (Befund der Prüfung): Gibt es den Raum nicht (auch nach WELT.migriere nicht, das alte Räume umhängt),
+   steht das Kind im Startraum; ist nur die Position kaputt, am ersten Eingang seines Raums. */
 const einfach=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
 /* Erst prüfen, dann ergänzen: WELT.migriere gibt einem Stand aus der Zeit vor der Anfangsszene das Vorwissen und den Stadtplan
    (sonst käme er nie aus seinem Raum). Geprüft wird vorher, weil migriere fehlende Listen still ergänzen würde und ein beschädigter Stand dann als gültig gälte. */
 const weltZustand=()=>{
   const z=P.welt;
-  if(!einfach(z)||typeof z.raum!=='string'||!Object.prototype.hasOwnProperty.call(RAEUME,z.raum))return null;
-  if(!Array.isArray(z.pos)||z.pos.length!==2||!z.pos.every(n=>Number.isFinite(n)))return null;
+  if(!einfach(z)||typeof z.raum!=='string')return null;
   if(!Array.isArray(z.tasche)||!Array.isArray(z.blaetter)||![z.flaggen,z.erledigt,z.stufe].every(einfach))return null;
-  const m=WELT.migriere(z);
+  const m=WELT.migriere(z),kennt=r=>typeof r==='string'&&Object.prototype.hasOwnProperty.call(RAEUME,r);
+  const posGut=p=>Array.isArray(p)&&p.length===2&&p.every(n=>Number.isFinite(n));
+  if(!kennt(m.raum)){const s=WELT.neu(RAEUME,START);m.raum=s.raum;m.pos=s.pos.slice()}
+  else if(!posGut(m.pos))m.pos=Object.values(RAEUME[m.raum].eingaenge)[0].slice();
   return{...m,tasche:m.tasche.filter(g=>Object.prototype.hasOwnProperty.call(GEGENSTAENDE,g))}};
 const speichere=()=>{P.welt=W.z;save()};
 const ruhig=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -285,6 +289,13 @@ function tippstellenSchalter(){
    Befehlstaste, und nie Eingabe oder Leertaste auf einem Bedienelement außerhalb der Szene (Tab-Bedienung und Vorlesegeräte bleiben unberührt). */
 const TASTEN={links:['ArrowLeft','a','A'],rechts:['ArrowRight','d','D'],benutzen:['Enter',' ','e','E','ArrowUp','w','W']};
 const tastLauf={links:false,rechts:false,richtung:1,id:0,nah:null};
+/* Befund der Prüfung: Wer am Ende einer Sprechblase noch einmal Eingabe drückt, löste den Ort sofort wieder aus; schnelles Drücken ergab eine Schleife.
+   Drückt das Kind eine Benutzen-Taste, während etwas läuft (Sprechblase, Gespräch, Pult), merkt sich die Ansicht Ort und Zeit. Derselbe Ort wird mit einer
+   Benutzen-Taste erst wieder ausgelöst, wenn TAST_RUHE_MS lang keine gedrückt wurde (jeder abgewiesene Druck zählt neu) oder eine andere Taste kam
+   (Tab, Pfeil links oder rechts: eine neue Absicht). Maus und Finger sind nicht betroffen. */
+const TAST_RUHE_MS=700;
+let tastRuhe={id:null,t:-1e9};
+const tastGesperrt=id=>{if(id!==tastRuhe.id||performance.now()-tastRuhe.t>=TAST_RUHE_MS)return false;tastRuhe.t=performance.now();return true};
 const tastFrei=e=>{
   if(!W||!$('.play.welt')||$('.ov2')||$('.world.raetsel')||e.ctrlKey||e.metaKey||e.altKey)return false;
   const t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable=""],[contenteditable="true"]'))return false;
@@ -324,6 +335,10 @@ function tastSchritt(){
 function tastLos(){if(!tastLauf.id){tastLauf.t=performance.now();tastLauf.id=requestAnimationFrame(tastSchritt)}}
 function tastStop(){tastLauf.links=tastLauf.rechts=false}
 if(typeof document!=='undefined'){
+  document.addEventListener('keydown',e=>{ // in der Aufnahmephase: vor allen anderen Tastenhörern, solange busy noch den Stand vor diesem Druck zeigt
+    if(!W||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(!TASTEN.benutzen.includes(e.key)){tastRuhe.id=null;return}
+    if(W.busy)tastRuhe={id:W.zuletzt,t:performance.now()}},true);
   document.addEventListener('keydown',e=>{
     if(!tastFrei(e))return;
     const k=e.key,aufKnopf=e.target&&e.target.closest&&e.target.closest('button,a,[role="button"],[role="tab"]')&&!e.target.closest('#sc');
@@ -340,7 +355,7 @@ if(typeof document!=='undefined'){
       /* steht das Kind genau auf einem Versteck, findet es das (B8: mit der Tastatur suchen, ohne dass Tab es verrät) */
       const vs=RAEUME[W.z.raum].orte.find(o=>verborgen(o)&&WELT.sichtbar(W.z,o)&&Math.abs(o.x-W.z.pos[0])<=VERSTECK_NAH*raumMass());
       const id=(vs&&vs.id)||tastLauf.nah||nahZeigen();if(!id)return;
-      e.preventDefault();tastHinweisWeg();if(e.repeat)return;
+      e.preventDefault();tastHinweisWeg();if(e.repeat||tastGesperrt(id))return;
       return tippe(id)}
     if(e.repeat)return;
     const kl=k.length===1?k.toLowerCase():'';
@@ -465,7 +480,7 @@ function zeigeRaum(){
   /* Ein Tipp in die Fläche eines Orts löst ihn aus (die Figur läuft zur Stelle des Tipps auf ihrem Weg); andere Orte liegen darüber und gehen vor */
   sc.onclick=e=>{const g=e.target.closest('[data-id]'),f=e.target.closest('[data-fl]');if(g)tippe(g.dataset.id);else if(e.target.closest('#piptipp'))pipFragt();else if(f)tippe(f.dataset.fl,true,szenenPunkt(e));else leerKlick(e)};
   sc.onkeydown=e=>{if(W.busy||e.repeat)return; // läuft ein Gespräch, schaltet Enter oder Leertaste es weiter (document.onkeydown in dialog); eine gehaltene Taste löst nichts erneut aus
-    const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();tippe(g.dataset.id)}
+    const g=e.target.closest('[data-id]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();if(!tastGesperrt(g.dataset.id))tippe(g.dataset.id)}
     else if(e.target.closest('#piptipp')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();pipFragt()}};
   zeichneOrte();zeichneLeiste();knoepfe();pipStellen(z.pos[0],z.pos[1],false)}
 
@@ -704,6 +719,27 @@ function zielSchlaege(takte,takt,dauer){
   return aus}
 /* Wie gut sitzt ein Tipp zur Zeit t? genau (≤ 0,12 s), fast (≤ 0,25 s), sonst nichts (rein) */
 function taktBewertung(t,ziele){if(!ziele||!ziele.length)return{art:'nichts',i:-1};let i=0;for(let k=1;k<ziele.length;k++)if(Math.abs(ziele[k]-t)<Math.abs(ziele[i]-t))i=k;const d=Math.abs(ziele[i]-t);return{art:d<=.12?'genau':d<=.25?'fast':'nichts',i}}
+/* Mittippen mit Zielkreis (B18). Plan der ersten Takte aus den Zeiten einer Klangdatei (rein): Zählzeiten mit Gewicht (stark = die Eins, mittel, leicht),
+   z Zählzeiten je Takt, p Sekunden je Zählzeit, tEnde = Ende des letzten Takts. Ohne Zählzeiten in den Daten null (dann wird Mittippen nicht angeboten). */
+function taktPlan(e,takt,maxTakte){
+  if(!e||!Array.isArray(e.zaehlzeiten)||e.zaehlzeiten.length<2)return null;
+  const zz=e.zaehlzeiten,z0=zz[0][0],z=Math.max(...zz.filter(x=>x[0]===z0).map(x=>x[1])),n=maxTakte||(z===2?8:4),bet=e.betont||{1:'stark'};
+  const beats=zz.filter(x=>x[0]<z0+n&&Number.isFinite(x[2])).map(([tk,k,t])=>({takt:tk,zz:k,t,gewicht:bet[k]==='stark'||bet[k]==='mittel'?bet[k]:'leicht'}));
+  if(beats.length<2||z<2)return null;
+  const p=(beats[beats.length-1].t-beats[0].t)/(beats.length-1);
+  return{z,p,beats,t0:beats[0].t,tEnde:beats[beats.length-1].t+p,takt:takt||e.takt||null}}
+/* Welche Zählzeit trifft ein Tipp zur Zeit t? Die nächste noch nicht getroffene (im Modus „eins“ nur die Eins): genau (≤ 0,12 s), fast (≤ 0,25 s), sonst nichts (rein) */
+function tippZiel(t,beats,benutzt,modus){
+  let b=-1,d=Infinity;
+  (beats||[]).forEach((x,i)=>{if((benutzt&&benutzt.has(i))||(modus==='eins'&&x.gewicht!=='stark'))return;const a=Math.abs(x.t-t);if(a<d){d=a;b=i}});
+  return{art:b<0||d>.25?'nichts':d<=.12?'genau':'fast',i:b<0||d>.25?-1:b,d}}
+/* Zusammenfassung einer Runde, freundlich und ohne Note (rein) */
+function taktFazit(genau,fast,ziele){
+  const g=genau+fast;
+  if(!ziele)return 'Tipp beim nächsten Mal mit!';
+  if(g>=ziele)return `Wunderbar! Alle ${ziele} getroffen, ${genau} davon ganz genau.`;
+  if(g*2>=ziele)return `Schön! ${g} von ${ziele} getroffen, ${genau} davon ganz genau.`;
+  return `${g} von ${ziele} getroffen. Beim nächsten Mal wird es noch besser!`}
 let SPIEL=null,spielLaden=null,audioKtx=null;const spielPuffer={};
 function spielIndex(){if(spielLaden)return spielLaden;spielLaden=typeof fetch!=='function'?Promise.resolve(null):fetch('audio/spiel/index.json').then(x=>x.ok?x.json():null).then(j=>{SPIEL=j&&j.instrumente?j:null;return SPIEL}).catch(()=>null);return spielLaden}
 function ktx(){try{if(!audioKtx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;audioKtx=new A()}if(audioKtx.state==='suspended')audioKtx.resume();return audioKtx}catch(e){return null}}
@@ -722,17 +758,115 @@ function tonSpielen(ton){
 /* die gerade klingenden Einzeltöne (für Stopp) */
 const TOENE_AN=new Set();
 function toeneStill(){TOENE_AN.forEach(q=>{try{q.stop()}catch(e){}});TOENE_AN.clear()}
+/* ---------- Mittippen mit Zielkreis (B18) ----------
+   Ein fester Kreis ist die Tippfläche (mindestens 64 Pixel); die Zählzeiten laufen als Punkte von rechts auf ihn zu, die Eins groß. Das Kind tippt, wenn ein Punkt
+   in der Mitte liegt (Maus, Finger, Leertaste). Eine Runde: ein ganzer Takt Klicks im Tempo des Stücks mit großen Zahlen, dann setzt die Musik ein, vier Takte
+   (bei Zweivierteln acht); danach der Fazit-Satz, eine kurze Pause und die nächste Runde, bis das Kind stoppt. Anfangs zählt nur die Eins, das Kind kann auf alle
+   Zählzeiten umschalten. Die Punkte hängen an der Zeit der Musik (mu.currentTime), solange sie klingt, sonst an einer eigenen Uhr (Einzählen, Ton aus).
+   Bei „Bewegung reduzieren“ rücken die Punkte in ganzen Zählzeiten vor. Zustand zum Prüfen in window.__takt, Klicks in window.__klicks.
+   Wo die Daten keine Zählzeiten haben, wird das Mittippen nicht angeboten (taktPlan liefert null). */
+let tzErklaert=false;
+function klickSpielen(betont){
+  const T=SPIEL&&SPIEL.instrumente,ton=T&&(betont?T.triangel&&T.triangel.toene.gedaempft:T.tamburin&&T.tamburin.toene.schuettler);
+  if(!ton)return;(window.__klicks=window.__klicks||[]).push(ton.datei);
+  if(P.mute)return;
+  tonPuffer(ton.datei).then(buf=>{const c=ktx();if(!buf||!c)return;const q=c.createBufferSource();q.buffer=buf;q.connect(c.destination);q.start(0,Math.max(0,(ton.vorlauf_ms||0)/1000));TOENE_AN.add(q);q.onended=()=>TOENE_AN.delete(q)})}
+function taktSpiel(host,o){
+  host.classList.add('tz');
+  const g=gen,S={phase:'bereit',runde:0,modus:'eins',klicks:0,tipps:0,genau:0,fast:0,verpasst:0,ziele:0,rGenau:0,rFast:0,rZiele:0,aktiv:false,zahl:0};
+  window.__takt=S;
+  setHTML(host,`<div class="tz-erkl"><p>Tippe auf den Kreis, wenn ein Punkt genau in der Mitte ist. Der große Punkt ist die Eins. Vorher zählt es einen Takt ein.</p></div>
+<div class="tz-bahn"><span class="tz-demo" aria-hidden="true"></span><span class="tz-zahl" aria-hidden="true"></span><button type="button" class="tz-kreis" id="${o.kreisId}" aria-label="${esc(o.kreisText||'Im Takt tippen')}"><span aria-hidden="true">${o.kreisZeichen||''}</span></button></div>
+<div class="row2 tz-knoepfe"><button type="button" class="btn sm gold tz-los" data-tz="los">▶ Los</button><div class="row2 tz-modus" role="group" aria-label="Welche Zählzeiten?"><button type="button" class="btn sm gold" data-tzm="eins" aria-pressed="true">Nur die Eins</button><button type="button" class="btn sm alt" data-tzm="alle" aria-pressed="false">Alle Zählzeiten</button></div><button type="button" class="btn sm alt" data-tz="hilfe">❔ Wie geht das?</button></div>`);
+  const bahn=host.querySelector('.tz-bahn'),kreis=host.querySelector('.tz-kreis'),zahl=host.querySelector('.tz-zahl'),los=host.querySelector('[data-tz="los"]'),stand=o.stand;
+  let plan=null,punkte=[],benutzt=new Set(),zeit=[],raf=0,vStart=0,spaet=0;
+  const sag=t=>{if(stand)stand.textContent=t},phase=p=>{S.phase=p;host.dataset.phase=p};
+  host.dataset.phase='bereit';
+  const modus=m=>{S.modus=m;host.querySelectorAll('[data-tzm]').forEach(b=>{const an=b.dataset.tzm===m;b.classList.toggle('gold',an);b.classList.toggle('alt',!an);b.setAttribute('aria-pressed',String(an))});punkte.forEach(p=>p.el.classList.toggle('nebenher',m==='eins'&&p.b.gewicht!=='stark'))};
+  host.querySelectorAll('[data-tzm]').forEach(b=>b.onclick=()=>modus(b.dataset.tzm));
+  const istZiel=p=>S.modus==='alle'||p.b.gewicht==='stark';
+  /* die Zeit der Musik: die Datei, solange sie klingt, sonst die eigene Uhr (negativ während des Einzählens) */
+  const jetzt=()=>{
+    if(!P.mute&&S.phase==='spielt'&&!mu.paused&&mu.currentTime>0&&zeitenSchluessel(mu.currentSrc||mu.src)===o.schluessel)return mu.currentTime;
+    return(performance.now()-vStart)/1000-plan.z*plan.p+plan.t0};
+  const frame=()=>{
+    raf=0;if(g!==gen||!host.isConnected||!S.aktiv)return;
+    const t=jetzt(),br=bahn.clientWidth,kx=kreis.offsetLeft+kreis.offsetWidth/2,pps=Math.max(60,(br-kx-14)/2.2),stufen=ruhig();
+    punkte.forEach(p=>{
+      let dt=p.b.t-t;
+      if(stufen)dt=dt>0?Math.ceil(dt/plan.p-1e-9)*plan.p:(dt>-.25?0:-plan.p);
+      const sicht=dt>-.6&&dt<2.3,r=p.r;
+      if(sicht!==p.sicht){p.sicht=sicht;p.el.hidden=!sicht}
+      if(sicht)p.el.style.transform=`translate(${(kx+dt*pps-r).toFixed(1)}px,-50%)`;
+      if(!p.fertig&&p.b.t-t<-.25){p.fertig=true;if(istZiel(p)&&!benutzt.has(p.i)){S.verpasst++;S.ziele++;S.rZiele++;p.el.classList.add('verpasst')}}});
+    if(S.phase==='spielt'&&(t>=plan.tEnde||(!P.mute&&mu.ended&&performance.now()-spaet>600)))return rundeEnde();
+    raf=requestAnimationFrame(frame)};
+  const rundeStart=()=>{
+    S.runde++;S.rGenau=S.rFast=S.rZiele=0;benutzt=new Set();
+    punkte.forEach(p=>{p.fertig=false;p.sicht=null;p.el.className='tz-p '+p.b.gewicht+((S.modus==='eins'&&p.b.gewicht!=='stark')?' nebenher':'');p.el.hidden=true});
+    phase('einzaehlen');vStart=performance.now();S.zahl=0;sag(S.runde>1?'Noch eine Runde: zähl mit!':'Zähl mit: gleich geht es los.');
+    for(let k=0;k<plan.z;k++)zeit.push(later(()=>{S.zahl=k+1;S.klicks++;zahl.textContent=String(k+1);zahl.classList.remove('puls');void zahl.offsetWidth;zahl.classList.add('puls');klickSpielen(k===0)},k*plan.p*1000));
+    zeit.push(later(()=>{zahl.textContent='';phase('spielt');spaet=performance.now();
+      if(!P.mute){mu.onerror=null;mu.src=o.quelle;const pr=mu.play();if(pr&&pr.catch)pr.catch(()=>{})}
+      sag('Tipp auf den Kreis, wenn ein Punkt in der Mitte ist.')},Math.max(0,(plan.z*plan.p-plan.t0)*1000)));
+    if(!raf)raf=requestAnimationFrame(frame)};
+  const rundeEnde=()=>{
+    stopClip();phase('pause');
+    S.fazit=taktFazit(S.rGenau,S.rFast,S.rZiele);sag(S.fazit+' Gleich geht es weiter.');
+    zeit.push(later(()=>{if(S.aktiv&&S.phase==='pause')rundeStart()},2800))};
+  const stopp=()=>{
+    if(!S.aktiv)return;S.aktiv=false;zeit.forEach(clearTimeout);zeit=[];cancelAnimationFrame(raf);raf=0;stopClip();toeneStill();zahl.textContent='';
+    punkte.forEach(p=>{p.el.hidden=true});phase('bereit');if(stoppAn&&stoppAn.knopf===los)stoppZurueck();
+    sag(S.tipps?`${S.runde} Runde${S.runde===1?'':'n'} geübt: ${S.genau} ganz genau, ${S.fast} fast. Gut gemacht!`:'Tipp beim nächsten Mal mit!');
+    los.innerHTML='▶ Los';if(host.contains(document.activeElement))los.focus()};
+  const start=()=>{
+    if(!plan||S.aktiv)return;tzErklaert=true;host.classList.add('erklaert');S.aktiv=true;S.runde=0;S.genau=S.fast=S.verpasst=S.ziele=S.tipps=0;
+    stoppKnopf(los,stopp,()=>S.aktiv);if(P.mute)los.innerHTML='⏹ Stopp';kreis.focus();rundeStart()};
+  los.onclick=()=>{if(S.aktiv)stopp();else start()}; // mit Ton klickt der Stopp-Hörer des Fensters zuerst (klangStopp), bei Ton aus dieser Zweig
+  host.querySelector('[data-tz="hilfe"]').onclick=()=>{stopp();host.classList.remove('erklaert');sag('');los.focus()};
+  const tippe=()=>{
+    if(g!==gen)return;
+    if(o.schlag)tonSpielen(o.schlag);
+    if(!S.aktiv||(S.phase!=='spielt'&&S.phase!=='einzaehlen')){if(!S.aktiv)sag('Drück erst auf „Los“, dann zählt es ein.');return}
+    S.tipps++;const t=jetzt(),r=tippZiel(t,plan.beats,benutzt,S.modus);
+    if(r.art==='nichts'){kreis.classList.remove('genau','fast');return}
+    benutzt.add(r.i);const p=punkte[r.i];p.fertig=true;p.el.classList.add(r.art);S.ziele++;S.rZiele++;
+    if(r.art==='genau'){S.genau++;S.rGenau++}else{S.fast++;S.rFast++}
+    kreis.classList.remove('genau','fast');void kreis.offsetWidth;kreis.classList.add(r.art);
+    sag(r.art==='genau'?'Genau!':'Fast!');
+    later(()=>kreis.classList.remove('genau','fast'),ruhig()?500:320)};
+  /* pointerdown tippt ohne Verzug; der folgende click (Maus, Finger) zählt nicht noch einmal, ein click ohne vorheriges pointerdown (Tastatur, Hilfstechnik) schon */
+  let pd=0;
+  kreis.addEventListener('pointerdown',e=>{if(e.button>0)return;pd=performance.now();tippe()});
+  kreis.addEventListener('click',()=>{if(pd&&performance.now()-pd<700){pd=0;return}tippe()});
+  /* Tastatur auf dem Kreis: Leertaste und Eingabe tippen beim Drücken (nicht erst beim Loslassen) */
+  kreis.addEventListener('keydown',e=>{if(e.key!==' '&&e.key!=='Enter')return;e.preventDefault();if(!e.repeat)tippe()});
+  kreis.addEventListener('keyup',e=>{if(e.key===' ')e.preventDefault()});
+  S.tippe=tippe;
+  Promise.all([zeitenHolen(),spielIndex()]).then(()=>{
+    if(g!==gen||!host.isConnected)return;
+    const e=ZEITEN&&o.schluessel&&ZEITEN.dateien[o.schluessel];plan=taktPlan(e,o.takt);
+    if(!plan){phase('fehlt');host.querySelector('.tz-erkl').textContent='Zu diesem Stück gibt es noch keine Zählzeiten.';return}
+    S.plan=plan;
+    const r={stark:17,mittel:13,leicht:10};
+    plan.beats.forEach((b,i)=>{const el=document.createElement('span');el.className='tz-p '+b.gewicht;el.setAttribute('aria-hidden','true');el.hidden=true;bahn.appendChild(el);punkte.push({el,b,i,r:r[b.gewicht],fertig:false,sicht:null})});
+    modus('eins');
+    if(tzErklaert){host.classList.add('erklaert');if(o.auto)start()}
+    else if(o.fokus)los.focus()});
+  S.stopp=stopp;
+  return{stopp,start,tippe,zustand:S,los:()=>los,kreis:()=>kreis,erklaert:()=>tzErklaert}}
 /* Das Fenster zum Spielen. art 'melodie' (ins: Instrument-id mit Tönen, mel: Melodie-id) oder 'takt' (ins: Schlaginstrument). nachher: nach dem Ende (Klavier: Tschaikowskis Satz). */
 function spielFenster(art,insId,melId,nachher,abbruch){
   const m=KATALOG.melodien[melId],K=KATALOG.instrumente[insId]||{};if(!m)return;
-  const f=fenster('spielen','Spielen',()=>{stopVoice();stopClip();stoppZurueck();toeneStill();document.removeEventListener('keydown',taste,true);if(fertig&&nachher)nachher();else if(abbruch)abbruch()});
+  let takt=null;
+  const f=fenster('spielen','Spielen',()=>{if(takt)takt.stopp();stopVoice();stopClip();stoppZurueck();toeneStill();document.removeEventListener('keydown',taste,true);if(fertig&&nachher)nachher();else if(abbruch)abbruch()});
   let fertig=false,modus='gefuehrt',i=0,start=0,aufnahme=[],treffer=0,schlaege=0;
   const noten=m.noten,titel=art==='takt'?`🥁 Mittippen: ${esc(m.name)} mit ${esc(K.name||insId)}`:`🎶 ${esc(m.name)} auf ${insId==='klavier'?'dem Klavier':'der '+esc(K.name||insId)}`;
   setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="spielen-titel">${titel}</div><button class="btn sm alt" data-a="zu">✕ Schließen</button></div>
 ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antippen.</p>':''}
 <div class="spblatt">${notenbildVon({noten,takt:m.takt,schluessel:true,taktangabe:true,schluss:true})}</div>
 ${art==='melodie'?`<div class="row2 spmodus" role="group" aria-label="Wie spielen?"><button class="btn sm gold" data-m="gefuehrt" aria-pressed="true">Mit Hilfe</button><button class="btn sm alt" data-m="frei" aria-pressed="false">Frei</button></div>
-<div class="sptasten" id="sptasten"></div><button class="btn gold sptipp" id="sptipp">👆 Nächste Note</button>`:`<div class="spzz" id="spzz" aria-hidden="true"></div><button class="btn gold sptipp" id="sptipp">👆 Im Takt tippen</button>`}
+<div class="sptasten" id="sptasten"></div><button class="btn gold sptipp" id="sptipp">👆 Nächste Note</button>`:`<div id="tz"></div>`}
 <p class="note spstand" id="spstand" aria-live="polite"></p><div class="row2"><button class="btn sm alt" data-a="nochmal" hidden>🔁 Anhören</button></div></div>`);
   const svg=f.ov.querySelector('.spblatt svg.noten'),ellipsen=[...svg.querySelectorAll('ellipse.n')],stand=f.ov.querySelector('#spstand');
   const leuchte=j=>ellipsen.forEach((e,k)=>{e.classList.toggle('klingt',k===j);e.classList.toggle('gespielt',k<j)});
@@ -763,20 +897,10 @@ ${art==='melodie'?`<div class="row2 spmodus" role="group" aria-label="Wie spiele
         stoppKnopf(b,()=>{aus=true;uhr.forEach(clearTimeout);toeneStill()},()=>!aus&&performance.now()<bis)};
       zeigeModus();f.ov.querySelector('#sptipp').focus()}
     else{
-      /* Mittippen: die Summen-Fassung läuft (Klänge an ihrem Ort: das Kind summt selbst), die Zählzeiten aus zeiten.json */
-      const schlag=I&&I.toene?Object.values(I.toene)[0]:null;
-      melodieKlang(melId,'summen');mitlesen(svg,klangQuellen(m,'summen')[0]);
-      const zz=f.ov.querySelector('#spzz');
-      zeitenHolen().then(()=>{const k=zeitenSchluessel((klangQuellen(m,'summen')[0])),e=ZEITEN&&k&&ZEITEN.dateien[k];
-        const ziele=e?zielSchlaege(e.takte,m.takt,e.dauer):[];f.ziele=ziele;
-        setHTML(zz,(ziele.slice(0,Math.min(16,ziele.length))).map((_,k)=>`<span class="zz" data-k="${k}"></span>`).join(''))});
-      f.ov.querySelector('#sptipp').onclick=()=>{
-        tonSpielen(schlag);schlaege++;
-        const t=mu.currentTime,b=taktBewertung(t,f.ziele||[]);
-        if(b.art!=='nichts'){treffer++;const d=zz.querySelector(`.zz[data-k="${b.i%Math.max(1,zz.children.length)}"]`);if(d){d.classList.remove('genau','fast');void d.offsetWidth;d.classList.add(b.art)}}
-        stand.textContent=`${treffer} von ${schlaege} Schlägen im Takt`};
-      mu.onended=()=>{if(!f.offen())return;fertig=true;stand.textContent=schlaege?`Schön! ${treffer} von ${schlaege} Schlägen im Takt.`:'Tipp beim nächsten Mal mit!'};
-      f.ov.querySelector('#sptipp').focus()}});
+      /* Mittippen mit Zielkreis (B18): Erklärung, Einzählen, Punkte laufen auf den Kreis zu; die Summen-Fassung (Klänge an ihrem Ort: das Kind summt selbst) */
+      const schlag=I&&I.toene?Object.values(I.toene)[0]:null,quelle=klangQuellen(m,'summen')[0];
+      mitlesen(svg,quelle);
+      takt=taktSpiel(f.ov.querySelector('#tz'),{quelle,schluessel:zeitenSchluessel(quelle),takt:m.takt,schlag,stand,kreisId:'sptipp',kreisText:'Im Takt tippen (Leertaste)',kreisZeichen:'👆',auto:true,fokus:true})}});
   /* Leertaste spielt die nächste Note bzw. tippt; Ziffern nicht */
   function taste(e){if(e.key===' '&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();const b=f.ov.querySelector('#sptipp');if(b&&!b.hidden)b.click()}}
   document.addEventListener('keydown',taste,true)}
@@ -1310,16 +1434,25 @@ function mitlesen(svg,quelle){
       svg.classList.toggle('weiterhin',!!b&&b.phase==='nach');
       requestAnimationFrame(schritt)};
     requestAnimationFrame(schritt)})}
-/* Taktspiel beim Drehorgelspieler (K27): ein großer Knopf „Im Takt drehen“ neben dem Gespräch; jeder Tipp zeigt, ob er im Takt war (Zählzeiten aus zeiten.json),
-   ohne Scheitern; er verschwindet mit dem Klang oder dem Gespräch */
+/* Taktspiel beim Drehorgelspieler (K27, B18): neben dem Gespräch der Zielkreis „Im Takt drehen“ mit Einzählen und laufenden Punkten (taktSpiel); die Musik setzt
+   nach dem Einzählen ein, ohne Scheitern. Es verschwindet mit dem Gespräch. */
 function taktKnopf(m,quelle){
-  const welt=$('.world');if(!welt||$('#taktknopf'))return;
-  const b=document.createElement('button');b.id='taktknopf';b.className='btn gold taktknopf';b.textContent='🔄 Im Takt drehen';welt.appendChild(b);
-  const anz=document.createElement('div');anz.id='taktanz';anz.className='taktanz';anz.setAttribute('aria-live','polite');welt.appendChild(anz);
-  let ziele=[],treffer=0,n=0;const g=gen;
-  zeitenHolen().then(()=>{const k=zeitenSchluessel(quelle),e=ZEITEN&&k&&ZEITEN.dateien[k];ziele=e?zielSchlaege(e.takte,m.takt,e.dauer):[]});
-  b.onclick=()=>{n++;const r=taktBewertung(mu.currentTime,ziele);if(r.art!=='nichts')treffer++;b.classList.remove('genau','fast');void b.offsetWidth;if(r.art!=='nichts')b.classList.add(r.art);anz.textContent=`${treffer} von ${n} im Takt`};
-  const weg=()=>{if(!b.isConnected)return;if(g!==gen||!$('.play[data-mode="talk"], #p.gesp')||mu.ended||(!P.mute&&mu.paused)){b.remove();anz.remove();return}later(weg,400)};later(weg,800)}
+  const welt=$('.world');if(!welt||$('#taktspiel'))return;
+  const klein=matchMedia('(max-height:480px)').matches; // Telefon quer: erst nur ein Knopf, damit das Gespräch frei bleibt
+  const el=document.createElement('div');el.id='taktspiel';el.className='tzwelt'+(klein?' klein':'');el.setAttribute('role','group');el.setAttribute('aria-label','Im Takt drehen');welt.appendChild(el);
+  const anz=document.createElement('p');anz.id='taktanz';anz.className='note tz-stand';anz.setAttribute('aria-live','polite');
+  const host=document.createElement('div');host.className='tz-innen';el.append(host,anz);
+  const g=gen,t=taktSpiel(host,{quelle,schluessel:zeitenSchluessel(quelle),takt:m.takt,stand:anz,kreisId:'taktknopf',kreisText:'Im Takt drehen (Leertaste)',kreisZeichen:'🔄',auto:!klein});
+  if(klein){
+    const auf=document.createElement('button');auf.type='button';auf.className='btn gold tz-oeffne';auf.id='taktoeffne';auf.textContent='🔄 Im Takt drehen';
+    const zu=document.createElement('button');zu.type='button';zu.className='btn sm alt tz-zurueck';zu.dataset.tz='zurueck';zu.textContent='↩ Zurück zum Gespräch';
+    el.append(auf,zu);
+    auf.onclick=()=>{el.classList.add('offen');if(t.erklaert())t.start();else t.los().focus()};
+    zu.onclick=()=>{t.stopp();el.classList.remove('offen');auf.focus()}}
+  spielIndex();
+  const taste=e=>{if(e.key!==' '||!$('#taktspiel')||document.querySelector('.ov2'))return;const z=e.target;if(z&&z.closest&&z.closest('button,input,select,textarea,[role="dialog"]'))return;e.preventDefault();e.stopImmediatePropagation();t.tippe()};
+  document.addEventListener('keydown',taste,true);
+  const weg=()=>{if(!el.isConnected){document.removeEventListener('keydown',taste,true);return}if(g!==gen||!$('.play[data-mode="talk"], #p.gesp')){t.stopp();document.removeEventListener('keydown',taste,true);el.remove();return}later(weg,400)};later(weg,800)}
 function notenzeile(m,quelle){
   const welt=$('.world');if(!welt)return;
   let z=$('#notenzeile');if(!z){z=document.createElement('div');z.id='notenzeile';z.className='notenzeile';z.setAttribute('aria-hidden','true');welt.appendChild(z)}
@@ -1368,7 +1501,7 @@ function gespraech(r){
     if(Array.isArray(k.leuchtet))aufleuchten(k.leuchtet);
     /* K27: ein Knoten mit takt spielt die Melodie in dieser Fassung (das Taktspiel kommt mit A23); ist sie notiert, läuft die kleine Notenzeile mit.
        zeigt: nach dem Geschenk leuchtet der Notizbuch-Knopf und öffnet die Seite der Instrumente. */
-    if(k.takt&&KATALOG.melodien[k.takt.melodie]){const m=KATALOG.melodien[k.takt.melodie];if(!P.mute)melodieKlang(k.takt.melodie,k.takt.fassung);if(W.z.flaggen['notiert:'+k.takt.melodie]&&Array.isArray(m.noten))notenzeile(m,klangQuellen(m,k.takt.fassung)[0]);taktKnopf(m,klangQuellen(m,k.takt.fassung)[0])}
+    if(k.takt&&KATALOG.melodien[k.takt.melodie]){const m=KATALOG.melodien[k.takt.melodie];taktKnopf(m,klangQuellen(m,k.takt.fassung)[0])}
     if(k.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}
     if(k.vorspiel)vorspielen(k.vorspiel,null); // K28b: jemand spielt die Melodie auf seinem Instrument (eigener Stopp-Knopf)
     sprich(k.lines,()=>{
@@ -1829,6 +1962,10 @@ let letzterKlick=null;
 if(typeof document!=='undefined')document.addEventListener('click',e=>{
   if(e.detail===0){letzterKlick=null;return} // über die Tastatur ausgelöst (Enter, Leertaste): nie ein Doppelklick, und kein Bezugspunkt für den nächsten Klick
   const v=letzterKlick,inSzene=!!(e.target.closest&&e.target.closest('#sc')),geschuetzt=inSzene||!!(e.target.closest&&e.target.closest('.ov2'));
-  if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault()}
+  if(geschuetzt&&klickDurchgeklickt(v&&{...v,verbunden:v.ziel.isConnected,inert:!!(v.ziel.closest&&v.ziel.closest('[inert]'))},{t:e.timeStamp,x:e.clientX,y:e.clientY})){e.stopPropagation();e.preventDefault();
+    /* Befund der Prüfung: Lag „Los geht’s“ (nach dem Rollen der Startseite) genau über einer Figur der Spielerwahl, ging ein schneller Tipp auf die Figur
+       spurlos verloren. Er wählt weiter nicht (es könnte der zweite Tipp eines Doppeltipps sein), aber die Figur wird sichtbar vorgemerkt; der nächste Tipp wählt. */
+    const sp=e.target.closest&&e.target.closest('.spielerwahl [data-sp]');
+    if(sp){document.querySelectorAll('.spielerwahl [data-sp]').forEach(b=>b.classList.toggle('vorgemerkt',b===sp));sp.focus()}}
   letzterKlick={t:e.timeStamp,x:e.clientX,y:e.clientY,ziel:e.target,inSzene}},true);
-if(typeof module!=="undefined")module.exports={spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};
+if(typeof module!=="undefined")module.exports={taktPlan,tippZiel,taktFazit,spielInstrument,sichtbareKarte,noteMidi,tonFuer,zielSchlaege,taktBewertung,naechsterOrt,markeBei,zeitenSchluessel,nebenAbstand,blickVon,beschriftung,capZeilen,szeneAusrichtung,nebenFigur,NEBEN_FIGUR,lageText,klangQuellen,pipLinks,pipX,massstab,flaechen,inFlaeche,tippMass,capAnker,skala,figurHoehe,PROPORTION,SPIELER,gueltigerSpieler,naechster,pfad,laenge,punktBei,tonStufe,notenbild,karteGeometrie,reiterWeiter,mischen,passtOptionen,klickDurchgeklickt,zeigtAnhoeren};

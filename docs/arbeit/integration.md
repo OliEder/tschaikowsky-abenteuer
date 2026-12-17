@@ -1,0 +1,78 @@
+# Integration und Koordination: Übergabe
+
+Stand: 17.12.2026 abends (Systemdatum des Macs: `date`). Diese Datei übergibt die Arbeit der Koordinations- und Integrationssitzung an eine neue Sitzung. Zuerst lesen: `AGENTS.md`, `STATUS.md` (Karte, „Befunde aus den Spieltests“), `docs/entscheidungen.md`, dann diese Datei. Die Strangdateien `docs/arbeit/kern.md` und `docs/arbeit/ansicht.md` auf ihren Branches sagen, wo die Stränge stehen.
+
+## Wer du bist
+Du koordinierst: Du sprichst mit dem Auftraggeber (Vater, testet mit zwei Söhnen), vergibst Aufträge an Agenten je Strang, führst in `.worktrees/integration` (Branch `integration/prototyp`) zusammen, änderst die gemeinsamen Dateien und veröffentlichst. Du schreibst selbst keinen Code der Stränge.
+
+## Veröffentlicht
+- `main` = `origin/main` = Tag `v0.19.1-alpha` (Mittippen mit Erklärung, Einzählen und Zielkreis; Stabilität; Ballettsaal: Kinder stehen nicht mehr vor der Bank): Akt 1 und Akt 2 spielbar (Akt 2 als Vorabversion: einmal automatisch durchgespielt, aber nicht unabhängig geprüft), „Was ist neu?“, Update-Hinweis, vorläufiges App-Icon. Live: https://olieder.github.io/tschaikowsky-abenteuer/
+- Alle Arbeitszweige liegen als Sicherung auf GitHub (`git push origin <branch>` nach jedem Bericht).
+
+## So veröffentlichst du (Dauerfreigabe des Auftraggebers: jede Version, die Neues bietet und grün ist)
+1. In `.worktrees/integration`: `git merge strang/ansicht` (enthält kern und medien, soweit die Darstellung sie eingemischt hat), bei Bedarf `strang/medien`, `design/ueberarbeitung`.
+2. Version an allen `?v=` in `index.html` und `<meta name="stand">` setzen (semantisch `0.x.y`, Neues: mittlere Zahl; nur Korrekturen: letzte; `-alpha`, solange etwas nicht durchgeprüft ist), oben in `neuigkeiten.js` einen Eintrag schreiben (für Kinder und Eltern), in `STATUS.md` den Abschnitt „Stand der Spielwelt“ nachführen (was enthalten ist, was ungeprüft ist), `docs/entscheidungen.md` nachführen.
+3. `npm run doku`, `npm run paket`, `npm test`, `npm run pruefe:paket`, `npm run pruefe:drehbuch:streng` (ist die strenge Prüfung rot, kennt der Generator ein neues Feld nicht: `tools/drehbuch.js` nachziehen lassen).
+4. Browser-Tests in Dritteln als Hintergrundläufe: `npm run test:e2e -- --shard=1/3` (rund 300 Tests, etwa zehn Minuten), dann `2/3` und `3/3` (das erste Drittel enthält `akt1.spec.js` mit rund 310 Tests, das zweite ist leer, das dritte hat rund 90; ein Hintergrundlauf darf länger als zehn Minuten dauern); die Ausgabe in eine Datei leiten und nur die Zusammenfassung lesen. An das letzte Drittel den Push hängen: wenn grün und der Ordner sauber ist, im Hauptordner `git merge --ff-only integration/prototyp`, `git tag -a v<Version>`, `git push origin main v<Version> integration/prototyp`.
+5. Warten, bis Pages die neue Version ausliefert (`curl …/index.html | grep 'app.js?v='`), die Seite kurz anspielen, dem Auftraggeber sagen, was neu und was ungeprüft ist.
+Abgekoppelte Prozesse (`nohup … &`) überleben in dieser Umgebung nicht; lange Läufe immer als Hintergrundlauf des Werkzeugs starten.
+
+## Testserver für den Auftraggeber (laufen nur, solange die Sitzung läuft: neu starten)
+- Port 8100: `cd .worktrees/integration && python3 -m http.server 8100 --bind 0.0.0.0` (Stand der nächsten Version), im WLAN `http://192.168.1.120:8100/`.
+- Port 8002: dasselbe in `.worktrees/ansicht` (neueste Darstellung, kann mitten im Umbau kurz kaputt sein).
+- Der Ordner von kern ist allein nicht spielbar (alte Darstellung).
+
+## Wo die Stränge stehen (vor Gebrauch `git log` und `git status` im jeweiligen Ordner)
+- **kern** (`.worktrees/kern`, Spitze e2a7993, sauber, 1337 Tests grün): Akt 3 in Arbeit. Fertig: K31a (Räume, Auftakt, Hören-Orte, Freigabe-Schnitt), B19 (Weg in die Tiefe im Zuschauerraum), K31b (Blatt 5), **K31c (Kolja fällt aus, drei Ersatzkinder: das zuletzt besuchte trifft den Takt, alle sechs Reihenfolgen getestet)**, Regel für Solofassungen, Klänge für Arabisch, Spanisch und Trepak eingetragen (der Chinesische Tanz ist `vorlaeufig`, bis `chinesisch-floete-…` da ist). Der genaue Plan für K31d und K31e steht in `docs/arbeit/kern.md`. Offen: K31d (Blatt 6: Frachtbrief, Harfe, Celesta, Klangfarben-Detektiv), K31e (Ende von Akt 3). Akt 3 wird nur mit Aufgabentypen gebaut, die die Darstellung schon kann; wo der Entwurf „Mittippen“ als Aufgabe vorsieht, steht vorerst eine Hörfrage. Akt 3 ist in `AKTE` nicht freigegeben.
+- **ansicht** (`.worktrees/ansicht`, Spitze e8f148e, sauber): Stabilitätsbefunde (793b981) und B18, Mittippen mit Erklärung, Einzählen und Zielkreis (dc4361f), veröffentlicht mit 0.19.0-alpha; die Schwelle fürs Mittippen als Aufgabe fehlt noch (`taktFazit`); an der Drehorgel beginnt die Musik jetzt erst nach „Los“. `strang/kern` ist dort noch nicht eingemischt. Offen A25 (Befunde B15, B17, B5, B6, B7, B16 Aufgabenbuch, B1 Instrumente aus der Tasche, B11 Plakat, B2/B3 Icons, B19 Rückansichten) und danach das Einmischen und Prüfen von Akt 3 (Durchspiel-Test `tests/e2e/akt3.spec.js` nach dem Muster von `akt2.spec.js`).
+- **medien** (`.worktrees/medien`): alles für Akt 2 und 3 liegt vor (Räume, Figuren, Plakat, Rückansichten, Icons, Klänge). Die Integration pflegt diesen Strang selbst (Bilder erzeugen bzw. bearbeiten, Lieferungen der Klangwerkstatt einchecken).
+- **Klangwerkstatt** (außerhalb des Repositorys: `/Users/oliver-marcuseder/craft-out/klangwerkstatt/`): Die drei Solofassungen sind geliefert und liegen auf `strang/medien`: `chinesisch-floete-2-16` (nur Flöte), `arabisch-klarinette-5-32` (nur Klarinette), `spanisch-hafen-5-28` (Strumstick als Gitarre). **kern muss `git merge strang/medien` und `klang()` anpassen** (Chinesisch: `floete` mit Takten 2-16, dann `vorlaeufig` entfernen; Spanisch: `hafen` 5-28; `floete-pizzicato` gibt es nicht mehr). Der Auftraggeber soll die drei anhören (Flöte allein zu trocken oder zu hoch? Klarinette als durchgehende Stimme? Strumstick als Gitarre, gleicher Anschlag bei Tonwiederholungen?). Nicht solo und zu klären: `rohrfloeten-floeten-3-18` (Flöte mit Flötenchor; im Graben probt aber die Flötengruppe, das passt). Später: Schneeflocken-Stimmungsfassung, Klangfarben-Tonfolgen, die ganzen Stücke fürs Finale.
+- **Entwürfe** (`.worktrees/ueberarbeitung`, Branch `design/ueberarbeitung`): Akt 1 bis 3 freigegeben; Akt 4 (`2026-12-16-akt4-ablauf.md`) mit den Fragen 1 bis 3 entschieden, 4 bis 6 gelten als Vorschlag.
+- **Unabhängige Prüfung** der Darstellung (A16 bis A22) ist pausiert; ihr Zwischenstand mit zwölf Befunden lag im Scratchpad der alten Sitzung (`…/15f85f9b-ed3d-4709-b001-5738ae4b2cc1/scratchpad/pruef-a16-a22/STAND.md`). Geprüft wird künftig einmal je fertigem Akt.
+
+**Wunsch an kern:** Sobald die erste Mechanik nach Regel 15 von `AGENTS.md` entsteht, zeigt der Suchlauf (`PRUEFUNG.loesbar`) für jede Mechanik mit Geschick, dass das Ziel des Akts auch ohne ihr Gelingen erreichbar ist.
+
+**Seit 17.12.2026:** Stufen, erzeugte Dokumente (`npm run doku`, Prüfung in `npm test`, Hook), `npm run stand`, Werkstatt (`werkstatt/`) und die Regeln 14 bis 16 stehen in `AGENTS.md`; Entwurf und Plan: `docs/superpowers/specs/2026-12-17-stufen-doku-mechaniken-design.md`, `docs/superpowers/plans/2026-12-17-stufen-doku-mechaniken.md`. Die Stränge müssen `main` einmischen und danach `npm run doku` und `npm run paket` ausführen. Probe mit SpriteCook (Laufanimation des Mädchens von vorn und hinten, Asset-Ids in der Gesprächsnotiz des Gedächtnisses): Der Auftraggeber findet die Qualität ausreichend und will den Tarif Starter buchen; danach Satz für beide Spieler erzeugen und zuerst in der Werkstatt zeigen.
+
+**Hinweis zum nächsten Merge von `strang/kern`:** In 0.19.1-alpha hat die Integration in `raeume.js` die Plätze von Warja, Kolja und Sonja im Ballettsaal von Hand auf die Werte von kern gesetzt (72/92, 88/80, 104/92), weil am Telefon die Bank mit den Ballettschuhen verdeckt war. Bei einem Konflikt an diesen Zeilen gilt die Fassung von kern.
+
+## Auftrag „Plakat“ vom 17.12.2026 (der Auftraggeber: „baue es ein“)
+Vorlage zum Ansehen: die Vorschauseiten der Sitzung (`plakat.html`, `theaterplatz.html`, im Scratchpad unter `plakat-neu/`, überleben keinen Neustart) und `docs/medien.md`, Abschnitt „Das Nussknacker-Plakat und erste Bildfolgen“. Die Bilder liegen auf `strang/medien` (43a66f6). Festgelegt: Das Nussknacker-Plakat hängt **von Anfang an**; neu ist später nur, dass es lose ist. Es wird also kein Satz „das neue Plakat wurde aufgehängt“ gebraucht.
+
+**kern** (`raeume.js`, Tests):
+1. Alle Texte durchsehen, die das Plakat beschreiben (Pips Hinweise, Ansehen, Erzählerin, Bildkarten): keine Ballerina mehr, sondern der Nussknacker mit Clara vor dem Weihnachtsbaum. Der Wortlaut auf dem Plakat bleibt.
+2. `GEGENSTAENDE.plakat.schau`: `oben` und `unten` entfallen, der Text steht im Bild `img/gegenstaende/plakat.jpg` (720×964).
+3. Ablauf am losen Plakat: Beim Einrollen fällt das Notenstück zu Boden, Pip hebt es auf und gibt es erst her, wenn seine Frage beantwortet ist. Prüfen, ob Texte und Zustände dazu passen (wer hat das Stück wann); das Rätsel ist „unabdingbar“ im Sinn von Regel 15 (kein Scheitern, keine fühlbare Sonderhilfe).
+4. Daten für die Darstellung: am Ort des losen Plakats in der Totale eine Bildfolge (`img/anim/plakat-ecke-theater.webp`, Feld 44×44 an Szenenpixel 750/451.67, Folge 0,1,0,1,0 mit Pause), am Plakat der Nahansicht „einrollen“, bei Pip mit dem Stück `img/anim/pip-fetzen.webp`. Feldnamen mit `ansicht` abstimmen (Wünsche in den Strangdateien).
+5. Später, mit Quelle: Hinweis im Spiel, dass Bildplakate in Sankt Petersburg erst 1897 gezeigt wurden (erste internationale Plakatausstellung). Der Halbsatz „1892 hatten Plakate nur Text“ ist noch nicht belegt.
+
+**ansicht** (`ansicht.js`, `welt.css`, Tests, `werkstatt/`):
+1. Bildfolgen abspielen: Streifen aus gleich großen Einzelbildern, Folge und Pause als Daten, Schleife oder einmal; bei `prefers-reduced-motion` steht das erste Bild.
+2. Einrollen gerechnet (nicht erzeugt): Das Plakat wird von unten nach oben abgedeckt, an der Kante wandert eine Papierrolle mit, die dicker wird; Motiv und Schrift stehen still. Danach liegt das leere Brett frei (`plakatwand-leer.jpg`) und die Rolle wandert als `plakat-rolle.webp` in die Tasche.
+3. Der Notenfetzen löst sich, wenn die Rolle ihn freigibt, trudelt nach unten aus dem Bild; danach kommt Pip von unten ins Bild und winkt mit dem Stück (Bildfolge), dann beginnt seine Frage.
+4. Die Strecke zuerst als Seite `werkstatt/plakat/` (Regel 14), dann Einbau; Durchspiel-Test dazu.
+5. Der Plakattext wird nicht mehr von der Ansicht gesetzt (Befund B11 ändert sich entsprechend).
+
+**medien** (Integration): `plakatwand-leer.jpg` glätten (Abdruck des alten Plakats), `plakat-rolle.webp` ohne rosa Ballerina, eine gezeichnete Papierrolle für das Einrollen, Notenfetzen als Bild passend zu den übrigen Notenstücken; Laufanimationen der Spieler (Proben liegen vor, Seitenansichten fehlen).
+
+## Als Nächstes, in dieser Reihenfolge
+1. Berichte der drei zuletzt laufenden Agenten einsammeln: Sie gehören zur alten Sitzung und melden sich dort; in der neuen Sitzung zählt, was committet ist und in den Strangdateien steht. Nicht committete Arbeit in den Ordnern ansehen, fertig machen oder als Diff sichern.
+2. Die neuen Solofassungen sind auf `strang/medien`; kern trägt sie ein (siehe oben).
+3. kern: K31c bis e. Danach Akt 3 in die Darstellung einmischen, durchspielen, als `-alpha` veröffentlichen (Etappen sind erlaubt, wenn ein ganzes Blatt spielbar ist).
+4. ansicht: A25 (Befunde), dabei B18 dem Auftraggeber zeigen.
+5. Akt 4: offene Fragen 4 bis 6 klären, dann bauen.
+6. Unabhängige Prüfung von Akt 2 und 3, dann `-alpha` streichen.
+
+## Arbeitsweise, die sich bewährt hat
+- Höchstens zwei bis drei Agenten gleichzeitig, **auf Sonnet** (`model: sonnet`), solange das Nutzungslimit knapp ist; kurze Aufträge mit „sparsam arbeiten“, Zwischenmeldungen von höchstens zehn Zeilen. Agenten mit langem Verlauf durch frische ersetzen (sie lesen `AGENTS.md`, `STATUS.md` und ihre Strangdatei).
+- Jede Entscheidung des Auftraggebers sofort festhalten: Entwurf (eigener Commit auf `design/ueberarbeitung`), `docs/entscheidungen.md`, bei Befunden `STATUS.md`.
+- Bilder: Varianten eines vorhandenen Bildes direkt bearbeiten, Eigenständiges erzeugen (Artlist, Modell „Nano Banana 2“, Bild-zu-Bild mit vorhandener Kunst als Vorlage, 16:9 2K = 130 Credits, Kosten nennen), Schrift nie erzeugen. Figuren vor Magenta (Pip vor Grün) erzeugen und freistellen. Herkunft je Datei in `docs/medien.md`. Geometrie und „Sankt Petersburg 1892“ prüfen.
+- Klang: nur am Inhalt belegte Quellen; wo eine einzelne Figur spielt, klingt nur ihr Instrument; im Ballettsaal nur Klavier; Orchester nur bei Proben und im Finale.
+- Die Festplatte des Macs war am 17.12. voll (nur noch einige GB frei): keine großen Kopien anlegen, Arbeitskopien löschen.
+
+## Offen beim Auftraggeber
+- Akt 4, Fragen 4 bis 6 (Geige als Melodieinstrument im Graben; Finale zuerst mit Ausschnitten; das Kind sitzt in der Loge).
+- Plakat: Pips Frage ist nicht überspringbar (ohne Scheitern); der Werbesatz auf dem Plakat ist erfunden. Beides einverstanden?
+- Akt 3: Hörfrage statt Mittippen, bis das neue Mittippen eingebaut ist: einverstanden?
+- Hörurteil zu den neuen Solofassungen (Flöte, Klarinette, Hafen), sobald sie da sind.
+- Speicherplatz auf dem Mac.

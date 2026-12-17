@@ -97,3 +97,9 @@ test('Kommandozeile: unbekanntes Argument Exit 2, kaputtes sw.js Exit 1, --pruef
   assert.equal(lauf().status,0);
   assert.equal(lauf('--pruefen').status,0);
 });
+
+test('baue: der Ordner werkstatt gehört nicht zum Paket',(t)=>{
+  const{root,datei}=werkstatt(t);
+  datei('werkstatt/index.html','w');datei('werkstatt/takt/index.html','w');
+  assert.equal(baue(root).grund.some(f=>f.startsWith('werkstatt')),false);
+});
