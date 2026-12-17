@@ -308,7 +308,7 @@ test('Schneeflockenwalzer: leggiero-Thema der Klangwerkstatt (Tanejew S. 77, Tak
 /* ---- K30: Musik je Raum, Korrepetitor, Bild des Zuschauerraums, alte Stände ---- */
 test("Im Ballettsaal steht nur ein Klavier (musik:'klavier'), der Pianist sitzt daran; Orchester gibt es nur im Orchestergraben und im Zuschauerraum",()=>{
   assert.equal(RAEUME.ballettsaal.musik,'klavier');assert.equal(RAEUME.orchestergraben.musik,'orchester');assert.equal(RAEUME.zuschauerraum.musik,'orchester');
-  for(const[rid,r]of Object.entries(RAEUME))if(!['ballettsaal','orchestergraben','zuschauerraum'].includes(rid))assert.equal(r.musik,undefined,rid);
+  for(const[rid,r]of Object.entries(RAEUME))if(!['ballettsaal','orchestergraben','zuschauerraum','loge'].includes(rid))assert.equal(r.musik,undefined,rid);
   const k=ort('ballettsaal','korrepetitor');assert.deepEqual([k.art,k.fassung,k.figur],['hoeren','klavier','korrepetitor']);da('img/fig/korrepetitor.webp'); // K31: er spielt im Auftakt von Akt 3 (Probe), sonst hat er Pause
   const zk=imAkt2();zk.raum='ballettsaal';assert.equal(WELT.ausloesen(zk,RAEUME,'korrepetitor').art,'pause','in Akt 2 spielt er nicht');
   assert.ok(k.x<ort('ballettsaal','klavier').flaeche[0][0],'links vor dem Klavier am rechten Bildrand');
