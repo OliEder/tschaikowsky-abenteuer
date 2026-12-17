@@ -137,3 +137,37 @@ Gebaut: `skripte.json`, erzeugter Skript-Block (`tools/skripte.js`), `tools/lade
 4. **`tools/skripte.js --pruefen`** meldet jetzt auch jede `.js` unter `raeume/`, die nicht in `skripte.json` steht.
 5. **Nachweis.** (a) Setzt man die Rümpfe in Ladereihenfolge zusammen (Kopfzeilen weg, `RAEUME.<raum>={…};` zurück zu ` <raum>:{…},`, die Klammern von `RAEUME` und die Exportzeile ergänzt bzw. weggelassen), entsteht die alte Datei Zeichen für Zeichen, bis auf zwei Leerzeilen: Vor `kaffeehaus_aussen` und `probebuehne` stand im alten Text keine Leerzeile zwischen den Räumen, die zusammengesetzte Fassung setzt eine. (b) Die Daten sind tief gleich: 10 658 Knoten, 7 Funktionen über ihren Quelltext, gleiche Namen und Schlüsselreihenfolge auf jeder Ebene, 24 Räume in gleicher Reihenfolge. (c) `docs/drehbuch.md` blieb byteweise gleich (das Drehbuch nennt für Räume keine Dateien und Zeilen).
 6. **Zum Schneiden.** Die Grenzen der Räume ergeben sich aus den Zeilenanfängen der Raumschlüssel (` <raum>:{` mit genau einem Leerzeichen, 24 Treffer) mit Gegenprobe (Ende jedes Raums `},`, danach ein Zeilenkommentar möglich: `arbeitszimmer` hat hinter dem schließenden `},` einen `//`-Kommentar); Kommentare vor einem Raumschlüssel (`/* … */` über mehrere Zeilen) gehören zum folgenden Raum (`plakatwand`, `ballettsaal`, `kaffeehaus_aussen`, `probebuehne`, `kulissenlager`). Das Skript lag im Arbeitsordner der Sitzung, nicht im Repository (einmaliger Schnitt).
+
+## Erfahrungen aus Schritt 1 (17.12.2026, Branch `umbau/module`)
+`ansicht.js` (2 479 Zeilen, 225 KB) ist in 30 neue Teile unter `ansicht/` geschnitten; mit `ansicht/raetsel/zuordnen.js` sind es 31, `skripte.json` hat 68 Einträge. Reines Verschieben, kein Test geändert außer drei Stellen (unten). Das ganze Tor ist grün: 1 494 Tests, Browser 309 und 126 (Drittel 1/3 und 3/3 nacheinander), Paket- und Drehbuch-Prüfung. Was vom Entwurf abweicht oder wichtig ist:
+
+1. **Die Überschriften der alten Datei trafen den Inhalt nicht.** Zwei der 32 Überschriften („rein“, „DOM“) stehen mitten in der Funktion `Plakat`; „Mitlaufende Noten“ (29 KB) enthielt auch Gespräche, Laufen, Tippen und den Verteiler der Rätsel; „Wer spricht“ den ganzen Raumaufbau; „Loge“ am Ende das Zeichnen der Orte; „Notenblatt“ die Sprechblasen und Meldungen; „Notenpult“ Raumwechsel, Karte und Aktende. Deshalb schneidet das Werkzeug an 30 festen Zeilen (Überschriften und, wo die Überschrift nicht stimmte, am Kommentar vor der ersten Deklaration des Bereichs); die Dateinamen und der Kopfkommentar folgen dem Inhalt. Weiter gilt: Die Reihenfolge der Dateien ist die des alten Textes, nichts wurde umsortiert.
+2. **Dateien (KB mit Kopfkommentar):**
+
+| Datei | KB | Datei | KB |
+|---|---|---|---|
+| `rein.js` | 10,5 | `raetsel/instrumente.js` | 6,4 |
+| `notenbild.js` | 6,1 | `raetsel/mittippen.js` | 15,9 |
+| `rein_bedienung.js` | 7,2 | `raetsel/ordnen.js` | 6,5 |
+| `zustand.js` | 6,5 | `raetsel/auswahl.js` (mit Vorspiel) | 2,9 |
+| `tastatur.js` | 8,8 | `raetsel/zuordnen.js` | 4,1 |
+| `szene.js` | 16,0 | `raetsel/dirigent.js` | 4,7 |
+| `raum/plakat.js` | 15,3 | `raetsel/notenblatt.js` | 6,2 |
+| `raum/loge.js` | 9,0 | `meldungen.js` | 4,3 |
+| `orte.js` | 6,6 | `notizbuch.js` | 15,2 |
+| `leiste.js` | 4,2 | `klang.js` | 6,1 |
+| `tasche.js` | 8,3 | `noten.js` | 7,6 |
+| `gespraech.js` | 6,8 | `figuren.js` | 4,8 |
+| `tippen.js` | 9,7 | `raetsel/loese.js` | 2,6 |
+| `notenpult.js` | 5,7 | `raetsel/stueck.js` | 3,9 |
+| `karte.js` | 6,9 | `ende.js` | 18,6 |
+| `klickschutz.js` | 1,9 | | |
+
+   Größte `ende.js` (18,6), kleinste `klickschutz.js` (1,9); Summe 239 KB (die Kopfkommentare machen rund 14 KB aus).
+3. **Abweichungen vom Entwurf.** `figuren.js` enthält nur Laufen, Pip und Blickrichtung (das „Wer spricht“ steht in `szene.js`, es hängt am Raumaufbau). `notenbild.js` steht allein (es liegt im alten Text nicht neben `mitlaufende Noten`; `noten.js` hat nur die mitlaufenden). `start.js` gibt es nicht: `startWelt` steht mit dem Zustand in `zustand.js` (sein Platz im alten Text), die Ereignisse auf oberster Ebene dort, wo ihr Bereich steht, der Klick-Schutz zuletzt in `klickschutz.js`. `notizbuch.js` enthält nur das Notizbuch (die Tasche steht in `tasche.js`). `raetsel/auswahl.js` fasst Auswahl und Vorspiel zusammen, `raetsel/loese.js` ist der Verteiler.
+4. **Code auf oberster Ebene, der beim Laden läuft:** in `tastatur.js` (keydown-Hörer), `orte.js` (`groesseZeit`, resize), `klang.js` (click und Esc), `klickschutz.js` (`letzterKlick`, click), `raum/plakat.js` (`const Plakat=(()=>…)()`). Alle Hörer benutzen ihre Werte erst beim Ereignis; die Laderegel (nur benutzen, was in `skripte.json` davor steht) ist eingehalten, weil die Reihenfolge die alte ist. Die gemeinsamen Variablen (`W` in `zustand.js`, `letzterKlick`, `groesseZeit`, `stoppAn` und die anderen `let`) stehen jeweils in der Datei, die sie zuerst braucht, und werden beim Laden nur dort gelesen. Eine Folge der Teilung: In einer Datei sind Funktionen hochgezogen, über Dateien nicht; ein Aufruf einer später deklarierten Funktion beim Laden ginge nicht mehr (es gibt keinen).
+5. **Einstieg für Node.** `ansicht.js` ist eine kleine Datei (wie `raeume.js`): `lade([68 Namen],{root,nur:[alle ansicht/ aus skripte.json]})`; sie steht nicht in `skripte.json`, der Browser lädt sie nicht, das Paket enthält sie nicht. Alle `require('../ansicht.js')` blieben unverändert.
+6. **Geänderte Tests und Werkzeuge.** `tests/e2e/akt1.spec.js` (liest jetzt alle `ansicht/`-Teile aus `skripte.json` statt `ansicht.js`); `tests/drehbuch.test.js` (eine Fundstelle: `ansicht/raetsel/ordnen.js` statt `ansicht.js`); `tools/drehbuch.js` (liest die Teile; Satz „im Programm der Ansicht (ansicht/)“); `tools/lade.js` (nur Beispiele im Kommentar). `werkstatt/plakat/` und `werkstatt/takt/` laden `ansicht.js` nicht (eigene Kopien), nichts zu tun.
+7. **Nachweise.** (a) Rümpfe in der Reihenfolge von `skripte.json` ergeben die alte Datei Zeichen für Zeichen (225 772 Zeichen; abgezogen sind Kopfzeilen 1 bis 6 mit 381, die Exportzeile mit 830 Zeichen; die Marke von Zuordnen samt Leerzeile (58) ist durch den Rumpf von `zuordnen.js` (3 518) ersetzt; an `zuordnen.js` kam eine Leerzeile am Ende dazu, damit zwischen Zuordnen und Dirigentenpult wie früher eine steht). (b) 279 Deklarationen auf oberster Ebene alt, 280 neu (dazu `zuordnen`), keine doppelt; 68 Exportnamen in gleicher Reihenfolge. (c) Drehbuch: 6 321 Zeilen, nach Abzug der Fundstellen sortiert gleich.
+8. **Empfehlung für Schritt 2 (Browser-Tests teilen).** Gliederung wie die Darstellung: `szene`, `figuren` (Laufen, Pip), `tastatur`, `notizbuch`, `karte`, `tasche`, je Rätselart eine Datei, Durchspiele je Akt; die Dateinamen der Darstellung (`ansicht/…`) eignen sich als Namen. Die Drittel sind ungleich (309 und 126 Tests, das zweite leer); die langen Durchspiele (Akt 1 bis 4) in ein eigenes Drittel. Der Browser-Lauf dauert 8,3 und 5,5 Minuten. `tests/e2e/akt1.spec.js` ist mit rund 5 300 Zeilen die größte Datei.
+9. **Für `welt.css` (später).** Die Klassen folgen den Bereichen der Darstellung (`.ov2.tasche`, `.zettel`, `.et-…`, `.ab…`, Notizbuch `.nb…`); die Reihenfolge der Regeln wird bei Gleichrangigkeit durch die Quelle bestimmt, deshalb auch dort nur an Bereichsgrenzen schneiden und die Reihenfolge behalten.
