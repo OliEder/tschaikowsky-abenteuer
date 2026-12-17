@@ -5216,6 +5216,11 @@ test.describe('Blatt 2, Bildkarten und Aktende (A22)', () => {
       const m = await page.evaluate(() => { const b = document.querySelector('.ov2.reihe .mbox').getBoundingClientRect(); return { r: b.right, u: b.bottom, vw: innerWidth, vh: innerHeight, doc: document.documentElement.scrollHeight - innerHeight, k: [...document.querySelectorAll('.ov2.reihe button')].map(x => { const r = x.getBoundingClientRect(); return Math.min(r.width, r.height); }) }; });
       expect(m.r).toBeLessThanOrEqual(m.vw + .5); expect(m.u).toBeLessThanOrEqual(m.vh + .5); expect(m.doc).toBeLessThanOrEqual(0);
       for (const k of m.k) expect(k, g.join('×')).toBeGreaterThanOrEqual(44 - .5);
+      // Die Karten sind gemischt: Liegen sie nach dem Tauschen zufällig richtig, wäre „Prüfen“ die Lösung und das Fenster ginge zu (seltener Fehlschlag im Tor). Dann die ersten beiden noch einmal tauschen.
+      const richtig = o.karten.map(k => k.text);
+      expect(richtig, 'die Beschriftung der Karten ist ihr Kurztext').toEqual(expect.arrayContaining(await lage(page)));
+      if ((await lage(page)).join('|') === richtig.join('|')) { await page.locator('.ov2.reihe .karte[data-i="0"]').click(); await page.locator('.ov2.reihe .karte[data-i="1"]').click(); }
+      expect((await lage(page)).join('|')).not.toBe(richtig.join('|'));
       // nach „falsch“ (zwei Sätze) bleiben Karten und Knopf ganz im Bild
       await page.locator('#rpruef').click();
       await expect(page.locator('.ov2.reihe .rfrage .bub')).not.toHaveCount(0);
