@@ -110,6 +110,13 @@ const HALTEN_ANTEIL=.6; // ab 60 Prozent des Notenwerts gilt das Halten als voll
 function haltenPunkte(n,druck,los,fenster){
   const a=Math.max(druck,n.t),b=Math.min(los,n.t+n.d);
   return 100*Math.min(1,Math.max(0,b-a)/(HALTEN_ANTEIL*n.d))}
+/* Längenbalken unter den Noten, reine Geometrie in Sekunden: {i,t,laenge,spur,knopf,kurz}. Länge = HALTEN_ANTEIL mal Notenwert (wer bis zum Ende hält, bekommt die vollen Haltepunkte);
+   kurze Noten und Schläge: feste Länge BALKEN_MIN; vor dem nächsten Balken derselben Spur bleibt BALKEN_LUECKE frei. Spur = Knopf, wenn es zwei Knöpfe gibt, sonst 0. */
+const BALKEN_MIN=.14,BALKEN_LUECKE=.07,BALKEN_FARBEN=['#2a6fdb','#d9731a'];
+function laengenBalken(noten,opt){
+  const zwei=((opt&&opt.knoepfe)||1)>1,B=noten.map((n,i)=>({i,t:n.t,laenge:n.kurz?BALKEN_MIN:HALTEN_ANTEIL*n.d,spur:zwei?n.knopf:0,knopf:n.knopf,kurz:!!n.kurz}));
+  const letzt=[];for(let k=B.length-1;k>=0;k--){const b=B[k],nach=letzt[b.spur];if(nach!==undefined)b.laenge=Math.max(0,Math.min(b.laenge,nach-b.t-BALKEN_LUECKE));letzt[b.spur]=b.t}
+  return B}
 /* Wertung einer Note, 0 bis 100: Einsatz 70 Prozent, Halten 30 Prozent; kurze Noten (n.kurz, sonst unter o.kurz Sekunden) zählen nur den Einsatz; nicht gedrückt = 0.
    fenster: Fenster dieser Note (die ersten Noten haben ein größeres) */
 function wertungNote(n,druck,los,opt,fenster){
@@ -195,7 +202,7 @@ function rundeAuswerten(noten,eingaben,opt){
   for(const x of ereig){R.zeit(x.t);if(x.art===0)R.druck(x.e.knopf,x.e.druck,x.idx);else R.los(x.idx,x.e.los)}
   R.zeit(Infinity);return R.ergebnis()}
 
-const api={tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 if(typeof document==='undefined')return;
@@ -206,7 +213,7 @@ const $=id=>document.getElementById(id);
 const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(const[a,v]of Object.entries(attr||{}))a==='text'?k.textContent=v:k.setAttribute(a,v);k.append(...kinder);return k};
 const ruhig=()=>!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 let ZEITEN=null,SPIEL=null,ktxObj=null;const puffer={};
-const einst={stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier'};
+const einst={stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier',balken:true};
 let S=null; // laufende Runde: {R,runde,phase,…}
 let rahmen=0;
 
@@ -261,7 +268,7 @@ async function starten(probe){
   const e=ZEITEN&&ZEITEN[STUECKE[einst.stueck].datei];if(!e)return;
   const rate=TEMPI[einst.tempo].rate,stufe=probe?'probe':einst.stufe;
   const R=rundenNoten(e,{instrument:einst.instrument,takte:probe?2:o.takte,rate,katalog:KATALOG.melodien[STUECKE[einst.stueck].katalog],kreuze:STUECKE[einst.stueck].kreuze});
-  S={R,probe:!!probe,stufe,o,inst:einst.instrument,tempo:einst.tempo,runde:neueRunde(R.noten,Object.assign({},o,{takte:undefined})),phase:'laden',worte:[],funken:[],glanz:-9,glanzFarbe:'#f2b705',halten:new Map(),
+  S={R,B:laengenBalken(R.noten,{knoepfe:INSTRUMENTE[einst.instrument].knoepfe.length}),balken:!!einst.balken,probe:!!probe,stufe,o,inst:einst.instrument,tempo:einst.tempo,runde:neueRunde(R.noten,Object.assign({},o,{takte:undefined})),phase:'laden',worte:[],funken:[],glanz:-9,glanzFarbe:'#f2b705',halten:new Map(),
     tickNr:0,vorNr:0,gedrueckt:0,start:0,aud:null,audioWartet:false,audioLaeuft:false,letzteA:0,letzteUhr:0,hinweis:'',endeGestellt:false};
   menueAn(false);$('ergebnis').hidden=true;knoepfeBauen();$('applaus').hidden=probe;
   $('info').textContent=probe?'Proberunde, Taste: '+KAPPEN[einst.instrument].join(' oder '):'';anzeige();
@@ -396,11 +403,14 @@ const AUF_PFAD='M-0.9 -3.4V1.2L0.9 0.6M0.9 -1.2V3.4L-0.9 3.8M-0.9 -1.2L0.9 -1.8'
 const INK='#2b2118';
 /* Lage der Bahn: A = Abstand zweier Linien in Pixeln, cy = mittlere Linie, xk = Spiellinie, pps = Pixel je Sekunde */
 function lage(w,h){
-  const perk=S.inst!=='floete',A=Math.max(10,Math.min(h*.09,26)),cy=h*.62,kopfB=A*1.6;
+  const perk=S.inst!=='floete';let A=Math.max(10,Math.min(h*.09,26)),cy=h*.62;
+  const spuren=INSTRUMENTE[S.inst].knoepfe.length,unter=perk?4.5:3.8,bedarf=unter+(spuren-1)*.75+.55; // Balken unter dem System: Abstand der ersten Spur, Platz bis zum Ende der letzten
+  if(S.balken){A=Math.max(8,Math.min(A,(h-6)/(bedarf+6.6)));cy=Math.min(cy,h-4-bedarf*A)}
+  const kopfB=A*1.6;
   const kr=perk?0:S.R.kreuze||0,uhr=A*1.7;
   const links=8+A*2.7+kr*A*1.0+uhr,clip=links-A*.3,xk=links+A*4.2;
   const pps=Math.max(1.8*kopfB/S.R.dtMin,(w-xk)/6.2);
-  return{A,cy,perk,xk,clip,pps,links,kopfB,y:s=>cy+2*A-s*A/2,kr}}
+  return{A,cy,perk,xk,clip,pps,links,kopfB,y:s=>cy+2*A-s*A/2,kr,bahn:cy+unter*A,bh:A*.55,spur:A*.75}}
 function pfad(x,d,tx,ty,sk,lw,farbe){x.save();x.translate(tx,ty);x.scale(sk,sk);x.lineWidth=lw/sk;x.strokeStyle=farbe||INK;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(d));x.restore()}
 /* eine Note zeichnen: form aus notenForm(), dir 'auf'|'ab', o {scale,fill,alpha,stufe,vz,stiel(Länge)} */
 function note(x,px,py,form,dir,o){
@@ -462,13 +472,14 @@ function zeichne(g){
     let py,dir,form,opt={alpha,fill:fertig?'#ffb703':s.druck!=null?'#ffd23f':INK,fillHell:fertig?'#ffe9a0':'#fff'};
     if(!perk){py=y(n.stufe);dir=n.stufe>=4?'ab':'auf';form=notenForm(n.achtel);opt.stufe=n.stufe;opt.vz=n.vz;opt.aufLinie=n.stufe%2===0;
       opt.stiel=Math.max(A*3.5,dir==='auf'?py-cy:cy-py);
-      if(!n.kurz){x.save();x.globalAlpha=alpha*.55;x.fillStyle=s.druck!=null?'#ffb703':'#2a6fdb';x.fillRect(bx,py-A*.17,Math.max(2,breit),A*.34);x.restore();
+      if(!n.kurz&&!S.balken){x.save();x.globalAlpha=alpha*.55;x.fillStyle=s.druck!=null?'#ffb703':'#2a6fdb';x.fillRect(bx,py-A*.17,Math.max(2,breit),A*.34);x.restore();
         if(s.druck!=null&&!s.fertig&&g>n.t){x.fillStyle='#ffb703';x.fillRect(bx,py-A*.17,Math.max(0,Math.min(breit,(g-n.t)*pps)),A*.34)}}}
     else{form=notenForm(2);opt.scale=n.stark?1.3:1;
       if(S.inst==='tamburin'){py=n.knopf?cy-A*1.25:cy+A*1.25;dir=n.knopf?'auf':'ab';opt.stiel=A*3}
       else{py=cy;dir='auf';opt.stiel=A*3}
       if(S.inst==='tamburin'&&!n.knopf)opt.fill=fertig?'#ffb703':INK}
     note(x,bx,py,form,dir,opt)}
+  if(S.balken)balkenZeichnen(x,g,px);
   x.restore();
   // Spiellinie und Kreis um den Notenkopf, der als Nächstes dran ist
   let ziel=alle.findIndex((n,i)=>!z[i].fertig);let zy=cy;
@@ -498,6 +509,23 @@ function zeichne(g){
   S.funken=S.funken.filter(k=>jetztMs-k.t<700);
   for(const k of S.funken){const a=(jetztMs-k.t)/700,dd=ruhig()?k.v*.4:k.v*a;x.globalAlpha=1-a;x.fillStyle='#ffd23f';x.beginPath();x.arc(xk+Math.cos(k.w)*dd,zy+Math.sin(k.w)*dd,4,0,6.2832);x.fill()}
   x.globalAlpha=1}
+/* Längenbalken: unter dem System, je Knopf eine Spur und Farbe; füllt sich beim Halten, mit Haken und dunklem Rand, wenn lang genug gehalten ist; verpasst: blass */
+function balkenRand(x,bx,by,w,hh){const r=hh/2;x.beginPath();x.moveTo(bx+r,by);x.lineTo(bx+w-r,by);x.arc(bx+w-r,by+r,r,-1.5708,1.5708);x.lineTo(bx+r,by+hh);x.arc(bx+r,by+r,r,1.5708,4.7124);x.closePath()}
+function balkenZeichnen(x,g,px){
+  const{A,bahn,bh,spur,clip}=L,z=S.runde.zustand,alle=S.R.noten,W=x.canvas.width/(window.devicePixelRatio||1);
+  for(const b of S.B){
+    const n=alle[b.i],s=z[b.i],bx=px(b.t),w=Math.max(b.laenge*L.pps,b.kurz?A*1.2:A*.5);
+    if(bx+w<clip-10||bx>W+10)continue;
+    const by=bahn+b.spur*spur,farbe=BALKEN_FARBEN[b.knopf]||BALKEN_FARBEN[0],verp=s.fertig&&s.druck==null,gedr=s.druck!=null;
+    const ok=gedr&&(b.kurz||haltenPunkte(n,s.druck,s.fertig?(s.los==null?Infinity:s.los):g)>=99.9);
+    x.save();x.globalAlpha=verp?.25:1;
+    balkenRand(x,bx,by,w,bh);x.fillStyle=farbe;x.globalAlpha=(verp?.25:1)*(gedr?.35:.5);x.fill();
+    x.globalAlpha=verp?.25:1;
+    if(gedr){const bis=s.fertig?(s.los==null?n.t+n.d:s.los):g,f=ok?w:Math.max(0,Math.min(w,(bis-n.t)*L.pps));
+      if(f>0){x.save();balkenRand(x,bx,by,w,bh);x.clip();x.fillStyle=farbe;x.fillRect(bx,by,f,bh);x.restore()}}
+    balkenRand(x,bx,by,w,bh);x.strokeStyle=ok?INK:farbe;x.lineWidth=ok?A*.13:A*.09;x.stroke();
+    if(ok){const cx=bx+w-bh*.62,cyy=by+bh/2,k=bh*.2;x.beginPath();x.moveTo(cx-k*1.3,cyy);x.lineTo(cx-k*.3,cyy+k);x.lineTo(cx+k*1.4,cyy-k*1.1);x.strokeStyle='#fff';x.lineWidth=A*.13;x.lineCap='round';x.lineJoin='round';x.stroke()}
+    x.restore()}}
 function staffLinien(x,w,h,perk){
   const A=L.A,cy=L.cy;x.strokeStyle=INK;x.lineWidth=A*.1;x.globalAlpha=.75;
   const l=perk?[cy]:[0,2,4,6,8].map(s=>L.y(s));
@@ -532,6 +560,9 @@ function auswahl(ziel,eintraege,feld,beschr){
 function aufbauen(){
   auswahl('w-stufe',[['mitspielen','Mitspielen'],['selbst','Selbst spielen']],'stufe');
   auswahl('w-tempo',Object.entries(TEMPI).map(([k,v])=>[k,`${v.name} ${Math.round(v.rate*100)} %`]),'tempo');
+  einst.balken=speicherLesen().balken!==false;
+  {const box=$('w-balken'),b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.balken)},'Längenbalken');
+   b.addEventListener('click',()=>{einst.balken=!einst.balken;b.setAttribute('aria-pressed',String(einst.balken));const j=speicherLesen();j.balken=einst.balken;speicherSchreiben(j)});box.append(b)}
   auswahl('w-inst',Object.entries(INSTRUMENTE).map(([k,v])=>[k,v.name]),'instrument');
   $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;
   const st=$('e-stueck');for(const[k,v]of Object.entries(STUECKE))st.append(knoten('option',{value:k,text:v.name}));
