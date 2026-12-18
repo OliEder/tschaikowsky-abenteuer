@@ -971,5 +971,18 @@ Ein Blatt mit zehn Gegenständen vor Magenta: Artlist `01a285a9-39a2-7765-a0cb-d
 
 Die Noten auf den Blättern sind Zeichnung, keine lesbare Musik.
 
+## Laufen: Mädchen in vier Richtungen, Pip von vorn neu (Welle 21, 18.12.2026)
+
+SpriteCook nach der Aufladung durch den Auftraggeber (Guthaben 2 506 → 2 414, verbraucht 92). Je 8 Bilder nebeneinander, Höhe 640, WebP Qualität 88, auf den gemeinsamen Rand der acht Bilder beschnitten und auf die Höhe gebracht: `docs/medien-quellen/laufstreifen.py`. Auftrag jeweils ruhige, kleine Schritte, die Arme schwingen nur leicht. Vorlagen in `docs/medien-quellen/lauf-vorlagen/`.
+
+| Datei | Quelle | Animation (Auftrag, Asset, Credits) | Bemerkung |
+|---|---|---|---|
+| `img/anim/spieler/maedchen-lauf-vorn.webp` | `maedchen-frontal.png` auf 620×1176 mit Rand (Asset `1732ffaf-d166-4314-9b97-e0def6a91933`) | `227ccf79-e3af-4465-852d-7a30bfa1121f`, Asset `53ef936e-f5ed-4ba4-a778-829307da6f37`, 20 | 8 × 240×640, genau auf die Kamera zu, kleine Schritte |
+| `img/anim/spieler/maedchen-lauf-hinten.webp` | `img/spieler/maedchen-rueck.webp` doppelt so groß mit Rand (Asset `056fce14-0fd4-418e-99bf-d59055e4259c`) | `6bef546d-090b-43e5-b7ac-05eb71b4c0dc`, Asset `f37d9b35-9096-4758-b253-a4070440dca2`, 20 | 8 × 244×640; die Rückenansicht zeigt wie das Standbild zwei Zöpfe, Vorder- und Seitenansicht zeigen einen (Unstimmigkeit der Standbilder, nicht der Animation) |
+| `img/anim/spieler/maedchen-lauf-rechts.webp`, `…-links.webp` | Seitenansicht erzeugt aus dem Standbild des Mädchens (Vorlage Asset `94f77ef8-a54a-4921-ad83-083a2ff5ffcc`): Asset `d75f37ca-3abc-480a-8f7a-ec0507b6b719` (12 Credits, gemini-nano-banana-2.1) | `c97dd345-33dc-47c4-b275-044b8cf3a3a4`, Asset `5ef447fd-eb4b-4412-ab96-c78bfb403a3b`, 20 | 8 × 296×640, klarer Schrittwechsel; „links“ ist die gespiegelte Fassung |
+| `img/anim/fig/pip-lauf-vorn.webp` (ersetzt) | `pip-frontal.png`, streng von vorn (Asset `2d869c66-159b-4b87-a655-fe091476bf78`) | `e77ef9e4-afef-48e9-87db-c90b8d2d5c99`, Asset `4f7b7766-4f5e-44ba-8eb1-f4f822230e1d`, 20 | 8 × 424×640 (vorher 392), jetzt genau von vorn; die Schritte bleiben sehr klein (Trippeln) |
+
+Noch offen bei SpriteCook: Drehorgelspieler kurbelt, Plakatecke sauberer.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
