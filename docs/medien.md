@@ -1001,6 +1001,17 @@ Die Rückenansicht zeigte zwei Zöpfe, Vorder- und Seitenansicht einen. Entschei
 
 **Zweiter Nachtrag:** Der Zopf war dem Auftraggeber immer noch zu lang (Maß: die Länge der früheren zwei Zöpfe). Neu: Zopf endet auf Höhe der Schalfransen. Standbild Artlist `01a28866-3624-7690-982b-10621569118e` (90 Credits, aus `01a2885e-…`), SpriteCook-Asset `5d419c42-4d40-499a-b31a-1ff0f484ee3b`, Laufen `490b4884-d665-4553-9103-a36513f3585f` und Ruhe `2c4f411a-03a9-4190-b9d1-ba2653a13b00` (je 20 Credits); Formate wie zuvor. Die drei Dateien oben sind damit ersetzt.
 
+### Figurenblatt Mädchen (gilt für jedes neue Bild; festgelegt am 18.12.2026 nach Rückmeldung des Auftraggebers)
+
+- **Zopf:** ein einziger, schmaler geflochtener Zopf. Er setzt im Nacken an und fällt über ihre RECHTE Schulter (von vorn gesehen links im Bild, von hinten gesehen rechts im Bild), nicht in der Mitte des Rückens. Kleines rotes Haarband kurz vor der Spitze.
+- **Länge:** nie länger als der Schal, nur etwas kürzer: Die Spitze endet knapp über dem unteren Ende der Schalfransen.
+- **Kleidung:** dunkelgrüner Mantel mit Riegel im Rücken, roter Schal (das lange Ende hängt hinten links im Bild), cremefarbene Strümpfe, dunkle Stiefel. Umhängetasche an ihrer LINKEN Hüfte, Riemen über die rechte Schulter.
+- **Hände:** Sie greift mit der rechten Hand.
+- **Bekannte Grenze:** Der Lauf nach links ist das Spiegelbild des Laufs nach rechts; dort sitzen Zopf und Tasche zwangsläufig auf der falschen Seite.
+- Vor dem Vorzeigen jedes neue Bild auf `docs/darsteller.html` gegen Porträt, Standbild von vorn und die Seitenansicht prüfen.
+
+**Dritter Nachtrag (18.12.2026), Rückenansicht nach dem Figurenblatt:** Standbild Artlist `01a288f3-b608-7779-9c02-1b3fabeae119` (zwei Fassungen, 180 Credits; Bild 0: Zopf seitlich) und daraus `01a288f4-92dc-7079-9aa7-b71db7041433` (90 Credits, Zopf gekürzt); SpriteCook-Asset `7a01b61c-93d8-470c-a4f9-e269064215f4`, Laufen `08c3ad13-da8d-4542-885f-ec20f28afc7f`, Ruhe `0ac55c01-b6ce-4716-83c1-1ed40bd04d9e` (je 20 Credits). Ersetzt `img/spieler/maedchen-rueck.webp`, `img/anim/spieler/maedchen-lauf-hinten.webp` (8 × 244×640) und `img/anim/spieler/maedchen-rueck-ruhe.webp` (8 × 384×640).
+
 Noch offen bei SpriteCook: Drehorgelspieler kurbelt, Plakatecke sauberer.
 
 ## Stimmen (`audio/vo/`)
