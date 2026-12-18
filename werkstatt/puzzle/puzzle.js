@@ -4,7 +4,7 @@
 const NS='http://www.w3.org/2000/svg',P=Puzzle,$=s=>document.querySelector(s);
 const reduziert=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 let ruhig=reduziert;
-const BLAETTER=KOMBI.filter(k=>Array.isArray(k.stuecke)&&KATALOG.melodien[k.melodie]).map((k,i)=>({id:k.id,melodie:k.melodie,name:'Blatt '+(i+1)+' ('+KATALOG.melodien[k.melodie].name+')',stuecke:k.stuecke.length}));
+const BLAETTER=KOMBI.filter(k=>Array.isArray(k.stuecke)&&KATALOG.melodien[k.melodie]&&NOTEN_LANG[k.melodie]).map((k,i)=>({id:k.id,melodie:k.melodie,name:'Blatt '+(i+1)+' ('+KATALOG.melodien[k.melodie].name+')',stuecke:k.stuecke.length}));
 let W=P.werteLesen(location.search,BLAETTER.map(b=>b.id));
 const el=(name,attr,eltern)=>{const e=document.createElementNS(NS,name);for(const k in attr||{})e.setAttribute(k,attr[k]);if(eltern)eltern.appendChild(e);return e};
 const pfad=p=>'M'+p.map(q=>q[0].toFixed(2)+' '+q[1].toFixed(2)).join('L')+'Z';
@@ -14,8 +14,8 @@ let blatt=null,teil=null,sp=null,z=[],winkel=[],eintraege=[],ansageText='',statu
 
 const blattFuer=id=>{
   if(blattCache[id])return blattCache[id];
-  const b=BLAETTER.find(x=>x.id===id),m=KATALOG.melodien[b.melodie],bl=P.blattBauen(m,notenbild);
-  bl.info=b;bl.melodie=m;return blattCache[id]=bl};
+  const b=BLAETTER.find(x=>x.id===id),lang=NOTEN_LANG[b.melodie],bl=P.blattBauen(lang,notenbild);
+  bl.info=b;bl.melodie=KATALOG.melodien[b.melodie];bl.lang=lang;return blattCache[id]=bl};
 
 /* ---------- Ansagen ---------- */
 function ansage(text,art){
@@ -165,29 +165,28 @@ function taste(e,i){
   if(e.key==='Enter'){e.preventDefault();ablegen(i,true)}}
 
 /* ---------- Zweiter Weg (Vorschlag): Pip summt, die Stücke leuchten in der Reihenfolge der Melodie ---------- */
-let zeiten=null;
-const zeitenHolen=()=>zeiten||(zeiten=fetch('../../audio/stuecke/zeiten.json').then(r=>r.ok?r.json():null).catch(()=>null));
 async function summen(){
   if(summenLauf){summenLauf.stop();return}
-  const m=blatt.melodie,pfadAudio=m.klang&&m.klang.summen;if(!pfadAudio)return;
-  const zj=await zeitenHolen(),key=pfadAudio.slice('audio/stuecke/'.length),e=zj&&zj.dateien&&zj.dateien[key];
-  if(!e){ansage('Zu diesem Blatt gibt es keine Zeiten zum Mitleuchten.');return}
-  const mel=e.melodie.slice(0,m.noten.length);
-  /* Welches Stück trägt welche Note? */
-  const stueckVon=mel.map((_,k)=>{const p=blatt.notenPunkte[k];if(!p)return -1;let b=-1,bd=Infinity;teil.stuecke.forEach((s,i)=>{if(P.imPolygon(s.umriss,p.x,p.y)){b=i;bd=0}else{const d=P.abstandUmriss(s.umriss,p.x,p.y);if(d<bd){bd=d;b=i}}});return b});
+  const S=blatt.lang.summen;if(!S){ansage('Zu diesem Blatt gibt es keine Summ-Aufnahme.');return}
+  /* Einsätze der gezeigten Noten mit ihrer Zeit in der Aufnahme (noten.js, aus zeiten.json), und welches Stück die Note trägt */
+  const folge=[];
+  blatt.lang.noten.forEach((n,k)=>{const t=S.zeit[k],p=blatt.notenPunkte[k];if(t==null||!p)return;
+    let b=-1,bd=Infinity;teil.stuecke.forEach((s,i)=>{if(P.imPolygon(s.umriss,p.x,p.y)){b=i;bd=0}else{const d=P.abstandUmriss(s.umriss,p.x,p.y);if(d<bd){bd=d;b=i}}});
+    folge.push({t,stueck:b})});
+  if(!folge.length)return;
   let au=null,stumm=false;
-  try{au=new Audio('../../'+pfadAudio);await au.play()}catch(_){stumm=true;au=null}
+  try{au=new Audio('../../'+S.datei);await au.play()}catch(_){stumm=true;au=null}
   const t0=performance.now();let lauf=true;
   const aus=()=>eintraege.forEach(x=>x.g.classList.remove('leuchtet'));
-  summenLauf={stop(){lauf=false;if(au)au.pause();aus();summenLauf=null;$('#summen').setAttribute('aria-pressed','false');ansage('Pip hört auf zu summen.')}};
+  const ende=()=>{lauf=false;if(au)au.pause();aus();summenLauf=null;$('#summen').setAttribute('aria-pressed','false')};
+  summenLauf={stop(){ende();ansage('Pip hört auf zu summen.')}};
   $('#summen').setAttribute('aria-pressed','true');ansage('Pip summt. Die Stücke leuchten in der Reihenfolge der Melodie.');
   const schritt=()=>{
     if(!lauf)return;
     const t=au&&!stumm?au.currentTime:(performance.now()-t0)/1000;
-    let k=-1;for(let j=0;j<mel.length;j++)if(t>=mel[j].t&&t<mel[j].t+Math.max(mel[j].d,.9))k=j;
-    eintraege.forEach((x,i)=>x.g.classList.toggle('leuchtet',k>=0&&stueckVon[k]===i));
-    const letzte=mel[mel.length-1];
-    if(t>letzte.t+letzte.d+.8||(au&&au.ended)){lauf=false;aus();summenLauf=null;$('#summen').setAttribute('aria-pressed','false');return}
+    let k=-1;for(let j=0;j<folge.length;j++)if(t>=folge[j].t&&t<folge[j].t+.9)k=j;
+    eintraege.forEach((x,i)=>x.g.classList.toggle('leuchtet',k>=0&&folge[k].stueck===i));
+    if(t>folge[folge.length-1].t+1.2||(au&&au.ended)){ende();return}
     requestAnimationFrame(schritt)};
   requestAnimationFrame(schritt)}
 
@@ -203,9 +202,11 @@ function anzeigen(){
   document.querySelectorAll('#z-stufe .chip').forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.stufe===W.stufe)));
   document.querySelectorAll('#z-art .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.art===W.art)));
   $('#zw').setAttribute('aria-pressed',String(W.zw==='summen'));$('#summen').hidden=W.zw!=='summen';
-  $('#blattinfo').textContent=b?'Im Spiel hat dieses Blatt '+b.stuecke+' Stücke. Das Notenbild wird aus den Noten des Spiels gezeichnet.':'';
+  $('#blattinfo').textContent='';
   $('#kurz').textContent=W.stufe===2?'Stücke ziehen, ein Tipp dreht. Erklärung: „Einstellungen“.':'Stücke ziehen und zusammensetzen. Erklärung: „Einstellungen“.'}
 function rahmenInfo(){
+  const lang=blatt.lang,b0=BLAETTER.find(x=>x.id===W.blatt);
+  $('#blattinfo').textContent='Längere Fassung aus der Partitur: Takte '+lang.von+' bis '+(lang.von+blatt.takte-1)+' von '+lang.von+' bis '+lang.bis+', '+blatt.noten+' Noten (im Spiel heute: '+KATALOG.melodien[b0.melodie].noten.length+'); im Spiel hat das Blatt '+b0.stuecke+' Stücke.';
   const n=$('#notiz');n.hidden=!notiz;n.textContent=notiz;
   const px=W.fang/100*blatt.H*sc;$('#fangpx').textContent='Etwa '+Math.round(px)+' Pixel auf diesem Bildschirm.';
   $('#teilinfo').textContent=teil.stuecke.length+' Teile, kleinstes Stück '+(teil.kleinste*sc).toFixed(0)+' Pixel dick (Ziel am Telefon: '+P.MIN_PX+'), '+teil.ohneTinte+' ohne Noteninhalt.'}
@@ -245,5 +246,5 @@ function verdrahte(){
 verdrahte();
 neu();
 /* Prüfzugang für die Fotoskripte (kein Teil der Bedienung) */
-window.__p={get sp(){return sp},get z(){return z},get teil(){return teil},get blatt(){return blatt},get sc(){return sc},klient:klientVon,welt:zuWelt,ansage:()=>ansageText};
+window.__p={nachVorn:i=>nachVorn(i),get sp(){return sp},get z(){return z},get teil(){return teil},get blatt(){return blatt},get sc(){return sc},klient:klientVon,welt:zuWelt,ansage:()=>ansageText};
 })();

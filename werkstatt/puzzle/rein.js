@@ -12,7 +12,7 @@ const Puzzle=(()=>{
 
   /* ---------- Maße ---------- */
   const TISCH={b:844,h:346};            // Telefon quer: 844 mal 390 minus die Kopfleiste
-  const FUELL_B=.44,FUELL_H=.66;        // so viel vom Tisch füllt das ganze Blatt höchstens (Breite, Höhe)
+  const FUELL_B=.5,FUELL_H=.7;        // so viel vom Tisch füllt das ganze Blatt höchstens (Breite, Höhe)
   const MIN_PX=44;                      // kleinste Dicke eines Stücks am Telefon
   const massstab=(B,H,tisch)=>{const t=tisch||TISCH;return Math.min(FUELL_B*t.b/B,FUELL_H*t.h/H)}; // Pixel je Einheit
   const mindestDicke=(B,H)=>MIN_PX/massstab(B,H);
@@ -30,35 +30,67 @@ const Puzzle=(()=>{
   const minWinkel=p=>{let m=Infinity;const n=p.length;for(let i=0;i<n;i++){const a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],u=[a[0]-b[0],a[1]-b[1]],v=[c[0]-b[0],c[1]-b[1]],w=Math.acos(klemme((u[0]*v[0]+u[1]*v[1])/(Math.hypot(...u)*Math.hypot(...v)||1),-1,1));m=Math.min(m,w)}return m*180/Math.PI};
 
   /* ---------- 1. Das Blatt ---------- */
-  const RAND_X=7,RAND_OBEN=8,RAND_UNTEN=8,SYS_H=40,SYS_ABSTAND=6;
+  const RAND_X=5,OBEN=10,UNTEN=10,SYS_ABSTAND=27,STAFF_OBEN=14,STAFF_H=12; // in SVG-Einheiten; Zeilen eines Blatts liegen 27 Einheiten untereinander (ein Linienabstand ist 3); OBEN: Papierrand bis zur ersten Linie
   const takteVon=(noten,takt)=>{
     const m=String(takt).match(/^(\d+)\/(\d+)$/),j=m?+m[1]*8/+m[2]:8,takte=[];let pos=0,akt=[];
-    noten.forEach((n,i)=>{akt.push(i);pos+=n[1];if(Math.abs(pos-j*(takte.length+1))<1e-9){takte.push(akt);akt=[]}});
+    noten.forEach((n,i)=>{akt.push(i);pos+=n[1];if(Math.abs(pos-j*(takte.length+1))<1e-6){takte.push(akt);akt=[]}});
     if(akt.length)takte.push(akt);return takte};
-  const teile=(zahl,k)=>{const g=[];let rest=zahl;for(let s=0;s<k;s++){const a=Math.ceil(rest/(k-s));g.push(a);rest-=a}return g};
-  /* melodie: Eintrag aus KATALOG.melodien; notenbild: die Funktion des Spiels (ansicht/notenbild.js). Rückgabe: {B,H,inhalt (SVG-Text der Zeilen), punkte (Tintenpunkte), notenPunkte, systeme} */
-  function blattBauen(melodie,notenbild,opt){
-    const o=opt||{},ziel=o.seitenverhaeltnis||1.4,noten=melodie.noten,takte=takteVon(noten,melodie.takt);
-    let best=null;
-    for(let k=1;k<=Math.min(4,takte.length);k++){
-      const gr=teile(takte.length,k),sys=[];let at=0;
-      gr.forEach((g,s)=>{const idx=takte.slice(at,at+g).flat();at+=g;
-        const svg=notenbild(idx.map(i=>noten[i]),melodie.takt,null,{schluessel:true,taktangabe:s===0,taktstriche:true,schluss:s===gr.length-1});
-        const b=+svg.match(/viewBox="0 0 ([\d.]+) 40"/)[1];sys.push({idx,svg,b})});
-      const B=Math.max(...sys.map(s=>s.b))+2*RAND_X,H=RAND_OBEN+k*SYS_H+(k-1)*SYS_ABSTAND+RAND_UNTEN;
-      const abw=Math.abs(Math.log(B/H/ziel));
-      if(!best||abw<best.abw)best={abw,sys,B,H,k}}
-    const{sys,B,H}=best,innen=B-2*RAND_X;let inhalt='';const punkte=[],notenPunkte=[];
-    sys.forEach((s,si)=>{
-      const y0=RAND_OBEN+si*(SYS_H+SYS_ABSTAND);
-      const koerper=s.svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'').replace(/(<line class="ls" x1="2" x2=")[\d.]+(")/g,'$1'+(innen-2)+'$2');
-      inhalt+=`<g transform="translate(${RAND_X} ${y0})">${koerper}</g>`;
-      let i=0;
-      for(const m of s.svg.matchAll(/<ellipse class="n[^"]*" cx="([\d.]+)" cy="([\d.-]+)"/g)){const p={x:RAND_X+ +m[1],y:y0+ +m[2],art:'note'};punkte.push(p);notenPunkte[s.idx[i++]]=p}
-      for(const m of s.svg.matchAll(/<path class="sl"[^>]*translate\(([\d.]+) ([\d.-]+)\)/g))punkte.push({x:RAND_X+ +m[1],y:y0+ +m[2],art:'schluessel'});
-      for(const m of s.svg.matchAll(/<text class="tk" x="([\d.]+)" y="([\d.-]+)"/g))punkte.push({x:RAND_X+ +m[1],y:y0+ +m[2],art:'takt'});
-      for(const m of s.svg.matchAll(/<line class="tl" x1="([\d.]+)"[^>]*y1="([\d.-]+)" y2="([\d.-]+)"/g))punkte.push({x:RAND_X+ +m[1],y:y0+(+m[2]+ +m[3])/2,art:'strich'})});
-    return{B,H,inhalt,punkte,notenPunkte,systeme:sys.map(s=>s.idx)}}
+  const blattHoehe=k=>OBEN+STAFF_H+(k-1)*SYS_ABSTAND+UNTEN;
+  /* lang: {noten:[[Ton,Dauer,Zeichen]], takt, tonart} (werkstatt/puzzle/noten.js); notenbild: die Funktion des Spiels (ansicht/notenbild.js).
+     Setzt so viele Takte vom Anfang auf das Blatt, wie auf 3 oder 4 Zeilen passen (Breite etwa das 1,6fache der Höhe). Rückgabe:
+     {B,H,inhalt (SVG-Text der Zeilen), punkte (Tintenpunkte), notenPunkte (je Eintrag, Pausen null), systeme:[[Einträge]], takte, noten} */
+  function blattBauen(lang,notenbild,opt){
+    const o=opt||{},ziel=o.seitenverhaeltnis||1.75,tonart=lang.tonart||0,alle=lang.noten,takte=takteVon(alle,lang.takt);
+    const memo={};
+    const svgVon=(i,j,erste,letzte,breite)=>{
+      const idx=takte.slice(i,j).flat();
+      return{idx,svg:notenbild(idx.map(x=>alle[x]),lang.takt,null,{schluessel:true,taktangabe:erste,tonart,taktstriche:true,schluss:letzte,breite})}};
+    const natBreite=(i,j,erste,letzte)=>{const k=i+','+j+','+(erste?1:0)+','+(letzte?1:0);return memo[k]||(memo[k]=+svgVon(i,j,erste,letzte).svg.match(/viewBox="0 0 ([\d.]+) 40"/)[1])};
+    /* Umbruch: nicht hinter einem Takt, dessen letzte Note gebunden ist (der Bogen soll nicht über den Zeilenwechsel laufen) */
+    const bindungEnde=t=>{const l=alle[takte[t][takte[t].length-1]];return l&&typeof l[2]==='string'&&l[2].includes('b')};
+    /* kleinste größte Zeilenbreite, wenn die ersten nb Takte auf k Zeilen verteilt werden (Teilung hinter Takt c) */
+    const teilen=(nb,k)=>{
+      const best={};const f=(i,z)=>{ // Takte i bis nb auf z Zeilen
+        const key=i+'/'+z;if(best[key])return best[key];
+        if(z===1){const w=natBreite(i,nb,i===0,true);return best[key]={w,teil:[nb]}}
+        let r={w:Infinity,teil:null};
+        for(let c=i+1;c<=nb-z+1;c++){
+          if(bindungEnde(c-1)&&c<nb)continue;
+          const w1=natBreite(i,c,i===0,false),rest=f(c,z-1),w=Math.max(w1,rest.w);
+          if(w<r.w)r={w,teil:[c,...rest.teil]}}
+        return best[key]=r};
+      const r=f(0,k);
+      /* zweiter Durchgang: bei gleicher größter Breite die Teilung mit der geringsten Streuung (keine halb leeren Zeilen) */
+      const W=r.w+1e-9,g={};
+      const h=(i,z)=>{const key=i+'/'+z;if(g[key])return g[key];
+        if(z===1){const w=natBreite(i,nb,i===0,true);return g[key]=w<=W?{c:(W-w)**2,teil:[nb]}:{c:Infinity,teil:null}}
+        let m={c:Infinity,teil:null};
+        for(let c=i+1;c<=nb-z+1;c++){
+          if(bindungEnde(c-1)&&c<nb)continue;
+          const w1=natBreite(i,c,i===0,false);if(w1>W)continue;
+          const rest=h(c,z-1),cost=(W-w1)**2+rest.c;if(cost<m.c)m={c:cost,teil:[c,...rest.teil]}}
+        return g[key]=m};
+      const r2=h(0,k);return r2.teil?{w:r.w,teil:r2.teil}:r};
+    let waehle=null;
+    for(const k of o.zeilen||[3,4]){
+      const kk=Math.min(k,takte.length),H=blattHoehe(kk),wmax=ziel*H-2*RAND_X;
+      for(let nb=takte.length;nb>=kk;nb--){
+        const r=teilen(nb,kk);
+        if(r.teil&&r.w<=wmax){const n=takte.slice(0,nb).flat().length;if(!waehle||n>waehle.n*(o.vorteil||1.25))waehle={k:kk,nb,r,n,H,wmax};break}}}
+    if(!waehle){const kk=Math.min(3,takte.length),r=teilen(takte.length,kk);waehle={k:kk,nb:takte.length,r,n:alle.length,H:blattHoehe(kk)}}
+    const{k,nb,r}=waehle,grenzen=[0,...r.teil],W=r.w,B=Math.ceil(W)+2*RAND_X,H=blattHoehe(k);
+    let inhalt='';const punkte=[],notenPunkte=new Array(alle.length).fill(null),systeme=[];
+    for(let s=0;s<k;s++){
+      const i=grenzen[s],j=grenzen[s+1],erste=s===0,letzte=s===k-1,nat=natBreite(i,j,erste,letzte);
+      const dehnen=nat>=.72*W;                       // eine viel kürzere letzte Zeile bleibt, wie sie ist
+      const{idx,svg}=svgVon(i,j,erste,letzte,dehnen?W:undefined),y0=OBEN-STAFF_OBEN+s*SYS_ABSTAND;
+      inhalt+=`<g transform="translate(${RAND_X} ${y0})">${svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`;
+      systeme.push(idx);
+      let n=0;const naechste=()=>{while(n<idx.length&&alle[idx[n]][0]==='r')n++;return idx[n++]};
+      for(const m of svg.matchAll(/<ellipse class="n[^"]*" cx="([\d.]+)" cy="([\d.-]+)"/g)){const e=naechste(),p={x:RAND_X+ +m[1],y:y0+ +m[2],art:'note'};punkte.push(p);notenPunkte[e]=p}
+      for(const m of svg.matchAll(/<path class="(?:sl|tk|vorz|paus|tz)"[^>]*translate\(([\d.-]+) ([\d.-]+)\)/g))punkte.push({x:RAND_X+ +m[1],y:y0+ +m[2],art:'zeichen'});
+      for(const m of svg.matchAll(/<line class="tl" x1="([\d.]+)"[^>]*y1="([\d.-]+)" y2="([\d.-]+)"/g))punkte.push({x:RAND_X+ +m[1],y:y0+(+m[2]+ +m[3])/2,art:'strich'})}
+    return{B,H,inhalt,punkte,notenPunkte,systeme,takte:nb,noten:takte.slice(0,nb).flat().filter(i=>alle[i][0]!=='r').length,zeilen:k,lang}}
 
   /* ---------- 2. Zerreißen ---------- */
   /* Grobe Form: ein Rechteck wird wiederholt von einer schrägen Geraden geteilt (Vielecke mit Kantenmarke: -1 = Blattrand, sonst Nummer des Risses). */
@@ -195,19 +227,24 @@ const Puzzle=(()=>{
       for(let x=m[0]-s.radius;x<=m[0]+s.radius;x+=schritt)for(let y=m[1]-s.radius;y<=m[1]+s.radius;y+=schritt)if(imPolygon(s.grob,x,y))proben.push(rel([x,y]));
       if(!proben.length)proben.push([0,0]);
       const ur=s.umriss.map(rel);
-      return{poly,proben,hx:Math.max(...ur.map(q=>Math.abs(q[0]))),hy:Math.max(...ur.map(q=>Math.abs(q[1])))}});
+      return{poly,ur,proben,hx:Math.max(...ur.map(q=>Math.abs(q[0]))),hy:Math.max(...ur.map(q=>Math.abs(q[1])))}});
     const innen=(proben,d,poly)=>proben.filter(q=>imPolygon(poly,q[0]+d[0],q[1]+d[1])).length/proben.length;
     const mitteHeim=i=>[sp.ursprung[0]+st[i].mitte[0],sp.ursprung[1]+st[i].mitte[1]];
     const reihe=st.map((s,i)=>i).sort((a,b)=>st[b].radius-st[a].radius),gesetzt=[];
     for(const i of reihe){
       const F=info[i];let ok=null,beste=null;
-      for(let versuch=0;versuch<900&&!ok;versuch++){
-        const tol=versuch<300?.08:versuch<600?.2:.45;
+      for(let versuch=0;versuch<4000&&!ok;versuch++){
+        const tol=.03; // frei genug: sofort nehmen; sonst bleibt das Beste von 4000 Versuchen
         const w=[zw(r,F.hx+rand,W-F.hx-rand),zw(r,F.hy+rand,Hh-F.hy-rand)];
         const h=mitteHeim(i),t=[w[0]-h[0],w[1]-h[1]];
         if(rahmen&&Math.hypot(t[0],t[1])<sp.fang*3)continue;
         if(sp.art==='frei'&&gesetzt.some(g=>st[i].nachbarn.includes(g.i)&&Math.hypot(t[0]-g.t[0],t[1]-g.t[1])<sp.fang*2.5))continue;
-        let ov=0;
+        let ov=0,verdeckt=false;
+        for(const g of gesetzt){
+          if(Math.hypot(g.w[0]-w[0],g.w[1]-w[1])>st[i].radius+st[g.i].radius)continue;
+          /* keine Mitte unter einem anderen Stück: so bleibt jedes Stück zu greifen */
+          if(imPolygon(info[g.i].ur,w[0]-g.w[0],w[1]-g.w[1])||imPolygon(F.ur,g.w[0]-w[0],g.w[1]-w[1])||abstandUmriss(info[g.i].ur,w[0]-g.w[0],w[1]-g.w[1])<4||abstandUmriss(F.ur,g.w[0]-w[0],g.w[1]-w[1])<4){verdeckt=true;break}}
+        if(verdeckt)continue;
         if(rahmen)ov=Math.max(ov,.4*F.proben.filter(q=>w[0]+q[0]>rahmen[0]&&w[0]+q[0]<rahmen[2]&&w[1]+q[1]>rahmen[1]&&w[1]+q[1]<rahmen[3]).length/F.proben.length);
         for(const g of gesetzt){
           if(Math.hypot(g.w[0]-w[0],g.w[1]-w[1])>st[i].radius+st[g.i].radius)continue;

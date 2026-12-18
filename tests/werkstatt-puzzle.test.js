@@ -7,23 +7,42 @@ const c={};vm.createContext(c);
 vm.runInContext(fs.readFileSync(path.join(wurzel,'raeume/katalog.js'),'utf8')+';this.KATALOG=KATALOG;',c);
 vm.runInContext(fs.readFileSync(path.join(wurzel,'ansicht/notenbild.js'),'utf8')+';this.notenbild=notenbild;',c);
 vm.runInContext(fs.readFileSync(path.join(wurzel,'raeume/gegenstaende.js'),'utf8')+';this.KOMBI=KOMBI;',c);
-const BLAETTER=c.KOMBI.filter(k=>Array.isArray(k.stuecke)).map(k=>({id:k.id,m:c.KATALOG.melodien[k.melodie]}));
-const blaetter=BLAETTER.map(b=>({...b,bl:P.blattBauen(b.m,c.notenbild)}));
+const NB=require('../tools/lade.js').lade(['notenbild','notenbildPruefung'],{root:wurzel,nur:['ansicht/notenbild.js']});
+const NOTEN=require('../werkstatt/puzzle/noten.js');
+const BLAETTER=c.KOMBI.filter(k=>Array.isArray(k.stuecke)).map(k=>({id:k.id,melodie:k.melodie,m:c.KATALOG.melodien[k.melodie],lang:NOTEN[k.melodie]}));
+const blaetter=BLAETTER.map(b=>({...b,bl:P.blattBauen(b.lang,c.notenbild)}));
 const near=(a,b,e=1e-6)=>assert.ok(Math.abs(a-b)<=e,a+' ungleich '+b);
 const teilVon=(b,n,seed)=>P.zerreisse(b.bl.B,b.bl.H,n,seed,{punkte:b.bl.punkte});
+const VORHER={walzer:5,marsch:14,zuckerfee:7,trepak:9,ouverture:25,rohrfloeten:19,chinesisch:7,arabisch:14}; // Noten im heutigen Rätsel (Katalog des Spiels)
 
-test('Blätter: alle acht Blätter des Rätsels, Seitenverhältnis, Tintenpunkte, Noten je Punkt',()=>{
+test('Blätter: alle acht Blätter des Rätsels, Seitenverhältnis, Tintenpunkte, Noten je Punkt, mehr Noten als im Katalog',()=>{
   assert.equal(blaetter.length,8);
   for(const b of blaetter){
-    const r=b.bl.B/b.bl.H;assert.ok(r>.9&&r<2.2,b.id+' Seitenverhältnis '+r);
-    assert.equal(b.bl.notenPunkte.filter(Boolean).length,b.m.noten.length,b.id+': jede Note hat einen Punkt');
-    assert.ok(b.bl.punkte.length>=b.m.noten.length+3);
+    const r=b.bl.B/b.bl.H;assert.ok(r>1.1&&r<1.9,b.id+' Seitenverhältnis '+r);
+    assert.ok(b.bl.zeilen>=3&&b.bl.zeilen<=4,b.id+' Zeilen');
+    const echt=b.lang.noten.slice(0,b.lang.noten.length).map((n,i)=>[n,i]).filter(([n,i])=>n[0]!=='r'&&b.bl.notenPunkte[i]);
+    assert.equal(echt.length,b.bl.noten,b.id+': jede gesetzte Note hat einen Punkt');
+    assert.ok(b.bl.noten>=25,b.id+': mindestens 25 Noten, sind '+b.bl.noten);
+    assert.ok(b.bl.noten>VORHER[b.melodie]||b.bl.noten>=VORHER[b.melodie]*1.4,b.id+' mehr als im Katalog ('+VORHER[b.melodie]+')');
+    assert.ok(b.bl.punkte.length>=b.bl.noten+b.bl.zeilen*2);
     assert.ok(!/<svg/.test(b.bl.inhalt));
-    assert.equal(b.bl.systeme.flat().length,b.m.noten.length);
+    assert.equal(b.bl.systeme.flat().length,b.lang.noten.slice(0,b.bl.systeme.flat().length).length);
+    assert.equal(b.bl.systeme.length,b.bl.zeilen);
     b.bl.punkte.forEach(p=>assert.ok(p.x>0&&p.x<b.bl.B&&p.y>0&&p.y<b.bl.H))}});
-test('Takte: Marsch hat vier Takte, jede Note genau einmal',()=>{
-  const m=c.KATALOG.melodien.marsch,t=P.takteVon(m.noten,m.takt);
-  assert.equal(t.length,4);assert.deepEqual(t.flat(),[...m.noten.map((_,i)=>i)])});
+test('Blätter: jede Zeile füllt dieselbe Breite, die Zeilen überschneiden sich nicht, Umbruch nie hinter einem gebundenen Ton',()=>{
+  for(const b of blaetter){
+    const lang=b.lang;
+    b.bl.systeme.forEach((idx,s)=>{
+      const noten=idx.map(i=>lang.noten[i]),letzte=s===b.bl.zeilen-1;
+      const r=NB.notenbildPruefung(noten,lang.takt,{schluessel:true,taktangabe:s===0,tonart:lang.tonart,taktstriche:true,schluss:letzte});
+      assert.deepEqual(r.ueberschneidungen,[],b.id+' Zeile '+s);
+      if(!letzte){const l=noten[noten.length-1];assert.ok(!(typeof l[2]==='string'&&l[2].includes('b')),b.id+': Haltebogen über den Zeilenwechsel')}});
+    assert.deepEqual(b.bl.systeme.flat(),b.bl.systeme.flat().map((_,i)=>i),'zusammenhängend vom Anfang')}});
+test('Takte: Marsch (längere Fassung) hat Takte mit Triolen und Pausen, jeder Takt füllt genau seine Länge',()=>{
+  for(const[id,l]of Object.entries(NOTEN)){
+    const t=P.takteVon(l.noten,l.takt);assert.equal(t.length,l.bis-l.von+1,id);
+    const[z,n]=l.takt.split('/').map(Number);
+    for(const takt of t)near(takt.reduce((s,i)=>s+l.noten[i][1],0),z*8/n,1e-9)}});
 
 test('Zerreißen: Stücke decken das Blatt ganz, ohne Überschneidung (Fläche, Stichproben)',()=>{
   for(const b of blaetter)for(const n of [4,6,8,10])for(const seed of [1,2,3]){
@@ -92,6 +111,7 @@ test('Einrasten frei: nah rastet an, fern nicht, Gruppe bewegt sich gemeinsam',(
   /* fern: so lassen */
   assert.deepEqual(P.rastern(sp,a).gerastet,false);assert.equal(P.rastern(sp,a).grund,'fern');
   /* knapp außerhalb des Fangabstands: nein */
+  sp.lage[b].x=0;sp.lage[b].y=0;                 // Mitte des Tischs, damit die Gruppe beim Schieben nicht an den Rand stößt
   sp.lage[a].x=sp.lage[b].x+sp.fang*1.2;sp.lage[a].y=sp.lage[b].y;
   assert.equal(P.rastern(sp,a).gerastet,false);
   /* knapp innerhalb: ja, rastet exakt ein */
@@ -196,3 +216,26 @@ test('Zweiter Weg: jedes Blatt hat eine Summ-Aufnahme mit Zeiten für alle Noten
   for(const b of blaetter){const s=b.m.klang&&b.m.klang.summen;assert.ok(s,b.id+' ohne Summen');
     assert.ok(fs.existsSync(path.join(wurzel,s)),s+' fehlt');
     const e=zeiten.dateien[s.slice('audio/stuecke/'.length)];assert.ok(e&&e.melodie.length>=b.m.noten.length,b.id+' Zeiten')}});
+
+test('Längere Fassungen (noten.js): gültig für das Notenbild, Einsätze und Zeiten stimmen, Anfang wie der Katalog des Spiels',()=>{
+  const zeiten=JSON.parse(fs.readFileSync(path.join(wurzel,'audio/stuecke/zeiten.json'),'utf8')).dateien;
+  for(const[id,l]of Object.entries(NOTEN)){
+    assert.equal(l.orte.length,l.noten.length,id);
+    NB.notenbild(l.noten,l.takt,null,{schluessel:true,tonart:l.tonart,taktstriche:true}); // wirft bei ungültigen Tönen oder Dauern
+    const katalog=c.KATALOG.melodien[id];
+    /* der Anfang des Katalogs (Tonhöhenklassen, in Reihenfolge) steckt in der längeren Fassung: der Katalog fasst Läufe, Wiederholungen und Triolen zusammen */
+    const klasse=t=>t.replace(/\d$/,''),folge=l.noten.filter(n=>n[0]!=='r').map(n=>klasse(n[0]));let k=0;
+    for(const n of katalog.noten.map(n=>klasse(n[0]))){while(k<folge.length&&folge[k]!==n)k++;assert.ok(k<folge.length,id+': '+n+' aus dem Katalog fehlt in der längeren Fassung');k++}
+    assert.equal(l.noten.find(n=>n[0]!=='r')[0],katalog.noten[0][0],id+': erste Note wie im Spiel (Oktave)');
+    /* Summ-Aufnahme: gehört zum Katalog, Zeiten steigen */
+    assert.ok(l.summen&&l.summen.zeit.length===l.noten.length,id);
+    assert.equal(l.summen.datei,'audio/'+katalog.summen+'.mp3');
+    assert.ok(fs.existsSync(path.join(wurzel,l.summen.datei)),id+' Aufnahme fehlt');
+    assert.ok(l.summen.von<=l.von&&l.summen.bis>=l.bis,id+': die Takte liegen in der Aufnahme');
+    const t=l.summen.zeit.filter(x=>x!==null);assert.ok(t.length>=20,id);
+    for(let i=1;i<t.length;i++)assert.ok(t[i]>t[i-1],id+' Zeit steigt');
+    assert.ok(t[t.length-1]<l.summen.dauer);
+    /* alle Töne dieser Fassung ohne Pause haben eine Zeit, außer gebundenen Fortsetzungen */
+    l.noten.forEach((n,i)=>{const fort=i>0&&typeof l.noten[i-1][2]==='string'&&l.noten[i-1][2].includes('b')&&l.noten[i-1][0]===n[0];
+      if(n[0]==='r'||fort)assert.equal(l.summen.zeit[i],null,id+' '+i);else assert.notEqual(l.summen.zeit[i],null,id+' Ton '+i+' ohne Zeit')});
+    assert.ok(zeiten[l.summen.datei.slice('audio/stuecke/'.length)],id+' in zeiten.json')}});

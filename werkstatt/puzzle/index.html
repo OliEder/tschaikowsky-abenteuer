@@ -46,13 +46,10 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;
 #zu{display:none}
 #notiz{background:#e8f0ff;border:2px solid #2a6fdb;border-radius:10px;padding:5px 8px;margin:6px 0}
 #notiz[hidden]{display:none}
-/* das Blatt: dieselben Zeichenregeln wie im Spiel (welt.css, „.noten“) */
-.ls,.hl,.st,.fl{stroke:#2a2420;stroke-width:.35;fill:none}
-.n{fill:#2a2420}.n.offen{fill:none;stroke:#2a2420;stroke-width:.5}
-.tk{font-size:6px;font-weight:700;fill:#2a2420;font-family:system-ui,sans-serif}
-.vz{fill:none;stroke:#2a2420;stroke-width:.55;stroke-linecap:round}.pk{fill:#2a2420}
-path.sl{fill:none;stroke:#2a2420;stroke-linecap:round;stroke-linejoin:round}
-.tl{stroke:#2a2420;stroke-width:.35}.ss{fill:#2a2420}
+/* das Blatt: dieselben Zeichenregeln wie im Spiel (welt.css, „.noten“); die Zeichen der Notenschrift tragen ihre Füllung selbst */
+.ls,.hl,.st{stroke:#2a2420;stroke-width:.36;fill:none}
+.n{fill:#2a2420}.n.offen{fill:none;stroke:#2a2420}
+.tl{stroke:#2a2420}.ss{fill:#2a2420}.pk{fill:#2a2420}.tk{fill:#2a2420}
 /* die Stücke */
 .holz{fill:none}
 .rahmenlinie{fill:#ffffff12;stroke:#ffffff80;stroke-width:.8;stroke-dasharray:3 2.2}
@@ -159,6 +156,7 @@ path.sl{fill:none;stroke:#2a2420;stroke-linecap:round;stroke-linejoin:round}
 <script src="../../raeume/katalog.js"></script>
 <script src="../../raeume/gegenstaende.js"></script>
 <script src="../../ansicht/notenbild.js"></script>
+<script src="noten.js"></script>
 <script src="rein.js"></script>
 <script src="puzzle.js"></script>
 </body>
