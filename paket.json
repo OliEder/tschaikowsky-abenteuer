@@ -1,5 +1,5 @@
 {
- "version": "f6c6537c9fdf",
+ "version": "39c63cbdc887",
  "grund": [
   "index.html",
   "welt.css",
@@ -546,6 +546,9 @@
   "img/anim/fig/buch-lauf-rechts.webp",
   "img/anim/fig/buch-lauf-vorn.webp",
   "img/anim/fig/grischa-kurbeln.webp",
+  "img/anim/fig/grischa-orgel-dreht.webp",
+  "img/anim/fig/grischa-orgel-greift.webp",
+  "img/anim/fig/grischa-orgel-laesst-los.webp",
   "img/anim/fig/grischa-waermen.webp",
   "img/anim/fig/pip-lauf-hinten.webp",
   "img/anim/fig/pip-lauf-links.webp",
@@ -575,6 +578,7 @@
   "img/fig/drehorgel.webp",
   "img/fig/erz.webp",
   "img/fig/fee.webp",
+  "img/fig/grischa-orgel.webp",
   "img/fig/grischa-seite.webp",
   "img/fig/haendlerin.webp",
   "img/fig/hafenarbeiter.webp",
@@ -598,6 +602,7 @@
   "img/fig/warja.webp",
   "img/fig/wirt.webp",
   "img/fig/wirtssohn.webp",
+  "img/gegenstaende/drehorgel.webp",
   "img/gegenstaende/frachtbrief.webp",
   "img/gegenstaende/klangplaettchen.webp",
   "img/gegenstaende/kurbel.webp",
@@ -722,7 +727,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 47999539,
+  "grund": 49847341,
   "musik": 0
  }
 }
