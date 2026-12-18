@@ -9,26 +9,11 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#spiel{position:relative;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) clamp(88px,26vh,150px);gap:6px;padding:6px 10px 8px}
-#spielkopf{display:flex;align-items:center;gap:12px;min-height:44px}
-#spielkopf.still{visibility:hidden}
-#applaus{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
-#applaus b{font-size:.9rem}
+#spiel{position:relative;height:100dvh}
+#kernhost{position:absolute;inset:6px 10px 8px}
 .balken{position:relative;height:20px;background:#e8dcc4;border-radius:10px;flex:1;overflow:visible}
 .balken .fuell{height:100%;background:#d9731a;border-radius:10px;width:0}
 .balken .marke{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:#7a2e1d;border-radius:2px}
-#punkte{font-weight:800;font-size:1.3rem;min-width:2.6ch;text-align:right}
-#serie{font-weight:700;min-width:7.5ch}
-#info{font-weight:700;color:#7a2e1d}
-#stopp{font:inherit;min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
-#bahn{width:100%;height:100%;display:block;background:#fff;border-radius:12px;border:2px solid #e0d2b4}
-#knoepfe{display:flex;gap:10px}
-.tonknopf{flex:1;min-height:88px;min-width:88px;border:0;border-radius:18px;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;box-shadow:0 5px 0 rgba(0,0,0,.25)}
-.tonknopf.k0{background:#2a6fdb}.tonknopf.k1{background:#d9731a}
-.tonknopf .gross{font-size:1.5rem;font-weight:800}
-.kappe{min-width:2.4em;padding:.15em .6em;border-radius:8px;background:#fff;color:#2b2118;font-weight:800;font-size:1.25rem;border-bottom:4px solid #bbb;box-shadow:0 1px 3px rgba(0,0,0,.3)}.kappe.breit{padding:.15em 1.6em;letter-spacing:.04em}
-@media (pointer:coarse){.kappe{display:none}}
-.tonknopf.an{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25);filter:brightness(1.15)}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
 .tafel{position:absolute;inset:6px 10px;background:#fdf8ee;border:2px solid #e0d2b4;border-radius:14px;padding:10px 14px;overflow:auto;z-index:2}
 .tafel[hidden]{display:none}
@@ -55,13 +40,7 @@ a{color:#7a2e1d}
 </head>
 <body>
 <main id="spiel">
-<div id="spielkopf" class="still">
-  <div id="applaus"><b>Applaus</b><div class="balken"><div class="fuell" id="applaus-fuell"></div><div class="marke" id="applaus-marke" style="left:66%"></div></div></div>
-  <span id="punkte" aria-label="Applaus-Punkte">0</span><span id="serie" aria-label="Serie"></span><span id="info"></span>
-  <button id="stopp" type="button" hidden>Stopp</button>
-</div>
-<canvas id="bahn" aria-hidden="true"></canvas>
-<div id="knoepfe" role="group" aria-label="Instrument"></div>
+<div id="kernhost"></div>
 
 <section id="menue" class="tafel" aria-label="Auswahl">
   <h1>Notenspiel <a class="klein" href="../">Werkstatt</a> <button type="button" id="voll" class="knopf klein" hidden>Vollbild</button></h1>
@@ -84,6 +63,8 @@ a{color:#7a2e1d}
 <section id="ergebnis" class="tafel" aria-live="polite" hidden></section>
 </main>
 <script src="../../raeume/katalog.js"></script>
+<script src="../../ansicht/notenspiel/rein.js"></script>
+<script src="../../ansicht/notenspiel/kern.js"></script>
 <script src="takt.js"></script>
 <script>
 /* Vollbild: nur zeigen, wo der Browser es kann (am iPhone geht es nur über „Zum Home-Bildschirm“) */

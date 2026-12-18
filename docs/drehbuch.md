@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit d403690 vom 2026-12-17
+Stand der Daten: Commit 6125304 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6160,6 +6160,45 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - ✋ In die Hand nehmen _(ansicht/tasche.js, Zeile 73)_
 - ↩ Zurück in die Tasche _(ansicht/tasche.js, Zeile 73)_
 - Die gezackte Kante ist die Risskante. _(ansicht/tasche.js, Zeile 74)_
+- Schnecke _(ansicht/notenspiel/rein.js, Zeile 13)_
+- Schneckentempo _(ansicht/notenspiel/rein.js, Zeile 13)_
+- Spaziergang _(ansicht/notenspiel/rein.js, Zeile 13)_
+- Spaziergang-Tempo _(ansicht/notenspiel/rein.js, Zeile 13)_
+- Marsch _(ansicht/notenspiel/rein.js, Zeile 13)_
+- Marschtempo _(ansicht/notenspiel/rein.js, Zeile 13)_
+- Flöte _(ansicht/notenspiel/rein.js, Zeile 16)_
+- Alle Töne der Melodie, drücken und halten _(ansicht/notenspiel/rein.js, Zeile 16)_
+- Triangel _(ansicht/notenspiel/rein.js, Zeile 17)_
+- Nur die betonten Zählzeiten, kurze Schläge _(ansicht/notenspiel/rein.js, Zeile 17, 21, 22)_
+- Tamburin _(ansicht/notenspiel/rein.js, Zeile 18)_
+- Rasseln auf die leichten, schlagen auf die betonten Zählzeiten _(ansicht/notenspiel/rein.js, Zeile 18)_
+- Kleine Trommel _(ansicht/notenspiel/rein.js, Zeile 21)_
+- Becken _(ansicht/notenspiel/rein.js, Zeile 22)_
+- Marsch, Klavier _(ansicht/notenspiel/rein.js, Zeile 27)_
+- Marsch, Orchester _(ansicht/notenspiel/rein.js, Zeile 28)_
+- Walzer, Klavier _(ansicht/notenspiel/rein.js, Zeile 29)_
+- Walzer, Orchester _(ansicht/notenspiel/rein.js, Zeile 30)_
+- Genau! _(ansicht/notenspiel/rein.js, Zeile 153; ansicht/raetsel/mittippen.js, Zeile 82)_
+- Gut! _(ansicht/notenspiel/rein.js, Zeile 153)_
+- Weiter so! _(ansicht/notenspiel/rein.js, Zeile 153)_
+- Fast! _(ansicht/notenspiel/rein.js, Zeile 153; ansicht/raetsel/mittippen.js, Zeile 82)_
+- Schaffst du es auch, wenn du jetzt selbst spielst? _(ansicht/notenspiel/rein.js, Zeile 162)_
+- Du hast alles geschafft. Probiere ein anderes Instrument! _(ansicht/notenspiel/rein.js, Zeile 163)_
+- Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 170)_
+- Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 268)_
+- Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 284)_
+- Math.abs(x-m) _(ansicht/notenspiel/rein.js, Zeile 306)_
+- Leertaste _(ansicht/notenspiel/kern.js, Zeile 47)_
+- Applaus _(ansicht/notenspiel/kern.js, Zeile 54)_
+- Applaus-Punkte _(ansicht/notenspiel/kern.js, Zeile 55)_
+- Serie _(ansicht/notenspiel/kern.js, Zeile 55)_
+- Stopp _(ansicht/notenspiel/kern.js, Zeile 56)_
+- Instrument _(ansicht/notenspiel/kern.js, Zeile 57)_
+- Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 159)_
+- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 437)_
+- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 441)_
+- KeyF _(ansicht/notenspiel/kern.js, Zeile 496, 497)_
+- KeyJ _(ansicht/notenspiel/kern.js, Zeile 496, 497)_
 - Tipp beim nächsten Mal mit! _(ansicht/raetsel/instrumente.js, Zeile 44; ansicht/raetsel/mittippen.js, Zeile 66)_
 - Tippe auf den Kreis, wenn ein Punkt genau in der Mitte ist. Der große Punkt ist die Eins. Vorher zählt es einen Takt ein. _(ansicht/raetsel/mittippen.js, Zeile 24)_
 - Welche Zählzeiten? _(ansicht/raetsel/mittippen.js, Zeile 26)_
@@ -6173,8 +6212,6 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Gleich geht es weiter. _(ansicht/raetsel/mittippen.js, Zeile 61)_
 - ⏹ Stopp _(ansicht/raetsel/mittippen.js, Zeile 70)_
 - Drück erst auf „Los“, dann zählt es ein. _(ansicht/raetsel/mittippen.js, Zeile 76)_
-- Genau! _(ansicht/raetsel/mittippen.js, Zeile 82)_
-- Fast! _(ansicht/raetsel/mittippen.js, Zeile 82)_
 - Zu diesem Stück gibt es noch keine Zählzeiten. _(ansicht/raetsel/mittippen.js, Zeile 95)_
 - Spielen _(ansicht/raetsel/mittippen.js, Zeile 108; ansicht/raetsel/dirigent.js, Zeile 22)_
 - Zum Spielen den Ton einschalten: oben 🔇 antippen. _(ansicht/raetsel/mittippen.js, Zeile 112)_
@@ -6315,6 +6352,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit d403690 vom 2026-12-17
+Stand der Daten: Commit 6125304 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
