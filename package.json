@@ -12,8 +12,8 @@
     "drehbuch": "node tools/drehbuch.js",
     "pruefe:drehbuch": "node tools/drehbuch.js --pruefen && node tools/uebersichten.js --pruefen",
     "pruefe:drehbuch:streng": "node tools/drehbuch.js --pruefen --streng",
-    "doku": "node tools/skripte.js && node tools/drehbuch.js && node tools/uebersichten.js && node tools/stand.js",
-    "pruefe:doku": "node tools/skripte.js --pruefen && node tools/stand.js --pruefen && node tools/drehbuch.js --pruefen && node tools/uebersichten.js --pruefen",
+    "doku": "node tools/skripte.js && node tools/drehbuch.js && node tools/uebersichten.js && node tools/inventar.js && node tools/stand.js",
+    "pruefe:doku": "node tools/skripte.js --pruefen && node tools/stand.js --pruefen && node tools/drehbuch.js --pruefen && node tools/uebersichten.js --pruefen && node tools/inventar.js --pruefen",
     "stand": "node tools/stand.js --branches"
   },
   "devDependencies": {
