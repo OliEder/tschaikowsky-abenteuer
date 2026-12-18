@@ -158,9 +158,6 @@ test('Notenbild: die Taktangabe steht nur in der ersten Zeile, die Tonart (Origi
   /* ein Haltebogen über den Zeilenwechsel: vorBindung in der folgenden Zeile */
   const m=F.bauen(F.STUECK.arabisch,daten,'spiel').original;
   const g=F.zeilenTeilen(m,20,NB.notenbildPruefung);g.forEach((t,s)=>{if(s>0)assert.equal(t.opt.vorBindung,String(m.noten[t.a-1][2]||'').includes('b'))})});
-test('Notenbild des Spiels: wertName nennt, was das Notenspiel nicht zeichnet',()=>{
-  assert.equal(F.wertName(.5),'Sechzehntel');assert.equal(F.wertName(2/3),'Achtel-Triolen');assert.equal(F.wertName(.25),'Zweiunddreißigstel');assert.equal(F.wertName(18),'18 Achtel');assert.equal(F.wertName(1.5),'punktierten Achtel')});
-
 /* ---------- Zeiten ---------- */
 test('Zeitmarken: wachsend, innerhalb der Aufnahme, Ende nach Anfang; Anfang und Ende der Takte stimmen mit den Taktzeiten',()=>{
   for(const x of ALLE){
@@ -191,42 +188,34 @@ test('Zählzeiten der Aufnahme: eine je Zählzeit der Taktangabe, die Eins stark
   assert.deepEqual(F.zaehlzeitenPlan(ch.heute).map(k=>k.zahl),[1,2,1,2,1,2,1,2]);assert.deepEqual(F.zaehlzeitenPlan(ch.original).map(k=>k.zahl),[1,2,3,4,1,2,3,4])});
 
 /* ---------- Notenspiel (Kern) ---------- */
-test('Notenspiel: kernForm sagt voraus, was der Kern zeichnen kann (notenForm wirft genau bei den Werten, die kernForm schlecht nennt)',()=>{
-  for(const x of ALLE){
-    const k=F.kernForm(x.f.noten);
-    let wirft=false;for(const[,w]of k.noten){try{Takt.notenForm(w)}catch(e){wirft=true}}
-    assert.equal(!wirft,k.ok,`${nennung(x)}: ${k.grund}`);
-    if(k.ok)assert.equal(k.grund,'');else assert.match(k.grund,/zeichnet noch keine/)}
-  /* so viel kann es heute: der Katalog (heute) immer; vereinfacht überall im Ausschnitt; vom Original nur der Chinesische Tanz im Ausschnitt des Spiels */
-  const ok=ALLE.filter(x=>x.laenge==='spiel'&&F.kernForm(x.f.noten).ok).map(x=>x.def.id+'/'+x.art).sort();
-  assert.deepEqual(ok,['arabisch/einfach','arabisch/heute','chinesisch/einfach','chinesisch/heute','chinesisch/original','marsch/einfach','marsch/heute','ouverture/heute','rohrfloeten/einfach','rohrfloeten/heute','trepak/einfach','trepak/heute','walzer/heute','zuckerfee/einfach','zuckerfee/heute'])});
-test('Notenspiel: Eintrag für den Kern: Einsätze wachsend, die Töne der Fassung, Runde und Takte stimmen (mit rundenNoten des Kerns geprüft); Katalog bleibt der echte',()=>{
+test('Zeiten: eine Quelle: taktZeit und zeitBei der Seite sind die Rechnung des Kerns (Takt.taktZeit, Takt.zeitAnStelle)',()=>{
+  const x=ALLE.find(y=>y.def.id==='marsch'&&y.art==='original'&&y.laenge==='lang'),e=x.f.eintrag;
+  for(const b of[1,2,8,16,20])nah(F.taktZeit(e,b),Takt.taktZeit(e,b));
+  for(const p of[0,1,2.5,5.333333,31])nah(F.zeitBei(x.f,p),Takt.zeitAnStelle(e,x.f.start.takt,x.f.realAchtel,x.f.start.achtel+p/x.f.skala),1e-9);
+  assert.throws(()=>F.taktZeit(ZEITEN['arabisch/arabisch-klavier-5-32.mp3'],4),/liegt vor der Aufnahme/)});
+test('Notenspiel: der Kern spielt jede Fassung jedes Stücks (heute, original, einfach; kurz und lang) mit Flöte, Klavier und Triangel: die Zeiten der Töne rechnet er aus den Taktzeiten, die Takte und Köpfe stimmen',()=>{
   let n=0;
-  for(const x of ALLE.filter(y=>y.laenge==='spiel')){
-    const ke=F.kernEintrag(x.f,x.def.id+'-'+x.art);
-    if(!ke.kern.ok){assert.equal(ke.eintrag,null);continue}
-    n++;
-    if(x.art==='heute'){assert.equal(ke.eigen,false);assert.equal(ke.eintrag,x.f.eintrag);assert.equal(ke.schluessel,x.f.aufnahme);continue}
-    assert.match(ke.schluessel,/\?f=/);assert.ok(ke.schluessel.startsWith(x.f.aufnahme));
-    const mel=ke.eintrag.melodie;assert.equal(mel.length,ke.katalog.noten.length);
-    assert.ok(mel.every((m,i,l)=>m.i===i&&(!i||l[i-1].t<m.t)&&m.d>0));
-    assert.ok(mel.every((m,i)=>m.midi===F.midiVon(F.ereignisse(x.f.noten)[ke.kern.index[i]].ton)));
-    assert.equal(ke.eintrag.takte,x.f.eintrag.takte);assert.equal(ke.eintrag.zaehlzeiten,x.f.eintrag.zaehlzeiten);
-    const bars=x.f.takte[1]-x.f.takte[0]+1;
+  for(const x of ALLE){
+    const kat=F.kernKatalog(x.f),bars=x.f.takte[1]-x.f.takte[0]+1,toene=x.f.noten.filter(y=>y[0]!=='r').length;
+    assert.equal(!!kat.takte,x.art!=='heute',nennung(x)+': nur heute ist die alte Form (ohne Takte der Partitur)');
     for(const inst of['floete','klavier','triangel']){
-      const R=Takt.rundenNoten(ke.eintrag,{instrument:inst,takte:bars,rate:1,katalog:ke.katalog,kreuze:0});
+      const R=Takt.rundenNoten(x.f.eintrag,{instrument:inst,takte:99,rate:1,katalog:kat,kreuze:0});
+      assert.ok(R.noten.length>=2&&R.ende>0,nennung(x)+' '+inst);
+      if(x.art==='heute')continue;
       assert.equal(R.takt0,x.f.takte[0],nennung(x)+' '+inst);assert.equal(R.takt1,x.f.takte[1],nennung(x)+' '+inst+' (Takte)');
-      assert.equal(R.zaehler,F.taktInfo(x.f.takt).zaehler);
-      if(inst!=='triangel'){assert.equal(R.noten.length,mel.length);assert.ok(R.noten.every((q,i)=>q.achtel===ke.katalog.noten[i][1]))}}
-    const eK=Takt.eAusKatalog(ke.eintrag,ke.katalog);assert.equal(eK.letzter_takt-eK.erster_takt+1>=bars,true)}
-  assert.ok(n>=9)});
-test('Notenspiel: für die Triangel genügt ein Eintrag mit einem langen Ton, auch bei Fassungen, die der Kern sonst nicht zeichnet',()=>{
-  for(const x of ALLE.filter(y=>y.laenge==='spiel'&&y.art!=='heute')){
-    const se=F.schlagEintrag(x.f,x.def.id+'-'+x.art),bars=x.f.takte[1]-x.f.takte[0]+1;
-    assert.equal(se.katalog.noten.length,1);assert.match(se.schluessel,/-schlag$/);
-    const R=Takt.rundenNoten(se.eintrag,{instrument:'triangel',takte:bars,rate:1,katalog:se.katalog,kreuze:0});
-    assert.equal(R.takt1-R.takt0+1,bars,nennung(x));
-    assert.ok(R.noten.length>=bars&&R.noten.length<=bars*F.taktInfo(x.f.takt).zaehler,nennung(x)+': nur die betonten Zählzeiten')}});
+      assert.equal(R.zaehler,Takt.zaehlPlan(x.f.takt).schlaege,nennung(x)+': gezählt nach der Taktart');
+      if(inst!=='floete')continue;
+      assert.equal(R.noten.filter(q=>q.nur!=='bindung').length,Takt.spielPlan(x.f.noten).toene.length,nennung(x)+': ein Kopf je Ton');
+      assert.ok(R.noten.every((q,i,l)=>!i||l[i-1].t<=q.t),nennung(x)+': Einsätze wachsen');
+      assert.ok(R.noten[0].t>=0&&R.noten.every(q=>q.t<R.ende),nennung(x)+': in der Runde');
+      assert.ok(toene>=R.noten.filter(q=>!q.nur).length,nennung(x));n++}}
+  assert.ok(n>=20,'geprüft: '+n)});
+test('Notenspiel: die Zeiten, die der Kern rechnet, sind die der Seite (zeitMarken); wo es Zeitmarken je Note gibt, die passen, haben sie Vorrang (höchstens 30 Millisekunden Unterschied)',()=>{
+  for(const x of ALLE.filter(y=>y.art!=='heute')){
+    const m=F.zeitMarken(x.f),ev=F.ereignisse(x.f.noten),plan=Takt.spielPlan(x.f.noten),R=Takt.rundenNoten(x.f.eintrag,{instrument:'floete',takte:99,rate:1,katalog:F.kernKatalog(x.f),kreuze:0});
+    const von=Takt.taktZeit(x.f.eintrag,x.f.takte[0]);
+    plan.toene.forEach((t,i)=>{const kopf=R.noten.find(q=>q.nr===i&&!q.nur&&q.t!==undefined)||R.noten.find(q=>q.pos===t.pos);assert.ok(kopf,nennung(x)+' Ton '+i);
+      nah(kopf.t,m.t[t.k]-von,.031)})}});
 
 /* ---------- Auswahl ---------- */
 test('Auswahl: Adresse und Text, Hin und Zurück, nur bekannte Stücke und Wahlen',()=>{

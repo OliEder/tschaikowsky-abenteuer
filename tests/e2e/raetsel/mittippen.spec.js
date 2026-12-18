@@ -3,7 +3,7 @@
    (hilfen/notenspiel.js über den Prüfhaken window.__takt des Kerns). Der Kern selbst: tests/werkstatt-takt.test.js und tests/e2e/werkstatt-takt.spec.js. */
 const { test, expect } = require('@playwright/test');
 const { ANFANG, gespeichert, klickSchutzVorbei, mitStand, ohneFehler, stand, talk } = require('../hilfen/basis');
-const { spieleRunde } = require('../hilfen/notenspiel');
+const { spieleRunde, fassungenEinsetzen } = require('../hilfen/notenspiel');
 
 const GEFUNDEN = {};
 for (const i of ['floete', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
@@ -497,4 +497,150 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     expect(r.hat21).toBe(true); expect(r.danach).toBe(1); expect(r.beide).toBeGreaterThanOrEqual(1);
     expect(fehler).toEqual([]);
   });
+});
+
+/* ---------- Fassungen (einfach, Profi), Läufe, Pausen und was man hört (Entscheidung vom 18.12.2026 „Fassungen der Stücke im Spiel“) ---------- */
+/* Der Katalog bekommt die Fassungen von der Seite werkstatt/fassungen/ (fassungenEinsetzen), bis er sie selbst hat. Lange Tonquellen (Aufnahmen) werden mitgezählt:
+   ein Puffer über 4 Sekunden, der startet, oder ein Audio-Element, das spielt. */
+const SPION = () => {
+  window.__lang = []; window.__medien = [];
+  const st = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer && this.buffer.duration > 4) window.__lang.push(Math.round(this.buffer.duration)); return st.apply(this, a); };
+  const pl = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function (...a) { window.__medien.push(this.currentSrc || this.src); return pl.apply(this, a); };
+};
+const oeffne = (page, mel, ins, extra = {}) => page.evaluate(([m, i, x]) => notenspielFenster(Object.assign({ mel: m, ins: i }, x)), [mel, ins, extra]).then(() => fenster(page).waitFor());
+const einst = page => fenster(page).locator('[data-a="einst"]');
+const waehle = async (page, a) => { await blatt(page).locator(`[data-a="${a}"]`).click(); };
+const lange = page => page.evaluate(() => window.__lang.length);
+const nurMelodie = page => page.evaluate(() => window.__medien.filter(x => /audio\/stuecke\//.test(x)).length);
+
+test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', () => {
+  test('Wahl der Fassung: einfach zuerst, Profi mit dem Satz „wie in der Partitur, mit schnellen Noten“, je Stück gemerkt; ohne Profi-Fassung im Katalog keine Wahl; Pip erklärt die Bögen in einem Satz', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await imSpiel(page);
+    await fassungenEinsetzen(page, ['marsch']);
+    await oeffne(page, 'marsch', 'floete');
+    const chips = blatt(page).locator('.nsfassung [data-a^="f:"]');
+    await expect(chips).toHaveText(['Einfach', 'Profi']);
+    await expect(blatt(page).locator('[data-a="f:einfach"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(blatt(page).locator('[data-a="f:profi"]')).toHaveAttribute('aria-pressed', 'false');
+    await expect(blatt(page).locator('[data-hinweis="fassung"]')).toContainText('Einfach');
+    await expect(blatt(page).locator('.nslauf')).toHaveCount(0);
+    expect((await blatt(page).innerText())).not.toMatch(/leicht|schwer/i);
+    await waehle(page, 'f:profi');
+    await expect(blatt(page).locator('[data-a="f:profi"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(blatt(page).locator('[data-hinweis="fassung"]')).toContainText(/Profi: Wie in der Partitur, mit schnellen Noten/i);
+    expect((await speicher(page)).fassungWahl).toEqual({ marsch: 'profi' });
+    /* Einstellungen zeigen dieselbe Wahl; im Marsch-Tempo gibt es Läufe, und Pip sagt in einem Satz, was ein Bogen heißt */
+    await einst(page).click();
+    await expect(blatt(page).locator('[data-a="f:profi"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(blatt(page).locator('[data-a="m:selbst"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(blatt(page).locator('[data-a="m:mitspielen"]')).toHaveText('Mit Orchester');
+    await waehle(page, 't:marsch'); await waehle(page, 'fertig');
+    await expect(blatt(page).locator('.nslauf .nsblase')).toHaveText(await page.evaluate(() => Takt.PIP_LAUF));
+    await waehle(page, 'f:einfach');
+    await expect(blatt(page).locator('.nslauf')).toHaveCount(0);
+    await waehle(page, 'f:profi');
+    await fenster(page).locator('[data-a="zu"]').click();
+    await expect(fenster(page)).toHaveCount(0);
+    await oeffne(page, 'marsch', 'floete');   // gemerkt je Stück
+    await expect(blatt(page).locator('[data-a="f:profi"]')).toHaveAttribute('aria-pressed', 'true');
+    expect((await page.evaluate(() => window.__takt.api.fassungWahl({}, 'walzer', KATALOG.melodien.walzer)))).toBe('einfach');
+    await klickSchutzVorbei(page);
+    await fenster(page).locator('[data-a="zu"]').click();
+    await expect(fenster(page)).toHaveCount(0);
+    await oeffne(page, 'zuckerfee', 'floete');   // dieser Eintrag des Katalogs hat keine Profi-Fassung: keine Wahl, alles wie bisher
+    await expect(blatt(page).locator('.nsfassung')).toHaveCount(0);
+    await einst(page).click();
+    await expect(blatt(page).locator('.nsfassung')).toHaveCount(0);
+    expect(fehler).toEqual([]);
+  });
+
+  test('einfache Fassung: „Selbst spielen“ startet keine Aufnahme (nur die eigenen Töne und der Klick); „Mit Orchester“ startet genau eine lange Quelle, leiser, mit dem Satz „Das Orchester spielt das Original dazu“', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.addInitScript(SPION);
+    await imSpiel(page);
+    await fassungenEinsetzen(page, ['marsch']);
+    await oeffne(page, 'marsch', 'floete');
+    await los(page).click(); await warteAufLauf(page);
+    await page.waitForTimeout(2500);
+    expect(await page.evaluate(() => ({ stufe: window.__takt.stufe, art: window.__takt.zeitgeber, fas: window.__takt.einstellungen.fassung }))).toEqual({ stufe: 'selbst', art: 'kontext', fas: 'einfach' });
+    expect(await lange(page)).toBe(0);
+    expect(await nurMelodie(page)).toBe(0);
+    await fenster(page).locator('.ns-stopp').click();
+    await einst(page).click();
+    await expect(blatt(page).locator('[data-hinweis="orchester"]')).toHaveText('Nur deine Töne und der Klick.');
+    await waehle(page, 'm:mitspielen');
+    await expect(blatt(page).locator('[data-hinweis="orchester"]')).toHaveText('Das Orchester spielt das Original dazu.');
+    await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => ({ stufe: window.__takt.stufe, laut: window.__takt.einstellungen.orchLaut }))).toEqual({ stufe: 'mitspielen', laut: expect.any(Number) });
+    expect(await page.evaluate(() => window.__takt.einstellungen.orchLaut)).toBeLessThan(.6);
+    expect(await lange(page) + await nurMelodie(page)).toBe(1);   // genau eine lange Quelle: der Puffer der Aufnahme
+    await fenster(page).locator('.ns-stopp').click();
+    /* Profi: das Orchester spielt, was man sieht: volle Lautstärke */
+    await einst(page).click(); await waehle(page, 'f:profi'); await expect(blatt(page).locator('[data-hinweis="orchester"]')).toHaveText('Das Orchester spielt mit.');
+    await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
+    expect(await page.evaluate(() => window.__takt.einstellungen.orchLaut)).toBe(1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Klavier bei Tschaikowski: Selbst spielen läuft ohne Aufnahme, auch beim Marsch und beim Walzer (früher lief dort Musik mit); „Mit Orchester“ ist eine ausdrückliche Wahl', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.addInitScript(SPION);
+    await imSpiel(page, 'arbeitszimmer', { ...GEFUNDEN, 'instrument:klavier': true, tsch_blatt1: true, blatt1_benannt: true });
+    const o = await page.evaluate(() => RAEUME.arbeitszimmer.orte.find(x => x.spielbar));
+    for (const mel of ['marsch', 'walzer']) {
+      await page.evaluate(([id, m]) => { window.__weiter = false; selbstSpielenAnbieten(id, () => { window.__weiter = true; }); }, [o.id, mel]);
+      await page.locator(`.ov2.spielwahl [data-mel="${mel}"]`).click();
+      await fenster(page).waitFor();
+      await expect(page.locator('#notenspiel-titel')).toContainText('Klavier');
+      await los(page).click(); await warteAufLauf(page);
+      await page.waitForTimeout(1800);
+      expect(await page.evaluate(() => ({ stufe: window.__takt.stufe, art: window.__takt.zeitgeber }))).toEqual({ stufe: 'selbst', art: 'kontext' });
+      expect(await lange(page), mel + ': keine lange Tonquelle').toBe(0);
+      expect(await nurMelodie(page), mel + ': auch kein Audio-Element mit einem Stück').toBe(0);
+      await fenster(page).locator('[data-a="zu"]').first().click();
+      await page.waitForFunction(() => window.__weiter === true, null, { timeout: 15000 });   // ohne einen Druck sagt Tschaikowski nichts, das Spiel geht weiter
+      await expect(fenster(page)).toHaveCount(0);
+    }
+    /* ausdrücklich gewählt: genau eine lange Quelle */
+    await page.evaluate(([id]) => selbstSpielenAnbieten(id, () => {}), [o.id]);
+    await page.locator('.ov2.spielwahl [data-mel="marsch"]').click();
+    await fenster(page).waitFor();
+    await einst(page).click(); await waehle(page, 'm:mitspielen'); await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
+    await page.waitForTimeout(1200);
+    expect(await lange(page) + await nurMelodie(page)).toBe(1);   // im Schneckentempo spielt die Aufnahme über ein Audio-Element, im vollen Tempo über einen Puffer: genau eine
+    expect(fehler).toEqual([]);
+  });
+
+  for (const [titel, mel, ins, tempo, pruefe] of [
+    ['Marsch, Profi: Triolen, punktierte Achtel, Sechzehntel und Pausen; Läufe im Marsch-Tempo', 'marsch', 'floete', 'marsch', async T => { expect(T.triolen).toBe(6); expect(T.achtelWerte).toContain(3); expect(T.achtelWerte).toContain(.5); expect(T.laeufe).toBeGreaterThan(0); expect(T.pausen).toBeGreaterThan(0); }],
+    ['Tanz der Rohrflöten, Profi: Sechzehntel und Zweiunddreißigstel', 'rohrfloeten', 'floete', 'marsch', async T => { expect(T.achtelWerte).toContain(.5); expect(T.achtelWerte).toContain(.25); expect(T.laeufe).toBeGreaterThan(0); }],
+    ['Tanz der Zuckerfee, Profi: Pausen zwischen den Noten', 'zuckerfee', 'klavier', 'spaziergang', async T => { expect(T.pausen).toBeGreaterThan(3); }],
+  ]) {
+    test(`${titel}: eine Runde mit künstlichen Drücken läuft bis zum Ende und wertet; Pausen und Läufe verlangen keinen Druck`, async ({ page }) => {
+      test.setTimeout(150000);
+      const fehler = ohneFehler(page);
+      await imSpiel(page);
+      await fassungenEinsetzen(page, [mel]);
+      await oeffne(page, mel, ins);
+      await waehle(page, 'f:profi');
+      await einst(page).click(); await waehle(page, 't:' + tempo); await waehle(page, 'm:mitspielen'); await waehle(page, 'fertig');
+      await los(page).click(); await warteAufLauf(page);
+      const T = await page.evaluate(() => { const R = window.__takt.runde.R, n = R.noten; return { achtelWerte: [...new Set(n.map(x => Math.round(x.achtel * 1e6) / 1e6))], triolen: n.filter(x => Math.abs(x.achtel - 2 / 3) < 1e-6).length, laeufe: R.laeufe.length, pausen: R.pausen.length, koepfe: n.length, druck: n.filter(x => !x.nur).length, toene: n.filter(x => x.nur !== 'bindung').length, fassung: window.__takt.einstellungen.fassung, ende: R.ende, takt0: R.takt0, takt1: R.takt1 }; });
+      expect(T.fassung).toBe('profi');
+      await pruefe(T);
+      expect(T.ende).toBeLessThan(40);   // eine lange Runde bleibt unter vierzig Sekunden
+      await spieleRunde(page, { art: 'tastatur', grenze: 90000 });
+      await expect(blatt(page).locator('.nsueber')).toContainText('Geschafft');
+      const erg = await page.evaluate(() => ({ e: window.__takt.ergebnis, gedrueckt: window.__takt.letzte.gedrueckt, toene: window.__takt.toene.filter(x => x.startsWith(window.__takt.letzte.inst + '/')).length }));
+      expect(erg.e.gesamt).toBe(T.druck);
+      expect(erg.e.getroffen).toBe(T.druck);
+      expect(erg.gedrueckt).toBe(T.druck);          // kein Druck auf Pausen, Läufe und zweite Köpfe
+      expect(erg.toene).toBe(T.toene);              // aber jeder Ton klingt: auch die Läufe spielen sich selbst
+      expect(fehler).toEqual([]);
+    });
+  }
 });

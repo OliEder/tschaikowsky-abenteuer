@@ -1,6 +1,7 @@
 /* Hilfe für die Browser-Tests des Notenspiels (Werkstattseite und Fenster im Spiel): spielt die laufende Runde mit synthetischen Eingaben genau auf den Noten.
    Sie liest den Prüfhaken window.__takt des Kerns (ansicht/notenspiel/kern.js): jetzt() ist die Spielzeit, noten die Noten der Runde, runde.versatz der Ausgleich des Geräts.
    art 'tastatur' drückt Leertaste (ein Knopf), F und J (Tamburin) bzw. die Taste des Tonknopfs (Flöte mit Tonhöhen) auf dem Dokument, art 'zeiger' löst pointerdown und pointerup auf den Knöpfen des Instruments aus.
+   Köpfe ohne Druck (n.nur: Lauf, Haltebogen) werden übergangen.
    falsch: Liste von Notennummern, bei denen ein falscher Knopf gedrückt wird (Tonhöhen-Stufen: der nächsthöhere, beim höchsten der nächsttiefere).
    Rückgabe, sobald die Runde zu Ende ist (der Kern hat sie beendet) oder nach grenze Millisekunden. */
 async function spieleRunde(page, { art = 'tastatur', grenze = 120000, auslassen = 0, falsch = [] } = {}) {
@@ -25,7 +26,7 @@ async function spieleRunde(page, { art = 'tastatur', grenze = 120000, auslassen 
       if (T.phase === 'lauf') {
         const g = T.jetzt(), v = (T.runde.versatz || 0) / 1000, noten = T.noten;
         noten.forEach((n, i) => {
-          if (erledigt.has(i)) return;
+          if (erledigt.has(i) || n.nur) return; // Töne eines Laufs und zweite Köpfe gebundener Töne verlangen keinen Druck
           if (!offen.has(i) && g >= n.t + v) { if (auslassen && i % auslassen === 0) { erledigt.add(i); return; } runter(n, i); offen.set(i, n); }
         });
         for (const [i, n] of offen) if (g >= n.t + v + (n.kurz ? 0.07 : Math.max(0.08, n.d * 0.9))) { hoch(n, i); offen.delete(i); erledigt.add(i); }
@@ -130,3 +131,24 @@ async function kurbelnFest(page, { aus = [], falsch = {}, abweichung = 0, grenze
   }), { aus, falsch, abweichung, grenze, nur });
 }
 module.exports.kurbelnFest = kurbelnFest;
+
+/* Die Fassungen aller Stücke in der Form, die der Katalog bekommt (takt, noten = einfach und lang, profi:{noten} = Original, lang, takte, tonart), bis der Katalog sie selbst hat:
+   gebaut aus der Partitur wie auf der Seite werkstatt/fassungen/. fassungenEinsetzen schreibt sie im Browser in KATALOG.melodien (nur für diese Seite, nur im Speicher). */
+function katalogFassungen() {
+  const wurzel = require('node:path').join(__dirname, '../../..');
+  const F = require(wurzel + '/werkstatt/fassungen/rein.js'), { KATALOG } = require(wurzel + '/raeume.js'), LANG = require(wurzel + '/werkstatt/puzzle/noten.js'),
+    ZEITEN = require(wurzel + '/audio/stuecke/zeiten.json').dateien, aus = {};
+  for (const def of F.STUECKE) {
+    const b = F.bauen(def, { KATALOG, LANG, ZEITEN }, 'lang'), o = b.original, ein = b.einfach || o;
+    aus[def.id] = { takt: o.takt, noten: ein.noten, profi: { noten: o.noten }, takte: o.takte, tonart: o.tonart, anfang: 2 };
+  }
+  return aus;
+}
+async function fassungenEinsetzen(page, ids) {
+  const alle = katalogFassungen(), wahl = {};
+  for (const id of ids || Object.keys(alle)) wahl[id] = alle[id];
+  await page.evaluate((d) => { for (const [id, f] of Object.entries(d)) Object.assign(KATALOG.melodien[id], f); }, wahl);
+  return wahl;
+}
+module.exports.katalogFassungen = katalogFassungen;
+module.exports.fassungenEinsetzen = fassungenEinsetzen;

@@ -177,8 +177,9 @@ test('Notenspiel: die Zeichen kommen aus der Notenschrift des Notenbilds (eine Q
   assert.ok(!/fillText\(tk\[|\.ellipse\(0,0,form\.kopf/.test(k),'weder Zahlen noch Ellipsen für die Noten');
   const namen=new Set([...k.matchAll(/'((?:gClef|accidental\w+|flag\w+|note\w+|rest\w+|augmentationDot))'/g)].map(m=>m[1]));
   assert.ok(namen.size>=10,[...namen].join());
-  for(const n of namen)assert.ok(NB.glyphen[n],'Umriss '+n+' fehlt in NOTENSCHRIFT');
-  for(const n of['noteheadBlack','noteheadHalf','noteheadWhole','flag8thUp','flag8thDown','restWhole','restHalf','restQuarter','rest8th','accidentalSharp','accidentalFlat','accidentalNatural'])assert.ok(namen.has(n)||k.includes(n),n+' wird gezeichnet');
+  for(const n of namen)assert.ok(NB.glyphen[n]||NB.glyphen[n+'Up']&&NB.glyphen[n+'Down'],'Umriss '+n+' fehlt in NOTENSCHRIFT');   // flag8th, flag16th, flag32nd: je mit Up und Down
+  for(const n of['flag16thUp','flag16thDown','flag32ndUp','flag32ndDown','rest16th','rest32nd','tuplet3','augmentationDot'])assert.ok(NB.glyphen[n]&&(n.startsWith('flag')?NB.glyphen[n].a:true),n+' für Sechzehntel, Zweiunddreißigstel, Triolen, Pausen und Punkte');
+  for(const n of['noteheadBlack','noteheadHalf','noteheadWhole','flag8th','flag16th','flag32nd','tuplet3','restWhole','rest16th','rest32nd','restHalf','restQuarter','rest8th','accidentalSharp','accidentalFlat','accidentalNatural'])assert.ok(namen.has(n)||k.includes(n),n+' wird gezeichnet');
   /* Taktangaben der Stücke: alle Ziffern sind als Umriss da */
   for(const m of Object.values(KATALOG.melodien))for(const c of String(m.takt).replace('/',''))assert.ok(NB.glyphen['timeSig'+c],'Ziffer '+c);
   /* Maße: Hälse an den Ankerpunkten der Schrift */
@@ -194,3 +195,84 @@ test('balkenGruppen: aufeinanderfolgende Achtel innerhalb einer Zählzeit, Pause
   assert.deepEqual(G('4/4',n(0,2),n(2,1),n(3,1)).von,{1:0,2:0});
   assert.deepEqual(G('4/4',{pos:0,achtel:1},{pos:1,achtel:1}).liste,[]);                                  // Schlagzeug: keine Tonhöhe, keine Balken
 });
+
+/* ---------- Fassungen (einfach, Profi) und was man hört (Entscheidung vom 18.12.2026) ---------- */
+const FAS=(()=>{   // eine Melodie in der neuen Form des Katalogs: einfache Fassung, Profi-Fassung, Takte der Partitur (bis der Katalog sie hat)
+  const m=KATALOG.melodien.marsch;
+  return Object.assign({},m,{takt:'4/4',noten:[['d5',1],['r',1],['d5',2],['e5',4]],profi:{noten:[['d5',1],['r',1],['d5',2/3],['d5',2/3],['d5',2/3],['e5',4]]},takte:[1,1],tonart:1})})();
+const MARSCH_E=Z['marsch/marsch-orchester-1-16.mp3'];
+test('fassungWahl: im Spiel gilt zuerst immer „einfach“; „profi“ nur, wenn die Melodie es hat; die Wahl wird je Stück gemerkt',()=>{
+  const T=require('../ansicht/notenspiel/rein.js');
+  assert.equal(T.hatProfi(FAS),true);assert.equal(T.hatProfi(KATALOG.melodien.marsch),false);assert.equal(T.hatProfi(null),false);assert.equal(T.hatProfi({profi:{noten:[]}}),false);
+  assert.equal(T.fassungWahl({},'marsch',FAS),'einfach');assert.equal(T.fassungWahl(undefined,'marsch',FAS),'einfach');
+  const sp=T.fassungMerken({},'marsch','profi');assert.equal(T.fassungWahl(sp,'marsch',FAS),'profi');assert.equal(T.fassungWahl(sp,'walzer',FAS),'einfach','je Stück');
+  assert.equal(T.fassungWahl(sp,'marsch',KATALOG.melodien.marsch),'einfach','ohne Profi-Fassung bleibt es einfach, auch bei gemerktem Profi');
+  assert.equal(T.fassungMerken({},'marsch','quatsch').fassungWahl.marsch,'einfach');
+  assert.equal(T.katalogFassung(FAS,'einfach'),FAS);assert.equal(T.katalogFassung(FAS,'profi').noten,FAS.profi.noten);assert.equal(T.katalogFassung(FAS,'profi').takte,FAS.takte);assert.equal(T.katalogFassung(KATALOG.melodien.marsch,'profi'),KATALOG.melodien.marsch);
+  for(const f of T.FASSUNG_FOLGE)assert.doesNotMatch(T.FASSUNGEN[f].name+' '+T.FASSUNGEN[f].hilfe,/leicht|schwer|Anfänger|einfacher|besser/i,'Regel 15: keine Fassung heißt leichter oder schwerer');
+  assert.deepEqual(T.FASSUNG_FOLGE,['einfach','profi']);assert.match(T.FASSUNGEN.profi.hilfe,/wie in der Partitur, mit schnellen Noten/i)});
+test('nsEinstellung: Voreinstellung einfach und Selbst spielen (keine Aufnahme); mit Orchester ist eine eigene Wahl; das Schlagwerk spielt wie bisher zur Aufnahme mit; am Klavier nie ohne ausdrückliche Wahl',()=>{
+  const d='marsch/marsch-orchester-1-16.mp3',e=MARSCH_E,T2=require('../ansicht/notenspiel/rein.js');
+  const ein=(ins,x)=>A.nsEinstellung(Object.assign({mel:'marsch',m:FAS,ins,datei:d,e},x));
+  for(const ins of['floete','klavier','celesta','kontrabass','harfe','glockenspiel']){
+    const a=ein(ins);assert.equal(a.stufe,'selbst',ins+': keine Aufnahme ohne Wahl');assert.equal(a.mitspielenMoeglich,true,ins+': mit Orchester ist möglich');assert.equal(a.fassung,'einfach');assert.equal(a.profiMoeglich,true);
+    assert.equal(a.stueck.katalog,FAS,'einfach: die Melodie selbst');assert.equal(a.orchLaut,T2.ORCHESTER_LEISE,ins+': das Original läuft leiser unterlegt');assert.ok(a.orchLaut<1)}
+  for(const ins of['triangel','tamburin','kleinetrommel','becken','drehorgel']){const a=ein(ins);assert.equal(a.stufe,'mitspielen',ins+': das Schlagwerk zeigt nur den Takt');assert.equal(a.orchLaut,1)}
+  assert.equal(ein('floete',{ohneAufnahme:true}).stufe,'selbst');assert.equal(ein('triangel',{ohneAufnahme:true}).stufe,'selbst','am Klavier und bei den Schlaginstrumenten, wenn gefordert: ohne Aufnahme');
+  /* Profi: gemerkt oder verlangt, nur mit Profi-Fassung; das Orchester spielt dort das, was man sieht: volle Lautstärke */
+  const p=ein('floete',{gemerkt:{fassungWahl:{marsch:'profi'}}});assert.equal(p.fassung,'profi');assert.equal(p.stueck.katalog.noten,FAS.profi.noten);assert.equal(p.orchLaut,1);assert.equal(p.stufe,'selbst');
+  assert.equal(ein('floete',{fassung:'profi'}).fassung,'profi');assert.equal(ein('floete',{fassung:'einfach',gemerkt:{fassungWahl:{marsch:'profi'}}}).fassung,'einfach');
+  const alt=A.nsEinstellung({mel:'marsch',m:KATALOG.melodien.marsch,ins:'floete',datei:d,e,fassung:'profi'});assert.equal(alt.fassung,'einfach');assert.equal(alt.profiMoeglich,false,'alter Katalog: keine Wahl, alles läuft wie bisher');assert.equal(alt.stufe,'selbst');assert.equal(alt.mitspielenMoeglich,true)});
+test('nsMitspielen und nsDatei: neue Form des Katalogs: jede Aufnahme, die die Takte der Fassung deckt, nicht nur Marsch und Walzer',()=>{
+  const T2=require('../ansicht/notenspiel/rein.js'),zuck=Z['zuckerfee/zuckerfee-spieluhr-5-16.mp3'];
+  assert.equal(A.nsMitspielen('zuckerfee',zuck,{takt:'2/4',noten:[['d5',8]],takte:[5,12]}),true);assert.equal(A.nsMitspielen('zuckerfee',zuck,{takt:'2/4',noten:[['d5',8]],takte:[3,12]}),false,'Takt 3 liegt vor der Aufnahme');
+  assert.equal(A.nsMitspielen('zuckerfee',zuck,KATALOG.melodien.zuckerfee),false,'alte Form: nur Marsch und Walzer');assert.equal(A.nsMitspielen('marsch',MARSCH_E,KATALOG.melodien.marsch),true);
+  assert.equal(T2.deckt(zuck,5,16),true);assert.equal(T2.deckt(zuck,4,16),false);assert.equal(T2.deckt(zuck,5,17),false);assert.equal(T2.deckt(null,1,2),false);
+  const zk=KATALOG.melodien.zuckerfee;
+  assert.equal(A.nsDatei(zk,Z,'zuckerfee/zuckerfee-spieluhr-5-16.mp3',[5,12]),'zuckerfee/zuckerfee-spieluhr-5-16.mp3');
+  assert.equal(A.nsDatei(zk,Z,'zuckerfee/zuckerfee-spieluhr-5-16.mp3',[1,12]),'zuckerfee/zuckerfee-klavier-1-16.mp3','die gewünschte deckt die Takte nicht: Klavier');
+  assert.equal(A.nsDatei(zk,Z,undefined,[1,12]),'zuckerfee/zuckerfee-klavier-1-16.mp3');assert.equal(A.nsDatei(zk,Z,undefined,[1,40]),null,'keine Aufnahme deckt es');
+  const{nsKreuze}=require('../tools/lade.js').lade(['nsKreuze'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/raetsel/mittippen.js']});
+  assert.equal(nsKreuze('marsch',null),2);assert.equal(nsKreuze('marsch',{tonart:1}),1,'die Tonart im Katalog gilt');assert.equal(nsKreuze('zuckerfee',{tonart:-2}),0,'Be-Tonarten: Vorzeichen an den Noten');assert.equal(nsKreuze('trepak',KATALOG.melodien.trepak),0)});
+test('Lautstärke des Orchesters: Profi und Schlagwerk volle Lautstärke, die einfache Fassung leiser unterlegt, solange es keine Aufnahme der einfachen Fassung gibt',()=>{
+  const T2=require('../ansicht/notenspiel/rein.js');
+  assert.equal(T2.orchesterLaut('floete','einfach',false),T2.ORCHESTER_LEISE);assert.equal(T2.orchesterLaut('floete','profi',false),1);assert.equal(T2.orchesterLaut('floete','einfach',true),1,'mit eigener Aufnahme der einfachen Fassung: voll');
+  assert.equal(T2.orchesterLaut('triangel','einfach',false),1);assert.equal(T2.orchesterLaut('klavier','einfach',false),T2.ORCHESTER_LEISE);assert.ok(T2.ORCHESTER_LEISE>0&&T2.ORCHESTER_LEISE<.6)});
+test('Das Fenster im Spiel: Wahl der Fassung in Einstellungen und Startblatt, „Selbst spielen“ vor „Mit Orchester“ benannt, am Klavier ohne Aufnahme; kein innerHTML',()=>{
+  const fs=require('node:fs'),m=fs.readFileSync(__dirname+'/../ansicht/raetsel/mittippen.js','utf8');
+  assert.doesNotMatch(m,/\.innerHTML\s*=|insertAdjacentHTML|document\.write/);
+  assert.match(m,/notenspielFenster\(\{mel:m\.id,ins:r\.instrument,selbst:true,/,'Klavier, Celesta und Kontrabass: ohne ausdrückliche Wahl keine Aufnahme');
+  assert.match(m,/ohneAufnahme:!!o\.selbst/);assert.match(m,/Das Orchester spielt das Original dazu/);assert.match(m,/'Mit Orchester'/);assert.match(m,/Selbst spielen/);
+  assert.equal((m.match(/fassungsZeile\(\)/g)||[]).length>=2,true,'Einstellungen und Startblatt zeigen die Wahl');
+  assert.doesNotMatch(m,/leicht/i)});
+test('Pip erklärt die Bögen in einem Satz, ohne Wertung und ohne Fehlerwort',()=>{
+  const T2=require('../ansicht/notenspiel/rein.js');
+  assert.ok(T2.PIP_LAUF.length<110);assert.match(T2.PIP_LAUF,/Bogen/);assert.match(T2.PIP_LAUF,/erste Note/);assert.match(T2.PIP_LAUF,/von selbst/);assert.doesNotMatch(T2.PIP_LAUF,/falsch|Fehler|leider|leicht|schwer|helfe/i)});
+
+test('notenAnfang: kleine Ansichten zeigen nur die ersten Takte (Feld anfang im Katalog); ohne anfang oder bei kurzen Melodien unverändert; ein Haltebogen am Schnitt fällt weg',()=>{
+  const{notenAnfang,melodieAnfang}=require('../tools/lade.js').lade(['notenAnfang','melodieAnfang'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/noten.js']});
+  const n=[['d5',2],['e5',2],['f#5',2],['g5',2],['a5',2,'b'],['a5',2],['b5',4]];                       // 2/4: vier Achtel je Takt
+  assert.deepEqual(notenAnfang(n,'2/4',2),n.slice(0,4));assert.equal(notenAnfang(n,'2/4',1).length,2);
+  assert.equal(notenAnfang(n,'2/4',4),n,'nicht länger als anfang Takte: dieselbe Liste');assert.equal(notenAnfang(n,'2/4',undefined),n);assert.equal(notenAnfang(n,'2/4',0),n);assert.equal(notenAnfang(n,'2/4',1.5),n);
+  const t=[['d5',2],['e5',2,'b'],['e5',2],['r',2]];assert.deepEqual(notenAnfang(t,'2/4',1),[['d5',2],['e5',2]]);
+  assert.deepEqual(notenAnfang([['d5',1],['r',1],['e5',3],['e5',.5],['r',.5],['f5',2,'b'],['f5',2],['g5',8]],'4/4',1),[['d5',1],['r',1],['e5',3],['e5',.5],['r',.5],['f5',2]],'4/4: Pausen zählen, der Haltebogen am Schnitt entfällt');
+  assert.equal(n[4][2],'b','die Eingabe bleibt unberührt');
+  assert.equal(notenAnfang(n,'quatsch',2),n);assert.equal(notenAnfang(null,'2/4',2),null);
+  assert.equal(melodieAnfang({anfang:4}),4);assert.equal(melodieAnfang({id:'x'}),undefined);assert.equal(melodieAnfang(null),undefined);
+  const fs=require('node:fs');
+  for(const[datei,muster]of[['ansicht/notizbuch.js',/notenAnfang\(m\.noten,m\.takt,melodieAnfang\(m\)\)/],['ansicht/noten.js',/notenAnfang\(m\.noten,m\.takt,melodieAnfang\(m\)\)/],['ansicht/notenpult.js',/notenAnfang\(p\.noten\.noten/],['ansicht/raetsel/stueck.js',/notenAnfang\(ziel\.noten/]])
+    assert.match(fs.readFileSync(__dirname+'/../'+datei,'utf8'),muster,datei+': zeigt nur den Anfang')});
+
+test('Aufnahme der einfachen Fassung (vom Strang medien, Name mit „einfach“): wenn sie da ist und die Takte deckt, gilt sie: Mit Orchester in voller Lautstärke und als Voreinstellung für das Schlagwerk und die Melodieinstrumente; sonst nicht gelesen',()=>{
+  const L=require('../tools/lade.js').lade(['nsEinfachDatei','nsEinstellung'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/klang.js','ansicht/noten.js','ansicht/raetsel/mittippen.js']});
+  const Tk=require('../ansicht/notenspiel/rein.js');
+  const m=Object.assign({},FAS,{klang:Object.assign({},FAS.klang,{'einfach':'audio/stuecke/marsch/marsch-einfach-klavier-1-16.mp3'})});
+  const zeiten=Object.assign({},Z,{'marsch/marsch-einfach-klavier-1-16.mp3':Z['marsch/marsch-klavier-1-16.mp3']});
+  assert.equal(L.nsEinfachDatei(m,zeiten,[1,1]),'marsch/marsch-einfach-klavier-1-16.mp3');
+  assert.equal(L.nsEinfachDatei(m,zeiten,[1,40]),null,'deckt die Takte nicht');assert.equal(L.nsEinfachDatei(FAS,zeiten,[1,1]),null,'es gibt keine');assert.equal(L.nsEinfachDatei(m,Z,[1,1]),null,'ohne Taktzeiten nicht lesen');assert.equal(L.nsEinfachDatei(null,zeiten),null);
+  const d='marsch/marsch-orchester-1-16.mp3';
+  const a=L.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e:Z[d],zeiten});
+  assert.equal(a.eigeneAufnahme,true);assert.equal(a.stueck.datei,'marsch/marsch-einfach-klavier-1-16.mp3');assert.equal(a.stufe,'mitspielen');assert.equal(a.orchLaut,1);
+  assert.equal(L.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e:Z[d],zeiten,ohneAufnahme:true}).stufe,'selbst','am Klavier bleibt es bei der ausdrücklichen Wahl');
+  const p=L.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e:Z[d],zeiten,fassung:'profi'});assert.equal(p.eigeneAufnahme,false);assert.equal(p.stueck.datei,d);assert.equal(p.stufe,'selbst');
+  const o=L.nsEinstellung({mel:'marsch',m:FAS,ins:'floete',datei:d,e:Z[d],zeiten});assert.equal(o.eigeneAufnahme,false);assert.equal(o.stufe,'selbst');assert.equal(o.orchLaut,Tk.ORCHESTER_LEISE)});

@@ -20,7 +20,7 @@ function passtRaetsel(q,id,ende){
     passtReihe.set(schluessel,ids)}
   const ziel=mel[q.passt];
   let bild;
-  try{bild=notenbild(ziel.noten,ziel.takt)}catch(e){console.error(e);bild='<p class="note">Das Notenbild fehlt gerade. Hör dir die Klänge an!</p>'}
+  try{bild=notenbild(notenAnfang(ziel.noten,ziel.takt,melodieAnfang(ziel)),ziel.takt)}catch(e){console.error(e);bild='<p class="note">Das Notenbild fehlt gerade. Hör dir die Klänge an!</p>'}
   setHTML(box,`<div class="q">Welcher Klang passt zu den Noten?</div><div class="passt"><div class="blatt">${bild}${ziel.summen?`<span data-summen="${esc(ziel.summen)}"></span>`:''}</div><div class="klaenge" role="group" aria-label="Die Klänge">${ids.map((m,n)=>`<div class="kl"><button class="btn sm alt" data-clip="${esc(mel[m].ausschnitt)}" aria-label="Klang ${n+1} anhören">▶ ${n+1}</button><button class="opt" data-i="${n}" aria-label="Das ist Klang ${n+1}">Das ist Klang ${n+1}</button></div>`).join('')}</div></div><div id="fb"></div>`);
   const wurzel=box.querySelector('.passt'),spiel=[...wurzel.querySelectorAll('.kl [data-clip]')],wahl=[...wurzel.querySelectorAll('.kl .opt')];
   summenZeigen(wurzel);

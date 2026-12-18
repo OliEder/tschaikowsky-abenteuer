@@ -33,7 +33,8 @@ function vorspielen(v,knopf){
   stopClip();
   spielIndex().then(I=>{
     if(aus||G!==gen)return;const ins=spielInstrument(I,v.instrument,'gezupft');if(!ins){aus=true;return}
-    let t=0;for(const[n,d]of m.noten){const ton=tonFuer(ins,n,K.lage||0);if(ton)uhr.push(later(()=>{if(!aus)tonSpielen(ton)},t));t+=d*ms}
+    /* gespielt wird der Anfang, den die kleinen Ansichten zeigen (anfang Takte); Pausen ('r') haben keinen Ton und zählen für die Zeit */
+    let t=0;for(const[n,d]of notenAnfang(m.noten,m.takt,melodieAnfang(m))){const ton=tonFuer(ins,n,K.lage||0);if(ton)uhr.push(later(()=>{if(!aus)tonSpielen(ton)},t));t+=d*ms}
     bis=performance.now()+t+600});
   bis=performance.now()+60000; // bis der Index da ist
   return true}

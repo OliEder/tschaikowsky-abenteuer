@@ -258,37 +258,29 @@ function kernHolen(){
   T.kern=kern;
   kernBereit=kern.laden();return kernBereit}
 let letzterStart=null;
-/* Kann das Notenspiel diese Fassung mit diesem Instrument? Rückgabe {ok, grund, e (Eintrag)} */
-function kernWahl(f,name,inst){
-  const schlag=inst==='triangel',ke=F.kernEintrag(f,name);
-  if(ke.kern.ok)return{ok:true,ke};
-  if(schlag)return{ok:true,ke:F.schlagEintrag(f,name),schlag:true};
-  return{ok:false,grund:ke.kern.grund}}
+/* Der Kern liest die Fassung selbst (Takt, Noten mit Pausen und Haltebögen, Takte der Partitur) und rechnet die Zeiten der Töne aus den Taktzeiten der Aufnahme: Jede Fassung ist spielbar, mit jedem Instrument.
+   Das Notenspiel zeichnet Sechzehntel, Triolen, punktierte Werte und Pausen; Töne, die dichter als 0,18 Sekunden aufeinander folgen, spielen sich als Lauf selbst (Takt.LAUF_GRENZE). */
 function spielGrenzen(){
-  /* Knöpfe sperren, wo das Notenspiel die Fassung nicht zeichnen kann, und sagen, warum */
   for(const k of karten)for(const a of['heute','original','einfach']){
     const t=k.teile[a];if(!t.f)continue;
-    const w=kernWahl(t.f,k.def.id+'-'+a+'-'+Z.laenge,Z.spielInst);
-    for(const b of[t.allein,t.mit])b.disabled=!w.ok;
-    t.grund.textContent=w.ok?(w.schlag?'Die Triangel zählt nur die Zählzeiten der Taktart; die Noten zeichnet sie nicht.':a!=='heute'&&Z.laenge==='spiel'&&k.def.id==='marsch'&&a==='einfach'?'Im Notenspiel zählt die Pause zur Note davor; es spielt dasselbe wie „heute“.':''):`Im Notenspiel noch nicht spielbar: ${w.grund} Mit der Triangel geht es (sie zählt nur).`}}
+    for(const b of[t.allein,t.mit])b.disabled=false;
+    t.grund.textContent=a==='heute'?'':'Im Notenspiel mit Pausen, schnellen Noten und Läufen: Töne dichter als 0,18 Sekunden spielen sich unter einem Bogen selbst.'}}
 async function notenspiel(k,art,t,wie){
   Klang.kontext();   // der Tonkontext muss in der Geste entstehen (iOS), bevor etwas geladen wird
   if(stopp)stopp();
-  const f=t.f,name=k.def.id+'-'+art+'-'+Z.laenge,inst=Z.spielInst;
-  const w=kernWahl(f,name,inst);if(!w.ok)return;
+  const f=t.f,inst=Z.spielInst;
   t.status.className='status';t.status.textContent='Das Notenspiel wird vorbereitet …';
   try{
     await kernHolen();
-    const ke=w.ke,zeiten=kern.zeiten();
-    if(ke.eigen)zeiten[ke.schluessel]=ke.eintrag;
-    const nBars=f.takte[1]-f.takte[0]+1,kreuze=Math.max(0,f.tonart);
+    const kat=F.kernKatalog(f),nBars=f.takte[1]-f.takte[0]+1,kreuze=Math.max(0,f.tonart);
     const rate=Z.tempo==='original'?'marsch':Z.tempo;
     kern.kontext();kern.knoepfeBauen(inst);
     $('spiel').hidden=false;$('spiel-ergebnis').hidden=true;hintergrund(true);
     $('spiel-titel').textContent=`${k.def.name}, ${f.titel}, ${INST_NAME[inst]}, ${wie==='allein'?'allein':'mit Orchester'}`;
     document.body.style.overflow='hidden';
     letzterStart={k,art,t,wie};
-    kern.starten({stufe:wie==='allein'?'selbst':'mitspielen',schwer:1,tempo:rate,instrument:inst,stueck:{datei:ke.schluessel,katalog:ke.katalog,kreuze},balken:true,klick:Z.klick,halten:false,mitzaehlen:false,uebung:false,
+    kern.starten({stufe:wie==='allein'?'selbst':'mitspielen',schwer:1,tempo:rate,instrument:inst,stueck:{id:k.def.id,datei:f.aufnahme,katalog:kat,kreuze},balken:true,klick:Z.klick,halten:false,mitzaehlen:false,uebung:false,
+      orchLaut:Takt.orchesterLaut(inst,art==='original'?'profi':'einfach',false),
       o:{fenster:.3,schwelle:100,schritt:.1,takte:nBars}},false);
     t.status.textContent='';
     $('spiel-zu').focus()}

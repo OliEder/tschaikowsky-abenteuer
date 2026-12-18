@@ -624,3 +624,94 @@ test.describe('Werkstatt: Drehorgel, Kurbeln im Takt', () => {
     expect(fehler).toEqual([]);
   });
 });
+
+test.describe('Werkstatt: Fassungen im Notenspiel (einfach, Profi)', () => {
+  test('Takt-Werkstatt: die Wahl der Fassung (Heute, Einfach, Profi) mit Stück aus der Adresse; Profi mit Sechzehnteln und Zweiunddreißigsteln spielt eine ganze Runde mit künstlichen Drücken', async ({ page }) => {
+    test.setTimeout(120000);
+    const fehler = ohneFehler(page);
+    await page.goto('/werkstatt/takt/index.html?ohne=1&stueck=rohrfloeten-klavier&fassung=profi&instrument=floete');
+    await page.evaluate(() => localStorage.removeItem('nuss-werkstatt-takt'));
+    await page.reload();
+    await expect(page.locator('#zeile-fassung')).toBeVisible();
+    await expect(page.locator('#w-fassung .chip')).toHaveText(['Einfach', 'Profi', 'Heute im Spiel (alter Katalog)']);
+    await expect(page.locator('#w-fassung .chip[aria-pressed="true"]')).toHaveText('Profi');
+    await expect(page.locator('#fassung-hilfe')).toContainText('Wie in der Partitur, mit schnellen Noten');
+    await page.locator('#w-fassung .chip', { hasText: 'Einfach' }).click();
+    await expect(page.locator('#fassung-hilfe')).toContainText('Die Töne auf den Zählzeiten');
+    await page.locator('#w-fassung .chip', { hasText: 'Profi' }).click();
+    await page.locator('#w-tempo .chip', { hasText: 'Marsch' }).click();
+    await page.locator('#start').click();
+    await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
+    const R = await page.evaluate(() => { const r = window.__takt.runde.R; return { werte: [...new Set(r.noten.map(n => Math.round(n.achtel * 1e6) / 1e6))], laeufe: r.laeufe.length, druck: r.noten.filter(n => !n.nur).length, takt0: r.takt0, takt1: r.takt1, ende: r.ende }; });
+    expect(R.werte).toEqual(expect.arrayContaining([.25, .5, 1, 2]));
+    expect(R.laeufe).toBeGreaterThan(0);
+    expect([R.takt0, R.takt1]).toEqual([3, 8]);   // die ganze Fassung aus der Partitur, nicht vier Takte
+    await spieleRunde(page, { art: 'tastatur', grenze: 60000 });
+    await expect(page.locator('#ergebnis')).toBeVisible();
+    const erg = await page.evaluate(() => window.__takt.ergebnis);
+    expect(erg.gesamt).toBe(R.druck);
+    expect(erg.getroffen).toBe(R.druck);
+    expect(fehler).toEqual([]);
+  });
+
+  for (const [ins, stufe, stueck, tempo] of [['floete', 2, 'marsch-klavier', 'Marsch'], ['klavier', 3, 'trepak-klavier', 'Marsch'], ['harfe', 4, 'chinesisch-klavier', 'Spaziergang']]) {
+    test(`Profi und Tonhöhen-Stufe ${stufe} (${ins}, ${stueck}): ein Ausschnitt mit höchstens fünf Tonknöpfen; die Töne eines Laufs brauchen keinen Knopf; ein Druck auf jeden anderen Ton trifft`, async ({ page }) => {
+      test.setTimeout(120000);
+      const fehler = ohneFehler(page);
+      await page.goto(`/werkstatt/takt/index.html?ohne=1&stueck=${stueck}&fassung=profi&instrument=${ins}`);
+      await page.evaluate(() => localStorage.removeItem('nuss-werkstatt-takt'));
+      await page.reload();
+      await page.locator('#w-schwer .chip').nth(stufe - 1).click();
+      await page.locator('#w-tempo .chip', { hasText: tempo }).click();
+      await page.locator('#start').click();
+      await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
+      const k = await page.evaluate(() => { const r = window.__takt.runde.R, th = window.__takt.th; return { knoepfe: th.knoepfe.map(b => b.ton), druck: r.noten.filter(n => !n.nur).map(n => n.ton), laeufe: r.laeufe.length, takt1: r.takt1 - r.takt0 + 1 }; });
+      expect(k.knoepfe.length).toBeGreaterThan(0); expect(k.knoepfe.length).toBeLessThanOrEqual(5);
+      for (const t of k.druck) expect(k.knoepfe, 'zu jedem Druck gibt es einen Knopf').toContain(t);
+      await spieleRunde(page, { art: 'tastatur', grenze: 90000 });
+      const erg = await page.evaluate(() => window.__takt.ergebnis);
+      expect(erg.getroffen).toBe(erg.gesamt);
+      expect(erg.gesamt).toBe(k.druck.length);
+      expect(fehler).toEqual([]);
+    });
+  }
+
+  test('Profi mit Schlagwerk (Triangel, Mitspielen): die Runde endet am Ende der Fassung (Takt 8), nicht am Ende der Aufnahme (Takt 16); gezählt wird „eins, zwei, drei, vier“', async ({ page }) => {
+    test.setTimeout(90000);
+    const fehler = ohneFehler(page);
+    await page.goto('/werkstatt/takt/index.html?ohne=1&stueck=marsch-klavier&fassung=profi&instrument=triangel');
+    await page.evaluate(() => localStorage.removeItem('nuss-werkstatt-takt'));
+    await page.reload();
+    await page.locator('#w-tempo .chip', { hasText: 'Marsch' }).click();
+    await page.locator('#start').click();
+    await page.waitForFunction(() => window.__takt.phase === 'einzaehlen' || window.__takt.phase === 'lauf', null, { timeout: 20000 });
+    const k = await page.evaluate(() => { const r = window.__takt.runde.R; return { takt0: r.takt0, takt1: r.takt1, vor: r.vorTicks.map(t => t.zahl), stark: r.vorTicks.map(t => t.stark), n: r.noten.length }; });
+    expect([k.takt0, k.takt1]).toEqual([1, 8]);
+    expect(k.vor).toEqual([1, 2, 3, 4, 1, 2, 3, 4]);
+    expect(k.stark).toEqual([true, false, false, false, true, false, false, false]);   // die Eins ist betont
+    expect(k.n).toBe(16);   // acht Takte, betont: die Eins und die Drei
+    await page.waitForFunction(() => window.__takt.phase === 'lauf');
+    await spieleRunde(page, { art: 'tastatur', grenze: 60000 });
+    const erg = await page.evaluate(() => window.__takt.ergebnis);
+    expect(erg.getroffen).toBe(erg.gesamt); expect(erg.gesamt).toBe(16);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Seite „Fassungen“: die Knöpfe „Im Notenspiel spielen“ sind frei, auch für das Original mit Triolen und Sechzehnteln; das Notenspiel startet mit den Noten der Fassung', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.goto('/werkstatt/fassungen/index.html');
+    await page.waitForFunction(() => window.__fassungen && window.__fassungen.bereit, null, { timeout: 20000 });
+    const alle = page.locator('button[data-aktion="allein"], button[data-aktion="mit"]');
+    expect(await alle.count()).toBeGreaterThan(10);
+    expect(await alle.evaluateAll(l => l.filter(b => b.disabled).length)).toBe(0);
+    const marsch = page.locator('#k-marsch .fassung[data-art="original"]');
+    await marsch.locator('button[data-aktion="allein"]').click();
+    await page.waitForFunction(() => window.__takt && window.__takt.phase === 'einzaehlen' || window.__takt.phase === 'lauf', null, { timeout: 20000 });
+    const k = await page.evaluate(() => { const r = window.__takt.runde.R; return { triolen: r.noten.filter(n => Math.abs(n.achtel - 2 / 3) < 1e-6).length, takt: r.takt, zaehler: r.zaehler }; });
+    expect(k.triolen).toBe(6);
+    expect(k.takt).toBe('4/4');
+    expect(k.zaehler).toBe(4);   // „eins, zwei, drei, vier“
+    await page.keyboard.press('Escape');
+    expect(fehler).toEqual([]);
+  });
+});

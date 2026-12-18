@@ -3,14 +3,15 @@
    steckt im Kern ansicht/notenspiel/kern.js, die reinen Rechenfunktionen in ansicht/notenspiel/rein.js; das Spiel im Spiel benutzt dieselben beiden Dateien.
    Alle Zeiten der Noten sind Spielzeit in Sekunden (siehe rein.js). Es wird kein HTML aus Daten gebaut: Knoten entstehen mit createElement. */
 (function(){
-const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,KURBEL_STUFEN,KURBEL_RICHTUNG,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage}=Takt;
+const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,KURBEL_STUFEN,KURBEL_RICHTUNG,FASSUNGEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage,melodisch,orchesterLaut,PIP_LAUF}=Takt;
 const $=id=>document.getElementById(id);
 const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(const[a,v]of Object.entries(attr||{}))a==='text'?k.textContent=v:k.setAttribute(a,v);k.append(...kinder);return k};
 const OHNE=/[?&]ohne=1/.test(location.search);   // ?ohne=1: ohne Kennenlernen und Einstimmen (für die Tests des Spiels der Runde)
 const PARAM=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams()}})();
 /* Kurbeln im Takt (Drehorgel): die Voreinstellungen sind die Wünsche des Auftraggebers (Reihenfolge oben, links, unten, rechts; die Musik folgt dem Kurbeln) */
 const kurbelVor={art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',leiern:.5,toleranz:.25,trepak:'halb',melodie:'marsch'};
-const einst={uebung:!OHNE,schwer:1,stufe:'mitspielen',tempo:'schnecke',instrument:INSTRUMENTE[PARAM.get('instrument')]?PARAM.get('instrument'):'floete',stueck:'marsch-klavier',balken:true,klick:true,halten:false,mitzaehlen:true,kurbelAn:PARAM.get('kurbel')!=='0',kurbel:Object.assign({},kurbelVor)};
+const einst={uebung:!OHNE,schwer:1,stufe:PARAM.get('spielart')==='selbst'?'selbst':'mitspielen',tempo:'schnecke',instrument:INSTRUMENTE[PARAM.get('instrument')]?PARAM.get('instrument'):'floete',stueck:STUECKE[PARAM.get('stueck')]&&!STUECKE[PARAM.get('stueck')].kurbel?PARAM.get('stueck'):'marsch-klavier',fassung:['profi','einfach','heute'].includes(PARAM.get('fassung'))?PARAM.get('fassung'):null,   // null: Voreinstellung nach dem Katalog (einfach, solange der Katalog die Fassungen hat, sonst heute)
+  balken:true,klick:true,halten:false,mitzaehlen:true,kurbelAn:PARAM.get('kurbel')!=='0',kurbel:Object.assign({},kurbelVor)};
 const imKurbeln=()=>einst.instrument==='drehorgel'&&einst.kurbelAn;
 let kern=null;
 
@@ -19,10 +20,28 @@ function einstellungen(){
   const v=id=>Number($(id).value);
   return{fenster:v('e-fenster'),schwelle:v('e-schwelle'),schritt:v('e-schritt'),takte:v('e-takte')}}
 function versatzAnzeigen(){const a=$('e-versatz');if(a)a.textContent=kern.versatzText()}
+/* Die Fassungen eines Stücks: hat der Katalog sie (takte, profi), nimmt die Werkstatt sie von dort; sonst baut sie die Seite „Fassungen“ aus der Partitur (werkstatt/fassungen/rein.js, werkstatt/puzzle/noten.js),
+   bis der Katalog sie hat. 'heute' ist die Melodie des Katalogs, wie sie das Spiel ohne Fassungen spielt. Rückgabe {heute,einfach,profi,quelle} (jedes {takt,noten,takte?,tonart?,name}) oder null. */
+const fassungenCache={};
+function fassungenVon(st){const k=st.katalog;return fassungenCache[k]||(fassungenCache[k]=fassungenBauen(st))}
+function fassungenBauen(st){
+  const m=KATALOG.melodien[st.katalog];if(!m)return null;
+  if(m.takte&&m.profi)return{heute:m,einfach:Takt.katalogFassung(m,'einfach'),profi:Takt.katalogFassung(m,'profi'),quelle:'Katalog'};
+  const F=window.Fassungen,L=typeof NOTEN_LANG!=='undefined'?NOTEN_LANG:null,def=F&&F.STUECK[st.katalog];
+  if(!F||!L||!def||!L[st.katalog]||!kern.zeiten())return{heute:m,einfach:null,profi:null,quelle:''};
+  try{
+    const b=F.bauen(def,{KATALOG,LANG:L,ZEITEN:kern.zeiten()},'lang'),mk=f=>({name:m.name,takt:f.takt,noten:f.noten,takte:f.takte,tonart:f.tonart});
+    return{heute:m,einfach:mk(b.einfach||b.original),profi:mk(b.original),quelle:'Partitur (Seite Fassungen)'}}
+  catch(e){return{heute:m,einfach:null,profi:null,quelle:''}}}
+/* die Melodie in der gewählten Fassung samt der Zahl der Kreuze am Schlüssel (nur Kreuze; Be-Tonarten bleiben bei 0, die Vorzeichen stehen dann an den Noten) */
+function stueckWahl(st){
+  const f=fassungenVon(st),w=f&&f[einst.fassung||'heute']||(f&&f.heute)||KATALOG.melodien[st.katalog];
+  return{katalog:w,kreuze:w&&w.tonart!==undefined?Math.max(0,w.tonart):st.kreuze,fassungen:f}}
 function starten(probe){
   const st=imKurbeln()?STUECKE[einst.kurbel.melodie+'-drehorgel']:STUECKE[einst.stueck];
   $('menue').hidden=true;$('ergebnis').hidden=true;
-  kern.starten(Object.assign({},einst,{stueck:{datei:st.datei,katalog:KATALOG.melodien[st.katalog],kreuze:st.kreuze},o:einstellungen()},imKurbeln()?{kurbel:Object.assign({},einst.kurbel,{stufe:einst.schwer})}:{}),probe)}
+  const w=imKurbeln()?{katalog:KATALOG.melodien[st.katalog],kreuze:st.kreuze}:stueckWahl(st),fas=imKurbeln()?'heute':(einst.fassung||'heute');
+  kern.starten(Object.assign({},einst,{stueck:{id:st.katalog,datei:st.datei,katalog:w.katalog,kreuze:w.kreuze},o:einstellungen(),fassung:fas,orchLaut:orchesterLaut(einst.instrument,fas==='profi'?'profi':'einfach',false)},imKurbeln()?{kurbel:Object.assign({},einst.kurbel,{stufe:einst.schwer})}:{}),probe)}
 
 function speicherLesen(){return kern.speicherLesen()}
 function speicherSchreiben(j){kern.speicherSchreiben(j)}
@@ -78,7 +97,7 @@ function balken(wert,schwelle,klasse){
 /* ---------- Aufbau ---------- */
 /* Starttempo: nur Voreinstellung, solange das Kind für dieses Instrument noch kein Tempo gewählt hat */
 function empfehlungAnwenden(){
-  const st=STUECKE[einst.stueck],hilfe=$('tempo-hilfe');let r=kern.tempoFuer(einst.instrument,{datei:st.datei,katalog:KATALOG.melodien[st.katalog],kreuze:st.kreuze});
+  const st=STUECKE[einst.stueck],hilfe=$('tempo-hilfe'),w=stueckWahl(st);let r=kern.tempoFuer(einst.instrument,{datei:st.datei,katalog:w.katalog,kreuze:w.kreuze});
   if(!r)return;
   if(imKurbeln())r={tempo:r.wahl||'spaziergang',empf:'spaziergang',wahl:r.wahl};   // beim Kurbeln gibt es keine Notendichte: ruhig anfangen
   einst.tempo=r.tempo;      // eine eigene Wahl für dieses Instrument gilt, sonst die Empfehlung
@@ -98,7 +117,7 @@ function stufenAuswahl(){
 /* Die Zeilen für die Drehorgel: sichtbar, wenn die Drehorgel gewählt ist und „Kurbeln im Takt“ an ist; die Wahl wird gemerkt (Schlüssel kurbel) */
 function kurbelSpeichern(){const j=speicherLesen();j.kurbel=Object.assign({},einst.kurbel);j.kurbelAn=einst.kurbelAn;speicherSchreiben(j)}
 function kurbelZeigen(){
-  const an=imKurbeln();$('kurbel-zeilen').hidden=!an;$('erw-kurbel').hidden=!an;
+  const an=imKurbeln();fassungWahlZeile();$('kurbel-zeilen').hidden=!an;$('erw-kurbel').hidden=!an;
   for(const id of['zeile-spielen','zeile-hilfe'])$(id).hidden=an;
   {const k=[...$('w-dazu').children];k.forEach((c,i)=>{if(i===1)c.hidden=an||einst.uebung;else if(i>1)c.hidden=an});$('dazu-hinweis').hidden=an}
   $('erw-noten').hidden=an;$('zeile-trepak').hidden=einst.kurbel.melodie!=='trepak';$('zeile-kurbel-an').hidden=einst.instrument!=='drehorgel';
@@ -130,9 +149,24 @@ function auswahl(ziel,eintraege,feld,beschr){
     b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument'){$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe;kern.knoepfeBauen(k);stufenAuswahl();kurbelZeigen();empfehlungAnwenden()}
       if(feld==='tempo'){kern.tempoMerken(einst.instrument,k);empfehlungAnwenden()}});
     box.append(b)}}
+/* Die Wahl der Fassung (Einfach, Profi; 'Heute' nur zum Vergleich, solange der Katalog die Fassungen nicht hat); Voreinstellung: einfach */
+function fassungWahlZeile(){
+  const st=STUECKE[einst.stueck],f=fassungenVon(st),zeile=$('zeile-fassung'),box=$('w-fassung'),hilfe=$('fassung-hilfe');
+  const hat=!!(f&&f.profi);zeile.hidden=imKurbeln()||!hat;
+  if(!hat){einst.fassung='heute';return}
+  if(!einst.fassung||(einst.fassung==='heute'&&f.quelle==='Katalog'))einst.fassung=f.quelle==='Katalog'?'einfach':'heute';
+  box.replaceChildren();
+  const liste=[['einfach',FASSUNGEN.einfach.name],['profi',FASSUNGEN.profi.name]];if(f.quelle!=='Katalog')liste.push(['heute','Heute im Spiel (alter Katalog)']);
+  if(!liste.some(q=>q[0]===einst.fassung))einst.fassung='einfach';
+  const text=()=>{hilfe.textContent=einst.fassung==='heute'?'Wie das Spiel bisher: kurze Fassung, Werte und Taktart des alten Katalogs':(einst.fassung==='profi'?FASSUNGEN.profi.hilfe+'. Schnelle Töne unter einem Bogen spielen sich selbst.':FASSUNGEN.einfach.hilfe+'. Quelle: '+f.quelle)};
+  for(const[k,v]of liste){
+    const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.fassung===k),'data-fassung':k},v);
+    b.addEventListener('click',()=>{einst.fassung=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));text();empfehlungAnwenden()});
+    box.append(b)}
+  text()}
 function aufbauen(){
   kern.knoepfeBauen(einst.instrument);
-  auswahl('w-stufe',[['mitspielen','Mitspielen'],['selbst','Selbst spielen']],'stufe');
+  auswahl('w-stufe',[['mitspielen','Mitspielen (Orchester)'],['selbst','Selbst spielen']],'stufe');
   auswahl('w-tempo',Object.entries(TEMPI).map(([k,v])=>[k,`${v.name} ${Math.round(v.rate*100)} %`]),'tempo');
   einst.balken=speicherLesen().balken!==false;
   {const box=$('w-balken'),b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.balken)},'Längenbalken');
@@ -148,7 +182,7 @@ function aufbauen(){
   kurbelAufbauen();
   $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;stufenAuswahl();kurbelZeigen();
   const st=$('e-stueck');for(const[k,v]of Object.entries(STUECKE))if(!v.kurbel)st.append(knoten('option',{value:k,text:v.name}));
-  st.addEventListener('change',()=>{einst.stueck=st.value;empfehlungAnwenden()});
+  st.value=einst.stueck;st.addEventListener('change',()=>{einst.stueck=st.value;fassungWahlZeile();empfehlungAnwenden()});fassungWahlZeile();
   for(const[id,fmt]of[['e-fenster',v=>'± '+String(v).replace('.',',')+' s'],['e-schwelle',v=>v],['e-schritt',v=>'+'+String(v).replace('.',',')]]){
     const inp=$(id),aus=$(id+'-w'),f=()=>{aus.textContent=fmt(inp.value)};inp.addEventListener('input',f);f()}
   $('e-versatz-neu').addEventListener('click',()=>{kern.versatzLoeschen();versatzAnzeigen()});versatzAnzeigen();

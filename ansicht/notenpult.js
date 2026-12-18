@@ -17,7 +17,7 @@ function pultAblauf(id){
   pultAb();
   welt.classList.add('raetsel');if(p.nachhoeren)welt.classList.add('nachhoeren');mode('task');
   let bild='';
-  try{bild=notenbild(p.noten.noten,p.noten.takt,null,{schluessel:true,taktstriche:true,schluss:true})}catch(e){console.error(e);bild='<p class="note">Das Notenbild fehlt gerade.</p>'}
+  try{bild=notenbild(notenAnfang(p.noten.noten,p.noten.takt,melodieAnfang({id:p.melodie})),p.noten.takt,null,{schluessel:true,taktstriche:true,schluss:true})}catch(e){console.error(e);bild='<p class="note">Das Notenbild fehlt gerade.</p>'}
   setHTML(box,`<div class="pult" data-schritt="summen"><div class="pblatt" role="img" aria-label="Das Notenblatt auf dem Pult">${bild}<span class="pklang" aria-hidden="true">♪</span></div><div class="pfeld" id="pfeld" aria-live="polite"></div><div class="pknoepfe" id="pknoepfe" role="group" aria-label="Am Notenpult"></div>${P.mute?'<p class="note pton">Mit Ton klingt das Blatt: oben 🔇 antippen.</p>':''}</div><button class="btn sm alt" id="zurueck">↩ Zurück zum Raum</button>`);
   const feld=$('#pfeld'),knoepfe=$('#pknoepfe'),pult=box.querySelector('.pult');
   const zu=(dann)=>{

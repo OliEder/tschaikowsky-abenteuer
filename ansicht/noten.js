@@ -1,7 +1,7 @@
 "use strict";
 /* Mitlaufende Noten (A19). Aus ansicht.js unverändert hierher verschoben (Umbau Schritt 1).
    Zeiten der Stücke (zeitenHolen, markeBei), mitlesen, taktKnopf, notenzeile.
-   Enthält auf oberster Ebene: ZEITEN, zeitenHolen, zeitenSchluessel, markeBei, mitNr, mitlesen, taktKnopf, notenzeile.
+   Enthält auf oberster Ebene: ZEITEN, zeitenHolen, zeitenSchluessel, markeBei, mitNr, mitlesen, taktKnopf, notenzeile, notenAnfang, melodieAnfang.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
 /* ---------- Mitlaufende Noten (A19) ----------
@@ -70,10 +70,23 @@ function taktKnopf(m,quelle){
   auf.onclick=()=>notenspielFenster({mel,ins,datei:zeitenSchluessel(quelle),beiZu:()=>{if(auf.isConnected)auf.focus()}});
   el.ende=()=>{};
   const weg=()=>{if(!el.isConnected)return;if(g!==gen||!$('.play[data-mode="talk"], #p.gesp')){el.remove();return}later(weg,400)};later(weg,800)}
+/* Kleine Ansichten (Notizbuch, Notenpult, „Welches Stück passt?“, Notenzeile im Gespräch) zeigen nur den Anfang einer Melodie: die ersten `anfang` Takte (Zahl der Takte im Katalog, Feld anfang),
+   an der Taktgrenze abgeschnitten; ein Haltebogen am Schnitt fällt weg. Ohne anfang (alte Form des Katalogs) oder wenn die Melodie nicht länger ist: unverändert (rein). */
+function notenAnfang(noten,takt,anfang){
+  const t=/^(\d+)\/(\d+)$/.exec(String(takt));
+  if(!Array.isArray(noten)||!t||!Number.isInteger(anfang)||anfang<1)return noten;
+  const grenze=anfang*(+t[1])*8/(+t[2]);let p=0,n=0;
+  for(const x of noten){if(p>=grenze-1e-6)break;p+=x[1];n++}
+  if(n>=noten.length)return noten;
+  const l=noten.slice(0,n).map(x=>x.slice()),x=l[l.length-1];
+  if(x.length>2&&typeof x[2]==='string'){x[2]=x[2].replace('b','');if(x[2]==='')x.length=2}
+  return l}
+/* anfang einer Melodie: am Eintrag selbst (Katalog) oder, wo die Welt nur Namen, Takt und Noten weitergibt, im Katalog unter der id */
+const melodieAnfang=m=>m&&Number.isInteger(m.anfang)?m.anfang:((m&&typeof KATALOG!=='undefined'&&KATALOG.melodien[m.id])||{}).anfang;
 function notenzeile(m,quelle){
   const welt=$('.world');if(!welt)return;
   let z=$('#notenzeile');if(!z){z=document.createElement('div');z.id='notenzeile';z.className='notenzeile';z.setAttribute('aria-hidden','true');welt.appendChild(z)}
-  setHTML(z,notenbildVon({noten:m.noten,takt:m.takt}));
+  setHTML(z,notenbildVon({noten:notenAnfang(m.noten,m.takt,melodieAnfang(m)),takt:m.takt}));
   const g=gen;mitlesen(z.querySelector('svg.noten'),quelle);const nr=mitNr;
   /* weg, sobald ein anderer Klang mitläuft, das Spiel wechselt oder die Melodie vorbei ist */
   const weg=()=>{if(!z.isConnected)return;

@@ -5,13 +5,14 @@
    Mit „toene2“: die Folgefotos zu den Tonhöhen-Stufen (Flöte, Harfe, Klavier; Umgebungsvariablen NUR (Teil des Dateinamens), VORFOTO und NACH: Skripte, die vor dem Drücken bzw. vor dem Foto in der Seite laufen (zum Suchen von Fehlern)).
    Mit „einstimmen“: Einstimmen und Kennenlernen der Werkstatt (Angebot, frei ausprobieren, „Spiel mir das …“, Einstimmen mitten im Ablauf, Frage nach einer Minute (hier 3 Sekunden), Zustand vor „Los“) für Harfe Stufe 2 und Triangel bei 844×390 und 1440×900.
    Mit „drehorgel“: die Drehorgel der Werkstatt (Kurbeln im Takt): Menü, Stufe 1 auf der Eins und auf der Drei, Stufe 3, beide Anordnungen der Knöpfe (Vier Ecken, Kreuz), Ring statt Punkt, Kennenlernen, Einkurbeln, Ergebnis, bei 844×390 und 1440×900 (Umgebungsvariable NUR: Teil des Dateinamens).
+   Mit „profi“: Fassungen (einfach, Profi): je eine laufende Runde Marsch Profi (Triole), Rohrflöten Profi (Sechzehntel und Zweiunddreißigstel), Zuckerfee Profi (Pause), Trepak einfach lang, dazu die Wahl der Fassung im Startblatt und in den Einstellungen, bei 844×390 und 1440×900 (die Fassungen kommen von der Seite werkstatt/fassungen/, bis der Katalog sie hat).
    Mit „ansage“: das Tamburin im Kreis, bis die Ansage zum schnelleren Durchgang in der Leiste steht (früherer Stand der Fotos).
    Der Server (python3 -m http.server <Port>) muss im Ordner des Projekts laufen. */
 const { chromium } = require('@playwright/test');
 const path = require('node:path');
 const fs = require('node:fs');
 const { ANFANG, klickSchutzVorbei, mitStand, stand } = require('../tests/e2e/hilfen/basis');
-const { spieleRunde, stimmeEin, kurbeln, planAus } = require('../tests/e2e/hilfen/notenspiel');
+const { spieleRunde, stimmeEin, kurbeln, planAus, fassungenEinsetzen } = require('../tests/e2e/hilfen/notenspiel');
 
 const [ziel, port = '8010', modus = 'toene'] = process.argv.slice(2);
 const WACHE = setTimeout(() => { console.error('Zeitgrenze erreicht, Abbruch'); process.exit(3); }, Number(process.env.GRENZE || 600000));   // kein Lauf bleibt hängen
@@ -252,8 +253,61 @@ async function drehorgelFotos(browser) {
   }
 }
 
+/* Fassungen: je ein Foto im Augenblick, in dem die Besonderheit der Fassung (Triole, Sechzehntel, Pause) gerade rechts vom Zielkreis läuft; dazu die Wahl der Fassung */
+async function profiFotos(browser) {
+  const KONFIG = [   // Name, Stück, Instrument, Fassung, Tempo, was gezeigt wird
+    ['marsch-profi-triole', 'marsch', 'floete', 'profi', 'marsch', n => Math.abs(n.achtel - 2 / 3) < 1e-6],
+    ['rohrfloeten-profi-sechzehntel', 'rohrfloeten', 'floete', 'profi', 'marsch', n => Math.abs(n.achtel - .25) < 1e-6],
+    ['zuckerfee-profi-pause', 'zuckerfee', 'klavier', 'profi', 'spaziergang', null],
+    ['trepak-einfach-lang', 'trepak', 'floete', 'einfach', 'schnecke', n => n.takt >= 3],
+  ];
+  for (const [w, h] of [[844, 390], [1440, 900]]) {
+    for (const [name, mel, ins, fas, tempo, wo] of KONFIG) {
+      if (process.env.NUR && !name.includes(process.env.NUR)) continue;
+      const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      page.on('pageerror', (e) => console.error('SEITE', e.stack));
+      await page.goto('/index.html');
+      const pos = await page.evaluate(() => Object.values(RAEUME.markt.eingaenge)[0]);
+      await mitStand(page, stand({ raum: 'markt', pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ...GEFUNDEN } }));
+      await page.evaluate(() => { localStorage.setItem('nuss-werkstatt-takt', JSON.stringify({ erklaert: true, erklaertToene: true })); const j = JSON.parse(localStorage.getItem('nuss-v2')); j.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(j)); });
+      await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+      await fassungenEinsetzen(page, [mel]);
+      await page.evaluate(([m, i]) => notenspielFenster({ mel: m, ins: i }), [mel, ins]);
+      await page.locator('.ov2.notenspiel').waitFor();
+      if (name.startsWith('marsch') && w === 844 || name.startsWith('marsch') && w === 1440) {   // die Wahl der Fassung: Startblatt (einfach, dann Profi mit Satz) und Einstellungen
+        await page.screenshot({ path: path.join(ziel, `wahl-startblatt-einfach-${w}.png`) });
+        await page.locator('.nsblatt [data-a="f:profi"]').click();
+        await page.screenshot({ path: path.join(ziel, `wahl-startblatt-profi-${w}.png`) });
+        await page.locator('[data-a="einst"]').click();
+        await page.screenshot({ path: path.join(ziel, `wahl-einstellungen-${w}.png`) });
+        await page.locator('.nsblatt [data-a="fertig"]').click();
+      } else if (fas === 'profi') await page.locator('.nsblatt [data-a="f:profi"]').click();
+      await page.locator('[data-a="einst"]').click();
+      await page.locator(`.nsblatt [data-a="t:${tempo}"]`).click();
+      await page.locator('.nsblatt [data-a="fertig"]').click();
+      if (name.startsWith('marsch') && w === 844) await page.screenshot({ path: path.join(ziel, `wahl-startblatt-profi-marschtempo-${w}.png`) });
+      await starte(page);
+      const t = await page.evaluate(([name]) => {
+        const T = window.__takt, R = T.runde.R;
+        if (name.includes('pause')) { const p = R.pausen[3] || R.pausen[R.pausen.length - 1]; return p.t; }
+        return 0;
+      }, [name]);
+      const ziel_t = await page.evaluate(([wo, t]) => {
+        const T = window.__takt, R = T.runde.R, n = wo ? R.noten.find(eval('(' + wo + ')')) : null;
+        return n ? n.t : t;
+      }, [wo ? wo.toString() : null, t]);
+      await page.waitForFunction((g) => window.__takt.jetzt() >= g, ziel_t - (w > 1000 ? 1.6 : 1.0), { timeout: 60000 });
+      await page.screenshot({ path: path.join(ziel, `${name}-${w}.png`) });
+      await page.waitForFunction((g) => window.__takt.jetzt() >= g, ziel_t, { timeout: 60000 });
+      await page.screenshot({ path: path.join(ziel, `${name}-${w}-b.png`) });
+      await ctx.close();
+    }
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
-  if (modus === 'einstimmen') await einstimmenFotos(browser); else if (modus === 'ansage') await ansageFotos(browser); else if (modus === 'toene2') await toene2Fotos(browser); else if (modus === 'drehorgel') await drehorgelFotos(browser); else await toeneFotos(browser);
+  if (modus === 'profi') await profiFotos(browser); else if (modus === 'einstimmen') await einstimmenFotos(browser); else if (modus === 'ansage') await ansageFotos(browser); else if (modus === 'toene2') await toene2Fotos(browser); else if (modus === 'drehorgel') await drehorgelFotos(browser); else await toeneFotos(browser);
   await browser.close(); clearTimeout(WACHE);
 })().catch((e) => { console.error(e); process.exit(1); });
