@@ -954,21 +954,84 @@ test('B16: Räume je Akt: jeder Raum gehört zu genau einem Akt',()=>{
 });
 
 /* ---- Takte und Zählweisen (18.12.2026, Entscheidung des Auftraggebers: In einem Lehrmittel keine falschen Takte) ---- */
-test('Katalog: Die Notenwerte füllen ganze Takte der Taktart des Katalogs; nur bekannte Haltebögen und der Auftakt der Spanischen Melodie laufen über einen Taktstrich',()=>{
-  const UEBER={chinesisch:[5],arabisch:[13],spanisch:[0],schneeflocken:[9,18,27]}; // Notenindex: Halbe über den Taktstrich (Haltebogen, gekürzt) oder Auftakt (Pause dem ersten Ton zugeschlagen)
+/* Taktarten, Zahl der Takte und Länge je Melodie (K43): echte Taktart der Partitur; zwei lange Fassungen derselben Takte, erzeugt von docs/medien-quellen/notenschrift/aus_musicxml.py --katalog */
+const ECHT={marsch:'4/4',walzer:'3/4',zuckerfee:'2/4',ouverture:'2/4',trepak:'2/4',chinesisch:'4/4',arabisch:'3/8',spanisch:'3/4',schneeflocken:'3/4',rohrfloeten:'2/4'};
+const achtelJeTakt=m=>{const[a,b]=m.takt.split('/').map(Number);return a*8/b};
+const gleichZahl=(a,b)=>Math.abs(a-b)<1e-6;
+test('Katalog: Die Notenwerte füllen ganze Takte der Taktart des Katalogs, in der vereinfachten Fassung wie im Original; keine Note läuft über einen Taktstrich; beide Fassungen decken dieselben Takte',()=>{
   for(const[id,m]of Object.entries(KATALOG.melodien)){
-    const[a,b]=m.takt.split('/').map(Number),takt=a*8/b; // Einheit der Notenwerte im Katalog: Achtel
-    let pos=0;const ueber=[];
-    m.noten.forEach(([,d],i)=>{if(pos%takt+d>takt+1e-9)ueber.push(i);pos+=d});
-    assert.equal(pos%takt,0,id+': '+pos+' Achtel sind keine ganzen Takte zu '+m.takt);
-    assert.deepEqual(ueber,UEBER[id]||[],id+': Noten über den Taktstrich');
+    const takt=achtelJeTakt(m),summen=[];
+    for(const[name,noten]of[['noten',m.noten],['profi',m.profi.noten]]){
+      let pos=0;const ueber=[];
+      noten.forEach(([,d],i)=>{if((gleichZahl(pos%takt,takt)?0:pos%takt)+d>takt+1e-6)ueber.push(i);pos+=d});
+      assert.ok(gleichZahl(pos/takt,Math.round(pos/takt)),id+'.'+name+': '+pos+' Achtel sind keine ganzen Takte zu '+m.takt);
+      assert.deepEqual(ueber,[],id+'.'+name+': Noten über den Taktstrich');summen.push(pos)}
+    assert.ok(gleichZahl(summen[0],summen[1]),id+': noten und profi.noten haben verschiedene Längen');
+    assert.equal(m.takte[1]-m.takte[0]+1,Math.round(summen[0]/takt),id+': takte nennt die Zahl der Takte');
   }
 });
+test('Katalog: Die vereinfachte Fassung hat nur Achtel und länger (auch punktiert), das Original darf Sechzehntel, Triolen und punktierte Werte; Pausen heißen r',()=>{
+  const EINFACH=[1,1.5,2,3,4,6,8],PROFI=[.25,.5,.75,1,1.5,2,3,4,6,8,1/3,2/3,4/3];
+  for(const[id,m]of Object.entries(KATALOG.melodien)){
+    for(const n of m.noten)assert.ok(EINFACH.some(d=>gleichZahl(d,n[1])),id+': vereinfacht mit Dauer '+n[1]);
+    for(const n of m.profi.noten)assert.ok(PROFI.some(d=>gleichZahl(d,n[1])),id+': Original mit Dauer '+n[1]);
+    for(const n of[...m.noten,...m.profi.noten]){assert.ok(n[0]==='r'||/^[a-g][#b]?\d$/.test(n[0]),id+': Ton '+n[0]);if(n[2]!==undefined)assert.match(n[2],/^[bs]{1,2}$/,id+': Zeichen')}
+  }
+  assert.ok(Object.values(KATALOG.melodien).some(m=>m.profi.noten.some(n=>gleichZahl(n[1],.5))),'das Original hat Sechzehntel');
+  assert.ok(Object.values(KATALOG.melodien).some(m=>m.profi.noten.some(n=>gleichZahl(n[1],2/3))),'das Original hat Triolen');
+  assert.ok(Object.values(KATALOG.melodien).some(m=>m.profi.noten.some(n=>gleichZahl(n[1],.75)||gleichZahl(n[1],1.5))),'das Original hat punktierte Werte');
+});
+test('Katalog: Jeder Ton der vereinfachten Fassung steht im Original an derselben Stelle im Takt (dieselbe Zählzeit, dieselbe Tonhöhe); nichts ist erfunden',()=>{
+  const toene=noten=>{let p=0;const l=[];for(const n of noten){if(n[0]!=='r')l.push([Math.round(p*1e6)/1e6,n[0]]);p+=n[1]}return l};
+  for(const[id,m]of Object.entries(KATALOG.melodien)){
+    const orig=new Set(toene(m.profi.noten).map(x=>x.join('@')));
+    for(const x of toene(m.noten))assert.ok(orig.has(x.join('@')),id+': Ton '+x[1]+' bei '+x[0]+' Achteln steht nicht in der Partitur');
+    assert.ok(toene(m.noten).length>=toene(m.profi.noten).length/2,id+': die vereinfachte Fassung behält mehr als die Hälfte der Töne');
+  }
+});
+test('Katalog: Form der langen Fassungen: takte, anfang (zwei bis vier Takte, höchstens die Zahl der Takte), tonart, höchstens 16 Takte, die Takte liegen in jeder Aufnahme des Stücks (Taktzeiten in zeiten.json)',()=>{
+  const Z=JSON.parse(fs.readFileSync(path.join(__dirname,'../audio/stuecke/zeiten.json'),'utf8')).dateien;
+  for(const[id,m]of Object.entries(KATALOG.melodien)){
+    const n=m.takte[1]-m.takte[0]+1;
+    assert.ok(n>=8&&n<=16,id+': '+n+' Takte');assert.ok(Number.isInteger(m.anfang)&&m.anfang>=2&&m.anfang<=Math.min(4,n),id+': anfang '+m.anfang);assert.ok(Number.isInteger(m.tonart),id+': tonart');
+    for(const[f,pfad]of Object.entries(m.klang||{})){const e=Z[pfad.slice('audio/stuecke/'.length)];assert.ok(e,pfad+': Eintrag in zeiten.json');
+      assert.ok(e.erster_takt<=m.takte[0]&&m.takte[1]<=e.letzter_takt,id+'.'+f+': Takte '+m.takte+' liegen nicht in '+e.erster_takt+' bis '+e.letzter_takt);
+      for(const b of[m.takte[0],m.takte[1]])assert.ok(e.takte.some(t=>t[0]===b),id+'.'+f+': Taktzeit von Takt '+b)}
+  }
+});
+/* ausserUmfang: gesetzt genau dort, wo ein Ton außerhalb des Umfangs eines Melodieinstruments liegt (nie mehr als eine Oktave daneben) */
+test('Katalog: ausserUmfang steht genau bei den Melodien, deren Töne außerhalb des Umfangs eines Melodieinstruments liegen, und sonst nirgends',()=>{
+  const mid=t=>{const m=t.match(/^([a-g])(#|b)?(\d)$/);return 12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)};
+  const soll=[];
+  for(const[id,m]of Object.entries(KATALOG.melodien)){
+    const h=[...m.noten,...m.profi.noten].filter(n=>n[0]!=='r').map(n=>mid(n[0]));
+    const aus=Object.values(KATALOG.instrumente).filter(i=>i.art==='melodie').some(i=>h.some(x=>{const y=x+12*i.lage;return y<mid(i.umfang[0])||y>mid(i.umfang[1])}));
+    if(aus)soll.push(id);
+    assert.equal(m.ausserUmfang===true,aus,id+': ausserUmfang');
+  }
+  assert.deepEqual(soll.sort(),['chinesisch','rohrfloeten','walzer'],'Töne der Partitur außerhalb der Umfänge (jeweils höchstens eine Oktave daneben, geprüft von pruefeKatalog)');
+});
+test('Katalog: Die Notenblätter teilen die langen Fassungen in ganze Takte, die Zahl der Stücke je Blatt bleibt (2, 3, 3, 3, 3, 3, 2, 2); die Taktangabe im Satz des ersten Stücks ist die echte',()=>{
+  assert.deepEqual(KOMBI.filter(k=>Array.isArray(k.stuecke)).map(k=>k.stuecke.length),[2,3,3,3,3,3,2,2]);
+  const ZAEHLER={2:'Zwei',3:'Drei',4:'Vier'},NENNER={2:'einer Zwei',4:'einer Vier',8:'einer Acht'};
+  for(const k of KOMBI.filter(k=>Array.isArray(k.stuecke))){
+    const m=KATALOG.melodien[k.melodie],[a,b]=m.takt.split('/').map(Number),erstes=k.stuecke[0].gegenstand;
+    assert.equal(k.stuecke.at(-1).takte[1],m.takte[1]-m.takte[0]+1,k.id+': die Stücke reichen bis zum letzten Takt');
+    const satz=GEGENSTAENDE[erstes].ansehen.join(' ');
+    assert.ok(satz.includes(ZAEHLER[a]+' über '+NENNER[b]),k.id+' ('+m.takt+'): '+satz);
+    for(const f of Object.values(ZAEHLER))if(f!==ZAEHLER[a])assert.ok(!satz.includes(f+' über'),k.id+': falsche Taktangabe im Satz');
+  }
+});
+test('Katalog: raeume/katalog.js passt zum Skript docs/medien-quellen/notenschrift/aus_musicxml.py --katalog (nur mit der Quelle der Klangwerkstatt und python3)',(t)=>{
+  const q='/Users/oliver-marcuseder/craft-out/klangwerkstatt/klang/noten';
+  if(!fs.existsSync(q))return t.skip('Quelle der Klangwerkstatt nicht da');
+  const r=require('node:child_process').spawnSync('python3',['-I',path.join(__dirname,'..','docs/medien-quellen/notenschrift/aus_musicxml.py'),'--katalog','--pruefen'],{encoding:'utf8'});
+  if(r.error)return t.skip('python3 nicht da');
+  assert.equal(r.status,0,r.stdout+r.stderr);
+});
 /* Die echten Taktarten nach der Partitur (eigene Abschrift nach der Erstausgabe Jurgenson 1892, MusicXML der Klangwerkstatt klang/noten/<stück>-melodie.musicxml, <time>; zweite Quelle:
-   die Taktangaben der Notentexte klang/stuecke/<stück>.json). Fünf Stücke stehen im Katalog mit doppelten Notenwerten und halbem Nenner: erwarteter Fehlschlag, bis die Notation umgestellt
-   ist (Plan: docs/arbeit/kern.md, Abschnitt „Takte“, und fakten/takte.md der Sitzung). */
-test('Katalog: Die Taktart jeder Melodie ist die der Partitur',{todo:'Notation im Katalog doppelt notiert (zuckerfee, trepak, chinesisch, rohrfloeten, arabisch, schneeflocken); Plan in docs/arbeit/kern.md'},()=>{
-  const ECHT={marsch:'4/4',walzer:'3/4',zuckerfee:'2/4',ouverture:'2/4',trepak:'2/4',chinesisch:'4/4',arabisch:'3/8',spanisch:'3/4',schneeflocken:'3/4',rohrfloeten:'2/4'};
+   die Taktangaben der Notentexte klang/stuecke/<stück>.json). Seit K43 (18.12.2026) stehen alle Stücke im Katalog in der Taktart und mit den Notenwerten der Partitur. */
+test('Katalog: Die Taktart jeder Melodie ist die der Partitur',()=>{
   assert.deepEqual(Object.keys(ECHT).sort(),Object.keys(KATALOG.melodien).sort(),'jede Melodie hat einen Eintrag');
   const falsch=Object.entries(KATALOG.melodien).filter(([id,m])=>m.takt!==ECHT[id]).map(([id,m])=>id+': '+m.takt+' statt '+ECHT[id]);
   assert.deepEqual(falsch,[]);

@@ -40,14 +40,14 @@ test('Auftakt: Beim ersten Betreten des Orchestergrabens löst der Dirigent aus 
   assert.equal(WELT.raumBild(z,RAEUME,'orchestergraben'),'img/szenen/orchestergraben-probe.jpg');
   assert.equal(WELT.sichtbar(z,ort('orchestergraben','floeten')),false,'die Flötenprobe von Akt 2 weicht dem ganzen Orchester');
 });
-test('Blatt 7 (Trepak): Koffer, Sitzplan, Wer spielt da (Graben) und die Trepak-Probe (Ballettsaal); zwei Stücke, weil der Trepak im Katalog nur zwei Takte hat',()=>{
+test('Blatt 7 (Trepak): Koffer, Sitzplan, Wer spielt da (Graben) und die Trepak-Probe (Ballettsaal); zwei Stücke (Hälften zu je acht Takten)',()=>{
   const k=ort('orchestergraben','koffer'),s=ort('orchestergraben','sitzplan'),w=ort('orchestergraben','solisten'),t=ort('ballettsaal','trepak_probe');
   assert.deepEqual(k.braucht,['gelernt:familien']);assert.equal(k.flagge,'familien_sortiert');assert.equal(k.raetsel.zuordnen,'familien');assert.equal(k.raetsel.paare.length,4);
   assert.deepEqual(s.braucht,['familien_sortiert','gelernt:sitzordnung']);assert.equal(s.flagge,'sitzplan_gelegt');assert.deepEqual(s.raetsel.paare.map(p=>p.passt),['vorn','zweite','dritte','hinten']);
   assert.deepEqual(w.braucht,['sitzplan_gelegt']);assert.equal(w.gibt,'blatt7_a');assert.deepEqual(w.raetsel.paare.map(p=>p.vorspiel.instrument),['floete','kontrabass','harfe','glockenspiel']);
   assert.deepEqual(t.braucht,['kennt:trepak']);assert.equal(t.gibt,'blatt7_b');assert.deepEqual(t.raetsel.klaenge,[{melodie:'trepak',fassung:'klavier'}]);assert.match(t.raetsel.a[0],/Zwei/);
-  const b=KOMBI.find(x=>x.id==='b7');assert.equal(b.melodie,'trepak');assert.deepEqual(b.stuecke.map(x=>x.takte),[[1,1],[2,2]]);assert.equal(b.ergibt,'notenblatt7');
-  assert.equal(KATALOG.melodien.trepak.noten.reduce((a,n)=>a+n[1],0)/8,2,'zwei Takte');
+  const b=KOMBI.find(x=>x.id==='b7');assert.equal(b.melodie,'trepak');assert.deepEqual(b.stuecke.map(x=>x.takte),[[1,8],[9,16]]);assert.equal(b.ergibt,'notenblatt7');
+  assert.equal(KATALOG.melodien.trepak.noten.reduce((a,n)=>a+n[1],0)/4,16,'16 Takte zu vier Achteln');
   const p=ort('arbeitszimmer','notenpult7');assert.equal(p.akt,4);assert.equal(p.raetsel.benennen,'trepak');assert.equal(p.blatt,'b7');assert.deepEqual(p.leitet,{wenn:['blatt7_ganz'],nicht:['tsch_blatt7'],ort:'tsch',knoten:'gefunden7'});
   assert.ok(WELT.sichtbar({flaggen:{blatt1_benannt:true,blatt2_benannt:true,blatt3_benannt:true,blatt4_benannt:true,blatt5_benannt:true,blatt6_benannt:true,auftrag3:true,akt3_ende:true}},p,'arbeitszimmer'));
   assert.ok(ort('arbeitszimmer','tsch').knoten.gefunden7&&KATALOG.wissen.blatt7&&KATALOG.wissen.sitzordnung);
@@ -60,7 +60,7 @@ test('Blatt 8 (Zuckerfee): Warja am Klavier und Tschaikowski an der Celesta; zwe
   assert.equal(a.gibt,'blatt8_a');assert.deepEqual(a.zeige,{wenn:['blatt7_benannt']});assert.deepEqual(a.braucht,['kennt:zuckerfee']);assert.deepEqual(a.raetsel.klaenge,[{melodie:'zuckerfee',fassung:'klavier'}]);
   assert.equal(c.gibt,'blatt8_b');assert.deepEqual(c.braucht,['celesta_darf']);assert.deepEqual(c.raetsel.paare.map(q=>q.vorspiel.instrument).sort(),['celesta','harfe','klavier']);
   const t=ort('probebuehne','tsch_buehne');assert.ok(t.knoten.celesta.optionen.length&&t.knoten.vergleich.optionen.some(x=>x.setzt&&x.setzt.includes('celesta_darf')));assert.deepEqual(t.knoten.celesta.vorspiel,{instrument:'celesta',melodie:'zuckerfee'});
-  const b=KOMBI.find(x=>x.id==='b8');assert.equal(b.melodie,'zuckerfee');assert.deepEqual(b.stuecke.map(x=>x.takte),[[1,1],[2,2]]);assert.equal(KATALOG.melodien.zuckerfee.noten.reduce((s,n)=>s+n[1],0)/8,2,'zwei Takte');
+  const b=KOMBI.find(x=>x.id==='b8');assert.equal(b.melodie,'zuckerfee');assert.deepEqual(b.stuecke.map(x=>x.takte),[[1,6],[7,12]]);assert.equal(KATALOG.melodien.zuckerfee.noten.reduce((s,n)=>s+n[1],0)/4,12,'zwölf Takte zu vier Achteln');
   assert.equal(p.raetsel.benennen,'zuckerfee');assert.equal(p.blatt,'b8');assert.ok(nieZugleichPulte('notenpult7','notenpult8')&&nieZugleichPulte('notenpult6','notenpult7')&&nieZugleichPulte('notenpult4','notenpult7'),'immer nur ein Notenpult');
   assert.deepEqual(KATALOG.melodien.zuckerfee.aehnlich,['walzer']);for(const m of Object.keys(p.raetsel.vergleich))assert.ok(KATALOG.melodien[m],m);
 });

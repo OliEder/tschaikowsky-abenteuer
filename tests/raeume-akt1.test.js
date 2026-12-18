@@ -174,14 +174,16 @@ test('Klangdateien der Klangwerkstatt liegen im Projekt',()=>{
 });
 
 /* ---- K20 Teil B: Gegenstände ansehen, Blatt 1 selbst zusammensetzen ---- */
-test('Blatt 1 besteht aus zwei Stücken: links die Hälfte aus dem Büro (Schlüssel, Taktangabe, Takte 1 und 2), rechts die vom Markt (Takt 3, Schlussstrich)',()=>{
+test('Blatt 1 besteht aus zwei Stücken: links die Hälfte aus dem Büro (Schlüssel, Taktangabe, Takte 1 bis 7), rechts die vom Markt (Takte 8 bis 16, Schlussstrich)',()=>{
   const k=KOMBI.find(x=>x.id==='b1');
   assert.ok(k);assert.equal(k.ergibt,'notenblatt');assert.equal(k.flagge,'blatt_ganz');assert.equal(k.melodie,'walzer');assert.equal(k.ohneAufwand,true);
-  assert.deepEqual(k.stuecke,[{gegenstand:'blatt_b',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt_a',takte:[3,3],schluss:true}]);
+  assert.deepEqual(k.stuecke,[{gegenstand:'blatt_b',takte:[1,7],schluessel:true,taktangabe:true},{gegenstand:'blatt_a',takte:[8,16],schluss:true}]);
   assert.equal(k.a,undefined);assert.equal(k.b,undefined);
   const z=WELT.neu(RAEUME,START),b=WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,'blatt_b').noten,a=WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,'blatt_a').noten;
-  assert.deepEqual(b.noten.map(n=>n[0]),['a4','d5','f#5','g5']);assert.deepEqual([b.schluessel,b.taktangabe,b.schluss,b.riss],[true,true,false,{links:false,rechts:true}]);
-  assert.deepEqual(a.noten.map(n=>n[0]),['f#5']);assert.deepEqual([a.schluessel,a.schluss,a.riss],[false,true,{links:true,rechts:false}]);
+  const ganz=KATALOG.melodien.walzer.noten;
+  assert.deepEqual(b.noten.map(n=>n[0]).slice(0,4),['a4','d5','f#5','g5']);assert.deepEqual(b.noten,ganz.slice(0,b.noten.length));assert.equal(b.noten.length+a.noten.length,ganz.length,'beide Hälften zusammen sind die ganze lange Fassung');
+  assert.deepEqual([b.schluessel,b.taktangabe,b.schluss,b.riss],[true,true,false,{links:false,rechts:true}]);
+  assert.deepEqual(a.noten,ganz.slice(b.noten.length));assert.deepEqual([a.schluessel,a.schluss,a.riss],[false,true,{links:true,rechts:false}]);
   for(let i=0;i<20;i++)assert.equal(WELT.lageRichtig(KOMBI,'b1',WELT.auslage(KOMBI,'b1',()=>(i*0.37)%1)),false);
   const z9=[0.9,0.1,0.1];let n=0;assert.equal(WELT.lageRichtig(KOMBI,'b1',WELT.auslage(KOMBI,'b1',()=>z9[n++%3])),false,'auch wenn der Zufall die Lösung würfelt');
 });
@@ -344,13 +346,13 @@ test('Der Marsch hat eine Drehorgel-Fassung, und die Drehorgel spielt sie',()=>{
 });
 
 /* ---- K24c: Blatt 2, der Marsch ---- */
-test('Katalog: der Marsch hat vier Takte (Takt 3 und 4 wiederholen 1 und 2), Blatt 2 hat drei Stücke mit Takten',()=>{
-  const n=KATALOG.melodien.marsch.noten;assert.equal(n.length,14);assert.deepEqual(n.slice(7),n.slice(0,7));
+test('Katalog: der Marsch hat 16 Takte (Takt 9 bis 12 wiederholen 1 bis 4), Blatt 2 hat drei Stücke mit Takten',()=>{
+  const n=KATALOG.melodien.marsch.noten,takt=i=>{let p=0;return n.filter(x=>{const b=Math.floor((p+1e-9)/8);p+=x[1];return b>=i[0]&&b<=i[1]})};assert.deepEqual(takt([8,11]),takt([0,3]));
   const k=KOMBI.find(x=>x.id==='b2');
-  assert.deepEqual(k.stuecke,[{gegenstand:'blatt2_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt2_b',takte:[2,3]},{gegenstand:'blatt2_c',takte:[4,4],schluss:true}]);
+  assert.deepEqual(k.stuecke,[{gegenstand:'blatt2_a',takte:[1,4],schluessel:true,taktangabe:true},{gegenstand:'blatt2_b',takte:[5,12]},{gegenstand:'blatt2_c',takte:[13,16],schluss:true}]);
   assert.equal(k.ergibt,'notenblatt2');assert.equal(k.flagge,'blatt2_ganz');assert.equal(k.melodie,'marsch');
   const z=WELT.neu(RAEUME,START),noten=id=>WELT.gegenstand(z,GEGENSTAENDE,KOMBI,KATALOG,id).noten.noten.map(x=>x[0]);
-  assert.deepEqual(noten('blatt2_a'),['d5','d5','e5','e5']);assert.deepEqual(noten('blatt2_b'),['f#5','d5','e5','d5','d5','e5','e5']);assert.deepEqual(noten('blatt2_c'),['f#5','d5','e5']);
+  assert.deepEqual(noten('blatt2_a').slice(0,5),['d5','r','d5','e5','r']);assert.equal(noten('blatt2_a').length+noten('blatt2_b').length+noten('blatt2_c').length,n.length);assert.equal(noten('blatt2_c').at(-1),'r','der Schluss ist eine Pause');
 });
 test('Auslöser: nach Blatt 1 beginnt Tschaikowskis Gespräch mit der Richtung für Blatt 2 (auch beim Betreten); vorher sind die Fundorte von Blatt 2 verborgen',()=>{
   const z=nachBlatt1();
