@@ -1,5 +1,5 @@
 {
- "version": "d8cba9c5ad9a",
+ "version": "5dd712b3edf4",
  "grund": [
   "index.html",
   "welt.css",
@@ -641,9 +641,11 @@
   "img/karten/l_rubinstein.webp",
   "img/karten/l_wotkinsk.webp",
   "img/portraet.jpg",
+  "img/spieler/junge-links.webp",
   "img/spieler/junge-portrait.webp",
   "img/spieler/junge-rueck.webp",
   "img/spieler/junge.webp",
+  "img/spieler/maedchen-links.webp",
   "img/spieler/maedchen-portrait.webp",
   "img/spieler/maedchen-rueck.webp",
   "img/spieler/maedchen.webp",
@@ -706,7 +708,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 44793439,
+  "grund": 45006563,
   "musik": 0
  }
 }

@@ -1003,16 +1003,57 @@ Die Rückenansicht zeigte zwei Zöpfe, Vorder- und Seitenansicht einen. Entschei
 
 ### Figurenblatt Mädchen (gilt für jedes neue Bild; festgelegt am 18.12.2026 nach Rückmeldung des Auftraggebers)
 
-- **Zopf:** ein einziger, schmaler geflochtener Zopf. Er setzt im Nacken an und fällt über ihre RECHTE Schulter (von vorn gesehen links im Bild, von hinten gesehen rechts im Bild), nicht in der Mitte des Rückens. Kleines rotes Haarband kurz vor der Spitze.
-- **Länge:** nie länger als der Schal, nur etwas kürzer: Die Spitze endet knapp über dem unteren Ende der Schalfransen.
+- **Zopf (berichtigt am 18.12.2026):** ein einziger, schmaler geflochtener Zopf. Er setzt im Nacken an und hängt gerade in der MITTE des Rückens herab, nicht über eine Schulter gelegt. Begründung des Auftraggebers: „Kein Zopf bleibt so seitlich, wenn man sich bewegt.“ Von der Seite (rechts wie links) sieht man ihn deshalb hinter dem Kopf am Rücken hängen; in der Bewegung darf er leicht mitschwingen, bleibt aber am Rücken. Kleines rotes Haarband kurz vor der Spitze. (Die frühere Festlegung „über ihre rechte Schulter“ ist damit ersetzt.)
+- **Länge:** nie länger als der Schal, nur etwas kürzer: Die Spitze endet sichtbar über dem unteren Ende der Schalfransen (etwa ein Zehntel der Schallänge darüber).
 - **Kleidung:** dunkelgrüner Mantel mit Riegel im Rücken, roter Schal (das lange Ende hängt hinten links im Bild), cremefarbene Strümpfe, dunkle Stiefel. Umhängetasche an ihrer LINKEN Hüfte, Riemen über die rechte Schulter.
 - **Hände:** Sie greift mit der rechten Hand.
-- **Bekannte Grenze:** Der Lauf nach links ist das Spiegelbild des Laufs nach rechts; dort sitzen Zopf und Tasche zwangsläufig auf der falschen Seite.
+- **Lauf nach links:** behoben am 18.12.2026 (Welle 23): eigene Ansicht von links, Tasche vorn an der linken Hüfte, Zopf am Rücken.
+- **Offene Abweichung:** Im Porträt und im Standbild von vorn (`maedchen-portrait.webp`, `maedchen.webp`, vom Auftraggeber freigegeben, unverändert) hängt der Zopf seitlich neben dem Hals nach vorn. Weil der Kopf dort gedreht ist, ist das mit einem Zopf, der am Rücken in der Mitte hängt, vereinbar, wenn man ihn als über die Schulter nach vorn gefallen liest; im Lauf nach vorn (`maedchen-lauf-vorn.webp`) ist er nicht zu sehen.
 - Vor dem Vorzeigen jedes neue Bild auf `docs/darsteller.html` gegen Porträt, Standbild von vorn und die Seitenansicht prüfen.
 
 **Dritter Nachtrag (18.12.2026), Rückenansicht nach dem Figurenblatt:** Standbild Artlist `01a288f3-b608-7779-9c02-1b3fabeae119` (zwei Fassungen, 180 Credits; Bild 0: Zopf seitlich) und daraus `01a288f4-92dc-7079-9aa7-b71db7041433` (90 Credits, Zopf gekürzt); SpriteCook-Asset `7a01b61c-93d8-470c-a4f9-e269064215f4`, Laufen `08c3ad13-da8d-4542-885f-ec20f28afc7f`, Ruhe `0ac55c01-b6ce-4716-83c1-1ed40bd04d9e` (je 20 Credits). Ersetzt `img/spieler/maedchen-rueck.webp`, `img/anim/spieler/maedchen-lauf-hinten.webp` (8 × 244×640) und `img/anim/spieler/maedchen-rueck-ruhe.webp` (8 × 384×640).
 
+**Vierter Nachtrag (18.12.2026), Zopf wieder in der Mitte (Anweisung des Auftraggebers):** siehe Welle 23. Die Fassung „Zopf seitlich“ ist ersetzt.
+
 Noch offen bei SpriteCook: Drehorgelspieler kurbelt, Plakatecke sauberer.
+
+## Standbilder und Läufe von links, Rückenansicht mit mittigem Zopf (Welle 23, 18.12.2026)
+
+Bisher war der Lauf nach links das Spiegelbild des Laufs nach rechts (Tasche und Zopf auf der falschen Seite). Jetzt gibt es je Figur ein Standbild von links und einen eigenen Lauf nach links, die Tasche ist vorn auf der uns zugewandten, linken Hüfte zu sehen. Zugleich änderte der Auftraggeber den Sitz des Zopfs (Mitte des Rückens, siehe Figurenblatt); daraufhin wurde auch die Rückenansicht des Mädchens erneuert. Freistellen und Vorlagen: `docs/medien-quellen/freistellen.py` (Magenta-Maß `min(R,B)−G`, Deckung `clip((110−m)/60,0,1)`, 300×500 mit Figur 496 hoch; SpriteCook-Vorlage doppelt so groß, auf mindestens 1:2 verbreitert, weil der Dienst schmalere Quellen ablehnt). Läufe: `docs/medien-quellen/laufstreifen.py`, neu mit `--breite N` und `--oben N`.
+
+**Artlist (Nano Banana 2, Bild-zu-Bild, Vorlage die gespiegelte Seitenansicht auf Magenta; Assets `3f47e2e9-7b45-4d74-b3a4-50808ffd5381` Mädchen, `52e7d473-e2fb-4e8d-b85d-dd3d9f434c54` Junge):**
+
+| Schritt | Erzeugung | Credits | Befund |
+|---|---|---|---|
+| Mädchen 1 | `01a288f8-5cb3-7c5b-86bc-51e2c278ed43` | 130 | Seite stimmt; Tasche etwa doppelt so groß, Band am Hinterkopf, Hand hält die Tasche: verworfen |
+| Junge 1 | `01a288f8-5cb2-77da-9b39-08eece0c9d2f` | 130 | Tasche zu groß, Hand hält sie: verworfen |
+| Mädchen 2 (Tasche kleiner, Band weg) | `01a288fa-39a9-742e-aaba-599520f752c6` | 130 | Haar nun lang und offen: verworfen |
+| Junge 2 (Tasche kleiner) | `01a288fa-39a9-7dd0-ba10-f34fe4311f80` | 130 | Tasche noch etwas zu groß |
+| Mädchen 3 (Haar zurückgenommen, Tasche kleiner) | `01a288fb-a61a-70e5-a486-d8359d18f706` | 130 | gut, aber ohne Zopf (Zopf-Regel inzwischen geändert) |
+| Junge 3 (Tasche 30 Prozent kleiner) | `01a288fb-a61e-7f5e-a345-8c33d3e8b8c6` | 130 | **übernommen** als `img/spieler/junge-links.webp` |
+| Mädchen 4 (Tasche kleiner) | `01a288fc-fe9a-773a-92bc-e775f025b1d2` | 130 | Tasche kaum kleiner |
+| Mädchen 5 (Zopf mittig am Rücken) | `01a288fd-7782-7358-b9d2-49e60c478dde` | 130 | Zopf zu lang (Spitze unter den Fransen) |
+| Mädchen 6 (Zopf um ein Drittel kürzer) | `01a288fe-3eb6-7300-be13-432eab99bb88` | 130 | **übernommen** als `img/spieler/maedchen-links.webp`; Zopfspitze etwa 15 Pixel (von 496) über dem Fransenende |
+| Rücken 1 (aus `01a28866-…`, Zopf kürzen) | `01a288fd-7786-7a38-92e2-3533cbd386df` | 90 | Zopf länger statt kürzer, verworfen |
+| Rücken 2 (Zopf 40 Prozent kürzer) | `01a288fe-3ec0-7dca-9f32-74c844c1d6c9` | 90 | **übernommen** als `img/spieler/maedchen-rueck.webp`; Spitze endet etwa 5 Prozent der Schallänge über dem Fransenende (verlangt war ein Zehntel; knapp) |
+
+Summe Artlist: 1 350 Credits (davon 260 im ersten Versuch vor der Weiterbearbeitung). Befund Tasche: Im Standbild von links ist sie noch rund ein Viertel höher als in den Rückenansichten (beim Mädchen etwa 15 Prozent der Figurhöhe gegenüber etwa 11 Prozent), weil man ihre Breitseite sieht; der Junge liegt knapp unter einem Fünftel Abweichung.
+
+**SpriteCook (je 20 Credits, `pixel:false`, 8 Bilder, Spritesheet, ohne Auftragsverbesserung):**
+
+| Datei | Quelle (Asset) | Animation, Asset | Maß, Befund |
+|---|---|---|---|
+| `img/anim/spieler/maedchen-lauf-links.webp` | `maedchen-seite-links.png` (`06ecbfc1-fd80-4bd0-b7c1-be8f2530674c`; ein erster Upload `583a1e6d-…` wurde als zu schmal abgelehnt, keine Credits) | `8146e60c-0a4b-4afb-af60-ecf8d376af07`, Asset `ea5f8b17-3b81-40c2-9b05-4353f5534306` | 8 × 296×640 (Inhalt 268 breit, durchsichtig ergänzt); Zopf bleibt am Rücken, Länge gleich; größte Fußspreizung 257 gegenüber 262 beim Lauf nach rechts (−2 Prozent); Figur etwa 630 statt 640 hoch |
+| `img/anim/spieler/junge-lauf-links.webp` | `junge-seite-links.png` (`140eb5c5-4e35-4b92-bd67-9be55408b0e2`) | `adcd2839-ca76-400f-a448-bd7c3e6d6c85`, Asset `52b9aed6-8d55-4dfc-895d-99026a5e90e9` | 8 × 272×640; Spreizung 236 gegenüber 248 (−5 Prozent); Figur etwa 626 hoch |
+| `img/anim/spieler/maedchen-lauf-hinten.webp` | `maedchen-rueck-vorlage.png` (`7f036682-4b82-4117-9bef-f186ab84d219`) | `f2250b87-53c7-41b4-93a3-787fbd4b881d`, Asset `be667c62-24e2-4662-83c6-d58cfaa5840e` | 8 × 244×640 (4 Pixel Rand abgeschnitten); Zopf in allen Bildern mittig, kürzer als der Schal, in einzelnen Bildern leicht nach links geschwungen |
+| `img/anim/spieler/maedchen-rueck-ruhe.webp` | dasselbe Asset | `0fdb1519-14d1-4d3d-8806-7e3f9c04d16e`, Asset `15e831a1-db10-48f4-9e92-09d4a53fd6d9` | 8 × 384×640, Figur 638 hoch, Füße unten, mittig; Zopf bleibt am Rücken |
+
+Verbrauch SpriteCook: 80 Credits (Guthaben danach 2 096). Zwei erste Aufträge mit zu schmaler Quelle (Seitenverhältnis über 1:2) wurden abgelehnt und kosteten nichts.
+
+### Junge, Figurenblatt (ergänzt am 18.12.2026)
+Blondes, zerzaustes Haar; dunkelgrüner Mantel mit Knöpfen und Aufschlägen, roter Schal mit Fransen, dunkle Hose, braune Stiefel. Umhängetasche an der LINKEN Hüfte (Riemen über die rechte Schulter), von links gesehen vorn; die rechte Hand hängt frei neben der Tasche, in den Bildern von vorn und von der Seite greift sie die Tasche nicht. Standbild von links: `img/spieler/junge-links.webp`, Lauf `img/anim/spieler/junge-lauf-links.webp`.
+
+Ungeprüft: Anzeige im Spiel (Ausrichtung der Füße gegenüber der Fußlinie des Laufs nach rechts), und ob der Auftraggeber die Tasche von links noch etwas kleiner will.
 
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
