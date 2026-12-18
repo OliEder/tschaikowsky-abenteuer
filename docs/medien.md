@@ -1158,5 +1158,15 @@ Alle drei Streifen sind auf denselben Kasten zugeschnitten (590×400, Vereinigun
 **Kosten dieses Folgeauftrags:** Artlist 1 060 Credits: Standbild Paar 130, Standbild Hand am Griff 130 (Bilder zusammen 260 von 400), Video 800 (vor dem Kurswechsel gestartet, nur Vergleich). SpriteCook 60 Credits (dreht 20, los 20, verworfenes Greifen 20; Rest 1 636). Ersetzt wären durch das Neue `img/anim/fig/grischa-kurbeln.webp` und `img/szenen/markt-ohne-spieler.jpg` (liegen noch).
 **Probe:** `docs/medien-quellen/medienpaket/grischa-probe.html` (Port der Integration 8100, Pfad `/docs/medien-quellen/medienpaket/grischa-probe.html`): Marktbild ohne Orgel, darauf das Paar; Knöpfe „steht“ und „greift zu → dreht → lässt los“, Regler für Sekunden je Umdrehung (0,3 bis 4), Umdrehungen, und ein Regler Kurbelwinkel (ein Bild je Winkel). Ungeprüft: Gleichlauf mit dem Takt im Spiel.
 
+## Notenschrift im Notenbild (Bravura, 18.12.2026)
+
+Das Notenbild des Spiels (`ansicht/notenbild.js`: Notizbuch, Notenpult, Tasche, Rätsel „Welches Stück passt?“, Zusammensetzen) ist mit der freien Notenschrift **Bravura** gesetzt (Steinberg Media Technologies GmbH, Version 1.482, SMuFL 1.2, **SIL Open Font License 1.1**, https://github.com/steinbergmedia/bravura, Commit `37b194378b710cc40e406ab6c4b07608bb9548ae`). Die Schrift wird nicht geladen und nicht mitgeliefert: Die Umrisse von 33 Zeichen (Violinschlüssel, Notenköpfe, Fähnchen, Vorzeichen, Pausen, Punkt, Staccatopunkt, Triolenziffer, Ziffern der Taktangabe) stehen als SVG-Pfade im Quelltext (20 349 Bytes), erzeugt von `docs/medien-quellen/notenschrift/glyphen.py` (wiederholbar, prüft die Prüfsumme der Schrift und die Umrisskästen gegen die Metadaten). Lizenztext (`OFL.txt`), Urhebervermerk (`LICENSE.txt`), Änderungsverlauf der Schrift (`FONTLOG.txt`), Version, Adresse, Datum und die Bedingungen der OFL stehen in `docs/medien-quellen/notenschrift/HERKUNFT.md`. Zeile für `CREDITS` (Integration trägt sie in `data.js` ein):
+
+```js
+["Notenschrift im Notenbild (Bravura, Umrisse eingebettet)","Steinberg Media Technologies GmbH, Bravura 1.482 (SMuFL)","SIL Open Font License 1.1","https://github.com/steinbergmedia/bravura"]
+```
+
+**Noten der längeren Blätter** (`werkstatt/puzzle/noten.js`, nur Werkstatt): gelesen von `docs/medien-quellen/notenschrift/aus_musicxml.py` aus den MusicXML-Dateien der Klangwerkstatt (Melodiestimme; Herkunft der Noten wie im Abschnitt „Musikstücke aus der Klangwerkstatt“: eigene Abschrift nach der Erstausgabe Jurgenson 1892, gemeinfrei). Es kommt nichts Neues hinzu.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.

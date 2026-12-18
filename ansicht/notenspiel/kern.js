@@ -2,7 +2,8 @@
 /* Notenspiel, Kern (Werkstatt und Spiel teilen ihn): Uhr (AudioContext), Töne, Zeichnen auf eine eigene Zeichenfläche, eine Runde führen, Eingaben (Knöpfe, Tastatur).
    Er kennt keine Seite: Der Aufrufer übergibt einen Behälter und Rückrufe. Menü, Einstellungen, Ergebnis und Erklärung gehören dem Aufrufer
    (Werkstatt: werkstatt/takt/takt.js; Spiel: ansicht/raetsel/mittippen.js). Die reinen Funktionen stehen in rein.js (Objekt Takt) und müssen davor geladen sein.
-   Es wird kein HTML aus Daten gebaut: Knoten entstehen mit createElement, gemalt wird auf eine Zeichenfläche.
+   Es wird kein HTML aus Daten gebaut: Knoten entstehen mit createElement, gemalt wird auf eine Zeichenfläche. Die Zeichen der Noten (Schlüssel, Köpfe, Fähnchen, Vorzeichen, Pausen, Ziffern) kommen aus NOTENSCHRIFT
+   (ansicht/notenbild.js, muss davor geladen sein).
 
    Notenspiel.erzeuge(o) liefert den Kern für einen Behälter. o:
      host         Element; der Kern baut hinein: Kopf (Applaus, Punkte, Serie, Stopp), Zeichenfläche, Knöpfe des Instruments
@@ -21,7 +22,7 @@
    Auf oberster Ebene steht nur der Name Notenspiel. Beim Laden: nichts; nur Deklarationen. */
 (function(wurzel){
 const T=wurzel.Takt;
-const{INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,balkenSpanne,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
+const{balkenGruppen,INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,balkenSpanne,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
   wertungDurchgang,durchgangAnhaengen,schnellerWerden,stufeSchneller,entscheidungsZeit,bestAktualisieren,bestKey,tempoName,leerlauf,wortFuer,ansageEinreihen,ansageJetzt,knopfLage,abgangArt,BALKEN_FARBEN,balkenRest,balkenDeckkraft,
   BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument,melodisch,hatTonhoehen,tonKnoepfe,ausschnittFuenf,stufeAnzeige,stufeWahl,tonhoehenWort,tonStufe,vorzeichenFuer,tonMidi,tonName,
   EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,einstimmWort,tonSprech,schlagwerk,PIP,KURBEL_POS,KURBEL_WORT,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelDruckArt,kurbelGrenzen,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige}=T;
@@ -393,10 +394,22 @@ function rueckmeldung(e){
 /* ---------- Zeichnen ---------- */
 const cv=()=>$('bahn');let L=null;
 function groesse(){const c=cv(),r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(10,Math.round(r.width*d));c.height=Math.max(10,Math.round(r.height*d));return{w:r.width,h:r.height,d}}
-const SCHLUESSEL_PFAD='M0.15 0.05C0.15 -0.35 -0.45 -0.35 -0.45 0.15C-0.45 0.75 0.75 0.85 0.8 0.05C0.85 -0.85 -0.1 -1.2 -0.5 -1.7C-0.95 -2.25 -0.55 -3.0 0.05 -3.4C0.35 -3.1 0.25 -2.4 -0.15 -1.9L0.15 1.1C0.2 1.45 -0.15 1.55 -0.35 1.3';
-const KREUZ_PFAD='M-0.8 -2.8V3.2M0.8 -3.2V2.8M-1.8 -0.4L1.8 -1.4M-1.8 1.4L1.8 0.4';
-const BE_PFAD='M-1 -4.4V1.2C0.6 0.4 1.5 -0.6 0.9 -1.3C0.3 -1.9 -0.4 -1.5 -1 -0.8';
-const AUF_PFAD='M-0.9 -3.4V1.2L0.9 0.6M0.9 -1.2V3.4L-0.9 3.8M-0.9 -1.2L0.9 -1.8';
+/* Notenschrift: Die Umrisse (Schlüssel, Köpfe, Fähnchen, Vorzeichen, Pausen, Ziffern) kommen aus derselben Quelle wie das Notenbild des Spiels (NOTENSCHRIFT in ansicht/notenbild.js,
+   Bravura, SIL Open Font License 1.1) und müssen davor geladen sein. Je Zeichen einmal als Path2D, dann nur noch füllen. Maße der Schrift: 250 Einheiten = ein Linienabstand A. */
+const GLYPHE={};
+function glyphe(name){let g=GLYPHE[name];if(!g){const q=NOTENSCHRIFT.glyphen[name];g=GLYPHE[name]={p:new Path2D(q.d),w:q.w,a:q.a}}return g}
+/* Zeichen mit dem Ursprung (px,py) der Schrift, Größe sk mal Linienabstand; Breite in Pixeln liefert glyphe(name).w*sk*A */
+function zeichen(x,name,px,py,sk,farbe){const g=glyphe(name),k=L.A*sk/NOTENSCHRIFT.einheit;x.save();x.translate(px,py);x.scale(k,-k);x.fillStyle=farbe||INK;x.fill(g.p);x.restore()}
+const KOPF_NAME={voll:'noteheadBlack',offen:'noteheadHalf',ganz:'noteheadWhole'};
+const KOPF_SK=1.3,GANZ_SK=1.1,VZ_NAME={'#':'accidentalSharp','b':'accidentalFlat'},VZ_SK=.8,SCHL_SK=.92,ZEIT_SK=.75;
+/* Schlüssel, Tonart (Kreuze) und, wenn nicht Schlagzeug, die Taktangabe am Zeilenanfang */
+function zeilenKopf(x,A,perk,cy,y,kr,takt){
+  if(!perk){zeichen(x,'gClef',8,y(2),SCHL_SK);
+    for(let k=0;k<kr;k++){const b=KREUZ_REIHE[k];zeichen(x,'accidentalSharp',8+A*2.75+k*A*1.0,y(KREUZ_STUFE[b]),.9)}}
+  else{x.fillStyle=INK;x.fillRect(8+A*.6,cy-A,A*.35,A*2);x.fillRect(8+A*1.3,cy-A,A*.35,A*2)}
+  if(!takt)return;
+  const tkx=L.links-A*.9,tk=String(takt).split('/');
+  tk.forEach((z,i)=>{let w=0;for(const c of z)w+=glyphe('timeSig'+c).w*A*ZEIT_SK;let ox=tkx-w/2;const yy=i?(perk?cy+A*.95:y(2)):(perk?cy-A*.95:y(6));for(const c of z){zeichen(x,'timeSig'+c,ox,yy,ZEIT_SK);ox+=glyphe('timeSig'+c).w*A*ZEIT_SK}})}
 const INK='#2b2118';
 /* Lage der Bahn: A = Abstand zweier Linien in Pixeln, cy = mittlere Linie, xk = Spiellinie, pps = Pixel je Sekunde */
 function lage(w,h){
@@ -406,22 +419,39 @@ function lage(w,h){
   const links=8+A*2.7+kr*A*1.0+uhr,clip=links-A*.3,xk=links+A*4.2;
   const pps=Math.max(1.8*kopfB/S.R.dtMin,(w-xk)/6.2);
   return{A,cy,perk,xk,clip,pps,links,kopfB,y:s=>cy+2*A-s*A/2,kr}}
-function pfad(x,d,tx,ty,sk,lw,farbe){x.save();x.translate(tx,ty);x.scale(sk,sk);x.lineWidth=lw/sk;x.strokeStyle=farbe||INK;x.lineCap='round';x.lineJoin='round';x.stroke(new Path2D(d));x.restore()}
-/* eine Note zeichnen: form aus notenForm(), dir 'auf'|'ab', o {scale,fill,alpha,stufe,vz,stiel(Länge)} */
+/* eine Note zeichnen: form aus notenForm(), dir 'auf'|'ab', o {scale,fill,alpha,stufe,vz,stiel(Länge)}. Köpfe und Fähnchen der Schrift sind um KOPF_SK größer als im Notenbild (am Telefon gut zu sehen),
+   Mitte und Breite des Kopfs bleiben die der früheren Ellipse (der Zielkreis passt weiter); Hälse und Fähnchen sitzen an den Ankerpunkten der Schrift. */
+function halsLage(px,py,dir,form,sc){
+  const A=L.A,sk=(form.kopf==='ganz'?GANZ_SK:KOPF_SK)*sc,hw=glyphe(KOPF_NAME[form.kopf]).w*sk*A/2,lw=A*.17,an=glyphe(form.kopf==='ganz'?'noteheadHalf':KOPF_NAME[form.kopf]).a;
+  return dir==='auf'?{sx:px+an.stemUpSE[0]*sk*A-hw-lw/2,sy:py-an.stemUpSE[1]*sk*A}:{sx:px-hw+an.stemDownNW[0]*sk*A+lw/2,sy:py-an.stemDownNW[1]*sk*A}}
+/* Lage eines Balkens: gemeinsame Halsrichtung nach dem fernsten Kopf, Neigung nach dem Verlauf der Köpfe (höchstens 0,25), Hälse mindestens 3,5 A bis zur Außenkante,
+   Dicke 0,5 A (wie im Notenbild). pts: [{px,py,sx,sy}] */
+function balkenLage(pts,stufen,y4){
+  const A=L.A,fern=stufen.reduce((m,s,k)=>Math.abs(s-4)>Math.abs(stufen[m]-4)?k:m,0),dir=stufen[fern]>=4?'ab':'auf',f=pts[0],l=pts[pts.length-1];
+  const m=l.sx>f.sx?Math.max(-.25,Math.min(.25,.5*(l.py-f.py)/(l.sx-f.sx))):0;
+  let y0=dir==='auf'?Infinity:-Infinity;
+  for(const p of pts){const dx=m*(p.sx-f.sx),c=dir==='auf'?Math.min(p.sy-A*3.5,y4)-dx:Math.max(p.sy+A*3.5,y4)-dx;y0=dir==='auf'?Math.min(y0,c):Math.max(y0,c)}
+  return{dir,aussen:xx=>y0+m*(xx-f.sx),xf:f.sx,xl:l.sx,dirB:dir==='auf'?1:-1,dicke:A*.5}}
+function balkenZeichnenNote(x,B,alpha){
+  const lw=L.A*.17,xa=B.xf-lw/2,xb=B.xl+lw/2,ya=B.aussen(xa),yb=B.aussen(xb);
+  x.save();x.globalAlpha=alpha;x.fillStyle=INK;x.beginPath();x.moveTo(xa,ya);x.lineTo(xb,yb);x.lineTo(xb,yb+B.dirB*B.dicke);x.lineTo(xa,ya+B.dirB*B.dicke);x.closePath();x.fill();x.restore()}
 function note(x,px,py,form,dir,o){
-  const A=L.A,sc=o.scale||1,rx=A*.82*sc,ry=A*.58*sc,lw=A*.17;
+  const A=L.A,sc=o.scale||1,rx=A*.82*sc,lw=A*.17,sk=(form.kopf==='ganz'?GANZ_SK:KOPF_SK)*sc;
   x.save();x.globalAlpha=o.alpha===undefined?1:o.alpha;
   if(o.stufe!==undefined){x.strokeStyle=INK;x.lineWidth=A*.12;
     for(let s=-2;s>=o.stufe;s-=2){x.beginPath();x.moveTo(px-rx*1.6,L.y(s));x.lineTo(px+rx*1.6,L.y(s));x.stroke()}
     for(let s=10;s<=o.stufe;s+=2){x.beginPath();x.moveTo(px-rx*1.6,L.y(s));x.lineTo(px+rx*1.6,L.y(s));x.stroke()}}
-  if(o.vz){const d=o.vz==='#'?KREUZ_PFAD:o.vz==='b'?BE_PFAD:AUF_PFAD;pfad(x,d,px-rx-A*1.1,py,A/3.2,A*.13)}
-  const sx=dir==='auf'?px+rx*.92:px-rx*.92,len=o.stiel||A*3.5;
-  if(form.stiel){x.beginPath();x.moveTo(sx,py);x.lineTo(sx,dir==='auf'?py-len:py+len);x.lineWidth=lw;x.strokeStyle=INK;x.stroke()}
-  if(form.fahne){const ye=dir==='auf'?py-len:py+len,f=dir==='auf'?1:-1;x.beginPath();x.moveTo(sx,ye);x.bezierCurveTo(sx+A*.3,ye+f*A*.9,sx+A*1.5,ye+f*A*1.2,sx+A*1.0,ye+f*A*2.4);x.lineWidth=lw*1.25;x.strokeStyle=INK;x.stroke()}
-  x.save();x.translate(px,py);if(form.kopf!=='ganz')x.rotate(-.35);
-  x.beginPath();x.ellipse(0,0,form.kopf==='ganz'?rx*1.15:rx,ry,0,0,6.2832);
-  x.fillStyle=form.kopf==='voll'?(o.fill||INK):(o.fillHell||'#fff');x.fill();x.lineWidth=form.kopf==='voll'?lw*.6:lw*1.1;x.strokeStyle=INK;x.stroke();x.restore();
-  if(form.punkt){x.beginPath();x.arc(px+rx+A*.65,py-(o.aufLinie?A*.28:0),A*.2,0,6.2832);x.fillStyle=INK;x.fill()}
+  if(o.vz){const g=glyphe(VZ_NAME[o.vz]||'accidentalNatural');zeichen(x,VZ_NAME[o.vz]||'accidentalNatural',px-rx-A*.55-g.w*A*VZ_SK,py,VZ_SK)}
+  const kopfName=KOPF_NAME[form.kopf],gk=glyphe(kopfName),hw=gk.w*sk*A/2,len=o.stiel||A*3.5;
+  /* Hals: am Ankerpunkt der Schrift (rechts oben bei Hals nach oben, links unten sonst); o.stielY: Ende des Halses am Balken (dann kein Fähnchen) */
+  const{sx,sy}=halsLage(px,py,dir,form,sc),ye=o.stielY!==undefined?o.stielY:dir==='auf'?py-len:py+len;
+  if(form.stiel){x.beginPath();x.moveTo(sx,sy);x.lineTo(sx,ye);x.lineWidth=lw;x.strokeStyle=INK;x.stroke()}
+  if(form.fahne&&o.stielY===undefined){const name=dir==='auf'?'flag8thUp':'flag8thDown',fa=glyphe(name).a[dir==='auf'?'stemUpNW':'stemDownSW'];zeichen(x,name,sx-lw/2,ye+fa[1]*sk*A,sk)}
+  /* Kopf: bei hohlen Köpfen füllt fillHell das Loch (der Ring der Schrift liegt darüber), bei Treffern leuchtet der volle Kopf mit dunklem Rand */
+  if(form.kopf!=='voll'){x.save();x.translate(px,py);x.rotate(-.4);x.beginPath();x.ellipse(0,0,A*sk*.42,A*sk*.27,0,0,6.2832);x.fillStyle=o.fillHell||'#fff';x.fill();x.restore()}
+  zeichen(x,kopfName,px-hw,py,sk,form.kopf==='voll'?(o.fill||INK):INK);
+  if(form.kopf==='voll'&&o.fill&&o.fill!==INK){x.save();x.translate(px-hw,py);const k=A*sk/NOTENSCHRIFT.einheit;x.scale(k,-k);x.lineWidth=A*.09/k;x.strokeStyle=INK;x.stroke(gk.p);x.restore()}
+  if(form.punkt)zeichen(x,'augmentationDot',px+rx+A*.45,py-(o.aufLinie?A*.28:0),1);
   x.restore()}
 /* Name der Note (Tonhöhen-Stufe 2) in der Farbe ihres Knopfs mit hellem Rand, immer unmittelbar an seiner Note: Hals nach unten: über dem Kopf (außerhalb des Zielkreises, Radius 1,55 A mit Rand);
    Hals nach oben (tiefe Noten): unter dem Kopf, wo noch Platz in der Zeile ist, sonst über dem Ende des Halses. Linien, Kopf, Hals und Zählzeiten bleiben frei. len: Länge des Halses */
@@ -434,12 +464,8 @@ function noteName(x,px,py,dir,k,alpha,yn,len){
   x.save();x.globalAlpha=alpha;x.font=`800 ${Math.round(A*1.35)}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
   x.lineWidth=A*.5;x.strokeStyle='rgba(255,255,255,.95)';x.strokeText(k.name,nx,y);x.fillStyle=k.schrift==='#fff'?k.farbe:'#8a6a00';x.fillText(k.name,nx,y);x.restore()}
 function pause(x,px,achtel){
-  const A=L.A,cy=L.cy;x.save();x.fillStyle=INK;x.globalAlpha=.85;
-  if(achtel===8)x.fillRect(px-A*.7,L.y(6),A*1.4,A*.5);
-  else if(achtel===4)x.fillRect(px-A*.7,cy-A*.5,A*1.4,A*.5);
-  else if(achtel===2)pfad(x,'M-0.5 -1.9L0.6 -0.7L-0.4 0.5L0.5 1.8M0.5 1.8C-0.6 1.3 -0.9 2.3 -0.1 2.7',px,cy,A/1.25,A*.2);
-  else{x.beginPath();x.arc(px-A*.3,cy-A*.55,A*.24,0,6.2832);x.fill();pfad(x,'M-0.2 -0.5C0.3 -0.5 0.5 -0.7 0.6 -1.1L-0.4 1.6',px,cy,A/1.3,A*.2)}
-  x.restore()}
+  const A=L.A,cy=L.cy,name=achtel===8?'restWhole':achtel===4?'restHalf':achtel===2?'restQuarter':'rest8th',g=glyphe(name);
+  x.save();x.globalAlpha=.85;zeichen(x,name,px-g.w*A/2,achtel===8?L.y(6):cy,1,INK);x.restore()}
 function zeichne(g){
   const c=cv(),{w,h,d}=groesse(),x=c.getContext('2d');
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
@@ -456,16 +482,24 @@ function zeichne(g){
   const nK=INSTRUMENTE[S.inst].knoepfe.length,rr=knopfLage(nK,0).r*A;
   const noteY=n=>!perk?y(n.stufe):S.inst==='tamburin'?cy+knopfLage(2,n.knopf).dy*A:cy;
   const stehend=alle.some((n,i)=>stehtI(i));
+  /* Balkengruppen (nur Instrumente mit Tonhöhen-Stufen): solange alle Noten einer Gruppe ruhig laufen, verbindet ein Balken ihre Hälse; sobald eine im Kreis steht oder abgeht, tragen die übrigen Fähnchen */
+  const BG=new Map(),bgNote=new Map();
+  if(!perk){
+    if(!S.bg)S.bg=balkenGruppen(R);
+    S.bg.liste.forEach((g,gi)=>{
+      if(!g.every(i=>!stehtI(i)&&abI(i)<0))return;
+      const pts=g.map(i=>{const n=alle[i],bx=px(n.t),py=y(n.stufe),dirI=n.stufe>=4?'ab':'auf',f=notenForm(n.achtel),h=halsLage(bx,py,dirI,f,1);return{px:bx,py,sx:h.sx,sy:h.sy,stufe:n.stufe}});
+      const B=balkenLage(pts,pts.map(q=>q.stufe),y(4));
+      pts.forEach((q,k)=>{const h=halsLage(q.px,q.py,B.dir,notenForm(1),1);q.sx=h.sx;q.sy=h.sy});
+      const B2=balkenLage(pts,pts.map(q=>q.stufe),y(4));
+      g.forEach((i,k)=>bgNote.set(i,{dir:B2.dir,stielY:B2.aussen(pts[k].sx)}));BG.set(gi,{B:B2,g})});
+  }
   const gk=g-S.versatz/1000;   // Zeit der Wertung (ohne den Versatz des Geräts)
   const okI=new Set();alle.forEach((n,i)=>{if(stehtI(i)&&!n.kurz&&haltenPunkte(n,z[i].druck,gk)>=99.9)okI.add(i)});
   staffLinien(x,w,h,perk);
   // Schlüssel, Vorzeichen, Taktangabe
-  const ycl=perk?cy:y(2);
-  if(!perk){pfad(x,SCHLUESSEL_PFAD,8+A*1.2,ycl,A,A*.25);
-    for(let k=0;k<L.kr;k++){const b=KREUZ_REIHE[k];pfad(x,KREUZ_PFAD,8+A*2.8+k*A*1.0,y(KREUZ_STUFE[b]),A/3.2,A*.13)}}
-  else{x.fillStyle=INK;x.fillRect(8+A*.6,cy-A,A*.35,A*2);x.fillRect(8+A*1.3,cy-A,A*.35,A*2)}
-  const tkx=L.links-A*.9;x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';x.font=`800 ${Math.round(A*2.1)}px system-ui,sans-serif`;
-  const tk=String(R.takt||'4/4').split('/');x.fillText(tk[0],tkx,perk?cy-A*.95:y(6));x.fillText(tk[1],tkx,perk?cy+A*.95:y(2));
+  zeilenKopf(x,A,perk,cy,y,L.kr,R.takt||'4/4');
+  x.fillStyle=INK;x.textAlign='center';x.textBaseline='middle';
   // alles, was läuft, hinter dem Schlüssel abschneiden
   x.save();x.beginPath();x.rect(clip,0,w-clip,h);x.clip();
   const oben=perk?cy-A*2:y(8),unten=perk?cy+A*2:y(0);
@@ -489,7 +523,8 @@ function zeichne(g){
     const dx=Math.abs(bx-xk),eigen=st||ab>=0||!stehend,frei=eigen?1:Math.max(0,Math.min(1,(dx-A*.9)/(A*1.1))),nameFrei=eigen?1:Math.max(0,Math.min(1,(dx-A*2.6)/(A*1.4))),alpha=(verp?.3:1)*frei;
     let py,dir,form,opt={alpha,fill:fertig?'#ffb703':s.druck!=null?'#ffd23f':INK,fillHell:fertig?'#ffe9a0':'#fff'};
     if(!perk){py=y(n.stufe);dir=n.stufe>=4?'ab':'auf';form=notenForm(n.achtel);opt.stufe=n.stufe;opt.vz=n.vz;opt.aufLinie=n.stufe%2===0;
-      opt.stiel=Math.max(A*3.5,dir==='auf'?py-cy:cy-py)}
+      opt.stiel=Math.max(A*3.5,dir==='auf'?py-cy:cy-py);
+      const bn=bgNote.get(i);if(bn){dir=bn.dir;opt.stielY=bn.stielY;opt.stiel=Math.abs(bn.stielY-py)}}
     else{form=notenForm(2);opt.scale=n.stark?1.3:1;
       if(S.inst==='tamburin'){py=noteY(n);dir=n.knopf?'ab':'auf';opt.stiel=A*3}
       else{py=cy;dir='auf';opt.stiel=A*3}
@@ -501,6 +536,7 @@ function zeichne(g){
       else if(ruhig())note(x,nx,py,form,dir,opt);
       else{x.save();x.translate(nx,py+ab*ab*A*10);x.rotate(ab*1.1);note(x,0,0,form,dir,opt);x.restore()}}
     else{note(x,nx,py,form,dir,opt);if(S.th&&S.th.namenNoten&&!perk&&nameFrei>0)noteName(x,nx,py,dir,S.th.knoepfe[n.knopf],alpha*nameFrei,yn,opt.stiel)}}
+  for(const{B,g}of BG.values()){const al=Math.min(...g.map(i=>{const s=z[i];return s.fertig&&s.druck==null?.3:1}));balkenZeichnenNote(x,B,al)}
   x.restore();
   // Spiellinie und Zielkreis (Tamburin: je Knopf einer, in dessen Farbe); die Flöte hat einen Kreis auf der Höhe der stehenden oder nächsten Note
   let ziel=alle.findIndex((n,i)=>stehtI(i));if(ziel<0)ziel=alle.findIndex((n,i)=>!z[i].fertig);let zy=cy;
@@ -750,9 +786,7 @@ function zeichneU(){
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
   L=lageU(w,h);const{A,cy,perk,xk,y}=L,n=U.liste.length,K=U.kennen,ziel=U.art==='kennen'&&K&&K.teil==='ziel'&&K.ziel;
   staffLinien(x,w,h,perk);
-  if(!perk){pfad(x,SCHLUESSEL_PFAD,8+A*1.2,y(2),A,A*.25);
-    for(let k=0;k<L.kr;k++){const b=KREUZ_REIHE[k];pfad(x,KREUZ_PFAD,8+A*2.8+k*A*1.0,y(KREUZ_STUFE[b]),A/3.2,A*.13)}}
-  else{x.fillStyle=INK;x.fillRect(8+A*.6,cy-A,A*.35,A*2);x.fillRect(8+A*1.3,cy-A,A*.35,A*2)}
+  zeilenKopf(x,A,perk,cy,y,L.kr,null);
   const rr=knopfLage(perk?n:1,0).r*A,yn=Math.max(A*1.2,cy-2*A-A*(U.th&&U.th.namenNoten?4.7:3.6));
   const ort=it=>perk?(U.inst==='tamburin'?cy+knopfLage(2,it.knopf).dy*A:cy):y(it.stufe);
   const zeichneEine=(px,it,o)=>{

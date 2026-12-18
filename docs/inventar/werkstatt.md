@@ -4,12 +4,13 @@ Erzeugt von `tools/inventar.js` (`npm run doku`), nicht von Hand ändern. Sätze
 
 Regel 14 in `AGENTS.md`: Eine neue oder überarbeitete Mechanik wird zuerst in `werkstatt/<name>/` erprobt. Vor einer neuen Mechanik hier nachsehen, ob es sie schon gibt.
 
-## Werkstattseiten (`werkstatt/`, 6)
+## Werkstattseiten (`werkstatt/`, 7)
 
 Titel aus dem `<title>`, Satz aus `werkstatt/index.html`, Stand aus `docs/arbeit/werkstatt.md` („ins Spiel übernommen“ oder Probe). Die Seiten werden ausgeliefert, sind aber nicht im Offline-Paket und tragen `noindex`.
 
 | Ordner | Titel | Was es ist | Stand |
 |---|---|---|---|
+| `werkstatt/puzzle/` | Notenblatt-Puzzle | ein zerrissenes Notenblatt aus gerissenen Stücken zusammensetzen (zwei Stufen, frei auf dem Tisch oder mit Umriss). | Probe |
 | `werkstatt/spiele/` | Spielesammlung | jede Aufgabe und jedes Rätsel des Spiels direkt starten, ohne sich dorthin zu spielen (zum Testen und Vorführen; verrät Lösungen) | Probe |
 | `werkstatt/plakat/` | Plakat | Bildfolge, Einrollen, Notenfetzen und Pip (Strecke zum Einbau) | im Spiel |
 | `werkstatt/takt/` | Notenspiel | Noten laufen auf einen Kreis zu, drücken, halten, loslassen (Überarbeitung des Mittippens) | Probe |
