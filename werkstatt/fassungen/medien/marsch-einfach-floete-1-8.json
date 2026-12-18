@@ -1,0 +1,48 @@
+{
+ "datei": "marsch-einfach-floete-1-8.mp3",
+ "stueck": "marsch",
+ "fassung": "einfach",
+ "instrument": "Flöte (VSCO 2 CE, Klangwerkstatt, Profil floete)",
+ "takte_von": 1,
+ "takte_bis": 8,
+ "dauer": 16.321,
+ "takte": [
+  [
+   1,
+   0.012
+  ],
+  [
+   2,
+   1.917
+  ],
+  [
+   3,
+   3.822
+  ],
+  [
+   4,
+   5.726
+  ],
+  [
+   5,
+   7.631
+  ],
+  [
+   6,
+   9.536
+  ],
+  [
+   7,
+   11.441
+  ],
+  [
+   8,
+   13.345
+  ],
+  [
+   9,
+   15.25
+  ]
+ ],
+ "hinweis": "Die Taktanfänge sind die der Orchesteraufnahme (marsch-orchester-1-16): Beide Aufnahmen rechnen mit derselben Zeitachse (Tempo und Agogik des Stücks, Notentext marsch.json der Klangwerkstatt). Gemessen: die Einsätze der Flöte liegen höchstens 32 ms neben den gerechneten Einsätzen der Fassung (20 erkennbare Einsätze)."
+}

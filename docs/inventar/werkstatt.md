@@ -4,7 +4,7 @@ Erzeugt von `tools/inventar.js` (`npm run doku`), nicht von Hand ändern. Sätze
 
 Regel 14 in `AGENTS.md`: Eine neue oder überarbeitete Mechanik wird zuerst in `werkstatt/<name>/` erprobt. Vor einer neuen Mechanik hier nachsehen, ob es sie schon gibt.
 
-## Werkstattseiten (`werkstatt/`, 7)
+## Werkstattseiten (`werkstatt/`, 8)
 
 Titel aus dem `<title>`, Satz aus `werkstatt/index.html`, Stand aus `docs/arbeit/werkstatt.md` („ins Spiel übernommen“ oder Probe). Die Seiten werden ausgeliefert, sind aber nicht im Offline-Paket und tragen `noindex`.
 
@@ -14,6 +14,7 @@ Titel aus dem `<title>`, Satz aus `werkstatt/index.html`, Stand aus `docs/arbeit
 | `werkstatt/spiele/` | Spielesammlung | jede Aufgabe und jedes Rätsel des Spiels direkt starten, ohne sich dorthin zu spielen (zum Testen und Vorführen; verrät Lösungen) | Probe |
 | `werkstatt/plakat/` | Plakat | Bildfolge, Einrollen, Notenfetzen und Pip (Strecke zum Einbau) | im Spiel |
 | `werkstatt/takt/` | Notenspiel | Noten laufen auf einen Kreis zu, drücken, halten, loslassen (Überarbeitung des Mittippens) | Probe |
+| `werkstatt/fassungen/` | Fassungen der Stücke | je Stück die Noten wie heute im Spiel, das Original nach Partitur und eine vereinfachte Fassung mit der echten Taktart nebeneinander, mit Zählzeiten, zum Anhören (auch mit dem Orchester) und zum Spielen im Notenspiel; die Auswahl je Stück steht am Ende als Text (Entscheidung zu den Takten) | Probe |
 | `werkstatt/video/` | Video in der Szene | Übergänge, Auslieferungsformen und Messleiste für ein erzeugtes Video (Spike) | Probe |
 | `werkstatt/atmen/` | Atmen im Code | Standbilder atmen und blinzeln im Code, im Vergleich mit den Ruhe-Bildfolgen (Erprobung) | Probe |
 | `werkstatt/ebenen/` | Bildebenen mit Tiefe | Figuren stehen hinter und vor Teilen der Szene (Lampen, Tresen, Klavier), sortiert nach Fußlinie (Probe, Probebühne und Buchhandlung) | Probe |
