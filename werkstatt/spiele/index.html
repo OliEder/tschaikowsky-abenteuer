@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Spielesammlung – Tschaikowsky-Abenteuer</title>
+<link rel="stylesheet" href="spiele.css">
+</head>
+<body>
+<div id="listenansicht">
+  <header class="kopf">
+    <h1>Spielesammlung</h1>
+    <p class="warnung" role="note"><strong>Achtung, verrät Lösungen.</strong> Hier lässt sich jede Aufgabe des Spiels direkt starten, ohne sich dorthin zu spielen. Die Seite ist für Tests und Vorführungen gedacht und gehört nicht zum Spiel der Kinder. Der echte Spielstand bleibt unberührt: Die Aufgaben laufen mit einem eigenen, nur im Arbeitsspeicher liegenden Stand.</p>
+    <p class="zurueck"><a href="../">Zurück zur Werkstatt</a> · <a href="../../">Zum Spiel</a></p>
+  </header>
+  <main>
+    <section class="werkzeug" aria-label="Suche und Filter">
+      <div class="suche"><label for="suche">Suchen (Text oder Art, zum Beispiel „Celesta“, „Zuordnen“, „Akt 3“)</label><input id="suche" type="search" autocomplete="off" spellcheck="false"></div>
+      <div class="schalter">
+        <label class="haken"><input id="nurneu" type="checkbox"> Nur noch nicht angesehene</label>
+        <label class="haken"><input id="ton" type="checkbox" checked> Ton in den Aufgaben</label>
+        <button id="vergessen" type="button" class="knopf zart">Gesehenes vergessen</button>
+      </div>
+      <p id="zahlen" class="zahlen" role="status" aria-live="polite"></p>
+      <div id="arten" class="arten" role="group" aria-label="Nach Art filtern"></div>
+      <p id="leereArten" class="klein"></p>
+    </section>
+    <p id="ladefehler" class="fehler" role="alert" hidden></p>
+    <div id="liste"></div>
+    <p id="nichts" class="klein" hidden>Keine Aufgabe passt zur Suche.</p>
+  </main>
+</div>
+<div id="spieleransicht" class="spieler" hidden>
+  <div class="leiste" role="toolbar" aria-label="Aufgabe">
+    <button id="zurListe" type="button" class="knopf">&larr; Liste</button>
+    <span id="titel" class="titel"></span>
+    <span id="status" class="status" role="status" aria-live="polite"></span>
+    <button id="nochmal" type="button" class="knopf">Noch einmal</button>
+    <button id="naechste" type="button" class="knopf">N&auml;chste &rarr;</button>
+  </div>
+  <div class="buehne">
+    <iframe id="spiel" title="Das Spiel, hier mit der gewählten Aufgabe" allow="autoplay; fullscreen"></iframe>
+    <p id="laden" class="laden" role="status">Das Spiel wird vorbereitet …</p>
+  </div>
+</div>
+<script src="liste.js"></script>
+<script src="seite.js"></script>
+</body>
+</html>

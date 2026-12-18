@@ -4,13 +4,14 @@
    das Ergebnis mit dem Angebot der nächsten Stufe, die Harfe, das Tamburin mit dem Treffer-Wort über dem oberen Kreis und die Werkstatt mit der Stufenwahl.
    Mit „toene2“: die Folgefotos zu den Tonhöhen-Stufen (Flöte, Harfe, Klavier; Umgebungsvariablen NUR (Teil des Dateinamens), VORFOTO und NACH: Skripte, die vor dem Drücken bzw. vor dem Foto in der Seite laufen (zum Suchen von Fehlern)).
    Mit „einstimmen“: Einstimmen und Kennenlernen der Werkstatt (Angebot, frei ausprobieren, „Spiel mir das …“, Einstimmen mitten im Ablauf, Frage nach einer Minute (hier 3 Sekunden), Zustand vor „Los“) für Harfe Stufe 2 und Triangel bei 844×390 und 1440×900.
+   Mit „drehorgel“: die Drehorgel der Werkstatt (Kurbeln im Takt): Menü, Stufe 1 auf der Eins und auf der Drei, Stufe 3, beide Anordnungen der Knöpfe (Vier Ecken, Kreuz), Ring statt Punkt, Kennenlernen, Einkurbeln, Ergebnis, bei 844×390 und 1440×900 (Umgebungsvariable NUR: Teil des Dateinamens).
    Mit „ansage“: das Tamburin im Kreis, bis die Ansage zum schnelleren Durchgang in der Leiste steht (früherer Stand der Fotos).
    Der Server (python3 -m http.server <Port>) muss im Ordner des Projekts laufen. */
 const { chromium } = require('@playwright/test');
 const path = require('node:path');
 const fs = require('node:fs');
 const { ANFANG, klickSchutzVorbei, mitStand, stand } = require('../tests/e2e/hilfen/basis');
-const { spieleRunde, stimmeEin } = require('../tests/e2e/hilfen/notenspiel');
+const { spieleRunde, stimmeEin, kurbeln, planAus } = require('../tests/e2e/hilfen/notenspiel');
 
 const [ziel, port = '8010', modus = 'toene'] = process.argv.slice(2);
 const WACHE = setTimeout(() => { console.error('Zeitgrenze erreicht, Abbruch'); process.exit(3); }, Number(process.env.GRENZE || 600000));   // kein Lauf bleibt hängen
@@ -193,8 +194,66 @@ async function einstimmenFotos(browser) {
   }
 }
 
+
+/* Die Drehorgel der Werkstatt: Kurbeln im Takt */
+async function drehorgelFotos(browser) {
+  const nur = (n) => !process.env.NUR || n.includes(process.env.NUR);
+  for (const [w, h] of [[844, 390], [1440, 900]]) {
+    const oeffneKurbel = async ({ stufe = 1, kurbel = {}, ohne = true, takte = 4 } = {}) => {
+      const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: w, height: h }, reducedMotion: 'no-preference' });
+      const page = await ctx.newPage();
+      page.on('pageerror', (e) => console.error('SEITE', e.stack));
+      await page.goto('/werkstatt/takt/index.html?instrument=drehorgel' + (ohne ? '&ohne=1' : ''));
+      await page.evaluate(([j]) => localStorage.setItem('nuss-werkstatt-takt', JSON.stringify(j)), [{ schwerWahl: { drehorgel: stufe }, kurbel }]);
+      await page.reload();
+      await page.locator('summary', { hasText: 'Einstellungen' }).click(); await page.locator('#e-takte').selectOption(String(takte)); await page.locator('summary', { hasText: 'Einstellungen' }).click();
+      return { ctx, page };
+    };
+    const los = async (page) => { await page.locator('#start').click(); await page.waitForFunction(() => window.__takt.kurbel && window.__takt.kurbel.L, null, { timeout: 15000 }); };
+    const foto = (page, n) => page.screenshot({ path: path.join(ziel, `drehorgel-${n}-${w}x${h}.png`) });
+    if (nur('menue')) { const { ctx, page } = await oeffneKurbel(); await foto(page, 'menue'); await page.locator('#w-schwer').scrollIntoViewIfNeeded(); await page.evaluate(() => { document.querySelector('#menue').scrollTop = 400; }); await foto(page, 'menue-unten'); await ctx.close(); }
+    for (const anordnung of ['ecken', 'kreuz']) {
+      for (const stufe of [1, 3]) {
+        if (!nur(`${anordnung}-stufe${stufe}`)) continue;
+        const { ctx, page } = await oeffneKurbel({ stufe, kurbel: { anordnung } });
+        await los(page);
+        const I = await page.evaluate(() => window.__takt.kurbel.I);
+        await foto(page, `${anordnung}-stufe${stufe}-start`);
+        await kurbeln(page, { plan: planAus([I]), nachher: 90 }); await foto(page, `${anordnung}-stufe${stufe}-eins`);
+        await kurbeln(page, { plan: [{ warte: I }, { warte: I }].map((p, i) => Object.assign(p, { schlag: i + 1 })), nachher: 0 });
+        await page.waitForTimeout(I * 1000 * 0.45); await foto(page, `${anordnung}-stufe${stufe}-drei`);
+        await page.keyboard.press('Escape'); await ctx.close();
+      }
+    }
+    if (nur('ring')) { const { ctx, page } = await oeffneKurbel({ stufe: 1, kurbel: { hilfe: 'ring' } }); await los(page); const I = await page.evaluate(() => window.__takt.kurbel.I); await kurbeln(page, { plan: planAus([I, I]), nachher: 0 }); await page.waitForTimeout(I * 1000 * 0.4); await foto(page, 'ring-stufe1-drei'); await page.keyboard.press('Escape'); await ctx.close(); }
+    if (nur('fest')) { const { ctx, page } = await oeffneKurbel({ stufe: 1, kurbel: { art: 'fest' } }); await los(page); await page.waitForTimeout(500); await foto(page, 'fest-vorzaehlen'); await page.waitForFunction(() => window.__takt.uhr() > window.__takt.kurbel.L.T0 + 2.2 * window.__takt.kurbel.I, null, { timeout: 20000 }); await foto(page, 'fest-lauf'); await page.keyboard.press('Escape'); await ctx.close(); }
+    if (nur('trepak')) { const { ctx, page } = await oeffneKurbel({ stufe: 1, kurbel: { melodie: 'trepak', trepak: 'halb' } }); await los(page); const I = await page.evaluate(() => window.__takt.kurbel.I); await kurbeln(page, { plan: planAus([I, I, I]), nachher: 0 }); await page.waitForTimeout(I * 1000 * 0.4); await foto(page, 'trepak-halb'); await page.keyboard.press('Escape'); await ctx.close(); }
+    if (nur('kennen')) {
+      const { ctx, page } = await oeffneKurbel({ ohne: false });
+      await page.locator('#start').click(); await page.waitForTimeout(300); await foto(page, 'angebot');
+      await page.locator('[data-aktion="kennenlernen"]').click(); await page.waitForTimeout(2300); await foto(page, 'kennen-zeigt');
+      await page.waitForFunction(() => window.__takt.kurbel.kennen.teil === 'frei', null, { timeout: 8000 });
+      for (const c of ['ArrowUp', 'ArrowLeft']) { await page.keyboard.down(c); await page.waitForTimeout(60); await page.keyboard.up(c); await page.waitForTimeout(100); }
+      await foto(page, 'kennen-frei');
+      for (const c of ['ArrowDown', 'ArrowRight']) { await page.keyboard.down(c); await page.waitForTimeout(60); await page.keyboard.up(c); await page.waitForTimeout(100); }
+      await page.waitForTimeout(1600); await foto(page, 'kennen-fein');
+      await page.locator('[data-aktion="los"]').click();
+      await page.waitForFunction(() => window.__takt.kurbel.ein && window.__takt.kurbel.ein.T0 && window.__takt.kurbel.ein.anz && window.__takt.kurbel.ein.anz.vor === 0 && window.__takt.kurbel.ein.z.pos !== 0, null, { timeout: 15000 }).catch(() => {});
+      await page.waitForFunction(() => { const E = window.__takt.kurbel.ein; return E && E.T0 && window.__takt.uhr() > E.T0 + 1.5 * E.z.schlag; }, null, { timeout: 20000 });
+      await foto(page, 'einkurbeln');
+      await ctx.close();
+    }
+    if (nur('ergebnis')) {
+      const { ctx, page } = await oeffneKurbel({ stufe: 1, takte: 4 }); await los(page);
+      const I = await page.evaluate(() => window.__takt.kurbel.I);
+      await kurbeln(page, { plan: planAus(Array(16).fill(I)), nachher: 2600 });
+      await page.locator('#ergebnis').waitFor({ timeout: 8000 }); await foto(page, 'ergebnis'); await ctx.close();
+    }
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
-  if (modus === 'einstimmen') await einstimmenFotos(browser); else if (modus === 'ansage') await ansageFotos(browser); else if (modus === 'toene2') await toene2Fotos(browser); else await toeneFotos(browser);
+  if (modus === 'einstimmen') await einstimmenFotos(browser); else if (modus === 'ansage') await ansageFotos(browser); else if (modus === 'toene2') await toene2Fotos(browser); else if (modus === 'drehorgel') await drehorgelFotos(browser); else await toeneFotos(browser);
   await browser.close(); clearTimeout(WACHE);
 })().catch((e) => { console.error(e); process.exit(1); });

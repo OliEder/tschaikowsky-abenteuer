@@ -38,7 +38,10 @@ const STUECKE={
   'marsch-klavier':{name:'Marsch, Klavier',datei:'marsch/marsch-klavier-1-16.mp3',katalog:'marsch',kreuze:2},
   'marsch-orchester':{name:'Marsch, Orchester',datei:'marsch/marsch-orchester-1-16.mp3',katalog:'marsch',kreuze:2},
   'walzer-klavier':{name:'Walzer, Klavier',datei:'walzer/walzer-klavier-34-60.mp3',katalog:'walzer',kreuze:2},
-  'walzer-orchester':{name:'Walzer, Orchester',datei:'walzer/walzer-orchester-34-60.mp3',katalog:'walzer',kreuze:2}};
+  'walzer-orchester':{name:'Walzer, Orchester',datei:'walzer/walzer-orchester-34-60.mp3',katalog:'walzer',kreuze:2},
+  /* in der Fassung der Drehorgel (nur für das Kurbeln im Takt, Abschnitt unten; sonst nicht in der Auswahl der Stücke) */
+  'marsch-drehorgel':{name:'Marsch, Drehorgel',datei:'marsch/marsch-drehorgel-1-16.mp3',katalog:'marsch',kreuze:2,kurbel:true},
+  'trepak-drehorgel':{name:'Trepak, Drehorgel',datei:'trepak/trepak-drehorgel-1-48.mp3',katalog:'trepak',kreuze:0,kurbel:true}};
 const SPEICHER='nuss-werkstatt-takt';
 
 const runden=x=>Math.round(x*1000)/1000;
@@ -509,9 +512,185 @@ const PIP={
   rahmenKurz:inst=>schlagwerk(inst)?'Wir spielen uns ein: Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag.':'Wir stimmen uns ein: Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag.',
   vorzaehlen:'Ich zähle vor.',
   fertig:inst=>schlagwerk(inst)?'Das Schlagwerk ist eingespielt.':'Das Orchester ist eingestimmt.',
-  bereit:'Alles bereit. Wenn du magst, geht es los.'};
+  bereit:'Alles bereit. Wenn du magst, geht es los.',
+  /* Kurbeln im Takt (Drehorgel), nur Text, ungesprochen */
+  kurbel:{
+    zeigt:'Ich dreh die Kurbel einmal rundherum: EINS, zwei, drei, vier.',
+    frei:'Jetzt du! Drück die Knöpfe der Reihe nach, wie die Kurbel läuft.',
+    fein:'Fein! Einmal rundherum. Wollen wir es mit der Musik versuchen?',
+    rahmen:'Vor dem Konzert kurbelt sich die Drehorgel ein. Ich zähle vor, dann drückst du bei jedem Schlag den Knopf, auf den der Punkt zeigt.',
+    rahmenKurz:'Wir kurbeln uns ein: Drück den Knopf mit dem Punkt im Takt.',
+    fertig:'Die Drehorgel ist eingekurbelt.',
+    startFolgt:'Drück oben, das ist die EINS. Dann spielt die Orgel, so lange du kurbelst.',
+    wartet:'Die Orgel wartet auf deine Kurbel.',
+    startFest:'Ich zähle vor, dann kurbelst du mit der Musik mit.',
+    lauf:'Kurbel im Takt: EINS, zwei, drei, vier.',
+    ende:'Geschafft! Die Drehorgel hat zu Ende gespielt.'}};
+
+/* ---------- Kurbeln im Takt (Drehorgel; rein) ----------
+   Entscheidung vom 18.12.2026 (docs/entscheidungen.md): Die Drehorgel ist kein Melodieinstrument, das Kind hält den Takt. Vier Knöpfe sind die vier Stellungen der Kurbel
+   (0 oben, 1 links, 2 unten, 3 rechts); der Reihe nach gedrückt ergeben sie eine Umdrehung = einen Takt mit vier Zählzeiten, „EINS, zwei, drei, vier“, die Eins immer oben.
+   Zwei Arten: 'folgt' (die Musik folgt dem Kurbeln, wie bei einer echten Drehorgel: Abspielrate aus den Abständen der Drücke, die Tonhöhe geht mit) und
+   'fest' (die Musik läuft im festen Tempo, gewertet wird, wie nah jeder Druck am Schlag liegt). Kein Scheitern: nichts davon bestraft; es gibt nur Takte, die sauber waren. */
+const KURBEL_POS=['oben','links','unten','rechts'];
+const KURBEL_WORT=['EINS','zwei','drei','vier'];
+const KURBEL_RICHTUNG={gegen:{name:'oben, links, unten, rechts',reihe:[0,1,2,3]},mit:{name:'oben, rechts, unten, links',reihe:[0,3,2,1]}};
+const KURBEL_STUFEN=[{nr:1,name:'Mit Zählhilfe',hilfe:'Zahlen auf den Knöpfen, ein Lichtpunkt zeigt den nächsten Knopf, ein Klick zählt mit'},
+  {nr:2,name:'Nur die Eins',hilfe:'Nur die Eins ist zu sehen und zu hören'},{nr:3,name:'Nur die Musik',hilfe:'Keine Hilfe zu sehen: Du hörst nur die Musik'},{nr:4,name:'Schneller',hilfe:'Wie Stufe 3, aber ein Viertel schneller'}];
+const kurbelStufeWahl=n=>Number.isInteger(n)&&n>=1&&n<=KURBEL_STUFEN.length?n:1;
+/* Was eine Stufe zeigt: zahlen (Zahlen auf den Knöpfen und in der Mitte), licht (Punkt oder Ring zum nächsten Knopf), klick (alle Schläge, bei Stufe 2 nur die Eins), eins (die Eins ist hervorgehoben), tempo (Faktor zum gewählten Tempo) */
+function kurbelStufeAnzeige(n){n=kurbelStufeWahl(n);return{zahlen:n===1,licht:n===1,klick:n===1?'alle':n===2?'eins':'kein',eins:n<=2,tempo:n===4?1.25:1}}
+/* Wie gezählt wird: aus dem Takt des Stücks (zeiten.json: '4/4' Marsch, '2/4' Trepak). Viervierteltakt: ein Schlag je Viertelumdrehung, ein Takt = eine Umdrehung.
+   Zweivierteltakt: modus 'halb' (eine halbe Umdrehung je Schlag: Eins oben, Zwei unten, ein Takt = eine Umdrehung, nur zwei Knöpfe) oder 'zwei' (zwei Takte je Umdrehung, alle vier Knöpfe, die Eins des zweiten Takts liegt unten). */
+function kurbelPlan(takt,modus){
+  const z=+(String(takt).split('/')[0])||4;
+  if(z===2)return modus==='zwei'?{proTakt:2,schritt:1,knoepfe:[0,1,2,3],takteJeUmdrehung:2}:{proTakt:2,schritt:2,knoepfe:[0,2],takteJeUmdrehung:1};
+  return{proTakt:4,schritt:1,knoepfe:[0,1,2,3],takteJeUmdrehung:1}}
+/* Knopf (Stellung) zum Schlag k (0 = erste Eins; negative k zählen zurück, für das Vorzählen) */
+function kurbelKnopf(k,plan,richtung){
+  const r=(KURBEL_RICHTUNG[richtung]||KURBEL_RICHTUNG.gegen).reihe,s=(((k*plan.schritt)%4)+4)%4;
+  return r[s]}
+const kurbelZahl=(k,plan)=>(((k%plan.proTakt)+plan.proTakt)%plan.proTakt)+1;
+/* Winkel der Kurbel in Grad (0 = rechts, 90 = unten, y nach unten wie auf der Zeichenfläche) für eine Stellung */
+const kurbelWinkel=knopf=>[-90,180,90,0][knopf];
+/* Welche Zählzeit (1 bis proTakt) sagt ein Knopf? 0: der Knopf gehört in diesem Zählen nicht zur Umdrehung (Trepak mit halber Umdrehung je Schlag: links und rechts) */
+function kurbelZahlVonKnopf(knopf,plan,richtung){
+  for(let k=0;k<plan.knoepfe.length;k++)if(kurbelKnopf(k,plan,richtung)===knopf)return kurbelZahl(k,plan);
+  return 0}
+/* Um wie viele Grad (positiv: im Uhrzeigersinn, negativ: dagegen) dreht sich die Kurbel von der Stellung des Winkels cur zur Stellung knopf, in Drehrichtung der Reihenfolge (0 bis unter eine Umdrehung) */
+function kurbelDrehung(cur,knopf,richtung){
+  const mit=richtung==='mit',w=kurbelWinkel(knopf);
+  let d=(((w-cur)%360)+360)%360;if(Math.abs(d-360)<1e-9)d=0;
+  return mit?d:(d===0?0:d-360)}
+/* Der Eins am nächsten liegender Schlag zu k (bei Gleichstand der spätere) */
+const kurbelNaechsteEins=(k,plan)=>Math.round(k/plan.proTakt+1e-9)*plan.proTakt;
+/* Der Schlag k' mit der Zählzeit 1 und dem Knopf knopf, der k am nächsten liegt (bei Gleichstand der spätere); null, wenn der Knopf keine Eins trägt */
+function kurbelEinsFuer(knopf,k,plan,richtung){
+  let b=null;
+  for(let d=-plan.knoepfe.length;d<=plan.knoepfe.length;d++){const j=k+d;if(j>=0&&kurbelZahl(j,plan)===1&&kurbelKnopf(j,plan,richtung)===knopf&&(b===null||Math.abs(j-k)<=Math.abs(b-k)))b=j}
+  return b}
+/* Ein Druck gegen den erwarteten Schlag k: 'ok' (richtiger Knopf), 'eins' (der Knopf der Eins: man findet mit ihr wieder hinein, der Zähler springt zur nächsten Eins), 'falsch' (die Kurbel ruckt, der Zähler bleibt) */
+function kurbelDruckArt(knopf,k,plan,richtung){
+  if(knopf===kurbelKnopf(k,plan,richtung))return{art:'ok',k};
+  const e=kurbelEinsFuer(knopf,k,plan,richtung);
+  if(e!==null)return{art:'eins',k:e};
+  return{art:'falsch',k}}
+
+/* --- Art 'folgt': Abspielrate aus den Drücken --- */
+const KURBEL_STEHEN=2.2;   // nach so vielen Abständen ohne Druck steht die Musik; ab dem ersten überfälligen Schlag läuft sie langsamer und tiefer aus
+/* Grenzen der Abspielrate (Verhältnis zur Aufnahme) und Gewicht des neuesten Abstands in der Glättung: leiern 0 (sanft) bis 1 (stark) */
+const kurbelGrenzen=leiern=>{const l=Math.min(1,Math.max(0,leiern));return{min:runden(1-(.15+.35*l)),max:runden(1+(.15+.35*l))}};
+const kurbelGewicht=leiern=>runden(.3+.5*Math.min(1,Math.max(0,leiern)));
+/* Zustand: irec = Abstand der Schläge in der Aufnahme (s), ziel = Abstand im gewählten Tempo (s), glatt = geglätteter Abstand der Drücke (s), letzter = Zeit des letzten Drucks (s) */
+const kurbelNeu=o=>({irec:o.irec,ziel:o.ziel,leiern:o.leiern===undefined?.5:o.leiern,glatt:null,letzter:null,n:0,lauf:0});
+/* Ein Druck zur Zeit t. Nach langem Stehen (mehr als KURBEL_STEHEN Abstände) beginnt ein neuer Lauf: der erste Abstand danach zählt nicht, die Musik setzt im Zieltempo ein. */
+function kurbelDruck(z,t){
+  const I=z.glatt||z.ziel,n=Object.assign({},z);
+  if(z.letzter===null){n.lauf=z.lauf+1;n.n=1;n.glatt=null}
+  else if(t-z.letzter>KURBEL_STEHEN*I){n.lauf=z.lauf+1;n.n=1;n.glatt=null}
+  else{
+    const d=Math.min(z.ziel*4,Math.max(z.ziel*.25,t-z.letzter));
+    n.glatt=z.glatt===null?d:z.glatt+kurbelGewicht(z.leiern)*(d-z.glatt);n.n=z.n+1}
+  n.letzter=t;return n}
+/* Wie viel von der Rate noch da ist: 1, solange der nächste Druck nicht überfällig ist, danach linear bis 0 bei KURBEL_STEHEN Abständen (die Musik läuft aus) */
+function kurbelFaktor(z,t){
+  if(z.letzter===null)return 0;
+  const I=z.glatt||z.ziel,el=t-z.letzter;
+  return el<=I?1:Math.max(0,(KURBEL_STEHEN-el/I)/(KURBEL_STEHEN-1))}
+/* Abspielrate zur Zeit t (1 = Aufnahme im Originaltempo; 0 = steht). Die Tonhöhe geht mit der Rate mit, wie bei einer Drehorgel oder einer Schallplatte. */
+function kurbelRate(z,t){
+  if(z.letzter===null)return 0;
+  const I=z.glatt||z.ziel,g=kurbelGrenzen(z.leiern),r=Math.min(g.max,Math.max(g.min,z.irec/I));
+  return runden(r*kurbelFaktor(z,t))}
+/* Stellung der Musik in Schlägen (Bruchzahl) aus der Stelle in der Aufnahme: bt = Zeiten der Schläge in der Aufnahme; vor dem ersten und nach dem letzten wird fortgesetzt */
+function kurbelSchlagPos(bt,pos){
+  const n=bt.length;if(n<2)return 0;
+  if(pos<=bt[0])return(pos-bt[0])/(bt[1]-bt[0]);
+  if(pos>=bt[n-1])return n-1+(pos-bt[n-1])/(bt[n-1]-bt[n-2]);
+  let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(bt[m]<=pos)lo=m;else hi=m}
+  return lo+(pos-bt[lo])/(bt[hi]-bt[lo])}
+/* Gegenstück: Stelle in der Aufnahme (s) zum Schlag b (Bruchzahl) */
+function kurbelPosVonSchlag(bt,b){
+  const n=bt.length;if(n<2)return 0;
+  if(b<=0)return bt[0]+b*(bt[1]-bt[0]);
+  if(b>=n-1)return bt[n-1]+(b-(n-1))*(bt[n-1]-bt[n-2]);
+  const i=Math.floor(b);return bt[i]+(b-i)*(bt[i+1]-bt[i])}
+/* Die Musik hängt an der Kurbel: Nach dem Druck auf den Schlag k (zuletzt) soll sie bei k + vergangene Zeit/Abstand stehen (nie über den nächsten Schlag hinaus). Rückgabe: Fehler in Schlägen (soll minus ist) */
+const kurbelPhasenFehler=(k,seit,I,schlagPos)=>k+Math.min(1,Math.max(0,seit/I))-schlagPos;
+const KURBEL_SPRUNG=.9;   // Schläge Abweichung, ab denen die Musik an die Stelle der Kurbel springt, statt nachzuregeln
+/* Rate mit sanfter Korrektur zur Kurbel hin (höchstens ±20 Prozent); r = 0 bleibt 0 */
+const kurbelNachgeregelt=(r,fehler)=>r>0?runden(r*(1+Math.min(.2,Math.max(-.2,.5*fehler)))):0;
+/* Die Rate läuft nicht sprunghaft, sondern nähert sich dem Ziel (Zeitkonstante tau, wie AudioParam.setTargetAtTime); Stelle (Aufnahmesekunden) und Rate nach dt Sekunden */
+function kurbelFortschritt(pos,r0,ziel,dt,tau){
+  const e=Math.exp(-dt/tau);
+  return{pos:pos+ziel*dt+(r0-ziel)*tau*(1-e),r:ziel+(r0-ziel)*e}}
+/* Saubere Takte der Art 'folgt': ein Takt ist sauber, wenn jeder Abstand zwischen den Drücken des Takts (samt dem Abstand zur Eins hin) höchstens toleranz (Anteil) vom Zielabstand abweicht und kein falscher Knopf dazwischen war.
+   Das sind Takte, die gleichmäßig und nah am Zieltempo gekurbelt wurden; alles andere wird nicht gezählt und nicht kommentiert. */
+const sauberNeu=(plan,o)=>({proTakt:plan.proTakt,ziel:o.ziel,tol:o.toleranz===undefined?.25:o.toleranz,ok:true,takte:0,sauber:0,serie:0,beste:0,letzter:null,bar:-1});
+const abstandPasst=(s,d)=>d===null||Math.abs(d/s.ziel-1)<=s.tol;
+/* Ein richtiger Druck auf den Schlag k, d = Abstand zum vorigen Druck (jeder Druck, auch ein falscher) oder null (Beginn eines Laufs). Rückgabe {s, takt: null | {m, sauber}} */
+function sauberDruck(s,k,d){
+  const n=Object.assign({},s),j=((k%s.proTakt)+s.proTakt)%s.proTakt;
+  if(j===0){n.ok=abstandPasst(s,d);n.bar=Math.floor(k/s.proTakt)}else n.ok=s.ok&&abstandPasst(s,d)&&k>=1&&(s.bar===Math.floor(k/s.proTakt));
+  if(j===s.proTakt-1){
+    n.takte=s.takte+1;const sauber=n.ok;
+    if(sauber){n.sauber=s.sauber+1;n.serie=s.serie+1;n.beste=Math.max(s.beste,n.serie)}else n.serie=0;
+    n.ok=true;n.bar=-1;return{s:n,takt:{m:Math.floor(k/s.proTakt),sauber}}}
+  return{s:n,takt:null}}
+/* Ein falscher Knopf oder ein Sprung der Zählung verdirbt den Takt, der gerade läuft */
+const sauberVerdorben=s=>Object.assign({},s,{ok:false});
+
+/* --- Art 'fest': die Musik läuft im festen Tempo, die Drücke werden gegen die Schläge gewertet --- */
+/* Fenster um einen Schlag (Sekunden, Spielzeit): höchstens 0,3 s, höchstens 45 Prozent des Abstands; sauber: höchstens 0,2 s und 35 Prozent */
+const festFenster=I=>runden(Math.min(.3,.45*I));
+const festSauber=I=>runden(Math.min(.2,.35*I));
+/* beats: Zeiten der Schläge (Spielzeit, s), plan wie kurbelPlan, richtung, I: Abstand der Schläge */
+function festNeu(beats,plan,richtung,I){
+  return{beats:beats.slice(),plan,richtung,fenster:festFenster(I),sauber:festSauber(I),druck:beats.map(()=>null),fertig:beats.map(()=>false),
+    takte:0,saubere:0,serie:0,beste:0}}
+/* Ein Druck zur Zeit t: nimmt den nächsten Schlag ohne Druck im Fenster. Rückgabe {z, art:'treffer'|'frei', k, abw (s), richtig, punkte} */
+function festDruck(z,knopf,t){
+  let b=-1,bd=Infinity;
+  z.beats.forEach((bt,k)=>{if(z.druck[k]||z.fertig[k])return;const d=Math.abs(t-bt);if(d<=z.fenster&&d<bd){bd=d;b=k}});
+  if(b<0)return{z,art:'frei'};
+  const richtig=knopf===kurbelKnopf(b,z.plan,z.richtung),abw=runden(t-z.beats[b]),n=Object.assign({},z,{druck:z.druck.slice()});
+  n.druck[b]={knopf,abw,richtig};
+  return{z:n,art:'treffer',k:b,abw,richtig,punkte:einsatzPunkte(abw,z.fenster)}}
+/* Zeit vergeht: Schläge, deren Fenster vorbei ist, sind abgeschlossen; ist damit ein Takt voll, steht sein Ergebnis in takte (Liste {m, sauber}) */
+function festZeit(z,t){
+  const n=Object.assign({},z,{fertig:z.fertig.slice()}),takte=[],P=z.plan.proTakt;
+  for(let k=0;k<z.beats.length;k++){
+    if(n.fertig[k]||t<=z.beats[k]+z.fenster)continue;
+    n.fertig[k]=true;
+    if(k%P===P-1){
+      let ok=true;for(let i=k-P+1;i<=k;i++){const d=n.druck[i];if(!d||!d.richtig||Math.abs(d.abw)>z.sauber){ok=false;break}}
+      n.takte++;if(ok){n.saubere++;n.serie++;n.beste=Math.max(n.beste,n.serie)}else n.serie=0;
+      takte.push({m:Math.floor(k/P),sauber:ok})}}
+  return{z:n,takte}}
+
+/* --- Einkurbeln: vier bis acht Schläge im Takt, daraus die Verzögerung des Geräts (wie das Einstimmen der anderen Instrumente) --- */
+const EINKURBELN={schlag:.6,vorzaehlen:4,schlaege:8,mindest:3};
+function einkurbelnNeu(plan,richtung,o){
+  const P=(o&&o.schlag)||EINKURBELN.schlag,n=(o&&o.schlaege)||EINKURBELN.schlaege;
+  return{plan,richtung,schlag:P,n,genommen:Array(n).fill(false),abw:[],fertig:false}}
+/* Ein Druck zur Zeit t (Sekunden ab dem ersten Schlag): der richtige Knopf auf einem freien Schlag im Fenster (0,5 Schläge) zählt, jeder andere nicht (ohne Folgen) */
+function einkurbelnDruck(z,knopf,t){
+  if(z.fertig)return{z,art:'frei'};
+  const f=z.schlag*.5;let b=-1,bd=Infinity;
+  for(let k=0;k<z.n;k++){if(z.genommen[k])continue;const d=Math.abs(t-k*z.schlag);if(d<=f&&d<bd){bd=d;b=k}}
+  if(b<0)return{z,art:'frei'};
+  if(knopf!==kurbelKnopf(b,z.plan,z.richtung))return{z,art:'falsch'};
+  const n=Object.assign({},z,{genommen:z.genommen.slice(),abw:z.abw.concat(runden((t-b*z.schlag)*1000))});n.genommen[b]=true;
+  return{z:n,art:'ok',k:b,abw:runden((t-b*z.schlag)*1000)}}
+/* Zeit vergeht: nach dem letzten Schlag und dem halben Fenster ist es vorbei */
+function einkurbelnZeit(z,t){return z.fertig||t<=(z.n-1)*z.schlag+z.schlag*.5?z:Object.assign({},z,{fertig:true})}
+/* Was der Einkurbeln-Zeiger zeigt: t Sekunden ab dem ersten Schlag. k = der nächste Schlag, der gedrückt werden soll, anteil = wie weit der Weg vom vorigen Schlag dorthin ist (0 bis 1; im Vorzählen jeweils der Weg von Zählzeit zu Zählzeit), vor = größer 0 beim Vorzählen */
+function einkurbelnAnzeige(z,t){
+  const P=z.schlag,k=Math.min(z.n-1,Math.max(0,Math.ceil(t/P-1e-9)));let rest=k*P-t;
+  if(rest>P)rest=rest%P||P;
+  return{vor:t<0?Math.max(1,Math.ceil(-t/P-1e-9)):0,k,anteil:Math.min(1,Math.max(0,1-rest/P))}}
 
 const api={melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
-  bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten,versatzAusAbweichungen,EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruckZeit,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,KURZ_MAX,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenSchluessel,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,alleVergessen,AKKUSATIV,schlagwerk,einstimmWort,tonSprech,PIP};
+  bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten,versatzAusAbweichungen,EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruckZeit,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,KURZ_MAX,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenSchluessel,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,alleVergessen,AKKUSATIV,schlagwerk,einstimmWort,tonSprech,PIP,KURBEL_POS,KURBEL_WORT,KURBEL_RICHTUNG,KURBEL_STUFEN,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelNaechsteEins,kurbelEinsFuer,kurbelDruckArt,KURBEL_STEHEN,kurbelGrenzen,kurbelGewicht,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festFenster,festSauber,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);

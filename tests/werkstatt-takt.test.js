@@ -541,3 +541,157 @@ test('Sätze von Pip: kurz, ohne Fehlerwort, Schlagwerk „einspielen“, Namen 
   const alle=[T.PIP.angebot('harfe'),T.PIP.frei('harfe'),T.PIP.frei('floete'),T.PIP.frei('tamburin'),T.PIP.zielTon('g'),T.PIP.zielKnopf('floete',0,'kurz'),T.PIP.zielKnopf('floete',0,'lang'),T.PIP.zielKnopf('tamburin',1),T.PIP.fein,T.PIP.minute,T.PIP.rahmen('harfe'),T.PIP.rahmen('triangel'),T.PIP.rahmenKurz('harfe'),T.PIP.fertig('harfe'),T.PIP.fertig('becken'),T.PIP.bereit,T.PIP.vorzaehlen];
   for(const t of alle){assert.ok(t.length<=160,t);assert.doesNotMatch(t,/falsch|Fehler|leider|schlecht|noch nicht|nochmal/i,t)}
   for(const i of Object.keys(T.INSTRUMENTE))assert.ok(T.AKKUSATIV[i],'Artikel für '+i)});
+
+/* ---------- Kurbeln im Takt (Drehorgel) ---------- */
+const MARSCH_DO=ZEITEN['marsch/marsch-drehorgel-1-16.mp3'],TREPAK_DO=ZEITEN['trepak/trepak-drehorgel-1-48.mp3'];
+const btMarsch=MARSCH_DO.zaehlzeiten.map(z=>z[2]),btTrepak=TREPAK_DO.zaehlzeiten.map(z=>z[2]);
+const abst=l=>(l[l.length-1]-l[0])/(l.length-1);
+const P4=T.kurbelPlan('4/4'),P2=T.kurbelPlan('2/4'),P2z=T.kurbelPlan('2/4','zwei');
+
+test('Kurbel: Taktart von Marsch und Trepak laut Daten (Aufnahme und Katalog), Zählzeiten je Takt',()=>{
+  assert.equal(MARSCH_DO.takt,'4/4');assert.equal(MARSCH_DO.zaehlzeiten.length,16*4);
+  assert.equal(TREPAK_DO.takt,'2/4');assert.equal(TREPAK_DO.zaehlzeiten.length,48*2);
+  /* die Notenwerte des Katalogs (in Achteln) füllen jeden Takt genau: Marsch 8 Achtel (4/4), Trepak 4 Achtel (also 2/4, auch wenn der Katalog „2/2“ trägt) */
+  const rand=(k,achtel)=>{let s=0;const r=[];for(const[,w]of k.noten){s+=w;if(s%achtel===0)r.push(s/achtel)}return{r,summe:s}};   // Takte, die genau am Notenende enden
+  assert.equal(rand(KATALOG.melodien.marsch,8).r.length,4);assert.equal(rand(KATALOG.melodien.marsch,8).summe,32);       // vier volle Viervierteltakte
+  assert.equal(rand(KATALOG.melodien.trepak,4).r.length,4);assert.equal(rand(KATALOG.melodien.trepak,4).summe,16);       // vier volle Zweivierteltakte (4 Achtel je Takt)
+  assert.equal(KATALOG.melodien.trepak.takt,'2/2','der Katalog nennt den Trepak 2/2, die Notenwerte und die Aufnahme sagen 2/4: gezählt wird nach der Aufnahme');
+  assert.equal(T.STUECKE['marsch-drehorgel'].datei,'marsch/marsch-drehorgel-1-16.mp3');assert.equal(T.STUECKE['trepak-drehorgel'].katalog,'trepak');
+  assert.ok(MARSCH_DO&&TREPAK_DO&&btMarsch[1]>btMarsch[0]);
+  nah(60/abst(btMarsch),126,1);nah(60/abst(btTrepak),152,1)});
+
+test('Kurbel: welcher Knopf zu welchem Schlag; eine Umdrehung ist ein Takt, die Eins liegt oben',()=>{
+  assert.deepEqual([0,1,2,3,4,5,6,7].map(k=>T.kurbelKnopf(k,P4,'gegen')),[0,1,2,3,0,1,2,3]);   // oben, links, unten, rechts (die Reihenfolge des Auftraggebers)
+  assert.deepEqual([0,1,2,3,4].map(k=>T.kurbelKnopf(k,P4,'mit')),[0,3,2,1,0]);                    // andersherum
+  assert.deepEqual([0,1,2,3].map(k=>T.kurbelZahl(k,P4)),[1,2,3,4]);assert.deepEqual([4,5,-1].map(k=>T.kurbelZahl(k,P4)),[1,2,4]);
+  assert.deepEqual(T.KURBEL_POS,['oben','links','unten','rechts']);assert.equal(T.KURBEL_WORT[0],'EINS');
+  /* Vorzählen (negative Schläge) geht denselben Kreis rückwärts weiter: Schlag -4 ist wieder oben */
+  assert.deepEqual([-4,-3,-2,-1].map(k=>T.kurbelKnopf(k,P4,'gegen')),[0,1,2,3]);
+  /* Trepak (zwei Schläge je Takt): halbe Umdrehung je Schlag, die Eins immer oben; oder zwei Takte je Umdrehung */
+  assert.equal(P2.proTakt,2);assert.deepEqual([0,1,2,3].map(k=>T.kurbelKnopf(k,P2,'gegen')),[0,2,0,2]);
+  assert.deepEqual([0,1,2,3].map(k=>T.kurbelKnopf(k,P2z,'gegen')),[0,1,2,3]);assert.equal(P2z.takteJeUmdrehung,2);
+  assert.equal(T.kurbelZahlVonKnopf(1,P2,'gegen'),0);assert.equal(T.kurbelZahlVonKnopf(2,P2,'gegen'),2);assert.equal(T.kurbelZahlVonKnopf(3,P4,'mit'),2);
+  assert.equal(T.kurbelPlan('3/4').proTakt,4,'für andere Taktarten ist das Kurbeln nicht vorgesehen (nur 4/4 und 2/4), es fällt auf vier Schläge zurück')});
+
+test('Kurbel: Drehung des Bildes folgt der Reihenfolge, auch bei einem Sprung',()=>{
+  assert.equal(T.kurbelDrehung(-90,1,'gegen'),-90);assert.equal(T.kurbelDrehung(-90,1,'mit'),270);
+  assert.equal(T.kurbelDrehung(-90,0,'gegen'),0);assert.equal(T.kurbelDrehung(-90,0,'mit'),0);assert.equal(T.kurbelDrehung(0,0,'gegen'),-90);
+  /* vier Schritte der Reihe nach ergeben eine ganze Umdrehung (360 Grad) in der Richtung */
+  let w=-90,summe=0;for(const k of[1,2,3,0]){const d=T.kurbelDrehung(((w%360)+360)%360,k,'gegen');summe+=d;w+=d}
+  assert.equal(summe,-360)});
+
+test('Kurbel: Druck gegen den erwarteten Schlag, richtiger Knopf, Wiedereinstieg auf der Eins, falscher Knopf',()=>{
+  assert.deepEqual(T.kurbelDruckArt(1,1,P4,'gegen'),{art:'ok',k:1});
+  assert.deepEqual(T.kurbelDruckArt(3,1,P4,'gegen'),{art:'falsch',k:1});                       // der Zähler bleibt
+  assert.deepEqual(T.kurbelDruckArt(0,1,P4,'gegen'),{art:'eins',k:0});                         // die Eins: man findet hinein (nächste Eins, hier die dieses Takts)
+  assert.deepEqual(T.kurbelDruckArt(0,3,P4,'gegen'),{art:'eins',k:4});
+  assert.deepEqual(T.kurbelDruckArt(0,6,P4,'gegen'),{art:'eins',k:8});assert.equal(T.kurbelNaechsteEins(6,P4),8);assert.equal(T.kurbelNaechsteEins(5,P4),4);
+  assert.deepEqual(T.kurbelDruckArt(0,4,P4,'gegen'),{art:'ok',k:4});
+  /* Trepak mit zwei Takten je Umdrehung: die Eins liegt oben und unten; mit halber Umdrehung nur oben */
+  assert.deepEqual(T.kurbelDruckArt(2,3,P2z,'gegen'),{art:'eins',k:2});assert.deepEqual(T.kurbelDruckArt(0,3,P2z,'gegen'),{art:'eins',k:4});assert.deepEqual(T.kurbelDruckArt(1,2,P2z,'gegen'),{art:'falsch',k:2});
+  assert.deepEqual(T.kurbelDruckArt(0,1,P2,'gegen'),{art:'eins',k:2});assert.deepEqual(T.kurbelDruckArt(1,1,P2,'gegen'),{art:'falsch',k:1});
+  assert.deepEqual([0,1,2,3].map(k=>T.kurbelZahlVonKnopf(k,P2z,'gegen')),[1,2,1,2])});
+
+test('Kurbel, Art „folgt“: gleichmäßig im Tempo der Aufnahme ist Rate 1, schneller und langsamer ändern sie, Grenzen halten',()=>{
+  const irec=abst(btMarsch),mk=(ziel,leiern)=>T.kurbelNeu({irec,ziel,leiern});let z=mk(irec,.5),t=10;
+  assert.equal(T.kurbelRate(z,t),0,'vor dem ersten Druck steht die Musik');
+  z=T.kurbelDruck(z,t);nah(T.kurbelRate(z,t),1,1e-3);                           // Beginn: Zieltempo
+  for(let i=0;i<8;i++){t+=irec;z=T.kurbelDruck(z,t)}
+  nah(T.kurbelRate(z,t),1,1e-3);nah(T.kurbelRate(z,t+irec*.9),1,1e-3);          // gleichmäßig: Rate 1, solange der nächste Druck nicht überfällig ist
+  /* zu schnell: Abstand 0,85 der Aufnahme -> Rate nähert sich 1/0,85 = 1,18 (bei mittlerem Leiern liegt die Grenze bei 1,33) */
+  let s=mk(irec,.5);t=0;s=T.kurbelDruck(s,t);for(let i=0;i<10;i++){t+=irec*.85;s=T.kurbelDruck(s,t)}
+  nah(T.kurbelRate(s,t),1/.85,.02);
+  /* zu langsam: Abstand 1,2 -> 0,83 */
+  s=mk(irec,.5);t=0;s=T.kurbelDruck(s,t);for(let i=0;i<10;i++){t+=irec*1.2;s=T.kurbelDruck(s,t)}
+  nah(T.kurbelRate(s,t),1/1.2,.02);
+  /* Grenzen: sehr schnell oder langsam gekurbelt, die Rate bleibt in [min,max] (stark: 0,5 bis 1,5; sanft: 0,85 bis 1,15) */
+  const g1=T.kurbelGrenzen(1),g0=T.kurbelGrenzen(0);nah(g1.min,.5);nah(g1.max,1.5);nah(g0.min,.85);nah(g0.max,1.15);
+  s=mk(irec,1);t=0;s=T.kurbelDruck(s,t);for(let i=0;i<10;i++){t+=irec*.4;s=T.kurbelDruck(s,t)}
+  assert.equal(T.kurbelRate(s,t),1.5);
+  s=mk(irec,0);t=0;s=T.kurbelDruck(s,t);for(let i=0;i<10;i++){t+=irec*1.9;s=T.kurbelDruck(s,t)}
+  assert.equal(T.kurbelRate(s,t),.85)});
+
+test('Kurbel, Art „folgt“: ein einzelner Ausreißer leiert hörbar, aber nicht bis zum Anschlag; mehr „Leiern“ folgt dem Ausreißer stärker',()=>{
+  const irec=abst(btMarsch),lauf=leiern=>{let z=T.kurbelNeu({irec,ziel:irec,leiern}),t=0;z=T.kurbelDruck(z,t);for(let i=0;i<8;i++){t+=irec;z=T.kurbelDruck(z,t)}
+    t+=irec*1.5;z=T.kurbelDruck(z,t);const r=[T.kurbelRate(z,t)];for(let i=0;i<4;i++){t+=irec;z=T.kurbelDruck(z,t);r.push(T.kurbelRate(z,t))}return r};
+  const sanft=lauf(0),stark=lauf(1);
+  assert.ok(sanft[0]<1&&stark[0]<1,'ein später Druck macht die Musik langsamer');
+  assert.ok(stark[0]<sanft[0],'starkes Leiern folgt dem Ausreißer weiter');assert.ok(stark[0]>=.5-1e-9&&sanft[0]>=.85-1e-9);
+  for(const l of[sanft,stark]){assert.ok(l[4]>l[0]&&Math.abs(l[4]-1)<.12,'nach vier gleichmäßigen Drücken wieder fast bei 1')}
+  /* ein zu früher Druck macht sie schneller */
+  let z=T.kurbelNeu({irec,ziel:irec,leiern:.5}),t=0;z=T.kurbelDruck(z,t);for(let i=0;i<8;i++){t+=irec;z=T.kurbelDruck(z,t)}
+  t+=irec*.6;z=T.kurbelDruck(z,t);assert.ok(T.kurbelRate(z,t)>1)});
+
+test('Kurbel, Art „folgt“: Pause lässt die Musik innerhalb von etwa einem Schlag auslaufen, danach beginnt ein neuer Lauf',()=>{
+  const irec=abst(btMarsch);let z=T.kurbelNeu({irec,ziel:irec,leiern:.5}),t=0;z=T.kurbelDruck(z,t);for(let i=0;i<6;i++){t+=irec;z=T.kurbelDruck(z,t)}
+  const r=[];for(const f of[0,.5,1,1.25,1.5,1.75,2,2.2,3])r.push(T.kurbelRate(z,t+irec*f));
+  assert.equal(r[0],r[1]);assert.equal(r[1],r[2]);                              // bis zum fälligen Schlag unverändert
+  for(let i=3;i<r.length;i++)assert.ok(r[i]<=r[i-1]);                           // dann nur noch langsamer
+  assert.equal(r[7],0);assert.equal(r[8],0);assert.ok(r[3]>0&&r[3]<r[2]);       // steht nach 2,2 Abständen, läuft davor aus (Tonhöhe sinkt mit)
+  assert.ok(T.kurbelFaktor(z,t+irec*1.6)<.55);
+  /* Weiterkurbeln nach der Pause: neuer Lauf, Beginn im Zieltempo, nicht im alten Tempo */
+  const lauf0=z.lauf;t+=irec*5;z=T.kurbelDruck(z,t);assert.equal(z.lauf,lauf0+1);assert.equal(z.glatt,null);nah(T.kurbelRate(z,t),1,1e-3);
+  t+=irec*.8;z=T.kurbelDruck(z,t);assert.equal(z.lauf,lauf0+1);assert.ok(z.glatt!==null)});
+
+test('Kurbel, Art „folgt“: Rate und Stelle der Musik: Fortschritt wie setTargetAtTime, Schlagstellung rechnet hin und zurück, die Musik hängt an der Kurbel',()=>{
+  /* Fortschritt: kleine Schritte und ein großer Schritt ergeben dieselbe Stelle; Rate nähert sich dem Ziel */
+  let a={pos:5,r:1},b=a;const tau=.04;for(let i=0;i<100;i++)a=T.kurbelFortschritt(a.pos,a.r,1.4,.01,tau);b=T.kurbelFortschritt(b.pos,b.r,1.4,1,tau);
+  nah(a.pos,b.pos,1e-9);nah(a.r,b.r,1e-9);nah(a.r,1.4,1e-9);
+  assert.ok(T.kurbelFortschritt(0,1,1.4,.02,tau).pos>0.02&&T.kurbelFortschritt(0,1,1.4,.02,tau).pos<1.4*.02);   // zwischen alter und neuer Rate
+  const d10=btMarsch[11]-btMarsch[10],st=T.kurbelSchlagPos(btMarsch,btMarsch[10]+.3*d10);nah(st,10.3,1e-9);nah(T.kurbelPosVonSchlag(btMarsch,10.3),btMarsch[10]+.3*d10,1e-9);
+  nah(T.kurbelSchlagPos(btMarsch,btMarsch[0]-.1),-.1/(btMarsch[1]-btMarsch[0]),1e-9);nah(T.kurbelSchlagPos(btMarsch,btMarsch[63]),63,1e-9);
+  /* Phase: Die Musik soll nach dem Druck auf Schlag k bei k + vergangene Zeit/Abstand stehen, nie weiter als bis k+1 */
+  nah(T.kurbelPhasenFehler(3,.2,.4,3.2),.3);nah(T.kurbelPhasenFehler(3,5,.4,3.5),.5);nah(T.kurbelPhasenFehler(3,0,.4,3),0);
+  assert.equal(T.kurbelNachgeregelt(1,0),1);assert.equal(T.kurbelNachgeregelt(1,.3),1.15);assert.equal(T.kurbelNachgeregelt(1,5),1.2);assert.equal(T.kurbelNachgeregelt(1,-5),.8);assert.equal(T.kurbelNachgeregelt(0,1),0);
+  assert.ok(T.KURBEL_SPRUNG<1)});
+
+test('Kurbel, Art „folgt“: saubere Takte, nur Gutes wird gezählt; ein Takt ist sauber, wenn alle Abstände nah am Zieltempo sind',()=>{
+  const ziel=.5;let s=T.sauberNeu(P4,{ziel,toleranz:.25}),t=0,k=0,d=null,ev=[];
+  const druck=(abstand)=>{const r=T.sauberDruck(s,k,k===0?null:abstand);s=r.s;if(r.takt)ev.push(r.takt);k++};
+  for(let i=0;i<8;i++)druck(ziel);                                              // zwei saubere Takte
+  assert.deepEqual(ev.map(e=>e.sauber),[true,true]);assert.equal(s.serie,2);assert.equal(s.sauber,2);
+  /* ein zu später Abstand (1,6 mal) verdirbt genau diesen Takt: nichts wird gemeldet außer „nicht sauber“, die Reihe beginnt von vorn */
+  druck(ziel);druck(ziel*1.6);druck(ziel);druck(ziel);
+  assert.equal(ev[2].sauber,false);assert.equal(s.serie,0);assert.equal(s.beste,2);assert.equal(s.takte,3);
+  for(let i=0;i<4;i++)druck(ziel);assert.equal(ev[3].sauber,true);assert.equal(s.serie,1);assert.equal(s.sauber,3);   // mit der nächsten Eins geht es weiter
+  /* knapp an der Toleranz (±25 Prozent) zählt noch, darüber nicht */
+  for(const[f,ok]of[[1.2,true],[.8,true],[1.3,false],[.7,false]]){let z=T.sauberNeu(P4,{ziel,toleranz:.25}),kk=0,e=null;for(let i=0;i<4;i++){const r=T.sauberDruck(z,kk,kk===0?null:(i===2?ziel*f:ziel));z=r.s;if(r.takt)e=r.takt;kk++}assert.equal(e.sauber,ok,String(f))}
+  /* ein falscher Knopf mitten im Takt verdirbt ihn; ein Lauf, der mitten im Takt beginnt, zählt für diesen Takt nicht */
+  let z=T.sauberNeu(P4,{ziel,toleranz:.25}),e=null;for(let i=0;i<4;i++){if(i===2)z=T.sauberVerdorben(z);const r=T.sauberDruck(z,i,i?ziel:null);z=r.s;if(r.takt)e=r.takt}assert.equal(e.sauber,false);
+  z=T.sauberNeu(P4,{ziel,toleranz:.25});e=null;for(let i=2;i<4;i++){const r=T.sauberDruck(z,i,null);z=r.s;if(r.takt)e=r.takt}assert.equal(e.sauber,false);
+  /* Trepak (zwei Schläge je Takt) */
+  z=T.sauberNeu(P2,{ziel:.4,toleranz:.25});e=null;for(let i=0;i<2;i++){const r=T.sauberDruck(z,i,i?.4:null);z=r.s;if(r.takt)e=r.takt}assert.equal(e.sauber,true)});
+
+test('Kurbel, Art „fest“: Drücke gegen die Schläge, ein ausgelassener Schlag oder ein falscher Knopf bricht nichts ab, mit der nächsten Eins geht es weiter',()=>{
+  const I=.5,beats=Array.from({length:16},(_,k)=>10+k*I),mk=()=>T.festNeu(beats,P4,'gegen',I);
+  nah(T.festFenster(I),.225);nah(T.festSauber(I),.175);nah(T.festFenster(.8),.3);nah(T.festSauber(.8),.2);
+  const lauf=(aus,ver)=>{let z=mk(),ev=[];beats.forEach((b,k)=>{if(aus.includes(k))return;const kn=ver[k]!==undefined?ver[k]:T.kurbelKnopf(k,P4,'gegen');z=T.festDruck(z,kn,b+(k%2?.02:-.02)).z;const r=T.festZeit(z,b+.3);z=r.z;ev.push(...r.takte)});ev.push(...T.festZeit(z,999).takte);return{z:T.festZeit(z,999).z,ev:ev.filter((e,i,l)=>l.findIndex(x=>x.m===e.m)===i)}};
+  let r=lauf([],{});assert.deepEqual(r.ev.map(e=>e.sauber),[true,true,true,true]);assert.equal(r.z.serie,4);assert.equal(r.z.beste,4);
+  r=lauf([5],{});assert.deepEqual(r.ev.map(e=>e.sauber),[true,false,true,true]);assert.equal(r.z.serie,2);assert.equal(r.z.beste,2);assert.equal(r.z.saubere,3);   // der zweite Takt fehlt, ab der nächsten Eins ist es wieder sauber
+  r=lauf([],{9:3});assert.deepEqual(r.ev.map(e=>e.sauber),[true,true,false,true]);assert.equal(r.z.serie,1);                                                       // falscher Knopf (Schlag 9 ist „links“)
+  /* Abstand zum Schlag: im Fenster und sauber / im Fenster, aber nicht sauber / außerhalb */
+  let z=mk();let q=T.festDruck(z,0,10.17);assert.equal(q.art,'treffer');nah(q.abw,.17);assert.ok(q.punkte>20&&q.punkte<60);
+  q=T.festDruck(z,0,10.21);assert.equal(q.art,'treffer');q=T.festDruck(z,0,10.24);assert.equal(q.art,'frei');   // außerhalb des Fensters: zählt nicht, schadet nicht
+  /* ein Druck nimmt den nächsten freien Schlag, ein zweiter dicht dahinter nimmt keinen mehr */
+  z=T.festDruck(z,0,10.01).z;q=T.festDruck(z,0,10.03);assert.equal(q.art,'frei');
+  q=T.festDruck(mk(),1,10.0);assert.equal(q.richtig,false);                          // der falsche Knopf ist ein Treffer in der Zeit, aber nicht richtig
+  assert.equal(T.festZeit(mk(),9).takte.length,0);assert.equal(T.festZeit(mk(),10+3*I+.2).takte.length,0,'der Takt wird erst gewertet, wenn das Fenster des letzten Schlags vorbei ist');assert.equal(T.festZeit(mk(),10+3*I+.23).takte.length,1)});
+
+test('Kurbel, Einkurbeln: acht Schläge im Takt messen die Verzögerung des Geräts, falsche Knöpfe und freie Drücke schaden nicht',()=>{
+  let z=T.einkurbelnNeu(P4,'gegen');assert.equal(z.n,8);nah(z.schlag,.6);
+  const P=z.schlag;for(let k=0;k<8;k++){const r=T.einkurbelnDruck(z,T.kurbelKnopf(k,P4,'gegen'),k*P+.06);assert.equal(r.art,'ok');z=r.z}
+  assert.deepEqual(z.abw,Array(8).fill(60));assert.equal(T.versatzAusAbweichungen(z.abw,{mindest:3}).versatz,60);
+  z=T.einkurbelnNeu(P4,'gegen');let r=T.einkurbelnDruck(z,2,0);assert.equal(r.art,'falsch');assert.equal(r.z.abw.length,0);   // der falsche Knopf zählt nicht, folgenlos
+  assert.equal(T.einkurbelnDruck(z,0,-.5).art,'frei');assert.equal(T.einkurbelnDruck(z,0,.3).art,'ok');
+  assert.equal(T.einkurbelnZeit(z,3).fertig,false);assert.equal(T.einkurbelnZeit(z,7*P+P/2+.01).fertig,true);
+  const a=T.einkurbelnAnzeige(z,-1.5);assert.equal(a.k,0);assert.ok(a.vor>0);const b=T.einkurbelnAnzeige(z,2.5*P);assert.equal(b.vor,0);assert.equal(b.k,3);nah(b.anteil,.5,1e-9);
+  assert.equal(T.einkurbelnAnzeige(z,100).k,7)});
+
+test('Kurbel: Stufen und Sätze; nichts nennt einen Fehler',()=>{
+  assert.equal(T.KURBEL_STUFEN.length,4);assert.deepEqual(T.KURBEL_STUFEN.map(s=>s.nr),[1,2,3,4]);assert.equal(T.kurbelStufeWahl(9),1);assert.equal(T.kurbelStufeWahl(3),3);
+  assert.deepEqual(T.kurbelStufeAnzeige(1),{zahlen:true,licht:true,klick:'alle',eins:true,tempo:1});
+  assert.deepEqual(T.kurbelStufeAnzeige(2),{zahlen:false,licht:false,klick:'eins',eins:true,tempo:1});
+  assert.deepEqual(T.kurbelStufeAnzeige(3),{zahlen:false,licht:false,klick:'kein',eins:false,tempo:1});
+  assert.equal(T.kurbelStufeAnzeige(4).tempo,1.25);assert.equal(T.kurbelStufeAnzeige(4).licht,false);
+  for(const t of Object.values(T.PIP.kurbel)){assert.ok(t.length<=160,t);assert.doesNotMatch(t,/falsch|Fehler|leider|schlecht|verpasst|nochmal|zu früh|zu spät/i,t)}
+  assert.equal(T.INSTRUMENTE.drehorgel.knoepfe.length,1,'im Spiel bleibt die Drehorgel unverändert')});
