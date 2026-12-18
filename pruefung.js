@@ -25,7 +25,10 @@ const TONLAGE=/^([a-g])([#b]?)([0-8])$/; // Töne eines Instrumentenumfangs, a0 
 const tonHoehe=t=>{const m=typeof t==='string'?t.match(TONLAGE):null;return m?12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0):null}; // MIDI-Nummer, c4 = 60
 const INSTRUMENT_ARTEN=['schlag','melodie'];
 const tonDatei=t=>t.replace('#','is'); // Dateiname eines Einzeltons: cis5 statt c#5 (audio/spiel/<instrument>/<ton>.mp3) // Schlagwerk tippt mit, ein Melodieinstrument spielt die Melodie
-const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe); Dauer in Achteln
+const TON=/^[a-g][#b]?[3-6]$/,TON_MIN=57,TON_MAX=88; // Bereich a3 bis e6: so weit reicht das Notenbild (ansicht/notenbild.js, tonStufe); Ton r ist eine Pause
+const DAUERN=[1,1.5,2,3,4,6,8]; // Dauer in Achteln, vereinfachte Fassung (noten): Achtel und länger, auch punktierte Werte
+const DAUERN_PROFI=[0.25,0.5,0.75,1,1.5,2,3,4,6,8,1/3,2/3,4/3]; // das Original (profi.noten): dazu Zweiunddreißigstel, Sechzehntel, punktierte Sechzehntel und Triolen (drei Noten im Platz von zweien)
+const NOTENZEICHEN=/^[bs]{1,2}$/; // b = Haltebogen zur nächsten Note, s = Staccato
 const TAKT=/^([1-9]\d?)\/(2|4|8)$/; // Nenner 2, 4 oder 8: dann ist ein Schlag eine ganze Zahl von Achteln
 const FIGUR=/^[a-z0-9_-]+$/; // Name eines Figurenbilds img/fig/<name>.webp (ob die Datei da ist, prüft tests/raeume.test.js)
 const FIGUR_ARTEN=['gespraech','hoeren','figur'],EINTRITT_ARTEN=['gespraech','ansehen','figur','hoeren']; // Orte mit Figurenbild; Orte, die eintritt beim Betreten auslösen darf
@@ -715,15 +718,39 @@ function pruefeKatalog(KAT){
     for(const n of m.vorlaeufig===true||m.ohneBlatt===true?['name','fundort']:['name','fundort','ausschnitt','summen'])if(!text(m[n]))fe(n+' fehlt'); // ohne Blatt: nur Noten für ein Vorspiel, kein Ausschnitt, kein Summen
     const t=typeof m.takt==='string'?m.takt.match(TAKT):null;
     if(!t)fe('takt muss wie 4/4 aussehen (Nenner 2, 4 oder 8)');
+    const takt=t?(+t[1])*8/(+t[2]):0,gleich=(a,b)=>Math.abs(a-b)<1e-6;
+    /* eine Fassung (noten oder profi.noten): [Ton, Dauer] oder [Ton, Dauer, Zeichen]; liefert die Summe der Dauern in Achteln (null, wenn eine Note fehlerhaft ist) */
+    const fassung=(liste,wer,dauern,ganz)=>{
+      let summe=0,schlecht=0,toene=0,pos=0;const ueber=[]; // Noten ohne gültige Form oder Dauer ergeben keine Summe, ihr Fehler steht schon da
+      Array.from(liste).forEach((n,i)=>{ // Array.from macht Lücken sichtbar, forEach würde sie überspringen
+        const w=wer+'Note '+(i+1);
+        if(!(Array.isArray(n)&&(n.length===2||(n.length===3&&typeof n[2]==='string'&&NOTENZEICHEN.test(n[2]))))){schlecht++;return fe(w+' muss [Ton, Dauer] sein')}
+        const pause=n[0]==='r';
+        if(!(typeof n[0]==='string'&&(pause||(TON.test(n[0])&&tonHoehe(n[0])>=TON_MIN&&tonHoehe(n[0])<=TON_MAX))))fe(w+' hat einen ungültigen Ton '+n[0]);
+        else if(!pause)toene++;
+        if(pause&&n.length===3&&n[2].includes('b'))fe(w+': eine Pause hat keinen Haltebogen');
+        if(dauern.some(d=>typeof n[1]==='number'&&gleich(d,n[1]))||(m.ohneBlatt===true&&n[1]===12)){
+          if(takt&&((pos%takt>takt-1e-6)?0:pos%takt)+n[1]>takt+1e-6&&!(m.ohneBlatt===true&&n[1]===12))ueber.push(w);
+          summe+=n[1];pos+=n[1]}
+        else{schlecht++;fe(w+' hat eine ungültige Dauer '+n[1])}});
+      if(t&&!schlecht&&Math.abs(summe/takt-Math.round(summe/takt))>1e-6)fe(wer+'Noten füllen keine ganzen Takte ('+summe+' Achtel, Takt '+m.takt+')');
+      else if(!schlecht)for(const w of ueber)fe(w+' läuft über den Taktstrich'); // keine Note überschreitet einen Taktstrich (ein Haltebogen teilt sie)
+      if(ganz&&t&&!schlecht&&toene===0)fe(wer+'Noten ohne einen Ton');
+      return schlecht?null:summe};
+    let summe=null;
     if(!Array.isArray(m.noten)||m.noten.length<4)fe('noten brauchen mindestens 4 Töne');
-    else{
-      let summe=0,schlecht=0; // Noten ohne gültige Form oder Dauer ergeben keine Summe, ihr Fehler steht schon da
-      Array.from(m.noten).forEach((n,i)=>{ // Array.from macht Lücken sichtbar, forEach würde sie überspringen
-        const wer='Note '+(i+1);
-        if(!(Array.isArray(n)&&n.length===2)){schlecht++;return fe(wer+' muss [Ton, Dauer] sein')}
-        if(!(typeof n[0]==='string'&&TON.test(n[0])))fe(wer+' hat einen ungültigen Ton '+n[0]);
-        if(DAUERN.includes(n[1])||(m.ohneBlatt===true&&n[1]===12))summe+=n[1];else{schlecht++;fe(wer+' hat eine ungültige Dauer '+n[1])}}); // 12 (punktierte Ganze im 3/2) nur ohne Blatt: kein Notenbild
-      if(t&&!schlecht&&summe%((+t[1])*8/(+t[2]))!==0)fe('Noten füllen keine ganzen Takte ('+summe+' Achtel, Takt '+m.takt+')')}
+    else summe=fassung(m.noten,'',DAUERN,true);
+    if(m.profi!==undefined){ // das Original derselben Takte (K43): dieselbe Taktart, dieselben Takte, dazu kürzere Werte und Triolen
+      if(!(obj(m.profi)&&Array.isArray(m.profi.noten)&&m.profi.noten.length>=4))fe('profi.noten brauchen mindestens 4 Töne');
+      else{const p=fassung(m.profi.noten,'profi: ',DAUERN_PROFI,true);
+        if(p!==null&&summe!==null&&!gleich(p,summe))fe('profi hat '+p+' Achtel, noten haben '+summe+': sie decken nicht dieselben Takte')}}
+    const takte=summe!==null&&takt?Math.round(summe/takt):0;
+    if(m.takte!==undefined){ // welche Takte der Partitur das sind (für die Aufnahmen und ihre Zeiten)
+      if(!(Array.isArray(m.takte)&&m.takte.length===2&&m.takte.every(Number.isInteger)&&m.takte[0]>=1&&m.takte[0]<=m.takte[1]))fe('takte muss [von, bis] mit 1 ≤ von ≤ bis sein');
+      else if(takte&&m.takte[1]-m.takte[0]+1!==takte)fe('takte nennt '+(m.takte[1]-m.takte[0]+1)+' Takte, die Noten füllen '+takte)}
+    if(m.anfang!==undefined&&!(Number.isInteger(m.anfang)&&m.anfang>=1&&m.anfang<=4&&(!takte||m.anfang<=takte)))fe('anfang muss die Zahl der Takte für kleine Ansichten sein (1 bis 4, höchstens die Zahl der Takte)');
+    if(m.ausserUmfang!==undefined&&m.ausserUmfang!==true)fe('ausserUmfang muss true sein oder fehlen');
+    if(m.tonart!==undefined&&!(Number.isInteger(m.tonart)&&Math.abs(m.tonart)<=7))fe('tonart muss eine ganze Zahl von -7 bis 7 sein (Vorzeichen der Partitur)');
     if(m.klang!==undefined){
       if(!obj(m.klang))fe('klang muss ein Objekt sein');
       else for(const[n,d]of Object.entries(m.klang)){
@@ -761,8 +788,9 @@ function pruefeKatalog(KAT){
         if(!(Number.isInteger(i.lage)&&Math.abs(i.lage)<=3))fe('lage muss eine ganze Zahl von -3 bis 3 sein');
         if(!(u&&u[0]!==null&&u[1]!==null&&u[0]<u[1]))fe('umfang muss [tiefster, höchster Ton] sein, zum Beispiel [\'c5\',\'c7\']');
         else if(Number.isInteger(i.lage))for(const[mid,m]of Object.entries(KAT.melodien))if(obj(m)&&Array.isArray(m.noten)){
-          const h=m.noten.map(n=>Array.isArray(n)?tonHoehe(n[0]):null).filter(x=>x!==null).map(x=>x+12*i.lage);
-          if(h.some(x=>x<u[0]||x>u[1]))fe('Melodie '+mid+' liegt mit lage '+i.lage+' nicht im Umfang '+i.umfang[0]+' bis '+i.umfang[1])}}
+          const alle=[...m.noten,...(obj(m.profi)&&Array.isArray(m.profi.noten)?m.profi.noten:[])],rand=m.ausserUmfang===true?12:0; // ausserUmfang: Töne der Partitur liegen höchstens eine Oktave außerhalb (das Notenspiel setzt sie um eine Oktave)
+          const h=alle.map(n=>Array.isArray(n)?tonHoehe(n[0]):null).filter(x=>x!==null).map(x=>x+12*i.lage);
+          if(h.some(x=>x<u[0]-rand||x>u[1]+rand))fe('Melodie '+mid+' liegt mit lage '+i.lage+' nicht im Umfang '+i.umfang[0]+' bis '+i.umfang[1])}}
       if(i.klang!==undefined&&!(typeof i.klang==='string'&&/^audio\/instr\/[^\s]+\.mp3$/.test(i.klang)))fe('klang muss unter audio/instr/ liegen und auf .mp3 enden')}}
   const ids=new Set();
   Array.from(KAT.fragen).forEach((q,i)=>{

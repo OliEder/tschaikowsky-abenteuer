@@ -835,7 +835,7 @@ function erzeuge(opt={}){
   const instrArt=Object.values(obj(KAT.instrumente)).some(x=>einfach(x)&&x.art!==undefined);
   if(instrArt)P(['Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jedem gesammelten Melodieinstrument selbst spielen und mit dem gesammelten Schlagwerk mittippen. Klänge der Orte (Drehorgel, Spieluhr, Orchester) gibt es im Notizbuch nicht, nur das Summen.']);
   for(const[id,m]of Object.entries(obj(KAT.melodien))){
-    pruefeFelder(m,['name','fundort','ausschnitt','summen','klang','takt','noten','aehnlich','gehoertAls','ohneBlatt'],'KATALOG.melodien.'+id);
+    pruefeFelder(m,['name','fundort','ausschnitt','summen','klang','takt','noten','aehnlich','gehoertAls','ohneBlatt','tonart','takte','anfang','profi','ausserUmfang'],'KATALOG.melodien.'+id);
     if(m.ohneBlatt===true)P(['Ohne Notenblatt: Diese Melodie gehört zu keinem Blatt; sie erklingt nur, wenn jemand sie vorspielt, und ist nicht zu summen.'],0,'note');
     H(4,text(m.name)?m.name:id,'nb-mel-'+id);
     P(['Im Notizbuch zuerst als „Eine Melodie '+(text(m.fundort)?m.fundort:'unterwegs')+'“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt '+(text(m.takt)?m.takt:'unbekannt')+'.'],0);

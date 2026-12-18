@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit a103a46 vom 2026-12-18
+Stand der Daten: Commit d1d6570 vom 2026-12-19
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -5029,7 +5029,7 @@ Jedes Notenblatt ist zerrissen. Das Kind findet die Stücke, setzt sie zusammen,
 
 Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.
 
-**Richtige Lage, von links nach rechts:** 1. „Halbes Notenblatt aus dem Büro“ (Takt 1 bis 2, mit Notenschlüssel und Taktangabe); 2. „Halbes Notenblatt vom Markt“ (Takt 3, mit Schlussstrich). Alle Stücke richtig herum.
+**Richtige Lage, von links nach rechts:** 1. „Halbes Notenblatt aus dem Büro“ (Takt 1 bis 7, mit Notenschlüssel und Taktangabe); 2. „Halbes Notenblatt vom Markt“ (Takt 8 bis 16, mit Schlussstrich). Alle Stücke richtig herum.
 
 _Auf dem Blatt steht „Blumenwalzer“ (den Namen erfährt das Kind erst am Notenpult)._
 
@@ -5061,7 +5061,7 @@ _Die Fundstellen erscheinen erst, wenn Tschaikowski das Kind nach dem zweiten Bl
 
 Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.
 
-**Richtige Lage, von links nach rechts:** 1. „Notenstück aus dem Buch“ (Takt 1, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus dem Album“ (Takt 2 bis 3); 3. „Notenfetzen aus dem Plakat“ (Takt 4, mit Schlussstrich). Alle Stücke richtig herum.
+**Richtige Lage, von links nach rechts:** 1. „Notenstück aus dem Buch“ (Takt 1 bis 4, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus dem Album“ (Takt 5 bis 12); 3. „Notenfetzen aus dem Plakat“ (Takt 13 bis 16, mit Schlussstrich). Alle Stücke richtig herum.
 
 _Auf dem Blatt steht „Marsch“ (den Namen erfährt das Kind erst am Notenpult)._
 
@@ -5090,7 +5090,7 @@ _Auf dem Blatt steht „Marsch“ (den Namen erfährt das Kind erst am Notenpult
 
 Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.
 
-**Richtige Lage, von links nach rechts:** 1. „Notenstück aus der Mappe“ (Takt 1 bis 2, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus der Bonbontüte“ (Takt 3 bis 5); 3. „Notenstück vom Farbtopf“ (Takt 6 bis 8, mit Schlussstrich). Alle Stücke richtig herum.
+**Richtige Lage, von links nach rechts:** 1. „Notenstück aus der Mappe“ (Takt 1 bis 5, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus der Bonbontüte“ (Takt 6 bis 11); 3. „Notenstück vom Farbtopf“ (Takt 12 bis 16, mit Schlussstrich). Alle Stücke richtig herum.
 
 _Auf dem Blatt steht „Ouvertüre“ (den Namen erfährt das Kind erst am Notenpult)._
 
@@ -5121,7 +5121,7 @@ _Die Fundstellen erscheinen erst, wenn das Bühnenbild steht und das Stück auf 
 
 Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.
 
-**Richtige Lage, von links nach rechts:** 1. „Notenstück hinter der Kulisse“ (Takt 1, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus dem Notenstapel“ (Takt 2 bis 3); 3. „Notenstück aus der Marzipanschachtel“ (Takt 4, mit Schlussstrich). Alle Stücke richtig herum.
+**Richtige Lage, von links nach rechts:** 1. „Notenstück hinter der Kulisse“ (Takt 1 bis 5, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus dem Notenstapel“ (Takt 6 bis 11); 3. „Notenstück aus der Marzipanschachtel“ (Takt 12 bis 16, mit Schlussstrich). Alle Stücke richtig herum.
 
 _Auf dem Blatt steht „Tanz der Rohrflöten“ (den Namen erfährt das Kind erst am Notenpult)._
 
@@ -5152,7 +5152,7 @@ _Die Fundstellen erscheinen erst, wenn Ballettmeister Iwanow das Kind um Hilfe g
 
 Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.
 
-**Richtige Lage, von links nach rechts:** 1. „Notenstück aus der Teekarte“ (Takt 1, mit Notenschlüssel und Taktangabe); 2. „Notenstück von der Tanztafel“ (Takt 2 bis 3); 3. „Notenstück aus dem Schuhbeutel“ (Takt 4, mit Schlussstrich). Alle Stücke richtig herum.
+**Richtige Lage, von links nach rechts:** 1. „Notenstück aus der Teekarte“ (Takt 1 bis 5, mit Notenschlüssel und Taktangabe); 2. „Notenstück von der Tanztafel“ (Takt 6 bis 10); 3. „Notenstück aus dem Schuhbeutel“ (Takt 11 bis 14, mit Schlussstrich). Alle Stücke richtig herum.
 
 _Auf dem Blatt steht „Chinesischer Tanz“ (den Namen erfährt das Kind erst am Notenpult)._
 
@@ -5183,7 +5183,7 @@ _Die Fundstellen erscheinen erst, wenn das Stück auf dem fünften Blatt benannt
 
 Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.
 
-**Richtige Lage, von links nach rechts:** 1. „Notenstück von den Kaffeesäcken“ (Takt 1 bis 2, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus der Kiste“ (Takt 3 bis 5); 3. „Notenstück aus dem Schnittmodell“ (Takt 6 bis 7, mit Schlussstrich). Alle Stücke richtig herum.
+**Richtige Lage, von links nach rechts:** 1. „Notenstück von den Kaffeesäcken“ (Takt 1 bis 5, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus der Kiste“ (Takt 6 bis 11); 3. „Notenstück aus dem Schnittmodell“ (Takt 12 bis 16, mit Schlussstrich). Alle Stücke richtig herum.
 
 _Auf dem Blatt steht „Arabischer Tanz“ (den Namen erfährt das Kind erst am Notenpult)._
 
@@ -5213,7 +5213,7 @@ _Die Fundstellen erscheinen erst, wenn der Dirigent das Kind um das siebte Blatt
 
 Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.
 
-**Richtige Lage, von links nach rechts:** 1. „Notenstück vom Schlägel-Etui“ (Takt 1, mit Notenschlüssel und Taktangabe); 2. „Notenstück vom Klavier“ (Takt 2, mit Schlussstrich). Alle Stücke richtig herum.
+**Richtige Lage, von links nach rechts:** 1. „Notenstück vom Schlägel-Etui“ (Takt 1 bis 8, mit Notenschlüssel und Taktangabe); 2. „Notenstück vom Klavier“ (Takt 9 bis 16, mit Schlussstrich). Alle Stücke richtig herum.
 
 _Auf dem Blatt steht „Trepak“ (den Namen erfährt das Kind erst am Notenpult)._
 
@@ -5243,7 +5243,7 @@ _Die Fundstellen erscheinen erst, wenn das Stück auf dem siebten Blatt benannt 
 
 Liegen mindestens zwei Stücke dieses Blatts in der Tasche, bietet die Tasche „Zusammensetzen“ an: Die Stücke liegen gemischt da, manche auf dem Kopf. Das Kind schiebt sie in die richtige Reihenfolge und dreht sie richtig herum. Fehlt noch ein Stück, sagt das Spiel es.
 
-**Richtige Lage, von links nach rechts:** 1. „Notenstück von Warja“ (Takt 1, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus dem Notenkasten“ (Takt 2, mit Schlussstrich). Alle Stücke richtig herum.
+**Richtige Lage, von links nach rechts:** 1. „Notenstück von Warja“ (Takt 1 bis 6, mit Notenschlüssel und Taktangabe); 2. „Notenstück aus dem Notenkasten“ (Takt 7 bis 12, mit Schlussstrich). Alle Stücke richtig herum.
 
 _Auf dem Blatt steht „Tanz der Zuckerfee“ (den Namen erfährt das Kind erst am Notenpult)._
 
@@ -5416,7 +5416,7 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 #### Marsch
 
 - Im Notizbuch zuerst als „Eine Melodie vom Weihnachtsmarkt“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 4/4.
-- **Noten:** d″ (Viertel) · d″ (Viertel) · e″ (Viertel) · e″ (Viertel) · fis″ (Viertel) · d″ (Viertel) · e″ (Halbe) · d″ (Viertel) · d″ (Viertel) · e″ (Viertel) · e″ (Viertel) · fis″ (Viertel) · d″ (Viertel) · e″ (Halbe)  `d5:2 d5:2 e5:2 e5:2 f#5:2 d5:2 e5:4 d5:2 d5:2 e5:2 e5:2 f#5:2 d5:2 e5:4`
+- **Noten:** d″ (Achtel) · r (Achtel) · d″ (Viertel) · e″ (Achtel) · r (Achtel) · e″ (Achtel) · r (Achtel) · fis″ (Achtel) · r (Achtel) · d″ (Achtel) · r (Achtel) · e″ (Halbe) · d″ (Achtel) · r (Achtel) · d″ (Viertel) · e″ (Achtel) · r (Achtel) · e″ (Achtel) · r (Achtel) · fis″ (Achtel) · r (Achtel) · d″ (Achtel) · r (Achtel) · e″ (punktierte Viertel) · r (Achtel) · c″ (Achtel) · r (Achtel) · c″ (Achtel) · r (Achtel) · a′ (Achtel) · r (Achtel) · fis′ (Achtel) · r (Achtel) · h′ (Achtel) · r (Achtel) · h′ (Achtel) · r (Achtel) · g′ (Achtel) · r (Achtel) · e′ (Achtel) · r (Achtel) · fis′ (Achtel) · r (Achtel) · dis′ (Achtel) · r (Achtel) · g′ (Achtel) · r (Achtel) · e′ (Achtel) · r (Achtel) · c″ (Achtel) · r (Achtel) · a′ (Achtel) · r (Achtel) · d″ (Achtel) · r (punktierte Viertel) · d″ (Achtel) · r (Achtel) · d″ (Viertel) · e″ (Achtel) · r (Achtel) · e″ (Achtel) · r (Achtel) · fis″ (Achtel) · r (Achtel) · d″ (Achtel) · r (Achtel) · e″ (Halbe) · d″ (Achtel) · r (Achtel) · d″ (Viertel) · e″ (Achtel) · r (Achtel) · e″ (Achtel) · r (Achtel) · fis″ (Achtel) · r (Achtel) · d″ (Achtel) · r (Achtel) · e″ (punktierte Viertel) · r (Achtel) · c″ (Achtel) · r (Achtel) · c″ (Achtel) · r (Achtel) · a′ (Achtel) · r (Achtel) · fis′ (Achtel) · r (Achtel) · d″ (Achtel) · r (Achtel) · d″ (Achtel) · r (Achtel) · h′ (Achtel) · r (Achtel) · g′ (Achtel) · r (Achtel) · e″ (Achtel) · r (Achtel) · c″ (Achtel) · r (Achtel) · fis″ (Achtel) · r (Achtel) · d″ (Achtel) · r (Achtel) · g″ (Achtel) · r (Achtel) · e″ (Achtel) · r (Achtel) · dis″ (Achtel) · r (punktierte Viertel)  `d5:1 r:1 d5:2 e5:1 r:1 e5:1 r:1 f#5:1 r:1 d5:1 r:1 e5:4 d5:1 r:1 d5:2 e5:1 r:1 e5:1 r:1 f#5:1 r:1 d5:1 r:1 e5:3 r:1 c5:1 r:1 c5:1 r:1 a4:1 r:1 f#4:1 r:1 b4:1 r:1 b4:1 r:1 g4:1 r:1 e4:1 r:1 f#4:1 r:1 d#4:1 r:1 g4:1 r:1 e4:1 r:1 c5:1 r:1 a4:1 r:1 d5:1 r:3 d5:1 r:1 d5:2 e5:1 r:1 e5:1 r:1 f#5:1 r:1 d5:1 r:1 e5:4 d5:1 r:1 d5:2 e5:1 r:1 e5:1 r:1 f#5:1 r:1 d5:1 r:1 e5:3 r:1 c5:1 r:1 c5:1 r:1 a4:1 r:1 f#4:1 r:1 d5:1 r:1 d5:1 r:1 b4:1 r:1 g4:1 r:1 e5:1 r:1 c5:1 r:1 f#5:1 r:1 d5:1 r:1 g5:1 r:1 e5:1 r:1 d#5:1 r:3`
 - _**Klänge:** Orchesterfassung (marsch-orchester-1-16.mp3), Klavierfassung (marsch-klavier-1-16.mp3), Spieluhrfassung (marsch-spieluhr-1-16.mp3), gesummte Fassung (marsch-summen-1-16.mp3), Drehorgelfassung (marsch-drehorgel-1-16.mp3)_
 - _Das Kind hört sie als Drehorgelfassung (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [2. Marsch (Loge)](#ort-loge-prog2). Den Namen erfährt das Kind: [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel).
@@ -5425,7 +5425,7 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 #### Blumenwalzer
 
 - Im Notizbuch zuerst als „Eine Melodie aus der Spieluhr“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/4.
-- **Noten:** a′ (Viertel) · d″ (Viertel) · fis″ (Viertel) · g″ (punktierte Halbe) · fis″ (punktierte Halbe)  `a4:2 d5:2 f#5:2 g5:6 f#5:6`
+- **Noten:** a′ (Viertel) · d″ (Viertel) · fis″ (Viertel) · g″ (punktierte Halbe) · fis″ (punktierte Halbe) · fis″ (punktierte Halbe) · a′ (Viertel) · d″ (Viertel) · fis″ (Viertel) · g″ (Viertel) · fis″ (punktierte Viertel) · e″ (Achtel) · a″ (Halbe) · d″ (Viertel) · r (Viertel) · a′ (Achtel) · h′ (Achtel) · cis″ (Achtel) · d″ (Achtel) · dis″ (Achtel) · fis″ (Achtel) · dis″ (Achtel) · fis″ (Achtel) · e″ (Achtel) · r (Achtel) · r (Viertel) · c″ (Achtel) · d″ (Achtel) · dis″ (Achtel) · e″ (Achtel) · fis″ (Achtel) · a″ (Achtel) · fis″ (Achtel) · a″ (Achtel) · g″ (Achtel) · r (Achtel) · r (Viertel) · e″ (Achtel) · fis″ (Achtel) · g″ (Achtel) · a″ (Achtel) · b″ (Achtel) · cis‴ (Achtel) · h″ (Achtel) · b″ (Achtel) · h″ (Achtel) · cis‴ (Achtel) · e‴ (Achtel) · d‴ (Achtel) · cis‴ (Achtel) · d‴ (Achtel) · h″ (Achtel) · g″ (Achtel) · fis″ (Halbe) · e″ (Viertel) · e″ (Achtel) · dis″ (Achtel) · d″ (Achtel) · cis″ (Achtel) · h′ (Achtel) · b′ (Achtel)  `a4:2 d5:2 f#5:2 g5:6 f#5:6:b f#5:6 a4:2 d5:2 f#5:2 g5:2 f#5:3 e5:1 a5:4 d5:2 r:2 a4:1 b4:1 c#5:1 d5:1 d#5:1 f#5:1 d#5:1 f#5:1 e5:1 r:1 r:2 c5:1 d5:1 d#5:1 e5:1 f#5:1 a5:1 f#5:1 a5:1 g5:1 r:1 r:2 e5:1 f#5:1 g5:1 a5:1 bb5:1 c#6:1 b5:1 bb5:1 b5:1 c#6:1 e6:1 d6:1 c#6:1 d6:1 b5:1 g5:1 f#5:4 e5:2 e5:1 d#5:1 d5:1 c#5:1 b4:1 bb4:1`
 - _**Klänge:** Orchesterfassung (walzer-orchester-34-60.mp3), Klavierfassung (walzer-klavier-34-60.mp3), Spieluhrfassung (walzer-spieluhr-38-60.mp3), gesummte Fassung (walzer-summen-38-60.mp3)_
 - _Das Kind hört sie als Spieluhrfassung (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Spieluhr (Theaterbüro)](#ort-buero-spieluhr); [7. Blumenwalzer (Loge)](#ort-loge-prog7). Den Namen erfährt das Kind: [Spieluhr (Theaterbüro)](#ort-buero-spieluhr).
@@ -5434,8 +5434,8 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 <a id="nb-mel-zuckerfee"></a>
 #### Tanz der Zuckerfee
 
-- Im Notizbuch zuerst als „Eine Melodie aus der Musikdose“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/2.
-- **Noten:** g″ (Achtel) · e″ (Achtel) · g″ (Viertel) · fis″ (Viertel) · dis″ (Viertel) · e″ (Viertel) · d″ (punktierte Halbe)  `g5:1 e5:1 g5:2 f#5:2 d#5:2 e5:2 d5:6`
+- Im Notizbuch zuerst als „Eine Melodie aus der Musikdose“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/4.
+- **Noten:** r (Achtel) · g″ (Achtel) · g″ (Achtel) · fis″ (Achtel) · dis″ (Achtel) · e″ (Achtel) · d″ (Achtel) · d″ (Achtel) · cis″ (Achtel) · cis″ (Achtel) · c″ (Achtel) · c″ (Achtel) · h′ (Achtel) · c″ (Achtel) · h′ (Achtel) · r (Achtel) · r (Achtel) · g′ (Achtel) · g′ (Achtel) · fis′ (Achtel) · c″ (Achtel) · h′ (Achtel) · g″ (Achtel) · g″ (Achtel) · fis″ (Achtel) · fis″ (Achtel) · e″ (Achtel) · e″ (Achtel) · dis″ (Achtel) · e″ (Achtel) · dis″ (Achtel) · r (Achtel) · r (Achtel) · g″ (Achtel) · g″ (Achtel) · fis″ (Achtel) · dis″ (Achtel) · e″ (Achtel) · d″ (Achtel) · d″ (Achtel) · cis″ (Achtel) · cis″ (Achtel) · c″ (Achtel) · c″ (Achtel) · h′ (Achtel) · c″ (Achtel) · h′ (Achtel) · r (Achtel)  `r:1 g5:1:s g5:1:s f#5:1:s d#5:1:s e5:1:s d5:1:s d5:1:s c#5:1:s c#5:1:s c5:1:s c5:1:s b4:1:s c5:1:s b4:1:s r:1 r:1 g4:1:s g4:1:s f#4:1:s c5:1:s b4:1:s g5:1:s g5:1:s f#5:1 f#5:1 e5:1:s e5:1:s d#5:1:s e5:1:s d#5:1:s r:1 r:1 g5:1:s g5:1:s f#5:1:s d#5:1:s e5:1:s d5:1:s d5:1:s c#5:1:s c#5:1:s c5:1:s c5:1:s b4:1:s c5:1:s b4:1:s r:1`
 - _**Klänge:** Orchesterfassung (zuckerfee-orchester-1-16.mp3), Klavierfassung (zuckerfee-klavier-1-16.mp3), Spieluhrfassung (zuckerfee-spieluhr-5-16.mp3), gesummte Fassung (zuckerfee-summen-5-16.mp3)_
 - _Das Kind hört sie als Spieluhrfassung (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Musikdose (Buchladen)](#ort-buchladen-musikdose); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [8. Tanz der Zuckerfee (Loge)](#ort-loge-prog8). Den Namen erfährt das Kind: [Musikdose (Buchladen)](#ort-buchladen-musikdose).
@@ -5445,15 +5445,15 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 #### Ouvertüre
 
 - Im Notizbuch zuerst als „Eine Melodie aus dem Orchestergraben“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/4.
-- **Noten:** b′ (Viertel) · es″ (Viertel) · c″ (Achtel) · g″ (Achtel) · f″ (Achtel) · b′ (Achtel) · es″ (Achtel) · d″ (Achtel) · c″ (Achtel) · b′ (Achtel) · d″ (Viertel) · c″ (Viertel) · b′ (Viertel) · es″ (Viertel) · c″ (Achtel) · g″ (Achtel) · f″ (Achtel) · b″ (Achtel) · g″ (Achtel) · f″ (Achtel) · es″ (Achtel) · d″ (Achtel) · c″ (Achtel) · d″ (Achtel) · b′ (Viertel)  `bb4:2 eb5:2 c5:1 g5:1 f5:1 bb4:1 eb5:1 d5:1 c5:1 bb4:1 d5:2 c5:2 bb4:2 eb5:2 c5:1 g5:1 f5:1 bb5:1 g5:1 f5:1 eb5:1 d5:1 c5:1 d5:1 bb4:2`
+- **Noten:** b′ (Achtel) · r (Achtel) · es″ (Achtel) · r (Achtel) · c″ (Achtel) · g″ (Achtel) · f″ (Achtel) · b′ (Achtel) · es″ (Achtel) · d″ (Achtel) · c″ (Achtel) · b′ (Achtel) · d″ (Viertel) · c″ (Achtel) · r (Achtel) · b′ (Achtel) · r (Achtel) · es″ (Achtel) · r (Achtel) · c″ (Achtel) · g″ (Achtel) · f″ (Achtel) · b″ (Achtel) · g″ (Achtel) · f″ (Achtel) · es″ (Achtel) · d″ (Achtel) · c″ (Achtel) · d″ (Achtel) · b′ (Achtel) · r (Achtel) · b′ (Achtel) · r (Achtel) · es″ (Achtel) · r (Achtel) · c″ (Achtel) · g″ (Achtel) · f″ (Achtel) · b′ (Achtel) · es″ (Achtel) · d″ (Achtel) · c″ (Achtel) · b′ (Achtel) · d″ (Viertel) · c″ (Achtel) · r (Achtel) · b′ (Achtel) · r (Achtel) · es″ (Achtel) · r (Achtel) · c″ (Achtel) · g″ (Achtel) · f″ (Achtel) · b″ (Achtel) · g″ (Achtel) · f″ (Achtel) · es″ (Achtel) · d″ (Achtel) · c″ (Achtel) · d″ (Achtel) · b′ (Achtel) · d″ (Achtel)  `bb4:1:s r:1 eb5:1:s r:1 c5:1 g5:1:s f5:1:s bb4:1:s eb5:1 d5:1 c5:1:s bb4:1:s d5:2 c5:1 r:1 bb4:1:s r:1 eb5:1:s r:1 c5:1:s g5:1:s f5:1:s bb5:1 g5:1 f5:1:s eb5:1:s d5:1:s c5:1:s d5:1:s bb4:1:s r:1 bb4:1:s r:1 eb5:1:s r:1 c5:1 g5:1:s f5:1:s bb4:1:s eb5:1 d5:1 c5:1:s bb4:1:s d5:2 c5:1 r:1 bb4:1:s r:1 eb5:1:s r:1 c5:1:s g5:1:s f5:1:s bb5:1 g5:1 f5:1:s eb5:1:s d5:1:s c5:1:s d5:1:s bb4:1:s d5:1:s`
 - _**Klänge:** Orchesterfassung (ouverture-orchester-1-32.mp3), Klavierfassung (ouverture-klavier-1-32.mp3), gesummte Fassung (ouverture-summen-1-32.mp3), Streicherfassung (ouverture-streicher-1-32.mp3)_
 - Zu hören: [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [1. Ouvertüre (Loge)](#ort-loge-prog1). Den Namen erfährt das Kind: [Orchester (Orchestergraben)](#ort-orchestergraben-orchester).
 
 <a id="nb-mel-trepak"></a>
 #### Trepak
 
-- Im Notizbuch zuerst als „Eine Melodie vom Weihnachtsmarkt“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/2.
-- **Noten:** g″ (Viertel) · g″ (Achtel) · fis″ (Achtel) · g″ (Viertel) · g″ (Viertel) · e″ (Viertel) · d″ (Viertel) · c″ (Viertel) · e″ (Viertel)  `g5:2 g5:1 f#5:1 g5:2 g5:2 e5:2 d5:2 c5:2 e5:2`
+- Im Notizbuch zuerst als „Eine Melodie vom Weihnachtsmarkt“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/4.
+- **Noten:** g″ (Achtel) · g″ (Achtel) · g″ (Achtel) · g″ (Achtel) · e″ (Achtel) · d″ (Achtel) · c″ (Achtel) · e″ (Achtel) · d″ (Achtel) · d″ (Achtel) · d″ (Achtel) · d″ (Achtel) · h′ (Achtel) · a′ (Achtel) · g′ (Achtel) · h′ (Achtel) · a′ (Achtel) · a′ (Achtel) · g′ (Achtel) · g′ (Achtel) · fis′ (Achtel) · fis′ (Achtel) · a′ (Achtel) · a′ (Achtel) · h′ (Achtel) · h′ (Achtel) · g′ (Achtel) · g′ (Achtel) · a′ (Achtel) · g′ (Achtel) · a′ (Achtel) · e″ (Achtel) · g″ (Achtel) · g″ (Achtel) · g″ (Achtel) · g″ (Achtel) · e″ (Achtel) · d″ (Achtel) · c″ (Achtel) · e″ (Achtel) · d″ (Achtel) · d″ (Achtel) · d″ (Achtel) · d″ (Achtel) · h′ (Achtel) · a′ (Achtel) · g′ (Achtel) · h′ (Achtel) · a′ (Achtel) · a′ (Achtel) · g′ (Achtel) · g′ (Achtel) · fis′ (Achtel) · fis′ (Achtel) · a′ (Achtel) · a′ (Achtel) · h′ (Achtel) · h′ (Achtel) · a′ (Achtel) · a′ (Achtel) · g′ (Achtel) · e′ (Achtel) · g′ (Achtel) · r (Achtel)  `g5:1 g5:1 g5:1:s g5:1:s e5:1:s d5:1:s c5:1 e5:1 d5:1:s d5:1 d5:1:s d5:1:s b4:1:s a4:1:s g4:1:s b4:1 a4:1:s a4:1 g4:1:s g4:1 f#4:1:s f#4:1 a4:1:s a4:1 b4:1:s b4:1 g4:1:s g4:1 a4:1:s g4:1:s a4:1:s e5:1:s g5:1:s g5:1 g5:1:s g5:1:s e5:1:s d5:1:s c5:1 e5:1 d5:1:s d5:1 d5:1:s d5:1:s b4:1:s a4:1:s g4:1:s b4:1 a4:1:s a4:1 g4:1:s g4:1 f#4:1:s f#4:1 a4:1:s a4:1 b4:1:s b4:1 a4:1:s a4:1 g4:1 e4:1 g4:1 r:1`
 - _**Klänge:** Drehorgelfassung (trepak-drehorgel-1-48.mp3), Klavierfassung (trepak-klavier-1-48.mp3), Orchesterfassung (trepak-orchester-1-48.mp3), gesummte Fassung (trepak-summen-1-48.mp3)_
 - _Das Kind hört sie als Drehorgelfassung (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [5. Trepak (Loge)](#ort-loge-prog5). Den Namen erfährt das Kind: [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor).
@@ -5461,8 +5461,8 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 <a id="nb-mel-chinesisch"></a>
 #### Chinesischer Tanz
 
-- Im Notizbuch zuerst als „Eine Melodie aus der Teestube“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/2.
-- **Noten:** b″ (Halbe) · a″ (Viertel) · g″ (Viertel) · f″ (Ganze) · g″ (Halbe) · f″ (Ganze) · b′ (Halbe)  `bb5:4 a5:2 g5:2 f5:8 g5:4 f5:8 bb4:4`
+- Im Notizbuch zuerst als „Eine Melodie aus der Teestube“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 4/4.
+- **Noten:** b″ (Viertel) · a″ (Achtel) · g″ (Achtel) · f″ (Halbe) · g″ (Achtel) · r (Achtel) · f″ (Halbe) · b (Achtel) · r (Achtel) · r (Ganze) · r (Ganze) · b″ (Viertel) · a″ (Achtel) · g″ (Achtel) · f″ (Halbe) · g″ (Achtel) · r (Achtel) · f″ (Halbe) · b (Achtel) · r (Achtel) · r (Ganze) · r (punktierte Halbe) · g″ (Achtel) · d″ (Achtel) · a′ (Viertel) · g′ (Achtel) · a′ (Achtel) · f′ (Viertel) · g′ (Achtel) · a′ (Achtel) · b′ (Achtel) · r (Achtel) · b (Halbe) · f″ (Achtel) · r (Achtel) · r (Ganze) · r (punktierte Halbe) · g″ (Achtel) · d″ (Achtel) · a′ (Viertel) · g′ (Achtel) · a′ (Achtel) · f′ (Viertel) · g′ (Achtel) · a′ (Achtel) · b′ (Achtel) · r (Achtel) · b (Halbe) · f″ (Achtel) · r (Achtel)  `bb5:2 a5:1 g5:1 f5:4 g5:1:s r:1 f5:4 bb3:1 r:1 r:8 r:8 bb5:2 a5:1 g5:1 f5:4 g5:1:s r:1 f5:4 bb3:1 r:1 r:8 r:6 g5:1 d5:1 a4:2 g4:1 a4:1 f4:2 g4:1 a4:1 bb4:1 r:1 bb3:4 f5:1 r:1 r:8 r:6 g5:1 d5:1 a4:2 g4:1 a4:1 f4:2 g4:1 a4:1 bb4:1 r:1 bb3:4 f5:1 r:1`
 - _**Klänge:** floete (chinesisch-floete-2-16.mp3), Klavierfassung (chinesisch-klavier-1-16.mp3), Orchesterfassung (chinesisch-orchester-1-16.mp3), gesummte Fassung (chinesisch-summen-2-16.mp3)_
 - _Das Kind hört sie als floete (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Spieluhr (Teestube)](#ort-teestube-spieluhr); [4. Chinesischer Tanz (Loge)](#ort-loge-prog4). Den Namen erfährt das Kind: [Spieluhr (Teestube)](#ort-teestube-spieluhr).
@@ -5471,8 +5471,8 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 <a id="nb-mel-arabisch"></a>
 #### Arabischer Tanz
 
-- Im Notizbuch zuerst als „Eine Melodie aus dem Kaffeehaus“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/4.
-- **Noten:** b′ (Halbe) · c″ (Viertel) · d″ (Viertel) · d″ (Halbe) · d″ (punktierte Viertel) · c″ (Achtel) · d″ (Viertel) · c″ (Viertel) · b′ (Halbe) · c″ (Halbe) · d″ (Viertel) · b′ (Viertel) · a′ (Viertel) · g′ (Ganze)  `bb4:4 c5:2 d5:2 d5:4 d5:3 c5:1 d5:2 c5:2 bb4:4 c5:4 d5:2 bb4:2 a4:2 g4:8`
+- Im Notizbuch zuerst als „Eine Melodie aus dem Kaffeehaus“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/8.
+- **Noten:** b′ (Viertel) · c″ (Achtel) · d″ (Achtel) · d″ (Viertel) · d″ (Viertel) · d″ (Achtel) · c″ (Achtel) · b′ (Viertel) · c″ (Viertel) · d″ (Achtel) · b′ (Achtel) · a′ (Achtel) · g′ (Achtel) · g′ (punktierte Viertel) · g′ (Achtel) · r (Viertel) · b′ (Viertel) · c″ (Achtel) · d″ (Achtel) · d″ (Viertel) · d″ (Viertel) · d″ (Achtel) · c″ (Achtel) · b′ (Viertel) · c″ (Viertel) · d″ (Achtel) · es″ (Achtel) · es″ (Achtel) · d″ (Achtel) · d″ (Achtel) · c″ (Achtel) · c″ (Achtel) · c″ (Achtel) · b′ (Viertel)  `bb4:2 c5:1 d5:1:s d5:2 d5:2 d5:1 c5:1:s bb4:2 c5:2 d5:1 bb4:1:s a4:1 g4:1:b g4:3:b g4:1 r:2 bb4:2 c5:1 d5:1:s d5:2 d5:2 d5:1 c5:1:s bb4:2 c5:2 d5:1 eb5:1 eb5:1 d5:1 d5:1 c5:1 c5:1:s c5:1 bb4:2`
 - _**Klänge:** Klavierfassung (arabisch-klavier-5-32.mp3), Orchesterfassung (arabisch-orchester-5-32.mp3), gesummte Fassung (arabisch-summen-5-32.mp3), klarinette (arabisch-klarinette-5-32.mp3)_
 - _Das Kind hört sie als klarinette (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Musiker (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-musiker); [3. Arabischer Tanz (Loge)](#ort-loge-prog3). Den Namen erfährt das Kind: [Musiker (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-musiker).
@@ -5483,7 +5483,7 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 #### Spanischer Tanz
 
 - Im Notizbuch zuerst als „Eine Melodie vom Hafen“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/4.
-- **Noten:** f″ (Ganze) · es″ (Achtel) · d″ (Achtel) · cis″ (Achtel) · d″ (Achtel) · es″ (Viertel) · g″ (punktierte Viertel) · es″ (Achtel) · b′ (Viertel) · g′ (Achtel) · g′ (Achtel) · g′ (Achtel) · b′ (Achtel)  `f5:8 eb5:1 d5:1 c#5:1 d5:1 eb5:2 g5:3 eb5:1 bb4:2 g4:1 g4:1 g4:1 bb4:1`
+- **Noten:** r (Viertel) · f″ (Halbe) · f″ (Achtel) · r (Achtel) · dis″ (Achtel) · d″ (Achtel) · cis″ (Achtel) · d″ (Achtel) · dis″ (Achtel) · r (Achtel) · g″ (punktierte Viertel) · dis″ (Achtel) · b′ (Viertel) · g′ (Achtel) · g′ (Achtel) · g′ (Achtel) · b′ (Achtel) · gis′ (Viertel) · f′ (Achtel) · f′ (Achtel) · f′ (Achtel) · b′ (Achtel) · gis′ (Viertel) · f′ (Achtel) · f′ (Achtel) · f′ (Achtel) · b′ (Achtel) · g′ (Achtel) · r (Achtel) · b′ (punktierte Viertel) · g′ (Achtel) · dis′ (Achtel) · r (Achtel) · g′ (Achtel) · r (Achtel) · c″ (Achtel) · r (Achtel) · f″ (Achtel) · r (Achtel) · f″ (Halbe) · f″ (Achtel) · r (Achtel) · dis″ (Achtel) · d″ (Achtel) · cis″ (Achtel) · d″ (Achtel) · dis″ (Achtel) · b″ (Achtel) · g″ (Achtel) · dis″ (Achtel) · b′ (Achtel) · g′ (Achtel) · dis′ (Achtel) · r (Achtel) · g′ (Achtel) · g′ (Achtel) · g′ (Achtel) · b′ (Achtel) · gis′ (Viertel) · f′ (Achtel) · f′ (Achtel) · f′ (Achtel) · b′ (Achtel) · gis′ (Viertel) · f′ (Achtel) · f′ (Achtel) · f′ (Achtel) · b′ (Achtel) · g′ (Achtel) · r (Achtel) · dis′ (Halbe) · dis′ (Achtel) · r (Achtel) · g′ (Achtel) · r (Achtel) · c″ (Achtel) · r (Achtel)  `r:2 f5:4:b f5:1 r:1 d#5:1 d5:1 c#5:1 d5:1 d#5:1 r:1 g5:3 d#5:1 bb4:2 g4:1 g4:1 g4:1 bb4:1 g#4:2 f4:1 f4:1 f4:1 bb4:1 g#4:2 f4:1 f4:1 f4:1 bb4:1 g4:1 r:1 bb4:3 g4:1 d#4:1 r:1 g4:1 r:1 c5:1 r:1 f5:1 r:1 f5:4:b f5:1 r:1 d#5:1 d5:1 c#5:1 d5:1 d#5:1 bb5:1 g5:1 d#5:1 bb4:1 g4:1 d#4:1 r:1 g4:1 g4:1 g4:1 bb4:1 g#4:2 f4:1 f4:1 f4:1 bb4:1 g#4:2 f4:1 f4:1 f4:1 bb4:1 g4:1 r:1 d#4:4:b d#4:1 r:1 g4:1 r:1 c5:1 r:1`
 - _**Klänge:** hafen (spanisch-hafen-5-28.mp3), Klavierfassung (spanisch-klavier-1-28.mp3)_
 - _Das Kind hört sie als hafen (am Hören-Ort); im Notizbuch gibt es nur das Notenbild und das Summen._
 - Zu hören: [Matrose (Hafen)](#ort-hafen-matrose). Den Namen erfährt das Kind: [Matrose (Hafen)](#ort-hafen-matrose).
@@ -5492,15 +5492,15 @@ Hat das Kind eine Melodie gehört und benannt, kann es sie im Notizbuch mit jede
 <a id="nb-mel-schneeflocken"></a>
 #### Schneeflockenwalzer
 
-- Im Notizbuch zuerst als „Eine Melodie aus der Werkstatt des Bühnenbauers“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/2.
-- **Noten:** g″ (Viertel) · g″ (Achtel) · e″ (Achtel) · g″ (punktierte Halbe) · fis″ (Achtel) · cis″ (Achtel) · fis″ (punktierte Halbe) · e″ (Achtel) · c″ (Achtel) · e″ (punktierte Halbe) · e″ (Achtel) · h′ (Achtel) · e″ (punktierte Halbe) · c″ (Achtel) · ais′ (Achtel) · c″ (punktierte Halbe) · h′ (Achtel) · g′ (Achtel) · h′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · g′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · g′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · g′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · g′ (punktierte Halbe) · g′ (Achtel) · e′ (Achtel) · h′ (12 Achtel)  `g5:2 g5:1 e5:1 g5:6 f#5:1 c#5:1 f#5:6 e5:1 c5:1 e5:6 e5:1 b4:1 e5:6 c5:1 a#4:1 c5:6 b4:1 g4:1 b4:6 g4:1 e4:1 g4:6 g4:1 e4:1 g4:6 g4:1 e4:1 g4:6 g4:1 e4:1 g4:6 g4:1 e4:1 b4:12`
+- Im Notizbuch zuerst als „Eine Melodie aus der Werkstatt des Bühnenbauers“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 3/4.
+- **Noten:** g″ (Achtel) · g″ (Achtel) · g″ (Achtel) · r (Viertel) · fis″ (Achtel) · fis″ (Achtel) · r (Viertel) · e″ (Achtel) · e″ (Achtel) · r (Achtel) · r (Achtel) · e″ (Achtel) · e″ (Achtel) · r (Viertel) · c″ (Achtel) · c″ (Achtel) · r (Viertel) · h′ (Achtel) · h′ (Achtel) · r (Achtel) · r (Achtel) · g′ (Achtel) · g′ (Achtel) · r (Viertel) · g′ (Achtel) · g′ (Achtel) · r (Viertel) · g′ (Achtel) · g′ (Achtel) · r (Achtel) · r (Achtel) · g′ (Achtel) · g′ (Achtel) · r (Viertel) · g′ (Achtel) · h′ (Halbe) · r (Viertel)  `g5:1 g5:1 g5:1 r:2 f#5:1 f#5:1 r:2 e5:1 e5:1 r:1 r:1 e5:1 e5:1 r:2 c5:1 c5:1 r:2 b4:1 b4:1 r:1 r:1 g4:1 g4:1 r:2 g4:1 g4:1 r:2 g4:1 g4:1 r:1 r:1 g4:1 g4:1 r:2 g4:1 b4:4 r:2`
 - Zu hören: –. Den Namen erfährt das Kind: –.
 
 <a id="nb-mel-rohrfloeten"></a>
 #### Tanz der Rohrflöten
 
-- Im Notizbuch zuerst als „Eine Melodie aus dem Orchestergraben“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/2.
-- **Noten:** d′ (Achtel) · cis′ (Achtel) · d′ (Achtel) · cis′ (Achtel) · d′ (Viertel) · cis′ (Viertel) · e′ (Viertel) · d′ (Viertel) · fis″ (Halbe) · g″ (Achtel) · fis″ (Achtel) · g″ (Achtel) · fis″ (Achtel) · e″ (Achtel) · d″ (Achtel) · a′ (Achtel) · fis′ (Achtel) · d′ (Halbe) · cis″ (Halbe)  `d4:1 c#4:1 d4:1 c#4:1 d4:2 c#4:2 e4:2 d4:2 f#5:4 g5:1 f#5:1 g5:1 f#5:1 e5:1 d5:1 a4:1 f#4:1 d4:4 c#5:4`
+- Im Notizbuch zuerst als „Eine Melodie aus dem Orchestergraben“, mit Namen erst, wenn das Kind ihn erfahren hat. Takt 2/4.
+- **Noten:** d′ (Achtel) · d′ (Achtel) · d′ (Achtel) · cis′ (Achtel) · e′ (Achtel) · d′ (Achtel) · fis″ (Viertel) · g″ (Achtel) · g″ (Achtel) · e″ (Achtel) · a′ (Achtel) · d′ (Viertel) · cis″ (Viertel) · h′ (Achtel) · h (Achtel) · h (Achtel) · a (Achtel) · h′ (Achtel) · h (Achtel) · h (Achtel) · a (Achtel) · d″ (Achtel) · d′ (Achtel) · d′ (Achtel) · e′ (Achtel) · d′ (Achtel) · h (Achtel) · g″ (Achtel) · e″ (Achtel) · d′ (Achtel) · d′ (Achtel) · d′ (Achtel) · cis′ (Achtel) · e′ (Achtel) · d′ (Achtel) · fis″ (Viertel) · g″ (Achtel) · g″ (Achtel) · e″ (Achtel) · a′ (Achtel) · d′ (Viertel) · cis″ (Viertel) · h′ (Achtel) · h (Achtel) · h (Achtel) · a (Achtel) · d″ (Achtel) · d′ (Achtel) · d′ (Achtel) · cis′ (Achtel) · fis″ (Achtel) · fis′ (Achtel) · fis′ (Achtel) · fis′ (Achtel) · a′ (Achtel) · a′ (Achtel) · h′ (Achtel) · h′ (Achtel)  `d4:1:s d4:1:s d4:1:s c#4:1:s e4:1:s d4:1 f#5:2 g5:1:s g5:1:s e5:1 a4:1:s d4:2 c#5:2 b4:1:s b3:1:s b3:1:s a3:1:s b4:1:s b3:1:s b3:1:s a3:1:s d5:1:s d4:1:s d4:1:s e4:1:s d4:1:s b3:1:s g5:1 e5:1 d4:1:s d4:1:s d4:1:s c#4:1:s e4:1:s d4:1 f#5:2 g5:1:s g5:1:s e5:1 a4:1:s d4:2 c#5:2 b4:1:s b3:1:s b3:1:s a3:1:s d5:1:s d4:1:s d4:1:s c#4:1:s f#5:1:s f#4:1:s f#4:1:s f#4:1:s a4:1:s a4:1:s b4:1:s b4:1:s`
 - _**Klänge:** Orchesterfassung (rohrfloeten-orchester-1-18.mp3), Klavierfassung (rohrfloeten-klavier-1-18.mp3), gesummte Fassung (rohrfloeten-summen-3-18.mp3), Flötenfassung (rohrfloeten-floeten-3-18.mp3)_
 - Zu hören: [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [6. Tanz der Rohrflöten (Loge)](#ort-loge-prog6). Den Namen erfährt das Kind: [Flöten (Orchestergraben)](#ort-orchestergraben-floeten).
 
@@ -5647,7 +5647,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Marktstand (Weihnachtsmarkt)](#ort-markt-stand). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt_a-01` **Erzählerin:** Ein halbes Notenblatt vom Markt. Ein paar Noten, dann ein dicker Doppelstrich.
-  - _**Noten:** Takt 3: fis″; mit Schlussstrich; Risskante links._
+  - _**Noten:** Takt 8 bis 16: r · a′ · h′ · cis″ · d″ · dis″ · fis″ · dis″ · fis″ · e″ · r · r · c″ · d″ · dis″ · e″ · fis″ · a″ · fis″ · a″ · g″ · r · r · e″ · fis″ · g″ · a″ · b″ · cis‴ · h″ · b″ · h″ · cis‴ · e‴ · d‴ · cis‴ · d‴ · h″ · g″ · fis″ · e″ · e″ · dis″ · d″ · cis″ · h′ · b′; mit Schlussstrich; Risskante links._
 
 <a id="geg-blatt_b"></a>
 ### 📃 Halbes Notenblatt aus dem Büro
@@ -5657,7 +5657,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Papierkorb (Theaterbüro)](#ort-buero-papierkorb). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt_b-01` **Erzählerin:** Ein halbes Notenblatt aus dem Büro. Vorn steht ein geschwungener Schlüssel, daneben eine Drei über einer Vier.
-  - _**Noten:** Takt 1 bis 2: a′ · d″ · fis″ · g″; mit Notenschlüssel und Taktangabe 3/4; Risskante rechts._
+  - _**Noten:** Takt 1 bis 7: a′ · d″ · fis″ · g″ · fis″ · fis″ · a′ · d″ · fis″ · g″ · fis″ · e″ · a″ · d″; mit Notenschlüssel und Taktangabe 3/4; Risskante rechts._
 
 <a id="geg-blatt2_a"></a>
 ### 📄 Notenstück aus dem Buch
@@ -5667,7 +5667,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Buch am Fenster (Buchladen)](#ort-buchladen-buch). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt2_a-01` **Erzählerin:** Das Lesezeichen aus dem Buch: Vorn steht ein geschwungener Schlüssel, daneben eine Vier über einer Vier.
-  - _**Noten:** Takt 1: d″ · d″ · e″ · e″; mit Notenschlüssel und Taktangabe 4/4; Risskante rechts._
+  - _**Noten:** Takt 1 bis 4: d″ · r · d″ · e″ · r · e″ · r · fis″ · r · d″ · r · e″ · d″ · r · d″ · e″ · r · e″ · r · fis″ · r · d″ · r · e″ · r; mit Notenschlüssel und Taktangabe 4/4; Risskante rechts._
 
 <a id="geg-blatt2_b"></a>
 ### 📃 Notenstück aus dem Album
@@ -5677,7 +5677,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Fotoalbum (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-album). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt2_b-01` **Erzählerin:** Ein Notenstück aus dem Fotoalbum. An beiden Seiten ist es abgerissen.
-  - _**Noten:** Takt 2 bis 3: fis″ · d″ · e″ · d″ · d″ · e″ · e″; Risskante links und rechts._
+  - _**Noten:** Takt 5 bis 12: c″ · r · c″ · r · a′ · r · fis′ · r · h′ · r · h′ · r · g′ · r · e′ · r · fis′ · r · dis′ · r · g′ · r · e′ · r · c″ · r · a′ · r · d″ · r · d″ · r · d″ · e″ · r · e″ · r · fis″ · r · d″ · r · e″ · d″ · r · d″ · e″ · r · e″ · r · fis″ · r · d″ · r · e″ · r; Risskante links und rechts._
 
 <a id="geg-blatt2_c"></a>
 ### 📄 Notenfetzen aus dem Plakat
@@ -5687,7 +5687,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Pip mit dem Notenfetzen (An der Plakattafel)](#ort-plakatwand-fetzen). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt2_c-01` **Erzählerin:** Der Notenfetzen, der aus dem Plakat gefallen ist. Ein paar Noten, dann ein dicker Doppelstrich.
-  - _**Noten:** Takt 4: fis″ · d″ · e″; mit Schlussstrich; Risskante links._
+  - _**Noten:** Takt 13 bis 16: c″ · r · c″ · r · a′ · r · fis′ · r · d″ · r · d″ · r · h′ · r · g′ · r · e″ · r · c″ · r · fis″ · r · d″ · r · g″ · r · e″ · r · dis″ · r; mit Schlussstrich; Risskante links._
 
 <a id="geg-plakat"></a>
 ### 📜 Plakat
@@ -5723,7 +5723,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Dirigentenpult (Orchestergraben)](#ort-orchestergraben-pult). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt3_a-01` **Erzählerin:** Ein Notenstück aus der Mappe des Dirigenten. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.
-  - _**Noten:** Takt 1 bis 2: b′ · es″ · c″ · g″ · f″ · b′; mit Notenschlüssel und Taktangabe 2/4; Risskante rechts._
+  - _**Noten:** Takt 1 bis 5: b′ · r · es″ · r · c″ · g″ · f″ · b′ · es″ · d″ · c″ · b′ · d″ · c″ · r · b′ · r · es″ · r; mit Notenschlüssel und Taktangabe 2/4; Risskante rechts._
 
 <a id="geg-blatt3_b"></a>
 ### 📃 Notenstück aus der Bonbontüte
@@ -5733,7 +5733,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Klangstäbe (Süßwarenladen)](#ort-suesswaren-ladentisch). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt3_b-01` **Erzählerin:** Ein Notenstück, gefaltet wie eine Bonbontüte. Es riecht nach Zucker.
-  - _**Noten:** Takt 3 bis 5: es″ · d″ · c″ · b′ · d″ · c″ · b′ · es″; Risskante links und rechts._
+  - _**Noten:** Takt 6 bis 11: c″ · g″ · f″ · b″ · g″ · f″ · es″ · d″ · c″ · d″ · b′ · r · b′ · r · es″ · r · c″ · g″ · f″ · b′ · es″ · d″ · c″ · b′; Risskante links und rechts._
 
 <a id="geg-blatt3_c"></a>
 ### 📄 Notenstück vom Farbtopf
@@ -5743,7 +5743,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt3_c-01` **Erzählerin:** Ein Notenstück mit einem Farbklecks. Am Ende steht ein dicker Doppelstrich.
-  - _**Noten:** Takt 6 bis 8: c″ · g″ · f″ · b″ · g″ · f″ · es″ · d″ · c″ · d″ · b′; mit Schlussstrich; Risskante links._
+  - _**Noten:** Takt 12 bis 16: d″ · c″ · r · b′ · r · es″ · r · c″ · g″ · f″ · b″ · g″ · f″ · es″ · d″ · c″ · d″ · b′ · d″; mit Schlussstrich; Risskante links._
 
 <a id="geg-notenblatt3"></a>
 ### 📜 Drittes Notenblatt
@@ -5754,7 +5754,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - **Groß ansehen:**
   - `GEG-notenblatt3-01` **Erzählerin:** Das dritte Notenblatt, aus drei Stücken zusammengesetzt.
   - `GEG-notenblatt3-02` **Pip:** Schon das dritte! Wir sind richtig gut.
-  - _**Noten:** Takt 1 bis 8: b′ · es″ · c″ · g″ · f″ · b′ · es″ · d″ · c″ · b′ · d″ · c″ · b′ · es″ · c″ · g″ · f″ · b″ · g″ · f″ · es″ · d″ · c″ · d″ · b′; mit Notenschlüssel, Taktangabe 2/4 und Schlussstrich._
+  - _**Noten:** Takt 1 bis 16: b′ · r · es″ · r · c″ · g″ · f″ · b′ · es″ · d″ · c″ · b′ · d″ · c″ · r · b′ · r · es″ · r · c″ · g″ · f″ · b″ · g″ · f″ · es″ · d″ · c″ · d″ · b′ · r · b′ · r · es″ · r · c″ · g″ · f″ · b′ · es″ · d″ · c″ · b′ · d″ · c″ · r · b′ · r · es″ · r · c″ · g″ · f″ · b″ · g″ · f″ · es″ · d″ · c″ · d″ · b′ · d″; mit Notenschlüssel, Taktangabe 2/4 und Schlussstrich._
 - _Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze dritte Blatt gesehen hat._
 
 <a id="geg-blatt4_a"></a>
@@ -5764,8 +5764,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 - Woher: [Umgestürzte Kulissen (Werkstatt des Bühnenbauers)](#ort-buehnenbau-stimmung). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
-  - `GEG-blatt4_a-01` **Erzählerin:** Ein Notenstück mit einem Klecks Leim. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.
-  - _**Noten:** Takt 1: d′ · cis′ · d′ · cis′ · d′ · cis′; mit Notenschlüssel und Taktangabe 2/2; Risskante rechts._
+  - `GEG-blatt4_a-01` **Erzählerin:** Ein Notenstück mit einem Klecks Leim. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.
+  - _**Noten:** Takt 1 bis 5: d′ · d′ · d′ · cis′ · e′ · d′ · fis″ · g″ · g″ · e″ · a′ · d′ · cis″ · h′ · h · h · a; mit Notenschlüssel und Taktangabe 2/4; Risskante rechts._
 
 <a id="geg-blatt4_b"></a>
 ### 📃 Notenstück aus dem Notenstapel
@@ -5775,7 +5775,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt4_b-01` **Erzählerin:** Ein Notenstück aus dem Stapel des Dirigenten. An beiden Seiten ist es abgerissen.
-  - _**Noten:** Takt 2 bis 3: e′ · d′ · fis″ · g″ · fis″ · g″ · fis″ · e″ · d″ · a′ · fis′; Risskante links und rechts._
+  - _**Noten:** Takt 6 bis 11: h′ · h · h · a · d″ · d′ · d′ · e′ · d′ · h · g″ · e″ · d′ · d′ · d′ · cis′ · e′ · d′ · fis″ · g″ · g″ · e″ · a′; Risskante links und rechts._
 
 <a id="geg-blatt4_c"></a>
 ### 📄 Notenstück aus der Marzipanschachtel
@@ -5785,7 +5785,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Marzipanschachtel (Süßwarenladen)](#ort-suesswaren-schachtel). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt4_c-01` **Erzählerin:** Ein Notenstück, ein bisschen klebrig. Am Ende steht ein dicker Doppelstrich.
-  - _**Noten:** Takt 4: d′ · cis″; mit Schlussstrich; Risskante links._
+  - _**Noten:** Takt 12 bis 16: d′ · cis″ · h′ · h · h · a · d″ · d′ · d′ · cis′ · fis″ · fis′ · fis′ · fis′ · a′ · a′ · h′ · h′; mit Schlussstrich; Risskante links._
 
 <a id="geg-blatt5_a"></a>
 ### 📄 Notenstück aus der Teekarte
@@ -5794,8 +5794,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 - Woher: [Teekarte (Teestube)](#ort-teestube-teekarte). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
-  - `GEG-blatt5_a-01` **Erzählerin:** Ein Notenstück aus der Teekarte. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.
-  - _**Noten:** Takt 1: b″ · a″ · g″; mit Notenschlüssel und Taktangabe 2/2; Risskante rechts._
+  - `GEG-blatt5_a-01` **Erzählerin:** Ein Notenstück aus der Teekarte. Vorn steht ein Schlüssel, daneben eine Vier über einer Vier.
+  - _**Noten:** Takt 1 bis 5: b″ · a″ · g″ · f″ · g″ · r · f″ · b · r · r · r · b″ · a″ · g″ · f″; mit Notenschlüssel und Taktangabe 4/4; Risskante rechts._
 
 <a id="geg-blatt5_b"></a>
 ### 📃 Notenstück von der Tanztafel
@@ -5805,7 +5805,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Tafel mit den Tänzen (Ballettsaal)](#ort-ballettsaal-tafel). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt5_b-01` **Erzählerin:** Ein Notenstück, hinter der Tafel mit den Tänzen eingeklemmt. An beiden Seiten ist es abgerissen.
-  - _**Noten:** Takt 2 bis 3: f″ · g″ · f″; Risskante links und rechts._
+  - _**Noten:** Takt 6 bis 10: g″ · r · f″ · b · r · r · r · g″ · d″ · a′ · g′ · a′ · f′ · g′ · a′ · b′ · r · b · f″ · r; Risskante links und rechts._
 
 <a id="geg-blatt5_c"></a>
 ### 📄 Notenstück aus dem Schuhbeutel
@@ -5815,7 +5815,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Kolja auf der Bank (Ballettsaal)](#ort-ballettsaal-kolja_bank). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt5_c-01` **Erzählerin:** Ein Notenstück, zerknittert vom Beutel. Am Ende steht ein dicker Doppelstrich.
-  - _**Noten:** Takt 4: b′; mit Schlussstrich; Risskante links._
+  - _**Noten:** Takt 11 bis 14: r · r · g″ · d″ · a′ · g′ · a′ · f′ · g′ · a′ · b′ · r · b · f″ · r; mit Schlussstrich; Risskante links._
 
 <a id="geg-blatt6_a"></a>
 ### 📄 Notenstück von den Kaffeesäcken
@@ -5824,8 +5824,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 - Woher: [Kaffeesäcke (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-kaffeesaecke). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
-  - `GEG-blatt6_a-01` **Erzählerin:** Ein Notenstück, das zwischen den Kaffeesäcken steckte. Vorn steht ein Schlüssel, daneben eine Drei über einer Vier.
-  - _**Noten:** Takt 1 bis 2: b′ · c″ · d″ · d″; mit Notenschlüssel und Taktangabe 3/4; Risskante rechts._
+  - `GEG-blatt6_a-01` **Erzählerin:** Ein Notenstück, das zwischen den Kaffeesäcken steckte. Vorn steht ein Schlüssel, daneben eine Drei über einer Acht.
+  - _**Noten:** Takt 1 bis 5: b′ · c″ · d″ · d″ · d″ · d″ · c″ · b′ · c″ · d″; mit Notenschlüssel und Taktangabe 3/8; Risskante rechts._
 
 <a id="geg-blatt6_b"></a>
 ### 📃 Notenstück aus der Kiste
@@ -5835,7 +5835,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Kiste aus Paris (Hafen)](#ort-hafen-kiste_offen). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt6_b-01` **Erzählerin:** Ein Notenstück, in den Ritzen der Kiste aus Paris eingeklemmt. An beiden Seiten ist es abgerissen.
-  - _**Noten:** Takt 3 bis 5: d″ · c″ · d″ · c″ · b′ · c″ · d″; Risskante links und rechts._
+  - _**Noten:** Takt 6 bis 11: b′ · a′ · g′ · g′ · g′ · r · b′ · c″ · d″ · d″ · d″ · d″; Risskante links und rechts._
 
 <a id="geg-blatt6_c"></a>
 ### 📄 Notenstück aus dem Schnittmodell
@@ -5845,7 +5845,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Vorhang (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-vorhang). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt6_c-01` **Erzählerin:** Ein Notenstück, mit dem jemand eine wackelnde Taste unterlegt hatte. Am Ende steht ein dicker Doppelstrich.
-  - _**Noten:** Takt 6 bis 7: b′ · a′ · g′; mit Schlussstrich; Risskante links._
+  - _**Noten:** Takt 12 bis 16: c″ · b′ · c″ · d″ · es″ · es″ · d″ · d″ · c″ · c″ · c″ · b′; mit Schlussstrich; Risskante links._
 
 <a id="geg-frachtbrief"></a>
 ### 📨 Frachtbrief
@@ -5874,8 +5874,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 - Woher: [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
-  - `GEG-blatt7_a-01` **Erzählerin:** Ein Notenstück, unter einem Etui hervorgezogen. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.
-  - _**Noten:** Takt 1: g″ · g″ · fis″ · g″ · g″; mit Notenschlüssel und Taktangabe 2/2; Risskante rechts._
+  - `GEG-blatt7_a-01` **Erzählerin:** Ein Notenstück, unter einem Etui hervorgezogen. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.
+  - _**Noten:** Takt 1 bis 8: g″ · g″ · g″ · g″ · e″ · d″ · c″ · e″ · d″ · d″ · d″ · d″ · h′ · a′ · g′ · h′ · a′ · a′ · g′ · g′ · fis′ · fis′ · a′ · a′ · h′ · h′ · g′ · g′ · a′ · g′ · a′ · e″; mit Notenschlüssel und Taktangabe 2/4; Risskante rechts._
 
 <a id="geg-blatt7_b"></a>
 ### 📄 Notenstück vom Klavier
@@ -5885,7 +5885,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt7_b-01` **Erzählerin:** Ein Notenstück, das auf einem Klavier lag. Am Ende steht ein dicker Doppelstrich.
-  - _**Noten:** Takt 2: e″ · d″ · c″ · e″; mit Schlussstrich; Risskante links._
+  - _**Noten:** Takt 9 bis 16: g″ · g″ · g″ · g″ · e″ · d″ · c″ · e″ · d″ · d″ · d″ · d″ · h′ · a′ · g′ · h′ · a′ · a′ · g′ · g′ · fis′ · fis′ · a′ · a′ · h′ · h′ · a′ · a′ · g′ · e′ · g′ · r; mit Schlussstrich; Risskante links._
 
 <a id="geg-blatt8_a"></a>
 ### 📄 Notenstück von Warja
@@ -5894,8 +5894,8 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 
 - Woher: [Warja am Klavier (Ballettsaal)](#ort-ballettsaal-warja_ueben). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
-  - `GEG-blatt8_a-01` **Erzählerin:** Ein Notenstück aus Warjas Heft. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.
-  - _**Noten:** Takt 1: g″ · e″ · g″ · fis″ · dis″; mit Notenschlüssel und Taktangabe 2/2; Risskante rechts._
+  - `GEG-blatt8_a-01` **Erzählerin:** Ein Notenstück aus Warjas Heft. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.
+  - _**Noten:** Takt 1 bis 6: r · g″ · g″ · fis″ · dis″ · e″ · d″ · d″ · cis″ · cis″ · c″ · c″ · h′ · c″ · h′ · r · r · g′ · g′ · fis′ · c″ · h′ · g″ · g″; mit Notenschlüssel und Taktangabe 2/4; Risskante rechts._
 
 <a id="geg-blatt8_b"></a>
 ### 📄 Notenstück aus dem Notenkasten
@@ -5905,7 +5905,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - Woher: [Celesta (Probebühne)](#ort-probebuehne-celesta_b). Gebraucht für: [Zusammensetzen](#kombi).
 - **Groß ansehen:**
   - `GEG-blatt8_b-01` **Erzählerin:** Ein Notenstück aus dem Notenkasten eines Instruments. Am Ende steht ein dicker Doppelstrich.
-  - _**Noten:** Takt 2: e″ · d″; mit Schlussstrich; Risskante links._
+  - _**Noten:** Takt 7 bis 12: fis″ · fis″ · e″ · e″ · dis″ · e″ · dis″ · r · r · g″ · g″ · fis″ · dis″ · e″ · d″ · d″ · cis″ · cis″ · c″ · c″ · h′ · c″ · h′ · r; mit Schlussstrich; Risskante links._
 
 <a id="geg-plaettchen"></a>
 ### 🔩 Klangplättchen
@@ -5927,7 +5927,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - **Groß ansehen:**
   - `GEG-notenblatt8-01` **Erzählerin:** Das achte Notenblatt, aus zwei Stücken zusammengesetzt.
   - `GEG-notenblatt8-02` **Pip:** Alle acht Blätter! Jetzt kann es losgehen.
-  - _**Noten:** Takt 1 bis 2: g″ · e″ · g″ · fis″ · dis″ · e″ · d″; mit Notenschlüssel, Taktangabe 2/2 und Schlussstrich._
+  - _**Noten:** Takt 1 bis 12: r · g″ · g″ · fis″ · dis″ · e″ · d″ · d″ · cis″ · cis″ · c″ · c″ · h′ · c″ · h′ · r · r · g′ · g′ · fis′ · c″ · h′ · g″ · g″ · fis″ · fis″ · e″ · e″ · dis″ · e″ · dis″ · r · r · g″ · g″ · fis″ · dis″ · e″ · d″ · d″ · cis″ · cis″ · c″ · c″ · h′ · c″ · h′ · r; mit Notenschlüssel, Taktangabe 2/4 und Schlussstrich._
 - _Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze achte Blatt gesehen hat._
 
 <a id="geg-notenblatt7"></a>
@@ -5939,7 +5939,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - **Groß ansehen:**
   - `GEG-notenblatt7-01` **Erzählerin:** Das siebte Notenblatt, aus zwei Stücken zusammengesetzt.
   - `GEG-notenblatt7-02` **Pip:** Sieben von acht! Es fehlt nur noch eins.
-  - _**Noten:** Takt 1 bis 2: g″ · g″ · fis″ · g″ · g″ · e″ · d″ · c″ · e″; mit Notenschlüssel, Taktangabe 2/2 und Schlussstrich._
+  - _**Noten:** Takt 1 bis 16: g″ · g″ · g″ · g″ · e″ · d″ · c″ · e″ · d″ · d″ · d″ · d″ · h′ · a′ · g′ · h′ · a′ · a′ · g′ · g′ · fis′ · fis′ · a′ · a′ · h′ · h′ · g′ · g′ · a′ · g′ · a′ · e″ · g″ · g″ · g″ · g″ · e″ · d″ · c″ · e″ · d″ · d″ · d″ · d″ · h′ · a′ · g′ · h′ · a′ · a′ · g′ · g′ · fis′ · fis′ · a′ · a′ · h′ · h′ · a′ · a′ · g′ · e′ · g′ · r; mit Notenschlüssel, Taktangabe 2/4 und Schlussstrich._
 - _Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze siebte Blatt gesehen hat._
 
 <a id="geg-notenblatt6"></a>
@@ -5951,7 +5951,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - **Groß ansehen:**
   - `GEG-notenblatt6-01` **Erzählerin:** Das sechste Notenblatt, aus drei Stücken zusammengesetzt.
   - `GEG-notenblatt6-02` **Pip:** Sechs von acht! Es fehlen nur noch zwei.
-  - _**Noten:** Takt 1 bis 7: b′ · c″ · d″ · d″ · d″ · c″ · d″ · c″ · b′ · c″ · d″ · b′ · a′ · g′; mit Notenschlüssel, Taktangabe 3/4 und Schlussstrich._
+  - _**Noten:** Takt 1 bis 16: b′ · c″ · d″ · d″ · d″ · d″ · c″ · b′ · c″ · d″ · b′ · a′ · g′ · g′ · g′ · r · b′ · c″ · d″ · d″ · d″ · d″ · c″ · b′ · c″ · d″ · es″ · es″ · d″ · d″ · c″ · c″ · c″ · b′; mit Notenschlüssel, Taktangabe 3/8 und Schlussstrich._
 - _Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze sechste Blatt gesehen hat._
 
 <a id="geg-notenblatt5"></a>
@@ -5963,7 +5963,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - **Groß ansehen:**
   - `GEG-notenblatt5-01` **Erzählerin:** Das fünfte Notenblatt, aus drei Stücken zusammengesetzt.
   - `GEG-notenblatt5-02` **Pip:** Schon das fünfte! Es fehlen nur noch drei.
-  - _**Noten:** Takt 1 bis 4: b″ · a″ · g″ · f″ · g″ · f″ · b′; mit Notenschlüssel, Taktangabe 2/2 und Schlussstrich._
+  - _**Noten:** Takt 1 bis 14: b″ · a″ · g″ · f″ · g″ · r · f″ · b · r · r · r · b″ · a″ · g″ · f″ · g″ · r · f″ · b · r · r · r · g″ · d″ · a′ · g′ · a′ · f′ · g′ · a′ · b′ · r · b · f″ · r · r · r · g″ · d″ · a′ · g′ · a′ · f′ · g′ · a′ · b′ · r · b · f″ · r; mit Notenschlüssel, Taktangabe 4/4 und Schlussstrich._
 - _Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze fünfte Blatt gesehen hat._
 
 <a id="geg-notenblatt4"></a>
@@ -5975,7 +5975,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - **Groß ansehen:**
   - `GEG-notenblatt4-01` **Erzählerin:** Das vierte Notenblatt, aus drei Stücken zusammengesetzt.
   - `GEG-notenblatt4-02` **Pip:** Vier Blätter! Die Hälfte ist geschafft.
-  - _**Noten:** Takt 1 bis 4: d′ · cis′ · d′ · cis′ · d′ · cis′ · e′ · d′ · fis″ · g″ · fis″ · g″ · fis″ · e″ · d″ · a′ · fis′ · d′ · cis″; mit Notenschlüssel, Taktangabe 2/2 und Schlussstrich._
+  - _**Noten:** Takt 1 bis 16: d′ · d′ · d′ · cis′ · e′ · d′ · fis″ · g″ · g″ · e″ · a′ · d′ · cis″ · h′ · h · h · a · h′ · h · h · a · d″ · d′ · d′ · e′ · d′ · h · g″ · e″ · d′ · d′ · d′ · cis′ · e′ · d′ · fis″ · g″ · g″ · e″ · a′ · d′ · cis″ · h′ · h · h · a · d″ · d′ · d′ · cis′ · fis″ · fis′ · fis′ · fis′ · a′ · a′ · h′ · h′; mit Notenschlüssel, Taktangabe 2/4 und Schlussstrich._
 - _Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze vierte Blatt gesehen hat._
 
 <a id="geg-notenblatt2"></a>
@@ -5987,7 +5987,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - **Groß ansehen:**
   - `GEG-notenblatt2-01` **Erzählerin:** Das zweite Notenblatt, aus drei Stücken zusammengesetzt.
   - `GEG-notenblatt2-02` **Pip:** Drei Stücke, ein Blatt. Gut gemacht!
-  - _**Noten:** Takt 1 bis 4: d″ · d″ · e″ · e″ · fis″ · d″ · e″ · d″ · d″ · e″ · e″ · fis″ · d″ · e″; mit Notenschlüssel, Taktangabe 4/4 und Schlussstrich._
+  - _**Noten:** Takt 1 bis 16: d″ · r · d″ · e″ · r · e″ · r · fis″ · r · d″ · r · e″ · d″ · r · d″ · e″ · r · e″ · r · fis″ · r · d″ · r · e″ · r · c″ · r · c″ · r · a′ · r · fis′ · r · h′ · r · h′ · r · g′ · r · e′ · r · fis′ · r · dis′ · r · g′ · r · e′ · r · c″ · r · a′ · r · d″ · r · d″ · r · d″ · e″ · r · e″ · r · fis″ · r · d″ · r · e″ · d″ · r · d″ · e″ · r · e″ · r · fis″ · r · d″ · r · e″ · r · c″ · r · c″ · r · a′ · r · fis′ · r · d″ · r · d″ · r · h′ · r · g′ · r · e″ · r · c″ · r · fis″ · r · d″ · r · g″ · r · e″ · r · dis″ · r; mit Notenschlüssel, Taktangabe 4/4 und Schlussstrich._
 - _Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze zweite Blatt gesehen hat._
 
 <a id="geg-notenblatt"></a>
@@ -5999,7 +5999,7 @@ _Tippt das Kind einen Gegenstand in der Leiste an und schaut ihn groß an, komme
 - **Groß ansehen:**
   - `GEG-notenblatt-01` **Erzählerin:** Das ganze Notenblatt. Die Noten laufen über die Risskante hinweg.
   - `GEG-notenblatt-02` **Pip:** Wie das wohl klingt?
-  - _**Noten:** Takt 1 bis 3: a′ · d″ · fis″ · g″ · fis″; mit Notenschlüssel, Taktangabe 3/4 und Schlussstrich._
+  - _**Noten:** Takt 1 bis 16: a′ · d″ · fis″ · g″ · fis″ · fis″ · a′ · d″ · fis″ · g″ · fis″ · e″ · a″ · d″ · r · a′ · h′ · cis″ · d″ · dis″ · fis″ · dis″ · fis″ · e″ · r · r · c″ · d″ · dis″ · e″ · fis″ · a″ · fis″ · a″ · g″ · r · r · e″ · fis″ · g″ · a″ · b″ · cis‴ · h″ · b″ · h″ · cis‴ · e‴ · d‴ · cis‴ · d‴ · h″ · g″ · fis″ · e″ · e″ · dis″ · d″ · cis″ · h′ · b′; mit Notenschlüssel, Taktangabe 3/4 und Schlussstrich._
 - _Knopf „Summen“ beim Ansehen, sobald Tschaikowski das ganze erste Blatt gesehen hat._
 
 <a id="geg-schluessel"></a>
@@ -6661,6 +6661,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit a103a46 vom 2026-12-18
+Stand der Daten: Commit d1d6570 vom 2026-12-19
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

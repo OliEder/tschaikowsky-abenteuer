@@ -551,11 +551,11 @@ const P4=T.kurbelPlan('4/4'),P2=T.kurbelPlan('2/4'),P2z=T.kurbelPlan('2/4','zwei
 test('Kurbel: Taktart von Marsch und Trepak laut Daten (Aufnahme und Katalog), Zählzeiten je Takt',()=>{
   assert.equal(MARSCH_DO.takt,'4/4');assert.equal(MARSCH_DO.zaehlzeiten.length,16*4);
   assert.equal(TREPAK_DO.takt,'2/4');assert.equal(TREPAK_DO.zaehlzeiten.length,48*2);
-  /* die Notenwerte des Katalogs (in Achteln) füllen jeden Takt genau: Marsch 8 Achtel (4/4), Trepak 4 Achtel (also 2/4, auch wenn der Katalog „2/2“ trägt) */
+  /* die Notenwerte des Katalogs (in Achteln) füllen jeden Takt genau: Marsch 8 Achtel (4/4), Trepak 4 Achtel (2/4, seit K43 auch im Katalog); beide Stücke haben 16 Takte */
   const rand=(k,achtel)=>{let s=0;const r=[];for(const[,w]of k.noten){s+=w;if(s%achtel===0)r.push(s/achtel)}return{r,summe:s}};   // Takte, die genau am Notenende enden
-  assert.equal(rand(KATALOG.melodien.marsch,8).r.length,4);assert.equal(rand(KATALOG.melodien.marsch,8).summe,32);       // vier volle Viervierteltakte
-  assert.equal(rand(KATALOG.melodien.trepak,4).r.length,4);assert.equal(rand(KATALOG.melodien.trepak,4).summe,16);       // vier volle Zweivierteltakte (4 Achtel je Takt)
-  assert.equal(KATALOG.melodien.trepak.takt,'2/2','der Katalog nennt den Trepak 2/2, die Notenwerte und die Aufnahme sagen 2/4: gezählt wird nach der Aufnahme');
+  assert.equal(rand(KATALOG.melodien.marsch,8).r.length,16);assert.equal(rand(KATALOG.melodien.marsch,8).summe,128);       // 16 volle Viervierteltakte
+  assert.equal(rand(KATALOG.melodien.trepak,4).r.length,16);assert.equal(rand(KATALOG.melodien.trepak,4).summe,64);       // 16 volle Zweivierteltakte (4 Achtel je Takt)
+  assert.equal(KATALOG.melodien.trepak.takt,'2/4','der Katalog nennt den Trepak wie die Partitur und die Aufnahme 2/4');
   assert.equal(T.STUECKE['marsch-drehorgel'].datei,'marsch/marsch-drehorgel-1-16.mp3');assert.equal(T.STUECKE['trepak-drehorgel'].katalog,'trepak');
   assert.ok(MARSCH_DO&&TREPAK_DO&&btMarsch[1]>btMarsch[0]);
   nah(60/abst(btMarsch),126,1);nah(60/abst(btTrepak),152,1)});

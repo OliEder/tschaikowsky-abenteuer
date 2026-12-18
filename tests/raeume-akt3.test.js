@@ -134,12 +134,12 @@ test('Blatt 5 ohne Freigabe von Akt 3: Teestube, Tafel und Pult 5 gibt es nicht;
   assert.equal(WELT.sichtbar(z,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),false,'mit auftrag3 weicht es; auftrag3 setzt nur Iwanow, und den gibt es ohne Freigabe nicht');
   const y=endeAkt2();WELT.freigabe(y,AKTE_ZU3);assert.equal(WELT.sichtbar(y,ort('arbeitszimmer','notenpult4'),'arbeitszimmer'),true);
 });
-test('Blatt 5: der Chinesische Tanz hat Noten (sieben Töne, vier Takte in doppelten Notenwerten als 2/2); Stück A fragt mit der Flötenfassung, Stück B ordnet vier Tänze vier Ländern zu; keine Hörfrage mit Takt-Mittippen vorerst',()=>{
-  const m=KATALOG.melodien.chinesisch;assert.equal(m.takt,'2/2');assert.equal(m.noten.length,7,'wie melodie in zeiten.json');assert.equal(m.noten.reduce((a,n)=>a+n[1],0),32);assert.equal(m.vorlaeufig,undefined,'die Solofassung floete liegt vor');
+test('Blatt 5: der Chinesische Tanz hat Noten (Takte 3 bis 16 im 4/4-Takt der Partitur); Stück A fragt mit der Flötenfassung, Stück B ordnet vier Tänze vier Ländern zu; keine Hörfrage mit Takt-Mittippen vorerst',()=>{
+  const m=KATALOG.melodien.chinesisch;assert.equal(m.takt,'4/4');assert.deepEqual(m.takte,[3,16]);assert.equal(m.noten.reduce((a,n)=>a+n[1],0),14*8,'vierzehn Takte zu acht Achteln');assert.equal(m.vorlaeufig,undefined,'die Solofassung floete liegt vor');
   assert.deepEqual(ort('teestube','teekarte').raetsel.klaenge,[{melodie:'chinesisch',fassung:'floete'}]);
   const q=ort('ballettsaal','tafel').raetsel;assert.equal(q.paare.length,4);assert.deepEqual(q.paare.map(p=>p.passt).sort(),q.antworten.map(a=>a.id).sort());
   assert.deepEqual(ort('ballettsaal','tafel').braucht.sort(),['kennt:arabisch','kennt:chinesisch','kennt:spanisch','kennt:trepak'],'nur, was das Kind gehört und benannt bekam');
-  const k=KOMBI.find(x=>x.id==='b5');assert.equal(k.melodie,'chinesisch');assert.deepEqual(k.stuecke.map(s=>s.takte),[[1,1],[2,3],[4,4]]);
+  const k=KOMBI.find(x=>x.id==='b5');assert.equal(k.melodie,'chinesisch');assert.deepEqual(k.stuecke.map(s=>s.takte),[[1,5],[6,10],[11,14]]);
 });
 
 /* ---- Klangdateien der Klangwerkstatt für Akt 3 (Abgabe vom 16.12.2026, auf strang/medien) ---- */
@@ -155,13 +155,18 @@ test('Katalog Akt 3: klang nennt die gelieferten Dateien (Fassung und Takte im N
   assert.equal(ort('teestube','spieluhr').fassung,'floete','die Teestube spielt die Solofassung');
   assert.equal(KATALOG.melodien.spanisch.ohneBlatt,true);
 });
-test('Katalog Akt 3: Note i der Melodie gehört zum Eintrag melodie[i] in zeiten.json jeder Klangdatei (mitlaufende Marke, Mittippen); die Töne stimmen mit der Tonhöhe der Fassung überein (bis auf Oktaven)',()=>{
+test('Katalog Akt 3: die Takte der langen Fassungen liegen in jeder Klangdatei (Taktzeiten in zeiten.json); wo die Aufnahme die Einsätze der Stimme nennt, stehen die Töne an derselben Stelle (bis auf Oktaven)',()=>{
   const Z=JSON.parse(fs.readFileSync(path.join(__dirname,'../audio/stuecke/zeiten.json'),'utf8')).dateien,K=KATALOG.melodien;
   const midi=t=>{const[,n,v,o]=t.match(/^([a-g])([#b]?)(\d)$/),b={c:0,d:2,e:4,f:5,g:7,a:9,b:11}[n];return(+o+1)*12+b+(v==='#'?1:v==='b'?-1:0)};
   for(const m of AKT3_MELODIEN)for(const[f,pfad]of Object.entries(K[m].klang)){const e=Z[pfad.slice('audio/stuecke/'.length)];assert.ok(e,pfad+' fehlt in zeiten.json');
+    assert.ok(e.erster_takt<=K[m].takte[0]&&K[m].takte[1]<=e.letzter_takt,pfad+': Takte '+K[m].takte+' liegen nicht in '+e.erster_takt+' bis '+e.letzter_takt);
+    for(const[b]of[K[m].takte])assert.ok(e.takte.some(t=>t[0]===b),pfad+': Taktzeit von Takt '+b);
     if(f==='summen'||!e.melodie)continue;
-    assert.ok(e.melodie.length>=K[m].noten.length,pfad+': melodie hat '+e.melodie.length+' Einträge, die Noten '+K[m].noten.length);
-    K[m].noten.forEach((n,i)=>assert.equal(Math.abs(midi(n[0])-e.melodie[i].midi)%12,0,pfad+': Note '+(i+1)+' '+n[0]+' gegen midi '+e.melodie[i].midi))}
+    const be=K[m].takt.split('/').map(Number),takt=be[0]*8/be[1];let pos=0,treffer=0;
+    for(const n of K[m].profi.noten){const t=K[m].takte[0]+Math.floor((pos+1e-9)/takt),zz=((pos+1e-9)%takt)/2;pos+=n[1];if(n[0]==='r')continue;
+      const x=(e.stimme||e.melodie).find(s=>s.takt===t&&Math.abs(s.zz-zz)<.02);if(!x)continue;treffer++;
+      assert.equal(Math.abs(midi(n[0])-x.midi)%12,0,pfad+': Takt '+t+' Zählzeit '+zz+': '+n[0]+' gegen midi '+x.midi)}
+    assert.ok(treffer>=4,pfad+': zu wenige Töne mit Einsatz in der Aufnahme ('+treffer+')')}
 });
 
 /* ---- K31c: Kolja fällt aus, drei Ersatzkinder (Entscheidung 3: das zuletzt besuchte trifft den Takt) ---- */
@@ -258,11 +263,11 @@ test('Blatt 6 Stück C: Harfe stimmen (Saiten von tief nach hoch), die kleine Ha
   assert.deepEqual(q.paare.map(p=>p.vorspiel.instrument).sort(),['celesta','glockenspiel','harfe']);assert.deepEqual(q.paare.map(p=>p.passt).sort(),['celesta','glockenspiel','harfe']);
   assert.ok(!/helf|noch einmal|nochmal|versuch|\d/i.test(q.falsch.join(' ')),q.falsch.join(' '));assert.equal(v.hinweise.length,3);
 });
-test('Blatt 6: Notenpult 6 (Arabischer Tanz), Kombination b6 mit sieben Takten in drei Stücken, Tschaikowskis Reihen und Aufgabenbuch',()=>{
+test('Blatt 6: Notenpult 6 (Arabischer Tanz), Kombination b6 mit 16 Takten in drei Stücken, Tschaikowskis Reihen und Aufgabenbuch',()=>{
   const p=ort('arbeitszimmer','notenpult6');assert.equal(p.akt,3);assert.equal(p.raetsel.benennen,'arabisch');assert.equal(p.flagge,'blatt6_benannt');assert.equal(p.mit,'notenblatt6');assert.deepEqual(p.leitet,{wenn:['blatt6_ganz'],nicht:['tsch_blatt6'],ort:'tsch',knoten:'gefunden6'});
   assert.ok(nieZugleich(ort('arbeitszimmer','notenpult5'),p),'pult 5 weicht pult 6');
-  const k=KOMBI.find(x=>x.id==='b6');assert.equal(k.melodie,'arabisch');assert.deepEqual(k.stuecke.map(s=>s.takte),[[1,2],[3,5],[6,7]]);assert.equal(k.ergibt,'notenblatt6');
-  const m=KATALOG.melodien.arabisch;assert.equal(m.noten.reduce((a,n)=>a+n[1],0)/6,7,'sieben Takte 3/4');assert.deepEqual(m.aehnlich,['chinesisch']);
+  const k=KOMBI.find(x=>x.id==='b6');assert.equal(k.melodie,'arabisch');assert.deepEqual(k.stuecke.map(s=>s.takte),[[1,5],[6,11],[12,16]]);assert.equal(k.ergibt,'notenblatt6');
+  const m=KATALOG.melodien.arabisch;assert.equal(m.takt,'3/8');assert.equal(m.noten.reduce((a,n)=>a+n[1],0)/3,16,'16 Takte 3/8');assert.deepEqual(m.aehnlich,['chinesisch']);
   const r=ort('arbeitszimmer','tsch').rat.reihen.map(x=>x.id);for(const id of['b6_nennen','b6_zeigen','b6_zusammen','b6_suchen'])assert.ok(r.includes(id),id);assert.ok(r.indexOf('b6_nennen')<r.indexOf('b5_nennen'));
   assert.ok(ort('arbeitszimmer','tsch').knoten.gefunden6);assert.ok(KATALOG.wissen.blatt6);
   const z=imAkt3();const haupt=WELT.aufgaben(z,RAEUME,KOMBI,KATALOG,AKTE,{entwurf:true}).haupt;assert.ok(!haupt.some(a=>a.id.startsWith('b6_'))||true);
@@ -302,17 +307,14 @@ test('Update auf 0.20.0-alpha: ein gespeicherter Stand vom Ende von Akt 2 wird g
   assert.equal(r.loesbar,true,'vom alten Stand aus ist das Ende von Akt 3 erreichbar');
   });
 
-/* Auftrag „Trepak 2/2 oder 2/4“ (18.12.2026): geprüft, nicht geändert. Die Aufnahme steht im 2/4-Takt; der Katalog notiert die neun Töne bewusst mit doppelten Notenwerten als 2/2
-   (Kommentar in katalog.js, ebenso Zuckerfee, Rohrflöten, Chinesischer und Arabischer Tanz): Eine Einheit der Katalognoten ist eine Sechzehntel der Aufnahme, das Notenbild und
-   taktAchtel() rechnen mit takt '2/2' (acht Einheiten je Takt). Nur takt auf '2/4' zu ändern, ließe die neun Töne über vier statt über zwei Takte laufen. */
-test('Trepak: die Noten des Katalogs sind die ersten zwei Takte der Aufnahme (2/4), notiert in doppelten Notenwerten als 2/2',()=>{
+/* Auftrag „Trepak 2/2 oder 2/4“ (18.12.2026) und die Entscheidung „Takte und Zählweisen müssen stimmen“: Der Trepak steht im 2/4-Takt der Partitur und der Aufnahme, in echten Notenwerten. */
+test('Trepak: der Katalog hat die Takte 1 bis 16 der Aufnahme im 2/4-Takt der Partitur; die ersten neun Töne sind die der alten kurzen Fassung',()=>{
   const m=KATALOG.melodien.trepak,z=JSON.parse(fs.readFileSync(path.join(__dirname,'..','audio/stuecke/zeiten.json'),'utf8')).dateien['trepak/trepak-drehorgel-1-48.mp3'];
-  assert.equal(z.takt,'2/4','die Aufnahme');assert.equal(m.takt,'2/2','der Katalog notiert in doppelten Notenwerten');
-  const toene=z.ereignisse.filter(e=>e.art==='ton').slice(0,m.noten.length);
-  assert.equal(m.noten.length,9);
+  assert.equal(z.takt,'2/4','die Aufnahme');assert.equal(m.takt,'2/4','der Katalog');assert.deepEqual(m.takte,[1,16]);
+  const toene=z.ereignisse.filter(e=>e.art==='ton').slice(0,9),p=m.profi.noten.filter(n=>n[0]!=='r').slice(0,9);
   assert.ok(toene.every(e=>e.takt<=2),'die neun Töne sind die Takte 1 und 2 der Aufnahme');
-  toene.forEach((e,i)=>assert.equal(e.wert,m.noten[i][1]/4,'Ton '+(i+1)+': eine Einheit des Katalogs ist eine Sechzehntel (0,25 Viertel)'));
-  assert.equal(m.noten.reduce((s,n)=>s+n[1],0)/8,2,'2/2 mit acht Einheiten je Takt: zwei Takte, wie die Aufnahme');
+  toene.forEach((e,i)=>assert.equal(e.wert,p[i][1]/2,'Ton '+(i+1)+': ein Achtel des Katalogs ist ein halbes Viertel der Aufnahme'));
+  assert.equal(m.noten.reduce((s,n)=>s+n[1],0)/4,16,'2/4 mit vier Achteln je Takt: 16 Takte');
   const pc=n=>({c:0,d:2,e:4,f:5,g:7,a:9,b:11}[n[0]]+(n.includes('#')?1:0));
-  toene.forEach((e,i)=>assert.equal(e.midi%12,pc(m.noten[i][0]),'Ton '+(i+1)+': gleiche Tonstufe (eine Oktave tiefer notiert)'));
+  toene.forEach((e,i)=>assert.equal(e.midi%12,pc(p[i][0]),'Ton '+(i+1)+': gleiche Tonstufe'));
 });
