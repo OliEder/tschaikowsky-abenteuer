@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Video in der Szene – Werkstatt</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;touch-action:manipulation}
+a{color:#7a2e1d}
+button,select,input{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+#app{display:grid;height:100dvh;grid-template-columns:minmax(0,1fr) 21rem;grid-template-rows:minmax(0,1fr)}
+@media (max-aspect-ratio:1/1){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){#app{grid-template-columns:minmax(0,1fr) 15rem}}
+#links{display:flex;flex-direction:column;min-height:0;background:#0b1230}
+#wrap{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+@media (max-aspect-ratio:1/1){#wrap{aspect-ratio:16/10;flex:none}}
+#buehne{position:relative;width:min(100cqw,160cqh);height:min(62.5cqw,100cqh);overflow:hidden;background:#000;user-select:none;-webkit-user-select:none}
+.ebene{position:absolute;top:0;height:100%;aspect-ratio:1280/714;left:50%;transform:translateX(-50%)}
+.ebene>img,.ebene>.clipbox{position:absolute;inset:0;width:100%;height:100%;display:block}
+#leer{opacity:0}
+#aussen{display:none}
+.v-d #raum{display:none}.v-d #aussen{display:block}
+#aussenOhne{opacity:0}
+.clipbox{position:absolute;inset:0;opacity:0;pointer-events:none}
+.clipbox>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+.clipbox.ausg{transform-origin:0 0}
+#fenster{position:absolute;left:20%;top:14%;width:60%;aspect-ratio:1280/714;border:4px solid #e9c46a;border-radius:8px;box-shadow:0 6px 24px #000a;overflow:hidden;opacity:0;display:none;background:#000}
+.v-d #fenster{display:block}
+#mitte{position:absolute;left:5%;top:5%;width:90%;height:90%;display:none;box-shadow:0 0 40px #000;opacity:0}
+.v-e #mitte{display:block}
+#mitte>.clipbox{inset:0}
+.clipbox.wirk{opacity:1}
+#dunkel{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;display:none}
+.v-e #dunkel{display:block}
+#weiter{position:absolute;right:3%;bottom:4%;min-height:44px;padding:0 18px;font-weight:800;background:#2a6fdb;color:#fff;border:0;border-radius:10px;z-index:9}
+#weiter[hidden]{display:none}
+#meldung{position:absolute;left:0;right:0;top:0;text-align:center;font-size:.85rem;color:#fff;background:#7a2e1dcc;padding:2px;display:none;z-index:9}
+#rechts{overflow:auto;padding:8px 10px 14px;min-height:0;font-size:.92rem}
+@media (max-aspect-ratio:1/1){#rechts{overflow:auto}}
+h1{font-size:1.15rem;margin:2px 0 6px}
+.zeile{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
+.zeile>b{min-width:4.6rem}
+.chip,.knopf{min-height:40px;padding:0 11px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
+.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+.knopf.haupt{background:#2a6fdb;border-color:#2a6fdb;color:#fff;font-weight:800}
+.knopf:disabled{opacity:.45}
+.klein{font-size:.82rem}
+details{margin:8px 0}summary{cursor:pointer;min-height:34px;display:flex;align-items:center;font-weight:700;color:#7a2e1d}
+table{border-collapse:collapse;width:100%;font-size:.82rem}td,th{border-bottom:1px solid #e0d2b4;padding:2px 4px;text-align:left}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;border:1px solid #e0d2b4;padding:6px;max-height:16rem;overflow:auto}
+.v-e #fenster{display:none}
+#ueber{position:absolute;inset:0;pointer-events:none;opacity:0}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="links">
+ <div id="wrap">
+  <div id="buehne" role="group" aria-label="Bühne, wie im Spiel: 16 zu 10, Bild füllt">
+   <div id="raum" class="ebene"><img id="szene" src="../../img/szenen/plakatwand.jpg" alt="Plakattafel mit dem Plakat"><img id="leer" src="../../img/szenen/plakatwand-leer.jpg" alt="Leere Plakattafel"><div id="hostA" class="hostebene" style="position:absolute;inset:0"></div></div>
+   <div id="aussen" class="ebene"><img id="aussenLose" src="../../img/szenen/aussen-theater-plakat-lose.jpg" alt="Theater von außen, Plakat lose"><img id="aussenOhne" src="../../img/szenen/aussen-theater-ohne-plakat.jpg" alt="Theater von außen, ohne Plakat"></div>
+   <div id="dunkel"></div>
+   <div id="fenster"></div>
+   <div id="mitte"></div>
+   <button id="weiter" type="button" hidden>Weitergehen</button>
+   <div id="meldung" role="status"></div>
+  </div>
+ </div>
+</div>
+<div id="rechts">
+ <h1>Video in der Szene <a class="klein" href="../">Werkstatt</a></h1>
+ <div class="zeile"><button class="knopf haupt" id="los" type="button">Plakat einrollen</button><button class="knopf" id="nochmal" type="button">Noch einmal</button><button class="knopf" id="zurueck" type="button" disabled>Zurück</button></div>
+ <div class="zeile"><b>Übergang</b><span id="w-v" role="group" aria-label="Übergang"></span></div>
+ <p class="klein" id="v-text" style="margin:2px 0"></p>
+ <div class="zeile" id="z-dauer"><b>Blenden</b><span id="w-dauer" role="group" aria-label="Dauer des Blendens"></span></div>
+ <div class="zeile"><b>Form</b><span id="w-form" role="group" aria-label="Auslieferungsform"></span></div>
+ <div class="zeile" id="z-quelle"><b>Datei</b><select id="quelle" aria-label="Videodatei"></select></div>
+ <div class="zeile"><label><input type="checkbox" id="ausg"> ausgerichtet (Versatz ausgleichen)</label></div>
+ <div class="zeile"><label><input type="checkbox" id="red"> Bewegung reduzieren (Test)</label></div>
+ <div class="zeile"><label><input type="checkbox" id="fehlt"> Datei fehlt (Test)</label></div>
+ <div class="zeile"><label><input type="checkbox" id="kalt"> erst beim Tippen laden</label></div>
+ <div class="zeile"><button class="knopf" id="ueberlagern" type="button" aria-pressed="false">Überlagern (Szene + erstes Videobild)</button></div>
+ <details id="messd" open><summary>Messleiste</summary>
+  <div class="zeile"><button class="knopf" id="kopieren" type="button">Messwerte kopieren</button><span class="klein" id="kopiert"></span></div>
+  <pre id="mess" aria-live="off"></pre>
+ </details>
+ <details open><summary>Dateien (Größe, Bitrate)</summary><table id="dateien"></table></details>
+ <details open><summary>Befunde</summary><div id="befunde" class="klein"></div></details>
+</div>
+</div>
+<script src="rein.js"></script>
+<script src="video.js"></script>
+</body>
+</html>
