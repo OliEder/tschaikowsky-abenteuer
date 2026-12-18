@@ -1,0 +1,51 @@
+:root{--grund:#fdf8ee;--text:#2b2118;--akzent:#7a2e1d;--rand:#d9c9a8;--karte:#fffdf7;--zart:#6b5a46;--gut:#2a6b3a;--warn:#fff1d6}
+*{box-sizing:border-box}
+html{touch-action:manipulation}
+body{margin:0;font-family:system-ui,sans-serif;line-height:1.45;background:var(--grund);color:var(--text)}
+a{color:var(--akzent)}
+.kopf,main{max-width:62rem;margin:0 auto;padding:0 1rem}
+h1{margin:1.2rem 0 .5rem;font-size:1.8rem}
+h2{margin:1.8rem 0 .3rem;font-size:1.35rem;border-bottom:2px solid var(--rand);padding-bottom:.2rem}
+h3{margin:1.1rem 0 .4rem;font-size:1.05rem;color:var(--zart)}
+.warnung{background:var(--warn);border:2px solid #d8a94a;border-radius:.5rem;padding:.6rem .8rem;margin:.4rem 0}
+.klein{font-size:.9rem;color:var(--zart)}
+.fehler{background:#fde3df;border:2px solid #c0392b;border-radius:.5rem;padding:.6rem .8rem}
+.werkzeug{margin:1rem 0}
+.suche label{display:block;font-size:.9rem;margin-bottom:.2rem}
+.suche input{width:100%;font:inherit;font-size:1.1rem;padding:.6rem .7rem;border:2px solid var(--rand);border-radius:.5rem;background:#fff;min-height:44px}
+.schalter{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;margin:.6rem 0}
+.haken{display:inline-flex;align-items:center;gap:.4rem;min-height:44px}
+.haken input{width:1.3rem;height:1.3rem}
+.knopf{font:inherit;min-height:44px;min-width:44px;padding:.4rem .9rem;border:2px solid var(--akzent);background:var(--akzent);color:#fff;border-radius:.5rem;cursor:pointer}
+.knopf:hover{filter:brightness(1.1)}
+.knopf.zart{background:transparent;color:var(--akzent)}
+.knopf:disabled{opacity:.45;cursor:default}
+.knopf:focus-visible,.chip:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1d6fd8;outline-offset:2px}
+.zahlen{margin:.4rem 0;font-weight:600}
+.arten{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font:inherit;font-size:.95rem;min-height:44px;padding:.3rem .8rem;border:2px solid var(--rand);background:var(--karte);border-radius:2rem;cursor:pointer;color:var(--text)}
+.chip[aria-pressed="true"]{background:var(--text);color:#fff;border-color:var(--text)}
+.chip .n{opacity:.7;margin-left:.3rem}
+ul.aufgaben{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.aufg{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;align-items:center;padding:.7rem .8rem;background:var(--karte);border:2px solid var(--rand);border-radius:.6rem}
+.aufg.gesehen{border-color:#b9d2bd;background:#f6fbf6}
+.aufg h4{margin:0;font-size:1.05rem}
+.aufg .meta{font-size:.85rem;color:var(--zart);margin:.1rem 0}
+.aufg .satz{margin:.2rem 0 0;font-size:.95rem}
+.aufg .art{display:inline-block;font-size:.78rem;background:#efe3c8;border-radius:.3rem;padding:0 .4rem;margin-right:.4rem;color:var(--text)}
+.aufg .art.veraltet{background:#e5e5e5}
+.aufg .haken-gesehen{color:var(--gut);font-weight:600;margin-left:.4rem}
+.aufg .start{align-self:center}
+.aufg .grund{grid-column:1/-1;margin:.2rem 0 0;font-size:.9rem;background:#f4efe3;border-radius:.4rem;padding:.4rem .6rem}
+.aufg.nein{border-style:dashed}
+.spieler{position:fixed;inset:0;display:flex;flex-direction:column;background:#000;z-index:5}
+.spieler[hidden],[hidden]{display:none!important}
+.leiste{display:flex;align-items:center;gap:.5rem;padding:.3rem .5rem;background:var(--grund);border-bottom:2px solid var(--rand);flex:0 0 auto}
+.leiste .knopf{min-height:44px;padding:.2rem .7rem;white-space:nowrap}
+.titel{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.status{color:var(--gut);font-weight:700;white-space:nowrap}
+.buehne{position:relative;flex:1 1 auto;min-height:0}
+.buehne iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#101a3a}
+.laden{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#fff;background:#101a3a;font-size:1.1rem;pointer-events:none}
+@media (max-height:500px){.leiste{padding:.15rem .4rem}.leiste .knopf{min-height:36px;padding:.1rem .6rem;font-size:.9rem}h1{font-size:1.4rem}}
+@media (max-width:560px){.aufg{grid-template-columns:1fr}.aufg .start{justify-self:start}.titel{display:none}}
