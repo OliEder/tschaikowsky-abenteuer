@@ -55,6 +55,7 @@ Oben die Gegenstände der Tasche aus den Daten (`raeume/gegenstaende.js`; „Geg
 
 | Datei | Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
+| `img/gegenstaende/drehorgel.webp` | 602×567 | 83 | Die Drehorgel allein auf ihrem Wagen, mit Messingkurbel und Holzgriff, freigestellt, im Maßstab des Paars. | **unbenutzt** |
 | `img/gegenstaende/frachtbrief.webp` | 275×360 | 21 | Frachtbrief: gelbliches Blatt mit Stempel und Unterschrift. | `GEGENSTAENDE.frachtbrief.bild` |
 | `img/gegenstaende/klangplaettchen.webp` | 284×360 | 17 | Klangplättchen der Celesta: Stahlplättchen mit zwei Löchern, spiegelblank. | `GEGENSTAENDE.plaettchen.bild` |
 | `img/gegenstaende/kurbel.webp` | 312×771 | 42 | Handkurbel aus Holz und Messing, senkrecht, mit Drehscheibe unten (für das Kurbel-Taktspiel, Drehpunkt 136,5/660,9). | **unbenutzt** |

@@ -13,7 +13,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const BILDER=8; // eine Bildfolge hat acht Bilder nebeneinander, außer den hier genannten
-const BILDER_JE={'grischa-kurbeln':16,'grischa-waermen':16,'buch-greift':16};
+const BILDER_JE={'grischa-kurbeln':16,'grischa-waermen':16,'buch-greift':16,'grischa-orgel-dreht':12,'grischa-orgel-greift':10,'grischa-orgel-laesst-los':12};
 const bilderVon=rel=>BILDER_JE[path.basename(rel).replace(/\.[a-z]+$/,'')]||BILDER;
 /* Dateien, deren Name mit einem anderen Wort beginnt als die Figur, zu der sie gehören */
 const FIGUR_VON={grischa:'drehorgel'};

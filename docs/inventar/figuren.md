@@ -96,13 +96,17 @@ Steht als Figur im Raum in: `orchestergraben`; Sprecher G (Sprechblasen). Standb
 
 ## Grischa, der Drehorgelspieler (`drehorgel`)
 
-Steht in keinem Raum als eigene Figur; Sprecher D (Sprechblasen). Standbilder: 2, Bildfolgen: 2; unbenutzt: 3.
+Steht in keinem Raum als eigene Figur; Sprecher D (Sprechblasen). Standbilder: 3, Bildfolgen: 5; unbenutzt: 7.
 
 | Datei | Art, Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
 | `img/fig/drehorgel.webp` | Standbild 347×620 | 35 | Grischa, der Drehorgelspieler: alter Mann mit Mütze, Schal und Mantel mit Flicken, eine Hand in der Tasche, ohne Orgel (Gesprächsfigur). | `Sprechblase (FIG in app.js)` |
+| `img/fig/grischa-orgel.webp` | Standbild 905×620 | 125 | Grischa steht neben seiner Drehorgel, Hände nicht an der Kurbel; Paar aus einem Bild, freigestellt. | **unbenutzt** |
 | `img/fig/grischa-seite.webp` | Standbild 260×620 | 41 | Grischa im Dreiviertelprofil nach rechts, beide Hände frei vor der Brust (Vorlage für Bildfolgen). | **unbenutzt** |
 | `img/anim/fig/grischa-kurbeln.webp` | Bildfolge 16 × 352×640 | 581 | Grischa kurbelt: Faust kreist mit vorgestrecktem Arm, ohne gezeichnete Kurbel; 16 Bilder, Schleife. | **unbenutzt** |
+| `img/anim/fig/grischa-orgel-dreht.webp` | Bildfolge 12 × 590×400 | 564 | Grischa dreht die Kurbel seiner Drehorgel, eine Umdrehung als Schleife (12 Bilder); vom Auftraggeber am 18.12.2026 abgelehnt (Kurbel verformt sich, eher Schwenken als Kurbeln). | **unbenutzt** |
+| `img/anim/fig/grischa-orgel-greift.webp` | Bildfolge 10 × 590×400 | 470 | Grischa greift zur Kurbel der Drehorgel (10 Bilder, rückwärts abgespieltes Loslassen); mit der Drehfolge abgelehnt. | **unbenutzt** |
+| `img/anim/fig/grischa-orgel-laesst-los.webp` | Bildfolge 12 × 590×400 | 562 | Grischa lässt die Kurbel der Drehorgel los und kehrt in die Ruhe zurück (12 Bilder); mit der Drehfolge abgelehnt. | **unbenutzt** |
 | `img/anim/fig/grischa-waermen.webp` | Bildfolge 16 × 352×640 | 513 | Grischa wärmt sich: Hände reiben, zum Mund führen, anhauchen; 16 Bilder, Schleife. | **unbenutzt** |
 
 ## Erzählerin (`erz`)

@@ -190,5 +190,10 @@
  "img/szene8.jpg": "Kapitel 9: Bühne mit geöffnetem roten Vorhang und Zuschauerköpfen im Vordergrund.",
  "img/karte.jpg": "Stadtplan von Sankt Petersburg 1892 in der Vogelschau mit Wahrzeichen und Fluss (Hintergrund der Karte).",
  "img/portraet.jpg": "Porträt Tschaikowskis (älterer Herr mit weißem Haar und Bart, Fliege) für Sprechblasen der bisherigen Reise.",
- "img/anim/fig/nuss-ruhe.webp": "Ruhebewegung des Nussknackers: nickt steif und klappert mit dem Kiefer, 8 Bilder, Schleife; noch nicht im Spiel."
+ "img/anim/fig/nuss-ruhe.webp": "Ruhebewegung des Nussknackers: nickt steif und klappert mit dem Kiefer, 8 Bilder, Schleife; noch nicht im Spiel.",
+ "img/fig/grischa-orgel.webp": "Grischa steht neben seiner Drehorgel, Hände nicht an der Kurbel; Paar aus einem Bild, freigestellt.",
+ "img/anim/fig/grischa-orgel-dreht.webp": "Grischa dreht die Kurbel seiner Drehorgel, eine Umdrehung als Schleife (12 Bilder); vom Auftraggeber am 18.12.2026 abgelehnt (Kurbel verformt sich, eher Schwenken als Kurbeln).",
+ "img/anim/fig/grischa-orgel-greift.webp": "Grischa greift zur Kurbel der Drehorgel (10 Bilder, rückwärts abgespieltes Loslassen); mit der Drehfolge abgelehnt.",
+ "img/anim/fig/grischa-orgel-laesst-los.webp": "Grischa lässt die Kurbel der Drehorgel los und kehrt in die Ruhe zurück (12 Bilder); mit der Drehfolge abgelehnt.",
+ "img/gegenstaende/drehorgel.webp": "Die Drehorgel allein auf ihrem Wagen, mit Messingkurbel und Holzgriff, freigestellt, im Maßstab des Paars."
 }

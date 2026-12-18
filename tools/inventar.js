@@ -22,7 +22,7 @@ const KOPF='Erzeugt von `tools/inventar.js` (`npm run doku`), nicht von Hand än
 
 /* Gruppierung der Figuren wie in tools/uebersichten.js (der Test tests/inventar.test.js vergleicht die Tabellen mit dem Text dort) */
 const BILDER=8; // eine Bildfolge hat acht Bilder nebeneinander, außer den hier genannten
-const BILDER_JE={'grischa-kurbeln':16,'grischa-waermen':16,'buch-greift':16};
+const BILDER_JE={'grischa-kurbeln':16,'grischa-waermen':16,'buch-greift':16,'grischa-orgel-dreht':12,'grischa-orgel-greift':10,'grischa-orgel-laesst-los':12};
 const FIGUR_VON={grischa:'drehorgel'}; // Dateien, deren Name mit einem anderen Wort beginnt als die Figur
 const NAMEN={junge:'Junge (Spieler)',maedchen:'Mädchen (Spielerin)',pip:'Pip',tsch:'Tschaikowski',erz:'Erzählerin',nuss:'Nussknacker',koenig:'Mäusekönig',fee:'Zuckerfee',clara:'Clara',drehorgel:'Grischa, der Drehorgelspieler',buch:'Buchhändler'};
 const VORN=['maedchen','junge','pip'];
