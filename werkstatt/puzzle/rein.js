@@ -11,8 +11,8 @@ const Puzzle=(()=>{
   const zw=(r,a,b)=>a+(b-a)*r();
 
   /* ---------- Maße ---------- */
-  const TISCH={b:844,h:346};            // Telefon quer: 844 mal 390 minus die Kopfleiste
-  const FUELL_B=.5,FUELL_H=.7;        // so viel vom Tisch füllt das ganze Blatt höchstens (Breite, Höhe)
+  const TISCH={b:844,h:354};            // Telefon quer: 844 mal 390 minus die Kopfleiste (36)
+  const FUELL_B=.5,FUELL_H=.64;        // so viel vom Tisch füllt das ganze Blatt höchstens (Breite, Höhe)
   const MIN_PX=44;                      // kleinste Dicke eines Stücks am Telefon
   const massstab=(B,H,tisch)=>{const t=tisch||TISCH;return Math.min(FUELL_B*t.b/B,FUELL_H*t.h/H)}; // Pixel je Einheit
   const mindestDicke=(B,H)=>MIN_PX/massstab(B,H);
@@ -44,45 +44,39 @@ const Puzzle=(()=>{
     const memo={};
     const svgVon=(i,j,erste,letzte,breite)=>{
       const idx=takte.slice(i,j).flat();
-      return{idx,svg:notenbild(idx.map(x=>alle[x]),lang.takt,null,{schluessel:true,taktangabe:erste,tonart,taktstriche:true,schluss:letzte,breite})}};
+      return{idx,svg:notenbild(idx.map(x=>alle[x]),lang.takt,null,{schluessel:true,taktangabe:erste,tonart,taktstriche:true,schluss:letzte,breite,vorBindung:i>0&&bindungEnde(i-1)})}};
     const natBreite=(i,j,erste,letzte)=>{const k=i+','+j+','+(erste?1:0)+','+(letzte?1:0);return memo[k]||(memo[k]=+svgVon(i,j,erste,letzte).svg.match(/viewBox="0 0 ([\d.]+) 40"/)[1])};
-    /* Umbruch: nicht hinter einem Takt, dessen letzte Note gebunden ist (der Bogen soll nicht über den Zeilenwechsel laufen) */
+    /* Ein gebundener Ton über den Zeilenwechsel bekommt einen kurzen Bogen am Zeilenende und am Anfang der nächsten Zeile */
     const bindungEnde=t=>{const l=alle[takte[t][takte[t].length-1]];return l&&typeof l[2]==='string'&&l[2].includes('b')};
-    /* kleinste größte Zeilenbreite, wenn die ersten nb Takte auf k Zeilen verteilt werden (Teilung hinter Takt c) */
+    /* Die ersten nb Takte auf k Zeilen: gleich viele Takte je Zeile (höchstens einer Unterschied), Umbruch nie hinter einem gebundenen Takt; unter den Verteilungen
+       die mit der kleinsten größten Zeilenbreite. Rückgabe {w, teil: Enden der Zeilen} oder null. */
     const teilen=(nb,k)=>{
-      const best={};const f=(i,z)=>{ // Takte i bis nb auf z Zeilen
-        const key=i+'/'+z;if(best[key])return best[key];
-        if(z===1){const w=natBreite(i,nb,i===0,true);return best[key]={w,teil:[nb]}}
-        let r={w:Infinity,teil:null};
-        for(let c=i+1;c<=nb-z+1;c++){
-          if(bindungEnde(c-1)&&c<nb)continue;
-          const w1=natBreite(i,c,i===0,false),rest=f(c,z-1),w=Math.max(w1,rest.w);
-          if(w<r.w)r={w,teil:[c,...rest.teil]}}
-        return best[key]=r};
-      const r=f(0,k);
-      /* zweiter Durchgang: bei gleicher größter Breite die Teilung mit der geringsten Streuung (keine halb leeren Zeilen) */
-      const W=r.w+1e-9,g={};
-      const h=(i,z)=>{const key=i+'/'+z;if(g[key])return g[key];
-        if(z===1){const w=natBreite(i,nb,i===0,true);return g[key]=w<=W?{c:(W-w)**2,teil:[nb]}:{c:Infinity,teil:null}}
-        let m={c:Infinity,teil:null};
-        for(let c=i+1;c<=nb-z+1;c++){
-          if(bindungEnde(c-1)&&c<nb)continue;
-          const w1=natBreite(i,c,i===0,false);if(w1>W)continue;
-          const rest=h(c,z-1),cost=(W-w1)**2+rest.c;if(cost<m.c)m={c:cost,teil:[c,...rest.teil]}}
-        return g[key]=m};
-      const r2=h(0,k);return r2.teil?{w:r.w,teil:r2.teil}:r};
+      const lo=Math.max(1,Math.floor(nb/k)-1),hi=Math.ceil(nb/k)+1;let best=null;
+      const rek=(i,q,teil)=>{
+        if(q===k){if(i===nb){
+          const zahlen=teil.map((j,x)=>j-(x?teil[x-1]:0)),streu=Math.max(...zahlen)-Math.min(...zahlen);
+          let w=0;teil.forEach((j,x)=>{w=Math.max(w,natBreite(x?teil[x-1]:0,j,x===0,j===nb))});
+          if(!best||streu<best.streu||(streu===best.streu&&w<best.w))best={w,teil:teil.slice(),streu}}return}
+        for(let n=lo;n<=hi&&i+n<=nb-(k-q-1);n++){
+          const j=i+n;
+          teil.push(j);rek(j,q+1,teil);teil.pop()}};
+      rek(0,0,[]);return best};
     let waehle=null;
+    const minSkala=o.minSkala||2.0,maxAspekt=o.maxAspekt||2.2;
     for(const k of o.zeilen||[3,4]){
-      const kk=Math.min(k,takte.length),H=blattHoehe(kk),wmax=ziel*H-2*RAND_X;
+      const kk=Math.min(k,takte.length),H=blattHoehe(kk);
       for(let nb=takte.length;nb>=kk;nb--){
-        const r=teilen(nb,kk);
-        if(r.teil&&r.w<=wmax){const n=takte.slice(0,nb).flat().length;if(!waehle||n>waehle.n*(o.vorteil||1.25))waehle={k:kk,nb,r,n,H,wmax};break}}}
-    if(!waehle){const kk=Math.min(3,takte.length),r=teilen(takte.length,kk);waehle={k:kk,nb:takte.length,r,n:alle.length,H:blattHoehe(kk)}}
+        const r=teilen(nb,kk);if(!r||r.streu>1)continue;   // gleichmäßig: höchstens ein Takt Unterschied zwischen den Zeilen
+        const B=Math.ceil(r.w)+2*RAND_X,sk=massstab(B,H),n=takte.slice(0,nb).flat().filter(x=>alle[x][0]!=='r').length;
+        if(sk<minSkala||B/H>maxAspekt)continue;
+        if(!waehle||n>waehle.n||(n===waehle.n&&sk>waehle.sk))waehle={k:kk,nb,r,n,H,sk};
+        break}}
+    if(!waehle){const kk=Math.min(3,takte.length);let nb=takte.length,r=null;while(nb>kk&&!(r=teilen(nb,kk)))nb--;r=r||teilen(nb,kk);waehle={k:kk,nb,r,n:0,H:blattHoehe(kk)}}
     const{k,nb,r}=waehle,grenzen=[0,...r.teil],W=r.w,B=Math.ceil(W)+2*RAND_X,H=blattHoehe(k);
     let inhalt='';const punkte=[],notenPunkte=new Array(alle.length).fill(null),systeme=[];
     for(let s=0;s<k;s++){
       const i=grenzen[s],j=grenzen[s+1],erste=s===0,letzte=s===k-1,nat=natBreite(i,j,erste,letzte);
-      const dehnen=nat>=.72*W;                       // eine viel kürzere letzte Zeile bleibt, wie sie ist
+      const dehnen=!letzte||nat>=.5*W;                // jede Zeile füllt die Breite; nur eine sehr kurze letzte Zeile bleibt, wie sie ist
       const{idx,svg}=svgVon(i,j,erste,letzte,dehnen?W:undefined),y0=OBEN-STAFF_OBEN+s*SYS_ABSTAND;
       inhalt+=`<g transform="translate(${RAND_X} ${y0})">${svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>`;
       systeme.push(idx);
@@ -218,7 +212,7 @@ const Puzzle=(()=>{
   /* Stücke verstreut auf den Tisch legen: nichts liegt verdeckt (höchstens ein kleiner Rand überlappt), kein Paar passt schon, im Rahmen-Modus bleibt der Rahmen frei.
      Geprüft wird mit Probepunkten im Stück gegen die groben Vielecke der anderen. */
   function streuen(sp,seed){
-    const r=zufall(Number(seed)*31+17),st=sp.teil.stuecke,W=sp.welt[0],Hh=sp.welt[1],rand=4;
+    const r=zufall(Number(seed)*31+17),st=sp.teil.stuecke,W=sp.welt[0],Hh=sp.welt[1],rand=7;
     st.forEach((s,i)=>{sp.lage[i].rot=sp.stufe===2&&r()<.8?1+Math.floor(r()*3):0});
     const rahmen=sp.art==='rahmen'?rahmenRechteck(sp):null;
     const info=st.map((s,i)=>{

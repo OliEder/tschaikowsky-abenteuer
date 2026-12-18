@@ -18,7 +18,7 @@ const VORHER={walzer:5,marsch:14,zuckerfee:7,trepak:9,ouverture:25,rohrfloeten:1
 test('Blätter: alle acht Blätter des Rätsels, Seitenverhältnis, Tintenpunkte, Noten je Punkt, mehr Noten als im Katalog',()=>{
   assert.equal(blaetter.length,8);
   for(const b of blaetter){
-    const r=b.bl.B/b.bl.H;assert.ok(r>1.1&&r<1.9,b.id+' Seitenverhältnis '+r);
+    const r=b.bl.B/b.bl.H;assert.ok(r>1.1&&r<2.3,b.id+' Seitenverhältnis '+r);
     assert.ok(b.bl.zeilen>=3&&b.bl.zeilen<=4,b.id+' Zeilen');
     const echt=b.lang.noten.slice(0,b.lang.noten.length).map((n,i)=>[n,i]).filter(([n,i])=>n[0]!=='r'&&b.bl.notenPunkte[i]);
     assert.equal(echt.length,b.bl.noten,b.id+': jede gesetzte Note hat einen Punkt');
@@ -34,10 +34,29 @@ test('Blätter: jede Zeile füllt dieselbe Breite, die Zeilen überschneiden sic
     const lang=b.lang;
     b.bl.systeme.forEach((idx,s)=>{
       const noten=idx.map(i=>lang.noten[i]),letzte=s===b.bl.zeilen-1;
-      const r=NB.notenbildPruefung(noten,lang.takt,{schluessel:true,taktangabe:s===0,tonart:lang.tonart,taktstriche:true,schluss:letzte});
+      const vb=s>0&&(l=>typeof l[2]==='string'&&l[2].includes('b'))(lang.noten[b.bl.systeme[s-1][b.bl.systeme[s-1].length-1]]);
+      const r=NB.notenbildPruefung(noten,lang.takt,{schluessel:true,taktangabe:s===0,tonart:lang.tonart,taktstriche:true,schluss:letzte,vorBindung:vb});
       assert.deepEqual(r.ueberschneidungen,[],b.id+' Zeile '+s);
-      if(!letzte){const l=noten[noten.length-1];assert.ok(!(typeof l[2]==='string'&&l[2].includes('b')),b.id+': Haltebogen über den Zeilenwechsel')}});
+      /* ein Haltebogen über den Zeilenwechsel: kurzer Bogen am Ende der Zeile und am Anfang der nächsten */
+      if(!letzte){const l=noten[noten.length-1],gebunden=typeof l[2]==='string'&&l[2].includes('b'),gz=b.bl.inhalt.split('<g transform=').slice(1);
+        const bogen=(g,vorn)=>(g.match(/class="bg"/g)||[]).length;
+        if(gebunden)assert.ok(bogen(gz[s])>=1&&bogen(gz[s+1])>=1,b.id+': Bogen über den Zeilenwechsel')}});
     assert.deepEqual(b.bl.systeme.flat(),b.bl.systeme.flat().map((_,i)=>i),'zusammenhängend vom Anfang')}});
+test('Blätter: jeder Takt hat seinen Taktstrich, jede Zeile füllt die Breite, die Takte sind gleichmäßig auf die Zeilen verteilt',()=>{
+  for(const b of blaetter){
+    const lang=b.lang,takte=P.takteVon(lang.noten,lang.takt),gruppen=b.bl.inhalt.split('<g transform=').slice(1);
+    assert.equal(gruppen.length,b.bl.zeilen);
+    const breiten=gruppen.map(g=>+g.match(/class="ls" x1="[\d.]+" x2="([\d.]+)"/)[1]),bars=[];
+    gruppen.forEach((g,s)=>{
+      const idx=b.bl.systeme[s];let pos=0,n=0;const[z,nn]=lang.takt.split('/').map(Number),len=z*8/nn;
+      idx.forEach(i=>{pos+=lang.noten[i][1];if(Math.abs(pos/len-Math.round(pos/len))<1e-6)n=Math.round(pos/len)});
+      assert.equal(Math.abs(pos/len-Math.round(pos/len))<1e-6,true,b.id+' Zeile '+s+' endet im Taktstrich');
+      bars.push(n);
+      assert.equal((g.match(/class="tl"/g)||[]).length,n,`${b.id} Zeile ${s}: ein Taktstrich je Takt (${n} Takte)`)});
+    assert.ok(Math.max(...bars)-Math.min(...bars)<=1,b.id+': Takte je Zeile '+bars);
+    const w=breiten[0];breiten.slice(0,-1).forEach(x=>near(x,w,.05));assert.ok(breiten[breiten.length-1]>=w*.5-.05);
+    /* die Summe der Notenwerte zwischen zwei Strichen entspricht der Taktart */
+    const[z,nn]=lang.takt.split('/').map(Number);takte.forEach(t=>near(t.reduce((s,i)=>s+lang.noten[i][1],0),z*8/nn,1e-9))}});
 test('Takte: Marsch (längere Fassung) hat Takte mit Triolen und Pausen, jeder Takt füllt genau seine Länge',()=>{
   for(const[id,l]of Object.entries(NOTEN)){
     const t=P.takteVon(l.noten,l.takt);assert.equal(t.length,l.bis-l.von+1,id);
