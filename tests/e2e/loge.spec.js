@@ -1,6 +1,6 @@
 /* Akt 4: Loge, Programmzettel, Kulissenlager, Update */
 const { test, expect } = require('@playwright/test');
-const { fehlerSammeln, starte, vermiss } = require('./hilfen/basis');
+const { fehlerSammeln, starte, vermiss, ort } = require('./hilfen/basis');
 const { KARTE, logeStand, standNachAkt3 } = require('./hilfen/akt4');
 /* nach einem Stück: Sprechblasen weiterschalten, bis das Spiel wieder frei ist */
 async function ausspielen(page) {
@@ -109,6 +109,58 @@ test.describe('Loge: Bühnenfeld und Programmzettel', () => {
         if (i < 4) { await page.waitForTimeout(450); await page.locator('#zvor').tap(); }
       }
     });
+  });
+});
+
+test.describe('Loge: Kind und Pip schauen zu (kein Laufen, nur Rückenansicht)', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  const lage = page => page.evaluate(() => ({ held: document.querySelector('#held').getAttribute('transform'), pos: W.z.pos.slice(), kind: document.querySelector('#heldk image:not(#heldpip)').getAttribute('href'), pip: document.querySelector('#heldpip').getAttribute('href'), flip: document.querySelector('#heldk').getAttribute('transform') || '', streifen: document.querySelector('#heldlaufg').getAttribute('display') }));
+  for (const kind of ['junge', 'maedchen']) {
+    test(`${kind}: steht am festen Platz von hinten; ein Stück, Pfeiltasten, Tipp auf den Boden und auf Tschaikowski ändern die Lage nicht; die Tür führt hinaus`, async ({ page }) => {
+      const fehler = fehlerSammeln(page);
+      await starte(page, { ...logeStand(), spieler: kind });
+      const platz = await page.evaluate(() => RAEUME.loge.zuschauen.platz);
+      const a = await lage(page);
+      expect(a.pos, 'der gespeicherte Stand (pos 20,90) wird auf den Platz gesetzt').toEqual(platz);
+      expect(a.kind).toBe(`img/spieler/${kind}-rueck.webp`);
+      expect(a.pip).toBe('img/fig/pip-rueck.webp');
+      expect(a.streifen, 'keine Laufbilder').toBe('none');
+      // ein Stück vom Programmzettel
+      await zeigeZettel(page);
+      await page.locator('.ov2.zettelseite [data-hoer="prog5"]').click();
+      await expect.poll(() => feldNamen(page)).toEqual(['trepak']);
+      await ausspielen(page);
+      expect(await lage(page)).toEqual(a);
+      // Pfeiltasten und A/D
+      await page.evaluate(() => document.activeElement && document.activeElement.blur());
+      for (const t of ['ArrowRight', 'ArrowLeft', 'd', 'a']) { await page.keyboard.down(t); await page.waitForTimeout(250); await page.keyboard.up(t); }
+      await page.waitForTimeout(150);
+      expect(await lage(page)).toEqual(a);
+      // Tipp auf den Boden (leer): keine Bewegung
+      const sz = await page.locator('#sc').boundingBox();
+      await page.mouse.click(sz.x + sz.width * .15, sz.y + sz.height * .6);
+      await page.waitForTimeout(200);
+      expect(await lage(page)).toEqual(a);
+      // Tipp auf Tschaikowski: das Gespräch beginnt sofort, das Kind bleibt
+      await page.locator('#sc [data-fl="tsch_loge"], #sc [data-id="tsch_loge"]').first().click({ force: true });
+      await page.waitForFunction(() => W.busy);
+      expect(await lage(page)).toEqual(a);
+      await page.evaluate(() => { gen++; W.busy = false; });
+      // die Tür führt in den Zuschauerraum, ohne Laufweg
+      await page.evaluate(() => { document.querySelectorAll('.ov2,#panel .gesp').forEach(n => n.remove()); });
+      await ort(page, 'tuer').click({ force: true });
+      await expect.poll(() => page.evaluate(() => W.z.raum), { timeout: 8000 }).toBe('zuschauerraum');
+      expect(fehler).toEqual([]);
+    });
+  }
+  test('in einem anderen Raum läuft das Kind wie bisher (Front, Pfeiltasten bewegen)', async ({ page }) => {
+    const s = standNachAkt3();
+    await starte(page, { ...s, raum: 'kulissenlager', pos: [80, 93], flaggen: { ...s.flaggen, auftrag4: true } });
+    await page.evaluate(() => document.activeElement && document.activeElement.blur());
+    const a = await lage(page);
+    expect(a.kind).toBe('img/spieler/maedchen.webp');
+    await page.keyboard.down('ArrowRight'); await page.waitForTimeout(400); await page.keyboard.up('ArrowRight');
+    expect((await lage(page)).pos[0]).toBeGreaterThan(a.pos[0] + 3);
   });
 });
 

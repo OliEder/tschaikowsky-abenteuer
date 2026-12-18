@@ -1,6 +1,6 @@
 "use strict";
 /* Raum loge („Loge“). Gehört zu Akt 4. */
-RAEUME.loge={musik:'orchester',titel:'Loge',bild:'img/szenen/loge.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, in der Loge.','Lass uns im Zuschauerraum hinauf in die Loge gehen.'),massstab:1.2,
+RAEUME.loge={musik:'orchester',titel:'Loge',bild:'img/szenen/loge.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, in der Loge.','Lass uns im Zuschauerraum hinauf in die Loge gehen.'),massstab:1.2,zuschauen:{platz:[60,96]}, // Kind und Pip schauen von der Brüstung zu: kein Laufen, nur Rückenansicht (Ansicht: figuren.js)
   weg:[[14,93],[80,93],[146,93]], // geschätzt: der Boden liegt hinter der Brüstung
   eingaenge:{tuer:[70,93]},
   eintritt:[{wenn:['loge_frei'],nicht:['finale'],ort:'tsch_loge'}], // Akt 4: die Uraufführung beginnt

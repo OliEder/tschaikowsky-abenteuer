@@ -61,7 +61,7 @@ const FASSUNG={streicher:'Streicherfassung',floeten:'Flötenfassung',drehorgel:'
 const DAUER={1:'Achtel',2:'Viertel',3:'punktierte Viertel',4:'Halbe',6:'punktierte Halbe',8:'Ganze'};
 const ORT_FELDER=['id','art','x','y','cap','e','figur','hoehe','zeige','braucht','mit','sperrgrund','hinweise','irre','flagge','gibt','blatt','klaert','flaeche','fuehrt','darstellung','leitet',
  'lines','nach','reaktionen','sonst','nachFund','start','knoten','rat','gefuehrt','raetsel','melodie','fassung','nennt','lohn','ziel','nimmt','probe','spielbar','spielsaetze','akt_ende','uebergang','versteckt','figurBei','akt','bildfolge','einrollen','folgt','figurVorspiel'];
-const RAUM_FELDER=['titel','bild','fertig','massstab','snow','weg','eingaenge','eintritt','orte','weiter','musik','bilder','nah','tiefe'];
+const RAUM_FELDER=['titel','bild','fertig','massstab','snow','weg','eingaenge','eintritt','orte','weiter','musik','bilder','nah','tiefe','zuschauen'];
 const EXPORTE=['RAEUME','KOMBI','GEGENSTAENDE','KATALOG','KARTE','LEER','PIP_WARTE','KARTE_DRINNEN','HAND_SAETZE','START','ZIEL','ZIEL_AKT1','ZIEL_AKT3','AKTE','BLAETTER_GESAMT','FIGUREN'];
 
 /* ================= Erzeugen ================= */

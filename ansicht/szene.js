@@ -97,6 +97,7 @@ function waehleSpieler(fertig){
 
 function zeigeRaum(){
   const z=W.z,r=RAEUME[z.raum],bild=raumBildJetzt();
+  if(zuschauenPlatz(r))z.pos=zuschauenPlatz(r).slice(); // Zuschauen (zuschauen:{platz}): das Kind steht immer an seinem Platz
   const tz=$('#taktspiel');if(tz){if(tz.ende)tz.ende();tz.remove()} // ein Taktspiel gehört zum Gespräch im alten Raum (sein Wächter räumt sonst erst nach bis zu 400 ms ab)
   leerWeg();
   $('.hud b').textContent='🧭 '+r.titel;

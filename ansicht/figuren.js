@@ -2,7 +2,7 @@
 /* Laufen, Pip, Blickrichtung. Aus ansicht.js unverändert hierher verschoben (Umbau Schritt 1).
    raumMass, heldTransform, animiere, pipStellen, woText, BLICK, pipSetzen, figurenBlick, pipTippStellen, gehe.
    Seit Auftrag A (Laufen): Bildfolgen beim Gehen (LAUF_STREIFEN, laufAnsicht, laufBildNr, standAnsicht, standBild) und der Gang in die Tiefe im Zuschauerraum (Pip folgt dem Kind schräg hinter ihm).
-   Enthält auf oberster Ebene: raumMass, heldTransform, GRUND_TEMPO, TIEFE_STRECKUNG, LAUF_STREIFEN, STAND_BILD, laufStreifen, standBild, laufAnsicht, standAnsicht, laufBildNr, LAUF, laufFigur, laufLaden, laufBereit, laufVorladen, laufStehen, laufZeigen, laufSchritt, laufStopp, pipLaufLage, PIP_ABSTAND, pipFolgen, pipLageAn, pipAbstand, pipAnfang, laufPip, pipStandAn, pipFremd, pipTiefeStellen, animiere, pipStellen, woText, BLICK, blickVon, pipSetzen, figurenBlick, pipTippStellen, gehe.
+   Enthält auf oberster Ebene: raumMass, heldTransform, GRUND_TEMPO, TIEFE_STRECKUNG, LAUF_STREIFEN, STAND_BILD, laufStreifen, standBild, laufAnsicht, standAnsicht, laufBildNr, LAUF, laufFigur, laufLaden, laufBereit, laufVorladen, laufStehen, zuschauenPlatz, kannLaufen, rueckenRaum, hatRuecken, laufZeigen, laufSchritt, laufStopp, pipLaufLage, PIP_ABSTAND, pipFolgen, pipLageAn, pipAbstand, pipAnfang, laufPip, pipStandAn, pipFremd, pipTiefeStellen, animiere, pipStellen, woText, BLICK, blickVon, pipSetzen, figurenBlick, pipTippStellen, gehe.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
 /* Ort und Größe des Kindes: das Sprite ist HELD_BASIS hoch gezeichnet und wird nach der Tiefe (skala) vergrößert */
@@ -94,13 +94,19 @@ const laufBereit=datei=>{const i=LAUF.geladen[datei];return !!i&&i.complete&&i.n
 function laufVorladen(){
   const f=laufFigur();
   for(const fig of[f,'pip'])if(fig&&eigen(LAUF_STREIFEN,fig))for(const a of Object.keys(LAUF_STREIFEN[fig]))laufLaden(LAUF_STREIFEN[fig][a].datei);
-  if(W&&RAEUME[W.z.raum].tiefe)for(const fig of[f,'pip'])for(const a of['vorn','hinten']){const b=standBild(fig,a);if(b)laufLaden(b.bild)}}
+  if(hatRuecken())for(const fig of[f,'pip'])for(const a of['vorn','hinten']){const b=standBild(fig,a);if(b)laufLaden(b.bild)}}
 const hatTiefe=()=>!!(W&&RAEUME[W.z.raum]&&RAEUME[W.z.raum].tiefe);
+/* Zuschauen (Loge, Akt 4): zuschauen:{platz:[x,y]} im Raum. Kind und Pip laufen dort nicht, sie stehen am Platz und sind nur von hinten zu sehen (Rückenansicht wie im Gang des Zuschauerraums).
+   Rein: der Platz des Kindes oder null; ob in diesem Raum gelaufen wird; ob er die Rückenansichten braucht (Tiefenraum oder Zuschauen). nah:true hat gar keine Figuren. */
+const zuschauenPlatz=r=>r&&r.zuschauen&&Array.isArray(r.zuschauen.platz)&&r.zuschauen.platz.length===2?r.zuschauen.platz:null;
+const kannLaufen=r=>!(r&&(r.nah===true||zuschauenPlatz(r)));
+const rueckenRaum=r=>!!(r&&(r.tiefe||zuschauenPlatz(r)));
+const hatRuecken=()=>!!(W&&rueckenRaum(RAEUME[W.z.raum]));
 const kindFlip=()=>{const k=$('#heldk');return k&&k.getAttribute('transform')==='scale(-1 1)'?-1:1};
 const setzeA=(e,o)=>{for(const k in o)if(e.getAttribute(k)!==String(o[k]))e.setAttribute(k,o[k])};
 /* Standbilder zeigen, Streifen verbergen. Im Tiefenraum nach richtung (Rücken oder Front), sonst bleiben die Bilder, wie sie gezeichnet wurden. */
 function laufStehen(ansicht){
-  const tiefe=hatTiefe(),an=ansicht||standAnsicht(tiefe,LAUF.richtung),kind=$('#heldk image:not(#heldpip)'),pip=$('#heldpip');
+  const tiefe=hatRuecken(),an=ansicht||standAnsicht(tiefe,LAUF.richtung),kind=$('#heldk image:not(#heldpip)'),pip=$('#heldpip');
   const kg=$('#heldlaufg'),pg=$('#piplaufg');
   if(kg)kg.setAttribute('display','none');if(pg)pg.setAttribute('display','none');
   if(kind){kind.removeAttribute('display');const b=tiefe?standBild(laufFigur(),an):null;if(b)kind.setAttribute('href',b.bild)}
@@ -110,7 +116,7 @@ function laufStehen(ansicht){
 const pipStandAn=an=>hatTiefe()&&LAUF.pipZ==='wartet'&&LAUF.pipS!==undefined?(LAUF.y>LAUF.pipS?'vorn':'hinten'):an;
 /* Ein Einzelbild der Folge zeigen (Kind und Pip). Hat eine Figur für die Ansicht keinen Streifen oder ist er noch nicht geladen, bleibt sie beim Standbild (gleitet). */
 function laufZeigen(ansicht,strecke){
-  const tiefe=hatTiefe(),kind=$('#heldk image:not(#heldpip)'),pip=$('#heldpip');
+  const tiefe=hatRuecken(),kind=$('#heldk image:not(#heldpip)'),pip=$('#heldpip');
   const rueck=an=>an==='hinten'?'hinten':'vorn';
   const einer=(fig,stand,gr,wrap,svg,hoehe)=>{
     const sk=laufStreifen(fig,ansicht);
@@ -261,7 +267,7 @@ function pipTippStellen(){
   q.setAttribute('x',(cx-w/2).toFixed(2));q.setAttribute('y',(cy-h/2).toFixed(2));q.setAttribute('width',w.toFixed(2));q.setAttribute('height',h.toFixed(2))}
 function gehe(ziel,fertig){
   const z=W.z,r=RAEUME[z.raum],pts=pfad(r.weg,z.pos,ziel);
-  if(r.nah===true){z.pos=pts[pts.length-1].slice();return fertig()} // Nahansicht: kein Kind im Bild, also auch kein Laufen
+  if(!kannLaufen(r)){if(r.nah===true)z.pos=pts[pts.length-1].slice();return fertig()} // Nahansicht: kein Kind im Bild; Zuschauen: das Kind bleibt an seinem Platz; beides ohne Laufen
   /* Das Tempo am Boden ist überall gleich (GRUND_TEMPO), im Bild also so groß wie die Figur (eine größer gezeichnete Figur geht entsprechend schneller, gleiche Schrittzahl,
      und weiter oben im Bild ist sie langsamer); im Tiefenraum sieht dieselbe Strecke in die Tiefe kürzer aus (TIEFE_STRECKUNG) */
   const tempo=(x,y,ux,uy)=>GRUND_TEMPO*kindHoeheBei(r,y)/PROPORTION.HELD_BASIS*(r.tiefe?Math.abs(ux)+Math.abs(uy)*TIEFE_STRECKUNG:1);

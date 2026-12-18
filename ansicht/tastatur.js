@@ -43,7 +43,7 @@ function nahZeigen(){
 function tastSchritt(){
   if(!W||!$('#held'))return;
   const z=W.z,weg=RAEUME[z.raum].weg,dir=(tastLauf.rechts?1:0)-(tastLauf.links?1:0);
-  if(!dir||W.busy||$('.ov2')||$('.world.raetsel')){tastLauf.id=0;speichere();nahZeigen();return}
+  if(!dir||W.busy||$('.ov2')||$('.world.raetsel')||!kannLaufen(RAEUME[z.raum])){tastLauf.id=0;speichere();nahZeigen();return}
   tastLauf.richtung=dir;
   const n=naechster(weg,z.pos),L=laenge(weg);let s=0;for(let i=0;i<n.i;i++)s+=Math.hypot(weg[i+1][0]-weg[i][0],weg[i+1][1]-weg[i][1]);
   s+=n.t*Math.hypot(weg[n.i+1][0]-weg[n.i][0],weg[n.i+1][1]-weg[n.i][1]);

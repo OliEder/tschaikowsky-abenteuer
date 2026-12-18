@@ -1009,3 +1009,24 @@ test('teilWorte: größte Zahl Wörter, die noch passt (0, wenn keines passt)',(
   assert.equal(teilWorte(10,n=>false),0);
   assert.equal(teilWorte(0,n=>true),0);
 });
+
+/* Zuschauen (Loge): kein Laufen, nur Rückenansicht */
+const{zuschauenPlatz,kannLaufen,rueckenRaum,standBild:standBildZ,RAEUME:RAEUME_ZU}=require('../tools/lade.js').lade(['zuschauenPlatz','kannLaufen','rueckenRaum','standBild','RAEUME']);
+test('zuschauenPlatz: nur ein Raum mit zuschauen:{platz:[x,y]} hat einen Platz',()=>{
+  assert.deepEqual(zuschauenPlatz({zuschauen:{platz:[60,96]}}),[60,96]);
+  for(const r of[null,undefined,{},{zuschauen:true},{zuschauen:{}},{zuschauen:{platz:[1]}},{zuschauen:{platz:'a'}},{nah:true}])assert.equal(zuschauenPlatz(r),null);
+});
+test('kannLaufen: nicht in einer Nahansicht und nicht beim Zuschauen, sonst immer',()=>{
+  assert.equal(kannLaufen({}),true);assert.equal(kannLaufen({tiefe:{}}),true);
+  assert.equal(kannLaufen({nah:true}),false);assert.equal(kannLaufen({zuschauen:{platz:[60,96]}}),false);
+});
+test('rueckenRaum: Tiefenraum und Zuschauen zeigen die Rückenansicht, andere Räume nicht; Rückenbilder gibt es für Kinder und Pip',()=>{
+  assert.equal(rueckenRaum({tiefe:{}}),true);assert.equal(rueckenRaum({zuschauen:{platz:[60,96]}}),true);
+  assert.equal(rueckenRaum({}),false);assert.equal(rueckenRaum(null),false);
+  for(const f of['junge','maedchen','pip']){const b=standBildZ(f,'hinten');assert.ok(b&&/-rueck\.webp$/.test(b.bild),f);assert.ok(require('node:fs').existsSync(require('node:path').join(__dirname,'..',b.bild)),b.bild)}
+});
+test('die Loge schaut nur zu: Platz im Bild und auf der Laufbahn-Höhe, keine Nahansicht, kein Tiefenweg',()=>{
+  const r=RAEUME_ZU.loge,p=zuschauenPlatz(r);assert.ok(p,'Loge ohne Platz');assert.equal(kannLaufen(r),false);
+  assert.ok(p[0]>=0&&p[0]<=160&&p[1]>=0&&p[1]<=100);assert.ok(!r.nah&&!r.tiefe);
+  for(const id of Object.keys(RAEUME_ZU))if(id!=='loge')assert.equal(zuschauenPlatz(RAEUME_ZU[id]),null,id+' schaut nicht zu');
+});
