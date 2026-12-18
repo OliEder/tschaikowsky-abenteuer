@@ -261,6 +261,7 @@ function pipTippStellen(){
   q.setAttribute('x',(cx-w/2).toFixed(2));q.setAttribute('y',(cy-h/2).toFixed(2));q.setAttribute('width',w.toFixed(2));q.setAttribute('height',h.toFixed(2))}
 function gehe(ziel,fertig){
   const z=W.z,r=RAEUME[z.raum],pts=pfad(r.weg,z.pos,ziel);
+  if(r.nah===true){z.pos=pts[pts.length-1].slice();return fertig()} // Nahansicht: kein Kind im Bild, also auch kein Laufen
   /* Das Tempo am Boden ist überall gleich (GRUND_TEMPO), im Bild also so groß wie die Figur (eine größer gezeichnete Figur geht entsprechend schneller, gleiche Schrittzahl,
      und weiter oben im Bild ist sie langsamer); im Tiefenraum sieht dieselbe Strecke in die Tiefe kürzer aus (TIEFE_STRECKUNG) */
   const tempo=(x,y,ux,uy)=>GRUND_TEMPO*kindHoeheBei(r,y)/PROPORTION.HELD_BASIS*(r.tiefe?Math.abs(ux)+Math.abs(uy)*TIEFE_STRECKUNG:1);
