@@ -2,6 +2,12 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.24.0-alpha',datum:'18.12.2026',
+  neu:['Für Erwachsene: Unter „Info“ lässt sich der Spielstand mitnehmen, zum Beispiel vom Browser in die App auf dem Home-Bildschirm oder auf ein anderes Gerät. Dort entsteht ein Code zum Kopieren, den man am Ziel wieder einfügt.',
+   'Ein übernommener Spielstand ist als übernommen gekennzeichnet, mit Datum.'],
+  besser:['Im Notenspiel verdecken die Ansagen die Noten nicht mehr.'],
+  bekannt:['Das Mädchen gleitet noch, statt zu laufen. Seine Laufbilder kommen noch.',
+   'Akt 2 bis 4 sind Vorabversionen (alpha) und noch nicht vertont. Akt 4 hat noch kein Mensch geprüft.']},
  {version:'0.23.0-alpha',datum:'18.12.2026',
   neu:['Der Junge und Pip laufen jetzt richtig: Du siehst ihre Schritte, wenn sie durch die Räume gehen.',
    'Im Zuschauerraum gehst du auf dem Läufer nach vorn zur Bühne und wieder zurück. Dabei siehst du die Figuren von hinten und von vorn, und sie werden kleiner und größer.',
