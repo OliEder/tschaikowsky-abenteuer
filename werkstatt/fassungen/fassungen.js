@@ -137,33 +137,25 @@ function marke(text,art){return knoten('span',{class:'marke '+art,text})}
 
 function fassungKnoten(def,b,art,spielB){
   const f=b[art],tg=f?F.takteGruppen(f.noten,f.takt):null;
-  const titel=art==='heute'?'Wie heute im Spiel':art==='original'?'Original nach Partitur':'Vereinfacht, aber stimmig';
+  const titel=art==='original'?'Original nach Partitur (Profi)':'Vereinfacht, aber stimmig (einfach)';
   const sek=knoten('section',{class:'fassung','data-art':art,'aria-label':`${def.name}: ${titel}`});
   const h=knoten('h3',{text:titel});sek.append(h);
   /* entfällt: keine vereinfachte Fassung, oder gleiche Noten wie das Original */
   if(art==='einfach'&&!f)return{sek:null,f:null};   // Vergleichskarte: nichts zu vereinfachen
   if(art==='einfach'&&spielB.einfach.gleichWieOriginal&&Z.laenge==='spiel'){
     sek.classList.add('leer');
-    sek.append(knoten('p',{text:'Entfällt: Im Ausschnitt des Spiels stehen nur Achtel, Viertel und Halbe; eine vereinfachte Fassung hätte genau die Noten des Originals.'}));
+    sek.append(knoten('p',{text:'Entfällt: Im Anfang stehen nur Achtel und längere Noten; die einfache Fassung hat dort genau die Noten des Originals.'}));
     if(def.einfachText)sek.append(knoten('p',{class:'klein',text:def.einfachText}));
     return{sek,f:null}}
   const toene=f.noten.filter(n=>n[0]!=='r').length,pausen=f.noten.length-toene;
-  if(art==='heute')h.append(marke(f.takt===def.partiturTakt?`${f.takt} ✓ wie die Partitur`:`${f.takt} ✗ Partitur: ${def.partiturTakt}`,f.takt===def.partiturTakt?'gut':'schlecht'));
-  else h.append(marke(`${f.takt} ✓ wie die Partitur`,'gut'));
+  h.append(marke(`${f.takt} ✓ wie die Partitur`,'gut'));
   sek.append(knoten('p',{class:'meta',text:`${f.takt}-Takt · ${toene} ${toene===1?'Ton':'Töne'}${pausen?`, ${pausen} ${pausen===1?'Pause':'Pausen'}`:''} · Takte ${f.takte[0]} bis ${f.takte[1]} der Partitur`}));
   const bild=knoten('div',{class:'bild'});sek.append(bild);
   const hin=[];
-  if(art==='heute'){
-    if(def.skala===2)hin.push('Alle Werte sind doppelt so lang wie in der Partitur (die Achtel der Partitur steht hier als Viertel).');
-    if(tg&&!tg.ok)hin.push('Notenwerte je Takt: '+tg.fehler[0]+'; der Taktstrich fehlt dort im Notenbild.');
-    if(def.id==='chinesisch')hin.push('Der letzte Ton steht eine Oktave höher als in der Partitur (b nach c4 statt tiefem b), damit ihn die Flöte spielen kann.');
-    if(def.id==='zuckerfee')hin.push('Die Pause am Anfang fehlt; die drei Töne am Ende fassen den ganzen Rest des Takts zusammen.');
-    if(def.id==='marsch'||def.id==='ouverture')hin.push('Pausen zwischen den Tönen stehen nicht da: Jede Note füllt ihre ganze Zählzeit.')}
-  if(art==='original'){for(const t of f.hinweise)hin.push('In der Abschrift vereinfacht: '+t+'.')}
+  if(art==='original'){for(const t of f.hinweise)hin.push('Fehlt im Notenbild: '+t)}
   if(art==='einfach')hin.push(def.einfachText);
   const ab=maxAbweichung(f);
-  if(ab!==null)hin.push(art==='heute'?`Gegen das Orchester: Die Töne liegen bis zu ${ab} Millisekunden neben den Einsätzen der Aufnahme (gerechnet aus den Taktzeiten der Aufnahme und den Notenwerten dieser Fassung).`:
-    `Gegen das Orchester: gerechnet aus den Taktzeiten der Aufnahme liegen die Töne bis zu ${ab} Millisekunden neben den Einsätzen der Aufnahme.`);
+  if(ab!==null)hin.push(`Gegen das Orchester: gerechnet aus den Taktzeiten der Aufnahme liegen die Töne bis zu ${ab} Millisekunden neben den Einsätzen der Aufnahme.`);
   const g=F.GERENDERT[def.id+'/'+art],rendDa=!!(g&&daten.gerendert&&daten.gerendert[def.id+'/'+art]);
   if(rendDa)hin.push('Die Aufnahme „Melodie vereinfacht“ gibt genau diese Töne wieder ('+g.instrument+', in der Klangwerkstatt gerendert, mit der Zeitachse der Orchesteraufnahme). '+g.nennung);
   if(hin.length){const ul=knoten('ul',{class:'hinweise'});hin.forEach(t=>ul.append(knoten('li',{text:t})));sek.append(ul)}
@@ -194,7 +186,7 @@ function kartenAufbau(){
     art.append(knoten('p',{class:'plan'},knoten('b',{text:'Empfehlung aus dem Plan: '}),knoten('span',{text:def.empfehlung})));
     const fas=knoten('div',{class:'fassungen'});art.append(fas);
     const k={def,spielB,b,teile:{}};
-    for(const a of['heute','original','einfach']){
+    for(const a of['original','einfach']){
       const t=fassungKnoten(def,b,a,spielB);k.teile[a]=t;if(t.sek)fas.append(t.sek)}
     /* Auswahl */
     const fs=knoten('fieldset',{class:'wahl'},knoten('legend',{text:`${def.name}: Wie soll es ins Spiel kommen?`}));
@@ -210,7 +202,7 @@ function kartenAufbau(){
       if(!(!!def.regel&&!spielB.einfach.gleichWieOriginal))fs.append(knoten('p',{class:'klein',text:'Eine vereinfachte Fassung entfällt hier (siehe oben), darum bleibt nur das Original.'}))}
     art.append(fs);box.append(art);karten.push(k)}
   /* die Bilder erst, wenn die Karten im Dokument stehen (die Breite ist bekannt) */
-  for(const k of karten)for(const a of['heute','original','einfach']){
+  for(const k of karten)for(const a of['original','einfach']){
     const t=k.teile[a];if(!t.f)continue;
     t.bildObj=bildBauen(t.f,t.bild,t.bild.clientWidth||340);
     knoepfeBinden(k,a,t)}
@@ -261,10 +253,10 @@ let letzterStart=null;
 /* Der Kern liest die Fassung selbst (Takt, Noten mit Pausen und Haltebögen, Takte der Partitur) und rechnet die Zeiten der Töne aus den Taktzeiten der Aufnahme: Jede Fassung ist spielbar, mit jedem Instrument.
    Das Notenspiel zeichnet Sechzehntel, Triolen, punktierte Werte und Pausen; Töne, die dichter als 0,18 Sekunden aufeinander folgen, spielen sich als Lauf selbst (Takt.LAUF_GRENZE). */
 function spielGrenzen(){
-  for(const k of karten)for(const a of['heute','original','einfach']){
+  for(const k of karten)for(const a of['original','einfach']){
     const t=k.teile[a];if(!t.f)continue;
     for(const b of[t.allein,t.mit])b.disabled=false;
-    t.grund.textContent=a==='heute'?'':'Im Notenspiel mit Pausen, schnellen Noten und Läufen: Töne dichter als 0,18 Sekunden spielen sich unter einem Bogen selbst.'}}
+    t.grund.textContent='Im Notenspiel mit Pausen, schnellen Noten und Läufen: Töne dichter als 0,18 Sekunden spielen sich unter einem Bogen selbst.'}}
 async function notenspiel(k,art,t,wie){
   Klang.kontext();   // der Tonkontext muss in der Geste entstehen (iOS), bevor etwas geladen wird
   if(stopp)stopp();
@@ -344,7 +336,7 @@ async function los(){
   try{
     window.__toene=window.__toene||[];
     const z=await fetch(WEG+'audio/stuecke/zeiten.json').then(r=>{if(!r.ok)throw new Error('zeiten.json: '+r.status);return r.json()});
-    daten={KATALOG,LANG:NOTEN_LANG,ZEITEN:z.dateien,gerendert:{}};T.daten=daten;
+    daten={KATALOG,ZEITEN:z.dateien,gerendert:{}};T.daten=daten;
     for(const[k,g]of Object.entries(F.GERENDERT)){try{const r=await fetch(g.zeiten);if(r.ok)daten.gerendert[k]=await r.json()}catch(e){}}
     leisteBinden();$('laden').hidden=true;breite0=$('karten').clientWidth;kartenAufbau();
     T.bereit=true;window.dispatchEvent(new Event('fassungen-bereit'))}

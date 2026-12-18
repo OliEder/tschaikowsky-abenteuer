@@ -45,6 +45,7 @@ const STUECKE={
   'rohrfloeten-klavier':{name:'Tanz der Rohrflöten, Klavier',datei:'rohrfloeten/rohrfloeten-klavier-1-18.mp3',katalog:'rohrfloeten',kreuze:0},
   'chinesisch-klavier':{name:'Chinesischer Tanz, Klavier',datei:'chinesisch/chinesisch-klavier-1-16.mp3',katalog:'chinesisch',kreuze:0},
   'arabisch-klavier':{name:'Arabischer Tanz, Klavier',datei:'arabisch/arabisch-klavier-5-32.mp3',katalog:'arabisch',kreuze:0},
+  'spanisch-klavier':{name:'Spanischer Tanz, Klavier',datei:'spanisch/spanisch-klavier-1-28.mp3',katalog:'spanisch',kreuze:0},
   'ouverture-klavier':{name:'Ouvertüre, Klavier',datei:'ouverture/ouverture-klavier-1-32.mp3',katalog:'ouverture',kreuze:0},
   /* in der Fassung der Drehorgel (nur für das Kurbeln im Takt, Abschnitt unten; sonst nicht in der Auswahl der Stücke) */
   'marsch-drehorgel':{name:'Marsch, Drehorgel',datei:'marsch/marsch-drehorgel-1-16.mp3',katalog:'marsch',kreuze:2,kurbel:true},
@@ -130,8 +131,10 @@ function taktZeit(e,b){
 function zeitAnStelle(e,takt0,barE,p){
   const k=Math.floor((p+EPS)/barE),b=takt0+k,t0=taktZeit(e,b),t1=taktZeit(e,b+1);
   return rd6(t0+((p-k*barE)/barE)*(t1-t0))}
-/* Deckt die Aufnahme die Takte von bis (Nummern der Partitur)? Dann kann man die Töne einer Fassung aus ihren Taktzeiten rechnen */
-function deckt(e,von,bis){const t=e&&e.takte;return!!(t&&t.length>1&&von>=t[0][0]&&bis<=t[t.length-1][0])}
+/* Deckt die Aufnahme die Takte von bis (Nummern der Partitur) und beginnt sie nicht später als der erste Takt? Dann kann man die Töne einer Fassung aus ihren Taktzeiten rechnen */
+function deckt(e,von,bis){
+  const t=e&&e.takte;if(!(t&&t.length>1&&von>=t[0][0]&&bis<=t[t.length-1][0]))return false;
+  const a=t.find(x=>x[0]===von);return!!a&&a[1]>=-1e-6}   // beginnt der erste Takt der Fassung vor dem Anfang der Datei (Summen von Zuckerfee und Chinesischem Tanz), kann man nicht dazu spielen
 /* Zeitmarken je Ton einer Fassung (neue Form des Katalogs, kat.takte gesetzt): die vorhandenen Zeitmarken je Note (e.melodie) haben Vorrang, wenn Zahl, Takt, Stelle im Takt und Tonhöhe
    zur Fassung passen; sonst werden sie aus den Taktzeiten gerechnet. Rückgabe je Ton {t (Medienzeit), takt, zz (Viertel im Takt), midi}. */
 function melodieFuer(e,kat,plan){
@@ -862,6 +865,25 @@ const fassungWahl=(sp,mel,m)=>{const w=sp&&sp.fassungWahl&&sp.fassungWahl[mel];r
 function fassungMerken(sp,mel,f){(sp.fassungWahl=sp.fassungWahl||{})[mel]=f==='profi'?'profi':'einfach';return sp}
 /* Die Melodie in der gewählten Fassung, in der Form, die rundenNoten liest ({takt,noten,takte?}); die einfache ist die Melodie selbst */
 function katalogFassung(m,f){return f==='profi'&&hatProfi(m)?Object.assign({},m,{noten:m.profi.noten}):m}
+/* Zeit und Dauer jedes Kopfs einer Notenliste (jeder Ton, auch der zweite Kopf eines gebundenen Tons; keine Pausen) in Sekunden der Aufnahme e, gerechnet aus den Taktzeiten (kat.takte, kat.takt):
+   für die mitlaufende Marke in kleinen Notenbildern. Rückgabe [{t,d}] oder null, wenn die Aufnahme die Takte nicht deckt (dann gelten die Zeitmarken je Note der alten Form). */
+function kopfZeiten(e,kat){
+  if(!kat||!Array.isArray(kat.takte)||!Array.isArray(kat.noten)||!e||!Array.isArray(e.takte)||e.takte.length<2)return null;
+  const barE=taktAchtel(kat.takt).achtel,t0=kat.takte[0];
+  try{
+    return spielPlan(kat.noten).koepfe.filter(k=>!k.pause).map(k=>{const t=zeitAnStelle(e,t0,barE,k.pos);return{t,d:rd6(zeitAnStelle(e,t0,barE,k.pos+k.wert)-t)}})}
+  catch(err){return null}}
+/* Die ersten `anfang` Takte einer Notenliste für kleine Ansichten (Notizbuch, Notenpult, „Welches Stück passt?“, Notenzeile): an der Taktgrenze abgeschnitten, ein Haltebogen am Schnitt fällt weg;
+   ohne anfang, bei ungültiger Taktart oder bei einer Melodie, die nicht länger ist: dieselbe Liste (rein). */
+function notenAnfang(noten,takt,anfang){
+  const t=/^(\d+)\/(\d+)$/.exec(String(takt));
+  if(!Array.isArray(noten)||!t||!Number.isInteger(anfang)||anfang<1)return noten;
+  const grenze=anfang*(+t[1])*8/(+t[2]);let p=0,n=0;
+  for(const x of noten){if(p>=grenze-1e-6)break;p+=x[1];n++}
+  if(n>=noten.length)return noten;
+  const l=noten.slice(0,n).map(x=>x.slice()),x=l[l.length-1];
+  if(x.length>2&&typeof x[2]==='string'){x[2]=x[2].replace('b','');if(x[2]==='')x.length=2}
+  return l}
 /* Wie viele Noten die Fassung hat (ohne Pausen): für Anzeigen und Prüfungen */
 const notenZahl=noten=>noten.filter(n=>n[0]!=='r').length;
 /* Wie laut spielt die Aufnahme (das Orchester) mit? Was auf dem Bildschirm steht und was das Kind spielt, ist nur in der Profi-Fassung dasselbe wie das, was das Orchester spielt (das Original);
@@ -869,7 +891,7 @@ const notenZahl=noten=>noten.filter(n=>n[0]!=='r').length;
 const ORCHESTER_LEISE=.45;
 const orchesterLaut=(inst,fassung,eigeneAufnahme)=>melodisch(inst)&&fassung!=='profi'&&!eigeneAufnahme?ORCHESTER_LEISE:1;
 const PIP_LAUF='Unter einem Bogen drückst du nur die erste Note, den Rest spielt das Instrument von selbst.';
-const api={orchesterLaut,ORCHESTER_LEISE,druckZahl,schnellerErlaubt,balkenGruppen,notenwertGueltig,pausenStuecke,zaehlPlan,spielPlan,taktZeit,zeitAnStelle,deckt,melodieFuer,LAUF_GRENZE,ausschnittNoten,FASSUNGEN,FASSUNG_FOLGE,hatProfi,fassungWahl,fassungMerken,katalogFassung,notenZahl,PIP_LAUF,melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={kopfZeiten,notenAnfang,orchesterLaut,ORCHESTER_LEISE,druckZahl,schnellerErlaubt,balkenGruppen,notenwertGueltig,pausenStuecke,zaehlPlan,spielPlan,taktZeit,zeitAnStelle,deckt,melodieFuer,LAUF_GRENZE,ausschnittNoten,FASSUNGEN,FASSUNG_FOLGE,hatProfi,fassungWahl,fassungMerken,katalogFassung,notenZahl,PIP_LAUF,melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten,versatzAusAbweichungen,EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruckZeit,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,KURZ_MAX,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenSchluessel,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,alleVergessen,AKKUSATIV,schlagwerk,einstimmWort,tonSprech,PIP,KURBEL_POS,KURBEL_WORT,KURBEL_RICHTUNG,KURBEL_STUFEN,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelNaechsteEins,kurbelEinsFuer,kurbelDruckArt,KURBEL_STEHEN,kurbelGrenzen,kurbelGewicht,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festFenster,festSauber,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,6 +1,8 @@
 /* Notenpult und mitlaufende Noten */
 const { test, expect } = require('@playwright/test');
 const { ANFANG, S, bisAntworten, fehltDatei, gespeichert, inTasche, klickSchutzVorbei, mitStand, notiz, ohneFehler, ort, pult, pultDaten, pultTippen, pultWeiter, spricht, stand, talk, waehleAntwort, zeileText } = require('./hilfen/basis');
+const { anfangVon } = require('./hilfen/notenspiel');
+const TaktRein = require('../../ansicht/notenspiel/rein.js'), { KATALOG: KATALOG_NEU } = require('../../raeume.js');
 const pultSchritt = page => pult(page).getAttribute('data-schritt');
 const pultText = page => page.locator('#pfeld .say').evaluate(e => e.lastChild.textContent);
 
@@ -251,6 +253,8 @@ test.describe('Mitlaufende Noten (A19e)', () => {
       if (performance.now() - t0 < sek * 1000) requestAnimationFrame(f); else res(out); };
     requestAnimationFrame(f);
   }), [sel, sekunden]);
+  /* die Zeiten je Kopf des gezeigten Anfangs (seit K43 aus den Takten und den Taktzeiten, Takt.kopfZeiten) */
+  const markenVon = async (page, d, e) => { const kat = KATALOG_NEU.melodien[d.q.benennen], n = await page.locator('#p .pult .pblatt svg.noten ellipse.n').count(); return TaktRein.kopfZeiten(e, { takt: kat.takt, noten: kat.noten, takte: kat.takte }).slice(0, n); };
   const RAND = 0.06; // Abstand zu den Notengrenzen (Bildwechsel)
   const sollBei = (mel, t) => { const j = mel.findIndex((x, k) => t >= x.t + RAND && t <= x.t + x.d - RAND); return j; };
 
@@ -262,18 +266,22 @@ test.describe('Mitlaufende Noten (A19e)', () => {
     await expect.poll(() => page.evaluate(() => decodeURI(mu.src))).toContain(mel.klang.summen);
     await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
     const e = Z.dateien[mel.klang.summen.replace('audio/stuecke/', '')];
-    expect(e.melodie.length).toBe(mel.noten.length);
     const sel = '#p .pult .pblatt svg.noten';
-    const proben = await beobachte(page, sel, e.melodie.at(-1).t + e.melodie.at(-1).d + 1);
+    /* seit K43: die Zeiten je Kopf kommen aus den Takten der Partitur und den Taktzeiten der Aufnahme (Takt.kopfZeiten), nicht aus melodie[i]; im Bild steht der Anfang (anfang Takte) */
+    const nBild = await page.locator(sel + ' ellipse.n').count(), kat = KATALOG_NEU.melodien[d.q.benennen];
+    expect(nBild).toBe(anfangVon(kat).toene);
+    const marken = TaktRein.kopfZeiten(e, { takt: kat.takt, noten: kat.noten, takte: kat.takte }).slice(0, nBild);
+    expect(marken.length).toBe(nBild);
+    const proben = await beobachte(page, sel, marken.at(-1).t + marken.at(-1).d + 1);
     const gesehen = new Set();
     for (const p of proben) {
       if (p.paused) continue;
-      const j = sollBei(e.melodie, p.t);
+      const j = sollBei(marken, p.t);
       if (j >= 0) { expect(p.klingt, `bei ${p.t.toFixed(3)} s`).toBe(j); expect(p.mit).toBe(true); expect(p.x).toBeGreaterThanOrEqual(p.xs[j] - 0.01); if (j < p.xs.length - 1) expect(p.x).toBeLessThanOrEqual(p.xs[j + 1]); gesehen.add(j); }
-      if (p.t < e.melodie[0].t - RAND) { expect(p.klingt).toBe(-1); expect(p.x).toBeLessThan(p.xs[0]); }
-      if (p.t > e.melodie.at(-1).t + e.melodie.at(-1).d + RAND) { expect(p.klingt).toBe(-1); expect(p.weiter).toBe(true); expect(p.x).toBeGreaterThan(p.xs.at(-1)); gesehen.add('nach'); }
+      if (p.t < marken[0].t - RAND) { expect(p.klingt).toBe(-1); expect(p.x).toBeLessThan(p.xs[0]); }
+      if (p.t > marken.at(-1).t + marken.at(-1).d + RAND) { expect(p.klingt).toBe(-1); expect(p.weiter).toBe(true); expect(p.x).toBeGreaterThan(p.xs.at(-1)); gesehen.add('nach'); }
     }
-    expect(gesehen.size, 'jede Note und das Ende gesehen').toBe(e.melodie.length + 1);
+    expect(gesehen.size, 'jede Note und das Ende gesehen').toBe(marken.length + 1);
     let m;
     // Pause setzt zurück
     await page.evaluate(() => mu.pause());
@@ -299,13 +307,13 @@ test.describe('Mitlaufende Noten (A19e)', () => {
     test(`zeiten.json mit ${art} Noten als das Bild: Zuordnung über den Index, nie eine Note außerhalb des Bilds, nach der letzten bekannten Note ruhig`, async ({ page }) => {
       const fehler = ohneFehler(page);
       const echt = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../audio/stuecke/zeiten.json'), 'utf8'));
-      for (const k of Object.keys(echt.dateien)) echt.dateien[k].melodie = aendern(echt.dateien[k].melodie);
+      for (const k of Object.keys(echt.dateien)) { echt.dateien[k].melodie = aendern(echt.dateien[k].melodie); delete echt.dateien[k].takte; }   // ohne Taktzeiten gelten die Zeitmarken je Note (Rückfall der alten Form)
       await page.route(/zeiten\.json/, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(echt) }));
       const d = await amPultMitTon(page);
       const mel = d.mel[d.q.benennen], e = echt.dateien[mel.klang.summen.replace('audio/stuecke/', '')];
       await page.locator('[data-p="summen"]').click();
       await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
-      const bekannt = Math.min(e.melodie.length, mel.noten.length), letzte = e.melodie[bekannt - 1];
+      const bekannt = Math.min(e.melodie.length, await page.locator('#p .pult .pblatt svg.noten ellipse.n').count()), letzte = e.melodie[bekannt - 1];
       const proben = await beobachte(page, '#p .pult .pblatt svg.noten', letzte.t + letzte.d + 0.8);
       let nach = 0;
       for (const p of proben) {
@@ -322,13 +330,13 @@ test.describe('Mitlaufende Noten (A19e)', () => {
 
   test('die Marke hängt an currentTime, nicht an einer eigenen Uhr (doppelt so schnell abgespielt)', async ({ page }) => {
     const d = await amPultMitTon(page);
-    const Z = await zeiten(page), mel = d.mel[d.q.benennen], e = Z.dateien[mel.klang.summen.replace('audio/stuecke/', '')];
+    const Z = await zeiten(page), mel = d.mel[d.q.benennen], e = Z.dateien[mel.klang.summen.replace('audio/stuecke/', '')], marken = await markenVon(page, d, e);
     await page.locator('[data-p="summen"]').click();
     await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
     await page.evaluate(() => { mu.playbackRate = 2; });
-    const proben = await beobachte(page, '#p .pult .pblatt svg.noten', (e.melodie.at(-1).t + e.melodie.at(-1).d) / 2 + 0.5);
+    const proben = await beobachte(page, '#p .pult .pblatt svg.noten', (marken.at(-1).t + marken.at(-1).d) / 2 + 0.5);
     let geprueft = 0;
-    for (const p of proben) { if (p.paused) continue; const j = sollBei(e.melodie, p.t); if (j >= 0) { expect(p.klingt, `bei ${p.t}`).toBe(j); geprueft++; } }
+    for (const p of proben) { if (p.paused) continue; const j = sollBei(marken, p.t); if (j >= 0) { expect(p.klingt, `bei ${p.t}`).toBe(j); geprueft++; } }
     expect(geprueft).toBeGreaterThan(3);
   });
 
@@ -355,13 +363,13 @@ test.describe('Mitlaufende Noten (A19e)', () => {
   test('reduzierte Bewegung: die Marke springt von Note zu Note (steht genau auf der klingenden Note)', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const d = await amPultMitTon(page);
-    const Z = await zeiten(page), mel = d.mel[d.q.benennen], e = Z.dateien[mel.klang.summen.replace('audio/stuecke/', '')];
+    const Z = await zeiten(page), mel = d.mel[d.q.benennen], e = Z.dateien[mel.klang.summen.replace('audio/stuecke/', '')], marken = await markenVon(page, d, e);
     await page.locator('[data-p="summen"]').click();
     await page.waitForFunction(() => mu.readyState >= 1 && !mu.paused);
-    const proben = await beobachte(page, '#p .pult .pblatt svg.noten', e.melodie.at(-1).t + 0.3);
-    const mitten = proben.filter(p => !p.paused && sollBei(e.melodie, p.t) >= 0);
+    const proben = await beobachte(page, '#p .pult .pblatt svg.noten', marken.at(-1).t + 0.3);
+    const mitten = proben.filter(p => !p.paused && sollBei(marken, p.t) >= 0);
     expect(mitten.length).toBeGreaterThan(3);
-    for (const p of mitten) expect(p.x).toBeCloseTo(p.xs[sollBei(e.melodie, p.t)], 2);
+    for (const p of mitten) expect(p.x).toBeCloseTo(p.xs[sollBei(marken, p.t)], 2);
   });
 
   test('Notizbuch „Ich summe es“, Ansicht „Summen“ und Hören-Ort mit Notenzeile: die Marke läuft im passenden Notenbild', async ({ page }) => {

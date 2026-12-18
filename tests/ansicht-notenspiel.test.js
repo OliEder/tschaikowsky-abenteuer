@@ -1,7 +1,8 @@
-/* Das Notenspiel im Spiel (ansicht/raetsel/mittippen.js, reine Teile): Einstellungen aus Ort und Notizbuch-Knopf, Wahl „Mitspielen“ oder „Selbst spielen“,
+/* KATALOG ist hier der eingefrorene Katalog 0.28 (alte Form, Tests der alten Form); KNEU der Katalog des Spiels.
+   Das Notenspiel im Spiel (ansicht/raetsel/mittippen.js, reine Teile): Einstellungen aus Ort und Notizbuch-Knopf, Wahl „Mitspielen“ oder „Selbst spielen“,
    Aufnahme je Stück, Texte und Ergebnis. Der Kern (ansicht/notenspiel/) wird in tests/werkstatt-takt.test.js geprüft, das Fenster in tests/e2e/raetsel/mittippen.spec.js. */
 const test=require('node:test'),assert=require('node:assert/strict');
-const A=require('../ansicht.js'),{KATALOG}=require('../raeume.js'),Z=require('../audio/stuecke/zeiten.json').dateien;
+const A=require('../ansicht.js'),{KATALOG:KNEU}=require('../raeume.js'),{KATALOG}=require('./katalog-alt.js'),Z=require('../audio/stuecke/zeiten.json').dateien;
 const T=require('../ansicht/notenspiel/rein.js');
 const SCHLAG=['triangel','tamburin','kleinetrommel','becken']; // die Schlaginstrumente im Katalog (art schlag): die Knöpfe „Mittippen“ im Notizbuch
 
@@ -15,9 +16,10 @@ test('Melodieinstrumente: zu jeder Note jeder Melodie gibt es einen Ton im Index
   for(const[id,i]of Object.entries(KATALOG.instrumente)){
     if(i.art!=='melodie')continue;const K=T.INSTRUMENTE[id],toene=SPIEL[K.klang].toene;
     assert.equal(K.lage,i.lage,id+': Lage wie im Katalog');
-    for(const[mid,m]of Object.entries(KATALOG.melodien))for(const[ton]of m.noten){
+    for(const[mid,m]of Object.entries(KNEU.melodien))for(const noten of[m.noten,...(m.profi?[m.profi.noten]:[])])for(const[ton]of noten){
+      if(ton==='r')continue;
       const t=T.tonWaehlen(toene,T.tonMidi(ton)+12*K.lage);assert.ok(t,`${id} ${mid} ${ton}`);
-      assert.equal((t.midi-T.tonMidi(ton)-12*K.lage)%12,0,`${id} ${mid} ${ton}: höchstens eine Oktave versetzt, nicht ein anderer Ton`)}}});
+      assert.equal(Math.abs((t.midi-T.tonMidi(ton)-12*K.lage)%12),0,`${id} ${mid} ${ton}: höchstens eine Oktave versetzt, nicht ein anderer Ton (auch bei ausserUmfang)`)}}});
 
 test('nsDatei: die Fassung des Orts, sonst Klavier, sonst eine andere mit Zeitmarken; ohne Aufnahme null',()=>{
   const m=KATALOG.melodien.marsch;
@@ -181,7 +183,7 @@ test('Notenspiel: die Zeichen kommen aus der Notenschrift des Notenbilds (eine Q
   for(const n of['flag16thUp','flag16thDown','flag32ndUp','flag32ndDown','rest16th','rest32nd','tuplet3','augmentationDot'])assert.ok(NB.glyphen[n]&&(n.startsWith('flag')?NB.glyphen[n].a:true),n+' für Sechzehntel, Zweiunddreißigstel, Triolen, Pausen und Punkte');
   for(const n of['noteheadBlack','noteheadHalf','noteheadWhole','flag8th','flag16th','flag32nd','tuplet3','restWhole','rest16th','rest32nd','restHalf','restQuarter','rest8th','accidentalSharp','accidentalFlat','accidentalNatural'])assert.ok(namen.has(n)||k.includes(n),n+' wird gezeichnet');
   /* Taktangaben der Stücke: alle Ziffern sind als Umriss da */
-  for(const m of Object.values(KATALOG.melodien))for(const c of String(m.takt).replace('/',''))assert.ok(NB.glyphen['timeSig'+c],'Ziffer '+c);
+  for(const m of Object.values(KNEU.melodien))for(const c of String(m.takt).replace('/',''))assert.ok(NB.glyphen['timeSig'+c],'Ziffer '+c);
   /* Maße: Hälse an den Ankerpunkten der Schrift */
   assert.ok(NB.glyphen.noteheadBlack.a.stemUpSE&&NB.glyphen.noteheadHalf.a.stemDownNW&&NB.glyphen.flag8thUp.a.stemUpNW&&NB.glyphen.flag8thDown.a.stemDownSW);
 });
@@ -250,7 +252,7 @@ test('Pip erklärt die Bögen in einem Satz, ohne Wertung und ohne Fehlerwort',(
   assert.ok(T2.PIP_LAUF.length<110);assert.match(T2.PIP_LAUF,/Bogen/);assert.match(T2.PIP_LAUF,/erste Note/);assert.match(T2.PIP_LAUF,/von selbst/);assert.doesNotMatch(T2.PIP_LAUF,/falsch|Fehler|leider|leicht|schwer|helfe/i)});
 
 test('notenAnfang: kleine Ansichten zeigen nur die ersten Takte (Feld anfang im Katalog); ohne anfang oder bei kurzen Melodien unverändert; ein Haltebogen am Schnitt fällt weg',()=>{
-  const{notenAnfang,melodieAnfang}=require('../tools/lade.js').lade(['notenAnfang','melodieAnfang'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/noten.js']});
+  const{notenAnfang,melodieAnfang}=require('../tools/lade.js').lade(['notenAnfang','melodieAnfang'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/notenspiel/rein.js','ansicht/noten.js']});
   const n=[['d5',2],['e5',2],['f#5',2],['g5',2],['a5',2,'b'],['a5',2],['b5',4]];                       // 2/4: vier Achtel je Takt
   assert.deepEqual(notenAnfang(n,'2/4',2),n.slice(0,4));assert.equal(notenAnfang(n,'2/4',1).length,2);
   assert.equal(notenAnfang(n,'2/4',4),n,'nicht länger als anfang Takte: dieselbe Liste');assert.equal(notenAnfang(n,'2/4',undefined),n);assert.equal(notenAnfang(n,'2/4',0),n);assert.equal(notenAnfang(n,'2/4',1.5),n);
@@ -276,3 +278,17 @@ test('Aufnahme der einfachen Fassung (vom Strang medien, Name mit „einfach“)
   assert.equal(L.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e:Z[d],zeiten,ohneAufnahme:true}).stufe,'selbst','am Klavier bleibt es bei der ausdrücklichen Wahl');
   const p=L.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e:Z[d],zeiten,fassung:'profi'});assert.equal(p.eigeneAufnahme,false);assert.equal(p.stueck.datei,d);assert.equal(p.stufe,'selbst');
   const o=L.nsEinstellung({mel:'marsch',m:FAS,ins:'floete',datei:d,e:Z[d],zeiten});assert.equal(o.eigeneAufnahme,false);assert.equal(o.stufe,'selbst');assert.equal(o.orchLaut,Tk.ORCHESTER_LEISE)});
+
+test('Katalog des Spiels (neue Form): jede Melodie mit Klang hat eine Aufnahme, die ihre Takte deckt; Voreinstellung einfach, Selbst spielen, Profi wählbar; Kreuze nach der Tonart; die Läufe und Pausen brechen nichts',()=>{
+  let n=0;
+  for(const[id,m]of Object.entries(KNEU.melodien)){
+    if(!m.takte||!m.klang)continue;
+    assert.ok(Array.isArray(m.takte)&&m.takte[1]>m.takte[0],id);assert.ok(Z&&A.nsDatei(m,Z,undefined,m.takte),id+': Aufnahme deckt die Takte');
+    const d=A.nsDatei(m,Z,undefined,m.takte),e=Z[d];
+    const fl=A.nsEinstellung({mel:id,m,ins:'floete',datei:d,e,zeiten:Z}),tr=A.nsEinstellung({mel:id,m,ins:'triangel',datei:d,e,zeiten:Z});
+    assert.equal(fl.fassung,'einfach');assert.equal(fl.stufe,'selbst');assert.equal(fl.profiMoeglich,!!m.profi);assert.equal(fl.mitspielenMoeglich,true);assert.equal(tr.stufe,'mitspielen');
+    assert.equal(fl.stueck.kreuze,m.tonart>=0?m.tonart:0,id);
+    assert.equal(A.nsEinstellung({mel:id,m,ins:'floete',datei:d,e,zeiten:Z,fassung:'profi'}).fassung,m.profi?'profi':'einfach');
+    if(m.anfang)assert.ok(m.anfang<=m.takte[1]-m.takte[0]+1,id+': anfang');
+    n++}
+  assert.ok(n>=8,'geprüft: '+n)});

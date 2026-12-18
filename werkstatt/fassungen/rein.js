@@ -142,34 +142,24 @@ const Fassungen=(()=>{
       return{a:t.a,b:t.b,opt:opt(t.a,s===0,letzte,dehnen?{breite:W}:{}),nat:nat[s],W}})}
 
   /* ---------- Aufbau der Fassungen eines Stücks ---------- */
-  /* def: Eintrag aus STUECKE (unten); daten: {KATALOG, LANG (NOTEN_LANG), ZEITEN (dateien aus zeiten.json)}. */
+  /* def: Eintrag aus STUECKE (unten); daten: {KATALOG, ZEITEN (dateien aus zeiten.json)}. */
   function orchesterEintrag(def,daten){
     const m=daten.KATALOG.melodien[def.katalog];
     const pfad=m.klang&&m.klang.orchester;if(!pfad)return null;
     const datei=pfad.replace(/^audio\/stuecke\//,'');
     return{datei,e:daten.ZEITEN[datei],pfad}}
-  /* Takte, die der Katalog im Spiel füllt: vom Takt der ersten Katalognote bis zum Takt, in dem die letzte endet (Länge des Katalogs durch skala, dazu die Lage der ersten Note im Takt) */
-  function katalogTakte(def,daten){
-    const m=daten.KATALOG.melodien[def.katalog],o=orchesterEintrag(def,daten),L=daten.LANG[def.katalog];
-    const mel=o.e.melodie,takt0=mel[0].takt,lage=Math.round(mel[0].zz*2),be=taktInfo(L.takt).achtel;
-    const lang=summe(m.noten)/def.skala,bars=Math.max(1,Math.ceil((lage+lang)/be-EPS));
-    return{von:takt0,bis:takt0+bars-1,lage}}
-  const taktZahl=lang=>takteGruppen(lang.noten,lang.takt).takte.length;
-  /* bauen(def,daten,laenge): laenge 'spiel' (die Takte, die der Katalog im Spiel füllt) oder 'lang' (die ganze längere Fassung der Partitur ab Takt `von`) */
+  /* bauen(def,daten,laenge): die zwei Fassungen eines Stücks aus dem Katalog (seit K43): einfach (m.noten) und original (m.profi.noten), dieselben Takte der Partitur (m.takte), echte Taktart.
+     laenge 'lang' (die ganze Fassung) oder 'spiel' (nur der Anfang, so viele Takte wie die kleinen Ansichten zeigen: m.anfang). Rückgabe {def, original, einfach, heute:null} (die Fassung „heute“ gibt es nicht mehr). */
   function bauen(def,daten,laenge){
-    const L=daten.LANG[def.katalog],K=daten.KATALOG.melodien[def.katalog],o=orchesterEintrag(def,daten);
-    const kt=katalogTakte(def,daten);
-    const von=kt.von,bis=laenge==='lang'?L.von+taktZahl(L)-1:kt.bis;
-    const tonart=L.tonart||0,real=taktInfo(L.takt);
-    const original=schneide(L,von,bis);
-    const grund={stueck:def.id,tonart,aufnahme:o?o.datei:null,eintrag:o?o.e:null,real:L.takt,realAchtel:real.achtel};
-    const heute=Object.assign({},grund,{art:'heute',titel:'Wie heute im Spiel',takt:K.takt,noten:K.noten.map(n=>n.slice()),skala:def.skala,start:{takt:kt.von,achtel:kt.lage},takte:[kt.von,kt.bis],tonartAnzeigen:false,hinweise:[]});
-    const orig=Object.assign({},grund,{art:'original',titel:'Original nach Partitur',takt:L.takt,noten:original,skala:1,start:{takt:von,achtel:0},takte:[von,bis],tonartAnzeigen:true,hinweise:hinweiseDerAbschrift(L,von,bis)});
-    let einfach=null;
-    if(def.regel){
-      const ein=vereinfache(original,L.takt,def.regel);
-      einfach=Object.assign({},grund,{art:'einfach',titel:'Vereinfacht, aber stimmig',takt:L.takt,noten:ein,skala:1,start:{takt:von,achtel:0},takte:[von,bis],tonartAnzeigen:true,hinweise:[],gleichWieOriginal:JSON.stringify(ein)===JSON.stringify(original)})}
-    return{def,heute,original:orig,einfach}}
+    const m=daten.KATALOG.melodien[def.katalog],o=orchesterEintrag(def,daten);
+    const real=taktInfo(m.takt),von=m.takte[0],bis=laenge==='lang'?m.takte[1]:Math.min(m.takte[1],von+(m.anfang||4)-1);
+    const schnitt=noten=>Kern.notenAnfang(noten,m.takt,bis-von+1).map(n=>n.slice());
+    const grund={stueck:def.id,tonart:m.tonart||0,aufnahme:o?o.datei:null,eintrag:o?o.e:null,real:m.takt,realAchtel:real.achtel,takt:m.takt,skala:1,start:{takt:von,achtel:0},takte:[von,bis],tonartAnzeigen:true};
+    const original=schnitt(m.profi.noten);
+    const orig=Object.assign({},grund,{art:'original',titel:'Original nach Partitur',noten:original,hinweise:(m.profi.hinweise||[]).slice()});
+    const ein=schnitt(m.noten);
+    const einfach=Object.assign({},grund,{art:'einfach',titel:'Vereinfacht, aber stimmig',noten:ein,hinweise:[],gleichWieOriginal:JSON.stringify(ein)===JSON.stringify(original)});
+    return{def,heute:null,original:orig,einfach}}
 
   /* ---------- Zeiten ---------- */
   /* Beginn eines Takts in der Aufnahme (Sekunden); über das Ende der Liste hinaus mit der Länge des letzten Takts fortgesetzt (Takt.taktZeit im Kern) */
@@ -249,10 +239,10 @@ const Fassungen=(()=>{
       befund:'3/4 mit doppelten Werten statt 3/8: Aus Achteln werden Viertel; gezählt wird „1 2 3“ in Vierteln statt in Achteln.',
       empfehlung:'A: auf die Partitur umstellen (Werte halbieren, 3/8).',
       einfachText:'Nur ganze Achtel: Das punktierte Achtel mit angehängtem Sechzehntel wird zu einem Viertel. (Der Plan sieht A vor; diese Fassung ist nur zum Vergleich da.)'},
-    {id:'walzer',name:'Blumenwalzer',katalog:'walzer',skala:1,regel:null,plan:null,vergleich:true,nach:'original',katalogTakt:'3/4',partiturTakt:'3/4',
+    {id:'walzer',name:'Blumenwalzer',katalog:'walzer',skala:1,regel:'achtelraster',plan:null,vergleich:true,nach:'original',katalogTakt:'3/4',partiturTakt:'3/4',
       befund:'Stimmt schon: Taktart und Werte sind die der Partitur; der Katalog fasst nur die Töne der Takte 39 und 40 zu langen Tönen zusammen.',
       empfehlung:'Keine Änderung nötig (Vergleich).',einfachText:''},
-    {id:'ouverture',name:'Ouvertüre',katalog:'ouverture',skala:1,regel:null,plan:null,vergleich:true,nach:'original',katalogTakt:'2/4',partiturTakt:'2/4',
+    {id:'ouverture',name:'Ouvertüre',katalog:'ouverture',skala:1,regel:'achtelraster',plan:null,vergleich:true,nach:'original',katalogTakt:'2/4',partiturTakt:'2/4',
       befund:'Stimmt schon: Taktart und Zählweise sind die der Partitur; der Katalog schreibt die abgesetzten Töne (kurzer Ton, Pause) als ganze Viertel.',
       empfehlung:'Keine Änderung nötig (Vergleich).',einfachText:''}];
   const STUECK=Object.fromEntries(STUECKE.map(s=>[s.id,s]));
@@ -268,6 +258,6 @@ const Fassungen=(()=>{
     const z=STUECKE.filter(s=>!s.vergleich).map(s=>{const w=auswahl[s.id];return `${s.name}: ${w?WAHL[w]:'noch nicht gewählt'} (Plan: ${s.plan})`});
     return 'Fassungen der Stücke, meine Auswahl:\n'+z.join('\n')}
 
-  return{EPS,EINFACH,STUECKE,STUECK,WAHL,taktInfo,midiVon,summe,ereignisse,toeneKlingend,zeilenTeilen,takteGruppen,taktZahl,zaehlBeschriftung,pausenFuellen,schneide,hinweiseDerAbschrift,vereinfache,
-    orchesterEintrag,katalogTakte,bauen,taktZeit,zeitBei,zeitMarken,zaehlzeitenPlan,abweichung,kernKatalog,GERENDERT,gerendertAusschnitt,wahlSchreiben,wahlLesen,wahlText,gueltigEinfach}})();
+  return{EPS,EINFACH,STUECKE,STUECK,WAHL,taktInfo,midiVon,summe,ereignisse,toeneKlingend,zeilenTeilen,takteGruppen,zaehlBeschriftung,pausenFuellen,schneide,hinweiseDerAbschrift,vereinfache,
+    orchesterEintrag,bauen,taktZeit,zeitBei,zeitMarken,zaehlzeitenPlan,abweichung,kernKatalog,GERENDERT,gerendertAusschnitt,wahlSchreiben,wahlLesen,wahlText,gueltigEinfach}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=Fassungen;else if(typeof window!=='undefined')window.Fassungen=Fassungen;

@@ -10,7 +10,7 @@ const OHNE=/[?&]ohne=1/.test(location.search);   // ?ohne=1: ohne Kennenlernen u
 const PARAM=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams()}})();
 /* Kurbeln im Takt (Drehorgel): die Voreinstellungen sind die Wünsche des Auftraggebers (Reihenfolge oben, links, unten, rechts; die Musik folgt dem Kurbeln) */
 const kurbelVor={art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',leiern:.5,toleranz:.25,trepak:'halb',melodie:'marsch'};
-const einst={uebung:!OHNE,schwer:1,stufe:PARAM.get('spielart')==='selbst'?'selbst':'mitspielen',tempo:'schnecke',instrument:INSTRUMENTE[PARAM.get('instrument')]?PARAM.get('instrument'):'floete',stueck:STUECKE[PARAM.get('stueck')]&&!STUECKE[PARAM.get('stueck')].kurbel?PARAM.get('stueck'):'marsch-klavier',fassung:['profi','einfach','heute'].includes(PARAM.get('fassung'))?PARAM.get('fassung'):null,   // null: Voreinstellung nach dem Katalog (einfach, solange der Katalog die Fassungen hat, sonst heute)
+const einst={uebung:!OHNE,schwer:1,stufe:PARAM.get('spielart')==='selbst'?'selbst':'mitspielen',tempo:'schnecke',instrument:INSTRUMENTE[PARAM.get('instrument')]?PARAM.get('instrument'):'floete',stueck:STUECKE[PARAM.get('stueck')]&&!STUECKE[PARAM.get('stueck')].kurbel?PARAM.get('stueck'):'marsch-klavier',fassung:['profi','einfach'].includes(PARAM.get('fassung'))?PARAM.get('fassung'):null,   // null: einfach
   balken:true,klick:true,halten:false,mitzaehlen:true,kurbelAn:PARAM.get('kurbel')!=='0',kurbel:Object.assign({},kurbelVor)};
 const imKurbeln=()=>einst.instrument==='drehorgel'&&einst.kurbelAn;
 let kern=null;
@@ -20,27 +20,17 @@ function einstellungen(){
   const v=id=>Number($(id).value);
   return{fenster:v('e-fenster'),schwelle:v('e-schwelle'),schritt:v('e-schritt'),takte:v('e-takte')}}
 function versatzAnzeigen(){const a=$('e-versatz');if(a)a.textContent=kern.versatzText()}
-/* Die Fassungen eines Stücks: hat der Katalog sie (takte, profi), nimmt die Werkstatt sie von dort; sonst baut sie die Seite „Fassungen“ aus der Partitur (werkstatt/fassungen/rein.js, werkstatt/puzzle/noten.js),
-   bis der Katalog sie hat. 'heute' ist die Melodie des Katalogs, wie sie das Spiel ohne Fassungen spielt. Rückgabe {heute,einfach,profi,quelle} (jedes {takt,noten,takte?,tonart?,name}) oder null. */
-const fassungenCache={};
-function fassungenVon(st){const k=st.katalog;return fassungenCache[k]||(fassungenCache[k]=fassungenBauen(st))}
-function fassungenBauen(st){
+/* Die Fassungen eines Stücks stehen im Katalog (seit K43: noten = einfach, profi.noten = Profi, takte, tonart). Rückgabe {einfach,profi (oder null)} oder null; kreuze: nur Kreuze, Be-Tonarten bleiben bei 0 (die Vorzeichen stehen dann an den Noten) */
+function fassungenVon(st){
   const m=KATALOG.melodien[st.katalog];if(!m)return null;
-  if(m.takte&&m.profi)return{heute:m,einfach:Takt.katalogFassung(m,'einfach'),profi:Takt.katalogFassung(m,'profi'),quelle:'Katalog'};
-  const F=window.Fassungen,L=typeof NOTEN_LANG!=='undefined'?NOTEN_LANG:null,def=F&&F.STUECK[st.katalog];
-  if(!F||!L||!def||!L[st.katalog]||!kern.zeiten())return{heute:m,einfach:null,profi:null,quelle:''};
-  try{
-    const b=F.bauen(def,{KATALOG,LANG:L,ZEITEN:kern.zeiten()},'lang'),mk=f=>({name:m.name,takt:f.takt,noten:f.noten,takte:f.takte,tonart:f.tonart});
-    return{heute:m,einfach:mk(b.einfach||b.original),profi:mk(b.original),quelle:'Partitur (Seite Fassungen)'}}
-  catch(e){return{heute:m,einfach:null,profi:null,quelle:''}}}
-/* die Melodie in der gewählten Fassung samt der Zahl der Kreuze am Schlüssel (nur Kreuze; Be-Tonarten bleiben bei 0, die Vorzeichen stehen dann an den Noten) */
+  return{einfach:Takt.katalogFassung(m,'einfach'),profi:Takt.hatProfi(m)?Takt.katalogFassung(m,'profi'):null}}
 function stueckWahl(st){
-  const f=fassungenVon(st),w=f&&f[einst.fassung||'heute']||(f&&f.heute)||KATALOG.melodien[st.katalog];
+  const f=fassungenVon(st),w=(f&&f[einst.fassung||'einfach'])||(f&&f.einfach)||KATALOG.melodien[st.katalog];
   return{katalog:w,kreuze:w&&w.tonart!==undefined?Math.max(0,w.tonart):st.kreuze,fassungen:f}}
 function starten(probe){
   const st=imKurbeln()?STUECKE[einst.kurbel.melodie+'-drehorgel']:STUECKE[einst.stueck];
   $('menue').hidden=true;$('ergebnis').hidden=true;
-  const w=imKurbeln()?{katalog:KATALOG.melodien[st.katalog],kreuze:st.kreuze}:stueckWahl(st),fas=imKurbeln()?'heute':(einst.fassung||'heute');
+  const w=imKurbeln()?{katalog:KATALOG.melodien[st.katalog],kreuze:st.kreuze}:stueckWahl(st),fas=imKurbeln()?'einfach':(einst.fassung||'einfach');
   kern.starten(Object.assign({},einst,{stueck:{id:st.katalog,datei:st.datei,katalog:w.katalog,kreuze:w.kreuze},o:einstellungen(),fassung:fas,orchLaut:orchesterLaut(einst.instrument,fas==='profi'?'profi':'einfach',false)},imKurbeln()?{kurbel:Object.assign({},einst.kurbel,{stufe:einst.schwer})}:{}),probe)}
 
 function speicherLesen(){return kern.speicherLesen()}
@@ -149,18 +139,16 @@ function auswahl(ziel,eintraege,feld,beschr){
     b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument'){$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe;kern.knoepfeBauen(k);stufenAuswahl();kurbelZeigen();empfehlungAnwenden()}
       if(feld==='tempo'){kern.tempoMerken(einst.instrument,k);empfehlungAnwenden()}});
     box.append(b)}}
-/* Die Wahl der Fassung (Einfach, Profi; 'Heute' nur zum Vergleich, solange der Katalog die Fassungen nicht hat); Voreinstellung: einfach */
+/* Die Wahl der Fassung (Einfach, Profi); Voreinstellung: einfach, ?fassung=profi in der Adresse */
 function fassungWahlZeile(){
   const st=STUECKE[einst.stueck],f=fassungenVon(st),zeile=$('zeile-fassung'),box=$('w-fassung'),hilfe=$('fassung-hilfe');
   const hat=!!(f&&f.profi);zeile.hidden=imKurbeln()||!hat;
-  if(!hat){einst.fassung='heute';return}
-  if(!einst.fassung||(einst.fassung==='heute'&&f.quelle==='Katalog'))einst.fassung=f.quelle==='Katalog'?'einfach':'heute';
+  if(!hat){einst.fassung='einfach';return}
+  if(!einst.fassung||einst.fassung==='heute')einst.fassung='einfach';
   box.replaceChildren();
-  const liste=[['einfach',FASSUNGEN.einfach.name],['profi',FASSUNGEN.profi.name]];if(f.quelle!=='Katalog')liste.push(['heute','Heute im Spiel (alter Katalog)']);
-  if(!liste.some(q=>q[0]===einst.fassung))einst.fassung='einfach';
-  const text=()=>{hilfe.textContent=einst.fassung==='heute'?'Wie das Spiel bisher: kurze Fassung, Werte und Taktart des alten Katalogs':(einst.fassung==='profi'?FASSUNGEN.profi.hilfe+'. Schnelle Töne unter einem Bogen spielen sich selbst.':FASSUNGEN.einfach.hilfe+'. Quelle: '+f.quelle)};
-  for(const[k,v]of liste){
-    const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.fassung===k),'data-fassung':k},v);
+  const text=()=>{hilfe.textContent=einst.fassung==='profi'?FASSUNGEN.profi.hilfe+'. Schnelle Töne unter einem Bogen spielen sich selbst.':FASSUNGEN.einfach.hilfe+'.'};
+  for(const k of Takt.FASSUNG_FOLGE){
+    const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.fassung===k),'data-fassung':k},FASSUNGEN[k].name);
     b.addEventListener('click',()=>{einst.fassung=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));text();empfehlungAnwenden()});
     box.append(b)}
   text()}

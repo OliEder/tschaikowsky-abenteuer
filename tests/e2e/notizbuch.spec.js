@@ -1,5 +1,6 @@
 /* Notizbuch: Seiten, Reiter, Tastatur, Buch */
 const { test, expect } = require('@playwright/test');
+const { anfangVon } = require('./hilfen/notenspiel');
 const { ANFANG, KAT, MEL_CLIPS, R, S, fehltDatei, imAbschnitt, karte, klickSchutzVorbei, marktStand, mitStand, mitTon, neuesSpiel, ohneFehler, ort, sagt, spricht, stand, talk, titel } = require('./hilfen/basis');
 
 /* ---------- Notizbuch (A6b) ---------- */
@@ -58,7 +59,7 @@ test.describe('Notizbuch', () => {
     const d = await page.evaluate(() => ({ nennt: RAEUME.markt.orte.find(o => o.id === 'drehorgel').nennt === true, m: KATALOG.melodien.marsch }));
     await expect(inh).toContainText(d.nennt ? d.m.name : 'Eine Melodie ' + d.m.fundort);
     await expect(inh.locator('svg.noten')).toHaveCount(1);
-    await expect(inh.locator('svg.noten ellipse')).toHaveCount(KAT.melodien.marsch.noten.length);
+    await expect(inh.locator('svg.noten ellipse')).toHaveCount(anfangVon(KAT.melodien.marsch).toene);   // der Anfang der Melodie (anfang Takte), nicht die ganze lange Fassung
     // seit K26 gehören Klänge an ihren Ort: im Notizbuch kein Anhören einer Aufnahme, nur Summen
     await expect(inh.locator(MEL_CLIPS)).toHaveCount(0);
     const sv = await inh.locator('svg.noten').boundingBox();
@@ -506,8 +507,8 @@ test.describe('Notizbuch nachgebessert nach der Prüfung (A6c)', () => {
       await nbk(page).click();
       const bilder = panelNb(page).locator('svg.noten');
       const m = KAT.melodien;
-      await expect(bilder.nth(0)).toHaveAttribute('aria-label', `Notenbild ${m.marsch.name} im ${m.marsch.takt}-Takt, ${m.marsch.noten.length} Noten`);
-      await expect(bilder.nth(1)).toHaveAttribute('aria-label', `Notenbild im ${m.walzer.takt}-Takt, ${m.walzer.noten.length} Noten`);
+      await expect(bilder.nth(0)).toHaveAttribute('aria-label', anfangVon(m.marsch).beschriftung);
+      await expect(bilder.nth(1)).toHaveAttribute('aria-label', anfangVon(m.walzer, false).beschriftung);
     });
 
     test('Gespräch: die Frage bleibt als Beschriftung der Antworten, „Du“ wechselt nur den Inhalt einer festen Live-Region', async ({ page }) => {

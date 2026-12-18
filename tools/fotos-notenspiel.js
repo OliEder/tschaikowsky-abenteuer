@@ -5,14 +5,14 @@
    Mit „toene2“: die Folgefotos zu den Tonhöhen-Stufen (Flöte, Harfe, Klavier; Umgebungsvariablen NUR (Teil des Dateinamens), VORFOTO und NACH: Skripte, die vor dem Drücken bzw. vor dem Foto in der Seite laufen (zum Suchen von Fehlern)).
    Mit „einstimmen“: Einstimmen und Kennenlernen der Werkstatt (Angebot, frei ausprobieren, „Spiel mir das …“, Einstimmen mitten im Ablauf, Frage nach einer Minute (hier 3 Sekunden), Zustand vor „Los“) für Harfe Stufe 2 und Triangel bei 844×390 und 1440×900.
    Mit „drehorgel“: die Drehorgel der Werkstatt (Kurbeln im Takt): Menü, Stufe 1 auf der Eins und auf der Drei, Stufe 3, beide Anordnungen der Knöpfe (Vier Ecken, Kreuz), Ring statt Punkt, Kennenlernen, Einkurbeln, Ergebnis, bei 844×390 und 1440×900 (Umgebungsvariable NUR: Teil des Dateinamens).
-   Mit „profi“: Fassungen (einfach, Profi): je eine laufende Runde Marsch Profi (Triole), Rohrflöten Profi (Sechzehntel und Zweiunddreißigstel), Zuckerfee Profi (Pause), Trepak einfach lang, dazu die Wahl der Fassung im Startblatt und in den Einstellungen, bei 844×390 und 1440×900 (die Fassungen kommen von der Seite werkstatt/fassungen/, bis der Katalog sie hat).
+   Mit „profi“: Fassungen (einfach, Profi): je eine laufende Runde Marsch Profi (Triole), Rohrflöten Profi (Sechzehntel und Zweiunddreißigstel), Zuckerfee Profi (Pause), Trepak einfach lang, dazu die Wahl der Fassung im Startblatt und in den Einstellungen, bei 844×390 und 1440×900.
    Mit „ansage“: das Tamburin im Kreis, bis die Ansage zum schnelleren Durchgang in der Leiste steht (früherer Stand der Fotos).
    Der Server (python3 -m http.server <Port>) muss im Ordner des Projekts laufen. */
 const { chromium } = require('@playwright/test');
 const path = require('node:path');
 const fs = require('node:fs');
 const { ANFANG, klickSchutzVorbei, mitStand, stand } = require('../tests/e2e/hilfen/basis');
-const { spieleRunde, stimmeEin, kurbeln, planAus, fassungenEinsetzen } = require('../tests/e2e/hilfen/notenspiel');
+const { spieleRunde, stimmeEin, kurbeln, planAus } = require('../tests/e2e/hilfen/notenspiel');
 
 const [ziel, port = '8010', modus = 'toene'] = process.argv.slice(2);
 const WACHE = setTimeout(() => { console.error('Zeitgrenze erreicht, Abbruch'); process.exit(3); }, Number(process.env.GRENZE || 600000));   // kein Lauf bleibt hängen
@@ -272,7 +272,6 @@ async function profiFotos(browser) {
       await mitStand(page, stand({ raum: 'markt', pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ...GEFUNDEN } }));
       await page.evaluate(() => { localStorage.setItem('nuss-werkstatt-takt', JSON.stringify({ erklaert: true, erklaertToene: true })); const j = JSON.parse(localStorage.getItem('nuss-v2')); j.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(j)); });
       await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
-      await fassungenEinsetzen(page, [mel]);
       await page.evaluate(([m, i]) => notenspielFenster({ mel: m, ins: i }), [mel, ins]);
       await page.locator('.ov2.notenspiel').waitFor();
       if (name.startsWith('marsch') && w === 844 || name.startsWith('marsch') && w === 1440) {   // die Wahl der Fassung: Startblatt (einfach, dann Profi mit Satz) und Einstellungen

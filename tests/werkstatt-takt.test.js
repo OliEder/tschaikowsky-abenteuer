@@ -1,6 +1,6 @@
 /* Tests für das Notenspiel der Werkstatt (ansicht/notenspiel/rein.js, reine Rechenfunktionen) */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
-const T=require('../ansicht/notenspiel/rein.js'),{KATALOG}=require('../raeume.js');
+const T=require('../ansicht/notenspiel/rein.js'),{KATALOG:KNEU}=require('../raeume.js'),{KATALOG}=require('./katalog-alt.js');   // KATALOG: der eingefrorene Katalog 0.28 (alte Form: Noten ohne takte, Zeitmarken je Note); KNEU: der Katalog des Spiels (echte Taktarten, lange Fassungen)
 const KM=KATALOG.melodien.marsch,KW=KATALOG.melodien.walzer;
 const ZEITEN=JSON.parse(fs.readFileSync(__dirname+'/../audio/stuecke/zeiten.json','utf8')).dateien;
 const MARSCH=ZEITEN['marsch/marsch-klavier-1-16.mp3'],WALZER=ZEITEN['walzer/walzer-klavier-34-60.mp3'];
@@ -354,9 +354,13 @@ test('Flöte, Harfe und Klavier: nur die Tabelle der Instrumente sagt, wer Tonh�
   assert.equal(T.melodisch('harfe'),true);assert.equal(T.melodisch('triangel'),false);assert.equal(T.melodisch('drehorgel'),false);
 });
 test('Harfe und Klavier: jeder Ton jeder Melodie des Katalogs hat einen Einzelton im Umfang des Instruments (keine Oktavverschiebung nötig), die Knöpfe sind dieselben wie bei der Flöte',()=>{
-  const{KATALOG}=require('../raeume.js'),idx=require('../audio/spiel/index.json').instrumente;
+  const idx=require('../audio/spiel/index.json').instrumente;
   for(const ins of['harfe','klavier']){const toene=idx[ins].toene,midis=new Set(Object.values(toene).map(t=>t.midi));
-    for(const[id,m]of Object.entries(KATALOG.melodien))for(const[ton]of m.noten){assert.ok(midis.has(T.tonMidi(ton)),`${ins}: ${id} ${ton}`);assert.equal(T.tonWaehlen(toene,T.tonMidi(ton)).midi,T.tonMidi(ton))}}
+    for(const[id,m]of Object.entries(KNEU.melodien))for(const noten of[m.noten,...(m.profi?[m.profi.noten]:[])])for(const[ton]of noten){
+      if(ton==='r')continue;
+      const t=T.tonWaehlen(toene,T.tonMidi(ton));assert.ok(t,`${ins}: ${id} ${ton}`);
+      assert.equal(Math.abs((t.midi-T.tonMidi(ton))%12),0,`${ins}: ${id} ${ton}: höchstens eine Oktave versetzt, nicht ein anderer Ton`);
+      if(!m.ausserUmfang){assert.ok(midis.has(T.tonMidi(ton)),`${ins}: ${id} ${ton}`);assert.equal(t.midi,T.tonMidi(ton))}}}   // ausserUmfang (Katalog): einzelne Töne außerhalb mancher Umfänge, sie klingen eine Oktave versetzt
   assert.deepEqual(T.tonKnoepfe(['d5','e5','f#5']).map(k=>k.farbe),T.TON_FARBEN.slice(0,3).map(k=>k.farbe));
 });
 test('ausschnittFuenf: für alle Melodien höchstens fünf Tonhöhen, an Taktgrenzen, zusammenhängend und von keinem längeren übertroffen',()=>{
@@ -553,9 +557,9 @@ test('Kurbel: Taktart von Marsch und Trepak laut Daten (Aufnahme und Katalog), Z
   assert.equal(TREPAK_DO.takt,'2/4');assert.equal(TREPAK_DO.zaehlzeiten.length,48*2);
   /* die Notenwerte des Katalogs (in Achteln) füllen jeden Takt genau: Marsch 8 Achtel (4/4), Trepak 4 Achtel (2/4, seit K43 auch im Katalog); beide Stücke haben 16 Takte */
   const rand=(k,achtel)=>{let s=0;const r=[];for(const[,w]of k.noten){s+=w;if(s%achtel===0)r.push(s/achtel)}return{r,summe:s}};   // Takte, die genau am Notenende enden
-  assert.equal(rand(KATALOG.melodien.marsch,8).r.length,16);assert.equal(rand(KATALOG.melodien.marsch,8).summe,128);       // 16 volle Viervierteltakte
-  assert.equal(rand(KATALOG.melodien.trepak,4).r.length,16);assert.equal(rand(KATALOG.melodien.trepak,4).summe,64);       // 16 volle Zweivierteltakte (4 Achtel je Takt)
-  assert.equal(KATALOG.melodien.trepak.takt,'2/4','der Katalog nennt den Trepak wie die Partitur und die Aufnahme 2/4');
+  assert.equal(rand(KNEU.melodien.marsch,8).r.length,16);assert.equal(rand(KNEU.melodien.marsch,8).summe,128);       // 16 volle Viervierteltakte
+  assert.equal(rand(KNEU.melodien.trepak,4).r.length,16);assert.equal(rand(KNEU.melodien.trepak,4).summe,64);       // 16 volle Zweivierteltakte (4 Achtel je Takt)
+  assert.equal(KNEU.melodien.trepak.takt,'2/4','der Katalog nennt den Trepak wie die Partitur und die Aufnahme 2/4');
   assert.equal(T.STUECKE['marsch-drehorgel'].datei,'marsch/marsch-drehorgel-1-16.mp3');assert.equal(T.STUECKE['trepak-drehorgel'].katalog,'trepak');
   assert.ok(MARSCH_DO&&TREPAK_DO&&btMarsch[1]>btMarsch[0]);
   nah(60/abst(btMarsch),126,1);nah(60/abst(btTrepak),152,1)});
@@ -697,14 +701,11 @@ test('Kurbel: Stufen und Sätze; nichts nennt einen Fehler',()=>{
   assert.equal(T.INSTRUMENTE.drehorgel.knoepfe.length,1,'im Spiel bleibt die Drehorgel unverändert')});
 
 /* ---------- Sechzehntel, Triolen, punktierte Werte, Pausen, Läufe, Fassungen (Entscheidung vom 18.12.2026 „Fassungen der Stücke im Spiel“) ---------- */
-const F=require('../werkstatt/fassungen/rein.js'),LANG=require('../werkstatt/puzzle/noten.js');
-const FDATEN={KATALOG,LANG,ZEITEN};
+const F=require('../werkstatt/fassungen/rein.js');
 const AUFNAHME={marsch:'marsch/marsch-orchester-1-16.mp3',rohrfloeten:'rohrfloeten/rohrfloeten-orchester-1-18.mp3',trepak:'trepak/trepak-orchester-1-48.mp3',zuckerfee:'zuckerfee/zuckerfee-orchester-1-16.mp3',
   chinesisch:'chinesisch/chinesisch-orchester-1-16.mp3',arabisch:'arabisch/arabisch-orchester-5-32.mp3',walzer:'walzer/walzer-orchester-34-60.mp3',ouverture:'ouverture/ouverture-orchester-1-32.mp3'};
-/* die Fassungen aller Stücke in der Form des neuen Katalogs: {takt,noten (einfach, lang),profi:{noten} (Original, lang),takte,tonart}; bis der Katalog sie hat, kommen sie von der Seite „Fassungen“ */
-const FASSUNGEN_ALLE=Object.fromEntries(F.STUECKE.map(def=>{
-  const b=F.bauen(def,FDATEN,'lang'),o=b.original,ein=b.einfach||b.original;
-  return[def.id,{id:def.id,e:ZEITEN[AUFNAHME[def.id]],kat:{name:def.name,takt:o.takt,noten:ein.noten,profi:{noten:o.noten},takte:o.takte,tonart:o.tonart},tonart:o.tonart}]}));
+/* die Fassungen aller Stücke aus dem Katalog des Spiels: {takt,noten (einfach, lang),profi:{noten} (Original, lang),takte,tonart,anfang} und eine Aufnahme, die ihre Takte deckt */
+const FASSUNGEN_ALLE=Object.fromEntries(F.STUECKE.map(def=>{const m=KNEU.melodien[def.katalog];return[def.id,{id:def.id,e:ZEITEN[AUFNAHME[def.id]],kat:m,tonart:m.tonart}]}));
 const KREUZE=f=>Math.max(0,f.tonart);
 /* eine Aufnahme aus Taktzeiten: n Takte à bar Sekunden ab Takt 1 */
 const aufnahme=(takt,bar,n,extra)=>Object.assign({takt,dauer:bar*n,erster_takt:1,letzter_takt:n,takte:Array.from({length:n+1},(_,k)=>[1+k,Math.round(k*bar*1000)/1000]),
@@ -870,9 +871,9 @@ test('Kreis: ein schnelleres Tempo wird nur genommen, solange nicht fast alles z
   const e2=T.rundenNoten(f.e,{instrument:'floete',takte:99,rate:.6,katalog:T.katalogFassung(f.kat,'einfach'),kreuze:1}),s2=T.rundenNoten(f.e,{instrument:'floete',takte:99,rate:.8,katalog:T.katalogFassung(f.kat,'einfach'),kreuze:1});
   assert.equal(T.schnellerErlaubt(s2,e2),true)});
 
-test('Katalog in der neuen Form (takte, profi, tonart, anfang), sobald er da ist: jede Melodie in beiden Fassungen läuft in jedem Tempo mit Flöte, Klavier und Triangel; sonst übersprungen',{skip:!Object.values(KATALOG.melodien).some(m=>m.takte&&m.profi)?'der Katalog hat die neue Form noch nicht (Strang kern)':false},()=>{
+test('Katalog in der neuen Form (takte, profi, tonart, anfang), jede Melodie in beiden Fassungen läuft in jedem Tempo mit Flöte, Klavier und Triangel',()=>{
   let n=0;
-  for(const[id,m]of Object.entries(KATALOG.melodien)){
+  for(const[id,m]of Object.entries(KNEU.melodien)){
     if(!m.takte||!m.profi||!m.klang)continue;   // ohne Klang (Schneeflockenwalzer) gibt es keine Taktzeiten
     const dateien=Object.keys(ZEITEN).filter(k=>k.startsWith(id+'/')&&T.deckt(ZEITEN[k],m.takte[0],m.takte[1]));
     assert.ok(dateien.length>0,id+': eine Aufnahme deckt die Takte '+m.takte);

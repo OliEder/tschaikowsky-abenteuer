@@ -30,7 +30,8 @@ test.describe('Gegenstände ansehen (A17b)', () => {
       await expect(page.locator('.play')).toHaveAttribute('inert', '');
       const bild = ansicht(page).locator('svg.noten');
       await expect(bild).toHaveCount(1);
-      await expect(bild.locator('ellipse')).toHaveCount(a.noten.noten.length);
+      /* die Tasche zeigt den Anfang des Stücks (anfang Takte der Melodie), Pausen haben keine Ellipse */
+      await expect(bild.locator('ellipse')).toHaveCount(await page.evaluate(n => notenAnfang(n.noten, n.takt, melodieAnfang({ id: n.melodie })).filter(x => x[0] !== 'r').length, a.noten));
       await expect(bild.locator('.sl')).toHaveCount(a.noten.schluessel ? 1 : 0);
       await expect(bild.locator('.tk')).toHaveCount(a.noten.taktangabe ? 2 : 0);
       await expect(bild.locator('.ss')).toHaveCount(a.noten.schluss ? 1 : 0);

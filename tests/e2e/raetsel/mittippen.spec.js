@@ -3,7 +3,7 @@
    (hilfen/notenspiel.js über den Prüfhaken window.__takt des Kerns). Der Kern selbst: tests/werkstatt-takt.test.js und tests/e2e/werkstatt-takt.spec.js. */
 const { test, expect } = require('@playwright/test');
 const { ANFANG, gespeichert, klickSchutzVorbei, mitStand, ohneFehler, stand, talk } = require('../hilfen/basis');
-const { spieleRunde, fassungenEinsetzen } = require('../hilfen/notenspiel');
+const { spieleRunde } = require('../hilfen/notenspiel');
 
 const GEFUNDEN = {};
 for (const i of ['floete', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
@@ -507,7 +507,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
 });
 
 /* ---------- Fassungen (einfach, Profi), Läufe, Pausen und was man hört (Entscheidung vom 18.12.2026 „Fassungen der Stücke im Spiel“) ---------- */
-/* Der Katalog bekommt die Fassungen von der Seite werkstatt/fassungen/ (fassungenEinsetzen), bis er sie selbst hat. Lange Tonquellen (Aufnahmen) werden mitgezählt:
+/* Der Katalog hat die Fassungen (einfach, Profi). Lange Tonquellen (Aufnahmen) werden mitgezählt:
    ein Puffer über 4 Sekunden, der startet, oder ein Audio-Element, das spielt. */
 const SPION = () => {
   window.__lang = []; window.__medien = [];
@@ -526,7 +526,6 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
   test('Wahl der Fassung: einfach zuerst, Profi mit dem Satz „wie in der Partitur, mit schnellen Noten“, je Stück gemerkt; ohne Profi-Fassung im Katalog keine Wahl; Pip erklärt die Bögen in einem Satz', async ({ page }) => {
     const fehler = ohneFehler(page);
     await imSpiel(page);
-    await fassungenEinsetzen(page, ['marsch']);
     await oeffne(page, 'marsch', 'floete');
     const chips = blatt(page).locator('.nsfassung [data-a^="f:"]');
     await expect(chips).toHaveText(['Einfach', 'Profi']);
@@ -568,7 +567,6 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
     const fehler = ohneFehler(page);
     await page.addInitScript(SPION);
     await imSpiel(page);
-    await fassungenEinsetzen(page, ['marsch']);
     await oeffne(page, 'marsch', 'floete');
     await los(page).click(); await warteAufLauf(page);
     await page.waitForTimeout(2500);
@@ -631,7 +629,6 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
       test.setTimeout(150000);
       const fehler = ohneFehler(page);
       await imSpiel(page);
-      await fassungenEinsetzen(page, [mel]);
       await oeffne(page, mel, ins);
       await waehle(page, 'f:profi');
       await einst(page).click(); await waehle(page, 't:' + tempo); await waehle(page, 'm:mitspielen'); await waehle(page, 'fertig');

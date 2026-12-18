@@ -132,23 +132,12 @@ async function kurbelnFest(page, { aus = [], falsch = {}, abweichung = 0, grenze
 }
 module.exports.kurbelnFest = kurbelnFest;
 
-/* Die Fassungen aller Stücke in der Form, die der Katalog bekommt (takt, noten = einfach und lang, profi:{noten} = Original, lang, takte, tonart), bis der Katalog sie selbst hat:
-   gebaut aus der Partitur wie auf der Seite werkstatt/fassungen/. fassungenEinsetzen schreibt sie im Browser in KATALOG.melodien (nur für diese Seite, nur im Speicher). */
-function katalogFassungen() {
-  const wurzel = require('node:path').join(__dirname, '../../..');
-  const F = require(wurzel + '/werkstatt/fassungen/rein.js'), { KATALOG } = require(wurzel + '/raeume.js'), LANG = require(wurzel + '/werkstatt/puzzle/noten.js'),
-    ZEITEN = require(wurzel + '/audio/stuecke/zeiten.json').dateien, aus = {};
-  for (const def of F.STUECKE) {
-    const b = F.bauen(def, { KATALOG, LANG, ZEITEN }, 'lang'), o = b.original, ein = b.einfach || o;
-    aus[def.id] = { takt: o.takt, noten: ein.noten, profi: { noten: o.noten }, takte: o.takte, tonart: o.tonart, anfang: 2 };
-  }
-  return aus;
+/* Der Anfang einer Melodie, wie ihn die kleinen Ansichten zeigen (Notizbuch, Notenpult, „Welches Stück passt?“): die ersten m.anfang Takte (Takt.notenAnfang); ohne anfang die ganze Melodie.
+   toene = Noten ohne Pausen (so viele Köpfe stehen im Bild), pausen = Pausen, beschriftung = aria-label des Notenbilds („Notenbild Marsch im 4/4-Takt, 14 Noten, 11 Pausen“). */
+function anfangVon(m, mitName = true) {
+  const T = require('../../../ansicht/notenspiel/rein.js'), l = T.notenAnfang(m.noten, m.takt, m.anfang);
+  const toene = l.filter((n) => n[0] !== 'r').length, pausen = l.length - toene;
+  return { noten: l, toene, pausen, beschriftung: `Notenbild ${mitName ? m.name + ' ' : ''}im ${m.takt}-Takt, ${toene} Noten${pausen ? `, ${pausen} ${pausen === 1 ? 'Pause' : 'Pausen'}` : ''}` };
 }
-async function fassungenEinsetzen(page, ids) {
-  const alle = katalogFassungen(), wahl = {};
-  for (const id of ids || Object.keys(alle)) wahl[id] = alle[id];
-  await page.evaluate((d) => { for (const [id, f] of Object.entries(d)) Object.assign(KATALOG.melodien[id], f); }, wahl);
-  return wahl;
-}
-module.exports.katalogFassungen = katalogFassungen;
-module.exports.fassungenEinsetzen = fassungenEinsetzen;
+module.exports.anfangVon = anfangVon;
+
