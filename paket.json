@@ -1,5 +1,5 @@
 {
- "version": "eee9324f3a1f",
+ "version": "1279f5233374",
  "grund": [
   "index.html",
   "app.js",
@@ -248,6 +248,10 @@
   "img/anim/spieler/junge-lauf-vorn.webp",
   "img/anim/spieler/junge-rueck-ruhe.webp",
   "img/anim/spieler/junge-ruhe.webp",
+  "img/anim/spieler/maedchen-lauf-hinten.webp",
+  "img/anim/spieler/maedchen-lauf-links.webp",
+  "img/anim/spieler/maedchen-lauf-rechts.webp",
+  "img/anim/spieler/maedchen-lauf-vorn.webp",
   "img/anim/spieler/maedchen-rueck-ruhe.webp",
   "img/anim/spieler/maedchen-ruhe.webp",
   "img/celesta/offen-defekt.jpg",
@@ -401,7 +405,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 33008819,
+  "grund": 33774995,
   "musik": 0
  }
 }
