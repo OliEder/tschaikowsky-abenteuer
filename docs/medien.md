@@ -1168,5 +1168,31 @@ Das Notenbild des Spiels (`ansicht/notenbild.js`: Notizbuch, Notenpult, Tasche, 
 
 **Noten der längeren Blätter** (`werkstatt/puzzle/noten.js`, nur Werkstatt): gelesen von `docs/medien-quellen/notenschrift/aus_musicxml.py` aus den MusicXML-Dateien der Klangwerkstatt (Melodiestimme; Herkunft der Noten wie im Abschnitt „Musikstücke aus der Klangwerkstatt“: eigene Abschrift nach der Erstausgabe Jurgenson 1892, gemeinfrei). Es kommt nichts Neues hinzu.
 
+## Welle 27: Mädchen mit zwei Zöpfen in allen Ansichten (18.12.2026)
+
+Entscheidung des Auftraggebers (18.12.2026, `docs/entscheidungen.md`): Es bleibt bei zwei schmalen Zöpfen, je einer hinter jedem Ohr; die ursprüngliche Rückenansicht gilt in Form, Ansatz und Länge als richtig. Die Ein-Zopf-Fassungen der Wellen 22 bis 24 sind damit hinfällig. Stand der Bilder vorher: der von 0.26.0 (Rückenansicht und Lauf hinten mit einem mittigen Zopf).
+
+**Bestandsaufnahme (Zopfspitze in Prozent der Figurhöhe, am Lineal gelesen, ±1,5 Punkte; `zopf_messen.py` kennt nur den Ein-Zopf-Fall und taugt hier nicht):**
+| Ansicht | Zöpfe sichtbar | Spitze |
+|---|---|---|
+| Rückenansicht, Standbild (Fassung vom 16.12., zwei Zöpfe) | 2, je einer hinter jedem Ohr, schmal, kleine Quaste | 35 % (34,5 bis 35,5) |
+| Lauf hinten (Fassung vom 18.12. morgens aus diesem Standbild) | 2 in allen 8 Bildern, schmal, gleich lang | 34 bis 35,5 % |
+| vorn (Dreiviertel, `maedchen.webp`) und Porträt | 1 sichtbar (der andere verdeckt), stimmt | 33 % (Stand `maedchen.webp`) |
+| von rechts (Standbild fehlt, Lauf rechts) | 1 (der rechte, am Rücken), stimmt | 33,5 % |
+| von links (Standbild und Lauf links) | 1 (der linke, am Rücken), stimmt | Stand 38 %, Lauf 34 % |
+| Lauf vorn, alte Fassung | **nur ein Zopfstummel hinter dem Schal**, der zweite fehlt | (verdeckt, nicht messbar) |
+Die Ein-Zopf-Dateien der Wellen 22 bis 24 (37 Prozent) sind nicht Ziel; die Zeit seit b63df08 war reine Ein-Zopf-Arbeit.
+
+**Ersetzt:**
+- `img/spieler/maedchen-rueck.webp` (300×500) und `img/anim/spieler/maedchen-lauf-hinten.webp` (8 × 244×640, 1952×640): **keine Erzeugung**, wiederhergestellt aus Commit `b63df08` (18.12. 09:12, Rückenansicht aus b37593a, Lauf aus Welle 21). Der Lauf entstand damals aus genau diesem Standbild, zeigt in allen acht Bildern zwei schmale, gleich lange Zöpfe; 0 Credits statt der geplanten neuen Folge.
+- `img/anim/spieler/maedchen-lauf-vorn.webp` (8 × 240×640, 1920×640) neu: Standbild streng von vorn mit zwei Zöpfen per Artlist (Nano Banana 2, Bild-zu-Bild aus dem frontalen Standbild `01a2838d-6bfc-72b3-bad5-576c9f5c49e3`, 1K, 2:3): erste Fassung `01a28a71-d3c5-75c8-99a6-a249bd8e951e` (90 Credits; beide Zöpfe vor den Schultern neben dem Schal, gleich, aber bis zur Taille, 45 %), zweite `01a28a72-6c09-70ff-a561-069cb0412827` (90, daraus „um 40 Prozent kürzer“; Spitzen bei etwa 41 %, beide gleich) **übernommen**. Freigestellt mit `freistellen.py`, Vorlage `docs/medien-quellen/zwei-zoepfe/maedchen-vorn-2zoepfe-vorlage.png` (599×1152; SpriteCook-Asset `a5690137-a2e7-4f29-813c-095fb6ced0d3`). Bildfolge SpriteCook `9618a04f-ed3b-4e66-a5b6-6dac4fe1c155` (Asset `3af87c27-6d11-4bc3-8254-45a0d0bc9681`, 20 Credits, 8 Bilder, ein Anlauf), geschnitten mit `laufstreifen.py --breite 240`.
+- Urteil Lauf vorn: In allen acht Bildern zwei schmale, gleich lange, getrennte Zöpfe vor den Schultern, sie verschmelzen nicht und werden nicht breiter; Gesicht und Mantel wie zuvor, Spitzen bei etwa 38 bis 41 % (länger als hinten mit 35 %: ein dritter Anlauf bei Artlist wäre nötig gewesen, die Obergrenze von 260 Credits war mit 180 fast erreicht).
+- Das Standbild `maedchen.webp` und das Porträt blieben unverändert (ein Zopf sichtbar, der andere verdeckt, stimmt).
+
+**Ansichten von links (nur angesehen, nichts erzeugt):** In den Laufstreifen nach links ist alles in Ordnung (kleine graue Tasche, dunkelbraunes Haar, gleiche Farben wie rechts). Die **Standbilder** `maedchen-links.webp` und `junge-links.webp` (beide unbenutzt) sind es nicht: Die Tasche ist rund doppelt so groß wie im Lauf und rotbraun statt grau, das Haar des Mädchens ist rotviolett, das des Jungen orangefarben, die Mäntel sind gelbstichiger, beim Mädchen sind die Beine nackt rosa statt cremefarbener Strümpfe. Da das Spiel nur die Läufe benutzt, stört es dort nicht.
+
+**Nicht stimmig geblieben:** `img/anim/spieler/maedchen-rueck-ruhe.webp` (8 × 384×640) zeigt noch den einen mittigen Zopf und passt nicht mehr zum Standbild; nicht neu erzeugt, die Integration entscheidet, ob sie entfällt (die Fassung mit zwei Zöpfen liegt in Commit b63df08, `git show b63df08:img/anim/spieler/maedchen-rueck-ruhe.webp`).
+**Kosten:** Artlist 180 Credits (Obergrenze 260), SpriteCook 20 (Obergrenze 120; Rest 1 616). Bogen: Arbeitsordner der Sitzung (`scratchpad/zopf2/zoepfe.jpg`), nicht im Repository.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
