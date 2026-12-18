@@ -2,6 +2,15 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.23.0-alpha',datum:'18.12.2026',
+  neu:['Der Junge und Pip laufen jetzt richtig: Du siehst ihre Schritte, wenn sie durch die Räume gehen.',
+   'Im Zuschauerraum gehst du auf dem Läufer nach vorn zur Bühne und wieder zurück. Dabei siehst du die Figuren von hinten und von vorn, und sie werden kleiner und größer.',
+   'Das Mittippen ist jetzt ein Notenspiel: Die Noten laufen auf einen Kreis zu, und du drückst im richtigen Augenblick. Du findest es im Notizbuch bei jeder Melodie und an der Drehorgel.',
+   'Im Notenspiel zählst du am Anfang selbst mit. So stellt sich das Spiel auf dein Gerät ein.'],
+  besser:['Die Figuren laufen etwas ruhiger, damit ihre Schritte zum Weg passen.'],
+  bekannt:['Das Mädchen gleitet noch, statt zu laufen. Seine Laufbilder kommen noch.',
+   'Becken, Kleine Trommel und Drehorgel klingen im Notenspiel noch mit Ersatztönen.',
+   'Akt 2 bis 4 sind Vorabversionen (alpha) und noch nicht vertont. Akt 4 hat noch kein Mensch geprüft.']},
  {version:'0.22.1-alpha',datum:'18.12.2026',
   besser:['Wenn du einen Gegenstand ansiehst, liegt er jetzt groß auf dem grünen Futter der Tasche, mit seinem Namen auf einem Papierschild.',
    'Im Notizbuch füllt der Reiter „Instrumente“ jetzt beide Seiten.',
