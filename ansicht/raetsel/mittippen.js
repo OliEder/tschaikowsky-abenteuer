@@ -1,10 +1,10 @@
 "use strict";
 /* Notenspiel im Spiel (B18): ersetzt das frühere Mittippen mit Zielkreis. Der Kern des Notenspiels (Uhr, Töne, Zeichnen, Runde, Eingaben) steht in
    ansicht/notenspiel/kern.js und rein.js und wird von der Werkstattseite werkstatt/takt/ genauso benutzt; hier steht das Fenster des Spiels darum:
-   Erklärung beim ersten Mal, Einzählen und Runde (im Kern), Ergebnis mit Applaus, Einstellungen. Dazu das Fenster „Spielen“ der Melodieinstrumente
-   (spielFenster, Klavier bei Tschaikowski mit selbstSpielenAnbieten).
-   Enthält auf oberster Ebene: NS_MITSPIELEN, NS_KREUZE, nsInstrument, nsDatei, nsMitspielen, nsEinstellung, nsErklaerung, nsNaechstesTempo, nsBestSchluessel, nsErgebnis, notenspielFenster,
-   spielFenster, selbstSpielenAnbieten.
+   Erklärung beim ersten Mal, Einzählen und Runde (im Kern), Ergebnis mit Applaus, Einstellungen. Das Notenspiel gilt für alle Instrumente (Schlagwerk, Drehorgel und Melodieinstrumente);
+   die Flöte hat dazu Stufen, in denen man die Tonhöhe drücken muss (nsStufeAngebot). Dazu die Wahl der Melodie an Klavier, Celesta und Kontrabass bei Tschaikowski (selbstSpielenAnbieten).
+   Enthält auf oberster Ebene: NS_MITSPIELEN, NS_KREUZE, nsInstrument, nsDatei, nsMitspielen, nsEinstellung, nsErklaerung, nsErklaerungToene, nsNaechstesTempo, nsStufeAngebot, nsBestSchluessel, nsErgebnis, notenspielFenster,
+   selbstSpielenAnbieten.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
 /* ---------- Notenspiel: reine Teile ---------- */
@@ -26,7 +26,7 @@ const nsMitspielen=(melId,e,m)=>NS_MITSPIELEN.includes(melId)&&!!e&&Array.isArra
    tempo empfohlenes Tempo; Mitspielen mit Aufnahme, wo es Zeitmarken gibt, sonst Selbst spielen; Längenbalken an; die Runde so lang, dass das Stück einmal ganz erklingt */
 function nsEinstellung({mel,m,ins,datei,e,gemerkt,tempo}){
   const g=gemerkt||{},mit=nsMitspielen(mel,e,m);
-  return{instrument:ins,stufe:mit?'mitspielen':'selbst',mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,klick:g.klick!==false,halten:false,mitzaehlen:g.mitzaehlen!==false,
+  return{instrument:ins,schwer:Takt.hatTonhoehen(ins)?Takt.stufeWahl((g.schwerWahl||{})[ins]):1,stufe:mit?'mitspielen':'selbst',mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,klick:g.klick!==false,halten:false,mitzaehlen:g.mitzaehlen!==false,
     stueck:{id:mel,datei,katalog:m,kreuze:NS_KREUZE[mel]||0},o:{fenster:.3,schwelle:100,schritt:.1,takte:99}}}
 /* Text der Bedienung vor der ersten Runde, kurz und für Kinder (Kandidaten für die Vertonung: Wunsch an kern in docs/arbeit/ansicht.md; das Tamburin erklärt Pip erst nach dem ersten Spielen) */
 function nsErklaerung(ins,stufe){
@@ -35,10 +35,16 @@ function nsErklaerung(ins,stufe){
     :ins==='drehorgel'?'Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken.'
     :'Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken.';
   return spiel+' Erst zählt es zwei Takte ein: Zähl mit!'+(stufe==='selbst'?' Es geht im Kreis weiter, immer ein bisschen schneller, bis du „Stopp“ drückst.':'')}
+/* Zusatz der Erklärung beim ersten Mal in Stufe 2 (Töne mit Namen); Text der Bedienung, Kandidat für die Vertonung (Wunsch an kern in docs/arbeit/ansicht.md) */
+const nsErklaerungToene=()=>'Jede Tonhöhe hat ihren eigenen Knopf, tiefe Töne links, hohe rechts. Über der Note steht ihr Name: Drück diesen Knopf und halte ihn so lange wie der Balken.';
+/* Das Angebot nach einer guten Runde: die nächste Stufe der Flöte {nr,frage} oder null (rein). gut: die Runde hat die Aufstiegsschwelle erreicht */
+function nsStufeAngebot(ins,schwer,gut,probe){
+  const n=Takt.hatTonhoehen(ins)&&gut&&!probe?Takt.naechsteStufe(schwer):null;
+  return n?{nr:n,frage:Takt.stufeFrage(schwer)}:null}
 /* das nächste schnellere Tempo oder null (rein) */
 function nsNaechstesTempo(t){const i=Takt.TEMPO_FOLGE.indexOf(t);return i>=0&&i<Takt.TEMPO_FOLGE.length-1?Takt.TEMPO_FOLGE[i+1]:null}
-/* Schlüssel des Bestwerts im Speicher des Notenspiels: je Stück, Instrument und Tempo (rein) */
-const nsBestSchluessel=(mel,ins,tempo)=>`${mel}|${ins}|${tempo}`;
+/* Schlüssel des Bestwerts im Speicher des Notenspiels: je Stück, Instrument, Tempo und Stufe (rein); Stufe 1 trägt keinen Zusatz, so bleiben die alten Bestwerte gültig */
+const nsBestSchluessel=(mel,ins,tempo,schwer)=>`${mel}|${ins}|${tempo}`+(schwer>1?`|s${schwer}`:'');
 /* Überschrift, Satz und Punkte für das Ergebnis aus der Meldung des Kerns (rein); kein Ergebnis hindert am Weiterkommen */
 function nsErgebnis(e){
   if(e.art==='kreis'){
@@ -59,7 +65,7 @@ function notenspielFenster(o){
   const aufraeumen=()=>{if(tot)return;tot=true;clearInterval(wach);if(kern)kern.zerstoeren()};
   const f=fenster('notenspiel','Notenspiel',()=>{if(kern&&kern.gedrueckt()>0)gespielt=true;aufraeumen();stopVoice();stopClip();stoppZurueck();if(o.beiZu)o.beiZu(gespielt)},{esc:()=>{if(kern&&kern.laeuft())kern.abbrechen();else f.zu()}}); // Escape: erst die Runde anhalten, dann schließen
   const wach=setInterval(()=>{if(!f.ov.isConnected)aufraeumen()},300);
-  setHTML(f.ov,`<div class="mbox nsbox"><div class="kopf"><div class="q" id="notenspiel-titel">${ins==='floete'?'🎶':'🥁'} ${esc(m.name)} mit ${esc(iname)}</div>
+  setHTML(f.ov,`<div class="mbox nsbox"><div class="kopf"><div class="q" id="notenspiel-titel">${Takt.melodisch(ins)?'🎶':'🥁'} ${esc(m.name)} mit ${esc(iname)}</div>
 <div class="nsknoepfe"><button type="button" class="btn sm alt stempel nsrad" data-a="einst" aria-label="Einstellungen" title="Einstellungen">⚙</button><button type="button" class="btn sm alt stempel" data-a="zu">✕ Schließen</button></div></div>
 ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antippen.</p>':''}
 <div class="nsspiel"><div class="nsbahn"></div><div class="nsblatt" role="group" aria-label="Notenspiel" hidden></div></div></div>`);
@@ -72,12 +78,12 @@ ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antipp
   const fehlt=()=>zeigeBlatt(`<p class="nstext">Zu diesem Stück gibt es noch keine Zeitmarken.</p><div class="row2">${knopf('zu','Schließen','alt')}</div>`,'[data-a="zu"]');
   /* Anfang: beim ersten Mal die Erklärung (Pip), danach nur „Los“ */
   const zeigeStart=()=>{
-    const erst=!speicher().erklaert;
-    zeigeBlatt(`${erst?`<div class="nspip"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc(nsErklaerung(ins,einst.stufe))}</p></div>`:`<p class="nstext">${einst.stufe==='selbst'?'Spiel im Kreis, so lange du magst.':'Spiel zur Aufnahme mit.'} Erst zählt es zwei Takte ein.</p>`}
+    const erst=!speicher().erklaert,erstTon=einst.schwer===2&&!speicher().erklaertToene;
+    zeigeBlatt(`${erst||erstTon?`<div class="nspip"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc((erst?nsErklaerung(ins,einst.stufe):'')+(erst&&erstTon?' ':'')+(erstTon?nsErklaerungToene():''))}</p></div>`:`<p class="nstext">${einst.stufe==='selbst'?'Spiel im Kreis, so lange du magst.':'Spiel zur Aufnahme mit.'} Erst zählt es zwei Takte ein.</p>`}
 <div class="row2">${knopf('los','▶ Los geht’s')}</div>`,'[data-a="los"]')};
   const start=()=>{
     kern.kontext();
-    const s=speicher();if(!s.erklaert){s.erklaert=true;kern.speicherSchreiben(s)}
+    const s=speicher();if(!s.erklaert||(einst.schwer===2&&!s.erklaertToene)){s.erklaert=true;if(einst.schwer===2)s.erklaertToene=true;kern.speicherSchreiben(s)}
     zeigeBlatt(null);
     kern.starten(Object.assign({},einst),false);
     const k=f.ov.querySelector('.ns-knopf');if(k)k.focus()};
@@ -85,18 +91,22 @@ ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antipp
     if(tot)return;
     if(e.gedrueckt>0)gespielt=true;
     const r=nsErgebnis(e),s=kern.speicherLesen();let best=null,neu=false;
-    if(e.art==='runde'){const b=Takt.bestAktualisieren(s,nsBestSchluessel(e.stueck.id,e.instr,e.tempo),e.erg.wert);kern.speicherSchreiben(s);best=b.best;neu=b.neu}
+    if(e.art==='runde'){const b=Takt.bestAktualisieren(s,nsBestSchluessel(e.stueck.id,e.instr,e.tempo,e.schwer),e.erg.wert);kern.speicherSchreiben(s);best=b.best;neu=b.neu}
     else{best=e.liste.reduce((a,x)=>Math.max(a,x.best||0),0);neu=e.liste.some(x=>x.neuerBest)}
-    const schneller=e.art==='runde'&&nsNaechstesTempo(e.tempo);
+    const schneller=e.art==='runde'&&nsNaechstesTempo(e.tempo),
+      stufe=nsStufeAngebot(ins,e.schwer||1,e.art==='runde'?e.erg.geschafft:e.liste.some(x=>x.geschafft),e.probe);
     zeigeBlatt(`<h2 class="nsueber">${esc(r.titel)}</h2><p class="nstext">${esc(r.satz)}</p><p class="nspunkte"><b>${r.punkte}</b> Punkte${r.serie>1?`, Serie ${r.serie}`:''}</p>
 ${best!=null?`<p class="nstext nsbest">Bestwert: ${best}${neu?'. Neuer Bestwert!':''}</p>`:''}
-<div class="row2">${knopf('nochmal','🔁 Noch einmal')}${schneller?knopf('schneller','⏩ Schneller','alt'):''}${knopf('zu','Weiter','alt')}</div>`,'[data-a="nochmal"]');
+<div class="row2">${knopf('nochmal','🔁 Noch einmal')}${schneller?knopf('schneller','⏩ Schneller','alt'):''}${knopf('zu','Weiter','alt')}</div>
+${stufe?`<p class="nstext nsstufe">${esc(stufe.frage)}</p><div class="row2">${knopf('stufe','🎵 '+Takt.STUFEN[stufe.nr-1].name,'alt')}</div>`:''}`,'[data-a="nochmal"]');
+    if(stufe)blatt.querySelector('[data-a="stufe"]').dataset.nr=stufe.nr;
     blatt.querySelector('[data-a="schneller"]')&&(blatt.querySelector('[data-a="schneller"]').dataset.tempo=schneller)};
   const einstellungen=()=>{
     const s=speicher(),t=einst.tempo;
     zeigeBlatt(`<h2 class="nsueber">Einstellungen</h2>
 <div class="nszeile"><span>Tempo</span><div role="group" aria-label="Tempo">${Takt.TEMPO_FOLGE.map(k=>chip('t:'+k,`${esc(Takt.TEMPI[k].name)} ${Math.round(Takt.TEMPI[k].rate*100)} %`,k===t)).join('')}</div></div>
 ${einst.mitspielenMoeglich?`<div class="nszeile"><span>Spielen</span><div role="group" aria-label="Spielart">${chip('m:mitspielen','Mitspielen',einst.stufe==='mitspielen')}${chip('m:selbst','Selbst spielen',einst.stufe==='selbst')}</div></div>`:''}
+${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="group" aria-label="Stufe">${Takt.STUFEN.map(x=>chip('s:'+x.nr,esc(x.nr+' '+x.name),x.nr===einst.schwer)).join('')}</div></div>`:''}
 <div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${chip('mitz','Mitzählen',einst.mitzaehlen)}</div></div>
 <div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]')};
   blatt.addEventListener('click',e=>{
@@ -106,11 +116,13 @@ ${einst.mitspielenMoeglich?`<div class="nszeile"><span>Spielen</span><div role="
     if(a==='schneller'){einst.tempo=b.dataset.tempo;kern.tempoMerken(ins,einst.tempo);return start()}
     if(a==='fertig')return zeigeStart();
     if(a.startsWith('t:')){einst.tempo=a.slice(2);kern.tempoMerken(ins,einst.tempo);return einstellungen()}
+    if(a==='stufe'){einst.schwer=+b.dataset.nr;kern.stufeMerken(ins,einst.schwer);return zeigeStart()}
+    if(a.startsWith('s:')){einst.schwer=+a.slice(2);kern.stufeMerken(ins,einst.schwer);return einstellungen()}
     if(a.startsWith('m:')){einst.stufe=a.slice(2);return einstellungen()}
     if(a==='balken'||a==='mitz'){const s=speicher(),feld=a==='balken'?'balken':'mitzaehlen';einst[feld]=!einst[feld];s[feld]=einst[feld];kern.speicherSchreiben(s);return einstellungen()}});
   f.ov.querySelector('[data-a="einst"]').onclick=()=>{if(!kern||!einst)return;if(kern.laeuft())kern.abbrechen();einstellungen()};
   kern=Notenspiel.erzeuge({host:bahn,wegSpiel:'audio/spiel/',wegStueck:'audio/stuecke/',instrument:ins,kontext:ktx,stumm:()=>!!P.mute,ruhig,escape:false,
-    bestKey:(i,t,st)=>nsBestSchluessel(st.id,i,t),beiEnde:ergebnis,beiAbbruch:()=>{if(!tot&&einst)zeigeStart()}});
+    bestKey:(i,t,st,sw)=>nsBestSchluessel(st.id,i,t,sw),beiEnde:ergebnis,beiAbbruch:()=>{if(!tot&&einst)zeigeStart()}});
   kern.laden().then(()=>{
     if(tot)return;
     const datei=nsDatei(m,kern.zeiten(),o.datei);if(!datei)return fehlt();
@@ -118,50 +130,7 @@ ${einst.mitspielenMoeglich?`<div class="nszeile"><span>Spielen</span><div role="
     einst=nsEinstellung({mel:o.mel,m,ins,datei,e,gemerkt:kern.speicherLesen()});
     const r=kern.tempoFuer(ins,einst.stueck);if(r)einst.tempo=r.tempo;
     kern.zeichneLeer();zeigeStart()}).catch(()=>{if(!tot)fehlt()})}
-/* Das Fenster zum Spielen eines Melodieinstruments (Flöte, Klavier, Harfe …): art 'melodie' (ins: Instrument-id mit Tönen, mel: Melodie-id). Schlagwerk öffnet notenspielFenster. nachher: nach dem Ende (Klavier: Tschaikowskis Satz). */
-function spielFenster(art,insId,melId,nachher,abbruch){ // art bleibt 'melodie' (Aufrufer: Notizbuch, Klavier bei Tschaikowski)
-  const m=KATALOG.melodien[melId],K=KATALOG.instrumente[insId]||{};if(!m)return;
-  const f=fenster('spielen','Spielen',()=>{stopVoice();stopClip();stoppZurueck();toeneStill();document.removeEventListener('keydown',taste,true);if(fertig&&nachher)nachher();else if(abbruch)abbruch()});
-  let fertig=false,modus='gefuehrt',i=0,start=0,aufnahme=[],treffer=0,schlaege=0;
-  const noten=m.noten,titel=`🎶 ${esc(m.name)} auf ${insId==='klavier'?'dem Klavier':'der '+esc(K.name||insId)}`;
-  setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="spielen-titel">${titel}</div><button class="btn sm alt" data-a="zu">✕ Schließen</button></div>
-${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antippen.</p>':''}
-<div class="spblatt">${notenbildVon({noten,takt:m.takt,schluessel:true,taktangabe:true,schluss:true})}</div>
-<div class="row2 spmodus" role="group" aria-label="Wie spielen?"><button class="btn sm gold" data-m="gefuehrt" aria-pressed="true">Mit Hilfe</button><button class="btn sm alt" data-m="frei" aria-pressed="false">Frei</button></div>
-<div class="sptasten" id="sptasten"></div><button class="btn gold sptipp" id="sptipp">👆 Nächste Note</button>
-<p class="note spstand" id="spstand" aria-live="polite"></p><div class="row2"><button class="btn sm alt" data-a="nochmal" hidden>🔁 Anhören</button></div></div>`);
-  const svg=f.ov.querySelector('.spblatt svg.noten'),ellipsen=[...svg.querySelectorAll('ellipse.n')],stand=f.ov.querySelector('#spstand');
-  const leuchte=j=>ellipsen.forEach((e,k)=>{e.classList.toggle('klingt',k===j);e.classList.toggle('gespielt',k<j)});
-  f.ov.querySelector('[data-a="zu"]').onclick=()=>f.zu();
-  spielIndex().then(()=>{
-    const I=spielInstrument(SPIEL,insId,'gestrichen');
-    {
-      const toene=noten.map(([n])=>tonFuer(I,n,K.lage||0));
-      const tasten=[...new Set(noten.map(([n])=>noteMidi(n)))].sort((a,b)=>a-b);
-      const nameVon=mi=>{const n=noten.find(([x])=>noteMidi(x)===mi);return n?n[0].replace(/\d/,'').replace('#','is').replace(/^(.)b$/,'$1es'):''};
-      setHTML(f.ov.querySelector('#sptasten'),tasten.map((mi,k)=>`<button class="btn sm sptaste" data-midi="${mi}" style="--hoehe:${k}" aria-label="Ton ${esc(nameVon(mi))}">${esc(nameVon(mi))}</button>`).join(''));
-      const zeigeModus=()=>{f.ov.querySelectorAll('[data-m]').forEach(b=>{const an=b.dataset.m===modus;b.classList.toggle('gold',an);b.classList.toggle('alt',!an);b.setAttribute('aria-pressed',String(an))});
-        f.ov.querySelector('#sptasten').hidden=modus!=='frei';f.ov.querySelector('#sptipp').hidden=modus!=='gefuehrt';markiere()};
-      const markiere=()=>{leuchte(fertig?-1:i);f.ov.querySelectorAll('.sptaste').forEach(b=>b.classList.toggle('naechste',!fertig&&+b.dataset.midi===noteMidi(noten[i]&&noten[i][0])))};
-      const spiele=(k,mi)=>{if(fertig)return;if(!aufnahme.length)start=performance.now();
-        const t=mi!=null&&mi!==noteMidi(noten[i][0])?tonFuer(I,noten.find(([n])=>noteMidi(n)===mi)[0],K.lage||0):toene[i];
-        tonSpielen(t);aufnahme.push([performance.now()-start,t]);
-        if(mi!=null&&mi!==noteMidi(noten[i][0])){stand.textContent='Hör genau: Welcher Ton kommt jetzt?';return}
-        i++;stand.textContent=i<noten.length?`${i} von ${noten.length} Noten`:'';
-        if(i>=noten.length){fertig=true;stand.textContent='Geschafft! Du hast die Melodie gespielt.';f.ov.querySelector('[data-a="nochmal"]').hidden=false;f.ov.querySelector('[data-a="nochmal"]').focus()}
-        markiere()};
-      f.ov.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{modus=b.dataset.m;zeigeModus()});
-      f.ov.querySelector('#sptipp').onclick=()=>spiele(i,null);
-      f.ov.querySelectorAll('.sptaste').forEach(b=>b.onclick=()=>spiele(i,+b.dataset.midi));
-      /* Anhören: die gespielte Melodie in derselben Zeit; der Knopf wird zum Stopp (halt: geplante Töne verwerfen, klingende anhalten) */
-      f.ov.querySelector('[data-a="nochmal"]').onclick=e=>{const b=e.currentTarget,a=aufnahme.slice();let aus=false;
-        const uhr=a.map(([t,ton])=>later(()=>{if(!aus)tonSpielen(ton)},t)),bis=performance.now()+(a.length?a[a.length-1][0]:0)+1200;
-        stoppKnopf(b,()=>{aus=true;uhr.forEach(clearTimeout);toeneStill()},()=>!aus&&performance.now()<bis)};
-      zeigeModus();f.ov.querySelector('#sptipp').focus()}});
-  /* Leertaste spielt die nächste Note bzw. tippt; Ziffern nicht */
-  function taste(e){if(e.key===' '&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();const b=f.ov.querySelector('#sptipp');if(b&&!b.hidden)b.click()}}
-  document.addEventListener('keydown',taste,true)}
-/* Klavier bei Tschaikowski (spielbar): nach seiner Antwort „Selbst spielen“ mit allen gehörten und benannten Melodien */
+/* Klavier bei Tschaikowski, Celesta und Kontrabass (spielbar): nach der Antwort „Selbst spielen“ mit allen gehörten und benannten Melodien, im Notenspiel */
 function selbstSpielenAnbieten(id,weiter){
   const r=WELT.spielen(W.z,RAEUME,id,KATALOG);
   if(!r||r.art!=='spielen'||!r.melodien.length)return weiter();
@@ -169,6 +138,7 @@ function selbstSpielenAnbieten(id,weiter){
   setHTML(f.ov,`<div class="mbox"><div class="q" id="spielwahl-titel">🎹 Selbst spielen?</div><div class="row2 spwahl">${r.melodien.map(m=>`<button class="btn gold" data-mel="${esc(m.id)}">${esc(m.name)}</button>`).join('')}</div><div class="row2"><button class="btn sm alt" data-a="nein">Nein, danke</button></div></div>`);
   f.ov.querySelector('[data-a="nein"]').onclick=()=>f.zu();
   f.ov.querySelectorAll('[data-mel]').forEach(b=>b.onclick=()=>{const m=r.melodien.find(x=>x.id===b.dataset.mel);W.naechsteAnsicht=true;f.zu();W.naechsteAnsicht=false;
-    /* zu Ende gespielt: Tschaikowski sagt seinen Satz; vorher geschlossen: ohne Satz weiter */
-    spielFenster('melodie',r.instrument,m.id,()=>{W.busy=true;sprich(m.lines,weiter)},weiter)});
+    /* gespielt (mindestens ein Druck): Tschaikowski sagt seinen Satz; sonst ohne Satz weiter. Das Spiel setzt dafür keine Merkzeichen (WELT.spielen ist eine reine Abfrage). */
+    if(!nsInstrument(r.instrument))return weiter();
+    notenspielFenster({mel:m.id,ins:r.instrument,beiZu:gespielt=>{if(gespielt&&m.lines.length){W.busy=true;sprich(m.lines,weiter)}else weiter()}})});
   f.ov.querySelector('[data-mel]').focus()}

@@ -5,10 +5,19 @@ const A=require('../ansicht.js'),{KATALOG}=require('../raeume.js'),Z=require('..
 const T=require('../ansicht/notenspiel/rein.js');
 const SCHLAG=['triangel','tamburin','kleinetrommel','becken']; // die Schlaginstrumente im Katalog (art schlag): die Knöpfe „Mittippen“ im Notizbuch
 
-test('nsInstrument: Schlagwerk und Drehorgel kennt der Kern, Melodieinstrumente und Unbekanntes nicht',()=>{
-  for(const i of[...SCHLAG,'drehorgel'])assert.equal(A.nsInstrument(i),i);
-  for(const i of['klavier','harfe','celesta','nichts','toString','__proto__',null,undefined])assert.equal(A.nsInstrument(i),null,String(i));
-  for(const[id,i]of Object.entries(KATALOG.instrumente))if(i.art==='schlag')assert.ok(A.nsInstrument(id),'Schlaginstrument '+id+' hat im Notizbuch einen Knopf, den der Kern bedienen muss')});
+test('nsInstrument: Schlagwerk, Drehorgel und alle Melodieinstrumente des Katalogs kennt der Kern, Unbekanntes nicht',()=>{
+  for(const i of[...SCHLAG,'drehorgel','klavier','harfe','celesta','floete','glockenspiel','kontrabass'])assert.equal(A.nsInstrument(i),i);
+  for(const i of['nichts','toString','__proto__',null,undefined])assert.equal(A.nsInstrument(i),null,String(i));
+  for(const[id,i]of Object.entries(KATALOG.instrumente))if(i.art==='schlag'||i.art==='melodie')assert.ok(A.nsInstrument(id),'Instrument '+id+' hat im Notizbuch einen Knopf, den der Kern bedienen muss')});
+
+test('Melodieinstrumente: zu jeder Note jeder Melodie gibt es einen Ton im Index (Umfang, sonst eine Oktave versetzt); nichts fehlt ganz',()=>{
+  const SPIEL=require('../audio/spiel/index.json').instrumente;
+  for(const[id,i]of Object.entries(KATALOG.instrumente)){
+    if(i.art!=='melodie')continue;const K=T.INSTRUMENTE[id],toene=SPIEL[K.klang].toene;
+    assert.equal(K.lage,i.lage,id+': Lage wie im Katalog');
+    for(const[mid,m]of Object.entries(KATALOG.melodien))for(const[ton]of m.noten){
+      const t=T.tonWaehlen(toene,T.tonMidi(ton)+12*K.lage);assert.ok(t,`${id} ${mid} ${ton}`);
+      assert.equal((t.midi-T.tonMidi(ton)-12*K.lage)%12,0,`${id} ${mid} ${ton}: höchstens eine Oktave versetzt, nicht ein anderer Ton`)}}});
 
 test('nsDatei: die Fassung des Orts, sonst Klavier, sonst eine andere mit Zeitmarken; ohne Aufnahme null',()=>{
   const m=KATALOG.melodien.marsch;
@@ -69,6 +78,9 @@ test('nsErklaerung: kurz, ein Knopf oder zwei Knöpfe, das Tamburin wird vor dem
 test('nsNaechstesTempo und nsBestSchluessel',()=>{
   assert.equal(A.nsNaechstesTempo('schnecke'),'spaziergang');assert.equal(A.nsNaechstesTempo('spaziergang'),'marsch');assert.equal(A.nsNaechstesTempo('marsch'),null);assert.equal(A.nsNaechstesTempo('x'),null);
   assert.equal(A.nsBestSchluessel('marsch','triangel','schnecke'),'marsch|triangel|schnecke');
+  assert.equal(A.nsBestSchluessel('marsch','floete','schnecke',1),'marsch|floete|schnecke','Stufe 1 bleibt wie bisher');
+  assert.equal(A.nsBestSchluessel('marsch','floete','schnecke',2),'marsch|floete|schnecke|s2');
+  assert.notEqual(A.nsBestSchluessel('marsch','floete','schnecke',2),A.nsBestSchluessel('marsch','floete','schnecke',3));
   assert.notEqual(A.nsBestSchluessel('marsch','triangel','schnecke'),A.nsBestSchluessel('walzer','triangel','schnecke'));
 });
 
@@ -123,3 +135,18 @@ test('Ansagen: „schneller!“ verschmilzt mit der Durchgangs-Ansage zu einer Z
 test('Ansagen: abgelaufene fallen heraus, die Reihe wächst nicht',()=>{
   let q=[];for(let i=0;i<50;i++)q=T.ansageEinreihen(q,'Eingemessen: '+i,i*5000);
   assert.ok(q.length<=2)});
+
+test('nsEinstellung: die Stufe der Flöte aus dem Gemerkten, bei anderen Instrumenten immer 1',()=>{
+  const m=KATALOG.melodien.marsch,d='marsch/marsch-klavier-1-16.mp3',e=Z[d],g=ins=>A.nsEinstellung({mel:'marsch',m,ins,datei:d,e,gemerkt:{schwerWahl:{floete:3,harfe:3}}});
+  assert.equal(g('floete').schwer,3);assert.equal(g('harfe').schwer,1);assert.equal(g('triangel').schwer,1);
+  assert.equal(A.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e}).schwer,1);
+  assert.equal(A.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e,gemerkt:{schwerWahl:{floete:9}}}).schwer,1);
+});
+test('nsStufeAngebot: nur die Flöte, nur nach einer guten Runde, nicht in der Probe, nicht über Stufe 4; jede Frage nennt, was neu ist',()=>{
+  assert.deepEqual(A.nsStufeAngebot('floete',1,true,false),{nr:2,frage:'Schaffst du es auch mit Tönen?'});
+  assert.equal(A.nsStufeAngebot('floete',2,true,false).nr,3);assert.match(A.nsStufeAngebot('floete',2,true,false).frage,/Namen/);
+  assert.equal(A.nsStufeAngebot('floete',3,true,false).nr,4);assert.match(A.nsStufeAngebot('floete',3,true,false).frage,/Farben/);
+  assert.equal(A.nsStufeAngebot('floete',4,true,false),null);assert.equal(A.nsStufeAngebot('floete',1,false,false),null);assert.equal(A.nsStufeAngebot('floete',1,true,true),null);
+  assert.equal(A.nsStufeAngebot('harfe',1,true,false),null);assert.equal(A.nsStufeAngebot('tamburin',1,true,false),null);
+});
+test('nsErklaerungToene: kurz, nennt Knopf je Tonhöhe, Namen und Balken',()=>{const t=A.nsErklaerungToene();assert.ok(t.length<260);assert.match(t,/Knopf/);assert.match(t,/Name/);assert.match(t,/Balken/)});

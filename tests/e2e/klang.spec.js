@@ -65,27 +65,4 @@ test.describe('Stopp: jedes Stück lässt sich beenden', () => {
     await expect.poll(() => klingt(page)).toBe(false);
     await expect(st).toHaveCount(0);
   });
-
-  test('Nachspielen: „Anhören“ (Einzeltöne) wird zum Stopp; danach kommen keine Töne mehr', async ({ page }) => {
-    await laut(page, 'markt', { flaggen: { 'instrument:floete': true, 'gehoert:marsch': true, 'kennt:marsch': true } });
-    const n = await page.evaluate(() => KATALOG.melodien.marsch.noten.length);
-    await page.locator('#nbbtn').click();
-    const s = page.locator('.ov2.notizbuch [data-spiel="floete"][data-mel="marsch"]');
-    for (let i = 0; i < 20 && !(await s.isVisible()); i++) await page.locator('.ov2.notizbuch #nbvor').click();
-    await s.click();
-    const f = page.locator('.ov2.spielen');
-    for (let i = 0; i < n; i++) await f.locator('#sptipp').click();
-    const an = f.locator('[data-a="nochmal"]'), vorher = await an.innerHTML();
-    await page.evaluate(() => { window.__toene = []; });
-    await an.click();
-    await expect(an).toHaveClass(/stoppt/);
-    await expect.poll(() => page.evaluate(() => window.__toene.length)).toBeGreaterThan(0);
-    await an.click();
-    const bis = await page.evaluate(() => window.__toene.length);
-    await page.waitForTimeout(1500);
-    expect(await page.evaluate(() => window.__toene.length)).toBe(bis);
-    expect(bis).toBeLessThan(n);
-    expect(await an.innerHTML()).toBe(vorher);
-    await expect(f).toBeVisible();
-  });
 });

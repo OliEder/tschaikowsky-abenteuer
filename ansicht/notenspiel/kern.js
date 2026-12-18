@@ -15,14 +15,14 @@
      beiEnde(e)   eine Runde ist zu Ende: {art:'runde'|'kreis', erg|liste, probe, stufe, instr, tempo, o}
      beiAbbruch() Stopp oder Escape ohne Ergebnis (der Aufrufer zeigt wieder sein Menü)
      beiVersatz() der Versatz des Geräts wurde neu eingemessen
-   starten(e, probe): e = {stufe:'mitspielen'|'selbst', tempo, instrument, stueck:{datei,katalog,kreuze}, balken, klick, halten, mitzaehlen, o:{fenster,schwelle,schritt,takte}}
+   starten(e, probe): e = {stufe:'mitspielen'|'selbst', schwer (1 bis 4, nur bei Instrumenten mit Tonhöhen-Stufen: Takt.INSTRUMENTE[..].tonhoehen), tempo, instrument, stueck:{datei,katalog,kreuze}, balken, klick, halten, mitzaehlen, o:{fenster,schwelle,schritt,takte}}
    Zum Prüfen: window.__takt (Zustand der laufenden Runde, Töne, Ergebnis).
    Auf oberster Ebene steht nur der Name Notenspiel. Beim Laden: nichts; nur Deklarationen. */
 (function(wurzel){
 const T=wurzel.Takt;
 const{INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
   wertungDurchgang,durchgangAnhaengen,schnellerWerden,stufeSchneller,entscheidungsZeit,bestAktualisieren,bestKey,tempoName,leerlauf,wortFuer,ansageEinreihen,ansageJetzt,knopfLage,abgangArt,BALKEN_FARBEN,balkenRest,balkenDeckkraft,
-  BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument}=T;
+  BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument,melodisch,hatTonhoehen,tonKnoepfe,ausschnittFuenf,stufeAnzeige,stufeWahl,tonhoehenWort}=T;
 /* gemeinsam für alle Kerne einer Seite: geladene Daten und entschlüsselte Töne (nach Pfad) */
 let ZEITEN=null,SPIEL=null,ktxEigen=null;const puffer={},aufnahmen={};
 const ERZWINGEN=(()=>{try{return new URLSearchParams(location.search).get('zeitgeber')}catch(e){return null}})(); // ?zeitgeber=element erzwingt den Rückfall (zum Messen)
@@ -39,6 +39,7 @@ const STIL=`.ns-wurzel{position:relative;width:100%;height:100%;display:grid;gri
 .ns-knoepfe{display:flex;gap:10px}
 .ns-knopf{flex:1;min-height:88px;min-width:88px;border:0;border-radius:18px;font:inherit;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;box-shadow:0 5px 0 rgba(0,0,0,.25)}
 .ns-knopf.k0{background:var(--ns-blau,#2a6fdb)}.ns-knopf.k1{background:var(--ns-orange,#d9731a)}.ns-knopf .ns-gross{font-size:1.5rem;font-weight:800}
+.ns-knopf.th{min-width:0;border:3px solid rgba(255,255,255,.75)}.ns-knopf.th .ns-gross{font-size:2.1rem;line-height:1}.ns-knopf.th .ns-kappe{font-size:1rem;min-width:1.8em}@media (max-height:400px){.ns-knopf.th .ns-gross{font-size:1.7rem}}
 .ns-kappe{min-width:2.4em;padding:.15em .6em;border-radius:8px;background:#fff;color:#2b2118;font-weight:800;font-size:1.25rem;border-bottom:4px solid #bbb;box-shadow:0 1px 3px rgba(0,0,0,.3)}.ns-kappe.breit{padding:.15em 1.6em;letter-spacing:.04em}
 @media (pointer:coarse){.ns-kappe{display:none}}
 .ns-knopf.an{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25);filter:brightness(1.15)}
@@ -77,7 +78,7 @@ function pufferHolen(datei){
 function toeneFuer(inst){
   const a=INSTRUMENTE[inst]&&INSTRUMENTE[inst].toene;
   if(a){const I=SPIEL&&SPIEL[a.ins];if(!I)return{};const t=I.toene;return{offen:t[a.offen],gedaempft:t[a.gedaempft],schlag:t[a.offen],schuettler:t[a.offen]}}
-  const I=SPIEL&&SPIEL[inst];return I?I.toene:{}}
+  const I=SPIEL&&SPIEL[(INSTRUMENTE[inst]&&INSTRUMENTE[inst].klang)||inst];return I?I.toene:{}}
 /* Klang aus einem Eintrag des Index spielen; gibt {los(sofort)} zurück (zum Ausklingen beim Loslassen) */
 function klingen(ton,gain,wann){
   if(!ton)return null;const c=ktx();if(!c)return null;
@@ -89,7 +90,9 @@ function klingen(ton,gain,wann){
     q.start(wann||0,Math.max(0,(ton.vorlauf_ms||0)/1000));h.q=q;h.g=g;if(h.aus)h.los()});
   h.los=()=>{h.aus=true;if(!h.q)return;try{h.g.gain.setTargetAtTime(0,c.currentTime,.02);h.q.stop(c.currentTime+.14)}catch(e){}};
   return h}
-const tonFuerNote=(inst,n)=>inst==='floete'?tonWaehlen(toeneFuer('floete'),n.midi):(toeneFuer(inst)[n.ton]||null);
+/* Melodieinstrument: der Ton der Katalognote (um die Lage des Instruments versetzt), im Umfang des Instruments, sonst der nächste vorhandene; Schlagwerk: der Schlag nach Art der Note */
+const tonFuerMidi=(inst,midi)=>tonWaehlen(toeneFuer(inst),midi+12*((INSTRUMENTE[inst]&&INSTRUMENTE[inst].lage)||0));
+const tonFuerNote=(inst,n)=>melodisch(inst)?tonFuerMidi(inst,n.tmidi!==undefined?n.tmidi:n.midi):(toeneFuer(inst)[n.ton]||null);
 function klickTon(stark){const T=SPIEL;return stark?T.triangel&&T.triangel.toene.gedaempft:T.tamburin&&T.tamburin.toene.schuettler}
 
 /* Zeitgeber: eine kleine Schnittstelle für die Quelle der Spielzeit. {art, jetzt(), zeitFuer(t) (Zeit auf der Uhr des AudioContext), beginnen(), los(), tick(g), stopp()}.
@@ -120,23 +123,27 @@ function zeitgeberElement(c,aud,vor,von,rate){
       if(z.wartet){
         if(aud.currentTime>von+.002){z.wartet=false;z.laeuft=true;z.letzteA=aud.currentTime;z.letzteUhr=performance.now()}
         else if(performance.now()>z.warteBis){z.wartet=false;z.start=performance.now()-2*vor*1000;try{aud.pause()}catch(e){}}}
-      if(aud&&g>ende&&!aud.paused)aud.pause()},
+      if(aud&&g>ende&&!aud.paused){aud.pause();z.laeuft=false;z.start=performance.now()-(g+2*vor)*1000}},   // die Aufnahme ist aus: die Zeit läuft mit performance.now weiter (sonst bleibt sie stehen und die Runde endet nie)
     stopp(){if(aud){try{aud.pause()}catch(e){}}}};
   return z}
 function jetzt(){
   if(!S||S.phase==='laden'||!S.zg)return -9;
   return S.zg.jetzt()}
 
-function knoepfeBauen(){
-  const box=$('knoepfe');box.replaceChildren();const I=INSTRUMENTE[einst.instrument],kappen=KAPPEN[einst.instrument];
-  I.knoepfe.forEach((name,i)=>{
-    const zusatz=kappen.length>1&&i===1?' (auch Leertaste)':'';
-    const b=knoten('button',{type:'button',class:'ns-knopf k'+i,'aria-label':`${name}, ${I.name}, Taste ${kappen[i]}${zusatz}`},knoten('span',{class:'ns-gross',text:name}),knoten('span',{class:'ns-kappe'+(kappen[i].length>1?' breit':''),text:kappen[i]}));
+function knoepfeBauen(th){
+  const box=$('knoepfe');box.replaceChildren();const I=INSTRUMENTE[einst.instrument],kappen=KAPPEN[einst.instrument]||['Leertaste'];
+  const binde=(b,i)=>{
     b.addEventListener('pointerdown',ev=>{ev.preventDefault();try{b.setPointerCapture(ev.pointerId)}catch(e){}b.classList.add('an');drueck(i,'p'+ev.pointerId)});
     const hoch=ev=>{b.classList.remove('an');lass('p'+ev.pointerId)};
     b.addEventListener('pointerup',hoch);b.addEventListener('pointercancel',hoch);
     b.addEventListener('keydown',ev=>{if(ev.code==='Enter')ev.preventDefault()});
-    box.append(b)})}
+    box.append(b)};
+  if(th){   // ein Knopf je Tonhöhe, von tief nach hoch, in der Farbe und mit dem Namen des Tons
+    th.knoepfe.forEach((k,i)=>binde(knoten('button',{type:'button',class:'ns-knopf th k'+i,style:`background:${k.farbe};color:${k.schrift}`,'data-ton':k.ton,'aria-label':`Ton ${k.name}, ${I.name}, Taste ${k.kappe}`},knoten('span',{class:'ns-gross',text:k.name}),knoten('span',{class:'ns-kappe',text:k.kappe})),i));
+    return}
+  I.knoepfe.forEach((name,i)=>{
+    const zusatz=kappen.length>1&&i===1?' (auch Leertaste)':'';
+    binde(knoten('button',{type:'button',class:'ns-knopf k'+i,'aria-label':`${name}, ${I.name}, Taste ${kappen[i]}${zusatz}`},knoten('span',{class:'ns-gross',text:name}),knoten('span',{class:'ns-kappe'+(kappen[i].length>1?' breit':''),text:kappen[i]})),i)})}
 function knopfAn(i,an){const b=$('knoepfe').children[i];if(b)b.classList.toggle('an',an)}
 
 /* ---------- Runde ---------- */
@@ -145,19 +152,28 @@ async function starten(e0,probe){
   einst=e0;const o=e0.o,c=ktx(),st=einst.stueck;
   const e=ZEITEN&&ZEITEN[st.datei];if(!e)return;
   const rate=TEMPI[einst.tempo].rate,stufe=probe?'probe':einst.stufe;
-  const kat=st.katalog,kreuze=st.kreuze,selbst=stufe==='selbst',kreis=selbst&&!probe;
+  const kreuze=st.kreuze,selbst=stufe==='selbst',kreis=selbst&&!probe;
+  /* Stufen mit Tonhöhen (Flöte): ein Ausschnitt mit höchstens fünf Tönen (ausschnittFuenf), je Tonhöhe ein Knopf; mit Aufnahme läuft genau dieser Teil der Aufnahme (Zeitmarken und Noten werden gleich zugeschnitten) */
+  const schwer=hatTonhoehen(einst.instrument)?stufeWahl(einst.schwer):1;let kat=st.katalog,eRec=e,th=null;
+  if(schwer>1){
+    const mel=e.melodie||[],a=ausschnittFuenf(kat.noten,kat.takt,mel.length?Math.round(mel[0].zz*2):0);
+    kat=Object.assign({},kat,{noten:kat.noten.slice(a.von,a.bis+1)});eRec=Object.assign({},e,{melodie:mel.slice(a.von,a.bis+1)});
+    th=Object.assign({schwer,knoepfe:tonKnoepfe(a.toene)},stufeAnzeige(schwer))}
+  const nK=th?th.knoepfe:null;
   /* selbst spielen: Noten nur aus dem Katalog, Zeiten aus Takt, Achtelwerten und dem Grundtempo der Aufnahme; im Kreis immer wieder, ohne Lücke */
-  const eK=selbst?eAusKatalog(e,kat):null;
-  const nenn=(inst,r)=>selbst?rundenNoten(eK,{instrument:inst,takte:probe?2:99,rate:r,katalog:kat,kreuze}):rundenNoten(e,{instrument:inst,takte:probe?2:o.takte,rate:r,katalog:kat,kreuze});
+  const eK=selbst?eAusKatalog(eRec,kat):null;
+  const nenn=(inst,r)=>selbst?rundenNoten(eK,{instrument:inst,takte:probe?2:99,rate:r,katalog:kat,kreuze,knoepfe:nK}):rundenNoten(eRec,{instrument:inst,takte:probe?2:o.takte,rate:r,katalog:kat,kreuze,knoepfe:nK});
   const P0=nenn(einst.instrument,rate),R=selbst?gesamtRunde(P0):P0;
-  S={R,stueck:st,eK,kat,kreuze,nenn,kreis,melodie:[],melNr:0,dgFertig:{},dgErg:[],eingaben:[],angesagt:0,schnell:{},ansagen:[],B:laengenBalken(R.noten,{knoepfe:INSTRUMENTE[einst.instrument].knoepfe.length}),balken:!!einst.balken,probe:!!probe,stufe,o,inst:einst.instrument,tempo:einst.tempo,runde:neueRunde(R.noten,Object.assign({},o,{takte:undefined})),phase:'laden',worte:[],funken:[],ab:{},glanzKnopf:0,glanz:-9,glanzFarbe:'#f2b705',halten:new Map(),
+  S={R,stueck:st,eK,kat,kreuze,nenn,th,schwer,kreis,melodie:[],melNr:0,dgFertig:{},dgErg:[],eingaben:[],angesagt:0,schnell:{},ansagen:[],B:laengenBalken(R.noten,{knoepfe:INSTRUMENTE[einst.instrument].knoepfe.length}),balken:!!einst.balken,probe:!!probe,stufe,o,inst:einst.instrument,tempo:einst.tempo,runde:neueRunde(R.noten,Object.assign({},o,{takte:undefined,tonhoehe:!!th})),phase:'laden',worte:[],funken:[],ab:{},glanzKnopf:0,glanz:-9,glanzFarbe:'#f2b705',halten:new Map(),
     tickNr:0,vorNr:0,gedrueckt:0,zg:null,hinweis:'',endeGestellt:false};
-  if(selbst&&einst.instrument!=='floete'){melodieAnhaengen(nenn('floete',rate),0)}
+  if(selbst&&!melodisch(einst.instrument)){melodieAnhaengen(nenn('floete',rate),0)}
   {const sp0=speicherLesen();S.versatz=Number.isFinite(sp0.versatz)?begrenzen(sp0.versatz):latenzStart(c&&c.outputLatency,c&&c.baseLatency);   // ms, wird von den Tippern abgezogen
    S.mitz=Object.assign({an:!!einst.mitzaehlen,fertig:false,tipper:[]},mitzaehlFenster(R))}
-  kopfAn(true);knoepfeBauen();$('applaus').hidden=probe;
-  $('info').dataset.probe=probe?'Proberunde, Taste: '+KAPPEN[einst.instrument].join(' oder '):'';$('info').textContent=$('info').dataset.probe;anzeige();
-  if(c)await Promise.all(Object.values(toeneFuer(einst.instrument)).map(t=>pufferHolen(t.datei)).concat(Object.values(SPIEL.glockenspiel?SPIEL.glockenspiel.toene:{}).map(t=>pufferHolen(t.datei)),[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)))));
+  kopfAn(true);knoepfeBauen(th);$('applaus').hidden=probe;
+  $('info').dataset.probe=probe?'Proberunde, Taste: '+(th?th.knoepfe.map(k=>k.kappe).join(', '):(KAPPEN[einst.instrument]||['Leertaste']).join(' oder ')):'';$('info').textContent=$('info').dataset.probe;anzeige();
+  /* Melodieinstrumente laden nur die Töne, die die Runde braucht (Klavier und Harfe haben je dreißig und mehr), Schlagwerk seine zwei bis vier */
+  const eigene=melodisch(einst.instrument)?[...new Set(R.noten.map(n=>tonFuerNote(einst.instrument,n)).filter(Boolean))]:Object.values(toeneFuer(einst.instrument));
+  if(c)await Promise.all(eigene.map(t=>pufferHolen(t.datei)).concat([72,76,79,84].map(m=>tonWaehlen(toeneFuer('glockenspiel'),m)).filter(Boolean).map(t=>pufferHolen(t.datei)),[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)))));
   if(c&&S.melodie.length)await Promise.all(S.melodie.map(m=>tonWaehlen(toeneFuer('klavier'),m.midi)).filter(Boolean).map(t=>pufferHolen(t.datei)));
   const aufn=stufe!=='selbst'&&!stumm();let puff=null;
   if(aufn&&c&&rate>=1&&ERZWINGEN!=='element')puff=await aufnahmeHolen(st.datei);
@@ -218,8 +234,8 @@ function mitzaehlenAbschliessen(){
 /* Tipper im Mitzähl-Takt: zählt nicht als Note, klingt aber wie das Instrument */
 function mitTippen(knopf,roh){
   S.mitz.tipper.push(roh);S.glanz=performance.now();S.glanzFarbe='#9aa7b5';S.glanzKnopf=knopf;
-  const T=toeneFuer(S.inst),t=S.inst==='floete'?tonFuerNote('floete',S.R.noten[0]):grundInstrument(S.inst)==='triangel'?T.offen:(knopf?T.schlag:T.schuettler),h=klingen(t,.45);
-  if(h&&S.inst==='floete')setTimeout(()=>h.los(),160)}
+  const T=toeneFuer(S.inst),t=S.th?tonFuerMidi(S.inst,S.th.knoepfe[knopf].midi):melodisch(S.inst)?tonFuerNote(S.inst,S.R.noten[0]):grundInstrument(S.inst)==='triangel'?T.offen:(knopf?T.schlag:T.schuettler),h=klingen(t,.45);
+  if(h&&melodisch(S.inst))setTimeout(()=>h.los(),160)}
 /* Ansage im Bild (Durchgangswechsel, Punkte) */
 /* Ansage zum Durchgang: eine Zeile in der oberen Leiste (statt des Durchgangstexts), nacheinander in einer Warteschlange, nie über den Noten */
 function ansagen(text,farbe,hoch,dauer,schneller){if(S)S.ansagen=ansageEinreihen(S.ansagen,text,performance.now(),{schneller:!!schneller})}
@@ -238,12 +254,12 @@ function kreisSchritt(g,gk){
     const w=wertungDurchgang(G.noten,S.runde.zustand,last.dg,o),rate=schnellerWerden(w,Object.assign({},o,{halten:einst.halten}))?stufeSchneller(last.rate):last.rate;
     const P=S.nenn(S.inst,rate);durchgangAnhaengen(G,P);S.runde.anhaengen();
     S.B=laengenBalken(G.noten,{knoepfe:INSTRUMENTE[S.inst].knoepfe.length});
-    if(S.inst!=='floete')melodieAnhaengen(S.nenn('floete',rate),G.durchgaenge[G.durchgaenge.length-1].start);
+    if(!melodisch(S.inst))melodieAnhaengen(S.nenn('floete',rate),G.durchgaenge[G.durchgaenge.length-1].start);
     S.schnell[G.durchgaenge.length-1]=rate>last.rate+1e-9}
   for(const d of ds){
     if(S.dgFertig[d.dg]||gk<d.ende+o.fenster+.05)continue;
     S.dgFertig[d.dg]=true;
-    const w=wertungDurchgang(G.noten,S.runde.zustand,d.dg,o),sp=speicherLesen(),neu=bestAktualisieren(sp,(opt.bestKey||bestKey)(S.inst,tempoName(d.rate),S.stueck),w.wert);speicherSchreiben(sp);
+    const w=wertungDurchgang(G.noten,S.runde.zustand,d.dg,o),sp=speicherLesen(),neu=bestAktualisieren(sp,(opt.bestKey||bestKey)(S.inst,tempoName(d.rate),S.stueck,S.schwer),w.wert);speicherSchreiben(sp);
     S.dgErg.push({dg:d.dg,rate:d.rate,wert:w.wert,getroffen:w.getroffen,gesamt:w.gesamt,serie:w.serie,geschafft:w.geschafft,best:neu.best,neuerBest:neu.neu});
     ansagen(`Durchgang ${d.dg+1}: ${w.wert} Punkte`+(neu.neu?'. Neuer Bestwert!':''),w.geschafft?'#a8420a':'#2b2118',false,2400);
     if(leerlauf(S.dgErg.map(x=>S.eingaben[x.dg]||0))){S.endeGestellt=true;beenden();return}}}
@@ -259,14 +275,14 @@ function beenden(){
   if(S.kreis)return beendenKreis();
   for(const[id]of S.halten)lass(id);
   const rest=S.runde.zeit(Infinity);rest.forEach(rueckmeldung);anzeige();
-  const probe=S.probe,stufe=S.stufe,instr=S.inst,tempo=S.tempo,o=S.o,stueck=S.stueck,gedrueckt=S.gedrueckt,erg=S.runde.ergebnis();
+  const probe=S.probe,stufe=S.stufe,schwer=S.schwer,instr=S.inst,tempo=S.tempo,o=S.o,stueck=S.stueck,gedrueckt=S.gedrueckt,erg=S.runde.ergebnis();
   stoppen();window.__takt.ergebnis=erg;
-  kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'runde',erg,probe,stufe,instr,tempo,o,stueck,gedrueckt})}
+  kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'runde',erg,probe,stufe,schwer,instr,tempo,o,stueck,gedrueckt})}
 
 function beendenKreis(){
   for(const[id]of S.halten)lass(id);
-  const liste=S.dgErg.slice(),instr=S.inst,o=S.o,tempo=S.tempo,stueck=S.stueck,stufe=S.stufe,gedrueckt=S.gedrueckt;
-  stoppen();window.__takt.ergebnis=liste;kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'kreis',liste,probe:false,stufe,instr,tempo,o,stueck,gedrueckt})}
+  const liste=S.dgErg.slice(),instr=S.inst,o=S.o,tempo=S.tempo,stueck=S.stueck,stufe=S.stufe,schwer=S.schwer,gedrueckt=S.gedrueckt;
+  stoppen();window.__takt.ergebnis=liste;kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'kreis',liste,probe:false,stufe,schwer,instr,tempo,o,stueck,gedrueckt})}
 function anzeige(){
   if(!S)return;const e=S.runde.ergebnis();
   if(!S.probe){
@@ -285,16 +301,18 @@ function drueck(knopf,id){
   const g=roh-S.versatz/1000,r=S.runde.druck(knopf,g,id),n=r.i>=0?S.R.noten[r.i]:null;
   if(S.kreis&&g>=0){const k=durchgangBei(S.R,g);S.eingaben[k]=(S.eingaben[k]||0)+1}
   let ton=null,gain=S.stufe==='selbst'?.9:.35;
-  if(S.stufe==='selbst'||n){
+  if(S.th)ton=klingen(tonFuerMidi(S.inst,S.th.knoepfe[knopf].midi),gain);   // es klingt immer der Ton des gedrückten Knopfs: Das Kind hört, ob es stimmt
+  else if(S.stufe==='selbst'||n){
     let ref=n;
     if(!ref){let bd=Infinity;S.R.noten.forEach((m,i)=>{const d=Math.abs(m.t-g);if(m.knopf===knopf&&d<bd&&!S.runde.zustand[i].fertig){bd=d;ref=m}})}
     if(ref){ton=klingen(tonFuerNote(S.inst,ref),gain)}
-    else if(S.inst!=='floete'){const T=toeneFuer(S.inst);ton=klingen(grundInstrument(S.inst)==='triangel'?T.offen:(knopf?T.schlag:T.schuettler),gain)}}
+    else if(!melodisch(S.inst)){const T=toeneFuer(S.inst);ton=klingen(grundInstrument(S.inst)==='triangel'?T.offen:(knopf?T.schlag:T.schuettler),gain)}}
   S.gedrueckt++;gesamtGedrueckt++;
-  S.glanz=performance.now();S.glanzFarbe=n?'#f2b705':'#9aa7b5';S.glanzKnopf=knopf;
+  S.glanz=performance.now();S.glanzFarbe=n?(r.falsch?'#9aa7b5':'#f2b705'):'#9aa7b5';S.glanzKnopf=knopf;
+  if(r.falsch)S.worte.push({text:tonhoehenWort(r.falsch),t:performance.now(),farbe:'#7a2e1d'});   // gleich beim Drücken: zu hoch oder zu tief
   if(r.ereignis)rueckmeldung(r.ereignis);
   if(r.halten){S.halten.set(id,{ton,i:r.i,seit:performance.now()});S.hinweis='halten …'}
-  else if(ton&&S.inst==='floete'&&!r.halten){const h=ton;setTimeout(()=>h.los(),180)}
+  else if(ton&&melodisch(S.inst)&&!r.halten){const h=ton;setTimeout(()=>h.los(),180)}
   window.__takt.letzterDruck={knopf,g,i:r.i}}
 function lass(id){
   if(!S)return;const h=S.halten.get(id);if(!h)return;S.halten.delete(id);
@@ -303,21 +321,23 @@ function lass(id){
   if(r&&r.ereignis)rueckmeldung(r.ereignis);
   if(h.i>=0)abgangStart(h.i);
   S.hinweis=''}
+/* Farbe eines Längenbalkens: je Knopf wie sein Knopf (Tonhöhen-Stufen 2 und 3), in Stufe 4 einfarbig, sonst die Farbe des Knopfs von Tamburin und Co. */
+const balkenFarbe=k=>S&&S.th?(S.th.farbigeBalken?S.th.knoepfe[k].farbe:'#5b6b7a'):BALKEN_FARBEN[k]||BALKEN_FARBEN[0];
 /* Abgang einer Note, die nicht mehr gehalten wird: nach ihren Punkten wegspritzen oder herunterfallen; kurze Noten bleiben einen Augenblick stehen */
 function gehalten(i){for(const h of S.halten.values())if(h.i===i)return true;return false}
 function kreisPos(i){
-  const n=S.R.noten[i],A=L.A,perk=S.inst!=='floete';
+  const n=S.R.noten[i],A=L.A,perk=!melodisch(S.inst);
   return{x:L.xk,y:perk?L.cy+(S.inst==='tamburin'?knopfLage(2,n.knopf).dy*A:0):L.y(n.stufe)}}
 function abgangStart(i){
   const n=S.R.noten[i],s=S.runde.zustand[i];if(S.ab[i]||!s.fertig||s.druck==null||(!n.kurz&&gehalten(i)))return;
   const a=abgangArt(s.punkte),t0=performance.now()+(n.kurz?160:0);S.ab[i]=Object.assign({t0},a);
-  if(a.art==='spritzen'&&!ruhig()&&L){const p=kreisPos(i),viel=a.staerke==='kraeftig',farben=[BALKEN_FARBEN[n.knopf]||BALKEN_FARBEN[0],'#ffd23f'];
+  if(a.art==='spritzen'&&!ruhig()&&L){const p=kreisPos(i),viel=a.staerke==='kraeftig',farben=[balkenFarbe(n.knopf),'#ffd23f'];
     for(let k=0;k<(viel?18:8);k++)S.funken.push({t:t0,w:Math.random()*6.28,v:(viel?70:40)+Math.random()*(viel?100:50),x:p.x,y:p.y,farbe:farben[k%2],gr:viel?5:3.5})}}
 function rueckmeldung(e){
   if(!S)return;
   S.letzterFaktor=e.verpasst?1:e.faktor;
   if(e.verpasst)return;
-  const n=S.R.noten[e.i],wort=wortFuer(e.punkte);abgangStart(e.i);S.glanzKnopf=n.knopf;
+  const n=S.R.noten[e.i],wort=e.falsch?'':wortFuer(e.punkte);abgangStart(e.i);S.glanzKnopf=n.knopf;
   S.glanz=performance.now();S.glanzFarbe=e.punkte>=90?'#ffd23f':e.punkte>=50?'#f2b705':'#9aa7b5';
   if(wort)S.worte.push({text:wort,t:performance.now(),farbe:e.punkte>=90?'#a8420a':'#2b2118'});
   if(!S.probe&&e.serie>0&&e.serie%5===0){
@@ -336,7 +356,7 @@ const AUF_PFAD='M-0.9 -3.4V1.2L0.9 0.6M0.9 -1.2V3.4L-0.9 3.8M-0.9 -1.2L0.9 -1.8'
 const INK='#2b2118';
 /* Lage der Bahn: A = Abstand zweier Linien in Pixeln, cy = mittlere Linie, xk = Spiellinie, pps = Pixel je Sekunde */
 function lage(w,h){
-  const perk=S.inst!=='floete';let A=Math.max(10,Math.min(h*.09,26)),cy=h*.62;
+  const perk=!melodisch(S.inst);let A=Math.max(10,Math.min(h*.09,26)),cy=h*(S.th&&S.th.namenNoten?.68:.62);   // mit Namen über den Noten sitzt die Zeile etwas tiefer: oben ist Platz für die Namen hoher Noten
   const kopfB=A*1.6;
   const kr=perk?0:S.R.kreuze||0,uhr=A*1.7;
   const links=8+A*2.7+kr*A*1.0+uhr,clip=links-A*.3,xk=links+A*4.2;
@@ -359,6 +379,13 @@ function note(x,px,py,form,dir,o){
   x.fillStyle=form.kopf==='voll'?(o.fill||INK):(o.fillHell||'#fff');x.fill();x.lineWidth=form.kopf==='voll'?lw*.6:lw*1.1;x.strokeStyle=INK;x.stroke();x.restore();
   if(form.punkt){x.beginPath();x.arc(px+rx+A*.65,py-(o.aufLinie?A*.28:0),A*.2,0,6.2832);x.fillStyle=INK;x.fill()}
   x.restore()}
+/* Name der Note (Tonhöhen-Stufe 2) in der Farbe ihres Knopfs mit hellem Rand: über dem Kopf, wenn der Hals nach unten zeigt, sonst unter dem Kopf; Zählzeiten, Kopf und Hals bleiben frei */
+function noteName(x,px,py,dir,k,alpha,yn){
+  const A=L.A,hoch=dir==='ab',hm=x.canvas.height/(window.devicePixelRatio||1);
+  /* außerhalb des Zielkreises (Radius 1,55 A, mit Haken-Ring bis 1,8 A); Hals nach oben (tiefe Noten): unter dem Kopf, wo dort kein Platz mehr ist in einer festen Reihe über dem System, wo kein Hals hinreicht */
+  const y=hoch?Math.max(yn+A*1.6,py-A*2.8):py+A*2.7<=hm-A*.7?py+A*2.7:L.y(8)-A*1.5;
+  x.save();x.globalAlpha=alpha;x.font=`800 ${Math.round(A*1.35)}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+  x.lineWidth=A*.5;x.strokeStyle='rgba(255,255,255,.95)';x.strokeText(k.name,px,y);x.fillStyle=k.schrift==='#fff'?k.farbe:'#8a6a00';x.fillText(k.name,px,y);x.restore()}
 function pause(x,px,achtel){
   const A=L.A,cy=L.cy;x.save();x.fillStyle=INK;x.globalAlpha=.85;
   if(achtel===8)x.fillRect(px-A*.7,L.y(6),A*1.4,A*.5);
@@ -369,7 +396,7 @@ function pause(x,px,achtel){
 function zeichne(g){
   const c=cv(),{w,h,d}=groesse(),x=c.getContext('2d');
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
-  if(!S){L={A:14,cy:h*.62,y:s=>h*.62+28-s*7};staffLinien(x,w,h,einst.instrument!=='floete');return}
+  if(!S){L={A:14,cy:h*.62,y:s=>h*.62+28-s*7};staffLinien(x,w,h,!melodisch(einst.instrument));return}
   L=lage(w,h);const{A,cy,xk,pps,clip,perk,y}=L;
   const R=S.R,alle=R.noten,z=S.runde.zustand;
   const ticksAlle=R.vorTicks.concat(R.ticks);
@@ -397,7 +424,7 @@ function zeichne(g){
   x.strokeStyle=INK;x.lineWidth=A*.14;
   for(const t of R.taktlinien){const bx=px(t);if(bx<clip-5||bx>w+5)continue;x.beginPath();x.moveTo(bx,oben);x.lineTo(bx,unten);x.stroke()}
   // Zählzeiten über dem Takt
-  const yn=Math.max(A*1.0,oben-A*3.6);let aktuell=null;
+  const yn=Math.max(A*1.0,oben-A*(S.th&&S.th.namenNoten?4.7:3.6));let aktuell=null;   // mit Namen über den Noten rücken die Zählzeiten höher
   for(const k of ticksAlle)if(k.t<=g+.001)aktuell=k;
   for(const k of ticksAlle){const bx=px(k.t);if(bx<clip-10||bx>w+10)continue;const jetzt=k===aktuell;
     x.fillStyle=jetzt?'#d9731a':'rgba(43,33,24,.62)';x.font=`${jetzt||k.zahl===1?'800':'600'} ${Math.round(A*(jetzt?1.45:k.zahl===1?1.25:1.0))}px system-ui,sans-serif`;
@@ -423,7 +450,7 @@ function zeichne(g){
       if(S.ab[i].art==='spritzen'){if(!ruhig())opt.scale=(opt.scale||1)*(1+ab*.7);note(x,nx,py,form,dir,opt)}
       else if(ruhig())note(x,nx,py,form,dir,opt);
       else{x.save();x.translate(nx,py+ab*ab*A*10);x.rotate(ab*1.1);note(x,0,0,form,dir,opt);x.restore()}}
-    else note(x,nx,py,form,dir,opt)}
+    else{note(x,nx,py,form,dir,opt);if(S.th&&S.th.namenNoten&&!perk)noteName(x,nx,py,dir,S.th.knoepfe[n.knopf],alpha,yn)}}
   x.restore();
   // Spiellinie und Zielkreis (Tamburin: je Knopf einer, in dessen Farbe); die Flöte hat einen Kreis auf der Höhe der stehenden oder nächsten Note
   let ziel=alle.findIndex((n,i)=>stehtI(i));if(ziel<0)ziel=alle.findIndex((n,i)=>!z[i].fertig);let zy=cy;
@@ -452,9 +479,9 @@ function zeichne(g){
     S.hinweis=S.hinweis==='halten …'?S.hinweis:hinweisFuer(g);
     x.font=`700 ${Math.round(A*1.5)}px system-ui,sans-serif`;x.fillStyle='#7a2e1d';x.fillText(S.hinweis,w*.62,h*.93)}
   // Wörter und Funken
-  const jetztMs=performance.now();
+  const jetztMs=performance.now(),wy=S.inst==='tamburin'?cy+knopfLage(2,0).dy*A:zy;   // das Wort sitzt über dem Kreis, beim Tamburin über dem oberen
   S.worte=S.worte.filter(k=>jetztMs-k.t<600);
-  for(const k of S.worte){const a=(jetztMs-k.t)/600,up=ruhig()?0:a*A*.5;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*1.05)}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(A*1.2,zy-rr-A*.45-up-(k.hoch?A*1.2:0)))}   // klein, gleich über dem Zielkreis, nicht über den kommenden Noten
+  for(const k of S.worte){const a=(jetztMs-k.t)/600,up=ruhig()?0:a*A*.5;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*1.05)}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(A*1.2,wy-rr-A*.85-up-(k.hoch?A*1.2:0)))}   // klein, gleich über dem Zielkreis, nicht über den kommenden Noten
   x.globalAlpha=1;
   infoZeigen();
   x.globalAlpha=1;
@@ -470,7 +497,7 @@ function balkenZeichnen(x,g,px,H){
   for(const b of S.B){
     const n=alle[b.i],s=z[b.i],st=H.stehtI(b.i);
     if(H.abI(b.i)>=0||(s.druck!=null&&!st))continue;
-    const yy=H.noteY(n),farbe=BALKEN_FARBEN[b.knopf]||BALKEN_FARBEN[0],verp=s.fertig&&s.druck==null;
+    const yy=H.noteY(n),farbe=balkenFarbe(b.knopf),verp=s.fertig&&s.druck==null;
     let x0,x1,alpha;
     if(st){x0=xk-r;x1=xk+(Math.max(0,b.t-g)+balkenRest(b.laenge,b.t,g))*pps+r;alpha=balkenDeckkraft(g-Math.max(s.druck,n.t),b.kurz?BALKEN_MIN:HALTEN_ANTEIL*n.d)}
     else{x0=px(b.t)-r;x1=px(b.t+b.laenge)+r;alpha=BALKEN_ANFANG*(verp?.6:1)}
@@ -499,7 +526,8 @@ function taste(ev,an){
   if(!S||(S.phase!=='einzaehlen'&&S.phase!=='lauf'))return;
   const viele=INSTRUMENTE[S.inst].knoepfe.length>1;
   let k=-1;
-  if(viele){if(ev.code==='KeyF')k=0;else if(ev.code==='KeyJ'||ev.code==='Space')k=1}
+  if(S.th){k=S.th.knoepfe.findIndex((b,i)=>ev.code===b.taste||ev.code==='Digit'+(i+1)||ev.code==='Numpad'+(i+1))}
+  else if(viele){if(ev.code==='KeyF')k=0;else if(ev.code==='KeyJ'||ev.code==='Space')k=1}
   else if(ev.code==='Space'||ev.code==='KeyF'||ev.code==='KeyJ')k=0;
   if(k<0)return;
   ev.preventDefault();if(ev.repeat)return;
@@ -516,6 +544,9 @@ function tempoFuer(instrument,stueck){
   const e=ZEITEN&&ZEITEN[stueck.datei];if(!e||!stueck.katalog)return null;
   const empf=startTempo(e,stueck.katalog,instrument,stueck.kreuze),wahl=(speicherLesen().tempoWahl||{})[instrument];
   return{tempo:wahl&&TEMPI[wahl]?wahl:empf,empf,wahl:wahl&&TEMPI[wahl]?wahl:null}}
+/* Stufe (Tonhöhen) je Instrument */
+function stufeFuer(instrument){return hatTonhoehen(instrument)?stufeWahl((speicherLesen().schwerWahl||{})[instrument]):1}
+function stufeMerken(instrument,n){const j=speicherLesen();(j.schwerWahl=j.schwerWahl||{})[instrument]=stufeWahl(n);speicherSchreiben(j)}
 function tempoMerken(instrument,tempo){const j=speicherLesen();(j.tempoWahl=j.tempoWahl||{})[instrument]=tempo;speicherSchreiben(j)}
 function versatzText(){
   const sp=speicherLesen(),c=opt.kontext?opt.kontext():ktxEigen;
@@ -530,8 +561,8 @@ function zerstoeren(){
 document.addEventListener('keydown',tasteAn);document.addEventListener('keyup',tasteAus);
 document.addEventListener('visibilitychange',sichtbar);window.addEventListener('resize',groesser);
 $('stopp').addEventListener('click',abbrechen);
-const api={laden,starten,abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!S,gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
-window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst)},api:T};
+const api={laden,starten,abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!S,gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,stufeFuer,stufeMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
+window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},get schwer(){return S?S.schwer:null},get th(){return S?S.th:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst)},api:T};
 knoepfeBauen();zeichne(0);
 return api}
 

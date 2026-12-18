@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-/* Fotos vom Notenspiel (zum Ansehen, kein Test): node tools/fotos-notenspiel.js <Ordner für die Bilder> [Port, Standard 8010]
-   Tamburin, „Selbst spielen“, bis die Ansage zum schnelleren Durchgang in der Leiste steht, dann mit einem Treffer zur selben Zeit; groß, 844×390, 568×320 und in der Werkstatt.
+/* Fotos vom Notenspiel (zum Ansehen, kein Test): node tools/fotos-notenspiel.js <Ordner für die Bilder> [Port, Standard 8010] [ansage]
+   Ohne dritte Angabe: Flöte Stufe 1 bis 4 mit gehaltener Note, Stufe 2 beim Marsch (drei Knöpfe) und beim Trepak (fünf Knöpfe), Stufe 2 bei 844×390 und 568×320,
+   das Ergebnis mit dem Angebot der nächsten Stufe, die Harfe, das Tamburin mit dem Treffer-Wort über dem oberen Kreis und die Werkstatt mit der Stufenwahl.
+   Mit „ansage“: das Tamburin im Kreis, bis die Ansage zum schnelleren Durchgang in der Leiste steht (früherer Stand der Fotos).
    Der Server (python3 -m http.server <Port>) muss im Ordner des Projekts laufen. */
 const { chromium } = require('@playwright/test');
 const path = require('node:path');
@@ -8,52 +10,124 @@ const fs = require('node:fs');
 const { ANFANG, klickSchutzVorbei, mitStand, stand } = require('../tests/e2e/hilfen/basis');
 const { spieleRunde } = require('../tests/e2e/hilfen/notenspiel');
 
-const [ziel, port = '8010'] = process.argv.slice(2);
-if (!ziel) { console.error('Aufruf: node tools/fotos-notenspiel.js <Ordner> [Port]'); process.exit(1); }
+const [ziel, port = '8010', modus = 'toene'] = process.argv.slice(2);
+if (!ziel) { console.error('Aufruf: node tools/fotos-notenspiel.js <Ordner> [Port] [ansage]'); process.exit(1); }
 fs.mkdirSync(ziel, { recursive: true });
 const BASIS = `http://127.0.0.1:${port}`;
 const GEFUNDEN = {};
-for (const i of ['floete', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
-for (const m of ['marsch', 'walzer', 'zuckerfee']) { GEFUNDEN['gehoert:' + m] = true; GEFUNDEN['kennt:' + m] = true; }
+for (const i of ['floete', 'harfe', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
+for (const m of ['marsch', 'walzer', 'zuckerfee', 'trepak', 'rohrfloeten', 'chinesisch']) { GEFUNDEN['gehoert:' + m] = true; GEFUNDEN['kennt:' + m] = true; }
 
-/* Die Runde läuft mit, bis die Ansage zum schnelleren Durchgang in der Leiste steht; dann ein Trefferwort dazu und das Foto */
-async function augenblick(page, datei) {
-  const spiel = spieleRunde(page, { art: 'zeiger', grenze: 90000 });
-  await page.waitForFunction(() => { const i = document.querySelector('.ns-info'); return i && i.classList.contains('ansage') && /schneller/.test(i.textContent); }, null, { timeout: 80000 });
-  await page.evaluate(() => { const S = window.__takt.runde; S.worte.push({ text: 'Genau!', t: performance.now() - 120, farbe: '#a8420a' }); });
-  await page.waitForTimeout(60);
+async function oeffnen(browser, w, h, { ins, mel, schwer = 1 }) {
+  const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: w, height: h } });
+  const page = await ctx.newPage();
+  await page.goto('/index.html');
+  const pos = await page.evaluate(() => Object.values(RAEUME.markt.eingaenge)[0]);
+  await mitStand(page, stand({ raum: 'markt', pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ...GEFUNDEN } }));
+  await page.evaluate((s) => {
+    localStorage.setItem('nuss-werkstatt-takt', JSON.stringify({ erklaert: true, erklaertToene: true, schwerWahl: { floete: s } }));
+    const j = JSON.parse(localStorage.getItem('nuss-v2')); j.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(j));
+  }, schwer);
+  await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+  await page.locator('#nbbtn').click();
+  const knopf = page.locator(`.ov2.notizbuch [data-tipp="${ins}"][data-mel="${mel}"]`);
+  for (let i = 0; i < 25 && !(await knopf.count()); i++) await page.locator('#nbvor').click();
+  await knopf.click();
+  return { ctx, page };
+}
+const starte = async (page) => {
+  await page.locator('.ov2.notenspiel .nsblatt [data-a="los"]').click();
+  await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 60000 });
+};
+/* eine lange Note drücken und halten (Zeigerereignis), kurz warten, Foto, loslassen */
+async function haltenFoto(page, datei, lang = true) {
+  await page.evaluate((lang) => new Promise((res) => {
+    const T = window.__takt, ks = () => [...document.querySelectorAll('.ns-knopf')];
+    const i = T.noten.findIndex((n, k) => k >= 2 && (lang ? n.d > .25 && !n.kurz : true));
+    const n = T.noten[i], v = (T.runde.versatz || 0) / 1000;
+    const t = setInterval(() => { if (T.jetzt() >= n.t + v + .02) { clearInterval(t); ks()[n.knopf].dispatchEvent(new PointerEvent('pointerdown', { pointerId: 55, bubbles: true, button: 0 })); res(i); } }, 5);
+  }), lang);
+  await page.waitForTimeout(260);
   await page.screenshot({ path: path.join(ziel, datei) });
-  await page.evaluate(() => document.querySelector('.ns-stopp').click());
-  await spiel.catch(() => {});
+  await page.evaluate(() => document.querySelector('.ns-knopf') && [...document.querySelectorAll('.ns-knopf')].forEach((b) => b.dispatchEvent(new PointerEvent('pointerup', { pointerId: 55, bubbles: true, button: 0 }))));
+}
+const ende = async (page) => { await page.keyboard.press('Escape'); };
+
+async function ansageFotos(browser) {
+  for (const [name, w, h] of [['gross', 1000, 560], ['844x390', 844, 390], ['568x320', 568, 320]]) {
+    const { ctx, page } = await oeffnen(browser, w, h, { ins: 'tamburin', mel: 'zuckerfee' });
+    await starte(page);
+    const spiel = spieleRunde(page, { art: 'zeiger', grenze: 90000 });
+    await page.waitForFunction(() => { const i = document.querySelector('.ns-info'); return i && i.classList.contains('ansage') && /schneller/.test(i.textContent); }, null, { timeout: 80000 });
+    await page.evaluate(() => { window.__takt.runde.worte.push({ text: 'Genau!', t: performance.now() - 120, farbe: '#a8420a' }); });
+    await page.waitForTimeout(60);
+    await page.screenshot({ path: path.join(ziel, `ansage-${name}.png`) });
+    await page.evaluate(() => document.querySelector('.ns-stopp').click());
+    await spiel.catch(() => {});
+    await ctx.close();
+  }
+}
+
+async function toeneFotos(browser) {
+  // Flöte, Stufen 1 bis 4 beim Marsch (drei Knöpfe), je mit einer gehaltenen Note
+  for (const s of [1, 2, 3, 4]) {
+    const { ctx, page } = await oeffnen(browser, 1000, 560, { ins: 'floete', mel: 'marsch', schwer: s });
+    await starte(page); await haltenFoto(page, `floete-stufe${s}-marsch.png`); await ende(page); await ctx.close();
+  }
+  // Stufe 2 bis 4 beim Trepak (fünf Knöpfe)
+  for (const s of [2, 3, 4]) {
+    const { ctx, page } = await oeffnen(browser, 1000, 560, { ins: 'floete', mel: 'trepak', schwer: s });
+    await starte(page); await haltenFoto(page, `floete-stufe${s}-trepak.png`); await ende(page); await ctx.close();
+  }
+  // tiefe Noten mit Hals nach oben (Rohrflöten) und Chinesisch (zwei b)
+  for (const m of ['rohrfloeten', 'chinesisch']) {
+    const { ctx, page } = await oeffnen(browser, 1000, 560, { ins: 'floete', mel: m, schwer: 2 });
+    await starte(page); await haltenFoto(page, `floete-stufe2-${m}.png`); await ende(page); await ctx.close();
+  }
+  // Telefon quer
+  for (const [w, h] of [[844, 390], [568, 320]]) {
+    const { ctx, page } = await oeffnen(browser, w, h, { ins: 'floete', mel: 'trepak', schwer: 2 });
+    await starte(page); await haltenFoto(page, `floete-stufe2-trepak-${w}x${h}.png`); await ende(page); await ctx.close();
+  }
+  // Ergebnis mit dem Angebot der nächsten Stufe
+  {
+    const { ctx, page } = await oeffnen(browser, 1000, 560, { ins: 'floete', mel: 'marsch', schwer: 1 });
+    await starte(page); await spieleRunde(page, { art: 'zeiger' });
+    await page.locator('.nsblatt .nsstufe').waitFor(); await page.waitForTimeout(150);
+    await page.screenshot({ path: path.join(ziel, 'ergebnis-angebot-stufe.png') }); await ctx.close();
+  }
+  // Harfe
+  {
+    const { ctx, page } = await oeffnen(browser, 1000, 560, { ins: 'harfe', mel: 'marsch' });
+    await starte(page); await haltenFoto(page, 'harfe-marsch.png'); await ende(page); await ctx.close();
+  }
+  // Tamburin: das Treffer-Wort über dem oberen Kreis
+  for (const [w, h] of [[1000, 560], [568, 320]]) {
+    const { ctx, page } = await oeffnen(browser, w, h, { ins: 'tamburin', mel: 'zuckerfee' });
+    await starte(page);
+    const spiel = spieleRunde(page, { art: 'zeiger', grenze: 25000 });
+    await page.waitForFunction(() => window.__takt.runde && window.__takt.runde.runde.zustand.some((s) => s.fertig && s.druck != null), null, { timeout: 20000 });
+    await page.evaluate(() => { window.__takt.runde.worte.push({ text: 'Genau!', t: performance.now() - 120, farbe: '#a8420a' }); });
+    await page.waitForTimeout(40);
+    await page.screenshot({ path: path.join(ziel, `tamburin-wort-${w}x${h}.png`) });
+    await page.evaluate(() => document.querySelector('.ns-stopp').click()); await spiel.catch(() => {}); await ctx.close();
+  }
+  // Werkstatt mit der Stufenwahl
+  {
+    const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: 1000, height: 600 } });
+    const page = await ctx.newPage();
+    await page.goto('/werkstatt/takt/index.html');
+    await page.locator('#w-schwer .chip', { hasText: 'Töne mit Namen' }).click();
+    await page.screenshot({ path: path.join(ziel, 'werkstatt-stufenwahl.png') });
+    await page.locator('#w-stufe .chip', { hasText: 'Selbst' }).click();
+    await page.locator('#start').click();
+    await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 60000 });
+    await haltenFoto(page, 'werkstatt-stufe2.png'); await ctx.close();
+  }
 }
 
 (async () => {
   const browser = await chromium.launch();
-  for (const [name, w, h] of [['gross', 1000, 560], ['844x390', 844, 390], ['568x320', 568, 320]]) {
-    const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: w, height: h } });
-    const page = await ctx.newPage();
-    await page.goto('/index.html');
-    const pos = await page.evaluate(() => Object.values(RAEUME.markt.eingaenge)[0]);
-    await mitStand(page, stand({ raum: 'markt', pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ...GEFUNDEN } }));
-    await page.evaluate(() => { localStorage.removeItem('nuss-werkstatt-takt'); const s = JSON.parse(localStorage.getItem('nuss-v2')); s.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(s)); });
-    await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
-    await page.locator('#nbbtn').click();
-    const knopf = page.locator('.ov2.notizbuch [data-tipp="tamburin"][data-mel="zuckerfee"]');
-    for (let i = 0; i < 25 && !(await knopf.count()); i++) await page.locator('#nbvor').click();
-    await knopf.click();
-    await page.locator('.ov2.notenspiel .nsblatt [data-a="los"]').click();
-    await page.waitForFunction(() => window.__takt.stufe === 'selbst');
-    await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
-    await augenblick(page, `ansage-${name}.png`);
-    await ctx.close();
-  }
-  const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: 1000, height: 600 } });
-  const page = await ctx.newPage();
-  await page.goto('/werkstatt/takt/index.html');
-  await page.locator('#w-inst .chip', { hasText: 'Tamburin' }).click();
-  await page.locator('#w-stufe .chip', { hasText: 'Selbst' }).click();
-  await page.locator('#start').click();
-  await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
-  await augenblick(page, 'ansage-werkstatt.png');
+  if (modus === 'ansage') await ansageFotos(browser); else await toeneFotos(browser);
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });

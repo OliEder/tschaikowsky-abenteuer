@@ -3,10 +3,10 @@
    steckt im Kern ansicht/notenspiel/kern.js, die reinen Rechenfunktionen in ansicht/notenspiel/rein.js; das Spiel im Spiel benutzt dieselben beiden Dateien.
    Alle Zeiten der Noten sind Spielzeit in Sekunden (siehe rein.js). Es wird kein HTML aus Daten gebaut: Knoten entstehen mit createElement. */
 (function(){
-const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,ergebnisSatz,herausforderung,bestAktualisieren,bestKey}=Takt;
+const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage}=Takt;
 const $=id=>document.getElementById(id);
 const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(const[a,v]of Object.entries(attr||{}))a==='text'?k.textContent=v:k.setAttribute(a,v);k.append(...kinder);return k};
-const einst={stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier',balken:true,klick:true,halten:false,mitzaehlen:true};
+const einst={schwer:1,stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier',balken:true,klick:true,halten:false,mitzaehlen:true};
 let kern=null;
 
 function menueAn(an){$('menue').hidden=!an;$('ergebnis').hidden=true}
@@ -28,12 +28,12 @@ function zeigeErgebnis(erg,k){
     t.push(knoten('h2',{text:'Probe geschafft'}),knoten('p',{text:'Das war die Proberunde, sie wird nicht gewertet. Jetzt geht es richtig los.'}))}
   else{
     const sp=speicherLesen();
-    const neu=bestAktualisieren(sp,bestKey(k.instr,k.tempo),erg.wert);speicherSchreiben(sp);
+    const neu=bestAktualisieren(sp,bestKey(k.instr,k.tempo,k.schwer),erg.wert);speicherSchreiben(sp);
     t.push(knoten('h2',{text:erg.geschafft?'Geschafft! Der Saal klatscht.':erg.getroffen===0?'Noch einmal? Der Saal wartet.':'Das war schon ein schöner Applaus.'}),
       knoten('p',{class:'satz',text:ergebnisSatz(erg.getroffen,erg.gesamt,erg.serie)}),
       balken(erg.durchschnitt,k.o.schwelle,'ergebnisbalken'),
-      knoten('p',{class:'best',text:`Bestwert (${INSTRUMENTE[k.instr].name}, ${TEMPI[k.tempo].name}): ${neu.best}`+(neu.neu?'. Neuer Bestwert!':'')}));
-    if(erg.geschafft)t.push(knoten('p',{class:'herausf',text:herausforderung(k.stufe,k.tempo)}));
+      knoten('p',{class:'best',text:`Bestwert (${INSTRUMENTE[k.instr].name}, ${TEMPI[k.tempo].name}${k.schwer>1?', Stufe '+k.schwer+' '+STUFEN[k.schwer-1].name:''}): ${neu.best}`+(neu.neu?'. Neuer Bestwert!':'')}));
+    if(erg.geschafft)t.push(knoten('p',{class:'herausf',text:(hatTonhoehen(k.instr)&&naechsteStufe(k.schwer))?stufeFrage(k.schwer):herausforderung(k.stufe,k.tempo)}));
     t.push(knoten('p',{class:'notiz',text:'Mit deinen Noten im Notizbuch kannst du jederzeit üben.'}))}
   const noch=knoten('button',{type:'button',class:'knopf haupt',id:'nochmal',text:k.probe?'Jetzt richtig spielen':'Noch einmal'}),
     anders=knoten('button',{type:'button',class:'knopf',text:'Anders wählen'});
@@ -66,11 +66,22 @@ function empfehlungAnwenden(){
   einst.tempo=r.tempo;      // eine eigene Wahl für dieses Instrument gilt, sonst die Empfehlung
   const box=$('w-tempo');TEMPO_FOLGE.forEach((k,i)=>{if(box.children[i])box.children[i].setAttribute('aria-pressed',String(k===einst.tempo))})
   if(hilfe)hilfe.textContent=`Empfohlen für ${INSTRUMENTE[einst.instrument].name}: ${TEMPI[r.empf].name}`+(r.wahl?` (du hast ${TEMPI[r.wahl].name} gewählt)`:'')}
+/* Stufen der Flöte mit Tonhöhen: die Wahl erscheint nur bei Instrumenten, die welche haben, und wird je Instrument gemerkt */
+function stufenAuswahl(){
+  const zeile=$('zeile-schwer'),an=hatTonhoehen(einst.instrument);zeile.hidden=!an;
+  if(!an){einst.schwer=1;return}
+  einst.schwer=kern.stufeFuer(einst.instrument);
+  const box=$('w-schwer');box.replaceChildren();
+  for(const s of STUFEN){
+    const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.schwer===s.nr)},`${s.nr} ${s.name}`);
+    b.addEventListener('click',()=>{einst.schwer=s.nr;kern.stufeMerken(einst.instrument,s.nr);for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));$('schwer-hilfe').textContent=s.hilfe});
+    box.append(b)}
+  $('schwer-hilfe').textContent=STUFEN[einst.schwer-1].hilfe}
 function auswahl(ziel,eintraege,feld,beschr){
   const box=$(ziel);box.replaceChildren();
   for(const[k,v]of eintraege){
     const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst[feld]===k)},v);
-    b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument'){$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe;kern.knoepfeBauen(k);empfehlungAnwenden()}
+    b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument'){$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe;kern.knoepfeBauen(k);stufenAuswahl();empfehlungAnwenden()}
       if(feld==='tempo'){kern.tempoMerken(einst.instrument,k);empfehlungAnwenden()}});
     box.append(b)}}
 function aufbauen(){
@@ -85,7 +96,7 @@ function aufbauen(){
      b.addEventListener('click',()=>{einst[feld]=!einst[feld];b.setAttribute('aria-pressed',String(einst[feld]));if(speichern){const j=speicherLesen();j[feld]=einst[feld];speicherSchreiben(j)}});box.append(b)};
    chip('Mitzählen','mitzaehlen',true,true);chip('Klick auf die Zählzeiten','klick',true,true);chip('Tempo halten','halten',false,false)}
   auswahl('w-inst',Object.entries(INSTRUMENTE).map(([k,v])=>[k,v.name]),'instrument');
-  $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;
+  $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;stufenAuswahl();
   const st=$('e-stueck');for(const[k,v]of Object.entries(STUECKE))st.append(knoten('option',{value:k,text:v.name}));
   st.addEventListener('change',()=>{einst.stueck=st.value;empfehlungAnwenden()});
   for(const[id,fmt]of[['e-fenster',v=>'± '+String(v).replace('.',',')+' s'],['e-schwelle',v=>v],['e-schritt',v=>'+'+String(v).replace('.',',')]]){

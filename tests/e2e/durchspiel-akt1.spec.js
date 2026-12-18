@@ -36,7 +36,7 @@ async function spieleAus(page, D, o, gewaehlt) {
     if (await page.locator('#p .pult').count()) { await amPultSpielen(page, D, o.id); continue; }
     if (await page.locator('.ov2.reihe').count()) { await ordneKarten(page, o); if (D.log) D.log.push('geordnet:' + o.id); continue; }
     if (await page.locator('.ov2.spielwahl').count()) { if (D.log) D.log.push('spielwahl'); await page.locator('.ov2.spielwahl [data-a="nein"]').click(); continue; } // A23: Klavier selbst spielen (freiwillig)
-    if (await page.locator('.ov2.spielen').count()) { await page.locator('.ov2.spielen [data-a="zu"]').click(); continue; }
+    if (await page.locator('.ov2.notenspiel').count()) { await page.locator('.ov2.notenspiel [data-a="zu"]').first().click(); continue; }
     if (await page.locator('.ov2.aktende').count()) { if (D.log) D.log.push('aktende'); await page.locator('.ov2.aktende #aeweiter').click(); continue; }
     if (await page.locator('.ov2.dirigieren').count()) { await dirigiereAus(page, D); if (D.log) D.log.push('dirigiert'); continue; } // A24b
     if (await page.locator('.ov2.zuordnen').count()) { await ordneZuAus(page, D); if (D.log) D.log.push('zugeordnet'); continue; } // A24d

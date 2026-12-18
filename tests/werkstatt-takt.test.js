@@ -316,3 +316,93 @@ test('startTempo je Instrument und Stück: Triangel im Originaltempo, Flöte und
   assert.equal(s(MARSCH,KM,'triangel'),'marsch');assert.equal(s(MARSCH,KM,'floete'),'schnecke');assert.equal(s(MARSCH,KM,'tamburin'),'schnecke');
   assert.equal(s(WALZER,KW,'triangel'),'marsch');assert.equal(s(WALZER,KW,'floete'),'schnecke');assert.equal(s(WALZER,KW,'tamburin'),'schnecke');
 });
+
+/* ---------- Töne mit Tonhöhen (Stufen der Flöte) ---------- */
+const MELODIEN=Object.keys(KATALOG.melodien);
+const anfangVon=id=>{const k=Object.keys(ZEITEN).find(k=>k.startsWith(id+'/')&&ZEITEN[k].melodie&&ZEITEN[k].melodie.length);return k?Math.round(ZEITEN[k].melodie[0].zz*2):0};
+const verschiedene=(noten,v,b)=>new Set(noten.slice(v,b+1).map(([t])=>T.tonMidi(t))).size;
+const lagen=(noten,anfang)=>{let p=anfang;return noten.map(([,a])=>{const x=p;p+=a;return{von:x,bis:p}})};
+test('Flöte und Melodieinstrumente: nur die Tabelle der Instrumente sagt, wer Tonhöhen-Stufen hat; Melodieinstrumente richten sich nach der Flöte',()=>{
+  assert.equal(T.INSTRUMENTE.floete.tonhoehen,true);
+  for(const i of['harfe','klavier','glockenspiel','celesta','kontrabass']){assert.equal(T.grundInstrument(i),'floete',i);assert.ok(!T.INSTRUMENTE[i].tonhoehen,i)}
+  assert.equal(T.hatTonhoehen('floete'),true);assert.equal(T.hatTonhoehen('harfe'),false);assert.equal(T.hatTonhoehen('tamburin'),false);
+  assert.equal(T.melodisch('harfe'),true);assert.equal(T.melodisch('triangel'),false);assert.equal(T.melodisch('drehorgel'),false);
+});
+test('ausschnittFuenf: für alle Melodien höchstens fünf Tonhöhen, an Taktgrenzen, zusammenhängend und von keinem längeren übertroffen',()=>{
+  for(const id of MELODIEN){
+    const m=KATALOG.melodien[id],anf=anfangVon(id),a=T.ausschnittFuenf(m.noten,m.takt,anf),{achtel:barE}=T.taktAchtel(m.takt),L=lagen(m.noten,anf);
+    assert.ok(a.von<=a.bis&&a.von>=0&&a.bis<m.noten.length,id);
+    assert.ok(verschiedene(m.noten,a.von,a.bis)<=5,id+': höchstens fünf Tonhöhen');
+    assert.deepEqual(a.toene.length,verschiedene(m.noten,a.von,a.bis),id);
+    assert.equal(a.gesamt,verschiedene(m.noten,0,m.noten.length-1),id);
+    if(a.gesamt<=5){assert.equal(a.von,0);assert.equal(a.bis,m.noten.length-1);continue}   // die ganze Melodie
+    assert.equal(L[a.von].von%barE,0,id+': beginnt am Taktanfang');
+    const ende=a.bis===m.noten.length-1||L[a.bis].bis%barE===0;
+    const laenge=L[a.bis].bis-L[a.von].von;
+    /* kein Abschnitt von Taktanfang bis Taktende mit höchstens fünf Tönen ist länger */
+    let bester=0;
+    for(let i=0;i<m.noten.length;i++){if(L[i].von%barE)continue;for(let j=i;j<m.noten.length;j++){if(verschiedene(m.noten,i,j)>5)break;if(j===m.noten.length-1||L[j].bis%barE===0)bester=Math.max(bester,L[j].bis-L[i].von)}}
+    if(bester>=2*barE){assert.ok(ende,id+': endet am Taktende');assert.equal(laenge,bester,id+': der längste')}else assert.ok(laenge>=bester,id+': ohne Zweitaktabschnitt der längste ab einem Taktanfang');
+  }
+});
+test('ausschnittFuenf: Zahlen (Marsch 3 Töne ganz, Rohrflöten 10 Töne gekürzt)',()=>{
+  const K=KATALOG.melodien,a=T.ausschnittFuenf(K.marsch.noten,K.marsch.takt,0);assert.equal(a.gesamt,3);assert.equal(a.bis-a.von+1,K.marsch.noten.length);
+  const r=T.ausschnittFuenf(K.rohrfloeten.noten,K.rohrfloeten.takt,0);assert.equal(r.gesamt,10);assert.ok(r.toene.length<=5);assert.ok(r.bis-r.von+1<K.rohrfloeten.noten.length);
+  assert.deepEqual(T.ausschnittFuenf([['c5',4],['d5',4],['e5',4],['f5',4],['g5',4],['a5',4],['h5',4]].map(([t,a])=>[t==='h5'?'b5':t,a]),'4/4',0,3).toene.length<=3,true);
+});
+test('tonName: deutsche Notennamen (c d e f g a h, cis, es, b)',()=>{
+  const n={'c5':'c','d5':'d','e4':'e','f5':'f','g5':'g','a4':'a','b4':'h','f#5':'fis','c#5':'cis','bb4':'b','eb5':'es','ab4':'as','db5':'des','g#4':'gis','a#4':'ais'};
+  for(const[ton,name]of Object.entries(n))assert.equal(T.tonName(ton),name,ton);
+});
+test('tonKnoepfe: von tief nach hoch, eine Farbe und Taste je Knopf, die Oktave nur bei gleichem Namen',()=>{
+  const K=T.tonKnoepfe(['g5','d5','f#5','e5','d5']);
+  assert.deepEqual(K.map(k=>k.name),['d','e','fis','g']);assert.deepEqual(K.map(k=>k.ton),['d5','e5','f#5','g5']);
+  assert.equal(new Set(K.map(k=>k.farbe)).size,K.length);assert.equal(new Set(K.map(k=>k.taste)).size,K.length);
+  const D=T.tonKnoepfe(['d4','e4','d5','f#4']);assert.deepEqual(D.map(k=>k.name),['d','e','fis','d′']);assert.deepEqual(D.map(k=>k.ton),['d4','e4','f#4','d5']);
+  assert.equal(T.tonKnoepfe(['c5','d5','e5','f5','g5']).length,5);assert.throws(()=>T.tonKnoepfe(['c5','d5','e5','f5','g5','a5']));
+  const t=n=>T.tonKnoepfe(['c5','d5','e5','f5','g5'].slice(0,n)).map(k=>k.taste);
+  assert.deepEqual(t(5),['KeyD','KeyF','KeyG','KeyH','KeyJ']);assert.deepEqual(t(3),['KeyF','KeyG','KeyH']);assert.deepEqual(t(1),['KeyG']);
+  assert.deepEqual(T.tonKnoepfe(['c5','d5','e5']).map(k=>k.kappe),['F','G','H']);
+});
+test('Stufen: was angezeigt wird',()=>{
+  assert.deepEqual(T.stufeAnzeige(1),{toene:false,namenNoten:false,farbigeBalken:false,namenKnoepfe:false});
+  assert.deepEqual(T.stufeAnzeige(2),{toene:true,namenNoten:true,farbigeBalken:true,namenKnoepfe:true});
+  assert.deepEqual(T.stufeAnzeige(3),{toene:true,namenNoten:false,farbigeBalken:true,namenKnoepfe:true});
+  assert.deepEqual(T.stufeAnzeige(4),{toene:true,namenNoten:false,farbigeBalken:false,namenKnoepfe:true});
+  assert.deepEqual(T.STUFEN.map(s=>s.name),['Rhythmus','Töne mit Namen','Töne ohne Namen','Vom Blatt']);
+  assert.equal(T.naechsteStufe(1),2);assert.equal(T.naechsteStufe(3),4);assert.equal(T.naechsteStufe(4),null);
+  assert.equal(T.stufeWahl(7),1);assert.equal(T.stufeWahl(undefined),1);assert.equal(T.stufeWahl(3),3);
+});
+test('Bestwert-Schlüssel mit Stufe: Stufe 1 bleibt wie bisher',()=>{
+  assert.equal(T.bestKey('floete','marsch'),'floete|marsch');assert.equal(T.bestKey('floete','marsch',1),'floete|marsch');
+  assert.equal(T.bestKey('floete','marsch',3),'floete|marsch|s3');
+});
+test('Wertung mit Tonhöhen: der richtige Knopf zählt voll, ein anderer zur richtigen Zeit 40 Prozent, Serie wird zurückgesetzt, Wort sagt zu hoch oder zu tief',()=>{
+  const noten=[{t:1,d:.5,kurz:false,knopf:1},{t:2,d:.5,kurz:false,knopf:0},{t:3,d:.5,kurz:false,knopf:2}];
+  const R=T.neueRunde(noten,{tonhoehe:true});
+  let r=R.druck(1,1,'a');assert.equal(r.i,0);assert.ok(!r.falsch);const e1=R.los('a',1.5).ereignis;assert.equal(e1.punkte,100);assert.equal(e1.falsch,undefined);
+  r=R.druck(1,2,'b');assert.equal(r.i,1,'ein falscher Knopf zur richtigen Zeit zählt als Treffer dieser Note');assert.equal(r.falsch,'hoch');
+  const e2=R.los('b',2.5).ereignis;assert.equal(e2.punkte,40);assert.equal(e2.serie,0,'die Serie beginnt von vorn');assert.equal(e2.falsch,'hoch');
+  r=R.druck(0,3,'c');assert.equal(r.falsch,'tief');assert.equal(R.los('c',3.5).ereignis.punkte,40);
+  const erg=R.ergebnis();assert.equal(erg.gesamt,3);assert.equal(erg.getroffen,1);
+  assert.equal(T.tonhoehenWort('hoch'),'Zu hoch');assert.equal(T.tonhoehenWort('tief'),'Zu tief');
+  /* ohne Tonhöhen-Modus bleibt ein anderer Knopf ohne Wirkung */
+  const S=T.neueRunde([{t:1,d:.5,kurz:false,knopf:1}],{});assert.equal(S.druck(0,1,'x').i,-1);
+  /* ein richtiger Knopf geht vor, auch wenn eine andere Note näher liegt */
+  const N=T.neueRunde([{t:1,d:.5,kurz:false,knopf:0},{t:1.2,d:.5,kurz:false,knopf:1}],{tonhoehe:true});assert.equal(N.druck(1,1.05,'y').i,1);
+  /* zu spät und ohne Druck: verpasst wie sonst */
+  const V=T.neueRunde([{t:1,d:.5,kurz:false,knopf:1}],{tonhoehe:true});assert.equal(V.zeit(5)[0].verpasst,true);
+});
+test('rundenNoten mit Tonhöhen: jede Note kennt ihren Knopf (Index der Tonhöhe von tief nach hoch)',()=>{
+  const kat={takt:KM.takt,noten:KM.noten};const K=T.tonKnoepfe(KM.noten.map(n=>n[0]));
+  const R=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate:1,katalog:kat,kreuze:2,knoepfe:K});
+  R.noten.forEach((n,i)=>assert.equal(K[n.knopf].ton,KM.noten[i][0]));
+  assert.ok(new Set(R.noten.map(n=>n.knopf)).size>1);
+});
+test('Ausschnitt mit Aufnahme: die Zeitmarken der Noten passen zum Ausschnitt (erste Note bei 0)',()=>{
+  const m=KATALOG.melodien.rohrfloeten,e=Object.values(ZEITEN).find((x,i)=>Object.keys(ZEITEN)[i]==='rohrfloeten/rohrfloeten-floeten-3-18.mp3');
+  const a=T.ausschnittFuenf(m.noten,m.takt,Math.round(e.melodie[0].zz*2));
+  const kat={takt:m.takt,noten:m.noten.slice(a.von,a.bis+1)},e2=Object.assign({},e,{melodie:e.melodie.slice(a.von,a.bis+1)});
+  const R=T.rundenNoten(e2,{instrument:'floete',takte:99,rate:1,katalog:kat});
+  assert.equal(R.noten.length,kat.noten.length);assert.ok(R.noten[0].t<.05);assert.equal(R.noten[0].takt,e.melodie[a.von].takt);
+});
