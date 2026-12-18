@@ -40,6 +40,9 @@ Takte zählen ab dem ersten Takt der Melodie im Katalog (Aufnahme: Takt in der A
 
 (Die Tabelle wird von `tests/werkstatt-takt.test.js` nicht als Zahlen festgeschrieben, sondern über Eigenschaften geprüft; die Zahlen oben stammen aus dem Lauf von `Takt.ausschnittFuenf` über `KATALOG.melodien` am 18.12.2026.)
 
+## Einstimmen und Kennenlernen in der Takt-Werkstatt (18.12.2026, Sitzung `ansicht-notenspiel`)
+Zwei neue Schritte vor dem Spielen, nach der Entscheidung vom 18.12.2026 (`docs/entscheidungen.md`), nur in `werkstatt/takt/` eingeschaltet (Chip „Kennenlernen und Einstimmen vorher“ im Menü, Voreinstellung an; `?ohne=1` schaltet es ab). Alles Nähere, Messzahlen, offene Fragen und die Liste für den Einbau: `docs/arbeit/ansicht.md`, Auftrag D. Die Seite hat oben ein Feld „Für Erwachsene“ (was ist neu, was prüfen) und in „Einstellungen zum Ausprobieren“: Frage nach 5/15/30/60 Sekunden, künstliche Verzögerung (0/60/120/200 ms), Plätze im Einstimmen und den Knopf „Alles vergessen“. Tests: `tests/werkstatt-takt.test.js` (reine Teile), `tests/e2e/werkstatt-takt.spec.js` (Abläufe, Messung).
+
 ## Nächster Schritt
 Der Auftraggeber spielt den Umbau auf einem echten Gerät (Telefon, Bluetooth) und sagt, ob es „rund“ läuft. Danach: vorab erzeugte langsame Fassungen der Aufnahmen (dann nur `zeitgeberArt` auf `rate>=1` durch „Puffer vorhanden“ ersetzen), längere Notenfolgen im Katalog, Tonhöhen-Stufen für die Flöte.
 

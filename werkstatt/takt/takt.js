@@ -6,7 +6,8 @@
 const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage}=Takt;
 const $=id=>document.getElementById(id);
 const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(const[a,v]of Object.entries(attr||{}))a==='text'?k.textContent=v:k.setAttribute(a,v);k.append(...kinder);return k};
-const einst={schwer:1,stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier',balken:true,klick:true,halten:false,mitzaehlen:true};
+const OHNE=/[?&]ohne=1/.test(location.search);   // ?ohne=1: ohne Kennenlernen und Einstimmen (für die Tests des Spiels der Runde)
+const einst={uebung:!OHNE,schwer:1,stufe:'mitspielen',tempo:'schnecke',instrument:'floete',stueck:'marsch-klavier',balken:true,klick:true,halten:false,mitzaehlen:true};
 let kern=null;
 
 function menueAn(an){$('menue').hidden=!an;$('ergebnis').hidden=true}
@@ -94,7 +95,10 @@ function aufbauen(){
   {const sp=speicherLesen(),box=$('w-dazu');einst.klick=sp.klick!==false;einst.mitzaehlen=sp.mitzaehlen!==false;
    const chip=(text,feld,vor,speichern)=>{const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(!!einst[feld])},text);
      b.addEventListener('click',()=>{einst[feld]=!einst[feld];b.setAttribute('aria-pressed',String(einst[feld]));if(speichern){const j=speicherLesen();j[feld]=einst[feld];speicherSchreiben(j)}});box.append(b)};
-   chip('Mitzählen','mitzaehlen',true,true);chip('Klick auf die Zählzeiten','klick',true,true);chip('Tempo halten','halten',false,false)}
+   chip('Mitzählen','mitzaehlen',true,true);chip('Klick auf die Zählzeiten','klick',true,true);chip('Tempo halten','halten',false,false);
+   const mz=box.children[0],uebChip=knoten('button',{type:'button',class:'chip',id:'w-uebung','aria-pressed':String(einst.uebung)},'Kennenlernen und Einstimmen vorher');
+   const zeige=()=>{mz.hidden=einst.uebung;mz.title='Das Mitzählen misst die Verzögerung; mit Einstimmen übernimmt das Einstimmen diese Aufgabe'};
+   uebChip.addEventListener('click',()=>{einst.uebung=!einst.uebung;uebChip.setAttribute('aria-pressed',String(einst.uebung));const j=speicherLesen();j.uebung=einst.uebung;speicherSchreiben(j);zeige()});box.prepend(uebChip);zeige()}
   auswahl('w-inst',Object.entries(INSTRUMENTE).map(([k,v])=>[k,v.name]),'instrument');
   $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;stufenAuswahl();
   const st=$('e-stueck');for(const[k,v]of Object.entries(STUECKE))st.append(knoten('option',{value:k,text:v.name}));
@@ -102,13 +106,15 @@ function aufbauen(){
   for(const[id,fmt]of[['e-fenster',v=>'± '+String(v).replace('.',',')+' s'],['e-schwelle',v=>v],['e-schritt',v=>'+'+String(v).replace('.',',')]]){
     const inp=$(id),aus=$(id+'-w'),f=()=>{aus.textContent=fmt(inp.value)};inp.addEventListener('input',f);f()}
   $('e-versatz-neu').addEventListener('click',()=>{kern.versatzLoeschen();versatzAnzeigen()});versatzAnzeigen();
+  $('e-vergessen').addEventListener('click',()=>{const j=Takt.alleVergessen(speicherLesen());speicherSchreiben(j);versatzAnzeigen();$('e-vergessen').textContent='Vergessen'});
   $('start').addEventListener('click',()=>{kern.kontext();starten(false)});
   $('probe').addEventListener('click',()=>{kern.kontext();starten(true)});
   empfehlungAnwenden();menueAn(true)}
 function los(){
   kern=Notenspiel.erzeuge({host:$('kernhost'),wegSpiel:'../../audio/spiel/',wegStueck:'../../audio/stuecke/',instrument:einst.instrument,
     beiEnde:e=>{if(e.art==='kreis')zeigeDurchgaenge(e.liste,e);else zeigeErgebnis(e.erg,e)},
-    beiAbbruch:()=>{menueAn(true);$('start').focus()},beiVersatz:versatzAnzeigen});
+    beiAbbruch:()=>{menueAn(true);$('start').focus()},beiVersatz:versatzAnzeigen,
+    einstimmen:()=>einst.uebung,verzoegerung:()=>Number($('e-verz').value)||0,frageSekunden:()=>Number($('e-frage').value)||60,drueckeMin:()=>Number($('e-plaetze').value)||0});
   kern.laden().then(aufbauen).catch(err=>{const m=$('fehler');if(m){m.hidden=false;m.textContent='Die Daten konnten nicht geladen werden.'}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',los);else los();
 })();

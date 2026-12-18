@@ -387,9 +387,13 @@ const median=l=>{const s=l.slice().sort((a,b)=>a-b),m=s.length>>1;return s.lengt
 function versatzAusTippern(tipper,soll){
   const abst=soll.length>1?median(soll.slice(1).map((t,i)=>t-soll[i])):1,fenster=Math.min(.35,abst/2),frei=tipper.slice(),d=[];
   for(const z of soll){let b=-1,bd=Infinity;frei.forEach((t,i)=>{const x=Math.abs(t-z);if(x<=fenster&&x<bd){bd=x;b=i}});if(b>=0){d.push((frei[b]-z)*1000);frei.splice(b,1)}}
-  if(d.length<TIPPER_MIN)return{versatz:null,grund:'zu wenige',n:d.length};
+  return versatzAusAbweichungen(d)}
+/* Die Regel selbst: d = Abweichungen (Druck minus Schlag) in Millisekunden, o.mindest = wie viele nötig sind (Standard 3). Dieselbe Regel für das Mitzählen und das Einstimmen. */
+function versatzAusAbweichungen(d,o){
+  const min=(o&&o.mindest)||TIPPER_MIN;
+  if(d.length<min)return{versatz:null,grund:'zu wenige',n:d.length};
   let m=median(d);const gut=d.filter(x=>Math.abs(x-m)<=AUSREISSER);
-  if(gut.length<TIPPER_MIN)return{versatz:null,grund:'zu wenige',n:gut.length};
+  if(gut.length<min)return{versatz:null,grund:'zu wenige',n:gut.length};
   m=median(gut);
   if(durchschnitt(gut.map(x=>Math.abs(x-m)))>STREUUNG_MAX)return{versatz:null,grund:'ungleichmäßig',n:gut.length};
   return{versatz:begrenzen(m),grund:'',n:gut.length}}
@@ -416,7 +420,98 @@ function empfohlenesTempo(dichte100,ziel){
 function startTempo(e,kat,inst,kreuze){
   return empfohlenesTempo(einsaetzeJeSekunde(rundenNoten(e,{instrument:inst,takte:8,rate:1,katalog:kat,kreuze})))}
 
+/* ---------- Einstimmen und Kennenlernen (rein; nur die Werkstatt schaltet beide ein, Entscheidung vom 18.12.2026 in docs/entscheidungen.md) ---------- */
+/* Einstimmen: ruhiger Schlag (Sekunden je Schlag), ein Platz dauert zwei Schläge: der Knopf blinkt auf dem ersten, das Kind drückt auf dem zweiten.
+   Ein Druck zählt von 0,3 Schlägen vor bis 0,5 Schläge nach dem Schlag (die Fenster sind weit, weil Geräte bis 250 ms spät klingen). */
+const EINSTIMM={schlag:.8,vor:.3,nach:.5,vorzaehlen:3,mindest:3};
+/* Reihenfolge der Knöpfe: von tief nach hoch je einmal (n Tonknöpfe); ein Knopf viermal; Tamburin Rassel und Schlag je zweimal; mindest: so oft wiederholen, bis es mindestens so viele Plätze sind (0: wie vorgegeben) */
+function einstimmReihe(inst,n,mindest){
+  let r;
+  if(grundInstrument(inst)==='tamburin')r=[0,0,1,1];
+  else if(!(n>1))r=[0,0,0,0];
+  else r=Array.from({length:n},(_,i)=>i);
+  const l=r.slice();while(mindest>0&&l.length<mindest)l.push(r[l.length%r.length]);
+  return l}
+function einstimmenNeu(reihe,o){return{reihe:reihe.slice(),schlag:(o&&o.schlag)||EINSTIMM.schlag,pos:0,b0:0,abw:[],verpasst:0,fertig:false}}
+/* Zeit (Sekunden ab dem Schlag 0) des Schlags, auf dem gedrückt werden soll */
+const einstimmenDruckZeit=z=>(z.b0+1)*z.schlag;
+/* Ein Druck zur Zeit t: 'frei' (außerhalb des Fensters, zählt nicht), 'ok' (richtiger Knopf, Abweichung in ms), 'falsch' (anderer Knopf: der Platz wird übersprungen, ein Takt Pause, derselbe Ton noch einmal) */
+function einstimmenDruck(z,knopf,t){
+  if(z.fertig)return{z,art:'frei'};
+  const tp=einstimmenDruckZeit(z),d=t-tp;
+  if(d<-EINSTIMM.vor*z.schlag||d>EINSTIMM.nach*z.schlag)return{z,art:'frei'};
+  if(knopf!==z.reihe[z.pos])return{z:Object.assign({},z,{b0:z.b0+4,verpasst:z.verpasst+1}),art:'falsch'};
+  const n=Object.assign({},z,{abw:z.abw.concat(runden(d*1000)),pos:z.pos+1,b0:z.b0+2});n.fertig=n.pos>=n.reihe.length;
+  return{z:n,art:'ok',abw:runden(d*1000)}}
+/* Zeit vergeht: kam im Fenster kein Druck, ist der Platz verpasst (ein Takt Pause, derselbe Ton noch einmal) */
+function einstimmenZeit(z,t){
+  if(!z.fertig&&t>einstimmenDruckZeit(z)+EINSTIMM.nach*z.schlag)return{z:Object.assign({},z,{b0:z.b0+4,verpasst:z.verpasst+1}),art:'verpasst'};
+  return{z,art:null}}
+/* Was zur Zeit t (ohne Verzögerung des Geräts) zu sehen ist: Zahl beim Vorzählen, leuchtender Knopf, blinkt (der Schlag vor dem Druck), jetzt (der Schlag zum Drücken) */
+function einstimmenAnzeige(z,t){
+  const P=z.schlag,b=Math.floor(t/P+1e-9);
+  if(b<0)return{vor:b>=-EINSTIMM.vorzaehlen?-b:0,knopf:-1,blinkt:false,jetzt:false,schlag:b};
+  if(z.fertig||t<z.b0*P)return{vor:0,knopf:-1,blinkt:false,jetzt:false,schlag:b};
+  return{vor:0,knopf:z.reihe[z.pos],blinkt:t<(z.b0+1)*P,jetzt:t>=(z.b0+1)*P,schlag:b}}
+/* Neue Verzögerung aus den Abweichungen eines Einstimmens: gleichmäßige Drücke ersetzen den alten Wert ganz (es war ein eigens ruhig gespielter Versuch), sonst bleibt er.
+   Rückgabe {wert (ms oder null), uebernommen, grund}. o.mindest: wie viele brauchbare Drücke nötig sind (Standard 3). */
+function einstimmenErgebnis(abw,alt,o){
+  const r=versatzAusAbweichungen(abw,o);
+  if(r.versatz===null)return{wert:Number.isFinite(alt)?begrenzen(alt):null,uebernommen:false,grund:r.grund};
+  return{wert:r.versatz,uebernommen:true,grund:''}}
+
+/* Kennenlernen: Reihenfolge der Töne, die abgefragt werden (Beutel: jeder Ton einmal, dann neu gemischt; der erste ist nie der letzte des vorigen Beutels). zufall: Funktion 0 bis <1 */
+function kennenBeutel(n,zufall,letzter){
+  const l=Array.from({length:n},(_,i)=>i);
+  for(let i=n-1;i>0;i--){const j=Math.floor(zufall()*(i+1));[l[i],l[j]]=[l[j],l[i]]}
+  if(n>1&&l[0]===letzter){const j=1+Math.floor(zufall()*(n-1));[l[0],l[j]]=[l[j],l[0]]}
+  return l}
+/* Wie lange das Kind einen Knopf hält: kurz bis 0,4 s, lang ab 1 s; dazwischen weder noch (die Note bleibt stehen, es geht weiter, wenn es passt) */
+const KURZ_MAX=.4,LANG_MIN=1;
+const haltenPasst=(ziel,dauer)=>ziel==='kurz'?dauer<=KURZ_MAX:dauer>=LANG_MIN;
+/* Ablauf vor dem Spiel: Angebot (nur beim ersten Mal je Instrument und Stufe), Kennenlernen, Einstimmen, Bereit („Los“, daneben „Erst üben“), Spiel.
+   Ablauf z = {phase, eingestimmt}; das Stück beginnt nie von selbst: nur das Ereignis 'los' aus 'bereit' führt in 'spiel'. */
+const ablaufStart=angeboten=>({phase:angeboten?'einstimmen':'angebot',eingestimmt:false});
+function ablaufSchritt(z,ereignis){
+  const p=z.phase;
+  if(p==='angebot'&&ereignis==='kennenlernen')return Object.assign({},z,{phase:'kennen'});
+  if(p==='angebot'&&ereignis==='gleich')return Object.assign({},z,{phase:'einstimmen'});
+  if(p==='kennen'&&ereignis==='los')return Object.assign({},z,{phase:z.eingestimmt?'bereit':'einstimmen'});
+  if(p==='einstimmen'&&ereignis==='fertig')return{phase:'bereit',eingestimmt:true};
+  if(p==='bereit'&&ereignis==='ueben')return Object.assign({},z,{phase:'kennen'});
+  if(p==='bereit'&&ereignis==='los')return Object.assign({},z,{phase:'spiel'});
+  return z}
+/* Die Frage nach einer Minute: höchstens zweimal (nach „Noch üben“ nach einer weiteren Minute noch einmal), nie öfter. t in Sekunden. */
+const frageNeu=(t,dauer)=>({seit:t,dauer:dauer>0?dauer:60,gefragt:0,offen:false});
+const frageFaellig=(f,t)=>!f.offen&&f.gefragt<2&&t-f.seit>=f.dauer;
+const frageStellen=f=>Object.assign({},f,{offen:true,gefragt:f.gefragt+1});
+const frageBeantwortet=(f,t)=>Object.assign({},f,{offen:false,seit:t});
+/* Merkzeichen je Instrument und Stufe im Speicher der Werkstatt: kennen (Angebot gemacht), einstimmen (Zähler je Instrument), oboe (das a schon gehört) */
+const kennenSchluessel=(inst,stufe)=>inst+'|s'+(stufe>1?stufe:1);
+const kennenAngeboten=(sp,inst,stufe)=>!!(sp.kennen&&sp.kennen[kennenSchluessel(inst,stufe)]);
+function kennenMerken(sp,inst,stufe){(sp.kennen=sp.kennen||{})[kennenSchluessel(inst,stufe)]=true;return sp}
+const einstimmenAnzahl=(sp,inst)=>(sp.einstimmen&&sp.einstimmen[inst])|0;
+function einstimmenZaehlen(sp,inst){(sp.einstimmen=sp.einstimmen||{})[inst]=einstimmenAnzahl(sp,inst)+1;return sp}
+function alleVergessen(sp){delete sp.kennen;delete sp.einstimmen;delete sp.oboe;delete sp.versatz;return sp}
+/* Wörter und Sätze von Pip (nur Text, ungesprochen) */
+const AKKUSATIV={floete:'die Flöte',harfe:'die Harfe',klavier:'das Klavier',glockenspiel:'das Glockenspiel',celesta:'die Celesta',kontrabass:'den Kontrabass',triangel:'die Triangel',tamburin:'das Tamburin',kleinetrommel:'die Kleine Trommel',drehorgel:'die Drehorgel',becken:'das Becken'};
+const schlagwerk=inst=>grundInstrument(inst)!=='floete';
+const einstimmWort=inst=>schlagwerk(inst)?'Einspielen':'Einstimmen';
+const tonSprech=name=>/′/.test(name)?'hohe '+name.replace(/′/g,''):name;
+const PIP={
+  angebot:inst=>`Möchtest du ${AKKUSATIV[inst]||'das Instrument'} erst kennenlernen?`,
+  frei:inst=>grundInstrument(inst)==='tamburin'?'Probier beide Knöpfe aus.':!melodisch(inst)?'Probier den Knopf aus.':hatTonhoehen(inst)?'Probier die Knöpfe aus: Jeder hat seine Note.':'Probier den Knopf aus: kurz drücken, lang halten.',
+  zielTon:name=>`Spiel mir das ${tonSprech(name)}.`,
+  zielKnopf:(inst,knopf,ziel)=>melodisch(inst)?(ziel==='lang'?'Halte den Knopf lang.':'Drück ihn kurz.'):grundInstrument(inst)==='tamburin'?(knopf?'Schlag zu!':'Rassel mal!'):'Schlag einmal an.',
+  fein:'Fein!',
+  minute:'Das klappt schon gut. Wollen wir es mit der Musik versuchen?',
+  rahmen:inst=>schlagwerk(inst)?'Vor dem Konzert spielt sich das Schlagwerk ein. Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag.':'Vor dem Konzert stimmt sich das Orchester ein. Die Oboe gibt den Ton a an. Dann sind wir dran: Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag.',
+  rahmenKurz:inst=>schlagwerk(inst)?'Wir spielen uns ein: Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag.':'Wir stimmen uns ein: Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag.',
+  vorzaehlen:'Ich zähle vor.',
+  fertig:inst=>schlagwerk(inst)?'Das Schlagwerk ist eingespielt.':'Das Orchester ist eingestimmt.',
+  bereit:'Alles bereit. Wenn du magst, geht es los.'};
+
 const api={melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
-  bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
+  bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten,versatzAusAbweichungen,EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruckZeit,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,KURZ_MAX,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenSchluessel,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,alleVergessen,AKKUSATIV,schlagwerk,einstimmWort,tonSprech,PIP};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);

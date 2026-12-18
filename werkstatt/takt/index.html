@@ -36,6 +36,7 @@ summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weig
 .durchgaenge{margin:6px 0;padding-left:1.2em}
 .herausf{font-weight:700;color:#7a2e1d}
 a{color:#7a2e1d}
+.erwachsene{background:#fff;border:1px solid #e0d2b4;border-radius:10px;padding:0 10px 4px;margin:4px 0}.erwachsene p{margin:4px 0}
 @media (max-height:400px){.tafel h1{font-size:1.1rem}.zeile{margin:2px 0}.chip,.knopf{min-height:40px}}
 </style>
 </head>
@@ -45,6 +46,10 @@ a{color:#7a2e1d}
 
 <section id="menue" class="tafel" aria-label="Auswahl">
   <h1>Notenspiel <a class="klein" href="../">Werkstatt</a> <button type="button" id="voll" class="knopf klein" hidden>Vollbild</button></h1>
+  <details class="erwachsene" open><summary>Für Erwachsene: Was ist neu, was soll geprüft werden?</summary>
+    <p class="klein"><b>Kennenlernen</b> (beim ersten Mal je Instrument und Stufe als Angebot, später über „Erst üben“): ohne Tempo und ohne Punkte. Erst jeden Knopf ausprobieren, dabei leuchtet seine Note auf; dann „Spiel mir das g“: Die Note steht still im Kreis und wartet auf den richtigen Knopf. Nach einer Minute fragt Pip, ob es mit der Musik losgehen soll.
+    <b>Einstimmen</b> (vor jedem Spiel, rund zehn Sekunden; beim Schlagwerk „Einspielen“): ruhiger Schlag, Pip zählt vor, ein Knopf blinkt einen Schlag vorher, das Kind drückt auf den nächsten Schlag. Daraus wird die Verzögerung des Geräts bestimmt (ersetzt das Mitzählen „und jetzt du“). Das Stück beginnt erst mit „Los“.</p>
+    <p class="klein"><b>Bitte prüfen:</b> Versteht ein Kind ohne Hilfe, was zu tun ist? Findet es die Note zum Knopf? Ist das Einstimmen kurz genug, oder nervt es beim zweiten Mal? Kommt „Schon eingestimmt“ zur rechten Zeit? Tasten: Leertaste (ein Knopf), F und J (Tamburin), D F G H J (Töne), Esc beendet.</p></details>
   <div class="zeile"><span>Spielen</span><div class="zeile" id="w-stufe" role="group" aria-label="Stufe"></div></div>
   <div class="zeile"><span>Tempo</span><div class="zeile" id="w-tempo" role="group" aria-label="Tempo"></div><span class="klein" id="tempo-hilfe" style="font-weight:400"></span></div>
   <div class="zeile"><span>Instrument</span><div class="zeile" id="w-inst" role="group" aria-label="Instrument"></div><span class="klein" id="inst-hilfe" style="font-weight:400"></span></div>
@@ -57,8 +62,12 @@ a{color:#7a2e1d}
     <label for="e-schwelle">Schwelle für „geschafft“</label><input id="e-schwelle" type="range" min="60" max="140" step="5" value="100"><output id="e-schwelle-w"></output>
     <label for="e-schritt">Kombo-Schritt</label><input id="e-schritt" type="range" min="0.05" max="0.2" step="0.05" value="0.1"><output id="e-schritt-w"></output>
     <label for="e-takte">Länge der Runde</label><select id="e-takte"><option value="4">4 Takte</option><option value="8" selected>8 Takte</option><option value="16">16 Takte</option></select>
-    <label for="e-stueck">Stück</label><select id="e-stueck"></select></div>
+    <label for="e-stueck">Stück</label><select id="e-stueck"></select>
+    <label for="e-frage">Frage im Kennenlernen nach</label><select id="e-frage"><option value="5">5 Sekunden</option><option value="15">15 Sekunden</option><option value="30">30 Sekunden</option><option value="60" selected>1 Minute</option></select>
+    <label for="e-verz">Gerät ist … spät (künstlich)</label><select id="e-verz"><option value="0" selected>0 ms</option><option value="60">60 ms</option><option value="120">120 ms</option><option value="200">200 ms</option></select>
+    <label for="e-plaetze">Plätze im Einstimmen</label><select id="e-plaetze"><option value="0" selected>jeder Knopf einmal (Entwurf)</option><option value="6">mindestens 6</option><option value="8">mindestens 8</option><option value="10">mindestens 10</option></select></div>
     <div class="zeile"><span>Verzögerung</span><output id="e-versatz" aria-live="polite"></output><button class="knopf" id="e-versatz-neu" type="button">zurücksetzen</button></div>
+    <div class="zeile"><span>Erster Start</span><button class="knopf" id="e-vergessen" type="button">Alles vergessen</button><span class="klein" style="font-weight:400">Angebot, Einstimmen-Zähler und Verzögerung werden gelöscht</span></div>
   </details>
   <p id="fehler" hidden role="alert"></p>
 </section>

@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 3b5f007 vom 2026-12-18
+Stand der Daten: Commit e0664b4 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6205,25 +6205,54 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Zu hoch _(ansicht/notenspiel/rein.js, Zeile 207)_
 - Zu tief _(ansicht/notenspiel/rein.js, Zeile 207)_
 - KeyD _(ansicht/notenspiel/rein.js, Zeile 216)_
-- KeyF _(ansicht/notenspiel/rein.js, Zeile 216; ansicht/notenspiel/kern.js, Zeile 544, 545)_
+- KeyF _(ansicht/notenspiel/rein.js, Zeile 216; ansicht/notenspiel/kern.js, Zeile 559, 560)_
 - KeyG _(ansicht/notenspiel/rein.js, Zeile 216)_
 - KeyH _(ansicht/notenspiel/rein.js, Zeile 216)_
-- KeyJ _(ansicht/notenspiel/rein.js, Zeile 216; ansicht/notenspiel/kern.js, Zeile 544, 545)_
-- Digit _(ansicht/notenspiel/rein.js, Zeile 224; ansicht/notenspiel/kern.js, Zeile 543)_
+- KeyJ _(ansicht/notenspiel/rein.js, Zeile 216; ansicht/notenspiel/kern.js, Zeile 559, 560)_
+- Digit _(ansicht/notenspiel/rein.js, Zeile 224; ansicht/notenspiel/kern.js, Zeile 558)_
 - Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 253)_
 - Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 353)_
 - Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 369)_
-- Math.abs(x-m) _(ansicht/notenspiel/rein.js, Zeile 391)_
-- Leertaste _(ansicht/notenspiel/kern.js, Zeile 48, 134, 173)_
-- Applaus _(ansicht/notenspiel/kern.js, Zeile 55)_
-- Applaus-Punkte _(ansicht/notenspiel/kern.js, Zeile 56)_
-- Serie _(ansicht/notenspiel/kern.js, Zeile 56)_
-- Stopp _(ansicht/notenspiel/kern.js, Zeile 57)_
-- Instrument _(ansicht/notenspiel/kern.js, Zeile 58)_
-- Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 173)_
-- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 482)_
-- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 486)_
-- Numpad _(ansicht/notenspiel/kern.js, Zeile 543)_
+- Math.abs(x-m) _(ansicht/notenspiel/rein.js, Zeile 395)_
+- Einspielen _(ansicht/notenspiel/rein.js, Zeile 499)_
+- Einstimmen _(ansicht/notenspiel/rein.js, Zeile 499)_
+- Probier beide Knöpfe aus. _(ansicht/notenspiel/rein.js, Zeile 503)_
+- Probier den Knopf aus. _(ansicht/notenspiel/rein.js, Zeile 503)_
+- Probier die Knöpfe aus: Jeder hat seine Note. _(ansicht/notenspiel/rein.js, Zeile 503)_
+- Probier den Knopf aus: kurz drücken, lang halten. _(ansicht/notenspiel/rein.js, Zeile 503)_
+- Halte den Knopf lang. _(ansicht/notenspiel/rein.js, Zeile 505)_
+- Drück ihn kurz. _(ansicht/notenspiel/rein.js, Zeile 505)_
+- Schlag zu! _(ansicht/notenspiel/rein.js, Zeile 505)_
+- Rassel mal! _(ansicht/notenspiel/rein.js, Zeile 505)_
+- Schlag einmal an. _(ansicht/notenspiel/rein.js, Zeile 505)_
+- Fein! _(ansicht/notenspiel/rein.js, Zeile 506)_
+- Das klappt schon gut. Wollen wir es mit der Musik versuchen? _(ansicht/notenspiel/rein.js, Zeile 507)_
+- Vor dem Konzert spielt sich das Schlagwerk ein. Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag. _(ansicht/notenspiel/rein.js, Zeile 508)_
+- Vor dem Konzert stimmt sich das Orchester ein. Die Oboe gibt den Ton a an. Dann sind wir dran: Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag. _(ansicht/notenspiel/rein.js, Zeile 508)_
+- Wir spielen uns ein: Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag. _(ansicht/notenspiel/rein.js, Zeile 509)_
+- Wir stimmen uns ein: Wenn dein Knopf blinkt, drück ihn auf den nächsten Schlag. _(ansicht/notenspiel/rein.js, Zeile 509)_
+- Ich zähle vor. _(ansicht/notenspiel/rein.js, Zeile 510)_
+- Das Schlagwerk ist eingespielt. _(ansicht/notenspiel/rein.js, Zeile 511)_
+- Das Orchester ist eingestimmt. _(ansicht/notenspiel/rein.js, Zeile 511)_
+- Alles bereit. Wenn du magst, geht es los. _(ansicht/notenspiel/rein.js, Zeile 512)_
+- Pip: _(ansicht/notenspiel/kern.js, Zeile 50)_
+- Leertaste _(ansicht/notenspiel/kern.js, Zeile 59, 147, 186)_
+- Applaus _(ansicht/notenspiel/kern.js, Zeile 66)_
+- Applaus-Punkte _(ansicht/notenspiel/kern.js, Zeile 67)_
+- Serie _(ansicht/notenspiel/kern.js, Zeile 67)_
+- Auswahl _(ansicht/notenspiel/kern.js, Zeile 68)_
+- Stopp _(ansicht/notenspiel/kern.js, Zeile 69)_
+- Instrument _(ansicht/notenspiel/kern.js, Zeile 70)_
+- Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 186)_
+- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 497)_
+- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 501)_
+- Numpad _(ansicht/notenspiel/kern.js, Zeile 558)_
+- Schon eingespielt _(ansicht/notenspiel/kern.js, Zeile 576)_
+- Schon eingestimmt _(ansicht/notenspiel/kern.js, Zeile 576)_
+- Kennenlernen _(ansicht/notenspiel/kern.js, Zeile 607)_
+- Gleich spielen _(ansicht/notenspiel/kern.js, Zeile 607)_
+- Erst üben _(ansicht/notenspiel/kern.js, Zeile 613)_
+- Noch üben _(ansicht/notenspiel/kern.js, Zeile 636)_
 - Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hältst du gedrückt. _(ansicht/raetsel/mittippen.js, Zeile 34)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 35)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 36)_
@@ -6382,6 +6411,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 3b5f007 vom 2026-12-18
+Stand der Daten: Commit e0664b4 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

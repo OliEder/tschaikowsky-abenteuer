@@ -3,15 +3,17 @@
    Ohne dritte Angabe: Flöte Stufe 1 bis 4 mit gehaltener Note, Stufe 2 beim Marsch (drei Knöpfe) und beim Trepak (fünf Knöpfe), Stufe 2 bei 844×390 und 568×320,
    das Ergebnis mit dem Angebot der nächsten Stufe, die Harfe, das Tamburin mit dem Treffer-Wort über dem oberen Kreis und die Werkstatt mit der Stufenwahl.
    Mit „toene2“: die Folgefotos zu den Tonhöhen-Stufen (Flöte, Harfe, Klavier; Umgebungsvariablen NUR (Teil des Dateinamens), VORFOTO und NACH: Skripte, die vor dem Drücken bzw. vor dem Foto in der Seite laufen (zum Suchen von Fehlern)).
+   Mit „einstimmen“: Einstimmen und Kennenlernen der Werkstatt (Angebot, frei ausprobieren, „Spiel mir das …“, Einstimmen mitten im Ablauf, Frage nach einer Minute (hier 3 Sekunden), Zustand vor „Los“) für Harfe Stufe 2 und Triangel bei 844×390 und 1440×900.
    Mit „ansage“: das Tamburin im Kreis, bis die Ansage zum schnelleren Durchgang in der Leiste steht (früherer Stand der Fotos).
    Der Server (python3 -m http.server <Port>) muss im Ordner des Projekts laufen. */
 const { chromium } = require('@playwright/test');
 const path = require('node:path');
 const fs = require('node:fs');
 const { ANFANG, klickSchutzVorbei, mitStand, stand } = require('../tests/e2e/hilfen/basis');
-const { spieleRunde } = require('../tests/e2e/hilfen/notenspiel');
+const { spieleRunde, stimmeEin } = require('../tests/e2e/hilfen/notenspiel');
 
 const [ziel, port = '8010', modus = 'toene'] = process.argv.slice(2);
+const WACHE = setTimeout(() => { console.error('Zeitgrenze erreicht, Abbruch'); process.exit(3); }, Number(process.env.GRENZE || 600000));   // kein Lauf bleibt hängen
 if (!ziel) { console.error('Aufruf: node tools/fotos-notenspiel.js <Ordner> [Port] [ansage]'); process.exit(1); }
 fs.mkdirSync(ziel, { recursive: true });
 const BASIS = `http://127.0.0.1:${port}`;
@@ -155,8 +157,44 @@ async function toeneFotos(browser) {
   }
 }
 
+/* Einstimmen und Kennenlernen in der Werkstatt: je Instrument und Größe sechs Zustände */
+async function einstimmenFotos(browser) {
+  for (const [name, chip, schluessel, stufe] of [['harfe2', 'Harfe', 'harfe', 2], ['triangel', 'Triangel', 'triangel', 1]]) {
+    for (const [w, h] of [[844, 390], [1440, 900]]) {
+      const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: w, height: h } });
+      const page = await ctx.newPage();
+      page.on('pageerror', (e) => console.error('SEITE', e.stack));
+      const foto = (n) => page.screenshot({ path: path.join(ziel, `${name}-${w}x${h}-${n}.png`) });
+      const taste = async (code, halten = 40) => { await page.keyboard.down(code); await page.waitForTimeout(halten); await page.keyboard.up(code); };
+      await page.goto('/werkstatt/takt/index.html');
+      await page.evaluate(([j]) => localStorage.setItem('nuss-werkstatt-takt', JSON.stringify(j)), [{ schwerWahl: { [schluessel]: stufe } }]);
+      await page.reload();
+      await page.locator('#w-inst .chip', { hasText: chip }).click();
+      await page.locator('summary', { hasText: 'Einstellungen' }).click();
+      await page.locator('#e-frage').evaluate((el) => { el.add(new Option('3 Sekunden', '3')); el.value = '3'; });
+      await page.locator('#start').click();
+      await page.waitForTimeout(300); await foto('1-angebot');
+      await page.locator('[data-aktion="kennenlernen"]').click();
+      const codes = await page.evaluate(() => { const U = window.__takt.uebung; return U.th ? U.th.knoepfe.map((k) => k.taste) : U.inst === 'tamburin' ? ['KeyF', 'KeyJ'] : ['Space']; });
+      await taste(codes[0], 60); await page.waitForTimeout(120); await foto('2-frei');
+      for (let i = 0; i < 3; i++) for (const c of codes) await taste(c, 80);
+      await page.waitForFunction(() => window.__takt.uebung.kennen.teil === 'ziel', null, { timeout: 8000 });
+      await page.waitForTimeout(250); await foto('3-spiel-mir');
+      await page.waitForFunction(() => window.__takt.uebung.frage.offen, null, { timeout: 12000 });
+      await page.waitForTimeout(250); await foto('5-frage');
+      await page.locator('[data-aktion="los"]').click();
+      const spiel = stimmeEin(page, { abweichung: [10, -15, 20, 0, -10], grenze: 60000 });
+      await page.waitForFunction(() => { const U = window.__takt.uebung; return U && U.z2 && U.z2.pos === 1 && U.anz && U.anz.blinkt; }, null, { timeout: 40000 });
+      await page.waitForTimeout(150); await foto('4-einstimmen');
+      await spiel;
+      await page.waitForTimeout(400); await foto('6-vor-los');
+      await ctx.close();
+    }
+  }
+}
+
 (async () => {
   const browser = await chromium.launch();
-  if (modus === 'ansage') await ansageFotos(browser); else if (modus === 'toene2') await toene2Fotos(browser); else await toeneFotos(browser);
-  await browser.close();
+  if (modus === 'einstimmen') await einstimmenFotos(browser); else if (modus === 'ansage') await ansageFotos(browser); else if (modus === 'toene2') await toene2Fotos(browser); else await toeneFotos(browser);
+  await browser.close(); clearTimeout(WACHE);
 })().catch((e) => { console.error(e); process.exit(1); });
