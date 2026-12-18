@@ -44,7 +44,7 @@ const STIL=`.ns-wurzel{position:relative;width:100%;height:100%;display:grid;gri
 .ns-knopf.an{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25);filter:brightness(1.15)}
 .ns-knopf:focus-visible,.ns-stopp:focus-visible{outline:3px solid var(--ns-blau,#2a6fdb);outline-offset:2px}`;
 function stilEinfuegen(){if(document.querySelector('style[data-ns]'))return;const s=document.createElement('style');s.dataset.ns='';s.textContent=STIL;document.head.appendChild(s)}
-const KAPPEN={floete:['Leertaste'],triangel:['Leertaste'],kleinetrommel:['Leertaste'],becken:['Leertaste'],tamburin:['F','J']};
+const KAPPEN={floete:['Leertaste'],triangel:['Leertaste'],kleinetrommel:['Leertaste'],becken:['Leertaste'],drehorgel:['Leertaste'],tamburin:['F','J']};
 
 function erzeuge(opt){
 const host=opt.host,WEG_SPIEL=opt.wegSpiel,WEG_STUECK=opt.wegStueck;
@@ -59,9 +59,9 @@ host.append(wurz);
 const $=n=>wurz.querySelector('[data-ns="'+n+'"]');
 const ruhig=()=>opt.ruhig?!!opt.ruhig():!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const stumm=()=>!!(opt.stumm&&opt.stumm());
-let einst={instrument:'floete'};
+let einst={instrument:opt.instrument||'floete'};
 let S=null; // laufende Runde: {R,runde,phase,…}
-let rahmen=0,tot=false;
+let rahmen=0,tot=false,gesamtGedrueckt=0; // gesamtGedrueckt: alle Drücke außerhalb des Mitzähl-Takts seit dem Erzeugen (auch in abgebrochenen Runden)
 const kopfAn=an=>{kopf.classList.toggle('still',!an);$('stopp').hidden=!an};
 function ktx(){
   try{
@@ -252,14 +252,14 @@ function beenden(){
   if(S.kreis)return beendenKreis();
   for(const[id]of S.halten)lass(id);
   const rest=S.runde.zeit(Infinity);rest.forEach(rueckmeldung);anzeige();
-  const probe=S.probe,stufe=S.stufe,instr=S.inst,tempo=S.tempo,o=S.o,stueck=S.stueck,erg=S.runde.ergebnis();
+  const probe=S.probe,stufe=S.stufe,instr=S.inst,tempo=S.tempo,o=S.o,stueck=S.stueck,gedrueckt=S.gedrueckt,erg=S.runde.ergebnis();
   stoppen();window.__takt.ergebnis=erg;
-  kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'runde',erg,probe,stufe,instr,tempo,o,stueck})}
+  kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'runde',erg,probe,stufe,instr,tempo,o,stueck,gedrueckt})}
 
 function beendenKreis(){
   for(const[id]of S.halten)lass(id);
-  const liste=S.dgErg.slice(),instr=S.inst,o=S.o,tempo=S.tempo,stueck=S.stueck,stufe=S.stufe;
-  stoppen();window.__takt.ergebnis=liste;kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'kreis',liste,probe:false,stufe,instr,tempo,o,stueck})}
+  const liste=S.dgErg.slice(),instr=S.inst,o=S.o,tempo=S.tempo,stueck=S.stueck,stufe=S.stufe,gedrueckt=S.gedrueckt;
+  stoppen();window.__takt.ergebnis=liste;kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'kreis',liste,probe:false,stufe,instr,tempo,o,stueck,gedrueckt})}
 function anzeige(){
   if(!S)return;const e=S.runde.ergebnis();
   if(!S.probe){
@@ -284,6 +284,7 @@ function drueck(knopf,id){
     if(!ref){let bd=Infinity;S.R.noten.forEach((m,i)=>{const d=Math.abs(m.t-g);if(m.knopf===knopf&&d<bd&&!S.runde.zustand[i].fertig){bd=d;ref=m}})}
     if(ref){ton=klingen(tonFuerNote(S.inst,ref),gain)}
     else if(S.inst!=='floete'){const T=toeneFuer(S.inst);ton=klingen(grundInstrument(S.inst)==='triangel'?T.offen:(knopf?T.schlag:T.schuettler),gain)}}
+  S.gedrueckt++;gesamtGedrueckt++;
   S.glanz=performance.now();S.glanzFarbe=n?'#f2b705':'#9aa7b5';S.glanzKnopf=knopf;
   if(r.ereignis)rueckmeldung(r.ereignis);
   if(r.halten){S.halten.set(id,{ton,i:r.i,seit:performance.now()});S.hinweis='halten …'}
@@ -362,7 +363,7 @@ function pause(x,px,achtel){
 function zeichne(g){
   const c=cv(),{w,h,d}=groesse(),x=c.getContext('2d');
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
-  if(!S){L={A:14,cy:h*.62,y:s=>h*.62+28-s*7};staffLinien(x,w,h,false);return}
+  if(!S){L={A:14,cy:h*.62,y:s=>h*.62+28-s*7};staffLinien(x,w,h,einst.instrument!=='floete');return}
   L=lage(w,h);const{A,cy,xk,pps,clip,perk,y}=L;
   const R=S.R,alle=R.noten,z=S.runde.zustand;
   const ticksAlle=R.vorTicks.concat(R.ticks);
@@ -438,7 +439,7 @@ function zeichne(g){
     if(vt){x.fillStyle=vt.los?'#d9731a':'#2b2118';x.font=`800 ${Math.round(A*(vt.zahl===1?4.2:3.2))}px system-ui,sans-serif`;
       if(vt.los){x.textAlign='left';x.font=`800 ${Math.round(A*2.4)}px system-ui,sans-serif`;x.fillText('und los!',xk+A*2.2,Math.min(h-A*1.3,unten+A*2.6))}
       else x.fillText(String(vt.zahl),xk,yn+A*.6)}
-    else{x.fillStyle=INK;x.font=`700 ${Math.round(A*1.4)}px system-ui,sans-serif`;x.textAlign='left';x.fillText('Gleich zählt es ein …',xk+A*2.2,yn+A*.6)}}
+    else{x.fillStyle=INK;x.font=`700 ${Math.round(A*1.4)}px system-ui,sans-serif`;x.textAlign='left';x.fillText('Gleich zählt es ein …',xk+A*2.2,yn+A*1.7)}}
   x.textAlign='center';
   // Hinweise der Proberunde
   if(S.probe&&S.phase==='lauf'){
@@ -450,7 +451,9 @@ function zeichne(g){
   for(const k of S.worte){const a=(jetztMs-k.t)/900,up=ruhig()?0:a*A*2;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*1.9)}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(A*1.5,zy-rr-A*1.0-up-(k.hoch?A*2.2:0)))}
   x.globalAlpha=1;
   S.ansagen=S.ansagen.filter(k=>jetztMs-k.t<k.dauer);
-  for(const k of S.ansagen){const a=(jetztMs-k.t)/k.dauer;x.globalAlpha=Math.min(1,3*(1-a));x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*k.gross)}px system-ui,sans-serif`;x.textAlign='center';x.fillText(k.text,xk+(w-xk)*.64,h*k.y)}
+  for(const k of S.ansagen){const a=(jetztMs-k.t)/k.dauer;x.globalAlpha=Math.min(1,3*(1-a));x.fillStyle=k.farbe;let px0=Math.round(A*k.gross);x.font=`800 ${px0}px system-ui,sans-serif`;x.textAlign='center';
+    const platz=(w-xk)*.92,bw=x.measureText(k.text).width;if(bw>platz){px0=Math.max(10,Math.floor(px0*platz/bw));x.font=`800 ${px0}px system-ui,sans-serif`}   // nie über den Rand hinaus
+    x.fillText(k.text,xk+(w-xk)*.5,h*k.y)}
   x.globalAlpha=1;
   S.funken=S.funken.filter(k=>jetztMs-k.t<700);
   for(const k of S.funken){const a=(jetztMs-k.t)/700;if(a<0)continue;const dd=ruhig()?k.v*.4:k.v*a;x.globalAlpha=1-a;x.fillStyle=k.farbe||'#ffd23f';x.beginPath();x.arc((k.x===undefined?xk:k.x)+Math.cos(k.w)*dd,(k.y===undefined?zy:k.y)+Math.sin(k.w)*dd+(k.x===undefined?0:a*a*A*2),k.gr||4,0,6.2832);x.fill()}
@@ -524,7 +527,7 @@ function zerstoeren(){
 document.addEventListener('keydown',tasteAn);document.addEventListener('keyup',tasteAus);
 document.addEventListener('visibilitychange',sichtbar);window.addEventListener('resize',groesser);
 $('stopp').addEventListener('click',abbrechen);
-const api={laden,starten,abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!S,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
+const api={laden,starten,abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!S,gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
 window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst)},api:T};
 knoepfeBauen();zeichne(0);
 return api}

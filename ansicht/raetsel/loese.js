@@ -22,6 +22,9 @@ function loese(q,id){
     addHTML(panel(),'<button class="btn sm alt" id="zurueck">↩ Zurück zum Raum</button>');
     $('#zurueck').onclick=()=>{leave();setHTML(panel(),'');mode('task');W.busy=false;aus();fokus()};
     fokusFrage()};
+  /* Notenspiel (B18): q.notenspiel={melodie,instrument,datei?}; gelöst, sobald das Kind mindestens einmal gespielt hat und das Fenster schließt (Punkte zählen nicht, es gibt kein Scheitern);
+     schließt es vorher, bleibt alles wie es war und es steht wieder im Raum */
+  if(q.notenspiel){const n=q.notenspiel;return notenspielFenster({mel:n.melodie,ins:n.instrument,datei:n.datei,beiZu:gespielt=>{if(gespielt)return ende();leave();setHTML(panel(),'');mode('task');W.busy=false;aus();fokus()}})}
   if(q.benennen)return pultAblauf(id);
   if(q.reihenfolge)return reihenfolge(id);
   if(q.dirigieren)return dirigentenpult(id);

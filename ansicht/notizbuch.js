@@ -91,8 +91,8 @@ function notizbuch(tab='melodien'){
     if(pausiert&&talk===t)spielte?t.replay():t.toggle(); // nach einem Klang im Fenster ist die Stimme weg: die Zeile beginnt neu
     const b=knb&&knb.isConnected?knb:$('#nbbtn');if(b)b.focus()};
   let A=[],pos=0,SEITEN=null;
-  /* Spielen und Mittippen mit gesammelten Instrumenten (A23): das Notizbuch schließt, das Spielfenster öffnet */
-  ov.addEventListener('click',e=>{const b=e.target.closest('[data-spiel],[data-tipp]');if(!b)return;const art=b.dataset.spiel?'melodie':'takt',ins=b.dataset.spiel||b.dataset.tipp,mel=b.dataset.mel;zu();spielFenster(art,ins,mel)});
+  /* Spielen und Mittippen mit gesammelten Instrumenten (A23): das Notizbuch schließt, das Spielfenster (Melodie) bzw. das Notenspiel (Schlagwerk) öffnet */
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-spiel],[data-tipp]');if(!b)return;const ins=b.dataset.spiel||b.dataset.tipp,mel=b.dataset.mel;zu();if(b.dataset.spiel)spielFenster('melodie',ins,mel);else notenspielFenster({mel,ins})});
   /* Summen eines Notenblatts: die Summen-Fassung, die Marke läuft im Notenbild des Blatts mit */
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-nbsummen]');if(!b)return;spielte=true;const m=b.dataset.nbsummen;melodieKlang(m,'summen',b);mitlesen(b.closest('.mel').querySelector('svg.noten'),klangQuellen(KATALOG.melodien[m],'summen')[0])});
   /* Rahmen (Kopf, Lesezeichen, Blättern) nur einmal; danach wechseln nur Seiten und Zustände. So bleiben die Knöpfe dieselben Elemente, und ein schneller

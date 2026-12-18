@@ -1,0 +1,96 @@
+/* Das Notenspiel im Spiel (ansicht/raetsel/mittippen.js, reine Teile): Einstellungen aus Ort und Notizbuch-Knopf, Wahl „Mitspielen“ oder „Selbst spielen“,
+   Aufnahme je Stück, Texte und Ergebnis. Der Kern (ansicht/notenspiel/) wird in tests/werkstatt-takt.test.js geprüft, das Fenster in tests/e2e/raetsel/mittippen.spec.js. */
+const test=require('node:test'),assert=require('node:assert/strict');
+const A=require('../ansicht.js'),{KATALOG}=require('../raeume.js'),Z=require('../audio/stuecke/zeiten.json').dateien;
+const T=require('../ansicht/notenspiel/rein.js');
+const SCHLAG=['triangel','tamburin','kleinetrommel','becken']; // die Schlaginstrumente im Katalog (art schlag): die Knöpfe „Mittippen“ im Notizbuch
+
+test('nsInstrument: Schlagwerk und Drehorgel kennt der Kern, Melodieinstrumente und Unbekanntes nicht',()=>{
+  for(const i of[...SCHLAG,'drehorgel'])assert.equal(A.nsInstrument(i),i);
+  for(const i of['klavier','harfe','celesta','nichts','toString','__proto__',null,undefined])assert.equal(A.nsInstrument(i),null,String(i));
+  for(const[id,i]of Object.entries(KATALOG.instrumente))if(i.art==='schlag')assert.ok(A.nsInstrument(id),'Schlaginstrument '+id+' hat im Notizbuch einen Knopf, den der Kern bedienen muss')});
+
+test('nsDatei: die Fassung des Orts, sonst Klavier, sonst eine andere mit Zeitmarken; ohne Aufnahme null',()=>{
+  const m=KATALOG.melodien.marsch;
+  assert.equal(A.nsDatei(m,Z,'marsch/marsch-drehorgel-1-16.mp3'),'marsch/marsch-drehorgel-1-16.mp3');
+  assert.equal(A.nsDatei(m,Z),'marsch/marsch-klavier-1-16.mp3');
+  assert.equal(A.nsDatei(m,Z,'gibt/es-nicht.mp3'),'marsch/marsch-klavier-1-16.mp3');
+  assert.equal(A.nsDatei(KATALOG.melodien.spanisch,Z),'spanisch/spanisch-klavier-1-28.mp3');
+  assert.equal(A.nsDatei(KATALOG.melodien.schneeflocken,Z),null); // keine Aufnahme, keine Zeitmarken
+  assert.equal(A.nsDatei(m,null),null);assert.equal(A.nsDatei(null,Z),null);
+});
+
+test('nsMitspielen: nur Marsch und Walzer mit ihren Zeitmarken je Note',()=>{
+  for(const id of Object.keys(KATALOG.melodien)){
+    const d=A.nsDatei(KATALOG.melodien[id],Z),mit=A.nsMitspielen(id,d&&Z[d],KATALOG.melodien[id]);
+    assert.equal(mit,id==='marsch'||id==='walzer',id)}
+  assert.equal(A.nsMitspielen('marsch',null,KATALOG.melodien.marsch),false);
+  assert.equal(A.nsMitspielen('marsch',{melodie:[]},KATALOG.melodien.marsch),false); // zu wenig Zeitmarken
+});
+
+test('nsEinstellung: Mitspielen mit Aufnahme, wo es Zeitmarken gibt, sonst Selbst spielen; Längenbalken an, die Runde ganz',()=>{
+  const e=id=>{const m=KATALOG.melodien[id],d=A.nsDatei(m,Z);return A.nsEinstellung({mel:id,m,ins:'triangel',datei:d,e:Z[d]})};
+  const a=e('marsch');
+  assert.equal(a.stufe,'mitspielen');assert.equal(a.mitspielenMoeglich,true);assert.equal(a.balken,true);assert.equal(a.mitzaehlen,true);assert.equal(a.halten,false);
+  assert.equal(a.o.takte,99);assert.equal(a.stueck.kreuze,2);assert.equal(a.stueck.katalog,KATALOG.melodien.marsch);assert.equal(a.stueck.id,'marsch');assert.equal(a.instrument,'triangel');
+  assert.ok(a.o.fenster>0&&a.o.schwelle>0);
+  const b=e('zuckerfee');assert.equal(b.stufe,'selbst');assert.equal(b.mitspielenMoeglich,false);assert.equal(b.stueck.kreuze,0);
+  assert.equal(e('walzer').stufe,'mitspielen');
+  const g=A.nsEinstellung({mel:'marsch',m:KATALOG.melodien.marsch,ins:'becken',datei:'marsch/marsch-klavier-1-16.mp3',e:Z['marsch/marsch-klavier-1-16.mp3'],gemerkt:{balken:false,mitzaehlen:false,klick:false},tempo:'marsch'});
+  assert.equal(g.balken,false);assert.equal(g.mitzaehlen,false);assert.equal(g.klick,false);assert.equal(g.tempo,'marsch');assert.equal(g.instrument,'becken');
+});
+
+test('jede Melodie mit Zeitmarken lässt sich mit jedem Schlaginstrument und der Drehorgel spielen (Runde und Selbst spielen), ohne dass etwas fehlt',()=>{
+  for(const[id,m]of Object.entries(KATALOG.melodien)){
+    const d=A.nsDatei(m,Z);if(!d)continue;
+    const ein=A.nsEinstellung({mel:id,m,ins:'triangel',datei:d,e:Z[d]});
+    for(const ins of[...SCHLAG,'drehorgel']){
+      const kat=m,e=Z[d];
+      const eK=T.eAusKatalog(e,kat),P=T.rundenNoten(eK,{instrument:ins,takte:99,rate:1,katalog:kat,kreuze:ein.stueck.kreuze});
+      assert.ok(P.noten.length>=2,`${id} ${ins}: Noten`);
+      const R=T.gesamtRunde(P);assert.ok(R.noten.length>=2&&R.ende>0,`${id} ${ins}: Runde`);
+      const F=T.rundenNoten(eK,{instrument:'floete',takte:99,rate:1,katalog:kat,kreuze:ein.stueck.kreuze});
+      assert.equal(F.noten.length,kat.noten.length,`${id}: die Begleitmelodie hat alle Noten`);
+      assert.ok(T.startTempo(eK,kat,ins,ein.stueck.kreuze)in T.TEMPI,`${id} ${ins}: Starttempo`)}
+    if(A.nsMitspielen(id,Z[d],m)){
+      for(const ins of SCHLAG){const P=T.rundenNoten(Z[d],{instrument:ins,takte:99,rate:1,katalog:m,kreuze:ein.stueck.kreuze});assert.ok(P.noten.length>=2,`${id} ${ins}: Mitspielen`);
+        assert.ok(P.noten.every(n=>n.t>=0&&n.knopf<T.INSTRUMENTE[ins].knoepfe.length),`${id} ${ins}: Knopf`)}}}
+});
+
+test('nsErklaerung: kurz, ein Knopf oder zwei Knöpfe, das Tamburin wird vor dem Spielen nicht erklärt; Selbst spielen nennt den Stopp',()=>{
+  for(const ins of[...SCHLAG,'drehorgel'])for(const s of['mitspielen','selbst']){const t=A.nsErklaerung(ins,s);assert.ok(t.length<330,ins+' '+t.length);assert.match(t,/zählt es zwei Takte ein/)}
+  assert.match(A.nsErklaerung('tamburin','mitspielen'),/Zwei Knöpfe, zwei Kreise/);
+  assert.doesNotMatch(A.nsErklaerung('tamburin','mitspielen'),/Rassel|rassel|Schlag/); // Pip erklärt Schlag und Rassel erst nach dem ersten Spielen
+  assert.match(A.nsErklaerung('triangel','mitspielen'),/drück den Knopf/);assert.doesNotMatch(A.nsErklaerung('triangel','mitspielen'),/Stopp/);
+  assert.match(A.nsErklaerung('triangel','selbst'),/„Stopp“/);
+  assert.match(A.nsErklaerung('drehorgel','mitspielen'),/Kurbel/);
+});
+
+test('nsNaechstesTempo und nsBestSchluessel',()=>{
+  assert.equal(A.nsNaechstesTempo('schnecke'),'spaziergang');assert.equal(A.nsNaechstesTempo('spaziergang'),'marsch');assert.equal(A.nsNaechstesTempo('marsch'),null);assert.equal(A.nsNaechstesTempo('x'),null);
+  assert.equal(A.nsBestSchluessel('marsch','triangel','schnecke'),'marsch|triangel|schnecke');
+  assert.notEqual(A.nsBestSchluessel('marsch','triangel','schnecke'),A.nsBestSchluessel('walzer','triangel','schnecke'));
+});
+
+test('nsErgebnis: jede Runde bekommt eine freundliche Überschrift, auch ohne Punkte (kein Scheitern); Durchgänge im Kreis fassen zusammen',()=>{
+  const r=(g,ge,w,s=0,gesch=false)=>A.nsErgebnis({art:'runde',erg:{getroffen:g,gesamt:ge,wert:w,serie:s,geschafft:gesch}});
+  const a=r(14,14,160,14,true);assert.equal(a.titel,'Geschafft! Der Saal klatscht.');assert.equal(a.punkte,160);assert.match(a.satz,/14 von 14/);assert.equal(a.serie,14);
+  assert.equal(r(5,14,60).titel,'Das war schon ein schöner Applaus.');
+  const n=r(0,14,0);assert.equal(n.titel,'Noch einmal? Der Saal wartet.');assert.equal(n.punkte,0);
+  for(const x of[a,n,r(5,14,60)])assert.doesNotMatch(x.titel+x.satz,/verloren|gescheitert|leider|falsch|durchgefallen/i);
+  const k=A.nsErgebnis({art:'kreis',liste:[{wert:80,geschafft:false},{wert:120,geschafft:true}]});
+  assert.equal(k.punkte,120);assert.equal(k.titel,'Geschafft! Der Saal klatscht.');assert.match(k.satz,/2 Durchgänge, bester: 120/);
+  assert.match(A.nsErgebnis({art:'kreis',liste:[{wert:0,geschafft:false}]}).satz,/1 Durchgang,/);
+});
+
+test('der Kern legt auf oberster Ebene nur die Namen Takt und Notenspiel an (keine Kollision mit den Namen des Spiels), und er braucht beim Laden keinen Browser',()=>{
+  const vm=require('node:vm'),fs=require('node:fs'),ctx=vm.createContext({}),vorher=new Set(Object.getOwnPropertyNames(ctx));
+  for(const f of['ansicht/notenspiel/rein.js','ansicht/notenspiel/kern.js'])new vm.Script(fs.readFileSync(__dirname+'/../'+f,'utf8'),{filename:f}).runInContext(ctx);
+  assert.deepEqual(Object.getOwnPropertyNames(ctx).filter(n=>!vorher.has(n)).sort(),['Notenspiel','Takt']);
+  assert.equal(typeof ctx.Notenspiel.erzeuge,'function');assert.equal(typeof ctx.Takt.rundenNoten,'function');
+  // beide Namen kommen sonst in keinem Skript des Spiels vor (Deklaration auf oberster Ebene)
+  const liste=JSON.parse(fs.readFileSync(__dirname+'/../skripte.json','utf8'));
+  for(const f of liste.filter(x=>!x.startsWith('ansicht/notenspiel/'))){
+    const s=fs.readFileSync(__dirname+'/../'+f,'utf8');
+    assert.doesNotMatch(s,/^(?:const|let|var|function|class)\s+(?:Takt|Notenspiel)\b/m,f)}
+});

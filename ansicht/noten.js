@@ -56,26 +56,19 @@ function mitlesen(svg,quelle){
       svg.classList.toggle('weiterhin',!!b&&b.phase==='nach');
       requestAnimationFrame(schritt)};
     requestAnimationFrame(schritt)})}
-/* Taktspiel beim Drehorgelspieler (K27, B18): neben dem Gespräch der Zielkreis „Im Takt drehen“ mit Einzählen und laufenden Punkten (taktSpiel); die Musik setzt
-   nach dem Einzählen ein, ohne Scheitern. Es verschwindet mit dem Gespräch. */
+/* Knoten mit takt (K27, B18; Drehorgelspieler): neben dem Gespräch ein Knopf „Im Takt drehen“ (bei takt.instrument anderer Art „Im Takt mitspielen“); er öffnet das Notenspiel (notenspielFenster)
+   mit dem Stück und der Fassung des Knotens und dem Instrument des Knotens (Standard Drehorgel, ein Knopf). Der Knopf verschwindet mit dem Gespräch. Ohne Scheitern: Das Gespräch geht danach weiter wie bisher. */
 function taktKnopf(m,quelle){
   const welt=$('.world');if(!welt||$('#taktspiel'))return;
-  const klein=matchMedia('(max-height:480px)').matches; // Telefon quer: erst nur ein Knopf, damit das Gespräch frei bleibt
-  const el=document.createElement('div');el.id='taktspiel';el.className='tzwelt'+(klein?' klein':'');el.setAttribute('role','group');el.setAttribute('aria-label','Im Takt drehen');welt.appendChild(el);
-  const anz=document.createElement('p');anz.id='taktanz';anz.className='note tz-stand';anz.setAttribute('aria-live','polite');
-  const host=document.createElement('div');host.className='tz-innen';el.append(host,anz);
-  const g=gen,t=taktSpiel(host,{quelle,schluessel:zeitenSchluessel(quelle),takt:m.takt,stand:anz,kreisId:'taktknopf',kreisText:'Im Takt drehen (Leertaste)',kreisZeichen:'🔄',auto:!klein});
-  if(klein){
-    const auf=document.createElement('button');auf.type='button';auf.className='btn gold tz-oeffne';auf.id='taktoeffne';auf.textContent='🔄 Im Takt drehen';
-    const zu=document.createElement('button');zu.type='button';zu.className='btn sm alt tz-zurueck';zu.dataset.tz='zurueck';zu.textContent='↩ Zurück zum Gespräch';
-    el.append(auf,zu);
-    auf.onclick=()=>{el.classList.add('offen');if(t.erklaert())t.start();else t.los().focus()};
-    zu.onclick=()=>{t.stopp();el.classList.remove('offen');auf.focus()}}
-  spielIndex();
-  const taste=e=>{if(e.key!==' '||!$('#taktspiel')||document.querySelector('.ov2'))return;const z=e.target;if(z&&z.closest&&z.closest('button,input,select,textarea,[role="dialog"]'))return;e.preventDefault();e.stopImmediatePropagation();t.tippe()};
-  document.addEventListener('keydown',taste,true);
-  el.ende=()=>{t.stopp();document.removeEventListener('keydown',taste,true)};
-  const weg=()=>{if(!el.isConnected){t.stopp();document.removeEventListener('keydown',taste,true);return}if(g!==gen||!$('.play[data-mode="talk"], #p.gesp')){t.stopp();document.removeEventListener('keydown',taste,true);el.remove();return}later(weg,400)};later(weg,800)}
+  const mel=Object.keys(KATALOG.melodien).find(k=>KATALOG.melodien[k]===m);if(!mel)return;
+  /* das Instrument steht am Knoten (takt.instrument, Standard Drehorgel); der Knoten läuft, W.gespraech zeigt auf ihn */
+  const kn=W.gespraech&&WELT.knoten(W.z,RAEUME,W.gespraech.ort,W.gespraech.knoten),ins=nsInstrument(kn&&kn.takt&&kn.takt.instrument)||'drehorgel',text=ins==='drehorgel'?'🔄 Im Takt drehen':'🥁 Im Takt mitspielen';
+  const el=document.createElement('div');el.id='taktspiel';el.className='tzwelt';el.setAttribute('role','group');el.setAttribute('aria-label',text.slice(2));welt.appendChild(el);
+  const auf=document.createElement('button');auf.type='button';auf.className='btn gold tz-oeffne';auf.id='taktoeffne';auf.textContent=text;el.append(auf);
+  const g=gen;
+  auf.onclick=()=>notenspielFenster({mel,ins,datei:zeitenSchluessel(quelle),beiZu:()=>{if(auf.isConnected)auf.focus()}});
+  el.ende=()=>{};
+  const weg=()=>{if(!el.isConnected)return;if(g!==gen||!$('.play[data-mode="talk"], #p.gesp')){el.remove();return}later(weg,400)};later(weg,800)}
 function notenzeile(m,quelle){
   const welt=$('.world');if(!welt)return;
   let z=$('#notenzeile');if(!z){z=document.createElement('div');z.id='notenzeile';z.className='notenzeile';z.setAttribute('aria-hidden','true');welt.appendChild(z)}

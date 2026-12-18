@@ -9,7 +9,7 @@ test.describe('Werkstatt: Notenspiel', () => {
     const fehler = ohneFehler(page);
     await page.goto('/werkstatt/takt/index.html');
     await expect(page.locator('#menue')).toBeVisible();
-    await expect(page.locator('#w-inst .chip')).toHaveCount(3 + 2); // Flöte, Triangel, Tamburin und die zwei Einknopf-Instrumente des Spiels
+    await expect(page.locator('#w-inst .chip')).toHaveCount(6); // Flöte, Triangel, Tamburin und die drei Einknopf-Instrumente des Spiels
     await expect(page.locator('.ns-knopf')).toHaveCount(1);
     await page.locator('#w-inst .chip', { hasText: 'Tamburin' }).click();
     await expect(page.locator('.ns-knopf')).toHaveCount(2);

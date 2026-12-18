@@ -19,6 +19,7 @@ const INSTRUMENTE={
   /* Im Spiel zusätzlich (ein Knopf, die betonten Zählzeiten wie bei der Triangel). wie: nach welchem Instrument sich Noten und Eingabe richten;
      toene: aus welchem Instrument des Tonindex und welchen Einzeltönen es klingt (Ersatz, solange es keine eigenen Aufnahmen gibt, siehe docs/arbeit/ansicht.md). */
   kleinetrommel:{name:'Kleine Trommel',knoepfe:['schlagen'],hilfe:'Nur die betonten Zählzeiten, kurze Schläge',wie:'triangel',toene:{ins:'tamburin',offen:'schlag',gedaempft:'schlag'}},
+  drehorgel:{name:'Drehorgel',knoepfe:['drehen'],hilfe:'Nur die betonten Zählzeiten, die Kurbel drehen',wie:'triangel',toene:{ins:'tamburin',offen:'schlag',gedaempft:'schuettler'}},
   becken:{name:'Becken',knoepfe:['schlagen'],hilfe:'Nur die betonten Zählzeiten, kurze Schläge',wie:'triangel',toene:{ins:'triangel',offen:'offen',gedaempft:'offen'}}};
 /* nach welchem Grundinstrument (floete, triangel, tamburin) sich ein Instrument richtet */
 const grundInstrument=inst=>(INSTRUMENTE[inst]&&INSTRUMENTE[inst].wie)||inst;
