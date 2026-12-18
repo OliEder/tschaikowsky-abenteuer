@@ -12,11 +12,15 @@
    eine Bildfolge hat acht Bilder nebeneinander. Die Räume und ihre Bilder kommen aus raeume.js. */
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const BILDER=8; // jede Bildfolge hat acht Bilder nebeneinander
+const BILDER=8; // eine Bildfolge hat acht Bilder nebeneinander, außer den hier genannten
+const BILDER_JE={'grischa-kurbeln':16,'grischa-waermen':16,'buch-greift':16};
+const bilderVon=rel=>BILDER_JE[path.basename(rel).replace(/\.[a-z]+$/,'')]||BILDER;
+/* Dateien, deren Name mit einem anderen Wort beginnt als die Figur, zu der sie gehören */
+const FIGUR_VON={grischa:'drehorgel'};
 /* Stimmproben: docs/medien-quellen/stimmproben/stimmproben.json, je Probe {figur,datei,name,beschreibung,text,gewaehlt}; die Aufnahmen liegen im selben Ordner. */
 const STIMMEN='docs/medien-quellen/stimmproben';
 const stimmproben=()=>{const f=path.join(root,STIMMEN,'stimmproben.json');if(!fs.existsSync(f))return[];const l=JSON.parse(fs.readFileSync(f,'utf8'));for(const e of l)if(!fs.existsSync(path.join(root,STIMMEN,e.datei)))throw new Error('Stimmprobe fehlt: '+e.datei);return l};
-const NAMEN={junge:'Junge (Spieler)',maedchen:'Mädchen (Spielerin)',pip:'Pip',tsch:'Tschaikowski',erz:'Erzählerin',nuss:'Nussknacker',koenig:'Mäusekönig',fee:'Zuckerfee',clara:'Clara',drehorgel:'Drehorgelspieler'};
+const NAMEN={junge:'Junge (Spieler)',maedchen:'Mädchen (Spielerin)',pip:'Pip',tsch:'Tschaikowski',erz:'Erzählerin',nuss:'Nussknacker',koenig:'Mäusekönig',fee:'Zuckerfee',clara:'Clara',drehorgel:'Grischa, der Drehorgelspieler',buch:'Buchhändler'};
 const VORN=['maedchen','junge','pip'];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -40,7 +44,7 @@ function masse(datei){
 
 const liste=(ordner,filter=()=>true)=>fs.existsSync(path.join(root,ordner))?fs.readdirSync(path.join(root,ordner)).filter(n=>/\.(webp|jpg|png)$/.test(n)&&filter(n)).sort().map(n=>ordner+'/'+n):[];
 const tief=ordner=>fs.existsSync(path.join(root,ordner))?fs.readdirSync(path.join(root,ordner),{withFileTypes:true}).flatMap(e=>e.isDirectory()?tief(ordner+'/'+e.name):/\.(webp|jpg|png)$/.test(e.name)?[ordner+'/'+e.name]:[]).sort():[];
-const figurVon=rel=>path.basename(rel).replace(/\.[a-z]+$/,'').split('-')[0];
+const figurVon=rel=>{const f=path.basename(rel).replace(/\.[a-z]+$/,'').split('-')[0];return FIGUR_VON[f]||f};
 
 function sammle(){
   const figuren=new Map();
@@ -68,7 +72,7 @@ figure.kandidat img{height:auto;width:560px}
 figure.breit img{height:auto;width:420px}figure.frei img{height:auto;max-height:260px;width:auto;max-width:min(420px,100%)}
 header .seiten a{font-weight:700}header .seiten a[aria-current]{color:var(--fg);text-decoration:none}
 figcaption{font-size:.75rem;color:var(--mut);margin-top:.3rem;max-width:16rem;overflow-wrap:anywhere}
-.folge{height:260px;background-repeat:no-repeat;background-size:auto 100%;animation:lauf 1s steps(${BILDER}) infinite}
+.folge{height:260px;background-repeat:no-repeat;background-size:auto 100%;animation:lauf 1s steps(8) infinite}
 @keyframes lauf{to{background-position-x:calc(-1*var(--weite))}}
 @media (prefers-reduced-motion:reduce){.folge{animation:none}}
 .hinweis{color:var(--mut);font-size:.85rem;max-width:60rem}
@@ -78,8 +82,8 @@ figcaption{font-size:.75rem;color:var(--mut);margin-top:.3rem;max-width:16rem;ov
 function karte(e){
   const name=path.basename(e.rel),pfad='../'+e.rel.split('/').map(encodeURIComponent).join('/');
   if(e.art==='folge'){
-    const bb=e.b/BILDER,w=Math.round(bb*260/e.h),weite=w*BILDER;
-    return`<figure><div class="feld"><div class="folge" role="img" aria-label="${esc(name)}" style="width:${w}px;--weite:${weite}px;background-image:url('${pfad}')"></div></div><figcaption>${esc(name)}<br>${BILDER} × ${Math.round(bb)}×${e.h}</figcaption></figure>`}
+    const n=bilderVon(e.rel),bb=e.b/n,w=Math.round(bb*260/e.h),weite=w*n;
+    return`<figure><div class="feld"><div class="folge" role="img" aria-label="${esc(name)}" style="width:${w}px;--weite:${weite}px;background-image:url('${pfad}')${n===BILDER?'':`;animation-duration:${n/8}s;animation-timing-function:steps(${n})`}"></div></div><figcaption>${esc(name)}<br>${n} × ${Math.round(bb)}×${e.h}</figcaption></figure>`}
   return`<figure class="${e.art==='kandidat'?'kandidat':e.art==='szene'?'breit':e.art==='ding'?'frei':''}"><div class="feld"><img src="${pfad}" alt="${esc(name)}" loading="lazy" width="${e.b}" height="${e.h}"></div><figcaption>${esc(name)}<br>${e.b}×${e.h}</figcaption></figure>`}
 
 const SEITEN=[['darsteller','Darsteller'],['gegenstaende','Gegenstände'],['szenen','Szenen']];
