@@ -437,3 +437,107 @@ test('Ausschnitt mit Aufnahme: die Zeitmarken der Noten passen zum Ausschnitt (e
   const R=T.rundenNoten(e2,{instrument:'floete',takte:99,rate:1,katalog:kat});
   assert.equal(R.noten.length,kat.noten.length);assert.ok(R.noten[0].t<.05);assert.equal(R.noten[0].takt,e.melodie[a.von].takt);
 });
+
+/* ---------- Einstimmen und Kennenlernen (rein) ---------- */
+test('einstimmReihe: Tonknöpfe von tief nach hoch je einmal, ein Knopf viermal, Tamburin Rassel und Schlag je zweimal, Mindestzahl wiederholt die Reihe',()=>{
+  assert.deepEqual(T.einstimmReihe('harfe',3),[0,1,2]);
+  assert.deepEqual(T.einstimmReihe('floete',5,0),[0,1,2,3,4]);
+  assert.deepEqual(T.einstimmReihe('floete',1),[0,0,0,0]);
+  for(const i of['triangel','becken','kleinetrommel','drehorgel'])assert.deepEqual(T.einstimmReihe(i,1),[0,0,0,0],i);
+  assert.deepEqual(T.einstimmReihe('tamburin',2),[0,0,1,1]);
+  assert.deepEqual(T.einstimmReihe('harfe',3,7),[0,1,2,0,1,2,0]);
+  assert.equal(T.einstimmReihe('tamburin',2,6).length,6)});
+
+test('Einstimmen: ein Platz dauert zwei Schläge, der Knopf blinkt auf dem ersten, gedrückt wird auf dem zweiten',()=>{
+  const z=T.einstimmenNeu([0,1],{schlag:1});
+  assert.deepEqual(T.einstimmenAnzeige(z,-2.5),{vor:3,knopf:-1,blinkt:false,jetzt:false,schlag:-3});
+  assert.equal(T.einstimmenAnzeige(z,-.5).vor,1);
+  const a=T.einstimmenAnzeige(z,.2);assert.deepEqual([a.knopf,a.blinkt,a.jetzt],[0,true,false]);
+  const b=T.einstimmenAnzeige(z,1.2);assert.deepEqual([b.knopf,b.blinkt,b.jetzt],[0,false,true]);
+  assert.equal(T.einstimmenDruckZeit(z),1)});
+
+test('Einstimmen: richtiger Knopf im Fenster zählt mit seiner Abweichung, davor und danach ist „frei“, der Platz rückt um zwei Schläge',()=>{
+  let z=T.einstimmenNeu([0,1],{schlag:1});
+  assert.equal(T.einstimmenDruck(z,0,.5).art,'frei');                      // zu früh
+  assert.equal(T.einstimmenDruck(z,0,1.6).art,'frei');                     // zu spät
+  let r=T.einstimmenDruck(z,0,1.12);assert.equal(r.art,'ok');assert.equal(r.abw,120);z=r.z;
+  assert.deepEqual([z.pos,z.b0,z.fertig],[1,2,false]);
+  r=T.einstimmenDruck(z,1,3-.1);assert.equal(r.abw,-100);assert.ok(r.z.fertig);
+  assert.equal(T.einstimmenDruck(r.z,1,3).art,'frei')});
+
+test('Einstimmen: falscher Knopf oder verpasster Schlag: ein Takt Pause, derselbe Ton noch einmal, nichts wird gezählt',()=>{
+  let z=T.einstimmenNeu([0,1],{schlag:1});
+  const f=T.einstimmenDruck(z,1,1);assert.equal(f.art,'falsch');assert.deepEqual([f.z.pos,f.z.b0,f.z.verpasst,f.z.abw.length],[0,4,1,0]);
+  assert.equal(T.einstimmenZeit(z,1.4).art,null);
+  const v=T.einstimmenZeit(z,1.51);assert.equal(v.art,'verpasst');assert.deepEqual([v.z.pos,v.z.b0],[0,4]);
+  const ok=T.einstimmenDruck(v.z,0,5.02);assert.equal(ok.art,'ok');assert.equal(ok.z.pos,1);
+  assert.equal(T.einstimmenAnzeige(v.z,1.7).knopf,-1,'in der Pause leuchtet nichts')});
+
+test('Verzögerung aus dem Einstimmen: gleichmäßige Drücke ersetzen den alten Wert, unruhige oder zu wenige lassen ihn',()=>{
+  const ok=T.einstimmenErgebnis([118,125,110,131,120],40);assert.equal(ok.uebernommen,true);assert.equal(ok.wert,120);
+  const erst=T.einstimmenErgebnis([62,58,70],null);assert.equal(erst.wert,62);
+  const unruhig=T.einstimmenErgebnis([-200,200,-100,100,0],55);assert.deepEqual([unruhig.uebernommen,unruhig.wert,unruhig.grund],[false,55,'ungleichmäßig']);
+  const zerstreut=T.einstimmenErgebnis([-190,200,-150,190,-170,160],55);assert.deepEqual([zerstreut.uebernommen,zerstreut.wert],[false,55]);
+  const wenig=T.einstimmenErgebnis([100,110],55);assert.deepEqual([wenig.uebernommen,wenig.wert,wenig.grund],[false,55,'zu wenige']);
+  assert.equal(T.einstimmenErgebnis([100,110],null).wert,null,'ohne alten Wert bleibt es offen');
+  assert.equal(T.einstimmenErgebnis([100,110,105],null,{mindest:4}).uebernommen,false,'die Zahl der nötigen Drücke ist einstellbar');
+  assert.equal(T.einstimmenErgebnis([400,410,405],0).wert,250,'auf ±250 ms begrenzt')});
+
+test('Mitzählen und Einstimmen teilen eine Regel: versatzAusTippern liefert dasselbe wie versatzAusAbweichungen',()=>{
+  const soll=[0,1,2,3,4],tipper=soll.map((t,i)=>t+[.08,.09,.07,.1,.085][i]);
+  const a=T.versatzAusTippern(tipper,soll),b=T.versatzAusAbweichungen([80,90,70,100,85]);
+  assert.deepEqual(a,b);assert.equal(a.versatz,85)});
+
+test('Genauigkeit des Einstimmens (Simulation, feste Zufallsfolge): bei 40 ms Streuung und fünf Drücken im Mittel unter 25 ms daneben, bei acht unter 20',()=>{
+  let s=12345;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296,g=()=>Math.sqrt(-2*Math.log(r()||1e-9))*Math.cos(2*Math.PI*r());
+  const fehler=(L,N,sd)=>{let sum=0,k=0;for(let i=0;i<2000;i++){const e=T.einstimmenErgebnis(Array.from({length:N},()=>L+sd*g()),null);if(e.uebernommen){sum+=Math.abs(e.wert-L);k++}}return{mittel:sum/k,anteil:k/2000}};
+  for(const L of[0,60,120,200]){const f5=fehler(L,5,40),f8=fehler(L,8,40);assert.ok(f5.mittel<25&&f5.anteil>.95,`L ${L} N 5: ${JSON.stringify(f5)}`);assert.ok(f8.mittel<20,`L ${L} N 8: ${JSON.stringify(f8)}`)}});
+
+test('kennenBeutel: jeder Ton einmal je Beutel, nie derselbe Ton zweimal hintereinander, auch über die Beutelgrenze',()=>{
+  let s=7;const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
+  for(const n of[1,2,3,5]){let letzter=-1;const alle=[];
+    for(let k=0;k<20;k++){const b=T.kennenBeutel(n,r,letzter);assert.deepEqual([...b].sort(),Array.from({length:n},(_,i)=>i));if(n>1)assert.notEqual(b[0],letzter);letzter=b[n-1];alle.push(...b)}
+    if(n>1)for(let i=1;i<alle.length;i++)assert.notEqual(alle[i],alle[i-1])}});
+
+test('haltenPasst: kurz bis 0,4 s, lang ab 1 s',()=>{
+  assert.equal(T.haltenPasst('kurz',.2),true);assert.equal(T.haltenPasst('kurz',.9),false);
+  assert.equal(T.haltenPasst('lang',.5),false);assert.equal(T.haltenPasst('lang',1),true)});
+
+test('Ablauf: erstes Mal Angebot, sonst Einstimmen; Kennenlernen führt zum Einstimmen, danach „Bereit“; nur „Los“ in „Bereit“ startet das Stück',()=>{
+  let z=T.ablaufStart(false);assert.equal(z.phase,'angebot');
+  assert.equal(T.ablaufStart(true).phase,'einstimmen');
+  assert.equal(T.ablaufSchritt(z,'gleich').phase,'einstimmen');
+  z=T.ablaufSchritt(z,'kennenlernen');assert.equal(z.phase,'kennen');
+  z=T.ablaufSchritt(z,'los');assert.equal(z.phase,'einstimmen');
+  assert.equal(T.ablaufSchritt(z,'los').phase,'einstimmen','im Einstimmen startet „Los“ nichts');
+  z=T.ablaufSchritt(z,'fertig');assert.equal(z.phase,'bereit');
+  assert.equal(T.ablaufSchritt(z,'kennenlernen').phase,'bereit');
+  const ue=T.ablaufSchritt(z,'ueben');assert.equal(ue.phase,'kennen');
+  assert.equal(T.ablaufSchritt(ue,'los').phase,'bereit','schon eingestimmt: nicht noch einmal');
+  assert.equal(T.ablaufSchritt(z,'los').phase,'spiel');
+  for(const p of['angebot','kennen','einstimmen'])assert.notEqual(T.ablaufSchritt({phase:p,eingestimmt:false},'los').phase,'spiel',p)});
+
+test('Frage nach einer Minute: einmal nach der Zeit, nach „Noch üben“ noch einmal nach der Zeit, nie öfter, nie solange sie offen ist',()=>{
+  let f=T.frageNeu(100,60);
+  assert.equal(T.frageFaellig(f,159),false);assert.equal(T.frageFaellig(f,160),true);
+  f=T.frageStellen(f);assert.equal(T.frageFaellig(f,400),false,'offen');
+  f=T.frageBeantwortet(f,170);assert.equal(T.frageFaellig(f,229),false);assert.equal(T.frageFaellig(f,230),true);
+  f=T.frageBeantwortet(T.frageStellen(f),240);assert.equal(f.gefragt,2);assert.equal(T.frageFaellig(f,9999),false);
+  assert.equal(T.frageNeu(0,0).dauer,60)});
+
+test('Merkzeichen je Instrument und Stufe, Zähler des Einstimmens, „Alles vergessen“',()=>{
+  const sp={};assert.equal(T.kennenAngeboten(sp,'harfe',2),false);
+  T.kennenMerken(sp,'harfe',2);assert.equal(T.kennenAngeboten(sp,'harfe',2),true);assert.equal(T.kennenAngeboten(sp,'harfe',3),false);assert.equal(T.kennenAngeboten(sp,'floete',2),false);
+  assert.equal(T.kennenSchluessel('flöte',1),T.kennenSchluessel('flöte',0));
+  assert.equal(T.einstimmenAnzahl(sp,'harfe'),0);T.einstimmenZaehlen(sp,'harfe');T.einstimmenZaehlen(sp,'harfe');assert.equal(T.einstimmenAnzahl(sp,'harfe'),2);
+  Object.assign(sp,{versatz:40,oboe:true,balken:false});T.alleVergessen(sp);assert.deepEqual(sp,{balken:false})});
+
+test('Sätze von Pip: kurz, ohne Fehlerwort, Schlagwerk „einspielen“, Namen hoher Töne gesprochen',()=>{
+  assert.equal(T.PIP.angebot('harfe'),'Möchtest du die Harfe erst kennenlernen?');
+  assert.equal(T.PIP.angebot('kontrabass'),'Möchtest du den Kontrabass erst kennenlernen?');
+  assert.equal(T.PIP.zielTon('g'),'Spiel mir das g.');assert.equal(T.PIP.zielTon('d′'),'Spiel mir das hohe d.');
+  assert.equal(T.einstimmWort('tamburin'),'Einspielen');assert.equal(T.einstimmWort('klavier'),'Einstimmen');
+  assert.match(T.PIP.rahmen('floete'),/Oboe gibt den Ton a an/);assert.doesNotMatch(T.PIP.rahmen('triangel'),/Oboe/);
+  const alle=[T.PIP.angebot('harfe'),T.PIP.frei('harfe'),T.PIP.frei('floete'),T.PIP.frei('tamburin'),T.PIP.zielTon('g'),T.PIP.zielKnopf('floete',0,'kurz'),T.PIP.zielKnopf('floete',0,'lang'),T.PIP.zielKnopf('tamburin',1),T.PIP.fein,T.PIP.minute,T.PIP.rahmen('harfe'),T.PIP.rahmen('triangel'),T.PIP.rahmenKurz('harfe'),T.PIP.fertig('harfe'),T.PIP.fertig('becken'),T.PIP.bereit,T.PIP.vorzaehlen];
+  for(const t of alle){assert.ok(t.length<=160,t);assert.doesNotMatch(t,/falsch|Fehler|leider|schlecht|noch nicht|nochmal/i,t)}
+  for(const i of Object.keys(T.INSTRUMENTE))assert.ok(T.AKKUSATIV[i],'Artikel für '+i)});
