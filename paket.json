@@ -1,5 +1,5 @@
 {
- "version": "b99124ccd98b",
+ "version": "f996c3ea8425",
  "grund": [
   "index.html",
   "welt.css",
@@ -72,6 +72,7 @@
   "ansicht/klickschutz.js",
   "offline.js",
   "neuigkeiten.js",
+  "spielstand.js",
   "app.js",
   "audio/vo/00614744.mp3",
   "audio/vo/00bdddcb.mp3",
@@ -700,7 +701,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 43987968,
+  "grund": 44009297,
   "musik": 0
  }
 }

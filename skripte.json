@@ -67,5 +67,6 @@
  "ansicht/klickschutz.js",
  "offline.js",
  "neuigkeiten.js",
+ "spielstand.js",
  "app.js"
 ]

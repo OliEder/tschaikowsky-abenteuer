@@ -406,6 +406,7 @@ function map(){
   $$('[data-c]').forEach(b=>b.onclick=()=>startChapter(+b.dataset.c));
   if(typeof weltKnopf==='function')weltKnopf();
   neuKarte();
+  if(typeof spielstandHinweis==='function')spielstandHinweis(); // nur in der leeren App vom Home-Bildschirm (spielstand.js)
   app().appendChild(versionZeile())}
 function training(){
   setHTML(app(),`<div class="card"><b>Üben für die Prüfung</b><div class="note">Alles ist sofort offen, ohne Geschichte.</div>
@@ -446,6 +447,7 @@ function info(){
   $('#au').onclick=()=>{P.auto=!P.auto;save();info();$('#au').focus()};
   $('#sl').onclick=()=>{P.slow=!P.slow;save();info();$('#sl').focus()};
   $('#rs').onclick=()=>{if(confirm('Wirklich alles löschen?')){P={st:0,done:{},open:false,mute:false,auto:true,slow:false};save();draw()}};
+  if(typeof spielstandKarte==='function')spielstandKarte($('#app')); // Spielstand mitnehmen (spielstand.js)
   if(typeof offlineKarte==='function')offlineKarte($('#app'))}
 function draw(){leave();ch=-1;document.body.classList.remove('playing');({map,train:training,sheets,info})[view]();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});

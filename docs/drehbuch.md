@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 5ef88e9 vom 2026-12-18
+Stand der Daten: Commit 1960c96 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6112,7 +6112,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 
 - Mädchen _(ansicht/zustand.js, Zeile 10)_
 - Junge _(ansicht/zustand.js, Zeile 11)_
-- Weiter spielen _(ansicht/zustand.js, Zeile 39; ansicht/ende.js, Zeile 27)_
+- Weiter spielen _(ansicht/zustand.js, Zeile 39; ansicht/ende.js, Zeile 28)_
 - Los geht’s _(ansicht/zustand.js, Zeile 39)_
 - 🧭 Neues Abenteuer (Prototyp) _(ansicht/zustand.js, Zeile 39)_
 - Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit. _(ansicht/zustand.js, Zeile 39)_
@@ -6224,7 +6224,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Bestwert: …… _(ansicht/raetsel/mittippen.js, Zeile 92)_
 - 🔁 Noch einmal _(ansicht/raetsel/mittippen.js, Zeile 93)_
 - ⏩ Schneller _(ansicht/raetsel/mittippen.js, Zeile 93)_
-- Weiter _(ansicht/raetsel/mittippen.js, Zeile 93; ansicht/ende.js, Zeile 152)_
+- Weiter _(ansicht/raetsel/mittippen.js, Zeile 93; ansicht/ende.js, Zeile 153)_
 - Tempo _(ansicht/raetsel/mittippen.js, Zeile 98; ansicht/raetsel/dirigent.js, Zeile 22)_
 - Spielart _(ansicht/raetsel/mittippen.js, Zeile 99)_
 - Mitspielen _(ansicht/raetsel/mittippen.js, Zeile 99)_
@@ -6324,17 +6324,17 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - 🎭 Das Abenteuer ist geschafft _(ansicht/ende.js, Zeile 22)_
 - 📖 Das hast du gelernt _(ansicht/ende.js, Zeile 24)_
 - … und noch … mehr im Notizbuch. _(ansicht/ende.js, Zeile 24)_
-- 🥜 Nussknacker … von … _(ansicht/ende.js, Zeile 25)_
-- 🎬 Abspann noch einmal _(ansicht/ende.js, Zeile 27)_
-- Ende _(ansicht/ende.js, Zeile 96, 97, 98)_
-- Ende. Das Abenteuer ist geschafft. _(ansicht/ende.js, Zeile 134, 150)_
-- Abspann _(ansicht/ende.js, Zeile 168)_
-- Anhalten _(ansicht/ende.js, Zeile 170)_
-- Überspringen _(ansicht/ende.js, Zeile 170)_
-- Weiter laufen':' _(ansicht/ende.js, Zeile 172)_
-- Shift _(ansicht/ende.js, Zeile 195)_
-- Control _(ansicht/ende.js, Zeile 195)_
-- Meta _(ansicht/ende.js, Zeile 195)_
+- 🥜 Nussknacker … von … _(ansicht/ende.js, Zeile 26)_
+- 🎬 Abspann noch einmal _(ansicht/ende.js, Zeile 28)_
+- Ende _(ansicht/ende.js, Zeile 97, 98, 99)_
+- Ende. Das Abenteuer ist geschafft. _(ansicht/ende.js, Zeile 135, 151)_
+- Abspann _(ansicht/ende.js, Zeile 169)_
+- Anhalten _(ansicht/ende.js, Zeile 171)_
+- Überspringen _(ansicht/ende.js, Zeile 171)_
+- Weiter laufen':' _(ansicht/ende.js, Zeile 173)_
+- Shift _(ansicht/ende.js, Zeile 196)_
+- Control _(ansicht/ende.js, Zeile 196)_
+- Meta _(ansicht/ende.js, Zeile 196)_
 
 <a id="unbeschrieben"></a>
 ## Noch nicht beschrieben
@@ -6366,6 +6366,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 5ef88e9 vom 2026-12-18
+Stand der Daten: Commit 1960c96 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

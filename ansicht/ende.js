@@ -22,6 +22,7 @@ function aktEnde(n,weiter,opt){
   setHTML(f.ov,`<div class="mbox"><div class="q" id="aktende-titel">${schluss?'🎭 Das Abenteuer ist geschafft':`🎭 Ende von Akt ${n}${A&&A.titel?`: ${esc(A.titel)}`:''}`}</div>
 <div class="aeblock"><h3>📜 ${gesamt?`${zahl(bl.length)[0].toUpperCase()+zahl(bl.length).slice(1)} von ${zahl(gesamt)} Notenblättern gerettet`:`${bl.length} ${bl.length===1?'Notenblatt':'Notenblätter'} gerettet`}</h3><div class="aeblaetter">${bl.map(b=>`<div class="aeblatt"><b>${esc(KATALOG.melodien[b.melodie]?KATALOG.melodien[b.melodie].name:'Notenblatt')}</b>${b.noten?notenbildVon(b.noten):''}</div>`).join('')}</div></div>
 <div class="aeblock"><h3>📖 Das hast du gelernt</h3><ul class="gel">${nb.gelernt.slice(0,4).map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul>${nb.gelernt.length>4?`<p class="note">… und noch ${nb.gelernt.length-4} mehr im Notizbuch.</p>`:''}</div>
+${schluss&&typeof uebernommenText==='function'&&uebernommenText()?`<p class="note spueb">${esc(uebernommenText())}</p>`:''}
 <div class="aeblock aeklein">${nk&&nk.gesamt?`<span>🥜 Nussknacker ${nk.gefunden} von ${nk.gesamt}</span>`:''}${ins.length?`<span>🎻 Instrumente: ${ins.map(i=>esc(i.name)).join(', ')}</span>`:''}</div>
 ${A&&Array.isArray(A.ausblick)&&A.ausblick.length?`<div class="aeblock aeausblick">${A.ausblick.map(l=>{const[w,t]=split(l);return bubble(w,t)}).join('')}</div>`:''}
 <div class="row2"><button class="btn gold" id="aeweiter">Weiter spielen</button>${schluss?'<button class="btn alt" id="aeabspann">🎬 Abspann noch einmal</button>':''}</div></div>`);

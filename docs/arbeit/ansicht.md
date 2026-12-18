@@ -1,5 +1,12 @@
 # Strang ansicht
 
+## Auftrag C: Spielstand übernehmen, erster Weg (18.12.2026, Branch `strang/ansicht`)
+**Stand:** gebaut, Qualitätstor grün. Dateien: `spielstand.js` (reiner Teil `SPIELSTAND`: packe, entpacke, vorschau, markiere, schranke; darunter die Seite unter Info und der Hinweis in der leeren App), `skripte.json` (nach `neuigkeiten.js`), `app.js` (zwei Zeilen: `spielstandKarte` in `info()`, `spielstandHinweis` in `map()`), `ansicht/ende.js` (Zeile `.spueb` im Schlussbild), `welt.css` (Abschnitt „Spielstand mitnehmen“), `tests/spielstand.test.js`, `tests/e2e/spielstand.spec.js`.
+- **Code:** `NUSS1.` + Form (`z` verdichtet mit deflate, `r` roh) + Base64url + `.` + CRC32 (acht Hexziffern, über Form und Daten, mit fester Kennung). Kein Schloss (Kommentar in der Datei). Länge: leerer Stand 180 Zeichen; Ende Akt 2 und Spielende bis etwa 2300 und 3100 (Obergrenze mit allen Orten erledigt und allen Merkzeichen).
+- **Mit:** `nuss-v2` (ganzes P samt `welt`) und `nuss-werkstatt-takt` ohne `versatz`. Nicht mit: `nuss-sw`, `nuss-offline-frage`. Das eigene Einmessen des Zielgeräts bleibt beim Übernehmen erhalten.
+- **Kennzeichnung:** `P.uebernommen` (Liste `TT.MM.JJJJ`, höchstens zehn) neben `P.welt`; `weltZustand` und `WELT.migriere` lesen nur `P.welt`. Sie wandert beim erneuten Mitnehmen mit. „Spielstand löschen“ (Info) setzt P zurück und löscht sie mit dem Fortschritt.
+- **Offen an den Auftraggeber:** Schranke ist 12 bis 19 mal 12 bis 19 plus/minus bis 99 (drei Aufgaben); ein Kind mit schriftlichem Malnehmen schafft sie mit Mühe. „Neu beginnen“ in der Spielwelt lässt die Kennzeichnung stehen.
+
 ## Auftrag A: Laufen (18.12.2026, Branch `strang/ansicht`)
 **Stand:** Kind und Pip laufen mit Bildfolge; im Zuschauerraum gehen sie auf dem Läufer in die Tiefe (B19 gebaut). Dateien: `ansicht/figuren.js` (Tabelle `LAUF_STREIFEN`, Wahl der Ansicht, Bild der Folge, Pips Lage), `ansicht/rein.js` (`massBei`, `kindHoeheBei`, `pipLageTiefe`), `ansicht/szene.js` (zwei Gruppen für die Folgen neben `#heldk`), eine Zeile in `ansicht/tippen.js` (`zurFigurSchauen` im Tiefenraum), `raeume/zuschauerraum.js`, `tools/paket.js` (nur `NICHT_IM_PAKET`), Tests `tests/ansicht-figuren.test.js`, `tests/e2e/figuren.spec.js`, `tests/e2e/szene.spec.js`.
 - **Streifen:** Junge und Pip in vier Richtungen (acht Bilder je Streifen, 640 hoch). Das Mädchen und alle Nebenfiguren haben keine: sie gleiten wie bisher mit dem Standbild (Hüpfen, im Zuschauerraum mit Rückenansicht nach oben und Frontansicht nach unten).

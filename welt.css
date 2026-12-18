@@ -901,3 +901,16 @@
   .nspip .av{width:44px;height:44px}.nsblatt .row2{margin-top:4px}.nszeile{margin:2px 0}
   .ov2.notenspiel .ns-knopf{flex-direction:row;gap:10px;min-height:48px}.ov2.notenspiel .ns-gross{font-size:1.15rem}.ov2.notenspiel .ns-kappe{font-size:1rem;padding:.05em .55em;border-bottom-width:3px}
 }
+
+/* ===== Spielstand mitnehmen und einfügen (spielstand.js, Seite unter Info) ===== */
+.spst .btn{min-height:44px}
+.spst .btn.sm{display:block;width:auto;margin:0 0 12px}
+.spst label{display:block;margin-top:12px;font-weight:700}
+.spst input[type=text],.spst textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border-radius:12px;border:2px solid #fff3;background:#0004;color:inherit;font:inherit;font-size:16px;min-height:44px}
+.spst textarea{min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all;resize:vertical}
+.spst input:focus,.spst textarea:focus{outline:3px solid var(--gold);outline-offset:2px}
+.spst .spl{font-weight:400;font-size:14px}
+.spst dl.spvor{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0}
+.spst dl.spvor dt{color:var(--soft)}.spst dl.spvor dd{margin:0;font-weight:700}
+.spst .spfehl{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#0003}
+.spueb{text-align:center;margin:6px 0 0}
