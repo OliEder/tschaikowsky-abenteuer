@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 26eb552 vom 2026-12-18
+Stand der Daten: Commit 02f5231 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -64,12 +64,12 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 
 | Kürzel | Sprecher | Zeilen im Drehbuch |
 | --- | --- | --- |
-| `E` | Erzählerin | 346 |
+| `E` | Erzählerin | 348 |
 | `T` | Tschaikowski | 268 |
 | `P` | Pip | 509 |
 | `K` | Mäusekönig | 36 |
 | `B` | Buchhändler | 22 |
-| `D` | Drehorgelspieler | 14 |
+| `D` | Drehorgelspieler | 55 |
 | `G` | Dirigent | 58 |
 | `H` | Händlerin | 18 |
 | `Z` | Bühnenbauer | 30 |
@@ -111,7 +111,7 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
 - _Geführte Szene: kein „Gespräch beenden“, jede Antwort führt weiter, bis die Szene endet. Wer neu lädt oder zurückgeht, beginnt sie beim nächsten Betreten neu (nach dem Stadtplan bei „Stolpern über Pip“)._
 - **Das Gespräch beginnt** – Wenn das Kind den Stadtplan hat: „Stolpern über Pip“. Sonst: „Das Foyer, kurz vor Weihnachten“.
 - <a id="kn-foyer-tsch_anfang-anfang"></a>**Abschnitt „Das Foyer, kurz vor Weihnachten“** `anfang`
-  - `FOY-tsch_anfang-01` **Erzählerin:** Sankt Petersburg, kurz vor Weihnachten. Im Foyer des Mariinski-Theaters ist es warm und hell.
+  - `FOY-tsch_anfang-01` **Erzählerin:** Sankt Petersburg, im Dezember. Im Foyer des Mariinski-Theaters ist es warm und hell.
   - `FOY-tsch_anfang-02` **Erzählerin:** Du tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ geprobt.
   - Das Kind: **„Wer kommt denn da so eilig?“**
     - <a id="kn-foyer-tsch_anfang-tsch"></a>**Abschnitt „Tschaikowski stellt sich vor“** `tsch`
@@ -554,58 +554,257 @@ _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
 
 _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `markt.spieler`_
 
-- **Das Gespräch beginnt** – Wenn das Kind den Namen „Marsch“ kennt und das Instrument „Querflöte“ noch nicht gesammelt ist: „Bitte“. Sonst: „Begrüßung“.
-- <a id="kn-markt-spieler-hallo"></a>**Abschnitt „Begrüßung“** `hallo`
-  - `MAR-spieler-01` **Drehorgelspieler:** Guten Tag! Kalt heute, was? Da helfen nur Musik und gebrannte Mandeln.
-  - Das Kind: **„Spielen Sie etwas?“**
-    - <a id="kn-markt-spieler-spielen"></a>**Abschnitt „Die Melodie der Drehorgel“** `spielen`
-      - `MAR-spieler-02` **Drehorgelspieler:** Dreh ruhig selbst an der Kurbel! Die Melodie stammt aus dem neuen Ballett.
-      - `MAR-spieler-03` **Drehorgelspieler:** Im Frühjahr hat man sie schon im Konzert gespielt. Jetzt summt sie die halbe Stadt.
-      - Das Kind: **„Danke!“**
+- **Das Gespräch beginnt** – Wenn das Kind den Namen „Marsch“ kennt und das Instrument „Querflöte“ noch nicht gesammelt ist: „Bitte orgel“. Wenn das Instrument „Querflöte“ noch nicht gesammelt ist: „Bitte“. Wenn die Turmuhr zehn geschlagen hat und die Turmuhr noch nicht zehn geschlagen hat: „Blatt2“. Wenn die Turmuhr zehn geschlagen hat und die Turmuhr noch nicht zehn geschlagen hat: „Tipp3“. Wenn Akt 4 abgeschlossen ist: „Wieder5“. Wenn Akt 3 abgeschlossen ist: „Wieder4“. Wenn Akt 2 abgeschlossen ist: „Wieder3“. Wenn das Kind das erste Notenblatt zusammengesetzt hat, das Kind „Die Zahlen des Gehilfen“ gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist: „Wieder2 b“. Wenn das Kind das erste Notenblatt zusammengesetzt hat, das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist: „Wieder2 a“. Wenn das Kind das erste Notenblatt zusammengesetzt hat: „Wieder2 c“. Wenn das Kind „Die Zahlen des Gehilfen“ gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist: „Wieder1 b“. Wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist: „Wieder1 a“. Sonst: „Wieder1 c“.
+- <a id="kn-markt-spieler-wieder1_c"></a>**Abschnitt „Wieder1 c“** `wieder1_c`
+  - `MAR-spieler-01` **Drehorgelspieler:** Da bist du ja wieder! Kalt heute, was?
+  - Das Kind: **„Und wie! Sind Ihre Finger wieder warm, Grischa?“**
+    - <a id="kn-markt-spieler-finger"></a>**Abschnitt „Finger“** `finger`
+      - `MAR-spieler-02` **Drehorgelspieler:** Ha, und wie! Dank dir kann ich wieder selbst kurbeln.
+      - Das Kind: **„Das freut mich!“**
         - → Ende des Gesprächs
-  - Das Kind: **„Haben Sie hier Papier gesehen?“**
-    - <a id="kn-markt-spieler-blatt"></a>**Abschnitt „Das Blatt Papier“** `blatt`
-      - `MAR-spieler-04` **Drehorgelspieler:** Papier? Heute Morgen flog ein Blatt über den Platz.
-      - `MAR-spieler-05` **Drehorgelspieler:** Es blieb bei einem Stand mit Laternen hängen.
-      - Das Kind: **„Danke!“**
+  - Das Kind: **„Mir ist warm, ich bin den ganzen Weg gerannt.“**
+    - <a id="kn-markt-spieler-eilig_c"></a>**Abschnitt „Eilig c“** `eilig_c`
+      - `MAR-spieler-03` **Drehorgelspieler:** Gerannt? Und wohin so eilig, wenn ich fragen darf?
+      - Das Kind: **„Haben Sie hier Papier gesehen?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+        - <a id="kn-markt-spieler-blatt"></a>**Abschnitt „Das Blatt Papier“** `blatt`
+          - `MAR-spieler-04` **Drehorgelspieler:** Papier? Heute Morgen flog ein Blatt über den Platz.
+          - `MAR-spieler-05` **Drehorgelspieler:** Es blieb bei einem Stand mit Laternen hängen.
+          - Das Kind: **„Ich finde den Stand nicht, Grischa.“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+            - <a id="kn-markt-spieler-blatt2"></a>**Abschnitt „Blatt2“** `blatt2`
+              - `MAR-spieler-06` **Drehorgelspieler:** Der Wind war heute früh ziemlich frech. Such die Stände noch einmal ab, auch dicht über dem Boden.
+              - `MAR-spieler-07` **Drehorgelspieler:** Ein Blatt, das dort nicht hingehört, fällt dir bestimmt auf.
+              - Das Kind: **„Danke, Grischa!“**
+                - → Ende des Gesprächs
+          - Das Kind: **„Danke, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Das verrate ich nicht!“**
         - → Ende des Gesprächs
-  - Das Kind: **„Kennen Sie jemanden vom Theater?“**
-    - <a id="kn-markt-spieler-gehilfe"></a>**Abschnitt „Tschaikowskis Gehilfe (Tipp zum Schloss)“** `gehilfe`
-      - `MAR-spieler-06` **Drehorgelspieler:** Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.
-      - `MAR-spieler-07` **Drehorgelspieler:** Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.
-      - → Notizbuch: „Die Zahlen des Gehilfen“ wird eingetragen (Tipp).
-      - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
-        - `MAR-spieler-08` **Drehorgelspieler:** Den Gehilfen? Von dem habe ich dir schon erzählt. Steht bestimmt in deinem Notizbuch! _(Wiederholung)_
-      - Das Kind: **„Danke für den Tipp!“**
+  - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - <a id="kn-markt-spieler-weiter1"></a>**Abschnitt „Weiter1“** `weiter1`
+      - `MAR-spieler-08` **Drehorgelspieler:** Mach ich! Die Kurbel hält mich auf Trab, da friere ich nicht.
+      - Das Kind: **„Bis bald, Grischa!“**
         - → Ende des Gesprächs
-  - Das Kind: **„Frohe Weihnachten!“**
-    - → Ende des Gesprächs
+- <a id="kn-markt-spieler-wieder1_a"></a>**Abschnitt „Wieder1 a“** `wieder1_a`
+  - `MAR-spieler-09` **Drehorgelspieler:** Da bist du ja wieder! Kalt heute, was?
+  - Das Kind: **„Und wie! Sind Ihre Finger wieder warm, Grischa?“**
+    - → weiter bei „Finger“ ([steht oben](#kn-markt-spieler-finger))
+  - Das Kind: **„Mir ist warm, ich bin den ganzen Weg gerannt.“**
+    - <a id="kn-markt-spieler-eilig_a"></a>**Abschnitt „Eilig a“** `eilig_a`
+      - `MAR-spieler-10` **Drehorgelspieler:** Gerannt? Und wohin so eilig, wenn ich fragen darf?
+      - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“** _(nur, wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+        - <a id="kn-markt-spieler-gehilfe"></a>**Abschnitt „Tschaikowskis Gehilfe (Tipp zum Schloss)“** `gehilfe`
+          - `MAR-spieler-11` **Drehorgelspieler:** Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.
+          - `MAR-spieler-12` **Drehorgelspieler:** Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.
+          - → Notizbuch: „Die Zahlen des Gehilfen“ wird eingetragen (Tipp).
+          - Das Kind: **„Danke für den Tipp, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Haben Sie hier Papier gesehen?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+        - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
+      - Das Kind: **„Das verrate ich nicht!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - → weiter bei „Weiter1“ ([steht oben](#kn-markt-spieler-weiter1))
+- <a id="kn-markt-spieler-wieder1_b"></a>**Abschnitt „Wieder1 b“** `wieder1_b`
+  - `MAR-spieler-13` **Drehorgelspieler:** Da bist du ja wieder! Kalt heute, was?
+  - Das Kind: **„Und wie! Sind Ihre Finger wieder warm, Grischa?“**
+    - → weiter bei „Finger“ ([steht oben](#kn-markt-spieler-finger))
+  - Das Kind: **„Mir ist warm, ich bin den ganzen Weg gerannt.“**
+    - <a id="kn-markt-spieler-eilig_b"></a>**Abschnitt „Eilig b“** `eilig_b`
+      - `MAR-spieler-14` **Drehorgelspieler:** Gerannt? Und wohin so eilig, wenn ich fragen darf?
+      - Das Kind: **„Ich komme beim Schloss im Büro nicht weiter, Grischa.“** _(nur, wenn das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+        - <a id="kn-markt-spieler-tipp2"></a>**Abschnitt „Tipp2“** `tipp2`
+          - `MAR-spieler-15` **Drehorgelspieler:** Ein Schloss im Büro, ja? Der Gehilfe nimmt Zahlen, die ihm ständig vor Augen sind.
+          - `MAR-spieler-16` **Drehorgelspieler:** Schau dich dort in Ruhe um, ob dir irgendwo eine Zahl auffällt.
+          - Das Kind: **„Das hilft mir noch nicht weiter, Grischa.“** _(nur, wenn das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+            - <a id="kn-markt-spieler-tipp3"></a>**Abschnitt „Tipp3“** `tipp3`
+              - `MAR-spieler-17` **Drehorgelspieler:** Nicht aufgeben! Im Büro steht die Zahl bestimmt dort, wo jeder sie sieht.
+              - `MAR-spieler-18` **Drehorgelspieler:** Lass den Blick durch den Raum wandern, bis dir etwas mit Zahlen darauf auffällt.
+              - Das Kind: **„Danke, Grischa!“**
+                - → Ende des Gesprächs
+          - Das Kind: **„Danke, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Haben Sie hier Papier gesehen?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+        - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
+      - Das Kind: **„Das verrate ich nicht!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - → weiter bei „Weiter1“ ([steht oben](#kn-markt-spieler-weiter1))
+- <a id="kn-markt-spieler-wieder2_c"></a>**Abschnitt „Wieder2 c“** `wieder2_c`
+  - `MAR-spieler-19` **Drehorgelspieler:** Na, wen haben wir denn da? Du strahlst ja richtig!
+  - Das Kind: **„Ich war bei Tschaikowski!“** _(nur, wenn Tschaikowski das ganze erste Blatt gesehen hat)_
+    - <a id="kn-markt-spieler-t_tsch"></a>**Abschnitt „T tsch“** `t_tsch`
+      - `MAR-spieler-20` **Drehorgelspieler:** Beim großen Tschaikowski! Und, war er freundlich zu dir?
+      - Das Kind: **„Sehr freundlich!“**
+        - <a id="kn-markt-spieler-t_tsch_r"></a>**Abschnitt „T tsch r“** `t_tsch_r`
+          - `MAR-spieler-21` **Drehorgelspieler:** Große Künstler sind oft mit den Gedanken woanders. Aber ihre Musik wärmt uns alle.
+          - Das Kind: **„Das stimmt, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Er hatte viel zu tun.“**
+        - → weiter bei „T tsch r“ ([steht oben](#kn-markt-spieler-t_tsch_r))
+  - Das Kind: **„Ich habe ein ganzes Notenblatt gefunden.“** _(nur, wenn das Kind das erste Notenblatt zusammengesetzt hat)_
+    - <a id="kn-markt-spieler-ganzes"></a>**Abschnitt „Ganzes“** `ganzes`
+      - `MAR-spieler-22` **Drehorgelspieler:** Ein ganzes Blatt! Dann hat sich das Suchen gelohnt.
+      - Das Kind: **„Das finde ich auch!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Ich muss gleich weiter, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - <a id="kn-markt-spieler-weiter2"></a>**Abschnitt „Weiter2“** `weiter2`
+      - `MAR-spieler-23` **Drehorgelspieler:** Dann lauf! Und nimm dein Strahlen mit.
+      - Das Kind: **„Bis bald, Grischa!“**
+        - → Ende des Gesprächs
+- <a id="kn-markt-spieler-wieder2_a"></a>**Abschnitt „Wieder2 a“** `wieder2_a`
+  - `MAR-spieler-24` **Drehorgelspieler:** Na, wen haben wir denn da? Du strahlst ja richtig!
+  - Das Kind: **„Ich war bei Tschaikowski!“** _(nur, wenn Tschaikowski das ganze erste Blatt gesehen hat)_
+    - → weiter bei „T tsch“ ([steht oben](#kn-markt-spieler-t_tsch))
+  - Das Kind: **„Ich habe ein ganzes Notenblatt gefunden.“** _(nur, wenn das Kind das erste Notenblatt zusammengesetzt hat)_
+    - → weiter bei „Ganzes“ ([steht oben](#kn-markt-spieler-ganzes))
+  - Das Kind: **„Ich suche jemanden vom Theater. Kennen Sie da wen?“** _(nur, wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+    - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
+  - Das Kind: **„Ich muss gleich weiter, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - → weiter bei „Weiter2“ ([steht oben](#kn-markt-spieler-weiter2))
+- <a id="kn-markt-spieler-wieder2_b"></a>**Abschnitt „Wieder2 b“** `wieder2_b`
+  - `MAR-spieler-25` **Drehorgelspieler:** Na, wen haben wir denn da? Du strahlst ja richtig!
+  - Das Kind: **„Ich war bei Tschaikowski!“** _(nur, wenn Tschaikowski das ganze erste Blatt gesehen hat)_
+    - → weiter bei „T tsch“ ([steht oben](#kn-markt-spieler-t_tsch))
+  - Das Kind: **„Ich habe ein ganzes Notenblatt gefunden.“** _(nur, wenn das Kind das erste Notenblatt zusammengesetzt hat)_
+    - → weiter bei „Ganzes“ ([steht oben](#kn-markt-spieler-ganzes))
+  - Das Kind: **„Nur halb: Das Zahlenschloss im Büro klemmt noch.“** _(nur, wenn das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+    - → weiter bei „Tipp2“ ([steht oben](#kn-markt-spieler-tipp2))
+  - Das Kind: **„Ich muss gleich weiter, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - → weiter bei „Weiter2“ ([steht oben](#kn-markt-spieler-weiter2))
+- <a id="kn-markt-spieler-wieder3"></a>**Abschnitt „Wieder3“** `wieder3`
+  - `MAR-spieler-26` **Drehorgelspieler:** Guten Tag! Du siehst aus, als hättest du viel erlebt.
+  - Das Kind: **„Stimmt! Im Theater wird schon getanzt.“** _(nur, wenn Akt 2 abgeschlossen ist)_
+    - <a id="kn-markt-spieler-getanzt"></a>**Abschnitt „Getanzt“** `getanzt`
+      - `MAR-spieler-27` **Drehorgelspieler:** Getanzt, schau an! Das muss schön aussehen.
+      - Das Kind: **„Ja, und wie!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Woran sehen Sie das?“**
+    - <a id="kn-markt-spieler-schuhe"></a>**Abschnitt „Schuhe“** `schuhe`
+      - `MAR-spieler-28` **Drehorgelspieler:** An deinen Schuhen! Wer so viel Schnee daran hat, war überall.
+      - Das Kind: **„Ha, stimmt!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Haben Sie eine neue Walze, Grischa?“** _(nur, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat)_
+    - <a id="kn-markt-spieler-t_walze"></a>**Abschnitt „T walze“** `t_walze`
+      - `MAR-spieler-29` **Drehorgelspieler:** Ja, die Walze mit dem Trepak! Kennst du den Tanz schon?
+      - Das Kind: **„Ja, aus dem Ballettsaal!“**
+        - <a id="kn-markt-spieler-t_walze_r"></a>**Abschnitt „T walze r“** `t_walze_r`
+          - `MAR-spieler-30` **Drehorgelspieler:** Dann hör ihn dir an der Drehorgel an! Bei diesem Tanz möchte man gleich mitstampfen.
+          - Das Kind: **„Mache ich, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Noch nicht richtig.“**
+        - → weiter bei „T walze r“ ([steht oben](#kn-markt-spieler-t_walze_r))
+  - Das Kind: **„Ich muss gleich weiter, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - <a id="kn-markt-spieler-weiter3"></a>**Abschnitt „Weiter3“** `weiter3`
+      - `MAR-spieler-31` **Drehorgelspieler:** Dann geh nur! Wer so viel erlebt, hat viel zu tun.
+      - Das Kind: **„Bis bald, Grischa!“**
+        - → Ende des Gesprächs
+- <a id="kn-markt-spieler-wieder4"></a>**Abschnitt „Wieder4“** `wieder4`
+  - `MAR-spieler-32` **Drehorgelspieler:** In der ganzen Stadt liegt heute etwas in der Luft.
+  - Das Kind: **„Das ist die Aufführung! Bald ist es so weit.“** _(nur, wenn Akt 4 noch nicht abgeschlossen ist)_
+    - <a id="kn-markt-spieler-t_auffuehrung"></a>**Abschnitt „T auffuehrung“** `t_auffuehrung`
+      - `MAR-spieler-33` **Drehorgelspieler:** Ich weiß, die ganze Stadt spricht davon! Wirst du dabei sein?
+      - Das Kind: **„Ich hoffe es sehr!“**
+        - <a id="kn-markt-spieler-t_auffuehrung_r"></a>**Abschnitt „T auffuehrung r“** `t_auffuehrung_r`
+          - `MAR-spieler-34` **Drehorgelspieler:** Dann wird es ein großer Abend für dich. Ich wünsche dir viel Freude!
+          - Das Kind: **„Danke, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Ich helfe hinter der Bühne.“**
+        - → weiter bei „T auffuehrung r“ ([steht oben](#kn-markt-spieler-t_auffuehrung_r))
+  - Das Kind: **„Ich rieche nur Ihre Mandeln.“**
+    - <a id="kn-markt-spieler-mandeln"></a>**Abschnitt „Mandeln“** `mandeln`
+      - `MAR-spieler-35` **Drehorgelspieler:** Ha! Dann nimm dir eine Handvoll für den Weg.
+      - `MAR-spieler-36` **Erzählerin:** Du knabberst im Gehen. Die Handvoll schmeckt süß und warm.
+      - Das Kind: **„Danke, Grischa!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Ich muss gleich weiter, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - <a id="kn-markt-spieler-weiter4"></a>**Abschnitt „Weiter4“** `weiter4`
+      - `MAR-spieler-37` **Drehorgelspieler:** Dann lauf, es liegt ja etwas in der Luft! Pass auf dich auf.
+      - Das Kind: **„Bis bald, Grischa!“**
+        - → Ende des Gesprächs
+- <a id="kn-markt-spieler-wieder5"></a>**Abschnitt „Wieder5“** `wieder5`
+  - `MAR-spieler-38` **Drehorgelspieler:** Hörst du das? Die ganze Stadt summt jetzt die Melodien aus dem Ballett!
+  - Das Kind: **„Ich habe die Aufführung gesehen, Grischa!“** _(nur, wenn Akt 4 abgeschlossen ist)_
+    - <a id="kn-markt-spieler-nachher"></a>**Abschnitt „Nachher“** `nachher`
+      - `MAR-spieler-39` **Drehorgelspieler:** Dann hast du es selbst gehört! Welcher Tanz hat dir am besten gefallen?
+      - Das Kind: **„Der Trepak!“**
+        - <a id="kn-markt-spieler-nachher_r"></a>**Abschnitt „Nachher r“** `nachher_r`
+          - `MAR-spieler-40` **Drehorgelspieler:** Eine gute Wahl! Die Melodie summe ich heute noch auf dem ganzen Heimweg.
+          - Das Kind: **„Bis bald, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Der Tanz der Zuckerfee.“**
+        - → weiter bei „Nachher r“ ([steht oben](#kn-markt-spieler-nachher_r))
+  - Das Kind: **„Ich muss gleich weiter, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - <a id="kn-markt-spieler-weiter5"></a>**Abschnitt „Weiter5“** `weiter5`
+      - `MAR-spieler-41` **Drehorgelspieler:** Komm bald wieder! Mit dir plaudere ich immer gern.
+      - Das Kind: **„Bis bald, Grischa!“**
+        - → Ende des Gesprächs
 - <a id="kn-markt-spieler-bitte"></a>**Abschnitt „Bitte“** `bitte`
-  - `MAR-spieler-09` **Drehorgelspieler:** Du kannst ja schon die Kurbel drehen! Mir sind vor Kälte die Finger ganz steif.
-  - `MAR-spieler-10` **Drehorgelspieler:** Drehst du kurz für mich, schön gleichmäßig? Dann wärme ich mir die Hände.
+  - `MAR-spieler-42` **Drehorgelspieler:** Hallo, du! Meine Finger sind vor Kälte ganz steif.
+  - `MAR-spieler-43` **Drehorgelspieler:** Kannst du für mich ein wenig an der Drehorgel kurbeln, schön gleichmäßig? Dann wärme ich mir die Hände.
   - Das Kind: **„Ja, gern!“**
     - <a id="kn-markt-spieler-drehen"></a>**Abschnitt „Selbst an der Kurbel drehen“** `drehen`
-      - `MAR-spieler-11` **Erzählerin:** Du drehst die Kurbel, ganz gleichmäßig: eins, zwei, eins, zwei. Der Marsch klingt über den Markt.
-      - `MAR-spieler-12` **Drehorgelspieler:** Genau im Takt! Jetzt sind meine Finger wieder warm.
+      - `MAR-spieler-44` **Erzählerin:** Du nimmst die Kurbel in die Hand und drehst, ganz gleichmäßig: eins, zwei, drei, vier.
+      - `MAR-spieler-45` **Erzählerin:** Eine schwungvolle Melodie klingt über den Markt.
       - → Dazu erklingt „Marsch“ (Drehorgelfassung), später mit dem Taktspiel.
-      - Das Kind: **„Gern geschehen!“**
-        - → Das Instrument „Querflöte“ ist in der Sammlung. Das Kind bekommt „Querflöte“.
-        - <a id="kn-markt-spieler-geschenk"></a>**Abschnitt „Die Flöte als Geschenk“** `geschenk`
-          - `MAR-spieler-13` **Drehorgelspieler:** Zum Dank schenke ich dir meine alte Flöte. Die habe ich als Junge gespielt, sie klingt hell wie ein Vogel.
-          - `MAR-spieler-14` **Pip:** Eine Flöte! Sie steckt in deiner Tasche. Nimm sie in die Hand, dann kannst du deine Melodien spielen.
-          - → Danach zeigt das Spiel: tasche.
-          - Das Kind: **„Vielen Dank!“**
-            - → Ende des Gesprächs
+      - Das Kind: **„Geschafft!“**
+        - <a id="kn-markt-spieler-lob"></a>**Abschnitt „Lob“** `lob`
+          - `MAR-spieler-46` **Drehorgelspieler:** Genau im Takt! Jetzt sind meine Finger wieder warm.
+          - Das Kind: **„Gern geschehen!“**
+            - → Das Instrument „Querflöte“ ist in der Sammlung. Das Kind bekommt „Querflöte“.
+            - <a id="kn-markt-spieler-geschenk"></a>**Abschnitt „Die Flöte als Geschenk“** `geschenk`
+              - `MAR-spieler-47` **Drehorgelspieler:** Zum Dank schenke ich dir meine alte Flöte. Die habe ich als Junge gespielt, sie klingt hell wie ein Vogel.
+              - `MAR-spieler-48` **Pip:** Eine Flöte! Sie steckt in deiner Tasche: Nimm sie in die Hand, dann kannst du deine Melodien spielen.
+              - → Danach zeigt das Spiel: tasche.
+              - Das Kind: **„Vielen Dank!“**
+                - → weiter bei „Vorstellung“ ([steht unten](#kn-markt-spieler-vorstellung))
   - Das Kind: **„Später vielleicht.“**
-    - → weiter bei „Begrüßung“ ([steht oben](#kn-markt-spieler-hallo))
+    - <a id="kn-markt-spieler-spaeter"></a>**Abschnitt „Spaeter“** `spaeter`
+      - `MAR-spieler-49` **Drehorgelspieler:** Das ist in Ordnung. Ich puste mir so lange in die Hände.
+      - Das Kind: **„Bis bald!“**
+        - → Ende des Gesprächs
+- <a id="kn-markt-spieler-bitte_orgel"></a>**Abschnitt „Bitte orgel“** `bitte_orgel`
+  - `MAR-spieler-50` **Drehorgelspieler:** Du kannst ja schon die Kurbel drehen! Mir sind vor Kälte die Finger ganz steif.
+  - `MAR-spieler-51` **Drehorgelspieler:** Drehst du kurz für mich, schön gleichmäßig? Dann wärme ich mir die Hände.
+  - Das Kind: **„Ja, gern!“**
+    - → weiter bei „Selbst an der Kurbel drehen“ ([steht oben](#kn-markt-spieler-drehen))
+  - Das Kind: **„Später vielleicht.“**
+    - → weiter bei „Spaeter“ ([steht oben](#kn-markt-spieler-spaeter))
+- <a id="kn-markt-spieler-vorstellung"></a>**Abschnitt „Vorstellung“** `vorstellung`
+  - `MAR-spieler-52` **Drehorgelspieler:** Ich heiße übrigens Grischa, und ich stehe schon viele Jahre auf diesem Markt.
+  - `MAR-spieler-53` **Drehorgelspieler:** Viele Leute vom Theater kaufen bei mir Mandeln.
+  - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“** _(nur, wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+    - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
+  - Das Kind: **„Wie heißt Ihre Drehorgel?“**
+    - <a id="kn-markt-spieler-scharmanka"></a>**Abschnitt „Scharmanka“** `scharmanka`
+      - `MAR-spieler-54` **Drehorgelspieler:** Das ist eine Scharmanka. So heißt die Drehorgel bei uns in Russland.
+      - `MAR-spieler-55` **Drehorgelspieler:** Das Wort kommt von einem alten deutschen Lied, „Scharmante Katharine“.
+      - Das Kind: **„Und die Melodie, Grischa?“**
+        - <a id="kn-markt-spieler-walze"></a>**Abschnitt „Walze“** `walze`
+          - `MAR-spieler-56` **Drehorgelspieler:** Die Walze mit der Ballettmelodie ist ganz neu.
+          - `MAR-spieler-57` **Drehorgelspieler:** Die Stadt kennt sie seit dem Konzert im Frühjahr.
+          - Das Kind: **„Danke, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Danke, Grischa!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Freut mich, Grischa!“**
+    - → Ende des Gesprächs
 
 <a id="ort-markt-nuss"></a>
 #### Versteckter Nussknacker
 
 _Links im Bild · Kennung `markt.nuss`_
 
-- **Beim ersten Fund:** Er verrät Zusatzwissen „Der Dresdner Striezelmarkt“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 22“).
-  - `MAR-nuss-01` **Erzählerin:** Zwischen den Waren eines Standes steht ein winziger Nussknacker. Er flüstert: Den Dresdner Striezelmarkt gab es schon 1434.
+- **Beim ersten Fund:** Er verrät Zusatzwissen „Der Nussknacker wird nicht allein …“ fürs Notizbuch. Der Fund zählt im Notizbuch („Nussknacker n von 22“).
+  - `MAR-nuss-01` **Erzählerin:** Zwischen den Waren eines Standes steht ein winziger Nussknacker. Er flüstert: Vor dem Ballett spielt man die Oper „Iolanta“.
   - `MAR-nuss-02` **Pip:** Ein Fund für dein Notizbuch! Und jetzt weiter mit den Notenblättern.
 
 <a id="ort-markt-wegweiser"></a>
@@ -670,7 +869,7 @@ _Oben in der Mitte im Bild · Kennung `buero.bild`_
 
 - **Beim ersten Antippen**:
   - `BUE-bild-01` **Erzählerin:** Ein Gemälde: ein ernster Mann in Uniform, mit Bart und vielen Orden.
-  - `BUE-bild-02` **Pip:** Das ist der Zar! Bis 1917 regierte in Russland ein Zar.
+  - `BUE-bild-02` **Pip:** Das ist der Zar! Er herrscht über ganz Russland.
   - → Notizbuch: „Der Zar“ wird eingetragen ([Zusatzwissen](#nb-zar)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
   - `BUE-bild-03` **Erzählerin:** Der Zar schaut streng.
@@ -868,7 +1067,7 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
     - `ARB-tsch-51` **Tschaikowski:** Mein zweites Blatt auf dem Pult … klingt es nicht nach Schritten? _(Rat 1)_
     - `ARB-tsch-52` **Tschaikowski:** Diese Melodie hast du schon gehört, da bin ich sicher. Sag mir am Pult, wie sie heißt! _(Rat 2)_
   - _Wenn Tschaikowski das ganze zweite Blatt gesehen hat, das Stück auf dem zweiten Blatt noch nicht benannt ist und das Kind den Namen „Marsch“ noch nicht kennt:_
-    - `ARB-tsch-53` **Tschaikowski:** Eins, zwei, eins, zwei … Wo habe ich diese Melodie nur gehört? Irgendwo draußen. _(Rat 1)_
+    - `ARB-tsch-53` **Tschaikowski:** Eins, zwei, drei, vier … Wo habe ich diese Melodie nur gehört? Irgendwo draußen. _(Rat 1)_
     - `ARB-tsch-54` **Tschaikowski:** Jetzt weiß ich es wieder: Auf dem Weihnachtsmarkt dreht jemand eine Kurbel! _(Rat 2)_
   - _Wenn das Kind das zweite Notenblatt zusammengesetzt hat und Tschaikowski das ganze zweite Blatt noch nicht gesehen hat:_
     - `ARB-tsch-55` **Tschaikowski:** Du schaust schon wieder so geheimnisvoll drein. Hast du etwas für mich? _(Rat 1)_
@@ -1107,7 +1306,7 @@ _Rechts im Bild · Kennung `arbeitszimmer.klavier`_
   - `ARB-klavier-05` **Tschaikowski:** Am Klavier spiele ich dir gern vor. Leg dein Notenblatt auf das Pult daneben!
 - **Selbst spielen:** Danach bietet das Spiel an, auf dem Instrument „Klavier“ selbst zu spielen: jede Melodie, die das Kind gehört und benannt hat. Hat es eine gespielt, sagt Tschaikowski dazu:
   - Das Kind: **„Marsch“** _(selbst gespielt)_
-    - `ARB-klavier-06` **Tschaikowski:** Bravo! Eins, zwei, eins, zwei: Bei dir marschiert die Musik richtig los.
+    - `ARB-klavier-06` **Tschaikowski:** Bravo! Eins, zwei, drei, vier: Bei dir marschiert die Musik richtig los.
   - Das Kind: **„Blumenwalzer“** _(selbst gespielt)_
     - `ARB-klavier-07` **Tschaikowski:** Wunderbar! Eins, zwei, drei, eins, zwei, drei: Da möchte man sich gleich im Kreis drehen.
   - Das Kind: **„Tanz der Zuckerfee“** _(selbst gespielt)_
@@ -1148,7 +1347,7 @@ _Wenn das Kind das erste Notenblatt zusammengesetzt hat und Tschaikowski das gan
     - `ARB-notenpult-06` **Tschaikowski:** Das Blatt bleibt hier auf dem Pult. Das erste von acht! Komm, ich muss dir noch etwas sagen. _(richtig)_
     - → Notizbuch: „Das erste Notenblatt“ wird eingetragen. Notenblatt 1 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des ersten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Marsch“** _(falsch; Tschaikowski spielt zum Vergleich „Marsch“)_
-    - `ARB-notenpult-07` **Tschaikowski:** So klingt der Marsch. Zähl mit: eins, zwei, eins, zwei. Und jetzt hör noch einmal mein Blatt! _(falsch)_
+    - `ARB-notenpult-07` **Tschaikowski:** So klingt der Marsch. Zähl mit: eins, zwei, drei, vier. Und jetzt hör noch einmal mein Blatt! _(falsch)_
   - Das Kind: **„Tanz der Zuckerfee“** _(falsch; Tschaikowski spielt zum Vergleich „Tanz der Zuckerfee“)_
     - `ARB-notenpult-08` **Tschaikowski:** So klingt der Tanz der Zuckerfee, wie kleine Glöckchen. Hörst du den Unterschied zu meinem Blatt? _(falsch)_
   - Das Kind: **„Ouvertüre“ oder „Trepak“ oder „Chinesischer Tanz“ oder „Arabischer Tanz“ oder „Spanischer Tanz“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
@@ -1184,7 +1383,7 @@ _Wenn das Kind das zweite Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult2-04` **Tschaikowski:** Kennst du diese Melodie aus der Stadt? Wie heißt das Stück?
   - _Zur Wahl stehen jeder Melodienname, den das Kind schon kennt (von den Hören-Orten), dazu „Bitte noch einmal vorspielen.“ und „Ich weiß es noch nicht.“; vorspielen lassen geht jederzeit wieder._
   - Das Kind: **„Marsch“** _(richtig)_
-    - `ARB-notenpult2-05` **Tschaikowski:** Richtig, der Marsch! Hör nur: eins, zwei, eins, zwei, wie Schritte. _(richtig)_
+    - `ARB-notenpult2-05` **Tschaikowski:** Richtig, der Marsch! Hör nur: eins, zwei, drei, vier, wie Schritte. _(richtig)_
     - `ARB-notenpult2-06` **Tschaikowski:** Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. Das zweite Blatt liegt auf dem Pult! _(richtig)_
     - → Notizbuch: „Das zweite Notenblatt“ wird eingetragen. Notenblatt 2 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des zweiten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Blumenwalzer“** _(falsch; Tschaikowski spielt zum Vergleich „Blumenwalzer“)_
@@ -1228,7 +1427,7 @@ _Wenn das Kind das dritte Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult3-06` **Tschaikowski:** Hörst du, wie hell sie klingt? Die tiefen Streicher haben Pause. Das dritte Blatt liegt auf dem Pult! _(richtig)_
     - → Notizbuch: „Das dritte Notenblatt“ wird eingetragen. Notenblatt 3 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des dritten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Marsch“** _(falsch; Tschaikowski spielt zum Vergleich „Marsch“)_
-    - `ARB-notenpult3-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt wirbelt viel leichter, hör noch einmal! _(falsch)_
+    - `ARB-notenpult3-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, drei, vier, wie Schritte. Mein Blatt wirbelt viel leichter, hör noch einmal! _(falsch)_
   - Das Kind: **„Blumenwalzer“** _(falsch; Tschaikowski spielt zum Vergleich „Blumenwalzer“)_
     - `ARB-notenpult3-08` **Tschaikowski:** So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt hüpft im Zweiertakt. Hör noch einmal! _(falsch)_
   - Das Kind: **„Tanz der Zuckerfee“ oder „Trepak“ oder „Chinesischer Tanz“ oder „Arabischer Tanz“ oder „Spanischer Tanz“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
@@ -1394,7 +1593,7 @@ _Wenn das Kind das siebte Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult7-06` **Tschaikowski:** In vielen Aufführungen tanzen dazu Zuckerstangen. Das siebte Blatt liegt auf dem Pult! _(richtig)_
     - → Notizbuch: „Auf dem siebten Notenblatt steht …“ wird eingetragen. Notenblatt 7 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des siebten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Marsch“** _(falsch; Tschaikowski spielt zum Vergleich „Marsch“)_
-    - `ARB-notenpult7-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt ist viel wilder und schneller. Hör noch einmal! _(falsch)_
+    - `ARB-notenpult7-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, drei, vier, wie Schritte. Mein Blatt ist viel wilder und schneller. Hör noch einmal! _(falsch)_
   - Das Kind: **„Chinesischer Tanz“** _(falsch; Tschaikowski spielt zum Vergleich „Chinesischer Tanz“)_
     - `ARB-notenpult7-08` **Tschaikowski:** So klingt der Chinesische Tanz: hoch und hüpfend. Mein Blatt stampft. Hör noch einmal! _(falsch)_
   - Das Kind: **„Blumenwalzer“ oder „Tanz der Zuckerfee“ oder „Ouvertüre“ oder „Arabischer Tanz“ oder „Spanischer Tanz“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
@@ -4821,7 +5020,7 @@ Jedes Notenblatt ist zerrissen. Das Kind findet die Stücke, setzt sie zusammen,
 | **Halbes Notenblatt aus dem Büro** | [Papierkorb (Theaterbüro)](#ort-buero-papierkorb) | Ohne Bedingung; einfach finden |
 | **Halbes Notenblatt vom Markt** | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand) | Ohne Bedingung; einfach finden |
 
-- Tschaikowski zeigen: [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch), Abschnitt [„Das ganze Notenblatt (Anlaufstelle)“](#kn-arbeitszimmer-tsch-gefunden) (erst danach öffnet sich das Pult).
+- Tschaikowski zeigen: [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler), Abschnitt [„Ganzes“](#kn-markt-spieler-ganzes); [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler), Abschnitt [„Ganzes“](#kn-markt-spieler-ganzes); [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler), Abschnitt [„Ganzes“](#kn-markt-spieler-ganzes); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch), Abschnitt [„Das ganze Notenblatt (Anlaufstelle)“](#kn-arbeitszimmer-tsch-gefunden) (erst danach öffnet sich das Pult).
 - Notenpult: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult). Lösung: **Blumenwalzer**. Bei „Marsch“ oder „Tanz der Zuckerfee“ spielt Tschaikowski die falsche Melodie zum Vergleich vor.
 - Den Namen „Blumenwalzer“ erfährt das Kind bei [Spieluhr (Theaterbüro)](#ort-buero-spieluhr).
 - Tschaikowskis Rat zu diesem Blatt (Kennungen): ARB-tsch-61, ARB-tsch-62; ARB-tsch-63, ARB-tsch-64; ARB-tsch-65, ARB-tsch-66; ARB-tsch-67, ARB-tsch-68; ARB-tsch-69, ARB-tsch-70; ARB-tsch-71, ARB-tsch-72; ARB-tsch-73, ARB-tsch-74.
@@ -5188,7 +5387,7 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | <a id="nb-kolophonium"></a>**Kolophonium ist ein Harz. Tänzerinnen …** | Zusatzwissen | Kolophonium ist ein Harz. Tänzerinnen und Tänzer reiben ihre Schuhsohlen damit ein, dann rutschen sie auf dem glatten Boden nicht. | [Versteckter Nussknacker (Ballettsaal)](#ort-ballettsaal-nuss) |
 | <a id="nb-raenge"></a>**Im Zuschauerraum liegen die Plätze …** | Zusatzwissen | Im Zuschauerraum liegen die Plätze in mehreren Rängen übereinander, damit alle Gäste gut auf die Bühne sehen. | [Versteckter Nussknacker (Zuschauerraum)](#ort-zuschauerraum-nuss) |
 | <a id="nb-schneeflocken"></a>**Der Tanz der Schneeflocken** | Zusatzwissen | In vielen Aufführungen rieselt beim Tanz der Schneeflocken Schnee aus Papier auf die Bühne. | [Versteckter Nussknacker (Werkstatt des Bühnenbauers)](#ort-buehnenbau-nuss) |
-| <a id="nb-striezelmarkt"></a>**Der Dresdner Striezelmarkt** | Zusatzwissen | Der Dresdner Striezelmarkt ist einer der ältesten Weihnachtsmärkte in Deutschland. Schon im Jahr 1434 wird er in alten Schriften erwähnt. | [Versteckter Nussknacker (Weihnachtsmarkt)](#ort-markt-nuss) |
+| <a id="nb-iolanta"></a>**Der Nussknacker wird nicht allein …** | Zusatzwissen | Der Nussknacker wird nicht allein aufgeführt: Am selben Abend spielt man davor Tschaikowskis Oper „Iolanta“, danach folgt das Ballett. | [Versteckter Nussknacker (Weihnachtsmarkt)](#ort-markt-nuss) |
 | <a id="nb-spieluhr"></a>**Wie eine Spieluhr funktioniert** | Zusatzwissen | In einer Spieluhr dreht sich eine Walze mit kleinen Stiften. Die Stifte zupfen die dünnen Metallzinken eines Kamms, und so entsteht die Melodie. | [Versteckter Nussknacker (Theaterbüro)](#ort-buero-nuss) |
 | <a id="nb-hoffmann_vielseitig"></a>**Hoffmann war vielseitig** | Zusatzwissen | E. T. A. Hoffmann war nicht nur Schriftsteller. Er arbeitete als Richter, hat Musik komponiert und gezeichnet. | [Versteckter Nussknacker (Buchladen)](#ort-buchladen-nuss) |
 | <a id="nb-tipp_fragen"></a>**Menschen fragen** | Tipp | Ein kleiner Nussknacker vor dem Theater hat verraten: Menschen wissen oft mehr, als sie von selbst erzählen. | [Versteckter Nussknacker (Vor dem Mariinski-Theater)](#ort-theater_aussen-nuss) |
@@ -5201,7 +5400,7 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | <a id="nb-handlung2"></a>**Die Geschichte, zweiter Teil** | Grundwissen | Die zweite Hälfte der Geschichte: Nach dem Schneewald kommen Clara und der Prinz ins Reich der Süßigkeiten. Die Fee empfängt sie in ihrem Schloss, es gibt ein Fest mit Tänzen aus aller Welt, und zum Schluss tanzen die Blumen einen Walzer. Am Ende ist Clara wieder zu Hause; jede Aufführung zeigt das ein wenig anders. | [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) |
 | <a id="nb-suessigkeiten"></a>**Das Reich der Süßigkeiten** | Grundwissen | Im Reich der Süßigkeiten tanzen Schokolade (spanischer Tanz), Kaffee (arabischer Tanz) und Tee (chinesischer Tanz). Beim Tanz der Rohrflöten tanzt in vielen Aufführungen Marzipan. | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) |
 | <a id="nb-blatt3"></a>**Das dritte Notenblatt** | Grundwissen | Auf dem dritten Notenblatt steht die Ouvertüre, das Stück ganz am Anfang, bevor der Vorhang aufgeht. Sie klingt hell und leicht, weil die tiefen Streicher Pause haben. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3) |
-| <a id="nb-blatt2"></a>**Das zweite Notenblatt** | Grundwissen | Auf dem zweiten Notenblatt steht der Marsch. Man zählt ihn: eins, zwei, eins, zwei, wie Schritte. Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2) |
+| <a id="nb-blatt2"></a>**Das zweite Notenblatt** | Grundwissen | Auf dem zweiten Notenblatt steht der Marsch. Man zählt ihn: eins, zwei, drei, vier, wie Schritte. Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2) |
 | <a id="nb-blatt1"></a>**Das erste Notenblatt** | Grundwissen | Auf dem ersten Notenblatt steht der Blumenwalzer. Einen Walzer zählt man so: eins, zwei, drei, eins, zwei, drei. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) |
 | <a id="nb-zar"></a>**Der Zar** | Zusatzwissen | Bis 1917 wurde Russland von einem Zaren regiert. | [Gemälde (Theaterbüro)](#ort-buero-bild) |
 | <a id="nb-erzgebirge"></a>**Nussknacker aus dem Erzgebirge** | Zusatzwissen | Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt. | [Schaufenster (Vor dem Buchladen)](#ort-buchladen_aussen-schaufenster) |
@@ -5870,14 +6069,14 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | Merkzeichen | Bedeutung | Gesetzt bei | Abgefragt bei |
 | --- | --- | --- | --- |
 | `akt1_ende` | Akt 1 ist abgeschlossen (Tschaikowski hat sich bedankt, jetzt geht es zur Probe; „Ankunft und Auftrag“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Blaue Tür (Foyer des Theaters)](#ort-foyer-zuschauerraum); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Aufgabenbuch](#aufgabenbuch) |
-| `akt2_ende` | Akt 2 ist abgeschlossen (Tschaikowski hat sich bedankt; „Durch den Schnee ins Süßigkeitenreich“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Zuschauerraum (Raumbild)](#raum-zuschauerraum); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt); [Aufgabenbuch](#aufgabenbuch); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte); [Karte, Station Kaffeehaus](#karte) |
-| `akt3_ende` | Akt 3 ist abgeschlossen (Tschaikowski hat sich bedankt; „Im Reich der Süßigkeiten“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8); [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2); [Hinauf auf die Probebühne (Zuschauerraum)](#ort-zuschauerraum-buehnentreppe); [Orchestergraben (Raumbild)](#raum-orchestergraben); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [Celesta (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-celesta); [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-celesta_b); [1. Ouvertüre (Loge)](#ort-loge-prog1); [2. Marsch (Loge)](#ort-loge-prog2); [3. Arabischer Tanz (Loge)](#ort-loge-prog3); [4. Chinesischer Tanz (Loge)](#ort-loge-prog4); [5. Trepak (Loge)](#ort-loge-prog5); [6. Tanz der Rohrflöten (Loge)](#ort-loge-prog6); [7. Blumenwalzer (Loge)](#ort-loge-prog7); [8. Tanz der Zuckerfee (Loge)](#ort-loge-prog8); [Aufgabenbuch](#aufgabenbuch) |
-| `akt4_ende` | Akt 4 ist abgeschlossen (Tschaikowski hat sich bedankt; „Orchester und Uraufführung“). | [Tschaikowski (Loge)](#ort-loge-tsch_loge) | [Tschaikowski (Loge)](#ort-loge-tsch_loge); [Aufgabenbuch](#aufgabenbuch) |
+| `akt2_ende` | Akt 2 ist abgeschlossen (Tschaikowski hat sich bedankt; „Durch den Schnee ins Süßigkeitenreich“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Zuschauerraum (Raumbild)](#raum-zuschauerraum); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt); [Aufgabenbuch](#aufgabenbuch); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte); [Karte, Station Kaffeehaus](#karte) |
+| `akt3_ende` | Akt 3 ist abgeschlossen (Tschaikowski hat sich bedankt; „Im Reich der Süßigkeiten“). | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8); [Bühne (Zuschauerraum)](#ort-zuschauerraum-probe2); [Hinauf auf die Probebühne (Zuschauerraum)](#ort-zuschauerraum-buehnentreppe); [Orchestergraben (Raumbild)](#raum-orchestergraben); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent); [Flöten (Orchestergraben)](#ort-orchestergraben-floeten); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [Celesta (Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer-celesta); [Tschaikowski (Probebühne)](#ort-probebuehne-tsch_buehne); [Celesta (Probebühne)](#ort-probebuehne-celesta_b); [1. Ouvertüre (Loge)](#ort-loge-prog1); [2. Marsch (Loge)](#ort-loge-prog2); [3. Arabischer Tanz (Loge)](#ort-loge-prog3); [4. Chinesischer Tanz (Loge)](#ort-loge-prog4); [5. Trepak (Loge)](#ort-loge-prog5); [6. Tanz der Rohrflöten (Loge)](#ort-loge-prog6); [7. Blumenwalzer (Loge)](#ort-loge-prog7); [8. Tanz der Zuckerfee (Loge)](#ort-loge-prog8); [Aufgabenbuch](#aufgabenbuch) |
+| `akt4_ende` | Akt 4 ist abgeschlossen (Tschaikowski hat sich bedankt; „Orchester und Uraufführung“). | [Tschaikowski (Loge)](#ort-loge-tsch_loge) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Tschaikowski (Loge)](#ort-loge-tsch_loge); [Aufgabenbuch](#aufgabenbuch) |
 | `auftrag2` | Der Dirigent hat das Kind gebeten, Tschaikowski noch zwei Blätter zu bringen (Auslöser für Blatt 3 und 4). | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt) | [Rundbogentür (Foyer des Theaters)](#ort-foyer-ballettsaal); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Orchestergraben (Raumbild)](#raum-orchestergraben); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent_auftakt); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent); [Dirigentenpult (Orchestergraben)](#ort-orchestergraben-pult); [Tür zum Süßwarenladen (Vor dem Süßwarengeschäft)](#ort-suesswaren_aussen-tuer); [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin); [Tor der Werkstatt (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-tor); [Aufgabenbuch](#aufgabenbuch); [Karte, Station Süßwarengeschäft](#karte); [Karte, Station Werkstatt des Bühnenbauers](#karte) |
-| `auftrag3` | Iwanow hat das Kind gebeten, die Noten für die Tänze der Süßigkeiten zu suchen (Auslöser von Akt 3). Jetzt öffnen sich Hafen, Instrumentenbauer und Kaffeehaus, und Blatt 5 und 6 werden gesucht. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt) | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult5); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow); [Tafel mit den Tänzen (Ballettsaal)](#ort-ballettsaal-tafel); [Aufgabenbuch](#aufgabenbuch); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte); [Karte, Station Kaffeehaus](#karte) |
+| `auftrag3` | Iwanow hat das Kind gebeten, die Noten für die Tänze der Süßigkeiten zu suchen (Auslöser von Akt 3). Jetzt öffnen sich Hafen, Instrumentenbauer und Kaffeehaus, und Blatt 5 und 6 werden gesucht. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt) | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel); [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult5); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow); [Tafel mit den Tänzen (Ballettsaal)](#ort-ballettsaal-tafel); [Aufgabenbuch](#aufgabenbuch); [Karte, Station Hafen](#karte); [Karte, Station Instrumentenbauer](#karte); [Karte, Station Kaffeehaus](#karte) |
 | `auftrag4` | Der Dirigent hat das Kind im Orchestergraben gebeten, den Trepak fürs Orchester zu besorgen (Auslöser von Akt 4). Blatt 7 und 8 werden gesucht. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent); [Umgefallene Koffer (Orchestergraben)](#ort-orchestergraben-koffer); [Sitzplan (Orchestergraben)](#ort-orchestergraben-sitzplan); [Wer spielt da? (Orchestergraben)](#ort-orchestergraben-solisten); [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe); [Aufgabenbuch](#aufgabenbuch) |
 | `b_gruss` | Der Buchhändler hat das Kind schon begrüßt (danach beginnt das Gespräch anders). | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
-| `blatt_ganz` | Das erste Notenblatt ist aus seinen Stücken zusammengesetzt. | [Zusammensetzen](#kombi) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) |
+| `blatt_ganz` | Das erste Notenblatt ist aus seinen Stücken zusammengesetzt. | [Zusammensetzen](#kombi) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) |
 | `blatt_geklaut` | Das Kind weiß, dass die Notenblätter verschwunden sind. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) | [Aufgabenbuch](#aufgabenbuch) |
 | `blatt1_benannt` | Am Notenpult ist das Stück des ersten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult5); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8) |
 | `blatt2_benannt` | Am Notenpult ist das Stück des zweiten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Klavier (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-klavier); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult5); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8) |
@@ -5951,7 +6150,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `tasche_erklaert` | Pip hat beim ersten Fund erklärt, wie Tasche und Hand funktionieren (nur einmal im Spiel). | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand); [Papierkorb (Theaterbüro)](#ort-buero-papierkorb) | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand); [Papierkorb (Theaterbüro)](#ort-buero-papierkorb) |
 | `tee_gehoert` | Das Kind hat in der Teestube die Teekarte gelöst (Stück A von Blatt 5, Hörfrage zur Spieluhr). Zusammen mit der Tanztafel löst das den Unfall aus. | [Teekarte (Teestube)](#ort-teestube-teekarte) | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow) |
 | `trepak_getippt` | Das Kind hat im Ballettsaal beim Trepak die zwei Schläge richtig erkannt (Stück B von Blatt 7). | [Trepak-Probe (Ballettsaal)](#ort-ballettsaal-trepak_probe) | – |
-| `tsch_blatt1` | Das Kind hat Tschaikowski das ganze erste Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult); [Notenblatt](#geg-notenblatt) |
+| `tsch_blatt1` | Das Kind hat Tschaikowski das ganze erste Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult); [Notenblatt](#geg-notenblatt) |
 | `tsch_blatt2` | Das Kind hat Tschaikowski das ganze zweite Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2); [Zweites Notenblatt](#geg-notenblatt2) |
 | `tsch_blatt3` | Das Kind hat Tschaikowski das ganze dritte Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3); [Drittes Notenblatt](#geg-notenblatt3) |
 | `tsch_blatt4` | Das Kind hat Tschaikowski das ganze vierte Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult4); [Viertes Notenblatt](#geg-notenblatt4) |
@@ -5960,7 +6159,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `tsch_blatt7` | Das Kind hat Tschaikowski das ganze siebte Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7); [Siebtes Notenblatt](#geg-notenblatt7) |
 | `tsch_blatt8` | Das Kind hat Tschaikowski das ganze achte Blatt gezeigt (Anlaufstelle). Erst dann öffnet sich das Notenpult dafür. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8); [Achtes Notenblatt](#geg-notenblatt8) |
 | `warja_geholfen` | Das Kind hat Warja beim Üben der Zuckerfee geholfen (Hörfrage hoch oder tief; Stück A von Blatt 8). | [Warja am Klavier (Ballettsaal)](#ort-ballettsaal-warja_ueben) | – |
-| `zehn_uhr` | Die Turmuhr hat zehn geschlagen (beim Fund am Marktstand). Erst jetzt geht die Tür vom Foyer ins Büro auf (Zehn-Uhr-Tor). | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand) | [Tür zum Büro (Foyer des Theaters)](#ort-foyer-buerotuer) |
+| `zehn_uhr` | Die Turmuhr hat zehn geschlagen (beim Fund am Marktstand). Erst jetzt geht die Tür vom Foyer ins Büro auf (Zehn-Uhr-Tor). | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand) | [Tür zum Büro (Foyer des Theaters)](#ort-foyer-buerotuer); [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) |
 | `abgelegt:arbeitszimmer.notenpult` | Der Gegenstand ist an „Notenpult“ abgegeben und bleibt dort. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) | – |
 | `abgelegt:arbeitszimmer.notenpult2` | Der Gegenstand ist an „Notenpult“ abgegeben und bleibt dort. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2) | – |
 | `abgelegt:arbeitszimmer.notenpult3` | Der Gegenstand ist an „Notenpult“ abgegeben und bleibt dort. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3) | – |
@@ -5982,7 +6181,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gehoert:trepak` | Die Melodie „Trepak“ wurde gehört (sie steht im Notizbuch). | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [5. Trepak (Loge)](#ort-loge-prog5) | [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor) |
 | `gehoert:walzer` | Die Melodie „Blumenwalzer“ wurde gehört (sie steht im Notizbuch). | [Spieluhr (Theaterbüro)](#ort-buero-spieluhr); [7. Blumenwalzer (Loge)](#ort-loge-prog7) | – |
 | `gehoert:zuckerfee` | Die Melodie „Tanz der Zuckerfee“ wurde gehört (sie steht im Notizbuch). | [Musikdose (Buchladen)](#ort-buchladen-musikdose); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [8. Tanz der Zuckerfee (Loge)](#ort-loge-prog8) | – |
-| `geklaert:jahr1892` | Das Rätsel zu „Das Jahr 1892“ ist gelöst; Erinnerungen ans Notizbuch dazu hören auf. | [Schublade (Theaterbüro)](#ort-buero-schublade) | [Aufgabenbuch](#aufgabenbuch) |
+| `geklaert:jahr1892` | Das Rätsel zu „Das Jahr 1892“ ist gelöst; Erinnerungen ans Notizbuch dazu hören auf. | [Schublade (Theaterbüro)](#ort-buero-schublade) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Aufgabenbuch](#aufgabenbuch) |
 | `gelernt:akt1` | „Akt 1 geschafft“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | – |
 | `gelernt:akt2` | „Akt 2 geschafft“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | – |
 | `gelernt:akt3` | „Akt 3 ist geschafft: Sechs …“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | – |
@@ -6011,6 +6210,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gelernt:harfe_saiten` | „Eine große Konzertharfe hat 47 …“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Vor der Werkstatt des Instrumentenbauers)](#ort-instrumentenbauer_aussen-nuss) | – |
 | `gelernt:hoffmann` | „Hoffmanns Märchen“ ist gelesen und steht im Notizbuch. | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch); [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
 | `gelernt:hoffmann_vielseitig` | „Hoffmann war vielseitig“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Buchladen)](#ort-buchladen-nuss) | – |
+| `gelernt:iolanta` | „Der Nussknacker wird nicht allein …“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Weihnachtsmarkt)](#ort-markt-nuss) | – |
 | `gelernt:jahr1892` | „Das Jahr 1892“ ist gelesen und steht im Notizbuch. | [Kalender (Theaterbüro)](#ort-buero-kalender) | [Aufgabenbuch](#aufgabenbuch) |
 | `gelernt:kaffee_herkunft` | „Kaffee kommt ursprünglich aus Afrika …“ ist gelesen und steht im Notizbuch. | [Wirt (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirt) | – |
 | `gelernt:kakao` | „Aus Kakaobohnen macht man Schokolade. …“ ist gelesen und steht im Notizbuch. | [Hafenarbeiter (Hafen)](#ort-hafen-hafenarbeiter) | – |
@@ -6032,13 +6232,12 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gelernt:sitzordnung` | „Im Orchester hat jede Familie …“ ist gelesen und steht im Notizbuch. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) | [Sitzplan (Orchestergraben)](#ort-orchestergraben-sitzplan) |
 | `gelernt:spieluhr` | „Wie eine Spieluhr funktioniert“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Theaterbüro)](#ort-buero-nuss) | – |
 | `gelernt:spitzenschuhe` | „Spitzenschuhe“ ist gelesen und steht im Notizbuch. | [Bank mit Ballettschuhen (Ballettsaal)](#ort-ballettsaal-bank) | – |
-| `gelernt:striezelmarkt` | „Der Dresdner Striezelmarkt“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Weihnachtsmarkt)](#ort-markt-nuss) | – |
 | `gelernt:suessigkeiten` | „Das Reich der Süßigkeiten“ ist gelesen und steht im Notizbuch. | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) | [Marzipanschachtel (Süßwarenladen)](#ort-suesswaren-schachtel) |
 | `gelernt:taenze_laender` | „Im Reich der Süßigkeiten steht …“ ist gelesen und steht im Notizbuch. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow) | – |
 | `gelernt:tee_herkunft` | „Tee kam aus China auf …“ ist gelesen und steht im Notizbuch. | [Teedame (Teestube)](#ort-teestube-teedame) | – |
 | `gelernt:tipp_beschreiben` | „Musik beschreiben (Tipp)“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Süßwarenladen)](#ort-suesswaren-nuss) | – |
 | `gelernt:tipp_fragen` | „Menschen fragen“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Vor dem Mariinski-Theater)](#ort-theater_aussen-nuss) | – |
-| `gelernt:tipp_gehilfe` | „Die Zahlen des Gehilfen“ ist gelesen und steht im Notizbuch. | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) | – |
+| `gelernt:tipp_gehilfe` | „Die Zahlen des Gehilfen“ ist gelesen und steht im Notizbuch. | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) |
 | `gelernt:tipp_musik` | „Musik vorher hören“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-nuss) | – |
 | `gelernt:urauffuehrung` | „Der Nussknacker wurde am 18. …“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Loge)](#ort-loge-tsch_loge) | – |
 | `gelernt:zar` | „Der Zar“ ist gelesen und steht im Notizbuch. | [Gemälde (Theaterbüro)](#ort-buero-bild) | – |
@@ -6426,14 +6625,14 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Räume | 24 |
 | Orte | 194 |
 | Gespräche | 27 |
-| Gesprächsabschnitte | 161 |
-| Antworten des Kindes in Gesprächen | 222 |
-| Gesprochene Zeilen in den Daten (Stellen) | 1446 |
-| davon im Drehbuch beschrieben | 1446 |
+| Gesprächsabschnitte | 198 |
+| Antworten des Kindes in Gesprächen | 291 |
+| Gesprochene Zeilen in den Daten (Stellen) | 1489 |
+| davon im Drehbuch beschrieben | 1489 |
 | davon unter „Noch nicht beschrieben“ | 0 |
-| Verschiedene Zeilen | 1249 |
-| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1446 |
-| Gegenprobe mit welt.js (Stellen) | 1446 |
+| Verschiedene Zeilen | 1286 |
+| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1489 |
+| Gegenprobe mit welt.js (Stellen) | 1489 |
 | Zeilen mit eigener Aufnahme | 0 |
 | Einträge „Gelernt“ | 61 |
 | Melodien | 10 |
@@ -6443,6 +6642,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 26eb552 vom 2026-12-18
+Stand der Daten: Commit 02f5231 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

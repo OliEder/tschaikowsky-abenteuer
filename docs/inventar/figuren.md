@@ -6,11 +6,10 @@ Je Figur eine Tabelle mit den Standbildern (`img/spieler`, `img/fig`) und den Bi
 
 ## Mädchen (Spielerin) (`maedchen`)
 
-Steht in keinem Raum als eigene Figur. Standbilder: 4, Bildfolgen: 6, Vorschläge: 3; unbenutzt: 3.
+Steht in keinem Raum als eigene Figur. Standbilder: 3, Bildfolgen: 6, Vorschläge: 3; unbenutzt: 2.
 
 | Datei | Art, Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
-| `img/spieler/maedchen-links.webp` | Standbild 300×500 | 22 | Spielerin im Profil nach links, mitten im Schritt (Vorlage für den Laufstreifen nach links). | **unbenutzt** (nur Doku: `docs/medien-quellen/lauf-vorlagen/LIESMICH.md`) |
 | `img/spieler/maedchen-portrait.webp` | Standbild 400×400 | 25 | Spielerin, Kopf und Schultern (Quadrat 400×400) für Sprechblasen und Spielerwahl. | `ansicht/zustand.js` |
 | `img/spieler/maedchen-rueck.webp` | Standbild 300×500 | 18 | Spielerin von hinten mit zwei schmalen Zöpfen, je einer hinter jedem Ohr, und Umhängetasche. | `ansicht/figuren.js` |
 | `img/spieler/maedchen.webp` | Standbild 300×500 | 19 | Spielerin (Mädchen): grüner Mantel, roter Schal, zwei dunkle Zöpfe (in der Dreiviertelansicht ist einer sichtbar), Umhängetasche; stehend, Dreiviertelansicht nach rechts. | `ansicht/figuren.js`, `ansicht/zustand.js` |
@@ -18,7 +17,7 @@ Steht in keinem Raum als eigene Figur. Standbilder: 4, Bildfolgen: 6, Vorschläg
 | `img/anim/spieler/maedchen-lauf-links.webp` | Bildfolge 8 × 296×640 | 142 | Laufstreifen nach links, 8 Bilder, Schleife. | `ansicht/figuren.js` |
 | `img/anim/spieler/maedchen-lauf-rechts.webp` | Bildfolge 8 × 296×640 | 140 | Laufstreifen nach rechts, 8 Bilder, Schleife. | `ansicht/figuren.js` |
 | `img/anim/spieler/maedchen-lauf-vorn.webp` | Bildfolge 8 × 240×640 | 194 | Laufstreifen des Mädchens nach vorn (auf den Betrachter zu), 8 Bilder, Schleife; beide Zöpfe hängen vor den Schultern neben dem Schal. | `ansicht/figuren.js` |
-| `img/anim/spieler/maedchen-rueck-ruhe.webp` | Bildfolge 8 × 384×640 | 208 | Ruhebewegung des Mädchens von hinten (leichtes Atmen), 8 Bilder, Schleife; zeigt noch einen Zopf und passt nicht zum Standbild mit zwei Zöpfen; noch nicht im Spiel. | **unbenutzt** (nur Werkstatt: `werkstatt/video/index.html`; nur Test: `tests/paket.test.js`) |
+| `img/anim/spieler/maedchen-rueck-ruhe.webp` | Bildfolge 8 × 384×640 | 208 | Ruhebewegung des Mädchens von hinten, 8 Bilder; VERALTET: zeigt noch einen mittigen Zopf statt zwei (nur noch von der Video-Probe in der Werkstatt benutzt; die Ruhe kommt als Atmen im Code). | **unbenutzt** (nur Werkstatt: `werkstatt/video/index.html`; nur Test: `tests/paket.test.js`) |
 | `img/anim/spieler/maedchen-ruhe.webp` | Bildfolge 8 × 384×640 | 125 | Ruhebewegung im Stehen (atmen, Kopf neigt sich, einmal blinzeln), 8 Bilder, Schleife; wippt laut werkstatt/atmen zu stark; noch nicht im Spiel. | **unbenutzt** (nur Werkstatt: `werkstatt/atmen/daten.js`) |
 | `docs/medien-quellen/kandidaten/maedchen--plakat-1-linke-hand-von-hinten.jpg` | Vorschlag 1280×714 | 174 | Vorschlag: plakat 1 linke hand von hinten | Vorschlag, nicht im Spiel |
 | `docs/medien-quellen/kandidaten/maedchen--plakat-2-linke-hand-im-profil.jpg` | Vorschlag 1280×714 | 174 | Vorschlag: plakat 2 linke hand im profil | Vorschlag, nicht im Spiel |
@@ -26,11 +25,10 @@ Steht in keinem Raum als eigene Figur. Standbilder: 4, Bildfolgen: 6, Vorschläg
 
 ## Junge (Spieler) (`junge`)
 
-Steht in keinem Raum als eigene Figur. Standbilder: 4, Bildfolgen: 6, Vorschläge: 3; unbenutzt: 3.
+Steht in keinem Raum als eigene Figur. Standbilder: 3, Bildfolgen: 6, Vorschläge: 3; unbenutzt: 2.
 
 | Datei | Art, Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
-| `img/spieler/junge-links.webp` | Standbild 300×500 | 22 | Spieler im Profil nach links, mitten im Schritt (Vorlage für den Laufstreifen nach links). | **unbenutzt** |
 | `img/spieler/junge-portrait.webp` | Standbild 400×400 | 27 | Spieler, Kopf und Schultern (Quadrat 400×400) für Sprechblasen und Spielerwahl. | `ansicht/zustand.js` |
 | `img/spieler/junge-rueck.webp` | Standbild 300×500 | 19 | Spieler von hinten mit Umhängetasche. | `ansicht/figuren.js` |
 | `img/spieler/junge.webp` | Standbild 300×500 | 19 | Spieler (Junge): grüner Mantel, roter Schal, rotblonde Haare, Umhängetasche; stehend, Dreiviertelansicht nach rechts. | `ansicht/figuren.js`, `ansicht/zustand.js` |
@@ -71,7 +69,7 @@ Steht als Figur im Raum in: `buchladen`; Sprecher B (Sprechblasen). Standbilder:
 | `img/fig/buch-seite-steht.webp` | Standbild 193×620 | 31 | Buchhändler stehend im Dreiviertelprofil nach rechts, Arme hängend (Quelle der Bildfolge buch-greift). | **unbenutzt** |
 | `img/fig/buch-seite.webp` | Standbild 254×620 | 35 | Buchhändler gehend nach rechts in reiner Seitenansicht, Hände leer, mitten im Schritt. | **unbenutzt** |
 | `img/fig/buch.webp` | Standbild 236×620 | 35 | Buchhändler: älterer Mann, weißes Haar, grauer Bart, runde Brille, braune Weste, grüne Schürze, hält ein aufgeschlagenes Buch; von vorn (Gesprächsfigur). | `buchladen.orte[buchhaendler].figur`, `Sprechblase (FIG in app.js)` |
-| `img/anim/fig/buch-greift.webp` | Bildfolge 16 × 320×640 | 454 | Buchhändler greift ein Buch: leere Hand hebt sich, hält das geschlossene Buch vor der Brust; 16 Bilder, keine Schleife. | **unbenutzt** |
+| `img/anim/fig/buch-greift.webp` | Bildfolge 16 × 320×640 | 454 | Buchhändler streckt den Arm nach oben und hält danach ein Buch (16 Bilder, keine Schleife); vom Auftraggeber am 18.12.2026 abgelehnt: Das Buch erscheint unvermittelt in der Hand, und im Schaufenster liegt es unten, nicht oben. | **unbenutzt** |
 | `img/anim/fig/buch-lauf-hinten.webp` | Bildfolge 8 × 240×640 | 243 | Laufstreifen nach hinten (vom Betrachter weg), 8 Bilder, Schleife. | **unbenutzt** |
 | `img/anim/fig/buch-lauf-rechts.webp` | Bildfolge 8 × 288×640 | 211 | Laufstreifen nach rechts, 8 Bilder, Schleife. | **unbenutzt** |
 | `img/anim/fig/buch-lauf-vorn.webp` | Bildfolge 8 × 268×640 | 231 | Laufstreifen des Buchhändlers nach vorn, trägt das Buch; 8 Bilder (Dreiviertelansicht). | **unbenutzt** |
@@ -103,7 +101,7 @@ Steht in keinem Raum als eigene Figur; Sprecher D (Sprechblasen). Standbilder: 3
 | `img/fig/drehorgel.webp` | Standbild 347×620 | 35 | Grischa, der Drehorgelspieler: alter Mann mit Mütze, Schal und Mantel mit Flicken, eine Hand in der Tasche, ohne Orgel (Gesprächsfigur). | `Sprechblase (FIG in app.js)` |
 | `img/fig/grischa-orgel.webp` | Standbild 905×620 | 125 | Grischa steht neben seiner Drehorgel, Hände nicht an der Kurbel; Paar aus einem Bild, freigestellt. | **unbenutzt** |
 | `img/fig/grischa-seite.webp` | Standbild 260×620 | 41 | Grischa im Dreiviertelprofil nach rechts, beide Hände frei vor der Brust (Vorlage für Bildfolgen). | **unbenutzt** |
-| `img/anim/fig/grischa-kurbeln.webp` | Bildfolge 16 × 352×640 | 581 | Grischa kurbelt: Faust kreist mit vorgestrecktem Arm, ohne gezeichnete Kurbel; 16 Bilder, Schleife. | **unbenutzt** |
+| `img/anim/fig/grischa-kurbeln.webp` | Bildfolge 16 × 352×640 | 581 | Grischa kurbelt: Faust kreist mit vorgestrecktem Arm, ohne gezeichnete Kurbel; 16 Bilder, Schleife. Vom Auftraggeber am 18.12.2026 abgelehnt (Bewegung anatomisch nicht richtig). | **unbenutzt** |
 | `img/anim/fig/grischa-orgel-dreht.webp` | Bildfolge 12 × 590×400 | 564 | Grischa dreht die Kurbel seiner Drehorgel, eine Umdrehung als Schleife (12 Bilder); vom Auftraggeber am 18.12.2026 abgelehnt (Kurbel verformt sich, eher Schwenken als Kurbeln). | **unbenutzt** |
 | `img/anim/fig/grischa-orgel-greift.webp` | Bildfolge 10 × 590×400 | 470 | Grischa greift zur Kurbel der Drehorgel (10 Bilder, rückwärts abgespieltes Loslassen); mit der Drehfolge abgelehnt. | **unbenutzt** |
 | `img/anim/fig/grischa-orgel-laesst-los.webp` | Bildfolge 12 × 590×400 | 562 | Grischa lässt die Kurbel der Drehorgel los und kehrt in die Ruhe zurück (12 Bilder); mit der Drehfolge abgelehnt. | **unbenutzt** |
