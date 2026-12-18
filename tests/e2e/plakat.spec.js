@@ -16,12 +16,17 @@ async function starte(page, stand) {
   for (let i = 0; i < 100 && (await page.evaluate(() => W.busy)); i++) { if (await page.locator('#nx').count()) await page.locator('#nx').click({ timeout: 1000 }).catch(() => {}); await page.waitForTimeout(40); }
   return fehler;
 }
+/* Nahansicht (nah:true): weder Kind noch Pip als Spielfigur im Bild (Laufbild, Standbild, Schatten, Tippfläche der Figur) */
+const SPIELFIGUREN = '#held, #heldk, #heldpip, #heldlaufg, #piplaufg, #heldlauf, #piplauf';
+async function ohneSpielfiguren(page, wann) { expect(await page.locator(SPIELFIGUREN).count(), 'keine Spielfigur in der Nahansicht ' + wann).toBe(0); expect(await page.locator('#piptipp').getAttribute('display'), 'keine Tippfläche über Pip ' + wann).toBe('none'); }
 const weiterBis = async (page, bedingung) => { for (let i = 0; i < 200; i++) { if (await bedingung()) return; if (await page.locator('#nx').count()) await page.locator('#nx').click({ timeout: 1000 }).catch(() => {}); await page.waitForTimeout(40); } throw new Error('bedingung nicht erreicht'); };
 async function strecke(page, ruhig) {
   const fehler = await starte(page, inRaum('plakatwand'));
   const h = (await page.evaluate(() => ({ raum: W.z.raum, hand: W.z.hand })));
   expect(h.raum).toBe('plakatwand');
+  await ohneSpielfiguren(page, 'beim Betreten');
   await page.locator('#sc [data-id="plakat"]').click();
+  await ohneSpielfiguren(page, 'beim Einrollen');
   if (!ruhig) {
     await expect(page.locator('#sc .plakatstrecke'), 'die Strecke läuft über dem Raumbild').toHaveCount(1);
     await expect(page.locator('#sc .plakatstrecke image').first()).toBeVisible();
@@ -29,6 +34,7 @@ async function strecke(page, ruhig) {
   // die Sätze sprechen, danach löst die Ansicht Pips Frage von selbst aus (folgt)
   await weiterBis(page, () => page.locator('.world.raetsel').count());
   await expect(page.locator('#sc .plakatstrecke'), 'die Strecke ist abgeräumt, wenn Pip fragt').toHaveCount(0);
+  await ohneSpielfiguren(page, 'nach dem Einrollen');
   const z = await page.evaluate(() => ({ plakat: W.z.tasche.includes('plakat'), ab: !!W.z.flaggen.plakat_ab, frage: !!W.z.flaggen.plakat_frage }));
   expect(z).toEqual({ plakat: true, ab: true, frage: false });
   // Pips Frage ist zu beantworten (kein Scheitern); die erste Antwort der Daten ist die richtige, eine falsche führt zum Satz und bleibt in der Frage
@@ -39,6 +45,7 @@ async function strecke(page, ruhig) {
   await weiterBis(page, async () => (await page.evaluate(() => W.z.raum)) === 'theater_aussen' && !(await page.evaluate(() => W.busy)));
   const e = await page.evaluate(() => ({ fetzen: W.z.tasche.includes('blatt2_c'), frage: !!W.z.flaggen.plakat_frage, raum: W.z.raum }));
   expect(e, 'Notenfetzen bekommen, zurück auf dem Platz').toEqual({ fetzen: true, frage: true, raum: 'theater_aussen' });
+  expect(await page.locator('#held, #heldpip').count(), 'auf dem Platz sind Kind und Pip wieder da').toBe(2);
   expect(fehler).toEqual([]);
 }
 
@@ -58,6 +65,17 @@ test.describe('Plakat (B11)', () => {
       test.setTimeout(120000);
       await strecke(page, false);
     });
+  });
+  test('Nahansicht: keine Spielfiguren, auch nicht mit dem Plakat ab und beim Tippen eines Orts (kein Laufen)', async ({ page }) => {
+    for (const flaggen of [{}, { plakat_ab: true }]) {
+      const fehler = await starte(page, inRaum('plakatwand', flaggen, flaggen.plakat_ab ? { tasche: ['karte', 'plakat'] } : {}));
+      await ohneSpielfiguren(page, 'beim Betreten ' + JSON.stringify(flaggen));
+      expect(await page.evaluate(() => W.busy)).toBe(false);
+      expect(fehler).toEqual([]);
+    }
+    await page.locator('#sc [data-id="zurueck"]').click();
+    await expect.poll(() => page.evaluate(() => W.z.raum)).toBe('theater_aussen');
+    expect(await page.locator('#held, #heldpip').count()).toBe(2);
   });
   test('Pip mit dem Notenfetzen steht als Bildfolge am Ort, bis die Frage beantwortet ist', async ({ page }) => {
     const fehler = await starte(page, inRaum('plakatwand', { plakat_ab: true }, { tasche: ['karte', 'plakat'] }));
