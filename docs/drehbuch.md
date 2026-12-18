@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 9742c05 vom 2026-12-18
+Stand der Daten: Commit 5ef88e9 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6180,16 +6180,16 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Marsch, Orchester _(ansicht/notenspiel/rein.js, Zeile 29)_
 - Walzer, Klavier _(ansicht/notenspiel/rein.js, Zeile 30)_
 - Walzer, Orchester _(ansicht/notenspiel/rein.js, Zeile 31)_
-- Genau! _(ansicht/notenspiel/rein.js, Zeile 154)_
-- Gut! _(ansicht/notenspiel/rein.js, Zeile 154)_
-- Weiter so! _(ansicht/notenspiel/rein.js, Zeile 154)_
-- Fast! _(ansicht/notenspiel/rein.js, Zeile 154)_
-- Schaffst du es auch, wenn du jetzt selbst spielst? _(ansicht/notenspiel/rein.js, Zeile 163)_
-- Du hast alles geschafft. Probiere ein anderes Instrument! _(ansicht/notenspiel/rein.js, Zeile 164)_
-- Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 171)_
-- Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 269)_
-- Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 285)_
-- Math.abs(x-m) _(ansicht/notenspiel/rein.js, Zeile 307)_
+- Genau! _(ansicht/notenspiel/rein.js, Zeile 165)_
+- Gut! _(ansicht/notenspiel/rein.js, Zeile 165)_
+- Weiter so! _(ansicht/notenspiel/rein.js, Zeile 165)_
+- Fast! _(ansicht/notenspiel/rein.js, Zeile 165)_
+- Schaffst du es auch, wenn du jetzt selbst spielst? _(ansicht/notenspiel/rein.js, Zeile 174)_
+- Du hast alles geschafft. Probiere ein anderes Instrument! _(ansicht/notenspiel/rein.js, Zeile 175)_
+- Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 182)_
+- Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 280)_
+- Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 296)_
+- Math.abs(x-m) _(ansicht/notenspiel/rein.js, Zeile 318)_
 - Leertaste _(ansicht/notenspiel/kern.js, Zeile 47)_
 - Applaus _(ansicht/notenspiel/kern.js, Zeile 54)_
 - Applaus-Punkte _(ansicht/notenspiel/kern.js, Zeile 55)_
@@ -6197,10 +6197,10 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Stopp _(ansicht/notenspiel/kern.js, Zeile 56)_
 - Instrument _(ansicht/notenspiel/kern.js, Zeile 57)_
 - Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 159)_
-- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 438)_
-- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 442)_
-- KeyF _(ansicht/notenspiel/kern.js, Zeile 499, 500)_
-- KeyJ _(ansicht/notenspiel/kern.js, Zeile 499, 500)_
+- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 444)_
+- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 448)_
+- KeyF _(ansicht/notenspiel/kern.js, Zeile 502, 503)_
+- KeyJ _(ansicht/notenspiel/kern.js, Zeile 502, 503)_
 - Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hältst du gedrückt. _(ansicht/raetsel/mittippen.js, Zeile 34)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 35)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 36)_
@@ -6366,6 +6366,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 9742c05 vom 2026-12-18
+Stand der Daten: Commit 5ef88e9 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

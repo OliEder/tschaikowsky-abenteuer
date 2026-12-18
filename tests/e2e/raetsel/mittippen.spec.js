@@ -5,8 +5,6 @@ const { test, expect } = require('@playwright/test');
 const { ANFANG, gespeichert, klickSchutzVorbei, mitStand, ohneFehler, stand, talk } = require('../hilfen/basis');
 const { spieleRunde } = require('../hilfen/notenspiel');
 
-const FOTOS = process.env.NS_FOTOS || '';
-const foto = (page, name) => FOTOS ? page.screenshot({ path: `${FOTOS}/${name}.png` }) : Promise.resolve();
 const GEFUNDEN = {};
 for (const i of ['floete', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
 for (const m of ['marsch', 'walzer', 'zuckerfee']) { GEFUNDEN['gehoert:' + m] = true; GEFUNDEN['kennt:' + m] = true; }
@@ -47,7 +45,6 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     expect(await phase(page)).toBe('ruhe');
     expect(await page.evaluate(() => window.__takt.toene.length)).toBe(0);
     await expect(los(page)).toBeFocused();
-    await foto(page, 'drehorgel-vor-dem-start-notizbuch');
     await fenster(page).locator('[data-a="zu"]').click();
     await expect(fenster(page)).toHaveCount(0);
     expect(await gespeichert(page)).toEqual(vorher);
@@ -71,7 +68,6 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     expect(k.e.balken).toBe(true);
     expect(k.e.o.takte).toBe(99);
     expect(k.e.stueck.datei).toMatch(/walzer.*\.mp3$/);
-    await foto(page, 'einzaehlen-jetzt-du');
     await warteAufLauf(page);
     await spieleRunde(page, { art: 'tastatur' });
     await expect(blatt(page)).toBeVisible();
@@ -84,7 +80,6 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     expect(sp.erklaert).toBe(true);
     const schluessel = Object.keys(sp).find(s => /^walzer\|triangel\|/.test(s));
     expect(sp[schluessel]).toBe(erg.wert);
-    await foto(page, 'ergebnis');
     await expect(blatt(page).locator('[data-a="nochmal"]')).toBeFocused();
     await expect(blatt(page).locator('[data-a="zu"]')).toHaveText('Weiter');
     await blatt(page).locator('[data-a="nochmal"]').click();
@@ -108,12 +103,10 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     await page.waitForFunction(() => window.__takt.stufe === 'selbst');
     await warteAufLauf(page);
     await spieleRunde(page, { art: 'zeiger', grenze: 16000 });
-    await foto(page, 'tamburin-zwei-knoepfe-im-kreis');
     await fenster(page).locator('.ns-stopp').click();
     await expect(blatt(page).locator('.nsueber')).toBeVisible();
     await expect(blatt(page).locator('.nstext').first()).toContainText(/Durchgang|Durchgänge/);
     expect(await page.evaluate(() => window.__takt.durchgaenge.length)).toBeGreaterThanOrEqual(1);
-    await foto(page, 'tamburin-ergebnis');
     await blatt(page).locator('[data-a="zu"]').click();
     await expect(fenster(page)).toHaveCount(0);
     expect(fehler).toEqual([]);
@@ -132,21 +125,6 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     await page.keyboard.press('Escape');
     await expect(fenster(page)).toHaveCount(0);
     expect(fehler).toEqual([]);
-  });
-
-  test('Fotos (nur mit NS_FOTOS): eine gehaltene Note mit Längenbalken in der Mitte der Runde (Flöte, die das Spiel noch an keiner Stelle als Notenspiel anbietet)', async ({ page }) => {
-    test.skip(!FOTOS, 'nur zum Ansehen');
-    await imSpiel(page);
-    await page.evaluate(() => notenspielFenster({ mel: 'marsch', ins: 'floete' }));
-    await los(page).click();
-    await warteAufLauf(page);
-    // bei der ersten langen Note die Taste halten und fotografieren
-    await page.waitForFunction(() => { const T = window.__takt, g = T.jetzt(), n = T.noten.find(x => !x.kurz && x.t > g); return n && n.t - g < 0.05; });
-    await page.keyboard.down('Space');
-    await page.waitForTimeout(400);
-    await foto(page, 'runde-mitten-drin-gehaltene-note');
-    await page.keyboard.up('Space');
-    await fenster(page).locator('.ns-stopp').click();
   });
 
   test('kein Scheitern: eine Runde ohne einen Druck endet mit Ergebnis (null Punkte), „Noch einmal“ und „Weiter“ bleiben frei und das Spiel geht weiter', async ({ page }) => {
@@ -189,7 +167,6 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     await ausNotizbuch(page, 'triangel', 'marsch');
     await fenster(page).locator('[data-a="einst"]').click();
     await expect(blatt(page).locator('.nsueber')).toHaveText('Einstellungen');
-    await foto(page, 'einstellungen');
     await blatt(page).locator('[data-a="t:schnecke"]').click();
     await blatt(page).locator('[data-a="m:selbst"]').click();
     await blatt(page).locator('[data-a="balken"]').click();
@@ -224,11 +201,9 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     await expect(page.locator('#notenspiel-titel')).toContainText('Drehorgel');
     await expect(page.locator('.ov2.notenspiel .ns-knopf')).toHaveCount(1);
     expect(await phase(page)).toBe('ruhe'); // nichts läuft von selbst
-    await foto(page, 'drehorgel-vor-dem-start');
     await los(page).click();
     await page.waitForFunction(() => window.__takt.phase === 'einzaehlen');
     expect(await page.evaluate(() => window.__takt.einstellungen.stueck.datei)).toContain('drehorgel');
-    await foto(page, 'drehorgel-einzaehlen');
     await fenster(page).locator('[data-a="zu"]').click();
     await expect(fenster(page)).toHaveCount(0);
     await page.waitForFunction(() => document.querySelector('#p .antw .opt') || document.querySelector('#nx'));
@@ -292,7 +267,6 @@ test.describe('Notenspiel im Spiel (B18)', () => {
         expect(m.unten).toBeLessThanOrEqual(h + .5);
         for (const k of m.knoepfe) { expect(k.h, `${k.n} Höhe`).toBeGreaterThanOrEqual(43.5); expect(k.u).toBeLessThanOrEqual(h + .5); expect(k.r).toBeLessThanOrEqual(w + .5); }
         expect(m.bahn).toBeGreaterThanOrEqual(h >= 390 ? 120 : 80);
-        await foto(page, `telefon-${w}x${h}-${wann}`);
       }
       expect(fehler).toEqual([]);
     });

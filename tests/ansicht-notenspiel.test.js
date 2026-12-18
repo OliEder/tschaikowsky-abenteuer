@@ -94,3 +94,32 @@ test('der Kern legt auf oberster Ebene nur die Namen Takt und Notenspiel an (kei
     const s=fs.readFileSync(__dirname+'/../'+f,'utf8');
     assert.doesNotMatch(s,/^(?:const|let|var|function|class)\s+(?:Takt|Notenspiel)\b/m,f)}
 });
+
+test('Ansagen: nacheinander in einer Warteschlange, jede mindestens 1,2 s, nie zwei zugleich',()=>{
+  let q=[];
+  q=T.ansageEinreihen(q,'Eingemessen: 12 ms',1000);
+  q=T.ansageEinreihen(q,'Durchgang 2: 80 Punkte',1100);
+  assert.equal(T.ansageJetzt(q,1000).text,'Eingemessen: 12 ms');
+  const e1=q[0],e2=q[1];
+  assert.ok(e1.ende-e1.start>=1200&&e2.ende-e2.start>=1200);
+  assert.equal(e2.start,e1.ende,'die zweite beginnt, wenn die erste endet');
+  assert.equal(T.ansageJetzt(q,e1.ende-1).text,'Eingemessen: 12 ms');
+  assert.equal(T.ansageJetzt(q,e1.ende).text,'Durchgang 2: 80 Punkte');
+  assert.equal(T.ansageJetzt(q,e2.ende),null);
+  for(let t=900;t<e2.ende+50;t+=7)assert.ok(q.filter(k=>k.start<=t&&t<k.ende).length<=1,'zugleich bei '+t)});
+test('Ansagen: ein langer Text bleibt länger stehen als ein kurzer',()=>{
+  const k=T.ansageEinreihen([],'Ja',0)[0],l=T.ansageEinreihen([],'Durchgang 3: 196 Punkte. Neuer Bestwert!',0)[0];
+  assert.equal(k.ende-k.start,1200);assert.ok(l.ende-l.start>k.ende-k.start)});
+test('Ansagen: „schneller!“ verschmilzt mit der Durchgangs-Ansage zu einer Zeile, in jeder Reihenfolge',()=>{
+  let q=T.ansageEinreihen([],'schneller!',1000,{schneller:true});
+  q=T.ansageEinreihen(q,'Durchgang 3: 196 Punkte',1200);
+  assert.equal(q.length,1);assert.equal(q[0].text,'Durchgang 3: 196 Punkte · jetzt schneller!');
+  q=T.ansageEinreihen([],'Durchgang 3: 196 Punkte',1000);
+  q=T.ansageEinreihen(q,'schneller!',1200,{schneller:true});
+  assert.equal(q.length,1);assert.equal(q[0].text,'Durchgang 3: 196 Punkte · jetzt schneller!');
+  assert.ok(q[0].ende-q[0].start>=1200);
+  q=T.ansageEinreihen(q,'schneller!',q[0].ende+10,{schneller:true}); // die erste ist vorbei: eigene Zeile
+  assert.equal(q.length,1);assert.equal(q[0].text,'schneller!')});
+test('Ansagen: abgelaufene fallen heraus, die Reihe wächst nicht',()=>{
+  let q=[];for(let i=0;i<50;i++)q=T.ansageEinreihen(q,'Eingemessen: '+i,i*5000);
+  assert.ok(q.length<=2)});

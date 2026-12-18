@@ -151,6 +151,17 @@ function komboSchritt(k,punkte,opt){
   return{serie,beste:Math.max(k.beste||0,serie),faktor,gewertet:punkte*faktor}}
 const durchschnitt=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:0;
 const geschafft=(d,schwelle)=>d>=(schwelle===undefined?STANDARD.schwelle:schwelle);
+/* Ansagen zum Durchgang: eine Warteschlange, jede eine Zeile, nie zwei zugleich. Eintrag {text,start,ende,schneller} in Millisekunden; rein, gibt die neue Reihe zurück. */
+const ANSAGE_MIN=1200;
+const ansageDauer=text=>Math.max(ANSAGE_MIN,600+String(text).length*55);
+function ansageEinreihen(q,text,t,o){
+  q=q.filter(k=>k.ende>t);const l=q[q.length-1],schn=!!(o&&o.schneller);
+  if(l&&l.schneller!==schn){   // „schneller!“ und die Durchgangs-Ansage werden eine Zeile
+    const z=schn?l.text+' · jetzt schneller!':text+' · jetzt schneller!';
+    return q.slice(0,-1).concat([{text:z,start:l.start,ende:Math.max(l.start+ansageDauer(z),t+ANSAGE_MIN),schneller:false,verschmolzen:true}])}
+  const start=Math.max(t,l?l.ende:t);
+  return q.concat([{text,start,ende:start+ansageDauer(text),schneller:schn}])}
+const ansageJetzt=(q,t)=>q.find(k=>k.start<=t&&t<k.ende)||null;
 const wortFuer=p=>p>=90?'Genau!':p>=70?'Gut!':p>=50?'Weiter so!':p>=25?'Fast!':'';
 function ergebnisSatz(getroffen,gesamt,serie){return`Du hast ${getroffen} von ${gesamt} Noten getroffen, längste Serie ${serie}.`}
 const bestKey=(instrument,tempo)=>instrument+'|'+tempo;
@@ -332,7 +343,7 @@ function empfohlenesTempo(dichte100,ziel){
 function startTempo(e,kat,inst,kreuze){
   return empfohlenesTempo(einsaetzeJeSekunde(rundenNoten(e,{instrument:inst,takte:8,rate:1,katalog:kat,kreuze})))}
 
-const api={grundInstrument,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);

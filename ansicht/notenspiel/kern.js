@@ -21,7 +21,7 @@
 (function(wurzel){
 const T=wurzel.Takt;
 const{INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
-  wertungDurchgang,durchgangAnhaengen,schnellerWerden,stufeSchneller,entscheidungsZeit,bestAktualisieren,bestKey,tempoName,leerlauf,wortFuer,knopfLage,abgangArt,BALKEN_FARBEN,balkenRest,balkenDeckkraft,
+  wertungDurchgang,durchgangAnhaengen,schnellerWerden,stufeSchneller,entscheidungsZeit,bestAktualisieren,bestKey,tempoName,leerlauf,wortFuer,ansageEinreihen,ansageJetzt,knopfLage,abgangArt,BALKEN_FARBEN,balkenRest,balkenDeckkraft,
   BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument}=T;
 /* gemeinsam für alle Kerne einer Seite: geladene Daten und entschlüsselte Töne (nach Pfad) */
 let ZEITEN=null,SPIEL=null,ktxEigen=null;const puffer={},aufnahmen={};
@@ -33,7 +33,7 @@ const STIL=`.ns-wurzel{position:relative;width:100%;height:100%;display:grid;gri
 .ns-applaus{flex:1;display:flex;align-items:center;gap:8px;min-width:0}.ns-applaus b{font-size:.9rem}
 .ns-balken{position:relative;height:20px;background:var(--ns-spur,#e8dcc4);border-radius:10px;flex:1;overflow:visible}.ns-balken .ns-fuell{height:100%;background:var(--ns-orange,#d9731a);border-radius:10px;width:0}
 .ns-balken .ns-marke{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--ns-braun,#7a2e1d);border-radius:2px}
-.ns-punkte{font-weight:800;font-size:1.3rem;min-width:2.6ch;text-align:right}.ns-serie{font-weight:700;min-width:7.5ch}.ns-info{font-weight:700;color:var(--ns-braun,#7a2e1d)}
+.ns-punkte{font-weight:800;font-size:1.3rem;min-width:2.6ch;text-align:right}.ns-serie{font-weight:700;min-width:7.5ch}.ns-info{font-weight:700;color:var(--ns-braun,#7a2e1d);min-width:0;max-width:46%;line-height:1.15}.ns-info.ansage{color:var(--ns-orange-dunkel,#a8420a)}@media (prefers-reduced-motion:no-preference){.ns-info{transition:opacity .15s}}
 .ns-stopp{font:inherit;min-height:44px;min-width:44px;padding:0 14px;border:2px solid var(--ns-braun,#7a2e1d);border-radius:10px;background:var(--ns-papier,#fff);color:var(--ns-braun,#7a2e1d);cursor:pointer}
 .ns-bahn{width:100%;height:100%;display:block;background:var(--ns-papier,#fff);border-radius:12px;border:2px solid var(--ns-rand,#e0d2b4)}
 .ns-knoepfe{display:flex;gap:10px}
@@ -52,7 +52,7 @@ stilEinfuegen();
 const wurz=knoten('div',{class:'ns-wurzel'});
 const kopf=knoten('div',{class:'ns-kopf still','data-ns':'kopf'},
   knoten('div',{class:'ns-applaus','data-ns':'applaus'},knoten('b',{text:'Applaus'}),knoten('div',{class:'ns-balken'},knoten('div',{class:'ns-fuell','data-ns':'applaus-fuell'}),knoten('div',{class:'ns-marke','data-ns':'applaus-marke',style:'left:66%'}))),
-  knoten('span',{class:'ns-punkte','data-ns':'punkte','aria-label':'Applaus-Punkte'}),knoten('span',{class:'ns-serie','data-ns':'serie','aria-label':'Serie'}),knoten('span',{class:'ns-info','data-ns':'info'}),
+  knoten('span',{class:'ns-punkte','data-ns':'punkte','aria-label':'Applaus-Punkte'}),knoten('span',{class:'ns-serie','data-ns':'serie','aria-label':'Serie'}),knoten('span',{class:'ns-info','data-ns':'info','aria-live':'polite'}),
   knoten('button',{type:'button',class:'ns-stopp','data-ns':'stopp',hidden:''},'Stopp'));
 wurz.append(kopf,knoten('canvas',{class:'ns-bahn','data-ns':'bahn','aria-hidden':'true'}),knoten('div',{class:'ns-knoepfe','data-ns':'knoepfe',role:'group','aria-label':'Instrument'}));
 host.append(wurz);
@@ -156,7 +156,7 @@ async function starten(e0,probe){
   {const sp0=speicherLesen();S.versatz=Number.isFinite(sp0.versatz)?begrenzen(sp0.versatz):latenzStart(c&&c.outputLatency,c&&c.baseLatency);   // ms, wird von den Tippern abgezogen
    S.mitz=Object.assign({an:!!einst.mitzaehlen,fertig:false,tipper:[]},mitzaehlFenster(R))}
   kopfAn(true);knoepfeBauen();$('applaus').hidden=probe;
-  $('info').textContent=probe?'Proberunde, Taste: '+KAPPEN[einst.instrument].join(' oder '):'';anzeige();
+  $('info').dataset.probe=probe?'Proberunde, Taste: '+KAPPEN[einst.instrument].join(' oder '):'';$('info').textContent=$('info').dataset.probe;anzeige();
   if(c)await Promise.all(Object.values(toeneFuer(einst.instrument)).map(t=>pufferHolen(t.datei)).concat(Object.values(SPIEL.glockenspiel?SPIEL.glockenspiel.toene:{}).map(t=>pufferHolen(t.datei)),[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)))));
   if(c&&S.melodie.length)await Promise.all(S.melodie.map(m=>tonWaehlen(toeneFuer('klavier'),m.midi)).filter(Boolean).map(t=>pufferHolen(t.datei)));
   const aufn=stufe!=='selbst'&&!stumm();let puff=null;
@@ -221,12 +221,19 @@ function mitTippen(knopf,roh){
   const T=toeneFuer(S.inst),t=S.inst==='floete'?tonFuerNote('floete',S.R.noten[0]):grundInstrument(S.inst)==='triangel'?T.offen:(knopf?T.schlag:T.schuettler),h=klingen(t,.45);
   if(h&&S.inst==='floete')setTimeout(()=>h.los(),160)}
 /* Ansage im Bild (Durchgangswechsel, Punkte) */
-function ansagen(text,farbe,hoch,dauer){if(S)S.ansagen.push({text,t:performance.now(),farbe:farbe||'#2b2118',y:hoch?.2:.34,gross:hoch?2.6:1.9,dauer:dauer||1800})}
+/* Ansage zum Durchgang: eine Zeile in der oberen Leiste (statt des Durchgangstexts), nacheinander in einer Warteschlange, nie über den Noten */
+function ansagen(text,farbe,hoch,dauer,schneller){if(S)S.ansagen=ansageEinreihen(S.ansagen,text,performance.now(),{schneller:!!schneller})}
+function infoZeigen(){
+  if(!S||!$('info'))return;
+  const k=ansageJetzt(S.ansagen,performance.now()),el=$('info');
+  const text=k?k.text:S.kreis&&S.phase==='lauf'&&!S.probe?`Durchgang ${Math.max(0,durchgangBei(S.R,jetzt()))+1} · ${Math.round(S.R.durchgaenge[Math.max(0,durchgangBei(S.R,jetzt()))].rate*100)} %`:(S.probe?el.dataset.probe||'':'');
+  if(el.textContent!==text)el.textContent=text;
+  el.classList.toggle('ansage',!!k)}
 const SICHT=6.2; // Sekunden, die man in der Notenzeile höchstens vorausschaut (lage: (w-xk)/6.2)
 /* Selbst spielen im Kreis: Durchgänge beurteilen, den nächsten ohne Lücke anhängen (eine Stufe schneller nach einem guten Durchgang), bei Leerlauf aufhören */
 function kreisSchritt(g,gk){
   const G=S.R,ds=G.durchgaenge,cur=durchgangBei(G,g),last=ds[ds.length-1],o=S.o;
-  if(S.angesagt<cur){S.angesagt=cur;const sch=S.schnell[cur];ansagen(sch?'schneller!':`Durchgang ${cur+1}`,sch?'#d9731a':'#7a2e1d',true,sch?1600:1100)}
+  if(S.angesagt<cur){S.angesagt=cur;if(S.schnell[cur])ansagen('schneller!',null,true,0,true)}   // „Durchgang N“ steht schon in der Leiste
   if(cur===last.dg&&g>=last.start+entscheidungsZeit(last.ende-last.start,SICHT)){
     const w=wertungDurchgang(G.noten,S.runde.zustand,last.dg,o),rate=schnellerWerden(w,Object.assign({},o,{halten:einst.halten}))?stufeSchneller(last.rate):last.rate;
     const P=S.nenn(S.inst,rate);durchgangAnhaengen(G,P);S.runde.anhaengen();
@@ -267,7 +274,6 @@ function anzeige(){
     $('applaus-fuell').style.width=Math.min(100,w.durchschnitt/max*100)+'%';
     $('applaus-marke').style.left=(S.o.schwelle/max*100)+'%';
     $('punkte').textContent=String(w.wert);
-    if(S.kreis&&S.phase==='lauf')$('info').textContent=`Durchgang ${Math.max(0,durchgangBei(S.R,jetzt()))+1} · ${Math.round(S.R.durchgaenge[Math.max(0,durchgangBei(S.R,jetzt()))].rate*100)} %`;
     const f=S.letzterFaktor||1;$('serie').textContent=`Serie ${e.aktuelleSerie}`+(e.aktuelleSerie>0?` ×${String(f.toFixed(1)).replace('.',',')}`:'')}
   else $('serie').textContent=''}
 
@@ -447,13 +453,10 @@ function zeichne(g){
     x.font=`700 ${Math.round(A*1.5)}px system-ui,sans-serif`;x.fillStyle='#7a2e1d';x.fillText(S.hinweis,w*.62,h*.93)}
   // Wörter und Funken
   const jetztMs=performance.now();
-  S.worte=S.worte.filter(k=>jetztMs-k.t<900);
-  for(const k of S.worte){const a=(jetztMs-k.t)/900,up=ruhig()?0:a*A*2;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*1.9)}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(A*1.5,zy-rr-A*1.0-up-(k.hoch?A*2.2:0)))}
+  S.worte=S.worte.filter(k=>jetztMs-k.t<600);
+  for(const k of S.worte){const a=(jetztMs-k.t)/600,up=ruhig()?0:a*A*.5;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*1.05)}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(A*1.2,zy-rr-A*.45-up-(k.hoch?A*1.2:0)))}   // klein, gleich über dem Zielkreis, nicht über den kommenden Noten
   x.globalAlpha=1;
-  S.ansagen=S.ansagen.filter(k=>jetztMs-k.t<k.dauer);
-  for(const k of S.ansagen){const a=(jetztMs-k.t)/k.dauer;x.globalAlpha=Math.min(1,3*(1-a));x.fillStyle=k.farbe;let px0=Math.round(A*k.gross);x.font=`800 ${px0}px system-ui,sans-serif`;x.textAlign='center';
-    const platz=(w-xk)*.92,bw=x.measureText(k.text).width;if(bw>platz){px0=Math.max(10,Math.floor(px0*platz/bw));x.font=`800 ${px0}px system-ui,sans-serif`}   // nie über den Rand hinaus
-    x.fillText(k.text,xk+(w-xk)*.5,h*k.y)}
+  infoZeigen();
   x.globalAlpha=1;
   S.funken=S.funken.filter(k=>jetztMs-k.t<700);
   for(const k of S.funken){const a=(jetztMs-k.t)/700;if(a<0)continue;const dd=ruhig()?k.v*.4:k.v*a;x.globalAlpha=1-a;x.fillStyle=k.farbe||'#ffd23f';x.beginPath();x.arc((k.x===undefined?xk:k.x)+Math.cos(k.w)*dd,(k.y===undefined?zy:k.y)+Math.sin(k.w)*dd+(k.x===undefined?0:a*a*A*2),k.gr||4,0,6.2832);x.fill()}
