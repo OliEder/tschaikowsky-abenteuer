@@ -58,7 +58,7 @@ Oben die Gegenstände der Tasche aus den Daten (`raeume/gegenstaende.js`; „Geg
 | `img/gegenstaende/drehorgel.webp` | 602×567 | 83 | Die Drehorgel allein auf ihrem Wagen, mit Messingkurbel und Holzgriff, freigestellt, im Maßstab des Paars. | **unbenutzt** |
 | `img/gegenstaende/frachtbrief.webp` | 275×360 | 21 | Frachtbrief: gelbliches Blatt mit Stempel und Unterschrift. | `GEGENSTAENDE.frachtbrief.bild` |
 | `img/gegenstaende/klangplaettchen.webp` | 284×360 | 17 | Klangplättchen der Celesta: Stahlplättchen mit zwei Löchern, spiegelblank. | `GEGENSTAENDE.plaettchen.bild` |
-| `img/gegenstaende/kurbel.webp` | 312×771 | 42 | Handkurbel aus Holz und Messing, senkrecht, mit Drehscheibe unten (für das Kurbel-Taktspiel, Drehpunkt 136,5/660,9). | **unbenutzt** |
+| `img/gegenstaende/kurbel.webp` | 312×771 | 42 | Handkurbel aus Holz und Messing, senkrecht, mit Drehscheibe unten (für das Kurbel-Taktspiel, Drehpunkt 136,5/660,9). | **unbenutzt** (nur Doku: `docs/arbeit/integration.md`) |
 | `img/gegenstaende/notenblatt-halb.webp` | 248×360 | 14 | Halbes Notenblatt: oben zwei Zeilen mit Noten, unten leere Notenlinien, in der Mitte abgerissen. | `GEGENSTAENDE.blatt_a.bild`, `GEGENSTAENDE.blatt_b.bild` |
 | `img/gegenstaende/notenblatt.webp` | 272×360 | 24 | Ganzes Notenblatt, zerknittert, mit Noten über die Risskante hinweg. | `GEGENSTAENDE.notenblatt3.bild`, `GEGENSTAENDE.notenblatt8.bild`, `GEGENSTAENDE.notenblatt7.bild` (+5) |
 | `img/gegenstaende/notenstueck-a.webp` | 192×360 | 15 | Notenstück A: dreieckiger Papierfetzen mit Notenlinien und ein paar Noten. | `GEGENSTAENDE.blatt2_a.bild`, `GEGENSTAENDE.blatt3_a.bild`, `GEGENSTAENDE.blatt4_a.bild` (+4) |
