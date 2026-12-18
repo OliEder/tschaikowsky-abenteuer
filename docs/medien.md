@@ -1004,7 +1004,7 @@ Die Rückenansicht zeigte zwei Zöpfe, Vorder- und Seitenansicht einen. Entschei
 ### Figurenblatt Mädchen (gilt für jedes neue Bild; festgelegt am 18.12.2026 nach Rückmeldung des Auftraggebers)
 
 - **Zopf (berichtigt am 18.12.2026):** ein einziger, schmaler geflochtener Zopf. Er setzt im Nacken an und hängt gerade in der MITTE des Rückens herab, nicht über eine Schulter gelegt. Begründung des Auftraggebers: „Kein Zopf bleibt so seitlich, wenn man sich bewegt.“ Von der Seite (rechts wie links) sieht man ihn deshalb hinter dem Kopf am Rücken hängen; in der Bewegung darf er leicht mitschwingen, bleibt aber am Rücken. Kleines rotes Haarband kurz vor der Spitze. (Die frühere Festlegung „über ihre rechte Schulter“ ist damit ersetzt.)
-- **Länge:** nie länger als der Schal, nur etwas kürzer: Die Spitze endet sichtbar über dem unteren Ende der Schalfransen (etwa ein Zehntel der Schallänge darüber).
+- **Länge:** nie länger als der Schal, nur etwas kürzer: Die Spitze endet sichtbar über dem unteren Ende der Schalfransen (etwa ein Zehntel der Schallänge darüber). **Maß (seit Welle 24, 18.12.2026): Spitze bei 37 % der Figurhöhe, erlaubt 36 bis 38 %**; Figurhöhe = Höhe des Kastens der Figur (`getbbox` der Deckung), Spitze = unterstes Haar der Quaste unter dem roten Band, von oben gemessen. Das Maß gilt für jedes Bild und jedes Einzelbild der Bildfolgen und wird mit `docs/medien-quellen/zopf_messen.py` geprüft (Messblatt). Ein Standbild wird nicht neu erzeugt, sondern mit `docs/medien-quellen/zopf_verlaengern.py` verlängert oder gekürzt.
 - **Kleidung:** dunkelgrüner Mantel mit Riegel im Rücken, roter Schal (das lange Ende hängt hinten links im Bild), cremefarbene Strümpfe, dunkle Stiefel. Umhängetasche an ihrer LINKEN Hüfte, Riemen über die rechte Schulter.
 - **Hände:** Sie greift mit der rechten Hand.
 - **Lauf nach links:** behoben am 18.12.2026 (Welle 23): eigene Ansicht von links, Tasche vorn an der linken Hüfte, Zopf am Rücken.
@@ -1054,6 +1054,38 @@ Verbrauch SpriteCook: 80 Credits (Guthaben danach 2 096). Zwei erste Aufträge m
 Blondes, zerzaustes Haar; dunkelgrüner Mantel mit Knöpfen und Aufschlägen, roter Schal mit Fransen, dunkle Hose, braune Stiefel. Umhängetasche an der LINKEN Hüfte (Riemen über die rechte Schulter), von links gesehen vorn; die rechte Hand hängt frei neben der Tasche, in den Bildern von vorn und von der Seite greift sie die Tasche nicht. Standbild von links: `img/spieler/junge-links.webp`, Lauf `img/anim/spieler/junge-lauf-links.webp`.
 
 Ungeprüft: Anzeige im Spiel (Ausrichtung der Füße gegenüber der Fußlinie des Laufs nach rechts), und ob der Auftraggeber die Tasche von links noch etwas kleiner will.
+
+## Welle 24: Zopf auf 37 % (18.12.2026)
+
+Der Zopf des Mädchens war in den Ansichten verschieden lang (viermal durch Neuerzeugen nicht behoben). Neu gilt ein gemessenes Maß (Figurenblatt oben: Spitze bei 37 % der Figurhöhe, erlaubt 36 bis 38 %). Standbilder und Vorlagen wurden **mit Bildbearbeitung per Skript geändert, nicht neu erzeugt**: Die Zopfspitze (Band und Quaste) bleibt Pixel für Pixel, sie wird nur verschoben, und die Lücke füllt ein Flechtglied des Zopfs selbst. Die Bildfolgen wurden mit den berichtigten Vorlagen bei SpriteCook neu erzeugt.
+
+**Skripte** (`docs/medien-quellen/`): `zopf_verlaengern.py` (Verlängern und, mit negativem n, Kürzen; Aufruf mit Datei, Lage der Spitze, n; Vorbild `zopf_kuerzen.py`), `zopf_vorlage_vorn.py` (setzt den Zopf des Standbilds in die Vorlage von vorn, weil dort der Zopf hinter dem Schal verschwindet), `zopf_messen.py` (Messblatt aller Ansichten, bei Bildfolgen erstes Bild und Bild mit der tiefsten Spitze; `--spitzen "Ansicht" datei.jpg` ergibt ein Blatt zum Ablesen von Hand). Die Spitze findet das Programm am Zopf, der mit dem Kopfhaar zusammenhängt, oder in einem engen Fenster; wo Riemen oder Mantelkanten an die Spitze stoßen, ist sie von Hand am Spitzenblatt abgelesen (Tabelle `HAND`, Genauigkeit etwa ±0,5 Punkte; in der Ausgabe mit „h“).
+
+**Standbilder und Vorlagen (mit Skript, keine Credits):**
+
+| Datei | Spitze vorher | Spitze nachher | Änderung |
+|---|---|---|---|
+| `img/spieler/maedchen.webp` (von vorn) | 32,8 % | 36,8 % | 20 Pixel (von 494) verlängert, Flechtglied 10 Pixel zweimal wiederholt, Neigung des Zopfs fortgesetzt |
+| `img/spieler/maedchen-links.webp` | 39,1 % (außerhalb des Maßes) | 36,9 % | 11 Pixel Zopf über dem Band entfernt (Hals an Hals geschnitten), Spitze nach oben gesetzt |
+| `img/spieler/maedchen-rueck.webp` | 36,7 % | 36,7 % | unverändert (nur nachgemessen) |
+| `docs/medien-quellen/lauf-vorlagen/maedchen-seite.png` (Vorlage Laufen nach rechts) | 34,7 % | 37,0 % | 31 Pixel (von 1344) gekürzte Wiederholung des Glieds über dem Band, auf 31 Zeilen gestaucht (Hals trifft Hals) |
+| `…/maedchen-frontal.png` (Vorlage Laufen von vorn) | Zopf hinter dem Schal verschwunden, nicht messbar | 36,8 % | Zopf des Standbilds unverändert ausgeschnitten, auf die Größe der Vorlage gebracht (2,33fach) und vor Schal und Schulter gesetzt (`zopf_vorlage_vorn.py`) |
+| `…/maedchen-seite-links.png`, `…/maedchen-rueck-vorlage.png`, `…/maedchen-ruhe-vorn-vorlage.png` | | | neu aus den berichtigten Standbildern: doppelt so groß, Rand 80 oben und unten, seitlich bis 1:2 und breiter; die Rückenvorlage hatte noch den langen Zopf der Zeit vor dem Kürzen (deshalb waren Lauf und Ruhe von hinten bei etwa 40 bis 41 %) |
+
+**Bildfolgen (SpriteCook, je 20 Credits, `pixel:false`, 8 Bilder, Spritesheet, ohne Auftragsverbesserung, geschnitten mit `laufstreifen.py`, Ruhe `--oben 1 --breite 384`, Läufe `--breite` 240, 244, 296):** Aufträge mit dem Zusatz, dass der Zopf Länge, Breite und Lage behält. Für die Ruhe galt neu (Wunsch des Auftraggebers): so wenig Bewegung wie möglich, nur Atmen, ein Lidschlag (von hinten keiner), minimales Zittern der Haare.
+
+| Datei | Vorlage (Asset) | Auftrag, Asset der Folge | Spitze vorher (Bild 1 bis 8) | Spitze nachher (kleinster bis größter Wert) |
+|---|---|---|---|---|
+| `img/anim/spieler/maedchen-ruhe.webp` | `maedchen-ruhe-vorn-vorlage.png` (`6895b8b7-e819-4d49-8ffd-e1dbed46ab09`) | `3939b73b-9093-4fd5-a22b-f01c4ea79d04`, `d28850a7-30e2-4f6c-bada-0f0055178abe` | 32,3 bis 34,7 % | 36,0 bis 37,4 % |
+| `…/maedchen-lauf-vorn.webp` | `maedchen-frontal.png` auf 620×1176 (`b3ee9602-a09c-456b-aba8-7f34455e2c09`) | `30932247-7734-4b06-a9e2-eba32a5a2d9f`, `efcc84b7-b62f-4e57-98f1-0de3384db67d` | 22,4 bis 27,0 % | 35,5 bis 37,2 % |
+| `…/maedchen-lauf-rechts.webp` | `maedchen-seite.png` (`c00e5b39-69de-4d2e-8f61-9de3e6a69ae5`) | `57110390-1121-466b-ab21-7b53661bb4bb`, `58cd984d-0051-4bae-80f8-5d8bd849aecc` | 34,4 bis 35,1 % | 36,1 bis 37,4 % |
+| `…/maedchen-lauf-links.webp` | `maedchen-seite-links.png` (`e8c172c9-4f94-4368-9bc2-ac9c0ffa4624`) | `348d7bb6-2cdd-4b34-8e49-86ab86f4852a`, `26ca8a5c-d3e2-4ba6-9e28-7e77bbef54b0` | etwa 37 bis 40 % (von Hand) | 36,8 bis 37,5 % (von Hand) |
+| `…/maedchen-lauf-hinten.webp` | `maedchen-rueck-vorlage.png` (`56b03e00-a9a2-437b-a963-3ee6a21e1098`) | `4dc7c3d0-2202-42bf-987b-e8e6b3810bc2`, `84af7014-f599-4553-9577-e23299d80fa1` | etwa 40 bis 41 % | 35,8 bis 37,0 % (von Hand) |
+| `…/maedchen-rueck-ruhe.webp` | dieselbe Vorlage | `318b437f-0484-4d1e-9212-cd6c2b9e136d`, `47c7fe0a-8829-4db1-8164-16dba939f1f1` | etwa 40 bis 41 % | 35,7 bis 36,7 % (von Hand) |
+
+Verbrauch SpriteCook: 160 Credits (8 Aufträge; Obergrenze des Auftrags 160). Zwei Aufträge (Läufe und Ruhe von hinten) mussten wiederholt werden, weil die erste Rückenvorlage noch den alten, längeren Zopf trug (erste Aufträge `cc549799-6d66-43a1-9680-0ec4038cf236` und `83376126-ca3c-4dd2-908b-a3fa27b4ce10`, verworfen: 40 Credits); der Lauf nach links musste neu, weil das Standbild von links bei 39,1 % lag. Guthaben danach 1 896.
+
+**Befund und Grenzen:** In den Läufen von vorn und rechts liegt jetzt in jedem Bild die Spitze zwischen 35,5 und 37,4 %. Der Zopf schwingt in den Bildfolgen weiter etwas mit (kürzer, nie länger als der Schal). In der Ruhe von vorn bewegt sich der Zopf mehr, als der Auftraggeber wollte (er schwingt in einzelnen Bildern nach außen); eine zweite Fassung war im Rahmen der Credits nicht mehr möglich. Der Zopf in der Vorlage von vorn liegt vor dem Schal, nicht dahinter. Messblätter und Vergrößerungen dieses Auftrags: Arbeitsordner der Sitzung (`scratchpad/zopf37/`), nicht im Repository.
 
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
