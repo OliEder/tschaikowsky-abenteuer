@@ -5,12 +5,14 @@ Zweck: Zahlen zum Aufwand dieses Projekts festhalten, damit der Auftraggeber sp�
 Pflege: Die Integration trägt nach jeder Sitzung, in der Bilder, Klänge oder Bildfolgen erzeugt oder Agenten eingesetzt wurden, eine Zeile je Dienst ein (Tabelle „Verlauf“). Einzelne Erzeugungen mit ihren Kennungen stehen weiter in `docs/medien.md`; hier steht die Summe.
 
 ## Dienste und Tarife
-| Dienst | Wofür | Tarif (Stand 17.12.2026) | Preis |
+| Dienst | Wofür | Tarif (Stand 18.12.2026) | Preis (Angaben des Auftraggebers vom 18.12.2026) |
 |---|---|---|---|
-| Artlist | Bilder (Kulissen, Figuren, Plakat, Standbilder) | „AI Suite 40K“, 40 000 Credits je Monat, Erneuerung am 23. des Monats | nicht belegt (beim Auftraggeber erfragen) |
-| SpriteCook | Bildfolgen (Bewegung von Figuren und Bildteilen) | Starter, 1 000 Credits je Monat; davor kostenloser Tarif mit 40 Credits | 12 US-Dollar je Monat ohne Mehrwertsteuer (Preisseite vom 17.12.2026); Aufladung im Abo 5 US-Dollar je 500 Credits |
-| Claude (Claude Code) | Koordination, Programmierung, Texte, Prüfung | Abonnement des Auftraggebers mit Nutzungslimit | nicht belegt |
+| Artlist | Bilder (Kulissen, Figuren, Plakat, Standbilder) | Pro-Abonnement („AI Suite 40K“), 40 000 Credits je Monat, Erneuerung am 23. des Monats | 47,59 Euro je Monat |
+| SpriteCook | Bildfolgen (Bewegung von Figuren und Bildteilen) | Starter, 1 000 Credits je Monat; davor kostenloser Tarif mit 40 Credits | 12,99 Euro je Monat; dazu am 18.12.2026 eine Aufladung von 2 500 Credits für 27,07 Euro (rund 1,08 Cent je Credit) |
+| Claude (Claude Code) | Koordination, Programmierung, Texte, Prüfung | Max-Abonnement des Auftraggebers (hochgestuft) mit Nutzungslimit | 150 Euro je Monat |
 | Stimmen (Vertonung) | gesprochene Texte | siehe `STATUS.md`, Abschnitt „Text ändern“ | noch nicht erfasst |
+
+**Laufende Kosten je Monat (Stand 18.12.2026):** Artlist 47,59 Euro, Claude 150 Euro, SpriteCook 12,99 Euro, zusammen 210,58 Euro; dazu einmalig 27,07 Euro für die Aufladung bei SpriteCook. Was davon in Euro auf einzelne Erzeugungen entfällt (aus den Preisen gerechnet): Artlist rund 0,12 Cent je Credit (47,59 Euro für 40 000), ein Bild zu 90 Credits also rund 11 Cent, zu 130 Credits rund 15 Cent; SpriteCook aus der Aufladung rund 1,08 Cent je Credit, eine Bildfolge zu 20 Credits also rund 22 Cent. Diese Umrechnung gilt nur, wenn das Monatsguthaben ganz verbraucht wird; ungenutzte Credits verfallen bei der Erneuerung.
 
 Richtwerte je Erzeugung: Artlist, Modell „Nano Banana 2“, Bild-zu-Bild: 90 Credits (1K) oder 130 Credits (16:9, 2K). SpriteCook: Bildfolge mit 8 Bildern 20 Credits (26 mit dem genaueren Modell), Standbild 12 Credits.
 
@@ -24,7 +26,7 @@ Richtwerte je Erzeugung: Artlist, Modell „Nano Banana 2“, Bild-zu-Bild: 90 C
 | 17.12.2026 | Claude, Hauptsitzung (Koordination) | nicht gemessen | Zusammenführen, Veröffentlichung 0.19.1-alpha, Umbau der Arbeitsregeln, Bildarbeit, Gespräch | aus der Sitzung heraus nicht ablesbar; der Auftraggeber sieht den Verbrauch in seiner Nutzungsübersicht |
 | 17.12.2026 abends | Artlist | 90 Credits | Schriftzug „Ende“ für die Schlusstafel (erster Versuch) | Antwort des Werkzeugs |
 | 18.12.2026 | Artlist | 130 Credits (Guthaben danach rund 18 660) | ein Blatt mit zehn Gegenständen für die Tasche (erster Versuch) | Antwort des Werkzeugs |
-| 18.12.2026 | SpriteCook | Aufladung um 2 500 Credits durch den Auftraggeber (Preis hier nicht bekannt); verbraucht 92 (Guthaben 2 506 → 2 414) | Mädchen von der Seite (Standbild, 12), Laufen des Mädchens von vorn, von hinten und von der Seite (je 20), Pip von vorn (20) | Antworten des Werkzeugs |
+| 18.12.2026 | SpriteCook | Aufladung um 2 500 Credits durch den Auftraggeber für 27,07 Euro; verbraucht 92 (Guthaben 2 506 → 2 414) | Mädchen von der Seite (Standbild, 12), Laufen des Mädchens von vorn, von hinten und von der Seite (je 20), Pip von vorn (20) | Antworten des Werkzeugs |
 
 ## Tokens, gemessen aus den Sitzungsprotokollen (Stand 18.12.2026, 9 Uhr)
 
@@ -56,7 +58,7 @@ Nach Rolle und Modell (nur der heutige Projektordner, ab 14.12.2026):
 Dazu aus dem alten Ordner (13. und 14.12.2026, vor dem Umzug des Projekts), nicht nach Modell aufgeschlüsselt: Eingabe 1 802, Ausgabe 1 553 083, Zwischenspeicher geschrieben 6 396 040, gelesen 191 092 962.
 
 Einordnung:
-- Die Zahlen sind Zähler der Schnittstelle, keine Rechnung. Die Arbeit lief über ein Abonnement (Tarif und Preis sind hier nicht bekannt, beim Auftraggeber erfragen); einen Preis je Token setzt diese Datei deshalb nicht an. Wer es in Listenpreise umrechnen will, braucht die Preise je Modell für die vier Spalten.
+- Die Zahlen sind Zähler der Schnittstelle, keine Rechnung. Die Arbeit lief über das Max-Abonnement (150 Euro je Monat, siehe oben); einen Preis je Token setzt diese Datei deshalb nicht an. Wer es in Listenpreise umrechnen will, braucht die Preise je Modell für die vier Spalten.
 - Die früheren Zeilen dieser Datei („rund 1,29 Millionen Tokens in 6 Aufträgen“) stammen aus den Abschlussmeldungen der Agenten und nennen eine andere Größe (die dort gemeldete Gesamtzahl je Auftrag). Für Vergleiche gelten die gemessenen Zahlen dieser Tabelle.
 - Sitzungen vor dem 13.12.2026 und Arbeit außerhalb von Claude Code (Gespräche in claude.ai) sind nicht erfasst.
 - Nachführen: den Befehl erneut ausführen und die Tabelle ersetzen.
