@@ -136,17 +136,17 @@ test('Ansagen: abgelaufene fallen heraus, die Reihe wächst nicht',()=>{
   let q=[];for(let i=0;i<50;i++)q=T.ansageEinreihen(q,'Eingemessen: '+i,i*5000);
   assert.ok(q.length<=2)});
 
-test('nsEinstellung: die Stufe der Flöte aus dem Gemerkten, bei anderen Instrumenten immer 1',()=>{
-  const m=KATALOG.melodien.marsch,d='marsch/marsch-klavier-1-16.mp3',e=Z[d],g=ins=>A.nsEinstellung({mel:'marsch',m,ins,datei:d,e,gemerkt:{schwerWahl:{floete:3,harfe:3}}});
-  assert.equal(g('floete').schwer,3);assert.equal(g('harfe').schwer,1);assert.equal(g('triangel').schwer,1);
+test('nsEinstellung: die Stufe von Flöte, Harfe und Klavier aus dem Gemerkten (je Instrument), bei anderen Instrumenten immer 1',()=>{
+  const m=KATALOG.melodien.marsch,d='marsch/marsch-klavier-1-16.mp3',e=Z[d],g=ins=>A.nsEinstellung({mel:'marsch',m,ins,datei:d,e,gemerkt:{schwerWahl:{floete:3,harfe:2,glockenspiel:3}}});
+  assert.equal(g('floete').schwer,3);assert.equal(g('harfe').schwer,2);assert.equal(g('klavier').schwer,1);assert.equal(g('glockenspiel').schwer,1);assert.equal(g('triangel').schwer,1);
   assert.equal(A.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e}).schwer,1);
   assert.equal(A.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e,gemerkt:{schwerWahl:{floete:9}}}).schwer,1);
 });
-test('nsStufeAngebot: nur die Flöte, nur nach einer guten Runde, nicht in der Probe, nicht über Stufe 4; jede Frage nennt, was neu ist',()=>{
+test('nsStufeAngebot: Flöte, Harfe und Klavier, nur nach einer guten Runde, nicht in der Probe, nicht über Stufe 4; jede Frage nennt, was neu ist',()=>{
   assert.deepEqual(A.nsStufeAngebot('floete',1,true,false),{nr:2,frage:'Schaffst du es auch mit Tönen?'});
   assert.equal(A.nsStufeAngebot('floete',2,true,false).nr,3);assert.match(A.nsStufeAngebot('floete',2,true,false).frage,/Namen/);
   assert.equal(A.nsStufeAngebot('floete',3,true,false).nr,4);assert.match(A.nsStufeAngebot('floete',3,true,false).frage,/Farben/);
   assert.equal(A.nsStufeAngebot('floete',4,true,false),null);assert.equal(A.nsStufeAngebot('floete',1,false,false),null);assert.equal(A.nsStufeAngebot('floete',1,true,true),null);
-  assert.equal(A.nsStufeAngebot('harfe',1,true,false),null);assert.equal(A.nsStufeAngebot('tamburin',1,true,false),null);
+  assert.equal(A.nsStufeAngebot('harfe',1,true,false).nr,2);assert.equal(A.nsStufeAngebot('klavier',3,true,false).nr,4);assert.equal(A.nsStufeAngebot('glockenspiel',1,true,false),null);assert.equal(A.nsStufeAngebot('tamburin',1,true,false),null);
 });
 test('nsErklaerungToene: kurz, nennt Knopf je Tonhöhe, Namen und Balken',()=>{const t=A.nsErklaerungToene();assert.ok(t.length<260);assert.match(t,/Knopf/);assert.match(t,/Name/);assert.match(t,/Balken/)});

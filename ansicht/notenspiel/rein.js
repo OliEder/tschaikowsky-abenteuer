@@ -14,10 +14,10 @@ const TEMPI={schnecke:{name:'Schnecke',rate:.6,tempo:'Schneckentempo'},spazierga
 const TEMPO_FOLGE=['schnecke','spaziergang','marsch'];
 const INSTRUMENTE={
   /* Melodieinstrumente (ein Knopf, drücken und halten): wie 'floete' (sie richten sich nach ihr), klang: Instrument im Tonindex audio/spiel/index.json,
-     lage: Oktavversatz gegen die Noten des Katalogs (a4 bis g5), wie im Katalog (raeume/katalog.js). tonhoehen: hat Stufen, in denen man die Tonhöhe drücken muss (Tabelle: nur die Flöte). */
+     lage: Oktavversatz gegen die Noten des Katalogs (a4 bis g5), wie im Katalog (raeume/katalog.js). tonhoehen: hat Stufen, in denen man die Tonhöhe drücken muss (Tabelle: Flöte, Harfe, Klavier). */
   floete:{name:'Flöte',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',klang:'floete',lage:0,tonhoehen:true},
-  harfe:{name:'Harfe',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'harfe',lage:0},
-  klavier:{name:'Klavier',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'klavier',lage:0},
+  harfe:{name:'Harfe',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'harfe',lage:0,tonhoehen:true},
+  klavier:{name:'Klavier',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'klavier',lage:0,tonhoehen:true},
   glockenspiel:{name:'Glockenspiel',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'glockenspiel',lage:1},
   celesta:{name:'Celesta',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'celesta',lage:1},
   kontrabass:{name:'Kontrabass',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'kontrabass-gestrichen',lage:-2},
@@ -135,9 +135,19 @@ function haltenPunkte(n,druck,los,fenster){
    kurze Noten und Schläge: feste Länge BALKEN_MIN; vor dem nächsten Balken derselben Spur bleibt BALKEN_LUECKE frei. Spur = Knopf, wenn es zwei Knöpfe gibt, sonst 0. */
 const BALKEN_MIN=.14,BALKEN_LUECKE=.07,BALKEN_FARBEN=['#2a6fdb','#d9731a'];
 function laengenBalken(noten,opt){
-  const zwei=((opt&&opt.knoepfe)||1)>1,B=noten.map((n,i)=>({i,t:n.t,laenge:n.kurz?BALKEN_MIN:HALTEN_ANTEIL*n.d,spur:zwei?n.knopf:0,knopf:n.knopf,kurz:!!n.kurz}));
-  const letzt=[];for(let k=B.length-1;k>=0;k--){const b=B[k],nach=letzt[b.spur];if(nach!==undefined)b.laenge=Math.max(0,Math.min(b.laenge,nach-b.t-BALKEN_LUECKE));letzt[b.spur]=b.t}
+  const zwei=((opt&&opt.knoepfe)||1)>1,B=noten.map((n,i)=>({i,t:n.t,laenge:n.kurz?BALKEN_MIN:HALTEN_ANTEIL*n.d,spur:zwei?n.knopf:0,knopf:n.knopf,kurz:!!n.kurz,vor:null,nach:null}));
+  const letzt=[];for(let k=B.length-1;k>=0;k--){const b=B[k],nach=letzt[b.spur];if(nach!==undefined){b.laenge=Math.max(0,Math.min(b.laenge,nach-b.t-BALKEN_LUECKE));b.nach=nach}letzt[b.spur]=b.t}
+  const vorher=[];for(const b of B){if(vorher[b.spur]!==undefined)b.vor=vorher[b.spur];vorher[b.spur]=b.t}
   return B}
+/* Wo der Balken in der Zeile wirklich liegt (Pixel, rein): a = Mitte des Kopfs der Note, e = Ende der Länge ohne die runden Enden, vor und nach = Mitte des Kopfs der vorigen und der nächsten Note
+   derselben Spur (oder null), o {r (Rundung = Zielkreis), kopf (halbe Kopfbreite), luecke}. Die runden Enden sind so breit wie der Zielkreis; dicht stehende Balken würden ineinander und über den Kopf der Nachbarnote ragen.
+   Darum endet der Balken vor dem Kopf der nächsten Note und beginnt hinter dem der vorigen, je mit einer sichtbaren Lücke, und zwei Balken teilen sich den Raum zwischen den Köpfen höchstens bis zur Mitte.
+   Die Wertung bleibt unberührt (sie rechnet mit den Längen in Sekunden). Der Balken umfasst immer mindestens den eigenen Kopf. */
+function balkenSpanne(a,e,vor,nach,o){
+  let x0=a-o.r,x1=e+o.r;
+  if(vor!=null)x0=Math.max(x0,(vor+a)/2+o.luecke/2,vor+o.kopf+o.luecke);
+  if(nach!=null)x1=Math.min(x1,(a+nach)/2-o.luecke/2,nach-o.kopf-o.luecke);
+  return{x0:Math.min(x0,a-o.kopf*.6),x1:Math.max(x1,a+o.kopf*.6)}}
 /* Längenbalken in der Notenzeile: Deckkraft steigt beim Halten gleichmäßig von BALKEN_ANFANG auf 1 (erreicht, wenn voll Sekunden gehalten sind). */
 const BALKEN_ANFANG=.3;
 const balkenDeckkraft=(gehalten,voll)=>voll>0?BALKEN_ANFANG+(1-BALKEN_ANFANG)*Math.min(1,Math.max(0,gehalten/voll)):1;
@@ -406,7 +416,7 @@ function empfohlenesTempo(dichte100,ziel){
 function startTempo(e,kat,inst,kreuze){
   return empfohlenesTempo(einsaetzeJeSekunde(rundenNoten(e,{instrument:inst,takte:8,rate:1,katalog:kat,kreuze})))}
 
-const api={melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);
