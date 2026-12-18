@@ -12,14 +12,14 @@ Steht in keinem Raum als eigene Figur. Standbilder: 4, Bildfolgen: 6, Vorschläg
 |---|---|---|---|---|
 | `img/spieler/maedchen-links.webp` | Standbild 300×500 | 22 | Spielerin im Profil nach links, mitten im Schritt (Vorlage für den Laufstreifen nach links). | **unbenutzt** (nur Doku: `docs/medien-quellen/lauf-vorlagen/LIESMICH.md`) |
 | `img/spieler/maedchen-portrait.webp` | Standbild 400×400 | 25 | Spielerin, Kopf und Schultern (Quadrat 400×400) für Sprechblasen und Spielerwahl. | `ansicht/zustand.js` |
-| `img/spieler/maedchen-rueck.webp` | Standbild 300×500 | 24 | Spielerin von hinten mit dem Zopf über dem Rücken und Umhängetasche. | `ansicht/figuren.js` |
+| `img/spieler/maedchen-rueck.webp` | Standbild 300×500 | 25 | Spielerin von hinten mit dem Zopf über dem Rücken und Umhängetasche. | `ansicht/figuren.js` |
 | `img/spieler/maedchen.webp` | Standbild 300×500 | 19 | Spielerin (Mädchen): grüner Mantel, roter Schal, dunkler Zopf, Umhängetasche; stehend, Dreiviertelansicht nach rechts. | `ansicht/figuren.js`, `ansicht/zustand.js` |
-| `img/anim/spieler/maedchen-lauf-hinten.webp` | Bildfolge 8 × 244×640 | 195 | Laufstreifen nach hinten (vom Betrachter weg), 8 Bilder, Schleife. | `ansicht/figuren.js` |
-| `img/anim/spieler/maedchen-lauf-links.webp` | Bildfolge 8 × 296×640 | 203 | Laufstreifen nach links, 8 Bilder, Schleife. | `ansicht/figuren.js` |
-| `img/anim/spieler/maedchen-lauf-rechts.webp` | Bildfolge 8 × 296×640 | 136 | Laufstreifen nach rechts, 8 Bilder, Schleife. | `ansicht/figuren.js` |
-| `img/anim/spieler/maedchen-lauf-vorn.webp` | Bildfolge 8 × 240×640 | 192 | Laufstreifen nach vorn (auf den Betrachter zu), 8 Bilder, Schleife. | `ansicht/figuren.js` |
-| `img/anim/spieler/maedchen-rueck-ruhe.webp` | Bildfolge 8 × 384×640 | 200 | Ruhebewegung von hinten (leichtes Atmen), 8 Bilder, Schleife; noch nicht im Spiel. | **unbenutzt** (nur Werkstatt: `werkstatt/video/index.html`; nur Test: `tests/paket.test.js`) |
-| `img/anim/spieler/maedchen-ruhe.webp` | Bildfolge 8 × 384×640 | 186 | Ruhebewegung im Stehen (atmen, Kopf neigt sich, einmal blinzeln), 8 Bilder, Schleife; wippt laut werkstatt/atmen zu stark; noch nicht im Spiel. | **unbenutzt** (nur Werkstatt: `werkstatt/atmen/daten.js`) |
+| `img/anim/spieler/maedchen-lauf-hinten.webp` | Bildfolge 8 × 244×640 | 200 | Laufstreifen nach hinten (vom Betrachter weg), 8 Bilder, Schleife. | `ansicht/figuren.js` |
+| `img/anim/spieler/maedchen-lauf-links.webp` | Bildfolge 8 × 296×640 | 142 | Laufstreifen nach links, 8 Bilder, Schleife. | `ansicht/figuren.js` |
+| `img/anim/spieler/maedchen-lauf-rechts.webp` | Bildfolge 8 × 296×640 | 140 | Laufstreifen nach rechts, 8 Bilder, Schleife. | `ansicht/figuren.js` |
+| `img/anim/spieler/maedchen-lauf-vorn.webp` | Bildfolge 8 × 240×640 | 188 | Laufstreifen nach vorn (auf den Betrachter zu), 8 Bilder, Schleife. | `ansicht/figuren.js` |
+| `img/anim/spieler/maedchen-rueck-ruhe.webp` | Bildfolge 8 × 384×640 | 208 | Ruhebewegung von hinten (leichtes Atmen), 8 Bilder, Schleife; noch nicht im Spiel. | **unbenutzt** (nur Werkstatt: `werkstatt/video/index.html`; nur Test: `tests/paket.test.js`) |
+| `img/anim/spieler/maedchen-ruhe.webp` | Bildfolge 8 × 384×640 | 125 | Ruhebewegung im Stehen (atmen, Kopf neigt sich, einmal blinzeln), 8 Bilder, Schleife; wippt laut werkstatt/atmen zu stark; noch nicht im Spiel. | **unbenutzt** (nur Werkstatt: `werkstatt/atmen/daten.js`) |
 | `docs/medien-quellen/kandidaten/maedchen--plakat-1-linke-hand-von-hinten.jpg` | Vorschlag 1280×714 | 174 | Vorschlag: plakat 1 linke hand von hinten | Vorschlag, nicht im Spiel |
 | `docs/medien-quellen/kandidaten/maedchen--plakat-2-linke-hand-im-profil.jpg` | Vorschlag 1280×714 | 174 | Vorschlag: plakat 2 linke hand im profil | Vorschlag, nicht im Spiel |
 | `docs/medien-quellen/kandidaten/maedchen--plakat-3-rechte-hand-vor-dem-plakat.jpg` | Vorschlag 1280×714 | 164 | Vorschlag: plakat 3 rechte hand vor dem plakat | Vorschlag, nicht im Spiel |
@@ -35,7 +35,7 @@ Steht in keinem Raum als eigene Figur. Standbilder: 4, Bildfolgen: 6, Vorschläg
 | `img/spieler/junge-rueck.webp` | Standbild 300×500 | 19 | Spieler von hinten mit Umhängetasche. | `ansicht/figuren.js` |
 | `img/spieler/junge.webp` | Standbild 300×500 | 19 | Spieler (Junge): grüner Mantel, roter Schal, rotblonde Haare, Umhängetasche; stehend, Dreiviertelansicht nach rechts. | `ansicht/figuren.js`, `ansicht/zustand.js` |
 | `img/anim/spieler/junge-lauf-hinten.webp` | Bildfolge 8 × 268×640 | 123 | Laufstreifen nach hinten (vom Betrachter weg), 8 Bilder, Schleife. | `ansicht/figuren.js` |
-| `img/anim/spieler/junge-lauf-links.webp` | Bildfolge 8 × 272×640 | 199 | Laufstreifen nach links, 8 Bilder, Schleife. | `ansicht/figuren.js` |
+| `img/anim/spieler/junge-lauf-links.webp` | Bildfolge 8 × 272×640 | 116 | Laufstreifen nach links, 8 Bilder, Schleife. | `ansicht/figuren.js` |
 | `img/anim/spieler/junge-lauf-rechts.webp` | Bildfolge 8 × 272×640 | 116 | Laufstreifen nach rechts, 8 Bilder, Schleife. | `ansicht/figuren.js` |
 | `img/anim/spieler/junge-lauf-vorn.webp` | Bildfolge 8 × 284×640 | 148 | Laufstreifen nach vorn (auf den Betrachter zu), 8 Bilder, Schleife. | `ansicht/figuren.js` |
 | `img/anim/spieler/junge-rueck-ruhe.webp` | Bildfolge 8 × 384×640 | 129 | Ruhebewegung von hinten (leichtes Atmen), 8 Bilder, Schleife; noch nicht im Spiel. | **unbenutzt** |
