@@ -45,7 +45,7 @@ test('kein „undefined“ und kein „[object“ in der Ausgabe; „NaN“ und 
 
 test('Grundgerüst: Warnhinweis, noindex, Stand, keine fremden Anfragen, Bilder neben der Seite',()=>{
   assert.match(E.md,/Achtung, verrät alle Lösungen\./);
-  assert.match(E.html,/<meta name="robots" content="noindex">/);
+  assert.match(E.html,/<meta name="robots" content="noindex, nofollow, noarchive">/); // nicht in Suchmaschinen, Links nicht verfolgen, keine Kopie im Zwischenspeicher
   for(const h of['## Räume','## Noch nicht beschrieben','## Zahlen und Stand'])assert.ok(E.md.includes(h),h);
   assert.ok((E.md.match(/^Stand der Daten: Test$/gm)||[]).length>=1);
   assert.ok(!/(src|href)="(https?:)?\/\//.test(E.html),'keine Adressen außerhalb');
