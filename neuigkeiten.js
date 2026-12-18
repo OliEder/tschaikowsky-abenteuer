@@ -2,6 +2,17 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.26.0-alpha',datum:'18.12.2026',
+  neu:['Das Mädchen läuft jetzt mit eigenen Laufbildern in alle vier Richtungen. Von hinten hat es einen Zopf wie von vorn.',
+   'Kehrst du um, bleibt Pip stehen, lässt dich vorbeigehen und läuft dir dann wieder nach.',
+   'Auch Harfe und Klavier haben im Notenspiel jetzt vier Stufen: Ab Stufe 2 hat jeder Ton einen eigenen Knopf mit seinem Namen.',
+   'Unter „Info“ stehen jetzt ein Impressum und ein Datenschutzhinweis.'],
+  besser:['Im Notenspiel endet jeder Balken vor der nächsten Note, und die Namen der Töne stehen direkt an ihrer Note. Die Taktstriche sind dünner und stehen vor der Note.',
+   'An der Plakattafel aus der Nähe stehen das Kind und Pip nicht mehr doppelt im Bild.',
+   'Pip schaut dich beim Laufen von vorn jetzt gerade an.'],
+  bekannt:['Bleibst du gleich nach dem Vorbeigehen stehen, steht Pip sehr dicht bei dir.',
+   'Im Notenspiel erscheint die Note nach einem gehaltenen Ton kurz als blasser Schatten. Der Querflöte fehlt noch ein tiefer Ton (e).',
+   'Akt 2 bis 4 sind Vorabversionen (alpha) und noch nicht vertont. Akt 4 hat noch kein Mensch geprüft.']},
  {version:'0.25.0-alpha',datum:'18.12.2026',
   neu:['Im Notizbuch kannst du jetzt mit jedem Instrument mitspielen, auch mit Querflöte, Harfe, Glockenspiel und Kontrabass. Bei ihnen drückst du zum Einsatz und hältst den Ton so lange, wie der Balken reicht.',
    'Die Querflöte hat vier Stufen. Ab Stufe 2 hat jeder Ton einen eigenen Knopf mit seinem Namen, und du drückst den richtigen. Erst stehen die Namen über den Noten, später liest du die Töne selbst von den Notenlinien.',
