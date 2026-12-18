@@ -991,7 +991,13 @@ Die Rückenansicht zeigte zwei Zöpfe, Vorder- und Seitenansicht einen. Entschei
 | `img/spieler/maedchen-rueck.webp` | Artlist, Nano Banana 2, Bild-zu-Bild aus der bisherigen Rückenansicht `01a28010-674e-74cf-adc8-9dc491c800e4` | `01a2883d-90dc-79b5-8c4b-7dd97eb5c1ae`, 90 | nur die Frisur geändert (ein Zopf in der Mitte, rotes Band); freigestellt vor Magenta, Höhe 496 auf 300×500 wie bisher |
 | `img/anim/spieler/maedchen-lauf-hinten.webp` | das neue Standbild doppelt so groß mit Rand (SpriteCook-Asset `c283ee82-cb48-4413-88d9-a12e145f323a`) | `3ddbd598-939a-467c-a409-5f5a31794caa`, Asset `ed70cf3f-6ac6-4b93-8ec2-a03cee1519cb`, 20 | 8 × 244×640 wie bisher, geschnitten mit `docs/medien-quellen/laufstreifen.py` |
 
-Noch mit zwei Zöpfen: `img/anim/spieler/maedchen-rueck-ruhe.webp` (Ruhebewegung, im Spiel nicht eingebaut).
+**Nachtrag am selben Tag:** Der Zopf der Rückenansicht war länger und breiter als in den Seitenansichten (Rückmeldung des Auftraggebers auf der Darsteller-Seite). Neu, wieder nur die Frisur geändert: kurzer, schmaler Zopf bis zu den Schulterblättern.
+
+| Datei | Quelle | Erzeugung, Credits | Anmerkung |
+|---|---|---|---|
+| `img/spieler/maedchen-rueck.webp` | Artlist, Bild-zu-Bild aus `01a2883d-90dc-79b5-8c4b-7dd97eb5c1ae` | `01a2885e-3e6d-76a2-bafe-2e8b1b62df65`, 90 | ersetzt die Fassung mit langem Zopf |
+| `img/anim/spieler/maedchen-lauf-hinten.webp` | SpriteCook-Asset `0948d6cf-fc63-435f-82bc-6a3a6e866bd9` | `1f19c96b-ffa7-44b8-be05-cb12abda75ed`, Asset `215b8762-aa9a-4912-bf4e-298c093f1a41`, 20 | 8 × 244×640 (aus 252 je Seite 4 Pixel Rand abgeschnitten, damit das Maß bleibt) |
+| `img/anim/spieler/maedchen-rueck-ruhe.webp` | dasselbe Asset | `ae979ac2-afbe-475c-b70e-9f38ef8f2635`, Asset `9bd03f62-b941-45d5-a0e7-d912e9b3d470`, 20 | 8 × 384×640, Figur auf volle Höhe skaliert wie die übrigen Ruhefolgen |
 
 Noch offen bei SpriteCook: Drehorgelspieler kurbelt, Plakatecke sauberer.
 

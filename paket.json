@@ -1,5 +1,5 @@
 {
- "version": "c27a7e53be11",
+ "version": "18920c86c900",
  "grund": [
   "index.html",
   "welt.css",
@@ -706,7 +706,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 44792372,
+  "grund": 44784158,
   "musik": 0
  }
 }
