@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 9a0462d vom 2026-12-18
+Stand der Daten: Commit 1c2f670 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6113,12 +6113,12 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Bravura 1.482 (SMuFL), Steinberg Media Technologies GmbH, SIL Open Font License 1.1 _(ansicht/notenbild.js, Zeile 10)_
 - Math.abs(x-d) _(ansicht/notenbild.js, Zeile 20, 59)_
 - Math.abs(d-x) _(ansicht/notenbild.js, Zeile 52)_
-- Down _(ansicht/notenbild.js, Zeile 177)_
-- Pause _(ansicht/notenbild.js, Zeile 231)_
-- Pausen _(ansicht/notenbild.js, Zeile 231)_
-- Kreuz _(ansicht/notenbild.js, Zeile 231)_
-- Kreuzen _(ansicht/notenbild.js, Zeile 231)_
-- Been _(ansicht/notenbild.js, Zeile 231)_
+- Down _(ansicht/notenbild.js, Zeile 195)_
+- Pause _(ansicht/notenbild.js, Zeile 285)_
+- Pausen _(ansicht/notenbild.js, Zeile 285)_
+- Kreuz _(ansicht/notenbild.js, Zeile 285)_
+- Kreuzen _(ansicht/notenbild.js, Zeile 285)_
+- Been _(ansicht/notenbild.js, Zeile 285)_
 - Mädchen _(ansicht/zustand.js, Zeile 10)_
 - Junge _(ansicht/zustand.js, Zeile 11)_
 - Weiter spielen _(ansicht/zustand.js, Zeile 39; ansicht/ende.js, Zeile 28)_
@@ -6351,8 +6351,8 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Seite weiter _(ansicht/notizbuch.js, Zeile 104)_
 - Musik anhalten _(ansicht/klang.js, Zeile 59)_
 - … und so geht es weiter _(ansicht/noten.js, Zeile 40)_
-- 🔄 Im Takt drehen _(ansicht/noten.js, Zeile 65)_
-- 🥁 Im Takt mitspielen _(ansicht/noten.js, Zeile 65)_
+- 🔄 Im Takt drehen _(ansicht/noten.js, Zeile 66)_
+- 🥁 Im Takt mitspielen _(ansicht/noten.js, Zeile 66)_
 - Eine Melodie _(ansicht/gespraech.js, Zeile 18)_
 - Antworten _(ansicht/gespraech.js, Zeile 59)_
 - Gespräch beenden _(ansicht/gespraech.js, Zeile 63)_
@@ -6420,6 +6420,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 9a0462d vom 2026-12-18
+Stand der Daten: Commit 1c2f670 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

@@ -109,7 +109,47 @@ test('notenbild: Dauertabelle (Kopf, offener Kopf, Stiel, Fähnchen, Punkt)',()=
   }
   /* Triolen: Notenwert der Triole, dazu die Ziffer 3 über den dreien */
   const t=notenbild([['c5',2/3],['d5',2/3],['e5',2/3]],'4/4');
-  assert.equal(tags(t,'n').length,3);assert.equal(tags(t,'flg').length,3);assert.equal(tags(t,'trl').length,1);
+  assert.equal(tags(t,'n').length,3);assert.equal(tags(t,'flg').length,0);assert.equal(tags(t,'bk').length,1);assert.equal(tags(t,'trl').length,1);assert.equal(tags(t,'trk').length,0); // unter dem Balken nur die Ziffer
+  const q=notenbild([['c5',4/3],['d5',4/3],['e5',4/3]],'4/4');assert.equal(tags(q,'bk').length,0);assert.equal(tags(q,'trk').length,2); // Viertel-Triole: Klammer
+});
+test('notenbild: Balken verbinden Achtel und Sechzehntel innerhalb einer Zählzeit, Pausen und längere Noten unterbrechen',()=>{
+  const bk=(n,takt)=>tags(notenbild(n,takt||'4/4'),'bk').length,fl=(n,takt)=>tags(notenbild(n,takt||'4/4'),'flg').length;
+  const acht=(...t)=>t.map(x=>[x,1]);
+  assert.equal(bk(acht('c5','d5','e5','f5','g5','a5','b5','c6')),4);                                   // 4/4: je Viertel eine Gruppe
+  assert.equal(fl(acht('c5','d5','e5','f5','g5','a5','b5','c6')),0);
+  assert.equal(bk(acht('c5','d5','e5','f5','g5','a5'),'3/4'),3);                                       // 3/4: je Viertel
+  assert.equal(bk(acht('c5','d5','e5','f5','g5','a5','b5','c6'),'2/2'),2);                             // 2/2: je Halbe
+  assert.equal(bk(acht('c5','d5','e5','f5','g5','a5'),'6/8'),2);                                       // 6/8: je punktierte Viertel
+  assert.equal(bk([['c5',1],['d5',1],['e5',1],['f5',1]],'2/4'),2);
+  assert.equal(bk([['c5',1],['r',1],['d5',1],['e5',1]]),1);                                            // Pause trennt, die einzelne Achtel behält ihr Fähnchen
+  assert.equal(fl([['c5',1],['r',1],['d5',1],['e5',1]]),1);
+  assert.equal(bk([['c5',1],['d5',2],['e5',1],['f5',1]]),0);                                           // die Viertel trennt, die Achteln stehen in verschiedenen Zählzeiten
+  assert.equal(bk([['c5',1],['d5',1],['e5',2],['f5',1],['g5',1]]),2);
+  assert.equal(bk([['c5',1],['d5',1]]),1);
+  assert.equal(bk([['c5',1],['d5',1],['e5',2],['f5',2]]),1);
+  /* Sechzehntel: zweiter Balken, Teilbalken bei punktierten Figuren; drei Ebenen bei Zweiunddreißigsteln */
+  assert.equal(bk([['c5',.5],['d5',.5],['e5',.5],['f5',.5]],'2/4'),2);                               // ein Balken, ein zweiter über alle vier
+  assert.equal(bk([['c5',1.5],['d5',.5]],'2/4'),2);                                                    // punktierte Achtel mit Sechzehntel: Balken und Teilbalken
+  assert.equal(bk([['c5',1],['d5',.5],['e5',.5]],'2/4'),2);                                            // Achtel, dann zwei Sechzehntel: der zweite Balken nur über diese
+  assert.equal(bk([['c5',.25],['d5',.25],['e5',.25],['f5',.25]],'2/4'),3);
+  assert.equal(bk([['c5',1],['d5',.5],['e5',.5]],'2/4')+bk([['c5',.5],['d5',1],['e5',.5]],'2/4'),2+3); // Sechzehntel zwischen Achteln: zwei Teilbalken
+  /* nicht über die Zählzeit und nicht über den Taktstrich */
+  assert.equal(bk([['c5',1],['d5',1],['e5',1],['f5',1],['g5',1],['a5',1],['b5',1],['c6',1]],'4/4'),4);
+  assert.equal(bk([['c5',2],['d5',2],['e5',2],['f5',1],['g5',1]],'4/4'),1);
+});
+test('notenbild: Balken: gemeinsame Halsrichtung nach dem fernsten Kopf, Hälse bis an den Balken, Neigung begrenzt',()=>{
+  const dir=n=>{const s=notenbild(n,'2/4'),st=tags(s,'st');return st.map(t=>wert(t,'y2')>wert(t,'y1')?'ab':'auf')};
+  assert.deepEqual(dir([['g4',1],['a4',1]]),['auf','auf']);                  // beide unter der Mittellinie
+  assert.deepEqual(dir([['g5',1],['a5',1]]),['ab','ab']);                    // beide darüber
+  assert.deepEqual(dir([['d5',1],['a5',1]]),['ab','ab']);                    // der fernere Kopf (a5) entscheidet
+  assert.deepEqual(dir([['d4',1],['a4',1]]),['auf','auf']);                  // d4 ist ferner als a4
+  assert.deepEqual(dir([['e4',1],['c6',1]]),['ab','ab']);                    // c6 ist ferner als e4
+  for(const n of[[['c5',1],['g5',1]],[['c6',1],['c4',1]],[['e4',.5],['g5',.5],['e4',.5],['g5',.5]]]){
+    const s=notenbild(n,'2/4'),st=tags(s,'st'),bk=s.match(/<path class="bk"[^>]*d="([^"]+)"/)[1].match(/-?[\d.]+/g).map(Number);
+    const xs=bk.filter((_,i)=>i%2===0),ys=bk.filter((_,i)=>i%2===1);
+    for(const t of st){const x=wert(t,'x1'),y2=wert(t,'y2');assert.ok(x>=Math.min(...xs)-.01&&x<=Math.max(...xs)+.01,'Hals unter dem Balken');
+      assert.ok(y2>=Math.min(...ys)-.1&&y2<=Math.max(...ys)+.1,'Hals endet im Balken')}
+    assert.ok(Math.max(...ys)-Math.min(...ys)<=.25*(Math.max(...xs)-Math.min(...xs))+2,'Neigung begrenzt (Dicke 1,5 dazu)')}
 });
 test('notenbild: Pausen und Haltebogen und Staccato',()=>{
   const s=notenbild([['c5',2],['r',2],['r',1],['d5',4,'b'],['d5',4,'s']],'4/4');
@@ -281,6 +321,10 @@ test('kaestenPruefen: meldet überlappende Kästen, ausgenommen dieselbe Note un
   assert.equal(NB.kaestenPruefen([k('kopf',1,3,4.2,1,2),k('stiel',1,4.1,4.2,-2,1.2)]).length,0);              // Stiel an seinem Kopf: dieselbe Note
   assert.equal(NB.kaestenPruefen([k('kopf',1,3,4.2,1,2),k('bogen',1,3,9,2,2.4),k('kopf',2,8,9.2,1,2)]).length,0);
   assert.equal(NB.kaestenPruefen([k('taktstrich',0,5,5.2,0,4),k('kopf',1,5.2,6.4,1,2)]).length,0);            // berühren ist keine Überschneidung
+  assert.equal(NB.kaestenPruefen([k('balken',-3,3,8,1,1.5),k('kopf',1,5,6.2,1,2)]).length,1);                  // Balken durch einen Kopf
+  assert.equal(NB.kaestenPruefen([k('balken',-3,3,8,1,1.5),k('vorzeichen',2,5,6,0,2)]).length,1);             // Balken durch ein Vorzeichen
+  assert.equal(NB.kaestenPruefen([k('balken',-3,3,8,1,1.5),k('taktstrich',2,5,5.2,0,4)]).length,1);           // Balken durch einen Taktstrich
+  assert.equal(NB.kaestenPruefen([{...k('balken',-3,3,8,1,1.5),grp:0},{...k('stiel',1,5,5.1,1,4),grp:0}]).length,0); // Hälse enden im Balken der eigenen Gruppe
 });
 
 test('SPIELER: zwei Ausführungen mit Sprite und Porträt, die Dateien existieren',()=>{

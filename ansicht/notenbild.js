@@ -83,13 +83,31 @@ function notensatz(noten,takt,opt){
   const aufgeloest={};(tonart>0?KREUZ_BUCHST.slice(0,tonart):tonart<0?BE_BUCHST.slice(0,-tonart):[]).forEach(b=>{aufgeloest[b]=tonart>0?1:-1});
   let imTakt={},pos=0,taktNr=0;
   N.forEach(e=>{
-    e.taktNr=taktNr;
-    const vor=N[e.i-1],fortsetzung=vor&&vor.bindung&&!vor.pause&&!e.pause&&vor.stufe===e.stufe&&vor.alter===e.alter; // gebundene Fortsetzung: kein neues Vorzeichen
+    e.taktNr=taktNr;e.taktOn=pos-taktLaenge*taktNr;
+    const vor=N[e.i-1],fortsetzung=(vor&&vor.bindung&&!vor.pause&&!e.pause&&vor.stufe===e.stufe&&vor.alter===e.alter)||(e.i===0&&o.vorBindung&&!e.pause); // gebundene Fortsetzung: kein neues Vorzeichen
     if(!e.pause&&!fortsetzung){
       const schluessel=e.buchst+e.oktave,bisher=imTakt[schluessel]!==undefined?imTakt[schluessel]:(aufgeloest[e.buchst]||0);
       if(bisher!==e.alter){e.vorzeichen=e.alter===1?'accidentalSharp':e.alter===-1?'accidentalFlat':'accidentalNatural';imTakt[schluessel]=e.alter}}
     pos+=e.d;
     if(Math.abs(pos-taktLaenge*(taktNr+1))<1e-6){e.taktende=true;taktNr++;imTakt={}}});
+  /* Balkengruppen: Achtel und kürzere, die innerhalb einer Zählzeit aufeinanderfolgen (Viertel im 4/4, 3/4, 2/4, Halbe im 2/2, punktierte Viertel bei 6/8, 3/8, 12/8), werden mit Balken verbunden;
+     Pausen und längere Noten unterbrechen, Triolen bilden ihre Dreiergruppe für sich, eine einzelne Note behält ihr Fähnchen. Gemeinsame Halsrichtung: nach dem Kopf, der am weitesten von der Mittellinie liegt. */
+  const zaehlzeit=nenner===2?4:nenner===8?(zaehler%3===0?3:2):2;
+  const triGruppen=[],triVon=new Map();
+  {let lauf=[];const abschliessen=()=>{for(let k=0;k+2<lauf.length;k+=3){const g=lauf.slice(k,k+3);triGruppen.push(g);g.forEach(e=>triVon.set(e,g))}lauf=[]};
+   N.forEach(e=>{if(e.art.triole&&!e.pause)lauf.push(e);else abschliessen()});abschliessen()}
+  const gruppen=[];
+  {let akt=null;const zuEnde=()=>{if(akt&&akt.length>1)gruppen.push(akt);akt=null};
+   const gleich=(a,b)=>a.taktNr===b.taktNr&&Math.floor((a.taktOn+1e-6)/zaehlzeit)===Math.floor((b.taktOn+1e-6)/zaehlzeit)&&triVon.get(a)===triVon.get(b);
+   N.forEach(e=>{
+     const balkbar=!e.pause&&e.art.faehn>0&&e.art.stiel;
+     if(balkbar&&akt&&akt[akt.length-1].i===e.i-1&&gleich(akt[akt.length-1],e))akt.push(e);
+     else{zuEnde();if(balkbar)akt=[e]}});zuEnde()}
+  gruppen.forEach(g=>{
+    const fern=g.reduce((m,e)=>Math.abs(e.stufe-4)>Math.abs(m.stufe-4)?e:m,g[0]);
+    g.dir=fern.stufe>=4?-1:1;g.nb=Math.max(...g.map(e=>e.art.faehn));
+    g.forEach(e=>{e.gruppe=g;e.richtung=g.dir})});
+  N.forEach(e=>{e.fahne=e.pause||e.gruppe?0:e.art.faehn});
   const z=[]; // Zeichen mit Kästen
   const kasten=(art,i,x0,x1,y0,y1,extra)=>{const k={art,i,x0,x1,y0,y1,...extra};z.push(k);return k};
   const y=s=>NY0/SP-s/2;                       // Stufe → y in Linienabständen (y nach unten)
@@ -120,8 +138,8 @@ function notensatz(noten,takt,opt){
       rechts=breite;
       if(a.punkte)rechts=breite+SATZ.punktGap+.4;
       if(a.stiel){
-        if(e.richtung>0){const flagR=a.faehn?e.kopfW-.12+GW(['','flag8thUp','flag16thUp','flag32ndUp'][a.faehn]):e.kopfW;rechts=Math.max(rechts,flagR)}
-        else{const flagR=a.faehn?GW(['','flag8thDown','flag16thDown','flag32ndDown'][a.faehn]):0.12;rechts=Math.max(rechts,flagR)}}}
+        if(e.richtung>0){const flagR=e.fahne?e.kopfW-.12+GW(['','flag8thUp','flag16thUp','flag32ndUp'][e.fahne]):e.kopfW;rechts=Math.max(rechts,flagR)}
+        else{const flagR=e.fahne?GW(['','flag8thDown','flag16thDown','flag32ndDown'][e.fahne]):0.12;rechts=Math.max(rechts,flagR)}}}
     e.links=links;e.rechts=rechts;
     let kx;
     if(!prev)kx=start-links;
@@ -172,9 +190,9 @@ function notensatz(noten,takt,opt){
       const mitte=y(4),bis=Math.abs(ys-mitte);if(dir>0?ys-L>mitte:ys+L<mitte)L=Math.max(L,bis);
       const ye=ys-dir*L;
       e.stielX=xs;e.stielY1=ys;e.stielY2=ye;
-      kasten('stiel',e.i,xs-.06,xs+.06,Math.min(ys,ye),Math.max(ys,ye));
-      if(a.faehn){
-        const name=['','flag8th','flag16th','flag32nd'][a.faehn]+(dir>0?'Up':'Down'),gb=GB(name),an=G(name).a[dir>0?'stemUpNW':'stemDownSW'];
+      if(!e.gruppe)kasten('stiel',e.i,xs-.06,xs+.06,Math.min(ys,ye),Math.max(ys,ye)); // Stiele einer Balkengruppe entstehen mit dem Balken
+      if(e.fahne){
+        const name=['','flag8th','flag16th','flag32nd'][e.fahne]+(dir>0?'Up':'Down'),gb=GB(name),an=G(name).a[dir>0?'stemUpNW':'stemDownSW'];
         const ox=xs-.06,oy=ye+an[1];
         e.flagName=name;e.flagX=ox;e.flagY=oy;
         kasten('faehnchen',e.i,ox+gb[0],ox+gb[2],oy-gb[3],oy-gb[1])}}
@@ -186,6 +204,33 @@ function notensatz(noten,takt,opt){
     e.hilfslinien=[];
     for(let s=-2;s>=e.stufe;s-=2)e.hilfslinien.push(s);
     for(let s=10;s<=e.stufe;s+=2)e.hilfslinien.push(s)});
+  /* Balken: ein Parallelogramm je Ebene (Dicke 0,5), Neigung nach dem Verlauf der Köpfe, begrenzt; die Hälse reichen bis an die Außenkante */
+  const balken=[];
+  gruppen.forEach((g,gi)=>{
+    const dir=g.dir,xf=g[0].stielX,xl=g[g.length-1].stielX,mitte=y(4),dirB=dir>0?1:-1,dicke=.5,ebene=.75;
+    const lmin=3+ebene*(g.nb-1);
+    const m=xl>xf?Math.max(-.25,Math.min(.25,.5*(g[g.length-1].y-g[0].y)/(xl-xf))):0;
+    let y0=dir>0?Infinity:-Infinity;
+    g.forEach(e=>{const dx=m*(e.stielX-xf),c=dir>0?Math.min(e.stielY1-lmin,mitte)-dx:Math.max(e.stielY1+lmin,mitte)-dx;y0=dir>0?Math.min(y0,c):Math.max(y0,c)});
+    const aussen=x=>y0+m*(x-xf);
+    g.forEach(e=>{e.stielY2=aussen(e.stielX);kasten('stiel',e.i,e.stielX-.06,e.stielX+.06,Math.min(e.stielY1,e.stielY2),Math.max(e.stielY1,e.stielY2),{grp:gi})});
+    const poly=(xa,xb,ebenenNr)=>{
+      const o0=dirB*ebenenNr*ebene,ya=aussen(xa)+o0,yb=aussen(xb)+o0,pts=[[xa,ya],[xb,yb],[xb,yb+dirB*dicke],[xa,ya+dirB*dicke]];
+      balken.push({pts,g:gi});
+      /* Kästen je Stück zwischen zwei Hälsen (ein langer schräger Balken hätte sonst einen viel zu großen Kasten) */
+      const xs=[xa,...g.map(e=>e.stielX).filter(v=>v>xa+.2&&v<xb-.2),xb];
+      for(let k=0;k+1<xs.length;k++){const u=aussen(xs[k])+o0,v=aussen(xs[k+1])+o0;kasten('balken',-3,xs[k],xs[k+1],Math.min(u,v,u+dirB*dicke,v+dirB*dicke),Math.max(u,v,u+dirB*dicke,v+dirB*dicke),{grp:gi})}};
+    poly(xf-.06,xl+.06,0);
+    for(let lv=1;lv<g.nb;lv++){
+      let k=0;
+      while(k<g.length){
+        if(g[k].art.faehn<=lv){k++;continue}
+        let j=k;while(j+1<g.length&&g[j+1].art.faehn>lv)j++;  // Lauf aufeinanderfolgender Noten mit mindestens lv+1 Balken
+        if(j>k)poly(g[k].stielX-.06,g[j].stielX+.06,lv);
+        else if(k===0)poly(g[k].stielX-.06,g[k].stielX+1.0,lv);  // einzelne kurze Note: Teilbalken zur Mitte der Gruppe hin
+        else poly(g[k].stielX-1.0,g[k].stielX+.06,lv);
+        k=j+1}}
+    g.aussen=aussen;g.m=m});
   /* Taktstriche */
   const striche=strichX.map(s=>({x:s.x,i:s.i}));
   if(endstrichX!==null)striche.push({x:endstrichX,i:N[N.length-1].i,ende:true});
@@ -204,25 +249,34 @@ function notensatz(noten,takt,opt){
     const xa=e.x+e.kopfW/2+.3,xb=nach.x+nach.kopfW/2-.3,ya=e.y+dir*.65;
     boegen.push({xa,xb,y:ya,dir,i:e.i});
     kasten('bogen',e.i,xa,xb,Math.min(ya,ya+dir*.4),Math.max(ya,ya+dir*.4))});
-  /* Triolen */
-  const triolen=[];
-  {let lauf=[];const abschliessen=()=>{for(let k=0;k+2<lauf.length+0;k+=3){const g=lauf.slice(k,k+3);if(g.length<3)break;triolen.push(g)}lauf=[]};
-   N.forEach(e=>{if(e.art.triole&&!e.pause){lauf.push(e)}else{abschliessen()}});abschliessen();
-   triolen.forEach(g=>{
-     const x0=g[0].x,x1=g[g.length-1].x+g[g.length-1].kopfW;
-     const oben=Math.min(...g.map(e=>Math.min(e.y-.5,e.stielY2!==undefined?e.stielY2:1e9,1e9)));
-     const gb=GB('tuplet3'),by=Math.max(oben-.9,(gb[3]-gb[1])+.4);
-     g.tr={x0,x1,y:by};
-     kasten('triole',g[0].i,(x0+x1)/2-(gb[2]-gb[0])/2,(x0+x1)/2+(gb[2]-gb[0])/2,by-gb[3]/1-.0,by-gb[1]+.0,{x0,x1,y:by});
-     g.forEach(e=>{e.triole=g.tr})})}
-  return{breite:breiteSp*SP,breiteSp,N,z,anfang,striche,schluss,boegen,triolen,tonart,mitSchl,mitTakt,zaehler,nenner,riss,y,laenge:noten.length,pausen:N.filter(e=>e.pause).length,
-    kasten:z.map(k=>({art:k.art,i:k.i,x0:k.x0,x1:k.x1,y0:k.y0,y1:k.y1}))}}
+  /* Bogen über den Zeilenwechsel: ein kurzes Stück am Zeilenende (letzte Note gebunden) und eines am Anfang der nächsten Zeile (opt.vorBindung) */
+  const halbBogen=(e,aus)=>{const dir=e.richtung<0?-1:1,c=e.x+e.kopfW/2,ya=e.y+dir*.65,xa=aus?c+.3:c-2.6,xb=aus?c+2.6:c-.3;
+    boegen.push({xa,xb,y:ya,dir,i:e.i,halb:true});kasten('bogen',e.i,xa,xb,Math.min(ya,ya+dir*.4),Math.max(ya,ya+dir*.4))};
+  if(N.length){const l=N[N.length-1],f=N[0];if(l.bindung&&!l.pause)halbBogen(l,true);if(o.vorBindung&&!f.pause)halbBogen(f,false)}
+  /* Triolen: unter einem Balken nur die Ziffer 3 am Balken, sonst die Klammer mit der Ziffer */
+  const triolen=triGruppen;
+  triolen.forEach(g=>{
+    const gb=GB('tuplet3'),gr=g[0].gruppe;
+    if(gr&&g.every(e=>e.gruppe===gr)){
+      const xm=(g[0].stielX+g[g.length-1].stielX)/2,yb=gr.aussen(xm),oy=gr.dir>0?yb-.45:yb+.45+gb[3];
+      g.tr={ziffer:true,x:xm,y:oy};
+      kasten('triole',g[0].i,xm-(gb[2]-gb[0])/2,xm+(gb[2]-gb[0])/2,oy-gb[3],oy-gb[1],{});
+      g.forEach(e=>{e.triole=g.tr});return}
+    const x0=g[0].x,x1=g[g.length-1].x+g[g.length-1].kopfW;
+    const oben=Math.min(...g.map(e=>Math.min(e.y-.5,e.stielY2!==undefined?e.stielY2:1e9)));
+    const by=Math.max(oben-.9,(gb[3]-gb[1])+.4);
+    g.tr={x0,x1,y:by};
+    kasten('triole',g[0].i,(x0+x1)/2-(gb[2]-gb[0])/2,(x0+x1)/2+(gb[2]-gb[0])/2,by-gb[3],by-gb[1],{x0,x1,y:by});
+    g.forEach(e=>{e.triole=g.tr})});
+  return{breite:breiteSp*SP,breiteSp,N,z,anfang,striche,schluss,boegen,balken,gruppen,triolen,tonart,mitSchl,mitTakt,zaehler,nenner,riss,y,laenge:noten.length,pausen:N.filter(e=>e.pause).length,
+    kasten:z.map(k=>({art:k.art,i:k.i,grp:k.grp,x0:k.x0,x1:k.x1,y0:k.y0,y1:k.y1}))}}
 
 /* noten: [[Ton, Dauer in Achteln, Zeichen?]]; Ton 'r' ist eine Pause; Zeichen: b = Haltebogen zur nächsten Note, s = Staccato. takt: '4/4', name (optional, nur wenn der Name bekannt ist) kommt in die Beschriftung.
    Rückgabe: SVG als Text. Ungültige Eingaben werfen einen Fehler.
    opt (alles freiwillig, ohne opt wie bisher): schluessel (Violinschlüssel vorn), taktangabe:false (ohne Taktzahlen), taktstriche (zwischen den Takten), schluss (Schlussstrich),
    riss:{links,rechts} (gezackte Risskante am Rand), tonart (Zahl der Vorzeichen: 2 = zwei Kreuze, -2 = zwei Be; die Noten bleiben wie sie klingen, Vorzeichen stehen nur, wo sie nötig sind),
-   breite (Breite in SVG-Einheiten: ist die Zeile schmaler, wachsen die Abstände zwischen den Noten, bis sie die Breite füllt). */
+   breite (Breite in SVG-Einheiten: ist die Zeile schmaler, wachsen die Abstände zwischen den Noten, bis sie die Breite füllt),
+   vorBindung (die erste Note ist an die letzte der Zeile davor gebunden: kurzer Bogen am Anfang; ein Bogen am Ende der Zeile entsteht von selbst, wenn die letzte Note gebunden ist). */
 function notenbild(noten,takt,name,opt){
   const S=notensatz(noten,takt,opt),SPK=SP,k=SP/NOTENSCHRIFT.einheit;
   const g=(n,x,y,cls,extra)=>{const gl=G(n);return `<path class="${cls}" fill="#222" d="${gl.d}" transform="translate(${rd(x*SPK)} ${rd(y*SPK)}) scale(${k} ${-k})"${extra||''}/>`};
@@ -254,13 +308,16 @@ function notenbild(noten,takt,name,opt){
     svg+=g(a.kopf,e.x,e.y,'kopf');
     if(a.punkte)svg+=g('augmentationDot',e.punktX,e.punktY,'pk');
     if(a.stiel)svg+=`<line class="st" x1="${rd(e.stielX*SPK)}" x2="${rd(e.stielX*SPK)}" y1="${rd(e.stielY1*SPK)}" y2="${rd(e.stielY2*SPK)}"/>`;
-    if(a.faehn)svg+=g(e.flagName,e.flagX,e.flagY,'flg');
+    if(e.fahne)svg+=g(e.flagName,e.flagX,e.flagY,'flg');
     if(e.stacName)svg+=g(e.stacName,e.stacX,e.stacOY,'stac')});
   S.boegen.forEach(b=>{
     const xa=b.xa*SPK,xb=b.xb*SPK,ya=b.y*SPK,h=b.dir*.62*SPK,dk=b.dir*.22*SPK,xm=(xa+xb)/2;
     svg+=`<path class="bg" fill="#222" d="M${rd(xa)} ${rd(ya)}Q${rd(xm)} ${rd(ya+h*1.6)} ${rd(xb)} ${rd(ya)}Q${rd(xm)} ${rd(ya+h*1.6-dk*2)} ${rd(xa)} ${rd(ya)}Z"/>`});
+  S.balken.forEach(b=>svg+=`<path class="bk" fill="#222" d="M${b.pts.map(p=>rd(p[0]*SPK)+' '+rd(p[1]*SPK)).join('L')}Z"/>`);
   S.triolen.forEach(gr=>{
-    const t=gr.tr,gb=GB('tuplet3'),xm=(t.x0+t.x1)/2,w=gb[2]-gb[0],by=t.y;
+    const t=gr.tr,gb=GB('tuplet3');
+    if(t.ziffer){svg+=g('tuplet3',t.x-(gb[2]-gb[0])/2-gb[0],t.y,'trl');return}
+    const xm=(t.x0+t.x1)/2,w=gb[2]-gb[0],by=t.y;
     svg+=g('tuplet3',xm-w/2-gb[0],by,'trl');
     const dy=by-(gb[3]-gb[1])/2,lw=rd(gravur.tupletBracketThickness*SPK*100)/100,l1=xm-w/2-.35,l2=xm+w/2+.35;
     svg+=`<polyline class="trk" fill="none" stroke="#222" stroke-width="${lw}" points="${rd(t.x0*SPK)},${rd((dy+.5)*SPK)} ${rd(t.x0*SPK)},${rd(dy*SPK)} ${rd(l1*SPK)},${rd(dy*SPK)}"/>`;
@@ -277,7 +334,8 @@ function notenbildPruefung(noten,takt,opt){
 /* Kern der Prüfung (auch einzeln zu testen): Kästen {art,i,x0,x1,y0,y1}; gleiche Note (i) und Zeichen, die sich berühren dürfen, sind ausgenommen */
 function kaestenPruefen(z){
   const aus=[];
-  const gleichNote=(a,b)=>a.i===b.i&&a.i>=0;
+  const gruppe=['stiel','balken','faehnchen'];
+  const gleichNote=(a,b)=>(a.i===b.i&&a.i>=0)||(a.grp!==undefined&&a.grp===b.grp&&gruppe.includes(a.art)&&gruppe.includes(b.art)); // Hälse und Balken einer Gruppe gehören zusammen
   const frei=(a,b)=>a.x1<=b.x0+1e-9||b.x1<=a.x0+1e-9||a.y1<=b.y0+1e-9||b.y1<=a.y0+1e-9;
   const ausnahmen=new Set(['bogen','triole']);
   for(let i=0;i<z.length;i++)for(let j=i+1;j<z.length;j++){
