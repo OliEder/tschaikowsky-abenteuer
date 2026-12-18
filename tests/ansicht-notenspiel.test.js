@@ -157,3 +157,14 @@ test('Einstimmen und Kennenlernen sind im Spiel aus: das Fenster im Spiel schalt
   assert.match(w,/einstimmen:\(\)=>einst\.uebung/);
   const k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8');
   assert.match(k,/function einstimmenAn\(\)\{return typeof opt\.einstimmen==='function'\?!!opt\.einstimmen\(\):!!opt\.einstimmen\}/,'ohne die Option bleibt der Schalter aus')});
+
+test('Kurbeln im Takt ist im Spiel aus: das Fenster im Spiel schaltet den Schalter kurbel nicht ein, nur die Werkstatt; die Drehorgel bleibt ein Instrument mit einem Knopf',()=>{
+  const fs=require('node:fs'),m=fs.readFileSync(__dirname+'/../ansicht/raetsel/mittippen.js','utf8'),w=fs.readFileSync(__dirname+'/../werkstatt/takt/takt.js','utf8'),k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8');
+  assert.doesNotMatch(m,/\bkurbel\s*:/,'mittippen.js übergibt die Option kurbel nicht');
+  assert.match(w,/kurbel:\(\)=>einst\.kurbelAn/);
+  assert.match(k,/const kurbelAn=\(\)=>typeof opt\.kurbel==='function'\?!!opt\.kurbel\(\):!!opt\.kurbel;/,'ohne die Option bleibt der Schalter aus');
+  assert.match(k,/starten:\(e0,probe\)=>kurbelAn\(\)&&e0\.instrument==='drehorgel'&&e0\.kurbel\?/,'nur mit Schalter, Drehorgel und Einstellungen');
+  assert.equal(T.INSTRUMENTE.drehorgel.knoepfe.length,1);assert.equal(A.nsInstrument('drehorgel'),'drehorgel');
+  /* die Stücke der Drehorgel stehen nicht in der Auswahl des Spiels (nur die Werkstatt hat sie) */
+  assert.ok(T.STUECKE['marsch-drehorgel'].kurbel&&T.STUECKE['trepak-drehorgel'].kurbel);
+  assert.ok(Object.entries(T.STUECKE).filter(([,v])=>!v.kurbel).every(([k2])=>!/drehorgel/.test(k2)))});

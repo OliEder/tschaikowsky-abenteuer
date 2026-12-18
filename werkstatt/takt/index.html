@@ -32,6 +32,7 @@ summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weig
 .klein{font-size:.85rem}
 .satz{font-size:1.2rem;font-weight:700;margin:6px 0}
 .ergebnisbalken{margin:12px 6px}
+.lichterreihe{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.licht{width:20px;height:20px;border-radius:50%;background:#e8dcc4;border:2px solid #e0d2b4;box-sizing:border-box}.licht.an{background:#ffd23f;border-color:#a8420a;box-shadow:0 0 8px #ffd23f}
 .notiz,.herausf,.best{margin:4px 0}
 .durchgaenge{margin:6px 0;padding-left:1.2em}
 .herausf{font-weight:700;color:#7a2e1d}
@@ -46,16 +47,30 @@ a{color:#7a2e1d}
 
 <section id="menue" class="tafel" aria-label="Auswahl">
   <h1>Notenspiel <a class="klein" href="../">Werkstatt</a> <button type="button" id="voll" class="knopf klein" hidden>Vollbild</button></h1>
-  <details class="erwachsene" open><summary>Für Erwachsene: Was ist neu, was soll geprüft werden?</summary>
+  <details class="erwachsene" id="erw-kurbel" open hidden><summary>Für Erwachsene: Die Drehorgel hält den Takt</summary>
+    <p class="klein"><b>Was geübt wird:</b> Den Grundschlag halten und die Zählzeiten „EINS, zwei, drei, vier“ spüren, mit der betonten Eins. Die vier Knöpfe sind die vier Stellungen der Kurbel (oben, links, unten, rechts); der Reihe nach gedrückt ergeben sie eine Umdrehung, und eine Umdrehung ist ein Takt. Beim Marsch (Viervierteltakt) sind das vier Schläge, beim Trepak (Zweivierteltakt) zwei.</p>
+    <p class="klein"><b>Zwei Arten:</b> „Musik folgt dem Kurbeln“ spielt die Musik nur, solange gekurbelt wird, und im Tempo der Drücke: Wer ungleichmäßig kurbelt, hört die Musik leiern (schneller, langsamer, Tonhöhe geht mit); wer gleichmäßig im richtigen Tempo kurbelt, hört sie sauber. Hört das Kind auf, läuft die Orgel aus. „Musik im festen Tempo“ läuft vor, das Kind kurbelt dazu.</p>
+    <p class="klein"><b>Bitte ausprobieren:</b> Beide Arten, beide Anordnungen der Knöpfe (Vier Ecken: zwei Knöpfe links, zwei rechts, passend für zwei Daumen quer am Telefon; Kreuz) und den Regler „Leiern“. Pfeiltasten: ↑ oben, ← links, ↓ unten, → rechts. Gezählt wird nichts Schlechtes: Es leuchten nur die Takte, die im Takt waren. Wer aus dem Takt kommt, findet mit der nächsten Eins (oben) wieder hinein.</p></details>
+  <details class="erwachsene" id="erw-noten" open><summary>Für Erwachsene: Was ist neu, was soll geprüft werden?</summary>
     <p class="klein"><b>Kennenlernen</b> (beim ersten Mal je Instrument und Stufe als Angebot, später über „Erst üben“): ohne Tempo und ohne Punkte. Erst jeden Knopf ausprobieren, dabei leuchtet seine Note auf; dann „Spiel mir das g“: Die Note steht still im Kreis und wartet auf den richtigen Knopf. Nach einer Minute fragt Pip, ob es mit der Musik losgehen soll.
     <b>Einstimmen</b> (vor jedem Spiel, rund zehn Sekunden; beim Schlagwerk „Einspielen“): ruhiger Schlag, Pip zählt vor, ein Knopf blinkt einen Schlag vorher, das Kind drückt auf den nächsten Schlag. Daraus wird die Verzögerung des Geräts bestimmt (ersetzt das Mitzählen „und jetzt du“). Das Stück beginnt erst mit „Los“.</p>
     <p class="klein"><b>Bitte prüfen:</b> Versteht ein Kind ohne Hilfe, was zu tun ist? Findet es die Note zum Knopf? Ist das Einstimmen kurz genug, oder nervt es beim zweiten Mal? Kommt „Schon eingestimmt“ zur rechten Zeit? Tasten: Leertaste (ein Knopf), F und J (Tamburin), D F G H J (Töne), Esc beendet.</p></details>
-  <div class="zeile"><span>Spielen</span><div class="zeile" id="w-stufe" role="group" aria-label="Stufe"></div></div>
+  <div class="zeile" id="zeile-spielen"><span>Spielen</span><div class="zeile" id="w-stufe" role="group" aria-label="Stufe"></div></div>
   <div class="zeile"><span>Tempo</span><div class="zeile" id="w-tempo" role="group" aria-label="Tempo"></div><span class="klein" id="tempo-hilfe" style="font-weight:400"></span></div>
   <div class="zeile"><span>Instrument</span><div class="zeile" id="w-inst" role="group" aria-label="Instrument"></div><span class="klein" id="inst-hilfe" style="font-weight:400"></span></div>
   <div class="zeile" id="zeile-schwer" hidden><span>Stufe</span><div class="zeile" id="w-schwer" role="group" aria-label="Stufe der Flöte"></div><span class="klein" id="schwer-hilfe" style="font-weight:400"></span></div>
-  <div class="zeile"><span>Hilfe</span><div class="zeile" id="w-balken" role="group" aria-label="Hilfe"></div><span class="klein" style="font-weight:400">Farbige Balken zeigen, wie lange man drückt</span></div>
-  <div class="zeile"><span>Dazu</span><div class="zeile" id="w-dazu" role="group" aria-label="Dazu"></div><span class="klein" style="font-weight:400">Selbst spielen läuft im Kreis weiter, bis du „Stopp“ drückst</span></div>
+  <div class="zeile" id="zeile-hilfe"><span>Hilfe</span><div class="zeile" id="w-balken" role="group" aria-label="Hilfe"></div><span class="klein" style="font-weight:400">Farbige Balken zeigen, wie lange man drückt</span></div>
+  <div class="zeile"><span>Dazu</span><div class="zeile" id="w-dazu" role="group" aria-label="Dazu"></div><span class="klein" id="dazu-hinweis" style="font-weight:400">Selbst spielen läuft im Kreis weiter, bis du „Stopp“ drückst</span></div>
+  <div id="kurbel-zeilen" hidden>
+    <div class="zeile"><span>Musik</span><div class="zeile" id="k-art" role="group" aria-label="Wie die Musik läuft"></div><span class="klein" id="k-art-hilfe" style="font-weight:400"></span></div>
+    <div class="zeile"><span>Stück</span><div class="zeile" id="k-stueck" role="group" aria-label="Stück"></div></div>
+    <div class="zeile" id="zeile-trepak"><span>Trepak</span><div class="zeile" id="k-trepak" role="group" aria-label="Wie der Trepak gezählt wird"></div><span class="klein" id="k-trepak-hilfe" style="font-weight:400"></span></div>
+    <div class="zeile"><span>Drehrichtung</span><div class="zeile" id="k-richtung" role="group" aria-label="Drehrichtung"></div></div>
+    <div class="zeile"><span>Knöpfe</span><div class="zeile" id="k-anordnung" role="group" aria-label="Anordnung der Knöpfe"></div></div>
+    <div class="zeile"><span>Zählhilfe</span><div class="zeile" id="k-hilfe" role="group" aria-label="Zählhilfe in Stufe 1"></div></div>
+    <div class="zeile"><span>Leiern</span><label class="klein" for="k-leiern">sanft</label><input id="k-leiern" type="range" min="0" max="1" step="0.25" value="0.5"><label class="klein" for="k-leiern">stark</label><output id="k-leiern-w" class="klein"></output></div>
+  </div>
+  <div class="zeile" id="zeile-kurbel-an" hidden><span>Drehorgel</span><button type="button" class="chip" id="k-an" aria-pressed="true">Kurbeln im Takt</button><span class="klein" style="font-weight:400">aus: die Drehorgel spielt wie bisher Noten</span></div>
   <div class="reihe"><button class="knopf haupt" id="start" type="button">Los geht's</button><button class="knopf" id="probe" type="button">Proberunde (ohne Wertung)</button></div>
   <details><summary>Einstellungen zum Ausprobieren</summary>
     <div class="regler"><label for="e-fenster">Fenster für den Einsatz</label><input id="e-fenster" type="range" min="0.15" max="0.45" step="0.05" value="0.3"><output id="e-fenster-w"></output>
@@ -64,6 +79,7 @@ a{color:#7a2e1d}
     <label for="e-takte">Länge der Runde</label><select id="e-takte"><option value="4">4 Takte</option><option value="8" selected>8 Takte</option><option value="16">16 Takte</option></select>
     <label for="e-stueck">Stück</label><select id="e-stueck"></select>
     <label for="e-frage">Frage im Kennenlernen nach</label><select id="e-frage"><option value="5">5 Sekunden</option><option value="15">15 Sekunden</option><option value="30">30 Sekunden</option><option value="60" selected>1 Minute</option></select>
+    <label for="e-tol">Toleranz „im Takt“ (Drehorgel)</label><select id="e-tol"><option value="0.15">± 15 Prozent</option><option value="0.25" selected>± 25 Prozent</option><option value="0.35">± 35 Prozent</option></select>
     <label for="e-verz">Gerät ist … spät (künstlich)</label><select id="e-verz"><option value="0" selected>0 ms</option><option value="60">60 ms</option><option value="120">120 ms</option><option value="200">200 ms</option></select>
     <label for="e-plaetze">Plätze im Einstimmen</label><select id="e-plaetze"><option value="0" selected>jeder Knopf einmal (Entwurf)</option><option value="6">mindestens 6</option><option value="8">mindestens 8</option><option value="10">mindestens 10</option></select></div>
     <div class="zeile"><span>Verzögerung</span><output id="e-versatz" aria-live="polite"></output><button class="knopf" id="e-versatz-neu" type="button">zurücksetzen</button></div>

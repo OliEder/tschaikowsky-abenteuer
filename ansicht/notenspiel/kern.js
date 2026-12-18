@@ -16,14 +16,15 @@
      beiAbbruch() Stopp oder Escape ohne Ergebnis (der Aufrufer zeigt wieder sein Menü)
      beiVersatz() der Versatz des Geräts wurde neu eingemessen
    starten(e, probe): e = {stufe:'mitspielen'|'selbst', schwer (1 bis 4, nur bei Instrumenten mit Tonhöhen-Stufen: Takt.INSTRUMENTE[..].tonhoehen), tempo, instrument, stueck:{datei,katalog,kreuze}, balken, klick, halten, mitzaehlen, o:{fenster,schwelle,schritt,takte}}
-   Zum Prüfen: window.__takt (Zustand der laufenden Runde, Töne, Ergebnis).
+   kurbel       (wahlfrei) true oder Funktion: schaltet für die Drehorgel das Kurbeln im Takt ein (nur die Werkstatt; im Spiel nicht gesetzt, dann bleibt die Drehorgel ein Instrument mit einem Knopf); starten bekommt dann kurbel:{art,richtung,anordnung,hilfe,stufe,leiern,toleranz,trepak}, beiEnde {art:'kurbel', erg, …}
+   Zum Prüfen: window.__takt (Zustand der laufenden Runde, Töne, Ergebnis; kurbel: Zustand des Kurbelns).
    Auf oberster Ebene steht nur der Name Notenspiel. Beim Laden: nichts; nur Deklarationen. */
 (function(wurzel){
 const T=wurzel.Takt;
 const{INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,balkenSpanne,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
   wertungDurchgang,durchgangAnhaengen,schnellerWerden,stufeSchneller,entscheidungsZeit,bestAktualisieren,bestKey,tempoName,leerlauf,wortFuer,ansageEinreihen,ansageJetzt,knopfLage,abgangArt,BALKEN_FARBEN,balkenRest,balkenDeckkraft,
   BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument,melodisch,hatTonhoehen,tonKnoepfe,ausschnittFuenf,stufeAnzeige,stufeWahl,tonhoehenWort,tonStufe,vorzeichenFuer,tonMidi,tonName,
-  EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,einstimmWort,tonSprech,schlagwerk,PIP}=T;
+  EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,einstimmWort,tonSprech,schlagwerk,PIP,KURBEL_POS,KURBEL_WORT,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelDruckArt,kurbelGrenzen,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige}=T;
 /* gemeinsam für alle Kerne einer Seite: geladene Daten und entschlüsselte Töne (nach Pfad) */
 let ZEITEN=null,SPIEL=null,ktxEigen=null;const puffer={},aufnahmen={};
 const ERZWINGEN=(()=>{try{return new URLSearchParams(location.search).get('zeitgeber')}catch(e){return null}})(); // ?zeitgeber=element erzwingt den Rückfall (zum Messen)
@@ -54,7 +55,30 @@ const STIL=`.ns-wurzel{position:relative;width:100%;height:100%;display:grid;gri
 .ns-aktion:focus-visible{outline:3px solid var(--ns-blau,#2a6fdb);outline-offset:2px}
 .ns-knopf.blinkt{outline:6px solid #ffd23f;outline-offset:-10px;filter:brightness(1.25)}@media (prefers-reduced-motion:no-preference){.ns-knopf.blinkt{animation:ns-blinken .4s ease-in-out infinite alternate}@keyframes ns-blinken{from{transform:scale(1)}to{transform:scale(1.07)}}}
 .ns-sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-@media (max-height:400px){.ns-wurzel.uebung .ns-info{font-size:.95rem}.ns-aktion{min-height:40px}}`;
+@media (max-height:400px){.ns-wurzel.uebung .ns-info{font-size:.95rem}.ns-aktion{min-height:40px}}
+/* Kurbeln im Takt (Drehorgel): vier Knöpfe um die Kurbel, Lichter für die Takte im Takt */
+.ns-wurzel.kurbel .ns-bahn,.ns-wurzel.kurbel .ns-knoepfe,.ns-wurzel.kurbel .ns-applaus,.ns-wurzel.kurbel .ns-punkte,.ns-wurzel.kurbel .ns-serie{display:none}
+.ns-lichter,.ns-reihe{display:none}.ns-wurzel.kurbel .ns-lichter{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ns-licht{width:16px;height:16px;border-radius:50%;background:var(--ns-spur,#e8dcc4);border:2px solid var(--ns-rand,#e0d2b4);box-sizing:border-box}
+.ns-licht.an{background:#ffd23f;border-color:#a8420a;box-shadow:0 0 8px #ffd23f}
+.ns-wurzel.kurbel .ns-reihe{display:block;font-weight:800;color:var(--ns-braun,#7a2e1d);min-width:6.5ch}
+.ns-wurzel.kurbel.uebung .ns-lichter,.ns-wurzel.kurbel.uebung .ns-reihe{display:none}
+.ns-kurbel{grid-row:2/4;position:relative;display:grid;gap:8px;min-height:0;width:100%;max-width:1000px;max-height:560px;margin:0 auto;align-self:center;height:100%}
+.ns-kurbel[data-anordnung=ecken]{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+.ns-kurbel[data-anordnung=ecken] .kb0{grid-area:1/1}.ns-kurbel[data-anordnung=ecken] .kb1{grid-area:2/1}.ns-kurbel[data-anordnung=ecken] .kb2{grid-area:2/3}.ns-kurbel[data-anordnung=ecken] .kb3{grid-area:1/3}
+.ns-kurbel[data-anordnung=ecken] .ns-kb-mitte{grid-area:1/2/3/3}
+.ns-kurbel[data-anordnung=kreuz]{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr)}
+.ns-kurbel[data-anordnung=kreuz] .kb0{grid-area:1/2}.ns-kurbel[data-anordnung=kreuz] .kb1{grid-area:2/1}.ns-kurbel[data-anordnung=kreuz] .kb2{grid-area:3/2}.ns-kurbel[data-anordnung=kreuz] .kb3{grid-area:2/3}
+.ns-kurbel[data-anordnung=kreuz] .ns-kb-mitte{grid-area:2/2}
+.ns-kb{min-width:0;min-height:0;border:3px solid rgba(255,255,255,.75);border-radius:24px;font:inherit;color:#fff;background:var(--ns-blau,#2a6fdb);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:none;box-shadow:0 6px 0 rgba(0,0,0,.25);position:relative}
+.ns-kb.eins{background:var(--ns-orange,#d9731a)}.ns-kb.stumm{background:#8a94a0;opacity:.7}
+.ns-kb-zahl{font-size:clamp(1.4rem,6vh,2.6rem);font-weight:800;line-height:1;min-height:1em}
+.ns-kb-fuss{display:flex;align-items:center;gap:8px}.ns-kb-sym{width:clamp(20px,5vh,30px);height:clamp(20px,5vh,30px)}
+.ns-kb.an,.ns-kb.blitz{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25);filter:brightness(1.18)}
+.ns-kb:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ns-kb-mitte{min-width:0;min-height:0}
+.ns-kb-bild{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media (max-height:400px){.ns-kb{border-radius:18px;gap:2px}.ns-kb-zahl{font-size:1.5rem}.ns-kurbel{gap:6px}}`;
 function stilEinfuegen(){if(document.querySelector('style[data-ns]'))return;const s=document.createElement('style');s.dataset.ns='';s.textContent=STIL;document.head.appendChild(s)}
 const KAPPEN={floete:['Leertaste'],triangel:['Leertaste'],kleinetrommel:['Leertaste'],becken:['Leertaste'],drehorgel:['Leertaste'],tamburin:['F','J']};
 
@@ -277,7 +301,7 @@ function kreisSchritt(g,gk){
     ansagen(`Durchgang ${d.dg+1}: ${w.wert} Punkte`+(neu.neu?'. Neuer Bestwert!':''),w.geschafft?'#a8420a':'#2b2118',false,2400);
     if(leerlauf(S.dgErg.map(x=>S.eingaben[x.dg]||0))){S.endeGestellt=true;beenden();return}}}
 
-function abbrechen(){if(U){uebungAbbruch();return}if(!S)return;if(S.kreis&&S.dgErg.length&&!S.endeGestellt){S.endeGestellt=true;beenden()}else{stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}}
+function abbrechen(){if(K){kurbelAbbruch();return}if(U){uebungAbbruch();return}if(!S)return;if(S.kreis&&S.dgErg.length&&!S.endeGestellt){S.endeGestellt=true;beenden()}else{stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}}
 
 function stoppen(){
   if(!S)return;if(S.zg)S.zg.stopp();
@@ -551,7 +575,8 @@ function hinweisFuer(g){
 
 /* ---------- Tastatur ---------- */
 function taste(ev,an){
-  if(ev.code==='Escape'){if(opt.escape!==false&&an&&(S||U)){ev.preventDefault();abbrechen()}return}
+  if(ev.code==='Escape'){if(opt.escape!==false&&an&&(S||U||K)){ev.preventDefault();abbrechen()}return}
+  if(K){kurbelTaste(ev,an);return}
   if(!U&&(!S||(S.phase!=='einzaehlen'&&S.phase!=='lauf')))return;
   const Q=U||S,viele=INSTRUMENTE[Q.inst].knoepfe.length>1;
   let k=-1;
@@ -562,8 +587,8 @@ function taste(ev,an){
   ev.preventDefault();if(ev.repeat)return;
   if(an){knopfAn(k,true);drueck(k,'t'+ev.code)}else{knopfAn(k,false);lass('t'+ev.code)}}
 const tasteAn=ev=>taste(ev,true),tasteAus=ev=>taste(ev,false);
-const sichtbar=()=>{if(document.hidden&&U){uebungAbbruch();return}if(document.hidden&&S){stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}};
-const groesser=()=>{if(!S&&!U&&!tot)zeichne(0)};
+const sichtbar=()=>{if(document.hidden&&K){kurbelAbbruch();return}if(document.hidden&&U){uebungAbbruch();return}if(document.hidden&&S){stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}};
+const groesser=()=>{if(!S&&!U&&!K&&!tot)zeichne(0)};
 
 /* ---------- Einstimmen und Kennenlernen (Schalter opt.einstimmen; im Spiel aus, nur die Werkstatt schaltet ihn ein) ----------
    Ablauf (rein: ablaufSchritt in rein.js): Angebot (erstes Mal je Instrument und Stufe) -> Kennenlernen (ohne Tempo und Punkte) -> Einstimmen (ruhiger Schlag, die Verzögerung des Geräts wird eingemessen) -> Bereit („Los“, daneben „Erst üben“) -> Runde.
@@ -779,6 +804,347 @@ $('bahn').addEventListener('pointerdown',ev=>{   // die Note antippen: ihr Knopf
   if(!b)return;const id='c'+ev.pointerId,kn=$('knoepfe').children[b.knopf];
   uebungDruck(b.knopf,id);if(kn)kn.classList.add('an');setTimeout(()=>{if(kn)kn.classList.remove('an');uebungLass(id)},260)});
 
+/* ---------- Kurbeln im Takt (Drehorgel; Schalter opt.kurbel, im Spiel aus, nur die Werkstatt schaltet ihn ein) ----------
+   Entscheidung vom 18.12.2026 (docs/entscheidungen.md). Eigener Ablauf neben der Runde und der Übung: Angebot -> Kennenlernen („einmal rundherum“) -> Einkurbeln (Verzögerung einmessen) -> Bereit -> Lauf.
+   Aufrufer: starten({instrument:'drehorgel', kurbel:{art,richtung,anordnung,hilfe,stufe,leiern,toleranz,trepak}, stueck:{datei,katalog,kreuze}, tempo, o:{takte}}). Reine Regeln: rein.js, Abschnitt „Kurbeln im Takt“.
+   Art 'folgt': Eine Aufnahme (ein Puffer, eine Quelle) läuft mit der Abspielrate aus den Abständen der Drücke (kurbelRate); die Tonhöhe geht mit, es gibt keine Korrektur (wie bei einer Drehorgel oder Schallplatte).
+   Die Stelle der Musik wird mitgerechnet (kurbelFortschritt) und sanft an die Stelle der Kurbel gebunden (kurbelPhasenFehler); bei mehr als 0,9 Schlägen Abweichung springt die Musik mit kurzem Überblenden.
+   Art 'fest': die Aufnahme läuft im festen Tempo ab einem Zeitpunkt der Uhr des AudioContext, die Drücke werden gegen die Schläge gewertet (festDruck, festZeit). */
+let K=null;
+const kurbelAn=()=>typeof opt.kurbel==='function'?!!opt.kurbel():!!opt.kurbel;
+const TAU=.04;   // Zeitkonstante der Abspielrate (Sekunden)
+const KB_KAPPEN=['↑','←','↓','→'];
+const svgNs='http://www.w3.org/2000/svg';
+function kbSymbol(pos){   // kleines Bild der Kurbelstellung: Scheibe mit Knauf an der Stelle des Knopfs
+  const w=kurbelWinkel(pos)*Math.PI/180,s=document.createElementNS(svgNs,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','ns-kb-sym');s.setAttribute('aria-hidden','true');
+  const c=document.createElementNS(svgNs,'circle');c.setAttribute('cx','12');c.setAttribute('cy','12');c.setAttribute('r','10');c.setAttribute('fill','none');c.setAttribute('stroke','currentColor');c.setAttribute('stroke-width','2');c.setAttribute('opacity','.7');
+  const k=document.createElementNS(svgNs,'circle');k.setAttribute('cx',String(12+7*Math.cos(w)));k.setAttribute('cy',String(12+7*Math.sin(w)));k.setAttribute('r','3.4');k.setAttribute('fill','currentColor');
+  s.append(c,k);return s}
+const kPip=t=>{if(!K)return;const el=$('info');if(el.textContent!==t)el.textContent=t;K.text=t};
+function kAktionen(liste,fokus){
+  const key=liste.map(a=>a.id).join('|'),box=$('aktionen');if(K.aktKey===key)return;K.aktKey=key;
+  box.replaceChildren();
+  for(const a of liste){const b=knoten('button',{type:'button',class:'ns-aktion'+(a.haupt?' haupt':''),'data-aktion':a.id},a.text);b.addEventListener('click',()=>kAktion(a.id));box.append(b)}
+  if(fokus&&liste.length)box.firstChild.focus()}
+const kKlick=(zahl,gain,wann)=>klingen(klickTon(zahl===1),zahl===1?Math.min(1,gain*1.6):gain,wann);   // die Eins: der kräftigere Schlag (Triangel), die anderen leiser (Tamburin-Schüttler)
+function kBauen(){
+  const c=K.c,kb=knoten('div',{class:'ns-kurbel','data-ns':'kurbel','data-anordnung':c.anordnung,role:'group','aria-label':'Kurbel der Drehorgel: vier Knöpfe'});
+  K.knoepfe=[0,1,2,3].map(pos=>{
+    const b=knoten('button',{type:'button',class:'ns-kb kb'+pos,'data-pos':String(pos)},knoten('span',{class:'ns-kb-zahl'}),knoten('span',{class:'ns-kb-fuss'},knoten('span',{class:'ns-kappe',text:KB_KAPPEN[pos]})));
+    b.querySelector('.ns-kb-fuss').prepend(kbSymbol(pos));
+    b.addEventListener('pointerdown',ev=>{ev.preventDefault();try{b.setPointerCapture(ev.pointerId)}catch(e){}b.classList.add('an');kDruck(pos,'p'+ev.pointerId)});
+    const hoch=()=>b.classList.remove('an');b.addEventListener('pointerup',hoch);b.addEventListener('pointercancel',hoch);
+    b.addEventListener('keydown',ev=>{if(ev.code==='Enter')ev.preventDefault()});
+    return b});
+  K.mitte=knoten('div',{class:'ns-kb-mitte'});K.cv=knoten('canvas',{class:'ns-kb-bild','aria-hidden':'true'});
+  kb.append(...K.knoepfe,K.mitte,K.cv);K.kb=kb;wurz.insertBefore(kb,wurz.querySelector('.ns-sr'));
+  const L=knoten('div',{class:'ns-lichter','data-ns':'lichter','aria-hidden':'true'});K.lichter=L;
+  for(let i=0;i<K.nTakte;i++)L.append(knoten('span',{class:'ns-licht'}));
+  kopf.insertBefore(L,$('info'));K.reihe=knoten('span',{class:'ns-reihe','data-ns':'reihe'});kopf.insertBefore(K.reihe,$('info'));
+  wurz.classList.add('kurbel');kBeschriften(true)}
+/* Beschriftung der Knöpfe: Zahlen und Farbe nach der Stufe (Kennenlernen und Einkurbeln zeigen immer alle Zahlen) */
+function kBeschriften(alle){
+  const an=K.anz,c=K.c;
+  K.knoepfe.forEach((b,pos)=>{
+    const z=kurbelZahlVonKnopf(pos,K.plan,c.richtung),zeigeZahl=alle||an.zahlen,eins=z===1&&(alle||an.eins);
+    const t=b.querySelector('.ns-kb-zahl');t.textContent=zeigeZahl?(z===0?'':(z===1?'EINS':String(z))):(eins?'EINS':'');
+    b.classList.toggle('eins',eins);b.classList.toggle('stumm',z===0);
+    b.setAttribute('aria-label',`Kurbel ${KURBEL_POS[pos]}`+(z?`, Zählzeit ${z}`:', gehört zu diesem Stück nicht zur Umdrehung')+`, Pfeiltaste ${['nach oben','nach links','nach unten','nach rechts'][pos]}`)})}
+function kurbelStart(e0,probe){
+  if(S||U||K)return;
+  einst=e0;const c=Object.assign({art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',stufe:1,leiern:.5,toleranz:.25,trepak:'halb'},e0.kurbel),st=e0.stueck,e=ZEITEN&&ZEITEN[st.datei];
+  if(!e||!e.zaehlzeiten)return;
+  const plan=kurbelPlan(e.takt,c.trepak),bt=e.zaehlzeiten.map(z=>z[2]),irec=(bt[bt.length-1]-bt[0])/(bt.length-1),anz=kurbelStufeAnzeige(c.stufe),rate=TEMPI[e0.tempo].rate*anz.tempo,o=e0.o||{};
+  const nT=Math.max(plan.proTakt,Math.min(bt.length,(o.takte||8)*plan.proTakt)),nTakte=Math.floor(nT/plan.proTakt);
+  K={e0,c,st,e,plan,bt,irec,anz,rate,I:irec/rate,nT,nTakte,probe:!!probe,art:'angebot',z:null,L:null,text:'',aktKey:null,winkel:kurbelWinkel(0),winkelZiel:kurbelWinkel(0),ruckT:-9,hell:[-9,-9,-9,-9],zahlAnz:null,worte:[],
+    letztRahmen:performance.now(),puff:null,geladen:null,versatz:0,sagePlatz:null};
+  kBauen();kopfAn(true);
+  const eigene=[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)));
+  K.geladen=ktx()?Promise.all(eigene):Promise.resolve();
+  window.__takt.kurbel=K;
+  if(einstimmenAn()){K.z=ablaufStart(kennenAngeboten(speicherLesen(),'drehorgel',1));wurz.classList.add('uebung');kPhase(K.z.phase)}
+  else kLaufStart();
+  cancelAnimationFrame(rahmen);rahmen=requestAnimationFrame(kSchleife)}
+function kPhase(p){
+  if(!K)return;
+  if(p==='angebot'){
+    const sp=speicherLesen();kennenMerken(sp,'drehorgel',1);speicherSchreiben(sp);
+    K.art='angebot';kPip(PIP.angebot('drehorgel'));sagen(K.text);
+    kAktionen([{id:'kennenlernen',text:'Kennenlernen',haupt:true},{id:'gleich',text:'Gleich spielen'}],true)}
+  else if(p==='kennen')kKennenStart();
+  else if(p==='einstimmen')kEinStart();
+  else if(p==='bereit'){
+    K.art='bereit';kBeschriften(false);kPip(PIP.bereit);sagen(K.text);
+    kAktionen([{id:'los',text:'Los',haupt:true},{id:'ueben',text:'Erst üben'}],true)}
+  else if(p==='spiel')kLaufStart()}
+function kAktion(id){
+  if(!K)return;
+  if(id==='schon'){kEinFertig(true);return}
+  if(id==='noch'){K.frage=frageBeantwortet(K.frage,uhr());K.aktKey=null;kKennenText();kAktionen([]);return}
+  K.z=ablaufSchritt(K.z,id);K.aktKey=null;kPhase(K.z.phase)}
+/* Aufräumen: die Kurbel aus dem Bild nehmen, der Kern ist wieder frei */
+function kEnde(){
+  if(!K)return;
+  kMusikAus(false);if(K.L&&K.L.timer)clearTimeout(K.L.timer);
+  K.kb.remove();K.lichter.remove();K.reihe.remove();$('aktionen').replaceChildren();$('info').textContent='';
+  wurz.classList.remove('kurbel','uebung');
+  K=null;cancelAnimationFrame(rahmen);rahmen=0;if(window.__takt)window.__takt.kurbel=null}
+function kurbelAbbruch(){kEnde();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}
+
+/* ---------- Zahl, Klang und Bild eines Drucks ---------- */
+function kDreh(knopf){   // die Kurbel dreht sich zur Stellung des Knopfs, in Richtung der Reihenfolge
+  K.winkelZiel+=kurbelDrehung(((K.winkelZiel%360)+360)%360,knopf,K.c.richtung);
+  if(ruhig())K.winkel=K.winkelZiel}
+const kRuck=()=>{K.ruckT=performance.now()};
+function kZahlZeigen(zahl){K.zahlAnz={zahl,t:performance.now()}}
+function kLicht(){   // die wachsende Reihe der Lichter und die Zahl daneben: nur Gutes
+  const s=K.L?(K.c.art==='folgt'?K.L.s.serie:K.L.fz.serie):K.serieKennen||0;
+  [...K.lichter.children].forEach((l,i)=>l.classList.toggle('an',i<s));
+  const t=s>0?`Im Takt: ${s}`:'';if(K.reihe.textContent!==t)K.reihe.textContent=t}
+
+/* ---------- Kennenlernen: einmal rundherum ---------- */
+function kKennenStart(){
+  K.art='kennen';wurz.classList.add('uebung');kBeschriften(true);
+  K.kennen={teil:'zeigt',schritt:0,naechst:0,erfolgT:0,weiterAb:0,n:0,tNaechster:performance.now()+900};
+  K.frage=frageNeu(uhr(),opt.frageSekunden?+opt.frageSekunden():60);
+  kKennenText();kAktionen([])}
+function kKennenText(){
+  const k=K.kennen;
+  if(K.frage&&K.frage.offen){kPip(PIP.minute);sagen(K.text);kAktionen([{id:'los',text:'Los',haupt:true},{id:'noch',text:'Noch üben'}],true);return}
+  kPip(k.teil==='zeigt'?PIP.kurbel.zeigt:k.erfolgT?PIP.kurbel.fein:PIP.kurbel.frei);sagen(K.text)}
+function kKennenSchritt(ms){
+  const k=K.kennen;
+  if(k.teil==='zeigt'&&ms>=k.tNaechster){   // die Orgel zeigt es: Knopf für Knopf, mit Klick und Zahl
+    if(k.schritt<K.plan.proTakt){const pos=kurbelKnopf(k.schritt,K.plan,K.c.richtung);kDreh(pos);K.hell[pos]=ms;kZahlZeigen(k.schritt+1);kKlick(k.schritt+1,.5);k.schritt++;k.tNaechster=ms+1000}
+    else{k.teil='frei';k.tNaechster=0;kKennenText()}}
+  if(k.erfolgT&&k.weiterAb&&ms>=k.weiterAb){k.weiterAb=0;kAktionen([{id:'los',text:'Los',haupt:true},{id:'noch',text:'Noch üben'}],false);sagen(K.text)}
+  if(K.frage&&frageFaellig(K.frage,uhr())){K.frage=frageStellen(K.frage);kKennenText()}}
+function kKennenDruck(pos){
+  const k=K.kennen,z=kurbelZahlVonKnopf(pos,K.plan,K.c.richtung),ms=performance.now();
+  if(k.teil==='zeigt')return;
+  if(!z){kRuck();return}
+  kDreh(pos);K.hell[pos]=ms;kZahlZeigen(z);kKlick(z,.6);k.n++;
+  if(pos===kurbelKnopf(k.naechst,K.plan,K.c.richtung))k.naechst++;else k.naechst=z===1?1:0;
+  if(k.naechst>=K.plan.proTakt&&!k.erfolgT){k.erfolgT=ms;k.weiterAb=ms+1300;kKennenText()}
+  if(k.naechst>=K.plan.proTakt)k.naechst=0}
+
+/* ---------- Einkurbeln: acht Schläge im Takt, daraus die Verzögerung ---------- */
+async function kEinStart(){
+  const sp=speicherLesen(),erst=einstimmenAnzahl(sp,'drehorgel')===0;
+  einstimmenZaehlen(sp,'drehorgel');speicherSchreiben(sp);
+  K.art='einkurbeln';wurz.classList.add('uebung');kBeschriften(true);
+  K.ein={z:einkurbelnNeu(K.plan,K.c.richtung),erst,T0:null,klickNr:-EINKURBELN.vorzaehlen,fertigT:null,anz:null,gedrueckt:0};
+  kPip(erst?PIP.kurbel.rahmen:PIP.kurbel.rahmenKurz);sagen(K.text);
+  kAktionen(erst?[]:[{id:'schon',text:'Schon eingekurbelt'}]);
+  const mein=K;try{await K.geladen}catch(e){}
+  if(K!==mein||K.art!=='einkurbeln')return;
+  K.ein.T0=uhr()+(erst?3.2:1.2)+EINKURBELN.vorzaehlen*K.ein.z.schlag;
+  window.__takt.einstimmen={abw:[],ergebnis:null,T0:K.ein.T0}}
+function kEinFertig(ueberspringen){
+  const E=K&&K.ein;if(!E||K.art!=='einkurbeln'||E.fertigT)return;
+  E.fertigT=uhr();
+  if(!ueberspringen&&E.z){
+    const sp=speicherLesen(),erg=einstimmenErgebnis(E.z.abw,sp.versatz,{mindest:EINKURBELN.mindest});
+    if(erg.uebernommen){sp.versatz=erg.wert;speicherSchreiben(sp);if(opt.beiVersatz)opt.beiVersatz()}
+    window.__takt.einstimmen={abw:E.z.abw.slice(),ergebnis:erg,T0:E.T0}}
+  else window.__takt.einstimmen={abw:[],ergebnis:{wert:null,uebernommen:false,grund:'übersprungen'},T0:E.T0};
+  if(ueberspringen){K.z=ablaufSchritt(K.z,'fertig');K.aktKey=null;kPhase(K.z.phase);return}
+  kPip(PIP.kurbel.fertig);sagen(K.text);kAktionen([])}
+function kEinSchritt(now){
+  const E=K.ein;if(!E||!E.T0)return;
+  const z=E.z,P=z.schlag,tr=now-E.T0;
+  if(!z.fertig){
+    while(E.klickNr<=Math.floor((tr+.3)/P)&&E.klickNr<z.n){const b=E.klickNr++;kKlick(kurbelZahl(b,K.plan),.5,E.T0+b*P+kuenstlich()/1000)}
+    E.z=einkurbelnZeit(z,tr-kuenstlich()/1000)}
+  if(E.z.fertig&&!E.fertigT)kEinFertig(false);
+  if(E.fertigT&&now-E.fertigT>1.4&&K.art==='einkurbeln'){K.z=ablaufSchritt(K.z,'fertig');K.aktKey=null;kPhase(K.z.phase);return}
+  E.anz=einkurbelnAnzeige(E.z,tr-kuenstlich()/1000);
+  if(E.anz.vor>0&&K.text!==PIP.vorzaehlen)kPip(PIP.vorzaehlen);
+  else if(E.anz.vor===0&&tr>=0&&K.text===PIP.vorzaehlen)kPip(PIP.kurbel.rahmenKurz)}
+function kEinDruck(pos){
+  const E=K.ein;if(!E||!E.T0||E.fertigT)return;
+  const t=uhr()-E.T0,z=kurbelZahlVonKnopf(pos,K.plan,K.c.richtung);E.gedrueckt++;
+  const r=einkurbelnDruck(E.z,pos,t);E.z=r.z;
+  if(r.art==='falsch'||!z)kRuck();else{kDreh(pos);K.hell[pos]=performance.now();kZahlZeigen(z)}
+  if(r.art==='ok')window.__takt.einstimmen.abw=E.z.abw.slice();
+  if(r.art==='ok'&&E.z.abw.length>=1&&E.erst)kAktionen([{id:'schon',text:'Schon eingekurbelt'}])}
+
+/* ---------- Musik für 'folgt': eine Quelle, ihre Abspielrate folgt der Kurbel ---------- */
+function kMusikStart(pos,rate){
+  const L=K.L,c=ktx();L.pos=pos;L.r=rate;L.zr=rate;L.tR=uhr();L.laeuft=true;
+  (window.__takt.toene||[]).push('kurbel-musik');
+  if(!c||!K.puff||stumm())return;
+  const q=c.createBufferSource(),g=c.createGain();q.buffer=K.puff;q.playbackRate.value=Math.max(.05,rate);
+  g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(1,c.currentTime+.02);
+  q.connect(g);g.connect(c.destination);try{q.start(0,Math.max(0,pos))}catch(e){return}L.q=q;L.g=g}
+function kMusikAus(sofort){   // läuft aus: sanft ausblenden (beim Aufräumen sofort)
+  const L=K&&K.L,c=ktx();if(!L||!L.q)return;
+  try{if(sofort||!L.g){L.q.stop()}else{L.g.gain.cancelScheduledValues(c.currentTime);L.g.gain.setTargetAtTime(0,c.currentTime,.03);L.q.stop(c.currentTime+.2)}}catch(e){}
+  L.q=null;L.g=null}
+function kMusikFortschreiben(now){const L=K.L,dt=now-L.tR;if(dt<=0)return;const f=kurbelFortschritt(L.pos,L.r,L.zr,dt,TAU);L.pos=f.pos;L.r=f.r;L.tR=now}
+function kMusikZiel(ziel,gain,now){
+  const L=K.L;kMusikFortschreiben(now);L.zr=ziel;
+  if(L.q){const c=ktx();try{L.q.playbackRate.setTargetAtTime(Math.max(.05,ziel),c.currentTime,TAU);L.g.gain.setTargetAtTime(gain,c.currentTime,.03)}catch(e){}}}
+function kMusikSpringen(schlag,now){   // an die Stelle der Kurbel: kurz überblenden
+  const L=K.L,r=L.zr,pos=kurbelPosVonSchlag(K.bt,schlag);kMusikAus(false);kMusikStart(pos,Math.max(.05,r));L.tR=now;L.spruenge++}
+
+/* ---------- Der Lauf ---------- */
+async function kLaufStart(){
+  K.art='lauf';wurz.classList.remove('uebung');kBeschriften(false);$('aktionen').replaceChildren();kopfAn(true);
+  const c=ktx(),sp0=speicherLesen();K.versatz=Number.isFinite(sp0.versatz)?begrenzen(sp0.versatz):latenzStart(c&&c.outputLatency,c&&c.baseLatency);
+  const aufn=!stumm();
+  try{await K.geladen}catch(e){}
+  if(c&&aufn)K.puff=await aufnahmeHolen(K.st.datei);
+  if(c&&c.state!=='running')await Promise.race([Promise.resolve(c.resume()).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
+  if(!K)return;
+  const folgt=K.c.art==='folgt',zielI=K.I,L=K.L={mode:K.c.art,pos:K.bt[0],r:0,zr:0,tR:0,q:null,g:null,laeuft:false,k:0,spruenge:0,letztAlle:null,fertigAb:null,endeAb:null,leit:null,klickNr:0,timer:null,beendet:false,
+    s:sauberNeu(K.plan,{ziel:zielI,toleranz:K.c.toleranz}),z:kurbelNeu({irec:K.irec,ziel:zielI,leiern:K.c.leiern}),takteSauber:0};
+  if(folgt){kPip(PIP.kurbel.startFolgt);sagen(K.text)}
+  else{
+    const T0=uhr()+.5+4*zielI,beats=K.bt.slice(0,K.nT).map(b=>T0+(b-K.bt[0])/K.rate);
+    L.T0=T0;L.fz=festNeu(beats,K.plan,K.c.richtung,zielI);
+    for(let j=0;j<4;j++)kKlick(j+1,.55,T0-(4-j)*zielI);   // Vorzählen: eins, zwei, drei, vier
+    if(c&&K.puff&&!stumm()){const q=c.createBufferSource(),g=c.createGain();q.buffer=K.puff;q.playbackRate.value=K.rate;q.connect(g);g.connect(c.destination);q.start(T0,K.bt[0]);
+      try{q.stop(T0+(K.bt[K.nT-1]-K.bt[0])/K.rate+zielI+.5)}catch(e){}L.q=q;L.g=g}
+    L.laeuft=true;kPip(PIP.kurbel.startFest);sagen(K.text)}
+  window.__takt.runde=K;kLicht()}
+function kLeitschlag(now){   // ruhiger Leitschlag im Zieltempo, ab dem Druck, der die Musik anwirft (Stufe 1: alle Schläge, Stufe 2: nur die Eins)
+  const L=K.L,a=K.anz.klick;if(a==='kein'||!L.leit)return;
+  const l=L.leit;
+  while(l.t0+l.j*K.I<=now+.2){const k=l.k0+l.j,zahl=kurbelZahl(k,K.plan);if(k<K.nT&&(a==='alle'||zahl===1))kKlick(zahl,.35,Math.max(now,l.t0+l.j*K.I));l.j++}}
+function kFolgtSchritt(now){
+  const L=K.L;
+  if(L.beendet)return;
+  if(L.laeuft){
+    const fak=kurbelFaktor(L.z,now),r0=kurbelRate(L.z,now);
+    if(r0<=0){kMusikAus(false);L.laeuft=false;L.leit=null;if(L.k<K.nT){kPip(PIP.kurbel.wartet);L.pause=true}}
+    else{
+      kMusikFortschreiben(now);
+      const I=L.z.glatt||L.z.ziel,seit=now-L.z.letzter,e=kurbelPhasenFehler(L.k-1,seit,I,kurbelSchlagPos(K.bt,L.pos));
+      if(Math.abs(e)>KURBEL_SPRUNG)kMusikSpringen(L.k-1+Math.min(1,seit/I),now);
+      kMusikZiel(kurbelNachgeregelt(r0,Math.abs(e)>KURBEL_SPRUNG?0:e),Math.min(1,fak*2.2),now);
+      kLeitschlag(now)}}
+  if(L.fertigAb!==null&&!L.endeAb)L.endeAb=L.fertigAb+K.I*1.2;
+  if(L.endeAb&&now>=L.endeAb)kLaufEnde()}
+function kFestSchritt(now){
+  const L=K.L;if(L.beendet)return;
+  const g=now-K.versatz/1000;
+  while(L.klickNr<K.nT&&L.fz.beats[L.klickNr]<=now+.2){const k=L.klickNr++,zahl=kurbelZahl(k,K.plan),a=K.anz.klick;if(a==='alle'||(a==='eins'&&zahl===1))kKlick(zahl,.35,L.fz.beats[k])}
+  const r=festZeit(L.fz,g);L.fz=r.z;
+  for(const t of r.takte)kTakt(t.sauber);
+  if(L.fz.fertig[K.nT-1]&&!L.endeAb)L.endeAb=now+.5;
+  if(L.endeAb&&now>=L.endeAb)kLaufEnde()}
+function kTakt(sauber){   // ein Takt ist vorbei: nur ein sauberer Takt wird gemeldet
+  const L=K.L;if(sauber){L.takteSauber++;sagen(`Im Takt: ${K.c.art==='folgt'?L.s.serie:L.fz.serie}`)}
+  kLicht()}
+function kSchleifeLauf(now){
+  if(!K.L)return;
+  if(K.c.art==='folgt')kFolgtSchritt(now);else kFestSchritt(now)}
+
+/* ---------- Eingaben im Lauf ---------- */
+function kDruck(pos,id){
+  if(!K)return;
+  if(K.art==='kennen'){kKennenDruck(pos);return}
+  if(K.art==='einkurbeln'){kEinDruck(pos);return}
+  if(K.art!=='lauf'||!K.L||K.L.beendet)return;
+  if(K.c.art==='folgt')kDruckFolgt(pos);else kDruckFest(pos)}
+function kDruckFolgt(pos){
+  const L=K.L,now=uhr(),pa=kurbelDruckArt(pos,L.k,K.plan,K.c.richtung);K.hell[pos]=performance.now();
+  if(L.k>=K.nT)return;
+  if(pa.art==='falsch'){   // die Kurbel ruckt; für das Tempo zählt der Druck trotzdem, mitten im Lauf
+    kRuck();if(L.laeuft){L.z=kurbelDruck(L.z,now);L.s=sauberVerdorben(L.s);L.letztAlle=now}
+    return}
+  let kk=pa.k;if(kk>=K.nT)kk-=K.plan.proTakt;if(kk<0)kk=0;
+  const lief=L.laeuft,d=lief&&L.letztAlle!==null&&pa.art==='ok'?now-L.letztAlle:null;
+  L.z=kurbelDruck(L.z,now);
+  const r=sauberDruck(L.s,kk,d);L.s=r.s;
+  kDreh(pos);kZahlZeigen(kurbelZahl(kk,K.plan));L.letztAlle=now;
+  const alt=L.k;L.k=kk+1;L.pause=false;
+  if(!lief){kMusikStart(K.bt[kk],kurbelRate(L.z,now));L.leit={t0:now,k0:kk,j:0};if(K.anz.klick==='kein')L.leit=null;kPip(K.anz.zahlen?PIP.kurbel.lauf:'')}
+  else if(pa.art==='eins'&&kk!==alt)kMusikSpringen(kk,now);
+  if(r.takt)kTakt(r.takt.sauber);
+  if(L.k>=K.nT)L.fertigAb=now;
+  window.__takt.letzterDruck={knopf:pos,g:now,i:kk}}
+function kDruckFest(pos){
+  const L=K.L,now=uhr(),g=now-K.versatz/1000,r=festDruck(L.fz,pos,g);L.fz=r.z;K.hell[pos]=performance.now();
+  if(r.art==='treffer'&&!r.richtig){kRuck();return}   // ein falscher Knopf: die Kurbel ruckt
+  kDreh(pos);const k=r.art==='treffer'?r.k:null;if(k!==null){kZahlZeigen(kurbelZahl(k,K.plan));const w=wortFuer(r.punkte);if(w)K.worte.push({text:w,t:performance.now()})}
+  window.__takt.letzterDruck={knopf:pos,g,i:r.art==='treffer'?r.k:-1}}
+function kurbelTaste(ev,an){
+  const pos={ArrowUp:0,ArrowLeft:1,ArrowDown:2,ArrowRight:3}[ev.code];
+  if(pos===undefined)return;
+  ev.preventDefault();if(ev.repeat)return;
+  const b=K.knoepfe[pos];b.classList.toggle('an',an);if(an)kDruck(pos,'t'+ev.code)}
+
+/* ---------- Ende ---------- */
+function kLaufEnde(){
+  const L=K.L;if(L.beendet)return;L.beendet=true;
+  kMusikAus(false);
+  const probe=K.probe,c=K.c,sp=speicherLesen(),takte=K.c.art==='folgt'?L.s.takte:L.fz.takte,beste=K.c.art==='folgt'?L.s.beste:L.fz.beste,sauber=K.c.art==='folgt'?L.s.sauber:L.fz.saubere;
+  const key=`kurbel|${K.e0.stueck.datei.split('/')[0]}|${c.art}|${K.e0.tempo}|s${kurbelStufeWahl(c.stufe)}`;
+  let best=null;if(!probe){best=bestAktualisieren(sp,key,beste);speicherSchreiben(sp)}
+  const erg={takte,sauber,beste,best:best?best.best:null,neuerBest:!!(best&&best.neu),nTakte:K.nTakte,spruenge:L.spruenge};
+  window.__takt.ergebnis=erg;
+  L.timer=setTimeout(()=>{if(!K)return;const e0=K.e0;kEnde();kopfAn(true);if(opt.beiEnde)opt.beiEnde({art:'kurbel',erg,probe,stufe:kurbelStufeWahl(c.stufe),instr:'drehorgel',tempo:e0.tempo,o:e0.o,kurbel:c,stueck:e0.stueck})},700)}
+
+/* ---------- Zeichnen ---------- */
+function kZeichne(ms,now){
+  const kb=K.kb,rb=kb.getBoundingClientRect(),d=window.devicePixelRatio||1,cvs=K.cv;
+  if(rb.width<4||rb.height<4)return;
+  const bw=Math.round(rb.width*d),bh=Math.round(rb.height*d);if(cvs.width!==bw||cvs.height!==bh){cvs.width=bw;cvs.height=bh}
+  const x=cvs.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,rb.width,rb.height);
+  const m=K.mitte.getBoundingClientRect(),cx=m.left-rb.left+m.width/2,cy=m.top-rb.top+m.height/2,R=Math.max(10,Math.min(m.width,m.height)/2*.95);
+  const bc=K.knoepfe.map(b=>{   // r: Radius von Ring und Punkt; ax, ay: Ankerpunkt des Lichtpunkts am Rand zur Kurbel hin (der Punkt verdeckt so weder Zahl noch Pfeil)
+    const q=b.getBoundingClientRect(),bx=q.left-rb.left+q.width/2,by=q.top-rb.top+q.height/2,dx=cx-bx,dy=cy-by,waag=Math.abs(dx)*1.4>=Math.abs(dy),pad=Math.min(24,Math.min(q.width,q.height)*.2);
+    return{x:bx,y:by,r:Math.min(q.width,q.height)/2*.8,ax:waag?bx+Math.sign(dx)*(q.width/2-pad):bx,ay:waag?by:by+Math.sign(dy)*(q.height/2-pad)}});
+  const dt=Math.min(100,ms-K.letztRahmen);K.letztRahmen=ms;
+  if(!ruhig())K.winkel+=(K.winkelZiel-K.winkel)*(1-Math.exp(-dt/70));else K.winkel=K.winkelZiel;
+  const rw=ms-K.ruckT<260&&!ruhig()?Math.sin((ms-K.ruckT)/260*Math.PI*3)*(1-(ms-K.ruckT)/260)*.35:0,w=(K.winkel+0)*Math.PI/180+rw;
+  const lauf=K.art==='lauf'&&!!K.L,hilfe=lauf?K.anz.licht:(K.art==='kennen'||K.art==='einkurbeln');
+  // Scheibe der Kurbel: Rand, Bahn des Knaufs, vier Marken, Knauf auf der zuletzt gedrückten Stellung
+  x.save();x.beginPath();x.arc(cx,cy,R,0,6.2832);x.fillStyle='#fff7e6';x.fill();x.lineWidth=R*.06;x.strokeStyle='#7a2e1d';x.stroke();
+  x.beginPath();x.arc(cx,cy,R*.74,0,6.2832);x.lineWidth=R*.05;x.strokeStyle='rgba(122,46,29,.28)';x.stroke();
+  for(let p=0;p<4;p++){const a=kurbelWinkel(p)*Math.PI/180,eins=p===0&&(K.art!=='lauf'||K.anz.eins);x.beginPath();x.arc(cx+Math.cos(a)*R*.74,cy+Math.sin(a)*R*.74,R*(eins?.075:.045),0,6.2832);x.fillStyle=eins?'#d9731a':'rgba(122,46,29,.5)';x.fill()}
+  x.lineCap='round';x.strokeStyle='#8b5a2b';x.lineWidth=R*.1;x.beginPath();x.moveTo(cx+Math.cos(w)*R*.3,cy+Math.sin(w)*R*.3);x.lineTo(cx+Math.cos(w)*R*.74,cy+Math.sin(w)*R*.74);x.stroke();
+  x.beginPath();x.arc(cx+Math.cos(w)*R*.74,cy+Math.sin(w)*R*.74,R*.17,0,6.2832);x.fillStyle='#b8741a';x.fill();x.lineWidth=R*.05;x.strokeStyle='#5a3a12';x.stroke();
+  // die Zahl in der Mitte (Zählhilfe der Stufe 1, im Kennenlernen und Einkurbeln immer)
+  const za=K.zahlAnz,zahlen=lauf?K.anz.zahlen:true;
+  if(zahlen&&za&&ms-za.t<1400){const a=Math.max(0,1-(ms-za.t)/1400);x.globalAlpha=.25+.75*a;x.fillStyle=za.zahl===1?'#d9731a':'#2b2118';x.textAlign='center';x.textBaseline='middle';x.font=`800 ${Math.round(R*(za.zahl===1?.5:.62))}px system-ui,sans-serif`;x.fillText(za.zahl===1?'EINS':String(za.zahl),cx,cy+R*.02);x.globalAlpha=1}
+  x.restore();
+  // Treffer-Wörter über der Scheibe
+  K.worte=K.worte.filter(k=>ms-k.t<700);x.textAlign='center';x.textBaseline='middle';
+  for(const k of K.worte){const a=(ms-k.t)/700;x.globalAlpha=1-a*a;x.fillStyle='#a8420a';x.font=`800 ${Math.round(R*.2)}px system-ui,sans-serif`;x.fillText(k.text,cx,cy-R-R*.02-(ruhig()?0:a*R*.15))}x.globalAlpha=1;
+  // Lichtpunkt oder Ring zum nächsten Knopf
+  let nach=null;
+  if(hilfe){
+    if(K.art==='lauf'&&K.c.art==='fest'){const L=K.L,I=K.I,kf=Math.min(K.nT-1,Math.max(-4,Math.ceil((now-L.T0)/I-1e-9)));if(now<L.T0+(K.nT-1)*I+.3)nach={k:kf,anteil:1-(L.T0+kf*I-now)/I,pos:kurbelKnopf(kf,K.plan,K.c.richtung),von:kurbelKnopf(kf-1,K.plan,K.c.richtung)}}
+    else if(K.art==='lauf'){const L=K.L;if(L.k<K.nT)nach={k:L.k,pos:kurbelKnopf(L.k,K.plan,K.c.richtung),von:L.k>0&&L.laeuft?kurbelKnopf(L.k-1,K.plan,K.c.richtung):null,anteil:L.laeuft&&L.z.letzter!==null?Math.min(1,(now-L.z.letzter)/(L.z.glatt||L.z.ziel)):null}}
+    else if(K.art==='einkurbeln'&&K.ein&&K.ein.anz&&!K.ein.fertigT){const A=K.ein.anz;nach={k:A.k,pos:kurbelKnopf(A.k,K.plan,K.c.richtung),von:A.k>0?kurbelKnopf(A.k-1,K.plan,K.c.richtung):null,anteil:A.anteil}}
+    else if(K.art==='kennen'&&K.kennen.teil==='frei'&&!K.kennen.erfolgT)nach={k:K.kennen.naechst,pos:kurbelKnopf(K.kennen.naechst,K.plan,K.c.richtung),von:null,anteil:null};
+  }
+  if(nach&&hilfe){
+    const B=bc[nach.pos],ring=K.c.hilfe==='ring',punkt=!ring,an=nach.anteil;
+    const farbe=kurbelZahl(nach.k,K.plan)===1?'#fff2b0':'#ffd23f';   // hell auf Orange und Blau, mit dunklem Saum
+    const kreis=(r,breit,alpha)=>{x.globalAlpha=Math.min(1,alpha);x.beginPath();x.arc(B.x,B.y,r,0,6.2832);x.lineWidth=breit+4;x.strokeStyle='#2b2118';x.stroke();x.lineWidth=breit;x.strokeStyle=farbe;x.stroke();x.globalAlpha=1};   // gelber oder oranger Ring mit dunklem Saum: auf Blau und Orange gut zu sehen
+    if(an===null||ruhig())kreis(B.r*1.05,5,an===null&&!ruhig()?.55+.4*Math.sin(ms/260):.95);
+    if(an!==null){
+      const a=Math.max(0,Math.min(1,an));
+      if(ring&&!ruhig())kreis(B.r*(1.05+.45*(1-a)),5+3*a,.45+.55*a)
+      else if(punkt&&!ruhig()){
+        const V=nach.von!==null?{x:bc[nach.von].ax,y:bc[nach.von].ay}:{x:cx,y:cy},f=a*a*(3-2*a),px=V.x+(B.ax-V.x)*f,py=V.y+(B.ay-V.y)*f;
+        kreis(B.r*1.05,4,.35+.5*a);
+        x.beginPath();x.arc(px,py,Math.max(8,B.r*.17),0,6.2832);x.fillStyle=farbe;x.fill();x.lineWidth=3;x.strokeStyle='#2b2118';x.stroke()}}}
+  // Knöpfe leuchten kurz, wenn gedrückt (auch von der Tastatur)
+  K.knoepfe.forEach((b,i)=>b.classList.toggle('blitz',ms-K.hell[i]<260));
+}
+function kSchleife(){
+  rahmen=0;if(!K)return;
+  const ms=performance.now(),now=uhr();
+  if(K.art==='kennen')kKennenSchritt(ms);else if(K.art==='einkurbeln')kEinSchritt(now);else if(K.art==='lauf')kSchleifeLauf(now);
+  if(!K)return;
+  kZeichne(ms,now);
+  rahmen=requestAnimationFrame(kSchleife)}
+
 /* ---------- Schnittstelle ---------- */
 function speicherLesen(){if(opt.speicher)return opt.speicher.lesen();try{const j=JSON.parse(localStorage.getItem(SPEICHER)||'{}');return j&&typeof j==='object'?j:{}}catch(e){return{}}}
 function speicherSchreiben(j){if(opt.speicher)return opt.speicher.schreiben(j);try{localStorage.setItem(SPEICHER,JSON.stringify(j))}catch(e){}}
@@ -788,8 +1154,8 @@ function tempoFuer(instrument,stueck){
   const empf=startTempo(e,stueck.katalog,instrument,stueck.kreuze),wahl=(speicherLesen().tempoWahl||{})[instrument];
   return{tempo:wahl&&TEMPI[wahl]?wahl:empf,empf,wahl:wahl&&TEMPI[wahl]?wahl:null}}
 /* Stufe (Tonhöhen) je Instrument */
-function stufeFuer(instrument){return hatTonhoehen(instrument)?stufeWahl((speicherLesen().schwerWahl||{})[instrument]):1}
-function stufeMerken(instrument,n){const j=speicherLesen();(j.schwerWahl=j.schwerWahl||{})[instrument]=stufeWahl(n);speicherSchreiben(j)}
+function stufeFuer(instrument){if(instrument==='drehorgel'&&kurbelAn())return kurbelStufeWahl((speicherLesen().schwerWahl||{})[instrument]);return hatTonhoehen(instrument)?stufeWahl((speicherLesen().schwerWahl||{})[instrument]):1}
+function stufeMerken(instrument,n){const j=speicherLesen();(j.schwerWahl=j.schwerWahl||{})[instrument]=instrument==='drehorgel'?kurbelStufeWahl(n):stufeWahl(n);speicherSchreiben(j)}
 function tempoMerken(instrument,tempo){const j=speicherLesen();(j.tempoWahl=j.tempoWahl||{})[instrument]=tempo;speicherSchreiben(j)}
 function versatzText(){
   const sp=speicherLesen(),c=opt.kontext?opt.kontext():ktxEigen;
@@ -798,14 +1164,14 @@ function versatzLoeschen(){const j=speicherLesen();delete j.versatz;speicherSchr
 function zerstoeren(){
   if(tot)return;
   if(S){if(S.zg)S.zg.stopp();for(const h of S.halten.values())h.ton&&h.ton.los();S=null}
-  U=null;
+  U=null;if(K){kEnde();}
   tot=true;cancelAnimationFrame(rahmen);rahmen=0;
   document.removeEventListener('keydown',tasteAn);document.removeEventListener('keyup',tasteAus);document.removeEventListener('visibilitychange',sichtbar);window.removeEventListener('resize',groesser);
   wurz.remove();if(window.__takt&&window.__takt.kern===api)delete window.__takt}
 document.addEventListener('keydown',tasteAn);document.addEventListener('keyup',tasteAus);
 document.addEventListener('visibilitychange',sichtbar);window.addEventListener('resize',groesser);
 $('stopp').addEventListener('click',abbrechen);
-const api={laden,starten:(e0,probe)=>einstimmenAn()?uebungStart(e0,probe):rundeStarten(e0,probe),abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!(S||U),gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,stufeFuer,stufeMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
+const api={laden,starten:(e0,probe)=>kurbelAn()&&e0.instrument==='drehorgel'&&e0.kurbel?kurbelStart(e0,probe):einstimmenAn()?uebungStart(e0,probe):rundeStarten(e0,probe),abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!(S||U||K),gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,stufeFuer,stufeMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
 window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},get schwer(){return S?S.schwer:null},get th(){return S?S.th:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get uebung(){return U},uhr,get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst)},api:T};
 knoepfeBauen();zeichne(0);
 return api}
