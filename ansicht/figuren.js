@@ -16,7 +16,7 @@ const heldTransform=(x,y)=>`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(
    Kind 20 Einheiten hoch, Pip 10). schritt: Bodenstrecke eines ganzen Durchlaufs (zwei Schritte) in Grundmaß-Einheiten (Höhe des Kindes = HELD_BASIS = 20), gemessen an den
    Beinen der Bilder (Kind quer: Spreizung der Füße im größten Schritt 0,39 Körperhöhen, davon rund 0,1 Fußlänge, also zwei Schritte je Durchlauf rund 0,6 Höhen = 12 Einheiten;
    Pip trippelt in so kleinen Schritten, dass genaues Abrollen 8 Durchläufe je Sekunde hieße: er bekommt 8 Einheiten, ein Kompromiss, bei dem die kleinen Füße etwas gleiten): Das Bild wechselt nach der gelaufenen Strecke, nicht nach der Zeit, die Füße rutschen also nicht.
-   Nachliefern (zum Beispiel das Mädchen): vier Streifen img/anim/spieler/maedchen-lauf-<vorn|hinten|links|rechts>.webp ins Spiel legen und hier unter maedchen eintragen
+   Nachliefern (eine weitere Figur): vier Streifen img/anim/spieler/<figur>-lauf-<vorn|hinten|links|rechts>.webp ins Spiel legen und hier unter ihrem Namen eintragen
    (Datei, bilder, b = Breite eines Bildes, h = Höhe, schritt); sonst nichts. Fehlt ein Eintrag, gleitet die Figur mit dem Standbild. */
 const GRUND_TEMPO=22;        // Grundmaß-Einheiten je Sekunde am Boden (vorher 40 Einheiten der Szene je Sekunde mal Maßstab, also vorn rund 27): beim Kind 22/12 = 1,8 Durchläufe je Sekunde
 const TIEFE_STRECKUNG=.5;    // in die Tiefe sieht dieselbe Bodenstrecke nur halb so lang aus wie quer
@@ -26,8 +26,13 @@ const LAUF_STREIFEN={
     hinten:{datei:'img/anim/spieler/junge-lauf-hinten.webp',bilder:8,b:268,h:640,schritt:12},
     links:{datei:'img/anim/spieler/junge-lauf-links.webp',bilder:8,b:272,h:640,schritt:12},
     rechts:{datei:'img/anim/spieler/junge-lauf-rechts.webp',bilder:8,b:272,h:640,schritt:12}},
+  maedchen:{
+    vorn:{datei:'img/anim/spieler/maedchen-lauf-vorn.webp',bilder:8,b:240,h:640,schritt:12},
+    hinten:{datei:'img/anim/spieler/maedchen-lauf-hinten.webp',bilder:8,b:244,h:640,schritt:12},
+    links:{datei:'img/anim/spieler/maedchen-lauf-links.webp',bilder:8,b:296,h:640,schritt:12},
+    rechts:{datei:'img/anim/spieler/maedchen-lauf-rechts.webp',bilder:8,b:296,h:640,schritt:12}},
   pip:{
-    vorn:{datei:'img/anim/fig/pip-lauf-vorn.webp',bilder:8,b:392,h:640,schritt:8},
+    vorn:{datei:'img/anim/fig/pip-lauf-vorn.webp',bilder:8,b:424,h:640,schritt:8},
     hinten:{datei:'img/anim/fig/pip-lauf-hinten.webp',bilder:8,b:424,h:640,schritt:8},
     links:{datei:'img/anim/fig/pip-lauf-links.webp',bilder:8,b:360,h:640,schritt:8},
     rechts:{datei:'img/anim/fig/pip-lauf-rechts.webp',bilder:8,b:360,h:640,schritt:8}}};

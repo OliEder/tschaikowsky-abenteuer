@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 634758e vom 2026-12-18
+Stand der Daten: Commit 5323765 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6318,8 +6318,8 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Eine Melodie _(ansicht/gespraech.js, Zeile 18)_
 - Antworten _(ansicht/gespraech.js, Zeile 59)_
 - Gespräch beenden _(ansicht/gespraech.js, Zeile 63)_
-- Math.abs(dx)\*.6)return dy _(ansicht/figuren.js, Zeile 48)_
-- In deiner Tasche _(ansicht/figuren.js, Zeile 193)_
+- Math.abs(dx)\*.6)return dy _(ansicht/figuren.js, Zeile 53)_
+- In deiner Tasche _(ansicht/figuren.js, Zeile 198)_
 - ↩ Zurück zum Raum _(ansicht/raetsel/loese.js, Zeile 22; ansicht/notenpult.js, Zeile 21)_
 - Das Notenblatt auf dem Pult _(ansicht/notenpult.js, Zeile 21)_
 - Am Notenpult _(ansicht/notenpult.js, Zeile 21)_
@@ -6382,6 +6382,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 634758e vom 2026-12-18
+Stand der Daten: Commit 5323765 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

@@ -470,8 +470,9 @@ test.describe('Zuschauerraum: Kind und Pip gehen auf dem Läufer in die Tiefe', 
       });
     }
 
-    test('Junge im Zuschauerraum: nach oben läuft die Folge „hinten“, nach unten „vorn“, zur Tür quer „links“ (je Richtung die passende Bildfolge, die Bilder wechseln)', async ({ page }) => {
-      await starte(page, 'junge');
+    for (const sp of ['junge', 'maedchen']) {
+    test(`${sp} im Zuschauerraum: nach oben läuft die Folge „hinten“, nach unten „vorn“, zur Tür quer „links“ (je Richtung die passende Bildfolge, die Bilder wechseln)`, async ({ page }) => {
+      await starte(page, sp);
       const sammle = async ziel => {
         await geheZu(page, ziel);
         const s = new Set(), vb = new Set();
@@ -483,10 +484,11 @@ test.describe('Zuschauerraum: Kind und Pip gehen auf dem Läufer in die Tiefe', 
         }
         return { s: [...s], n: vb.size };
       };
-      let r = await sammle([80, 80]); expect(r.s).toEqual(['img/anim/spieler/junge-lauf-hinten.webp']); expect(r.n).toBeGreaterThanOrEqual(4);
-      r = await sammle([80, 95]); expect(r.s).toEqual(['img/anim/spieler/junge-lauf-vorn.webp']); expect(r.n).toBeGreaterThanOrEqual(4);
-      r = await sammle([68, 95]); expect(r.s).toEqual(['img/anim/spieler/junge-lauf-links.webp']); expect(r.n).toBeGreaterThanOrEqual(4);
+      let r = await sammle([80, 80]); expect(r.s).toEqual([`img/anim/spieler/${sp}-lauf-hinten.webp`]); expect(r.n).toBeGreaterThanOrEqual(4);
+      r = await sammle([80, 95]); expect(r.s).toEqual([`img/anim/spieler/${sp}-lauf-vorn.webp`]); expect(r.n).toBeGreaterThanOrEqual(4);
+      r = await sammle([68, 95]); expect(r.s).toEqual([`img/anim/spieler/${sp}-lauf-links.webp`]); expect(r.n).toBeGreaterThanOrEqual(4);
     });
+    }
 
     test('Gespräch in jeder Tiefe: Pip leuchtet an seiner Stelle neben dem Kind, die Gesprächsseite folgt dem Kind', async ({ page }) => {
       await starte(page, 'junge');
