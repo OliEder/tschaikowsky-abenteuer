@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Atmen im Code – Werkstatt</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;touch-action:manipulation}
+a{color:#7a2e1d}
+button,select,input{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,#schau:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+#app{display:grid;height:100dvh;grid-template-columns:minmax(0,1fr) 22rem;grid-template-rows:minmax(0,1fr)}
+@media (max-aspect-ratio:1/1){#app{display:block;height:auto}#links{height:62vw;min-height:16rem}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){#app{grid-template-columns:minmax(0,1fr) 17rem}}
+#links{display:flex;flex-direction:column;min-height:0;background:#0b1230}
+#schau{flex:1;min-height:0;overflow:auto;position:relative;display:flex}
+#buehne{margin:auto;position:relative;overflow:hidden;background:#222;user-select:none;-webkit-user-select:none;flex:none}
+#buehne>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.schatten{position:absolute;height:3%;border-radius:50%;background:radial-gradient(ellipse at center,#0007 0,#0000 70%);transform:translateX(-50%);pointer-events:none}
+.fig{position:absolute;transform:translateX(-50%);pointer-events:none}
+.fig canvas{position:absolute;bottom:0;display:block}
+.fig .ruhe{position:absolute;bottom:0;overflow:hidden;display:none}
+.fig .strip{position:absolute;left:0;top:0;height:100%;width:100%;background-size:800% 100%;background-repeat:no-repeat}
+.fig.m-ruhe canvas,.fig.m-neu canvas{display:none}
+.fig.m-ruhe .ruhe,.fig.m-neu .ruhe{display:block}
+.fig .linie{position:absolute;left:-8%;right:-8%;height:0;border-top:1px dashed #fff;mix-blend-mode:difference;display:none}
+.mitlinien .fig .linie{display:block}
+.fig .name{position:absolute;left:50%;transform:translateX(-50%);top:-1.5em;font-size:.72rem;background:#0008;color:#fff;padding:0 6px;border-radius:6px;white-space:nowrap;display:none}
+.mitnamen .fig .name{display:block}
+#fuss{font-size:.78rem;color:#fff;background:#0b1230;padding:3px 8px;min-height:1.6em}
+#rechts{overflow:auto;padding:8px 10px 18px;min-height:0;font-size:.92rem}
+h1{font-size:1.15rem;margin:2px 0 6px}
+h2{font-size:.95rem;margin:12px 0 4px;color:#7a2e1d}
+.zeile{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
+.zeile>b{min-width:4.6rem}
+.chip,.knopf{min-height:40px;padding:0 11px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
+.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+.knopf.haupt{background:#2a6fdb;border-color:#2a6fdb;color:#fff;font-weight:800}
+.klein{font-size:.82rem}
+.sl{display:grid;grid-template-columns:5.2rem 1fr 4rem;gap:2px 6px;align-items:center}
+.sl input{min-width:0;min-height:32px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+details{margin:8px 0}summary{cursor:pointer;min-height:34px;display:flex;align-items:center;font-weight:700;color:#7a2e1d}
+table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{border-bottom:1px solid #e0d2b4;padding:2px 4px;text-align:left}
+select{min-height:36px;max-width:100%}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;border:1px solid #e0d2b4;padding:6px;margin:4px 0}
+#hinweis{background:#fff1c9;border:2px solid #c98a00;border-radius:10px;padding:6px 8px;margin:6px 0}
+#hinweis[hidden]{display:none}
+.erkl p{margin:.35em 0}
+.erkl ul{margin:.3em 0;padding-left:1.2em}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="links">
+  <div id="schau" tabindex="0" role="group" aria-label="Bühne mit Figuren. Mit den Pfeiltasten verschieben, wenn die Darstellung groß ist."><div id="buehne"><img class="bg" id="bg" alt=""></div></div>
+  <div id="fuss" aria-live="off"></div>
+</div>
+<aside id="rechts">
+  <h1>Atmen im Code</h1>
+  <p class="klein"><a href="../">zurück zur Werkstatt</a></p>
+  <details open class="erkl"><summary>Was hier zu vergleichen ist</summary>
+    <p>Die Ruhe-Bildfolgen der Figuren wippen zu stark. Hier atmen die <b>scharfen Standbilder</b> stattdessen im Code: Die Zeilen des Bilds werden stetig verschoben, die Füße bleiben am Boden, es gibt keine Naht. Dazu ein Lidschlag und ein winziges Kippen des Kopfs (Versuch für die Haare).</p>
+    <ul>
+      <li>Schalte bei jeder Figur zwischen <b>Standbild</b>, <b>Atmen im Code</b>, der <b>bisherigen Ruhe-Folge</b> (und bei Pip und Tschaikowski der <b>ruhigeren Test-Folge</b>) um.</li>
+      <li>Stelle die Darstellung auf <b>groß</b>, um die Bewegung genau zu sehen, und auf <b>Spielgröße</b>, um zu sehen, ob man sie im Spiel überhaupt bemerkt.</li>
+      <li>Vergleiche die drei Arten: <b>ganze Figur</b>, <b>Oberkörper</b>, <b>Oberkörper mit Brust</b>.</li>
+    </ul>
+    <p id="empfehlung"></p>
+    <div class="zeile"><button class="knopf" type="button" id="empf">Empfehlung einstellen</button></div>
+  </details>
+  <div id="hinweis" hidden><b>Bewegung reduzieren ist am Gerät eingeschaltet.</b> Deshalb stehen alle Figuren still, wie im Spiel.
+    <div class="zeile"><button class="chip" id="trotzdem" type="button" aria-pressed="false">Für die Erprobung trotzdem zeigen</button></div></div>
+
+  <h2>Atmen</h2>
+  <div class="zeile" id="z-art" role="group" aria-label="Art des Atmens"><b>Art</b>
+    <button class="chip" type="button" data-art="ganz" aria-pressed="false">a Ganze Figur</button>
+    <button class="chip" type="button" data-art="rumpf" aria-pressed="false">b Oberkörper</button>
+    <button class="chip" type="button" data-art="brust" aria-pressed="false">c + Brust</button></div>
+  <div class="sl"><label for="st">Stärke</label><input id="st" type="range" min="0" max="2" step="0.1"><output id="st-o"></output>
+    <label for="da">Atemzug</label><input id="da" type="range" min="2" max="6" step="0.1"><output id="da-o"></output>
+    <label for="kopf">Kopf kippt</label><input id="kopf" type="range" min="0" max="0.6" step="0.05"><output id="kopf-o"></output></div>
+  <div class="zeile" id="z-ve" role="group" aria-label="Verlauf"><b>Verlauf</b>
+    <button class="chip" type="button" data-ve="gleich" aria-pressed="false">gleichmäßig</button>
+    <button class="chip" type="button" data-ve="ein" aria-pressed="false">ein schneller als aus</button></div>
+  <div class="zeile"><b>Versatz</b><button class="chip" type="button" id="vs" aria-pressed="false">Figuren atmen versetzt</button></div>
+
+  <h2>Lidschlag (alle 3 bis 7 s, 120 ms)</h2>
+  <div class="zeile" id="z-lid" role="group" aria-label="Lidschlag"><b>Weg</b>
+    <button class="chip" type="button" data-lid="aus" aria-pressed="false">aus</button>
+    <button class="chip" type="button" data-lid="i" aria-pressed="false">i Bild</button>
+    <button class="chip" type="button" data-lid="ii" aria-pressed="false">ii Strich</button></div>
+  <p class="klein" id="lidnote"></p>
+
+  <h2>Darstellung</h2>
+  <div class="zeile" id="z-mass" role="group" aria-label="Maßstab"><b>Maßstab</b>
+    <button class="chip" type="button" data-mass="1" aria-pressed="false">Spielgröße</button>
+    <button class="chip" type="button" data-mass="3" aria-pressed="false">groß (3fach)</button></div>
+  <div class="zeile" id="z-modus" role="group" aria-label="Alle Figuren"><b>Alle</b>
+    <button class="chip" type="button" data-modus="stand" aria-pressed="false">Standbild</button>
+    <button class="chip" type="button" data-modus="atmen" aria-pressed="false">Atmen</button>
+    <button class="chip" type="button" data-modus="ruhe" aria-pressed="false">bisherige Folge</button>
+    <button class="chip" type="button" data-modus="neu" aria-pressed="false">Test-Folge</button></div>
+  <table id="tab"><caption class="klein" style="text-align:left">Je Figur umschalten</caption><tbody></tbody></table>
+  <div class="zeile"><b>Szene</b><select id="szene" aria-label="Szene"></select></div>
+  <div class="zeile"><b>Weitere</b><select id="extra" aria-label="Weitere Figur"></select></div>
+  <div class="zeile"><button class="chip" type="button" id="pause" aria-pressed="false">Anhalten</button>
+    <button class="chip" type="button" id="namen" aria-pressed="false">Namen zeigen</button></div>
+
+  <h2>Trennhöhen (Anteil der Höhe von oben)</h2>
+  <div class="zeile"><b>Figur</b><select id="trfig" aria-label="Figur für die Trennhöhen"></select>
+    <button class="chip" type="button" id="linien" aria-pressed="false">Linien zeigen</button></div>
+  <div class="sl"><label for="hals">Hals</label><input id="hals" type="range" min="5" max="60" step="1"><output id="hals-o"></output>
+    <label for="hueft">Hüfte</label><input id="hueft" type="range" min="30" max="85" step="1"><output id="hueft-o"></output></div>
+
+  <h2>Gemessen</h2>
+  <pre id="messung" aria-live="off"></pre>
+
+  <h2>Gewählte Werte</h2>
+  <pre id="werte"></pre>
+  <div class="zeile"><button class="knopf haupt" type="button" id="kopieren">Werte als Text kopieren</button>
+    <button class="knopf" type="button" id="linkkop">Link kopieren</button></div>
+  <p class="klein" id="kopiert" role="status"></p>
+</aside>
+</div>
+<script src="rein.js"></script>
+<script src="daten.js"></script>
+<script src="atmen.js"></script>
+</body>
+</html>
