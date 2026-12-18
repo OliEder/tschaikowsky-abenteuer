@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Bildebenen mit Tiefe – Werkstatt</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;touch-action:manipulation}
+a{color:#7a2e1d}
+button,select,input{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,#schau:focus-visible,#buehne:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+#app{display:grid;height:100dvh;grid-template-columns:minmax(0,1fr) 22rem;grid-template-rows:minmax(0,1fr)}
+@media (max-aspect-ratio:1/1){#app{display:block;height:auto}#links{height:auto}#links #schau{flex:none}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){#app{grid-template-columns:minmax(0,1fr) 17rem}#leiste{padding:3px 4px 4px;gap:3px 4px}#leiste .chip{min-height:34px;padding:0 7px;font-size:.8rem}#leiste .gruppe+.gruppe{padding-left:4px}}
+#links{display:flex;flex-direction:column;min-height:0;background:#0b1230}
+#schau{flex:1;min-height:0;overflow:hidden;position:relative;display:flex}
+#buehne{margin:auto;position:relative;overflow:hidden;background:#222;user-select:none;-webkit-user-select:none;flex:none;aspect-ratio:16/10;touch-action:none;cursor:crosshair}
+#buehne .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#buehne .stueck,#buehne .patch{position:absolute;display:block;pointer-events:none}
+#buehne .patch.loch{background:repeating-conic-gradient(#ff3df2 0 25%,#2b1d3a 0 50%) 0 0/16px 16px;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+#buehne .patch img{display:block;width:100%;height:100%}
+#buehne .fig{position:absolute;pointer-events:none;transform:translate(-50%,-100%)}
+#buehne .fig .sp{position:absolute;inset:0;background-repeat:no-repeat}
+#buehne .fig .schatten{position:absolute;left:10%;right:10%;bottom:-2%;height:6%;border-radius:50%;background:radial-gradient(ellipse at center,#0007 0,#0000 70%)}
+#buehne svg.linien{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1000}
+#buehne svg.linien .fl{stroke:#ff2bd6;stroke-width:1.4;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
+#buehne svg.linien .fg{stroke:#18d6ff;stroke-width:1.4;vector-effect:non-scaling-stroke}
+#buehne svg.linien text{font-size:3px;paint-order:stroke;stroke:#000;stroke-width:.6px;fill:#fff}
+#buehne .ziel{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;pointer-events:none;z-index:999;opacity:.8;box-shadow:0 0 0 1px #000}
+#fuss{font-size:.78rem;color:#fff;background:#0b1230;padding:3px 8px;min-height:1.6em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#leiste{background:#0b1230;padding:4px 6px 6px;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+#leiste .gruppe{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+#leiste .gruppe+.gruppe{padding-left:6px;border-left:1px solid #fff3}
+#leiste .chip{min-height:36px;padding:0 9px;font-size:.88rem}
+#rechts{overflow:auto;padding:8px 10px 18px;min-height:0;font-size:.92rem}
+h1{font-size:1.15rem;margin:2px 0 6px}
+h2{font-size:.95rem;margin:12px 0 4px;color:#7a2e1d}
+.zeile{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
+.zeile>b{min-width:4.6rem}
+.chip,.knopf{min-height:40px;padding:0 11px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
+.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+.chip[hidden],[hidden]{display:none!important}
+.knopf.haupt{background:#2a6fdb;border-color:#2a6fdb;color:#fff;font-weight:800}
+.klein{font-size:.82rem}
+.sl{display:grid;grid-template-columns:6.4rem 1fr 3.2rem;gap:2px 6px;align-items:center}
+.sl input{min-width:0;min-height:32px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+details{margin:8px 0}summary{cursor:pointer;min-height:34px;display:flex;align-items:center;font-weight:700;color:#7a2e1d}
+select{min-height:36px;max-width:100%}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;border:1px solid #e0d2b4;padding:6px;margin:4px 0}
+.erkl p{margin:.35em 0}
+.erkl ul,.erkl ol{margin:.3em 0;padding-left:1.3em}
+.befund li{margin:.25em 0}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="links">
+  <div id="schau" role="group" aria-label="Bühne mit Kind, Pip und Stücken der Szene">
+    <div id="buehne" tabindex="0" aria-label="Bühne. Pfeiltasten oder WASD bewegen das Kind, ein Tipp auf den Boden schickt es dorthin."></div>
+  </div>
+  <div id="fuss" aria-live="off"></div>
+  <div id="leiste">
+    <div class="gruppe" role="group" aria-label="Szene">
+      <button class="chip" type="button" data-szene="probe" aria-pressed="false">Probebühne</button>
+      <button class="chip" type="button" data-szene="buch" aria-pressed="false">Buchhandlung</button></div>
+    <div class="gruppe" role="group" aria-label="Kind">
+      <button class="chip" type="button" data-kind="maedchen" aria-pressed="false">Mädchen</button>
+      <button class="chip" type="button" data-kind="junge" aria-pressed="false">Junge</button></div>
+    <div class="gruppe" role="group" aria-label="Sortierung nach Fußlinie">
+      <button class="chip" type="button" data-sort="an" aria-pressed="false">Tiefe an</button>
+      <button class="chip" type="button" data-sort="aus" aria-pressed="false">aus (heute)</button>
+      <button class="chip" type="button" id="linien" aria-pressed="false">Linien</button></div>
+    <div class="gruppe" id="hgruppe" role="group" aria-label="Buchhändler" hidden>
+      <button class="chip" type="button" data-weg="regal" aria-label="Buchhändler geht nach hinten zum Regal und zurück (Taste 1)">1 Regal</button>
+      <button class="chip" type="button" data-weg="fenster" aria-label="Buchhändler kommt hinter dem Tresen hervor und geht zum Schaufenster (Taste 2)">2 Fenster</button>
+      <button class="chip" type="button" data-weg="platz" aria-label="Buchhändler geht zurück an seinen Platz (Taste 3)">3 Platz</button></div>
+  </div>
+</div>
+<aside id="rechts">
+  <h1>Bildebenen mit Tiefe</h1>
+  <p class="klein"><a href="../">zurück zur Werkstatt</a></p>
+  <details open class="erkl"><summary>Was hier auszuprobieren ist</summary>
+    <p>Bisher liegen alle Figuren über dem Szenenbild. Hier ist jedes herausgelöste Stück (Lampen, Tresen, Klavier) eine eigene Ebene mit einer <b>Fußlinie</b> (y, wo es auf dem Boden steht). Wer mit den Füßen weiter oben steht, steht dahinter; wer weiter unten steht, steht davor.</p>
+    <ol>
+      <li><b>Probebühne:</b> Geh mit den Pfeiltasten oder durch Tippen auf den Boden vor und hinter Klavier und Kiste. Geh nach ganz unten: Kind und Pip stehen vor oder hinter den Fußlampen (Linie 95)?</li>
+      <li><b>Buchhandlung:</b> Der Buchhändler steht als ganze Figur hinter dem Tresen. Drücke 1 bis 3 (oder die Knöpfe): Er geht zum Regal, kommt hervor und geht zum Fenster, geht zurück. Geh selbst hinter den Tresen (nach oben) und davor.</li>
+      <li>Schalte <b>Tiefe aus</b>: so ist es heute (Figuren immer vorn; der Buchhändler wird bei y 71 abgeschnitten).</li>
+      <li>Schalte <b>Linien</b> ein und verschiebe die Fußlinien mit den Reglern. Blende ein Stück aus und sieh nach, <b>was dahinter im Bild fehlt</b>.</li>
+    </ol>
+    <p class="klein">Laufbilder von Kind und Pip sind die des Spiels. Der Buchhändler hat nur ein Standbild: Er gleitet.</p>
+  </details>
+
+  <h2>Fußlinien (y, 0 oben, 100 unten)</h2>
+  <div class="sl" id="regler"></div>
+  <div class="zeile"><b>Linien</b><button class="chip" type="button" id="linien2" aria-pressed="false">Linien zeigen</button></div>
+
+  <h2>Stück ausblenden</h2>
+  <div class="zeile" id="ausblenden" role="group" aria-label="Stücke ausblenden"></div>
+  <div class="zeile" role="group" aria-label="Was dahinter zu sehen ist"><b>Dahinter</b>
+    <button class="chip" type="button" data-hinter="loch" aria-pressed="false">Loch</button>
+    <button class="chip" type="button" data-hinter="fuell" aria-pressed="false">grob aufgefüllt</button>
+    <button class="chip" type="button" data-hinter="ganz" aria-pressed="false">nichts (Bild bleibt)</button></div>
+
+  <h2>Was hakt (diese Szene)</h2>
+  <ul class="befund" id="befund"></ul>
+
+  <h2>Gewählte Werte</h2>
+  <pre id="werte"></pre>
+  <div class="zeile"><button class="knopf haupt" type="button" id="kopieren">Werte als Text kopieren</button>
+    <button class="knopf" type="button" id="linkkop">Link kopieren</button></div>
+  <p class="klein" id="kopiert" role="status"></p>
+</aside>
+</div>
+<script src="rein.js"></script>
+<script src="stuecke-daten.js"></script>
+<script src="daten.js"></script>
+<script src="ebenen.js"></script>
+</body>
+</html>

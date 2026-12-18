@@ -36,7 +36,22 @@ Abgekoppelte Prozesse (`nohup … &`) überleben in dieser Umgebung nicht; lange
 
 **Hinweis zum nächsten Merge von `strang/kern`:** In 0.19.1-alpha hat die Integration in `raeume.js` die Plätze von Warja, Kolja und Sonja im Ballettsaal von Hand auf die Werte von kern gesetzt (72/92, 88/80, 104/92), weil am Telefon die Bank mit den Ballettschuhen verdeckt war. Bei einem Konflikt an diesen Zeilen gilt die Fassung von kern.
 
-## Stand am 18.12.2026, Nachmittag (maßgeblich; vor einem Neustart der Sitzung geschrieben)
+## Plan des Auftraggebers, Stand 18.12.2026 abends (maßgeblich)
+
+Der Auftraggeber hat den Schwerpunkt neu gesetzt: weniger Feinschliff, erst das Wichtige. Reihenfolge und Inhalt nach seinen Worten:
+
+1. **Jetzt: Notenspiel fertig einbauen.** Einstimmen und Kennenlernen aus der Takt-Werkstatt ins Spiel (Zahl der Drücke beim Einstimmen: mindestens sechs, Empfehlung aus der Messung); die neue Drehorgel „Kurbeln im Takt“ (vier Knöpfe, Musik folgt dem Kurbeln und leiert; in Arbeit in `.worktrees/ansicht-notenspiel`, erst Werkstatt, Einbau nach seiner Freigabe); das a der Oboe über die Klangwerkstatt (Ort von `klang/spiel.py` fehlt noch).
+2. **Spielesammlung** (`werkstatt/spiele/`, in Arbeit in `.worktrees/werkstatt`): jede Aufgabe und jedes Rätsel des Spiels direkt startbar, damit er nichts erst erspielen muss. Anlass: Das Reparieren der Celesta hat er noch nie gesehen.
+3. **Notenblatt-Puzzle neu aufsetzen,** mehr wie ein echtes Puzzle (Regel 14: Werkstatt zuerst; vorher kurze Klärung, was „echtes Puzzle“ heißt: Teile mit Kanten zum Einrasten?).
+4. **Dialoge:** Reihenfolgen und Verfügbarkeiten stellenweise anpassen (Strang kern; er nennt die Stellen).
+5. **Sprecherbilder neben den Texten,** vielleicht mit Lippenbewegung; vor allem: Spricht der Spieler, erscheint der Spieler neben dem Text, nicht der Angesprochene (heute falsch).
+6. **Stimmen** für die Figuren auswählen (Stimmproben auf `docs/darsteller.html`; Kandidaten für Buchhändler und Drehorgelspieler fehlen), dann Vertonung (ab 23.12., Kosten vorher nennen).
+7. **Finaler Kampf mit dem Mäusekönig; Notenspiel-Duelle.**
+8. **Später, nach der Vertonung:** Startseite und Oberfläche (braucht eine eigene Runde zum Ideensammeln mit ihm). Danach Lexikon, Bonusspiele, Klanglabor, Offline-Paket nach Akten, Website nur aus Spieldateien, Hinweise fürs iPhone.
+
+**Ruht bis auf Abruf:** Zopf (seine letzte Rückmeldung: die Ein-Zopf-Rückenansicht ist der falsche, breite Zopf; mein Vorschlag „zurück zu zwei Zöpfen“ ist unbeantwortet; vor der nächsten Veröffentlichung die ursprüngliche Rückenansicht samt Bildfolgen aus der Geschichte zurückholen, Commit b37593a, falls er nichts anderes sagt), Tasche und Haarfarbe von links, große Figuren, zweites Video, Bildebenen (Probe fertig unter `werkstatt/ebenen/`, 12 Stücke für Probebühne und Buchhandlung liegen vor; Einbau zuerst nur dieser zwei Räume vorgeschlagen), Atmen im Code (Werte entschieden, Einbau steht aus).
+
+## Stand am 18.12.2026, Nachmittag (überholt, zum Nachlesen)
 
 **Veröffentlicht:** v0.26.0-alpha (`main` = 9abefe5). `integration/prototyp` ist weiter (nur Medien, Übersichten, Entscheidungen; grün getestet mit `npm test`, das ganze Tor steht für die nächste Version noch aus).
 
