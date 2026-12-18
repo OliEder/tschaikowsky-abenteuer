@@ -10,7 +10,7 @@ RAEUME.buero={titel:'Theaterbüro',bild:'img/szenen/buero.jpg',fertig:false,weit
       lines:['E|Ein Wandkalender. Oben steht das Jahr: 1892.','P|Das merken wir uns!']}],
     sonst:[['E|Die Tage sind mit Bleistift durchgestrichen.'],['E|Ein ganz normaler Wandkalender.']]},
    {id:'bild',art:'ansehen',x:55,y:22,cap:'Gemälde',
-    reaktionen:[{id:'zar',wissen:'zar',lines:['E|Ein Gemälde: ein ernster Mann in Uniform, mit Bart und vielen Orden.','P|Das ist der Zar! Bis 1917 regierte in Russland ein Zar.']}],
+    reaktionen:[{id:'zar',wissen:'zar',lines:['E|Ein Gemälde: ein ernster Mann in Uniform, mit Bart und vielen Orden.','P|Das ist der Zar! Er herrscht über ganz Russland.']}],
     sonst:[['E|Der Zar schaut streng.'],['E|Die Orden auf seiner Uniform glänzen im Lampenlicht.']]},
    {id:'schublade',art:'raetsel',x:72,y:61,cap:'Schublade',gibt:'schluessel',klaert:['jahr1892'],
     raetsel:{code:'Das Zahlenschloss hat vier Stellen. Welche Zahl öffnet es?',ans:'1892',why:'P|Schau dir die Dinge im Raum genau an.'},

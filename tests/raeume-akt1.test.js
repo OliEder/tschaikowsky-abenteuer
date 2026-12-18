@@ -453,7 +453,7 @@ test('Am Pult für Blatt 2: der Marsch, Vergleiche mit Walzer und Zuckerfee, Ler
   const p=ort('arbeitszimmer','notenpult2');
   assert.equal(p.raetsel.benennen,'marsch');assert.deepEqual(Object.keys(p.raetsel.vergleich).sort(),['walzer','zuckerfee']);
   assert.deepEqual([p.blatt,p.flagge,p.mit,p.nimmt],['b2','blatt2_benannt','notenblatt2',true]);assert.deepEqual(p.braucht,['tsch_blatt2']);
-  assert.match(p.nach.join(' '),/eins, zwei, eins, zwei/);assert.match(p.nach.join(' '),/Weihnachtsfeier/);
+  assert.match(p.nach.join(' '),/eins, zwei, drei, vier/);assert.match(p.nach.join(' '),/Weihnachtsfeier/);
   const z=nachBlatt1({blatt2_suche:true,blatt2_ganz:true,'kennt:marsch':true});z.tasche=['karte','notenblatt2'];
   assert.deepEqual(WELT.ausloesen(z,RAEUME,'notenpult2'),{art:'gespraech',ort:'tsch',knoten:'gefunden2',von:'notenpult2'});
   WELT.waehle(z,RAEUME,'tsch','gefunden2',0);assert.equal(z.flaggen.tsch_blatt2,true);

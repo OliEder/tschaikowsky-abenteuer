@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 5fef5f6 vom 2026-12-18
+Stand der Daten: Commit edc9586 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -111,7 +111,7 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
 - _Geführte Szene: kein „Gespräch beenden“, jede Antwort führt weiter, bis die Szene endet. Wer neu lädt oder zurückgeht, beginnt sie beim nächsten Betreten neu (nach dem Stadtplan bei „Stolpern über Pip“)._
 - **Das Gespräch beginnt** – Wenn das Kind den Stadtplan hat: „Stolpern über Pip“. Sonst: „Das Foyer, kurz vor Weihnachten“.
 - <a id="kn-foyer-tsch_anfang-anfang"></a>**Abschnitt „Das Foyer, kurz vor Weihnachten“** `anfang`
-  - `FOY-tsch_anfang-01` **Erzählerin:** Sankt Petersburg, kurz vor Weihnachten. Im Foyer des Mariinski-Theaters ist es warm und hell.
+  - `FOY-tsch_anfang-01` **Erzählerin:** Sankt Petersburg, im Dezember. Im Foyer des Mariinski-Theaters ist es warm und hell.
   - `FOY-tsch_anfang-02` **Erzählerin:** Du tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ geprobt.
   - Das Kind: **„Wer kommt denn da so eilig?“**
     - <a id="kn-foyer-tsch_anfang-tsch"></a>**Abschnitt „Tschaikowski stellt sich vor“** `tsch`
@@ -869,7 +869,7 @@ _Oben in der Mitte im Bild · Kennung `buero.bild`_
 
 - **Beim ersten Antippen**:
   - `BUE-bild-01` **Erzählerin:** Ein Gemälde: ein ernster Mann in Uniform, mit Bart und vielen Orden.
-  - `BUE-bild-02` **Pip:** Das ist der Zar! Bis 1917 regierte in Russland ein Zar.
+  - `BUE-bild-02` **Pip:** Das ist der Zar! Er herrscht über ganz Russland.
   - → Notizbuch: „Der Zar“ wird eingetragen ([Zusatzwissen](#nb-zar)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
   - `BUE-bild-03` **Erzählerin:** Der Zar schaut streng.
@@ -1067,7 +1067,7 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
     - `ARB-tsch-51` **Tschaikowski:** Mein zweites Blatt auf dem Pult … klingt es nicht nach Schritten? _(Rat 1)_
     - `ARB-tsch-52` **Tschaikowski:** Diese Melodie hast du schon gehört, da bin ich sicher. Sag mir am Pult, wie sie heißt! _(Rat 2)_
   - _Wenn Tschaikowski das ganze zweite Blatt gesehen hat, das Stück auf dem zweiten Blatt noch nicht benannt ist und das Kind den Namen „Marsch“ noch nicht kennt:_
-    - `ARB-tsch-53` **Tschaikowski:** Eins, zwei, eins, zwei … Wo habe ich diese Melodie nur gehört? Irgendwo draußen. _(Rat 1)_
+    - `ARB-tsch-53` **Tschaikowski:** Eins, zwei, drei, vier … Wo habe ich diese Melodie nur gehört? Irgendwo draußen. _(Rat 1)_
     - `ARB-tsch-54` **Tschaikowski:** Jetzt weiß ich es wieder: Auf dem Weihnachtsmarkt dreht jemand eine Kurbel! _(Rat 2)_
   - _Wenn das Kind das zweite Notenblatt zusammengesetzt hat und Tschaikowski das ganze zweite Blatt noch nicht gesehen hat:_
     - `ARB-tsch-55` **Tschaikowski:** Du schaust schon wieder so geheimnisvoll drein. Hast du etwas für mich? _(Rat 1)_
@@ -1306,7 +1306,7 @@ _Rechts im Bild · Kennung `arbeitszimmer.klavier`_
   - `ARB-klavier-05` **Tschaikowski:** Am Klavier spiele ich dir gern vor. Leg dein Notenblatt auf das Pult daneben!
 - **Selbst spielen:** Danach bietet das Spiel an, auf dem Instrument „Klavier“ selbst zu spielen: jede Melodie, die das Kind gehört und benannt hat. Hat es eine gespielt, sagt Tschaikowski dazu:
   - Das Kind: **„Marsch“** _(selbst gespielt)_
-    - `ARB-klavier-06` **Tschaikowski:** Bravo! Eins, zwei, eins, zwei: Bei dir marschiert die Musik richtig los.
+    - `ARB-klavier-06` **Tschaikowski:** Bravo! Eins, zwei, drei, vier: Bei dir marschiert die Musik richtig los.
   - Das Kind: **„Blumenwalzer“** _(selbst gespielt)_
     - `ARB-klavier-07` **Tschaikowski:** Wunderbar! Eins, zwei, drei, eins, zwei, drei: Da möchte man sich gleich im Kreis drehen.
   - Das Kind: **„Tanz der Zuckerfee“** _(selbst gespielt)_
@@ -1347,7 +1347,7 @@ _Wenn das Kind das erste Notenblatt zusammengesetzt hat und Tschaikowski das gan
     - `ARB-notenpult-06` **Tschaikowski:** Das Blatt bleibt hier auf dem Pult. Das erste von acht! Komm, ich muss dir noch etwas sagen. _(richtig)_
     - → Notizbuch: „Das erste Notenblatt“ wird eingetragen. Notenblatt 1 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des ersten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Marsch“** _(falsch; Tschaikowski spielt zum Vergleich „Marsch“)_
-    - `ARB-notenpult-07` **Tschaikowski:** So klingt der Marsch. Zähl mit: eins, zwei, eins, zwei. Und jetzt hör noch einmal mein Blatt! _(falsch)_
+    - `ARB-notenpult-07` **Tschaikowski:** So klingt der Marsch. Zähl mit: eins, zwei, drei, vier. Und jetzt hör noch einmal mein Blatt! _(falsch)_
   - Das Kind: **„Tanz der Zuckerfee“** _(falsch; Tschaikowski spielt zum Vergleich „Tanz der Zuckerfee“)_
     - `ARB-notenpult-08` **Tschaikowski:** So klingt der Tanz der Zuckerfee, wie kleine Glöckchen. Hörst du den Unterschied zu meinem Blatt? _(falsch)_
   - Das Kind: **„Ouvertüre“ oder „Trepak“ oder „Chinesischer Tanz“ oder „Arabischer Tanz“ oder „Spanischer Tanz“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
@@ -1383,7 +1383,7 @@ _Wenn das Kind das zweite Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult2-04` **Tschaikowski:** Kennst du diese Melodie aus der Stadt? Wie heißt das Stück?
   - _Zur Wahl stehen jeder Melodienname, den das Kind schon kennt (von den Hören-Orten), dazu „Bitte noch einmal vorspielen.“ und „Ich weiß es noch nicht.“; vorspielen lassen geht jederzeit wieder._
   - Das Kind: **„Marsch“** _(richtig)_
-    - `ARB-notenpult2-05` **Tschaikowski:** Richtig, der Marsch! Hör nur: eins, zwei, eins, zwei, wie Schritte. _(richtig)_
+    - `ARB-notenpult2-05` **Tschaikowski:** Richtig, der Marsch! Hör nur: eins, zwei, drei, vier, wie Schritte. _(richtig)_
     - `ARB-notenpult2-06` **Tschaikowski:** Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. Das zweite Blatt liegt auf dem Pult! _(richtig)_
     - → Notizbuch: „Das zweite Notenblatt“ wird eingetragen. Notenblatt 2 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des zweiten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Blumenwalzer“** _(falsch; Tschaikowski spielt zum Vergleich „Blumenwalzer“)_
@@ -1427,7 +1427,7 @@ _Wenn das Kind das dritte Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult3-06` **Tschaikowski:** Hörst du, wie hell sie klingt? Die tiefen Streicher haben Pause. Das dritte Blatt liegt auf dem Pult! _(richtig)_
     - → Notizbuch: „Das dritte Notenblatt“ wird eingetragen. Notenblatt 3 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des dritten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Marsch“** _(falsch; Tschaikowski spielt zum Vergleich „Marsch“)_
-    - `ARB-notenpult3-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt wirbelt viel leichter, hör noch einmal! _(falsch)_
+    - `ARB-notenpult3-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, drei, vier, wie Schritte. Mein Blatt wirbelt viel leichter, hör noch einmal! _(falsch)_
   - Das Kind: **„Blumenwalzer“** _(falsch; Tschaikowski spielt zum Vergleich „Blumenwalzer“)_
     - `ARB-notenpult3-08` **Tschaikowski:** So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt hüpft im Zweiertakt. Hör noch einmal! _(falsch)_
   - Das Kind: **„Tanz der Zuckerfee“ oder „Trepak“ oder „Chinesischer Tanz“ oder „Arabischer Tanz“ oder „Spanischer Tanz“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
@@ -1593,7 +1593,7 @@ _Wenn das Kind das siebte Notenblatt zusammengesetzt hat und Tschaikowski das ga
     - `ARB-notenpult7-06` **Tschaikowski:** In vielen Aufführungen tanzen dazu Zuckerstangen. Das siebte Blatt liegt auf dem Pult! _(richtig)_
     - → Notizbuch: „Auf dem siebten Notenblatt steht …“ wird eingetragen. Notenblatt 7 ist gerettet (das Ziel des Ausschnitts). Merkzeichen: Am Notenpult ist das Stück des siebten Blatts richtig benannt: Das Rätsel ist gelöst, das Blatt liegt auf dem Pult.
   - Das Kind: **„Marsch“** _(falsch; Tschaikowski spielt zum Vergleich „Marsch“)_
-    - `ARB-notenpult7-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt ist viel wilder und schneller. Hör noch einmal! _(falsch)_
+    - `ARB-notenpult7-07` **Tschaikowski:** So klingt der Marsch: eins, zwei, drei, vier, wie Schritte. Mein Blatt ist viel wilder und schneller. Hör noch einmal! _(falsch)_
   - Das Kind: **„Chinesischer Tanz“** _(falsch; Tschaikowski spielt zum Vergleich „Chinesischer Tanz“)_
     - `ARB-notenpult7-08` **Tschaikowski:** So klingt der Chinesische Tanz: hoch und hüpfend. Mein Blatt stampft. Hör noch einmal! _(falsch)_
   - Das Kind: **„Blumenwalzer“ oder „Tanz der Zuckerfee“ oder „Ouvertüre“ oder „Arabischer Tanz“ oder „Spanischer Tanz“ oder „Schneeflockenwalzer“ oder „Tanz der Rohrflöten“** _(falsch)_
@@ -5400,7 +5400,7 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | <a id="nb-handlung2"></a>**Die Geschichte, zweiter Teil** | Grundwissen | Die zweite Hälfte der Geschichte: Nach dem Schneewald kommen Clara und der Prinz ins Reich der Süßigkeiten. Die Fee empfängt sie in ihrem Schloss, es gibt ein Fest mit Tänzen aus aller Welt, und zum Schluss tanzen die Blumen einen Walzer. Am Ende ist Clara wieder zu Hause; jede Aufführung zeigt das ein wenig anders. | [Bühnenbauer (Werkstatt des Bühnenbauers)](#ort-buehnenbau-buehnenbauer) |
 | <a id="nb-suessigkeiten"></a>**Das Reich der Süßigkeiten** | Grundwissen | Im Reich der Süßigkeiten tanzen Schokolade (spanischer Tanz), Kaffee (arabischer Tanz) und Tee (chinesischer Tanz). Beim Tanz der Rohrflöten tanzt in vielen Aufführungen Marzipan. | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) |
 | <a id="nb-blatt3"></a>**Das dritte Notenblatt** | Grundwissen | Auf dem dritten Notenblatt steht die Ouvertüre, das Stück ganz am Anfang, bevor der Vorhang aufgeht. Sie klingt hell und leicht, weil die tiefen Streicher Pause haben. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult3) |
-| <a id="nb-blatt2"></a>**Das zweite Notenblatt** | Grundwissen | Auf dem zweiten Notenblatt steht der Marsch. Man zählt ihn: eins, zwei, eins, zwei, wie Schritte. Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2) |
+| <a id="nb-blatt2"></a>**Das zweite Notenblatt** | Grundwissen | Auf dem zweiten Notenblatt steht der Marsch. Man zählt ihn: eins, zwei, drei, vier, wie Schritte. Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult2) |
 | <a id="nb-blatt1"></a>**Das erste Notenblatt** | Grundwissen | Auf dem ersten Notenblatt steht der Blumenwalzer. Einen Walzer zählt man so: eins, zwei, drei, eins, zwei, drei. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult) |
 | <a id="nb-zar"></a>**Der Zar** | Zusatzwissen | Bis 1917 wurde Russland von einem Zaren regiert. | [Gemälde (Theaterbüro)](#ort-buero-bild) |
 | <a id="nb-erzgebirge"></a>**Nussknacker aus dem Erzgebirge** | Zusatzwissen | Geschnitzte Nussknacker aus dem Erzgebirge sind weltberühmt. | [Schaufenster (Vor dem Buchladen)](#ort-buchladen_aussen-schaufenster) |
@@ -6642,6 +6642,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 5fef5f6 vom 2026-12-18
+Stand der Daten: Commit edc9586 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

@@ -35,7 +35,7 @@ RAEUME.arbeitszimmer={titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbei
      {id:'b3_zusammen',hat:['blatt3_a','blatt3_b','blatt3_c'],nicht:['blatt3_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
      {id:'b3_suchen',wenn:['auftrag2'],nicht:['blatt3_ganz'],hinweise:['T|Der Dirigent wartet auf das nächste Blatt? Dann sprich mit allen, die heute für die Probe arbeiten.','T|Im Orchestergraben, im Süßwarenladen und in der Werkstatt wird für die Probe gearbeitet. Überall dort kannst du helfen.']},
      {id:'b2_nennen',wenn:['tsch_blatt2','kennt:marsch'],nicht:['blatt2_benannt'],hinweise:['T|Mein zweites Blatt auf dem Pult … klingt es nicht nach Schritten?','T|Diese Melodie hast du schon gehört, da bin ich sicher. Sag mir am Pult, wie sie heißt!']},
-     {id:'b2_hoeren',wenn:['tsch_blatt2'],nicht:['blatt2_benannt','kennt:marsch'],hinweise:['T|Eins, zwei, eins, zwei … Wo habe ich diese Melodie nur gehört? Irgendwo draußen.','T|Jetzt weiß ich es wieder: Auf dem Weihnachtsmarkt dreht jemand eine Kurbel!']},
+     {id:'b2_hoeren',wenn:['tsch_blatt2'],nicht:['blatt2_benannt','kennt:marsch'],hinweise:['T|Eins, zwei, drei, vier … Wo habe ich diese Melodie nur gehört? Irgendwo draußen.','T|Jetzt weiß ich es wieder: Auf dem Weihnachtsmarkt dreht jemand eine Kurbel!']},
      {id:'b2_zeigen',wenn:['blatt2_ganz'],nicht:['tsch_blatt2'],hinweise:['T|Du schaust schon wieder so geheimnisvoll drein. Hast du etwas für mich?','T|Noch ein ganzes Notenblatt? Dann leg es doch aufs Notenpult. Oder zeig es mir!']},
      {id:'b2_zusammen',hat:['blatt2_a','blatt2_b','blatt2_c'],nicht:['blatt2_ganz'],hinweise:['T|Drei Stücke Papier … Ob sie zusammenpassen?','T|Das Stück mit dem Schlüssel steht am Anfang, das mit dem Doppelstrich am Ende.']},
      {id:'b2_suchen',wenn:['blatt2_suche'],nicht:['blatt2_ganz'],hinweise:['T|Das nächste Blatt … es gehört zum Anfang der Geschichte. Wer sie kennt, findet es vielleicht.','T|Frag im Buchladen nach der Geschichte, schau in mein Fotoalbum, und lies das Plakat vor dem Theater!']},
@@ -127,7 +127,7 @@ RAEUME.arbeitszimmer={titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbei
    /* Klavier: erst die Reaktion (Verweis aufs Pult oder noch einmal vorspielen), dann bietet die Ansicht Selbst spielen an (spielbar, WELT.spielen);
       Tschaikowskis Satz danach nennt nie das Blatt, auch nicht, solange die Frage am Pult offen ist. */
    {id:'klavier',art:'ansehen',x:136,y:66,cap:'Klavier',spielbar:'klavier',spielsaetze:{
-     marsch:['T|Bravo! Eins, zwei, eins, zwei: Bei dir marschiert die Musik richtig los.'],
+     marsch:['T|Bravo! Eins, zwei, drei, vier: Bei dir marschiert die Musik richtig los.'],
      walzer:['T|Wunderbar! Eins, zwei, drei, eins, zwei, drei: Da möchte man sich gleich im Kreis drehen.'],
      zuckerfee:['T|Wie zart das klingt! Ganz leise und geheimnisvoll, wie ein Glitzern in der Nacht.'],
      ouverture:['T|Schnell und leicht, ganz ohne tiefe Töne. So wirbelt der Schnee!'],
@@ -151,7 +151,7 @@ RAEUME.arbeitszimmer={titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbei
      frage:['T|Hast du diese Melodie in der Stadt schon gehört? Weißt du, wie das Stück heißt?'],
      nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
      spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich um. Irgendwo in der Stadt spielt jemand genau diese Melodie.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
-     vergleich:{marsch:['T|So klingt der Marsch. Zähl mit: eins, zwei, eins, zwei. Und jetzt hör noch einmal mein Blatt!'],
+     vergleich:{marsch:['T|So klingt der Marsch. Zähl mit: eins, zwei, drei, vier. Und jetzt hör noch einmal mein Blatt!'],
       zuckerfee:['T|So klingt der Tanz der Zuckerfee, wie kleine Glöckchen. Hörst du den Unterschied zu meinem Blatt?']},
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
     nach:['T|Richtig, der Blumenwalzer! Hör nur: eins, zwei, drei, eins, zwei, drei. So zählt man den Walzer.','T|Das Blatt bleibt hier auf dem Pult. Das erste von acht! Komm, ich muss dir noch etwas sagen.'],
@@ -169,7 +169,7 @@ RAEUME.arbeitszimmer={titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbei
      vergleich:{walzer:['T|So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt geht anders, hör noch einmal!'],
       zuckerfee:['T|So klingt der Tanz der Zuckerfee, wie kleine Glöckchen. Hörst du den Unterschied zu meinem Blatt?']},
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
-    nach:['T|Richtig, der Marsch! Hör nur: eins, zwei, eins, zwei, wie Schritte.','T|Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. Das zweite Blatt liegt auf dem Pult!'],
+    nach:['T|Richtig, der Marsch! Hör nur: eins, zwei, drei, vier, wie Schritte.','T|Auf der Weihnachtsfeier im Ballett marschieren die Kinder dazu. Das zweite Blatt liegt auf dem Pult!'],
     hinweise:['P|Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen.','P|Wer hat dir unterwegs eine Melodie vorgespielt und ihren Namen gesagt?','P|Auf dem Weihnachtsmarkt dreht sich eine Kurbel. Hör noch einmal hin!']},
    /* Notenpult für Blatt 3: dieselbe Stelle, sichtbar nach Blatt 2 (die Blätter darauf meldet WELT.notenblaetter). Lösung: die Ouvertüre (Name vom Dirigenten). */
    {id:'notenpult3',art:'raetsel',x:104,y:49,cap:'Notenpult',zeige:{wenn:['blatt1_benannt','blatt2_benannt'],nicht:['blatt3_benannt']},braucht:['tsch_blatt3'],mit:'notenblatt3',nimmt:true,blatt:'b3',flagge:'blatt3_benannt',
@@ -181,7 +181,7 @@ RAEUME.arbeitszimmer={titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbei
      frage:['T|Diese Musik hast du bestimmt schon gehört. Wie heißt das Stück?'],
      nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
      spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich um, wo geprobt wird. Dort spielt man genau diese Musik.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
-     vergleich:{marsch:['T|So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt wirbelt viel leichter, hör noch einmal!'],
+     vergleich:{marsch:['T|So klingt der Marsch: eins, zwei, drei, vier, wie Schritte. Mein Blatt wirbelt viel leichter, hör noch einmal!'],
       walzer:['T|So klingt der Blumenwalzer: eins, zwei, drei. Mein Blatt hüpft im Zweiertakt. Hör noch einmal!']},
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
     nach:['T|Richtig, die Ouvertüre! Sie ist das Stück ganz am Anfang, bevor der Vorhang aufgeht.','T|Hörst du, wie hell sie klingt? Die tiefen Streicher haben Pause. Das dritte Blatt liegt auf dem Pult!'],
@@ -240,7 +240,7 @@ RAEUME.arbeitszimmer={titel:'Tschaikowskis Arbeitszimmer',bild:'img/szenen/arbei
      frage:['T|Diese Melodie ist schnell und stampfend. Wie heißt das Stück?'],
      nochmal:{text:'Bitte noch einmal vorspielen.',lines:['T|Gern! Hör noch einmal genau hin.']},
      spaeter:{text:'Ich weiß es noch nicht.',lines:['T|Dann hör dich noch einmal um, wo man eine Kurbel dreht und wo geübt wird.','T|Das Blatt bleibt so lange hier auf dem Pult.']},
-     vergleich:{marsch:['T|So klingt der Marsch: eins, zwei, wie Schritte. Mein Blatt ist viel wilder und schneller. Hör noch einmal!'],
+     vergleich:{marsch:['T|So klingt der Marsch: eins, zwei, drei, vier, wie Schritte. Mein Blatt ist viel wilder und schneller. Hör noch einmal!'],
       chinesisch:['T|So klingt der Chinesische Tanz: hoch und hüpfend. Mein Blatt stampft. Hör noch einmal!']},
      falsch:['T|Hm, das klingt anders. Hör noch einmal genau hin!']},
     nach:['T|Richtig, der Trepak! Ein russischer Tanz, schnell, laut und stampfend, und am Schluss wird er immer schneller.','T|In vielen Aufführungen tanzen dazu Zuckerstangen. Das siebte Blatt liegt auf dem Pult!'],
