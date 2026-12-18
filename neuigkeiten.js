@@ -2,6 +2,15 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.25.0-alpha',datum:'18.12.2026',
+  neu:['Im Notizbuch kannst du jetzt mit jedem Instrument mitspielen, auch mit Querflöte, Harfe, Glockenspiel und Kontrabass. Bei ihnen drückst du zum Einsatz und hältst den Ton so lange, wie der Balken reicht.',
+   'Die Querflöte hat vier Stufen. Ab Stufe 2 hat jeder Ton einen eigenen Knopf mit seinem Namen, und du drückst den richtigen. Erst stehen die Namen über den Noten, später liest du die Töne selbst von den Notenlinien.',
+   'Nach einer guten Runde bietet dir das Spiel die nächste Stufe an.'],
+  besser:['Am Klavier bei Tschaikowski, an der Celesta und am Kontrabass spielst du jetzt ebenfalls im Notenspiel.',
+   'Das Lob im Notenspiel steht über dem Zielkreis und verdeckt ihn nicht mehr.'],
+  bekannt:['In den Stufen mit Tönen spielst du bei den meisten Stücken ohne Begleitung der Aufnahme. Bei langen Stücken ist es ein Ausschnitt mit höchstens fünf Tönen.',
+   'Das Mädchen gleitet noch, statt zu laufen. Seine Laufbilder kommen noch.',
+   'Akt 2 bis 4 sind Vorabversionen (alpha) und noch nicht vertont. Akt 4 hat noch kein Mensch geprüft.']},
  {version:'0.24.0-alpha',datum:'18.12.2026',
   neu:['Für Erwachsene: Unter „Info“ lässt sich der Spielstand mitnehmen, zum Beispiel vom Browser in die App auf dem Home-Bildschirm oder auf ein anderes Gerät. Dort entsteht ein Code zum Kopieren, den man am Ziel wieder einfügt.',
    'Ein übernommener Spielstand ist als übernommen gekennzeichnet, mit Datum.'],
