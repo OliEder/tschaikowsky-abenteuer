@@ -228,7 +228,7 @@ test('ZIEL von Akt 2 braucht alle vier Blätter, ZIEL_AKT1 die ersten zwei',()=>
 /* ---- K29 B1: Freigabe-Schnitt nach Akt 1 ---- */
 test('Solange Akt 2 nicht freigegeben ist (die Rundbogentür führt nicht hinein), ist kein Ort eines Raums von Akt 2 auslösbar',()=>{
   const R=kopie(RAEUME);R.foyer.orte.find(o=>o.id==='zuschauerraum').braucht=['akt2_freigegeben']; // die Ansicht tritt nicht ein
-  const r=PRUEFUNG.loesbar(R,KOMBI,START,ZIEL_AKT1,{karte:KARTE,max:50000});
+  const r=PRUEFUNG.loesbar(R,KOMBI,START,ZIEL_AKT1,{karte:KARTE,max:300000});
   assert.equal(r.loesbar,true,'Akt 1 bleibt lösbar');
   const akt2=AKT2.flatMap(rid=>RAEUME[rid].orte.map(o=>rid+'.'+o.id));
   assert.deepEqual(akt2.filter(k=>!r.nie.includes(k)),[],'auslösbar, obwohl Akt 2 nicht freigegeben ist');

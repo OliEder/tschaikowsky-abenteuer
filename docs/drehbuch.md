@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 4010b0a vom 2026-12-18
+Stand der Daten: Commit 80e28d2 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -69,7 +69,7 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 | `P` | Pip | 509 |
 | `K` | Mäusekönig | 36 |
 | `B` | Buchhändler | 22 |
-| `D` | Drehorgelspieler | 44 |
+| `D` | Drehorgelspieler | 55 |
 | `G` | Dirigent | 58 |
 | `H` | Händlerin | 18 |
 | `Z` | Bühnenbauer | 30 |
@@ -554,8 +554,8 @@ _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
 
 _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `markt.spieler`_
 
-- **Das Gespräch beginnt** – Wenn das Kind den Namen „Marsch“ kennt und das Instrument „Querflöte“ noch nicht gesammelt ist: „Bitte orgel“. Wenn das Instrument „Querflöte“ noch nicht gesammelt ist: „Bitte“. Wenn Akt 4 abgeschlossen ist: „Wieder5“. Wenn Akt 3 abgeschlossen ist: „Wieder4“. Wenn Akt 2 abgeschlossen ist: „Wieder3“. Wenn das Kind das erste Notenblatt zusammengesetzt hat: „Wieder2“. Sonst: „Wieder1“.
-- <a id="kn-markt-spieler-wieder1"></a>**Abschnitt „Wieder1“** `wieder1`
+- **Das Gespräch beginnt** – Wenn das Kind den Namen „Marsch“ kennt und das Instrument „Querflöte“ noch nicht gesammelt ist: „Bitte orgel“. Wenn das Instrument „Querflöte“ noch nicht gesammelt ist: „Bitte“. Wenn die Turmuhr zehn geschlagen hat und die Turmuhr noch nicht zehn geschlagen hat: „Blatt2“. Wenn die Turmuhr zehn geschlagen hat und die Turmuhr noch nicht zehn geschlagen hat: „Tipp3“. Wenn Akt 4 abgeschlossen ist: „Wieder5“. Wenn Akt 3 abgeschlossen ist: „Wieder4“. Wenn Akt 2 abgeschlossen ist: „Wieder3“. Wenn das Kind das erste Notenblatt zusammengesetzt hat, das Kind „Die Zahlen des Gehilfen“ gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist: „Wieder2 b“. Wenn das Kind das erste Notenblatt zusammengesetzt hat, das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist: „Wieder2 a“. Wenn das Kind das erste Notenblatt zusammengesetzt hat: „Wieder2 c“. Wenn das Kind „Die Zahlen des Gehilfen“ gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist: „Wieder1 b“. Wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist: „Wieder1 a“. Sonst: „Wieder1 c“.
+- <a id="kn-markt-spieler-wieder1_c"></a>**Abschnitt „Wieder1 c“** `wieder1_c`
   - `MAR-spieler-01` **Drehorgelspieler:** Da bist du ja wieder! Kalt heute, was?
   - Das Kind: **„Und wie! Sind Ihre Finger wieder warm, Grischa?“**
     - <a id="kn-markt-spieler-finger"></a>**Abschnitt „Finger“** `finger`
@@ -563,21 +563,18 @@ _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
       - Das Kind: **„Das freut mich!“**
         - → Ende des Gesprächs
   - Das Kind: **„Mir ist warm, ich bin den ganzen Weg gerannt.“**
-    - <a id="kn-markt-spieler-eilig"></a>**Abschnitt „Eilig“** `eilig`
+    - <a id="kn-markt-spieler-eilig_c"></a>**Abschnitt „Eilig c“** `eilig_c`
       - `MAR-spieler-03` **Drehorgelspieler:** Gerannt? Und wohin so eilig, wenn ich fragen darf?
-      - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“**
-        - <a id="kn-markt-spieler-gehilfe"></a>**Abschnitt „Tschaikowskis Gehilfe (Tipp zum Schloss)“** `gehilfe`
-          - `MAR-spieler-04` **Drehorgelspieler:** Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.
-          - `MAR-spieler-05` **Drehorgelspieler:** Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.
-          - → Notizbuch: „Die Zahlen des Gehilfen“ wird eingetragen (Tipp).
-          - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
-            - `MAR-spieler-06` **Drehorgelspieler:** Den Gehilfen kennst du schon von mir. Steht bestimmt in deinem Notizbuch! _(Wiederholung)_
-          - Das Kind: **„Danke für den Tipp, Grischa!“**
-            - → Ende des Gesprächs
       - Das Kind: **„Haben Sie hier Papier gesehen?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
         - <a id="kn-markt-spieler-blatt"></a>**Abschnitt „Das Blatt Papier“** `blatt`
-          - `MAR-spieler-07` **Drehorgelspieler:** Papier? Heute Morgen flog ein Blatt über den Platz.
-          - `MAR-spieler-08` **Drehorgelspieler:** Es blieb bei einem Stand mit Laternen hängen.
+          - `MAR-spieler-04` **Drehorgelspieler:** Papier? Heute Morgen flog ein Blatt über den Platz.
+          - `MAR-spieler-05` **Drehorgelspieler:** Es blieb bei einem Stand mit Laternen hängen.
+          - Das Kind: **„Ich finde den Stand nicht, Grischa.“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+            - <a id="kn-markt-spieler-blatt2"></a>**Abschnitt „Blatt2“** `blatt2`
+              - `MAR-spieler-06` **Drehorgelspieler:** Der Wind war heute früh ziemlich frech. Such die Stände noch einmal ab, auch dicht über dem Boden.
+              - `MAR-spieler-07` **Drehorgelspieler:** Ein Blatt, das dort nicht hingehört, fällt dir bestimmt auf.
+              - Das Kind: **„Danke, Grischa!“**
+                - → Ende des Gesprächs
           - Das Kind: **„Danke, Grischa!“**
             - → Ende des Gesprächs
       - Das Kind: **„Das verrate ich nicht!“**
@@ -585,98 +582,161 @@ _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
   - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
     - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
     - <a id="kn-markt-spieler-weiter1"></a>**Abschnitt „Weiter1“** `weiter1`
-      - `MAR-spieler-09` **Drehorgelspieler:** Mach ich! Die Kurbel hält mich auf Trab, da friere ich nicht.
+      - `MAR-spieler-08` **Drehorgelspieler:** Mach ich! Die Kurbel hält mich auf Trab, da friere ich nicht.
       - Das Kind: **„Bis bald, Grischa!“**
         - → Ende des Gesprächs
-- <a id="kn-markt-spieler-wieder2"></a>**Abschnitt „Wieder2“** `wieder2`
-  - `MAR-spieler-10` **Drehorgelspieler:** Na, wen haben wir denn da? Du strahlst ja richtig!
+- <a id="kn-markt-spieler-wieder1_a"></a>**Abschnitt „Wieder1 a“** `wieder1_a`
+  - `MAR-spieler-09` **Drehorgelspieler:** Da bist du ja wieder! Kalt heute, was?
+  - Das Kind: **„Und wie! Sind Ihre Finger wieder warm, Grischa?“**
+    - → weiter bei „Finger“ ([steht oben](#kn-markt-spieler-finger))
+  - Das Kind: **„Mir ist warm, ich bin den ganzen Weg gerannt.“**
+    - <a id="kn-markt-spieler-eilig_a"></a>**Abschnitt „Eilig a“** `eilig_a`
+      - `MAR-spieler-10` **Drehorgelspieler:** Gerannt? Und wohin so eilig, wenn ich fragen darf?
+      - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“** _(nur, wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+        - <a id="kn-markt-spieler-gehilfe"></a>**Abschnitt „Tschaikowskis Gehilfe (Tipp zum Schloss)“** `gehilfe`
+          - `MAR-spieler-11` **Drehorgelspieler:** Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.
+          - `MAR-spieler-12` **Drehorgelspieler:** Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.
+          - → Notizbuch: „Die Zahlen des Gehilfen“ wird eingetragen (Tipp).
+          - Das Kind: **„Danke für den Tipp, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Haben Sie hier Papier gesehen?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+        - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
+      - Das Kind: **„Das verrate ich nicht!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - → weiter bei „Weiter1“ ([steht oben](#kn-markt-spieler-weiter1))
+- <a id="kn-markt-spieler-wieder1_b"></a>**Abschnitt „Wieder1 b“** `wieder1_b`
+  - `MAR-spieler-13` **Drehorgelspieler:** Da bist du ja wieder! Kalt heute, was?
+  - Das Kind: **„Und wie! Sind Ihre Finger wieder warm, Grischa?“**
+    - → weiter bei „Finger“ ([steht oben](#kn-markt-spieler-finger))
+  - Das Kind: **„Mir ist warm, ich bin den ganzen Weg gerannt.“**
+    - <a id="kn-markt-spieler-eilig_b"></a>**Abschnitt „Eilig b“** `eilig_b`
+      - `MAR-spieler-14` **Drehorgelspieler:** Gerannt? Und wohin so eilig, wenn ich fragen darf?
+      - Das Kind: **„Ich komme beim Schloss im Büro nicht weiter, Grischa.“** _(nur, wenn das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+        - <a id="kn-markt-spieler-tipp2"></a>**Abschnitt „Tipp2“** `tipp2`
+          - `MAR-spieler-15` **Drehorgelspieler:** Ein Schloss im Büro, ja? Der Gehilfe nimmt Zahlen, die ihm ständig vor Augen sind.
+          - `MAR-spieler-16` **Drehorgelspieler:** Schau dich dort in Ruhe um, ob dir irgendwo eine Zahl auffällt.
+          - Das Kind: **„Das hilft mir noch nicht weiter, Grischa.“** _(nur, wenn das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+            - <a id="kn-markt-spieler-tipp3"></a>**Abschnitt „Tipp3“** `tipp3`
+              - `MAR-spieler-17` **Drehorgelspieler:** Nicht aufgeben! Im Büro steht die Zahl bestimmt dort, wo jeder sie sieht.
+              - `MAR-spieler-18` **Drehorgelspieler:** Lass den Blick durch den Raum wandern, bis dir etwas mit Zahlen darauf auffällt.
+              - Das Kind: **„Danke, Grischa!“**
+                - → Ende des Gesprächs
+          - Das Kind: **„Danke, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Haben Sie hier Papier gesehen?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+        - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
+      - Das Kind: **„Das verrate ich nicht!“**
+        - → Ende des Gesprächs
+  - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - → weiter bei „Weiter1“ ([steht oben](#kn-markt-spieler-weiter1))
+- <a id="kn-markt-spieler-wieder2_c"></a>**Abschnitt „Wieder2 c“** `wieder2_c`
+  - `MAR-spieler-19` **Drehorgelspieler:** Na, wen haben wir denn da? Du strahlst ja richtig!
   - Das Kind: **„Ich war bei Tschaikowski!“** _(nur, wenn Tschaikowski das ganze erste Blatt gesehen hat)_
     - <a id="kn-markt-spieler-t_tsch"></a>**Abschnitt „T tsch“** `t_tsch`
-      - `MAR-spieler-11` **Drehorgelspieler:** Beim großen Tschaikowski! Und, war er freundlich zu dir?
+      - `MAR-spieler-20` **Drehorgelspieler:** Beim großen Tschaikowski! Und, war er freundlich zu dir?
       - Das Kind: **„Sehr freundlich!“**
         - <a id="kn-markt-spieler-t_tsch_r"></a>**Abschnitt „T tsch r“** `t_tsch_r`
-          - `MAR-spieler-12` **Drehorgelspieler:** Große Künstler sind oft mit den Gedanken woanders. Aber ihre Musik wärmt uns alle.
+          - `MAR-spieler-21` **Drehorgelspieler:** Große Künstler sind oft mit den Gedanken woanders. Aber ihre Musik wärmt uns alle.
           - Das Kind: **„Das stimmt, Grischa!“**
             - → Ende des Gesprächs
       - Das Kind: **„Er hatte viel zu tun.“**
         - → weiter bei „T tsch r“ ([steht oben](#kn-markt-spieler-t_tsch_r))
   - Das Kind: **„Ich habe ein ganzes Notenblatt gefunden.“** _(nur, wenn das Kind das erste Notenblatt zusammengesetzt hat)_
     - <a id="kn-markt-spieler-ganzes"></a>**Abschnitt „Ganzes“** `ganzes`
-      - `MAR-spieler-13` **Drehorgelspieler:** Ein ganzes Blatt! Dann hat sich das Suchen gelohnt.
+      - `MAR-spieler-22` **Drehorgelspieler:** Ein ganzes Blatt! Dann hat sich das Suchen gelohnt.
       - Das Kind: **„Das finde ich auch!“**
         - → Ende des Gesprächs
-  - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“**
-    - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
   - Das Kind: **„Ich muss gleich weiter, Grischa!“**
     - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
     - <a id="kn-markt-spieler-weiter2"></a>**Abschnitt „Weiter2“** `weiter2`
-      - `MAR-spieler-14` **Drehorgelspieler:** Dann lauf! Und nimm dein Strahlen mit.
+      - `MAR-spieler-23` **Drehorgelspieler:** Dann lauf! Und nimm dein Strahlen mit.
       - Das Kind: **„Bis bald, Grischa!“**
         - → Ende des Gesprächs
+- <a id="kn-markt-spieler-wieder2_a"></a>**Abschnitt „Wieder2 a“** `wieder2_a`
+  - `MAR-spieler-24` **Drehorgelspieler:** Na, wen haben wir denn da? Du strahlst ja richtig!
+  - Das Kind: **„Ich war bei Tschaikowski!“** _(nur, wenn Tschaikowski das ganze erste Blatt gesehen hat)_
+    - → weiter bei „T tsch“ ([steht oben](#kn-markt-spieler-t_tsch))
+  - Das Kind: **„Ich habe ein ganzes Notenblatt gefunden.“** _(nur, wenn das Kind das erste Notenblatt zusammengesetzt hat)_
+    - → weiter bei „Ganzes“ ([steht oben](#kn-markt-spieler-ganzes))
+  - Das Kind: **„Ich suche jemanden vom Theater. Kennen Sie da wen?“** _(nur, wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+    - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
+  - Das Kind: **„Ich muss gleich weiter, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - → weiter bei „Weiter2“ ([steht oben](#kn-markt-spieler-weiter2))
+- <a id="kn-markt-spieler-wieder2_b"></a>**Abschnitt „Wieder2 b“** `wieder2_b`
+  - `MAR-spieler-25` **Drehorgelspieler:** Na, wen haben wir denn da? Du strahlst ja richtig!
+  - Das Kind: **„Ich war bei Tschaikowski!“** _(nur, wenn Tschaikowski das ganze erste Blatt gesehen hat)_
+    - → weiter bei „T tsch“ ([steht oben](#kn-markt-spieler-t_tsch))
+  - Das Kind: **„Ich habe ein ganzes Notenblatt gefunden.“** _(nur, wenn das Kind das erste Notenblatt zusammengesetzt hat)_
+    - → weiter bei „Ganzes“ ([steht oben](#kn-markt-spieler-ganzes))
+  - Das Kind: **„Nur halb: Das Zahlenschloss im Büro klemmt noch.“** _(nur, wenn das Rätsel zu „Das Jahr 1892“ noch offen ist)_
+    - → weiter bei „Tipp2“ ([steht oben](#kn-markt-spieler-tipp2))
+  - Das Kind: **„Ich muss gleich weiter, Grischa!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - → weiter bei „Weiter2“ ([steht oben](#kn-markt-spieler-weiter2))
 - <a id="kn-markt-spieler-wieder3"></a>**Abschnitt „Wieder3“** `wieder3`
-  - `MAR-spieler-15` **Drehorgelspieler:** Guten Tag! Du siehst aus, als hättest du viel erlebt.
+  - `MAR-spieler-26` **Drehorgelspieler:** Guten Tag! Du siehst aus, als hättest du viel erlebt.
   - Das Kind: **„Stimmt! Im Theater wird schon getanzt.“** _(nur, wenn Akt 2 abgeschlossen ist)_
     - <a id="kn-markt-spieler-getanzt"></a>**Abschnitt „Getanzt“** `getanzt`
-      - `MAR-spieler-16` **Drehorgelspieler:** Getanzt, schau an! Das muss schön aussehen.
-      - Das Kind: **„Haben Sie deshalb eine neue Walze, Grischa?“** _(nur, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat)_
-        - <a id="kn-markt-spieler-t_walze"></a>**Abschnitt „T walze“** `t_walze`
-          - `MAR-spieler-17` **Drehorgelspieler:** Ja, die Walze mit dem Trepak! Kennst du den Tanz schon?
-          - Das Kind: **„Ja, aus dem Ballettsaal!“**
-            - <a id="kn-markt-spieler-t_walze_r"></a>**Abschnitt „T walze r“** `t_walze_r`
-              - `MAR-spieler-18` **Drehorgelspieler:** Dann hör ihn dir an der Drehorgel an! Bei diesem Tanz möchte man gleich mitstampfen.
-              - Das Kind: **„Mache ich, Grischa!“**
-                - → Ende des Gesprächs
-          - Das Kind: **„Noch nicht richtig.“**
-            - → weiter bei „T walze r“ ([steht oben](#kn-markt-spieler-t_walze_r))
+      - `MAR-spieler-27` **Drehorgelspieler:** Getanzt, schau an! Das muss schön aussehen.
       - Das Kind: **„Ja, und wie!“**
         - → Ende des Gesprächs
   - Das Kind: **„Woran sehen Sie das?“**
     - <a id="kn-markt-spieler-schuhe"></a>**Abschnitt „Schuhe“** `schuhe`
-      - `MAR-spieler-19` **Drehorgelspieler:** An deinen Schuhen! Wer so viel Schnee daran hat, war überall.
+      - `MAR-spieler-28` **Drehorgelspieler:** An deinen Schuhen! Wer so viel Schnee daran hat, war überall.
       - Das Kind: **„Ha, stimmt!“**
         - → Ende des Gesprächs
-  - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“**
-    - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
+  - Das Kind: **„Haben Sie eine neue Walze, Grischa?“** _(nur, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat)_
+    - <a id="kn-markt-spieler-t_walze"></a>**Abschnitt „T walze“** `t_walze`
+      - `MAR-spieler-29` **Drehorgelspieler:** Ja, die Walze mit dem Trepak! Kennst du den Tanz schon?
+      - Das Kind: **„Ja, aus dem Ballettsaal!“**
+        - <a id="kn-markt-spieler-t_walze_r"></a>**Abschnitt „T walze r“** `t_walze_r`
+          - `MAR-spieler-30` **Drehorgelspieler:** Dann hör ihn dir an der Drehorgel an! Bei diesem Tanz möchte man gleich mitstampfen.
+          - Das Kind: **„Mache ich, Grischa!“**
+            - → Ende des Gesprächs
+      - Das Kind: **„Noch nicht richtig.“**
+        - → weiter bei „T walze r“ ([steht oben](#kn-markt-spieler-t_walze_r))
   - Das Kind: **„Ich muss gleich weiter, Grischa!“**
     - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
     - <a id="kn-markt-spieler-weiter3"></a>**Abschnitt „Weiter3“** `weiter3`
-      - `MAR-spieler-20` **Drehorgelspieler:** Dann geh nur! Wer so viel erlebt, hat viel zu tun.
+      - `MAR-spieler-31` **Drehorgelspieler:** Dann geh nur! Wer so viel erlebt, hat viel zu tun.
       - Das Kind: **„Bis bald, Grischa!“**
         - → Ende des Gesprächs
 - <a id="kn-markt-spieler-wieder4"></a>**Abschnitt „Wieder4“** `wieder4`
-  - `MAR-spieler-21` **Drehorgelspieler:** In der ganzen Stadt liegt heute etwas in der Luft.
+  - `MAR-spieler-32` **Drehorgelspieler:** In der ganzen Stadt liegt heute etwas in der Luft.
   - Das Kind: **„Das ist die Aufführung! Bald ist es so weit.“** _(nur, wenn Akt 4 noch nicht abgeschlossen ist)_
     - <a id="kn-markt-spieler-t_auffuehrung"></a>**Abschnitt „T auffuehrung“** `t_auffuehrung`
-      - `MAR-spieler-22` **Drehorgelspieler:** Ich weiß, die ganze Stadt spricht davon! Wirst du dabei sein?
+      - `MAR-spieler-33` **Drehorgelspieler:** Ich weiß, die ganze Stadt spricht davon! Wirst du dabei sein?
       - Das Kind: **„Ich hoffe es sehr!“**
         - <a id="kn-markt-spieler-t_auffuehrung_r"></a>**Abschnitt „T auffuehrung r“** `t_auffuehrung_r`
-          - `MAR-spieler-23` **Drehorgelspieler:** Dann wird es ein großer Abend für dich. Ich wünsche dir viel Freude!
+          - `MAR-spieler-34` **Drehorgelspieler:** Dann wird es ein großer Abend für dich. Ich wünsche dir viel Freude!
           - Das Kind: **„Danke, Grischa!“**
             - → Ende des Gesprächs
       - Das Kind: **„Ich helfe hinter der Bühne.“**
         - → weiter bei „T auffuehrung r“ ([steht oben](#kn-markt-spieler-t_auffuehrung_r))
   - Das Kind: **„Ich rieche nur Ihre Mandeln.“**
     - <a id="kn-markt-spieler-mandeln"></a>**Abschnitt „Mandeln“** `mandeln`
-      - `MAR-spieler-24` **Drehorgelspieler:** Ha! Dann nimm dir eine Handvoll für den Weg.
-      - `MAR-spieler-25` **Erzählerin:** Du knabberst im Gehen. Die Handvoll schmeckt süß und warm.
+      - `MAR-spieler-35` **Drehorgelspieler:** Ha! Dann nimm dir eine Handvoll für den Weg.
+      - `MAR-spieler-36` **Erzählerin:** Du knabberst im Gehen. Die Handvoll schmeckt süß und warm.
       - Das Kind: **„Danke, Grischa!“**
         - → Ende des Gesprächs
-  - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“**
-    - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
   - Das Kind: **„Ich muss gleich weiter, Grischa!“**
     - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
     - <a id="kn-markt-spieler-weiter4"></a>**Abschnitt „Weiter4“** `weiter4`
-      - `MAR-spieler-26` **Drehorgelspieler:** Dann lauf, es liegt ja etwas in der Luft! Pass auf dich auf.
+      - `MAR-spieler-37` **Drehorgelspieler:** Dann lauf, es liegt ja etwas in der Luft! Pass auf dich auf.
       - Das Kind: **„Bis bald, Grischa!“**
         - → Ende des Gesprächs
 - <a id="kn-markt-spieler-wieder5"></a>**Abschnitt „Wieder5“** `wieder5`
-  - `MAR-spieler-27` **Drehorgelspieler:** Hörst du das? Die ganze Stadt summt jetzt die Melodien aus dem Ballett!
+  - `MAR-spieler-38` **Drehorgelspieler:** Hörst du das? Die ganze Stadt summt jetzt die Melodien aus dem Ballett!
   - Das Kind: **„Ich habe die Aufführung gesehen, Grischa!“** _(nur, wenn Akt 4 abgeschlossen ist)_
     - <a id="kn-markt-spieler-nachher"></a>**Abschnitt „Nachher“** `nachher`
-      - `MAR-spieler-28` **Drehorgelspieler:** Dann hast du es selbst gehört! Welcher Tanz hat dir am besten gefallen?
+      - `MAR-spieler-39` **Drehorgelspieler:** Dann hast du es selbst gehört! Welcher Tanz hat dir am besten gefallen?
       - Das Kind: **„Der Trepak!“**
         - <a id="kn-markt-spieler-nachher_r"></a>**Abschnitt „Nachher r“** `nachher_r`
-          - `MAR-spieler-29` **Drehorgelspieler:** Eine gute Wahl! Die Melodie summe ich heute noch auf dem ganzen Heimweg.
+          - `MAR-spieler-40` **Drehorgelspieler:** Eine gute Wahl! Die Melodie summe ich heute noch auf dem ganzen Heimweg.
           - Das Kind: **„Bis bald, Grischa!“**
             - → Ende des Gesprächs
       - Das Kind: **„Der Tanz der Zuckerfee.“**
@@ -684,59 +744,55 @@ _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
   - Das Kind: **„Ich muss gleich weiter, Grischa!“**
     - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
     - <a id="kn-markt-spieler-weiter5"></a>**Abschnitt „Weiter5“** `weiter5`
-      - `MAR-spieler-30` **Drehorgelspieler:** Komm bald wieder! Mit dir plaudere ich immer gern.
+      - `MAR-spieler-41` **Drehorgelspieler:** Komm bald wieder! Mit dir plaudere ich immer gern.
       - Das Kind: **„Bis bald, Grischa!“**
         - → Ende des Gesprächs
 - <a id="kn-markt-spieler-bitte"></a>**Abschnitt „Bitte“** `bitte`
-  - `MAR-spieler-31` **Drehorgelspieler:** Hallo, du! Meine Finger sind vor Kälte ganz steif.
-  - `MAR-spieler-32` **Drehorgelspieler:** Kannst du für mich ein wenig an der Drehorgel kurbeln, schön gleichmäßig? Dann wärme ich mir die Hände.
+  - `MAR-spieler-42` **Drehorgelspieler:** Hallo, du! Meine Finger sind vor Kälte ganz steif.
+  - `MAR-spieler-43` **Drehorgelspieler:** Kannst du für mich ein wenig an der Drehorgel kurbeln, schön gleichmäßig? Dann wärme ich mir die Hände.
   - Das Kind: **„Ja, gern!“**
     - <a id="kn-markt-spieler-drehen"></a>**Abschnitt „Selbst an der Kurbel drehen“** `drehen`
-      - `MAR-spieler-33` **Erzählerin:** Du nimmst die Kurbel in die Hand und drehst, ganz gleichmäßig: eins, zwei, drei, vier.
-      - `MAR-spieler-34` **Erzählerin:** Eine schwungvolle Melodie klingt über den Markt.
+      - `MAR-spieler-44` **Erzählerin:** Du nimmst die Kurbel in die Hand und drehst, ganz gleichmäßig: eins, zwei, drei, vier.
+      - `MAR-spieler-45` **Erzählerin:** Eine schwungvolle Melodie klingt über den Markt.
       - → Dazu erklingt „Marsch“ (Drehorgelfassung), später mit dem Taktspiel.
       - Das Kind: **„Geschafft!“**
         - <a id="kn-markt-spieler-lob"></a>**Abschnitt „Lob“** `lob`
-          - `MAR-spieler-35` **Drehorgelspieler:** Genau im Takt! Jetzt sind meine Finger wieder warm.
+          - `MAR-spieler-46` **Drehorgelspieler:** Genau im Takt! Jetzt sind meine Finger wieder warm.
           - Das Kind: **„Gern geschehen!“**
             - → Das Instrument „Querflöte“ ist in der Sammlung. Das Kind bekommt „Querflöte“.
             - <a id="kn-markt-spieler-geschenk"></a>**Abschnitt „Die Flöte als Geschenk“** `geschenk`
-              - `MAR-spieler-36` **Drehorgelspieler:** Zum Dank schenke ich dir meine alte Flöte. Die habe ich als Junge gespielt, sie klingt hell wie ein Vogel.
-              - `MAR-spieler-37` **Pip:** Eine Flöte! Sie steckt in deiner Tasche: Nimm sie in die Hand, dann kannst du deine Melodien spielen.
+              - `MAR-spieler-47` **Drehorgelspieler:** Zum Dank schenke ich dir meine alte Flöte. Die habe ich als Junge gespielt, sie klingt hell wie ein Vogel.
+              - `MAR-spieler-48` **Pip:** Eine Flöte! Sie steckt in deiner Tasche: Nimm sie in die Hand, dann kannst du deine Melodien spielen.
               - → Danach zeigt das Spiel: tasche.
               - Das Kind: **„Vielen Dank!“**
                 - → weiter bei „Vorstellung“ ([steht unten](#kn-markt-spieler-vorstellung))
   - Das Kind: **„Später vielleicht.“**
     - <a id="kn-markt-spieler-spaeter"></a>**Abschnitt „Spaeter“** `spaeter`
-      - `MAR-spieler-38` **Drehorgelspieler:** Das ist in Ordnung. Ich puste mir so lange in die Hände.
+      - `MAR-spieler-49` **Drehorgelspieler:** Das ist in Ordnung. Ich puste mir so lange in die Hände.
       - Das Kind: **„Bis bald!“**
         - → Ende des Gesprächs
 - <a id="kn-markt-spieler-bitte_orgel"></a>**Abschnitt „Bitte orgel“** `bitte_orgel`
-  - `MAR-spieler-39` **Drehorgelspieler:** Du kannst ja schon die Kurbel drehen! Mir sind vor Kälte die Finger ganz steif.
-  - `MAR-spieler-40` **Drehorgelspieler:** Drehst du kurz für mich, schön gleichmäßig? Dann wärme ich mir die Hände.
+  - `MAR-spieler-50` **Drehorgelspieler:** Du kannst ja schon die Kurbel drehen! Mir sind vor Kälte die Finger ganz steif.
+  - `MAR-spieler-51` **Drehorgelspieler:** Drehst du kurz für mich, schön gleichmäßig? Dann wärme ich mir die Hände.
   - Das Kind: **„Ja, gern!“**
     - → weiter bei „Selbst an der Kurbel drehen“ ([steht oben](#kn-markt-spieler-drehen))
   - Das Kind: **„Später vielleicht.“**
     - → weiter bei „Spaeter“ ([steht oben](#kn-markt-spieler-spaeter))
 - <a id="kn-markt-spieler-vorstellung"></a>**Abschnitt „Vorstellung“** `vorstellung`
-  - `MAR-spieler-41` **Drehorgelspieler:** Ich heiße übrigens Grischa, und ich stehe schon viele Jahre auf diesem Markt.
-  - `MAR-spieler-42` **Drehorgelspieler:** Viele Leute vom Theater kaufen bei mir Mandeln.
-  - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“**
+  - `MAR-spieler-52` **Drehorgelspieler:** Ich heiße übrigens Grischa, und ich stehe schon viele Jahre auf diesem Markt.
+  - `MAR-spieler-53` **Drehorgelspieler:** Viele Leute vom Theater kaufen bei mir Mandeln.
+  - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“** _(nur, wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist)_
     - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
   - Das Kind: **„Wie heißt Ihre Drehorgel?“**
     - <a id="kn-markt-spieler-scharmanka"></a>**Abschnitt „Scharmanka“** `scharmanka`
-      - `MAR-spieler-43` **Drehorgelspieler:** Das ist eine Scharmanka. So heißt die Drehorgel bei uns in Russland.
-      - `MAR-spieler-44` **Drehorgelspieler:** Das Wort kommt von einem alten deutschen Lied, „Scharmante Katharine“.
+      - `MAR-spieler-54` **Drehorgelspieler:** Das ist eine Scharmanka. So heißt die Drehorgel bei uns in Russland.
+      - `MAR-spieler-55` **Drehorgelspieler:** Das Wort kommt von einem alten deutschen Lied, „Scharmante Katharine“.
       - Das Kind: **„Und die Melodie, Grischa?“**
         - <a id="kn-markt-spieler-walze"></a>**Abschnitt „Walze“** `walze`
-          - `MAR-spieler-45` **Drehorgelspieler:** Die Walze mit der Ballettmelodie ist ganz neu.
-          - `MAR-spieler-46` **Drehorgelspieler:** Die Stadt kennt sie seit dem Konzert im Frühjahr.
-          - Das Kind: **„Kennen Sie jemanden vom Theater?“**
-            - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
+          - `MAR-spieler-56` **Drehorgelspieler:** Die Walze mit der Ballettmelodie ist ganz neu.
+          - `MAR-spieler-57` **Drehorgelspieler:** Die Stadt kennt sie seit dem Konzert im Frühjahr.
           - Das Kind: **„Danke, Grischa!“**
             - → Ende des Gesprächs
-      - Das Kind: **„Kennen Sie jemanden vom Theater?“**
-        - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
       - Das Kind: **„Danke, Grischa!“**
         - → Ende des Gesprächs
   - Das Kind: **„Freut mich, Grischa!“**
@@ -4964,7 +5020,7 @@ Jedes Notenblatt ist zerrissen. Das Kind findet die Stücke, setzt sie zusammen,
 | **Halbes Notenblatt aus dem Büro** | [Papierkorb (Theaterbüro)](#ort-buero-papierkorb) | Ohne Bedingung; einfach finden |
 | **Halbes Notenblatt vom Markt** | [Marktstand (Weihnachtsmarkt)](#ort-markt-stand) | Ohne Bedingung; einfach finden |
 
-- Tschaikowski zeigen: [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler), Abschnitt [„Ganzes“](#kn-markt-spieler-ganzes); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch), Abschnitt [„Das ganze Notenblatt (Anlaufstelle)“](#kn-arbeitszimmer-tsch-gefunden) (erst danach öffnet sich das Pult).
+- Tschaikowski zeigen: [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler), Abschnitt [„Ganzes“](#kn-markt-spieler-ganzes); [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler), Abschnitt [„Ganzes“](#kn-markt-spieler-ganzes); [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler), Abschnitt [„Ganzes“](#kn-markt-spieler-ganzes); [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch), Abschnitt [„Das ganze Notenblatt (Anlaufstelle)“](#kn-arbeitszimmer-tsch-gefunden) (erst danach öffnet sich das Pult).
 - Notenpult: [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult). Lösung: **Blumenwalzer**. Bei „Marsch“ oder „Tanz der Zuckerfee“ spielt Tschaikowski die falsche Melodie zum Vergleich vor.
 - Den Namen „Blumenwalzer“ erfährt das Kind bei [Spieluhr (Theaterbüro)](#ort-buero-spieluhr).
 - Tschaikowskis Rat zu diesem Blatt (Kennungen): ARB-tsch-61, ARB-tsch-62; ARB-tsch-63, ARB-tsch-64; ARB-tsch-65, ARB-tsch-66; ARB-tsch-67, ARB-tsch-68; ARB-tsch-69, ARB-tsch-70; ARB-tsch-71, ARB-tsch-72; ARB-tsch-73, ARB-tsch-74.
@@ -6125,7 +6181,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gehoert:trepak` | Die Melodie „Trepak“ wurde gehört (sie steht im Notizbuch). | [Drehorgel (Weihnachtsmarkt)](#ort-markt-drehorgel_trepak); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_trepak); [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor); [5. Trepak (Loge)](#ort-loge-prog5) | [Pianist (Ballettsaal)](#ort-ballettsaal-korrepetitor) |
 | `gehoert:walzer` | Die Melodie „Blumenwalzer“ wurde gehört (sie steht im Notizbuch). | [Spieluhr (Theaterbüro)](#ort-buero-spieluhr); [7. Blumenwalzer (Loge)](#ort-loge-prog7) | – |
 | `gehoert:zuckerfee` | Die Melodie „Tanz der Zuckerfee“ wurde gehört (sie steht im Notizbuch). | [Musikdose (Buchladen)](#ort-buchladen-musikdose); [Orchester (Orchestergraben)](#ort-orchestergraben-orchester_zuckerfee); [8. Tanz der Zuckerfee (Loge)](#ort-loge-prog8) | – |
-| `geklaert:jahr1892` | Das Rätsel zu „Das Jahr 1892“ ist gelöst; Erinnerungen ans Notizbuch dazu hören auf. | [Schublade (Theaterbüro)](#ort-buero-schublade) | [Aufgabenbuch](#aufgabenbuch) |
+| `geklaert:jahr1892` | Das Rätsel zu „Das Jahr 1892“ ist gelöst; Erinnerungen ans Notizbuch dazu hören auf. | [Schublade (Theaterbüro)](#ort-buero-schublade) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler); [Aufgabenbuch](#aufgabenbuch) |
 | `gelernt:akt1` | „Akt 1 geschafft“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | – |
 | `gelernt:akt2` | „Akt 2 geschafft“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | – |
 | `gelernt:akt3` | „Akt 3 ist geschafft: Sechs …“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) | – |
@@ -6181,7 +6237,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gelernt:tee_herkunft` | „Tee kam aus China auf …“ ist gelesen und steht im Notizbuch. | [Teedame (Teestube)](#ort-teestube-teedame) | – |
 | `gelernt:tipp_beschreiben` | „Musik beschreiben (Tipp)“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Süßwarenladen)](#ort-suesswaren-nuss) | – |
 | `gelernt:tipp_fragen` | „Menschen fragen“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Vor dem Mariinski-Theater)](#ort-theater_aussen-nuss) | – |
-| `gelernt:tipp_gehilfe` | „Die Zahlen des Gehilfen“ ist gelesen und steht im Notizbuch. | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) | – |
+| `gelernt:tipp_gehilfe` | „Die Zahlen des Gehilfen“ ist gelesen und steht im Notizbuch. | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) |
 | `gelernt:tipp_musik` | „Musik vorher hören“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-nuss) | – |
 | `gelernt:urauffuehrung` | „Der Nussknacker wurde am 18. …“ ist gelesen und steht im Notizbuch. | [Tschaikowski (Loge)](#ort-loge-tsch_loge) | – |
 | `gelernt:zar` | „Der Zar“ ist gelesen und steht im Notizbuch. | [Gemälde (Theaterbüro)](#ort-buero-bild) | – |
@@ -6560,14 +6616,14 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Räume | 24 |
 | Orte | 194 |
 | Gespräche | 27 |
-| Gesprächsabschnitte | 189 |
-| Antworten des Kindes in Gesprächen | 272 |
-| Gesprochene Zeilen in den Daten (Stellen) | 1478 |
-| davon im Drehbuch beschrieben | 1478 |
+| Gesprächsabschnitte | 198 |
+| Antworten des Kindes in Gesprächen | 291 |
+| Gesprochene Zeilen in den Daten (Stellen) | 1489 |
+| davon im Drehbuch beschrieben | 1489 |
 | davon unter „Noch nicht beschrieben“ | 0 |
-| Verschiedene Zeilen | 1281 |
-| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1478 |
-| Gegenprobe mit welt.js (Stellen) | 1478 |
+| Verschiedene Zeilen | 1286 |
+| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1489 |
+| Gegenprobe mit welt.js (Stellen) | 1489 |
 | Zeilen mit eigener Aufnahme | 0 |
 | Einträge „Gelernt“ | 61 |
 | Melodien | 10 |
@@ -6577,6 +6633,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 4010b0a vom 2026-12-18
+Stand der Daten: Commit 80e28d2 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

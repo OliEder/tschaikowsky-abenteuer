@@ -33,12 +33,26 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
           (Regel, getestet). Der Ort drehorgel bleibt der einzige Weg zum Namen; er ist immer da (zeige nicht auftrag3). Wunsch an welt.js: eine Antwort, die einen Hören-Ort auslöst.
        3. Spätere Besuche: Er grüßt je nach Stand (wieder1 bis wieder5: vor dem ersten ganzen Blatt, ab blatt_ganz, ab akt2_ende, ab akt3_ende, ab akt4_ende). Die Antworten des Kindes greifen genau seinen Satz auf
           und führen ins Thema; jede Begrüßung hat „Ich muss gleich weiter“ (immer:true, ersetzt die frühere Dauerfrage und verhindert, dass der Knoten eine schon gestellte Frage „der Form halber“ wiederholt).
-          Besprochene Themen verschwinden von selbst (welt.js: ein Knoten gilt als gehört, seine Antworten sind ausgeschöpft). Die Frage nach den Leuten vom Theater (Tipp) steht in den Begrüßungen ab dem ersten ganzen Blatt und im Knoten eilig, die Frage nach dem Papier (nicht zehn_uhr) im Knoten eilig
-          (Antwort auf „Ich bin gerannt“, Grischa fragt „Wohin so eilig?“). Beide verschwinden, wenn sie besprochen sind; Einziger Randfall: Hat das Kind die Theaterfrage schon früher gestellt und ist das Blatt vom Markt gefunden, bevor es
-          den Knoten eilig zum ersten Mal sieht, zeigt eilig die Theaterfrage noch einmal (welt.js lässt „der Form halber“ eine Frage stehen, wenn keine andere übrig ist). Bewusst keine Flagge für „Theaterfrage gestellt“: Eine Flagge (g_theater) verdoppelte den Suchlauf (9686 auf 19370 Zustände, einzelne Läufe über 50000).
-       Nichts davon ist Voraussetzung für den Fortschritt; der Tipp zum Schloss (wissen:'tipp_gehilfe') ist Hilfe, die Flagge gelernt:tipp_gehilfe steht in keiner Bedingung. */
-    start:[{wenn:['kennt:marsch'],nicht:['instrument:floete'],knoten:'bitte_orgel'},{nicht:['instrument:floete'],knoten:'bitte'},
-      {wenn:['akt4_ende'],knoten:'wieder5'},{wenn:['akt3_ende'],knoten:'wieder4'},{wenn:['akt2_ende'],knoten:'wieder3'},{wenn:['blatt_ganz'],knoten:'wieder2'},{knoten:'wieder1'}],
+          Besprochene Themen verschwinden von selbst (welt.js: ein Knoten gilt als gehört, seine Antworten sind ausgeschöpft).
+          Die Frage nach den Leuten vom Theater (Tipp zum Gehilfen) gibt es nur, solange der Tipp nicht gehört ist (nicht gelernt:tipp_gehilfe) und das Schloss im Büro nicht offen ist (nicht geklaert:jahr1892):
+          aus „Wohin so eilig?“ (eilig), aus der Vorstellung und als Antwort auf den Satz jeder späteren Begrüßung („Ich suche jemanden vom Theater“). Der Knoten gehilfe hat keinen verweis: Die Wahl ist nach dem
+          Tipp weg, der Verweis könnte nie erscheinen, und Grischa sagt dem Kind nie, dass es etwas schon weiß. Die Frage nach dem Papier steht nur in eilig, nur solange das Blatt vom Markt nicht gefunden ist (nicht zehn_uhr),
+          und verschwindet, sobald sie einmal beantwortet ist.
+          Zustände im Suchlauf: gelernt:tipp_gehilfe und geklaert:jahr1892 stehen jetzt in Bedingungen (Entscheidung 18.12.2026: lieber mehr Zustände als eine Frage, deren Antwort das Kind kennt): 9686 auf 19370. Eine eigene Flagge für die erste Nachfrage (g_nachfrage) brächte 29054 und braucht einen Eintrag in tools/drehbuch.js (Merkzeichen).
+       Nichts davon ist Voraussetzung für den Fortschritt; der Tipp zum Schloss (wissen:'tipp_gehilfe') ist Hilfe. */
+    start:[{wenn:['kennt:marsch'],nicht:['instrument:floete'],knoten:'bitte_orgel'},
+      {nicht:['instrument:floete'],knoten:'bitte'},
+      {wenn:['zehn_uhr'],nicht:['zehn_uhr'],knoten:'blatt2'},
+      {wenn:['zehn_uhr'],nicht:['zehn_uhr'],knoten:'tipp3'}, // blatt2 und tipp3 sind nie gewählte start-Einträge: welt.js zählt einen Start-Knoten als ausgeschöpft, darum verschwinden die Papierfrage und die erste Nachfrage zum Schloss nach der Auskunft; die weitere Nachfrage gibt es nur unmittelbar danach
+      {wenn:['akt4_ende'],knoten:'wieder5'},
+      {wenn:['akt3_ende'],knoten:'wieder4'},
+      {wenn:['akt2_ende'],knoten:'wieder3'},
+      {wenn:['blatt_ganz','gelernt:tipp_gehilfe'],nicht:['geklaert:jahr1892'],knoten:'wieder2_b'},
+      {wenn:['blatt_ganz'],nicht:['gelernt:tipp_gehilfe','geklaert:jahr1892'],knoten:'wieder2_a'},
+      {wenn:['blatt_ganz'],knoten:'wieder2_c'},
+      {wenn:['gelernt:tipp_gehilfe'],nicht:['geklaert:jahr1892'],knoten:'wieder1_b'},
+      {nicht:['gelernt:tipp_gehilfe','geklaert:jahr1892'],knoten:'wieder1_a'},
+      {knoten:'wieder1_c'}],
     knoten:{
      bitte:{lines:['D|Hallo, du! Meine Finger sind vor Kälte ganz steif.','D|Kannst du für mich ein wenig an der Drehorgel kurbeln, schön gleichmäßig? Dann wärme ich mir die Hände.'],optionen:[
        {text:'Ja, gern!',weiter:'drehen'},
@@ -55,35 +69,50 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      geschenk:{zeigt:'tasche',lines:['D|Zum Dank schenke ich dir meine alte Flöte. Die habe ich als Junge gespielt, sie klingt hell wie ein Vogel.','P|Eine Flöte! Sie steckt in deiner Tasche: Nimm sie in die Hand, dann kannst du deine Melodien spielen.'],optionen:[
        {text:'Vielen Dank!',weiter:'vorstellung'}]},
      vorstellung:{lines:['D|Ich heiße übrigens Grischa, und ich stehe schon viele Jahre auf diesem Markt.','D|Viele Leute vom Theater kaufen bei mir Mandeln.'],optionen:[
-       {text:'Kennen Sie jemanden vom Theater, Grischa?',weiter:'gehilfe'},
+       {text:'Kennen Sie jemanden vom Theater, Grischa?',nicht:['gelernt:tipp_gehilfe','geklaert:jahr1892'],weiter:'gehilfe'},
        {text:'Wie heißt Ihre Drehorgel?',weiter:'scharmanka'},
        {text:'Freut mich, Grischa!',ende:true}]},
      scharmanka:{lines:['D|Das ist eine Scharmanka. So heißt die Drehorgel bei uns in Russland.','D|Das Wort kommt von einem alten deutschen Lied, „Scharmante Katharine“.'],optionen:[ // Herkunft: Fasmer (russisches Wörterbuch) und ru.wikipedia.org/wiki/Шарманка
        {text:'Und die Melodie, Grischa?',weiter:'walze'},
-       {text:'Kennen Sie jemanden vom Theater?',weiter:'gehilfe'},
        {text:'Danke, Grischa!',ende:true}]},
      walze:{lines:['D|Die Walze mit der Ballettmelodie ist ganz neu.','D|Die Stadt kennt sie seit dem Konzert im Frühjahr.'],optionen:[
-       {text:'Kennen Sie jemanden vom Theater?',weiter:'gehilfe'},
        {text:'Danke, Grischa!',ende:true}]},
-     /* Spätere Besuche: Grüße und die Antworten des Kindes, die seinen Satz aufgreifen */
-     wieder1:{lines:['D|Da bist du ja wieder! Kalt heute, was?'],optionen:[
+     /* Spätere Besuche: Grüße und die Antworten des Kindes, die seinen Satz aufgreifen. Grüße vor und nach dem Schloss: wieder1 und wieder2 gibt es in vier Fassungen nach dem Zustand von Tipp und Schloss
+        (a: Tipp fehlt, Schloss zu; b: Tipp gehört, Schloss zu; c: Schloss offen). Ab Akt 2 ist das Schloss immer offen (geprüft), dort gibt es nur eine Fassung. */
+     wieder1_a:{lines:['D|Da bist du ja wieder! Kalt heute, was?'],optionen:[
        {text:'Und wie! Sind Ihre Finger wieder warm, Grischa?',weiter:'finger'},
-       {text:'Mir ist warm, ich bin den ganzen Weg gerannt.',weiter:'eilig'},
+       {text:'Mir ist warm, ich bin den ganzen Weg gerannt.',weiter:'eilig_a'},
        {text:'Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!',immer:true,weiter:'weiter1'}]},
-     wieder2:{lines:['D|Na, wen haben wir denn da? Du strahlst ja richtig!'],optionen:[
+     wieder1_b:{lines:['D|Da bist du ja wieder! Kalt heute, was?'],optionen:[
+       {text:'Und wie! Sind Ihre Finger wieder warm, Grischa?',weiter:'finger'},
+       {text:'Mir ist warm, ich bin den ganzen Weg gerannt.',weiter:'eilig_b'},
+       {text:'Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!',immer:true,weiter:'weiter1'}]},
+     wieder1_c:{lines:['D|Da bist du ja wieder! Kalt heute, was?'],optionen:[
+       {text:'Und wie! Sind Ihre Finger wieder warm, Grischa?',weiter:'finger'},
+       {text:'Mir ist warm, ich bin den ganzen Weg gerannt.',weiter:'eilig_c'},
+       {text:'Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!',immer:true,weiter:'weiter1'}]},
+     wieder2_a:{lines:['D|Na, wen haben wir denn da? Du strahlst ja richtig!'],optionen:[
        {text:'Ich war bei Tschaikowski!',braucht:['tsch_blatt1'],weiter:'t_tsch'},
        {text:'Ich habe ein ganzes Notenblatt gefunden.',braucht:['blatt_ganz'],weiter:'ganzes'},
-       {text:'Kennen Sie jemanden vom Theater, Grischa?',weiter:'gehilfe'},
+       {text:'Ich suche jemanden vom Theater. Kennen Sie da wen?',nicht:['gelernt:tipp_gehilfe','geklaert:jahr1892'],weiter:'gehilfe'},
+       {text:'Ich muss gleich weiter, Grischa!',immer:true,weiter:'weiter2'}]},
+     wieder2_b:{lines:['D|Na, wen haben wir denn da? Du strahlst ja richtig!'],optionen:[
+       {text:'Ich war bei Tschaikowski!',braucht:['tsch_blatt1'],weiter:'t_tsch'},
+       {text:'Ich habe ein ganzes Notenblatt gefunden.',braucht:['blatt_ganz'],weiter:'ganzes'},
+       {text:'Nur halb: Das Zahlenschloss im Büro klemmt noch.',nicht:['geklaert:jahr1892'],weiter:'tipp2'},
+       {text:'Ich muss gleich weiter, Grischa!',immer:true,weiter:'weiter2'}]},
+     wieder2_c:{lines:['D|Na, wen haben wir denn da? Du strahlst ja richtig!'],optionen:[
+       {text:'Ich war bei Tschaikowski!',braucht:['tsch_blatt1'],weiter:'t_tsch'},
+       {text:'Ich habe ein ganzes Notenblatt gefunden.',braucht:['blatt_ganz'],weiter:'ganzes'},
        {text:'Ich muss gleich weiter, Grischa!',immer:true,weiter:'weiter2'}]},
      wieder3:{lines:['D|Guten Tag! Du siehst aus, als hättest du viel erlebt.'],optionen:[
        {text:'Stimmt! Im Theater wird schon getanzt.',braucht:['akt2_ende'],weiter:'getanzt'},
        {text:'Woran sehen Sie das?',weiter:'schuhe'},
-       {text:'Kennen Sie jemanden vom Theater, Grischa?',weiter:'gehilfe'},
+       {text:'Haben Sie eine neue Walze, Grischa?',braucht:['auftrag3'],weiter:'t_walze'},
        {text:'Ich muss gleich weiter, Grischa!',immer:true,weiter:'weiter3'}]},
      wieder4:{lines:['D|In der ganzen Stadt liegt heute etwas in der Luft.'],optionen:[
        {text:'Das ist die Aufführung! Bald ist es so weit.',nicht:['akt4_ende'],weiter:'t_auffuehrung'},
        {text:'Ich rieche nur Ihre Mandeln.',weiter:'mandeln'},
-       {text:'Kennen Sie jemanden vom Theater, Grischa?',weiter:'gehilfe'},
        {text:'Ich muss gleich weiter, Grischa!',immer:true,weiter:'weiter4'}]},
      wieder5:{lines:['D|Hörst du das? Die ganze Stadt summt jetzt die Melodien aus dem Ballett!'],optionen:[
        {text:'Ich habe die Aufführung gesehen, Grischa!',braucht:['akt4_ende'],weiter:'nachher'},
@@ -94,15 +123,31 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      weiter4:{lines:['D|Dann lauf, es liegt ja etwas in der Luft! Pass auf dich auf.'],optionen:[{text:'Bis bald, Grischa!',ende:true}]},
      weiter5:{lines:['D|Komm bald wieder! Mit dir plaudere ich immer gern.'],optionen:[{text:'Bis bald, Grischa!',ende:true}]},
      finger:{lines:['D|Ha, und wie! Dank dir kann ich wieder selbst kurbeln.'],optionen:[{text:'Das freut mich!',ende:true}]},
-     eilig:{lines:['D|Gerannt? Und wohin so eilig, wenn ich fragen darf?'],optionen:[
-       {text:'Kennen Sie jemanden vom Theater, Grischa?',weiter:'gehilfe'},
+     /* Der Tipp zum Schloss: Erstauskunft (gehilfe), erste Nachfrage (tipp2) und weitere Nachfrage (tipp3), jeweils neu formuliert und nie deutlicher als Pips Stufen am Schloss (Stufe 2: „Vielleicht steht die Zahl ja irgendwo hier im Raum.“) */
+     gehilfe:{lines:['D|Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.','D|Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.'],wissen:'tipp_gehilfe', // der Tipp zum Schloss ist Hilfe, keine Voraussetzung; kein verweis: Die Wahl ist nach dem Tipp weg
+       optionen:[
+       {text:'Danke für den Tipp, Grischa!',ende:true}]},
+     tipp2:{lines:['D|Ein Schloss im Büro, ja? Der Gehilfe nimmt Zahlen, die ihm ständig vor Augen sind.','D|Schau dich dort in Ruhe um, ob dir irgendwo eine Zahl auffällt.'],optionen:[
+       {text:'Das hilft mir noch nicht weiter, Grischa.',nicht:['geklaert:jahr1892'],weiter:'tipp3'},
+       {text:'Danke, Grischa!',ende:true}]},
+     tipp3:{lines:['D|Nicht aufgeben! Im Büro steht die Zahl bestimmt dort, wo jeder sie sieht.','D|Lass den Blick durch den Raum wandern, bis dir etwas mit Zahlen darauf auffällt.'],optionen:[
+       {text:'Danke, Grischa!',ende:true}]},
+     blatt:{lines:['D|Papier? Heute Morgen flog ein Blatt über den Platz.','D|Es blieb bei einem Stand mit Laternen hängen.'],optionen:[ // eine Richtung, nicht die Stelle (Pips dritte Stufe am Marktstand verweist hierher)
+       {text:'Ich finde den Stand nicht, Grischa.',nicht:['zehn_uhr'],weiter:'blatt2'},
+       {text:'Danke, Grischa!',ende:true}]},
+     blatt2:{lines:['D|Der Wind war heute früh ziemlich frech. Such die Stände noch einmal ab, auch dicht über dem Boden.','D|Ein Blatt, das dort nicht hingehört, fällt dir bestimmt auf.'],optionen:[ // nie deutlicher als Pips Stufe 2 am Marktstand
+       {text:'Danke, Grischa!',ende:true}]},
+     eilig_a:{lines:['D|Gerannt? Und wohin so eilig, wenn ich fragen darf?'],optionen:[
+       {text:'Kennen Sie jemanden vom Theater, Grischa?',nicht:['gelernt:tipp_gehilfe','geklaert:jahr1892'],weiter:'gehilfe'},
        {text:'Haben Sie hier Papier gesehen?',nicht:['zehn_uhr'],weiter:'blatt'},
        {text:'Das verrate ich nicht!',ende:true}]},
-     gehilfe:{lines:['D|Tschaikowskis Gehilfe kauft bei mir oft Mandeln. Er klagt, dass er sich keine Zahlen merken kann.','D|Darum nimmt er für seine Schlösser Zahlen, die er vor Augen hat. Zu Hause die Hausnummer, im Büro eine, die man sieht, sobald man hereinkommt.'],wissen:'tipp_gehilfe', // der Tipp zum Schloss ist Hilfe, keine Voraussetzung
-       verweis:['D|Den Gehilfen kennst du schon von mir. Steht bestimmt in deinem Notizbuch!'],optionen:[
-       {text:'Danke für den Tipp, Grischa!',ende:true}]},
-     blatt:{lines:['D|Papier? Heute Morgen flog ein Blatt über den Platz.','D|Es blieb bei einem Stand mit Laternen hängen.'],optionen:[ // eine Richtung, nicht die Stelle (Pips dritte Stufe am Marktstand verweist hierher)
-       {text:'Danke, Grischa!',ende:true}]},
+     eilig_b:{lines:['D|Gerannt? Und wohin so eilig, wenn ich fragen darf?'],optionen:[
+       {text:'Ich komme beim Schloss im Büro nicht weiter, Grischa.',nicht:['geklaert:jahr1892'],weiter:'tipp2'},
+       {text:'Haben Sie hier Papier gesehen?',nicht:['zehn_uhr'],weiter:'blatt'},
+       {text:'Das verrate ich nicht!',ende:true}]},
+     eilig_c:{lines:['D|Gerannt? Und wohin so eilig, wenn ich fragen darf?'],optionen:[
+       {text:'Haben Sie hier Papier gesehen?',nicht:['zehn_uhr'],weiter:'blatt'},
+       {text:'Das verrate ich nicht!',ende:true}]},
      t_tsch:{lines:['D|Beim großen Tschaikowski! Und, war er freundlich zu dir?'],optionen:[
        {text:'Sehr freundlich!',weiter:'t_tsch_r'},
        {text:'Er hatte viel zu tun.',weiter:'t_tsch_r'}]},
@@ -111,7 +156,6 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      ganzes:{lines:['D|Ein ganzes Blatt! Dann hat sich das Suchen gelohnt.'],optionen:[
        {text:'Das finde ich auch!',ende:true}]},
      getanzt:{lines:['D|Getanzt, schau an! Das muss schön aussehen.'],optionen:[
-       {text:'Haben Sie deshalb eine neue Walze, Grischa?',braucht:['auftrag3'],weiter:'t_walze'},
        {text:'Ja, und wie!',ende:true}]},
      schuhe:{lines:['D|An deinen Schuhen! Wer so viel Schnee daran hat, war überall.'],optionen:[
        {text:'Ha, stimmt!',ende:true}]},

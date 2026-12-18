@@ -157,10 +157,13 @@ test('Gemälde und Plakat nennen nur, was im Bild zu sehen ist, und verraten das
 
 test('Gespräche: Wissen kommt einmal ganz, danach ein kurzer Verweis aufs Notizbuch; keine Antwort trägt eine Merkflagge nicht gelernt (die Anfangsszene läuft nur einmal)',()=>{
   for(const[rid,o]of alleOrte().filter(([,o])=>o.art==='gespraech')){
-    for(const a of antworten(o))assert.ok(!(a.nicht||[]).some(f=>f.startsWith('gelernt:')),rid+'.'+o.id+': '+a.text+' trägt nicht '+a.nicht);
+    /* Ausnahme (18.12.2026, Grischa): Führt jede Antwort auf einen Wissensknoten nur mit nicht gelernt:<wissen> hin, kann der Knoten nie ein zweites Mal kommen; er braucht dann keinen Verweis. */
+    const nurEinmal=kid=>{const n=o.knoten[kid],hin=antworten(o).filter(a=>a.weiter===kid);return!!n.wissen&&hin.length>0&&hin.every(a=>(a.nicht||[]).includes('gelernt:'+n.wissen))};
+    for(const[kid,n]of Object.entries(o.knoten))for(const a of n.optionen)for(const f of (a.nicht||[]).filter(f=>f.startsWith('gelernt:')))assert.ok(a.weiter&&nurEinmal(a.weiter)&&f==='gelernt:'+o.knoten[a.weiter].wissen,rid+'.'+o.id+': '+a.text+' trägt nicht '+a.nicht);
     if(o.id==='tsch_anfang')continue;
     for(const[kid,n]of Object.entries(o.knoten))if(n.wissen){
       const w=rid+'.'+o.id+':'+kid;
+      if(nurEinmal(kid)){assert.equal(n.verweis,undefined,w+': die Wahl ist nach dem Lesen weg, kein verweis nötig');continue}
       assert.ok(Array.isArray(n.verweis)&&n.verweis.length===1,w+' ohne verweis');
       assert.ok(/Notizbuch/.test(n.verweis[0]),w+': der Verweis nennt das Notizbuch nicht');
       assert.ok(n.verweis[0].length<n.lines.join(' ').length,w+': der Verweis ist nicht kürzer als das Wissen');
@@ -559,14 +562,13 @@ test('Drehorgelspieler: eigenes Gespräch neben der Drehorgel, der Tipp zum Schl
   const text=k[1].lines.join(' ')+' '+KATALOG.wissen.tipp_gehilfe.text;
   assert.ok(!/\d|Kalender|1892/.test(text),'der Tipp verrät zu viel: '+text);
   assert.ok(/Zahl/.test(text)&&/Gehilfe/.test(text));
-  assert.ok(Array.isArray(k[1].verweis),'beim zweiten Mal ein kurzer Verweis statt einer Merkflagge an der Antwort');
-  for(const a of antworten(s))if(a.weiter===k[0])assert.equal(a.nicht,undefined);
-  for(const[rid,o]of alleOrte()){ // in keiner Bedingung
-    const bed=[...(o.braucht||[]),...((o.zeige||{}).wenn||[]),...((o.zeige||{}).nicht||[]),...(o.reaktionen||[]).filter(r=>!Array.isArray(r)).flatMap(r=>[...(r.wenn||[]),...(r.nicht||[])]),
-      ...(o.start||[]).flatMap(e=>[...(e.wenn||[]),...(e.nicht||[])]),...antworten(o).flatMap(a=>[...(a.braucht||[]),...(a.nicht||[])])];
+  /* Entscheidung 18.12.2026: Die Theaterfrage steht nur, solange der Tipp nicht gehört und das Schloss nicht offen ist; dafür stehen gelernt:tipp_gehilfe und geklaert:jahr1892 in Bedingungen (mehr Zustände im Suchlauf, gewollt) */
+  for(const a of antworten(s))if(a.weiter===k[0])assert.deepEqual(a.nicht,['gelernt:tipp_gehilfe','geklaert:jahr1892']);
+  assert.equal(k[1].verweis,undefined,'kein Verweis: Die Wahl ist nach dem Tipp weg');
+  for(const[rid,o]of alleOrte()){ // der Tipp ist Hilfe: kein Ort des Hauptwegs verlangt ihn
+    const bed=[...(o.braucht||[]),...((o.zeige||{}).wenn||[]),...((o.zeige||{}).nicht||[]),...(o.reaktionen||[]).filter(r=>!Array.isArray(r)).flatMap(r=>[...(r.wenn||[]),...(r.nicht||[])])];
     assert.ok(!bed.includes('gelernt:tipp_gehilfe'),rid+'.'+o.id);
   }
-  assert.ok(!PRUEFUNG.wirksameFlaggen(RAEUME).has('gelernt:tipp_gehilfe'),'der Tipp verdoppelt den Suchlauf nicht');
   assert.ok(/^D\|/.test(k[1].lines[0]),'der Drehorgelspieler spricht selbst (Sprecher D)');
   assert.ok(Object.values(s.knoten).some(n=>/Kurbel|Drehorgel/.test(n.lines.join(' '))),'er verweist auf die Drehorgel');
 });
