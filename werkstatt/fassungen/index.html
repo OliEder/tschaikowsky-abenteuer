@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Fassungen der Stücke – Werkstatt</title>
+<style>
+*{box-sizing:border-box}
+html{touch-action:manipulation}
+body{margin:0;font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;line-height:1.45}
+a{color:#7a2e1d}
+button,select,input,textarea{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+.sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.kopf{display:flex;align-items:center;gap:12px;padding:6px 14px;background:#7a2e1d;color:#fff}
+.kopf h1{font-size:1.05rem;margin:0}
+.kopf a{color:#fff;margin-left:auto}
+main{max-width:1500px;margin:0 auto;padding:8px 14px 40px}
+h2{font-size:1.2rem;margin:.2em 0 .3em}
+h3{font-size:1rem;margin:0}
+p{margin:.35em 0}
+.klein{font-size:.85rem}
+.erkl{background:#fff;border:2px solid #e0d2b4;border-radius:12px;padding:6px 14px 10px;margin:8px 0}
+.erkl details{margin-top:4px}
+.erkl summary{cursor:pointer;font-weight:700;color:#7a2e1d;min-height:36px;display:flex;align-items:center}
+.erkl ul{margin:.3em 0;padding-left:1.2em}
+.erkl li{margin:.2em 0}
+.zz-bsp{display:inline-block;min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.leiste{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;background:#fff;border:2px solid #e0d2b4;border-radius:12px;padding:6px 12px;margin:8px 0}
+.leiste .grp{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.leiste .grp>b{font-size:.9rem}
+.chip,.knopf{min-height:40px;padding:0 12px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
+.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+.chip[disabled],.knopf[disabled]{opacity:.45;cursor:not-allowed}
+.knopf.haupt{background:#2a6fdb;border-color:#2a6fdb;color:#fff;font-weight:700}
+.knopf.laeuft{background:#a8420a;border-color:#a8420a;color:#fff}
+.karten{display:grid;gap:16px}
+.karte{background:#fffdf6;border:2px solid #cdb98a;border-radius:14px;padding:10px 14px 12px}
+.karte>header{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.karte>header .takte{margin:0;font-size:.9rem;color:#6b5a2a}
+.befund{background:#fff1c9;border-left:5px solid #c98a00;padding:4px 10px;border-radius:0 8px 8px 0}
+.plan{margin:.4em 0}
+.fassungen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:12px;margin:8px 0}
+.fassung{background:#fff;border:2px solid #e0d2b4;border-radius:12px;padding:8px 10px 10px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.fassung[data-art=heute]{border-color:#c98a00}
+.fassung[data-art=original]{border-color:#2f7d3a}
+.fassung[data-art=einfach]{border-color:#2a6fdb}
+.fassung.leer{background:#f4eee0;border-style:dashed}
+.marke{display:inline-block;font-size:.8rem;font-weight:700;border-radius:8px;padding:1px 8px;margin-left:6px;vertical-align:1px;border:2px solid currentColor}
+.marke.gut{color:#1f6a2b}
+.marke.schlecht{color:#a02a14}
+.marke.neutral{color:#4a4338}
+.meta{font-size:.88rem;color:#4a4338;margin:0}
+.bild{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sys{position:relative;min-width:0;max-width:100%}
+.sys svg.noten{display:block;width:100%;height:auto;background:#fffdf5;border-radius:6px}
+.noten .ls,.noten .hl,.noten .st,.noten .fl{stroke:#222;stroke-width:.35;fill:none}
+.noten .n{fill:#222}.noten .n.offen{fill:none;stroke:#222;stroke-width:.5}
+.noten .tk{font-size:6px;font-weight:700;fill:#222}.noten .vz{fill:none;stroke:#222;stroke-width:.55;stroke-linecap:round}.noten .pk{fill:#222}
+.noten .sl{fill:none;stroke:#222;stroke-linecap:round;stroke-linejoin:round}
+.noten .tl{stroke:#222;stroke-width:.35}
+.noten .ss{fill:#222}
+.noten ellipse.n.klingt{fill:#e0a400;stroke:#e0a400;filter:drop-shadow(0 0 1.2px #e0a400)}
+.noten .kopf.klingt{fill:#e0a400;filter:drop-shadow(0 0 1.2px #e0a400)}
+.zz{position:relative;height:1.55em;margin-top:-2px}
+.zz span{position:absolute;top:0;transform:translateX(-50%);font-size:.82rem;line-height:1.4;min-width:1.2em;text-align:center;font-variant-numeric:tabular-nums;color:#4a4338;padding:0 1px;border-radius:5px}
+.zz span.eins{font-weight:800;color:#1b1b1b;font-size:.95rem}
+.zz span.auf{font-weight:600}
+.zz span.neben{color:#8a7e66;font-weight:400}
+.zz span.pau{opacity:.65}
+.zz i.zk{position:absolute;left:3px;top:.15em;font-size:.68rem;font-style:normal;color:#8a7e66;letter-spacing:.02em}
+.zz span.jetzt{background:#ffd23f;color:#1b1b1b}
+.hinweise{margin:0;padding-left:1.1em;font-size:.86rem;color:#4a4338}
+.hinweise li{margin:.15em 0}
+.knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.knoepfe .grup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.status{font-size:.86rem;color:#4a4338;min-height:1.3em;margin:0}
+.status.fehler{color:#a02a14;font-weight:700}
+.grund{font-size:.84rem;color:#a02a14;margin:0}
+.wahl{border:2px solid #e0d2b4;border-radius:12px;padding:6px 12px 8px;margin:6px 0 0;background:#fff}
+.wahl legend{font-weight:700;padding:0 6px}
+.wahl label{display:flex;align-items:flex-start;gap:8px;min-height:40px;padding:4px 0;cursor:pointer}
+.wahl input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#7a2e1d}
+.wahl .nein{opacity:.55;cursor:not-allowed}
+.wahl .empf{font-size:.8rem;font-weight:700;color:#1f6a2b;margin-left:6px}
+.ausw{background:#fff;border:2px solid #2a6fdb;border-radius:12px;padding:8px 14px 12px;margin:16px 0}
+.ausw textarea{width:100%;min-height:9em;border:2px solid #cdb98a;border-radius:8px;padding:6px 8px;background:#fffdf5;resize:vertical}
+.ausw output{display:block;word-break:break-all;font-size:.85rem;margin:6px 0}
+.reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+/* das Notenspiel in der Werkstatt (Kern: ansicht/notenspiel/kern.js) */
+#spiel{position:fixed;inset:0;z-index:50;background:#fdf8ee;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#spiel[hidden]{display:none}
+#kernhost{position:absolute;inset:44px 10px 8px}
+#spiel .leiste2{position:absolute;left:10px;right:10px;top:4px;height:38px;display:flex;align-items:center;gap:10px;z-index:3}
+#spiel .zu{margin-left:auto;min-height:36px;padding:0 12px;flex:none}
+#spiel .titelzeile{font-size:.85rem;font-weight:700;color:#7a2e1d;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#spiel .ergebnis{position:absolute;inset:44px 10px 8px;z-index:4;background:#fdf8ee;border:2px solid #e0d2b4;border-radius:14px;padding:10px 14px;overflow:auto}
+#spiel .ergebnis[hidden]{display:none}
+@media (max-height:420px){
+  .kopf{padding:3px 10px}
+  main{padding:4px 10px 24px}
+  .erkl{padding:2px 10px 6px}
+  .chip,.knopf{min-height:38px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="kopf"><h1>Fassungen der Stücke: anhören und spielen</h1><a href="../">Werkstatt</a></header>
+<main>
+<section class="erkl" aria-labelledby="erkl-h">
+  <h2 id="erkl-h">Worum es geht</h2>
+  <p>Wenn wir ein Stück vereinfachen, müssen das Gespielte, das Geschriebene und das Gehörte übereinstimmen (oder klar getrennt sein), und Taktart und Zählweise sind die des Originals. Je Stück stehen hier die Fassungen nebeneinander: wie heute im Spiel, das Original nach der Partitur und, wo der Plan es vorsieht, eine vereinfachte mit echter Taktart. Vergleiche je Karte, ob die Noten (mit den Zählzeiten darunter) zu dem passen, was du hörst („Diese Noten anhören“, „Orchester leise dazu“) und was du im Notenspiel spielst, und wähle unten je Stück, wie es ins Spiel kommen soll.</p>
+  <details>
+    <summary>Was ich vergleichen soll, und wie ich die Zeichen lese</summary>
+    <ul>
+      <li>Passt das Gehörte („Diese Noten anhören“) zum Orchester („Orchester leise dazu“)? Klingt die vereinfachte Fassung wie eine Vereinfachung des Originals oder wie ein anderes Stück?</li>
+      <li>Passen die Zählzeiten unter den Noten zu dem, was man beim Mitzählen hört (Klick, Eins betont)? Bei „heute“ zählt das Spiel bei fünf Stücken „1 2 1 2“, wo die Partitur „1 2 3 4“ oder „1 2 3“ hat.</li>
+      <li>Unter den Noten: <b class="zz-bsp">1</b> die Eins (Takteinsatz), <span class="zz-bsp">2</span> weitere Zählzeiten, <span class="zz-bsp">+</span> der halbe Schlag („und“), <span class="zz-bsp">·</span> dazwischen. Die goldene Note leuchtet mit, solange sie klingt.</li>
+      <li>Die Buchstaben der Wahl stammen aus dem Plan zu den Takten (<code>docs/arbeit/kern.md</code>): <b>A</b> das Original, <b>B</b> die vereinfachte Fassung samt passender Aufnahme, <b>C</b> die vereinfachte Fassung zum Spielen und das Original getrennt zum Hören.</li>
+      <li>Im Notenspiel kann das Spiel heute nur Achtel, Viertel, Halbe, Ganze und deren Punktierte zeichnen und keine Pausen zwischen Noten: Bei Fassungen mit Sechzehnteln, Triolen oder Pausen steht beim Knopf, warum es dort noch nicht geht.</li>
+    </ul>
+  </details>
+</section>
+
+<section class="leiste" id="leiste" aria-label="Einstellungen für alle Karten">
+  <div class="grp" role="group" aria-label="Ausschnitt"><b>Ausschnitt</b>
+    <button type="button" class="chip" data-wahl="laenge" data-wert="spiel" aria-pressed="true">Takte wie im Spiel</button>
+    <button type="button" class="chip" data-wahl="laenge" data-wert="lang" aria-pressed="false">Längere Fassung</button></div>
+  <div class="grp" role="group" aria-label="Klang beim Anhören"><b>Klang</b>
+    <button type="button" class="chip" data-wahl="klang" data-wert="klavier" aria-pressed="true">Klavier</button>
+    <button type="button" class="chip" data-wahl="klang" data-wert="floete" aria-pressed="false">Flöte</button></div>
+  <div class="grp" role="group" aria-label="Tempo beim Anhören"><b>Tempo</b>
+    <button type="button" class="chip" data-wahl="tempo" data-wert="schnecke" aria-pressed="false">Schnecke 60 %</button>
+    <button type="button" class="chip" data-wahl="tempo" data-wert="spaziergang" aria-pressed="false">Spaziergang 80 %</button>
+    <button type="button" class="chip" data-wahl="tempo" data-wert="original" aria-pressed="true">Original</button></div>
+  <div class="grp" role="group" aria-label="Dazu"><b>Dazu</b>
+    <button type="button" class="chip" data-schalter="klick" aria-pressed="true">Klick auf die Zählzeiten</button>
+    <button type="button" class="chip" data-schalter="orchester" aria-pressed="false">Orchester leise dazu</button></div>
+  <div class="grp" role="group" aria-label="Instrument im Notenspiel"><b>Im Notenspiel</b>
+    <button type="button" class="chip" data-wahl="spielInst" data-wert="floete" aria-pressed="true">Flöte</button>
+    <button type="button" class="chip" data-wahl="spielInst" data-wert="klavier" aria-pressed="false">Klavier</button>
+    <button type="button" class="chip" data-wahl="spielInst" data-wert="triangel" aria-pressed="false">Triangel</button></div>
+  <p class="klein" id="leiste-hinweis" style="flex-basis:100%;margin:0" aria-live="polite"></p>
+</section>
+
+<p id="laden" role="status">Die Noten werden geladen …</p>
+<p id="fehler" class="status fehler" role="alert" hidden></p>
+<div id="karten" class="karten"></div>
+
+<section class="ausw" aria-labelledby="ausw-h">
+  <h2 id="ausw-h">Meine Auswahl</h2>
+  <p class="klein">Dieser Text ändert sich mit deiner Wahl auf den Karten und steht auch in der Adresse dieser Seite.</p>
+  <label for="ausw-text" class="sr">Auswahl als Text</label>
+  <textarea id="ausw-text" readonly></textarea>
+  <div class="reihe"><button type="button" class="knopf haupt" id="kopieren">Text kopieren</button><button type="button" class="knopf" id="kopieren-adresse">Adresse kopieren</button><span class="status" id="kopiert" role="status" aria-live="polite"></span></div>
+  <output id="ausw-adresse" for="ausw-text"></output>
+</section>
+</main>
+
+<div id="spiel" role="dialog" aria-modal="true" aria-label="Notenspiel" hidden>
+  <div class="leiste2"><div class="titelzeile" id="spiel-titel"></div><button type="button" class="knopf zu" id="spiel-zu">Schließen</button></div>
+  <div id="kernhost"></div>
+  <section class="ergebnis" id="spiel-ergebnis" aria-live="polite" hidden></section>
+</div>
+
+<script src="../../raeume/katalog.js"></script>
+<script src="../puzzle/noten.js"></script>
+<script src="../../ansicht/notenbild.js"></script>
+<script src="../../ansicht/notenspiel/rein.js"></script>
+<script src="../../ansicht/notenspiel/kern.js"></script>
+<script src="rein.js"></script>
+<script src="fassungen.js"></script>
+</body>
+</html>

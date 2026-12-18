@@ -1,0 +1,294 @@
+{
+ "format": 2,
+ "id": "marsch-einfach",
+ "titel": "Marsch (vereinfacht, nur Melodie)",
+ "komponist": "Peter Tschaikowski",
+ "werk": "Der Nussknacker op. 71, Nr. 2 (Marche)",
+ "quelle": {
+  "partitur": {
+   "datei": "IMSLP03433 (P. Jurgenson 1892, Nachdruck Broude Brothers B.B. 47)",
+   "seiten": "48–49 (PDF 1–2)",
+   "takte": "1–8"
+  },
+  "klavierauszug": {
+   "datei": "IMSLP30803 (S. Tanejew, Jurgenson)",
+   "seiten": "PDF-Seite 18",
+   "takte": "1–16"
+  },
+  "abgleich": {
+   "datei": "IMSLP #263374 (Suite op. 71a, gesetzt von Daniel Rosen mit LilyPond 2.19.33, 2016; CC BY-NC-SA 4.0)",
+   "seiten": "22–25",
+   "takte": "1–16",
+   "verfahren": "Tonhöhen je Takt und Stimme aus der PDF gelesen (pdfnoten.py), Rhythmus am Bild"
+  },
+  "abschrift": "klang/abschrift/marsch.py (15.12.2026, nach Abgleich korrigiert)",
+  "angaben": "Vortragsangaben gelesen aus IMSLP263374-PMLP03607-The_Nutcracker_Suite.pdf S. 22–27 mit klang/angaben.py"
+ },
+ "tonart": "G-Dur",
+ "takt": "4/4",
+ "viertel_je_takt": 4,
+ "tempo": {
+  "bezeichnung": "Tempo di marcia viva",
+  "einheit": "viertel",
+  "wert": 144,
+  "quelle": "Klavierauszug Tanejew (♩ = 144); Partitur ohne Metronomzahl",
+  "render": 126,
+  "render_grund": "etwas ruhiger als ♩ = 144, damit Takte 1–16 gut 30 s dauern und die Kinder mitkommen"
+ },
+ "taktzahl": 8,
+ "erster_takt": 1,
+ "letzter_takt": 8,
+ "form": [
+  {
+   "name": "A Thema (Bläser)",
+   "von": 1,
+   "bis": 4
+  },
+  {
+   "name": "B Antwort (Violinen)",
+   "von": 5,
+   "bis": 8
+  }
+ ],
+ "phrasen": [
+  8,
+  16,
+  31,
+  40,
+  48,
+  63
+ ],
+ "ausschnitte": [
+  {
+   "von": 1,
+   "bis": 8,
+   "grund": "Fassung aus werkstatt/fassungen (Regel zaehlzeit)"
+  }
+ ],
+ "unsicher": [],
+ "auffuehrung": {
+  "seed": 1892,
+  "phrasierung": true,
+  "hall": {
+   "art": "bild",
+   "rt60": 1.5,
+   "trocken": 0.82,
+   "nass": 0.4
+  },
+  "pegel": {
+   "Flöte 1": 0
+  }
+ },
+ "stimmen": [
+  {
+   "id": "Flöte 1",
+   "instrument": "Flöte 1",
+   "rolle": "melodie",
+   "ereignisse": [
+    {
+     "takt": 1,
+     "beginn": 0,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 76
+    },
+    {
+     "takt": 1,
+     "beginn": 1,
+     "laenge": 1,
+     "midi": 74,
+     "dynamik": 76
+    },
+    {
+     "takt": 1,
+     "beginn": 2,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 76
+    },
+    {
+     "takt": 1,
+     "beginn": 3,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 76
+    },
+    {
+     "takt": 2,
+     "beginn": 4,
+     "laenge": 0.5,
+     "midi": 78,
+     "dynamik": 76
+    },
+    {
+     "takt": 2,
+     "beginn": 5,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 76
+    },
+    {
+     "takt": 2,
+     "beginn": 6,
+     "laenge": 2,
+     "midi": 76,
+     "dynamik": 76
+    },
+    {
+     "takt": 3,
+     "beginn": 8,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 76
+    },
+    {
+     "takt": 3,
+     "beginn": 9,
+     "laenge": 1,
+     "midi": 74,
+     "dynamik": 76
+    },
+    {
+     "takt": 3,
+     "beginn": 10,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 76
+    },
+    {
+     "takt": 3,
+     "beginn": 11,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 76
+    },
+    {
+     "takt": 4,
+     "beginn": 12,
+     "laenge": 0.5,
+     "midi": 78,
+     "dynamik": 76
+    },
+    {
+     "takt": 4,
+     "beginn": 13,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 76
+    },
+    {
+     "takt": 4,
+     "beginn": 14,
+     "laenge": 1.5,
+     "midi": 76,
+     "dynamik": 76
+    },
+    {
+     "takt": 5,
+     "beginn": 16,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 76
+    },
+    {
+     "takt": 5,
+     "beginn": 17,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 76
+    },
+    {
+     "takt": 5,
+     "beginn": 18,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 76
+    },
+    {
+     "takt": 5,
+     "beginn": 19,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 76
+    },
+    {
+     "takt": 6,
+     "beginn": 20,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 76
+    },
+    {
+     "takt": 6,
+     "beginn": 21,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 76
+    },
+    {
+     "takt": 6,
+     "beginn": 22,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 76
+    },
+    {
+     "takt": 6,
+     "beginn": 23,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 76
+    },
+    {
+     "takt": 7,
+     "beginn": 24,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 76
+    },
+    {
+     "takt": 7,
+     "beginn": 25,
+     "laenge": 0.5,
+     "midi": 63,
+     "dynamik": 76
+    },
+    {
+     "takt": 7,
+     "beginn": 26,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 76
+    },
+    {
+     "takt": 7,
+     "beginn": 27,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 76
+    },
+    {
+     "takt": 8,
+     "beginn": 28,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 76
+    },
+    {
+     "takt": 8,
+     "beginn": 29,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 76
+    },
+    {
+     "takt": 8,
+     "beginn": 30,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 76
+    }
+   ]
+  }
+ ]
+}

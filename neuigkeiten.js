@@ -2,6 +2,16 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.28.0-alpha',datum:'18.12.2026',
+  neu:['Der Drehorgelspieler auf dem Markt heißt jetzt Grischa. Er bittet dich zuerst, für ihn zu kurbeln, stellt sich dann vor und redet bei jedem Besuch über etwas anderes.',
+   'In der Loge schaust du mit Pip auf die Bühne: Ihr bleibt an eurem Platz, und ein Tipp auf ein Zeichen spielt das Stück sofort.',
+   'Das Mädchen hat zwei Zöpfe, von vorn, von der Seite und von hinten.'],
+  besser:['Der Marsch wird überall „eins, zwei, drei, vier“ gezählt, so wie er in den Noten steht.',
+   'Grischa stellt keine Frage mehr, deren Antwort du schon kennst. Kommst du am Schloss im Büro nicht weiter, kannst du ihn noch einmal fragen.',
+   'Pip spricht vor dem Bild im Büro nicht mehr über ein Jahr, das noch in der Zukunft liegt.'],
+  bekannt:['Sechs Stücke stehen im Notenbild noch mit doppelt so langen Noten und einer anderen Taktangabe als im Original (zum Beispiel der Trepak). Das wird berichtigt.',
+   'Wer am Klavier bei Tschaikowski selbst spielen will, hört dabei noch Musik im Hintergrund.',
+   'In der Loge stehen Kind und Pip noch vor der Brüstung statt dahinter.']},
  {version:'0.27.0-alpha',datum:'18.12.2026',
   neu:['Alle Noten im Spiel sehen jetzt aus wie in einem gedruckten Notenheft: Schlüssel, Notenköpfe, Vorzeichen und Pausen haben eine echte Notenschrift.',
    'Achtelnoten, die zusammengehören, sind mit einem Balken verbunden.'],

@@ -11,7 +11,7 @@ Vor jedem Auftrag, der Bilder, Bildfolgen, Aufnahmen oder eine Mechanik braucht 
 | [`figuren-weitere.md`](figuren-weitere.md) | Und die Personen, die nur in einem Raum stehen (Händlerin, Wirt, Tänzer, …)? | 36 | 18 |
 | [`gegenstaende.md`](gegenstaende.md) | Welche Gegenstände, Instrumente, Karten, Oberflächenbilder gibt es? | 105 | 17 |
 | [`aufnahmen.md`](aufnahmen.md) | Welche Musikstücke, Einzeltöne, Stimmen gibt es? | 76 | 13 |
-| [`werkstatt.md`](werkstatt.md) | Welche Mechaniken und Rätselarten gibt es, welche Probeseiten? | 31 | 0 |
+| [`werkstatt.md`](werkstatt.md) | Welche Mechaniken und Rätselarten gibt es, welche Probeseiten? | 32 | 0 |
 | [`raeume.md`](raeume.md) | Welcher Raum hat welche Bilder, Figuren, Rätsel? | 24 | 0 |
 
 Beschreibung fehlt bei 0 Einträgen (davon 0 Pflicht: Szenenbilder und Standbilder der Figuren). Liste: `node tools/inventar.js --luecken`.
