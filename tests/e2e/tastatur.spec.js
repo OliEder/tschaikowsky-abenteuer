@@ -156,7 +156,13 @@ test.describe('Steuerung mit der Tastatur (A21)', () => {
     await expect(page.locator('#tasche.leuchtet')).toHaveCount(1);
     await page.waitForFunction(() => document.querySelector('#p .antw .opt') || document.querySelector('#nx'));
     while (await page.locator('#nx').count()) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
-    await page.locator('#gend, #p .antw .opt').first().click();
+    // Das Geschenk endet nicht mit der ersten Antwort: „Vielen Dank!“ führt zur Vorstellung („Ich heiße übrigens Grischa“), erst dort kann das Gespräch enden.
+    await page.locator('#p .antw .opt', { hasText: 'Vielen Dank!' }).click();
+    await expect(page.locator('#p')).toContainText('Grischa');
+    expect(await page.evaluate(() => W.busy)).toBe(true);
+    await page.waitForFunction(() => document.querySelector('#p .antw .opt') || document.querySelector('#nx'));
+    while (await page.locator('#nx').count()) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
+    await page.locator('#p .antw .opt', { hasText: 'Freut mich, Grischa!' }).click();
     await expect.poll(() => page.evaluate(() => W.busy)).toBe(false);
   });
 });

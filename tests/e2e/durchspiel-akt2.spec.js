@@ -22,7 +22,7 @@ function standNachAkt1() {
   if (startCache) return startCache;
   const tuer = Object.entries(RAEUME).flatMap(([r, x]) => x.orte.filter(o => o.art === 'ausgang' && o.akt_ende === 1).map(o => [r, o]))[0];
   if (!tuer) throw new Error('kein Ausgang mit akt_ende:1 in den Daten');
-  const lauf = PRUEFUNG.loesbar(RAEUME, KOMBI, START, ZIEL_AKT1, { karte: KARTE, max: 50000, alle: true });
+  const lauf = PRUEFUNG.loesbar(RAEUME, KOMBI, START, ZIEL_AKT1, { karte: KARTE, max: 100000, alle: true });
   const da = lauf.alle.filter(z => ZIEL_AKT1(z) && (tuer[1].braucht || []).every(f => z.flaggen[f]) && !z.erledigt[tuer[0] + '.' + tuer[1].id] && z.raum === tuer[0]);
   if (!da.length) throw new Error('der Suchlauf kennt keinen Stand am Ende von Akt 1 im Raum ' + tuer[0]);
   da.sort((a, b) => Object.keys(b.flaggen).length - Object.keys(a.flaggen).length || JSON.stringify(a).localeCompare(JSON.stringify(b)));
