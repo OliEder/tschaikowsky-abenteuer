@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const{liste}=require('./skripte.js');
 
-const FEST=['index.html','welt.css','manifest.webmanifest']; // dazu kommen die Skripte aus skripte.json (Quelle der Liste; so geht keine Teildatei vergessen)
+const FEST=['index.html','welt.css','manifest.webmanifest','rechtliches.html']; // dazu kommen die Skripte aus skripte.json (Quelle der Liste; so geht keine Teildatei vergessen)
 const wurzel=root=>[...FEST,...liste(root)];
 const ORDNER=['audio/vo','audio/instr','audio/nk','audio/stuecke','audio/spiel','img']; // audio/stuecke: Musik der Spielwelt samt zeiten.json
 const MUSIK='audio/nk/ganz'; // gehört zum Musikpaket, nicht zum Grundpaket, und ist freiwillig

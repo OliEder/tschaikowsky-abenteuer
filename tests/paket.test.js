@@ -101,7 +101,7 @@ test('Kommandozeile: unbekanntes Argument Exit 2, kaputtes sw.js Exit 1, --pruef
 
 test('baue: jede Datei aus skripte.json ist im Grundpaket (auch in Unterordnern), vor den Ordnern, in der Reihenfolge der Liste; eine fehlende ist ein Fehler',(t)=>{
   const{root}=werkstatt(t),g=baue(root).grund;
-  assert.deepEqual(g.slice(0,7),['index.html','welt.css','manifest.webmanifest','data.js','ansicht.js','ansicht/raetsel/zuordnen.js','app.js']);
+  assert.deepEqual(g.slice(0,8),['index.html','welt.css','manifest.webmanifest','rechtliches.html','data.js','ansicht.js','ansicht/raetsel/zuordnen.js','app.js']);
   fs.rmSync(path.join(root,'ansicht/raetsel/zuordnen.js'));
   assert.throws(()=>baue(root),/fehlt: ansicht\/raetsel\/zuordnen\.js/);
 });

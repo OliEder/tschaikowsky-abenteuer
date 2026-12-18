@@ -1,9 +1,10 @@
 {
- "version": "1c77d7e9b733",
+ "version": "c27a7e53be11",
  "grund": [
   "index.html",
   "welt.css",
   "manifest.webmanifest",
+  "rechtliches.html",
   "data.js",
   "raeume/_anfang.js",
   "raeume/markt.js",
@@ -705,7 +706,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 44785646,
+  "grund": 44792372,
   "musik": 0
  }
 }
