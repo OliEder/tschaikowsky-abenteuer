@@ -133,7 +133,7 @@ const REGEL='Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimme
 /* Höhe des Kindes wie in ansicht.js (PROPORTION: vorn y 92 30 Einheiten, hinten y 64 22, dazwischen linear) mal massstab des Raums */
 const skala=y=>22+Math.min(1,Math.max(0,(y-64)/28))*8,kind=(rid,y)=>skala(y)*(RAEUME[rid].massstab??1);
 const MASSSTAB={foyer:1.05,theater_aussen:0.95,buero:1.7,arbeitszimmer:1.45,markt:1.1,buchladen_aussen:1.05,buchladen:0.8,
-  ballettsaal:1.4,zuschauerraum:1.2,orchestergraben:1.3,suesswaren_aussen:1.15,suesswaren:1.2,buehnenbau_aussen:1.05,buehnenbau:1.0,
+  ballettsaal:1.4,zuschauerraum:0.85,orchestergraben:1.3,suesswaren_aussen:1.15,suesswaren:1.2,buehnenbau_aussen:1.05,buehnenbau:1.0,
   kaffeehaus_aussen:0.9,kaffeehaus:1.3,teestube:1.15,hafen:0.85,instrumentenbauer_aussen:0.9,instrumentenbauer:1.6,probebuehne:1.2,kulissenlager:1.2,loge:1.2}; // Akt 4: probebuehne und kulissenlager sind geschätzt, nicht gemessen // gemessen an den Bildern (docs/arbeit/kern.md, K19c)
 /* Maße aus ansicht.js (strang/ansicht, A16c): PROPORTION.HELD_BASIS 20 (Kind 12 breit, 20 hoch im Grundmaß), Pip 6,1 breit und 10 hoch, 7,9 bis 14 neben der Mitte,
    links vom Kind (pipLinks), rechts, wenn er links aus dem Bild ragte. Der sichtbare Körper des Kindes ist etwa 0,4 seiner Höhe breit. */

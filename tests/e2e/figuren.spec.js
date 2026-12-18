@@ -563,3 +563,93 @@ test.describe('Blickrichtung und Abstand (A19d)', () => {
     for (const b of r.alle) expect(['rechts', 'links', 'vorn']).toContain(b);
   });
 });
+
+/* ---------- Laufen mit Bildfolge (Auftrag A) ---------- */
+test.describe('Laufen mit Bildfolge', () => {
+  /* Läuft ein Stück (gehe) und sammelt dabei, was zu sehen ist; die Voreinstellung der Tests ist „Bewegung reduzieren“, hier ist sie aus */
+  async function laufeUndSammle(page, ziel) {
+    await page.evaluate(z => { window.__fertig = false; gehe(z, () => { window.__fertig = true; }); }, ziel);
+    const proben = [];
+    for (let i = 0; i < 150; i++) {
+      const p = await page.evaluate(() => {
+        const sicht = id => { const e = document.getElementById(id); return e && e.getAttribute('display') !== 'none'; };
+        const k = document.querySelector('#heldk image:not(#heldpip)');
+        return { fertig: window.__fertig, kindFolge: sicht('heldlaufg'), pipFolge: sicht('piplaufg'), vb: document.getElementById('heldlauf').getAttribute('viewBox'), pvb: document.getElementById('piplauf').getAttribute('viewBox'),
+          streifen: document.querySelector('#heldlauf image').getAttribute('href'), pstreifen: document.querySelector('#piplauf image').getAttribute('href'),
+          standSichtbar: k.getAttribute('display') !== 'none', stand: k.getAttribute('href'), x: W.z.pos[0] };
+      });
+      proben.push(p);
+      if (p.fertig) break;
+      await page.waitForTimeout(25);
+    }
+    return proben;
+  }
+  async function starteMarkt(page, spieler) {
+    await mitStand(page, marktStand({ spieler, flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.evaluate(() => { W.busy = false; });
+    await page.waitForTimeout(300);
+  }
+  test.describe('mit Bewegung', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+
+    test('Junge: nach rechts und links läuft die Bildfolge der Richtung, die Bilder wechseln, danach steht er wieder mit dem Standbild', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await starteMarkt(page, 'junge');
+      expect(await page.locator('#heldk image:not(#heldpip)').getAttribute('href')).toBe('img/spieler/junge.webp');
+      for (const [ziel, richtung] of [[[110, 88], 'rechts'], [[40, 88], 'links']]) {
+        const proben = await laufeUndSammle(page, ziel);
+        const laufend = proben.filter(p => p.kindFolge);
+        expect(laufend.length, richtung).toBeGreaterThan(5);
+        expect(new Set(laufend.map(p => p.vb)).size, richtung + ': die Bilder wechseln').toBeGreaterThanOrEqual(4);
+        for (const p of laufend) { expect(p.streifen).toBe(`img/anim/spieler/junge-lauf-${richtung}.webp`); expect(p.standSichtbar).toBe(false); }
+        for (const p of proben.filter(p => p.pipFolge)) expect(p.pstreifen).toBe(`img/anim/fig/pip-lauf-${richtung}.webp`);
+        expect(proben.some(p => p.pipFolge)).toBe(true);
+        await page.waitForTimeout(250);
+        expect(await page.evaluate(() => [document.getElementById('heldlaufg').getAttribute('display'), document.getElementById('piplaufg').getAttribute('display')])).toEqual(['none', 'none']);
+        expect(await page.locator('#heldk image:not(#heldpip)').getAttribute('href')).toBe('img/spieler/junge.webp');
+        expect(await page.locator('#heldk image:not(#heldpip)').evaluate(e => e.getAttribute('display'))).toBeNull();
+      }
+      expect(fehler).toEqual([]);
+    });
+
+    test('Junge: Größe und Fußpunkt der Bildfolge passen zum Standbild (kein Springen beim Wechsel)', async ({ page }) => {
+      await starteMarkt(page, 'junge');
+      const stand = await page.evaluate(() => { const r = document.querySelector('#heldk image:not(#heldpip)').getBoundingClientRect(); return { h: r.height, unten: r.bottom, mitte: r.left + r.width / 2 }; });
+      await page.evaluate(() => { window.__fertig = false; gehe([110, 88], () => { window.__fertig = true; }); });
+      await expect.poll(() => page.evaluate(() => document.getElementById('heldlaufg').getAttribute('display'))).toBe('inline');
+      const lauf = await page.evaluate(() => { const r = document.getElementById('heldlauf').getBoundingClientRect(); return { h: r.height, unten: r.bottom, x: W.z.pos[0] }; });
+      const einheit = await page.evaluate(() => document.querySelector('#sc').getScreenCTM().d);
+      expect(lauf.h / stand.h).toBeCloseTo(1, 1); // gleiche gezeichnete Höhe (20 Einheiten mal Maßstab)
+      expect(Math.abs((lauf.unten - stand.unten) - 0) / einheit).toBeLessThan(2.2); // die Füße stehen auf derselben Linie (bis auf das Hüpfen des Gleitens, hier keines)
+    });
+
+    test('Mädchen: hat keine Streifen, gleitet mit dem Standbild (Pip läuft mit seiner Bildfolge), kein Fehler', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await starteMarkt(page, 'maedchen');
+      const proben = await laufeUndSammle(page, [110, 88]);
+      expect(proben.length).toBeGreaterThan(5);
+      for (const p of proben) { expect(p.kindFolge).toBe(false); expect(p.standSichtbar).toBe(true); expect(p.stand).toBe('img/spieler/maedchen.webp'); }
+      expect(proben.some(p => p.pipFolge)).toBe(true);
+      expect(fehler).toEqual([]);
+    });
+
+    test('Die Streifen werden beim Betreten des Raums geladen (kein Aufblitzen)', async ({ page }) => {
+      await starteMarkt(page, 'junge');
+      const alle = await page.evaluate(() => Object.values(LAUF.geladen).map(i => i.complete && i.naturalWidth > 0));
+      expect(alle.length).toBe(8);
+      expect(alle.every(Boolean)).toBe(true);
+    });
+  });
+
+  test('Bewegung reduzieren: keine Bildfolge, die Figur wird versetzt und steht mit dem Standbild', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starteMarkt(page, 'junge');
+    const proben = await laufeUndSammle(page, [110, 88]);
+    expect(proben.every(p => !p.kindFolge && !p.pipFolge)).toBe(true);
+    expect(await page.evaluate(() => W.z.pos[0])).toBe(110);
+    expect(await page.locator('#heldk image:not(#heldpip)').getAttribute('href')).toBe('img/spieler/junge.webp');
+    expect(fehler).toEqual([]);
+  });
+});

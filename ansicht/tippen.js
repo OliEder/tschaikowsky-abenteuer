@@ -69,6 +69,7 @@ const abstandZu=o=>nebenAbstand(figurHoehe(o,raumMass()),skala(o.y,raumMass())/P
 function zurFigurSchauen(figurLinks){
   const k=$('#heldk');if(!k)return;
   k.setAttribute('transform',figurLinks?'scale(-1 1)':'');
+  if(RAEUME[W.z.raum].tiefe)return pipStellen(W.z.pos[0],W.z.pos[1],figurLinks); // Tiefenraum: Pip steht schräg hinter dem Kind (figuren.js)
   const p=$('#heldpip'),sch=$('#heldk .schatten');if(!p)return;
   const z=W.z,f=skala(z.pos[1],raumMass())/PROPORTION.HELD_BASIS;
   const links=!figurLinks,passt=links?z.pos[0]-14*f>=0:z.pos[0]+14*f<=160;

@@ -1,11 +1,11 @@
 "use strict";
 /* Raum zuschauerraum („Zuschauerraum“). Gehört zu Akt 2; enthält auch Orte aus Akt 4. */
-RAEUME.zuschauerraum={musik:'orchester',titel:'Zuschauerraum',bild:'img/szenen/zuschauerraum.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Zuschauerraum.','Lass uns in den Zuschauerraum gehen und uns dort noch einmal genau umsehen.'),massstab:1.2,
+RAEUME.zuschauerraum={musik:'orchester',titel:'Zuschauerraum',bild:'img/szenen/zuschauerraum.jpg',fertig:false,weiter:weiter('Ich glaube, es geht im Theater weiter, im Zuschauerraum.','Lass uns in den Zuschauerraum gehen und uns dort noch einmal genau umsehen.'),massstab:0.85,
   /* Probe mit Bühnenbild: solange die Kulissen stehen und Akt 2 läuft, ist der Vorhang offen (Festsaal auf der Bühne) */
   bilder:[{wenn:['buehnenbild_steht'],nicht:['akt2_ende'],bild:'img/szenen/zuschauerraum-probe.jpg'},{wenn:['finale'],bild:'img/szenen/zuschauerraum-probe.jpg'}], // Akt 4: im Finale ist der Vorhang auf (das Finale selbst spielt in der Loge)
-  weg:[[80,95],[88,95],[96,95]], // auf dem Läufer im Mittelgang (Läufer bei y 95 etwa x 62 bis 102, Pip steht 25 links vom Kind)
-  tiefe:{gang:[[80,95],[80,80]],yUnten:95,massUnten:1.2,yOben:80,massOben:0.6}, // B19: der Mittelgang führt von unten nach oben zur Bühne, dabei werden Kind und Pip kleiner (Rückansicht)
-  eingaenge:{tuer:[96,95],graben:[96,95],buehne:[96,95],zur_loge:[96,95]},
+  weg:[[68,95],[80,95],[80,80]], // auf dem Läufer: unten ein kurzes Stück quer (zur Tür), dann der Mittelgang hinauf zur Bühne (Läufer bei y 95 etwa x 62 bis 97, bei y 80 etwa x 71 bis 88); Pip folgt dem Kind schräg dahinter (ansicht/figuren.js)
+  tiefe:{gang:[[80,95],[80,80]],yUnten:95,massUnten:0.85,yOben:80,massOben:0.6}, // B19: der Mittelgang führt von unten nach oben zur Bühne, dabei werden Kind und Pip kleiner (Rückansicht)
+  eingaenge:{tuer:[80,95],graben:[80,95],buehne:[80,95],zur_loge:[80,95]},
   // links im Mittelgang, damit Kind und Pip den Graben vorn nicht verdecken
   orte:[
    {id:'tuer',art:'ausgang',x:12,y:92,cap:'Zurück ins Foyer',darstellung:'platz',fuehrt:'Foyer',flaeche:[[0,84,28,100]],ziel:['foyer','zuschauerraum']},

@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit d403690 vom 2026-12-17
+Stand der Daten: Commit 6125304 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -1771,7 +1771,7 @@ _Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Z
 
 ![Bild: Zuschauerraum](drehbuch-bilder/zuschauerraum.jpg)
 
-_Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 1,2 · Randnotiz: Figurengröße hängt von der Tiefe ab (unten Faktor 1,2, oben 0,6; die Figuren gehen im Raum nach hinten kleiner) · Musik: Hier spielt das Orchester (bei Proben)_
+_Entwurf · auf der Karte: Mariinski-Theater · Randnotiz: Figurengröße in diesem Bild Faktor 0,85 · Randnotiz: Figurengröße hängt von der Tiefe ab (unten Faktor 0,85, oben 0,6; die Figuren gehen im Raum nach hinten kleiner) · Musik: Hier spielt das Orchester (bei Proben)_
 
 - **Anderes Raumbild,** wenn das Bühnenbild steht und Akt 2 noch nicht abgeschlossen ist:
 
@@ -6103,8 +6103,8 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - **Erzählerin:** Das hast du schon zugeordnet. _(ansicht/raetsel/zuordnen.js, Zeile 13)_
 - **Pip:** Wähl zuerst zu jeder Kulisse eine Musik aus. _(ansicht/raetsel/zuordnen.js, Zeile 27)_
 - **Erzählerin:** Das Orchester hat schon so gespielt, wie der Dirigent es wollte. _(ansicht/raetsel/dirigent.js, Zeile 16)_
-- **Pip:** Gerade ist Pause. _(ansicht/tippen.js, Zeile 101)_
-- **Pip:** Das hast du schon erledigt. _(ansicht/tippen.js, Zeile 121)_
+- **Pip:** Gerade ist Pause. _(ansicht/tippen.js, Zeile 102)_
+- **Pip:** Das hast du schon erledigt. _(ansicht/tippen.js, Zeile 122)_
 - **Pip:** Hier gibt es gerade nichts mehr zu tun. Probier einen anderen Raum! _(ansicht/karte.js, Zeile 73)_
 
 <a id="bedienung-sonst"></a>
@@ -6251,7 +6251,8 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Eine Melodie _(ansicht/gespraech.js, Zeile 18)_
 - Antworten _(ansicht/gespraech.js, Zeile 59)_
 - Gespräch beenden _(ansicht/gespraech.js, Zeile 63)_
-- In deiner Tasche _(ansicht/figuren.js, Zeile 31)_
+- Math.abs(dx)\*.6)return dy _(ansicht/figuren.js, Zeile 48)_
+- In deiner Tasche _(ansicht/figuren.js, Zeile 193)_
 - ↩ Zurück zum Raum _(ansicht/raetsel/loese.js, Zeile 22; ansicht/notenpult.js, Zeile 21)_
 - Das Notenblatt auf dem Pult _(ansicht/notenpult.js, Zeile 21)_
 - Am Notenpult _(ansicht/notenpult.js, Zeile 21)_
@@ -6315,6 +6316,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit d403690 vom 2026-12-17
+Stand der Daten: Commit 6125304 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

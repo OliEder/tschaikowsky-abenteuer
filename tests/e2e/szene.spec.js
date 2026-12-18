@@ -380,3 +380,146 @@ test.describe('Akt 2: Räume und Übergang (A24a)', () => {
     expect(+h / stehend).toBeCloseTo(0.85, 2);
   });
 });
+
+/* ---------- Zuschauerraum: Gang in die Tiefe (Auftrag A) ---------- */
+test.describe('Zuschauerraum: Kind und Pip gehen auf dem Läufer in die Tiefe', () => {
+  /* Läufer im Raumbild (aus img/szenen/zuschauerraum.jpg gemessen, Einheiten der Szene): bei y 95 von x 62 bis 97, nach oben schmaler, bei y 80 von 71 bis 88 */
+  const lauefer = y => [62 + (95 - y) * .6, 97 - (95 - y) * .6];
+  async function starte(page, spieler) {
+    await mitStand(page, stand({ spieler, raum: 'zuschauerraum', pos: [80, 95], tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true } }));
+    await page.locator('#weltgo').click();
+    await page.locator('#sc').waitFor();
+    await page.evaluate(() => { W.busy = false; });
+    await page.waitForTimeout(300);
+  }
+  /* Fußpunkte und Höhen von Kind und Pip in Einheiten der Szene (aus dem, was auf dem Bildschirm steht) */
+  const lage = page => page.evaluate(() => {
+    const sc = document.querySelector('#sc'), m = sc.getScreenCTM(), inv = m.inverse();
+    const szene = (x, y) => { const p = new DOMPoint(x, y).matrixTransform(inv); return [p.x, p.y]; };
+    /* sichtbar ist beim Gehen die Bildfolge (ein verschachteltes svg: Fuß und Maße aus seinen Attributen, nicht aus dem Rahmen seines Inhalts), sonst das Standbild */
+    const mass = (folge, stand) => {
+      const g = document.getElementById(folge + 'g');
+      if (g.getAttribute('display') === 'inline') {
+        const s = document.getElementById(folge), x = +s.getAttribute('x'), y = +s.getAttribute('y'), w = +s.getAttribute('width'), h = +s.getAttribute('height'), t = g.getScreenCTM();
+        const f = new DOMPoint(x + w / 2, y + h).matrixTransform(t);
+        return { fuss: szene(f.x, f.y), h: h * t.d / m.d, b: w * t.a / m.d };
+      }
+      const r = stand.getBoundingClientRect();
+      return { fuss: szene(r.left + r.width / 2, r.bottom), h: r.height / m.d, b: r.width / m.d };
+    };
+    const kind = mass('heldlauf', document.querySelector('#heldk image:not(#heldpip)')), pip = mass('piplauf', document.querySelector('#heldpip'));
+    return { kind: kind.fuss, pip: pip.fuss, hk: kind.h, hp: pip.h, kb: kind.b, pb: pip.b, kh: document.querySelector('#heldk image:not(#heldpip)').getAttribute('href'), ph: document.querySelector('#heldpip').getAttribute('href') };
+  });
+  const amLaeufer = (l, wer) => {
+    const [x, y] = l[wer], [a, b] = lauefer(y), halb = (wer === 'kind' ? l.kb : l.pb) / 2 * .5; // die Füße stehen in der Mitte der Figur: die halbe Breite des Körpers (grob die Hälfte) muss noch auf dem Läufer sein
+    expect(x - halb, `${wer} links auf dem Läufer (y ${y.toFixed(1)}, x ${x.toFixed(1)})`).toBeGreaterThanOrEqual(a - .01);
+    expect(x + halb, `${wer} rechts auf dem Läufer (y ${y.toFixed(1)}, x ${x.toFixed(1)})`).toBeLessThanOrEqual(b + .01);
+  };
+  const geheZu = (page, ziel) => page.evaluate(z => { window.__fertig = false; gehe(z, () => { window.__fertig = true; }); }, ziel);
+  const fertig = page => expect.poll(() => page.evaluate(() => window.__fertig), { timeout: 8000 }).toBe(true);
+
+  test.describe('mit Bewegung', () => {
+    test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+    for (const spieler of ['junge', 'maedchen']) {
+      test(`${spieler}: Eintreten unten (Rückenansicht), hinauf kleiner werdend, Pip schräg dahinter und größer; zurück mit der Frontansicht, Pip schräg dahinter und kleiner; immer auf dem Läufer`, async ({ page }) => {
+        const fehler = ohneFehler(page);
+        await starte(page, spieler);
+        const rueck = `img/spieler/${spieler === 'junge' ? 'junge' : 'maedchen'}-rueck.webp`, vorn = `img/spieler/${spieler}.webp`;
+        let l = await lage(page);
+        expect(l.kh).toBe(rueck); expect(l.ph).toBe('img/fig/pip-rueck.webp');
+        const unten = l;
+        amLaeufer(l, 'kind'); amLaeufer(l, 'pip');
+        expect(l.pip[1], 'Pip beim Eintreten näher an der Kamera (tiefer im Bild)').toBeGreaterThan(l.kind[1]);
+        expect(l.pip[0], 'seitlich versetzt').toBeGreaterThan(l.kind[0] + 1);
+        // hinauf: Stichproben entlang des Gangs
+        await geheZu(page, [80, 80]);
+        const hoehen = [];
+        for (let i = 0; i < 60; i++) {
+          l = await lage(page);
+          if (l.kind[1] < 94) { amLaeufer(l, 'kind'); amLaeufer(l, 'pip'); expect(l.kh).toBe(rueck); expect(l.pip[1], 'Pip hinter dem Kind (hinauf: tiefer im Bild)').toBeGreaterThanOrEqual(l.kind[1] - .2); expect(l.hp, 'Pip kleiner als das Kind').toBeLessThan(l.hk); hoehen.push(l.hk); }
+          if (await page.evaluate(() => window.__fertig)) break;
+          await page.waitForTimeout(40);
+        }
+        await fertig(page);
+        expect(hoehen.length).toBeGreaterThan(4);
+        for (let i = 1; i < hoehen.length; i++) expect(hoehen[i]).toBeLessThanOrEqual(hoehen[i - 1] + .4); // nach oben nur kleiner (das Hüpfen der gleitenden Figur ändert die Höhe um Bruchteile)
+        await page.waitForTimeout(700);
+        const oben = await lage(page);
+        expect(oben.kh).toBe(rueck); expect(oben.ph).toBe('img/fig/pip-rueck.webp');
+        expect(oben.hk, 'oben deutlich kleiner').toBeLessThan(unten.hk * .7);
+        amLaeufer(oben, 'kind'); amLaeufer(oben, 'pip');
+        expect(oben.pip[1]).toBeGreaterThan(oben.kind[1]); expect(oben.hp / oben.hk, 'Pip nah an der Kamera: größer als die Hälfte des Kindes').toBeGreaterThan(.5);
+        // zurück: Kind zuerst, Pip folgt weiter oben im Bild und kleiner
+        await geheZu(page, [80, 95]);
+        let sah = false;
+        for (let i = 0; i < 60; i++) {
+          await page.waitForTimeout(40);
+          l = await lage(page);
+          if (l.kind[1] > 86 && l.kind[1] < 93) { amLaeufer(l, 'kind'); amLaeufer(l, 'pip'); if (l.pip[1] < l.kind[1] - .3) { sah = true; expect(l.hp / l.hk, 'Pip hinter dem Kind: höher im Bild, also kleiner als sein halbes Kind').toBeLessThan(.5); } }
+          if (await page.evaluate(() => window.__fertig)) break;
+        }
+        await fertig(page);
+        expect(sah, 'auf dem Rückweg steht Pip höher im Bild als das Kind').toBe(true);
+        await page.waitForTimeout(800);
+        l = await lage(page);
+        expect(l.kh).toBe(vorn); expect(l.ph).toBe('img/fig/pip.webp');
+        expect(l.hk).toBeCloseTo(unten.hk, 0);
+        amLaeufer(l, 'kind'); amLaeufer(l, 'pip');
+        expect(l.pip[1], 'unten nach dem Herunterkommen: Pip hinter dem Kind (höher im Bild)').toBeLessThan(l.kind[1]);
+        expect(fehler).toEqual([]);
+      });
+    }
+
+    test('Junge im Zuschauerraum: nach oben läuft die Folge „hinten“, nach unten „vorn“, zur Tür quer „links“ (je Richtung die passende Bildfolge, die Bilder wechseln)', async ({ page }) => {
+      await starte(page, 'junge');
+      const sammle = async ziel => {
+        await geheZu(page, ziel);
+        const s = new Set(), vb = new Set();
+        for (let i = 0; i < 120; i++) {
+          const p = await page.evaluate(() => ({ f: window.__fertig, an: document.getElementById('heldlaufg').getAttribute('display') === 'inline', s: document.querySelector('#heldlauf image').getAttribute('href'), vb: document.getElementById('heldlauf').getAttribute('viewBox') }));
+          if (p.an) { s.add(p.s); vb.add(p.vb); }
+          if (p.f) break;
+          await page.waitForTimeout(25);
+        }
+        return { s: [...s], n: vb.size };
+      };
+      let r = await sammle([80, 80]); expect(r.s).toEqual(['img/anim/spieler/junge-lauf-hinten.webp']); expect(r.n).toBeGreaterThanOrEqual(4);
+      r = await sammle([80, 95]); expect(r.s).toEqual(['img/anim/spieler/junge-lauf-vorn.webp']); expect(r.n).toBeGreaterThanOrEqual(4);
+      r = await sammle([68, 95]); expect(r.s).toEqual(['img/anim/spieler/junge-lauf-links.webp']); expect(r.n).toBeGreaterThanOrEqual(4);
+    });
+
+    test('Gespräch in jeder Tiefe: Pip leuchtet an seiner Stelle neben dem Kind, die Gesprächsseite folgt dem Kind', async ({ page }) => {
+      await starte(page, 'junge');
+      for (const y of [95, 88, 80]) {
+        await page.evaluate(y => { W.z.pos = [80, y]; zeigeRaum(); }, y);
+        await page.evaluate(() => sprecherZeigen('P'));
+        const l = await lage(page);
+        await expect(page.locator('#heldpip.spricht')).toHaveCount(1);
+        const pip = await page.locator('#heldpip').boundingBox();
+        expect(pip.width).toBeGreaterThan(5);
+        expect(Math.abs(l.pip[0] - l.kind[0]), `y ${y}: Pip neben dem Kind`).toBeLessThan(l.hk * .5);
+        expect(Math.abs(l.pip[1] - l.kind[1]), `y ${y}: Pip nahe am Kind`).toBeLessThan(l.hk * .3);
+        amLaeufer(l, 'pip');
+      }
+    });
+  });
+
+  test('Bewegung reduzieren: Kind und Pip werden versetzt, keine Bildfolge, Standbild je nach Richtung', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await starte(page, 'junge');
+    await geheZu(page, [80, 80]);
+    await fertig(page);
+    let l = await lage(page);
+    expect(await page.evaluate(() => [document.getElementById('heldlaufg').getAttribute('display'), document.getElementById('piplaufg').getAttribute('display')])).toEqual(['none', 'none']);
+    expect(l.kh).toBe('img/spieler/junge-rueck.webp');
+    amLaeufer(l, 'kind'); amLaeufer(l, 'pip');
+    expect(l.pip[1]).toBeGreaterThan(l.kind[1]);
+    await geheZu(page, [80, 95]);
+    await fertig(page);
+    l = await lage(page);
+    expect(l.kh).toBe('img/spieler/junge.webp');
+    expect(l.pip[1]).toBeLessThan(l.kind[1]);
+    amLaeufer(l, 'kind'); amLaeufer(l, 'pip');
+    expect(fehler).toEqual([]);
+  });
+});

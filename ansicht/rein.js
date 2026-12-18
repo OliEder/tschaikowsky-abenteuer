@@ -7,7 +7,7 @@
    ansicht.js im Hauptordner ist nur noch der Einstieg für Node. */
 /* Reine Hilfen: Geometrie, Tiefe, Flächen, Karte. Aus ansicht.js unverändert hierher verschoben (Umbau Schritt 1).
    Rechnen ohne Browser (in Node getestet): nächster Punkt auf der Laufbahn, Tiefenskalierung (Maßstab, Größe der Figuren), Flächen der Orte, Geometrie der Karte.
-   Enthält auf oberster Ebene: naechster, nebenFigur, NEBEN_FIGUR, nebenAbstand, pfad, strecke, laenge, punktBei, PROPORTION, MASSSTAB_MIN, massstab, skala, pipLinks, pipX, FIGUR_FAKTOR, figurHoehe, flaechen, inFlaeche, sichtbareKarte, karteGeometrie.
+   Enthält auf oberster Ebene: naechster, nebenFigur, NEBEN_FIGUR, nebenAbstand, pfad, strecke, laenge, punktBei, PROPORTION, MASSSTAB_MIN, massstab, skala, pipLinks, pipX, FIGUR_FAKTOR, figurHoehe, massBei, kindHoeheBei, PIP_VERSATZ, pipLageTiefe, flaechen, inFlaeche, sichtbareKarte, karteGeometrie.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
 /* ---------- Geometrie (rein, in Node testbar) ---------- */
@@ -75,6 +75,25 @@ const pipX=(links,gespiegelt)=>links!==gespiegelt?-14:7.9;
 /* Höhe je Figur im Verhältnis zu einem stehenden Erwachsenen (K30: der Korrepetitor sitzt am Klavier, etwa 0,85) */
 const FIGUR_FAKTOR={korrepetitor:.85};
 const figurHoehe=(o,m=1)=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y,m)*PROPORTION.ERWACHSEN*(FIGUR_FAKTOR[o.figur]||1);
+
+/* ---------- Gang in die Tiefe (rein, in Node testbar; Auftrag A: Laufen) ---------- */
+/* Maßstab auf der Höhe y in einem Raum (wie WELT.massstabBei, begrenzt wie massstab): mit tiefe linear zwischen massUnten bei yUnten und massOben bei yOben, sonst der Maßstab des Raums */
+function massBei(r,y){
+  const t=r&&r.tiefe,m=massstab(r&&r.massstab);
+  if(!t||typeof t!=='object'||typeof y!=='number'||!Number.isFinite(y))return m;
+  const f=Math.max(0,Math.min(1,(t.yUnten-y)/(t.yUnten-t.yOben)));
+  return massstab(t.massUnten+(t.massOben-t.massUnten)*f)}
+/* Höhe des Kindes (Einheiten der Szene) am Fußpunkt y in diesem Raum; Pip ist PIP mal so groß, gemessen am eigenen Fußpunkt */
+const kindHoeheBei=(r,y)=>skala(y,massBei(r,y));
+/* Wo Pip im Gang steht, wenn das Kind bei (kx,ky) steht. v zwischen -1 und 1 sagt, wo Pip zum Kind steht: 1 = Kind geht hinauf (von der Kamera weg), Pip folgt ihm und steht
+   näher an der Kamera (tiefer im Bild, also größer); -1 = Kind geht herunter (auf die Kamera zu), Pip folgt und steht weiter weg (höher im Bild, kleiner); 0 = auf gleicher Höhe.
+   Seitlich steht Pip immer versetzt (PIP_VERSATZ.seite mal Höhe des Kindes), damit die beiden schräg hintereinander gehen und sich nicht verdecken.
+   Pip bleibt zwischen yOben - 2 (kurz vor dem Ende des Läufers) und unten im Bild (unten: 2,5 Einheiten über dem Rand). Gibt Lage, Höhe von Pip und Höhe des Kindes zurück. */
+const PIP_VERSATZ={tief:.2,seite:.17,unten:97.5};
+function pipLageTiefe(r,kx,ky,v){
+  const t=r.tiefe,hk=kindHoeheBei(r,ky),vv=Math.max(-1,Math.min(1,v||0));
+  const py=Math.max(t.yOben-2,Math.min(PIP_VERSATZ.unten,ky+vv*PIP_VERSATZ.tief*hk));
+  return{x:kx+PIP_VERSATZ.seite*hk,y:py,hoehe:PROPORTION.PIP*kindHoeheBei(r,py),kind:hk}}
 
 /* ---------- Flächen der Orte (rein, in Node testbar) ---------- */
 /* Ein Ort kann eine Fläche haben (flaeche:[[x1,y1,x2,y2],…], Rechtecke in Einheiten der Szene 160×100, zum Beispiel die Straße eines Ausgangs zur Stadt).

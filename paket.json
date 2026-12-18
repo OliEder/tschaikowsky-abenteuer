@@ -1,5 +1,5 @@
 {
- "version": "85e54e144886",
+ "version": "72f1640f663d",
  "grund": [
   "index.html",
   "welt.css",
@@ -537,8 +537,16 @@
   "audio/spiel/tamburin/schuettler.mp3",
   "audio/spiel/triangel/gedaempft.mp3",
   "audio/spiel/triangel/offen.mp3",
+  "img/anim/fig/pip-lauf-hinten.webp",
+  "img/anim/fig/pip-lauf-links.webp",
+  "img/anim/fig/pip-lauf-rechts.webp",
+  "img/anim/fig/pip-lauf-vorn.webp",
   "img/anim/pip-fetzen.webp",
   "img/anim/plakat-ecke-theater.webp",
+  "img/anim/spieler/junge-lauf-hinten.webp",
+  "img/anim/spieler/junge-lauf-links.webp",
+  "img/anim/spieler/junge-lauf-rechts.webp",
+  "img/anim/spieler/junge-lauf-vorn.webp",
   "img/celesta/offen-defekt.jpg",
   "img/celesta/offen-heil.jpg",
   "img/fig/buch.webp",
@@ -690,7 +698,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 42131509,
+  "grund": 43914260,
   "musik": 0
  }
 }

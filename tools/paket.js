@@ -10,9 +10,10 @@ const FEST=['index.html','welt.css','manifest.webmanifest']; // dazu kommen die 
 const wurzel=root=>[...FEST,...liste(root)];
 const ORDNER=['audio/vo','audio/instr','audio/nk','audio/stuecke','audio/spiel','img']; // audio/stuecke: Musik der Spielwelt samt zeiten.json
 const MUSIK='audio/nk/ganz'; // gehört zum Musikpaket, nicht zum Grundpaket, und ist freiwillig
-/* Noch nicht im Spiel verwendet und deshalb nicht im Paket (zusammen rund 8 MB): die Ruhebewegungen und das Laufen der Figuren.
-   Sobald die Darstellung sie zeigt, hier streichen (vorher auf Spielgröße verkleinern, siehe docs/medien.md). */
-const NICHT_IM_PAKET=['img/anim/fig','img/anim/spieler'];
+/* Noch nicht im Spiel verwendet und deshalb nicht im Paket (rund 7 MB): die Ruhebewegungen der Figuren (img/anim/fig/*-ruhe.webp, img/anim/spieler/*-ruhe.webp).
+   Die Laufstreifen (…-lauf-<richtung>.webp) zeigt die Darstellung (ansicht/figuren.js) und sie gehören ins Paket. Sobald die Ruhebewegungen gezeigt werden, hier streichen
+   (vorher auf Spielgröße verkleinern, siehe docs/medien.md). */
+const NICHT_IM_PAKET=rel=>/^img\/anim\/(fig|spieler)\/.*-ruhe\.webp$/.test(rel);
 
 function dateien(root,ordner){
   const aus=[];
@@ -20,8 +21,8 @@ function dateien(root,ordner){
     for(const e of fs.readdirSync(path.join(root,d),{withFileTypes:true})){
       const rel=d+'/'+e.name;
       if(e.name.startsWith('.'))continue;
-      if(e.isDirectory()){if(rel!==MUSIK&&!NICHT_IM_PAKET.includes(rel))gehe(rel)}
-      else if(e.isFile())aus.push(rel)}};
+      if(e.isDirectory()){if(rel!==MUSIK)gehe(rel)}
+      else if(e.isFile()&&!NICHT_IM_PAKET(rel))aus.push(rel)}};
   gehe(ordner);
   return aus.sort()}
 

@@ -118,10 +118,11 @@ test('baue: der Ordner werkstatt gehört nicht zum Paket',(t)=>{
   assert.equal(baue(root).grund.some(f=>f.startsWith('werkstatt')),false);
 });
 
-test('baue: Bildfolgen der Figuren, die das Spiel noch nicht zeigt, sind nicht im Paket; andere Bildfolgen schon',(t)=>{
+test('baue: Ruhebewegungen der Figuren, die das Spiel noch nicht zeigt, sind nicht im Paket; die Laufstreifen und andere Bildfolgen schon',(t)=>{
   const{root,datei}=werkstatt(t);
-  datei('img/anim/fig/pip-ruhe.webp','a');datei('img/anim/spieler/junge-lauf-vorn.webp','b');datei('img/anim/pip-fetzen.webp','c');
+  datei('img/anim/fig/pip-ruhe.webp','a');datei('img/anim/fig/pip-rueck-ruhe.webp','a');datei('img/anim/spieler/junge-ruhe.webp','a');datei('img/anim/spieler/maedchen-rueck-ruhe.webp','a');
+  datei('img/anim/spieler/junge-lauf-vorn.webp','b');datei('img/anim/spieler/maedchen-lauf-links.webp','b');datei('img/anim/fig/pip-lauf-hinten.webp','b');datei('img/anim/pip-fetzen.webp','c');
   const g=baue(root).grund;
-  assert.equal(g.some(f=>f.startsWith('img/anim/fig/')||f.startsWith('img/anim/spieler/')),false);
-  assert.ok(g.includes('img/anim/pip-fetzen.webp'));
+  assert.deepEqual(g.filter(f=>/-ruhe\./.test(f)),[]);
+  for(const f of['img/anim/spieler/junge-lauf-vorn.webp','img/anim/spieler/maedchen-lauf-links.webp','img/anim/fig/pip-lauf-hinten.webp','img/anim/pip-fetzen.webp'])assert.ok(g.includes(f),f);
 });
