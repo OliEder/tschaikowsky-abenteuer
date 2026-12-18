@@ -65,6 +65,18 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;
 @media (prefers-reduced-motion:reduce){.strip{animation:none}}
 .sl{display:grid;grid-template-columns:3.2rem 1fr 3.4rem;gap:2px 6px;align-items:center;font-size:.85rem}
 .sl input{min-width:0}
+#ecke{position:absolute;left:33.1%;top:21%;width:33.75%;height:71%;background:transparent;border:0;border-radius:8px;cursor:pointer;z-index:8}
+#ecke[hidden]{display:none}
+#blase{position:absolute;left:3%;right:3%;bottom:3%;background:#fdf8eef2;color:#2b2118;border:2px solid #7a2e1d;border-radius:12px;padding:6px 10px;z-index:9;font-size:clamp(12px,2.1cqw,19px);display:flex;gap:8px;align-items:center}
+#blase[hidden]{display:none}
+#blase .wer{font-weight:800;color:#7a2e1d;min-width:5.5em}
+#blase .satz{flex:1}
+#blase.e .satz{font-style:italic}
+#blaseweiter{min-height:40px;padding:0 14px;border:0;border-radius:8px;background:#2a6fdb;color:#fff;font-weight:800}
+#platzhalter,#spielende{position:absolute;left:50%;transform:translateX(-50%);top:6px;background:#7a2e1dd9;color:#fff;padding:3px 10px;border-radius:8px;font-size:clamp(11px,1.8cqw,16px);z-index:9;white-space:nowrap}
+#platzhalter[hidden],#spielende[hidden]{display:none}
+.schr{min-height:36px;min-width:36px;padding:0 6px;border:2px solid #7a2e1d;border-radius:8px;background:#fff;color:#7a2e1d}
+.schr[aria-pressed=true]{background:#7a2e1d;color:#fff}
 #ueber{position:absolute;inset:0;pointer-events:none;opacity:0}
 </style>
 </head>
@@ -79,19 +91,32 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;
    <div id="fenster"></div>
    <div id="mitte"></div>
    <button id="weiter" type="button" hidden>Weitergehen</button>
+   <button id="ecke" type="button" hidden aria-label="Loses Plakat, Ecke antippen"></button>
+   <div id="blase" hidden><div class="wer"></div><div class="satz"></div><button id="blaseweiter" type="button">Weiter</button></div>
+   <div id="platzhalter" hidden>Platzhalter: Pip bückt sich (Bildfolge fehlt noch)</div>
+   <div id="spielende" hidden>Hier geht das Spiel weiter (Pips Frage)</div>
    <div id="meldung" role="status"></div>
   </div>
  </div>
 </div>
 <div id="rechts">
  <h1>Video in der Szene <a class="klein" href="../">Werkstatt</a></h1>
+ <div id="spielpanel" hidden>
+  <div class="klein" id="schritt" role="status" style="font-weight:700;margin:4px 0"></div>
+  <div class="zeile" id="schrittknoepfe" role="group" aria-label="Schritt anspringen"></div>
+  <div class="zeile"><button class="knopf" id="hinweis" type="button">Hinweis</button><button class="knopf" id="vonvorn" type="button">Von vorn</button></div>
+  <div class="zeile"><b>Größe</b><span id="w-gr" role="group" aria-label="Größe von Kind und Pip"></span></div>
+  <div class="zeile"><b>Drehung</b><span id="w-dreh" role="group" aria-label="Drehung zur Wand"></span></div>
+  <p class="klein" style="margin:2px 0">Drehung: hart = Wechsel von der Seiten- zur Rückenansicht; blenden = kurzes Überblenden mit Stauchen in der Breite. Schritt 6 („Pip bückt sich“) ist ein Platzhalter, bis es die Bildfolge gibt.</p>
+ </div>
  <div class="zeile"><button class="knopf haupt" id="los" type="button">Plakat einrollen</button><button class="knopf" id="nochmal" type="button">Noch einmal</button><button class="knopf" id="zurueck" type="button" disabled>Zurück</button></div>
- <div class="zeile"><b>Übergang</b><span id="w-v" role="group" aria-label="Übergang"></span></div>
+ <div class="zeile"><b>Ablauf</b><span id="w-s" role="group" aria-label="Ablauf"></span></div>
+ <details id="vergld"><summary>Vergleich: Übergänge</summary><div class="zeile"><span id="w-v" role="group" aria-label="Übergang"></span></div></details>
  <p class="klein" id="v-text" style="margin:2px 0"></p>
  <div class="zeile" id="z-dauer"><b>Blenden</b><span id="w-dauer" role="group" aria-label="Dauer des Blendens"></span></div>
  <div class="zeile"><b>Form</b><span id="w-form" role="group" aria-label="Auslieferungsform"></span></div>
  <div class="zeile" id="z-quelle"><b>Datei</b><select id="quelle" aria-label="Videodatei"></select></div>
- <div class="zeile"><label><input type="checkbox" id="ausg"> ausgerichtet (Versatz ausgleichen)</label></div>
+ <div class="zeile" hidden><label><input type="checkbox" id="ausg"> ausgerichtet</label></div>
  <div class="zeile"><label><input type="checkbox" id="red"> Bewegung reduzieren (Test)</label></div>
  <div class="zeile"><label><input type="checkbox" id="fehlt"> Datei fehlt (Test)</label></div>
  <div class="zeile"><label><input type="checkbox" id="kalt"> erst beim Tippen laden</label></div>
@@ -118,6 +143,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;
 </div>
 </div>
 <script src="rein.js"></script>
+<script src="spiel.js"></script>
 <script src="video.js"></script>
 </body>
 </html>
