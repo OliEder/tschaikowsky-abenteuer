@@ -22,13 +22,51 @@ Richtwerte je Erzeugung: Artlist, Modell „Nano Banana 2“, Bild-zu-Bild: 90 C
 | 17.12.2026 | Claude, Agenten (Modell Sonnet) | rund 1,29 Millionen Tokens in 6 Aufträgen: kern 314 444, medien 347 570, ansicht Notenspiel 253 816, Drehbuch-Werkzeug 207 354, ansicht Plakat 127 560, Recherche 36 136 | Plakat-Texte und Akt 3 bis zum Ende, Bildfolgen der Figuren, Notenspiel in zwei Fassungen, Drehbuch-Werkzeug, Plakat-Bausteine, Tarife von SpriteCook | Meldung des Werkzeugs je Auftrag |
 | 17.12.2026 | Claude, Agenten (Sonnet), Nachmittag | rund 0,88 Millionen Tokens in 3 Aufträgen: kern (Markt, Akt 4) 469 829, ansicht (Akt 3, Plakat; läuft weiter) 299 063, Drehbuch-Werkzeug Akt 4 110 253 | Akt 4 in Regeln und Texten, Akt 3 in der Darstellung mit Durchspiel-Test, Plakatstrecke im Spiel | Meldung des Werkzeugs je Auftrag |
 | 17.12.2026 | Claude, Hauptsitzung (Koordination) | nicht gemessen | Zusammenführen, Veröffentlichung 0.19.1-alpha, Umbau der Arbeitsregeln, Bildarbeit, Gespräch | aus der Sitzung heraus nicht ablesbar; der Auftraggeber sieht den Verbrauch in seiner Nutzungsübersicht |
+| 17.12.2026 abends | Artlist | 90 Credits | Schriftzug „Ende“ für die Schlusstafel (erster Versuch) | Antwort des Werkzeugs |
+| 18.12.2026 | Artlist | 130 Credits (Guthaben danach rund 18 660) | ein Blatt mit zehn Gegenständen für die Tasche (erster Versuch) | Antwort des Werkzeugs |
+| 18.12.2026 | SpriteCook | Aufladung um 2 500 Credits durch den Auftraggeber (Preis hier nicht bekannt); verbraucht 92 (Guthaben 2 506 → 2 414) | Mädchen von der Seite (Standbild, 12), Laufen des Mädchens von vorn, von hinten und von der Seite (je 20), Pip von vorn (20) | Antworten des Werkzeugs |
+
+## Tokens, gemessen aus den Sitzungsprotokollen (Stand 18.12.2026, 9 Uhr)
+
+Quelle: die Protokolle von Claude Code auf dem Rechner des Auftraggebers (`~/.claude/projects/<Projekt>/*.jsonl` und `…/subagents/*.jsonl`); jede Antwort der Schnittstelle trägt dort ihre Zähler. Gezählt mit `tools/tokenzaehler.py <Projektordner>` (liest nur die Zähler, je Antwort einmal). Tage nach koordinierter Weltzeit (UTC): Was in Deutschland nach Mitternacht bis 1 Uhr geschah, zählt zum Vortag. „Koordination“ ist die Hauptsitzung, „Agenten“ sind die beauftragten Sitzungen.
+
+**Vier Zahlen je Zeile:** Eingabe (neu gelesener Text ohne Zwischenspeicher), Ausgabe (geschriebener Text einschließlich des Nachdenkens), Zwischenspeicher geschrieben, Zwischenspeicher gelesen. Der gelesene Zwischenspeicher ist bei Weitem der größte Posten: Bei jedem Schritt liest das Modell den bisherigen Verlauf erneut, und das wird aus dem Zwischenspeicher bedient (und deutlich günstiger gerechnet als neue Eingabe).
+
+| Tag (UTC) | Eingabe | Ausgabe | Zwischenspeicher geschrieben | Zwischenspeicher gelesen | Antworten |
+|---|---|---|---|---|---|
+| 13.12.2026 (alter Ordner) | 1 442 | 1 326 286 | 4 462 965 | 149 403 256 | 660 |
+| 14.12.2026 (alter und neuer Ordner) | 2 182 | 1 858 301 | 7 104 336 | 227 836 620 | 1 008 |
+| 15.12.2026 | 8 604 | 5 206 036 | 28 140 997 | 1 560 238 326 | 4 061 |
+| 16.12.2026 | 5 272 | 2 897 967 | 28 246 060 | 1 111 769 553 | 2 468 |
+| 17.12.2026 | 4 622 | 2 345 008 | 7 882 780 | 578 258 644 | 2 175 |
+| 18.12.2026 (bis 9 Uhr) | 1 114 | 617 665 | 2 235 273 | 199 438 138 | 542 |
+| **Summe** | **23 236** | **14 251 263** | **78 072 411** | **3 826 944 537** | **10 914** |
+
+Nach Rolle und Modell (nur der heutige Projektordner, ab 14.12.2026):
+
+| Wer | Modell | Eingabe | Ausgabe | Zwischenspeicher geschrieben | Zwischenspeicher gelesen | Antworten |
+|---|---|---|---|---|---|---|
+| Koordination | claude-fable-5-2 | 3 342 | 1 658 787 | 10 514 016 | 707 307 151 | 1 315 |
+| Koordination | claude-sonnet-5-5 | 1 044 | 974 712 | 3 691 523 | 218 785 719 | 405 |
+| Agenten | claude-opus-5-5 | 8 180 | 4 919 384 | 36 292 998 | 1 807 203 054 | 3 969 |
+| Agenten | claude-sonnet-5-5 | 7 968 | 4 492 093 | 18 300 864 | 758 910 588 | 3 929 |
+| Agenten | claude-fable-5-2 | 864 | 634 159 | 2 628 300 | 143 551 601 | 416 |
+| Agenten | claude-haiku-5-5 | 36 | 19 045 | 248 670 | 93 462 | 18 |
+
+Dazu aus dem alten Ordner (13. und 14.12.2026, vor dem Umzug des Projekts), nicht nach Modell aufgeschlüsselt: Eingabe 1 802, Ausgabe 1 553 083, Zwischenspeicher geschrieben 6 396 040, gelesen 191 092 962.
+
+Einordnung:
+- Die Zahlen sind Zähler der Schnittstelle, keine Rechnung. Die Arbeit lief über ein Abonnement (Tarif und Preis sind hier nicht bekannt, beim Auftraggeber erfragen); einen Preis je Token setzt diese Datei deshalb nicht an. Wer es in Listenpreise umrechnen will, braucht die Preise je Modell für die vier Spalten.
+- Die früheren Zeilen dieser Datei („rund 1,29 Millionen Tokens in 6 Aufträgen“) stammen aus den Abschlussmeldungen der Agenten und nennen eine andere Größe (die dort gemeldete Gesamtzahl je Auftrag). Für Vergleiche gelten die gemessenen Zahlen dieser Tabelle.
+- Sitzungen vor dem 13.12.2026 und Arbeit außerhalb von Claude Code (Gespräche in claude.ai) sind nicht erfasst.
+- Nachführen: den Befehl erneut ausführen und die Tabelle ersetzen.
 
 ## Ausblick: Vertonung
 Gemessen am 17.12.2026: 1 243 verschiedene gesprochene Zeilen, rund 88 000 Zeichen (Pip 24 500, Erzählerin 22 000, Tschaikowski 16 700, alle übrigen zusammen 24 800). Artlist rechnet für die Stimme der Erzählerin 0,2 Credits je Zeichen (Preisabfrage für 17 und für 916 Zeichen). Alle heutigen Texte einmal zu vertonen kostet damit rund 17 600 Credits; mit einem Fünftel Wiederholungen (Aussprache, Betonung) rund 21 000. Das ist mehr als die Hälfte eines Monats im Tarif mit 40 000 Credits. Die Texte von Akt 3 und 4 sind noch Entwürfe und ändern sich.
 
 ## Noch nicht erfasst
 - **Frühere Sitzungen (13. bis 16.12.2026):** Die Credits je Erzeugung stehen einzeln in `docs/medien.md` (dort 29 Zeilen mit „Credits“), sind aber noch nicht zusammengezählt. Artlist stand am 16.12. bei etwa 26 500 Credits, am 17.12. früh bei 23 366.
-- **Tokens früherer Sitzungen** und der Hauptsitzungen: nicht aufgezeichnet.
+- **Tokens** stehen jetzt gemessen im Abschnitt „Tokens, gemessen aus den Sitzungsprotokollen“; nicht erfasst sind Sitzungen vor dem 13.12.2026 und Gespräche außerhalb von Claude Code.
 - **Klangwerkstatt:** eigene Arbeit auf dem Rechner mit freien Samples, keine Dienstkosten; der Zeitaufwand ist nicht erfasst.
 - **Arbeitszeit des Auftraggebers** (Testen mit den Kindern, Entscheidungen): nicht erfasst.
 
