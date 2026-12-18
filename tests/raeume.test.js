@@ -376,7 +376,7 @@ test('Die Texte der Verstecke passen zu den Bildern und sind für Klasse 4 verst
   assert.ok(zeilen(ort('buero','nuss')).includes('oberen Rand eines Plakats'));
   assert.ok(zeilen(ort('foyer','nuss')).includes('über der Rundbogentür'));
   assert.ok(/Richter/.test(KATALOG.wissen.hoffmann_vielseitig.text));
-  assert.ok(/1434 wird er in alten Schriften erwähnt/.test(KATALOG.wissen.striezelmarkt.text));assert.ok(zeilen(ort('markt','nuss')).includes('Striezelmarkt'),'K27: wieder das Zusatzwissen');
+  assert.ok(/Oper „Iolanta“/.test(KATALOG.wissen.iolanta.text)&&KATALOG.wissen.iolanta.zusatz===true);assert.ok(zeilen(ort('markt','nuss')).includes('Iolanta'),'der Fund am Markt lehrt das Zusatzwissen');assert.equal(KATALOG.wissen.striezelmarkt,undefined,'kein deutscher Weihnachtsmarkt im Sankt Petersburg von 1892');
   assert.ok(/dünnen Metallzinken/.test(KATALOG.wissen.spieluhr.text));
 });
 
@@ -616,7 +616,7 @@ test('Hinweisreihen: Stufe 3 verweist auf einen anderen Ort oder Menschen und ne
 test('Hinweisreihen: der Drehorgelspieler hat das Blatt wirklich gesehen (Pips Verweis führt zu echter Hilfe)',()=>{
   const s=ort('markt','spieler'),k=Object.entries(s.knoten).find(([,n])=>/Blatt|Papier/.test(n.lines.join(' ')));
   assert.ok(k,'kein Knoten zum Blatt');
-  assert.ok(antworten(s).some(a=>a.weiter===k[0]&&!a.braucht&&!a.nicht),'ohne Bedingung erreichbar');
+  assert.ok(antworten(s).some(a=>a.weiter===k[0]&&!a.braucht&&(a.nicht||[]).every(f=>f==='zehn_uhr')),'erreichbar, solange das Blatt vom Markt nicht gefunden ist');
   assert.ok(/Laterne/.test(k[1].lines.join(' '))&&!/rechts|unter dem Stand/.test(k[1].lines.join(' ')),'eine Richtung, nicht die Stelle');
   assert.ok(!k[1].wissen,'kein Wissen, keine Merkflagge');
 });
