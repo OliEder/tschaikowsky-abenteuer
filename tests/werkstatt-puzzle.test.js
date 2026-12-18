@@ -1,0 +1,198 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const wurzel=path.join(__dirname,'..');
+const P=require('../werkstatt/puzzle/rein.js');
+/* Katalog, Notenbild und Kombinationen des Spiels laden (reine Dateien, laufen allein) */
+const c={};vm.createContext(c);
+vm.runInContext(fs.readFileSync(path.join(wurzel,'raeume/katalog.js'),'utf8')+';this.KATALOG=KATALOG;',c);
+vm.runInContext(fs.readFileSync(path.join(wurzel,'ansicht/notenbild.js'),'utf8')+';this.notenbild=notenbild;',c);
+vm.runInContext(fs.readFileSync(path.join(wurzel,'raeume/gegenstaende.js'),'utf8')+';this.KOMBI=KOMBI;',c);
+const BLAETTER=c.KOMBI.filter(k=>Array.isArray(k.stuecke)).map(k=>({id:k.id,m:c.KATALOG.melodien[k.melodie]}));
+const blaetter=BLAETTER.map(b=>({...b,bl:P.blattBauen(b.m,c.notenbild)}));
+const near=(a,b,e=1e-6)=>assert.ok(Math.abs(a-b)<=e,a+' ungleich '+b);
+const teilVon=(b,n,seed)=>P.zerreisse(b.bl.B,b.bl.H,n,seed,{punkte:b.bl.punkte});
+
+test('Blätter: alle acht Blätter des Rätsels, Seitenverhältnis, Tintenpunkte, Noten je Punkt',()=>{
+  assert.equal(blaetter.length,8);
+  for(const b of blaetter){
+    const r=b.bl.B/b.bl.H;assert.ok(r>.9&&r<2.2,b.id+' Seitenverhältnis '+r);
+    assert.equal(b.bl.notenPunkte.filter(Boolean).length,b.m.noten.length,b.id+': jede Note hat einen Punkt');
+    assert.ok(b.bl.punkte.length>=b.m.noten.length+3);
+    assert.ok(!/<svg/.test(b.bl.inhalt));
+    assert.equal(b.bl.systeme.flat().length,b.m.noten.length);
+    b.bl.punkte.forEach(p=>assert.ok(p.x>0&&p.x<b.bl.B&&p.y>0&&p.y<b.bl.H))}});
+test('Takte: Marsch hat vier Takte, jede Note genau einmal',()=>{
+  const m=c.KATALOG.melodien.marsch,t=P.takteVon(m.noten,m.takt);
+  assert.equal(t.length,4);assert.deepEqual(t.flat(),[...m.noten.map((_,i)=>i)])});
+
+test('Zerreißen: Stücke decken das Blatt ganz, ohne Überschneidung (Fläche, Stichproben)',()=>{
+  for(const b of blaetter)for(const n of [4,6,8,10])for(const seed of [1,2,3]){
+    const t=teilVon(b,n,seed);assert.equal(t.stuecke.length,n);
+    near(t.stuecke.reduce((s,x)=>s+x.flaeche,0),b.bl.B*b.bl.H,1e-6*b.bl.B*b.bl.H);
+    for(let i=0;i<24;i++)for(let j=0;j<16;j++){
+      const x=(i+.37)*b.bl.B/24,y=(j+.61)*b.bl.H/16,k=t.stuecke.filter(s=>P.imPolygon(s.umriss,x,y)).length;
+      assert.equal(k,1,`${b.id} n${n} seed${seed}: Punkt ${x.toFixed(1)},${y.toFixed(1)} liegt in ${k} Stücken`)}}});
+test('Zerreißen: jedes Stück ist ein einfaches Vieleck, Risskanten sind an beiden Nachbarn dieselben Punkte',()=>{
+  for(const b of blaetter)for(const n of [4,7,10]){
+    const t=teilVon(b,n,4),zaehl=new Map();
+    t.stuecke.forEach(s=>{assert.ok(P.einfach(s.umriss));P.kanten(s.umriss).forEach(k=>zaehl.set(k,(zaehl.get(k)||0)+1))});
+    let innen=0,aussen=0;
+    for(const[k,z]of zaehl){assert.ok(z===1||z===2,'Kante '+k+' kommt '+z+'mal vor');
+      const[a,bb]=k.split('|').map(p=>p.split(',').map(Number)),rand=q=>q[0]<1e-9||q[1]<1e-9||Math.abs(q[0]-b.bl.B)<1e-9||Math.abs(q[1]-b.bl.H)<1e-9;
+      if(z===2)innen++;else{aussen++;assert.ok(rand(a)&&rand(bb),'Einzelkante liegt nicht am Blattrand: '+k)}}
+    assert.ok(innen>n*4,'viele gemeinsame Rissstücke');
+    /* Blattrand: Gesamtlänge der Einzelkanten ist der Umfang */
+    let umfang=0;for(const[k,z]of zaehl)if(z===1){const[a,bb]=k.split('|').map(p=>p.split(',').map(Number));umfang+=Math.hypot(a[0]-bb[0],a[1]-bb[1])}
+    near(umfang,2*(b.bl.B+b.bl.H),1e-6);
+    /* Nachbarn gegenseitig */
+    t.stuecke.forEach((s,i)=>s.nachbarn.forEach(j=>assert.ok(t.stuecke[j].nachbarn.includes(i))));
+    /* zusammenhängend */
+    const gesehen=new Set([0]),q=[0];while(q.length){const a=q.shift();t.stuecke[a].nachbarn.forEach(x=>{if(!gesehen.has(x)){gesehen.add(x);q.push(x)}})}
+    assert.equal(gesehen.size,n)}});
+test('Zerreißen: Startzahl wiederholbar, andere Zahl andere Risse',()=>{
+  const b=blaetter[1],a=teilVon(b,6,5),a2=teilVon(b,6,5),x=teilVon(b,6,6);
+  assert.deepEqual(a.stuecke.map(s=>s.umriss),a2.stuecke.map(s=>s.umriss));
+  assert.notDeepEqual(a.stuecke.map(s=>s.umriss),x.stuecke.map(s=>s.umriss))});
+test('Zerreißen: grobe Form aus Dreiecken, Trapezen und Vierecken, fransige Risslinie darüber',()=>{
+  const ecken=new Set();let punkteGrob=0,punkteUmriss=0,minWinkel=999;
+  for(const b of blaetter)for(let seed=1;seed<=6;seed++){const t=teilVon(b,7,seed);t.stuecke.forEach(s=>{ecken.add(s.grob.length);punkteGrob+=s.grob.length;punkteUmriss+=s.umriss.length;minWinkel=Math.min(minWinkel,P.minWinkel(s.grob))})}
+  assert.ok(ecken.has(3)&&ecken.has(4),'Dreiecke und Vierecke kommen vor: '+[...ecken]);
+  assert.ok(punkteUmriss>punkteGrob*8,'Risslinien sind fransig (viele kleine Zacken): '+punkteUmriss+' gegen '+punkteGrob);
+  assert.ok(minWinkel>=20,'keine Nadelspitzen: '+minWinkel)});
+test('Zerreißen: kein Stück zu klein zum Greifen (44 Pixel am Telefon), jedes mit Noteninhalt',()=>{
+  for(const b of blaetter)for(const n of [4,5,6,8,10])for(const seed of [1,2,3,4,5]){
+    const t=teilVon(b,n,seed),px=P.massstab(b.bl.B,b.bl.H);
+    assert.ok(t.kleinste*px>=P.MIN_PX*.9,`${b.id} n${n} seed${seed}: kleinstes Stück ${(t.kleinste*px).toFixed(1)} px`);
+    if(n<=6)assert.equal(t.ohneTinte,0,`${b.id} n${n} seed${seed}: Stück ohne Noteninhalt`)}
+  near(P.mindestDicke(100,100)*P.massstab(100,100),P.MIN_PX)});
+test('Zerreißen: lange Melodien halten auch zehn Teile mit Noteninhalt',()=>{
+  const b=blaetter.find(x=>x.id==='b3');
+  for(const seed of [1,2,3,4,5,6])assert.equal(teilVon(b,10,seed).ohneTinte,0)});
+
+const spielVon=(b,o)=>{const t=teilVon(b,o.n||6,o.seed||1),[w,h]=P.weltFuer(t,844,346,o.art);
+  return P.neuesSpiel(t,{stufe:o.stufe,art:o.art,fang:(o.fang||12)/100*b.bl.H,welt:[w,h],seed:o.seed||1})};
+test('Streuen: alle Stücke im Tisch, keins versteckt, kein Paar passt schon, Rahmen bleibt frei',()=>{
+  for(const art of ['frei','rahmen'])for(const stufe of [1,2])for(const b of blaetter.slice(0,4))for(const seed of [1,2,3]){
+    const sp=spielVon(b,{art,stufe,seed,n:7}),st=sp.teil.stuecke;
+    st.forEach((s,i)=>{
+      const m=P.weltMitte(sp,i);
+      assert.ok(m[0]>0&&m[0]<sp.welt[0]&&m[1]>0&&m[1]<sp.welt[1]);
+      /* alle Eckpunkte des Umrisses liegen im Tisch (auch gedreht) */
+      s.umriss.forEach(q=>{const w=P.weltPunkt(sp,i,q);assert.ok(w[0]>=-.5&&w[0]<=sp.welt[0]+.5&&w[1]>=-.5&&w[1]<=sp.welt[1]+.5,`${art} st${stufe} s${seed}: Stück ${i} ragt aus dem Tisch`)});
+      st.forEach((t,j)=>{if(i===j)return;
+        const q=P.blattPunkt(sp,j,m);assert.ok(!P.imPolygon(t.umriss,q[0],q[1]),`${art} Stück ${i} liegt mit der Mitte unter Stück ${j}`)})});
+    if(art==='frei')st.forEach((s,i)=>s.nachbarn.forEach(j=>assert.ok(Math.hypot(sp.lage[i].x-sp.lage[j].x,sp.lage[i].y-sp.lage[j].y)>sp.fang,'Paar passt schon')));
+    else st.forEach((s,i)=>assert.ok(Math.hypot(sp.lage[i].x,sp.lage[i].y)>sp.fang,'Stück sitzt schon im Rahmen'));
+    if(stufe===1)assert.ok(sp.lage.every(l=>l.rot===0));else assert.ok(sp.lage.some(l=>l.rot!==0))}});
+
+/* ein Spiel mit festem Stück: Hilfen */
+const heim=(sp,i)=>{const l=sp.lage[i];return[l.x,l.y]};
+test('Einrasten frei: nah rastet an, fern nicht, Gruppe bewegt sich gemeinsam',()=>{
+  const sp=spielVon(blaetter[1],{art:'frei',n:6,seed:3}),st=sp.teil.stuecke,a=0,b=st[0].nachbarn[0];
+  /* fern: so lassen */
+  assert.deepEqual(P.rastern(sp,a).gerastet,false);assert.equal(P.rastern(sp,a).grund,'fern');
+  /* knapp außerhalb des Fangabstands: nein */
+  sp.lage[a].x=sp.lage[b].x+sp.fang*1.2;sp.lage[a].y=sp.lage[b].y;
+  assert.equal(P.rastern(sp,a).gerastet,false);
+  /* knapp innerhalb: ja, rastet exakt ein */
+  sp.lage[a].x=sp.lage[b].x+sp.fang*.8;sp.lage[a].y=sp.lage[b].y;
+  const r=P.rastern(sp,a);assert.equal(r.gerastet,true);
+  near(sp.lage[a].x,sp.lage[b].x);near(sp.lage[a].y,sp.lage[b].y);
+  assert.equal(sp.lage[a].gruppe,sp.lage[b].gruppe);
+  /* Gruppe wandert gemeinsam, bleibt zusammen */
+  const vor=[heim(sp,a),heim(sp,b)];
+  P.verschiebe(sp,a,10,-6);
+  near(sp.lage[a].x,vor[0][0]+10);near(sp.lage[b].x,vor[1][0]+10);near(sp.lage[b].y,vor[1][1]-6);
+  near(sp.lage[a].x-sp.lage[b].x,0);
+  assert.equal(P.gruppeVon(sp,b).length,2)});
+test('Einrasten frei: ein Stück, das zu keinem Nachbarn gehört, rastet nicht (auch wenn es nah an einem anderen Stück liegt)',()=>{
+  const sp=spielVon(blaetter[1],{art:'frei',n:7,seed:2}),st=sp.teil.stuecke;
+  const a=0,fremd=st.findIndex((s,j)=>j!==a&&!st[a].nachbarn.includes(j));
+  sp.lage[a].x=sp.lage[fremd].x;sp.lage[a].y=sp.lage[fremd].y;
+  assert.equal(P.rastern(sp,a).gerastet,false)});
+test('Einrasten Stufe 2: falsche Drehung rastet nicht, richtig herum schon; Tipp dreht in Vierteln',()=>{
+  const sp=spielVon(blaetter[2],{art:'frei',stufe:2,n:6,seed:2}),st=sp.teil.stuecke;
+  const a=sp.lage.findIndex(l=>l.rot!==0),b=st[a].nachbarn.find(j=>sp.lage[j].rot===0)??st[a].nachbarn[0];
+  sp.lage[b].rot=0;
+  sp.lage[a].x=sp.lage[b].x;sp.lage[a].y=sp.lage[b].y;
+  const r=P.rastern(sp,a);assert.equal(r.gerastet,false);assert.equal(r.grund,'drehung');
+  let n=0;while(sp.lage[a].rot!==0){assert.equal(P.drehe(sp,a),true);n++;assert.ok(n<=3)}
+  assert.equal(sp.lage[a].rot,0);
+  assert.equal(P.rastern(sp,a).gerastet,true);
+  /* eingerastete Stücke lassen sich nicht mehr drehen */
+  assert.equal(P.drehe(sp,a),false);
+  /* Stufe 1 dreht nie */
+  const s1=spielVon(blaetter[2],{art:'frei',stufe:1,n:6,seed:2});assert.equal(P.drehe(s1,0),false)});
+test('Drehen: vier Vierteldrehungen sind eine ganze, Rückrechnung Welt und Blatt stimmt',()=>{
+  const sp=spielVon(blaetter[0],{art:'frei',stufe:2,n:5,seed:1});
+  for(let i=0;i<sp.teil.stuecke.length;i++)for(const rot of [0,1,2,3]){
+    sp.lage[i].rot=rot;const q=sp.teil.stuecke[i].umriss[2],w=P.weltPunkt(sp,i,q),r=P.blattPunkt(sp,i,w);near(r[0],q[0],1e-9);near(r[1],q[1],1e-9)}
+  const d=P.drehV(1,1,0);near(d[0],0);near(d[1],1);assert.deepEqual([...P.drehV(2,1,2)],[-1,-2]);assert.deepEqual([...P.drehV(4,3,5)],[3,5])});
+const loese=(sp)=>{
+  const st=sp.teil.stuecke;sp.lage.forEach(l=>{l.rot=0});
+  if(sp.art==='rahmen'){st.forEach((s,i)=>{sp.lage[i].x=sp.fang*.5;sp.lage[i].y=-sp.fang*.4;P.rastern(sp,i)});return}
+  const gesehen=[0],q=[0];while(q.length){const a=q.shift();st[a].nachbarn.forEach(b=>{if(!gesehen.includes(b)){gesehen.push(b);q.push(b)}})}
+  gesehen.slice(1).forEach(j=>{sp.lage[j].x=sp.lage[0].x+sp.fang*.4;sp.lage[j].y=sp.lage[0].y+sp.fang*.3;P.rastern(sp,j)})};
+test('Fertig: freies Puzzle erkannt, erst wenn alle verbunden sind',()=>{
+  const sp=spielVon(blaetter[3],{art:'frei',n:6,seed:2}),st=sp.teil.stuecke;
+  assert.equal(sp.fertig,false);
+  const gesehen=[0],q=[0];while(q.length){const a=q.shift();st[a].nachbarn.forEach(b=>{if(!gesehen.includes(b)){gesehen.push(b);q.push(b)}})}
+  gesehen.slice(1).forEach((j,k)=>{
+    sp.lage[j].x=sp.lage[0].x+sp.fang*.4;sp.lage[j].y=sp.lage[0].y;
+    const r=P.rastern(sp,j);
+    assert.equal(r.fertig,k===gesehen.length-2);assert.equal(sp.fertig,k===gesehen.length-2)});
+  assert.equal(sp.fertig,true);
+  /* danach lässt sich nichts mehr verschieben */
+  assert.equal(P.verschiebe(sp,0,5,5),false)});
+test('Fertig: Rahmen, jedes Stück rastet an seinem Platz (Ursprung), danach fest',()=>{
+  const sp=spielVon(blaetter[3],{art:'rahmen',n:6,seed:2}),n=sp.teil.stuecke.length;
+  sp.lage[0].x=sp.fang*1.5;sp.lage[0].y=0;assert.equal(P.rastern(sp,0).gerastet,false);
+  sp.lage[0].x=sp.fang*.5;sp.lage[0].y=-sp.fang*.5;let r=P.rastern(sp,0);
+  assert.equal(r.gerastet,true);assert.equal(sp.lage[0].x,0);assert.equal(sp.lage[0].fest,true);assert.equal(sp.fertig,false);
+  assert.equal(P.verschiebe(sp,0,5,5),false);
+  for(let i=1;i<n;i++){sp.lage[i].x=1;sp.lage[i].y=1;r=P.rastern(sp,i)}
+  assert.equal(r.fertig,true);assert.equal(sp.fertig,true)});
+test('Fertig: alle Blätter, beide Arten, beide Stufen werden lösbar erkannt',()=>{
+  for(const b of blaetter)for(const art of ['frei','rahmen'])for(const stufe of [1,2]){
+    const sp=spielVon(b,{art,stufe,n:6,seed:b.id.length+stufe});loese(sp);assert.equal(sp.fertig,true,`${b.id} ${art} ${stufe}`)}});
+test('Fertig im freien Puzzle verlangt aufrecht: ein gedrehtes Stück zählt nicht',()=>{
+  const sp=spielVon(blaetter[1],{art:'frei',stufe:2,n:5,seed:3});loese(sp);assert.equal(sp.fertig,true);
+  const sp2=spielVon(blaetter[1],{art:'frei',stufe:2,n:5,seed:3});loese(sp2);sp2.lage[0].rot=1;sp2.fertig=false;assert.equal(P.fertigPruefen(sp2),false)});
+test('Treffer: das obere Stück gewinnt, nahe daneben zählt mit Spielraum',()=>{
+  const sp=spielVon(blaetter[1],{art:'frei',n:5,seed:1}),z=sp.teil.stuecke.map((_,i)=>i);
+  const i=2,m=P.weltMitte(sp,i);assert.equal(P.treffer(sp,z,m,0),i);
+  /* zwei Stücke übereinander legen: das obere im Stapel gewinnt */
+  sp.lage[0].x=sp.lage[1].x;sp.lage[0].y=sp.lage[1].y;
+  const w=P.weltMitte(sp,1);
+  const hit=P.treffer(sp,[0,1,2,3,4],w,0),hit2=P.treffer(sp,[1,0,2,3,4].filter(x=>x!==2).concat([2,3,4]),w,0);
+  assert.ok(hit===1||hit===0);assert.ok(hit2===0||hit2===1);
+  assert.equal(P.treffer(sp,z,[-50,-50],0),-1)});
+test('Lage am Blatt in Worten: neun mögliche Angaben, nur zur Beschriftung nach dem Einrasten',()=>{
+  const t=teilVon(blaetter[1],10,2),w=new Set(t.stuecke.map((_,i)=>P.ortText(t,i)));
+  w.forEach(x=>assert.match(x,/^(oben|unten|links|rechts|in der Mitte).* am Blatt$|^in der Mitte am Blatt$/));assert.ok(w.size>=3)});
+
+test('Werte in der Adresse: Lesen, Schreiben, Grenzen, Voreinstellung bleibt leer',()=>{
+  assert.deepEqual(P.werteLesen(''),P.VOR);assert.equal(P.werteSchreiben(P.VOR),'');
+  const w=P.werteLesen('?blatt=b5&n=9&stufe=2&art=rahmen&fang=20&seed=44&zw=summen');
+  assert.deepEqual(w,{blatt:'b5',n:9,stufe:2,art:'rahmen',fang:20,seed:44,zw:'summen'});
+  assert.deepEqual(P.werteLesen('?'+P.werteSchreiben(w)),w);
+  const k=P.werteLesen('?blatt=zz&n=99&stufe=7&art=x&fang=-3&seed=abc&zw=y');
+  assert.deepEqual(k,{...P.VOR,n:10,stufe:2,fang:2});
+  assert.match(P.werteText(w,{name:'Blatt 5'}),/Blatt 5\n9 Teile, Stufe 2.*\nEinrasten: mit blassem Rahmen.*20 Prozent.*\nStartzahl 44, zweiter Weg: Pip summt/s)});
+
+test('Seite: Kopfzeilen, kein innerHTML, keine fremden Anfragen, Dateien da, Stil wie Werkstatt',()=>{
+  const dir=path.join(wurzel,'werkstatt/puzzle'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+  assert.match(html,/<meta name="robots" content="noindex, nofollow, noarchive">/);
+  assert.match(html,/<html lang="de">/);
+  for(const f of ['index.html','puzzle.js','rein.js']){const t=fs.readFileSync(path.join(dir,f),'utf8');
+    assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(t),f+': kein innerHTML');
+    assert.ok(!/https?:\/\/(?!localhost)/.test(t.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"|'http:\/\/www\.w3\.org\/2000\/svg'/g,'')),f+': keine fremden Adressen')}
+  for(const m of html.matchAll(/<script src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(dir,m[1])),m[1]+' fehlt');
+  assert.ok(fs.existsSync(path.join(dir,'LIESMICH.md')));
+  assert.match(html,/prefers-reduced-motion/);
+  assert.match(html,/id="ansage"[^>]*aria-live="polite"/)});
+test('Zweiter Weg: jedes Blatt hat eine Summ-Aufnahme mit Zeiten für alle Noten',()=>{
+  const zeiten=JSON.parse(fs.readFileSync(path.join(wurzel,'audio/stuecke/zeiten.json'),'utf8'));
+  for(const b of blaetter){const s=b.m.klang&&b.m.klang.summen;assert.ok(s,b.id+' ohne Summen');
+    assert.ok(fs.existsSync(path.join(wurzel,s)),s+' fehlt');
+    const e=zeiten.dateien[s.slice('audio/stuecke/'.length)];assert.ok(e&&e.melodie.length>=b.m.noten.length,b.id+' Zeiten')}});

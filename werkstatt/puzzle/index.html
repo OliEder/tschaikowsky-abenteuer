@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Notenblatt-Puzzle – Werkstatt</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;touch-action:manipulation;overflow:hidden}
+a{color:#7a2e1d}
+button,select,input{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+#app{display:grid;height:100dvh;grid-template-columns:minmax(0,1fr) 21rem;grid-template-rows:44px minmax(0,1fr)}
+#leiste{grid-column:1/3;display:flex;align-items:center;gap:8px;padding:0 10px;background:#7a2e1d;color:#fff;min-width:0}
+#leiste h1{font-size:1rem;margin:0;white-space:nowrap}
+#leiste .kurz{flex:1;min-width:0;font-size:.8rem;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip,.knopf{min-height:36px;padding:0 11px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
+#leiste .knopf{border-color:#fff;background:transparent;color:#fff;white-space:nowrap}
+#leiste .knopf[aria-pressed=true]{background:#fff;color:#7a2e1d}
+#leiste .knopf img{width:22px;height:22px;object-fit:contain;vertical-align:-6px}
+.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+.knopf.haupt{background:#2a6fdb;border-color:#2a6fdb;color:#fff;font-weight:800}
+#tischflaeche{position:relative;min-height:0;min-width:0;overflow:hidden;background:#5a3e2b;background-image:repeating-linear-gradient(95deg,#0000 0 38px,#0000000d 38px 40px,#0000 40px 91px,#ffffff0a 91px 93px)}
+#tisch{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}
+#tisch.zieht{cursor:grabbing}
+#status{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);max-width:92%;background:#fffdf3ee;color:#2b2118;border:2px solid #c9b88a;border-radius:12px;padding:5px 12px;font-size:.92rem;pointer-events:none;opacity:0;transition:opacity .3s}
+#status.da{opacity:1}
+#status.fertig{border-color:#2f7d3a;font-weight:700}
+#panel{overflow:auto;padding:8px 12px 24px;min-height:0;font-size:.92rem;background:#fdf8ee;border-left:3px solid #7a2e1d}
+#panel h2{font-size:.95rem;margin:14px 0 4px;color:#7a2e1d}
+#panel p{margin:.35em 0}
+.zeile{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
+.zeile>b{min-width:4.6rem}
+.regler{display:grid;grid-template-columns:5.4rem 1fr 3.6rem;gap:4px 6px;align-items:center;margin:4px 0}
+.regler input[type=range]{min-width:0;min-height:32px}
+.regler output{text-align:right;font-variant-numeric:tabular-nums}
+select,input[type=number]{min-height:36px;max-width:100%}
+.klein{font-size:.82rem;opacity:.85}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;border:1px solid #e0d2b4;padding:6px;margin:4px 0}
+.erkl ul{margin:.3em 0;padding-left:1.2em}
+.erkl li{margin:.25em 0}
+#hinweis{background:#fff1c9;border:2px solid #c98a00;border-radius:10px;padding:6px 8px;margin:6px 0}
+#hinweis[hidden]{display:none}
+#zu{display:none}
+#notiz{background:#e8f0ff;border:2px solid #2a6fdb;border-radius:10px;padding:5px 8px;margin:6px 0}
+#notiz[hidden]{display:none}
+/* das Blatt: dieselben Zeichenregeln wie im Spiel (welt.css, „.noten“) */
+.ls,.hl,.st,.fl{stroke:#2a2420;stroke-width:.35;fill:none}
+.n{fill:#2a2420}.n.offen{fill:none;stroke:#2a2420;stroke-width:.5}
+.tk{font-size:6px;font-weight:700;fill:#2a2420;font-family:system-ui,sans-serif}
+.vz{fill:none;stroke:#2a2420;stroke-width:.55;stroke-linecap:round}.pk{fill:#2a2420}
+path.sl{fill:none;stroke:#2a2420;stroke-linecap:round;stroke-linejoin:round}
+.tl{stroke:#2a2420;stroke-width:.35}.ss{fill:#2a2420}
+/* die Stücke */
+.holz{fill:none}
+.rahmenlinie{fill:#ffffff12;stroke:#ffffff80;stroke-width:.8;stroke-dasharray:3 2.2}
+.schatten{fill:#000;opacity:.42}
+.papier{fill:#fbf5e4}
+.kante{fill:none;stroke:#c4b283;stroke-width:.3;stroke-linejoin:round}
+.faser{fill:none;stroke:#fffef8;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;opacity:.95}
+.weich{fill:none;stroke:#fffef8;stroke-width:3.2;stroke-linejoin:round;opacity:.22}
+.riss{fill:none;stroke:#b3a06d;stroke-width:.3;stroke-linejoin:round;opacity:.55}
+.leuchte{fill:#ffd24a;opacity:0;pointer-events:none}
+.stueck.leuchtet .leuchte{opacity:.4}
+.stueck.leuchtet .kante{stroke:#e0a400;stroke-width:1.2}
+.stueck.rast .kante{stroke:#e0a400;stroke-width:1}
+.stueck.zieht .schatten{opacity:.3}
+.stueck.fest .papier{fill:#fcf7e8}
+.ganzesblatt{opacity:0;pointer-events:none}
+.ganzesblatt .bl{fill:#fbf5e4;stroke:#b9a77b;stroke-width:.5}
+#tisch.ganz .ganzesblatt{opacity:1}
+#tisch.ganz .faser,#tisch.ganz .weich,#tisch.ganz .riss,#tisch.ganz .schatten{opacity:0}
+#tisch.ganz .kante{stroke:none}
+@media (prefers-reduced-motion:no-preference){
+  .ganzesblatt{transition:opacity 1s ease-in}
+  .faser,.weich,.riss,.schatten,.kante{transition:opacity .9s ease-in,stroke .9s}
+  .stueck .leuchte{transition:opacity .15s}
+}
+.ring{fill:none;stroke:none;pointer-events:none}
+.griff{outline:none}
+.tast .griff:focus .ring{stroke:#2a6fdb;stroke-width:1.8;stroke-linejoin:round;fill:#2a6fdb22}
+@media (max-width:1000px){
+  #app{grid-template-columns:minmax(0,1fr)}
+  #leiste{grid-column:1}
+  #panel{position:fixed;right:0;top:44px;bottom:0;width:min(21rem,78vw);z-index:5;box-shadow:-6px 0 18px #0006}
+  #app.panelzu #panel{display:none}
+  #zu{display:inline-block}
+}
+@media (min-width:1001px){#app.panelzu{grid-template-columns:minmax(0,1fr) 0}#app.panelzu #panel{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="leiste">
+  <h1>Notenblatt-Puzzle</h1>
+  <span class="kurz" id="kurz">Stücke ziehen und zusammensetzen. Erklärung: „Einstellungen“.</span>
+  <button class="knopf" type="button" id="summen" hidden><img src="../../img/fig/pip.webp" alt=""> Pip summt</button>
+  <button class="knopf" type="button" id="mischen">Neu mischen</button>
+  <button class="knopf" type="button" id="panelknopf" aria-pressed="true" aria-controls="panel">Einstellungen</button>
+</div>
+<div id="tischflaeche">
+  <svg id="tisch" role="group" aria-label="Tisch mit den Stücken des Notenblatts" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+<aside id="panel" aria-label="Erklärung und Einstellungen">
+  <p class="klein"><a href="../">zurück zur Werkstatt</a> <button class="chip" type="button" id="zu" style="float:right">Schließen</button></p>
+  <details open class="erkl"><summary><b>Was hier auszuprobieren ist</b></summary>
+    <p>Das Notenblatt ist zerrissen. Setze die Stücke wieder zu einem ganzen Blatt zusammen. Die Noten und Linien müssen über die Risse hinweg zusammenpassen.</p>
+    <ul>
+      <li><b>Ziehen</b> mit Finger oder Maus. Liegt ein Stück nah genug an der richtigen Stelle, rastet es ein. Eingerastete Stücke wandern danach zusammen.</li>
+      <li><b>Zwei Arten</b> vergleichen (unten „Einrasten“): <i>frei auf dem Tisch</i> wie ein echtes Puzzle, oder <i>mit blassem Rahmen</i>, in dem die Stücke an ihrem Platz einrasten.</li>
+      <li><b>Stufe 2</b>: Die Stücke liegen verdreht. Ein kurzer <b>Tipp</b> (ohne Ziehen) dreht ein Stück um eine Vierteldrehung weiter.</li>
+      <li><b>Zahl der Teile</b>: Fühlt sich 6 gut an? Ab wann wird es mühsam? Sind die Stücke am Telefon noch gut zu greifen?</li>
+      <li><b>Sehen die Risse echt aus?</b> Passen die Notenlinien über die Risskante? Schau mit der Lupe (Seite vergrößern).</li>
+      <li><b>Zweiter Weg</b> (Vorschlag): Pip summt die Melodie, und die Stücke leuchten in ihrer Reihenfolge kurz auf. Schalte ihn unten ein und tippe in der Leiste auf „Pip summt“.</li>
+      <li><b>Tastatur</b>: Tab wählt ein Stück, Pfeiltasten schieben (mit Umschalt weiter), R oder Leertaste dreht, Eingabe versucht einzurasten.</li>
+    </ul>
+    <p>Kein Zähler, keine Zeit, kein Überspringen. Wenn das Blatt ganz ist, verschwinden die Risse und es erscheint eine ruhige Rückmeldung.</p>
+  </details>
+  <div id="hinweis" hidden><b>Bewegung reduzieren ist am Gerät eingeschaltet.</b> Deshalb dreht und blendet nichts weich, alles springt.</div>
+  <div id="notiz" hidden></div>
+
+  <h2>Blatt</h2>
+  <div class="zeile"><label for="blatt"><b>Blatt</b></label><select id="blatt"></select></div>
+  <p class="klein" id="blattinfo"></p>
+  <div class="zeile klein">Mädchen oder Junge: ohne Unterschied, das Blatt hängt nicht davon ab.</div>
+
+  <h2>Stufe und Teile</h2>
+  <div class="zeile" id="z-stufe" role="group" aria-label="Stufe"><b>Stufe</b>
+    <button class="chip" type="button" data-stufe="1" aria-pressed="false">1 nur schieben</button>
+    <button class="chip" type="button" data-stufe="2" aria-pressed="false">2 verdreht</button></div>
+  <div class="regler"><label for="n">Teile</label><input id="n" type="range" min="4" max="10" step="1"><output id="n-o"></output></div>
+
+  <h2>Einrasten</h2>
+  <div class="zeile" id="z-art" role="group" aria-label="Art des Einrastens"><b>Art</b>
+    <button class="chip" type="button" data-art="frei" aria-pressed="false">a frei auf dem Tisch</button>
+    <button class="chip" type="button" data-art="rahmen" aria-pressed="false">b mit blassem Rahmen</button></div>
+  <div class="regler"><label for="fang">Fangabstand</label><input id="fang" type="range" min="2" max="30" step="1"><output id="fang-o"></output></div>
+  <p class="klein" id="fangpx"></p>
+
+  <h2>Zweiter Weg (Vorschlag)</h2>
+  <div class="zeile"><button class="chip" type="button" id="zw" aria-pressed="false">Pip summt, die Stücke leuchten</button></div>
+  <p class="klein">Nur ein Vorschlag zum Ausprobieren. Er löst nichts: Man muss weiter selbst legen. Der blasse Rahmen (Art b) wäre der andere Vorschlag und liegt dann als Fund in der Welt.</p>
+
+  <h2>Mischen</h2>
+  <div class="zeile"><label for="seed"><b>Startzahl</b></label><input id="seed" type="number" min="0" max="999999" style="width:6rem">
+    <button class="chip" type="button" id="seedplus">Nächste</button></div>
+  <p class="klein" id="teilinfo"></p>
+
+  <h2>Einstellungen als Text</h2>
+  <pre id="werte" aria-live="off"></pre>
+  <div class="zeile"><button class="chip" type="button" id="kopieren">Text kopieren</button><button class="chip" type="button" id="linkkop">Link kopieren</button></div>
+  <p class="klein" id="kopiert" role="status" aria-live="polite"></p>
+</aside>
+</div>
+<div id="ansage" role="status" aria-live="polite" aria-atomic="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"></div>
+<script src="../../raeume/katalog.js"></script>
+<script src="../../raeume/gegenstaende.js"></script>
+<script src="../../ansicht/notenbild.js"></script>
+<script src="rein.js"></script>
+<script src="puzzle.js"></script>
+</body>
+</html>
