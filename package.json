@@ -3,10 +3,18 @@
   "private": true,
   "description": "Lernspiel zum Nussknacker. Statische Seite ohne Build; npm dient nur den Tests.",
   "scripts": {
-    "test": "node tests/check.js && node --test \"tests/*.test.js\"",
-    "test:e2e": "playwright test",
+    "test": "npm run --silent pruefe:doku && node tests/check.js && node --test \"tests/*.test.js\"",
+    "test:e2e": "npm run test:e2e:kurz && npm run test:e2e:durchspiel",
+    "test:e2e:kurz": "playwright test --project=kurz",
+    "test:e2e:durchspiel": "playwright test --project=durchspiel",
     "paket": "node tools/paket.js",
-    "pruefe:paket": "node tools/paket.js --pruefen"
+    "pruefe:paket": "node tools/paket.js --pruefen",
+    "drehbuch": "node tools/drehbuch.js",
+    "pruefe:drehbuch": "node tools/drehbuch.js --pruefen && node tools/uebersichten.js --pruefen",
+    "pruefe:drehbuch:streng": "node tools/drehbuch.js --pruefen --streng",
+    "doku": "node tools/skripte.js && node tools/drehbuch.js && node tools/uebersichten.js && node tools/stand.js",
+    "pruefe:doku": "node tools/skripte.js --pruefen && node tools/stand.js --pruefen && node tools/drehbuch.js --pruefen && node tools/uebersichten.js --pruefen",
+    "stand": "node tools/stand.js --branches"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1"

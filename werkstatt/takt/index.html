@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Notenspiel – Werkstatt</title>
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#spiel{position:relative;height:100dvh}
+#kernhost{position:absolute;inset:6px 10px 8px}
+.balken{position:relative;height:20px;background:#e8dcc4;border-radius:10px;flex:1;overflow:visible}
+.balken .fuell{height:100%;background:#d9731a;border-radius:10px;width:0}
+.balken .marke{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:#7a2e1d;border-radius:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+.tafel{position:absolute;inset:6px 10px;background:#fdf8ee;border:2px solid #e0d2b4;border-radius:14px;padding:10px 14px;overflow:auto;z-index:2}
+.tafel[hidden]{display:none}
+.tafel h1,.tafel h2{margin:0 0 4px;font-size:1.3rem}
+.zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0}
+.zeile>span{font-weight:700;min-width:5.5rem}
+.zeile[hidden]{display:none}
+.chip,.knopf{font:inherit;min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
+.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+.knopf.haupt{background:#2a6fdb;border-color:#2a6fdb;color:#fff;font-weight:800;font-size:1.1rem;padding:0 22px}
+.reihe{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+details{margin-top:6px}
+summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:700;color:#7a2e1d}
+.regler{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;margin:4px 0;font-size:.95rem}
+.regler select{grid-column:2/4;font:inherit;min-height:36px}
+.klein{font-size:.85rem}
+.satz{font-size:1.2rem;font-weight:700;margin:6px 0}
+.ergebnisbalken{margin:12px 6px}
+.notiz,.herausf,.best{margin:4px 0}
+.durchgaenge{margin:6px 0;padding-left:1.2em}
+.herausf{font-weight:700;color:#7a2e1d}
+a{color:#7a2e1d}
+@media (max-height:400px){.tafel h1{font-size:1.1rem}.zeile{margin:2px 0}.chip,.knopf{min-height:40px}}
+</style>
+</head>
+<body>
+<main id="spiel">
+<div id="kernhost"></div>
+
+<section id="menue" class="tafel" aria-label="Auswahl">
+  <h1>Notenspiel <a class="klein" href="../">Werkstatt</a> <button type="button" id="voll" class="knopf klein" hidden>Vollbild</button></h1>
+  <div class="zeile"><span>Spielen</span><div class="zeile" id="w-stufe" role="group" aria-label="Stufe"></div></div>
+  <div class="zeile"><span>Tempo</span><div class="zeile" id="w-tempo" role="group" aria-label="Tempo"></div><span class="klein" id="tempo-hilfe" style="font-weight:400"></span></div>
+  <div class="zeile"><span>Instrument</span><div class="zeile" id="w-inst" role="group" aria-label="Instrument"></div><span class="klein" id="inst-hilfe" style="font-weight:400"></span></div>
+  <div class="zeile" id="zeile-schwer" hidden><span>Stufe</span><div class="zeile" id="w-schwer" role="group" aria-label="Stufe der Flöte"></div><span class="klein" id="schwer-hilfe" style="font-weight:400"></span></div>
+  <div class="zeile"><span>Hilfe</span><div class="zeile" id="w-balken" role="group" aria-label="Hilfe"></div><span class="klein" style="font-weight:400">Farbige Balken zeigen, wie lange man drückt</span></div>
+  <div class="zeile"><span>Dazu</span><div class="zeile" id="w-dazu" role="group" aria-label="Dazu"></div><span class="klein" style="font-weight:400">Selbst spielen läuft im Kreis weiter, bis du „Stopp“ drückst</span></div>
+  <div class="reihe"><button class="knopf haupt" id="start" type="button">Los geht's</button><button class="knopf" id="probe" type="button">Proberunde (ohne Wertung)</button></div>
+  <details><summary>Einstellungen zum Ausprobieren</summary>
+    <div class="regler"><label for="e-fenster">Fenster für den Einsatz</label><input id="e-fenster" type="range" min="0.15" max="0.45" step="0.05" value="0.3"><output id="e-fenster-w"></output>
+    <label for="e-schwelle">Schwelle für „geschafft“</label><input id="e-schwelle" type="range" min="60" max="140" step="5" value="100"><output id="e-schwelle-w"></output>
+    <label for="e-schritt">Kombo-Schritt</label><input id="e-schritt" type="range" min="0.05" max="0.2" step="0.05" value="0.1"><output id="e-schritt-w"></output>
+    <label for="e-takte">Länge der Runde</label><select id="e-takte"><option value="4">4 Takte</option><option value="8" selected>8 Takte</option><option value="16">16 Takte</option></select>
+    <label for="e-stueck">Stück</label><select id="e-stueck"></select></div>
+    <div class="zeile"><span>Verzögerung</span><output id="e-versatz" aria-live="polite"></output><button class="knopf" id="e-versatz-neu" type="button">zurücksetzen</button></div>
+  </details>
+  <p id="fehler" hidden role="alert"></p>
+</section>
+<section id="ergebnis" class="tafel" aria-live="polite" hidden></section>
+</main>
+<script src="../../raeume/katalog.js"></script>
+<script src="../../ansicht/notenspiel/rein.js"></script>
+<script src="../../ansicht/notenspiel/kern.js"></script>
+<script src="takt.js"></script>
+<script>
+/* Vollbild: nur zeigen, wo der Browser es kann (am iPhone geht es nur über „Zum Home-Bildschirm“) */
+(()=>{const k=document.getElementById('voll'),el=document.documentElement,an=el.requestFullscreen||el.webkitRequestFullscreen,aus=document.exitFullscreen||document.webkitExitFullscreen;
+  if(!k||!an)return;k.hidden=false;
+  const ist=()=>document.fullscreenElement||document.webkitFullscreenElement,zeige=()=>{k.textContent=ist()?'Vollbild aus':'Vollbild'};
+  k.addEventListener('click',()=>{try{Promise.resolve(ist()?aus.call(document):an.call(el)).catch(()=>{})}catch(e){}});
+  document.addEventListener('fullscreenchange',zeige);document.addEventListener('webkitfullscreenchange',zeige)})();
+</script>
+</body>
+</html>

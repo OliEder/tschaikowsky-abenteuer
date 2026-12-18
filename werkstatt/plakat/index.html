@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Plakat – Werkstatt</title>
+<style>
+html{touch-action:manipulation} /* kein Zoom beim Doppeltipp */
+body{font-family:system-ui,sans-serif;max-width:60rem;margin:1.5rem auto;padding:0 1rem;line-height:1.5;background:#fdf8ee;color:#2b2118}
+a{color:#7a2e1d}
+h2{margin:1.5rem 0 .3rem}
+.szene{display:block;width:100%;aspect-ratio:16/10;background:#222;border-radius:6px}
+button{font:inherit;padding:.45rem 1.1rem;margin:.5rem .5rem .5rem 0;border:2px solid #7a2e1d;border-radius:8px;background:#fff;color:#7a2e1d;cursor:pointer}
+button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+.note{font-size:.9rem;opacity:.8}
+</style>
+</head>
+<body>
+<h1>Das lose Plakat</h1>
+<p><a href="../">Werkstatt</a> · Bausteine: Bildfolge, Einrollen, Notenfetzen mit Pip (<code>plakat.js</code>). Bei „weniger Bewegung“ im Betriebssystem steht alles still bzw. springt zum Ende.</p>
+
+<h2>1. Theaterplatz: die Ecke flattert</h2>
+<svg class="szene" id="platz" viewBox="0 0 160 100" role="img" aria-label="Der Platz vor dem Theater. Am Nussknacker-Plakat links steht eine Ecke lose ab und bewegt sich leicht."></svg>
+
+<h2>2. Nahansicht: das Plakat einrollen</h2>
+<svg class="szene" id="nah" viewBox="0 0 160 100" role="img" aria-label="Das Plakat an der Wand."></svg>
+<div><button id="los">Einrollen</button><button id="zurueck">Zurück</button></div>
+<p class="note" id="stand" role="status" aria-live="polite"></p>
+
+<script src="plakat.js"></script>
+<script>
+"use strict";
+const NS='http://www.w3.org/2000/svg',VOR='../../';
+const bildNode=href=>{const i=document.createElementNS(NS,'image');i.setAttribute('href',VOR+href);i.setAttribute('width',160);i.setAttribute('height',100);i.setAttribute('preserveAspectRatio','xMidYMid slice');return i};
+// Daten genau in der Form, in der der Strang kern sie liefert
+const ECKE={bild:'img/anim/plakat-ecke-theater.webp',bilder:8,px:[750,451.67,44,44],folge:[0,1,0,1,0],takt:160,pause:2200};
+const EINROLLEN={px:[440,146,400,510],fetzen:[645,408]};
+const PIP={bild:'img/anim/pip-fetzen.webp',bilder:8,px:[545,714,170,302],takt:125,pause:0};
+
+const platz=document.getElementById('platz');
+platz.append(bildNode('img/szenen/aussen-theater-plakat-lose.jpg'));
+const ecke=Plakat.bildfolgeKnoten(ECKE,{vorsatz:VOR});
+platz.append(ecke.knoten);ecke.start();
+
+const nah=document.getElementById('nah'),stand=document.getElementById('stand');
+const strecke=Plakat.plakatStrecke({einrollen:EINROLLEN,pip:PIP},{plakat:VOR+'img/szenen/plakatwand.jpg',leer:VOR+'img/szenen/plakatwand-leer.jpg'},{vorsatz:VOR});
+nah.append(strecke.knoten);
+document.getElementById('los').onclick=()=>{strecke.los();stand.textContent='Das Plakat wird eingerollt.'};
+document.getElementById('zurueck').onclick=()=>{strecke.zurueck();stand.textContent='Das Plakat hängt wieder.'};
+</script>
+</body>
+</html>

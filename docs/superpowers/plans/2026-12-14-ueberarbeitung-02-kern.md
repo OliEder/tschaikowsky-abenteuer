@@ -266,7 +266,7 @@ const KATALOG={
  fragen:[{id:'f1',text:'…',wenn:['gehoert:marsch'],nicht:['kennt:marsch']}]
 };
 ```
-`noten`: Liste von `[Ton, Dauer in Achteln]`, Ton wie `c5`, `f#4`, `bb4`; Dauer 1, 2, 3, 4, 6 oder 8. Die Töne füllen ganze Takte.
+`noten`: Liste von `[Ton, Dauer in Achteln]`, Ton wie `c5`, `f#4`, `bb4` im Bereich **c4 bis c6** (so weit reicht das Notenbild); Dauer 1, 2, 3, 4, 6 oder 8. Die Töne füllen ganze Takte.
 
 - [ ] **Schritt 1: Tests für `welt.js`** (anhängen an `tests/welt.test.js`)
 
@@ -353,6 +353,8 @@ const HOERFAELLE=[
  ['takt kaputt',(R,E)=>{E.katalog.melodien.marsch.takt='vier'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
  ['zu wenige Noten',(R,E)=>{E.katalog.melodien.marsch.noten=[['c5',2]]},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
  ['Ton ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['h5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton h5'],
+ ['Ton zu hoch (nur bis c6)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['d6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton d6'],
+ ['Ton zu tief (ab c4)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['b3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton b3'],
  ['Dauer ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['e5',5]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 5'],
  ['Noten füllen keine ganzen Takte',(R,E)=>{E.katalog.melodien.marsch.noten[0]=['c5',1]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (7 Achtel, Takt 4/4)'],
  ['aehnlich unbekannt',(R,E)=>{E.katalog.melodien.marsch.aehnlich=['x']},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie x'],
@@ -378,7 +380,7 @@ for(const[wer,aendere,meldung]of HOERFAELLE)test('prüfen: '+wer,()=>{
 ```
 Neue Funktion vor `pruefen`:
 ```js
-const TON=/^[a-g][#b]?[2-7]$/,DAUERN=[1,2,3,4,6,8];
+const TON=/^(?:[a-g][#b]?[45]|c6)$/,DAUERN=[1,2,3,4,6,8]; // Bereich c4 bis c6: so weit reicht das Notenbild (ansicht.js, tonStufe)
 /* Katalog: Melodien (Noten füllen ganze Takte), Wissen, Fragen. Die Flaggen der Fragen prüft pruefeVerweise. */
 function pruefeKatalog(KAT){
   const f=[];
@@ -572,6 +574,15 @@ In `pruefeVerweise`, im Block `if(KAT&&obj(KAT.melodien)){…}` ergänzen:
 **Dateien:** Ändern `raeume.js`, `pruefung.js` (nur `ZEILE`), `tests/raeume.test.js`, `tests/pruefung.test.js`. Gemeinsam, nicht hier: `app.js` und `data.js` für den Sprecher `B` (Aufgabe Z der Übersicht).
 
 Alle Räume haben `fertig:false`. Die Texte sind Entwurfstexte für den Kindertest, die Aufnahmen kommen mit der zweiten Stufe des Drehbuchs.
+
+> **Änderung vom 14.12.2026 (Außenansichten und neue Bilder, Entwurf Abschnitt „Karte“, Commit 0992088).** Der Code unten bleibt die Grundlage, wird aber so angepasst:
+> 1. **Vorher** `git merge strang/medien` (Bilder aus den Aufgaben M3 bis M3c liegen dann unter `img/szenen/`, `img/fig/`, `img/karte.jpg`, `img/instrumente/`; Galerie `docs/galerie.html`). Die Bildpfade im Code unten (`img/szene0.jpg` und so weiter) sind **überholt**: `markt` → `img/szenen/markt.jpg`, `buero` → `img/szenen/buero.jpg`, `arbeitszimmer` → `img/szenen/arbeitszimmer.jpg`, `buchladen` → `img/szenen/buchladen.jpg`, neue Außenräume `theater_aussen` → `img/szenen/aussen-theater.jpg`, `buchladen_aussen` → `img/szenen/aussen-buchladen.jpg`.
+> 2. **Zwei neue Räume (Außenansichten).** `theater_aussen` (Titel „Vor dem Mariinski-Theater“): Ausgang `karte` („Zurück in die Stadt“, `darstellung:'karte'`), Tür ins Büro (`ziel:['buero','strasse']`), ein Ort `ansehen` mit Reaktion und Wissen (zum Beispiel Plakate: `wissen:'mariinski'`, Zusatzwissen: das Theater wurde 1860 eröffnet, dort fand 1892 die Uraufführung statt; Quelle prüfen). `buchladen_aussen` (Titel „Vor dem Buchladen“): Ausgang `karte`, Tür in den Laden (`ziel:['buchladen','tuer']`), Schaufenster mit dem kleinen Nussknacker als `ansehen` mit Reaktion (das Wissen `erzgebirge` wandert vom Regal hierher, im Regal bleibt eine eigene Reaktion mit `sonst`). Der Büroausgang `strasse` führt zu `['theater_aussen','tuer']`, der Ausgang des Buchladens zu `['buchladen_aussen','tuer']`; **kein** Innenraum hat mehr einen Ausgang `ziel:'karte'` (Entwurf: „Kein Knopf springt aus einem Innenraum auf die Karte“).
+> 3. **Karte.** `KARTE.stationen.theater.einstieg:['theater_aussen','strasse']` und `...buchladen.einstieg:['buchladen_aussen','strasse']` (die Ausgänge der Außenräume heißen entsprechend `strasse` als Eingang); `raumStation` führt auch `theater_aussen:'theater'` und `buchladen_aussen:'buchladen'`. Die Lagen (`x`,`y` in 160×100) und die Wegpunkte der Wege setzt du nach dem Bild `img/karte.jpg` (ansehen: Weihnachtsmarkt unten links, Buchladen unten Mitte, Theater oben rechts, Süßwarengeschäft Mitte, Bühnenbau oben Mitte, Instrumentenbauer rechts Mitte, Hafen oben links). Nur die drei Stationen dieses Ausschnitts kommen in `KARTE`; die übrigen Wahrzeichen stehen im Bild, sind aber noch nicht betretbar (kein Eintrag, später Akt 2 bis 4).
+> 4. **Koordinaten der Orte.** Die Zahlen im Code unten gehören zu den alten Bildern. Sieh dir jedes neue Bild an (Lesewerkzeug), rechne Bildposition in 160×100 um (Pixel x geteilt durch 8, Pixel y geteilt durch 7,14 bei 1280×714) und setze `x`,`y` auf die Gegenstände im Bild (Kalender, Gemälde, Schublade/Kommode, Spieluhr, Papierkorb, Klavier, Notenpult, Tür, Regal, Musikdose, Ladentisch, Schaufenster, Plakate, Hebel/Nussknacker am Marktstand, Drehorgel, Wegweiser). `weg` (die begehbare Linie) liegt im unteren Drittel auf dem freien Boden, `eingaenge` stehen auf dieser Linie. Notiere in `raeume.js` nichts über Bildpositionen außer den Zahlen; die Beschriftung (`cap`) bleibt.
+> 5. **Figuren im Spiel.** Bilder liegen als `img/fig/<id>.webp` (`pip`, `tsch`, `erz`, `koenig`, `maus`, `buch`, `drehorgel` und weitere). Der Test „Bilder, Ausschnitte und Figuren existieren“ prüft zusätzlich `img/fig/buch.webp`, `img/fig/drehorgel.webp` und alle Raumbilder. Ein `gespraech`-Ort nennt keine Figur im Raum, die Darstellung bleibt Aufgabe der Ansicht.
+> 6. **Hinweise aus den Prüfungen von K9 bis K11.** `pruefen` und `loesbar` bekommen `extra={karte:KARTE,katalog:KATALOG}`. Die Noten in K9 verlangen mindestens vier Töne (`noten:[]` besteht den Test erst nach Schritt 4). Jedes `passt`-Rätsel braucht drei bis vier Optionen, `braucht:['gehoert:<id>',…]` je Option, ein Gespräch mit `setzt:['kennt:<id>']` je Option, und `aehnlich` von der richtigen Melodie aus (`walzer`→`zuckerfee`). Der Irrweg `irre.ort` muss auf einen Ort mit nichtleerer `reaktionen` im selben Raum zeigen (`bild` im Büro tut es). `kennt:` wird nur „irgendwo gesetzt“ geprüft: ergänze im Raumtest eine Prüfung, dass die `kennt:`-Antworten im Suchlauf erreichbar sind (zum Beispiel: Ziel `z.flaggen['kennt:walzer']===true` ist lösbar). Die Frage des Rätsels („Welcher Klang passt zu den Noten auf deinem Blatt?“) steht fest in der Ansicht und wird dort nicht gesprochen; wird sie später gesprochen, muss `texte()` sie aufnehmen.
+> 7. Die Anzahl der Räume steigt auf sechs, die Zustandsgrenze im Test (`zustaende<20000`) bleibt; steigt sie darüber, melde es.
 
 - [ ] **Schritt 1: Sprecher `B` erlauben.** Test (anhängen an `tests/pruefung.test.js`):
 ```js

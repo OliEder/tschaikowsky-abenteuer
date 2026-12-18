@@ -17,6 +17,7 @@ const addHTML=(el,str)=>el.append(...fragment(str));
 const preHTML=(el,str)=>el.prepend(...fragment(str));
 
 let P={st:0,done:{},open:false,mute:false,auto:true,slow:false};
+let ERSTBESUCH=true;try{ERSTBESUCH=localStorage.getItem('nuss-v2')===null}catch(e){} // wer zum ersten Mal da ist, braucht keine Karte „Neu in dieser Version“
 try{const r=JSON.parse(localStorage.getItem('nuss-v2'));if(r)P=Object.assign(P,r)}catch(e){}
 const save=()=>{try{localStorage.setItem('nuss-v2',JSON.stringify(P))}catch(e){}$('#st').textContent='⭐ '+P.st};
 const inst=id=>INSTR.find(i=>i[0]===id);
@@ -63,7 +64,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-clip]');if
 
 /* ============ Sprechblasen ============ */
 const split=l=>{const i=l.indexOf('|');return[l.slice(0,i),l.slice(i+1)]};
-const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r']};
+const FIG={E:['erz','l'],T:['tsch','l'],P:['pip','r'],K:['koenig','r'],B:['buch','l'],D:['drehorgel','l'],G:['dirigent','l'],H:['haendlerin','l'],Z:['buehnenbauer','l'],W:['warja','l'],N:['kolja','l'],S:['sonja','l'],I:['iwanow','l'],R:['wirt','l'],L:['teedame','l'],M:['matrose','l'],F:['hafenarbeiter','l'],C:['instrumentenbauer','l'],O:['musiker','l'],J:['schiffsjunge','l'],U:['wirtssohn','l'],Y:['teetochter','l']};
 const bubble=(w,t)=>`<div class="bub"><img class="av" src="img/fig/${FIG[w][0]}.webp" alt=""><div class="say"><span class="who">${WHO[w][1]}</span>${esc(t)}</div></div>`;
 /* Figur, die gerade spricht, groß ins Bild stellen */
 function cast(w,guest){
@@ -103,6 +104,36 @@ function onward(box,next,ms){
 /* ============ Kapitel-Ablauf ============ */
 let ch=-1,si=0,view='map';
 const app=()=>$('#app');
+/* Versionsanzeige: die Zahl hinter ?v= am eigenen Skript (zählt bei jeder Veröffentlichung hoch) und der Stand aus index.html.
+   So sieht man, welche Fassung wirklich läuft, auch wenn der Browser oder das Offline-Paket noch eine ältere hält. */
+const APPVERSION=(()=>{const s=document.currentScript,m=s&&/[?&]v=([\w.-]+)/.exec(s.src||''),d=document.querySelector('meta[name="stand"]');return{nr:m?m[1]:'?',stand:d?d.content:''}})();
+/* Außerhalb der veröffentlichten Seite (Testserver im WLAN, localhost) steht dabei, dass es ein Entwicklungsstand ist, und von welchem Port */
+const ENTWICKLUNG=/github\.io$/.test(location.hostname)?'':' · Entwicklungsstand'+(location.port?' (Port '+location.port+')':'');
+const versionText=()=>'Version '+APPVERSION.nr+(APPVERSION.stand?' vom '+APPVERSION.stand:'')+ENTWICKLUNG;
+/* Update-Hinweis: offline.js ruft updateBereit(), sobald eine neue Fassung fertig geladen ist und wartet. Ein Balken am unteren Rand, nicht während des Spiels
+   (welt.css blendet ihn mit body.playing aus); „Jetzt aktualisieren“ lässt die neue Fassung übernehmen und lädt die Seite neu. */
+function updateBereit(){
+  if($('#updbalken'))return;
+  const b=document.createElement('div');b.id='updbalken';b.setAttribute('role','status');
+  setHTML(b,'<span>Es gibt eine neue Version.</span> <button class="btn" id="updjetzt">Jetzt aktualisieren</button> <button class="btn alt" id="updspaeter">Später</button>');
+  document.body.appendChild(b);
+  $('#updjetzt').onclick=()=>{$('#updjetzt').disabled=true;if(typeof offUpdateJetzt==='function')offUpdateJetzt();else location.reload()};
+  $('#updspaeter').onclick=()=>b.remove()}
+/* Was ist neu (NEUIGKEITEN aus neuigkeiten.js, neueste Version zuerst): immer unter „Info“, auf der Startseite einmal nach einem Update als Karte. Die Versionszeile führt dorthin. */
+const NEU_TITEL={neu:'Neu',besser:'Verbessert',bekannt:'Noch nicht fertig'};
+const neuListe=n=>Object.keys(NEU_TITEL).filter(k=>(n[k]||[]).length).map(k=>`<p class="note"><b>${NEU_TITEL[k]}</b></p><ul>${n[k].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`).join('');
+const neuAlle=()=>typeof NEUIGKEITEN==='undefined'?'':NEUIGKEITEN.map((n,i)=>`<details${i?'':' open'}><summary>Version ${esc(n.version)} vom ${esc(n.datum)}</summary>${neuListe(n)}</details>`).join('');
+function neuKarte(){
+  const n=typeof NEUIGKEITEN!=='undefined'&&NEUIGKEITEN[0];if(!n||P.vneu===n.version)return;
+  if(ERSTBESUCH){P.vneu=n.version;ERSTBESUCH=false;save();return}
+  const k=document.createElement('div');k.className='card';k.id='neukarte';
+  setHTML(k,`<b>Neu in Version ${esc(n.version)}</b><ul>${(n.neu&&n.neu.length?n.neu:n.besser||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn" id="neuok">Verstanden</button> <button class="btn alt" id="neualles">Alles ansehen</button>`);
+  /* unter die Karte des neuen Abenteuers, nicht davor: Der Start-Knopf bleibt auch auf kleinen Bildschirmen oben im Bild */
+  const start=$('#weltgo'),anker=start&&start.closest('.card');if(anker)anker.after(k);else app().prepend(k);
+  const weg=()=>{P.vneu=n.version;save()};
+  $('#neuok').onclick=()=>{weg();k.remove()};
+  $('#neualles').onclick=()=>{weg();view='info';draw()}}
+const versionZeile=()=>{const v=document.createElement('button');v.type='button';v.className='vers';v.textContent=versionText()+' · Was ist neu?';v.onclick=()=>{view='info';draw()};return v};
 const stage=()=>$('#stage'), panel=()=>$('#p');
 let _sd=7;const rnd=()=>{_sd=(_sd*16807)%2147483647;return _sd/2147483647};
 const flakes=n=>{_sd=11;let o='';for(let i=0;i<n;i++)o+=`<circle class="fl" cx="${(rnd()*160).toFixed(1)}" cy="0" r="${(.5+rnd()*.9).toFixed(1)}" style="animation-duration:${(4+rnd()*5).toFixed(1)}s;animation-delay:-${(rnd()*6).toFixed(1)}s"/>`;return o};
@@ -113,7 +144,11 @@ function hudWire(){
   document.body.classList.add('playing');muteBtn();
   $('#sbk').onclick=()=>draw();$('#pz').onclick=()=>talk&&talk.toggle();
   $('#rp').onclick=()=>{if(talk)talk.replay();else if(voText)speak(voText)};
-  const f=$('#fs');if(f)f.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}}
+  /* Vollbild: mit dem Präfix älterer Safari-Fassungen (iPad); wo der Browser kein Vollbild kennt (iPhone), ist der Knopf nicht zu sehen, dort geht es nur über „Zum Home-Bildschirm“ */
+  const f=$('#fs');if(f){const el=document.documentElement,an=el.requestFullscreen||el.webkitRequestFullscreen,aus=document.exitFullscreen||document.webkitExitFullscreen;
+    if(!an)f.hidden=true;
+    else f.onclick=()=>{try{if(document.fullscreenElement||document.webkitFullscreenElement)aus.call(document);
+      else Promise.resolve(an.call(el)).then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}}}
 function startChapter(i){
   leave();ch=i;si=0;const c=CH[i];
   setHTML(app(),`<div class="play" data-mode="task">${hud(`${chName(i)}: ${esc(c.t)}`)}<div class="prog" id="cp"><i></i></div><div class="world"><div id="stage">${sceneSvg(c)}</div><div id="cast" aria-hidden="true"></div><div id="p" aria-live="polite"></div></div></div>`);
@@ -369,7 +404,10 @@ function map(){
   const got=CH.filter((c,i)=>i&&i<8&&P.done[i]).length;
   setHTML(app(),`<div class="card"><b>Der Mäusekönig hat die Notenblätter gestohlen!</b><div class="note">Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton und quer gehaltenem Gerät spielen!</div><div class="pages">${CH.slice(1,8).map((c,i)=>`<span class="${P.done[i+1]?'on':''}">📜</span>`).join('')}</div><div class="note">${got} von 7 Blättern</div></div>${CH.map((c,i)=>{const lock=!(P.open||i===0||P.done[i-1]||P.done[i]);return `<button class="chap${P.done[i]?' done':''}${lock?' lock':''}" data-c="${i}" ${lock?'disabled':''}><span class="em">${P.done[i]?'✅':lock?'🔒':'▶️'}</span><span><small>${chName(i)}</small>${esc(c.t)}</span></button>`}).join('')}`);
   $$('[data-c]').forEach(b=>b.onclick=()=>startChapter(+b.dataset.c));
-  if(typeof weltKnopf==='function')weltKnopf()}
+  if(typeof weltKnopf==='function')weltKnopf();
+  neuKarte();
+  if(typeof spielstandHinweis==='function')spielstandHinweis(); // nur in der leeren App vom Home-Bildschirm (spielstand.js)
+  app().appendChild(versionZeile())}
 function training(){
   setHTML(app(),`<div class="card"><b>Üben für die Prüfung</b><div class="note">Alles ist sofort offen, ohne Geschichte.</div>
   <button class="btn" data-t="quiz">❓ Alle ${QUIZ.length} Fragen</button>
@@ -396,16 +434,20 @@ function sheets(){
   $('#all').onclick=()=>{P.open=!P.open;save();sheets()};$('#pr').onclick=()=>print()}
 const SRC=[['Klexikon: Peter Tschaikowski','https://klexikon.zum.de/wiki/Peter_Tschaikowski'],['Klexikon: Ballett','https://klexikon.zum.de/wiki/Ballett'],['Klexikon: Orchester','https://klexikon.zum.de/wiki/Orchester'],['Klexikon: Streichinstrument','https://klexikon.zum.de/wiki/Streichinstrument'],['Bachtrack: Der Nussknacker','https://bachtrack.com/de_DE/nutcracker-christmas-tchaikovsky-december-2014'],['WILL Clef Notes: The Nutcracker (englisch)','https://will.illinois.edu/clefnotes/entry/how-the-nutcracker-became-a-holiday-tradition'],['EBSCO: First Performance (englisch)','https://ebsco.com/research-starters/history/first-performance-tchaikovskys-nutcracker']];
 function info(){
-  setHTML(app(),`<div class="card"><p>Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.</p><p>Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte und Instrumente sind recherchiert.</p>
+  setHTML(app(),`<div class="card" id="neu"><b>Was ist neu?</b>${neuAlle()}</div><div class="card"><p>Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.</p><p>Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte und Instrumente sind recherchiert.</p>
+  <p><b>Vollbild:</b> Im Spiel gibt es in der Leiste oben einen Knopf für das Vollbild. Auf dem iPhone kann der Browser kein Vollbild: Tippe dort auf „Teilen“ und dann auf „Zum Home-Bildschirm“. Von dort startet das Spiel wie eine App, ohne Adressleiste.</p>
   <p><b>Musik:</b> Nussknacker-Ausschnitte aus einer gemeinfreien Aufnahme (National Symphony Orchestra of London, Dirigent Stanford Robinson, Decca), von Wikimedia Commons.</p>
+  <p><b>Musik im neuen Abenteuer:</b> selbst aus den Noten gerendert (eigene Abschrift nach der Erstausgabe), mit frei lizenzierten Einzeltönen (siehe Liste unten).</p>
   <p><b>Instrumente:</b> Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzeltöne aus VSCO 2 Community Edition (CC0).</p>
   <details><summary>Alle Aufnahmen mit Urhebern und Lizenzen</summary><ul>${CREDITS.map(c=>`<li>${esc(c[0])}: <a href="${c[3]}" target="_blank" rel="noopener noreferrer">${esc(c[1])}</a>, ${esc(c[2])}</li>`).join('')}</ul></details>
   <p><b>Stimmen und Bilder:</b> mit KI erzeugt.</p>
-  <p><b>Datenschutz:</b> Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand liegt nur auf deinem Gerät.</p><button class="btn alt" id="au" aria-pressed="${P.auto}">Dialoge laufen von selbst: ${P.auto?'an':'aus'}</button><button class="btn alt" id="sl" aria-pressed="${P.slow}">Spiele langsamer: ${P.slow?'an':'aus'}</button><button class="btn alt" id="op">${P.open?'Kapitel wieder der Reihe nach':'Alle Kapitel freischalten'}</button><button class="btn alt" id="rs">Spielstand löschen</button></div><div class="card"><b>Quellen zum Weiterlesen</b><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a></li>`).join('')}</ul></div>`);
+  <p><b>Fassung:</b> <span id="vers">${esc(versionText())}</span></p>
+  <p><b>Datenschutz:</b> Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand liegt nur auf deinem Gerät. <a href="rechtliches.html#datenschutz" rel="nofollow">Datenschutzhinweis</a> · <a href="rechtliches.html#impressum" rel="nofollow">Impressum</a></p><button class="btn alt" id="au" aria-pressed="${P.auto}">Dialoge laufen von selbst: ${P.auto?'an':'aus'}</button><button class="btn alt" id="sl" aria-pressed="${P.slow}">Spiele langsamer: ${P.slow?'an':'aus'}</button><button class="btn alt" id="op">${P.open?'Kapitel wieder der Reihe nach':'Alle Kapitel freischalten'}</button><button class="btn alt" id="rs">Spielstand löschen</button></div><div class="card"><b>Quellen zum Weiterlesen</b><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a></li>`).join('')}</ul></div>`);
   $('#op').onclick=()=>{P.open=!P.open;save();info()};
   $('#au').onclick=()=>{P.auto=!P.auto;save();info();$('#au').focus()};
   $('#sl').onclick=()=>{P.slow=!P.slow;save();info();$('#sl').focus()};
   $('#rs').onclick=()=>{if(confirm('Wirklich alles löschen?')){P={st:0,done:{},open:false,mute:false,auto:true,slow:false};save();draw()}};
+  if(typeof spielstandKarte==='function')spielstandKarte($('#app')); // Spielstand mitnehmen (spielstand.js)
   if(typeof offlineKarte==='function')offlineKarte($('#app'))}
 function draw(){leave();ch=-1;document.body.classList.remove('playing');({map,train:training,sheets,info})[view]();$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;draw()});

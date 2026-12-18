@@ -4,6 +4,11 @@ Ein Point-and-Click-Lernspiel für den Musikunterricht der 4. Klasse an einer ba
 
 **Spielen:** https://olieder.github.io/tschaikowsky-abenteuer/
 
+<!-- stand:anfang -->
+<!-- Erzeugt mit `npm run doku` (tools/stand.js). Nicht von Hand ändern, nach einem Merge neu erzeugen. -->
+**Stand dieses Branches:** Version 0.26.0-alpha vom 18.12.2026 · 24 Räume der Spielwelt · freigegeben: Akt 1 „Ankunft und Auftrag“, Akt 2 „Durch den Schnee ins Süßigkeitenreich“, Akt 3 „Im Reich der Süßigkeiten“, Akt 4 „Orchester und Uraufführung“ · noch gesperrt: keine
+<!-- stand:ende -->
+
 - Die Rahmenhandlung mit Zeitreise und Maus ist erfunden. Quellen zu den Fakten stehen in der App unter „Info“.
 - Eine Geschichte mit Rätseln und kleinen Spielen, alle Texte vertont (KI-Stimmen). Unter „Üben“ gibt es alles auch ohne Geschichte.
 - Musik: kurze Ausschnitte der gemeinfreien Aufnahme der Nussknacker-Suite (National Symphony Orchestra of London, Stanford Robinson, Decca), [Wikimedia Commons](https://commons.wikimedia.org/).

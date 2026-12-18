@@ -1,0 +1,6 @@
+[
+  {"figur": "erz", "datei": "erz--1-lea.mp3", "name": "Lea", "beschreibung": "klar und weiblich, mittleres Alter; muttersprachlich deutsch", "text": "Sankt Petersburg, kurz vor Weihnachten. Im Mariinski-Theater übt man ein neues Ballett: Der Nussknacker. Die Oboe, die Celesta und das ganze Orchester spielen schon die ersten Takte."},
+  {"figur": "erz", "datei": "erz--2-ava.mp3", "name": "Ava", "beschreibung": "jugendlich, freundlich; muttersprachlich deutsch", "text": "derselbe Text"},
+  {"figur": "erz", "datei": "erz--3-susi.mp3", "name": "Susi", "beschreibung": "die bisherige Stimme der alten Kapitelreise, hier mit Akzent „Deutsch“", "text": "derselbe Text"},
+  {"figur": "erz", "datei": "erz--4-violetta.mp3", "name": "Violetta", "beschreibung": "hell, fröhlich, mittleres Alter, leichter russischer Akzent", "gewaehlt": true, "text": "derselbe Text"}
+]

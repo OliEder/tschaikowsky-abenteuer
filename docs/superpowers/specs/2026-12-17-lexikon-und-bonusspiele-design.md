@@ -1,0 +1,74 @@
+# Nussknacker-Lexikon und Bonusspiele
+
+Stand: 17.12.2026. Entschieden vom Auftraggeber im Gespräch am 17.12.2026. Noch nicht gebaut; Reihenfolge: nach der Veröffentlichung von Akt 3.
+
+## Ziel
+1. Wer tiefer eintauchen will, findet zu jedem echten Schauplatz, jeder echten Person und jedem Instrument des Spiels ein echtes Bild, zwei, drei Sätze und einen Verweis zum Weiterlesen, ohne selbst suchen zu müssen.
+2. Das Lexikon trennt sichtbar, was belegt ist und was für die Geschichte erfunden wurde (Entscheidung vom 17.12.2026, „belegt und erfunden trennen“).
+3. Das Lexikon ist eine Errungenschaft: Es füllt sich beim Spielen.
+4. Lehrkräfte und Eltern finden das ganze Lexikon auch im Repository, ohne das Spiel zu öffnen, und diese Fassung ist nachweislich dieselbe wie im Spiel.
+5. Gefundene Nussknacker geben Bonusspiele frei.
+
+## Lexikon
+
+### Eine Quelle
+Alle Einträge stehen in einer Datei `lexikon.js` (Daten, kein Code der Darstellung). Daraus entstehen:
+- das Lexikon im Spiel (Darstellung liest `lexikon.js`),
+- `docs/lexikon.md` und `docs/lexikon.html` (Lesefassung mit allen Einträgen, Bildern, Quellen und Links), erzeugt von `npm run doku`.
+
+`npm test` ist rot, wenn die Lesefassung nicht zu `lexikon.js` passt (wie beim Drehbuch, über `pruefe:doku`). Damit sind Spiel und Repository immer gleich; von Hand wird die Lesefassung nie geändert (Regel 9).
+
+### Ein Eintrag
+| Feld | Inhalt |
+|---|---|
+| `id`, `titel` | zum Beispiel `mariinski`, „Mariinski-Theater“ |
+| `art` | `ort`, `person`, `instrument`, `werk` oder `begriff` |
+| `text` | zwei bis drei kurze, eigene Sätze für Kinder der 4. Klasse |
+| `bild` | Datei im Projekt (`img/lexikon/…`), freie Lizenz; mit `urheber`, `lizenz`, `herkunft` (Adresse der Quelle) |
+| `belegt` | Liste kurzer Aussagen, die geschichtlich belegt sind, je mit `quelle` |
+| `erfunden` | Liste kurzer Aussagen, was das Spiel dazuerfunden oder verändert hat (zum Beispiel „Das bunte Plakat: Bildplakate wurden in Sankt Petersburg erst 1897 in einer Ausstellung gezeigt“) |
+| `mehr` | Verweise zum Weiterlesen: Titel und Adresse, zuerst das Klexikon; leer, wenn es keinen passenden Artikel gibt |
+| `frei` | Bedingung, wann der Eintrag im Spiel erscheint (besuchter Raum, getroffene Person, gefundenes Instrument, gehörtes Stück), in der Schreibweise der vorhandenen Bedingungen |
+
+Regeln für den Inhalt:
+- Jede Aussage unter `belegt` braucht eine Quelle; ohne Quelle kommt sie nicht ins Spiel. Die Datenprüfung verlangt das Feld.
+- Bilder nur mit freier Lizenz, im Projekt abgelegt, Urheber und Lizenz im Eintrag und in `docs/medien.md`. Keine erzeugten Bilder im Lexikon: Es zeigt das Echte.
+- Texte sind eigene Texte, keine Übernahmen aus dem Klexikon.
+- Jeder Verweis wird beim Anlegen geprüft (Artikel vorhanden, für Kinder geeignet). Eine Prüfung der Adressen läuft nicht im Tor (kein Netz im Test), sondern als eigener Befehl `npm run pruefe:links`, den die Integration vor jeder Veröffentlichung mit Lexikon-Änderungen ausführt.
+
+### Im Spiel
+- **Zwei Zugänge:** von der Startseite („Lexikon“, auch ohne Spielstand) und als Kapitel im Notizbuch. Beide zeigen dieselben Einträge.
+- **Freischalten:** Ein Eintrag erscheint, sobald seine Bedingung erfüllt ist. Noch nicht entdeckte Einträge stehen als Schatten mit Fragezeichen da, mit der Art (Ort, Person, Instrument), aber ohne Titel. Oben steht der Stand („7 von 24 entdeckt“).
+- **Von der Startseite ohne Spielstand** ist nur zu sehen, was im zuletzt gespielten Stand entdeckt wurde; ohne Stand nur die Schatten und ein Satz, dass sich das Lexikon beim Spielen füllt.
+- **Für Erwachsene** führt ein Verweis unter „Info“ zur vollständigen Lesefassung (`docs/lexikon.html`), die alles zeigt.
+- **Verweise nach außen:** unter dem Eintrag „Mehr im Klexikon“, als Link erkennbar. Beim Antippen erscheint zuerst ein kurzer Hinweis („Du verlässt jetzt das Spiel. Frag einen Erwachsenen, wenn du unsicher bist.“ mit „Weiter“ und „Hierbleiben“), dann öffnet sich die Seite in einem neuen Fenster. Das Spiel selbst lädt weiterhin nichts von fremden Seiten (Regel 11): Der Verweis ist ein Link, kein eingebetteter Inhalt.
+- **Ohne Internet** funktionieren Text und Bild; der Verweis ist dann ausgegraut mit dem Hinweis „Dafür brauchst du Internet“.
+- Belegtes und Erfundenes stehen im Eintrag getrennt unter zwei kleinen Überschriften („Das ist wirklich so“ und „Das haben wir erfunden“).
+
+### Erste Liste der Einträge (zu prüfen und zu ergänzen)
+- Orte: Sankt Petersburg, Mariinski-Theater, Russland um 1892.
+- Personen: Pjotr Tschaikowski, Marius Petipa, Lew Iwanow, E. T. A. Hoffmann (Vorlage der Geschichte).
+- Werke: Der Nussknacker (Ballett), die Nussknacker-Suite, Schwanensee, Dornröschen.
+- Instrumente: alle, die im Spiel vorkommen (Flöte, Glockenspiel, Kontrabass, Harfe, Celesta, Klarinette, Geige, Triangel, Tamburin, Pauke, Horn, Trompete, Drehorgel, Klavier), dazu Orchester, Dirigent, Ballett.
+- Begriffe: Takt, Note, Uraufführung.
+- Notenschrift für Schlagwerk (Ergänzung vom 17.12.2026): Tamburin-Noten, Schlag und Rassel. Belegt: eine Linie ohne Schlüssel, Schlag als kurze Note, Wirbel mit Strichen durch den Hals, keine einheitliche Schreibweise. Erfunden: unsere Schreibweise im Notenspiel (Kreuz für den Schlag, Note mit Wert für die Rassel). Schaltet sich frei, wenn Pip das Tamburin nach dem ersten Spielen erklärt.
+Welche davon einen Artikel im Klexikon haben, ist offen und wird je Eintrag geprüft.
+
+## Bonusspiele
+- **Schwellen, nichts wird ausgegeben:** Die Zahl der gefundenen Nussknacker gibt Bonusspiele frei (Vorschlag: ab 3, 6, 9 und 12). Die Nussknacker bleiben in der Sammlung.
+- **Erstes Bonusspiel:** das Hör-Memory aus der bisherigen Reise (`app.js`, `GAMES`), angebunden statt neu gebaut. Weitere Kandidaten aus dem alten Teil werden vor der Übernahme an Regel 14 gemessen (Auftrag, Lernen, Spaß, Wiederholen).
+- **Ort:** im Notizbuch auf der Seite der Nussknacker; dort steht auch, wie viele bis zum nächsten Spiel fehlen.
+- **Später:** das Notenspiel aus der Werkstatt als freies Spiel, mit Bestwert je Instrument.
+- Bonusspiele sind nie Voraussetzung für den Fortschritt der Geschichte (Regel 15).
+
+## Was dafür gebaut werden muss
+- **kern:** `lexikon.js` mit Datenprüfung (Pflichtfelder, Quelle je belegter Aussage, Bilddatei vorhanden, Bedingung gültig), Freischalt-Bedingungen, Schwellen der Bonusspiele im Zustand.
+- **ansicht:** Lexikon (Startseite und Notizbuch), Hinweis vor dem Verlassen, Seite der Bonusspiele.
+- **Integration:** Erzeugung und Prüfung der Lesefassung in `npm run doku` und `pruefe:doku`, `npm run pruefe:links`, Einträge in `AGENTS.md`.
+- **medien:** freie Bilder suchen und ablegen (`img/lexikon/`), Urheber in `docs/medien.md` und `CREDITS`.
+- **Inhalt:** Texte, belegte Aussagen mit Quellen, Verweise; jeder Eintrag wird vom Auftraggeber gelesen, bevor er erscheint.
+
+## Offen
+- Die endgültige Liste der Einträge und welche Klexikon-Artikel es gibt.
+- Die Schwellen der Bonusspiele (Vorschlag 3, 6, 9, 12) und welche weiteren Spiele aus dem alten Teil taugen.
+- Ob das Lexikon im Offline-Paket liegt (Vorschlag: ja, die Bilder klein halten).

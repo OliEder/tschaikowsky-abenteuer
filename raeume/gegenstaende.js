@@ -1,0 +1,90 @@
+"use strict";
+/* Kombinationen der Gegenstände (KOMBI) und die Gegenstände der Leiste (GEGENSTAENDE). Gilt für alle vier Akte. */
+/* Kombinationen. Blatt 1 setzt das Kind selbst zusammen (stuecke von links nach rechts, mit den Takten der Katalog-Melodie): Antippen zweier Stücke öffnet das Rätsel,
+   WELT.zusammensetzen prüft Reihenfolge und Drehung. Erfolg setzt blatt_ganz (Tschaikowskis Antwort „Ich habe etwas gefunden!“). */
+const KOMBI=[
+ {id:'b1',ergibt:'notenblatt',flagge:'blatt_ganz',melodie:'walzer',lines:['E|Die beiden Hälften passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt_b',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt_a',takte:[3,3],schluss:true}],
+  hinweise:['P|Wo fängt man beim Lesen an?','P|Notenhälse und Schlüssel zeigen, wo oben ist.','P|Such das Stück mit dem geschwungenen Schlüssel. Damit fängt das Blatt an.'],
+  ohneAufwand:true}, // ein kleines Rätsel an Ort und Stelle: Pip steigert hier auch ohne neue Handlung in der Welt
+ {id:'b2',ergibt:'notenblatt2',flagge:'blatt2_ganz',melodie:'marsch',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt2_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt2_b',takte:[2,3]},{gegenstand:'blatt2_c',takte:[4,4],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ {id:'b3',ergibt:'notenblatt3',flagge:'blatt3_ganz',melodie:'ouverture',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt3_a',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt3_b',takte:[3,5]},{gegenstand:'blatt3_c',takte:[6,8],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ {id:'b4',ergibt:'notenblatt4',flagge:'blatt4_ganz',melodie:'rohrfloeten',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt4_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt4_b',takte:[2,3]},{gegenstand:'blatt4_c',takte:[4,4],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ {id:'b5',ergibt:'notenblatt5',flagge:'blatt5_ganz',melodie:'chinesisch',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt5_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt5_b',takte:[2,3]},{gegenstand:'blatt5_c',takte:[4,4],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ {id:'b6',ergibt:'notenblatt6',flagge:'blatt6_ganz',melodie:'arabisch',lines:['E|Die drei Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt6_a',takte:[1,2],schluessel:true,taktangabe:true},{gegenstand:'blatt6_b',takte:[3,5]},{gegenstand:'blatt6_c',takte:[6,7],schluss:true}],
+  hinweise:['P|Drei Stücke Papier … wo fängt das Blatt an?','P|Das Stück mit dem Schlüssel gehört nach vorn, der Doppelstrich ans Ende.','P|Leg das Stück mit dem Schlüssel nach vorn, das mit dem Doppelstrich ans Ende und das dritte in die Mitte.'],
+  ohneAufwand:true},
+ /* Akt 4: Trepak und Zuckerfee haben im Katalog nur zwei Takte, darum tragen zwei Stücke je ein Blatt */
+ {id:'b7',ergibt:'notenblatt7',flagge:'blatt7_ganz',melodie:'trepak',lines:['E|Die beiden Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt7_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt7_b',takte:[2,2],schluss:true}],
+  hinweise:['P|Wo fängt man beim Lesen an?','P|Notenhälse und Schlüssel zeigen, wo oben ist.','P|Such das Stück mit dem geschwungenen Schlüssel. Damit fängt das Blatt an.'],
+  ohneAufwand:true},
+ {id:'b8',ergibt:'notenblatt8',flagge:'blatt8_ganz',melodie:'zuckerfee',lines:['E|Die beiden Stücke passen genau zusammen: ein ganzes Notenblatt!'],
+  stuecke:[{gegenstand:'blatt8_a',takte:[1,1],schluessel:true,taktangabe:true},{gegenstand:'blatt8_b',takte:[2,2],schluss:true}],
+  hinweise:['P|Wo fängt man beim Lesen an?','P|Notenhälse und Schlüssel zeigen, wo oben ist.','P|Such das Stück mit dem geschwungenen Schlüssel. Damit fängt das Blatt an.'],
+  ohneAufwand:true}
+];
+
+/* Gegenstände der Leiste: Name, Zeichen und die Sätze, wenn das Kind ihn groß ansieht (ansehen). Der Stadtplan hat keine Ansicht, er öffnet draußen die Karte.
+   Stücke und das ganze Blatt zeigen dazu ihre Noten (WELT.gegenstand); summen: ab wann das ganze Blatt einen Knopf zum Summen zeigt. */
+const GEGENSTAENDE={
+ /* B1: kleine Instrumente sind Gegenstände gleichen Namens (instrument); in die Hand nehmen und spielen (WELT.spieleMit) */
+ triangel:{name:'Triangel',e:'🔺',instrument:'triangel',ansehen:['E|Eine kleine Triangel aus Stahl. Tipp sie an, und sie klingt hell: Ting!']},
+ tamburin:{name:'Tamburin',e:'🪘',instrument:'tamburin',ansehen:['E|Ein Tamburin mit Schellen am Rand. Es rasselt bei jeder Bewegung.']},
+ kleinetrommel:{name:'Kleine Trommel',e:'🥁',instrument:'kleinetrommel',ansehen:['E|Eine kleine Trommel mit zwei Stöcken. Sie klingt kurz und trocken.']},
+ glockenspiel:{name:'Glockenspiel',e:'🎼',instrument:'glockenspiel',ansehen:['E|Das Glockenspiel der Händlerin. Die kurzen Stäbe klingen hoch, die langen tief.']},
+ becken:{name:'Becken',e:'🥏',instrument:'becken',ansehen:['E|Zwei kleine Becken aus Messing. Schlägst du sie zusammen, zischt und klingt es hell.']},
+ floete:{name:'Querflöte',e:'🎶',instrument:'floete',ansehen:['E|Eine alte Querflöte aus Holz. Sie klingt hell wie ein Vogel.']},
+ blatt_a:{name:'Halbes Notenblatt vom Markt',e:'📄',bild:'img/gegenstaende/notenblatt-halb.webp',ansehen:['E|Ein halbes Notenblatt vom Markt. Ein paar Noten, dann ein dicker Doppelstrich.']},
+ blatt_b:{name:'Halbes Notenblatt aus dem Büro',e:'📃',bild:'img/gegenstaende/notenblatt-halb.webp',ansehen:['E|Ein halbes Notenblatt aus dem Büro. Vorn steht ein geschwungener Schlüssel, daneben eine Drei über einer Vier.']},
+ blatt2_a:{name:'Notenstück aus dem Buch',e:'📄',bild:'img/gegenstaende/notenstueck-a.webp',ansehen:['E|Das Lesezeichen aus dem Buch: Vorn steht ein geschwungener Schlüssel, daneben eine Vier über einer Vier.']},
+ blatt2_b:{name:'Notenstück aus dem Album',e:'📃',bild:'img/gegenstaende/notenstueck-b.webp',ansehen:['E|Ein Notenstück aus dem Fotoalbum. An beiden Seiten ist es abgerissen.']},
+ blatt2_c:{name:'Notenfetzen aus dem Plakat',e:'📄',bild:'img/gegenstaende/notenstueck-c.webp',ansehen:['E|Der Notenfetzen, der aus dem Plakat gefallen ist. Ein paar Noten, dann ein dicker Doppelstrich.']},
+ /* B11: das eingerollte Plakat. bild: das Zeichen in der Tasche; schau: das flache Plakat zum Ansehen, der Text steht im Bild (Wortlaut: Der Nussknacker, Ballett in zwei Akten, Musik vom Komponisten von „Schwanensee“ und „Dornröschen“, Mariinski-Theater, Sankt Petersburg, 18. Dezember 1892)
+    (Uraufführung am 18. Dezember 1892 nach heutigem Kalender im Mariinski-Theater; die Zeile zum Komponisten ist ein erfundener Werbesatz, Belege in docs/arbeit/kern.md) */
+ plakat:{name:'Plakat',e:'📜',bild:'img/gegenstaende/plakat-rolle.webp',ansehen:['E|Ein Theaterplakat: der Nussknacker und Clara vor dem Weihnachtsbaum. Es kündigt das neue Ballett an.','P|Heb es gut auf! Vielleicht will es jemand wieder aufhängen.'],
+  schau:{bild:'img/gegenstaende/plakat.jpg'}},
+ requisiten:{name:'Requisiten',e:'🍭',bild:'img/gegenstaende/requisiten.webp',ansehen:['E|Zuckerstangen aus Holz und Bonbons aus Papier, bunt bemalt.','P|Sehen fast echt aus. Aber nur fast!']},
+ blatt3_a:{name:'Notenstück aus der Mappe',e:'📄',bild:'img/gegenstaende/notenstueck-a.webp',ansehen:['E|Ein Notenstück aus der Mappe des Dirigenten. Vorn steht ein Schlüssel, daneben eine Zwei über einer Vier.']},
+ blatt3_b:{name:'Notenstück aus der Bonbontüte',e:'📃',bild:'img/gegenstaende/notenstueck-b.webp',ansehen:['E|Ein Notenstück, gefaltet wie eine Bonbontüte. Es riecht nach Zucker.']},
+ blatt3_c:{name:'Notenstück vom Farbtopf',e:'📄',bild:'img/gegenstaende/notenstueck-c.webp',ansehen:['E|Ein Notenstück mit einem Farbklecks. Am Ende steht ein dicker Doppelstrich.']},
+ notenblatt3:{name:'Drittes Notenblatt',e:'📜',bild:'img/gegenstaende/notenblatt.webp',ansehen:['E|Das dritte Notenblatt, aus drei Stücken zusammengesetzt.','P|Schon das dritte! Wir sind richtig gut.'],summen:{wenn:['tsch_blatt3']}},
+ blatt4_a:{name:'Notenstück hinter der Kulisse',e:'📄',bild:'img/gegenstaende/notenstueck-a.webp',ansehen:['E|Ein Notenstück mit einem Klecks Leim. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
+ blatt4_b:{name:'Notenstück aus dem Notenstapel',e:'📃',bild:'img/gegenstaende/notenstueck-b.webp',ansehen:['E|Ein Notenstück aus dem Stapel des Dirigenten. An beiden Seiten ist es abgerissen.']},
+ blatt4_c:{name:'Notenstück aus der Marzipanschachtel',e:'📄',bild:'img/gegenstaende/notenstueck-c.webp',ansehen:['E|Ein Notenstück, ein bisschen klebrig. Am Ende steht ein dicker Doppelstrich.']},
+ blatt5_a:{name:'Notenstück aus der Teekarte',e:'📄',bild:'img/gegenstaende/notenstueck-a.webp',ansehen:['E|Ein Notenstück aus der Teekarte. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
+ blatt5_b:{name:'Notenstück von der Tanztafel',e:'📃',bild:'img/gegenstaende/notenstueck-b.webp',ansehen:['E|Ein Notenstück, hinter der Tafel mit den Tänzen eingeklemmt. An beiden Seiten ist es abgerissen.']},
+ blatt5_c:{name:'Notenstück aus dem Schuhbeutel',e:'📄',bild:'img/gegenstaende/notenstueck-c.webp',ansehen:['E|Ein Notenstück, zerknittert vom Beutel. Am Ende steht ein dicker Doppelstrich.']},
+ blatt6_a:{name:'Notenstück von den Kaffeesäcken',e:'📄',bild:'img/gegenstaende/notenstueck-a.webp',ansehen:['E|Ein Notenstück, das zwischen den Kaffeesäcken steckte. Vorn steht ein Schlüssel, daneben eine Drei über einer Vier.']},
+ blatt6_b:{name:'Notenstück aus der Kiste',e:'📃',bild:'img/gegenstaende/notenstueck-b.webp',ansehen:['E|Ein Notenstück, in den Ritzen der Kiste aus Paris eingeklemmt. An beiden Seiten ist es abgerissen.']},
+ blatt6_c:{name:'Notenstück aus dem Schnittmodell',e:'📄',bild:'img/gegenstaende/notenstueck-c.webp',ansehen:['E|Ein Notenstück, mit dem jemand eine wackelnde Taste unterlegt hatte. Am Ende steht ein dicker Doppelstrich.']},
+ frachtbrief:{name:'Frachtbrief',e:'📨',bild:'img/gegenstaende/frachtbrief.webp',ansehen:['E|Ein Frachtbrief mit Stempel und der Unterschrift von Herrn Tschaikowski.','P|Damit gibt der Hafenarbeiter die Kiste heraus!']},
+ harfe:{name:'Harfe',e:'🪕',instrument:'harfe',ansehen:['E|Eine kleine Harfe, die der Instrumentenbauer dir geliehen hat. Lange Saiten klingen tief, kurze hoch.']},
+ blatt7_a:{name:'Notenstück vom Schlägel-Etui',e:'📄',bild:'img/gegenstaende/notenstueck-a.webp',ansehen:['E|Ein Notenstück, unter einem Etui hervorgezogen. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
+ blatt7_b:{name:'Notenstück vom Klavier',e:'📄',bild:'img/gegenstaende/notenstueck-b.webp',ansehen:['E|Ein Notenstück, das auf einem Klavier lag. Am Ende steht ein dicker Doppelstrich.']},
+ blatt8_a:{name:'Notenstück von Warja',e:'📄',bild:'img/gegenstaende/notenstueck-a.webp',ansehen:['E|Ein Notenstück aus Warjas Heft. Vorn steht ein Schlüssel, daneben eine Zwei über einer Zwei.']},
+ blatt8_b:{name:'Notenstück aus dem Notenkasten',e:'📄',bild:'img/gegenstaende/notenstueck-b.webp',ansehen:['E|Ein Notenstück aus dem Notenkasten eines Instruments. Am Ende steht ein dicker Doppelstrich.']},
+ plaettchen:{name:'Klangplättchen',e:'🔩',bild:'img/gegenstaende/klangplaettchen.webp',ansehen:['E|Ein kleines Plättchen aus Stahl, das glänzt wie ein Spiegel. Es gehört in die Celesta.','P|Das ist das fehlende Klangplättchen! Pass gut darauf auf.']},
+ notenblatt8:{name:'Achtes Notenblatt',e:'📜',bild:'img/gegenstaende/notenblatt.webp',ansehen:['E|Das achte Notenblatt, aus zwei Stücken zusammengesetzt.','P|Alle acht Blätter! Jetzt kann es losgehen.'],summen:{wenn:['tsch_blatt8']}},
+ notenblatt7:{name:'Siebtes Notenblatt',e:'📜',bild:'img/gegenstaende/notenblatt.webp',ansehen:['E|Das siebte Notenblatt, aus zwei Stücken zusammengesetzt.','P|Sieben von acht! Es fehlt nur noch eins.'],summen:{wenn:['tsch_blatt7']}},
+ notenblatt6:{name:'Sechstes Notenblatt',e:'📜',bild:'img/gegenstaende/notenblatt.webp',ansehen:['E|Das sechste Notenblatt, aus drei Stücken zusammengesetzt.','P|Sechs von acht! Es fehlen nur noch zwei.'],summen:{wenn:['tsch_blatt6']}},
+ notenblatt5:{name:'Fünftes Notenblatt',e:'📜',bild:'img/gegenstaende/notenblatt.webp',ansehen:['E|Das fünfte Notenblatt, aus drei Stücken zusammengesetzt.','P|Schon das fünfte! Es fehlen nur noch drei.'],summen:{wenn:['tsch_blatt5']}},
+ notenblatt4:{name:'Viertes Notenblatt',e:'📜',bild:'img/gegenstaende/notenblatt.webp',ansehen:['E|Das vierte Notenblatt, aus drei Stücken zusammengesetzt.','P|Vier Blätter! Die Hälfte ist geschafft.'],summen:{wenn:['tsch_blatt4']}},
+ notenblatt2:{name:'Zweites Notenblatt',e:'📜',bild:'img/gegenstaende/notenblatt.webp',ansehen:['E|Das zweite Notenblatt, aus drei Stücken zusammengesetzt.','P|Drei Stücke, ein Blatt. Gut gemacht!'],summen:{wenn:['tsch_blatt2']}},
+ notenblatt:{name:'Notenblatt',e:'📜',bild:'img/gegenstaende/notenblatt.webp',ansehen:['E|Das ganze Notenblatt. Die Noten laufen über die Risskante hinweg.','P|Wie das wohl klingt?'],summen:{wenn:['tsch_blatt1']}},
+ schluessel:{name:'Schlüssel',e:'🔑',bild:'img/gegenstaende/schluessel.webp',ansehen:['E|Ein kleiner Schlüssel aus Messing. Er lag in der Schublade im Büro.']},
+ karte:{name:'Stadtplan',e:'🗺️',bild:'img/gegenstaende/stadtplan.webp',knopf:'karte'} // eigener Knopf: nicht in der Tasche, nicht in der Hand
+};
