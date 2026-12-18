@@ -52,7 +52,7 @@ function zeigeKurbel(k){
   const l=knoten('div',{class:'lichterreihe','aria-hidden':'true'});for(let i=0;i<e.nTakte;i++)l.append(knoten('span',{class:'licht'+(i<e.beste?' an':'')}));t.push(l);
   t.push(knoten('p',{class:'satz',text:e.beste>0?`${e.beste} ${e.beste===1?'Takt':'Takte'} am Stück im Takt.`:'Die Drehorgel hat gespielt.'}));
   if(e.sauber>0)t.push(knoten('p',{class:'notiz',text:`${e.sauber} saubere ${e.sauber===1?'Takt':'Takte'} insgesamt.`}));
-  if(!k.probe&&e.best!==null)t.push(knoten('p',{class:'best',text:`Bestwert (${k.stueck.datei.indexOf('trepak')===0?'Trepak':'Marsch'}, ${TEMPI[k.tempo].name}, ${k.kurbel.art==='folgt'?'Musik folgt dem Kurbeln':'Musik im festen Tempo'}, Stufe ${k.stufe}): ${e.best}`+(e.neuerBest?'. Neuer Bestwert!':'')}));
+  if(!k.probe&&e.best!==null)t.push(knoten('p',{class:'best',text:`Bestwert (${k.stueck.datei.indexOf('trepak')===0?'Trepak':'Marsch'}, Tempo ${TEMPI[k.tempo].name}, ${k.kurbel.art==='folgt'?'Musik folgt dem Kurbeln':'Musik im festen Tempo'}, Stufe ${k.stufe}): ${e.best}`+(e.neuerBest?'. Neuer Bestwert!':'')}));
   if(e.beste>=e.nTakte&&!k.probe)t.push(knoten('p',{class:'herausf',text:k.stufe<KURBEL_STUFEN.length?'Schaffst du es auch mit weniger Hilfe?':'Schaffst du es auch im nächsten Tempo?'}));
   const noch=knoten('button',{type:'button',class:'knopf haupt',id:'nochmal',text:k.probe?'Jetzt richtig kurbeln':'Noch einmal'}),anders=knoten('button',{type:'button',class:'knopf',text:'Anders wählen'});
   noch.addEventListener('click',()=>{box.hidden=true;starten(false)});anders.addEventListener('click',()=>{box.hidden=true;menueAn(true)});
@@ -78,8 +78,9 @@ function balken(wert,schwelle,klasse){
 /* ---------- Aufbau ---------- */
 /* Starttempo: nur Voreinstellung, solange das Kind für dieses Instrument noch kein Tempo gewählt hat */
 function empfehlungAnwenden(){
-  const st=STUECKE[einst.stueck],hilfe=$('tempo-hilfe'),r=kern.tempoFuer(einst.instrument,{datei:st.datei,katalog:KATALOG.melodien[st.katalog],kreuze:st.kreuze});
+  const st=STUECKE[einst.stueck],hilfe=$('tempo-hilfe');let r=kern.tempoFuer(einst.instrument,{datei:st.datei,katalog:KATALOG.melodien[st.katalog],kreuze:st.kreuze});
   if(!r)return;
+  if(imKurbeln())r={tempo:r.wahl||'spaziergang',empf:'spaziergang',wahl:r.wahl};   // beim Kurbeln gibt es keine Notendichte: ruhig anfangen
   einst.tempo=r.tempo;      // eine eigene Wahl für dieses Instrument gilt, sonst die Empfehlung
   const box=$('w-tempo');TEMPO_FOLGE.forEach((k,i)=>{if(box.children[i])box.children[i].setAttribute('aria-pressed',String(k===einst.tempo))})
   if(hilfe)hilfe.textContent=`Empfohlen für ${INSTRUMENTE[einst.instrument].name}: ${TEMPI[r.empf].name}`+(r.wahl?` (du hast ${TEMPI[r.wahl].name} gewählt)`:'')}

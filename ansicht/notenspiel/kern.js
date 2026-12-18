@@ -16,7 +16,8 @@
      beiAbbruch() Stopp oder Escape ohne Ergebnis (der Aufrufer zeigt wieder sein Menü)
      beiVersatz() der Versatz des Geräts wurde neu eingemessen
    starten(e, probe): e = {stufe:'mitspielen'|'selbst', schwer (1 bis 4, nur bei Instrumenten mit Tonhöhen-Stufen: Takt.INSTRUMENTE[..].tonhoehen), tempo, instrument, stueck:{datei,katalog,kreuze}, balken, klick, halten, mitzaehlen, o:{fenster,schwelle,schritt,takte}}
-   Zum Prüfen: window.__takt (Zustand der laufenden Runde, Töne, Ergebnis).
+   kurbel       (wahlfrei) true oder Funktion: schaltet für die Drehorgel das Kurbeln im Takt ein (nur die Werkstatt; im Spiel nicht gesetzt, dann bleibt die Drehorgel ein Instrument mit einem Knopf); starten bekommt dann kurbel:{art,richtung,anordnung,hilfe,stufe,leiern,toleranz,trepak}, beiEnde {art:'kurbel', erg, …}
+   Zum Prüfen: window.__takt (Zustand der laufenden Runde, Töne, Ergebnis; kurbel: Zustand des Kurbelns).
    Auf oberster Ebene steht nur der Name Notenspiel. Beim Laden: nichts; nur Deklarationen. */
 (function(wurzel){
 const T=wurzel.Takt;
@@ -62,7 +63,7 @@ const STIL=`.ns-wurzel{position:relative;width:100%;height:100%;display:grid;gri
 .ns-licht.an{background:#ffd23f;border-color:#a8420a;box-shadow:0 0 8px #ffd23f}
 .ns-wurzel.kurbel .ns-reihe{display:block;font-weight:800;color:var(--ns-braun,#7a2e1d);min-width:6.5ch}
 .ns-wurzel.kurbel.uebung .ns-lichter,.ns-wurzel.kurbel.uebung .ns-reihe{display:none}
-.ns-kurbel{grid-row:2/4;position:relative;display:grid;gap:8px;min-height:0;width:100%;max-width:1100px;margin:0 auto}
+.ns-kurbel{grid-row:2/4;position:relative;display:grid;gap:8px;min-height:0;width:100%;max-width:1000px;max-height:560px;margin:0 auto;align-self:center;height:100%}
 .ns-kurbel[data-anordnung=ecken]{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
 .ns-kurbel[data-anordnung=ecken] .kb0{grid-area:1/1}.ns-kurbel[data-anordnung=ecken] .kb1{grid-area:2/1}.ns-kurbel[data-anordnung=ecken] .kb2{grid-area:2/3}.ns-kurbel[data-anordnung=ecken] .kb3{grid-area:1/3}
 .ns-kurbel[data-anordnung=ecken] .ns-kb-mitte{grid-area:1/2/3/3}
@@ -884,7 +885,7 @@ function kAktion(id){
 /* Aufräumen: die Kurbel aus dem Bild nehmen, der Kern ist wieder frei */
 function kEnde(){
   if(!K)return;
-  kMusikAus(true);if(K.L&&K.L.timer)clearTimeout(K.L.timer);
+  kMusikAus(false);if(K.L&&K.L.timer)clearTimeout(K.L.timer);
   K.kb.remove();K.lichter.remove();K.reihe.remove();$('aktionen').replaceChildren();$('info').textContent='';
   wurz.classList.remove('kurbel','uebung');
   K=null;cancelAnimationFrame(rahmen);rahmen=0;if(window.__takt)window.__takt.kurbel=null}
@@ -978,7 +979,7 @@ function kMusikStart(pos,rate){
   q.connect(g);g.connect(c.destination);try{q.start(0,Math.max(0,pos))}catch(e){return}L.q=q;L.g=g}
 function kMusikAus(sofort){   // läuft aus: sanft ausblenden (beim Aufräumen sofort)
   const L=K&&K.L,c=ktx();if(!L||!L.q)return;
-  try{if(sofort){L.q.stop()}else{L.g.gain.cancelScheduledValues(c.currentTime);L.g.gain.setTargetAtTime(0,c.currentTime,.03);L.q.stop(c.currentTime+.2)}}catch(e){}
+  try{if(sofort||!L.g){L.q.stop()}else{L.g.gain.cancelScheduledValues(c.currentTime);L.g.gain.setTargetAtTime(0,c.currentTime,.03);L.q.stop(c.currentTime+.2)}}catch(e){}
   L.q=null;L.g=null}
 function kMusikFortschreiben(now){const L=K.L,dt=now-L.tR;if(dt<=0)return;const f=kurbelFortschritt(L.pos,L.r,L.zr,dt,TAU);L.pos=f.pos;L.r=f.r;L.tR=now}
 function kMusikZiel(ziel,gain,now){
@@ -1003,8 +1004,8 @@ async function kLaufStart(){
     const T0=uhr()+.5+4*zielI,beats=K.bt.slice(0,K.nT).map(b=>T0+(b-K.bt[0])/K.rate);
     L.T0=T0;L.fz=festNeu(beats,K.plan,K.c.richtung,zielI);
     for(let j=0;j<4;j++)kKlick(j+1,.55,T0-(4-j)*zielI);   // Vorzählen: eins, zwei, drei, vier
-    if(c&&K.puff&&!stumm()){const q=c.createBufferSource();q.buffer=K.puff;q.playbackRate.value=K.rate;q.connect(c.destination);q.start(T0,K.bt[0]);
-      try{q.stop(T0+(K.bt[K.nT-1]-K.bt[0])/K.rate+zielI+.5)}catch(e){}L.q=q}
+    if(c&&K.puff&&!stumm()){const q=c.createBufferSource(),g=c.createGain();q.buffer=K.puff;q.playbackRate.value=K.rate;q.connect(g);g.connect(c.destination);q.start(T0,K.bt[0]);
+      try{q.stop(T0+(K.bt[K.nT-1]-K.bt[0])/K.rate+zielI+.5)}catch(e){}L.q=q;L.g=g}
     L.laeuft=true;kPip(PIP.kurbel.startFest);sagen(K.text)}
   window.__takt.runde=K;kLicht()}
 function kLeitschlag(now){   // ruhiger Leitschlag im Zieltempo, ab dem Druck, der die Musik anwirft (Stufe 1: alle Schläge, Stufe 2: nur die Eins)
@@ -1059,7 +1060,7 @@ function kDruckFolgt(pos){
   const r=sauberDruck(L.s,kk,d);L.s=r.s;
   kDreh(pos);kZahlZeigen(kurbelZahl(kk,K.plan));L.letztAlle=now;
   const alt=L.k;L.k=kk+1;L.pause=false;
-  if(!lief){kMusikStart(K.bt[kk],kurbelRate(L.z,now));L.leit={t0:now,k0:kk,j:0};if(K.anz.klick==='kein')L.leit=null;kPip(PIP.kurbel.lauf)}
+  if(!lief){kMusikStart(K.bt[kk],kurbelRate(L.z,now));L.leit={t0:now,k0:kk,j:0};if(K.anz.klick==='kein')L.leit=null;kPip(K.anz.zahlen?PIP.kurbel.lauf:'')}
   else if(pa.art==='eins'&&kk!==alt)kMusikSpringen(kk,now);
   if(r.takt)kTakt(r.takt.sauber);
   if(L.k>=K.nT)L.fertigAb=now;
@@ -1123,15 +1124,15 @@ function kZeichne(ms,now){
   }
   if(nach&&hilfe){
     const B=bc[nach.pos],ring=K.c.hilfe==='ring',punkt=!ring,an=nach.anteil;
-    const farbe=kurbelZahl(nach.k,K.plan)===1?'#d9731a':'#f2b705';
-    if(an===null||ruhig()){   // wartet (noch kein Schlag unterwegs): ein ruhiger Ring um den Knopf
-      x.beginPath();x.arc(B.x,B.y,B.r*1.05,0,6.2832);x.lineWidth=5;x.strokeStyle=farbe;x.globalAlpha=an===null&&!ruhig()?.5+.4*Math.sin(ms/260):.9;x.stroke();x.globalAlpha=1}
+    const farbe=kurbelZahl(nach.k,K.plan)===1?'#fff2b0':'#ffd23f';   // hell auf Orange und Blau, mit dunklem Saum
+    const kreis=(r,breit,alpha)=>{x.globalAlpha=Math.min(1,alpha);x.beginPath();x.arc(B.x,B.y,r,0,6.2832);x.lineWidth=breit+4;x.strokeStyle='#2b2118';x.stroke();x.lineWidth=breit;x.strokeStyle=farbe;x.stroke();x.globalAlpha=1};   // gelber oder oranger Ring mit dunklem Saum: auf Blau und Orange gut zu sehen
+    if(an===null||ruhig())kreis(B.r*1.05,5,an===null&&!ruhig()?.55+.4*Math.sin(ms/260):.95);
     if(an!==null){
       const a=Math.max(0,Math.min(1,an));
-      if(ring&&!ruhig()){x.beginPath();x.arc(B.x,B.y,B.r*(1.05+.45*(1-a)),0,6.2832);x.lineWidth=5+3*a;x.strokeStyle=farbe;x.globalAlpha=.35+.6*a;x.stroke();x.globalAlpha=1}
+      if(ring&&!ruhig())kreis(B.r*(1.05+.45*(1-a)),5+3*a,.45+.55*a)
       else if(punkt&&!ruhig()){
         const V=nach.von!==null?{x:bc[nach.von].ax,y:bc[nach.von].ay}:{x:cx,y:cy},f=a*a*(3-2*a),px=V.x+(B.ax-V.x)*f,py=V.y+(B.ay-V.y)*f;
-        x.beginPath();x.arc(B.x,B.y,B.r*1.05,0,6.2832);x.lineWidth=4;x.strokeStyle=farbe;x.globalAlpha=.3+.4*a;x.stroke();x.globalAlpha=1;
+        kreis(B.r*1.05,4,.35+.5*a);
         x.beginPath();x.arc(px,py,Math.max(8,B.r*.17),0,6.2832);x.fillStyle=farbe;x.fill();x.lineWidth=3;x.strokeStyle='#2b2118';x.stroke()}}}
   // Knöpfe leuchten kurz, wenn gedrückt (auch von der Tastatur)
   K.knoepfe.forEach((b,i)=>b.classList.toggle('blitz',ms-K.hell[i]<260));

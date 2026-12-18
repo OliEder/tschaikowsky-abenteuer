@@ -335,9 +335,9 @@ test.describe('Werkstatt: Kennenlernen und Einstimmen', () => {
 const { kurbeln, planAus, kurbelnFest } = require('./hilfen/notenspiel');
 const KB = { ohne: '?ohne=1&instrument=drehorgel' };
 /* Seite der Drehorgel öffnen: stufe und Einstellungen der Kurbel (Schlüssel kurbel im Speicher) vorgeben, optional Länge der Runde in Takten */
-async function kurbelSeite(page, { stufe = 1, kurbel = {}, takte = 4, mitUebung = false } = {}) {
+async function kurbelSeite(page, { stufe = 1, kurbel = {}, takte = 4, mitUebung = false, tempo = 'marsch' } = {}) {
   await page.goto('/werkstatt/takt/index.html' + (mitUebung ? '?instrument=drehorgel' : KB.ohne));
-  await page.evaluate(([k, j]) => localStorage.setItem(k, JSON.stringify(j)), [SP, { schwerWahl: { drehorgel: stufe }, kurbel: Object.assign({ toleranz: .35 }, kurbel) }]);
+  await page.evaluate(([k, j]) => localStorage.setItem(k, JSON.stringify(j)), [SP, Object.assign({ schwerWahl: { drehorgel: stufe }, kurbel: Object.assign({ toleranz: .35 }, kurbel) }, tempo ? { tempoWahl: { drehorgel: tempo } } : {})]);
   await page.reload();
   await page.locator('summary', { hasText: 'Einstellungen' }).click();
   await page.locator('#e-takte').selectOption(String(takte));
@@ -350,7 +350,8 @@ const tippe = (page, code) => taste(page, code, 30);
 test.describe('Werkstatt: Drehorgel, Kurbeln im Takt', () => {
   test('Aufbau: die Drehorgel zeigt ihre Einstellungen, vier Knöpfe mit Pfeiltasten, Lichter; das Menü der Noten ist weg; keine Konsolenfehler', async ({ page }) => {
     const fehler = ohneFehler(page);
-    await kurbelSeite(page);
+    await kurbelSeite(page, { tempo: null });
+    await expect(page.locator('#w-tempo .chip[aria-pressed="true"]')).toHaveText('Spaziergang 80 %');   // ruhig anfangen
     await expect(page.locator('#kurbel-zeilen')).toBeVisible();
     await expect(page.locator('#zeile-spielen')).toBeHidden();
     await expect(page.locator('#erw-kurbel')).toBeVisible();
@@ -386,7 +387,7 @@ test.describe('Werkstatt: Drehorgel, Kurbeln im Takt', () => {
     const r = await kurbeln(page, { plan: planAus(Array(16).fill(I)), abtast: 100, nachher: 2500 });
     expect(r.spur.map(s => s.knopf)).toEqual([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]);
     const raten = r.verlauf.map(v => v.rate).filter(x => x > 0);
-    expect(Math.max(...raten)).toBeLessThan(1.15); expect(Math.min(...raten.slice(5, 60))).toBeGreaterThan(.85);   // gleichmäßig: um 1, ohne Leiern
+    expect(r.ende.spruenge).toBe(0); expect(Math.max(...raten)).toBeLessThan(1.15); expect(Math.min(...raten.slice(5, 60))).toBeGreaterThan(.85);   // gleichmäßig: um 1, ohne Leiern
     await expect(page.locator('#ergebnis')).toBeVisible({ timeout: 6000 });
     const erg = await kz(page, () => window.__takt.ergebnis);
     expect(erg.takte).toBe(4); expect(erg.sauber).toBeGreaterThanOrEqual(3); expect(erg.beste).toBeGreaterThanOrEqual(3);

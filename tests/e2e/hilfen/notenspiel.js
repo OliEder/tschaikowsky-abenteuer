@@ -84,7 +84,7 @@ async function kurbeln(page, { plan, art = 'tastatur', abtast = 0, nachher = 0 }
     const abtasten = abtast ? setInterval(() => verlauf.push({ t: Math.round(performance.now() - t0), rate: rate(), laeuft: K() && K().L ? K().L.laeuft : null, pos: K() && K().L ? K().L.pos : null }), abtast) : null;
     const drueck = () => {
       const k = K();
-      if (!k || i >= plan.length) { setTimeout(() => { if (abtasten) clearInterval(abtasten); fertig({ spur, verlauf, ende: k ? { art: k.art, k: k.L && k.L.k, serie: k.L && (k.L.s ? k.L.s.serie : 0), sauber: k.L && k.L.s && k.L.s.sauber } : null }); }, nachher); return; }
+      if (!k || i >= plan.length) { setTimeout(() => { if (abtasten) clearInterval(abtasten); fertig({ spur, verlauf, ende: k ? { art: k.art, k: k.L && k.L.k, serie: k.L && (k.L.s ? k.L.s.serie : 0), sauber: k.L && k.L.s && k.L.s.sauber, spruenge: k.L && k.L.spruenge } : null }); }, nachher); return; }
       const p = plan[i]; if (p.schlag !== undefined) schlag = p.schlag; const kn = p.knopf !== undefined ? p.knopf : Ta.kurbelKnopf(schlag, k.plan, k.c.richtung);
       spur.push({ i, t: Math.round(performance.now() - t0), rate: rate(), k: k.L ? k.L.k : null, laeuft: k.L ? k.L.laeuft : null, knopf: kn });
       if (art === 'tastatur') { document.dispatchEvent(new KeyboardEvent('keydown', { code: CODES[kn], bubbles: true })); setTimeout(() => document.dispatchEvent(new KeyboardEvent('keyup', { code: CODES[kn], bubbles: true })), 40); }
