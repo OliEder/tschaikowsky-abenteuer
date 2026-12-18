@@ -20,12 +20,19 @@ async function imSpiel(page, raum = 'markt', flaggen = GEFUNDEN) {
   await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
 }
 /* aus dem Notizbuch: der Knopf „Mittippen: <Instrument>“ der Melodie */
-async function ausNotizbuch(page, ins, mel) {
+async function ausNotizbuch(page, ins, mel, orchester = false) {
   await page.locator('#nbbtn').click();
   const knopf = page.locator(`.ov2.notizbuch [data-tipp="${ins}"][data-mel="${mel}"]`);
   for (let i = 0; i < 25 && !(await knopf.count()); i++) await page.locator('#nbvor').click();
   await knopf.click();
   await fenster(page).waitFor();
+  if (orchester) await mitOrchester(page);
+}
+/* Melodieinstrumente spielen zuerst selbst (ohne Aufnahme, im Kreis); für eine Runde, die zu Ende geht, gilt „Mit Orchester“ (ausdrückliche Wahl in den Einstellungen) */
+async function mitOrchester(page) {
+  await fenster(page).locator('[data-a="einst"]').click();
+  await blatt(page).locator('[data-a="m:mitspielen"]').click();
+  await blatt(page).locator('[data-a="fertig"]').click();
 }
 const los = page => blatt(page).locator('[data-a="los"]');
 const phase = page => page.evaluate(() => window.__takt.phase);
@@ -312,7 +319,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
   test('Flöte, Stufe 1: ein Knopf, die Noten werden gehalten (Längenbalken), eine Runde mit gehaltenen Noten bis zum Ergebnis, der Ton klingt in der Länge des Haltens', async ({ page }) => {
     const fehler = ohneFehler(page);
     await imSpiel(page, 'markt', ALLE);
-    await ausNotizbuch(page, 'floete', 'marsch');
+    await ausNotizbuch(page, 'floete', 'marsch', true);
     await los(page).click();
     await warteAufLauf(page);
     const k = await page.evaluate(() => ({ lang: window.__takt.noten.filter(n => n.d > .3 && !n.kurz).length, th: window.__takt.th, schwer: window.__takt.schwer }));
@@ -330,7 +337,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     const fehler = ohneFehler(page);
     await imSpiel(page, 'markt', ALLE);
     await stufe(page, 2);
-    await ausNotizbuch(page, 'floete', 'marsch');
+    await ausNotizbuch(page, 'floete', 'marsch', true);
     await los(page).click();
     await warteAufLauf(page);
     const th = await page.evaluate(() => window.__takt.th);
@@ -355,8 +362,8 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
       const fehler = ohneFehler(page);
       await imSpiel(page, 'markt', ALLE);
       await stufe(page, 2, ins);
-      if (ins === 'klavier') { await page.evaluate(() => notenspielFenster({ mel: 'marsch', ins: 'klavier' })); await fenster(page).waitFor(); } // das Klavier spielt das Kind bei Tschaikowski, im Notizbuch gibt es keinen Knopf
-      else await ausNotizbuch(page, ins, 'marsch');
+      if (ins === 'klavier') { await page.evaluate(() => notenspielFenster({ mel: 'marsch', ins: 'klavier' })); await fenster(page).waitFor(); await mitOrchester(page); } // das Klavier spielt das Kind bei Tschaikowski, im Notizbuch gibt es keinen Knopf
+      else await ausNotizbuch(page, ins, 'marsch', true);
       await los(page).click();
       await warteAufLauf(page);
       const th = await page.evaluate(() => window.__takt.th);
@@ -380,7 +387,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     const fehler = ohneFehler(page);
     await imSpiel(page, 'markt', ALLE);
     await stufe(page, 2);
-    await ausNotizbuch(page, 'floete', 'marsch');
+    await ausNotizbuch(page, 'floete', 'marsch', true);
     await los(page).click();
     await warteAufLauf(page);
     const wort = page.evaluate(() => new Promise(res => { const t = setInterval(() => { const w = window.__takt.runde && window.__takt.runde.worte.find(x => /^Zu /.test(x.text)); if (w) { clearInterval(t); res(w.text); } }, 20); }));
@@ -401,7 +408,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     await imSpiel(page, 'markt', ALLE);
     for (const [n, namen, farbig] of [[3, false, true], [4, false, false]]) {
       await stufe(page, n);
-      await ausNotizbuch(page, 'floete', 'marsch');
+      await ausNotizbuch(page, 'floete', 'marsch', true);
       await los(page).click();
       await warteAufLauf(page);
       const th = await page.evaluate(() => window.__takt.th);
@@ -417,7 +424,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
   test('Angebot nach einer guten Runde: „Schaffst du es auch mit Tönen?“ führt zu Stufe 2, die Stufe wird gemerkt; beim ersten Mal in Stufe 2 erklärt Pip die Knöpfe', async ({ page }) => {
     const fehler = ohneFehler(page);
     await imSpiel(page, 'markt', ALLE);
-    await ausNotizbuch(page, 'floete', 'marsch');
+    await ausNotizbuch(page, 'floete', 'marsch', true);
     await los(page).click();
     await warteAufLauf(page);
     await spieleRunde(page, { art: 'zeiger' });
@@ -440,12 +447,12 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
 
   test('Bestwerte je Stufe: dieselbe Melodie in Stufe 1 und Stufe 2 hat zwei Bestwerte', async ({ page }) => {
     await imSpiel(page, 'markt', ALLE);
-    await ausNotizbuch(page, 'floete', 'marsch');
+    await ausNotizbuch(page, 'floete', 'marsch', true);
     await los(page).click(); await warteAufLauf(page);
     await spieleRunde(page, { art: 'zeiger' });
     await stufe(page, 2);
     await fenster(page).locator('[data-a="zu"]').first().click();
-    await ausNotizbuch(page, 'floete', 'marsch');
+    await ausNotizbuch(page, 'floete', 'marsch', true);
     await los(page).click(); await warteAufLauf(page);
     await spieleRunde(page, { art: 'tastatur' });
     const k = Object.keys(await speicher(page)).filter(s => /^marsch\|floete\|/.test(s));
@@ -480,7 +487,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     const fehler = ohneFehler(page);
     await imSpiel(page, 'markt', ALLE);
     await stufe(page, 2);
-    await ausNotizbuch(page, 'floete', 'marsch');
+    await ausNotizbuch(page, 'floete', 'marsch', true);
     await los(page).click(); await warteAufLauf(page);
     const r = await page.evaluate(() => new Promise(res => {
       const ks = [...document.querySelectorAll('.ov2.notenspiel .ns-knopf')], T = window.__takt;
