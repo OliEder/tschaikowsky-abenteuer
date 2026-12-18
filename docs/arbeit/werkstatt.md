@@ -12,6 +12,34 @@ Mechaniken, die außerhalb des Spiels gebaut und erprobt werden (`werkstatt/**`,
   4. **Starttempo:** `startTempo` (Ziel etwa ein Einsatz je Sekunde): Triangel im Originaltempo, Flöte und Tamburin Schneckentempo. Nur Voreinstellung, die eigene Wahl je Instrument (`tempoWahl`) gilt danach.
 - Plakatstrecke (`werkstatt/plakat/`): ins Spiel übernommen.
 
+## Stufen der Flöte mit Tonhöhen (18.12.2026, gebaut von der Sitzung `ansicht-notenspiel`)
+Entscheidung des Auftraggebers: Das Notenspiel gilt für alle Instrumente; bei der Flöte gibt es schwerere Stufen, in denen man die Tonhöhe drücken muss. Gebaut im Kern (`ansicht/notenspiel/rein.js`, `kern.js`), in der Werkstatt wählbar (Zeile „Stufe“, nur bei Instrumenten mit `tonhoehen:true` in `Takt.INSTRUMENTE`; heute nur die Flöte), im Spiel in den Einstellungen und im Ergebnis.
+- **Stufen:** 1 Rhythmus (ein Knopf, die ganze Melodie), 2 Töne mit Namen (ein Knopf je Tonhöhe, Namen über den Noten, Balken in der Farbe des Knopfs), 3 Töne ohne Namen (Namen über den Noten weg), 4 Vom Blatt (auch die Balkenfarben weg, einfarbig grau-blau; die Knöpfe behalten Namen und Farbe). Stufe 2 bis 4 spielen einen **Ausschnitt mit höchstens fünf verschiedenen Tonhöhen**.
+- **Regel des Ausschnitts** (`Takt.ausschnittFuenf(noten,takt,anfang)`, rein, getestet in `tests/werkstatt-takt.test.js`): der längste zusammenhängende Abschnitt der Katalognoten mit höchstens fünf verschiedenen Tonhöhen, der an einem Taktanfang beginnt und an einem Taktende (oder am Ende der Melodie) aufhört; gibt es keinen von mindestens zwei Takten, der längste ab einem Taktanfang (Ende an einer beliebigen Notengrenze); bei Gleichstand der frühere; hat die ganze Melodie höchstens fünf Töne, ist es die ganze. `anfang`: Achtel vom Taktanfang bis zur ersten Note (Auftakt, aus `zeiten.json`).
+- **Mit Aufnahme** (Marsch, Walzer: „Mitspielen“) werden Noten und Zeitmarken (`melodie[]` in `zeiten.json`) gleich zugeschnitten; die Runde beginnt am Taktanfang des Ausschnitts und läuft genau bis zu seinem Taktende, die Aufnahme dazu von `takte[..]` bis dahin. Beide Stücke haben höchstens fünf Töne, ihr Ausschnitt ist die ganze Melodie. Alle anderen Stücke laufen in den Tonhöhen-Stufen als „Selbst spielen“ (ohne Aufnahme, im Kreis).
+- **Knöpfe:** je Tonhöhe einer, von tief nach hoch von links nach rechts, mit deutschem Notennamen (c d e f g a h, cis fis, es b …; ein Strich ′ je höherer Oktave nur bei gleichem Namen). Farben (Okabe und Ito): Blau `#0072b2`, Orange `#c1540a`, Grün `#00775a`, Violett `#8f3b8f`, Gelb `#f0c000` (dunkle Schrift); der Name am Knopf ist das zweite Merkmal. Tasten: bei fünf Knöpfen D F G H J, bei drei F G H, bei vier D F G H, bei zwei F G, bei einem G; zusätzlich die Zifferntasten 1 bis 5.
+- **Wertung:** Einsatz 70 Prozent, Halten 30 Prozent wie bisher. Ein anderer Knopf zur richtigen Zeit (die Note, deren Einsatz im Fenster am nächsten liegt und noch frei ist) zählt 40 Prozent der Punkte der Note (`FALSCH_ANTEIL`); weil das unter der Trefferschwelle (50) liegt, beginnt die Serie von vorn wie bei jedem ungenauen Treffer (kein harter Bruch, kein Abbruch), die Note zählt nicht als „getroffen“, ist aber verbraucht. Es klingt immer der Ton des gedrückten Knopfs. Das Wort „Zu hoch“ oder „Zu tief“ steht gleich beim Drücken über dem Zielkreis; ein richtiger Knopf geht vor, auch wenn eine andere Note zeitlich näher liegt.
+- **Bestwerte** je Stück, Instrument, Tempo und Stufe: Schlüssel `<stück>|<instrument>|<tempo>` für Stufe 1 (wie bisher), `…|s2` bis `…|s4` für die anderen. Die gewählte Stufe wird je Instrument gemerkt (`schwerWahl` im Speicher des Notenspiels).
+- **Angebot:** Nach einer Runde über der Aufstiegsschwelle (100 Punkte im Durchschnitt) bietet das Ergebnis die nächste Stufe an („Schaffst du es auch mit Tönen?“, „… ohne die Namen über den Noten?“, „… ohne die Farben? Dann liest du vom Blatt.“); nichts wird erzwungen. Beim ersten Mal in Stufe 2 erklärt Pip die Knöpfe (`nsErklaerungToene`, Text der Bedienung, ungesprochen).
+
+### Ausschnitte mit höchstens fünf Tönen, alle zehn Melodien des Katalogs
+Takte zählen ab dem ersten Takt der Melodie im Katalog (Aufnahme: Takt in der Aufnahme, wo Zeitmarken je Note vorhanden sind). Noten: Ausschnitt von Gesamtzahl.
+
+| Stück | verschiedene Töne gesamt | Ausschnitt von Takt bis Takt | Noten | Töne |
+|---|---|---|---|---|
+| Marsch | 3 | 1 bis 4 (ganz; Aufnahme Takt 1 bis 4) | 14 von 14 | d e fis |
+| Walzer | 4 | 1 bis 3 (ganz; Aufnahme Takt 38 bis 40) | 5 von 5 | a d fis g |
+| Zuckerfee | 5 | 1 bis 3 (ganz; Aufnahme Takt 5 bis 7) | 7 von 7 | d dis e fis g |
+| Ouvertüre | 7 | 3 bis 5 (Aufnahme Takt 3 bis 5) | 8 von 25 | b c d es |
+| Trepak | 5 | 1 bis 2 (ganz) | 9 von 9 | c d e fis g |
+| Chinesischer Tanz | 5 | 1 bis 4 (ganz; Aufnahme Takt 3 bis 6) | 7 von 7 | b f g a b′ (b und b′: zweimal der Name b, eine Oktave auseinander) |
+| Arabischer Tanz | 5 | 1 bis 7 (ganz; Aufnahme Takt 14 bis 20) | 14 von 14 | g a b c d |
+| Spanischer Tanz | 7 | 3 bis 4 (nur ein Zweitaktabschnitt; Aufnahme Takt 6 bis 8, nicht an einer Taktgrenze zu Ende) | 6 von 13 | b cis d es g |
+| Schneeflocken | 9 | 4 bis 8 | 19 von 34 | e g h c |
+| Rohrflöten | 10 | 1 bis 2 | 9 von 19 | cis d e fis |
+
+(Die Tabelle wird von `tests/werkstatt-takt.test.js` nicht als Zahlen festgeschrieben, sondern über Eigenschaften geprüft; die Zahlen oben stammen aus dem Lauf von `Takt.ausschnittFuenf` über `KATALOG.melodien` am 18.12.2026.)
+
 ## Nächster Schritt
 Der Auftraggeber spielt den Umbau auf einem echten Gerät (Telefon, Bluetooth) und sagt, ob es „rund“ läuft. Danach: vorab erzeugte langsame Fassungen der Aufnahmen (dann nur `zeitgeberArt` auf `rate>=1` durch „Puffer vorhanden“ ersetzen), längere Notenfolgen im Katalog, Tonhöhen-Stufen für die Flöte.
 
@@ -19,7 +47,7 @@ Der Auftraggeber spielt den Umbau auf einem echten Gerät (Telefon, Bluetooth) u
 1. (gebaut am 18.12.2026, offen: langsame Fassungen vorab in der Klangwerkstatt erzeugen statt im Browser strecken, siehe Wünsche)
 2. (gebaut am 18.12.2026)
 3. (gebaut am 18.12.2026)
-4. Tonhöhen-Stufen für die Flöte: richtige Tonhöhe drücken, Notenname erst sichtbar, später weg. Geeignete Stücke nach Zahl der verschiedenen Töne: Marsch 3, Walzer 4, Arabisch, Trepak, Zuckerfee, Chinesisch je 5; Rohrflöten 10 (ungeeignet).
+4. (gebaut am 18.12.2026, Abschnitt „Stufen der Flöte mit Tonhöhen“ oben; Ausschnitte mit höchstens fünf Tönen statt nur geeigneter Stücke)
 5. Musikbattle gegen den Mäusekönig, Notenwerte aus der Klangwerkstatt, Klangfarben-Detektiv (zwei Fassungen).
 
 ## Rückmeldungen des Auftraggebers vom 17.12.2026 nach dem Umbau der Balken

@@ -20,6 +20,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .tafel h1,.tafel h2{margin:0 0 4px;font-size:1.3rem}
 .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0}
 .zeile>span{font-weight:700;min-width:5.5rem}
+.zeile[hidden]{display:none}
 .chip,.knopf{font:inherit;min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
 .chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
 .knopf.haupt{background:#2a6fdb;border-color:#2a6fdb;color:#fff;font-weight:800;font-size:1.1rem;padding:0 22px}
@@ -47,6 +48,7 @@ a{color:#7a2e1d}
   <div class="zeile"><span>Spielen</span><div class="zeile" id="w-stufe" role="group" aria-label="Stufe"></div></div>
   <div class="zeile"><span>Tempo</span><div class="zeile" id="w-tempo" role="group" aria-label="Tempo"></div><span class="klein" id="tempo-hilfe" style="font-weight:400"></span></div>
   <div class="zeile"><span>Instrument</span><div class="zeile" id="w-inst" role="group" aria-label="Instrument"></div><span class="klein" id="inst-hilfe" style="font-weight:400"></span></div>
+  <div class="zeile" id="zeile-schwer" hidden><span>Stufe</span><div class="zeile" id="w-schwer" role="group" aria-label="Stufe der Flöte"></div><span class="klein" id="schwer-hilfe" style="font-weight:400"></span></div>
   <div class="zeile"><span>Hilfe</span><div class="zeile" id="w-balken" role="group" aria-label="Hilfe"></div><span class="klein" style="font-weight:400">Farbige Balken zeigen, wie lange man drückt</span></div>
   <div class="zeile"><span>Dazu</span><div class="zeile" id="w-dazu" role="group" aria-label="Dazu"></div><span class="klein" style="font-weight:400">Selbst spielen läuft im Kreis weiter, bis du „Stopp“ drückst</span></div>
   <div class="reihe"><button class="knopf haupt" id="start" type="button">Los geht's</button><button class="knopf" id="probe" type="button">Proberunde (ohne Wertung)</button></div>
