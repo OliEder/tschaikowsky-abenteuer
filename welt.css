@@ -552,47 +552,7 @@
   .ov2.zuordnen .zhoer{grid-area:hoer}.ov2.zuordnen .zwahl{grid-area:wahl;width:100%}
 }
 
-/* Mittippen mit Zielkreis (B18): Bahn mit festem Kreis links, die Punkte laufen von rechts hinein */
-.tz{display:block}
-.tz-erkl{display:none;margin:2px 0}.tz:not(.erklaert) .tz-erkl{display:block}.tz-erkl p{margin:0;font-size:15px;line-height:1.35}
-.tz-bahn{position:relative;height:84px;margin:4px 0;border-radius:42px;background:#ffffff14;overflow:hidden}
-.tz-kreis{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:72px;height:72px;min-width:64px;min-height:64px;border-radius:50%;border:5px solid var(--gold);background:#f2c14e22;color:#fff;font-size:22px;padding:0;cursor:pointer;z-index:1;transition:box-shadow .15s,background .15s,transform .15s}
-.tz-kreis::before,.tz-kreis::after{content:"";position:absolute;left:50%;top:50%;background:#f2c14e66;transform:translate(-50%,-50%);pointer-events:none}
-.tz-kreis::before{width:2px;height:44%}.tz-kreis::after{width:44%;height:2px}
-.tz-kreis span{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);font-size:15px;opacity:.9;pointer-events:none}
-.tz-kreis:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.tz-kreis.genau{background:#f2c14ecc;box-shadow:0 0 0 10px #f2c14e88,0 0 22px 8px #f2c14e;transform:translateY(-50%) scale(1.07)}
-.tz-kreis.fast{background:#ffffff66;box-shadow:0 0 0 7px #ffffff55}
-.tz-p{position:absolute;left:0;top:50%;border-radius:50%;pointer-events:none;z-index:2;will-change:transform;background:#fff;opacity:.85}
-.tz-p[hidden]{display:none}
-.tz-p.stark{width:34px;height:34px;background:var(--gold);box-shadow:0 0 0 3px #fff8}.tz-p.mittel{width:26px;height:26px;background:#ffe9a8}.tz-p.leicht{width:20px;height:20px;background:#ffffffb0}
-.tz-p.nebenher{opacity:.3;box-shadow:none}
-.tz-p.genau{background:#fff;box-shadow:0 0 0 4px var(--gold)}.tz-p.fast{background:#d8d8d8}.tz-p.verpasst{opacity:.18}
-.tz-zahl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:52px;font-weight:800;color:#fff;text-shadow:0 2px 6px #000a;pointer-events:none;z-index:3}
-.tz-zahl.puls{animation:tzpuls .35s ease-out}@keyframes tzpuls{from{transform:translate(-50%,-50%) scale(1.5);opacity:.4}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
-.tz-demo{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #fff8;left:calc(12px + 19px);pointer-events:none;z-index:2;display:none}
-.tz:not(.erklaert) .tz-demo{display:block;animation:tzdemo 2.6s linear infinite}
-@keyframes tzdemo{from{left:92%;opacity:.2}12%{opacity:1}70%,100%{left:calc(12px + 19px)}}
-.tz-knoepfe{align-items:center;gap:6px;flex-wrap:wrap}.tz-modus{gap:6px}.tz-knoepfe .btn{min-height:44px}
-.tz-stand{min-height:1.4em;margin:2px 0}
-.tz[data-phase="fehlt"] .tz-bahn,.tz[data-phase="fehlt"] .tz-knoepfe{display:none}
-.tzwelt{position:absolute;right:8px;top:56px;z-index:6;width:min(330px,60%);background:#1d1a2fd9;border:2px solid #f2c14e66;border-radius:14px;padding:6px 8px}
-.tzwelt .tz-stand{color:#fff;font-size:14px;margin:0}
-@media (prefers-reduced-motion:reduce){.tz-demo{animation:none!important;left:calc(12px + 19px)}.tz-kreis,.tz-zahl.puls{transition:none;animation:none}}
-@media (max-height:480px){.tz-bahn{height:76px}.tz-kreis{width:66px;height:66px}.tz-erkl p{font-size:13px;line-height:1.25}.tz-zahl{font-size:42px}.tz-knoepfe .btn{min-height:44px;font-size:14px;padding:4px 8px}.tz-bahn{margin:2px 0}.tzwelt{top:48px;width:min(300px,56%);padding:4px 6px}.tzwelt .tz-stand{font-size:12px}}
-.tz-stand:empty,.ov2.spielen .spstand:empty{display:none}
-@media (max-height:480px){.ov2.spielen .tz ~ .spstand{margin:0}.ov2.spielen:has(.tz) .spblatt svg.noten{max-height:14dvh}.ov2.spielen:has(.tz) .spblatt{margin:2px 0}.ov2.spielen:has(.tz) .kopf .btn{min-height:44px;padding:2px 10px}.tz-erkl p{font-size:12.5px}}
-
-/* Drehorgel auf dem Telefon quer: erst nur der Knopf „Im Takt drehen“; geöffnet deckt das Taktspiel das Gespräch zu, „Zurück zum Gespräch“ gibt es frei */
-.welt .tzwelt .tz-oeffne,.welt .tzwelt .tz-zurueck{display:none}
-@media (max-height:480px){
-  .tzwelt.klein:not(.offen){width:auto;background:none;border:0;padding:0;left:8px;right:auto;top:62px;bottom:auto}
-  .tzwelt.klein:not(.offen) .tz-innen,.tzwelt.klein:not(.offen) .tz-stand{display:none}
-  .welt .tzwelt.klein:not(.offen) .tz-oeffne{display:block;min-height:48px}
-  .tzwelt.klein.offen{inset:48px 8px 8px 8px;width:auto;top:48px;z-index:9;overflow:auto;background:#1d1a2ff2}
-  .welt .tzwelt.klein.offen .tz-zurueck{display:block;margin-top:4px}
-  .play:has(.tzwelt.offen) #p,.play:has(.tzwelt.offen) #p *{visibility:hidden}
-}
+.ov2.spielen .spstand:empty{display:none}
 
 /* Die Welt wird nie verschoben: Ein Fokus (zum Beispiel auf einen Ort am rechten Bildrand) darf sie nicht seitlich scrollen (Akt 3, 1440×900: Gespräch und Leiste ragten links aus dem Bild) */
 .play.welt .world{overflow:clip}
@@ -891,4 +851,53 @@
   .ov2.ansicht .anschild{padding:4px 10px;overflow:auto;max-height:calc(100dvh - 120px)}
   .ov2.ansicht .anschild .q{font-size:19px}
   .ov2.ansicht .anzeichen.muenze{width:90px;height:90px;font-size:48px}
+}
+
+/* ===== Notenspiel im Spiel (Auftrag B, ersetzt das Mittippen mit Zielkreis) =====
+   Der Kern (ansicht/notenspiel/kern.js) bringt seine Formen (.ns-*) selbst mit und liest nur Farben aus Variablen; hier stehen Rahmen und Papier des Fensters in der Art von Tasche und Notizbuch
+   (Papier, Leder) und der Knopf „Im Takt drehen“ an der Drehorgel. */
+.tzwelt{position:absolute;right:8px;top:56px;z-index:6}
+.tzwelt .btn{width:auto;margin:0;min-height:48px;padding:8px 16px;box-shadow:0 3px 10px #0008}
+.ov2.notenspiel{padding:8px}
+.ov2.notenspiel .mbox.nsbox{--ns-papier:#fffaf0;--ns-rand:#8a5a2b;--ns-tinte:#2b2118;--ns-spur:#e3d3a8;--ns-braun:#7a1f14;--ns-blau:#2a6fdb;--ns-orange:#d9731a;
+  --hand:"Bradley Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;--ns-schrift:system-ui,sans-serif;
+  max-width:1000px;width:100%;height:min(calc(100dvh - 16px),620px);display:flex;flex-direction:column;background:linear-gradient(#f6ebcd,#ead9a8);color:#2b2118;border:4px solid #5a3a1b;border-radius:14px;box-shadow:0 10px 30px #000a;padding:8px 12px 10px}
+.ov2.notenspiel .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ov2.notenspiel .kopf .q{margin:0;font-family:var(--hand);font-size:24px;color:#4a1810}
+.nsknoepfe{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ov2.notenspiel .stempel{margin:0;min-height:44px;background:#f0e2b8;color:#7a1f14;border:2px solid #8a5a2b;border-radius:6px;font-weight:700;box-shadow:0 2px 0 #5a3a1b}
+.ov2.notenspiel .stempel.nsrad{min-width:44px;padding:4px 10px;font-size:20px;line-height:1;background:none;border-color:#b9a77a;box-shadow:none;color:#8a5a2b}
+.ov2.notenspiel .note{color:#4a1810;margin:2px 0 0;font-size:14px}
+.nsspiel{position:relative;flex:1;min-height:0;margin-top:6px}
+.nsbahn{position:absolute;inset:0}
+.ov2.notenspiel .ns-wurzel{grid-template-rows:auto minmax(0,1fr) clamp(60px,20vh,120px)}
+.ov2.notenspiel .ns-knopf{min-height:56px}
+.ov2.notenspiel .ns-stopp{background:#f0e2b8}
+.nsblatt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94%);max-height:96%;overflow:auto;z-index:4;background:#fffaf0;color:#2b2118;border:3px solid #8a5a2b;border-radius:12px;box-shadow:0 8px 24px #0009;padding:12px 14px;text-align:center}
+.nsblatt[hidden]{display:none}
+.nsspiel:has(.nsblatt:not([hidden])) .ns-stopp{visibility:hidden}
+.nsblatt .nstext{margin:4px 0;font-size:17px;line-height:1.35}
+.nsblatt .nsueber{margin:0 0 4px;font-family:var(--hand);font-size:24px;color:#4a1810}
+.nsblatt .nspunkte{margin:4px 0;font-size:18px}.nsblatt .nspunkte b{font-size:30px;color:#7a1f14}
+.nsblatt .nsbest{font-weight:700;color:#7a1f14}
+.nsblatt .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.nsblatt .btn{margin:0;min-height:48px;width:auto;padding:8px 18px}
+.nsblatt .btn.alt{background:#f0e2b8;color:#7a1f14;border:2px solid #8a5a2b}
+.nsblatt .btn.gold{border:2px solid #8a5a2b}
+.nsblatt .nschip{min-height:44px;padding:6px 12px}
+.nsblatt .nschip[aria-pressed=true]{background:var(--gold);color:#241a00;box-shadow:0 0 0 3px #7a1f1455}
+.nsblatt .btn:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+.nspip{display:flex;gap:10px;align-items:center;text-align:left}
+.nspip .av{width:64px;height:64px;flex:none;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid #8a5a2b;background:#fff}
+.nsblase{background:#fff;color:#2b2118;border:2px solid #8a5a2b;border-radius:6px 16px 16px 16px;padding:8px 12px;margin:0;font-size:17px;line-height:1.35}
+.nszeile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0}.nszeile>span{font-weight:700;min-width:4.5rem}
+@media (max-height:400px){.ov2.notenspiel .ns-wurzel{grid-template-rows:auto minmax(0,1fr) clamp(52px,17vh,100px)}.ov2.notenspiel .ns-applaus b{display:none}.ov2.notenspiel .ns-knopf{min-height:46px}}
+@media (max-height:480px){
+  .ov2.notenspiel{padding:4px}
+  .ov2.notenspiel .mbox.nsbox{padding:4px 8px 6px;height:calc(100dvh - 8px)}
+  .ov2.notenspiel .kopf .q{font-size:16px}
+  .ov2.notenspiel .note{display:none}
+  .nsblatt{padding:8px 10px}.nsblatt .nstext,.nsblase{font-size:14.5px;line-height:1.25}.nsblatt .nsueber{font-size:19px}.nsblatt .nspunkte b{font-size:22px}
+  .nspip .av{width:44px;height:44px}.nsblatt .row2{margin-top:4px}.nszeile{margin:2px 0}
+  .ov2.notenspiel .ns-knopf{flex-direction:row;gap:10px;min-height:48px}.ov2.notenspiel .ns-gross{font-size:1.15rem}.ov2.notenspiel .ns-kappe{font-size:1rem;padding:.05em .55em;border-bottom-width:3px}
 }

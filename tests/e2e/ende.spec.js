@@ -130,7 +130,7 @@ test.describe('Blatt 2, Bildkarten und Aktende (A22)', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('Drehorgelspieler: der Knoten mit takt spielt die Melodie in seiner Fassung (Daten) nach dem Einzählen (B18: „Los“ am Zielkreis); das Geschenk (zeigt) lässt das Notizbuch leuchten', async ({ page }) => {
+  test('Drehorgelspieler: der Knoten mit takt öffnet über „Im Takt drehen“ das Notenspiel mit der Melodie in seiner Fassung (Daten), nach „Los“ zählt es ein (B18); das Geschenk (zeigt) lässt das Notizbuch leuchten', async ({ page }) => {
     const fehler = ohneFehler(page);
     await page.goto('/index.html');
     const t = await page.evaluate(() => { for (const [raum, r] of Object.entries(RAEUME)) for (const o of r.orte) for (const [k, n] of Object.entries(o.knoten || {})) if (n.takt) return { raum, ort: o.id, knoten: k, takt: n.takt, klang: KATALOG.melodien[n.takt.melodie].klang[n.takt.fassung] }; });
@@ -141,8 +141,10 @@ test.describe('Blatt 2, Bildkarten und Aktende (A22)', () => {
     // direkt in den Knoten (die Antworten davor sind Sache von kern)
     await page.evaluate(([o, k]) => { W.busy = true; gespraech({ art: 'gespraech', ort: o, knoten: k }); }, [t.ort, t.knoten]);
     await talk(page).waitFor();
-    await page.locator('#taktspiel [data-tz="los"]').click();
-    await expect.poll(() => page.evaluate(() => decodeURI(mu.src)), { timeout: 15000 }).toContain(t.klang);
+    await page.locator('#taktspiel #taktoeffne').click();
+    await page.locator('.ov2.notenspiel [data-a="los"]').click();
+    await page.waitForFunction(() => window.__takt.phase === 'einzaehlen', null, { timeout: 15000 });
+    expect(decodeURI(await page.evaluate(() => window.__takt.einstellungen.stueck.datei))).toBe(t.klang.replace('audio/stuecke/', ''));
     expect(fehler).toEqual([]);
   });
 });

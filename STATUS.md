@@ -33,7 +33,8 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 | Leiste, Bilder der Gegenstände | `ansicht/leiste.js` | 4 |
 | Tasche, Gegenstand ansehen | `ansicht/tasche.js` | 8 |
 | Rätsel: Instrumente, Takt-Rechnung, Einzeltöne | `ansicht/raetsel/instrumente.js` | 6 |
-| Rätsel: Mittippen mit Zielkreis | `ansicht/raetsel/mittippen.js` | 16 |
+| Rätsel: Notenspiel als Fenster im Spiel (ersetzt das Mittippen mit Zielkreis) | `ansicht/raetsel/mittippen.js` | 16 |
+| Notenspiel, Kern für Spiel und Werkstatt (reine Teile `Takt`; Uhr, Töne, Zeichnen, Runde `Notenspiel`) | `ansicht/notenspiel/rein.js`, `ansicht/notenspiel/kern.js` | |
 | Rätsel: ordnen, auswahl (mit Vorspiel), zuordnen, dirigent, notenblatt, stueck, loese (Verteiler) | `ansicht/raetsel/<art>.js` | 3 bis 7 |
 | Fokus, Sprechblasen, Meldungen („Notiert“) | `ansicht/meldungen.js` | 4 |
 | Notizbuch | `ansicht/notizbuch.js` | 15 |

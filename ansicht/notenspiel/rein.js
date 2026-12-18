@@ -1,0 +1,338 @@
+"use strict";
+/* Notenspiel, reiner Teil (Werkstatt und Spiel teilen ihn): Noten laufen von rechts auf einen Zielkreis zu, das Kind drückt, hält und lässt los.
+   Nur Rechenfunktionen, kein Browserzugriff (in Node getestet, tests/werkstatt-takt.test.js); Klang, Uhr und Darstellung stehen in kern.js.
+   Auf oberster Ebene steht nur der Name Takt (Objekt mit allen Funktionen, im Browser window.Takt, in Node module.exports).
+   Beim Laden: nichts; nur Deklarationen.
+   Die Notenwerte stammen aus audio/stuecke/zeiten.json (Felder stimme, zaehlzeiten, betont, takte), die Einzeltöne aus audio/spiel/index.json.
+   Alle Zeiten der Noten sind Spielzeit in Sekunden: 0 = Beginn der Runde, bereits durch das Tempo gestreckt (Medienzeit / rate).
+   Es wird kein HTML aus Daten gebaut: Knoten entstehen mit createElement, gemalt wird auf eine Zeichenfläche. */
+(function(wurzel){
+
+/* ---------- rein ---------- */
+const STANDARD={weitStart:2,startFaktor:1.5,fenster:.30,schwelle:100,schritt:.1,takte:8,faktorMax:2,kurz:.25,treffer:50};
+const TEMPI={schnecke:{name:'Schnecke',rate:.6,tempo:'Schneckentempo'},spaziergang:{name:'Spaziergang',rate:.8,tempo:'Spaziergang-Tempo'},marsch:{name:'Marsch',rate:1,tempo:'Marschtempo'}};
+const TEMPO_FOLGE=['schnecke','spaziergang','marsch'];
+const INSTRUMENTE={
+  floete:{name:'Flöte',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten'},
+  triangel:{name:'Triangel',knoepfe:['schlagen'],hilfe:'Nur die betonten Zählzeiten, kurze Schläge'},
+  tamburin:{name:'Tamburin',knoepfe:['rasseln','schlagen'],hilfe:'Rasseln auf die leichten, schlagen auf die betonten Zählzeiten'},
+  /* Im Spiel zusätzlich (ein Knopf, die betonten Zählzeiten wie bei der Triangel). wie: nach welchem Instrument sich Noten und Eingabe richten;
+     toene: aus welchem Instrument des Tonindex und welchen Einzeltönen es klingt (Ersatz, solange es keine eigenen Aufnahmen gibt, siehe docs/arbeit/ansicht.md). */
+  kleinetrommel:{name:'Kleine Trommel',knoepfe:['schlagen'],hilfe:'Nur die betonten Zählzeiten, kurze Schläge',wie:'triangel',toene:{ins:'tamburin',offen:'schlag',gedaempft:'schlag'}},
+  drehorgel:{name:'Drehorgel',knoepfe:['drehen'],hilfe:'Nur die betonten Zählzeiten, die Kurbel drehen',wie:'triangel',toene:{ins:'tamburin',offen:'schlag',gedaempft:'schuettler'}},
+  becken:{name:'Becken',knoepfe:['schlagen'],hilfe:'Nur die betonten Zählzeiten, kurze Schläge',wie:'triangel',toene:{ins:'triangel',offen:'offen',gedaempft:'offen'}}};
+/* nach welchem Grundinstrument (floete, triangel, tamburin) sich ein Instrument richtet */
+const grundInstrument=inst=>(INSTRUMENTE[inst]&&INSTRUMENTE[inst].wie)||inst;
+/* katalog: Schlüssel in KATALOG.melodien (raeume.js); kreuze: Zahl der Kreuze der Tonart am Schlüssel (D-Dur: 2) */
+const STUECKE={
+  'marsch-klavier':{name:'Marsch, Klavier',datei:'marsch/marsch-klavier-1-16.mp3',katalog:'marsch',kreuze:2},
+  'marsch-orchester':{name:'Marsch, Orchester',datei:'marsch/marsch-orchester-1-16.mp3',katalog:'marsch',kreuze:2},
+  'walzer-klavier':{name:'Walzer, Klavier',datei:'walzer/walzer-klavier-34-60.mp3',katalog:'walzer',kreuze:2},
+  'walzer-orchester':{name:'Walzer, Orchester',datei:'walzer/walzer-orchester-34-60.mp3',katalog:'walzer',kreuze:2}};
+const SPEICHER='nuss-werkstatt-takt';
+
+const runden=x=>Math.round(x*1000)/1000;
+const taktBeginn=(e,t)=>{const z=(e.takte||[]).find(x=>x[0]===t);return z?z[1]:null};
+/* die Runde beginnt im ersten Takt, in dem die Melodiestimme einsetzt (beim Marsch Takt 1, beim Walzer Takt 38) */
+function ersterTakt(e){const s=e.stimme||[];return s.length?Math.min(...s.map(n=>n.takt)):e.erster_takt}
+
+/* ---------- Notenschrift (rein) ---------- */
+const TONSTUFE={c:0,d:1,e:2,f:3,g:4,a:5,b:6};
+const E4=4*7+TONSTUFE.e;
+const KREUZ_REIHE=['f','c','g','d','a','e','b'],KREUZ_STUFE={f:8,c:5,g:9,d:6,a:3,e:7,b:4};
+/* Ton wie im Katalog („f#5“, „bb4“) -> Stufe auf dem Fünfliniensystem: e4 (untere Linie) = 0, jede Linie und jeder Zwischenraum zählt eins */
+function tonStufe(ton){
+  const m=typeof ton==='string'?ton.match(/^([a-g])([#b]?)(\d)$/):null;
+  if(!m)throw new Error('Ungültiger Ton: '+ton);
+  return{stufe:+m[3]*7+TONSTUFE[m[1]]-E4,buchstabe:m[1],zeichen:m[2]}}
+/* welches Zeichen steht vor der Note: '#', 'b', 'auf' (Auflösung gegen die Tonart) oder '' (die Tonart gilt) */
+function vorzeichenFuer(ton,kreuze){
+  const t=tonStufe(ton),kr=KREUZ_REIHE.slice(0,kreuze||0);
+  if(t.zeichen==='#')return kr.includes(t.buchstabe)?'':'#';
+  if(t.zeichen==='b')return'b';
+  return kr.includes(t.buchstabe)?'auf':''}
+/* Notenwert in Achteln -> Zeichen */
+const NOTENFORM={1:{kopf:'voll',stiel:true,fahne:1,punkt:false},2:{kopf:'voll',stiel:true,fahne:0,punkt:false},3:{kopf:'voll',stiel:true,fahne:0,punkt:true},
+  4:{kopf:'offen',stiel:true,fahne:0,punkt:false},6:{kopf:'offen',stiel:true,fahne:0,punkt:true},8:{kopf:'ganz',stiel:false,fahne:0,punkt:false},12:{kopf:'ganz',stiel:false,fahne:0,punkt:true}};
+function notenForm(achtel){const f=NOTENFORM[achtel];if(!f)throw new Error('Ungültiger Notenwert: '+achtel);return f}
+/* Lücke in Achteln -> Pausen (größte zuerst: 8 ganze, 4 halbe, 2 Viertel, 1 Achtel) */
+function pausenZerlegen(achtel){const l=[];for(const w of[8,4,2,1])while(achtel>=w){l.push(w);achtel-=w}return l}
+const taktAchtel=takt=>{const m=String(takt).match(/^(\d+)\/(\d+)$/);if(!m)throw new Error('Ungültiger Takt: '+takt);return{zaehler:+m[1],nenner:+m[2],achtel:+m[1]*8/+m[2]}};
+
+/* Noten einer Runde. e = Eintrag aus zeiten.json; o = {instrument,takte,rate,katalog}. katalog = {takt,noten:[[Ton,Achtel]]} aus KATALOG.melodien.
+   Flöte: die Katalognoten, verbunden mit ihrem Einsatz t aus e.melodie (Notenwert und Notenbild aus dem Katalog, nicht aus der klingenden Länge d).
+   Triangel und Tamburin: die Zählzeiten (e.zaehlzeiten, e.betont). Die Runde beginnt am Anfang des Takts, in dem die erste Katalognote steht.
+   Alle Zeiten in Spielzeit: (Medienzeit − Beginn dieses Takts) / rate. Die Flöte spielt höchstens so viele Takte, wie der Katalog Noten hat.
+   Rückgabe {noten,pausen,ticks,vorTicks,taktlinien,vor,ende,von,takt0,takt1,rate,zaehler,dtMin}:
+   noten: {t,d,kurz,knopf,takt,zz,i?,ton?,midi?,achtel?,stufe?,vz?}; d ist der Notenwert in Sekunden (bei Schlag 0), kurz: Achtel und kürzer sowie Schläge.
+   vorTicks: zwei Takte Vorlauf (t negativ) {t,zahl,stark,los}; ticks: die Zählzeiten der Runde {t,zahl,stark}; taktlinien: Zeiten der Taktstriche (auch im Vorlauf). */
+function rundenNoten(e,o){
+  const rate=o.rate>0?o.rate:1,inst=o.instrument||'floete',anz=Math.max(1,o.takte|0||STANDARD.takte);
+  const mel=e.melodie||[],kat=o.katalog;
+  if(!kat||!mel.length)throw new Error('Katalog oder Einsätze fehlen');
+  const{zaehler,achtel:barE}=taktAchtel(kat.takt);
+  const takt0=mel[0].takt,e0=Math.round(mel[0].zz*2);
+  const von=taktBeginn(e,takt0)??0,barMedia=(taktBeginn(e,takt0+1)??von+1)-von,achtelMedia=barMedia/barE;
+  const zeit=s=>runden(Math.max(0,s-von)/rate);
+  const betont=e.betont||{};
+  const n=Math.min(mel.length,kat.noten.length);
+  /* Lage jeder Katalognote in Achteln ab Taktanfang */
+  const lage=[];let pos=e0;for(let i=0;i<n;i++){lage.push(pos);pos+=kat.noten[i][1]}
+  const deckung=Math.ceil(pos/barE);
+  const takt1=Math.min(takt0+(inst==='floete'?Math.min(anz,deckung):anz)-1,e.letzter_takt);
+  const bis=taktBeginn(e,takt1+1)??e.dauer;
+  const innen=t=>t>=takt0&&t<=takt1;
+  let noten=[],pausen=[];
+  if(inst==='floete'){
+    for(let i=0;i<n;i++){
+      const a=kat.noten[i][1],m=mel[i],b=Math.floor(lage[i]/barE);
+      if(b>takt1-takt0)break;
+      const ts=tonStufe(kat.noten[i][0]);
+      noten.push({i,t:zeit(m.t),d:runden(a*achtelMedia/rate),kurz:a<=1,knopf:0,takt:takt0+b,zz:m.zz,midi:m.midi,ton:kat.noten[i][0],achtel:a,stufe:ts.stufe,vz:vorzeichenFuer(kat.noten[i][0],o.kreuze),pos:lage[i]})}
+    let ende=0;
+    const luecke=(von0,bis0)=>{let p=von0;for(const w of pausenZerlegen(bis0-von0)){pausen.push({t:runden(p*achtelMedia/rate),achtel:w});p+=w}};
+    noten.forEach((nt,k)=>{if(nt.pos>ende)luecke(ende,nt.pos);ende=nt.pos+nt.achtel});
+    if(noten.length&&noten[0].pos>0&&!pausen.length)luecke(0,noten[0].pos)}
+  else{
+    for(const z of e.zaehlzeiten||[]){
+      if(!innen(z[0]))continue;
+      const art=betont[String(z[1])];
+      if(grundInstrument(inst)==='triangel'){if(art)noten.push({t:zeit(z[2]),d:0,kurz:true,knopf:0,takt:z[0],zz:z[1],ton:art==='stark'?'offen':'gedaempft',stark:art==='stark'})}
+      else noten.push({t:zeit(z[2]),d:0,kurz:true,knopf:art?1:0,takt:z[0],zz:z[1],ton:art?'schlag':'schuettler',stark:!!art})}}
+  noten.sort((a,b)=>a.t-b.t);
+  const ticks=(e.zaehlzeiten||[]).filter(z=>innen(z[0])).map(z=>({t:zeit(z[2]),stark:!!betont[String(z[1])],zahl:z[1]}));
+  const vor=runden(barMedia/rate);
+  const vorTicks=[];
+  for(const bar of[-2,-1])for(let k=0;k<zaehler;k++)vorTicks.push({t:runden(bar*vor+k*vor/zaehler),zahl:k+1,stark:k===0,los:bar===-1&&k===zaehler-1});
+  const taktlinien=[-2*vor,-vor];
+  for(let t=takt0;t<=takt1+1;t++){const b=taktBeginn(e,t);if(b!=null)taktlinien.push(zeit(b))}
+  let dtMin=Infinity;for(let k=1;k<noten.length;k++)dtMin=Math.min(dtMin,noten[k].t-noten[k-1].t);
+  if(!Number.isFinite(dtMin)||dtMin<=0)dtMin=vor/zaehler;
+  return{takt:kat.takt,kreuze:o.kreuze||0,noten,pausen,ticks,vorTicks,taktlinien,vor,ende:runden(Math.max(0,bis-von)/rate),von,takt0,takt1,rate,zaehler,dtMin}}
+
+/* Tempo strecken: Zeiten und Dauern durch den Faktor teilen (0,6 = langsamer). Gibt neue Noten zurück. */
+function strecken(noten,rate){return noten.map(n=>Object.assign({},n,{t:runden(n.t/rate),d:runden(n.d/rate)}))}
+
+const einsatzPunkte=(abstand,fenster)=>Math.max(0,100*(1-Math.abs(abstand)/fenster));
+const HALTEN_ANTEIL=.6; // ab 60 Prozent des Notenwerts gilt das Halten als voll erfüllt (die Stücke sind abgesetzt gespielt)
+/* Halten: Anteil des Notenwerts, der gehalten wurde, geteilt durch 0,6, höchstens 100 */
+function haltenPunkte(n,druck,los,fenster){
+  const a=Math.max(druck,n.t),b=Math.min(los,n.t+n.d);
+  return 100*Math.min(1,Math.max(0,b-a)/(HALTEN_ANTEIL*n.d))}
+/* Längenbalken unter den Noten, reine Geometrie in Sekunden: {i,t,laenge,spur,knopf,kurz}. Länge = HALTEN_ANTEIL mal Notenwert (wer bis zum Ende hält, bekommt die vollen Haltepunkte);
+   kurze Noten und Schläge: feste Länge BALKEN_MIN; vor dem nächsten Balken derselben Spur bleibt BALKEN_LUECKE frei. Spur = Knopf, wenn es zwei Knöpfe gibt, sonst 0. */
+const BALKEN_MIN=.14,BALKEN_LUECKE=.07,BALKEN_FARBEN=['#2a6fdb','#d9731a'];
+function laengenBalken(noten,opt){
+  const zwei=((opt&&opt.knoepfe)||1)>1,B=noten.map((n,i)=>({i,t:n.t,laenge:n.kurz?BALKEN_MIN:HALTEN_ANTEIL*n.d,spur:zwei?n.knopf:0,knopf:n.knopf,kurz:!!n.kurz}));
+  const letzt=[];for(let k=B.length-1;k>=0;k--){const b=B[k],nach=letzt[b.spur];if(nach!==undefined)b.laenge=Math.max(0,Math.min(b.laenge,nach-b.t-BALKEN_LUECKE));letzt[b.spur]=b.t}
+  return B}
+/* Längenbalken in der Notenzeile: Deckkraft steigt beim Halten gleichmäßig von BALKEN_ANFANG auf 1 (erreicht, wenn voll Sekunden gehalten sind). */
+const BALKEN_ANFANG=.3;
+const balkenDeckkraft=(gehalten,voll)=>voll>0?BALKEN_ANFANG+(1-BALKEN_ANFANG)*Math.min(1,Math.max(0,gehalten/voll)):1;
+/* Restlänge (Sekunden) des Balkens einer stehenden Note zur Zeit t: das rechte Ende läuft im Tempo der Musik auf den Kreis zu */
+const balkenRest=(laenge,t0,t)=>Math.max(0,laenge-Math.max(0,t-t0));
+/* Lage eines Knopfs in der Zeile: dy in Zeilenabständen A zur Mittellinie (zwei Knöpfe wie Schlagzeugnoten: erster Knopf oben, zweiter unten), r = Kreisradius in A */
+const knopfLage=(knoepfe,knopf)=>knoepfe>1?{dy:knopf?1.25:-1.25,r:1.1}:{dy:0,r:1.55};
+/* Abgang einer losgelassenen Note nach ihren Punkten: kräftig (ab 90) oder klein (ab 50) wegspritzen, sonst herunterfallen */
+const abgangArt=p=>p>=90?{art:'spritzen',staerke:'kraeftig'}:p>=50?{art:'spritzen',staerke:'klein'}:{art:'fallen',staerke:null};
+/* Wertung einer Note, 0 bis 100: Einsatz 70 Prozent, Halten 30 Prozent; kurze Noten (n.kurz, sonst unter o.kurz Sekunden) zählen nur den Einsatz; nicht gedrückt = 0.
+   fenster: Fenster dieser Note (die ersten Noten haben ein größeres) */
+function wertungNote(n,druck,los,opt,fenster){
+  const o=Object.assign({},STANDARD,opt),f=fenster||o.fenster;
+  if(druck==null)return 0;
+  const e=einsatzPunkte(druck-n.t,f),kurz=n.kurz!==undefined?n.kurz:n.d<o.kurz;
+  if(kurz)return Math.round(e);
+  return Math.round(.7*e+.3*haltenPunkte(n,druck,los==null?Infinity:los,f))}
+/* Kombo: Zustand {serie,beste}. Ab o.treffer Punkten wächst die Serie; der Faktor steigt je Note der Serie um o.schritt bis o.faktorMax */
+function komboSchritt(k,punkte,opt){
+  const o=Object.assign({},STANDARD,opt),ok=punkte>=o.treffer;
+  const faktor=ok?Math.round(Math.min(o.faktorMax,1+o.schritt*k.serie)*1000)/1000:1;
+  const serie=ok?k.serie+1:0;
+  return{serie,beste:Math.max(k.beste||0,serie),faktor,gewertet:punkte*faktor}}
+const durchschnitt=l=>l.length?l.reduce((a,b)=>a+b,0)/l.length:0;
+const geschafft=(d,schwelle)=>d>=(schwelle===undefined?STANDARD.schwelle:schwelle);
+const wortFuer=p=>p>=90?'Genau!':p>=70?'Gut!':p>=50?'Weiter so!':p>=25?'Fast!':'';
+function ergebnisSatz(getroffen,gesamt,serie){return`Du hast ${getroffen} von ${gesamt} Noten getroffen, längste Serie ${serie}.`}
+const bestKey=(instrument,tempo)=>instrument+'|'+tempo;
+/* Bestwert fortschreiben; gibt {best,neu} zurück (neu: besser als der alte Wert) */
+function bestAktualisieren(speicher,key,wert){const alt=speicher[key],neu=!(alt>=wert);if(neu)speicher[key]=wert;return{best:speicher[key],neu:neu&&alt!==undefined}}
+/* Die Herausforderung nach „geschafft“: erst langsameres Tempo -> schnelleres, dann Mitspielen -> Selbst spielen */
+function herausforderung(stufe,tempo){
+  const i=TEMPO_FOLGE.indexOf(tempo);
+  if(i>=0&&i<TEMPO_FOLGE.length-1)return`Schaffst du es auch im ${TEMPI[TEMPO_FOLGE[i+1]].tempo}?`;
+  if(stufe==='mitspielen')return'Schaffst du es auch, wenn du jetzt selbst spielst?';
+  return'Du hast alles geschafft. Probiere ein anderes Instrument!'}
+/* Einzelton für eine Tonhöhe: erst in den Tonumfang des Instruments schieben (Oktaven), dann den nächsten vorhandenen nehmen.
+   toene: Objekt {name:{midi,datei,…}} aus audio/spiel/index.json. */
+function tonWaehlen(toene,midi){
+  const l=Object.values(toene||{}).filter(t=>Number.isFinite(t.midi));if(!l.length)return null;
+  const lo=Math.min(...l.map(t=>t.midi)),hi=Math.max(...l.map(t=>t.midi));
+  let m=midi;while(m<lo)m+=12;while(m>hi)m-=12;
+  return l.reduce((b,t)=>Math.abs(t.midi-m)<Math.abs(b.midi-m)?t:b)}
+
+/* Zuordnung eines Drucks: die offene Note derselben Taste, deren Einsatz am nächsten liegt, im Fenster. -1: keine */
+function zuordnen(noten,zustand,knopf,t,fenster){
+  let best=-1,bd=Infinity;
+  for(let i=0;i<noten.length;i++){
+    if(zustand[i].fertig||zustand[i].druck!=null||noten[i].knopf!==knopf)continue;
+    const d=Math.abs(noten[i].t-t),f=typeof fenster==='function'?fenster(i):fenster;if(d<=f&&d<bd){bd=d;best=i}}
+  return best}
+
+/* Eine Runde mit Wertung. druck(knopf,t,id) beim Drücken, los(id,t) beim Loslassen, zeit(t) lässt verpasste und zu lang gehaltene Noten fertig werden.
+   Jeder Aufruf gibt die dabei fertig gewordenen Noten als Ereignisse {i,punkte,faktor,gewertet,serie,verpasst} zurück. */
+function neueRunde(noten,opt){
+  const o=Object.assign({},STANDARD,opt||{});
+  const fen=i=>i<o.weitStart?o.fenster*o.startFaktor:o.fenster;
+  const z=noten.map(()=>({druck:null,los:null,fertig:false,punkte:0,gewertet:0,faktor:1}));
+  const offen=new Map();let k={serie:0,beste:0},summe=0,getroffen=0,fertige=0;
+  function fertig(i,los){
+    const n=noten[i],s=z[i];s.fertig=true;s.los=los;
+    s.punkte=wertungNote(n,s.druck,los,o,fen(i));
+    const r=komboSchritt(k,s.punkte,o);k={serie:r.serie,beste:r.beste};
+    s.faktor=r.faktor;s.gewertet=r.gewertet;summe+=r.gewertet;if(s.punkte>=o.treffer)getroffen++;fertige++;
+    return{i,punkte:s.punkte,faktor:r.faktor,gewertet:r.gewertet,serie:k.serie,verpasst:s.druck==null}}
+  const R={
+    noten,zustand:z,optionen:o,
+    /* Das Notenfeld ist um einen weiteren Durchgang gewachsen (selbst spielen im Kreis, durchgangAnhaengen): Zustände ergänzen; Serie und Kombo laufen weiter */
+    anhaengen(){while(z.length<noten.length)z.push({druck:null,los:null,fertig:false,punkte:0,gewertet:0,faktor:1})},
+    druck(knopf,t,id){
+      const i=zuordnen(noten,z,knopf,t,fen);if(i<0)return{i:-1};
+      z[i].druck=t;
+      if(noten[i].d<o.kurz)return{i,ereignis:fertig(i,t)};
+      offen.set(id,i);return{i,halten:true}},
+    los(id,t){
+      if(!offen.has(id))return null;const i=offen.get(id);offen.delete(id);
+      return{i,ereignis:fertig(i,t)}},
+    zeit(t){
+      const aus=[];
+      for(let i=0;i<noten.length;i++){
+        const s=z[i];if(s.fertig)continue;
+        if(s.druck==null){if(t>noten[i].t+fen(i))aus.push(fertig(i,null))}
+        else if(t>noten[i].t+noten[i].d+fen(i)){for(const[id,j]of offen)if(j===i)offen.delete(id);aus.push(fertig(i,Number.isFinite(t)?t:null))}}
+      return aus},
+    ergebnis(){
+      const d=noten.length?summe/noten.length:0;
+      return{getroffen,gesamt:noten.length,serie:k.beste,aktuelleSerie:k.serie,summe,durchschnitt:d,wert:Math.round(d),geschafft:geschafft(d,o.schwelle),fertig:fertige===noten.length}}};
+  return R}
+/* Eine ganze Runde aus einer Liste von Eingaben auswerten: [{knopf,druck,los}] (los fehlt oder null: nicht losgelassen) */
+function rundeAuswerten(noten,eingaben,opt){
+  const R=neueRunde(noten,opt),ereig=[];
+  eingaben.forEach((e,idx)=>{ereig.push({t:e.druck,art:0,e,idx});if(e.los!=null)ereig.push({t:e.los,art:1,e,idx})});
+  ereig.sort((a,b)=>a.t-b.t||a.art-b.art);
+  for(const x of ereig){R.zeit(x.t);if(x.art===0)R.druck(x.e.knopf,x.e.druck,x.idx);else R.los(x.idx,x.e.los)}
+  R.zeit(Infinity);return R.ergebnis()}
+
+/* ---------- Uhr (rein) ---------- */
+/* Spielzeit 0 = Beginn der Runde = Zeitpunkt „start“ auf der Uhr des AudioContext (currentTime). */
+const kontextSpiel=(ctxZeit,start)=>ctxZeit-start;
+const spielKontext=(spiel,start)=>start+spiel;
+const VERSATZ_MAX=250; // Millisekunden, Grenze des Ausgleichs in beide Richtungen
+/* Welche Quelle liefert die Spielzeit? 'kontext': Uhr des AudioContext (Aufnahme als Puffer, falls es eine gibt, nur im Originaltempo, denn ein Puffer senkt beim Verlangsamen die Tonhöhe);
+   'element': Audio-Element als Rückfall (langsame Tempi mit Aufnahme, Ladefehler, Kontext nicht aktiv); 'uhr': nur performance.now (ohne AudioContext, ohne Aufnahme).
+   o = {kontextLaeuft, aufnahme (Begleitung durch die Aufnahme), rate, puffer (Aufnahme als Puffer vorhanden)} */
+function zeitgeberArt(o){
+  if(o.aufnahme)return o.kontextLaeuft&&o.puffer&&o.rate>=1?'kontext':'element';
+  return o.kontextLaeuft?'kontext':'uhr'}
+/* Startwert des Ausgleichs aus der vom Gerät gemeldeten Verzögerung (Sekunden) in ganzen Millisekunden */
+function latenzStart(ausgabe,basis){
+  const s=Number.isFinite(ausgabe)&&ausgabe>0?ausgabe:Number.isFinite(basis)&&basis>0?basis:0;
+  return Math.min(VERSATZ_MAX,Math.max(0,Math.round(s*1000)))}
+
+/* ---------- selbst spielen im Kreis (rein) ---------- */
+/* Ton wie im Katalog („f#5“, „bb4“) -> Halbtonzahl (MIDI) */
+function tonMidi(ton){
+  const m=typeof ton==='string'?ton.match(/^([a-g])([#b]?)(\d)$/):null;
+  if(!m)throw new Error('Ungültiger Ton: '+ton);
+  return 12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)}
+/* Grundtempo des Stücks, abgelesen aus den Zeitmarken der Aufnahme: ein Takt in Sekunden */
+function grundTakt(e){const t=e.takte||[];if(t.length<2)throw new Error('Zeitmarken der Takte fehlen');return runden(t[1][1]-t[0][1])}
+/* Ein Eintrag wie in zeiten.json, aber ohne Aufnahme: Zeiten nur aus dem Katalog (Takt, Achtelwerte) und dem Grundtempo.
+   Betonung und Taktnummer kommen aus dem Eintrag e. Der Eintrag deckt genau die Takte, die der Katalog füllt. */
+function eAusKatalog(e,kat){
+  const{zaehler,achtel:barE}=taktAchtel(kat.takt),bar=grundTakt(e),ach=bar/barE;
+  const m0=(e.melodie||[])[0],takt0=m0?m0.takt:ersterTakt(e),e0=m0?Math.round(m0.zz*2):0;
+  let pos=e0;const mel=kat.noten.map(([ton,a],i)=>{const n={i,t:runden(pos*ach),d:runden(a*ach*.9),midi:tonMidi(ton),takt:takt0+Math.floor(pos/barE),zz:(pos%barE)/2};pos+=a;return n});
+  const nT=Math.ceil(pos/barE),zz=[];
+  for(let k=0;k<nT;k++)for(let z=0;z<zaehler;z++)zz.push([takt0+k,z+1,runden(k*bar+z*bar/zaehler)]);
+  return{takt:kat.takt,erster_takt:takt0,letzter_takt:takt0+nT-1,dauer:runden(nT*bar),takte:Array.from({length:nT+1},(_,k)=>[takt0+k,runden(k*bar)]),zaehlzeiten:zz,betont:e.betont||{},melodie:mel,stimme:mel,tempo:e.tempo}}
+/* Gesamte Runde aus dem ersten Durchgang P: Kopie, in die weitere Durchgänge angehängt werden. Jede Note trägt ihren Durchgang dg. */
+function gesamtRunde(P){
+  const G=Object.assign({},P,{noten:P.noten.map(n=>Object.assign({},n,{dg:0})),pausen:P.pausen.slice(),ticks:P.ticks.slice(),taktlinien:P.taktlinien.slice()});
+  G.durchgaenge=[{dg:0,start:0,ende:P.ende,rate:P.rate,von:0,bis:P.noten.length}];return G}
+/* Durchgang P (mit eigener Zeit ab 0) ohne Lücke hinten anhängen. Gibt die neuen Noten zurück (dieselben Objekte wie in G.noten). */
+function durchgangAnhaengen(G,P){
+  const off=G.ende,dg=G.durchgaenge.length,von=G.noten.length;
+  const neu=P.noten.map((n,k)=>Object.assign({},n,{t:runden(n.t+off),dg,i:von+k}));
+  G.noten.push(...neu);
+  for(const p of P.pausen)G.pausen.push(Object.assign({},p,{t:runden(p.t+off)}));
+  for(const k of P.ticks)G.ticks.push(Object.assign({},k,{t:runden(k.t+off)}));
+  for(const t of P.taktlinien){const u=runden(t+off);if(t>=0&&!G.taktlinien.some(x=>Math.abs(x-u)<1e-6))G.taktlinien.push(u)}
+  G.ende=runden(off+P.ende);G.rate=P.rate;
+  G.dtMin=Math.min(G.dtMin,P.dtMin);
+  G.durchgaenge.push({dg,start:off,ende:G.ende,rate:P.rate,von,bis:G.noten.length});
+  return neu}
+/* Wertung eines Durchgangs: Punkte sind der Durchschnitt der gewerteten Noten dieses Durchgangs (wie ergebnis() der ganzen Runde) */
+function wertungDurchgang(noten,z,dg,opt){
+  const o=Object.assign({},STANDARD,opt||{});let summe=0,gesamt=0,getroffen=0,fertig=0,serie=0,beste=0;
+  noten.forEach((n,i)=>{
+    if((n.dg||0)!==dg)return;gesamt++;const s=z[i];if(!s.fertig)return;
+    fertig++;summe+=s.gewertet;if(s.punkte>=o.treffer){getroffen++;serie++;beste=Math.max(beste,serie)}else serie=0});
+  const d=gesamt?summe/gesamt:0;
+  return{gesamt,fertig,getroffen,serie:beste,summe,durchschnitt:d,wert:Math.round(d),mittelFertig:fertig?summe/fertig:0,geschafft:geschafft(d,o.schwelle),alle:fertig===gesamt}}
+/* Feinere Tempostufen für selbst spielen: nichts wird gestreckt, jedes Tempo klingt sauber */
+const SELBST_RATEN=[.6,.7,.8,.9,1,1.1,1.2,1.3];
+const stufeSchneller=rate=>{const r=SELBST_RATEN.find(x=>x>rate+1e-9);return r===undefined?rate:r};
+const tempoName=rate=>TEMPO_FOLGE.find(k=>Math.abs(TEMPI[k].rate-rate)<1e-9)||'t'+Math.round(rate*100);
+/* Ein Durchgang war gut genug für die nächste Stufe: genug Noten sind beurteilt, ihr Durchschnitt erreicht die Aufstiegsschwelle; o.halten schaltet es ab */
+function schnellerWerden(w,opt){
+  const o=Object.assign({},STANDARD,opt||{});
+  return !o.halten&&w.gesamt>0&&w.fertig>=Math.ceil(w.gesamt/2)&&w.mittelFertig>=o.schwelle}
+/* Zeit (ab Beginn des Durchgangs), zu der über das Tempo des nächsten entschieden wird: nicht vor 60 Prozent, und bevor dessen Noten ins Bild laufen (sicht = Sekunden, die man vorausschaut) */
+const entscheidungsZeit=(dauer,sicht)=>Math.max(dauer-sicht,.6*dauer);
+/* Zahl der Eingaben je beendetem Durchgang; endet der letzte ohne Eingabe, hört das Spiel von selbst auf */
+const leerlauf=eingaben=>eingaben.length>0&&eingaben[eingaben.length-1]===0;
+
+/* ---------- Einmessen durch Mitzählen (rein) ---------- */
+const AUSREISSER=120,STREUUNG_MAX=60,TIPPER_MIN=3; // Millisekunden und Zahl
+const begrenzen=ms=>Math.min(VERSATZ_MAX,Math.max(-VERSATZ_MAX,Math.round(ms)));
+const median=l=>{const s=l.slice().sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+/* Versatz des Geräts (Verzögerung von Ton, Anzeige und Reaktion) aus den Tippern des Kindes zu den Zählzeiten (alles in Sekunden, Spielzeit):
+   Jede Zählzeit nimmt den nächsten freien Tipper in ihrem Fenster (halber Abstand der Zählzeiten, höchstens 0,35 s). Versatz = Median der Abweichungen in Millisekunden;
+   Abweichungen mehr als 120 ms vom Median zählen nicht; es müssen mindestens drei übrig sein, und ihre mittlere Abweichung vom Median darf höchstens 60 ms sein.
+   Rückgabe {versatz (ms, auf ±250 begrenzt, oder null), grund, n}. */
+function versatzAusTippern(tipper,soll){
+  const abst=soll.length>1?median(soll.slice(1).map((t,i)=>t-soll[i])):1,fenster=Math.min(.35,abst/2),frei=tipper.slice(),d=[];
+  for(const z of soll){let b=-1,bd=Infinity;frei.forEach((t,i)=>{const x=Math.abs(t-z);if(x<=fenster&&x<bd){bd=x;b=i}});if(b>=0){d.push((frei[b]-z)*1000);frei.splice(b,1)}}
+  if(d.length<TIPPER_MIN)return{versatz:null,grund:'zu wenige',n:d.length};
+  let m=median(d);const gut=d.filter(x=>Math.abs(x-m)<=AUSREISSER);
+  if(gut.length<TIPPER_MIN)return{versatz:null,grund:'zu wenige',n:gut.length};
+  m=median(gut);
+  if(durchschnitt(gut.map(x=>Math.abs(x-m)))>STREUUNG_MAX)return{versatz:null,grund:'ungleichmäßig',n:gut.length};
+  return{versatz:begrenzen(m),grund:'',n:gut.length}}
+/* Gleitend nachführen: neuer Wert zu einem Drittel, alter zu zwei Dritteln (der erste Wert gilt ganz); ohne neue Messung bleibt der alte */
+function versatzNachfuehren(alt,neu){
+  const hat=Number.isFinite(alt),neuOk=Number.isFinite(neu);
+  if(!neuOk)return hat?begrenzen(alt):null;
+  return hat?begrenzen(alt*2/3+neu/3):begrenzen(neu)}
+/* Fenster des Mitzählens: der zweite Vorlauftakt (Zählzeiten soll) und eine halbe Zählzeit davor und danach; was dort getippt wird, zählt nicht als Note */
+function mitzaehlFenster(R){
+  const soll=R.vorTicks.slice(-R.zaehler).map(k=>k.t),halb=R.vor/R.zaehler/2;
+  return{soll,von:soll[0]-halb,bis:soll[soll.length-1]+halb}}
+
+/* ---------- Starttempo (rein) ---------- */
+const ZIEL_EINSAETZE=1; // Einsätze je Sekunde, bei denen ein Kind in Ruhe mitkommt
+/* Einsätze (Noten) je Sekunde einer Runde bei ihrem Tempo */
+const einsaetzeJeSekunde=R=>R.ende>0?R.noten.length/R.ende:0;
+/* Tempostufe, bei der die Einsätze je Sekunde dem Ziel am nächsten kommen (dichte100: Einsätze je Sekunde im Originaltempo); bei Gleichstand das schnellere */
+function empfohlenesTempo(dichte100,ziel){
+  const z=ziel>0?ziel:ZIEL_EINSAETZE;let best=null,bd=Infinity;
+  for(const k of[...TEMPO_FOLGE].reverse()){const d=Math.abs(Math.log(Math.max(1e-6,dichte100)*TEMPI[k].rate/z));if(d<bd-1e-9){bd=d;best=k}}
+  return best}
+/* Starttempo für ein Instrument in einem Stück: nach der Notendichte der ersten acht Takte im Originaltempo */
+function startTempo(e,kat,inst,kreuze){
+  return empfohlenesTempo(einsaetzeJeSekunde(rundenNoten(e,{instrument:inst,takte:8,rate:1,katalog:kat,kreuze})))}
+
+const api={grundInstrument,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+  bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
+})(typeof window!=='undefined'?window:globalThis);

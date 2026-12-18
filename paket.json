@@ -1,5 +1,5 @@
 {
- "version": "72f1640f663d",
+ "version": "653e1e20a3ec",
  "grund": [
   "index.html",
   "welt.css",
@@ -48,6 +48,8 @@
   "ansicht/orte.js",
   "ansicht/leiste.js",
   "ansicht/tasche.js",
+  "ansicht/notenspiel/rein.js",
+  "ansicht/notenspiel/kern.js",
   "ansicht/raetsel/instrumente.js",
   "ansicht/raetsel/mittippen.js",
   "ansicht/raetsel/ordnen.js",
@@ -698,7 +700,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 43914260,
+  "grund": 43985836,
   "musik": 0
  }
 }

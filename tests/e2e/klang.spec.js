@@ -66,25 +66,6 @@ test.describe('Stopp: jedes Stück lässt sich beenden', () => {
     await expect(st).toHaveCount(0);
   });
 
-  test('Mittippen: der eigene Stopp-Knopf steht im Fenster; Esc hält zuerst den Klang an, das zweite Esc schließt das Fenster', async ({ page }) => {
-    await laut(page, 'markt', { flaggen: { 'instrument:triangel': true, 'gehoert:marsch': true, 'kennt:marsch': true } });
-    await page.locator('#nbbtn').click();
-    const t = page.locator('.ov2.notizbuch [data-tipp]').first();
-    for (let i = 0; i < 20 && !(await t.isVisible()); i++) await page.locator('.ov2.notizbuch #nbvor').click();
-    await t.click();
-    const f = page.locator('.ov2.spielen');
-    await expect(f).toBeVisible();
-    await f.locator('[data-tz="los"]').click(); // erst die Erklärung, dann „Los“ (B18): ein Takt Einzählen, dann die Musik
-    await expect.poll(() => klingt(page), { timeout: 8000 }).toBe(true);
-    await expect(f.locator('[data-tz="los"]')).toHaveClass(/stoppt/); // der Startknopf ist jetzt der Stopp-Knopf
-    await page.keyboard.press('Escape');
-    await expect.poll(() => klingt(page)).toBe(false);
-    await expect(f).toBeVisible();
-    await expect(f.locator('[data-tz="los"]')).not.toHaveClass(/stoppt/);
-    await page.keyboard.press('Escape');
-    await expect(f).toHaveCount(0);
-  });
-
   test('Nachspielen: „Anhören“ (Einzeltöne) wird zum Stopp; danach kommen keine Töne mehr', async ({ page }) => {
     await laut(page, 'markt', { flaggen: { 'instrument:floete': true, 'gehoert:marsch': true, 'kennt:marsch': true } });
     const n = await page.evaluate(() => KATALOG.melodien.marsch.noten.length);

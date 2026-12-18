@@ -43,6 +43,8 @@
  "ansicht/orte.js",
  "ansicht/leiste.js",
  "ansicht/tasche.js",
+ "ansicht/notenspiel/rein.js",
+ "ansicht/notenspiel/kern.js",
  "ansicht/raetsel/instrumente.js",
  "ansicht/raetsel/mittippen.js",
  "ansicht/raetsel/ordnen.js",

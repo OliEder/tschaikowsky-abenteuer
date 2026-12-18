@@ -1,125 +1,141 @@
 "use strict";
-/* Mittippen mit Zielkreis (B18). Aus ansicht.js unverändert hierher verschoben (Umbau Schritt 1).
-   klickSpielen, taktSpiel, spielFenster, selbstSpielenAnbieten.
-   Enthält auf oberster Ebene: tzErklaert, klickSpielen, taktSpiel, spielFenster, selbstSpielenAnbieten.
+/* Notenspiel im Spiel (B18): ersetzt das frühere Mittippen mit Zielkreis. Der Kern des Notenspiels (Uhr, Töne, Zeichnen, Runde, Eingaben) steht in
+   ansicht/notenspiel/kern.js und rein.js und wird von der Werkstattseite werkstatt/takt/ genauso benutzt; hier steht das Fenster des Spiels darum:
+   Erklärung beim ersten Mal, Einzählen und Runde (im Kern), Ergebnis mit Applaus, Einstellungen. Dazu das Fenster „Spielen“ der Melodieinstrumente
+   (spielFenster, Klavier bei Tschaikowski mit selbstSpielenAnbieten).
+   Enthält auf oberster Ebene: NS_MITSPIELEN, NS_KREUZE, nsInstrument, nsDatei, nsMitspielen, nsEinstellung, nsErklaerung, nsNaechstesTempo, nsBestSchluessel, nsErgebnis, notenspielFenster,
+   spielFenster, selbstSpielenAnbieten.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
-/* ---------- Mittippen mit Zielkreis (B18) ----------
-   Ein fester Kreis ist die Tippfläche (mindestens 64 Pixel); die Zählzeiten laufen als Punkte von rechts auf ihn zu, die Eins groß. Das Kind tippt, wenn ein Punkt
-   in der Mitte liegt (Maus, Finger, Leertaste). Eine Runde: ein ganzer Takt Klicks im Tempo des Stücks mit großen Zahlen, dann setzt die Musik ein, vier Takte
-   (bei Zweivierteln acht); danach der Fazit-Satz, eine kurze Pause und die nächste Runde, bis das Kind stoppt. Anfangs zählt nur die Eins, das Kind kann auf alle
-   Zählzeiten umschalten. Die Punkte hängen an der Zeit der Musik (mu.currentTime), solange sie klingt, sonst an einer eigenen Uhr (Einzählen, Ton aus).
-   Bei „Bewegung reduzieren“ rücken die Punkte in ganzen Zählzeiten vor. Zustand zum Prüfen in window.__takt, Klicks in window.__klicks.
-   Wo die Daten keine Zählzeiten haben, wird das Mittippen nicht angeboten (taktPlan liefert null). */
-let tzErklaert=false;
-function klickSpielen(betont){
-  const T=SPIEL&&SPIEL.instrumente,ton=T&&(betont?T.triangel&&T.triangel.toene.gedaempft:T.tamburin&&T.tamburin.toene.schuettler);
-  if(!ton)return;(window.__klicks=window.__klicks||[]).push(ton.datei);
-  if(P.mute)return;
-  tonPuffer(ton.datei).then(buf=>{const c=ktx();if(!buf||!c)return;const q=c.createBufferSource();q.buffer=buf;q.connect(c.destination);q.start(0,Math.max(0,(ton.vorlauf_ms||0)/1000));TOENE_AN.add(q);q.onended=()=>TOENE_AN.delete(q)})}
-function taktSpiel(host,o){
-  host.classList.add('tz');
-  const g=gen,S={phase:'bereit',runde:0,modus:'eins',klicks:0,tipps:0,genau:0,fast:0,verpasst:0,ziele:0,rGenau:0,rFast:0,rZiele:0,aktiv:false,zahl:0};
-  window.__takt=S;
-  setHTML(host,`<div class="tz-erkl"><p>Tippe auf den Kreis, wenn ein Punkt genau in der Mitte ist. Der große Punkt ist die Eins. Vorher zählt es einen Takt ein.</p></div>
-<div class="tz-bahn"><span class="tz-demo" aria-hidden="true"></span><span class="tz-zahl" aria-hidden="true"></span><button type="button" class="tz-kreis" id="${o.kreisId}" aria-label="${esc(o.kreisText||'Im Takt tippen')}"><span aria-hidden="true">${o.kreisZeichen||''}</span></button></div>
-<div class="row2 tz-knoepfe"><button type="button" class="btn sm gold tz-los" data-tz="los">▶ Los</button><div class="row2 tz-modus" role="group" aria-label="Welche Zählzeiten?"><button type="button" class="btn sm gold" data-tzm="eins" aria-pressed="true">Nur die Eins</button><button type="button" class="btn sm alt" data-tzm="alle" aria-pressed="false">Alle Zählzeiten</button></div><button type="button" class="btn sm alt" data-tz="hilfe">❔ Wie geht das?</button></div>`);
-  const bahn=host.querySelector('.tz-bahn'),kreis=host.querySelector('.tz-kreis'),zahl=host.querySelector('.tz-zahl'),los=host.querySelector('[data-tz="los"]'),stand=o.stand;
-  let plan=null,punkte=[],benutzt=new Set(),zeit=[],raf=0,vStart=0,spaet=0;
-  const sag=t=>{if(stand)stand.textContent=t},phase=p=>{S.phase=p;host.dataset.phase=p};
-  host.dataset.phase='bereit';
-  const modus=m=>{S.modus=m;host.querySelectorAll('[data-tzm]').forEach(b=>{const an=b.dataset.tzm===m;b.classList.toggle('gold',an);b.classList.toggle('alt',!an);b.setAttribute('aria-pressed',String(an))});punkte.forEach(p=>p.el.classList.toggle('nebenher',m==='eins'&&p.b.gewicht!=='stark'))};
-  host.querySelectorAll('[data-tzm]').forEach(b=>b.onclick=()=>modus(b.dataset.tzm));
-  const istZiel=p=>S.modus==='alle'||p.b.gewicht==='stark';
-  /* die Zeit der Musik: die Datei, solange sie klingt, sonst die eigene Uhr (negativ während des Einzählens) */
-  const jetzt=()=>{
-    if(!P.mute&&S.phase==='spielt'&&!mu.paused&&mu.currentTime>0&&zeitenSchluessel(mu.currentSrc||mu.src)===o.schluessel)return mu.currentTime;
-    return(performance.now()-vStart)/1000-plan.z*plan.p+plan.t0};
-  const frame=()=>{
-    raf=0;if(g!==gen||!host.isConnected||!S.aktiv)return;
-    const t=jetzt(),br=bahn.clientWidth,kx=kreis.offsetLeft+kreis.offsetWidth/2,pps=Math.max(60,(br-kx-14)/2.2),stufen=ruhig();
-    punkte.forEach(p=>{
-      let dt=p.b.t-t;
-      if(stufen)dt=dt>0?Math.ceil(dt/plan.p-1e-9)*plan.p:(dt>-.25?0:-plan.p);
-      const sicht=dt>-.6&&dt<2.3,r=p.r;
-      if(sicht!==p.sicht){p.sicht=sicht;p.el.hidden=!sicht}
-      if(sicht)p.el.style.transform=`translate(${(kx+dt*pps-r).toFixed(1)}px,-50%)`;
-      if(!p.fertig&&p.b.t-t<-.25){p.fertig=true;if(istZiel(p)&&!benutzt.has(p.i)){S.verpasst++;S.ziele++;S.rZiele++;p.el.classList.add('verpasst')}}});
-    if(S.phase==='spielt'&&(t>=plan.tEnde||(!P.mute&&mu.ended&&performance.now()-spaet>600)))return rundeEnde();
-    raf=requestAnimationFrame(frame)};
-  const rundeStart=()=>{
-    S.runde++;S.rGenau=S.rFast=S.rZiele=0;benutzt=new Set();
-    punkte.forEach(p=>{p.fertig=false;p.sicht=null;p.el.className='tz-p '+p.b.gewicht+((S.modus==='eins'&&p.b.gewicht!=='stark')?' nebenher':'');p.el.hidden=true});
-    phase('einzaehlen');vStart=performance.now();S.zahl=0;sag(S.runde>1?'Noch eine Runde: zähl mit!':'Zähl mit: gleich geht es los.');
-    for(let k=0;k<plan.z;k++)zeit.push(later(()=>{S.zahl=k+1;S.klicks++;zahl.textContent=String(k+1);zahl.classList.remove('puls');void zahl.offsetWidth;zahl.classList.add('puls');klickSpielen(k===0)},k*plan.p*1000));
-    zeit.push(later(()=>{zahl.textContent='';phase('spielt');spaet=performance.now();
-      if(!P.mute){mu.onerror=null;mu.src=o.quelle;const pr=mu.play();if(pr&&pr.catch)pr.catch(()=>{})}
-      sag('Tipp auf den Kreis, wenn ein Punkt in der Mitte ist.')},Math.max(0,(plan.z*plan.p-plan.t0)*1000)));
-    if(!raf)raf=requestAnimationFrame(frame)};
-  const rundeEnde=()=>{
-    stopClip();phase('pause');
-    S.fazit=taktFazit(S.rGenau,S.rFast,S.rZiele);sag(S.fazit+' Gleich geht es weiter.');
-    zeit.push(later(()=>{if(S.aktiv&&S.phase==='pause')rundeStart()},2800))};
-  const stopp=()=>{
-    if(!S.aktiv)return;S.aktiv=false;zeit.forEach(clearTimeout);zeit=[];cancelAnimationFrame(raf);raf=0;stopClip();toeneStill();zahl.textContent='';
-    punkte.forEach(p=>{p.el.hidden=true});phase('bereit');if(stoppAn&&stoppAn.knopf===los)stoppZurueck();
-    sag(S.tipps?`${S.runde} Runde${S.runde===1?'':'n'} geübt: ${S.genau} ganz genau, ${S.fast} fast. Gut gemacht!`:'Tipp beim nächsten Mal mit!');
-    los.innerHTML='▶ Los';if(host.contains(document.activeElement))los.focus()};
+/* ---------- Notenspiel: reine Teile ---------- */
+/* Stücke, deren Zeitmarken je Note geprüft sind (Werkstatt, STUECKE): dort spielt das Kind zur Aufnahme mit („Mitspielen“), sonst „Selbst spielen“ aus den Noten des Katalogs */
+const NS_MITSPIELEN=['marsch','walzer'];
+/* Kreuze der Tonart am Schlüssel; fehlt ein Stück hier, stehen Vorzeichen an den einzelnen Noten */
+const NS_KREUZE={marsch:2,walzer:2};
+/* Instrument eines Orts oder Notizbuch-Knopfs (id im Katalog) → Instrument des Kerns; null, wenn der Kern es nicht kennt */
+function nsInstrument(id){return id&&Object.prototype.hasOwnProperty.call(Takt.INSTRUMENTE,id)?id:null}
+/* Schlüssel der Aufnahme in zeiten.json: die gewünschte (datei), sonst die Fassung Klavier, Orchester, dann jede andere mit Zeitmarken der Takte; null, wenn keine da ist (rein) */
+function nsDatei(m,zeiten,datei){
+  const hat=k=>!!(k&&zeiten&&zeiten[k]&&Array.isArray(zeiten[k].takte)&&zeiten[k].takte.length>1);
+  if(hat(datei))return datei;
+  for(const f of['klavier','orchester',...Object.keys((m&&m.klang)||{})]){const k=zeitenSchluessel(klangQuellen(m,f)[0]);if(hat(k))return k}
+  return null}
+/* Gibt es zu diesem Stück Zeitmarken je Note, mit denen man zur Aufnahme mitspielen kann? (rein) */
+const nsMitspielen=(melId,e,m)=>NS_MITSPIELEN.includes(melId)&&!!e&&Array.isArray(e.melodie)&&!!m&&e.melodie.length>=m.noten.length;
+/* Einstellungen einer Runde aus Ort bzw. Knopf (rein): mel Melodie-id, m Melodie, ins Instrument des Kerns, e Eintrag aus zeiten.json oder null, gemerkt der Speicher des Notenspiels,
+   tempo empfohlenes Tempo; Mitspielen mit Aufnahme, wo es Zeitmarken gibt, sonst Selbst spielen; Längenbalken an; die Runde so lang, dass das Stück einmal ganz erklingt */
+function nsEinstellung({mel,m,ins,datei,e,gemerkt,tempo}){
+  const g=gemerkt||{},mit=nsMitspielen(mel,e,m);
+  return{instrument:ins,stufe:mit?'mitspielen':'selbst',mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,klick:g.klick!==false,halten:false,mitzaehlen:g.mitzaehlen!==false,
+    stueck:{id:mel,datei,katalog:m,kreuze:NS_KREUZE[mel]||0},o:{fenster:.3,schwelle:100,schritt:.1,takte:99}}}
+/* Text der Bedienung vor der ersten Runde, kurz und für Kinder (Kandidaten für die Vertonung: Wunsch an kern in docs/arbeit/ansicht.md; das Tamburin erklärt Pip erst nach dem ersten Spielen) */
+function nsErklaerung(ins,stufe){
+  const zwei=Takt.INSTRUMENTE[ins]&&Takt.INSTRUMENTE[ins].knoepfe.length>1;
+  const spiel=zwei?'Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hältst du gedrückt.'
+    :ins==='drehorgel'?'Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken.'
+    :'Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken.';
+  return spiel+' Erst zählt es zwei Takte ein: Zähl mit!'+(stufe==='selbst'?' Es geht im Kreis weiter, immer ein bisschen schneller, bis du „Stopp“ drückst.':'')}
+/* das nächste schnellere Tempo oder null (rein) */
+function nsNaechstesTempo(t){const i=Takt.TEMPO_FOLGE.indexOf(t);return i>=0&&i<Takt.TEMPO_FOLGE.length-1?Takt.TEMPO_FOLGE[i+1]:null}
+/* Schlüssel des Bestwerts im Speicher des Notenspiels: je Stück, Instrument und Tempo (rein) */
+const nsBestSchluessel=(mel,ins,tempo)=>`${mel}|${ins}|${tempo}`;
+/* Überschrift, Satz und Punkte für das Ergebnis aus der Meldung des Kerns (rein); kein Ergebnis hindert am Weiterkommen */
+function nsErgebnis(e){
+  if(e.art==='kreis'){
+    const L=e.liste,gut=L.some(x=>x.geschafft),beste=L.reduce((a,x)=>Math.max(a,x.wert),0);
+    return{titel:gut?'Geschafft! Der Saal klatscht.':'Das war schon ein schöner Applaus.',satz:`${L.length} ${L.length===1?'Durchgang':'Durchgänge'}, bester: ${beste} Punkte.`,punkte:beste,geschafft:gut,serie:0}}
+  const g=e.erg;
+  return{titel:g.geschafft?'Geschafft! Der Saal klatscht.':g.getroffen===0?'Noch einmal? Der Saal wartet.':'Das war schon ein schöner Applaus.',satz:Takt.ergebnisSatz(g.getroffen,g.gesamt,g.serie),punkte:g.wert,geschafft:g.geschafft,serie:g.serie}}
+
+/* ---------- Notenspiel: das Fenster ---------- */
+/* o: mel (Melodie-id), ins (Instrument-id: Drehorgel, Triangel, Tamburin, Kleine Trommel, Becken), datei (wahlfrei: Aufnahme-Schlüssel in zeiten.json, an der Drehorgel die Fassung des Orts),
+   beiZu(gespielt) (wahlfrei): nach dem Schließen, gespielt = das Kind hat mindestens einmal gedrückt. Das Spiel setzt dafür keine Merkzeichen: Es gibt kein Scheitern, Punkte sind nur Anreiz. */
+function notenspielFenster(o){
+  const m=KATALOG.melodien[o.mel],ins=nsInstrument(o.ins);if(!m||!ins)return;
+  const iname=Takt.INSTRUMENTE[ins].name;
+  stopVoice();stopClip();stoppZurueck();
+  let kern=null,gespielt=false,tot=false,einst=null,tempoWahl=null;
+  /* aufräumen auch dann, wenn die Szene wechselt (das Fenster schließt dann ohne beiZu): ein Wächter sieht, dass es aus dem Dokument ist */
+  const aufraeumen=()=>{if(tot)return;tot=true;clearInterval(wach);if(kern)kern.zerstoeren()};
+  const f=fenster('notenspiel','Notenspiel',()=>{if(kern&&kern.gedrueckt()>0)gespielt=true;aufraeumen();stopVoice();stopClip();stoppZurueck();if(o.beiZu)o.beiZu(gespielt)},{esc:()=>{if(kern&&kern.laeuft())kern.abbrechen();else f.zu()}}); // Escape: erst die Runde anhalten, dann schließen
+  const wach=setInterval(()=>{if(!f.ov.isConnected)aufraeumen()},300);
+  setHTML(f.ov,`<div class="mbox nsbox"><div class="kopf"><div class="q" id="notenspiel-titel">${ins==='floete'?'🎶':'🥁'} ${esc(m.name)} mit ${esc(iname)}</div>
+<div class="nsknoepfe"><button type="button" class="btn sm alt stempel nsrad" data-a="einst" aria-label="Einstellungen" title="Einstellungen">⚙</button><button type="button" class="btn sm alt stempel" data-a="zu">✕ Schließen</button></div></div>
+${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antippen.</p>':''}
+<div class="nsspiel"><div class="nsbahn"></div><div class="nsblatt" role="group" aria-label="Notenspiel" hidden></div></div></div>`);
+  const blatt=f.ov.querySelector('.nsblatt'),bahn=f.ov.querySelector('.nsbahn');
+  const zeigeBlatt=(html,fokus)=>{if(html==null){blatt.hidden=true;setHTML(blatt,'');return}setHTML(blatt,html);blatt.hidden=false;const b=fokus&&blatt.querySelector(fokus);if(b)b.focus()};
+  f.ov.querySelector('[data-a="zu"]').onclick=()=>f.zu();
+  const speicher=()=>kern.speicherLesen();
+  const knopf=(a,text,klasse='gold')=>`<button type="button" class="btn ${klasse} nsb" data-a="${a}">${text}</button>`;
+  const chip=(a,text,an)=>`<button type="button" class="btn sm nschip ${an?'gold':'alt'}" data-a="${a}" aria-pressed="${an}">${text}</button>`;
+  const fehlt=()=>zeigeBlatt(`<p class="nstext">Zu diesem Stück gibt es noch keine Zeitmarken.</p><div class="row2">${knopf('zu','Schließen','alt')}</div>`,'[data-a="zu"]');
+  /* Anfang: beim ersten Mal die Erklärung (Pip), danach nur „Los“ */
+  const zeigeStart=()=>{
+    const erst=!speicher().erklaert;
+    zeigeBlatt(`${erst?`<div class="nspip"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc(nsErklaerung(ins,einst.stufe))}</p></div>`:`<p class="nstext">${einst.stufe==='selbst'?'Spiel im Kreis, so lange du magst.':'Spiel zur Aufnahme mit.'} Erst zählt es zwei Takte ein.</p>`}
+<div class="row2">${knopf('los','▶ Los geht’s')}</div>`,'[data-a="los"]')};
   const start=()=>{
-    if(!plan||S.aktiv)return;tzErklaert=true;host.classList.add('erklaert');S.aktiv=true;S.runde=0;S.genau=S.fast=S.verpasst=S.ziele=S.tipps=0;
-    stoppKnopf(los,stopp,()=>S.aktiv);if(P.mute)los.innerHTML='⏹ Stopp';kreis.focus();rundeStart()};
-  los.onclick=()=>{if(S.aktiv)stopp();else start()}; // mit Ton klickt der Stopp-Hörer des Fensters zuerst (klangStopp), bei Ton aus dieser Zweig
-  host.querySelector('[data-tz="hilfe"]').onclick=()=>{stopp();host.classList.remove('erklaert');sag('');los.focus()};
-  const tippe=()=>{
-    if(g!==gen)return;
-    if(o.schlag)tonSpielen(o.schlag);
-    if(!S.aktiv||(S.phase!=='spielt'&&S.phase!=='einzaehlen')){if(!S.aktiv)sag('Drück erst auf „Los“, dann zählt es ein.');return}
-    S.tipps++;const t=jetzt(),r=tippZiel(t,plan.beats,benutzt,S.modus);
-    if(r.art==='nichts'){kreis.classList.remove('genau','fast');return}
-    benutzt.add(r.i);const p=punkte[r.i];p.fertig=true;p.el.classList.add(r.art);S.ziele++;S.rZiele++;
-    if(r.art==='genau'){S.genau++;S.rGenau++}else{S.fast++;S.rFast++}
-    kreis.classList.remove('genau','fast');void kreis.offsetWidth;kreis.classList.add(r.art);
-    sag(r.art==='genau'?'Genau!':'Fast!');
-    later(()=>kreis.classList.remove('genau','fast'),ruhig()?500:320)};
-  /* pointerdown tippt ohne Verzug; der folgende click (Maus, Finger) zählt nicht noch einmal, ein click ohne vorheriges pointerdown (Tastatur, Hilfstechnik) schon */
-  let pd=0;
-  kreis.addEventListener('pointerdown',e=>{if(e.button>0)return;pd=performance.now();tippe()});
-  kreis.addEventListener('click',()=>{if(pd&&performance.now()-pd<700){pd=0;return}tippe()});
-  /* Tastatur auf dem Kreis: Leertaste und Eingabe tippen beim Drücken (nicht erst beim Loslassen) */
-  kreis.addEventListener('keydown',e=>{if(e.key!==' '&&e.key!=='Enter')return;e.preventDefault();if(!e.repeat)tippe()});
-  kreis.addEventListener('keyup',e=>{if(e.key===' ')e.preventDefault()});
-  S.tippe=tippe;
-  Promise.all([zeitenHolen(),spielIndex()]).then(()=>{
-    if(g!==gen||!host.isConnected)return;
-    const e=ZEITEN&&o.schluessel&&ZEITEN.dateien[o.schluessel];plan=taktPlan(e,o.takt);
-    if(!plan){phase('fehlt');host.querySelector('.tz-erkl').textContent='Zu diesem Stück gibt es noch keine Zählzeiten.';return}
-    S.plan=plan;
-    const r={stark:17,mittel:13,leicht:10};
-    plan.beats.forEach((b,i)=>{const el=document.createElement('span');el.className='tz-p '+b.gewicht;el.setAttribute('aria-hidden','true');el.hidden=true;bahn.appendChild(el);punkte.push({el,b,i,r:r[b.gewicht],fertig:false,sicht:null})});
-    modus('eins');
-    if(tzErklaert){host.classList.add('erklaert');if(o.auto)start()}
-    else if(o.fokus)los.focus()});
-  S.stopp=stopp;
-  return{stopp,start,tippe,zustand:S,los:()=>los,kreis:()=>kreis,erklaert:()=>tzErklaert}}
-/* Das Fenster zum Spielen. art 'melodie' (ins: Instrument-id mit Tönen, mel: Melodie-id) oder 'takt' (ins: Schlaginstrument). nachher: nach dem Ende (Klavier: Tschaikowskis Satz). */
-function spielFenster(art,insId,melId,nachher,abbruch){
+    kern.kontext();
+    const s=speicher();if(!s.erklaert){s.erklaert=true;kern.speicherSchreiben(s)}
+    zeigeBlatt(null);
+    kern.starten(Object.assign({},einst),false);
+    const k=f.ov.querySelector('.ns-knopf');if(k)k.focus()};
+  const ergebnis=e=>{
+    if(tot)return;
+    if(e.gedrueckt>0)gespielt=true;
+    const r=nsErgebnis(e),s=kern.speicherLesen();let best=null,neu=false;
+    if(e.art==='runde'){const b=Takt.bestAktualisieren(s,nsBestSchluessel(e.stueck.id,e.instr,e.tempo),e.erg.wert);kern.speicherSchreiben(s);best=b.best;neu=b.neu}
+    else{best=e.liste.reduce((a,x)=>Math.max(a,x.best||0),0);neu=e.liste.some(x=>x.neuerBest)}
+    const schneller=e.art==='runde'&&nsNaechstesTempo(e.tempo);
+    zeigeBlatt(`<h2 class="nsueber">${esc(r.titel)}</h2><p class="nstext">${esc(r.satz)}</p><p class="nspunkte"><b>${r.punkte}</b> Punkte${r.serie>1?`, Serie ${r.serie}`:''}</p>
+${best!=null?`<p class="nstext nsbest">Bestwert: ${best}${neu?'. Neuer Bestwert!':''}</p>`:''}
+<div class="row2">${knopf('nochmal','🔁 Noch einmal')}${schneller?knopf('schneller','⏩ Schneller','alt'):''}${knopf('zu','Weiter','alt')}</div>`,'[data-a="nochmal"]');
+    blatt.querySelector('[data-a="schneller"]')&&(blatt.querySelector('[data-a="schneller"]').dataset.tempo=schneller)};
+  const einstellungen=()=>{
+    const s=speicher(),t=einst.tempo;
+    zeigeBlatt(`<h2 class="nsueber">Einstellungen</h2>
+<div class="nszeile"><span>Tempo</span><div role="group" aria-label="Tempo">${Takt.TEMPO_FOLGE.map(k=>chip('t:'+k,`${esc(Takt.TEMPI[k].name)} ${Math.round(Takt.TEMPI[k].rate*100)} %`,k===t)).join('')}</div></div>
+${einst.mitspielenMoeglich?`<div class="nszeile"><span>Spielen</span><div role="group" aria-label="Spielart">${chip('m:mitspielen','Mitspielen',einst.stufe==='mitspielen')}${chip('m:selbst','Selbst spielen',einst.stufe==='selbst')}</div></div>`:''}
+<div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${chip('mitz','Mitzählen',einst.mitzaehlen)}</div></div>
+<div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]')};
+  blatt.addEventListener('click',e=>{
+    const b=e.target.closest('[data-a]');if(!b||!kern)return;const a=b.dataset.a;
+    if(a==='zu')return f.zu();
+    if(a==='los'||a==='nochmal')return start();
+    if(a==='schneller'){einst.tempo=b.dataset.tempo;kern.tempoMerken(ins,einst.tempo);return start()}
+    if(a==='fertig')return zeigeStart();
+    if(a.startsWith('t:')){einst.tempo=a.slice(2);kern.tempoMerken(ins,einst.tempo);return einstellungen()}
+    if(a.startsWith('m:')){einst.stufe=a.slice(2);return einstellungen()}
+    if(a==='balken'||a==='mitz'){const s=speicher(),feld=a==='balken'?'balken':'mitzaehlen';einst[feld]=!einst[feld];s[feld]=einst[feld];kern.speicherSchreiben(s);return einstellungen()}});
+  f.ov.querySelector('[data-a="einst"]').onclick=()=>{if(!kern||!einst)return;if(kern.laeuft())kern.abbrechen();einstellungen()};
+  kern=Notenspiel.erzeuge({host:bahn,wegSpiel:'audio/spiel/',wegStueck:'audio/stuecke/',instrument:ins,kontext:ktx,stumm:()=>!!P.mute,ruhig,escape:false,
+    bestKey:(i,t,st)=>nsBestSchluessel(st.id,i,t),beiEnde:ergebnis,beiAbbruch:()=>{if(!tot&&einst)zeigeStart()}});
+  kern.laden().then(()=>{
+    if(tot)return;
+    const datei=nsDatei(m,kern.zeiten(),o.datei);if(!datei)return fehlt();
+    const e=kern.zeiten()[datei];
+    einst=nsEinstellung({mel:o.mel,m,ins,datei,e,gemerkt:kern.speicherLesen()});
+    const r=kern.tempoFuer(ins,einst.stueck);if(r)einst.tempo=r.tempo;
+    kern.zeichneLeer();zeigeStart()}).catch(()=>{if(!tot)fehlt()})}
+/* Das Fenster zum Spielen eines Melodieinstruments (Flöte, Klavier, Harfe …): art 'melodie' (ins: Instrument-id mit Tönen, mel: Melodie-id). Schlagwerk öffnet notenspielFenster. nachher: nach dem Ende (Klavier: Tschaikowskis Satz). */
+function spielFenster(art,insId,melId,nachher,abbruch){ // art bleibt 'melodie' (Aufrufer: Notizbuch, Klavier bei Tschaikowski)
   const m=KATALOG.melodien[melId],K=KATALOG.instrumente[insId]||{};if(!m)return;
-  let takt=null;
-  const f=fenster('spielen','Spielen',()=>{if(takt)takt.stopp();stopVoice();stopClip();stoppZurueck();toeneStill();document.removeEventListener('keydown',taste,true);if(fertig&&nachher)nachher();else if(abbruch)abbruch()});
+  const f=fenster('spielen','Spielen',()=>{stopVoice();stopClip();stoppZurueck();toeneStill();document.removeEventListener('keydown',taste,true);if(fertig&&nachher)nachher();else if(abbruch)abbruch()});
   let fertig=false,modus='gefuehrt',i=0,start=0,aufnahme=[],treffer=0,schlaege=0;
-  const noten=m.noten,titel=art==='takt'?`🥁 Mittippen: ${esc(m.name)} mit ${esc(K.name||insId)}`:`🎶 ${esc(m.name)} auf ${insId==='klavier'?'dem Klavier':'der '+esc(K.name||insId)}`;
+  const noten=m.noten,titel=`🎶 ${esc(m.name)} auf ${insId==='klavier'?'dem Klavier':'der '+esc(K.name||insId)}`;
   setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="spielen-titel">${titel}</div><button class="btn sm alt" data-a="zu">✕ Schließen</button></div>
 ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antippen.</p>':''}
 <div class="spblatt">${notenbildVon({noten,takt:m.takt,schluessel:true,taktangabe:true,schluss:true})}</div>
-${art==='melodie'?`<div class="row2 spmodus" role="group" aria-label="Wie spielen?"><button class="btn sm gold" data-m="gefuehrt" aria-pressed="true">Mit Hilfe</button><button class="btn sm alt" data-m="frei" aria-pressed="false">Frei</button></div>
-<div class="sptasten" id="sptasten"></div><button class="btn gold sptipp" id="sptipp">👆 Nächste Note</button>`:`<div id="tz"></div>`}
+<div class="row2 spmodus" role="group" aria-label="Wie spielen?"><button class="btn sm gold" data-m="gefuehrt" aria-pressed="true">Mit Hilfe</button><button class="btn sm alt" data-m="frei" aria-pressed="false">Frei</button></div>
+<div class="sptasten" id="sptasten"></div><button class="btn gold sptipp" id="sptipp">👆 Nächste Note</button>
 <p class="note spstand" id="spstand" aria-live="polite"></p><div class="row2"><button class="btn sm alt" data-a="nochmal" hidden>🔁 Anhören</button></div></div>`);
   const svg=f.ov.querySelector('.spblatt svg.noten'),ellipsen=[...svg.querySelectorAll('ellipse.n')],stand=f.ov.querySelector('#spstand');
   const leuchte=j=>ellipsen.forEach((e,k)=>{e.classList.toggle('klingt',k===j);e.classList.toggle('gespielt',k<j)});
   f.ov.querySelector('[data-a="zu"]').onclick=()=>f.zu();
   spielIndex().then(()=>{
     const I=spielInstrument(SPIEL,insId,'gestrichen');
-    if(art==='melodie'){
+    {
       const toene=noten.map(([n])=>tonFuer(I,n,K.lage||0));
       const tasten=[...new Set(noten.map(([n])=>noteMidi(n)))].sort((a,b)=>a-b);
       const nameVon=mi=>{const n=noten.find(([x])=>noteMidi(x)===mi);return n?n[0].replace(/\d/,'').replace('#','is').replace(/^(.)b$/,'$1es'):''};
@@ -141,12 +157,7 @@ ${art==='melodie'?`<div class="row2 spmodus" role="group" aria-label="Wie spiele
       f.ov.querySelector('[data-a="nochmal"]').onclick=e=>{const b=e.currentTarget,a=aufnahme.slice();let aus=false;
         const uhr=a.map(([t,ton])=>later(()=>{if(!aus)tonSpielen(ton)},t)),bis=performance.now()+(a.length?a[a.length-1][0]:0)+1200;
         stoppKnopf(b,()=>{aus=true;uhr.forEach(clearTimeout);toeneStill()},()=>!aus&&performance.now()<bis)};
-      zeigeModus();f.ov.querySelector('#sptipp').focus()}
-    else{
-      /* Mittippen mit Zielkreis (B18): Erklärung, Einzählen, Punkte laufen auf den Kreis zu; die Summen-Fassung (Klänge an ihrem Ort: das Kind summt selbst) */
-      const schlag=I&&I.toene?Object.values(I.toene)[0]:null,quelle=klangQuellen(m,'summen')[0];
-      mitlesen(svg,quelle);
-      takt=taktSpiel(f.ov.querySelector('#tz'),{quelle,schluessel:zeitenSchluessel(quelle),takt:m.takt,schlag,stand,kreisId:'sptipp',kreisText:'Im Takt tippen (Leertaste)',kreisZeichen:'👆',auto:true,fokus:true})}});
+      zeigeModus();f.ov.querySelector('#sptipp').focus()}});
   /* Leertaste spielt die nächste Note bzw. tippt; Ziffern nicht */
   function taste(e){if(e.key===' '&&!(e.target.closest&&e.target.closest('button'))){e.preventDefault();const b=f.ov.querySelector('#sptipp');if(b&&!b.hidden)b.click()}}
   document.addEventListener('keydown',taste,true)}

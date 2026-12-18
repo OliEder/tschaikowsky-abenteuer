@@ -1,6 +1,6 @@
-/* Tests für das Notenspiel der Werkstatt (werkstatt/takt/takt.js, reine Rechenfunktionen) */
+/* Tests für das Notenspiel der Werkstatt (ansicht/notenspiel/rein.js, reine Rechenfunktionen) */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
-const T=require('../werkstatt/takt/takt.js'),{KATALOG}=require('../raeume.js');
+const T=require('../ansicht/notenspiel/rein.js'),{KATALOG}=require('../raeume.js');
 const KM=KATALOG.melodien.marsch,KW=KATALOG.melodien.walzer;
 const ZEITEN=JSON.parse(fs.readFileSync(__dirname+'/../audio/stuecke/zeiten.json','utf8')).dateien;
 const MARSCH=ZEITEN['marsch/marsch-klavier-1-16.mp3'],WALZER=ZEITEN['walzer/walzer-klavier-34-60.mp3'];
