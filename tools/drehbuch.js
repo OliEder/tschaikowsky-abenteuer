@@ -1093,7 +1093,7 @@ function html(DOC,stand,WARN){
      case 'unb-start':return '<div class="unb">';
      case 'unb-ende':return '</div>';
      default:return ''}}).join('\n');
-  return '<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>'+esc(titel)+'</title>\n<style>'+CSS+'</style></head>\n<body>\n<header class="bar"><b>'+esc(kurz)+'</b><span class="achtung">Achtung, verrät alle Lösungen.</span><input id="suche" type="search" placeholder="Suchen (Text oder Kennung) …" aria-label="Im Drehbuch suchen"><span id="info" aria-live="polite"></span></header>\n<div class="seite"><nav class="toc" aria-label="Inhalt">'+tocH+'</nav>\n<main>\n<details class="mobil"><summary>Inhalt</summary>'+tocH+'</details>\n'+body+'\n</main></div>\n<script>'+JS+'</script>\n</body></html>\n'}
+  return '<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>'+esc(titel)+'</title>\n<style>'+CSS+'</style></head>\n<body>\n<header class="bar"><b>'+esc(kurz)+'</b><span class="achtung">Achtung, verrät alle Lösungen.</span><input id="suche" type="search" placeholder="Suchen (Text oder Kennung) …" aria-label="Im Drehbuch suchen"><span id="info" aria-live="polite"></span><a class="recht" href="../rechtliches.html">Impressum und Datenschutz</a></header>\n<div class="seite"><nav class="toc" aria-label="Inhalt">'+tocH+'</nav>\n<main>\n<details class="mobil"><summary>Inhalt</summary>'+tocH+'</details>\n'+body+'\n</main></div>\n<script>'+JS+'</script>\n</body></html>\n'}
 const CSS=`
 :root{color-scheme:light dark;--bg:#fbfaf7;--fg:#222;--mut:#5f5f5f;--lin:#e2ddd2;--acc:#2f5597;--kart:#fff;--mark:#fff1a8;--wirk:#f1efe8;--warn:#9b1c1c;--E:#55595e;--T:#1f3b7a;--P:#7a4e22;--B:#2e6b31;--D:#a14b00;--K:#7b3fa0}
 @media (prefers-color-scheme:dark){:root{--bg:#15171b;--fg:#e8e6e1;--mut:#a7adb4;--lin:#30343b;--acc:#9ab7ff;--kart:#1c1f24;--mark:#5c4f00;--wirk:#23272e;--warn:#ff8a80;--E:#b8bdc2;--T:#9ab7ff;--P:#e0a96d;--B:#86d18b;--D:#ffad5c;--K:#cfa5f5}}
@@ -1102,6 +1102,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,
 a{color:var(--acc)}
 header.bar{position:sticky;top:0;z-index:5;background:var(--kart);border-bottom:1px solid var(--lin);padding:.45rem 1rem;display:flex;gap:.4rem .8rem;align-items:center;flex-wrap:wrap}
 .achtung{color:var(--warn);font-weight:700}
+.recht{color:var(--mut);font-size:.8rem;white-space:nowrap}
 #suche{flex:1 1 12rem;min-width:9rem;padding:.35rem .55rem;border:1px solid var(--lin);border-radius:.4rem;background:var(--bg);color:var(--fg);font:inherit}
 #info{font-size:.85rem;color:var(--mut)}
 .seite{display:flex;align-items:flex-start;max-width:1300px;margin:0 auto}
@@ -1135,7 +1136,7 @@ pre{white-space:pre-wrap;word-break:break-word;font:.8rem ui-monospace,Menlo,mon
 .karte{display:flex;gap:.6rem;align-items:center}.karte .nr{font-weight:700;min-width:1.2rem}.karte img{width:160px;height:auto;border-radius:.3rem;border:1px solid var(--lin)}
 ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 .treffer{background:var(--mark)!important}.aktiv{outline:2px solid var(--acc)}
-@media (max-width:900px){.karte img{width:110px}header.bar{flex-wrap:nowrap;padding:.35rem .6rem}header.bar .achtung{display:none}header.bar b{font-size:.9rem;white-space:nowrap}#suche{min-width:0}nav.toc{display:none}details.mobil{display:block}main{padding:.8rem}.z .k{flex-basis:100%}.z .sp{flex-basis:auto}.e{margin-left:calc(var(--d,0)*.6rem)}}
+@media (max-width:900px){.karte img{width:110px}header.bar{flex-wrap:nowrap;padding:.35rem .6rem}header.bar .achtung{display:none}header.bar .recht{display:none}header.bar b{font-size:.9rem;white-space:nowrap}#suche{min-width:0}nav.toc{display:none}details.mobil{display:block}main{padding:.8rem}.z .k{flex-basis:100%}.z .sp{flex-basis:auto}.e{margin-left:calc(var(--d,0)*.6rem)}}
 @media print{header.bar,nav.toc,details.mobil{display:none}main{max-width:none;padding:0}h4,.z,figure,tr{break-inside:avoid}a{color:inherit;text-decoration:none}body{font-size:11pt;background:#fff;color:#000}}
 `;
 const JS=`(function(){var q=document.getElementById('suche'),info=document.getElementById('info'),t=[],i=-1;
