@@ -1087,5 +1087,15 @@ Verbrauch SpriteCook: 160 Credits (8 Aufträge; Obergrenze des Auftrags 160). Zw
 
 **Befund und Grenzen:** In den Läufen von vorn und rechts liegt jetzt in jedem Bild die Spitze zwischen 35,5 und 37,4 %. Der Zopf schwingt in den Bildfolgen weiter etwas mit (kürzer, nie länger als der Schal). In der Ruhe von vorn bewegt sich der Zopf mehr, als der Auftraggeber wollte (er schwingt in einzelnen Bildern nach außen); eine zweite Fassung war im Rahmen der Credits nicht mehr möglich. Der Zopf in der Vorlage von vorn liegt vor dem Schal, nicht dahinter. Messblätter und Vergrößerungen dieses Auftrags: Arbeitsordner der Sitzung (`scratchpad/zopf37/`), nicht im Repository.
 
+## Notenschrift im Notenbild (Bravura, 18.12.2026)
+
+Das Notenbild des Spiels (`ansicht/notenbild.js`: Notizbuch, Notenpult, Tasche, Rätsel „Welches Stück passt?“, Zusammensetzen) ist mit der freien Notenschrift **Bravura** gesetzt (Steinberg Media Technologies GmbH, Version 1.482, SMuFL 1.2, **SIL Open Font License 1.1**, https://github.com/steinbergmedia/bravura, Commit `37b194378b710cc40e406ab6c4b07608bb9548ae`). Die Schrift wird nicht geladen und nicht mitgeliefert: Die Umrisse von 33 Zeichen (Violinschlüssel, Notenköpfe, Fähnchen, Vorzeichen, Pausen, Punkt, Staccatopunkt, Triolenziffer, Ziffern der Taktangabe) stehen als SVG-Pfade im Quelltext (20 349 Bytes), erzeugt von `docs/medien-quellen/notenschrift/glyphen.py` (wiederholbar, prüft die Prüfsumme der Schrift und die Umrisskästen gegen die Metadaten). Lizenztext (`OFL.txt`), Urhebervermerk (`LICENSE.txt`), Änderungsverlauf der Schrift (`FONTLOG.txt`), Version, Adresse, Datum und die Bedingungen der OFL stehen in `docs/medien-quellen/notenschrift/HERKUNFT.md`. Zeile für `CREDITS` (Integration trägt sie in `data.js` ein):
+
+```js
+["Notenschrift im Notenbild (Bravura, Umrisse eingebettet)","Steinberg Media Technologies GmbH, Bravura 1.482 (SMuFL)","SIL Open Font License 1.1","https://github.com/steinbergmedia/bravura"]
+```
+
+**Noten der längeren Blätter** (`werkstatt/puzzle/noten.js`, nur Werkstatt): gelesen von `docs/medien-quellen/notenschrift/aus_musicxml.py` aus den MusicXML-Dateien der Klangwerkstatt (Melodiestimme; Herkunft der Noten wie im Abschnitt „Musikstücke aus der Klangwerkstatt“: eigene Abschrift nach der Erstausgabe Jurgenson 1892, gemeinfrei). Es kommt nichts Neues hinzu.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.

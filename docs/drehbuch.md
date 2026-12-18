@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit e0664b4 vom 2026-12-18
+Stand der Daten: Commit 9a0462d vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6110,6 +6110,15 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 <a id="bedienung-sonst"></a>
 ### Knöpfe, Überschriften und Hinweise
 
+- Bravura 1.482 (SMuFL), Steinberg Media Technologies GmbH, SIL Open Font License 1.1 _(ansicht/notenbild.js, Zeile 10)_
+- Math.abs(x-d) _(ansicht/notenbild.js, Zeile 20, 59)_
+- Math.abs(d-x) _(ansicht/notenbild.js, Zeile 52)_
+- Down _(ansicht/notenbild.js, Zeile 177)_
+- Pause _(ansicht/notenbild.js, Zeile 231)_
+- Pausen _(ansicht/notenbild.js, Zeile 231)_
+- Kreuz _(ansicht/notenbild.js, Zeile 231)_
+- Kreuzen _(ansicht/notenbild.js, Zeile 231)_
+- Been _(ansicht/notenbild.js, Zeile 231)_
 - Mädchen _(ansicht/zustand.js, Zeile 10)_
 - Junge _(ansicht/zustand.js, Zeile 11)_
 - Weiter spielen _(ansicht/zustand.js, Zeile 39; ansicht/ende.js, Zeile 28)_
@@ -6411,6 +6420,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit e0664b4 vom 2026-12-18
+Stand der Daten: Commit 9a0462d vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
