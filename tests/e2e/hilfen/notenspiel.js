@@ -36,3 +36,37 @@ async function spieleRunde(page, { art = 'tastatur', grenze = 120000, auslassen 
   }), { art, grenze, auslassen, falsch });
 }
 module.exports = { spieleRunde };
+
+/* Einstimmen mit synthetischen Drücken (Werkstatt, Kern mit Einstimmen): wartet, bis das Einstimmen läuft, und drückt auf jeden Platz zur Zeit des Schlags
+   plus der künstlichen Verzögerung (verz, ms) plus der Abweichung aus abweichung (ms, reihum). falsch: Nummern der Plätze (ab 0), auf denen ein falscher Knopf gedrückt wird;
+   auslassen: Nummern der Plätze, auf denen nichts gedrückt wird. Rückgabe, sobald das Einstimmen vorbei ist (der Kern wechselt zu „Bereit“) oder nach grenze Millisekunden. */
+async function stimmeEin(page, { verz = 0, abweichung = [0], falsch = [], auslassen = [], grenze = 60000 } = {}) {
+  return page.evaluate(({ verz, abweichung, falsch, auslassen, grenze }) => new Promise((fertig) => {
+    const T = window.__takt, t0 = performance.now(); let platzNr = 0, letzter = null, gestartet = false;
+    const taste = (U, k) => (U.th ? U.th.knoepfe[k].taste : U.inst === 'tamburin' ? (k ? 'KeyJ' : 'KeyF') : 'Space');
+    const druecke = (U, k) => {
+      const code = taste(U, k);
+      document.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }));
+      setTimeout(() => document.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true })), 60);
+    };
+    const schritt = () => {
+      const U = T.uebung;
+      if (performance.now() - t0 > grenze) return fertig('grenze');
+      if (U && U.art === 'einstimmen') gestartet = true;
+      if (gestartet && (!U || U.art !== 'einstimmen')) return fertig('vorbei');
+      if (U && U.art === 'einstimmen' && U.z2 && !U.z2.fertig) {
+        const z = U.z2, schluessel = z.pos + '/' + z.b0;
+        if (schluessel !== letzter) { letzter = schluessel; platzNr = z.pos + z.verpasst; }
+        const nr = platzNr, ziel = U.T0 + (z.b0 + 1) * z.schlag + verz / 1000 + abweichung[z.pos % abweichung.length] / 1000;
+        if (T.uhr() >= ziel && !U.gedrueckteStelle?.[schluessel]) {
+          U.gedrueckteStelle = Object.assign(U.gedrueckteStelle || {}, { [schluessel]: true });
+          if (auslassen.includes(nr)) { /* nichts drücken */ }
+          else { const soll = z.reihe[z.pos], n = U.liste.length; druecke(U, falsch.includes(nr) ? (soll + 1) % Math.max(2, n) : soll); }
+        }
+      }
+      requestAnimationFrame(schritt);
+    };
+    requestAnimationFrame(schritt);
+  }), { verz, abweichung, falsch, auslassen, grenze });
+}
+module.exports.stimmeEin = stimmeEin;

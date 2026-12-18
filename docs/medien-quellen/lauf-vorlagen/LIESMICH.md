@@ -10,3 +10,5 @@ Standbilder, aus denen die Laufstreifen mit SpriteCook erzeugt werden (Herkunft 
 | `pip-seite.png` | Pip von der Seite | benutzt |
 
 `maedchen-seite.png`: Seitenansicht des Mädchens, erzeugt am 18.12.2026, Vorlage für das Laufen nach rechts und links.
+
+`maedchen-seite-links.png`, `junge-seite-links.png`: Seitenansicht nach LINKS mit der Tasche vorn (Welle 23, 18.12.2026), doppelt so groß, mit Rand, breiter als 1:2 gemacht; Vorlagen für `maedchen-lauf-links.webp` und `junge-lauf-links.webp`. `maedchen-rueck-vorlage.png`: Rückenansicht mit mittigem Zopf, Vorlage für `maedchen-lauf-hinten.webp` und `maedchen-rueck-ruhe.webp`. Erzeugt mit `docs/medien-quellen/freistellen.py`.

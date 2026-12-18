@@ -22,7 +22,8 @@
 const T=wurzel.Takt;
 const{INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,balkenSpanne,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
   wertungDurchgang,durchgangAnhaengen,schnellerWerden,stufeSchneller,entscheidungsZeit,bestAktualisieren,bestKey,tempoName,leerlauf,wortFuer,ansageEinreihen,ansageJetzt,knopfLage,abgangArt,BALKEN_FARBEN,balkenRest,balkenDeckkraft,
-  BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument,melodisch,hatTonhoehen,tonKnoepfe,ausschnittFuenf,stufeAnzeige,stufeWahl,tonhoehenWort}=T;
+  BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument,melodisch,hatTonhoehen,tonKnoepfe,ausschnittFuenf,stufeAnzeige,stufeWahl,tonhoehenWort,tonStufe,vorzeichenFuer,tonMidi,tonName,
+  EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,einstimmWort,tonSprech,schlagwerk,PIP}=T;
 /* gemeinsam für alle Kerne einer Seite: geladene Daten und entschlüsselte Töne (nach Pfad) */
 let ZEITEN=null,SPIEL=null,ktxEigen=null;const puffer={},aufnahmen={};
 const ERZWINGEN=(()=>{try{return new URLSearchParams(location.search).get('zeitgeber')}catch(e){return null}})(); // ?zeitgeber=element erzwingt den Rückfall (zum Messen)
@@ -43,7 +44,17 @@ const STIL=`.ns-wurzel{position:relative;width:100%;height:100%;display:grid;gri
 .ns-kappe{min-width:2.4em;padding:.15em .6em;border-radius:8px;background:#fff;color:#2b2118;font-weight:800;font-size:1.25rem;border-bottom:4px solid #bbb;box-shadow:0 1px 3px rgba(0,0,0,.3)}.ns-kappe.breit{padding:.15em 1.6em;letter-spacing:.04em}
 @media (pointer:coarse){.ns-kappe{display:none}}
 .ns-knopf.an{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.25);filter:brightness(1.15)}
-.ns-knopf:focus-visible,.ns-stopp:focus-visible{outline:3px solid var(--ns-blau,#2a6fdb);outline-offset:2px}`;
+.ns-knopf:focus-visible,.ns-stopp:focus-visible{outline:3px solid var(--ns-blau,#2a6fdb);outline-offset:2px}
+.ns-wurzel.uebung .ns-applaus,.ns-wurzel.uebung .ns-punkte,.ns-wurzel.uebung .ns-serie{display:none}
+.ns-wurzel.uebung .ns-kopf{flex-wrap:wrap;gap:6px 12px}.ns-wurzel.uebung .ns-info{max-width:none;flex:1 1 15em;font-size:1.1rem;line-height:1.2}
+.ns-wurzel.uebung .ns-info::before{content:'Pip: ';color:var(--ns-orange-dunkel,#a8420a)}
+.ns-aktionen{display:flex;gap:8px;flex-wrap:wrap}.ns-aktionen:empty{display:none}
+.ns-aktion{font:inherit;min-height:44px;padding:0 16px;border:2px solid var(--ns-braun,#7a2e1d);border-radius:10px;background:var(--ns-papier,#fff);color:var(--ns-braun,#7a2e1d);cursor:pointer}
+.ns-aktion.haupt{background:var(--ns-blau,#2a6fdb);border-color:var(--ns-blau,#2a6fdb);color:#fff;font-weight:800}
+.ns-aktion:focus-visible{outline:3px solid var(--ns-blau,#2a6fdb);outline-offset:2px}
+.ns-knopf.blinkt{outline:6px solid #ffd23f;outline-offset:-10px;filter:brightness(1.25)}@media (prefers-reduced-motion:no-preference){.ns-knopf.blinkt{animation:ns-blinken .4s ease-in-out infinite alternate}@keyframes ns-blinken{from{transform:scale(1)}to{transform:scale(1.07)}}}
+.ns-sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-height:400px){.ns-wurzel.uebung .ns-info{font-size:.95rem}.ns-aktion{min-height:40px}}`;
 function stilEinfuegen(){if(document.querySelector('style[data-ns]'))return;const s=document.createElement('style');s.dataset.ns='';s.textContent=STIL;document.head.appendChild(s)}
 const KAPPEN={floete:['Leertaste'],triangel:['Leertaste'],kleinetrommel:['Leertaste'],becken:['Leertaste'],drehorgel:['Leertaste'],tamburin:['F','J']};
 
@@ -54,8 +65,10 @@ const wurz=knoten('div',{class:'ns-wurzel'});
 const kopf=knoten('div',{class:'ns-kopf still','data-ns':'kopf'},
   knoten('div',{class:'ns-applaus','data-ns':'applaus'},knoten('b',{text:'Applaus'}),knoten('div',{class:'ns-balken'},knoten('div',{class:'ns-fuell','data-ns':'applaus-fuell'}),knoten('div',{class:'ns-marke','data-ns':'applaus-marke',style:'left:66%'}))),
   knoten('span',{class:'ns-punkte','data-ns':'punkte','aria-label':'Applaus-Punkte'}),knoten('span',{class:'ns-serie','data-ns':'serie','aria-label':'Serie'}),knoten('span',{class:'ns-info','data-ns':'info','aria-live':'polite'}),
+  knoten('div',{class:'ns-aktionen','data-ns':'aktionen',role:'group','aria-label':'Auswahl'}),
   knoten('button',{type:'button',class:'ns-stopp','data-ns':'stopp',hidden:''},'Stopp'));
 wurz.append(kopf,knoten('canvas',{class:'ns-bahn','data-ns':'bahn','aria-hidden':'true'}),knoten('div',{class:'ns-knoepfe','data-ns':'knoepfe',role:'group','aria-label':'Instrument'}));
+wurz.append(knoten('span',{class:'ns-sr','data-ns':'sr','aria-live':'polite','role':'status'}));
 host.append(wurz);
 const $=n=>wurz.querySelector('[data-ns="'+n+'"]');
 const ruhig=()=>opt.ruhig?!!opt.ruhig():!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -147,8 +160,8 @@ function knoepfeBauen(th){
 function knopfAn(i,an){const b=$('knoepfe').children[i];if(b)b.classList.toggle('an',an)}
 
 /* ---------- Runde ---------- */
-async function starten(e0,probe){
-  if(S)return;
+async function rundeStarten(e0,probe){
+  if(S||U)return;
   einst=e0;const o=e0.o,c=ktx(),st=einst.stueck;
   const e=ZEITEN&&ZEITEN[st.datei];if(!e)return;
   const rate=TEMPI[einst.tempo].rate,stufe=probe?'probe':einst.stufe;
@@ -168,7 +181,7 @@ async function starten(e0,probe){
     tickNr:0,vorNr:0,gedrueckt:0,zg:null,hinweis:'',endeGestellt:false};
   if(selbst&&!melodisch(einst.instrument)){melodieAnhaengen(nenn('floete',rate),0)}
   {const sp0=speicherLesen();S.versatz=Number.isFinite(sp0.versatz)?begrenzen(sp0.versatz):latenzStart(c&&c.outputLatency,c&&c.baseLatency);   // ms, wird von den Tippern abgezogen
-   S.mitz=Object.assign({an:!!einst.mitzaehlen,fertig:false,tipper:[]},mitzaehlFenster(R))}
+   S.mitz=Object.assign({an:!!einst.mitzaehlen&&!einstimmenAn(),fertig:false,tipper:[]},mitzaehlFenster(R))}
   kopfAn(true);knoepfeBauen(th);$('applaus').hidden=probe;
   $('info').dataset.probe=probe?'Proberunde, Taste: '+(th?th.knoepfe.map(k=>k.kappe).join(', '):(KAPPEN[einst.instrument]||['Leertaste']).join(' oder ')):'';$('info').textContent=$('info').dataset.probe;anzeige();
   /* Melodieinstrumente laden nur die Töne, die die Runde braucht (Klavier und Harfe haben je dreißig und mehr), Schlagwerk seine zwei bis vier */
@@ -264,7 +277,7 @@ function kreisSchritt(g,gk){
     ansagen(`Durchgang ${d.dg+1}: ${w.wert} Punkte`+(neu.neu?'. Neuer Bestwert!':''),w.geschafft?'#a8420a':'#2b2118',false,2400);
     if(leerlauf(S.dgErg.map(x=>S.eingaben[x.dg]||0))){S.endeGestellt=true;beenden();return}}}
 
-function abbrechen(){if(!S)return;if(S.kreis&&S.dgErg.length&&!S.endeGestellt){S.endeGestellt=true;beenden()}else{stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}}
+function abbrechen(){if(U){uebungAbbruch();return}if(!S)return;if(S.kreis&&S.dgErg.length&&!S.endeGestellt){S.endeGestellt=true;beenden()}else{stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}}
 
 function stoppen(){
   if(!S)return;if(S.zg)S.zg.stopp();
@@ -295,6 +308,7 @@ function anzeige(){
 
 /* ---------- Eingabe und Rückmeldung ---------- */
 function drueck(knopf,id){
+  if(U){uebungDruck(knopf,id);return}
   if(!S||(S.phase!=='einzaehlen'&&S.phase!=='lauf')||S.halten.has(id))return;
   const roh=jetzt();
   if(S.mitz.an&&roh>=S.mitz.von&&roh<S.mitz.bis){mitTippen(knopf,roh);return}
@@ -320,6 +334,7 @@ function freiraeumen(i){
   const jetzt=performance.now();
   for(const k of Object.keys(S.ab)){const a=S.ab[k];if(+k===i||jetzt>=a.t0)continue;for(const f of S.funken)if(f.t===a.t0)f.t=jetzt;a.t0=jetzt}}
 function lass(id){
+  if(U){uebungLass(id);return}
   if(!S)return;const h=S.halten.get(id);if(!h)return;S.halten.delete(id);
   const g=jetzt()-S.versatz/1000,r=S.runde.los(id,g);
   if(h.ton){const rest=Math.max(0,180-(performance.now()-h.seit));setTimeout(()=>h.ton.los(),rest)}
@@ -536,19 +551,233 @@ function hinweisFuer(g){
 
 /* ---------- Tastatur ---------- */
 function taste(ev,an){
-  if(ev.code==='Escape'){if(opt.escape!==false&&an&&S){ev.preventDefault();abbrechen()}return}
-  if(!S||(S.phase!=='einzaehlen'&&S.phase!=='lauf'))return;
-  const viele=INSTRUMENTE[S.inst].knoepfe.length>1;
+  if(ev.code==='Escape'){if(opt.escape!==false&&an&&(S||U)){ev.preventDefault();abbrechen()}return}
+  if(!U&&(!S||(S.phase!=='einzaehlen'&&S.phase!=='lauf')))return;
+  const Q=U||S,viele=INSTRUMENTE[Q.inst].knoepfe.length>1;
   let k=-1;
-  if(S.th){k=S.th.knoepfe.findIndex((b,i)=>ev.code===b.taste||ev.code==='Digit'+(i+1)||ev.code==='Numpad'+(i+1))}
+  if(Q.th){k=Q.th.knoepfe.findIndex((b,i)=>ev.code===b.taste||ev.code==='Digit'+(i+1)||ev.code==='Numpad'+(i+1))}
   else if(viele){if(ev.code==='KeyF')k=0;else if(ev.code==='KeyJ'||ev.code==='Space')k=1}
   else if(ev.code==='Space'||ev.code==='KeyF'||ev.code==='KeyJ')k=0;
   if(k<0)return;
   ev.preventDefault();if(ev.repeat)return;
   if(an){knopfAn(k,true);drueck(k,'t'+ev.code)}else{knopfAn(k,false);lass('t'+ev.code)}}
 const tasteAn=ev=>taste(ev,true),tasteAus=ev=>taste(ev,false);
-const sichtbar=()=>{if(document.hidden&&S){stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}};
-const groesser=()=>{if(!S&&!tot)zeichne(0)};
+const sichtbar=()=>{if(document.hidden&&U){uebungAbbruch();return}if(document.hidden&&S){stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}};
+const groesser=()=>{if(!S&&!U&&!tot)zeichne(0)};
+
+/* ---------- Einstimmen und Kennenlernen (Schalter opt.einstimmen; im Spiel aus, nur die Werkstatt schaltet ihn ein) ----------
+   Ablauf (rein: ablaufSchritt in rein.js): Angebot (erstes Mal je Instrument und Stufe) -> Kennenlernen (ohne Tempo und Punkte) -> Einstimmen (ruhiger Schlag, die Verzögerung des Geräts wird eingemessen) -> Bereit („Los“, daneben „Erst üben“) -> Runde.
+   Optionen dazu: einstimmen (true oder Funktion), verzoegerung() künstliche Verzögerung in ms (zum Messen), frageSekunden() Dauer bis zur Frage im Kennenlernen (Standard 60), drueckeMin() Mindestzahl der Plätze im Einstimmen (0: jeder Knopf einmal). */
+let U=null; // laufende Übung
+function einstimmenAn(){return typeof opt.einstimmen==='function'?!!opt.einstimmen():!!opt.einstimmen}
+const uhr=()=>{const c=ktx();return c?c.currentTime:performance.now()/1000};
+const kuenstlich=()=>{const v=opt.verzoegerung?+opt.verzoegerung():0;return Number.isFinite(v)?v:0};
+const sagen=t=>{const e=$('sr');if(e){e.textContent='';setTimeout(()=>{e.textContent=t},30)}};
+const SCHON=inst=>({id:'schon',text:schlagwerk(inst)?'Schon eingespielt':'Schon eingestimmt'});
+function aktionen(liste,fokus){
+  const key=liste.map(a=>a.id).join('|'),box=$('aktionen');if(U&&U.aktKey===key)return;if(U)U.aktKey=key;
+  box.replaceChildren();
+  for(const a of liste){const b=knoten('button',{type:'button',class:'ns-aktion'+(a.haupt?' haupt':''),'data-aktion':a.id},a.text);b.addEventListener('click',()=>aktion(a.id));box.append(b)}
+  if(fokus&&liste.length&&U&&U.th)box.firstChild.focus()}   // ohne Tonknöpfe spielt die Leertaste: kein Knopf mit Fokus, sonst löste sie ihn aus
+const pipText=t=>{if(!U)return;const el=$('info');if(el.textContent!==t)el.textContent=t;U.text=t};
+function uebungKnoepfe(e0){
+  const inst=e0.instrument,I=INSTRUMENTE[inst],st=e0.stueck,e=ZEITEN&&ZEITEN[st.datei],kreuze=st.kreuze||0;
+  const schwer=hatTonhoehen(inst)?stufeWahl(e0.schwer):1;let th=null;
+  if(schwer>1&&e){const kat=st.katalog,mel=e.melodie||[],a=ausschnittFuenf(kat.noten,kat.takt,mel.length?Math.round(mel[0].zz*2):0);th=Object.assign({schwer,knoepfe:tonKnoepfe(a.toene)},stufeAnzeige(schwer))}
+  let liste;
+  if(th)liste=th.knoepfe.map((k,i)=>({knopf:i,name:k.name,farbe:k.farbe,schrift:k.schrift,midi:k.midi,ton:k.ton,stufe:tonStufe(k.ton).stufe,vz:vorzeichenFuer(k.ton,kreuze)}));
+  else if(melodisch(inst)){const ton=st.katalog.noten[0][0];liste=[{knopf:0,name:I.knoepfe[0],farbe:'#2a6fdb',schrift:'#fff',midi:tonMidi(ton),ton,stufe:tonStufe(ton).stufe,vz:vorzeichenFuer(ton,kreuze)}]}
+  else liste=I.knoepfe.map((n,i)=>({knopf:i,name:n,farbe:BALKEN_FARBEN[i]||BALKEN_FARBEN[0],schrift:'#fff'}));
+  return{inst,schwer,th,liste,perk:!melodisch(inst),kreuze,hold:melodisch(inst)&&!th}}
+function uebungStart(e0,probe){
+  if(S||U)return;
+  einst=e0;
+  const k=uebungKnoepfe(e0),inst=k.inst;
+  U=Object.assign(k,{e0,probe:!!probe,art:'angebot',z:ablaufStart(kennenAngeboten(speicherLesen(),inst,k.schwer)),hell:{},halten:new Map(),gedrueckt:0,text:'',aktKey:null,kennen:null,notenOrt:[]});
+  wurz.classList.add('uebung');kopfAn(true);knoepfeBauen(U.th);
+  const eigene=U.perk?Object.values(toeneFuer(inst)):U.liste.map(n=>tonFuerMidi(inst,n.midi)).filter(Boolean);
+  U.geladen=ktx()?Promise.all(eigene.map(t=>pufferHolen(t.datei)).concat([SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei))),[tonWaehlen(toeneFuer('floete'),69)].filter(Boolean).map(t=>pufferHolen(t.datei)))):Promise.resolve();
+  phaseAn(U.z.phase);
+  cancelAnimationFrame(rahmen);rahmen=requestAnimationFrame(uebungSchleife)}
+function phaseAn(p){
+  if(!U)return;
+  if(p==='angebot'){
+    const sp=speicherLesen();kennenMerken(sp,U.inst,U.schwer);speicherSchreiben(sp);
+    U.art='angebot';pipText(PIP.angebot(U.inst));sagen(U.text);
+    aktionen([{id:'kennenlernen',text:'Kennenlernen',haupt:true},{id:'gleich',text:'Gleich spielen'}],true)}
+  else if(p==='kennen')kennenStart();
+  else if(p==='einstimmen')einstimmenStart();
+  else if(p==='bereit'){
+    U.art='bereit';pipText(PIP.bereit);sagen(U.text);
+    for(const b of $('knoepfe').children)b.classList.remove('blinkt');
+    aktionen([{id:'los',text:'Los',haupt:true},{id:'ueben',text:'Erst üben'}],true)}
+  else if(p==='spiel'){const e0=U.e0,probe=U.probe;uebungEnde();rundeStarten(e0,probe)}}
+function aktion(id){
+  if(!U)return;
+  if(id==='schon'){einstimmenFertig(true);return}
+  if(id==='noch'){U.frage=frageBeantwortet(U.frage,uhr());U.aktKey=null;kennenText();aktionen([]);return}
+  U.z=ablaufSchritt(U.z,id);U.aktKey=null;phaseAn(U.z.phase)}
+function uebungEnde(){
+  if(!U)return;
+  for(const h of U.halten.values())h.ton&&h.ton.los();
+  U=null;cancelAnimationFrame(rahmen);rahmen=0;wurz.classList.remove('uebung');$('aktionen').replaceChildren();
+  for(const b of $('knoepfe').children)b.classList.remove('blinkt','an')}
+function uebungAbbruch(){uebungEnde();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}
+
+/* ---------- Kennenlernen ---------- */
+function kennenStart(){
+  U.art='kennen';
+  const ziele=U.hold?[{knopf:0,art:'kurz'},{knopf:0,art:'lang'}]:U.liste.map(n=>({knopf:n.knopf}));
+  U.kennen={teil:'frei',ziele,beutel:[],letzter:-1,ziel:null,gespielt:new Set(),n:0,erfolgT:0,weiterAb:0,ghost:null};
+  U.frage=frageNeu(uhr(),opt.frageSekunden?+opt.frageSekunden():60);
+  kennenText();aktionen([])}
+function kennenText(){
+  const K=U.kennen;
+  if(U.frage&&U.frage.offen){pipText(PIP.minute);sagen(U.text);aktionen([{id:'los',text:'Los',haupt:true},{id:'noch',text:'Noch üben'}],true);return}
+  if(K.teil==='frei')pipText(PIP.frei(U.inst));
+  else{const z=K.ziel;pipText(U.th?PIP.zielTon(U.liste[z.knopf].name):PIP.zielKnopf(U.inst,z.knopf,z.art))}
+  sagen(U.text)}
+function kennenNeuesZiel(){
+  const K=U.kennen;if(K.beutel.length===0)K.beutel=kennenBeutel(K.ziele.length,Math.random,K.letzter);
+  K.letzter=K.beutel.shift();K.ziel=K.ziele[K.letzter];K.teil='ziel';K.erfolgT=0;K.weiterAb=0;K.ghost=null;kennenText()}
+function kennenDruck(knopf){
+  const K=U.kennen;K.n++;K.gespielt.add(knopf);
+  if(K.teil==='frei'){if(K.gespielt.size>=U.liste.length&&(U.liste.length>1||K.n>=3)&&!K.weiterAb)K.weiterAb=performance.now()+1000;return}
+  if(K.erfolgT)return;
+  if(knopf!==K.ziel.knopf){K.ghost={knopf,t:performance.now()};return}
+  if(!U.hold)kennenErfolg()}
+function kennenErfolg(){const K=U.kennen;K.erfolgT=performance.now();K.weiterAb=K.erfolgT+1100;pipText(PIP.fein);sagen(U.text)}
+
+/* ---------- Einstimmen ---------- */
+async function einstimmenStart(){
+  const sp=speicherLesen(),erst=einstimmenAnzahl(sp,U.inst)===0,oboe=!sp.oboe&&!schlagwerk(U.inst);
+  einstimmenZaehlen(sp,U.inst);if(oboe)sp.oboe=true;speicherSchreiben(sp);
+  const P=EINSTIMM.schlag,n=U.th?U.liste.length:INSTRUMENTE[U.inst].knoepfe.length;
+  U.art='einstimmen';U.z2=null;U.T0=null;U.endeT=null;U.fertigT=null;U.klickNr=-EINSTIMM.vorzaehlen;U.anz=null;
+  U.einst={erst,oboe,P,reihe:einstimmReihe(U.inst,n,opt.drueckeMin?+opt.drueckeMin():0)};
+  pipText(erst?PIP.rahmen(U.inst):PIP.rahmenKurz(U.inst));sagen(U.text);
+  aktionen(erst?[]:[SCHON(U.inst)]);
+  const mein=U;try{await U.geladen}catch(e){}
+  if(U!==mein||U.art!=='einstimmen')return;
+  const vorlauf=oboe?3.2:erst?4.5:1.5;
+  if(oboe)klingen(tonWaehlen(toeneFuer('floete'),69),.7);   // Ersatz für das a der Oboe: der Ton a4 der Flöte (ein Einzelton der Oboe liegt nicht im Projekt)
+  U.T0=uhr()+vorlauf+EINSTIMM.vorzaehlen*P;U.z2=einstimmenNeu(U.einst.reihe,{schlag:P});
+  window.__takt.einstimmen={abw:[],ergebnis:null,reihe:U.einst.reihe,T0:U.T0}}
+function einstimmenFertig(ueberspringen){
+  if(!U||U.art!=='einstimmen'||U.fertigT)return;
+  U.fertigT=uhr();
+  if(!ueberspringen&&U.z2){
+    const sp=speicherLesen(),erg=einstimmenErgebnis(U.z2.abw,sp.versatz,{mindest:EINSTIMM.mindest});
+    if(erg.uebernommen){sp.versatz=erg.wert;speicherSchreiben(sp);if(opt.beiVersatz)opt.beiVersatz()}
+    window.__takt.einstimmen={abw:U.z2.abw.slice(),ergebnis:erg,reihe:U.einst.reihe,T0:U.T0,verpasst:U.z2.verpasst}}
+  else window.__takt.einstimmen={abw:[],ergebnis:{wert:null,uebernommen:false,grund:'übersprungen'},reihe:U.einst.reihe,T0:U.T0};
+  if(ueberspringen){U.z=ablaufSchritt(U.z,'fertig');U.aktKey=null;phaseAn(U.z.phase);return}
+  pipText(PIP.fertig(U.inst));sagen(U.text);aktionen([])}
+function einstimmenSchritt(){
+  const z=U.z2;if(!z||!U.T0)return;
+  const P=z.schlag,jetztU=uhr(),tr=jetztU-U.T0;
+  if(!z.fertig){
+    while(U.klickNr<=Math.floor((tr+.3)/P)&&U.klickNr<z.b0+4){const b=U.klickNr++;klingen(klickTon(true),.55,U.T0+b*P+kuenstlich()/1000)}
+    U.z2=einstimmenZeit(z,tr).z}
+  if(U.z2.fertig&&!U.fertigT){if(!U.endeT)U.endeT=jetztU;einstimmenFertig(false)}
+  if(U.fertigT&&jetztU-U.fertigT>1.4&&U.art==='einstimmen'){U.z=ablaufSchritt(U.z,'fertig');U.aktKey=null;phaseAn(U.z.phase);return}
+  // der Knopf des Platzes blinkt einen Schlag vor dem Druck; die Bildschirmleser hören beim Wechsel des Platzes, welcher Knopf blinkt
+  const a=einstimmenAnzeige(U.z2,tr-kuenstlich()/1000);U.anz=a;
+  const kn=$('knoepfe').children;for(let i=0;i<kn.length;i++)kn[i].classList.toggle('blinkt',a.knopf===i&&a.blinkt);
+  const platz=U.z2.fertig?'':U.z2.pos+'/'+U.z2.b0;
+  if(a.knopf>=0&&a.blinkt&&U.sagePlatz!==platz){U.sagePlatz=platz;const it=U.liste[a.knopf];sagen(U.th?`Knopf ${tonSprech(it.name)} blinkt`:`Knopf ${it.name} blinkt`)}
+  if(a.vor>0&&U.text!==PIP.vorzaehlen)pipText(PIP.vorzaehlen);
+  else if(a.vor===0&&tr>=0&&U.text===PIP.vorzaehlen)pipText(PIP.rahmenKurz(U.inst))}
+
+/* ---------- Eingaben der Übung ---------- */
+function uebungTon(knopf){
+  const T=toeneFuer(U.inst);
+  if(U.th)return klingen(tonFuerMidi(U.inst,U.liste[knopf].midi),.8);
+  if(melodisch(U.inst))return klingen(tonFuerMidi(U.inst,U.liste[0].midi),.8);
+  return klingen(grundInstrument(U.inst)==='triangel'?T.offen:(knopf?T.schlag:T.schuettler),.8)}
+function uebungDruck(knopf,id){
+  if(!U||U.halten.has(id)||!U.liste[knopf])return;
+  const t=uhr();U.gedrueckt++;U.hell[knopf]=performance.now();
+  const ton=uebungTon(knopf);U.halten.set(id,{ton,knopf,t0:t});
+  if(U.art==='einstimmen'){
+    if(U.z2&&U.T0){
+      const r=einstimmenDruck(U.z2,knopf,t-U.T0);U.z2=r.z;
+      if(r.art==='ok')window.__takt.einstimmen.abw=U.z2.abw.slice();
+      if(U.z2.fertig&&!U.endeT)U.endeT=t}
+    aktionen(U.fertigT||(U.z2&&U.z2.fertig)?[]:[SCHON(U.inst)])}   // beim ersten Mal erscheint „Schon eingestimmt“ erst nach dem ersten Ton
+  if(U.art==='kennen')kennenDruck(knopf);
+  if(ton&&U.th)setTimeout(()=>ton.los(),180);
+  window.__takt.letzterDruck={knopf,g:t-(U.T0||0),i:-1}}
+function uebungLass(id){
+  const h=U&&U.halten.get(id);if(!h)return;U.halten.delete(id);
+  const dauer=uhr()-h.t0;
+  if(h.ton&&!U.th)setTimeout(()=>h.ton.los(),Math.max(0,180-dauer*1000));
+  const K=U.kennen;
+  if(U.art==='kennen'&&U.hold&&K.teil==='ziel'&&!K.erfolgT&&h.knopf===K.ziel.knopf&&haltenPasst(K.ziel.art,dauer))kennenErfolg()}
+
+/* ---------- Zeichnen der Übung ---------- */
+function lageU(w,h){
+  const perk=U.perk,A=Math.max(10,Math.min(h*.09,26)),kr=perk?0:U.kreuze||0,cy=h*(U.th&&U.th.namenNoten?.68:.62);
+  const links=8+A*2.7+kr*A+A*1.7;
+  return{A,cy,perk,xk:w*.5,clip:links-A*.3,pps:1,links,kopfB:A*1.6,y:s=>cy+2*A-s*A/2,kr}}
+function zeichneU(){
+  const c=cv(),{w,h,d}=groesse(),x=c.getContext('2d'),ms=performance.now(),nun=uhr();
+  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);
+  L=lageU(w,h);const{A,cy,perk,xk,y}=L,n=U.liste.length,K=U.kennen,ziel=U.art==='kennen'&&K&&K.teil==='ziel'&&K.ziel;
+  staffLinien(x,w,h,perk);
+  if(!perk){pfad(x,SCHLUESSEL_PFAD,8+A*1.2,y(2),A,A*.25);
+    for(let k=0;k<L.kr;k++){const b=KREUZ_REIHE[k];pfad(x,KREUZ_PFAD,8+A*2.8+k*A*1.0,y(KREUZ_STUFE[b]),A/3.2,A*.13)}}
+  else{x.fillStyle=INK;x.fillRect(8+A*.6,cy-A,A*.35,A*2);x.fillRect(8+A*1.3,cy-A,A*.35,A*2)}
+  const rr=knopfLage(perk?n:1,0).r*A,yn=Math.max(A*1.2,cy-2*A-A*(U.th&&U.th.namenNoten?4.7:3.6));
+  const ort=it=>perk?(U.inst==='tamburin'?cy+knopfLage(2,it.knopf).dy*A:cy):y(it.stufe);
+  const zeichneEine=(px,it,o)=>{
+    const py=ort(it),dir=perk?(U.inst==='tamburin'&&it.knopf?'ab':'auf'):(it.stufe>=4?'ab':'auf'),form=notenForm(o.achtel||2),lit=o.lit;
+    const farbe=U.th&&U.th.farbigeBalken?it.farbe:'#f2b705',op={alpha:o.alpha,fill:lit?farbe:INK,fillHell:lit?farbe:'#fff',stiel:perk?A*3:Math.max(A*3.5,dir==='auf'?py-cy:cy-py)};
+    if(!perk){op.stufe=it.stufe;op.vz=it.vz;op.aufLinie=it.stufe%2===0}
+    note(x,px,py,form,dir,op);
+    if(o.name&&U.th&&U.th.namenNoten&&!perk)noteName(x,px,py,dir,U.th.knoepfe[it.knopf],o.alpha,yn,op.stiel)};
+  U.notenOrt=[];
+  if(ziel){
+    const it=U.liste[ziel.knopf],ok=K.erfolgT>0,py=ort(it);
+    zeichneEine(xk,it,{alpha:1,lit:ok,name:true,achtel:ziel.art==='lang'?4:2});
+    x.beginPath();x.arc(xk,py,rr,0,6.2832);x.lineWidth=ok?A*.42:A*.3;x.strokeStyle=ok?INK:'#7a2e1d';x.stroke();
+    if(ok){const mx=xk+rr*.78,my=py-rr*.78,q=A*.62;x.beginPath();x.arc(mx,my,q,0,6.2832);x.fillStyle='#2e8b3d';x.fill();x.beginPath();x.moveTo(mx-q*.5,my);x.lineTo(mx-q*.1,my+q*.4);x.lineTo(mx+q*.55,my-q*.4);x.strokeStyle='#fff';x.lineWidth=A*.16;x.lineCap='round';x.lineJoin='round';x.stroke()}
+    if(U.hold){   // der Balken zeigt die Länge: so lang muss der Knopf gehalten werden (kurz: bis zur Marke), er füllt sich beim Halten
+      const hh=[...U.halten.values()].find(q=>q.knopf===ziel.knopf),pps=A*6,len=(ziel.art==='lang'?LANG_MIN:.25)*pps,bx=xk+rr*1.5,by=py-A*.5,bh=A,dauer=hh?nun-hh.t0:0;
+      x.save();x.globalAlpha=.3;x.fillStyle=it.farbe;balkenRand(x,bx,by,len,bh);x.fill();x.restore();
+      if(dauer>0){x.save();x.globalAlpha=.9;x.fillStyle=it.farbe;balkenRand(x,bx,by,Math.min(len,Math.max(bh,dauer*pps)),bh);x.fill();x.restore()}
+      x.strokeStyle='#7a2e1d';x.lineWidth=A*.14;x.beginPath();x.moveTo(bx+len,by-A*.3);x.lineTo(bx+len,by+bh+A*.3);x.stroke()}
+    if(K.ghost&&ms-K.ghost.t<1100){const g=K.ghost,a=1-(ms-g.t)/1100;zeichneEine(xk+A*6,U.liste[g.knopf],{alpha:Math.max(.05,a),lit:true,name:true})}}
+  else{
+    const sp=Math.min(A*8,(w-2*L.links)/Math.max(1,n)),mitte=(L.links+w)/2;
+    const a=U.art==='einstimmen'?U.anz:null;
+    U.liste.forEach((it,i)=>{
+      const px=n===1?xk:mitte+(i-(n-1)/2)*sp*(perk?.7:1),gedr=[...U.halten.values()].some(q=>q.knopf===i),jung=U.hell[i]&&ms-U.hell[i]<480,lit=gedr||jung||(a&&a.knopf===i),alpha=lit?1:(U.art==='einstimmen'?.4:.7);
+      zeichneEine(px,it,{alpha,lit,name:true});U.notenOrt.push({knopf:i,x:px,y:ort(it)});
+      if(a&&a.knopf===i&&(a.jetzt||a.blinkt)){x.beginPath();x.arc(px,ort(it),rr*(a.jetzt?1.25:1.05),0,6.2832);x.lineWidth=a.jetzt?A*.4:A*.18;x.strokeStyle=a.jetzt?'#d9731a':'rgba(217,115,26,.55)';x.stroke()}})}
+  // Einstimmen: Zahlen beim Vorzählen und ein Zeichen, das mit jedem Schlag aufleuchtet (sichtbar und hörbar)
+  if(U.art==='einstimmen'&&U.T0&&U.z2){
+    const P=U.z2.schlag,tv=nun-U.T0-kuenstlich()/1000,a=U.anz||einstimmenAnzeige(U.z2,tv),ph=tv>=-EINSTIMM.vorzaehlen*P?((tv/P)%1+1)%1:1,nah=ph<.22;
+    x.beginPath();x.arc(w-A*2.4,A*2.2,A*1.1*(ruhig()?1:1+.3*Math.max(0,1-ph/.25)),0,6.2832);x.fillStyle=nah?'#d9731a':'#e8b98a';x.fill();
+    if(a.vor>0){x.fillStyle='#2b2118';x.textAlign='center';x.textBaseline='middle';x.font=`800 ${Math.round(A*4)}px system-ui,sans-serif`;x.fillText(String(EINSTIMM.vorzaehlen+1-a.vor),xk,yn+A*.5)}}
+  x.globalAlpha=1}
+function uebungSchleife(){
+  rahmen=0;if(!U)return;
+  const ms=performance.now();
+  if(U.art==='einstimmen')einstimmenSchritt();
+  if(!U)return;
+  if(U.art==='kennen'&&U.kennen){
+    const K=U.kennen;
+    if(K.weiterAb&&ms>=K.weiterAb)kennenNeuesZiel();
+    if(U.frage&&frageFaellig(U.frage,uhr())){U.frage=frageStellen(U.frage);kennenText()}}
+  zeichneU();
+  if(U)rahmen=requestAnimationFrame(uebungSchleife)}
+$('bahn').addEventListener('pointerdown',ev=>{   // die Note antippen: ihr Knopf klingt und leuchtet (Note zum Knopf, die Gegenrichtung zu „Knopf zur Note“)
+  if(!U||U.art==='einstimmen'||!U.notenOrt.length)return;
+  const r=cv().getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let b=null,bd=(L?L.A:14)*2.4;
+  for(const o of U.notenOrt){const dd=Math.hypot(o.x-px,o.y-py);if(dd<bd){bd=dd;b=o}}
+  if(!b)return;const id='c'+ev.pointerId,kn=$('knoepfe').children[b.knopf];
+  uebungDruck(b.knopf,id);if(kn)kn.classList.add('an');setTimeout(()=>{if(kn)kn.classList.remove('an');uebungLass(id)},260)});
 
 /* ---------- Schnittstelle ---------- */
 function speicherLesen(){if(opt.speicher)return opt.speicher.lesen();try{const j=JSON.parse(localStorage.getItem(SPEICHER)||'{}');return j&&typeof j==='object'?j:{}}catch(e){return{}}}
@@ -569,14 +798,15 @@ function versatzLoeschen(){const j=speicherLesen();delete j.versatz;speicherSchr
 function zerstoeren(){
   if(tot)return;
   if(S){if(S.zg)S.zg.stopp();for(const h of S.halten.values())h.ton&&h.ton.los();S=null}
+  U=null;
   tot=true;cancelAnimationFrame(rahmen);rahmen=0;
   document.removeEventListener('keydown',tasteAn);document.removeEventListener('keyup',tasteAus);document.removeEventListener('visibilitychange',sichtbar);window.removeEventListener('resize',groesser);
   wurz.remove();if(window.__takt&&window.__takt.kern===api)delete window.__takt}
 document.addEventListener('keydown',tasteAn);document.addEventListener('keyup',tasteAus);
 document.addEventListener('visibilitychange',sichtbar);window.addEventListener('resize',groesser);
 $('stopp').addEventListener('click',abbrechen);
-const api={laden,starten,abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!S,gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,stufeFuer,stufeMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
-window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},get schwer(){return S?S.schwer:null},get th(){return S?S.th:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst)},api:T};
+const api={laden,starten:(e0,probe)=>einstimmenAn()?uebungStart(e0,probe):rundeStarten(e0,probe),abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!(S||U),gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,stufeFuer,stufeMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
+window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},get schwer(){return S?S.schwer:null},get th(){return S?S.th:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get uebung(){return U},uhr,get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst)},api:T};
 knoepfeBauen();zeichne(0);
 return api}
 

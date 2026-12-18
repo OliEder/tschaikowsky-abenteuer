@@ -150,3 +150,10 @@ test('nsStufeAngebot: Flöte, Harfe und Klavier, nur nach einer guten Runde, nic
   assert.equal(A.nsStufeAngebot('harfe',1,true,false).nr,2);assert.equal(A.nsStufeAngebot('klavier',3,true,false).nr,4);assert.equal(A.nsStufeAngebot('glockenspiel',1,true,false),null);assert.equal(A.nsStufeAngebot('tamburin',1,true,false),null);
 });
 test('nsErklaerungToene: kurz, nennt Knopf je Tonhöhe, Namen und Balken',()=>{const t=A.nsErklaerungToene();assert.ok(t.length<260);assert.match(t,/Knopf/);assert.match(t,/Name/);assert.match(t,/Balken/)});
+
+test('Einstimmen und Kennenlernen sind im Spiel aus: das Fenster im Spiel schaltet den Schalter des Kerns nicht ein, nur die Werkstatt tut es',()=>{
+  const fs=require('node:fs'),m=fs.readFileSync(__dirname+'/../ansicht/raetsel/mittippen.js','utf8'),w=fs.readFileSync(__dirname+'/../werkstatt/takt/takt.js','utf8');
+  assert.doesNotMatch(m,/einstimmen|verzoegerung|frageSekunden|drueckeMin/);
+  assert.match(w,/einstimmen:\(\)=>einst\.uebung/);
+  const k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8');
+  assert.match(k,/function einstimmenAn\(\)\{return typeof opt\.einstimmen==='function'\?!!opt\.einstimmen\(\):!!opt\.einstimmen\}/,'ohne die Option bleibt der Schalter aus')});
