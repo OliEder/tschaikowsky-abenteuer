@@ -11,7 +11,7 @@ RAEUME.foyer={titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:fals
    {id:'tsch_anfang',art:'gespraech',x:67,y:86,cap:'Tschaikowski',figur:'tsch',zeige:{nicht:['pip_da']},gefuehrt:true,
     start:[{wenn:['hat_karte'],knoten:'stolpern'},{knoten:'anfang'}],
     knoten:{
-     anfang:{lines:['E|Sankt Petersburg, kurz vor Weihnachten. Im Foyer des Mariinski-Theaters ist es warm und hell.','E|Du tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ geprobt.'],optionen:[
+     anfang:{lines:['E|Sankt Petersburg, im Dezember. Im Foyer des Mariinski-Theaters ist es warm und hell.','E|Du tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ geprobt.'],optionen:[
        {text:'Wer kommt denn da so eilig?',weiter:'tsch'}]},
      tsch:{lines:['T|Ah, du bist aus der Kindergruppe! Ich bin Pjotr Iljitsch Tschaikowski, der Komponist.','T|Ich habe die Musik zum Nussknacker geschrieben. Und jetzt ist etwas Schlimmes passiert!'],optionen:[
        {text:'Was ist denn passiert?',weiter:'weg'}]},

@@ -453,7 +453,7 @@ test('Am Pult für Blatt 2: der Marsch, Vergleiche mit Walzer und Zuckerfee, Ler
   const p=ort('arbeitszimmer','notenpult2');
   assert.equal(p.raetsel.benennen,'marsch');assert.deepEqual(Object.keys(p.raetsel.vergleich).sort(),['walzer','zuckerfee']);
   assert.deepEqual([p.blatt,p.flagge,p.mit,p.nimmt],['b2','blatt2_benannt','notenblatt2',true]);assert.deepEqual(p.braucht,['tsch_blatt2']);
-  assert.match(p.nach.join(' '),/eins, zwei, eins, zwei/);assert.match(p.nach.join(' '),/Weihnachtsfeier/);
+  assert.match(p.nach.join(' '),/eins, zwei, drei, vier/);assert.match(p.nach.join(' '),/Weihnachtsfeier/);
   const z=nachBlatt1({blatt2_suche:true,blatt2_ganz:true,'kennt:marsch':true});z.tasche=['karte','notenblatt2'];
   assert.deepEqual(WELT.ausloesen(z,RAEUME,'notenpult2'),{art:'gespraech',ort:'tsch',knoten:'gefunden2',von:'notenpult2'});
   WELT.waehle(z,RAEUME,'tsch','gefunden2',0);assert.equal(z.flaggen.tsch_blatt2,true);
@@ -556,24 +556,179 @@ test('Klavier bei Tschaikowski: selbst spielen alle gehörten und benannten Melo
 });
 
 /* ---- K27: Melodieinstrumente bekommt das Kind von Menschen: der Drehorgelspieler schenkt die Flöte ---- */
-test('Drehorgelspieler: erst nach dem Hören der Drehorgel bittet er ums Drehen; im Takt gedreht, schenkt er die Flöte, danach wieder wie immer',()=>{
-  const s=ort('markt','spieler');
-  assert.deepEqual(s.start[0],{wenn:['kennt:marsch'],nicht:['instrument:floete'],knoten:'bitte'});
-  assert.equal(WELT.ausloesen(amMarkt(),RAEUME,'spieler').knoten,'hallo','vor dem Hören keine Bitte');
-  const z=amMarkt({'gehoert:marsch':true,'kennt:marsch':true});
+/* ---- Grischa, der Drehorgelspieler (Entscheidungen 18.12.2026): Bitte, Kennenlernen, Begrüßungen mit Antworten, die seinen Satz aufgreifen; erledigte Fragen verschwinden; das Kind siezt ihn ---- */
+const grischa=()=>ort('markt','spieler');
+/* ein Gespräch von Hand spielen: Antworten nach Text wählen, Zustand z bleibt der des Kindes; liest Wissen wie die Ansicht */
+const spiele=(z,kid,...texte)=>{for(const t of texte){const k=WELT.knoten(z,RAEUME,'spieler',kid);if(k.wissen)WELT.gelesen(z,k.wissen);
+    const a=k.optionen.find(o=>o.text===t);assert.ok(a,'Antwort fehlt in '+kid+': '+t+' (da: '+k.optionen.map(o=>o.text).join(' | ')+')');
+    const w=WELT.waehle(z,RAEUME,'spieler',kid,a.i);assert.ok(w.ok);kid=w.weiter;if(!kid)return null}return kid};
+const GEBEN=['Ja, gern!','Geschafft!','Gern geschehen!','Vielen Dank!','Freut mich, Grischa!'];
+const nachGeschenk=(f={})=>{const z=amMarkt(f);spiele(z,WELT.ausloesen(z,RAEUME,'spieler').knoten,...GEBEN);return z};
+const optTexte=(z,kid)=>WELT.knoten(z,RAEUME,'spieler',kid).optionen.map(o=>o.text);
+const FENSTER={wieder1:{},wieder2:{blatt_ganz:true,tsch_blatt1:true},wieder3:{blatt_ganz:true,tsch_blatt1:true,akt1_ende:true,akt2_ende:true},
+  wieder4:{blatt_ganz:true,tsch_blatt1:true,akt1_ende:true,akt2_ende:true,auftrag3:true,akt3_ende:true,auftrag4:true},wieder5:{blatt_ganz:true,tsch_blatt1:true,akt1_ende:true,akt2_ende:true,auftrag3:true,akt3_ende:true,auftrag4:true,akt4_ende:true}};
+const besuch=(f,spaeter)=>{const z=nachGeschenk(f);Object.assign(z.flaggen,f);return z};
+test('Grischa, erster Kontakt: Er spricht das Kind an und bittet ums Kurbeln, auch ohne dass es die Drehorgel gehört hat; „Später“ ist möglich und die Bitte kommt wieder',()=>{
+  const z=amMarkt();
   assert.equal(WELT.ausloesen(z,RAEUME,'spieler').knoten,'bitte');
-  const b=WELT.knoten(z,RAEUME,'spieler','bitte');assert.deepEqual(b.optionen.map(o=>o.text),['Ja, gern!','Später vielleicht.']);
-  assert.equal(WELT.waehle(z,RAEUME,'spieler','bitte',1).weiter,'hallo','wer nicht will, kommt zu den übrigen Fragen');
-  assert.equal(WELT.waehle(z,RAEUME,'spieler','bitte',0).weiter,'drehen');
+  const b=WELT.knoten(z,RAEUME,'spieler','bitte');assert.match(b.lines.join(' '),/Finger/);assert.match(b.lines.join(' '),/kurbeln/);
+  assert.deepEqual(b.optionen.map(o=>o.text),['Ja, gern!','Später vielleicht.']);
+  assert.equal(spiele(z,'bitte','Später vielleicht.'),'spaeter');assert.equal(spiele(z,'spaeter','Bis bald!'),null);
+  assert.ok(!z.flaggen['instrument:floete']&&!z.tasche.includes('floete'));
+  assert.equal(WELT.ausloesen(z,RAEUME,'spieler').knoten,'bitte','nach „Später“ beginnt das nächste Gespräch wieder mit der Bitte');
+  const o=amMarkt({'gehoert:marsch':true,'kennt:marsch':true});assert.equal(WELT.ausloesen(o,RAEUME,'spieler').knoten,'bitte_orgel','wer schon selbst gekurbelt hat, wird darauf angesprochen');
+  assert.notEqual(WELT.knoten(o,RAEUME,'spieler','bitte_orgel').lines.join(),b.lines.join(),'nicht wortgleich');
+});
+test('Grischa: erst die Aufforderung mit dem Taktknopf (eins, zwei, drei, vier: der Marsch steht im Viervierteltakt), danach sein Lob, dann Flöte und Vorstellung (nur der Name, kein Du-Angebot)',()=>{
+  assert.equal(KATALOG.melodien.marsch.takt,'4/4');
+  const z=amMarkt();let k=WELT.ausloesen(z,RAEUME,'spieler').knoten;
+  k=spiele(z,k,'Ja, gern!');assert.equal(k,'drehen');
   const d=WELT.knoten(z,RAEUME,'spieler','drehen');
-  assert.deepEqual(d.takt,{melodie:'marsch',fassung:'drehorgel'});assert.match(d.lines.join(' '),/eins, zwei, eins, zwei/);
+  assert.deepEqual(d.takt,{melodie:'marsch',fassung:'drehorgel'});assert.match(d.lines[0],/eins, zwei, drei, vier/);assert.ok(!/Genau im Takt|Finger/.test(d.lines.join(' ')),'das Lob kommt erst danach');
+  assert.ok(!/Marsch/.test(d.lines.join(' ')),'der Name steht nur an der Drehorgel');
+  k=spiele(z,k,'Geschafft!');assert.equal(k,'lob');
+  const l=WELT.knoten(z,RAEUME,'spieler','lob');assert.equal(l.takt,undefined);assert.match(l.lines[0],/^D\|Genau im Takt! Jetzt sind meine Finger wieder warm\.$/);
   assert.ok(!z.flaggen['instrument:floete']);
-  assert.equal(WELT.waehle(z,RAEUME,'spieler','drehen',0).weiter,'geschenk');
-  assert.equal(z.flaggen['instrument:floete'],true);
-  const g=WELT.knoten(z,RAEUME,'spieler','geschenk');
-  assert.equal(g.zeigt,'tasche');assert.match(g.lines.join(' '),/steckt in deiner Tasche/);assert.match(g.lines[0],/^D\|.*als Junge/);
-  assert.deepEqual(WELT.notizbuch(z,KATALOG,RAEUME).melodien.find(m=>m.id==='marsch').spielbarMit,[{id:'floete',name:'Querflöte'}]);
-  assert.equal(WELT.ausloesen(z,RAEUME,'spieler').knoten,'hallo','die Bitte kommt nur einmal');
+  k=spiele(z,k,'Gern geschehen!');assert.equal(k,'geschenk');assert.equal(z.flaggen['instrument:floete'],true);assert.ok(z.tasche.includes('floete'));
+  const g=WELT.knoten(z,RAEUME,'spieler','geschenk');assert.equal(g.zeigt,'tasche');assert.match(g.lines[0],/^D\|.*als Junge/);assert.match(g.lines[1],/steckt in deiner Tasche/);
+  k=spiele(z,k,'Vielen Dank!');assert.equal(k,'vorstellung');
+  const v=WELT.knoten(z,RAEUME,'spieler','vorstellung').lines.join(' ');
+  assert.match(v,/Ich heiße übrigens Grischa/);assert.match(v,/viele Jahre auf diesem Markt/);assert.match(v,/Leute vom Theater kaufen bei mir Mandeln/);
+  assert.ok(!/\bDu\b|\bdu\b.*\bzu mir\b|duzen|Sag ruhig/.test(v),'er bietet das Du nicht an');
+  assert.match(WELT.knoten(z,RAEUME,'spieler','scharmanka').lines.join(' '),/Scharmanka/);
+  assert.deepEqual(WELT.notizbuch(z,KATALOG,RAEUME).melodien,[],'der Mann nennt den Namen des Marschs nicht');
+  assert.equal(WELT.ausloesen(z,RAEUME,'spieler').knoten,'wieder1_a','die Bitte kommt nur einmal');
+});
+test('Grischa und die Drehorgel: auf beiden Wegen hört das Kind den Marsch, erfährt seinen Namen, hat die Flöte und hat_gehoert; nichts wird unerreichbar',()=>{
+  const ziel=z=>[z.flaggen['instrument:floete'],z.flaggen['kennt:marsch'],z.flaggen['gehoert:marsch'],z.flaggen.hat_gehoert,z.tasche.includes('floete')];
+  const a=nachGeschenk(); // zuerst der Mann
+  assert.equal(a.flaggen['kennt:marsch'],undefined,'noch ohne Namen');
+  const ra=WELT.ausloesen(a,RAEUME,'drehorgel');assert.equal(ra.art,'hoeren');assert.equal(ra.erstmals,true);assert.match(ra.lines.join(' '),/Marsch/);
+  assert.deepEqual(ziel(a),[true,true,true,true,true]);
+  const b=amMarkt(); // zuerst die Orgel
+  assert.equal(WELT.ausloesen(b,RAEUME,'drehorgel').art,'hoeren');assert.equal(b.flaggen['instrument:floete'],undefined);
+  spiele(b,WELT.ausloesen(b,RAEUME,'spieler').knoten,'Ja, gern!','Geschafft!','Gern geschehen!');
+  assert.deepEqual(ziel(b),[true,true,true,true,true]);
+  assert.equal(WELT.notizbuch(a,KATALOG,RAEUME).melodien.find(m=>m.id==='marsch').name,'Marsch');
+  assert.equal(lauf('haupt_akt1',RAEUME,KOMBI,ZIEL_AKT1).loesbar,true);
+});
+const THEATER=/vom Theater/,SCHLOSS=/Schloss/;
+const gruss=z=>WELT.ausloesen(z,RAEUME,'spieler').knoten;
+const eilig=(z)=>{const k=spiele(z,gruss(z),'Mir ist warm, ich bin den ganzen Weg gerannt.');assert.match(k,/^eilig_/);return k};
+test('Grischa: erst nach dem Kennenlernen die Fragen; drei Zustände des Tipps: (a) Tipp fehlt: Theaterfrage, (b) Tipp gehört, Schloss zu: Nachfrage in eigenen Worten, (c) Schloss offen: nichts mehr zum Gehilfen',()=>{
+  for(const k of['bitte','bitte_orgel','spaeter','drehen','lob','geschenk'])assert.ok(!optTexte(amMarkt(),k).some(t=>/Papier|Theater|Schloss/.test(t)),'vor dem Kennenlernen keine Fragen: '+k);
+  /* (a) */
+  const z=nachGeschenk();assert.match(gruss(z),/^wieder1_a$/);
+  let e=eilig(z);assert.equal(e,'eilig_a');
+  assert.deepEqual(optTexte(z,e),['Kennen Sie jemanden vom Theater, Grischa?','Haben Sie hier Papier gesehen?','Das verrate ich nicht!'],'erst Theater, dann Papier');
+  assert.equal(spiele(z,e,'Kennen Sie jemanden vom Theater, Grischa?'),'gehilfe');
+  assert.deepEqual(optTexte(z,'gehilfe'),['Danke für den Tipp, Grischa!']);
+  assert.equal(spiele(z,'gehilfe','Danke für den Tipp, Grischa!'),null);assert.equal(z.flaggen['gelernt:tipp_gehilfe'],true);
+  /* (b) Nachfrage in eigenen Worten, mit neu formulierter Antwort; die weitere Nachfrage gleich danach, nicht beim nächsten Besuch */
+  assert.equal(gruss(z),'wieder1_b');e=eilig(z);assert.equal(e,'eilig_b');
+  assert.deepEqual(optTexte(z,e),['Ich komme beim Schloss im Büro nicht weiter, Grischa.','Haben Sie hier Papier gesehen?','Das verrate ich nicht!']);
+  assert.ok(!optTexte(z,e).some(t=>THEATER.test(t)),'die Theaterfrage nicht noch einmal');
+  assert.equal(spiele(z,e,'Ich komme beim Schloss im Büro nicht weiter, Grischa.'),'tipp2');
+  const t1=WELT.knoten(z,RAEUME,'spieler','tipp2').lines.join(' '),t0=WELT.knoten(z,RAEUME,'spieler','gehilfe').lines.join(' ');
+  assert.notEqual(t1,t0);assert.ok(!/Hausnummer/.test(t1),'neu formuliert, nicht wiederholt');
+  assert.deepEqual(optTexte(z,'tipp2'),['Das hilft mir noch nicht weiter, Grischa.','Danke, Grischa!']);
+  assert.equal(spiele(z,'tipp2','Das hilft mir noch nicht weiter, Grischa.'),'tipp3');
+  assert.notEqual(WELT.knoten(z,RAEUME,'spieler','tipp3').lines.join(' '),t1);spiele(z,'tipp3','Danke, Grischa!');
+  assert.ok(!optTexte(z,eilig(z)).some(t=>THEATER.test(t)||SCHLOSS.test(t)),'beide Nachfragen sind beantwortet: keine dritte Wahl');
+  /* (c) Schloss offen: alles zum Gehilfen ist weg, auch ohne Tipp */
+  const o=nachGeschenk({'geklaert:jahr1892':true});assert.equal(gruss(o),'wieder1_c');
+  assert.ok(!optTexte(o,'vorstellung').some(t=>THEATER.test(t)||SCHLOSS.test(t)));
+  assert.ok(!optTexte(o,eilig(o)).some(t=>THEATER.test(t)||SCHLOSS.test(t)));
+  const o2=nachGeschenk({'geklaert:jahr1892':true,'gelernt:tipp_gehilfe':true});assert.equal(gruss(o2),'wieder1_c');
+  /* Zustände b1 und b2 gibt es nur mit offenem Schloss nicht: bei offenem Schloss jedes Gelernte egal */
+  /* Vorstellung: Theaterfrage nur im Zustand (a) */
+  const v=amMarkt();spiele(v,gruss(v),'Ja, gern!','Geschafft!','Gern geschehen!','Vielen Dank!');
+  assert.deepEqual(optTexte(v,'vorstellung'),['Kennen Sie jemanden vom Theater, Grischa?','Wie heißt Ihre Drehorgel?','Freut mich, Grischa!']);
+  spiele(v,'vorstellung','Kennen Sie jemanden vom Theater, Grischa?','Danke für den Tipp, Grischa!');
+  assert.ok(!optTexte(v,'vorstellung').some(t=>THEATER.test(t)),'schon gehört: weg');
+  /* Papier: nur einmal mit Auskunft, danach weg; nur eine Nachfrage in eigenen Worten, die gleich folgt; nach dem Fund weg */
+  const p=nachGeschenk();e=eilig(p);assert.equal(spiele(p,e,'Haben Sie hier Papier gesehen?'),'blatt');
+  assert.deepEqual(optTexte(p,'blatt'),['Ich finde den Stand nicht, Grischa.','Danke, Grischa!']);
+  assert.equal(spiele(p,'blatt','Ich finde den Stand nicht, Grischa.'),'blatt2');
+  const b2=WELT.knoten(z,RAEUME,'spieler','blatt2');assert.notEqual(b2.lines.join(' '),WELT.knoten(z,RAEUME,'spieler','blatt').lines.join(' '));
+  assert.ok(!/rechts|unter dem Stand|links/.test(b2.lines.join(' ')),'nie deutlicher als Pips zweite Stufe');
+  spiele(p,'blatt2','Danke, Grischa!');
+  assert.ok(!optTexte(p,eilig(p)).some(t=>/Papier/.test(t)),'die Papierfrage ist erledigt');
+  const w=nachGeschenk({zehn_uhr:true});assert.ok(!optTexte(w,eilig(w)).some(t=>/Papier/.test(t)),'Blatt gefunden: keine Papierfrage');
+  assert.deepEqual(optTexte(nachGeschenk({zehn_uhr:true}),'blatt').filter(t=>/Stand/.test(t)),[],'Blatt gefunden: auch keine Nachfrage zum Stand');
+});
+test('Grischa: der Tipp ist Hilfe und keine Voraussetzung; wer ihn nicht fragt, verpasst nichts am Hauptweg',()=>{
+  for(const[rid,o]of alleOrte()){const bed=[...(o.braucht||[]),...((o.zeige||{}).wenn||[]),...((o.zeige||{}).nicht||[])];
+    assert.ok(!bed.includes('gelernt:tipp_gehilfe'),rid+'.'+o.id)}
+  assert.ok(!ohneGespraeche(kopie(RAEUME)).markt.orte.some(o=>o.id==='spieler'));
+  assert.equal(loesbarOhne(()=>{},'grischa'),true,'ohne sein Gespräch bleibt das Spiel lösbar');
+  /* gewollt (18.12.2026): Theaterfrage und Nachfragen hängen an gelernt:tipp_gehilfe und geklaert:jahr1892; der Suchlauf wird größer (9686 auf 19370 Zustände) */
+  const W=PRUEFUNG.wirksameFlaggen(RAEUME);assert.ok(W.has('gelernt:tipp_gehilfe')&&W.has('geklaert:jahr1892'));
+  const flaggen=new Set(antworten(grischa()).flatMap(a=>[...(a.setzt||[]),...(a.braucht||[]),...(a.nicht||[])]));
+  assert.deepEqual([...flaggen].filter(f=>f.startsWith('g_')),[],'keine eigene Flagge (sie bräuchte einen Eintrag in tools/drehbuch.js und verdoppelte den Suchlauf)');
+});
+test('Grischa, spätere Besuche: je Stand ein Gruß; jede Begrüßung hat Antworten, die seinen Satz aufgreifen und ins Thema führen; jedes Thema genau einmal; zuletzt bleibt „Ich muss gleich weiter“',()=>{
+  const GRUSS={wieder1:/Kalt heute/,wieder2:/strahlst/,wieder3:/viel erlebt/,wieder4:/in der Luft/,wieder5:/summt/};
+  for(const[n,f]of Object.entries(FENSTER)){
+    const z=nachGeschenk();Object.assign(z.flaggen,f);
+    if(n>='wieder3')z.flaggen['geklaert:jahr1892']=true;
+    const k=gruss(z);assert.ok(k.startsWith(n),n+' ≠ '+k);
+    assert.match(WELT.knoten(z,RAEUME,'spieler',k).lines.join(' '),GRUSS[n],n);
+    const o=WELT.knoten(z,RAEUME,'spieler',k).optionen,rohe=grischa().knoten[k].optionen,themen=o.filter(a=>rohe[a.i].weiter&&!rohe[a.i].immer&&!THEATER.test(a.text)&&!SCHLOSS.test(a.text));
+    assert.ok(themen.length>=1,n+': keine Antwort, die auf seinen Satz eingeht');
+    assert.ok(o.some(a=>/gleich weiter/.test(a.text)),n+': „Ich muss gleich weiter“');
+    assert.ok(o.length<=4);
+    for(const t of themen){let kk=spiele(z,k,t.text);while(kk){const kn=WELT.knoten(z,RAEUME,'spieler',kk);kk=spiele(z,kk,kn.optionen[0].text)}}
+    const rest=optTexte(z,gruss(z));
+    for(const t of themen)assert.ok((n==='wieder1'&&/gerannt/.test(t.text))||!rest.includes(t.text),n+': besprochen, kommt nicht wieder: '+t.text); // „gerannt“ führt zu Theater, Schloss und Papier, getestet im Test davor
+    assert.ok(rest.some(t=>/gleich weiter/.test(t)),n+': der freundliche Wechsel bleibt');
+  }
+  /* Theaterfrage, Nachfragen und Papier nur dort, wo sie passen: früh (gerannt) und beim Strahlen (vor dem Fund des Schlosses); ab Akt 2 ist das Schloss offen */
+  for(const n of['wieder3','wieder4','wieder5'])for(const[kid,nd]of Object.entries(grischa().knoten))if(kid.startsWith(n))assert.ok(!nd.optionen.some(a=>THEATER.test(a.text)||SCHLOSS.test(a.text)),kid);
+  const z2=nachGeschenk();Object.assign(z2.flaggen,FENSTER.wieder2);delete z2.flaggen['geklaert:jahr1892'];assert.equal(gruss(z2),'wieder2_a');
+  assert.ok(optTexte(z2,'wieder2_a').includes('Ich suche jemanden vom Theater. Kennen Sie da wen?'),'passt zu „Du strahlst ja richtig!“');
+  spiele(z2,'wieder2_a','Ich suche jemanden vom Theater. Kennen Sie da wen?','Danke für den Tipp, Grischa!');
+  assert.equal(gruss(z2),'wieder2_b');assert.ok(optTexte(z2,'wieder2_b').includes('Nur halb: Das Zahlenschloss im Büro klemmt noch.'));
+  assert.ok(!optTexte(z2,'wieder2_b').some(t=>THEATER.test(t)));
+  spiele(z2,'wieder2_b','Nur halb: Das Zahlenschloss im Büro klemmt noch.','Danke, Grischa!');
+  assert.ok(!optTexte(z2,'wieder2_b').some(t=>THEATER.test(t)||SCHLOSS.test(t)),'die Nachfrage ist beantwortet');
+  z2.flaggen['geklaert:jahr1892']=true;assert.equal(gruss(z2),'wieder2_c');
+  /* ab dem Ende von Akt 1 ist das Schloss in jedem erreichbaren Zustand offen */
+  assert.ok(hauptAlle().every(z=>!z.flaggen.akt1_ende||z.flaggen['geklaert:jahr1892']),'akt1_ende ohne offenes Schloss');
+  /* Walze nur, wenn sie da ist (auftrag3); Aufführung nicht mehr nach akt4_ende; was das Kind behauptet, steht in seinen Bedingungen */
+  const z3=nachGeschenk();Object.assign(z3.flaggen,FENSTER.wieder3,{'geklaert:jahr1892':true});delete z3.flaggen.auftrag3;
+  assert.ok(!optTexte(z3,gruss(z3)).some(t=>/Walze/.test(t)),'die Walze gibt es noch nicht');
+  Object.assign(z3.flaggen,{auftrag3:true});assert.ok(optTexte(z3,gruss(z3)).some(t=>/Walze/.test(t)));
+  spiele(z3,gruss(z3),'Stimmt! Im Theater wird schon getanzt.','Ja, und wie!');assert.ok(!optTexte(z3,gruss(z3)).includes('Stimmt! Im Theater wird schon getanzt.'),'besprochen');
+  const z5=nachGeschenk();Object.assign(z5.flaggen,FENSTER.wieder5,{'geklaert:jahr1892':true});assert.ok(!optTexte(z5,gruss(z5)).some(t=>/bald ist es so weit/.test(t)));
+  const BEHAUPTET=[[/Tschaikowski!/,'tsch_blatt1'],[/ganzes Notenblatt/,'blatt_ganz'],[/Im Theater wird schon getanzt/,'akt2_ende'],[/neue Walze/,'auftrag3'],[/Aufführung gesehen/,'akt4_ende']];
+  for(const[kid,n]of Object.entries(grischa().knoten))for(const a of n.optionen)for(const[re,f]of BEHAUPTET)if(re.test(a.text))assert.ok((a.braucht||[]).includes(f),kid+': „'+a.text+'“ behauptet etwas ohne Bedingung '+f);
+  /* Nachfragen behaupten nur, was gilt: Das Schloss ist zu */
+  for(const[kid,n]of Object.entries(grischa().knoten))for(const a of n.optionen)if(/Schloss/.test(a.text))assert.ok((a.nicht||[]).includes('geklaert:jahr1892'),kid+': Schloss-Nachfrage ohne „Schloss zu“');
+});
+test('Grischa: Das Kind siezt ihn (mit Vornamen, nicht in jeder Antwort), er duzt das Kind; keine Antwort des Kindes sagt du, dir, dich oder dein',()=>{
+  const s=grischa();let mitName=0,alle=0;
+  for(const[kid,n]of Object.entries(s.knoten)){
+    for(const a of n.optionen){alle++;assert.ok(!/\b(du|dir|dich|dein\w*|Du|Dir|Dich|Dein\w*)\b/.test(a.text),kid+': Antwort duzt: '+a.text);if(/Grischa/.test(a.text))mitName++;
+      assert.ok(!/Grischa.*Grischa/.test(a.text),'der Name nur einmal: '+a.text)}
+    for(const t of n.lines)if(t.startsWith('D|'))assert.ok(!/\bSie\b|\bIhnen\b|\bIhre\w*\b/.test(t),kid+': Grischa siezt nicht: '+t)}
+  assert.ok(mitName/alle<0.7&&mitName/alle>0.2,'der Vorname kommt vor, aber nicht in jeder Antwort: '+mitName+' von '+alle);
+  assert.ok(antworten(s).some(a=>/\bSie\b|\bIhre?\b/.test(a.text)),'das Kind sagt Sie');
+});
+test('Grischa: Texte kurz und warm, Sprecher D, P, E, nichts „leicht“ oder „schwer“, höchstens vier Antworten, jeder Knoten hat einen Ausgang, keine Sackgasse',()=>{
+  const s=grischa();
+  for(const[kid,n]of Object.entries(s.knoten)){
+    assert.ok(n.lines.length<=2,kid);
+    for(const t of[...n.lines,...(n.verweis||[])]){assert.match(t,/^[DPE]\|/,kid+': '+t);
+      const satz=t.slice(2).split(/(?<=[.!?])\s+/).filter(Boolean);assert.ok(satz.length<=2,kid+': mehr als zwei Sätze in einer Sprechblase: '+t)}
+    assert.ok(n.optionen.some(a=>!a.braucht&&!a.nicht),kid+': keine Antwort ohne Bedingung');
+    assert.ok(n.optionen.length<=4&&n.optionen.every(a=>a.ende||a.weiter),kid);
+    for(const a of n.optionen)assert.ok(a.text.length<=60,a.text)}
+  assert.ok(!/leicht|schwer|einfach/i.test(zeilen(s)),'kein Satz nennt etwas leicht oder schwer');
+  assert.equal(RAEUME.markt.fertig,false);
+});
+test('Grischa: Mandeln und die Scharmanka; die Leerklicks am Markt wiederholen die Mandeln nicht',()=>{
+  const t=zeilen(grischa());assert.ok((t.match(/Mandeln/g)||[]).length<=2);assert.match(t,/Scharmanka/);assert.match(t,/Konzert im Frühjahr/);
 });
 test('Regel: kein Versteck schenkt ein Melodieinstrument; die Flöte kommt nur vom Drehorgelspieler',()=>{
   for(const[rid,o]of alleOrte())if(o.art==='versteck'&&o.lohn.art==='instrument')assert.equal(KATALOG.instrumente[o.lohn.id].art,'schlag',rid);
@@ -617,4 +772,41 @@ test('Plakat: bildfolge am Raumzustand (lose Ecke), einrollen an der Nahansicht 
   assert.deepEqual(ort('plakatwand','fetzen').bildfolge,{bild:'img/anim/pip-fetzen.webp',bilder:8,folge:[0,1,2,3,4,5,6,7],takt:125,pause:0});
   for(const f of['img/anim/plakat-ecke-theater.webp','img/anim/pip-fetzen.webp'])bildDa(f);
   for(const[,r]of Object.entries(RAEUME)){for(const x of r.bilder||[])if(x.bildfolge)bildDa(x.bildfolge.bild);for(const o of r.orte)if(o.bildfolge)bildDa(o.bildfolge.bild)}
+});
+
+/* ---- Grischa sagt dem Kind nie, dass es etwas schon weiß; keine Wahl führt zweimal zur selben Auskunft (Entscheidung 18.12.2026) ---- */
+test('Grischa: keine Zeile sagt dem Kind, dass es etwas schon weiß oder schon gefragt hat',()=>{
+  const SCHON=/schon (erzählt|gesagt|gefragt|gehört|besprochen|bekannt)|habe ich dir (schon|doch)|hab ich dir (schon|doch)|kennst du (das |ihn |sie |den \w+ )?schon[.!]|das weißt du|weißt du (doch|ja) schon|steht (bestimmt |ja |doch )?in deinem Notizbuch|schau in dein Notizbuch|wie gesagt|noch einmal erzählt|das hatten wir|von mir schon|schon von mir/i;
+  const s=grischa();
+  for(const[kid,n]of Object.entries(s.knoten))for(const t of[...n.lines,...(n.verweis||[])])assert.ok(!SCHON.test(t),kid+': '+t);
+  for(const[kid,n]of Object.entries(s.knoten))assert.equal(n.verweis,undefined,kid+': kein verweis');
+  assert.ok(!SCHON.test(zeilen(s)));
+});
+test('Grischa im Suchlauf der Gespräche: In keinem erreichbaren Zustand führt eine Wahl des Kindes zu einer Auskunft, die es schon gehört hat (außer „Ich muss gleich weiter“ und dem Gruß)',()=>{
+  const s=grischa(),starts=new Set(s.start.map(e=>e.knoten)),gk=(z,kid)=>(z.gesehen['markt.spieler']||[]).includes('k:'+kid);
+  const FLAG={};for(const[n,f]of Object.entries(FENSTER))FLAG[n]=f;
+  const varianten=[{},{zehn_uhr:true},{'gelernt:tipp_gehilfe':true},{'geklaert:jahr1892':true},{'geklaert:jahr1892':true,zehn_uhr:true}];
+  let zustaende=0;
+  for(const[fn,f]of Object.entries(FENSTER))for(const v of varianten){
+    const z0=nachGeschenk();Object.assign(z0.flaggen,f,v);
+    const gesehenKeys=new Set(),stack=[[z0,null,0]];
+    while(stack.length){
+      const[z,kid0,besuche]=stack.pop();let kid=kid0;
+      if(kid===null){if(besuche>=6)continue;kid=WELT.ausloesen(z,RAEUME,'spieler').knoten}
+      const key=JSON.stringify([Object.keys(z.flaggen).sort(),(z.gesehen['markt.spieler']||[]).slice().sort(),kid,Math.min(besuche,6)]);
+      if(gesehenKeys.has(key))continue;gesehenKeys.add(key);zustaende++;
+      const k=WELT.knoten(z,RAEUME,'spieler',kid);if(k.wissen)WELT.gelesen(z,k.wissen);
+      const knoten=s.knoten[kid];
+      assert.ok(k.optionen.length>=1,fn+': '+kid+': keine Antwort');
+      for(const o of k.optionen){
+        const a=knoten.optionen[o.i];
+        /* ein Frageknoten (eilig_*) darf noch einmal kommen, solange er eine offene Frage hat; jeder andere Knoten ist eine Auskunft */
+        const offen=a.weiter&&WELT.knoten(z,RAEUME,'spieler',a.weiter).optionen.some(q=>{const r=s.knoten[a.weiter].optionen[q.i];return r.weiter&&!r.immer&&!starts.has(r.weiter)&&!gk(z,r.weiter)});
+        if(a.weiter&&!a.immer&&!starts.has(a.weiter)&&!offen)assert.ok(!gk(z,a.weiter),fn+' '+JSON.stringify(v)+': '+kid+' „'+a.text+'“ führt zu schon Gehörtem ('+a.weiter+')');
+        const c=WELT.klon(z),w=WELT.waehle(c,RAEUME,'spieler',kid,o.i);assert.ok(w.ok);
+        stack.push(w.weiter?[c,w.weiter,besuche]:[c,null,besuche+1]);
+      }
+    }
+  }
+  assert.ok(zustaende>200,'zu wenige Gesprächszustände geprüft: '+zustaende);
 });

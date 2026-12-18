@@ -7,7 +7,7 @@ const{RAEUME,KOMBI,GEGENSTAENDE,KATALOG,KARTE,LEER,PIP_WARTE,KARTE_DRINNEN,HAND_
 const extra={karte:KARTE,katalog:KATALOG,leer:LEER,warte:PIP_WARTE,drinnen:KARTE_DRINNEN,gegenstaende:GEGENSTAENDE,hand:HAND_SAETZE,figuren:FIGUREN};
 /* Der Suchlauf ist die teuerste Stelle der Tests: gleiche Läufe werden einmal gerechnet und geteilt. */
 const laeufe=new Map();
-const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:50000}));return laeufe.get(schluessel)};
+const lauf=(schluessel,R,K,ziel)=>{if(!laeufe.has(schluessel))laeufe.set(schluessel,PRUEFUNG.loesbar(R,K,START,ziel,{karte:KARTE,max:300000}));return laeufe.get(schluessel)};
 const hauptlauf=()=>{if(!laeufe.has('haupt'))laeufe.set('haupt',PRUEFUNG.loesbar(RAEUME,KOMBI,START,ZIEL,{karte:KARTE,max:50000,alle:true,halt:z=>!!z.flaggen.akt2_ende}));return laeufe.get('haupt')};
 const hauptAlle=()=>hauptlauf().alle;
 const irgendwo=p=>hauptAlle().some(p); // gibt es im Hauptlauf einen erreichbaren Zustand mit p? (dasselbe wie ein eigener Lauf mit Ziel p über die unveränderte Welt) // alle Zustände des Hauptlaufs: Fragen „gibt es einen Zustand, in dem …“ ohne eigenen Lauf
@@ -114,7 +114,7 @@ const fehlerWissen=(...a)=>{const fehler=[];
   for(const{wo,t,G,lehrt}of zeilenMitWissen(...a))for(const[m,f,erlaubt=[]]of VORAUS)if(m.test(t)&&!G.has(f)&&!lehrt.some(w=>erlaubt.includes(w)))fehler.push(wo+' braucht '+f+': '+t);
   return fehler};
 
-const ZUSTAENDE=9686; // K31: der Hauptlauf hält am Ende von Akt 2 (halt), Akt 3 hat eigene Läufe; K33d: das lose Plakat hat drei Schritte statt einem (9738, vorher 8770) // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
+const ZUSTAENDE=19370; // 18.12.2026: Grischas Theaterfrage und seine Nachfragen hängen an gelernt:tipp_gehilfe und geklaert:jahr1892 (vorher 9686); Läufe über das ganze Akt 1 ohne halt haben dann rund 56000 Zustände (max 300000). K31: der Hauptlauf hält am Ende von Akt 2 (halt), Akt 3 hat eigene Läufe; K33d: das lose Plakat hat drei Schritte statt einem (9738, vorher 8770) // genaue Zahl des Hauptlaufs: ändert sie sich, hat sich der Suchraum geändert (Verlauf in docs/arbeit/kern.md)
 /* Grenze für Akt 1: loesbar bricht bei 50000 Zuständen ab. Jede weitere Flagge, die in einer Bedingung steht (wirksam), verdoppelt die Zahl ungefähr,
    ebenso jede weitere Antwort, die etwas gibt. Mit 25000 bleibt Akt 1 genau eine solche Verdopplung Luft. Die Akte 2 bis 4 werden je Akt mit eigenem
    Start und Ziel geprüft (eigener Lauf, eigene Grenze), ihr Wachstum zählt also nicht hier. Wer die Grenze reißt, prüft zuerst, ob die neue Flagge wirklich

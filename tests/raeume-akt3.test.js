@@ -301,3 +301,18 @@ test('Update auf 0.20.0-alpha: ein gespeicherter Stand vom Ende von Akt 2 wird g
   const r=PRUEFUNG.loesbar(RAEUME,KOMBI,z,s=>!!s.flaggen.akt3_ende,{karte:KARTE,max:50000});
   assert.equal(r.loesbar,true,'vom alten Stand aus ist das Ende von Akt 3 erreichbar');
   });
+
+/* Auftrag „Trepak 2/2 oder 2/4“ (18.12.2026): geprüft, nicht geändert. Die Aufnahme steht im 2/4-Takt; der Katalog notiert die neun Töne bewusst mit doppelten Notenwerten als 2/2
+   (Kommentar in katalog.js, ebenso Zuckerfee, Rohrflöten, Chinesischer und Arabischer Tanz): Eine Einheit der Katalognoten ist eine Sechzehntel der Aufnahme, das Notenbild und
+   taktAchtel() rechnen mit takt '2/2' (acht Einheiten je Takt). Nur takt auf '2/4' zu ändern, ließe die neun Töne über vier statt über zwei Takte laufen. */
+test('Trepak: die Noten des Katalogs sind die ersten zwei Takte der Aufnahme (2/4), notiert in doppelten Notenwerten als 2/2',()=>{
+  const m=KATALOG.melodien.trepak,z=JSON.parse(fs.readFileSync(path.join(__dirname,'..','audio/stuecke/zeiten.json'),'utf8')).dateien['trepak/trepak-drehorgel-1-48.mp3'];
+  assert.equal(z.takt,'2/4','die Aufnahme');assert.equal(m.takt,'2/2','der Katalog notiert in doppelten Notenwerten');
+  const toene=z.ereignisse.filter(e=>e.art==='ton').slice(0,m.noten.length);
+  assert.equal(m.noten.length,9);
+  assert.ok(toene.every(e=>e.takt<=2),'die neun Töne sind die Takte 1 und 2 der Aufnahme');
+  toene.forEach((e,i)=>assert.equal(e.wert,m.noten[i][1]/4,'Ton '+(i+1)+': eine Einheit des Katalogs ist eine Sechzehntel (0,25 Viertel)'));
+  assert.equal(m.noten.reduce((s,n)=>s+n[1],0)/8,2,'2/2 mit acht Einheiten je Takt: zwei Takte, wie die Aufnahme');
+  const pc=n=>({c:0,d:2,e:4,f:5,g:7,a:9,b:11}[n[0]]+(n.includes('#')?1:0));
+  toene.forEach((e,i)=>assert.equal(e.midi%12,pc(m.noten[i][0]),'Ton '+(i+1)+': gleiche Tonstufe (eine Oktave tiefer notiert)'));
+});

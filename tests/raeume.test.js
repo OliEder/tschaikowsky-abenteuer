@@ -157,10 +157,13 @@ test('Gemälde und Plakat nennen nur, was im Bild zu sehen ist, und verraten das
 
 test('Gespräche: Wissen kommt einmal ganz, danach ein kurzer Verweis aufs Notizbuch; keine Antwort trägt eine Merkflagge nicht gelernt (die Anfangsszene läuft nur einmal)',()=>{
   for(const[rid,o]of alleOrte().filter(([,o])=>o.art==='gespraech')){
-    for(const a of antworten(o))assert.ok(!(a.nicht||[]).some(f=>f.startsWith('gelernt:')),rid+'.'+o.id+': '+a.text+' trägt nicht '+a.nicht);
+    /* Ausnahme (18.12.2026, Grischa): Führt jede Antwort auf einen Wissensknoten nur mit nicht gelernt:<wissen> hin, kann der Knoten nie ein zweites Mal kommen; er braucht dann keinen Verweis. */
+    const nurEinmal=kid=>{const n=o.knoten[kid],hin=antworten(o).filter(a=>a.weiter===kid);return!!n.wissen&&hin.length>0&&hin.every(a=>(a.nicht||[]).includes('gelernt:'+n.wissen))};
+    for(const[kid,n]of Object.entries(o.knoten))for(const a of n.optionen)for(const f of (a.nicht||[]).filter(f=>f.startsWith('gelernt:')))assert.ok(a.weiter&&nurEinmal(a.weiter)&&f==='gelernt:'+o.knoten[a.weiter].wissen,rid+'.'+o.id+': '+a.text+' trägt nicht '+a.nicht);
     if(o.id==='tsch_anfang')continue;
     for(const[kid,n]of Object.entries(o.knoten))if(n.wissen){
       const w=rid+'.'+o.id+':'+kid;
+      if(nurEinmal(kid)){assert.equal(n.verweis,undefined,w+': die Wahl ist nach dem Lesen weg, kein verweis nötig');continue}
       assert.ok(Array.isArray(n.verweis)&&n.verweis.length===1,w+' ohne verweis');
       assert.ok(/Notizbuch/.test(n.verweis[0]),w+': der Verweis nennt das Notizbuch nicht');
       assert.ok(n.verweis[0].length<n.lines.join(' ').length,w+': der Verweis ist nicht kürzer als das Wissen');
@@ -376,7 +379,7 @@ test('Die Texte der Verstecke passen zu den Bildern und sind für Klasse 4 verst
   assert.ok(zeilen(ort('buero','nuss')).includes('oberen Rand eines Plakats'));
   assert.ok(zeilen(ort('foyer','nuss')).includes('über der Rundbogentür'));
   assert.ok(/Richter/.test(KATALOG.wissen.hoffmann_vielseitig.text));
-  assert.ok(/1434 wird er in alten Schriften erwähnt/.test(KATALOG.wissen.striezelmarkt.text));assert.ok(zeilen(ort('markt','nuss')).includes('Striezelmarkt'),'K27: wieder das Zusatzwissen');
+  assert.ok(/Oper „Iolanta“/.test(KATALOG.wissen.iolanta.text)&&KATALOG.wissen.iolanta.zusatz===true);assert.ok(zeilen(ort('markt','nuss')).includes('Iolanta'),'der Fund am Markt lehrt das Zusatzwissen');assert.equal(KATALOG.wissen.striezelmarkt,undefined,'kein deutscher Weihnachtsmarkt im Sankt Petersburg von 1892');
   assert.ok(/dünnen Metallzinken/.test(KATALOG.wissen.spieluhr.text));
 });
 
@@ -559,14 +562,13 @@ test('Drehorgelspieler: eigenes Gespräch neben der Drehorgel, der Tipp zum Schl
   const text=k[1].lines.join(' ')+' '+KATALOG.wissen.tipp_gehilfe.text;
   assert.ok(!/\d|Kalender|1892/.test(text),'der Tipp verrät zu viel: '+text);
   assert.ok(/Zahl/.test(text)&&/Gehilfe/.test(text));
-  assert.ok(Array.isArray(k[1].verweis),'beim zweiten Mal ein kurzer Verweis statt einer Merkflagge an der Antwort');
-  for(const a of antworten(s))if(a.weiter===k[0])assert.equal(a.nicht,undefined);
-  for(const[rid,o]of alleOrte()){ // in keiner Bedingung
-    const bed=[...(o.braucht||[]),...((o.zeige||{}).wenn||[]),...((o.zeige||{}).nicht||[]),...(o.reaktionen||[]).filter(r=>!Array.isArray(r)).flatMap(r=>[...(r.wenn||[]),...(r.nicht||[])]),
-      ...(o.start||[]).flatMap(e=>[...(e.wenn||[]),...(e.nicht||[])]),...antworten(o).flatMap(a=>[...(a.braucht||[]),...(a.nicht||[])])];
+  /* Entscheidung 18.12.2026: Die Theaterfrage steht nur, solange der Tipp nicht gehört und das Schloss nicht offen ist; dafür stehen gelernt:tipp_gehilfe und geklaert:jahr1892 in Bedingungen (mehr Zustände im Suchlauf, gewollt) */
+  for(const a of antworten(s))if(a.weiter===k[0])assert.deepEqual(a.nicht,['gelernt:tipp_gehilfe','geklaert:jahr1892']);
+  assert.equal(k[1].verweis,undefined,'kein Verweis: Die Wahl ist nach dem Tipp weg');
+  for(const[rid,o]of alleOrte()){ // der Tipp ist Hilfe: kein Ort des Hauptwegs verlangt ihn
+    const bed=[...(o.braucht||[]),...((o.zeige||{}).wenn||[]),...((o.zeige||{}).nicht||[]),...(o.reaktionen||[]).filter(r=>!Array.isArray(r)).flatMap(r=>[...(r.wenn||[]),...(r.nicht||[])])];
     assert.ok(!bed.includes('gelernt:tipp_gehilfe'),rid+'.'+o.id);
   }
-  assert.ok(!PRUEFUNG.wirksameFlaggen(RAEUME).has('gelernt:tipp_gehilfe'),'der Tipp verdoppelt den Suchlauf nicht');
   assert.ok(/^D\|/.test(k[1].lines[0]),'der Drehorgelspieler spricht selbst (Sprecher D)');
   assert.ok(Object.values(s.knoten).some(n=>/Kurbel|Drehorgel/.test(n.lines.join(' '))),'er verweist auf die Drehorgel');
 });
@@ -616,7 +618,7 @@ test('Hinweisreihen: Stufe 3 verweist auf einen anderen Ort oder Menschen und ne
 test('Hinweisreihen: der Drehorgelspieler hat das Blatt wirklich gesehen (Pips Verweis führt zu echter Hilfe)',()=>{
   const s=ort('markt','spieler'),k=Object.entries(s.knoten).find(([,n])=>/Blatt|Papier/.test(n.lines.join(' ')));
   assert.ok(k,'kein Knoten zum Blatt');
-  assert.ok(antworten(s).some(a=>a.weiter===k[0]&&!a.braucht&&!a.nicht),'ohne Bedingung erreichbar');
+  assert.ok(antworten(s).some(a=>a.weiter===k[0]&&!a.braucht&&(a.nicht||[]).every(f=>f==='zehn_uhr')),'erreichbar, solange das Blatt vom Markt nicht gefunden ist');
   assert.ok(/Laterne/.test(k[1].lines.join(' '))&&!/rechts|unter dem Stand/.test(k[1].lines.join(' ')),'eine Richtung, nicht die Stelle');
   assert.ok(!k[1].wissen,'kein Wissen, keine Merkflagge');
 });
@@ -949,4 +951,34 @@ test('B16 im Suchlauf: jede Hauptaufgabe wird erledigt, und jede außer dem Auft
 });
 test('B16: Räume je Akt: jeder Raum gehört zu genau einem Akt',()=>{
   assert.deepEqual([...AKTE.flatMap(a=>a.raeume)].sort(),Object.keys(RAEUME).sort());
+});
+
+/* ---- Takte und Zählweisen (18.12.2026, Entscheidung des Auftraggebers: In einem Lehrmittel keine falschen Takte) ---- */
+test('Katalog: Die Notenwerte füllen ganze Takte der Taktart des Katalogs; nur bekannte Haltebögen und der Auftakt der Spanischen Melodie laufen über einen Taktstrich',()=>{
+  const UEBER={chinesisch:[5],arabisch:[13],spanisch:[0],schneeflocken:[9,18,27]}; // Notenindex: Halbe über den Taktstrich (Haltebogen, gekürzt) oder Auftakt (Pause dem ersten Ton zugeschlagen)
+  for(const[id,m]of Object.entries(KATALOG.melodien)){
+    const[a,b]=m.takt.split('/').map(Number),takt=a*8/b; // Einheit der Notenwerte im Katalog: Achtel
+    let pos=0;const ueber=[];
+    m.noten.forEach(([,d],i)=>{if(pos%takt+d>takt+1e-9)ueber.push(i);pos+=d});
+    assert.equal(pos%takt,0,id+': '+pos+' Achtel sind keine ganzen Takte zu '+m.takt);
+    assert.deepEqual(ueber,UEBER[id]||[],id+': Noten über den Taktstrich');
+  }
+});
+/* Die echten Taktarten nach der Partitur (eigene Abschrift nach der Erstausgabe Jurgenson 1892, MusicXML der Klangwerkstatt klang/noten/<stück>-melodie.musicxml, <time>; zweite Quelle:
+   die Taktangaben der Notentexte klang/stuecke/<stück>.json). Fünf Stücke stehen im Katalog mit doppelten Notenwerten und halbem Nenner: erwarteter Fehlschlag, bis die Notation umgestellt
+   ist (Plan: docs/arbeit/kern.md, Abschnitt „Takte“, und fakten/takte.md der Sitzung). */
+test('Katalog: Die Taktart jeder Melodie ist die der Partitur',{todo:'Notation im Katalog doppelt notiert (zuckerfee, trepak, chinesisch, rohrfloeten, arabisch, schneeflocken); Plan in docs/arbeit/kern.md'},()=>{
+  const ECHT={marsch:'4/4',walzer:'3/4',zuckerfee:'2/4',ouverture:'2/4',trepak:'2/4',chinesisch:'4/4',arabisch:'3/8',spanisch:'3/4',schneeflocken:'3/4',rohrfloeten:'2/4'};
+  assert.deepEqual(Object.keys(ECHT).sort(),Object.keys(KATALOG.melodien).sort(),'jede Melodie hat einen Eintrag');
+  const falsch=Object.entries(KATALOG.melodien).filter(([id,m])=>m.takt!==ECHT[id]).map(([id,m])=>id+': '+m.takt+' statt '+ECHT[id]);
+  assert.deepEqual(falsch,[]);
+});
+test('Katalog: Die Taktart der Stücke, die schon stimmen, bleibt (Marsch 4/4, Walzer 3/4, Ouvertüre 2/4, Spanischer Tanz 3/4)',()=>{
+  for(const[id,t]of Object.entries({marsch:'4/4',walzer:'3/4',ouverture:'2/4',spanisch:'3/4'}))assert.equal(KATALOG.melodien[id].takt,t,id);
+});
+test('Zählweisen: Kein Satz zählt den Marsch „eins, zwei, eins, zwei“; der Marsch steht im Viervierteltakt',()=>{
+  const marsch=[...RAEUME.arbeitszimmer.orte.flatMap(o=>WELT.zeilenVon(o)),KATALOG.wissen.blatt2.text].filter(t=>/Marsch|marschier|Schritt/.test(t)&&/eins, zwei/i.test(t));
+  assert.ok(marsch.length>=5,'zu wenige Marschzeilen: '+marsch.length);
+  for(const t of marsch)assert.ok(/eins, zwei, drei, vier/i.test(t),t);
+  assert.ok(!/eins, zwei, eins, zwei/i.test(KATALOG.wissen.blatt2.text));
 });

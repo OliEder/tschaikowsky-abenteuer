@@ -30,7 +30,7 @@ Oben die Gegenstände der Tasche aus den Daten (`raeume/gegenstaende.js`; „Geg
 | `blatt8_b` | Notenstück aus dem Notenkasten | `img/gegenstaende/notenstueck-b.webp` | `probebuehne.orte[celesta_b]` |
 | `blatt_a` | Halbes Notenblatt vom Markt | `img/gegenstaende/notenblatt-halb.webp` | `markt.orte[stand]` |
 | `blatt_b` | Halbes Notenblatt aus dem Büro | `img/gegenstaende/notenblatt-halb.webp` | `buero.orte[papierkorb]` |
-| `floete` | Querflöte | Instrument floete | `markt.orte[spieler].knoten.drehen.optionen[0]` |
+| `floete` | Querflöte | Instrument floete | `markt.orte[spieler].knoten.lob.optionen[0]` |
 | `frachtbrief` | Frachtbrief | `img/gegenstaende/frachtbrief.webp` | `arbeitszimmer.orte[frachtbrief]` |
 | `glockenspiel` | Glockenspiel | Instrument glockenspiel | `suesswaren.orte[haendlerin].knoten.glocken.optionen[0]` |
 | `harfe` | Harfe | Instrument harfe | `instrumentenbauer.orte[instrumentenbauer].knoten.harfe_geschenk.optionen[0]` |
