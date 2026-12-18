@@ -72,3 +72,13 @@ Welche davon einen Artikel im Klexikon haben, ist offen und wird je Eintrag gepr
 - Die endgültige Liste der Einträge und welche Klexikon-Artikel es gibt.
 - Die Schwellen der Bonusspiele (Vorschlag 3, 6, 9, 12) und welche weiteren Spiele aus dem alten Teil taugen.
 - Ob das Lexikon im Offline-Paket liegt (Vorschlag: ja, die Bilder klein halten).
+
+## Nachtrag vom 18.12.2026: Einstimmen und Klangfarbe, Einträge „Für Neugierige“
+
+Wunsch des Auftraggebers: Das Lexikon erklärt das Einstimmen des Orchesters und, wer mag, auch die Klangfarbe der Instrumente. Das ist bewusst mehr, als die 3. und 4. Klasse braucht („klares Nerdwissen“), aber spannend für Kinder, die es wissen wollen.
+
+- **Neue Kennzeichnung „Für Neugierige“.** Einträge mit dieser Kennzeichnung gehen über den Unterrichtsstoff hinaus. Sie sind nie Voraussetzung für ein Rätsel, zählen nicht für Schwellen oder Bonusspiele und stehen in der Lesefassung in einem eigenen Abschnitt, damit Lehrkräfte sie auf einen Blick vom Pflichtstoff trennen können.
+- **Eintrag „Einstimmen“** (Grundwissen, kurz): Vor dem Konzert stimmt sich das Orchester ein; die Oboe gibt den Ton a, die anderen übernehmen ihn; die Streicher prüfen danach ihre leeren Saiten. Freigeschaltet beim ersten Einstimmen im Notenspiel oder beim Betreten der Probe im Orchestergraben. Mit Hörbeispiel (`docs/medien-quellen/toene/orchester-stimmt-ein-entwurf.mp3`, Entwurf, noch nicht abgenommen).
+- **Eintrag „Kammerton a“** (Für Neugierige): warum gerade a, was 440 Schwingungen in der Sekunde bedeuten, dass Orchester oft etwas höher stimmen.
+- **Eintrag „Klangfarbe“** (Für Neugierige): Derselbe Ton klingt auf Oboe, Flöte und Geige verschieden, weil in jedem Ton leisere höhere Töne mitschwingen (Obertöne), bei jedem Instrument in anderer Mischung. Zum Ausprobieren: dasselbe a nacheinander von drei Instrumenten, dazu je ein einfaches Balkenbild der mitschwingenden Töne (aus unseren eigenen Aufnahmen gemessen, nicht gezeichnet nach Gefühl).
+- **Belege zuerst.** Wie bei allen Einträgen: Jede Aussage wird vor dem Schreiben gegen eine Quelle geprüft und als belegt gekennzeichnet (Klexikon oder ein Fachtext; für die Oboe als Stimmgeberin liegen Fundstellen in `docs/entscheidungen.md`, 18.12.2026). Offen zu belegen: Kammerton und seine Höhe, Obertöne als Ursache der Klangfarbe in kindgerechter, aber richtiger Formulierung.
