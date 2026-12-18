@@ -999,6 +999,8 @@ Die Rückenansicht zeigte zwei Zöpfe, Vorder- und Seitenansicht einen. Entschei
 | `img/anim/spieler/maedchen-lauf-hinten.webp` | SpriteCook-Asset `0948d6cf-fc63-435f-82bc-6a3a6e866bd9` | `1f19c96b-ffa7-44b8-be05-cb12abda75ed`, Asset `215b8762-aa9a-4912-bf4e-298c093f1a41`, 20 | 8 × 244×640 (aus 252 je Seite 4 Pixel Rand abgeschnitten, damit das Maß bleibt) |
 | `img/anim/spieler/maedchen-rueck-ruhe.webp` | dasselbe Asset | `ae979ac2-afbe-475c-b70e-9f38ef8f2635`, Asset `9bd03f62-b941-45d5-a0e7-d912e9b3d470`, 20 | 8 × 384×640, Figur auf volle Höhe skaliert wie die übrigen Ruhefolgen |
 
+**Zweiter Nachtrag:** Der Zopf war dem Auftraggeber immer noch zu lang (Maß: die Länge der früheren zwei Zöpfe). Neu: Zopf endet auf Höhe der Schalfransen. Standbild Artlist `01a28866-3624-7690-982b-10621569118e` (90 Credits, aus `01a2885e-…`), SpriteCook-Asset `5d419c42-4d40-499a-b31a-1ff0f484ee3b`, Laufen `490b4884-d665-4553-9103-a36513f3585f` und Ruhe `2c4f411a-03a9-4190-b9d1-ba2653a13b00` (je 20 Credits); Formate wie zuvor. Die drei Dateien oben sind damit ersetzt.
+
 Noch offen bei SpriteCook: Drehorgelspieler kurbelt, Plakatecke sauberer.
 
 ## Stimmen (`audio/vo/`)
