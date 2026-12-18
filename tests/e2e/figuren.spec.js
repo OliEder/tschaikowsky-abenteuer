@@ -594,28 +594,29 @@ test.describe('Laufen mit Bildfolge', () => {
   test.describe('mit Bewegung', () => {
     test.use({ contextOptions: { reducedMotion: 'no-preference' } });
 
-    test('Junge: nach rechts und links läuft die Bildfolge der Richtung, die Bilder wechseln, danach steht er wieder mit dem Standbild', async ({ page }) => {
+    for (const sp of ['junge', 'maedchen']) {
+    test(`${sp}: nach rechts und links läuft die Bildfolge der Richtung, die Bilder wechseln, danach steht er wieder mit dem Standbild`, async ({ page }) => {
       const fehler = ohneFehler(page);
-      await starteMarkt(page, 'junge');
-      expect(await page.locator('#heldk image:not(#heldpip)').getAttribute('href')).toBe('img/spieler/junge.webp');
+      await starteMarkt(page, sp);
+      expect(await page.locator('#heldk image:not(#heldpip)').getAttribute('href')).toBe(`img/spieler/${sp}.webp`);
       for (const [ziel, richtung] of [[[110, 88], 'rechts'], [[40, 88], 'links']]) {
         const proben = await laufeUndSammle(page, ziel);
         const laufend = proben.filter(p => p.kindFolge);
         expect(laufend.length, richtung).toBeGreaterThan(5);
         expect(new Set(laufend.map(p => p.vb)).size, richtung + ': die Bilder wechseln').toBeGreaterThanOrEqual(4);
-        for (const p of laufend) { expect(p.streifen).toBe(`img/anim/spieler/junge-lauf-${richtung}.webp`); expect(p.standSichtbar).toBe(false); }
+        for (const p of laufend) { expect(p.streifen).toBe(`img/anim/spieler/${sp}-lauf-${richtung}.webp`); expect(p.standSichtbar).toBe(false); }
         for (const p of proben.filter(p => p.pipFolge)) expect(p.pstreifen).toBe(`img/anim/fig/pip-lauf-${richtung}.webp`);
         expect(proben.some(p => p.pipFolge)).toBe(true);
         await page.waitForTimeout(250);
         expect(await page.evaluate(() => [document.getElementById('heldlaufg').getAttribute('display'), document.getElementById('piplaufg').getAttribute('display')])).toEqual(['none', 'none']);
-        expect(await page.locator('#heldk image:not(#heldpip)').getAttribute('href')).toBe('img/spieler/junge.webp');
+        expect(await page.locator('#heldk image:not(#heldpip)').getAttribute('href')).toBe(`img/spieler/${sp}.webp`);
         expect(await page.locator('#heldk image:not(#heldpip)').evaluate(e => e.getAttribute('display'))).toBeNull();
       }
       expect(fehler).toEqual([]);
     });
 
-    test('Junge: Größe und Fußpunkt der Bildfolge passen zum Standbild (kein Springen beim Wechsel)', async ({ page }) => {
-      await starteMarkt(page, 'junge');
+    test(`${sp}: Größe und Fußpunkt der Bildfolge passen zum Standbild (kein Springen beim Wechsel)`, async ({ page }) => {
+      await starteMarkt(page, sp);
       const stand = await page.evaluate(() => { const r = document.querySelector('#heldk image:not(#heldpip)').getBoundingClientRect(); return { h: r.height, unten: r.bottom, mitte: r.left + r.width / 2 }; });
       await page.evaluate(() => { window.__fertig = false; gehe([110, 88], () => { window.__fertig = true; }); });
       await expect.poll(() => page.evaluate(() => document.getElementById('heldlaufg').getAttribute('display'))).toBe('inline');
@@ -624,10 +625,12 @@ test.describe('Laufen mit Bildfolge', () => {
       expect(lauf.h / stand.h).toBeCloseTo(1, 1); // gleiche gezeichnete Höhe (20 Einheiten mal Maßstab)
       expect(Math.abs((lauf.unten - stand.unten) - 0) / einheit).toBeLessThan(2.2); // die Füße stehen auf derselben Linie (bis auf das Hüpfen des Gleitens, hier keines)
     });
+    }
 
-    test('Mädchen: hat keine Streifen, gleitet mit dem Standbild (Pip läuft mit seiner Bildfolge), kein Fehler', async ({ page }) => {
+    test('Figur ohne Streifen: gleitet mit dem Standbild (Pip läuft mit seiner Bildfolge), kein Fehler', async ({ page }) => {
       const fehler = ohneFehler(page);
       await starteMarkt(page, 'maedchen');
+      await page.evaluate(() => { delete LAUF_STREIFEN.maedchen; }); // künstlich fehlender Eintrag
       const proben = await laufeUndSammle(page, [110, 88]);
       expect(proben.length).toBeGreaterThan(5);
       for (const p of proben) { expect(p.kindFolge).toBe(false); expect(p.standSichtbar).toBe(true); expect(p.stand).toBe('img/spieler/maedchen.webp'); }

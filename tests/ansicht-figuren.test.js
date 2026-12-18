@@ -36,9 +36,9 @@ test('laufBildNr: ein Durchlauf je schritt, Bilder der Reihe nach, danach von vo
   for(let d=0;d<100;d+=.37){const k=nr(d);assert.ok(Number.isInteger(k)&&k>=0&&k<n)}
 });
 
-test('LAUF_STREIFEN: Junge und Pip in vier Richtungen; das Mädchen hat keine (Rückfall auf das Standbild); Maße stimmen mit den Dateien überein',()=>{
-  for(const f of['junge','pip'])for(const a of['vorn','hinten','links','rechts'])assert.ok(laufStreifen(f,a),f+' '+a);
-  for(const a of['vorn','hinten','links','rechts'])assert.equal(laufStreifen('maedchen',a),null);
+test('LAUF_STREIFEN: Junge, Mädchen und Pip in vier Richtungen; eine Figur ohne Streifen fällt auf das Standbild zurück; Maße stimmen mit den Dateien überein',()=>{
+  for(const f of['junge','maedchen','pip'])for(const a of['vorn','hinten','links','rechts'])assert.ok(laufStreifen(f,a),f+' '+a);
+  for(const a of['vorn','hinten','links','rechts'])assert.equal(laufStreifen('tsch',a),null);
   assert.equal(laufStreifen('constructor','links'),null);assert.equal(laufStreifen('junge','toString'),null);assert.equal(laufStreifen(undefined,'links'),null);
   for(const[f,t]of Object.entries(LAUF_STREIFEN))for(const[a,sk]of Object.entries(t)){
     const m=webpMass(path.join(ROOT,sk.datei));
