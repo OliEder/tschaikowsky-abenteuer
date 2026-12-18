@@ -329,3 +329,297 @@ test.describe('Werkstatt: Kennenlernen und Einstimmen', () => {
     expect(await passt()).toBe(true);
   });
 });
+
+
+/* ---------- Drehorgel: Kurbeln im Takt (Werkstatt) ---------- */
+const { kurbeln, planAus, kurbelnFest } = require('./hilfen/notenspiel');
+const KB = { ohne: '?ohne=1&instrument=drehorgel' };
+/* Seite der Drehorgel öffnen: stufe und Einstellungen der Kurbel (Schlüssel kurbel im Speicher) vorgeben, optional Länge der Runde in Takten */
+async function kurbelSeite(page, { stufe = 1, kurbel = {}, takte = 4, mitUebung = false } = {}) {
+  await page.goto('/werkstatt/takt/index.html' + (mitUebung ? '?instrument=drehorgel' : KB.ohne));
+  await page.evaluate(([k, j]) => localStorage.setItem(k, JSON.stringify(j)), [SP, { schwerWahl: { drehorgel: stufe }, kurbel: Object.assign({ toleranz: .35 }, kurbel) }]);
+  await page.reload();
+  await page.locator('summary', { hasText: 'Einstellungen' }).click();
+  await page.locator('#e-takte').selectOption(String(takte));
+  await page.locator('summary', { hasText: 'Einstellungen' }).click();
+}
+const kurbelLos = async (page) => { await page.locator('#start').click(); await page.waitForFunction(() => window.__takt.kurbel && window.__takt.kurbel.L, null, { timeout: 15000 }); };
+const kz = (page, f) => page.evaluate(f);
+const tippe = (page, code) => taste(page, code, 30);
+
+test.describe('Werkstatt: Drehorgel, Kurbeln im Takt', () => {
+  test('Aufbau: die Drehorgel zeigt ihre Einstellungen, vier Knöpfe mit Pfeiltasten, Lichter; das Menü der Noten ist weg; keine Konsolenfehler', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await kurbelSeite(page);
+    await expect(page.locator('#kurbel-zeilen')).toBeVisible();
+    await expect(page.locator('#zeile-spielen')).toBeHidden();
+    await expect(page.locator('#erw-kurbel')).toBeVisible();
+    await expect(page.locator('#w-schwer .chip')).toHaveText(['1 Mit Zählhilfe', '2 Nur die Eins', '3 Nur die Musik', '4 Schneller']);
+    await expect(page.locator('#k-art .chip[aria-pressed="true"]')).toHaveText('Musik folgt dem Kurbeln');
+    await expect(page.locator('#k-richtung .chip[aria-pressed="true"]')).toHaveText('oben, links, unten, rechts');
+    await expect(page.locator('#k-anordnung .chip[aria-pressed="true"]')).toHaveText('Vier Ecken');
+    await expect(page.locator('#zeile-trepak')).toBeHidden();
+    await page.locator('#k-stueck .chip', { hasText: 'Trepak' }).click();
+    await expect(page.locator('#zeile-trepak')).toBeVisible();
+    await page.locator('#k-stueck .chip', { hasText: 'Marsch' }).click();
+    await kurbelLos(page);
+    await expect(page.locator('.ns-kb')).toHaveCount(4);
+    await expect(page.locator('.ns-kb .ns-kappe')).toHaveText(['↑', '←', '↓', '→']);
+    await expect(page.locator('.ns-kb-zahl')).toHaveText(['EINS', '2', '3', '4']);
+    await expect(page.locator('.ns-kb.eins')).toHaveCount(1);
+    await expect(page.locator('.ns-licht')).toHaveCount(4);
+    const lab = await page.locator('.ns-kb').evaluateAll(l => l.map(b => b.getAttribute('aria-label')));
+    expect(lab[0]).toContain('oben'); expect(lab[0]).toContain('Zählzeit 1'); expect(lab[1]).toContain('links'); expect(lab[3]).toContain('rechts');
+    await expect(page.locator('.ns-info')).toContainText('Drück oben, das ist die EINS');
+    expect(await kz(page, () => window.__takt.kurbel.plan.proTakt)).toBe(4);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#menue')).toBeVisible();
+    expect(await kz(page, () => window.__takt.kurbel)).toBeNull();
+    expect(fehler).toEqual([]);
+  });
+
+  test('gleichmäßig im Takt kurbeln: die Musik spielt im Tempo der Aufnahme, saubere Takte leuchten, nach vier Takten das Ergebnis', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await kurbelSeite(page);
+    await kurbelLos(page);
+    const I = await kz(page, () => window.__takt.kurbel.I);
+    const r = await kurbeln(page, { plan: planAus(Array(16).fill(I)), abtast: 100, nachher: 2500 });
+    expect(r.spur.map(s => s.knopf)).toEqual([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]);
+    const raten = r.verlauf.map(v => v.rate).filter(x => x > 0);
+    expect(Math.max(...raten)).toBeLessThan(1.15); expect(Math.min(...raten.slice(5, 60))).toBeGreaterThan(.85);   // gleichmäßig: um 1, ohne Leiern
+    await expect(page.locator('#ergebnis')).toBeVisible({ timeout: 6000 });
+    const erg = await kz(page, () => window.__takt.ergebnis);
+    expect(erg.takte).toBe(4); expect(erg.sauber).toBeGreaterThanOrEqual(3); expect(erg.beste).toBeGreaterThanOrEqual(3);
+    await expect(page.locator('#ergebnis')).toContainText('Takte am Stück im Takt');
+    await expect(page.locator('#ergebnis')).not.toContainText(/falsch|Fehler|verpasst|leider/i);
+    expect(await kz(page, () => window.__takt.toene.includes('kurbel-musik'))).toBe(true);
+    const sp = await speicher(page); expect(Object.keys(sp).some(k => k.startsWith('kurbel|marsch|folgt|') && k.endsWith('|s1'))).toBe(true);
+    expect(await kz(page, () => window.__takt.kurbel)).toBeNull();
+    expect(fehler).toEqual([]);
+  });
+
+  test('ein ausgelassener Schlag bricht nichts ab: die Orgel ruckt, mit der nächsten Eins geht es weiter und die Reihe der Lichter wächst wieder', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await kurbelSeite(page, { takte: 8 });
+    await kurbelLos(page);
+    const I = await kz(page, () => window.__takt.kurbel.I);
+    /* Takt 1 sauber, im zweiten Takt fehlt der Druck auf Schlag 5 (links); das Kind drückt weiter wie die Uhr (unten, rechts) und findet mit der Eins (oben) wieder hinein */
+    const plan = planAus(Array(32).fill(I)).filter((p, i) => i !== 5);
+    plan[5].warte = I * 2; plan[5].schlag = 6;   // eine Lücke von zwei Abständen vor Schlag 6
+    const r = await kurbeln(page, { plan, abtast: 100, nachher: 400 });
+    expect(r.ende.art).toBe('lauf');
+    expect(r.ende.k).toBeGreaterThanOrEqual(26);
+    const dann = await kz(page, () => ({ serie: window.__takt.kurbel.L.s.serie, sauber: window.__takt.kurbel.L.s.sauber, takte: window.__takt.kurbel.L.s.takte, ruck: window.__takt.kurbel.ruckT }));
+    expect(dann.ruck).toBeGreaterThan(0);                // die Orgel hat geruckt
+    expect(dann.sauber).toBeGreaterThanOrEqual(5);       // die Takte vor der Lücke und die nach dem Wiedereinstieg sind sauber
+    expect(dann.serie).toBeGreaterThanOrEqual(3);        // die Reihe wächst nach dem Wiedereinstieg wieder
+    expect(r.verlauf.every(v => v.rate !== null)).toBe(true);
+    await expect(page.locator('.ns-info')).not.toContainText(/falsch|Fehler|verpasst|leider/i);
+    await page.keyboard.press('Escape');
+    expect(fehler).toEqual([]);
+  });
+
+  test('ein falscher Knopf: die Kurbel ruckt, der Zähler bleibt, kein Text; der richtige Knopf danach geht weiter', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await kurbelSeite(page);
+    await kurbelLos(page);
+    await tippe(page, 'ArrowUp');                                             // Eins
+    expect(await kz(page, () => window.__takt.kurbel.L.k)).toBe(1);
+    const w0 = await kz(page, () => window.__takt.kurbel.winkelZiel);
+    await tippe(page, 'ArrowRight');                                          // erwartet war links
+    expect(await kz(page, () => window.__takt.kurbel.L.k)).toBe(1);
+    expect(await kz(page, () => window.__takt.kurbel.winkelZiel)).toBe(w0);   // die Kurbel springt nicht weiter
+    expect(await kz(page, () => window.__takt.kurbel.ruckT)).toBeGreaterThan(0);
+    await tippe(page, 'ArrowLeft');
+    expect(await kz(page, () => window.__takt.kurbel.L.k)).toBe(2);
+    expect(await kz(page, () => window.__takt.kurbel.winkelZiel)).toBe(w0 - 90);   // gegen den Uhrzeigersinn: oben -> links
+    await expect(page.locator('.ns-info')).not.toContainText(/falsch|Fehler/i);
+    await page.keyboard.press('Escape');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Pfeiltasten und Knöpfe machen dasselbe; die Drehrichtung ist umschaltbar', async ({ page }) => {
+    await kurbelSeite(page, { kurbel: { richtung: 'mit' } });
+    await kurbelLos(page);
+    expect(await kz(page, () => window.__takt.kurbel.c.richtung)).toBe('mit');
+    expect(await page.locator('.ns-kb-zahl').evaluateAll(l => l.map(b => b.textContent))).toEqual(['EINS', '4', '3', '2']);   // oben, links, unten, rechts: rechts ist jetzt die 2
+    await tippe(page, 'ArrowUp');
+    await page.locator('.ns-kb.kb3').dispatchEvent('pointerdown', { pointerId: 9, bubbles: true, button: 0, isPrimary: true });
+    await page.locator('.ns-kb.kb3').dispatchEvent('pointerup', { pointerId: 9, bubbles: true, button: 0, isPrimary: true });
+    expect(await kz(page, () => window.__takt.kurbel.L.k)).toBe(2);           // rechts war der zweite Schlag
+    await page.keyboard.press('Escape');
+  });
+
+  test('Stufe 1 zeigt Zahlen und zählt mit Klick, Stufe 2 nur die Eins, Stufe 3 gar nichts (nur die Musik)', async ({ page }) => {
+    const ergebnisse = {};
+    for (const stufe of [1, 2, 3]) {
+      await kurbelSeite(page, { stufe });
+      await kurbelLos(page);
+      const I = await kz(page, () => window.__takt.kurbel.I);
+      const zahlen = await page.locator('.ns-kb-zahl').evaluateAll(l => l.map(b => b.textContent));
+      const klickAlt = await kz(page, () => window.__takt.toene.length);
+      await kurbeln(page, { plan: planAus(Array(8).fill(I)), nachher: 100 });
+      await page.waitForTimeout(300);
+      const toene = await kz(page, () => window.__takt.toene.slice(0));
+      const triangel = toene.filter(d => d.startsWith('triangel/')).length, tamburin = toene.filter(d => d.startsWith('tamburin/')).length;
+      ergebnisse[stufe] = { zahlen, triangel, tamburin, licht: await kz(page, () => window.__takt.kurbel.anz.licht), eins: await page.locator('.ns-kb.eins').count() };
+      await page.keyboard.press('Escape');
+    }
+    expect(ergebnisse[1].zahlen).toEqual(['EINS', '2', '3', '4']); expect(ergebnisse[1].licht).toBe(true);
+    expect(ergebnisse[2].zahlen).toEqual(['EINS', '', '', '']); expect(ergebnisse[2].licht).toBe(false); expect(ergebnisse[2].eins).toBe(1);
+    expect(ergebnisse[3].zahlen).toEqual(['', '', '', '']); expect(ergebnisse[3].licht).toBe(false); expect(ergebnisse[3].eins).toBe(0);
+    /* Klick: Stufe 1 jeder Schlag (Eins: Triangel, sonst Tamburin), Stufe 2 nur die Eins, Stufe 3 keiner */
+    expect(ergebnisse[1].tamburin).toBeGreaterThan(ergebnisse[2].tamburin); expect(ergebnisse[1].triangel).toBeGreaterThan(0);
+    expect(ergebnisse[2].triangel).toBeGreaterThan(0); expect(ergebnisse[2].tamburin).toBe(0);
+    expect(ergebnisse[3].triangel).toBe(0); expect(ergebnisse[3].tamburin).toBe(0);
+  });
+
+  test('Art „folgt“: schnelleres Kurbeln macht die Musik schneller, langsameres langsamer; Aufhören lässt sie auslaufen, Weiterkurbeln setzt an derselben Stelle wieder ein', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await kurbelSeite(page, { takte: 16, kurbel: { leiern: 1 } });
+    await kurbelLos(page);
+    const I = await kz(page, () => window.__takt.kurbel.I);
+    const a = await kurbeln(page, { plan: planAus([...Array(8).fill(I), ...Array(8).fill(I * .7), ...Array(8).fill(I * 1.4)]), abtast: 80, nachher: 0 });
+    const rateBei = (lo, hi) => { const l = a.spur.slice(lo, hi).map(s => s.rate); return l.reduce((x, y) => x + y, 0) / l.length; };
+    const gleich = rateBei(4, 8), schnell = rateBei(13, 16), langsam = rateBei(22, 24);
+    expect(gleich).toBeGreaterThan(.9); expect(gleich).toBeLessThan(1.1);
+    expect(schnell).toBeGreaterThan(gleich * 1.2);
+    expect(langsam).toBeLessThan(gleich * .85);
+    const ts = await kz(page, () => ({ q: !!window.__takt.kurbel.L.q, laeuft: window.__takt.kurbel.L.laeuft }));
+    expect(ts.laeuft).toBe(true); expect(ts.q).toBe(true);
+    /* aufhören: die Musik läuft binnen etwa zweier Abstände aus (Rate sinkt bis 0) */
+    const k0 = await kz(page, () => window.__takt.kurbel.L.k);
+    const t0 = Date.now();
+    await page.waitForFunction(() => !window.__takt.kurbel.L.laeuft, null, { timeout: 8000 });
+    const dauer = (Date.now() - t0) / 1000;
+    expect(dauer).toBeLessThan(I * 1.4 * 2.3 + .5);
+    expect(await kz(page, () => window.__takt.kurbel.L.q)).toBeNull();
+    const aus = await kz(page, () => ({ k: window.__takt.kurbel.L.k, pos: window.__takt.kurbel.L.pos, rate: window.__takt.kurbel.L.zr }));
+    expect(aus.k).toBe(k0);
+    /* weiterkurbeln: der erwartete Knopf, die Musik beginnt bei diesem Schlag der Aufnahme */
+    await page.waitForTimeout(600);
+    const kn = await kz(page, () => window.__takt.api.kurbelKnopf(window.__takt.kurbel.L.k, window.__takt.kurbel.plan, window.__takt.kurbel.c.richtung));
+    await tippe(page, ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'][kn]);
+    const wieder = await kz(page, () => { const K = window.__takt.kurbel; return { laeuft: K.L.laeuft, k: K.L.k, pos: K.L.pos, bt: K.bt[K.L.k - 1], q: !!K.L.q }; });
+    expect(wieder.laeuft).toBe(true); expect(wieder.q).toBe(true); expect(wieder.k).toBe(aus.k + 1);
+    expect(Math.abs(wieder.pos - wieder.bt)).toBeLessThan(.08);   // an der Stelle des Schlags, an dem die Kurbel steht
+    await page.keyboard.press('Escape');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Art „fest“: die Musik läuft im festen Tempo, Drücke im Takt zählen, ein ausgelassener Schlag und ein falscher Knopf brechen nichts ab', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await kurbelSeite(page, { kurbel: { art: 'fest' } });
+    await kurbelLos(page);
+    const lauf = await kz(page, () => ({ art: window.__takt.kurbel.c.art, laeuft: window.__takt.kurbel.L.laeuft, beats: window.__takt.kurbel.L.fz.beats.length, q: !!window.__takt.kurbel.L.q }));
+    expect(lauf.art).toBe('fest'); expect(lauf.beats).toBe(16); expect(lauf.q).toBe(true);
+    /* Schlag 5 ausgelassen (zweiter Takt), Schlag 10 mit falschem Knopf (dritter Takt): Takt 1 und 4 sauber */
+    await kurbelnFest(page, { aus: [5], falsch: { 10: 3 }, abweichung: 15 });
+    await expect(page.locator('#ergebnis')).toBeVisible({ timeout: 10000 });
+    const erg = await kz(page, () => window.__takt.ergebnis);
+    expect(erg.takte).toBe(4); expect(erg.sauber).toBe(2); expect(erg.beste).toBe(1);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Art „fest“: alle Schläge im Takt, vier saubere Takte am Stück; wer nur zu spät kommt, wird nicht gestoppt', async ({ page }) => {
+    await kurbelSeite(page, { kurbel: { art: 'fest' }, stufe: 3 });
+    await kurbelLos(page);
+    await kurbelnFest(page, { abweichung: -10 });
+    await expect(page.locator('#ergebnis')).toBeVisible({ timeout: 10000 });
+    const erg = await kz(page, () => window.__takt.ergebnis);
+    expect(erg.sauber).toBe(4); expect(erg.beste).toBe(4);
+    await page.locator('#nochmal').click();
+    await page.waitForFunction(() => window.__takt.kurbel && window.__takt.kurbel.L, null, { timeout: 10000 });
+    await kurbelnFest(page, { abweichung: 350, nur: 16 });                           // alles zu spät: nichts bricht ab, es zählt nur nichts
+    await expect(page.locator('#ergebnis')).toBeVisible({ timeout: 10000 });
+    expect((await kz(page, () => window.__takt.ergebnis)).sauber).toBe(0);
+    await expect(page.locator('#ergebnis')).toContainText('Die Drehorgel hat gespielt.');
+  });
+
+  test('Trepak: zwei Schläge je Takt, halbe Umdrehung je Schlag (oben, unten) oder zwei Takte je Umdrehung', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    for (const modus of ['halb', 'zwei']) {
+      await kurbelSeite(page, { kurbel: { melodie: 'trepak', trepak: modus } });
+      await kurbelLos(page);
+      expect(await kz(page, () => window.__takt.kurbel.plan.proTakt)).toBe(2);
+      expect(await kz(page, () => window.__takt.kurbel.st.datei)).toBe('trepak/trepak-drehorgel-1-48.mp3');
+      const zahlen = await page.locator('.ns-kb-zahl').evaluateAll(l => l.map(b => b.textContent));
+      expect(zahlen).toEqual(modus === 'halb' ? ['EINS', '', '2', ''] : ['EINS', '2', 'EINS', '2']);
+      const I = await kz(page, () => window.__takt.kurbel.I);
+      const r = await kurbeln(page, { plan: planAus(Array(8).fill(I)), nachher: 100 });
+      expect(r.spur.map(s => s.knopf)).toEqual(modus === 'halb' ? [0, 2, 0, 2, 0, 2, 0, 2] : [0, 1, 2, 3, 0, 1, 2, 3]);
+      expect(r.ende.sauber).toBeGreaterThanOrEqual(3);
+      await page.keyboard.press('Escape');
+    }
+    expect(fehler).toEqual([]);
+  });
+
+  test('Anordnungen: vier Ecken und Kreuz bei 844×390, alle vier Knöpfe groß und im Bild, die Kurbel in der Mitte frei', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    for (const anordnung of ['ecken', 'kreuz']) {
+      await kurbelSeite(page, { kurbel: { anordnung } });
+      await kurbelLos(page);
+      const boxen = await page.locator('.ns-kb').evaluateAll(l => l.map(b => { const r = b.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }));
+      const mitte = await page.locator('.ns-kb-mitte').evaluate(b => { const r = b.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
+      for (const b of boxen) { expect(b.w).toBeGreaterThanOrEqual(anordnung === 'ecken' ? 120 : 100); expect(b.h).toBeGreaterThanOrEqual(anordnung === 'ecken' ? 90 : 64); expect(b.x).toBeGreaterThanOrEqual(0); expect(b.y).toBeGreaterThanOrEqual(0); expect(b.x + b.w).toBeLessThanOrEqual(844); expect(b.y + b.h).toBeLessThanOrEqual(390); }
+      expect(Math.min(mitte.w, mitte.h)).toBeGreaterThanOrEqual(120);
+      for (const b of boxen) { const ueber = !(b.x + b.w <= mitte.x || mitte.x + mitte.w <= b.x || b.y + b.h <= mitte.y || mitte.y + mitte.h <= b.y); expect(ueber).toBe(false); }
+      if (anordnung === 'ecken') { expect(boxen[0].x).toBeLessThan(mitte.x); expect(boxen[1].x).toBeLessThan(mitte.x); expect(boxen[2].x).toBeGreaterThan(mitte.x); expect(boxen[3].x).toBeGreaterThan(mitte.x); expect(boxen[0].y).toBeLessThan(boxen[1].y); expect(boxen[3].y).toBeLessThan(boxen[2].y); }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth && document.documentElement.scrollHeight <= window.innerHeight + 1)).toBe(true);
+      await page.keyboard.press('Escape');
+    }
+  });
+
+  test('Kennenlernen und Einkurbeln: die Orgel zeigt eine Umdrehung, das Kind kurbelt sie nach, acht Schläge im Takt messen die Verzögerung, dann Los', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await kurbelSeite(page, { mitUebung: true });
+    await page.locator('#start').click();
+    await expect(page.locator('.ns-info')).toHaveText('Möchtest du die Drehorgel erst kennenlernen?');
+    await aktion(page, 'kennenlernen').click();
+    await expect(page.locator('.ns-info')).toContainText('Ich dreh die Kurbel einmal rundherum');
+    await expect(page.locator('.ns-kb-zahl')).toHaveText(['EINS', '2', '3', '4']);
+    await expect(page.locator('.ns-info')).toContainText('Jetzt du!', { timeout: 8000 });
+    expect(await kz(page, () => window.__takt.kurbel.kennen.schritt)).toBe(4);
+    for (const c of ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight']) await tippe(page, c);
+    await expect(page.locator('.ns-info')).toContainText('Fein! Einmal rundherum');
+    await expect(aktion(page, 'los')).toBeVisible({ timeout: 4000 });
+    await aktion(page, 'los').click();
+    await expect(page.locator('.ns-info')).toContainText('Vor dem Konzert kurbelt sich die Drehorgel ein');
+    await page.waitForFunction(() => window.__takt.kurbel.ein && window.__takt.kurbel.ein.T0, null, { timeout: 10000 });
+    /* acht Schläge, je 60 ms nach dem Klick (das Gerät ist „60 ms spät“) */
+    await page.evaluate(() => new Promise((fertig) => {
+      const T = window.__takt, K = T.kurbel, E = K.ein, CODES = ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'], getan = new Set();
+      const s = () => { if (!T.kurbel || T.kurbel.art !== 'einkurbeln') return fertig(); const tr = T.uhr() - E.T0; for (let k = 0; k < 8; k++) if (!getan.has(k) && tr >= k * E.z.schlag + .06) { getan.add(k); const c = CODES[T.api.kurbelKnopf(k, K.plan, K.c.richtung)]; document.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true })); setTimeout(() => document.dispatchEvent(new KeyboardEvent('keyup', { code: c, bubbles: true })), 30); } requestAnimationFrame(s); };
+      requestAnimationFrame(s);
+    }));
+    await expect(page.locator('.ns-info')).toContainText('Alles bereit', { timeout: 8000 });
+    const ein = await kz(page, () => window.__takt.einstimmen);
+    expect(ein.abw.length).toBe(8); expect(ein.ergebnis.uebernommen).toBe(true); expect(Math.abs(ein.ergebnis.wert - 60)).toBeLessThan(25);
+    expect((await speicher(page)).versatz).toBe(ein.ergebnis.wert);
+    await expect(aktion(page, 'los')).toBeVisible();
+    await aktion(page, 'los').click();
+    await page.waitForFunction(() => window.__takt.kurbel && window.__takt.kurbel.L, null, { timeout: 10000 });
+    expect(await kz(page, () => window.__takt.kurbel.art)).toBe('lauf');
+    await page.keyboard.press('Escape');
+    expect(fehler).toEqual([]);
+  });
+
+  test('mit Bewegung (nicht reduziert) läuft alles ohne Fehler; mit Zeigern auf den Knöpfen; „Kurbeln im Takt“ aus: die Drehorgel spielt wie bisher Noten', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await kurbelSeite(page, { kurbel: { hilfe: 'ring' } });
+    await kurbelLos(page);
+    const I = await kz(page, () => window.__takt.kurbel.I);
+    const r = await kurbeln(page, { plan: planAus(Array(8).fill(I)), art: 'zeiger', nachher: 200 });
+    expect(r.spur.length).toBe(8); expect(r.ende.sauber).toBeGreaterThanOrEqual(1);
+    await page.keyboard.press('Escape');
+    await page.locator('#k-an').click();
+    await expect(page.locator('#kurbel-zeilen')).toBeHidden(); await expect(page.locator('#zeile-spielen')).toBeVisible();
+    await page.locator('#start').click();
+    await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 15000 });
+    expect(await kz(page, () => window.__takt.kurbel)).toBeNull();
+    await expect(page.locator('.ns-kb')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    expect(fehler).toEqual([]);
+  });
+});
