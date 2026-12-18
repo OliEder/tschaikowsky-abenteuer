@@ -2,6 +2,7 @@
 /* Fotos vom Notenspiel (zum Ansehen, kein Test): node tools/fotos-notenspiel.js <Ordner für die Bilder> [Port, Standard 8010] [ansage]
    Ohne dritte Angabe: Flöte Stufe 1 bis 4 mit gehaltener Note, Stufe 2 beim Marsch (drei Knöpfe) und beim Trepak (fünf Knöpfe), Stufe 2 bei 844×390 und 568×320,
    das Ergebnis mit dem Angebot der nächsten Stufe, die Harfe, das Tamburin mit dem Treffer-Wort über dem oberen Kreis und die Werkstatt mit der Stufenwahl.
+   Mit „toene2“: die Folgefotos zu den Tonhöhen-Stufen (Flöte, Harfe, Klavier; Umgebungsvariablen NUR (Teil des Dateinamens), VORFOTO und NACH: Skripte, die vor dem Drücken bzw. vor dem Foto in der Seite laufen (zum Suchen von Fehlern)).
    Mit „ansage“: das Tamburin im Kreis, bis die Ansage zum schnelleren Durchgang in der Leiste steht (früherer Stand der Fotos).
    Der Server (python3 -m http.server <Port>) muss im Ordner des Projekts laufen. */
 const { chromium } = require('@playwright/test');
@@ -15,20 +16,22 @@ if (!ziel) { console.error('Aufruf: node tools/fotos-notenspiel.js <Ordner> [Por
 fs.mkdirSync(ziel, { recursive: true });
 const BASIS = `http://127.0.0.1:${port}`;
 const GEFUNDEN = {};
-for (const i of ['floete', 'harfe', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
+for (const i of ['floete', 'harfe', 'klavier', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
 for (const m of ['marsch', 'walzer', 'zuckerfee', 'trepak', 'rohrfloeten', 'chinesisch']) { GEFUNDEN['gehoert:' + m] = true; GEFUNDEN['kennt:' + m] = true; }
 
 async function oeffnen(browser, w, h, { ins, mel, schwer = 1 }) {
   const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: w, height: h } });
   const page = await ctx.newPage();
+  page.on('pageerror', (e) => console.error('SEITE', e.stack));
   await page.goto('/index.html');
   const pos = await page.evaluate(() => Object.values(RAEUME.markt.eingaenge)[0]);
   await mitStand(page, stand({ raum: 'markt', pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ...GEFUNDEN } }));
-  await page.evaluate((s) => {
-    localStorage.setItem('nuss-werkstatt-takt', JSON.stringify({ erklaert: true, erklaertToene: true, schwerWahl: { floete: s } }));
+  await page.evaluate(([i, s]) => {
+    localStorage.setItem('nuss-werkstatt-takt', JSON.stringify({ erklaert: true, erklaertToene: true, schwerWahl: { [i]: s } }));
     const j = JSON.parse(localStorage.getItem('nuss-v2')); j.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(j));
-  }, schwer);
+  }, [ins, schwer]);
   await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+  if (ins === 'klavier') { await page.evaluate((m) => notenspielFenster({ mel: m, ins: 'klavier' }), mel); return { ctx, page }; }   // das Notizbuch bietet das Klavier nicht an (es spielt bei Tschaikowski)
   await page.locator('#nbbtn').click();
   const knopf = page.locator(`.ov2.notizbuch [data-tipp="${ins}"][data-mel="${mel}"]`);
   for (let i = 0; i < 25 && !(await knopf.count()); i++) await page.locator('#nbvor').click();
@@ -36,7 +39,7 @@ async function oeffnen(browser, w, h, { ins, mel, schwer = 1 }) {
   return { ctx, page };
 }
 const starte = async (page) => {
-  await page.locator('.ov2.notenspiel .nsblatt [data-a="los"]').click();
+  await page.locator('.ov2.notenspiel .nsblatt [data-a="los"]').click({ timeout: 8000 }).catch(async (e) => { await page.screenshot({ path: '/private/tmp/claude-501/-Users-oliver-marcuseder-01-vibe-coding-tschaikowsky-abenteuer/2c83ea42-17c5-4174-9fdd-d72e1f9d0bc5/scratchpad/fehler.png' }); throw e; });
   await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 60000 });
 };
 /* eine lange Note drücken und halten (Zeigerereignis), kurz warten, Foto, loslassen */
@@ -48,6 +51,7 @@ async function haltenFoto(page, datei, lang = true) {
     const t = setInterval(() => { if (T.jetzt() >= n.t + v + .02) { clearInterval(t); ks()[n.knopf].dispatchEvent(new PointerEvent('pointerdown', { pointerId: 55, bubbles: true, button: 0 })); res(i); } }, 5);
   }), lang);
   await page.waitForTimeout(260);
+  if (process.env.NACH) console.log(JSON.stringify(await page.evaluate(process.env.NACH)));
   await page.screenshot({ path: path.join(ziel, datei) });
   await page.evaluate(() => document.querySelector('.ns-knopf') && [...document.querySelectorAll('.ns-knopf')].forEach((b) => b.dispatchEvent(new PointerEvent('pointerup', { pointerId: 55, bubbles: true, button: 0 }))));
 }
@@ -65,6 +69,31 @@ async function ansageFotos(browser) {
     await page.evaluate(() => document.querySelector('.ns-stopp').click());
     await spiel.catch(() => {});
     await ctx.close();
+  }
+}
+
+/* Folgefotos zu den Tonhöhen-Stufen: derselbe Augenblick wie früher (Trepak, Flöte, Stufe 2), tiefe Noten, Harfe, Klavier, dichte Noten in Stufe 1, Werkstatt mit Harfe */
+async function toene2Fotos(browser) {
+  const foto = async (name, w, h, o, lang = true) => { if (process.env.NUR && !name.includes(process.env.NUR)) return; const { ctx, page } = await oeffnen(browser, w, h, o); await starte(page); if (process.env.VORFOTO) await page.evaluate(process.env.VORFOTO); await haltenFoto(page, name + '.png', lang); await ende(page); await ctx.close(); };
+  await foto('floete-stufe2-trepak', 1000, 560, { ins: 'floete', mel: 'trepak', schwer: 2 });
+  await foto('floete-stufe2-rohrfloeten', 1000, 560, { ins: 'floete', mel: 'rohrfloeten', schwer: 2 });
+  await foto('harfe-stufe2-marsch', 1000, 560, { ins: 'harfe', mel: 'marsch', schwer: 2 });
+  await foto('harfe-stufe2-trepak', 1000, 560, { ins: 'harfe', mel: 'trepak', schwer: 2 });
+  await foto('klavier-stufe2-trepak-844x390', 844, 390, { ins: 'klavier', mel: 'trepak', schwer: 2 });
+  await foto('floete-stufe1-trepak', 1000, 560, { ins: 'floete', mel: 'trepak', schwer: 1 });
+  await foto('floete-stufe1-zuckerfee', 1000, 560, { ins: 'floete', mel: 'zuckerfee', schwer: 1 });
+  await foto('floete-stufe2-zuckerfee', 1000, 560, { ins: 'floete', mel: 'zuckerfee', schwer: 2 });
+  await foto('tamburin-zuckerfee', 1000, 560, { ins: 'tamburin', mel: 'zuckerfee', schwer: 1 }, false);
+  {
+    const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: 1000, height: 600 } });
+    const page = await ctx.newPage();
+    await page.goto('/werkstatt/takt/index.html');
+    await page.locator('#w-inst .chip', { hasText: 'Harfe' }).click();
+    await page.locator('#w-schwer .chip', { hasText: 'Töne ohne Namen' }).click();
+    await page.locator('#w-stufe .chip', { hasText: 'Selbst' }).click();
+    await page.locator('#start').click();
+    await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 60000 });
+    await haltenFoto(page, 'werkstatt-harfe-stufe3.png'); await ctx.close();
   }
 }
 
@@ -128,6 +157,6 @@ async function toeneFotos(browser) {
 
 (async () => {
   const browser = await chromium.launch();
-  if (modus === 'ansage') await ansageFotos(browser); else await toeneFotos(browser);
+  if (modus === 'ansage') await ansageFotos(browser); else if (modus === 'toene2') await toene2Fotos(browser); else await toeneFotos(browser);
   await browser.close();
 })().catch((e) => { console.error(e); process.exit(1); });

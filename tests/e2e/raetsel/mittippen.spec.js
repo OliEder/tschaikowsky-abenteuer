@@ -289,7 +289,7 @@ test.describe('Notenspiel im Spiel (B18)', () => {
 test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
   const ALLE = { ...GEFUNDEN, 'instrument:harfe': true, 'instrument:glockenspiel': true, 'instrument:kontrabass': true };
   for (const m of ['trepak', 'rohrfloeten', 'ouverture', 'chinesisch', 'arabisch']) { ALLE['gehoert:' + m] = true; ALLE['kennt:' + m] = true; }
-  const stufe = (page, n) => page.evaluate(n => { const j = JSON.parse(localStorage.getItem('nuss-werkstatt-takt') || '{}'); j.schwerWahl = { floete: n }; j.erklaert = true; j.erklaertToene = true; localStorage.setItem('nuss-werkstatt-takt', JSON.stringify(j)); }, n);
+  const stufe = (page, n, ins = 'floete') => page.evaluate(([n, ins]) => { const j = JSON.parse(localStorage.getItem('nuss-werkstatt-takt') || '{}'); j.schwerWahl = { [ins]: n }; j.erklaert = true; j.erklaertToene = true; localStorage.setItem('nuss-werkstatt-takt', JSON.stringify(j)); }, [n, ins]);
 
   test('Harfe, Glockenspiel und Kontrabass öffnen im Notizbuch das Notenspiel mit ihrem Instrument (ein Knopf), die Knöpfe heißen „Mitspielen: …“', async ({ page }) => {
     const fehler = ohneFehler(page);
@@ -349,6 +349,32 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     await expect(blatt(page).locator('.nsstufe')).toContainText('ohne die Namen'); // gute Runde: die nächste Stufe wird angeboten
     expect(fehler).toEqual([]);
   });
+
+  for (const ins of ['harfe', 'klavier']) {
+    test(`Stufe 2 mit ${ins === 'harfe' ? 'der Harfe' : 'dem Klavier'}: dieselben Knöpfe, Namen und Farben wie bei der Flöte; die Tasten über eine ganze Runde geben die vollen Punkte, Bestwert und Stufe gehören zum Instrument`, async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await imSpiel(page, 'markt', ALLE);
+      await stufe(page, 2, ins);
+      if (ins === 'klavier') { await page.evaluate(() => notenspielFenster({ mel: 'marsch', ins: 'klavier' })); await fenster(page).waitFor(); } // das Klavier spielt das Kind bei Tschaikowski, im Notizbuch gibt es keinen Knopf
+      else await ausNotizbuch(page, ins, 'marsch');
+      await los(page).click();
+      await warteAufLauf(page);
+      const th = await page.evaluate(() => window.__takt.th);
+      expect(th.knoepfe.map(k => k.name)).toEqual(['d', 'e', 'fis']);
+      expect(th.namenNoten).toBe(true); expect(th.farbigeBalken).toBe(true);
+      const farben = await page.locator('.ov2.notenspiel .ns-knopf').evaluateAll(l => l.map(b => getComputedStyle(b).backgroundColor));
+      expect(new Set(farben).size).toBe(3);
+      await spieleRunde(page, { art: 'tastatur' });
+      const erg = await page.evaluate(() => window.__takt.ergebnis);
+      expect(erg.getroffen).toBe(erg.gesamt); expect(erg.wert).toBeGreaterThanOrEqual(95);
+      const toene = await page.evaluate(() => window.__takt.toene);
+      expect(toene.some(d => d.startsWith(ins + '/'))).toBe(true); expect(toene.some(d => d.startsWith('floete/'))).toBe(false); // es klingt das Instrument, nicht die Flöte (daneben nur Klick und Mitzählen)
+      const sp = await speicher(page);
+      expect(Object.keys(sp).some(k => new RegExp(`^marsch\\|${ins}\\|\\w+\\|s2$`).test(k))).toBe(true);
+      expect(sp.schwerWahl[ins]).toBe(2); expect(sp.schwerWahl.floete).toBeUndefined();
+      expect(fehler).toEqual([]);
+    });
+  }
 
   test('Stufe 2: ein bewusst falscher Knopf zählt weniger (40 Prozent), bricht nichts ab und sagt „Zu hoch“ bzw. „Zu tief“; es klingt der Ton des gedrückten Knopfs', async ({ page }) => {
     const fehler = ohneFehler(page);

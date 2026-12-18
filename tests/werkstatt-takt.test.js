@@ -159,6 +159,29 @@ test('laengenBalken: aufeinanderfolgende Balken derselben Spur überlappen nie u
   const dicht=[0,.1,.2,.3].map(t=>({t,d:0,kurz:true,knopf:0}));luecke(T.laengenBalken(dicht,{knoepfe:1}));
   const lang=T.laengenBalken([{t:0,d:1,kurz:false,knopf:0},{t:1.01,d:1,kurz:false,knopf:0}],{knoepfe:1});luecke(lang);
 });
+test('laengenBalken: jeder Balken kennt die Köpfe der Nachbarn derselben Spur (vor, nach)',()=>{
+  const N=[{t:0,d:.4,knopf:0},{t:.5,d:.2,knopf:1},{t:1,d:.4,knopf:0}];
+  const B=T.laengenBalken(N,{knoepfe:2});assert.deepEqual(B.map(b=>[b.vor,b.nach]),[[null,1],[null,null],[0,null]]);
+  const C=T.laengenBalken(N,{knoepfe:1});assert.deepEqual(C.map(b=>[b.vor,b.nach]),[[null,.5],[0,1],[.5,null]]);
+});
+test('balkenSpanne: kein Balken ragt in den nächsten oder über den Kopf der Nachbarnote, mit sichtbarer Lücke; auch bei dichten Noten, in allen Tempi und Spuren',()=>{
+  const A=26,o={r:1.55*A,kopf:.82*A,luecke:.3*A};
+  const pruefe=(noten,knoepfe,pps,name)=>{
+    const B=T.laengenBalken(noten,{knoepfe}),S=B.map(b=>T.balkenSpanne(b.t*pps,(b.t+b.laenge)*pps,b.vor===null?null:b.vor*pps,b.nach===null?null:b.nach*pps,o));
+    for(let i=0;i<B.length;i++){
+      const kopfMitte=B[i].t*pps;assert.ok(S[i].x0<=kopfMitte-o.kopf*.6+1e-9&&S[i].x1>=kopfMitte+o.kopf*.6-1e-9,`${name} ${i}: Balken umfasst den eigenen Kopf`);
+      for(let j=i+1;j<B.length;j++)if(B[j].spur===B[i].spur){
+        assert.ok(S[i].x1<=B[j].t*pps-o.kopf-o.luecke+1e-9,`${name} ${i}: endet vor dem Kopf der nächsten Note`);
+        assert.ok(S[j].x0>=B[i].t*pps+o.kopf+o.luecke-1e-9,`${name} ${j}: beginnt hinter dem Kopf der vorigen Note`);
+        assert.ok(S[j].x0-S[i].x1>=o.luecke-1e-9,`${name} ${i}/${j}: Lücke zwischen den Balken`);break}}};
+  for(const rate of[1,.8,.6]){
+    const F=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate,katalog:KM,kreuze:2}),Tb=T.rundenNoten(MARSCH,{instrument:'tamburin',takte:8,rate,katalog:KM});
+    pruefe(F.noten,1,Math.max(1.8*1.6*A/F.dtMin,160),'Flöte '+rate);pruefe(Tb.noten,2,Math.max(1.8*1.6*A/Tb.dtMin,160),'Tamburin '+rate)}
+  const dicht=[0,.1,.2,.3,.45].map(t=>({t,d:0,kurz:true,knopf:0}));pruefe(dicht,1,2.9*A/.1,'dicht');
+  const lang=[{t:0,d:1,kurz:false,knopf:0},{t:1.01,d:1,kurz:false,knopf:0},{t:1.2,d:.3,kurz:false,knopf:0}];pruefe(lang,1,2.9*A/.19,'lang');   // die Zeile hält den kleinsten Abstand zweier Noten bei mindestens 2,9 A (lage in kern.js)
+  // ohne Nachbarn bleiben die runden Enden
+  assert.deepEqual(T.balkenSpanne(100,200,null,null,o),{x0:100-o.r,x1:200+o.r});
+});
 test('laengenBalken: gestrecktes Tempo streckt die Balken',()=>{
   const R=T.rundenNoten(MARSCH,{instrument:'floete',takte:8,rate:1,katalog:KM,kreuze:2});
   const a=T.laengenBalken(R.noten,{knoepfe:1}),b=T.laengenBalken(T.strecken(R.noten,.5),{knoepfe:1});
@@ -322,11 +345,19 @@ const MELODIEN=Object.keys(KATALOG.melodien);
 const anfangVon=id=>{const k=Object.keys(ZEITEN).find(k=>k.startsWith(id+'/')&&ZEITEN[k].melodie&&ZEITEN[k].melodie.length);return k?Math.round(ZEITEN[k].melodie[0].zz*2):0};
 const verschiedene=(noten,v,b)=>new Set(noten.slice(v,b+1).map(([t])=>T.tonMidi(t))).size;
 const lagen=(noten,anfang)=>{let p=anfang;return noten.map(([,a])=>{const x=p;p+=a;return{von:x,bis:p}})};
-test('Flöte und Melodieinstrumente: nur die Tabelle der Instrumente sagt, wer Tonhöhen-Stufen hat; Melodieinstrumente richten sich nach der Flöte',()=>{
-  assert.equal(T.INSTRUMENTE.floete.tonhoehen,true);
-  for(const i of['harfe','klavier','glockenspiel','celesta','kontrabass']){assert.equal(T.grundInstrument(i),'floete',i);assert.ok(!T.INSTRUMENTE[i].tonhoehen,i)}
-  assert.equal(T.hatTonhoehen('floete'),true);assert.equal(T.hatTonhoehen('harfe'),false);assert.equal(T.hatTonhoehen('tamburin'),false);
+test('Flöte, Harfe und Klavier: nur die Tabelle der Instrumente sagt, wer Tonhöhen-Stufen hat; Melodieinstrumente richten sich nach der Flöte',()=>{
+  for(const i of['floete','harfe','klavier'])assert.equal(T.INSTRUMENTE[i].tonhoehen,true,i);
+  for(const i of['harfe','klavier','glockenspiel','celesta','kontrabass']){assert.equal(T.grundInstrument(i),'floete',i)}
+  for(const i of['glockenspiel','celesta','kontrabass'])assert.ok(!T.INSTRUMENTE[i].tonhoehen,i);
+  for(const i of['floete','harfe','klavier'])assert.equal(T.hatTonhoehen(i),true,i);
+  assert.equal(T.hatTonhoehen('glockenspiel'),false);assert.equal(T.hatTonhoehen('tamburin'),false);
   assert.equal(T.melodisch('harfe'),true);assert.equal(T.melodisch('triangel'),false);assert.equal(T.melodisch('drehorgel'),false);
+});
+test('Harfe und Klavier: jeder Ton jeder Melodie des Katalogs hat einen Einzelton im Umfang des Instruments (keine Oktavverschiebung nötig), die Knöpfe sind dieselben wie bei der Flöte',()=>{
+  const{KATALOG}=require('../raeume.js'),idx=require('../audio/spiel/index.json').instrumente;
+  for(const ins of['harfe','klavier']){const toene=idx[ins].toene,midis=new Set(Object.values(toene).map(t=>t.midi));
+    for(const[id,m]of Object.entries(KATALOG.melodien))for(const[ton]of m.noten){assert.ok(midis.has(T.tonMidi(ton)),`${ins}: ${id} ${ton}`);assert.equal(T.tonWaehlen(toene,T.tonMidi(ton)).midi,T.tonMidi(ton))}}
+  assert.deepEqual(T.tonKnoepfe(['d5','e5','f#5']).map(k=>k.farbe),T.TON_FARBEN.slice(0,3).map(k=>k.farbe));
 });
 test('ausschnittFuenf: für alle Melodien höchstens fünf Tonhöhen, an Taktgrenzen, zusammenhängend und von keinem längeren übertroffen',()=>{
   for(const id of MELODIEN){

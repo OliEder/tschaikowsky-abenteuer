@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 634758e vom 2026-12-18
+Stand der Daten: Commit 087c3b3 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6185,35 +6185,35 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Marsch, Orchester _(ansicht/notenspiel/rein.js, Zeile 39)_
 - Walzer, Klavier _(ansicht/notenspiel/rein.js, Zeile 40)_
 - Walzer, Orchester _(ansicht/notenspiel/rein.js, Zeile 41)_
-- Genau! _(ansicht/notenspiel/rein.js, Zeile 177)_
-- Gut! _(ansicht/notenspiel/rein.js, Zeile 177)_
-- Weiter so! _(ansicht/notenspiel/rein.js, Zeile 177)_
-- Fast! _(ansicht/notenspiel/rein.js, Zeile 177)_
-- Schaffst du es auch, wenn du jetzt selbst spielst? _(ansicht/notenspiel/rein.js, Zeile 186)_
-- Du hast alles geschafft. Probiere ein anderes Instrument! _(ansicht/notenspiel/rein.js, Zeile 187)_
-- Rhythmus _(ansicht/notenspiel/rein.js, Zeile 189)_
-- Ein Knopf, du drückst im Takt _(ansicht/notenspiel/rein.js, Zeile 189)_
-- Töne mit Namen _(ansicht/notenspiel/rein.js, Zeile 189)_
-- Ein Knopf für jede Tonhöhe, die Namen stehen über den Noten _(ansicht/notenspiel/rein.js, Zeile 189)_
-- Töne ohne Namen _(ansicht/notenspiel/rein.js, Zeile 190)_
-- Wie Stufe 2, aber ohne Namen über den Noten _(ansicht/notenspiel/rein.js, Zeile 190)_
-- Vom Blatt _(ansicht/notenspiel/rein.js, Zeile 190)_
-- Auch die Farben der Balken fehlen: Lies die Tonhöhe von den Notenlinien _(ansicht/notenspiel/rein.js, Zeile 190)_
-- Schaffst du es auch mit Tönen? _(ansicht/notenspiel/rein.js, Zeile 195)_
-- Schaffst du es auch ohne die Namen über den Noten? _(ansicht/notenspiel/rein.js, Zeile 195)_
-- Schaffst du es auch ohne die Farben? Dann liest du vom Blatt. _(ansicht/notenspiel/rein.js, Zeile 195)_
-- Zu hoch _(ansicht/notenspiel/rein.js, Zeile 197)_
-- Zu tief _(ansicht/notenspiel/rein.js, Zeile 197)_
-- KeyD _(ansicht/notenspiel/rein.js, Zeile 206)_
-- KeyF _(ansicht/notenspiel/rein.js, Zeile 206; ansicht/notenspiel/kern.js, Zeile 530, 531)_
-- KeyG _(ansicht/notenspiel/rein.js, Zeile 206)_
-- KeyH _(ansicht/notenspiel/rein.js, Zeile 206)_
-- KeyJ _(ansicht/notenspiel/rein.js, Zeile 206; ansicht/notenspiel/kern.js, Zeile 530, 531)_
-- Digit _(ansicht/notenspiel/rein.js, Zeile 214; ansicht/notenspiel/kern.js, Zeile 529)_
-- Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 243)_
-- Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 343)_
-- Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 359)_
-- Math.abs(x-m) _(ansicht/notenspiel/rein.js, Zeile 381)_
+- Genau! _(ansicht/notenspiel/rein.js, Zeile 187)_
+- Gut! _(ansicht/notenspiel/rein.js, Zeile 187)_
+- Weiter so! _(ansicht/notenspiel/rein.js, Zeile 187)_
+- Fast! _(ansicht/notenspiel/rein.js, Zeile 187)_
+- Schaffst du es auch, wenn du jetzt selbst spielst? _(ansicht/notenspiel/rein.js, Zeile 196)_
+- Du hast alles geschafft. Probiere ein anderes Instrument! _(ansicht/notenspiel/rein.js, Zeile 197)_
+- Rhythmus _(ansicht/notenspiel/rein.js, Zeile 199)_
+- Ein Knopf, du drückst im Takt _(ansicht/notenspiel/rein.js, Zeile 199)_
+- Töne mit Namen _(ansicht/notenspiel/rein.js, Zeile 199)_
+- Ein Knopf für jede Tonhöhe, die Namen stehen über den Noten _(ansicht/notenspiel/rein.js, Zeile 199)_
+- Töne ohne Namen _(ansicht/notenspiel/rein.js, Zeile 200)_
+- Wie Stufe 2, aber ohne Namen über den Noten _(ansicht/notenspiel/rein.js, Zeile 200)_
+- Vom Blatt _(ansicht/notenspiel/rein.js, Zeile 200)_
+- Auch die Farben der Balken fehlen: Lies die Tonhöhe von den Notenlinien _(ansicht/notenspiel/rein.js, Zeile 200)_
+- Schaffst du es auch mit Tönen? _(ansicht/notenspiel/rein.js, Zeile 205)_
+- Schaffst du es auch ohne die Namen über den Noten? _(ansicht/notenspiel/rein.js, Zeile 205)_
+- Schaffst du es auch ohne die Farben? Dann liest du vom Blatt. _(ansicht/notenspiel/rein.js, Zeile 205)_
+- Zu hoch _(ansicht/notenspiel/rein.js, Zeile 207)_
+- Zu tief _(ansicht/notenspiel/rein.js, Zeile 207)_
+- KeyD _(ansicht/notenspiel/rein.js, Zeile 216)_
+- KeyF _(ansicht/notenspiel/rein.js, Zeile 216; ansicht/notenspiel/kern.js, Zeile 544, 545)_
+- KeyG _(ansicht/notenspiel/rein.js, Zeile 216)_
+- KeyH _(ansicht/notenspiel/rein.js, Zeile 216)_
+- KeyJ _(ansicht/notenspiel/rein.js, Zeile 216; ansicht/notenspiel/kern.js, Zeile 544, 545)_
+- Digit _(ansicht/notenspiel/rein.js, Zeile 224; ansicht/notenspiel/kern.js, Zeile 543)_
+- Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 253)_
+- Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 353)_
+- Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 369)_
+- Math.abs(x-m) _(ansicht/notenspiel/rein.js, Zeile 391)_
 - Leertaste _(ansicht/notenspiel/kern.js, Zeile 48, 134, 173)_
 - Applaus _(ansicht/notenspiel/kern.js, Zeile 55)_
 - Applaus-Punkte _(ansicht/notenspiel/kern.js, Zeile 56)_
@@ -6221,9 +6221,9 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Stopp _(ansicht/notenspiel/kern.js, Zeile 57)_
 - Instrument _(ansicht/notenspiel/kern.js, Zeile 58)_
 - Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 173)_
-- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 471)_
-- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 475)_
-- Numpad _(ansicht/notenspiel/kern.js, Zeile 529)_
+- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 482)_
+- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 486)_
+- Numpad _(ansicht/notenspiel/kern.js, Zeile 543)_
 - Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hältst du gedrückt. _(ansicht/raetsel/mittippen.js, Zeile 34)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 35)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 36)_
@@ -6382,6 +6382,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 634758e vom 2026-12-18
+Stand der Daten: Commit 087c3b3 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
