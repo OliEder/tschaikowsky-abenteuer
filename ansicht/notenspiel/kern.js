@@ -356,7 +356,7 @@ const AUF_PFAD='M-0.9 -3.4V1.2L0.9 0.6M0.9 -1.2V3.4L-0.9 3.8M-0.9 -1.2L0.9 -1.8'
 const INK='#2b2118';
 /* Lage der Bahn: A = Abstand zweier Linien in Pixeln, cy = mittlere Linie, xk = Spiellinie, pps = Pixel je Sekunde */
 function lage(w,h){
-  const perk=!melodisch(S.inst);let A=Math.max(10,Math.min(h*.09,26)),cy=h*.62;
+  const perk=!melodisch(S.inst);let A=Math.max(10,Math.min(h*.09,26)),cy=h*(S.th&&S.th.namenNoten?.68:.62);   // mit Namen über den Noten sitzt die Zeile etwas tiefer: oben ist Platz für die Namen hoher Noten
   const kopfB=A*1.6;
   const kr=perk?0:S.R.kreuze||0,uhr=A*1.7;
   const links=8+A*2.7+kr*A*1.0+uhr,clip=links-A*.3,xk=links+A*4.2;
@@ -381,7 +381,9 @@ function note(x,px,py,form,dir,o){
   x.restore()}
 /* Name der Note (Tonhöhen-Stufe 2) in der Farbe ihres Knopfs mit hellem Rand: über dem Kopf, wenn der Hals nach unten zeigt, sonst unter dem Kopf; Zählzeiten, Kopf und Hals bleiben frei */
 function noteName(x,px,py,dir,k,alpha,yn){
-  const A=L.A,hoch=dir==='ab',y=hoch?Math.max(yn+A*1.5,py-A*2.15):py+A*2.15;
+  const A=L.A,hoch=dir==='ab',hm=x.canvas.height/(window.devicePixelRatio||1);
+  /* außerhalb des Zielkreises (Radius 1,55 A, mit Haken-Ring bis 1,8 A); Hals nach oben (tiefe Noten): unter dem Kopf, wo dort kein Platz mehr ist in einer festen Reihe über dem System, wo kein Hals hinreicht */
+  const y=hoch?Math.max(yn+A*1.6,py-A*2.8):py+A*2.7<=hm-A*.7?py+A*2.7:L.y(8)-A*1.5;
   x.save();x.globalAlpha=alpha;x.font=`800 ${Math.round(A*1.35)}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
   x.lineWidth=A*.5;x.strokeStyle='rgba(255,255,255,.95)';x.strokeText(k.name,px,y);x.fillStyle=k.schrift==='#fff'?k.farbe:'#8a6a00';x.fillText(k.name,px,y);x.restore()}
 function pause(x,px,achtel){
@@ -422,7 +424,7 @@ function zeichne(g){
   x.strokeStyle=INK;x.lineWidth=A*.14;
   for(const t of R.taktlinien){const bx=px(t);if(bx<clip-5||bx>w+5)continue;x.beginPath();x.moveTo(bx,oben);x.lineTo(bx,unten);x.stroke()}
   // Zählzeiten über dem Takt
-  const yn=Math.max(A*1.0,oben-A*3.6);let aktuell=null;
+  const yn=Math.max(A*1.0,oben-A*(S.th&&S.th.namenNoten?4.7:3.6));let aktuell=null;   // mit Namen über den Noten rücken die Zählzeiten höher
   for(const k of ticksAlle)if(k.t<=g+.001)aktuell=k;
   for(const k of ticksAlle){const bx=px(k.t);if(bx<clip-10||bx>w+10)continue;const jetzt=k===aktuell;
     x.fillStyle=jetzt?'#d9731a':'rgba(43,33,24,.62)';x.font=`${jetzt||k.zahl===1?'800':'600'} ${Math.round(A*(jetzt?1.45:k.zahl===1?1.25:1.0))}px system-ui,sans-serif`;
@@ -479,7 +481,7 @@ function zeichne(g){
   // Wörter und Funken
   const jetztMs=performance.now(),wy=S.inst==='tamburin'?cy+knopfLage(2,0).dy*A:zy;   // das Wort sitzt über dem Kreis, beim Tamburin über dem oberen
   S.worte=S.worte.filter(k=>jetztMs-k.t<600);
-  for(const k of S.worte){const a=(jetztMs-k.t)/600,up=ruhig()?0:a*A*.5;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*1.05)}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(A*1.2,wy-rr-A*.45-up-(k.hoch?A*1.2:0)))}   // klein, gleich über dem Zielkreis, nicht über den kommenden Noten
+  for(const k of S.worte){const a=(jetztMs-k.t)/600,up=ruhig()?0:a*A*.5;x.globalAlpha=1-a*a;x.fillStyle=k.farbe;x.font=`800 ${Math.round(A*1.05)}px system-ui,sans-serif`;x.fillText(k.text,xk,Math.max(A*1.2,wy-rr-A*.85-up-(k.hoch?A*1.2:0)))}   // klein, gleich über dem Zielkreis, nicht über den kommenden Noten
   x.globalAlpha=1;
   infoZeigen();
   x.globalAlpha=1;

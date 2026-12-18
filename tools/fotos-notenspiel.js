@@ -16,7 +16,7 @@ fs.mkdirSync(ziel, { recursive: true });
 const BASIS = `http://127.0.0.1:${port}`;
 const GEFUNDEN = {};
 for (const i of ['floete', 'harfe', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
-for (const m of ['marsch', 'walzer', 'zuckerfee', 'trepak']) { GEFUNDEN['gehoert:' + m] = true; GEFUNDEN['kennt:' + m] = true; }
+for (const m of ['marsch', 'walzer', 'zuckerfee', 'trepak', 'rohrfloeten', 'chinesisch']) { GEFUNDEN['gehoert:' + m] = true; GEFUNDEN['kennt:' + m] = true; }
 
 async function oeffnen(browser, w, h, { ins, mel, schwer = 1 }) {
   const ctx = await browser.newContext({ baseURL: BASIS, viewport: { width: w, height: h } });
@@ -37,19 +37,19 @@ async function oeffnen(browser, w, h, { ins, mel, schwer = 1 }) {
 }
 const starte = async (page) => {
   await page.locator('.ov2.notenspiel .nsblatt [data-a="los"]').click();
-  await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
+  await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 60000 });
 };
 /* eine lange Note drücken und halten (Zeigerereignis), kurz warten, Foto, loslassen */
 async function haltenFoto(page, datei, lang = true) {
   await page.evaluate((lang) => new Promise((res) => {
-    const T = window.__takt, ks = () => [...document.querySelectorAll('.ov2.notenspiel .ns-knopf')];
+    const T = window.__takt, ks = () => [...document.querySelectorAll('.ns-knopf')];
     const i = T.noten.findIndex((n, k) => k >= 2 && (lang ? n.d > .25 && !n.kurz : true));
     const n = T.noten[i], v = (T.runde.versatz || 0) / 1000;
     const t = setInterval(() => { if (T.jetzt() >= n.t + v + .02) { clearInterval(t); ks()[n.knopf].dispatchEvent(new PointerEvent('pointerdown', { pointerId: 55, bubbles: true, button: 0 })); res(i); } }, 5);
   }), lang);
   await page.waitForTimeout(260);
   await page.screenshot({ path: path.join(ziel, datei) });
-  await page.evaluate(() => document.querySelector('.ov2.notenspiel .ns-knopf') && [...document.querySelectorAll('.ov2.notenspiel .ns-knopf')].forEach((b) => b.dispatchEvent(new PointerEvent('pointerup', { pointerId: 55, bubbles: true, button: 0 }))));
+  await page.evaluate(() => document.querySelector('.ns-knopf') && [...document.querySelectorAll('.ns-knopf')].forEach((b) => b.dispatchEvent(new PointerEvent('pointerup', { pointerId: 55, bubbles: true, button: 0 }))));
 }
 const ende = async (page) => { await page.keyboard.press('Escape'); };
 
@@ -78,6 +78,11 @@ async function toeneFotos(browser) {
   for (const s of [2, 3, 4]) {
     const { ctx, page } = await oeffnen(browser, 1000, 560, { ins: 'floete', mel: 'trepak', schwer: s });
     await starte(page); await haltenFoto(page, `floete-stufe${s}-trepak.png`); await ende(page); await ctx.close();
+  }
+  // tiefe Noten mit Hals nach oben (Rohrflöten) und Chinesisch (zwei b)
+  for (const m of ['rohrfloeten', 'chinesisch']) {
+    const { ctx, page } = await oeffnen(browser, 1000, 560, { ins: 'floete', mel: m, schwer: 2 });
+    await starte(page); await haltenFoto(page, `floete-stufe2-${m}.png`); await ende(page); await ctx.close();
   }
   // Telefon quer
   for (const [w, h] of [[844, 390], [568, 320]]) {
@@ -116,7 +121,7 @@ async function toeneFotos(browser) {
     await page.screenshot({ path: path.join(ziel, 'werkstatt-stufenwahl.png') });
     await page.locator('#w-stufe .chip', { hasText: 'Selbst' }).click();
     await page.locator('#start').click();
-    await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
+    await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 60000 });
     await haltenFoto(page, 'werkstatt-stufe2.png'); await ctx.close();
   }
 }

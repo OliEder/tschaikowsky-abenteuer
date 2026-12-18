@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 3ef3d1d vom 2026-12-18
+Stand der Daten: Commit 634758e vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6205,11 +6205,11 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Zu hoch _(ansicht/notenspiel/rein.js, Zeile 197)_
 - Zu tief _(ansicht/notenspiel/rein.js, Zeile 197)_
 - KeyD _(ansicht/notenspiel/rein.js, Zeile 206)_
-- KeyF _(ansicht/notenspiel/rein.js, Zeile 206; ansicht/notenspiel/kern.js, Zeile 528, 529)_
+- KeyF _(ansicht/notenspiel/rein.js, Zeile 206; ansicht/notenspiel/kern.js, Zeile 530, 531)_
 - KeyG _(ansicht/notenspiel/rein.js, Zeile 206)_
 - KeyH _(ansicht/notenspiel/rein.js, Zeile 206)_
-- KeyJ _(ansicht/notenspiel/rein.js, Zeile 206; ansicht/notenspiel/kern.js, Zeile 528, 529)_
-- Digit _(ansicht/notenspiel/rein.js, Zeile 214; ansicht/notenspiel/kern.js, Zeile 527)_
+- KeyJ _(ansicht/notenspiel/rein.js, Zeile 206; ansicht/notenspiel/kern.js, Zeile 530, 531)_
+- Digit _(ansicht/notenspiel/rein.js, Zeile 214; ansicht/notenspiel/kern.js, Zeile 529)_
 - Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 243)_
 - Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 343)_
 - Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 359)_
@@ -6221,9 +6221,9 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Stopp _(ansicht/notenspiel/kern.js, Zeile 57)_
 - Instrument _(ansicht/notenspiel/kern.js, Zeile 58)_
 - Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 173)_
-- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 469)_
-- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 473)_
-- Numpad _(ansicht/notenspiel/kern.js, Zeile 527)_
+- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 471)_
+- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 475)_
+- Numpad _(ansicht/notenspiel/kern.js, Zeile 529)_
 - Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hältst du gedrückt. _(ansicht/raetsel/mittippen.js, Zeile 34)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 35)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 36)_
@@ -6382,6 +6382,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 3ef3d1d vom 2026-12-18
+Stand der Daten: Commit 634758e vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
