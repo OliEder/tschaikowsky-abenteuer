@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 02f5231 vom 2026-12-18
+Stand der Daten: Commit 9e066e1 vom 2026-12-18
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -3855,7 +3855,7 @@ _Figur, unten in der Mitte im Bild · Kennung `hafen.hafenarbeiter`_
         - → weiter bei „Hallo“ ([steht oben](#kn-hafen-hafenarbeiter-hallo))
   - Das Kind: **„Wartet hier eine Kiste aus Paris?“** _(nur, wenn das Stück auf dem fünften Blatt benannt ist und das Kind den Hafenarbeiter noch nicht nach der Kiste gefragt hat)_
     - <a id="kn-hafen-hafenarbeiter-kiste"></a>**Abschnitt „Kiste“** `kiste`
-      - `HAF-hafenarbeiter-07` **Hafenarbeiter:** Die Kiste aus Paris? Die steht dort drüben. Ich gebe sie nur gegen einen Frachtbrief heraus, den Herr Tschaikowski selbst unterschrieben hat.
+      - `HAF-hafenarbeiter-07` **Hafenarbeiter:** Die Kiste aus Paris? Die kam mit dem letzten Schiff vor dem Eis und steht dort drüben. Ich gebe sie nur gegen einen Frachtbrief heraus, den Herr Tschaikowski selbst unterschrieben hat.
       - `HAF-hafenarbeiter-08` **Hafenarbeiter:** Hol ihn bei ihm im Arbeitszimmer im Theater und bring ihn mir.
       - Das Kind: **„Ich hole den Brief!“**
         - → Der Hafenarbeiter hat gesagt, dass er die Kiste aus Paris nur gegen Tschaikowskis Frachtbrief herausgibt. Jetzt liegt der Frachtbrief im Arbeitszimmer bereit, und die Kiste im Hafen lässt sich öffnen.
@@ -6642,6 +6642,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 02f5231 vom 2026-12-18
+Stand der Daten: Commit 9e066e1 vom 2026-12-18
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
