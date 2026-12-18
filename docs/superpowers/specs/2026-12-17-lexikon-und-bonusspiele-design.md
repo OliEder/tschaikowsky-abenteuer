@@ -82,3 +82,16 @@ Wunsch des Auftraggebers: Das Lexikon erklärt das Einstimmen des Orchesters und
 - **Eintrag „Kammerton a“** (Für Neugierige): warum gerade a, was 440 Schwingungen in der Sekunde bedeuten, dass Orchester oft etwas höher stimmen.
 - **Eintrag „Klangfarbe“** (Für Neugierige): Derselbe Ton klingt auf Oboe, Flöte und Geige verschieden, weil in jedem Ton leisere höhere Töne mitschwingen (Obertöne), bei jedem Instrument in anderer Mischung. Zum Ausprobieren: dasselbe a nacheinander von drei Instrumenten, dazu je ein einfaches Balkenbild der mitschwingenden Töne (aus unseren eigenen Aufnahmen gemessen, nicht gezeichnet nach Gefühl).
 - **Belege zuerst.** Wie bei allen Einträgen: Jede Aussage wird vor dem Schreiben gegen eine Quelle geprüft und als belegt gekennzeichnet (Klexikon oder ein Fachtext; für die Oboe als Stimmgeberin liegen Fundstellen in `docs/entscheidungen.md`, 18.12.2026). Offen zu belegen: Kammerton und seine Höhe, Obertöne als Ursache der Klangfarbe in kindgerechter, aber richtiger Formulierung.
+
+### Bonus „Klanglabor“ (Nachtrag vom 18.12.2026, Idee des Auftraggebers)
+
+„Entdecke, wie der unterschiedliche Klang der Instrumente entsteht“, aufbereitet wie ein Experiment und freischaltbar wie die Bonusspiele (an welcher Schwelle, entscheidet der Auftraggeber; Vorschlag: die höchste, weil es am weitesten über den Stoff hinausgeht).
+
+**Ablauf als Experiment, drei Stationen:**
+1. **Hören und vermuten.** Dasselbe a von Oboe, Flöte und Geige, ohne Bild. Frage: „Gleicher Ton, und doch erkennst du sie. Woran liegt das?“ Keine Antwort ist falsch, es gibt keine Wertung.
+2. **Sichtbar machen.** Zu jedem Instrument erscheinen Balken: der Grundton und die leiseren Töne, die mitschwingen, aus unseren Aufnahmen gemessen. Die Balken wachsen, während der Ton klingt. Tippt man einen Balken an, hört man nur diesen einen Teilton.
+3. **Selbst mischen.** Sechs Schieber (Grundton und fünf mitschwingende Töne) erzeugen einen Klang im Gerät. Aufgabe: „Misch den Klang der Oboe nach.“ Mit einem Knopf wechselt man zwischen dem eigenen Klang und der echten Aufnahme; ein zweiter Knopf zeigt das gemessene Rezept und stellt die Schieber darauf. Danach frei weitermischen, auch eigene Klänge.
+
+**Antworten nach Regel 14 (kurz):** Auftrag der Mechanik: entdecken statt erklärt bekommen. Für das Fach: Klangfarbe als Eigenschaft des Tons neben Höhe, Länge und Lautstärke; Instrumente am Klang erkennen. Spaß: selbst Klänge bauen, die es nicht gibt. Wiederholbar: ja, freies Mischen und weitere Instrumente. Stolz und Messen: das Nachmischen gelingt hörbar; keine Punkte. Bekannte Form: Schieberegler, braucht kaum Erklärung. Kein Scheitern: Der Rezept-Knopf gehört für alle dazu (Regel 15). Weg: Werkstatt `werkstatt/klanglabor/`, Einbau nach Freigabe.
+
+**Technik und Grenzen:** Töne im Gerät erzeugen (Web Audio, ohne fremde Anfragen), Rezepte als kleine Tabelle im Projekt, gemessen mit einem Skript aus den freien Aufnahmen (VSCO 2 CE). Ein aus sechs Teiltönen gemischter Klang ähnelt dem Instrument nur grob: Ansatz, Luftgeräusch und Vibrato fehlen. Das wird im Experiment gesagt („Dein Klang ist nah dran. Was fehlt noch?“) und ist selbst eine Erkenntnis. Für die Geige liegen nur Aufnahmen der Gruppe vor, kein Solo. Lautstärke begrenzen, Start erst nach Berührung.
