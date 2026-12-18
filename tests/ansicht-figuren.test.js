@@ -1,8 +1,8 @@
 /* Tests der reinen Teile des Laufens (ansicht/figuren.js, ansicht/rein.js: Gang in die Tiefe), ohne Browser. Auftrag A: Laufen. */
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const L=require('../tools/lade.js');
-const{laufAnsicht,laufBildNr,laufStreifen,standBild,standAnsicht,LAUF_STREIFEN,STAND_BILD,massBei,kindHoeheBei,pipLageTiefe,PIP_VERSATZ,skala,PROPORTION,RAEUME,WELT}=
-  L.lade(['laufAnsicht','laufBildNr','laufStreifen','standBild','standAnsicht','LAUF_STREIFEN','STAND_BILD','massBei','kindHoeheBei','pipLageTiefe','PIP_VERSATZ','skala','PROPORTION','RAEUME','WELT']);
+const{laufAnsicht,laufBildNr,laufStreifen,standBild,standAnsicht,LAUF_STREIFEN,STAND_BILD,massBei,kindHoeheBei,pipLageTiefe,PIP_VERSATZ,skala,PROPORTION,RAEUME,WELT,pipFolgen,pipLageAn,pipAbstand,pipAnfang,PIP_ABSTAND}=
+  L.lade(['laufAnsicht','laufBildNr','laufStreifen','standBild','standAnsicht','LAUF_STREIFEN','STAND_BILD','massBei','kindHoeheBei','pipLageTiefe','PIP_VERSATZ','skala','PROPORTION','RAEUME','WELT','pipFolgen','pipLageAn','pipAbstand','pipAnfang','PIP_ABSTAND']);
 const nah=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<=e,a+' ≠ '+b);
 const ROOT=path.join(__dirname,'..');
 
@@ -97,4 +97,75 @@ test('pipLageTiefe: gleicher Maßstab der jeweiligen Höhe, Größenverhältnis 
 });
 test('pipLageTiefe: eine Seite des Kindes kippt stetig, wenn v von 1 nach -1 geht (Pip gleitet, springt nicht)',()=>{
   let vor=null;for(let v=1;v>=-1;v-=.1){const l=pipLageTiefe(ZR,80,88,v);if(vor){assert.ok(Math.abs(l.y-vor.y)<=.2*l.kind*.1+1e-9);assert.ok(l.y<=vor.y+1e-9)}vor=l}
+});
+
+/* ---- Richtungswechsel (Entscheidung vom 18.12.2026): Pip wartet, bis das Kind vorbei ist, dreht sich um und folgt ---- */
+/* Hilfe: das Kind geht in Schritten von s0 nach s1 (Richtung dir), Pip beginnt bei p; liefert die Folge der Zustände */
+function geh(p,dir,von,bis,A,schritt=1){
+  const lauf=[];let k=von;
+  for(;(bis-k)*dir>0;k+=dir*schritt){const e=pipFolgen(k,dir,p,A);p=e.p;lauf.push({k,p,z:e.zustand})}
+  const e=pipFolgen(bis,dir,p,A);p=e.p;lauf.push({k:bis,p,z:e.zustand});return{p,lauf}}
+test('pipFolgen: geradeaus folgt Pip im Abstand, wie bisher (nach rechts und nach links)',()=>{
+  const A=11;
+  for(const dir of[1,-1]){
+    const r=geh(100-dir*A,dir,100,100+dir*60,A);
+    assert.ok(r.lauf.every(e=>e.z==='folgt'));
+    for(const e of r.lauf)nah(e.p,e.k-dir*A);
+    assert.equal(pipFolgen(50,dir,50-dir*A,A).zustand,'folgt')}
+});
+test('pipFolgen: Umkehr: Pip bleibt stehen, wartet, bis das Kind um den Folgeabstand an ihm vorbei ist, und folgt dann',()=>{
+  const A=11,p0=60-A; // Kind bei 60 ging nach rechts, Pip steht bei 49; jetzt kehrt es um
+  const r=geh(p0,-1,60,20,A);
+  const wart=r.lauf.filter(e=>e.z==='wartet'),folg=r.lauf.filter(e=>e.z==='folgt');
+  assert.ok(wart.length>0&&folg.length>0);
+  assert.ok(wart.every(e=>e.p===p0),'Pip rührt sich beim Warten nicht');
+  assert.ok(wart.every(e=>e.k>p0-A),'er wartet, solange das Kind nicht um A an ihm vorbei ist');
+  nah(folg[0].k,p0-A);nah(folg[0].p,p0); // beim Umdrehen springt er nicht
+  for(const e of folg)nah(e.p,e.k+A); // danach steht er hinter dem Kind (rechts von ihm)
+  nah(r.p,20+A);
+});
+test('pipFolgen: Halt vor dem Passieren: Pip bleibt, wo er ist, auch beim Stehen und nach Umkehr zur alten Seite',()=>{
+  const A=11,p0=49;
+  const halb=geh(p0,-1,60,p0+5,A); // Kind kommt bis 5 vor Pip und bleibt
+  assert.ok(halb.lauf.every(e=>e.z==='wartet'));assert.equal(halb.p,p0);
+  assert.deepEqual(pipFolgen(p0+5,0,halb.p,A),{p:p0,zustand:'wartet'});
+  // geht das Kind wieder nach rechts, folgt Pip, sobald es A vor ihm ist (nicht früher)
+  const zurueck=geh(halb.p,1,p0+5,p0+40,A);
+  assert.ok(zurueck.lauf.slice(0,5).every(e=>e.z==='wartet'));
+  nah(zurueck.p,p0+40-A);assert.equal(zurueck.lauf[zurueck.lauf.length-1].z,'folgt');
+});
+test('pipFolgen: zweimal Umkehr kurz hintereinander: kein Springen, Pip bewegt sich nie weiter als das Kind ihn zieht',()=>{
+  const A=11;let p=49,vor=p;
+  const wege=[[1,60,75],[-1,75,70],[1,70,90],[-1,90,40],[1,40,70]];
+  let k=60;
+  for(const[dir,von,bis]of wege){
+    for(let s=von;(bis-s)*dir>=0;s+=dir){
+      const e=pipFolgen(s,dir,p,A);
+      assert.ok(Math.abs(e.p-p)<=1+A*0+1e-9||e.zustand==='folgt'&&Math.abs(e.p-p)<=1+1e-9,`Sprung bei ${s}: ${p} -> ${e.p}`);
+      p=e.p;k=s}}
+  assert.ok((k-p)*1>=A-1e-9);
+});
+test('pipFolgen: ohne Gehrichtung bleibt Pip',()=>{
+  assert.deepEqual(pipFolgen(10,0,3,11),{p:3,zustand:'wartet'});
+});
+test('Tiefenweg: gleiche Regel auf y; Pip steht beim Warten fest, das Kind geht an ihm vorbei, danach folgt er hinter ihm (im Bild darunter beim Hinaufgehen)',()=>{
+  const ZR=RAEUME.zuschauerraum,A=y=>pipAbstand(ZR,y);
+  // Kind geht hinauf (dir -1, y nimmt ab), Pip steht unterhalb; es kehrt um und kommt herunter (dir +1)
+  let y=84,p=pipAnfang(ZR,80,y,false);assert.ok(p>y);
+  p=pipFolgen(y,-1,p,A(y)).p;nah(p,y+A(y)); // folgt hinauf
+  const fest=p;let wartete=false,folgte=false;
+  for(;y<96;y+=.5){const e=pipFolgen(y,1,p,A(y));p=e.p;if(e.zustand==='wartet'){wartete=true;nah(p,fest)}else{folgte=true;nah(p,y-A(y))}}
+  assert.ok(wartete&&folgte);
+  // die Lage im Bild: Pip auf fester Höhe, kleiner als das Kind, seitlich versetzt; beim Folgen wie pipLageTiefe
+  const l=pipLageAn(ZR,80,88,88+PIP_VERSATZ.tief*kindHoeheBei(ZR,88)),m=pipLageTiefe(ZR,80,88,1);
+  nah(l.x,m.x);nah(l.y,m.y);nah(l.hoehe,m.hoehe);nah(l.kind,m.kind);
+  const f=pipLageAn(ZR,80,88,92);nah(f.y,92);nah(f.hoehe,PROPORTION.PIP*kindHoeheBei(ZR,92));
+});
+test('pipAnfang und pipAbstand: waagrecht wie bisher links neben dem Kind (Abstand 10,95 im Grundmaß), im Tiefenraum unterhalb',()=>{
+  const R=RAEUME.markt||Object.values(RAEUME).find(r=>!r.tiefe&&!r.nah),f=skala(90,1)/PROPORTION.HELD_BASIS;
+  nah(pipAbstand({},90),PIP_ABSTAND*f);
+  const links=pipAnfang({},80,90,false),rechts=pipAnfang({},80,90,true);
+  assert.ok(links<80&&rechts<80,'Pip steht (im Weltbild) links vom Kind, auch beim Blick nach links');
+  nah(80-links,PIP_ABSTAND*f,1e-6);
+  assert.ok(pipAnfang(RAEUME.zuschauerraum,80,70,false)>70);
 });

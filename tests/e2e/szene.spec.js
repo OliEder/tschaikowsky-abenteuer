@@ -253,8 +253,11 @@ test.describe('Maßstab je Raum (A16c)', () => {
       await page.locator('#weltgo').click();
       await page.locator('#sc').waitFor();
       const soll = await page.evaluate(() => ({ kind: skala(W.z.pos[1], RAEUME[W.z.raum].massstab), m: RAEUME[W.z.raum].massstab === undefined ? 1 : RAEUME[W.z.raum].massstab }));
-      expect(await hoehe(page, '#heldk image:not(#heldpip)'), raum).toBeCloseTo(soll.kind, 0);
-      expect(await hoehe(page, '#heldpip'), raum).toBeCloseTo(soll.kind * .5, 0);
+      if (await page.evaluate(() => RAEUME[W.z.raum].nah === true)) expect(await page.locator('#held').count(), raum + ': Nahansicht ohne Kind und Pip').toBe(0);
+      else {
+        expect(await hoehe(page, '#heldk image:not(#heldpip)'), raum).toBeCloseTo(soll.kind, 0);
+        expect(await hoehe(page, '#heldpip'), raum).toBeCloseTo(soll.kind * .5, 0);
+      }
       for (const f of await page.evaluate(() => RAEUME[W.z.raum].orte.filter(o => o.figur && WELT.sichtbar(W.z, o) && document.querySelector(`#spl [data-id="${o.id}"] image`)).map(o => ({ id: o.id, h: figurHoehe(o, RAEUME[W.z.raum].massstab) }))))
         expect(await page.locator(`#spl [data-id="${f.id}"] image`).evaluate(e => +e.getAttribute('height')), `${raum}.${f.id}`).toBeCloseTo(f.h, 1);
     }

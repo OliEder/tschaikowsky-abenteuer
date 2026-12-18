@@ -638,6 +638,38 @@ test.describe('Laufen mit Bildfolge', () => {
       expect(fehler).toEqual([]);
     });
 
+    test('Richtungswechsel: Pip bleibt stehen, bis das Kind an ihm vorbei ist, dreht sich um und folgt (Markt, Weltlage von Pip)', async ({ page }) => {
+      const fehler = ohneFehler(page);
+      await starteMarkt(page, 'junge');
+      const lauf = ziel => page.evaluate(ziel => new Promise(ok => {
+        const proben = []; let fertig = false;
+        gehe(ziel, () => { fertig = true; });
+        const f = () => {
+          const pw = document.getElementById('piplaufg'), pip = document.getElementById('heldpip');
+          const sichtLauf = pw.getAttribute('display') !== 'none';
+          const r = (sichtLauf ? pw : pip).getBoundingClientRect(), m = document.querySelector('#sc').getScreenCTM();
+          const kr = document.getElementById('held').querySelector('.schatten').getBoundingClientRect();
+          proben.push({ kind: ((kr.left + kr.right) / 2 - m.e) / m.a, pip: ((r.left + r.right) / 2 - m.e) / m.a, z: LAUF.pipZ, lauf: sichtLauf, ps: LAUF.pipS });
+          if (fertig) ok(proben); else requestAnimationFrame(f);
+        };
+        requestAnimationFrame(f);
+      }), ziel);
+      const rechts = await lauf([120, 88]);
+      expect(rechts.filter(p => p.lauf).every(p => p.z === 'folgt')).toBe(true);
+      expect(rechts[rechts.length - 1].pip).toBeLessThan(rechts[rechts.length - 1].kind); // Pip steht links, hinter dem Kind
+      const links = await lauf([30, 88]);
+      const warten = links.filter(p => p.z === 'wartet'), folgen = links.filter(p => p.z === 'folgt' && p.lauf);
+      expect(warten.length, 'Pip wartet nach der Umkehr').toBeGreaterThan(5);
+      expect(folgen.length, 'und folgt danach mit Bildfolge').toBeGreaterThan(5);
+      const px0 = warten[0].ps;
+      for (const p of warten) { expect(p.ps).toBe(px0); expect(p.lauf).toBe(false); }
+      expect(Math.max(...warten.map(p => p.pip)) - Math.min(...warten.map(p => p.pip))).toBeLessThan(.6); // sein Bild bewegt sich nicht (bis auf Rundung)
+      expect(warten[warten.length - 1].kind).toBeLessThan(px0); // gewartet, bis das Kind an ihm vorbei war
+      const ende = links[links.length - 1];
+      expect(ende.pip).toBeGreaterThan(ende.kind); // jetzt steht Pip rechts, hinter dem nach links gehenden Kind
+      expect(fehler).toEqual([]);
+    });
+
     test('Die Streifen werden beim Betreten des Raums geladen (kein Aufblitzen)', async ({ page }) => {
       await starteMarkt(page, 'junge');
       const alle = await page.evaluate(() => Object.values(LAUF.geladen).map(i => i.complete && i.naturalWidth > 0));
