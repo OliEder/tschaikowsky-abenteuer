@@ -210,7 +210,7 @@ function spieler(page, art) {
       if (s.pult) { await amPult(o.id); continue; }
       if (hat('reihe')) { await ordneKarten(o); continue; }
       if (hat('spielwahl')) { await druecke(page.locator('.ov2.spielwahl [data-a="nein"]'), 'Nein, danke'); continue; } // freiwillig: selbst Klavier spielen
-      if (hat('spielen')) { await druecke(page.locator('.ov2.spielen [data-a="zu"]'), 'Schließen'); continue; }
+      if (hat('notenspiel')) { await druecke(page.locator('.ov2.notenspiel [data-a="zu"]').first(), 'Schließen'); continue; }
       if (hat('aktende')) { S.log.push('aktende:' + (await page.locator('#aktende-titel').textContent()).replace(/\D+(\d+).*/, '$1')); await druecke(page.locator('.ov2.aktende #aeweiter'), 'Weiter spielen'); await expect(page.locator('.ov2.aktende')).toHaveCount(0); continue; }
       if (hat('dirigieren')) { await dirigiere(); continue; }
       if (hat('zuordnen')) { await ordneZu(); continue; }

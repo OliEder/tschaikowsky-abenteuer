@@ -36,7 +36,7 @@ function notizbuch(tab='melodien'){
   const eintraege={
     /* K26: Klänge gehören an ihren Ort; im Notizbuch je Melodie nur Notenbild und „Ich summe es“. „Spielen mit …“ (spielbarMit, mittippenMit) zeigt die
        Ansicht erst mit A23, wenn es auch klingt: eine stumme Anzeige verwirrte ein Kind mehr, als sie hilft. */
-    melodien:()=>nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"><span class="btn sm alt platzhalter" aria-hidden="true">🎶 Ich summe es</span></span>`:''}${(m.spielbarMit||[]).map(x=>`<button class="btn sm alt" data-spiel="${esc(x.id)}" data-mel="${esc(m.id)}">🎼 Spielen: ${esc(x.name)}</button>`).join('')}${(m.mittippenMit||[]).map(x=>`<button class="btn sm alt" data-tipp="${esc(x.id)}" data-mel="${esc(m.id)}">🥁 Mittippen: ${esc(x.name)}</button>`).join('')}</div></div></div>`),
+    melodien:()=>nb.melodien.map(m=>`<div class="mel"><b>${esc(m.titel)}</b><div class="zeile">${bild(m)}<div class="row2">${m.summen?`<span data-summen="${esc(m.summen)}"><span class="btn sm alt platzhalter" aria-hidden="true">🎶 Ich summe es</span></span>`:''}${[...(m.spielbarMit||[]),...(m.mittippenMit||[])].filter(x=>nsInstrument(x.id)).map(x=>`<button class="btn sm alt" data-tipp="${esc(x.id)}" data-mel="${esc(m.id)}">${Takt.melodisch(x.id)?'🎼':'🥁'} Mitspielen: ${esc(x.name)}</button>`).join('')}</div></div></div>`),
     gelernt:()=>LISTEN.gelernt().map(x=>liHtml(x,x.text,false,true)),
     instrumente:()=>nb.instrumente.map(x=>`<div class="ins"><img src="${esc(x.bild)}" alt=""><b>${esc(x.name)}</b>${typeof x.klang==='string'&&/^audio\/.+\.mp3$/.test(x.klang)?`<button class="btn sm alt" data-clip="${esc(x.klang.slice(6,-4))}" aria-label="${esc(x.name)} anhören">🔊 Anhören</button>`:''}</div>`),
     notenblaetter:()=>nb.notenblaetter.map(x=>`<div class="mel blatt" data-blatt="${esc(x.id)}"><b>${esc(x.benannt&&KATALOG.melodien[x.melodie]?KATALOG.melodien[x.melodie].name:'Notenblatt')}</b><div class="zeile">${x.noten?notenbildVon(x.noten):''}<div class="row2">${x.summen?`<button class="btn sm alt" data-nbsummen="${esc(x.summen)}">🎶 Ich summe es</button>`:''}</div></div><p class="note wo">${esc(woText(x.wo))}</p></div>`),
@@ -91,8 +91,8 @@ function notizbuch(tab='melodien'){
     if(pausiert&&talk===t)spielte?t.replay():t.toggle(); // nach einem Klang im Fenster ist die Stimme weg: die Zeile beginnt neu
     const b=knb&&knb.isConnected?knb:$('#nbbtn');if(b)b.focus()};
   let A=[],pos=0,SEITEN=null;
-  /* Spielen und Mittippen mit gesammelten Instrumenten (A23): das Notizbuch schließt, das Spielfenster (Melodie) bzw. das Notenspiel (Schlagwerk) öffnet */
-  ov.addEventListener('click',e=>{const b=e.target.closest('[data-spiel],[data-tipp]');if(!b)return;const ins=b.dataset.spiel||b.dataset.tipp,mel=b.dataset.mel;zu();if(b.dataset.spiel)spielFenster('melodie',ins,mel);else notenspielFenster({mel,ins})});
+  /* Mitspielen mit gesammelten Instrumenten (A23, B18): das Notizbuch schließt, das Notenspiel öffnet (für Schlagwerk und Melodieinstrumente gleich) */
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-tipp]');if(!b)return;const ins=b.dataset.tipp,mel=b.dataset.mel;zu();notenspielFenster({mel,ins})});
   /* Summen eines Notenblatts: die Summen-Fassung, die Marke läuft im Notenbild des Blatts mit */
   ov.addEventListener('click',e=>{const b=e.target.closest('[data-nbsummen]');if(!b)return;spielte=true;const m=b.dataset.nbsummen;melodieKlang(m,'summen',b);mitlesen(b.closest('.mel').querySelector('svg.noten'),klangQuellen(KATALOG.melodien[m],'summen')[0])});
   /* Rahmen (Kopf, Lesezeichen, Blättern) nur einmal; danach wechseln nur Seiten und Zustände. So bleiben die Knöpfe dieselben Elemente, und ein schneller

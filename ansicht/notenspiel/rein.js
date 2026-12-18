@@ -13,7 +13,14 @@ const STANDARD={weitStart:2,startFaktor:1.5,fenster:.30,schwelle:100,schritt:.1,
 const TEMPI={schnecke:{name:'Schnecke',rate:.6,tempo:'Schneckentempo'},spaziergang:{name:'Spaziergang',rate:.8,tempo:'Spaziergang-Tempo'},marsch:{name:'Marsch',rate:1,tempo:'Marschtempo'}};
 const TEMPO_FOLGE=['schnecke','spaziergang','marsch'];
 const INSTRUMENTE={
-  floete:{name:'Flöte',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten'},
+  /* Melodieinstrumente (ein Knopf, drücken und halten): wie 'floete' (sie richten sich nach ihr), klang: Instrument im Tonindex audio/spiel/index.json,
+     lage: Oktavversatz gegen die Noten des Katalogs (a4 bis g5), wie im Katalog (raeume/katalog.js). tonhoehen: hat Stufen, in denen man die Tonhöhe drücken muss (Tabelle: nur die Flöte). */
+  floete:{name:'Flöte',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',klang:'floete',lage:0,tonhoehen:true},
+  harfe:{name:'Harfe',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'harfe',lage:0},
+  klavier:{name:'Klavier',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'klavier',lage:0},
+  glockenspiel:{name:'Glockenspiel',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'glockenspiel',lage:1},
+  celesta:{name:'Celesta',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'celesta',lage:1},
+  kontrabass:{name:'Kontrabass',knoepfe:['spielen'],hilfe:'Alle Töne der Melodie, drücken und halten',wie:'floete',klang:'kontrabass-gestrichen',lage:-2},
   triangel:{name:'Triangel',knoepfe:['schlagen'],hilfe:'Nur die betonten Zählzeiten, kurze Schläge'},
   tamburin:{name:'Tamburin',knoepfe:['rasseln','schlagen'],hilfe:'Rasseln auf die leichten, schlagen auf die betonten Zählzeiten'},
   /* Im Spiel zusätzlich (ein Knopf, die betonten Zählzeiten wie bei der Triangel). wie: nach welchem Instrument sich Noten und Eingabe richten;
@@ -23,6 +30,9 @@ const INSTRUMENTE={
   becken:{name:'Becken',knoepfe:['schlagen'],hilfe:'Nur die betonten Zählzeiten, kurze Schläge',wie:'triangel',toene:{ins:'triangel',offen:'offen',gedaempft:'offen'}}};
 /* nach welchem Grundinstrument (floete, triangel, tamburin) sich ein Instrument richtet */
 const grundInstrument=inst=>(INSTRUMENTE[inst]&&INSTRUMENTE[inst].wie)||inst;
+/* spielt ein Instrument die Töne der Melodie (Notenzeile mit Tonhöhen) statt der Zählzeiten? */
+const melodisch=inst=>grundInstrument(inst)==='floete';
+const hatTonhoehen=inst=>!!(INSTRUMENTE[inst]&&INSTRUMENTE[inst].tonhoehen);
 /* katalog: Schlüssel in KATALOG.melodien (raeume.js); kreuze: Zahl der Kreuze der Tonart am Schlüssel (D-Dur: 2) */
 const STUECKE={
   'marsch-klavier':{name:'Marsch, Klavier',datei:'marsch/marsch-klavier-1-16.mp3',katalog:'marsch',kreuze:2},
@@ -79,16 +89,16 @@ function rundenNoten(e,o){
   /* Lage jeder Katalognote in Achteln ab Taktanfang */
   const lage=[];let pos=e0;for(let i=0;i<n;i++){lage.push(pos);pos+=kat.noten[i][1]}
   const deckung=Math.ceil(pos/barE);
-  const takt1=Math.min(takt0+(inst==='floete'?Math.min(anz,deckung):anz)-1,e.letzter_takt);
+  const takt1=Math.min(takt0+(melodisch(inst)?Math.min(anz,deckung):anz)-1,e.letzter_takt);
   const bis=taktBeginn(e,takt1+1)??e.dauer;
   const innen=t=>t>=takt0&&t<=takt1;
   let noten=[],pausen=[];
-  if(inst==='floete'){
+  if(melodisch(inst)){
     for(let i=0;i<n;i++){
       const a=kat.noten[i][1],m=mel[i],b=Math.floor(lage[i]/barE);
       if(b>takt1-takt0)break;
       const ts=tonStufe(kat.noten[i][0]);
-      noten.push({i,t:zeit(m.t),d:runden(a*achtelMedia/rate),kurz:a<=1,knopf:0,takt:takt0+b,zz:m.zz,midi:m.midi,ton:kat.noten[i][0],achtel:a,stufe:ts.stufe,vz:vorzeichenFuer(kat.noten[i][0],o.kreuze),pos:lage[i]})}
+      noten.push({i,t:zeit(m.t),d:runden(a*achtelMedia/rate),kurz:a<=1,knopf:o.knoepfe?Math.max(0,o.knoepfe.findIndex(k=>k.ton===kat.noten[i][0])):0,takt:takt0+b,zz:m.zz,midi:m.midi,tmidi:tonMidi(kat.noten[i][0]),ton:kat.noten[i][0],achtel:a,stufe:ts.stufe,vz:vorzeichenFuer(kat.noten[i][0],o.kreuze),pos:lage[i]})}
     let ende=0;
     const luecke=(von0,bis0)=>{let p=von0;for(const w of pausenZerlegen(bis0-von0)){pausen.push({t:runden(p*achtelMedia/rate),achtel:w});p+=w}};
     noten.forEach((nt,k)=>{if(nt.pos>ende)luecke(ende,nt.pos);ende=nt.pos+nt.achtel});
@@ -114,6 +124,8 @@ function rundenNoten(e,o){
 function strecken(noten,rate){return noten.map(n=>Object.assign({},n,{t:runden(n.t/rate),d:runden(n.d/rate)}))}
 
 const einsatzPunkte=(abstand,fenster)=>Math.max(0,100*(1-Math.abs(abstand)/fenster));
+/* Ein anderer Knopf zur richtigen Zeit (Stufen mit Tonhöhen): 40 Prozent der Punkte der Note; die Serie beginnt von vorn wie bei jedem ungenauen Treffer (unter der Trefferschwelle) */
+const FALSCH_ANTEIL=.4;
 const HALTEN_ANTEIL=.6; // ab 60 Prozent des Notenwerts gilt das Halten als voll erfüllt (die Stücke sind abgesetzt gespielt)
 /* Halten: Anteil des Notenwerts, der gehalten wurde, geteilt durch 0,6, höchstens 100 */
 function haltenPunkte(n,druck,los,fenster){
@@ -164,7 +176,7 @@ function ansageEinreihen(q,text,t,o){
 const ansageJetzt=(q,t)=>q.find(k=>k.start<=t&&t<k.ende)||null;
 const wortFuer=p=>p>=90?'Genau!':p>=70?'Gut!':p>=50?'Weiter so!':p>=25?'Fast!':'';
 function ergebnisSatz(getroffen,gesamt,serie){return`Du hast ${getroffen} von ${gesamt} Noten getroffen, längste Serie ${serie}.`}
-const bestKey=(instrument,tempo)=>instrument+'|'+tempo;
+const bestKey=(instrument,tempo,stufe)=>instrument+'|'+tempo+(stufe>1?'|s'+stufe:'');
 /* Bestwert fortschreiben; gibt {best,neu} zurück (neu: besser als der alte Wert) */
 function bestAktualisieren(speicher,key,wert){const alt=speicher[key],neu=!(alt>=wert);if(neu)speicher[key]=wert;return{best:speicher[key],neu:neu&&alt!==undefined}}
 /* Die Herausforderung nach „geschafft“: erst langsameres Tempo -> schnelleres, dann Mitspielen -> Selbst spielen */
@@ -173,6 +185,55 @@ function herausforderung(stufe,tempo){
   if(i>=0&&i<TEMPO_FOLGE.length-1)return`Schaffst du es auch im ${TEMPI[TEMPO_FOLGE[i+1]].tempo}?`;
   if(stufe==='mitspielen')return'Schaffst du es auch, wenn du jetzt selbst spielst?';
   return'Du hast alles geschafft. Probiere ein anderes Instrument!'}
+/* ---------- Stufen der Flöte mit Tonhöhen (rein) ---------- */
+const STUFEN=[{nr:1,name:'Rhythmus',hilfe:'Ein Knopf, du drückst im Takt'},{nr:2,name:'Töne mit Namen',hilfe:'Ein Knopf für jede Tonhöhe, die Namen stehen über den Noten'},
+  {nr:3,name:'Töne ohne Namen',hilfe:'Wie Stufe 2, aber ohne Namen über den Noten'},{nr:4,name:'Vom Blatt',hilfe:'Auch die Farben der Balken fehlen: Lies die Tonhöhe von den Notenlinien'}];
+const stufeWahl=n=>Number.isInteger(n)&&n>=1&&n<=STUFEN.length?n:1;
+const naechsteStufe=n=>stufeWahl(n)<STUFEN.length?stufeWahl(n)+1:null;
+/* Was eine Stufe zeigt: toene (ein Knopf je Tonhöhe), namenNoten (Name über jeder Note), farbigeBalken (Balken in der Farbe ihres Knopfs), namenKnoepfe */
+function stufeAnzeige(n){n=stufeWahl(n);return{toene:n>1,namenNoten:n===2,farbigeBalken:n>1&&n<4,namenKnoepfe:n>1}}
+const STUFE_FRAGE={1:'Schaffst du es auch mit Tönen?',2:'Schaffst du es auch ohne die Namen über den Noten?',3:'Schaffst du es auch ohne die Farben? Dann liest du vom Blatt.'};
+const stufeFrage=n=>STUFE_FRAGE[stufeWahl(n)]||null;
+const tonhoehenWort=r=>r==='hoch'?'Zu hoch':r==='tief'?'Zu tief':'';
+/* deutscher Notenname eines Katalogtons: c, cis, des, es, fis, h (b im Katalog = h), b (bb im Katalog) */
+function tonName(ton){
+  const t=tonStufe(ton),b=t.buchstabe,z=t.zeichen;
+  if(z==='#')return b==='b'?'his':b+'is';
+  if(z==='b')return b==='b'?'b':b==='e'||b==='a'?b+'s':b+'es';
+  return b==='b'?'h':b}
+/* Farben der Tonhöhen-Knöpfe von tief nach hoch (Okabe und Ito, für Farbfehlsichtige unterscheidbar; auf den Knöpfen steht zusätzlich der Name), Schrift in dunkel oder weiß */
+const TON_FARBEN=[{farbe:'#0072b2',schrift:'#fff'},{farbe:'#c1540a',schrift:'#fff'},{farbe:'#00775a',schrift:'#fff'},{farbe:'#8f3b8f',schrift:'#fff'},{farbe:'#f0c000',schrift:'#2b2118'}];
+const TON_TASTEN=['KeyD','KeyF','KeyG','KeyH','KeyJ'];
+/* Die Knöpfe zu einer Liste von Katalogtönen: eine Tonhöhe, ein Knopf, von tief nach hoch (höchstens fünf). Name mit ′ je höherer Oktave bei gleichem Namen. */
+function tonKnoepfe(toene){
+  const ein=[...new Map(toene.map(t=>[tonMidi(t),t])).entries()].sort((a,b)=>a[0]-b[0]);
+  if(ein.length>TON_FARBEN.length)throw new Error('Mehr als fünf Tonhöhen');
+  const start=Math.floor((TON_TASTEN.length-ein.length)/2),gesehen={};
+  return ein.map(([midi,ton],k)=>{
+    const n=tonName(ton),rang=gesehen[n]=(gesehen[n]===undefined?0:gesehen[n]+1),taste=TON_TASTEN[start+k];
+    return{ton,midi,name:n+'′'.repeat(rang),farbe:TON_FARBEN[k].farbe,schrift:TON_FARBEN[k].schrift,taste,kappe:taste.slice(3),ziffer:'Digit'+(k+1)}})}
+/* Ausschnitt mit höchstens max verschiedenen Tonhöhen (reine Funktion, kein Verzeichnis): der längste zusammenhängende Abschnitt der Noten [[Ton,Achtel]], der an einem
+   Taktanfang beginnt und an einem Taktende (oder am Ende der Melodie) aufhört. Gibt es keinen von mindestens zwei Takten, gilt der längste ab einem Taktanfang. Bei Gleichstand der frühere.
+   anfang: Achtel, die die erste Note nach dem Taktanfang liegt (Auftakt). Hat die ganze Melodie höchstens max Töne, ist es die ganze. Rückgabe {von,bis (Noten, einschließlich),takt0,takt1 (Takte ab dem Taktanfang der ersten Note, 0 gezählt),toene (Katalogtöne, tief nach hoch),gesamt,achtel}. */
+function ausschnittFuenf(noten,takt,anfang,max){
+  max=max||5;anfang=anfang||0;
+  const barE=taktAchtel(takt).achtel,n=noten.length,von=[],bis=[];let p=anfang;
+  for(const[,a]of noten){von.push(p);p+=a;bis.push(p)}
+  const midis=noten.map(x=>tonMidi(x[0])),gesamt=new Set(midis).size;
+  const ergebnis=(a,b)=>({von:a,bis:b,takt0:Math.floor(von[a]/barE),takt1:Math.floor((bis[b]-1)/barE),toene:[...new Map(noten.slice(a,b+1).map(x=>[tonMidi(x[0]),x[0]])).entries()].sort((x,y)=>x[0]-y[0]).map(x=>x[1]),gesamt,achtel:bis[b]-von[a]});
+  if(n&&gesamt<=max)return ergebnis(0,n-1);
+  let best=null,bestAny=null;
+  for(let i=0;i<n;i++){
+    if(von[i]%barE!==0)continue;
+    const d=new Set();
+    for(let j=i;j<n;j++){
+      d.add(midis[j]);if(d.size>max)break;
+      const l=bis[j]-von[i];
+      if(!bestAny||l>bestAny.l)bestAny={i,j,l};
+      if((j===n-1||bis[j]%barE===0)&&(!best||l>best.l))best={i,j,l}}}
+  const w=best&&best.l>=2*barE?best:bestAny||best;
+  if(!w){let j=0;const d=new Set();while(j<n&&(d.add(midis[j]),d.size<=max))j++;return ergebnis(0,Math.max(0,j-1))}
+  return ergebnis(w.i,w.j)}
 /* Einzelton für eine Tonhöhe: erst in den Tonumfang des Instruments schieben (Oktaven), dann den nächsten vorhandenen nehmen.
    toene: Objekt {name:{midi,datei,…}} aus audio/spiel/index.json. */
 function tonWaehlen(toene,midi){
@@ -182,10 +243,10 @@ function tonWaehlen(toene,midi){
   return l.reduce((b,t)=>Math.abs(t.midi-m)<Math.abs(b.midi-m)?t:b)}
 
 /* Zuordnung eines Drucks: die offene Note derselben Taste, deren Einsatz am nächsten liegt, im Fenster. -1: keine */
-function zuordnen(noten,zustand,knopf,t,fenster){
+function zuordnen(noten,zustand,knopf,t,fenster,egal){
   let best=-1,bd=Infinity;
   for(let i=0;i<noten.length;i++){
-    if(zustand[i].fertig||zustand[i].druck!=null||noten[i].knopf!==knopf)continue;
+    if(zustand[i].fertig||zustand[i].druck!=null||(!egal&&noten[i].knopf!==knopf))continue;
     const d=Math.abs(noten[i].t-t),f=typeof fenster==='function'?fenster(i):fenster;if(d<=f&&d<bd){bd=d;best=i}}
   return best}
 
@@ -194,23 +255,25 @@ function zuordnen(noten,zustand,knopf,t,fenster){
 function neueRunde(noten,opt){
   const o=Object.assign({},STANDARD,opt||{});
   const fen=i=>i<o.weitStart?o.fenster*o.startFaktor:o.fenster;
-  const z=noten.map(()=>({druck:null,los:null,fertig:false,punkte:0,gewertet:0,faktor:1}));
+  const z=noten.map(()=>({falsch:null,druck:null,los:null,fertig:false,punkte:0,gewertet:0,faktor:1}));
   const offen=new Map();let k={serie:0,beste:0},summe=0,getroffen=0,fertige=0;
   function fertig(i,los){
     const n=noten[i],s=z[i];s.fertig=true;s.los=los;
-    s.punkte=wertungNote(n,s.druck,los,o,fen(i));
+    s.punkte=wertungNote(n,s.druck,los,o,fen(i));if(s.falsch)s.punkte=Math.round(s.punkte*FALSCH_ANTEIL);
     const r=komboSchritt(k,s.punkte,o);k={serie:r.serie,beste:r.beste};
     s.faktor=r.faktor;s.gewertet=r.gewertet;summe+=r.gewertet;if(s.punkte>=o.treffer)getroffen++;fertige++;
-    return{i,punkte:s.punkte,faktor:r.faktor,gewertet:r.gewertet,serie:k.serie,verpasst:s.druck==null}}
+    return{i,punkte:s.punkte,faktor:r.faktor,gewertet:r.gewertet,serie:k.serie,verpasst:s.druck==null,falsch:s.falsch||undefined}}
   const R={
     noten,zustand:z,optionen:o,
     /* Das Notenfeld ist um einen weiteren Durchgang gewachsen (selbst spielen im Kreis, durchgangAnhaengen): Zustände ergänzen; Serie und Kombo laufen weiter */
-    anhaengen(){while(z.length<noten.length)z.push({druck:null,los:null,fertig:false,punkte:0,gewertet:0,faktor:1})},
+    anhaengen(){while(z.length<noten.length)z.push({falsch:null,druck:null,los:null,fertig:false,punkte:0,gewertet:0,faktor:1})},
     druck(knopf,t,id){
-      const i=zuordnen(noten,z,knopf,t,fen);if(i<0)return{i:-1};
-      z[i].druck=t;
-      if(noten[i].d<o.kurz)return{i,ereignis:fertig(i,t)};
-      offen.set(id,i);return{i,halten:true}},
+      let i=zuordnen(noten,z,knopf,t,fen),falsch=null;
+      if(i<0&&o.tonhoehe){i=zuordnen(noten,z,knopf,t,fen,true);if(i>=0)falsch=knopf>noten[i].knopf?'hoch':'tief'}   // ein anderer Knopf zur richtigen Zeit
+      if(i<0)return{i:-1};
+      z[i].druck=t;z[i].falsch=falsch;
+      if(noten[i].d<o.kurz)return{i,ereignis:fertig(i,t),falsch};
+      offen.set(id,i);return{i,halten:true,falsch}},
     los(id,t){
       if(!offen.has(id))return null;const i=offen.get(id);offen.delete(id);
       return{i,ereignis:fertig(i,t)}},
@@ -343,7 +406,7 @@ function empfohlenesTempo(dichte100,ziel){
 function startTempo(e,kat,inst,kreuze){
   return empfohlenesTempo(einsaetzeJeSekunde(rundenNoten(e,{instrument:inst,takte:8,rate:1,katalog:kat,kreuze})))}
 
-const api={grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);

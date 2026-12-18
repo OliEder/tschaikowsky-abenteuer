@@ -219,7 +219,7 @@ function spieler(page, art) {
       if (s.pult) { await amPult(o.id); continue; }
       if (hat('reihe')) { await ordneKarten(o); continue; }
       if (hat('spielwahl')) { await druecke(page.locator('.ov2.spielwahl [data-a="nein"]'), 'Nein, danke'); continue; } // freiwillig: selbst Klavier spielen
-      if (hat('spielen')) { await druecke(page.locator('.ov2.spielen [data-a="zu"]'), 'Schließen'); continue; }
+      if (hat('notenspiel')) { await druecke(page.locator('.ov2.notenspiel [data-a="zu"]').first(), 'Schließen'); continue; }
       if (hat('spielende')) { // Spielende: Tafel „Ende“, ein Tastendruck, Abspann, Überspringen
         if (await page.locator('.et').count()) { S.log.push('tafel'); await page.waitForTimeout(1200); await page.keyboard.press('Space'); await expect(page.locator('.ov2.spielende .ab')).toHaveCount(1); }
         else { S.log.push('abspann'); await page.waitForTimeout(700); await druecke(page.locator('#abskip'), 'Überspringen'); await expect(page.locator('.ov2.spielende')).toHaveCount(0); }
