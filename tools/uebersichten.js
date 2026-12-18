@@ -13,7 +13,10 @@
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const BILDER=8; // jede Bildfolge hat acht Bilder nebeneinander
-const NAMEN={junge:'Junge (Spieler)',maedchen:'Mädchen (Spielerin)',pip:'Pip',tsch:'Tschaikowski',nuss:'Nussknacker',koenig:'Mäusekönig',fee:'Zuckerfee',clara:'Clara',drehorgel:'Drehorgelspieler'};
+/* Stimmproben: docs/medien-quellen/stimmproben/stimmproben.json, je Probe {figur,datei,name,beschreibung,text,gewaehlt}; die Aufnahmen liegen im selben Ordner. */
+const STIMMEN='docs/medien-quellen/stimmproben';
+const stimmproben=()=>{const f=path.join(root,STIMMEN,'stimmproben.json');if(!fs.existsSync(f))return[];const l=JSON.parse(fs.readFileSync(f,'utf8'));for(const e of l)if(!fs.existsSync(path.join(root,STIMMEN,e.datei)))throw new Error('Stimmprobe fehlt: '+e.datei);return l};
+const NAMEN={junge:'Junge (Spieler)',maedchen:'Mädchen (Spielerin)',pip:'Pip',tsch:'Tschaikowski',erz:'Erzählerin',nuss:'Nussknacker',koenig:'Mäusekönig',fee:'Zuckerfee',clara:'Clara',drehorgel:'Drehorgelspieler'};
 const VORN=['maedchen','junge','pip'];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -69,6 +72,7 @@ figcaption{font-size:.75rem;color:var(--mut);margin-top:.3rem;max-width:16rem;ov
 @keyframes lauf{to{background-position-x:calc(-1*var(--weite))}}
 @media (prefers-reduced-motion:reduce){.folge{animation:none}}
 .hinweis{color:var(--mut);font-size:.85rem;max-width:60rem}
+.stimmen{display:flex;flex-wrap:wrap;gap:.6rem}.stimme{background:var(--kart);border:1px solid var(--lin);border-radius:8px;padding:.5rem .6rem;width:20rem;max-width:100%}.stimme.gewaehlt{border:2px solid var(--acc)}.stimme b{display:block}.stimme small{color:var(--mut);display:block;margin:.1rem 0 .4rem}.stimme audio{width:100%}.stimme q{display:block;font-size:.8rem;color:var(--mut);margin-top:.3rem}
 `;
 
 function karte(e){
@@ -86,14 +90,17 @@ function seite(id,einleitung,abschnitte){ // abschnitte: [{id,titel,klein,teile:
   const titel=SEITEN.find(s=>s[0]===id)[1];
   const seiten=SEITEN.map(([d,t])=>`<a href="${d}.html"${d===id?' aria-current="page"':''}>${esc(t)}</a>`).join('');
   const nav=abschnitte.map(a=>`<a href="#${esc(a.id)}">${esc(a.titel)}</a>`).join('');
-  const inhalt=abschnitte.map(a=>`<section id="${esc(a.id)}"><h2>${esc(a.titel)} <small>${esc(a.klein)}</small></h2>${a.teile.map(([t,l])=>teil(t,l)).join('')}</section>`).join('\n');
+  const inhalt=abschnitte.map(a=>`<section id="${esc(a.id)}"><h2>${esc(a.titel)} <small>${esc(a.klein)}</small></h2>${a.teile.map(([t,l])=>teil(t,l)).join('')}${a.dazu||''}</section>`).join('\n');
   return`<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><title>${esc(titel)} · Tschaikowsky-Abenteuer</title>\n<style>${CSS}</style></head>\n<body>\n<header><span class="seiten">${seiten}</span><nav aria-label="Abschnitte">${nav}</nav></header>\n<main>\n<p class="hinweis">${einleitung} Erzeugt mit <code>npm run doku</code> aus den Bildordnern; nicht von Hand ändern.</p>\n${inhalt}\n</main></body></html>\n`}
 
 const zahl=n=>`${n} ${n===1?'Datei':'Dateien'}`;
 
+const stimmen=l=>l.length?`<h3>Stimmproben</h3><div class="stimmen">${l.map(p=>`<div class="stimme${p.gewaehlt?' gewaehlt':''}"><b>${esc(p.name)}${p.gewaehlt?' (gewählt)':''}</b><small>${esc(p.beschreibung||'')}</small><audio controls preload="none" src="../${STIMMEN}/${encodeURIComponent(p.datei)}"></audio>${p.text?`<q>${esc(p.text)}</q>`:''}</div>`).join('')}</div>`:'';
+
 function darsteller(){
+  const proben=stimmproben();
   return seite('darsteller','Alle Bilder und Bildfolgen je Figur, zum Prüfen, ob sie zueinander passen. Standbilder und Bildfolgen sind gleich hoch dargestellt (nicht im Maßstab des Spiels). Figuren, die fest in ein Szenenbild gemalt sind, fehlen hier.',
-    sammle().map(([id,l])=>({id,titel:NAMEN[id]||id,klein:`${id}, ${zahl(l.length)}`,teile:[['Standbilder',l.filter(e=>e.art==='bild')],['Bildfolgen',l.filter(e=>e.art==='folge')],['Vorschläge, noch nicht im Spiel',l.filter(e=>e.art==='kandidat')]]})))}
+    sammle().map(([id,l])=>({id,titel:NAMEN[id]||id,klein:`${id}, ${zahl(l.length)}`,dazu:stimmen(proben.filter(p=>p.figur===id)),teile:[['Standbilder',l.filter(e=>e.art==='bild')],['Bildfolgen',l.filter(e=>e.art==='folge')],['Vorschläge, noch nicht im Spiel',l.filter(e=>e.art==='kandidat')]]})))}
 
 function gegenstaende(){
   const gruppen=[['gegenstaende','Gegenstände der Tasche','img/gegenstaende'],['instrumente','Instrumente','img/instrumente'],['karten','Karten','img/karten'],['celesta','Celesta','img/celesta'],['ui','Oberfläche','img/ui']];
