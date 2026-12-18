@@ -168,3 +168,29 @@ test('Kurbeln im Takt ist im Spiel aus: das Fenster im Spiel schaltet den Schalt
   /* die Stücke der Drehorgel stehen nicht in der Auswahl des Spiels (nur die Werkstatt hat sie) */
   assert.ok(T.STUECKE['marsch-drehorgel'].kurbel&&T.STUECKE['trepak-drehorgel'].kurbel);
   assert.ok(Object.entries(T.STUECKE).filter(([,v])=>!v.kurbel).every(([k2])=>!/drehorgel/.test(k2)))});
+
+/* ---------- Notenschrift im Notenspiel (Zeichnen: ansicht/notenspiel/kern.js) ---------- */
+test('Notenspiel: die Zeichen kommen aus der Notenschrift des Notenbilds (eine Quelle), alle genannten Umrisse und Ziffern sind vorhanden, die alten eigenen Pfade sind weg',()=>{
+  const fs=require('node:fs'),k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8');
+  const NB=require('../tools/lade.js').lade(['NOTENSCHRIFT'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/notenbild.js']}).NOTENSCHRIFT;
+  for(const alt of['SCHLUESSEL_PFAD','KREUZ_PFAD','BE_PFAD','AUF_PFAD'])assert.ok(!k.includes(alt),alt+' ist ersetzt');
+  assert.ok(!/fillText\(tk\[|\.ellipse\(0,0,form\.kopf/.test(k),'weder Zahlen noch Ellipsen für die Noten');
+  const namen=new Set([...k.matchAll(/'((?:gClef|accidental\w+|flag\w+|note\w+|rest\w+|augmentationDot))'/g)].map(m=>m[1]));
+  assert.ok(namen.size>=10,[...namen].join());
+  for(const n of namen)assert.ok(NB.glyphen[n],'Umriss '+n+' fehlt in NOTENSCHRIFT');
+  for(const n of['noteheadBlack','noteheadHalf','noteheadWhole','flag8thUp','flag8thDown','restWhole','restHalf','restQuarter','rest8th','accidentalSharp','accidentalFlat','accidentalNatural'])assert.ok(namen.has(n)||k.includes(n),n+' wird gezeichnet');
+  /* Taktangaben der Stücke: alle Ziffern sind als Umriss da */
+  for(const m of Object.values(KATALOG.melodien))for(const c of String(m.takt).replace('/',''))assert.ok(NB.glyphen['timeSig'+c],'Ziffer '+c);
+  /* Maße: Hälse an den Ankerpunkten der Schrift */
+  assert.ok(NB.glyphen.noteheadBlack.a.stemUpSE&&NB.glyphen.noteheadHalf.a.stemDownNW&&NB.glyphen.flag8thUp.a.stemUpNW&&NB.glyphen.flag8thDown.a.stemDownSW);
+});
+test('balkenGruppen: aufeinanderfolgende Achtel innerhalb einer Zählzeit, Pausen und längere Noten trennen',()=>{
+  const n=(pos,achtel,stufe=6)=>({pos,achtel,stufe}),G=(takt,...noten)=>T.balkenGruppen({takt,noten});
+  assert.deepEqual(G('4/4',n(0,1),n(1,1),n(2,1),n(3,1),n(4,1),n(5,1)).liste,[[0,1],[2,3],[4,5]]);       // je Viertel
+  assert.deepEqual(G('2/2',n(0,1),n(1,1),n(2,1),n(3,1)).liste,[[0,1,2,3]]);                                // 2/2: je Halbe
+  assert.deepEqual(G('6/8',n(0,1),n(1,1),n(2,1),n(3,1),n(4,1),n(5,1)).liste,[[0,1,2],[3,4,5]]);         // 6/8: je punktierte Viertel
+  assert.deepEqual(G('4/4',n(0,1),n(2,1),n(3,1)).liste,[[1,2]]);                                           // eine Pause dazwischen: die erste Achtel bleibt einzeln
+  assert.deepEqual(G('4/4',n(0,1),n(1,2),n(3,1),n(4,1)).liste,[]);                                         // die Viertel trennt, die Achteln stehen in verschiedenen Zählzeiten
+  assert.deepEqual(G('4/4',n(0,2),n(2,1),n(3,1)).von,{1:0,2:0});
+  assert.deepEqual(G('4/4',{pos:0,achtel:1},{pos:1,achtel:1}).liste,[]);                                  // Schlagzeug: keine Tonhöhe, keine Balken
+});

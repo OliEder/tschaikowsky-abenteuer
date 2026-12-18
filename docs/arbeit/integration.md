@@ -36,7 +36,25 @@ Abgekoppelte Prozesse (`nohup … &`) überleben in dieser Umgebung nicht; lange
 
 **Hinweis zum nächsten Merge von `strang/kern`:** In 0.19.1-alpha hat die Integration in `raeume.js` die Plätze von Warja, Kolja und Sonja im Ballettsaal von Hand auf die Werte von kern gesetzt (72/92, 88/80, 104/92), weil am Telefon die Bank mit den Ballettschuhen verdeckt war. Bei einem Konflikt an diesen Zeilen gilt die Fassung von kern.
 
-## Plan des Auftraggebers, Stand 18.12.2026 abends (maßgeblich)
+## Stand am 18.12.2026, spät abends (maßgeblich, zuerst lesen)
+
+**Live:** 0.27.0-alpha (`main` = Tag `v0.27.0-alpha`, Commit 32749cb): Notenschrift Bravura im ganzen Spiel und im Notenspiel, Balken; Inventar; Werkstattseiten Spielesammlung, Puzzle, Bildebenen, Atmen, Takt mit „Kurbeln im Takt“. Ganzes Tor grün (1 699 Unit-Tests, 501 kurze und 12 Durchspiel-Tests). Die Bilder der Spielfiguren stehen in `integration/prototyp` bewusst auf dem Stand von 0.26.0 (Commit 32749cb setzt neun Dateien unter `img/spieler/` und `img/anim/spieler/` auf `main` zurück); die überarbeiteten Fassungen liegen in `strang/medien` und kommen erst wieder, wenn der Zopf entschieden ist (mein Vorschlag „zwei Zöpfe“ ist unbeantwortet).
+
+**Wartet auf den Auftraggeber:**
+- Grischas Gespräch, dritte Fassung (`strang/kern`, Commit 5fef5f6, nicht eingemischt; lesbarer Text unter `scratchpad/fakten/grischa-neu.md`, flüchtig: bei Bedarf aus `raeume/markt.js` des Zweigs neu schreiben lassen). Der Abschlussbericht des Agenten zur dritten Runde (Tests, Laufzeit) lag bei Redaktionsschluss nicht vor: vor dem Einmischen `npm test` und die Browser-Tests `gespraech`, `ende`, `figuren`, Durchspiele im Zweig laufen lassen.
+- Neun Textänderungen aus der Faktendurchsicht und die Entscheidungen B (Marsch überall „eins, zwei, drei, vier“ zählen?) und C (Schiff stehen lassen?); A ist entschieden (`docs/entscheidungen.md`: Datum und Kalender im Plakaträtsel).
+- Liste der Wiederholungen bei anderen Figuren (27 Verweissätze, 35 Wahlen; Vorschlag: Regel `offeneAntworten` in `welt.js` ändern, dann Nachfragen je offenem Rätsel).
+- Tonfehler: am Klavier bei Tschaikowski läuft beim Selbstspielen Musik im Hintergrund. Vermutung (ungeprüft): Voreinstellung „Mitspielen“ in `nsEinstellung` (`ansicht/raetsel/mittippen.js`) lässt die Aufnahme mitlaufen; Frage an ihn gestellt.
+- Drehorgel: Er meldete, mit der Kurbel werde nicht das Orgelstück gespielt; im Test wird `marsch-drehorgel-1-16.mp3` geladen und gestartet. Offene Frage an ihn, was er hört (Kennenlernen ohne Musik? Klang der Fassung?).
+- Soll die Startseite des Spiels während der Alpha `noindex, nofollow` bekommen?
+
+**Als Nächstes (in dieser Reihenfolge):** Einbau des Notenblatt-Puzzles ins Spiel (freigegeben; Fundstücke bleiben, auf dem Tisch zerfallen sie in Puzzleteile; längere Noten aus `werkstatt/puzzle/noten.js` in den Katalog; Durchspiel-Tests umstellen), Einstimmen und Kennenlernen ins Spiel (Zahl der Drücke offen, Empfehlung sechs), Oboen-a über die Klangwerkstatt (`~/craft-out/klangwerkstatt/klang/spiel.py`), Hintergrund `img/szenen/drehorgel-nah.jpg` und `img/gegenstaende/kurbel.webp` in die Takt-Werkstatt.
+
+**Medien, Lehren von heute:** Grischas Kurbeln ist dreimal gescheitert (SpriteCook verformt die starre Kurbel; abgelehnte Folgen sind im Inventar so vermerkt). Vorschlag, vom Auftraggeber zurückgestellt: Kurbel als starres Bild im Code drehen, Arm in zwei Teilen dem Griff folgen lassen. Grischa ist im neuen Paar zu klein (altes Marktbild: Mann rund 228 px, Orgel rund 202 px hoch; Paar einzeln setzen). `img/szenen/markt-ohne-orgel.jpg`, `markt-schaut.jpg`, `markt-spielt.jpg` lagen unbenutzt im Bestand und wurden übersehen: deshalb gibt es jetzt `docs/inventar/` (vor jedem Medienauftrag lesen, `AGENTS.md`). Kosten heute nachmittags/abends, in `docs/kosten.md` noch nachzutragen: Artlist 890 (Medienpaket) + 1 060 (Grischa mit Orgel, davon 800 für ein Video, das nur Vergleich blieb) + 130 (verworfener Zopfversuch); SpriteCook 200 + 60.
+
+**Arbeitsordner:** zusätzlich `.worktrees/werkstatt-puzzle` (Port 8006, eingemischt), `.worktrees/gemeinsam-inventar` (eingemischt, kann weg). Server: 8100 Integration, 8005 Werkstatt, 8006 Puzzle, 8010 alter Stand des Notenspiels.
+
+## Plan des Auftraggebers, Stand 18.12.2026 abends (gilt weiter)
 
 Der Auftraggeber hat den Schwerpunkt neu gesetzt: weniger Feinschliff, erst das Wichtige. Reihenfolge und Inhalt nach seinen Worten:
 

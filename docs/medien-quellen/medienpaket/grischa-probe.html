@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Probe: Grischa an der Drehorgel</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4efe6;--tx:#2a2118;--kn:#7a4a22;--knt:#fff;--rd:#ccb99a}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1814;--tx:#eee3d2;--kn:#c58a4c;--knt:#1c1814;--rd:#4a3d2c}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:1.25rem;margin:.2rem 0 .6rem}
+.szene{position:relative;width:100%;aspect-ratio:1280/714;background:#000 url('../../../img/szenen/markt-ohne-orgel.jpg') center/100% 100% no-repeat;border:2px solid var(--rd);border-radius:6px;overflow:hidden}
+/* Das Paar: Maßstab 0,5 der Streifenbilder (590x400), Orgel deckt die Stelle 440..625, Fußlinie y=592 im 1280x714-Bild */
+.paar{position:absolute;left:25.78%;top:54.9%;width:23.0%;height:28.0%;background-repeat:no-repeat}
+.leiste{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button{font:inherit;padding:.5rem .9rem;border:0;border-radius:6px;background:var(--kn);color:var(--knt);cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #2a7;outline-offset:2px}
+label{display:flex;gap:8px;align-items:center}
+output{min-width:5.5em;display:inline-block}
+.info{font-size:.9rem;opacity:.85}
+</style>
+</head>
+<body>
+<main>
+<h1>Probe: Grischa an der Drehorgel (Marktbild ohne Orgel)</h1>
+<div class="szene" id="szene" role="img" aria-label="Marktbild, Grischa steht neben seiner Drehorgel">
+  <div class="paar" id="paar"></div>
+</div>
+<div class="leiste">
+  <button id="steht" type="button">steht</button>
+  <button id="ablauf" type="button">greift zu → dreht (Schleife) → lässt los</button>
+  <button id="stopp" type="button">anhalten</button>
+</div>
+<div class="leiste">
+  <label>Tempo: Sekunden je Umdrehung
+    <input id="tempo" type="range" min="0.3" max="4" step="0.05" value="1.5"><output id="tempoAus">1,5 s</output></label>
+  <label>Umdrehungen
+    <input id="umdr" type="number" min="1" max="20" value="3" style="width:4em"></label>
+</div>
+<div class="leiste">
+  <label>Kurbelwinkel (ein Bild je Winkel)
+    <input id="winkel" type="range" min="0" max="359" step="1" value="0"><output id="winkelAus">0°</output></label>
+</div>
+<p class="info" id="stand">Stand: steht.</p>
+<p class="info">Die Bilder: <code>img/anim/fig/grischa-orgel-greift.webp</code> (10 Bilder), <code>-dreht.webp</code> (12 Bilder, eine Umdrehung, Schleife), <code>-laesst-los.webp</code> (12 Bilder). „steht“ ist das letzte Bild von „lässt los“. Hintergrund: <code>img/szenen/markt-ohne-orgel.jpg</code>. Die Seite lädt nichts von außen.</p>
+</main>
+<script>
+(function(){
+  'use strict';
+  var R='../../../img/anim/fig/grischa-orgel-';
+  var F={greift:{n:10,url:R+'greift.webp'},dreht:{n:12,url:R+'dreht.webp'},los:{n:12,url:R+'laesst-los.webp'}};
+  var paar=document.getElementById('paar');
+  var tempo=document.getElementById('tempo'),umdr=document.getElementById('umdr'),stand=document.getElementById('stand');
+  var winkel=document.getElementById('winkel');
+  var lauf=0; /* Nummer des laufenden Ablaufs; 0 = keiner */
+  var vorgeladen=[];
+  Object.keys(F).forEach(function(k){var i=new Image();i.src=F[k].url;vorgeladen.push(i)});
+  function zeige(art,i){
+    var f=F[art];
+    paar.style.backgroundImage="url('"+f.url+"')";
+    paar.style.backgroundSize=(f.n*100)+'% 100%';
+    paar.style.backgroundPosition=(f.n>1?i*100/(f.n-1):0)+'% 0';
+  }
+  function steht(){lauf=0;zeige('los',F.los.n-1);stand.textContent='Stand: steht (Ruhebild).';}
+  function frameZeit(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  async function folge(art,rueckwaerts,msProBild,mein){
+    var f=F[art];
+    for(var k=0;k<f.n;k++){
+      if(lauf!==mein)return false;
+      zeige(art,k);await frameZeit(msProBild)}
+    return true}
+  async function ablauf(){
+    var mein=++lauf;
+    var ms=Number(tempo.value)*1000/F.dreht.n; /* ein Bild der Umdrehung je ms */
+    stand.textContent='Stand: greift zu.';
+    if(!await folge('greift',false,110,mein))return;
+    var n=Math.max(1,Math.min(20,Number(umdr.value)||1));
+    for(var u=1;u<=n;u++){
+      stand.textContent='Stand: dreht, Umdrehung '+u+' von '+n+'.';
+      if(!await folge('dreht',false,Number(tempo.value)*1000/F.dreht.n,mein))return}
+    stand.textContent='Stand: lässt los.';
+    if(!await folge('los',false,110,mein))return;
+    steht()}
+  document.getElementById('steht').addEventListener('click',steht);
+  document.getElementById('ablauf').addEventListener('click',ablauf);
+  document.getElementById('stopp').addEventListener('click',function(){lauf=0;stand.textContent='Stand: angehalten.'});
+  tempo.addEventListener('input',function(){document.getElementById('tempoAus').textContent=String(Number(tempo.value).toFixed(2)).replace('.',',')+' s'});
+  winkel.addEventListener('input',function(){
+    lauf=0;var w=Number(winkel.value);document.getElementById('winkelAus').textContent=w+'°';
+    var i=Math.floor(w/360*F.dreht.n)%F.dreht.n;zeige('dreht',i);stand.textContent='Stand: Kurbelwinkel '+w+'°, Bild '+(i+1)+' von '+F.dreht.n+'.'});
+  steht();
+})();
+</script>
+</body>
+</html>

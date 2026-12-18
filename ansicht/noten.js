@@ -39,7 +39,8 @@ function mitlesen(svg,quelle){
     let w=svg.querySelector('.weiter');
     if(!w){w=document.createElementNS('http://www.w3.org/2000/svg','text');w.setAttribute('class','weiter');w.setAttribute('text-anchor','end');w.setAttribute('x',String((vb&&vb.width||100)-3));w.setAttribute('y','39');w.textContent='… und so geht es weiter';svg.appendChild(w)}
     const stumm=!!P.mute,start=performance.now(),key=stumm?zeitenSchluessel(quelle):null;
-    const zuruecksetzen=()=>{noten.forEach(e=>e.classList.remove('klingt'));svg.classList.remove('mitlesen','weiterhin');m.setAttribute('x1',xs[0]-4);m.setAttribute('x2',xs[0]-4)};
+    const klingt=(e,an)=>{e.classList.toggle('klingt',an);const k=e.nextElementSibling;if(k&&k.classList.contains('kopf'))k.classList.toggle('klingt',an)}; // der Kopf der Notenschrift liegt hinter dem Marker und leuchtet mit
+    const zuruecksetzen=()=>{noten.forEach(e=>klingt(e,false));svg.classList.remove('mitlesen','weiterhin');m.setAttribute('x1',xs[0]-4);m.setAttribute('x2',xs[0]-4)};
     const schritt=()=>{
       if(nr!==mitNr||g!==gen||!svg.isConnected){if(svg.isConnected)zuruecksetzen();return}
       const k=stumm?key:zeitenSchluessel(mu.currentSrc||mu.src),e=k&&ZEITEN.dateien[k];
@@ -50,7 +51,7 @@ function mitlesen(svg,quelle){
       if(!mel.length){zuruecksetzen();return}
       if(stumm&&b&&b.phase==='nach'&&t>mel[mel.length-1].t+mel[mel.length-1].d+1.5)return zuruecksetzen();
       svg.classList.add('mitlesen');
-      noten.forEach((n,j)=>n.classList.toggle('klingt',!!b&&b.phase==='in'&&j===b.i));
+      noten.forEach((n,j)=>klingt(n,!!b&&b.phase==='in'&&j===b.i));
       const x=!b?xs[0]-4:b.phase==='vor'?xs[0]-4:b.phase==='nach'?xs[xs.length-1]+4:ruhig()?xs[b.i]:xs[b.i]+((b.i<xs.length-1?xs[b.i+1]:xs[b.i]+8)-xs[b.i])*b.anteil;
       m.setAttribute('x1',x.toFixed(2));m.setAttribute('x2',x.toFixed(2));
       svg.classList.toggle('weiterhin',!!b&&b.phase==='nach');

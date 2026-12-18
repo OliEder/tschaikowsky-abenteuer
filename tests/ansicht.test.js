@@ -45,115 +45,195 @@ test('punktBei: Strecke vor dem Anfang und hinter dem Ende wird geklammert',()=>
   assert.equal(punktBei(p,99)[2],null);
 });
 
-test('notenbild: fünf Linien, Köpfe, Hilfslinien, Stiele und Taktzahlen',()=>{
-  const s=notenbild([['e4',2],['c4',2],['g5',4],['a5',8]],'4/4');
-  assert.equal((s.match(/class="ls"/g)||[]).length,5);
-  assert.equal((s.match(/class="n"/g)||[]).length,2);
-  assert.equal((s.match(/class="n offen"/g)||[]).length,2);
-  assert.equal((s.match(/class="hl"/g)||[]).length,2);   // c4 darunter, a5 darüber
-  assert.equal((s.match(/class="st"/g)||[]).length,3);   // die ganze Note hat keinen Stiel
-  assert.ok(s.startsWith('<svg')&&s.includes('>4<'));
-});
-test('notenbild: Vorzeichen, Punkt und Fähnchen',()=>{
-  const s=notenbild([['f#4',1],['bb4',3],['d5',2],['e5',2]],'3/4');
-  assert.ok(s.includes('data-vz="kreuz"')&&s.includes('data-vz="be"')); // gezeichnet (B9)
-  assert.equal((s.match(/class="pk"/g)||[]).length,1);
-  assert.equal((s.match(/class="fl"/g)||[]).length,1);
-});
-test('notenbild: ein ungültiger Ton wirft',()=>{
-  assert.throws(()=>notenbild([['h5',2]],'4/4'),/Ungültiger Ton/);
-});
-
 /* Hilfen für das Notenbild: Tags und Zahlen aus dem SVG-Text lesen (kein DOM in Node). */
 const tags=(svg,klasse)=>svg.match(new RegExp('<[a-z]+ class="'+klasse+'"[^>]*>','g'))||[];
 const wert=(tag,name)=>+tag.match(new RegExp('\\s'+name+'="(-?[\\d.]+)"'))[1];
 const textInhalte=(svg,klasse)=>(svg.match(new RegExp('<text class="'+klasse+'"[^>]*>[^<]*</text>','g'))||[]).map(t=>t.replace(/<[^>]*>/g,''));
 const TOENE=['c4','d4','e4','f4','g4','a4','b4','c5','d5','e5','f5','g5','a5','b5','c6'];
 
-test('tonStufe: e4 ist 0, c4 bis c6 laufen von -2 bis 12, Vorzeichen werden mitgegeben',()=>{
+test('tonStufe: e4 ist 0, a3 bis e6 laufen von -4 bis 14, Vorzeichen werden mitgegeben',()=>{
   assert.deepEqual(tonStufe('e4'),{stufe:0,vorzeichen:''});
-  const soll={c4:-2,d4:-1,e4:0,f4:1,g4:2,a4:3,b4:4,c5:5,d5:6,e5:7,f5:8,g5:9,a5:10,b5:11,c6:12};
+  const soll={c4:-2,d4:-1,e4:0,f4:1,g4:2,a4:3,b4:4,c5:5,d5:6,e5:7,f5:8,g5:9,a5:10,b5:11,c6:12,a3:-4,b3:-3,d6:13,e6:14};
   for(const[ton,stufe]of Object.entries(soll))assert.equal(tonStufe(ton).stufe,stufe,ton);
   assert.deepEqual(tonStufe('bb4'),{stufe:4,vorzeichen:'b'});
   assert.deepEqual(tonStufe('f#4'),{stufe:1,vorzeichen:'#'});
 });
-test('tonStufe: Töne außerhalb von c4 bis c6 und Unsinn werfen mit klarer Meldung',()=>{
-  for(const ton of['c3','b3','d6','c7'])assert.throws(()=>tonStufe(ton),{message:'Ton außerhalb von c4 bis c6: '+ton});
+test('tonStufe: Töne außerhalb von a3 bis e6 und Unsinn werfen mit klarer Meldung',()=>{
+  for(const ton of['c3','g3','f6','c7'])assert.throws(()=>tonStufe(ton),{message:'Ton außerhalb von a3 bis e6: '+ton});
   for(const ton of['h5','c5\n','C4','c','c10',' c4','cx4','c##4','bbb4','c#b4','',undefined,null,45])assert.throws(()=>tonStufe(ton),{message:'Ungültiger Ton: '+ton});
 });
 
+/* ---------- Notenbild: gesetzt mit Bravura (SMuFL), Maße in Einheiten des SVG (ein Linienabstand = 3) ---------- */
+const NB=require('../tools/lade.js').lade(['notenbild','notenbildPruefung','kaestenPruefen','NOTENSCHRIFT','DAUERN'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/notenbild.js']});
+const translate=tag=>tag.match(/translate\((-?[\d.]+) (-?[\d.]+)\)/).slice(1).map(Number);
+const zeichen=(svg,klasse)=>svg.match(new RegExp('<(?:path|g|line|rect|ellipse|polyline) class="'+klasse+'"[^>]*>','g'))||[];
+
+test('notenbild: fünf Linien, Köpfe, Hilfslinien, Stiele und Taktzahlen',()=>{
+  const s=notenbild([['e4',2],['c4',2],['g5',4],['a5',8]],'4/4');
+  assert.equal((s.match(/class="ls"/g)||[]).length,5);
+  assert.equal((s.match(/class="n"/g)||[]).length,2);
+  assert.equal((s.match(/class="n offen"/g)||[]).length,2);
+  assert.equal(zeichen(s,'kopf').length,4);               // je Note ein Kopf der Schrift
+  assert.equal((s.match(/class="hl"/g)||[]).length,2);    // c4 darunter, a5 darüber
+  assert.equal((s.match(/class="st"/g)||[]).length,3);    // die ganze Note hat keinen Stiel
+  assert.ok(s.startsWith('<svg'));
+  assert.deepEqual(zeichen(s,'tk').map(t=>t.match(/data-ziffer="(\d+)"/)[1]),['4','4']);
+});
+test('notenbild: Vorzeichen, Punkt und Fähnchen',()=>{
+  const s=notenbild([['f#4',1],['bb4',3],['d5',2],['e5',2]],'3/4');
+  assert.ok(s.includes('data-vz="kreuz"')&&s.includes('data-vz="be"'));
+  assert.equal(zeichen(s,'pk').length,1);
+  assert.equal(zeichen(s,'flg').length,1);
+});
+test('notenbild: ein ungültiger Ton wirft',()=>{
+  assert.throws(()=>notenbild([['h5',2]],'4/4'),/Ungültiger Ton/);
+});
+test('notenbild: die Schrift ist eingebettet, mit Lizenzangabe, und nichts wird nachgeladen',()=>{
+  const fs=require('node:fs'),text=fs.readFileSync(require('node:path').join(__dirname,'../ansicht/notenbild.js'),'utf8');
+  assert.match(text,/SIL Open Font License 1\.1/);assert.match(text,/Steinberg/);
+  assert.ok(!/@font-face|https?:\/\/|url\(/.test(text.replace(/Lizenztext: [^*]*/,'')),'keine Schriftdatei, keine fremde Adresse');
+  assert.match(NB.NOTENSCHRIFT.quelle,/Bravura 1\.\d+/);
+  for(const n of['gClef','noteheadBlack','noteheadHalf','noteheadWhole','flag8thUp','flag8thDown','flag16thUp','flag16thDown','accidentalSharp','accidentalFlat','accidentalNatural','augmentationDot','restWhole','restHalf','restQuarter','rest8th','rest16th','timeSig2','timeSig3','timeSig4','timeSig6','timeSig8','tuplet3'])
+    assert.ok(NB.NOTENSCHRIFT.glyphen[n]&&NB.NOTENSCHRIFT.glyphen[n].d.startsWith('M'),n);
+  assert.ok(Math.abs(NB.NOTENSCHRIFT.glyphen.noteheadBlack.a.stemUpSE[0]-1.18)<1e-9);
+});
+
+/* Hilfen für das Notenbild: Tags und Zahlen aus dem SVG-Text lesen (kein DOM in Node). */
+
 test('notenbild: Dauertabelle (Kopf, offener Kopf, Stiel, Fähnchen, Punkt)',()=>{
   //   Dauer: [zu, offen, Stiel, Fähnchen, Punkt]
-  const soll={1:[1,0,1,1,0],2:[1,0,1,0,0],3:[1,0,1,0,1],4:[0,1,1,0,0],6:[0,1,1,0,1],8:[0,1,0,0,0]};
+  const soll={0.25:[1,0,1,1,0],0.5:[1,0,1,1,0],0.75:[1,0,1,1,1],1:[1,0,1,1,0],1.5:[1,0,1,1,1],2:[1,0,1,0,0],3:[1,0,1,0,1],4:[0,1,1,0,0],6:[0,1,1,0,1],8:[0,1,0,0,0]};
   for(const[d,[zu,offen,stiel,faehnchen,punkt]]of Object.entries(soll)){
     const s=notenbild([['c5',+d]],'4/4');
-    assert.deepEqual([tags(s,'n').length,tags(s,'n offen').length,tags(s,'st').length,tags(s,'fl').length,tags(s,'pk').length],[zu,offen,stiel,faehnchen,punkt],'Dauer '+d);
+    assert.deepEqual([tags(s,'n').length,tags(s,'n offen').length,tags(s,'st').length,tags(s,'flg').length,tags(s,'pk').length],[zu,offen,stiel,faehnchen,punkt],'Dauer '+d);
   }
+  /* Triolen: Notenwert der Triole, dazu die Ziffer 3 über den dreien */
+  const t=notenbild([['c5',2/3],['d5',2/3],['e5',2/3]],'4/4');
+  assert.equal(tags(t,'n').length,3);assert.equal(tags(t,'flg').length,0);assert.equal(tags(t,'bk').length,1);assert.equal(tags(t,'trl').length,1);assert.equal(tags(t,'trk').length,0); // unter dem Balken nur die Ziffer
+  const q=notenbild([['c5',4/3],['d5',4/3],['e5',4/3]],'4/4');assert.equal(tags(q,'bk').length,0);assert.equal(tags(q,'trk').length,2); // Viertel-Triole: Klammer
+});
+test('notenbild: Balken verbinden Achtel und Sechzehntel innerhalb einer Zählzeit, Pausen und längere Noten unterbrechen',()=>{
+  const bk=(n,takt)=>tags(notenbild(n,takt||'4/4'),'bk').length,fl=(n,takt)=>tags(notenbild(n,takt||'4/4'),'flg').length;
+  const acht=(...t)=>t.map(x=>[x,1]);
+  assert.equal(bk(acht('c5','d5','e5','f5','g5','a5','b5','c6')),4);                                   // 4/4: je Viertel eine Gruppe
+  assert.equal(fl(acht('c5','d5','e5','f5','g5','a5','b5','c6')),0);
+  assert.equal(bk(acht('c5','d5','e5','f5','g5','a5'),'3/4'),3);                                       // 3/4: je Viertel
+  assert.equal(bk(acht('c5','d5','e5','f5','g5','a5','b5','c6'),'2/2'),2);                             // 2/2: je Halbe
+  assert.equal(bk(acht('c5','d5','e5','f5','g5','a5'),'6/8'),2);                                       // 6/8: je punktierte Viertel
+  assert.equal(bk([['c5',1],['d5',1],['e5',1],['f5',1]],'2/4'),2);
+  assert.equal(bk([['c5',1],['r',1],['d5',1],['e5',1]]),1);                                            // Pause trennt, die einzelne Achtel behält ihr Fähnchen
+  assert.equal(fl([['c5',1],['r',1],['d5',1],['e5',1]]),1);
+  assert.equal(bk([['c5',1],['d5',2],['e5',1],['f5',1]]),0);                                           // die Viertel trennt, die Achteln stehen in verschiedenen Zählzeiten
+  assert.equal(bk([['c5',1],['d5',1],['e5',2],['f5',1],['g5',1]]),2);
+  assert.equal(bk([['c5',1],['d5',1]]),1);
+  assert.equal(bk([['c5',1],['d5',1],['e5',2],['f5',2]]),1);
+  /* Sechzehntel: zweiter Balken, Teilbalken bei punktierten Figuren; drei Ebenen bei Zweiunddreißigsteln */
+  assert.equal(bk([['c5',.5],['d5',.5],['e5',.5],['f5',.5]],'2/4'),2);                               // ein Balken, ein zweiter über alle vier
+  assert.equal(bk([['c5',1.5],['d5',.5]],'2/4'),2);                                                    // punktierte Achtel mit Sechzehntel: Balken und Teilbalken
+  assert.equal(bk([['c5',1],['d5',.5],['e5',.5]],'2/4'),2);                                            // Achtel, dann zwei Sechzehntel: der zweite Balken nur über diese
+  assert.equal(bk([['c5',.25],['d5',.25],['e5',.25],['f5',.25]],'2/4'),3);
+  assert.equal(bk([['c5',1],['d5',.5],['e5',.5]],'2/4')+bk([['c5',.5],['d5',1],['e5',.5]],'2/4'),2+3); // Sechzehntel zwischen Achteln: zwei Teilbalken
+  /* nicht über die Zählzeit und nicht über den Taktstrich */
+  assert.equal(bk([['c5',1],['d5',1],['e5',1],['f5',1],['g5',1],['a5',1],['b5',1],['c6',1]],'4/4'),4);
+  assert.equal(bk([['c5',2],['d5',2],['e5',2],['f5',1],['g5',1]],'4/4'),1);
+});
+test('notenbild: Balken: gemeinsame Halsrichtung nach dem fernsten Kopf, Hälse bis an den Balken, Neigung begrenzt',()=>{
+  const dir=n=>{const s=notenbild(n,'2/4'),st=tags(s,'st');return st.map(t=>wert(t,'y2')>wert(t,'y1')?'ab':'auf')};
+  assert.deepEqual(dir([['g4',1],['a4',1]]),['auf','auf']);                  // beide unter der Mittellinie
+  assert.deepEqual(dir([['g5',1],['a5',1]]),['ab','ab']);                    // beide darüber
+  assert.deepEqual(dir([['d5',1],['a5',1]]),['ab','ab']);                    // der fernere Kopf (a5) entscheidet
+  assert.deepEqual(dir([['d4',1],['a4',1]]),['auf','auf']);                  // d4 ist ferner als a4
+  assert.deepEqual(dir([['e4',1],['c6',1]]),['ab','ab']);                    // c6 ist ferner als e4
+  for(const n of[[['c5',1],['g5',1]],[['c6',1],['c4',1]],[['e4',.5],['g5',.5],['e4',.5],['g5',.5]]]){
+    const s=notenbild(n,'2/4'),st=tags(s,'st'),bk=s.match(/<path class="bk"[^>]*d="([^"]+)"/)[1].match(/-?[\d.]+/g).map(Number);
+    const xs=bk.filter((_,i)=>i%2===0),ys=bk.filter((_,i)=>i%2===1);
+    for(const t of st){const x=wert(t,'x1'),y2=wert(t,'y2');assert.ok(x>=Math.min(...xs)-.01&&x<=Math.max(...xs)+.01,'Hals unter dem Balken');
+      assert.ok(y2>=Math.min(...ys)-.1&&y2<=Math.max(...ys)+.1,'Hals endet im Balken')}
+    assert.ok(Math.max(...ys)-Math.min(...ys)<=.25*(Math.max(...xs)-Math.min(...xs))+2,'Neigung begrenzt (Dicke 1,5 dazu)')}
+});
+test('notenbild: Pausen und Haltebogen und Staccato',()=>{
+  const s=notenbild([['c5',2],['r',2],['r',1],['d5',4,'b'],['d5',4,'s']],'4/4');
+  assert.equal(tags(s,'paus').length,2);assert.equal(tags(s,'n').length+tags(s,'n offen').length,3);assert.equal(tags(s,'bg').length,1);assert.equal(tags(s,'stac').length,1);
+  assert.ok(s.includes('3 Noten, 2 Pausen'));
+  const ganz=notenbild([['r',8]],'4/4');assert.equal(tags(ganz,'paus').length,1);
 });
 test('notenbild: Lage der Köpfe, jede Stufe ist einen halben Linienabstand höher',()=>{
   const cy=ton=>wert(tags(notenbild([[ton,2]],'4/4'),'n')[0],'cy');
   assert.equal(cy('e4'),26);assert.equal(cy('g4'),23);assert.equal(cy('f5'),14);
   assert.equal(cy('c4'),29);assert.equal(cy('c6'),8);
+  /* der Kopf der Schrift sitzt am selben Ort */
+  for(const ton of TOENE){const s=notenbild([[ton,2]],'4/4'),k=translate(zeichen(s,'kopf')[0]);assert.ok(Math.abs(k[1]-wert(tags(s,'n')[0],'cy'))<.01,ton)}
 });
-test('notenbild: Köpfe liegen nebeneinander, mindestens 12 Einheiten auseinander',()=>{
+test('notenbild: Köpfe liegen nebeneinander, mindestens 2,5 Linienabstände auseinander',()=>{
   const s=notenbild(TOENE.map(t=>[t,2]),'4/4'),xs=tags(s,'n').map(t=>wert(t,'cx'));
   assert.equal(xs.length,TOENE.length);
-  for(let i=1;i<xs.length;i++)assert.ok(xs[i]-xs[i-1]>=12,'Abstand bei '+i);
+  for(let i=1;i<xs.length;i++)assert.ok(xs[i]-xs[i-1]>=7.5,'Abstand bei '+i);
+});
+test('notenbild: längere Noten bekommen mehr Platz, aber nicht linear',()=>{
+  const abstand=d=>{const xs=tags(notenbild([['c5',d],['c5',d]],'4/4'),'n').concat(tags(notenbild([['c5',d],['c5',d]],'4/4'),'n offen')).map(t=>wert(t,'cx'));return xs[1]-xs[0]};
+  const a=[1,2,4,8].map(abstand);
+  assert.ok(a[0]<a[1]&&a[1]<a[2]&&a[2]<a[3],'wächst: '+a);
+  assert.ok(a[3]<4*a[1],'nicht linear: '+a);
 });
 test('notenbild: Stielrichtung – unterhalb der mittleren Linie nach oben rechts, ab ihr nach unten links',()=>{
   for(const[ton,runter]of[['a4',false],['b4',true],['c4',false],['c6',true]]){
     const s=notenbild([[ton,2]],'4/4'),cx=wert(tags(s,'n')[0],'cx'),cy=wert(tags(s,'n')[0],'cy'),st=tags(s,'st')[0];
     const x1=wert(st,'x1'),x2=wert(st,'x2'),y1=wert(st,'y1'),y2=wert(st,'y2');
-    assert.equal(x1,x2,ton+' senkrecht');assert.equal(y1,cy,ton+' beginnt am Kopf');
+    assert.equal(x1,x2,ton+' senkrecht');assert.ok(Math.abs(y1-cy)<=.6,ton+' beginnt am Kopf (Ansatz der Schrift)');
     if(runter){assert.ok(x1<cx,ton+' links');assert.ok(y2>y1,ton+' nach unten')}
     else{assert.ok(x1>cx,ton+' rechts');assert.ok(y2<y1,ton+' nach oben')}
   }
 });
-test('notenbild: Stiel ist mindestens 9 lang und reicht bei weiten Noten bis zur mittleren Linie',()=>{
-  //   Ton: [Anfang, Ende] des Stiels; die mittlere Linie liegt bei y=20
-  const soll={a4:[21.5,12.5],b4:[20,29],c5:[18.5,27.5],a5:[11,20],b5:[9.5,20],c6:[8,20],c4:[29,20],d4:[27.5,18.5]};
-  for(const[ton,[y1,y2]]of Object.entries(soll)){
-    const st=tags(notenbild([[ton,2]],'4/4'),'st')[0];
-    assert.equal(wert(st,'y1'),y1,ton+' Anfang');assert.equal(wert(st,'y2'),y2,ton+' Ende');
-  }
+test('notenbild: Stiel ist mindestens dreieinhalb Linienabstände lang und reicht bis zur mittleren Linie',()=>{
   for(const ton of TOENE){
-    const st=tags(notenbild([[ton,2]],'4/4'),'st')[0],y1=wert(st,'y1'),y2=wert(st,'y2');
-    assert.ok(Math.abs(y2-y1)>=9,ton+' mindestens 9');
-    assert.ok(y1<=20?y2>=20:y2<=20,ton+' erreicht die mittlere Linie');
+    const s=notenbild([[ton,2]],'4/4'),st=tags(s,'st')[0],y1=wert(st,'y1'),y2=wert(st,'y2'),cy=wert(tags(s,'n')[0],'cy');
+    assert.ok(Math.abs(y2-y1)>=10.4,ton+' mindestens 3,5 Linienabstände');
+    assert.ok(cy<=20?y2>=20:y2<=20,ton+' erreicht die mittlere Linie');
   }
 });
-test('notenbild: Fähnchen sitzt am Stielende und zeigt nach rechts zum Kopf hin',()=>{
+test('notenbild: Fähnchen sitzt am Stielende (Ankerpunkt der Schrift) und zeigt nach rechts',()=>{
   for(const ton of['a4','c4','b4','c6','e5']){
-    const s=notenbild([[ton,1]],'4/4'),st=tags(s,'st')[0],fl=tags(s,'fl')[0];
-    assert.equal(wert(fl,'x1'),wert(st,'x2'),ton+' x am Stielende');assert.equal(wert(fl,'y1'),wert(st,'y2'),ton+' y am Stielende');
-    assert.ok(wert(fl,'x2')>wert(fl,'x1'),ton+' nach rechts');
-    const oben=wert(st,'y2')<wert(st,'y1');
-    assert.ok(oben?wert(fl,'y2')>wert(fl,'y1'):wert(fl,'y2')<wert(fl,'y1'),ton+' zum Kopf hin');
-  }
+    for(const d of[1,.5]){
+      const s=notenbild([[ton,d]],'4/4'),st=tags(s,'st')[0],fl=zeichen(s,'flg')[0],[tx,ty]=translate(fl),x=wert(st,'x1'),ye=wert(st,'y2'),oben=ye<wert(st,'y1');
+      assert.ok(Math.abs(tx-(x-.18))<.03,ton+' x: linke Kante des Stiels');
+      const dd=fl.match(/ d="([^"]+)"/)[1],name=Object.keys(NB.NOTENSCHRIFT.glyphen).find(n=>NB.NOTENSCHRIFT.glyphen[n].d===dd),an=NB.NOTENSCHRIFT.glyphen[name].a[oben?'stemUpNW':'stemDownSW'];
+      assert.ok(name.startsWith(d===1?'flag8th':'flag16th')&&name.endsWith(oben?'Up':'Down'),ton+' richtiges Fähnchen: '+name);
+      assert.ok(Math.abs(ty-(ye+an[1]*3))<.02,ton+' y: Ankerpunkt der Schrift am Stielende');
+    }}
 });
 test('notenbild: Hilfslinien nur außerhalb des Systems, eine je zweite Stufe',()=>{
   const hl=ton=>tags(notenbild([[ton,2]],'4/4'),'hl').length;
   for(const[ton,n]of Object.entries({c4:1,d4:0,e4:0,b4:0,c5:0,g5:0,a5:1,b5:1,c6:2}))assert.equal(hl(ton),n,ton);
 });
 test('notenbild: Punkt sitzt bei Noten auf der Linie über der Mitte, im Zwischenraum auf Höhe des Kopfs',()=>{
-  const dy=ton=>{const s=notenbild([[ton,3]],'4/4');return wert(tags(s,'pk')[0],'cy')-wert(tags(s,'n')[0],'cy')};
+  const dy=ton=>{const s=notenbild([[ton,3]],'4/4');return translate(zeichen(s,'pk')[0])[1]-wert(tags(s,'n')[0],'cy')};
   assert.equal(dy('g4'),-1.5);assert.equal(dy('a4'),0);assert.equal(dy('e4'),-1.5);assert.equal(dy('c4'),-1.5);assert.equal(dy('d4'),0);assert.equal(dy('c6'),-1.5);
 });
 test('notenbild: Taktzahlen stehen in der richtigen Reihenfolge, das aria-label nennt den Takt',()=>{
   for(const[takt,z,n]of[['3/4','3','4'],['6/8','6','8'],['12/8','12','8'],['4/4','4','4']]){
-    const s=notenbild([['e4',2],['g4',2]],takt);
-    assert.deepEqual(textInhalte(s,'tk'),[z,n],takt);
+    const s=notenbild([['e4',2],['g4',2]],takt),t=zeichen(s,'tk');
+    assert.deepEqual(t.map(x=>x.match(/data-ziffer="(\d+)"/)[1]),[z,n],takt);
     assert.ok(s.includes('Notenbild im '+takt+'-Takt, 2 Noten'),takt);
+    const ys=t.map(x=>x.includes('transform')?translate(x)[1]:+Infinity);
+    if(z.length===1)assert.ok(ys[0]<ys[1],'Zähler liegt über dem Nenner');
   }
-  const oben=/<text class="tk" x="9" y="([\d.]+)"[^>]*>6<\/text><text class="tk" x="9" y="([\d.]+)"[^>]*>8</;
-  const m=notenbild([['e4',2]],'6/8').match(oben);
-  assert.ok(m&&+m[1]<+m[2],'Zähler liegt über dem Nenner');
 });
 test('notenbild: ♯ und ♭ stehen bei den richtigen Noten und nicht vertauscht',()=>{
-  const vz=svg=>[...svg.matchAll(/data-vz="(\w+)"/g)].map(m=>m[1]);
+  const vz=svg=>[...svg.matchAll(/data-vz="(\w+)"(?![^>]*data-vorzeichnung)/g)].map(m=>m[1]);
   assert.deepEqual(vz(notenbild([['f#4',2],['bb4',2]],'4/4')),['kreuz','be']);
   assert.deepEqual(vz(notenbild([['bb4',2],['e4',2],['f#4',2]],'4/4')),['be','kreuz']);
   assert.deepEqual(vz(notenbild([['e4',2],['g4',2]],'4/4')),[]);
+});
+test('notenbild: Vorzeichen nach den Regeln des Satzes (im Takt gültig, nur in derselben Oktave, Auflösung)',()=>{
+  const vz=(noten,opt)=>[...notenbild(noten,'4/4',null,opt).matchAll(/data-vz="(\w+)"(?![^>]*data-vorzeichnung)/g)].map(m=>m[1]);
+  assert.deepEqual(vz([['f#4',2],['f#4',2],['f#5',2],['f4',2]]),['kreuz','kreuz','aufl']);          // zweites f#4 braucht keins, f#5 ist eine andere Oktave, f4 löst auf
+  assert.deepEqual(vz([['f#4',8],['f#4',8]]),['kreuz','kreuz']);                                      // neuer Takt, neues Vorzeichen
+  assert.deepEqual(vz([['f#5',2],['f5',2],['c5',2],['f#5',2]],{tonart:1}),['aufl','kreuz']);          // G-Dur: f#5 steht in der Vorzeichnung
+  assert.deepEqual(vz([['bb4',2],['b4',2],['eb5',2]],{tonart:-2}),['aufl']);                          // B-Dur: bb4 und eb5 stehen in der Vorzeichnung
+  const s=notenbild([['f#5',2]],'4/4',null,{schluessel:true,tonart:2});
+  assert.equal(tags(s,'vorz').filter(t=>t.includes('data-vorzeichnung')).length,2);
+  assert.ok(s.includes('mit 2 Kreuzen vorgezeichnet'));
+  assert.ok(notenbild([['f5',2]],'4/4',null,{tonart:-3}).includes('mit 3 Been vorgezeichnet'));
 });
 test('notenbild: ungültiger Takt wirft',()=>{
   for(const takt of[undefined,null,4,'','4','4abc/4','-4/4','4/4/4','4/','/4','100/4','4/100','4/4\n',' 4/4','a/b',['4/4']])
@@ -176,14 +256,75 @@ test('notenbild: ein leeres Array gibt ein gültiges Bild ohne Noten',()=>{
   assert.ok(s.includes('0 Noten'));
 });
 test('notenbild: alle Koordinaten liegen für jeden Ton von c4 bis c6 und jede Dauer in der viewBox',()=>{
-  for(const ton of TOENE)for(const d of[1,2,3,4,6,8]){
-    const s=notenbild([[ton[0]+'#'+ton[1],d],[ton,d]],'12/8'),[b,h]=s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
+  for(const ton of[...TOENE,'a3','b3','d6','e6'])for(const d of[.25,.5,1,2,3,4,6,8,2/3]){
+    const s=notenbild([[ton[0]+'#'+ton[1],d],[ton,d],['r',d]],'12/8',null,{schluessel:true,taktstriche:true,schluss:true,tonart:2}),[b,h]=s.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).slice(1).map(Number);
     const zahlen=[...s.matchAll(/\s(x|x1|x2|cx|y|y1|y2|cy)="(-?[\d.]+)"/g)];
     assert.ok(zahlen.length>10);
     for(const[,name,v]of zahlen){
       assert.ok(+v>=0&&+v<=(name[0]==='x'||name==='cx'?b:h),ton+' '+d+' '+name+'='+v+' außerhalb von '+b+'×'+h);
     }
+    /* auch die Zeichen der Schrift: Ursprung und Umrisskasten liegen im Bild */
+    for(const[,x,y,sx,sy,klasse]of s.matchAll(/translate\((-?[\d.]+) (-?[\d.]+)\) scale\((-?[\d.]+) (-?[\d.]+)\)"/g).map(m=>m.concat(''))){
+      assert.ok(+x>=-1&&+x<=b+1&&+y>=0&&+y<=h,ton+' '+d+' Zeichen bei '+x+','+y);
+    }
   }
+});
+test('notenbild: breite dehnt die Abstände auf die verlangte Breite, schmaler wird nie abgeschnitten',()=>{
+  const n=[['a4',2],['d5',2],['f#5',2],['g5',6]],bw=s=>+s.match(/viewBox="0 0 ([\d.]+)/)[1];
+  const natuerlich=bw(notenbild(n,'3/4',null,{schluessel:true,taktstriche:true}));
+  assert.ok(Math.abs(bw(notenbild(n,'3/4',null,{schluessel:true,taktstriche:true,breite:200}))-200)<.05);
+  assert.equal(bw(notenbild(n,'3/4',null,{schluessel:true,taktstriche:true,breite:natuerlich-20})),natuerlich);
+  const weit=notenbild(n,'3/4',null,{schluessel:true,taktstriche:true,breite:200}),eng=notenbild(n,'3/4',null,{schluessel:true,taktstriche:true});
+  const xs=s=>tags(s,'n').concat(tags(s,'n offen')).map(t=>wert(t,'cx')).sort((a,b)=>a-b);
+  assert.ok(xs(weit)[3]-xs(weit)[0]>xs(eng)[3]-xs(eng)[0]);
+});
+
+/* Sauberer Satz: nichts liegt auf etwas anderem, Taktstriche stehen frei */
+const WELT=require('../welt.js'),RZ=require('../raeume.js');
+const alleBilder=()=>{
+  const bilder=[],z=WELT.neu(RZ.RAEUME,RZ.START);
+  for(const[id,m]of Object.entries(RZ.KATALOG.melodien)){
+    if(m.noten.some(n=>!NB.DAUERN.some(d=>Math.abs(d-n[1])<1e-6)))continue; // Schneeflocken: eine punktierte Ganze, das Notenbild kann sie nicht
+    bilder.push([id+' (Notizbuch, Rätsel)',m.noten,m.takt,{}]);
+    bilder.push([id+' (Notenpult)',m.noten,m.takt,{schluessel:true,taktstriche:true,schluss:true}]);
+    for(const b of[150,220,400])bilder.push([id+' (breite '+b+')',m.noten,m.takt,{schluessel:true,taktstriche:true,breite:b}])}
+  for(const k of RZ.KOMBI)if(Array.isArray(k.stuecke))for(const gid of[...k.stuecke.map(s=>s.gegenstand),k.ergibt]){
+    const a=WELT.gegenstand(z,RZ.GEGENSTAENDE,RZ.KOMBI,RZ.KATALOG,gid).noten;
+    bilder.push([gid+' (Tasche)',a.noten,a.takt,{schluessel:a.schluessel,taktangabe:a.taktangabe,taktstriche:true,schluss:a.schluss,riss:a.riss}])}
+  return bilder};
+test('notenbildPruefung: alle Melodien des Katalogs in allen Arten, wie das Spiel sie zeichnet, ohne Überschneidung von Zeichen',()=>{
+  const bilder=alleBilder();assert.ok(bilder.length>60);
+  for(const[name,noten,takt,opt]of bilder){
+    const r=NB.notenbildPruefung(noten,takt,opt);
+    assert.deepEqual(r.ueberschneidungen.map(u=>u.a.art+' gegen '+u.b.art),[],name);
+  }
+});
+test('notenbildPruefung: Taktstriche stehen mittig in eigener Lücke, nie auf oder unter einer Note oder einem Vorzeichen',()=>{
+  let striche=0;
+  for(const[name,noten,takt,opt]of alleBilder()){
+    const k=NB.notenbildPruefung(noten,takt,opt).kaesten,teile=k.filter(x=>x.art!=='taktstrich'&&x.art!=='schlussstrich'&&x.art!=='bogen'&&x.art!=='triole'&&x.i>=0||x.art==='kopf');
+    for(const s of k.filter(x=>x.art==='taktstrich'&&x.x0>=0)){
+      striche++;
+      const links=teile.filter(x=>x.x1<=s.x0+1e-9),rechts=teile.filter(x=>x.x0>=s.x1-1e-9),mitte=teile.filter(x=>x.x0<s.x1&&x.x1>s.x0);
+      assert.equal(mitte.length,0,name+': Taktstrich auf einem Zeichen');
+      const l=links.length?s.x0-Math.max(...links.map(x=>x.x1)):9,r=rechts.length?Math.min(...rechts.map(x=>x.x0))-s.x1:9;
+      if(!s.ende&&links.length&&rechts.length){assert.ok(l>=.8&&r>=.8,name+': Taktstrich eng ('+l.toFixed(2)+' | '+r.toFixed(2)+')');assert.ok(Math.abs(l-r)<.9,name+': nicht mittig')}
+      else assert.ok(l>=.8,name+': Endstrich eng')}}
+  assert.ok(striche>100);
+});
+test('kaestenPruefen: meldet überlappende Kästen, ausgenommen dieselbe Note und Bögen',()=>{
+  const k=(art,i,x0,x1,y0,y1)=>({art,i,x0,x1,y0,y1});
+  assert.equal(NB.kaestenPruefen([k('taktstrich',0,5,5.2,0,4),k('kopf',1,4,5.18,1,2)]).length,1);             // Taktstrich auf einem Kopf
+  assert.equal(NB.kaestenPruefen([k('taktstrich',0,5,5.2,0,4),k('vorzeichen',1,4.5,5.5,1,3)]).length,1);      // Taktstrich auf einem Vorzeichen
+  assert.equal(NB.kaestenPruefen([k('vorzeichen',2,5,6,1,3),k('kopf',1,3,5.5,1,2)]).length,1);                // Vorzeichen auf der Note davor
+  assert.equal(NB.kaestenPruefen([k('taktstrich',0,5,5.2,0,4),k('faehnchen',1,4,5.1,1,3)]).length,1);        // Taktstrich im Fähnchen
+  assert.equal(NB.kaestenPruefen([k('kopf',1,3,4.2,1,2),k('stiel',1,4.1,4.2,-2,1.2)]).length,0);              // Stiel an seinem Kopf: dieselbe Note
+  assert.equal(NB.kaestenPruefen([k('kopf',1,3,4.2,1,2),k('bogen',1,3,9,2,2.4),k('kopf',2,8,9.2,1,2)]).length,0);
+  assert.equal(NB.kaestenPruefen([k('taktstrich',0,5,5.2,0,4),k('kopf',1,5.2,6.4,1,2)]).length,0);            // berühren ist keine Überschneidung
+  assert.equal(NB.kaestenPruefen([k('balken',-3,3,8,1,1.5),k('kopf',1,5,6.2,1,2)]).length,1);                  // Balken durch einen Kopf
+  assert.equal(NB.kaestenPruefen([k('balken',-3,3,8,1,1.5),k('vorzeichen',2,5,6,0,2)]).length,1);             // Balken durch ein Vorzeichen
+  assert.equal(NB.kaestenPruefen([k('balken',-3,3,8,1,1.5),k('taktstrich',2,5,5.2,0,4)]).length,1);           // Balken durch einen Taktstrich
+  assert.equal(NB.kaestenPruefen([{...k('balken',-3,3,8,1,1.5),grp:0},{...k('stiel',1,5,5.1,1,4),grp:0}]).length,0); // Hälse enden im Balken der eigenen Gruppe
 });
 
 test('SPIELER: zwei Ausführungen mit Sprite und Porträt, die Dateien existieren',()=>{
@@ -636,21 +777,20 @@ test('sichtbareKarte: nur die gemeldeten Stationen und die aktuelle, nur Wege zw
   assert.equal(KARTE.stationen[a]===k.stationen[a],true); // die Daten bleiben unverändert
 });
 
-test('Violinschlüssel und Vorzeichen sind gezeichnet (B9): der Schlüssel ist ein Pfad, kein Text, seine Schnecke liegt um die g-Linie',()=>{
+test('Violinschlüssel und Vorzeichen sind Zeichen der Notenschrift Bravura: der Schlüssel ist ein Pfad auf der g-Linie und reicht über das System hinaus',()=>{
   const svg=notenbild([['g4',2],['f#4',2],['bb4',2]],'3/4',null,{schluessel:true});
-  assert.ok(!/<text[^>]*class="sl"/.test(svg)&&!/𝄞|♯|♭/.test(svg));
-  const m=/<path class="sl" d="([^"]+)" transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+)\)"/.exec(svg);assert.ok(m,'Pfad mit Lage');
-  const A=+m[4],y0=+m[3];
-  // die g-Linie ist die zweite Linie von unten: Linien liegen bei y(0..8), die g-Linie bei y(2) = unterste Linie minus ein Abstand
+  assert.ok(!/<text/.test(svg)&&!/𝄞|♯|♭/.test(svg));
+  const m=svg.match(/<path class="sl"[^>]* d="([^"]+)" transform="translate\(([-\d.]+) ([-\d.]+)\) scale\(([-\d.]+) (-[\d.]+)\)"/);assert.ok(m,'Pfad mit Lage');
+  const y0=+m[3],k=+m[4];
+  // die g-Linie ist die zweite Linie von unten
   const linien=[...svg.matchAll(/<line class="ls"[^>]*y1="([-\d.]+)"/g)].map(x=>+x[1]).sort((a,b)=>b-a);
   assert.equal(linien.length,5);assert.equal(y0,linien[1]);
-  // Schnecke: die ersten Punkte des Pfads umschließen y=0 (die g-Linie)
-  const z=m[1].match(/-?\d*\.?\d+/g).map(Number),ys=z.filter((_,i)=>i%2===1).slice(0,7);
-  assert.ok(Math.min(...ys)<0&&Math.max(...ys)>0,'Schnecke um die g-Linie');
-  // Ausdehnung: knapp unter der untersten (1) bis knapp über die oberste Linie (−3)
-  const alleY=z.filter((_,i)=>i%2===1);assert.ok(Math.max(...alleY)>1&&Math.max(...alleY)<2);assert.ok(Math.min(...alleY)<-3&&Math.min(...alleY)>-4);
-  assert.ok(A>0);
-  assert.equal((svg.match(/<path class="vz"/g)||[]).length,2);
+  assert.ok(Math.abs(k-3/250)<1e-9,'Maßstab: ein Linienabstand ist 250 Schrifteinheiten');
+  assert.equal(m[1],NB.NOTENSCHRIFT.glyphen.gClef.d);
+  // Ausdehnung nach den Metadaten der Schrift: unter die unterste und über die oberste Linie
+  const b=NB.NOTENSCHRIFT.glyphen.gClef.b;assert.ok(y0-b[3]*3<linien[4]-3&&y0-b[1]*3>linien[0]);
+  assert.equal((svg.match(/<path class="vorz"/g)||[]).length,2);
+  assert.ok(svg.includes('data-vz="kreuz"')&&svg.includes('data-vz="be"'));
 });
 
 test('spielInstrument: unter der id oder in einer Spielart, die gewünschte zuerst',()=>{

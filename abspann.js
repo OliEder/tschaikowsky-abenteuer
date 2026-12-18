@@ -32,7 +32,8 @@ const ABSPANN={
    'Musik im neuen Abenteuer (Bassklarinette): Sonatina Symphonic Orchestra, Mattias Westlund (bearbeitet), CC Sampling Plus 1.0',
    'Musik im neuen Abenteuer (Celesta): stamperadam, freesound.org, CC0',
    'Summen: VocalSet, Wilkins, Seetharaman, Wahl, Pardo 2018 (Einzeltöne ausgeschnitten und bearbeitet), CC BY 4.0',
-   'Noten (Abgleich der eigenen Abschrift): Nussknacker-Suite, Notensatz von Daniel Rosen bei IMSLP, CC BY-NC-SA 4.0']},
+   'Noten (Abgleich der eigenen Abschrift): Nussknacker-Suite, Notensatz von Daniel Rosen bei IMSLP, CC BY-NC-SA 4.0',
+   'Notenschrift im Notenbild (Bravura, Umrisse eingebettet): Steinberg Media Technologies GmbH, Bravura 1.482 (SMuFL), SIL Open Font License 1.1']},
   {ueberschrift:'Nach der Erzählung',zeilen:[
    'E. T. A. Hoffmann: „Nussknacker und Mausekönig“ (1816)']},
   {ueberschrift:'Bilder',zeilen:[
