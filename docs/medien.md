@@ -982,6 +982,17 @@ SpriteCook nach der Aufladung durch den Auftraggeber (Guthaben 2 506 → 2 414, 
 | `img/anim/spieler/maedchen-lauf-rechts.webp`, `…-links.webp` | Seitenansicht erzeugt aus dem Standbild des Mädchens (Vorlage Asset `94f77ef8-a54a-4921-ad83-083a2ff5ffcc`): Asset `d75f37ca-3abc-480a-8f7a-ec0507b6b719` (12 Credits, gemini-nano-banana-2.1) | `c97dd345-33dc-47c4-b275-044b8cf3a3a4`, Asset `5ef447fd-eb4b-4412-ab96-c78bfb403a3b`, 20 | 8 × 296×640, klarer Schrittwechsel; „links“ ist die gespiegelte Fassung |
 | `img/anim/fig/pip-lauf-vorn.webp` (ersetzt) | `pip-frontal.png`, streng von vorn (Asset `2d869c66-159b-4b87-a655-fe091476bf78`) | `e77ef9e4-afef-48e9-87db-c90b8d2d5c99`, Asset `4f7b7766-4f5e-44ba-8eb1-f4f822230e1d`, 20 | 8 × 424×640 (vorher 392), jetzt genau von vorn; die Schritte bleiben sehr klein (Trippeln) |
 
+### Mädchen von hinten mit einem Zopf (Welle 22, 18.12.2026)
+
+Die Rückenansicht zeigte zwei Zöpfe, Vorder- und Seitenansicht einen. Entscheidung des Auftraggebers vom 18.12.2026: angleichen.
+
+| Datei | Quelle | Erzeugung, Credits | Anmerkung |
+|---|---|---|---|
+| `img/spieler/maedchen-rueck.webp` | Artlist, Nano Banana 2, Bild-zu-Bild aus der bisherigen Rückenansicht `01a28010-674e-74cf-adc8-9dc491c800e4` | `01a2883d-90dc-79b5-8c4b-7dd97eb5c1ae`, 90 | nur die Frisur geändert (ein Zopf in der Mitte, rotes Band); freigestellt vor Magenta, Höhe 496 auf 300×500 wie bisher |
+| `img/anim/spieler/maedchen-lauf-hinten.webp` | das neue Standbild doppelt so groß mit Rand (SpriteCook-Asset `c283ee82-cb48-4413-88d9-a12e145f323a`) | `3ddbd598-939a-467c-a409-5f5a31794caa`, Asset `ed70cf3f-6ac6-4b93-8ec2-a03cee1519cb`, 20 | 8 × 244×640 wie bisher, geschnitten mit `docs/medien-quellen/laufstreifen.py` |
+
+Noch mit zwei Zöpfen: `img/anim/spieler/maedchen-rueck-ruhe.webp` (Ruhebewegung, im Spiel nicht eingebaut).
+
 Noch offen bei SpriteCook: Drehorgelspieler kurbelt, Plakatecke sauberer.
 
 ## Stimmen (`audio/vo/`)
