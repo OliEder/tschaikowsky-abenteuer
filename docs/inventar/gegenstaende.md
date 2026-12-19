@@ -69,6 +69,8 @@ Oben die Gegenstände der Tasche aus den Daten (`raeume/gegenstaende.js`; „Geg
 | `img/gegenstaende/requisiten.webp` | 360×340 | 36 | Requisiten: Zuckerstangen aus Holz und bunte Bonbons aus Papier. | `GEGENSTAENDE.requisiten.bild` |
 | `img/gegenstaende/schluessel.webp` | 360×157 | 11 | Kleiner Messingschlüssel. | `GEGENSTAENDE.schluessel.bild` |
 | `img/gegenstaende/stadtplan.webp` | 360×290 | 42 | Gefalteter Stadtplan von Sankt Petersburg. | `GEGENSTAENDE.karte.bild`, `ansicht/karte.js` |
+| `img/gegenstaende/stimmgabel.webp` | 82×360 | 8,1 | Stählerne Stimmgabel, senkrecht: zwei Zinken, kurzer Stiel mit Ring (für die Stimm-Aufgabe). | **unbenutzt** |
+| `img/gegenstaende/stimmschluessel.webp` | 480×267 | 15 | Alter Harfen-Stimmschlüssel von der Seite, waagerecht: Stahlschaft mit Vierkant-Aufnahme links, dunkler Holzgriff als T rechts (für die Stimm-Aufgabe, Drehpunkt in der Aufnahme 39,2/136,7). | **unbenutzt** |
 
 ## Instrumente (`img/instrumente`)
 

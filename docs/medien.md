@@ -1199,3 +1199,23 @@ Siehe `STATUS.md`, Abschnitt „Text ändern“.
 
 ## Stimmproben aller Sprechrollen (`docs/medien-quellen/stimmproben/`, 19.12.2026)
 Zur Auswahl der Stimmen, nicht im Spiel. 81 Proben (die 4 der Erzählerin und 77 neue, je Figur 2 bis 5) aus den fertigen Vorschauen (Demos) der Artlist-Stimmen zu Eleven v3, Sprache Deutsch (Artlist-Stimmen aus der Liste mit Filter „Deutsch“; 46 verschiedene Stimmen). Die Vorschauen sind nicht bearbeitet, nur für den Browser umkodiert (mono, 64 kbit/s, MP3, höchstens 15 s; die Demos dauern 3 bis 11 s). Es wurde nichts erzeugt, es wurden keine Credits verbraucht. Die Demos sagen einen eigenen Text, fast alle auf Englisch („Tell your story exactly how you imagine it …“); nur Otto, Lea und Ava sprechen Deutsch. Der Text steht je Probe in `stimmproben.json`. Die Seite `docs/darsteller.html` zeigt die Proben bei der Figur (Antworten des Kindes: bei `maedchen` und `junge`). Das Paket enthält sie nicht: `docs/` steht nicht in `paket.json` und `sw.js`. Die Dateien sind über die Website öffentlich erreichbar (die Seite trägt `noindex`); Nutzungsbedingungen der Vorschauen wurden nicht geprüft.
+
+## Harfe in Nahansicht, Stimmschlüssel und Stimmgabel für „Harfe stimmen“ (19.12.2026)
+Für die Stimm-Aufgabe (Probe `werkstatt/harfe/`, dort bisher ein einfacher SVG-Rahmen). Alles **KI-erzeugt**: Artlist, Modell „Nano Banana 2“, Konto des Auftraggebers. Der Code zeichnet die vier Saiten und den Schlüssel selbst; das Bild gibt Hals, Wirbel und Auflage. Kein Text im Bild.
+
+| Datei | Erzeugung, Vorgabe | Kosten | Maß, Befund |
+|---|---|---|---|
+| `img/szenen/harfe-nah.jpg` | Artlist `01a28f01-89d7-7642-b1f0-72c12a58cce0` (2K, 16:9), Bild-zu-Bild mit drei Vorlagen: Werkstatt `img/szenen/instrumentenbauer.jpg` und Celesta-Nahbild `img/celesta/offen-defekt.jpg` als Stil, erster Entwurf (`01a28efe-c6a8-7277-be1e-dfcb1351950c`) nur für die Anordnung. Vorgabe: fein gearbeiteter Ausschnitt der Harfe von vorn, geschnitzter vergoldeter Hals mit vier großen Messingwirbeln, Säule links angeschnitten, unten Kante mit vier Messingösen, Mitte ruhig dunkel und ohne Saiten. Rohbild `docs/medien-quellen/medienpaket/harfe-nah-roh.jpg` (2752×1536) | 130 | 1280×714, JPEG Qualität 88 (234 KB). Keine Saiten gemalt (kein Nachbearbeiten nötig), keine Schrift, keine Figuren. Lage der Punkte: siehe unten |
+| `img/gegenstaende/stimmschluessel.webp`, `img/gegenstaende/stimmgabel.webp` | Artlist `01a28f00-2402-77ee-9f3d-aa459bb85e1d` (1K, 3:2), Bild-zu-Bild mit Werkstatt und Schlüssel `img/gegenstaende/schluessel.webp` auf Magenta als Vorlagen; beide auf reinem Magenta (#FF00FF), Rohbild `medienpaket/stimmgeraete-mag.png`. Freigestellt und getrennt mit `docs/medien-quellen/stimmgeraete.py` (Verfahren wie `gegenstaende-blatt.py`) | 90 | Schlüssel 480×267, Gabel 82×360, WebP Qualität 88 (15 KB und 8 KB). Schlüssel waagerecht, Vierkant-Aufnahme links, Holzgriff als T rechts. Drehpunkt (Mitte des Vierkantlochs): 39,2/136,7 Pixel (8,2 % / 51,2 %) |
+
+**Verworfen:** ein erster Entwurf des Harfenbilds (`01a28efe-c6a8-7277-be1e-dfcb1351950c`, 130 Credits, 3:2): richtige Anordnung (vier Wirbel, vier Ösen, ruhige Mitte), aber flächig und einfach gemalt wie ein Rahmen, mit schwarzen Balken oben und unten; er blieb als Anordnungsvorlage für den zweiten Anlauf. **Kosten zusammen: 350 Credits** (Obergrenze 450).
+
+**Lage der Punkte im Bild** (1280×714; Mittelpunkte; Prozent von Breite und Höhe). Wirbelkopf = runde Scheibe am Hals, Wirbelknopf = ovaler Knopf unten, Saitenanfang = Unterkante des Knopfs, Ose = Mitte der Messingöse in der unteren Kante.
+| Saite | Wirbelkopf | Wirbelknopf | Saitenanfang | Ose (Saitenende) |
+|---|---|---|---|---|
+| 1 | 375/160 (29,3 % / 22,4 %) | 372/347 (29,1 % / 48,6 %) | 372/392 (29,1 % / 54,9 %) | 375/638 (29,3 % / 89,4 %) |
+| 2 | 576/118 (45,0 % / 16,5 %) | 572/312 (44,7 % / 43,7 %) | 572/355 (44,7 % / 49,7 %) | 575/638 (44,9 % / 89,4 %) |
+| 3 | 783/115 (61,2 % / 16,1 %) | 786/312 (61,4 % / 43,7 %) | 786/355 (61,4 % / 49,7 %) | 785/638 (61,3 % / 89,4 %) |
+| 4 | 989/152 (77,3 % / 21,3 %) | 990/335 (77,3 % / 46,9 %) | 990/380 (77,3 % / 53,2 %) | 993/638 (77,6 % / 89,4 %) |
+
+Die Wirbel hängen mit der Rundung des Halses auf verschiedenen Höhen (Knopf 2 und 3 etwa 35 Pixel höher als 1 und 4); die Saiten sind dadurch verschieden lang und leicht schräg (um 3 Pixel). Freier Bereich für Saiten: x etwa 330 bis 1040, y etwa 400 bis 625 (alles ruhiger dunkler Grund, links hinten verschwommen ein Lampenschein bei x 300 bis 380, rechts bei x 1100 bis 1150, beide blass). Rechts von x 1050 steigt der Hals zum Rand hin an (oben rechts), darunter ist nur dunkle Wand (Platz für Skala). Oben (y unter 40) und unten (y über 640) liegt Schnitzwerk, kein Text.

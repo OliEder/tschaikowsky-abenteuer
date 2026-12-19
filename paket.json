@@ -1,5 +1,5 @@
 {
- "version": "87f73f3bcf65",
+ "version": "1170e997b5f7",
  "grund": [
   "index.html",
   "welt.css",
@@ -616,6 +616,8 @@
   "img/gegenstaende/requisiten.webp",
   "img/gegenstaende/schluessel.webp",
   "img/gegenstaende/stadtplan.webp",
+  "img/gegenstaende/stimmgabel.webp",
+  "img/gegenstaende/stimmschluessel.webp",
   "img/harfe.svg",
   "img/held.svg",
   "img/icon/icon-180.png",
@@ -689,6 +691,7 @@
   "img/szenen/buero.jpg",
   "img/szenen/drehorgel-nah.jpg",
   "img/szenen/foyer.jpg",
+  "img/szenen/harfe-nah.jpg",
   "img/szenen/instrumentenbauer.jpg",
   "img/szenen/kaffeehaus.jpg",
   "img/szenen/kulissenlager-koenig.jpg",
@@ -725,7 +728,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 49779403,
+  "grund": 50036468,
   "musik": 0
  }
 }
