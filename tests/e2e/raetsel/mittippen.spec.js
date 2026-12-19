@@ -31,7 +31,7 @@ async function ausNotizbuch(page, ins, mel, orchester = false) {
 /* Melodieinstrumente spielen zuerst selbst (ohne Aufnahme, im Kreis); für eine Runde, die zu Ende geht, gilt „Mit Orchester“ (ausdrückliche Wahl in den Einstellungen) */
 async function mitOrchester(page) {
   await fenster(page).locator('[data-a="einst"]').click();
-  await blatt(page).locator('[data-a="m:mitspielen"]').click();
+  await blatt(page).locator('[data-a="b:leise"]').click();
   await blatt(page).locator('[data-a="fertig"]').click();
 }
 const los = page => blatt(page).locator('[data-a="los"]');
@@ -175,7 +175,7 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     await fenster(page).locator('[data-a="einst"]').click();
     await expect(blatt(page).locator('.nsueber')).toHaveText('Einstellungen');
     await blatt(page).locator('[data-a="t:schnecke"]').click();
-    await blatt(page).locator('[data-a="m:selbst"]').click();
+    await blatt(page).locator('[data-a="b:aus"]').click();
     await blatt(page).locator('[data-a="balken"]').click();
     await blatt(page).locator('[data-a="mitz"]').click();
     await expect(blatt(page).locator('[data-a="t:schnecke"]')).toHaveAttribute('aria-pressed', 'true');
@@ -511,8 +511,12 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
    ein Puffer über 4 Sekunden, der startet, oder ein Audio-Element, das spielt. */
 const SPION = () => {
   window.__lang = []; window.__medien = [];
-  const st = AudioBufferSourceNode.prototype.start;
-  AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer && this.buffer.duration > 4) window.__lang.push(Math.round(this.buffer.duration)); return st.apply(this, a); };
+  const st = AudioBufferSourceNode.prototype.start, verb = new WeakMap(), con = AudioNode.prototype.connect;
+  window.__quellen = [];   // jede gestartete Tonquelle mit ihrer Verstärkung (dem Wert des Verstärkers, an dem sie hängt)
+  AudioNode.prototype.connect = function (n, ...r) { if (this instanceof AudioBufferSourceNode && n instanceof GainNode) verb.set(this, n); return con.call(this, n, ...r); };
+  AudioBufferSourceNode.prototype.start = function (...a) {
+    if (this.buffer) window.__quellen.push({ dauer: Math.round(this.buffer.duration * 10) / 10, gain: verb.get(this) ? verb.get(this).gain.value : null });
+    if (this.buffer && this.buffer.duration > 4) window.__lang.push(Math.round(this.buffer.duration)); return st.apply(this, a); };
   const pl = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function (...a) { window.__medien.push(this.currentSrc || this.src); return pl.apply(this, a); };
 };
@@ -541,8 +545,8 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
     /* Einstellungen zeigen dieselbe Wahl; im Marsch-Tempo gibt es Läufe, und Pip sagt in einem Satz, was ein Bogen heißt */
     await einst(page).click();
     await expect(blatt(page).locator('[data-a="f:profi"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(blatt(page).locator('[data-a="m:selbst"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(blatt(page).locator('[data-a="m:mitspielen"]')).toHaveText('Mit Orchester');
+    await expect(blatt(page).locator('[data-a="b:aus"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(blatt(page).locator('.nszeile [data-a^="b:"]')).toHaveText(['Aus', 'Leise', 'Mittel']);   // kein „laut“
     await waehle(page, 't:marsch'); await waehle(page, 'fertig');
     await expect(blatt(page).locator('.nslauf .nsblase')).toHaveText(await page.evaluate(() => Takt.PIP_LAUF));
     await waehle(page, 'f:einfach');
@@ -556,7 +560,8 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
     await klickSchutzVorbei(page);
     await fenster(page).locator('[data-a="zu"]').click();
     await expect(fenster(page)).toHaveCount(0);
-    await oeffne(page, 'zuckerfee', 'floete');   // dieser Eintrag des Katalogs hat keine Profi-Fassung: keine Wahl, alles wie bisher
+    await page.evaluate(() => { delete KATALOG.melodien.zuckerfee.profi; });   // eine Melodie ohne Profi-Fassung (Form des Katalogs bis K42): keine Wahl, alles wie bisher
+    await oeffne(page, 'zuckerfee', 'floete');
     await expect(blatt(page).locator('.nsfassung')).toHaveCount(0);
     await einst(page).click();
     await expect(blatt(page).locator('.nsfassung')).toHaveCount(0);
@@ -576,18 +581,65 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
     await fenster(page).locator('.ns-stopp').click();
     await einst(page).click();
     await expect(blatt(page).locator('[data-hinweis="orchester"]')).toHaveText('Nur deine Töne und der Klick.');
-    await waehle(page, 'm:mitspielen');
-    await expect(blatt(page).locator('[data-hinweis="orchester"]')).toHaveText('Das Orchester spielt das Original dazu.');
+    await waehle(page, 'b:leise');
+    await expect(blatt(page).locator('[data-hinweis="orchester"]')).toHaveText('Das Orchester spielt das Original leise im Hintergrund dazu.');
     await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
     await page.waitForTimeout(1500);
-    expect(await page.evaluate(() => ({ stufe: window.__takt.stufe, laut: window.__takt.einstellungen.orchLaut }))).toEqual({ stufe: 'mitspielen', laut: expect.any(Number) });
-    expect(await page.evaluate(() => window.__takt.einstellungen.orchLaut)).toBeLessThan(.6);
+    expect(await page.evaluate(() => ({ stufe: window.__takt.stufe, b: window.__takt.einstellungen.begleitung }))).toEqual({ stufe: 'mitspielen', b: 'leise' });
     expect(await lange(page) + await nurMelodie(page)).toBe(1);   // genau eine lange Quelle: der Puffer der Aufnahme
     await fenster(page).locator('.ns-stopp').click();
-    /* Profi: das Orchester spielt, was man sieht: volle Lautstärke */
-    await einst(page).click(); await waehle(page, 'f:profi'); await expect(blatt(page).locator('[data-hinweis="orchester"]')).toHaveText('Das Orchester spielt mit.');
-    await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
-    expect(await page.evaluate(() => window.__takt.einstellungen.orchLaut)).toBe(1);
+    /* Profi: derselbe Satz ohne „das Original“ */
+    await einst(page).click(); await waehle(page, 'f:profi'); await expect(blatt(page).locator('[data-hinweis="orchester"]')).toHaveText('Das Orchester spielt leise im Hintergrund mit.');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Begleitung: aus, leise, mittel (kein „laut“), gemerkt; mit Begleitung ist die Verstärkung der Aufnahme um mindestens 10 dB kleiner als die der eigenen Töne, nach dem Pegel der Aufnahme (Tabelle PEGEL); beim Schlagwerk gilt dasselbe; der Klick liegt dazwischen', async ({ page }) => {
+    test.setTimeout(120000);
+    const fehler = ohneFehler(page);
+    await page.addInitScript(SPION);
+    await imSpiel(page);
+    await oeffne(page, 'marsch', 'floete');
+    await einst(page).click();
+    await expect(blatt(page).locator('.nszeile [data-a^="b:"]')).toHaveText(['Aus', 'Leise', 'Mittel']);
+    await expect(blatt(page).locator('[data-a="b:aus"]')).toHaveAttribute('aria-pressed', 'true');
+    const ergebnisse = {};
+    await waehle(page, 't:marsch');   // im vollen Tempo läuft die Aufnahme als Puffer (Verstärker lesbar); langsamer über ein Audio-Element mit volume
+    for (const stufe of ['leise', 'mittel']) {
+      await waehle(page, 'b:' + stufe);
+      await expect(blatt(page).locator('[data-a="b:' + stufe + '"]')).toHaveAttribute('aria-pressed', 'true');
+      expect((await speicher(page)).begleitungsstufe).toBe(stufe);
+      await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
+      const vorher = await page.evaluate(() => window.__quellen.length);
+      await page.keyboard.down('Space'); await page.waitForTimeout(150); await page.keyboard.up('Space');
+      await page.waitForTimeout(1200);
+      const alle = await page.evaluate(() => window.__quellen.slice()), q = alle.slice(vorher);   // q: was seit dem Druck startete
+      const aufn = [alle.filter(x => x.dauer > 4).at(-1)].filter(Boolean), eigen = q.filter(x => x.dauer < 4 && Math.abs(x.gain - 0.9) < 1e-6);
+      expect(aufn.length, stufe + ': eine Aufnahme').toBe(1); expect(eigen.length, stufe + ': eigene Töne mit der Verstärkung 0,9').toBeGreaterThan(0);
+      const soll = await page.evaluate(([d, s]) => Takt.begleitGain(d, 'floete', s), [await page.evaluate(() => window.__takt.einstellungen.stueck.datei), stufe]);
+      expect(aufn[0].gain).toBeCloseTo(soll, 5);   // Float32 im Verstärker
+      expect(aufn[0].gain / eigen[0].gain, stufe).toBeLessThan(Math.pow(10, -10 / 20));   // mindestens 10 dB kleiner
+      ergebnisse[stufe] = aufn[0].gain;
+      /* der Klick (Zählschlag) liegt zwischen den eigenen Tönen und der Begleitung */
+      const klicks = alle.filter(x => x.dauer < 4 && x.gain !== null && Math.abs(x.gain - 0.9) > 1e-6 && x.gain > aufn[0].gain);
+      expect(klicks.length, stufe + ': Klicks lauter als die Begleitung').toBeGreaterThan(0);
+      await fenster(page).locator('.ns-stopp').click(); await einst(page).click();
+    }
+    expect(ergebnisse.mittel).toBeGreaterThan(ergebnisse.leise * 1.3);
+    await waehle(page, 'b:aus'); await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
+    await page.waitForTimeout(800);
+    expect(await lange(page) + await nurMelodie(page), 'aus: keine Aufnahme').toBe(2);   // die beiden Runden davor; in dieser keine neue
+    expect(await page.evaluate(() => window.__takt.stufe)).toBe('selbst');
+    await fenster(page).locator('.ns-stopp').click();
+    /* Schlagwerk: Voreinstellung leise Begleitung, ebenfalls um mindestens 10 dB unter den eigenen Schlägen */
+    await fenster(page).locator('[data-a="zu"]').first().click(); await expect(fenster(page)).toHaveCount(0);
+    const n0 = await page.evaluate(() => window.__quellen.length);
+    await oeffne(page, 'marsch', 'triangel');
+    await einst(page).click(); await waehle(page, 't:marsch'); await waehle(page, 'fertig');
+    await los(page).click(); await warteAufLauf(page);
+    await page.keyboard.down('Space'); await page.waitForTimeout(100); await page.keyboard.up('Space'); await page.waitForTimeout(1200);
+    const t = (await page.evaluate(() => window.__quellen.slice())).slice(n0), a2 = t.filter(x => x.dauer > 4), e2 = t.filter(x => x.dauer < 4 && Math.abs(x.gain - 0.9) < 1e-6);
+    expect(a2.length).toBe(1); expect(e2.length).toBeGreaterThan(0);
+    expect(a2[0].gain / e2[0].gain).toBeLessThan(Math.pow(10, -10 / 20));
     expect(fehler).toEqual([]);
   });
 
@@ -614,7 +666,7 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
     await page.evaluate(([id]) => selbstSpielenAnbieten(id, () => {}), [o.id]);
     await page.locator('.ov2.spielwahl [data-mel="marsch"]').click();
     await fenster(page).waitFor();
-    await einst(page).click(); await waehle(page, 'm:mitspielen'); await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
+    await einst(page).click(); await waehle(page, 'b:leise'); await waehle(page, 'fertig'); await los(page).click(); await warteAufLauf(page);
     await page.waitForTimeout(1200);
     expect(await lange(page) + await nurMelodie(page)).toBe(1);   // im Schneckentempo spielt die Aufnahme über ein Audio-Element, im vollen Tempo über einen Puffer: genau eine
     expect(fehler).toEqual([]);
@@ -631,7 +683,7 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
       await imSpiel(page);
       await oeffne(page, mel, ins);
       await waehle(page, 'f:profi');
-      await einst(page).click(); await waehle(page, 't:' + tempo); await waehle(page, 'm:mitspielen'); await waehle(page, 'fertig');
+      await einst(page).click(); await waehle(page, 't:' + tempo); await waehle(page, 'b:leise'); await waehle(page, 'fertig');
       await los(page).click(); await warteAufLauf(page);
       const T = await page.evaluate(() => { const R = window.__takt.runde.R, n = R.noten; return { achtelWerte: [...new Set(n.map(x => Math.round(x.achtel * 1e6) / 1e6))], triolen: n.filter(x => Math.abs(x.achtel - 2 / 3) < 1e-6).length, laeufe: R.laeufe.length, pausen: R.pausen.length, koepfe: n.length, druck: n.filter(x => !x.nur).length, toene: n.filter(x => x.nur !== 'bindung').length, fassung: window.__takt.einstellungen.fassung, ende: R.ende, takt0: R.takt0, takt1: R.takt1 }; });
       expect(T.fassung).toBe('profi');

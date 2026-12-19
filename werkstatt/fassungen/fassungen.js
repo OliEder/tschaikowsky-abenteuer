@@ -43,14 +43,14 @@ const Klang=(()=>{
     if(aktuell)aktuell.stop();   // ein zweiter Start während des Ladens
     const T0=c.currentTime+.35,quellen=[],lauf={stop:null,T0,ende:null};
     const starte=(b,wann,offset,gain,stopp,art)=>{
-      const q=c.createBufferSource(),g=c.createGain();q.buffer=b;g.gain.value=gain;q.connect(g);g.connect(c.destination);
+      const q=c.createBufferSource(),g=c.createGain();q.buffer=b;g.gain.value=gain;q.connect(g);g.connect(Notenspiel.ausgang(c));   // über den Begrenzer des Kerns
       q.start(wann,Math.max(0,offset||0));if(stopp!==undefined){g.gain.setTargetAtTime(0,stopp,.03);try{q.stop(stopp+.2)}catch(e){}}
       quellen.push(q);return q};
     plan.toene.forEach(n=>{
-      starte(buf.get(WEG+'audio/spiel/'+n.sample.datei),T0+n.t,(n.sample.vorlauf_ms||0)/1000,.9,T0+n.t+Math.max(.08,n.d),'ton');
+      starte(buf.get(WEG+'audio/spiel/'+n.sample.datei),T0+n.t,(n.sample.vorlauf_ms||0)/1000,Takt.EIGEN_GAIN,T0+n.t+Math.max(.08,n.d),'ton');
       T.toene.push({datei:n.sample.datei,t:n.t,d:n.d,i:n.i,wann:T0+n.t});window.__toene.push(n.sample.datei)});
     plan.klicks.forEach(k=>{const s=k.stark?klickStark:klickAus;
-      starte(buf.get(WEG+'audio/spiel/'+s.datei),T0+k.t,(s.vorlauf_ms||0)/1000,k.stark?.6:.4,undefined,'klick');T.klicks.push({datei:s.datei,t:k.t,zahl:k.zahl,wann:T0+k.t})});
+      starte(buf.get(WEG+'audio/spiel/'+s.datei),T0+k.t,(s.vorlauf_ms||0)/1000,Takt.klickGain(k.stark,opt.instrument),undefined,'klick');T.klicks.push({datei:s.datei,t:k.t,zahl:k.zahl,wann:T0+k.t})});
     if(plan.orchester){const o=plan.orchester;
       starte(buf.get(o.url),T0,o.offset,o.gain,T0+o.dauer+.2,'lang');T.lang.push({url:o.url,offset:o.offset,dauer:o.dauer,wann:T0})}
     if(plan.gerendert){const g=plan.gerendert;
@@ -86,7 +86,7 @@ function hoerPlan(f,opt){
       const t=(m.t[x.i]-m.von)/rate;let d=(m.ende[x.indizes[x.indizes.length-1]]-m.t[x.i])/rate;if(x.zeichen.includes('s'))d*=.5;
       plan.toene.push({i:x.i,indizes:x.indizes,t,d,midi:F.midiVon(x.ton),ton:x.ton})});
     if(opt.klick)F.zaehlzeitenPlan(f).forEach(z=>plan.klicks.push({t:(z.t-m.von)/rate,stark:z.stark,zahl:z.zahl}))}
-  if(opt.orchester&&f.aufnahme)plan.orchester={url:WEG+'audio/stuecke/'+f.aufnahme,offset:m.von,dauer:m.dauer,gain:opt.nurOrchester?1:.3};
+  if(opt.orchester&&f.aufnahme)plan.orchester={url:WEG+'audio/stuecke/'+f.aufnahme,offset:m.von,dauer:m.dauer,gain:opt.nurOrchester?1:Takt.begleitGain(f.aufnahme,Z.klang,'leise')};   // „Orchester leise dazu“: leise im Hintergrund nach der gemessenen Lautstärke der Aufnahme; allein gehört: voll
   return plan}
 
 /* ---------- Notenbild mit Zählzeiten ---------- */
@@ -272,7 +272,7 @@ async function notenspiel(k,art,t,wie){
     document.body.style.overflow='hidden';
     letzterStart={k,art,t,wie};
     kern.starten({stufe:wie==='allein'?'selbst':'mitspielen',schwer:1,tempo:rate,instrument:inst,stueck:{id:k.def.id,datei:f.aufnahme,katalog:kat,kreuze},balken:true,klick:Z.klick,halten:false,mitzaehlen:false,uebung:false,
-      orchLaut:Takt.orchesterLaut(inst,art==='original'?'profi':'einfach',false),
+      begleitung:'leise',
       o:{fenster:.3,schwelle:100,schritt:.1,takte:nBars}},false);
     t.status.textContent='';
     $('spiel-zu').focus()}

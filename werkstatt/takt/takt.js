@@ -3,14 +3,14 @@
    steckt im Kern ansicht/notenspiel/kern.js, die reinen Rechenfunktionen in ansicht/notenspiel/rein.js; das Spiel im Spiel benutzt dieselben beiden Dateien.
    Alle Zeiten der Noten sind Spielzeit in Sekunden (siehe rein.js). Es wird kein HTML aus Daten gebaut: Knoten entstehen mit createElement. */
 (function(){
-const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,KURBEL_STUFEN,KURBEL_RICHTUNG,FASSUNGEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage,melodisch,orchesterLaut,PIP_LAUF}=Takt;
+const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,KURBEL_STUFEN,KURBEL_RICHTUNG,FASSUNGEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage,melodisch,PIP_LAUF,BEGLEIT_FOLGE,BEGLEIT_NAME,begleitungsStufe}=Takt;
 const $=id=>document.getElementById(id);
 const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(const[a,v]of Object.entries(attr||{}))a==='text'?k.textContent=v:k.setAttribute(a,v);k.append(...kinder);return k};
 const OHNE=/[?&]ohne=1/.test(location.search);   // ?ohne=1: ohne Kennenlernen und Einstimmen (für die Tests des Spiels der Runde)
 const PARAM=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams()}})();
 /* Kurbeln im Takt (Drehorgel): die Voreinstellungen sind die Wünsche des Auftraggebers (Reihenfolge oben, links, unten, rechts; die Musik folgt dem Kurbeln) */
 const kurbelVor={art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',leiern:.5,toleranz:.25,trepak:'halb',melodie:'marsch'};
-const einst={uebung:!OHNE,schwer:1,stufe:PARAM.get('spielart')==='selbst'?'selbst':'mitspielen',tempo:'schnecke',instrument:INSTRUMENTE[PARAM.get('instrument')]?PARAM.get('instrument'):'floete',stueck:STUECKE[PARAM.get('stueck')]&&!STUECKE[PARAM.get('stueck')].kurbel?PARAM.get('stueck'):'marsch-klavier',fassung:['profi','einfach'].includes(PARAM.get('fassung'))?PARAM.get('fassung'):null,   // null: einfach
+const einst={begleitung:'leise',uebung:!OHNE,schwer:1,stufe:PARAM.get('spielart')==='selbst'?'selbst':'mitspielen',tempo:'schnecke',instrument:INSTRUMENTE[PARAM.get('instrument')]?PARAM.get('instrument'):'floete',stueck:STUECKE[PARAM.get('stueck')]&&!STUECKE[PARAM.get('stueck')].kurbel?PARAM.get('stueck'):'marsch-klavier',fassung:['profi','einfach'].includes(PARAM.get('fassung'))?PARAM.get('fassung'):null,   // null: einfach
   balken:true,klick:true,halten:false,mitzaehlen:true,kurbelAn:PARAM.get('kurbel')!=='0',kurbel:Object.assign({},kurbelVor)};
 const imKurbeln=()=>einst.instrument==='drehorgel'&&einst.kurbelAn;
 let kern=null;
@@ -31,7 +31,7 @@ function starten(probe){
   const st=imKurbeln()?STUECKE[einst.kurbel.melodie+'-drehorgel']:STUECKE[einst.stueck];
   $('menue').hidden=true;$('ergebnis').hidden=true;
   const w=imKurbeln()?{katalog:KATALOG.melodien[st.katalog],kreuze:st.kreuze}:stueckWahl(st),fas=imKurbeln()?'einfach':(einst.fassung||'einfach');
-  kern.starten(Object.assign({},einst,{stueck:{id:st.katalog,datei:st.datei,katalog:w.katalog,kreuze:w.kreuze},o:einstellungen(),fassung:fas,orchLaut:orchesterLaut(einst.instrument,fas==='profi'?'profi':'einfach',false)},imKurbeln()?{kurbel:Object.assign({},einst.kurbel,{stufe:einst.schwer})}:{}),probe)}
+  kern.starten(Object.assign({},einst,{stueck:{id:st.katalog,datei:st.datei,katalog:w.katalog,kreuze:w.kreuze},o:einstellungen(),fassung:fas,begleitung:einst.stufe==='mitspielen'?einst.begleitung:'aus'},imKurbeln()?{kurbel:Object.assign({},einst.kurbel,{stufe:einst.schwer})}:{}),probe)}
 
 function speicherLesen(){return kern.speicherLesen()}
 function speicherSchreiben(j){kern.speicherSchreiben(j)}
@@ -137,7 +137,8 @@ function auswahl(ziel,eintraege,feld,beschr){
   for(const[k,v]of eintraege){
     const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst[feld]===k)},v);
     b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument'){$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe;kern.knoepfeBauen(k);stufenAuswahl();kurbelZeigen();empfehlungAnwenden()}
-      if(feld==='tempo'){kern.tempoMerken(einst.instrument,k);empfehlungAnwenden()}});
+      if(feld==='tempo'){kern.tempoMerken(einst.instrument,k);empfehlungAnwenden()}
+      if(feld==='stufe')begleitungZeigen()});
     box.append(b)}}
 /* Die Wahl der Fassung (Einfach, Profi); Voreinstellung: einfach, ?fassung=profi in der Adresse */
 function fassungWahlZeile(){
@@ -152,9 +153,19 @@ function fassungWahlZeile(){
     b.addEventListener('click',()=>{einst.fassung=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));text();empfehlungAnwenden()});
     box.append(b)}
   text()}
+/* Begleitung (leise, mittel; die Aufnahme liegt 14 oder 10 dB unter den eigenen Tönen, nie lauter): nur wenn mitgespielt wird; die Stärke wird gemerkt (begleitungsstufe) */
+function begleitungZeigen(){
+  const zeile=$('zeile-begleitung'),box=$('w-begleitung');
+  zeile.hidden=einst.stufe!=='mitspielen'||imKurbeln();
+  if(box.children.length)return;
+  einst.begleitung=begleitungsStufe(speicherLesen());
+  for(const k of BEGLEIT_FOLGE.filter(x=>x!=='aus')){
+    const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.begleitung===k),'data-begleitung':k},BEGLEIT_NAME[k]);
+    b.addEventListener('click',()=>{einst.begleitung=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));const j=speicherLesen();j.begleitungsstufe=k;speicherSchreiben(j)});
+    box.append(b)}}
 function aufbauen(){
   kern.knoepfeBauen(einst.instrument);
-  auswahl('w-stufe',[['mitspielen','Mitspielen (Orchester)'],['selbst','Selbst spielen']],'stufe');
+  auswahl('w-stufe',[['mitspielen','Mitspielen (Orchester)'],['selbst','Selbst spielen']],'stufe');begleitungZeigen();
   auswahl('w-tempo',Object.entries(TEMPI).map(([k,v])=>[k,`${v.name} ${Math.round(v.rate*100)} %`]),'tempo');
   einst.balken=speicherLesen().balken!==false;
   {const box=$('w-balken'),b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.balken)},'Längenbalken');

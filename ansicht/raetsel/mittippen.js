@@ -46,8 +46,9 @@ function nsEinstellung({mel,m,ins,datei,e,gemerkt,tempo,fassung,ohneAufnahme,zei
   const eigen=fas==='einfach'?nsEinfachDatei(m,zeiten,kat.takte):null;   // Aufnahme der einfachen Fassung: Geschriebenes, Gespieltes und Gehörtes sind dasselbe
   if(eigen){datei=eigen;e=zeiten[eigen]}
   const mit=nsMitspielen(mel,e,kat);
-  return{instrument:ins,schwer:Takt.hatTonhoehen(ins)?Takt.stufeWahl((g.schwerWahl||{})[ins]):1,stufe:mit&&!ohneAufnahme&&(!Takt.melodisch(ins)||eigen)?'mitspielen':'selbst',mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,klick:g.klick!==false,halten:false,mitzaehlen:g.mitzaehlen!==false,
-    fassung:fas,profiMoeglich:Takt.hatProfi(m),eigeneAufnahme:!!eigen,orchLaut:Takt.orchesterLaut(ins,fas,!!eigen),
+  const stufe=mit&&!ohneAufnahme&&(!Takt.melodisch(ins)||eigen)?'mitspielen':'selbst';
+  return{instrument:ins,schwer:Takt.hatTonhoehen(ins)?Takt.stufeWahl((g.schwerWahl||{})[ins]):1,stufe,mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,klick:g.klick!==false,halten:false,mitzaehlen:g.mitzaehlen!==false,
+    fassung:fas,profiMoeglich:Takt.hatProfi(m),eigeneAufnahme:!!eigen,begleitung:stufe==='mitspielen'?Takt.begleitungsStufe(g):'aus',
     stueck:{id:mel,datei,katalog:kat,kreuze:nsKreuze(mel,kat)},o:{fenster:.3,schwelle:100,schritt:.1,takte:99}}}
 /* Text der Bedienung vor der ersten Runde, kurz und für Kinder (Kandidaten für die Vertonung: Wunsch an kern in docs/arbeit/ansicht.md; das Tamburin erklärt Pip erst nach dem ersten Spielen) */
 function nsErklaerung(ins,stufe){
@@ -101,7 +102,7 @@ ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antipp
   /* Wahl der Fassung (nur, wenn die Melodie eine Profi-Fassung hat): Einfach oder Profi, je Stück gemerkt; die einfache gilt zuerst. Ein kurzer Satz sagt, was die gewählte ist. */
   const fassungsZeile=()=>!einst.profiMoeglich?'':`<div class="nszeile nsfassung"><span>Fassung</span><div role="group" aria-label="Fassung">${Takt.FASSUNG_FOLGE.map(f=>chip('f:'+f,esc(Takt.FASSUNGEN[f].name),f===einst.fassung)).join('')}</div></div>
 <p class="nshinweis" data-hinweis="fassung">${esc(einst.fassung==='profi'?'Profi: '+Takt.FASSUNGEN.profi.hilfe+'.':'Einfach: '+Takt.FASSUNGEN.einfach.hilfe+'.')}</p>`;
-  const orchesterText=()=>einst.fassung==='profi'||!Takt.melodisch(ins)||einst.eigeneAufnahme?'Das Orchester spielt mit.':'Das Orchester spielt das Original dazu.';
+  const orchesterText=()=>einst.begleitung==='aus'?'Nur deine Töne und der Klick.':einst.fassung==='profi'||!Takt.melodisch(ins)||einst.eigeneAufnahme?'Das Orchester spielt leise im Hintergrund mit.':'Das Orchester spielt das Original leise im Hintergrund dazu.';
   /* Anfang: beim ersten Mal die Erklärung (Pip), danach nur „Los“ */
   let ansicht='start';
   const zeigeStart=()=>{
@@ -135,8 +136,8 @@ ${stufe?`<p class="nstext nsstufe">${esc(stufe.frage)}</p><div class="row2">${kn
     const s=speicher(),t=einst.tempo;
     zeigeBlatt(`<h2 class="nsueber">Einstellungen</h2>
 <div class="nszeile"><span>Tempo</span><div role="group" aria-label="Tempo">${Takt.TEMPO_FOLGE.map(k=>chip('t:'+k,`${esc(Takt.TEMPI[k].name)} ${Math.round(Takt.TEMPI[k].rate*100)} %`,k===t)).join('')}</div></div>
-${fassungsZeile()}${einst.mitspielenMoeglich?`<div class="nszeile"><span>Spielen</span><div role="group" aria-label="Spielart">${chip('m:selbst','Selbst spielen',einst.stufe==='selbst')}${chip('m:mitspielen','Mit Orchester',einst.stufe==='mitspielen')}</div></div>
-<p class="nshinweis" data-hinweis="orchester">${esc(einst.stufe==='mitspielen'?orchesterText():'Nur deine Töne und der Klick.')}</p>`:''}
+${fassungsZeile()}${einst.mitspielenMoeglich?`<div class="nszeile"><span>Begleitung</span><div role="group" aria-label="Begleitung">${Takt.BEGLEIT_FOLGE.map(b=>chip('b:'+b,esc(Takt.BEGLEIT_NAME[b]),einst.begleitung===b)).join('')}</div></div>
+<p class="nshinweis" data-hinweis="orchester">${esc(orchesterText())}</p>`:''}
 ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="group" aria-label="Stufe">${Takt.STUFEN.map(x=>chip('s:'+x.nr,esc(x.nr+' '+x.name),x.nr===einst.schwer)).join('')}</div></div>`:''}
 <div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${chip('mitz','Mitzählen',einst.mitzaehlen)}</div></div>
 <div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]');blatt.scrollTop=0};   // oben beginnen: Tempo und Fassung zuerst sehen
@@ -144,11 +145,11 @@ ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="grou
   const fassungSetzen=f=>{
     einst.fassung=Takt.hatProfi(m)&&f==='profi'?'profi':'einfach';
     const kat=Takt.katalogFassung(m,einst.fassung),zt=kern.zeiten();
-    einst.stueck.katalog=kat;einst.stueck.kreuze=nsKreuze(o.mel,kat);einst.orchLaut=Takt.orchesterLaut(ins,einst.fassung,false);
+    einst.stueck.katalog=kat;einst.stueck.kreuze=nsKreuze(o.mel,kat);
     const eigen=einst.fassung==='einfach'?nsEinfachDatei(m,zt,kat.takte):null;
-    einst.eigeneAufnahme=!!eigen;einst.orchLaut=Takt.orchesterLaut(ins,einst.fassung,!!eigen);
+    einst.eigeneAufnahme=!!eigen;
     const datei=eigen||nsDatei(m,zt,o.datei,kat.takte)||einst.stueck.datei,e=zt[datei];
-    einst.stueck.datei=datei;einst.mitspielenMoeglich=nsMitspielen(o.mel,e,kat);if(!einst.mitspielenMoeglich)einst.stufe='selbst';
+    einst.stueck.datei=datei;einst.mitspielenMoeglich=nsMitspielen(o.mel,e,kat);if(!einst.mitspielenMoeglich){einst.stufe='selbst';einst.begleitung='aus'}else if(einst.stufe==='mitspielen'&&einst.begleitung==='aus')einst.begleitung=Takt.begleitungsStufe(speicher());
     const r=kern.tempoFuer(ins,einst.stueck);if(r)einst.tempo=r.tempo;
     kern.fassungSpeichern(o.mel,einst.fassung)};
   blatt.addEventListener('click',e=>{
@@ -160,7 +161,10 @@ ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="grou
     if(a.startsWith('t:')){einst.tempo=a.slice(2);kern.tempoMerken(ins,einst.tempo);return einstellungen()}
     if(a==='stufe'){einst.schwer=+b.dataset.nr;kern.stufeMerken(ins,einst.schwer);return zeigeStart()}
     if(a.startsWith('s:')){einst.schwer=+a.slice(2);kern.stufeMerken(ins,einst.schwer);return einstellungen()}
-    if(a.startsWith('m:')){einst.stufe=a.slice(2);return einstellungen()}
+    if(a.startsWith('b:')){   // Begleitung: aus (allein spielen), leise oder mittel (die Aufnahme läuft leise mit; die Stärke wird gemerkt); „laut“ gibt es nicht
+      const w=a.slice(2);einst.begleitung=Takt.BEGLEITUNG[w]!==undefined?w:'aus';einst.stufe=einst.begleitung==='aus'?'selbst':'mitspielen';
+      if(einst.begleitung!=='aus'){const s=speicher();s.begleitungsstufe=einst.begleitung;kern.speicherSchreiben(s)}
+      return einstellungen()}
     if(a.startsWith('f:')){fassungSetzen(a.slice(2));return ansicht==='start'?zeigeStart():einstellungen()}
     if(a==='balken'||a==='mitz'){const s=speicher(),feld=a==='balken'?'balken':'mitzaehlen';einst[feld]=!einst[feld];s[feld]=einst[feld];kern.speicherSchreiben(s);return einstellungen()}});
   f.ov.querySelector('[data-a="einst"]').onclick=()=>{if(!kern||!einst)return;if(kern.laeuft())kern.abbrechen();einstellungen()};

@@ -218,11 +218,11 @@ test('nsEinstellung: Voreinstellung einfach und Selbst spielen (keine Aufnahme);
   const ein=(ins,x)=>A.nsEinstellung(Object.assign({mel:'marsch',m:FAS,ins,datei:d,e},x));
   for(const ins of['floete','klavier','celesta','kontrabass','harfe','glockenspiel']){
     const a=ein(ins);assert.equal(a.stufe,'selbst',ins+': keine Aufnahme ohne Wahl');assert.equal(a.mitspielenMoeglich,true,ins+': mit Orchester ist möglich');assert.equal(a.fassung,'einfach');assert.equal(a.profiMoeglich,true);
-    assert.equal(a.stueck.katalog,FAS,'einfach: die Melodie selbst');assert.equal(a.orchLaut,T2.ORCHESTER_LEISE,ins+': das Original läuft leiser unterlegt');assert.ok(a.orchLaut<1)}
-  for(const ins of['triangel','tamburin','kleinetrommel','becken','drehorgel']){const a=ein(ins);assert.equal(a.stufe,'mitspielen',ins+': das Schlagwerk zeigt nur den Takt');assert.equal(a.orchLaut,1)}
+    assert.equal(a.stueck.katalog,FAS,'einfach: die Melodie selbst');assert.equal(a.begleitung,'aus',ins+': ohne Begleitung')}
+  for(const ins of['triangel','tamburin','kleinetrommel','becken','drehorgel']){const a=ein(ins);assert.equal(a.stufe,'mitspielen',ins+': das Schlagwerk zeigt nur den Takt');assert.equal(a.begleitung,'leise',ins+': die Begleitung ist leise')}
   assert.equal(ein('floete',{ohneAufnahme:true}).stufe,'selbst');assert.equal(ein('triangel',{ohneAufnahme:true}).stufe,'selbst','am Klavier und bei den Schlaginstrumenten, wenn gefordert: ohne Aufnahme');
   /* Profi: gemerkt oder verlangt, nur mit Profi-Fassung; das Orchester spielt dort das, was man sieht: volle Lautstärke */
-  const p=ein('floete',{gemerkt:{fassungWahl:{marsch:'profi'}}});assert.equal(p.fassung,'profi');assert.equal(p.stueck.katalog.noten,FAS.profi.noten);assert.equal(p.orchLaut,1);assert.equal(p.stufe,'selbst');
+  const p=ein('floete',{gemerkt:{fassungWahl:{marsch:'profi'}}});assert.equal(p.fassung,'profi');assert.equal(p.stueck.katalog.noten,FAS.profi.noten);assert.equal(p.stufe,'selbst');assert.equal(p.begleitung,'aus');
   assert.equal(ein('floete',{fassung:'profi'}).fassung,'profi');assert.equal(ein('floete',{fassung:'einfach',gemerkt:{fassungWahl:{marsch:'profi'}}}).fassung,'einfach');
   const alt=A.nsEinstellung({mel:'marsch',m:KATALOG.melodien.marsch,ins:'floete',datei:d,e,fassung:'profi'});assert.equal(alt.fassung,'einfach');assert.equal(alt.profiMoeglich,false,'alter Katalog: keine Wahl, alles läuft wie bisher');assert.equal(alt.stufe,'selbst');assert.equal(alt.mitspielenMoeglich,true)});
 test('nsMitspielen und nsDatei: neue Form des Katalogs: jede Aufnahme, die die Takte der Fassung deckt, nicht nur Marsch und Walzer',()=>{
@@ -236,15 +236,11 @@ test('nsMitspielen und nsDatei: neue Form des Katalogs: jede Aufnahme, die die T
   assert.equal(A.nsDatei(zk,Z,undefined,[1,12]),'zuckerfee/zuckerfee-klavier-1-16.mp3');assert.equal(A.nsDatei(zk,Z,undefined,[1,40]),null,'keine Aufnahme deckt es');
   const{nsKreuze}=require('../tools/lade.js').lade(['nsKreuze'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/raetsel/mittippen.js']});
   assert.equal(nsKreuze('marsch',null),2);assert.equal(nsKreuze('marsch',{tonart:1}),1,'die Tonart im Katalog gilt');assert.equal(nsKreuze('zuckerfee',{tonart:-2}),0,'Be-Tonarten: Vorzeichen an den Noten');assert.equal(nsKreuze('trepak',KATALOG.melodien.trepak),0)});
-test('Lautstärke des Orchesters: Profi und Schlagwerk volle Lautstärke, die einfache Fassung leiser unterlegt, solange es keine Aufnahme der einfachen Fassung gibt',()=>{
-  const T2=require('../ansicht/notenspiel/rein.js');
-  assert.equal(T2.orchesterLaut('floete','einfach',false),T2.ORCHESTER_LEISE);assert.equal(T2.orchesterLaut('floete','profi',false),1);assert.equal(T2.orchesterLaut('floete','einfach',true),1,'mit eigener Aufnahme der einfachen Fassung: voll');
-  assert.equal(T2.orchesterLaut('triangel','einfach',false),1);assert.equal(T2.orchesterLaut('klavier','einfach',false),T2.ORCHESTER_LEISE);assert.ok(T2.ORCHESTER_LEISE>0&&T2.ORCHESTER_LEISE<.6)});
 test('Das Fenster im Spiel: Wahl der Fassung in Einstellungen und Startblatt, „Selbst spielen“ vor „Mit Orchester“ benannt, am Klavier ohne Aufnahme; kein innerHTML',()=>{
   const fs=require('node:fs'),m=fs.readFileSync(__dirname+'/../ansicht/raetsel/mittippen.js','utf8');
   assert.doesNotMatch(m,/\.innerHTML\s*=|insertAdjacentHTML|document\.write/);
   assert.match(m,/notenspielFenster\(\{mel:m\.id,ins:r\.instrument,selbst:true,/,'Klavier, Celesta und Kontrabass: ohne ausdrückliche Wahl keine Aufnahme');
-  assert.match(m,/ohneAufnahme:!!o\.selbst/);assert.match(m,/Das Orchester spielt das Original dazu/);assert.match(m,/'Mit Orchester'/);assert.match(m,/Selbst spielen/);
+  assert.match(m,/ohneAufnahme:!!o\.selbst/);assert.match(m,/Das Orchester spielt das Original leise im Hintergrund dazu/);assert.match(m,/BEGLEIT_FOLGE/);assert.match(m,/Begleitung/);assert.doesNotMatch(m,/laut'|'laut/);
   assert.equal((m.match(/fassungsZeile\(\)/g)||[]).length>=2,true,'Einstellungen und Startblatt zeigen die Wahl');
   assert.doesNotMatch(m,/leicht/i)});
 test('Pip erklärt die Bögen in einem Satz, ohne Wertung und ohne Fehlerwort',()=>{
@@ -274,10 +270,10 @@ test('Aufnahme der einfachen Fassung (vom Strang medien, Name mit „einfach“)
   assert.equal(L.nsEinfachDatei(m,zeiten,[1,40]),null,'deckt die Takte nicht');assert.equal(L.nsEinfachDatei(FAS,zeiten,[1,1]),null,'es gibt keine');assert.equal(L.nsEinfachDatei(m,Z,[1,1]),null,'ohne Taktzeiten nicht lesen');assert.equal(L.nsEinfachDatei(null,zeiten),null);
   const d='marsch/marsch-orchester-1-16.mp3';
   const a=L.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e:Z[d],zeiten});
-  assert.equal(a.eigeneAufnahme,true);assert.equal(a.stueck.datei,'marsch/marsch-einfach-klavier-1-16.mp3');assert.equal(a.stufe,'mitspielen');assert.equal(a.orchLaut,1);
+  assert.equal(a.eigeneAufnahme,true);assert.equal(a.stueck.datei,'marsch/marsch-einfach-klavier-1-16.mp3');assert.equal(a.stufe,'mitspielen');assert.equal(a.begleitung,'leise');
   assert.equal(L.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e:Z[d],zeiten,ohneAufnahme:true}).stufe,'selbst','am Klavier bleibt es bei der ausdrücklichen Wahl');
   const p=L.nsEinstellung({mel:'marsch',m,ins:'floete',datei:d,e:Z[d],zeiten,fassung:'profi'});assert.equal(p.eigeneAufnahme,false);assert.equal(p.stueck.datei,d);assert.equal(p.stufe,'selbst');
-  const o=L.nsEinstellung({mel:'marsch',m:FAS,ins:'floete',datei:d,e:Z[d],zeiten});assert.equal(o.eigeneAufnahme,false);assert.equal(o.stufe,'selbst');assert.equal(o.orchLaut,Tk.ORCHESTER_LEISE)});
+  const o=L.nsEinstellung({mel:'marsch',m:FAS,ins:'floete',datei:d,e:Z[d],zeiten});assert.equal(o.eigeneAufnahme,false);assert.equal(o.stufe,'selbst')});
 
 test('Katalog des Spiels (neue Form): jede Melodie mit Klang hat eine Aufnahme, die ihre Takte deckt; Voreinstellung einfach, Selbst spielen, Profi wählbar; Kreuze nach der Tonart; die Läufe und Pausen brechen nichts',()=>{
   let n=0;
@@ -292,3 +288,38 @@ test('Katalog des Spiels (neue Form): jede Melodie mit Klang hat eine Aufnahme, 
     if(m.anfang)assert.ok(m.anfang<=m.takte[1]-m.takte[0]+1,id+': anfang');
     n++}
   assert.ok(n>=8,'geprüft: '+n)});
+
+/* ---------- Begleitung leise im Hintergrund, die eigenen Töne vorn (Vorgabe des Auftraggebers) ---------- */
+test('Begleitung: jede Aufnahme bekommt aus ihrem gemessenen Pegel einen eigenen Faktor, sodass sie im Mittel 14 dB (leise) oder 10 dB (mittel) unter den eigenen Tönen liegt; „aus“ ist stumm; nie lauter als die eigenen Töne',()=>{
+  const T2=require('../ansicht/notenspiel/rein.js'),P=T2.PEGEL;
+  assert.deepEqual(T2.BEGLEIT_FOLGE,['aus','leise','mittel']);assert.equal(T2.BEGLEITUNG.laut,undefined,'es gibt kein „laut“');assert.equal(T2.BEGLEITUNG.aus,null);
+  assert.ok(T2.BEGLEITUNG.leise<=-12&&T2.BEGLEITUNG.leise>=-15,'leise: 12 bis 15 dB unter den eigenen Tönen');assert.ok(T2.BEGLEITUNG.mittel>T2.BEGLEITUNG.leise&&T2.BEGLEITUNG.mittel<=-8,'mittel: lauter als leise, aber deutlich unter den eigenen Tönen');
+  const db=g=>20*Math.log10(g);
+  for(const ins of['floete','klavier','harfe','glockenspiel','celesta','kontrabass','triangel','tamburin','kleinetrommel','becken','drehorgel']){
+    const eigen=T2.eigenPegel(ins)+db(T2.EIGEN_GAIN);assert.ok(Number.isFinite(eigen),ins+': Pegel der eigenen Töne aus der Tabelle');
+    for(const wahl of['leise','mittel']){
+      const abstaende=[];
+      for(const[datei,[rms]]of Object.entries(P.aufnahmen)){
+        const g=T2.begleitGain(datei,ins,wahl);assert.ok(g>0&&g<=1,`${datei} ${ins} ${wahl}: ${g}`);
+        const abstand=eigen-(db(g)+rms);                          // so viele dB liegt die Aufnahme unter den eigenen Tönen
+        assert.ok(abstand>=-T2.BEGLEITUNG[wahl]-1e-6&&abstand<=-T2.BEGLEITUNG[wahl]+1e-6||g===1,`${datei} ${ins} ${wahl}: Abstand ${abstand.toFixed(2)} dB`);
+        abstaende.push(abstand)}
+      const mittel=abstaende.reduce((a,x)=>a+x,0)/abstaende.length;
+      assert.ok(Math.abs(mittel+T2.BEGLEITUNG[wahl])<.3,`${ins} ${wahl}: im Mittel ${mittel.toFixed(1)} dB unter den eigenen Tönen`)}
+    assert.equal(T2.begleitGain('marsch/marsch-orchester-1-16.mp3',ins,'aus'),0);
+    /* der Klick liegt zwischen beiden: lauter als die Begleitung, leiser als die eigenen Töne (Pegel nach Verstärkung) */
+    const kl=P.instrumente['tamburin/schuettler'][0]+db(T2.klickGain(false,ins)),be=P.aufnahmen['marsch/marsch-orchester-1-16.mp3'][0]+db(T2.begleitGain('marsch/marsch-orchester-1-16.mp3',ins,'leise'));
+    assert.ok(kl>be+3&&kl<eigen+.01,`${ins}: Klick ${kl.toFixed(1)} zwischen Begleitung ${be.toFixed(1)} und eigenen Tönen ${eigen.toFixed(1)}`);
+    assert.ok(T2.klickGain(false,ins)<=1&&T2.klickGain(true,ins)<=1&&T2.begleitTonGain(ins)<T2.begleitGain('marsch/marsch-orchester-1-16.mp3',ins,'mittel')*3)}
+  assert.equal(T2.begleitungsStufe({}),'leise');assert.equal(T2.begleitungsStufe({begleitungsstufe:'mittel'}),'mittel');assert.equal(T2.begleitungsStufe({begleitungsstufe:'laut'}),'leise');
+  assert.ok(T2.EIGEN_GAIN>=.8&&T2.EIGEN_GAIN<=1)});
+test('Pegel-Tabelle: jede Aufnahme in audio/stuecke und jedes Instrument in audio/spiel steht darin, die Werte sind plausibel; drei Stichproben stimmen mit einer neuen Messung überein (ffmpeg und python3 mit numpy nötig, sonst übersprungen)',()=>{
+  const fs=require('node:fs'),path=require('node:path'),T2=require('../ansicht/notenspiel/rein.js'),wurzel=path.join(__dirname,'..');
+  const lies=o=>fs.readdirSync(o,{withFileTypes:true}).flatMap(d=>d.isDirectory()?lies(path.join(o,d.name)):d.name.endsWith('.mp3')?[path.join(o,d.name)]:[]);
+  const dateien=lies(path.join(wurzel,'audio/stuecke')).map(f=>path.relative(path.join(wurzel,'audio/stuecke'),f));
+  assert.deepEqual(Object.keys(T2.PEGEL.aufnahmen).sort(),dateien.sort(),'die Tabelle kennt genau die Aufnahmen (node werkstatt/takt/pegel.js)');
+  const ins=fs.readdirSync(path.join(wurzel,'audio/spiel'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name);
+  for(const i of ins)assert.ok(T2.PEGEL.instrumente[i],i);
+  for(const[k,[rms,spitze]]of[...Object.entries(T2.PEGEL.aufnahmen),...Object.entries(T2.PEGEL.instrumente)]){assert.ok(rms>-40&&rms<-10,k+' RMS '+rms);assert.ok(spitze<=0&&spitze>-20,k+' Spitze '+spitze);assert.ok(spitze>rms,k)}
+  let messe;try{messe=require('../werkstatt/takt/pegel.js').messe;require('node:child_process').execFileSync('ffmpeg',['-version'],{stdio:'ignore'});require('node:child_process').execFileSync('python3',['-I','-c','import numpy'],{stdio:'ignore'})}catch(e){return}
+  for(const d of['marsch/marsch-orchester-1-16.mp3','walzer/walzer-spieluhr-38-60.mp3','trepak/trepak-klavier-1-48.mp3']){const m=messe(path.join(wurzel,'audio/stuecke',d)),t=T2.PEGEL.aufnahmen[d];assert.ok(Math.abs(m.rms-t[0])<.06&&Math.abs(m.spitze-t[1])<.06,`${d}: ${m.rms} ${m.spitze} gegen ${t}`)}});

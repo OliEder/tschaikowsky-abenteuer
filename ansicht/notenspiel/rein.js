@@ -50,6 +50,58 @@ const STUECKE={
   /* in der Fassung der Drehorgel (nur für das Kurbeln im Takt, Abschnitt unten; sonst nicht in der Auswahl der Stücke) */
   'marsch-drehorgel':{name:'Marsch, Drehorgel',datei:'marsch/marsch-drehorgel-1-16.mp3',katalog:'marsch',kreuze:2,kurbel:true},
   'trepak-drehorgel':{name:'Trepak, Drehorgel',datei:'trepak/trepak-drehorgel-1-48.mp3',katalog:'trepak',kreuze:0,kurbel:true}};
+/* pegel:anfang (erzeugt von werkstatt/takt/pegel.js, nicht von Hand ändern): [RMS der aktiven Fenster, Spitze] in dBFS */
+const PEGEL={aufnahmen:{
+  "arabisch/arabisch-klarinette-5-32.mp3":[-17.8,-2.9],
+  "arabisch/arabisch-klavier-5-32.mp3":[-18.1,-2.4],
+  "arabisch/arabisch-orchester-5-32.mp3":[-18.4,-2.3],
+  "arabisch/arabisch-summen-5-32.mp3":[-17.6,-5.1],
+  "chinesisch/chinesisch-floete-2-16.mp3":[-19.1,-6.3],
+  "chinesisch/chinesisch-klavier-1-16.mp3":[-18.1,-2.4],
+  "chinesisch/chinesisch-orchester-1-16.mp3":[-19.5,-3.5],
+  "chinesisch/chinesisch-summen-2-16.mp3":[-18.4,-4.8],
+  "marsch/marsch-drehorgel-1-16.mp3":[-17.5,-4.8],
+  "marsch/marsch-klavier-1-16.mp3":[-17.7,-2.4],
+  "marsch/marsch-orchester-1-16.mp3":[-18.9,-2.5],
+  "marsch/marsch-spieluhr-1-16.mp3":[-21.5,-2.3],
+  "marsch/marsch-summen-1-16.mp3":[-17.8,-4.7],
+  "ouverture/ouverture-klavier-1-32.mp3":[-17.7,-2.4],
+  "ouverture/ouverture-orchester-1-32.mp3":[-18.9,-2.4],
+  "ouverture/ouverture-streicher-1-32.mp3":[-19.5,-2.3],
+  "ouverture/ouverture-summen-1-32.mp3":[-18.1,-3.1],
+  "rohrfloeten/rohrfloeten-floeten-3-18.mp3":[-18.4,-2.4],
+  "rohrfloeten/rohrfloeten-klavier-1-18.mp3":[-18,-2.4],
+  "rohrfloeten/rohrfloeten-orchester-1-18.mp3":[-19,-2.4],
+  "rohrfloeten/rohrfloeten-summen-3-18.mp3":[-18.2,-4],
+  "spanisch/spanisch-hafen-5-28.mp3":[-18.2,-2.6],
+  "spanisch/spanisch-klavier-1-28.mp3":[-18.8,-2.8],
+  "trepak/trepak-drehorgel-1-48.mp3":[-18.8,-4],
+  "trepak/trepak-klavier-1-48.mp3":[-17.8,-2.4],
+  "trepak/trepak-orchester-1-48.mp3":[-18.9,-2.8],
+  "trepak/trepak-summen-1-48.mp3":[-17.9,-3],
+  "walzer/walzer-klavier-34-60.mp3":[-18.8,-2.4],
+  "walzer/walzer-orchester-34-60.mp3":[-18.6,-2.5],
+  "walzer/walzer-spieluhr-38-60.mp3":[-21.7,-2.3],
+  "walzer/walzer-summen-38-60.mp3":[-17.9,-2.5],
+  "zuckerfee/zuckerfee-klavier-1-16.mp3":[-18.9,-2.4],
+  "zuckerfee/zuckerfee-orchester-1-16.mp3":[-19.6,-2.8],
+  "zuckerfee/zuckerfee-spieluhr-5-16.mp3":[-21.4,-2.4],
+  "zuckerfee/zuckerfee-summen-5-16.mp3":[-17.8,-3.8]},
+ instrumente:{
+  "celesta":[-20.7,-7.9],
+  "floete":[-20.6,-13.6],
+  "glockenspiel":[-23.3,-4.9],
+  "harfe":[-20.4,-3.8],
+  "klavier":[-19.8,-2.7],
+  "kontrabass-gestrichen":[-19.1,-9.4],
+  "kontrabass-gezupft":[-19.1,-2.1],
+  "tamburin":[-25.9,-7.6],
+  "tamburin/schlag":[-26.1,-8.4],
+  "tamburin/schuettler":[-25.7,-7.6],
+  "triangel":[-29.5,-7],
+  "triangel/gedaempft":[-28.1,-7],
+  "triangel/offen":[-31.7,-9.1]}};
+/* pegel:ende */
 const SPEICHER='nuss-werkstatt-takt';
 
 const runden=x=>Math.round(x*1000)/1000;
@@ -886,12 +938,45 @@ function notenAnfang(noten,takt,anfang){
   return l}
 /* Wie viele Noten die Fassung hat (ohne Pausen): für Anzeigen und Prüfungen */
 const notenZahl=noten=>noten.filter(n=>n[0]!=='r').length;
-/* Wie laut spielt die Aufnahme (das Orchester) mit? Was auf dem Bildschirm steht und was das Kind spielt, ist nur in der Profi-Fassung dasselbe wie das, was das Orchester spielt (das Original);
-   in der einfachen Fassung läuft das Original leise unterlegt (Melodieinstrumente), solange es keine Aufnahme der einfachen Fassung gibt (eigeneAufnahme). Das Schlagwerk zeigt nur den Takt: unverändert. */
-const ORCHESTER_LEISE=.45;
-const orchesterLaut=(inst,fassung,eigeneAufnahme)=>melodisch(inst)&&fassung!=='profi'&&!eigeneAufnahme?ORCHESTER_LEISE:1;
+/* ---------- Lautstärke: die eigenen Töne vorn, die Begleitung leise im Hintergrund ----------
+   Vorgabe des Auftraggebers (18.12.2026): Mit Begleitung (die Aufnahme läuft mit) soll sie nur leise im Hintergrund spielen, damit das Gefühl kommt; was das Kind selbst spielt, muss deutlich zu hören sein.
+   Es geht nicht um die Abstimmung des Gesamtwerks, sondern um die Erfahrung des eigenen Spielens. Darum liegt die Begleitung im Mittel 14 dB (leise) oder 10 dB (mittel) unter den eigenen Tönen, nicht lauter.
+   Die Aufnahmen sind verschieden laut, darum bekommt jede ihren eigenen Faktor aus der Messung (Tabelle PEGEL, erzeugt von werkstatt/takt/pegel.js: Pegel der Aufnahmen und der Einzeltöne);
+   die eigenen Töne klingen mit EIGEN_GAIN in allen Spielarten gleich laut, der Klick liegt zwischen beiden. Am Ausgang begrenzt ein Begrenzer (kern.js, ausgang), der nur bei Übersteuerung eingreift. */
+const EIGEN_GAIN=.9;
+const BEGLEITUNG={aus:null,leise:-14,mittel:-10};       // dB der Begleitung gegen die eigenen Töne (kein „laut“); aus = allein spielen
+const BEGLEIT_FOLGE=['aus','leise','mittel'];
+const BEGLEIT_NAME={aus:'Aus',leise:'Leise',mittel:'Mittel'};
+const KLICK_DB=-6;                                       // Klick und Zählschlag gegen die eigenen Töne (zwischen den eigenen Tönen und der Begleitung)
+const VORZAEHL_DB=-3;                                    // das Vorzählen vor dem Start: etwas kräftiger als der Klick, noch unter den eigenen Tönen
+const dbVon=g=>20*Math.log10(g),gainVon=db=>Math.pow(10,db/20);
+const leistungsMittel=l=>10*Math.log10(l.reduce((a,x)=>a+Math.pow(10,x/10),0)/l.length);
+/* Pegel (dBFS, Momentanpegel) der eigenen Töne eines Instruments aus der Tabelle: Schlagwerk nach den Einzeltönen, die es spielt; null, wenn die Tabelle es nicht kennt */
+function eigenPegel(inst){
+  const I=INSTRUMENTE[inst],P=PEGEL.instrumente;
+  if(I&&I.toene){const l=[...new Set([I.toene.offen,I.toene.gedaempft])].map(t=>P[I.toene.ins+'/'+t]).filter(Boolean).map(x=>x[0]);if(l.length)return leistungsMittel(l)}
+  const k=(I&&I.klang)||inst,x=P[k];return x?x[0]:null}
+/* Verstärkung der Aufnahme (Dateiname ab audio/stuecke/) für die gewählte Begleitung ('aus', 'leise', 'mittel'): so, dass ihr Pegel (RMS der aktiven Musik) um BEGLEITUNG[wahl] dB unter dem
+   Pegel der eigenen Töne des Instruments liegt (eigene Töne mit EIGEN_GAIN); 0 bei „aus“; höchstens 1. Kennt die Tabelle die Aufnahme oder das Instrument nicht: ein vorsichtiger fester Wert. */
+function begleitGain(datei,inst,wahl){
+  const v=BEGLEITUNG[wahl];if(v===null||v===undefined)return 0;
+  const r=PEGEL.aufnahmen[datei],e=eigenPegel(inst);
+  if(!r||e===null)return Math.min(1,gainVon(v-4));
+  return Math.min(1,gainVon(e+dbVon(EIGEN_GAIN)+v-r[0]))}
+/* Verstärkung eines Klicks (Tamburin-Schüttler leicht, Triangel gedämpft stark: die Eins um 3 dB lauter) für das Instrument; extra: zusätzliche dB (Vorzählen) */
+function klickGain(stark,inst,extraDb){
+  const k=PEGEL.instrumente[stark?'triangel/gedaempft':'tamburin/schuettler'],e=eigenPegel(inst);
+  if(!k||e===null)return stark?.4:.3;
+  return Math.min(1,gainVon(e+dbVon(EIGEN_GAIN)+KLICK_DB+(stark?3:0)+(extraDb||0)-k[0]))}
+/* Verstärkung der Begleitmelodie aus Einzeltönen des Klaviers (das Schlagwerk spielt gegen die Melodie, wenn es allein spielt): wie die Begleitung „leise“ gegen die eigenen Töne */
+function begleitTonGain(inst){
+  const k=PEGEL.instrumente.klavier,e=eigenPegel(inst);
+  if(!k||e===null)return .15;
+  return Math.min(1,gainVon(e+dbVon(EIGEN_GAIN)+BEGLEITUNG.leise-k[0]))}
+/* Welche Stärke der Begleitung gilt, wenn das Kind sie einschaltet: die zuletzt gewählte (sp.begleitungsstufe), sonst leise; „aus“ gibt es nicht als Stufe, sondern als Schalter */
+const begleitungsStufe=sp=>sp&&sp.begleitungsstufe==='mittel'?'mittel':'leise';
 const PIP_LAUF='Unter einem Bogen drückst du nur die erste Note, den Rest spielt das Instrument von selbst.';
-const api={kopfZeiten,notenAnfang,orchesterLaut,ORCHESTER_LEISE,druckZahl,schnellerErlaubt,balkenGruppen,notenwertGueltig,pausenStuecke,zaehlPlan,spielPlan,taktZeit,zeitAnStelle,deckt,melodieFuer,LAUF_GRENZE,ausschnittNoten,FASSUNGEN,FASSUNG_FOLGE,hatProfi,fassungWahl,fassungMerken,katalogFassung,notenZahl,PIP_LAUF,melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={VORZAEHL_DB,EIGEN_GAIN,BEGLEITUNG,BEGLEIT_FOLGE,BEGLEIT_NAME,KLICK_DB,PEGEL,eigenPegel,begleitGain,klickGain,begleitTonGain,begleitungsStufe,kopfZeiten,notenAnfang,druckZahl,schnellerErlaubt,balkenGruppen,notenwertGueltig,pausenStuecke,zaehlPlan,spielPlan,taktZeit,zeitAnStelle,deckt,melodieFuer,LAUF_GRENZE,ausschnittNoten,FASSUNGEN,FASSUNG_FOLGE,hatProfi,fassungWahl,fassungMerken,katalogFassung,notenZahl,PIP_LAUF,melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten,versatzAusAbweichungen,EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruckZeit,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,KURZ_MAX,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenSchluessel,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,alleVergessen,AKKUSATIV,schlagwerk,einstimmWort,tonSprech,PIP,KURBEL_POS,KURBEL_WORT,KURBEL_RICHTUNG,KURBEL_STUFEN,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelNaechsteEins,kurbelEinsFuer,kurbelDruckArt,KURBEL_STEHEN,kurbelGrenzen,kurbelGewicht,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festFenster,festSauber,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);
