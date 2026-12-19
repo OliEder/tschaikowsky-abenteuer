@@ -165,3 +165,15 @@ Lizenz je Stimme (Hinweis des Auftraggebers: sie ist nicht für jede Stimme glei
 
 Tarif „Starter“ laut Tarifseite (Bildschirmfoto des Auftraggebers vom 20.12.2026): gewerbliche Nutzung erlaubt; Modell Eleven v4 enthalten; rund 30 Minuten Sprache im Monat enthalten, jede weitere Minute 0,20 Dollar; 10 Plätze für eigene Stimmen; Tonqualität 128 kbit/s bei 44,1 kHz (MP3), kein WAV; 3 Anfragen gleichzeitig. Folgen: Die Aufnahmen kommen als MP3 mit 128 kbit/s (reicht für Sprache im Spiel); die Koordination bleibt innerhalb des enthaltenen Kontingents und fragt, bevor Mehrkosten entstehen.
 
+## 20.12.2026: Sprechfassung für Eleven v4 (aus der Anleitung des Dienstes)
+
+Quelle: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices, Abschnitt „Prompting Eleven v4“ (gelesen am 20.12.2026; der hintere Teil der Seite lag nur als Zusammenfassung vor). Für die Sprechfassungen gilt danach:
+
+- **Betonung über Großschreibung** („Capitalization increases emphasis“): EINS, zwei, drei.
+- **Pausen über Auslassungspunkte, Gedankenstriche und Satzbau;** Pausen-Tags (`<break>`) gibt es in v4 nicht.
+- **Regieanweisungen in eckigen Klammern vor der Stelle,** die sie betreffen; die Beispiele der Anleitung sind englisch (`[whispers]`, `[excited]`, `[curious]`, `[mischievously]`, `[sighs]`). Ob deutsche Anweisungen gleich gut wirken, sagt die Anleitung nicht; unser Test mit deutscher Anweisung beim Zählen war besser als ohne. Eine Anweisung kann versehentlich als Geräusch verstanden oder mitgesprochen werden: jede Aufnahme mit Anweisung prüfen.
+- **Aussprache schwieriger Wörter über Lautschrift (IPA) zwischen Schrägstrichen,** sparsam und je Stimme geprüft; für gleichbleibende Ergebnisse mehrfach erzeugen und die beste Aufnahme nehmen. Das ist der Weg für „Tschaikowski“, „Celesta“, „Scharmanka“ und die übrigen Einträge des Aussprachewörterbuchs.
+- **Tempo** ist eine Einstellung der Stimme (1,0 normal, 0,7 bis 1,2); äußere Werte können die Qualität mindern.
+- **Die Anweisung muss zur Stimme passen:** Eine ruhige Stimme ruft nicht überzeugend, eine aufgedrehte flüstert nicht.
+- Nicht in der Anleitung gefunden: empfohlene Textlänge je Erzeugung, ob Anweisungen als Zeichen berechnet werden (unsere Abrechnung zeigt: ja), ob Aussprachewörterbücher mit v4 arbeiten.
+
