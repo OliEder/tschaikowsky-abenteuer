@@ -110,5 +110,6 @@ Vorgabe des Auftraggebers für alle Aufnahmen und schon für die Stimmproben:
 
 - **Zählen ist betont und gleichmäßig.** Wo ein Text einen Takt zählt, hört man die Zählzeit eins: beim Walzer „EINS, zwei, drei, EINS, zwei, drei“, beim Marsch „EINS, zwei, drei, vier“. Das war in den bisherigen Aufnahmen eine Schwäche. Solche Sätze bekommen eine Sprechfassung (Regieanweisung, Schreibweise der Zahlen); der angezeigte Text bleibt, wie er ist. Bei der Abnahme werden Sätze mit Zählen eigens geprüft.
 - **„E. T. A. Hoffmann“ wird deutsch buchstabiert:** „Eh Teh Ah Hoffmann“ (nicht als Wort, nicht englisch). Das steht in der Sprechfassung, nicht im angezeigten Text.
+- **Bewährte Schreibweise** (Test mit ElevenLabs am 19.12., vom Auftraggeber als „deutlich besser“ beurteilt): Regieanweisung in eckigen Klammern vor dem Zählen („[zählt rhythmisch, die Eins stark betont]“), die Zahlen mit Gedankenstrichen getrennt („EINS – zwei – drei – EINS – zwei – drei.“), danach „[normal]“. Ob Artlist (Eleven v3) solche Angaben annimmt, prüft der Medien-Strang; die Angaben zählen als Zeichen mit.
 - Stimmproben für die Wahl einer Stimme enthalten deshalb, wo es zur Rolle passt, einen Satz mit Zählen; die Proben der älteren Herren sind erzählerisch (zusammenhängende Stelle aus dem Spiel statt kurzer Ausrufe).
 
