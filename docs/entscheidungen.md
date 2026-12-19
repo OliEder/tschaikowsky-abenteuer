@@ -124,3 +124,8 @@ Vorgabe des Auftraggebers für alle Aufnahmen und schon für die Stimmproben:
 - **Grundsatz (Auftraggeber, 19.12.): Stimmung entsteht immer zuerst im Bild oder im Ton, nicht über die Erzählerin.** Ein Satz der Erzählerin, der nur Stimmung macht, ist ein Zeichen dafür, dass Bild oder Ton noch fehlen. Das gilt für vorhandene und für neue Räume.
 - **Stimmung über Bild und Ton, nicht über Sätze (Beispiele).** Was ein Stimmungssatz beschreibt, zeigt oder spielt das Spiel selbst: „Staub tanzt im Licht der Lampe“ wird Grafik (schwebende Staubteilchen), „Eine Möwe schreit“ wird Ton. Flackernde Lampen sind gewünscht, aber später. Die Einzelheiten stehen im nächsten Punkt.
 - **Idee des Auftraggebers (19.12., noch nicht entschieden): Geräusche statt Sätze.** Stimmungssätze wie „Eine Möwe schreit“ könnten wegfallen; stattdessen bekommt der Raum Atmo-Töne. Offen: Hintergrund je Raum oder Geräusch beim Tippen ins Leere, Quelle und Lizenz der Geräusche (Regel 11), was mit den Sätzen geschieht, die kein Geräusch beschreiben.
+
+## 19.12.2026 (abends): Verworfene Bilder aufheben
+
+Wunsch des Auftraggebers: Die schrägsten erzeugten und verworfenen Bilder und Bildfolgen werden aufgehoben und später gezeigt, entweder im Abspann oder als versteckte Galerie (Easter Egg). Folgen: Verworfenes wird nicht gelöscht, sondern unter `docs/medien-quellen/verworfen/` abgelegt, mit einem Satz dazu, was daran schräg ist und woher es kommt (pflegt der Medien-Strang; auch bisher Abgelehntes wird dorthin gesammelt, soweit es noch vorliegt). Offen: Abspann oder Galerie, und wie man die Galerie findet. Ins Paket für den Betrieb ohne Netz kommen diese Bilder erst mit dieser Entscheidung.
+
