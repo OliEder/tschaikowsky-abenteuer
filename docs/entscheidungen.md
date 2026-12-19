@@ -153,3 +153,13 @@ Der Auftraggeber hat die Belege gelesen (Earl Grey, Tee in England, Karawanentee
 
 Der Auftraggeber hat sein Konto bei ElevenLabs auf den Tarif „Starter“ umgestellt (vom Konto gemeldet: 38 608 Credits im Monat, 10 Plätze für eigene Stimmen, davon 3 belegt: Tochter der Teedame, Lew Iwanow, Tschaikowski). Ein Credit entspricht einem Zeichen gesprochenem Text; ein Stimmentwurf mit drei Vorschauen kostet rund 1,2 Credits je Zeichen des Probetextes. Die Proben aus der Zeit des freien Kontos bleiben Proben und kommen nicht ins Spiel; fürs Spiel wird neu erzeugt. Vor der ersten Veröffentlichung einer Aufnahme liest der Auftraggeber die Lizenzbedingungen des Tarifs (Veröffentlichung, Nennung des Dienstes, was nach einer Kündigung gilt); das Ergebnis kommt nach `docs/medien.md`.
 
+Eigene Stimmen im Konto bei ElevenLabs (zu finden unter „Stimmen“, „Meine Stimmen“; Art „entworfen“, also keine Stimmen aus der Bibliothek anderer Nutzer):
+
+| Rolle | Name im Konto | Kennung der Stimme |
+|---|---|---|
+| Tschaikowski | Tschaikowski (leichte russische Färbung, Entwurf 2) | `hHfG5Rxz63fMzQsMsBlp` |
+| Iwanow | Lew Iwanow (russische Färbung, Entwurf 2) | `4cbBRmSfiNBb6SOlDXRJ` |
+| Tochter der Teedame | Tochter der Teedame (Entwurf 2) | `5MyRJDFzrRVkD6ODI0Bc` |
+
+Lizenz je Stimme (Hinweis des Auftraggebers: sie ist nicht für jede Stimme gleich): Für jede Stimme, die ins Spiel kommt, wird festgehalten, ob sie selbst entworfen ist oder aus der Bibliothek stammt, und was für sie gilt. Stimmen aus der Bibliothek (wie „Spuds Oxley“) werden nur nach Prüfung ihrer eigenen Bedingungen verwendet.
+
