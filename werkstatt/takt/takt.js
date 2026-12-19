@@ -3,7 +3,7 @@
    steckt im Kern ansicht/notenspiel/kern.js, die reinen Rechenfunktionen in ansicht/notenspiel/rein.js; das Spiel im Spiel benutzt dieselben beiden Dateien.
    Alle Zeiten der Noten sind Spielzeit in Sekunden (siehe rein.js). Es wird kein HTML aus Daten gebaut: Knoten entstehen mit createElement. */
 (function(){
-const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,KURBEL_STUFEN,KURBEL_RICHTUNG,FASSUNGEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage,melodisch,PIP_LAUF,BEGLEIT_FOLGE,BEGLEIT_NAME,BEGLEITUNG,begleitungsStufe,KLICK_VARIANTEN,KLICK_FOLGE,klickVariante,klickForm,abstandWert,metronomAn,METRONOM_NAME}=Takt;
+const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,KURBEL_STUFEN,KURBEL_RICHTUNG,FASSUNGEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage,melodisch,PIP_LAUF,BEGLEIT_FOLGE,BEGLEIT_NAME,BEGLEITUNG,begleitungsStufe,KLICK_VARIANTEN,KLICK_FOLGE,klickVariante,klickForm,abstandWert,metronomAn,METRONOM_NAME,ZAEHLEN_NAME,katalogZaehlen,zaehlSatz,kreisRadiusA,KREIS_RAND}=Takt;
 const $=id=>document.getElementById(id);
 const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(const[a,v]of Object.entries(attr||{}))a==='text'?k.textContent=v:k.setAttribute(a,v);k.append(...kinder);return k};
 const OHNE=/[?&]ohne=1/.test(location.search);   // ?ohne=1: ohne Kennenlernen und Einstimmen (für die Tests des Spiels der Runde)
@@ -11,7 +11,7 @@ const PARAM=(()=>{try{return new URLSearchParams(location.search)}catch(e){retur
 /* Kurbeln im Takt (Drehorgel): die Voreinstellungen sind die Wünsche des Auftraggebers (Reihenfolge oben, links, unten, rechts; die Musik folgt dem Kurbeln) */
 const kurbelVor={art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',leiern:.5,toleranz:.25,trepak:'halb',melodie:'marsch'};
 const einst={begleitung:'leise',uebung:!OHNE,schwer:1,stufe:PARAM.get('spielart')==='selbst'?'selbst':'mitspielen',tempo:'schnecke',instrument:INSTRUMENTE[PARAM.get('instrument')]?PARAM.get('instrument'):'floete',stueck:STUECKE[PARAM.get('stueck')]&&!STUECKE[PARAM.get('stueck')].kurbel?PARAM.get('stueck'):'marsch-klavier',fassung:['profi','einfach'].includes(PARAM.get('fassung'))?PARAM.get('fassung'):null,   // null: einfach
-  balken:true,metronom:PARAM.get('metronom')==='1',abstand:abstandWert(PARAM.get('abstand')),klickklang:klickVariante(PARAM.get('klang')),halten:false,mitzaehlen:true,kurbelAn:PARAM.get('kurbel')!=='0',kurbel:Object.assign({},kurbelVor)};
+  balken:true,platz:(()=>{const v=parseFloat(PARAM.get('platz'));return Number.isFinite(v)?Math.min(2,Math.max(.8,Math.round(v*100)/100)):null})(),zaehlen:PARAM.get('zaehlen')==='1'?true:PARAM.get('zaehlen')==='0'?false:undefined,metronom:PARAM.get('metronom')==='1',abstand:abstandWert(PARAM.get('abstand')),klickklang:klickVariante(PARAM.get('klang')),halten:false,mitzaehlen:true,kurbelAn:PARAM.get('kurbel')!=='0',kurbel:Object.assign({},kurbelVor)};
 const imKurbeln=()=>einst.instrument==='drehorgel'&&einst.kurbelAn;
 let kern=null;
 
@@ -107,7 +107,7 @@ function stufenAuswahl(){
 /* Die Zeilen für die Drehorgel: sichtbar, wenn die Drehorgel gewählt ist und „Kurbeln im Takt“ an ist; die Wahl wird gemerkt (Schlüssel kurbel) */
 function kurbelSpeichern(){const j=speicherLesen();j.kurbel=Object.assign({},einst.kurbel);j.kurbelAn=einst.kurbelAn;speicherSchreiben(j)}
 function kurbelZeigen(){
-  const an=imKurbeln();fassungWahlZeile();$('kurbel-zeilen').hidden=!an;$('erw-kurbel').hidden=!an;
+  const an=imKurbeln();fassungWahlZeile();zaehlenZeile();$('zeile-platz').hidden=an;$('kurbel-zeilen').hidden=!an;$('erw-kurbel').hidden=!an;
   for(const id of['zeile-spielen','zeile-hilfe'])$(id).hidden=an;
   {const k=[...$('w-dazu').children];k.forEach((c,i)=>{if(i===1)c.hidden=an||einst.uebung;else if(i>1)c.hidden=an});$('dazu-hinweis').hidden=an}
   $('erw-noten').hidden=an;$('zeile-trepak').hidden=einst.kurbel.melodie!=='trepak';$('zeile-kurbel-an').hidden=einst.instrument!=='drehorgel';
@@ -136,7 +136,7 @@ function auswahl(ziel,eintraege,feld,beschr){
   const box=$(ziel);box.replaceChildren();
   for(const[k,v]of eintraege){
     const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst[feld]===k)},v);
-    b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument'){$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe;kern.knoepfeBauen(k);stufenAuswahl();kurbelZeigen();empfehlungAnwenden()}
+    b.addEventListener('click',()=>{einst[feld]=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));if(feld==='instrument'){$('inst-hilfe').textContent=INSTRUMENTE[k].hilfe;kern.knoepfeBauen(k);stufenAuswahl();kurbelZeigen();empfehlungAnwenden();zaehlenZeile()}
       if(feld==='tempo'){kern.tempoMerken(einst.instrument,k);empfehlungAnwenden()}
       if(feld==='stufe')begleitungZeigen()});
     box.append(b)}}
@@ -150,14 +150,33 @@ function fassungWahlZeile(){
   const text=()=>{hilfe.textContent=einst.fassung==='profi'?FASSUNGEN.profi.hilfe+'. Schnelle Töne unter einem Bogen spielen sich selbst.':FASSUNGEN.einfach.hilfe+'.'};
   for(const k of Takt.FASSUNG_FOLGE){
     const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.fassung===k),'data-fassung':k},FASSUNGEN[k].name);
-    b.addEventListener('click',()=>{einst.fassung=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));text();empfehlungAnwenden()});
+    b.addEventListener('click',()=>{einst.fassung=k;einst.zaehlen=undefined;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));text();empfehlungAnwenden();zaehlenZeile();adresseAktualisieren()});
     box.append(b)}
   text()}
+/* Zählen anzeigen (Unterteilung der Zählzeiten: „1 te und te 2 …“): Voreinstellung an in der Profi-Fassung, in der einfachen aus; ?zaehlen=1 oder 0 in der Adresse setzt es fest. Der Satz sagt, wie die Fassung gezählt wird. */
+function zaehlenWert(){return typeof einst.zaehlen==='boolean'?einst.zaehlen:(einst.fassung||'einfach')==='profi'}
+function zaehlenZeile(){
+  const box=$('w-zaehlen'),hilfe=$('zaehlen-hilfe'),zeile=$('zeile-zaehlen');
+  zeile.hidden=imKurbeln()||!melodisch(einst.instrument);box.replaceChildren();if(zeile.hidden)return;
+  const k=stueckWahl(STUECKE[einst.stueck]).katalog,z=zaehlSatz(k),text=()=>{hilfe.textContent=(zaehlenWert()?z.text:'Aus: nur die Hauptzählzeiten, wie bisher.')};
+  const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(zaehlenWert()),'data-zaehlen':'an'},ZAEHLEN_NAME);
+  b.addEventListener('click',()=>{einst.zaehlen=!zaehlenWert();b.setAttribute('aria-pressed',String(einst.zaehlen));text();adresseAktualisieren()});
+  box.append(b);text()}
+/* Platz je kürzester Note in Kreisdurchmessern (0,8 bis 2) zum Ausprobieren: Wie weit stehen zwei Köpfe, die man drückt, auseinander? Der Wert steht in der Adresse (?platz=1.5); ohne ihn gilt die Regel des Spiels (Kreisdurchmesser plus Rand). */
+function platzAufbauen(){
+  const r=$('e-platz'),w=$('e-platz-w'),h=$('platz-hilfe'),std=(2*kreisRadiusA(1)+KREIS_RAND)/(2*kreisRadiusA(1));
+  const zeigen=()=>{const v=einst.platz!==null?einst.platz:std;r.value=String(Math.round(v*100)/100);w.textContent=String(Math.round(v*100)/100).replace('.',',')+' Kreisdurchmesser'+(einst.platz===null?' (Standard)':'');
+    h.textContent='Der Zielkreis ist '+(2*kreisRadiusA(1)).toString().replace('.',',')+' Zeilenabstände breit; der Standard lässt '+String(Math.round(std*100)/100).replace('.',',')+' Kreisdurchmesser (mit Rand) zwischen zwei Drücken. Gilt für die kürzeste Note der Fassung; die Breite der Takte folgt ihr.'};
+  r.addEventListener('input',()=>{einst.platz=Math.round(Number(r.value)*100)/100;zeigen();adresseAktualisieren()});
+  $('e-platz-std').addEventListener('click',()=>{einst.platz=null;zeigen();adresseAktualisieren()});
+  zeigen()}
 /* Adresse mit den Werten zum Ausprobieren (Abstand der Begleitung, Klang des Tippens, Metronom): ?abstand=7&klang=holz&metronom=1; sie steht in der Adressleiste und im Text unter den Reglern */
 function adresseAktualisieren(){
   try{
     const q=new URLSearchParams(location.search);
     if(einst.abstand!==null)q.set('abstand',String(einst.abstand));else q.delete('abstand');
+    if(einst.platz!==null)q.set('platz',String(einst.platz));else q.delete('platz');
+    if(typeof einst.zaehlen==='boolean')q.set('zaehlen',einst.zaehlen?'1':'0');else q.delete('zaehlen');
     q.set('klang',einst.klickklang);
     if(einst.metronom)q.set('metronom','1');else q.delete('metronom');
     const t=location.pathname.replace(/^.*\//,'')+'?'+q.toString();
@@ -207,12 +226,12 @@ function aufbauen(){
    const mz=box.children[0],uebChip=knoten('button',{type:'button',class:'chip',id:'w-uebung','aria-pressed':String(einst.uebung)},'Kennenlernen und Einstimmen vorher');
    const zeige=()=>{mz.hidden=einst.uebung;mz.title='Das Einmessen misst die Verzögerung im zweiten Einzähl-Takt; mit Einstimmen übernimmt das Einstimmen diese Aufgabe'};
    uebChip.addEventListener('click',()=>{einst.uebung=!einst.uebung;uebChip.setAttribute('aria-pressed',String(einst.uebung));const j=speicherLesen();j.uebung=einst.uebung;speicherSchreiben(j);zeige()});box.prepend(uebChip);zeige()}
-  klangAufbauen();adresseAktualisieren();
+  klangAufbauen();platzAufbauen();adresseAktualisieren();
   auswahl('w-inst',Object.entries(INSTRUMENTE).map(([k,v])=>[k,v.name]),'instrument');
   kurbelAufbauen();
   $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;stufenAuswahl();kurbelZeigen();
   const st=$('e-stueck');for(const[k,v]of Object.entries(STUECKE))if(!v.kurbel)st.append(knoten('option',{value:k,text:v.name}));
-  st.value=einst.stueck;st.addEventListener('change',()=>{einst.stueck=st.value;fassungWahlZeile();empfehlungAnwenden()});fassungWahlZeile();
+  st.value=einst.stueck;st.addEventListener('change',()=>{einst.stueck=st.value;fassungWahlZeile();empfehlungAnwenden();zaehlenZeile()});fassungWahlZeile();zaehlenZeile();
   for(const[id,fmt]of[['e-fenster',v=>'± '+String(v).replace('.',',')+' s'],['e-schwelle',v=>v],['e-schritt',v=>'+'+String(v).replace('.',',')]]){
     const inp=$(id),aus=$(id+'-w'),f=()=>{aus.textContent=fmt(inp.value)};inp.addEventListener('input',f);f()}
   $('e-versatz-neu').addEventListener('click',()=>{kern.versatzLoeschen();versatzAnzeigen()});versatzAnzeigen();

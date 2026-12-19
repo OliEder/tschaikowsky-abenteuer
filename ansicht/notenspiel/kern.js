@@ -24,7 +24,7 @@
    Auf oberster Ebene steht nur der Name Notenspiel. Beim Laden: nichts; nur Deklarationen. */
 (function(wurzel){
 const T=wurzel.Takt;
-const{VORZAEHL_DB,KLICK_DB,KURBEL_LEIT_DB,EIGEN_GAIN,begleitGain,klickGain,klickSpielen,klickVariante,metronomAn,METRONOM_FRAGE,METRONOM_NEIN,METRONOM_JA,begleitTonGain,balkenGruppen,ausschnittNoten,druckZahl,schnellerErlaubt,fassungWahl,fassungMerken,INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,balkenSpanne,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
+const{bahnLage,pauseOrt,taktAbstaende,trioleGrundlinie,halsLageA,balkenLageA,KOPF_SK,GANZ_SK,VZ_SK,HILFS_UEBER,KOPF_RX,pauseZeichen,vzName,VORZAEHL_DB,KLICK_DB,KURBEL_LEIT_DB,EIGEN_GAIN,begleitGain,klickGain,klickSpielen,klickVariante,metronomAn,METRONOM_FRAGE,METRONOM_NEIN,METRONOM_JA,begleitTonGain,balkenGruppen,ausschnittNoten,druckZahl,schnellerErlaubt,fassungWahl,fassungMerken,INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,balkenSpanne,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
   wertungDurchgang,durchgangAnhaengen,schnellerWerden,stufeSchneller,entscheidungsZeit,bestAktualisieren,bestKey,tempoName,leerlauf,wortFuer,ansageEinreihen,ansageJetzt,knopfLage,abgangArt,BALKEN_FARBEN,balkenRest,balkenDeckkraft,
   BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument,melodisch,hatTonhoehen,tonKnoepfe,ausschnittFuenf,stufeAnzeige,stufeWahl,tonhoehenWort,tonStufe,vorzeichenFuer,tonMidi,tonName,
   EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,einstimmWort,tonSprech,schlagwerk,PIP,KURBEL_POS,KURBEL_WORT,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelDruckArt,kurbelGrenzen,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige}=T;
@@ -445,7 +445,7 @@ function glyphe(name){let g=GLYPHE[name];if(!g){const q=NOTENSCHRIFT.glyphen[nam
 /* Zeichen mit dem Ursprung (px,py) der Schrift, Größe sk mal Linienabstand; Breite in Pixeln liefert glyphe(name).w*sk*A */
 function zeichen(x,name,px,py,sk,farbe){const g=glyphe(name),k=L.A*sk/NOTENSCHRIFT.einheit;x.save();x.translate(px,py);x.scale(k,-k);x.fillStyle=farbe||INK;x.fill(g.p);x.restore()}
 const KOPF_NAME={voll:'noteheadBlack',offen:'noteheadHalf',ganz:'noteheadWhole'};
-const KOPF_SK=1.3,GANZ_SK=1.1,VZ_NAME={'#':'accidentalSharp','b':'accidentalFlat'},VZ_SK=.8,SCHL_SK=.92,ZEIT_SK=.75;
+const SCHL_SK=.92,ZEIT_SK=.75;   // Maße der Köpfe, Vorzeichen, Hälse, Balken und Pausen stehen in rein.js (KOPF_SK, VZ_SK, halsLageA, balkenLageA, pauseOrt …), damit die Prüfung der Bahn dieselben Zahlen benutzt
 /* Schlüssel, Tonart (Kreuze) und, wenn nicht Schlagzeug, die Taktangabe am Zeilenanfang */
 function zeilenKopf(x,A,perk,cy,y,kr,takt){
   if(!perk){zeichen(x,'gClef',8,y(2),SCHL_SK);
@@ -455,27 +455,25 @@ function zeilenKopf(x,A,perk,cy,y,kr,takt){
   const tkx=L.links-A*.9,tk=String(takt).split('/');
   tk.forEach((z,i)=>{let w=0;for(const c of z)w+=glyphe('timeSig'+c).w*A*ZEIT_SK;let ox=tkx-w/2;const yy=i?(perk?cy+A*.95:y(2)):(perk?cy-A*.95:y(6));for(const c of z){zeichen(x,'timeSig'+c,ox,yy,ZEIT_SK);ox+=glyphe('timeSig'+c).w*A*ZEIT_SK}})}
 const INK='#2b2118';
-/* Lage der Bahn: A = Abstand zweier Linien in Pixeln, cy = mittlere Linie, xk = Spiellinie, pps = Pixel je Sekunde */
+/* Lage der Bahn: A = Abstand zweier Linien in Pixeln, cy = mittlere Linie, xk = Spiellinie, pps = Pixel je Sekunde. Die Breite richtet sich nach der kürzesten Note der Fassung (bahnLage in rein.js:
+   zwei Drücke stehen mindestens einen Kreisdurchmesser plus Rand auseinander, Zeichen überschneiden sich nicht, mindestens ein Takt voraus ist zu sehen; dafür wird bei langen Takten der Maßstab A kleiner).
+   Einmal je Bildgröße und Runde gerechnet; im Kreis (die Runde wächst um Durchgänge) bleibt A, nur die Breite wächst mit. */
 function lage(w,h){
-  const perk=!melodisch(S.inst);let A=Math.max(10,Math.min(h*.09,26)),cy=h*(S.th&&S.th.namenNoten?.68:.58);   // mit Namen über den Noten sitzt die Zeile etwas tiefer: oben ist Platz für die Namen hoher Noten
-  const kopfB=A*1.6;
-  const kr=perk?0:S.R.kreuze||0,uhr=A*1.7;
-  const links=8+A*2.7+kr*A*1.0+uhr,clip=links-A*.3,xk=links+A*4.2;
-  const pps=Math.max(1.8*kopfB/S.R.dtMin,Math.min(1.5*kopfB/(S.R.dtAlle||S.R.dtMin),14*kopfB),(w-xk)/6.2);   // Platz für die Köpfe: Drücke und, begrenzt, auch die schnellen Köpfe eines Laufs
-  return{A,cy,perk,xk,clip,pps,links,kopfB,h,y:s=>cy+2*A-s*A/2,kr}}
+  const R=S.R,perk=!melodisch(S.inst),namen=!!(S.th&&S.th.namenNoten),zaehlen=zaehlenAn(),platz=einst.platz>0?einst.platz:undefined,key=w+'x'+h+'|'+R.noten.length+'|'+(zaehlen?1:0)+'|'+(platz||0);
+  if(S.bahnC&&S.bahnC.key===key)return S.bahnC.L;
+  const nK=INSTRUMENTE[S.inst].knoepfe.length,meta={},G=NOTENSCHRIFT.glyphen;
+  const o={w,h,G,perk,platz,knoepfe:nK,tamburin:S.inst==='tamburin',namen:namen?n=>{const k=S.th.knoepfe[n.knopf];return k?k.name:null}:null,silben:zaehlen?R.vorSilben.concat(R.silben):null,meta};
+  if(S.bahnC&&S.bahnC.w===w&&S.bahnC.h===h)o.A=S.bahnC.L.A;
+  const B=bahnLage(R,o),A=B.A,cy=B.cy,kr=perk?0:R.kreuze||0;
+  const L={A,cy,perk,w,zaehlen,xk:B.xk,clip:B.clip,pps:B.pps,ppsA:B.ppsA,links:B.links,kopfB:A*1.6,h,y:s=>cy+2*A-s*A/2,kr,yn:cy+meta.yn*A,ynName:cy+meta.ynStd*A,bogen:meta.bogen,cyA:cy/A,hA:h/A,
+    taktAb:perk?null:taktAbstaende(R,G),pausen:perk?[]:R.pausen.map((_,k)=>pauseOrt(R,G,k,B.ppsA)),bahn:B};
+  S.bahnC={key,w,h,L};return L}
 /* eine Note zeichnen: form aus notenForm(), dir 'auf'|'ab', o {scale,fill,alpha,stufe,vz,stiel(Länge)}. Köpfe und Fähnchen der Schrift sind um KOPF_SK größer als im Notenbild (am Telefon gut zu sehen),
    Mitte und Breite des Kopfs bleiben die der früheren Ellipse (der Zielkreis passt weiter); Hälse und Fähnchen sitzen an den Ankerpunkten der Schrift. */
-function halsLage(px,py,dir,form,sc){
-  const A=L.A,sk=(form.kopf==='ganz'?GANZ_SK:KOPF_SK)*sc,hw=glyphe(KOPF_NAME[form.kopf]).w*sk*A/2,lw=A*.17,an=glyphe(form.kopf==='ganz'?'noteheadHalf':KOPF_NAME[form.kopf]).a;
-  return dir==='auf'?{sx:px+an.stemUpSE[0]*sk*A-hw-lw/2,sy:py-an.stemUpSE[1]*sk*A}:{sx:px-hw+an.stemDownNW[0]*sk*A+lw/2,sy:py-an.stemDownNW[1]*sk*A}}
+function halsLage(px,py,dir,form,sc){const h=halsLageA(NOTENSCHRIFT.glyphen,form,sc,dir);return{sx:px+h.dx*L.A,sy:py+h.dy*L.A}}
 /* Lage eines Balkens: gemeinsame Halsrichtung nach dem fernsten Kopf, Neigung nach dem Verlauf der Köpfe (höchstens 0,25), Hälse mindestens 3,5 A (und 0,75 A je weiterem Balken) bis zur Außenkante,
-   Dicke 0,5 A (wie im Notenbild). pts: [{px,py,sx,sy}], nb: Zahl der Balken (1 Achtel, 2 Sechzehntel, 3 Zweiunddreißigstel) */
-function balkenLage(pts,stufen,y4,nb){
-  const A=L.A,fern=stufen.reduce((m,s,k)=>Math.abs(s-4)>Math.abs(stufen[m]-4)?k:m,0),dir=stufen[fern]>=4?'ab':'auf',f=pts[0],l=pts[pts.length-1],lmin=A*(3.5+.75*((nb||1)-1));
-  const m=l.sx>f.sx?Math.max(-.25,Math.min(.25,.5*(l.py-f.py)/(l.sx-f.sx))):0;
-  let y0=dir==='auf'?Infinity:-Infinity;
-  for(const p of pts){const dx=m*(p.sx-f.sx),c=dir==='auf'?Math.min(p.sy-lmin,y4)-dx:Math.max(p.sy+lmin,y4)-dx;y0=dir==='auf'?Math.min(y0,c):Math.max(y0,c)}
-  return{dir,aussen:xx=>y0+m*(xx-f.sx),xf:f.sx,xl:l.sx,dirB:dir==='auf'?1:-1,dicke:A*.5}}
+   Dicke 0,5 A (wie im Notenbild); gerechnet in rein.js (balkenLageA). pts: [{px,py,sx,sy}], nb: Zahl der Balken (1 Achtel, 2 Sechzehntel, 3 Zweiunddreißigstel) */
+function balkenLage(pts,stufen,y4,nb){return balkenLageA(L.A,pts,stufen,y4,nb)}
 /* Balken zeichnen: der erste über alle Hälse, weitere Ebenen (Sechzehntel, Zweiunddreißigstel) über die Läufe der Köpfe mit mindestens so vielen Fähnchen, eine einzelne kürzere Note bekommt einen kurzen Teilbalken
    zur Gruppe hin (wie im Notenbild). fahnen: Zahl der Fähnchen je Kopf der Gruppe, sx: x der Hälse */
 function balkenZeichnenNote(x,B,alpha,sx,fahnen){
@@ -499,16 +497,16 @@ function bogenZeichnen(x,xa,xb,ya,yb,dir,alpha){
   const A=L.A,xm=(xa+xb)/2,ym=(ya+yb)/2,h=dir*Math.min(A*1.1,Math.max(A*.5,(xb-xa)*.1)),dk=dir*A*.22;
   x.save();x.globalAlpha=alpha;x.fillStyle=INK;x.beginPath();x.moveTo(xa,ya);x.quadraticCurveTo(xm,ym+h*1.6,xb,yb);x.quadraticCurveTo(xm,ym+h*1.6-dk*2,xa,ya);x.closePath();x.fill();x.restore()}
 /* Die 3 der Triole: in der Mitte der Gruppe, an der Außenseite des Balkens (hat die Gruppe einen) oder mit einer kurzen Klammer an den Hälsen */
-function triole3(x,xm,ye,dir,alpha){
-  const A=L.A,sk=1.2,g=glyphe('tuplet3'),y=Math.min(dir==='auf'?ye-A*.5:ye+A*.5+1.5*sk*A,L.h-A*.25);   // nie über den unteren Rand hinaus
+function triole3(x,xm,y,alpha){   // y: Grundlinie
+  const A=L.A,sk=1.2,g=glyphe('tuplet3');
   x.save();x.globalAlpha=alpha;zeichen(x,'tuplet3',xm-g.w*A*sk/2,y,sk,INK);x.restore()}
 function note(x,px,py,form,dir,o){
   const A=L.A,sc=o.scale||1,rx=A*.82*sc,lw=A*.17,sk=(form.kopf==='ganz'?GANZ_SK:KOPF_SK)*sc;
   x.save();x.globalAlpha=o.alpha===undefined?1:o.alpha;
-  if(o.stufe!==undefined){x.strokeStyle=INK;x.lineWidth=A*.12;
-    for(let s=-2;s>=o.stufe;s-=2){x.beginPath();x.moveTo(px-rx*1.6,L.y(s));x.lineTo(px+rx*1.6,L.y(s));x.stroke()}
-    for(let s=10;s<=o.stufe;s+=2){x.beginPath();x.moveTo(px-rx*1.6,L.y(s));x.lineTo(px+rx*1.6,L.y(s));x.stroke()}}
-  if(o.vz){const g=glyphe(VZ_NAME[o.vz]||'accidentalNatural');zeichen(x,VZ_NAME[o.vz]||'accidentalNatural',px-rx-A*.55-g.w*A*VZ_SK,py,VZ_SK)}
+  if(o.stufe!==undefined){x.strokeStyle=INK;x.lineWidth=A*.12;const lx=(glyphe(KOPF_NAME[form.kopf]).w*sk/2+HILFS_UEBER)*A;   // Hilfslinien: Kopf plus 0,4 A auf jeder Seite (Maß der Schrift), dicht stehende fließen zusammen
+    for(let s=-2;s>=o.stufe;s-=2){x.beginPath();x.moveTo(px-lx,L.y(s));x.lineTo(px+lx,L.y(s));x.stroke()}
+    for(let s=10;s<=o.stufe;s+=2){x.beginPath();x.moveTo(px-lx,L.y(s));x.lineTo(px+lx,L.y(s));x.stroke()}}
+  if(o.vz){const nm=vzName(o.vz),g=glyphe(nm);zeichen(x,nm,px-rx-A*.55-g.w*A*VZ_SK,py,VZ_SK)}
   const kopfName=KOPF_NAME[form.kopf],gk=glyphe(kopfName),hw=gk.w*sk*A/2,len=o.stiel||A*3.5;
   /* Hals: am Ankerpunkt der Schrift (rechts oben bei Hals nach oben, links unten sonst); o.stielY: Ende des Halses am Balken (dann kein Fähnchen) */
   const{sx,sy}=halsLage(px,py,dir,form,sc),ye=o.stielY!==undefined?o.stielY:dir==='auf'?py-len:py+len;
@@ -527,13 +525,13 @@ function noteName(x,px,py,dir,k,alpha,yn,len){
   let nx=px,y;
   if(dir==='ab')y=Math.max(yn+A*1.6,py-A*2.8);
   else if(py+A*2.7<=hm-A*.7)y=py+A*2.7;
-  else{nx=sx;y=Math.max(yn+A*1.6,py-len-A*1.0)}
+  else{nx=sx;y=Math.max(yn+A*1.6,py-len-A*1.45)}
   x.save();x.globalAlpha=alpha;x.font=`800 ${Math.round(A*1.35)}px system-ui,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
   x.lineWidth=A*.5;x.strokeStyle='rgba(255,255,255,.95)';x.strokeText(k.name,nx,y);x.fillStyle=k.schrift==='#fff'?k.farbe:'#8a6a00';x.fillText(k.name,nx,y);x.restore()}
 /* Pause nach ihrem Wert in Achteln (wie pauseName im Notenbild): Ganze (8) hängt an der vierten Linie, die übrigen stehen auf der Mitte; punktierte Werte tragen einen Punkt, Triolenwerte das Zeichen des nächsten einfachen Werts */
-const PAUSE_ZEICHEN=[[8,'restWhole',0],[6,'restHalf',1],[4,'restHalf',0],[3,'restQuarter',1],[2,'restQuarter',0],[1.5,'rest8th',1],[1,'rest8th',0],[.75,'rest16th',1],[.5,'rest16th',0],[.25,'rest32nd',0],[4/3,'restQuarter',0],[2/3,'rest8th',0],[1/3,'rest16th',0]];
-function pause(x,px,achtel){
-  const A=L.A,cy=L.cy,f=PAUSE_ZEICHEN.find(q=>Math.abs(q[0]-achtel)<1e-6)||PAUSE_ZEICHEN[8],name=f[1],g=glyphe(name),py=name==='restWhole'?L.y(6):cy;
+/* Pause nach ihrem Wert in Achteln (pauseZeichen in rein.js, wie pauseName im Notenbild); Ort und Zeichen nach pauseOrt (Mitte ihrer Zeit, nie über einen Taktstrich oder ein Vorzeichen hinaus) */
+function pause(x,px,q){
+  const A=L.A,cy=L.cy,f=pauseZeichen(q.achtel),name=f[1],g=glyphe(name),py=cy+q.py*A;
   x.save();x.globalAlpha=.85;zeichen(x,name,px-g.w*A/2,py,1,INK);
   if(f[2])zeichen(x,'augmentationDot',px+g.w*A/2+A*.25,py-A*.3,1,INK);
   x.restore()}
@@ -578,14 +576,16 @@ function zeichne(g){
   x.save();x.beginPath();x.rect(clip,0,w-clip,h);x.clip();
   const oben=perk?cy-A*2:y(8),unten=perk?cy+A*2:y(0);
   x.strokeStyle='rgba(43,33,24,.5)';x.lineWidth=A*.1;
-  for(const t of R.taktlinien){const bx=px(t)-A*TAKT_VOR;if(bx<clip-5||bx>w+5)continue;x.beginPath();x.moveTo(bx,oben);x.lineTo(bx,unten);x.stroke()}
+  R.taktlinien.forEach((t,k)=>{const bx=px(t)-A*(L.taktAb?L.taktAb[k]:TAKT_VOR);if(bx<clip-5||bx>w+5)return;x.beginPath();x.moveTo(bx,oben);x.lineTo(bx,unten);x.stroke()})
   // Zählzeiten über dem Takt
-  const yn=Math.max(A*1.0,oben-A*(S.th&&S.th.namenNoten?4.7:3.6));let aktuell=null;   // mit Namen über den Noten rücken die Zählzeiten höher
-  for(const k of ticksAlle)if(k.t<=g+.001)aktuell=k;
-  for(const k of ticksAlle){const bx=px(k.t);if(bx<clip-10||bx>w+10)continue;const jetzt=k===aktuell;
-    x.fillStyle=jetzt?'#d9731a':'rgba(43,33,24,.62)';x.font=`${jetzt||k.zahl===1?'800':'600'} ${Math.round(A*(jetzt?1.45:k.zahl===1?1.25:1.0))}px system-ui,sans-serif`;
-    if(!(g<0&&jetzt))x.fillText(String(k.zahl),bx,yn)}
-  for(const p of R.pausen)if(!perk){const bx=p.d?px(p.t+p.d/2):px(p.t)+A*.6;if(bx>clip-20&&bx<w+20)pause(x,bx,p.achtel)}   // die Pause steht in der Mitte ihrer Zeit
+  const yn=L.ynName,ynZ=L.yn;let aktuell=null;   // yn: Höhe der Zählzeiten und der Namen, wenn nichts höher steht (mit Namen über den Noten rücken sie höher); ynZ: wo die Zeile wirklich steht (über allem, was in der Bahn steht)
+  const zeile=zaehlenAn()?R.vorSilben.concat(R.silben):ticksAlle.map(k=>({t:k.t,text:String(k.zahl),gross:true,zahl:k.zahl}));   // die Hauptzählzeiten groß, mit Unterteilung dazwischen die Silben klein
+  for(const k of zeile)if(k.t<=g+.001)aktuell=k;
+  for(const k of zeile){const bx=px(k.t);if(bx<clip-10||bx>w+10)continue;const jetzt=k===aktuell,gr=k.gross;
+    x.fillStyle=jetzt?'#d9731a':gr?'rgba(43,33,24,.62)':'rgba(43,33,24,.55)';
+    x.font=`${jetzt||(gr&&k.zahl===1)?'800':'600'} ${T.zeileSchrift(k,jetzt,A)}px system-ui,sans-serif`;
+    if(!(g<0&&jetzt&&gr))x.fillText(k.text,bx,ynZ)}
+  R.pausen.forEach((p,k)=>{if(perk)return;const q=L.pausen[k],bx=px(q.ta)+q.ox*A;if(bx>clip-20&&bx<w+20)pause(x,bx,{achtel:p.achtel,py:q.py})});   // die Pause steht in der Mitte ihrer Zeit (nie über einen Taktstrich oder ein Vorzeichen hinaus)
   if(S.balken)balkenZeichnen(x,gk,px,{stehtI,abI,noteY,rr,okI});
   // Noten
   const xKopf=i=>stehtI(i)||abI(i)>=0?xk:px(alle[i].t);
@@ -624,18 +624,20 @@ function zeichne(g){
     for(const i of R.laeufe||[]){
       const n=alle[i];if(!n||!n.lauf||abI(i)>=1)continue;
       const bis=n.lauf.bis,xa=xKopf(i),xb=xKopf(bis);if(xb<clip-A||xa>w+A)continue;
-      let oben2=1e9,unten2=-1e9,ab2=0,k2=0;for(let j=i;j<=bis&&j<alle.length;j++){const q=alle[j],yy=y(q.stufe);oben2=Math.min(oben2,yy);unten2=Math.max(unten2,yy);if(q.stufe>=4)ab2++;k2++}
-      const d=ab2*2>k2?-1:1,yy=Math.min(Math.max(d<0?oben2-A*1.1:unten2+A*1.1,A*.6),h-A*.45),al=z[i].fertig&&z[i].druck==null?.3:1;
-      bogenZeichnen(x,xa-A*.3,xb+A*.5,yy,yy,d,al*.95)}
+      const q=L.bogen&&L.bogen.get(i);if(!q)continue;
+      const al=z[i].fertig&&z[i].druck==null?.3:1;
+      bogenZeichnen(x,xa-A*.3,xb+A*.3,cy+q.y*A,cy+q.y*A,q.d,al*.95)}
     /* Triolen: die 3 an der Außenseite des Balkens, ohne Balken oben über den Köpfen */
     for(const t of(S.bg&&S.bg.tri)||[]){
       if(t.i.some(i=>stehtI(i)||abI(i)>=0))continue;
       const xs=t.i.map(i=>px(alle[i].t));if(xs[2]<clip||xs[0]>w)continue;
       const xm=(xs[0]+xs[2])/2,al=z[eigner(t.i[0])].fertig&&z[eigner(t.i[0])].druck==null?.3:1;
-      if(t.gruppe!==null&&BG.has(t.gruppe)){const G=BG.get(t.gruppe),k0=G.g.indexOf(t.i[0]),k2=G.g.indexOf(t.i[2]),xb=(G.sx[k0]+G.sx[k2])/2;triole3(x,xb,G.B.aussen(xb),G.B.dir,al)}
+      if(t.gruppe!==null&&BG.has(t.gruppe)){const G=BG.get(t.gruppe),k0=G.g.indexOf(t.i[0]),k2=G.g.indexOf(t.i[2]),xb=(G.sx[k0]+G.sx[k2])/2,Y=i=>(y(alle[i].stufe)-cy)/A;
+        const kopfY=G.B.dir==='auf'?Math.max(...t.i.map(Y))+.65:Math.min(...t.i.map(Y))-.65;
+        triole3(x,xb,cy+A*trioleGrundlinie(G.B.dir,(G.B.aussen(xb)-cy)/A,kopfY,L.cyA,L.hA),al)}
       else{const oben3=Math.min(...t.i.map(i=>y(alle[i].stufe)))-A*(4.6),yb=Math.max(oben3,A*1.3);
         x.save();x.globalAlpha=al;x.strokeStyle=INK;x.lineWidth=A*.12;x.beginPath();x.moveTo(xs[0],yb+A*.5);x.lineTo(xs[0],yb);x.lineTo(xm-A*.9,yb);x.moveTo(xm+A*.9,yb);x.lineTo(xs[2],yb);x.lineTo(xs[2],yb+A*.5);x.stroke();x.restore();
-        triole3(x,xm,yb-A*1.55,'ab',al)}}}
+        triole3(x,xm,Math.min(yb+A*.75,L.h-A*.25),al)}}}
   x.restore();
   // Spiellinie und Zielkreis (Tamburin: je Knopf einer, in dessen Farbe); die Flöte hat einen Kreis auf der Höhe der stehenden oder nächsten Note
   let ziel=alle.findIndex((n,i)=>stehtI(i));if(ziel<0)ziel=alle.findIndex((n,i)=>!z[i].fertig);let zy=cy;
@@ -676,7 +678,7 @@ function zeichne(g){
 /* Längenbalken in der Notenzeile: hinter der Note, über den Notenlinien, so hoch wie der Zielkreis, halb durchsichtig (30 Prozent); beginnt mit rundem Ende an der Note und läuft mit ihr in den Kreis.
    Eine gehaltene Note steht im Kreis, ihr Balken wird kürzer und beim Halten gleichmäßig kräftiger (100 Prozent bei voll erfülltem Halten). Linien und Taktstriche werden über dem Balken dünn nachgezogen. */
 /* Die Taktlinie steht (in Zeilenabständen A) vor dem Kopf der ersten Note des Takts, nicht durch ihn: sonst sähe ein Hals nach unten wie zwei Hälse aus */
-const TAKT_VOR=1.45;
+const TAKT_VOR=T.TAKT_VOR;
 function balkenRand(x,bx,by,w,hh){const r=Math.min(hh/2,w/2);x.beginPath();x.moveTo(bx+r,by);x.lineTo(bx+w-r,by);x.arc(bx+w-r,by+r,r,-1.5708,1.5708);x.lineTo(bx+r,by+hh);x.arc(bx+r,by+r,r,1.5708,4.7124);x.closePath()}
 function balkenZeichnen(x,g,px,H){
   const{A,clip,xk,pps,cy,perk}=L,z=S.runde.zustand,alle=S.R.noten,W=x.canvas.width/(window.devicePixelRatio||1),r=H.rr;
@@ -694,7 +696,7 @@ function balkenZeichnen(x,g,px,H){
     x.globalAlpha=alpha;x.fillStyle=farbe;x.fill();x.lineWidth=A*.08;x.strokeStyle=farbe;x.globalAlpha=Math.min(1,alpha+.25);x.stroke();
     x.save();balkenRand(x,x0,yy-r,x1-x0,2*r);x.clip();x.strokeStyle=INK;x.globalAlpha=.55;x.lineWidth=A*.06;
     for(const ly of linien){x.beginPath();x.moveTo(x0,ly);x.lineTo(x1,ly);x.stroke()}
-    x.lineWidth=A*.1;for(const t of S.R.taktlinien){const bx=px(t)-A*TAKT_VOR;if(bx<x0||bx>x1)continue;x.beginPath();x.moveTo(bx,perk?cy-A*2:L.y(8));x.lineTo(bx,perk?cy+A*2:L.y(0));x.stroke()}
+    x.lineWidth=A*.1;S.R.taktlinien.forEach((t,k)=>{const bx=px(t)-A*(L.taktAb?L.taktAb[k]:TAKT_VOR);if(bx<x0||bx>x1)return;x.beginPath();x.moveTo(bx,perk?cy-A*2:L.y(8));x.lineTo(bx,perk?cy+A*2:L.y(0));x.stroke()});
     x.restore();x.restore()}}
 function staffLinien(x,w,h,perk){
   const A=L.A,cy=L.cy;x.strokeStyle=INK;x.lineWidth=A*.1;x.globalAlpha=.75;
@@ -729,6 +731,8 @@ const groesser=()=>{if(!S&&!U&&!K&&!tot)zeichne(0)};
    Ablauf (rein: ablaufSchritt in rein.js): Angebot (erstes Mal je Instrument und Stufe) -> Kennenlernen (ohne Tempo und Punkte) -> Einstimmen (ruhiger Schlag, die Verzögerung des Geräts wird eingemessen) -> Bereit („Los“, daneben „Erst üben“) -> Runde.
    Optionen dazu: einstimmen (true oder Funktion), verzoegerung() künstliche Verzögerung in ms (zum Messen), frageSekunden() Dauer bis zur Frage im Kennenlernen (Standard 60), drueckeMin() Mindestzahl der Plätze im Einstimmen (0: jeder Knopf einmal). */
 let U=null; // laufende Übung
+/* Zählen anzeigen (Unterteilung der Zählzeiten in der Zeile über den Noten: „1 te und te 2 …“): was das Kind gewählt hat (einst.zaehlen), sonst in der Profi-Fassung an, in der einfachen aus (wie bisher nur die Hauptzählzeiten) */
+function zaehlenAn(){return typeof einst.zaehlen==='boolean'?einst.zaehlen:einst.fassung==='profi'}
 function einstimmenAn(){return typeof opt.einstimmen==='function'?!!opt.einstimmen():!!opt.einstimmen}
 const uhr=()=>{const c=ktx();return c?c.currentTime:performance.now()/1000};
 const kuenstlich=()=>{const v=opt.verzoegerung?+opt.verzoegerung():0;return Number.isFinite(v)?v:0};
@@ -1322,7 +1326,7 @@ document.addEventListener('keydown',tasteAn);document.addEventListener('keyup',t
 document.addEventListener('visibilitychange',sichtbar);window.addEventListener('resize',groesser);
 $('stopp').addEventListener('click',abbrechen);
 const api={laden,starten:(e0,probe)=>kurbelAn()&&e0.instrument==='drehorgel'&&e0.kurbel?kurbelStart(e0,probe):einstimmenAn()?uebungStart(e0,probe):rundeStarten(e0,probe),abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),klickProbe,laeuft:()=>!!(S||U||K),gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,fassungFuer,fassungSpeichern,laeufeFuer,stufeFuer,stufeMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
-window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},get schwer(){return S?S.schwer:null},get th(){return S?S.th:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get uebung(){return U},uhr,get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],klicks:[],get einstellungen(){return Object.assign({},einst)},api:T};
+window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},get schwer(){return S?S.schwer:null},get th(){return S?S.th:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get lage(){return S&&S.bahnC?S.bahnC.L:null},get uebung(){return U},uhr,get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],klicks:[],get einstellungen(){return Object.assign({},einst)},api:T};
 knoepfeBauen();zeichne(0);
 return api}
 

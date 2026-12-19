@@ -896,3 +896,13 @@ test('Doppeltipp-Zoom gesperrt: die Seite setzt html{touch-action:manipulation} 
   assert.match(fs.readFileSync(path.join(w,'werkstatt/takt/index.html'),'utf8'),/html\{touch-action:manipulation\}/);
   const kern=fs.readFileSync(path.join(w,'ansicht/notenspiel/kern.js'),'utf8');
   for(const m of kern.matchAll(/touch-action:([a-z-]+)/g))assert.ok(['manipulation','none'].includes(m[1]),'touch-action im Kern: '+m[1])});
+
+test('Takt-Werkstatt: Regler „Platz je kürzester Note“ (0,8 bis 2 Kreisdurchmesser) und „Zählen anzeigen“ stehen in der Seite, beide Werte stehen in der Adresse (?platz=, ?zaehlen=)',()=>{
+  const fs=require('node:fs'),path=require('node:path'),w=path.join(__dirname,'..'),html=fs.readFileSync(path.join(w,'werkstatt/takt/index.html'),'utf8'),js=fs.readFileSync(path.join(w,'werkstatt/takt/takt.js'),'utf8');
+  assert.match(html,/id="e-platz" type="range" min="0\.8" max="2"/);assert.match(html,/Platz je kürzester Note in Kreisdurchmessern/);assert.match(html,/id="w-zaehlen"/);
+  assert.match(js,/PARAM\.get\('platz'\)/);assert.match(js,/PARAM\.get\('zaehlen'\)/);assert.match(js,/q\.set\('platz'/);assert.match(js,/q\.set\('zaehlen'/);
+  /* der Kern bekommt platz und zaehlen mit den übrigen Einstellungen (Object.assign({},einst,…)) und gibt platz an die Breite der Bahn weiter */
+  const kern=fs.readFileSync(path.join(w,'ansicht/notenspiel/kern.js'),'utf8');
+  assert.match(kern,/platz=einst\.platz>0\?einst\.platz:undefined/);assert.match(kern,/function zaehlenAn\(\)\{return typeof einst\.zaehlen==='boolean'\?einst\.zaehlen:einst\.fassung==='profi'\}/);
+  /* platz in Kreisdurchmessern: zwei Drücke stehen platz·Durchmesser auseinander (ohne die Untergrenze des Spiels) */
+  assert.equal(T.druckAbstandA(1,2),2*2*1.55);assert.equal(T.druckAbstandA(1,.8),.8*2*1.55);assert.equal(T.druckAbstandA(1),2*1.55+.4);assert.equal(T.druckAbstandA(2),Math.max(2*1.1+.4,2.88))});
