@@ -4,6 +4,15 @@ const { spieleRunde, stimmeEin } = require('./hilfen/notenspiel');
 
 const ohneFehler = (page) => { const f = []; page.on('pageerror', (e) => f.push(String(e))); page.on('console', (m) => { if (m.type() === 'error') f.push(m.text()); }); return f; };
 
+/* Jede gestartete Tonquelle mit der Verstärkung des Verstärkers, an dem sie hängt */
+const SPION = () => {
+  const st = AudioBufferSourceNode.prototype.start, verb = new WeakMap(), con = AudioNode.prototype.connect;
+  window.__quellen = [];
+  AudioNode.prototype.connect = function (n, ...r) { if (this instanceof AudioBufferSourceNode && n instanceof GainNode) verb.set(this, n); return con.call(this, n, ...r); };
+  AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer) window.__quellen.push({ dauer: this.buffer.duration, gain: verb.get(this) ? verb.get(this).gain.value : null }); return st.apply(this, a); };
+};
+const MINDESTABSTAND = Math.pow(10, -10 / 20);   // Begleitung mindestens 10 dB unter den eigenen Tönen (eingestellt sind 14 dB, „mittel“ 10 dB)
+
 test.describe('Werkstatt: Notenspiel', () => {
   test('die Seite lädt, das Menü steht, die Knöpfe des Instruments sind da', async ({ page }) => {
     const fehler = ohneFehler(page);
@@ -711,6 +720,52 @@ test.describe('Werkstatt: Fassungen im Notenspiel (einfach, Profi)', () => {
     expect(k.triolen).toBe(6);
     expect(k.takt).toBe('4/4');
     expect(k.zaehler).toBe(4);   // „eins, zwei, drei, vier“
+    await page.keyboard.press('Escape');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Begleitung in der Takt-Werkstatt: Zeile „Begleitung“ (leise, mittel, gemerkt) nur beim Mitspielen; die Aufnahme klingt nach der gemessenen Lautstärke mindestens 10 dB leiser als die eigenen Töne (nicht mehr geschätzt)', async ({ page }) => {
+    test.setTimeout(120000);
+    const fehler = ohneFehler(page);
+    await page.addInitScript(SPION);
+    await page.goto('/werkstatt/takt/index.html?ohne=1&stueck=marsch&fassung=einfach&instrument=floete&spielart=selbst');
+    await page.evaluate(() => localStorage.removeItem('nuss-werkstatt-takt'));
+    await page.reload();
+    await page.locator('#w-tempo .chip', { hasText: 'Marsch' }).click();
+    await expect(page.locator('#zeile-begleitung')).toBeHidden();   // selbst spielen: keine Begleitung
+    await page.locator('#w-stufe .chip', { hasText: 'Mitspielen' }).click();
+    await expect(page.locator('#zeile-begleitung')).toBeVisible();
+    await expect(page.locator('#w-begleitung .chip')).toHaveText(['Leise', 'Mittel']);
+    await page.locator('#w-begleitung .chip[data-begleitung="mittel"]').click();
+    await page.locator('#start').click();
+    await page.waitForFunction(() => window.__takt && (window.__takt.phase === 'einzaehlen' || window.__takt.phase === 'lauf'), null, { timeout: 20000 });
+    await page.waitForFunction(() => window.__takt.phase === 'lauf');
+    await page.keyboard.down('Space'); await page.waitForTimeout(120); await page.keyboard.up('Space'); await page.waitForTimeout(1000);
+    const q = await page.evaluate(() => window.__quellen.slice());
+    const aufn = q.filter(x => x.dauer > 4), eigen = q.filter(x => x.dauer < 4 && Math.abs(x.gain - 0.9) < 1e-6);
+    expect(aufn.length).toBe(1); expect(eigen.length).toBeGreaterThan(0);
+    const soll = await page.evaluate(() => Takt.begleitGain(window.__takt.einstellungen.stueck.datei, 'floete', 'mittel'));
+    expect(aufn[0].gain).toBeCloseTo(soll, 5);
+    expect(aufn[0].gain / eigen[0].gain).toBeLessThan(MINDESTABSTAND);
+    expect(aufn[0].gain).toBeLessThan(0.5);   // nicht mehr das geschätzte 0,9 und nicht 0,3 für alles
+    expect(JSON.parse(await page.evaluate(() => localStorage.getItem('nuss-werkstatt-takt') || '{}')).begleitungsstufe).toBe('mittel');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Seite „Fassungen“: „mit Orchester“ spielt die Aufnahme nach der gemessenen Lautstärke leise unter den eigenen Tönen', async ({ page }) => {
+    test.setTimeout(90000);
+    const fehler = ohneFehler(page);
+    await page.addInitScript(SPION);
+    await page.goto('/werkstatt/fassungen/index.html');
+    await page.waitForFunction(() => window.__fassungen && window.__fassungen.bereit, null, { timeout: 20000 });
+    await page.locator('#k-marsch .fassung[data-art="einfach"] button[data-aktion="mit"]').click();
+    await page.waitForFunction(() => window.__takt && (window.__takt.phase === 'einzaehlen' || window.__takt.phase === 'lauf'), null, { timeout: 20000 });
+    await page.waitForFunction(() => window.__takt.phase === 'lauf');
+    await page.keyboard.down('Space'); await page.waitForTimeout(120); await page.keyboard.up('Space'); await page.waitForTimeout(1000);
+    const q = await page.evaluate(() => window.__quellen.slice());
+    const aufn = q.filter(x => x.dauer > 4), eigen = q.filter(x => x.dauer < 4 && Math.abs(x.gain - 0.9) < 1e-6);
+    expect(aufn.length).toBe(1); expect(eigen.length).toBeGreaterThan(0);
+    expect(aufn[0].gain / eigen[0].gain).toBeLessThan(MINDESTABSTAND);
     await page.keyboard.press('Escape');
     expect(fehler).toEqual([]);
   });
