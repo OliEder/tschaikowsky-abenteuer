@@ -25,7 +25,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
      auftrag:{lines:['G|Wunderbar! Ohne die übrigen Blätter kann ich die nächsten Stücke nämlich nicht proben.','G|Bring Tschaikowski noch zwei, bevor wir mit dem Bühnenbild proben. Ballettmeister Iwanow wartet schon darauf.'],optionen:[
        {text:'Das mache ich!',weiter:'woerter'}]},
      woerter:{lines:['G|Eins noch: Wer Musik macht, muss sagen können, wie sie klingt. Ist sie schnell oder langsam? Laut oder leise? Hoch oder tief?','G|Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.'],wissen:'beschreiben',
-       verweis:['G|Die drei Wortpaare kennst du ja schon. Sie stehen in deinem Notizbuch.'],optionen:[
+       verweis:['G|Schnell oder langsam, laut oder leise, hoch oder tief: So beschreibt man Musik.'],optionen:[
        {text:'Verstanden!',weiter:'frage'}]},
      frage:{lines:['G|Dann sag du mir: Wie war die Ouvertüre eben?'],optionen:[
        {text:'Schnell und leise',weiter:'richtig'},
@@ -36,12 +36,12 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
      richtig:{lines:['G|Genau! Schnell und eher leise. Dazu klang sie hoch und hell.'],optionen:[
        {text:'Und warum hell?',weiter:'hell'}]},
      hell:{lines:['G|In der Ouvertüre haben die tiefsten Streicher Pause, die Celli und die Kontrabässe.','G|Darum klingt sie so leicht. Und jetzt: Viel Glück bei der Suche!'],wissen:'ouverture',
-       verweis:['G|Warum die Ouvertüre so hell klingt, steht in deinem Notizbuch. Viel Glück bei der Suche!'],optionen:[
+       verweis:['G|Hell klingt sie, weil die Celli und die Kontrabässe Pause haben. Viel Glück bei der Suche!'],optionen:[
        {text:'Ich helfe Ihnen!',setzt:['auftrag2'],ende:true}]}}},
    {id:'dirigent',art:'gespraech',x:100,y:92,cap:'Dirigent',figur:'dirigent',zeige:{wenn:['auftrag2']},
     start:[{wenn:['akt3_ende'],nicht:['auftrag4'],knoten:'stimmen'},{knoten:'hallo'}],
     knoten:{
-     hallo:{lines:['G|Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.'],optionen:[
+     hallo:{lines:['G|Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.'],verweis:['G|Ja, was gibt es?'],optionen:[
        {text:'Wie beschreibt man Musik?',weiter:'woerter'},
        {text:'Wer ist Iwanow?',weiter:'iwanow'},
        {text:'Wie sitzt ein Orchester?',braucht:['auftrag4'],weiter:'sitzen'},
@@ -52,16 +52,16 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
      generalprobe:{lines:['G|Morgen ist Generalprobe. Für zwei Tänze fehlen mir aber noch die Noten: für einen schnellen, stampfenden und für einen ganz zarten.','G|Tschaikowski hat sechs Blätter auf seinem Pult. Hilf ihm, die letzten beiden zu finden!'],optionen:[
        {text:'Wer sitzt hier eigentlich alles?',weiter:'familien'}]},
      familien:{lines:['G|Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk.','G|Streicher streicht oder zupft man, Holz- und Blechbläser bläst man, und das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta.'],wissen:'familien',
-       verweis:['G|Die vier Familien stehen in deinem Notizbuch.'],optionen:[
+       verweis:['G|Streicher, Holzbläser, Blechbläser und Schlagwerk: Das sind die vier Familien.'],optionen:[
        {text:'Ich helfe Ihnen!',setzt:['auftrag4'],ende:true}]},
      sitzen:{lines:['G|Jede Familie hat meistens ihren Platz. Vorn bei mir sitzen die Streicher, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk.','G|Warum? Die leisen Instrumente sitzen vorn und die lauten hinten, damit sie die leisen nicht übertönen.'],wissen:'sitzordnung',
-       verweis:['G|Wer wo sitzt, steht in deinem Notizbuch.'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]},
+       verweis:['G|Vorn sitzen die leisen Streicher, ganz hinten das laute Schlagwerk.'],optionen:[
+       {text:'Danke!',ende:true}]},
      woerter:{lines:['G|Schnell oder langsam, laut oder leise, hoch oder tief.','G|Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.'],wissen:'beschreiben',
-       verweis:['G|Die drei Wortpaare? Die stehen in deinem Notizbuch.'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]},
+       verweis:['G|Wie klingt die Musik? Schnell oder langsam, laut oder leise, hoch oder tief.'],optionen:[
+       {text:'Danke!',ende:true}]},
      iwanow:{lines:['G|Lew Iwanow ist unser Ballettmeister. Er denkt sich die Tänze aus und übt sie mit euch Kindern.','G|Heute probt er mit den Tänzern aus dem Reich der Süßigkeiten.'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]}}},
+       {text:'Danke!',ende:true}]}}},
    /* Stück A von Blatt 3: das Dirigentenpult (schnell und langsam, laut und leise), zwei Durchgänge, kein Scheitern; das Orchester probt dabei */
    {id:'pult',art:'raetsel',x:80,y:56,cap:'Dirigentenpult',flaeche:[[70,50,92,80]],braucht:['auftrag2'],gibt:'blatt3_a',
     sperrgrund:'G|Das Pult brauche ich gleich selbst. Einen Moment noch!',

@@ -20,7 +20,7 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      'D|Das ist der Marsch aus dem neuen Ballett! Schreib dir die Noten ruhig auf.']},
    /* Akt 3: eine neue Walze, der Trepak (Blatt 7 in Akt 4; hier nur zum Hören) */
    {id:'drehorgel_trepak',akt:3,art:'hoeren',melodie:'trepak',fassung:'drehorgel',nennt:true,flagge:'hat_gehoert',x:65,y:66,zeige:{wenn:['auftrag3']},cap:'Drehorgel',e:'🎶',lines:[
-     'E|Der Drehorgelspieler hat eine neue Walze eingelegt. Den wilden, schnellen Tanz kennst du schon aus dem Ballettsaal.',
+     'E|Der Drehorgelspieler hat eine neue Walze eingelegt. Sie spielt einen wilden, schnellen Tanz.',
      'D|Der Trepak, ein russischer Tanz! In vielen Aufführungen tanzen dazu die Zuckerstangen.']},
    {id:'spieler',art:'gespraech',x:45,y:76,cap:'Drehorgelspieler',flaeche:[[40,55,52,83]], // er ist ins Marktbild gemalt (links an der Orgel), keine eigene Figur im Raum; die Fläche liegt über ihm
 

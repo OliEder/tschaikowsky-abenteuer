@@ -344,26 +344,26 @@ test('Teedame aus England: das Heimweh ist eine Nachfrage; sie erscheint nach de
   assert.deepEqual(teeOpt(z,'hallo'),['Woher kommt der Tee?','Gern, eine Tasse bitte!','Auf Wiedersehen!'],'vor der Auskunft keine Nachfrage nach England');
   assert.equal(teeSpiele(z,'hallo','Woher kommt der Tee?'),'tee');
   assert.deepEqual(teeOpt(z,'tee'),['Vermissen Sie England manchmal?','Danke!'],'die Nachfrage steht gleich nach der Auskunft');
-  assert.equal(teeSpiele(z,'tee','Danke!'),'hallo');
+  assert.equal(teeSpiele(z,'tee','Danke!'),null,'Danke beendet das Gespräch, es führt nicht zur Begrüßung zurück');
   assert.deepEqual(teeOpt(z,'hallo'),['Vermissen Sie England manchmal?','Gern, eine Tasse bitte!','Auf Wiedersehen!'],'die Frage nach dem Tee ist weg, die Nachfrage bleibt, solange sie nicht beantwortet ist');
   assert.equal(teeSpiele(z,'hallo','Vermissen Sie England manchmal?'),'heimweh');
   const h=WELT.knoten(z,RAEUME,'teedame','heimweh').lines.join(' ');
   assert.match(h,/Heimweh|Manchmal, ja/);assert.match(h,/Dose mit dem Tee von zu Hause/);assert.match(h,/schwarz und kräftig/);assert.match(h,/Schuss Milch/);
   assert.ok(!/Earl|Bergamotte/.test(h),'kein Earl Grey im Text (ungeklärt, Auftraggeber entscheidet)');
-  assert.equal(teeSpiele(z,'heimweh','Das klingt gemütlich!'),'hallo');
+  assert.equal(teeSpiele(z,'heimweh','Das klingt gemütlich!'),null);
   assert.deepEqual(teeOpt(z,'hallo'),['Gern, eine Tasse bitte!','Auf Wiedersehen!'],'beide Fragen sind beantwortet und kommen nicht wieder');
 });
 test('Teedame aus England: die Nachfrage lässt sich auch gleich nach der Auskunft stellen und kommt danach nirgends wieder',()=>{
   const z=teeAmTisch();
-  assert.equal(teeSpiele(z,'hallo','Woher kommt der Tee?','Vermissen Sie England manchmal?','Das klingt gemütlich!'),'hallo');
+  assert.equal(teeSpiele(z,'hallo','Woher kommt der Tee?','Vermissen Sie England manchmal?','Das klingt gemütlich!'),null);
   assert.deepEqual(teeOpt(z,'hallo'),['Gern, eine Tasse bitte!','Auf Wiedersehen!']);
   assert.ok(!z.flaggen.akt3_ende&&!z.flaggen.tee_gehoert,'das Gespräch setzt keine Flagge und löst nichts aus');
   assert.equal(teeSpiele(z,'hallo','Gern, eine Tasse bitte!','Danke schön!'),null,'die Tasse ist immer zu haben, auch wiederholt');
   assert.deepEqual(teeOpt(z,'hallo'),['Gern, eine Tasse bitte!','Auf Wiedersehen!']);
 });
 test('Teedame aus England: kein Verweissatz auf das Notizbuch; die Frage nach dem Tee verschwindet, sobald das Wissen gelesen ist (wie bei Grischa)',()=>{
-  for(const[kid,n]of Object.entries(teedame().knoten)){assert.equal(n.verweis,undefined,kid+': kein verweis');
-    for(const l of n.lines)assert.ok(!/Notizbuch|schon (erzählt|gesagt|gefragt|gehört)|wie gesagt|das weißt du/i.test(l),kid+': '+l)}
+  for(const[kid,n]of Object.entries(teedame().knoten)){if(kid==='hallo')assert.equal(n.verweis.length,1,'hallo: eine kurze Anrede für das nächste Ansprechen');else assert.equal(n.verweis,undefined,kid+': kein verweis');
+    for(const l of [...n.lines,...(n.verweis||[])])assert.ok(!/Notizbuch|schon (erzählt|gesagt|gefragt|gehört)|wie gesagt|das weißt du/i.test(l),kid+': '+l)}
   const z=teeAmTisch();const k=WELT.knoten(z,RAEUME,'teedame','tee');assert.equal(k.wissen,'tee_herkunft');assert.equal(k.wiederholt,false);
   WELT.gelesen(z,'tee_herkunft');assert.ok(!teeOpt(z,'hallo').includes('Woher kommt der Tee?'),'die beantwortete Frage wird nicht mehr angeboten');
 });

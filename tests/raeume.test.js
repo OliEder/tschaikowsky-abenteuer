@@ -155,7 +155,7 @@ test('Gemälde und Plakat nennen nur, was im Bild zu sehen ist, und verraten das
   assert.ok(!/Darunter|\d{4}.*Schloss|1892/.test(plakat),'Plakat: '+plakat); // seit K24 nennt das Plakat Titel, zwei Akte und Komponisten (steht darauf)
 });
 
-test('Gespräche: Wissen kommt einmal ganz, danach ein kurzer Verweis aufs Notizbuch; keine Antwort trägt eine Merkflagge nicht gelernt (die Anfangsszene läuft nur einmal)',()=>{
+test('Gespräche: Wissen kommt einmal ganz, danach eine kurze Wiederholung in anderen Worten (nie ein Verweis aufs Notizbuch, nie „das weißt du schon“); keine Antwort trägt eine Merkflagge nicht gelernt (die Anfangsszene läuft nur einmal)',()=>{
   for(const[rid,o]of alleOrte().filter(([,o])=>o.art==='gespraech')){
     /* Ausnahme (18.12.2026, Grischa): Führt jede Antwort auf einen Wissensknoten nur mit nicht gelernt:<wissen> hin, kann der Knoten nie ein zweites Mal kommen; er braucht dann keinen Verweis. */
     const nurEinmal=kid=>{const n=o.knoten[kid],hin=antworten(o).filter(a=>a.weiter===kid);return!!n.wissen&&hin.length>0&&hin.every(a=>(a.nicht||[]).includes('gelernt:'+n.wissen))};
@@ -165,7 +165,7 @@ test('Gespräche: Wissen kommt einmal ganz, danach ein kurzer Verweis aufs Notiz
       const w=rid+'.'+o.id+':'+kid;
       if(nurEinmal(kid)){assert.equal(n.verweis,undefined,w+': die Wahl ist nach dem Lesen weg, kein verweis nötig');continue}
       assert.ok(Array.isArray(n.verweis)&&n.verweis.length===1,w+' ohne verweis');
-      assert.ok(/Notizbuch/.test(n.verweis[0]),w+': der Verweis nennt das Notizbuch nicht');
+      assert.ok(!/Notizbuch|schon (erzählt|gesagt|gefragt|gehört|aufgeschrieben)|habe ich dir|weißt du (doch|schon)|kennst du .* schon/i.test(n.verweis[0]),w+': der Verweis sagt dem Kind, dass es etwas schon weiß: '+n.verweis[0]); // Durchsicht 19.12.2026: erledigte Fragen verschwinden, bei offenem Rätsel eine Nachfrage in anderen Worten
       assert.ok(n.verweis[0].length<n.lines.join(' ').length,w+': der Verweis ist nicht kürzer als das Wissen');
       const z=WELT.neu(RAEUME,START);z.raum=rid;
       assert.deepEqual(WELT.knoten(z,RAEUME,o.id,kid).lines,n.lines,w);
@@ -177,6 +177,38 @@ test('Gespräche: Wissen kommt einmal ganz, danach ein kurzer Verweis aufs Notiz
   }
   const verweise=alleOrte().flatMap(([,o])=>Object.values(o.knoten||{}).flatMap(n=>n.verweis||[]));
   assert.equal(new Set(verweise).size,verweise.length,'zwei Knoten verweisen mit demselben Satz');
+});
+
+/* ---- Durchsicht 19.12.2026 (Entscheidung des Auftraggebers): Schleifen auflösen ---- */
+const BEGRUESSUNG=(o,kid)=>{const start=new Set(o.start.map(e=>e.knoten));return start.has(kid)&&(kid===o.start[o.start.length-1].knoten||/^(hallo|wieder)/.test(kid))};
+test('Gespräche (alle): Kein Schluss führt zur Begrüßung zurück; ein Gespräch, das beendet ist, ist beendet',()=>{
+  let n=0;
+  for(const[rid,o]of alleOrte().filter(([,o])=>o.art==='gespraech'))
+    for(const[kid,k]of Object.entries(o.knoten))for(const a of k.optionen)if(a.weiter&&a.weiter!==kid){
+      n++;assert.ok(!BEGRUESSUNG(o,a.weiter),rid+'.'+o.id+':'+kid+': „'+a.text+'“ führt zur Begrüßung '+a.weiter+' zurück (statt ende:true)')}
+  assert.ok(n>100,'Antworten geprüft: '+n);
+});
+const MIT_ANREDE=['buchladen.buchhaendler','arbeitszimmer.tsch','ballettsaal.iwanow','orchestergraben.dirigent','suesswaren.haendlerin','buehnenbau.buehnenbauer','kaffeehaus.wirt','teestube.teedame','hafen.hafenarbeiter','instrumentenbauer.instrumentenbauer'];
+test('Gespräche mit Rückkehr: Nach dem Schluss spricht das nächste Ansprechen eine kurze, neutrale Anrede statt der ersten Begrüßung; die Frage zuvor wird nicht noch einmal gestellt',()=>{
+  const SCHON=/wieder|schon|Notizbuch|erzählt|weg gewesen|gehört|vorbeischau|Willkommen|Herein/i;
+  for(const k of MIT_ANREDE){
+    const[rid,id]=k.split('.'),o=ort(rid,id),z=WELT.neu(RAEUME,START);z.raum=rid;for(const f of(o.zeige||{}).wenn||[])z.flaggen[f]=true;
+    const k0=WELT.ausloesen(z,RAEUME,id).knoten,n0=WELT.knoten(z,RAEUME,id,k0);
+    let kid=k0,ende=false,tief=0;
+    for(let i=0;i<12&&!ende;i++){
+      const n=WELT.knoten(z,RAEUME,id,kid),daten=o.knoten[kid].optionen;if(n.wissen)WELT.gelesen(z,n.wissen); // die Ansicht meldet das Wissen nach der letzten Zeile
+      const frage=n.optionen.find(x=>daten[x.i].weiter&&daten[x.i].weiter!==kid&&!BEGRUESSUNG(o,daten[x.i].weiter)),schluss=n.optionen.find(x=>daten[x.i].ende===true);
+      const wahl=tief<2&&frage?frage:schluss||frage||n.optionen[0];tief++;
+      const r=WELT.waehle(z,RAEUME,id,kid,wahl.i);assert.equal(r.ok,true,k);
+      if(r.ende)ende=true;else kid=r.weiter}
+    assert.ok(ende,k+': das Gespräch endet');
+    const k1=WELT.ausloesen(z,RAEUME,id).knoten,n1=WELT.knoten(z,RAEUME,id,k1);
+    assert.ok(k1!==k0||n1.wiederholt===true,k+': beim nächsten Ansprechen kommt nicht dieselbe Begrüßung');
+    assert.notDeepEqual(n1.lines,n0.lines,k);
+    assert.ok(!SCHON.test(n1.lines.join(' ')),k+': die Anrede behauptet nichts über das Kind: '+n1.lines.join(' '));
+    assert.ok(n1.lines.join(' ').split(/\s+/).length<=14,k+': kurz: '+n1.lines.join(' '));
+    assert.ok(n1.optionen.length>=1,k);
+  }
 });
 
 test('Die Antwort „Ich habe Melodien gehört“ gibt es erst nach dem ersten Hören; jede Antwort, die eine Melodie benennt, braucht gehoert:<id>',()=>{
@@ -864,7 +896,7 @@ test('B12: Um die ganze Geschichte gebeten, hat Tschaikowski keine Zeit (Probe, 
   const t=ort('arbeitszimmer','tsch'),a=t.knoten.auftrag.optionen.find(x=>x.weiter==='keine_zeit');
   assert.deepEqual(a.braucht,['blatt2_suche']);assert.equal(a.setzt,undefined);
   const n=t.knoten.keine_zeit;assert.match(n.lines.join(' '),/Probe.*Arbeit.*Buchhändler/s);assert.equal(n.wissen,undefined);
-  assert.deepEqual(n.optionen.map(x=>x.weiter),['wieder']);assert.ok(t.knoten.auftrag.optionen.length<=4);
+  assert.deepEqual(n.optionen.map(x=>x.ende),[true],'ein Schluss, keine Rückkehr zur Begrüßung');assert.ok(t.knoten.auftrag.optionen.length<=4);
 });
 test('B4 im Inhalt: von jedem Knoten jedes Gesprächs führen Antworten ohne Bedingung zu einem Abschied; knoten() lässt nie die letzte Antwort weg, so bleibt immer ein Ausweg',()=>{
   for(const[rid,o]of alleOrte())if(o.art==='gespraech')for(const k of Object.keys(o.knoten)){

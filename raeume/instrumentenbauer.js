@@ -8,7 +8,7 @@ RAEUME.instrumentenbauer={titel:'Werkstatt des Instrumentenbauers',bild:'img/sze
    {id:'instrumentenbauer',art:'gespraech',x:138,y:93,cap:'Instrumentenbauer',figur:'instrumentenbauer',
     start:[{wenn:['harfe_gestimmt'],nicht:['instrument:harfe'],knoten:'harfe_geschenk'},{wenn:['celesta_gezeigt'],knoten:'danach'},{wenn:['kiste_uebergeben','harfe_gestimmt'],nicht:['celesta_gezeigt'],knoten:'celesta'},{knoten:'hallo'}], // das Geschenk (instrument:harfe) lenkt im Suchlauf keinen Zug: sein Knoten führt darum auch zur Celesta und zum übrigen Gespräch
     knoten:{
-     hallo:{lines:['C|Guten Tag! Vorsicht, die Harfe ist frisch gestimmt. Fast jedenfalls.','C|Hier baue und repariere ich Instrumente, von der Geige bis zum Klavier.'],optionen:[
+     hallo:{lines:['C|Guten Tag! Vorsicht, die Harfe ist frisch gestimmt. Fast jedenfalls.','C|Hier baue und repariere ich Instrumente, von der Geige bis zum Klavier.'],verweis:['C|Ja, bitte? Was kann ich für dich tun?'],optionen:[
        {text:'Was machen Sie gerade?',weiter:'arbeit'},
        {text:'Auf Wiedersehen!',ende:true}]},
      /* K31d, Stück C von Blatt 6: Harfe stimmen (Rätsel saiten), die kleine Harfe als Geschenk, die Kiste aus Paris und die Celesta; setzt celesta_gezeigt erst die letzte Antwort */
@@ -16,16 +16,16 @@ RAEUME.instrumentenbauer={titel:'Werkstatt des Instrumentenbauers',bild:'img/sze
        {text:'Danke schön!',setzt:['instrument:harfe'],gibt:'harfe',weiter:'harfe2'}]},
      harfe2:{zeigt:'tasche',lines:['C|Sie steckt jetzt in deiner Tasche. Nimm sie in die Hand, dann kannst du deine Melodien spielen.'],optionen:[
        {text:'Ist die Kiste aus Paris schon da?',braucht:['kiste_uebergeben'],nicht:['celesta_gezeigt'],weiter:'celesta'},
-       {text:'Toll!',weiter:'hallo'}]},
+       {text:'Toll!',ende:true}]},
      celesta:{lines:['C|Da ist sie, die Kiste aus Paris! Der Schiffsjunge hat sie hergetragen. Ich öffne sie vorsichtig.','C|Eine Celesta! Das ist ein ganz neues Instrument. Es sieht aus wie ein kleines Klavier, aber es klingt wie Glas.'],optionen:[
        {text:'Wie ist sie gebaut?',weiter:'celesta_bau'}]},
      celesta_bau:{lines:['C|Hier am Schnittmodell siehst du es: Drückst du eine Taste, schlägt ein Hämmerchen auf ein Klangplättchen aus Stahl. Jedes Plättchen liegt über einem Holzkästchen.','C|Lange Plättchen klingen tiefer, kurze höher, wie bei deinen Klangstäben. Probier sie am Instrument selbst aus!'],wissen:'celesta_bau',
-       verweis:['C|Wie die Celesta gebaut ist, steht schon in deinem Notizbuch.'],optionen:[
-       {text:'Danke, das ist spannend!',setzt:['celesta_gezeigt'],weiter:'hallo'}]},
-     danach:{lines:['C|Die Celesta ist wirklich ein Wunderwerk. Aber sag es niemandem: Herr Tschaikowski will sie erst zur Aufführung zeigen!'],optionen:[
-       {text:'Mein Mund ist verschlossen!',weiter:'hallo'}]},
+       verweis:['C|Eine Taste drückt ein Hämmerchen, das auf ein Klangplättchen aus Stahl schlägt.'],optionen:[
+       {text:'Danke, das ist spannend!',setzt:['celesta_gezeigt'],ende:true}]},
+     danach:{lines:['C|Die Celesta ist wirklich ein Wunderwerk. Aber sag es niemandem: Herr Tschaikowski will sie erst zur Aufführung zeigen!'],verweis:['C|Ja, bitte? Und kein Wort über die Celesta!'],optionen:[
+       {text:'Mein Mund ist verschlossen!',ende:true}]},
      arbeit:{lines:['C|Ich warte auf eine Kiste aus Paris. Herr Tschaikowski sagt, sie ist sehr wertvoll.','C|Mehr verrät er nicht. Geheimnisvoll, nicht wahr?'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]}}},
+       {text:'Danke!',ende:true}]}}},
    {id:'harfe',art:'ansehen',x:78,y:46,cap:'Große Harfe',flaeche:[[62,22,95,86]],zeige:{nicht:['blatt5_benannt']},
     reaktionen:[{id:'saiten',lines:['E|Eine große goldene Harfe mit vielen Saiten. Die langen Saiten klingen tief, die kurzen hoch.','P|Wie bei den Klangstäben im Süßwarenladen!']}],
     sonst:[['E|Eine Saite summt leise nach.'],['E|Am Fuß der Harfe liegt ein Stimmschlüssel.']]},

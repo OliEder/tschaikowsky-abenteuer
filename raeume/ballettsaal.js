@@ -21,22 +21,22 @@ RAEUME.ballettsaal={musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballett
     start:[{knoten:'probe'}],
     knoten:{
      probe:{lines:['I|Eins, zwei, drei, und hopp! Ah, da bist du ja. Ich bin Lew Iwanow, der Ballettmeister.','I|Ballettmeister Petipa ist krank, darum probe ich heute die Tänze aus dem Reich der Süßigkeiten.'],wissen:'petipa',
-       verweis:['I|Wer ich bin, steht in deinem Notizbuch. Heute proben wir die Tänze aus dem Reich der Süßigkeiten.'],optionen:[
+       verweis:['I|Ballettmeister Petipa ist krank, darum probe ich die Tänze aus dem Reich der Süßigkeiten.'],optionen:[
        {text:'Welche Tänze sind das?',weiter:'taenze'}]},
      taenze:{lines:['I|Jeder Tanz steht für eine Köstlichkeit aus einem fernen Land: Schokolade, Kaffee, Tee und noch mehr.','I|Diese Länder hat sich Tschaikowski in seiner Musik ausgedacht, wie in einem Märchen.'],wissen:'taenze_laender',
-       verweis:['I|Welche Köstlichkeit zu welchem Tanz gehört, steht in deinem Notizbuch.'],optionen:[
+       verweis:['I|Jeder Tanz gehört zu einer Köstlichkeit aus einem fernen Land.'],optionen:[
        {text:'Und was fehlt Ihnen?',weiter:'auftrag'}]},
      auftrag:{lines:['I|Für zwei Tänze fehlen mir die Noten, und keiner weiß mehr genau, wie sie klingen.','I|Hör dich in der Stadt um, wo Kaffee und Tee herkommen. Vielleicht spielt dort jemand diese Musik.'],optionen:[
        {text:'Ich höre mich um!',setzt:['auftrag3'],ende:true}]}}},
    {id:'iwanow',akt:3,art:'gespraech',x:120,y:78,cap:'Iwanow',figur:'iwanow',zeige:{wenn:['auftrag3']},
     start:[{wenn:['tee_gehoert','tanztafel'],nicht:['kolja_aus'],knoten:'unfall'},{wenn:['ersatz_gefunden'],knoten:'ersatz_da'},{wenn:['kolja_aus'],knoten:'suche'},{knoten:'hallo'}],
     knoten:{
-     hallo:{lines:['I|Na, was hast du in der Stadt gehört? Kaffee, Tee, Schokolade?'],optionen:[
+     hallo:{lines:['I|Na, was hast du in der Stadt gehört? Kaffee, Tee, Schokolade?'],verweis:['I|Ja? Was gibt es?'],optionen:[
        {text:'Welche Tänze gibt es noch einmal?',weiter:'taenze'},
        {text:'Bis später!',ende:true}]},
      taenze:{lines:['I|Jeder Tanz steht für eine Köstlichkeit aus einem fernen Land: Schokolade, Kaffee, Tee und noch mehr.','I|Diese Länder hat sich Tschaikowski in seiner Musik ausgedacht, wie in einem Märchen.'],wissen:'taenze_laender',
-       verweis:['I|Das habe ich dir schon erzählt. Schau in dein Notizbuch!'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]},
+       verweis:['I|Schokolade, Kaffee und Tee haben je ihren eigenen Tanz.'],optionen:[
+       {text:'Danke!',ende:true}]},
      /* K31c, die Katastrophe: Kolja kommt bei einem Sprung unglücklich auf (niemand ist schuld), er tanzt im Chinesischen Tanz, in zwei Tagen ist Hauptprobe */
      unfall:{lines:['I|Halt, halt, halt! Das ist ein Unglück: Kolja ist bei einem Sprung unglücklich aufgekommen.','I|Sein Bein steckt in einer Schiene. Schuld ist niemand, so etwas passiert.'],optionen:[
        {text:'Was bedeutet das für den Tanz?',weiter:'tanz'}]},
@@ -52,7 +52,7 @@ RAEUME.ballettsaal={musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballett
    {id:'tafel',akt:3,art:'raetsel',x:14,y:26,cap:'Tafel mit den Tänzen',flaeche:[[4,8,23,40]],zeige:{wenn:['auftrag3']},braucht:['kennt:trepak','kennt:chinesisch','kennt:arabisch','kennt:spanisch'],gibt:'blatt5_b',flagge:'tanztafel',
     sperrgrund:'P|Iwanows Tafel ist ganz durcheinander. Hör dich erst nach allen vier Tänzen um: Trepak, Chinesischer, Arabischer und Spanischer Tanz.',
     nachFund:[{hat:['blatt5_a'],ohne:['blatt5_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_c'],ohne:['blatt5_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_a','blatt5_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
-    raetsel:{zuordnen:'taenze',frage:['I|Jeder Tanz steht für ein Land, das sich Tschaikowski ausgedacht hat. Ordne sie mir zu!','I|Du hast sie alle schon gehört.'],
+    raetsel:{zuordnen:'taenze',frage:['I|Jeder Tanz steht für ein Land. Ordne sie mir zu!'],
      paare:[{id:'t_trepak',text:'Der Trepak',passt:'russland'},{id:'t_chinesisch',text:'Der Chinesische Tanz',passt:'china'},{id:'t_arabisch',text:'Der Arabische Tanz',passt:'arabien'},{id:'t_spanisch',text:'Der Spanische Tanz',passt:'spanien'}],
      antworten:[{id:'russland',text:'Russland'},{id:'china',text:'China'},{id:'arabien',text:'Arabien'},{id:'spanien',text:'Spanien'}],
      falsch:['I|Hm, denk an die Orte: Der Tee kam aus China, der Kaffee aus Arabien, und zur Schokolade gehört der Spanische Tanz.','I|Und der Trepak ist ein russischer Tanz.'],wissen:'taenze_zugeordnet'},

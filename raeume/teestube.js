@@ -13,16 +13,16 @@ RAEUME.teestube={titel:'Teestube',bild:'img/szenen/teestube.jpg',fertig:false,we
         angeboten (nicht gelernt:tee_herkunft), dafür die Nachfrage nach England (braucht gelernt:tee_herkunft), bis auch sie beantwortet ist.
         Die Antwort auf ihre Frage „Möchtest du eine Tasse Tee?“ (immer:true) hält zugleich welt.js davon ab, die beantwortete Nachfrage „der Form halber“ stehen zu lassen, wenn keine Frage übrig ist.
         Nichts davon hängt am Rätsel oder am Fortschritt. */
-     hallo:{lines:['L|Willkommen in meiner kleinen Teestube. Möchtest du eine Tasse Tee?','L|Der Samowar hält das Wasser den ganzen Tag heiß.'],optionen:[
+     hallo:{lines:['L|Willkommen in meiner kleinen Teestube. Möchtest du eine Tasse Tee?','L|Der Samowar hält das Wasser den ganzen Tag heiß.'],verweis:['L|Ja, bitte? Was darf es sein?'],optionen:[
        {text:'Woher kommt der Tee?',nicht:['gelernt:tee_herkunft'],weiter:'tee'},
        {text:'Vermissen Sie England manchmal?',braucht:['gelernt:tee_herkunft'],weiter:'heimweh'},
        {text:'Gern, eine Tasse bitte!',immer:true,weiter:'tasse'},
        {text:'Auf Wiedersehen!',ende:true}]},
      tee:{lines:['L|Mein Tee kommt aus China, auf einem langen Weg über Land, mit Kamelkarawanen. Darum heißt er hier in Russland auch Karawanentee.','L|Ich komme aus England, wo der Tee mit Schiffen übers Meer kommt. Den Karawanentee habe ich erst hier lieben gelernt.'],wissen:'tee_herkunft',optionen:[
        {text:'Vermissen Sie England manchmal?',weiter:'heimweh'},
-       {text:'Danke!',weiter:'hallo'}]},
+       {text:'Danke!',ende:true}]},
      heimweh:{lines:['L|Manchmal, ja. An solchen Tagen hole ich die Dose mit dem Tee von zu Hause hervor.','L|Er ist schwarz und kräftig, mit einem Schuss Milch. Eine Tasse davon, und ich bin kurz wieder zu Hause.'],optionen:[
-       {text:'Das klingt gemütlich!',weiter:'hallo'}]},
+       {text:'Das klingt gemütlich!',ende:true}]},
      tasse:{lines:['L|Sehr gern! Hier, bitte schön.','L|Aber Vorsicht, die Tasse ist heiß!'],optionen:[
        {text:'Danke schön!',ende:true}]}}},
    {id:'spieluhr',art:'hoeren',melodie:'chinesisch',fassung:'floete',nennt:true,flagge:'hat_gehoert',x:122,y:58,cap:'Spieluhr',e:'🎶',flaeche:[[114,48,130,66]],lines:[

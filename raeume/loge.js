@@ -19,10 +19,10 @@ RAEUME.loge={musik:'orchester',titel:'Loge',bild:'img/szenen/loge.jpg',fertig:fa
      applaus:{lines:['E|Der Vorhang fällt, und im Saal brandet Applaus auf. Tschaikowski steht auf und verbeugt sich.','T|Danke dir! Ohne dich gäbe es heute keine Musik. Acht Blätter, alle Tänze und eine heile Celesta!'],optionen:[
        {text:'Wie war es damals wirklich?',weiter:'echt'}]},
      echt:{lines:['T|Die wirkliche Uraufführung war im Dezember im Mariinski-Theater in Sankt Petersburg.','T|Heute führt man es vielerorts zur Weihnachtszeit auf.'],wissen:'urauffuehrung',
-       verweis:['T|Die wirkliche Uraufführung steht in deinem Notizbuch.'],optionen:[
+       verweis:['T|Die echte Uraufführung war im Dezember im Mariinski-Theater.'],optionen:[
        {text:'Ein schönes Ende!',weiter:'schluss'}]},
      schluss:{lines:['T|Jetzt ist das Abenteuer zu Ende, und du hast es möglich gemacht. Danke, dass du dabei warst!','P|Und das Notizbuch kann dir zeigen, was wir alles gefunden haben.'],wissen:'akt4',
-       verweis:['T|Was wir in diesem Akt entdeckt haben, steht in deinem Notizbuch.'],optionen:[
+       verweis:['T|Das Abenteuer ist zu Ende. Danke, dass du dabei warst!'],optionen:[
        {text:'Das war ein tolles Abenteuer!',setzt:['akt4_ende','spiel_ende'],akt_ende:4,ende:true}]},
      danach:{lines:['T|Schau dich ruhig noch einmal um. Du kannst alle Orte wieder besuchen und alle Stücke noch einmal hören.','T|Vielleicht findest du noch einen Nussknacker, den du bisher übersehen hast.'],optionen:[
        {text:'Das mache ich!',ende:true}]}}},

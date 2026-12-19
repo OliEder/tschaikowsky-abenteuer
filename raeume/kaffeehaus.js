@@ -9,12 +9,12 @@ RAEUME.kaffeehaus={titel:'Kaffeehaus „Zur Silbernen Kanne“',bild:'img/szenen
    {id:'wirt',art:'gespraech',x:78,y:92,cap:'Wirt',figur:'wirt',
     start:[{knoten:'hallo'}],
     knoten:{
-     hallo:{lines:['R|Willkommen in der Silbernen Kanne! Riechst du das? Ich röste gerade Kaffee.','R|Die Bohnen kommen von weit her, mit dem Schiff.'],optionen:[
+     hallo:{lines:['R|Willkommen in der Silbernen Kanne! Riechst du das? Ich röste gerade Kaffee.','R|Die Bohnen kommen von weit her, mit dem Schiff.'],verweis:['R|Ja, bitte? Was darf es sein?'],optionen:[
        {text:'Woher kommt der Kaffee?',weiter:'kaffee'},
        {text:'Auf Wiedersehen!',ende:true}]},
      kaffee:{lines:['R|Ursprünglich aus Arabien und Afrika. Heute wächst er in vielen warmen Ländern.','R|In Arabien trinkt man ihn seit sehr langer Zeit, stark und süß.'],wissen:'kaffee_herkunft',
-       verweis:['R|Woher der Kaffee kommt, habe ich dir schon erzählt. Steht bestimmt in deinem Notizbuch!'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]}}},
+       verweis:['R|Der Kaffee kommt aus Arabien und Afrika, und in Arabien trinkt man ihn süß.'],optionen:[
+       {text:'Danke!',ende:true}]}}},
    {id:'musiker',art:'hoeren',melodie:'arabisch',fassung:'klarinette',nennt:true,flagge:'hat_gehoert',x:124,y:93,cap:'Musiker',figur:'musiker',lines:[
      'E|In der Ecke spielt ein alter Musiker auf seiner Klarinette. Die Melodie ist langsam und geheimnisvoll.',
      'R|Das ist der Arabische Tanz aus dem neuen Ballett. Er spielt ihn jeden Abend für meine Gäste.']},

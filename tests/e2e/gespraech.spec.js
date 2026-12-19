@@ -56,7 +56,9 @@ test.describe('Gespräche', () => {
     expect((await gespeichert(page)).flaggen['gelernt:lebenslauf']).toBe(true);
     const leben = await sichtbar(page, 'leben');
     await expect(antw(page)).toHaveCount(leben.length);
-    await antw(page).filter({ hasText: leben.find(a => a.weiter === 'wieder').text }).click(); // „Danke, das merke ich mir.“
+    await antw(page).filter({ hasText: 'Danke, das merke ich mir.' }).click(); // ein Schluss: die Sprechblase schließt (Durchsicht 19.12.2026)
+    await expect(talk(page)).toHaveCount(0);
+    await ort(page, 'tsch').click(); // beim nächsten Ansprechen beginnt der Knoten „wieder“
     await talk(page).waitFor();
     await expect(sagt(page)).toContainText(text(k.wieder.lines[0]));
     await spricht(page);

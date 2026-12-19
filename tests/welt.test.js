@@ -1828,10 +1828,13 @@ test('knoten (B4): eine Frage, deren Antwort das Kind ganz gehört hat und die n
   WELT.waehle(z,R,'g','hallo',2);WELT.waehle(z,R,'g','lied',0);assert.deepEqual(texte(z,R,'hallo'),['Spiel mir vor!','Tschüs.'],'Vorspielen lässt sich immer wünschen');
   assert.deepEqual(texte(z,R,'dann'),['Danke!'],'ein Knoten behält immer einen Weg zurück');assert.deepEqual(texte(z,R,'wer'),['Danke!'],'zurück zum Startknoten bleibt');
 });
-test('knoten (B4): bliebe keine Frage übrig, bleibt die erste der Form halber; Antworten mit neuen Flaggen, Gaben oder ungelesenem Wissen bleiben',()=>{
+test('knoten (B4): bleibt nur der Abschied übrig, bleibt es beim Abschied (keine erledigte Frage steht der Form halber da); bliebe gar nichts, bleibt die erste Frage; Antworten mit neuen Flaggen, Gaben oder ungelesenem Wissen bleiben',()=>{
   const R=fragWelt(false),z=WELT.neu(R,START);
   for(const[k,i]of[['hallo',0],['wer',0],['hallo',1],['was',0],['dann',0],['was',1]])WELT.waehle(z,R,'g',k,i);
-  assert.deepEqual(texte(z,R,'hallo'),['Wer bist du?','Tschüs.']);
+  assert.deepEqual(texte(z,R,'hallo'),['Tschüs.'],'Durchsicht 19.12.2026: erledigte Fragen verschwinden, sobald ein Abschied bleibt');
+  const N=fragWelt(false),n=WELT.neu(N,START);N.a.orte.at(-1).knoten.hallo.optionen=N.a.orte.at(-1).knoten.hallo.optionen.slice(0,1);
+  WELT.waehle(n,N,'g','hallo',0);WELT.waehle(n,N,'g','wer',0);
+  assert.deepEqual(texte(n,N,'hallo'),['Wer bist du?'],'ohne Abschied bleibt die erste Frage, damit der Knoten nicht leer ist');
   const S=fragWelt(false),y=WELT.neu(S,START);S.a.orte.at(-1).knoten.hallo.optionen[0].setzt=['neu'];
   WELT.waehle(y,S,'g','wer',0);assert.ok(texte(y,S,'hallo').includes('Wer bist du?'),'setzt noch etwas Neues');
   WELT.waehle(y,S,'g','hallo',0);assert.ok(y.flaggen.neu);
@@ -1848,6 +1851,22 @@ test('knoten (B4): gehört ist ein Knoten, sobald das Kind darin eine Antwort w�
   const R=fragWelt(),z=WELT.neu(R,START);delete z.gesehen;
   WELT.waehle(z,R,'g','wer',0);assert.deepEqual(z.gesehen['a.g'],['k:wer']);assert.deepEqual(z.flaggen,{});
   WELT.waehle(z,R,'g','wer',0);assert.deepEqual(z.gesehen['a.g'],['k:wer'],'einmal');
+});
+
+/* ---- Durchsicht 19.12.2026: Schleifen, Anrede beim nächsten Ansprechen ---- */
+test('knoten: ein Start-Knoten mit verweis (ohne wissen) spricht erst die Zeilen, nach einer gewählten Antwort beim nächsten Ansprechen den verweis (kurze Anrede)',()=>{
+  const R=welt();R.a.orte.push({id:'g',art:'gespraech',x:40,y:50,cap:'G',start:[{knoten:'hallo'}],knoten:{
+    hallo:{lines:['T|Willkommen! Schön, dich zu sehen.'],verweis:['T|Ja, bitte?'],optionen:[{text:'Wer bist du?',weiter:'wer'},{text:'Tschüs.',ende:true}]},
+    wer:{lines:['T|Ich bin G.'],optionen:[{text:'Danke!',ende:true}]}}});
+  const z=WELT.neu(R,START);
+  let k=WELT.knoten(z,R,'g','hallo');assert.deepEqual(k.lines,['T|Willkommen! Schön, dich zu sehen.']);assert.equal(k.wiederholt,false);
+  assert.deepEqual(WELT.knoten(z,R,'g','hallo').lines,['T|Willkommen! Schön, dich zu sehen.'],'ohne gewählte Antwort bleibt es die erste Begrüßung');
+  assert.deepEqual(WELT.waehle(z,R,'g','hallo',0),{ok:true,weiter:'wer',ende:false});
+  assert.deepEqual(WELT.waehle(z,R,'g','wer',0),{ok:true,weiter:null,ende:true},'ein Schluss beendet das Gespräch');
+  k=WELT.knoten(z,R,'g','hallo');assert.deepEqual(k.lines,['T|Ja, bitte?']);assert.equal(k.wiederholt,true);assert.equal(k.wissen,null);
+  assert.deepEqual(k.optionen.map(o=>o.text),['Tschüs.'],'die beantwortete Frage verschwindet');
+  const Q=welt();Q.a.orte.push({id:'g',art:'gespraech',x:40,y:50,cap:'G',start:[{knoten:'hallo'}],knoten:{hallo:{lines:['T|Hallo.'],optionen:[{text:'Tschüs.',ende:true}]},wer:{lines:['T|x'],verweis:['T|y'],optionen:[{text:'Ok.',ende:true}]}}});
+  const y=WELT.neu(Q,START);WELT.waehle(y,Q,'g','wer',0);assert.deepEqual(WELT.knoten(y,Q,'g','wer').lines,['T|x'],'nur ein Start-Knoten wechselt zur Anrede');
 });
 
 /* ---- K32 B8: versteckte Orte ---- */
