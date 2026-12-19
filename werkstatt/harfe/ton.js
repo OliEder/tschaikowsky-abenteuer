@@ -84,9 +84,9 @@ const HarfeTon=(()=>{
       o=o||{};kontext();
       const gemeinsam={gain:.3,hellDb:o.hellDb,t0:o.t0};
       if(o.klang==='sample'){const v=probe(f,{...gemeinsam,gain:1.8,dauer:1.6});if(v)return v}
-      return synth(f,{...gemeinsam,teile:10,tau:2.4,dauer:7},'saite','synth');
+      return synth(f,{...gemeinsam,teile:10,tau:3,dauer:9},'saite','synth');
     }
-    const gabel=(f,o)=>{kontext();return synth(f,{gain:.3,teile:1,tau:2.2,dauer:5,attack:.02,t0:o&&o.t0},'gabel','sinus')};
+    const gabel=(f,o)=>{kontext();return synth(f,{gain:.3,teile:1,tau:3.2,dauer:9,attack:.02,t0:o&&o.t0},'gabel','sinus')};
     const kleineHarfe=(f,o)=>{kontext();return synth(f,{gain:.3,teile:10,tau:7,dauer:14,t0:o&&o.t0},'harfe','synth')};
 
     return{get ctx(){return ctx},protokoll,entsperren,kontext,laden,saite,gabel,kleineHarfe,setzeKammer(k){kammer=k},puffer,

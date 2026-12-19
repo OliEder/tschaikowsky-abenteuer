@@ -29,8 +29,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #einsttaste{margin-left:auto}
 /* Bühne */
 #links{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 10px;color:#fff;background:radial-gradient(ellipse at 50% 40%,#3a2414,#1b0f08 75%)}
-#sprech{display:flex;gap:10px;align-items:center;font-size:1.1rem;min-height:3.2rem;background:#fdf8eef2;color:#2b2118;border-radius:12px;padding:5px 12px;flex:none}
-#sprech p{margin:0;flex:1}
+#sprech{flex-wrap:wrap;display:flex;gap:10px;align-items:center;font-size:1.1rem;min-height:7.2rem;align-content:center;background:#fdf8eef2;color:#2b2118;border-radius:12px;padding:5px 12px;flex:none}
+#sprech p{margin:0;flex:1;min-width:12rem}
+#antworten{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+#antworten:empty{display:none}
+#antworten .antwort{min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:20px;background:#fff;color:#7a2e1d;cursor:pointer;font-size:1rem}
 #sprech.schluss{border:3px solid #e0a82e}
 #sprech b{color:#7a2e1d}
 #sprech button{min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:8px;background:#fff;color:#7a2e1d;cursor:pointer;white-space:nowrap;font-size:1rem}
@@ -38,9 +41,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #buehne{flex:1;min-height:0;position:relative;overflow:hidden}
 #bildrahmen{position:absolute;overflow:visible;border-radius:6px;box-shadow:0 4px 22px #000a}
 #harfe{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-/* Steuerung im dunklen Bereich rechts im Bild: Skala, Knöpfe, Zahlen */
-#steuer{position:absolute;display:grid;gap:calc(var(--u,.8)*10);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;
-  grid-template-areas:"skala knoepfe" "zahlen zahlen";font-size:max(16px,calc(var(--u,.8)*20))}
+/* Tafel rechts neben dem Bild: Lichtzeichner (Lissajous-Figur), darunter Messlatte (Skala), Knöpfe und Zahlen */
+#panel{position:absolute;display:flex;flex-direction:column;gap:calc(var(--u,.8)*10);font-size:max(16px,calc(var(--u,.8)*20))}
+#lichtrahmen{position:relative;flex:none;border:3px solid #e0a82e;border-radius:14px;background:#0c0705;box-shadow:inset 0 0 22px #000,0 3px 14px #000a;overflow:hidden}
+#licht{display:block;width:100%;height:100%}
+#lichtname{position:absolute;left:8px;top:4px;text-align:left;font-size:max(13px,calc(var(--u,.8)*17));color:#e9d9a6;pointer-events:none}
+#steuer{flex:1;min-height:0;display:grid;gap:calc(var(--u,.8)*10);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"skala knoepfe" "zahlen zahlen"}
 #steuer.ohneskala{grid-template-columns:1fr;grid-template-areas:"knoepfe" "zahlen"}
 #skalabox{grid-area:skala;display:none;min-height:0;min-width:0;background:#1b0f08c8;border:2px solid #e0a82e66;border-radius:12px;padding:2px}
 .mitskala #skalabox{display:block}
@@ -49,16 +55,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #zahlen{grid-area:zahlen;color:#ffe9b0;line-height:1.3;white-space:pre;background:#1b0f08c8;border-radius:8px;padding:2px 8px;min-height:2.7em}
 .halt{min-width:0;min-height:44px;border:3px solid #e0a82e;border-radius:16px;background:#e0a82e;color:#2b1a08;font-weight:800;font-size:max(16px,calc(var(--u,.8)*20));
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 6px}
-.halt svg{width:min(60%,calc(var(--u,.8)*62));height:auto;max-height:55%}
+.halt svg{width:min(56%,64px);height:auto;max-height:55%}
 #straffer{grid-row:1}#lockerer{grid-row:2}
 .halt:active,.halt.gedrueckt{background:#fff1c4;border-color:#fff1c4;transform:scale(.97)}
 .halt.tipp{box-shadow:0 0 0 4px #fff,0 0 14px 6px #ffe08a}
-.halt .dreh{display:none}
-.hervor{animation:hervor 1.1s ease-in-out infinite;outline:4px solid #2a6fdb;outline-offset:2px}
-@keyframes hervor{50%{outline-color:#9cc4ff}}
 .halt.tipp.puls svg{animation:pulsiert 1.2s ease-in-out infinite}
 @keyframes pulsiert{50%{transform:scale(1.2)}}
-@media (prefers-reduced-motion:reduce){.hervor,.halt.tipp.puls svg{animation:none}}
+@media (prefers-reduced-motion:reduce){.halt.tipp.puls svg{animation:none}}
+#aktion .an{background:#6a4420;border-color:#fff1c4}
+#bestaetigen{flex:none;min-height:max(56px,calc(var(--u,.8)*70));border:3px solid #fff1c4;border-radius:16px;background:#3b7f4f;color:#fff;font-weight:800;font-size:max(17px,calc(var(--u,.8)*22));cursor:pointer;padding:4px 8px}
+#bestaetigen:active{background:#2c6a3d}
+#notiert{position:absolute;left:12px;top:10px;background:#fdf8eef2;color:#2b2118;border:2px solid #e0a82e;border-radius:10px;padding:6px 12px;font-size:1rem;box-shadow:0 3px 12px #000a;z-index:5}
 /* Aktionen und Meldungen unter dem Bild */
 #aktion{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;flex:none}
 #aktion button{min-height:50px;padding:0 16px;border:2px solid #f3dc9c;border-radius:12px;background:#3a2414;color:#fdf3d8;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:1.05rem}
@@ -95,23 +102,30 @@ ul,ol{margin:.3em 0;padding-left:1.3em}
   #sprech{font-size:.82rem;min-height:2.4rem;padding:2px 8px}#sprech button{min-height:34px;font-size:.82rem}#bauerbild{width:34px;height:42px}
   #aktion button{min-height:40px;padding:0 10px;font-size:.88rem}#aktion button img{height:28px}
   #meldung{font-size:.85rem;min-height:1.2em}
+  #panel{font-size:12px}#zahlen{font-size:11px;min-height:0;line-height:1.2}.halt{font-size:12px;min-height:34px}#lichtname{font-size:11px}#bestaetigen{font-size:13px;min-height:34px}
+  #antworten .antwort{min-height:34px;font-size:.78rem;padding:0 10px}#antworten .antwort:nth-child(n+3){display:none}
 }
 </style>
 </head>
 <body>
-<div id="stufen" role="group" aria-label="Stufe wählen"><b>Stufe</b><span id="stufenchips" style="display:contents"></span><span id="stufenhinweis" role="status"></span><button id="einsttaste" class="knopf" type="button" aria-expanded="false" aria-controls="rechts">Einstellungen</button></div>
+<div id="stufen" role="group" aria-label="Weise wählen"><b>Harfe stimmen</b><span id="stufenchips" style="display:contents"></span><span id="stufenhinweis" role="status"></span><button id="einsttaste" class="knopf" type="button" aria-expanded="false" aria-controls="rechts">Einstellungen</button></div>
 <main id="links">
-  <div id="sprech" role="status"><img id="bauerbild" src="../../img/fig/instrumentenbauer.webp" alt="" hidden><p id="sprechtext"><b>Instrumentenbauer:</b> <span id="satz"></span></p><button id="weiter" type="button">Weiter ›</button><button id="ueberspringen" type="button" hidden>Einführung überspringen</button><button id="naechste" type="button" hidden></button><button id="neu" type="button" hidden>Noch einmal, neu verstimmt</button></div>
+  <div id="sprech" role="status"><img id="bauerbild" src="../../img/fig/instrumentenbauer.webp" alt="" hidden><p id="sprechtext"><b>Instrumentenbauer:</b> <span id="satz"></span></p><button id="naechste" type="button" hidden></button><button id="angebotJa" type="button" hidden></button><button id="angebotNein" type="button" hidden></button><button id="neu" type="button" hidden>Noch einmal, neu verstimmt</button><div id="antworten"></div></div>
   <div id="buehne">
     <div id="bildrahmen"><svg id="harfe" viewBox="0 0 1280 714" preserveAspectRatio="xMidYMid meet" role="radiogroup" aria-label="Saiten der Harfe, wähle eine Saite"></svg></div>
-    <div id="steuer">
-      <div id="skalabox"><svg id="skala" viewBox="0 0 92 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-      <div id="knoepfe">
-        <button id="straffer" class="halt" type="button" aria-label="straffer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
-        <button id="lockerer" class="halt" type="button" aria-label="lockerer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
+    <div id="panel">
+      <div id="lichtrahmen" role="img" aria-label="Lichtzeichner: Lichtfigur aus dem Ton der Saite und dem der Stimmgabel"><canvas id="licht"></canvas><div id="lichtname">Lichtzeichner</div></div>
+      <div id="steuer">
+        <div id="skalabox"><svg id="skala" viewBox="0 0 92 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+        <div id="knoepfe">
+          <button id="straffer" class="halt" type="button" aria-label="straffer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
+          <button id="lockerer" class="halt" type="button" aria-label="lockerer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
+        </div>
+        <div id="zahlen" hidden></div>
       </div>
-      <div id="zahlen" hidden></div>
+      <button id="bestaetigen" class="gross" type="button">Die Saite stimmt!</button>
     </div>
+    <div id="notiert" role="status" hidden></div>
   </div>
   <div id="aktion"></div>
   <div id="meldung"><span id="zahlen2" hidden></span><span id="ansage" role="status" aria-live="polite"></span><span id="warn" role="status" aria-live="polite"></span></div>
@@ -120,7 +134,7 @@ ul,ol{margin:.3em 0;padding-left:1.3em}
   <button id="schliessen" class="knopf" type="button">Schließen</button>
   <h1>Harfe stimmen über die Spannung</h1>
   <details id="oben"><summary>Was du hier ausprobieren sollst (Probe, nur zum Erproben)</summary>
-  <p class="klein">Die Stufe wählst du oben. <b>Stufe 1 „mit Hilfe“</b> (Voreinstellung): Halte „straffer“ oder „lockerer“ gedrückt, bis der Zeiger der Skala im grünen Feld steht; der Instrumentenbauer sagt dir die Richtung, die zwei Wellen decken sich, und die Saite klingt beim Loslassen. <b>Stufe 2 „mit Lichtschein“</b>: du hörst auf das Wummern gegen die Stimmgabel und siehst den Schein an der Saite. <b>Stufe 3 „nach Gehör“</b> wird frei, wenn Stufe 2 einmal ganz gestimmt ist. Jede Hilfe lässt sich unten einzeln schalten, auch als Text zum Kopieren. Prüfe, ob man in drei Sekunden versteht, was zu tun ist, ob sich Saiten, Zeiger und Markierungen vom Bild abheben und ob die Bedienung am Tablet und am Rechner gut geht.</p></details>
+  <p class="klein">Es beginnt immer mit dem <b>Lichtzeichner</b>: Ein Lichtpunkt malt eine Figur aus dem Ton der Saite (waagerecht) und dem der Stimmgabel (senkrecht). Stehen beide Töne gleich, steht die Figur still; sonst wandert sie, rechts herum, wenn die Saite zu hoch ist, links herum, wenn sie zu tief ist. Halte „straffer“ oder „lockerer“ gedrückt (Saite und Gabel klingen von selbst), bis die Figur stillsteht; der Papierreiter auf der Saite hüpft herunter, wenn sie stimmt. Kommt das Kind nicht weiter, bietet der Instrumentenbauer die <b>Messlatte</b> an (Skala mit Zielfeld, Worte, Zahlen); sie lässt sich auch selbst danebenstellen und wegnehmen. Wer alle Saiten zügig ohne Messlatte stimmt, darf es <b>nach Gehör</b> versuchen. Prüfe, ob man an der Figur in wenigen Sekunden sieht, in welche Richtung man drehen muss und wann es stimmt.</p></details>
   <p class="klein">Werkstatt-Probe (Regel 14), nicht im Spiel. Tastatur: Tab oder Pfeil links/rechts wählt die Saite, Pfeil hoch/runter (halten oder tippen) strafft und lockert, Leertaste zupft, G Stimmgabel, B beide zusammen, Eingabe prüft.</p>
   <h2>Einstellungen</h2>
   <div id="einst"></div>
