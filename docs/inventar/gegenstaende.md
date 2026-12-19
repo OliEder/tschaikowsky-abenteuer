@@ -118,7 +118,7 @@ Oben die Gegenstände der Tasche aus den Daten (`raeume/gegenstaende.js`; „Geg
 
 | Datei | Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
-| `img/celesta/offen-defekt.jpg` | 1280×714 | 152 | Celesta mit offener Front: ein Hämmerchen fehlt, lose Plättchen und ein Hämmerchen auf einem Tuch (Reparaturrätsel, vorher). | **unbenutzt** |
+| `img/celesta/offen-defekt.jpg` | 1280×714 | 152 | Celesta mit offener Front: ein Hämmerchen fehlt, lose Plättchen und ein Hämmerchen auf einem Tuch (Reparaturrätsel, vorher). | **unbenutzt** (nur Doku: `docs/entscheidungen.md`) |
 | `img/celesta/offen-heil.jpg` | 1280×714 | 146 | Celesta mit offener Front, vollständig und heil (Reparaturrätsel, nachher). | **unbenutzt** |
 
 ## Oberfläche (Tasche, Notizbuch, Schriftzug) (`img/ui`)
