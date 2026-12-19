@@ -15,16 +15,15 @@ const Harfe=(()=>{
   /* Töne der Saiten: der Name steht für die Dateien in audio/spiel/harfe/ und für die MIDI-Nummer (c4 = 60, a4 = 69). */
   const NOTEN={g3:55,c4:60,e4:64,g4:67,c5:72};
   const LISTEN={2:['c4','g4'],3:['c4','e4','g4'],4:['c4','e4','g4','c5']};
-  /* Stufen: 1 „mit Hilfe“ (Voreinstellung, alle Hilfen an), 2 „mit Lichtschein“ (die erste Probe), 3 „nach Gehör“ (kein Schein). Die Hilfen sind einzeln schaltbar. */
-  const STUFEN={
-    1:{name:'mit Hilfe',n:4,tol:15,max:200,skala:1,bauer:1,wellen:1,nah:1,auto:1,schein:1,hilfe:0,zahlen:1},
-    2:{name:'mit Lichtschein',n:4,tol:6,max:400,skala:0,bauer:0,wellen:0,nah:0,auto:0,schein:1,hilfe:0,zahlen:0},
-    3:{name:'nach Gehör',n:4,tol:6,max:400,skala:0,bauer:0,wellen:0,nah:0,auto:0,schein:0,hilfe:0,zahlen:0}};
-  const GEMEINSAM={tempo:.15,fein:.004,klang:'synth',weg2:0,start:1,kammer:440,sperre2:0,frei:0};
-  const GRUND=st=>{const p={...STUFEN[st]};delete p.name;return{stufe:st,...p,...GEMEINSAM}};
-  const VOR=GRUND(1);
-  const GRENZEN={n:[2,4],tol:[2,30],tempo:[.05,.5],fein:[.001,.02],start:[1,9999],max:[100,400],auto:[0,2]};
-  const FLAGGEN=['skala','bauer','wellen','nah','schein','hilfe','weg2','zahlen','sperre2','frei'];
+  /* Ablauf statt Stufen: Es beginnt immer mit dem Lichtzeichner (Lissajous-Figur). „latte“ = Lichtzeichner mit Messlatte (Skala, Worte, Zahlen), „gehoer“ = nur Saite und Stimmgabel.
+     Die Messlatte wird dem Kind angeboten, wenn es länger nicht weiterkommt; „nach Gehör“ geht auf, wenn alle Saiten zügig und ohne Messlatte gestimmt sind. */
+  const MODI={licht:{name:'Lichtzeichner'},latte:{name:'Lichtzeichner mit Messlatte'},gehoer:{name:'nach Gehör'}};
+  const MAX_VERSTIMMUNG={licht:40,latte:40,gehoer:100};
+  const GEMEINSAM={n:4,tolHz:.1,tempo:.15,fein:.0004,klang:'synth',weg2:0,start:1,kammer:440,nah:1,auto:2,zahlen:1,wellen:0,frei:0,latteBest:0,driftMax:2.5,wartS:40,wechsel:6,falsch:2,schnellS:25};
+  const GRUND=m=>({modus:m,max:MAX_VERSTIMMUNG[m],...GEMEINSAM,nah:1,auto:m==='gehoer'?0:2});
+  const VOR=GRUND('licht');
+  const GRENZEN={n:[2,4],tolHz:[.05,1.5],tempo:[.05,.5],fein:[.0003,.01],start:[1,9999],max:[40,400],auto:[0,2],driftMax:[1,6],wartS:[10,300],wechsel:[2,20],falsch:[1,6],schnellS:[5,120]};
+  const FLAGGEN=['nah','zahlen','wellen','weg2','frei','latteBest'];
   const klemme=(x,a,b)=>Math.max(a,Math.min(b,x));
   const gl=x=>{const t=klemme(x,0,1);return t*t*(3-2*t)};
 
@@ -54,14 +53,14 @@ const Harfe=(()=>{
     return tempo*(A*t+(1-A)*(t<T?t*t/(2*T):T/2+(t-T)));
   }
   const anlauf=t=>t<=0?ANLAUF_START:t<ANLAUF?ANLAUF_START+(1-ANLAUF_START)*t/ANLAUF:1;
-  /* Nahe am Ziel (Hilfe „nah“) wird das Halten von selbst feiner: ab 4 mal Toleranz Abstand langsamer, im Zielbereich nur noch 30 Prozent. */
-  const NAH_MIN=.3;
+  /* Nahe am Ziel (Hilfe „nah“) wird das Halten von selbst feiner: ab max(8 mal Toleranz, 30 Cent) Abstand langsamer, im Zielbereich nur noch 12 Prozent. */
+  const NAH_MIN=.12;
   function tempoFaktor(c,tol){
-    const a=Math.abs(c);
-    if(a>=4*tol)return 1;if(a<=tol)return NAH_MIN;
-    return NAH_MIN+(1-NAH_MIN)*(a-tol)/(3*tol);
+    const a=Math.abs(c), oben=Math.max(8*tol,30);
+    if(a>=oben)return 1;if(a<=tol)return NAH_MIN;
+    return NAH_MIN+(1-NAH_MIN)*(a-tol)/(oben-tol);
   }
-  const MECH={tempo:.15,fein:.004,tol:15,nah:0};
+  const MECH={tempo:.15,fein:.0007,tol:2,nah:0};
   /* Ein Stück Halten: von der Spannung s, nach t Sekunden Halten (ab der Schwelle), dt Sekunden weiter, in Schritten von höchstens 1/120 s. */
   function haltenSchritt(s,r,t,dt,o){
     const w={...MECH,...o};let x=s,tt=t,rest=dt;
@@ -81,12 +80,12 @@ const Harfe=(()=>{
 
   /* Skala der Hilfe: Lage des Zeigers von -1 (ganz locker, unten) bis +1 (ganz straff, oben), gestaucht (Potenz 0,6), damit der Zielbereich groß genug ist. */
   const SKALA_R=300;
-  const skalaPos=c=>Math.sign(c)*Math.min(1,Math.pow(Math.abs(c)/SKALA_R,.6));
+  const skalaPos=c=>Math.sign(c)*Math.min(1,Math.pow(Math.abs(c)/SKALA_R,.45));
   const imZiel=(c,tol)=>Math.abs(c)<=tol;
   /* Worte des Instrumentenbauers je Abstand (Cent) und Richtung; art: genau, fast, straffer, lockerer. */
   function richtungsWort(c,tol){
     const a=Math.abs(c);
-    const art=a<=tol?'genau':a<=3*tol?'fast':c<0?'straffer':'lockerer';
+    const art=a<=tol?'genau':a<=Math.max(3*tol,12)?'fast':c<0?'straffer':'lockerer';
     return{art,text:TEXTE.bauer[art],richtung:a<=tol?null:c<0?'straffer':'lockerer'};
   }
   /* Wellenbild: Perioden der Saitenwelle auf der Breite, in der die Gabelwelle WELLEN_N Perioden hat (Frequenzverhältnis = Wurzel(s)). */
@@ -115,15 +114,6 @@ const Harfe=(()=>{
   }
   const saiten=(n,kammer=440)=>LISTEN[klemme(Math.round(n)||4,2,4)].map(id=>({id,midi:NOTEN[id],f0:sollFrequenz(NOTEN[id],kammer)}));
 
-  /* Schein an der Saite: ruhig (Ton stimmt), pulsierend im Takt der Schwebung (bis PULS_MAX) oder unruhig (zu weit weg, kein Takt). */
-  function scheinArt(f,f0,tol){
-    const c=Math.abs(centVonFrequenz(f,f0));
-    if(c<=tol)return'ruhig';
-    return schwebung(f,f0)<=PULS_MAX?'puls':'unruhig';
-  }
-  const scheinWert=phase=>.5+.5*Math.cos(phase);                      // 0 bis 1, weich (kein Ein/Aus)
-
-
   /* Notennamen der Saiten wie im Notenspiel (`tonKnoepfe`): deutscher Name, je höherer Oktave bei gleichem Namen ein ′ mehr (g, c, g′, c′). */
   function notenNamen(ids){
     const ein=[...ids].sort((a,b)=>NOTEN[a]-NOTEN[b]), gesehen={}, aus={};
@@ -134,26 +124,69 @@ const Harfe=(()=>{
   function anzeigeZahlen(sa,s,namen){
     return{note:namen[sa.id],ziel:Math.round(sa.f0),jetzt:Math.round(frequenz(sa.f0,s))};
   }
-  /* Freischaltung der Stufen: Stufe 1 immer; Stufe 2 von Anfang an (oder, mit Schalter sperre2, erst nach einer ganz gestimmten Stufe 1); Stufe 3 erst nach einer ganz gestimmten Stufe 2; frei=1 schaltet alles frei. */
-  const STAND_LEER={fertig:{},zuletzt:null};
-  function stufeFrei(st,stand,w){
-    const f=(stand&&stand.fertig)||{};
-    if(w&&w.frei)return true;
-    if(st===1)return true;
-    if(st===2)return!(w&&w.sperre2)||!!f[1];
-    if(st===3)return!!f[2];
-    return false;
-  }
-  const standFertig=(stand,st)=>({...STAND_LEER,...stand,fertig:{...((stand&&stand.fertig)||{}),[st]:true}});
-  const standWahl=(stand,st)=>({...STAND_LEER,...stand,zuletzt:st});
+  /* Freischaltung: „nach Gehör“ geht auf, wenn alle Saiten zügig und ohne Messlatte gestimmt sind; frei=1 schaltet alles frei. */
+  const STAND_LEER={gehoer:false,zuletzt:null};
+  const gehoerFrei=(stand,w)=>!!(w&&w.frei)||!!(stand&&stand.gehoer);
+  const standGehoer=stand=>({...STAND_LEER,...stand,gehoer:true});
+  const standWahl=(stand,modus)=>({...STAND_LEER,...stand,zuletzt:modus});
   function standLesen(text){
-    try{const o=JSON.parse(text);if(!o||typeof o!=='object')return{...STAND_LEER,fertig:{}};
-      const fertig={};for(const k of [1,2,3])if(o.fertig&&o.fertig[k]===true)fertig[k]=true;
-      return{fertig,zuletzt:[1,2,3].includes(o.zuletzt)?o.zuletzt:null}}catch(e){return{...STAND_LEER,fertig:{}}}
+    try{const o=JSON.parse(text);if(!o||typeof o!=='object')return{...STAND_LEER};
+      return{gehoer:o.gehoer===true,zuletzt:['licht','gehoer'].includes(o.zuletzt)?o.zuletzt:null}}catch(e){return{...STAND_LEER}}
   }
-  const SPERRSATZ={2:'Stimme die Harfe einmal mit Hilfe, dann kannst du es mit Lichtschein versuchen.',3:'Stimme die Harfe einmal mit Lichtschein, dann kannst du es nach Gehör versuchen.'};
-  const FREISCHALT_SATZ='Du hast ein feines Ohr. Willst du es einmal ganz ohne Hilfe versuchen?';
+  const SPERRSATZ='Stimme die Harfe mit dem Lichtzeichner, ohne Messlatte, und wenn es gut läuft, kannst du es nach Gehör versuchen.';
+  const FREISCHALT_SATZ='Du hast ein feines Auge und ein feines Ohr. Willst du es einmal ganz ohne Lichtzeichner versuchen, nur mit der Stimmgabel?';
+  const LOB_SATZ='Das hast du fein gemacht! Jede Saite singt jetzt ihren richtigen Ton.';
   const WISSEN_HZ='Hertz zählt, wie oft die Saite in einer Sekunde hin- und herschwingt. Je straffer, desto öfter.';
+  const WISSEN_LISSAJOUS='Herr Lissajous aus Paris hat das vor über dreißig Jahren erfunden: Mit Stimmgabeln und Spiegeln malte er Töne mit Licht.';
+  const WISSEN_RESONANZ='Ein Papierreiter hüpft nur, wenn die Saite genau den Ton der Gabel hat: Sie schwingt dann mit. Das nennt man Resonanz.';
+
+  /* ---- Lichtfigur (Lissajous): x = sin(2π f_Saite t), y = sin(2π f_Gabel t + φ). Gezeichnet wird die Figur mit der Phasendrift der Schwebung, nicht der Ton selbst. ---- */
+  const PHI_RUHE=.32*Math.PI;                          // feste Ruhelage bei gleichem Ton: eine schräge Ellipse
+  const drift=(fSaite,fGabel)=>fSaite-fGabel;          // Hz, positiv = Saite zu hoch
+  const drehrichtung=delta=>delta>0?'rechts':delta<0?'links':null;   // zu hoch: rechts herum, zu tief: links herum
+  /* Sichtbare Drift: höchstens driftMax je Sekunde (bei größerem Abstand bleibt sie lesbar); darüber „zerfließt“ die Figur zu einem Rechteck (glatt 0 bis 1). */
+  function driftAnzeige(delta,max){
+    const a=Math.abs(delta);
+    return{rate:Math.sign(delta)*Math.min(a,max),zerfliesst:klemme((a-max)/3,0,1)};
+  }
+  const figurZustand=(delta,tolHz,max)=>{const a=Math.abs(delta);return a<=tolHz?'steht':a<=max?'nah':'weit'};
+  const figurPhi=theta=>PHI_RUHE-theta;                // theta: Drehwinkel der Drift (rechts herum positiv)
+  function lissajousPunkte(phi,n){const p=[];for(let k=0;k<=n;k++){const t=2*Math.PI*k/n;p.push([Math.sin(t),Math.sin(t+phi)])}return p}
+  const tolCent=(f0,hz)=>1200*Math.log2(1+hz/f0);       // Toleranz: erlaubte Drift in Hz, umgerechnet in Cent der jeweiligen Saite
+
+  /* ---- Das Angebot der Messlatte: reine Regel mit einstellbaren Werten ---- */
+  const angebotNeu=()=>({t0:null,letzteRichtung:0,wechsel:0,falsch:0,angeboten:false,abgelehntBis:null,angenommen:false});
+  function angebotAktion(st,r,jetzt){                  // jede Bedienung (Halten oder Tipp) der Saite; r = +1 straffer, -1 lockerer
+    if(st.t0==null)st.t0=jetzt;
+    if(st.letzteRichtung&&r!==st.letzteRichtung)st.wechsel++;
+    st.letzteRichtung=r;return st;
+  }
+  /* wartS Sekunden seit der ersten Bedienung dieser Saite oder mehr als `wechsel` Richtungswechsel; je Saite höchstens einmal, nach „Ich probiere noch“ frühestens wartS Sekunden später wieder;
+     nie, wenn die Saite schon gestimmt ist oder die Messlatte steht. */
+  function angebotFaellig(st,jetzt,o,ok,latte){
+    if(ok||latte||st.t0==null||st.angenommen)return false;
+    const grund=jetzt-st.t0>=o.wartS*1000||st.wechsel>o.wechsel||st.falsch>=o.falsch;
+    if(st.abgelehntBis!=null)return jetzt>=st.abgelehntBis&&grund;
+    if(st.angeboten)return false;
+    return grund;
+  }
+  const angebotFalsch=(st,jetzt)=>{st.falsch++;if(st.t0==null&&jetzt!=null)st.t0=jetzt;return st};          // eine Bestätigung, die nicht stimmte (Probe mit dem Papier-Reiter)
+  const angebotGemacht=st=>{st.angeboten=true;st.abgelehntBis=null;return st};
+  const angebotAbgelehnt=(st,jetzt,o)=>{st.abgelehntBis=jetzt+o.wartS*1000;st.wechsel=0;st.falsch=0;st.t0=jetzt;return st};   // nach „Ich probiere noch“ zählt es neu
+  /* Zügig und ohne Messlatte: Mittel der Zeiten je Saite (Sekunden) unter schnellS. */
+  const schnellGeschafft=(zeiten,latteBenutzt,o)=>!latteBenutzt&&zeiten.length>0&&zeiten.reduce((a,b)=>a+b,0)/zeiten.length<o.schnellS;
+
+  /* ---- Papier-Reiter ---- */
+  const REITER_ZITTER_VIELFACH=4;
+  const reiterZittern=(c,tolC)=>klemme(1-(Math.abs(c)-tolC)/(REITER_ZITTER_VIELFACH*tolC),0,1);   // 1 im Zielbereich, 0 ab 5 mal Toleranz
+  const REITER_T_ZITTER=.5, REITER_T_FALL=.55;
+  /* Hüpfen: erst Zittern (0,5 s), dann fällt er in einem Bogen nach unten (0,55 s) und liegt. fall = Höhe des Falls in Bildpunkten. */
+  function reiterHupf(t,fall){
+    if(t<=0)return{dx:0,dy:0,rot:0,fertig:false};
+    if(t<REITER_T_ZITTER){const a=Math.sin(Math.PI*t/REITER_T_ZITTER);return{dx:3*a*Math.sin(2*Math.PI*22*t),dy:-5*a,rot:6*a*Math.sin(2*Math.PI*18*t),fertig:false}}
+    const p=klemme((t-REITER_T_ZITTER)/REITER_T_FALL,0,1);
+    return{dx:30*p,dy:fall*p*p,rot:80*p,fertig:p>=1};
+  }
 
   /* Samples: Name der Datei zu einer MIDI-Nummer (deutsche Schreibung ohne Kreuz, h statt b), nächster vorhandener Ton g3 (55) bis c7 (96). */
   const NAMEN=['c','cis','d','dis','e','f','fis','g','gis','a','ais','h'];
@@ -161,48 +194,72 @@ const Harfe=(()=>{
   const sampleMidi=f=>klemme(Math.round(69+12*Math.log2(f/440)),SAMPLE_MIN,SAMPLE_MAX);
   const sampleName=m=>NAMEN[((m%12)+12)%12]+(Math.floor(m/12)-1);
 
-  /* Adresse und Text der Einstellungen: erst die Voreinstellung der Stufe, dann einzelne Angaben der Adresse. */
+  /* Adresse und Text der Einstellungen: erst die Voreinstellung des Modus, dann einzelne Angaben der Adresse. */
   function werteLesen(suche){
     const p=new URLSearchParams(suche||'');
-    const st=[1,2,3].includes(Number(p.get('stufe')))?Number(p.get('stufe')):1, w=GRUND(st);
-    for(const k of ['n','tol','tempo','fein','start','max','auto']){
+    const m=['licht','latte','gehoer'].includes(p.get('modus'))?p.get('modus'):'licht', w=GRUND(m);
+    for(const k of ['n','tolHz','tempo','fein','start','max','auto','driftMax','wartS','wechsel','falsch','schnellS']){
       if(!p.has(k)||p.get(k)==='')continue;const x=Number(p.get(k));if(Number.isFinite(x))w[k]=klemme(x,GRENZEN[k][0],GRENZEN[k][1])}
-    w.n=Math.round(w.n);w.start=Math.round(w.start);w.auto=Math.round(w.auto);
+    w.n=Math.round(w.n);w.start=Math.round(w.start);w.auto=Math.round(w.auto);w.wechsel=Math.round(w.wechsel);w.falsch=Math.round(w.falsch);
     if(KLANG.includes(p.get('klang')))w.klang=p.get('klang');
     if(KAMMER.includes(Number(p.get('kammer'))))w.kammer=Number(p.get('kammer'));
     for(const k of FLAGGEN){if(p.get(k)==='1')w[k]=1;else if(p.get(k)==='0')w[k]=0}
     return w;
   }
   function werteSchreiben(w){
-    const p=new URLSearchParams(), g=GRUND(w.stufe||1);
-    if(g.stufe!==1)p.set('stufe',String(g.stufe));
-    for(const k of Object.keys(g))if(k!=='stufe'&&w[k]!==g[k])p.set(k,String(w[k]));
+    const p=new URLSearchParams(), g=GRUND(w.modus||'licht');
+    if(g.modus!=='licht')p.set('modus',g.modus);
+    for(const k of Object.keys(g))if(k!=='modus'&&w[k]!==g[k])p.set(k,String(w[k]));
     return p.toString();
   }
   const werteText=w=>['Harfe stimmen über die Spannung (Werkstatt)',
-    'Stufe '+w.stufe+' „'+STUFEN[w.stufe].name+'“',
-    'Saiten: '+w.n+', Toleranz: ±'+w.tol+' Cent, größte Verstimmung am Anfang: '+w.max+' Cent, Tempo des Drehens: '+w.tempo+' Spannung je Sekunde, Feinschritt (Tipp): '+w.fein,
-    'Hilfen: Zahlen (Note, Frequenz) '+(w.zahlen?'an':'aus')+', Skala '+(w.skala?'an':'aus')+', Instrumentenbauer '+(w.bauer?'an':'aus')+', Wellenbild '+(w.wellen?'an':'aus')+', feiner nahe am Ziel '+(w.nah?'an':'aus')+', Klang beim Loslassen '+['aus','Saite','Saite und Stimmgabel'][w.auto]+', Lichtschein '+(w.schein?'an':'aus'),
+    'Start: '+MODI[w.modus].name,
+    'Saiten: '+w.n+', Toleranz: '+w.tolHz+' Hz Drift (Stillstand der Figur), größte Verstimmung am Anfang: '+w.max+' Cent, Tempo des Drehens: '+w.tempo+' Spannung je Sekunde, Feinschritt (Tipp): '+w.fein,
+    'Lichtfigur: größte sichtbare Drift '+w.driftMax+' Hz; Messlatte wird angeboten nach '+w.wartS+' s, mehr als '+w.wechsel+' Richtungswechseln oder '+w.falsch+' Bestätigungen, die nicht stimmten; „nach Gehör“ geht auf bei weniger als '+w.schnellS+' s je Saite im Mittel ohne Messlatte',
+    'Hilfen: mit Messlatte auch erst bestätigen '+(w.latteBest?'an':'aus')+', Zahlen (Note, Frequenz) '+(w.zahlen?'an':'aus')+', feiner nahe am Ziel '+(w.nah?'an':'aus')+', Klang beim Halten und Loslassen '+['aus','Saite','Saite und Stimmgabel'][w.auto]+', Wellenbild zum Vergleich '+(w.wellen?'an':'aus'),
     'Klangquelle: '+(w.klang==='synth'?'gezupfte Saite aus Web Audio (Obertonreihe mit Abklingen)':'Harfentöne des Spiels (Sample)')+', Kammerton: a1 = '+w.kammer+' Hz',
-    'Richtung zeigen (Knopf mit Rand): '+(w.hilfe?'an':'aus')+', zweiter Weg (kleine Harfe): '+(w.weg2?'an':'aus')+', Startzahl: '+w.start,'Freischaltung: Stufe 2 '+(w.sperre2?'erst nach Stufe 1':'von Anfang an')+', Stufe 3 nach einmal ganz gestimmter Stufe 2'+(w.frei?' (hier alles frei geschaltet)':'')].join('\n');
+    'Zweiter Weg (kleine Harfe): '+(w.weg2?'an':'aus')+', Startzahl: '+w.start+(w.frei?', alles freigeschaltet (frei=1)':'')].join('\n');
+
+
+  /* ---- Dialog des Instrumentenbauers (ungesprochen; er duzt das Kind, das Kind siezt ihn; höchstens zwei Sätze je Sprechblase; nichts ist Pflicht) ---- */
+  const DIALOG={
+    start:{text:'Das ist mein Lichtzeichner aus Paris: Der Lichtpunkt malt, wie Saite und Stimmgabel zusammen schwingen. Dreh am Wirbel, bis die Figur ganz stillsteht.',
+      optionen:[{text:'Zeigen Sie es mir!',ende:true},{text:'Warum klingt eine Saite höher, wenn man sie spannt?',weiter:'spannung'},{text:'Was ist das für ein Lichtzeichner?',weiter:'licht'},{text:'Wozu ist der Papierreiter da?',weiter:'reiter'}]},
+    spannung:{text:'Eine straffe Saite federt schneller zurück. Darum schwingt sie öfter in der Sekunde, und der Ton wird höher.',
+      optionen:[{text:'Aha! Zeigen Sie es mir!',ende:true},{text:'Und der Lichtzeichner?',weiter:'licht'}]},
+    licht:{text:'Den hat Herr Lissajous in Paris erfunden: Er malt mit Licht, wie zwei Töne zusammenpassen. Klingen sie gleich, steht die Figur still.',
+      optionen:[{text:'Und wenn die Figur wandert?',weiter:'wandert'},{text:'Und wie stimmen Sie, wenn das Licht aus ist?',weiter:'gehoer'},{text:'Zeigen Sie es mir!',ende:true}]},
+    wandert:{text:'Dann klingen Saite und Gabel verschieden: Je schneller sie wandert, desto weiter sind sie auseinander. Wohin sie läuft, verrät dir, ob die Saite zu hoch oder zu tief ist.',
+      optionen:[{text:'Das probiere ich aus. Zeigen Sie es mir!',ende:true},{text:'Und wozu der Papierreiter?',weiter:'reiter'}]},
+    reiter:{text:'Siehst du den Papierstreifen auf der Saite? Er hüpft nur herunter, wenn die Saite genau den Ton der Gabel hat: Dann schwingt sie mit.',
+      optionen:[{text:'Zeigen Sie es mir!',ende:true},{text:'Und wie stimmen Sie, wenn das Licht aus ist?',weiter:'gehoer'}]},
+    gehoer:{text:'Dann höre ich auf das Wummern: Zwei fast gleiche Töne schwellen laut und leise. Wird es langsamer, bin ich nah dran.',
+      optionen:[{text:'Zeigen Sie es mir!',ende:true},{text:'Noch etwas anderes?',weiter:'start'}]}};
+  /* Notizbuch-Einträge, die das Kind beim Stimmen erwirbt (die Probe zeigt sie als kleine Meldung „Notiert“) */
+  const NOTIZBUCH={
+    spannung:{titel:'Spannung und Tonhöhe',text:'Je straffer eine Saite gespannt ist, desto höher klingt sie.'},
+    lichtzeichner:{titel:'Der Lichtzeichner',text:'Wandert die Figur, klingen Saite und Gabel verschieden. Steht sie still, klingen sie gleich.'},
+    reiter:{titel:'Der Papierreiter',text:'Er hüpft von der Saite, wenn sie genau den Ton der Gabel hat. Dann schwingt sie mit.'}};
 
   const TEXTE={
-    einfuehrung:['Je straffer die Saite gespannt ist, desto höher klingt sie. Das hörst du gleich selbst.',
-      'Mit dem Stimmschlüssel drehe ich am Wirbel. Meine Stimmgabel gibt dir den richtigen Ton: Zupf die Saite und lass beide zusammen klingen.',
-      'Hör auf das Wummern: Wird es langsamer, bist du nah dran. Wenn es ganz ruhig klingt, stimmt die Saite.'],
+    einfuehrung:['Das ist mein Lichtzeichner aus Paris: Der Lichtpunkt malt, wie Saite und Stimmgabel zusammen schwingen.',
+      'Dreh am Wirbel, bis die Figur ganz stillsteht. Dann stimmt die Saite.'],
+    hinweis:'Dreh am Wirbel, bis die Figur ganz stillsteht. Wenn du meinst, dass es stimmt, sag es mir.',
+    bestaetigen:'Die Saite stimmt!',
+    probe:{start:'Ich schlage die Gabel an …',gestimmt:'Der Reiter hüpft: Die Saite stimmt!',noch:'Der Reiter bleibt sitzen. Die Figur wandert noch ein wenig: Schau genau hin.',nochGehoer:'Hör noch einmal auf das Wummern.'},
+    reiterErstes:'Siehst du? Jetzt schwingt die Saite mit der Gabel mit, und der Papierreiter hüpft.',
+    angebot:'Soll ich dir meine Messlatte danebenstellen?',angebotJa:'Ja, gern',angebotNein:'Ich probiere noch',
     bauer:{genau:'Genau so!',fast:'Fast! Nur noch ein kleines Stück.',straffer:'Noch etwas straffer!',lockerer:'Ein wenig lockerer!'},
-    intro0Locker:'Halte „lockerer“ gedrückt. Der Zeiger sinkt, und der Ton wird tiefer.',
-    intro:['Halte „straffer“ gedrückt. Der Zeiger steigt, und der Ton wird höher.','Lass los, wenn der Zeiger im grünen Feld ist.','Jetzt du: Probier die nächste Saite.'],
     warnung:'Vorsicht, nicht zu straff!',
-    schluss:'Das hast du fein gemacht! Jede Saite singt jetzt ihren richtigen Ton.'};
+    schluss:'Das hast du fein gemacht! Jede Saite singt jetzt ihren richtigen Ton.',
+    gehoer:'Jetzt nur mit der Stimmgabel: Zupf die Saite, lass die Gabel klingen und hör auf das Wummern.'};
   function ansage(nr,n,ok,w,s){
     let t='Saite '+nr+' von '+n+', '+(ok?'gestimmt':'noch nicht gestimmt');
-    if(!ok&&w&&w.hilfe&&s!=null)t+=', '+(s<1?'noch zu locker':'noch zu straff');
     return t;
   }
 
-  return{S_MIN,S_MAX,S_LOCKER,S_ZU_STRAFF,HALTE_SCHWELLE,ANLAUF,ANLAUF_START,PULS_MAX,KLANG,KAMMER,NOTEN,LISTEN,VOR,GRENZEN,TEXTE,
+  return{S_MIN,S_MAX,S_LOCKER,S_ZU_STRAFF,HALTE_SCHWELLE,ANLAUF,ANLAUF_START,KLANG,KAMMER,NOTEN,LISTEN,VOR,GRENZEN,TEXTE,
     klemme,schluesselWinkel,frequenz,sollFrequenz,cent,centVonFrequenz,spannungVonCent,schwebung,gestimmt,richtung,zustand,durchhang,zittern,schrill,schwingAmplitude,schwingFrequenz,winkel,
-    weg,anlauf,tempoFaktor,haltenSchritt,spannungNach,skalaPos,SKALA_R,imZiel,richtungsWort,wellenPerioden,WELLEN_N,STUFEN,GRUND,FLAGGEN,NAH_MIN,notenNamen,anzeigeZahlen,STAND_LEER,stufeFrei,standFertig,standWahl,standLesen,SPERRSATZ,FREISCHALT_SATZ,WISSEN_HZ,zufall,startSpannungen,saiten,scheinArt,scheinWert,sampleMidi,sampleName,werteLesen,werteSchreiben,werteText,ansage};
+    weg,anlauf,tempoFaktor,haltenSchritt,spannungNach,skalaPos,SKALA_R,imZiel,richtungsWort,wellenPerioden,WELLEN_N,MODI,GRUND,FLAGGEN,NAH_MIN,notenNamen,anzeigeZahlen,STAND_LEER,gehoerFrei,standGehoer,standWahl,standLesen,SPERRSATZ,FREISCHALT_SATZ,PHI_RUHE,drift,drehrichtung,driftAnzeige,figurZustand,figurPhi,lissajousPunkte,tolCent,angebotNeu,angebotAktion,angebotFaellig,angebotGemacht,angebotAbgelehnt,angebotFalsch,schnellGeschafft,reiterZittern,reiterHupf,REITER_T_ZITTER,REITER_T_FALL,WISSEN_HZ,DIALOG,NOTIZBUCH,WISSEN_LISSAJOUS,WISSEN_RESONANZ,LOB_SATZ,zufall,startSpannungen,saiten,sampleMidi,sampleName,werteLesen,werteSchreiben,werteText,ansage};
 })();
 if(typeof module!=='undefined')module.exports=Harfe;

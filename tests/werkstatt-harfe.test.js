@@ -70,14 +70,6 @@ test('Zustände der Saite fürs Auge: locker hängt durch, gespannt ist gerade, 
   assert.ok(H.schwingFrequenz(H.S_MAX)<8);                                              // sichtbar langsam genug, kein Flimmern
   assert.ok(H.winkel(1.2)>H.winkel(1)&&H.winkel(.7)<H.winkel(1));near(H.winkel(1),0);
 });
-test('Schein: ruhig, wenn der Ton stimmt; pulsiert im Takt der Schwebung bis 3 je Sekunde; darüber unruhig ohne Takt',()=>{
-  const f0=261.6256;
-  assert.equal(H.scheinArt(f0,f0,6),'ruhig');assert.equal(H.scheinArt(f0*Math.pow(2,5/1200),f0,6),'ruhig');
-  assert.equal(H.scheinArt(f0+1,f0,6),'puls');assert.equal(H.scheinArt(f0+2.9,f0,6),'puls');assert.equal(H.scheinArt(f0-2,f0,6),'puls');
-  assert.equal(H.scheinArt(f0+3.5,f0,6),'unruhig');assert.equal(H.scheinArt(f0+30,f0,6),'unruhig');
-  assert.ok(H.PULS_MAX<=3);                                                              // höchstens drei Lichtwechsel je Sekunde
-  for(let p=0;p<20;p+=.1){const v=H.scheinWert(p);assert.ok(v>=0&&v<=1)}
-});
 test('Anfangsspannungen: mit Startzahl wiederholbar, mal zu locker, mal zu straff, verschieden weit, nie schon zu straff',()=>{
   assert.deepEqual(H.startSpannungen(7,4),H.startSpannungen(7,4));
   assert.notDeepEqual(H.startSpannungen(7,4),H.startSpannungen(8,4));
@@ -101,72 +93,58 @@ test('Samples: nächster Halbton, Name der Datei, Abspielrate höchstens 3 Proze
   for(let f=200;f<1500;f+=3.7){const m=H.sampleMidi(f),r=f/H.sollFrequenz(m);assert.ok(r>.971&&r<1.03,f+' '+r)}
   for(let m=55;m<=96;m++)assert.ok(fs.existsSync(path.join(__dirname,'../audio/spiel/harfe/'+H.sampleName(m)+'.mp3')),H.sampleName(m));   // alle Dateien liegen im Spiel
 });
-test('Einstellungen: Adresse lesen und schreiben, Grenzen, Standardwerte der Stufe entfallen',()=>{
-  assert.deepEqual(H.werteLesen(''),H.VOR);assert.equal(H.VOR.stufe,1);                     // Voreinstellung ist Stufe 1
-  const w=H.werteLesen('?stufe=2&n=3&tol=10&tempo=.3&klang=sample&hilfe=1&weg2=1&start=42&kammer=435&fein=.01&skala=1&auto=2&max=250&zahlen=1&sperre2=1&frei=1');
-  assert.deepEqual(w,{...H.GRUND(2),n:3,tol:10,tempo:.3,fein:.01,klang:'sample',hilfe:1,weg2:1,start:42,kammer:435,skala:1,auto:2,max:250,zahlen:1,sperre2:1,frei:1});
+test('Einstellungen: Adresse lesen und schreiben, Grenzen, Voreinstellungen je Beginn entfallen',()=>{
+  assert.deepEqual(H.werteLesen(''),H.VOR);assert.equal(H.VOR.modus,'licht');                // es beginnt mit dem Lichtzeichner
+  const w=H.werteLesen('?modus=latte&n=3&tolHz=.2&tempo=.3&klang=sample&weg2=1&start=42&kammer=435&fein=.001&auto=1&max=250&zahlen=0&frei=1&driftMax=4&wartS=60&wechsel=8&falsch=3&schnellS=30&latteBest=1&wellen=1&nah=0');
+  assert.deepEqual(w,{...H.GRUND('latte'),n:3,tolHz:.2,tempo:.3,fein:.001,klang:'sample',weg2:1,start:42,kammer:435,auto:1,max:250,zahlen:0,frei:1,driftMax:4,wartS:60,wechsel:8,falsch:3,schnellS:30,latteBest:1,wellen:1,nah:0});
   assert.deepEqual(H.werteLesen('?'+H.werteSchreiben(w)),w);assert.equal(H.werteSchreiben(H.VOR),'');
-  for(const st of [1,2,3])assert.equal(H.werteSchreiben(H.GRUND(st)),st===1?'':'stufe='+st);   // die Voreinstellung jeder Stufe steht nicht in der Adresse
-  const g=H.werteLesen('?n=99&tol=0&tempo=9&fein=-1&start=0&klang=x&kammer=7&hilfe=2&weg2=a&max=9&auto=7&stufe=9');
-  assert.equal(g.stufe,1);assert.equal(g.n,4);assert.equal(g.tol,2);assert.equal(g.tempo,.5);assert.equal(g.fein,.001);assert.equal(g.start,1);assert.equal(g.klang,'synth');assert.equal(g.kammer,440);
-  assert.equal(g.hilfe,0);assert.equal(g.weg2,0);assert.equal(g.max,100);assert.equal(g.auto,2);
+  for(const m of ['licht','latte','gehoer'])assert.equal(H.werteSchreiben(H.GRUND(m)),m==='licht'?'':'modus='+m);
+  const g=H.werteLesen('?n=99&tolHz=0&tempo=9&fein=-1&start=0&klang=x&kammer=7&weg2=a&max=9&auto=7&modus=x&driftMax=99&wartS=1&wechsel=0&falsch=0&schnellS=1');
+  assert.equal(g.modus,'licht');assert.equal(g.n,4);assert.equal(g.tolHz,.05);assert.equal(g.tempo,.5);assert.equal(g.fein,.0003);assert.equal(g.start,1);assert.equal(g.klang,'synth');assert.equal(g.kammer,440);
+  assert.equal(g.weg2,0);assert.equal(g.max,40);assert.equal(g.auto,2);assert.equal(g.driftMax,6);assert.equal(g.wartS,10);assert.equal(g.wechsel,2);assert.equal(g.falsch,1);assert.equal(g.schnellS,5);
   assert.equal(H.werteLesen('?n=abc').n,4);
-  const t=H.werteText(w);assert.match(t,/Stufe 2/);assert.match(t,/Saiten: 3/);assert.match(t,/±10 Cent/);assert.match(t,/435 Hz/);assert.match(t,/Startzahl: 42/);assert.match(t,/Harfentöne/);assert.match(t,/Skala an/);assert.match(t,/Saite und Stimmgabel/);
+  const t=H.werteText(w);assert.match(t,/Lichtzeichner mit Messlatte/);assert.match(t,/Saiten: 3/);assert.match(t,/0\.2 Hz/);assert.match(t,/435 Hz/);assert.match(t,/Startzahl: 42/);assert.match(t,/Harfentöne/);assert.match(t,/mehr als 8 Richtungswechseln/);assert.match(t,/3 Bestätigungen/);
 });
-test('Stufen: Stufe 1 ist die Anfängerstufe mit allen Hilfen, Stufe 2 die erste Probe, Stufe 3 ohne Schein',()=>{
-  const a=H.GRUND(1),b=H.GRUND(2),c=H.GRUND(3);
-  assert.deepEqual([a.n,a.tol,a.max],[4,15,200]);assert.deepEqual([a.skala,a.bauer,a.wellen,a.nah,a.auto,a.zahlen,a.schein],[1,1,1,1,1,1,1]);
-  assert.deepEqual([b.n,b.tol,b.max],[4,6,400]);assert.deepEqual([b.skala,b.bauer,b.wellen,b.nah,b.auto,b.zahlen,b.hilfe],[0,0,0,0,0,0,0]);assert.equal(b.schein,1);
-  assert.deepEqual([c.n,c.tol],[4,6]);assert.equal(c.schein,0);assert.equal(c.skala+c.bauer+c.wellen+c.nah+c.auto+c.zahlen,0);
-  assert.equal(H.STUFEN[1].name,'mit Hilfe');assert.equal(H.STUFEN[2].name,'mit Lichtschein');assert.equal(H.STUFEN[3].name,'nach Gehör');
-  for(const st of [1,2,3])assert.ok(!/leicht|schwer|einfach/i.test(H.STUFEN[st].name));
-  assert.deepEqual(H.werteLesen('?stufe=3'),H.GRUND(3));
-  assert.equal(H.werteLesen('?stufe=2&skala=1').skala,1);assert.equal(H.werteLesen('?skala=0').skala,0);assert.equal(H.werteLesen('?skala=0').bauer,1);   // einzelne Hilfen schalten
+test('Werte des Ablaufs: Messlatte nach 40 s, 6 Richtungswechseln oder 2 falschen Bestätigungen; schnell unter 25 s je Saite; Probe 0,1 Hz; vier Saiten',()=>{
+  const v=H.VOR;assert.deepEqual([v.wartS,v.wechsel,v.falsch,v.schnellS,v.tolHz,v.n,v.driftMax],[40,6,2,25,.1,4,2.5]);
+  assert.equal(v.latteBest,0);assert.equal(H.GRUND('gehoer').auto,0);assert.equal(H.GRUND('licht').auto,2);assert.ok(H.GRUND('gehoer').max>H.GRUND('licht').max);
+  // der Zielbereich der Probe in Cent je Saite (Drift 0,1 Hz): c 0,66, e 0,53, g 0,44, c′ 0,33
+  const c=H.saiten(4).map(s=>H.tolCent(s.f0,.1));near(c[0],.66,.01);near(c[1],.53,.01);near(c[2],.44,.01);near(c[3],.33,.01);
+  // der feinste Tipp ändert die Drift um höchstens das Doppelte der Toleranz: jede Saite lässt sich damit in den Bereich bringen
+  for(const s of H.saiten(4)){const schritt=s.f0*(Math.sqrt(1+v.fein)-1);assert.ok(schritt<=2*.1,s.id+' '+schritt)}
 });
-test('Zeiger und Zielbereich der Skala: Mitte beim Soll, straffer oben, Zielbereich groß genug, gestaucht und stetig',()=>{
+test('Zeiger und Zielfeld der Messlatte: Mitte beim Soll, straffer oben, stark gestaucht, stetig',()=>{
   near(H.skalaPos(0),0);near(H.skalaPos(-123),-H.skalaPos(123),1e-12);assert.equal(H.skalaPos(1000),1);assert.equal(H.skalaPos(-1000),-1);
   let alt=-2;for(let c=-320;c<=320;c+=2){const p=H.skalaPos(c);assert.ok(p>=alt);alt=p}
-  const z=H.skalaPos(15);assert.ok(z>.12&&z<.25,'Zielbereich ±15 Cent ist 12 bis 25 Prozent der halben Skala: '+z);   // ohne Stauchung wären es 5 Prozent
-  assert.ok(H.skalaPos(100)>z*2.5);
-  assert.ok(H.imZiel(14.9,15)&&H.imZiel(-15,15)&&!H.imZiel(15.1,15)&&!H.imZiel(-40,15));
-  assert.ok(H.skalaPos(H.cent(.8))<0&&H.skalaPos(H.cent(1.2))>0);                         // lockere Saite: Zeiger unten
-  assert.ok(Math.abs(H.skalaPos(H.cent(1)))<1e-12);
+  assert.ok(H.skalaPos(1.5)>.08,'Zielfeld ±1,5 Cent mindestens 8 Prozent der halben Skala: '+H.skalaPos(1.5));
+  assert.ok(H.imZiel(1.4,1.5)&&H.imZiel(-1.5,1.5)&&!H.imZiel(1.6,1.5));
+  assert.ok(H.skalaPos(H.cent(.8))<0&&H.skalaPos(H.cent(1.2))>0);
 });
-test('Richtungsworte des Instrumentenbauers je Abstand',()=>{
+test('Richtungsworte der Messlatte je Abstand (nur dort; im Lichtzeichner gibt es keine Richtung in Worten)',()=>{
   const r=H.richtungsWort;
-  assert.deepEqual([r(0,15).art,r(15,15).art,r(-15,15).art],['genau','genau','genau']);assert.equal(r(0,15).text,'Genau so!');assert.equal(r(0,15).richtung,null);
-  assert.equal(r(16,15).art,'fast');assert.equal(r(-45,15).art,'fast');assert.equal(r(-45,15).richtung,'straffer');assert.equal(r(45,15).richtung,'lockerer');assert.equal(r(-45,15).text,'Fast! Nur noch ein kleines Stück.');
-  assert.equal(r(-46,15).art,'straffer');assert.equal(r(-46,15).text,'Noch etwas straffer!');assert.equal(r(46,15).art,'lockerer');assert.equal(r(46,15).text,'Ein wenig lockerer!');
-  assert.equal(r(-200,15).richtung,'straffer');assert.equal(r(200,15).richtung,'lockerer');
+  assert.equal(r(0,1.5).art,'genau');assert.equal(r(1.5,1.5).art,'genau');assert.equal(r(0,1.5).text,'Genau so!');assert.equal(r(0,1.5).richtung,null);
+  assert.equal(r(8,1.5).art,'fast');assert.equal(r(-12,1.5).art,'fast');assert.equal(r(-12,1.5).richtung,'straffer');assert.equal(r(12,1.5).richtung,'lockerer');
+  assert.equal(r(-13,1.5).art,'straffer');assert.equal(r(-13,1.5).text,'Noch etwas straffer!');assert.equal(r(13,1.5).art,'lockerer');assert.equal(r(13,1.5).text,'Ein wenig lockerer!');
   for(const k of Object.keys(H.TEXTE.bauer))assert.ok(H.TEXTE.bauer[k].length<40);
-  assert.equal(H.richtung(.8,15),r(H.cent(.8),15).richtung);                              // dieselbe Richtung wie die Hilfe am Knopf
+  for(const t of [...H.TEXTE.einfuehrung,H.TEXTE.hinweis,H.TEXTE.probe.noch,H.TEXTE.probe.nochGehoer,H.TEXTE.probe.gestimmt,H.TEXTE.probe.start,H.TEXTE.reiterErstes])assert.ok(!/straffer|lockerer|höher|tiefer|zu hoch|zu tief/.test(t),'keine Richtung in Worten: '+t);
 });
-test('Feiner nahe am Ziel: das Halten wird von selbst langsamer, springt nicht über den Zielbereich',()=>{
-  near(H.tempoFaktor(0,15),H.NAH_MIN);near(H.tempoFaktor(15,15),H.NAH_MIN);near(H.tempoFaktor(60,15),1);near(H.tempoFaktor(-300,15),1);
-  let alt=0;for(let c=0;c<=80;c+=1){const f=H.tempoFaktor(c,15);assert.ok(f>=alt-1e-12&&f<=1&&f>=H.NAH_MIN);alt=f}
-  near(H.tempoFaktor(-30,15),H.tempoFaktor(30,15),1e-12);
-  const o={tempo:.15,tol:15,nah:1}, on={...o,nah:0};
-  // gleiche Zeit, gleicher Start: mit der Hilfe weniger Weg, wenn man schon nah ist
-  const s0=H.spannungVonCent(-40);
+test('Feiner nahe am Ziel (nur mit Messlatte): langsamer, nie schneller als ohne',()=>{
+  near(H.tempoFaktor(0,1.5),H.NAH_MIN);near(H.tempoFaktor(1.5,1.5),H.NAH_MIN);near(H.tempoFaktor(30,1.5),1);near(H.tempoFaktor(-300,1.5),1);
+  let alt=0;for(let c=0;c<=40;c+=.5){const f=H.tempoFaktor(c,1.5);assert.ok(f>=alt-1e-12&&f<=1&&f>=H.NAH_MIN);alt=f}
+  near(H.tempoFaktor(-12,1.5),H.tempoFaktor(12,1.5),1e-12);
+  const o={tempo:.15,tol:1.5,nah:1}, on={...o,nah:0}, s0=H.spannungVonCent(-10);
   assert.ok(H.haltenSchritt(s0,1,2,.5,o)-s0<H.haltenSchritt(s0,1,2,.5,on)-s0);
-  // ohne die Hilfe stimmt das Schrittverfahren mit der geschlossenen Formel überein
   near(H.haltenSchritt(.7,1,0,2,on)-.7,H.weg(2,.15),1e-9);near(H.haltenSchritt(.7,1,0,.3,on)-.7,H.weg(.3,.15),1e-9);
-  // Durchfahren des Zielbereichs (30 Cent) bei vollem Tempo dauert mit der Hilfe mindestens 0,6 s (ein Mensch kann loslassen), ohne rund 0,25 s
-  function dauer(opt){let s=H.spannungVonCent(-15),t=0;const dt=1/120;while(H.cent(s)<15&&t<10){s=H.haltenSchritt(s,1,5,dt,opt);t+=dt}return t}
-  assert.ok(dauer(o)>=.6,'mit Hilfe '+dauer(o));assert.ok(dauer(on)<.35,'ohne '+dauer(on));
-  // spannungNach nutzt dasselbe: Tipp ist unverändert, Halten mit Hilfe langsamer
-  near(H.spannungNach(1,1,.1,{...o,fein:.004},true),1.004);
-  assert.ok(H.spannungNach(H.spannungVonCent(-30),1,1.5,o,true)<H.spannungNach(H.spannungVonCent(-30),1,1.5,on,true));
+  near(H.spannungNach(1,1,.1,{...o,fein:.0004},true),1.0004);
 });
-test('Anfangsverstimmung der Stufe 1: höchstens rund ein Ganzton, erste Saite zu locker, beide Richtungen',()=>{
+test('Anfangsverstimmung: bis 40 Cent im Lichtzeichner, mit Startzahl wiederholbar, beide Richtungen, verschieden weit',()=>{
   for(const n of [2,3,4])for(let seed=1;seed<=300;seed++){
-    const c=H.startSpannungen(seed,n,200,true).map(H.cent);
-    assert.ok(c[0]<0,'Saite 1 zu locker');assert.ok(c.some(x=>x>0));
-    for(const x of c)assert.ok(Math.abs(x)<=200+1e-6&&Math.abs(x)>=60,'Abstand '+x);
-    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)assert.ok(Math.abs(c[i]-c[j])>=15,'verschieden weit');
+    const c=H.startSpannungen(seed,n,40).map(H.cent);
+    assert.ok(c.some(x=>x>0)&&c.some(x=>x<0));
+    for(const x of c)assert.ok(Math.abs(x)<=40+1e-6&&Math.abs(x)>=10,'Abstand '+x);
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)assert.ok(Math.abs(c[i]-c[j])>=2,'verschieden weit');
   }
-  assert.deepEqual(H.startSpannungen(5,3,200,true),H.startSpannungen(5,3,200,true));
-  for(let seed=1;seed<=100;seed++){const c=H.startSpannungen(seed,3,200).map(H.cent);assert.ok(c.every(x=>Math.abs(x)>=60&&Math.abs(x)<=200))}   // auch ohne erste Saite locker
+  assert.deepEqual(H.startSpannungen(5,4,40),H.startSpannungen(5,4,40));
 });
 test('Wellenbild: die Gabelwelle hat 7 Perioden, die Saitenwelle so viele, wie ihre Frequenz größer oder kleiner ist',()=>{
   near(H.wellenPerioden(1),H.WELLEN_N);assert.equal(H.WELLEN_N,7);
@@ -188,39 +166,111 @@ test('Notenname und Zahlen: Name wie im Notenspiel, Ziel und jetzt folgen Spannu
   for(const s of [.5,.7,1,1.3,1.9])assert.ok(Number.isInteger(H.anzeigeZahlen(c4,s,n).jetzt));
   assert.ok(H.anzeigeZahlen(c4,1.2,n).jetzt>H.anzeigeZahlen(c4,1,n).jetzt&&H.anzeigeZahlen(c4,.8,n).jetzt<H.anzeigeZahlen(c4,1,n).jetzt);
   assert.match(H.WISSEN_HZ,/Hertz/);assert.match(H.WISSEN_HZ,/Sekunde/);assert.match(H.WISSEN_HZ,/straffer/);assert.ok(H.WISSEN_HZ.length<120);
-  assert.equal(H.GRUND(1).zahlen,1);assert.equal(H.GRUND(2).zahlen,0);assert.equal(H.GRUND(3).zahlen,0);                // nur in Stufe 1 an
 });
-test('Freischaltung: Stufe 3 erst nach ganz gestimmter Stufe 2, Stufe 2 frei (oder nach Stufe 1), Zurücksetzen, frei=1',()=>{
+test('Freischaltung „nach Gehör“: erst nach zügig und ohne Messlatte gestimmter Runde, bleibt, Zurücksetzen, frei=1',()=>{
   const w=H.VOR, leer=H.STAND_LEER;
-  assert.ok(H.stufeFrei(1,leer,w));assert.ok(H.stufeFrei(2,leer,w));assert.ok(!H.stufeFrei(3,leer,w));
-  let st=H.standFertig(leer,1);assert.ok(!H.stufeFrei(3,st,w));                           // Stufe 1 allein schaltet Stufe 3 nicht frei
-  st=H.standFertig(st,2);assert.ok(H.stufeFrei(3,st,w));assert.deepEqual(st.fertig,{1:true,2:true});
-  assert.ok(!H.stufeFrei(3,H.standFertig(leer,3),w)&&!H.stufeFrei(3,{fertig:{2:false}},w));
-  // Schalter: Stufe 2 erst nach Stufe 1
-  const w2={...w,sperre2:1};assert.ok(!H.stufeFrei(2,leer,w2));assert.ok(H.stufeFrei(2,H.standFertig(leer,1),w2));assert.ok(!H.stufeFrei(3,H.standFertig(leer,1),w2));
-  // Adressparameter frei=1
-  const wf={...w,frei:1};assert.ok(H.stufeFrei(2,leer,{...wf,sperre2:1})&&H.stufeFrei(3,leer,wf));
-  // Speicher lesen: kaputt, leer, fremde Werte; Zurücksetzen = leerer Stand
-  assert.deepEqual(H.standLesen('{kaputt'),{fertig:{},zuletzt:null});assert.deepEqual(H.standLesen(null),{fertig:{},zuletzt:null});assert.deepEqual(H.standLesen('5'),{fertig:{},zuletzt:null});
-  assert.deepEqual(H.standLesen('{"fertig":{"1":true,"2":false,"7":true},"zuletzt":3}'),{fertig:{1:true},zuletzt:3});
-  assert.equal(H.standLesen('{"zuletzt":9}').zuletzt,null);
-  const roundtrip=H.standLesen(JSON.stringify(H.standWahl(H.standFertig(leer,2),3)));assert.deepEqual(roundtrip,{fertig:{2:true},zuletzt:3});
-  assert.ok(!H.stufeFrei(3,H.standLesen(null),w));
-  // Texte
-  assert.match(H.SPERRSATZ[3],/Lichtschein.*nach Gehör/);assert.match(H.SPERRSATZ[2],/Hilfe/);assert.equal(H.FREISCHALT_SATZ,'Du hast ein feines Ohr. Willst du es einmal ganz ohne Hilfe versuchen?');
-  for(const t of [H.SPERRSATZ[2],H.SPERRSATZ[3],H.FREISCHALT_SATZ])assert.ok(!/leicht|schwer|einfach|schlecht/i.test(t));
+  assert.ok(!H.gehoerFrei(leer,w));assert.ok(H.gehoerFrei(H.standGehoer(leer),w));assert.ok(H.gehoerFrei(leer,{...w,frei:1}));
+  const st=H.standWahl(H.standGehoer(leer),'gehoer');assert.deepEqual(H.standLesen(JSON.stringify(st)),{gehoer:true,zuletzt:'gehoer'});
+  assert.deepEqual(H.standLesen('{kaputt'),{gehoer:false,zuletzt:null});assert.deepEqual(H.standLesen(null),{gehoer:false,zuletzt:null});assert.deepEqual(H.standLesen('5'),{gehoer:false,zuletzt:null});
+  assert.deepEqual(H.standLesen('{"gehoer":"ja","zuletzt":"x"}'),{gehoer:false,zuletzt:null});
+  assert.ok(!H.gehoerFrei(H.standLesen(null),w));                                               // zurückgesetzt = leerer Speicher
+  const o={schnellS:25};
+  assert.ok(H.schnellGeschafft([10,20,24,18],false,o));assert.ok(!H.schnellGeschafft([10,20,24,18],true,o));assert.ok(!H.schnellGeschafft([30,40,20,30],false,o));assert.ok(!H.schnellGeschafft([],false,o));
+  near(25,25);assert.ok(!H.schnellGeschafft([25,25],false,o));assert.ok(H.schnellGeschafft([25,24.9],false,o));
+  assert.match(H.SPERRSATZ,/Lichtzeichner/);assert.match(H.SPERRSATZ,/nach Gehör/);
+  assert.equal(H.FREISCHALT_SATZ,'Du hast ein feines Auge und ein feines Ohr. Willst du es einmal ganz ohne Lichtzeichner versuchen, nur mit der Stimmgabel?');
+  for(const t of [H.SPERRSATZ,H.FREISCHALT_SATZ,H.TEXTE.angebot,H.TEXTE.angebotJa,H.TEXTE.angebotNein,H.TEXTE.probe.noch,H.TEXTE.probe.nochGehoer])assert.ok(!/leicht|schwer|einfach|schlecht|Fehler|falsch|Zeit|langsam/i.test(t),t);
 });
-test('Ansagen für Bildschirmleser verraten die Richtung nur mit der Hilfe',()=>{
-  assert.equal(H.ansage(2,4,false,{hilfe:0},.7),'Saite 2 von 4, noch nicht gestimmt');
-  assert.equal(H.ansage(2,4,true,{hilfe:0},1),'Saite 2 von 4, gestimmt');
-  assert.ok(!/locker|straff|hoch|tief/.test(H.ansage(3,4,false,{hilfe:0},1.4)));
-  assert.match(H.ansage(2,4,false,{hilfe:1},.7),/zu locker/);assert.match(H.ansage(2,4,false,{hilfe:1},1.3),/zu straff/);
+test('Lichtfigur: Ruhelage bei gleichem Ton, Drehrichtung aus dem Frequenzabstand, Driftbegrenzung, Zerfließen',()=>{
+  const f0=261.6256;
+  assert.equal(H.drift(f0,f0),0);near(H.drift(f0+2,f0),2);near(H.drift(f0-3,f0),-3);
+  assert.equal(H.drehrichtung(2),'rechts');assert.equal(H.drehrichtung(-2),'links');assert.equal(H.drehrichtung(0),null);     // zu hoch: rechts herum, zu tief: links herum
+  // gleicher Ton: keine Drift, die Figur steht in ihrer festen Ruhelage (eine schräge Ellipse)
+  let a=H.driftAnzeige(0,2.5);assert.equal(a.rate,0);assert.equal(a.zerfliesst,0);
+  near(H.figurPhi(0),H.PHI_RUHE);assert.ok(H.PHI_RUHE>0&&H.PHI_RUHE<Math.PI/2);
+  // Phasendrift: je Sekunde 2π mal Abstand, Vorzeichen = Richtung; die Figur ändert ihre Form mit φ = Ruhelage − θ
+  a=H.driftAnzeige(1,2.5);near(a.rate,1);a=H.driftAnzeige(-1,2.5);near(a.rate,-1);
+  for(const d of [.1,.5,1,2,2.5])near(H.driftAnzeige(d,2.5).rate,d);
+  // Begrenzung: bei großem Abstand bleibt die sichtbare Drift bei 2,5 je Sekunde, die Figur zerfließt stufenlos
+  near(H.driftAnzeige(10,2.5).rate,2.5);near(H.driftAnzeige(-10,2.5).rate,-2.5);
+  assert.equal(H.driftAnzeige(2.5,2.5).zerfliesst,0);assert.ok(H.driftAnzeige(4,2.5).zerfliesst>0&&H.driftAnzeige(4,2.5).zerfliesst<1);assert.equal(H.driftAnzeige(6,2.5).zerfliesst,1);
+  let alt=-1;for(let d=0;d<10;d+=.1){const z=H.driftAnzeige(d,2.5).zerfliesst;assert.ok(z>=alt);alt=z}
+  assert.equal(H.figurZustand(.05,.1,2.5),'steht');assert.equal(H.figurZustand(1,.1,2.5),'nah');assert.equal(H.figurZustand(5,.1,2.5),'weit');assert.equal(H.figurZustand(-.05,.1,2.5),'steht');
+  // die Figur ist x = sin t, y = sin(t + φ): bei φ = 0 eine Linie, bei φ = π/2 ein Kreis, immer geschlossen
+  const p0=H.lissajousPunkte(0,64);for(const [x,y] of p0)near(x,y,1e-12);
+  const p1=H.lissajousPunkte(Math.PI/2,64);for(const [x,y] of p1)near(x*x+y*y,1,1e-12);
+  near(H.lissajousPunkte(1.1,64)[0][0],H.lissajousPunkte(1.1,64)[64][0],1e-9);
+  // Physik: aus den Tönen selbst, x = sin(2π f_S t), y = sin(2π f_G t): die Phase wandert mit dem Abstand, ein ganzer Umlauf dauert 1/Abstand Sekunden
+  const fS=f0+.5,fG=f0, phase=t=>2*Math.PI*(fG-fS)*t;near(Math.abs(phase(2)),2*Math.PI);                  // 0,5 Hz: eine Umdrehung in 2 s
+  // Zielbereich der Probe und Zustand hängen an derselben Drift
+  assert.equal(H.figurZustand(H.drift(f0*Math.pow(2,H.tolCent(f0,.1)*.9/1200),f0),.1,2.5),'steht');
 });
-test('Texte: kurz, für Neunjährige, Warnung und Schluss vorhanden',()=>{
-  assert.ok(H.TEXTE.einfuehrung.length>=2&&H.TEXTE.einfuehrung.length<=3);
-  for(const t of H.TEXTE.einfuehrung)assert.ok(t.length<200);
-  assert.match(H.TEXTE.einfuehrung.join(' '),/straffer/);assert.match(H.TEXTE.einfuehrung.join(' '),/Wummern/);assert.match(H.TEXTE.einfuehrung.join(' '),/Stimmgabel/);
+test('Angebot der Messlatte: nach 40 s, mehr als 6 Richtungswechseln oder 2 falschen Bestätigungen, einmal je Saite, nie bei gestimmter Saite oder stehender Messlatte',()=>{
+  const o={wartS:40,wechsel:6,falsch:2}, t=s=>s*1000;
+  let st=H.angebotNeu();assert.ok(!H.angebotFaellig(st,t(100),o,false,false));                      // ohne Bedienung kein Angebot
+  H.angebotAktion(st,1,t(0));assert.ok(!H.angebotFaellig(st,t(39.9),o,false,false));assert.ok(H.angebotFaellig(st,t(40),o,false,false));
+  assert.ok(!H.angebotFaellig(st,t(41),o,true,false));assert.ok(!H.angebotFaellig(st,t(41),o,false,true));    // gestimmt oder Messlatte steht: nicht anbieten
+  // Richtungswechsel: sechs Wechsel reichen nicht, der siebte löst aus (mehr als sechs)
+  st=H.angebotNeu();let r=1;H.angebotAktion(st,r,t(0));for(let k=0;k<6;k++){r=-r;H.angebotAktion(st,r,t(1+k))}
+  assert.equal(st.wechsel,6);assert.ok(!H.angebotFaellig(st,t(8),o,false,false));r=-r;H.angebotAktion(st,r,t(8));assert.equal(st.wechsel,7);assert.ok(H.angebotFaellig(st,t(9),o,false,false));
+  // gleiche Richtung wiederholt zählt nicht
+  st=H.angebotNeu();for(let k=0;k<20;k++)H.angebotAktion(st,1,t(k));assert.equal(st.wechsel,0);assert.ok(!H.angebotFaellig(st,t(21),o,false,false));
+  // falsche Bestätigungen: nach der zweiten
+  st=H.angebotNeu();H.angebotAktion(st,1,t(0));H.angebotFalsch(st,t(1));assert.ok(!H.angebotFaellig(st,t(5),o,false,false));H.angebotFalsch(st,t(2));assert.ok(H.angebotFaellig(st,t(6),o,false,false));
+  st=H.angebotNeu();H.angebotFalsch(st,t(0));H.angebotFalsch(st,t(1));assert.ok(H.angebotFaellig(st,t(2),o,false,false),'auch ohne vorheriges Drehen');
+  // höchstens einmal je Saite; nach „Ich probiere noch“ frühestens nach weiteren 40 s und nur, wenn es wieder einen Grund gibt
+  H.angebotGemacht(st);assert.ok(!H.angebotFaellig(st,t(7),o,false,false));
+  H.angebotAbgelehnt(st,t(10),o);assert.ok(!H.angebotFaellig(st,t(11),o,false,false));assert.ok(!H.angebotFaellig(st,t(49),o,false,false));
+  assert.ok(H.angebotFaellig(st,t(50),o,false,false));                                        // 40 s nach der Ablehnung: die 40 s der Saite zählen neu
+  H.angebotGemacht(st);assert.ok(!H.angebotFaellig(st,t(51),o,false,false));
+  // angenommen: nie wieder
+  st=H.angebotNeu();H.angebotAktion(st,1,t(0));st.angenommen=true;assert.ok(!H.angebotFaellig(st,t(100),o,false,false));
+  // einstellbar
+  st=H.angebotNeu();H.angebotAktion(st,1,t(0));assert.ok(H.angebotFaellig(st,t(10),{wartS:10,wechsel:6,falsch:2},false,false));assert.ok(!H.angebotFaellig(st,t(10),{wartS:11,wechsel:6,falsch:2},false,false));
+});
+test('Papier-Reiter: zittert nahe am Ton, hüpft in 0,5 s Zittern und 0,55 s Fall nach unten und bleibt dort',()=>{
+  near(H.reiterZittern(0,.5),1);near(H.reiterZittern(.5,.5),1);assert.ok(H.reiterZittern(1.5,.5)<1&&H.reiterZittern(1.5,.5)>0);near(H.reiterZittern(2.6,.5),0);near(H.reiterZittern(-50,.5),0);
+  let h=H.reiterHupf(0,100);assert.deepEqual([h.dx,h.dy,h.rot,h.fertig],[0,0,0,false]);
+  h=H.reiterHupf(.2,100);assert.ok(h.dy<=0&&!h.fertig);                                       // erst Zittern (kleine Sprünge nach oben)
+  h=H.reiterHupf(H.REITER_T_ZITTER+H.REITER_T_FALL/2,100);assert.ok(h.dy>0&&h.dy<100&&!h.fertig);
+  h=H.reiterHupf(H.REITER_T_ZITTER+H.REITER_T_FALL,100);assert.equal(h.dy,100);assert.ok(h.fertig);assert.ok(h.dx>0);
+  h=H.reiterHupf(5,100);assert.equal(h.dy,100);assert.ok(h.fertig);
+  let alt=-1e9;for(let t=H.REITER_T_ZITTER;t<=H.REITER_T_ZITTER+H.REITER_T_FALL;t+=.01){const d=H.reiterHupf(t,100).dy;assert.ok(d>=alt-1e-9);alt=d}
+});
+test('Dialog des Instrumentenbauers: kurz, ungesprochen, das Kind siezt, er duzt, nichts ist Pflicht, alle Wege führen heraus',()=>{
+  const D=H.DIALOG;assert.ok(D.start);
+  for(const [k,n] of Object.entries(D)){
+    const sätze=n.text.split(/(?<=[.!?])\s+/);assert.ok(sätze.length<=3&&n.text.length<=230,k+': höchstens zwei, drei kurze Sätze');
+    assert.ok(n.optionen.length>=2&&n.optionen.length<=4);
+    assert.ok(n.optionen.some(o=>o.ende),k+': das Kind kann gleich loslegen');
+    for(const o of n.optionen){assert.ok(o.ende||D[o.weiter],k+' → '+o.weiter);assert.ok(o.text.length<60);assert.ok(!/\bdu\b|\bdir\b|\bdich\b/.test(o.text),'das Kind siezt: '+o.text)}
+    assert.ok(!/\bSie\b|\bIhnen\b|\bIhr\b/.test(n.text),'er duzt: '+n.text);
+    assert.ok(!/leicht|schwer|einfach|Zeit|Fehler/i.test(n.text));
+  }
+  // die vier Fragen aus dem Auftrag sind erreichbar
+  const alle=Object.values(D).flatMap(n=>n.optionen.map(o=>o.text)).join('|');
+  assert.match(alle,/Warum klingt eine Saite höher, wenn man sie spannt\?/);assert.match(alle,/Was ist das für ein Lichtzeichner\?/);assert.match(alle,/Papierreiter/);assert.match(alle,/Und wie stimmen Sie, wenn das Licht aus ist\?/);assert.match(alle,/Zeigen Sie es mir!/);
+  assert.match(D.licht.text,/Lissajous/);assert.match(D.licht.text,/Paris/);assert.match(D.gehoer.text,/Wummern/);
+  // vom Anfang aus erreicht man jeden Knoten
+  const gesehen=new Set(['start']);let neu=true;while(neu){neu=false;for(const k of [...gesehen])for(const o of D[k].optionen)if(o.weiter&&!gesehen.has(o.weiter)){gesehen.add(o.weiter);neu=true}}
+  assert.deepEqual([...gesehen].sort(),Object.keys(D).sort());
+  assert.match(H.TEXTE.einfuehrung[0],/Lichtzeichner aus Paris/);assert.match(H.TEXTE.einfuehrung[1],/stillsteht/);
+});
+test('Notizbuch: drei Einträge mit je ein bis zwei Sätzen',()=>{
+  assert.deepEqual(Object.keys(H.NOTIZBUCH).sort(),['lichtzeichner','reiter','spannung']);
+  for(const e of Object.values(H.NOTIZBUCH)){assert.ok(e.titel.length>3);assert.ok(e.text.split(/(?<=[.!?])\s+/).length<=2)}
+  assert.equal(H.NOTIZBUCH.spannung.titel,'Spannung und Tonhöhe');assert.equal(H.NOTIZBUCH.lichtzeichner.titel,'Der Lichtzeichner');assert.equal(H.NOTIZBUCH.reiter.titel,'Der Papierreiter');
+});
+test('Ansagen für Bildschirmleser nennen den Stand der Saite, nie eine Richtung',()=>{
+  assert.equal(H.ansage(2,4,false),'Saite 2 von 4, noch nicht gestimmt');assert.equal(H.ansage(2,4,true),'Saite 2 von 4, gestimmt');
+});
+test('Texte: kurz, für Neunjährige, Warnung, Schluss, Probe und Gehör vorhanden',()=>{
+  assert.equal(H.TEXTE.einfuehrung.length,2);for(const t of H.TEXTE.einfuehrung)assert.ok(t.length<200);
+  assert.match(H.TEXTE.einfuehrung.join(' '),/Lichtzeichner/);assert.match(H.TEXTE.einfuehrung.join(' '),/Wirbel/);assert.match(H.TEXTE.einfuehrung.join(' '),/stillsteht/);
+  assert.match(H.TEXTE.gehoer,/Wummern/);assert.equal(H.TEXTE.bestaetigen,'Die Saite stimmt!');assert.equal(H.TEXTE.probe.noch,'Der Reiter bleibt sitzen. Die Figur wandert noch ein wenig: Schau genau hin.');assert.equal(H.TEXTE.probe.nochGehoer,'Hör noch einmal auf das Wummern.');
   assert.equal(H.TEXTE.warnung,'Vorsicht, nicht zu straff!');assert.ok(H.TEXTE.schluss.length>10);
+  assert.equal(H.TEXTE.angebot,'Soll ich dir meine Messlatte danebenstellen?');assert.equal(H.TEXTE.angebotJa,'Ja, gern');assert.equal(H.TEXTE.angebotNein,'Ich probiere noch');
+  assert.match(H.WISSEN_LISSAJOUS,/Lissajous/);assert.match(H.WISSEN_RESONANZ,/Resonanz/);
 });
 test('Seite: Kopfzeilen, touch-action, kein Markieren, kein innerHTML, keine fremden Anfragen',()=>{
   const html=fs.readFileSync(path.join(ordner,'index.html'),'utf8');
