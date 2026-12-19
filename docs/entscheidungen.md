@@ -146,5 +146,6 @@ Der Auftraggeber hat die Belege gelesen (Earl Grey, Tee in England, Karawanentee
 - Bei Heimweh holt sie „die Dose mit dem Tee von zu Hause“ hervor: schwarz und kräftig, mit einem Schuss Milch. Nie „heimischer Tee“ (in England wächst kein Tee).
 - „Earl Grey“ wird nicht genannt: Die Mischung gab es 1884 in London, der heutige Name ist aber erst 1929 belegt, und die Geschichte um den Grafen ist Legende.
 - Der Verweissatz aufs Notizbuch ist gestrichen; das Kind kann die Tasse Tee annehmen.
+- Das Gespräch im Wortlaut (`teedame-gespräch`, wie gebaut) hat der Auftraggeber gelesen und freigegeben, „sofern wir keine weiteren Funde haben, die dem widersprechen“. Abgleich mit den zwei Textdurchsichten vom selben Tag: kein Widerspruch; die beiden Funde zur Teedame (zweideutiges „bei uns“, unbeantwortete Frage nach der Tasse Tee) sind im neuen Text schon gelöst.
 - Offen: ihr Name (Vorschläge Mrs. Whitmore, Mrs. Ashworth); bis dahin bleibt sie „die Teedame“.
 
