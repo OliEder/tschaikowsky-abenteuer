@@ -114,3 +114,9 @@ Vorgabe des Auftraggebers für alle Aufnahmen und schon für die Stimmproben:
 - **Zählsätze werden mehrfach erzeugt, der Auftraggeber wählt** (19.12.: Von zwei Aufnahmen desselben Zählsatzes in Tschaikowskis Stimme war die zweite besser; die Aufnahmen schwanken). Die Abnahmeseite der Vertonung zeigt bei Sätzen mit Zählen deshalb mindestens zwei Aufnahmen zur Wahl.
 - Stimmproben für die Wahl einer Stimme enthalten deshalb, wo es zur Rolle passt, einen Satz mit Zählen; die Proben der älteren Herren sind erzählerisch (zusammenhängende Stelle aus dem Spiel statt kurzer Ausrufe).
 
+## 19.12.2026 (abends): Erzählerin und Figuren
+
+- **Alle Texte werden vorgelesen,** auch Beschreibungen und Stimmungssätze: Das Spiel soll ohne Lesen spielbar sein (Barrierefreiheit). Ein Vorschlag der Koordination, Teile nur als Text zu zeigen, ist damit verworfen.
+- **Informationen gibt möglichst eine Figur der Handlung,** nicht die Erzählerin: Wissen (was ein Ballett ist, wie eine Pauke klingt, woher die Nussknacker kommen) wird in die Handlung eingebaut, über die Figur des Raums oder über Pip. Die Erzählerin durchbricht die Erzählwand und spricht, was nicht direkt zur Handlung gehört. Es geht dabei nicht ums Sparen von Aufnahmen.
+- Offen: die Zuordnung Satz für Satz und der neue Wortlaut (Vorschlagsliste der Koordination vom 19.12.; Umsetzung durch den Kern-Strang, Abnahme der Texte durch den Auftraggeber).
+
