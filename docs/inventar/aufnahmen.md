@@ -100,7 +100,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | `audio/nk/walzer.mp3` | 30,0 s | 294 | Alte Aufnahme (Schellack) für die Kapitel der bisherigen Reise. | `CH[5].steps[1].explore[5].snd`, `CH[5].steps[7].clip` |
 | `audio/nk/zuckerfee.mp3` | 28,0 s | 274 | Alte Aufnahme (Schellack) für die Kapitel der bisherigen Reise. | `CH[5].steps[1].explore[4].snd`, `CH[5].steps[4].clip` |
 
-## Stimmproben (`docs/medien-quellen/stimmproben/`, 85, nicht im Spiel)
+## Stimmproben (`docs/medien-quellen/stimmproben/`, 95, nicht im Spiel)
 
 | Figur | Name | Wahl | Beschreibung | Datei |
 |---|---|---|---|---|
@@ -129,10 +129,20 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | drehorgel | Father Christmas - Magical Storyteller |  | Alter Mann, festlicher Märchenerzähler, britisch (RP); Demo auf Englisch; alter Märchenerzähler, passt zu Grischas Geschichten. | `docs/medien-quellen/stimmproben/drehorgel--2-father-christmas.mp3` |
 | drehorgel | Ländlich (Rural) |  | Mann mittleren Alters, rau mit gedehntem Südstaaten-Klang; Demo auf Englisch; rau und bodenständig, ein Straßenmusikant. | `docs/medien-quellen/stimmproben/drehorgel--3-laendlich.mp3` |
 | drehorgel | Aufrufe (Views) |  | Mann, körnig und handwerklich, ein wenig stoisch; Demo auf Englisch; körnig und handwerklich, ein Mann mit Drehorgel und steifen Fingern. | `docs/medien-quellen/stimmproben/drehorgel--4-aufrufe.mp3` |
+| koenig | Schatten (Shadow) |  | Mann mittleren Alters, rau und heiser; Demo auf Englisch; rau und heiser, der dunkle Ton als Gegenpol. | `docs/medien-quellen/stimmproben/koenig--4-schatten.mp3` |
+| koenig | Boss |  | Mann, kernig und drohend, mit Straßenautorität; Demo auf Englisch; der Bösewicht mit Biss (für Kinder vielleicht schon an der Grenze zu hart). | `docs/medien-quellen/stimmproben/koenig--5-boss.mp3` |
+| koenig | Edward - British, Dark, Seductive, Low |  | Mann mittleren Alters, tief, dunkel und samtig, britisch; Demo auf Englisch (nur 4 s); der gefährlich-höfliche Schurke, eitel und selbstgefällig. | `docs/medien-quellen/stimmproben/koenig--6-edward.mp3` |
+| koenig | Ernstfall (Showtime) |  | Mann, tief und filmisch, für epische Geschichten; Demo auf Englisch; der große Auftritt des Königs, polternd und theatralisch. | `docs/medien-quellen/stimmproben/koenig--7-ernstfall.mp3` |
+| koenig | Declan Sage - Wise and Captivating |  | Mann mittleren Alters, tief, resonant und etwas rau, amerikanisch; Demo auf Englisch; gewichtig und bedrohlich ruhig. | `docs/medien-quellen/stimmproben/koenig--8-declan-sage.mp3` |
+| koenig | Ian Cartwell - Suspense and Mystery |  | Mann mittleren Alters, amerikanisch, Ton eines Spannungsromans; Demo auf Englisch; düster erzählend, ein Gegenspieler mit Geheimnis. | `docs/medien-quellen/stimmproben/koenig--9-ian-cartwell.mp3` |
+| koenig | Tiefgang (Gravity) |  | Mann mittleren Alters, tief und seelenvoll, leicht rau; Demo auf Englisch; dunkel, aber nicht gruselig. | `docs/medien-quellen/stimmproben/koenig--10-tiefgang.mp3` |
 | koenig | Liga (League) |  | Mann mittleren Alters, donnernd, britisch gefärbt, hochdramatisch; Demo auf Englisch; donnernd und eitel, polternd ohne zu gruseln. | `docs/medien-quellen/stimmproben/koenig--1-liga.mp3` |
 | koenig | Lustig (Wit) |  | Mann mittleren Alters, keck mit einer Spur Sarkasmus; Demo auf Englisch; keck mit Sarkasmus, der eitle Gegenspieler. | `docs/medien-quellen/stimmproben/koenig--2-lustig.mp3` |
 | koenig | Volltreffer (Jackpot) |  | Mann mittleren Alters, begeistert wie ein Marktschreier; Demo auf Englisch; begeistert und angeberisch wie ein Marktschreier. | `docs/medien-quellen/stimmproben/koenig--3-volltreffer.mp3` |
-| koenig | Schatten (Shadow) |  | Mann mittleren Alters, rau und heiser; Demo auf Englisch; rau und heiser, der dunkle Ton als Gegenpol. | `docs/medien-quellen/stimmproben/koenig--4-schatten.mp3` |
+| koenig | Ryan Kurk - Pleasant and Smooth (nach dem Sieg) |  | Junger Mann, sehr angenehm und freundlich; Demo auf Englisch; die liebe Stimme nach dem Sieg, ein netter Kerl. | `docs/medien-quellen/stimmproben/koenig--11-sieg-ryan-kurk.mp3` |
+| koenig | Vertraut (Suburb) (nach dem Sieg) |  | Mann, verlässlich, freundlich und nahbar wie ein Nachbar; Demo auf Englisch; die liebe Stimme nach dem Sieg. | `docs/medien-quellen/stimmproben/koenig--12-sieg-vertraut.mp3` |
+| koenig | Jon - Warm & Grounded Storyteller (nach dem Sieg) |  | Mann mittleren Alters, warm und erdig, amerikanisch; Demo auf Englisch; die liebe Stimme nach dem Sieg, ruhig und etwas verlegen denkbar. | `docs/medien-quellen/stimmproben/koenig--13-sieg-jon.mp3` |
+| koenig | Jarnathan - Confident and Versatile (dunkel und nach dem Sieg) |  | Mann mittleren Alters, warm und glatt, mit sehr großem Ausdrucksumfang von leise bis brüllend; Demo auf Indonesisch (nicht Englisch, nur auf 15 s gekürzt); könnte als einzige Stimme beide Fassungen tragen: dunkel verstellt, dann normal. | `docs/medien-quellen/stimmproben/koenig--14-sieg-jarnathan.mp3` |
 | buch | Gelehrter (Professor) |  | Alter Mann, vertrauenerweckend und weise; Demo auf Englisch; alter Herr, vertrauenerweckend wie ein Gelehrter. | `docs/medien-quellen/stimmproben/buch--1-gelehrter.mp3` |
 | buch | Weihnachtsmann (Santa) |  | Alter Mann, voll und tragend, warm und staunend; Demo auf Englisch; alter Herr, warm und freundlich. | `docs/medien-quellen/stimmproben/buch--2-weihnachtsmann.mp3` |
 | buch | Father Christmas - Magical Storyteller |  | Alter Mann, festlicher Märchenerzähler, britisch (RP); Demo auf Englisch; alter Erzähler, passt zu einem Mann, der Bücher liebt. | `docs/medien-quellen/stimmproben/buch--3-father-christmas.mp3` |
@@ -160,7 +170,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | wirtssohn | Quest |  | Jungenstimme (Jugendlicher), witzig und neugierig; Demo auf Englisch; ein Junge, witzig und neugierig. | `docs/medien-quellen/stimmproben/wirtssohn--2-quest.mp3` |
 | wirtssohn | Neugier (Curiosity) |  | Jungenstimme (Kind), neugierig und abenteuerlustig; Demo auf Englisch; ein kleiner Junge, neugierig. | `docs/medien-quellen/stimmproben/wirtssohn--3-neugier.mp3` |
 | schiffsjunge | Quest |  | Jungenstimme (Jugendlicher), witzig und neugierig; Demo auf Englisch; ein Junge, witzig und abenteuerlustig, passt zur Seefahrt. | `docs/medien-quellen/stimmproben/schiffsjunge--1-quest.mp3` |
-| schiffsjunge | Vibes |  | Jungenstimme (Jugendlicher), cool, energisch und optimistisch; Demo auf Englisch; ein Junge, cool und optimistisch. | `docs/medien-quellen/stimmproben/schiffsjunge--2-vibes.mp3` |
+| schiffsjunge | Vibes | gewählt | Jungenstimme (Jugendlicher), cool, energisch und optimistisch; Demo auf Englisch; ein Junge, cool und optimistisch. | `docs/medien-quellen/stimmproben/schiffsjunge--2-vibes.mp3` |
 | schiffsjunge | Neugier (Curiosity) |  | Jungenstimme (Kind), neugierig und abenteuerlustig; Demo auf Englisch; ein kleiner Junge, neugierig und abenteuerlustig. | `docs/medien-quellen/stimmproben/schiffsjunge--3-neugier.mp3` |
 | kolja | Vibes |  | Jungenstimme (Jugendlicher), cool, energisch und optimistisch; Demo auf Englisch; ein Junge, cool und energisch, ein Tänzer. | `docs/medien-quellen/stimmproben/kolja--1-vibes.mp3` |
 | kolja | Quest |  | Jungenstimme (Jugendlicher), witzig und neugierig; Demo auf Englisch; ein Junge, witzig, der auch mit dem Fehltritt gelassen umgeht. | `docs/medien-quellen/stimmproben/kolja--2-quest.mp3` |
@@ -179,7 +189,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | sonja | Törtchen (Cupcake) |  | Mädchenstimme (Kind), süß und unschuldig; Demo auf Englisch; ein kleines Mädchen, süß und unschuldig (vier Jahre). | `docs/medien-quellen/stimmproben/sonja--1-toertchen.mp3` |
 | sonja | Funkeln (Twinkle) |  | Junge Frau, singende Wärme, die Kinder neugierig macht; Demo auf Englisch; singend und freundlich, klingt wie für kleine Kinder erzählt. | `docs/medien-quellen/stimmproben/sonja--2-funkeln.mp3` |
 | sonja | Aufrichtig (Candid) |  | Mädchenstimme (Jugendliche), ungekünstelt und vertraut; Demo auf Englisch; ein Mädchen, ungekünstelt, klingt älter als vier. | `docs/medien-quellen/stimmproben/sonja--3-aufrichtig.mp3` |
-| matrose | Adam - American, Dark and Tough |  | Mann mittleren Alters, hart und wettergegerbt, amerikanisch; Demo auf Englisch; hart und wettergegerbt, ein Seemann (nur drei Sekunden Demo). | `docs/medien-quellen/stimmproben/matrose--1-adam.mp3` |
+| matrose | Adam - American, Dark and Tough | gewählt | Mann mittleren Alters, hart und wettergegerbt, amerikanisch; Demo auf Englisch; hart und wettergegerbt, ein Seemann (nur drei Sekunden Demo). | `docs/medien-quellen/stimmproben/matrose--1-adam.mp3` |
 | matrose | Ländlich (Rural) |  | Mann mittleren Alters, rau mit gedehntem Südstaaten-Klang; Demo auf Englisch; rau und bodenständig, ein Seemann mit Dehnung. | `docs/medien-quellen/stimmproben/matrose--2-laendlich.mp3` |
 | maedchen | Törtchen (Cupcake) |  | Mädchenstimme (Kind), süß und unschuldig; Demo auf Englisch; ein Kind, süß und unschuldig, für die Antworten des Kindes. | `docs/medien-quellen/stimmproben/maedchen--1-toertchen.mp3` |
 | maedchen | Aufrichtig (Candid) |  | Mädchenstimme (Jugendliche), ungekünstelt und vertraut; Demo auf Englisch; ein Mädchen, ungekünstelt. | `docs/medien-quellen/stimmproben/maedchen--2-aufrichtig.mp3` |
