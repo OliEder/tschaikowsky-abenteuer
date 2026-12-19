@@ -141,3 +141,32 @@ function anfangVon(m, mitName = true) {
 }
 module.exports.anfangVon = anfangVon;
 
+
+/* Die Bahn im Lauf messen (Breite nach der kürzesten Note, Auftrag „Platz und Zählen“): liest die Lage der Zeichenfläche (window.__takt.lage: A, xk, pps, Takte voraus) und die Köpfe der laufenden Runde.
+   Rückgabe {A, pps, taktBreite, takteVoraus, kreis (Radius in Pixeln), druck (Zahl der Köpfe, die man drückt), kleinsterAbstand (Pixel zwischen zwei Drücken), amMeisten (die größte Zahl von Drücken, deren Mitte
+   zugleich im Kreis liegt, über den ganzen Lauf in Schritten von 5 ms), beruehrt (größte Zahl zugleich den Kreis berührender Köpfe), beruehrtMs (Zeit, die ein Kopf den Kreis berührt, in Millisekunden), ueberschneidungen (Prüfung der Zeichenkästen)}. */
+async function messeBahn(page) {
+  return page.evaluate(() => {
+    const T = window.__takt, S = T.runde, R = S.R, L = T.lage, druck = R.noten.filter((n) => !n.nur), rr = L.A * Takt.kreisRadiusA(1), hw = Takt.KOPF_SK * 1.18 / 2 * L.A;
+    let amMeisten = 0, beruehrt = 0;
+    for (let g = -2 * R.vor; g <= R.ende + 1; g += 0.005) {
+      let c = 0, b = 0;
+      for (const n of druck) { const d = Math.abs(n.t - g) * L.pps; if (d < rr) c++; if (d < rr + hw) b++; }
+      if (c > amMeisten) amMeisten = c; if (b > beruehrt) beruehrt = b;
+    }
+    let klein = Infinity; for (let i = 1; i < druck.length; i++) klein = Math.min(klein, (druck[i].t - druck[i - 1].t) * L.pps);
+    const o = { w: L.w, h: L.h, G: NOTENSCHRIFT.glyphen, perk: false, knoepfe: 1, namen: null, silben: L.zaehlen ? R.vorSilben.concat(R.silben) : null, p: L.ppsA, cyA: L.cyA, hA: L.hA };
+    const P = Takt.bahnPruefung(R, o);
+    return { A: L.A, pps: L.pps, taktBreite: L.pps * R.vor, takteVoraus: L.bahn.takteVoraus, kreis: rr, druck: druck.length, kleinsterAbstand: klein, amMeisten, beruehrt, beruehrtMs: Math.round(2 * (rr + hw) / L.pps * 1000), ueberschneidungen: P.ueberschneidungen.map((u) => u.a.art + '+' + u.b.art) };
+  });
+}
+module.exports.messeBahn = messeBahn;
+/* Welche Texte die Zeichenfläche des Notenspiels schreibt (fillText): Spion vor der Runde setzen, später die Texte seit dem letzten Löschen lesen */
+const spionTexte = (page) => page.evaluate(() => {
+  if (window.__texte) { window.__texte.clear(); return; }
+  window.__texte = new Set(); const f = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { window.__texte.add(String(t)); return f.call(this, t, ...a); };
+});
+const gelesenTexte = (page) => page.evaluate(() => [...window.__texte]);
+module.exports.spionTexte = spionTexte;
+module.exports.gelesenTexte = gelesenTexte;

@@ -38,14 +38,19 @@ const Fassungen=(()=>{
       else if(p>be+EPS){fehler.push(`Note ${i+1} (${n[0]}, ${n[1]}) überschreitet den Taktstrich im Takt ${g.length+1}`);g.push(akt);akt=[];p=0}});
     if(akt.length)fehler.push(`Der letzte Takt ist nicht voll (${rd(p)} von ${be} Achteln)`);
     return{ok:!fehler.length,takte:g,fehler}}
-  /* Zählzeit unter jedem Ereignis: Zahl auf der Zählzeit, „+“ auf dem halben Schlag, „·“ sonst. Rückgabe je Ereignis {i, text, eins, auf (liegt auf der Zählzeit)} */
+  /* Zählzeit unter jedem Ereignis: die Zahl auf der Zählzeit, dazwischen die Silben der Unterteilung wie im Notenspiel (Takt.zaehlSilben): „und“ auf dem halben Schlag, „te“ auf dem Viertel und Dreiviertel der Zählzeit
+     (ist die Zählzeit ein Achtel, wie im 3/8, teilt „te“ sie in der Mitte), „tri“ und „o“ bei Triolen, „·“ sonst. Rückgabe je Ereignis {i, text, eins, auf (liegt auf der Zählzeit)} */
   function zaehlBeschriftung(noten,takt){
     const ti=taktInfo(takt);
     return ereignisse(noten).map(e=>{
-      const im=((e.pos%ti.achtel)+ti.achtel)%ti.achtel,q=im/ti.zaehlzeit;
-      if(nah(q,Math.round(q)))return{i:e.i,text:String(Math.round(q)+1),eins:Math.round(q)===0,auf:true};
-      if(nah(q*2,Math.round(q*2)))return{i:e.i,text:'+',eins:false,auf:false};
-      return{i:e.i,text:'·',eins:false,auf:false}})}
+      const im=((e.pos%ti.achtel)+ti.achtel)%ti.achtel,q=im/ti.zaehlzeit,ganz=Math.floor(q+EPS),r=q-ganz;
+      if(nah(r,0)||nah(r,1))return{i:e.i,text:String(Math.round(q)+1),eins:Math.round(q)===0,auf:true};
+      const ob=(x)=>({i:e.i,text:x,eins:false,auf:false});
+      if(nah(r,.5))return ob(ti.zaehlzeit<1+EPS?'te':'und');
+      if(nah(r,.25)||nah(r,.75))return ob('te');
+      if(nah(r,1/3))return ob('tri');
+      if(nah(r,2/3))return ob('o');
+      return ob('·')})}
   /* Pausenwerte, die eine Lücke füllen: nie über einen Taktstrich, größte zuerst */
   function pausenFuellen(von,bis,be){
     const l=[];let p=von;

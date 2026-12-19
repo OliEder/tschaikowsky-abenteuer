@@ -3,7 +3,7 @@
    (hilfen/notenspiel.js über den Prüfhaken window.__takt des Kerns). Der Kern selbst: tests/werkstatt-takt.test.js und tests/e2e/werkstatt-takt.spec.js. */
 const { test, expect } = require('@playwright/test');
 const { ANFANG, gespeichert, klickSchutzVorbei, mitStand, ohneFehler, stand, talk } = require('../hilfen/basis');
-const { spieleRunde } = require('../hilfen/notenspiel');
+const { spieleRunde, messeBahn, spionTexte, gelesenTexte } = require('../hilfen/notenspiel');
 
 const GEFUNDEN = {};
 for (const i of ['floete', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
@@ -784,4 +784,148 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
       expect(fehler).toEqual([]);
     });
   }
+});
+
+
+/* ---------- Breite der Bahn nach der kürzesten Note, Zählen mit Unterteilung (Entscheidung vom 19.12.2026 „Notenspiel, Platz und Zählen“) ---------- */
+test.describe('Notenspiel im Spiel: Platz je kürzester Note und Zählen mit Unterteilung', () => {
+  const profi = async (page, mel, ins, tempo) => {
+    await oeffne(page, mel, ins);
+    await waehle(page, 'f:profi');
+    await einst(page).click(); await waehle(page, 't:' + tempo); await waehle(page, 'fertig');
+  };
+  for (const [titel, mel, ins, tempo] of [['Tanz der Rohrflöten (Sechzehntel)', 'rohrfloeten', 'floete', 'schnecke'], ['Marsch (Triolen und Pausen)', 'marsch', 'floete', 'schnecke'], ['Marsch im vollen Tempo (Läufe)', 'marsch', 'floete', 'marsch']]) {
+    for (const [breite, hoehe] of [[1180, 820], [1024, 768], [1440, 900], [844, 390]]) {   // Tablet quer und Rechner zuerst; das Telefon (844×390) muss funktionieren, darf aber kleiner und enger sein
+      test(`${titel}, Profi, ${breite}×${hoehe}: zu keinem Zeitpunkt liegen zwei zu drückende Köpfe zugleich im Kreis; mindestens ein Takt voraus; keine Überschneidung der Zeichen; die Pausen werden gezeichnet`, async ({ page }) => {
+        test.setTimeout(120000);
+        const fehler = ohneFehler(page);
+        await page.setViewportSize({ width: breite, height: hoehe });
+        await imSpiel(page);
+        await profi(page, mel, ins, tempo);
+        await klickLos(page); await warteAufLauf(page);
+        const M = await messeBahn(page);
+        expect(M.amMeisten, 'Drücke, deren Mitte zugleich im Kreis liegt').toBeLessThanOrEqual(1);
+        expect(M.kleinsterAbstand).toBeGreaterThanOrEqual(2 * M.kreis * (1 + 0.4 / 3.1) - 1e-6);   // Kreisdurchmesser plus Rand (0,4 A)
+        const telefon = hoehe < 500;
+        expect(M.takteVoraus).toBeGreaterThanOrEqual(telefon ? 0.98 : 0.8);   // Tablet und Rechner: gut ein Takt, bei den dichtesten Stücken (Marsch, Profi) nicht unter vier Fünfteln
+        expect(M.ueberschneidungen).toEqual([]);
+        expect(M.A).toBeGreaterThanOrEqual(telefon ? 9 : 14);                 // Tablet und Rechner: Kreis (3,1 A) mindestens 43 Pixel, Kopf mindestens 21 Pixel breit
+        if (!telefon && mel === 'rohrfloeten') expect(M.A).toBeGreaterThanOrEqual(19);
+        /* gleich im Lauf: dieselbe Zählung an den Köpfen, wie sie die Bahn wirklich zeigt (Zeit der Runde, Pixel je Sekunde aus der Lage) */
+        const live = await page.evaluate(() => new Promise((fertig) => {
+          const T = window.__takt, t0 = performance.now(); let meist = 0, bilder = 0;
+          const schritt = () => {
+            const R = T.runde && T.runde.R, L = T.lage; if (!R || !L) return fertig({ meist, bilder });
+            const g = T.jetzt(), rr = L.A * Takt.kreisRadiusA(1); let c = 0;
+            for (const n of R.noten) if (!n.nur && Math.abs(n.t - g) * L.pps < rr) c++;
+            meist = Math.max(meist, c); bilder++;
+            if (performance.now() - t0 > 3500) return fertig({ meist, bilder });
+            requestAnimationFrame(schritt);
+          }; requestAnimationFrame(schritt);
+        }));
+        expect(live.bilder).toBeGreaterThan(20);
+        expect(live.meist).toBeLessThanOrEqual(1);
+        /* Pausen: die Zeichen stehen auf der Fläche (dunkle Punkte im Kasten der Pause), sobald die Pause im Bild ist */
+        const pausen = await page.evaluate(() => window.__takt.runde.R.pausen.filter((p) => !p.ganz).length);
+        if (mel === 'marsch') {
+          expect(pausen).toBeGreaterThan(3);
+          await page.evaluate(() => { const T = window.__takt; T.__ziel = T.runde.R.pausen.find((p) => p.t > T.jetzt() + 1.2 && !p.ganz); });
+          await page.waitForFunction(() => { const T = window.__takt; return T.jetzt() >= T.__ziel.t - 0.45 * (T.runde.R.vor / 2); }, null, { timeout: 40000 });
+          const dunkel = await page.evaluate(() => {
+            const T = window.__takt, L = T.lage, S = T.runde, p = T.__ziel, k = S.R.pausen.indexOf(p), q = L.pausen[k], c = document.querySelector('.ns-wurzel canvas'), d = window.devicePixelRatio || 1;
+            const R = S.R, ticks = R.vorTicks.concat(R.ticks); let g = T.jetzt();
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) { g = ticks[0].t; for (const k of ticks) if (k.t <= T.jetzt()) g = k.t; }   // bei reduzierter Bewegung springt die Bahn von Zählzeit zu Zählzeit (ruhig)
+            const cx = (L.xk + (q.ta - g) * L.pps + q.ox * L.A), cy = L.cy + q.py * L.A;
+            const x0 = Math.max(0, Math.round((cx - 0.5 * L.A) * d)), y0 = Math.round((cy - 1.2 * L.A) * d), w = Math.round(L.A * d), h = Math.round(2.4 * L.A * d);
+            const im = c.getContext('2d').getImageData(x0, y0, w, h).data; let n = 0;
+            for (let i = 0; i < im.length; i += 4) if (im[i + 3] > 200 && im[i] < 90 && im[i + 1] < 80 && im[i + 2] < 70) n++;
+            return { n, cx };
+          });
+          expect(dunkel.cx).toBeGreaterThan(0);
+          expect(dunkel.n, 'dunkle Punkte im Kasten der Pause').toBeGreaterThan(10);
+        }
+        expect(fehler).toEqual([]);
+      });
+    }
+  }
+
+  test('Zählen mit Unterteilung: die Silben passen zur Fassung (Marsch Profi: te, und, tri, o; einfach: nur die Hauptzählzeiten, auf Wunsch „und“); „Zählen anzeigen“ in den Einstellungen schaltet um und wird je Fassung gemerkt; die Zeile steht über den Noten', async ({ page }) => {
+    test.setTimeout(120000);
+    const fehler = ohneFehler(page);
+    await imSpiel(page);
+    await oeffne(page, 'marsch', 'floete');
+    await expect(blatt(page).locator('[data-hinweis="zaehlen"]')).toHaveCount(0);   // einfach: wie bisher nur die Hauptzählzeiten
+    await waehle(page, 'f:profi');
+    const satz = await page.evaluate(() => Takt.zaehlSatz(Takt.katalogFassung(KATALOG.melodien.marsch, 'profi')).text);
+    await expect(blatt(page).locator('[data-hinweis="zaehlen"]')).toHaveText(satz);
+    expect(satz).toMatch(/eins te und te, zwei te und te/);
+    expect(satz).toMatch(/tri o/);
+    await einst(page).click();
+    await expect(blatt(page).locator('[data-a="zaehl"]')).toHaveText('Zählen anzeigen');
+    await expect(blatt(page).locator('[data-a="zaehl"]')).toHaveAttribute('aria-pressed', 'true');   // Profi: an
+    await waehle(page, 'f:einfach');
+    await expect(blatt(page).locator('[data-a="zaehl"]')).toHaveAttribute('aria-pressed', 'false'); // einfach: aus
+    await waehle(page, 'f:profi'); await waehle(page, 'fertig');
+    await spionTexte(page);
+    await klickLos(page); await warteAufLauf(page);
+    await page.waitForTimeout(1500);
+    let t = await gelesenTexte(page);
+    for (const w of ['te', 'und', '1', '2', '3', '4']) expect(t, w).toContain(w);
+    /* die Zeile mit Zahlen und Silben steht über den Notenlinien (Höhe vor den Noten) und ist nicht höher als die Fläche */
+    const zeile = await page.evaluate(() => { const L = window.__takt.lage; return { yn: L.yn, oben: L.cy - 2 * L.A, h: L.h }; });
+    expect(zeile.yn).toBeLessThan(zeile.oben);
+    expect(zeile.yn).toBeGreaterThan(0);
+    await page.waitForFunction(() => { const R = window.__takt.runde.R, g = window.__takt.jetzt(); return R.silben.some((s) => s.text === 'tri' && s.t > g - 0.2 && s.t < g + 1.5); }, null, { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(800);
+    t = await gelesenTexte(page);
+    expect(t).toContain('tri'); expect(t).toContain('o');
+    /* abschalten: keine Silben mehr, die Zahlen bleiben */
+    await fenster(page).locator('[data-a="zu"]').click();
+    await expect(fenster(page)).toHaveCount(0);
+    await oeffne(page, 'marsch', 'floete');
+    await einst(page).click(); await waehle(page, 'zaehl');
+    await expect(blatt(page).locator('[data-a="zaehl"]')).toHaveAttribute('aria-pressed', 'false');
+    expect((await speicher(page)).zaehlenWahl).toEqual({ profi: false });
+    await waehle(page, 'fertig');
+    await expect(blatt(page).locator('[data-hinweis="zaehlen"]')).toHaveCount(0);
+    await spionTexte(page);
+    await klickLos(page); await warteAufLauf(page);
+    await page.waitForTimeout(1500);
+    t = await gelesenTexte(page);
+    expect(t).not.toContain('te'); expect(t).not.toContain('und');
+    for (const w of ['1', '2', '3', '4']) expect(t).toContain(w);
+    /* einfach auf Wunsch: Achtel, also „und“, aber kein „te“; die Wahl gilt nur für die Fassung, in der sie gemacht wurde */
+    await fenster(page).locator('[data-a="zu"]').click();
+    await oeffne(page, 'marsch', 'floete');
+    await waehle(page, 'f:einfach');
+    await einst(page).click(); await waehle(page, 'zaehl'); await waehle(page, 'fertig');
+    expect((await speicher(page)).zaehlenWahl).toEqual({ profi: false, einfach: true });
+    await spionTexte(page);
+    await klickLos(page); await warteAufLauf(page);
+    await page.waitForTimeout(1500);
+    t = await gelesenTexte(page);
+    expect(t).toContain('und'); expect(t).not.toContain('te'); expect(t).not.toContain('tri');
+    expect(fehler).toEqual([]);
+  });
+
+  test('Tippen im Takt und Einzählen klicken nur die Hauptzählzeiten, nie die Silben der Unterteilung (Marsch, Profi mit Sechzehnteln)', async ({ page }) => {
+    test.setTimeout(120000);
+    const fehler = ohneFehler(page);
+    await imSpiel(page);
+    await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('nuss-werkstatt-takt') || '{}'); s.metronom = true; s.erklaert = true; s.metronomGefragt = true; localStorage.setItem('nuss-werkstatt-takt', JSON.stringify(s)); });
+    await oeffne(page, 'marsch', 'floete');
+    await waehle(page, 'f:profi');
+    await klickLos(page); await warteAufLauf(page);
+    await page.waitForFunction(() => { const T = window.__takt; return T.jetzt() > T.runde.R.vor * 1.2; }, null, { timeout: 30000 });
+    const k = await page.evaluate(() => {
+      const T = window.__takt, R = T.runde.R, g = T.jetzt(), vor = T.klicks.filter((x) => x.art === 'vor'), met = T.klicks.filter((x) => x.art === 'metronom');
+      return { vor: vor.length, met: met.length, zaehler: R.zaehler, silben: R.silben.length, ticksBisJetzt: R.ticks.filter((x) => x.t <= g + 0.2).length, starkVor: vor.filter((x) => x.stark).length, starkMet: met.filter((x) => x.stark).length };
+    });
+    expect(k.vor).toBe(2 * k.zaehler);       // zwei Takte, ein Klick je Hauptzählzeit
+    expect(k.starkVor).toBe(2);
+    expect(k.met).toBeLessThanOrEqual(k.ticksBisJetzt);
+    expect(k.met).toBeGreaterThanOrEqual(k.ticksBisJetzt - 1);
+    expect(k.silben).toBeGreaterThan(k.ticksBisJetzt * 2);   // es gäbe viel mehr Silben als Klicks
+    expect(fehler).toEqual([]);
+  });
 });

@@ -173,7 +173,7 @@ test('Kurbeln im Takt ist im Spiel aus: das Fenster im Spiel schaltet den Schalt
 
 /* ---------- Notenschrift im Notenspiel (Zeichnen: ansicht/notenspiel/kern.js) ---------- */
 test('Notenspiel: die Zeichen kommen aus der Notenschrift des Notenbilds (eine Quelle), alle genannten Umrisse und Ziffern sind vorhanden, die alten eigenen Pfade sind weg',()=>{
-  const fs=require('node:fs'),k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8');
+  const fs=require('node:fs'),k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8')+fs.readFileSync(__dirname+'/../ansicht/notenspiel/rein.js','utf8');   // Zeichnen (kern.js) und Maße der Bahn (rein.js: Pausen, Köpfe, Vorzeichen)
   const NB=require('../tools/lade.js').lade(['NOTENSCHRIFT'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/notenbild.js']}).NOTENSCHRIFT;
   for(const alt of['SCHLUESSEL_PFAD','KREUZ_PFAD','BE_PFAD','AUF_PFAD'])assert.ok(!k.includes(alt),alt+' ist ersetzt');
   assert.ok(!/fillText\(tk\[|\.ellipse\(0,0,form\.kopf/.test(k),'weder Zahlen noch Ellipsen für die Noten');
@@ -412,3 +412,164 @@ test('Tippen im Takt (Metronom) zählt nach der Taktart wie das Einzählen: Schl
   /* Marsch 4/4: vier je Takt; die Aufnahme zählt 1 2 1 2, das Tippen nicht */
   const m=KNEU.melodien.marsch,kat=T.katalogFassung(m,'einfach'),d=A.nsDatei(m,Z,undefined,kat.takte),R=T.rundenNoten(Z[d],{instrument:'floete',takte:99,rate:1,katalog:kat,kreuze:2});
   assert.deepEqual(R.ticks.slice(0,8).map(k=>k.stark),[true,false,false,false,true,false,false,false]);assert.equal(R.zaehler,4)});
+
+/* ---------- Breite der Bahn nach der kürzesten Note, Zeichenkästen, Zählen mit Unterteilung (Entscheidung vom 19.12.2026 „Notenspiel, Platz und Zählen“) ---------- */
+const NSG=require('../tools/lade.js').lade(['NOTENSCHRIFT'],{root:require('node:path').join(__dirname,'..'),nur:['ansicht/notenbild.js']}).NOTENSCHRIFT.glyphen;
+/* Zeichenfläche des Notenspiels: Tablet quer 1180×820 (Kasten 1164, Fläche 1132×365,9) und 1024×768 (976×365,9), Rechner 1440×900 (Kasten bis 1360, Fläche 1328×365,9) im Browser gemessen bzw. aus
+   Kasten minus 32 Pixel; Telefon quer 844×390 (812×189,6; das Telefon ist nachrangig: es muss funktionieren, darf aber kleiner und enger sein, Vorgabe des Auftraggebers vom 19.12.2026) */
+const BILDER=[{name:'1180×820',w:1132,h:365.90625},{name:'1024×768',w:976,h:365.90625},{name:'1440×900',w:1328,h:365.90625},{name:'844×390 (Telefon)',w:812,h:189.609375}];
+const istTelefon=b=>b.h<T.TELEFON_HOEHE;
+const nahe=(a,b,e=1e-6)=>assert.ok(Math.abs(a-b)<=e,`${a} != ${b}`);
+/* eine Aufnahme für jedes Stück (Schneeflocken hat keine: ein gedachter Takt von zwei Sekunden) */
+const aufnahmeFuer=(m,kat)=>{const d=A.nsDatei(m,Z,undefined,kat.takte);if(d)return Z[d];
+  const n=kat.takte[1]-kat.takte[0]+1;return{takt:m.takt,dauer:2*n,erster_takt:kat.takte[0],letzter_takt:kat.takte[1],takte:Array.from({length:n+1},(_,k)=>[kat.takte[0]+k,k*2]),zaehlzeiten:[],betont:{1:'stark'},melodie:[],stimme:[]}};
+/* die Noten einer Runde der Flöte in Stufe 1 bis 4 wie im Kern (rundeStarten): Stufe 2 bis 4 ein Ausschnitt mit höchstens fünf Tonhöhen; namen: Stufe 2 schreibt den Namen über die Note */
+function bahnRunde(m,art,rate,stufe){
+  const kat0=T.katalogFassung(m,art),e=aufnahmeFuer(m,kat0),kr=Math.max(0,m.tonart);
+  if(stufe===1)return{R:T.rundenNoten(e,{instrument:'floete',takte:99,rate,katalog:kat0,kreuze:kr}),namen:null,kat:kat0};
+  const P0=T.rundenNoten(e,{instrument:'floete',takte:99,rate,katalog:kat0,kreuze:kr}),selbst=new Set(P0.noten.filter(n=>n.nur==='lauf').map(n=>n.nr));
+  const a=T.ausschnittFuenf(kat0.noten,kat0.takt,0,5,nr=>!selbst.has(nr));
+  const kat=Object.assign({},kat0,{noten:T.ausschnittNoten(kat0.noten,a),takte:[kat0.takte[0]+a.takt0,kat0.takte[0]+a.takt1]}),kn=T.tonKnoepfe(a.toene);
+  return{R:T.rundenNoten(e,{instrument:'floete',takte:99,rate,katalog:kat,kreuze:kr,knoepfe:kn}),namen:stufe===2?n=>{const k=kn[n.knopf];return k?k.name:null}:null,kat}}
+const bahnO=(b,R,extra)=>Object.assign({w:b.w,h:b.h,G:NSG,perk:false,knoepfe:1,namen:null},extra||{});
+/* Breite wie früher (Auftrag G), zum Vergleich */
+const bahnAlt=(R,w,h,kr)=>{const Az=Math.max(10,Math.min(h*.09,26)),kopfB=Az*1.6,links=8+Az*2.7+kr*Az+Az*1.7,xk=links+Az*4.2;
+  return{A:Az,pps:Math.max(1.8*kopfB/R.dtMin,Math.min(1.5*kopfB/(R.dtAlle||R.dtMin),14*kopfB),(w-xk)/6.2)}};
+
+test('zaehlSilben: die Unterteilung richtet sich nach der kürzesten Note; alle Taktarten des Katalogs (2/4, 3/4, 4/4, 3/8), dazu 2/2 und 6/8',()=>{
+  const S=(t,k,o)=>T.zaehlSilben(t,k,o).text;
+  for(const[takt,n]of[['2/4',2],['3/4',3],['4/4',4]]){
+    const z=a=>Array.from({length:n},(_,k)=>a(k+1)).join(' ');
+    assert.equal(S(takt,2),z(k=>k),takt+': nur Viertel und länger');assert.equal(S(takt,4),z(k=>k));assert.equal(S(takt,null),z(k=>k));
+    assert.equal(S(takt,1),z(k=>k+' und'),takt+': mit Achteln „1 und 2 und“');assert.equal(S(takt,1.5),z(k=>k+' und'),'das punktierte Achtel liegt auf dem Achtelraster');
+    assert.equal(S(takt,.5),z(k=>k+' te und te'),takt+': mit Sechzehnteln „1 te und te 2 te und te“');
+    assert.equal(S(takt,.75),z(k=>k+' te und te'));assert.equal(S(takt,.25),z(k=>k+' te und te'),'Zweiunddreißigstel zählen nicht eigens: die Unterteilung endet bei den Sechzehnteln')}
+  assert.equal(S('3/8',1),'1 2 3','3/8: die Zählzeit ist ein Achtel');assert.equal(S('3/8',2),'1 2 3');assert.equal(S('3/8',.5),'1 te 2 te 3 te','3/8 mit Sechzehnteln: „1 te 2 te 3 te“');assert.equal(S('3/8',.25),'1 te 2 te 3 te');
+  assert.equal(S('2/2',4),'1 2');assert.equal(S('2/2',2),'1 und 2 und');assert.equal(S('2/2',1),'1 te und te 2 te und te');
+  assert.equal(S('6/8',3),'1 2');assert.equal(S('6/8',1),'1 tri o 2 tri o','zusammengesetzte Taktart: die Zählzeit teilt sich in drei Achtel');
+  /* Triolen: Vorschlag A „1 tri o“ (die Zahl bleibt), Vorschlag B „tri o le“ (das Wort ersetzt die Zahl) */
+  const z=T.zaehlSilben('4/4',.5);
+  assert.deepEqual(z.beat(1,3).map(s=>s.text),['2','tri','o']);assert.deepEqual(z.beat(1,3).map(s=>s.gross),[true,false,false]);
+  assert.deepEqual(T.zaehlSilben('4/4',.5,{triole:'wort'}).beat(1,3).map(s=>s.text),['tri','o','le']);assert.deepEqual(T.zaehlSilben('4/4',.5,{triole:'wort'}).beat(1,3).map(s=>s.gross),[true,false,false]);
+  assert.equal(T.TRIOLE_WAHL,'zahl');
+  /* Hauptzählzeiten groß, Unterteilungen klein; die Eins ist die erste Zahl */
+  for(const s of T.zaehlSilben('4/4',.5).beat(0,4))assert.equal(s.gross,/^\d$/.test(s.text));
+  assert.equal(T.zaehlTeile('4/4',1),2);assert.equal(T.zaehlTeile('4/4',.5),4);assert.equal(T.zaehlTeile('4/4',2),1)});
+
+test('kuerzesterWert und silbenListe: Pausen zählen, Triolen nicht; die Silben stehen gleichmäßig im Takt, die Zahlen auf den Zählzeiten',()=>{
+  assert.equal(T.kuerzesterWert([{achtel:2},{achtel:1}],[{achtel:.5}]),.5,'eine Sechzehntelpause zählt');
+  assert.equal(T.kuerzesterWert([{achtel:2/3},{achtel:2}],[]),2,'Triolen zählen nicht (sie teilen ihre Zählzeit in drei)');
+  assert.equal(T.kuerzesterWert([{achtel:.5,nur:'bindung'},{achtel:2}],[{achtel:8,ganz:true}]),2,'ein zweiter Kopf einer Bindung und die ganze Pause zählen nicht');
+  assert.equal(T.kuerzesterWert([],[]),null);
+  const l=T.silbenListe('4/4',.5,[0,4],[new Set([1])]);
+  assert.deepEqual(l.map(s=>s.text),['1','te','und','te','2','tri','o','3','te','und','te','4','te','und','te']);
+  nahe(l[0].t,0);nahe(l[4].t,1);nahe(l[5].t,1+1/3,1e-3);nahe(l[6].t,1+2/3,1e-3);nahe(l[7].t,2);nahe(l[1].t,.25);
+  assert.deepEqual(l.filter(s=>s.stark).map(s=>s.t),[0],'nur die Eins des Takts ist betont');assert.deepEqual(l.filter(s=>s.gross).map(s=>s.text),['1','2','3','4']);
+  /* eine Runde: die großen Zahlen stehen genau auf den Zählzeiten der Runde (R.ticks) und des Einzählens (R.vorTicks) */
+  for(const[id,m]of Object.entries(KNEU.melodien)){
+    if(!m.takte||!m.klang||!T.hatProfi(m))continue;
+    for(const art of['einfach','profi']){
+      const kat=T.katalogFassung(m,art),d=A.nsDatei(m,Z,undefined,kat.takte);if(!d)continue;
+      const R=T.rundenNoten(Z[d],{instrument:'floete',takte:99,rate:.8,katalog:kat,kreuze:0}),tag=id+' '+art;
+      const gross=R.silben.filter(s=>s.gross&&!(s.text==='tri'));
+      assert.equal(R.silben.filter(s=>s.gross).length,R.ticks.length,tag+': so viele Hauptzählzeiten wie Schläge');
+      R.ticks.forEach((k,i)=>{const s=R.silben.filter(x=>x.gross)[i];nahe(s.t,k.t,2e-3);assert.equal(s.zahl,k.zahl)});
+      R.vorTicks.forEach((k,i)=>{const s=R.vorSilben.filter(x=>x.gross)[i];nahe(s.t,k.t,2e-3);assert.equal(s.text,String(k.zahl))});
+      assert.ok(R.silben.every((s,i,a)=>!i||a[i-1].t<s.t),tag+': aufsteigend');assert.ok(R.vorSilben.every(s=>s.t<0),tag+': das Einzählen liegt vor dem Start');
+      assert.equal(R.kuerzest,T.kuerzesterWert(R.noten,R.pausen));
+      const teile=T.zaehlTeile(kat.takt,R.kuerzest);
+      assert.ok(R.silben.length>=R.ticks.length*Math.min(teile,3),tag+': mindestens die Unterteilung je Zählzeit (eine Triole teilt in drei)');
+      /* jede Note beginnt auf einer Silbe (Raster) oder gehört zu einer Triole */
+      for(const n of R.noten){if(n.nur==='bindung')continue;
+        assert.ok(R.silben.some(s=>Math.abs(s.t-n.t)<.004)||(T.notenForm(n.achtel).triole)||T.notenForm(n.achtel).fahne>2||R.noten.some(q=>q!==n&&Math.abs(q.pos-n.pos)<1e-9),`${tag}: Note ${n.i} (${n.achtel}) liegt auf keiner Silbe`)}}}
+  /* Marsch profi hat Triolen: die Zählzeit mit den drei Noten heißt „2 tri o“ */
+  const mm=KNEU.melodien.marsch,kp=T.katalogFassung(mm,'profi'),Rm=T.rundenNoten(Z[A.nsDatei(mm,Z,undefined,kp.takte)],{instrument:'floete',takte:99,rate:1,katalog:kp,kreuze:2});
+  assert.ok(Rm.silben.some(s=>s.text==='tri')&&Rm.silben.some(s=>s.text==='o'),'die Triole des Marschs wird in drei geteilt');
+  assert.equal(Rm.silben.filter(s=>s.text==='tri').length,Rm.silben.filter(s=>s.text==='o').length)});
+
+test('zaehlSatz und katalogZaehlen: Satz für Kinder je Fassung des Katalogs',()=>{
+  const sa=(id,art)=>T.zaehlSatz(T.katalogFassung(KNEU.melodien[id],art));
+  assert.equal(sa('marsch','einfach').text,'Zähl mit: eins und, zwei und, drei und, vier und.');
+  assert.match(sa('marsch','profi').text,/^Zähl mit: eins te und te, zwei te und te, drei te und te, vier te und te\. Wo drei Noten auf eine Zählzeit passen, zählst du „eins tri o“\.$/);
+  assert.equal(sa('arabisch','einfach').text,'Zähl mit: eins, zwei, drei.');assert.equal(sa('arabisch','profi').text,'Zähl mit: eins te, zwei te, drei te.');
+  assert.equal(sa('trepak','profi').teile,4);assert.equal(sa('trepak','einfach').teile,2);assert.equal(T.zaehlSatz({takt:'4/4',noten:[['c5',2],['d5',2],['e5',2],['f5',2]]}).text,'Zähl mit: eins, zwei, drei, vier.');
+  for(const m of Object.values(KNEU.melodien))for(const art of['einfach','profi']){const s=T.zaehlSatz(T.katalogFassung(m,art));assert.ok(s.text.length<260,s.text);assert.doesNotMatch(s.text,/leicht|schwer|falsch|Fehler/)}});
+
+test('Breite der Bahn: zwei Drücke stehen mindestens einen Kreisdurchmesser plus Rand auseinander (nie zwei zugleich im Kreis), Pausen auch, bei jedem Stück, jeder Fassung, jedem Tempo und jeder Bildgröße',()=>{
+  let n=0;
+  const D=T.druckAbstandA(1),r=T.kreisRadiusA(1);
+  assert.equal(r,1.55);nahe(D,2*r+T.KREIS_RAND);assert.equal(T.KREIS_RAND,.4);
+  for(const[id,m]of Object.entries(KNEU.melodien))for(const art of['einfach','profi'])for(const k of T.TEMPO_FOLGE){
+    const{R}=bahnRunde(m,art,T.TEMPI[k].rate,1);
+    for(const b of BILDER){
+      const L=T.bahnLage(R,bahnO(b)),tag=`${id} ${art} ${k} ${b.name}`;
+      const druck=R.noten.filter(x=>!x.nur);
+      for(let i=1;i<druck.length;i++){
+        const dx=(druck[i].t-druck[i-1].t)*L.pps;
+        assert.ok(dx>=D*L.A-1e-6,`${tag}: Köpfe ${i-1} und ${i} stehen ${dx.toFixed(1)} Pixel auseinander, der Kreis mit Rand braucht ${(D*L.A).toFixed(1)}`);
+        assert.ok(dx>=2*r*L.A,`${tag}: nie zwei Mitten zugleich im Kreis`)}
+      for(const p of R.pausen)if(!p.ganz&&p.d>0)assert.ok(p.d*L.pps>=D*L.A-1e-6,`${tag}: eine Pause (${p.achtel} Achtel) braucht den Platz des Kreises`);
+      assert.ok(L.pps>=(b.w-L.xk)/T.SICHT_MAX-1e-6,tag+': höchstens 6,2 Sekunden voraus');
+      n++}}
+  assert.ok(n>=180,'geprüft: '+n)});
+
+test('Breite der Bahn: mindestens ein Takt voraus; Maßstab nur so klein wie nötig; die einfache Fassung wird nicht langsamer und nicht enger als früher',()=>{
+  let klein=0;
+  for(const[id,m]of Object.entries(KNEU.melodien))for(const art of['einfach','profi'])for(const k of T.TEMPO_FOLGE){
+    const{R}=bahnRunde(m,art,T.TEMPI[k].rate,1),kr=Math.max(0,m.tonart);
+    for(const b of BILDER){
+      const L=T.bahnLage(R,bahnO(b)),tag=`${id} ${art} ${k} ${b.name}`,A0=Math.max(10,Math.min(b.h*.09,26));
+      const boden=Math.min(istTelefon(b)?T.A_KLEIN:T.A_KLEIN_TABLET,A0);
+      assert.ok(L.A<=A0+1e-9&&L.A>=boden-1e-9,tag+': A '+L.A);
+      if(L.A>boden+.01)assert.ok(L.takteVoraus>=T.SICHT_TAKTE-.02,`${tag}: ${L.takteVoraus.toFixed(2)} Takte voraus bei A ${L.A.toFixed(1)}`);
+      else{klein++;if(id!=='schneeflocken')assert.ok(istTelefon(b)?L.takteVoraus>=.9:L.takteVoraus>=.8,`${tag}: ${L.takteVoraus.toFixed(2)} Takte voraus am Boden des Maßstabs`)}
+      if(!istTelefon(b)&&id!=='schneeflocken'&&['einfach'].includes(art))assert.ok(L.A>=Math.min(A0,22),tag+': Tablet und Rechner: Kreis und Köpfe der einfachen Fassung bleiben groß, A '+L.A.toFixed(1));
+      nahe(L.takteVoraus,(b.w-L.xk)/(L.pps*R.vor),1e-9);nahe(L.taktBreite,L.pps*R.vor,1e-9);
+      if(art==='einfach'&&id!=='schneeflocken'){const alt=bahnAlt(R,b.w,b.h,kr);assert.ok(L.pps>=.98*alt.pps,`${tag}: ${L.pps.toFixed(0)} Pixel je Sekunde, früher ${alt.pps.toFixed(0)}`)}}}
+  assert.ok(klein<=24,'nur wenige Fälle laufen an die untere Grenze des Maßstabs: '+klein)});
+
+test('Zeichenkästen: keine Überschneidung (Kopf, Vorzeichen, Punkt, Hals, Fähnchen, Balken, Pause, Taktstrich, Triolenziffer, Bogen, Name, Zählzeile) bei allen Stücken, Fassungen, vier Stufen, drei Tempi und drei Bildgrößen',()=>{
+  let n=0;
+  for(const[id,m]of Object.entries(KNEU.melodien))for(const art of['einfach','profi'])for(const k of['schnecke','spaziergang','marsch'])for(const stufe of[1,2,3,4]){
+    const{R,namen}=bahnRunde(m,art,T.TEMPI[k].rate,stufe);
+    for(const b of BILDER){
+      const meta={},L=T.bahnLage(R,bahnO(b,R,{namen,meta,silben:R.vorSilben.concat(R.silben)})),tag=`${id} ${art} ${k} Stufe ${stufe} ${b.name}`;
+      const P=T.bahnPruefung(R,bahnO(b,R,{namen,silben:R.vorSilben.concat(R.silben),p:L.ppsA,cyA:L.cy/L.A,hA:b.h/L.A}));
+      assert.deepEqual(P.ueberschneidungen.map(u=>u.a.art+'+'+u.b.art+' '+u.a.i+'/'+u.b.i),[],tag);
+      assert.ok(P.kaesten.length>=R.noten.length,tag);n++}}
+  assert.ok(n>=700,'geprüft: '+n)});
+
+test('Zeichenkästen: die Prüfung findet echte Überschneidungen (zu schmale Bahn, falsch gesetzte Pause)',()=>{
+  const m=KNEU.melodien.marsch,{R}=bahnRunde(m,'profi',.6,1),b=BILDER[0],L=T.bahnLage(R,bahnO(b)),o=bahnO(b,R,{p:L.ppsA,cyA:L.cy/L.A,hA:b.h/L.A});
+  assert.equal(T.bahnPruefung(R,o).ueberschneidungen.length,0);
+  const eng=T.bahnPruefung(R,Object.assign({},o,{p:L.ppsA/5}));assert.ok(eng.ueberschneidungen.length>10,'bei einem Fünftel der Breite überlagern sich viele Zeichen: '+eng.ueberschneidungen.length);
+  const arten=new Set(eng.ueberschneidungen.flatMap(u=>[u.a.art,u.b.art]));assert.ok(arten.has('pause')&&arten.has('kopf'),[...arten].join());
+  /* eine Pause, die über einen Kopf gelegt wird */
+  const R2=JSON.parse(JSON.stringify(R));R2.pausen[0].t=R2.noten[1].t-.01;R2.pausen[0].d=.02;
+  assert.ok(T.bahnPruefung(R2,o).ueberschneidungen.some(u=>[u.a.art,u.b.art].includes('pause')),'eine Pause über einem Kopf wird gemeldet')});
+
+test('Zielkreis und Trefferfenster: der Kopf berührt den Kreis, solange seine Mitte höchstens Kreisradius plus halbe Kopfbreite entfernt ist; die Zeit dafür ist gemessen und nicht kürzer als das Trefferfenster der Wertung',()=>{
+  const m=KNEU.melodien.marsch,res=[];
+  for(const art of['einfach','profi'])for(const k of T.TEMPO_FOLGE){
+    const{R}=bahnRunde(m,art,T.TEMPI[k].rate,1),L=T.bahnLage(R,bahnO(BILDER[0])),einseitig=T.kreisZeit(L.ppsA,1),mitte=T.kreisMitteZeit(L.ppsA,1);
+    nahe(einseitig,(1.55+T.KOPF_SK*1.18/2)*L.A/L.pps,1e-9);nahe(mitte,1.55*L.A/L.pps,1e-9);
+    res.push({art,k,beruehrt:Math.round(2*einseitig*1000),mitte:Math.round(2*mitte*1000)});
+    assert.ok(mitte<einseitig);
+    /* die Mitte liegt höchstens so lange im Kreis, wie zwei kürzeste Drücke auseinander liegen: nie zwei zugleich */
+    assert.ok(2*mitte<=R.dtMin+1e-9,`${art} ${k}: ${(2*mitte*1000).toFixed(0)} ms im Kreis, kürzester Abstand ${(R.dtMin*1000).toFixed(0)} ms`)}
+  /* das Fenster der Wertung: volle Punkte bei 0, linear bis STANDARD.fenster; als Treffer zählt, was STANDARD.treffer erreicht */
+  const halb=T.STANDARD.fenster*(1-T.STANDARD.treffer/100);
+  assert.equal(T.STANDARD.fenster,.3);nahe(halb,.15,1e-12);nahe(T.einsatzPunkte(halb,T.STANDARD.fenster),T.STANDARD.treffer,1e-9);
+  assert.ok(res.length===6)});
+
+test('Schlagwerk (Triangel, Tamburin, Kleine Trommel, Becken): die Bahn überschneidet nichts und lässt mindestens einen Takt voraus sehen; Köpfe stehen mindestens so weit auseinander wie früher',()=>{
+  let n=0;
+  for(const[id,m]of Object.entries(KNEU.melodien))for(const art of['einfach','profi'])for(const ins of['triangel','tamburin','kleinetrommel','becken'])for(const k of T.TEMPO_FOLGE){
+    const kat=T.katalogFassung(m,art),R=T.rundenNoten(aufnahmeFuer(m,kat),{instrument:ins,takte:99,rate:T.TEMPI[k].rate,katalog:kat,kreuze:0}),nK=T.INSTRUMENTE[ins].knoepfe.length;
+    for(const b of BILDER){
+      const o={w:b.w,h:b.h,G:NSG,perk:true,knoepfe:nK,tamburin:ins==='tamburin'},L=T.bahnLage(R,o),tag=`${id} ${art} ${ins} ${k} ${b.name}`;
+      const P=T.bahnPruefung(R,Object.assign({},o,{p:L.ppsA,cyA:L.cy/L.A,hA:b.h/L.A}));
+      assert.deepEqual(P.ueberschneidungen.map(u=>u.a.art+'+'+u.b.art),[],tag);
+      assert.ok(L.A<=Math.max(10,Math.min(b.h*.09,26))+1e-9&&(L.A>=Math.min(T.A_KLEIN,10)-1e-9));
+      assert.ok(L.pps*R.dtMin>=2.88*L.A-1e-6,tag+': Köpfe mindestens 1,8 Kopfbreiten auseinander wie früher');n++}}
+  assert.ok(n>=400,'geprüft: '+n)});
