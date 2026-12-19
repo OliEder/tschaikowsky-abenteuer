@@ -890,3 +890,9 @@ test('Katalog in der neuen Form (takte, profi, tonart, anfang), jede Melodie in 
   assert.ok(n>0)});
 test('Kurbel: gezählt wird nach der Taktart wie im Notenspiel (Marsch vier, Trepak zwei)',()=>{
   assert.equal(T.kurbelPlan('4/4').proTakt,T.zaehlPlan('4/4').schlaege);assert.equal(T.kurbelPlan('2/4').proTakt,T.zaehlPlan('2/4').schlaege)});
+
+test('Doppeltipp-Zoom gesperrt: die Seite setzt html{touch-action:manipulation} (wie index.html), und der Kern hebt es auf den Spielknöpfen nicht auf (dort höchstens none, nie auto)',()=>{
+  const fs=require('node:fs'),path=require('node:path'),w=path.join(__dirname,'..');
+  assert.match(fs.readFileSync(path.join(w,'werkstatt/takt/index.html'),'utf8'),/html\{touch-action:manipulation\}/);
+  const kern=fs.readFileSync(path.join(w,'ansicht/notenspiel/kern.js'),'utf8');
+  for(const m of kern.matchAll(/touch-action:([a-z-]+)/g))assert.ok(['manipulation','none'].includes(m[1]),'touch-action im Kern: '+m[1])});

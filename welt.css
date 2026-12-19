@@ -884,6 +884,8 @@
 /* Stufen der Flöte mit Tonhöhen: das Angebot der nächsten Stufe im Ergebnis, die Stufenwahl in den Einstellungen */
 .nsblatt .nsstufe{margin:8px 0 0;font-weight:700;color:#7a1f14}
 .nsblatt .nszeile .nschip{white-space:nowrap}
+/* Frage beim ersten Start: Soll ein leises Tippen den Takt mitzählen? Zwei Knöpfe, „nur einzählen“ vorgewählt */
+.nsblatt .nsmetro{margin:8px 0 0}.nsblatt .nsmetro .nstext{margin:0 0 2px;font-weight:700}
 /* Fassung (einfach, Profi) und Spielart (selbst, mit Orchester): ein kurzer Satz unter der Wahl; Pip erklärt die Bögen über schnellen Noten */
 .nsblatt .nshinweis{margin:0 0 4px;font-size:15px;line-height:1.25;color:#4a3a2a;text-align:center}
 .nsblatt .nslauf{margin:6px 0}
@@ -894,6 +896,7 @@
   .ov2.notenspiel .kopf .q{font-size:16px}
   .ov2.notenspiel .note{display:none}
   .nsblatt{padding:8px 10px}.nsblatt .nstext,.nsblase{font-size:14.5px;line-height:1.25}.nsblatt .nsueber{font-size:19px}.nsblatt .nspunkte b{font-size:22px}
+  .nsblatt .nsmetro{margin:2px 0 0}
   .nspip .av{width:44px;height:44px}.nsblatt .row2{margin-top:4px}.nszeile{margin:2px 0}.nsblatt .nsstufe{margin:4px 0 0}
   .nsblatt .nshinweis{font-size:13.5px;margin:0 0 2px}.nsblatt .nslauf{margin:2px 0}.nsblatt.nseinst .nshinweis[data-hinweis=fassung]{display:none}   /* der Satz zur Fassung steht im Startblatt, in den Einstellungen fehlt am Telefon der Platz */
   .ov2.notenspiel .ns-knopf{flex-direction:row;gap:10px;min-height:48px}.ov2.notenspiel .ns-gross{font-size:1.15rem}.ov2.notenspiel .ns-kappe{font-size:1rem;padding:.05em .55em;border-bottom-width:3px}

@@ -3,7 +3,7 @@
    steckt im Kern ansicht/notenspiel/kern.js, die reinen Rechenfunktionen in ansicht/notenspiel/rein.js; das Spiel im Spiel benutzt dieselben beiden Dateien.
    Alle Zeiten der Noten sind Spielzeit in Sekunden (siehe rein.js). Es wird kein HTML aus Daten gebaut: Knoten entstehen mit createElement. */
 (function(){
-const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,KURBEL_STUFEN,KURBEL_RICHTUNG,FASSUNGEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage,melodisch,PIP_LAUF,BEGLEIT_FOLGE,BEGLEIT_NAME,begleitungsStufe}=Takt;
+const{STUECKE,TEMPI,TEMPO_FOLGE,INSTRUMENTE,STUFEN,KURBEL_STUFEN,KURBEL_RICHTUNG,FASSUNGEN,ergebnisSatz,herausforderung,bestAktualisieren,bestKey,hatTonhoehen,naechsteStufe,stufeFrage,melodisch,PIP_LAUF,BEGLEIT_FOLGE,BEGLEIT_NAME,BEGLEITUNG,begleitungsStufe,KLICK_VARIANTEN,KLICK_FOLGE,klickVariante,klickForm,abstandWert,metronomAn,METRONOM_NAME}=Takt;
 const $=id=>document.getElementById(id);
 const knoten=(tag,attr,...kinder)=>{const k=document.createElement(tag);for(const[a,v]of Object.entries(attr||{}))a==='text'?k.textContent=v:k.setAttribute(a,v);k.append(...kinder);return k};
 const OHNE=/[?&]ohne=1/.test(location.search);   // ?ohne=1: ohne Kennenlernen und Einstimmen (für die Tests des Spiels der Runde)
@@ -11,7 +11,7 @@ const PARAM=(()=>{try{return new URLSearchParams(location.search)}catch(e){retur
 /* Kurbeln im Takt (Drehorgel): die Voreinstellungen sind die Wünsche des Auftraggebers (Reihenfolge oben, links, unten, rechts; die Musik folgt dem Kurbeln) */
 const kurbelVor={art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',leiern:.5,toleranz:.25,trepak:'halb',melodie:'marsch'};
 const einst={begleitung:'leise',uebung:!OHNE,schwer:1,stufe:PARAM.get('spielart')==='selbst'?'selbst':'mitspielen',tempo:'schnecke',instrument:INSTRUMENTE[PARAM.get('instrument')]?PARAM.get('instrument'):'floete',stueck:STUECKE[PARAM.get('stueck')]&&!STUECKE[PARAM.get('stueck')].kurbel?PARAM.get('stueck'):'marsch-klavier',fassung:['profi','einfach'].includes(PARAM.get('fassung'))?PARAM.get('fassung'):null,   // null: einfach
-  balken:true,klick:true,halten:false,mitzaehlen:true,kurbelAn:PARAM.get('kurbel')!=='0',kurbel:Object.assign({},kurbelVor)};
+  balken:true,metronom:PARAM.get('metronom')==='1',abstand:abstandWert(PARAM.get('abstand')),klickklang:klickVariante(PARAM.get('klang')),halten:false,mitzaehlen:true,kurbelAn:PARAM.get('kurbel')!=='0',kurbel:Object.assign({},kurbelVor)};
 const imKurbeln=()=>einst.instrument==='drehorgel'&&einst.kurbelAn;
 let kern=null;
 
@@ -153,16 +153,46 @@ function fassungWahlZeile(){
     b.addEventListener('click',()=>{einst.fassung=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));text();empfehlungAnwenden()});
     box.append(b)}
   text()}
-/* Begleitung (leise, mittel; die Aufnahme liegt 14 oder 10 dB unter den eigenen Tönen, nie lauter): nur wenn mitgespielt wird; die Stärke wird gemerkt (begleitungsstufe) */
+/* Adresse mit den Werten zum Ausprobieren (Abstand der Begleitung, Klang des Tippens, Metronom): ?abstand=7&klang=holz&metronom=1; sie steht in der Adressleiste und im Text unter den Reglern */
+function adresseAktualisieren(){
+  try{
+    const q=new URLSearchParams(location.search);
+    if(einst.abstand!==null)q.set('abstand',String(einst.abstand));else q.delete('abstand');
+    q.set('klang',einst.klickklang);
+    if(einst.metronom)q.set('metronom','1');else q.delete('metronom');
+    const t=location.pathname.replace(/^.*\//,'')+'?'+q.toString();
+    history.replaceState(null,'',t);
+    const a=$('werte');if(a)a.textContent='Adresse mit diesen Werten: '+location.href}catch(e){}}
+/* Abstand der Begleitung in dB (3 bis 15): ersetzt nur hier die Stufe „leise“ (9 dB) und „mittel“ (5 dB); der Wert steht in der Adresse */
+function abstandAufbauen(){
+  const r=$('e-abstand'),w=$('e-abstand-w');
+  const zeigen=()=>{const v=einst.abstand!==null?einst.abstand:-BEGLEITUNG[einst.begleitung];r.value=String(v);w.textContent=v+' dB'+(einst.abstand!==null?' (statt der Stufe)':' (die Stufe)')};
+  r.addEventListener('input',()=>{einst.abstand=abstandWert(r.value);zeigen();adresseAktualisieren()});
+  zeigen();return zeigen}
+let abstandZeigen=null;
+/* Begleitung (leise 9 dB, mittel 5 dB unter den eigenen Tönen, nie lauter): nur wenn mitgespielt wird; die Stärke wird gemerkt (begleitungsstufe) */
 function begleitungZeigen(){
   const zeile=$('zeile-begleitung'),box=$('w-begleitung');
-  zeile.hidden=einst.stufe!=='mitspielen'||imKurbeln();
+  zeile.hidden=einst.stufe!=='mitspielen'||imKurbeln();$('zeile-abstand').hidden=zeile.hidden;
   if(box.children.length)return;
-  einst.begleitung=begleitungsStufe(speicherLesen());
+  einst.begleitung=begleitungsStufe(speicherLesen());abstandZeigen=abstandAufbauen();
   for(const k of BEGLEIT_FOLGE.filter(x=>x!=='aus')){
     const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.begleitung===k),'data-begleitung':k},BEGLEIT_NAME[k]);
-    b.addEventListener('click',()=>{einst.begleitung=k;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));const j=speicherLesen();j.begleitungsstufe=k;speicherSchreiben(j)});
+    b.addEventListener('click',()=>{einst.begleitung=k;einst.abstand=null;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));const j=speicherLesen();j.begleitungsstufe=k;speicherSchreiben(j);abstandZeigen();adresseAktualisieren()});
     box.append(b)}}
+/* Klangvarianten des Tippens im Takt: drei zum Umschalten und Anhören; die Zahlen stehen im Text, die Wahl in der Adresse (?klang=) */
+function klangText(v){
+  const z=e=>{const f=klickForm(v,e);return (f.f1!==f.f0?f.f0+' auf '+f.f1:f.f0)+' Hz'},f=klickForm(v,false);
+  return `${KLICK_VARIANTEN[v].name}: ${z(false)} (Eins ${z(true)}), ${Math.round(f.dauer*1000)} ms, ${f.form==='hann'?'Anstieg und Abklingen je '+Math.round(f.anstieg*1000)+' ms':'Anstieg '+Math.round(f.anstieg*1000)+' ms, Abklingen '+Math.round(f.tau*1000)+' ms'}; Pegel beim Spielen 12 dB, beim Einzählen 3 dB unter den eigenen Tönen`}
+function klangAufbauen(){
+  const box=$('w-klang'),hilfe=$('klang-hilfe'),text=()=>{hilfe.textContent=klangText(einst.klickklang)};
+  for(const v of KLICK_FOLGE){
+    const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.klickklang===v),'data-klang':v},KLICK_VARIANTEN[v].name);
+    b.addEventListener('click',()=>{einst.klickklang=v;for(const x of box.children)x.setAttribute('aria-pressed',String(x===b));text();adresseAktualisieren();kern.klickProbe('metronom',einst.instrument,v)});
+    box.append(b)}
+  text();
+  $('klang-hoeren').addEventListener('click',()=>kern.klickProbe('metronom',einst.instrument,einst.klickklang));
+  $('einzaehlen-hoeren').addEventListener('click',()=>kern.klickProbe('vor',einst.instrument,einst.klickklang))}
 function aufbauen(){
   kern.knoepfeBauen(einst.instrument);
   auswahl('w-stufe',[['mitspielen','Mitspielen (Orchester)'],['selbst','Selbst spielen']],'stufe');begleitungZeigen();
@@ -170,13 +200,14 @@ function aufbauen(){
   einst.balken=speicherLesen().balken!==false;
   {const box=$('w-balken'),b=knoten('button',{type:'button',class:'chip','aria-pressed':String(einst.balken)},'Längenbalken');
    b.addEventListener('click',()=>{einst.balken=!einst.balken;b.setAttribute('aria-pressed',String(einst.balken));const j=speicherLesen();j.balken=einst.balken;speicherSchreiben(j)});box.append(b)}
-  {const sp=speicherLesen(),box=$('w-dazu');einst.klick=sp.klick!==false;einst.mitzaehlen=sp.mitzaehlen!==false;
-   const chip=(text,feld,vor,speichern)=>{const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(!!einst[feld])},text);
-     b.addEventListener('click',()=>{einst[feld]=!einst[feld];b.setAttribute('aria-pressed',String(einst[feld]));if(speichern){const j=speicherLesen();j[feld]=einst[feld];speicherSchreiben(j)}});box.append(b)};
-   chip('Mitzählen','mitzaehlen',true,true);chip('Klick auf die Zählzeiten','klick',true,true);chip('Tempo halten','halten',false,false);
+  {const sp=speicherLesen(),box=$('w-dazu');if(PARAM.get('metronom')===null)einst.metronom=metronomAn(sp);einst.mitzaehlen=sp.mitzaehlen!==false;   // das Metronom: nur auf Wunsch (Schlüssel metronom, Voreinstellung aus); der frühere Schlüssel klick zählt nicht
+   const chip=(text,feld,vor,speichern)=>{const b=knoten('button',{type:'button',class:'chip','aria-pressed':String(!!einst[feld]),'data-dazu':feld},text);
+     b.addEventListener('click',()=>{einst[feld]=!einst[feld];b.setAttribute('aria-pressed',String(einst[feld]));if(speichern){const j=speicherLesen();j[feld]=einst[feld];speicherSchreiben(j)}if(feld==='metronom')adresseAktualisieren()});box.append(b)};
+   chip('Einmessen','mitzaehlen',true,true);chip(METRONOM_NAME+' beim Spielen (Metronom)','metronom',false,true);chip('Tempo halten','halten',false,false);
    const mz=box.children[0],uebChip=knoten('button',{type:'button',class:'chip',id:'w-uebung','aria-pressed':String(einst.uebung)},'Kennenlernen und Einstimmen vorher');
-   const zeige=()=>{mz.hidden=einst.uebung;mz.title='Das Mitzählen misst die Verzögerung; mit Einstimmen übernimmt das Einstimmen diese Aufgabe'};
+   const zeige=()=>{mz.hidden=einst.uebung;mz.title='Das Einmessen misst die Verzögerung im zweiten Einzähl-Takt; mit Einstimmen übernimmt das Einstimmen diese Aufgabe'};
    uebChip.addEventListener('click',()=>{einst.uebung=!einst.uebung;uebChip.setAttribute('aria-pressed',String(einst.uebung));const j=speicherLesen();j.uebung=einst.uebung;speicherSchreiben(j);zeige()});box.prepend(uebChip);zeige()}
+  klangAufbauen();adresseAktualisieren();
   auswahl('w-inst',Object.entries(INSTRUMENTE).map(([k,v])=>[k,v.name]),'instrument');
   kurbelAufbauen();
   $('inst-hilfe').textContent=INSTRUMENTE[einst.instrument].hilfe;stufenAuswahl();kurbelZeigen();
@@ -194,6 +225,7 @@ function los(){
     kurbel:()=>einst.kurbelAn,
     beiEnde:e=>{if(e.art==='kurbel')zeigeKurbel(e);else if(e.art==='kreis')zeigeDurchgaenge(e.liste,e);else zeigeErgebnis(e.erg,e)},
     beiAbbruch:()=>{menueAn(true);$('start').focus()},beiVersatz:versatzAnzeigen,
+    beiMetronom:an=>{const b=document.querySelector('#w-dazu [data-dazu="metronom"]');if(b)b.setAttribute('aria-pressed',String(an));einst.metronom=an;adresseAktualisieren()},
     einstimmen:()=>einst.uebung,verzoegerung:()=>Number($('e-verz').value)||0,frageSekunden:()=>Number($('e-frage').value)||60,drueckeMin:()=>Number($('e-plaetze').value)||0});
   kern.laden().then(aufbauen).catch(err=>{const m=$('fehler');if(m){m.hidden=false;m.textContent='Die Daten konnten nicht geladen werden.'}})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',los);else los();

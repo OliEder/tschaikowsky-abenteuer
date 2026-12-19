@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Harfe stimmen über die Spannung – Werkstatt</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+html{touch-action:manipulation}
+body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;touch-action:manipulation;-webkit-text-size-adjust:100%}
+a{color:#7a2e1d}
+button,select,input{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,#harfe g.saite:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+#harfe g.saite:focus{outline:none}
+#harfe g.saite:focus-visible .rahmen{stroke:#2a6fdb;stroke-width:3;opacity:1}
+/* Alles, was man drückt oder hält: kein Markieren, kein Kontextmenü beim langen Drücken, kein Zoom beim schnellen Tippen */
+#links,#links *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#oben{background:#fff;border-bottom:1px solid #e0d2b4;padding:4px 10px;font-size:.9rem}
+#oben summary{cursor:pointer;min-height:30px;display:flex;align-items:center;font-weight:700;color:#7a2e1d}
+#oben p{margin:.3em 0}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 22rem}
+@media (min-aspect-ratio:1/1){body{display:flex;flex-direction:column;height:100dvh}#app{flex:1;min-height:0}}
+@media (max-aspect-ratio:1/1){#app{display:block;height:auto}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+  #app{grid-template-columns:minmax(0,1fr) 15rem}
+  #oben{display:none}#oben2{display:block!important}
+  #links{padding:5px;gap:4px}
+  #sprech{font-size:.8rem;min-height:2.2em;padding:2px 6px}#sprech button{min-height:32px}
+  .halt{min-width:68px;font-size:.85rem}.halt svg{width:30px;height:30px}
+  #aktion button{min-height:42px;padding:0 9px;font-size:.88rem}
+  #meldung{font-size:.85rem;min-height:1.3em}
+}
+#links{min-height:0;position:relative;display:grid;gap:6px;padding:8px;color:#fff;
+  grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;
+  grid-template-areas:"sprech sprech sprech" "lock harfe straff" "aktion aktion aktion" "meldung meldung meldung";
+  background:linear-gradient(#1b0f08ee,#1b0f08f2),url(../../img/szenen/instrumentenbauer.jpg) center/cover #1b0f08}
+@media (max-aspect-ratio:1/1){#links{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto;
+  grid-template-areas:"sprech sprech" "harfe harfe" "lock straff" "aktion aktion" "meldung meldung"}}
+#sprech{grid-area:sprech;display:flex;gap:8px;align-items:center;font-size:.92rem;min-height:2.4em;background:#fdf8eef2;color:#2b2118;border-radius:10px;padding:4px 8px}
+#sprech p{margin:0;flex:1}
+#sprech.schluss{border:3px solid #e0a82e}
+#sprech b{color:#7a2e1d}
+#sprech button{min-height:36px;padding:0 10px;border:2px solid #7a2e1d;border-radius:8px;background:#fff;color:#7a2e1d;cursor:pointer;white-space:nowrap}
+#harfewrap{grid-area:harfe;position:relative;min-height:0;min-width:0}
+#harfe{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+@media (max-aspect-ratio:1/1){#harfewrap{aspect-ratio:400/260}}
+.halt{grid-area:lock;align-self:center;height:min(100%,230px);min-width:78px;min-height:84px;border:3px solid #e0a82e;border-radius:16px;background:#e0a82e;color:#2b1a08;font-weight:800;font-size:.95rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 6px}
+.halt svg{width:36px;height:36px}
+#straffer{grid-area:straff}
+@media (max-aspect-ratio:1/1){.halt{height:84px;align-self:auto}}
+.halt:active,.halt.gedrueckt{background:#fff1c4;border-color:#fff1c4;transform:scale(.97)}
+.halt.tipp{box-shadow:0 0 0 4px #fff,0 0 14px 6px #ffe08a}
+#aktion{grid-area:aktion;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#aktion button{min-height:46px;padding:0 12px;border:2px solid #f3dc9c;border-radius:12px;background:#3a2414;color:#fdf3d8;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#aktion button svg{width:26px;height:26px}
+#aktion button.klingt svg{animation:zittern .12s linear infinite}
+@keyframes zittern{50%{transform:translateX(1.5px)}}
+@media (prefers-reduced-motion:reduce){#aktion button.klingt svg{animation:none}#aktion button.klingt{background:#6a4420}}
+#aktion button:active,#aktion button.klingt{background:#6a4420}
+#meldung{grid-area:meldung;min-height:1.5em;font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 14px}
+#meldung #ansage{color:#fff}
+#warn{color:#ffd27a;font-weight:700}
+#rechts{overflow:auto;padding:8px 10px 18px;min-height:0;font-size:.92rem}
+h1{font-size:1.15rem;margin:2px 0 6px}
+h2{font-size:.95rem;margin:12px 0 4px;color:#7a2e1d}
+.zeile{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
+.zeile>b{min-width:5.2rem}
+.chip,.knopf{min-height:40px;padding:0 11px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
+.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+[hidden]{display:none!important}
+.sl{display:grid;grid-template-columns:5.6rem 1fr 3.6rem;gap:2px 6px;align-items:center;margin:4px 0}
+.sl input{min-width:0;min-height:32px}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+details{margin:8px 0}
+#rechts summary{cursor:pointer;min-height:34px;display:flex;align-items:center;font-weight:700;color:#7a2e1d}
+select,input[type=number]{min-height:36px;max-width:100%}
+pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;border:1px solid #e0d2b4;padding:6px;margin:4px 0}
+.klein{font-size:.82rem}
+ul,ol{margin:.3em 0;padding-left:1.3em}
+</style>
+</head>
+<body>
+<details id="oben" open>
+<summary>Was du hier ausprobieren sollst (Probe, nur zum Erproben)</summary>
+<p>Vier Saiten sind verstimmt. Tippe eine Saite an: Sie klingt, und der Stimmschlüssel steckt auf ihrem Wirbel. <b>Halte</b> „straffer“ oder „lockerer“ gedrückt, dann dreht sich der Schlüssel langsam weiter und die Saite wird straffer oder lockerer; ein <b>kurzer Tipp</b> stimmt fein. Mit „Beide zusammen“ klingen Saite und Stimmgabel zugleich: Hör auf das <b>Wummern</b> und sieh auf den Schein an der Saite. Wird beides langsamer und ruhig, stimmt der Ton. Prüfe, ob man der Saite die Spannung ansieht und ob die Bedienung am Telefon (quer) mit dem Daumen gut geht. Die Einstellungen stehen rechts, auch als Text zum Kopieren.</p>
+</details>
+<div id="app">
+<main id="links">
+  <div id="sprech"><p id="sprechtext"><b>Instrumentenbauer:</b> <span id="satz"></span></p><button id="weiter" type="button">Weiter ›</button><button id="neu" type="button" hidden>Noch einmal, neu verstimmt</button></div>
+  <div id="harfewrap"><svg id="harfe" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" role="radiogroup" aria-label="Saiten der Harfe, wähle eine Saite"></svg></div>
+  <button id="lockerer" class="halt" type="button" aria-label="lockerer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein" style="grid-area:lock"></button>
+  <button id="straffer" class="halt" type="button" aria-label="straffer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
+  <div id="aktion"></div>
+  <div id="meldung"><span id="ansage" role="status" aria-live="polite"></span><span id="warn" role="status" aria-live="polite"></span></div>
+</main>
+<aside id="rechts">
+  <details id="oben2" style="display:none"></details>
+  <h1>Harfe stimmen über die Spannung</h1>
+  <p class="klein">Werkstatt-Probe (Regel 14), nicht im Spiel. Tastatur: Tab oder Pfeil links/rechts wählt die Saite, Pfeil hoch/runter (halten oder tippen) strafft und lockert, Leertaste zupft, G Stimmgabel, B beide zusammen, Eingabe prüft.</p>
+  <h2>Einstellungen</h2>
+  <div id="einst"></div>
+  <details><summary>Texte des Instrumentenbauers (Vorschlag)</summary><div id="texte" class="klein"></div></details>
+  <details><summary>Einstellungen als Text zum Kopieren</summary><pre id="kopie"></pre><button id="kopieren" class="knopf" type="button">Text kopieren</button></details>
+  <details><summary>Messwerte (verraten die Lösung)</summary><pre id="mess"></pre></details>
+</aside>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="weich" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="260"><feGaussianBlur stdDeviation="5"/></filter><filter id="weichRund" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs></svg>
+<script src="rein.js"></script>
+<script src="ton.js"></script>
+<script src="harfe.js"></script>
+</body>
+</html>

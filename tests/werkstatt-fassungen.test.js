@@ -232,3 +232,9 @@ test('Seite: Knöpfe der Leiste und Wahlen gehören zu Einstellungen, die das Sk
   assert.deepEqual([...felder].sort(),['klang','laenge','spielInst','tempo']);
   for(const t of['schnecke','spaziergang','original'])assert.match(html,new RegExp(`data-wert="${t}"`));
   assert.deepEqual(Object.keys(Takt.TEMPI),['schnecke','spaziergang','marsch'])});
+
+test('Doppeltipp-Zoom gesperrt: die Seite setzt html{touch-action:manipulation} (wie index.html), und der Kern hebt es auf den Spielknöpfen nicht auf (dort höchstens none, nie auto)',()=>{
+  const fs=require('node:fs'),path=require('node:path'),w=path.join(__dirname,'..');
+  assert.match(fs.readFileSync(path.join(w,'werkstatt/fassungen/index.html'),'utf8'),/html\{touch-action:manipulation\}/);
+  const kern=fs.readFileSync(path.join(w,'ansicht/notenspiel/kern.js'),'utf8');
+  for(const m of kern.matchAll(/touch-action:([a-z-]+)/g))assert.ok(['manipulation','none'].includes(m[1]),'touch-action im Kern: '+m[1])});

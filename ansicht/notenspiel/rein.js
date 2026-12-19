@@ -212,7 +212,7 @@ const LAUF_GRENZE=.18;
    noten: {i,t,d,kurz,knopf,takt,zz,ton?,midi?,tmidi?,achtel?,stufe?,vz?,pos?,nur?,von?}; d ist der Notenwert in Sekunden (bei Schlag 0), kurz: Achtel und kürzer, Staccato sowie Schläge.
    nur: 'bindung' (zweiter Kopf eines gebundenen Tons, von = Kopf des Tons, vorKopf = der Kopf davor) oder 'lauf' (spielt sich selbst, von = erster Ton des Laufs): beides verlangt keinen Druck und zählt nicht.
    Der erste Ton eines Laufs trägt lauf:{bis (letzter Kopf), n}. pausen: {t,achtel,d (Sekunden),pos?,ganz?}.
-   vorTicks: zwei Takte Vorlauf (t negativ) {t,zahl,stark,los}, nach der Taktart gezählt (zaehlPlan); ticks: die Zählzeiten der Runde {t,zahl,stark}; taktlinien: Zeiten der Taktstriche (auch im Vorlauf). */
+   vorTicks: zwei Takte Vorlauf (t negativ) {t,zahl,stark,los}, nach der Taktart gezählt (zaehlPlan); ticks: die Schläge der Runde {t,zahl,stark}, ebenso nach der Taktart gezählt (dieselben Schläge wie beim Einzählen); taktlinien: Zeiten der Taktstriche (auch im Vorlauf). */
 function rundenNoten(e,o){
   const rate=o.rate>0?o.rate:1,inst=o.instrument||'floete',anz=Math.max(1,o.takte|0||STANDARD.takte);
   const kat=o.katalog;
@@ -278,7 +278,12 @@ function rundenNoten(e,o){
       if(grundInstrument(inst)==='triangel'){if(art)noten.push({t:zeit(z[2]),d:0,kurz:true,knopf:0,takt:z[0],zz:z[1],ton:art==='stark'?'offen':'gedaempft',stark:art==='stark'})}
       else noten.push({t:zeit(z[2]),d:0,kurz:true,knopf:art?1:0,takt:z[0],zz:z[1],ton:art?'schlag':'schuettler',stark:!!art})}
     noten.sort((a,b)=>a.t-b.t)}
-  const ticks=(e.zaehlzeiten||[]).filter(z=>innen(z[0])).map(z=>({t:zeit(z[2]),stark:!!betont[String(z[1])],zahl:z[1]}));
+  /* ticks (das Tippen im Takt während der Runde): wie das Einzählen nach der Taktart gezählt (zaehlPlan: Marsch 4/4 vier Schläge je Takt, 2/4 zwei, 3/4 und 3/8 drei), die Eins betont,
+     die Schläge gleichmäßig über den Takt geteilt (Taktzeiten der Aufnahme); nicht aus der Liste der betonten Zählzeiten der Aufnahme (e.zaehlzeiten), die nur die Spielaufgabe des Schlagwerks ist */
+  const ticks=[];
+  for(let b=takt0;b<=takt1;b++){
+    const b0=taktBeginn(e,b),b1=b===takt1?bis:(taktBeginn(e,b+1)??bis);if(b0==null||b1==null||!(b1>b0))continue;
+    for(let k=0;k<zaehler;k++)ticks.push({t:zeit(b0+k*(b1-b0)/zaehler),stark:k===0,zahl:k+1})}
   const vor=runden(barMedia/rate);
   const vorTicks=[];
   for(const bar of[-2,-1])for(let k=0;k<zaehler;k++)vorTicks.push({t:runden(bar*vor+k*vor/zaehler),zahl:k+1,stark:k===0,los:bar===-1&&k===zaehler-1});
@@ -938,17 +943,21 @@ function notenAnfang(noten,takt,anfang){
   return l}
 /* Wie viele Noten die Fassung hat (ohne Pausen): für Anzeigen und Prüfungen */
 const notenZahl=noten=>noten.filter(n=>n[0]!=='r').length;
-/* ---------- Lautstärke: die eigenen Töne vorn, die Begleitung leise im Hintergrund ----------
-   Vorgabe des Auftraggebers (18.12.2026): Mit Begleitung (die Aufnahme läuft mit) soll sie nur leise im Hintergrund spielen, damit das Gefühl kommt; was das Kind selbst spielt, muss deutlich zu hören sein.
-   Es geht nicht um die Abstimmung des Gesamtwerks, sondern um die Erfahrung des eigenen Spielens. Darum liegt die Begleitung im Mittel 14 dB (leise) oder 10 dB (mittel) unter den eigenen Tönen, nicht lauter.
+/* ---------- Lautstärke: die eigenen Töne vorn, die Begleitung im Hintergrund ----------
+   Vorgabe des Auftraggebers (18.12.2026, nach dem ersten Hören am 19.12.2026 nachgestellt): Mit Begleitung (die Aufnahme läuft mit) bleibt sie im Hintergrund, aber hörbar; was das Kind selbst spielt, muss deutlich zu hören sein.
+   Es geht nicht um die Abstimmung des Gesamtwerks, sondern um die Erfahrung des eigenen Spielens. Darum liegt die Begleitung im Mittel 9 dB (leise) oder 5 dB (mittel) unter den eigenen Tönen (vorher 14 und 10 dB: „Leise ist zu leise“).
    Die Aufnahmen sind verschieden laut, darum bekommt jede ihren eigenen Faktor aus der Messung (Tabelle PEGEL, erzeugt von werkstatt/takt/pegel.js: Pegel der Aufnahmen und der Einzeltöne);
-   die eigenen Töne klingen mit EIGEN_GAIN in allen Spielarten gleich laut, der Klick liegt zwischen beiden. Am Ausgang begrenzt ein Begrenzer (kern.js, ausgang), der nur bei Übersteuerung eingreift. */
+   die eigenen Töne klingen mit EIGEN_GAIN in allen Spielarten gleich laut. Das Metronom (leises Tippen im Takt, nur auf Wunsch) liegt 12 dB unter den eigenen Tönen, das Einzählen davor 3 dB darunter.
+   Am Ausgang begrenzt ein Begrenzer (kern.js, ausgang), der nur bei Übersteuerung eingreift. */
 const EIGEN_GAIN=.9;
-const BEGLEITUNG={aus:null,leise:-14,mittel:-10};       // dB der Begleitung gegen die eigenen Töne (kein „laut“); aus = allein spielen
+const BEGLEITUNG={aus:null,leise:-9,mittel:-5};         // dB der Begleitung gegen die eigenen Töne (kein „laut“); aus = allein spielen
 const BEGLEIT_FOLGE=['aus','leise','mittel'];
 const BEGLEIT_NAME={aus:'Aus',leise:'Leise',mittel:'Mittel'};
-const KLICK_DB=-6;                                       // Klick und Zählschlag gegen die eigenen Töne (zwischen den eigenen Tönen und der Begleitung)
-const VORZAEHL_DB=-3;                                    // das Vorzählen vor dem Start: etwas kräftiger als der Klick, noch unter den eigenen Tönen
+const ABSTAND_MIN=3,ABSTAND_MAX=15;                     // Regler der Takt-Werkstatt „Abstand der Begleitung in dB“ (überschreibt nur dort die Stufe)
+const KLICK_DB=-12;                                     // Metronom während der Runde (nur auf Wunsch): deutlich unter den eigenen Tönen (−12 dB) und unter der Begleitung „Mittel“ (−5 dB)
+const VORZAEHL_DB=-3;                                   // das Einzählen vor dem Start (immer): gut hörbar, noch unter den eigenen Tönen
+const EINS_DB=2;                                        // die Eins ist etwas kräftiger als die übrigen Zählzeiten
+const KURBEL_LEIT_DB=-8;                                // Leitschlag beim Kurbeln im Takt, Stufe 1 (neben der Musik, die dort das eigene Spiel ist): wie bisher gut 14 dB unter der Musik
 const dbVon=g=>20*Math.log10(g),gainVon=db=>Math.pow(10,db/20);
 const leistungsMittel=l=>10*Math.log10(l.reduce((a,x)=>a+Math.pow(10,x/10),0)/l.length);
 /* Pegel (dBFS, Momentanpegel) der eigenen Töne eines Instruments aus der Tabelle: Schlagwerk nach den Einzeltönen, die es spielt; null, wenn die Tabelle es nicht kennt */
@@ -957,26 +966,77 @@ function eigenPegel(inst){
   if(I&&I.toene){const l=[...new Set([I.toene.offen,I.toene.gedaempft])].map(t=>P[I.toene.ins+'/'+t]).filter(Boolean).map(x=>x[0]);if(l.length)return leistungsMittel(l)}
   const k=(I&&I.klang)||inst,x=P[k];return x?x[0]:null}
 /* Verstärkung der Aufnahme (Dateiname ab audio/stuecke/) für die gewählte Begleitung ('aus', 'leise', 'mittel'): so, dass ihr Pegel (RMS der aktiven Musik) um BEGLEITUNG[wahl] dB unter dem
-   Pegel der eigenen Töne des Instruments liegt (eigene Töne mit EIGEN_GAIN); 0 bei „aus“; höchstens 1. Kennt die Tabelle die Aufnahme oder das Instrument nicht: ein vorsichtiger fester Wert. */
-function begleitGain(datei,inst,wahl){
-  const v=BEGLEITUNG[wahl];if(v===null||v===undefined)return 0;
+   Pegel der eigenen Töne des Instruments liegt (eigene Töne mit EIGEN_GAIN); 0 bei „aus“; höchstens 1. Kennt die Tabelle die Aufnahme oder das Instrument nicht: ein vorsichtiger fester Wert.
+   abstand (wahlfrei, nur die Takt-Werkstatt): Abstand in dB (ABSTAND_MIN bis ABSTAND_MAX), er ersetzt den Abstand der Stufe. */
+const abstandWert=a=>Number.isFinite(+a)&&a!==null&&a!==''?Math.min(ABSTAND_MAX,Math.max(ABSTAND_MIN,+a)):null;
+function begleitAbstand(wahl,abstand){
+  const v=BEGLEITUNG[wahl];if(v===null||v===undefined)return null;
+  const a=abstandWert(abstand);return a===null?v:-a}
+function begleitGain(datei,inst,wahl,abstand){
+  const v=begleitAbstand(wahl,abstand);if(v===null)return 0;
   const r=PEGEL.aufnahmen[datei],e=eigenPegel(inst);
   if(!r||e===null)return Math.min(1,gainVon(v-4));
   return Math.min(1,gainVon(e+dbVon(EIGEN_GAIN)+v-r[0]))}
-/* Verstärkung eines Klicks (Tamburin-Schüttler leicht, Triangel gedämpft stark: die Eins um 3 dB lauter) für das Instrument; extra: zusätzliche dB (Vorzählen) */
-function klickGain(stark,inst,extraDb){
-  const k=PEGEL.instrumente[stark?'triangel/gedaempft':'tamburin/schuettler'],e=eigenPegel(inst);
-  if(!k||e===null)return stark?.4:.3;
-  return Math.min(1,gainVon(e+dbVon(EIGEN_GAIN)+KLICK_DB+(stark?3:0)+(extraDb||0)-k[0]))}
+/* ---------- Das Tippen im Takt (Metronom, Einzählen) ----------
+   Kein Triangel-Schlag und kein Tamburin mehr: ein kurzer, weicher Ton, im Browser erzeugt (Web Audio, eine Sinusschwingung mit geglätteter Hüllkurve), keine Audiodatei.
+   Drei Klangvarianten (der Auftraggeber wählt in der Takt-Werkstatt, Adresse ?klang=holz|tippen|weich): Die Eins ist je etwas höher (und kräftiger, EINS_DB), die übrigen Zählzeiten tiefer.
+     holz:   Sinus 620 Hz (Eins 740 Hz), Anstieg 2 ms, Abklingen mit 7 ms Zeitkonstante, 30 ms lang: ein heller, kurzer „Holz“-Ton
+     tippen: Sinus, der von 300 auf 150 Hz fällt (Eins 340 auf 170 Hz), Anstieg 3 ms, Abklingen 9 ms, 30 ms lang: ein dumpfes Tippen mit dem Finger auf den Tisch
+     weich:  Sinus 330 Hz (Eins 392 Hz), Hann-Fenster über 30 ms (Anstieg und Abklingen je 15 ms, kein Knacken): der sanfteste Ton, die Voreinstellung
+   Pegel: gemessen wie die eigenen Töne, nur über 50 ms statt 400 ms (der Ton ist kürzer): klickPegel(form) ist der Effektivwert über das Fenster von 50 ms bei Verstärkung 1 in dBFS. */
+const KLICK_VARIANTEN={
+  holz:{name:'Holz',nach:{f0:620,f1:620,anstieg:.002,tau:.007,dauer:.030,form:'exp'},eins:{f0:740,f1:740,anstieg:.002,tau:.007,dauer:.030,form:'exp'}},
+  tippen:{name:'Tippen',nach:{f0:300,f1:150,anstieg:.003,tau:.009,dauer:.030,form:'exp'},eins:{f0:340,f1:170,anstieg:.003,tau:.009,dauer:.030,form:'exp'}},
+  weich:{name:'Weich',nach:{f0:330,f1:330,anstieg:.015,tau:0,dauer:.030,form:'hann'},eins:{f0:392,f1:392,anstieg:.015,tau:0,dauer:.030,form:'hann'}}};
+const KLICK_FOLGE=['holz','tippen','weich'];
+const KLICK_STANDARD='weich';
+const klickVariante=v=>KLICK_VARIANTEN[v]?v:KLICK_STANDARD;
+/* Form eines Klicks: {f0,f1,anstieg,tau,dauer,form}; eins: die Eins (stark) oder eine andere Zählzeit */
+const klickForm=(variante,eins)=>KLICK_VARIANTEN[klickVariante(variante)][eins?'eins':'nach'];
+/* Hüllkurve (0 bis 1) zur Zeit t (s) nach dem Beginn: Hann-Fenster oder weicher Anstieg (Kosinus) mit Abklingen (e-Funktion), die letzten 5 ms laufen auf 0 aus */
+function klickHuelle(f,t){
+  if(t<0||t>=f.dauer)return 0;
+  if(f.form==='hann')return .5*(1-Math.cos(2*Math.PI*t/f.dauer));
+  const auf=t<f.anstieg?.5*(1-Math.cos(Math.PI*t/f.anstieg)):Math.exp(-(t-f.anstieg)/f.tau);
+  return auf*Math.min(1,(f.dauer-t)/.005)}
+/* Pegel in dBFS (Effektivwert über 50 ms) eines Klicks mit der Verstärkung 1: Sinus mit Amplitude 1 × Hüllkurve, die Leistung ist die Hälfte des Quadrats der Hülle */
+const klickPegelMerk={};
+function klickPegel(f){
+  const k=[f.f0,f.f1,f.anstieg,f.tau,f.dauer,f.form].join('|');if(klickPegelMerk[k]!==undefined)return klickPegelMerk[k];
+  const dt=.00005;let sum=0;for(let t=dt/2;t<f.dauer;t+=dt)sum+=Math.pow(klickHuelle(f,t),2)*dt;
+  return klickPegelMerk[k]=Math.round(10*Math.log10(.5*sum/.05)*100)/100}
+/* Werte der Hüllkurve für den Verstärker (Web Audio setValueCurveAtTime), mit der Verstärkung gain multipliziert */
+function klickKurve(f,gain,n){
+  n=n||64;const a=new Float32Array(n);for(let i=0;i<n;i++)a[i]=klickHuelle(f,f.dauer*i/(n-1)*.9999)*gain;return a}
+/* Verstärkung eines Klicks (Eins stark: EINS_DB lauter) für das Instrument: der Pegel (siehe klickPegel) liegt um KLICK_DB unter den eigenen Tönen des Instruments;
+   extraDb: zusätzliche dB (das Einzählen: VORZAEHL_DB-KLICK_DB); variante: Klangvariante; nie über 1 */
+function klickGain(stark,inst,extraDb,variante){
+  const f=klickForm(variante,stark),e=eigenPegel(inst);
+  if(e===null)return stark?.12:.1;
+  return Math.min(1,gainVon(e+dbVon(EIGEN_GAIN)+KLICK_DB+(stark?EINS_DB:0)+(extraDb||0)-klickPegel(f)))}
+/* Einen Klick spielen: c Audiokontext, ziel Ausgang, stark die Eins, gain (Verstärkung 1 = Hülle mit Amplitude 1), wann Zeit auf der Uhr des Kontexts, variante Klangvariante.
+   Eine Sinusschwingung (bei „tippen“ mit fallender Tonhöhe) und ein Verstärker mit der Hüllkurve; wird nach dem Ende selbst abgebaut. Gibt {f,gain,wann} zurück (zum Prüfen). */
+function klickSpielen(c,ziel,stark,gain,wann,variante){
+  const f=klickForm(variante,stark),t=Math.max(wann||0,c.currentTime),o=c.createOscillator(),g=c.createGain();
+  o.type='sine';o.frequency.setValueAtTime(f.f0,t);if(f.f1!==f.f0)o.frequency.exponentialRampToValueAtTime(f.f1,t+f.dauer);
+  g.gain.value=0;g.gain.setValueCurveAtTime(klickKurve(f,gain),t,f.dauer);
+  o.connect(g);g.connect(ziel);o.start(t);o.stop(t+f.dauer+.03);
+  return{f,gain,wann:t}}
 /* Verstärkung der Begleitmelodie aus Einzeltönen des Klaviers (das Schlagwerk spielt gegen die Melodie, wenn es allein spielt): wie die Begleitung „leise“ gegen die eigenen Töne */
-function begleitTonGain(inst){
+function begleitTonGain(inst,abstand){
   const k=PEGEL.instrumente.klavier,e=eigenPegel(inst);
   if(!k||e===null)return .15;
-  return Math.min(1,gainVon(e+dbVon(EIGEN_GAIN)+BEGLEITUNG.leise-k[0]))}
+  return Math.min(1,gainVon(e+dbVon(EIGEN_GAIN)+begleitAbstand('leise',abstand)-k[0]))}
 /* Welche Stärke der Begleitung gilt, wenn das Kind sie einschaltet: die zuletzt gewählte (sp.begleitungsstufe), sonst leise; „aus“ gibt es nicht als Stufe, sondern als Schalter */
 const begleitungsStufe=sp=>sp&&sp.begleitungsstufe==='mittel'?'mittel':'leise';
+/* Das Metronom (leises Tippen im Takt während der Runde): nur, wenn das Kind es eingeschaltet hat. Gespeichert unter dem Schlüssel metronom (Wahrheitswert, Voreinstellung aus).
+   Der frühere Schlüssel klick (Voreinstellung war „an“, er sagt nichts über eine Wahl) wird nicht gelesen: Alle bisherigen Spieler beginnen mit „aus“. */
+const metronomAn=sp=>!!sp&&sp.metronom===true;
+const METRONOM_NAME='Tippen im Takt';
+const METRONOM_FRAGE='Soll beim Spielen ein leises Tippen den Takt mitzählen?';
+const METRONOM_NEIN='Nein, nur einzählen',METRONOM_JA='Ja, mitzählen';
 const PIP_LAUF='Unter einem Bogen drückst du nur die erste Note, den Rest spielt das Instrument von selbst.';
-const api={VORZAEHL_DB,EIGEN_GAIN,BEGLEITUNG,BEGLEIT_FOLGE,BEGLEIT_NAME,KLICK_DB,PEGEL,eigenPegel,begleitGain,klickGain,begleitTonGain,begleitungsStufe,kopfZeiten,notenAnfang,druckZahl,schnellerErlaubt,balkenGruppen,notenwertGueltig,pausenStuecke,zaehlPlan,spielPlan,taktZeit,zeitAnStelle,deckt,melodieFuer,LAUF_GRENZE,ausschnittNoten,FASSUNGEN,FASSUNG_FOLGE,hatProfi,fassungWahl,fassungMerken,katalogFassung,notenZahl,PIP_LAUF,melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={VORZAEHL_DB,EIGEN_GAIN,EINS_DB,KURBEL_LEIT_DB,BEGLEITUNG,BEGLEIT_FOLGE,BEGLEIT_NAME,ABSTAND_MIN,ABSTAND_MAX,abstandWert,begleitAbstand,KLICK_DB,KLICK_VARIANTEN,KLICK_FOLGE,KLICK_STANDARD,klickVariante,klickForm,klickHuelle,klickPegel,klickKurve,klickSpielen,metronomAn,METRONOM_NAME,METRONOM_FRAGE,METRONOM_NEIN,METRONOM_JA,PEGEL,eigenPegel,begleitGain,klickGain,begleitTonGain,begleitungsStufe,kopfZeiten,notenAnfang,druckZahl,schnellerErlaubt,balkenGruppen,notenwertGueltig,pausenStuecke,zaehlPlan,spielPlan,taktZeit,zeitAnStelle,deckt,melodieFuer,LAUF_GRENZE,ausschnittNoten,FASSUNGEN,FASSUNG_FOLGE,hatProfi,fassungWahl,fassungMerken,katalogFassung,notenZahl,PIP_LAUF,melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten,versatzAusAbweichungen,EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruckZeit,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,KURZ_MAX,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenSchluessel,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,alleVergessen,AKKUSATIV,schlagwerk,einstimmWort,tonSprech,PIP,KURBEL_POS,KURBEL_WORT,KURBEL_RICHTUNG,KURBEL_STUFEN,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelNaechsteEins,kurbelEinsFuer,kurbelDruckArt,KURBEL_STEHEN,kurbelGrenzen,kurbelGewicht,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festFenster,festSauber,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);

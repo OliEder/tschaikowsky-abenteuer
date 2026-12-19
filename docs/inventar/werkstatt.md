@@ -4,7 +4,7 @@ Erzeugt von `tools/inventar.js` (`npm run doku`), nicht von Hand ändern. Sätze
 
 Regel 14 in `AGENTS.md`: Eine neue oder überarbeitete Mechanik wird zuerst in `werkstatt/<name>/` erprobt. Vor einer neuen Mechanik hier nachsehen, ob es sie schon gibt.
 
-## Werkstattseiten (`werkstatt/`, 8)
+## Werkstattseiten (`werkstatt/`, 9)
 
 Titel aus dem `<title>`, Satz aus `werkstatt/index.html`, Stand aus `docs/arbeit/werkstatt.md` („ins Spiel übernommen“ oder Probe). Die Seiten werden ausgeliefert, sind aber nicht im Offline-Paket und tragen `noindex`.
 
@@ -18,6 +18,7 @@ Titel aus dem `<title>`, Satz aus `werkstatt/index.html`, Stand aus `docs/arbeit
 | `werkstatt/video/` | Video in der Szene | Übergänge, Auslieferungsformen und Messleiste für ein erzeugtes Video (Spike) | Probe |
 | `werkstatt/atmen/` | Atmen im Code | Standbilder atmen und blinzeln im Code, im Vergleich mit den Ruhe-Bildfolgen (Erprobung) | Probe |
 | `werkstatt/ebenen/` | Bildebenen mit Tiefe | Figuren stehen hinter und vor Teilen der Szene (Lampen, Tresen, Klavier), sortiert nach Fußlinie (Probe, Probebühne und Buchhandlung) | Probe |
+| `werkstatt/harfe/` | Harfe stimmen über die Spannung | Saiten straffen und lockern (Knöpfe halten oder tippen), Stimmgabel und Schwebung (Wummern) zum Vergleich, Schein an der Saite statt Anzeige (Probe) | Probe |
 
 ## Rätselarten im Spiel
 

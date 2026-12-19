@@ -32,9 +32,7 @@ const Klang=(()=>{
     const c=kontext();if(!c)throw new Error('Kein Ton möglich (Web Audio fehlt).');
     const S=await index(),I=S[opt.instrument];if(plan.toene.length&&!I)throw new Error('Instrument fehlt: '+opt.instrument);
     plan.toene.forEach(n=>{n.sample=Takt.tonWaehlen(I.toene,n.midi)});
-    const klickAus=S.tamburin.toene.schuettler,klickStark=S.triangel.toene.gedaempft;
     const dateien=new Set(plan.toene.map(n=>WEG+'audio/spiel/'+n.sample.datei));
-    if(plan.klicks.length){dateien.add(WEG+'audio/spiel/'+klickAus.datei);dateien.add(WEG+'audio/spiel/'+klickStark.datei)}
     if(plan.orchester)dateien.add(plan.orchester.url);
     if(plan.gerendert)dateien.add(plan.gerendert.url);
     const geholt=await Promise.all([...dateien].map(u=>holen(u).then(b=>[u,b])));
@@ -49,8 +47,9 @@ const Klang=(()=>{
     plan.toene.forEach(n=>{
       starte(buf.get(WEG+'audio/spiel/'+n.sample.datei),T0+n.t,(n.sample.vorlauf_ms||0)/1000,Takt.EIGEN_GAIN,T0+n.t+Math.max(.08,n.d),'ton');
       T.toene.push({datei:n.sample.datei,t:n.t,d:n.d,i:n.i,wann:T0+n.t});window.__toene.push(n.sample.datei)});
-    plan.klicks.forEach(k=>{const s=k.stark?klickStark:klickAus;
-      starte(buf.get(WEG+'audio/spiel/'+s.datei),T0+k.t,(s.vorlauf_ms||0)/1000,Takt.klickGain(k.stark,opt.instrument),undefined,'klick');T.klicks.push({datei:s.datei,t:k.t,zahl:k.zahl,wann:T0+k.t})});
+    plan.klicks.forEach(k=>{   // das Tippen im Takt aus dem Browser (Takt.klickSpielen), hier gut hörbar wie das Einzählen im Spiel
+      const gain=Takt.klickGain(k.stark,opt.instrument,Takt.VORZAEHL_DB-Takt.KLICK_DB);
+      Takt.klickSpielen(c,Notenspiel.ausgang(c),k.stark,gain,T0+k.t);T.klicks.push({datei:'klick',t:k.t,zahl:k.zahl,wann:T0+k.t})});
     if(plan.orchester){const o=plan.orchester;
       starte(buf.get(o.url),T0,o.offset,o.gain,T0+o.dauer+.2,'lang');T.lang.push({url:o.url,offset:o.offset,dauer:o.dauer,wann:T0})}
     if(plan.gerendert){const g=plan.gerendert;
@@ -229,8 +228,8 @@ async function wiedergabe(t,f,art,wie){
       beiTon:(n,an)=>{for(const i of n.indizes)t.bildObj.leuchte(i,an)},
       beiEnde:natuerlich=>{if(aus)return;aus=true;knopfZurueck(t);t.status.textContent=natuerlich?'Fertig.':'';stopp=()=>{}}});
     if(aus){lauf.stop();return}
-    t.status.textContent=nurOrchester?`Orchester, ${Math.round(plan.dauer*10)/10} Sekunden.`:wie==='gerendert'?`Gerenderte Aufnahme (${gz.instrument}), ${Math.round(plan.dauer*10)/10} Sekunden${Z.klick?', mit Klick auf die Zählzeiten':''}${plan.orchester?', Orchester leise dazu':''}.`:
-      `Spielt ${plan.toene.length} ${plan.toene.length===1?'Ton':'Töne'} auf ${INST_NAME[Z.klang]}${Z.klick?', mit Klick auf die Zählzeiten':''}${plan.orchester?', Orchester leise dazu':''} (${Math.round(rateJetzt()*100)} Prozent).`
+    t.status.textContent=nurOrchester?`Orchester, ${Math.round(plan.dauer*10)/10} Sekunden.`:wie==='gerendert'?`Gerenderte Aufnahme (${gz.instrument}), ${Math.round(plan.dauer*10)/10} Sekunden${Z.klick?', mit Tippen auf die Zählzeiten':''}${plan.orchester?', Orchester leise dazu':''}.`:
+      `Spielt ${plan.toene.length} ${plan.toene.length===1?'Ton':'Töne'} auf ${INST_NAME[Z.klang]}${Z.klick?', mit Tippen auf die Zählzeiten':''}${plan.orchester?', Orchester leise dazu':''} (${Math.round(rateJetzt()*100)} Prozent).`
   }catch(e){
     aus=true;knopfZurueck(t);t.status.className='status fehler';t.status.textContent='Das ging nicht: '+(e&&e.message||e);stopp=()=>{}}}
 
@@ -271,7 +270,7 @@ async function notenspiel(k,art,t,wie){
     $('spiel-titel').textContent=`${k.def.name}, ${f.titel}, ${INST_NAME[inst]}, ${wie==='allein'?'allein':'mit Orchester'}`;
     document.body.style.overflow='hidden';
     letzterStart={k,art,t,wie};
-    kern.starten({stufe:wie==='allein'?'selbst':'mitspielen',schwer:1,tempo:rate,instrument:inst,stueck:{id:k.def.id,datei:f.aufnahme,katalog:kat,kreuze},balken:true,klick:Z.klick,halten:false,mitzaehlen:false,uebung:false,
+    kern.starten({stufe:wie==='allein'?'selbst':'mitspielen',schwer:1,tempo:rate,instrument:inst,stueck:{id:k.def.id,datei:f.aufnahme,katalog:kat,kreuze},balken:true,metronom:Z.klick,halten:false,mitzaehlen:false,uebung:false,
       begleitung:'leise',
       o:{fenster:.3,schwelle:100,schritt:.1,takte:nBars}},false);
     t.status.textContent='';
