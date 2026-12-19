@@ -36,7 +36,23 @@ Abgekoppelte Prozesse (`nohup … &`) überleben in dieser Umgebung nicht; lange
 
 **Hinweis zum nächsten Merge von `strang/kern`:** In 0.19.1-alpha hat die Integration in `raeume.js` die Plätze von Warja, Kolja und Sonja im Ballettsaal von Hand auf die Werte von kern gesetzt (72/92, 88/80, 104/92), weil am Telefon die Bank mit den Ballettschuhen verdeckt war. Bei einem Konflikt an diesen Zeilen gilt die Fassung von kern.
 
-## Stand am 18.12.2026, nachts (maßgeblich, zuerst lesen)
+## Stand am 19.12.2026 (maßgeblich, zuerst lesen)
+
+**Live:** 0.29.0 (`main` = Tag `v0.29.0`, Commit c9f3ca9; Versionen ab jetzt ohne `-alpha`, eine 1.0 nur auf Anweisung). Ganzes Tor grün: 1 785 Unit-Tests (dreimal hintereinander), 519 kurze und 12 Durchspiel-Tests. Inhalt: Katalog mit echten Taktarten und zwei langen Fassungen je Stück (`noten` vereinfacht, `profi.noten`, `takte`, `anfang`, `tonart`, `ausserUmfang`; erzeugt mit `docs/medien-quellen/notenschrift/aus_musicxml.py --katalog`), Notenspiel mit Sechzehnteln, Triolen, Pausen, Wahl „Einfach | Profi“, Zählen nach Taktart (`zaehlPlan`), Regel für schnelle Töne (`LAUF_GRENZE` 0,18 s: Folgetöne spielen sich nach dem Druck selbst), Begleitung „Aus | Leise | Mittel“ (14 und 10 dB unter den eigenen Tönen, Tabelle `PEGEL` in `ansicht/notenspiel/rein.js`, erzeugt von `werkstatt/takt/pegel.js`), Selbstspielen ohne mitlaufende Aufnahme.
+
+**Grundsätze des Auftraggebers (alle in `docs/entscheidungen.md`):** Taktart und Zählweise stimmen immer; Geschriebenes = Gespieltes = Gehörtes oder klar als Hintergrund getrennt; im Spiel zuerst die vereinfachte, immer die lange Fassung, Profi als Wahl im Notenspiel; Begleitung nur leise, das eigene Spiel deutlich; das Kind siezt Erwachsene; keine Figur sagt dem Kind, dass es etwas schon weiß.
+
+**Als Nächstes, in dieser Reihenfolge:**
+1. Notenblatt-Puzzle ins Spiel (freigegeben; `werkstatt/puzzle/`; dringend, weil die Streifen mit den langen Fassungen unlesbar sind: Blatt 1 hat Stücke mit 7 und 9 Takten). Das Puzzle muss die Fassungen jetzt aus dem Katalog nehmen statt aus `werkstatt/puzzle/noten.js`.
+2. Gerenderte Aufnahmen der vereinfachten Melodien aus der Klangwerkstatt (`~/craft-out/klangwerkstatt/klang/`; rund ein halber Tag Werkzeug, dann eine Stunde je Stück; Dateiname `…-einfach-…`, das Notenspiel liest sie schon, wenn sie da ist), damit die einfache Fassung eine passende Begleitung hat.
+3. Einstimmen und Kennenlernen ins Spiel, „Kurbeln im Takt“ an Grischas Orgel (wartet auf sein Urteil zur Drehorgel), Oboen-a.
+4. Wiederholungen bei anderen Figuren (`wiederholungen.md` ist flüchtig im scratchpad; der Befund steht in `docs/arbeit/kern.md`).
+
+**Ungeprüft und unter „bekannt“ in den Neuigkeiten:** Klang und Spielgefühl von allem Neuen (kein Mensch hat es gehört oder am Telefon gespielt); schnelle Läufe der Profi-Fassung; die Septolen-, Quintolen- und Neuntel-Läufe im Chinesischen und Arabischen Tanz fehlen in beiden Fassungen (das Notenbild kann sie nicht zeichnen); Walzer Takt 41 Fis (Abschrift) gegen F (Suite) am Notentext nachprüfen.
+
+**Agenten, Lehren:** Im Auftrag immer verlangen: am Ende alle eigenen Hintergrundprozesse beenden, den Bericht zusätzlich in eine Datei schreiben, kein `pkill`. Bleibt ein Agent „wartend“ und meldet sich wiederholt, mit TaskStop beenden (die Arbeit ist committet). Der früher wackelnde Unit-Test (`tests/spielstand.test.js`) ist behoben: Tests dürfen nicht mit `console.log` auf stdout schreiben (Node-Testläufer); `tests/raeume-akt3.test.js` Zeile 296 tut es noch (Strang kern, bei Gelegenheit auf `t.diagnostic` umstellen). `npm test` dauert inzwischen rund drei Minuten (Suchlauf mit Grischas Merkzeichen).
+
+## Stand am 18.12.2026, nachts (überholt, zum Nachlesen)
 
 **Live:** 0.28.0-alpha (`main` = Tag `v0.28.0-alpha`, Commit 258bee1), ganzes Tor grün (1 741 Unit-Tests und 1 `todo`, 504 kurze und 12 Durchspiel-Tests). Neu gegenüber 0.27.0: Grischas Gespräch (dritte Fassung, abgenommen), Loge mit `zuschauen`, Mädchen mit zwei Zöpfen (entschieden und eingemischt), Marsch „eins, zwei, drei, vier“, zwei berichtigte Sachsätze, Hafen-Satz (Hafen bleibt, entschieden), `werkstatt/fassungen/`.
 
