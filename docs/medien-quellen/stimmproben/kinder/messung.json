@@ -1,0 +1,530 @@
+{
+ "aufrichtig--grm1.mp3": {
+  "f0": 233.9,
+  "dauer": 10.38,
+  "zentroid": 594,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--grm2.mp3": {
+  "f0": 219.7,
+  "dauer": 10.38,
+  "zentroid": 566,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--grp1.mp3": {
+  "f0": 259.7,
+  "dauer": 10.38,
+  "zentroid": 659,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--grp2.mp3": {
+  "f0": 278.1,
+  "dauer": 10.38,
+  "zentroid": 694,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--grund.mp3": {
+  "f0": 246.4,
+  "dauer": 10.37,
+  "zentroid": 589,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--hell.mp3": {
+  "f0": 242.6,
+  "dauer": 10.37,
+  "zentroid": 599,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--t106.mp3": {
+  "f0": 246.1,
+  "dauer": 9.8,
+  "zentroid": 598,
+  "wpm": 136,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--t94.mp3": {
+  "f0": 244.8,
+  "dauer": 11.01,
+  "zentroid": 579,
+  "wpm": 121,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--tonm1.mp3": {
+  "f0": 232.5,
+  "dauer": 10.38,
+  "zentroid": 534,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--tonp1.mp3": {
+  "f0": 261.2,
+  "dauer": 10.38,
+  "zentroid": 552,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "aufrichtig--warm.mp3": {
+  "f0": 249.7,
+  "dauer": 10.37,
+  "zentroid": 592,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--grm1.mp3": {
+  "f0": 290.1,
+  "dauer": 10.38,
+  "zentroid": 988,
+  "wpm": 129,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--grm2.mp3": {
+  "f0": 270.4,
+  "dauer": 10.38,
+  "zentroid": 946,
+  "wpm": 129,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--grp1.mp3": {
+  "f0": 305.8,
+  "dauer": 10.38,
+  "zentroid": 1104,
+  "wpm": 126,
+  "ratio": 0.9,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt würdig!"
+ },
+ "neugier--grp2.mp3": {
+  "f0": 311.7,
+  "dauer": 10.38,
+  "zentroid": 1146,
+  "wpm": 129,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--grund.mp3": {
+  "f0": 309.6,
+  "dauer": 10.37,
+  "zentroid": 1125,
+  "wpm": 129,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--hell.mp3": {
+  "f0": 300.3,
+  "dauer": 10.37,
+  "zentroid": 1134,
+  "wpm": 129,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--t106.mp3": {
+  "f0": 312.9,
+  "dauer": 9.79,
+  "zentroid": 1142,
+  "wpm": 137,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--t94.mp3": {
+  "f0": 294.2,
+  "dauer": 11.01,
+  "zentroid": 1121,
+  "wpm": 121,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--tonm1.mp3": {
+  "f0": 286.1,
+  "dauer": 10.38,
+  "zentroid": 1002,
+  "wpm": 129,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--tonp1.mp3": {
+  "f0": 316.2,
+  "dauer": 10.38,
+  "zentroid": 1003,
+  "wpm": 129,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "neugier--warm.mp3": {
+  "f0": 263.1,
+  "dauer": 10.37,
+  "zentroid": 1130,
+  "wpm": 129,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--grm1.mp3": {
+  "f0": 153.8,
+  "dauer": 9.88,
+  "zentroid": 714,
+  "wpm": 135,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--grm2.mp3": {
+  "f0": 148.3,
+  "dauer": 9.88,
+  "zentroid": 677,
+  "wpm": 135,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--grp1.mp3": {
+  "f0": 181.1,
+  "dauer": 9.88,
+  "zentroid": 795,
+  "wpm": 135,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--grp2.mp3": {
+  "f0": 190.5,
+  "dauer": 9.88,
+  "zentroid": 836,
+  "wpm": 135,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--grund.mp3": {
+  "f0": 161.0,
+  "dauer": 9.87,
+  "zentroid": 747,
+  "wpm": 135,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--hell.mp3": {
+  "f0": 197.6,
+  "dauer": 9.87,
+  "zentroid": 755,
+  "wpm": 135,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--t106.mp3": {
+  "f0": 168.2,
+  "dauer": 9.33,
+  "zentroid": 753,
+  "wpm": 143,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--t94.mp3": {
+  "f0": 149.4,
+  "dauer": 10.49,
+  "zentroid": 737,
+  "wpm": 127,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--tonm1.mp3": {
+  "f0": 159.7,
+  "dauer": 9.88,
+  "zentroid": 717,
+  "wpm": 135,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--tonp1.mp3": {
+  "f0": 172.7,
+  "dauer": 9.88,
+  "zentroid": 716,
+  "wpm": 135,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "quest--warm.mp3": {
+  "f0": 210.4,
+  "dauer": 9.87,
+  "zentroid": 754,
+  "wpm": 135,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--grm1.mp3": {
+  "f0": 206.8,
+  "dauer": 9.88,
+  "zentroid": 870,
+  "wpm": 139,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--grm2.mp3": {
+  "f0": 196.6,
+  "dauer": 9.88,
+  "zentroid": 828,
+  "wpm": 139,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--grp1.mp3": {
+  "f0": 234.0,
+  "dauer": 9.88,
+  "zentroid": 959,
+  "wpm": 138,
+  "ratio": 0.93,
+  "whisper": "Wollen wir's probieren? Du gibst den Takt an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--grp2.mp3": {
+  "f0": 248.9,
+  "dauer": 9.88,
+  "zentroid": 1019,
+  "wpm": 139,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an. Ich hüpfe dazu. Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "technik--grund.mp3": {
+  "f0": 223.4,
+  "dauer": 9.87,
+  "zentroid": 933,
+  "wpm": 138,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--hell.mp3": {
+  "f0": 213.4,
+  "dauer": 9.87,
+  "zentroid": 937,
+  "wpm": 139,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--t106.mp3": {
+  "f0": 216.7,
+  "dauer": 9.32,
+  "zentroid": 937,
+  "wpm": 148,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Tag an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--t94.mp3": {
+  "f0": 204.6,
+  "dauer": 10.5,
+  "zentroid": 921,
+  "wpm": 131,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Tag an. Ich hüpfe dazu. Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "technik--tonm1.mp3": {
+  "f0": 207.5,
+  "dauer": 9.88,
+  "zentroid": 870,
+  "wpm": 139,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--tonp1.mp3": {
+  "f0": 234.0,
+  "dauer": 9.88,
+  "zentroid": 873,
+  "wpm": 139,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "technik--warm.mp3": {
+  "f0": 247.1,
+  "dauer": 9.87,
+  "zentroid": 934,
+  "wpm": 139,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Tag an. Ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--grm1.mp3": {
+  "f0": 311.0,
+  "dauer": 12.12,
+  "zentroid": 1106,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--grm2.mp3": {
+  "f0": 296.9,
+  "dauer": 12.12,
+  "zentroid": 1045,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--grp1.mp3": {
+  "f0": 349.0,
+  "dauer": 12.12,
+  "zentroid": 1241,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--grp2.mp3": {
+  "f0": 367.4,
+  "dauer": 12.12,
+  "zentroid": 1313,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--grund.mp3": {
+  "f0": 329.2,
+  "dauer": 12.12,
+  "zentroid": 1241,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--hell.mp3": {
+  "f0": 334.7,
+  "dauer": 12.12,
+  "zentroid": 1247,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--t106.mp3": {
+  "f0": 326.5,
+  "dauer": 11.45,
+  "zentroid": 1250,
+  "wpm": 118,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--t94.mp3": {
+  "f0": 316.9,
+  "dauer": 12.88,
+  "zentroid": 1233,
+  "wpm": 105,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--tonm1.mp3": {
+  "f0": 310.7,
+  "dauer": 12.12,
+  "zentroid": 1084,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--tonp1.mp3": {
+  "f0": 347.2,
+  "dauer": 12.12,
+  "zentroid": 1096,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "toertchen--warm.mp3": {
+  "f0": 322.6,
+  "dauer": 12.12,
+  "zentroid": 1247,
+  "wpm": 111,
+  "ratio": 1.0,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich hüpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "vibes--grm1.mp3": {
+  "f0": 179.0,
+  "dauer": 9.17,
+  "zentroid": 1176,
+  "wpm": 148,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höre dazu. Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--grm2.mp3": {
+  "f0": 170.3,
+  "dauer": 9.17,
+  "zentroid": 1122,
+  "wpm": 148,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--grp1.mp3": {
+  "f0": 197.9,
+  "dauer": 9.17,
+  "zentroid": 1304,
+  "wpm": 147,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--grp2.mp3": {
+  "f0": 212.2,
+  "dauer": 9.17,
+  "zentroid": 1383,
+  "wpm": 147,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--grund.mp3": {
+  "f0": 185.7,
+  "dauer": 9.17,
+  "zentroid": 1353,
+  "wpm": 148,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--hell.mp3": {
+  "f0": 184.6,
+  "dauer": 9.17,
+  "zentroid": 1371,
+  "wpm": 148,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--t106.mp3": {
+  "f0": 184.7,
+  "dauer": 8.65,
+  "zentroid": 1389,
+  "wpm": 156,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--t94.mp3": {
+  "f0": 180.4,
+  "dauer": 9.74,
+  "zentroid": 1342,
+  "wpm": 139,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu. Eins, zwei, drei, vier. Es klappt! Es klappt wirklich!"
+ },
+ "vibes--tonm1.mp3": {
+  "f0": 177.7,
+  "dauer": 9.17,
+  "zentroid": 1242,
+  "wpm": 148,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--tonp1.mp3": {
+  "f0": 197.7,
+  "dauer": 9.17,
+  "zentroid": 1230,
+  "wpm": 148,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ },
+ "vibes--warm.mp3": {
+  "f0": 189.5,
+  "dauer": 9.17,
+  "zentroid": 1371,
+  "wpm": 148,
+  "ratio": 0.95,
+  "whisper": "Wollen wir es probieren? Du gibst den Takt an, ich höpfe dazu! Eins, zwei, drei, vier! Es klappt! Es klappt wirklich!"
+ }
+}
