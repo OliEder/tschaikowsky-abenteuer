@@ -1,4 +1,4 @@
-const VERSION='e25c09a571d0';
+const VERSION='fa52e8474bb3';
 /* Service Worker: legt das Grundpaket beim Installieren in den Speicher und bedient danach alles von dort.
    Das Musikpaket (Speicher "nuss-musik") füllt die Seite selbst (offline.js). Die Zeile VERSION trägt tools/paket.js ein. */
 const GRUND='nuss-grund-'+VERSION,MUSIK='nuss-musik';

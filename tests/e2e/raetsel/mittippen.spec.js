@@ -807,10 +807,11 @@ test.describe('Notenspiel im Spiel: Platz je kürzester Note und Zählen mit Unt
         expect(M.amMeisten, 'Drücke, deren Mitte zugleich im Kreis liegt').toBeLessThanOrEqual(1);
         expect(M.kleinsterAbstand).toBeGreaterThanOrEqual(2 * M.kreis * (1 + 0.4 / 3.1) - 1e-6);   // Kreisdurchmesser plus Rand (0,4 A)
         const telefon = hoehe < 500;
-        expect(M.takteVoraus).toBeGreaterThanOrEqual(telefon ? 0.98 : 0.8);   // Tablet und Rechner: gut ein Takt, bei den dichtesten Stücken (Marsch, Profi) nicht unter vier Fünfteln
+        expect(M.zaehlzeitenVoraus).toBeGreaterThanOrEqual(1.97);                 // mindestens zwei Zählzeiten voraus
+        expect(M.takteVoraus).toBeGreaterThanOrEqual(telefon ? 0.98 : 0.5);        // Tablet und Rechner: die Noten bleiben groß, der Vorausblick darf bis auf einen halben Takt sinken
         expect(M.ueberschneidungen).toEqual([]);
-        expect(M.A).toBeGreaterThanOrEqual(telefon ? 9 : 14);                 // Tablet und Rechner: Kreis (3,1 A) mindestens 43 Pixel, Kopf mindestens 21 Pixel breit
-        if (!telefon && mel === 'rohrfloeten') expect(M.A).toBeGreaterThanOrEqual(19);
+        expect(M.A).toBeGreaterThanOrEqual(telefon ? 9 : 19.5);                    // Tablet und Rechner: Kreis (3,1 A) mindestens 60 Pixel, Kopf mindestens 30 Pixel breit
+        if (!telefon && mel === 'rohrfloeten') expect(M.takteVoraus).toBeGreaterThanOrEqual(0.98);
         /* gleich im Lauf: dieselbe Zählung an den Köpfen, wie sie die Bahn wirklich zeigt (Zeit der Runde, Pixel je Sekunde aus der Lage) */
         const live = await page.evaluate(() => new Promise((fertig) => {
           const T = window.__takt, t0 = performance.now(); let meist = 0, bilder = 0;
@@ -868,17 +869,16 @@ test.describe('Notenspiel im Spiel: Platz je kürzester Note und Zählen mit Unt
     await waehle(page, 'f:profi'); await waehle(page, 'fertig');
     await spionTexte(page);
     await klickLos(page); await warteAufLauf(page);
-    await page.waitForTimeout(1500);
+    await page.waitForFunction(() => ['te', 'tri', 'o', '4'].every((w) => window.__texte.has(w)), null, { timeout: 60000 });   // die Silben stehen nur über Noten: es dauert, bis alle einmal im Bild waren (im Marsch stehen die Sechzehntel auf „te“, nie auf „und“)
     let t = await gelesenTexte(page);
-    for (const w of ['te', 'und', '1', '2', '3', '4']) expect(t, w).toContain(w);
+    for (const w of ['te', 'tri', 'o', '1', '2', '3', '4']) expect(t, w).toContain(w);
     /* die Zeile mit Zahlen und Silben steht über den Notenlinien (Höhe vor den Noten) und ist nicht höher als die Fläche */
     const zeile = await page.evaluate(() => { const L = window.__takt.lage; return { yn: L.yn, oben: L.cy - 2 * L.A, h: L.h }; });
     expect(zeile.yn).toBeLessThan(zeile.oben);
     expect(zeile.yn).toBeGreaterThan(0);
-    await page.waitForFunction(() => { const R = window.__takt.runde.R, g = window.__takt.jetzt(); return R.silben.some((s) => s.text === 'tri' && s.t > g - 0.2 && s.t < g + 1.5); }, null, { timeout: 30000 }).catch(() => {});
-    await page.waitForTimeout(800);
     t = await gelesenTexte(page);
     expect(t).toContain('tri'); expect(t).toContain('o');
+    expect(t).not.toContain('und');   // über den Pausen und den Achteln auf den Zählzeiten steht nichts
     /* abschalten: keine Silben mehr, die Zahlen bleiben */
     await fenster(page).locator('[data-a="zu"]').click();
     await expect(fenster(page)).toHaveCount(0);
@@ -894,7 +894,7 @@ test.describe('Notenspiel im Spiel: Platz je kürzester Note und Zählen mit Unt
     t = await gelesenTexte(page);
     expect(t).not.toContain('te'); expect(t).not.toContain('und');
     for (const w of ['1', '2', '3', '4']) expect(t).toContain(w);
-    /* einfach auf Wunsch: Achtel, also „und“, aber kein „te“; die Wahl gilt nur für die Fassung, in der sie gemacht wurde */
+    /* einfach auf Wunsch: Marsch einfach hat Achtel nur auf den Zählzeiten und Pausen dazwischen: nur Zahlen, nie eine Silbe über einer Pause; die Wahl gilt nur für die Fassung, in der sie gemacht wurde */
     await fenster(page).locator('[data-a="zu"]').click();
     await oeffne(page, 'marsch', 'floete');
     await waehle(page, 'f:einfach');
@@ -904,7 +904,8 @@ test.describe('Notenspiel im Spiel: Platz je kürzester Note und Zählen mit Unt
     await klickLos(page); await warteAufLauf(page);
     await page.waitForTimeout(1500);
     t = await gelesenTexte(page);
-    expect(t).toContain('und'); expect(t).not.toContain('te'); expect(t).not.toContain('tri');
+    expect(t).not.toContain('und'); expect(t).not.toContain('te'); expect(t).not.toContain('tri'); expect(t).toContain('3');
+    expect(await page.evaluate(() => window.__takt.runde.R.silben.every((s) => s.gross))).toBe(true);
     expect(fehler).toEqual([]);
   });
 

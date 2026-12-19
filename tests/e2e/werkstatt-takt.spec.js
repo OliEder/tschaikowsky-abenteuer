@@ -915,9 +915,9 @@ test.describe('Werkstatt: Notenspiel, Platz und Zählen', () => {
     await expect(page.locator('#zaehlen-hilfe')).toContainText('eins tri o');
     await page.evaluate(() => { window.__texte = new Set(); const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { window.__texte.add(String(t)); return f.call(this, t, ...a); }; });
     await lauf(page);
-    await page.waitForTimeout(1200);
+    await page.waitForFunction(() => ['te', 'tri', '2'].every((w) => window.__texte.has(w)), null, { timeout: 60000 });
     let t = await page.evaluate(() => [...window.__texte]);
-    for (const w of ['te', 'und', '1', '2']) expect(t).toContain(w);
+    for (const w of ['te', 'tri', 'o', '1', '2']) expect(t).toContain(w);
     await page.locator('.ns-stopp').click();
     await chip.click();
     await expect(chip).toHaveAttribute('aria-pressed', 'false');

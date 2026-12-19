@@ -297,7 +297,8 @@ function rundenNoten(e,o){
   if(melodisch(inst)){
     const beat=(pos)=>{const b=barNr(pos);return{b,k:Math.floor((pos-b*barE+EPS)/zaehlen.dauer)}};
     for(const x of noten.concat(pausen))if(x.pos!==undefined&&x.achtel!==undefined&&(nah(x.achtel,2/3)||nah(x.achtel,1/3))){const q=beat(x.pos);if(dreier[q.b])dreier[q.b].add(q.k)}}
-  const silbenTakt=e.takt||kat.takt,silben=silbenAnNoten(silbenListe(silbenTakt,kuerzest,grenzen,dreier),noten),vorSilben=silbenListe(silbenTakt,kuerzest,[-2*vor,-vor,0]);
+  const silbenTakt=e.takt||kat.takt,teile=melodisch(inst)?zaehlTeileAusStellen(silbenTakt,noten.filter(x=>x.nur!=='bindung'&&x.pos!==undefined).map(x=>x.pos)):1,so={teile},
+    silben=silbenAnNoten(silbenListe(silbenTakt,kuerzest,grenzen,dreier,so),noten),vorSilben=silbenListe(silbenTakt,kuerzest,[-2*vor,-vor,0],null,so).filter(x=>x.gross);   // das Einzählen zeigt nur die Hauptzählzeiten (dort stehen keine Noten)
   /* kleinster Abstand zweier Drücke (nur die Noten, die man drückt) und zweier Köpfe (für den Platz im Bild) */
   let dtMin=Infinity,dtAlle=Infinity;
   const druck=noten.filter(x=>!x.nur);
@@ -305,7 +306,7 @@ function rundenNoten(e,o){
   for(let k=1;k<noten.length;k++)dtAlle=Math.min(dtAlle,noten[k].t-noten[k-1].t);
   if(!Number.isFinite(dtMin)||dtMin<=0)dtMin=vor/zaehler;
   if(!Number.isFinite(dtAlle)||dtAlle<=0)dtAlle=dtMin;
-  return{takt:kat.takt,kreuze:o.kreuze||0,noten,pausen,ticks,vorTicks,taktlinien,vor,ende:runden(Math.max(0,bis-von)/rate),von,takt0,takt1,rate,zaehler,dtMin,dtAlle,laeufe,zaehlen,kuerzest,silben,vorSilben}}
+  return{takt:kat.takt,kreuze:o.kreuze||0,noten,pausen,ticks,vorTicks,taktlinien,vor,ende:runden(Math.max(0,bis-von)/rate),von,takt0,takt1,rate,zaehler,dtMin,dtAlle,laeufe,zaehlen,kuerzest,teile,silben,vorSilben}}
 
 /* Tempo strecken: Zeiten und Dauern durch den Faktor teilen (0,6 = langsamer). Gibt neue Noten zurück. */
 function strecken(noten,rate){return noten.map(n=>Object.assign({},n,{t:runden(n.t/rate),d:runden(n.d/rate)}))}
@@ -1054,11 +1055,10 @@ const TRIOLE_ZAEHLEN={zahl:['tri','o'],wort:['tri','o','le']};
 const TEILE_SILBEN={2:['und'],4:['te','und','te']};
 const TRIOLE_WAHL='zahl';   // Vorschlag A „1 tri o“; 'wort' wäre „tri o le“ (der Auftraggeber entscheidet)
 const istTriole=a=>nah(a,1/3)||nah(a,2/3)||nah(a,4/3);
-/* kürzester Notenwert (Achtel) einer Fassung: Noten und Pausen, ohne Triolenwerte (sie teilen ihre Zählzeit in drei) und ohne ganze Pausen; Rückgabe null, wenn es nichts gibt */
+/* kürzester Notenwert (Achtel) einer Fassung: nur Noten (eine Pause ist keine Einheit für Kreis und Zählen), ohne Triolenwerte (sie teilen ihre Zählzeit in drei) und ohne zweite Köpfe von Bindungen; null, wenn es nichts gibt */
 function kuerzesterWert(noten,pausen){
   let m=Infinity;
   for(const n of noten||[])if(n.achtel!==undefined&&!istTriole(n.achtel)&&n.nur!=='bindung')m=Math.min(m,n.achtel);
-  for(const p of pausen||[])if(p.achtel!==undefined&&!istTriole(p.achtel)&&!p.ganz)m=Math.min(m,p.achtel);
   return Number.isFinite(m)?m:null}
 /* in wie viele Teile wird jede Zählzeit geteilt (1, 2 oder 4; 3 nur in der zusammengesetzten Taktart 6/8 und ähnlich) */
 function zaehlTeile(takt,kuerzest){
@@ -1067,9 +1067,18 @@ function zaehlTeile(takt,kuerzest){
   if(d===3)return 3;
   const raster=Math.pow(2,Math.floor(Math.log2(kuerzest+EPS))),t=Math.round(d/raster),hoechst=d>=2?4:2;   // punktierte Werte liegen auf dem Raster des nächstkleineren einfachen Werts; Zweiunddreißigstel zählen nicht eigens
   return Math.min(hoechst,t>=4?4:t>=2?2:1)}
+/* Wie fein muss die Zählzeit geteilt werden, damit jede Note, die darin beginnt, ihre Silbe hat? positionen: Stellen der Köpfe in Achteln ab Taktanfang; Triolenstellen (Drittel) zählen hier nicht (die Zählzeit wird dort in drei geteilt) */
+function zaehlTeileAusStellen(takt,positionen){
+  const z=zaehlPlan(takt),d=z.dauer,hoechst=d>=2?4:2;let t=1;
+  for(const p of positionen){
+    const r=((p%d)+d)%d/d;if(r<1e-4||r>1-1e-4)continue;
+    if(d===3)return 3;
+    if(Math.abs(r*3-Math.round(r*3))<1e-4)continue;
+    t=Math.max(t,Math.abs(r*2-Math.round(r*2))<1e-4?2:4)}
+  return Math.min(hoechst,t)}
 /* Silben einer Zählzeit: Liste {text, gross}; teile 1: nur die Zahl; 3 (Triole): „1 tri o“ oder „tri o le“; k = Nummer der Zählzeit (ab 1) */
 function zaehlSilben(takt,kuerzest,o){
-  o=o||{};const z=zaehlPlan(takt),teile=zaehlTeile(takt,kuerzest),wahl=o.triole||TRIOLE_WAHL;
+  o=o||{};const z=zaehlPlan(takt),teile=o.teile||zaehlTeile(takt,kuerzest),wahl=o.triole||TRIOLE_WAHL;
   const beat=(k,t)=>{
     const zahl=String(k+1);
     if(t===3&&wahl==='wort')return TRIOLE_ZAEHLEN.wort.map((w,j)=>({text:w,gross:j===0}));
@@ -1079,13 +1088,14 @@ function zaehlSilben(takt,kuerzest,o){
 /* Was zählt eine Fassung des Katalogs (kat {takt,noten}): kürzester Notenwert (Achtel, ohne Triolen und gebundene zweite Köpfe, mit Pausen) und ob Triolen vorkommen */
 function katalogZaehlen(kat){
   const pl=spielPlan(kat.noten);let m=Infinity,tri=false;
-  for(const w of pl.koepfe){if(w.fort)continue;if(istTriole(w.wert)){tri=true;continue}m=Math.min(m,w.wert)}
+  const stellen=[];
+  for(const w of pl.koepfe){if(w.fort)continue;if(istTriole(w.wert)){tri=true}else if(!w.pause)m=Math.min(m,w.wert);if(!w.pause)stellen.push(w.pos)}
   const kuerzest=Number.isFinite(m)?m:null;
-  return{kuerzest,triole:tri,teile:zaehlTeile(kat.takt,kuerzest)}}
+  return{kuerzest,triole:tri,teile:zaehlTeileAusStellen(kat.takt,stellen)}}
 const ZAEHLEN_NAME='Zählen anzeigen';
 /* Satz für Kinder, wie gezählt wird: ein Takt, die Zählzeiten mit Zahlwort (eins, zwei, …) und ihren Silben; kommen Triolen vor, ein zweiter Satz dazu */
 function zaehlSatz(kat){
-  const z=katalogZaehlen(kat),S=zaehlSilben(kat.takt,z.kuerzest),pl=zaehlPlan(kat.takt);
+  const z=katalogZaehlen(kat),S=zaehlSilben(kat.takt,z.kuerzest,{teile:z.teile}),pl=zaehlPlan(kat.takt);
   const wort=(s,k)=>s.gross?pl.worte[k]:s.text;
   const takt=Array.from({length:S.schlaege},(_,k)=>S.beat(k,S.teile).map(b=>wort(b,k)).join(' ')).join(', ');
   const tri=z.triole?' Wo drei Noten auf eine Zählzeit passen, zählst du „'+(TRIOLE_WAHL==='wort'?TRIOLE_ZAEHLEN.wort:[pl.worte[0]].concat(TRIOLE_ZAEHLEN.zahl)).join(' ')+'“.':'';
@@ -1099,18 +1109,19 @@ function silbenListe(takt,kuerzest,taktgrenzen,dreier,o){
       const dr=dreier&&dreier[b]&&dreier[b].has(k),teile=dr&&S.teile!==3?3:S.teile,sil=S.beat(k,teile);
       sil.forEach((s,j)=>out.push({t:runden(b0+k*dB+j*dB/sil.length),text:s.text,gross:s.gross,stark:k===0&&j===0,zahl:k+1,teil:j,pos:rd6(b*barE+(k+j/sil.length)*pl.dauer),abst:dB/sil.length}))}}
   return out}
-/* Die Silben stehen dort, wo die Note zum Kreis kommt: Liegt ein Kopf auf der Stelle einer Silbe (gleiche Stelle im Takt), gilt seine Zeit, sofern sie höchstens 0,4 Silbenabstände von der Zeit des gleichmäßig geteilten Takts abweicht
-   (Aufnahmen spielen nicht ganz gleichmäßig; weicht ein Einsatz mehr ab, bleibt die Silbe im Raster) */
+/* Die Silben stehen dort, wo die Note zum Kreis kommt, und nur dort, wo etwas steht: Die Hauptzählzeiten stehen immer (groß, die Eins betont); eine Silbe der Unterteilung steht nur über einem Kopf (einer Note oder einem Lauf),
+   der an dieser Stelle des Takts beginnt, nie über einer Pause. Liegt ein Kopf auf der Stelle einer Silbe, gilt seine Zeit, sofern sie höchstens 0,4 Silbenabstände von der Zeit des gleichmäßig geteilten Takts abweicht
+   (Aufnahmen spielen nicht ganz gleichmäßig; weicht ein Einsatz mehr ab, bleibt die Silbe im Raster). */
 function silbenAnNoten(silben,noten){
   const t=new Map();for(const n of noten)if(n.nur!=='bindung'&&n.pos!==undefined&&!t.has(rd6(n.pos)))t.set(rd6(n.pos),n.t);
-  return silben.map(s=>{const nt=t.get(s.pos);return nt!==undefined&&Math.abs(nt-s.t)<=.4*s.abst?Object.assign({},s,{t:nt}):s})}
+  return silben.filter(s=>s.gross||t.has(s.pos)).map(s=>{const nt=t.get(s.pos);return nt!==undefined&&Math.abs(nt-s.t)<=.4*s.abst?Object.assign({},s,{t:nt}):s})}
 
 /* ---------- Die Bahn: Platz und Zeichenkästen (rein) ---------- */
 /* Die Breite der Bahn richtet sich nach der kürzesten Note: Zwei Köpfe, die man drückt, stehen mindestens einen Kreisdurchmesser plus KREIS_RAND auseinander (so liegen nie zwei Drücke zugleich im Kreis,
    „im Kreis“ heißt: die Mitte des Kopfs liegt im Kreis); Köpfe, die sich selbst spielen (Läufe), und alle anderen Zeichen brauchen den Platz ihrer Zeichenkästen (Kopf, Vorzeichen, Punkt, Hals, Fähnchen, Balken,
    Pause, Taktstrich, Triolenziffer, Bogen, Name, Zählzeile) plus KASTEN_LUFT und mindestens LESEN_MIN zwischen zwei Köpfen. Die Breite gilt für die ganze Runde (Pixel je Sekunde, ein Wert). Länge in A = Abstand zweier Notenlinien.
    Alles hier rechnet in A (y nach unten, 0 = Mittellinie) mit den Umrissen der Notenschrift G (NOTENSCHRIFT.glyphen: Breite w, Kasten b = [x0,y0,x1,y1] mit y nach oben, Ankerpunkte a). */
-const KREIS_RAND=.4,KASTEN_LUFT=.12,LESEN_MIN=2.4,DRUCK_MIN=2.88,SICHT_MAX=6.2,SICHT_TAKTE=1,A_KLEIN=9,A_KLEIN_TABLET=14,A_GROSS=26,TELEFON_HOEHE=300;
+const KREIS_RAND=.4,KASTEN_LUFT=.12,LESEN_MIN=2.4,DRUCK_MIN=2.88,SICHT_MAX=6.2,SICHT_TAKTE=1,A_KLEIN=9,A_KLEIN_TABLET=20,ZAEHLZEITEN_VORAUS=2,GESCHW_FAKTOR=1.25,A_GROSS=26,TELEFON_HOEHE=300;
 const KOPF_SK=1.3,GANZ_SK=1.1,VZ_SK=.8,HALS_D=.17,EBENE=.75,TAKT_VOR=1.45,KOPF_RX=.82,HILFS_UEBER=.4;
 const KOPF_NAMEN={voll:'noteheadBlack',offen:'noteheadHalf',ganz:'noteheadWhole'},VZ_NAMEN={'#':'accidentalSharp','b':'accidentalFlat'};
 const vzName=z=>VZ_NAMEN[z]||'accidentalNatural';
@@ -1146,7 +1157,7 @@ function taktAbstaende(R,G){
 function pauseOrt(R,G,k,p){
   const pa=R.pausen[k],f=pauseZeichen(pa.achtel),name=f[1],g=G[name],py=name==='restWhole'?-1:0;
   if(!pa.d)return{ta:pa.t,ox:.6,py,name,punkt:!!f[2]};
-  const tE=pa.t+pa.d,mitte=pa.t+pa.d/2,tol=.004;
+  const tE=pa.t+pa.d,mitte=pa.achtel<=2+EPS?pa.t:pa.t+pa.d/2,tol=.004;   // eine Pause bis zur Viertel steht am Anfang ihrer Zeit (wie ein Kopf an seiner), längere in der Mitte
   let rechts=0;   // Platz, den das Nächste links von seinem Anker beansprucht
   const tl=R.taktlinien.findIndex(t=>Math.abs(t-tE)<tol);
   if(tl>=0)rechts=taktAbstaende(R,G)[tl]+.06;
@@ -1173,7 +1184,7 @@ function trioleGrundlinie(dir,ye,kopfY,cyA,hA){
 /* Zeile der Zählzeiten (A, absolut von oben): feste Höhe über der Notenzeile; mit Namen über den Noten rückt sie höher */
 const zeileY=(cyA,namen)=>Math.max(1,cyA-2-(namen?4.7:3.6));
 /* Schriftgröße (Pixel) einer Zahl oder Silbe der Zählzeile bei Zeilenabstand Apx: die Hauptzählzeiten groß (die Eins größer), die Unterteilungen klein, nie unter ZAHL_MIN und SILBE_MIN Pixeln; jetzt: die, die gerade dran ist, größer */
-const ZAHL_MIN=14,SILBE_MIN=11;
+const ZAHL_MIN=16,SILBE_MIN=14;
 const zeileSchrift=(s,jetzt,Apx)=>Math.round(Math.max(s.gross?ZAHL_MIN:SILBE_MIN,Apx*(s.gross?(jetzt?1.45:s.zahl===1?1.25:1):(jetzt?.95:.8))));
 /* Alle Zeichenkästen der Bahn, wenn alle Noten ruhig laufen: [{art,i,grp,x0,x1,y0,y1,ta,l,r}] in A; x = p·t + Versatz (ta = Ankerzeit, l und r = Versatz links und rechts; Balken und Bögen haben keinen Anker).
    o: {G, p (A je Sekunde), cyA, hA (Mitte und Höhe der Bildfläche in A), perk, knoepfe (Zahl der Knöpfe), namen (Funktion Note -> Name oder null), silben (Liste der Silben, sonst die Zählzeiten der Runde)} */
@@ -1318,8 +1329,8 @@ function bahnPruefung(R,o){
 /* Breite der Bahn in A je Sekunde: das Größte aus dem Mindestabstand der Drücke (Kreisdurchmesser plus Rand), dem Mindestabstand aller Köpfe (LESEN_MIN) und dem, was die Zeichenkästen verlangen
    (wiederholt, bis nichts mehr überschneidet). Rückgabe {p, grund ('druck'|'lesen'|'kaesten'), druck, lesen, kaesten, rest (Überschneidungen, die Breite allein nicht löst)} */
 function bahnBreite(R,o){
-  const kleinePause=Math.min(Infinity,...(R.pausen||[]).filter(q=>q.d>0&&!q.ganz).map(q=>q.d));   // auch eine Pause braucht ihren Platz (sie steht in der Mitte ihrer Zeit)
-  const druck=druckAbstandA(o.knoepfe||1,o.platz)/Math.min(R.dtMin,kleinePause),lesen=LESEN_MIN/Math.max(1e-9,R.dtAlle||R.dtMin);
+  const druck=druckAbstandA(o.knoepfe||1,o.platz)/R.dtMin,   // nur die kleinste Zeit zwischen zwei Drücken: eine Pause braucht den Platz ihres Zeichens und überlagert nichts (Kästen), bestimmt aber die Breite nicht
+    lesen=LESEN_MIN/Math.max(1e-9,R.dtAlle||R.dtMin);
   let p=Math.max(druck,lesen),rest=[];const p0=p;
   for(let it=0;it<60;it++){
     const ue=kaestenUeberschneidungen(bahnKaesten(R,Object.assign({},o,{p})));
@@ -1331,27 +1342,33 @@ function bahnBreite(R,o){
 /* Lage der Bahn im Bild w×h Pixel: A (Zeilenabstand in Pixeln, höchstens A_GROSS, bei langen Takten kleiner, damit mindestens SICHT_TAKTE Takt voraus zu sehen ist, nicht unter A_KLEIN),
    Spiellinie xk, Pixel je Sekunde pps. o: {w,h,G,perk,knoepfe,namen,tamburin,silben} */
 function bahnLage(R,o){
-  const A0=Math.max(10,Math.min(o.h*.09,A_GROSS)),telefon=o.h<TELEFON_HOEHE,Amin=Math.min(telefon?A_KLEIN:A_KLEIN_TABLET,A0),   // Tablet und Rechner: Kreis und Köpfe bleiben groß (nicht unter 14 A); das Telefon darf kleiner werden (bis 9), damit auch dort ein Takt voraus zu sehen ist
-  perk=!!o.perk,kr=perk?0:R.kreuze||0,cy=o.h*(o.namen?.68:.58),c=2.7+kr+1.7+4.2;
+  const A0=Math.max(10,Math.min(o.h*.09,A_GROSS)),telefon=o.h<TELEFON_HOEHE,perk=!!o.perk,kr=perk?0:R.kreuze||0,cy=o.h*(o.namen?.68:.58),c=2.7+kr+1.7+4.2;
+  const boden=Math.min(telefon?A_KLEIN:A_KLEIN_TABLET,A0),hart=Math.min(A_KLEIN,A0);   // boden: so klein wird A für den Vorausblick höchstens (Tablet und Rechner: die Noten bleiben groß); hart: so klein nur, wenn sonst Zeichen überlappen oder keine zwei Zählzeiten voraus zu sehen sind
   const vor=Math.max(R.vor||0,1e-6),loes=A=>bahnBreite(R,Object.assign({},o,{cyA:cy/A,hA:o.h/A}));
+  const sichtA=(p,takte)=>(o.w-8)/(c+p*vor*takte);
+  /* Geschwindigkeit: Die Bahn läuft höchstens GESCHW_FAKTOR mal so schnell wie vor dem Auftrag (Breite der Köpfe nach dem Abstand der Drücke und der Köpfe, bei diesem A0); dafür darf A bis zum Boden sinken */
+  const frueher=A=>{const kb=1.6*A,xk0=8+A*(2.7+kr+1.7+4.2);return Math.max(1.8*kb/R.dtMin,Math.min(1.5*kb/(R.dtAlle||R.dtMin),14*kb),(o.w-xk0)/6.2)};
   let A=o.A||A0,br=loes(A);
   if(!o.A)for(let it=0;it<30;it++){
-    const sichtA=(o.w-8)/(c+br.p*vor*SICHT_TAKTE);
-    let neu=Math.min(A,sichtA);if(br.rest.length)neu=Math.min(neu,A*.94);   // was die Breite allein nicht löst (Bogen, Triolenziffer, Zeile), löst ein kleineres Bild
-    neu=Math.max(neu,Amin);
+    /* Rangfolge: (1) keine Überschneidung, (2) mindestens ZAEHLZEITEN_VORAUS Zählzeiten voraus, (3) ein Takt voraus, soweit der Maßstab dafür nicht unter den Boden sinken muss */
+    let neu=Math.min(A,Math.max(boden,sichtA(br.p,SICHT_TAKTE)));
+    neu=Math.min(neu,sichtA(br.p,ZAEHLZEITEN_VORAUS/Math.max(1,R.zaehler||1)));
+    if(!telefon&&br.p*A>GESCHW_FAKTOR*frueher(A0))neu=Math.min(neu,Math.max(boden,GESCHW_FAKTOR*frueher(A0)/br.p));   // nicht viel schneller als früher, soweit die Noten dafür nicht unter den Boden sinken
+    if(br.rest.length)neu=Math.min(neu,A*.94);   // was die Breite allein nicht löst (Bogen, Triolenziffer, Zeile), löst ein kleineres Bild
+    neu=Math.max(neu,hart);
     if(neu>=A-.01)break;
     A=neu;br=loes(A)}
   const links=8+A*(2.7+kr+1.7),xk=links+A*4.2;
   let ppsA=br.p;if(ppsA*A<(o.w-xk)/SICHT_MAX)ppsA=(o.w-xk)/SICHT_MAX/A;
   const pps=ppsA*A;
   if(o.meta)bahnKaesten(R,Object.assign({},o,{p:ppsA,cyA:cy/A,hA:o.h/A}));   // füllt o.meta (Höhe der Zeile, Bögen) für die Breite, die gilt
-  return{A,cy,perk,xk,links,clip:links-A*.3,pps,ppsA,kopfB:A*1.6,grund:br.grund,breite:br,taktBreite:pps*vor,takteVoraus:(o.w-xk)/(pps*vor),sichtS:(o.w-xk)/pps}}
+  return{A,cy,perk,xk,links,clip:links-A*.3,pps,ppsA,kopfB:A*1.6,grund:br.grund,breite:br,taktBreite:pps*vor,takteVoraus:(o.w-xk)/(pps*vor),zaehlzeitenVoraus:(o.w-xk)/(pps*vor)*(R.zaehler||1),sichtS:(o.w-xk)/pps}}
 /* Der Kopf berührt den Kreis, solange seine Mitte höchstens kreisRadius plus halbe Kopfbreite von der Spiellinie entfernt ist: so lange (Sekunden, einseitig) ist die Note „im Kreis“ */
 const kreisZeit=(ppsA,knoepfe)=>(kreisRadiusA(knoepfe)+KOPF_SK*1.18/2)/ppsA;
 const kreisMitteZeit=(ppsA,knoepfe)=>kreisRadiusA(knoepfe)/ppsA;
 
 const PIP_LAUF='Unter einem Bogen drückst du nur die erste Note, den Rest spielt das Instrument von selbst.';
-const api={KREIS_RAND,KASTEN_LUFT,LESEN_MIN,DRUCK_MIN,SICHT_MAX,SICHT_TAKTE,A_KLEIN,A_KLEIN_TABLET,TELEFON_HOEHE,A_GROSS,KOPF_SK,GANZ_SK,VZ_SK,HALS_D,EBENE,TAKT_VOR,KOPF_RX,HILFS_UEBER,KOPF_NAMEN,vzName,PAUSE_ZEICHEN,pauseZeichen,kreisRadiusA,druckAbstandA,halsLageA,balkenLageA,bogenKasten,taktAbstaende,zeileY,zeileSchrift,katalogZaehlen,ZAEHLEN_NAME,zaehlSatz,ZAHL_MIN,SILBE_MIN,pauseOrt,laufBogenY,trioleGrundlinie,paarBedarf,bahnKaesten,kaestenUeberschneidungen,bahnPruefung,bahnBreite,bahnLage,kreisZeit,kreisMitteZeit,TRIOLE_ZAEHLEN,TEILE_SILBEN,TRIOLE_WAHL,kuerzesterWert,zaehlTeile,zaehlSilben,silbenListe,silbenAnNoten,VORZAEHL_DB,EIGEN_GAIN,EINS_DB,KURBEL_LEIT_DB,BEGLEITUNG,BEGLEIT_FOLGE,BEGLEIT_NAME,ABSTAND_MIN,ABSTAND_MAX,abstandWert,begleitAbstand,KLICK_DB,KLICK_VARIANTEN,KLICK_FOLGE,KLICK_STANDARD,klickVariante,klickForm,klickHuelle,klickPegel,klickKurve,klickSpielen,metronomAn,METRONOM_NAME,METRONOM_FRAGE,METRONOM_NEIN,METRONOM_JA,PEGEL,eigenPegel,begleitGain,klickGain,begleitTonGain,begleitungsStufe,kopfZeiten,notenAnfang,druckZahl,schnellerErlaubt,balkenGruppen,notenwertGueltig,pausenStuecke,zaehlPlan,spielPlan,taktZeit,zeitAnStelle,deckt,melodieFuer,LAUF_GRENZE,ausschnittNoten,FASSUNGEN,FASSUNG_FOLGE,hatProfi,fassungWahl,fassungMerken,katalogFassung,notenZahl,PIP_LAUF,melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
+const api={KREIS_RAND,KASTEN_LUFT,LESEN_MIN,DRUCK_MIN,SICHT_MAX,SICHT_TAKTE,A_KLEIN,A_KLEIN_TABLET,ZAEHLZEITEN_VORAUS,GESCHW_FAKTOR,TELEFON_HOEHE,A_GROSS,KOPF_SK,GANZ_SK,VZ_SK,HALS_D,EBENE,TAKT_VOR,KOPF_RX,HILFS_UEBER,KOPF_NAMEN,vzName,PAUSE_ZEICHEN,pauseZeichen,kreisRadiusA,druckAbstandA,halsLageA,balkenLageA,bogenKasten,taktAbstaende,zeileY,zeileSchrift,katalogZaehlen,ZAEHLEN_NAME,zaehlSatz,ZAHL_MIN,SILBE_MIN,pauseOrt,laufBogenY,trioleGrundlinie,paarBedarf,bahnKaesten,kaestenUeberschneidungen,bahnPruefung,bahnBreite,bahnLage,kreisZeit,kreisMitteZeit,TRIOLE_ZAEHLEN,TEILE_SILBEN,TRIOLE_WAHL,kuerzesterWert,zaehlTeile,zaehlTeileAusStellen,zaehlSilben,silbenListe,silbenAnNoten,VORZAEHL_DB,EIGEN_GAIN,EINS_DB,KURBEL_LEIT_DB,BEGLEITUNG,BEGLEIT_FOLGE,BEGLEIT_NAME,ABSTAND_MIN,ABSTAND_MAX,abstandWert,begleitAbstand,KLICK_DB,KLICK_VARIANTEN,KLICK_FOLGE,KLICK_STANDARD,klickVariante,klickForm,klickHuelle,klickPegel,klickKurve,klickSpielen,metronomAn,METRONOM_NAME,METRONOM_FRAGE,METRONOM_NEIN,METRONOM_JA,PEGEL,eigenPegel,begleitGain,klickGain,begleitTonGain,begleitungsStufe,kopfZeiten,notenAnfang,druckZahl,schnellerErlaubt,balkenGruppen,notenwertGueltig,pausenStuecke,zaehlPlan,spielPlan,taktZeit,zeitAnStelle,deckt,melodieFuer,LAUF_GRENZE,ausschnittNoten,FASSUNGEN,FASSUNG_FOLGE,hatProfi,fassungWahl,fassungMerken,katalogFassung,notenZahl,PIP_LAUF,melodisch,hatTonhoehen,STUFEN,stufeWahl,naechsteStufe,stufeAnzeige,stufeFrage,tonhoehenWort,tonName,tonKnoepfe,ausschnittFuenf,FALSCH_ANTEIL,TON_FARBEN,TON_TASTEN,grundInstrument,ansageEinreihen,ansageJetzt,ANSAGE_MIN,runden,KREUZ_REIHE,KREUZ_STUFE,einsaetzeJeSekunde,empfohlenesTempo,startTempo,ZIEL_EINSAETZE,begrenzen,versatzAusTippern,versatzNachfuehren,mitzaehlFenster,tonMidi,grundTakt,eAusKatalog,gesamtRunde,durchgangAnhaengen,wertungDurchgang,SELBST_RATEN,stufeSchneller,tempoName,schnellerWerden,entscheidungsZeit,leerlauf,kontextSpiel,spielKontext,VERSATZ_MAX,zeitgeberArt,latenzStart,tonStufe,vorzeichenFuer,notenForm,pausenZerlegen,taktAchtel,STANDARD,TEMPI,INSTRUMENTE,STUECKE,TEMPO_FOLGE,SPEICHER,ersterTakt,rundenNoten,strecken,einsatzPunkte,haltenPunkte,HALTEN_ANTEIL,laengenBalken,balkenSpanne,BALKEN_ANFANG,balkenDeckkraft,balkenRest,knopfLage,abgangArt,BALKEN_MIN,BALKEN_LUECKE,BALKEN_FARBEN,wertungNote,komboSchritt,durchschnitt,geschafft,wortFuer,ergebnisSatz,
   bestKey,bestAktualisieren,herausforderung,tonWaehlen,zuordnen,neueRunde,rundeAuswerten,versatzAusAbweichungen,EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruckZeit,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,KURZ_MAX,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenSchluessel,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,alleVergessen,AKKUSATIV,schlagwerk,einstimmWort,tonSprech,PIP,KURBEL_POS,KURBEL_WORT,KURBEL_RICHTUNG,KURBEL_STUFEN,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelNaechsteEins,kurbelEinsFuer,kurbelDruckArt,KURBEL_STEHEN,kurbelGrenzen,kurbelGewicht,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festFenster,festSauber,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else wurzel.Takt=api;
 })(typeof window!=='undefined'?window:globalThis);

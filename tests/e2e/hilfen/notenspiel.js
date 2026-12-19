@@ -157,7 +157,7 @@ async function messeBahn(page) {
     let klein = Infinity; for (let i = 1; i < druck.length; i++) klein = Math.min(klein, (druck[i].t - druck[i - 1].t) * L.pps);
     const o = { w: L.w, h: L.h, G: NOTENSCHRIFT.glyphen, perk: false, knoepfe: 1, namen: null, silben: L.zaehlen ? R.vorSilben.concat(R.silben) : null, p: L.ppsA, cyA: L.cyA, hA: L.hA };
     const P = Takt.bahnPruefung(R, o);
-    return { A: L.A, pps: L.pps, taktBreite: L.pps * R.vor, takteVoraus: L.bahn.takteVoraus, kreis: rr, druck: druck.length, kleinsterAbstand: klein, amMeisten, beruehrt, beruehrtMs: Math.round(2 * (rr + hw) / L.pps * 1000), ueberschneidungen: P.ueberschneidungen.map((u) => u.a.art + '+' + u.b.art) };
+    return { A: L.A, pps: L.pps, taktBreite: L.pps * R.vor, takteVoraus: L.bahn.takteVoraus, zaehlzeitenVoraus: L.bahn.zaehlzeitenVoraus, kreis: rr, druck: druck.length, kleinsterAbstand: klein, amMeisten, beruehrt, beruehrtMs: Math.round(2 * (rr + hw) / L.pps * 1000), ueberschneidungen: P.ueberschneidungen.map((u) => u.a.art + '+' + u.b.art) };
   });
 }
 module.exports.messeBahn = messeBahn;
