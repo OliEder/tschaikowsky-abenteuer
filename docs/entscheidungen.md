@@ -163,3 +163,5 @@ Eigene Stimmen im Konto bei ElevenLabs (zu finden unter „Stimmen“, „Meine 
 
 Lizenz je Stimme (Hinweis des Auftraggebers: sie ist nicht für jede Stimme gleich): Für jede Stimme, die ins Spiel kommt, wird festgehalten, ob sie selbst entworfen ist oder aus der Bibliothek stammt, und was für sie gilt. Stimmen aus der Bibliothek (wie „Spuds Oxley“) werden nur nach Prüfung ihrer eigenen Bedingungen verwendet.
 
+Tarif „Starter“ laut Tarifseite (Bildschirmfoto des Auftraggebers vom 20.12.2026): gewerbliche Nutzung erlaubt; Modell Eleven v4 enthalten; rund 30 Minuten Sprache im Monat enthalten, jede weitere Minute 0,20 Dollar; 10 Plätze für eigene Stimmen; Tonqualität 128 kbit/s bei 44,1 kHz (MP3), kein WAV; 3 Anfragen gleichzeitig. Folgen: Die Aufnahmen kommen als MP3 mit 128 kbit/s (reicht für Sprache im Spiel); die Koordination bleibt innerhalb des enthaltenen Kontingents und fragt, bevor Mehrkosten entstehen.
+
