@@ -2,6 +2,14 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.29.2',datum:'19.12.2026',
+  neu:['Im Notenspiel steht über den Noten, wie man zählt: bei schnellen Noten „1 te und te“, bei Triolen „1 tri o“.'],
+  besser:['Im Notenspiel haben schnelle Noten jetzt genug Platz: Jede Note steht einzeln, und Pausen liegen nicht mehr auf anderen Zeichen.',
+   'Das Notenspiel nutzt auf Tablet und Rechner mehr von der Breite des Bildschirms.'],
+  bekannt:['Stücke mit vielen schnellen Noten laufen in der Profi-Fassung zügig über den Bildschirm. Wie sich das spielt, hat noch niemand außer uns ausprobiert.',
+   'An Triangel, Tamburin, Trommel und Becken spielst du den Marsch noch in Zweierschlägen (eins, zwei, eins, zwei).',
+   'Beim Zusammensetzen der Notenblätter sind manche Streifen sehr lang. Ein neues Puzzle ersetzt sie bald.',
+   'In der einfachen Fassung spielt die Begleitung noch das Original.']},
  {version:'0.29.1',datum:'19.12.2026',
   neu:[],
   besser:['Die Begleitung im Notenspiel ist etwas lauter als zuvor, bleibt aber im Hintergrund.',
