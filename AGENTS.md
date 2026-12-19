@@ -77,6 +77,7 @@ Die Dateien der Stränge `kern`, `ansicht`, `offline` folgen den Plänen in `doc
 | Stand je Strang | `docs/arbeit/<strang>.md` | nach jeder Aufgabe, im selben Commit |
 | Entwurf, Pläne | `docs/superpowers/` | nur auf Anweisung des Auftraggebers |
 | Herkunft von Bildern und Aufnahmen | `docs/medien.md` | bei jedem neuen Medium |
+| Verworfene Erzeugungen, die schräg oder komisch sind (für Abspann oder eine versteckte Galerie) | `docs/medien-quellen/verworfen/<figur oder thema>--<name>.<endung>`, dazu je Datei eine Zeile in `docs/medien-quellen/verworfen/README.md` (was daran schräg ist, Dienst, Datum) | bei jeder Erzeugung: Wer ein Bild, eine Bildfolge oder ein Video verwirft, das zum Lachen ist, lädt es gleich dorthin, statt es zu löschen; ausgewählt wird später. Nicht ins Paket, nicht ins Inventar |
 | Verbrauch an Credits und Tokens | `docs/kosten.md` | nach jeder Sitzung mit Erzeugungen oder Agenten, durch die Integration |
 | Block „Stand“, Drehbuch | `README.md`, `STATUS.md`, `docs/drehbuch.*` | `npm run doku` nach jeder Änderung, geprüft von `npm test` |
 | Inventar (was es an Bildern, Aufnahmen, Mechaniken schon gibt) | `docs/inventar/*.md`; Sätze in `docs/inventar/beschreibungen.json` (von Hand, pflegt `medien`) | `npm run doku` nach jedem neuen oder geänderten Medium, nach neuen Räumen oder Rätselarten; geprüft von `npm test` |
