@@ -138,3 +138,13 @@ Zwei unabhängige Durchsichten aller Texte (Regeln, Widersprüche, Sachangaben: 
 - **Die Geschmacksfragen** geht er mit der Koordination einzeln durch, als Fragen mit Antworten zur Wahl; den meisten Vorschlägen stimmt er zu.
 - Fragen zur Geschichte (Zeitbruch „viele Aufführungen“, Sätze für Mädchen und Junge, Schiffsjunge und Kiste, Celesta in Akt 4, Zeitangaben der Proben, ob das Spielkind am Ende mittanzt) werden ebenso einzeln geklärt und bis dahin nicht geändert.
 
+## 19.12.2026 (nachts): Teedame aus England, Text freigegeben
+
+Der Auftraggeber hat die Belege gelesen (Earl Grey, Tee in England, Karawanentee, britische Gemeinde) und entschieden: „Die Erkenntnisse bitte so umsetzen.“ Damit gilt der Text, wie der Kern-Strang ihn nach den Belegen geschrieben hat (Commit be20661 auf `strang/kern`):
+
+- Die Teedame kommt aus England und führt in ihrer Teestube den russischen Karawanentee („aus China, auf einem langen Weg über Land, mit Kamelkarawanen“); nach England kommt der Tee mit Schiffen übers Meer. Der Wissensfund vergleicht beide Wege.
+- Bei Heimweh holt sie „die Dose mit dem Tee von zu Hause“ hervor: schwarz und kräftig, mit einem Schuss Milch. Nie „heimischer Tee“ (in England wächst kein Tee).
+- „Earl Grey“ wird nicht genannt: Die Mischung gab es 1884 in London, der heutige Name ist aber erst 1929 belegt, und die Geschichte um den Grafen ist Legende.
+- Der Verweissatz aufs Notizbuch ist gestrichen; das Kind kann die Tasse Tee annehmen.
+- Offen: ihr Name (Vorschläge Mrs. Whitmore, Mrs. Ashworth); bis dahin bleibt sie „die Teedame“.
+
