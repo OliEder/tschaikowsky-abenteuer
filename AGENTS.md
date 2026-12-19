@@ -53,7 +53,7 @@ npm run test:e2e:kurz    # alle Dateien außer den langen Durchspielen (423 Test
 npm run test:e2e:durchspiel  # nur durchspiel-akt1 bis -akt4 (12 Tests, rund 5 Minuten); läuft allein, weil nebenher belastete Rechner die Zeitgrenze (bis 600 s) reißen
 npx playwright test tests/e2e/raetsel/   # nur ein Bereich (eine Datei oder ein Ordner); am Ende steht die Zahl der Tests je Datei
 ```
-Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004, werkstatt 8005). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an; danach bleibt er auf diesem Port an (Merkzeichen `nuss-sw` im `localStorage`), bis die Website-Daten gelöscht werden.
+Browser-Läufe sind stumm: `playwright.config.js` startet Chromium mit `--mute-audio`; eigene Playwright-Skripte außerhalb von `npm run test:e2e*` setzen dieselbe Option (WebKit kennt sie nicht: dort den Ausgang per `addInitScript` über eine Verstärkung von 0 leiten). Niemals `pkill` oder `killall` (andere Sitzungen lassen Tests laufen). Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004, werkstatt 8005). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an; danach bleibt er auf diesem Port an (Merkzeichen `nuss-sw` im `localStorage`), bis die Website-Daten gelöscht werden.
 
 ## Dateien
 | Strang | Dateien |
