@@ -386,3 +386,29 @@ test('klickSpielen: eine Sinusschwingung im Takt der Uhr mit der Hüllkurve im V
   assert.equal(r.wann,12);assert.equal(r.gain,.2);assert.deepEqual(log.find(x=>x[0]==='f'&&x[1]==='set'),['f','set',340,12]);assert.deepEqual(log.find(x=>x[0]==='f'&&x[1]==='ramp'),['f','ramp',170,12+.03]);
   const kv=log.find(x=>x[1]==='kurve');assert.equal(kv[2],64);assert.equal(kv[3],12);assert.equal(kv[4],.03);assert.ok(log.some(x=>x[0]==='o'&&x[1]==='start'&&x[2]===12));assert.ok(log.some(x=>x[0]==='g'&&x[2]==='ziel'));
   log.length=0;r=T.klickSpielen(c,'ziel',false,.1,9,'weich');assert.equal(r.wann,10,'vergangen: jetzt');assert.ok(!log.some(x=>x[1]==='ramp'),'weich: gleichbleibende Tonhöhe');assert.deepEqual(log.find(x=>x[0]==='f'&&x[1]==='set'),['f','set',330,10])});
+
+test('Tippen im Takt (Metronom) zählt nach der Taktart wie das Einzählen: Schläge je Takt = Zähler der Taktart, die Eins betont, gleichmäßig geteilt; alle Stücke, beide Fassungen, Melodie- und Schlaginstrumente',()=>{
+  let n=0;
+  for(const[id,m]of Object.entries(KNEU.melodien)){
+    if(!m.takte||!m.klang)continue;
+    for(const fas of['einfach','profi']){
+      if(fas==='profi'&&!T.hatProfi(m))continue;
+      const kat=T.katalogFassung(m,fas),d=A.nsDatei(m,Z,undefined,kat.takte);if(!d)continue;
+      const e=Z[d];
+      for(const ins of['floete','triangel','tamburin','kleinetrommel']){
+        const R=T.rundenNoten(e,{instrument:ins,takte:99,rate:1,katalog:kat,kreuze:0}),zahl=T.zaehlPlan(e.takt||kat.takt).schlaege,tag=`${id} ${fas} ${ins}`;
+        assert.equal(R.zaehler,zahl,tag);assert.ok(R.ticks.length>0&&R.ticks.length%zahl===0,tag+': '+R.ticks.length+' Schläge');
+        assert.equal(R.ticks.length,zahl*(R.takt1-R.takt0+1),tag+': Zähler der Taktart je Takt');
+        for(let b=0;b<R.ticks.length/zahl;b++){
+          const bar=R.ticks.slice(b*zahl,(b+1)*zahl);
+          assert.deepEqual(bar.map(k=>k.zahl),[...Array(zahl).keys()].map(k=>k+1),tag);assert.deepEqual(bar.map(k=>k.stark),bar.map((k,i)=>i===0),tag+': die Eins betont');
+          const ab=bar.slice(1).map((k,i)=>k.t-bar[i].t);for(const a of ab)assert.ok(Math.abs(a-ab[0])<2e-3,tag+': gleichmäßig geteilt');
+          if(b>0)assert.ok(R.ticks[b*zahl].t>R.ticks[b*zahl-1].t,tag)}
+        assert.ok(R.ticks.every((k,i,l)=>!i||l[i-1].t<k.t),tag+': aufsteigend');
+        /* dieselben Schläge wie beim Einzählen: derselbe Abstand der Schläge im Takt */
+        const dv=R.vorTicks[1].t-R.vorTicks[0].t;assert.ok(Math.abs((R.ticks[1].t-R.ticks[0].t)-dv)<.02,tag+': Abstand wie beim Einzählen '+dv)}
+      n++}}
+  assert.ok(n>=10,'geprüft: '+n+' Fassungen');
+  /* Marsch 4/4: vier je Takt; die Aufnahme zählt 1 2 1 2, das Tippen nicht */
+  const m=KNEU.melodien.marsch,kat=T.katalogFassung(m,'einfach'),d=A.nsDatei(m,Z,undefined,kat.takte),R=T.rundenNoten(Z[d],{instrument:'floete',takte:99,rate:1,katalog:kat,kreuze:2});
+  assert.deepEqual(R.ticks.slice(0,8).map(k=>k.stark),[true,false,false,false,true,false,false,false]);assert.equal(R.zaehler,4)});

@@ -715,11 +715,12 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
       await page.evaluate(() => { window.__takt.klicks.length = 0; });
       await klickLos(page); await warteAufLauf(page);
       await page.waitForTimeout(2800);
-      const m = await page.evaluate(() => { const g = window.__takt.jetzt(), R = window.__takt.runde.R; return { k: window.__takt.klicks.filter(x => x.art === 'metronom').map(x => x.stark), soll: R.ticks.filter(t => t.t <= g + .2).map(t => t.stark) }; });
+      const m = await page.evaluate(() => { const g = window.__takt.jetzt(), R = window.__takt.runde.R; return { zaehler: R.zaehler, k: window.__takt.klicks.filter(x => x.art === 'metronom').map(x => x.stark), soll: R.ticks.filter(t => t.t <= g + .2).map(t => t.stark) }; });
       expect(m.k.length, ins + ': mindestens vier Zählzeiten').toBeGreaterThanOrEqual(4);
       expect(Math.abs(m.k.length - m.soll.length), ins + ': je Zählzeit eines').toBeLessThanOrEqual(1);
-      expect(m.k[0]).toBe(true);   // die Eins zuerst
-      expect(m.k.slice(0, 4), ins + ': betont wie die Zählzeiten der Aufnahme').toEqual(m.soll.slice(0, 4));
+      expect(m.zaehler, ins + ': der Marsch hat vier Schläge je Takt (nach der Taktart, wie das Einzählen)').toBe(4);
+      expect(m.k.slice(0, 4), ins + ': vier Klicks im ersten Takt, der erste betont').toEqual([true, false, false, false]);
+      expect(m.k.slice(0, 4)).toEqual(m.soll.slice(0, 4));
       await fenster(page).locator('.ns-stopp').click();
       await einst(page).click(); await waehle(page, 'metro'); await waehle(page, 'fertig');   // wieder aus für den nächsten Durchgang
       await fenster(page).locator('[data-a="zu"]').first().click(); await expect(fenster(page)).toHaveCount(0);

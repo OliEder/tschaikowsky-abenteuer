@@ -212,7 +212,7 @@ const LAUF_GRENZE=.18;
    noten: {i,t,d,kurz,knopf,takt,zz,ton?,midi?,tmidi?,achtel?,stufe?,vz?,pos?,nur?,von?}; d ist der Notenwert in Sekunden (bei Schlag 0), kurz: Achtel und kürzer, Staccato sowie Schläge.
    nur: 'bindung' (zweiter Kopf eines gebundenen Tons, von = Kopf des Tons, vorKopf = der Kopf davor) oder 'lauf' (spielt sich selbst, von = erster Ton des Laufs): beides verlangt keinen Druck und zählt nicht.
    Der erste Ton eines Laufs trägt lauf:{bis (letzter Kopf), n}. pausen: {t,achtel,d (Sekunden),pos?,ganz?}.
-   vorTicks: zwei Takte Vorlauf (t negativ) {t,zahl,stark,los}, nach der Taktart gezählt (zaehlPlan); ticks: die Zählzeiten der Runde {t,zahl,stark}; taktlinien: Zeiten der Taktstriche (auch im Vorlauf). */
+   vorTicks: zwei Takte Vorlauf (t negativ) {t,zahl,stark,los}, nach der Taktart gezählt (zaehlPlan); ticks: die Schläge der Runde {t,zahl,stark}, ebenso nach der Taktart gezählt (dieselben Schläge wie beim Einzählen); taktlinien: Zeiten der Taktstriche (auch im Vorlauf). */
 function rundenNoten(e,o){
   const rate=o.rate>0?o.rate:1,inst=o.instrument||'floete',anz=Math.max(1,o.takte|0||STANDARD.takte);
   const kat=o.katalog;
@@ -278,7 +278,12 @@ function rundenNoten(e,o){
       if(grundInstrument(inst)==='triangel'){if(art)noten.push({t:zeit(z[2]),d:0,kurz:true,knopf:0,takt:z[0],zz:z[1],ton:art==='stark'?'offen':'gedaempft',stark:art==='stark'})}
       else noten.push({t:zeit(z[2]),d:0,kurz:true,knopf:art?1:0,takt:z[0],zz:z[1],ton:art?'schlag':'schuettler',stark:!!art})}
     noten.sort((a,b)=>a.t-b.t)}
-  const ticks=(e.zaehlzeiten||[]).filter(z=>innen(z[0])).map(z=>({t:zeit(z[2]),stark:!!betont[String(z[1])],zahl:z[1]}));
+  /* ticks (das Tippen im Takt während der Runde): wie das Einzählen nach der Taktart gezählt (zaehlPlan: Marsch 4/4 vier Schläge je Takt, 2/4 zwei, 3/4 und 3/8 drei), die Eins betont,
+     die Schläge gleichmäßig über den Takt geteilt (Taktzeiten der Aufnahme); nicht aus der Liste der betonten Zählzeiten der Aufnahme (e.zaehlzeiten), die nur die Spielaufgabe des Schlagwerks ist */
+  const ticks=[];
+  for(let b=takt0;b<=takt1;b++){
+    const b0=taktBeginn(e,b),b1=b===takt1?bis:(taktBeginn(e,b+1)??bis);if(b0==null||b1==null||!(b1>b0))continue;
+    for(let k=0;k<zaehler;k++)ticks.push({t:zeit(b0+k*(b1-b0)/zaehler),stark:k===0,zahl:k+1})}
   const vor=runden(barMedia/rate);
   const vorTicks=[];
   for(const bar of[-2,-1])for(let k=0;k<zaehler;k++)vorTicks.push({t:runden(bar*vor+k*vor/zaehler),zahl:k+1,stark:k===0,los:bar===-1&&k===zaehler-1});
