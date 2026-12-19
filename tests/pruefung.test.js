@@ -673,8 +673,8 @@ const HOERFAELLE=[
  ['takt kaputt',(R,E)=>{E.katalog.melodien.marsch.takt='vier'},'Katalog: Melodie marsch: takt muss wie 4/4 aussehen'],
  ['zu wenige Noten',(R,E)=>{E.katalog.melodien.marsch.noten=[['c5',2]]},'Katalog: Melodie marsch: noten brauchen mindestens 4 Töne'],
  ['Ton ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['h5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton h5'],
- ['Ton zu hoch (nur bis c6)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['d6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton d6'],
- ['Ton zu tief (ab c4)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['b3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton b3'],
+ ['Ton zu hoch (nur bis e6)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['f6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton f6'],
+ ['Ton zu tief (ab a3)',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['g3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton g3'],
  ['Dauer ungültig',(R,E)=>{E.katalog.melodien.marsch.noten[1]=['e5',5]},'Katalog: Melodie marsch: Note 2 hat eine ungültige Dauer 5'],
  ['Noten füllen keine ganzen Takte',(R,E)=>{E.katalog.melodien.marsch.noten[0]=['c5',1]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (7 Achtel, Takt 4/4)'],
  ['aehnlich unbekannt',(R,E)=>{E.katalog.melodien.marsch.aehnlich=['x']},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie x'],
@@ -724,7 +724,7 @@ const RANDFAELLE=[
  ['Lücke in noten (kein Eintrag)',(R,E)=>{delete marschIn(E).noten[2]},'Katalog: Melodie marsch: Note 3 muss [Ton, Dauer] sein'],
  ['Ton als Zahl',(R,E)=>{marschIn(E).noten[1]=[5,2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton 5'],
  ['Ton mit Großbuchstaben',(R,E)=>{marschIn(E).noten[1]=['E5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton E5'],
- ['Ton mit Kreuz über c6',(R,E)=>{marschIn(E).noten[1]=['c#6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c#6'],
+ ['Ton mit Kreuz über e6',(R,E)=>{marschIn(E).noten[1]=['e#6',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton e#6'],
  ['Ton in der Oktave 3',(R,E)=>{marschIn(E).noten[1]=['c3',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c3'],
  ['Ton in der Oktave 7',(R,E)=>{marschIn(E).noten[1]=['c7',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton c7'],
  ['Ton mit Text davor',(R,E)=>{marschIn(E).noten[1]=['xe5',2]},'Katalog: Melodie marsch: Note 2 hat einen ungültigen Ton xe5'],
@@ -741,6 +741,18 @@ const RANDFAELLE=[
  ['anderthalb 4/4-Takte',(R,E)=>{marschIn(E).noten=[['c5',4],['d5',4],['e5',2],['f5',2]]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (12 Achtel, Takt 4/4)'],
  ['Walzer füllt keinen ganzen 3/4-Takt',(R,E)=>{E.katalog.melodien.walzer.noten[0]=['g4',2]},'Katalog: Melodie walzer: Noten füllen keine ganzen Takte (7 Achtel, Takt 3/4)'],
  ['Marsch mit zu langer Dauer füllt keine ganzen Takte',(R,E)=>{marschIn(E).noten[0]=['c5',3]},'Katalog: Melodie marsch: Noten füllen keine ganzen Takte (9 Achtel, Takt 4/4)'],
+ ['Pause mit Haltebogen',(R,E)=>{marschIn(E).noten[1]=['r',2,'b']},'Katalog: Melodie marsch: Note 2: eine Pause hat keinen Haltebogen'],
+ ['Zeichen ungültig',(R,E)=>{marschIn(E).noten[1]=['e5',2,'x']},'Katalog: Melodie marsch: Note 2 muss [Ton, Dauer] sein'],
+ ['Sechzehntel in der vereinfachten Fassung',(R,E)=>{marschIn(E).noten=[['c5',2],['e5',1],['g5',0.5],['g5',0.5],['e5',4]]},'Katalog: Melodie marsch: Note 3 hat eine ungültige Dauer 0.5'],
+ ['Note läuft über den Taktstrich',(R,E)=>{marschIn(E).noten=[['c5',6],['e5',4],['g5',2],['a5',4]]},'Katalog: Melodie marsch: Note 2 läuft über den Taktstrich'],
+ ['profi deckt andere Takte',(R,E)=>{marschIn(E).profi={noten:[['c5',4],['e5',4],['g5',4],['e5',4]]}},'Katalog: Melodie marsch: profi hat 16 Achtel, noten haben 8: sie decken nicht dieselben Takte'],
+ ['profi mit ungültiger Dauer',(R,E)=>{marschIn(E).profi={noten:[['c5',2],['e5',2],['g5',3.5],['e5',0.5]]}},'Katalog: Melodie marsch: profi: Note 3 hat eine ungültige Dauer 3.5'],
+ ['profi mit zu wenigen Noten',(R,E)=>{marschIn(E).profi={noten:[['c5',8]]}},'Katalog: Melodie marsch: profi.noten brauchen mindestens 4 Töne'],
+ ['takte nennt zu viele Takte',(R,E)=>{marschIn(E).takte=[1,3]},'Katalog: Melodie marsch: takte nennt 3 Takte, die Noten füllen 1'],
+ ['takte verkehrt herum',(R,E)=>{marschIn(E).takte=[3,1]},'Katalog: Melodie marsch: takte muss [von, bis] mit 1 ≤ von ≤ bis sein'],
+ ['anfang größer als die Zahl der Takte',(R,E)=>{marschIn(E).anfang=2},'Katalog: Melodie marsch: anfang muss die Zahl der Takte für kleine Ansichten sein'],
+ ['ausserUmfang falsch',(R,E)=>{marschIn(E).ausserUmfang=false},'Katalog: Melodie marsch: ausserUmfang muss true sein oder fehlen'],
+ ['tonart keine ganze Zahl',(R,E)=>{marschIn(E).tonart=1.5},'Katalog: Melodie marsch: tonart muss eine ganze Zahl von -7 bis 7 sein'],
  ['aehnlich fehlt',(R,E)=>{delete marschIn(E).aehnlich},'Katalog: Melodie marsch: aehnlich muss eine Liste sein'],
  ['aehnlich als Text',(R,E)=>{marschIn(E).aehnlich='walzer'},'Katalog: Melodie marsch: aehnlich muss eine Liste sein'],
  ['aehnlich nennt eine Zahl',(R,E)=>{marschIn(E).aehnlich=[5]},'Katalog: Melodie marsch: aehnlich nennt unbekannte Melodie 5'],
@@ -880,6 +892,13 @@ for(const[wer,aendere,erwartet]of GENAU)test('prüfen: genau eine Meldung, '+wer
   const R=hoerWelt(),E={katalog:katOk()};aendere(R,E);
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START,E),erwartet)});
 
+test('prüfen: das Original darf Sechzehntel, Triolen, Pausen, Haltebögen und punktierte Werte haben, wenn es dieselben Takte füllt wie die vereinfachte Fassung',()=>{
+  const E={katalog:katOk()},m=marschIn(E);
+  m.noten=[['c5',2],['r',2],['e5',3],['g5',1]];
+  m.profi={noten:[['c5',1],['d5',0.5],['e5',0.5],['r',2],['e5',1.5,'b'],['e5',1.5,'s'],['g5',1/3],['g5',1/3],['g5',1/3]]};
+  m.takte=[1,1];m.anfang=1;m.tonart=1;
+  assert.deepEqual(PRUEFUNG.pruefen(hoerWelt(),KOMBI,START,E),[]);
+});
 test('prüfen: alle erlaubten Dauern und Takte, auch zweistellige Zähler',()=>{
   const E={katalog:katOk()};
   for(const d of[1,2,3,4,6,8]){ // jede Dauer gilt (ob die vier Noten ganze Takte füllen, prüfen die Fälle darunter)

@@ -23,7 +23,7 @@ function notizbuch(tab='melodien'){
   nb.notenblaetter=nbl||[];if(!Array.isArray(nb.instrumente))nb.instrumente=[];
   const REITER=[['gelernt','📖','Gelernt'],['melodien','🎵','Melodien'],['instrumente','🎻','Instrumente'],...(nbl?[['notenblaetter','📜','Notenblätter']]:[]),['fragen','❓','Fragen']],IDS=REITER.map(r=>r[0]);
   const imRaetsel=!!$('.world.raetsel:not(.nachhoeren)'); // solange ein Rätsel offen ist, gibt es bei den Melodien kein Anhören (Notenbild, Fundort und Summen bleiben); am Notenpult schon (nachhoeren)
-  const bild=m=>{try{return notenbild(m.noten,m.takt,m.name)}catch(e){console.error(e);return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
+  const bild=m=>{try{return notenbild(notenAnfang(m.noten,m.takt,melodieAnfang(m)),m.takt,m.name)}catch(e){console.error(e);return ''}}; // ein beschädigter Eintrag darf das Notizbuch nicht lahmlegen
   /* Kopf des Reiters „Gelernt“: versteckte Nussknacker (n von N) und die gefundenen Instrumente als kleine Bilder (der Reiter „Orchester“ kommt später) */
   const sammlung=()=>{
     const n=nb.nussknacker;

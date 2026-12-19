@@ -18,9 +18,9 @@ for(const[name,f]of Object.entries(FAELLE))for(const verdichtet of[true,false])
     assert.equal(c.charAt(KOPF.length),verdichtet?'z':'r','ein Zeichen sagt, welche Form');
     const r=await entpacke(c);assert.equal(r.ok,true);assert.deepEqual(r.daten,d)});
 
-test('Längen des Codes (zur Kenntnis)',async()=>{
+test('Längen des Codes (zur Kenntnis)',async t=>{
   const l={};for(const[n,f]of Object.entries(FAELLE))l[n]=(await packe(f())).length;
-  console.log('Länge des Codes:',JSON.stringify(l));
+  t.diagnostic('Länge des Codes: '+JSON.stringify(l)); // nicht console.log: Ausgaben auf stdout bringen den Testläufer von Node gelegentlich aus dem Tritt („Unable to deserialize cloned data“)
   assert.ok(l.leer<400&&l.akt2<2000&&l.ende<3000)});
 
 test('Leerzeichen, Zeilenumbrüche, Tabulatoren und Anführungszeichen drumherum stören nicht',async()=>{

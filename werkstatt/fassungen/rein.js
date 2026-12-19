@@ -9,16 +9,14 @@
    gerechnet: Der Takt wird gleichmäßig geteilt. Die Abweichung gegen die tatsächlichen Einsätze der Aufnahme (`stimme`, `melodie`) misst abweichung().
    Auf oberster Ebene steht nur der Name Fassungen (im Browser window.Fassungen, in Node module.exports). */
 const Fassungen=(()=>{
+  const Kern=typeof Takt!=='undefined'?Takt:require('../../ansicht/notenspiel/rein.js');   // die Zeiten rechnet der Kern des Notenspiels (eine Quelle)
   const EPS=1e-6;
   const nah=(a,b)=>Math.abs(a-b)<EPS;
   const rd=x=>Math.round(x*1e6)/1e6;
   /* Werte, die das Notenbild des Spiels zeichnet (ansicht/notenbild.js, DAUERN): ohne Triolen die einfachen Werte */
   const EINFACH=[.25,.5,.75,1,1.5,2,3,4,6,8];
-  /* Werte, die das Notenspiel zeichnen kann (ansicht/notenspiel/rein.js, NOTENFORM): Achtel, Viertel, punktierte Viertel, Halbe, punktierte Halbe, Ganze, punktierte Ganze */
-  const KERN_WERTE=[1,2,3,4,6,8,12];
   const PAUSEN=[8,6,4,3,2,1.5,1,.75,.5,.25];
   const gueltigEinfach=d=>EINFACH.some(x=>nah(x,d));
-  const imKern=d=>KERN_WERTE.some(x=>nah(x,d));
 
   /* ---------- Grundlagen ---------- */
   function taktInfo(takt){
@@ -143,64 +141,31 @@ const Fassungen=(()=>{
       const letzte=s===teile.length-1,dehnen=!letzte||nat[s]>=.5*W;
       return{a:t.a,b:t.b,opt:opt(t.a,s===0,letzte,dehnen?{breite:W}:{}),nat:nat[s],W}})}
 
-  /* ---------- Das Notenspiel kann nicht alles ---------- */
-  /* Form für den Kern des Notenspiels (ansicht/notenspiel/): nur Töne, eine Pause zählt zur Note davor (der Kern kennt keine Pausen zwischen Noten), eine Pause am Anfang
-     fällt weg (die Runde beginnt am Taktanfang; die Lage des ersten Tons steht in vorlauf). Der Kern zeichnet nur Werte aus KERN_WERTE.
-     Rückgabe {ok, noten:[[Ton,Wert]], index:[Index in der Fassung], vorlauf (Achtel vor dem ersten Ton), schlecht:[{i,ton,wert}] (Werte, die er nicht zeichnet), grund} */
-  function kernForm(noten){
-    const ev=ereignisse(noten),tone=ev.filter(e=>!e.pause),out=[],schlecht=[],gesamt=summe(noten);
-    tone.forEach((e,k)=>{
-      const ende=k+1<tone.length?tone[k+1].pos:gesamt,wert=rd(ende-e.pos);
-      out.push([e.ton,wert]);if(!imKern(wert))schlecht.push({i:e.i,ton:e.ton,wert})});
-    const werte=[...new Set(schlecht.map(s=>wertName(s.wert)))];
-    return{ok:!schlecht.length&&out.length>0,noten:out,index:tone.map(e=>e.i),vorlauf:tone.length?tone[0].pos:0,schlecht,
-      grund:schlecht.length?`Das Notenspiel zeichnet noch keine ${werte.join(', ')} (${schlecht.length} von ${out.length} Noten); es kennt nur Achtel, Viertel, Halbe, Ganze und deren Punktierte.`:''}}
-  const WERTNAMEN={'0.25':'Zweiunddreißigstel','0.5':'Sechzehntel','0.75':'punktierten Sechzehntel','1.5':'punktierten Achtel','0.333':'Sechzehntel-Triolen','0.667':'Achtel-Triolen','1.333':'Viertel-Triolen'};
-  /* Name eines Werts (in Achteln) für Meldungen; was keinen Namen hat, steht als Zahl */
-  function wertName(w){const k=String(+Number(w).toFixed(3));return WERTNAMEN[k]||(k.replace('.',',')+' Achtel')}
-
   /* ---------- Aufbau der Fassungen eines Stücks ---------- */
-  /* def: Eintrag aus STUECKE (unten); daten: {KATALOG, LANG (NOTEN_LANG), ZEITEN (dateien aus zeiten.json)}. */
+  /* def: Eintrag aus STUECKE (unten); daten: {KATALOG, ZEITEN (dateien aus zeiten.json)}. */
   function orchesterEintrag(def,daten){
     const m=daten.KATALOG.melodien[def.katalog];
     const pfad=m.klang&&m.klang.orchester;if(!pfad)return null;
     const datei=pfad.replace(/^audio\/stuecke\//,'');
     return{datei,e:daten.ZEITEN[datei],pfad}}
-  /* Takte, die der Katalog im Spiel füllt: vom Takt der ersten Katalognote bis zum Takt, in dem die letzte endet (Länge des Katalogs durch skala, dazu die Lage der ersten Note im Takt) */
-  function katalogTakte(def,daten){
-    const m=daten.KATALOG.melodien[def.katalog],o=orchesterEintrag(def,daten),L=daten.LANG[def.katalog];
-    const mel=o.e.melodie,takt0=mel[0].takt,lage=Math.round(mel[0].zz*2),be=taktInfo(L.takt).achtel;
-    const lang=summe(m.noten)/def.skala,bars=Math.max(1,Math.ceil((lage+lang)/be-EPS));
-    return{von:takt0,bis:takt0+bars-1,lage}}
-  const taktZahl=lang=>takteGruppen(lang.noten,lang.takt).takte.length;
-  /* bauen(def,daten,laenge): laenge 'spiel' (die Takte, die der Katalog im Spiel füllt) oder 'lang' (die ganze längere Fassung der Partitur ab Takt `von`) */
+  /* bauen(def,daten,laenge): die zwei Fassungen eines Stücks aus dem Katalog (seit K43): einfach (m.noten) und original (m.profi.noten), dieselben Takte der Partitur (m.takte), echte Taktart.
+     laenge 'lang' (die ganze Fassung) oder 'spiel' (nur der Anfang, so viele Takte wie die kleinen Ansichten zeigen: m.anfang). Rückgabe {def, original, einfach, heute:null} (die Fassung „heute“ gibt es nicht mehr). */
   function bauen(def,daten,laenge){
-    const L=daten.LANG[def.katalog],K=daten.KATALOG.melodien[def.katalog],o=orchesterEintrag(def,daten);
-    const kt=katalogTakte(def,daten);
-    const von=kt.von,bis=laenge==='lang'?L.von+taktZahl(L)-1:kt.bis;
-    const tonart=L.tonart||0,real=taktInfo(L.takt);
-    const original=schneide(L,von,bis);
-    const grund={stueck:def.id,tonart,aufnahme:o?o.datei:null,eintrag:o?o.e:null,real:L.takt,realAchtel:real.achtel};
-    const heute=Object.assign({},grund,{art:'heute',titel:'Wie heute im Spiel',takt:K.takt,noten:K.noten.map(n=>n.slice()),skala:def.skala,start:{takt:kt.von,achtel:kt.lage},takte:[kt.von,kt.bis],tonartAnzeigen:false,hinweise:[]});
-    const orig=Object.assign({},grund,{art:'original',titel:'Original nach Partitur',takt:L.takt,noten:original,skala:1,start:{takt:von,achtel:0},takte:[von,bis],tonartAnzeigen:true,hinweise:hinweiseDerAbschrift(L,von,bis)});
-    let einfach=null;
-    if(def.regel){
-      const ein=vereinfache(original,L.takt,def.regel);
-      einfach=Object.assign({},grund,{art:'einfach',titel:'Vereinfacht, aber stimmig',takt:L.takt,noten:ein,skala:1,start:{takt:von,achtel:0},takte:[von,bis],tonartAnzeigen:true,hinweise:[],gleichWieOriginal:JSON.stringify(ein)===JSON.stringify(original)})}
-    return{def,heute,original:orig,einfach}}
+    const m=daten.KATALOG.melodien[def.katalog],o=orchesterEintrag(def,daten);
+    const real=taktInfo(m.takt),von=m.takte[0],bis=laenge==='lang'?m.takte[1]:Math.min(m.takte[1],von+(m.anfang||4)-1);
+    const schnitt=noten=>Kern.notenAnfang(noten,m.takt,bis-von+1).map(n=>n.slice());
+    const grund={stueck:def.id,tonart:m.tonart||0,aufnahme:o?o.datei:null,eintrag:o?o.e:null,real:m.takt,realAchtel:real.achtel,takt:m.takt,skala:1,start:{takt:von,achtel:0},takte:[von,bis],tonartAnzeigen:true};
+    const original=schnitt(m.profi.noten);
+    const orig=Object.assign({},grund,{art:'original',titel:'Original nach Partitur',noten:original,hinweise:(m.profi.hinweise||[]).slice()});
+    const ein=schnitt(m.noten);
+    const einfach=Object.assign({},grund,{art:'einfach',titel:'Vereinfacht, aber stimmig',noten:ein,hinweise:[],gleichWieOriginal:JSON.stringify(ein)===JSON.stringify(original)});
+    return{def,heute:null,original:orig,einfach}}
 
   /* ---------- Zeiten ---------- */
-  /* Beginn eines Takts in der Aufnahme (Sekunden); über das Ende der Liste hinaus mit der Länge des letzten Takts fortgesetzt */
-  function taktZeit(e,b){
-    const t=e.takte,last=t[t.length-1],prev=t[t.length-2];
-    const hit=t.find(x=>x[0]===b);if(hit)return hit[1];
-    if(b>last[0])return rd(last[1]+(b-last[0])*(last[1]-prev[1]));
-    throw new Error('Takt '+b+' liegt vor der Aufnahme')}
-  /* Zeit in der Aufnahme (Sekunden) für die Stelle p (Achtel der Fassung ab ihrem Anfang; bei skala 2 sind zwei Achtel der Fassung ein echtes Achtel) */
-  function zeitBei(f,p){
-    const e=f.eintrag,be=f.realAchtel,r=f.start.achtel+p/f.skala,k=Math.floor(r/be+EPS),im=r-k*be,b=f.start.takt+k;
-    const t0=taktZeit(e,b),t1=taktZeit(e,b+1);
-    return rd(t0+(im/be)*(t1-t0))}
+  /* Beginn eines Takts in der Aufnahme (Sekunden); über das Ende der Liste hinaus mit der Länge des letzten Takts fortgesetzt (Takt.taktZeit im Kern) */
+  const taktZeit=(e,b)=>Kern.taktZeit(e,b);
+  /* Zeit in der Aufnahme (Sekunden) für die Stelle p (Achtel der Fassung ab ihrem Anfang; bei skala 2 sind zwei Achtel der Fassung ein echtes Achtel); gerechnet vom Kern (Takt.zeitAnStelle) */
+  const zeitBei=(f,p)=>Kern.zeitAnStelle(f.eintrag,f.start.takt,f.realAchtel,f.start.achtel+p/f.skala);
   /* Zeitmarken (nach Fassung): {t[i] je Ereignis (Pausen mit der Zeit, zu der sie beginnen), ende[i], von, bis (Ausschnitt der Aufnahme), dauer} */
   function zeitMarken(f){
     const ev=ereignisse(f.noten),t=ev.map(e=>zeitBei(f,e.pos)),ende=ev.map(e=>zeitBei(f,e.pos+e.wert));
@@ -229,29 +194,10 @@ const Fassungen=(()=>{
       if(hit)aus.push({i:x.i,ton:x.ton,gerechnet:m.t[x.i],aufnahme:hit.t,ms:rd((m.t[x.i]-hit.t)*1000)})});
     return aus}
 
-  /* ---------- Eintrag für den Kern des Notenspiels ---------- */
-  /* Der Kern holt Zeiten aus ZEITEN[st.datei] (audio/stuecke/zeiten.json). Für eine Fassung ohne eigene Zeiten gibt es einen Eintrag nach dem Muster der Aufnahme
-     (takte, zaehlzeiten, betont, tempo) mit der melodie der Fassung: je Ton {i,t,d,midi,takt,zz}. Der Schlüssel hängt „?f=<name>“ an den Pfad der Aufnahme: der Server ignoriert es.
-     Rückgabe {schluessel, eintrag, katalog:{takt,noten}, kern (Ergebnis von kernForm), eigen}; ist kern.ok falsch, kann das Notenspiel die Fassung nicht zeichnen. */
-  function kernEintrag(f,name){
-    if(f.art==='heute')return{schluessel:f.aufnahme,eintrag:f.eintrag,katalog:{takt:f.takt,noten:f.noten},kern:{ok:true,noten:f.noten,vorlauf:0,schlecht:[],grund:''},eigen:false};
-    const k=kernForm(f.noten);if(!k.ok)return{schluessel:null,eintrag:null,katalog:null,kern:k,eigen:true};
-    const ev=ereignisse(f.noten),real=taktInfo(f.real).achtel,e=f.eintrag;
-    const mel=k.index.map((idx,i)=>{
-      const x=ev[idx],r=f.start.achtel+x.pos,kk=Math.floor(r/real+EPS),im=r-kk*real;
-      const t=zeitBei(f,x.pos),d=rd(zeitBei(f,x.pos+k.noten[i][1])-t);
-      return{i,t,d,midi:midiVon(x.ton),takt:f.start.takt+kk,zz:rd(im/2)}});
-    const eintrag=Object.assign({},e,{melodie:mel,stimme:mel,erster_takt:f.takte[0],letzter_takt:Math.min(e.letzter_takt,f.takte[1])});
-    return{schluessel:f.aufnahme+'?f='+name,eintrag,katalog:{takt:f.takt,noten:k.noten},kern:k,eigen:true}}
-
-  /* Für das Schlagwerk (Triangel): Es spielt nur die Zählzeiten der Taktart, die Noten der Fassung zeichnet es nicht. Ein Eintrag mit einem einzigen langen Ton genügt dem Kern,
-     damit Taktart, Länge und Aufnahme stimmen; so lässt sich auch eine Fassung zählen, die das Notenspiel sonst nicht zeichnen kann. */
-  function schlagEintrag(f,name){
-    const ev=ereignisse(f.noten),ton=ev.find(e=>!e.pause),real=taktInfo(f.real).achtel,e=f.eintrag,gesamt=summe(f.noten);
-    const r=f.start.achtel+ton.pos,kk=Math.floor(r/real+EPS),t=zeitBei(f,ton.pos);
-    const mel=[{i:0,t,d:rd(zeitBei(f,gesamt)-t),midi:midiVon(ton.ton),takt:f.start.takt+kk,zz:rd((r-kk*real)/2)}];
-    return{schluessel:f.aufnahme+'?f='+name+'-schlag',eintrag:Object.assign({},e,{melodie:mel,stimme:mel,erster_takt:f.takte[0],letzter_takt:Math.min(e.letzter_takt,f.takte[1])}),
-      katalog:{takt:f.takt,noten:[[ton.ton,rd(gesamt-ton.pos)]]},kern:{ok:true,noten:[[ton.ton,rd(gesamt-ton.pos)]],vorlauf:ton.pos,schlecht:[],grund:''},eigen:true}}
+  /* ---------- Die Fassung für den Kern des Notenspiels ---------- */
+  /* Der Kern (ansicht/notenspiel/) liest die Fassung selbst: Takt, Noten mit Pausen und Haltebögen und die Takte der Partitur (takte); die Zeiten der Töne rechnet er aus den Taktzeiten der
+     Aufnahme (Takt.melodieFuer). „heute“ ist die alte Form des Katalogs (ohne takte, Zeitmarken je Note der Aufnahme). Rückgabe {takt,noten,takte?}. */
+  function kernKatalog(f){return f.art==='heute'?{takt:f.takt,noten:f.noten}:{takt:f.takt,noten:f.noten,takte:f.takte}}
 
   /* ---------- Gerenderte Aufnahme einer vereinfachten Fassung (Beispiel) ---------- */
   /* Aus der Klangwerkstatt gerendert (werkstatt/fassungen/pruefen/notentext.js erzeugt den Notentext, klang/render.py das MP3); die Datei neben medien/ nennt ihre Taktzeiten. */
@@ -293,10 +239,10 @@ const Fassungen=(()=>{
       befund:'3/4 mit doppelten Werten statt 3/8: Aus Achteln werden Viertel; gezählt wird „1 2 3“ in Vierteln statt in Achteln.',
       empfehlung:'A: auf die Partitur umstellen (Werte halbieren, 3/8).',
       einfachText:'Nur ganze Achtel: Das punktierte Achtel mit angehängtem Sechzehntel wird zu einem Viertel. (Der Plan sieht A vor; diese Fassung ist nur zum Vergleich da.)'},
-    {id:'walzer',name:'Blumenwalzer',katalog:'walzer',skala:1,regel:null,plan:null,vergleich:true,nach:'original',katalogTakt:'3/4',partiturTakt:'3/4',
+    {id:'walzer',name:'Blumenwalzer',katalog:'walzer',skala:1,regel:'achtelraster',plan:null,vergleich:true,nach:'original',katalogTakt:'3/4',partiturTakt:'3/4',
       befund:'Stimmt schon: Taktart und Werte sind die der Partitur; der Katalog fasst nur die Töne der Takte 39 und 40 zu langen Tönen zusammen.',
       empfehlung:'Keine Änderung nötig (Vergleich).',einfachText:''},
-    {id:'ouverture',name:'Ouvertüre',katalog:'ouverture',skala:1,regel:null,plan:null,vergleich:true,nach:'original',katalogTakt:'2/4',partiturTakt:'2/4',
+    {id:'ouverture',name:'Ouvertüre',katalog:'ouverture',skala:1,regel:'achtelraster',plan:null,vergleich:true,nach:'original',katalogTakt:'2/4',partiturTakt:'2/4',
       befund:'Stimmt schon: Taktart und Zählweise sind die der Partitur; der Katalog schreibt die abgesetzten Töne (kurzer Ton, Pause) als ganze Viertel.',
       empfehlung:'Keine Änderung nötig (Vergleich).',einfachText:''}];
   const STUECK=Object.fromEntries(STUECKE.map(s=>[s.id,s]));
@@ -312,6 +258,6 @@ const Fassungen=(()=>{
     const z=STUECKE.filter(s=>!s.vergleich).map(s=>{const w=auswahl[s.id];return `${s.name}: ${w?WAHL[w]:'noch nicht gewählt'} (Plan: ${s.plan})`});
     return 'Fassungen der Stücke, meine Auswahl:\n'+z.join('\n')}
 
-  return{EPS,EINFACH,KERN_WERTE,STUECKE,STUECK,WAHL,taktInfo,midiVon,summe,ereignisse,toeneKlingend,wertName,zeilenTeilen,takteGruppen,taktZahl,zaehlBeschriftung,pausenFuellen,schneide,hinweiseDerAbschrift,vereinfache,kernForm,
-    orchesterEintrag,katalogTakte,bauen,taktZeit,zeitBei,zeitMarken,zaehlzeitenPlan,abweichung,kernEintrag,schlagEintrag,GERENDERT,gerendertAusschnitt,wahlSchreiben,wahlLesen,wahlText,gueltigEinfach,imKern}})();
+  return{EPS,EINFACH,STUECKE,STUECK,WAHL,taktInfo,midiVon,summe,ereignisse,toeneKlingend,zeilenTeilen,takteGruppen,zaehlBeschriftung,pausenFuellen,schneide,hinweiseDerAbschrift,vereinfache,
+    orchesterEintrag,bauen,taktZeit,zeitBei,zeitMarken,zaehlzeitenPlan,abweichung,kernKatalog,GERENDERT,gerendertAusschnitt,wahlSchreiben,wahlLesen,wahlText,gueltigEinfach}})();
 if(typeof module!=='undefined'&&module.exports)module.exports=Fassungen;else if(typeof window!=='undefined')window.Fassungen=Fassungen;

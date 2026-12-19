@@ -11,6 +11,16 @@ Aufruf (aus dem Hauptordner des Projekts):
     python3 docs/medien-quellen/notenschrift/aus_musicxml.py                  # alle Stücke prüfen und werkstatt/puzzle/noten.js schreiben
     python3 docs/medien-quellen/notenschrift/aus_musicxml.py --zeigen walzer  # ein Stück als Text ausgeben
     python3 docs/medien-quellen/notenschrift/aus_musicxml.py --quelle ORDNER
+    python3 docs/medien-quellen/notenschrift/aus_musicxml.py --katalog        # die langen Fassungen des Katalogs (K43) prüfen und in raeume/katalog.js schreiben
+    python3 docs/medien-quellen/notenschrift/aus_musicxml.py --katalog --zeigen marsch   # ein Stück des Katalogs als Text ausgeben, nichts schreiben
+    python3 docs/medien-quellen/notenschrift/aus_musicxml.py --katalog --pruefen         # nur prüfen, ob raeume/katalog.js zum Skript passt (Exit 1 sonst)
+
+Katalog (--katalog): Je Melodie des Spiels zwei lange Fassungen derselben Takte (KATALOG_AUSWAHL: erster und letzter Takt der Partitur, Zahl der Takte für kleine Ansichten, Regel des Vereinfachens,
+Oktavversatz): `profi.noten` ist das Original (Sechzehntel, Triolen, punktierte Werte, Pausen, Haltebögen; Läufe aus Quintolen, Septolen und Neunteln, die das Notenbild nicht zeichnet, sind ausgelassen),
+`noten` die vereinfachte Fassung (nur Achtel und länger, nur Töne der Partitur an ihrer Stelle im Takt, ganze Takte). Die Regel des Vereinfachens ist dieselbe wie `Fassungen.vereinfache()` in
+werkstatt/fassungen/rein.js (Port nach Python; tests/raeume.test.js prüft, dass jeder Ton der vereinfachten Fassung in der Partitur an derselben Stelle steht). Gleichzeitig singende
+Stimmen, die die Melodie weitergeben (Marsch: Violinen mit dem Sechzehntel-Auftakt am Ende von Takt 4), werden zur Melodielinie zusammengefügt; zweite Stimmen, die nur dieselben Einsätze verdoppeln, entfallen.
+Das Ergebnis steht zwischen den Zeilen `/* noten:anfang … */` und `/* noten:ende */` in raeume/katalog.js (const NOTEN_KATALOG).
 
 Nur Standardbibliothek. Was übernommen wird: Töne mit geschriebener Tonhöhe (Vorzeichen und Tonart aus dem MusicXML), Dauern (Punkte, Triolen), Pausen, Haltebögen (auch über den Taktstrich),
 Staccato (als Punkt). Was nicht übernommen wird und im Bericht steht: Bögen (Legato), Akzente, Dynamik, Vorschläge, Läufe aus Quintolen und Septolen (die Takte werden dann nicht gewählt).
@@ -123,6 +133,51 @@ def melodie_takte(st):
     return {t: max(c, key=lambda n: (c[n], -ordnung.index(n))) for t, c in z.items()}
 
 
+def melodie_stimmen(st):
+    """Aus dem Notentext: je Takt alle Stimmen, die dort Melodie-Ereignisse haben (die mit den meisten zuerst)."""
+    z = {}
+    for s_ in st['stimmen']:
+        for e in s_['ereignisse']:
+            if e.get('rolle', s_['rolle']) == 'melodie':
+                z.setdefault(e['takt'], {}).setdefault(s_['id'], 0)
+                z[e['takt']][s_['id']] += 1
+    ordnung = [s_['id'] for s_ in st['stimmen']]
+    return {t: sorted(c, key=lambda n: (-c[n], ordnung.index(n))) for t, c in z.items()}
+
+
+def weitere_toene(haupt, andere):
+    """Töne anderer Melodiestimmen, die keinen Ton der Hauptstimme überdecken (zum Beispiel das Sechzehntel, mit dem die Violinen am Ende von Takt 4 in ihre Antwort einsetzen)."""
+    ton = [e for e in haupt if not e.pause and not e.grace]
+    ergaenzt = []
+    for evs in andere:
+        for e in evs:
+            if e.pause or e.grace:
+                continue
+            if all(e.on + e.dur <= p.on or p.on + p.dur <= e.on for p in ton + ergaenzt):
+                ergaenzt.append(e)
+    return ergaenzt
+
+
+def glatt(aus, laenge_achtel, takt_nr, protokoll):
+    """Töne, deren Länge sich nicht schreiben lässt (zum Beispiel 2,4 Viertel aus Halber, punktiertem Sechzehntel und Quintolen-Rest), werden auf ein ganzes Sechzehntelviertel abgerundet;
+    die Pausen werden aus den Lücken neu gebildet, der Takt bleibt voll."""
+    toene = [x for x in aus if x[2] is not None]
+    neu, pos = [], F(0)
+    geaendert = any(x[2] is None and x[1] not in ERLAUBT and zerlegen(x[0], x[1]) is None for x in aus)
+    for beg, d, e, b, s_ in toene:
+        if d not in ERLAUBT and zerlegen(beg, d) is None:
+            alt, d = d, F(int(d * 4), 4)
+            protokoll.append((takt_nr, 'Länge %s Achtel (Haltebogen mit Quintolen-Rest) nicht darstellbar, auf %s abgerundet' % (('%g' % float(alt)).replace('.', ','), ('%g' % float(d)).replace('.', ','))))
+            geaendert = True
+        if beg > pos:
+            neu.append((pos, beg - pos, None, False, False))
+        neu.append((beg, d, e, b, s_))
+        pos = beg + d
+    if pos < laenge_achtel:
+        neu.append((pos, laenge_achtel - pos, None, False, False))
+    return neu if geaendert else aus
+
+
 def oberstimme(evs, taktlaenge):
     """Töne eines Takts einer Stimme -> Linie: höchster Ton je Einsatz, kein Einsatz, solange der vorige Ton noch klingt; Vorschläge entfallen."""
     nach = {}
@@ -180,8 +235,13 @@ def takt_linie(evs, laenge_q):
         nach.setdefault(e.on, []).append(e)
     befund = []
     linie = []
-    if len({e.voice for e in ton}) > 1:
-        befund.append('zwei Stimmen im Takt (%s)' % ', '.join(sorted({e.voice for e in ton})))
+    stimmen_im_takt = {e.voice for e in ton}
+    if len(stimmen_im_takt) > 1:
+        # eine zweite Stimme darf nur die Einsätze der ersten verdoppeln (Oberstimme zählt, dasselbe oder ein Akkordton); sonst bleibt der Takt zweistimmig und wird nicht übernommen
+        haupt = max(stimmen_im_takt, key=lambda v: sum(1 for e in ton if e.voice == v))
+        einsaetze = {e.on for e in ton if e.voice == haupt}
+        if any(e.on not in einsaetze for e in ton if e.voice != haupt):
+            befund.append('zwei Stimmen im Takt (%s)' % ', '.join(sorted(stimmen_im_takt)))
     for on in sorted(nach):
         g = nach[on]
         top = max(g, key=lambda e: e.midi)
@@ -290,23 +350,9 @@ AUSWAHL = {
 }
 
 
-def lies_katalog_js(ids):
-    """Noten der Melodien im Spiel (raeume/katalog.js): {id: [[Ton, Dauer], …]}. Zum Oktavversatz: das Spiel notiert zwischen c4 und c6."""
-    text = open(os.path.join(WURZEL, 'raeume', 'katalog.js'), encoding='utf-8').read()
-    kopf = text.index('melodien:{')
-    out = {}
-    for sid in ids:
-        pos = text.index('\n  %s:' % sid, kopf)
-        i = text.index('noten:[[', pos) + len('noten:')
-        tiefe, j = 0, i
-        while True:
-            tiefe += text[j] == '['
-            tiefe -= text[j] == ']'
-            j += 1
-            if tiefe == 0:
-                break
-        out[sid] = json.loads(text[i:j].replace("'", '"'))
-    return out
+# Oktavversatz der Noten im Spiel gegen die klingenden Töne der Partitur (das Spiel notiert zwischen a3 und e6; Walzer: Hörner klingen eine Oktave tiefer, Zuckerfee, Rohrflöten und
+# Chinesischer Tanz klingen eine Oktave höher als notiert)
+OKTAVEN = {'walzer': 12, 'marsch': 0, 'zuckerfee': -12, 'trepak': 0, 'ouverture': 0, 'rohrfloeten': -12, 'chinesisch': -12, 'arabisch': 0, 'spanisch': 0, 'schneeflocken': 0}
 
 
 def lies_melodie_datei(pfad):
@@ -314,10 +360,12 @@ def lies_melodie_datei(pfad):
     return stimmen['Melodie'], tonart, takt
 
 
-def baue_stueck(sid, quelle, von, bis):
+def baue_stueck(sid, quelle, von, bis, katalog=False):
+    """katalog=True (Katalog des Spiels): weitere Melodiestimmen im Takt ergänzen (Auftakt einer anderen Stimme), nicht darstellbare Längen auf Sechzehntelviertel abrunden."""
     stimmen, tonart, takt = lies_stimmen(os.path.join(quelle, 'noten', sid + '.musicxml'))
     st = json.load(open(os.path.join(quelle, 'stuecke', sid + '.json'), encoding='utf-8'))
     mt = melodie_takte(st)
+    mehr = melodie_stimmen(st) if katalog else {}
     protokoll, bericht = [], []
     takte_aus, alle_ev, stimmen_takt = {}, {}, {}
     zeit = takt[von]
@@ -338,12 +386,16 @@ def baue_stueck(sid, quelle, von, bis):
             bericht.append((b, 'keine Melodie in diesem Takt, ganze Pause'))
             continue
         evs = stimmen[teil].get(b, [])
+        if katalog:
+            evs = evs + weitere_toene(evs, [stimmen[v].get(b, []) for v in mehr.get(b, []) if v != teil and v in stimmen])
         aus, befund = takt_linie(evs, lq)
         alle_ev[b] = [x[2] for x in aus if x[2] is not None]
         rest = [x for x in befund.split('; ') if x and 'nicht darstellbar' not in x]
         if rest:
             raise ValueError('%s Takt %d (%s): %s' % (sid, b, teil, '; '.join(rest)))
         aus = vereinfachen(aus, b, protokoll)
+        if katalog:
+            aus = glatt(aus, lq * 2, b, protokoll)
         if sum(x[1] for x in aus) != lq * 2:
             raise ValueError('%s Takt %d: Längen ergeben %s statt %s Achtel' % (sid, b, sum(x[1] for x in aus), lq * 2))
         takte_aus[b] = aus
@@ -422,10 +474,249 @@ def schreibe_js(daten, pfad):
     zeilen.append("if(typeof module!=='undefined')module.exports=NOTEN_LANG;")
     open(pfad, 'w', encoding='utf-8').write('\n'.join(zeilen) + '\n')
 
+# ---------------------------------------------------------------------------------------------------- Katalog des Spiels (K43)
+KATALOG_AUSWAHL = {
+    # Stück: (erster Takt, letzter Takt der Partitur, Takte für kleine Ansichten, Regel des Vereinfachens)
+    # Länge: der längere Ausschnitt, den es als Aufnahme gibt (alle Fassungen der Aufnahme decken ihn ab), höchstens 16 Takte; Beginn: der erste Takt mit Melodie
+    'marsch': (1, 16, 4, 'zaehlzeit'),
+    'walzer': (38, 53, 3, 'achtelraster'),
+    'zuckerfee': (5, 16, 4, 'achtelraster'),
+    'ouverture': (1, 16, 4, 'achtelraster'),
+    'trepak': (1, 16, 4, 'achtelraster'),
+    'chinesisch': (3, 16, 2, 'achtelraster'),
+    'arabisch': (14, 29, 4, 'achtelraster'),
+    'spanisch': (5, 20, 4, 'achtelraster'),
+    'schneeflocken': (1, 8, 4, 'achtelraster'),
+    'rohrfloeten': (3, 18, 4, 'achtelraster'),
+}
+KATALOG_DATEI = os.path.join(WURZEL, 'raeume', 'katalog.js')
+MARKE_ANFANG = '/* noten:anfang'
+MARKE_ENDE = '/* noten:ende */'
+# Werte der vereinfachten Fassung (Achtel und länger) und Pausen, wie Fassungen.vereinfache() in werkstatt/fassungen/rein.js
+EINFACH = [F(1, 4), F(1, 2), F(3, 4), F(1), F(3, 2), F(2), F(3), F(4), F(6), F(8)]
+VEREINFACHT_ERLAUBT = [F(1), F(3, 2), F(2), F(3), F(4), F(6), F(8)]
+PAUSEN = [F(8), F(6), F(4), F(3), F(2), F(3, 2), F(1), F(3, 4), F(1, 2), F(1, 4)]
+
+
+def pausen_fuellen(von, bis, takt):
+    """Pausenwerte, die eine Lücke füllen: nie über einen Taktstrich, größte zuerst."""
+    liste, p = [], von
+    while bis - p > 0:
+        im_takt = takt - (p % takt)
+        rest = min(bis - p, im_takt if im_takt > 0 else takt)
+        w = next((x for x in PAUSEN if x <= rest), None)
+        if w is None:
+            raise ValueError('Lücke nicht zu füllen: %s' % rest)
+        liste.append(['r', w, ''])
+        p += w
+    return liste
+
+
+def vereinfache(noten, takt, regel):
+    """Port von Fassungen.vereinfache() (werkstatt/fassungen/rein.js). noten: [[Ton, Wert (Fraction), Zeichen]]; Rückgabe dieselbe Form.
+    Fenster = Zählzeit ('zaehlzeit') oder Achtel ('achtelraster'); in jedem Fenster bleibt der erste Ton an seiner Stelle, anschließende Töne ohne Pause werden zusammengefasst,
+    alles andere entfällt, Pausen füllen die Lücken."""
+    zaehler, nenner = (int(x) for x in takt.split('/'))
+    be, zaehlzeit = F(zaehler * 8, nenner), F(8, nenner)
+    ev, p = [], F(0)
+    for i, n in enumerate(noten):
+        ev.append(dict(i=i, ton=n[0], wert=n[1], zeichen=n[2], pos=p, pause=n[0] == 'r'))
+        p += n[1]
+    gesamt = p
+    fenster = zaehlzeit if regel == 'zaehlzeit' else F(1)
+    if regel not in ('zaehlzeit', 'achtelraster'):
+        raise ValueError('Unbekannte Regel: ' + regel)
+    bei = lambda pos: next((e for e in ev if e['pos'] == pos), None)
+
+    def abrunden(w):
+        k = [x for x in EINFACH if x <= w]
+        return k[-1] if k else F(1)
+
+    aus, cursor, w = [], F(0), 0
+    while w * fenster < gesamt:
+        ws, we = w * fenster, w * fenster + fenster
+        w += 1
+        erster = next((e for e in ev if ws <= e['pos'] < we and not e['pause']), None)
+        if erster is None or erster['pos'] < cursor:
+            continue
+        if regel == 'achtelraster' and erster['pos'] != ws:
+            continue
+        takt_ende = (int(erster['pos'] // be) + 1) * be
+        ende = erster['pos'] + erster['wert']
+        lim = max(we, ende)
+        letzter = erster
+        n = bei(ende)
+        while n and not n['pause'] and n['pos'] < takt_ende and (n['pos'] < lim or ('b' in letzter['zeichen'] and n['ton'] == letzter['ton'])):
+            ende = n['pos'] + n['wert']
+            letzter = n
+            n = bei(ende)
+        wert = ende - erster['pos']
+        if regel == 'achtelraster':
+            wert = max(F(1), F(int(wert + F(1, 2))))
+        wert = min(wert, takt_ende - erster['pos'])
+        if wert not in EINFACH:
+            wert = abrunden(wert)
+        aus.append(dict(ton=erster['ton'], pos=erster['pos'], wert=wert, zeichen=erster['zeichen']))
+        cursor = max(erster['pos'] + wert, ende)
+    for i, a in enumerate(aus):
+        n = aus[i + 1] if i + 1 < len(aus) else None
+        a['zeichen'] = a['zeichen'].replace('b', '')
+        o = next((e for e in ev if e['pos'] == a['pos']), None)
+        if o and 'b' in o['zeichen'] and n and n['ton'] == a['ton'] and a['pos'] + a['wert'] == n['pos']:
+            a['zeichen'] += 'b'
+    neu, p = [], F(0)
+    for a in aus:
+        if a['pos'] > p:
+            neu += pausen_fuellen(p, a['pos'], be)
+        neu.append([a['ton'], a['wert'], a['zeichen']])
+        p = a['pos'] + a['wert']
+    if gesamt > p:
+        neu += pausen_fuellen(p, gesamt, be)
+    return neu
+
+
+def midi_von_ton(ton):
+    m = re.match(r'^([a-g])(#|b)?(-?\d)$', ton)
+    return 12 * (int(m.group(3)) + 1) + STUFE[m.group(1).upper()] + (1 if m.group(2) == '#' else -1 if m.group(2) == 'b' else 0)
+
+
+def positionen(noten):
+    """[(Beginn, Ton, Wert, Zeichen)] der Töne (ohne Pausen)."""
+    aus, p = [], F(0)
+    for n in noten:
+        if n[0] != 'r':
+            aus.append((p, n[0], n[1], n[2]))
+        p += n[1]
+    return aus
+
+
+def katalog_stueck(sid, quelle):
+    """Eine Melodie des Katalogs: Original (profi) und vereinfachte Fassung (noten), geprüft."""
+    von, bis, anfang, regel = KATALOG_AUSWAHL[sid]
+    versatz = OKTAVEN[sid]
+    r = baue_stueck(sid, quelle, von, bis, katalog=True)
+    zeit = r['zeit']
+    takt = '%d/%d' % zeit
+    be = F(zeit[0] * 8, zeit[1])
+    profi = []
+    for b in range(von, bis + 1):
+        e, _ = zu_eintraegen(r['takte'][b], versatz, None, b)
+        profi += [[x[0], F(x[1]), x[2]] for x in e]
+    if profi and 'b' in profi[-1][2]:
+        profi[-1][2] = profi[-1][2].replace('b', '')
+    einfach = vereinfache(profi, takt, regel)
+    # Prüfung
+    zahl_takte = bis - von + 1
+    for name, liste in (('profi', profi), ('noten', einfach)):
+        gesamt = sum(x[1] for x in liste)
+        if gesamt != be * zahl_takte:
+            raise ValueError('%s %s: %s Achtel statt %s' % (sid, name, gesamt, be * zahl_takte))
+        p = F(0)
+        for x in liste:
+            if p // be != (p + x[1] - F(1, 1000000)) // be:
+                raise ValueError('%s %s: Note %s über dem Taktstrich bei %s' % (sid, name, x, p))
+            p += x[1]
+        toene = [midi_von_ton(x[0]) for x in liste if x[0] != 'r']
+        if min(toene) < 57 or max(toene) > 88:
+            raise ValueError('%s %s: Tonumfang %d bis %d außerhalb von a3 bis e6' % (sid, name, min(toene), max(toene)))
+    if any(x[1] not in VEREINFACHT_ERLAUBT for x in einfach):
+        raise ValueError('%s: vereinfachte Fassung mit Werten kürzer als ein Achtel: %s' % (sid, [x for x in einfach if x[1] not in VEREINFACHT_ERLAUBT][:3]))
+    pro = {(p, t) for p, t, _, _ in positionen(profi)}
+    fremd = [(p, t) for p, t, _, _ in positionen(einfach) if (p, t) not in pro]
+    if fremd:
+        raise ValueError('%s: Töne der vereinfachten Fassung stehen nicht so in der Partitur: %s' % (sid, fremd[:3]))
+    erste_melodie = r['stimmen_je_takt']
+    return dict(sid=sid, takt=takt, tonart=r['tonart'], von=von, bis=bis, anfang=anfang, regel=regel, profi=profi, noten=einfach, protokoll=r['protokoll'],
+                stimmen=[erste_melodie[b] for b in range(von, bis + 1)], bar_laenge=be, fehlend=len(positionen(profi)) - len(positionen(einfach)))
+
+
+def js_eintrag(x):
+    z = js_zahl(x[1])
+    return "['%s',%s%s]" % (x[0], z, (",'%s'" % x[2]) if x[2] else '')
+
+
+def js_takte(liste, be):
+    """Die Noten, ein Takt je Zeile."""
+    zeilen, akt, p = [], [], F(0)
+    for x in liste:
+        akt.append(js_eintrag(x))
+        p += x[1]
+        if p % be == 0:
+            zeilen.append('   ' + ','.join(akt))
+            akt = []
+    if akt:
+        zeilen.append('   ' + ','.join(akt))
+    return ',\n'.join(zeilen)
+
+
+def hinweise_von(protokoll):
+    """Hinweise für das Notenbild: ohne die Einsatzangaben in Klammern, ohne den Sonderfall eines einzelnen Tons."""
+    return ['Takt %d: %s' % (n, re.sub(r' \([^)]*\)', '', g)) for n, g in protokoll if 'Lauf aus 1 Tönen' not in g]
+
+
+def katalog_block(daten):
+    z = [MARKE_ANFANG + ' (erzeugt von docs/medien-quellen/notenschrift/aus_musicxml.py --katalog, nicht von Hand ändern) */',
+         '/* Lange Fassungen der Melodien nach der Partitur (eigene Abschrift der Klangwerkstatt nach der Erstausgabe Jurgenson 1892, gemeinfrei; docs/medien.md, Abschnitt Notenschrift). Je Melodie:',
+         '   takt (echte Taktart), tonart (Vorzeichen der Partitur: 2 = zwei Kreuze, -2 = zwei Be), takte [erster, letzter] der Partitur (die Takte der Aufnahmen), anfang (Zahl der Takte für kleine Ansichten),',
+         '   noten (vereinfacht: nur Achtel und länger, nur Töne der Partitur an ihrer Stelle im Takt, ganze Takte) und profi.noten (das Original: Sechzehntel, Triolen, punktierte Werte; dieselben Takte, dieselbe Taktart),',
+         '   profi.hinweise (was das Notenbild nicht zeichnet und darum fehlt). Form einer Note: [Ton, Dauer in Achteln, Zeichen]; Ton r ist eine Pause, Zeichen b = Haltebogen zur nächsten Note, s = Staccato. */',
+         'const NOTEN_KATALOG={']
+    for k, d in enumerate(daten):
+        be = d['bar_laenge']
+        z.append(" %s:{takt:'%s',tonart:%d,takte:[%d,%d],anfang:%d," % (d['sid'], d['takt'], d['tonart'], d['von'], d['bis'], d['anfang']))
+        z.append('  noten:[')
+        z.append(js_takte(d['noten'], be) + '],')
+        z.append('  profi:{noten:[')
+        z.append(js_takte(d['profi'], be) + '],')
+        z.append('   hinweise:%s}}%s' % (json.dumps(hinweise_von(d['protokoll']), ensure_ascii=False), ',' if k < len(daten) - 1 else ''))
+    z.append('};')
+    z.append(MARKE_ENDE)
+    return '\n'.join(z)
+
+
+def katalog_zeigen(d):
+    z = ['%s: %s, Takte %d bis %d, %d Töne vereinfacht, %d Töne im Original (Regel %s), anfang %d' % (d['sid'], d['takt'], d['von'], d['bis'], len(positionen(d['noten'])), len(positionen(d['profi'])), d['regel'], d['anfang'])]
+    for name, liste in (('profi', d['profi']), ('einfach', d['noten'])):
+        be, p, akt, nr = d['bar_laenge'], F(0), [], d['von']
+        for x in liste:
+            akt.append('%s:%s%s' % (x[0], js_zahl(x[1]), x[2]))
+            p += x[1]
+            if p % be == 0:
+                z.append('  %-7s %3d %s' % (name, nr, ' '.join(akt)))
+                akt, nr = [], nr + 1
+    for t in d['protokoll']:
+        z.append('  Takt %d: %s' % t)
+    return '\n'.join(z)
+
+
+def main_katalog(quelle, zeigen, nur_pruefen):
+    daten = []
+    for sid in KATALOG_AUSWAHL:
+        if zeigen and sid != zeigen:
+            continue
+        d = katalog_stueck(sid, quelle)
+        daten.append(d)
+        print(katalog_zeigen(d) if zeigen else '%-13s %s Takte %2d bis %2d (%2d), %3d Töne vereinfacht, %3d im Original, anfang %d%s' % (
+            sid, d['takt'], d['von'], d['bis'], d['bis'] - d['von'] + 1, len(positionen(d['noten'])), len(positionen(d['profi'])), d['anfang'], ('; ' + '; '.join('Takt %d: %s' % t for t in d['protokoll'])) if d['protokoll'] else ''))
+    if zeigen:
+        return
+    text = open(KATALOG_DATEI, encoding='utf-8').read()
+    i, j = text.index(MARKE_ANFANG), text.index(MARKE_ENDE) + len(MARKE_ENDE)
+    neu = text[:i] + katalog_block(daten) + text[j:]
+    if nur_pruefen:
+        if neu != text:
+            print('raeume/katalog.js passt nicht zum Skript: python3 docs/medien-quellen/notenschrift/aus_musicxml.py --katalog')
+            sys.exit(1)
+        print('raeume/katalog.js passt zum Skript')
+        return
+    open(KATALOG_DATEI, 'w', encoding='utf-8').write(neu)
+    print('geschrieben:', KATALOG_DATEI)
+
 
 def main(argv):
     quelle = STANDARD_QUELLE
     zeigen = None
+    katalog, pruefen, ziel = False, False, ZIEL
     a = argv[1:]
     while a:
         x = a.pop(0)
@@ -433,21 +724,22 @@ def main(argv):
             quelle = a.pop(0)
         elif x == '--zeigen':
             zeigen = a.pop(0)
+        elif x == '--katalog':
+            katalog = True
+        elif x == '--pruefen':
+            pruefen = True
+        elif x == '--ziel':
+            ziel = a.pop(0)
+    if katalog:
+        return main_katalog(quelle, zeigen, pruefen)
     zeiten = json.load(open(os.path.join(WURZEL, 'audio', 'stuecke', 'zeiten.json'), encoding='utf-8'))['dateien']
     daten, text = {}, []
-    KATALOG_SPIEL = lies_katalog_js(list(AUSWAHL))
     for sid, (von, bis) in AUSWAHL.items():
         if zeigen and sid != zeigen:
             continue
         r = baue_stueck(sid, quelle, von, bis)
         versatz_xml, n_gemeinsam, fehlt, schief, sonst, mel_takte = vergleiche_katalog(sid, quelle, r['ev'])
-        # Oktave wie im Spiel: erste Note des Ausschnitts gegen die erste Note der Katalogmelodie des Spiels (raeume/katalog.js); beide müssen dieselbe Tonhöhenklasse haben
-        erster = next(x[2] for bb in range(von, bis + 1) for x in r['takte'][bb] if x[2] is not None)
-        spiel = KATALOG_SPIEL[sid][0][0]
-        spiel_midi = midi(spiel[0].upper(), 1 if '#' in spiel else -1 if spiel[1:2] == 'b' else 0, int(spiel[-1]))
-        if (spiel_midi - erster.midi) % 12:
-            raise ValueError('%s: erster Ton im Spiel (%s) passt nicht zur Partitur (%s)' % (sid, spiel, erster))
-        versatz = spiel_midi - erster.midi
+        versatz = OKTAVEN[sid]
         eintraege, orte, taktlaenge = [], [], F(r['zeit'][0] * 8, r['zeit'][1])
         taktstart = {}
         for b in range(von, bis + 1):
@@ -483,8 +775,8 @@ def main(argv):
             text.append('   ' + s)
     print('\n'.join(text))
     if not zeigen:
-        schreibe_js(daten, ZIEL)
-        print('geschrieben:', ZIEL)
+        schreibe_js(daten, ziel)
+        print('geschrieben:', ziel)
     return daten, zeiten
 
 

@@ -119,14 +119,14 @@ p{margin:.35em 0}
       <li>Passen die Zählzeiten unter den Noten zu dem, was man beim Mitzählen hört (Klick, Eins betont)? Bei „heute“ zählt das Spiel bei fünf Stücken „1 2 1 2“, wo die Partitur „1 2 3 4“ oder „1 2 3“ hat.</li>
       <li>Unter den Noten: <b class="zz-bsp">1</b> die Eins (Takteinsatz), <span class="zz-bsp">2</span> weitere Zählzeiten, <span class="zz-bsp">+</span> der halbe Schlag („und“), <span class="zz-bsp">·</span> dazwischen. Die goldene Note leuchtet mit, solange sie klingt.</li>
       <li>Die Buchstaben der Wahl stammen aus dem Plan zu den Takten (<code>docs/arbeit/kern.md</code>): <b>A</b> das Original, <b>B</b> die vereinfachte Fassung samt passender Aufnahme, <b>C</b> die vereinfachte Fassung zum Spielen und das Original getrennt zum Hören.</li>
-      <li>Im Notenspiel kann das Spiel heute nur Achtel, Viertel, Halbe, Ganze und deren Punktierte zeichnen und keine Pausen zwischen Noten: Bei Fassungen mit Sechzehnteln, Triolen oder Pausen steht beim Knopf, warum es dort noch nicht geht.</li>
+      <li>Im Notenspiel spielt jede Fassung: Das Spiel zeichnet Sechzehntel, Triolen, punktierte Werte, Pausen und Haltebögen. Folgen Töne dichter als 0,18 Sekunden aufeinander (im gewählten Tempo), drückt das Kind nur den ersten; die übrigen spielen sich unter einem Bogen von selbst. „Mit Orchester“ lässt das Original mitlaufen; bei der vereinfachten Fassung klingt es leiser, weil Noten und Orchester dort nicht dasselbe spielen.</li>
     </ul>
   </details>
 </section>
 
 <section class="leiste" id="leiste" aria-label="Einstellungen für alle Karten">
   <div class="grp" role="group" aria-label="Ausschnitt"><b>Ausschnitt</b>
-    <button type="button" class="chip" data-wahl="laenge" data-wert="spiel" aria-pressed="true">Takte wie im Spiel</button>
+    <button type="button" class="chip" data-wahl="laenge" data-wert="spiel" aria-pressed="true">Anfang (wie im Notizbuch)</button>
     <button type="button" class="chip" data-wahl="laenge" data-wert="lang" aria-pressed="false">Längere Fassung</button></div>
   <div class="grp" role="group" aria-label="Klang beim Anhören"><b>Klang</b>
     <button type="button" class="chip" data-wahl="klang" data-wert="klavier" aria-pressed="true">Klavier</button>
@@ -166,7 +166,6 @@ p{margin:.35em 0}
 </div>
 
 <script src="../../raeume/katalog.js"></script>
-<script src="../puzzle/noten.js"></script>
 <script src="../../ansicht/notenbild.js"></script>
 <script src="../../ansicht/notenspiel/rein.js"></script>
 <script src="../../ansicht/notenspiel/kern.js"></script>

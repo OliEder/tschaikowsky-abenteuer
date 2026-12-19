@@ -230,11 +230,11 @@ test('Seite: Kopfzeilen, kein innerHTML, keine fremden Anfragen, Dateien da, Sti
   assert.ok(fs.existsSync(path.join(dir,'LIESMICH.md')));
   assert.match(html,/prefers-reduced-motion/);
   assert.match(html,/id="ansage"[^>]*aria-live="polite"/)});
-test('Zweiter Weg: jedes Blatt hat eine Summ-Aufnahme mit Zeiten für alle Noten',()=>{
+test('Zweiter Weg: jedes Blatt hat eine Summ-Aufnahme, deren Taktzeiten die Takte des Blatts abdecken',()=>{
   const zeiten=JSON.parse(fs.readFileSync(path.join(wurzel,'audio/stuecke/zeiten.json'),'utf8'));
   for(const b of blaetter){const s=b.m.klang&&b.m.klang.summen;assert.ok(s,b.id+' ohne Summen');
     assert.ok(fs.existsSync(path.join(wurzel,s)),s+' fehlt');
-    const e=zeiten.dateien[s.slice('audio/stuecke/'.length)];assert.ok(e&&e.melodie.length>=b.m.noten.length,b.id+' Zeiten')}});
+    const e=zeiten.dateien[s.slice('audio/stuecke/'.length)];assert.ok(e&&e.erster_takt<=b.m.takte[0]&&b.m.takte[1]<=e.letzter_takt,b.id+' Zeiten (seit K43 rechnet die Ansicht die Zeit je Note aus den Taktzeiten: die Takte des Katalogs liegen in der Aufnahme)')}});
 
 test('Längere Fassungen (noten.js): gültig für das Notenbild, Einsätze und Zeiten stimmen, Anfang wie der Katalog des Spiels',()=>{
   const zeiten=JSON.parse(fs.readFileSync(path.join(wurzel,'audio/stuecke/zeiten.json'),'utf8')).dateien;
@@ -242,10 +242,12 @@ test('Längere Fassungen (noten.js): gültig für das Notenbild, Einsätze und Z
     assert.equal(l.orte.length,l.noten.length,id);
     NB.notenbild(l.noten,l.takt,null,{schluessel:true,tonart:l.tonart,taktstriche:true}); // wirft bei ungültigen Tönen oder Dauern
     const katalog=c.KATALOG.melodien[id];
-    /* der Anfang des Katalogs (Tonhöhenklassen, in Reihenfolge) steckt in der längeren Fassung: der Katalog fasst Läufe, Wiederholungen und Triolen zusammen */
+    /* die Töne der vereinfachten Fassung des Katalogs (Tonhöhenklassen, in Reihenfolge) in den Takten dieser längeren Fassung stecken in ihr: sie fasst Läufe, Wiederholungen und Triolen zusammen */
     const klasse=t=>t.replace(/\d$/,''),folge=l.noten.filter(n=>n[0]!=='r').map(n=>klasse(n[0]));let k=0;
-    for(const n of katalog.noten.map(n=>klasse(n[0]))){while(k<folge.length&&folge[k]!==n)k++;assert.ok(k<folge.length,id+': '+n+' aus dem Katalog fehlt in der längeren Fassung');k++}
-    assert.equal(l.noten.find(n=>n[0]!=='r')[0],katalog.noten[0][0],id+': erste Note wie im Spiel (Oktave)');
+    const[za,ne]=katalog.takt.split('/').map(Number),be=za*8/ne;let pos=0;const kat=[];
+    for(const n of katalog.noten){const abs=katalog.takte[0]+Math.floor((pos+1e-9)/be);pos+=n[1];if(n[0]!=='r'&&abs>=l.von&&abs<=l.bis)kat.push(klasse(n[0]))}
+    for(const n of kat){while(k<folge.length&&folge[k]!==n)k++;assert.ok(k<folge.length,id+': '+n+' aus dem Katalog fehlt in der längeren Fassung');k++}
+    assert.equal(l.noten.find(n=>n[0]!=='r')[0],katalog.noten.find(n=>n[0]!=='r')[0],id+': erste Note wie im Spiel (Oktave)');
     /* Summ-Aufnahme: gehört zum Katalog, Zeiten steigen */
     assert.ok(l.summen&&l.summen.zeit.length===l.noten.length,id);
     assert.equal(l.summen.datei,'audio/'+katalog.summen+'.mp3');

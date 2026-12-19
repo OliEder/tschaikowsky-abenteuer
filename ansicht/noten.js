@@ -1,7 +1,7 @@
 "use strict";
 /* Mitlaufende Noten (A19). Aus ansicht.js unverändert hierher verschoben (Umbau Schritt 1).
    Zeiten der Stücke (zeitenHolen, markeBei), mitlesen, taktKnopf, notenzeile.
-   Enthält auf oberster Ebene: ZEITEN, zeitenHolen, zeitenSchluessel, markeBei, mitNr, mitlesen, taktKnopf, notenzeile.
+   Enthält auf oberster Ebene: ZEITEN, zeitenHolen, zeitenSchluessel, markeBei, markenFuer, mitNr, mitlesen, taktKnopf, notenzeile, notenAnfang, melodieAnfang.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
 /* ---------- Mitlaufende Noten (A19) ----------
@@ -26,6 +26,12 @@ function markeBei(mel,t){
   let i=0;while(i<mel.length-1&&t>=mel[i+1].t)i++;
   const bis=i<mel.length-1?mel[i+1].t:letzte.t+letzte.d;
   return{phase:'in',i,anteil:Math.max(0,Math.min(1,(t-mel[i].t)/((bis-mel[i].t)||1)))}}
+/* Zeit und Dauer je Kopf im Bild: bei Melodien mit Takten der Partitur (neuer Katalog) aus den Taktzeiten der Aufnahme (Takt.kopfZeiten, der Anfang der einfachen Fassung, so wie ihn die kleinen Ansichten zeigen),
+   sonst die Zeitmarken je Note aus zeiten.json (alte Form). Nur so viele wie Köpfe im Bild. Der Schlüssel k der Aufnahme beginnt mit der Melodie (marsch/marsch-klavier-1-16.mp3). */
+function markenFuer(k,e,n){
+  const m=typeof KATALOG!=='undefined'&&k&&KATALOG.melodien[String(k).split('/')[0]];
+  const z=m&&Array.isArray(m.takte)?Takt.kopfZeiten(e,{takt:m.takt,noten:m.noten,takte:m.takte}):null;
+  return(z||e.melodie||[]).slice(0,n)}
 let mitNr=0;
 function mitlesen(svg,quelle){
   const nr=++mitNr,g=gen;
@@ -47,7 +53,7 @@ function mitlesen(svg,quelle){
       const laeuft=stumm?true:!mu.paused&&!mu.ended;
       if(!e||!laeuft){zuruecksetzen();if(stumm||!e)return;return requestAnimationFrame(schritt)}
       /* zeiten.json kann mehr oder weniger Noten kennen als das Bild zeigt (der Katalog wächst mit kern): Zuordnung über den Index, nur so viele wie im Bild */
-      const mel=e.melodie.slice(0,noten.length),t=stumm?(performance.now()-start)/1000:mu.currentTime,b=markeBei(mel,t);
+      const mel=markenFuer(k,e,noten.length),t=stumm?(performance.now()-start)/1000:mu.currentTime,b=markeBei(mel,t);
       if(!mel.length){zuruecksetzen();return}
       if(stumm&&b&&b.phase==='nach'&&t>mel[mel.length-1].t+mel[mel.length-1].d+1.5)return zuruecksetzen();
       svg.classList.add('mitlesen');
@@ -70,10 +76,15 @@ function taktKnopf(m,quelle){
   auf.onclick=()=>notenspielFenster({mel,ins,datei:zeitenSchluessel(quelle),beiZu:()=>{if(auf.isConnected)auf.focus()}});
   el.ende=()=>{};
   const weg=()=>{if(!el.isConnected)return;if(g!==gen||!$('.play[data-mode="talk"], #p.gesp')){el.remove();return}later(weg,400)};later(weg,800)}
+/* Kleine Ansichten (Notizbuch, Notenpult, „Welches Stück passt?“, Notenzeile im Gespräch) zeigen nur den Anfang einer Melodie: die ersten `anfang` Takte (Zahl der Takte im Katalog, Feld anfang),
+   an der Taktgrenze abgeschnitten; ein Haltebogen am Schnitt fällt weg. Ohne anfang (alte Form des Katalogs) oder wenn die Melodie nicht länger ist: unverändert (rein). */
+function notenAnfang(noten,takt,anfang){return Takt.notenAnfang(noten,takt,anfang)}   // die Rechnung steht im Kern (ansicht/notenspiel/rein.js)
+/* anfang einer Melodie: am Eintrag selbst (Katalog) oder, wo die Welt nur Namen, Takt und Noten weitergibt, im Katalog unter der id */
+const melodieAnfang=m=>m&&Number.isInteger(m.anfang)?m.anfang:((m&&typeof KATALOG!=='undefined'&&KATALOG.melodien[m.id])||{}).anfang;
 function notenzeile(m,quelle){
   const welt=$('.world');if(!welt)return;
   let z=$('#notenzeile');if(!z){z=document.createElement('div');z.id='notenzeile';z.className='notenzeile';z.setAttribute('aria-hidden','true');welt.appendChild(z)}
-  setHTML(z,notenbildVon({noten:m.noten,takt:m.takt}));
+  setHTML(z,notenbildVon({noten:notenAnfang(m.noten,m.takt,melodieAnfang(m)),takt:m.takt}));
   const g=gen;mitlesen(z.querySelector('svg.noten'),quelle);const nr=mitNr;
   /* weg, sobald ein anderer Klang mitläuft, das Spiel wechselt oder die Melodie vorbei ist */
   const weg=()=>{if(!z.isConnected)return;

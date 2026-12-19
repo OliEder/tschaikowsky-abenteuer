@@ -70,7 +70,7 @@ test.describe('Akt 2: Zuordnen und Vorspiel (A24d)', () => {
     await inRaum(page, k.raum, { ...AKT2, 'gelernt:beschreiben': true }, false);
     await page.evaluate(() => { window.__toene = []; });
     await page.evaluate(([o, kid]) => gespraech({ art: 'gespraech', ort: o, knoten: kid }), [k.ort, k.knoten]);
-    const erster = await page.evaluate(v => spielIndex().then(I => tonFuer(spielInstrument(I, v.instrument, 'gezupft'), KATALOG.melodien[v.melodie].noten[0][0], KATALOG.instrumente[v.instrument].lage || 0).datei), k.v);
+    const erster = await page.evaluate(v => spielIndex().then(I => tonFuer(spielInstrument(I, v.instrument, 'gezupft'), KATALOG.melodien[v.melodie].noten.find(n => n[0] !== 'r')[0], KATALOG.instrumente[v.instrument].lage || 0).datei), k.v);
     await expect.poll(() => page.evaluate(() => window.__toene[0]), { timeout: 5000 }).toBe(erster);
     await expect(page.locator('#klangstopp')).toBeVisible();
     await page.locator('#klangstopp').click();

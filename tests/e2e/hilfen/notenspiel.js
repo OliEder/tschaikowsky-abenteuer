@@ -1,6 +1,7 @@
 /* Hilfe für die Browser-Tests des Notenspiels (Werkstattseite und Fenster im Spiel): spielt die laufende Runde mit synthetischen Eingaben genau auf den Noten.
    Sie liest den Prüfhaken window.__takt des Kerns (ansicht/notenspiel/kern.js): jetzt() ist die Spielzeit, noten die Noten der Runde, runde.versatz der Ausgleich des Geräts.
    art 'tastatur' drückt Leertaste (ein Knopf), F und J (Tamburin) bzw. die Taste des Tonknopfs (Flöte mit Tonhöhen) auf dem Dokument, art 'zeiger' löst pointerdown und pointerup auf den Knöpfen des Instruments aus.
+   Köpfe ohne Druck (n.nur: Lauf, Haltebogen) werden übergangen.
    falsch: Liste von Notennummern, bei denen ein falscher Knopf gedrückt wird (Tonhöhen-Stufen: der nächsthöhere, beim höchsten der nächsttiefere).
    Rückgabe, sobald die Runde zu Ende ist (der Kern hat sie beendet) oder nach grenze Millisekunden. */
 async function spieleRunde(page, { art = 'tastatur', grenze = 120000, auslassen = 0, falsch = [] } = {}) {
@@ -25,7 +26,7 @@ async function spieleRunde(page, { art = 'tastatur', grenze = 120000, auslassen 
       if (T.phase === 'lauf') {
         const g = T.jetzt(), v = (T.runde.versatz || 0) / 1000, noten = T.noten;
         noten.forEach((n, i) => {
-          if (erledigt.has(i)) return;
+          if (erledigt.has(i) || n.nur) return; // Töne eines Laufs und zweite Köpfe gebundener Töne verlangen keinen Druck
           if (!offen.has(i) && g >= n.t + v) { if (auslassen && i % auslassen === 0) { erledigt.add(i); return; } runter(n, i); offen.set(i, n); }
         });
         for (const [i, n] of offen) if (g >= n.t + v + (n.kurz ? 0.07 : Math.max(0.08, n.d * 0.9))) { hoch(n, i); offen.delete(i); erledigt.add(i); }
@@ -130,3 +131,13 @@ async function kurbelnFest(page, { aus = [], falsch = {}, abweichung = 0, grenze
   }), { aus, falsch, abweichung, grenze, nur });
 }
 module.exports.kurbelnFest = kurbelnFest;
+
+/* Der Anfang einer Melodie, wie ihn die kleinen Ansichten zeigen (Notizbuch, Notenpult, „Welches Stück passt?“): die ersten m.anfang Takte (Takt.notenAnfang); ohne anfang die ganze Melodie.
+   toene = Noten ohne Pausen (so viele Köpfe stehen im Bild), pausen = Pausen, beschriftung = aria-label des Notenbilds („Notenbild Marsch im 4/4-Takt, 14 Noten, 11 Pausen“). */
+function anfangVon(m, mitName = true) {
+  const T = require('../../../ansicht/notenspiel/rein.js'), l = T.notenAnfang(m.noten, m.takt, m.anfang);
+  const toene = l.filter((n) => n[0] !== 'r').length, pausen = l.length - toene;
+  return { noten: l, toene, pausen, beschriftung: `Notenbild ${mitName ? m.name + ' ' : ''}im ${m.takt}-Takt, ${toene} Noten${pausen ? `, ${pausen} ${pausen === 1 ? 'Pause' : 'Pausen'}` : ''}` };
+}
+module.exports.anfangVon = anfangVon;
+

@@ -166,8 +166,8 @@ test('Blatt 4, Stück C: die Händlerin erzählt von den Süßigkeiten der Tänz
   const s=ort('suesswaren','schachtel');assert.equal(s.raetsel.a[0],'Marzipan');assert.deepEqual(s.braucht,['gelernt:suessigkeiten']);
   const v=imAkt2();v.raum='suesswaren';assert.equal(WELT.ausloesen(v,RAEUME,'schachtel',null).art,'unsichtbar','vor Blatt 3 nicht da');
 });
-test('Blatt 4: Rohrflöten im Katalog (Takte 3 bis 6, eine Oktave tiefer notiert), Notenpult, Tschaikowski erkennt das Blatt, Lernkern',()=>{
-  const m=KATALOG.melodien.rohrfloeten;assert.equal(m.takt,'2/2');assert.equal(m.noten.length,19);for(const f of Object.values(m.klang))da(f);
+test('Blatt 4: Rohrflöten im Katalog (Takte 3 bis 18, 2/4, eine Oktave tiefer notiert), Notenpult, Tschaikowski erkennt das Blatt, Lernkern',()=>{
+  const m=KATALOG.melodien.rohrfloeten;assert.equal(m.takt,'2/4');assert.deepEqual(m.takte,[3,18]);assert.equal(m.noten.length,58);assert.equal(m.profi.noten.length,101);for(const f of Object.values(m.klang))da(f);
   const p=ort('arbeitszimmer','notenpult4');assert.equal(p.raetsel.benennen,'rohrfloeten');assert.match(p.nach.join(' '),/Drei Flöten/);assert.match(p.nach.join(' '),/hell und hüpfend/);
   const t=ort('arbeitszimmer','tsch');const i=t.start.findIndex(e=>e.knoten==='gefunden4');assert.deepEqual(t.start[i],{wenn:['blatt4_ganz'],nicht:['tsch_blatt4'],knoten:'gefunden4'});
   for(const id of['b4_nennen','b4_zeigen','b4_zusammen','unglueck','b4_suchen'])assert.ok(t.rat.reihen.some(r=>r.id===id),id);
@@ -296,13 +296,14 @@ test('Kulissen und ihre Musik (Entscheidung des Auftraggebers): Wald Schneeflock
   assert.match(q.frage.join(' '),/Schneeflocken einen Walzer/);
   const s=KATALOG.melodien.schneeflocken;assert.equal(s.ohneBlatt,true);assert.ok(!KOMBI.some(k=>k.melodie==='schneeflocken'),'kein Blatt');
 });
-test('Schneeflockenwalzer: leggiero-Thema der Klangwerkstatt (Tanejew S. 77, Takte 37 bis 44), 3/2 in doppelten Notenwerten, ganz im Umfang des gezupften Kontrabasses',()=>{
-  const s=KATALOG.melodien.schneeflocken;assert.equal(s.vorlaeufig,undefined);assert.equal(s.takt,'3/2');assert.equal(s.noten.length,34);
-  assert.equal(s.noten.reduce((a,[,d])=>a+d,0),96,'acht Takte zu zwölf');assert.deepEqual(s.noten[0],['g5',2]);assert.deepEqual(s.noten[33],['b4',12]);
-  assert.deepEqual([...new Set(s.noten.map(([t])=>t))].sort(),['a#4','b4','c#5','c5','e4','e5','f#5','g4','g5'],'neun Töne, mit cis″ und ais′ wie im Klavierauszug');
+test('Schneeflockenwalzer: leggiero-Thema der Klangwerkstatt (Tanejew S. 77, Takte 37 bis 44), 3/4 wie im Original, ganz im Umfang des gezupften Kontrabasses',()=>{
+  const s=KATALOG.melodien.schneeflocken;assert.equal(s.vorlaeufig,undefined);assert.equal(s.takt,'3/4');assert.deepEqual(s.takte,[1,8]);
+  assert.equal(s.noten.reduce((a,[,d])=>a+d,0),48,'acht Takte zu sechs Achteln');assert.deepEqual(s.noten[0],['g5',1]);assert.deepEqual(s.noten.at(-1),['r',2]);
+  assert.deepEqual([...new Set(s.noten.filter(([t])=>t!=='r').map(([t])=>t))].sort(),['b4','c5','e5','f#5','g4','g5'],'sechs Töne der vereinfachten Fassung (e4 steht nur im Original)');
+  assert.ok(s.profi.noten.some(([t])=>t==='c#5')&&s.profi.noten.some(([t])=>t==='bb4'),'im Original auch cis″ und das b′ (so geschrieben in der Abschrift)');
   assert.equal(s.klang,undefined,'nur Vorspiel, kein Hören-Ort');assert.equal(s.ausschnitt,undefined);
   const k=KATALOG.instrumente.kontrabass,mid=t=>{const m=t.match(/^([a-g])(#|b)?(\d)$/);return 12*(+m[3]+1)+{c:0,d:2,e:4,f:5,g:7,a:9,b:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)};
-  for(const[t]of s.noten){const x=mid(t)+12*k.lage;assert.ok(x>=mid(k.umfang[0])&&x<=mid(k.umfang[1]),t)}
+  for(const[t]of [...s.noten,...s.profi.noten].filter(([t])=>t!=='r')){const x=mid(t)+12*k.lage;assert.ok(x>=mid(k.umfang[0])&&x<=mid(k.umfang[1]),t)}
 });
 
 /* ---- K30: Musik je Raum, Korrepetitor, Bild des Zuschauerraums, alte Stände ---- */

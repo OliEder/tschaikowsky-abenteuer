@@ -2,6 +2,19 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.29.0',datum:'19.12.2026',
+  neu:['Alle Stücke sind jetzt länger: Du spielst und liest bis zu 16 Takte statt nur den Anfang.',
+   'Im Notenspiel kannst du die Fassung wählen: „Einfach“ oder „Profi“. Profi ist wie in der Partitur, mit schnellen Noten, Triolen und Pausen.',
+   'Spielst du mit Begleitung, bleibt sie leise im Hintergrund. Dein eigenes Spiel hörst du deutlich. In den Einstellungen wählst du „Aus“, „Leise“ oder „Mittel“.',
+   'Vor jedem Stück wird so vorgezählt, wie das Stück geht: „eins, zwei“, „eins, zwei, drei“ oder „eins, zwei, drei, vier“.'],
+  besser:['Jedes Stück steht jetzt in seiner richtigen Taktart und mit den richtigen Notenwerten, zum Beispiel der Trepak im Zweivierteltakt.',
+   'Am Klavier bei Tschaikowski, an der Celesta und am Kontrabass hörst du beim Selbstspielen nur noch dich selbst, außer du wählst die Begleitung.',
+   'Notizbuch, Notenpult und „Welches Stück passt?“ zeigen den Anfang eines Stücks groß und gut lesbar.'],
+  bekannt:['Sehr schnelle Tonfolgen in der Profi-Fassung spielen sich nach dem ersten Druck von selbst weiter. Wie sich das am Telefon anfühlt, hat noch niemand ausprobiert.',
+   'Niemand hat die neue Lautstärke der Begleitung bisher mit eigenen Ohren geprüft.',
+   'Beim Zusammensetzen der Notenblätter sind manche Streifen jetzt sehr lang und am Telefon schwer zu lesen. Ein neues Puzzle ersetzt sie bald.',
+   'In der einfachen Fassung spielt die Begleitung noch das Original. Eine Begleitung, die genau zu den einfachen Noten passt, fehlt noch.',
+   'Im Chinesischen und im Arabischen Tanz fehlen auch in der Profi-Fassung die ganz schnellen Läufe.']},
  {version:'0.28.0-alpha',datum:'18.12.2026',
   neu:['Der Drehorgelspieler auf dem Markt heißt jetzt Grischa. Er bittet dich zuerst, für ihn zu kurbeln, stellt sich dann vor und redet bei jedem Besuch über etwas anderes.',
    'In der Loge schaust du mit Pip auf die Bühne: Ihr bleibt an eurem Platz, und ein Tipp auf ein Zeichen spielt das Stück sofort.',

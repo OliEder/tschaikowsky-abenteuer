@@ -3,31 +3,53 @@
    ansicht/notenspiel/kern.js und rein.js und wird von der Werkstattseite werkstatt/takt/ genauso benutzt; hier steht das Fenster des Spiels darum:
    Erklärung beim ersten Mal, Einzählen und Runde (im Kern), Ergebnis mit Applaus, Einstellungen. Das Notenspiel gilt für alle Instrumente (Schlagwerk, Drehorgel und Melodieinstrumente);
    die Flöte hat dazu Stufen, in denen man die Tonhöhe drücken muss (nsStufeAngebot). Dazu die Wahl der Melodie an Klavier, Celesta und Kontrabass bei Tschaikowski (selbstSpielenAnbieten).
-   Enthält auf oberster Ebene: NS_MITSPIELEN, NS_KREUZE, nsInstrument, nsDatei, nsMitspielen, nsEinstellung, nsErklaerung, nsErklaerungToene, nsNaechstesTempo, nsStufeAngebot, nsBestSchluessel, nsErgebnis, notenspielFenster,
+   Enthält auf oberster Ebene: NS_MITSPIELEN, NS_KREUZE, nsKreuze, nsInstrument, nsDatei, nsEinfachDatei, nsMitspielen, nsEinstellung, nsErklaerung, nsErklaerungToene, nsNaechstesTempo, nsStufeAngebot, nsBestSchluessel, nsErgebnis, notenspielFenster,
    selbstSpielenAnbieten.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
 /* ---------- Notenspiel: reine Teile ---------- */
-/* Stücke, deren Zeitmarken je Note geprüft sind (Werkstatt, STUECKE): dort spielt das Kind zur Aufnahme mit („Mitspielen“), sonst „Selbst spielen“ aus den Noten des Katalogs */
+/* Alte Form des Katalogs (ohne takte): Stücke, deren Zeitmarken je Note geprüft sind (Werkstatt, STUECKE): dort kann das Kind zur Aufnahme mitspielen, sonst nur selbst spielen aus den Noten des Katalogs.
+   Neue Form (mit takte, den Takten der Partitur): jede Aufnahme, die diese Takte deckt; die Zeiten der Töne rechnet der Kern aus den Taktzeiten. */
 const NS_MITSPIELEN=['marsch','walzer'];
-/* Kreuze der Tonart am Schlüssel; fehlt ein Stück hier, stehen Vorzeichen an den einzelnen Noten */
+/* Kreuze der Tonart am Schlüssel; fehlt ein Stück hier, stehen Vorzeichen an den einzelnen Noten. Hat die Melodie im Katalog eine Tonart (tonart: Zahl der Kreuze, 0 oder mehr), gilt diese. */
 const NS_KREUZE={marsch:2,walzer:2};
+const nsKreuze=(mel,m)=>m&&Number.isInteger(m.tonart)&&m.tonart>=0?m.tonart:NS_KREUZE[mel]||0;
 /* Instrument eines Orts oder Notizbuch-Knopfs (id im Katalog) → Instrument des Kerns; null, wenn der Kern es nicht kennt */
 function nsInstrument(id){return id&&Object.prototype.hasOwnProperty.call(Takt.INSTRUMENTE,id)?id:null}
-/* Schlüssel der Aufnahme in zeiten.json: die gewünschte (datei), sonst die Fassung Klavier, Orchester, dann jede andere mit Zeitmarken der Takte; null, wenn keine da ist (rein) */
-function nsDatei(m,zeiten,datei){
-  const hat=k=>!!(k&&zeiten&&zeiten[k]&&Array.isArray(zeiten[k].takte)&&zeiten[k].takte.length>1);
+/* Schlüssel der Aufnahme in zeiten.json: die gewünschte (datei), sonst die Fassung Klavier, Orchester, dann jede andere mit Zeitmarken der Takte; null, wenn keine da ist (rein).
+   takte (wahlfrei, neue Form des Katalogs): [von, bis] der Fassung; nur eine Aufnahme, die diese Takte deckt, kommt in Frage. */
+function nsDatei(m,zeiten,datei,takte){
+  const hat=k=>!!(k&&zeiten&&zeiten[k]&&Array.isArray(zeiten[k].takte)&&zeiten[k].takte.length>1&&(!takte||Takt.deckt(zeiten[k],takte[0],takte[1])));
   if(hat(datei))return datei;
   for(const f of['klavier','orchester',...Object.keys((m&&m.klang)||{})]){const k=zeitenSchluessel(klangQuellen(m,f)[0]);if(hat(k))return k}
   return null}
-/* Gibt es zu diesem Stück Zeitmarken je Note, mit denen man zur Aufnahme mitspielen kann? (rein) */
-const nsMitspielen=(melId,e,m)=>NS_MITSPIELEN.includes(melId)&&!!e&&Array.isArray(e.melodie)&&!!m&&e.melodie.length>=m.noten.length;
+/* Gibt es eine Aufnahme der einfachen Fassung (der Strang medien rendert sie aus der Klangwerkstatt; ihr Name trägt „einfach“, etwa …-einfach-…mp3, und steht unter klang im Katalog)?
+   Dann ihr Schlüssel in zeiten.json, wenn sie die Takte deckt; sonst null (rein). Nur eine solche Aufnahme klingt wie das, was auf dem Bildschirm steht. */
+function nsEinfachDatei(m,zeiten,takte){
+  for(const f of Object.keys((m&&m.klang)||{})){
+    if(!/einfach/i.test(f)&&!/einfach/i.test(String(m.klang[f])))continue;
+    const k=zeitenSchluessel(klangQuellen(m,f)[0]);
+    if(k&&zeiten&&zeiten[k]&&(!takte||Takt.deckt(zeiten[k],takte[0],takte[1])))return k}
+  return null}
+/* Kann man zu dieser Aufnahme mitspielen? Alte Form: Zeitmarken je Note (nur Marsch und Walzer); neue Form: die Aufnahme deckt die Takte der Fassung (rein) */
+const nsMitspielen=(melId,e,m)=>{
+  if(!e||!m)return false;
+  if(m.takte)return Takt.deckt(e,m.takte[0],m.takte[1]);
+  return NS_MITSPIELEN.includes(melId)&&Array.isArray(e.melodie)&&e.melodie.length>=m.noten.length};
 /* Einstellungen einer Runde aus Ort bzw. Knopf (rein): mel Melodie-id, m Melodie, ins Instrument des Kerns, e Eintrag aus zeiten.json oder null, gemerkt der Speicher des Notenspiels,
-   tempo empfohlenes Tempo; Mitspielen mit Aufnahme, wo es Zeitmarken gibt, sonst Selbst spielen; Längenbalken an; die Runde so lang, dass das Stück einmal ganz erklingt */
-function nsEinstellung({mel,m,ins,datei,e,gemerkt,tempo}){
-  const g=gemerkt||{},mit=nsMitspielen(mel,e,m);
-  return{instrument:ins,schwer:Takt.hatTonhoehen(ins)?Takt.stufeWahl((g.schwerWahl||{})[ins]):1,stufe:mit?'mitspielen':'selbst',mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,klick:g.klick!==false,halten:false,mitzaehlen:g.mitzaehlen!==false,
-    stueck:{id:mel,datei,katalog:m,kreuze:NS_KREUZE[mel]||0},o:{fenster:.3,schwelle:100,schritt:.1,takte:99}}}
+   tempo empfohlenes Tempo, fassung (wahlfrei: sonst die gemerkte Wahl, sonst einfach: im Spiel gilt zuerst immer die einfache Fassung; Profi nur, wenn die Melodie profi hat), ohneAufnahme (wahlfrei: true am Klavier,
+   an Celesta und Kontrabass bei Tschaikowski: dort läuft ohne ausdrückliche Wahl keine Aufnahme mit). Die Voreinstellung ist „Selbst spielen“ (nur die eigenen Töne und der Klick); nur das Schlagwerk, das nur den Takt zeigt,
+   spielt wie bisher zur Aufnahme mit, wo es Zeitmarken gibt. „Mit Orchester“ (stufe 'mitspielen') ist bei Melodieinstrumenten eine eigene Wahl; in der einfachen Fassung klingt das Original dann leiser (orchLaut).
+   Längenbalken an; die Runde so lang, dass die Fassung einmal ganz erklingt */
+function nsEinstellung({mel,m,ins,datei,e,gemerkt,tempo,fassung,ohneAufnahme,zeiten}){
+  const g=gemerkt||{},fas=fassung==='profi'&&Takt.hatProfi(m)?'profi':fassung==='einfach'?'einfach':Takt.fassungWahl(g,mel,m),kat=Takt.katalogFassung(m,fas);
+  const eigen=fas==='einfach'?nsEinfachDatei(m,zeiten,kat.takte):null;   // Aufnahme der einfachen Fassung: Geschriebenes, Gespieltes und Gehörtes sind dasselbe
+  if(eigen){datei=eigen;e=zeiten[eigen]}
+  const mit=nsMitspielen(mel,e,kat);
+  const stufe=mit&&!ohneAufnahme&&(!Takt.melodisch(ins)||eigen)?'mitspielen':'selbst';
+  return{instrument:ins,schwer:Takt.hatTonhoehen(ins)?Takt.stufeWahl((g.schwerWahl||{})[ins]):1,stufe,mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,klick:g.klick!==false,halten:false,mitzaehlen:g.mitzaehlen!==false,
+    fassung:fas,profiMoeglich:Takt.hatProfi(m),eigeneAufnahme:!!eigen,begleitung:stufe==='mitspielen'?Takt.begleitungsStufe(g):'aus',
+    stueck:{id:mel,datei,katalog:kat,kreuze:nsKreuze(mel,kat)},o:{fenster:.3,schwelle:100,schritt:.1,takte:99}}}
 /* Text der Bedienung vor der ersten Runde, kurz und für Kinder (Kandidaten für die Vertonung: Wunsch an kern in docs/arbeit/ansicht.md; das Tamburin erklärt Pip erst nach dem ersten Spielen) */
 function nsErklaerung(ins,stufe){
   const zwei=Takt.INSTRUMENTE[ins]&&Takt.INSTRUMENTE[ins].knoepfe.length>1;
@@ -55,6 +77,7 @@ function nsErgebnis(e){
 
 /* ---------- Notenspiel: das Fenster ---------- */
 /* o: mel (Melodie-id), ins (Instrument-id: Drehorgel, Triangel, Tamburin, Kleine Trommel, Becken), datei (wahlfrei: Aufnahme-Schlüssel in zeiten.json, an der Drehorgel die Fassung des Orts),
+   selbst (wahlfrei: true = ohne ausdrückliche Wahl keine Aufnahme dazu, so am Klavier bei Tschaikowski),
    beiZu(gespielt) (wahlfrei): nach dem Schließen, gespielt = das Kind hat mindestens einmal gedrückt. Das Spiel setzt dafür keine Merkzeichen: Es gibt kein Scheitern, Punkte sind nur Anreiz. */
 function notenspielFenster(o){
   const m=KATALOG.melodien[o.mel],ins=nsInstrument(o.ins);if(!m||!ins)return;
@@ -76,10 +99,17 @@ ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antipp
   const knopf=(a,text,klasse='gold')=>`<button type="button" class="btn ${klasse} nsb" data-a="${a}">${text}</button>`;
   const chip=(a,text,an)=>`<button type="button" class="btn sm nschip ${an?'gold':'alt'}" data-a="${a}" aria-pressed="${an}">${text}</button>`;
   const fehlt=()=>zeigeBlatt(`<p class="nstext">Zu diesem Stück gibt es noch keine Zeitmarken.</p><div class="row2">${knopf('zu','Schließen','alt')}</div>`,'[data-a="zu"]');
+  /* Wahl der Fassung (nur, wenn die Melodie eine Profi-Fassung hat): Einfach oder Profi, je Stück gemerkt; die einfache gilt zuerst. Ein kurzer Satz sagt, was die gewählte ist. */
+  const fassungsZeile=()=>!einst.profiMoeglich?'':`<div class="nszeile nsfassung"><span>Fassung</span><div role="group" aria-label="Fassung">${Takt.FASSUNG_FOLGE.map(f=>chip('f:'+f,esc(Takt.FASSUNGEN[f].name),f===einst.fassung)).join('')}</div></div>
+<p class="nshinweis" data-hinweis="fassung">${esc(einst.fassung==='profi'?'Profi: '+Takt.FASSUNGEN.profi.hilfe+'.':'Einfach: '+Takt.FASSUNGEN.einfach.hilfe+'.')}</p>`;
+  const orchesterText=()=>einst.begleitung==='aus'?'Nur deine Töne und der Klick.':einst.fassung==='profi'||!Takt.melodisch(ins)||einst.eigeneAufnahme?'Das Orchester spielt leise im Hintergrund mit.':'Das Orchester spielt das Original leise im Hintergrund dazu.';
   /* Anfang: beim ersten Mal die Erklärung (Pip), danach nur „Los“ */
+  let ansicht='start';
   const zeigeStart=()=>{
-    const erst=!speicher().erklaert,erstTon=einst.schwer===2&&!speicher().erklaertToene;
+    ansicht='start';blatt.classList.remove('nseinst');
+    const erst=!speicher().erklaert,erstTon=einst.schwer===2&&!speicher().erklaertToene,laeufe=einst.fassung==='profi'&&kern.laeufeFuer(einst.stueck,ins,einst.tempo)>0;
     zeigeBlatt(`${erst||erstTon?`<div class="nspip"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc((erst?nsErklaerung(ins,einst.stufe):'')+(erst&&erstTon?' ':'')+(erstTon?nsErklaerungToene():''))}</p></div>`:`<p class="nstext">${einst.stufe==='selbst'?'Spiel im Kreis, so lange du magst.':'Spiel zur Aufnahme mit.'} Erst zählt es zwei Takte ein.</p>`}
+${laeufe?`<div class="nspip nslauf"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc(Takt.PIP_LAUF)}</p></div>`:''}${fassungsZeile()}
 <div class="row2">${knopf('los','▶ Los geht’s')}</div>`,'[data-a="los"]')};
   const start=()=>{
     kern.kontext();
@@ -102,13 +132,26 @@ ${stufe?`<p class="nstext nsstufe">${esc(stufe.frage)}</p><div class="row2">${kn
     if(stufe)blatt.querySelector('[data-a="stufe"]').dataset.nr=stufe.nr;
     blatt.querySelector('[data-a="schneller"]')&&(blatt.querySelector('[data-a="schneller"]').dataset.tempo=schneller)};
   const einstellungen=()=>{
+    ansicht='einst';blatt.classList.add('nseinst');
     const s=speicher(),t=einst.tempo;
     zeigeBlatt(`<h2 class="nsueber">Einstellungen</h2>
 <div class="nszeile"><span>Tempo</span><div role="group" aria-label="Tempo">${Takt.TEMPO_FOLGE.map(k=>chip('t:'+k,`${esc(Takt.TEMPI[k].name)} ${Math.round(Takt.TEMPI[k].rate*100)} %`,k===t)).join('')}</div></div>
-${einst.mitspielenMoeglich?`<div class="nszeile"><span>Spielen</span><div role="group" aria-label="Spielart">${chip('m:mitspielen','Mitspielen',einst.stufe==='mitspielen')}${chip('m:selbst','Selbst spielen',einst.stufe==='selbst')}</div></div>`:''}
+${fassungsZeile()}${einst.mitspielenMoeglich?`<div class="nszeile"><span>Begleitung</span><div role="group" aria-label="Begleitung">${Takt.BEGLEIT_FOLGE.map(b=>chip('b:'+b,esc(Takt.BEGLEIT_NAME[b]),einst.begleitung===b)).join('')}</div></div>
+<p class="nshinweis" data-hinweis="orchester">${esc(orchesterText())}</p>`:''}
 ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="group" aria-label="Stufe">${Takt.STUFEN.map(x=>chip('s:'+x.nr,esc(x.nr+' '+x.name),x.nr===einst.schwer)).join('')}</div></div>`:''}
 <div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${chip('mitz','Mitzählen',einst.mitzaehlen)}</div></div>
-<div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]')};
+<div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]');blatt.scrollTop=0};   // oben beginnen: Tempo und Fassung zuerst sehen
+  /* Die Fassung wechseln: Noten, Aufnahme, empfohlenes Tempo und Lautstärke des Orchesters richten sich nach ihr; die Wahl wird je Stück gemerkt */
+  const fassungSetzen=f=>{
+    einst.fassung=Takt.hatProfi(m)&&f==='profi'?'profi':'einfach';
+    const kat=Takt.katalogFassung(m,einst.fassung),zt=kern.zeiten();
+    einst.stueck.katalog=kat;einst.stueck.kreuze=nsKreuze(o.mel,kat);
+    const eigen=einst.fassung==='einfach'?nsEinfachDatei(m,zt,kat.takte):null;
+    einst.eigeneAufnahme=!!eigen;
+    const datei=eigen||nsDatei(m,zt,o.datei,kat.takte)||einst.stueck.datei,e=zt[datei];
+    einst.stueck.datei=datei;einst.mitspielenMoeglich=nsMitspielen(o.mel,e,kat);if(!einst.mitspielenMoeglich){einst.stufe='selbst';einst.begleitung='aus'}else if(einst.stufe==='mitspielen'&&einst.begleitung==='aus')einst.begleitung=Takt.begleitungsStufe(speicher());
+    const r=kern.tempoFuer(ins,einst.stueck);if(r)einst.tempo=r.tempo;
+    kern.fassungSpeichern(o.mel,einst.fassung)};
   blatt.addEventListener('click',e=>{
     const b=e.target.closest('[data-a]');if(!b||!kern)return;const a=b.dataset.a;
     if(a==='zu')return f.zu();
@@ -118,16 +161,21 @@ ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="grou
     if(a.startsWith('t:')){einst.tempo=a.slice(2);kern.tempoMerken(ins,einst.tempo);return einstellungen()}
     if(a==='stufe'){einst.schwer=+b.dataset.nr;kern.stufeMerken(ins,einst.schwer);return zeigeStart()}
     if(a.startsWith('s:')){einst.schwer=+a.slice(2);kern.stufeMerken(ins,einst.schwer);return einstellungen()}
-    if(a.startsWith('m:')){einst.stufe=a.slice(2);return einstellungen()}
+    if(a.startsWith('b:')){   // Begleitung: aus (allein spielen), leise oder mittel (die Aufnahme läuft leise mit; die Stärke wird gemerkt); „laut“ gibt es nicht
+      const w=a.slice(2);einst.begleitung=Takt.BEGLEITUNG[w]!==undefined?w:'aus';einst.stufe=einst.begleitung==='aus'?'selbst':'mitspielen';
+      if(einst.begleitung!=='aus'){const s=speicher();s.begleitungsstufe=einst.begleitung;kern.speicherSchreiben(s)}
+      return einstellungen()}
+    if(a.startsWith('f:')){fassungSetzen(a.slice(2));return ansicht==='start'?zeigeStart():einstellungen()}
     if(a==='balken'||a==='mitz'){const s=speicher(),feld=a==='balken'?'balken':'mitzaehlen';einst[feld]=!einst[feld];s[feld]=einst[feld];kern.speicherSchreiben(s);return einstellungen()}});
   f.ov.querySelector('[data-a="einst"]').onclick=()=>{if(!kern||!einst)return;if(kern.laeuft())kern.abbrechen();einstellungen()};
   kern=Notenspiel.erzeuge({host:bahn,wegSpiel:'audio/spiel/',wegStueck:'audio/stuecke/',instrument:ins,kontext:ktx,stumm:()=>!!P.mute,ruhig,escape:false,
     bestKey:(i,t,st,sw)=>nsBestSchluessel(st.id,i,t,sw),beiEnde:ergebnis,beiAbbruch:()=>{if(!tot&&einst)zeigeStart()}});
   kern.laden().then(()=>{
     if(tot)return;
-    const datei=nsDatei(m,kern.zeiten(),o.datei);if(!datei)return fehlt();
+    const fas=Takt.fassungWahl(kern.speicherLesen(),o.mel,m),takte=Takt.katalogFassung(m,fas).takte;
+    const datei=nsDatei(m,kern.zeiten(),o.datei,takte);if(!datei)return fehlt();
     const e=kern.zeiten()[datei];
-    einst=nsEinstellung({mel:o.mel,m,ins,datei,e,gemerkt:kern.speicherLesen()});
+    einst=nsEinstellung({mel:o.mel,m,ins,datei,e,gemerkt:kern.speicherLesen(),ohneAufnahme:!!o.selbst,zeiten:kern.zeiten()});
     const r=kern.tempoFuer(ins,einst.stueck);if(r)einst.tempo=r.tempo;
     kern.zeichneLeer();zeigeStart()}).catch(()=>{if(!tot)fehlt()})}
 /* Klavier bei Tschaikowski, Celesta und Kontrabass (spielbar): nach der Antwort „Selbst spielen“ mit allen gehörten und benannten Melodien, im Notenspiel */
@@ -140,5 +188,5 @@ function selbstSpielenAnbieten(id,weiter){
   f.ov.querySelectorAll('[data-mel]').forEach(b=>b.onclick=()=>{const m=r.melodien.find(x=>x.id===b.dataset.mel);W.naechsteAnsicht=true;f.zu();W.naechsteAnsicht=false;
     /* gespielt (mindestens ein Druck): Tschaikowski sagt seinen Satz; sonst ohne Satz weiter. Das Spiel setzt dafür keine Merkzeichen (WELT.spielen ist eine reine Abfrage). */
     if(!nsInstrument(r.instrument))return weiter();
-    notenspielFenster({mel:m.id,ins:r.instrument,beiZu:gespielt=>{if(gespielt&&m.lines.length){W.busy=true;sprich(m.lines,weiter)}else weiter()}})});
+    notenspielFenster({mel:m.id,ins:r.instrument,selbst:true,beiZu:gespielt=>{if(gespielt&&m.lines.length){W.busy=true;sprich(m.lines,weiter)}else weiter()}})});
   f.ov.querySelector('[data-mel]').focus()}
