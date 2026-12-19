@@ -149,3 +149,7 @@ Der Auftraggeber hat die Belege gelesen (Earl Grey, Tee in England, Karawanentee
 - Das Gespräch im Wortlaut (`teedame-gespräch`, wie gebaut) hat der Auftraggeber gelesen und freigegeben, „sofern wir keine weiteren Funde haben, die dem widersprechen“. Abgleich mit den zwei Textdurchsichten vom selben Tag: kein Widerspruch; die beiden Funde zur Teedame (zweideutiges „bei uns“, unbeantwortete Frage nach der Tasse Tee) sind im neuen Text schon gelöst.
 - Offen: ihr Name (Vorschläge Mrs. Whitmore, Mrs. Ashworth); bis dahin bleibt sie „die Teedame“.
 
+## 19.12.2026 (nachts): ElevenLabs mit bezahltem Tarif
+
+Der Auftraggeber hat sein Konto bei ElevenLabs auf den Tarif „Starter“ umgestellt (vom Konto gemeldet: 38 608 Credits im Monat, 10 Plätze für eigene Stimmen, davon 3 belegt: Tochter der Teedame, Lew Iwanow, Tschaikowski). Ein Credit entspricht einem Zeichen gesprochenem Text; ein Stimmentwurf mit drei Vorschauen kostet rund 1,2 Credits je Zeichen des Probetextes. Die Proben aus der Zeit des freien Kontos bleiben Proben und kommen nicht ins Spiel; fürs Spiel wird neu erzeugt. Vor der ersten Veröffentlichung einer Aufnahme liest der Auftraggeber die Lizenzbedingungen des Tarifs (Veröffentlichung, Nennung des Dienstes, was nach einer Kündigung gilt); das Ergebnis kommt nach `docs/medien.md`.
+
