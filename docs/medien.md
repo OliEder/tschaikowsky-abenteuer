@@ -1196,3 +1196,6 @@ Die Ein-Zopf-Dateien der Wellen 22 bis 24 (37 Prozent) sind nicht Ziel; die Zeit
 
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.
+
+## Stimmproben aller Sprechrollen (`docs/medien-quellen/stimmproben/`, 19.12.2026)
+Zur Auswahl der Stimmen, nicht im Spiel. 81 Proben (die 4 der Erzählerin und 77 neue, je Figur 2 bis 5) aus den fertigen Vorschauen (Demos) der Artlist-Stimmen zu Eleven v3, Sprache Deutsch (Artlist-Stimmen aus der Liste mit Filter „Deutsch“; 46 verschiedene Stimmen). Die Vorschauen sind nicht bearbeitet, nur für den Browser umkodiert (mono, 64 kbit/s, MP3, höchstens 15 s; die Demos dauern 3 bis 11 s). Es wurde nichts erzeugt, es wurden keine Credits verbraucht. Die Demos sagen einen eigenen Text, fast alle auf Englisch („Tell your story exactly how you imagine it …“); nur Otto, Lea und Ava sprechen Deutsch. Der Text steht je Probe in `stimmproben.json`. Die Seite `docs/darsteller.html` zeigt die Proben bei der Figur (Antworten des Kindes: bei `maedchen` und `junge`). Das Paket enthält sie nicht: `docs/` steht nicht in `paket.json` und `sw.js`. Die Dateien sind über die Website öffentlich erreichbar (die Seite trägt `noindex`); Nutzungsbedingungen der Vorschauen wurden nicht geprüft.

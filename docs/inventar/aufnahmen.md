@@ -100,7 +100,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | `audio/nk/walzer.mp3` | 30,0 s | 294 | Alte Aufnahme (Schellack) für die Kapitel der bisherigen Reise. | `CH[5].steps[1].explore[5].snd`, `CH[5].steps[7].clip` |
 | `audio/nk/zuckerfee.mp3` | 28,0 s | 274 | Alte Aufnahme (Schellack) für die Kapitel der bisherigen Reise. | `CH[5].steps[1].explore[4].snd`, `CH[5].steps[4].clip` |
 
-## Stimmproben (`docs/medien-quellen/stimmproben/`, 4, nicht im Spiel)
+## Stimmproben (`docs/medien-quellen/stimmproben/`, 81, nicht im Spiel)
 
 | Figur | Name | Wahl | Beschreibung | Datei |
 |---|---|---|---|---|
@@ -108,6 +108,83 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | erz | Ava |  | jugendlich, freundlich; muttersprachlich deutsch | `docs/medien-quellen/stimmproben/erz--2-ava.mp3` |
 | erz | Susi |  | die bisherige Stimme der alten Kapitelreise, hier mit Akzent „Deutsch“ | `docs/medien-quellen/stimmproben/erz--3-susi.mp3` |
 | erz | Violetta | gewählt | hell, fröhlich, mittleres Alter, leichter russischer Akzent | `docs/medien-quellen/stimmproben/erz--4-violetta.mp3` |
+| pip | Geplapper (Tattle) |  | Mädchenstimme (Jugendliche), keck, flink und schelmisch mit britischem Einschlag; Demo auf Englisch; keck und flink wie eine kleine Maus. | `docs/medien-quellen/stimmproben/pip--1-geplapper.mp3` |
+| pip | Funkeln (Twinkle) |  | Junge Frau, singende Wärme, die Kinder neugierig macht; Demo auf Englisch; singend und freundlich, für Kinder gemacht. | `docs/medien-quellen/stimmproben/pip--2-funkeln.mp3` |
+| pip | Sonnig (Sunny) |  | Junge Frau, süß, hell und sprudelnd; Demo auf Englisch; sprudelnd und hell, passt zur Zuversicht von Pip. | `docs/medien-quellen/stimmproben/pip--3-sonnig.mp3` |
+| pip | Quest |  | Jungenstimme (Jugendlicher), witzig und neugierig; Demo auf Englisch; wenn Pip ein Mäuserich sein soll: witzig und neugierig. | `docs/medien-quellen/stimmproben/pip--4-quest.mp3` |
+| pip | Ava - Youthful, Authentic and Friendly |  | Junge Frau, frisch und freundlich, muttersprachlich deutsch; Demo auf Deutsch und Englisch; deutsche Muttersprachlerin, die Aussprache wäre sicher. | `docs/medien-quellen/stimmproben/pip--5-ava.mp3` |
+| tsch | Weihnachtsmann (Santa) |  | Alter Mann, voll und tragend, warm und staunend; Demo auf Englisch; warm und vertraut, ein gütiger Komponist. | `docs/medien-quellen/stimmproben/tsch--1-weihnachtsmann.mp3` |
+| tsch | Father Christmas - Magical Storyteller |  | Alter Mann, festlicher Märchenerzähler, britisch (RP); Demo auf Englisch; gütiger Erzähler, etwas weltfremd und zerstreut denkbar. | `docs/medien-quellen/stimmproben/tsch--2-father-christmas.mp3` |
+| tsch | Otto - Casual and Normal |  | Mann mittleren Alters, ruhig, klar und natürlich, muttersprachlich deutsch; Demo auf Deutsch und Englisch; ruhiger Mann, Demo auf Deutsch, die Aussprache ist hörbar. | `docs/medien-quellen/stimmproben/tsch--3-otto.mp3` |
+| tsch | Wertschätzung (Esteem) |  | Mann, warm und weise, erzählend; Demo auf Englisch; warm und weise, ein Komponist, der von seiner Musik erzählt. | `docs/medien-quellen/stimmproben/tsch--4-wertschaetzung.mp3` |
+| dirigent | Alphatier (Alpha) |  | Mann mittleren Alters, dröhnend und charismatisch; Demo auf Englisch; dröhnend und mit Autorität, ein Dirigent, der den Saal füllt. | `docs/medien-quellen/stimmproben/dirigent--1-alphatier.mp3` |
+| dirigent | Horizont (Horizon) |  | Mann, vertrauenerweckend mit Autorität; Demo auf Englisch; ruhige Autorität, vertrauenerweckend bei der Probe. | `docs/medien-quellen/stimmproben/dirigent--2-horizont.mp3` |
+| dirigent | Tiefgang (Gravity) |  | Mann mittleren Alters, tief und seelenvoll, leicht rau; Demo auf Englisch; tief und beseelt, passend zu Musik und Ernst der Probe. | `docs/medien-quellen/stimmproben/dirigent--3-tiefgang.mp3` |
+| dirigent | Eifrig (Keen) |  | Mann mittleren Alters, zuversichtlich und sachlich; Demo auf Englisch; sachlich und zuversichtlich, ein Dirigent bei der Arbeit. | `docs/medien-quellen/stimmproben/dirigent--4-eifrig.mp3` |
+| drehorgel | Weihnachtsmann (Santa) |  | Alter Mann, voll und tragend, warm und staunend; Demo auf Englisch; alter Mann, warm; das Verschmitzte müsste die Regie bringen. | `docs/medien-quellen/stimmproben/drehorgel--1-weihnachtsmann.mp3` |
+| drehorgel | Father Christmas - Magical Storyteller |  | Alter Mann, festlicher Märchenerzähler, britisch (RP); Demo auf Englisch; alter Märchenerzähler, passt zu Grischas Geschichten. | `docs/medien-quellen/stimmproben/drehorgel--2-father-christmas.mp3` |
+| drehorgel | Ländlich (Rural) |  | Mann mittleren Alters, rau mit gedehntem Südstaaten-Klang; Demo auf Englisch; rau und bodenständig, ein Straßenmusikant. | `docs/medien-quellen/stimmproben/drehorgel--3-laendlich.mp3` |
+| drehorgel | Aufrufe (Views) |  | Mann, körnig und handwerklich, ein wenig stoisch; Demo auf Englisch; körnig und handwerklich, ein Mann mit Drehorgel und steifen Fingern. | `docs/medien-quellen/stimmproben/drehorgel--4-aufrufe.mp3` |
+| koenig | Liga (League) |  | Mann mittleren Alters, donnernd, britisch gefärbt, hochdramatisch; Demo auf Englisch; donnernd und eitel, polternd ohne zu gruseln. | `docs/medien-quellen/stimmproben/koenig--1-liga.mp3` |
+| koenig | Lustig (Wit) |  | Mann mittleren Alters, keck mit einer Spur Sarkasmus; Demo auf Englisch; keck mit Sarkasmus, der eitle Gegenspieler. | `docs/medien-quellen/stimmproben/koenig--2-lustig.mp3` |
+| koenig | Volltreffer (Jackpot) |  | Mann mittleren Alters, begeistert wie ein Marktschreier; Demo auf Englisch; begeistert und angeberisch wie ein Marktschreier. | `docs/medien-quellen/stimmproben/koenig--3-volltreffer.mp3` |
+| koenig | Schatten (Shadow) |  | Mann mittleren Alters, rau und heiser; Demo auf Englisch; rau und heiser, der dunkle Ton als Gegenpol. | `docs/medien-quellen/stimmproben/koenig--4-schatten.mp3` |
+| buch | Gelehrter (Professor) |  | Alter Mann, vertrauenerweckend und weise; Demo auf Englisch; alter Herr, vertrauenerweckend wie ein Gelehrter. | `docs/medien-quellen/stimmproben/buch--1-gelehrter.mp3` |
+| buch | Weihnachtsmann (Santa) |  | Alter Mann, voll und tragend, warm und staunend; Demo auf Englisch; alter Herr, warm und freundlich. | `docs/medien-quellen/stimmproben/buch--2-weihnachtsmann.mp3` |
+| buch | Father Christmas - Magical Storyteller |  | Alter Mann, festlicher Märchenerzähler, britisch (RP); Demo auf Englisch; alter Erzähler, passt zu einem Mann, der Bücher liebt. | `docs/medien-quellen/stimmproben/buch--3-father-christmas.mp3` |
+| buch | Christopher - Gentle and Trustworthy |  | Mann mittleren Alters, britisch, sanft und vertrauenswürdig; Demo auf Englisch; sanfter, vertrauenswürdiger Vorleser. | `docs/medien-quellen/stimmproben/buch--4-christopher.mp3` |
+| buch | Otto - Casual and Normal |  | Mann mittleren Alters, ruhig, klar und natürlich, muttersprachlich deutsch; Demo auf Deutsch und Englisch; ruhiger Mann, Demo auf Deutsch, die Aussprache ist hörbar. | `docs/medien-quellen/stimmproben/buch--5-otto.mp3` |
+| buehnenbauer | Aufrufe (Views) |  | Mann, körnig und handwerklich, ein wenig stoisch; Demo auf Englisch; körnig und handwerklich, brummiger Handwerker. | `docs/medien-quellen/stimmproben/buehnenbauer--1-aufrufe.mp3` |
+| buehnenbauer | Anker (Anchor) |  | Mann, stetig und kräftig, leise abenteuerlustig; Demo auf Englisch; stetig und kräftig, ein Mann, der anpackt. | `docs/medien-quellen/stimmproben/buehnenbauer--2-anker.mp3` |
+| buehnenbauer | Vertraut (Suburb) |  | Mann, verlässlich, freundlich und nahbar; Demo auf Englisch; verlässlich und freundlich, ein Mann wie ein Nachbar. | `docs/medien-quellen/stimmproben/buehnenbauer--3-vertraut.mp3` |
+| iwanow | Motivator (Mentor) |  | Mann mittleren Alters, ermutigend und stärkend; Demo auf Englisch; ermutigend und energisch, ein Ballettmeister bei der Probe. | `docs/medien-quellen/stimmproben/iwanow--1-motivator.mp3` |
+| iwanow | Fokus (Focus) |  | Mann mittleren Alters, geerdet und zielstrebig; Demo auf Englisch; zielstrebig und geerdet, ein Lehrer mit Plan. | `docs/medien-quellen/stimmproben/iwanow--2-fokus.mp3` |
+| iwanow | Engagement (Initiative) |  | Mann, hell und voller Energie; Demo auf Englisch; hell und voller Energie, zählt Takte mit Schwung. | `docs/medien-quellen/stimmproben/iwanow--3-engagement.mp3` |
+| instrumentenbauer | Entdecken (Explore) |  | Mann, weckt Neugier, erklärend und unterhaltsam; Demo auf Englisch; weckt Neugier und erklärt gern, ein Instrumentenbauer. | `docs/medien-quellen/stimmproben/instrumentenbauer--1-entdecken.mp3` |
+| instrumentenbauer | Balance |  | Mann, ruhig und besonnen; Demo auf Englisch; ruhig und besonnen, ein sorgfältiger Handwerker. | `docs/medien-quellen/stimmproben/instrumentenbauer--2-balance.mp3` |
+| instrumentenbauer | Pfad (Trail) |  | Mann, gleichmäßig und begleitend; Demo auf Englisch; gleichmäßig und begleitend, erklärt Schritt für Schritt. | `docs/medien-quellen/stimmproben/instrumentenbauer--3-pfad.mp3` |
+| haendlerin | Schwungvoll (Pep) |  | Frau, mühelos fröhlich, spaßig und einladend; Demo auf Englisch; fröhlich und einladend, eine Verkäuferin voller Zuckerwerk. | `docs/medien-quellen/stimmproben/haendlerin--1-schwungvoll.mp3` |
+| haendlerin | Mitteilung (Bulletin) |  | Frau, erzählt mit Wärme; Demo auf Englisch; erzählt mit Wärme, eine freundliche Händlerin. | `docs/medien-quellen/stimmproben/haendlerin--2-mitteilung.mp3` |
+| haendlerin | Lea - Clear and Feminine |  | Frau mittleren Alters, klar, muttersprachlich deutsch; Demo auf Deutsch und Englisch; klare Frau, Demo auf Deutsch, die Aussprache ist hörbar. | `docs/medien-quellen/stimmproben/haendlerin--3-lea.mp3` |
+| hafenarbeiter | Grenze (Edge) |  | Mann, roh und ungeschliffen; Demo auf Englisch; roh und ungeschliffen, ein Mann vom Kai. | `docs/medien-quellen/stimmproben/hafenarbeiter--1-grenze.mp3` |
+| hafenarbeiter | Adam - American, Dark and Tough |  | Mann mittleren Alters, hart und wettergegerbt, amerikanisch; Demo auf Englisch; hart und wettergegerbt (die Demo ist nur drei Sekunden lang). | `docs/medien-quellen/stimmproben/hafenarbeiter--2-adam.mp3` |
+| hafenarbeiter | Volltreffer (Jackpot) |  | Mann mittleren Alters, begeistert wie ein Marktschreier; Demo auf Englisch; laut und begeistert, eine Spur Marktschreier am Hafen. | `docs/medien-quellen/stimmproben/hafenarbeiter--3-volltreffer.mp3` |
+| teetochter | Aufrichtig (Candid) |  | Mädchenstimme (Jugendliche), ungekünstelt und vertraut; Demo auf Englisch; ein Mädchen, ungekünstelt und ein wenig aufgeregt. | `docs/medien-quellen/stimmproben/teetochter--1-aufrichtig.mp3` |
+| teetochter | Geplapper (Tattle) |  | Mädchenstimme (Jugendliche), keck, flink und schelmisch mit britischem Einschlag; Demo auf Englisch; keck und lebhaft. | `docs/medien-quellen/stimmproben/teetochter--2-geplapper.mp3` |
+| teetochter | Technik (Pixel) |  | Junge Frau, jung und energisch; Demo auf Englisch; jung und energisch, etwas älter klingend. | `docs/medien-quellen/stimmproben/teetochter--3-technik.mp3` |
+| wirtssohn | Vibes |  | Jungenstimme (Jugendlicher), cool, energisch und optimistisch; Demo auf Englisch; ein Junge, energisch und aufgeweckt. | `docs/medien-quellen/stimmproben/wirtssohn--1-vibes.mp3` |
+| wirtssohn | Quest |  | Jungenstimme (Jugendlicher), witzig und neugierig; Demo auf Englisch; ein Junge, witzig und neugierig. | `docs/medien-quellen/stimmproben/wirtssohn--2-quest.mp3` |
+| wirtssohn | Neugier (Curiosity) |  | Jungenstimme (Kind), neugierig und abenteuerlustig; Demo auf Englisch; ein kleiner Junge, neugierig. | `docs/medien-quellen/stimmproben/wirtssohn--3-neugier.mp3` |
+| schiffsjunge | Quest |  | Jungenstimme (Jugendlicher), witzig und neugierig; Demo auf Englisch; ein Junge, witzig und abenteuerlustig, passt zur Seefahrt. | `docs/medien-quellen/stimmproben/schiffsjunge--1-quest.mp3` |
+| schiffsjunge | Vibes |  | Jungenstimme (Jugendlicher), cool, energisch und optimistisch; Demo auf Englisch; ein Junge, cool und optimistisch. | `docs/medien-quellen/stimmproben/schiffsjunge--2-vibes.mp3` |
+| schiffsjunge | Neugier (Curiosity) |  | Jungenstimme (Kind), neugierig und abenteuerlustig; Demo auf Englisch; ein kleiner Junge, neugierig und abenteuerlustig. | `docs/medien-quellen/stimmproben/schiffsjunge--3-neugier.mp3` |
+| kolja | Vibes |  | Jungenstimme (Jugendlicher), cool, energisch und optimistisch; Demo auf Englisch; ein Junge, cool und energisch, ein Tänzer. | `docs/medien-quellen/stimmproben/kolja--1-vibes.mp3` |
+| kolja | Quest |  | Jungenstimme (Jugendlicher), witzig und neugierig; Demo auf Englisch; ein Junge, witzig, der auch mit dem Fehltritt gelassen umgeht. | `docs/medien-quellen/stimmproben/kolja--2-quest.mp3` |
+| kolja | Leichtigkeit (Mild) |  | Junger Mann, klar und unkompliziert; Demo auf Englisch; ein junger Mann, klar und unkompliziert (klingt älter als neun). | `docs/medien-quellen/stimmproben/kolja--3-leichtigkeit.mp3` |
+| kolja | Neugier (Curiosity) |  | Jungenstimme (Kind), neugierig und abenteuerlustig; Demo auf Englisch; ein kleiner Junge, neugierig (klingt jünger als Kolja). | `docs/medien-quellen/stimmproben/kolja--4-neugier.mp3` |
+| wirt | Fröhlich (Chipper) |  | Mann, freundlich und begeistert; Demo auf Englisch; freundlich und begeistert, ein Gastgeber. | `docs/medien-quellen/stimmproben/wirt--1-froehlich.mp3` |
+| wirt | Vertraut (Suburb) |  | Mann, verlässlich, freundlich und nahbar; Demo auf Englisch; verlässlich und freundlich, ein Wirt wie ein Nachbar. | `docs/medien-quellen/stimmproben/wirt--2-vertraut.mp3` |
+| wirt | Geschmeidig (Sleek) |  | Mann, charismatisch und glatt; Demo auf Englisch; charismatisch und glatt, ein redseliger Wirt. | `docs/medien-quellen/stimmproben/wirt--3-geschmeidig.mp3` |
+| teedame | Nähren (Nourish) |  | Frau, anmutig, ruhig und selbstsicher; Demo auf Englisch; anmutig und gelassen, eine Dame bei Tisch. | `docs/medien-quellen/stimmproben/teedame--1-naehren.mp3` |
+| teedame | Präzision (Precision) |  | Frau, klar und elegant; Demo auf Englisch; klar und elegant, eine feine Teedame. | `docs/medien-quellen/stimmproben/teedame--2-praezision.mp3` |
+| teedame | Wegweiser (Path) |  | Frau, klug und artikuliert, mit seelenvoller Tiefe; Demo auf Englisch; klug und seelenvoll, eine Teedame mit Tiefe. | `docs/medien-quellen/stimmproben/teedame--3-wegweiser.mp3` |
+| teedame | Lea - Clear and Feminine |  | Frau mittleren Alters, klar, muttersprachlich deutsch; Demo auf Deutsch und Englisch; klare Frau, Demo auf Deutsch, die Aussprache ist hörbar. | `docs/medien-quellen/stimmproben/teedame--4-lea.mp3` |
+| warja | Törtchen (Cupcake) |  | Mädchenstimme (Kind), süß und unschuldig; Demo auf Englisch; ein kleines Mädchen, süß und unschuldig (sechs Jahre). | `docs/medien-quellen/stimmproben/warja--1-toertchen.mp3` |
+| warja | Geplapper (Tattle) |  | Mädchenstimme (Jugendliche), keck, flink und schelmisch mit britischem Einschlag; Demo auf Englisch; ein keckes Mädchen, klingt älter als sechs. | `docs/medien-quellen/stimmproben/warja--2-geplapper.mp3` |
+| warja | Funkeln (Twinkle) |  | Junge Frau, singende Wärme, die Kinder neugierig macht; Demo auf Englisch; singend und freundlich, klingt wie für kleine Kinder erzählt. | `docs/medien-quellen/stimmproben/warja--3-funkeln.mp3` |
+| sonja | Törtchen (Cupcake) |  | Mädchenstimme (Kind), süß und unschuldig; Demo auf Englisch; ein kleines Mädchen, süß und unschuldig (vier Jahre). | `docs/medien-quellen/stimmproben/sonja--1-toertchen.mp3` |
+| sonja | Funkeln (Twinkle) |  | Junge Frau, singende Wärme, die Kinder neugierig macht; Demo auf Englisch; singend und freundlich, klingt wie für kleine Kinder erzählt. | `docs/medien-quellen/stimmproben/sonja--2-funkeln.mp3` |
+| sonja | Aufrichtig (Candid) |  | Mädchenstimme (Jugendliche), ungekünstelt und vertraut; Demo auf Englisch; ein Mädchen, ungekünstelt, klingt älter als vier. | `docs/medien-quellen/stimmproben/sonja--3-aufrichtig.mp3` |
+| matrose | Adam - American, Dark and Tough |  | Mann mittleren Alters, hart und wettergegerbt, amerikanisch; Demo auf Englisch; hart und wettergegerbt, ein Seemann (nur drei Sekunden Demo). | `docs/medien-quellen/stimmproben/matrose--1-adam.mp3` |
+| matrose | Ländlich (Rural) |  | Mann mittleren Alters, rau mit gedehntem Südstaaten-Klang; Demo auf Englisch; rau und bodenständig, ein Seemann mit Dehnung. | `docs/medien-quellen/stimmproben/matrose--2-laendlich.mp3` |
+| maedchen | Törtchen (Cupcake) |  | Mädchenstimme (Kind), süß und unschuldig; Demo auf Englisch; ein Kind, süß und unschuldig, für die Antworten des Kindes. | `docs/medien-quellen/stimmproben/maedchen--1-toertchen.mp3` |
+| maedchen | Aufrichtig (Candid) |  | Mädchenstimme (Jugendliche), ungekünstelt und vertraut; Demo auf Englisch; ein Mädchen, ungekünstelt. | `docs/medien-quellen/stimmproben/maedchen--2-aufrichtig.mp3` |
+| maedchen | Neutral |  | Neutrale Stimme (weder Mann noch Frau), weich, ruhig und zurückhaltend; Demo auf Englisch; neutral, weder Junge noch Mädchen: dieselbe Stimme für beide Spielfiguren. | `docs/medien-quellen/stimmproben/maedchen--3-neutral.mp3` |
+| maedchen | Neugier (Curiosity) |  | Jungenstimme (Kind), neugierig und abenteuerlustig; Demo auf Englisch; ein Kind (Junge), neugierig; als gemeinsame Kinderstimme denkbar. | `docs/medien-quellen/stimmproben/maedchen--4-neugier.mp3` |
+| junge | Neugier (Curiosity) |  | Jungenstimme (Kind), neugierig und abenteuerlustig; Demo auf Englisch; ein Kind, neugierig, für die Antworten des Kindes. | `docs/medien-quellen/stimmproben/junge--1-neugier.mp3` |
+| junge | Quest |  | Jungenstimme (Jugendlicher), witzig und neugierig; Demo auf Englisch; ein Junge, witzig und neugierig. | `docs/medien-quellen/stimmproben/junge--2-quest.mp3` |
+| junge | Vibes |  | Jungenstimme (Jugendlicher), cool, energisch und optimistisch; Demo auf Englisch; ein Junge, cool und optimistisch. | `docs/medien-quellen/stimmproben/junge--3-vibes.mp3` |
+| junge | Neutral |  | Neutrale Stimme (weder Mann noch Frau), weich, ruhig und zurückhaltend; Demo auf Englisch; neutral, weder Junge noch Mädchen: dieselbe Stimme für beide Spielfiguren. | `docs/medien-quellen/stimmproben/junge--4-neutral.mp3` |
 
 ## Sprachaufnahmen (`audio/vo/`, 172 Dateien)
 
