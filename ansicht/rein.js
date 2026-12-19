@@ -7,7 +7,7 @@
    ansicht.js im Hauptordner ist nur noch der Einstieg für Node. */
 /* Reine Hilfen: Geometrie, Tiefe, Flächen, Karte. Aus ansicht.js unverändert hierher verschoben (Umbau Schritt 1).
    Rechnen ohne Browser (in Node getestet): nächster Punkt auf der Laufbahn, Tiefenskalierung (Maßstab, Größe der Figuren), Flächen der Orte, Geometrie der Karte.
-   Enthält auf oberster Ebene: naechster, nebenFigur, NEBEN_FIGUR, nebenAbstand, pfad, strecke, laenge, punktBei, PROPORTION, MASSSTAB_MIN, massstab, skala, pipLinks, pipX, FIGUR_FAKTOR, figurHoehe, massBei, kindHoeheBei, PIP_VERSATZ, pipLageTiefe, flaechen, inFlaeche, sichtbareKarte, karteGeometrie.
+   Enthält auf oberster Ebene: naechster, nebenFigur, NEBEN_FIGUR, nebenAbstand, pfad, strecke, laenge, punktBei, PROPORTION, MASSSTAB_MIN, massstab, skala, pipLinks, pipX, FIGUR_FAKTOR, KIND_FAKTOR, figurHoehe, massBei, kindHoeheBei, PIP_VERSATZ, pipLageTiefe, flaechen, inFlaeche, sichtbareKarte, karteGeometrie.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
 /* ---------- Geometrie (rein, in Node testbar) ---------- */
@@ -74,7 +74,11 @@ const pipX=(links,gespiegelt)=>links!==gespiegelt?-14:7.9;
 /* Höhe einer Figur der Daten: eigene Höhe (hoehe, eine positive Zahl, in Einheiten der Szene und ohne Maßstab), sonst ein Erwachsener an seinem Fußpunkt im Maßstab des Raums */
 /* Höhe je Figur im Verhältnis zu einem stehenden Erwachsenen (K30: der Korrepetitor sitzt am Klavier, etwa 0,85) */
 const FIGUR_FAKTOR={korrepetitor:.85};
-const figurHoehe=(o,m=1)=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y,m)*PROPORTION.ERWACHSEN*(FIGUR_FAKTOR[o.figur]||1);
+/* Kinderfiguren: Höhe im Verhältnis zum Spielkind am selben Fußpunkt (nicht zu einem Erwachsenen). Gemessen an den Bildern (img/fig, alle 620 hoch, Kopf 100 bis 112 hoch wie beim
+   Spielkind, nur Wirtssohn mit rund 80 kleiner): Warja, Sonja und Kolja sind ältere Kinder als das Spielkind (etwas höher, der Kopf bleibt so groß wie sein Kopf), Kolja auf der Bank
+   hat denselben Kopf wie der stehende Kolja (das Bild enthält Bank und Krücke), die Kinder der Stadt liegen um 1. Der Wert gilt statt ERWACHSEN und FIGUR_FAKTOR. */
+const KIND_FAKTOR={warja:1.04,sonja:1.02,kolja:1.08,'kolja-bank':1.08,wirtssohn:1,teetochter:.98,schiffsjunge:.95};
+const figurHoehe=(o,m=1)=>typeof o.hoehe==='number'&&Number.isFinite(o.hoehe)&&o.hoehe>0?o.hoehe:skala(o.y,m)*(KIND_FAKTOR[o.figur]||PROPORTION.ERWACHSEN*(FIGUR_FAKTOR[o.figur]||1));
 
 /* ---------- Gang in die Tiefe (rein, in Node testbar; Auftrag A: Laufen) ---------- */
 /* Maßstab auf der Höhe y in einem Raum (wie WELT.massstabBei, begrenzt wie massstab): mit tiefe linear zwischen massUnten bei yUnten und massOben bei yOben, sonst der Maßstab des Raums */

@@ -548,7 +548,7 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
 
 /* ---------- Tiefenskalierung (A13b) ---------- */
 {
-  const{skala,figurHoehe,PROPORTION}=require('../ansicht.js');
+  const{skala,figurHoehe,PROPORTION,KIND_FAKTOR,FIGUR_FAKTOR}=require('../ansicht.js');
   const{RAEUME}=require('../raeume.js');
   const P=PROPORTION;
   test('skala: vorn HELD_VORN, hinten HELD_HINTEN, dazwischen linear, außerhalb geklammert',()=>{
@@ -578,8 +578,18 @@ test('notenbild: der Name kommt in die Beschriftung, wenn er da ist, und kann ke
     for(const[id,r]of Object.entries(RAEUME)){
       const m=r.massstab===undefined?1:r.massstab;
       for(const[,y]of r.weg){const h=skala(y,m);assert.ok(h>=P.HELD_HINTEN*m-1e-9&&h<=P.HELD_VORN*m+1e-9,id);assert.ok(y-h>=0,id+': Kopf im Bild')}
-      for(const o of r.orte.filter(o=>o.figur)){const h=figurHoehe(o,m);assert.ok(h>skala(o.y,m),id+'.'+o.id);assert.ok(o.y-h>=0,id+'.'+o.id+': Kopf im Bild')}
+      for(const o of r.orte.filter(o=>o.figur)){const h=figurHoehe(o,m);if(!KIND_FAKTOR[o.figur])assert.ok(h>skala(o.y,m),id+'.'+o.id);assert.ok(o.y-h>=0,id+'.'+o.id+': Kopf im Bild')}
     }
+  });
+  test('Kinderfiguren (KIND_FAKTOR): am selben Fußpunkt höchstens 10 Prozent größer oder kleiner als das Spielkind, Erwachsene bleiben ERWACHSEN, der Korrepetitor behält seinen Faktor',()=>{
+    for(const f of['warja','sonja','kolja','kolja-bank','wirtssohn','teetochter','schiffsjunge'])
+      for(const y of[64,80,92])for(const m of[1,1.4])assert.ok(Math.abs(figurHoehe({y,figur:f},m)/skala(y,m)-1)<=.1,f+' y='+y);
+    for(const f of Object.keys(KIND_FAKTOR))assert.ok(KIND_FAKTOR[f]<P.ERWACHSEN,f);
+    for(const f of['iwanow','wirt','teedame','hafenarbeiter','matrose','musiker','dirigent','x',undefined])nah(figurHoehe({y:86,figur:f}),skala(86)*P.ERWACHSEN,String(f));
+    nah(figurHoehe({y:86,figur:'korrepetitor'}),skala(86)*P.ERWACHSEN*.85);assert.equal(FIGUR_FAKTOR.korrepetitor,.85);
+    // jedes Kind steht in den Daten kleiner als jeder Erwachsene derselben Figurengruppe an seinem Fußpunkt
+    for(const f of Object.keys(KIND_FAKTOR))assert.ok(figurHoehe({y:80,figur:f})<figurHoehe({y:80,figur:'iwanow'})*.9,f);
+    nah(figurHoehe({y:80,figur:'warja',hoehe:20}),20); // eine eigene Höhe gilt weiter vor allem
   });
   test('Maßstab je Raum: skala und figurHoehe wachsen mit dem Maßstab, ohne oder mit Unbrauchbarem gilt 1, begrenzt auf 0,6 bis 2,2',()=>{
     const{massstab}=require('../ansicht.js');
