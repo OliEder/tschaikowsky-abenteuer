@@ -100,7 +100,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | `audio/nk/walzer.mp3` | 30,0 s | 294 | Alte Aufnahme (Schellack) für die Kapitel der bisherigen Reise. | `CH[5].steps[1].explore[5].snd`, `CH[5].steps[7].clip` |
 | `audio/nk/zuckerfee.mp3` | 28,0 s | 274 | Alte Aufnahme (Schellack) für die Kapitel der bisherigen Reise. | `CH[5].steps[1].explore[4].snd`, `CH[5].steps[4].clip` |
 
-## Stimmproben (`docs/medien-quellen/stimmproben/`, 81, nicht im Spiel)
+## Stimmproben (`docs/medien-quellen/stimmproben/`, 85, nicht im Spiel)
 
 | Figur | Name | Wahl | Beschreibung | Datei |
 |---|---|---|---|---|
@@ -108,6 +108,10 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | erz | Ava |  | jugendlich, freundlich; muttersprachlich deutsch | `docs/medien-quellen/stimmproben/erz--2-ava.mp3` |
 | erz | Susi |  | die bisherige Stimme der alten Kapitelreise, hier mit Akzent „Deutsch“ | `docs/medien-quellen/stimmproben/erz--3-susi.mp3` |
 | erz | Violetta | gewählt | hell, fröhlich, mittleres Alter, leichter russischer Akzent | `docs/medien-quellen/stimmproben/erz--4-violetta.mp3` |
+| pip | Geplapper (Tattle) (deutsch, Satz aus dem Spiel) |  | Erzeugt mit Eleven v3, Sprache Deutsch, Akzent der Stimme (British) unverändert; keck und flink, jugendliche Mädchenstimme. | `docs/medien-quellen/stimmproben/pip--de-geplapper.mp3` |
+| pip | Funkeln (Twinkle) (deutsch, Satz aus dem Spiel) |  | Erzeugt mit Eleven v3, Sprache Deutsch, Akzent der Stimme (American) unverändert; singende Wärme, junge Frau. | `docs/medien-quellen/stimmproben/pip--de-funkeln.mp3` |
+| pip | Geplapper (Tattle) (deutsch, leichter russischer Akzent) |  | Wie die Probe ohne Akzent, aber mit der Regieanweisung „[speaking German with a very slight Russian accent]“ am Textanfang (Eleven v3 liest sie nicht vor; ob und wie stark der Akzent wirkt, ist nicht geprüft). | `docs/medien-quellen/stimmproben/pip--de-geplapper-akzent.mp3` |
+| pip | Funkeln (Twinkle) (deutsch, leichter russischer Akzent) |  | Wie die Probe ohne Akzent, aber mit der Regieanweisung „[speaking German with a very slight Russian accent]“ am Textanfang (ob und wie stark der Akzent wirkt, ist nicht geprüft). | `docs/medien-quellen/stimmproben/pip--de-funkeln-akzent.mp3` |
 | pip | Geplapper (Tattle) |  | Mädchenstimme (Jugendliche), keck, flink und schelmisch mit britischem Einschlag; Demo auf Englisch; keck und flink wie eine kleine Maus. | `docs/medien-quellen/stimmproben/pip--1-geplapper.mp3` |
 | pip | Funkeln (Twinkle) |  | Junge Frau, singende Wärme, die Kinder neugierig macht; Demo auf Englisch; singend und freundlich, für Kinder gemacht. | `docs/medien-quellen/stimmproben/pip--2-funkeln.mp3` |
 | pip | Sonnig (Sunny) |  | Junge Frau, süß, hell und sprudelnd; Demo auf Englisch; sprudelnd und hell, passt zur Zuversicht von Pip. | `docs/medien-quellen/stimmproben/pip--3-sonnig.mp3` |
