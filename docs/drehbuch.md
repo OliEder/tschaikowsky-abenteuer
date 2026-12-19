@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit b91e0ad vom 2026-12-19
+Stand der Daten: Commit e5b13b3 vom 2026-12-19
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -79,7 +79,7 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 | `I` | Iwanow | 29 |
 | `R` | Kaffeehauswirt | 8 |
 | `O` | Kaffeehausmusiker | 0 |
-| `L` | Teedame | 8 |
+| `L` | Teedame | 11 |
 | `Y` | Tochter der Teedame | 13 |
 | `F` | Hafenarbeiter | 13 |
 | `M` | Matrose | 1 |
@@ -3674,15 +3674,28 @@ _Figur, unten in der Mitte im Bild · Kennung `teestube.teedame`_
 - <a id="kn-teestube-teedame-hallo"></a>**Abschnitt „Hallo“** `hallo`
   - `TEE-teedame-01` **Teedame:** Willkommen in meiner kleinen Teestube. Möchtest du eine Tasse Tee?
   - `TEE-teedame-02` **Teedame:** Der Samowar hält das Wasser den ganzen Tag heiß.
-  - Das Kind: **„Woher kommt der Tee?“**
+  - Das Kind: **„Woher kommt der Tee?“** _(nur, wenn das Kind „Nach Russland kam Tee aus …“ noch nicht gelesen hat)_
     - <a id="kn-teestube-teedame-tee"></a>**Abschnitt „Tee“** `tee`
-      - `TEE-teedame-03` **Teedame:** Mein Tee kommt aus China, auf einem langen Weg über Land, mit Kamelkarawanen.
-      - `TEE-teedame-04` **Teedame:** Darum heißt er bei uns auch Karawanentee.
-      - → Notizbuch: „Tee kam aus China auf …“ wird eingetragen (Grundwissen).
-      - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
-        - `TEE-teedame-05` **Teedame:** Woher der Tee kommt, steht in deinem Notizbuch. _(Wiederholung)_
+      - `TEE-teedame-03` **Teedame:** Mein Tee kommt aus China, auf einem langen Weg über Land, mit Kamelkarawanen. Darum heißt er hier in Russland auch Karawanentee.
+      - `TEE-teedame-04` **Teedame:** Ich komme aus England, wo der Tee mit Schiffen übers Meer kommt. Den Karawanentee habe ich erst hier lieben gelernt.
+      - → Notizbuch: „Nach Russland kam Tee aus …“ wird eingetragen (Grundwissen).
+      - Das Kind: **„Vermissen Sie England manchmal?“**
+        - <a id="kn-teestube-teedame-heimweh"></a>**Abschnitt „Heimweh“** `heimweh`
+          - `TEE-teedame-05` **Teedame:** Manchmal, ja. An solchen Tagen hole ich die Dose mit dem Tee von zu Hause hervor.
+          - `TEE-teedame-06` **Teedame:** Er ist schwarz und kräftig, mit einem Schuss Milch. Eine Tasse davon, und ich bin kurz wieder zu Hause.
+          - Das Kind: **„Das klingt gemütlich!“**
+            - → weiter bei „Hallo“ ([steht oben](#kn-teestube-teedame-hallo))
       - Das Kind: **„Danke!“**
         - → weiter bei „Hallo“ ([steht oben](#kn-teestube-teedame-hallo))
+  - Das Kind: **„Vermissen Sie England manchmal?“** _(nur, wenn das Kind „Nach Russland kam Tee aus …“ gelesen hat)_
+    - → weiter bei „Heimweh“ ([steht oben](#kn-teestube-teedame-heimweh))
+  - Das Kind: **„Gern, eine Tasse bitte!“**
+    - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
+    - <a id="kn-teestube-teedame-tasse"></a>**Abschnitt „Tasse“** `tasse`
+      - `TEE-teedame-07` **Teedame:** Sehr gern! Hier, bitte schön.
+      - `TEE-teedame-08` **Teedame:** Aber Vorsicht, die Tasse ist heiß!
+      - Das Kind: **„Danke schön!“**
+        - → Ende des Gesprächs
   - Das Kind: **„Auf Wiedersehen!“**
     - → Ende des Gesprächs
 
@@ -5376,7 +5389,7 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | <a id="nb-taenze_zugeordnet"></a>**Jeder Tanz im Reich der …** | Grundwissen | Jeder Tanz im Reich der Süßigkeiten steht für ein Land: Der Trepak für Russland, der Chinesische Tanz für China, der Arabische Tanz für Arabien und der Spanische Tanz für Spanien. | – |
 | <a id="nb-taenze_laender"></a>**Im Reich der Süßigkeiten steht …** | Grundwissen | Im Reich der Süßigkeiten steht jeder Tanz für eine Köstlichkeit aus einem fernen Land. Diese Länder hat sich Tschaikowski in seiner Musik ausgedacht, wie in einem Märchen. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow) |
 | <a id="nb-kaffee_herkunft"></a>**Kaffee kommt ursprünglich aus Afrika …** | Grundwissen | Kaffee kommt ursprünglich aus Afrika und Arabien. Im Ballett steht der Arabische Tanz für den Kaffee. | [Wirt (Kaffeehaus „Zur Silbernen Kanne“)](#ort-kaffeehaus-wirt) |
-| <a id="nb-tee_herkunft"></a>**Tee kam aus China auf …** | Grundwissen | Tee kam aus China auf einem langen Weg über Land, mit Karawanen. Im Ballett steht der Chinesische Tanz für den Tee. | [Teedame (Teestube)](#ort-teestube-teedame) |
+| <a id="nb-tee_herkunft"></a>**Nach Russland kam Tee aus …** | Grundwissen | Nach Russland kam Tee aus China auf einem langen Weg über Land, mit Karawanen. Nach England kam er mit Schiffen übers Meer. Im Ballett steht der Chinesische Tanz für den Tee. | [Teedame (Teestube)](#ort-teestube-teedame) |
 | <a id="nb-kakao"></a>**Aus Kakaobohnen macht man Schokolade. …** | Grundwissen | Aus Kakaobohnen macht man Schokolade. Im Ballett steht der Spanische Tanz für die Schokolade. | [Hafenarbeiter (Hafen)](#ort-hafen-hafenarbeiter) |
 | <a id="nb-newa_eis"></a>**Die Newa in Sankt Petersburg …** | Zusatzwissen | Die Newa in Sankt Petersburg friert jeden Winter zu, etwa von Anfang Dezember bis Anfang April. Dann kann kein Schiff mehr fahren. | [Hafenarbeiter (Hafen)](#ort-hafen-hafenarbeiter) |
 | <a id="nb-cafe_dominique"></a>**Das Café Dominique am Newski-Prospekt …** | Zusatzwissen | Das Café Dominique am Newski-Prospekt gab es seit 1841. Dort trafen sich die Schachspieler der Stadt. | [Versteckter Nussknacker (Vor dem Kaffeehaus)](#ort-kaffeehaus_aussen-nuss) |
@@ -6234,7 +6247,7 @@ Merkzeichen sind kleine Vermerke im Spielstand, an denen das Spiel erkennt, was 
 | `gelernt:spitzenschuhe` | „Spitzenschuhe“ ist gelesen und steht im Notizbuch. | [Bank mit Ballettschuhen (Ballettsaal)](#ort-ballettsaal-bank) | – |
 | `gelernt:suessigkeiten` | „Das Reich der Süßigkeiten“ ist gelesen und steht im Notizbuch. | [Händlerin (Süßwarenladen)](#ort-suesswaren-haendlerin) | [Marzipanschachtel (Süßwarenladen)](#ort-suesswaren-schachtel) |
 | `gelernt:taenze_laender` | „Im Reich der Süßigkeiten steht …“ ist gelesen und steht im Notizbuch. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt); [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow) | – |
-| `gelernt:tee_herkunft` | „Tee kam aus China auf …“ ist gelesen und steht im Notizbuch. | [Teedame (Teestube)](#ort-teestube-teedame) | – |
+| `gelernt:tee_herkunft` | „Nach Russland kam Tee aus …“ ist gelesen und steht im Notizbuch. | [Teedame (Teestube)](#ort-teestube-teedame) | [Teedame (Teestube)](#ort-teestube-teedame) |
 | `gelernt:tipp_beschreiben` | „Musik beschreiben (Tipp)“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Süßwarenladen)](#ort-suesswaren-nuss) | – |
 | `gelernt:tipp_fragen` | „Menschen fragen“ ist gelesen und steht im Notizbuch. | [Versteckter Nussknacker (Vor dem Mariinski-Theater)](#ort-theater_aussen-nuss) | – |
 | `gelernt:tipp_gehilfe` | „Die Zahlen des Gehilfen“ ist gelesen und steht im Notizbuch. | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) | [Drehorgelspieler (Weihnachtsmarkt)](#ort-markt-spieler) |
@@ -6659,14 +6672,14 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Räume | 24 |
 | Orte | 194 |
 | Gespräche | 27 |
-| Gesprächsabschnitte | 198 |
-| Antworten des Kindes in Gesprächen | 291 |
-| Gesprochene Zeilen in den Daten (Stellen) | 1489 |
-| davon im Drehbuch beschrieben | 1489 |
+| Gesprächsabschnitte | 200 |
+| Antworten des Kindes in Gesprächen | 296 |
+| Gesprochene Zeilen in den Daten (Stellen) | 1492 |
+| davon im Drehbuch beschrieben | 1492 |
 | davon unter „Noch nicht beschrieben“ | 0 |
-| Verschiedene Zeilen | 1286 |
-| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1489 |
-| Gegenprobe mit welt.js (Stellen) | 1489 |
+| Verschiedene Zeilen | 1289 |
+| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1492 |
+| Gegenprobe mit welt.js (Stellen) | 1492 |
 | Zeilen mit eigener Aufnahme | 0 |
 | Einträge „Gelernt“ | 61 |
 | Melodien | 10 |
@@ -6676,6 +6689,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit b91e0ad vom 2026-12-19
+Stand der Daten: Commit e5b13b3 vom 2026-12-19
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

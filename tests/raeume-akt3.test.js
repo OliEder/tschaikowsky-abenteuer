@@ -318,3 +318,67 @@ test('Trepak: der Katalog hat die Takte 1 bis 16 der Aufnahme im 2/4-Takt der Pa
   const pc=n=>({c:0,d:2,e:4,f:5,g:7,a:9,b:11}[n[0]]+(n.includes('#')?1:0));
   toene.forEach((e,i)=>assert.equal(e.midi%12,pc(p[i][0]),'Ton '+(i+1)+': gleiche Tonstufe'));
 });
+
+/* ---- Die Teedame kommt aus England (Entscheidung 19.12.2026): Herkunft, Heimweh-Tee, kein Verweissatz ---- */
+const teedame=()=>ort('teestube','teedame');
+const teeAmTisch=()=>{const z=imAkt3();z.raum='teestube';return z};
+/* ein Gespräch von Hand spielen, wie die Ansicht: Wissen wird nach der letzten Zeile gelesen, Antworten nach Text gewählt */
+const teeSpiele=(z,kid,...texte)=>{for(const t of texte){const k=WELT.knoten(z,RAEUME,'teedame',kid);if(k.wissen)WELT.gelesen(z,k.wissen);
+    const a=k.optionen.find(o=>o.text===t);assert.ok(a,'Antwort fehlt in '+kid+': '+t+' (da: '+k.optionen.map(o=>o.text).join(' | ')+')');
+    const w=WELT.waehle(z,RAEUME,'teedame',kid,a.i);assert.ok(w.ok);kid=w.weiter;if(!kid)return null}return kid};
+const teeOpt=(z,kid)=>WELT.knoten(z,RAEUME,'teedame',kid).optionen.map(o=>o.text);
+test('Teedame aus England: die Herkunft steht in zwei Sätzen im Gespräch über den Tee, ohne englische Wörter und ohne Namen; sie duzt das Kind, das Kind siezt sie',()=>{
+  const t=teedame().knoten.tee.lines.join(' ');
+  assert.match(t,/hier in Russland auch Karawanentee/);assert.ok(!/bei uns/.test(t),'„bei uns“ stimmt für eine Engländerin nicht mehr');
+  assert.match(t,/Ich komme aus England/);assert.match(t,/hier lieben gelernt/);assert.match(t,/Schiffen übers Meer/);
+  for(const[kid,n]of Object.entries(teedame().knoten))for(const l of n.lines){
+    assert.ok(l.startsWith('L|'),kid+': '+l);
+    assert.ok((l.slice(2).match(/[.!?](\s|$)/g)||[]).length<=2,kid+': höchstens zwei Sätze je Sprechblase: '+l);
+    assert.ok(!/\b(tea|earl|grey|lady|mrs|miss|sir|hello|thank|dear|my)\b/i.test(l),kid+': kein englisches Wort im Text: '+l);
+    assert.ok(!/\b(Mrs|Mister|Miss|Whitmore)\b/.test(l),kid+': ihr Name bleibt offen')}
+  for(const n of Object.values(teedame().knoten))for(const a of n.optionen)assert.ok(!/\b(du|dich|dir|dein)\b/i.test(a.text.replace(/Du /,'')),'das Kind siezt: '+a.text);
+});
+test('Teedame aus England: das Heimweh ist eine Nachfrage; sie erscheint nach der Auskunft über den Tee, wird einmal beantwortet und verschwindet danach',()=>{
+  const z=teeAmTisch();
+  assert.equal(WELT.ausloesen(z,RAEUME,'teedame').knoten,'hallo');
+  assert.deepEqual(teeOpt(z,'hallo'),['Woher kommt der Tee?','Gern, eine Tasse bitte!','Auf Wiedersehen!'],'vor der Auskunft keine Nachfrage nach England');
+  assert.equal(teeSpiele(z,'hallo','Woher kommt der Tee?'),'tee');
+  assert.deepEqual(teeOpt(z,'tee'),['Vermissen Sie England manchmal?','Danke!'],'die Nachfrage steht gleich nach der Auskunft');
+  assert.equal(teeSpiele(z,'tee','Danke!'),'hallo');
+  assert.deepEqual(teeOpt(z,'hallo'),['Vermissen Sie England manchmal?','Gern, eine Tasse bitte!','Auf Wiedersehen!'],'die Frage nach dem Tee ist weg, die Nachfrage bleibt, solange sie nicht beantwortet ist');
+  assert.equal(teeSpiele(z,'hallo','Vermissen Sie England manchmal?'),'heimweh');
+  const h=WELT.knoten(z,RAEUME,'teedame','heimweh').lines.join(' ');
+  assert.match(h,/Heimweh|Manchmal, ja/);assert.match(h,/Dose mit dem Tee von zu Hause/);assert.match(h,/schwarz und kräftig/);assert.match(h,/Schuss Milch/);
+  assert.ok(!/Earl|Bergamotte/.test(h),'kein Earl Grey im Text (ungeklärt, Auftraggeber entscheidet)');
+  assert.equal(teeSpiele(z,'heimweh','Das klingt gemütlich!'),'hallo');
+  assert.deepEqual(teeOpt(z,'hallo'),['Gern, eine Tasse bitte!','Auf Wiedersehen!'],'beide Fragen sind beantwortet und kommen nicht wieder');
+});
+test('Teedame aus England: die Nachfrage lässt sich auch gleich nach der Auskunft stellen und kommt danach nirgends wieder',()=>{
+  const z=teeAmTisch();
+  assert.equal(teeSpiele(z,'hallo','Woher kommt der Tee?','Vermissen Sie England manchmal?','Das klingt gemütlich!'),'hallo');
+  assert.deepEqual(teeOpt(z,'hallo'),['Gern, eine Tasse bitte!','Auf Wiedersehen!']);
+  assert.ok(!z.flaggen.akt3_ende&&!z.flaggen.tee_gehoert,'das Gespräch setzt keine Flagge und löst nichts aus');
+  assert.equal(teeSpiele(z,'hallo','Gern, eine Tasse bitte!','Danke schön!'),null,'die Tasse ist immer zu haben, auch wiederholt');
+  assert.deepEqual(teeOpt(z,'hallo'),['Gern, eine Tasse bitte!','Auf Wiedersehen!']);
+});
+test('Teedame aus England: kein Verweissatz auf das Notizbuch; die Frage nach dem Tee verschwindet, sobald das Wissen gelesen ist (wie bei Grischa)',()=>{
+  for(const[kid,n]of Object.entries(teedame().knoten)){assert.equal(n.verweis,undefined,kid+': kein verweis');
+    for(const l of n.lines)assert.ok(!/Notizbuch|schon (erzählt|gesagt|gefragt|gehört)|wie gesagt|das weißt du/i.test(l),kid+': '+l)}
+  const z=teeAmTisch();const k=WELT.knoten(z,RAEUME,'teedame','tee');assert.equal(k.wissen,'tee_herkunft');assert.equal(k.wiederholt,false);
+  WELT.gelesen(z,'tee_herkunft');assert.ok(!teeOpt(z,'hallo').includes('Woher kommt der Tee?'),'die beantwortete Frage wird nicht mehr angeboten');
+});
+test('Wissensfund tee_herkunft: ein Fund für Russland (über Land, Karawanen) und England (übers Meer), kein zweiter Fund zum Tee; er hängt nur an der Auskunft, nicht am Heimweh',()=>{
+  const w=KATALOG.wissen.tee_herkunft.text;
+  assert.match(w,/Russland.*über Land.*Karawanen/);assert.match(w,/England.*Schiffen übers Meer/);assert.match(w,/Chinesische Tanz/);
+  assert.deepEqual(Object.keys(KATALOG.wissen).filter(k=>/^tee/.test(k)),['tee_herkunft']);
+  assert.equal(teedame().knoten.tee.wissen,'tee_herkunft');assert.equal(teedame().knoten.heimweh.wissen,undefined);
+  assert.match(teedame().knoten.tee.lines.join(' '),/Schiffen übers Meer/,'was im Fund steht, hat die Teedame gesagt');
+});
+test('Teedame aus England: das Gespräch ändert nichts am Rätsel, an den Hinweisen oder am Fortschritt (keine Gabe, keine Flagge, kein Aktende, nur Nachfragen und Abschied)',()=>{
+  for(const[kid,n]of Object.entries(teedame().knoten))for(const a of n.optionen){
+    for(const k of Object.keys(a))assert.ok(['text','weiter','ende','nicht','braucht','immer'].includes(k),kid+': unerwarteter Schlüssel '+k);
+    assert.ok(a.ende||a.weiter,kid)}
+  const t=ort('teestube','teekarte');assert.equal(t.gibt,'blatt5_a');assert.deepEqual(t.braucht,['kennt:chinesisch']);assert.equal(t.flagge,'tee_gehoert');
+  assert.equal(t.hinweise.length,3);
+  assert.ok(!JSON.stringify(RAEUME.teestube.orte.find(o=>o.id==='teetochter')).match(/England|englisch/),'die Tochter widerspricht der Herkunft nicht (sie sagt nichts dazu)');
+});

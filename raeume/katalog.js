@@ -436,7 +436,7 @@ const KATALOG={
   taenze_zugeordnet:{text:'Jeder Tanz im Reich der Süßigkeiten steht für ein Land: Der Trepak für Russland, der Chinesische Tanz für China, der Arabische Tanz für Arabien und der Spanische Tanz für Spanien.'},
   taenze_laender:{text:'Im Reich der Süßigkeiten steht jeder Tanz für eine Köstlichkeit aus einem fernen Land. Diese Länder hat sich Tschaikowski in seiner Musik ausgedacht, wie in einem Märchen.'},
   kaffee_herkunft:{text:'Kaffee kommt ursprünglich aus Afrika und Arabien. Im Ballett steht der Arabische Tanz für den Kaffee.'},
-  tee_herkunft:{text:'Tee kam aus China auf einem langen Weg über Land, mit Karawanen. Im Ballett steht der Chinesische Tanz für den Tee.'},
+  tee_herkunft:{text:'Nach Russland kam Tee aus China auf einem langen Weg über Land, mit Karawanen. Nach England kam er mit Schiffen übers Meer. Im Ballett steht der Chinesische Tanz für den Tee.'},
   kakao:{text:'Aus Kakaobohnen macht man Schokolade. Im Ballett steht der Spanische Tanz für die Schokolade.'},
   newa_eis:{text:'Die Newa in Sankt Petersburg friert jeden Winter zu, etwa von Anfang Dezember bis Anfang April. Dann kann kein Schiff mehr fahren.',zusatz:true},
   cafe_dominique:{text:'Das Café Dominique am Newski-Prospekt gab es seit 1841. Dort trafen sich die Schachspieler der Stadt.',zusatz:true},
