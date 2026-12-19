@@ -89,10 +89,10 @@ test('Anfangsspannungen: mit Startzahl wiederholbar, mal zu locker, mal zu straf
     for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)assert.ok(Math.abs(c[i]-c[j])>=30,'verschieden weit');
   }
 });
-test('Saiten je Zahl und ihre Töne (c4, g4, c5, dazu g3)',()=>{
-  assert.deepEqual(H.saiten(4).map(s=>s.id),['g3','c4','g4','c5']);assert.deepEqual(H.saiten(3).map(s=>s.id),['c4','g4','c5']);assert.deepEqual(H.saiten(2).map(s=>s.id),['c4','g4']);
+test('Saiten je Zahl und ihre Töne (vier Saiten c, e, g, c′)',()=>{
+  assert.deepEqual(H.saiten(4).map(s=>s.id),['c4','e4','g4','c5']);assert.deepEqual(H.saiten(3).map(s=>s.id),['c4','e4','g4']);assert.deepEqual(H.saiten(2).map(s=>s.id),['c4','g4']);
   assert.equal(H.saiten(9).length,4);assert.equal(H.saiten(0).length,4);
-  near(H.saiten(4,435)[1].f0,H.sollFrequenz(60,435));
+  near(H.saiten(4,435)[0].f0,H.sollFrequenz(60,435));
   const f=H.saiten(4).map(s=>s.f0);for(let i=1;i<f.length;i++)assert.ok(f[i]>f[i-1]);
 });
 test('Samples: nächster Halbton, Name der Datei, Abspielrate höchstens 3 Prozent',()=>{
@@ -110,12 +110,12 @@ test('Einstellungen: Adresse lesen und schreiben, Grenzen, Standardwerte der Stu
   const g=H.werteLesen('?n=99&tol=0&tempo=9&fein=-1&start=0&klang=x&kammer=7&hilfe=2&weg2=a&max=9&auto=7&stufe=9');
   assert.equal(g.stufe,1);assert.equal(g.n,4);assert.equal(g.tol,2);assert.equal(g.tempo,.5);assert.equal(g.fein,.001);assert.equal(g.start,1);assert.equal(g.klang,'synth');assert.equal(g.kammer,440);
   assert.equal(g.hilfe,0);assert.equal(g.weg2,0);assert.equal(g.max,100);assert.equal(g.auto,2);
-  assert.equal(H.werteLesen('?n=abc').n,3);
+  assert.equal(H.werteLesen('?n=abc').n,4);
   const t=H.werteText(w);assert.match(t,/Stufe 2/);assert.match(t,/Saiten: 3/);assert.match(t,/±10 Cent/);assert.match(t,/435 Hz/);assert.match(t,/Startzahl: 42/);assert.match(t,/Harfentöne/);assert.match(t,/Skala an/);assert.match(t,/Saite und Stimmgabel/);
 });
 test('Stufen: Stufe 1 ist die Anfängerstufe mit allen Hilfen, Stufe 2 die erste Probe, Stufe 3 ohne Schein',()=>{
   const a=H.GRUND(1),b=H.GRUND(2),c=H.GRUND(3);
-  assert.deepEqual([a.n,a.tol,a.max],[3,15,200]);assert.deepEqual([a.skala,a.bauer,a.wellen,a.nah,a.auto,a.zahlen,a.schein],[1,1,1,1,1,1,1]);
+  assert.deepEqual([a.n,a.tol,a.max],[4,15,200]);assert.deepEqual([a.skala,a.bauer,a.wellen,a.nah,a.auto,a.zahlen,a.schein],[1,1,1,1,1,1,1]);
   assert.deepEqual([b.n,b.tol,b.max],[4,6,400]);assert.deepEqual([b.skala,b.bauer,b.wellen,b.nah,b.auto,b.zahlen,b.hilfe],[0,0,0,0,0,0,0]);assert.equal(b.schein,1);
   assert.deepEqual([c.n,c.tol],[4,6]);assert.equal(c.schein,0);assert.equal(c.skala+c.bauer+c.wellen+c.nah+c.auto+c.zahlen,0);
   assert.equal(H.STUFEN[1].name,'mit Hilfe');assert.equal(H.STUFEN[2].name,'mit Lichtschein');assert.equal(H.STUFEN[3].name,'nach Gehör');
@@ -177,12 +177,12 @@ test('Wellenbild: die Gabelwelle hat 7 Perioden, die Saitenwelle so viele, wie i
   assert.ok(Math.abs(H.wellenPerioden(H.spannungVonCent(-150))-7)>.5);                    // 150 Cent daneben: deutlich auseinander
 });
 test('Notenname und Zahlen: Name wie im Notenspiel, Ziel und jetzt folgen Spannung und Kammerton',()=>{
-  assert.deepEqual(H.notenNamen(['g3','c4','g4','c5']),{g3:'g',c4:'c',g4:'g\u2032',c5:'c\u2032'});          // ′ je höherer Oktave bei gleichem Namen, wie tonKnoepfe im Notenspiel
-  assert.deepEqual(H.notenNamen(['c4','g4','c5']),{c4:'c',g4:'g',c5:'c\u2032'});
-  const n=H.notenNamen(['g3','c4','g4','c5']);
+  assert.deepEqual(H.notenNamen(['c4','e4','g4','c5']),{c4:'c',e4:'e',g4:'g',c5:'c\u2032'});assert.deepEqual(H.notenNamen(['g3','c4','g4','c5']),{g3:'g',c4:'c',g4:'g\u2032',c5:'c\u2032'});          // ′ je höherer Oktave bei gleichem Namen, wie tonKnoepfe im Notenspiel
+  
+  const n=H.notenNamen(['c4','e4','g4','c5']);
   const s440=H.saiten(4,440),s435=H.saiten(4,435);
-  assert.deepEqual(s440.map(x=>H.anzeigeZahlen(x,1,n).ziel),[196,262,392,523]);assert.deepEqual(s435.map(x=>H.anzeigeZahlen(x,1,n).ziel),[194,259,388,517]);
-  const c4=s440[1];
+  assert.deepEqual(s440.map(x=>H.anzeigeZahlen(x,1,n).ziel),[262,330,392,523]);assert.deepEqual(s435.map(x=>H.anzeigeZahlen(x,1,n).ziel),[259,326,388,517]);
+  const c4=s440[0];
   assert.equal(H.anzeigeZahlen(c4,1,n).jetzt,262);assert.equal(H.anzeigeZahlen(c4,.81,n).jetzt,Math.round(261.6256*.9));   // Wurzel(0,81) = 0,9
   assert.equal(H.anzeigeZahlen(c4,1.44,n).jetzt,314);assert.equal(H.anzeigeZahlen(c4,1.44,n).note,'c');
   for(const s of [.5,.7,1,1.3,1.9])assert.ok(Number.isInteger(H.anzeigeZahlen(c4,s,n).jetzt));
@@ -238,10 +238,34 @@ test('Seite: Kopfzeilen, touch-action, kein Markieren, kein innerHTML, keine fre
 });
 test('Seite: Bedienelemente groß und beschriftet, Tastatur und Bildschirmleser',()=>{
   const html=fs.readFileSync(path.join(ordner,'index.html'),'utf8'),js=fs.readFileSync(path.join(ordner,'harfe.js'),'utf8');
-  assert.match(html,/id="stufen"/);assert.match(html,/id="skala"/);assert.match(html,/id="zahlenS"/);
+  assert.match(html,/id="stufen"/);assert.match(html,/id="skala"/);assert.match(html,/id="zahlen"/);assert.match(html,/id="bildrahmen"/);
   assert.match(html,/id="straffer"[^>]*aria-label=/);assert.match(html,/id="lockerer"[^>]*aria-label=/);
-  assert.match(html,/min-width:78px;min-height:84px/);                                   // große Knöpfe am Rand
+  assert.match(html,/\.halt\{min-width:0;min-height:44px/);                                  // große Knöpfe im dunklen Bereich rechts im Bild (mindestens 44 Pixel)
+  assert.match(html,/font-size:max\(16px/);                                                     // Beschriftungen mindestens 16 Pixel
   assert.match(html,/role="radiogroup"/);assert.match(html,/aria-live="polite"/);
   for(const k of ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',"' '",'Enter'])assert.ok(js.includes(k),k);
   assert.ok(js.includes("role:'radio'")&&js.includes('tabindex:0'));
+});
+test('Bild: die Harfe ist das Bild img/szenen/harfe-nah.jpg, vier Saiten zwischen den gemessenen Punkten, Stimmschlüssel und Stimmgabel als Bilder',()=>{
+  const js=fs.readFileSync(path.join(ordner,'harfe.js'),'utf8'),html=fs.readFileSync(path.join(ordner,'index.html'),'utf8');
+  for(const f of ['img/szenen/harfe-nah.jpg','img/gegenstaende/stimmschluessel.webp','img/gegenstaende/stimmgabel.webp'])assert.ok(fs.existsSync(path.join(__dirname,'..',f)),f);
+  const m=/const PUNKTE=\[(.*?)\];/.exec(js)[1], pts=[...m.matchAll(/\{x1:(\d+),y1:(\d+),x2:(\d+),y2:(\d+),kx:(\d+),ky:(\d+)\}/g)].map(a=>a.slice(1).map(Number));
+  assert.deepEqual(pts,[[372,392,375,638,372,347],[572,355,575,638,572,312],[786,355,785,638,786,312],[990,380,993,638,990,335]]);   // Maße aus dem Auftrag, in Bildpunkten
+  for(const [x1,y1,x2,y2,kx,ky] of pts){assert.ok(x1>=330&&x2<=1040&&y1>=300&&y2<=640&&ky<y1)}
+  assert.equal(pts.length,H.saiten(4).length);
+  assert.match(js,/harfe-nah\.jpg/);assert.match(js,/stimmschluessel\.webp/);assert.match(js,/stimmgabel\.webp/);
+  assert.match(html,/viewBox="0 0 1280 714"/);                                     // Seitenverhältnis des Bildes bleibt
+  assert.match(js,/Drehpunkt 39,2 \/ 136,7/);
+});
+test('Stimmschlüssel: Ruhelage schräg nach oben rechts, straffer dreht im Uhrzeigersinn, weich begrenzt',()=>{
+  near(H.schluesselWinkel(1),-35);
+  assert.ok(H.schluesselWinkel(1.3)>H.schluesselWinkel(1)&&H.schluesselWinkel(.7)<H.schluesselWinkel(1));
+  let alt=-1e9;for(let s=H.S_MIN;s<=H.S_MAX;s+=.01){const a=H.schluesselWinkel(s);assert.ok(a>=alt-1e-9);alt=a}
+  assert.ok(H.schluesselWinkel(H.S_MIN)>-126&&H.schluesselWinkel(H.S_MAX)<56);
+  assert.ok(H.schluesselWinkel(H.spannungVonCent(15))-H.schluesselWinkel(1)>.5);                    // schon im Zielbereich sichtbar
+});
+test('Seite: Tablet und Rechner: Schublade für die Einstellungen, Bühne nimmt den Platz, Beschriftungen mindestens 16 Pixel',()=>{
+  const html=fs.readFileSync(path.join(ordner,'index.html'),'utf8');
+  assert.match(html,/#rechts\{position:fixed/);assert.match(html,/id="einsttaste"/);assert.match(html,/aria-expanded="false"/);
+  assert.match(html,/#aktion button\{min-height:50px/);assert.match(html,/#stufen \.chip.*min-height|\.chip,\.knopf\{min-height:44px/);
 });

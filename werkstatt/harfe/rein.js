@@ -13,11 +13,11 @@ const Harfe=(()=>{
   const KLANG=['synth','sample'];
   const KAMMER=[440,435];
   /* Töne der Saiten: der Name steht für die Dateien in audio/spiel/harfe/ und für die MIDI-Nummer (c4 = 60, a4 = 69). */
-  const NOTEN={g3:55,c4:60,g4:67,c5:72};
-  const LISTEN={2:['c4','g4'],3:['c4','g4','c5'],4:['g3','c4','g4','c5']};
+  const NOTEN={g3:55,c4:60,e4:64,g4:67,c5:72};
+  const LISTEN={2:['c4','g4'],3:['c4','e4','g4'],4:['c4','e4','g4','c5']};
   /* Stufen: 1 „mit Hilfe“ (Voreinstellung, alle Hilfen an), 2 „mit Lichtschein“ (die erste Probe), 3 „nach Gehör“ (kein Schein). Die Hilfen sind einzeln schaltbar. */
   const STUFEN={
-    1:{name:'mit Hilfe',n:3,tol:15,max:200,skala:1,bauer:1,wellen:1,nah:1,auto:1,schein:1,hilfe:0,zahlen:1},
+    1:{name:'mit Hilfe',n:4,tol:15,max:200,skala:1,bauer:1,wellen:1,nah:1,auto:1,schein:1,hilfe:0,zahlen:1},
     2:{name:'mit Lichtschein',n:4,tol:6,max:400,skala:0,bauer:0,wellen:0,nah:0,auto:0,schein:1,hilfe:0,zahlen:0},
     3:{name:'nach Gehör',n:4,tol:6,max:400,skala:0,bauer:0,wellen:0,nah:0,auto:0,schein:0,hilfe:0,zahlen:0}};
   const GEMEINSAM={tempo:.15,fein:.004,klang:'synth',weg2:0,start:1,kammer:440,sperre2:0,frei:0};
@@ -44,7 +44,9 @@ const Harfe=(()=>{
   const schrill=zittern;                                              // dieselbe Größe für den Klang (Höhenanhebung)
   const schwingAmplitude=s=>1/Math.pow(klemme(s,S_MIN,S_MAX),.8);     // locker weit, straff eng (Faktor)
   const schwingFrequenz=s=>ZEIT_VIS*Math.sqrt(klemme(s,S_MIN,S_MAX)); // locker träge, straff schnell (sichtbar, in Hz)
-  const winkel=s=>420*(s-1);                                          // Drehung von Wirbel und Schlüssel in Grad (rechts herum = straffer)
+  const winkel=s=>420*(s-1);
+  /* Stimmschlüssel (Bild, waagerecht, Vierkant links): Ruhelage -35 Grad (schräg nach oben rechts), straffer = im Uhrzeigersinn, weich begrenzt auf rund -125 bis +55 Grad. */
+  const schluesselWinkel=s=>-35+90*Math.tanh(cent(klemme(s,S_MIN,S_MAX))/250);                                          // Drehung von Wirbel und Schlüssel in Grad (rechts herum = straffer)
 
   /* Halten ändert stetig, ein Tipp um einen Schritt. weg(dauer) ist die Spannungsänderung nach `dauer` Sekunden Halten (nach der Schwelle) ohne Verlangsamung. */
   function weg(dauer,tempo){
@@ -200,7 +202,7 @@ const Harfe=(()=>{
   }
 
   return{S_MIN,S_MAX,S_LOCKER,S_ZU_STRAFF,HALTE_SCHWELLE,ANLAUF,ANLAUF_START,PULS_MAX,KLANG,KAMMER,NOTEN,LISTEN,VOR,GRENZEN,TEXTE,
-    klemme,frequenz,sollFrequenz,cent,centVonFrequenz,spannungVonCent,schwebung,gestimmt,richtung,zustand,durchhang,zittern,schrill,schwingAmplitude,schwingFrequenz,winkel,
+    klemme,schluesselWinkel,frequenz,sollFrequenz,cent,centVonFrequenz,spannungVonCent,schwebung,gestimmt,richtung,zustand,durchhang,zittern,schrill,schwingAmplitude,schwingFrequenz,winkel,
     weg,anlauf,tempoFaktor,haltenSchritt,spannungNach,skalaPos,SKALA_R,imZiel,richtungsWort,wellenPerioden,WELLEN_N,STUFEN,GRUND,FLAGGEN,NAH_MIN,notenNamen,anzeigeZahlen,STAND_LEER,stufeFrei,standFertig,standWahl,standLesen,SPERRSATZ,FREISCHALT_SATZ,WISSEN_HZ,zufall,startSpannungen,saiten,scheinArt,scheinWert,sampleMidi,sampleName,werteLesen,werteSchreiben,werteText,ansage};
 })();
 if(typeof module!=='undefined')module.exports=Harfe;

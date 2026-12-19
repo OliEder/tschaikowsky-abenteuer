@@ -7,127 +7,120 @@
 <title>Harfe stimmen über die Spannung – Werkstatt</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0}
+html,body{margin:0;height:100%}
 html{touch-action:manipulation}
-body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;touch-action:manipulation;-webkit-text-size-adjust:100%}
+body{font-family:system-ui,sans-serif;background:#1b0f08;color:#2b2118;touch-action:manipulation;-webkit-text-size-adjust:100%;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 a{color:#7a2e1d}
 button,select,input{font:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,#harfe g.saite:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,#harfe g.saite:focus-visible,#gabelbild:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
 #harfe g.saite:focus{outline:none}
-#harfe g.saite:focus-visible .rahmen{stroke:#2a6fdb;stroke-width:3;opacity:1}
+#harfe g.saite:focus-visible .rahmen{stroke:#2a6fdb;stroke-width:6;opacity:1}
 /* Alles, was man drückt oder hält: kein Markieren, kein Kontextmenü beim langen Drücken, kein Zoom beim schnellen Tippen */
 #links,#links *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#oben{background:#fff;border-bottom:1px solid #e0d2b4;padding:4px 10px;font-size:.9rem}
-#oben summary{cursor:pointer;min-height:30px;display:flex;align-items:center;font-weight:700;color:#7a2e1d}
-#oben p{margin:.3em 0}
-#app{display:grid;grid-template-columns:minmax(0,1fr) 22rem}
-@media (min-aspect-ratio:1/1){body{display:flex;flex-direction:column;height:100dvh}#app{flex:1;min-height:0}}
-@media (max-aspect-ratio:1/1){#app{display:block;height:auto}}
-@media (max-height:480px) and (min-aspect-ratio:1/1){
-  #app{grid-template-columns:minmax(0,1fr) 15rem}
-  #oben{display:none}#oben2{display:block!important}
-  #links{padding:5px;gap:4px}
-  #sprech{font-size:.8rem;min-height:2.2em;padding:2px 6px}#sprech button{min-height:32px}
-  .halt{min-width:68px;font-size:.85rem}.halt svg{width:30px;height:30px}
-  #aktion button{min-height:42px;padding:0 9px;font-size:.88rem}
-  #meldung{font-size:.85rem;min-height:1.3em}
-}
-#links{min-height:0;position:relative;display:grid;gap:6px;padding:8px;color:#fff;
-  grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto auto;
-  grid-template-areas:"sprech sprech sprech" "lock harfe straff" "aktion aktion aktion" "meldung meldung meldung";
-  background:linear-gradient(#1b0f08ee,#1b0f08f2),url(../../img/szenen/instrumentenbauer.jpg) center/cover #1b0f08}
-@media (max-aspect-ratio:1/1){#links{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto;
-  grid-template-areas:"sprech sprech" "harfe harfe" "lock straff" "aktion aktion" "meldung meldung"}}
-#sprech{grid-area:sprech;display:flex;gap:8px;align-items:center;font-size:.92rem;min-height:2.4em;background:#fdf8eef2;color:#2b2118;border-radius:10px;padding:4px 8px}
+[hidden]{display:none!important}
+/* Kopfleiste: Stufen und Einstellungen */
+#stufen{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:5px 10px;background:#fff;border-bottom:1px solid #e0d2b4;flex:none}
+#stufen b{font-size:1rem;color:#7a2e1d}
+.chip,.knopf{min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer;font-size:1rem}
+.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+#stufen .chip[aria-disabled=true]{border-style:dashed;color:#8a7a68;background:#f4ecdc}
+#stufen .chip.neu{box-shadow:0 0 0 3px #e0a82e}
+#stufenhinweis{flex:1;min-width:14rem;font-size:.9rem;line-height:1.2;color:#5a4a38}
+#einsttaste{margin-left:auto}
+/* Bühne */
+#links{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 10px;color:#fff;background:radial-gradient(ellipse at 50% 40%,#3a2414,#1b0f08 75%)}
+#sprech{display:flex;gap:10px;align-items:center;font-size:1.1rem;min-height:3.2rem;background:#fdf8eef2;color:#2b2118;border-radius:12px;padding:5px 12px;flex:none}
 #sprech p{margin:0;flex:1}
 #sprech.schluss{border:3px solid #e0a82e}
 #sprech b{color:#7a2e1d}
-#sprech button{min-height:36px;padding:0 10px;border:2px solid #7a2e1d;border-radius:8px;background:#fff;color:#7a2e1d;cursor:pointer;white-space:nowrap}
-#harfewrap{grid-area:harfe;position:relative;min-height:0;min-width:0}
+#sprech button{min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:8px;background:#fff;color:#7a2e1d;cursor:pointer;white-space:nowrap;font-size:1rem}
+#bauerbild{width:46px;height:58px;object-fit:cover;object-position:50% 6%;border-radius:8px;flex:none;background:#e9dcc0}
+#buehne{flex:1;min-height:0;position:relative;overflow:hidden}
+#bildrahmen{position:absolute;overflow:visible;border-radius:6px;box-shadow:0 4px 22px #000a}
 #harfe{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-@media (max-aspect-ratio:1/1){#harfewrap{aspect-ratio:400/260}}
-.halt{grid-area:lock;align-self:center;height:min(100%,230px);min-width:78px;min-height:84px;border:3px solid #e0a82e;border-radius:16px;background:#e0a82e;color:#2b1a08;font-weight:800;font-size:.95rem;
+/* Steuerung im dunklen Bereich rechts im Bild: Skala, Knöpfe, Zahlen */
+#steuer{position:absolute;display:grid;gap:calc(var(--u,.8)*10);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;
+  grid-template-areas:"skala knoepfe" "zahlen zahlen";font-size:max(16px,calc(var(--u,.8)*20))}
+#steuer.ohneskala{grid-template-columns:1fr;grid-template-areas:"knoepfe" "zahlen"}
+#skalabox{grid-area:skala;display:none;min-height:0;min-width:0;background:#1b0f08c8;border:2px solid #e0a82e66;border-radius:12px;padding:2px}
+.mitskala #skalabox{display:block}
+#skala{width:100%;height:100%;display:block}
+#knoepfe{grid-area:knoepfe;display:grid;grid-template-rows:1fr 1fr;gap:calc(var(--u,.8)*10);min-height:0}
+#zahlen{grid-area:zahlen;color:#ffe9b0;line-height:1.3;white-space:pre;background:#1b0f08c8;border-radius:8px;padding:2px 8px;min-height:2.7em}
+.halt{min-width:0;min-height:44px;border:3px solid #e0a82e;border-radius:16px;background:#e0a82e;color:#2b1a08;font-weight:800;font-size:max(16px,calc(var(--u,.8)*20));
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 6px}
-.halt svg{width:36px;height:36px}
-#straffer{grid-area:straff}
-@media (max-aspect-ratio:1/1){.halt{height:84px;align-self:auto}}
+.halt svg{width:min(60%,calc(var(--u,.8)*62));height:auto;max-height:55%}
+#straffer{grid-row:1}#lockerer{grid-row:2}
 .halt:active,.halt.gedrueckt{background:#fff1c4;border-color:#fff1c4;transform:scale(.97)}
 .halt.tipp{box-shadow:0 0 0 4px #fff,0 0 14px 6px #ffe08a}
-#aktion{grid-area:aktion;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-#aktion button{min-height:46px;padding:0 12px;border:2px solid #f3dc9c;border-radius:12px;background:#3a2414;color:#fdf3d8;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-#aktion button svg{width:26px;height:26px}
-#aktion button.klingt svg{animation:zittern .12s linear infinite}
-@keyframes zittern{50%{transform:translateX(1.5px)}}
-@media (prefers-reduced-motion:reduce){#aktion button.klingt svg{animation:none}#aktion button.klingt{background:#6a4420}}
-#aktion button:active,#aktion button.klingt{background:#6a4420}
-#meldung{grid-area:meldung;min-height:1.5em;font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 14px}
-#meldung #ansage{color:#fff}
-#warn{color:#ffd27a;font-weight:700}
-
-#stufen{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:4px 8px;background:#fff;border-bottom:1px solid #e0d2b4}
-#stufen b{font-size:.85rem;color:#7a2e1d}
-#stufen .chip{min-height:34px;padding:0 10px;font-size:.86rem}
-#stufen .chip[aria-disabled=true]{border-style:dashed;color:#8a7a68;background:#f4ecdc}
-#stufen .chip.neu{box-shadow:0 0 0 3px #e0a82e}
-#stufenhinweis{flex:1;min-width:11rem;font-size:.74rem;line-height:1.15;color:#5a4a38}
-#links.mitskala{grid-template-columns:minmax(0,1fr) clamp(104px,13vw,170px) minmax(78px,auto);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto auto;
-  grid-template-areas:"sprech sprech sprech" "harfe skala straff" "harfe skala lock" "aktion aktion aktion" "meldung meldung meldung"}
-.mitskala .halt{height:auto;align-self:stretch;min-height:60px}
-@media (max-aspect-ratio:1/1){#links.mitskala{grid-template-columns:104px 1fr;grid-template-rows:auto auto minmax(88px,auto) minmax(88px,auto) auto auto;
-  grid-template-areas:"sprech sprech" "harfe harfe" "skala straff" "skala lock" "aktion aktion" "meldung meldung"}
-  .mitskala .halt{height:auto}}
-#skalabox{grid-area:skala;display:none;flex-direction:column;min-height:0;min-width:0;align-items:stretch}
-.mitskala #skalabox{display:flex}
-#skala{flex:1;min-height:0;width:100%;display:block}
-#zahlenS{font-size:.72rem;line-height:1.3;color:#ffe9b0;text-align:center;white-space:nowrap;min-height:2.6em}
-#zahlen2{font-size:.82rem;color:#ffe9b0}
-.halt .pfeil{display:none;width:44px;height:44px}
-.mitskala .halt .pfeil{display:block}.mitskala .halt .dreh{display:none}
-#bauerbild{width:40px;height:50px;object-fit:cover;object-position:50% 6%;border-radius:8px;flex:none;background:#e9dcc0}
+.halt .dreh{display:none}
 .hervor{animation:hervor 1.1s ease-in-out infinite;outline:4px solid #2a6fdb;outline-offset:2px}
 @keyframes hervor{50%{outline-color:#9cc4ff}}
-.halt.tipp.puls .pfeil,.halt.tipp.puls .dreh{animation:pulsiert 1.2s ease-in-out infinite}
-@keyframes pulsiert{50%{transform:scale(1.22)}}
-@media (prefers-reduced-motion:reduce){.hervor,.halt.tipp.puls .pfeil,.halt.tipp.puls .dreh{animation:none}}
-.halt.hervor{outline-offset:3px}
-#rechts{overflow:auto;padding:8px 10px 18px;min-height:0;font-size:.92rem}
+.halt.tipp.puls svg{animation:pulsiert 1.2s ease-in-out infinite}
+@keyframes pulsiert{50%{transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.hervor,.halt.tipp.puls svg{animation:none}}
+/* Aktionen und Meldungen unter dem Bild */
+#aktion{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;flex:none}
+#aktion button{min-height:50px;padding:0 16px;border:2px solid #f3dc9c;border-radius:12px;background:#3a2414;color:#fdf3d8;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:1.05rem}
+#aktion button svg{width:28px;height:28px}
+#aktion button img{height:36px;width:auto;display:block}
+#aktion button:active,#aktion button.klingt{background:#6a4420}
+#meldung{display:flex;flex-wrap:wrap;gap:4px 16px;min-height:1.5em;font-size:1.05rem;flex:none}
+#meldung #ansage{color:#fff}
+#warn{color:#ffd27a;font-weight:700}
+#zahlen2{color:#ffe9b0}
+/* Einstellungen: Schublade rechts */
+#rechts{position:fixed;top:0;right:0;bottom:0;width:min(24rem,92vw);overflow:auto;padding:10px 12px 24px;background:#fdf8ee;color:#2b2118;font-size:.95rem;z-index:20;box-shadow:-6px 0 24px #000a;transform:translateX(105%);transition:transform .2s}
+#rechts.offen{transform:none}
+@media (prefers-reduced-motion:reduce){#rechts{transition:none}}
 h1{font-size:1.15rem;margin:2px 0 6px}
 h2{font-size:.95rem;margin:12px 0 4px;color:#7a2e1d}
 .zeile{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:5px 0}
 .zeile>b{min-width:5.2rem}
-.chip,.knopf{min-height:40px;padding:0 11px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer}
-.chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
-[hidden]{display:none!important}
-.sl{display:grid;grid-template-columns:5.6rem 1fr 3.6rem;gap:2px 6px;align-items:center;margin:4px 0}
+#rechts .chip,#rechts .knopf{min-height:40px;padding:0 11px}
+.sl{display:grid;grid-template-columns:5.6rem 1fr 4.6rem;gap:2px 6px;align-items:center;margin:4px 0}
 .sl input{min-width:0;min-height:32px}
 .sl output{text-align:right;font-variant-numeric:tabular-nums}
 details{margin:8px 0}
 #rechts summary{cursor:pointer;min-height:34px;display:flex;align-items:center;font-weight:700;color:#7a2e1d}
 select,input[type=number]{min-height:36px;max-width:100%}
 pre{white-space:pre-wrap;word-break:break-word;font-size:.78rem;background:#fff;border:1px solid #e0d2b4;padding:6px;margin:4px 0}
-.klein{font-size:.82rem}
+.klein{font-size:.85rem}
 ul,ol{margin:.3em 0;padding-left:1.3em}
+#schliessen{float:right}
+/* Telefon quer: es muss nur funktionieren */
+@media (max-height:480px){
+  #stufen{padding:2px 6px;gap:2px 6px;flex-wrap:nowrap}#stufen b{display:none}#stufen .chip,#einsttaste{min-height:34px;padding:0 8px;font-size:.8rem;white-space:nowrap}#stufenhinweis{font-size:.66rem;min-width:6rem}
+  #links{padding:3px 6px;gap:3px}
+  #sprech{font-size:.82rem;min-height:2.4rem;padding:2px 8px}#sprech button{min-height:34px;font-size:.82rem}#bauerbild{width:34px;height:42px}
+  #aktion button{min-height:40px;padding:0 10px;font-size:.88rem}#aktion button img{height:28px}
+  #meldung{font-size:.85rem;min-height:1.2em}
+}
 </style>
 </head>
 <body>
-<div id="stufen" role="group" aria-label="Stufe wählen"><b>Stufe</b><span id="stufenchips" style="display:contents"></span><span id="stufenhinweis" role="status"></span></div>
-<details id="oben" open>
-<summary>Was du hier ausprobieren sollst (Probe, nur zum Erproben)</summary>
-<p>Die Stufe wählst du oben. <b>Stufe 1 „mit Hilfe“</b> (Voreinstellung): drei Saiten, leicht verstimmt. Halte „straffer“ oder „lockerer“ gedrückt, bis der Zeiger der Skala im grünen Feld steht; der Instrumentenbauer sagt dir die Richtung, die zwei Wellen decken sich, und die Saite klingt beim Loslassen. <b>Stufe 2 „mit Lichtschein“</b>: vier Saiten, du hörst auf das Wummern gegen die Stimmgabel und siehst den Schein an der Saite. <b>Stufe 3 „nach Gehör“</b> wird frei, wenn Stufe 2 einmal ganz gestimmt ist. Jede Hilfe lässt sich rechts einzeln schalten, auch als Text zum Kopieren. Prüfe, ob man in drei Sekunden versteht, was zu tun ist, ob man der Saite die Spannung ansieht und ob die Bedienung am Telefon (quer) mit dem Daumen gut geht.</p>
-</details>
-<div id="app">
+<div id="stufen" role="group" aria-label="Stufe wählen"><b>Stufe</b><span id="stufenchips" style="display:contents"></span><span id="stufenhinweis" role="status"></span><button id="einsttaste" class="knopf" type="button" aria-expanded="false" aria-controls="rechts">Einstellungen</button></div>
 <main id="links">
   <div id="sprech" role="status"><img id="bauerbild" src="../../img/fig/instrumentenbauer.webp" alt="" hidden><p id="sprechtext"><b>Instrumentenbauer:</b> <span id="satz"></span></p><button id="weiter" type="button">Weiter ›</button><button id="ueberspringen" type="button" hidden>Einführung überspringen</button><button id="naechste" type="button" hidden></button><button id="neu" type="button" hidden>Noch einmal, neu verstimmt</button></div>
-  <div id="harfewrap"><svg id="harfe" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" role="radiogroup" aria-label="Saiten der Harfe, wähle eine Saite"></svg></div>
-  <div id="skalabox"><svg id="skala" viewBox="0 0 104 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div id="zahlenS" hidden></div></div>
-  <button id="lockerer" class="halt" type="button" aria-label="lockerer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein" style="grid-area:lock"></button>
-  <button id="straffer" class="halt" type="button" aria-label="straffer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
+  <div id="buehne">
+    <div id="bildrahmen"><svg id="harfe" viewBox="0 0 1280 714" preserveAspectRatio="xMidYMid meet" role="radiogroup" aria-label="Saiten der Harfe, wähle eine Saite"></svg></div>
+    <div id="steuer">
+      <div id="skalabox"><svg id="skala" viewBox="0 0 92 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
+      <div id="knoepfe">
+        <button id="straffer" class="halt" type="button" aria-label="straffer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
+        <button id="lockerer" class="halt" type="button" aria-label="lockerer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
+      </div>
+      <div id="zahlen" hidden></div>
+    </div>
+  </div>
   <div id="aktion"></div>
   <div id="meldung"><span id="zahlen2" hidden></span><span id="ansage" role="status" aria-live="polite"></span><span id="warn" role="status" aria-live="polite"></span></div>
 </main>
-<aside id="rechts">
-  <details id="oben2" style="display:none"></details>
+<aside id="rechts" aria-label="Einstellungen der Werkstatt">
+  <button id="schliessen" class="knopf" type="button">Schließen</button>
   <h1>Harfe stimmen über die Spannung</h1>
+  <details id="oben"><summary>Was du hier ausprobieren sollst (Probe, nur zum Erproben)</summary>
+  <p class="klein">Die Stufe wählst du oben. <b>Stufe 1 „mit Hilfe“</b> (Voreinstellung): Halte „straffer“ oder „lockerer“ gedrückt, bis der Zeiger der Skala im grünen Feld steht; der Instrumentenbauer sagt dir die Richtung, die zwei Wellen decken sich, und die Saite klingt beim Loslassen. <b>Stufe 2 „mit Lichtschein“</b>: du hörst auf das Wummern gegen die Stimmgabel und siehst den Schein an der Saite. <b>Stufe 3 „nach Gehör“</b> wird frei, wenn Stufe 2 einmal ganz gestimmt ist. Jede Hilfe lässt sich unten einzeln schalten, auch als Text zum Kopieren. Prüfe, ob man in drei Sekunden versteht, was zu tun ist, ob sich Saiten, Zeiger und Markierungen vom Bild abheben und ob die Bedienung am Tablet und am Rechner gut geht.</p></details>
   <p class="klein">Werkstatt-Probe (Regel 14), nicht im Spiel. Tastatur: Tab oder Pfeil links/rechts wählt die Saite, Pfeil hoch/runter (halten oder tippen) strafft und lockert, Leertaste zupft, G Stimmgabel, B beide zusammen, Eingabe prüft.</p>
   <h2>Einstellungen</h2>
   <div id="einst"></div>
@@ -135,8 +128,7 @@ ul,ol{margin:.3em 0;padding-left:1.3em}
   <details><summary>Einstellungen als Text zum Kopieren</summary><pre id="kopie"></pre><button id="kopieren" class="knopf" type="button">Text kopieren</button></details>
   <details><summary>Messwerte (verraten die Lösung)</summary><pre id="mess"></pre></details>
 </aside>
-</div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="weich" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="260"><feGaussianBlur stdDeviation="5"/></filter><filter id="weichRund" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="weich" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="714"><feGaussianBlur stdDeviation="9"/></filter><filter id="weichRund" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter></defs></svg>
 <script src="rein.js"></script>
 <script src="ton.js"></script>
 <script src="harfe.js"></script>
