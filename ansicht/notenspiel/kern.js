@@ -16,13 +16,15 @@
      beiEnde(e)   eine Runde ist zu Ende: {art:'runde'|'kreis', erg|liste, probe, stufe, instr, tempo, o}
      beiAbbruch() Stopp oder Escape ohne Ergebnis (der Aufrufer zeigt wieder sein Menü)
      beiVersatz() der Versatz des Geräts wurde neu eingemessen
-   starten(e, probe): e = {stufe:'mitspielen'|'selbst', schwer (1 bis 4, nur bei Instrumenten mit Tonhöhen-Stufen: Takt.INSTRUMENTE[..].tonhoehen), tempo, instrument, stueck:{datei,katalog,kreuze}, balken, klick, halten, mitzaehlen, o:{fenster,schwelle,schritt,takte}}
+     beiMetronom(an) das Kind hat im „Bereit“ der Übung (Kennenlernen und Einstimmen, nur Werkstatt) die Frage nach dem Tippen im Takt beantwortet
+   starten(e, probe): e = {stufe:'mitspielen'|'selbst', schwer (1 bis 4, nur bei Instrumenten mit Tonhöhen-Stufen: Takt.INSTRUMENTE[..].tonhoehen), tempo, instrument, stueck:{datei,katalog,kreuze}, balken, metronom (true: leises Tippen im Takt während der Runde; das Einzählen davor gibt es immer), halten, mitzaehlen (Einmessen im zweiten Einzähl-Takt), begleitung ('aus'|'leise'|'mittel'), o:{fenster,schwelle,schritt,takte}}
+     Nur die Takt-Werkstatt setzt außerdem abstand (Abstand der Begleitung in dB, ersetzt die Stufe) und klickklang (Klangvariante des Tippens: holz, tippen, weich).
    kurbel       (wahlfrei) true oder Funktion: schaltet für die Drehorgel das Kurbeln im Takt ein (nur die Werkstatt; im Spiel nicht gesetzt, dann bleibt die Drehorgel ein Instrument mit einem Knopf); starten bekommt dann kurbel:{art,richtung,anordnung,hilfe,stufe,leiern,toleranz,trepak}, beiEnde {art:'kurbel', erg, …}
-   Zum Prüfen: window.__takt (Zustand der laufenden Runde, Töne, Ergebnis; kurbel: Zustand des Kurbelns).
+   Zum Prüfen: window.__takt (Zustand der laufenden Runde, Töne, Ergebnis; klicks: die gespielten Klicks {t,stark,gain,klang,art}; kurbel: Zustand des Kurbelns).
    Auf oberster Ebene steht nur der Name Notenspiel. Beim Laden: nichts; nur Deklarationen. */
 (function(wurzel){
 const T=wurzel.Takt;
-const{VORZAEHL_DB,KLICK_DB,EIGEN_GAIN,begleitGain,klickGain,begleitTonGain,balkenGruppen,ausschnittNoten,druckZahl,schnellerErlaubt,fassungWahl,fassungMerken,INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,balkenSpanne,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
+const{VORZAEHL_DB,KLICK_DB,KURBEL_LEIT_DB,EIGEN_GAIN,begleitGain,klickGain,klickSpielen,klickVariante,metronomAn,METRONOM_FRAGE,METRONOM_NEIN,METRONOM_JA,begleitTonGain,balkenGruppen,ausschnittNoten,druckZahl,schnellerErlaubt,fassungWahl,fassungMerken,INSTRUMENTE,TEMPI,TEMPO_FOLGE,SPEICHER,kontextSpiel,spielKontext,zeitgeberArt,latenzStart,rundenNoten,eAusKatalog,gesamtRunde,laengenBalken,balkenSpanne,neueRunde,tonWaehlen,begrenzen,mitzaehlFenster,versatzAusTippern,versatzNachfuehren,
   wertungDurchgang,durchgangAnhaengen,schnellerWerden,stufeSchneller,entscheidungsZeit,bestAktualisieren,bestKey,tempoName,leerlauf,wortFuer,ansageEinreihen,ansageJetzt,knopfLage,abgangArt,BALKEN_FARBEN,balkenRest,balkenDeckkraft,
   BALKEN_ANFANG,BALKEN_MIN,HALTEN_ANTEIL,haltenPunkte,notenForm,KREUZ_REIHE,KREUZ_STUFE,startTempo,runden,grundInstrument,melodisch,hatTonhoehen,tonKnoepfe,ausschnittFuenf,stufeAnzeige,stufeWahl,tonhoehenWort,tonStufe,vorzeichenFuer,tonMidi,tonName,
   EINSTIMM,einstimmReihe,einstimmenNeu,einstimmenDruck,einstimmenZeit,einstimmenAnzeige,einstimmenErgebnis,kennenBeutel,LANG_MIN,haltenPasst,ablaufStart,ablaufSchritt,frageNeu,frageFaellig,frageStellen,frageBeantwortet,kennenAngeboten,kennenMerken,einstimmenAnzahl,einstimmenZaehlen,einstimmWort,tonSprech,schlagwerk,PIP,KURBEL_POS,KURBEL_WORT,kurbelStufeWahl,kurbelStufeAnzeige,kurbelPlan,kurbelKnopf,kurbelZahl,kurbelWinkel,kurbelZahlVonKnopf,kurbelDrehung,kurbelDruckArt,kurbelGrenzen,kurbelNeu,kurbelDruck,kurbelFaktor,kurbelRate,kurbelSchlagPos,kurbelPosVonSchlag,kurbelPhasenFehler,KURBEL_SPRUNG,kurbelNachgeregelt,kurbelFortschritt,sauberNeu,sauberDruck,sauberVerdorben,festNeu,festDruck,festZeit,EINKURBELN,einkurbelnNeu,einkurbelnDruck,einkurbelnZeit,einkurbelnAnzeige}=T;
@@ -53,6 +55,7 @@ const STIL=`.ns-wurzel{position:relative;width:100%;height:100%;display:grid;gri
 .ns-aktionen{display:flex;gap:8px;flex-wrap:wrap}.ns-aktionen:empty{display:none}
 .ns-aktion{font:inherit;min-height:44px;padding:0 16px;border:2px solid var(--ns-braun,#7a2e1d);border-radius:10px;background:var(--ns-papier,#fff);color:var(--ns-braun,#7a2e1d);cursor:pointer}
 .ns-aktion.haupt{background:var(--ns-blau,#2a6fdb);border-color:var(--ns-blau,#2a6fdb);color:#fff;font-weight:800}
+.ns-aktion[aria-pressed=true]{background:var(--ns-gold,#f2b705);border-color:var(--ns-braun,#7a2e1d);color:#241a00;font-weight:800}
 .ns-aktion:focus-visible{outline:3px solid var(--ns-blau,#2a6fdb);outline-offset:2px}
 .ns-knopf.blinkt{outline:6px solid #ffd23f;outline-offset:-10px;filter:brightness(1.25)}@media (prefers-reduced-motion:no-preference){.ns-knopf.blinkt{animation:ns-blinken .4s ease-in-out infinite alternate}@keyframes ns-blinken{from{transform:scale(1)}to{transform:scale(1.07)}}}
 .ns-sr{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -140,7 +143,19 @@ function klingen(ton,gain,wann,bis){   // bis (wahlfrei): Zeit auf der Uhr des A
 /* Melodieinstrument: der Ton der Katalognote (um die Lage des Instruments versetzt), im Umfang des Instruments, sonst der nächste vorhandene; Schlagwerk: der Schlag nach Art der Note */
 const tonFuerMidi=(inst,midi)=>tonWaehlen(toeneFuer(inst),midi+12*((INSTRUMENTE[inst]&&INSTRUMENTE[inst].lage)||0));
 const tonFuerNote=(inst,n)=>melodisch(inst)?tonFuerMidi(inst,n.tmidi!==undefined?n.tmidi:n.midi):(toeneFuer(inst)[n.ton]||null);
-function klickTon(stark){const T=SPIEL;return stark?T.triangel&&T.triangel.toene.gedaempft:T.tamburin&&T.tamburin.toene.schuettler}
+/* Das Tippen im Takt (Einzählen, Metronom, Zählhilfe): ein kurzer, weicher Ton aus dem Browser (rein.js: klickSpielen, keine Audiodatei); die Variante wählt nur die Werkstatt (einst.klickklang).
+   stark: die Eins; inst: Instrument (nach seinen Tönen richtet sich die Lautstärke); art: 'vor' (Einzählen), 'metronom' (während der Runde), 'leit' (Leitschlag beim Kurbeln); wann: Zeit der Uhr des Kontexts */
+const klickKlang=()=>klickVariante(einst&&einst.klickklang);
+function klickTon(stark,inst,art,wann,klangWahl){
+  const c=ktx();if(!c)return null;
+  const klang=klangWahl?klickVariante(klangWahl):klickKlang(),extra=art==='vor'?VORZAEHL_DB-KLICK_DB:art==='leit'?KURBEL_LEIT_DB-KLICK_DB:0,gain=klickGain(stark,inst,extra,klang);
+  const r={t:wann===undefined?c.currentTime:wann,stark:!!stark,gain,klang,art};
+  (window.__takt&&window.__takt.klicks||[]).push(r);
+  if(stumm())return r;
+  try{klickSpielen(c,ausgang(c),stark,gain,wann,klang)}catch(e){}
+  return r}
+/* Zum Anhören in der Takt-Werkstatt: vier Schläge im Abstand einer halben Sekunde, die Eins zuerst; art 'vor' (Einzählen) oder 'metronom' (Tippen während der Runde), klang die Variante, inst das Instrument (nach ihm richtet sich die Lautstärke) */
+function klickProbe(art,inst,klang){const c=ktx();if(!c)return;const t0=c.currentTime+.1;for(let i=0;i<4;i++)klickTon(i===0,inst||'floete',art,t0+i*.5,klang)}
 
 /* Zeitgeber: eine kleine Schnittstelle für die Quelle der Spielzeit. {art, jetzt(), zeitFuer(t) (Zeit auf der Uhr des AudioContext), beginnen(), los(), tick(g), stopp()}.
    'kontext': die Uhr des AudioContext, die Aufnahme (falls es eine gibt) ist ein Puffer, der zu einem festen Zeitpunkt dieser Uhr startet.
@@ -228,10 +243,10 @@ async function rundeStarten(e0,probe){
   $('info').dataset.probe=probe?'Proberunde, Taste: '+(th?th.knoepfe.map(k=>k.kappe).join(', '):(KAPPEN[einst.instrument]||['Leertaste']).join(' oder ')):'';$('info').textContent=$('info').dataset.probe;anzeige();
   /* Melodieinstrumente laden nur die Töne, die die Runde braucht (Klavier und Harfe haben je dreißig und mehr), Schlagwerk seine zwei bis vier */
   const eigene=melodisch(einst.instrument)?[...new Set(R.noten.map(n=>tonFuerNote(einst.instrument,n)).filter(Boolean))]:Object.values(toeneFuer(einst.instrument));
-  if(c)await Promise.all(eigene.map(t=>pufferHolen(t.datei)).concat([72,76,79,84].map(m=>tonWaehlen(toeneFuer('glockenspiel'),m)).filter(Boolean).map(t=>pufferHolen(t.datei)),[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)))));
+  if(c)await Promise.all(eigene.map(t=>pufferHolen(t.datei)).concat([72,76,79,84].map(m=>tonWaehlen(toeneFuer('glockenspiel'),m)).filter(Boolean).map(t=>pufferHolen(t.datei))));
   if(c&&S.melodie.length)await Promise.all(S.melodie.map(m=>tonWaehlen(toeneFuer('klavier'),m.midi)).filter(Boolean).map(t=>pufferHolen(t.datei)));
   const aufn=stufe!=='selbst'&&!stumm();let puff=null;
-  const begleitung=begleitGain(st.datei,einst.instrument,stufe==='selbst'?'aus':(einst.begleitung||'leise')) ;   // Verstärkung der Aufnahme nach ihrem gemessenen Pegel (Tabelle PEGEL) und der gewählten Begleitung
+  const begleitung=begleitGain(st.datei,einst.instrument,stufe==='selbst'?'aus':(einst.begleitung||'leise'),einst.abstand) ;   // Verstärkung der Aufnahme nach ihrem gemessenen Pegel (Tabelle PEGEL) und der gewählten Begleitung
   if(aufn&&c&&rate>=1&&ERZWINGEN!=='element')puff=await aufnahmeHolen(st.datei);
   if(c&&c.state!=='running')await Promise.race([Promise.resolve(c.resume()).catch(()=>{}),new Promise(r=>setTimeout(r,1500))]);
   if(!S)return;
@@ -258,12 +273,13 @@ const durchgangBei=(G,g)=>{let k=-1;for(const d of G.durchgaenge)if(g>=d.start)k
 function ticksPlanen(g){
   const c=ktx();if(!c||!SPIEL)return;
   const ig=S.inst;
-  const plan=(l,nr,gain)=>{let n=nr;while(n<l.length&&l[n].t<=g+.2){const k=l[n];
-    if(k.t>=g-.04&&(k.los||gain(k)>0))klingen(k.los?(SPIEL.triangel&&SPIEL.triangel.toene.offen):klickTon(k.stark),k.los?klickGain(true,ig,VORZAEHL_DB-KLICK_DB):gain(k),S.zg.zeitFuer(k.t));n++}return n};
-  S.vorNr=plan(S.R.vorTicks,S.vorNr,k=>klickGain(k.stark,ig,VORZAEHL_DB-KLICK_DB));   // das Vorzählen etwas kräftiger als der Klick, beide unter den eigenen Tönen
-  S.tickNr=plan(S.R.ticks,S.tickNr,k=>einst.klick?klickGain(k.stark,ig):0);
+  /* Das Einzählen (vorTicks) gibt es immer; das Metronom (ticks, die Zählzeiten der Runde) nur, wenn das Kind es eingeschaltet hat (einst.metronom) */
+  const plan=(l,nr,art)=>{let n=nr;while(n<l.length&&l[n].t<=g+.2){const k=l[n];
+    if(k.t>=g-.04)klickTon(k.stark,ig,art,S.zg.zeitFuer(k.t));n++}return n};
+  S.vorNr=plan(S.R.vorTicks,S.vorNr,'vor');   // das Einzählen etwas kräftiger als das Metronom, beide unter den eigenen Tönen
+  if(einst.metronom)S.tickNr=plan(S.R.ticks,S.tickNr,'metronom');
   const T=toeneFuer('klavier');
-  while(S.melNr<S.melodie.length&&S.melodie[S.melNr].t<=g+.2){const m=S.melodie[S.melNr++];if(m.t>=g-.04)klingen(tonWaehlen(T,m.midi),begleitTonGain(S.inst),S.zg.zeitFuer(m.t))}}
+  while(S.melNr<S.melodie.length&&S.melodie[S.melNr].t<=g+.2){const m=S.melodie[S.melNr++];if(m.t>=g-.04)klingen(tonWaehlen(T,m.midi),begleitTonGain(S.inst,einst.abstand),S.zg.zeitFuer(m.t))}}
 
 function schleife(){
   rahmen=0;if(!S)return;
@@ -721,8 +737,8 @@ const SCHON=inst=>({id:'schon',text:schlagwerk(inst)?'Schon eingespielt':'Schon 
 function aktionen(liste,fokus){
   const key=liste.map(a=>a.id).join('|'),box=$('aktionen');if(U&&U.aktKey===key)return;if(U)U.aktKey=key;
   box.replaceChildren();
-  for(const a of liste){const b=knoten('button',{type:'button',class:'ns-aktion'+(a.haupt?' haupt':''),'data-aktion':a.id},a.text);b.addEventListener('click',()=>aktion(a.id));box.append(b)}
-  if(fokus&&liste.length&&U&&U.th)box.firstChild.focus()}   // ohne Tonknöpfe spielt die Leertaste: kein Knopf mit Fokus, sonst löste sie ihn aus
+  for(const a of liste){const b=knoten('button',{type:'button',class:'ns-aktion'+(a.haupt?' haupt':''),'data-aktion':a.id},a.text);if(a.an!==undefined)b.setAttribute('aria-pressed',String(a.an));b.addEventListener('click',()=>aktion(a.id));box.append(b)}
+  if(fokus&&liste.length&&U&&U.th)(box.querySelector('.haupt')||box.firstChild).focus()}   // ohne Tonknöpfe spielt die Leertaste: kein Knopf mit Fokus, sonst löste sie ihn aus
 const pipText=t=>{if(!U)return;const el=$('info');if(el.textContent!==t)el.textContent=t;U.text=t};
 function uebungKnoepfe(e0){
   const inst=e0.instrument,I=INSTRUMENTE[inst],st=e0.stueck,e=ZEITEN&&ZEITEN[st.datei],kreuze=st.kreuze||0;
@@ -740,7 +756,7 @@ function uebungStart(e0,probe){
   U=Object.assign(k,{e0,probe:!!probe,art:'angebot',z:ablaufStart(kennenAngeboten(speicherLesen(),inst,k.schwer)),hell:{},halten:new Map(),gedrueckt:0,text:'',aktKey:null,kennen:null,notenOrt:[]});
   wurz.classList.add('uebung');kopfAn(true);knoepfeBauen(U.th);
   const eigene=U.perk?Object.values(toeneFuer(inst)):U.liste.map(n=>tonFuerMidi(inst,n.midi)).filter(Boolean);
-  U.geladen=ktx()?Promise.all(eigene.map(t=>pufferHolen(t.datei)).concat([SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei))),[tonWaehlen(toeneFuer('floete'),69)].filter(Boolean).map(t=>pufferHolen(t.datei)))):Promise.resolve();
+  U.geladen=ktx()?Promise.all(eigene.map(t=>pufferHolen(t.datei)).concat([tonWaehlen(toeneFuer('floete'),69)].filter(Boolean).map(t=>pufferHolen(t.datei)))):Promise.resolve();
   phaseAn(U.z.phase);
   cancelAnimationFrame(rahmen);rahmen=requestAnimationFrame(uebungSchleife)}
 function phaseAn(p){
@@ -752,12 +768,22 @@ function phaseAn(p){
   else if(p==='kennen')kennenStart();
   else if(p==='einstimmen')einstimmenStart();
   else if(p==='bereit'){
-    U.art='bereit';pipText(PIP.bereit);sagen(U.text);
+    U.art='bereit';
+    /* Beim ersten Mal die Frage nach dem Tippen im Takt (zwei Knöpfe, „nur einzählen“ ist vorgewählt); sie wird nur einmal gestellt (Schlüssel metronomGefragt), die Antwort setzt die Einstellung metronom */
+    const sp=speicherLesen();U.frageMetro=!sp.metronomGefragt;if(U.frageMetro){sp.metronomGefragt=true;speicherSchreiben(sp)}
+    pipText(U.frageMetro?PIP.bereit+' '+METRONOM_FRAGE:PIP.bereit);sagen(U.text);
     for(const b of $('knoepfe').children)b.classList.remove('blinkt');
-    aktionen([{id:'los',text:'Los',haupt:true},{id:'ueben',text:'Erst üben'}],true)}
+    bereitAktionen()}
   else if(p==='spiel'){const e0=U.e0,probe=U.probe;uebungEnde();rundeStarten(e0,probe)}}
+function bereitAktionen(){
+  const an=!!U.e0.metronom;U.aktKey=null;
+  aktionen([...(U.frageMetro?[{id:'metro-nein',text:METRONOM_NEIN,an:!an},{id:'metro-ja',text:METRONOM_JA,an}]:[]),{id:'los',text:'Los',haupt:true},{id:'ueben',text:'Erst üben'}],true)}
 function aktion(id){
   if(!U)return;
+  if(id==='metro-nein'||id==='metro-ja'){   // die Antwort setzt die Einstellung (gemerkt, später änderbar), die Seite erfährt es über beiMetronom
+    const an=id==='metro-ja',sp=speicherLesen();sp.metronom=an;speicherSchreiben(sp);U.e0.metronom=an;if(einst)einst.metronom=an;
+    if(opt.beiMetronom)opt.beiMetronom(an);
+    bereitAktionen();const b=$('aktionen').querySelector(`[data-aktion="${id}"]`);if(b)b.focus();return}
   if(id==='schon'){einstimmenFertig(true);return}
   if(id==='noch'){U.frage=frageBeantwortet(U.frage,uhr());U.aktKey=null;kennenText();aktionen([]);return}
   U.z=ablaufSchritt(U.z,id);U.aktKey=null;phaseAn(U.z.phase)}
@@ -821,7 +847,7 @@ function einstimmenSchritt(){
   const z=U.z2;if(!z||!U.T0)return;
   const P=z.schlag,jetztU=uhr(),tr=jetztU-U.T0;
   if(!z.fertig){
-    while(U.klickNr<=Math.floor((tr+.3)/P)&&U.klickNr<z.b0+4){const b=U.klickNr++;klingen(klickTon(true),.55,U.T0+b*P+kuenstlich()/1000)}
+    while(U.klickNr<=Math.floor((tr+.3)/P)&&U.klickNr<z.b0+4){const b=U.klickNr++;klickTon(true,U.inst,'vor',U.T0+b*P+kuenstlich()/1000)}
     U.z2=einstimmenZeit(z,tr).z}
   if(U.z2.fertig&&!U.fertigT){if(!U.endeT)U.endeT=jetztU;einstimmenFertig(false)}
   if(U.fertigT&&jetztU-U.fertigT>1.4&&U.art==='einstimmen'){U.z=ablaufSchritt(U.z,'fertig');U.aktKey=null;phaseAn(U.z.phase);return}
@@ -943,7 +969,7 @@ function kAktionen(liste,fokus){
   box.replaceChildren();
   for(const a of liste){const b=knoten('button',{type:'button',class:'ns-aktion'+(a.haupt?' haupt':''),'data-aktion':a.id},a.text);b.addEventListener('click',()=>kAktion(a.id));box.append(b)}
   if(fokus&&liste.length)box.firstChild.focus()}
-const kKlick=(zahl,gain,wann)=>klingen(klickTon(zahl===1),zahl===1?Math.min(1,gain*1.6):gain,wann);   // die Eins: der kräftigere Schlag (Triangel), die anderen leiser (Tamburin-Schüttler)
+const kKlick=(zahl,art,wann)=>klickTon(zahl===1,'drehorgel',art,wann);   // das Tippen im Takt: die Eins kräftiger und etwas höher; art 'vor' (Einzählen, Zeigen) oder 'leit' (Leitschlag neben der Musik)
 function kBauen(){
   const c=K.c,kb=knoten('div',{class:'ns-kurbel','data-ns':'kurbel','data-anordnung':c.anordnung,role:'group','aria-label':'Kurbel der Drehorgel: vier Knöpfe'});
   K.knoepfe=[0,1,2,3].map(pos=>{
@@ -976,8 +1002,7 @@ function kurbelStart(e0,probe){
   K={e0,c,st,e,plan,bt,irec,anz,rate,I:irec/rate,nT,nTakte,probe:!!probe,art:'angebot',z:null,L:null,text:'',aktKey:null,winkel:kurbelWinkel(0),winkelZiel:kurbelWinkel(0),ruckT:-9,hell:[-9,-9,-9,-9],zahlAnz:null,worte:[],
     letztRahmen:performance.now(),puff:null,geladen:null,versatz:0,sagePlatz:null};
   kBauen();kopfAn(true);
-  const eigene=[SPIEL.tamburin,SPIEL.triangel].filter(Boolean).flatMap(I=>Object.values(I.toene).map(t=>pufferHolen(t.datei)));
-  K.geladen=ktx()?Promise.all(eigene):Promise.resolve();
+  K.geladen=Promise.resolve();   // das Tippen im Takt kommt aus dem Browser, es gibt nichts zu laden
   window.__takt.kurbel=K;
   if(einstimmenAn()){K.z=ablaufStart(kennenAngeboten(speicherLesen(),'drehorgel',1));wurz.classList.add('uebung');kPhase(K.z.phase)}
   else kLaufStart();
@@ -1032,7 +1057,7 @@ function kKennenText(){
 function kKennenSchritt(ms){
   const k=K.kennen;
   if(k.teil==='zeigt'&&ms>=k.tNaechster){   // die Orgel zeigt es: Knopf für Knopf, mit Klick und Zahl
-    if(k.schritt<K.plan.proTakt){const pos=kurbelKnopf(k.schritt,K.plan,K.c.richtung);kDreh(pos);K.hell[pos]=ms;kZahlZeigen(k.schritt+1);kKlick(k.schritt+1,.5);k.schritt++;k.tNaechster=ms+1000}
+    if(k.schritt<K.plan.proTakt){const pos=kurbelKnopf(k.schritt,K.plan,K.c.richtung);kDreh(pos);K.hell[pos]=ms;kZahlZeigen(k.schritt+1);kKlick(k.schritt+1,'vor');k.schritt++;k.tNaechster=ms+1000}
     else{k.teil='frei';k.tNaechster=0;kKennenText()}}
   if(k.erfolgT&&k.weiterAb&&ms>=k.weiterAb){k.weiterAb=0;kAktionen([{id:'los',text:'Los',haupt:true},{id:'noch',text:'Noch üben'}],false);sagen(K.text)}
   if(K.frage&&frageFaellig(K.frage,uhr())){K.frage=frageStellen(K.frage);kKennenText()}}
@@ -1040,7 +1065,7 @@ function kKennenDruck(pos){
   const k=K.kennen,z=kurbelZahlVonKnopf(pos,K.plan,K.c.richtung),ms=performance.now();
   if(k.teil==='zeigt')return;
   if(!z){kRuck();return}
-  kDreh(pos);K.hell[pos]=ms;kZahlZeigen(z);kKlick(z,.6);k.n++;
+  kDreh(pos);K.hell[pos]=ms;kZahlZeigen(z);kKlick(z,'vor');k.n++;
   if(pos===kurbelKnopf(k.naechst,K.plan,K.c.richtung))k.naechst++;else k.naechst=z===1?1:0;
   if(k.naechst>=K.plan.proTakt&&!k.erfolgT){k.erfolgT=ms;k.weiterAb=ms+1300;kKennenText()}
   if(k.naechst>=K.plan.proTakt)k.naechst=0}
@@ -1071,7 +1096,7 @@ function kEinSchritt(now){
   const E=K.ein;if(!E||!E.T0)return;
   const z=E.z,P=z.schlag,tr=now-E.T0;
   if(!z.fertig){
-    while(E.klickNr<=Math.floor((tr+.3)/P)&&E.klickNr<z.n){const b=E.klickNr++;kKlick(kurbelZahl(b,K.plan),.5,E.T0+b*P+kuenstlich()/1000)}
+    while(E.klickNr<=Math.floor((tr+.3)/P)&&E.klickNr<z.n){const b=E.klickNr++;kKlick(kurbelZahl(b,K.plan),'vor',E.T0+b*P+kuenstlich()/1000)}
     E.z=einkurbelnZeit(z,tr-kuenstlich()/1000)}
   if(E.z.fertig&&!E.fertigT)kEinFertig(false);
   if(E.fertigT&&now-E.fertigT>1.4&&K.art==='einkurbeln'){K.z=ablaufSchritt(K.z,'fertig');K.aktKey=null;kPhase(K.z.phase);return}
@@ -1120,7 +1145,7 @@ async function kLaufStart(){
   else{
     const T0=uhr()+.5+4*zielI,beats=K.bt.slice(0,K.nT).map(b=>T0+(b-K.bt[0])/K.rate);
     L.T0=T0;L.fz=festNeu(beats,K.plan,K.c.richtung,zielI);
-    for(let j=0;j<4;j++)kKlick(j+1,.55,T0-(4-j)*zielI);   // Vorzählen: eins, zwei, drei, vier
+    for(let j=0;j<4;j++)kKlick(j+1,'vor',T0-(4-j)*zielI);   // Vorzählen: eins, zwei, drei, vier
     if(c&&K.puff&&!stumm()){const q=c.createBufferSource(),g=c.createGain();g.gain.value=begleitGain(K.st.datei,'drehorgel','leise');q.buffer=K.puff;q.playbackRate.value=K.rate;q.connect(g);g.connect(ausgang(c));q.start(T0,K.bt[0]);   // fest: die Musik ist die Begleitung (leise); beim Kurbeln nach „folgt“ ist sie das eigene Spiel und bleibt laut
       try{q.stop(T0+(K.bt[K.nT-1]-K.bt[0])/K.rate+zielI+.5)}catch(e){}L.q=q;L.g=g}
     L.laeuft=true;kPip(PIP.kurbel.startFest);sagen(K.text)}
@@ -1128,7 +1153,7 @@ async function kLaufStart(){
 function kLeitschlag(now){   // ruhiger Leitschlag im Zieltempo, ab dem Druck, der die Musik anwirft (Stufe 1: alle Schläge, Stufe 2: nur die Eins)
   const L=K.L,a=K.anz.klick;if(a==='kein'||!L.leit)return;
   const l=L.leit;
-  while(l.t0+l.j*K.I<=now+.2){const k=l.k0+l.j,zahl=kurbelZahl(k,K.plan);if(k<K.nT&&(a==='alle'||zahl===1))kKlick(zahl,.35,Math.max(now,l.t0+l.j*K.I));l.j++}}
+  while(l.t0+l.j*K.I<=now+.2){const k=l.k0+l.j,zahl=kurbelZahl(k,K.plan);if(k<K.nT&&(a==='alle'||zahl===1))kKlick(zahl,'leit',Math.max(now,l.t0+l.j*K.I));l.j++}}
 function kFolgtSchritt(now){
   const L=K.L;
   if(L.beendet)return;
@@ -1146,7 +1171,7 @@ function kFolgtSchritt(now){
 function kFestSchritt(now){
   const L=K.L;if(L.beendet)return;
   const g=now-K.versatz/1000;
-  while(L.klickNr<K.nT&&L.fz.beats[L.klickNr]<=now+.2){const k=L.klickNr++,zahl=kurbelZahl(k,K.plan),a=K.anz.klick;if(a==='alle'||(a==='eins'&&zahl===1))kKlick(zahl,.35,L.fz.beats[k])}
+  while(L.klickNr<K.nT&&L.fz.beats[L.klickNr]<=now+.2){const k=L.klickNr++,zahl=kurbelZahl(k,K.plan),a=K.anz.klick;if(a==='alle'||(a==='eins'&&zahl===1))kKlick(zahl,'leit',L.fz.beats[k])}
   const r=festZeit(L.fz,g);L.fz=r.z;
   for(const t of r.takte)kTakt(t.sauber);
   if(L.fz.fertig[K.nT-1]&&!L.endeAb)L.endeAb=now+.5;
@@ -1296,8 +1321,8 @@ function zerstoeren(){
 document.addEventListener('keydown',tasteAn);document.addEventListener('keyup',tasteAus);
 document.addEventListener('visibilitychange',sichtbar);window.addEventListener('resize',groesser);
 $('stopp').addEventListener('click',abbrechen);
-const api={laden,starten:(e0,probe)=>kurbelAn()&&e0.instrument==='drehorgel'&&e0.kurbel?kurbelStart(e0,probe):einstimmenAn()?uebungStart(e0,probe):rundeStarten(e0,probe),abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),laeuft:()=>!!(S||U||K),gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,fassungFuer,fassungSpeichern,laeufeFuer,stufeFuer,stufeMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
-window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},get schwer(){return S?S.schwer:null},get th(){return S?S.th:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get uebung(){return U},uhr,get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],get einstellungen(){return Object.assign({},einst)},api:T};
+const api={laden,starten:(e0,probe)=>kurbelAn()&&e0.instrument==='drehorgel'&&e0.kurbel?kurbelStart(e0,probe):einstimmenAn()?uebungStart(e0,probe):rundeStarten(e0,probe),abbrechen,stoppen,zerstoeren,zeichneLeer:()=>zeichne(0),klickProbe,laeuft:()=>!!(S||U||K),gedrueckt:()=>gesamtGedrueckt,zeiten:()=>ZEITEN,spiel:()=>SPIEL,tempoFuer,tempoMerken,fassungFuer,fassungSpeichern,laeufeFuer,stufeFuer,stufeMerken,versatzText,versatzLoeschen,speicherLesen,speicherSchreiben,kontext:ktx,knoepfeBauen:inst=>{einst=Object.assign({},einst,{instrument:inst});knoepfeBauen()},wurzel:wurz,stoppKnopf:()=>$('stopp')};
+window.__takt={kern:api,get phase(){return S?S.phase:'ruhe'},get noten(){return S?S.R.noten:[]},get stufe(){return S?S.stufe:null},get schwer(){return S?S.schwer:null},get th(){return S?S.th:null},jetzt,get zeitgeber(){return S&&S.zg?S.zg.art:null},get runde(){return S},get uebung(){return U},uhr,get durchgaenge(){return S?S.dgErg:(window.__takt.letzte?window.__takt.letzte.dgErg:[])},set runde(v){},ergebnis:null,toene:[],klicks:[],get einstellungen(){return Object.assign({},einst)},api:T};
 knoepfeBauen();zeichne(0);
 return api}
 

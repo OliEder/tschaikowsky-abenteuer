@@ -8,6 +8,7 @@
 <style>
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
+html{touch-action:manipulation}   /* ein schneller Doppeltipp zoomt nicht (wie im Spiel, index.html); gilt auch für die Fenster */
 body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #spiel{position:relative;height:100dvh}
 #kernhost{position:absolute;inset:6px 10px 8px}
@@ -53,16 +54,19 @@ a{color:#7a2e1d}
     <p class="klein"><b>Bitte ausprobieren:</b> Beide Arten, beide Anordnungen der Knöpfe (Vier Ecken: zwei Knöpfe links, zwei rechts, passend für zwei Daumen quer am Telefon; Kreuz) und den Regler „Leiern“. Pfeiltasten: ↑ oben, ← links, ↓ unten, → rechts. Gezählt wird nichts Schlechtes: Es leuchten nur die Takte, die im Takt waren. Wer aus dem Takt kommt, findet mit der nächsten Eins (oben) wieder hinein.</p></details>
   <details class="erwachsene" id="erw-noten" open><summary>Für Erwachsene: Was ist neu, was soll geprüft werden?</summary>
     <p class="klein"><b>Kennenlernen</b> (beim ersten Mal je Instrument und Stufe als Angebot, später über „Erst üben“): ohne Tempo und ohne Punkte. Erst jeden Knopf ausprobieren, dabei leuchtet seine Note auf; dann „Spiel mir das g“: Die Note steht still im Kreis und wartet auf den richtigen Knopf. Nach einer Minute fragt Pip, ob es mit der Musik losgehen soll.
-    <b>Einstimmen</b> (vor jedem Spiel, rund zehn Sekunden; beim Schlagwerk „Einspielen“): ruhiger Schlag, Pip zählt vor, ein Knopf blinkt einen Schlag vorher, das Kind drückt auf den nächsten Schlag. Daraus wird die Verzögerung des Geräts bestimmt (ersetzt das Mitzählen „und jetzt du“). Das Stück beginnt erst mit „Los“.</p>
+    <b>Einstimmen</b> (vor jedem Spiel, rund zehn Sekunden; beim Schlagwerk „Einspielen“): ruhiger Schlag, Pip zählt vor, ein Knopf blinkt einen Schlag vorher, das Kind drückt auf den nächsten Schlag. Daraus wird die Verzögerung des Geräts bestimmt (ersetzt das Einmessen „und jetzt du“ im zweiten Einzähl-Takt). Das Stück beginnt erst mit „Los“.</p>
     <p class="klein"><b>Bitte prüfen:</b> Versteht ein Kind ohne Hilfe, was zu tun ist? Findet es die Note zum Knopf? Ist das Einstimmen kurz genug, oder nervt es beim zweiten Mal? Kommt „Schon eingestimmt“ zur rechten Zeit? Tasten: Leertaste (ein Knopf), F und J (Tamburin), D F G H J (Töne), Esc beendet.</p></details>
   <div class="zeile" id="zeile-fassung" hidden><span>Fassung</span><div class="zeile" id="w-fassung" role="group" aria-label="Fassung"></div><span class="klein" id="fassung-hilfe" style="font-weight:400"></span></div>
   <div class="zeile" id="zeile-spielen"><span>Spielen</span><div class="zeile" id="w-stufe" role="group" aria-label="Stufe"></div></div>
   <div class="zeile" id="zeile-begleitung" hidden><span>Begleitung</span><div class="zeile" id="w-begleitung" role="group" aria-label="Begleitung"></div><span class="klein" style="font-weight:400">Das Orchester spielt leise im Hintergrund, deine Töne sind deutlich zu hören</span></div>
+  <div class="zeile" id="zeile-abstand" hidden><span>Abstand</span><label class="klein" for="e-abstand">Abstand der Begleitung in dB</label><input id="e-abstand" type="range" min="3" max="15" step="1" value="9"><output id="e-abstand-w" aria-live="polite"></output><span class="klein" style="font-weight:400">Wie viele dB die Begleitung unter deinen Tönen liegt (3 laut bis 15 leise); ersetzt hier die Stufe, im Spiel gilt Leise 9 und Mittel 5. Der Wert steht in der Adresse.</span></div>
   <div class="zeile"><span>Tempo</span><div class="zeile" id="w-tempo" role="group" aria-label="Tempo"></div><span class="klein" id="tempo-hilfe" style="font-weight:400"></span></div>
   <div class="zeile"><span>Instrument</span><div class="zeile" id="w-inst" role="group" aria-label="Instrument"></div><span class="klein" id="inst-hilfe" style="font-weight:400"></span></div>
   <div class="zeile" id="zeile-schwer" hidden><span>Stufe</span><div class="zeile" id="w-schwer" role="group" aria-label="Stufe der Flöte"></div><span class="klein" id="schwer-hilfe" style="font-weight:400"></span></div>
   <div class="zeile" id="zeile-hilfe"><span>Hilfe</span><div class="zeile" id="w-balken" role="group" aria-label="Hilfe"></div><span class="klein" style="font-weight:400">Farbige Balken zeigen, wie lange man drückt</span></div>
   <div class="zeile"><span>Dazu</span><div class="zeile" id="w-dazu" role="group" aria-label="Dazu"></div><span class="klein" id="dazu-hinweis" style="font-weight:400">Selbst spielen läuft im Kreis weiter, bis du „Stopp“ drückst</span></div>
+  <div class="zeile" id="zeile-klang"><span>Klang</span><div class="zeile" id="w-klang" role="group" aria-label="Klang des Tippens im Takt"></div><button type="button" class="chip" id="klang-hoeren">Tippen anhören</button><button type="button" class="chip" id="einzaehlen-hoeren">Einzählen anhören</button><span class="klein" id="klang-hilfe" style="font-weight:400"></span></div>
+  <p class="klein" id="werte" aria-live="polite"></p>
   <div id="kurbel-zeilen" hidden>
     <div class="zeile"><span>Musik</span><div class="zeile" id="k-art" role="group" aria-label="Wie die Musik läuft"></div><span class="klein" id="k-art-hilfe" style="font-weight:400"></span></div>
     <div class="zeile"><span>Stück</span><div class="zeile" id="k-stueck" role="group" aria-label="Stück"></div></div>

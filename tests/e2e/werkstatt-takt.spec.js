@@ -11,7 +11,7 @@ const SPION = () => {
   AudioNode.prototype.connect = function (n, ...r) { if (this instanceof AudioBufferSourceNode && n instanceof GainNode) verb.set(this, n); return con.call(this, n, ...r); };
   AudioBufferSourceNode.prototype.start = function (...a) { if (this.buffer) window.__quellen.push({ dauer: this.buffer.duration, gain: verb.get(this) ? verb.get(this).gain.value : null }); return st.apply(this, a); };
 };
-const MINDESTABSTAND = Math.pow(10, -10 / 20);   // Begleitung mindestens 10 dB unter den eigenen Tönen (eingestellt sind 14 dB, „mittel“ 10 dB)
+const MINDESTABSTAND = Math.pow(10, -5 / 20);   // Begleitung mindestens 5 dB unter den eigenen Tönen (eingestellt sind 9 dB, „mittel“ 5 dB)
 
 test.describe('Werkstatt: Notenspiel', () => {
   test('die Seite lädt, das Menü steht, die Knöpfe des Instruments sind da', async ({ page }) => {
@@ -71,7 +71,7 @@ test.describe('Werkstatt: Notenspiel', () => {
       await expect(page.locator('#ergebnis')).toBeVisible();
       const erg = await page.evaluate(() => window.__takt.ergebnis);
       expect(erg.getroffen).toBe(erg.gesamt);
-      const toene = await page.evaluate(() => window.__takt.toene); // neben den Tönen des Instruments klingen nur Klick und Mitzählen
+      const toene = await page.evaluate(() => window.__takt.toene); // neben den Tönen des Instruments klingt nichts anderes (das Tippen im Takt kommt aus dem Browser, nicht aus den Tönen)
       expect(toene.some(d => d.startsWith(schluessel + '/'))).toBe(true); expect(toene.some(d => d.startsWith('floete/'))).toBe(false);
       const sp = await page.evaluate(() => JSON.parse(localStorage.getItem('nuss-werkstatt-takt')));
       expect(Object.keys(sp).some(k => new RegExp(`^${schluessel}\\|\\w+\\|s2$`).test(k))).toBe(true);
@@ -462,25 +462,25 @@ test.describe('Werkstatt: Drehorgel, Kurbeln im Takt', () => {
     await page.keyboard.press('Escape');
   });
 
-  test('Stufe 1 zeigt Zahlen und zählt mit Klick, Stufe 2 nur die Eins, Stufe 3 gar nichts (nur die Musik)', async ({ page }) => {
+  test('Stufe 1 zeigt Zahlen und zählt mit Tippen, Stufe 2 nur die Eins, Stufe 3 gar nichts (nur die Musik)', async ({ page }) => {
     const ergebnisse = {};
     for (const stufe of [1, 2, 3]) {
       await kurbelSeite(page, { stufe });
       await kurbelLos(page);
       const I = await kz(page, () => window.__takt.kurbel.I);
       const zahlen = await page.locator('.ns-kb-zahl').evaluateAll(l => l.map(b => b.textContent));
-      const klickAlt = await kz(page, () => window.__takt.toene.length);
       await kurbeln(page, { plan: planAus(Array(8).fill(I)), nachher: 100 });
       await page.waitForTimeout(300);
-      const toene = await kz(page, () => window.__takt.toene.slice(0));
-      const triangel = toene.filter(d => d.startsWith('triangel/')).length, tamburin = toene.filter(d => d.startsWith('tamburin/')).length;
+      const klicks = await kz(page, () => window.__takt.klicks.slice(0));   // das Tippen im Takt (kein Triangel-Schlag und kein Tamburin mehr): Leitschlag neben der Musik
+      const triangel = klicks.filter(k => k.stark).length, tamburin = klicks.filter(k => !k.stark).length;
+      expect(klicks.every(k => k.art === 'leit' && k.klang === 'weich' && k.gain > 0 && k.gain < 1), 'Leitschlag, weiche Variante').toBe(true);
       ergebnisse[stufe] = { zahlen, triangel, tamburin, licht: await kz(page, () => window.__takt.kurbel.anz.licht), eins: await page.locator('.ns-kb.eins').count() };
       await page.keyboard.press('Escape');
     }
     expect(ergebnisse[1].zahlen).toEqual(['EINS', '2', '3', '4']); expect(ergebnisse[1].licht).toBe(true);
     expect(ergebnisse[2].zahlen).toEqual(['EINS', '', '', '']); expect(ergebnisse[2].licht).toBe(false); expect(ergebnisse[2].eins).toBe(1);
     expect(ergebnisse[3].zahlen).toEqual(['', '', '', '']); expect(ergebnisse[3].licht).toBe(false); expect(ergebnisse[3].eins).toBe(0);
-    /* Klick: Stufe 1 jeder Schlag (Eins: Triangel, sonst Tamburin), Stufe 2 nur die Eins, Stufe 3 keiner */
+    /* Tippen im Takt: Stufe 1 jeder Schlag (triangel = die Eins, tamburin = die übrigen), Stufe 2 nur die Eins, Stufe 3 keiner */
     expect(ergebnisse[1].tamburin).toBeGreaterThan(ergebnisse[2].tamburin); expect(ergebnisse[1].triangel).toBeGreaterThan(0);
     expect(ergebnisse[2].triangel).toBeGreaterThan(0); expect(ergebnisse[2].tamburin).toBe(0);
     expect(ergebnisse[3].triangel).toBe(0); expect(ergebnisse[3].tamburin).toBe(0);
@@ -598,7 +598,7 @@ test.describe('Werkstatt: Drehorgel, Kurbeln im Takt', () => {
     await aktion(page, 'los').click();
     await expect(page.locator('.ns-info')).toContainText('Vor dem Konzert kurbelt sich die Drehorgel ein');
     await page.waitForFunction(() => window.__takt.kurbel.ein && window.__takt.kurbel.ein.T0, null, { timeout: 10000 });
-    /* acht Schläge, je 60 ms nach dem Klick (das Gerät ist „60 ms spät“) */
+    /* acht Schläge, je 60 ms nach dem Tippen (das Gerät ist „60 ms spät“) */
     await page.evaluate(() => new Promise((fertig) => {
       const T = window.__takt, K = T.kurbel, E = K.ein, CODES = ['ArrowUp', 'ArrowLeft', 'ArrowDown', 'ArrowRight'], getan = new Set();
       const s = () => { if (!T.kurbel || T.kurbel.art !== 'einkurbeln') return fertig(); const tr = T.uhr() - E.T0; for (let k = 0; k < 8; k++) if (!getan.has(k) && tr >= k * E.z.schlag + .06) { getan.add(k); const c = CODES[T.api.kurbelKnopf(k, K.plan, K.c.richtung)]; document.dispatchEvent(new KeyboardEvent('keydown', { code: c, bubbles: true })); setTimeout(() => document.dispatchEvent(new KeyboardEvent('keyup', { code: c, bubbles: true })), 30); } requestAnimationFrame(s); };
@@ -726,7 +726,7 @@ test.describe('Werkstatt: Fassungen im Notenspiel (einfach, Profi)', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('Begleitung in der Takt-Werkstatt: Zeile „Begleitung“ (leise, mittel, gemerkt) nur beim Mitspielen; die Aufnahme klingt nach der gemessenen Lautstärke mindestens 10 dB leiser als die eigenen Töne (nicht mehr geschätzt)', async ({ page }) => {
+  test('Begleitung in der Takt-Werkstatt: Zeile „Begleitung“ (leise, mittel, gemerkt) nur beim Mitspielen; die Aufnahme klingt nach der gemessenen Lautstärke mindestens 5 dB leiser als die eigenen Töne (nicht mehr geschätzt)', async ({ page }) => {
     test.setTimeout(120000);
     const fehler = ohneFehler(page);
     await page.addInitScript(SPION);
@@ -770,5 +770,96 @@ test.describe('Werkstatt: Fassungen im Notenspiel (einfach, Profi)', () => {
     expect(aufn[0].gain / eigen[0].gain).toBeLessThan(MINDESTABSTAND);
     await page.keyboard.press('Escape');
     expect(fehler).toEqual([]);
+  });
+});
+
+
+/* ---------- Tippen im Takt: Frage beim Üben, Abstand der Begleitung, Klangvarianten (Takt-Werkstatt) ---------- */
+test.describe('Werkstatt: Metronom, Abstand der Begleitung, Klang des Tippens', () => {
+  test('Frage im „Bereit“ des Einstimmens: „Soll beim Spielen ein leises Tippen den Takt mitzählen?“ mit zwei Knöpfen, „nur einzählen“ vorgewählt; die Antwort setzt die Einstellung (Chip „Dazu“ und Speicher); beim zweiten Mal keine Frage', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    await oeffne(page, { sp: { kennen: { 'harfe|s2': true } } });
+    await page.locator('#start').click();
+    await taste(page, 'KeyF');
+    await expect(aktion(page, 'schon')).toHaveText('Schon eingestimmt');
+    await aktion(page, 'schon').click();
+    await expect(page.locator('.ns-info')).toContainText('Alles bereit');
+    await expect(page.locator('.ns-info')).toContainText('Soll beim Spielen ein leises Tippen den Takt mitzählen?');
+    await expect(page.locator('.ns-aktion')).toHaveText(['Nein, nur einzählen', 'Ja, mitzählen', 'Los', 'Erst üben']);
+    await expect(aktion(page, 'metro-nein')).toHaveAttribute('aria-pressed', 'true');
+    await expect(aktion(page, 'metro-ja')).toHaveAttribute('aria-pressed', 'false');
+    await expect(aktion(page, 'los')).toBeFocused();
+    expect((await speicher(page)).metronom).toBeUndefined();   // ohne Antwort bleibt es aus
+    await aktion(page, 'metro-ja').click();
+    await expect(aktion(page, 'metro-ja')).toHaveAttribute('aria-pressed', 'true');
+    await expect(aktion(page, 'metro-nein')).toHaveAttribute('aria-pressed', 'false');
+    expect((await speicher(page)).metronom).toBe(true);
+    await expect(page.locator('#w-dazu [data-dazu="metronom"]')).toHaveAttribute('aria-pressed', 'true');
+    await aktion(page, 'los').click();
+    await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
+    expect(await page.evaluate(() => window.__takt.einstellungen.metronom)).toBe(true);
+    await page.locator('.ns-stopp').click();
+    await page.locator('#start').click();   // zweiter Start: keine Frage mehr
+    await taste(page, 'KeyF'); await aktion(page, 'schon').click();
+    await expect(page.locator('.ns-info')).toHaveText('Alles bereit. Wenn du magst, geht es los.');
+    await expect(page.locator('.ns-aktion')).toHaveText(['Los', 'Erst üben']);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Metronom in der Werkstatt: Voreinstellung aus (alter Stand klick:true zählt nicht), der Chip schaltet es, der Wert steht in der Adresse', async ({ page }) => {
+    await page.goto('/werkstatt/takt/index.html?ohne=1');
+    await page.evaluate(([k, j]) => localStorage.setItem(k, JSON.stringify(j)), [SP, { klick: true }]);
+    await page.reload();
+    const chip = page.locator('#w-dazu [data-dazu="metronom"]');
+    await expect(chip).toHaveAttribute('aria-pressed', 'false');
+    expect(await page.evaluate(() => location.search)).not.toContain('metronom');
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-pressed', 'true');
+    expect((await speicher(page)).metronom).toBe(true);
+    expect(await page.evaluate(() => location.search)).toContain('metronom=1');
+    await page.goto('/werkstatt/takt/index.html?ohne=1&metronom=1');
+    await expect(page.locator('#w-dazu [data-dazu="metronom"]')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('Abstand der Begleitung in dB: Regler von 3 bis 15, zeigt den Wert, ersetzt nur hier die Stufe, steht in der Adresse und kommt beim Start im Kern an; ein Klick auf eine Stufe nimmt ihn zurück', async ({ page }) => {
+    await page.goto('/werkstatt/takt/index.html?ohne=1&instrument=triangel');
+    const r = page.locator('#e-abstand');
+    await expect(page.locator('#zeile-abstand')).toBeVisible();
+    expect(await r.getAttribute('min')).toBe('3'); expect(await r.getAttribute('max')).toBe('15');
+    await expect(page.locator('#e-abstand-w')).toHaveText('9 dB (die Stufe)');
+    await r.fill('13'); await r.dispatchEvent('input');
+    await expect(page.locator('#e-abstand-w')).toHaveText('13 dB (statt der Stufe)');
+    expect(await page.evaluate(() => location.search)).toContain('abstand=13');
+    await page.locator('#start').click();
+    await page.waitForFunction(() => window.__takt.phase === 'einzaehlen' || window.__takt.phase === 'lauf');
+    expect(await page.evaluate(() => window.__takt.einstellungen.abstand)).toBe(13);
+    await page.locator('.ns-stopp').click();
+    await page.locator('#w-begleitung [data-begleitung="mittel"]').click();
+    await expect(page.locator('#e-abstand-w')).toHaveText('5 dB (die Stufe)');
+    expect(await page.evaluate(() => location.search)).not.toContain('abstand');
+    await page.goto('/werkstatt/takt/index.html?ohne=1&instrument=triangel&abstand=7');
+    await expect(page.locator('#e-abstand-w')).toHaveText('7 dB (statt der Stufe)');
+    expect(await page.evaluate(() => Number(document.getElementById('e-abstand').value))).toBe(7);
+  });
+
+  test('Klang des Tippens: drei Varianten mit ihren Zahlen im Text, die Wahl steht in der Adresse, das Anhören spielt vier Schläge in dieser Variante (die Eins höher)', async ({ page }) => {
+    await page.goto('/werkstatt/takt/index.html?ohne=1');
+    await expect(page.locator('#w-klang .chip')).toHaveText(['Holz', 'Tippen', 'Weich']);
+    await expect(page.locator('#w-klang [data-klang="weich"]')).toHaveAttribute('aria-pressed', 'true');   // Voreinstellung
+    await expect(page.locator('#klang-hilfe')).toContainText('330 Hz (Eins 392 Hz), 30 ms');
+    await page.locator('#w-klang [data-klang="holz"]').click();
+    await expect(page.locator('#klang-hilfe')).toContainText('620 Hz (Eins 740 Hz), 30 ms');
+    expect(await page.evaluate(() => location.search)).toContain('klang=holz');
+    expect(await page.evaluate(() => window.__takt.klicks.map(k => [k.klang, k.art, k.stark]))).toEqual([['holz', 'metronom', true], ['holz', 'metronom', false], ['holz', 'metronom', false], ['holz', 'metronom', false]]);
+    await page.locator('#w-klang [data-klang="tippen"]').click();
+    await page.locator('#einzaehlen-hoeren').click();
+    const k = await page.evaluate(() => window.__takt.klicks.slice(-4));
+    expect(k.map(x => [x.klang, x.art])).toEqual(Array(4).fill(['tippen', 'vor']));
+    expect(k[0].gain).toBeGreaterThan(k[1].gain);   // die Eins ist kräftiger
+    expect(k[1].gain).toBeGreaterThan(await page.evaluate(() => window.__takt.klicks.filter(x => x.art === 'metronom').at(-1).gain) * 2.5);   // das Einzählen deutlich lauter als das Metronom
+    await page.goto('/werkstatt/takt/index.html?ohne=1&klang=holz');
+    await expect(page.locator('#w-klang [data-klang="holz"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/werkstatt/takt/index.html?ohne=1&klang=unsinn');
+    await expect(page.locator('#w-klang [data-klang="weich"]')).toHaveAttribute('aria-pressed', 'true');
   });
 });

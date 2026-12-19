@@ -38,7 +38,7 @@ const nsMitspielen=(melId,e,m)=>{
   return NS_MITSPIELEN.includes(melId)&&Array.isArray(e.melodie)&&e.melodie.length>=m.noten.length};
 /* Einstellungen einer Runde aus Ort bzw. Knopf (rein): mel Melodie-id, m Melodie, ins Instrument des Kerns, e Eintrag aus zeiten.json oder null, gemerkt der Speicher des Notenspiels,
    tempo empfohlenes Tempo, fassung (wahlfrei: sonst die gemerkte Wahl, sonst einfach: im Spiel gilt zuerst immer die einfache Fassung; Profi nur, wenn die Melodie profi hat), ohneAufnahme (wahlfrei: true am Klavier,
-   an Celesta und Kontrabass bei Tschaikowski: dort läuft ohne ausdrückliche Wahl keine Aufnahme mit). Die Voreinstellung ist „Selbst spielen“ (nur die eigenen Töne und der Klick); nur das Schlagwerk, das nur den Takt zeigt,
+   an Celesta und Kontrabass bei Tschaikowski: dort läuft ohne ausdrückliche Wahl keine Aufnahme mit). Die Voreinstellung ist „Selbst spielen“ (nur die eigenen Töne; das Tippen im Takt gibt es nur zum Einzählen und auf Wunsch, g.metronom, gespeichert, Voreinstellung aus, der frühere Schlüssel klick zählt nicht); nur das Schlagwerk, das nur den Takt zeigt,
    spielt wie bisher zur Aufnahme mit, wo es Zeitmarken gibt. „Mit Orchester“ (stufe 'mitspielen') ist bei Melodieinstrumenten eine eigene Wahl; in der einfachen Fassung klingt das Original dann leiser (orchLaut).
    Längenbalken an; die Runde so lang, dass die Fassung einmal ganz erklingt */
 function nsEinstellung({mel,m,ins,datei,e,gemerkt,tempo,fassung,ohneAufnahme,zeiten}){
@@ -47,7 +47,7 @@ function nsEinstellung({mel,m,ins,datei,e,gemerkt,tempo,fassung,ohneAufnahme,zei
   if(eigen){datei=eigen;e=zeiten[eigen]}
   const mit=nsMitspielen(mel,e,kat);
   const stufe=mit&&!ohneAufnahme&&(!Takt.melodisch(ins)||eigen)?'mitspielen':'selbst';
-  return{instrument:ins,schwer:Takt.hatTonhoehen(ins)?Takt.stufeWahl((g.schwerWahl||{})[ins]):1,stufe,mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,klick:g.klick!==false,halten:false,mitzaehlen:g.mitzaehlen!==false,
+  return{instrument:ins,schwer:Takt.hatTonhoehen(ins)?Takt.stufeWahl((g.schwerWahl||{})[ins]):1,stufe,mitspielenMoeglich:mit,tempo:tempo||'schnecke',balken:g.balken!==false,metronom:Takt.metronomAn(g),halten:false,mitzaehlen:g.mitzaehlen!==false,
     fassung:fas,profiMoeglich:Takt.hatProfi(m),eigeneAufnahme:!!eigen,begleitung:stufe==='mitspielen'?Takt.begleitungsStufe(g):'aus',
     stueck:{id:mel,datei,katalog:kat,kreuze:nsKreuze(mel,kat)},o:{fenster:.3,schwelle:100,schritt:.1,takte:99}}}
 /* Text der Bedienung vor der ersten Runde, kurz und für Kinder (Kandidaten für die Vertonung: Wunsch an kern in docs/arbeit/ansicht.md; das Tamburin erklärt Pip erst nach dem ersten Spielen) */
@@ -102,13 +102,14 @@ ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antipp
   /* Wahl der Fassung (nur, wenn die Melodie eine Profi-Fassung hat): Einfach oder Profi, je Stück gemerkt; die einfache gilt zuerst. Ein kurzer Satz sagt, was die gewählte ist. */
   const fassungsZeile=()=>!einst.profiMoeglich?'':`<div class="nszeile nsfassung"><span>Fassung</span><div role="group" aria-label="Fassung">${Takt.FASSUNG_FOLGE.map(f=>chip('f:'+f,esc(Takt.FASSUNGEN[f].name),f===einst.fassung)).join('')}</div></div>
 <p class="nshinweis" data-hinweis="fassung">${esc(einst.fassung==='profi'?'Profi: '+Takt.FASSUNGEN.profi.hilfe+'.':'Einfach: '+Takt.FASSUNGEN.einfach.hilfe+'.')}</p>`;
-  const orchesterText=()=>einst.begleitung==='aus'?'Nur deine Töne und der Klick.':einst.fassung==='profi'||!Takt.melodisch(ins)||einst.eigeneAufnahme?'Das Orchester spielt leise im Hintergrund mit.':'Das Orchester spielt das Original leise im Hintergrund dazu.';
+  const orchesterText=()=>einst.begleitung==='aus'?(einst.metronom?'Nur deine Töne und das Tippen im Takt.':'Nur deine Töne.'):einst.fassung==='profi'||!Takt.melodisch(ins)||einst.eigeneAufnahme?'Das Orchester spielt leise im Hintergrund mit.':'Das Orchester spielt das Original leise im Hintergrund dazu.';
   /* Anfang: beim ersten Mal die Erklärung (Pip), danach nur „Los“ */
   let ansicht='start';
   const zeigeStart=()=>{
     ansicht='start';blatt.classList.remove('nseinst');
     const erst=!speicher().erklaert,erstTon=einst.schwer===2&&!speicher().erklaertToene,laeufe=einst.fassung==='profi'&&kern.laeufeFuer(einst.stueck,ins,einst.tempo)>0;
     zeigeBlatt(`${erst||erstTon?`<div class="nspip"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc((erst?nsErklaerung(ins,einst.stufe):'')+(erst&&erstTon?' ':'')+(erstTon?nsErklaerungToene():''))}</p></div>`:`<p class="nstext">${einst.stufe==='selbst'?'Spiel im Kreis, so lange du magst.':'Spiel zur Aufnahme mit.'} Erst zählt es zwei Takte ein.</p>`}
+${erst?`<div class="nsmetro"><p class="nstext" data-ns="metro-frage">${esc(Takt.METRONOM_FRAGE)}</p><div class="row2" role="group" aria-label="${esc(Takt.METRONOM_NAME)}">${chip('m:aus',esc(Takt.METRONOM_NEIN),!einst.metronom)}${chip('m:an',esc(Takt.METRONOM_JA),einst.metronom)}</div></div>`:''}
 ${laeufe?`<div class="nspip nslauf"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc(Takt.PIP_LAUF)}</p></div>`:''}${fassungsZeile()}
 <div class="row2">${knopf('los','▶ Los geht’s')}</div>`,'[data-a="los"]')};
   const start=()=>{
@@ -139,7 +140,7 @@ ${stufe?`<p class="nstext nsstufe">${esc(stufe.frage)}</p><div class="row2">${kn
 ${fassungsZeile()}${einst.mitspielenMoeglich?`<div class="nszeile"><span>Begleitung</span><div role="group" aria-label="Begleitung">${Takt.BEGLEIT_FOLGE.map(b=>chip('b:'+b,esc(Takt.BEGLEIT_NAME[b]),einst.begleitung===b)).join('')}</div></div>
 <p class="nshinweis" data-hinweis="orchester">${esc(orchesterText())}</p>`:''}
 ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="group" aria-label="Stufe">${Takt.STUFEN.map(x=>chip('s:'+x.nr,esc(x.nr+' '+x.name),x.nr===einst.schwer)).join('')}</div></div>`:''}
-<div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${chip('mitz','Mitzählen',einst.mitzaehlen)}</div></div>
+<div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${chip('metro',esc(Takt.METRONOM_NAME),einst.metronom)}${chip('mitz','Einmessen',einst.mitzaehlen)}</div></div>
 <div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]');blatt.scrollTop=0};   // oben beginnen: Tempo und Fassung zuerst sehen
   /* Die Fassung wechseln: Noten, Aufnahme, empfohlenes Tempo und Lautstärke des Orchesters richten sich nach ihr; die Wahl wird je Stück gemerkt */
   const fassungSetzen=f=>{
@@ -166,6 +167,9 @@ ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="grou
       if(einst.begleitung!=='aus'){const s=speicher();s.begleitungsstufe=einst.begleitung;kern.speicherSchreiben(s)}
       return einstellungen()}
     if(a.startsWith('f:')){fassungSetzen(a.slice(2));return ansicht==='start'?zeigeStart():einstellungen()}
+    if(a==='m:aus'||a==='m:an'){   // die Frage beim ersten Start: die Antwort setzt die Einstellung (gemerkt, in den Einstellungen änderbar)
+      einst.metronom=a==='m:an';const s=speicher();s.metronom=einst.metronom;kern.speicherSchreiben(s);zeigeStart();const k=blatt.querySelector(`[data-a="${a}"]`);if(k)k.focus();return}
+    if(a==='metro'){const s=speicher();einst.metronom=!einst.metronom;s.metronom=einst.metronom;kern.speicherSchreiben(s);return einstellungen()}
     if(a==='balken'||a==='mitz'){const s=speicher(),feld=a==='balken'?'balken':'mitzaehlen';einst[feld]=!einst[feld];s[feld]=einst[feld];kern.speicherSchreiben(s);return einstellungen()}});
   f.ov.querySelector('[data-a="einst"]').onclick=()=>{if(!kern||!einst)return;if(kern.laeuft())kern.abbrechen();einstellungen()};
   kern=Notenspiel.erzeuge({host:bahn,wegSpiel:'audio/spiel/',wegStueck:'audio/stuecke/',instrument:ins,kontext:ktx,stumm:()=>!!P.mute,ruhig,escape:false,
