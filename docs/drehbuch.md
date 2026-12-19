@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit a3b5052 vom 2026-12-19
+Stand der Daten: Commit 00db01f vom 2026-12-19
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6312,7 +6312,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Bravura 1.482 (SMuFL), Steinberg Media Technologies GmbH, SIL Open Font License 1.1 _(ansicht/notenbild.js, Zeile 10)_
 - Math.abs(x-d) _(ansicht/notenbild.js, Zeile 20, 59)_
 - Math.abs(d-x) _(ansicht/notenbild.js, Zeile 52)_
-- Down _(ansicht/notenbild.js, Zeile 195; ansicht/notenspiel/kern.js, Zeile 500)_
+- Down _(ansicht/notenbild.js, Zeile 195; ansicht/notenspiel/kern.js, Zeile 516)_
 - Pause _(ansicht/notenbild.js, Zeile 285)_
 - Pausen _(ansicht/notenbild.js, Zeile 285)_
 - Kreuz _(ansicht/notenbild.js, Zeile 285)_
@@ -6423,11 +6423,11 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Zu hoch _(ansicht/notenspiel/rein.js, Zeile 382)_
 - Zu tief _(ansicht/notenspiel/rein.js, Zeile 382)_
 - KeyD _(ansicht/notenspiel/rein.js, Zeile 391)_
-- KeyF _(ansicht/notenspiel/rein.js, Zeile 391; ansicht/notenspiel/kern.js, Zeile 703, 704)_
+- KeyF _(ansicht/notenspiel/rein.js, Zeile 391; ansicht/notenspiel/kern.js, Zeile 719, 720)_
 - KeyG _(ansicht/notenspiel/rein.js, Zeile 391)_
 - KeyH _(ansicht/notenspiel/rein.js, Zeile 391)_
-- KeyJ _(ansicht/notenspiel/rein.js, Zeile 391; ansicht/notenspiel/kern.js, Zeile 703, 704)_
-- Digit _(ansicht/notenspiel/rein.js, Zeile 399; ansicht/notenspiel/kern.js, Zeile 702)_
+- KeyJ _(ansicht/notenspiel/rein.js, Zeile 391; ansicht/notenspiel/kern.js, Zeile 719, 720)_
+- Digit _(ansicht/notenspiel/rein.js, Zeile 399; ansicht/notenspiel/kern.js, Zeile 718)_
 - Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 436)_
 - Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 542)_
 - Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 562)_
@@ -6476,30 +6476,37 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Die Töne auf den Zählzeiten _(ansicht/notenspiel/rein.js, Zeile 912)_
 - Profi _(ansicht/notenspiel/rein.js, Zeile 912)_
 - Wie in der Partitur, mit schnellen Noten _(ansicht/notenspiel/rein.js, Zeile 912)_
-- Leise _(ansicht/notenspiel/rein.js, Zeile 949)_
-- Mittel _(ansicht/notenspiel/rein.js, Zeile 949)_
-- Unter einem Bogen drückst du nur die erste Note, den Rest spielt das Instrument von selbst. _(ansicht/notenspiel/rein.js, Zeile 978)_
-- Pip: _(ansicht/notenspiel/kern.js, Zeile 52)_
-- Leertaste _(ansicht/notenspiel/kern.js, Zeile 84, 183, 228)_
-- Applaus _(ansicht/notenspiel/kern.js, Zeile 98)_
-- Applaus-Punkte _(ansicht/notenspiel/kern.js, Zeile 99)_
-- Serie _(ansicht/notenspiel/kern.js, Zeile 99)_
-- Auswahl _(ansicht/notenspiel/kern.js, Zeile 100)_
-- Stopp _(ansicht/notenspiel/kern.js, Zeile 101)_
-- Instrument _(ansicht/notenspiel/kern.js, Zeile 102)_
-- Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 228)_
-- Math.abs(q\[0\]-achtel) _(ansicht/notenspiel/kern.js, Zeile 520)_
-- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 640)_
-- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 644)_
-- Numpad _(ansicht/notenspiel/kern.js, Zeile 702)_
-- Schon eingespielt _(ansicht/notenspiel/kern.js, Zeile 720)_
-- Schon eingestimmt _(ansicht/notenspiel/kern.js, Zeile 720)_
-- Kennenlernen _(ansicht/notenspiel/kern.js, Zeile 751, 990)_
-- Gleich spielen _(ansicht/notenspiel/kern.js, Zeile 751, 990)_
-- Erst üben _(ansicht/notenspiel/kern.js, Zeile 757, 995)_
-- Noch üben _(ansicht/notenspiel/kern.js, Zeile 780, 1030, 1037)_
-- Kurbel der Drehorgel: vier Knöpfe _(ansicht/notenspiel/kern.js, Zeile 948)_
-- Schon eingekurbelt _(ansicht/notenspiel/kern.js, Zeile 1055, 1087)_
+- Leise _(ansicht/notenspiel/rein.js, Zeile 950)_
+- Mittel _(ansicht/notenspiel/rein.js, Zeile 950)_
+- Holz _(ansicht/notenspiel/rein.js, Zeile 983)_
+- Tippen _(ansicht/notenspiel/rein.js, Zeile 984)_
+- Weich _(ansicht/notenspiel/rein.js, Zeile 985)_
+- Tippen im Takt _(ansicht/notenspiel/rein.js, Zeile 1030)_
+- Soll beim Spielen ein leises Tippen den Takt mitzählen? _(ansicht/notenspiel/rein.js, Zeile 1031)_
+- Nein, nur einzählen _(ansicht/notenspiel/rein.js, Zeile 1032)_
+- Ja, mitzählen _(ansicht/notenspiel/rein.js, Zeile 1032)_
+- Unter einem Bogen drückst du nur die erste Note, den Rest spielt das Instrument von selbst. _(ansicht/notenspiel/rein.js, Zeile 1033)_
+- Pip: _(ansicht/notenspiel/kern.js, Zeile 54)_
+- Leertaste _(ansicht/notenspiel/kern.js, Zeile 87, 198, 243)_
+- Applaus _(ansicht/notenspiel/kern.js, Zeile 101)_
+- Applaus-Punkte _(ansicht/notenspiel/kern.js, Zeile 102)_
+- Serie _(ansicht/notenspiel/kern.js, Zeile 102)_
+- Auswahl _(ansicht/notenspiel/kern.js, Zeile 103)_
+- Stopp _(ansicht/notenspiel/kern.js, Zeile 104)_
+- Instrument _(ansicht/notenspiel/kern.js, Zeile 105)_
+- Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 243)_
+- Math.abs(q\[0\]-achtel) _(ansicht/notenspiel/kern.js, Zeile 536)_
+- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 656)_
+- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 660)_
+- Numpad _(ansicht/notenspiel/kern.js, Zeile 718)_
+- Schon eingespielt _(ansicht/notenspiel/kern.js, Zeile 736)_
+- Schon eingestimmt _(ansicht/notenspiel/kern.js, Zeile 736)_
+- Kennenlernen _(ansicht/notenspiel/kern.js, Zeile 767, 1015)_
+- Gleich spielen _(ansicht/notenspiel/kern.js, Zeile 767, 1015)_
+- Erst üben _(ansicht/notenspiel/kern.js, Zeile 780, 1020)_
+- Noch üben _(ansicht/notenspiel/kern.js, Zeile 806, 1055, 1062)_
+- Kurbel der Drehorgel: vier Knöpfe _(ansicht/notenspiel/kern.js, Zeile 974)_
+- Schon eingekurbelt _(ansicht/notenspiel/kern.js, Zeile 1080, 1112)_
 - Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hältst du gedrückt. _(ansicht/raetsel/mittippen.js, Zeile 56)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 57)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 58)_
@@ -6513,34 +6520,35 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Noch einmal? Der Saal wartet. _(ansicht/raetsel/mittippen.js, Zeile 76)_
 - Notenspiel _(ansicht/raetsel/mittippen.js, Zeile 89, 94)_
 - … … mit … _(ansicht/raetsel/mittippen.js, Zeile 91)_
-- Einstellungen _(ansicht/raetsel/mittippen.js, Zeile 92, 137)_
+- Einstellungen _(ansicht/raetsel/mittippen.js, Zeile 92, 138)_
 - Zum Spielen den Ton einschalten: oben 🔇 antippen. _(ansicht/raetsel/mittippen.js, Zeile 93)_
 - Schließen _(ansicht/raetsel/mittippen.js, Zeile 101)_
 - Zu diesem Stück gibt es noch keine Zeitmarken. _(ansicht/raetsel/mittippen.js, Zeile 101)_
 - Fassung _(ansicht/raetsel/mittippen.js, Zeile 103)_
 - Profi: _(ansicht/raetsel/mittippen.js, Zeile 104)_
 - Einfach: _(ansicht/raetsel/mittippen.js, Zeile 104)_
-- Nur deine Töne und der Klick. _(ansicht/raetsel/mittippen.js, Zeile 105)_
+- Nur deine Töne und das Tippen im Takt. _(ansicht/raetsel/mittippen.js, Zeile 105)_
+- Nur deine Töne. _(ansicht/raetsel/mittippen.js, Zeile 105)_
 - Das Orchester spielt leise im Hintergrund mit. _(ansicht/raetsel/mittippen.js, Zeile 105)_
 - Das Orchester spielt das Original leise im Hintergrund dazu. _(ansicht/raetsel/mittippen.js, Zeile 105)_
 - Spiel im Kreis, so lange du magst. _(ansicht/raetsel/mittippen.js, Zeile 111)_
 - Spiel zur Aufnahme mit. _(ansicht/raetsel/mittippen.js, Zeile 111)_
 - … Erst zählt es zwei Takte ein. _(ansicht/raetsel/mittippen.js, Zeile 111)_
-- ▶ Los geht’s _(ansicht/raetsel/mittippen.js, Zeile 113)_
-- Bestwert: …… _(ansicht/raetsel/mittippen.js, Zeile 129)_
-- 🔁 Noch einmal _(ansicht/raetsel/mittippen.js, Zeile 130)_
-- ⏩ Schneller _(ansicht/raetsel/mittippen.js, Zeile 130)_
-- Weiter _(ansicht/raetsel/mittippen.js, Zeile 130; ansicht/ende.js, Zeile 153)_
-- Tempo _(ansicht/raetsel/mittippen.js, Zeile 138; ansicht/raetsel/dirigent.js, Zeile 22)_
-- Begleitung _(ansicht/raetsel/mittippen.js, Zeile 139)_
-- Stufe _(ansicht/raetsel/mittippen.js, Zeile 141)_
-- Hilfen _(ansicht/raetsel/mittippen.js, Zeile 142)_
-- Längenbalken _(ansicht/raetsel/mittippen.js, Zeile 142)_
-- Mitzählen _(ansicht/raetsel/mittippen.js, Zeile 142)_
-- Fertig _(ansicht/raetsel/mittippen.js, Zeile 143)_
-- Selbst spielen _(ansicht/raetsel/mittippen.js, Zeile 185)_
-- 🎹 Selbst spielen? _(ansicht/raetsel/mittippen.js, Zeile 186)_
-- Nein, danke _(ansicht/raetsel/mittippen.js, Zeile 186)_
+- ▶ Los geht’s _(ansicht/raetsel/mittippen.js, Zeile 114)_
+- Bestwert: …… _(ansicht/raetsel/mittippen.js, Zeile 130)_
+- 🔁 Noch einmal _(ansicht/raetsel/mittippen.js, Zeile 131)_
+- ⏩ Schneller _(ansicht/raetsel/mittippen.js, Zeile 131)_
+- Weiter _(ansicht/raetsel/mittippen.js, Zeile 131; ansicht/ende.js, Zeile 153)_
+- Tempo _(ansicht/raetsel/mittippen.js, Zeile 139; ansicht/raetsel/dirigent.js, Zeile 22)_
+- Begleitung _(ansicht/raetsel/mittippen.js, Zeile 140)_
+- Stufe _(ansicht/raetsel/mittippen.js, Zeile 142)_
+- Hilfen _(ansicht/raetsel/mittippen.js, Zeile 143)_
+- Längenbalken _(ansicht/raetsel/mittippen.js, Zeile 143)_
+- Einmessen _(ansicht/raetsel/mittippen.js, Zeile 143)_
+- Fertig _(ansicht/raetsel/mittippen.js, Zeile 144)_
+- Selbst spielen _(ansicht/raetsel/mittippen.js, Zeile 189)_
+- 🎹 Selbst spielen? _(ansicht/raetsel/mittippen.js, Zeile 190)_
+- Nein, danke _(ansicht/raetsel/mittippen.js, Zeile 190)_
 - Klangstäbe ordnen _(ansicht/raetsel/ordnen.js, Zeile 17)_
 - Bilder ordnen _(ansicht/raetsel/ordnen.js, Zeile 17)_
 - 🔔 Klangstäbe ordnen _(ansicht/raetsel/ordnen.js, Zeile 19)_
@@ -6663,6 +6671,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit a3b5052 vom 2026-12-19
+Stand der Daten: Commit 00db01f vom 2026-12-19
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

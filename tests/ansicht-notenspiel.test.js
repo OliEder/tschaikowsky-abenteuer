@@ -42,13 +42,13 @@ test('nsMitspielen: nur Marsch und Walzer mit ihren Zeitmarken je Note',()=>{
 test('nsEinstellung: Mitspielen mit Aufnahme, wo es Zeitmarken gibt, sonst Selbst spielen; Längenbalken an, die Runde ganz',()=>{
   const e=id=>{const m=KATALOG.melodien[id],d=A.nsDatei(m,Z);return A.nsEinstellung({mel:id,m,ins:'triangel',datei:d,e:Z[d]})};
   const a=e('marsch');
-  assert.equal(a.stufe,'mitspielen');assert.equal(a.mitspielenMoeglich,true);assert.equal(a.balken,true);assert.equal(a.mitzaehlen,true);assert.equal(a.halten,false);
+  assert.equal(a.stufe,'mitspielen');assert.equal(a.mitspielenMoeglich,true);assert.equal(a.balken,true);assert.equal(a.mitzaehlen,true);assert.equal(a.metronom,false,'das Metronom ist aus, solange das Kind es nicht einschaltet');assert.equal(a.halten,false);
   assert.equal(a.o.takte,99);assert.equal(a.stueck.kreuze,2);assert.equal(a.stueck.katalog,KATALOG.melodien.marsch);assert.equal(a.stueck.id,'marsch');assert.equal(a.instrument,'triangel');
   assert.ok(a.o.fenster>0&&a.o.schwelle>0);
   const b=e('zuckerfee');assert.equal(b.stufe,'selbst');assert.equal(b.mitspielenMoeglich,false);assert.equal(b.stueck.kreuze,0);
   assert.equal(e('walzer').stufe,'mitspielen');
-  const g=A.nsEinstellung({mel:'marsch',m:KATALOG.melodien.marsch,ins:'becken',datei:'marsch/marsch-klavier-1-16.mp3',e:Z['marsch/marsch-klavier-1-16.mp3'],gemerkt:{balken:false,mitzaehlen:false,klick:false},tempo:'marsch'});
-  assert.equal(g.balken,false);assert.equal(g.mitzaehlen,false);assert.equal(g.klick,false);assert.equal(g.tempo,'marsch');assert.equal(g.instrument,'becken');
+  const g=A.nsEinstellung({mel:'marsch',m:KATALOG.melodien.marsch,ins:'becken',datei:'marsch/marsch-klavier-1-16.mp3',e:Z['marsch/marsch-klavier-1-16.mp3'],gemerkt:{balken:false,mitzaehlen:false,metronom:true},tempo:'marsch'});
+  assert.equal(g.balken,false);assert.equal(g.mitzaehlen,false);assert.equal(g.metronom,true);assert.equal(g.tempo,'marsch');assert.equal(g.instrument,'becken');
 });
 
 test('jede Melodie mit Zeitmarken lässt sich mit jedem Schlaginstrument und der Drehorgel spielen (Runde und Selbst spielen), ohne dass etwas fehlt',()=>{
@@ -290,10 +290,10 @@ test('Katalog des Spiels (neue Form): jede Melodie mit Klang hat eine Aufnahme, 
   assert.ok(n>=8,'geprüft: '+n)});
 
 /* ---------- Begleitung leise im Hintergrund, die eigenen Töne vorn (Vorgabe des Auftraggebers) ---------- */
-test('Begleitung: jede Aufnahme bekommt aus ihrem gemessenen Pegel einen eigenen Faktor, sodass sie im Mittel 14 dB (leise) oder 10 dB (mittel) unter den eigenen Tönen liegt; „aus“ ist stumm; nie lauter als die eigenen Töne',()=>{
+test('Begleitung: jede Aufnahme bekommt aus ihrem gemessenen Pegel einen eigenen Faktor, sodass sie im Mittel 9 dB (leise) oder 5 dB (mittel) unter den eigenen Tönen liegt; „aus“ ist stumm; nie lauter als die eigenen Töne',()=>{
   const T2=require('../ansicht/notenspiel/rein.js'),P=T2.PEGEL;
   assert.deepEqual(T2.BEGLEIT_FOLGE,['aus','leise','mittel']);assert.equal(T2.BEGLEITUNG.laut,undefined,'es gibt kein „laut“');assert.equal(T2.BEGLEITUNG.aus,null);
-  assert.ok(T2.BEGLEITUNG.leise<=-12&&T2.BEGLEITUNG.leise>=-15,'leise: 12 bis 15 dB unter den eigenen Tönen');assert.ok(T2.BEGLEITUNG.mittel>T2.BEGLEITUNG.leise&&T2.BEGLEITUNG.mittel<=-8,'mittel: lauter als leise, aber deutlich unter den eigenen Tönen');
+  assert.equal(T2.BEGLEITUNG.leise,-9,'leise: 9 dB unter den eigenen Tönen (vorher 14: zu leise)');assert.equal(T2.BEGLEITUNG.mittel,-5,'mittel: 5 dB unter den eigenen Tönen (vorher 10)');
   const db=g=>20*Math.log10(g);
   for(const ins of['floete','klavier','harfe','glockenspiel','celesta','kontrabass','triangel','tamburin','kleinetrommel','becken','drehorgel']){
     const eigen=T2.eigenPegel(ins)+db(T2.EIGEN_GAIN);assert.ok(Number.isFinite(eigen),ins+': Pegel der eigenen Töne aus der Tabelle');
@@ -307,10 +307,15 @@ test('Begleitung: jede Aufnahme bekommt aus ihrem gemessenen Pegel einen eigenen
       const mittel=abstaende.reduce((a,x)=>a+x,0)/abstaende.length;
       assert.ok(Math.abs(mittel+T2.BEGLEITUNG[wahl])<.3,`${ins} ${wahl}: im Mittel ${mittel.toFixed(1)} dB unter den eigenen Tönen`)}
     assert.equal(T2.begleitGain('marsch/marsch-orchester-1-16.mp3',ins,'aus'),0);
-    /* der Klick liegt zwischen beiden: lauter als die Begleitung, leiser als die eigenen Töne (Pegel nach Verstärkung) */
-    const kl=P.instrumente['tamburin/schuettler'][0]+db(T2.klickGain(false,ins)),be=P.aufnahmen['marsch/marsch-orchester-1-16.mp3'][0]+db(T2.begleitGain('marsch/marsch-orchester-1-16.mp3',ins,'leise'));
-    assert.ok(kl>be+3&&kl<eigen+.01,`${ins}: Klick ${kl.toFixed(1)} zwischen Begleitung ${be.toFixed(1)} und eigenen Tönen ${eigen.toFixed(1)}`);
-    assert.ok(T2.klickGain(false,ins)<=1&&T2.klickGain(true,ins)<=1&&T2.begleitTonGain(ins)<T2.begleitGain('marsch/marsch-orchester-1-16.mp3',ins,'mittel')*3)}
+    /* das Metronom (nur auf Wunsch) liegt deutlich unter den eigenen Tönen und unter der Begleitung „mittel“, das Einzählen davor liegt darüber, aber unter den eigenen Tönen (Pegel nach Verstärkung, je Klangvariante) */
+    const mittelBeg=P.aufnahmen['marsch/marsch-orchester-1-16.mp3'][0]+db(T2.begleitGain('marsch/marsch-orchester-1-16.mp3',ins,'mittel'));
+    for(const v of T2.KLICK_FOLGE)for(const stark of[false,true]){
+      const pegel=T2.klickPegel(T2.klickForm(v,stark)),metro=pegel+db(T2.klickGain(stark,ins,0,v)),vor=pegel+db(T2.klickGain(stark,ins,T2.VORZAEHL_DB-T2.KLICK_DB,v));
+      assert.ok(T2.klickGain(stark,ins,0,v)<1,`${ins} ${v}: nicht begrenzt`);
+      assert.ok(Math.abs(metro-(eigen+T2.KLICK_DB+(stark?T2.EINS_DB:0)))<.01,`${ins} ${v}: Metronom ${metro.toFixed(1)} dB, ${(eigen-metro).toFixed(1)} unter den eigenen Tönen`);
+      assert.ok(eigen-metro>=9.9,`${ins} ${v}: Metronom mindestens 10 dB unter den eigenen Tönen`);assert.ok(mittelBeg-metro>=1.5,`${ins} ${v}: Metronom unter der Begleitung „mittel“ (${mittelBeg.toFixed(1)} gegen ${metro.toFixed(1)})`);
+      assert.ok(vor>metro+8&&vor<eigen,`${ins} ${v}: Einzählen ${vor.toFixed(1)} über dem Metronom ${metro.toFixed(1)}, unter den eigenen Tönen ${eigen.toFixed(1)}`)}
+    assert.ok(T2.begleitTonGain(ins)<T2.begleitGain('marsch/marsch-orchester-1-16.mp3',ins,'mittel')*3)}
   assert.equal(T2.begleitungsStufe({}),'leise');assert.equal(T2.begleitungsStufe({begleitungsstufe:'mittel'}),'mittel');assert.equal(T2.begleitungsStufe({begleitungsstufe:'laut'}),'leise');
   assert.ok(T2.EIGEN_GAIN>=.8&&T2.EIGEN_GAIN<=1)});
 test('Pegel-Tabelle: jede Aufnahme in audio/stuecke und jedes Instrument in audio/spiel steht darin, die Werte sind plausibel; drei Stichproben stimmen mit einer neuen Messung überein (ffmpeg und python3 mit numpy nötig, sonst übersprungen)',()=>{
@@ -323,3 +328,61 @@ test('Pegel-Tabelle: jede Aufnahme in audio/stuecke und jedes Instrument in audi
   for(const[k,[rms,spitze]]of[...Object.entries(T2.PEGEL.aufnahmen),...Object.entries(T2.PEGEL.instrumente)]){assert.ok(rms>-40&&rms<-10,k+' RMS '+rms);assert.ok(spitze<=0&&spitze>-20,k+' Spitze '+spitze);assert.ok(spitze>rms,k)}
   let messe;try{messe=require('../werkstatt/takt/pegel.js').messe;require('node:child_process').execFileSync('ffmpeg',['-version'],{stdio:'ignore'});require('node:child_process').execFileSync('python3',['-I','-c','import numpy'],{stdio:'ignore'})}catch(e){return}
   for(const d of['marsch/marsch-orchester-1-16.mp3','walzer/walzer-spieluhr-38-60.mp3','trepak/trepak-klavier-1-48.mp3']){const m=messe(path.join(wurzel,'audio/stuecke',d)),t=T2.PEGEL.aufnahmen[d];assert.ok(Math.abs(m.rms-t[0])<.06&&Math.abs(m.spitze-t[1])<.06,`${d}: ${m.rms} ${m.spitze} gegen ${t}`)}});
+
+test('Begleitung: Summenpegel mit den eigenen Tönen (Flöte, Klavier; Marsch und Trepak; leise und mittel): die Begleitung liegt mindestens 5 dB darunter, die Summe steigt höchstens um 1,3 dB, der Begrenzer (Schwelle −3 dB) greift bei der Flöte nie, beim Klavier höchstens an einzelnen Spitzen',()=>{
+  const P=T.PEGEL,db=g=>20*Math.log10(g),lin=d=>Math.pow(10,d/10);
+  for(const ins of['floete','klavier'])for(const datei of['marsch/marsch-orchester-1-16.mp3','marsch/marsch-klavier-1-16.mp3','trepak/trepak-orchester-1-48.mp3','trepak/trepak-klavier-1-48.mp3'])for(const wahl of['leise','mittel']){
+    const eigen=T.eigenPegel(ins)+db(T.EIGEN_GAIN),g=T.begleitGain(datei,ins,wahl),beg=P.aufnahmen[datei][0]+db(g),tag=`${ins} ${datei} ${wahl}`;
+    assert.ok(eigen-beg>=5-1e-6,tag+': Begleitung mindestens 5 dB unter den eigenen Tönen');
+    assert.ok(10*Math.log10(lin(eigen)+lin(beg))-eigen<=1.3,tag+': Summe höchstens 1,3 dB über den eigenen Tönen');
+    const eigenSp=P.instrumente[ins][1]+db(T.EIGEN_GAIN),begSp=P.aufnahmen[datei][1]+db(g),summeSp=20*Math.log10(Math.pow(10,eigenSp/20)+Math.pow(10,begSp/20));
+    if(ins==='floete')assert.ok(summeSp<-3,tag+': Spitzen zusammen '+summeSp.toFixed(1)+' dBFS, unter der Schwelle des Begrenzers');
+    else assert.ok(summeSp<=.1,tag+': Spitzen zusammen höchstens '+summeSp.toFixed(1)+' dBFS')}});
+
+test('Begleitung mit Abstand (Regler der Takt-Werkstatt): ersetzt die Stufe, 3 bis 15 dB, „aus“ bleibt stumm',()=>{
+  const d='marsch/marsch-orchester-1-16.mp3',db=g=>20*Math.log10(g);
+  assert.equal(T.begleitGain(d,'floete','leise',null),T.begleitGain(d,'floete','leise'));assert.equal(T.begleitGain(d,'floete','leise','x'),T.begleitGain(d,'floete','leise'));
+  const eigen=T.eigenPegel('floete')+db(T.EIGEN_GAIN);
+  for(const a of[3,7,12,15]){const g=T.begleitGain(d,'floete','mittel',a);assert.ok(Math.abs(eigen-(T.PEGEL.aufnahmen[d][0]+db(g))-a)<1e-6,'Abstand '+a)}
+  assert.equal(T.begleitGain(d,'floete','leise',1),T.begleitGain(d,'floete','leise',3),'nicht lauter als 3 dB unter den eigenen Tönen');assert.equal(T.begleitGain(d,'floete','leise',40),T.begleitGain(d,'floete','leise',15));
+  assert.equal(T.begleitGain(d,'floete','aus',9),0);assert.equal(T.begleitAbstand('leise'),-9);assert.equal(T.begleitAbstand('mittel',5),-5);assert.equal(T.abstandWert(''),null);assert.equal(T.abstandWert(null),null);assert.equal(T.abstandWert('7'),7)});
+
+test('Metronom: nur auf Wunsch; gespeichert unter metronom, Voreinstellung aus; ein alter Stand mit klick:true (frühere Voreinstellung „an“) zählt nicht als Wahl',()=>{
+  assert.equal(T.metronomAn({}),false);assert.equal(T.metronomAn(null),false);assert.equal(T.metronomAn(undefined),false);
+  assert.equal(T.metronomAn({klick:true}),false,'alter Stand: der Schlüssel klick wird nicht gelesen');assert.equal(T.metronomAn({klick:true,mitzaehlen:true,balken:true}),false);
+  assert.equal(T.metronomAn({metronom:true}),true);assert.equal(T.metronomAn({metronom:false,klick:true}),false);assert.equal(T.metronomAn({metronom:'ja'}),false,'nur ein Wahrheitswert zählt');
+  const m=KNEU.melodien.marsch,d=A.nsDatei(m,Z,undefined,m.takte),e=Z[d];
+  for(const[gemerkt,soll]of[[undefined,false],[{},false],[{klick:true},false],[{klick:true,begleitungsstufe:'mittel'},false],[{metronom:true},true],[{metronom:true,klick:false},true]])
+    for(const ins of['floete','triangel','tamburin','drehorgel'])assert.equal(A.nsEinstellung({mel:'marsch',m,ins,datei:d,e,zeiten:Z,gemerkt}).metronom,soll,ins+' '+JSON.stringify(gemerkt));
+  assert.equal(T.METRONOM_NAME,'Tippen im Takt');assert.ok(T.METRONOM_FRAGE.length<80&&T.METRONOM_FRAGE.endsWith('?'));assert.deepEqual([T.METRONOM_NEIN,T.METRONOM_JA],['Nein, nur einzählen','Ja, mitzählen']);
+  for(const t of[T.METRONOM_FRAGE,T.METRONOM_NEIN,T.METRONOM_JA,T.METRONOM_NAME])assert.ok(!/leicht|einfach|schwer|Hilfe/i.test(t),'keine Wahl heißt leichter: '+t)});
+
+test('Einzählen bleibt: zwei Takte nach der Taktart, die Eins betont, in jeder Taktart (unabhängig vom Metronom)',()=>{
+  for(const[id,m]of Object.entries(KNEU.melodien)){
+    if(!m.takte||!m.klang)continue;const d=A.nsDatei(m,Z,undefined,m.takte),R=T.rundenNoten(Z[d],{instrument:'triangel',takte:99,rate:1,katalog:m,kreuze:0}),n=R.zaehler;
+    assert.equal(R.vorTicks.length,2*n,id);assert.deepEqual(R.vorTicks.map(k=>k.stark),[...Array(2*n).keys()].map(k=>k%n===0),id+': die Eins ist betont');assert.ok(R.vorTicks.every(k=>k.t<0))}});
+
+test('Tippen im Takt: drei Klangvarianten, kurz (30 ms), tief genug (höchstens 800 Hz), die Eins höher und kräftiger, weich ein- und ausgeblendet; Voreinstellung weich',()=>{
+  assert.deepEqual(T.KLICK_FOLGE,['holz','tippen','weich']);assert.equal(T.KLICK_STANDARD,'weich');assert.equal(T.klickVariante('unsinn'),'weich');assert.equal(T.klickVariante('holz'),'holz');assert.equal(T.klickVariante(undefined),'weich');
+  assert.equal(T.KLICK_DB,-12);assert.equal(T.VORZAEHL_DB,-3);assert.equal(T.EINS_DB,2);
+  for(const v of T.KLICK_FOLGE){
+    const n=T.klickForm(v,false),e=T.klickForm(v,true);
+    for(const f of[n,e]){assert.ok(f.dauer>=.015&&f.dauer<=.03+1e-9,v+': Dauer 15 bis 30 ms');assert.ok(f.f0<=800&&f.f1>=100&&f.f1<=f.f0,v+': tief genug, nicht spitz');
+      assert.equal(T.klickHuelle(f,0),0,v+': beginnt bei 0');assert.ok(T.klickHuelle(f,f.dauer*.9999)<.02,v+': läuft auf 0 aus');assert.equal(T.klickHuelle(f,f.dauer+.001),0);assert.equal(T.klickHuelle(f,-.001),0);
+      let max=0,spruenge=0,alt=0;for(let t=0;t<f.dauer;t+=.0001){const h=T.klickHuelle(f,t);max=Math.max(max,h);spruenge=Math.max(spruenge,Math.abs(h-alt));alt=h}
+      assert.ok(max<=1+1e-9&&max>.9,v+': Spitze der Hülle 1');assert.ok(spruenge<.2,v+': kein Sprung in der Hülle (kein Knacken): '+spruenge.toFixed(3));
+      const k=T.klickKurve(f,.5);assert.equal(k.length,64);assert.ok(Math.abs(k[0])<.01&&Math.abs(k[63])<.01&&Math.max(...k)<=.5+1e-6,v+': Kurve für den Verstärker')}
+    assert.ok(e.f0>n.f0&&e.f1>=n.f1,v+': die Eins ist höher');
+    const pegel=T.klickPegel(n);assert.ok(pegel<-8&&pegel>-16,v+': Pegel '+pegel+' dBFS bei Verstärkung 1');
+    assert.ok(T.klickGain(true,'floete',0,v)/T.klickGain(false,'floete',0,v)-Math.pow(10,T.EINS_DB/20)<1e-9,v+': die Eins ist 2 dB lauter');
+    assert.ok(Math.abs(20*Math.log10(T.klickGain(false,'floete',T.VORZAEHL_DB-T.KLICK_DB,v)/T.klickGain(false,'floete',0,v))-9)<1e-6,v+': das Einzählen 9 dB über dem Metronom (3 gegen 12 dB unter den eigenen Tönen)')}
+  assert.equal(T.klickForm('weich',false).form,'hann');assert.equal(T.klickForm('holz',false).f0,620);assert.equal(T.klickForm('holz',true).f0,740);assert.equal(T.klickForm('tippen',false).f1,150)});
+
+test('klickSpielen: eine Sinusschwingung im Takt der Uhr mit der Hüllkurve im Verstärker; „tippen“ mit fallender Tonhöhe; ein Klick in der Vergangenheit beginnt sofort',()=>{
+  const log=[];
+  const par=(n)=>({value:0,setValueAtTime:(v,t)=>log.push([n,'set',v,t]),exponentialRampToValueAtTime:(v,t)=>log.push([n,'ramp',v,t]),setValueCurveAtTime:(k,t,d)=>log.push([n,'kurve',k.length,t,d])});
+  const c={currentTime:10,createOscillator:()=>({type:'',frequency:par('f'),connect:x=>log.push(['o','verbunden']),start:t=>log.push(['o','start',t]),stop:t=>log.push(['o','stop',t])}),createGain:()=>({gain:par('g'),connect:x=>log.push(['g','verbunden',x])})};
+  let r=T.klickSpielen(c,'ziel',true,.2,12,'tippen');
+  assert.equal(r.wann,12);assert.equal(r.gain,.2);assert.deepEqual(log.find(x=>x[0]==='f'&&x[1]==='set'),['f','set',340,12]);assert.deepEqual(log.find(x=>x[0]==='f'&&x[1]==='ramp'),['f','ramp',170,12+.03]);
+  const kv=log.find(x=>x[1]==='kurve');assert.equal(kv[2],64);assert.equal(kv[3],12);assert.equal(kv[4],.03);assert.ok(log.some(x=>x[0]==='o'&&x[1]==='start'&&x[2]===12));assert.ok(log.some(x=>x[0]==='g'&&x[2]==='ziel'));
+  log.length=0;r=T.klickSpielen(c,'ziel',false,.1,9,'weich');assert.equal(r.wann,10,'vergangen: jetzt');assert.ok(!log.some(x=>x[1]==='ramp'),'weich: gleichbleibende Tonhöhe');assert.deepEqual(log.find(x=>x[0]==='f'&&x[1]==='set'),['f','set',330,10])});
