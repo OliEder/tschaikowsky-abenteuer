@@ -196,5 +196,8 @@
  "img/anim/fig/grischa-orgel-dreht.webp": "Grischa dreht die Kurbel seiner Drehorgel, eine Umdrehung als Schleife (12 Bilder); vom Auftraggeber am 18.12.2026 abgelehnt (Kurbel verformt sich, eher Schwenken als Kurbeln).",
  "img/anim/fig/grischa-orgel-greift.webp": "Grischa greift zur Kurbel der Drehorgel (10 Bilder, rückwärts abgespieltes Loslassen); mit der Drehfolge abgelehnt.",
  "img/anim/fig/grischa-orgel-laesst-los.webp": "Grischa lässt die Kurbel der Drehorgel los und kehrt in die Ruhe zurück (12 Bilder); mit der Drehfolge abgelehnt.",
- "img/gegenstaende/drehorgel.webp": "Die Drehorgel allein auf ihrem Wagen, mit Messingkurbel und Holzgriff, freigestellt, im Maßstab des Paars."
+ "img/gegenstaende/drehorgel.webp": "Die Drehorgel allein auf ihrem Wagen, mit Messingkurbel und Holzgriff, freigestellt, im Maßstab des Paars.",
+ "img/szenen/harfe-nah.jpg": "Nahansicht des oberen Teils einer vergoldeten Konzertharfe ohne Saiten: geschnitzter Hals mit vier großen Messingwirbeln in einer Reihe, links angeschnittene Säule, unten Kante mit vier Messingösen, in der Mitte ruhiger dunkler Werkstattgrund (für die Stimm-Aufgabe, die Saiten zeichnet der Code).",
+ "img/gegenstaende/stimmschluessel.webp": "Alter Harfen-Stimmschlüssel von der Seite, waagerecht: Stahlschaft mit Vierkant-Aufnahme links, dunkler Holzgriff als T rechts (für die Stimm-Aufgabe, Drehpunkt in der Aufnahme 39,2/136,7).",
+ "img/gegenstaende/stimmgabel.webp": "Stählerne Stimmgabel, senkrecht: zwei Zinken, kurzer Stiel mit Ring (für die Stimm-Aufgabe)."
 }

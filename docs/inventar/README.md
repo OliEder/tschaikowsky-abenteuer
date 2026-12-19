@@ -6,10 +6,10 @@ Vor jedem Auftrag, der Bilder, Bildfolgen, Aufnahmen oder eine Mechanik braucht 
 
 | Datei | Wofür | Einträge | davon unbenutzt |
 |---|---|---|---|
-| [`szenen.md`](szenen.md) | Welche Szenenbilder und Varianten eines Orts gibt es? | 54 | 5 |
+| [`szenen.md`](szenen.md) | Welche Szenenbilder und Varianten eines Orts gibt es? | 55 | 6 |
 | [`figuren.md`](figuren.md) | Welche Standbilder und Bildfolgen haben Spieler, Pip und die Hauptfiguren? | 59 | 28 |
 | [`figuren-weitere.md`](figuren-weitere.md) | Und die Personen, die nur in einem Raum stehen (Händlerin, Wirt, Tänzer, …)? | 36 | 18 |
-| [`gegenstaende.md`](gegenstaende.md) | Welche Gegenstände, Instrumente, Karten, Oberflächenbilder gibt es? | 105 | 17 |
+| [`gegenstaende.md`](gegenstaende.md) | Welche Gegenstände, Instrumente, Karten, Oberflächenbilder gibt es? | 107 | 19 |
 | [`aufnahmen.md`](aufnahmen.md) | Welche Musikstücke, Einzeltöne, Stimmen gibt es? | 76 | 13 |
 | [`werkstatt.md`](werkstatt.md) | Welche Mechaniken und Rätselarten gibt es, welche Probeseiten? | 33 | 0 |
 | [`raeume.md`](raeume.md) | Welcher Raum hat welche Bilder, Figuren, Rätsel? | 24 | 0 |
