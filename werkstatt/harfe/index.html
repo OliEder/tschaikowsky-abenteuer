@@ -63,6 +63,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #meldung{grid-area:meldung;min-height:1.5em;font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 14px}
 #meldung #ansage{color:#fff}
 #warn{color:#ffd27a;font-weight:700}
+
+#stufen{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:4px 8px;background:#fff;border-bottom:1px solid #e0d2b4}
+#stufen b{font-size:.85rem;color:#7a2e1d}
+#stufen .chip{min-height:34px;padding:0 10px;font-size:.86rem}
+#stufen .chip[aria-disabled=true]{border-style:dashed;color:#8a7a68;background:#f4ecdc}
+#stufen .chip.neu{box-shadow:0 0 0 3px #e0a82e}
+#stufenhinweis{flex:1;min-width:11rem;font-size:.74rem;line-height:1.15;color:#5a4a38}
+#links.mitskala{grid-template-columns:minmax(0,1fr) clamp(104px,13vw,170px) minmax(78px,auto);grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto auto;
+  grid-template-areas:"sprech sprech sprech" "harfe skala straff" "harfe skala lock" "aktion aktion aktion" "meldung meldung meldung"}
+.mitskala .halt{height:auto;align-self:stretch;min-height:60px}
+@media (max-aspect-ratio:1/1){#links.mitskala{grid-template-columns:104px 1fr;grid-template-rows:auto auto minmax(88px,auto) minmax(88px,auto) auto auto;
+  grid-template-areas:"sprech sprech" "harfe harfe" "skala straff" "skala lock" "aktion aktion" "meldung meldung"}
+  .mitskala .halt{height:auto}}
+#skalabox{grid-area:skala;display:none;flex-direction:column;min-height:0;min-width:0;align-items:stretch}
+.mitskala #skalabox{display:flex}
+#skala{flex:1;min-height:0;width:100%;display:block}
+#zahlenS{font-size:.72rem;line-height:1.3;color:#ffe9b0;text-align:center;white-space:nowrap;min-height:2.6em}
+#zahlen2{font-size:.82rem;color:#ffe9b0}
+.halt .pfeil{display:none;width:44px;height:44px}
+.mitskala .halt .pfeil{display:block}.mitskala .halt .dreh{display:none}
+#bauerbild{width:40px;height:50px;object-fit:cover;object-position:50% 6%;border-radius:8px;flex:none;background:#e9dcc0}
+.hervor{animation:hervor 1.1s ease-in-out infinite;outline:4px solid #2a6fdb;outline-offset:2px}
+@keyframes hervor{50%{outline-color:#9cc4ff}}
+.halt.tipp.puls .pfeil,.halt.tipp.puls .dreh{animation:pulsiert 1.2s ease-in-out infinite}
+@keyframes pulsiert{50%{transform:scale(1.22)}}
+@media (prefers-reduced-motion:reduce){.hervor,.halt.tipp.puls .pfeil,.halt.tipp.puls .dreh{animation:none}}
+.halt.hervor{outline-offset:3px}
 #rechts{overflow:auto;padding:8px 10px 18px;min-height:0;font-size:.92rem}
 h1{font-size:1.15rem;margin:2px 0 6px}
 h2{font-size:.95rem;margin:12px 0 4px;color:#7a2e1d}
@@ -83,18 +110,20 @@ ul,ol{margin:.3em 0;padding-left:1.3em}
 </style>
 </head>
 <body>
+<div id="stufen" role="group" aria-label="Stufe wählen"><b>Stufe</b><span id="stufenchips" style="display:contents"></span><span id="stufenhinweis" role="status"></span></div>
 <details id="oben" open>
 <summary>Was du hier ausprobieren sollst (Probe, nur zum Erproben)</summary>
-<p>Vier Saiten sind verstimmt. Tippe eine Saite an: Sie klingt, und der Stimmschlüssel steckt auf ihrem Wirbel. <b>Halte</b> „straffer“ oder „lockerer“ gedrückt, dann dreht sich der Schlüssel langsam weiter und die Saite wird straffer oder lockerer; ein <b>kurzer Tipp</b> stimmt fein. Mit „Beide zusammen“ klingen Saite und Stimmgabel zugleich: Hör auf das <b>Wummern</b> und sieh auf den Schein an der Saite. Wird beides langsamer und ruhig, stimmt der Ton. Prüfe, ob man der Saite die Spannung ansieht und ob die Bedienung am Telefon (quer) mit dem Daumen gut geht. Die Einstellungen stehen rechts, auch als Text zum Kopieren.</p>
+<p>Die Stufe wählst du oben. <b>Stufe 1 „mit Hilfe“</b> (Voreinstellung): drei Saiten, leicht verstimmt. Halte „straffer“ oder „lockerer“ gedrückt, bis der Zeiger der Skala im grünen Feld steht; der Instrumentenbauer sagt dir die Richtung, die zwei Wellen decken sich, und die Saite klingt beim Loslassen. <b>Stufe 2 „mit Lichtschein“</b>: vier Saiten, du hörst auf das Wummern gegen die Stimmgabel und siehst den Schein an der Saite. <b>Stufe 3 „nach Gehör“</b> wird frei, wenn Stufe 2 einmal ganz gestimmt ist. Jede Hilfe lässt sich rechts einzeln schalten, auch als Text zum Kopieren. Prüfe, ob man in drei Sekunden versteht, was zu tun ist, ob man der Saite die Spannung ansieht und ob die Bedienung am Telefon (quer) mit dem Daumen gut geht.</p>
 </details>
 <div id="app">
 <main id="links">
-  <div id="sprech"><p id="sprechtext"><b>Instrumentenbauer:</b> <span id="satz"></span></p><button id="weiter" type="button">Weiter ›</button><button id="neu" type="button" hidden>Noch einmal, neu verstimmt</button></div>
+  <div id="sprech" role="status"><img id="bauerbild" src="../../img/fig/instrumentenbauer.webp" alt="" hidden><p id="sprechtext"><b>Instrumentenbauer:</b> <span id="satz"></span></p><button id="weiter" type="button">Weiter ›</button><button id="ueberspringen" type="button" hidden>Einführung überspringen</button><button id="naechste" type="button" hidden></button><button id="neu" type="button" hidden>Noch einmal, neu verstimmt</button></div>
   <div id="harfewrap"><svg id="harfe" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" role="radiogroup" aria-label="Saiten der Harfe, wähle eine Saite"></svg></div>
+  <div id="skalabox"><svg id="skala" viewBox="0 0 104 240" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div id="zahlenS" hidden></div></div>
   <button id="lockerer" class="halt" type="button" aria-label="lockerer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein" style="grid-area:lock"></button>
   <button id="straffer" class="halt" type="button" aria-label="straffer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein"></button>
   <div id="aktion"></div>
-  <div id="meldung"><span id="ansage" role="status" aria-live="polite"></span><span id="warn" role="status" aria-live="polite"></span></div>
+  <div id="meldung"><span id="zahlen2" hidden></span><span id="ansage" role="status" aria-live="polite"></span><span id="warn" role="status" aria-live="polite"></span></div>
 </main>
 <aside id="rechts">
   <details id="oben2" style="display:none"></details>
