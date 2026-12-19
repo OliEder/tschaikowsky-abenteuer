@@ -129,3 +129,12 @@ Vorgabe des Auftraggebers für alle Aufnahmen und schon für die Stimmproben:
 
 Wunsch des Auftraggebers: Die schrägsten erzeugten und verworfenen Bilder und Bildfolgen werden aufgehoben und später gezeigt, entweder im Abspann oder als versteckte Galerie (Easter Egg). Folgen: Verworfenes wird nicht gelöscht, sondern unter `docs/medien-quellen/verworfen/` abgelegt, mit einem Satz dazu, was daran schräg ist und woher es kommt (pflegt der Medien-Strang; auch bisher Abgelehntes wird dorthin gesammelt, soweit es noch vorliegt). Die Verläufe bei den Diensten werden jetzt nicht rückwirkend durchgesehen; ab sofort markiert der Medien-Strang Kandidaten bei jeder Erzeugung und lädt sie gleich in den Ordner (steht in `AGENTS.md`, Tabelle „Dokumente aktuell halten“). Offen: Abspann oder Galerie, und wie man die Galerie findet. Ins Paket für den Betrieb ohne Netz kommen diese Bilder erst mit dieser Entscheidung.
 
+## 19.12.2026 (nachts): Ergebnis der zwei Textdurchsichten
+
+Zwei unabhängige Durchsichten aller Texte (Regeln, Widersprüche, Sachangaben: 50 Funde; Sprache und Verständlichkeit: 123 Funde, dazu ein Aussprachewörterbuch mit 52 Einträgen und 37 Stellen mit Zählen). Entscheidung des Auftraggebers:
+
+- **Alles, was als klarer Fehler oder als „stört beim Hören“ eingestuft ist, wird korrigiert,** ohne Einzelfreigabe; die Liste der Änderungen (vorher, nachher) bekommt er zur Abnahme.
+- **Die Schleifen werden sofort aufgelöst:** Ein beendetes Gespräch beginnt nicht wieder mit der Begrüßung.
+- **Die Geschmacksfragen** geht er mit der Koordination einzeln durch, als Fragen mit Antworten zur Wahl; den meisten Vorschlägen stimmt er zu.
+- Fragen zur Geschichte (Zeitbruch „viele Aufführungen“, Sätze für Mädchen und Junge, Schiffsjunge und Kiste, Celesta in Akt 4, Zeitangaben der Proben, ob das Spielkind am Ende mittanzt) werden ebenso einzeln geklärt und bis dahin nicht geändert.
+
