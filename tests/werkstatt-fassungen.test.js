@@ -39,16 +39,18 @@ test('taktInfo, midiVon, Taktprüfung',()=>{
   assert.equal(F.takteGruppen([['c5',4],['d5',4],['e5',8]],'4/4').takte.length,2);
   const schief=F.takteGruppen([['c5',4],['d5',8],['e5',4]],'4/4');assert.equal(schief.ok,false);assert.match(schief.fehler[0],/überschreitet den Taktstrich/);
   assert.equal(F.takteGruppen([['c5',4]],'4/4').ok,false)});
-test('Zählzeiten unter den Noten: Zahl auf der Zählzeit, + auf dem halben Schlag, · dazwischen, die Eins ist fett',()=>{
+test('Zählzeiten unter den Noten: Zahl auf der Zählzeit, dazwischen die Silben wie im Notenspiel (und, te, tri, o), · sonst, die Eins ist fett',()=>{
   const marsch=F.bauen(F.STUECK.marsch,daten,'spiel').original;
   const z=F.zaehlBeschriftung(marsch.noten,marsch.takt).slice(0,9).map(x=>x.text).join(' ');
-  assert.equal(z,'1 + 2 · · 3 + 4 +');                        // Ton, Pause, Triole, Ton, Pause, Ton, Pause
+  assert.equal(z,'1 und 2 tri o 3 und 4 und');                // Ton, Pause, Triole, Ton, Pause, Ton, Pause
   assert.deepEqual(F.zaehlBeschriftung(marsch.noten,marsch.takt).filter(x=>x.eins).length,4);   // je Takt eine Eins
   assert.deepEqual(F.zaehlBeschriftung([['c5',2],['d5',2],['e5',2],['f5',2]],'4/4').map(x=>x.text),['1','2','3','4']);
   assert.deepEqual(F.zaehlBeschriftung([['c5',4],['d5',4]],'2/2').map(x=>x.text),['1','2']);                // 2/2: zwei Halbe
   assert.deepEqual(F.zaehlBeschriftung([['c5',1],['d5',1],['e5',1]],'3/8').map(x=>x.text),['1','2','3']);   // 3/8: drei Achtel
-  assert.deepEqual(F.zaehlBeschriftung([['c5',1.5],['d5',.5],['e5',2],['f5',2]],'3/4').map(x=>x.text),['1','·','2','3']);   // punktiertes Achtel: die Sechzehntel danach liegt auf dem dritten Viertel der Zählzeit
-  assert.deepEqual(F.zaehlBeschriftung([['c5',1],['r',.75],['d5',.25],['e5',2]],'2/4').map(x=>x.text),['1','+','·','2']);
+  assert.deepEqual(F.zaehlBeschriftung([['c5',1.5],['d5',.5],['e5',2],['f5',2]],'3/4').map(x=>x.text),['1','te','2','3']);   // punktiertes Achtel: die Sechzehntel danach liegt auf dem dritten Viertel der Zählzeit („te“)
+  assert.deepEqual(F.zaehlBeschriftung([['c5',1],['r',.75],['d5',.25],['e5',2]],'2/4').map(x=>x.text),['1','und','·','2']);   // das Zweiunddreißigstel liegt zwischen den Silben: „·“
+  assert.deepEqual(F.zaehlBeschriftung([['c5',.5],['d5',.5],['e5',.5],['f5',.5],['g5',2/3],['a5',2/3],['b5',2/3]],'2/4').map(x=>x.text),['1','te','und','te','2','tri','o']);   // Sechzehntel und Triole
+  assert.deepEqual(F.zaehlBeschriftung([['c5',.5],['d5',.5],['e5',1],['f5',1]],'3/8').map(x=>x.text),['1','te','2','3']);   // 3/8: die Zählzeit ist ein Achtel, „te“ teilt sie
 });
 test('Haltebogen: zwei gebundene Noten sind ein Ton (so viele Töne klingen, wie Anschläge dastehen)',()=>{
   const l=F.toeneKlingend([['e5',3,'b'],['e5',.5],['r',.5],['d5',1,'b'],['e5',1],['d5',1,'b'],['d5',1]]);

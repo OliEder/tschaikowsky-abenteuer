@@ -863,3 +863,74 @@ test.describe('Werkstatt: Metronom, Abstand der Begleitung, Klang des Tippens', 
     await expect(page.locator('#w-klang [data-klang="weich"]')).toHaveAttribute('aria-pressed', 'true');
   });
 });
+
+/* ---------- Platz je kürzester Note, Zählen anzeigen (Entscheidung vom 19.12.2026 „Notenspiel, Platz und Zählen“) ---------- */
+test.describe('Werkstatt: Notenspiel, Platz und Zählen', () => {
+  const lauf = async (page) => { await page.locator('#start').click(); await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 30000 }); };
+  test('Regler „Platz je kürzester Note“ (0,8 bis 2 Kreisdurchmesser): zeigt den Standard, steht in der Adresse, kommt im Kern an und macht die Bahn breiter oder enger; „Standard“ nimmt ihn zurück', async ({ page }) => {
+    test.setTimeout(120000);
+    const fehler = ohneFehler(page);
+    await page.setViewportSize({ width: 1100, height: 700 });
+    await page.goto('/werkstatt/takt/index.html?ohne=1&stueck=zuckerfee-klavier&fassung=profi&spielart=selbst');   // beim Tanz der Zuckerfee bestimmt der Abstand der Drücke die Breite
+    const r = page.locator('#e-platz');
+    expect(await r.getAttribute('min')).toBe('0.8'); expect(await r.getAttribute('max')).toBe('2');
+    await expect(page.locator('#e-platz-w')).toHaveText('1,13 Kreisdurchmesser (Standard)');
+    await lauf(page);
+    const std = await page.evaluate(() => ({ pps: window.__takt.lage.pps, ppsA: window.__takt.lage.ppsA, A: window.__takt.lage.A }));
+    await page.locator('.ns-stopp').click();
+    await r.fill('2'); await r.dispatchEvent('input');
+    await expect(page.locator('#e-platz-w')).toHaveText('2 Kreisdurchmesser');
+    expect(await page.evaluate(() => location.search)).toContain('platz=2');
+    await lauf(page);
+    expect(await page.evaluate(() => window.__takt.einstellungen.platz)).toBe(2);
+    const weit = await page.evaluate(() => ({ ppsA: window.__takt.lage.ppsA }));
+    expect(weit.ppsA).toBeGreaterThan(std.ppsA * 1.5);     // 2 statt 1,13 Kreisdurchmesser: fast doppelt so viel Platz je kürzester Note
+    await page.locator('.ns-stopp').click();
+    await r.fill('0.8'); await r.dispatchEvent('input');
+    await lauf(page);
+    const eng = await page.evaluate(() => ({ ppsA: window.__takt.lage.ppsA, A: window.__takt.lage.A }));
+    expect(eng.ppsA).toBeLessThan(std.ppsA);
+    await page.locator('.ns-stopp').click();
+    await page.locator('#e-platz-std').click();
+    await expect(page.locator('#e-platz-w')).toHaveText('1,13 Kreisdurchmesser (Standard)');
+    expect(await page.evaluate(() => location.search)).not.toContain('platz');
+    await page.goto('/werkstatt/takt/index.html?ohne=1&platz=1.5');
+    await expect(page.locator('#e-platz-w')).toHaveText('1,5 Kreisdurchmesser');
+    await page.goto('/werkstatt/takt/index.html?ohne=1&platz=9');
+    await expect(page.locator('#e-platz-w')).toHaveText('2 Kreisdurchmesser');   // außerhalb: auf 0,8 bis 2 begrenzt
+    expect(fehler).toEqual([]);
+  });
+
+  test('Zählen anzeigen: in der Profi-Fassung an (Silben te, und, tri, o), in der einfachen aus; der Schalter wirkt sofort auf die Zeile über den Noten; der Satz sagt, wie gezählt wird', async ({ page }) => {
+    test.setTimeout(120000);
+    const fehler = ohneFehler(page);
+    await page.goto('/werkstatt/takt/index.html?ohne=1&stueck=marsch-klavier&spielart=selbst');
+    const chip = page.locator('#w-zaehlen [data-zaehlen="an"]');
+    await expect(chip).toHaveText('Zählen anzeigen');
+    await expect(chip).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#zaehlen-hilfe')).toHaveText('Aus: nur die Hauptzählzeiten, wie bisher.');
+    await page.locator('#w-fassung [data-fassung="profi"]').click();
+    await expect(chip).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#zaehlen-hilfe')).toContainText('eins te und te, zwei te und te');
+    await expect(page.locator('#zaehlen-hilfe')).toContainText('eins tri o');
+    await page.evaluate(() => { window.__texte = new Set(); const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, ...a) { window.__texte.add(String(t)); return f.call(this, t, ...a); }; });
+    await lauf(page);
+    await page.waitForFunction(() => ['te', 'tri', '2'].every((w) => window.__texte.has(w)), null, { timeout: 60000 });
+    let t = await page.evaluate(() => [...window.__texte]);
+    for (const w of ['te', 'tri', 'o', '1', '2']) expect(t).toContain(w);
+    await page.locator('.ns-stopp').click();
+    await chip.click();
+    await expect(chip).toHaveAttribute('aria-pressed', 'false');
+    expect(await page.evaluate(() => location.search)).toContain('zaehlen=0');
+    await page.evaluate(() => window.__texte.clear());
+    await lauf(page);
+    await page.waitForTimeout(1200);
+    t = await page.evaluate(() => [...window.__texte]);
+    expect(t).not.toContain('te'); expect(t).not.toContain('und'); expect(t).toContain('1');
+    await page.goto('/werkstatt/takt/index.html?ohne=1&stueck=marsch-klavier&fassung=profi&zaehlen=1');
+    await expect(page.locator('#w-zaehlen [data-zaehlen="an"]')).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/werkstatt/takt/index.html?ohne=1&instrument=drehorgel');
+    await expect(page.locator('#zeile-zaehlen')).toBeHidden();   // Kurbeln im Takt: kein Notenzeile, keine Zählhilfe der Silben
+    expect(fehler).toEqual([]);
+  });
+});
