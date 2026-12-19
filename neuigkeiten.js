@@ -2,6 +2,16 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.29.1',datum:'19.12.2026',
+  neu:[],
+  besser:['Die Begleitung im Notenspiel ist etwas lauter als zuvor, bleibt aber im Hintergrund.',
+   'Das Metronom zählt nur noch ein. Beim Spielen ist es aus, außer du schaltest „Tippen im Takt“ ein. Pip fragt dich beim ersten Mal danach.',
+   'Der Zählschlag ist jetzt ein leises, weiches Tippen statt Triangel und Tamburin.',
+   'Ist „Tippen im Takt“ an, zählt es so wie das Einzählen: beim Marsch „eins, zwei, drei, vier“.'],
+  bekannt:['An Triangel, Tamburin, Trommel und Becken spielst du den Marsch noch in Zweierschlägen (eins, zwei, eins, zwei).',
+   'Ob das leise Tippen auf einem Telefon gut zu hören ist, hat noch niemand ausprobiert.',
+   'Beim Zusammensetzen der Notenblätter sind manche Streifen sehr lang und am Telefon schwer zu lesen. Ein neues Puzzle ersetzt sie bald.',
+   'In der einfachen Fassung spielt die Begleitung noch das Original.']},
  {version:'0.29.0',datum:'19.12.2026',
   neu:['Alle Stücke sind jetzt länger: Du spielst und liest bis zu 16 Takte statt nur den Anfang.',
    'Im Notenspiel kannst du die Fassung wählen: „Einfach“ oder „Profi“. Profi ist wie in der Partitur, mit schnellen Noten, Triolen und Pausen.',
