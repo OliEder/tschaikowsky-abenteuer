@@ -157,7 +157,7 @@ function spieler(page, art) {
     if (tastatur) await page.keyboard.press('t'); else await druecke(page.locator('#tasche'), 'Tasche');
     await page.locator('.ov2.tasche').waitFor({ timeout: 4000 }).catch(() => abbruch('die Tasche öffnet sich nicht'));
   }
-  async function ansehen(g) { await tascheAuf(); await druecke(page.locator(`.ov2.tasche .ding[data-g="${g}"]`), 'Gegenstand ' + g); await page.locator('.ov2.ansicht').waitFor(); }
+  async function ansehen(g) { await tascheAuf(); await druecke(page.locator(`.ov2.tasche .ding[data-g="${g}"]`), 'Gegenstand ' + g); await page.locator('.ov2.ansicht').waitFor(); await page.waitForTimeout(450); /* Doppelklick-Schutz: ein Klick an derselben Stelle gleich nach dem Öffnen gilt als durchgeklickt (wie ansehenG in hilfen/basis.js) */ }
   async function nimm(g) {
     if (await page.evaluate(g => W.z.hand === g, g)) return;
     await ansehen(g);
