@@ -100,7 +100,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | `audio/nk/walzer.mp3` | 30,0 s | 294 | Alte Aufnahme (Schellack) für die Kapitel der bisherigen Reise. | `CH[5].steps[1].explore[5].snd`, `CH[5].steps[7].clip` |
 | `audio/nk/zuckerfee.mp3` | 28,0 s | 274 | Alte Aufnahme (Schellack) für die Kapitel der bisherigen Reise. | `CH[5].steps[1].explore[4].snd`, `CH[5].steps[4].clip` |
 
-## Stimmproben (`docs/medien-quellen/stimmproben/`, 95, nicht im Spiel)
+## Stimmproben (`docs/medien-quellen/stimmproben/`, 99, nicht im Spiel)
 
 | Figur | Name | Wahl | Beschreibung | Datei |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | erz | Ava |  | jugendlich, freundlich; muttersprachlich deutsch | `docs/medien-quellen/stimmproben/erz--2-ava.mp3` |
 | erz | Susi |  | die bisherige Stimme der alten Kapitelreise, hier mit Akzent „Deutsch“ | `docs/medien-quellen/stimmproben/erz--3-susi.mp3` |
 | erz | Violetta | gewählt | hell, fröhlich, mittleres Alter, leichter russischer Akzent | `docs/medien-quellen/stimmproben/erz--4-violetta.mp3` |
-| pip | Geplapper (Tattle) (deutsch, Satz aus dem Spiel) |  | Erzeugt mit Eleven v3, Sprache Deutsch, Akzent der Stimme (British) unverändert; keck und flink, jugendliche Mädchenstimme. | `docs/medien-quellen/stimmproben/pip--de-geplapper.mp3` |
+| pip | Geplapper (Tattle) (deutsch, Satz aus dem Spiel) | gewählt | Erzeugt mit Eleven v3, Sprache Deutsch, Akzent der Stimme (British) unverändert; keck und flink, jugendliche Mädchenstimme. | `docs/medien-quellen/stimmproben/pip--de-geplapper.mp3` |
 | pip | Funkeln (Twinkle) (deutsch, Satz aus dem Spiel) |  | Erzeugt mit Eleven v3, Sprache Deutsch, Akzent der Stimme (American) unverändert; singende Wärme, junge Frau. | `docs/medien-quellen/stimmproben/pip--de-funkeln.mp3` |
 | pip | Geplapper (Tattle) (deutsch, leichter russischer Akzent) |  | Wie die Probe ohne Akzent, aber mit der Regieanweisung „[speaking German with a very slight Russian accent]“ am Textanfang (Eleven v3 liest sie nicht vor; ob und wie stark der Akzent wirkt, ist nicht geprüft). | `docs/medien-quellen/stimmproben/pip--de-geplapper-akzent.mp3` |
 | pip | Funkeln (Twinkle) (deutsch, leichter russischer Akzent) |  | Wie die Probe ohne Akzent, aber mit der Regieanweisung „[speaking German with a very slight Russian accent]“ am Textanfang (ob und wie stark der Akzent wirkt, ist nicht geprüft). | `docs/medien-quellen/stimmproben/pip--de-funkeln-akzent.mp3` |
@@ -178,7 +178,9 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | kolja | Neugier (Curiosity) |  | Jungenstimme (Kind), neugierig und abenteuerlustig; Demo auf Englisch; ein kleiner Junge, neugierig (klingt jünger als Kolja). | `docs/medien-quellen/stimmproben/kolja--4-neugier.mp3` |
 | wirt | Fröhlich (Chipper) |  | Mann, freundlich und begeistert; Demo auf Englisch; freundlich und begeistert, ein Gastgeber. | `docs/medien-quellen/stimmproben/wirt--1-froehlich.mp3` |
 | wirt | Vertraut (Suburb) |  | Mann, verlässlich, freundlich und nahbar; Demo auf Englisch; verlässlich und freundlich, ein Wirt wie ein Nachbar. | `docs/medien-quellen/stimmproben/wirt--2-vertraut.mp3` |
-| wirt | Geschmeidig (Sleek) |  | Mann, charismatisch und glatt; Demo auf Englisch; charismatisch und glatt, ein redseliger Wirt. | `docs/medien-quellen/stimmproben/wirt--3-geschmeidig.mp3` |
+| wirt | Geschmeidig (Sleek) | gewählt | Mann, charismatisch und glatt; Demo auf Englisch; charismatisch und glatt, ein redseliger Wirt. | `docs/medien-quellen/stimmproben/wirt--3-geschmeidig.mp3` |
+| teedame | Lea (deutsch, Satz aus dem Spiel) |  | Erzeugt mit Eleven v3, Sprache Deutsch, Akzent „German“ (die Vorgabe American wäre bei einer deutschen Stimme unpassend); klare Frau, muttersprachlich deutsch. | `docs/medien-quellen/stimmproben/teedame--de-lea.mp3` |
+| teedame | Wegweiser (Path) (deutsch, Satz aus dem Spiel) |  | Erzeugt mit Eleven v3, Sprache Deutsch, Akzent der Stimme (American; bei dieser Stimme gibt es nur englische Akzente) unverändert; klug und seelenvoll, englische Stimme. | `docs/medien-quellen/stimmproben/teedame--de-wegweiser.mp3` |
 | teedame | Nähren (Nourish) |  | Frau, anmutig, ruhig und selbstsicher; Demo auf Englisch; anmutig und gelassen, eine Dame bei Tisch. | `docs/medien-quellen/stimmproben/teedame--1-naehren.mp3` |
 | teedame | Präzision (Precision) |  | Frau, klar und elegant; Demo auf Englisch; klar und elegant, eine feine Teedame. | `docs/medien-quellen/stimmproben/teedame--2-praezision.mp3` |
 | teedame | Wegweiser (Path) |  | Frau, klug und artikuliert, mit seelenvoller Tiefe; Demo auf Englisch; klug und seelenvoll, eine Teedame mit Tiefe. | `docs/medien-quellen/stimmproben/teedame--3-wegweiser.mp3` |
@@ -186,7 +188,9 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | warja | Törtchen (Cupcake) |  | Mädchenstimme (Kind), süß und unschuldig; Demo auf Englisch; ein kleines Mädchen, süß und unschuldig (sechs Jahre). | `docs/medien-quellen/stimmproben/warja--1-toertchen.mp3` |
 | warja | Geplapper (Tattle) |  | Mädchenstimme (Jugendliche), keck, flink und schelmisch mit britischem Einschlag; Demo auf Englisch; ein keckes Mädchen, klingt älter als sechs. | `docs/medien-quellen/stimmproben/warja--2-geplapper.mp3` |
 | warja | Funkeln (Twinkle) |  | Junge Frau, singende Wärme, die Kinder neugierig macht; Demo auf Englisch; singend und freundlich, klingt wie für kleine Kinder erzählt. | `docs/medien-quellen/stimmproben/warja--3-funkeln.mp3` |
-| sonja | Törtchen (Cupcake) |  | Mädchenstimme (Kind), süß und unschuldig; Demo auf Englisch; ein kleines Mädchen, süß und unschuldig (vier Jahre). | `docs/medien-quellen/stimmproben/sonja--1-toertchen.mp3` |
+| sonja | Törtchen (Cupcake) | gewählt | Mädchenstimme (Kind), süß und unschuldig; Demo auf Englisch; ein kleines Mädchen, süß und unschuldig (vier Jahre). Gewählt; etwas tiefer als die Vorschau (siehe die Proben mit 1 und 2 Halbtönen tiefer). | `docs/medien-quellen/stimmproben/sonja--1-toertchen.mp3` |
+| sonja | Törtchen (Cupcake), 1 Halbton tiefer |  | Dieselbe Vorschau von Törtchen, nachbearbeitet: Tonhöhe 1 Halbton tiefer bei gleichem Tempo (ffmpeg: asetrate, aresample, atempo); Demo auf Englisch; keine Credits. | `docs/medien-quellen/stimmproben/sonja--toertchen-minus1.mp3` |
+| sonja | Törtchen (Cupcake), 2 Halbtone tiefer |  | Dieselbe Vorschau von Törtchen, nachbearbeitet: Tonhöhe 2 Halbtone tiefer bei gleichem Tempo (ffmpeg: asetrate, aresample, atempo); Demo auf Englisch; keine Credits. | `docs/medien-quellen/stimmproben/sonja--toertchen-minus2.mp3` |
 | sonja | Funkeln (Twinkle) |  | Junge Frau, singende Wärme, die Kinder neugierig macht; Demo auf Englisch; singend und freundlich, klingt wie für kleine Kinder erzählt. | `docs/medien-quellen/stimmproben/sonja--2-funkeln.mp3` |
 | sonja | Aufrichtig (Candid) |  | Mädchenstimme (Jugendliche), ungekünstelt und vertraut; Demo auf Englisch; ein Mädchen, ungekünstelt, klingt älter als vier. | `docs/medien-quellen/stimmproben/sonja--3-aufrichtig.mp3` |
 | matrose | Adam - American, Dark and Tough | gewählt | Mann mittleren Alters, hart und wettergegerbt, amerikanisch; Demo auf Englisch; hart und wettergegerbt, ein Seemann (nur drei Sekunden Demo). | `docs/medien-quellen/stimmproben/matrose--1-adam.mp3` |

@@ -1233,3 +1233,15 @@ Wunsch des Auftraggebers: hören, ob die englischen Artlist-Stimmen Tattle („G
 | `pip--de-geplapper-akzent.mp3` | Tattle, Anweisung Akzent | `01a28f97-6ae3-70b9-9817-4eab44eb1127` | 52 |
 | `pip--de-funkeln-akzent.mp3` | Twinkle, Anweisung Akzent | `01a28f97-6e78-719a-9c97-35b238568028` | 52 |
 Zusammen 186 Credits. Preis: rund 0,2 Credits je Zeichen (41 Credits für 211 Zeichen); die Anweisung am Anfang kostet 11 Credits mehr. Die Dateien sind mono 64 kbit/s umkodiert, ungekürzt (14 bis 20 s). Mit Whisper (Sprache Deutsch) mitgeschrieben: der Text ist jeweils vollständig; „Tschaikowskis“ erscheint als „Tchaikovskis“ (Tattle, mit und ohne Akzent und Twinkle mit Akzent) und „Tchaikovsky's“ (Twinkle ohne Akzent), was auf eine englisch gefärbte Aussprache hindeutet (Whisper schreibt Namen oft in der geläufigen englischen Form); ein Eintrag im Aussprachewörterbuch („Tschai-kow-ski“) wird nötig sein.
+
+### Deutsche Proben für die Teedame (19.12.2026, erzeugt)
+Eleven v3, `language: German`. Lea mit `accent: German` (die Vorgabe American passt nicht zu einer deutschen Stimme; bei Wegweiser gibt es nur englische Akzente, Vorgabe American). **Text** (30 Wörter, drei Sätze der Teedame aus `raeume/teestube.js`): „Willkommen in meiner kleinen Teestube. Möchtest du eine Tasse Tee? Mein Tee kommt aus China, auf einem langen Weg über Land, mit Kamelkarawanen. Darum heißt er bei uns auch Karawanentee.“
+
+| Datei | Stimme | Erzeugung | Credits |
+|---|---|---|---|
+| `teedame--de-lea.mp3` | Lea | `01a28fa4-432d-76f1-8ca1-39db4e055772` | 37 |
+| `teedame--de-wegweiser.mp3` | Wegweiser (Path) | `01a28fa4-4aee-7d0c-a8bf-c4528133614e` | 37 |
+Zusammen 74 Credits. Whisper: „Tee-Stube“ (beide), Lea „Kamelkaravan … Karawantee“, Wegweiser „Kamelkaravanen … Karavanen-Tee“; Länge 11,7 s (Lea, 153 Wörter je Minute) und 13,0 s (Wegweiser, 138).
+
+### Stimmproben für den Mäusekönig und Auswahl (19.12.2026, keine Credits)
+Die Suche der Stimmen hat nur Namen und Beschreibungen zur Auswahl; ein Eintrag „Monster“ gibt es unter den Stimmen nicht, wohl aber die Wirkung `voiceEffect: MONSTER` (Einstellung bei jeder Erzeugung). Dunkle Kandidaten und „nach dem Sieg“ (alle Demos Englisch außer Jarnathan, Indonesisch) stehen bei `koenig`. Gewählt vom Auftraggeber: Matrose Adam (`matrose--1-adam.mp3`), Schiffsjunge Vibes, Kaffeehauswirt Geschmeidig (Sleek), Pip Geplapper (Tattle, deutsch ohne Akzent), Sonja Törtchen (Cupcake) „etwas tiefer“. Für Sonja liegen zwei nachbearbeitete Hörproben: aus der Vorschau von Törtchen, 1 und 2 Halbtöne tiefer bei gleichem Tempo (`asetrate`, `aresample`, `atempo` in ffmpeg; `rubberband` fehlt auf dem Rechner); gemessene Grundfrequenz 291 → 271 → 258 Hz.
