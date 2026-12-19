@@ -170,7 +170,9 @@ function zeitgeberElement(c,aud,vor,von,rate){
       if(z.wartet){
         if(aud.currentTime>von+.002){z.wartet=false;z.laeuft=true;z.letzteA=aud.currentTime;z.letzteUhr=performance.now()}
         else if(performance.now()>z.warteBis){z.wartet=false;z.start=performance.now()-2*vor*1000;try{aud.pause()}catch(e){}}}
-      if(aud&&g>ende&&!aud.paused){aud.pause();z.laeuft=false;z.start=performance.now()-(g+2*vor)*1000}},   // die Aufnahme ist aus: die Zeit läuft mit performance.now weiter (sonst bleibt sie stehen und die Runde endet nie)
+      if(aud&&g>ende&&!aud.paused){aud.pause();z.laeuft=false;z.start=performance.now()-(g+2*vor)*1000}
+      /* Endet die Aufnahme vor dem Ende der Runde (Fassungen bis zum letzten Takt der Aufnahme, langsames Tempo), bliebe die Zeit mit ihr stehen: dann läuft sie mit performance.now weiter */
+      else if(aud&&z.laeuft&&(aud.ended||aud.paused)){z.laeuft=false;z.start=performance.now()-(g+2*vor)*1000}},   // die Aufnahme ist aus: die Zeit läuft mit performance.now weiter (sonst bleibt sie stehen und die Runde endet nie)
     stopp(){if(aud){try{aud.pause()}catch(e){}}}};
   return z}
 function jetzt(){

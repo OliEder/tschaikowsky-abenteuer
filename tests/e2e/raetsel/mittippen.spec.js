@@ -104,12 +104,14 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     const fehler = ohneFehler(page);
     await imSpiel(page);
     await ausNotizbuch(page, 'tamburin', 'zuckerfee');
+    await einst(page).click(); await waehle(page, 'b:aus'); await waehle(page, 'fertig');   // Zuckerfee hat eine Aufnahme: das Schlagwerk begleitet leise, hier spielt es allein
     await expect(blatt(page).locator('.nsblase')).not.toContainText('Rassel');
     await expect(page.locator('.ov2.notenspiel .ns-knopf')).toHaveCount(2);
     await los(page).click();
     await page.waitForFunction(() => window.__takt.stufe === 'selbst');
     await warteAufLauf(page);
-    await spieleRunde(page, { art: 'zeiger', grenze: 16000 });
+    test.setTimeout(150000);   // ein Durchgang der Zuckerfee-Fassung dauert jetzt bis 40 Sekunden
+    await spieleRunde(page, { art: 'zeiger', grenze: 60000 });
     await fenster(page).locator('.ns-stopp').click();
     await expect(blatt(page).locator('.nsueber')).toBeVisible();
     await expect(blatt(page).locator('.nstext').first()).toContainText(/Durchgang|Durchgänge/);
@@ -294,6 +296,7 @@ test.describe('Notenspiel im Spiel (B18)', () => {
 
 /* ---------- Alle Instrumente und die Stufen der Flöte (Auftrag B, Folge) ---------- */
 test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
+  test.beforeEach(() => { test.setTimeout(240000); });   // die einfache Fassung des Marsch hat 16 Takte (bis 55 Sekunden je Runde, ganze Runden mit Tippen)
   const ALLE = { ...GEFUNDEN, 'instrument:harfe': true, 'instrument:glockenspiel': true, 'instrument:kontrabass': true };
   for (const m of ['trepak', 'rohrfloeten', 'ouverture', 'chinesisch', 'arabisch']) { ALLE['gehoert:' + m] = true; ALLE['kennt:' + m] = true; }
   const stufe = (page, n, ins = 'floete') => page.evaluate(([n, ins]) => { const j = JSON.parse(localStorage.getItem('nuss-werkstatt-takt') || '{}'); j.schwerWahl = { [ins]: n }; j.erklaert = true; j.erklaertToene = true; localStorage.setItem('nuss-werkstatt-takt', JSON.stringify(j)); }, [n, ins]);
@@ -324,16 +327,17 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     await warteAufLauf(page);
     const k = await page.evaluate(() => ({ lang: window.__takt.noten.filter(n => n.d > .3 && !n.kurz).length, th: window.__takt.th, schwer: window.__takt.schwer }));
     expect(k.lang).toBeGreaterThan(2); expect(k.th).toBe(null); expect(k.schwer).toBe(1);
+    const druck = await page.evaluate(() => window.__takt.noten.filter(n => !n.nur).length);
     await spieleRunde(page, { art: 'zeiger' });
     await expect(blatt(page).locator('.nsueber')).toContainText('Geschafft');
     const erg = await page.evaluate(() => window.__takt.ergebnis);
-    expect(erg.getroffen).toBe(erg.gesamt); expect(erg.gesamt).toBe(14);
+    expect(erg.getroffen).toBe(erg.gesamt); expect(erg.gesamt).toBe(druck);   // ein Druck je Kopf ohne Lauf und Haltebogen: die ganze lange Fassung
     expect(Object.keys(await speicher(page)).some(s => /^marsch\|floete\|\w+$/.test(s))).toBe(true);
     expect(await page.evaluate(() => window.__takt.toene.filter(t => t.startsWith('floete/')).length)).toBeGreaterThan(10);
     expect(fehler).toEqual([]);
   });
 
-  test('Stufe 2 beim Marsch: drei Knöpfe (d, e, fis) von tief nach hoch, Namen über den Noten; die richtigen Tasten über eine ganze Runde geben die vollen Punkte', async ({ page }) => {
+  test('Stufe 2 beim Marsch: fünf Knöpfe (a, c, d, e, fis; die lange einfache Fassung) von tief nach hoch, Namen über den Noten; die richtigen Tasten über eine ganze Runde geben die vollen Punkte', async ({ page }) => {
     const fehler = ohneFehler(page);
     await imSpiel(page, 'markt', ALLE);
     await stufe(page, 2);
@@ -341,13 +345,13 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     await los(page).click();
     await warteAufLauf(page);
     const th = await page.evaluate(() => window.__takt.th);
-    expect(th.knoepfe.map(k => k.name)).toEqual(['d', 'e', 'fis']);
-    expect(th.knoepfe.map(k => k.kappe)).toEqual(['F', 'G', 'H']);
+    expect(th.knoepfe.map(k => k.name)).toEqual(['a', 'c', 'd', 'e', 'fis']);
+    expect(th.knoepfe.map(k => k.kappe)).toEqual(['D', 'F', 'G', 'H', 'J']);
     expect(th.namenNoten).toBe(true); expect(th.farbigeBalken).toBe(true);
-    await expect(page.locator('.ov2.notenspiel .ns-knopf')).toHaveCount(3);
-    await expect(page.locator('.ov2.notenspiel .ns-knopf .ns-gross')).toHaveText(['d', 'e', 'fis']);
+    await expect(page.locator('.ov2.notenspiel .ns-knopf')).toHaveCount(5);
+    await expect(page.locator('.ov2.notenspiel .ns-knopf .ns-gross')).toHaveText(['a', 'c', 'd', 'e', 'fis']);
     const farben = await page.locator('.ov2.notenspiel .ns-knopf').evaluateAll(l => l.map(b => getComputedStyle(b).backgroundColor));
-    expect(new Set(farben).size).toBe(3);
+    expect(new Set(farben).size).toBe(5);
     await spieleRunde(page, { art: 'tastatur' });
     const erg = await page.evaluate(() => window.__takt.ergebnis);
     expect(erg.getroffen).toBe(erg.gesamt); expect(erg.wert).toBeGreaterThanOrEqual(95);
@@ -367,10 +371,10 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
       await los(page).click();
       await warteAufLauf(page);
       const th = await page.evaluate(() => window.__takt.th);
-      expect(th.knoepfe.map(k => k.name)).toEqual(['d', 'e', 'fis']);
+      expect(th.knoepfe.map(k => k.name)).toEqual(['a', 'c', 'd', 'e', 'fis']);
       expect(th.namenNoten).toBe(true); expect(th.farbigeBalken).toBe(true);
       const farben = await page.locator('.ov2.notenspiel .ns-knopf').evaluateAll(l => l.map(b => getComputedStyle(b).backgroundColor));
-      expect(new Set(farben).size).toBe(3);
+      expect(new Set(farben).size).toBe(5);
       await spieleRunde(page, { art: 'tastatur' });
       const erg = await page.evaluate(() => window.__takt.ergebnis);
       expect(erg.getroffen).toBe(erg.gesamt); expect(erg.wert).toBeGreaterThanOrEqual(95);
@@ -397,7 +401,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
     const z = await page.evaluate(() => { const L = window.__takt.letzte; return { zust: L.runde.zustand.map(s => ({ f: s.falsch, p: s.punkte })), erg: window.__takt.ergebnis }; });
     expect(z.zust[2].f).toBe('hoch'); expect(z.zust[2].p).toBeLessThanOrEqual(40); expect(z.zust[2].p).toBeGreaterThan(0);
     expect(z.zust.filter(s => s.f).length).toBe(1);
-    expect(z.erg.gesamt).toBe(14); expect(z.erg.getroffen).toBe(13); // die falsche Note zählt nicht als Treffer; die Punkte (mit Kombo) sind von Stufe 1 unabhängig
+    expect(z.erg.gesamt).toBe(17); expect(z.erg.getroffen).toBe(16); // die falsche Note zählt nicht als Treffer; die Punkte (mit Kombo) sind von Stufe 1 unabhängig
     expect(await page.evaluate(() => window.__takt.toene.filter(t => t.startsWith('floete/')).length)).toBeGreaterThan(10);
     await expect(blatt(page).locator('[data-a="nochmal"]')).toBeVisible(); // kein Abbruch, es geht weiter
     expect(fehler).toEqual([]);
@@ -413,7 +417,7 @@ test.describe('Notenspiel: Melodieinstrumente und Stufen der Flöte', () => {
       await warteAufLauf(page);
       const th = await page.evaluate(() => window.__takt.th);
       expect(th.namenNoten).toBe(namen); expect(th.farbigeBalken).toBe(farbig); expect(th.namenKnoepfe).toBe(true);
-      await expect(page.locator('.ov2.notenspiel .ns-knopf .ns-gross')).toHaveText(['d', 'e', 'fis']);
+      await expect(page.locator('.ov2.notenspiel .ns-knopf .ns-gross')).toHaveText(['a', 'c', 'd', 'e', 'fis']);
       const stufeNr = await page.evaluate(() => window.__takt.schwer); expect(stufeNr).toBe(n);
       await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
       await expect(fenster(page)).toHaveCount(0);
@@ -673,7 +677,7 @@ test.describe('Notenspiel im Spiel: Fassungen, Läufe, Pausen und Orchester', ()
   });
 
   for (const [titel, mel, ins, tempo, pruefe] of [
-    ['Marsch, Profi: Triolen, punktierte Achtel, Sechzehntel und Pausen; Läufe im Marsch-Tempo', 'marsch', 'floete', 'marsch', async T => { expect(T.triolen).toBe(6); expect(T.achtelWerte).toContain(3); expect(T.achtelWerte).toContain(.5); expect(T.laeufe).toBeGreaterThan(0); expect(T.pausen).toBeGreaterThan(0); }],
+    ['Marsch, Profi: Triolen, punktierte Achtel, Sechzehntel und Pausen; Läufe im Marsch-Tempo', 'marsch', 'floete', 'marsch', async T => { expect(T.triolen).toBe(12); expect(T.achtelWerte).toContain(3); expect(T.achtelWerte).toContain(.5); expect(T.laeufe).toBeGreaterThan(0); expect(T.pausen).toBeGreaterThan(0); }],
     ['Tanz der Rohrflöten, Profi: Sechzehntel und Zweiunddreißigstel', 'rohrfloeten', 'floete', 'marsch', async T => { expect(T.achtelWerte).toContain(.5); expect(T.achtelWerte).toContain(.25); expect(T.laeufe).toBeGreaterThan(0); }],
     ['Tanz der Zuckerfee, Profi: Pausen zwischen den Noten', 'zuckerfee', 'klavier', 'spaziergang', async T => { expect(T.pausen).toBeGreaterThan(3); }],
   ]) {

@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 83eb291 vom 2026-12-19
+Stand der Daten: Commit a3b5052 vom 2026-12-19
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6312,7 +6312,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Bravura 1.482 (SMuFL), Steinberg Media Technologies GmbH, SIL Open Font License 1.1 _(ansicht/notenbild.js, Zeile 10)_
 - Math.abs(x-d) _(ansicht/notenbild.js, Zeile 20, 59)_
 - Math.abs(d-x) _(ansicht/notenbild.js, Zeile 52)_
-- Down _(ansicht/notenbild.js, Zeile 195; ansicht/notenspiel/kern.js, Zeile 498)_
+- Down _(ansicht/notenbild.js, Zeile 195; ansicht/notenspiel/kern.js, Zeile 500)_
 - Pause _(ansicht/notenbild.js, Zeile 285)_
 - Pausen _(ansicht/notenbild.js, Zeile 285)_
 - Kreuz _(ansicht/notenbild.js, Zeile 285)_
@@ -6423,11 +6423,11 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Zu hoch _(ansicht/notenspiel/rein.js, Zeile 382)_
 - Zu tief _(ansicht/notenspiel/rein.js, Zeile 382)_
 - KeyD _(ansicht/notenspiel/rein.js, Zeile 391)_
-- KeyF _(ansicht/notenspiel/rein.js, Zeile 391; ansicht/notenspiel/kern.js, Zeile 701, 702)_
+- KeyF _(ansicht/notenspiel/rein.js, Zeile 391; ansicht/notenspiel/kern.js, Zeile 703, 704)_
 - KeyG _(ansicht/notenspiel/rein.js, Zeile 391)_
 - KeyH _(ansicht/notenspiel/rein.js, Zeile 391)_
-- KeyJ _(ansicht/notenspiel/rein.js, Zeile 391; ansicht/notenspiel/kern.js, Zeile 701, 702)_
-- Digit _(ansicht/notenspiel/rein.js, Zeile 399; ansicht/notenspiel/kern.js, Zeile 700)_
+- KeyJ _(ansicht/notenspiel/rein.js, Zeile 391; ansicht/notenspiel/kern.js, Zeile 703, 704)_
+- Digit _(ansicht/notenspiel/rein.js, Zeile 399; ansicht/notenspiel/kern.js, Zeile 702)_
 - Math.abs(t.midi-m) _(ansicht/notenspiel/rein.js, Zeile 436)_
 - Math.abs(x-u) _(ansicht/notenspiel/rein.js, Zeile 542)_
 - Math.abs(TEMPI\[k\].rate-rate) _(ansicht/notenspiel/rein.js, Zeile 562)_
@@ -6480,26 +6480,26 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Mittel _(ansicht/notenspiel/rein.js, Zeile 949)_
 - Unter einem Bogen drückst du nur die erste Note, den Rest spielt das Instrument von selbst. _(ansicht/notenspiel/rein.js, Zeile 978)_
 - Pip: _(ansicht/notenspiel/kern.js, Zeile 52)_
-- Leertaste _(ansicht/notenspiel/kern.js, Zeile 84, 181, 226)_
+- Leertaste _(ansicht/notenspiel/kern.js, Zeile 84, 183, 228)_
 - Applaus _(ansicht/notenspiel/kern.js, Zeile 98)_
 - Applaus-Punkte _(ansicht/notenspiel/kern.js, Zeile 99)_
 - Serie _(ansicht/notenspiel/kern.js, Zeile 99)_
 - Auswahl _(ansicht/notenspiel/kern.js, Zeile 100)_
 - Stopp _(ansicht/notenspiel/kern.js, Zeile 101)_
 - Instrument _(ansicht/notenspiel/kern.js, Zeile 102)_
-- Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 226)_
-- Math.abs(q\[0\]-achtel) _(ansicht/notenspiel/kern.js, Zeile 518)_
-- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 638)_
-- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 642)_
-- Numpad _(ansicht/notenspiel/kern.js, Zeile 700)_
-- Schon eingespielt _(ansicht/notenspiel/kern.js, Zeile 718)_
-- Schon eingestimmt _(ansicht/notenspiel/kern.js, Zeile 718)_
-- Kennenlernen _(ansicht/notenspiel/kern.js, Zeile 749, 988)_
-- Gleich spielen _(ansicht/notenspiel/kern.js, Zeile 749, 988)_
-- Erst üben _(ansicht/notenspiel/kern.js, Zeile 755, 993)_
-- Noch üben _(ansicht/notenspiel/kern.js, Zeile 778, 1028, 1035)_
-- Kurbel der Drehorgel: vier Knöpfe _(ansicht/notenspiel/kern.js, Zeile 946)_
-- Schon eingekurbelt _(ansicht/notenspiel/kern.js, Zeile 1053, 1085)_
+- Proberunde, Taste: _(ansicht/notenspiel/kern.js, Zeile 228)_
+- Math.abs(q\[0\]-achtel) _(ansicht/notenspiel/kern.js, Zeile 520)_
+- Jetzt du: eins, zwei, … _(ansicht/notenspiel/kern.js, Zeile 640)_
+- Gleich zählt es ein … _(ansicht/notenspiel/kern.js, Zeile 644)_
+- Numpad _(ansicht/notenspiel/kern.js, Zeile 702)_
+- Schon eingespielt _(ansicht/notenspiel/kern.js, Zeile 720)_
+- Schon eingestimmt _(ansicht/notenspiel/kern.js, Zeile 720)_
+- Kennenlernen _(ansicht/notenspiel/kern.js, Zeile 751, 990)_
+- Gleich spielen _(ansicht/notenspiel/kern.js, Zeile 751, 990)_
+- Erst üben _(ansicht/notenspiel/kern.js, Zeile 757, 995)_
+- Noch üben _(ansicht/notenspiel/kern.js, Zeile 780, 1030, 1037)_
+- Kurbel der Drehorgel: vier Knöpfe _(ansicht/notenspiel/kern.js, Zeile 948)_
+- Schon eingekurbelt _(ansicht/notenspiel/kern.js, Zeile 1055, 1087)_
 - Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hältst du gedrückt. _(ansicht/raetsel/mittippen.js, Zeile 56)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 57)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 58)_
@@ -6663,6 +6663,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 83eb291 vom 2026-12-19
+Stand der Daten: Commit a3b5052 vom 2026-12-19
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

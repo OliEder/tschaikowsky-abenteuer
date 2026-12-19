@@ -40,7 +40,7 @@ test.describe('Werkstatt: Notenspiel', () => {
     await page.locator('#start').click();
     await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 15000 });
     expect(await page.evaluate(() => window.__takt.schwer)).toBe(2);
-    expect(await page.locator('.ns-knopf.th').evaluateAll(l => l.map(b => b.dataset.ton))).toEqual(['d5', 'e5', 'f#5']);
+    expect(await page.locator('.ns-knopf.th').evaluateAll(l => l.map(b => b.dataset.ton))).toEqual(['a4', 'c5', 'd5', 'e5', 'f#5']);
     await spieleRunde(page, { art: 'tastatur' });
     await expect(page.locator('#ergebnis')).toBeVisible();
     const erg = await page.evaluate(() => window.__takt.ergebnis);
@@ -66,7 +66,7 @@ test.describe('Werkstatt: Notenspiel', () => {
       await page.locator('#start').click();
       await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 15000 });
       expect(await page.evaluate(() => window.__takt.schwer)).toBe(2);
-      expect(await page.locator('.ns-knopf.th').evaluateAll(l => l.map(b => b.dataset.ton))).toEqual(['d5', 'e5', 'f#5']);
+      expect(await page.locator('.ns-knopf.th').evaluateAll(l => l.map(b => b.dataset.ton))).toEqual(['a4', 'c5', 'd5', 'e5', 'f#5']);
       await spieleRunde(page, { art: 'tastatur' });
       await expect(page.locator('#ergebnis')).toBeVisible();
       const erg = await page.evaluate(() => window.__takt.ergebnis);
@@ -187,6 +187,8 @@ test.describe('Werkstatt: Kennenlernen und Einstimmen', () => {
 
   test('unruhige Drücke lassen die alte Verzögerung, kein Text nennt einen Fehler', async ({ page }) => {
     await oeffne(page, { sp: { kennen: { 'harfe|s2': true }, einstimmen: { harfe: 1 }, oboe: true, versatz: 55 } });
+    await page.locator('summary', { hasText: 'Einstellungen' }).click();
+    await page.locator('#e-plaetze').selectOption('6');   // sechs Drücke, wie die Abweichungen unten (der Marsch hat jetzt fünf Knöpfe)
     await page.locator('#start').click();
     expect(await stimmeEin(page, { abweichung: [-190, 200, -150, 190, -180, 160] })).toBe('vorbei');
     const e = await page.evaluate(() => window.__takt.einstimmen);
@@ -205,7 +207,7 @@ test.describe('Werkstatt: Kennenlernen und Einstimmen', () => {
     expect(await stimmeEin(page, { falsch: [0], auslassen: [2], abweichung: [0] })).toBe('vorbei');
     const e = await page.evaluate(() => window.__takt.einstimmen);
     expect(e.verpasst).toBe(2);
-    expect(e.abw).toHaveLength(3);   // jeder der drei Töne kam am Ende doch einmal dran
+    expect(e.abw).toHaveLength(5);   // jeder der fünf Töne (a, c, d, e, fis) kam am Ende doch einmal dran
     for (const t of new Set(texte)) expect(t).not.toMatch(/falsch|Fehler|nochmal|leider|nicht/i);
   });
 
@@ -231,7 +233,7 @@ test.describe('Werkstatt: Kennenlernen und Einstimmen', () => {
       const s = () => { const U = T.uebung; if (!U) return; if (U.art === 'einstimmen' && U.z2 && !U.z2.fertig) { const z = U.z2, k = z.pos + '/' + z.b0; if (T.uhr() >= U.T0 + (z.b0 + 1) * z.schlag && k !== letzter) { letzter = k; const code = U.th.knoepfe[z.reihe[z.pos]].taste; document.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true })); setTimeout(() => document.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true })), 50); } } requestAnimationFrame(s); };
       requestAnimationFrame(s);
     }));
-    expect(gesehen).toEqual([0, 1, 2]);
+    expect(gesehen).toEqual([0, 1, 2, 3, 4]);
   });
 
   test('Kennenlernen: frei ausprobieren, dann „Spiel mir das …“ wartet auf den richtigen Knopf, ein anderer klingt und zeigt seine Note, es geht endlos weiter', async ({ page }) => {
@@ -242,11 +244,11 @@ test.describe('Werkstatt: Kennenlernen und Einstimmen', () => {
     await expect(aktion(page, 'gleich')).toHaveCount(0);   // die Knöpfe des Angebots sind weg
     await expect(page.locator('.ns-info')).toHaveText('Probier die Knöpfe aus: Jeder hat seine Note.');
     expect(await page.evaluate(() => window.__takt.phase)).toBe('ruhe');   // ohne Tempo
-    for (const [i, c] of ['KeyF', 'KeyG', 'KeyH'].entries()) { await taste(page, c); expect(await page.evaluate(() => window.__takt.uebung.hell[0] > 0)).toBe(true); expect(await page.evaluate((i) => window.__takt.uebung.hell[i] > 0, i)).toBe(true); }
+    for (const [i, c] of ['KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ'].entries()) { await taste(page, c); expect(await page.evaluate(() => window.__takt.uebung.hell[0] > 0)).toBe(true); expect(await page.evaluate((i) => window.__takt.uebung.hell[i] > 0, i)).toBe(true); }
     await expect(page.locator('.ns-info')).toContainText('Spiel mir das', { timeout: 5000 });
     const toene = await page.evaluate(() => window.__takt.toene.length);
     const ziel0 = await page.evaluate(() => window.__takt.uebung.kennen.ziel.knopf);
-    const falsch = (ziel0 + 1) % 3, codes = ['KeyF', 'KeyG', 'KeyH'];
+    const falsch = (ziel0 + 1) % 5, codes = ['KeyD', 'KeyF', 'KeyG', 'KeyH', 'KeyJ'];
     await taste(page, codes[falsch]);
     expect(await page.evaluate(() => window.__takt.toene.length)).toBeGreaterThan(toene);   // der andere Knopf klingt trotzdem
     expect(await page.evaluate(() => !!window.__takt.uebung.kennen.ghost)).toBe(true);        // und zeigt seine Note
@@ -260,7 +262,7 @@ test.describe('Werkstatt: Kennenlernen und Einstimmen', () => {
       await taste(page, codes[z]);
       await page.waitForFunction((z) => window.__takt.uebung.kennen.ziel.knopf !== z || window.__takt.uebung.kennen.erfolgT === 0, z, { timeout: 4000 });
     }
-    expect(new Set(gesehen).size).toBe(3);
+    expect(new Set(gesehen).size).toBeGreaterThanOrEqual(3);   // sieben Töne, fünf Knöpfe
     for (let i = 1; i < gesehen.length; i++) expect(gesehen[i]).not.toBe(gesehen[i - 1]);
     expect(fehler).toEqual([]);
   });
@@ -635,14 +637,14 @@ test.describe('Werkstatt: Drehorgel, Kurbeln im Takt', () => {
 });
 
 test.describe('Werkstatt: Fassungen im Notenspiel (einfach, Profi)', () => {
-  test('Takt-Werkstatt: die Wahl der Fassung (Heute, Einfach, Profi) mit Stück aus der Adresse; Profi mit Sechzehnteln und Zweiunddreißigsteln spielt eine ganze Runde mit künstlichen Drücken', async ({ page }) => {
+  test('Takt-Werkstatt: die Wahl der Fassung (Einfach, Profi) mit Stück aus der Adresse; Profi mit Sechzehnteln und Zweiunddreißigsteln spielt eine ganze Runde mit künstlichen Drücken', async ({ page }) => {
     test.setTimeout(120000);
     const fehler = ohneFehler(page);
     await page.goto('/werkstatt/takt/index.html?ohne=1&stueck=rohrfloeten-klavier&fassung=profi&instrument=floete');
     await page.evaluate(() => localStorage.removeItem('nuss-werkstatt-takt'));
     await page.reload();
     await expect(page.locator('#zeile-fassung')).toBeVisible();
-    await expect(page.locator('#w-fassung .chip')).toHaveText(['Einfach', 'Profi', 'Heute im Spiel (alter Katalog)']);
+    await expect(page.locator('#w-fassung .chip')).toHaveText(['Einfach', 'Profi']);
     await expect(page.locator('#w-fassung .chip[aria-pressed="true"]')).toHaveText('Profi');
     await expect(page.locator('#fassung-hilfe')).toContainText('Wie in der Partitur, mit schnellen Noten');
     await page.locator('#w-fassung .chip', { hasText: 'Einfach' }).click();
@@ -654,7 +656,7 @@ test.describe('Werkstatt: Fassungen im Notenspiel (einfach, Profi)', () => {
     const R = await page.evaluate(() => { const r = window.__takt.runde.R; return { werte: [...new Set(r.noten.map(n => Math.round(n.achtel * 1e6) / 1e6))], laeufe: r.laeufe.length, druck: r.noten.filter(n => !n.nur).length, takt0: r.takt0, takt1: r.takt1, ende: r.ende }; });
     expect(R.werte).toEqual(expect.arrayContaining([.25, .5, 1, 2]));
     expect(R.laeufe).toBeGreaterThan(0);
-    expect([R.takt0, R.takt1]).toEqual([3, 8]);   // die ganze Fassung aus der Partitur, nicht vier Takte
+    expect([R.takt0, R.takt1]).toEqual([3, 10]);   // acht Takte der Fassung (Einstellung „Takte“ der Werkstatt: 8), nicht vier
     await spieleRunde(page, { art: 'tastatur', grenze: 60000 });
     await expect(page.locator('#ergebnis')).toBeVisible();
     const erg = await page.evaluate(() => window.__takt.ergebnis);
