@@ -199,3 +199,10 @@ Einzeln mit dem Auftraggeber geklärt; Grundlage ist die Fragenliste des Kern-St
 
 Noch offen aus der Liste: die Fragen zu Akt 3 und 4 (Zeitangaben der Proben, Generalprobe auf der Probebühne, Schiffsjunge und Kiste, Celesta als Geheimnis, Mäusekönig am Kronleuchter, Harfe geliehen oder geschenkt, Anrede des Mäusekönigs, „Schneckentempo“, gelöste Rätsel antippbar, Kurzanreden, Pausen in der Sprechfassung, kleinere Widersprüche).
 
+## 20.12.2026: Atmo-Töne, erster Hörversuch
+
+Fünf Proben von ElevenLabs (Markt, vor dem Theater, Straße; je 20 Sekunden als Schleife). Urteil des Auftraggebers:
+
+- **Im Spiel deutlich leiser** als in der Hörprobe; Atmo bleibt Hintergrund.
+- **Einzelne Ereignisse gehören nicht in die Schleife:** Pferdekutschen, Glocken und Ähnliches werden als einzelne Geräusche erzeugt und vom Spiel dazugemischt (in unregelmäßigen Abständen), die Schleife trägt nur den gleichmäßigen Grund (Wind, Gemurmel).
+
