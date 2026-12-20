@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 067874b vom 2026-12-20
+Stand der Daten: Commit bfed66d vom 2026-12-20
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -65,9 +65,9 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 | Kürzel | Sprecher | Zeilen im Drehbuch |
 | --- | --- | --- |
 | `E` | Erzählerin | 289 |
-| `T` | Tschaikowski | 269 |
+| `T` | Tschaikowski | 273 |
 | `P` | Pip | 543 |
-| `K` | Mäusekönig | 36 |
+| `K` | Mäusekönig | 40 |
 | `B` | Buchhändler | 25 |
 | `D` | Drehorgelspieler | 59 |
 | `G` | Dirigent | 61 |
@@ -85,7 +85,7 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 | `M` | Matrose | 1 |
 | `J` | Schiffsjunge | 17 |
 | `U` | Sohn des Kaffeehauswirts | 17 |
-| `C` | Instrumentenbauer | 29 |
+| `C` | Instrumentenbauer | 33 |
 | `X` | Kleiner Nussknacker | 22 |
 
 <a id="raeume"></a>
@@ -4256,14 +4256,16 @@ _Zu sehen, wenn das Stück auf dem fünften Blatt benannt ist._
   - Karte 3: eine kurze Saite (Ton g′, Länge 8) `saite_g4`
   - Karte 4: eine sehr kurze Saite (Ton c″, Länge 5,5) `saite_c5`
 - Bei einer falschen Reihenfolge:
-  - `INS2-saiten-03` **Instrumentenbauer:** Hör noch einmal hin: Die längste Saite klingt am tiefsten, die kürzeste am höchsten. _(falsch)_
+  - `INS2-saiten-03` **Instrumentenbauer:** Hör noch einmal hin: Lange Saiten klingen tiefer als kurze. _(falsch)_
+  - `INS2-saiten-04` **Instrumentenbauer:** Die längste Saite klingt am tiefsten. Sie kommt als Erste. _(falsch)_
+  - `INS2-saiten-05` **Instrumentenbauer:** Die längste Saite kommt als Erste, die kürzeste als Letzte. Dazwischen hörst du die Reihenfolge selbst. _(falsch)_
 - **Gelöst:**
-  - `INS2-saiten-04` **Instrumentenbauer:** Von tief nach hoch, wunderbar! Jetzt klingt sie wieder sauber.
+  - `INS2-saiten-06` **Instrumentenbauer:** Von tief nach hoch, wunderbar! Jetzt klingt sie wieder sauber.
 - → Merkzeichen: Das Kind hat in der Werkstatt die Saiten der großen Harfe von tief nach hoch gelegt und sie damit gestimmt; der Instrumentenbauer schenkt danach eine kleine Harfe.
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `INS2-saiten-05` **Pip:** Die große Harfe hat viele Saiten. _(Stufe 1)_
-  - `INS2-saiten-06` **Pip:** Tipp die Saiten an. Welche klingt tief, welche hoch? _(Stufe 2)_
-  - `INS2-saiten-07` **Pip:** Die längste Saite klingt am tiefsten. Leg sie von der längsten bis zur kürzesten. _(Stufe 3)_
+  - `INS2-saiten-07` **Pip:** Die große Harfe hat viele Saiten. _(Stufe 1)_
+  - `INS2-saiten-08` **Pip:** Tipp die Saiten an. Welche klingt tief, welche hoch? _(Stufe 2)_
+  - `INS2-saiten-09` **Pip:** Die längste Saite klingt am tiefsten. Leg sie von der längsten bis zur kürzesten. _(Stufe 3)_
 
 <a id="ort-instrumentenbauer-werkbank"></a>
 #### Werkbank · Ansehen
@@ -4335,20 +4337,22 @@ _Oben links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kennu
   - Karte 2: Der zweite Klang → „Das Glockenspiel: hell, wie kleine Glöckchen“. Dazu erklingt „Marsch“ auf dem Instrument „Glockenspiel“. `f_zwei`
   - Karte 3: Der dritte Klang → „Die Celesta: zart, wie aus Glas“. Dazu erklingt „Tanz der Zuckerfee“ auf dem Instrument „Celesta“. `f_drei`
 - Bei einer falschen Zuordnung:
-  - `INS2-vorhang-04` **Instrumentenbauer:** Die Harfe klingt weich und schwingt lange nach, das Glockenspiel hell und klingend, die Celesta zart wie Glas. _(falsch)_
+  - `INS2-vorhang-04` **Instrumentenbauer:** Hör genau hin: Eines der drei klingt weich und lang, eines hell und klingend, eines zart, wie aus Glas. _(falsch)_
+  - `INS2-vorhang-05` **Instrumentenbauer:** Die Harfe klingt weich und schwingt lange nach. _(falsch)_
+  - `INS2-vorhang-06` **Instrumentenbauer:** Die Harfe klingt weich und schwingt lange nach, das Glockenspiel hell und klingend. _(falsch)_
 - **Gelöst:**
-  - `INS2-vorhang-05` **Instrumentenbauer:** Alle drei erkannt! Und schau: Unter einer wackelnden Taste im offenen Modell steckt ein Stück Notenpapier. Damit hat jemand sie unterlegt.
+  - `INS2-vorhang-07` **Instrumentenbauer:** Alle drei erkannt! Und schau: Unter einer wackelnden Taste im offenen Modell steckt ein Stück Notenpapier. Damit hat jemand sie unterlegt.
   - _Beim zweiten Stück von Notenblatt 6 (wenn schon „Notenstück von den Kaffeesäcken“ in der Tasche liegt), kommt dazu:_
-    - `INS2-vorhang-06` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
+    - `INS2-vorhang-08` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
   - _Beim zweiten Stück von Notenblatt 6 (wenn schon „Notenstück aus der Kiste“ in der Tasche liegt), kommt dazu:_
-    - `INS2-vorhang-07` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
+    - `INS2-vorhang-09` **Pip:** Noch ein Notenstück! Ob die zusammengehören?
   - _Beim dritten und letzten Stück von Notenblatt 6 (wenn schon „Notenstück von den Kaffeesäcken“ und „Notenstück aus der Kiste“ in der Tasche liegen), kommt dazu:_
-    - `INS2-vorhang-08` **Pip:** Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!
+    - `INS2-vorhang-10` **Pip:** Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!
 - → Das Kind bekommt „Notenstück aus dem offenen Modell“. Merkzeichen: Das Kind hat hinter dem Vorhang Harfe, Glockenspiel und Celesta an ihrem Klang erkannt (Stück C von Blatt 6, Klangfarben-Detektiv).
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `INS2-vorhang-09` **Pip:** Hinter dem Vorhang klingt es nach Musik. _(Stufe 1)_
-  - `INS2-vorhang-10` **Pip:** Jedes Instrument hat seine eigene Klangfarbe. Hör genau hin. _(Stufe 2)_
-  - `INS2-vorhang-11` **Pip:** Die Harfe klingt weich und lang, das Glockenspiel hell, die Celesta zart wie Glas. _(Stufe 3)_
+  - `INS2-vorhang-11` **Pip:** Hinter dem Vorhang klingt es nach Musik. _(Stufe 1)_
+  - `INS2-vorhang-12` **Pip:** Jedes Instrument hat seine eigene Klangfarbe. Hör genau hin. _(Stufe 2)_
+  - `INS2-vorhang-13` **Pip:** Die Harfe klingt weich und lang, das Glockenspiel hell, die Celesta zart wie Glas. _(Stufe 3)_
 
 <a id="ort-instrumentenbauer-nuss"></a>
 #### Versteckter Nussknacker
@@ -4475,16 +4479,18 @@ _Zu sehen, wenn Akt 3 abgeschlossen ist und die Generalprobe noch nicht begonnen
   - Karte 2: Der zweite Klang → „Die Harfe: weich, mit langem Nachklang“. Dazu erklingt „Tanz der Zuckerfee“ auf dem Instrument „Harfe“. `v_zwei`
   - Karte 3: Der dritte Klang → „Die Celesta: zart, wie aus Glas“. Dazu erklingt „Tanz der Zuckerfee“ auf dem Instrument „Celesta“. `v_drei`
 - Bei einer falschen Zuordnung:
-  - `PRO-celesta_b-04` **Tschaikowski:** Hör genau hin: Das Klavier klingt voll, die Harfe weich und lang, und die Celesta zart wie Glas. _(falsch)_
+  - `PRO-celesta_b-04` **Tschaikowski:** Hör genau hin: Das Klavier klingt voll und rund. _(falsch)_
+  - `PRO-celesta_b-05` **Tschaikowski:** Die Harfe klingt weich und schwingt lange nach. _(falsch)_
+  - `PRO-celesta_b-06` **Tschaikowski:** Die Celesta klingt zart und geheimnisvoll, wie aus Glas. Die Harfe schwingt lange nach. _(falsch)_
 - **Gelöst:**
-  - `PRO-celesta_b-05` **Tschaikowski:** Alle drei erkannt! Und sieh nur: Im Notenkasten der Celesta lag die ganze Zeit ein Notenstück.
+  - `PRO-celesta_b-07` **Tschaikowski:** Alle drei erkannt! Und sieh nur: Im Notenkasten der Celesta lag die ganze Zeit ein Notenstück.
   - _Beim zweiten und letzten Stück von Notenblatt 8 (wenn schon „Notenstück von Warja“ in der Tasche liegt), kommt dazu:_
-    - `PRO-celesta_b-06` **Pip:** Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!
+    - `PRO-celesta_b-08` **Pip:** Jetzt hast du beide Stücke. Setz sie doch einmal zusammen!
 - → Das Kind bekommt „Notenstück aus dem Notenkasten“. Merkzeichen: Das Kind hat auf der Probebühne dieselbe Melodie auf Klavier, Harfe und Celesta gehört und jeden Klang richtig zugeordnet (Stück B von Blatt 8).
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `PRO-celesta_b-07` **Pip:** Tschaikowski spielt dieselbe Melodie auf drei Instrumenten. _(Stufe 1)_
-  - `PRO-celesta_b-08` **Pip:** Jedes Instrument hat seine eigene Klangfarbe. _(Stufe 2)_
-  - `PRO-celesta_b-09` **Pip:** Die Harfe klingt weich und lang, das Klavier voll und rund, die Celesta zart wie Glas. _(Stufe 3)_
+  - `PRO-celesta_b-09` **Pip:** Tschaikowski spielt dieselbe Melodie auf drei Instrumenten. _(Stufe 1)_
+  - `PRO-celesta_b-10` **Pip:** Jedes Instrument hat seine eigene Klangfarbe. _(Stufe 2)_
+  - `PRO-celesta_b-11` **Pip:** Die Harfe klingt weich und lang, das Klavier voll und rund, die Celesta zart wie Glas. _(Stufe 3)_
 
 <a id="ort-probebuehne-luecke"></a>
 #### Celesta · Rätsel
@@ -4523,14 +4529,16 @@ _Zu sehen, wenn die Generalprobe begonnen hat, das Kind die Lücke in der Celest
   - Karte 4: ein kurzes Plättchen (Ton f″, Länge 9,2) `p_f5`
   - Karte 5: ein sehr kurzes Plättchen (Ton g″, Länge 8,5) `p_g5`
 - Bei einer falschen Reihenfolge:
-  - `PRO-reparatur-03` **Tschaikowski:** Hör genau hin: Das längste Plättchen klingt am tiefsten, das kürzeste am höchsten. _(falsch)_
+  - `PRO-reparatur-03` **Tschaikowski:** Hör genau hin: Lange Plättchen klingen tiefer als kurze. _(falsch)_
+  - `PRO-reparatur-04` **Tschaikowski:** Das längste Plättchen klingt am tiefsten. Es kommt als Erstes. _(falsch)_
+  - `PRO-reparatur-05` **Tschaikowski:** Das längste Plättchen kommt als Erstes, das kürzeste als Letztes. Dazwischen hörst du die Reihenfolge selbst. _(falsch)_
 - **Gelöst:**
-  - `PRO-reparatur-04` **Tschaikowski:** Von tief nach hoch, und jetzt stimmt jeder Ton! Die Celesta ist wieder heil.
+  - `PRO-reparatur-06` **Tschaikowski:** Von tief nach hoch, und jetzt stimmt jeder Ton! Die Celesta ist wieder heil.
 - → Merkzeichen: Das Kind hat das Plättchen an der richtigen Stelle eingesetzt (fünf Plättchen von c5 bis g5, geordnet nach der Länge). Die Celesta klingt wieder. Danach geht es zur Uraufführung.
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `PRO-reparatur-05` **Pip:** Das Plättchen passt in die Lücke der Tonleiter. _(Stufe 1)_
-  - `PRO-reparatur-06` **Pip:** Tipp die Plättchen an. Welches klingt tief, welches hoch? _(Stufe 2)_
-  - `PRO-reparatur-07` **Pip:** Das längste Plättchen klingt am tiefsten. Leg sie von der längsten bis zur kürzesten. _(Stufe 3)_
+  - `PRO-reparatur-07` **Pip:** Das Plättchen passt in die Lücke der Tonleiter. _(Stufe 1)_
+  - `PRO-reparatur-08` **Pip:** Tipp die Plättchen an. Welches klingt tief, welches hoch? _(Stufe 2)_
+  - `PRO-reparatur-09` **Pip:** Das längste Plättchen klingt am tiefsten. Leg sie von der längsten bis zur kürzesten. _(Stufe 3)_
 
 <a id="ort-probebuehne-celesta_fertig"></a>
 #### Celesta · Ansehen
@@ -4694,15 +4702,16 @@ _Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel
   - Karte 3: ![Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig.](drehbuch-bilder/karten/g_mitternacht.jpg) Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig. `g_mitternacht`
   - Karte 4: ![Der Nussknacker wird ein Prinz und reist mit Clara durch den verschneiten Wald.](drehbuch-bilder/karten/g_prinz.jpg) Der Nussknacker wird ein Prinz und reist mit Clara durch den verschneiten Wald. `g_prinz`
 - Bei einer falschen Reihenfolge:
-  - `KUL-k2-02` **Mäusekönig:** Das stimmt nicht ganz. Zuerst packen die Kinder Geschenke aus, dann schenkt Droßelmeier Clara den Nussknacker. _(falsch)_
-  - `KUL-k2-03` **Mäusekönig:** Um Mitternacht kommt der Kampf, und danach reist der Prinz mit Clara durch den Schnee. _(falsch)_
+  - `KUL-k2-02` **Mäusekönig:** Das stimmt nicht ganz. Am Anfang packen die Kinder Geschenke aus. _(falsch)_
+  - `KUL-k2-03` **Mäusekönig:** Zuerst die Geschenke, dann schenkt Droßelmeier Clara den Nussknacker. Und danach? _(falsch)_
+  - `KUL-k2-04` **Mäusekönig:** Um Mitternacht kommt der Kampf, und ganz am Ende reist der Prinz mit Clara durch den Schnee. _(falsch)_
 - **Gelöst:**
-  - `KUL-k2-04` **Mäusekönig:** Na gut, so geht die Geschichte. Ich kam darin ja auch vor!
+  - `KUL-k2-05` **Mäusekönig:** Na gut, so geht die Geschichte. Ich kam darin ja auch vor!
 - → Merkzeichen: Zweites Rätsel am Spiegel gelöst: Marsch, die Geschichte des Balletts in die richtige Reihenfolge bringen.
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `KUL-k2-05` **Pip:** Wer die Geschichte kennt, kann die Bilder ordnen. _(Stufe 1)_
-  - `KUL-k2-06` **Pip:** Es beginnt mit dem Weihnachtsabend, und der Mäusekönig kommt um Mitternacht. _(Stufe 2)_
-  - `KUL-k2-07` **Pip:** Zuerst Geschenke, dann der Nussknacker, dann der Kampf, zuletzt die Reise durch den Wald. Es steht auch im Notizbuch. _(Stufe 3)_
+  - `KUL-k2-06` **Pip:** Wer die Geschichte kennt, kann die Bilder ordnen. _(Stufe 1)_
+  - `KUL-k2-07` **Pip:** Es beginnt mit dem Weihnachtsabend, und der Mäusekönig kommt um Mitternacht. _(Stufe 2)_
+  - `KUL-k2-08` **Pip:** Zuerst Geschenke, dann der Nussknacker, dann der Kampf, zuletzt die Reise durch den Wald. Es steht auch im Notizbuch. _(Stufe 3)_
 
 <a id="ort-kulissenlager-k3"></a>
 #### Spiegel: drittes Rätsel · Rätsel
@@ -4738,15 +4747,16 @@ _Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel
   - Karte 3: Kaffee → „Der Arabische Tanz“. `s_kaffee`
   - Karte 4: Schokolade → „Der Spanische Tanz“. `s_schokolade`
 - Bei einer falschen Zuordnung:
-  - `KUL-k4-02` **Mäusekönig:** Nicht ganz. Der Tee kam aus China, der Kaffee aus Arabien, zur Schokolade gehört der Spanische Tanz. _(falsch)_
-  - `KUL-k4-03` **Mäusekönig:** Und Marzipan tanzt in vielen Aufführungen beim Tanz der Rohrflöten. _(falsch)_
+  - `KUL-k4-02` **Mäusekönig:** Nicht ganz. Der Tee kam aus China. _(falsch)_
+  - `KUL-k4-03` **Mäusekönig:** Der Kaffee kam aus Arabien, und zur Schokolade gehört der Spanische Tanz. _(falsch)_
+  - `KUL-k4-04` **Mäusekönig:** Und Marzipan tanzt beim Tanz der Rohrflöten. _(falsch)_
 - **Gelöst:**
-  - `KUL-k4-04` **Mäusekönig:** Du kennst dich aus. Ich werde ganz kleinlaut …
+  - `KUL-k4-05` **Mäusekönig:** Du kennst dich aus. Ich werde ganz kleinlaut …
 - → Merkzeichen: Viertes Rätsel am Spiegel gelöst: Süßigkeiten den Ländern und Tänzen zuordnen.
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `KUL-k4-05` **Pip:** Vier Köstlichkeiten, vier Tänze. _(Stufe 1)_
-  - `KUL-k4-06` **Pip:** Denk an Tee, Kaffee und Schokolade: Woher kommen sie, und welcher Tanz gehört dazu? _(Stufe 2)_
-  - `KUL-k4-07` **Pip:** Der Tee kam aus China, der Kaffee aus Arabien, zur Schokolade gehört der Spanische Tanz. Das Marzipan tanzt bei den Rohrflöten. _(Stufe 3)_
+  - `KUL-k4-06` **Pip:** Vier Köstlichkeiten, vier Tänze. _(Stufe 1)_
+  - `KUL-k4-07` **Pip:** Denk an Tee, Kaffee und Schokolade: Woher kommen sie, und welcher Tanz gehört dazu? _(Stufe 2)_
+  - `KUL-k4-08` **Pip:** Der Tee kam aus China, der Kaffee aus Arabien, zur Schokolade gehört der Spanische Tanz. Das Marzipan tanzt bei den Rohrflöten. _(Stufe 3)_
 
 <a id="ort-kulissenlager-k5"></a>
 #### Spiegel: fünftes Rätsel · Rätsel
@@ -4800,14 +4810,16 @@ _Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel
   - Karte 2: Die Blechbläser → „In der dritten Reihe“. `o_blech`
   - Karte 3: Das Schlagwerk → „Ganz hinten“. `o_schlag`
 - Bei einer falschen Zuordnung:
-  - `KUL-k7-02` **Mäusekönig:** Die Leisen sitzen vorn, die Lauten hinten. Die Streicher sind vorn, ganz hinten ist das Schlagwerk. _(falsch)_
+  - `KUL-k7-02` **Mäusekönig:** Nicht ganz. Die Leisen sitzen vorn, die Lauten hinten. _(falsch)_
+  - `KUL-k7-03` **Mäusekönig:** Die Streicher sind leise und sitzen deshalb ganz vorn. _(falsch)_
+  - `KUL-k7-04` **Mäusekönig:** Ganz hinten ist das laute Schlagwerk. Die Blechbläser sind lauter als die Holzbläser. _(falsch)_
 - **Gelöst:**
-  - `KUL-k7-03` **Mäusekönig:** Streicher vorn, Schlagwerk hinten. Das wusste ich auch, ehrlich!
+  - `KUL-k7-05` **Mäusekönig:** Streicher vorn, Schlagwerk hinten. Das wusste ich auch, ehrlich!
 - → Merkzeichen: Siebtes Rätsel am Spiegel gelöst: Sitzplan, wer im Orchester wo sitzt.
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `KUL-k7-04` **Pip:** Die leisen Instrumente sitzen vorn, die lauten hinten. _(Stufe 1)_
-  - `KUL-k7-05` **Pip:** Wer ist laut genug, um hinten zu sitzen? _(Stufe 2)_
-  - `KUL-k7-06` **Pip:** Vorn die Streicher, in der dritten Reihe das Blech, ganz hinten das Schlagwerk. Es steht im Notizbuch. _(Stufe 3)_
+  - `KUL-k7-06` **Pip:** Die leisen Instrumente sitzen vorn, die lauten hinten. _(Stufe 1)_
+  - `KUL-k7-07` **Pip:** Wer ist laut genug, um hinten zu sitzen? _(Stufe 2)_
+  - `KUL-k7-08` **Pip:** Vorn die Streicher, in der dritten Reihe das Blech, ganz hinten das Schlagwerk. Es steht im Notizbuch. _(Stufe 3)_
 
 <a id="ort-kulissenlager-k8"></a>
 #### Spiegel: achtes Rätsel · Rätsel
@@ -6751,12 +6763,12 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Gespräche | 27 |
 | Gesprächsabschnitte | 206 |
 | Antworten des Kindes in Gesprächen | 316 |
-| Gesprochene Zeilen in den Daten (Stellen) | 1517 |
-| davon im Drehbuch beschrieben | 1517 |
+| Gesprochene Zeilen in den Daten (Stellen) | 1529 |
+| davon im Drehbuch beschrieben | 1529 |
 | davon unter „Noch nicht beschrieben“ | 0 |
-| Verschiedene Zeilen | 1305 |
-| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1517 |
-| Gegenprobe mit welt.js (Stellen) | 1517 |
+| Verschiedene Zeilen | 1317 |
+| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1529 |
+| Gegenprobe mit welt.js (Stellen) | 1529 |
 | Zeilen mit eigener Aufnahme | 0 |
 | Einträge „Gelernt“ | 61 |
 | Melodien | 10 |
@@ -6766,6 +6778,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 067874b vom 2026-12-20
+Stand der Daten: Commit bfed66d vom 2026-12-20
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
