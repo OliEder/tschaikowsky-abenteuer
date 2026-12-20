@@ -28,12 +28,12 @@ RAEUME.foyer={titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:fals
      stolpern:{lines:['E|Tschaikowski eilt zur Probe. Du drehst dich um und stolperst fast über etwas Kleines, Braunes.','P|Hoppla! Vorsicht, hier unten wohne ich!'],optionen:[
        {text:'Eine Maus!',weiter:'pip'},
        {text:'Entschuldigung!',weiter:'pip'}]},
-     pip:{lines:['P|Ich bin Pip, die Theatermaus. Ich habe alles gehört, und ich helfe dir suchen!','P|Nach jeder Vorstellung finde ich Krümel von den Gästen. Davon wird meine ganze Familie satt!'],optionen:[
+     pip:{lines:['P|Ich bin Pip, die Theatermaus. Ich habe alles gehört, und ich helfe dir suchen!','P|Wir leben von den Krümeln, die die Gäste nach der Vorstellung liegen lassen. Bleiben die Gäste weg, hat meine Familie nichts zu essen.'],optionen:[
        {text:'Erzähl mir von deiner Familie!',weiter:'reste'},
        {text:'Gern, Pip!',weiter:'notiz'}]},
-     reste:{lines:['P|Wir sind elf Mäuse und wohnen unter der Bühne. Meine Oma schläft in einem alten Ballettschuh.','P|Wird das Ballett ein Erfolg, kommen viele Gäste. Und viele Gäste machen viele Krümel!'],optionen:[
+     reste:{lines:['P|Wir sind elf Mäuse und wohnen unter der Bühne. Jeder hat sich dort einen schönen Schlafplatz gebaut. Aber den besten hat meine Oma: Sie schläft in einem alten Ballettschuh.','P|Wird das Ballett ein Erfolg, kommen viele Gäste. Und viele Gäste machen viele Krümel!'],optionen:[
        {text:'Dann suchen wir zusammen!',weiter:'notiz'}]},
-     notiz:{lines:['P|Hier ist dein Notizbuch. Schreib dir alles auf, dann vergisst du nichts.','P|Und wenn du nicht weiterweißt, tipp mich einfach an!'],wissen:'anfang',leuchtet:['pip'],optionen:[ // der Pip-Knopf leuchtet einmal auf
+     notiz:{lines:['P|Hier hast du mein Notizbuch. Schreib dir alles auf, dann vergisst du nichts.','P|Und wenn du nicht weiterweißt, tipp mich einfach an!'],wissen:'anfang',leuchtet:['pip'],optionen:[ // der Pip-Knopf leuchtet einmal auf
        {text:'Los geht’s!',setzt:['pip_da','nb_da'],ende:true}]}}},
    /* Türen des Foyers: ganz antippbar (flaeche über dem Türblatt); verschlossene sagen, wohin sie führen und wann man hindurch kann (fuehrt) */
    {id:'eingangstuer',art:'ausgang',x:8,y:59,cap:'Eingangstür',darstellung:'tuer',ziel:['theater_aussen','tuer'],braucht:['pip_da'],fuehrt:'Platz vor dem Theater',flaeche:[[0,26,18,85]],

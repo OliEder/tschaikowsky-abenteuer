@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 5845b90 vom 2026-12-20
+Stand der Daten: Commit 1d9d7e6 vom 2026-12-20
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -136,14 +136,14 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
   - Das Kind: **„Eine Maus!“**
     - <a id="kn-foyer-tsch_anfang-pip"></a>**Abschnitt „Pip stellt sich vor“** `pip`
       - `FOY-tsch_anfang-11` **Pip:** Ich bin Pip, die Theatermaus. Ich habe alles gehört, und ich helfe dir suchen! _(Aufnahme)_
-      - `FOY-tsch_anfang-12` **Pip:** Nach jeder Vorstellung finde ich Krümel von den Gästen. Davon wird meine ganze Familie satt! _(Aufnahme)_
+      - `FOY-tsch_anfang-12` **Pip:** Wir leben von den Krümeln, die die Gäste nach der Vorstellung liegen lassen. Bleiben die Gäste weg, hat meine Familie nichts zu essen.
       - Das Kind: **„Erzähl mir von deiner Familie!“**
         - <a id="kn-foyer-tsch_anfang-reste"></a>**Abschnitt „Pips Familie“** `reste`
-          - `FOY-tsch_anfang-13` **Pip:** Wir sind elf Mäuse und wohnen unter der Bühne. Meine Oma schläft in einem alten Ballettschuh. _(Aufnahme)_
+          - `FOY-tsch_anfang-13` **Pip:** Wir sind elf Mäuse und wohnen unter der Bühne. Jeder hat sich dort einen schönen Schlafplatz gebaut. Aber den besten hat meine Oma: Sie schläft in einem alten Ballettschuh.
           - `FOY-tsch_anfang-14` **Pip:** Wird das Ballett ein Erfolg, kommen viele Gäste. Und viele Gäste machen viele Krümel! _(Aufnahme)_
           - Das Kind: **„Dann suchen wir zusammen!“**
             - <a id="kn-foyer-tsch_anfang-notiz"></a>**Abschnitt „Das Notizbuch“** `notiz`
-              - `FOY-tsch_anfang-15` **Pip:** Hier ist dein Notizbuch. Schreib dir alles auf, dann vergisst du nichts. _(Aufnahme)_
+              - `FOY-tsch_anfang-15` **Pip:** Hier hast du mein Notizbuch. Schreib dir alles auf, dann vergisst du nichts.
               - `FOY-tsch_anfang-16` **Pip:** Und wenn du nicht weiterweißt, tipp mich einfach an! _(Aufnahme)_
               - → Notizbuch: „Worum es geht“ wird eingetragen (Grundwissen).
               - → Danach leuchtet einmal der Knopf auf: Pip.
@@ -6778,7 +6778,7 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Verschiedene Zeilen | 1324 |
 | Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1536 |
 | Gegenprobe mit welt.js (Stellen) | 1536 |
-| Zeilen mit eigener Aufnahme | 560 |
+| Zeilen mit eigener Aufnahme | 557 |
 | Einträge „Gelernt“ | 61 |
 | Melodien | 10 |
 | Instrumente | 10 |
@@ -6787,6 +6787,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 5845b90 vom 2026-12-20
+Stand der Daten: Commit 1d9d7e6 vom 2026-12-20
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

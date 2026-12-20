@@ -665,3 +665,5 @@ Zahlen: belegt 9 Zeilen, Instrumentenkunde/Theaterkunde (nicht belegt, bleibt) 1
 - K20: Wer `kennt:` an einen Gesprächszweig hängt, macht die Antwort am Pult zu einem Gesprächsergebnis; die Namen gehören an die Hören-Orte (`nennt`). Ein neues Rätsel `benennen` braucht einen Hören-Ort mit `nennt` für seine Lösung (prüft `pruefung.js`).
 - Mutationsläufe mit genau dem Befehl aus `package.json` (`node tests/check.js && node --test "tests/*.test.js"`) und einem Kontrolllauf ohne Mutation: `node --test tests/` scheitert in dieser Node-Version an sich und zählte jede Mutation als getötet.
 - Die Spieleliste `SPIELE` in `pruefung.js` wird gegen `GAMES` in `app.js` getestet. `art` fehlt mit Absicht.
+
+- 20.12.2026 (K47, durch die Integration): drei Sätze von Pip im Anfangsgespräch des Foyers nach der Abnahme des Auftraggebers neu gefasst (Krümel und Familie, Schlafplätze, „Hier hast du mein Notizbuch“).
