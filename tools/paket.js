@@ -8,7 +8,7 @@ const{liste}=require('./skripte.js');
 
 const FEST=['index.html','welt.css','manifest.webmanifest','rechtliches.html']; // dazu kommen die Skripte aus skripte.json (Quelle der Liste; so geht keine Teildatei vergessen)
 const wurzel=root=>[...FEST,...liste(root)];
-const ORDNER=['audio/vo','audio/instr','audio/nk','audio/stuecke','audio/spiel','img']; // audio/stuecke: Musik der Spielwelt samt zeiten.json
+const ORDNER=['audio/vo','audio/instr','audio/nk','audio/stuecke','audio/spiel','audio/atmo','img']; // audio/stuecke: Musik der Spielwelt samt zeiten.json
 const MUSIK='audio/nk/ganz'; // gehört zum Musikpaket, nicht zum Grundpaket, und ist freiwillig
 /* Noch nicht im Spiel verwendet und deshalb nicht im Paket (rund 7 MB): die Ruhebewegungen der Figuren (img/anim/fig/*-ruhe.webp, img/anim/spieler/*-ruhe.webp).
    Die Laufstreifen (…-lauf-<richtung>.webp) zeigt die Darstellung (ansicht/figuren.js) und sie gehören ins Paket. Sobald die Ruhebewegungen gezeigt werden, hier streichen

@@ -1194,5 +1194,14 @@ Die Ein-Zopf-Dateien der Wellen 22 bis 24 (37 Prozent) sind nicht Ziel; die Zeit
 **Nicht stimmig geblieben:** `img/anim/spieler/maedchen-rueck-ruhe.webp` (8 × 384×640) zeigt noch den einen mittigen Zopf und passt nicht mehr zum Standbild; nicht neu erzeugt, die Integration entscheidet, ob sie entfällt (die Fassung mit zwei Zöpfen liegt in Commit b63df08, `git show b63df08:img/anim/spieler/maedchen-rueck-ruhe.webp`).
 **Kosten:** Artlist 180 Credits (Obergrenze 260), SpriteCook 20 (Obergrenze 120; Rest 1 616). Bogen: Arbeitsordner der Sitzung (`scratchpad/zopf2/zoepfe.jpg`), nicht im Repository.
 
+## Atmo-Töne für Straßen und Markt (`audio/atmo/`, 20.12.2026)
+Fünf Geräusche, erzeugt mit ElevenLabs (Modell `eleven_text_to_sound_v3`) am 20.12.2026 im Konto des Auftraggebers (Tarif „Starter“ mit gewerblicher Nutzung); Hörversuch vom Auftraggeber am 20.12.2026 abgenommen (`docs/entscheidungen.md`, „Atmo-Töne, erster Hörversuch“). Die Dateien sind unverändert und von Haus aus sehr leise (mittlerer Pegel rund −43 dB); das Spiel mischt sie über `ansicht/atmo.js` (Anteile als Konstanten dort). Beschreibungen an den Dienst im Wortlaut:
+- `wind.mp3` (20 s, Schleife, 338 KB): „Soft steady winter wind outdoors, gentle airy hush, no gusts, no other sounds, seamless loop“. Grund auf dem Markt und allen Straßen.
+- `gemurmel.mp3` (20 s, Schleife, 338 KB): „Small outdoor crowd murmur, soft indistinct chatter of a few dozen people, calm, even, distant, no single words, no other sounds, seamless loop“. Grund auf dem Markt.
+- `glocke.mp3` (10 s, 178 KB): „Single distant church bell strokes, three slow deep tolls, far away, long soft decay“. Einzelgeräusch auf den Straßen.
+- `schlitten.mp3` (8 s, 146 KB): „Horse sleigh bells jingling, passing by in the distance, light bright jingle fading away“. Einzelgeräusch auf dem Markt.
+- `kutsche.mp3` (10 s, 178 KB): „Horse-drawn carriage passing by on cobblestones, hooves and wooden wheels, approaching then fading away, distant“. **Unbenutzt** (für später vor dem Theater).
+Nennung in `CREDITS` (`data.js`): „Geräusche (Wind, Gemurmel, Glocke, Schlittenglöckchen, Kutsche)“, ElevenLabs, erzeugt am 20.12.2026.
+
 ## Stimmen (`audio/vo/`)
 Siehe `STATUS.md`, Abschnitt „Text ändern“.

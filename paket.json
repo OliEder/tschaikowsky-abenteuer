@@ -1,5 +1,5 @@
 {
- "version": "9aafaf39e927",
+ "version": "216a77884860",
  "grund": [
   "index.html",
   "welt.css",
@@ -61,6 +61,7 @@
   "ansicht/meldungen.js",
   "ansicht/notizbuch.js",
   "ansicht/klang.js",
+  "ansicht/atmo.js",
   "ansicht/noten.js",
   "ansicht/gespraech.js",
   "ansicht/figuren.js",
@@ -541,6 +542,11 @@
   "audio/spiel/tamburin/schuettler.mp3",
   "audio/spiel/triangel/gedaempft.mp3",
   "audio/spiel/triangel/offen.mp3",
+  "audio/atmo/gemurmel.mp3",
+  "audio/atmo/glocke.mp3",
+  "audio/atmo/kutsche.mp3",
+  "audio/atmo/schlitten.mp3",
+  "audio/atmo/wind.mp3",
   "img/anim/fig/buch-greift.webp",
   "img/anim/fig/buch-lauf-hinten.webp",
   "img/anim/fig/buch-lauf-rechts.webp",
@@ -728,7 +734,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 50070537,
+  "grund": 51262242,
   "musik": 0
  }
 }

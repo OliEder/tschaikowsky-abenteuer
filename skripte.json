@@ -55,6 +55,7 @@
  "ansicht/meldungen.js",
  "ansicht/notizbuch.js",
  "ansicht/klang.js",
+ "ansicht/atmo.js",
  "ansicht/noten.js",
  "ansicht/gespraech.js",
  "ansicht/figuren.js",
