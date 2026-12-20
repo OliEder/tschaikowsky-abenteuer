@@ -266,3 +266,7 @@ Beleg, am 20.12.2026 im Volltext gelesen: Elena Duschetschkina, „Елочны�
 Folge: Der Lexikon-Satz („kaufen die Leute vor Weihnachten ihren Tannenbaum“) ist belegt. Die Marktszene des Spiels (Stände, Mandeln, Drehorgel) ist erzählerische Freiheit; ob sie näher an den Beleg rücken soll (Bäume, Feuer, Sbiten-Verkäufer), entscheidet der Auftraggeber.
 
 Nachtrag am selben Abend: Der Auftraggeber lässt die Marktszene vorerst, wie sie ist; in einer späteren Version wird sie angepasst (ROADMAP M8).
+
+## 20.12.2026 (abends): Fünf Stimmen für Akt 2 gewählt
+
+Der Auftraggeber hat aus je drei bei ElevenLabs entworfenen Stimmen gewählt: Dirigent Entwurf 2, Bühnenbauer Entwurf 1, Händlerin im Süßwarenladen Entwurf 3, Pianist im Ballettsaal Entwurf 2, Mäusekönig Entwurf 1. Die fünf Stimmen sind im Konto des Auftraggebers gespeichert und stehen in `docs/vertonung/besetzung.json`. Für den Instrumentenbauer passt keiner der drei Entwürfe: neue Entwürfe nötig. Der Hafenarbeiter hat noch keine Entwürfe.
