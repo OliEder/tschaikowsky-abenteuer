@@ -492,8 +492,20 @@ test('Jede in den Daten genannte Bildkarte liegt als WebP im Projekt',()=>{
 test('Bildkarten: Schwan und Schloss sind ohne Lesen den Balletten zuzuordnen, die Geschichte ordnet Bescherung vor Nussknacker',()=>{
   const h=ort('arbeitszimmer','album').hinweise[1];
   for(const w of['Schwan','Schloss','Schwanensee','Dornröschen'])assert.ok(h.includes(w),'Hinweisstufe 2 des Albums ohne '+w);
-  const f=ort('buchladen','buch').raetsel.falsch[0];
-  assert.ok(/Zuerst[^.]*Geschenke/.test(f)&&/Dann[^.]*Nussknacker/.test(f),'Falsch-Zeile ordnet Geschenke vor Nussknacker: '+f);
+  /* Entscheidung 20.12.2026, Nr. 12: Die Rückmeldung nach einem Fehler gibt Stufen; schon die Hinweise des Buchhändlers ordnen Geschenke vor Nussknacker, nennen die Reihenfolge aber nie ganz */
+  const F=ort('buchladen','buch').raetsel.falsch;
+  assert.ok(/Geschenke/.test(F[0])&&/Geschenke[^.]*dann[^.]*Nussknacker/i.test(F[1]),'Geschenke vor Nussknacker: '+F);
+  for(const f of F)assert.ok(!(/Geschenke/.test(f)&&/Nussknacker/.test(f)&&/Mitternacht/.test(f)&&/Prinz/.test(f)),'nennt die ganze Reihenfolge: '+f);
+});
+test('Rückmeldung nach einem Fehler: je Fehler die nächste Stufe, die letzte wiederholt sich, der Spielstand bleibt unverändert; keine Stufe nennt die ganze Reihenfolge (Fotoalbum, Buch)',()=>{
+  for(const[rid,id,falsch,karten]of[['buchladen','buch',['g_nussknacker','g_bescherung','g_mitternacht','g_prinz'],4],['arbeitszimmer','album',['l_rubinstein','l_wotkinsk','l_ballette','l_auftrag'],4]]){
+    const q=ort(rid,id).raetsel;assert.equal(q.falsch.length,3,id+': drei Stufen');assert.equal(q.karten.length,karten);
+    const z=nachBlatt1({blatt2_suche:true});z.raum=rid;WELT.gelesen(z,id==='buch'?'handlung1':'lebenslauf');
+    const vorher=JSON.stringify(z),zeilen=Array.from({length:5},()=>{const r=WELT.lege(z,RAEUME,id,falsch);assert.equal(r.art,'falsch');assert.equal(r.lines.length,1);return r.lines[0]});
+    assert.equal(JSON.stringify(z),vorher,id+': ein Fehler ändert den Spielstand nicht');
+    assert.deepEqual(zeilen,[q.falsch[0],q.falsch[1],q.falsch[2],q.falsch[2],q.falsch[2]],id+': Stufen, dann wiederholt sich die letzte');
+    for(const f of q.falsch)assert.ok(!/Zähler|helfe|Fehlversuch|\d/.test(f),id+': kein Zähler und kein „Ich helfe dir“: '+f);
+  }
 });
 
 /* ---- K24d: Ende von Akt 1 ---- */

@@ -15,7 +15,7 @@ RAEUME.ballettsaal={musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballett
   orte:[
    {id:'tuer',art:'ausgang',x:5,y:74,cap:'Zurück ins Foyer',darstellung:'platz',fuehrt:'Foyer',flaeche:[[0,68,12,100]],ziel:['foyer','ballettsaal']},
    {id:'korrepetitor',art:'hoeren',melodie:'trepak',fassung:'klavier',nennt:true,flagge:'hat_gehoert',x:139,y:87,cap:'Pianist',figur:'korrepetitor',
-    probe:{akt:3,wenn:['akt2_ende'],nicht:['auftrag3'],pause:['E|Der Pianist blättert in seinen Noten. Bei jeder Probe spielt er die Musik auf dem Klavier.']},
+    probe:{akt:3,wenn:['akt2_ende'],nicht:['auftrag3'],pause:['A|Einen Augenblick, ich blättere noch in meinen Noten. Zu jeder Probe spiele ich hier die Musik.']},
     lines:['E|Am Klavier spielt ein Pianist einen wilden, schnellen Tanz. Die Kinder springen dazu in die Luft.','I|Halt! Das war der Trepak, ein russischer Tanz. Noch einmal, und leichter!']},
    {id:'iwanow_auftakt',akt:3,art:'gespraech',x:120,y:78,cap:'Iwanow',figur:'iwanow',zeige:{wenn:['akt2_ende'],nicht:['auftrag3']},gefuehrt:true,
     start:[{knoten:'probe'}],
@@ -55,7 +55,7 @@ RAEUME.ballettsaal={musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballett
     raetsel:{zuordnen:'taenze',frage:['I|Jeder Tanz steht für ein Land. Ordne sie mir zu!'],
      paare:[{id:'t_trepak',text:'Der Trepak',passt:'russland'},{id:'t_chinesisch',text:'Der Chinesische Tanz',passt:'china'},{id:'t_arabisch',text:'Der Arabische Tanz',passt:'arabien'},{id:'t_spanisch',text:'Der Spanische Tanz',passt:'spanien'}],
      antworten:[{id:'russland',text:'Russland'},{id:'china',text:'China'},{id:'arabien',text:'Arabien'},{id:'spanien',text:'Spanien'}],
-     falsch:['I|Hm, denk an die Orte: Der Tee kam aus China, der Kaffee aus Arabien, und zur Schokolade gehört der Spanische Tanz.','I|Und der Trepak ist ein russischer Tanz.'],wissen:'taenze_zugeordnet'},
+     falsch:['I|Hm, denk an die Orte: Der Tee kam aus China.','I|Der Kaffee kam aus Arabien, und zur Schokolade gehört der Spanische Tanz.','I|Der Trepak ist ein russischer Tanz. Und der Tee kam aus China.'],wissen:'taenze_zugeordnet'},
     nach:['I|Alles am richtigen Platz! Und schau: Hinter der Tafel steckt ein Notenstück.'],
     hinweise:['P|An der Wand hängt Iwanows Tafel.','P|Zu jedem Tanz gehört ein Land. Hast du schon alle vier Tänze gehört?','P|Der Tee kam aus China, der Kaffee aus Arabien. Zur Schokolade gehört der Spanische Tanz, und der Trepak ist russisch.']},
    /* Kinder der Tanzgruppe: Warja (lebhaft, vorlaut, herzlich), Kolja (verträumt), Sonja (ernst, fleißig, tanzt die Clara) */
@@ -119,10 +119,10 @@ RAEUME.ballettsaal={musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballett
     hinweise:['P|Warja übt am Klavier.','P|Vergleiche den Anfang mit dem Schluss: Wo klingt es höher, wo tiefer?','P|Die Melodie beginnt hoch und sinkt am Schluss nach unten.']},
    {id:'bank',art:'ansehen',x:48,y:66,cap:'Bank mit Ballettschuhen',zeige:{nicht:['kolja_aus']}, // nach dem Unfall sitzt Kolja dort (kolja_bank)
     flaeche:[[35,60,62,76]],
-    reaktionen:[{id:'schuhe',wissen:'spitzenschuhe',lines:['E|Auf der Bank liegen Ballettschuhe. Bei einigen ist die Spitze ganz hart.','P|Damit tanzen die großen Ballerinas auf den Zehenspitzen!']}],
+    reaktionen:[{id:'schuhe',wissen:'spitzenschuhe',lines:['W|Fass mal die Spitze an, ganz hart! Das sind Spitzenschuhe.','P|Damit tanzen die großen Ballerinas auf den Zehenspitzen!']}],
     sonst:[['E|Ein Paar Schuhe ist mit Bändern zusammengeknotet.'],['P|Wie die wohl riechen? Lieber nicht schnuppern.']]},
    /* Im Ballettsaal steht nur ein Klavier (musik:'klavier'): Jede Probe hier spielt der Pianist am Klavier, nie das Orchester. */
    {id:'klavier',art:'ansehen',x:150,y:70,cap:'Klavier',flaeche:[[146,48,160,88]],
-    reaktionen:[{id:'still',lines:['E|Im Ballettsaal steht nur ein Klavier. Zu jeder Probe spielt der Pianist darauf die Musik.','P|Psst, das Klavier macht gerade Pause.']}],
+    reaktionen:[{id:'still',lines:['A|Hier gibt es kein Orchester, nur mich und mein Klavier. Zu jeder Probe spiele ich den Kindern die Musik.','P|Psst, das Klavier macht gerade Pause.']}],
     sonst:[['E|Auf dem Notenständer des Klaviers liegt ein Blatt mit Tanzschritten.'],['E|Eine Taste klemmt ein bisschen.']]},
-   nuss(150,40,{art:'wissen',id:'kolophonium'},['E|Auf dem Klavier sitzt ein winziger Nussknacker. Er flüstert: Tänzer reiben ihre Schuhsohlen mit Kolophonium ein, dann rutschen sie nicht.','P|Gut zu wissen! Und jetzt weiter.'])]};
+   nuss(150,40,{art:'wissen',id:'kolophonium'},['X|Huch, ich sitze ja mitten auf dem Klavier! Tänzer reiben ihre Schuhsohlen mit Kolophonium ein, dann rutschen sie nicht.','P|Rutschfeste Tänzer, das merken wir uns! Und jetzt weiter.'])]};

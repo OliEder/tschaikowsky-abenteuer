@@ -13,13 +13,13 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      'E|Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.',
      'P|Das war bestimmt der Mäusekönig!'],
     hinweise:['P|Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf?','P|Unter einem der Stände liegt etwas, das nicht dorthin gehört.','P|Der Drehorgelspieler sieht den ganzen Tag, was auf dem Markt passiert. Frag ihn doch mal!']},
-   {id:'drehorgel',art:'hoeren',melodie:'marsch',fassung:'drehorgel',nennt:true,flagge:'hat_gehoert',x:65,y:66,zeige:{nicht:['auftrag3']},cap:'Drehorgel',e:'🎶',lines:[ // nennt: hier erfährt das Kind den Namen (kennt:marsch)
-     'E|Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
-     'D|Das ist der Marsch aus dem neuen Ballett! Schreib dir die Noten ruhig auf.']},
+   {id:'drehorgel',art:'hoeren',melodie:'marsch',fassung:'drehorgel',nennt:true,flagge:'hat_gehoert',x:65,y:66,zeige:{nicht:['auftrag3']},cap:'Drehorgel',e:'🎶',lines:[ // nennt: hier erfährt das Kind den Namen (kennt:marsch); Grischa spricht selbst und lädt zum Gespräch ein (Entscheidung 20.12.2026, Nr. 4)
+     'D|Na, du? Das ist der Marsch aus dem neuen Ballett! Schreib dir die Noten ruhig auf.',
+     'D|Und komm danach gern auf ein Wort zu mir!']},
    /* Akt 3: eine neue Walze, der Trepak (Blatt 7 in Akt 4; hier nur zum Hören) */
    {id:'drehorgel_trepak',akt:3,art:'hoeren',melodie:'trepak',fassung:'drehorgel',nennt:true,flagge:'hat_gehoert',x:65,y:66,zeige:{wenn:['auftrag3']},cap:'Drehorgel',e:'🎶',lines:[
-     'E|Der Drehorgelspieler hat eine neue Walze eingelegt. Sie spielt einen wilden, schnellen Tanz.',
-     'D|Der Trepak, ein russischer Tanz! In vielen Aufführungen tanzen dazu die Zuckerstangen.']},
+     'D|Ich habe eine neue Walze eingelegt! Hör, wie wild und schnell die Melodie ist.',
+     'D|Der Trepak, ein russischer Tanz! Bei uns tanzt man ihn schnell und kräftig.']},
    {id:'spieler',art:'gespraech',x:45,y:76,cap:'Drehorgelspieler',flaeche:[[40,55,52,83]], // er ist ins Marktbild gemalt (links an der Orgel), keine eigene Figur im Raum; die Fläche liegt über ihm
 
     /* Der Drehorgelspieler heißt Grischa (Entscheidungen 18.12.2026). Er duzt das Kind, das Kind siezt ihn und nennt ihn beim Vornamen (nicht in jeder Antwort).
@@ -60,7 +60,7 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
        {text:'Später vielleicht.',weiter:'spaeter'}]},
      spaeter:{lines:['D|Das ist in Ordnung. Ich puste mir so lange in die Hände.'],optionen:[
        {text:'Bis bald!',ende:true}]},
-     drehen:{takt:{melodie:'marsch',fassung:'drehorgel'},lines:['E|Du nimmst die Kurbel in die Hand und drehst, ganz gleichmäßig: eins, zwei, drei, vier.','E|Eine schwungvolle Melodie klingt über den Markt.'],optionen:[ // der Taktknopf der Ansicht gehört zu diesem Knoten: erst kurbeln, danach das Lob
+     drehen:{takt:{melodie:'marsch',fassung:'drehorgel'},lines:['D|Nimm die Kurbel in die Hand und dreh ganz gleichmäßig. Ich zähle mit: eins, zwei, drei, vier!','D|Ha, so klingt der Markt gleich fröhlicher!'],optionen:[ // der Taktknopf der Ansicht gehört zu diesem Knoten: erst kurbeln, danach das Lob
        {text:'Geschafft!',weiter:'lob'}]},
      lob:{lines:['D|Genau im Takt! Jetzt sind meine Finger wieder warm.'],optionen:[
        {text:'Gern geschehen!',setzt:['instrument:floete'],gibt:'floete',weiter:'geschenk'}]},
@@ -174,7 +174,7 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
        {text:'Der Tanz der Zuckerfee.',weiter:'nachher_r'}]},
      nachher_r:{lines:['D|Eine gute Wahl! Die Melodie summe ich heute noch auf dem ganzen Heimweg.'],optionen:[
        {text:'Bis bald, Grischa!',ende:true}]}}},
-   nuss(31,59,{art:'wissen',id:'iolanta'},['E|Zwischen den Waren eines Standes steht ein winziger Nussknacker. Er flüstert: Vor dem Ballett spielt man die Oper „Iolanta“.','P|Ein Fund für dein Notizbuch! Und jetzt weiter mit den Notenblättern.']),
+   nuss(31,59,{art:'wissen',id:'iolanta'},['X|Na so was, zwischen all den Waren gefunden! Vor dem Ballett spielt man übrigens die Oper „Iolanta“.','P|Ein Fund für dein Notizbuch! Und jetzt weiter mit den Notenblättern.']),
    /* Fläche: die beiden Schilder und der Pfahl des Wegweisers, die Gasse zwischen den Buden in die Stadt hinein, das Pflaster am unteren Bildrand */
-   {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[70,13,92,30],[79,30,86,76],[6,91,66,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   {id:'wegweiser',art:'ausgang',x:81,y:25,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[70,13,92,30],[79,30,86,76],[6,91,66,100]],sperrgrund:'P|Ohne Stadtplan verlaufen wir uns in der großen Stadt.',
     hinweise:['P|Der Markt ist schön, aber hier finden wir nicht alles.','P|Der Wegweiser zeigt in zwei Richtungen. Und die Stadt ist größer als dieser Platz.','P|Denk an den Stadtplan von Tschaikowski! Am Wegweiser kannst du ihn aufschlagen.']}]};

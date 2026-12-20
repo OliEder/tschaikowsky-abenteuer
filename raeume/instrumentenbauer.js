@@ -34,7 +34,7 @@ RAEUME.instrumentenbauer={titel:'Werkstatt des Instrumentenbauers',bild:'img/sze
     raetsel:{reihenfolge:'saiten',instrument:'harfe',frage:['C|Meine Harfe ist verstimmt! Kannst du die Saiten von tief nach hoch legen? Tipp sie an, dann klingen sie.'],
      karten:[{id:'saite_g3',ton:'g3',klang:'audio/spiel/harfe/g3.mp3',laenge:14,text:'eine sehr lange Saite'},{id:'saite_c4',ton:'c4',klang:'audio/spiel/harfe/c4.mp3',laenge:11,text:'eine lange Saite'},
       {id:'saite_g4',ton:'g4',klang:'audio/spiel/harfe/g4.mp3',laenge:8,text:'eine kurze Saite'},{id:'saite_c5',ton:'c5',klang:'audio/spiel/harfe/c5.mp3',laenge:5.5,text:'eine sehr kurze Saite'}],
-     falsch:['C|Hör noch einmal hin: Die längste Saite klingt am tiefsten, die kürzeste am höchsten.']},
+     falsch:['C|Hör noch einmal hin: Lange Saiten klingen tiefer als kurze.','C|Die längste Saite klingt am tiefsten. Sie kommt als Erste.','C|Die längste Saite kommt als Erste, die kürzeste als Letzte. Dazwischen hörst du die Reihenfolge selbst.']},
     nach:['C|Von tief nach hoch, wunderbar! Jetzt klingt sie wieder sauber.'],
     hinweise:['P|Die große Harfe hat viele Saiten.','P|Tipp die Saiten an. Welche klingt tief, welche hoch?','P|Die längste Saite klingt am tiefsten. Leg sie von der längsten bis zur kürzesten.']},
    {id:'werkbank',art:'ansehen',x:40,y:64,cap:'Werkbank',flaeche:[[20,56,60,82]],
@@ -58,7 +58,7 @@ RAEUME.instrumentenbauer={titel:'Werkstatt des Instrumentenbauers',bild:'img/sze
      paare:[{id:'f_eins',text:'Der erste Klang',vorspiel:{instrument:'harfe',melodie:'walzer'},passt:'harfe'},{id:'f_zwei',text:'Der zweite Klang',vorspiel:{instrument:'glockenspiel',melodie:'marsch'},passt:'glockenspiel'},
       {id:'f_drei',text:'Der dritte Klang',vorspiel:{instrument:'celesta',melodie:'zuckerfee'},passt:'celesta'}],
      antworten:[{id:'harfe',text:'Die Harfe: weich, mit langem Nachklang'},{id:'glockenspiel',text:'Das Glockenspiel: hell, wie kleine Glöckchen'},{id:'celesta',text:'Die Celesta: zart, wie aus Glas'}],
-     falsch:['C|Die Harfe klingt weich und schwingt lange nach, das Glockenspiel hell und klingend, die Celesta zart wie Glas.']},
+     falsch:['C|Hör genau hin: Eines der drei klingt weich und lang, eines hell und klingend, eines zart, wie aus Glas.','C|Die Harfe klingt weich und schwingt lange nach.','C|Die Harfe klingt weich und schwingt lange nach, das Glockenspiel hell und klingend.']},
     nach:['C|Alle drei erkannt! Und schau: Unter einer wackelnden Taste im offenen Modell steckt ein Stück Notenpapier. Damit hat jemand sie unterlegt.'],
     hinweise:['P|Hinter dem Vorhang klingt es nach Musik.','P|Jedes Instrument hat seine eigene Klangfarbe. Hör genau hin.','P|Die Harfe klingt weich und lang, das Glockenspiel hell, die Celesta zart wie Glas.']},
-   nuss(150,22,{art:'wissen',id:'geigenholz'},['E|Auf dem Wandbrett neben der Trommel sitzt ein winziger Nussknacker. Er flüstert: Geigen baut man oft aus Fichte und Ahorn.','P|Holz, das singt! Jetzt weiter.'])]};
+   nuss(150,22,{art:'wissen',id:'geigenholz'},['X|Neben der Trommel wird mir nie langweilig! Geigen baut man oft aus Fichte und Ahorn.','P|Holz, das singt! Jetzt weiter.'])]};

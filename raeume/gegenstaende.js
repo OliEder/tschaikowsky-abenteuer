@@ -42,12 +42,12 @@ const KOMBI=[
    Stücke und das ganze Blatt zeigen dazu ihre Noten (WELT.gegenstand); summen: ab wann das ganze Blatt einen Knopf zum Summen zeigt. */
 const GEGENSTAENDE={
  /* B1: kleine Instrumente sind Gegenstände gleichen Namens (instrument); in die Hand nehmen und spielen (WELT.spieleMit) */
- triangel:{name:'Triangel',e:'🔺',instrument:'triangel',ansehen:['E|Eine kleine Triangel aus Stahl. Tipp sie an, und sie klingt hell: Ting!']},
- tamburin:{name:'Tamburin',e:'🪘',instrument:'tamburin',ansehen:['E|Ein Tamburin mit Schellen am Rand. Es rasselt bei jeder Bewegung.']},
- kleinetrommel:{name:'Kleine Trommel',e:'🥁',instrument:'kleinetrommel',ansehen:['E|Eine kleine Trommel mit zwei Stöcken. Sie klingt kurz und trocken.']},
- glockenspiel:{name:'Glockenspiel',e:'🎼',instrument:'glockenspiel',ansehen:['E|Das Glockenspiel der Händlerin. Die kurzen Stäbe klingen hoch, die langen tief.']},
+ triangel:{name:'Triangel',e:'🔺',instrument:'triangel',ansehen:['P|Ein Dreieck aus Stahl, das ist eine Triangel! Tipp sie an, dann klingt sie hell: Ting!']},
+ tamburin:{name:'Tamburin',e:'🪘',instrument:'tamburin',ansehen:['P|Ein Tamburin! Die Schellen am Rand rasseln bei jeder Bewegung.']},
+ kleinetrommel:{name:'Kleine Trommel',e:'🥁',instrument:'kleinetrommel',ansehen:['P|Die kleine Trommel schlägt man mit zwei Stöcken. Sie klingt kurz und trocken.']},
+ glockenspiel:{name:'Glockenspiel',e:'🎼',instrument:'glockenspiel',ansehen:['P|Das Glockenspiel der Händlerin! Die kurzen Stäbe klingen hoch, die langen tief.']},
  becken:{name:'Becken',e:'🥏',instrument:'becken',ansehen:['E|Zwei kleine Becken aus Messing. Schlägst du sie zusammen, zischt und klingt es hell.']},
- floete:{name:'Querflöte',e:'🎶',instrument:'floete',ansehen:['E|Eine alte Querflöte aus Holz. Sie klingt hell wie ein Vogel.']},
+ floete:{name:'Querflöte',e:'🎶',instrument:'floete',ansehen:['P|Grischas alte Querflöte aus Holz! Sie klingt hell wie ein Vogel.']},
  blatt_a:{name:'Halbes Notenblatt vom Markt',e:'📄',bild:'img/gegenstaende/notenblatt-halb.webp',ansehen:['E|Ein halbes Notenblatt vom Markt. Ein paar Noten, dann ein dicker Doppelstrich.']},
  blatt_b:{name:'Halbes Notenblatt aus dem Büro',e:'📃',bild:'img/gegenstaende/notenblatt-halb.webp',ansehen:['E|Ein halbes Notenblatt aus dem Büro. Vorn steht ein geschwungener Notenschlüssel, daneben eine Drei über einer Vier.']},
  blatt2_a:{name:'Notenstück aus dem Buch',e:'📄',bild:'img/gegenstaende/notenstueck-a.webp',ansehen:['E|Das Lesezeichen aus dem Buch: Vorn steht ein geschwungener Notenschlüssel, daneben eine Vier über einer Vier.']},

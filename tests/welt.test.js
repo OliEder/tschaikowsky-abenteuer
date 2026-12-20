@@ -1246,13 +1246,14 @@ test('karteHier: der Ausgang zur Stadt des Raums (auch gesperrt), drinnen null, 
   const vorher=JSON.stringify(y);WELT.karteHier(R,y);assert.equal(JSON.stringify(y),vorher,'ändert z nicht');
 });
 test('karteDrinnen: nie zweimal derselbe Satz hintereinander, Pip erst ab pip_da, eigener Zähler, kein Fortschritt, keine Hilfe',()=>{
-  const V=['E|Eins.','P|Zwei.','E|Drei.'],z=WELT.neu(welt(),START);
+  const V=['E|Eins.','P|Zwei.','E|Drei.','P|Vier.'],z=WELT.neu(welt(),START);
   const ohnePip=Array.from({length:30},(_,i)=>WELT.karteDrinnen(z,V,()=>(i*0.37)%1));
   for(const r of ohnePip){assert.equal(r.art,'drinnen');assert.equal(r.lines.length,1);assert.ok(/^E\|/.test(r.lines[0]),'Pip vor pip_da')}
   ohnePip.forEach((r,i)=>{if(i)assert.notEqual(r.lines[0],ohnePip[i-1].lines[0])});
   z.flaggen.pip_da=true;const mit=Array.from({length:60},(_,i)=>WELT.karteDrinnen(z,V,()=>(i*0.61)%1).lines[0]);
-  assert.deepEqual([...new Set(mit)].sort(),[...V].sort(),'alle Sätze kommen vor');
+  assert.deepEqual([...new Set(mit)].sort(),['P|Vier.','P|Zwei.'],'ab pip_da kommen nur Pips Sätze vor, solange es welche gibt');
   mit.forEach((t,i)=>{if(i)assert.notEqual(t,mit[i-1])});
+  const nurE=WELT.karteDrinnen(z,['E|Nur ich.'],()=>0);assert.deepEqual(nurE.lines,['E|Nur ich.'],'gibt es keinen Satz von Pip, spricht die Erzählerin auch nach pip_da');
   assert.ok(Number.isInteger(z.zaehler.zuletzt.drinnen));assert.equal(z.zaehler.zuletzt.leer,undefined,'nicht der Zähler der Leerklicks');
   assert.equal(WELT.fortschritt(z),0);assert.equal(z.bekannt,undefined);assert.deepEqual(z.stufe,{});
 });
@@ -1468,7 +1469,7 @@ test('nachFund: eine Zeile am Fund, wenn die anderen genannten Gegenstände scho
 });
 
 /* ---- K23: Hand, nimmt, Antworten aus Vorräten ---- */
-const HS={passt:['E|Das passt hier nicht.','P|Damit kommen wir hier nicht weiter.'],tasche:['E|Vielleicht hilft etwas aus deiner Tasche.','P|Schau mal in deine Tasche!']};
+const HS={passt:['E|Das passt hier nicht.','P|Damit kommen wir hier nicht weiter.','P|Das gehört woandershin.'],tasche:['E|Vielleicht hilft etwas aus deiner Tasche.','P|Schau mal in deine Tasche!','P|Vielleicht hilft uns etwas aus deiner Tasche.']}; // ab pip_da sprechen nur Pips Sätze (Entscheidung 20.12.2026: Figuren statt Erzählerin), der Satz der Erzählerin ist der Rückfall davor
 const handSpiel=()=>{const R=welt();R.a.orte[1].nimmt=true;const z=WELT.neu(R,START);return{R,z}};
 test('neu: die Hand ist leer; nimm und zurueck legen einen Gegenstand aus der Tasche in die Hand und zurück',()=>{
   const{z}=handSpiel();assert.equal(z.hand,null);

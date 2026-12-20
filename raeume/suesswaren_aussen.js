@@ -8,8 +8,8 @@ RAEUME.suesswaren_aussen={titel:'Vor dem Süßwarengeschäft',bild:'img/szenen/a
     reaktionen:[{id:'torte',lines:['E|Im Schaufenster stehen Lebkuchen, Zuckerstangen und eine Torte aus Marzipanfrüchten.','P|Mir läuft das Wasser im Mund zusammen!']}],
     sonst:[['E|Ein Lebkuchenmann lächelt dich durch die Scheibe an.'],['P|Wenn ich groß bin, wohne ich in einem Schaufenster.']]},
    {id:'tuer',art:'ausgang',x:96,y:48,cap:'Tür zum Süßwarenladen',darstellung:'tuer',ziel:['suesswaren','tuer'],braucht:['auftrag2'],fuehrt:'Süßwarenladen',flaeche:[[90,32,102,82]],
-    sperrgrund:'E|Hier geht es in den Süßwarenladen. An der Tür hängt ein Schild: Heute erst ab der Probe im Theater geöffnet.',
+    sperrgrund:'P|Das ist der Süßwarenladen. Auf dem Schild steht: Heute erst ab der Probe im Theater geöffnet.',
     hinweise:['P|Der Laden hat heute noch zu.','P|Auf dem Schild steht, wann er aufmacht.','P|Erst wenn im Theater geprobt wird, geht der Laden auf. Bring zuerst Tschaikowski seine Blätter!']},
-   nuss(114,28,{art:'wissen',id:'marzipan'},['E|Oben auf dem Ladenschild sitzt ein winziger Nussknacker. Er flüstert: Marzipan macht man aus Mandeln und Zucker.','P|Lecker! Und jetzt weiter.']),
-   {id:'strasse',art:'ausgang',x:152,y:76,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[122,66,160,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   nuss(114,28,{art:'wissen',id:'marzipan'},['X|Hier oben auf dem Schild duftet es herrlich! Marzipan macht man aus Mandeln und Zucker.','P|Lecker! Und jetzt weiter.']),
+   {id:'strasse',art:'ausgang',x:152,y:76,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[122,66,160,100]],sperrgrund:'P|Ohne Stadtplan verlaufen wir uns in der großen Stadt.',
     hinweise:['P|Die Stadt ist groß.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp rechts auf die Straße, dann öffnet sich der Stadtplan.']}]};

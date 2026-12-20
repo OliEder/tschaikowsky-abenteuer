@@ -14,8 +14,8 @@ const ORCHESTER_FASSUNGEN=['orchester','streicher','floeten']; // nur in Räumen
 /* Wo eine einzelne Figur spielt (Hören-Ort mit figur: Musiker, Matrose, Pianist), klingt nur ihr Instrument (Hörurteil des Auftraggebers 17.12.2026): eine Solofassung, nie Orchester, Streicher, Flötengruppe oder die Mischung floete-pizzicato */
 const SOLO_FASSUNGEN=['floete','klarinette','hafen','klavier','spieluhr','drehorgel','summen','celesta'];
 const SPIELE=['mice','catch','conduct','melody','sort','klang','orchestra','memory','duel']; // spiegelt GAMES in app.js; art fehlt mit Absicht: in app.js ein eigener Schritt, ansicht.js startet nur GAMES
-const ZEILE=/^[ETPKBDGHZWNSIRLMFCOJUY]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja;
-// Akt 3: I Iwanow, R Kaffeehauswirt, L Teedame, M Matrose, F Hafenarbeiter, C Instrumentenbauer, O Kaffeehausmusiker, J Schiffsjunge, U Wirtssohn, Y Tochter der Teedame; dann "|" und Text
+const ZEILE=/^[ETPKBDGHZWNSIRLMFCOJUYXA]\|\S/; // Sprecher E Erzählerin, T Tschaikowski, P Pip, K Mäusekönig, B Buchhändler, D Drehorgelspieler, G Dirigent, H Händlerin, Z Bühnenbauer, W Warja, N Kolja, S Sonja;
+// Akt 3: I Iwanow, R Kaffeehauswirt, L Teedame, M Matrose, F Hafenarbeiter, C Instrumentenbauer, O Kaffeehausmusiker, J Schiffsjunge, U Wirtssohn, Y Tochter der Teedame; X der kleine Nussknacker (spricht selbst, wenn das Kind ihn findet), A Pianist; dann "|" und Text
 const tempoOk=t=>t===undefined||(Number.isInteger(t)&&t>=60&&t<=400); // tempo eines vorspiel: Millisekunden je Einheit der Katalognoten (Vorgabe WELT.VORSPIEL_TEMPO)
 const FIGURNAME=/^[a-z0-9]+(-[a-z0-9]+)*$/; // Name einer Figur (Bild img/fig/<name>.webp)
 const BREITE=160,HOEHE=100; // Bereich der Koordinaten in einem Raum, zugleich der sichtbare Ausschnitt des Bilds (slice): ein Ankerpunkt in 0 bis 160 ist sichtbar

@@ -14,6 +14,6 @@ RAEUME.kaffeehaus_aussen={titel:'Vor dem Kaffeehaus',bild:'img/szenen/aussen-kaf
    {id:'schild',art:'ansehen',x:106,y:24,cap:'Hängeschild',flaeche:[[100,18,114,32]],
     reaktionen:[{id:'kanne',lines:['E|Auf dem Schild sind eine Kaffeetasse und eine Teekanne gemalt. Das Kaffeehaus heißt „Zur Silbernen Kanne“.','P|Kaffee und Tee unter einem Dach!']}],
     sonst:[['E|Das Schild schaukelt leise im Wind.'],['E|Schnee liegt auf dem Schild.']]},
-   nuss(130,30,{art:'wissen',id:'cafe_dominique'},['E|Auf dem Fenstersims sitzt ein winziger Nussknacker. Er flüstert: Im echten Café Dominique am Newski-Prospekt spielten berühmte Schachspieler.','P|Schach? Ich spiele lieber Verstecken. Jetzt weiter!']),
-   {id:'strasse',art:'ausgang',x:8,y:92,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[0,86,24,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   nuss(130,30,{art:'wissen',id:'cafe_dominique'},['X|Vom Fenstersims schaue ich gern beim Schach zu! Im echten Café Dominique am Newski-Prospekt spielten berühmte Schachspieler.','P|Schach? Ich spiele lieber Verstecken. Jetzt weiter!']),
+   {id:'strasse',art:'ausgang',x:8,y:92,cap:'Zurück in die Stadt',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[0,86,24,100]],sperrgrund:'P|Ohne Stadtplan verlaufen wir uns in der großen Stadt.',
     hinweise:['P|Die Stadt ist groß.','P|Mit dem Stadtplan kommen wir überall hin.','P|Tipp links unten auf die Straße, dann öffnet sich der Stadtplan.']}]};

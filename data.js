@@ -3,7 +3,7 @@
    Bei Auswahlfragen ist die erste Antwort die richtige. */
 "use strict";
 
-const WHO = {E:['📖','Erzählerin'], T:['<img src="img/portraet.jpg" alt="">','Tschaikowski'], P:['🐭','Pip, die Maus'], K:['👑','Mäusekönig'], B:['📚','Buchhändler'], D:['🎶','Drehorgelspieler'], G:['🎼','Dirigent'], H:['🍬','Süßwarenhändlerin'], Z:['🔨','Bühnenbauer'], W:['🩰','Warja'], N:['🩰','Kolja'], S:['🩰','Sonja'], I:['🩰','Iwanow'], R:['☕','Kaffeehauswirt'], L:['🍵','Teedame'], M:['⚓','Matrose'], F:['📦','Hafenarbeiter'], C:['🎻','Instrumentenbauer'], O:['🎵','Musiker'], J:['⛵','Schiffsjunge'], U:['🥐','Sohn des Wirts'], Y:['🎀','Tochter der Teedame']};
+const WHO = {E:['📖','Erzählerin'], T:['<img src="img/portraet.jpg" alt="">','Tschaikowski'], P:['🐭','Pip, die Maus'], K:['👑','Mäusekönig'], B:['📚','Buchhändler'], D:['🎶','Drehorgelspieler'], G:['🎼','Dirigent'], H:['🍬','Süßwarenhändlerin'], Z:['🔨','Bühnenbauer'], W:['🩰','Warja'], N:['🩰','Kolja'], S:['🩰','Sonja'], I:['🩰','Iwanow'], R:['☕','Kaffeehauswirt'], L:['🍵','Teedame'], M:['⚓','Matrose'], F:['📦','Hafenarbeiter'], C:['🎻','Instrumentenbauer'], O:['🎵','Musiker'], J:['⛵','Schiffsjunge'], U:['🥐','Sohn des Wirts'], Y:['🎀','Tochter der Teedame'], X:['🌰','Kleiner Nussknacker'], A:['🎹','Pianist']};
 
 const INSTR = [
  // id, Name, Familie, Bild, Steckbrief

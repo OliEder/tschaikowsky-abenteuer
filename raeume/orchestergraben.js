@@ -11,18 +11,18 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
    {id:'treppe',art:'ausgang',x:4,y:52,cap:'Hinauf in den Zuschauerraum',darstellung:'tuer',fuehrt:'Zuschauerraum',flaeche:[[0,32,8,72]],ziel:['zuschauerraum','graben']},
    /* Die Musiker sitzen auf den Stühlen links und in der Mitte; geprobt wird nur, wenn die Geschichte es vorsieht (probe), dazwischen stimmen sie. */
    {id:'orchester',art:'hoeren',melodie:'ouverture',fassung:'streicher',nennt:true,flagge:'hat_gehoert',x:40,y:58,cap:'Orchester',e:'🎻',flaeche:[[24,42,62,70]],zeige:{nicht:['buehnenbild_steht']},
-    probe:{nicht:['auftrag2'],pause:['E|Die Musiker stimmen gerade ihre Instrumente. Gleich wird weitergeprobt.']},
-    lines:['E|Im Orchestergraben proben die Streicher. Die Geigen spielen eine schnelle, leichte Musik. Sie klingt hell, fast wie Schneeflocken im Wind.','G|Halt, halt! Noch einmal die Ouvertüre, und leichter, bitte!']},
+    probe:{nicht:['auftrag2'],pause:['P|Psst, die Musiker stimmen noch ihre Instrumente. Gleich wird weitergeprobt!']},
+    lines:['P|Psst! Das ist die Ouvertüre, und die Geigen spielen schnell und leicht, hell wie Schneeflocken im Wind.']},
    /* Nach der Katastrophe: Die Kulissen stehen, die drei Flöten proben (Ortsfassung floeten), der Dirigent nennt den Tanz der Rohrflöten. */
    {id:'floeten',art:'hoeren',melodie:'rohrfloeten',fassung:'floeten',nennt:true,flagge:'hat_gehoert',x:40,y:58,cap:'Flöten',e:'🎶',flaeche:[[24,42,62,70]],zeige:{wenn:['buehnenbild_steht'],nicht:['akt3_ende']},
-    probe:{nicht:['blatt4_benannt'],pause:['E|Die Flötenspieler machen gerade Pause und putzen ihre Flöten.']},
-    lines:['E|Drei Flöten spielen eine helle, hüpfende Melodie, wie kleine Vögel.','G|Schön! Geh hinauf in den Zuschauerraum: Gleich geht der Vorhang auf, und wir proben den Tanz der Rohrflöten mit Bühnenbild.']},
+    probe:{nicht:['blatt4_benannt'],pause:['P|Die Flötenspieler machen gerade Pause und putzen ihre Flöten.']},
+    lines:['G|Drei Flöten spielen jetzt für uns, hell und hüpfend wie kleine Vögel. Flöten sind Holzbläser, genau wie das tiefe Fagott.','G|Schön! Geh hinauf in den Zuschauerraum: Gleich geht der Vorhang auf, und wir proben den Tanz der Rohrflöten mit Bühnenbild.']},
    {id:'dirigent_auftakt',art:'gespraech',x:100,y:92,cap:'Dirigent',figur:'dirigent',zeige:{wenn:['kennt:ouverture'],nicht:['auftrag2']},gefuehrt:true,
     start:[{knoten:'abbruch'}],
     knoten:{
-     abbruch:{lines:['G|Danke, kurze Pause! Die Ouvertüre klappt schon gut.','G|Ach, du bist das Kind aus der Kindergruppe, das Tschaikowskis Notenblätter sucht?'],optionen:[
+     abbruch:{lines:['G|Halt, halt, kurze Pause! Die Ouvertüre klappt schon gut, nur noch etwas leichter.','G|Ach, du bist das Kind aus der Kindergruppe, das Tschaikowskis Notenblätter sucht?'],optionen:[
        {text:'Ja! Zwei habe ich schon gefunden.',weiter:'auftrag'}]},
-     auftrag:{lines:['G|Wunderbar! Ohne die übrigen Blätter kann ich die nächsten Stücke nämlich nicht proben.','G|Bring Tschaikowski noch zwei, bevor wir mit dem Bühnenbild proben. Ballettmeister Iwanow wartet schon darauf.'],optionen:[
+     auftrag:{lines:['G|Wunderbar! Ohne die übrigen Blätter kann ich die nächsten Stücke nämlich nicht proben.','G|Bring Tschaikowski noch zwei, bevor wir mit dem Bühnenbild proben. Ballettmeister Iwanow wartet schon auf die Noten.'],optionen:[
        {text:'Das mache ich!',weiter:'woerter'}]},
      woerter:{lines:['G|Eins noch: Wer Musik macht, muss sagen können, wie sie klingt. Ist sie schnell oder langsam? Laut oder leise? Hoch oder tief?','G|Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.'],wissen:'beschreiben',
        verweis:['G|Schnell oder langsam, laut oder leise, hoch oder tief: So beschreibt man Musik.'],optionen:[
@@ -35,7 +35,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
        {text:'Und warum hell?',weiter:'hell'}]},
      richtig:{lines:['G|Genau! Schnell und eher leise. Dazu klang sie hoch und hell.'],optionen:[
        {text:'Und warum hell?',weiter:'hell'}]},
-     hell:{lines:['G|In der Ouvertüre haben die tiefsten Streicher Pause, die Celli und die Kontrabässe.','G|Darum klingt sie so leicht. Und jetzt: Viel Glück bei der Suche!'],wissen:'ouverture',
+     hell:{lines:['G|Streicher sind die Instrumente mit Saiten, die man streicht oder zupft. In der Ouvertüre haben die tiefsten von ihnen Pause: die Celli und die Kontrabässe.','G|Darum klingt sie so leicht. Und jetzt: Viel Glück bei der Suche!'],wissen:'ouverture',
        verweis:['G|Hell klingt sie, weil die Celli und die Kontrabässe Pause haben. Viel Glück bei der Suche!'],optionen:[
        {text:'Ich helfe Ihnen!',setzt:['auftrag2'],ende:true}]}}},
    {id:'dirigent',art:'gespraech',x:100,y:92,cap:'Dirigent',figur:'dirigent',zeige:{wenn:['auftrag2']},
@@ -60,7 +60,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
      woerter:{lines:['G|Schnell oder langsam, laut oder leise, hoch oder tief.','G|Mit diesen drei Wortpaaren kannst du jede Musik beschreiben.'],wissen:'beschreiben',
        verweis:['G|Wie klingt die Musik? Schnell oder langsam, laut oder leise, hoch oder tief.'],optionen:[
        {text:'Danke!',ende:true}]},
-     iwanow:{lines:['G|Lew Iwanow ist unser Ballettmeister. Er denkt sich die Tänze aus und übt sie mit euch Kindern.','G|Heute probt er mit den Tänzern aus dem Reich der Süßigkeiten.'],optionen:[
+     iwanow:{lines:['G|Lew Iwanow ist unser Ballettmeister. Er denkt sich die Tänze aus und übt sie mit euch Kindern.','G|Bald probt er die Tänze aus dem Reich der Süßigkeiten.'],optionen:[
        {text:'Danke!',ende:true}]}}},
    /* Stück A von Blatt 3: das Dirigentenpult (schnell und langsam, laut und leise), zwei Durchgänge, kein Scheitern; das Orchester probt dabei */
    {id:'pult',art:'raetsel',x:80,y:56,cap:'Dirigentenpult',flaeche:[[70,50,92,80]],braucht:['auftrag2'],gibt:'blatt3_a',
@@ -85,7 +85,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
     raetsel:{zuordnen:'familien',frage:['G|Vor der Probe ist ein Stapel Instrumentenkoffer umgefallen, und die Schilder sind abgegangen. Sortiere die Instrumente in ihre Familien!','G|Frag dich bei jedem: Wie macht es seinen Ton?'],
      paare:[{id:'i_geige',text:'Die Geige',passt:'streicher'},{id:'i_klarinette',text:'Die Klarinette',passt:'holz'},{id:'i_trompete',text:'Die Trompete',passt:'blech'},{id:'i_pauke',text:'Die Pauke',passt:'schlag'}],
      antworten:[{id:'streicher',text:'Streicher: mit dem Bogen gestrichen oder gezupft'},{id:'holz',text:'Holzbläser: geblasen, früher alle aus Holz'},{id:'blech',text:'Blechbläser: aus Metall, geblasen'},{id:'schlag',text:'Schlagwerk: geschlagen'}],
-     falsch:['G|Hm, überleg: Die Geige streicht man mit dem Bogen, in die Klarinette bläst man.','G|Die Trompete ist aus Blech, und die Pauke schlägt man.']},
+     falsch:['G|Hm, überleg: Wie macht jedes Instrument seinen Ton? Man streicht, bläst oder schlägt es.','G|Die Geige streicht man mit dem Bogen, in die Klarinette bläst man.','G|Die Trompete ist aus Blech, und die Pauke schlägt man.']},
     nach:['G|Jeder Koffer steht bei seiner Familie. Jetzt weißt du, wer zu wem gehört!'],
     hinweise:['P|Die Koffer sind durcheinander gefallen.','P|Frag dich, wie jedes Instrument seinen Ton macht: streichen, blasen oder schlagen.','P|Die Geige gehört zu denen mit dem Bogen, die Klarinette zum Holz, die Trompete zum Blech und die Pauke zum Schlagwerk.']},
    {id:'sitzplan',akt:4,art:'raetsel',x:66,y:86,cap:'Sitzplan',flaeche:[[56,81,78,92]],zeige:{wenn:['auftrag4']},braucht:['familien_sortiert','gelernt:sitzordnung'],flagge:'sitzplan_gelegt',
@@ -93,7 +93,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
     raetsel:{zuordnen:'sitzplan',frage:['G|Das ist mein Sitzplan, aber die Schilder sind durcheinander. Setz jede Familie an ihren Platz!','G|Denk daran: Die Leisen sitzen vorn, die Lauten hinten.'],
      paare:[{id:'s_streicher',text:'Die Streicher',passt:'vorn'},{id:'s_holz',text:'Die Holzbläser',passt:'zweite'},{id:'s_blech',text:'Die Blechbläser',passt:'dritte'},{id:'s_schlag',text:'Das Schlagwerk',passt:'hinten'}],
      antworten:[{id:'vorn',text:'Ganz vorn, beim Dirigenten'},{id:'zweite',text:'Dahinter, in der zweiten Reihe'},{id:'dritte',text:'Dahinter, in der dritten Reihe'},{id:'hinten',text:'Ganz hinten'}],
-     falsch:['G|Hm, die Streicher sind leise und sitzen deshalb vorn bei mir. Dahinter kommen die Holzbläser, dann die Blechbläser, und ganz hinten das laute Schlagwerk.']},
+     falsch:['G|Nicht ganz. Überleg, wie laut die Familien sind: Wer ist leise, wer ist laut?','G|Die Streicher sind leise und sitzen deshalb vorn bei mir. Ganz hinten sitzt das laute Schlagwerk.','G|Dahinter kommen die Holzbläser, und erst danach die lauteren Blechbläser.']},
     nach:['G|Alles am richtigen Platz! Jetzt darfst du hören, wer was spielt.'],
     hinweise:['P|Der Sitzplan hat vier Reihen.','P|Die leisen Instrumente sitzen vorn, die lauten hinten.','P|Vorn die Streicher, dahinter die Holzbläser, dahinter die Blechbläser, ganz hinten das Schlagwerk.']},
    {id:'solisten',akt:4,art:'raetsel',x:130,y:70,cap:'Wer spielt da?',flaeche:[[120,62,142,80]],zeige:{wenn:['auftrag4']},braucht:['sitzplan_gelegt'],gibt:'blatt7_a',flagge:'klaenge_erkannt',
@@ -103,20 +103,20 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
      paare:[{id:'w_eins',text:'Der erste Klang',vorspiel:{instrument:'floete',melodie:'rohrfloeten'},passt:'floete'},{id:'w_zwei',text:'Der zweite Klang',vorspiel:{instrument:'kontrabass',melodie:'trepak'},passt:'kontrabass'},
       {id:'w_drei',text:'Der dritte Klang',vorspiel:{instrument:'harfe',melodie:'walzer'},passt:'harfe'},{id:'w_vier',text:'Der vierte Klang',vorspiel:{instrument:'glockenspiel',melodie:'marsch'},passt:'glockenspiel'}],
      antworten:[{id:'floete',text:'Die Flöte: hell und luftig'},{id:'kontrabass',text:'Der Kontrabass: tief und brummig'},{id:'harfe',text:'Die Harfe: weich, mit langem Nachklang'},{id:'glockenspiel',text:'Das Glockenspiel: hell und klingend'}],
-     falsch:['G|Die Flöte klingt hell und luftig, der Kontrabass tief und brummig.','G|Die Harfe klingt weich, das Glockenspiel wie kleine Glocken.']},
+     falsch:['G|Hör noch einmal hin: Zwei Klänge sind hell, einer ist tief und einer weich.','G|Die Flöte klingt hell und luftig, der Kontrabass tief und brummig.','G|Die Harfe klingt weich, das Glockenspiel wie kleine Glocken.']},
     nach:['G|Alle vier erkannt! Der Paukenspieler hat zugehört. Unter dem Kästchen für seine Schlägel lag ein Notenstück.'],
     hinweise:['P|Der Dirigent will wissen, wer da spielt.','P|Tipp jeden Klang an. Ist er tief oder hoch, weich oder hell?','P|Der Kontrabass klingt tief, die Flöte hell und luftig, die Harfe weich und das Glockenspiel wie kleine Glocken.']},
    {id:'buehnenkante',art:'ansehen',x:80,y:13,cap:'Rand der Bühne',flaeche:[[30,8,130,20]],
-    reaktionen:[{id:'graben',wissen:'orchestergraben',lines:['E|Über dir ist der Rand der Bühne mit seinen Lampen. Das Orchester sitzt tiefer, im Orchestergraben.','P|So sehen die Gäste die Tänzer und hören trotzdem jeden Ton.']}],
+    reaktionen:[{id:'graben',wissen:'orchestergraben',lines:['G|Siehst du dort oben den Rand der Bühne? Wir Musiker sitzen tiefer, hier im Orchestergraben.','P|So sehen die Gäste die Tänzer und hören trotzdem jeden Ton.']}],
     sonst:[['E|Die Lampen am Bühnenrand leuchten warm.'],['P|Da oben tanzen sie. Hier unten spielt die Musik.']]},
    {id:'pauken',art:'ansehen',x:130,y:40,cap:'Pauken',flaeche:[[114,32,150,48]],
-    reaktionen:[{id:'bumm',lines:['E|Hinten stehen große Kesselpauken. Man kann sie stimmen wie eine Geige, und wenn man fest schlägt, klingen sie wie Donner.','P|Bumm! Ich habe nur ganz leise geklopft.']}],
+    reaktionen:[{id:'bumm',lines:['G|Hinten stehen unsere Kesselpauken. Man kann sie stimmen wie eine Geige, und schlägt man fest, klingen sie wie Donner.','P|Bumm! Ich habe nur ganz leise geklopft.']}],
     sonst:[['E|Die Felle der Pauken glänzen.'],['E|Neben den Pauken lehnen Kontrabässe.']]},
    /* B1: Der Kontrabass des Bühnenbauers steht nach dem Geschenk hier bei den anderen Bässen und ist spielbar (WELT.spielen) */
    {id:'kontrabass',art:'ansehen',x:155,y:66,cap:'Kontrabass',flaeche:[[151,49,160,74]],zeige:{wenn:['instrument:kontrabass']},spielbar:'kontrabass',
     reaktionen:[{id:'da',lines:['E|Rechts bei den anderen Bässen lehnt jetzt der Kontrabass des Bühnenbauers.','P|Tipp ihn an, dann kannst du auf ihm spielen.']}],
-    sonst:[['E|Der Kontrabass ist größer als du.'],['E|Seine dicken Saiten brummen leise.']],
+    sonst:[['G|Der Kontrabass ist das größte Streichinstrument im Orchester, sogar größer als du.'],['E|Seine dicken Saiten brummen leise.']],
     spielsaetze:{walzer:['P|Ein Walzer, ganz tief gebrummt!'],marsch:['P|Ein Marsch für Riesen!'],zuckerfee:['P|Die Zuckerfee, aber ganz tief. Lustig!'],
      ouverture:['P|Die Ouvertüre klingt jetzt wie ein Bär.'],rohrfloeten:['P|Rohrflöten auf dem Kontrabass? Das brummt!'],
      trepak:['P|Der Trepak auf dem Kontrabass? Da stolpert der Bär!'],chinesisch:['P|Der Chinesische Tanz, ganz tief. Wie ein hüpfender Bär!'],arabisch:['P|Der Arabische Tanz klingt auf dem Kontrabass wie ein Brummen im Schlaf.']}},
-   nuss(150,30,{art:'instrument',id:'kleinetrommel'},['E|Neben den Pauken steht ein winziger Nussknacker mit einer kleinen Trommel. Er schenkt sie dir.','P|Sie steckt in deiner Tasche. Und weiter mit den Notenblättern!'])]};
+   nuss(150,30,{art:'instrument',id:'kleinetrommel'},['X|Erwischt, gleich neben den Pauken! Nimm meine kleine Trommel und trommle schön.','P|Sie steckt in deiner Tasche. Und weiter mit den Notenblättern!'])]};

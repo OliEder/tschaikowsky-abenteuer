@@ -9,11 +9,11 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
     /* Die Katastrophe nach Blatt 3: ein Seil ist gerissen, die Kulissen der zweiten Hälfte liegen durcheinander. Danach schenkt er den Kontrabass. */
     start:[{wenn:['blatt3_benannt'],nicht:['gelernt:handlung2'],knoten:'unglueck'},{wenn:['buehnenbild_steht'],nicht:['instrument:kontrabass'],knoten:'bass'},{knoten:'hallo'}],
     knoten:{
-     unglueck:{lines:['Z|Oh nein, oh nein! Ein Seil ist gerissen, und alle Kulissen für den zweiten Akt sind umgefallen.','Z|Jetzt weiß ich nicht mehr, was wohin gehört. Und heute Abend ist Probe mit Bühnenbild!'],optionen:[
+     unglueck:{lines:['Z|Oh nein, oh nein! Ein Seil ist gerissen, und alle neuen Kulissen sind umgefallen.','Z|Jetzt weiß ich nicht mehr, was wohin gehört. Und heute Abend ist Probe mit Bühnenbild!'],optionen:[
        {text:'Ich helfe Ihnen! Wie geht die Geschichte weiter?',weiter:'handlung2a'}]},
      handlung2a:{lines:['Z|Danke! Nach dem Schneewald kommen Clara und der Prinz ins Reich der Süßigkeiten.','Z|Die Fee dieses Reichs empfängt sie in ihrem Schloss, und zu ihren Ehren gibt es ein großes Fest.'],optionen:[
        {text:'Und dann?',weiter:'handlung2b'}]},
-     handlung2b:{lines:['Z|Süßigkeiten aus aller Welt tanzen, und zum Schluss tanzen die Blumen einen großen Walzer.','Z|Am Ende ist Clara wieder zu Hause. Wie genau, das zeigt jede Aufführung ein bisschen anders.'],wissen:'handlung2',
+     handlung2b:{lines:['Z|Süßigkeiten aus aller Welt tanzen, und zum Schluss tanzen die Blumen einen großen Walzer.','Z|Am Ende ist Clara wieder zu Hause.'],wissen:'handlung2',
        verweis:['Z|Erst der Schneewald, dann das Schloss mit dem Fest, zum Schluss tanzen die Blumen.'],optionen:[
        {text:'Dann stelle ich die Kulissen auf!',ende:true}]},
      bass:{lines:['Z|Du hast mich gerettet! Nimm zum Dank meinen alten Kontrabass. Den habe ich früher selbst gespielt.','Z|Seit zwanzig Jahren stolpere ich jeden Morgen über ihn. Ich werde ihn vermissen. Ein bisschen. Nein, gar nicht!'],optionen:[
@@ -25,7 +25,7 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
        {text:'Was brummen Sie da?',braucht:['gelernt:beschreiben'],weiter:'brummen'},
        {text:'Auf Wiedersehen!',ende:true}]},
      /* Stück C von Blatt 3: beschreiben, was er auf dem Kontrabass zupft (tief und langsam) */
-     brummen:{vorspiel:{instrument:'kontrabass',melodie:'walzer'},lines:['E|Der Bühnenbauer zupft auf einem alten Kontrabass und brummt dazu.','Z|Na, wie klingt meine Musik? Wer sie beschreiben kann, bekommt etwas von mir.'],optionen:[
+     brummen:{vorspiel:{instrument:'kontrabass',melodie:'walzer'},lines:['Z|Ich brumme zu meinem alten Kontrabass. Hör mal zu!','Z|Na, wie klingt meine Musik? Wer sie beschreiben kann, bekommt etwas von mir.'],optionen:[
        {text:'Hoch und schnell',weiter:'nochmal'},
        {text:'Tief und langsam',gibt:'blatt3_c',weiter:'richtig'},
        {text:'Hoch und langsam',weiter:'nochmal'}]},
@@ -33,7 +33,7 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
        {text:'Noch einmal, bitte!',weiter:'brummen'}]},
      richtig:{lines:['Z|Genau, tief und langsam! Hier, das klebte an einem Farbtopf. Sieht aus wie Noten.'],optionen:[
        {text:'Danke!',ende:true}]},
-     bauen:{lines:['Z|Den Winterwald und das Zuckerschloss für den zweiten Akt.','Z|Heute Abend wird mit dem Bühnenbild geprobt. Bis dahin muss alles fertig sein!'],optionen:[
+     bauen:{lines:['Z|Den Winterwald und das Zuckerschloss, für die zweite Hälfte der Geschichte.','Z|Heute Abend wird mit dem Bühnenbild geprobt. Bis dahin muss alles fertig sein!'],optionen:[
        {text:'Viel Erfolg!',ende:true}]}}},
    /* Die Kulissen im Modelltheater ordnen (nach der Katastrophe), Bildkarten k_wald, k_schloss, k_fest, k_blumen */
    {id:'modell_ordnen',art:'raetsel',x:12,y:56,cap:'Modelltheater',flaeche:[[0,46,22,68]],zeige:{wenn:['blatt3_benannt']},braucht:['gelernt:handlung2'],flagge:'kulissen_geordnet',
@@ -43,11 +43,11 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
       {id:'k_schloss',bild:'img/karten/k_schloss.webp',text:'Ein Schloss aus Zuckerwerk mit gestreiften Säulen, einer Treppe und einer goldenen Brücke.'},
       {id:'k_fest',bild:'img/karten/k_fest.webp',text:'Ein Festsaal mit gedrehten Säulen, Girlanden, Kerzenleuchtern und einem Thron.'},
       {id:'k_blumen',bild:'img/karten/k_blumen.webp',text:'Ein Garten mit Bögen voller Rosen, in der Mitte ein Brunnen.'}],
-     falsch:['Z|Denk an die Geschichte: Erst geht es durch den Schneewald, dann zum Schloss.','Z|Im Schloss feiern sie ein Fest, und zum Schluss tanzen die Blumen.']},
+     falsch:['Z|Hm, denk an die Geschichte: Wo beginnt die Reise von Clara und dem Prinzen?','Z|Denk an die Geschichte: Erst geht es durch den Schneewald, dann zum Schloss.','Z|Im Schloss feiern sie ein Fest, und zum Schluss tanzen die Blumen.']},
     nach:['Z|Genau so! Wald, Schloss, Fest und Blumen. Jetzt fehlt nur noch die richtige Stimmung.'],
     hinweise:['P|Im Modelltheater stehen die Kulissen durcheinander.','P|Die Kulissen gehören in die Reihenfolge der Geschichte.','P|Erst der Schneewald, dann das Schloss, dann das Fest und zum Schluss der Blumengarten.']},
    {id:'modell',art:'ansehen',x:12,y:56,cap:'Modelltheater',flaeche:[[0,46,22,68]],zeige:{nicht:['blatt3_benannt']},
-    reaktionen:[{id:'klein',lines:['E|Ein Theater im Kleinen, mit Vorhang und winzigen Kulissen.','Z|Daran probiere ich aus, wie alles auf der großen Bühne aussieht.']}],
+    reaktionen:[{id:'klein',lines:['Z|Mein Modelltheater: ein Theater im Kleinen, mit Vorhang und winzigen Kulissen.','Z|Daran probiere ich aus, wie alles auf der großen Bühne aussieht.']}],
     sonst:[['E|Der kleine rote Vorhang ist halb offen.'],['P|Das ist genau meine Größe!']]},
    /* Stimmung zuordnen: zu jeder Kulisse die passende Musik (er zupft sie auf dem Kontrabass an) und ihre Beschreibung; Lohn: Stück A von Blatt 4 */
    {id:'stimmung',art:'raetsel',x:82,y:40,cap:'Umgestürzte Kulissen',flaeche:[[46,24,118,62]],zeige:{wenn:['blatt3_benannt']},braucht:['kulissen_geordnet'],gibt:'blatt4_a',flagge:'buehnenbild_steht',
@@ -63,6 +63,6 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
     nach:['Z|Jetzt passt alles zusammen! Die Bühne ist gerettet.','Z|Und schau: Hinter der letzten Kulisse klebt ein Stück Notenpapier.'],
     hinweise:['P|Die Kulissen liegen kreuz und quer.','P|Zu jeder Kulisse gehört eine Stimmung. Hör genau hin, wie die Musik klingt.','P|Im Wald wirbelt es leise, im Schloss klingt es zart. Im Festsaal klingt es tänzerisch und leicht, im Blumengarten schwingt ein Walzer.']},
    {id:'kulissen',art:'ansehen',x:82,y:40,cap:'Kulissen',flaeche:[[46,24,118,62]],zeige:{nicht:['blatt3_benannt']},
-    reaktionen:[{id:'wald',lines:['E|Zwei große Kulissen stehen fast fertig da: ein verschneiter Wald und ein Schloss.','P|Wie im Märchen!']}],
+    reaktionen:[{id:'wald',lines:['Z|Hier stehen zwei Kulissen fast fertig da: ein verschneiter Wald und ein Schloss.','P|Wie im Märchen!']}],
     sonst:[['E|Der gemalte Schnee glitzert im Licht der Lampen.'],['E|Am Schloss fehlt noch die Farbe.']]},
-   nuss(34,35,{art:'wissen',id:'schneeflocken'},['E|Auf der Leiter sitzt ein winziger Nussknacker. Er flüstert: Beim Tanz der Schneeflocken rieselt oft Papierschnee auf die Bühne.','P|Papierschnee! Den mag ich lieber als echten. Und jetzt weiter.'])]};
+   nuss(34,35,{art:'wissen',id:'schneeflocken'},['X|Ich klettere so gern auf Leitern! Beim Tanz der Schneeflocken rieselt oft Papierschnee auf die Bühne.','P|Papierschnee! Den mag ich lieber als echten. Und jetzt weiter.'])]};

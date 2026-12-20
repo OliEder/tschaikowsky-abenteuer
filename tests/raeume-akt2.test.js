@@ -36,7 +36,7 @@ test('Auftakt: beim ersten Betreten probt das Orchester (Streicher, Probe), dann
   assert.equal(WELT.eintritt(z,RAEUME),null);
   assert.equal(WELT.ausloesen(z,RAEUME,'orchester',null).art,'pause','zwischen den Proben stimmen die Musiker');
   assert.match(KATALOG.wissen.ouverture.text,/Celli und die Kontrabässe/);
-  assert.match(ort('orchestergraben','dirigent_auftakt').knoten.hell.lines.join(' '),/tiefsten Streicher Pause, die Celli und die Kontrabässe/,'der Dirigent begründet den hellen Klang');
+  assert.match(ort('orchestergraben','dirigent_auftakt').knoten.hell.lines.join(' '),/Streicher sind die Instrumente mit Saiten.*tiefsten von ihnen Pause: die Celli und die Kontrabässe/,'der Dirigent erklärt die Streicher und begründet den hellen Klang');
 });
 test('Auftakt: die Frage nach der Ouvertüre hat drei Antworten, jede führt weiter, ohne Tadel',()=>{
   const n=ort('orchestergraben','dirigent_auftakt').knoten.frage;
@@ -129,7 +129,7 @@ test('Katastrophe: nach Blatt 3 ist in der Werkstatt ein Seil gerissen; der Büh
   assert.equal(WELT.ausloesen(z,RAEUME,'buehnenbauer').knoten,'unglueck');
   const k=ort('buehnenbau','buehnenbauer').knoten;
   assert.match(k.unglueck.lines.join(' '),/Seil ist gerissen/);assert.equal(k.handlung2b.wissen,'handlung2');
-  assert.match(k.handlung2b.lines.join(' '),/jede Aufführung/);assert.match(KATALOG.wissen.handlung2.text,/jede Aufführung zeigt das ein wenig anders/);
+  assert.match(k.handlung2b.lines.join(' '),/Clara wieder zu Hause/);assert.doesNotMatch(k.handlung2b.lines.join(' '),/Aufführung/,'kein Zeitbruch: Der Blick von heute steht nur im Notizbuch');assert.match(KATALOG.wissen.handlung2.text,/jede Aufführung zeigt das ein wenig anders/);
   assert.equal(WELT.sichtbar(z,ort('buehnenbau','kulissen')),false);assert.equal(WELT.sichtbar(z,ort('buehnenbau','stimmung')),true);
   const v=imAkt2();assert.equal(WELT.sichtbar(v,ort('buehnenbau','stimmung')),false,'vor Blatt 3 steht alles');
 });
@@ -162,7 +162,7 @@ test('Blatt 4, Stück B: nach der Katastrophe proben die Flöten (Ortsfassung, n
 test('Blatt 4, Stück C: die Händlerin erzählt von den Süßigkeiten der Tänze, in der Marzipanschachtel liegt das Stück',()=>{
   const z=nachBlatt3();z.raum='suesswaren';
   const n=WELT.knoten(z,RAEUME,'haendlerin','hallo');assert.ok(n.optionen.some(a=>/Süßes mit dem Ballett/.test(a.text)));
-  const t=ort('suesswaren','haendlerin').knoten.taenze;assert.match(t.lines.join(' '),/in vielen Aufführungen Marzipan/);
+  const t=ort('suesswaren','haendlerin').knoten.taenze;assert.match(t.lines.join(' '),/beim Tanz der Rohrflöten tanzt das Marzipan/);assert.doesNotMatch(t.lines.join(' '),/Aufführung/,'kein Zeitbruch: 1892 gibt es noch keine vielen Aufführungen');
   const s=ort('suesswaren','schachtel');assert.equal(s.raetsel.a[0],'Marzipan');assert.deepEqual(s.braucht,['gelernt:suessigkeiten']);
   const v=imAkt2();v.raum='suesswaren';assert.equal(WELT.ausloesen(v,RAEUME,'schachtel',null).art,'unsichtbar','vor Blatt 3 nicht da');
 });
@@ -236,7 +236,7 @@ test('Solange Akt 2 nicht freigegeben ist (die Rundbogentür führt nicht hinein
 });
 test('Ohne den Auftrag des Dirigenten ist kein Raum von Akt 2 außer Zuschauerraum und Orchestergraben betretbar; Laden und Werkstatt sind auf der Karte gesperrt mit Auskunft',()=>{
   assert.ok(!hauptAlle().some(z=>!z.flaggen.auftrag2&&AKT2.filter(r=>!['zuschauerraum','orchestergraben'].includes(r)).includes(z.raum)));
-  for(const s of['suesswaren','buehnenbau']){assert.deepEqual(KARTE.stationen[s].braucht,['auftrag2'],s);assert.match(KARTE.stationen[s].sperrgrund,/^E\|/)}
+  for(const s of['suesswaren','buehnenbau']){assert.deepEqual(KARTE.stationen[s].braucht,['auftrag2'],s);assert.match(KARTE.stationen[s].sperrgrund,/^P\|/)}
   for(const[rid,id]of[['suesswaren_aussen','tuer'],['buehnenbau_aussen','tor']])assert.ok(ort(rid,id).braucht.includes('auftrag2'),rid+'.'+id);
   const z=nachAkt1();const s=WELT.reise(z,RAEUME,KARTE,'suesswaren');assert.equal(s.gesperrt,true);
   z.flaggen.auftrag2=true;assert.equal(WELT.reise(z,RAEUME,KARTE,'suesswaren').ok,true);
@@ -387,4 +387,14 @@ test('Zuschauerraum (B19): der Mittelgang ist ein Weg in die Tiefe, nach oben we
   assert.equal(WELT.massstabBei(RAEUME,'zuschauerraum',95),0.85);assert.equal(WELT.massstabBei(RAEUME,'zuschauerraum',80),0.6);
   assert.ok(WELT.massstabBei(RAEUME,'zuschauerraum',88)<0.85&&WELT.massstabBei(RAEUME,'zuschauerraum',88)>0.6);
   assert.deepEqual(Object.keys(RAEUME).filter(r=>RAEUME[r].tiefe),['zuschauerraum']);
+});
+
+/* Entscheidung 20.12.2026, Nr. 12: Nach einem Fehler gibt die Figur Stufen, nie die ganze Lösung auf einmal (Rückmeldung je Fehler eine Stufe, die letzte wiederholt sich: tests/raeume-akt1.test.js) */
+test('Rückmeldung nach einem Fehler: jedes Ordnen- und Zuordnen-Rätsel hat mindestens zwei Stufen; ausgenommen das Kulissen-Rätsel, das auf seinen Umbau wartet',()=>{
+  const alle=alleOrte().filter(([,o])=>o.art==='raetsel'&&o.raetsel&&(o.raetsel.reihenfolge||o.raetsel.zuordnen));
+  assert.ok(alle.length>=14,alle.length);
+  for(const[rid,o]of alle){if(rid==='buehnenbau'&&o.id==='stimmung')continue;
+    const F=o.raetsel.falsch;assert.ok(F.length>=2,rid+'.'+o.id+': mindestens zwei Stufen');assert.ok(F.every(z=>/^[A-Z]\|\S/.test(z)),rid+'.'+o.id);
+    assert.equal(new Set(F).size,F.length,rid+'.'+o.id+': jede Stufe ist neu');
+    assert.ok(!F.some(z=>/helf|Fehlversuch|\d/.test(z)),rid+'.'+o.id+': kein Zähler, kein „Ich helfe dir“')}
 });

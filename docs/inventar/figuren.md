@@ -144,11 +144,11 @@ Steht in keinem Raum als eigene Figur. Standbilder: 1, Bildfolgen: 0; unbenutzt:
 
 ## Nussknacker (`nuss`)
 
-Steht in keinem Raum als eigene Figur. Standbilder: 1, Bildfolgen: 1; unbenutzt: 1.
+Steht in keinem Raum als eigene Figur; Sprecher X (Sprechblasen). Standbilder: 1, Bildfolgen: 1; unbenutzt: 1.
 
 | Datei | Art, Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
-| `img/fig/nuss.webp` | Standbild 194×620 | 30 | Nussknacker: hölzerner Soldat in roter Uniform mit hoher schwarzer Mütze und weißem Bart, von vorn. | `ansicht/notizbuch.js`, `ansicht/szene.js` |
+| `img/fig/nuss.webp` | Standbild 194×620 | 30 | Nussknacker: hölzerner Soldat in roter Uniform mit hoher schwarzer Mütze und weißem Bart, von vorn. | `ansicht/notizbuch.js`, `ansicht/szene.js`, `Sprechblase (FIG in app.js)` |
 | `img/anim/fig/nuss-ruhe.webp` | Bildfolge 8 × 328×640 | 189 | Ruhebewegung des Nussknackers: nickt steif und klappert mit dem Kiefer, 8 Bilder, Schleife; noch nicht im Spiel. | **unbenutzt** |
 
 ## Tschaikowski (`tsch`)
