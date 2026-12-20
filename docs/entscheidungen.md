@@ -249,3 +249,18 @@ Wünsche des Auftraggebers:
 - **Zwei Stände für Aufnahmen:** „eingebaut“ (läuft im Spiel, er hat sie noch nicht gehört) und „abgenommen“ (er hat sie gehört und genommen). Die Abnahmeseite und `npm run vertonung -- liste` zeigen beides; im Nachweis steht das Datum der Abnahme.
 - **Takes als Versionen aufheben:** Jede Aufnahme eines Satzes ist ein Take. `docs/vertonung/verlauf.json` hält fest, welcher Take verworfen, eingebaut oder abgenommen wurde und warum (sein Grund im Wortlaut), dazu Textwechsel nach der Abnahme. So bleibt nachvollziehbar, was geändert wurde.
 - **Outtakes für den Bonus:** Komisch betonte oder verhörte Takes werden aufgehoben, „wie vermasselte Takes am Ende von Filmen“. Auf der Abnahmeseite lässt sich jeder Take dafür vormerken; die Dateien liegen unter `docs/medien-quellen/verworfen/`. Ausgewählt wird später.
+
+## 20.12.2026 (abends): Christbaummarkt statt Weihnachtsmarkt, mit Beleg
+
+Entscheidung des Auftraggebers: Der Markt heißt im Spiel „Christbaummarkt“; dass er bei uns Weihnachtsmarkt heißt, steht im Lexikon (Wissenseintrag `christbaummarkt`, den das Anfangsgespräch gibt).
+
+Beleg, am 20.12.2026 im Volltext gelesen: Elena Duschetschkina, „Елочные базары в Санкт-Петербурге на рубеже XIX–XX вв.“, Literatūra (Vilnius) 57(5), 2016, S. 136–143, doi:10.15388/Litera.2015.5.10204; dazu ihr Buch „Русская ёлка: История, мифология, литература“ (dieselben Angaben). Was dort steht:
+
+- **Name:** „ёлочные базары“ oder „ёлочные торги“ (S. 139), wörtlich Tannenbaum-Basare; „Christbaummarkt“ ist die Übersetzung.
+- **Seit wann:** Ab Ende der 1840er Jahre verkauften Bauern Bäume aus den umliegenden Wäldern auf großen Plätzen (S. 138–139); Blütezeit um die Jahrhundertwende.
+- **Wo in Sankt Petersburg:** der Hauptmarkt erst am Gostiny Dwor, später auf dem Petersplatz (Senatsplatz); außerdem am Heumarkt (Sennaja) und an der 4. Linie der Wassiljewski-Insel bei der Akademie der Künste; auch Läden verkauften Bäume (S. 140). Wann der Hauptmarkt umzog, sagt der Aufsatz nicht.
+- **Wie es dort aussah:** ein „Wald“ aus Bäumen, viele schon auf Holzkreuzen, manche geschmückt; Bauern in Pelzen bei ihren Bäumen; Feuer brannten; Sbiten-Verkäufer gingen mit ihrem heißen Getränk zwischen den Bäumen umher; Kinder liefen bis zum Abend darin herum (S. 140–141). Der Einschlag begann eine Woche vor Weihnachten (S. 139).
+- **Quellen der Autorin:** A. Bachtiarow, „Брюхо Петербурга“ (Ausgabe 1994); N. Leikin, „Около елок“ (Петербургская газета 1880) und „Елки покупают“ (Осколки 1894); Erinnerungen von I. Lukasch; für Moskau A. Pasuchin (1894) und I. Schmeljow.
+- **Nicht belegt:** Buden mit Süßigkeiten oder gebrannten Mandeln, Musik, Drehorgelspieler auf diesen Märkten; das Jahr 1892 wird nicht eigens genannt (die nächsten Quellen sind von 1880 und 1894).
+
+Folge: Der Lexikon-Satz („kaufen die Leute vor Weihnachten ihren Tannenbaum“) ist belegt. Die Marktszene des Spiels (Stände, Mandeln, Drehorgel) ist erzählerische Freiheit; ob sie näher an den Beleg rücken soll (Bäume, Feuer, Sbiten-Verkäufer), entscheidet der Auftraggeber.
