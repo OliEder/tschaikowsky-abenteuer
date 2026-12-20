@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 251dc14 vom 2026-12-20
+Stand der Daten: Commit a7b31bf vom 2026-12-20
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -2273,8 +2273,8 @@ _Zu sehen, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat._
   - Das Kind: **„Bis später!“**
     - → Ende des Gesprächs
 - <a id="kn-orchestergraben-dirigent-stimmen"></a>**Abschnitt „Stimmen“** `stimmen`
-  - `ORG-dirigent-11` **Dirigent:** Da bist du ja! Hör einmal: Gleich stimmen sich alle Musiker. Die Oboe spielt den Ton A, und danach richtet sich das ganze Orchester.
-  - `ORG-dirigent-12` **Dirigent:** Die Oboe gibt den Ton an, und alle stimmen ihre Instrumente danach, bis alles zusammenklingt.
+  - `ORG-dirigent-11` **Dirigent:** Da bist du ja! Hör einmal: Gleich stimmen alle Musiker ihre Instrumente. Die Oboe spielt den Ton A vor.
+  - `ORG-dirigent-12` **Dirigent:** Alle anderen hören genau hin und stimmen ihr Instrument auf diesen Ton, bis alles zusammenklingt.
   - Das Kind: **„Und was passiert jetzt?“**
     - <a id="kn-orchestergraben-dirigent-generalprobe"></a>**Abschnitt „Generalprobe“** `generalprobe`
       - `ORG-dirigent-13` **Dirigent:** Morgen ist Generalprobe. Für zwei Tänze fehlen mir aber noch die Noten: für einen schnellen, stampfenden und für einen ganz zarten.
@@ -6790,6 +6790,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 251dc14 vom 2026-12-20
+Stand der Daten: Commit a7b31bf vom 2026-12-20
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

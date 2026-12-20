@@ -47,7 +47,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
        {text:'Wie sitzt ein Orchester?',braucht:['auftrag4'],weiter:'sitzen'},
        {text:'Bis später!',ende:true}]},
      /* Akt 4, Auftakt: stimmen, der Auftrag und die vier Familien (Stunde 7) */
-     stimmen:{lines:['G|Da bist du ja! Hör einmal: Gleich stimmen sich alle Musiker. Die Oboe spielt den Ton A, und danach richtet sich das ganze Orchester.','G|Die Oboe gibt den Ton an, und alle stimmen ihre Instrumente danach, bis alles zusammenklingt.'],optionen:[
+     stimmen:{lines:['G|Da bist du ja! Hör einmal: Gleich stimmen alle Musiker ihre Instrumente. Die Oboe spielt den Ton A vor.','G|Alle anderen hören genau hin und stimmen ihr Instrument auf diesen Ton, bis alles zusammenklingt.'],optionen:[
        {text:'Und was passiert jetzt?',weiter:'generalprobe'}]},
      generalprobe:{lines:['G|Morgen ist Generalprobe. Für zwei Tänze fehlen mir aber noch die Noten: für einen schnellen, stampfenden und für einen ganz zarten.','G|Tschaikowski hat sechs Blätter auf seinem Pult. Hilf ihm, die letzten beiden zu finden!'],optionen:[
        {text:'Wer sitzt hier eigentlich alles?',weiter:'familien'}]},

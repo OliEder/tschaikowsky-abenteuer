@@ -1,5 +1,5 @@
 {
- "version": "2cf08430b736",
+ "version": "401b38312c48",
  "grund": [
   "index.html",
   "welt.css",
@@ -1200,7 +1200,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 71371237,
+  "grund": 71371213,
   "musik": 0
  },
  "summen": {
@@ -1221,7 +1221,7 @@
   "raeume/ballettsaal.js": "90838943f9",
   "raeume/zuschauerraum.js": "121119afe7",
   "raeume/loge.js": "b92be79805",
-  "raeume/orchestergraben.js": "3c32efafa7",
+  "raeume/orchestergraben.js": "99525a2956",
   "raeume/suesswaren_aussen.js": "d88bcdafff",
   "raeume/suesswaren.js": "35a3c4ef00",
   "raeume/buehnenbau_aussen.js": "473a8e4874",
