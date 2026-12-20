@@ -24,7 +24,7 @@ function plane(p,opt){
     if(z.kollision){warn.push(z.kennung+': gleicher Text bei mehreren Sprechern ('+z.kollision.join(', ')+'), eine Datei: übersprungen');continue}
     if(!e||!e.dienst||!e.stimme||!e.stimme.kennung){warn.push(z.kennung+': Stimme der Rolle '+z.sprecher+' noch offen oder ohne Kennung: übersprungen');continue}
     if(!z.grundregel.ok){warn.push(z.kennung+': Sprechfassung verletzt die Grundregel ('+z.grundregel.grund+'): übersprungen');continue}
-    if(z.stand==='abgenommen'||z.stand==='alt')continue;
+    if(z.stand==='abgenommen'||z.stand==='eingebaut'||z.stand==='alt')continue;
     const benutzt=vergeben(p,z.hash),n=f.anzahl,wunsch=neu[z.hash];
     const wollen=[];
     if(wunsch&&wunsch.offen){for(let i=0;i<(wunsch.anzahl||1);i++)wollen.push(Math.max(0,...benutzt,...wollen)+1)}

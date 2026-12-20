@@ -22,6 +22,7 @@ function daten(p,opt,pfadAbnahme){
     return{hash:z.hash,kennungen:z.kennungen,raum:z.raum,akt:z.akt,sprecher:z.sprecher,rolle:e.rolle||z.sprecher,bild:e.bild?bilder+'/'+e.bild+'.webp':null,
       text:z.text,sprechfassung:z.sprechfassung!==z.text?z.sprechfassung:null,stand:z.stand,standGruende:z.standGruende,befunde:z.fassung.befunde,zaehlsatz:z.fassung.zaehlsatz,
       aktuell:a.inv.vo.has(z.hash)?zu(p.vo,z.hash+'.mp3'):null,kandidaten:kands,
+      eingebaut:(a.inv.jeHash.get(z.hash)||{}).kandidat||null,abgenommenAm:(a.inv.jeHash.get(z.hash)||{}).abgenommen||null,
       auffaellig:z.fassung.befunde.length>0||kands.some(k=>k.befund==='auffällig')}});
   return{zeilen,sprecher:[...new Set(zeilen.map(z=>z.sprecher))],raeume:[...new Set(zeilen.map(z=>z.raum))]}}
 
@@ -50,6 +51,8 @@ button.alt{background:transparent;color:var(--acc)}
 .klein{font-size:.85rem;color:var(--mut)}.text{font-size:1.1rem;margin:.25rem 0}
 .fassung{font:14px/1.4 ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--acc) 7%,transparent);border-radius:6px;padding:.3rem .5rem;margin:.2rem 0;white-space:pre-wrap}
 .befund{color:var(--warn);font-size:.9rem;margin:.1rem 0}
+.marke{display:inline-block;font-size:.8rem;border-radius:999px;padding:.05rem .6rem;border:1px solid var(--lin)}
+.marke.abgenommen{background:var(--gut);border-color:var(--gut);color:#fff}.marke.eingebaut{border-color:var(--warn);color:var(--warn)}
 .kand{display:block;border:1px solid var(--lin);border-radius:8px;padding:.3rem .5rem;margin:.35rem 0}
 .kand:has(input:checked){border-color:var(--gut);background:color-mix(in srgb,var(--gut) 8%,transparent)}
 .hoer{margin-top:.25rem;padding:.2rem .7rem}.hoer.laeuft{background:var(--gut);border-color:var(--gut)}
@@ -67,7 +70,7 @@ textarea{width:100%;min-height:8rem;font:13px/1.4 ui-monospace,Menlo,monospace;b
  <label>Sprecher <select id="fSprecher"></select></label>
  <label>Raum <select id="fRaum"></select></label>
  <label><input type="checkbox" id="fAuffaellig"> nur Auffällige</label>
- <label><input type="checkbox" id="fOffen"> nur Offene</label>
+ <label><input type="checkbox" id="fOffen"> nur noch nicht Abgenommene</label>
  <label><input type="checkbox" id="fKand"> nur mit Aufnahme</label>
  <button id="alle">Alle sichtbaren nacheinander anhören</button><button class="alt" id="stopp">Stopp</button>
  <span class="klein" id="stand"></span>
@@ -87,7 +90,7 @@ const el=(tag,eig={},...kinder)=>{const e=document.createElement(tag);for(const[
 let ent={};try{ent=JSON.parse(localStorage.getItem(SCHLUESSEL)||'{}')}catch(e){ent={}}
 const merke=()=>{try{localStorage.setItem(SCHLUESSEL,JSON.stringify(ent))}catch(e){}};
 document.getElementById('titel').textContent='Aufnahmen abnehmen: '+D.titel;
-document.getElementById('unter').textContent=D.zeilen.length+' Sätze in der Reihenfolge des Spiels. Erzeugt am '+D.erstellt+'. Pro Satz eine Aufnahme wählen („diese nehmen“) oder „neu erzeugen“ mit Grund.';
+document.getElementById('unter').textContent=D.zeilen.length+' Sätze in der Reihenfolge des Spiels. Erzeugt am '+D.erstellt+'. Pro Satz eine Aufnahme wählen („diese nehmen“, das ist die Abnahme) oder „neu erzeugen“ mit Grund. „Eingebaut“ heißt: Die Aufnahme läuft schon im Spiel, du hast sie aber noch nicht abgenommen.';
 const sel=(id,werte,alle)=>{const s=document.getElementById(id);s.append(el('option',{value:'',text:alle}));for(const w of werte)s.append(el('option',{value:w,text:w}));s.addEventListener('change',zeige)};
 sel('fSprecher',D.sprecher,'alle');sel('fRaum',D.raeume,'alle');
 for(const id of['fAuffaellig','fOffen','fKand'])document.getElementById(id).addEventListener('change',zeige);
@@ -95,7 +98,7 @@ const sichtbar=z=>{
   if(document.getElementById('fSprecher').value&&z.sprecher!==document.getElementById('fSprecher').value)return false;
   if(document.getElementById('fRaum').value&&z.raum!==document.getElementById('fRaum').value)return false;
   if(document.getElementById('fAuffaellig').checked&&!z.auffaellig)return false;
-  if(document.getElementById('fOffen').checked&&ent[z.hash]&&ent[z.hash].urteil)return false;
+  if(document.getElementById('fOffen').checked&&(z.stand==='abgenommen'||(ent[z.hash]&&ent[z.hash].urteil)))return false;
   if(document.getElementById('fKand').checked&&!z.kandidaten.length)return false;
   return true};
 /* Ein gemeinsamer Player statt eines Audio-Elements je Aufnahme: Hunderte Player auf einer Seite lasten den Browser aus. */
@@ -106,7 +109,7 @@ function zeile(z){
   const e=ent[z.hash]||{},wurzel=el('div',{class:'zeile'+(z.auffaellig?' auffaellig':'')+(e.urteil?' '+e.urteil:''),id:'z-'+z.hash});
   const rechts=el('div');
   const bildBox=z.bild?el('img',{src:z.bild,alt:z.rolle,loading:'lazy'}):el('div');
-  rechts.append(el('div',{class:'kopf'},el('b',{text:z.rolle}),el('span',{class:'klein',text:z.kennungen.join(', ')}),el('span',{class:'klein',text:'Raum '+z.raum+' · Akt '+z.akt+' · '+z.stand}),z.zaehlsatz?el('span',{class:'befund',text:'Zählsatz: zwei Aufnahmen zur Wahl'}):el('span')));
+  rechts.append(el('div',{class:'kopf'},el('b',{text:z.rolle}),el('span',{class:'klein',text:z.kennungen.join(', ')}),el('span',{class:'klein',text:'Raum '+z.raum+' · Akt '+z.akt}),el('span',{class:'marke '+z.stand,text:z.stand==='abgenommen'?'✓ abgenommen'+(z.abgenommenAm?' am '+z.abgenommenAm:''):z.stand==='eingebaut'?'im Spiel eingebaut, noch nicht abgenommen':z.stand}),z.zaehlsatz?el('span',{class:'befund',text:'Zählsatz: zwei Aufnahmen zur Wahl'}):el('span')));
   rechts.append(el('div',{class:'text',text:z.text}));
   if(z.sprechfassung)rechts.append(el('div',{class:'fassung',text:z.sprechfassung}));
   for(const b of z.befunde)rechts.append(el('div',{class:'befund',text:'Sprechfassung: '+b}));
@@ -116,7 +119,7 @@ function zeile(z){
   for(const k of z.kandidaten){
     const radio=el('input',{type:'radio',name:'k-'+z.hash,value:k.id});radio.checked=e.kandidat===k.id;
     radio.addEventListener('change',()=>{ent[z.hash]=Object.assign({},ent[z.hash],{urteil:'nehmen',kandidat:k.id,sprecher:z.sprecher,kennung:z.kennungen[0]});merke();markiere(z)});
-    const kopf=el('div',{},radio,' ',el('b',{text:'Aufnahme '+k.id.split('-')[1]}),el('span',{class:'klein',text:'  '+(k.dauer||'?')+' s'+(k.wpm?' · '+k.wpm+' W/min':'')+(k.lufs!==null&&k.lufs!==undefined?' · '+k.lufs+' LUFS':'')+' · '+k.befund}));
+    const kopf=el('div',{},radio,' ',el('b',{text:'Aufnahme '+k.id.split('-')[1]+(z.eingebaut===k.id?' (im Spiel)':'')}),el('span',{class:'klein',text:'  '+(k.dauer||'?')+' s'+(k.wpm?' · '+k.wpm+' W/min':'')+(k.lufs!==null&&k.lufs!==undefined?' · '+k.lufs+' LUFS':'')+' · '+k.befund}));
     const box=el('label',{class:'kand'},kopf);
     for(const g of k.gruende)box.append(el('div',{class:'befund',text:g}));
     if(k.zaehlen)box.append(el('div',{class:'klein',text:'Zählen: Abstände '+(k.zaehlen.abstaende||[]).join(', ')+' s, Eins '+(k.zaehlen.einsLauterDb===null?'?':k.zaehlen.einsLauterDb+' dB')+' lauter'}));
@@ -140,7 +143,8 @@ function zeige(){
   const box=document.getElementById('zeilen');box.replaceChildren();
   const liste=D.zeilen.filter(sichtbar);
   for(const z of liste)box.append(zeile(z));
-  document.getElementById('stand').textContent=liste.length+' von '+D.zeilen.length+' sichtbar';
+  const je=s=>D.zeilen.filter(z=>z.stand===s).length;
+  document.getElementById('stand').textContent=liste.length+' von '+D.zeilen.length+' sichtbar · Stand beim Erzeugen der Seite: '+je('abgenommen')+' abgenommen, '+je('eingebaut')+' eingebaut und noch nicht abgenommen, '+(D.zeilen.length-je('abgenommen')-je('eingebaut'))+' ohne Aufnahme im Spiel';
   zaehle()}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hoer');if(!b)return;e.preventDefault();reihe=null;spieler.onended=null;spiele(b).catch(()=>{})});
 let reihe=null;

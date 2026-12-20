@@ -11,9 +11,21 @@ Aufruf: `npm run vertonung -- <befehl> [--akt 1] [--raum markt] [--sprecher T] [
 | `einsortieren` | nimmt Dateien aus `vertonung-arbeit/eingang/` entgegen, bearbeitet nach, legt Kandidaten in `vertonung-arbeit/kandidaten/` ab |
 | `pruefen` | misst und prüft jeden Kandidaten (mit Whisper, wenn da), schreibt den Befund neben den Kandidaten |
 | `abnahme` | schreibt `vertonung-arbeit/abnahme/<name>.html` für einen Akt oder Raum (`--akt`, `--raum`) |
-| `uebernehmen` | `--entscheidungen datei.json`: kopiert die gewählten Kandidaten nach `audio/vo/<hash>.mp3`, schreibt `docs/vertonung/aufnahmen.json`; `--ziel <Ordner>` für eine Probe |
+| `uebernehmen` | `--entscheidungen datei.json`: kopiert die gewählten Kandidaten nach `audio/vo/<hash>.mp3`, schreibt `docs/vertonung/aufnahmen.json` und vermerkt sie als **abgenommen**; mit `--vorab` (Einbau nach dem Befund der Prüfung, der Auftraggeber hat noch nicht gehört) bleiben sie **eingebaut**; `--ziel <Ordner>` für eine Probe |
 
 `vertonung-arbeit/` steht in `.gitignore`: Nichts Unabgenommenes kommt ins Git. Neue Texte bleiben ungesprochen, solange ihr Raum `fertig:false` hat (`AGENTS.md`, Regel 8); `liste` und `auftrag` zeigen ohne `--auch-unfertige` deshalb nur Räume mit `fertig:true`. Das Werkzeug setzt `fertig` nie.
+
+## Stand einer Zeile
+| Stand | Bedeutung |
+|---|---|
+| keine | keine Aufnahme, kein Kandidat |
+| Kandidat | erzeugt und einsortiert, noch nicht im Spiel |
+| eingebaut | liegt in `audio/vo` und läuft im Spiel, der Auftraggeber hat sie noch nicht abgenommen (Entscheidung vom 20.12.2026: Einbau vor der Abnahme ist erlaubt) |
+| abgenommen | der Auftraggeber hat sie auf der Abnahmeseite gehört und genommen; im Nachweis steht `abgenommen` mit Datum |
+| veraltet | Text, Sprecher, Stimme oder Sprechfassung haben sich seit der Aufnahme geändert |
+| alt | Aufnahme aus der Zeit vor dem Werkzeug, ohne Nachweis |
+
+„Neu erzeugen“ nimmt einer eingebauten Aufnahme die Abnahme wieder; sie bleibt im Spiel, bis die neue übernommen ist.
 
 ## Dateien in `docs/vertonung/` (von Hand gepflegt, außer `aufnahmen.json`)
 - `besetzung.json`: je Sprecherkürzel Rolle, Dienst (`artlist` oder `elevenlabs`), Stimme (Name, Kennung, Art: entworfen oder aus der Bibliothek), Modell, Nachbearbeitung (`tempo`, `formanten`, `halbtoene`), Stand (gewählt oder offen), Lizenzvermerk; dazu die Kostensätze je Dienst (Artlist rund 0,2, ElevenLabs `eleven_v4` rund 0,5 Credits je Zeichen der Sprechfassung). Ein Test prüft, dass jedes Kürzel des Spiels darin steht (nicht umgekehrt: Der kleine Nussknacker steht unter `nussknacker`, bis der Kern-Strang sein Kürzel anlegt).

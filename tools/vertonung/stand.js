@@ -1,5 +1,5 @@
 "use strict";
-/* Stand jeder Zeile: keine Aufnahme / Kandidat liegt vor / abgenommen / veraltet (Text, Sprecher, Stimme, Einstellung oder Sprechfassung geändert),
+/* Stand jeder Zeile: keine Aufnahme / Kandidat liegt vor / eingebaut (liegt in audio/vo, vom Auftraggeber noch nicht gehört) / abgenommen (er hat sie gehört und genommen; Feld „abgenommen“ im Nachweis) / veraltet (Text, Sprecher, Stimme, Einstellung oder Sprechfassung geändert),
    dazu „alt“ für Aufnahmen aus der Zeit vor dem Werkzeug (Datei in audio/vo ohne Eintrag in aufnahmen.json, Stimme der Rolle unverändert). */
 const fs=require('fs'),path=require('path');
 const{liesJson,hash}=require('./gemeinsam.js');
@@ -32,13 +32,13 @@ function standVon(z,fassung,b,inv){
     if(ein&&!B.gleicheEinstellung(e.einstellung,ein))gruende.push('Stimme oder Einstellung der Rolle geändert');
     if(e.sprechfassung!==fassung.text)gruende.push('Sprechfassung geändert');
     if(!inv.vo.has(z.hash))gruende.push('Datei fehlt in audio/vo');
-    art=gruende.length?'veraltet':'abgenommen'}
+    art=gruende.length?'veraltet':e.abgenommen?'abgenommen':'eingebaut'}
   else if(inv.vo.has(z.hash)){
     const r=b.sprecher[z.sprecher];
     if(r&&r.bisherigeStimme&&r.stimme&&r.stimme.name&&r.stimme.name!==r.bisherigeStimme){gruende.push('Stimme der Rolle geändert (alt: '+r.bisherigeStimme+', jetzt: '+r.stimme.name+')');art='veraltet'}
     else if(r&&r.stand==='offen'){gruende.push('Stimme der Rolle noch offen, alte Aufnahme ohne Nachweis');art='alt'}
     else{gruende.push('Aufnahme aus der Zeit vor dem Werkzeug, ohne Nachweis');art='alt'}}
-  if(art!=='abgenommen'&&kand.length)art='Kandidat';
+  if(art!=='abgenommen'&&art!=='eingebaut'&&kand.length)art='Kandidat';
   return{art,gruende,kandidaten:kand.length,kandidatenAlt:kandAlt}}
 
 /* Aufnahmen, zu denen es keine Zeile mehr gibt (Text geändert): verwaist */

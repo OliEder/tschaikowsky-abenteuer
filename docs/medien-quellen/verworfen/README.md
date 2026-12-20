@@ -12,3 +12,10 @@ Vom Auftraggeber am 19.12.2026 ausdrücklich als Kandidaten genannt: wie der Buc
 
 | Datei | Was daran schräg ist | Dienst, Modell | Datum |
 |---|---|---|---|
+| `tschaikowski--auch-unschuldig.mp3` | „Vielleicht ist er auch unschuldig“ mit dem Ton auf „auch“ statt auf „unschuldig“ (vom Auftraggeber verworfen) | ElevenLabs, `eleven_v4` | 20.12.2026 |
+| `tschaikowski--komm-zu-mir-pause.mp3` | „Komm zu mir, sobald …“: Stimme fällt nach „mir“ ab und macht eine Pause, als wäre der Satz zu Ende (verworfen) | ElevenLabs, `eleven_v4` | 20.12.2026 |
+| `pip--ich-helfe-dir.mp3` | „und ich HELFE dir suchen“ statt „ICH helfe dir“ (verworfen) | Artlist, Eleven v3 | 20.12.2026 |
+| `pip--tipp-mich-an.mp3` | „tipp MICH einfach an“, stark überbetont (verworfen) | Artlist, Eleven v3 | 20.12.2026 |
+| `pip--oma-im-ballettschuh.mp3` | alte Textfassung, zweiter Satz falsch betont (verworfen) | Artlist, Eleven v3 | 20.12.2026 |
+| `pip--mehr-als-dieses-foyer.mp3` | Die Mitschrift hörte „In Theater gibt es mehr als Jesus für ihr“; vom Auftraggeber noch nicht gehört | Artlist, Eleven v3 | 20.12.2026 |
+| `pip--merk-dir-das.mp3` | Die Mitschrift hörte „nackte das und jetzt weiter“; vom Auftraggeber noch nicht gehört | Artlist, Eleven v3 | 20.12.2026 |

@@ -136,7 +136,9 @@ test('Stand: keine Aufnahme, Kandidat, abgenommen, veraltet (Sprecher, Stimme, S
   assert.equal(St.standVon(zeile,fassung,b,inv({kandidaten:new Map([['aaaaaaaa',[Object.assign({},k[0],{sprechfassung:'y'})]]])})).art,'keine','Kandidat zu alter Sprechfassung zählt nicht');
   const eintrag={hash:'aaaaaaaa',sprecher:'T',einstellung:ein,sprechfassung:'x'};
   const mit=e=>inv({jeHash:new Map([['aaaaaaaa',e]]),vo:new Set(['aaaaaaaa'])});
-  assert.equal(St.standVon(zeile,fassung,b,mit(eintrag)).art,'abgenommen');
+  assert.equal(St.standVon(zeile,fassung,b,mit(eintrag)).art,'eingebaut','in audio/vo, aber noch nicht gehört');
+  assert.equal(St.standVon(zeile,fassung,b,mit(Object.assign({},eintrag,{abgenommen:'2026-12-20'}))).art,'abgenommen');
+  assert.equal(St.standVon(zeile,fassung,b,Object.assign(mit(eintrag),{kandidaten:new Map([['aaaaaaaa',k]])})).art,'eingebaut','ein Kandidat daneben ändert den Stand nicht');
   assert.match(St.standVon(zeile,fassung,b,mit(Object.assign({},eintrag,{sprecher:'P'}))).gruende.join(),/Sprecher geändert/);
   assert.match(St.standVon(zeile,fassung,b,mit(Object.assign({},eintrag,{einstellung:Object.assign({},ein,{stimme:'andere'})}))).gruende.join(),/Stimme/);
   assert.equal(St.standVon(zeile,fassung,b,mit(Object.assign({},eintrag,{sprechfassung:'z'}))).art,'veraltet');
@@ -206,7 +208,7 @@ test('Ablauf trocken: Auftrag, Einsortieren, Prüfen, Abnahmeseite, Übernehmen 
       assert.equal(u.genommen,1);assert.equal(u.neu,1);assert.equal(u.uebersprungen.length,1,'„neu“ ohne Grund wird abgelehnt');
       assert.ok(fs.existsSync(path.join(probe,sel[0].hash+'.mp3')));
       const nach=JSON.parse(fs.readFileSync(pp.aufnahmen,'utf8')).aufnahmen;
-      assert.equal(nach.length,1);assert.equal(nach[0].hash,sel[0].hash);assert.equal(nach[0].dienst,'artlist');assert.equal(nach[0].stimme.name,'Violetta');
+      assert.equal(nach.length,1);assert.equal(nach[0].hash,sel[0].hash);assert.match(nach[0].abgenommen||'',/^\d{4}-\d\d-\d\d$/,'Entscheidung des Auftraggebers: abgenommen');assert.equal(nach[0].dienst,'artlist');assert.equal(nach[0].stimme.name,'Violetta');
       assert.ok(nach[0].sprechfassung&&nach[0].datum&&nach[0].erzeugung.kennung==='probe-0');
       assert.ok(JSON.parse(fs.readFileSync(pp.neu,'utf8'))[sel[1].hash].offen);
       /* nach „neu“ steht die Zeile wieder im Auftrag, mit dem Grund und einer neuen Nummer */
