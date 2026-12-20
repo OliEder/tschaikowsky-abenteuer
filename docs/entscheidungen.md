@@ -264,3 +264,5 @@ Beleg, am 20.12.2026 im Volltext gelesen: Elena Duschetschkina, „Елочны�
 - **Nicht belegt:** Buden mit Süßigkeiten oder gebrannten Mandeln, Musik, Drehorgelspieler auf diesen Märkten; das Jahr 1892 wird nicht eigens genannt (die nächsten Quellen sind von 1880 und 1894).
 
 Folge: Der Lexikon-Satz („kaufen die Leute vor Weihnachten ihren Tannenbaum“) ist belegt. Die Marktszene des Spiels (Stände, Mandeln, Drehorgel) ist erzählerische Freiheit; ob sie näher an den Beleg rücken soll (Bäume, Feuer, Sbiten-Verkäufer), entscheidet der Auftraggeber.
+
+Nachtrag am selben Abend: Der Auftraggeber lässt die Marktszene vorerst, wie sie ist; in einer späteren Version wird sie angepasst (ROADMAP M8).
