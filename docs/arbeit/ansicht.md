@@ -1,8 +1,9 @@
 # Strang ansicht
 
-## Auftrag K: Atmo-Töne für Straßen und Markt (20.12.2026, Branch `strang/ansicht`) – ZWISCHENSTAND
+## Auftrag K: Atmo-Töne für Straßen und Markt (20.12.2026, Branch `strang/ansicht`)
 - **Fertig:** `ansicht/atmo.js` (Konstanten `ATMO_*` oben: `ATMO_PEGEL`, Tabelle `ATMO_RAEUME`, Überblendzeiten, `ATMO_SPRACHE_FAKTOR`; liest alle 50 ms nur den Zustand, hängt nirgends ein), Eintrag in `skripte.json`, Namen in `ansicht.js`, `audio/atmo/*.mp3` (Kutsche unbenutzt), `docs/medien.md`, `CREDITS`, Beschreibungen; `tests/atmo.test.js` (7 grün), `tests/e2e/atmo.spec.js` (14 grün).
-- **Fehlt / offen:** `npm test` (ganz), `npm run test:e2e:kurz` und `:durchspiel` nicht gelaufen. `tools/paket.js` (offline) nimmt `audio/atmo` NICHT auf (ORDNER-Liste): ohne Netz bleibt die Atmo still, Wunsch an `offline`. Nicht gehört (nur Zustand geprüft). Später: Kutsche, übrige Räume, Lautmalerei („Ding!“) als eigener Auftrag.
+- **Geprüft:** `npm test` 1860 grün, `pruefe:paket` grün, `test:e2e:kurz` 553 grün (zwei Loge-Tests bei 1440×900 fielen unter Last einmal aus, einzeln 10 von 10 grün), `test:e2e:durchspiel` 12 grün. Behoben: `tests/abspann.test.js` verlangt jede `CREDITS`-Zeile im Abspann, deshalb eine Zeile in `abspann.js` (Abschnitt „Einzeltöne und Noten“).
+- **Offen:** `tools/paket.js` (offline) nimmt `audio/atmo` NICHT auf (ORDNER-Liste): ohne Netz bleibt die Atmo still, Wunsch an `offline`. Nicht gehört (nur Zustand geprüft). Später: Kutsche, übrige Räume, Lautmalerei („Ding!“) als eigener Auftrag.
 
 ## Auftrag J: Kinderfiguren so groß wie das Spielkind (19.12.2026, Branch `strang/ansicht`)
 **Stand:** gebaut, getestet, nicht gepusht. Rückmeldung des Auftraggebers zum Ballettsaal: „Der Spieler ist sehr klein, die anderen eher zu groß.“ Ursache: `figurHoehe` (`ansicht/rein.js`) rechnete jede Figur mit `PROPORTION.ERWACHSEN` (1,27), auch Kinder.

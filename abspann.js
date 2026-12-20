@@ -33,7 +33,8 @@ const ABSPANN={
    'Musik im neuen Abenteuer (Celesta): stamperadam, freesound.org, CC0',
    'Summen: VocalSet, Wilkins, Seetharaman, Wahl, Pardo 2018 (Einzeltöne ausgeschnitten und bearbeitet), CC BY 4.0',
    'Noten (Abgleich der eigenen Abschrift): Nussknacker-Suite, Notensatz von Daniel Rosen bei IMSLP, CC BY-NC-SA 4.0',
-   'Notenschrift im Notenbild (Bravura, Umrisse eingebettet): Steinberg Media Technologies GmbH, Bravura 1.482 (SMuFL), SIL Open Font License 1.1']},
+   'Notenschrift im Notenbild (Bravura, Umrisse eingebettet): Steinberg Media Technologies GmbH, Bravura 1.482 (SMuFL), SIL Open Font License 1.1',
+   'Geräusche (Wind, Gemurmel, Glocke, Schlittenglöckchen, Kutsche): erzeugt mit ElevenLabs (Text-zu-Geräusch), 20.12.2026, KI-erzeugt, kommerzielle Nutzung im Tarif Starter']},
   {ueberschrift:'Nach der Erzählung',zeilen:[
    'E. T. A. Hoffmann: „Nussknacker und Mausekönig“ (1816)']},
   {ueberschrift:'Bilder',zeilen:[
