@@ -52,7 +52,8 @@ button.alt{background:transparent;color:var(--acc)}
 .befund{color:var(--warn);font-size:.9rem;margin:.1rem 0}
 .kand{display:block;border:1px solid var(--lin);border-radius:8px;padding:.3rem .5rem;margin:.35rem 0}
 .kand:has(input:checked){border-color:var(--gut);background:color-mix(in srgb,var(--gut) 8%,transparent)}
-.kand audio{width:100%;height:2rem;margin-top:.2rem}
+.hoer{margin-top:.25rem;padding:.2rem .7rem}.hoer.laeuft{background:var(--gut);border-color:var(--gut)}
+.unten audio{height:2rem;flex:1;min-width:14rem}
 .leer{color:var(--mut);font-style:italic}
 .wahl{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.4rem}.wahl input[type=text]{flex:1;min-width:12rem}
 .unten{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--lin);padding:.5rem 1rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
@@ -76,7 +77,7 @@ textarea{width:100%;min-height:8rem;font:13px/1.4 ui-monospace,Menlo,monospace;b
 <p>Die Auswahl liegt nur im Speicher dieses Browsers. Kopiere sie als Text und gib sie dem Werkzeug: <code>npm run vertonung -- uebernehmen --entscheidungen datei.json</code></p>
 <textarea id="json" readonly aria-label="Entscheidungen als JSON"></textarea>
 </main>
-<div class="unten"><button id="kopieren">Entscheidungen kopieren</button><button class="alt" id="loeschen">Alle Entscheidungen löschen</button><span class="klein" id="zaehler"></span></div>
+<div class="unten"><audio id="spieler" controls preload="none" aria-label="Gemeinsamer Player"></audio><button id="kopieren">Entscheidungen kopieren</button><button class="alt" id="loeschen">Alle Entscheidungen löschen</button><span class="klein" id="zaehler"></span></div>
 <script type="application/json" id="daten">__DATEN__</script>
 <script>
 "use strict";
@@ -97,6 +98,10 @@ const sichtbar=z=>{
   if(document.getElementById('fOffen').checked&&ent[z.hash]&&ent[z.hash].urteil)return false;
   if(document.getElementById('fKand').checked&&!z.kandidaten.length)return false;
   return true};
+/* Ein gemeinsamer Player statt eines Audio-Elements je Aufnahme: Hunderte Player auf einer Seite lasten den Browser aus. */
+const spieler=document.getElementById('spieler');
+const hoer=(hash,k,src)=>el('button',{class:'alt hoer',type:'button','data-z':hash,'data-k':k,'data-src':src,text:'▶ anhören'});
+function spiele(b){for(const x of document.querySelectorAll('.hoer.laeuft'))x.classList.remove('laeuft');b.classList.add('laeuft');spieler.src=b.dataset.src;return spieler.play()}
 function zeile(z){
   const e=ent[z.hash]||{},wurzel=el('div',{class:'zeile'+(z.auffaellig?' auffaellig':'')+(e.urteil?' '+e.urteil:''),id:'z-'+z.hash});
   const rechts=el('div');
@@ -106,7 +111,7 @@ function zeile(z){
   if(z.sprechfassung)rechts.append(el('div',{class:'fassung',text:z.sprechfassung}));
   for(const b of z.befunde)rechts.append(el('div',{class:'befund',text:'Sprechfassung: '+b}));
   for(const g of z.standGruende)if(z.stand==='veraltet')rechts.append(el('div',{class:'befund',text:'Veraltet: '+g}));
-  if(z.aktuell){rechts.append(el('div',{class:'klein',text:'Aufnahme in audio/vo (heutiger Stand):'}),el('audio',{controls:'',preload:'none',src:z.aktuell,'data-z':z.hash,'data-k':'aktuell'}))}
+  if(z.aktuell){rechts.append(el('div',{class:'klein',text:'Aufnahme in audio/vo (heutiger Stand):'}),hoer(z.hash,'aktuell',z.aktuell))}
   if(!z.kandidaten.length)rechts.append(el('div',{class:'leer',text:'Noch kein Kandidat.'}));
   for(const k of z.kandidaten){
     const radio=el('input',{type:'radio',name:'k-'+z.hash,value:k.id});radio.checked=e.kandidat===k.id;
@@ -116,7 +121,7 @@ function zeile(z){
     for(const g of k.gruende)box.append(el('div',{class:'befund',text:g}));
     if(k.zaehlen)box.append(el('div',{class:'klein',text:'Zählen: Abstände '+(k.zaehlen.abstaende||[]).join(', ')+' s, Eins '+(k.zaehlen.einsLauterDb===null?'?':k.zaehlen.einsLauterDb+' dB')+' lauter'}));
     if(k.mitschrift)box.append(el('div',{class:'klein',text:'Mitschrift: '+k.mitschrift}));
-    box.append(el('audio',{controls:'',preload:'none',src:k.datei,'data-z':z.hash,'data-k':k.id}));
+    box.append(hoer(z.hash,k.id,k.datei));
     rechts.append(box)}
   const grund=el('input',{type:'text',placeholder:'Grund (bei „neu erzeugen“ nötig)',value:e.grund||'','aria-label':'Grund'});
   grund.addEventListener('input',()=>{ent[z.hash]=Object.assign({},ent[z.hash],{grund:grund.value,sprecher:z.sprecher,kennung:z.kennungen[0]});merke();zaehle()});
@@ -137,13 +142,13 @@ function zeige(){
   for(const z of liste)box.append(zeile(z));
   document.getElementById('stand').textContent=liste.length+' von '+D.zeilen.length+' sichtbar';
   zaehle()}
-document.addEventListener('play',e=>{for(const a of document.querySelectorAll('audio'))if(a!==e.target)a.pause()},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hoer');if(!b)return;e.preventDefault();reihe=null;spieler.onended=null;spiele(b).catch(()=>{})});
 let reihe=null;
 document.getElementById('alle').addEventListener('click',()=>{
-  const liste=D.zeilen.filter(sichtbar).map(z=>{const e=ent[z.hash],k=(e&&e.kandidat)||(z.kandidaten[0]&&z.kandidaten[0].id)||'aktuell';return[...document.querySelectorAll('audio')].find(a=>a.dataset.z===z.hash&&a.dataset.k===k)}).filter(Boolean);let i=0;
-  const weiter=()=>{if(reihe!==weiter||i>=liste.length){reihe=null;return}const a=liste[i++];a.currentTime=0;a.onended=()=>{a.onended=null;weiter()};a.scrollIntoView({block:'center',behavior:'smooth'});a.play().catch(()=>{a.onended=null;weiter()})};
+  const liste=D.zeilen.filter(sichtbar).map(z=>{const e=ent[z.hash],k=(e&&e.kandidat)||(z.kandidaten[0]&&z.kandidaten[0].id)||'aktuell';return[...document.querySelectorAll('.hoer')].find(a=>a.dataset.z===z.hash&&a.dataset.k===k)}).filter(Boolean);let i=0;
+  const weiter=()=>{if(reihe!==weiter||i>=liste.length){reihe=null;spieler.onended=null;return}const b=liste[i++];spieler.onended=weiter;b.scrollIntoView({block:'center',behavior:'smooth'});spiele(b).catch(weiter)};
   reihe=weiter;weiter()});
-document.getElementById('stopp').addEventListener('click',()=>{reihe=null;for(const a of document.querySelectorAll('audio')){a.onended=null;a.pause()}});
+document.getElementById('stopp').addEventListener('click',()=>{reihe=null;spieler.onended=null;spieler.pause()});
 document.getElementById('kopieren').addEventListener('click',()=>{const t=document.getElementById('json');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}});
 document.getElementById('loeschen').addEventListener('click',()=>{if(confirm('Alle Entscheidungen dieser Seite löschen?')){ent={};merke();zeige()}});
 zeige();
