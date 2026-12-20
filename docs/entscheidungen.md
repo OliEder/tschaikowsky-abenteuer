@@ -207,3 +207,12 @@ Fünf Proben von ElevenLabs (Markt, vor dem Theater, Straße; je 20 Sekunden als
 - **Im Spiel deutlich leiser** als in der Hörprobe; Atmo bleibt Hintergrund.
 - **Einzelne Ereignisse gehören nicht in die Schleife:** Pferdekutschen, Glocken und Ähnliches werden als einzelne Geräusche erzeugt und vom Spiel dazugemischt (in unregelmäßigen Abständen), die Schleife trägt nur den gleichmäßigen Grund (Wind, Gemurmel).
 
+## 20.12.2026 (nachts): Auftrag für die Nacht, Abnahme vorweg
+
+Der Auftraggeber, wörtlich: „Erstelle, was man schon erstellen kann. Und die Abnahme gibt es jetzt mal vorweg.“ So verstanden und umgesetzt:
+
+- Die Texte von Akt 1 und Akt 2, die der Kern-Strang nach den Entscheidungen vom 19. und 20.12. fertig baut, gelten als abgenommen, sobald alle Tests grün sind; sie werden eingemischt, und ihre Aufnahmen dürfen erzeugt werden. Die Listen „vorher, nachher“ bekommt er trotzdem zum Nachlesen; was ihm nicht gefällt, wird nachträglich geändert und neu aufgenommen.
+- Aufnahmen werden als **Kandidaten** erzeugt und geprüft; ins Spiel (`audio/vo/`) kommen sie erst, wenn er sie auf der Abnahmeseite gehört hat. `fertig:true` setzt weiterhin nur er.
+- Grenzen: bei ElevenLabs nur das enthaltene Kontingent (keine Mehrkosten), bei Artlist das vorhandene Guthaben; nichts doppelt erzeugen.
+- Stimmen, die noch fehlen (Dirigent, Bühnenbauer, Händlerin, Pianist, Mäusekönig, Instrumentenbauer), werden als Entwürfe vorbereitet; gewählt wird von ihm.
+
