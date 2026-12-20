@@ -1193,4 +1193,4 @@ if(require.main===module){
   for(const w of e.warnungen)console.warn('Warnung: '+w);
   const sauber=bilanz();
   if(streng&&!sauber)process.exit(1)}
-module.exports={erzeuge,ohneStand,gitStand,mdEsc,esc};
+module.exports={erzeuge,ohneStand,gitStand,mdEsc,esc,ansichtQuellen,bedienTexte};

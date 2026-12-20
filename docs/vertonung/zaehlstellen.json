@@ -1,0 +1,89 @@
+{
+ "_hinweis": "Stellen mit Zählen (Liste B der Sprachdurchsicht 19.12.2026): Kennung → Stück im Katalog (raeume/katalog.js, KATALOG.melodien), woraus die Taktart folgt. Wo der Text ein Stück nennt, erkennt das Werkzeug es selbst. Nicht aufgeführte Zählsätze erkennt es am Muster „eins, zwei, drei“ und meldet die Taktart als „prüfen“. Die Antworttexte der Rätsel und die Texte der Bedienung (ansicht/) stehen nicht hier.",
+ "stellen": {
+  "MAR-spieler-44": {
+   "stueck": "marsch"
+  },
+  "ARB-tsch-53": {
+   "stueck": "marsch"
+  },
+  "ARB-klavier-06": {
+   "stueck": "marsch"
+  },
+  "ARB-klavier-07": {
+   "stueck": "walzer"
+  },
+  "ARB-notenpult-05": {
+   "stueck": "walzer"
+  },
+  "ARB-notenpult-07": {
+   "stueck": "marsch"
+  },
+  "ARB-notenpult2-05": {
+   "stueck": "marsch"
+  },
+  "ARB-notenpult2-07": {
+   "stueck": "walzer",
+   "hinweis": "nur ein Takt"
+  },
+  "ARB-notenpult3-07": {
+   "stueck": "marsch"
+  },
+  "ARB-notenpult3-08": {
+   "stueck": "walzer"
+  },
+  "ARB-notenpult4-08": {
+   "stueck": "walzer"
+  },
+  "ARB-notenpult5-08": {
+   "stueck": "walzer"
+  },
+  "ARB-notenpult6-08": {
+   "stueck": "walzer"
+  },
+  "ARB-notenpult7-07": {
+   "stueck": "marsch"
+  },
+  "ARB-notenpult8-07": {
+   "stueck": "walzer"
+  },
+  "BAL-iwanow_auftakt-01": {
+   "stueck": "trepak",
+   "hinweis": "Liste B: Trepak ist 2/4, die Probe fragt später nach zwei Schlägen; Vorschlag „Eins, zwei, eins, zwei, und hopp!“ (Text entscheidet der Auftraggeber)"
+  },
+  "BAL-sonja-03": {
+   "stueck": null,
+   "hinweis": "Liste B: Stück unbestimmt (sie übt die Clara); ein Stück nennen oder ohne Zahlen"
+  },
+  "BAL-kolja_bank-05": {
+   "stueck": "chinesisch"
+  },
+  "BAL-ersatz_wirtssohn-01": {
+   "stueck": "chinesisch"
+  },
+  "BAL-trepak_probe-02": {
+   "stueck": "trepak"
+  },
+  "BAL-trepak_probe-07": {
+   "stueck": "trepak"
+  },
+  "KUL-k1-05": {
+   "stueck": "walzer"
+  },
+  "LOG-prog7-02": {
+   "stueck": "walzer"
+  },
+  "KAF2-wirtssohn-16": {
+   "stueck": "chinesisch",
+   "hinweis": "Liste B (alte Kennung -12): Chinesischer Tanz, Kennung nach der Textkorrektur -16"
+  },
+  "TEE-teetochter-16": {
+   "stueck": "chinesisch",
+   "hinweis": "Liste B (alte Kennung -12): Chinesischer Tanz, Kennung nach der Textkorrektur -16"
+  },
+  "HAF-schiffsjunge-16": {
+   "stueck": "chinesisch",
+   "hinweis": "Liste B (alte Kennung -12): Chinesischer Tanz, Kennung nach der Textkorrektur -16"
+  }
+ }
+}

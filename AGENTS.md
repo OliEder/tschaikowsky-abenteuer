@@ -52,6 +52,7 @@ npm run test:e2e         # Browser-Tests (Playwright, eigener Port je Ordner): e
 npm run test:e2e:kurz    # alle Dateien außer den langen Durchspielen (423 Tests, rund 3 Minuten)
 npm run test:e2e:durchspiel  # nur durchspiel-akt1 bis -akt4 (12 Tests, rund 5 Minuten); läuft allein, weil nebenher belastete Rechner die Zeitgrenze (bis 600 s) reißen
 npx playwright test tests/e2e/raetsel/   # nur ein Bereich (eine Datei oder ein Ordner); am Ende steht die Zahl der Tests je Datei
+npm run vertonung -- liste --akt 1 --auch-unfertige   # Vertonung (kein Teil des Tors): Zeilen, Stand der Aufnahmen, geschätzte Credits; Befehle und Ablauf in docs/vertonung/README.md
 ```
 Browser-Läufe sind stumm: `playwright.config.js` startet Chromium mit `--mute-audio`; eigene Playwright-Skripte außerhalb von `npm run test:e2e*` setzen dieselbe Option (WebKit kennt sie nicht: dort den Ausgang per `addInitScript` über eine Verstärkung von 0 leiten). Niemals `pkill` oder `killall` (andere Sitzungen lassen Tests laufen). Erstmals pro Arbeitsordner `npm install`; fehlt der Browser für die Tests, einmal `npx playwright install chromium`. Zum Spielen: `python3 -m http.server <Port>` im Ordner. Jeder Arbeitsordner nimmt einen anderen Port (kern 8001, ansicht 8002, offline 8003, medien 8004, werkstatt 8005). Der Service Worker ist auf `localhost` aus, mit `?sw=1` an der Adresse an; danach bleibt er auf diesem Port an (Merkzeichen `nuss-sw` im `localStorage`), bis die Website-Daten gelöscht werden.
 
@@ -77,6 +78,7 @@ Die Dateien der Stränge `kern`, `ansicht`, `offline` folgen den Plänen in `doc
 | Stand je Strang | `docs/arbeit/<strang>.md` | nach jeder Aufgabe, im selben Commit |
 | Entwurf, Pläne | `docs/superpowers/` | nur auf Anweisung des Auftraggebers |
 | Herkunft von Bildern und Aufnahmen | `docs/medien.md` | bei jedem neuen Medium |
+| Vertonung (Besetzung der Stimmen, Aussprache, Sprechfassungen, Nachweis jeder Aufnahme in `audio/vo`) | `docs/vertonung/*.json` (von Hand, außer `aufnahmen.json`, das `npm run vertonung -- uebernehmen` schreibt), Ablauf in `docs/vertonung/README.md` | Neue Aufnahmen entstehen nur über das Werkzeug `tools/vertonung/` (Auftrag, Einsortieren, Prüfen, Abnahme, Übernehmen), nie von Hand in `audio/vo`; jede übernommene Aufnahme bekommt ihre Zeile in `aufnahmen.json`; eine Stimme, die in der Besetzung wechselt, macht ihre Aufnahmen „veraltet“ (`liste` zeigt es) |
 | Verworfene Erzeugungen, die schräg oder komisch sind (für Abspann oder eine versteckte Galerie) | `docs/medien-quellen/verworfen/<figur oder thema>--<name>.<endung>`, dazu je Datei eine Zeile in `docs/medien-quellen/verworfen/README.md` (was daran schräg ist, Dienst, Datum) | bei jeder Erzeugung: Wer ein Bild, eine Bildfolge oder ein Video verwirft, das zum Lachen ist, lädt es gleich dorthin, statt es zu löschen; ausgewählt wird später. Nicht ins Paket, nicht ins Inventar |
 | Verbrauch an Credits und Tokens | `docs/kosten.md` | nach jeder Sitzung mit Erzeugungen oder Agenten, durch die Integration |
 | Block „Stand“, Drehbuch | `README.md`, `STATUS.md`, `docs/drehbuch.*` | `npm run doku` nach jeder Änderung, geprüft von `npm test` |

@@ -1,0 +1,4 @@
+{
+ "_hinweis": "Von Hand gesetzte Sprechfassungen einzelner Sätze: Schlüssel = Hash des angezeigten Textes (tools/vertonung liste zeigt ihn). Wert = Text für alle Dienste oder {elevenlabs, artlist, anzahl, notiz}. Die Grundregel (dieselben Wörter wie der angezeigte Text, abgesehen von Anweisungen in eckigen Klammern, Lautschrift, Groß-/Kleinschreibung, Satzzeichen und weggelassener Lautmalerei) prüft ein Test.",
+ "saetze": {}
+}
