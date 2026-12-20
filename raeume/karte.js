@@ -8,8 +8,8 @@ const KARTE={
   theater:{name:'Mariinski-Theater',x:136,y:29,einstieg:['theater_aussen','strasse']},
   buchladen:{name:'Buchladen',x:80,y:75,einstieg:['buchladen_aussen','strasse']},
   /* Akt 2: sichtbar von Anfang an, gesperrt mit Auskunft, bis der Dirigent den Auftrag gibt (Freigabe-Schnitt nach Akt 1) */
-  suesswaren:{name:'Süßwarengeschäft',x:83,y:52,einstieg:['suesswaren_aussen','strasse'],braucht:['auftrag2'],sperrgrund:'E|Der Süßwarenladen hat heute erst ab der Probe im Theater geöffnet.'},
-  buehnenbau:{name:'Werkstatt des Bühnenbauers',x:97,y:28,einstieg:['buehnenbau_aussen','strasse'],braucht:['auftrag2'],sperrgrund:'E|Die Werkstatt des Bühnenbauers öffnet heute nur für Lieferungen aus dem Theater.'},
+  suesswaren:{name:'Süßwarengeschäft',x:83,y:52,einstieg:['suesswaren_aussen','strasse'],braucht:['auftrag2'],sperrgrund:'P|Der Süßwarenladen hat heute erst ab der Probe im Theater geöffnet.'},
+  buehnenbau:{name:'Werkstatt des Bühnenbauers',x:97,y:28,einstieg:['buehnenbau_aussen','strasse'],braucht:['auftrag2'],sperrgrund:'P|Die Werkstatt des Bühnenbauers öffnet heute nur für Lieferungen aus dem Theater.'},
   /* Akt 3: erscheinen nach dem Ende von Akt 2, gesperrt mit Auskunft, bis Akt 3 gebaut ist */
   hafen:{name:'Hafen',x:48,y:30,akt:3,spaeter:'E|Im Hafen wird bald eine geheimnisvolle Kiste aus Paris erwartet. Dieser Teil des Abenteuers kommt noch.',zeige:{wenn:['akt2_ende']},einstieg:['hafen','strasse'],braucht:['auftrag3'],sperrgrund:'E|Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet. Erst braucht Ballettmeister Iwanow deine Hilfe.'},
   instrumentenbauer:{name:'Instrumentenbauer',x:126,y:56,akt:3,spaeter:'E|Beim Instrumentenbauer wird gehämmert und gestimmt. Dieser Teil des Abenteuers kommt noch.',zeige:{wenn:['akt2_ende']},einstieg:['instrumentenbauer_aussen','strasse'],braucht:['auftrag3'],sperrgrund:'E|Beim Instrumentenbauer wird gehämmert und gestimmt. Erst braucht Ballettmeister Iwanow deine Hilfe.'},

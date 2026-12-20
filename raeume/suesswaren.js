@@ -14,7 +14,7 @@ RAEUME.suesswaren={titel:'Süßwarenladen',bild:'img/szenen/suesswaren.jpg',fert
        {text:'Brauchen Sie Hilfe?',braucht:['auftrag2'],nicht:['abgelegt:buehnenbau_aussen.tor'],weiter:'hilfe'},
        {text:'Was hat Süßes mit dem Ballett zu tun?',braucht:['blatt3_benannt'],weiter:'taenze'},
        {text:'Auf Wiedersehen!',ende:true}]},
-     taenze:{lines:['H|Im Reich der Süßigkeiten tanzen Schokolade, Kaffee und Tee, jeder einen Tanz aus einem fernen Land.','H|Und beim Tanz der Rohrflöten tanzt in vielen Aufführungen Marzipan. In meiner Marzipanschachtel habe ich etwas gesehen …'],wissen:'suessigkeiten',
+     taenze:{lines:['H|Im Reich der Süßigkeiten tanzen Schokolade, Kaffee und Tee, jeder einen Tanz aus einem fernen Land.','H|Und beim Tanz der Rohrflöten tanzt das Marzipan. In meiner Marzipanschachtel habe ich etwas gesehen …'],wissen:'suessigkeiten',
        verweis:['H|Jede Süßigkeit hat ihren Tanz, und in der Marzipanschachtel steckt etwas.'],optionen:[
        {text:'Ich schaue nach!',ende:true}]},
      hilfe:{lines:['H|Oh ja! Diese Requisiten müssen in die Werkstatt des Bühnenbauers: Zuckerstangen aus Holz und Bonbons aus Papier.','H|Er macht das Tor nur auf, wenn jemand etwas bringt. Nimmst du sie mit?'],optionen:[
@@ -35,14 +35,14 @@ RAEUME.suesswaren={titel:'Süßwarenladen',bild:'img/szenen/suesswaren.jpg',fert
     raetsel:{reihenfolge:'klangstaebe',instrument:'glockenspiel',frage:['H|Mein Glockenspiel ist auseinandergefallen! Kannst du die Stäbe von tief nach hoch legen? Tipp sie an, dann klingen sie.'],
      karten:[{id:'stab_c6',ton:'c6',klang:'audio/spiel/glockenspiel/c6.mp3',laenge:12,text:'ein sehr langer Stab'},{id:'stab_e6',ton:'e6',klang:'audio/spiel/glockenspiel/e6.mp3',laenge:10.7,text:'ein langer Stab'},
       {id:'stab_g6',ton:'g6',klang:'audio/spiel/glockenspiel/g6.mp3',laenge:9.8,text:'ein kurzer Stab'},{id:'stab_c7',ton:'c7',klang:'audio/spiel/glockenspiel/c7.mp3',laenge:8.5,text:'ein sehr kurzer Stab'}],
-     falsch:['H|Hör noch einmal hin: Der längste Stab klingt am tiefsten, der kürzeste am höchsten.']},
+     falsch:['H|Hör noch einmal hin: Lange Stäbe klingen tiefer als kurze.','H|Der längste Stab klingt am tiefsten. Er kommt als Erster.','H|Der längste Stab kommt als Erster, der kürzeste als Letzter. Dazwischen hörst du die Reihenfolge selbst.']},
     nach:['H|Von tief nach hoch, wunderbar! Und schau: Dieses Notenpapier hatte ich zu einer Bonbontüte gefaltet. Gehört es dir?'],
     hinweise:['P|Auf dem Ladentisch liegen kleine Metallstäbe.','P|Tipp die Stäbe an. Welcher klingt tief, welcher hoch?','P|Der längste Stab klingt am tiefsten. Leg sie vom längsten bis zum kürzesten.']},
    /* Stück C von Blatt 4: in der Marzipanschachtel (welche Süßigkeit tanzt beim Tanz der Rohrflöten?) */
    {id:'schachtel',art:'raetsel',x:120,y:55,cap:'Marzipanschachtel',flaeche:[[114,51,138,64]],zeige:{wenn:['blatt3_benannt']},braucht:['gelernt:suessigkeiten'],gibt:'blatt4_c',
     sperrgrund:'H|Das sind meine Geschenkschachteln. Frag mich ruhig, was Süßes mit dem Ballett zu tun hat!',
     nachFund:[{hat:['blatt4_a'],ohne:['blatt4_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_b'],ohne:['blatt4_a'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt4_a','blatt4_b'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
-    raetsel:{choice:'Welche Süßigkeit tanzt in vielen Aufführungen beim Tanz der Rohrflöten?',a:['Marzipan','Schokolade','Tee'],
+    raetsel:{choice:'Welche Süßigkeit tanzt beim Tanz der Rohrflöten?',a:['Marzipan','Schokolade','Tee'],
      why:'H|Schokolade, Kaffee und Tee haben schon ihre eigenen Tänze. Welche Süßigkeit bleibt übrig?'},
     nach:['H|Marzipan, genau! Und schau: In der Marzipanschachtel liegt tatsächlich ein Notenstück.'],
     hinweise:['P|Auf dem Ladentisch stehen Geschenkschachteln.','P|Die Händlerin weiß, welche Süßigkeit zu welchem Tanz gehört.','P|Frag die Händlerin, was Süßes mit dem Ballett zu tun hat. Dann öffne die Schachtel mit dem Marzipan.']},

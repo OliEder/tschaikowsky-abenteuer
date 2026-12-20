@@ -64,11 +64,11 @@ Steht als Figur im Raum in: `ballettsaal`; Sprecher N (Sprechblasen). Standbilde
 
 ## Korrepetitor (`korrepetitor`)
 
-Steht als Figur im Raum in: `ballettsaal`. Standbilder: 1, Bildfolgen: 1; unbenutzt: 1.
+Steht als Figur im Raum in: `ballettsaal`; Sprecher A (Sprechblasen). Standbilder: 1, Bildfolgen: 1; unbenutzt: 1.
 
 | Datei | Art, Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
-| `img/fig/korrepetitor.webp` | Standbild 345×620 | 47 | Korrepetitor: Mann mit Brille und Weste, sitzt auf einem Klavierhocker, Arme zum Spielen vorgestreckt. | `ballettsaal.orte[korrepetitor].figur` |
+| `img/fig/korrepetitor.webp` | Standbild 345×620 | 47 | Korrepetitor: Mann mit Brille und Weste, sitzt auf einem Klavierhocker, Arme zum Spielen vorgestreckt. | `ballettsaal.orte[korrepetitor].figur`, `Sprechblase (FIG in app.js)` |
 | `img/anim/fig/korrepetitor-ruhe.webp` | Bildfolge 8 × 360×640 | 261 | Ruhebewegung im Stehen (atmen, Kopf neigt sich, einmal blinzeln), 8 Bilder, Schleife; wippt laut werkstatt/atmen zu stark; noch nicht im Spiel. | **unbenutzt** |
 
 ## Matrose (`matrose`)
