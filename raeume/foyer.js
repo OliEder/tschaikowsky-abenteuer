@@ -18,7 +18,7 @@ RAEUME.foyer={titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:fals
      /* B12 (K32): Das Kind fragt gleich nach dem Mäusekönig (Pflichtfrage der geführten Szene); die Szene läuft nur einmal, danach lässt sich das nicht mehr fragen. */
      weg:{lines:['T|Meine Notenblätter sind verschwunden! Bald ist die Aufführung, und ohne Noten kann das Orchester nicht spielen.','T|Zuletzt hatte ich sie auf dem Christbaummarkt. Wenn du mich fragst: Das war der Mäusekönig.'],wissen:'christbaummarkt',optionen:[
        {text:'Der Mäusekönig?',weiter:'koenig'}]},
-     koenig:{lines:['T|In der Geschichte vom Nussknacker will der Mäusekönig immer etwas haben, mal Zuckerwerk, mal Marzipan.','T|Warum also nicht meine Noten? Nun ja, vielleicht ist er auch unschuldig.'],optionen:[
+     koenig:{lines:['T|In der Geschichte vom Nussknacker will der Mäusekönig immer etwas haben, mal Zuckerwerk, mal Marzipan.','T|Warum also nicht meine Noten? Nun ja, vielleicht ist er unschuldig.'],optionen:[
        /* die einzige Antwort mit dem Stadtplan (jede gebende Antwort zählt im Suchlauf eigens); gibt hängt an Antworten, nicht an Knoten:
           die Ansicht zeigt den Stadtplan in der Leiste erst nach den Zeilen des Knotens karte */
        {text:'Kann ich Ihnen helfen?',setzt:['kennt_tsch','hat_karte','blatt_geklaut','kennt_ballett'],gibt:'karte',weiter:'karte'}]},

@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit a7b31bf vom 2026-12-20
+Stand der Daten: Commit a65f3fd vom 2026-12-20
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -127,7 +127,7 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
           - Das Kind: **„Der Mäusekönig?“**
             - <a id="kn-foyer-tsch_anfang-koenig"></a>**Abschnitt „Der Mäusekönig?“** `koenig`
               - `FOY-tsch_anfang-07` **Tschaikowski:** In der Geschichte vom Nussknacker will der Mäusekönig immer etwas haben, mal Zuckerwerk, mal Marzipan. _(Aufnahme)_
-              - `FOY-tsch_anfang-08` **Tschaikowski:** Warum also nicht meine Noten? Nun ja, vielleicht ist er auch unschuldig. _(Aufnahme)_
+              - `FOY-tsch_anfang-08` **Tschaikowski:** Warum also nicht meine Noten? Nun ja, vielleicht ist er unschuldig.
               - Das Kind: **„Kann ich Ihnen helfen?“**
                 - → Das Kind kennt Tschaikowski: Er ist der Komponist und bittet um Hilfe. Das Kind hat den Stadtplan; draußen öffnet sich damit die Stadtkarte. Das Kind weiß, dass die Notenblätter verschwunden sind. Das Kind weiß, dass „Der Nussknacker“ ein Ballett ist. Das Kind bekommt „Stadtplan“.
                 - → weiter bei „Der Stadtplan und die Bitte“ ([steht unten](#kn-foyer-tsch_anfang-karte))
@@ -6781,7 +6781,7 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Verschiedene Zeilen | 1324 |
 | Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1536 |
 | Gegenprobe mit welt.js (Stellen) | 1536 |
-| Zeilen mit eigener Aufnahme | 595 |
+| Zeilen mit eigener Aufnahme | 594 |
 | Einträge „Gelernt“ | 62 |
 | Melodien | 10 |
 | Instrumente | 10 |
@@ -6790,6 +6790,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit a7b31bf vom 2026-12-20
+Stand der Daten: Commit a65f3fd vom 2026-12-20
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

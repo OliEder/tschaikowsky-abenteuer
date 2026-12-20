@@ -115,12 +115,12 @@ Dateiname = Hash des Satzes (Verfahren: `STATUS.md`, „Text ändern“). Zahl j
 
 | Sprecher | Aufnahmen |
 |---|---|
-| Tschaikowski | 234 |
+| Tschaikowski | 233 |
 | Pip, die Maus | 168 |
 | Drehorgelspieler | 53 |
 | Erzählerin | 52 |
 | Text ohne Sprecherzeichen (Antwort, Frage, Karte) | 49 |
-| ohne Text in den heutigen Daten (bisherige Reise oder früherer Wortlaut) | 43 |
+| ohne Text in den heutigen Daten (bisherige Reise oder früherer Wortlaut) | 44 |
 | Buchhändler | 24 |
 | Mäusekönig | 8 |
 | Kleiner Nussknacker | 7 |

@@ -1,5 +1,5 @@
 {
- "version": "401b38312c48",
+ "version": "0907d9d3295c",
  "grund": [
   "index.html",
   "welt.css",
@@ -1200,7 +1200,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 71371213,
+  "grund": 71371208,
   "musik": 0
  },
  "summen": {
@@ -1214,7 +1214,7 @@
   "raeume/buero.js": "9c907ec1cc",
   "raeume/arbeitszimmer.js": "5199e630a4",
   "raeume/buchladen.js": "9368c870cb",
-  "raeume/foyer.js": "b94aef5ffc",
+  "raeume/foyer.js": "ac9b4ae699",
   "raeume/theater_aussen.js": "ae5066711b",
   "raeume/plakatwand.js": "ef8eff30c1",
   "raeume/buchladen_aussen.js": "17b959dcea",
