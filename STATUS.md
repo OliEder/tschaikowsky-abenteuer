@@ -4,7 +4,7 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 
 <!-- stand:anfang -->
 <!-- Erzeugt mit `npm run doku` (tools/stand.js). Nicht von Hand ändern, nach einem Merge neu erzeugen. -->
-**Stand dieses Branches:** Version 0.31.0 vom 20.12.2026 · 24 Räume der Spielwelt · freigegeben: Akt 1 „Ankunft und Auftrag“, Akt 2 „Durch den Schnee ins Süßigkeitenreich“, Akt 3 „Im Reich der Süßigkeiten“, Akt 4 „Orchester und Uraufführung“ · noch gesperrt: keine
+**Stand dieses Branches:** Version 0.32.0 vom 20.12.2026 · 24 Räume der Spielwelt · freigegeben: Akt 1 „Ankunft und Auftrag“, Akt 2 „Durch den Schnee ins Süßigkeitenreich“, Akt 3 „Im Reich der Süßigkeiten“, Akt 4 „Orchester und Uraufführung“ · noch gesperrt: keine
 <!-- stand:ende -->
 
 ## Karte
@@ -65,7 +65,9 @@ Jeder geänderte Text braucht eine neue Sprachaufnahme. Stimmen (Artlist): Erzä
 **Vertonung seit 20.12.2026 (Werkzeug `tools/vertonung/`, Ablauf in `docs/vertonung/README.md`):** Aufnahmen entstehen nicht mehr einzeln von Hand. `npm run vertonung -- liste|auftrag|einsortieren|pruefen|abnahme|uebernehmen`: Die Agentensitzung erzeugt nach der Auftragsliste mit Artlist und ElevenLabs (MCP, kein Schlüssel im Projekt), das Werkzeug sortiert ein (Tempo, Stille, Lautheit auf den Mittelwert der vorhandenen Aufnahmen), prüft (mit Whisper, wenn vorhanden), zeigt eine Abnahmeseite und übernimmt die gewählten Kandidaten nach `audio/vo/<hash>.mp3` samt Nachweis in `docs/vertonung/aufnahmen.json`. Besetzung, Aussprache, Lautmalerei, Zählstellen und von Hand gesetzte Sprechfassungen stehen in `docs/vertonung/*.json`. Kandidaten liegen in `vertonung-arbeit/` (nicht im Git). Die ältere Angabe zu den Stimmen oben (Susi, Curiosity, Professor, Keen) gilt nur für die vorhandenen Aufnahmen; die gewählten Stimmen stehen in `besetzung.json`.
 
 ## Stand der Spielwelt (Version und freigegebene Akte: Block oben)
-**Veröffentlicht (20.12.2026):** 0.31.0: Atmo-Töne für die Straßen und den Markt (`ansicht/atmo.js`, `audio/atmo/`, im Paket; Musik und Rätsel haben Vorrang, Sprache senkt auf ein Drittel; Gesamtfaktor `ATMO_PEGEL`), Werkzeug für die Vertonung (`npm run vertonung`, `docs/vertonung/`), Regel 11 um erzeugte Aufnahmen ergänzt. Tor: `npm test` 1 875 grün, kurz 555 (eine Datei unter Last einmal rot, einzeln 7 von 7 grün), Durchspiel 12 grün.
+**Veröffentlicht (20.12.2026):** 0.32.0: Texte von Akt 1 und 2 nach den Entscheidungen vom 19. und 20.12. („Figuren statt Erzählerin“, kleiner Nussknacker `X` und Pianist `A` als Sprecher, Rückmeldungen der Ordnen- und Zuordnen-Rätsel in Stufen ohne ganze Lösung in allen Akten, kein Zeitbruch, Celesta „wie aus Glas“, Dirigent erklärt die Familien früher). Vom Auftraggeber vorweg abgenommen (20.12.). Tor: `npm test` 1 877, kurz 555, Durchspiel 12, alle grün. Aufnahmen für Akt 1 als Kandidaten in Arbeit (`vertonung-arbeit/`, nicht im Git).
+
+**Zuvor veröffentlicht (20.12.2026):** 0.31.0: Atmo-Töne für die Straßen und den Markt (`ansicht/atmo.js`, `audio/atmo/`, im Paket; Musik und Rätsel haben Vorrang, Sprache senkt auf ein Drittel; Gesamtfaktor `ATMO_PEGEL`), Werkzeug für die Vertonung (`npm run vertonung`, `docs/vertonung/`), Regel 11 um erzeugte Aufnahmen ergänzt. Tor: `npm test` 1 875 grün, kurz 555 (eine Datei unter Last einmal rot, einzeln 7 von 7 grün), Durchspiel 12 grün.
 
 **Zuvor veröffentlicht (20.12.2026):** 0.30.0: Textkorrekturen nach zwei Durchsichten (222 Zeilen; Gesprächsschleifen aufgelöst, keine Verweise mehr auf schon Gewusstes, Sprachfehler, Iwanows Zählen im Zweiertakt), Teedame aus England, Kinderfiguren so groß wie das Spielkind (`KIND_FAKTOR`), in der Werkstatt die Harfe mit Lichtfigur, Papier-Reitern und neuem Stimmschlüssel, Übersicht der Test- und Dokuseiten (`docs/index.html`), Browser-Tests stumm. Tor: `npm test` 1 853, kurz 541, Durchspiel 12, alle grün. Noch nicht darin: Atmo-Töne, Texte „Figuren statt Erzählerin“, Vertonung.
 

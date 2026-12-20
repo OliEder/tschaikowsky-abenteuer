@@ -2,6 +2,19 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.32.0',datum:'20.12.2026',
+  neu:['Die versteckten Nussknacker sprechen jetzt selbst mit dir.',
+   'In den ersten beiden Teilen erklären dir die Menschen im Raum, was sie am besten kennen: der Dirigent das Orchester, die Händlerin ihre Süßigkeiten, der Bühnenbauer seine Kulissen, Grischa seine Drehorgel. Auch der Pianist im Ballettsaal sagt jetzt etwas.'],
+  besser:['Ordnest du etwas falsch, bekommst du einen Hinweis statt der ganzen Lösung. Beim nächsten Versuch wird der Hinweis deutlicher.',
+   'Die Erzählerin spricht weniger dazwischen. Pip sagt dir, warum eine Tür noch zu ist oder etwas nicht passt.',
+   'Die Celesta und der Tanz der Zuckerfee klingen überall „zart und geheimnisvoll, wie aus Glas“. „Wie kleine Glöckchen“ klingt nur noch das Glockenspiel.',
+   'Niemand spricht mehr von „vielen Aufführungen“: Das Ballett wird ja erst uraufgeführt.',
+   'Der Dirigent erklärt gleich beim ersten Mal, was Streicher und Holzbläser sind.'],
+  bekannt:['Die neuen und geänderten Sätze sind noch nicht vertont. Die Aufnahmen für den ersten Teil sind in Arbeit.',
+   'Das Rätsel mit den Kulissen beim Bühnenbauer wird noch umgebaut.',
+   'Ob die Geräusche der Stadt auf deinem Gerät angenehm leise sind, hat noch niemand außer uns ausprobiert.',
+   'An Triangel, Tamburin, Trommel und Becken spielst du den Marsch noch in Zweierschlägen (eins, zwei, eins, zwei).',
+   'Beim Zusammensetzen der Notenblätter sind manche Streifen sehr lang. Ein neues Puzzle ersetzt sie bald.']},
  {version:'0.31.0',datum:'20.12.2026',
   neu:['Draußen hörst du jetzt leise die Stadt: Wind auf den Straßen, ab und zu eine ferne Glocke, und auf dem Markt Stimmengewirr und Schlittenglöckchen. Sobald Musik spielt oder jemand spricht, wird es still.'],
   besser:[],
