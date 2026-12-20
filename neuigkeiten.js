@@ -2,6 +2,17 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.30.0',datum:'20.12.2026',
+  neu:['Die Teedame kommt jetzt aus England. Frag sie nach ihrem Tee: Sie erzählt, wie er nach Russland und nach England reist. Eine Tasse darfst du auch annehmen.'],
+  besser:['Gespräche fangen nach „Danke!“ nicht mehr von vorn an. Sprichst du jemanden noch einmal an, begrüßt er dich kurz, und beantwortete Fragen sind weg.',
+   'Niemand sagt dir mehr, dass du etwas schon weißt oder dass es im Notizbuch steht. Wo ein Rätsel noch offen ist, bekommst du einen neuen Hinweis in anderen Worten.',
+   'Viele Sätze sind kürzer und klarer, Tippfehler sind berichtigt.',
+   'Die Kinder im Ballettsaal, im Kaffeehaus, in der Teestube und im Hafen sind jetzt so groß wie du, nicht mehr so groß wie die Erwachsenen.',
+   'Iwanow zählt nach dem Trepak in Zweiern: „Eins, zwei, eins, zwei, und hopp!“'],
+  bekannt:['An Triangel, Tamburin, Trommel und Becken spielst du den Marsch noch in Zweierschlägen (eins, zwei, eins, zwei).',
+   'Beim Zusammensetzen der Notenblätter sind manche Streifen sehr lang. Ein neues Puzzle ersetzt sie bald.',
+   'In der einfachen Fassung spielt die Begleitung noch das Original.',
+   'Die neuen und geänderten Sätze sind noch nicht vertont. Die Aufnahmen kommen mit einer der nächsten Versionen.']},
  {version:'0.29.2',datum:'19.12.2026',
   neu:['Im Notenspiel steht über den Noten, wie man zählt: bei schnellen Noten „1 te und te“, bei Triolen „1 tri o“.'],
   besser:['Im Notenspiel haben schnelle Noten jetzt genug Platz: Jede Note steht einzeln, und Pausen liegen nicht mehr auf anderen Zeichen.',
