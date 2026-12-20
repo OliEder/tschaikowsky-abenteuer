@@ -1,5 +1,5 @@
 {
- "version": "33b54102e8ff",
+ "version": "88a87b14373a",
  "grund": [
   "index.html",
   "welt.css",
@@ -136,6 +136,7 @@
   "audio/vo/11042cc4.mp3",
   "audio/vo/1147659b.mp3",
   "audio/vo/12392af5.mp3",
+  "audio/vo/126fc5b6.mp3",
   "audio/vo/12a728c1.mp3",
   "audio/vo/12be2cfe.mp3",
   "audio/vo/12f00033.mp3",
@@ -1517,7 +1518,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 84859825,
+  "grund": 84899280,
   "musik": 0
  },
  "summen": {
@@ -1527,7 +1528,7 @@
   "rechtliches.html": "8dafe6bf7b",
   "data.js": "f6f945c705",
   "raeume/_anfang.js": "132f1297bb",
-  "raeume/markt.js": "8a0d7a16d6",
+  "raeume/markt.js": "ae10c93abd",
   "raeume/buero.js": "9c907ec1cc",
   "raeume/arbeitszimmer.js": "5199e630a4",
   "raeume/buchladen.js": "9368c870cb",
@@ -1656,6 +1657,7 @@
   "audio/vo/11042cc4.mp3": "da4a3291c4",
   "audio/vo/1147659b.mp3": "dbb68068c6",
   "audio/vo/12392af5.mp3": "0666c9f302",
+  "audio/vo/126fc5b6.mp3": "987a6e7e8b",
   "audio/vo/12a728c1.mp3": "b6341299b4",
   "audio/vo/12be2cfe.mp3": "d9f5db08e0",
   "audio/vo/12f00033.mp3": "26a9658288",

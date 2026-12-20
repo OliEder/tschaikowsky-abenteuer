@@ -657,7 +657,7 @@ test('Grischa: erst nach dem Kennenlernen die Fragen; drei Zustände des Tipps: 
   /* Zustände b1 und b2 gibt es nur mit offenem Schloss nicht: bei offenem Schloss jedes Gelernte egal */
   /* Vorstellung: Theaterfrage nur im Zustand (a) */
   const v=amMarkt();spiele(v,gruss(v),'Ja, gern!','Geschafft!','Gern geschehen!','Vielen Dank!');
-  assert.deepEqual(optTexte(v,'vorstellung'),['Kennen Sie jemanden vom Theater, Grischa?','Wie heißt Ihre Drehorgel?','Freut mich, Grischa!']);
+  assert.deepEqual(optTexte(v,'vorstellung'),['Kennen Sie jemanden vom Theater, Grischa?','Haben Sie hier Papier gesehen, Grischa?','Wie heißt Ihre Drehorgel?','Freut mich, Grischa!']);
   spiele(v,'vorstellung','Kennen Sie jemanden vom Theater, Grischa?','Danke für den Tipp, Grischa!');
   assert.ok(!optTexte(v,'vorstellung').some(t=>THEATER.test(t)),'schon gehört: weg');
   /* Papier: nur einmal mit Auskunft, danach weg; nur eine Nachfrage in eigenen Worten, die gleich folgt; nach dem Fund weg */

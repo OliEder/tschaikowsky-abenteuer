@@ -54,7 +54,7 @@ ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 <p class="warnung">Achtung, verrät alle Lösungen.</p>
 <p>Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten des Spiels (<code>raeume.js</code>). Jede gesprochene Zeile steht hier mit Sprecher und einer festen Kennung (zum Beispiel <code>MAR-stand-01</code>: Raum, Ort, laufende Nummer). Was das Kind als Antwort auswählt, steht in Anführungszeichen hinter „Das Kind“.</p>
 <p>Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.</p>
-<p class="stand">Stand der Daten: Commit cfa81b3 vom 2026-12-20</p>
+<p class="stand">Stand der Daten: Commit fde6a3c vom 2026-12-21</p>
 <h2 id="ueberblick">Überblick: der rote Faden der Akte</h2>
 <div class="tw"><table><thead><tr><th>Akt</th><th>Titel</th><th>im Spiel</th><th>Ziel</th><th>Räume</th></tr></thead><tbody><tr><td><b>Akt 1</b></td><td>Ankunft und Auftrag</td><td>freigegeben</td><td>Notenblatt 1, Notenblatt 2 benannt</td><td>Foyer des Theaters, Vor dem Mariinski-Theater, An der Plakattafel, Christbaummarkt, Theaterbüro, Tschaikowskis Arbeitszimmer, Vor dem Buchladen, Buchladen</td></tr><tr><td><b>Akt 2</b></td><td>Durch den Schnee ins Süßigkeitenreich</td><td>freigegeben</td><td>Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4 benannt</td><td>Ballettsaal, Zuschauerraum, Orchestergraben, Vor dem Süßwarengeschäft, Süßwarenladen, Vor der Werkstatt des Bühnenbauers, Werkstatt des Bühnenbauers</td></tr><tr><td><b>Akt 3</b></td><td>Im Reich der Süßigkeiten</td><td>freigegeben</td><td>Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4, Notenblatt 5, Notenblatt 6 benannt</td><td>Vor dem Kaffeehaus, Kaffeehaus „Zur Silbernen Kanne“, Teestube, Hafen, Vor der Werkstatt des Instrumentenbauers, Werkstatt des Instrumentenbauers</td></tr><tr><td><b>Akt 4</b></td><td>Orchester und Uraufführung</td><td>freigegeben</td><td>Notenblatt 1, Notenblatt 2, Notenblatt 3, Notenblatt 4, Notenblatt 5, Notenblatt 6, Notenblatt 7, Notenblatt 8 benannt</td><td>Probebühne, Kulissenlager unter der Bühne, Loge</td></tr></tbody></table></div>
 <p>Das ganze Spiel hat 8 Notenblätter; der Abschluss jedes Akts zählt, wie viele davon gerettet sind (zum Beispiel „2 von 8“). Was das Spiel beim Abschluss eines Akts zeigt und sagt, steht dort, wo der Akt endet (siehe „Abschluss von Akt …“).</p>
@@ -431,6 +431,8 @@ ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 <div class="e ziel" style="--d:6">→ Ende des Gesprächs</div>
 <div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Das verrate ich nicht!“</b></div>
 <div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Haben Sie hier Papier gesehen, Grischa?“</b> <span class="bed">(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)</span></div>
+<div class="e ziel" style="--d:2">→ weiter bei „Das Blatt Papier“ (<a href="#kn-markt-spieler-blatt">steht oben</a>)</div>
 <div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“</b></div>
 <div class="e wirk" style="--d:2">Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).</div>
 <div class="e kn" id="kn-markt-spieler-weiter1" style="--d:2">Abschnitt „Weiter1“ <code>weiter1</code></div>
@@ -455,6 +457,8 @@ ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 <div class="e ziel" style="--d:4">→ weiter bei „Das Blatt Papier“ (<a href="#kn-markt-spieler-blatt">steht oben</a>)</div>
 <div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Das verrate ich nicht!“</b></div>
 <div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Haben Sie hier Papier gesehen, Grischa?“</b> <span class="bed">(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)</span></div>
+<div class="e ziel" style="--d:2">→ weiter bei „Das Blatt Papier“ (<a href="#kn-markt-spieler-blatt">steht oben</a>)</div>
 <div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“</b></div>
 <div class="e wirk" style="--d:2">Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).</div>
 <div class="e ziel" style="--d:2">→ weiter bei „Weiter1“ (<a href="#kn-markt-spieler-weiter1">steht oben</a>)</div>
@@ -481,6 +485,8 @@ ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 <div class="e ziel" style="--d:4">→ weiter bei „Das Blatt Papier“ (<a href="#kn-markt-spieler-blatt">steht oben</a>)</div>
 <div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Das verrate ich nicht!“</b></div>
 <div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Haben Sie hier Papier gesehen, Grischa?“</b> <span class="bed">(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)</span></div>
+<div class="e ziel" style="--d:2">→ weiter bei „Das Blatt Papier“ (<a href="#kn-markt-spieler-blatt">steht oben</a>)</div>
 <div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“</b></div>
 <div class="e wirk" style="--d:2">Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).</div>
 <div class="e ziel" style="--d:2">→ weiter bei „Weiter1“ (<a href="#kn-markt-spieler-weiter1">steht oben</a>)</div>
@@ -635,6 +641,8 @@ ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 <div class="e z s-D" id="z-MAR-spieler-53" style="--d:1"><a class="k" href="#z-MAR-spieler-53">MAR-spieler-53</a><span class="sp">Drehorgelspieler</span><span class="tx">Viele Leute vom Theater kaufen bei mir Mandeln. <span class="tag">Aufnahme</span></span></div>
 <div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Kennen Sie jemanden vom Theater, Grischa?“</b> <span class="bed">(nur, wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist)</span></div>
 <div class="e ziel" style="--d:2">→ weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ (<a href="#kn-markt-spieler-gehilfe">steht oben</a>)</div>
+<div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Haben Sie hier Papier gesehen, Grischa?“</b> <span class="bed">(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)</span></div>
+<div class="e ziel" style="--d:2">→ weiter bei „Das Blatt Papier“ (<a href="#kn-markt-spieler-blatt">steht oben</a>)</div>
 <div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Wie heißt Ihre Drehorgel?“</b></div>
 <div class="e kn" id="kn-markt-spieler-scharmanka" style="--d:2">Abschnitt „Scharmanka“ <code>scharmanka</code></div>
 <div class="e z s-D" id="z-MAR-spieler-54" style="--d:3"><a class="k" href="#z-MAR-spieler-54">MAR-spieler-54</a><span class="sp">Drehorgelspieler</span><span class="tx">Das ist eine Scharmanka. So heißt die Drehorgel bei uns in Russland. <span class="tag">Aufnahme</span></span></div>
@@ -2141,7 +2149,7 @@ ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 <div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Was tanzt du?“</b></div>
 <div class="e kn" id="kn-ballettsaal-warja-tanz" style="--d:2">Abschnitt „Tanz“ <code>tanz</code></div>
 <div class="e z s-W" id="z-BAL-warja-03" style="--d:3"><a class="k" href="#z-BAL-warja-03">BAL-warja-03</a><span class="sp">Warja</span><span class="tx">Ich bin eine Schneeflocke! Wir wirbeln über die Bühne, so schnell wir können.</span></div>
-<div class="e z s-W" id="z-BAL-warja-04" style="--d:3"><a class="k" href="#z-BAL-warja-04">BAL-warja-04</a><span class="sp">Warja</span><span class="tx">Iwanow ruft dann immer: Leichter, Warja, leichter!</span></div>
+<div class="e z s-W" id="z-BAL-warja-04" style="--d:3"><a class="k" href="#z-BAL-warja-04">BAL-warja-04</a><span class="sp">Warja</span><span class="tx">Iwanow ruft dann immer: Leichter, Warja, leichter! <span class="tag">Aufnahme</span></span></div>
 <div class="e antwort" style="--d:3"><span class="sp">Das Kind</span><b>„Viel Spaß!“</b></div>
 <div class="e ziel" style="--d:4">→ Ende des Gesprächs</div>
 <div class="e antwort" style="--d:1"><span class="sp">Das Kind</span><b>„Bis später!“</b></div>
@@ -4476,8 +4484,8 @@ ul.bedien{padding-left:1.2rem}ul.bedien .wo{color:var(--mut);font-size:.85rem}
 <p>Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.</p>
 </div>
 <h2 id="zahlen">Zahlen und Stand</h2>
-<div class="tw"><table><thead><tr><th>Was</th><th>Anzahl</th></tr></thead><tbody><tr><td>Räume</td><td>24</td></tr><tr><td>Orte</td><td>194</td></tr><tr><td>Gespräche</td><td>27</td></tr><tr><td>Gesprächsabschnitte</td><td>206</td></tr><tr><td>Antworten des Kindes in Gesprächen</td><td>316</td></tr><tr><td>Gesprochene Zeilen in den Daten (Stellen)</td><td>1536</td></tr><tr><td>davon im Drehbuch beschrieben</td><td>1536</td></tr><tr><td>davon unter „Noch nicht beschrieben“</td><td>0</td></tr><tr><td>Verschiedene Zeilen</td><td>1324</td></tr><tr><td>Zeilen im Drehbuch (gemeinsame Zeilen einmal)</td><td>1536</td></tr><tr><td>Gegenprobe mit welt.js (Stellen)</td><td>1536</td></tr><tr><td>Zeilen mit eigener Aufnahme</td><td>923</td></tr><tr><td>Einträge „Gelernt“</td><td>62</td></tr><tr><td>Melodien</td><td>10</td></tr><tr><td>Instrumente</td><td>10</td></tr><tr><td>Gegenstände</td><td>42</td></tr><tr><td>Versteckte Nussknacker</td><td>22</td></tr><tr><td>Merkzeichen</td><td>221</td></tr><tr><td>Warnungen</td><td>0</td></tr></tbody></table></div>
-<p class="stand">Stand der Daten: Commit cfa81b3 vom 2026-12-20</p>
+<div class="tw"><table><thead><tr><th>Was</th><th>Anzahl</th></tr></thead><tbody><tr><td>Räume</td><td>24</td></tr><tr><td>Orte</td><td>194</td></tr><tr><td>Gespräche</td><td>27</td></tr><tr><td>Gesprächsabschnitte</td><td>206</td></tr><tr><td>Antworten des Kindes in Gesprächen</td><td>320</td></tr><tr><td>Gesprochene Zeilen in den Daten (Stellen)</td><td>1536</td></tr><tr><td>davon im Drehbuch beschrieben</td><td>1536</td></tr><tr><td>davon unter „Noch nicht beschrieben“</td><td>0</td></tr><tr><td>Verschiedene Zeilen</td><td>1324</td></tr><tr><td>Zeilen im Drehbuch (gemeinsame Zeilen einmal)</td><td>1536</td></tr><tr><td>Gegenprobe mit welt.js (Stellen)</td><td>1536</td></tr><tr><td>Zeilen mit eigener Aufnahme</td><td>924</td></tr><tr><td>Einträge „Gelernt“</td><td>62</td></tr><tr><td>Melodien</td><td>10</td></tr><tr><td>Instrumente</td><td>10</td></tr><tr><td>Gegenstände</td><td>42</td></tr><tr><td>Versteckte Nussknacker</td><td>22</td></tr><tr><td>Merkzeichen</td><td>221</td></tr><tr><td>Warnungen</td><td>0</td></tr></tbody></table></div>
+<p class="stand">Stand der Daten: Commit fde6a3c vom 2026-12-21</p>
 <p class="note">Erzeugt mit <code>node tools/drehbuch.js</code> aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: <code>node tools/drehbuch.js --pruefen</code>).</p>
 </main></div>
 <script>(function(){var q=document.getElementById('suche'),info=document.getElementById('info'),t=[],i=-1;

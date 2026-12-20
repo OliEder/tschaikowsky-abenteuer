@@ -109,7 +109,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | erz | Susi |  | die bisherige Stimme der alten Kapitelreise, hier mit Akzent „Deutsch“ | `docs/medien-quellen/stimmproben/erz--3-susi.mp3` |
 | erz | Violetta | gewählt | hell, fröhlich, mittleres Alter, leichter russischer Akzent | `docs/medien-quellen/stimmproben/erz--4-violetta.mp3` |
 
-## Sprachaufnahmen (`audio/vo/`, 955 Dateien)
+## Sprachaufnahmen (`audio/vo/`, 956 Dateien)
 
 Dateiname = Hash des Satzes (Verfahren: `STATUS.md`, „Text ändern“). Zahl je Sprecher, soweit der Satz in den heutigen Daten steht:
 
@@ -129,7 +129,7 @@ Dateiname = Hash des Satzes (Verfahren: `STATUS.md`, „Text ändern“). Zahl j
 | Kleiner Nussknacker | 14 |
 | Kolja | 9 |
 | Mäusekönig | 9 |
-| Warja | 5 |
+| Warja | 6 |
 | Sonja | 4 |
 | Pianist | 2 |
 | Schiffsjunge | 2 |

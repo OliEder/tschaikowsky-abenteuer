@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit cfa81b3 vom 2026-12-20
+Stand der Daten: Commit fde6a3c vom 2026-12-21
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -583,6 +583,8 @@ _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
             - → Ende des Gesprächs
       - Das Kind: **„Das verrate ich nicht!“**
         - → Ende des Gesprächs
+  - Das Kind: **„Haben Sie hier Papier gesehen, Grischa?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+    - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
   - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
     - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
     - <a id="kn-markt-spieler-weiter1"></a>**Abschnitt „Weiter1“** `weiter1`
@@ -607,6 +609,8 @@ _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
         - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
       - Das Kind: **„Das verrate ich nicht!“**
         - → Ende des Gesprächs
+  - Das Kind: **„Haben Sie hier Papier gesehen, Grischa?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+    - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
   - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
     - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
     - → weiter bei „Weiter1“ ([steht oben](#kn-markt-spieler-weiter1))
@@ -633,6 +637,8 @@ _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
         - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
       - Das Kind: **„Das verrate ich nicht!“**
         - → Ende des Gesprächs
+  - Das Kind: **„Haben Sie hier Papier gesehen, Grischa?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+    - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
   - Das Kind: **„Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!“**
     - → Diese Frage bleibt immer stehen, auch wenn sie schon gestellt ist (das Kind darf sie wiederholen).
     - → weiter bei „Weiter1“ ([steht oben](#kn-markt-spieler-weiter1))
@@ -787,6 +793,8 @@ _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
   - `MAR-spieler-53` **Drehorgelspieler:** Viele Leute vom Theater kaufen bei mir Mandeln. _(Aufnahme)_
   - Das Kind: **„Kennen Sie jemanden vom Theater, Grischa?“** _(nur, wenn das Kind „Die Zahlen des Gehilfen“ noch nicht gelesen hat und das Rätsel zu „Das Jahr 1892“ noch offen ist)_
     - → weiter bei „Tschaikowskis Gehilfe (Tipp zum Schloss)“ ([steht oben](#kn-markt-spieler-gehilfe))
+  - Das Kind: **„Haben Sie hier Papier gesehen, Grischa?“** _(nur, wenn die Turmuhr noch nicht zehn geschlagen hat)_
+    - → weiter bei „Das Blatt Papier“ ([steht oben](#kn-markt-spieler-blatt))
   - Das Kind: **„Wie heißt Ihre Drehorgel?“**
     - <a id="kn-markt-spieler-scharmanka"></a>**Abschnitt „Scharmanka“** `scharmanka`
       - `MAR-spieler-54` **Drehorgelspieler:** Das ist eine Scharmanka. So heißt die Drehorgel bei uns in Russland. _(Aufnahme)_
@@ -2700,7 +2708,7 @@ _Figur, unten in der Mitte im Bild · Randnotiz: Figurengröße Faktor 0,82 gege
   - Das Kind: **„Was tanzt du?“**
     - <a id="kn-ballettsaal-warja-tanz"></a>**Abschnitt „Tanz“** `tanz`
       - `BAL-warja-03` **Warja:** Ich bin eine Schneeflocke! Wir wirbeln über die Bühne, so schnell wir können.
-      - `BAL-warja-04` **Warja:** Iwanow ruft dann immer: Leichter, Warja, leichter!
+      - `BAL-warja-04` **Warja:** Iwanow ruft dann immer: Leichter, Warja, leichter! _(Aufnahme)_
       - Das Kind: **„Viel Spaß!“**
         - → Ende des Gesprächs
   - Das Kind: **„Bis später!“**
@@ -6774,14 +6782,14 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Orte | 194 |
 | Gespräche | 27 |
 | Gesprächsabschnitte | 206 |
-| Antworten des Kindes in Gesprächen | 316 |
+| Antworten des Kindes in Gesprächen | 320 |
 | Gesprochene Zeilen in den Daten (Stellen) | 1536 |
 | davon im Drehbuch beschrieben | 1536 |
 | davon unter „Noch nicht beschrieben“ | 0 |
 | Verschiedene Zeilen | 1324 |
 | Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1536 |
 | Gegenprobe mit welt.js (Stellen) | 1536 |
-| Zeilen mit eigener Aufnahme | 923 |
+| Zeilen mit eigener Aufnahme | 924 |
 | Einträge „Gelernt“ | 62 |
 | Melodien | 10 |
 | Instrumente | 10 |
@@ -6790,6 +6798,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit cfa81b3 vom 2026-12-20
+Stand der Daten: Commit fde6a3c vom 2026-12-21
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
