@@ -241,3 +241,11 @@ Anlass: Jede Veröffentlichung mit einer einzigen getauschten Aufnahme ließ all
 - **Gebaut (erste Stufe):** `paket.json` nennt je Datei eine Prüfsumme (`summen`, `tools/paket.js`). Der Service Worker übernimmt bei einer neuen Fassung alles Unveränderte aus dem alten Speicher und lädt nur, was neu oder geändert ist (`sw.js`, `unveraendert`, `alterSpeicher`). Das ist feiner als „Aufnahmen getrennt von Bildern“: Es zählt die einzelne Datei. Probe: eine getauschte Aufnahme, 5 statt 1 144 Anfragen. Der erste Wechsel von einer Fassung ohne Prüfsummen lädt noch einmal alles.
 - **Bis 1.0 (ROADMAP M6):** Auslösen je Art, später je Akt oder Szene; beim Betreten einer Szene prüfen, ob es für sie Neues gibt, und bei Netz nachladen (dieser Teil oder alles).
 - **Idee für 1.x oder 2.x (ROADMAP M7):** Dateien über Torrent-Dateien anbieten, damit sie sich innerhalb der Schule verteilen, ohne die Internetleitung stark zu belasten. Erst angehen, wenn die Geschichte ganz fertig ist.
+
+## 20.12.2026 (abends): Stand „eingebaut“ und „abgenommen“, Takes mit Verlauf, Outtakes
+
+Wünsche des Auftraggebers:
+
+- **Zwei Stände für Aufnahmen:** „eingebaut“ (läuft im Spiel, er hat sie noch nicht gehört) und „abgenommen“ (er hat sie gehört und genommen). Die Abnahmeseite und `npm run vertonung -- liste` zeigen beides; im Nachweis steht das Datum der Abnahme.
+- **Takes als Versionen aufheben:** Jede Aufnahme eines Satzes ist ein Take. `docs/vertonung/verlauf.json` hält fest, welcher Take verworfen, eingebaut oder abgenommen wurde und warum (sein Grund im Wortlaut), dazu Textwechsel nach der Abnahme. So bleibt nachvollziehbar, was geändert wurde.
+- **Outtakes für den Bonus:** Komisch betonte oder verhörte Takes werden aufgehoben, „wie vermasselte Takes am Ende von Filmen“. Auf der Abnahmeseite lässt sich jeder Take dafür vormerken; die Dateien liegen unter `docs/medien-quellen/verworfen/`. Ausgewählt wird später.

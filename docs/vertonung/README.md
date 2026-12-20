@@ -27,6 +27,11 @@ Aufruf: `npm run vertonung -- <befehl> [--akt 1] [--raum markt] [--sprecher T] [
 
 „Neu erzeugen“ nimmt einer eingebauten Aufnahme die Abnahme wieder; sie bleibt im Spiel, bis die neue übernommen ist.
 
+## Takes und Verlauf
+Jede Aufnahme eines Satzes ist ein Take (`<hash>-1`, `<hash>-2` …). `docs/vertonung/verlauf.json` (schreibt nur `uebernehmen`) hält je Satz alle Takes fest: Urteil (eingebaut, abgenommen, verworfen), Grund im Wortlaut des Auftraggebers, Datum, Sprechfassung des Takes, dazu unter `textwechsel` jeden Satz, dessen Text nach der Abnahme geändert wurde (alter Hash, neuer Hash, Grund). Die Abnahmeseite zeigt den Verlauf je Take.
+- **Outtakes für den Bonus:** Auf der Abnahmeseite je Take „als Outtake für den Bonus vormerken“. `uebernehmen` legt die Datei dann nach `docs/medien-quellen/verworfen/<rolle>--<hash>-<k>.mp3`, schreibt die Zeile in die Liste dort und vermerkt `outtake` im Verlauf.
+- **Alte Urteile:** Die Seite kopiert immer alle Urteile aus dem Browser. Ein „neu erzeugen“, dessen Take mit demselben Grund schon verworfen ist und zu dem es einen jüngeren Take gibt, räumt die Seite beim Laden weg, und `uebernehmen` überspringt es (keine doppelte Erzeugung).
+
 ## Dateien in `docs/vertonung/` (von Hand gepflegt, außer `aufnahmen.json`)
 - `besetzung.json`: je Sprecherkürzel Rolle, Dienst (`artlist` oder `elevenlabs`), Stimme (Name, Kennung, Art: entworfen oder aus der Bibliothek), Modell, Nachbearbeitung (`tempo`, `formanten`, `halbtoene`), Stand (gewählt oder offen), Lizenzvermerk; dazu die Kostensätze je Dienst (Artlist rund 0,2, ElevenLabs `eleven_v4` rund 0,5 Credits je Zeichen der Sprechfassung). Ein Test prüft, dass jedes Kürzel des Spiels darin steht (nicht umgekehrt: Der kleine Nussknacker steht unter `nussknacker`, bis der Kern-Strang sein Kürzel anlegt).
 - `aussprache.json`: Wort → Lautschrift (IPA). `pruefen:true` heißt: nicht sicher, wird nicht eingesetzt, die Stelle bekommt den Befund „Aussprache prüfen“. Eingesetzt wird nur bei ElevenLabs (als `/…/`); Artlist (Eleven v3) kennt keine Lautschrift.

@@ -217,3 +217,13 @@ test('Ablauf trocken: Auftrag, Einsortieren, Prüfen, Abnahmeseite, Übernehmen 
     }finally{console.log=log}
   }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 });
+
+test('Verlauf: Takes je Satz, „neu erzeugen“ mit demselben Grund ist erledigt, sobald ein jüngerer Take da ist',()=>{
+  const V=require('../tools/vertonung/verlauf.js'),v={saetze:{},textwechsel:[]},z={hash:'aaaaaaaa',kennung:'X-01',sprecher:'T',text:'x'};
+  V.take(v,z,'aaaaaaaa-2',{urteil:'eingebaut'});V.take(v,z,'aaaaaaaa-1',{urteil:'verworfen',grund:'falsch betont'});
+  assert.deepEqual(v.saetze.aaaaaaaa.takes.map(t=>t.kandidat),['aaaaaaaa-1','aaaaaaaa-2'],'nach Nummer geordnet');
+  assert.equal(V.take(v,z,'aaaaaaaa-2',{outtake:true}).urteil,'eingebaut','ergänzen überschreibt nichts');
+  assert.equal(V.schonErledigt(v,'aaaaaaaa','falsch betont',[1,2]),true);
+  assert.equal(V.schonErledigt(v,'aaaaaaaa','falsch betont',[1]),false,'noch kein jüngerer Take');
+  assert.equal(V.schonErledigt(v,'aaaaaaaa','anderer Grund',[1,2]),false);
+  assert.equal(V.schonErledigt(v,'bbbbbbbb','falsch betont',[1,2]),false)});

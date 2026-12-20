@@ -4,20 +4,20 @@
    Wahl „diese nehmen“ / „neu erzeugen“ mit Grund; Filter; „alle eines Raums nacheinander anhören“; Entscheidungen im Speicher des Browsers und als JSON kopierbar.
    Die Seite baut ihr DOM nur mit createElement und textContent, fragt nichts im Netz an und bittet Suchmaschinen, sie zu übergehen. */
 const fs=require('fs'),path=require('path');
-const L=require('./liste.js'),Bz=require('./besetzung.js');
+const L=require('./liste.js'),Bz=require('./besetzung.js'),V=require('./verlauf.js');
 const{stelle,tag}=require('./gemeinsam.js');
 
 const rel=(von,nach)=>path.relative(von,nach).split(path.sep).join('/');
 
 function daten(p,opt,pfadAbnahme){
-  const a=L.aufbauen(p,opt),dirHtml=path.dirname(pfadAbnahme);
+  const a=L.aufbauen(p,opt),dirHtml=path.dirname(pfadAbnahme),verlauf=V.lies(p);
   const zu=(o,datei)=>rel(dirHtml,path.join(o,datei));
   const bilder=rel(dirHtml,path.join(p.wurzel,'img','fig'));
   const zeilen=a.zeilen.map(z=>{
     const e=Bz.eintrag(a.b,z.sprecher)||{},kands=[];
     for(const k of (a.inv.kandidaten.get(z.hash)||[]).sort((x,y)=>x.k-y.k)){
-      const pr=k.pruefung||null,veraltet=k.sprechfassung!==z.sprechfassung;
-      kands.push({id:z.hash+'-'+k.k,datei:zu(p.kandidaten,k.datei),dauer:k.dauer,befund:veraltet?'veraltet':pr?pr.befund:'ungeprüft',
+      const pr=k.pruefung||null,veraltet=k.sprechfassung!==z.sprechfassung,tk=((verlauf.saetze[z.hash]||{}).takes||[]).find(t=>t.kandidat===z.hash+'-'+k.k)||null;
+      kands.push({urteil:tk&&tk.urteil||null,urteilGrund:tk&&tk.grund||null,urteilDatum:tk&&tk.datum||null,outtake:!!(tk&&tk.outtake),sprechfassung:k.sprechfassung!==z.text?k.sprechfassung:null,id:z.hash+'-'+k.k,datei:zu(p.kandidaten,k.datei),dauer:k.dauer,befund:veraltet?'veraltet':pr?pr.befund:'ungeprüft',
         gruende:veraltet?['Sprechfassung seitdem geändert']:pr?pr.gruende:[],mitschrift:pr&&pr.mitschrift||null,wpm:pr?pr.woerterJeMinute:null,lufs:pr?pr.lufs:null,zaehlen:pr&&pr.zaehlen||null})}
     return{hash:z.hash,kennungen:z.kennungen,raum:z.raum,akt:z.akt,sprecher:z.sprecher,rolle:e.rolle||z.sprecher,bild:e.bild?bilder+'/'+e.bild+'.webp':null,
       text:z.text,sprechfassung:z.sprechfassung!==z.text?z.sprechfassung:null,stand:z.stand,standGruende:z.standGruende,befunde:z.fassung.befunde,zaehlsatz:z.fassung.zaehlsatz,
@@ -89,6 +89,14 @@ const SCHLUESSEL='nuss-vertonung-'+D.name;
 const el=(tag,eig={},...kinder)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(eig)){if(k==='text')e.textContent=v;else if(k==='class')e.className=v;else e.setAttribute(k,v)}e.append(...kinder);return e};
 let ent={};try{ent=JSON.parse(localStorage.getItem(SCHLUESSEL)||'{}')}catch(e){ent={}}
 const merke=()=>{try{localStorage.setItem(SCHLUESSEL,JSON.stringify(ent))}catch(e){}};
+/* Aufräumen: Ein „neu erzeugen“ aus einer früheren Runde ist erledigt, wenn der Take damit schon verworfen wurde und ein jüngerer da ist; Urteile zu Sätzen, die es nicht mehr gibt, fallen weg */
+{const nr=id=>+String(id).split('-')[1]||0,je=new Map(D.zeilen.map(z=>[z.hash,z]));let anders=false;
+ for(const[h,e]of Object.entries(ent)){const z=je.get(h);
+  if(!z){delete ent[h];anders=true;continue}
+  if(e.urteil!=='neu')continue;
+  const alt=z.kandidaten.filter(k=>k.urteil==='verworfen'&&k.urteilGrund===String(e.grund||'').trim()).map(k=>nr(k.id));
+  if(alt.length&&z.kandidaten.some(k=>nr(k.id)>Math.max(...alt))){delete ent[h];anders=true}}
+ if(anders)merke()}
 document.getElementById('titel').textContent='Aufnahmen abnehmen: '+D.titel;
 document.getElementById('unter').textContent=D.zeilen.length+' Sätze in der Reihenfolge des Spiels. Erzeugt am '+D.erstellt+'. Pro Satz eine Aufnahme wählen („diese nehmen“, das ist die Abnahme) oder „neu erzeugen“ mit Grund. „Eingebaut“ heißt: Die Aufnahme läuft schon im Spiel, du hast sie aber noch nicht abgenommen.';
 const sel=(id,werte,alle)=>{const s=document.getElementById(id);s.append(el('option',{value:'',text:alle}));for(const w of werte)s.append(el('option',{value:w,text:w}));s.addEventListener('change',zeige)};
@@ -124,6 +132,11 @@ function zeile(z){
     for(const g of k.gruende)box.append(el('div',{class:'befund',text:g}));
     if(k.zaehlen)box.append(el('div',{class:'klein',text:'Zählen: Abstände '+(k.zaehlen.abstaende||[]).join(', ')+' s, Eins '+(k.zaehlen.einsLauterDb===null?'?':k.zaehlen.einsLauterDb+' dB')+' lauter'}));
     if(k.mitschrift)box.append(el('div',{class:'klein',text:'Mitschrift: '+k.mitschrift}));
+    if(k.sprechfassung&&k.sprechfassung!==z.sprechfassung)box.append(el('div',{class:'klein',text:'Sprechfassung dieses Takes: '+k.sprechfassung}));
+    if(k.urteil)box.append(el('div',{class:k.urteil==='verworfen'?'befund':'klein',text:'Verlauf: '+k.urteil+(k.urteilDatum?' am '+k.urteilDatum:'')+(k.urteilGrund?' („'+k.urteilGrund+'“)':'')}));
+    const aus=el('input',{type:'checkbox','aria-label':'Outtake'});aus.checked=k.outtake||((e.outtake||[]).includes(k.id));aus.disabled=k.outtake;
+    aus.addEventListener('change',()=>{const jetzt=ent[z.hash]=Object.assign({},ent[z.hash],{sprecher:z.sprecher,kennung:z.kennungen[0]});const s=new Set(jetzt.outtake||[]);if(aus.checked)s.add(k.id);else s.delete(k.id);jetzt.outtake=[...s];if(!jetzt.outtake.length)delete jetzt.outtake;merke();zaehle()});
+    box.append(el('div',{class:'klein'},aus,k.outtake?' als Outtake für den Bonus vorgemerkt':' als Outtake für den Bonus vormerken'));
     box.append(hoer(z.hash,k.id,k.datei));
     rechts.append(box)}
   const grund=el('input',{type:'text',placeholder:'Grund (bei „neu erzeugen“ nötig)',value:e.grund||'','aria-label':'Grund'});
