@@ -1,5 +1,9 @@
 # Strang ansicht
 
+## Auftrag K: Atmo-Töne für Straßen und Markt (20.12.2026, Branch `strang/ansicht`) – ZWISCHENSTAND
+- **Fertig:** `ansicht/atmo.js` (Konstanten `ATMO_*` oben: `ATMO_PEGEL`, Tabelle `ATMO_RAEUME`, Überblendzeiten, `ATMO_SPRACHE_FAKTOR`; liest alle 50 ms nur den Zustand, hängt nirgends ein), Eintrag in `skripte.json`, Namen in `ansicht.js`, `audio/atmo/*.mp3` (Kutsche unbenutzt), `docs/medien.md`, `CREDITS`, Beschreibungen; `tests/atmo.test.js` (7 grün), `tests/e2e/atmo.spec.js` (14 grün).
+- **Fehlt / offen:** `npm test` (ganz), `npm run test:e2e:kurz` und `:durchspiel` nicht gelaufen. `tools/paket.js` (offline) nimmt `audio/atmo` NICHT auf (ORDNER-Liste): ohne Netz bleibt die Atmo still, Wunsch an `offline`. Nicht gehört (nur Zustand geprüft). Später: Kutsche, übrige Räume, Lautmalerei („Ding!“) als eigener Auftrag.
+
 ## Auftrag J: Kinderfiguren so groß wie das Spielkind (19.12.2026, Branch `strang/ansicht`)
 **Stand:** gebaut, getestet, nicht gepusht. Rückmeldung des Auftraggebers zum Ballettsaal: „Der Spieler ist sehr klein, die anderen eher zu groß.“ Ursache: `figurHoehe` (`ansicht/rein.js`) rechnete jede Figur mit `PROPORTION.ERWACHSEN` (1,27), auch Kinder.
 - **Wo:** `ansicht/rein.js` (neu `KIND_FAKTOR`, Höhe im Verhältnis zum Spielkind am selben Fußpunkt; gilt statt ERWACHSEN und `FIGUR_FAKTOR`), `tests/ansicht.test.js`.

@@ -1,5 +1,5 @@
 {
- "version": "f6c97ee6aab0",
+ "version": "e9da93b325c7",
  "grund": [
   "index.html",
   "welt.css",
@@ -61,6 +61,7 @@
   "ansicht/meldungen.js",
   "ansicht/notizbuch.js",
   "ansicht/klang.js",
+  "ansicht/atmo.js",
   "ansicht/noten.js",
   "ansicht/gespraech.js",
   "ansicht/figuren.js",
@@ -728,7 +729,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 50069251,
+  "grund": 50081971,
   "musik": 0
  }
 }

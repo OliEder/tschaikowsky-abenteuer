@@ -199,5 +199,10 @@
  "img/gegenstaende/drehorgel.webp": "Die Drehorgel allein auf ihrem Wagen, mit Messingkurbel und Holzgriff, freigestellt, im Maßstab des Paars.",
  "img/szenen/harfe-nah.jpg": "Nahansicht des oberen Teils einer vergoldeten Konzertharfe ohne Saiten: geschnitzter Hals mit vier großen Messingwirbeln in einer Reihe, links angeschnittene Säule, unten Kante mit vier Messingösen, in der Mitte ruhiger dunkler Werkstattgrund (für die Stimm-Aufgabe, die Saiten zeichnet der Code).",
  "img/gegenstaende/stimmschluessel.webp": "Alter Harfen-Stimmschlüssel von der Seite, waagerecht: schlanker Schaft mit Vierkant-Aufnahme links, schmaler Quergriff aus dunklem Holz als T rechts, Messingring dazwischen (für die Stimm-Aufgabe, Drehpunkt in der Aufnahme 39,4/136,1 = 8,2 % / 51,0 %).",
- "img/gegenstaende/stimmgabel.webp": "Stählerne Stimmgabel, senkrecht: zwei Zinken, kurzer Stiel mit Ring (für die Stimm-Aufgabe)."
+ "img/gegenstaende/stimmgabel.webp": "Stählerne Stimmgabel, senkrecht: zwei Zinken, kurzer Stiel mit Ring (für die Stimm-Aufgabe).",
+ "audio/atmo/wind.mp3": "Atmo-Schleife: leiser, gleichmäßiger Winterwind im Freien (20 s); Grund auf dem Markt und den Straßen.",
+ "audio/atmo/gemurmel.mp3": "Atmo-Schleife: leises Gemurmel einer kleinen Menschenmenge im Freien (20 s); Grund auf dem Markt.",
+ "audio/atmo/glocke.mp3": "Einzelgeräusch: drei ferne Glockenschläge mit langem Nachklang (10 s); kommt in unregelmäßigen Abständen auf den Straßen.",
+ "audio/atmo/schlitten.mp3": "Einzelgeräusch: Schlittenglöckchen, die in der Ferne vorbeiziehen (8 s); kommt in unregelmäßigen Abständen auf dem Markt.",
+ "audio/atmo/kutsche.mp3": "Einzelgeräusch: Pferdekutsche auf Pflaster fährt heran und vorbei (10 s); noch nicht im Spiel."
 }
