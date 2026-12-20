@@ -225,3 +225,13 @@ Vorlage zum Ansehen: die Vorschauseiten der Sitzung (`plakat.html`, `theaterplat
 - Akt 3: Hörfrage statt Mittippen, bis das neue Mittippen eingebaut ist: einverstanden?
 - Hörurteil zu den neuen Solofassungen (Flöte, Klarinette, Hafen), sobald sie da sind.
 - Speicherplatz auf dem Mac.
+
+## Nachtrag 20.12.2026, nachts: 0.30.0 ist live
+
+- **Live:** 0.30.0 (`main` = Tag `v0.30.0`): Textkorrekturen nach zwei Durchsichten, Gesprächsschleifen aufgelöst, Teedame aus England, Kinderfiguren in passender Größe, Harfe-Umbau in der Werkstatt, `docs/index.html`. Tor ganz grün (1 853, 541, 12).
+- **In Arbeit (Agenten, Zwischenstände in den Arbeitsordnern):** `strang/kern` Texte Akt 1 und danach Akt 2 („Figuren statt Erzählerin“, die 15 Entscheidungen vom 20.12., Nussknacker als Sprecher `X`, Rückmeldungen ohne ganze Lösung); `strang/ansicht` Atmo-Töne für Straßen und Markt (`ansicht/atmo.js`, `audio/atmo/`; offen: `tools/paket.js` kennt `audio/atmo` nicht, also noch nicht im Paket für den Betrieb ohne Netz); `strang/gemeinsam-vertonung` (Ordner `.worktrees/gemeinsam-vertonung`) Werkzeug `npm run vertonung`.
+- **Auftrag des Auftraggebers für die Nacht:** erstellen, was geht; Texte von Akt 1 und 2 gelten vorweg als abgenommen; Aufnahmen nur als Kandidaten, ins Spiel erst nach seinem Anhören (`docs/entscheidungen.md`).
+- **Stimmen:** Akt 1 vollständig besetzt (Tabelle in `docs/entscheidungen.md`); für Dirigent, Bühnenbauer, Händlerin, Pianist, Mäusekönig, Instrumentenbauer liegen je drei Entwürfe bei ElevenLabs zur Wahl (Hörseite und Kennungen im Scratchpad der Sitzung unter `elevenlabs/stimmen-neu/`; Entwürfe verfallen).
+- **Offen beim Auftraggeber:** Fragen zu Akt 3 und 4 aus `textkorrektur-fragen.md`, Name der Teedame, welche Pianisten-Bilder ins Spiel kommen, Lizenzregel für erzeugte Aufnahmen (Regel 11 ergänzen), `strang/medien` auf GitHub von Stimmproben bereinigen (nicht pushen bis dahin).
+- **Folgeaufträge aus den Entscheidungen:** „Kapitel“ statt „Akt“ in der Oberfläche; Kulissen-Rätsel mit Walzer am Kontrabass (Werkstatt); Mittanzen am Schluss (Werkstatt, Bilder); Lautmalerei als Geräusch; Atmo für weitere Räume.
+
