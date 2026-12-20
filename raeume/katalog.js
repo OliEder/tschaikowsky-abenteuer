@@ -364,7 +364,7 @@ const NOTEN_KATALOG={
 /* noten:ende */
 const KATALOG={
  melodien:{
-  marsch:gehoert({name:'Marsch',fundort:'vom Weihnachtsmarkt',gehoertAls:'drehorgel',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16',drehorgel:'1-16'}),...NOTEN_KATALOG.marsch,aehnlich:[]}),
+  marsch:gehoert({name:'Marsch',fundort:'vom Christbaummarkt',gehoertAls:'drehorgel',summen:'stuecke/marsch/marsch-summen-1-16',klang:klang('marsch',{orchester:'1-16',klavier:'1-16',spieluhr:'1-16',summen:'1-16',drehorgel:'1-16'}),...NOTEN_KATALOG.marsch,aehnlich:[]}),
   walzer:gehoert({name:'Blumenwalzer',fundort:'aus der Spieluhr',gehoertAls:'spieluhr',summen:'stuecke/walzer/walzer-summen-38-60',klang:klang('walzer',{orchester:'34-60',klavier:'34-60',spieluhr:'38-60',summen:'38-60'}),ausserUmfang:true,...NOTEN_KATALOG.walzer,aehnlich:['zuckerfee']}),
   zuckerfee:gehoert({name:'Tanz der Zuckerfee',fundort:'aus der Musikdose',gehoertAls:'spieluhr',summen:'stuecke/zuckerfee/zuckerfee-summen-5-16',klang:klang('zuckerfee',{orchester:'1-16',klavier:'1-16',spieluhr:'5-16',summen:'5-16'}),...NOTEN_KATALOG.zuckerfee,aehnlich:['walzer']}),
   /* Akt 2. Ouvertüre: Violinen I, Takte 1–16 (B-Dur, 2/4); gehört nur bei der Probe (keine Ortsfassung außerhalb einer Probe, darum kein gehoertAls); ausschnitt (Rückfall) ist die Probe der Streicher. Das Sechzehntel-Paar d d am Ende von Takt 16 spielt die Flöte (Auftakt in ihr Thema). */
@@ -377,7 +377,7 @@ const KATALOG={
      das g ist über die Takte 19–21 gebunden). Gehört beim Musiker mit der Klarinette. Trepak (Blatt 7 in Akt 4): Violinen I, Takte 1–16 (G-Dur, 2/4); die Walze der Drehorgel spielt ihn, der Pianist am Klavier.
      Spanischer Tanz (Schokolade, kein Blatt): Thema, Klavierauszug Tanejew S. 112 (Es-Dur, 3/4), Trompete 1, Takte 5–20; im Stück setzt das Thema erst in Takt 5 ein (Takte 1–4 der Fassungen: Begleitung); Takt 5 beginnt mit einer
      Viertelpause (Auftakt). hafen = Trompete, gezupfte Begleitung, Kastagnetten (der Matrose hat im Bild eine Gitarre); klavier für den Ballettsaal. Kein Summen. */
-  trepak:gehoert({name:'Trepak',fundort:'vom Weihnachtsmarkt',gehoertAls:'drehorgel',summen:'stuecke/trepak/trepak-summen-1-48',
+  trepak:gehoert({name:'Trepak',fundort:'vom Christbaummarkt',gehoertAls:'drehorgel',summen:'stuecke/trepak/trepak-summen-1-48',
    klang:klang('trepak',{drehorgel:'1-48',klavier:'1-48',orchester:'1-48',summen:'1-48'}),...NOTEN_KATALOG.trepak,aehnlich:[]}),
   chinesisch:gehoert({name:'Chinesischer Tanz',fundort:'aus der Teestube',gehoertAls:'floete',summen:'stuecke/chinesisch/chinesisch-summen-2-16',
    klang:klang('chinesisch',{floete:'2-16',klavier:'1-16',orchester:'1-16',summen:'2-16'}),ausserUmfang:true,...NOTEN_KATALOG.chinesisch,aehnlich:['rohrfloeten']}),
@@ -403,8 +403,9 @@ const KATALOG={
   celesta:{name:'Celesta',familie:'Tasteninstrumente',art:'melodie',lage:1,umfang:['c5','c7'],ort:'instrumentenbauer.celesta',bild:'img/instrumente/celesta.webp',klang:'audio/instr/celesta.mp3',text:'Die Celesta sieht aus wie ein kleines Klavier. Hämmerchen schlagen auf Klangplättchen aus Stahl, darum klingt sie zart und geheimnisvoll, wie aus Glas.'},
   klavier:{name:'Klavier',familie:'Tasteninstrumente',art:'melodie',lage:0,umfang:['a0','c8'],ort:'arbeitszimmer.klavier',text:'Das Klavier hat 88 Tasten. Drückt man eine Taste, schlägt ein kleiner Hammer auf eine Saite.'}},
  wissen:{
-  anfang:{text:'Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett „Der Nussknacker“ geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Weihnachtsmarkt. Alles Neue, das du findest, zeigst du ihm.'},
+  anfang:{text:'Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett „Der Nussknacker“ geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Christbaummarkt. Alles Neue, das du findest, zeigst du ihm.'},
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},
+  christbaummarkt:{text:'Auf dem Christbaummarkt kaufen die Leute in Sankt Petersburg vor Weihnachten ihren Tannenbaum. Bei uns heißt so ein Markt im Advent Weihnachtsmarkt.'},
   lebenslauf:{text:'Pjotr Iljitsch Tschaikowski (im Deutschen oft Peter) wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.'},
   hoffmann:{text:'Das Märchen „Nussknacker und Mausekönig“ schrieb E. T. A. Hoffmann im Jahr 1816.'},
   ballett:{text:'Das Ballett „Der Nussknacker“ erzählt Hoffmanns Märchen so, wie der Franzose Alexandre Dumas es nacherzählt hat.'},

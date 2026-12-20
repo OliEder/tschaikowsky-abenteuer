@@ -83,7 +83,7 @@
    Prüfung der Daten und Suchlauf stehen in pruefung.js (nur für Tests, nicht im Browser). */
 const WELT=(()=>{
   const VERWEIS_IMMER=3,VERWEIS_CHANCE=0.5,PIP='pip_da'; // PIP: ab dieser Flagge ist Pip dabei (leere Klicks)
-  const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
+  const ANFANG={raum:'foyer',flaggen:['kennt_tsch','hat_karte','pip_da','nb_da','blatt_geklaut','kennt_ballett','gelernt:anfang','gelernt:christbaummarkt'],gibt:'karte'}; // Raum, Flaggen, gelesenes Wissen und Gabe der Anfangsszene (migriere)
   const TOR={flagge:'zehn_uhr',fund:'markt.stand'}; // Zehn-Uhr-Tor: die Flagge und der Ort, dessen Fund sie setzt (migriere)
   const TUER={ort:'buero.tuer',gegenstand:'schluessel'};
   const UEBERGANG={ort:'foyer.zuschauerraum',flagge:'akt1_ende',drinnen:'gehoert:ouverture',alt:'foyer.probensaal'}; // K30: die blau-goldene Tür ist der Übergang in Akt 2 (vorher ein Ansehen-Ort; in K28 die Rundbogentür) // der Schlüssel bleibt seit K23 in der Tür (nimmt)

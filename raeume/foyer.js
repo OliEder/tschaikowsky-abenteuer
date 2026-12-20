@@ -16,13 +16,13 @@ RAEUME.foyer={titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:fals
      tsch:{lines:['T|Ah, du bist aus der Kindergruppe! Ich bin Pjotr Iljitsch Tschaikowski, der Komponist.','T|Ich habe die Musik zum Nussknacker geschrieben. Und jetzt ist etwas Schlimmes passiert!'],optionen:[
        {text:'Was ist denn passiert?',weiter:'weg'}]},
      /* B12 (K32): Das Kind fragt gleich nach dem Mäusekönig (Pflichtfrage der geführten Szene); die Szene läuft nur einmal, danach lässt sich das nicht mehr fragen. */
-     weg:{lines:['T|Meine Notenblätter sind verschwunden! Bald ist die Aufführung, und ohne Noten kann das Orchester nicht spielen.','T|Zuletzt hatte ich sie auf dem Weihnachtsmarkt. Wenn du mich fragst: Das war der Mäusekönig.'],optionen:[
+     weg:{lines:['T|Meine Notenblätter sind verschwunden! Bald ist die Aufführung, und ohne Noten kann das Orchester nicht spielen.','T|Zuletzt hatte ich sie auf dem Christbaummarkt. Wenn du mich fragst: Das war der Mäusekönig.'],wissen:'christbaummarkt',optionen:[
        {text:'Der Mäusekönig?',weiter:'koenig'}]},
      koenig:{lines:['T|In der Geschichte vom Nussknacker will der Mäusekönig immer etwas haben, mal Zuckerwerk, mal Marzipan.','T|Warum also nicht meine Noten? Nun ja, vielleicht ist er auch unschuldig.'],optionen:[
        /* die einzige Antwort mit dem Stadtplan (jede gebende Antwort zählt im Suchlauf eigens); gibt hängt an Antworten, nicht an Knoten:
           die Ansicht zeigt den Stadtplan in der Leiste erst nach den Zeilen des Knotens karte */
        {text:'Kann ich Ihnen helfen?',setzt:['kennt_tsch','hat_karte','blatt_geklaut','kennt_ballett'],gibt:'karte',weiter:'karte'}]},
-     karte:{lines:['T|Das wäre wunderbar! Fang auf dem Weihnachtsmarkt an. Hier ist ein Stadtplan, damit du dich in Sankt Petersburg nicht verirrst.', // die Regel der Anlaufstelle hört jedes Kind mit dem Stadtplan
+     karte:{lines:['T|Das wäre wunderbar! Fang auf dem Christbaummarkt an. Hier ist ein Stadtplan, damit du dich in Sankt Petersburg nicht verirrst.', // die Regel der Anlaufstelle hört jedes Kind mit dem Stadtplan
        'T|Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimmer ist gleich hinter dem Büro.'],optionen:[
        {text:'Bis bald!',weiter:'stolpern'}]},
      stolpern:{lines:['E|Tschaikowski eilt zur Probe. Du drehst dich um und stolperst fast über etwas Kleines, Braunes.','P|Hoppla! Vorsicht, hier unten wohne ich!'],optionen:[
@@ -38,7 +38,7 @@ RAEUME.foyer={titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:fals
    /* Türen des Foyers: ganz antippbar (flaeche über dem Türblatt); verschlossene sagen, wohin sie führen und wann man hindurch kann (fuehrt) */
    {id:'eingangstuer',art:'ausgang',x:8,y:59,cap:'Eingangstür',darstellung:'tuer',ziel:['theater_aussen','tuer'],braucht:['pip_da'],fuehrt:'Platz vor dem Theater',flaeche:[[0,26,18,85]],
     sperrgrund:'E|Diese Tür führt hinaus auf den Platz vor dem Theater. Aber hier im Foyer wartet noch jemand auf dich.',
-    hinweise:['P|Die Notenblätter liegen bestimmt nicht alle hier im Foyer.','P|Mit dem Stadtplan kommen wir in die Stadt. Aber erst müssen wir hinaus.','P|Tschaikowski war zuletzt auf dem Weihnachtsmarkt. Geh links durch die Eingangstür hinaus.']},
+    hinweise:['P|Die Notenblätter liegen bestimmt nicht alle hier im Foyer.','P|Mit dem Stadtplan kommen wir in die Stadt. Aber erst müssen wir hinaus.','P|Tschaikowski war zuletzt auf dem Christbaummarkt. Geh links durch die Eingangstür hinaus.']},
    {id:'garderobe',art:'ansehen',x:49,y:60,cap:'Garderobe',zeige:{wenn:['pip_da']},
     reaktionen:[{id:'mantel',wissen:'garderobe',lines:['P|Hier geben die Gäste im Winter ihre dicken Mäntel ab. In den Taschen finde ich manchmal Kekskrümel!','E|Auf dem Tresen steht eine kleine Glocke. Ding!']}],
     sonst:[['E|Ding! Die Glocke klingt hell durch das Foyer.'],['E|An den Haken hängt gerade kein einziger Mantel.']]},
@@ -47,7 +47,7 @@ RAEUME.foyer={titel:'Foyer des Theaters',bild:'img/szenen/foyer.jpg',fertig:fals
     sonst:[['E|Zimmer neben Zimmer: Der Plan sieht aus wie ein Labyrinth.'],['P|Auf dem Plan finde ich jeden Weg, nur den zum Käse nicht.']]},
    /* Zehn-Uhr-Tor: der Sperrgrund passt vor und nach der Anfangsszene; die Hinweise passen vor und nach zehn Uhr (Stufe 3 führt zum Markt) */
    {id:'buerotuer',art:'ausgang',x:96,y:63,cap:'Tür zum Büro',darstellung:'tuer',ziel:['buero','strasse'],braucht:['pip_da','zehn_uhr'],fuehrt:'Büro',flaeche:[[90,49,101,77]],sperrgrund:'E|Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr.',
-    hinweise:['P|Im Theater gibt es mehr als dieses Foyer.','P|Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr.','P|Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Weihnachtsmarkt.']},
+    hinweise:['P|Im Theater gibt es mehr als dieses Foyer.','P|Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr.','P|Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Christbaummarkt.']},
    /* Ballettsaal: öffnet mit dem Auftrag des Dirigenten (Akt 2) */
    {id:'ballettsaal',art:'ausgang',x:116,y:46,cap:'Rundbogentür',zeige:{wenn:['pip_da']},darstellung:'tuer',fuehrt:'Ballettsaal',flaeche:[[108,38,124,77]],ziel:['ballettsaal','tuer'],braucht:['auftrag2'],
     sperrgrund:'P|Über der Rundbogentür hängen zwei Ballettschuhe. Das ist der Weg zum Ballettsaal, aber die Kinder üben heute noch ohne uns!',

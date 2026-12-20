@@ -430,7 +430,7 @@ test('Die Texte der Verstecke passen zu den Bildern und sind für Klasse 4 verst
   assert.ok(zeilen(ort('buero','nuss')).includes('hier oben am Plakat'),'der Nussknacker sitzt am Plakat (der Satz nennt den Ort selbst)');
   assert.ok(zeilen(ort('foyer','nuss')).includes('über der Rundbogentür'));
   assert.ok(/Richter/.test(KATALOG.wissen.hoffmann_vielseitig.text));
-  assert.ok(/Oper „Iolanta“/.test(KATALOG.wissen.iolanta.text)&&KATALOG.wissen.iolanta.zusatz===true);assert.ok(zeilen(ort('markt','nuss')).includes('Iolanta'),'der Fund am Markt lehrt das Zusatzwissen');assert.equal(KATALOG.wissen.striezelmarkt,undefined,'kein deutscher Weihnachtsmarkt im Sankt Petersburg von 1892');
+  assert.ok(/Oper „Iolanta“/.test(KATALOG.wissen.iolanta.text)&&KATALOG.wissen.iolanta.zusatz===true);assert.ok(zeilen(ort('markt','nuss')).includes('Iolanta'),'der Fund am Markt lehrt das Zusatzwissen');assert.equal(KATALOG.wissen.striezelmarkt,undefined,'kein deutscher Christbaummarkt im Sankt Petersburg von 1892');
   assert.ok(/dünnen Metallzinken/.test(KATALOG.wissen.spieluhr.text));
 });
 
@@ -659,7 +659,7 @@ test('Hinweisreihen: Stufe 3 verweist auf einen anderen Ort oder Menschen und ne
   assert.ok(/Drehorgel/.test(s3('markt','stand')),'Marktstand: der Drehorgelspieler hat etwas gesehen');
   assert.ok(!/rechts|Stand rechts/.test(s3('markt','stand')));
   assert.ok(/Büro nebenan/.test(s3('arbeitszimmer','notenpult')),'Notenpult: Verweis auf die Spieluhr im Büro, ohne sie zu nennen');
-  assert.ok(/Weihnachtsmarkt|Markt/.test(s3('foyer','buerotuer'))&&!/Stand|Notenblatt/.test(reihe('foyer','buerotuer').join(' ')),'Bürotür: Verweis auf den Markt, nicht auf die Lösung');
+  assert.ok(/Christbaummarkt|Markt/.test(s3('foyer','buerotuer'))&&!/Stand|Notenblatt/.test(reihe('foyer','buerotuer').join(' ')),'Bürotür: Verweis auf den Markt, nicht auf die Lösung');
   assert.ok(!/Papierkorb|unten links/.test(reihe('buero','papierkorb').join(' ')),'Papierkorb nicht nennen');
   assert.ok(/Schublade/.test(s3('buero','tuer'))&&!/Leiste/.test(s3('buero','tuer')),'Bürotür: Verweis auf die Schublade');
   assert.ok(/Stadtplan/.test(s3('markt','wegweiser')));
@@ -698,10 +698,10 @@ test('Wer alles erkundet hat und das Schloss nicht versteht, bekommt trotzdem al
 test('migriere setzt genau das, was die Anfangsszene setzt, lehrt und gibt, dazu das Zehn-Uhr-Tor',()=>{
   const o=ort('foyer','tsch_anfang'),a=antworten(o),m=WELT.migriere({raum:'markt',flaggen:{},tasche:[]});
   const lehrt=knoten(o).filter(n=>n.wissen).map(n=>'gelernt:'+n.wissen);
-  assert.deepEqual(lehrt,['gelernt:anfang']);
+  assert.deepEqual(lehrt.sort(),['gelernt:anfang','gelernt:christbaummarkt']);
   assert.deepEqual(Object.keys(m.flaggen).sort(),[...new Set([...a.flatMap(x=>x.setzt||[]),...lehrt,ort('markt','stand').flagge])].sort());
   assert.deepEqual(m.tasche,a.filter(x=>x.gibt).map(x=>x.gibt));
-  assert.deepEqual(Object.keys(m.flaggen).sort(),[...SZENE,'gelernt:anfang','zehn_uhr'].sort());
+  assert.deepEqual(Object.keys(m.flaggen).sort(),[...SZENE,'gelernt:anfang','gelernt:christbaummarkt','zehn_uhr'].sort());
 });
 test('migriere passt zum Inhalt: der Fund, der zehn_uhr setzt, das Blatt, das blatt_ganz setzt, das Pult und seine Flaggen',()=>{
   const k16=WELT.migriere({raum:'foyer',pos:[24,88],tasche:['karte','blatt_a'],flaggen:Object.fromEntries(SZENE.map(f=>[f,true])),erledigt:{'markt.stand':true},blaetter:[],stufe:{}});
@@ -806,11 +806,11 @@ test('Pips Motiv gehört zur Szene: Er nennt es gleich bei der Vorstellung, die 
 });
 
 /* ---- K18: Anfang auf dem Markt, Zehn-Uhr-Tor, Anlaufstelle Tschaikowski ---- */
-test('Anfangsszene: Tschaikowski war zuletzt auf dem Weihnachtsmarkt, gibt den Stadtplan und nennt die Regel der Anlaufstelle; „Hör dich um“ entfällt',()=>{
+test('Anfangsszene: Tschaikowski war zuletzt auf dem Christbaummarkt, gibt den Stadtplan und nennt die Regel der Anlaufstelle; „Hör dich um“ entfällt',()=>{
   const o=ort('foyer','tsch_anfang'),alles=zeilen(o);
-  assert.match(knotenText('foyer','tsch_anfang','weg'),/zuletzt.*Weihnachtsmarkt/i,'wo er die Blätter zuletzt hatte');
+  assert.match(knotenText('foyer','tsch_anfang','weg'),/zuletzt.*Christbaummarkt/i,'wo er die Blätter zuletzt hatte');
   const k=knotenText('foyer','tsch_anfang','karte');
-  assert.match(k,/Weihnachtsmarkt/,'dort fängt die Suche an');
+  assert.match(k,/Christbaummarkt/,'dort fängt die Suche an');
   assert.match(k,/damit du dich in Sankt Petersburg nicht verirrst/);
   assert.ok(o.knoten.karte.lines.some(l=>l==='T|'+REGEL),'die Regel steht als eigene Zeile im Knoten karte');
   assert.ok(!/Hör dich/.test(alles),'der alte Rat entfällt');
@@ -891,7 +891,7 @@ test('Pip im Foyer verweist auf den Markt, solange die Bürotür zu ist; am Mark
   const b=ort('foyer','buerotuer').hinweise;
   assert.equal(h().text,b[0]);
   assert.ok(!/Tür in der Mitte führt ins Büro\.$/.test(b[1]),'Stufe 2 verspricht kein offenes Büro');
-  assert.match(ort('foyer','eingangstuer').hinweise[2],/Weihnachtsmarkt/,'die erste Reihe im Foyer führt zum Markt');
+  assert.match(ort('foyer','eingangstuer').hinweise[2],/Christbaummarkt/,'die erste Reihe im Foyer führt zum Markt');
   const st=ort('markt','stand'),s=[...st.lines,...st.nachFund.flatMap(e=>e.lines)],uhr=s.indexOf('E|Irgendwo schlägt die Turmuhr zehn.');
   for(const[i,l]of s.entries())if(/zehn Uhr/i.test(l))assert.ok(i>uhr,'zehn Uhr vor der Turmuhr: '+l);
 });
@@ -977,7 +977,7 @@ test('B16: Nebenaufgaben zählen je Akt, was es gibt und was gefunden ist: Nussk
   const z=WELT.neu(RAEUME,START),n=aufg2(z).neben; // Akt 1 und 2 (freigegeben)
   assert.deepEqual([n.nussknacker.je,n.instrumente.je,n.stuecke.je],[{1:{gefunden:0,vorhanden:7},2:{gefunden:0,vorhanden:7}},{1:{gefunden:0,vorhanden:3},2:{gefunden:0,vorhanden:3}},{1:{gefunden:0,vorhanden:3},2:{gefunden:0,vorhanden:2}}]);
   z.flaggen['nuss:markt']=true;z.flaggen['instrument:floete']=true;z.flaggen['gehoert:marsch']=true;
-  const m=aufg2(z).neben;assert.deepEqual(m.nussknacker.liste,[{raum:'markt',fundort:'Weihnachtsmarkt',akt:1}]);
+  const m=aufg2(z).neben;assert.deepEqual(m.nussknacker.liste,[{raum:'markt',fundort:'Christbaummarkt',akt:1}]);
   assert.deepEqual(m.instrumente.liste,[{id:'floete',name:'Querflöte',akt:1}]);assert.deepEqual(m.stuecke.liste,[{id:'marsch',name:null,akt:1}]);
   z.flaggen['kennt:marsch']=true;assert.equal(aufg2(z).neben.stuecke.liste[0].name,'Marsch');
 });

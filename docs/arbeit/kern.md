@@ -667,3 +667,4 @@ Zahlen: belegt 9 Zeilen, Instrumentenkunde/Theaterkunde (nicht belegt, bleibt) 1
 - Die Spieleliste `SPIELE` in `pruefung.js` wird gegen `GAMES` in `app.js` getestet. `art` fehlt mit Absicht.
 
 - 20.12.2026 (K47, durch die Integration): drei Sätze von Pip im Anfangsgespräch des Foyers nach der Abnahme des Auftraggebers neu gefasst (Krümel und Familie, Schlafplätze, „Hier hast du mein Notizbuch“).
+- 20.12.2026 (K48, durch die Integration): „Weihnachtsmarkt“ heißt im Spiel „Christbaummarkt“ (Entscheidung des Auftraggebers); neuer Wissenseintrag `christbaummarkt`, den das Anfangsgespräch gibt (auch für alte Spielstände über `migriere`).

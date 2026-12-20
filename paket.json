@@ -1,5 +1,5 @@
 {
- "version": "0ecc5ca250f0",
+ "version": "025ad524c302",
  "grund": [
   "index.html",
   "welt.css",
@@ -1187,7 +1187,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 70763405,
+  "grund": 70763634,
   "musik": 0
  },
  "summen": {
@@ -1197,11 +1197,11 @@
   "rechtliches.html": "8dafe6bf7b",
   "data.js": "f6f945c705",
   "raeume/_anfang.js": "132f1297bb",
-  "raeume/markt.js": "bf929ca1b0",
+  "raeume/markt.js": "8a0d7a16d6",
   "raeume/buero.js": "9c907ec1cc",
-  "raeume/arbeitszimmer.js": "a9a1b43daa",
+  "raeume/arbeitszimmer.js": "5199e630a4",
   "raeume/buchladen.js": "9368c870cb",
-  "raeume/foyer.js": "706e9abf03",
+  "raeume/foyer.js": "b94aef5ffc",
   "raeume/theater_aussen.js": "ae5066711b",
   "raeume/plakatwand.js": "ef8eff30c1",
   "raeume/buchladen_aussen.js": "17b959dcea",
@@ -1223,10 +1223,10 @@
   "raeume/kulissenlager.js": "2b2f330cdf",
   "raeume/gegenstaende.js": "d47f36b91d",
   "raeume/saetze.js": "82b7b7f39a",
-  "raeume/katalog.js": "586f82a722",
-  "raeume/karte.js": "13616ffb35",
+  "raeume/katalog.js": "2bbe440826",
+  "raeume/karte.js": "8befc9ee39",
   "raeume/akte.js": "2076bbe74d",
-  "welt.js": "de96e1e957",
+  "welt.js": "dc11a607de",
   "abspann.js": "d42e242d05",
   "ansicht/rein.js": "4239e53825",
   "ansicht/notenbild.js": "e3be77723a",

@@ -6,7 +6,7 @@ Erzeugt von `tools/inventar.js` (`npm run doku`), nicht von Hand ändern. Sätze
 
 | Raum | Titel | Akt | Szenenbild(er) | Figuren | Orte | Rätsel | fertig |
 |---|---|---|---|---|---|---|---|
-| `markt` | Weihnachtsmarkt | 1 | `markt.jpg` | - | 7 | 0 | nein |
+| `markt` | Christbaummarkt | 1 | `markt.jpg` | - | 7 | 0 | nein |
 | `buero` | Theaterbüro | 1 | `buero.jpg` | - | 8 | 1 (code 1) | nein |
 | `arbeitszimmer` | Tschaikowskis Arbeitszimmer | 1 | `arbeitszimmer.jpg` | `tsch` | 14 | 9 (benennen 8, reihenfolge 1) | nein |
 | `buchladen` | Buchladen | 1 | `buchladen.jpg` | `buch` | 6 | 1 (reihenfolge 1) | nein |

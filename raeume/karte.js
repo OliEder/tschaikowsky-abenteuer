@@ -4,7 +4,7 @@
    Alle Stationen sind von Anfang an sichtbar und betretbar; Theater und Buchladen betritt man von draußen. */
 const KARTE={
  stationen:{
-  markt:{name:'Weihnachtsmarkt',x:28,y:73,einstieg:['markt','start']},
+  markt:{name:'Christbaummarkt',x:28,y:73,einstieg:['markt','start']},
   theater:{name:'Mariinski-Theater',x:136,y:29,einstieg:['theater_aussen','strasse']},
   buchladen:{name:'Buchladen',x:80,y:75,einstieg:['buchladen_aussen','strasse']},
   /* Akt 2: sichtbar von Anfang an, gesperrt mit Auskunft, bis der Dirigent den Auftrag gibt (Freigabe-Schnitt nach Akt 1) */

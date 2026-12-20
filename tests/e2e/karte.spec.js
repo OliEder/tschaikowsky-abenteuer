@@ -13,7 +13,7 @@ test.describe('Karte als Mittelpunkt', () => {
     await expect(karte(page).locator('button[data-st]')).toHaveCount(sichtbar.st);
     await expect(karte(page).locator('button[data-st="markt"]')).toContainText('📍');
     await expect(karte(page).locator('button[data-st="theater"]')).not.toContainText('📍');
-    await expect(karte(page).locator('button[data-st="markt"]')).toHaveAccessibleName(/Weihnachtsmarkt \(hier\)/);
+    await expect(karte(page).locator('button[data-st="markt"]')).toHaveAccessibleName(/Christbaummarkt \(hier\)/);
     // Kartenbild als erstes Kind der Zeichnung, Wege und Pins darüber
     await expect(karte(page).locator('svg.kartesvg > image').first()).toHaveAttribute('href', 'img/karte.jpg');
     await expect(karte(page).locator('svg.kartesvg polyline.kpfad')).toHaveCount(sichtbar.wege);

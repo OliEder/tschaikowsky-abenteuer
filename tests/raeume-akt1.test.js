@@ -205,7 +205,7 @@ test('Jeder Gegenstand außer dem Stadtplan lässt sich ansehen: ein bis zwei ku
 test('Pip an der Bürotür im Foyer: Stufe 1 und 2 deuten nur an, erst Stufe 3 nennt die Tür in der Mitte',()=>{
   const h=ort('foyer','buerotuer').hinweise;
   assert.ok(!/Mitte|Tür in der|Büro/.test(h[0]+' '+h[1]),h[0]+' | '+h[1]);
-  assert.match(h[2],/Tür in der Mitte/);assert.match(h[2],/Weihnachtsmarkt/);
+  assert.match(h[2],/Tür in der Mitte/);assert.match(h[2],/Christbaummarkt/);
 });
 test('Tschaikowski: kein Wissen über das zerrissene Blatt vorab; „Ich habe etwas gefunden!“ führt zu einem Zwischenknoten, der das ganze Blatt oder ein Stück annimmt',()=>{
   const t=ort('arbeitszimmer','tsch');

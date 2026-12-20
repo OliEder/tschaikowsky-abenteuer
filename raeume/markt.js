@@ -1,6 +1,6 @@
 "use strict";
-/* Raum markt („Weihnachtsmarkt“). Gehört zu Akt 1; enthält auch Orte aus Akt 3. */
-RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,weiter:weiter('Ich glaube, es geht auf dem Weihnachtsmarkt weiter.','Lass uns zum Weihnachtsmarkt gehen und uns dort noch einmal genau umsehen.'),massstab:1.1,snow:18,
+/* Raum markt („Christbaummarkt“). Gehört zu Akt 1; enthält auch Orte aus Akt 3. */
+RAEUME.markt={titel:'Christbaummarkt',bild:'img/szenen/markt.jpg',fertig:false,weiter:weiter('Ich glaube, es geht auf dem Christbaummarkt weiter.','Lass uns zum Christbaummarkt gehen und uns dort noch einmal genau umsehen.'),massstab:1.1,snow:18,
   weg:[[10,88],[80,88],[150,88]],
   eingaenge:{start:[58,88]},
   orte:[
