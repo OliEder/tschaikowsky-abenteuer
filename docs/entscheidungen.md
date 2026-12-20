@@ -216,3 +216,12 @@ Der Auftraggeber, wörtlich: „Erstelle, was man schon erstellen kann. Und die 
 - Grenzen: bei ElevenLabs nur das enthaltene Kontingent (keine Mehrkosten), bei Artlist das vorhandene Guthaben; nichts doppelt erzeugen.
 - Stimmen, die noch fehlen (Dirigent, Bühnenbauer, Händlerin, Pianist, Mäusekönig, Instrumentenbauer), werden als Entwürfe vorbereitet; gewählt wird von ihm.
 
+
+## 20.12.2026 (mittags): Aufnahmen dürfen vor der Abnahme ins Spiel
+
+Der Auftraggeber, wörtlich: „Du kannst die Vertonung auch schon ohne die Freigabe einbauen. Es sollte ja technisch sehr einfach sein, eine Aufnahme zu tauschen, wenn sie nicht passt.“ Anlass: Nach den Textänderungen war die Spielwelt online fast stumm.
+
+- Erzeugte Aufnahmen, die die automatische Prüfung bestehen, kommen gleich nach `audio/vo/` und werden veröffentlicht. Das ersetzt die Regel vom 20.12. nachts („ins Spiel erst nach dem Anhören“).
+- Die Abnahme bleibt: Er hört auf der Abnahmeseite und meldet, was neu erzeugt oder getauscht werden soll. Getauscht wird über `npm run vertonung -- uebernehmen` (die Datei heißt nach dem Hash des Textes, die alte wandert in den Ordner der abgelösten Aufnahmen).
+- Nicht eingebaut wird, was die Mitschrift stark verfehlt (anderer Wortlaut als der angezeigte Text).
+- `fertig:true` setzt weiterhin nur er.

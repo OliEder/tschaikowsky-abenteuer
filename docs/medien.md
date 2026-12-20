@@ -1204,4 +1204,6 @@ Fünf Geräusche, erzeugt mit ElevenLabs (Modell `eleven_text_to_sound_v3`) am 2
 Nennung in `CREDITS` (`data.js`): „Geräusche (Wind, Gemurmel, Glocke, Schlittenglöckchen, Kutsche)“, ElevenLabs, erzeugt am 20.12.2026.
 
 ## Stimmen (`audio/vo/`)
+
+**Aufnahmen für Akt 1 vom 20.12.2026 (413 Dateien):** erzeugt im Konto des Auftraggebers, Tschaikowski und der kleine Nussknacker mit ElevenLabs (`eleven_v4`, entworfene Stimmen, Tarif „Starter“), Pip, Grischa, Buchhändler und Erzählerin mit Artlist (Eleven v3). Stimme, Modell, Datum, Sprechfassung (die Eingabe) und Kennung der Erzeugung stehen je Datei in `docs/vertonung/aufnahmen.json`, die Besetzung in `docs/vertonung/besetzung.json`. Auf Anweisung des Auftraggebers vom 20.12.2026 vor der Einzelabnahme eingebaut; er hört nach und lässt tauschen.
 Siehe `STATUS.md`, Abschnitt „Text ändern“.

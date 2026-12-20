@@ -2,6 +2,15 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.33.0',datum:'20.12.2026',
+  neu:['Der erste Teil wird wieder vorgelesen: Tschaikowski, Pip, Grischa, der Buchhändler und die kleinen Nussknacker haben neue Stimmen.'],
+  besser:[],
+  bekannt:['Die neuen Stimmen hören wir gerade noch einzeln durch. Klingt ein Satz falsch oder seltsam, tauschen wir ihn aus.',
+   'Die Erzählerin spricht im ersten Teil erst wenige Sätze, zwei Sätze von Pip fehlen noch. Ab dem zweiten Teil sind die neuen und geänderten Sätze noch nicht vertont.',
+   'Das Rätsel mit den Kulissen beim Bühnenbauer wird noch umgebaut.',
+   'Ob die Geräusche der Stadt auf deinem Gerät angenehm leise sind, hat noch niemand außer uns ausprobiert.',
+   'An Triangel, Tamburin, Trommel und Becken spielst du den Marsch noch in Zweierschlägen (eins, zwei, eins, zwei).',
+   'Beim Zusammensetzen der Notenblätter sind manche Streifen sehr lang. Ein neues Puzzle ersetzt sie bald.']},
  {version:'0.32.0',datum:'20.12.2026',
   neu:['Die versteckten Nussknacker sprechen jetzt selbst mit dir.',
    'In den ersten beiden Teilen erklären dir die Menschen im Raum, was sie am besten kennen: der Dirigent das Orchester, die Händlerin ihre Süßigkeiten, der Bühnenbauer seine Kulissen, Grischa seine Drehorgel. Auch der Pianist im Ballettsaal sagt jetzt etwas.'],
