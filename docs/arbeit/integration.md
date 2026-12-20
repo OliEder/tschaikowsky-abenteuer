@@ -235,3 +235,12 @@ Vorlage zum Ansehen: die Vorschauseiten der Sitzung (`plakat.html`, `theaterplat
 - **Offen beim Auftraggeber:** Fragen zu Akt 3 und 4 aus `textkorrektur-fragen.md`, Name der Teedame, welche Pianisten-Bilder ins Spiel kommen, Lizenzregel für erzeugte Aufnahmen (Regel 11 ergänzen), `strang/medien` auf GitHub von Stimmproben bereinigen (nicht pushen bis dahin).
 - **Folgeaufträge aus den Entscheidungen:** „Kapitel“ statt „Akt“ in der Oberfläche; Kulissen-Rätsel mit Walzer am Kontrabass (Werkstatt); Mittanzen am Schluss (Werkstatt, Bilder); Lautmalerei als Geräusch; Atmo für weitere Räume.
 
+## Nachtrag 20.12.2026, früher Morgen: 0.32.0 live, Aufnahmen Akt 1 als Kandidaten
+
+- **Live:** 0.32.0 (`main` = Tag `v0.32.0`): nach 0.30.0 (Textkorrekturen, Teedame, Kindergrößen) und 0.31.0 (Atmo Straßen und Markt, Werkzeug `npm run vertonung`) die Texte von Akt 1 und 2 („Figuren statt Erzählerin“, Sprecher `X` Nussknacker und `A` Pianist, Hinweise in Stufen). Jedes Tor ganz grün.
+- **Aufnahmen Akt 1 (Kandidaten, nicht im Git, nicht im Spiel):** `vertonung-arbeit/` im Integrationsordner. ElevenLabs: 201 von 201 (Tschaikowski 194, Nussknacker 7), rund 8 760 Credits, Konto bei 11 741 von 38 608. Artlist: 230 von 267 (Pip 148, Grischa 54, Buchhändler 25, Erzählerin 3), 3 046 Credits, Guthaben 7 262.
+- **Angehalten: Erzählerin (Violetta), 37 Aufnahmen offen.** Zwei von drei Proben sind in der automatischen Mitschrift stark verfehlt (Verdacht: Akzent-Voreinstellung „American“ bei Artlist). Der Auftraggeber hört die drei Proben (`3baf1d79`, `50c2426d`, `e19d8f36`) und entscheidet; Fortsetzen mit dem Hilfsskript `naechste.py --mit-e` im Scratchpad `vertonung/`.
+- **Abnahmeseite:** `http://localhost:8100/vertonung-arbeit/abnahme/akt1.html` (Server im Integrationsordner). Danach `npm run vertonung -- uebernehmen --entscheidungen <datei>`.
+- **Werkzeugfehler, offen:** Gleicher Wortlaut bei zwei Sprechern ergibt denselben Hash (Dateiname ist nur der Hash des Textes): `einsortieren` weist `ee94de6c-1` (Buchhändler) ab, weil derselbe Satz beim Mäusekönig steht. Lösung braucht eine Änderung im Spiel (Aufnahme je Sprecher und Text finden) und im Werkzeug. Außerdem: Jahreszahl „1816“ wird in der Prüfung zu „sechsundundefined“.
+- **Prüfbefunde:** ElevenLabs 32 von 201 auffällig (alle 26 Zählaufnahmen „Eins nicht betont“ nach Pegel; 5 Mitschriften, 2 sehr laut ausgesteuert), Artlist 21 von 229 (meist Mitschrift). Gehört hat noch niemand etwas.
+
