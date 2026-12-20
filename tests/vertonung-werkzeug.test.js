@@ -24,7 +24,7 @@ test('Besetzung: jedes Sprecherkürzel des Spiels steht darin, gewählte Stimmen
     else assert.equal(e.dienst,null,k+': offene Stimme ohne Dienst');
     assert.ok(Bz.kostenJeZeichen(b,k)>=0)}
   assert.equal(Bz.kostenJeZeichen(b,'T'),0.5);assert.equal(Bz.kostenJeZeichen(b,'E'),0.2);
-  assert.equal(b.sprecher.X.stimme.kennung,'h6UqP2GBR3pYeN9SxnKN');assert.equal(b.sprecher.A.stand,'offen');
+  assert.equal(b.sprecher.X.stimme.kennung,'h6UqP2GBR3pYeN9SxnKN');assert.equal(b.sprecher.A.stand,'gewählt');assert.equal(b.sprecher.C.stand,'offen');
 });
 
 test('Zeilen: gleiche Texte desselben Sprechers einmal, LEER-Sätze und unfertige Räume fallen weg',()=>{
