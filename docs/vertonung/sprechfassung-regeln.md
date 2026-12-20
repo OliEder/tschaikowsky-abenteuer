@@ -19,4 +19,6 @@ Stand 20.12.2026. Grundlage: die Anleitung von ElevenLabs für Eleven v4 (https:
 
 - **Zählen:** Anweisung vor dem Zählen, die Eins groß, Zahlen durch Gedankenstriche oder Auslassungspunkte getrennt, danach wieder normal. Mindestens zwei Aufnahmen, der Auftraggeber wählt.
 - **Iwanow:** Summen und Mitklopfen als Laut-Anweisung an einzelnen Stellen (Steckbrief vom 19.12.2026).
+- **Lautschrift im Zweifel immer** (Auftraggeber, 20.12.2026): Im Test mit Tschaikowskis Stimme war sie für „Celesta“ und „Scharmanka“ nicht nötig, hat aber auch nicht geschadet. Schwierige Wörter des Aussprachewörterbuchs bekommen deshalb Lautschrift.
+- **Zählen:** Am besten war die Fassung mit Anweisung (Urteil des Auftraggebers vom 20.12.2026 über vier Schreibweisen; die Fassung mit `[short pause]` war gleichmäßig, aber nicht die beste).
 - **Offen (zu testen):** ob englische oder deutsche Anweisungen bei deutschem Text besser wirken; Auslassungspunkte gegen Gedankenstriche beim Zählen; Lautschrift für „Tschaikowski“, „Celesta“, „Scharmanka“.
