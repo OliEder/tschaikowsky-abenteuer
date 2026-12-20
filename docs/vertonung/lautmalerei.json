@@ -1,0 +1,16 @@
+{
+ "_hinweis": "Geräusche, die das Spiel selbst abspielt (Entscheidung 20.12.2026, Q24): Das Wort bleibt im angezeigten Text, die Stimme spricht es nicht. Entfernt wird es, wo es als eigener Satz am Satzanfang oder -ende steht. Pips Laute bleiben.",
+ "entfernen": [
+  "Ding",
+  "Ting",
+  "Knack",
+  "Klick",
+  "Klack",
+  "Klirr",
+  "Plopp"
+ ],
+ "bleiben": [
+  "Bumm",
+  "Hatschi"
+ ]
+}

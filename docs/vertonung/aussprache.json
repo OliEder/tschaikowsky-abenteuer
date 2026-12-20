@@ -1,0 +1,478 @@
+{
+ "_hinweis": "Aussprachewörterbuch (Liste A der Sprachdurchsicht vom 19.12.2026, Lautschrift IPA nach bestem Wissen). pruefen:true = Lautschrift nicht sicher: wird NICHT automatisch eingesetzt, die Stelle gilt als „Aussprache prüfen“. einsetzen = Dienste, bei denen die Lautschrift als /…/ in die Sprechfassung kommt (ElevenLabs; Artlist/Eleven v3 kennt keine Lautschrift, dort nur umschrift, falls gesetzt). Auftraggeber 20.12.2026: Lautschrift im Zweifel immer. Längere Einträge zuerst treffen.",
+ "stand": "2026-12-20",
+ "eintraege": {
+  "Pjotr Iljitsch Tschaikowski": {
+   "ipa": "ˈpjɔtʁ ɪlˈjɪtʃ tʃaɪ̯ˈkɔfski",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "PJOTR il-JITSCH tschai-KOW-ski; russische Laute (Pj, stimmloses r), Auftraggeber hört gegen",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Tschaikowskis": {
+   "ipa": "tʃaɪ̯ˈkɔfskis",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "tschai-KOW-skis",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Tschaikowski": {
+   "ipa": "tʃaɪ̯ˈkɔfski",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "tschai-KOW-ski",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Mariinski-Theaters": {
+   "ipa": "maʁiˈɪnski teˈaːtɐs",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "ma-ri-IN-ski",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Mariinski-Theater": {
+   "ipa": "maʁiˈɪnski teˈaːtɐ",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "ma-ri-IN-ski",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Newa": {
+   "ipa": "ˈneːva",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "NE-wa",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Newski-Prospekt": {
+   "ipa": "ˈnɛfski pʁɔsˈpɛkt",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "NEW-ski pros-PEKT; russisches w/f und Betonung",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Café Dominique": {
+   "ipa": "kaˈfeː dɔmiˈnik",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "ka-FEH do-mi-NIK; französisch",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Wotkinsk": {
+   "ipa": "ˈvɔtkɪnsk",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "WOT-kinsk; russischer Ortsname",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Anton Rubinstein": {
+   "ipa": "ˈantoːn ˈʁuːbɪnʃtaɪ̯n",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "AN-ton RU-bin-schtain",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Rubinstein": {
+   "ipa": "ˈʁuːbɪnʃtaɪ̯n",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "RU-bin-schtain",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Orchestrion": {
+   "ipa": "ɔʁkɛstʁiˈoːn",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "or-kes-tri-ON; Betonung und k/ch ungeprüft",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Coppélia": {
+   "ipa": "kɔˈpeːlja",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "ko-PEH-lia; französisch",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Léo Delibes": {
+   "ipa": "leˈo dəˈlib",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "le-O de-LIEB; französisch",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Delibes": {
+   "ipa": "dəˈlib",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "de-LIEB; französisch",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Sylvia": {
+   "ipa": "ˈzɪlvia",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "SIL-wia",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Giselle": {
+   "ipa": "ʒiˈzɛl",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "schi-SELL",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Petruschka": {
+   "ipa": "pɛˈtʁʊʃka",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "pe-TRUSCH-ka",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Hoffmanns": {
+   "ipa": "ˈhɔfmans",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "HOFF-manns",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "E. T. A. Hoffmann": {
+   "ipa": "eː teː aː ˈhɔfman",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "Eh Teh Ah HOFF-mann; auf ElevenLabs klang die Schreibweise E. T. A. am 19.12. richtig, Artlist liest sie von selbst als drei Buchstaben",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Droßelmeier": {
+   "ipa": "ˈdʁɔsl̩maɪ̯ɐ",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "DROS-sel-mai-er",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Alexandre Dumas": {
+   "ipa": "alɛkˈsɑ̃dʁ dyˈma",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "a-lek-SANDR dü-MA; französisch",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Dumas": {
+   "ipa": "dyˈma",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "dü-MA; französisch",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Marius Petipa": {
+   "ipa": "ˈmaːʁiʊs pəˈtipa",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "MA-rius pe-ti-PA",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Petipa": {
+   "ipa": "pəˈtipa",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "pe-ti-PA; Betonung (französisch oder russisch) ungeprüft",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Lew Iwanow": {
+   "ipa": "ˈlɛf ɪˈvaːnɔf",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "Liste A: LEW i-wa-NOW; russisch ist die Betonung i-WA-now, Auftraggeber entscheidet",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Iwanows": {
+   "ipa": "ɪˈvaːnɔfs",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "siehe Iwanow",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Iwanow": {
+   "ipa": "ɪˈvaːnɔf",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "Liste A: i-wa-NOW; russisch i-WA-now, Auftraggeber entscheidet",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Warjas": {
+   "ipa": "ˈvaʁjas",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "WAR-jas",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Warja": {
+   "ipa": "ˈvaʁja",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "WAR-ja",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Sonja": {
+   "ipa": "ˈzɔnja",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "SON-ja",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Kolja": {
+   "ipa": "ˈkɔlja",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "KOL-ja",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Grischa": {
+   "ipa": "ˈɡʁɪʃa",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "GRI-scha",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Scharmanka": {
+   "ipa": "ʃaʁˈmanka",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "schar-MAN-ka",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Scharmante Katharine": {
+   "ipa": "ʃaʁˈmantə kataˈʁiːnə",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "schar-MAN-te ka-ta-RI-ne",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Iolanta": {
+   "ipa": "joˈlanta",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "jo-LAN-ta",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Trepak": {
+   "ipa": "tʁeˈpak",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "tre-PAK",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Celesta": {
+   "ipa": "tʃeˈlɛsta",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "tsche-LES-ta",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Celli": {
+   "ipa": "ˈtʃɛli",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "TSCHEL-li",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Kontrabässe": {
+   "ipa": "ˈkɔntʁaˌbɛsə",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "KON-tra-bäs-se",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Kontrabass": {
+   "ipa": "ˈkɔntʁabas",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "KON-tra-bass",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Fagotte": {
+   "ipa": "faˈɡɔtə",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "fa-GOT-te",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Oboe": {
+   "ipa": "oˈboːə",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "o-BO-e (drei Silben)",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Ouvertüre": {
+   "ipa": "uvɛʁˈtyːʁə",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "u-wer-TÜ-re",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Kolophonium": {
+   "ipa": "koloˈfoːniʊm",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "ko-lo-FO-ni-um",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Kastagnetten": {
+   "ipa": "kastaˈnjɛtn̩",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "kas-ta-NJET-ten",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Samowar": {
+   "ipa": "zamoˈvaːɐ̯",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "sa-mo-WAR",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Karawanentee": {
+   "ipa": "kaʁaˈvaːnənteː",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "ka-ra-WA-nen-tee",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Paravent": {
+   "ipa": "paʁaˈvɑ̃",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "pa-ra-WANG; Liste A schlägt vor, das Wort zu ersetzen (V20)",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Clara": {
+   "ipa": "ˈklaːʁa",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "KLA-ra",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Marie": {
+   "ipa": "maˈʁiː",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "ma-RIE",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Pjotr": {
+   "ipa": "ˈpjɔtʁ",
+   "pruefen": true,
+   "einsetzen": [],
+   "sprechhilfe": "PJOTR; russisches Pj",
+   "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
+  },
+  "Ton a": {
+   "ipa": null,
+   "pruefen": true,
+   "einsetzen": [],
+   "umschrift": "Ton Ah",
+   "sprechhilfe": "„Ton Ah“ (Liste A, L4); noch nicht entschieden, kommt im Spiel als „Ton an“ nicht vor",
+   "quelle": "Liste A"
+  }
+ },
+ "nurHinweis": [
+  {
+   "wort": "Hmpf, Brr, Ho ho, Huch, Oje, Ahoi",
+   "hinweis": "Als Laut sprechen, nicht buchstabieren; in der Sprechfassung der Stelle vermerken (Regieanweisung), nicht automatisch ersetzt.",
+   "woerter": [
+    "Hmpf",
+    "Brr",
+    "Ho ho",
+    "Huch",
+    "Oje",
+    "Ahoi"
+   ]
+  },
+  {
+   "wort": "Tonnamen c, d, f, g",
+   "hinweis": "Zeh, Deh, Eff, Geh sprechen; besser vermeiden (L3); nicht automatisch ersetzt.",
+   "woerter": []
+  },
+  {
+   "wort": "Zar",
+   "hinweis": "Wie geschrieben (tsaːɐ̯), keine Lautschrift nötig.",
+   "woerter": []
+  },
+  {
+   "wort": "Erzgebirge, Sankt Petersburg",
+   "hinweis": "Wie geschrieben.",
+   "woerter": []
+  },
+  {
+   "wort": "Ordnungszahlen mit Datum (18. Dezember 1892)",
+   "hinweis": "Fall der Ordnungszahl nicht automatisch bestimmbar: Werkzeug meldet jede Zahl mit Punkt als „prüfen“.",
+   "woerter": []
+  }
+ ]
+}
