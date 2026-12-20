@@ -270,3 +270,9 @@ Nachtrag am selben Abend: Der Auftraggeber lässt die Marktszene vorerst, wie si
 ## 20.12.2026 (abends): Fünf Stimmen für Akt 2 gewählt
 
 Der Auftraggeber hat aus je drei bei ElevenLabs entworfenen Stimmen gewählt: Dirigent Entwurf 2, Bühnenbauer Entwurf 1, Händlerin im Süßwarenladen Entwurf 3, Pianist im Ballettsaal Entwurf 2, Mäusekönig Entwurf 1. Die fünf Stimmen sind im Konto des Auftraggebers gespeichert und stehen in `docs/vertonung/besetzung.json`. Für den Instrumentenbauer passt keiner der drei Entwürfe: neue Entwürfe nötig. Der Hafenarbeiter hat noch keine Entwürfe.
+
+## 21.12.2026: Aufnahmen werden über Sprecher und Text gefunden
+
+Bisher heißt eine Aufnahme nach der Prüfzahl ihres Textes; sagen zwei Figuren denselben Satz, teilen sie sich eine Datei (Buchhändler und Mäusekönig, Iwanow und Bühnenbauer). Zur Wahl standen: A Prüfzahl aus Sprecher und Text, B feste Schlüssel je Stelle aus der Position im Gespräch, C von Hand vergebene Schlüssel. Der Auftraggeber wählt **A**. Grund: Der Schutz „Geschriebenes gleich Gehörtes“ bleibt technisch erzwungen (ändert sich ein Text, passt keine alte Aufnahme mehr), und der Umbau ist am kleinsten. Folge: Alle Dateien unter `audio/vo` werden einmal umbenannt, jeder Spieler lädt einmal alles neu. Reihenfolge: nach der Veröffentlichung von 0.36.0 und dem Eintragen der Abnahme von Akt 2, vor den nächsten Neuaufnahmen.
+
+Am selben Tag aus der Abnahme von Akt 2: „Lew Iwanow“ wird russisch betont (Iwa-NOW); Lautschrift in `docs/vertonung/aussprache.json`.

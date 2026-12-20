@@ -109,18 +109,29 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | erz | Susi |  | die bisherige Stimme der alten Kapitelreise, hier mit Akzent „Deutsch“ | `docs/medien-quellen/stimmproben/erz--3-susi.mp3` |
 | erz | Violetta | gewählt | hell, fröhlich, mittleres Alter, leichter russischer Akzent | `docs/medien-quellen/stimmproben/erz--4-violetta.mp3` |
 
-## Sprachaufnahmen (`audio/vo/`, 638 Dateien)
+## Sprachaufnahmen (`audio/vo/`, 955 Dateien)
 
 Dateiname = Hash des Satzes (Verfahren: `STATUS.md`, „Text ändern“). Zahl je Sprecher, soweit der Satz in den heutigen Daten steht:
 
 | Sprecher | Aufnahmen |
 |---|---|
-| Tschaikowski | 233 |
-| Pip, die Maus | 168 |
+| Pip, die Maus | 269 |
+| Tschaikowski | 234 |
+| Erzählerin | 80 |
+| Dirigent | 67 |
 | Drehorgelspieler | 53 |
-| Erzählerin | 52 |
-| Text ohne Sprecherzeichen (Antwort, Frage, Karte) | 49 |
+| Text ohne Sprecherzeichen (Antwort, Frage, Karte) | 53 |
 | ohne Text in den heutigen Daten (bisherige Reise oder früherer Wortlaut) | 44 |
+| Bühnenbauer | 34 |
+| Iwanow | 27 |
 | Buchhändler | 24 |
-| Mäusekönig | 8 |
-| Kleiner Nussknacker | 7 |
+| Süßwarenhändlerin | 21 |
+| Kleiner Nussknacker | 14 |
+| Kolja | 9 |
+| Mäusekönig | 9 |
+| Warja | 5 |
+| Sonja | 4 |
+| Pianist | 2 |
+| Schiffsjunge | 2 |
+| Sohn des Wirts | 2 |
+| Tochter der Teedame | 2 |

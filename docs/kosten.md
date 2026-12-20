@@ -35,6 +35,10 @@ Richtwerte je Erzeugung: Artlist, Modell „Nano Banana 2“, Bild-zu-Bild: 90 C
 | 20.12.2026 abends | Artlist | 92 Credits für 6 Aufnahmen (Pip); Guthaben 6 700 → 6 608 | Christbaummarkt statt Weihnachtsmarkt | Bericht des Agenten |
 | 20.12.2026 abends | ElevenLabs | 365,5 Credits für 7 Aufnahmen (Tschaikowski), keine Mehrkosten | Christbaummarkt statt Weihnachtsmarkt | Einzelpreise der Erzeugungen |
 | 20.12.2026 abends | Claude, Agenten (Sonnet) | rund 0,26 Millionen Tokens (Aufnahmen 0,17; Aufsatz lesen 0,09) | 13 Aufnahmen; Beleg zum Christbaummarkt | Meldung des Werkzeugs |
+| 20.12.2026 nachts | Artlist | 2 114 Credits für 166 Aufnahmen (Akt 2: Pip 104, Erzählerin 33, Kolja 10, Warja 7, Sonja 5, Sohn des Wirts 3, Schiffsjunge 2; Akt 1: Pip 2); Guthaben 6 608 → 4 494 | Vertonung Akt 2 | Bericht des Agenten, Summe der Protokolle |
+| 20.12.2026 nachts | ElevenLabs | 7 459 Credits für 164 Aufnahmen (Dirigent 67, Bühnenbauer 34, Iwanow 29, Händlerin 21, kleiner Nussknacker 7, Tochter der Teedame 2, Pianist 2, Mäusekönig 1, Tschaikowski 1); Zähler 12 293 → 19 751 von 38 608, keine Mehrkosten; davon rund 500 für Regieanweisungen | Vertonung Akt 2 | Bericht des Agenten |
+| 20.12.2026 nachts | Claude, Agenten (Sonnet) | rund 1,65 Millionen Tokens (Regie 0,16; Artlist 0,59; ElevenLabs 0,90) | Vertonung Akt 2 | Meldung des Werkzeugs |
+| 20.12.2026 nachts | eigener Rechner | keine Dienstkosten: Qwen3-TTS und Fish Audio S2 lokal (Proben, 381 Sätze Akt 3 und 4 zum Probehören) | Probehören vor der Erzeugung | Laufprotokoll |
 
 ## Tokens, gemessen aus den Sitzungsprotokollen (Stand 18.12.2026, 9 Uhr)
 
