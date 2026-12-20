@@ -225,3 +225,11 @@ Der Auftraggeber, wörtlich: „Du kannst die Vertonung auch schon ohne die Frei
 - Die Abnahme bleibt: Er hört auf der Abnahmeseite und meldet, was neu erzeugt oder getauscht werden soll. Getauscht wird über `npm run vertonung -- uebernehmen` (die Datei heißt nach dem Hash des Textes, die alte wandert in den Ordner der abgelösten Aufnahmen).
 - Nicht eingebaut wird, was die Mitschrift stark verfehlt (anderer Wortlaut als der angezeigte Text).
 - `fertig:true` setzt weiterhin nur er.
+
+## 20.12.2026 (nachmittags): Versteckte Funktion „Alle gespeicherten Dateien neu laden“
+
+Wunsch des Auftraggebers: den Speicher der Mediendateien direkt aus dem Spiel heraus verwerfen können, ohne Browser-Einstellungen, auch in der installierten App.
+
+- Auslöser: auf der Seite „Info“ fünfmal innerhalb von drei Sekunden auf die Zeile „Fassung: Version …“ tippen (`offline.js`, `offZaehler`, `offAllesNeu`). Vorschlag der Koordination, vom Auftraggeber noch nicht ausdrücklich bestätigt.
+- Ablauf: Rückfrage, dann Prüfung, dass der Server erreichbar ist (sonst wird nichts gelöscht), dann alle Speicher `nuss-…` löschen, Service Worker abmelden, Seite neu laden; der Service Worker lädt das Paket frisch. Der Spielstand (`localStorage`) bleibt.
+- Der gewöhnliche Weg bleibt der automatische: Jede Veröffentlichung mit geänderten Dateien hat eine neue Paket-Kennung, die App lädt neu und zeigt „Jetzt aktualisieren“.

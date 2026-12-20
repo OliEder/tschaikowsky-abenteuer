@@ -132,10 +132,26 @@ function offStart(){
   navigator.serviceWorker.register('sw.js').then(reg=>{reg.update().catch(()=>{});offUpdateBeobachten(reg);return navigator.serviceWorker.ready}).then(offPruefen)
     .catch(e=>{OFF.status='fehler';OFF.fehler=String(e);offZeigen()})}
 
+/* Versteckt: fünfmal schnell (innerhalb von drei Sekunden) auf die Zeile „Fassung“ der Seite „Info“ tippen lädt alle gespeicherten Dateien neu.
+   Gedacht für getauschte Bilder und Aufnahmen, auch in der installierten App, die keine Adresszeile und keine Browser-Einstellungen hat. Der Spielstand bleibt.
+   rein: offZaehler() liefert eine Funktion, die je Tipp die Zeit bekommt und beim fünften Tipp in drei Sekunden true meldet. */
+const offZaehler=(anzahl=5,frist=3000)=>{let z=[];return jetzt=>{z=z.filter(t=>jetzt-t<frist);z.push(jetzt);if(z.length<anzahl)return false;z=[];return true}};
+async function offAllesNeu(){
+  if(navigator.onLine===false){alert('Ohne Internet geht das nicht: Die Dateien müssten neu geladen werden.');return}
+  if(!confirm('Alle gespeicherten Dateien des Spiels neu laden? Dein Spielstand bleibt erhalten.'))return;
+  /* HEAD geht am Service Worker vorbei (der bedient nur GET): So ist sicher, dass der Server erreichbar ist, bevor etwas gelöscht wird */
+  try{const r=await fetch('paket.json',{method:'HEAD',cache:'no-store'});if(!r.ok)throw new Error(String(r.status))}
+  catch(e){alert('Der Server ist gerade nicht erreichbar. Es wurde nichts gelöscht.');return}
+  try{for(const k of await caches.keys())if(k.startsWith('nuss-'))await caches.delete(k)}catch(e){}
+  try{for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
+  location.reload()}
+
 /* Einhängepunkt für app.js: Karte auf der Seite „Info" */
 function offlineKarte(box){
   addHTML(box,'<div class="card" id="offkarte"><b>📴 Ohne Internet spielen</b><div class="note" id="offtext"></div><div id="offknoepfe"></div></div>');
+  const vers=document.getElementById('vers');
+  if(vers){const tipp=offZaehler();vers.addEventListener('click',()=>{if(tipp(Date.now()))offAllesNeu()})}
   offZeigen()}
 
 if(typeof document!=='undefined')offStart();
-if(typeof module!=='undefined')module.exports={zustandAus};
+if(typeof module!=='undefined')module.exports={zustandAus,offZaehler};

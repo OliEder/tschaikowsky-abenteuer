@@ -1,6 +1,6 @@
 /* Tests der reinen Funktionen: zustandAus aus offline.js, bereich (Range-Köpfe) aus sw.js. */
 const test=require('node:test'),assert=require('node:assert/strict');
-const{zustandAus}=require('../offline.js');
+const{zustandAus,offZaehler}=require('../offline.js');
 const{bereich}=require('../sw.js');
 
 test('zustandAus: Grundpaket und Musikpaket',()=>{
@@ -32,3 +32,11 @@ test('bereich: Ende vor Anfang, ungültige Köpfe und Mehrfachbereiche werden ig
   assert.equal(bereich('bytes=5-2',3),null); // auch wenn der Anfang hinter der Datei liegt
   for(const k of['bytes=-','bytes=','items=0-1','bytes=0-1,3-4','bytes=a-b','bytes=0-1 ','',null,undefined])assert.equal(bereich(k,10),null,String(k));
 });
+
+test('offZaehler: fünf Tipps in drei Sekunden melden einmal, langsame Tipps nie',()=>{
+  const t=offZaehler();
+  assert.deepEqual([0,300,600,900,1200].map(t),[false,false,false,false,true]);
+  assert.equal(t(1300),false,'nach dem Auslösen beginnt die Zählung neu');
+  const l=offZaehler();
+  assert.ok([0,1000,2000,3000,4000,5000,6000].map(l).every(x=>x===false));
+  const k=offZaehler(2,100);assert.deepEqual([0,50].map(k),[false,true])});
