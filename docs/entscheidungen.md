@@ -177,3 +177,25 @@ Quelle: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-pra
 - **Die Anweisung muss zur Stimme passen:** Eine ruhige Stimme ruft nicht überzeugend, eine aufgedrehte flüstert nicht.
 - Nicht in der Anleitung gefunden: empfohlene Textlänge je Erzeugung, ob Anweisungen als Zeichen berechnet werden (unsere Abrechnung zeigt: ja), ob Aussprachewörterbücher mit v4 arbeiten.
 
+## 20.12.2026: Fragen aus den Textdurchsichten, Akt 1 und 2 (15 Entscheidungen)
+
+Einzeln mit dem Auftraggeber geklärt; Grundlage ist die Fragenliste des Kern-Strangs (`textkorrektur-fragen.md`, Nummern Q… in Klammern).
+
+1. **Das Spielkind tanzt am Ende mit** (Q7): Es tanzt in einem Stück selbst und gibt die Schritte im Takt (Notenspiel), danach hört es die übrigen Stücke aus der Loge. Änderung am Entwurf; braucht Bilder und zuerst eine Probe in der Werkstatt (Regel 14). Der erste Satz „Du tanzt in der Kindergruppe“ bleibt.
+2. **Kein Zeitbruch** (Q1): Figuren von 1892 sprechen nicht von „vielen Aufführungen“; sie reden von der Aufführung, die kommt („Und beim Tanz der Rohrflöten tanzt das Marzipan.“). Der Blick von heute steht nur im Notizbuch.
+3. **„Akt“ gehört dem Ballett** (Q4): Die vier Teile des Spiels heißen in der Oberfläche künftig „Kapitel“ (Auftrag für den Ansicht-Strang; Texte, Tests und Dokumente folgen). Der Bühnenbauer sagt „Den Winterwald und das Zuckerschloss, für die zweite Hälfte der Geschichte“ (der Winterwald gehört zum ersten Akt des Balletts).
+4. **Grischa bittet selbst** (Q15): Tippt das Kind die Drehorgel vor dem ersten Gespräch an, spricht Grischa („Na, du? Meine Finger sind ganz steif. Willst du für mich kurbeln?“) und führt ins Gespräch; die Erzählerin entfällt dort.
+5. **Iwanow „bald“** (Q6): Der Dirigent sagt in Akt 2 „Bald probt er die Tänze aus dem Reich der Süßigkeiten“ und „… wartet schon auf die Noten“.
+6. **Celesta und Zuckerfee klingen „zart und geheimnisvoll, wie aus Glas“** (Q13), an allen Stellen; „wie kleine Glöckchen“ bleibt dem Glockenspiel.
+7. **Der Kontrabass des Bühnenbauers spielt den Walzer, nicht die Zuckerfee** (Q13, G18; Vorschlag des Auftraggebers: „Den Takt des Walzers kann man gut mit dem Kontrabass spielen, ohne dass es total merkwürdig ist“). Das Kulissen-Rätsel wird dazu umgebaut.
+8. **Reihenfolge des Schlusses** (Q14): Mit dem Umbau des Kulissen-Rätsels heißt es „Süßigkeiten aus aller Welt tanzen, die Blumen tanzen einen großen Walzer, und zum Schluss tanzt die Fee selbst“; das Rätsel passt dazu.
+9. **Lautmalerei wird Geräusch** (Q24): „Ding!“, „Knack!“, „Klick!“ spielt das Spiel als Geräusch ab; das Wort bleibt im angezeigten Text, die Stimme spricht es nicht. Pips „Bumm!“ und „Hatschi!“ sagt Pip selbst.
+10. **Schwere Wörter bleiben** (Q26): „Zuckerwerk“, „Oper“, „Orchestrion“, „einstudiert“, „der Pate Droßelmeier“, „zu ihren Ehren“ werden nicht ersetzt.
+11. **Der Dirigent erklärt die Instrumentenfamilien früher** (Q27): „Streicher“, „Holzbläser“, „Fagott“ bleiben; der Dirigent sagt schon in Akt 2 beim ersten Mal, was sie sind.
+12. **Nach einem Fehler nie die ganze Lösung** (Q28, F12): Bei Ordnen-Rätseln gibt die Figur bei jedem Fehler einen neuen, deutlicheren Hinweis und nennt die Reihenfolge nie ganz. Kein Zähler für Fehlversuche, kein „Ich helfe dir“ (Regel 15).
+13. **Pips dritte Stufe bleibt** (Q28, G14): Sie verweist auf einen Menschen oder Ort; Hilfe kostet einen Weg.
+14. **Pips Hinweise als Tipp** (Q17, Q19): ohne Voraussetzung, was das Kind weiß („Schau ins Notizbuch, ob da etwas dazu steht.“; „In der Schublade lag etwas, das hier passt. Nimm es in die Hand und tipp auf die Tür.“). Das Notizbuch darf genannt werden.
+15. **Pips Satz nach einem Nussknacker-Fund** (Q29, F8): Nur die vier wortgleichen Sätze bekommen einen eigenen Wortlaut.
+
+Noch offen aus der Liste: die Fragen zu Akt 3 und 4 (Zeitangaben der Proben, Generalprobe auf der Probebühne, Schiffsjunge und Kiste, Celesta als Geheimnis, Mäusekönig am Kronleuchter, Harfe geliehen oder geschenkt, Anrede des Mäusekönigs, „Schneckentempo“, gelöste Rätsel antippbar, Kurzanreden, Pausen in der Sprechfassung, kleinere Widersprüche).
+
