@@ -4,7 +4,7 @@ RAEUME.hafen={titel:'Hafen',bild:'img/szenen/aussen-hafen.jpg',fertig:false,weit
   weg:[[12,92],[80,92],[148,92]],
   eingaenge:{strasse:[40,92]},
   orte:[
-   {id:'wegweiser',art:'ausgang',x:34,y:44,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[26,30,42,82],[26,82,42,100]],sperrgrund:'E|Ohne Stadtplan verläufst du dich in der großen Stadt.',
+   {id:'wegweiser',art:'ausgang',x:34,y:44,cap:'Wegweiser',darstellung:'karte',ziel:'karte',braucht:['hat_karte'],fuehrt:'Stadt',flaeche:[[26,30,42,82],[26,82,42,100]],sperrgrund:'P|Ohne Stadtplan verlaufen wir uns in der großen Stadt.',
     hinweise:['P|Der Hafen liegt am Rand der Stadt.','P|Der Wegweiser zeigt in die Stadt.','P|Am Wegweiser kannst du den Stadtplan aufschlagen.']},
    {id:'hafenarbeiter',art:'gespraech',x:58,y:92,cap:'Hafenarbeiter',figur:'hafenarbeiter',
     start:[{wenn:['kiste_uebergeben'],knoten:'danach'},{knoten:'hallo'}],
@@ -45,4 +45,4 @@ RAEUME.hafen={titel:'Hafen',bild:'img/szenen/aussen-hafen.jpg',fertig:false,weit
     trifft:['E|Der Chinesische Tanz klingt, du tippst den Takt, und der Schiffsjunge hüpft dazu. Er trifft jede betonte Zählzeit.','J|Ahoi, ich hab ihn! Eins, zwei, drei, vier!'],
     nochmal:['J|Ich übe an Deck weiter, bis der Takt sitzt.','J|Und wenn du jemanden zum Tragen brauchst: Kisten schleppe ich gern.'],
     danach:['J|Jemand anderes tanzt für Kolja? Dann helfe ich dem Hafenarbeiter, die Kiste aus Paris zu tragen!']}),
-   nuss(100,40,{art:'wissen',id:'schiff'},['E|Auf der Laterne sitzt ein winziger Nussknacker. Er flüstert: Segelschiffe brauchten Wind, darum waren sie oft wochenlang unterwegs.','P|Wochenlang? Da würde ich seekrank. Jetzt weiter!'])]};
+   nuss(100,40,{art:'wissen',id:'schiff'},['X|Ahoi, von meiner Laterne sehe ich jedes Schiff! Segelschiffe brauchten Wind, darum waren sie oft wochenlang unterwegs.','P|Wochenlang? Da würde ich seekrank. Jetzt weiter!'])]};

@@ -29,4 +29,4 @@ RAEUME.zuschauerraum={musik:'orchester',titel:'Zuschauerraum',bild:'img/szenen/z
    {id:'kronleuchter',art:'ansehen',x:80,y:12,cap:'Kronleuchter',flaeche:[[66,6,94,28]],
     reaktionen:[{id:'koenig',wenn:['koenig_eingeladen'],lines:['E|Oben an der Kette des Kronleuchters sitzt der Mäusekönig und winkt dir stolz zu.','K|Der Platz ist wirklich der beste! Danke für die Einladung.']},{id:'licht',lines:['E|Über dem Saal hängt ein riesiger Kronleuchter mit vielen Lampen.','P|Wer den wohl anzündet? Bestimmt jemand mit einer sehr langen Leiter.']}],
     sonst:[['E|Die Kristalle funkeln.'],['E|Ganz still ist es im leeren Saal.']]},
-   nuss(30,45,{art:'wissen',id:'raenge'},['E|Auf einem Rang sitzt ein winziger Nussknacker. Er flüstert: Die Plätze liegen in Rängen übereinander, damit alle auf die Bühne sehen.','P|Und ich sehe alles von ganz unten! Jetzt weiter.'])]};
+   nuss(30,45,{art:'wissen',id:'raenge'},['X|Von meinem Rang aus sehe ich die ganze Bühne! Die Plätze liegen in Rängen übereinander, damit alle gut sehen.','P|Und ich sehe alles von ganz unten! Jetzt weiter.'])]};

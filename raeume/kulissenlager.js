@@ -79,7 +79,7 @@ RAEUME.kulissenlager={titel:'Kulissenlager unter der Bühne',bild:'img/szenen/ku
      why:'K|Falsch! Zwei berühmte Ballette hat er schon vor dem Nussknacker geschrieben. Welche, verrate ich nicht!'},
     nach:['K|Ach … du hast alle meine Rätsel gelöst. Das ist ja noch nie passiert!'],
     hinweise:['P|Das ist eine Frage zu Tschaikowski selbst.','P|Sein Lebenslauf steht in deinem Notizbuch. Er hat vorher schon Ballette geschrieben.','P|Ein Schwan und ein Schloss mit Rosen: Schwanensee und Dornröschen.']},
-   nuss(130,30,{art:'wissen',id:'lager'},['E|Auf einem Seilrad sitzt ein winziger Nussknacker. Er flüstert: Im Kulissenlager warten alte Kulissen, bis man sie wieder braucht.','P|Ein kluger Nussknacker! Und jetzt weiter.']),
+   nuss(130,30,{art:'wissen',id:'lager'},['X|Sag dem Mäusekönig nicht, dass ich hier auf dem Seilrad sitze! Im Kulissenlager warten alte Kulissen, bis man sie wieder braucht.','P|Ein kluger Nussknacker! Und jetzt weiter.']),
    {id:'wand',art:'ansehen',x:21,y:48,cap:'Kulissen an der Wand',flaeche:[[8,28,36,70]],
     reaktionen:[{id:'kulissen',lines:['E|An der Wand lehnen alte Kulissen: ein verschneiter Wald, ein Schloss, ein Haus aus Lebkuchen.','P|Hier liegt die ganze Märchenwelt des Balletts!']}],
     sonst:[['E|Von einer Kulisse blättert die Farbe.'],['E|Ein Pinsel liegt im Staub.']]}]};

@@ -61,4 +61,4 @@ RAEUME.instrumentenbauer={titel:'Werkstatt des Instrumentenbauers',bild:'img/sze
      falsch:['C|Die Harfe klingt weich und schwingt lange nach, das Glockenspiel hell und klingend, die Celesta zart wie Glas.']},
     nach:['C|Alle drei erkannt! Und schau: Unter einer wackelnden Taste im offenen Modell steckt ein Stück Notenpapier. Damit hat jemand sie unterlegt.'],
     hinweise:['P|Hinter dem Vorhang klingt es nach Musik.','P|Jedes Instrument hat seine eigene Klangfarbe. Hör genau hin.','P|Die Harfe klingt weich und lang, das Glockenspiel hell, die Celesta zart wie Glas.']},
-   nuss(150,22,{art:'wissen',id:'geigenholz'},['E|Auf dem Wandbrett neben der Trommel sitzt ein winziger Nussknacker. Er flüstert: Geigen baut man oft aus Fichte und Ahorn.','P|Holz, das singt! Jetzt weiter.'])]};
+   nuss(150,22,{art:'wissen',id:'geigenholz'},['X|Neben der Trommel wird mir nie langweilig! Geigen baut man oft aus Fichte und Ahorn.','P|Holz, das singt! Jetzt weiter.'])]};

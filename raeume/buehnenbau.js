@@ -65,4 +65,4 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
    {id:'kulissen',art:'ansehen',x:82,y:40,cap:'Kulissen',flaeche:[[46,24,118,62]],zeige:{nicht:['blatt3_benannt']},
     reaktionen:[{id:'wald',lines:['E|Zwei große Kulissen stehen fast fertig da: ein verschneiter Wald und ein Schloss.','P|Wie im Märchen!']}],
     sonst:[['E|Der gemalte Schnee glitzert im Licht der Lampen.'],['E|Am Schloss fehlt noch die Farbe.']]},
-   nuss(34,35,{art:'wissen',id:'schneeflocken'},['E|Auf der Leiter sitzt ein winziger Nussknacker. Er flüstert: Beim Tanz der Schneeflocken rieselt oft Papierschnee auf die Bühne.','P|Papierschnee! Den mag ich lieber als echten. Und jetzt weiter.'])]};
+   nuss(34,35,{art:'wissen',id:'schneeflocken'},['X|Ich klettere so gern auf Leitern! Beim Tanz der Schneeflocken rieselt oft Papierschnee auf die Bühne.','P|Papierschnee! Den mag ich lieber als echten. Und jetzt weiter.'])]};

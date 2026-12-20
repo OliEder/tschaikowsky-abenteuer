@@ -398,6 +398,12 @@ const WELT=(()=>{
     wirkung(z,z.raum,o);funde(z,tasche,blaetter);
     return{art:'geloest',gibt:o.gibt||null,blatt:o.blatt||null,lines:mitNachFund(z,o,o.nach||[]),wissen:q.wissen||null,...(typeof o.folgt==='string'?{folgt:o.folgt}:{})}} // folgt wie beim Gegenstand (B11: nach Pips Frage zurück auf den Platz)
 
+  /* Rückmeldung nach einem Fehler bei Reihenfolge und Zuordnen (Entscheidung 20.12.2026, Nr. 12): falsch ist eine Liste von Stufen. Jeder Fehler zeigt die nächste Zeile,
+     die letzte wiederholt sich; keine Stufe nennt die ganze Lösung. Der Zähler gehört nicht zum Spielstand (ein Fehler ändert den Stand nicht, nach dem Laden beginnt er neu)
+     und wird dem Kind nicht gezeigt. */
+  const FEHLER=new WeakMap();
+  const fehlStufe=(z,k,F)=>{let m=FEHLER.get(z);if(!m){m={};FEHLER.set(z,m)}
+    const n=m[k]||0;m[k]=n+1;return[F[Math.min(n,F.length-1)]]};
   /* Rätsel „Reihenfolge“ (Bildkarten ordnen): raetsel:{reihenfolge:<name>,frage,karten:[{id,bild,text}],falsch}, karten in der richtigen Reihenfolge.
      karten(z,R,id,zufall) liefert Frage und Karten gemischt (nie schon richtig: wäre die Mischung richtig, rückt die erste Karte ans Ende).
      lege(z,R,id,ordnung) prüft eine Liste von Karten-ids: falsch ändert nichts ({art:'falsch',lines,stimmt:[je Platz true/false]}), richtig wirkt wie geloest. */
@@ -414,7 +420,7 @@ const WELT=(()=>{
     if(!sichtbar(z,o)||fehlt(z,o,k,null).length)return{art:'gesperrt'};
     if(z.erledigt[k])return{art:'leer'};
     if(!Array.isArray(ordnung)||ordnung.length!==soll.length||new Set(ordnung).size!==soll.length||!ordnung.every(x=>soll.includes(x)))return{art:'ungueltig'};
-    if(ordnung.some((x,i)=>x!==soll[i]))return{art:'falsch',lines:o.raetsel.falsch,stimmt:ordnung.map((x,i)=>x===soll[i])};
+    if(ordnung.some((x,i)=>x!==soll[i]))return{art:'falsch',lines:fehlStufe(z,k,o.raetsel.falsch),stimmt:ordnung.map((x,i)=>x===soll[i])};
     const r=geloest(z,R,id);return{art:'richtig',lines:r.lines,gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
 
   /* Dirigentenpult (Rätsel dirigieren): raetsel:{dirigieren:<melodie>,fassung,regler:{tempo:[Stufen],laut:[Stufen]},start:{tempo,laut},
@@ -462,7 +468,7 @@ const WELT=(()=>{
     const ids=q.antworten.map(a=>a.id);
     if(!einfach(wahl)||!q.paare.every(p=>eigen(wahl,p.id)&&ids.includes(wahl[p.id]))||Object.keys(wahl).length!==q.paare.length)return{art:'ungueltig'};
     const stimmt=Object.fromEntries(q.paare.map(p=>[p.id,wahl[p.id]===p.passt]));
-    if(Object.values(stimmt).some(x=>!x))return{art:'falsch',lines:q.falsch,stimmt};
+    if(Object.values(stimmt).some(x=>!x))return{art:'falsch',lines:fehlStufe(z,k,q.falsch),stimmt};
     const r=geloest(z,R,id);return{art:'richtig',lines:r.lines,gibt:r.gibt,blatt:r.blatt,wissen:r.wissen}}
 
   /* Selbst spielen an einem Ort mit spielbar (zum Beispiel das Klavier bei Tschaikowski): alle gehörten und benannten Melodien mit Noten, in der Reihenfolge
@@ -759,7 +765,9 @@ const WELT=(()=>{
   function satz(z,V,name,zufall=Math.random){
     merke(z);
     const S=Array.isArray(V)?V:[],pip=!!z.flaggen[PIP];
-    const da=S.flatMap((t,i)=>typeof t==='string'&&(pip||!t.startsWith('P|'))?[i]:[]);
+    const dieP=S.flatMap((t,i)=>typeof t==='string'&&t.startsWith('P|')?[i]:[]);
+    /* ab pip_da sprechen Pips Sätze, wenn es welche gibt: Die Sätze der Erzählerin sind der Rückfall für die Zeit davor (dort kann das Kind noch nichts in der Hand haben) */
+    const da=pip&&dieP.length?dieP:S.flatMap((t,i)=>typeof t==='string'&&(pip||!t.startsWith('P|'))?[i]:[]);
     if(!da.length)return[];
     const last=z.zaehler.zuletzt[name],wahl=da.length>1?da.filter(i=>i!==last):da;
     const i=wahl[Math.min(Math.floor(zufall()*wahl.length),wahl.length-1)];

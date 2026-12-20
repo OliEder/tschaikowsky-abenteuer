@@ -100,7 +100,7 @@ const FAELLE=[
  ['Zeile nur aus Leerzeichen',R=>{R.a.orte[0].lines=['E| ']},'a.dose: Zeile ohne gültigen Sprecher: E| '],
  ['Sprecher Q',R=>{R.a.orte[0].lines=['Q|x']},'a.dose: Zeile ohne gültigen Sprecher: Q|x'],
  ['Sprecher XE',R=>{R.a.orte[0].lines=['XE|x']},'a.dose: Zeile ohne gültigen Sprecher: XE|x'],
- ['why ohne gültigen Sprecher',R=>{R.b.orte[1].raetsel.why='X|falsch'},'b.raetsel: Zeile ohne gültigen Sprecher: X|falsch'],
+ ['why ohne gültigen Sprecher',R=>{R.b.orte[1].raetsel.why='Q|falsch'},'b.raetsel: Zeile ohne gültigen Sprecher: Q|falsch'],
  ['intro ohne gültigen Sprecher',R=>{R.b.orte[1].raetsel.intro='falsch'},'b.raetsel: Zeile ohne gültigen Sprecher: falsch'],
  ['hear mit nur einer Antwort',R=>{R.b.orte[1].raetsel={hear:'?',clip:'c',a:['x']}},'a braucht mindestens zwei verschiedene Antworten'],
  ['hear mit Nicht-Text in a',R=>{R.b.orte[1].raetsel={hear:'?',clip:'c',a:['x',5]}},'a braucht mindestens zwei verschiedene Antworten'],
@@ -249,12 +249,12 @@ test('Suchlauf: nie meldet Orte, die sich nie auslösen lassen',()=>{
 });
 
 test('prüfen: erkennt ungültige Sprecherzeilen',()=>{
-  const R=welt(),K=[{...KOMBI[0],lines:['X|auch falsch']}];
-  R.a.orte[0].lines=['X|falscher Sprecher','ohne Trennstrich'];
+  const R=welt(),K=[{...KOMBI[0],lines:['Q|auch falsch']}];
+  R.a.orte[0].lines=['Q|falscher Sprecher','ohne Trennstrich'];
   const f=PRUEFUNG.pruefen(R,K,START);
-  hat(f,'Zeile ohne gültigen Sprecher: X|falscher Sprecher');
+  hat(f,'Zeile ohne gültigen Sprecher: Q|falscher Sprecher');
   hat(f,'Zeile ohne gültigen Sprecher: ohne Trennstrich');
-  hat(f,'Kombination stein+schluessel: Zeile ohne gültigen Sprecher: X|auch falsch');
+  hat(f,'Kombination stein+schluessel: Zeile ohne gültigen Sprecher: Q|auch falsch');
   assert.equal(KOMBI[0].lines[0],'E|Zusammen.'); // die gemeinsame Kombination bleibt unverändert
 });
 
@@ -696,7 +696,7 @@ const RANDFAELLE=[
  ['Hören-Ort mit melodie als Zahl',(R,E)=>{orgelIn(R).melodie=5},'a.orgel: melodie fehlt'],
  ['Hören-Ort mit leerer melodie',(R,E)=>{orgelIn(R).melodie='  '},'a.orgel: melodie fehlt'],
  ['Hören-Ort mit Zeile ohne Sprecher',(R,E)=>{orgelIn(R).lines=['Eine Drehorgel spielt.']},'a.orgel: Zeile ohne gültigen Sprecher: Eine Drehorgel spielt.'],
- ['Hören-Ort mit unbekanntem Sprecher',(R,E)=>{orgelIn(R).lines=['X|Eine Drehorgel spielt.']},'a.orgel: Zeile ohne gültigen Sprecher: X|Eine Drehorgel spielt.'],
+ ['Hören-Ort mit unbekanntem Sprecher',(R,E)=>{orgelIn(R).lines=['Q|Eine Drehorgel spielt.']},'a.orgel: Zeile ohne gültigen Sprecher: Q|Eine Drehorgel spielt.'],
  ['Katalog ohne Abschnitte',(R,E)=>{E.katalog={}},'Katalog: melodien, wissen und fragen fehlen'],
  ['Katalog ohne fragen',(R,E)=>{delete E.katalog.fragen},'Katalog: melodien, wissen und fragen fehlen'],
  ['Katalog mit fragen als Objekt',(R,E)=>{E.katalog.fragen={}},'Katalog: melodien, wissen und fragen fehlen'],
@@ -1279,8 +1279,8 @@ test('Suchlauf: ein Gespräch beim Betreten lässt sich durchlaufen oder gleich 
 test('prüfen: der Sprecher D (Drehorgelspieler) ist gültig, andere Buchstaben nicht',()=>{
   const R=welt();R.a.orte[0].lines=['D|Frohe Weihnachten!'];
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
-  R.a.orte[0].lines=['X|Frohe Weihnachten!'];
-  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a.dose: Zeile ohne gültigen Sprecher: X|Frohe Weihnachten!');
+  R.a.orte[0].lines=['Q|Frohe Weihnachten!'];
+  hat(PRUEFUNG.pruefen(R,KOMBI,START),'a.dose: Zeile ohne gültigen Sprecher: Q|Frohe Weihnachten!');
 });
 
 /* K16c: Sätze, mit denen Pip wartet (PIP_WARTE) */

@@ -427,7 +427,7 @@ test('Die Texte der Verstecke passen zu den Bildern und sind für Klasse 4 verst
   const alles=akt1Orte().map(([,o])=>zeilen(o)).join('\n')+'\n'+Object.values(KATALOG.wissen).map(w=>w.text).join('\n'); // Akt 1 (im Süßwarenladen gibt es Lebkuchen)
   for(const w of['Gesims','Jurist','Zungen','Urkunden','Bücherstapel','Rahmen eines Plakats','Lebkuchen'])assert.ok(!alles.includes(w),'Wort im Text: '+w);
   assert.ok(zeilen(ort('buchladen','nuss')).includes('Tintenfass'));
-  assert.ok(zeilen(ort('buero','nuss')).includes('oberen Rand eines Plakats'));
+  assert.ok(zeilen(ort('buero','nuss')).includes('hier oben am Plakat'),'der Nussknacker sitzt am Plakat (der Satz nennt den Ort selbst)');
   assert.ok(zeilen(ort('foyer','nuss')).includes('über der Rundbogentür'));
   assert.ok(/Richter/.test(KATALOG.wissen.hoffmann_vielseitig.text));
   assert.ok(/Oper „Iolanta“/.test(KATALOG.wissen.iolanta.text)&&KATALOG.wissen.iolanta.zusatz===true);assert.ok(zeilen(ort('markt','nuss')).includes('Iolanta'),'der Fund am Markt lehrt das Zusatzwissen');assert.equal(KATALOG.wissen.striezelmarkt,undefined,'kein deutscher Weihnachtsmarkt im Sankt Petersburg von 1892');

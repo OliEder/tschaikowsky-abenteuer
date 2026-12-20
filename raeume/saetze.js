@@ -11,10 +11,10 @@ const PIP_WARTE=['P|Ich glaube, du hast dich noch nicht überall umgesehen.','P|
 /* Sätze der Hand (WELT.ausloesen mit HAND_SAETZE): passt, wenn der Gegenstand in der Hand hier nicht passt; tasche, wenn ein Gegenstand aus der Tasche
    helfen würde, aber nicht in der Hand liegt (er wird nie von selbst benutzt). Nie derselbe zweimal hintereinander, Pip erst ab pip_da; nennen keinen Gegenstand. */
 const HAND_SAETZE={
- passt:['E|Das passt hier nicht.','P|Damit kommen wir hier nicht weiter.','E|Hier hilft das nicht.','P|Hm, das gehört bestimmt woanders hin.'],
- tasche:['E|Vielleicht hilft etwas aus deiner Tasche.','P|Schau mal in deine Tasche. Da ist etwas, das hier helfen könnte.']};
+ passt:['E|Das passt hier nicht.','P|Damit kommen wir hier nicht weiter.','P|Nö, das passt hier nicht.','P|Hier hilft uns das nicht. Wir brauchen etwas anderes.','P|Hm, das gehört bestimmt woanders hin.'],
+ tasche:['E|Vielleicht hilft etwas aus deiner Tasche.','P|Schau mal in deine Tasche. Da ist etwas, das hier helfen könnte.','P|Vielleicht hilft uns etwas aus deiner Tasche.']};
 const KARTE_DRINNEN=['E|Den Stadtplan brauchst du draußen. Geh erst vor die Tür.','P|Hier drinnen verlaufen wir uns nicht. Den Stadtplan brauchen wir erst draußen!',
- 'E|Drinnen hilft der Stadtplan nicht weiter. Draußen auf der Straße schon.','P|Erst hinaus, dann aufklappen! So macht man das mit Stadtplänen.'];
+ 'P|Der Stadtplan hilft nur draußen auf der Straße. Drinnen bleibt er zugeklappt.','P|Erst hinaus, dann aufklappen! So macht man das mit Stadtplänen.'];
 
 /* Antworten auf einen Klick ohne Ort: kurz, freundlich, verraten nichts. WELT.leer wählt aus allgemein und dem Vorrat des Raums,
    nie dieselbe zweimal hintereinander; Pip spricht erst ab pip_da. Jede Zeile braucht eine Aufnahme, sobald ihr Raum fertig ist. */

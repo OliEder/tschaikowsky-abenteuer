@@ -5,10 +5,10 @@ RAEUME.buchladen={titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false
   eingaenge:{tuer:[28,92]}, // neben der Tür, nicht davor
   orte:[
    {id:'regal',art:'ansehen',x:52,y:30,cap:'Bücherregal',
-    reaktionen:[{id:'nuss',lines:['E|Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern.','E|Ein zweiter Nussknacker steht draußen im Schaufenster.']}],
+    reaktionen:[{id:'nuss',lines:['E|Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern.','B|Gefällt er dir? Sein Bruder steht draußen im Schaufenster.']}],
     sonst:[['E|Bücher über Bücher. Hier könntest du Stunden verbringen.'],['E|Es riecht nach altem Papier.']]},
    {id:'musikdose',art:'hoeren',melodie:'zuckerfee',fassung:'spieluhr',nennt:true,flagge:'hat_gehoert',x:151,y:24,cap:'Musikdose',e:'🎶',lines:[
-     'E|Auf dem Regal steht eine Musikdose. Du drehst an der Kurbel, und kleine Glöckchen spielen eine zarte Melodie.',
+     'B|Hör nur, meine Musikdose! Zart und geheimnisvoll, wie aus Glas.',
      'B|Das ist der Tanz der Zuckerfee aus dem neuen Ballett. Hübsch, nicht wahr?']},
    /* B14 (K32): Wenn er die Geschichte erzählt (ab blatt2_suche), steht er hinter dem Tresen; der Tresen verdeckt ihn unterhalb von bis. */
    {id:'buchhaendler',art:'gespraech',x:54,y:88,cap:'Buchhändler',figur:'buch',figurBei:[{wenn:['blatt2_suche'],x:84,y:84,bis:71}],
@@ -38,7 +38,7 @@ RAEUME.buchladen={titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false
        {text:'Danke!',ende:true}]},
      musik:{lines:['B|Hör dir die Musikdose dort auf dem Regal an.','B|Sie spielt ein Stück aus Herrn Tschaikowskis neuem Ballett!'],optionen:[ // ein Anlass für den Hören-Ort
        {text:'Danke!',ende:true}]}}},
-   nuss(106,71,{art:'wissen',id:'hoffmann_vielseitig'},['E|Gleich neben dem Tintenfass steht ein winziger Nussknacker. Er flüstert: Hoffmann war auch Richter, Komponist und Zeichner.','P|Ein Fund für dein Notizbuch. Weiter geht’s!']),
+   nuss(106,71,{art:'wissen',id:'hoffmann_vielseitig'},['X|Vorsicht, nicht ins Tintenfass fassen! Hoffmann war übrigens auch Richter, Komponist und Zeichner.','P|Ein Fund für dein Notizbuch. Weiter geht’s!']),
    /* Stück A von Blatt 2: das Buch am Fenster mit einem Notenstück als Lesezeichen; die Bilder der Geschichte ordnen (braucht die Erzählung des Buchhändlers) */
    {id:'buch',art:'raetsel',x:42,y:72,cap:'Buch am Fenster',zeige:{wenn:['blatt2_suche']},flaeche:[[27,69,44,78]],braucht:['gelernt:handlung1'],gibt:'blatt2_a',
     sperrgrund:'B|Das Buch erzählt die Geschichte vom Nussknacker. Frag mich zuerst, wie sie geht!',
@@ -48,7 +48,7 @@ RAEUME.buchladen={titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false
       {id:'g_nussknacker',bild:'img/karten/g_nussknacker.webp',text:'Der Pate Droßelmeier schenkt Clara einen Nussknacker.'},
       {id:'g_mitternacht',bild:'img/karten/g_mitternacht.webp',text:'Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig.'},
       {id:'g_prinz',bild:'img/karten/g_prinz.webp',text:'Der Nussknacker wird ein Prinz und reist mit Clara durch den verschneiten Wald.'}],
-     falsch:['B|Hör noch einmal: Zuerst packen die Kinder Geschenke aus. Dann schenkt Droßelmeier Clara den Nussknacker.','B|Um Mitternacht kommt der Kampf, und danach reist der Prinz mit Clara durch den Schnee.']},
+     falsch:['B|Hör noch einmal: Die Geschichte beginnt am Weihnachtsabend, und die Kinder packen ihre Geschenke aus.','B|Zuerst packen die Kinder Geschenke aus, dann schenkt der Pate Droßelmeier Clara einen Nussknacker. Und danach?','B|Um Mitternacht kommt der Kampf, und ganz am Ende reist der Prinz mit Clara durch den Schnee.']},
     nach:['B|Genau so geht die Geschichte! Und hier, das Lesezeichen aus dem Buch.','P|Ein Lesezeichen aus Notenpapier! Das ist ein Notenstück.'],
     hinweise:['P|Im Buch am Fenster steckt etwas zwischen den Seiten.','P|Wer die Geschichte kennt, kann die Bilder ordnen.','P|Frag den Buchhändler, wie die Geschichte geht. Dann leg die Bilder in dieselbe Reihenfolge.']},
    {id:'tuer_raus',art:'ausgang',x:14,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',fuehrt:'Straße',flaeche:[[5,49,22,90]],ziel:['buchladen_aussen','tuer']}]};

@@ -153,7 +153,7 @@ test('Aufgabenbuch Akt 4: Auftrag, siebtes und achtes Blatt, das Plättchen; mit
 test('Neue Sprecher und Figuren von Akt 4: der Mäusekönig spricht mit seinem Zeichen K, Tschaikowski auf der Probebühne; alle Bilder liegen vor',()=>{
   for(const k of['probebuehne.tsch_buehne','kulissenlager.koenig']){const[rid,id]=k.split('.'),o=ort(rid,id);da('img/fig/'+o.figur+'.webp');assert.ok(o.y>=75&&o.y<=95,k)}
   const zl=AKT4_ORTE().flatMap(k=>{const[rid,id]=k.split('.');return WELT.zeilenVon(ort(rid,id))});assert.ok(zl.some(t=>t.startsWith('K|')));
-  for(const t of zl)assert.match(t,/^[EPTGIWKCO]\|/,t);
+  for(const t of zl)assert.match(t,/^[EPTGIWKCOX]\|/,t);
   assert.equal(FIGUREN.koenig,undefined);
 });
 /* Programmzettel: nur das Anhören in der Loge setzt prog_gehoert:<melodie>; das Ende hängt nicht davon ab */

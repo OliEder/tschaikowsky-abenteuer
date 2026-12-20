@@ -49,4 +49,4 @@ RAEUME.suesswaren={titel:'Süßwarenladen',bild:'img/szenen/suesswaren.jpg',fert
    {id:'regal',art:'ansehen',x:110,y:36,cap:'Regal mit Dosen',flaeche:[[98,22,124,50]],
     reaktionen:[{id:'dosen',lines:['E|Bunte Dosen voller Bonbons stehen im Regal, eine schöner als die andere.']}],
     sonst:[['E|Auf einer Dose ist eine tanzende Fee gemalt.'],['P|Wenn ich nur an das oberste Brett käme!']]},
-   nuss(30,40,{art:'tipp',id:'tipp_beschreiben'},['E|Zwischen zwei Gläsern steht ein winziger Nussknacker. Sein Tipp: Sag in Gedanken, wie die Musik klingt, schnell oder langsam, laut oder leise.','P|Gut zu wissen! Und jetzt weiter.'])]};
+   nuss(30,40,{art:'tipp',id:'tipp_beschreiben'},['X|Gefunden, zwischen all den Bonbongläsern! Mein Tipp: Sag in Gedanken, wie die Musik klingt, schnell oder langsam, laut oder leise.','P|Schnell oder langsam, laut oder leise: Das merken wir uns! Und jetzt weiter.'])]};

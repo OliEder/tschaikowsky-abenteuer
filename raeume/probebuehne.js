@@ -61,7 +61,7 @@ RAEUME.probebuehne={titel:'Probebühne',bild:'img/szenen/probebuehne.jpg',fertig
    {id:'kiste',art:'ansehen',x:42,y:72,cap:'Kiste mit Stroh',flaeche:[[26,62,58,80]],
     reaktionen:[{id:'schiff',lines:['E|Eine Holzkiste voller Stroh. Auf dem Schild ist ein Segelschiff gemalt.','P|Das ist die Kiste aus Paris! Das Stroh hat die Celesta auf der langen Reise geschützt.']}],
     sonst:[['E|Im Stroh raschelt es. Es war nur ein Strohhalm.'],['P|Weiches Stroh! Fast zu schade für Kisten.']]},
-   nuss(40,28,{art:'wissen',id:'probebuehne'},['E|Auf einem Vorhangzipfel sitzt ein winziger Nussknacker. Er flüstert: Auf der Probebühne üben die Künstler, bevor sie auf der großen Bühne stehen.','P|Gut zu wissen! Und jetzt weiter.']),
+   nuss(40,28,{art:'wissen',id:'probebuehne'},['X|Ich übe hier oben schon für meinen großen Auftritt! Auf der Probebühne üben die Künstler, bevor sie auf der großen Bühne stehen.','P|Ein Übungsraum! Da liegen bestimmt Krümel. Und jetzt weiter.']),
    {id:'tuch',art:'ansehen',x:114,y:80,cap:'Tuch mit Werkzeug',flaeche:[[96,74,134,86]],
     reaktionen:[{id:'werkzeug',lines:['E|Auf einem dunklen Tuch liegen ein Hämmerchen und ein paar glänzende Metallstreifen.','P|Daraus macht der Instrumentenbauer die Klangplättchen. Fass sie lieber nicht an!']}],
     sonst:[['E|Das Hämmerchen ist ganz klein, wie für eine Puppe.'],['E|Die Plättchen glänzen im Licht.']]}]};
