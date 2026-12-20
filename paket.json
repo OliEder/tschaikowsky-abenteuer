@@ -1,5 +1,5 @@
 {
- "version": "0907d9d3295c",
+ "version": "fc8432abd30f",
  "grund": [
   "index.html",
   "welt.css",
@@ -1200,7 +1200,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 71371208,
+  "grund": 71371750,
   "musik": 0
  },
  "summen": {
@@ -1210,7 +1210,7 @@
   "rechtliches.html": "8dafe6bf7b",
   "data.js": "f6f945c705",
   "raeume/_anfang.js": "132f1297bb",
-  "raeume/markt.js": "8a0d7a16d6",
+  "raeume/markt.js": "ae10c93abd",
   "raeume/buero.js": "9c907ec1cc",
   "raeume/arbeitszimmer.js": "5199e630a4",
   "raeume/buchladen.js": "9368c870cb",

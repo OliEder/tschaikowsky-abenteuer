@@ -34,7 +34,7 @@ RAEUME.markt={titel:'Christbaummarkt',bild:'img/szenen/markt.jpg',fertig:false,w
           Besprochene Themen verschwinden von selbst (welt.js: ein Knoten gilt als gehört, seine Antworten sind ausgeschöpft).
           Die Frage nach den Leuten vom Theater (Tipp zum Gehilfen) gibt es nur, solange der Tipp nicht gehört ist (nicht gelernt:tipp_gehilfe) und das Schloss im Büro nicht offen ist (nicht geklaert:jahr1892):
           aus „Wohin so eilig?“ (eilig), aus der Vorstellung und als Antwort auf den Satz jeder späteren Begrüßung („Ich suche jemanden vom Theater“). Der Knoten gehilfe hat keinen verweis: Die Wahl ist nach dem
-          Tipp weg, der Verweis könnte nie erscheinen, und Grischa sagt dem Kind nie, dass es etwas schon weiß. Die Frage nach dem Papier steht nur in eilig, nur solange das Blatt vom Markt nicht gefunden ist (nicht zehn_uhr),
+          Tipp weg, der Verweis könnte nie erscheinen, und Grischa sagt dem Kind nie, dass es etwas schon weiß. Die Frage nach dem Papier steht in der Vorstellung, in der ersten Begrüßung (wieder1) und in eilig (Auftraggeber 21.12.2026: Man muss ihn direkt fragen können, Pips dritter Hinweis am Marktstand schickt das Kind zu ihm), nur solange das Blatt vom Markt nicht gefunden ist (nicht zehn_uhr),
           und verschwindet, sobald sie einmal beantwortet ist.
           Zustände im Suchlauf: gelernt:tipp_gehilfe und geklaert:jahr1892 stehen jetzt in Bedingungen (Entscheidung 18.12.2026: lieber mehr Zustände als eine Frage, deren Antwort das Kind kennt): 9686 auf 19370. Eine eigene Flagge für die erste Nachfrage (g_nachfrage) brächte 29054 und braucht einen Eintrag in tools/drehbuch.js (Merkzeichen).
        Nichts davon ist Voraussetzung für den Fortschritt; der Tipp zum Schloss (wissen:'tipp_gehilfe') ist Hilfe. */
@@ -68,6 +68,7 @@ RAEUME.markt={titel:'Christbaummarkt',bild:'img/szenen/markt.jpg',fertig:false,w
        {text:'Vielen Dank!',weiter:'vorstellung'}]},
      vorstellung:{lines:['D|Ich heiße übrigens Grischa, und ich stehe schon viele Jahre auf diesem Markt.','D|Viele Leute vom Theater kaufen bei mir Mandeln.'],optionen:[
        {text:'Kennen Sie jemanden vom Theater, Grischa?',nicht:['gelernt:tipp_gehilfe','geklaert:jahr1892'],weiter:'gehilfe'},
+       {text:'Haben Sie hier Papier gesehen, Grischa?',nicht:['zehn_uhr'],weiter:'blatt'},
        {text:'Wie heißt Ihre Drehorgel?',weiter:'scharmanka'},
        {text:'Freut mich, Grischa!',ende:true}]},
      scharmanka:{lines:['D|Das ist eine Scharmanka. So heißt die Drehorgel bei uns in Russland.','D|Das Wort kommt von einem alten deutschen Lied, „Scharmante Katharine“.'],optionen:[ // Herkunft: Fasmer (russisches Wörterbuch) und ru.wikipedia.org/wiki/Шарманка
@@ -80,14 +81,17 @@ RAEUME.markt={titel:'Christbaummarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      wieder1_a:{lines:['D|Da bist du ja wieder! Kalt heute, was?'],optionen:[
        {text:'Und wie! Sind Ihre Finger wieder warm, Grischa?',weiter:'finger'},
        {text:'Mir ist warm, ich bin den ganzen Weg gerannt.',weiter:'eilig_a'},
+       {text:'Haben Sie hier Papier gesehen, Grischa?',nicht:['zehn_uhr'],weiter:'blatt'},
        {text:'Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!',immer:true,weiter:'weiter1'}]},
      wieder1_b:{lines:['D|Da bist du ja wieder! Kalt heute, was?'],optionen:[
        {text:'Und wie! Sind Ihre Finger wieder warm, Grischa?',weiter:'finger'},
        {text:'Mir ist warm, ich bin den ganzen Weg gerannt.',weiter:'eilig_b'},
+       {text:'Haben Sie hier Papier gesehen, Grischa?',nicht:['zehn_uhr'],weiter:'blatt'},
        {text:'Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!',immer:true,weiter:'weiter1'}]},
      wieder1_c:{lines:['D|Da bist du ja wieder! Kalt heute, was?'],optionen:[
        {text:'Und wie! Sind Ihre Finger wieder warm, Grischa?',weiter:'finger'},
        {text:'Mir ist warm, ich bin den ganzen Weg gerannt.',weiter:'eilig_c'},
+       {text:'Haben Sie hier Papier gesehen, Grischa?',nicht:['zehn_uhr'],weiter:'blatt'},
        {text:'Ich muss gleich weiter. Bleiben Sie schön warm, Grischa!',immer:true,weiter:'weiter1'}]},
      wieder2_a:{lines:['D|Na, wen haben wir denn da? Du strahlst ja richtig!'],optionen:[
        {text:'Ich war bei Tschaikowski!',braucht:['tsch_blatt1'],weiter:'t_tsch'},
