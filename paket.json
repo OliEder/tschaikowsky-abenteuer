@@ -1,5 +1,5 @@
 {
- "version": "025ad524c302",
+ "version": "c877f0cc10d8",
  "grund": [
   "index.html",
   "welt.css",
@@ -1187,7 +1187,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 70763634,
+  "grund": 70763796,
   "musik": 0
  },
  "summen": {
@@ -1223,7 +1223,7 @@
   "raeume/kulissenlager.js": "2b2f330cdf",
   "raeume/gegenstaende.js": "d47f36b91d",
   "raeume/saetze.js": "82b7b7f39a",
-  "raeume/katalog.js": "2bbe440826",
+  "raeume/katalog.js": "6c62e42d11",
   "raeume/karte.js": "8befc9ee39",
   "raeume/akte.js": "2076bbe74d",
   "welt.js": "dc11a607de",

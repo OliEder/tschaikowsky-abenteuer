@@ -405,7 +405,7 @@ const KATALOG={
  wissen:{
   anfang:{text:'Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett „Der Nussknacker“ geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Christbaummarkt. Alles Neue, das du findest, zeigst du ihm.'},
   jahr1892:{text:'Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892.'},
-  christbaummarkt:{text:'Auf dem Christbaummarkt kaufen die Leute in Sankt Petersburg vor Weihnachten ihren Tannenbaum. Bei uns heißt so ein Markt im Advent Weihnachtsmarkt.'},
+  christbaummarkt:{text:'Auf dem Christbaummarkt kaufen die Leute in Sankt Petersburg vor Weihnachten ihren Tannenbaum. Bauern bringen die Bäume aus den Wäldern in die Stadt, und zwischen den Bäumen brennen Feuer. Die Stände und die Drehorgel in diesem Spiel sind dazuerfunden. Bei uns heißt so ein Markt im Advent Weihnachtsmarkt.'},
   lebenslauf:{text:'Pjotr Iljitsch Tschaikowski (im Deutschen oft Peter) wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen.'},
   hoffmann:{text:'Das Märchen „Nussknacker und Mausekönig“ schrieb E. T. A. Hoffmann im Jahr 1816.'},
   ballett:{text:'Das Ballett „Der Nussknacker“ erzählt Hoffmanns Märchen so, wie der Franzose Alexandre Dumas es nacherzählt hat.'},

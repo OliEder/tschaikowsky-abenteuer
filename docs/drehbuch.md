@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 9c59968 vom 2026-12-20
+Stand der Daten: Commit 6c09679 vom 2026-12-20
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -5456,7 +5456,7 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | --- | --- | --- | --- |
 | <a id="nb-anfang"></a>**Worum es geht** | Grundwissen | Pjotr Iljitsch Tschaikowski hat die Musik zum Ballett „Der Nussknacker“ geschrieben. Im Deutschen sagt man oft Peter Tschaikowski. Kurz vor der ersten Aufführung sind seine Notenblätter verschwunden. Zuletzt hatte er sie auf dem Christbaummarkt. Alles Neue, das du findest, zeigst du ihm. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) |
 | <a id="nb-jahr1892"></a>**Das Jahr 1892** | Grundwissen | Im Theaterbüro hängt ein Kalender. Es ist das Jahr 1892. | [Kalender (Theaterbüro)](#ort-buero-kalender) |
-| <a id="nb-christbaummarkt"></a>**Auf dem Christbaummarkt kaufen die …** | Grundwissen | Auf dem Christbaummarkt kaufen die Leute in Sankt Petersburg vor Weihnachten ihren Tannenbaum. Bei uns heißt so ein Markt im Advent Weihnachtsmarkt. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) |
+| <a id="nb-christbaummarkt"></a>**Auf dem Christbaummarkt kaufen die …** | Grundwissen | Auf dem Christbaummarkt kaufen die Leute in Sankt Petersburg vor Weihnachten ihren Tannenbaum. Bauern bringen die Bäume aus den Wäldern in die Stadt, und zwischen den Bäumen brennen Feuer. Die Stände und die Drehorgel in diesem Spiel sind dazuerfunden. Bei uns heißt so ein Markt im Advent Weihnachtsmarkt. | [Tschaikowski (Foyer des Theaters)](#ort-foyer-tsch_anfang) |
 | <a id="nb-lebenslauf"></a>**Tschaikowskis Lebenslauf** | Grundwissen | Pjotr Iljitsch Tschaikowski (im Deutschen oft Peter) wurde 1840 in Wotkinsk geboren. Er ist ein russischer Komponist. Als Kind hörte er ein Orchestrion, eine große mechanische Orgel. Er schrieb die Ballette Schwanensee und Dornröschen. | [Tschaikowski (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-tsch) |
 | <a id="nb-hoffmann"></a>**Hoffmanns Märchen** | Grundwissen | Das Märchen „Nussknacker und Mausekönig“ schrieb E. T. A. Hoffmann im Jahr 1816. | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
 | <a id="nb-ballett"></a>**Vom Märchen zum Ballett** | Grundwissen | Das Ballett „Der Nussknacker“ erzählt Hoffmanns Märchen so, wie der Franzose Alexandre Dumas es nacherzählt hat. | [Buchhändler (Buchladen)](#ort-buchladen-buchhaendler) |
@@ -6790,6 +6790,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 9c59968 vom 2026-12-20
+Stand der Daten: Commit 6c09679 vom 2026-12-20
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
