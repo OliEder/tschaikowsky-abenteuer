@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 6e73c09 vom 2026-12-20
+Stand der Daten: Commit 6c15c4a vom 2026-12-20
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -2279,7 +2279,7 @@ _Zu sehen, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat._
       - Das Kind: **„Wer sitzt hier eigentlich alles?“**
         - <a id="kn-orchestergraben-dirigent-familien"></a>**Abschnitt „Familien“** `familien`
           - `ORG-dirigent-15` **Dirigent:** Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk.
-          - `ORG-dirigent-16` **Dirigent:** Streicher streicht oder zupft man, Holz- und Blechbläser bläst man, und das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta.
+          - `ORG-dirigent-16` **Dirigent:** Bei den Streichern streicht oder zupft man die Saiten, bei den Holz- und Blechbläsern bläst man hinein, und das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta.
           - → Notizbuch: „Ein Orchester besteht aus vier …“ wird eingetragen (Grundwissen).
           - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
             - `ORG-dirigent-17` **Dirigent:** Streicher, Holzbläser, Blechbläser und Schlagwerk: Das sind die vier Familien. _(Wiederholung)_
@@ -2576,7 +2576,7 @@ _Zu sehen, wenn Akt 2 abgeschlossen ist und Ballettmeister Iwanow das Kind noch 
 - _Geführte Szene: kein „Gespräch beenden“, jede Antwort führt weiter, bis die Szene endet. Wer neu lädt oder zurückgeht, beginnt sie beim nächsten Betreten neu._
 - **Das Gespräch beginnt** – Immer: „Probe“.
 - <a id="kn-ballettsaal-iwanow_auftakt-probe"></a>**Abschnitt „Probe“** `probe`
-  - `BAL-iwanow_auftakt-01` **Iwanow:** Eins, zwei, drei, und hopp! Ah, da bist du ja. Ich bin Lew Iwanow, der Ballettmeister.
+  - `BAL-iwanow_auftakt-01` **Iwanow:** Eins, zwei, eins, zwei, und hopp! Ah, da bist du ja. Ich bin Lew Iwanow, der Ballettmeister.
   - `BAL-iwanow_auftakt-02` **Iwanow:** Ballettmeister Petipa ist krank, darum probe ich heute die Tänze aus dem Reich der Süßigkeiten.
   - → Notizbuch: „Die Tänze im Nussknacker hat …“ wird eingetragen (Zusatzwissen).
   - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
@@ -5448,7 +5448,7 @@ Das Notizbuch hat drei Teile: Melodien, Gelerntes (dazu die gefundenen Instrumen
 | <a id="nb-kulissen"></a>**Kulissen** | Zusatzwissen | Im Theater hängen viele Kulissen an Seilen über der Bühne. So kann man sie schnell herablassen und wieder hochziehen. | [Versteckter Nussknacker (Vor der Werkstatt des Bühnenbauers)](#ort-buehnenbau_aussen-nuss) |
 | <a id="nb-petipa"></a>**Die Tänze im Nussknacker hat …** | Zusatzwissen | Die Tänze im Nussknacker hat Lew Iwanow einstudiert, weil Ballettmeister Marius Petipa krank war. So steht es in vielen Berichten; manche zweifeln daran. | [Iwanow (Ballettsaal)](#ort-ballettsaal-iwanow_auftakt) |
 | <a id="nb-blatt6"></a>**Auf dem sechsten Notenblatt steht …** | Grundwissen | Auf dem sechsten Notenblatt steht der Arabische Tanz. Er ist langsam und geheimnisvoll: Die Streicher spielen gedämpft, darüber seufzen die Holzbläser. Im Ballett steht er für den Kaffee. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult6) |
-| <a id="nb-familien"></a>**Ein Orchester besteht aus vier …** | Grundwissen | Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk. Streicher streicht oder zupft man, Holz- und Blechbläser bläst man, das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
+| <a id="nb-familien"></a>**Ein Orchester besteht aus vier …** | Grundwissen | Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk. Bei den Streichern streicht oder zupft man die Saiten, bei den Holz- und Blechbläsern bläst man hinein, das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
 | <a id="nb-sitzordnung"></a>**Im Orchester hat jede Familie …** | Grundwissen | Im Orchester hat jede Familie meistens ihren Platz: Die Streicher sitzen vorn beim Dirigenten, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk. Die leisen Instrumente sitzen vorn, die lauten hinten, damit sie die leisen nicht übertönen. | [Dirigent (Orchestergraben)](#ort-orchestergraben-dirigent) |
 | <a id="nb-blatt7"></a>**Auf dem siebten Notenblatt steht …** | Grundwissen | Auf dem siebten Notenblatt steht der Trepak, ein russischer Tanz. Er ist schnell, laut und stampfend, und am Schluss wird er immer schneller. In vielen Aufführungen tanzen dazu Zuckerstangen. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult7) |
 | <a id="nb-blatt8"></a>**Auf dem achten Notenblatt steht …** | Grundwissen | Auf dem achten Notenblatt steht der Tanz der Zuckerfee. Er klingt zart und geheimnisvoll, wie kleine Glöckchen, denn die Celesta spielt die Melodie. | [Notenpult (Tschaikowskis Arbeitszimmer)](#ort-arbeitszimmer-notenpult8) |
@@ -6762,6 +6762,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 6e73c09 vom 2026-12-20
+Stand der Daten: Commit 6c15c4a vom 2026-12-20
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

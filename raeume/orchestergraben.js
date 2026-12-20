@@ -51,7 +51,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
        {text:'Und was passiert jetzt?',weiter:'generalprobe'}]},
      generalprobe:{lines:['G|Morgen ist Generalprobe. Für zwei Tänze fehlen mir aber noch die Noten: für einen schnellen, stampfenden und für einen ganz zarten.','G|Tschaikowski hat sechs Blätter auf seinem Pult. Hilf ihm, die letzten beiden zu finden!'],optionen:[
        {text:'Wer sitzt hier eigentlich alles?',weiter:'familien'}]},
-     familien:{lines:['G|Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk.','G|Streicher streicht oder zupft man, Holz- und Blechbläser bläst man, und das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta.'],wissen:'familien',
+     familien:{lines:['G|Ein Orchester besteht aus vier Familien: den Streichern, den Holzbläsern, den Blechbläsern und dem Schlagwerk.','G|Bei den Streichern streicht oder zupft man die Saiten, bei den Holz- und Blechbläsern bläst man hinein, und das Schlagwerk schlägt man. Dazu kommen Instrumente wie die Harfe und die Celesta.'],wissen:'familien',
        verweis:['G|Streicher, Holzbläser, Blechbläser und Schlagwerk: Das sind die vier Familien.'],optionen:[
        {text:'Ich helfe Ihnen!',setzt:['auftrag4'],ende:true}]},
      sitzen:{lines:['G|Jede Familie hat meistens ihren Platz. Vorn bei mir sitzen die Streicher, dahinter die Holzbläser, dahinter die Blechbläser, und ganz hinten das Schlagwerk.','G|Warum? Die leisen Instrumente sitzen vorn und die lauten hinten, damit sie die leisen nicht übertönen.'],wissen:'sitzordnung',

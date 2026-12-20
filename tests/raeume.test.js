@@ -179,6 +179,25 @@ test('Gespräche: Wissen kommt einmal ganz, danach eine kurze Wiederholung in an
   assert.equal(new Set(verweise).size,verweise.length,'zwei Knoten verweisen mit demselben Satz');
 });
 
+/* ---- Durchsicht 19.12.2026: keine Figur sagt dem Kind, dass es etwas schon weiß; Fachliches ---- */
+test('Kein gesprochener Satz sagt dem Kind, dass es etwas schon weiß, schon gehört oder schon gesehen hat, oder schickt es ins Notizbuch (Ausnahme: Pips Hinweise im Rätsel des Mäusekönigs und am Kalender)',()=>{
+  const SCHON=/schon (einmal |mal )?(gehört|erzählt|gesagt|gefragt|aufgeschrieben|besprochen|gesehen)|habe ich dir|hab ich dir|hast du dir (doch )?(schon )?aufgeschrieben|das weißt du|weißt du (doch|schon)|du kennst .{0,40} schon|kennst du .{0,40} schon[.!]|(steht|stehen|steht es|stehen sie) (schon |bestimmt )?(auch )?(in deinem|im) Notizbuch|(schau|sieh|frag|frag das) (in dein|im|das) Notizbuch|Notizbuch nach|hast du schon gehört: /i;
+  const ausnahme=(rid,o)=>rid==='kulissenlager'||(rid==='buero'&&o.id==='kalender');
+  const gefunden=[];
+  const fehlerhaft=l=>l.split(/(?<=[.!?])\s+/).some(t=>!/\?$/.test(t)&&SCHON.test(t)); // eine Frage („Hast du die Melodie schon gehört?“) ist keine Feststellung
+  for(const[rid,o]of alleOrte()){if(ausnahme(rid,o))continue;for(const l of WELT.zeilenVon(o))if(fehlerhaft(l))gefunden.push(rid+'.'+o.id+': '+l)}
+  for(const k of KOMBI)for(const l of WELT.zeilenKombi(k))if(fehlerhaft(l))gefunden.push('KOMBI '+k.id+': '+l);
+  assert.deepEqual(gefunden,[]);
+});
+test('Fachliches: Streicher und Bläser sind die Musiker (man bläst in Instrumente, nicht in Bläser); Iwanow zählt nach dem Trepak im Zweiertakt',()=>{
+  const alles=alleOrte().map(([,o])=>zeilen(o)).join('\n')+'\n'+Object.values(KATALOG.wissen).map(w=>w.text).join('\n');
+  assert.ok(!/Holz- und Blechbläser bläst man/.test(alles),'„Holz- und Blechbläser bläst man“');
+  assert.match(zeilen(ort('orchestergraben','dirigent')),/bei den Holz- und Blechbläsern bläst man hinein/);
+  assert.match(KATALOG.wissen.familien.text,/bei den Holz- und Blechbläsern bläst man hinein/);
+  const auftakt=ort('ballettsaal','iwanow_auftakt').knoten.probe.lines[0];
+  assert.equal(KATALOG.melodien.trepak.takt,'2/4');assert.match(auftakt,/Eins, zwei, eins, zwei, und hopp!/);assert.ok(!/drei/.test(auftakt),'der Trepak hat zwei Schläge: '+auftakt);
+});
+
 /* ---- Durchsicht 19.12.2026 (Entscheidung des Auftraggebers): Schleifen auflösen ---- */
 const BEGRUESSUNG=(o,kid)=>{const start=new Set(o.start.map(e=>e.knoten));return start.has(kid)&&(kid===o.start[o.start.length-1].knoten||/^(hallo|wieder)/.test(kid))};
 test('Gespräche (alle): Kein Schluss führt zur Begrüßung zurück; ein Gespräch, das beendet ist, ist beendet',()=>{

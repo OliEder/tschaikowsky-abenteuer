@@ -58,6 +58,7 @@ test.describe('Gespräche', () => {
     await expect(antw(page)).toHaveCount(leben.length);
     await antw(page).filter({ hasText: 'Danke, das merke ich mir.' }).click(); // ein Schluss: die Sprechblase schließt (Durchsicht 19.12.2026)
     await expect(talk(page)).toHaveCount(0);
+    await expect(notiz(page)).toHaveCount(0, { timeout: 20000 }); // die Meldung „Notiert“ ist fort
     await ort(page, 'tsch').click(); // beim nächsten Ansprechen beginnt der Knoten „wieder“
     await talk(page).waitFor();
     await expect(sagt(page)).toContainText(text(k.wieder.lines[0]));

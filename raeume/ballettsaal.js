@@ -20,7 +20,7 @@ RAEUME.ballettsaal={musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballett
    {id:'iwanow_auftakt',akt:3,art:'gespraech',x:120,y:78,cap:'Iwanow',figur:'iwanow',zeige:{wenn:['akt2_ende'],nicht:['auftrag3']},gefuehrt:true,
     start:[{knoten:'probe'}],
     knoten:{
-     probe:{lines:['I|Eins, zwei, drei, und hopp! Ah, da bist du ja. Ich bin Lew Iwanow, der Ballettmeister.','I|Ballettmeister Petipa ist krank, darum probe ich heute die Tänze aus dem Reich der Süßigkeiten.'],wissen:'petipa',
+     probe:{lines:['I|Eins, zwei, eins, zwei, und hopp! Ah, da bist du ja. Ich bin Lew Iwanow, der Ballettmeister.','I|Ballettmeister Petipa ist krank, darum probe ich heute die Tänze aus dem Reich der Süßigkeiten.'],wissen:'petipa',
        verweis:['I|Ballettmeister Petipa ist krank, darum probe ich die Tänze aus dem Reich der Süßigkeiten.'],optionen:[
        {text:'Welche Tänze sind das?',weiter:'taenze'}]},
      taenze:{lines:['I|Jeder Tanz steht für eine Köstlichkeit aus einem fernen Land: Schokolade, Kaffee, Tee und noch mehr.','I|Wie diese Länder klingen, hat sich Tschaikowski ausgedacht, wie in einem Märchen.'],wissen:'taenze_laender',
