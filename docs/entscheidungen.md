@@ -160,6 +160,7 @@ Eigene Stimmen im Konto bei ElevenLabs (zu finden unter „Stimmen“, „Meine 
 | Tschaikowski | Tschaikowski (leichte russische Färbung, Entwurf 2) | `hHfG5Rxz63fMzQsMsBlp` |
 | Iwanow | Lew Iwanow (russische Färbung, Entwurf 2) | `4cbBRmSfiNBb6SOlDXRJ` |
 | Tochter der Teedame | Tochter der Teedame (Entwurf 2) | `5MyRJDFzrRVkD6ODI0Bc` |
+| Kleiner Nussknacker (alle versteckten Nussknacker) | Kleiner Nussknacker (Entwurf 2) | `h6UqP2GBR3pYeN9SxnKN` (gewählt 20.12.2026: kleine, helle, etwas knarzige Männerstimme wie eine winzige Holzfigur, fast geflüstert, freundlich und verschwörerisch) |
 
 Lizenz je Stimme (Hinweis des Auftraggebers: sie ist nicht für jede Stimme gleich): Für jede Stimme, die ins Spiel kommt, wird festgehalten, ob sie selbst entworfen ist oder aus der Bibliothek stammt, und was für sie gilt. Stimmen aus der Bibliothek (wie „Spuds Oxley“) werden nur nach Prüfung ihrer eigenen Bedingungen verwendet.
 
