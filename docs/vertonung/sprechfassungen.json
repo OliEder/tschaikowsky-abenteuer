@@ -1,4 +1,29 @@
 {
  "_hinweis": "Von Hand gesetzte Sprechfassungen einzelner Sätze: Schlüssel = Hash des angezeigten Textes (tools/vertonung liste zeigt ihn). Wert = Text für alle Dienste oder {elevenlabs, artlist, anzahl, notiz}. Die Grundregel (dieselben Wörter wie der angezeigte Text, abgesehen von Anweisungen in eckigen Klammern, Lautschrift, Groß-/Kleinschreibung, Satzzeichen und weggelassener Lautmalerei) prüft ein Test.",
- "saetze": {}
+ "saetze": {
+  "9a5f4818": {
+   "elevenlabs": "Warum also nicht meine Noten? [nachdenklich] Nun ja, vielleicht ist er auch UNSCHULDIG.",
+   "notiz": "Abnahme 20.12.: Betonung auf „unschuldig“, nicht auf „auch“"
+  },
+  "0287fb20": {
+   "elevenlabs": "Komm zu mir sobald du etwas Neues gefunden hast. Mein Arbeitszimmer ist gleich hinter dem Büro.",
+   "notiz": "Abnahme 20.12.: ohne Pause nach „mir“, Stimme bleibt oben; das Komma bleibt im angezeigten Text"
+  },
+  "c9fffeba": {
+   "artlist": "Ich bin Pip, die Theatermaus. Ich habe alles gehört, und ICH helfe dir suchen!",
+   "notiz": "Abnahme 20.12.: Betonung auf „ich“, Pip ist von sich überzeugt"
+  },
+  "33de69d7": {
+   "artlist": "Und wenn du nicht weiterweißt, tipp mich einfach AN!",
+   "notiz": "Abnahme 20.12.: kein Druck auf „mich“, wenn überhaupt auf „an“"
+  },
+  "df30b24e": {
+   "artlist": "Wir sind elf Mäuse und wohnen unter der Bühne. Jeder hat sich dort einen schönen Schlafplatz gebaut. Aber den BESTEN hat meine Oma: Sie schläft in einem alten Ballettschuh.",
+   "notiz": "Abnahme 20.12.: Betonung auf „den besten“"
+  },
+  "e398501e": {
+   "artlist": "Wir leben von den Krümeln, die die Gäste nach der Vorstellung liegen lassen. Bleiben die Gäste weg … hat meine Familie nichts zu essen.",
+   "notiz": "Abnahme 20.12.: etwas traurig; Artlist kennt keine Anweisung, deshalb die Pause"
+  }
+ }
 }
