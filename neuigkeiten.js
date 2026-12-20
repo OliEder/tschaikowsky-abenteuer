@@ -2,6 +2,16 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.35.0',datum:'20.12.2026',
+  neu:['Der Weihnachtsmarkt heißt jetzt Christbaummarkt. So hießen in Sankt Petersburg die Märkte, auf denen die Leute vor Weihnachten ihren Tannenbaum kauften. Im Notizbuch steht mehr dazu.'],
+  besser:[],
+  bekannt:['Die neuen Stimmen hören wir gerade noch einzeln durch. Klingt ein Satz falsch oder seltsam, tauschen wir ihn aus.',
+   'Im ersten Teil fehlen noch drei Sätze. Ab dem zweiten Teil sind die neuen und geänderten Sätze noch nicht vertont.',
+   'Auf dem Christbaummarkt im Spiel gibt es Stände und eine Drehorgel. Die haben wir dazuerfunden. Später passen wir das Bild an.',
+   'Das Rätsel mit den Kulissen beim Bühnenbauer wird noch umgebaut.',
+   'Ob die Geräusche der Stadt auf deinem Gerät angenehm leise sind, hat noch niemand außer uns ausprobiert.',
+   'An Triangel, Tamburin, Trommel und Becken spielst du den Marsch noch in Zweierschlägen (eins, zwei, eins, zwei).',
+   'Beim Zusammensetzen der Notenblätter sind manche Streifen sehr lang. Ein neues Puzzle ersetzt sie bald.']},
  {version:'0.34.0',datum:'20.12.2026',
   neu:['Die Erzählerin liest im ersten Teil jetzt alle ihre Sätze vor.',
    'Pip erzählt am Anfang mehr von seiner Familie: warum sie die Gäste braucht und wo seine Oma schläft.'],

@@ -109,14 +109,14 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 | erz | Susi |  | die bisherige Stimme der alten Kapitelreise, hier mit Akzent „Deutsch“ | `docs/medien-quellen/stimmproben/erz--3-susi.mp3` |
 | erz | Violetta | gewählt | hell, fröhlich, mittleres Alter, leichter russischer Akzent | `docs/medien-quellen/stimmproben/erz--4-violetta.mp3` |
 
-## Sprachaufnahmen (`audio/vo/`, 625 Dateien)
+## Sprachaufnahmen (`audio/vo/`, 638 Dateien)
 
 Dateiname = Hash des Satzes (Verfahren: `STATUS.md`, „Text ändern“). Zahl je Sprecher, soweit der Satz in den heutigen Daten steht:
 
 | Sprecher | Aufnahmen |
 |---|---|
-| Tschaikowski | 227 |
-| Pip, die Maus | 162 |
+| Tschaikowski | 234 |
+| Pip, die Maus | 168 |
 | Drehorgelspieler | 53 |
 | Erzählerin | 52 |
 | Text ohne Sprecherzeichen (Antwort, Frage, Karte) | 49 |

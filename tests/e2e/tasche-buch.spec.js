@@ -172,8 +172,9 @@ test.describe('Tasche und Notizbuch mit Bildern', () => {
     expect(Math.abs(n[0] - n[1])).toBeLessThanOrEqual(1);
   });
 
-  /* alte Zahlen (vor der Änderung, mit allen Wissenskarten und allen Instrumenten): Gelernt 17 Ansichten bei 667×375, 14 bei 844×390; die Obergrenzen sind etwa die Hälfte */
-  for (const [groesse, grenze, alt] of [[[667, 375], 9, 17], [[844, 390], 8, 14]]) {
+  /* alte Zahlen (vor der Änderung, mit allen Wissenskarten und allen Instrumenten): Gelernt 17 Ansichten bei 667×375, 14 bei 844×390; die Obergrenzen sind etwa die Hälfte.
+     Seit 0.35.0 gibt es eine Wissenskarte mehr (Christbaummarkt): bei 667×375 eine Doppelseite mehr, die Grenze ist deshalb 10 */
+  for (const [groesse, grenze, alt] of [[[667, 375], 10, 17], [[844, 390], 8, 14]]) {
     test(`Telefon quer ${groesse.join('×')}: „Gelernt“ braucht höchstens ${grenze} statt ${alt} Doppelseiten, die Schrift bleibt bei 14 px`, async ({ page }) => {
       await starte(page, groesse, ZEHN, { wissen: true, instrumente: true });
       await page.locator('#nbbtn').click();

@@ -32,6 +32,9 @@ Richtwerte je Erzeugung: Artlist, Modell „Nano Banana 2“, Bild-zu-Bild: 90 C
 | 20.12.2026 mittags | Artlist | 562 Credits für 44 Aufnahmen (Erzählerin 37, Pip 7); Guthaben 7 262 → 6 700 | Rest der Erzählerin, neue und neu betonte Sätze von Pip nach der Abnahme | Bericht des Agenten |
 | 20.12.2026 mittags | ElevenLabs | 91 Credits für 2 Aufnahmen (Tschaikowski, Betonung) | Abnahme der ersten 17 Sätze | Einzelpreise der Erzeugungen |
 | 20.12.2026 mittags | Claude, Agent (Sonnet) | rund 0,26 Millionen Tokens | 46 Aufnahmen erzeugen, einsortieren, prüfen | Meldung des Werkzeugs |
+| 20.12.2026 abends | Artlist | 92 Credits für 6 Aufnahmen (Pip); Guthaben 6 700 → 6 608 | Christbaummarkt statt Weihnachtsmarkt | Bericht des Agenten |
+| 20.12.2026 abends | ElevenLabs | 365,5 Credits für 7 Aufnahmen (Tschaikowski), keine Mehrkosten | Christbaummarkt statt Weihnachtsmarkt | Einzelpreise der Erzeugungen |
+| 20.12.2026 abends | Claude, Agenten (Sonnet) | rund 0,26 Millionen Tokens (Aufnahmen 0,17; Aufsatz lesen 0,09) | 13 Aufnahmen; Beleg zum Christbaummarkt | Meldung des Werkzeugs |
 
 ## Tokens, gemessen aus den Sitzungsprotokollen (Stand 18.12.2026, 9 Uhr)
 

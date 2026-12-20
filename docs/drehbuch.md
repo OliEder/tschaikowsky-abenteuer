@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 6c09679 vom 2026-12-20
+Stand der Daten: Commit 251dc14 vom 2026-12-20
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -122,7 +122,7 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
       - Das Kind: **„Was ist denn passiert?“**
         - <a id="kn-foyer-tsch_anfang-weg"></a>**Abschnitt „Die Notenblätter sind verschwunden“** `weg`
           - `FOY-tsch_anfang-05` **Tschaikowski:** Meine Notenblätter sind verschwunden! Bald ist die Aufführung, und ohne Noten kann das Orchester nicht spielen. _(Aufnahme)_
-          - `FOY-tsch_anfang-06` **Tschaikowski:** Zuletzt hatte ich sie auf dem Christbaummarkt. Wenn du mich fragst: Das war der Mäusekönig.
+          - `FOY-tsch_anfang-06` **Tschaikowski:** Zuletzt hatte ich sie auf dem Christbaummarkt. Wenn du mich fragst: Das war der Mäusekönig. _(Aufnahme)_
           - → Notizbuch: „Auf dem Christbaummarkt kaufen die …“ wird eingetragen (Grundwissen).
           - Das Kind: **„Der Mäusekönig?“**
             - <a id="kn-foyer-tsch_anfang-koenig"></a>**Abschnitt „Der Mäusekönig?“** `koenig`
@@ -156,7 +156,7 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
   - Das Kind: **„Entschuldigung!“**
     - → weiter bei „Pip stellt sich vor“ ([steht oben](#kn-foyer-tsch_anfang-pip))
 - <a id="kn-foyer-tsch_anfang-karte"></a>**Abschnitt „Der Stadtplan und die Bitte“** `karte`
-  - `FOY-tsch_anfang-17` **Tschaikowski:** Das wäre wunderbar! Fang auf dem Christbaummarkt an. Hier ist ein Stadtplan, damit du dich in Sankt Petersburg nicht verirrst.
+  - `FOY-tsch_anfang-17` **Tschaikowski:** Das wäre wunderbar! Fang auf dem Christbaummarkt an. Hier ist ein Stadtplan, damit du dich in Sankt Petersburg nicht verirrst. _(Aufnahme)_
   - `FOY-tsch_anfang-18` **Tschaikowski:** Komm zu mir, sobald du etwas Neues gefunden hast. Mein Arbeitszimmer ist gleich hinter dem Büro. _(Aufnahme)_
   - Das Kind: **„Bis bald!“**
     - → weiter bei „Stolpern über Pip“ ([steht oben](#kn-foyer-tsch_anfang-stolpern))
@@ -172,7 +172,7 @@ _Links im Bild · führt: Platz vor dem Theater · Randnotiz: große Tippfläche
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `FOY-eingangstuer-02` **Pip:** Die Notenblätter liegen bestimmt nicht alle hier im Foyer. _(Stufe 1, Aufnahme)_
   - `FOY-eingangstuer-03` **Pip:** Mit dem Stadtplan kommen wir in die Stadt. Aber erst müssen wir hinaus. _(Stufe 2, Aufnahme)_
-  - `FOY-eingangstuer-04` **Pip:** Tschaikowski war zuletzt auf dem Christbaummarkt. Geh links durch die Eingangstür hinaus. _(Stufe 3)_
+  - `FOY-eingangstuer-04` **Pip:** Tschaikowski war zuletzt auf dem Christbaummarkt. Geh links durch die Eingangstür hinaus. _(Stufe 3, Aufnahme)_
 
 <a id="ort-foyer-garderobe"></a>
 #### Garderobe · Ansehen
@@ -214,7 +214,7 @@ _In der Mitte im Bild · führt: Büro · Randnotiz: große Tippfläche aus eine
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `FOY-buerotuer-02` **Pip:** Im Theater gibt es mehr als dieses Foyer. _(Stufe 1, Aufnahme)_
   - `FOY-buerotuer-03` **Pip:** Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr. _(Stufe 2, Aufnahme)_
-  - `FOY-buerotuer-04` **Pip:** Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Christbaummarkt. _(Stufe 3)_
+  - `FOY-buerotuer-04` **Pip:** Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Christbaummarkt. _(Stufe 3, Aufnahme)_
 
 <a id="ort-foyer-ballettsaal"></a>
 #### Rundbogentür · Ausgang
@@ -841,8 +841,8 @@ _Tippt das Kind auf eine Stelle ohne Ort, kommt eine dieser Antworten oder eine 
 _Ist dort, wo das Kind gerade steht, nichts mehr zu tun und liegt das nächste Ziel in diesem Raum, hilft Pip mit diesen Sätzen, wie überall in bis zu drei Stufen: erst, dass es anderswo weitergeht, dann die Richtung, zuletzt dieser Raum. Die nächste Stufe gibt es erst nach einer neuen Handlung._
 
 - `MAR-weiter-01` **Pip:** Hier bist du fertig. Schau einmal auf den Stadtplan. _(Stufe 1, Aufnahme)_
-- `MAR-weiter-02` **Pip:** Ich glaube, es geht auf dem Christbaummarkt weiter. _(Stufe 2)_
-- `MAR-weiter-03` **Pip:** Lass uns zum Christbaummarkt gehen und uns dort noch einmal genau umsehen. _(Stufe 3)_
+- `MAR-weiter-02` **Pip:** Ich glaube, es geht auf dem Christbaummarkt weiter. _(Stufe 2, Aufnahme)_
+- `MAR-weiter-03` **Pip:** Lass uns zum Christbaummarkt gehen und uns dort noch einmal genau umsehen. _(Stufe 3, Aufnahme)_
 
 <a id="raum-buero"></a>
 ### Theaterbüro
@@ -1006,7 +1006,7 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
     - `ARB-tsch-08` **Tschaikowski:** Und ich wollte dir etwas auf der Probebühne zeigen. Dort steht unser Geheimnis, die Celesta. _(Rat 2, Aufnahme)_
   - _Wenn Tschaikowski das ganze siebte Blatt gesehen hat, das Kind den Namen „Trepak“ kennt und das Stück auf dem siebten Blatt noch nicht benannt ist:_
     - `ARB-tsch-09` **Tschaikowski:** Mein siebtes Blatt … ist die Melodie nicht schnell und stampfend, wie ein wilder Tanz? _(Rat 1, Aufnahme)_
-    - `ARB-tsch-10` **Tschaikowski:** Auf dem Christbaummarkt dreht jemand diese Melodie, und im Ballettsaal spielt sie das Klavier. Wie heißt sie? Sag es mir am Pult! _(Rat 2)_
+    - `ARB-tsch-10` **Tschaikowski:** Auf dem Christbaummarkt dreht jemand diese Melodie, und im Ballettsaal spielt sie das Klavier. Wie heißt sie? Sag es mir am Pult! _(Rat 2, Aufnahme)_
   - _Wenn das Kind das siebte Notenblatt zusammengesetzt hat und Tschaikowski das ganze siebte Blatt noch nicht gesehen hat:_
     - `ARB-tsch-11` **Tschaikowski:** Schon wieder ein ganzes Blatt? Zeig her! _(Rat 1, Aufnahme)_
     - `ARB-tsch-12` **Tschaikowski:** Leg es aufs Notenpult. Dann spiele ich es dir vor. _(Rat 2, Aufnahme)_
@@ -1069,10 +1069,10 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
     - `ARB-tsch-50` **Tschaikowski:** Im Orchestergraben, im Süßwarenladen und in der Werkstatt wird für die Probe gearbeitet. Überall dort kannst du helfen. _(Rat 2, Aufnahme)_
   - _Wenn Tschaikowski das ganze zweite Blatt gesehen hat, das Kind den Namen „Marsch“ kennt und das Stück auf dem zweiten Blatt noch nicht benannt ist:_
     - `ARB-tsch-51` **Tschaikowski:** Mein zweites Blatt auf dem Pult … klingt es nicht nach Schritten? _(Rat 1, Aufnahme)_
-    - `ARB-tsch-52` **Tschaikowski:** Auf dem Christbaummarkt dreht jemand genau diese Melodie. Wie heißt sie? Sag es mir am Pult! _(Rat 2)_
+    - `ARB-tsch-52` **Tschaikowski:** Auf dem Christbaummarkt dreht jemand genau diese Melodie. Wie heißt sie? Sag es mir am Pult! _(Rat 2, Aufnahme)_
   - _Wenn Tschaikowski das ganze zweite Blatt gesehen hat, das Stück auf dem zweiten Blatt noch nicht benannt ist und das Kind den Namen „Marsch“ noch nicht kennt:_
     - `ARB-tsch-53` **Tschaikowski:** Eins, zwei, drei, vier … Wo habe ich diese Melodie nur gehört? Irgendwo draußen. _(Rat 1, Aufnahme)_
-    - `ARB-tsch-54` **Tschaikowski:** Jetzt weiß ich es wieder: Auf dem Christbaummarkt dreht jemand eine Kurbel! _(Rat 2)_
+    - `ARB-tsch-54` **Tschaikowski:** Jetzt weiß ich es wieder: Auf dem Christbaummarkt dreht jemand eine Kurbel! _(Rat 2, Aufnahme)_
   - _Wenn das Kind das zweite Notenblatt zusammengesetzt hat und Tschaikowski das ganze zweite Blatt noch nicht gesehen hat:_
     - `ARB-tsch-55` **Tschaikowski:** Du schaust schon wieder so geheimnisvoll drein. Hast du etwas für mich? _(Rat 1, Aufnahme)_
     - `ARB-tsch-56` **Tschaikowski:** Noch ein ganzes Notenblatt? Zeig es mir, dann legen wir es zusammen aufs Pult! _(Rat 2, Aufnahme)_
@@ -1099,10 +1099,10 @@ _Figur, unten in der Mitte im Bild · Kennung `arbeitszimmer.tsch`_
     - `ARB-tsch-70` **Tschaikowski:** Im Büro nebenan liegt so viel Papier herum. Hast du dort schon überall nachgesehen? _(Rat 2, Aufnahme)_
   - _Wenn das Kind „Halbes Notenblatt aus dem Büro“ in der Tasche hat, das erste Notenblatt noch nicht zusammengesetzt ist und das Kind „Halbes Notenblatt vom Markt“ nicht in der Tasche hat:_
     - `ARB-tsch-71` **Tschaikowski:** Ein halbes Blatt … Wo mag das andere Stück sein? _(Rat 1, Aufnahme)_
-    - `ARB-tsch-72` **Tschaikowski:** Ich war zuletzt auf dem Christbaummarkt. Vielleicht liegt dort noch etwas? _(Rat 2)_
+    - `ARB-tsch-72` **Tschaikowski:** Ich war zuletzt auf dem Christbaummarkt. Vielleicht liegt dort noch etwas? _(Rat 2, Aufnahme)_
   - _Wenn das erste Notenblatt noch nicht zusammengesetzt ist, das Kind „Halbes Notenblatt vom Markt“ nicht in der Tasche hat und das Kind „Halbes Notenblatt aus dem Büro“ nicht in der Tasche hat:_
     - `ARB-tsch-73` **Tschaikowski:** Meine Notenblätter, meine Notenblätter … Wo hatte ich sie nur zuletzt? _(Rat 1, Aufnahme)_
-    - `ARB-tsch-74` **Tschaikowski:** Auf dem Christbaummarkt! Da war ich zuletzt. Such dort einmal ganz genau. _(Rat 2)_
+    - `ARB-tsch-74` **Tschaikowski:** Auf dem Christbaummarkt! Da war ich zuletzt. Such dort einmal ganz genau. _(Rat 2, Aufnahme)_
 - <a id="kn-arbeitszimmer-tsch-hallo"></a>**Abschnitt „Erster Besuch“** `hallo`
   - `ARB-tsch-75` **Tschaikowski:** Schön, dass du vorbeischaust! Hast du schon etwas gefunden? _(Aufnahme)_
   - Das Kind: **„Ich habe etwas gefunden!“** _(nur, wenn das Stück auf dem zweiten Blatt noch nicht benannt ist)_
@@ -1417,7 +1417,7 @@ _Wenn das Kind das zweite Notenblatt zusammengesetzt hat und Tschaikowski das ga
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `ARB-notenpult2-13` **Pip:** Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen. _(Stufe 1, Aufnahme)_
   - `ARB-notenpult2-14` **Pip:** Wer hat dir unterwegs eine Melodie vorgespielt und ihren Namen gesagt? _(Stufe 2, Aufnahme)_
-  - `ARB-notenpult2-15` **Pip:** Auf dem Christbaummarkt dreht sich eine Kurbel. Hör noch einmal hin! _(Stufe 3)_
+  - `ARB-notenpult2-15` **Pip:** Auf dem Christbaummarkt dreht sich eine Kurbel. Hör noch einmal hin! _(Stufe 3, Aufnahme)_
 
 <a id="ort-arbeitszimmer-notenpult3"></a>
 #### Notenpult · Rätsel
@@ -1623,7 +1623,7 @@ _Wenn das Kind das siebte Notenblatt zusammengesetzt hat und Tschaikowski das ga
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `ARB-notenpult7-13` **Pip:** Auf dem Pult ist Platz für das nächste Blatt. Und jede Melodie hat einen Namen. _(Stufe 1, Aufnahme)_
   - `ARB-notenpult7-14` **Pip:** Wer hat dir den Namen dieser Melodie gesagt? Jemand, der eine Kurbel dreht, oder jemand am Klavier. _(Stufe 2, Aufnahme)_
-  - `ARB-notenpult7-15` **Pip:** Denk an den Christbaummarkt und an den Ballettsaal. Wie wurde das Stück dort genannt? _(Stufe 3)_
+  - `ARB-notenpult7-15` **Pip:** Denk an den Christbaummarkt und an den Ballettsaal. Wie wurde das Stück dort genannt? _(Stufe 3, Aufnahme)_
 
 <a id="ort-arbeitszimmer-notenpult8"></a>
 #### Notenpult · Rätsel
@@ -6781,7 +6781,7 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Verschiedene Zeilen | 1324 |
 | Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1536 |
 | Gegenprobe mit welt.js (Stellen) | 1536 |
-| Zeilen mit eigener Aufnahme | 582 |
+| Zeilen mit eigener Aufnahme | 595 |
 | Einträge „Gelernt“ | 62 |
 | Melodien | 10 |
 | Instrumente | 10 |
@@ -6790,6 +6790,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 6c09679 vom 2026-12-20
+Stand der Daten: Commit 251dc14 vom 2026-12-20
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._
