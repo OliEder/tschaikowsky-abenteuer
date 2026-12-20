@@ -15,7 +15,7 @@ RAEUME.hafen={titel:'Hafen',bild:'img/szenen/aussen-hafen.jpg',fertig:false,weit
        {text:'Wartet hier eine Kiste aus Paris?',braucht:['blatt5_benannt'],nicht:['kiste_gefragt'],weiter:'kiste'},
        {text:'Auf Wiedersehen!',ende:true}]},
      /* K31d, Stück B von Blatt 6: Botengang. Die Kiste geht nur gegen Tschaikowskis Frachtbrief heraus; kiste_gefragt setzt erst die letzte Antwort */
-     kiste:{lines:['F|Die Kiste aus Paris? Die kam mit dem letzten Schiff vor dem Eis und steht dort drüben. Ich gebe sie nur gegen einen Frachtbrief heraus, den Herr Tschaikowski selbst unterschrieben hat.','F|Hol ihn bei ihm im Arbeitszimmer im Theater und bring ihn mir.'],optionen:[
+     kiste:{lines:['F|Die Kiste aus Paris? Die kam mit dem letzten Schiff vor dem Eis und steht dort drüben.','F|Ich gebe sie nur gegen einen Frachtbrief heraus, einen Zettel mit der Unterschrift von Herrn Tschaikowski. Den hat er in seinem Arbeitszimmer.'],optionen:[
        {text:'Ich hole den Brief!',setzt:['kiste_gefragt'],ende:true}]},
      danach:{lines:['F|Die Kiste ist beim Instrumentenbauer gut angekommen. Gut, dass der Brief stimmte!','F|Jetzt muss ich schnell weiter, das Schiff liegt bald fest.'],optionen:[
        {text:'Auf Wiedersehen!',ende:true}]},

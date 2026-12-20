@@ -41,4 +41,4 @@ RAEUME.kaffeehaus={titel:'Kaffeehaus „Zur Silbernen Kanne“',bild:'img/szenen
     trifft:['E|Der Chinesische Tanz klingt, du tippst den Takt, und der Sohn des Wirts hüpft dazu. Seine Füße landen genau auf den betonten Zählzeiten.','U|Eins, zwei, drei, vier! Es klappt, es klappt wirklich!'],
     nochmal:['U|Ich übe weiter, bis ich nicht mehr zu früh komme.','U|Und vielleicht kann ich auf andere Art helfen: Ich bringe den Tänzern heißen Kaffee.'],
     danach:['U|Ein anderes Kind tanzt jetzt für Kolja? Dann bringe ich den Tänzern heißen Kaffee ins Theater!']}),
-   nuss(88,30,{art:'instrument',id:'becken'},['E|Zwischen den Tassen im Regal steht ein winziger Nussknacker mit zwei kleinen Becken. Er schenkt sie dir.','P|Sie liegen jetzt in deiner Tasche. Und jetzt weiter mit den Notenblättern!'])]};
+   nuss(88,30,{art:'instrument',id:'becken'},['E|Zwischen den Tassen im Regal steht ein winziger Nussknacker mit zwei kleinen Becken. Er schenkt sie dir.','P|Sie liegen in deiner Tasche. Und weiter mit den Notenblättern!'])]};

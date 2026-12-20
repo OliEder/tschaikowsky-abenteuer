@@ -17,12 +17,12 @@ RAEUME.kulissenlager={titel:'Kulissenlager unter der Bühne',bild:'img/szenen/ku
        {text:'Gut, ich spiele mit!',setzt:['k_start'],ende:true}]},
      weiter:{lines:['K|Na, wie weit bist du? Die Rätsel hängen an meinem Spiegel an der Wand!'],optionen:[
        {text:'Ich komme gleich wieder.',ende:true}]},
-     abgabe:{lines:['K|Du hast alle gelöst! Das ist ja noch nie passiert. Na gut, dann gehört das Plättchen dir.','K|Nimm es, ich will es gar nicht mehr sehen. Ich … ich habe ja niemanden zum Spielen.'],optionen:[
+     abgabe:{lines:['K|Na gut, dann gehört das Plättchen dir.','K|Nimm es, ich will es gar nicht mehr sehen. Ich … ich habe ja niemanden zum Spielen.'],optionen:[
        {text:'Danke!',gibt:'plaettchen',setzt:['plaettchen_da'],weiter:'beleidigt'}]},
      beleidigt:{lines:['K|Du kannst jetzt gehen. Ich bin beleidigt.','P|Er ist so allein. Ob wir ihm etwas anbieten sollen?'],optionen:[
        {text:'Komm doch zur Uraufführung!',setzt:['koenig_eingeladen'],weiter:'froh'},
        {text:'Tschüss!',ende:true}]},
-     froh:{lines:['K|Ich? Zur Uraufführung? Von der Kette des Kronleuchters aus kann man bestimmt alles sehen!','K|Das war noch nie jemand nett zu mir. Ich komme!'],optionen:[
+     froh:{lines:['K|Ich? Zur Uraufführung? Von der Kette des Kronleuchters aus kann man bestimmt alles sehen!','K|So nett war noch nie jemand zu mir. Ich komme!'],optionen:[
        {text:'Bis nachher!',ende:true}]},
      danach:{lines:['K|Ich übe schon mal das Zuschauen. Von oben, an der Kette, ganz vornehm.'],optionen:[
        {text:'Bis gleich!',ende:true}]}}},
@@ -30,9 +30,9 @@ RAEUME.kulissenlager={titel:'Kulissenlager unter der Bühne',bild:'img/szenen/ku
     raetsel:{choice:'Erstens! Der Blumenwalzer. Hör hin und zähl mit: Wie viele Schläge gehören in diesem Tanz zusammen?',a:['Drei: eins, zwei, drei','Zwei: eins, zwei','Vier: eins, zwei, drei, vier'],klaenge:[{melodie:'walzer',fassung:'klavier'}],
      why:'K|Ha, falsch! Zähl doch mit, wenn du kannst: Bei einem Walzer dreht sich alles im Dreierschritt.'},
     nach:['K|Hm, richtig. Das war nur zum Aufwärmen!'],
-    hinweise:['P|Ein Walzer ist ein Tanz, den man zählt.','P|Zähl beim Hören leise mit. Wie viele Schläge gehören zusammen?','P|Beim Walzer zählt man eins, zwei, drei. Im Notizbuch steht es auch.']},
+    hinweise:['P|Beim Walzer dreht man sich. Wie oft zählst du, bis es von vorn losgeht?','P|Zähl beim Hören leise mit. Wie viele Schläge gehören zusammen?','P|Beim Walzer zählt man eins, zwei, drei. Im Notizbuch steht es auch.']},
    {id:'k2',art:'raetsel',x:153,y:62,cap:'Spiegel: zweites Rätsel',zeige:{wenn:['k_start','k_r1'],nicht:['k_r2']},flagge:'k_r2',
-    raetsel:{reihenfolge:'geschichte2',frage:['K|Zweitens! Der Marsch gehört zur Weihnachtsfeier im Ballett. Dann bring die Geschichte in Ordnung!'],
+    raetsel:{reihenfolge:'geschichte2',frage:['K|Zweitens! Meine Bilder von der Geschichte sind durcheinander. Bring sie in Ordnung!'],
      karten:[{id:'g_bescherung',bild:'img/karten/g_bescherung.webp',text:'Weihnachtsabend: Die Kinder bekommen Geschenke.'},
       {id:'g_nussknacker',bild:'img/karten/g_nussknacker.webp',text:'Der Pate Droßelmeier schenkt Clara einen Nussknacker.'},
       {id:'g_mitternacht',bild:'img/karten/g_mitternacht.webp',text:'Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig.'},
@@ -63,7 +63,7 @@ RAEUME.kulissenlager={titel:'Kulissenlager unter der Bühne',bild:'img/szenen/ku
     nach:['K|Ach, ich dachte, die erkennst du nie.'],
     hinweise:['P|Der Arabische Tanz kommt aus dem Kaffeehaus.','P|Der Musiker dort hat ein Blasinstrument aus Holz.','P|Es war die Klarinette. Im Notizbuch steht, wer sie gespielt hat.']},
    {id:'k7',art:'raetsel',x:153,y:62,cap:'Spiegel: siebtes Rätsel',zeige:{wenn:['k_start','k_r1','k_r2','k_r3','k_r4','k_r5','k_r6'],nicht:['k_r7']},flagge:'k_r7',
-    raetsel:{zuordnen:'sitzplan2',frage:['K|Siebtens! Der Trepak ist laut und stampfend. Wer sitzt im Orchester wo?'],
+    raetsel:{zuordnen:'sitzplan2',frage:['K|Siebtens! Wer sitzt im Orchester wo?'],
      paare:[{id:'o_streicher',text:'Die Streicher',passt:'vorn'},{id:'o_blech',text:'Die Blechbläser',passt:'dritte'},{id:'o_schlag',text:'Das Schlagwerk',passt:'hinten'}],
      antworten:[{id:'vorn',text:'Ganz vorn, beim Dirigenten'},{id:'dritte',text:'In der dritten Reihe'},{id:'hinten',text:'Ganz hinten'}],
      falsch:['K|Die Leisen sitzen vorn, die Lauten hinten. Die Streicher sind vorn, ganz hinten ist das Schlagwerk.']},

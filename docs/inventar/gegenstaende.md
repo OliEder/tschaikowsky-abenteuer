@@ -23,8 +23,8 @@ Oben die Gegenstände der Tasche aus den Daten (`raeume/gegenstaende.js`; „Geg
 | `blatt5_c` | Notenstück aus dem Schuhbeutel | `img/gegenstaende/notenstueck-c.webp` | `ballettsaal.orte[kolja_bank].knoten.lohn.optionen[0]` |
 | `blatt6_a` | Notenstück von den Kaffeesäcken | `img/gegenstaende/notenstueck-a.webp` | `kaffeehaus.orte[kaffeesaecke]` |
 | `blatt6_b` | Notenstück aus der Kiste | `img/gegenstaende/notenstueck-b.webp` | `hafen.orte[kiste_offen]` |
-| `blatt6_c` | Notenstück aus dem Schnittmodell | `img/gegenstaende/notenstueck-c.webp` | `instrumentenbauer.orte[vorhang]` |
-| `blatt7_a` | Notenstück vom Schlägel-Etui | `img/gegenstaende/notenstueck-a.webp` | `orchestergraben.orte[solisten]` |
+| `blatt6_c` | Notenstück aus dem offenen Modell | `img/gegenstaende/notenstueck-c.webp` | `instrumentenbauer.orte[vorhang]` |
+| `blatt7_a` | Notenstück vom Schlägel-Kästchen | `img/gegenstaende/notenstueck-a.webp` | `orchestergraben.orte[solisten]` |
 | `blatt7_b` | Notenstück vom Klavier | `img/gegenstaende/notenstueck-b.webp` | `ballettsaal.orte[trepak_probe]` |
 | `blatt8_a` | Notenstück von Warja | `img/gegenstaende/notenstueck-a.webp` | `ballettsaal.orte[warja_ueben]` |
 | `blatt8_b` | Notenstück aus dem Notenkasten | `img/gegenstaende/notenstueck-b.webp` | `probebuehne.orte[celesta_b]` |

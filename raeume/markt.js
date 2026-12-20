@@ -9,11 +9,9 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
       'E|Neben einem Stand steht ein großer, geschnitzter Nussknacker. Du drückst den Hebel in seinem Rücken. Knack!',
       'P|Huch! Mit dem lege ich mich lieber nicht an. Der knackt sogar Mäuse!']}],
     sonst:[['E|Knack! Der Nussknacker beißt auf eine Nuss, die gar nicht da ist.'],['E|Der Nussknacker schaut grimmig. Das gehört zu seinem Beruf.']]},
-   {id:'stand',art:'gegenstand',x:104,y:69,cap:'Marktstand',gibt:'blatt_a',flagge:'zehn_uhr',nachFund:[{nicht:['tasche_erklaert'],setzt:['tasche_erklaert'],lines:['P|Das stecken wir in deine Tasche. Willst du etwas benutzen, nimm es in die Hand und tipp dann dorthin, wo es helfen soll.']},{hat:['blatt_b'],lines:['P|Moment! Das sieht aus wie ein Gegenstück zu deinem anderen Stück. Ob die beiden zusammenpassen?']}],lines:[ // zehn_uhr öffnet die Bürotür im Foyer
+   {id:'stand',art:'gegenstand',x:104,y:69,cap:'Marktstand',gibt:'blatt_a',flagge:'zehn_uhr',nachFund:[{nicht:['tasche_erklaert'],setzt:['tasche_erklaert'],lines:['P|Das stecken wir in deine Tasche. Willst du etwas benutzen, nimm es in die Hand und tipp dann dorthin, wo es helfen soll.']},{hat:['blatt_b'],lines:['P|Moment! Das sieht aus wie ein Gegenstück zu deinem anderen Stück. Ob die beiden zusammenpassen?']},{wenn:['pip_da'],lines:['E|Irgendwo schlägt die Turmuhr zehn.','P|Zehn Uhr! Jetzt ist das Büro im Theater offen.']}],lines:[ // zehn_uhr öffnet die Bürotür im Foyer; Turmuhr und Zehn Uhr kommen zuletzt (G7)
      'E|Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.',
-     'P|Das war bestimmt der Mäusekönig! Heb es gut auf, jedes Stück zählt.',
-     'E|Irgendwo schlägt die Turmuhr zehn.',
-     'P|Zehn Uhr! Jetzt ist das Büro im Theater offen.'],
+     'P|Das war bestimmt der Mäusekönig!'],
     hinweise:['P|Hier gibt es viel zu sehen. Was fällt dir an den Ständen auf?','P|Unter einem der Stände liegt etwas, das nicht dorthin gehört.','P|Der Drehorgelspieler sieht den ganzen Tag, was auf dem Markt passiert. Frag ihn doch mal!']},
    {id:'drehorgel',art:'hoeren',melodie:'marsch',fassung:'drehorgel',nennt:true,flagge:'hat_gehoert',x:65,y:66,zeige:{nicht:['auftrag3']},cap:'Drehorgel',e:'🎶',lines:[ // nennt: hier erfährt das Kind den Namen (kennt:marsch)
      'E|Du drehst die Kurbel der Drehorgel. Eine schwungvolle Melodie klingt über den Markt.',
@@ -75,7 +73,7 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      scharmanka:{lines:['D|Das ist eine Scharmanka. So heißt die Drehorgel bei uns in Russland.','D|Das Wort kommt von einem alten deutschen Lied, „Scharmante Katharine“.'],optionen:[ // Herkunft: Fasmer (russisches Wörterbuch) und ru.wikipedia.org/wiki/Шарманка
        {text:'Und die Melodie, Grischa?',weiter:'walze'},
        {text:'Danke, Grischa!',ende:true}]},
-     walze:{lines:['D|Die Walze mit der Ballettmelodie ist ganz neu.','D|Die Stadt kennt sie seit dem Konzert im Frühjahr.'],optionen:[
+     walze:{lines:['D|In meiner Drehorgel steckt eine Walze mit kleinen Stiften, die spielt die Melodie.','D|Diese Walze mit der Ballettmelodie ist ganz neu.'],optionen:[
        {text:'Danke, Grischa!',ende:true}]},
      /* Spätere Besuche: Grüße und die Antworten des Kindes, die seinen Satz aufgreifen. Grüße vor und nach dem Schloss: wieder1 und wieder2 gibt es in vier Fassungen nach dem Zustand von Tipp und Schloss
         (a: Tipp fehlt, Schloss zu; b: Tipp gehört, Schloss zu; c: Schloss offen). Ab Akt 2 ist das Schloss immer offen (geprüft), dort gibt es nur eine Fassung. */
@@ -94,7 +92,7 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      wieder2_a:{lines:['D|Na, wen haben wir denn da? Du strahlst ja richtig!'],optionen:[
        {text:'Ich war bei Tschaikowski!',braucht:['tsch_blatt1'],weiter:'t_tsch'},
        {text:'Ich habe ein ganzes Notenblatt gefunden.',braucht:['blatt_ganz'],weiter:'ganzes'},
-       {text:'Ich suche jemanden vom Theater. Kennen Sie da wen?',nicht:['gelernt:tipp_gehilfe','geklaert:jahr1892'],weiter:'gehilfe'},
+       {text:'Kaufen auch Leute vom Theater bei Ihnen ein, Grischa?',nicht:['gelernt:tipp_gehilfe','geklaert:jahr1892'],weiter:'gehilfe'},
        {text:'Ich muss gleich weiter, Grischa!',immer:true,weiter:'weiter2'}]},
      wieder2_b:{lines:['D|Na, wen haben wir denn da? Du strahlst ja richtig!'],optionen:[
        {text:'Ich war bei Tschaikowski!',braucht:['tsch_blatt1'],weiter:'t_tsch'},
@@ -151,7 +149,7 @@ RAEUME.markt={titel:'Weihnachtsmarkt',bild:'img/szenen/markt.jpg',fertig:false,w
      t_tsch:{lines:['D|Beim großen Tschaikowski! Und, war er freundlich zu dir?'],optionen:[
        {text:'Sehr freundlich!',weiter:'t_tsch_r'},
        {text:'Er hatte viel zu tun.',weiter:'t_tsch_r'}]},
-     t_tsch_r:{lines:['D|Große Künstler sind oft mit den Gedanken woanders. Aber ihre Musik wärmt uns alle.'],optionen:[
+     t_tsch_r:{lines:['D|Ein großer Künstler, ja! Und seine Musik wärmt uns alle.'],optionen:[
        {text:'Das stimmt, Grischa!',ende:true}]},
      ganzes:{lines:['D|Ein ganzes Blatt! Dann hat sich das Suchen gelohnt.'],optionen:[
        {text:'Das finde ich auch!',ende:true}]},

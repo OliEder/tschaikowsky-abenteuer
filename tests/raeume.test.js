@@ -662,7 +662,7 @@ test('Die Hilfe zum Zusammensetzen ist von der Sperre ausgenommen: wer beide Hä
   const t=Array.from({length:4},()=>WELT.hinweis(z,RAEUME,KOMBI,()=>0.5,PIP_WARTE).text);
   assert.deepEqual(t,[...KOMBI[0].hinweise,KOMBI[0].hinweise[2]]);
   assert.equal(KOMBI[0].hinweise[0],'P|Wo fängt man beim Lesen an?');
-  assert.match(KOMBI[0].hinweise[2],/^P\|Such das Stück mit dem geschwungenen Schlüssel/,'Stufe 3 zeigt aufs richtige Stück, ohne die Lösung zu legen');
+  assert.match(KOMBI[0].hinweise[2],/^P\|Such das Stück mit dem geschwungenen Notenschlüssel/,'Stufe 3 zeigt aufs richtige Stück, ohne die Lösung zu legen');
 });
 
 test('Wer alles erkundet hat und das Schloss nicht versteht, bekommt trotzdem alle drei Stufen',()=>{
@@ -810,7 +810,7 @@ test('Anfangsszene: die Regel hört jedes Kind, das den Stadtplan bekommt, und d
 test('Zehn-Uhr-Tor: die Bürotür ist beim Start zu, die Turmuhr schlägt beim Fund am Marktstand, danach ist sie offen',()=>{
   const t=ort('foyer','buerotuer');
   assert.match(t.sperrgrund,/^E\|Das Büro ist noch zugesperrt\. Die Verwaltung öffnet erst um zehn Uhr\.$/);
-  assert.ok(ort('markt','stand').lines.includes('E|Irgendwo schlägt die Turmuhr zehn.'));
+  assert.ok(WELT.zeilenVon(ort('markt','stand')).includes('E|Irgendwo schlägt die Turmuhr zehn.')); // seit der Durchsicht vom 19.12.2026 als letzter Eintrag in nachFund
   const setzer=[...alleOrte().filter(([,o])=>o.flagge==='zehn_uhr').map(([rid,o])=>rid+'.'+o.id),
     ...alleOrte().flatMap(([rid,o])=>antworten(o).filter(a=>(a.setzt||[]).includes('zehn_uhr')).map(()=>rid+'.'+o.id)),...KOMBI.filter(k=>k.flagge==='zehn_uhr').map(()=>'KOMBI')];
   assert.deepEqual(setzer,['markt.stand'],'nur der Fund am Marktstand setzt zehn_uhr');
@@ -873,7 +873,7 @@ test('Pip im Foyer verweist auf den Markt, solange die Bürotür zu ist; am Mark
   assert.equal(h().text,b[0]);
   assert.ok(!/Tür in der Mitte führt ins Büro\.$/.test(b[1]),'Stufe 2 verspricht kein offenes Büro');
   assert.match(ort('foyer','eingangstuer').hinweise[2],/Weihnachtsmarkt/,'die erste Reihe im Foyer führt zum Markt');
-  const s=ort('markt','stand').lines,uhr=s.indexOf('E|Irgendwo schlägt die Turmuhr zehn.');
+  const st=ort('markt','stand'),s=[...st.lines,...st.nachFund.flatMap(e=>e.lines)],uhr=s.indexOf('E|Irgendwo schlägt die Turmuhr zehn.');
   for(const[i,l]of s.entries())if(/zehn Uhr/i.test(l))assert.ok(i>uhr,'zehn Uhr vor der Turmuhr: '+l);
 });
 
@@ -887,7 +887,7 @@ test('B13: Pip ist braun, die Tür zum Zuschauerraum blau-golden; kein Text nenn
 });
 test('B12: In der Anfangsszene fragt das Kind gleich nach dem Mäusekönig (einziger Weg), erst dann gibt es den Stadtplan; die Frage kommt nicht wieder',()=>{
   const o=ort('foyer','tsch_anfang');
-  assert.deepEqual(o.knoten.weg.optionen.map(a=>[a.text,a.weiter]),[['Was hat es mit dem Mäusekönig auf sich?','koenig']]);
+  assert.deepEqual(o.knoten.weg.optionen.map(a=>[a.text,a.weiter]),[['Der Mäusekönig?','koenig']]);
   assert.deepEqual(o.knoten.koenig.optionen.map(a=>[a.gibt,a.weiter]),[['karte','karte']]);
   assert.ok(!o.knoten.karte.optionen.some(a=>a.weiter==='koenig'),'nach dem Stadtplan nicht noch einmal');
   assert.deepEqual(antworten(o).filter(a=>a.weiter==='koenig').length,1);

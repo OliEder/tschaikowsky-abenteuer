@@ -49,6 +49,6 @@ RAEUME.buchladen={titel:'Buchladen',bild:'img/szenen/buchladen.jpg',fertig:false
       {id:'g_mitternacht',bild:'img/karten/g_mitternacht.webp',text:'Um Mitternacht kämpft der Nussknacker gegen den Mäusekönig.'},
       {id:'g_prinz',bild:'img/karten/g_prinz.webp',text:'Der Nussknacker wird ein Prinz und reist mit Clara durch den verschneiten Wald.'}],
      falsch:['B|Hör noch einmal: Zuerst packen die Kinder Geschenke aus. Dann schenkt Droßelmeier Clara den Nussknacker.','B|Um Mitternacht kommt der Kampf, und danach reist der Prinz mit Clara durch den Schnee.']},
-    nach:['B|Genau so geht die Geschichte! Und hier, das Lesezeichen aus dem Buch.'],
+    nach:['B|Genau so geht die Geschichte! Und hier, das Lesezeichen aus dem Buch.','P|Ein Lesezeichen aus Notenpapier! Das ist ein Notenstück.'],
     hinweise:['P|Im Buch am Fenster steckt etwas zwischen den Seiten.','P|Wer die Geschichte kennt, kann die Bilder ordnen.','P|Frag den Buchhändler, wie die Geschichte geht. Dann leg die Bilder in dieselbe Reihenfolge.']},
    {id:'tuer_raus',art:'ausgang',x:14,y:68,cap:'Hinaus auf die Straße',darstellung:'tuer',fuehrt:'Straße',flaeche:[[5,49,22,90]],ziel:['buchladen_aussen','tuer']}]};

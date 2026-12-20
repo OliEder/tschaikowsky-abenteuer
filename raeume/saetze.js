@@ -42,7 +42,7 @@ const LEER={
   ['E|Es riecht nach Holz und Kolophonium für die Geigenbögen.']],
  kaffeehaus_aussen:[['E|Aus der Tür duftet es nach gerösteten Bohnen.'],['P|Mein Bauch knurrt schon wieder.'],['E|Ein Schlitten fährt vorbei.'],['E|Die Laterne wirft gelbes Licht in den Schnee.']],
  kaffeehaus:[['E|Tassen klirren leise.'],['P|Kaffee ist nichts für Mäuse. Aber die Kekse dazu!'],['E|Jemand blättert in einer Zeitung.'],['E|Der Kaffeeröster brummt.']],
- teestube:[['E|Die Papierlaternen schaukeln sacht.'],['P|Hier ist es so still, ich flüstere lieber.'],['E|Der Samowar summt leise.'],['E|Auf dem Paravent fliegen gemalte Vögel.']],
+ teestube:[['E|Die Papierlaternen schaukeln sacht.'],['P|Hier ist es so still, ich flüstere lieber.'],['E|Der Samowar summt leise.'],['E|Auf dem Wandschirm fliegen gemalte Vögel.']],
  hafen:[['E|Der Wind pfeift über den Kai.'],['P|Meine Schnurrhaare sind ganz steif vor Kälte.'],['E|Eisschollen treiben auf dem Wasser.'],['E|Eine Möwe schreit.']],
  instrumentenbauer_aussen:[['E|Die Glocke über der Tür klingelt im Wind.'],['P|Hier wohnt bestimmt jemand Musikalisches.'],['E|Schnee fällt auf die Fensterläden.'],['E|Drinnen klingt eine Saite.']],
  probebuehne:[['E|Die Lampen am Bühnenrand werfen warmes Licht auf die Bretter.'],['P|So viel Stroh! Da könnte ich glatt ein Nickerchen machen.'],['E|Ein Vorhang aus rotem Samt bewegt sich leise.'],['E|Auf dem Boden liegen zerknüllte Papierkugeln.']],
@@ -58,5 +58,5 @@ const LEER={
  buehnenbau:[['E|Sägespäne liegen auf dem Boden.'],['P|Vorsicht, nasse Farbe! Meine Pfoten sind schon grün.'],['E|Eine Lampe schaukelt leise an ihrer Kette.'],
   ['E|Es riecht nach Leim und frischem Holz.']],
  buchladen_aussen:[['E|Der Schnee knirscht unter deinen Schuhen.'],['P|Meine Schnurrhaare sind steif gefroren. Wie kleine Eiszapfen!'],['E|Ein Kind zieht einen Schlitten vorbei und winkt dir zu.'],
-  ['E|Aus einem Schornstein steigt Rauch in den Abendhimmel.']]
+  ['E|Aus einem Schornstein steigt Rauch in den Winterhimmel.']]
 };

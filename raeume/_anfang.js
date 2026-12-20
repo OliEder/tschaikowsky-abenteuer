@@ -31,9 +31,11 @@ const weiter=(richtung,raum)=>['P|Hier bist du fertig. Schau einmal auf den Stad
    Niemand scheitert: Wer den Takt nicht trifft, hilft später anders. a und b sind die beiden anderen Kinder, t die Texte. */
 const ersatz=(id,cap,x,y,a,b,t)=>{const p='probiert_'+id,pa='probiert_'+a,pb='probiert_'+b,takt={melodie:'chinesisch',fassung:t.fassung};
   return{id,art:'gespraech',x,y,cap,figur:id,zeige:{nicht:['ersatz_'+id]},
-   start:[{wenn:['ersatz_gefunden'],knoten:'danach'},{wenn:['kolja_aus',pa,pb],nicht:[p],knoten:'treffer'},{wenn:['kolja_aus'],nicht:[p],knoten:'frage'},{wenn:['kolja_aus',p],knoten:'nochmal'},{knoten:'hallo'}],
+   start:[{wenn:['ersatz_gefunden'],knoten:'danach'},{wenn:['kolja_aus',pa,pb],nicht:[p],knoten:'anfrage_treffer'},{wenn:['kolja_aus'],nicht:[p],knoten:'anfrage'},{wenn:['kolja_aus',p],knoten:'nochmal'},{knoten:'hallo'}],
    knoten:{
     hallo:{lines:t.hallo,optionen:[{text:'Bis bald!',ende:true}]},
+    anfrage:{lines:t.hallo,optionen:[{text:'Kolja hat sich verletzt. Kannst du für ihn tanzen?',weiter:'frage'},{text:'Bis bald!',ende:true}]}, // das Kind sagt es zuerst, danach reagiert das Kind (Durchsicht 19.12.2026)
+    anfrage_treffer:{lines:t.hallo,optionen:[{text:'Kolja hat sich verletzt. Kannst du für ihn tanzen?',weiter:'treffer'},{text:'Bis bald!',ende:true}]},
     frage:{lines:t.frage,optionen:[{text:'Probieren wir den Takt!',weiter:'fehl'},{text:'Später vielleicht.',ende:true}]},
     fehl:{takt,lines:t.fehl,optionen:[{text:'Das üben wir noch!',setzt:[p],ende:true}]},
     treffer:{lines:t.frage,optionen:[{text:'Probieren wir den Takt!',weiter:'trifft'},{text:'Später vielleicht.',ende:true}]},

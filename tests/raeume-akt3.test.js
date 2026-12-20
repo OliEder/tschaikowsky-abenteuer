@@ -69,7 +69,7 @@ test('Hören-Orte von Akt 3: jeder Tanz an seinem Ort und von einem Menschen ges
 });
 test('Neue Sprecher von Akt 3: jede Figur spricht mit ihrem eigenen Zeichen',()=>{
   const sp={'ballettsaal.iwanow_auftakt':'I','ballettsaal.iwanow':'I','kaffeehaus.wirt':'R','teestube.teedame':'L','hafen.hafenarbeiter':'F','instrumentenbauer.instrumentenbauer':'C'};
-  for(const[k,c]of Object.entries(sp)){const[rid,id]=k.split('.');for(const n of Object.values(ort(rid,id).knoten))for(const l of[...n.lines,...(n.verweis||[])])assert.ok(l.startsWith(c+'|'),k+': '+l)}
+  for(const[k,c]of Object.entries(sp)){const[rid,id]=k.split('.');for(const n of Object.values(ort(rid,id).knoten))for(const l of[...n.lines,...(n.verweis||[])])assert.ok(l.startsWith(c+'|')||(n.zeigt==='tasche'&&l.startsWith('P|')),k+': '+l)} // Ausnahme: Pip erklärt nach einem Geschenk die Tasche (Durchsicht 19.12.2026, F3)
   assert.ok(ort('hafen','matrose').lines.some(l=>l.startsWith('M|')));
 });
 test('Belegte Sachverhalte im Notizbuch: Newa im Winter zu, das Café Dominique, Iwanow für Petipa; Wissen der Verstecke ist Zusatz',()=>{
@@ -189,7 +189,7 @@ test('Ersatzkinder: Das zuletzt besuchte der drei trifft den Takt, in jeder Reih
     const z=mitUnfall();z.flaggen.kolja_aus=true;
     reihe.forEach((id,i)=>{
       assert.equal(z.flaggen.ersatz_gefunden,undefined,reihe+': vor dem dritten Kind ist noch niemand gefunden');
-      const weg=durch(z,KINDER[id],id);assert.deepEqual(weg,i<2?['frage','fehl']:['treffer','trifft'],reihe+' '+id);
+      const weg=durch(z,KINDER[id],id);assert.deepEqual(weg,i<2?['anfrage','frage','fehl']:['anfrage_treffer','treffer','trifft'],reihe+' '+id); // das Kind spricht zuerst (Durchsicht 19.12.2026, G12)
       assert.equal(z.flaggen['probiert_'+id],true,id)});
     assert.equal(z.flaggen.ersatz_gefunden,true,reihe);assert.equal(z.flaggen['ersatz_'+reihe[2]],true,reihe);
     for(const id of reihe.slice(0,2))assert.equal(z.flaggen['ersatz_'+id],undefined,reihe+' '+id);
