@@ -1,5 +1,5 @@
 {
- "version": "88a87b14373a",
+ "version": "96d2a55a9453",
  "grund": [
   "index.html",
   "welt.css",
@@ -1518,7 +1518,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 84899280,
+  "grund": 84899347,
   "musik": 0
  },
  "summen": {
@@ -1536,12 +1536,12 @@
   "raeume/theater_aussen.js": "ae5066711b",
   "raeume/plakatwand.js": "ef8eff30c1",
   "raeume/buchladen_aussen.js": "17b959dcea",
-  "raeume/ballettsaal.js": "90838943f9",
+  "raeume/ballettsaal.js": "577b63289d",
   "raeume/zuschauerraum.js": "121119afe7",
   "raeume/loge.js": "b92be79805",
-  "raeume/orchestergraben.js": "99525a2956",
+  "raeume/orchestergraben.js": "54454b6352",
   "raeume/suesswaren_aussen.js": "d88bcdafff",
-  "raeume/suesswaren.js": "35a3c4ef00",
+  "raeume/suesswaren.js": "3bc60f9334",
   "raeume/buehnenbau_aussen.js": "473a8e4874",
   "raeume/buehnenbau.js": "e860893644",
   "raeume/kaffeehaus_aussen.js": "b34f601c47",

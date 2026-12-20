@@ -31,7 +31,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
        {text:'Schnell und leise',weiter:'richtig'},
        {text:'Langsam und laut',weiter:'anders'},
        {text:'Langsam und leise',weiter:'anders'}]},
-     anders:{lines:['G|Hör noch einmal hin: Die Geigen sind gelaufen, nicht geschritten, also schnell. Und laut wurde es nie.','G|Schnell und eher leise. Dazu klang sie hoch und hell.'],optionen:[
+     anders:{lines:['G|Hör noch einmal hin: Die Geigen spielen ganz viele Töne kurz hintereinander, das ist schnell. Und laut wurde es nie.','G|Schnell und eher leise. Dazu klang sie hoch und hell.'],optionen:[
        {text:'Und warum hell?',weiter:'hell'}]},
      richtig:{lines:['G|Genau! Schnell und eher leise. Dazu klang sie hoch und hell.'],optionen:[
        {text:'Und warum hell?',weiter:'hell'}]},
@@ -41,7 +41,7 @@ RAEUME.orchestergraben={musik:'orchester',titel:'Orchestergraben',bild:'img/szen
    {id:'dirigent',art:'gespraech',x:100,y:92,cap:'Dirigent',figur:'dirigent',zeige:{wenn:['auftrag2']},
     start:[{wenn:['akt3_ende'],nicht:['auftrag4'],knoten:'stimmen'},{knoten:'hallo'}],
     knoten:{
-     hallo:{lines:['G|Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.'],verweis:['G|Ja, was gibt es?'],optionen:[
+     hallo:{lines:['G|Na, wie läuft die Suche? Ich brauche bald neue Noten für die Probe.'],verweis:['G|Ja, was gibt es?'],optionen:[
        {text:'Wie beschreibt man Musik?',weiter:'woerter'},
        {text:'Wer ist Iwanow?',weiter:'iwanow'},
        {text:'Wie sitzt ein Orchester?',braucht:['auftrag4'],weiter:'sitzen'},

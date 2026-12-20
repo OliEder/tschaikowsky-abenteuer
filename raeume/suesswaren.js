@@ -9,7 +9,7 @@ RAEUME.suesswaren={titel:'Süßwarenladen',bild:'img/szenen/suesswaren.jpg',fert
    {id:'haendlerin',art:'gespraech',x:62,y:92,cap:'Händlerin',figur:'haendlerin',
     start:[{wenn:['staebe_geordnet'],nicht:['instrument:glockenspiel'],knoten:'glocken'},{knoten:'hallo'}],
     knoten:{
-     hallo:{lines:['H|Willkommen! Heute ist viel los, das ganze Theater will Süßes für die Weihnachtsfeier.','H|Du tanzt doch mit meiner Warja in der Kindergruppe?'],verweis:['H|Ja, bitte? Womit kann ich dienen?'],optionen:[
+     hallo:{lines:['H|Willkommen! Heute ist viel los, das ganze Theater will Süßes für die Weihnachtsfeier.','H|Tanzt du nicht mit meiner Warja in der Kindergruppe?'],verweis:['H|Ja, bitte? Womit kann ich dienen?'],optionen:[
        {text:'Was verkaufen Sie?',weiter:'laden'},
        {text:'Brauchen Sie Hilfe?',braucht:['auftrag2'],nicht:['abgelegt:buehnenbau_aussen.tor'],weiter:'hilfe'},
        {text:'Was hat Süßes mit dem Ballett zu tun?',braucht:['blatt3_benannt'],weiter:'taenze'},

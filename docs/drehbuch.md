@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit fde6a3c vom 2026-12-21
+Stand der Daten: Commit 671f229 vom 2026-12-21
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -2237,7 +2237,7 @@ _Zu sehen, wenn das Kind den Namen „Ouvertüre“ kennt und der Dirigent das K
         - → Der Dirigent hat das Kind gebeten, Tschaikowski noch zwei Blätter zu bringen (Auslöser für Blatt 3 und 4).
         - → Ende des Gesprächs
 - <a id="kn-orchestergraben-dirigent_auftakt-anders"></a>**Abschnitt „Fast richtig“** `anders`
-  - `ORG-dirigent_auftakt-13` **Dirigent:** Hör noch einmal hin: Die Geigen sind gelaufen, nicht geschritten, also schnell. Und laut wurde es nie. _(Aufnahme)_
+  - `ORG-dirigent_auftakt-13` **Dirigent:** Hör noch einmal hin: Die Geigen spielen ganz viele Töne kurz hintereinander, das ist schnell. Und laut wurde es nie.
   - `ORG-dirigent_auftakt-14` **Dirigent:** Schnell und eher leise. Dazu klang sie hoch und hell. _(Aufnahme)_
   - Das Kind: **„Und warum hell?“**
     - → weiter bei „Warum hell?“ ([steht oben](#kn-orchestergraben-dirigent_auftakt-hell))
@@ -2251,7 +2251,7 @@ _Zu sehen, wenn der Dirigent das Kind um die nächsten Blätter gebeten hat._
 
 - **Das Gespräch beginnt** – Wenn Akt 3 abgeschlossen ist und der Dirigent das Kind noch nicht um das siebte Blatt gebeten hat: „Stimmen“. Sonst: „Begrüßung“.
 - <a id="kn-orchestergraben-dirigent-hallo"></a>**Abschnitt „Begrüßung“** `hallo`
-  - `ORG-dirigent-01` **Dirigent:** Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe. _(Aufnahme)_
+  - `ORG-dirigent-01` **Dirigent:** Na, wie läuft die Suche? Ich brauche bald neue Noten für die Probe.
   - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
     - `ORG-dirigent-02` **Dirigent:** Ja, was gibt es? _(Wiederholung, Aufnahme)_
   - Das Kind: **„Wie beschreibt man Musik?“**
@@ -2592,10 +2592,10 @@ _Zu sehen, wenn Akt 2 abgeschlossen ist und Ballettmeister Iwanow das Kind noch 
 - **Das Gespräch beginnt** – Immer: „Probe“.
 - <a id="kn-ballettsaal-iwanow_auftakt-probe"></a>**Abschnitt „Probe“** `probe`
   - `BAL-iwanow_auftakt-01` **Iwanow:** Eins, zwei, eins, zwei, und hopp! Ah, da bist du ja. Ich bin Lew Iwanow, der Ballettmeister. _(Aufnahme)_
-  - `BAL-iwanow_auftakt-02` **Iwanow:** Ballettmeister Petipa ist krank, darum probe ich heute die Tänze aus dem Reich der Süßigkeiten. _(Aufnahme)_
+  - `BAL-iwanow_auftakt-02` **Iwanow:** Ballettmeister Petipa ist krank, deshalb übernehme ich heute die Proben für die Tänze aus dem Reich der Süßigkeiten.
   - → Notizbuch: „Die Tänze im Nussknacker hat …“ wird eingetragen (Zusatzwissen).
   - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
-    - `BAL-iwanow_auftakt-03` **Iwanow:** Ballettmeister Petipa ist krank, darum probe ich die Tänze aus dem Reich der Süßigkeiten. _(Wiederholung, Aufnahme)_
+    - `BAL-iwanow_auftakt-03` **Iwanow:** Ballettmeister Petipa ist krank, deshalb übernehme ich die Proben für die Tänze aus dem Reich der Süßigkeiten. _(Wiederholung)_
   - Das Kind: **„Welche Tänze sind das?“**
     - <a id="kn-ballettsaal-iwanow_auftakt-taenze"></a>**Abschnitt „Taenze“** `taenze`
       - `BAL-iwanow_auftakt-04` **Iwanow:** Jeder Tanz steht für eine Köstlichkeit aus einem fernen Land: Schokolade, Kaffee, Tee und noch mehr. _(Aufnahme)_
@@ -2651,7 +2651,7 @@ _Zu sehen, wenn Ballettmeister Iwanow das Kind um Hilfe gebeten hat._
   - Das Kind: **„Was bedeutet das für den Tanz?“**
     - <a id="kn-ballettsaal-iwanow-tanz"></a>**Abschnitt „Tanz“** `tanz`
       - `BAL-iwanow-11` **Iwanow:** Kolja tanzt im Chinesischen Tanz, und in zwei Tagen ist Hauptprobe! _(Aufnahme)_
-      - `BAL-iwanow-12` **Iwanow:** Wer soll nur für ihn springen? _(Aufnahme)_
+      - `BAL-iwanow-12` **Iwanow:** Wer soll nur für ihn einspringen?
       - Das Kind: **„Kann ich helfen?“**
         - <a id="kn-ballettsaal-iwanow-hilfe"></a>**Abschnitt „Hilfe“** `hilfe`
           - `BAL-iwanow-13` **Iwanow:** Such in der Stadt ein Kind, das den Takt des Chinesischen Tanzes trifft. Der Sohn des Kaffeehauswirts, die Tochter der Teedame und der Schiffsjunge kommen in Frage. _(Aufnahme)_
@@ -3026,7 +3026,7 @@ _Figur, unten in der Mitte im Bild · Kennung `suesswaren.haendlerin`_
 - **Das Gespräch beginnt** – Wenn die Klangstäbe des Glockenspiels geordnet sind und das Instrument „Glockenspiel“ noch nicht gesammelt ist: „Das Glockenspiel als Dank“. Sonst: „Begrüßung“.
 - <a id="kn-suesswaren-haendlerin-hallo"></a>**Abschnitt „Begrüßung“** `hallo`
   - `SWL-haendlerin-01` **Händlerin:** Willkommen! Heute ist viel los, das ganze Theater will Süßes für die Weihnachtsfeier. _(Aufnahme)_
-  - `SWL-haendlerin-02` **Händlerin:** Du tanzt doch mit meiner Warja in der Kindergruppe? _(Aufnahme)_
+  - `SWL-haendlerin-02` **Händlerin:** Tanzt du nicht mit meiner Warja in der Kindergruppe?
   - _Kommt das Kind später wieder in diesen Abschnitt, statt der Zeilen oben:_
     - `SWL-haendlerin-03` **Händlerin:** Ja, bitte? Womit kann ich dienen? _(Wiederholung, Aufnahme)_
   - Das Kind: **„Was verkaufen Sie?“**
@@ -6789,7 +6789,7 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Verschiedene Zeilen | 1324 |
 | Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1536 |
 | Gegenprobe mit welt.js (Stellen) | 1536 |
-| Zeilen mit eigener Aufnahme | 924 |
+| Zeilen mit eigener Aufnahme | 918 |
 | Einträge „Gelernt“ | 62 |
 | Melodien | 10 |
 | Instrumente | 10 |
@@ -6798,6 +6798,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit fde6a3c vom 2026-12-21
+Stand der Daten: Commit 671f229 vom 2026-12-21
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

@@ -20,8 +20,8 @@ RAEUME.ballettsaal={musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballett
    {id:'iwanow_auftakt',akt:3,art:'gespraech',x:120,y:78,cap:'Iwanow',figur:'iwanow',zeige:{wenn:['akt2_ende'],nicht:['auftrag3']},gefuehrt:true,
     start:[{knoten:'probe'}],
     knoten:{
-     probe:{lines:['I|Eins, zwei, eins, zwei, und hopp! Ah, da bist du ja. Ich bin Lew Iwanow, der Ballettmeister.','I|Ballettmeister Petipa ist krank, darum probe ich heute die Tänze aus dem Reich der Süßigkeiten.'],wissen:'petipa',
-       verweis:['I|Ballettmeister Petipa ist krank, darum probe ich die Tänze aus dem Reich der Süßigkeiten.'],optionen:[
+     probe:{lines:['I|Eins, zwei, eins, zwei, und hopp! Ah, da bist du ja. Ich bin Lew Iwanow, der Ballettmeister.','I|Ballettmeister Petipa ist krank, deshalb übernehme ich heute die Proben für die Tänze aus dem Reich der Süßigkeiten.'],wissen:'petipa',
+       verweis:['I|Ballettmeister Petipa ist krank, deshalb übernehme ich die Proben für die Tänze aus dem Reich der Süßigkeiten.'],optionen:[
        {text:'Welche Tänze sind das?',weiter:'taenze'}]},
      taenze:{lines:['I|Jeder Tanz steht für eine Köstlichkeit aus einem fernen Land: Schokolade, Kaffee, Tee und noch mehr.','I|Wie diese Länder klingen, hat sich Tschaikowski ausgedacht, wie in einem Märchen.'],wissen:'taenze_laender',
        verweis:['I|Jeder Tanz gehört zu einer Köstlichkeit aus einem fernen Land.'],optionen:[
@@ -40,7 +40,7 @@ RAEUME.ballettsaal={musik:'klavier',titel:'Ballettsaal',bild:'img/szenen/ballett
      /* K31c, die Katastrophe: Kolja kommt bei einem Sprung unglücklich auf (niemand ist schuld), er tanzt im Chinesischen Tanz, in zwei Tagen ist Hauptprobe */
      unfall:{lines:['I|Halt, halt, halt! Das ist ein Unglück: Kolja ist bei einem Sprung unglücklich aufgekommen.','I|Sein Bein steckt in einer Schiene. Schuld ist niemand, so etwas passiert.'],optionen:[
        {text:'Was bedeutet das für den Tanz?',weiter:'tanz'}]},
-     tanz:{lines:['I|Kolja tanzt im Chinesischen Tanz, und in zwei Tagen ist Hauptprobe!','I|Wer soll nur für ihn springen?'],optionen:[
+     tanz:{lines:['I|Kolja tanzt im Chinesischen Tanz, und in zwei Tagen ist Hauptprobe!','I|Wer soll nur für ihn einspringen?'],optionen:[
        {text:'Kann ich helfen?',weiter:'hilfe'}]},
      hilfe:{lines:['I|Such in der Stadt ein Kind, das den Takt des Chinesischen Tanzes trifft. Der Sohn des Kaffeehauswirts, die Tochter der Teedame und der Schiffsjunge kommen in Frage.','I|Probier mit jedem den Takt. Wer auf jeden Schlag trifft, der tanzt für Kolja!'],optionen:[
        {text:'Ich suche Ersatz!',setzt:['kolja_aus'],ende:true}]},

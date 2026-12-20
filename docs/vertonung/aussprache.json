@@ -200,24 +200,30 @@
    "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
   },
   "Lew Iwanow": {
-   "ipa": "ˈlɛf ɪˈvaːnɔf",
-   "pruefen": true,
-   "einsetzen": [],
-   "sprechhilfe": "Liste A: LEW i-wa-NOW; russisch ist die Betonung i-WA-now, Auftraggeber entscheidet",
+   "ipa": "lɛf ivaˈnɔf",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "i-wa-NOW, russisch betont (Auftraggeber 21.12.2026: „LeW IwaNOW“)",
    "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
   },
   "Iwanows": {
-   "ipa": "ɪˈvaːnɔfs",
-   "pruefen": true,
-   "einsetzen": [],
-   "sprechhilfe": "siehe Iwanow",
+   "ipa": "ivaˈnɔfs",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "i-wa-NOW, russisch betont (Auftraggeber 21.12.2026: „LeW IwaNOW“)",
    "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
   },
   "Iwanow": {
-   "ipa": "ɪˈvaːnɔf",
-   "pruefen": true,
-   "einsetzen": [],
-   "sprechhilfe": "Liste A: i-wa-NOW; russisch i-WA-now, Auftraggeber entscheidet",
+   "ipa": "ivaˈnɔf",
+   "pruefen": false,
+   "einsetzen": [
+    "elevenlabs"
+   ],
+   "sprechhilfe": "i-wa-NOW, russisch betont (Auftraggeber 21.12.2026: „LeW IwaNOW“)",
    "quelle": "Liste A der Sprachdurchsicht 19.12.2026"
   },
   "Warjas": {
