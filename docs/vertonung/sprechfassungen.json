@@ -1,6 +1,10 @@
 {
  "_hinweis": "Von Hand gesetzte Sprechfassungen einzelner Sätze: Schlüssel = Hash des angezeigten Textes (tools/vertonung liste zeigt ihn). Wert = Text für alle Dienste oder {elevenlabs, artlist, anzahl, notiz}. Die Grundregel (dieselben Wörter wie der angezeigte Text, abgesehen von Anweisungen in eckigen Klammern, Lautschrift, Groß-/Kleinschreibung, Satzzeichen und weggelassener Lautmalerei) prüft ein Test.",
  "saetze": {
+  "90561343": {
+   "elevenlabs": "[lacht leise] Das war eher ein Schneesturm! Etwas langsamer.",
+   "notiz": "Korrektur mit Humor, nicht beschämend"
+  },
   "9a5f4818": {
    "elevenlabs": "Warum also nicht meine Noten? [nachdenklich] Nun ja, vielleicht ist er auch UNSCHULDIG.",
    "notiz": "Abnahme 20.12.: Betonung auf „unschuldig“, nicht auf „auch“"
@@ -32,6 +36,338 @@
   "0e47fbb8": {
    "artlist": "Auf dem Plan finde ich jeden Weg … nur den zum Käse nicht.",
    "notiz": "Abnahme 20.12. (zweite Runde): zweiter Teil traurig; Artlist kennt keine Anweisung, deshalb die Pause"
+  },
+  "6015ed7f": {
+   "elevenlabs": "Halt! Das war der /tʁeˈpak/, ein russischer Tanz. [ermutigend] Noch einmal und leichter!",
+   "notiz": "Unterbrechung, dann freundliche Aufforderung; Komma vor „und“ fehlt"
+  },
+  "fbe9910f": {
+   "elevenlabs": "Wie diese Länder klingen, hat sich /tʃaɪ̯ˈkɔfski/ ausgedacht – [verträumt] wie in einem Märchen.",
+   "notiz": "schwärmerisch bei „wie in einem Märchen“"
+  },
+  "53a78048": {
+   "elevenlabs": "[besorgt] Für zwei Tänze fehlen mir die Noten, und keiner weiß mehr genau, wie sie klingen.",
+   "notiz": "Sorge, zwei Notenstücke fehlen"
+  },
+  "4097b0dd": {
+   "elevenlabs": "Hör dich in der Stadt um, wo Kaffee und Tee herkommen. [hoffnungsvoll] Vielleicht spielt dort jemand diese Musik.",
+   "notiz": "Auftrag mit Hoffnung am Ende"
+  },
+  "ea722b05": {
+   "elevenlabs": "[neugierig] Na, was hast du in der Stadt gehört? Kaffee, Tee, Schokolade?",
+   "notiz": "Nachfrage, neugierig"
+  },
+  "054640ca": {
+   "elevenlabs": "[erfreut] Du hast ein Kind gefunden, das den Takt trifft! Wunderbar. /ˈkɔlja/ zeigt ihm von der Bank aus die Schritte.",
+   "notiz": "Lob, ein Kind trifft den Takt"
+  },
+  "ce5644ae": {
+   "elevenlabs": "[erschrocken] Halt, halt, halt! Das ist ein Unglück: /ˈkɔlja/ ist bei einem Sprung unglücklich aufgekommen.",
+   "notiz": "Schreck, Kolja ist verletzt"
+  },
+  "074346b7": {
+   "elevenlabs": "Sein Bein steckt in einer Schiene. [beruhigend] Schuld ist niemand so etwas passiert.",
+   "notiz": "beruhigend nach dem Unglück; Komma weg"
+  },
+  "6f6eb607": {
+   "elevenlabs": "[besorgt] /ˈkɔlja/ tanzt im Chinesischen Tanz, und in zwei Tagen ist Hauptprobe!",
+   "notiz": "Sorge, Hauptprobe in zwei Tagen"
+  },
+  "02beae12": {
+   "elevenlabs": "[ratlos] Wer soll nur für ihn springen?",
+   "notiz": "ratlose Frage"
+  },
+  "1f465397": {
+   "elevenlabs": "Probier mit jedem den Takt. Wer auf JEDEN Schlag trifft, der tanzt für /ˈkɔlja/!",
+   "notiz": "Betonung: jeder einzelne Schlag muss sitzen"
+  },
+  "235669fd": {
+   "elevenlabs": "Hm, denk an die Orte: Der Tee kam aus CHINA.",
+   "notiz": "Hinweis nach falscher Antwort, Lösungswort betont"
+  },
+  "69d93bbe": {
+   "elevenlabs": "[begeistert] Alles am richtigen Platz! Und schau: Hinter der Tafel steckt ein Notenstück.",
+   "notiz": "Lob, Entdeckung hinter der Tafel"
+  },
+  "9a310d67": {
+   "elevenlabs": "[erfreut] Zwei Schläge, genau! Und sieh nur: Auf dem Klavier lag ein Notenstück, das der Pianist vergessen hat.",
+   "notiz": "Lob, Entdeckung auf dem Klavier"
+  },
+  "4779f57f": {
+   "elevenlabs": "[fröhlich] /ˈkɔlja/ zeigt mir die Schritte von der Bank aus. Ich zähle laut mit, dann verliere ich den Takt nicht.",
+   "notiz": "hell und freundlich, sie ist die Ersatztänzerin"
+  },
+  "668a71af": {
+   "elevenlabs": "[aufgeregt] Ich bin ein bisschen aufgeregt, aber es macht Spaß. Meine Mutter schickt Tee für alle.",
+   "notiz": "ein bisschen aufgeregt, aber froh"
+  },
+  "b39b6000": {
+   "elevenlabs": "[überrascht] Huch, ich sitze ja mitten auf dem Klavier! Tänzer reiben ihre Schuhsohlen mit /koloˈfoːniʊm/ ein, dann rutschen sie nicht.",
+   "notiz": "„Huch“ als überraschter Ausruf, dann sachlich erklärt"
+  },
+  "7a2a9161": {
+   "elevenlabs": "[begeistert] Von meinem Rang aus sehe ich die ganze Bühne! Die Plätze liegen in Rängen übereinander, damit alle gut sehen.",
+   "notiz": "Freude über die Aussicht"
+  },
+  "b105b3b4": {
+   "elevenlabs": "[lacht leise] Erwischt, gleich neben den Pauken! Nimm meine kleine Trommel und trommle schön.",
+   "notiz": "ertappt und vergnügt"
+  },
+  "d8fe1670": {
+   "elevenlabs": "[begeistert] Hier oben auf dem Schild duftet es herrlich! Marzipan macht man aus Mandeln und Zucker.",
+   "notiz": "Freude, es duftet"
+  },
+  "3716b3ae": {
+   "elevenlabs": "[stolz] Gefunden, zwischen all den Bonbongläsern! Mein Tipp: Sag in Gedanken, wie die Musik klingt, schnell oder langsam, laut oder leise.",
+   "notiz": "stolz, etwas gefunden zu haben"
+  },
+  "427d1c48": {
+   "elevenlabs": "[zitternd] Brr, auf der Laterne ist es kalt! Im Theater hängen viele Kulissen an Seilen über der Bühne.",
+   "notiz": "„Brr“ als Frösteln, dann sachlich erklärt"
+  },
+  "4cc66de7": {
+   "elevenlabs": "[fröhlich] Ich klettere so gern auf Leitern! Beim Tanz der Schneeflocken rieselt oft Papierschnee auf die Bühne.",
+   "notiz": "fröhlich, kletterfreudig"
+  },
+  "3a2b9c69": {
+   "elevenlabs": "[großspurig] Der Platz ist wirklich der BESTE! Danke für die Einladung.",
+   "notiz": "großspurig, aber nicht bedrohlich; Betonung auf „beste“"
+  },
+  "a95681d9": {
+   "elevenlabs": "[herzlich] Willkommen! Heute ist viel los, das ganze Theater will Süßes für die Weihnachtsfeier.",
+   "notiz": "herzliche Begrüßung, geschäftig"
+  },
+  "c4b00cb7": {
+   "elevenlabs": "[neugierig] Du tanzt doch mit meiner /ˈvaʁja/ in der Kindergruppe?",
+   "notiz": "freundliche Nachfrage"
+  },
+  "6693cedb": {
+   "elevenlabs": "Und beim Tanz der Rohrflöten tanzt das Marzipan. [geheimnisvoll] In meiner Marzipanschachtel habe ich etwas gesehen …",
+   "notiz": "verschwörerischer Hinweis mit Auslassungspunkten"
+  },
+  "66cc97da": {
+   "elevenlabs": "[erfreut] Danke, dass du meine Klangstäbe sortiert hast! [verträumt] Das Glockenspiel habe ich als Mädchen auf dem Jahrmarkt gewonnen.",
+   "notiz": "Dank, dann Erinnerung an die Jugend"
+  },
+  "d81c7339": {
+   "elevenlabs": "[verträumt] Es klingt hell und glitzernd, wie Zucker im Lampenlicht. [herzlich] Nimm es, es soll wieder spielen!",
+   "notiz": "verträumte Beschreibung, dann herzliches Geschenk"
+  },
+  "589edd15": {
+   "elevenlabs": "[traurig] Ach, mein kleines Glockenspiel ist in Stücke gefallen. Ich weiß gar nicht mehr, welcher Stab wohin gehört.",
+   "notiz": "Kummer, das Glockenspiel ist zerbrochen"
+  },
+  "8fb334c4": {
+   "elevenlabs": "[besorgt] Mein Glockenspiel ist auseinandergefallen! Kannst du die Stäbe von tief nach hoch legen? Tipp sie an, dann klingen sie.",
+   "notiz": "Sorge und Bitte um Hilfe"
+  },
+  "d22acfe1": {
+   "elevenlabs": "[begeistert] Von tief nach hoch, wunderbar! Und schau: Dieses Notenpapier hatte ich zu einer Bonbontüte gefaltet. Gehört es dir?",
+   "notiz": "Lob nach gelöstem Rätsel, Entdeckung"
+  },
+  "e7758ee8": {
+   "elevenlabs": "Schokolade, Kaffee und Tee haben schon ihre eigenen Tänze. Welche Süßigkeit bleibt ÜBRIG?",
+   "notiz": "Rätselfrage: Betonung auf „übrig“ (Gegensatz zu den schon vergebenen)"
+  },
+  "b04790e3": {
+   "elevenlabs": "[begeistert] Marzipan, genau! Und schau: In der Marzipanschachtel liegt tatsächlich ein Notenstück.",
+   "notiz": "Lob nach gelöstem Rätsel, Entdeckung"
+  },
+  "7bca6596": {
+   "elevenlabs": "[freundlich] Herein, herein! Danke für die Requisiten. Pass auf die Farbe auf, die ist noch nass.",
+   "notiz": "gutmütige Begrüßung mit leichter Warnung"
+  },
+  "7debc3c7": {
+   "elevenlabs": "[stolz] Hier baue ich alles, was auf der Bühne steht: Wälder, Schlösser, Wolken.",
+   "notiz": "stolz auf seine Werkstatt"
+  },
+  "5ee7c0b5": {
+   "elevenlabs": "Heute Abend wird mit dem Bühnenbild geprobt. [gehetzt] Bis dahin muss alles fertig sein!",
+   "notiz": "Zeitdruck vor der Probe"
+  },
+  "b24001ff": {
+   "elevenlabs": "[gutmütig] Ich brumme zu meinem alten /ˈkɔntʁabas/. Hör mal zu!",
+   "notiz": "gutmütiger Scherz über sein Brummen"
+  },
+  "d529998f": {
+   "elevenlabs": "[neugierig] Na, wie klingt meine Musik? Wer sie beschreiben kann, bekommt etwas von mir.",
+   "notiz": "neugierige Frage, Rätselstart"
+  },
+  "2b6a08c4": {
+   "elevenlabs": "Hoch? Hör noch einmal genau hin. [lacht leise] Das brummt doch wie ein Bär im Winterschlaf!",
+   "notiz": "Hinweis nach falscher Antwort, mit Humor statt Tadel"
+  },
+  "7bcfbcc9": {
+   "elevenlabs": "[erfreut] Genau, tief und langsam! Hier, das klebte an einem Farbtopf. Sieht aus wie Noten.",
+   "notiz": "Lob nach gelöstem Rätsel"
+  },
+  "cbf6a213": {
+   "elevenlabs": "[erleichtert] Du hast mich gerettet! Nimm zum Dank meinen alten /ˈkɔntʁabas/. Den habe ich früher selbst gespielt.",
+   "notiz": "Dank und Erleichterung"
+  },
+  "922bc874": {
+   "elevenlabs": "Seit zwanzig Jahren stolpere ich jeden Morgen über ihn. [seufzt] Ich werde ihn vermissen. Ein bisschen. [brummig] Nein, gar nicht!",
+   "notiz": "Abschiedsschmerz, den er überspielt"
+  },
+  "233fae1f": {
+   "elevenlabs": "[erschrocken] Oh nein, oh nein! Ein Seil ist gerissen, und alle neuen Kulissen sind umgefallen.",
+   "notiz": "Schreck, Kulissen umgefallen"
+  },
+  "e74fcfa9": {
+   "elevenlabs": "[verzweifelt] Jetzt weiß ich nicht mehr, was wohin gehört. Und heute Abend ist Probe mit Bühnenbild!",
+   "notiz": "Verzweiflung vor der Probe"
+  },
+  "68e1141a": {
+   "elevenlabs": "[erleichtert] Danke! Nach dem Schneewald kommen /ˈklaːʁa/ und der Prinz ins Reich der Süßigkeiten.",
+   "notiz": "Dank, Erleichterung über die Hilfe"
+  },
+  "4f08fbf8": {
+   "elevenlabs": "[liebevoll] Ach, mein Modelltheater! Erst muss ich dir erzählen, wie die Geschichte weitergeht.",
+   "notiz": "liebevoll über sein Modelltheater"
+  },
+  "0708c173": {
+   "elevenlabs": "[erfreut] Genau so! Wald, Schloss, Fest und Blumen. Jetzt fehlt nur noch die richtige Stimmung.",
+   "notiz": "Lob nach gelöstem Rätsel"
+  },
+  "3fac72e2": {
+   "elevenlabs": "[stolz] Mein Modelltheater: ein Theater im Kleinen, mit Vorhang und winzigen Kulissen.",
+   "notiz": "stolz auf das Modelltheater"
+  },
+  "3d7de1c4": {
+   "elevenlabs": "[erleichtert] Jetzt passt alles zusammen! Die Bühne ist gerettet.",
+   "notiz": "Erleichterung, Bühne gerettet"
+  },
+  "28011c7f": {
+   "elevenlabs": "[überrascht] Und schau: Hinter der letzten Kulisse klebt ein Stück Notenpapier.",
+   "notiz": "Entdeckung hinter der Kulisse"
+  },
+  "8033e1cd": {
+   "elevenlabs": "[begeistert] Genau, ein richtiger Stimmungswechsel!",
+   "notiz": "Lob nach richtiger Antwort"
+  },
+  "2f8fb5c2": {
+   "elevenlabs": "Übrigens: Das hier lag in meinem falschen Notenstapel. [neugierig] Gehört es zu /tʃaɪ̯ˈkɔfskis/ Blättern?",
+   "notiz": "beiläufige, neugierige Frage"
+  },
+  "041136e6": {
+   "elevenlabs": "[begeistert] Drei Flöten spielen jetzt für uns, hell und hüpfend wie kleine Vögel. Flöten sind Holzbläser, genau wie das tiefe Fagott.",
+   "notiz": "Vorfreude auf die Flöten"
+  },
+  "7c4e17ca": {
+   "elevenlabs": "Schön! Geh hinauf in den Zuschauerraum: [aufgeregt] Gleich geht der Vorhang auf, und wir proben den Tanz der Rohrflöten mit Bühnenbild.",
+   "notiz": "Lob, dann Vorfreude auf die Probe"
+  },
+  "77f241d9": {
+   "elevenlabs": "Halt, halt, kurze Pause! [freundlich] Die /uvɛʁˈtyːʁə/ klappt schon gut, nur noch etwas leichter.",
+   "notiz": "Unterbrechung, dann freundlicher Hinweis"
+  },
+  "15a82924": {
+   "elevenlabs": "[überrascht] Ach, du bist das Kind aus der Kindergruppe, das /tʃaɪ̯ˈkɔfskis/ Notenblätter sucht?",
+   "notiz": "freudige Überraschung beim Wiedersehen"
+  },
+  "f7213b9a": {
+   "elevenlabs": "[erfreut] Wunderbar! Ohne die übrigen Blätter kann ich die nächsten Stücke nämlich nicht proben.",
+   "notiz": "Freude über die Hilfe"
+  },
+  "399f6928": {
+   "elevenlabs": "[neugierig] Dann sag du mir: Wie war die /uvɛʁˈtyːʁə/ eben?",
+   "notiz": "neugierige Frage an das Kind"
+  },
+  "ea0e05f8": {
+   "elevenlabs": "[erfreut] Genau! Schnell und eher leise. Dazu klang sie hoch und hell.",
+   "notiz": "Lob nach richtiger Antwort"
+  },
+  "fcd42086": {
+   "elevenlabs": "Darum klingt sie so leicht. [ermutigend] Und jetzt: Viel Glück bei der Suche!",
+   "notiz": "Ermutigung zum Schluss"
+  },
+  "2092c2e0": {
+   "elevenlabs": "Hell klingt sie weil die /ˈtʃɛli/ und die /ˈkɔntʁaˌbɛsə/ Pause haben. [ermutigend] Viel Glück bei der Suche!",
+   "notiz": "Ermutigung zum Schluss; Komma vor „weil“ fehlt, damit die Stimme oben bleibt"
+  },
+  "fa0e267a": {
+   "elevenlabs": "Hör noch einmal hin: Die Geigen sind GELAUFEN, nicht geschritten, also schnell. Und laut wurde es nie.",
+   "notiz": "Hinweis nach falscher Antwort, Betonung auf dem Gegensatz „gelaufen“ gegen „geschritten“"
+  },
+  "fceabc9e": {
+   "elevenlabs": "[erfreut] Da bist du ja! Hör einmal: Gleich stimmen alle Musiker ihre Instrumente. Die /oˈboːə/ spielt den Ton A vor.",
+   "notiz": "freundliche Begrüßung"
+  },
+  "0291b1bd": {
+   "elevenlabs": "Morgen ist Generalprobe. [besorgt] Für zwei Tänze fehlen mir aber noch die Noten: für einen schnellen, stampfenden und für einen ganz zarten.",
+   "notiz": "Sorge vor der Generalprobe"
+  },
+  "e395dcaf": {
+   "elevenlabs": "/tʃaɪ̯ˈkɔfski/ hat sechs Blätter auf seinem Pult. [ermutigend] Hilf ihm, die letzten beiden zu finden!",
+   "notiz": "Bitte um Hilfe, ermutigend"
+  },
+  "fb511a1e": {
+   "elevenlabs": "[neugierig] Na, wie geht die Suche? Ich brauche bald neue Noten für die Probe.",
+   "notiz": "freundliche Nachfrage"
+  },
+  "4564d9c6": {
+   "elevenlabs": "[begeistert] Du darfst ans Pult! Stell dir Schnee vor, der leise und schnell durch die Luft wirbelt. Dirigiere so!",
+   "notiz": "Einladung ans Pult"
+  },
+  "3d64d1b3": {
+   "elevenlabs": "[erfreut] Genau so! Leise und schnell, wie Schneeflocken.",
+   "notiz": "Lob beim Dirigieren"
+  },
+  "f9b040ce": {
+   "elevenlabs": "[dramatisch] Und jetzt ein Riese, der durch den Schnee stapft: langsam und ganz laut!",
+   "notiz": "Spiel mit dem Riesen, der stapft"
+  },
+  "3148c48f": {
+   "elevenlabs": "[begeistert] Bravo! Langsam und laut, da wackeln die Fenster.",
+   "notiz": "Lob beim Dirigieren"
+  },
+  "7d482540": {
+   "elevenlabs": "[lacht leise] Das schleicht ja! Etwas schneller.",
+   "notiz": "Korrektur mit Humor, nicht beschämend"
+  },
+  "4d2190e5": {
+   "elevenlabs": "[flüstert] Ich höre fast nichts. [normal] Etwas lauter!",
+   "notiz": "Scherz: er hört kaum etwas, dann normal"
+  },
+  "607b7eb2": {
+   "elevenlabs": "[erschrocken] Das ist ja ein Donnerwetter! Etwas leiser.",
+   "notiz": "Korrektur: es war zu laut, mit Humor"
+  },
+  "dfa41735": {
+   "elevenlabs": "[begeistert] Du dirigierst, als hättest du nie etwas anderes gemacht! Hier, das lag in meiner Mappe. Es gehört bestimmt zu /tʃaɪ̯ˈkɔfskis/ Blättern.",
+   "notiz": "Lob nach gelöstem Dirigieren"
+  },
+  "6f3305cc": {
+   "elevenlabs": "[begeistert] Am Schluss wird der Tanz immer schneller, und am Ende fliegt alles davon!",
+   "notiz": "Begeisterung über den Schluss des Tanzes"
+  },
+  "e178ea35": {
+   "elevenlabs": "[seufzt] Vor der Probe ist ein Stapel Instrumentenkoffer umgefallen, und die Schilder sind abgegangen. Sortiere die Instrumente in ihre Familien!",
+   "notiz": "Missgeschick, Koffer umgefallen"
+  },
+  "8b2ff502": {
+   "elevenlabs": "[erfreut] Jeder Koffer steht bei seiner Familie. Jetzt weißt du, wer zu wem gehört!",
+   "notiz": "Lob nach gelöstem Rätsel"
+  },
+  "14fa3da8": {
+   "elevenlabs": "[begeistert] Alles am richtigen Platz! Jetzt darfst du hören, wer was spielt.",
+   "notiz": "Lob nach gelöstem Rätsel"
+  },
+  "e799a5d1": {
+   "elevenlabs": "[begeistert] Alle vier erkannt! Der Paukenspieler hat zugehört. Unter dem Kästchen für seine Schlägel lag ein Notenstück.",
+   "notiz": "Lob nach gelöstem Rätsel, Entdeckung"
+  },
+  "34a12724": {
+   "elevenlabs": "Hinten stehen unsere Kesselpauken. Man kann sie stimmen wie eine Geige, [begeistert] und schlägt man fest, klingen sie wie Donner.",
+   "notiz": "Begeisterung für den Paukendonner"
+  },
+  "ad7eff03": {
+   "elevenlabs": "Der /ˈkɔntʁabas/ ist das größte Streichinstrument im Orchester [lacht leise] sogar größer als du.",
+   "notiz": "Scherz; Komma weg, damit „größer“ nicht überbetont wird"
+  },
+  "03aecd87": {
+   "elevenlabs": "Warum also nicht meine Noten? [nachdenklich] Nun ja, vielleicht ist er UNSCHULDIG.",
+   "notiz": "Abnahme 20.12.: zweiter Satz nachdenklich, Betonung auf „unschuldig“"
   }
  }
 }
