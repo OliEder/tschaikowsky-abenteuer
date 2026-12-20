@@ -32,8 +32,10 @@ function baue(root){
   const grund=[...WURZEL,...ORDNER.flatMap(o=>dateien(root,o))];
   const musik=fs.existsSync(path.join(root,MUSIK))?dateien(root,MUSIK):[];
   const hash=crypto.createHash('sha1'),bytes=l=>l.reduce((s,f)=>s+fs.statSync(path.join(root,f)).size,0);
-  for(const f of[...grund,...musik]){hash.update(f);hash.update(fs.readFileSync(path.join(root,f)))}
-  return{version:hash.digest('hex').slice(0,12),grund,musik,bytes:{grund:bytes(grund),musik:bytes(musik)}}}
+  /* summen: je Datei eine kurze Prüfsumme. Der Service Worker lädt bei einer neuen Fassung nur, was sich geändert hat, und übernimmt den Rest aus dem alten Speicher. */
+  const summen={};
+  for(const f of[...grund,...musik]){const inhalt=fs.readFileSync(path.join(root,f));hash.update(f);hash.update(inhalt);summen[f]=crypto.createHash('sha1').update(inhalt).digest('hex').slice(0,10)}
+  return{version:hash.digest('hex').slice(0,12),grund,musik,bytes:{grund:bytes(grund),musik:bytes(musik)},summen}}
 
 const text=p=>JSON.stringify(p,null,1)+'\n';
 const versionsZeile=v=>`const VERSION='${v}';`;

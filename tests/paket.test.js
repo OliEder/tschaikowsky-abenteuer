@@ -126,3 +126,8 @@ test('baue: Ruhebewegungen der Figuren, die das Spiel noch nicht zeigt, sind nic
   assert.deepEqual(g.filter(f=>/-ruhe\./.test(f)),[]);
   for(const f of['img/anim/spieler/junge-lauf-vorn.webp','img/anim/spieler/maedchen-lauf-links.webp','img/anim/fig/pip-lauf-hinten.webp','img/anim/pip-fetzen.webp'])assert.ok(g.includes(f),f);
 });
+
+test('baue: je Datei des Pakets eine Prüfsumme, die sich mit dem Inhalt ändert',()=>{
+  const{baue}=require('../tools/paket.js'),root=require('path').resolve(__dirname,'..'),p=baue(root);
+  for(const f of[...p.grund,...p.musik])assert.match(p.summen[f]||'',/^[0-9a-f]{10}$/,f);
+  assert.equal(Object.keys(p.summen).length,p.grund.length+p.musik.length)});

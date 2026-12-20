@@ -1,7 +1,7 @@
 /* Tests der reinen Funktionen: zustandAus aus offline.js, bereich (Range-Köpfe) aus sw.js. */
 const test=require('node:test'),assert=require('node:assert/strict');
 const{zustandAus,offZaehler}=require('../offline.js');
-const{bereich}=require('../sw.js');
+const{bereich,unveraendert}=require('../sw.js');
 
 test('zustandAus: Grundpaket und Musikpaket',()=>{
   const p={grund:['a','b'],musik:['m1','m2']};
@@ -40,3 +40,13 @@ test('offZaehler: fünf Tipps in drei Sekunden melden einmal, langsame Tipps nie
   const l=offZaehler();
   assert.ok([0,1000,2000,3000,4000,5000,6000].map(l).every(x=>x===false));
   const k=offZaehler(2,100);assert.deepEqual([0,50].map(k),[false,true])});
+
+test('unveraendert: nur bei gleicher Prüfsumme in beiden Fassungen, nie paket.json, nie ohne Prüfsummen',()=>{
+  const alt={'a.mp3':'11','b.webp':'22'},neu={'a.mp3':'11','b.webp':'33','c.mp3':'44','paket.json':'x'};
+  assert.equal(unveraendert(alt,neu,'a.mp3'),true);
+  assert.equal(unveraendert(alt,neu,'b.webp'),false,'geändert');
+  assert.equal(unveraendert(alt,neu,'c.mp3'),false,'neu');
+  assert.equal(unveraendert({'paket.json':'x'},neu,'paket.json'),false);
+  assert.equal(unveraendert(undefined,neu,'a.mp3'),false,'alte Fassung ohne Prüfsummen');
+  assert.equal(unveraendert(alt,undefined,'a.mp3'),false);
+  assert.equal(unveraendert({},{},'a.mp3'),false)});

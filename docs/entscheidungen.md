@@ -233,3 +233,11 @@ Wunsch des Auftraggebers: den Speicher der Mediendateien direkt aus dem Spiel he
 - Auslöser: auf der Seite „Info“ fünfmal innerhalb von drei Sekunden auf die Zeile „Fassung: Version …“ tippen (`offline.js`, `offZaehler`, `offAllesNeu`). Vorschlag der Koordination, vom Auftraggeber noch nicht ausdrücklich bestätigt.
 - Ablauf: Rückfrage, dann Prüfung, dass der Server erreichbar ist (sonst wird nichts gelöscht), dann alle Speicher `nuss-…` löschen, Service Worker abmelden, Seite neu laden; der Service Worker lädt das Paket frisch. Der Spielstand (`localStorage`) bleibt.
 - Der gewöhnliche Weg bleibt der automatische: Jede Veröffentlichung mit geänderten Dateien hat eine neue Paket-Kennung, die App lädt neu und zeigt „Jetzt aktualisieren“.
+
+## 20.12.2026 (nachmittags): Aktualisieren in Teilen
+
+Anlass: Jede Veröffentlichung mit einer einzigen getauschten Aufnahme ließ alle Geräte das ganze Paket (rund 69 MB) neu laden. Der Auftraggeber: Für jetzt reicht es, wenn sich Aufnahmen getrennt von Bildern erneuern lassen; bis zur 1.0 soll es eine stabile Lösung geben, die Änderungen gezielter auslöst.
+
+- **Gebaut (erste Stufe):** `paket.json` nennt je Datei eine Prüfsumme (`summen`, `tools/paket.js`). Der Service Worker übernimmt bei einer neuen Fassung alles Unveränderte aus dem alten Speicher und lädt nur, was neu oder geändert ist (`sw.js`, `unveraendert`, `alterSpeicher`). Das ist feiner als „Aufnahmen getrennt von Bildern“: Es zählt die einzelne Datei. Probe: eine getauschte Aufnahme, 5 statt 1 144 Anfragen. Der erste Wechsel von einer Fassung ohne Prüfsummen lädt noch einmal alles.
+- **Bis 1.0 (ROADMAP M6):** Auslösen je Art, später je Akt oder Szene; beim Betreten einer Szene prüfen, ob es für sie Neues gibt, und bei Netz nachladen (dieser Teil oder alles).
+- **Idee für 1.x oder 2.x (ROADMAP M7):** Dateien über Torrent-Dateien anbieten, damit sie sich innerhalb der Schule verteilen, ohne die Internetleitung stark zu belasten. Erst angehen, wenn die Geschichte ganz fertig ist.

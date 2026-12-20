@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 1d9d7e6 vom 2026-12-20
+Stand der Daten: Commit 3c3a2a5 vom 2026-12-20
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -136,14 +136,14 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
   - Das Kind: **„Eine Maus!“**
     - <a id="kn-foyer-tsch_anfang-pip"></a>**Abschnitt „Pip stellt sich vor“** `pip`
       - `FOY-tsch_anfang-11` **Pip:** Ich bin Pip, die Theatermaus. Ich habe alles gehört, und ich helfe dir suchen! _(Aufnahme)_
-      - `FOY-tsch_anfang-12` **Pip:** Wir leben von den Krümeln, die die Gäste nach der Vorstellung liegen lassen. Bleiben die Gäste weg, hat meine Familie nichts zu essen.
+      - `FOY-tsch_anfang-12` **Pip:** Wir leben von den Krümeln, die die Gäste nach der Vorstellung liegen lassen. Bleiben die Gäste weg, hat meine Familie nichts zu essen. _(Aufnahme)_
       - Das Kind: **„Erzähl mir von deiner Familie!“**
         - <a id="kn-foyer-tsch_anfang-reste"></a>**Abschnitt „Pips Familie“** `reste`
-          - `FOY-tsch_anfang-13` **Pip:** Wir sind elf Mäuse und wohnen unter der Bühne. Jeder hat sich dort einen schönen Schlafplatz gebaut. Aber den besten hat meine Oma: Sie schläft in einem alten Ballettschuh.
+          - `FOY-tsch_anfang-13` **Pip:** Wir sind elf Mäuse und wohnen unter der Bühne. Jeder hat sich dort einen schönen Schlafplatz gebaut. Aber den besten hat meine Oma: Sie schläft in einem alten Ballettschuh. _(Aufnahme)_
           - `FOY-tsch_anfang-14` **Pip:** Wird das Ballett ein Erfolg, kommen viele Gäste. Und viele Gäste machen viele Krümel! _(Aufnahme)_
           - Das Kind: **„Dann suchen wir zusammen!“**
             - <a id="kn-foyer-tsch_anfang-notiz"></a>**Abschnitt „Das Notizbuch“** `notiz`
-              - `FOY-tsch_anfang-15` **Pip:** Hier hast du mein Notizbuch. Schreib dir alles auf, dann vergisst du nichts.
+              - `FOY-tsch_anfang-15` **Pip:** Hier hast du mein Notizbuch. Schreib dir alles auf, dann vergisst du nichts. _(Aufnahme)_
               - `FOY-tsch_anfang-16` **Pip:** Und wenn du nicht weiterweißt, tipp mich einfach an! _(Aufnahme)_
               - → Notizbuch: „Worum es geht“ wird eingetragen (Grundwissen).
               - → Danach leuchtet einmal der Knopf auf: Pip.
@@ -166,7 +166,7 @@ _Zu sehen, wenn Pip noch nicht dabei ist (während der Anfangsszene)._
 _Links im Bild · führt: Platz vor dem Theater · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `foyer.eingangstuer`_
 
 - _Geht erst, wenn Pip dabei ist (nach der Anfangsszene). Vorher:_
-  - `FOY-eingangstuer-01` **Erzählerin:** Diese Tür führt hinaus auf den Platz vor dem Theater. Aber hier im Foyer wartet noch jemand auf dich. _(gesperrt)_
+  - `FOY-eingangstuer-01` **Erzählerin:** Diese Tür führt hinaus auf den Platz vor dem Theater. Aber hier im Foyer wartet noch jemand auf dich. _(gesperrt, Aufnahme)_
 - **Führt nach** [Vor dem Mariinski-Theater](#raum-theater_aussen).
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `FOY-eingangstuer-02` **Pip:** Die Notenblätter liegen bestimmt nicht alle hier im Foyer. _(Stufe 1, Aufnahme)_
@@ -182,11 +182,11 @@ _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
 
 - **Beim ersten Antippen**:
   - `FOY-garderobe-01` **Pip:** Hier geben die Gäste im Winter ihre dicken Mäntel ab. In den Taschen finde ich manchmal Kekskrümel! _(Aufnahme)_
-  - `FOY-garderobe-02` **Erzählerin:** Auf dem Tresen steht eine kleine Glocke. Ding!
+  - `FOY-garderobe-02` **Erzählerin:** Auf dem Tresen steht eine kleine Glocke. Ding! _(Aufnahme)_
   - → Notizbuch: „Die Garderobe“ wird eingetragen ([Zusatzwissen](#nb-garderobe)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `FOY-garderobe-03` **Erzählerin:** Ding! Die Glocke klingt hell durch das Foyer.
-  - `FOY-garderobe-04` **Erzählerin:** An den Haken hängt gerade kein einziger Mantel.
+  - `FOY-garderobe-03` **Erzählerin:** Ding! Die Glocke klingt hell durch das Foyer. _(Aufnahme)_
+  - `FOY-garderobe-04` **Erzählerin:** An den Haken hängt gerade kein einziger Mantel. _(Aufnahme)_
 
 <a id="ort-foyer-hausplan"></a>
 #### Hausplan · Ansehen
@@ -196,10 +196,10 @@ _In der Mitte im Bild · Kennung `foyer.hausplan`_
 _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
 
 - **Beim ersten Antippen**:
-  - `FOY-hausplan-01` **Erzählerin:** Eine Skizze des Hauses, in einen Rahmen gehängt.
+  - `FOY-hausplan-01` **Erzählerin:** Eine Skizze des Hauses, in einen Rahmen gehängt. _(Aufnahme)_
   - `FOY-hausplan-02` **Pip:** Siehst du die vielen Räume? Nicht alle kennen wir schon. Das Theater ist größer, als es von außen aussieht. _(Aufnahme)_
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `FOY-hausplan-03` **Erzählerin:** Zimmer neben Zimmer: Der Plan sieht aus wie ein Labyrinth.
+  - `FOY-hausplan-03` **Erzählerin:** Zimmer neben Zimmer: Der Plan sieht aus wie ein Labyrinth. _(Aufnahme)_
   - `FOY-hausplan-04` **Pip:** Auf dem Plan finde ich jeden Weg, nur den zum Käse nicht. _(Aufnahme)_
 
 <a id="ort-foyer-buerotuer"></a>
@@ -208,10 +208,10 @@ _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
 _In der Mitte im Bild · führt: Büro · Randnotiz: große Tippfläche aus einem Rechteck · Kennung `foyer.buerotuer`_
 
 - _Geht erst, wenn Pip dabei ist (nach der Anfangsszene) und die Turmuhr zehn geschlagen hat. Vorher:_
-  - `FOY-buerotuer-01` **Erzählerin:** Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr. _(gesperrt)_
+  - `FOY-buerotuer-01` **Erzählerin:** Das Büro ist noch zugesperrt. Die Verwaltung öffnet erst um zehn Uhr. _(gesperrt, Aufnahme)_
 - **Führt nach** [Theaterbüro](#raum-buero).
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `FOY-buerotuer-02` **Pip:** Im Theater gibt es mehr als dieses Foyer. _(Stufe 1)_
+  - `FOY-buerotuer-02` **Pip:** Im Theater gibt es mehr als dieses Foyer. _(Stufe 1, Aufnahme)_
   - `FOY-buerotuer-03` **Pip:** Hinter einer dieser Türen wird gearbeitet. Aber nicht vor zehn Uhr. _(Stufe 2, Aufnahme)_
   - `FOY-buerotuer-04` **Pip:** Die Tür in der Mitte führt ins Büro. Ist es noch nicht zehn Uhr, suchen wir erst auf dem Weihnachtsmarkt. _(Stufe 3, Aufnahme)_
 
@@ -242,7 +242,7 @@ _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
   - `FOY-buehne-02` **Pip:** Dahinter wird heute noch gebaut und gemalt. Komm später wieder! _(Aufnahme)_
   - → Notizbuch: „Hinter der Bühne“ wird eingetragen ([Zusatzwissen](#nb-buehne)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `FOY-buehne-03` **Erzählerin:** Von der Bühne dringt ein dumpfes Hämmern herüber.
+  - `FOY-buehne-03` **Erzählerin:** Von der Bühne dringt ein dumpfes Hämmern herüber. _(Aufnahme)_
   - `FOY-buehne-04` **Pip:** Die Tür zur Bühne geht heute nicht auf. _(Aufnahme)_
 
 <a id="ort-foyer-nuss"></a>
@@ -267,10 +267,10 @@ _Zu sehen, wenn Pip dabei ist (nach der Anfangsszene)._
   - `FOY-zuschauerraum-01` **Pip:** Hinter der blau-goldenen Doppeltür liegt der Zuschauerraum. Sie geht erst auf, wenn Tschaikowski seine ersten Blätter zurückhat. _(gesperrt, Aufnahme)_
 - **Führt nach** [Zuschauerraum](#raum-zuschauerraum).
 - **Ende von Akt 1:** Beim ersten Durchgehen zeigt das Spiel den Abschluss des Akts und führt dann hinein.
-  - `FOY-zuschauerraum-02` **Erzählerin:** Zwei Blätter liegen wieder auf Tschaikowskis Pult. Der erste Akt ist geschafft! _(Übergang)_
+  - `FOY-zuschauerraum-02` **Erzählerin:** Zwei Blätter liegen wieder auf Tschaikowskis Pult. Der erste Akt ist geschafft! _(Übergang, Aufnahme)_
   - `FOY-zuschauerraum-03` **Pip:** Hörst du? Hinter der blau-goldenen Tür stimmt das Orchester. Komm, wir gehen hinein! _(Übergang, Aufnahme)_
   - <a id="abschluss-akt1"></a>**Abschluss von Akt 1 „Ankunft und Auftrag“:** Das Spiel zeigt die geretteten Blätter (… von 8), was das Kind gelernt hat, die gefundenen Nussknacker und Instrumente, dazu den Ausblick:
-    - `AKT1-01` **Erzählerin:** Sechs Notenblätter fehlen noch. Sie sind irgendwo in der Stadt verstreut. _(Ausblick)_
+    - `AKT1-01` **Erzählerin:** Sechs Notenblätter fehlen noch. Sie sind irgendwo in der Stadt verstreut. _(Ausblick, Aufnahme)_
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `FOY-zuschauerraum-04` **Pip:** Hinter dieser Tür sitzen abends die Gäste. _(Stufe 1, Aufnahme)_
   - `FOY-zuschauerraum-05` **Pip:** Die Tür geht auf, wenn die erste Probe beginnt. _(Stufe 2, Aufnahme)_
@@ -319,13 +319,13 @@ _Entwurf · mit Schneefall · auf der Karte: Mariinski-Theater · Randnotiz: Fig
 _Rechts im Bild · Kennung `theater_aussen.plakat`_
 
 - **Beim ersten Antippen**:
-  - `THA-plakat-01` **Erzählerin:** Auf dem Plakat stehen der Nussknacker und Clara vor einem Weihnachtsbaum. Geschrieben steht dort: Der Nussknacker, ein Ballett in zwei Akten, mit Musik von Tschaikowski.
+  - `THA-plakat-01` **Erzählerin:** Auf dem Plakat stehen der Nussknacker und Clara vor einem Weihnachtsbaum. Geschrieben steht dort: Der Nussknacker, ein Ballett in zwei Akten, mit Musik von Tschaikowski. _(Aufnahme)_
   - `THA-plakat-02` **Pip:** Guck mal: ein Ballett! Das ist eine Geschichte, die getanzt wird, und das Orchester spielt dazu. _(Aufnahme)_
   - `THA-plakat-03` **Pip:** Mein Zuhause, das Mariinski-Theater! Es wurde 1860 eröffnet. _(Aufnahme)_
   - → Notizbuch: „Das Mariinski-Theater“ wird eingetragen ([Grundwissen](#nb-mariinski)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `THA-plakat-04` **Erzählerin:** Hinter Clara und dem Nussknacker auf dem Plakat leuchtet der Weihnachtsbaum.
-  - `THA-plakat-05` **Erzählerin:** Schnee fällt auf die Laternen vor dem Theater.
+  - `THA-plakat-04` **Erzählerin:** Hinter Clara und dem Nussknacker auf dem Plakat leuchtet der Weihnachtsbaum. _(Aufnahme)_
+  - `THA-plakat-05` **Erzählerin:** Schnee fällt auf die Laternen vor dem Theater. _(Aufnahme)_
 
 <a id="ort-theater_aussen-tuer"></a>
 #### Tür zum Theater · Ausgang
@@ -364,9 +364,9 @@ _In der Mitte im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Ken
 _Zu sehen, wenn Pips Frage zum Plakat beantwortet ist._
 
 - **Beim ersten Antippen**:
-  - `THA-tafel-01` **Erzählerin:** Die Tafel ist leer. Das Plakat steckt eingerollt in deiner Tasche.
+  - `THA-tafel-01` **Erzählerin:** Die Tafel ist leer. Das Plakat steckt eingerollt in deiner Tasche. _(Aufnahme)_
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `THA-tafel-02` **Erzählerin:** Am leeren Brett kleben noch Reste vom Kleister.
+  - `THA-tafel-02` **Erzählerin:** Am leeren Brett kleben noch Reste vom Kleister. _(Aufnahme)_
   - `THA-tafel-03` **Pip:** Ob hier bald ein neues Plakat hängt? _(Aufnahme)_
 
 <a id="ort-theater_aussen-strasse"></a>
@@ -428,7 +428,7 @@ _Zu sehen, wenn das lose Plakat noch an der Tafel hängt._
 
 - **Beim Antippen:** Das Plakat rollt sich ein und verschwindet in der Tasche. Dahinter kommt ein Notenfetzen zum Vorschein, löst sich und fällt zu Boden; Pip hebt ihn auf. (Randnotiz: das Papier liegt im Bild bei 440 und 146, 400 mal 510 Punkte groß; der Fetzen liegt zuerst bei 645 und 408.)
 - **Beim Fund** (nur einmal; danach ist hier nichts mehr):
-  - `PLA-plakat-01` **Erzählerin:** Du rollst das Plakat vorsichtig ein und steckst es in deine Tasche. Dabei löst sich ein Fetzen Papier und fällt zu Boden.
+  - `PLA-plakat-01` **Erzählerin:** Du rollst das Plakat vorsichtig ein und steckst es in deine Tasche. Dabei löst sich ein Fetzen Papier und fällt zu Boden. _(Aufnahme)_
   - `PLA-plakat-02` **Pip:** Den hebe ich auf! Was stand da denn? „Vom Komponisten von Schwanensee und Dornröschen“ … Hm. _(Aufnahme)_
 - _Danach geht es gleich weiter bei [Pip mit dem Notenfetzen (An der Plakattafel)](#ort-plakatwand-fetzen) (ohne Antippen)._
 - → Das Kind bekommt „Plakat“. Merkzeichen: Das Kind hat an der Plakattafel das lose Plakat eingerollt und in die Tasche gesteckt; dabei ist ein Notenfetzen herausgefallen. Vor dem Theater zeigt das Raumbild jetzt die Tafel ohne Plakat.
@@ -496,11 +496,11 @@ _Entwurf · mit Schneefall · auf der Karte: Weihnachtsmarkt · Randnotiz: Figur
 _Rechts im Bild · Kennung `markt.hebel`_
 
 - **Beim ersten Antippen**:
-  - `MAR-hebel-01` **Erzählerin:** Neben einem Stand steht ein großer, geschnitzter Nussknacker. Du drückst den Hebel in seinem Rücken. Knack!
+  - `MAR-hebel-01` **Erzählerin:** Neben einem Stand steht ein großer, geschnitzter Nussknacker. Du drückst den Hebel in seinem Rücken. Knack! _(Aufnahme)_
   - `MAR-hebel-02` **Pip:** Huch! Mit dem lege ich mich lieber nicht an. Der knackt sogar Mäuse! _(Aufnahme)_
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `MAR-hebel-03` **Erzählerin:** Knack! Der Nussknacker beißt auf eine Nuss, die gar nicht da ist.
-  - `MAR-hebel-04` **Erzählerin:** Der Nussknacker schaut grimmig. Das gehört zu seinem Beruf.
+  - `MAR-hebel-03` **Erzählerin:** Knack! Der Nussknacker beißt auf eine Nuss, die gar nicht da ist. _(Aufnahme)_
+  - `MAR-hebel-04` **Erzählerin:** Der Nussknacker schaut grimmig. Das gehört zu seinem Beruf. _(Aufnahme)_
 
 <a id="ort-markt-stand"></a>
 #### Marktstand · Fundstelle
@@ -508,7 +508,7 @@ _Rechts im Bild · Kennung `markt.hebel`_
 _In der Mitte im Bild · Kennung `markt.stand`_
 
 - **Beim Fund** (nur einmal; danach ist hier nichts mehr):
-  - `MAR-stand-01` **Erzählerin:** Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen.
+  - `MAR-stand-01` **Erzählerin:** Unter dem Stand liegt ein halbes Notenblatt. Es ist in der Mitte abgerissen. _(Aufnahme)_
   - `MAR-stand-02` **Pip:** Das war bestimmt der Mäusekönig! _(Aufnahme)_
   - _Nur beim allerersten Fund im ganzen Spiel kommt dazu:_
     - `MAR-stand-03` **Pip:** Das stecken wir in deine Tasche. Willst du etwas benutzen, nimm es in die Hand und tipp dann dorthin, wo es helfen soll. _(Aufnahme)_
@@ -516,7 +516,7 @@ _In der Mitte im Bild · Kennung `markt.stand`_
   - _Beim zweiten und letzten Stück von Notenblatt 1 (wenn schon „Halbes Notenblatt aus dem Büro“ in der Tasche liegt), kommt dazu:_
     - `MAR-stand-04` **Pip:** Moment! Das sieht aus wie ein Gegenstück zu deinem anderen Stück. Ob die beiden zusammenpassen? _(Aufnahme)_
   - _Wenn beim Fund Pip dabei ist (nach der Anfangsszene), kommt dazu:_
-    - `MAR-stand-05` **Erzählerin:** Irgendwo schlägt die Turmuhr zehn.
+    - `MAR-stand-05` **Erzählerin:** Irgendwo schlägt die Turmuhr zehn. _(Aufnahme)_
     - `MAR-stand-06` **Pip:** Zehn Uhr! Jetzt ist das Büro im Theater offen. _(Aufnahme)_
 - → Das Kind bekommt „Halbes Notenblatt vom Markt“. Merkzeichen: Die Turmuhr hat zehn geschlagen (beim Fund am Marktstand). Erst jetzt geht die Tür vom Foyer ins Büro auf (Zehn-Uhr-Tor).
 - **Pips Hilfe** (Stufe 1 bis 3):
@@ -723,7 +723,7 @@ _Unten links im Bild · Randnotiz: große Tippfläche aus einem Rechteck · Kenn
   - Das Kind: **„Ich rieche nur Ihre Mandeln.“**
     - <a id="kn-markt-spieler-mandeln"></a>**Abschnitt „Mandeln“** `mandeln`
       - `MAR-spieler-35` **Drehorgelspieler:** Ha! Dann nimm dir eine Handvoll für den Weg. _(Aufnahme)_
-      - `MAR-spieler-36` **Erzählerin:** Du knabberst im Gehen. Die Handvoll schmeckt süß und warm.
+      - `MAR-spieler-36` **Erzählerin:** Du knabberst im Gehen. Die Handvoll schmeckt süß und warm. _(Aufnahme)_
       - Das Kind: **„Danke, Grischa!“**
         - → Ende des Gesprächs
   - Das Kind: **„Ich muss gleich weiter, Grischa!“**
@@ -862,8 +862,8 @@ _Oben rechts im Bild · Kennung `buero.kalender`_
   - _Tippt das Kind später wieder hierher, solange das passende Rätsel noch offen ist (die ersten drei Male immer, danach manchmal), statt der Zeilen oben:_
     - `BUE-kalender-03` **Pip:** Schau ins Notizbuch, ob da etwas dazu steht. _(Erinnerung, Aufnahme)_
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `BUE-kalender-04` **Erzählerin:** Die Tage sind mit Bleistift durchgestrichen.
-  - `BUE-kalender-05` **Erzählerin:** Ein ganz normaler Wandkalender.
+  - `BUE-kalender-04` **Erzählerin:** Die Tage sind mit Bleistift durchgestrichen. _(Aufnahme)_
+  - `BUE-kalender-05` **Erzählerin:** Ein ganz normaler Wandkalender. _(Aufnahme)_
 
 <a id="ort-buero-bild"></a>
 #### Gemälde · Ansehen
@@ -875,8 +875,8 @@ _Oben in der Mitte im Bild · Kennung `buero.bild`_
   - `BUE-bild-02` **Pip:** Das ist der Zar! Er herrscht über ganz Russland. _(Aufnahme)_
   - → Notizbuch: „Der Zar“ wird eingetragen ([Zusatzwissen](#nb-zar)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `BUE-bild-03` **Erzählerin:** Der Zar schaut streng.
-  - `BUE-bild-04` **Erzählerin:** Die Orden auf seiner Uniform glänzen im Lampenlicht.
+  - `BUE-bild-03` **Erzählerin:** Der Zar schaut streng. _(Aufnahme)_
+  - `BUE-bild-04` **Erzählerin:** Die Orden auf seiner Uniform glänzen im Lampenlicht. _(Aufnahme)_
 
 <a id="ort-buero-schublade"></a>
 #### Schublade · Rätsel
@@ -887,7 +887,7 @@ _In der Mitte im Bild · Kennung `buero.schublade`_
 - Bei einer falschen Antwort:
   - `BUE-schublade-01` **Pip:** Schau dir die Dinge im Raum genau an. _(falsch, Aufnahme)_
 - **Gelöst:**
-  - `BUE-schublade-02` **Erzählerin:** Klick! In der Schublade liegt ein kleiner Schlüssel.
+  - `BUE-schublade-02` **Erzählerin:** Klick! In der Schublade liegt ein kleiner Schlüssel. _(Aufnahme)_
 - → Das Kind bekommt „Schlüssel“. Das Rätsel zu „Das Jahr 1892“ gilt als gelöst.
 - **Pips Hilfe** (Stufe 1 bis 3):
   - `BUE-schublade-03` **Pip:** Ein Zahlenschloss mit vier Stellen … wem gehört wohl diese Schublade? _(Stufe 1, Aufnahme)_
@@ -914,7 +914,7 @@ _Links im Bild · Kennung `buero.spieluhr`_
 _Unten links im Bild · Kennung `buero.papierkorb`_
 
 - **Beim Fund** (nur einmal; danach ist hier nichts mehr):
-  - `BUE-papierkorb-01` **Erzählerin:** Im Papierkorb liegt ein zerrissenes Stück Notenpapier: eine halbe Seite!
+  - `BUE-papierkorb-01` **Erzählerin:** Im Papierkorb liegt ein zerrissenes Stück Notenpapier: eine halbe Seite! _(Aufnahme)_
   - _Nur beim allerersten Fund im ganzen Spiel kommt dazu:_
     - `BUE-papierkorb-02` **Pip:** Das stecken wir in deine Tasche. Willst du etwas benutzen, nimm es in die Hand und tipp dann dorthin, wo es helfen soll. _(Aufnahme)_
     - → Merkzeichen: Pip hat beim ersten Fund erklärt, wie Tasche und Hand funktionieren (nur einmal im Spiel).
@@ -1765,12 +1765,12 @@ _Entwurf · mit Schneefall · auf der Karte: Buchladen · Randnotiz: Figurengrö
 _In der Mitte im Bild · Kennung `buchladen_aussen.schaufenster`_
 
 - **Beim ersten Antippen**:
-  - `BUA-schaufenster-01` **Erzählerin:** Im Schaufenster stehen Bücher, und mittendrin ein geschnitzter Nussknacker mit roter Jacke.
+  - `BUA-schaufenster-01` **Erzählerin:** Im Schaufenster stehen Bücher, und mittendrin ein geschnitzter Nussknacker mit roter Jacke. _(Aufnahme)_
   - `BUA-schaufenster-02` **Pip:** Solche Nussknacker kommen aus dem Erzgebirge. Die kennt man auf der ganzen Welt! _(Aufnahme)_
   - → Notizbuch: „Nussknacker aus dem Erzgebirge“ wird eingetragen ([Zusatzwissen](#nb-erzgebirge)).
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `BUA-schaufenster-03` **Erzählerin:** Im Fenster liegen Bücher über Bücher.
-  - `BUA-schaufenster-04` **Erzählerin:** Der kleine Nussknacker schaut dich streng an.
+  - `BUA-schaufenster-03` **Erzählerin:** Im Fenster liegen Bücher über Bücher. _(Aufnahme)_
+  - `BUA-schaufenster-04` **Erzählerin:** Der kleine Nussknacker schaut dich streng an. _(Aufnahme)_
 
 <a id="ort-buchladen_aussen-tuer"></a>
 #### Tür zum Buchladen · Ausgang
@@ -1833,11 +1833,11 @@ _Entwurf · auf der Karte: Buchladen · Randnotiz: Figurengröße in diesem Bild
 _Oben links im Bild · Kennung `buchladen.regal`_
 
 - **Beim ersten Antippen**:
-  - `BUC-regal-01` **Erzählerin:** Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern.
+  - `BUC-regal-01` **Erzählerin:** Oben im Regal steht ein geschnitzter Nussknacker zwischen den Büchern. _(Aufnahme)_
   - `BUC-regal-02` **Buchhändler:** Gefällt er dir? Sein Bruder steht draußen im Schaufenster. _(Aufnahme)_
 - **Danach** bei jedem weiteren Antippen eine dieser Antworten (nie zweimal dieselbe hintereinander):
-  - `BUC-regal-03` **Erzählerin:** Bücher über Bücher. Hier könntest du Stunden verbringen.
-  - `BUC-regal-04` **Erzählerin:** Es riecht nach altem Papier.
+  - `BUC-regal-03` **Erzählerin:** Bücher über Bücher. Hier könntest du Stunden verbringen. _(Aufnahme)_
+  - `BUC-regal-04` **Erzählerin:** Es riecht nach altem Papier. _(Aufnahme)_
 
 <a id="ort-buchladen-musikdose"></a>
 #### Musikdose · Hören
@@ -6778,7 +6778,7 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Verschiedene Zeilen | 1324 |
 | Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1536 |
 | Gegenprobe mit welt.js (Stellen) | 1536 |
-| Zeilen mit eigener Aufnahme | 557 |
+| Zeilen mit eigener Aufnahme | 595 |
 | Einträge „Gelernt“ | 61 |
 | Melodien | 10 |
 | Instrumente | 10 |
@@ -6787,6 +6787,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 220 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 1d9d7e6 vom 2026-12-20
+Stand der Daten: Commit 3c3a2a5 vom 2026-12-20
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

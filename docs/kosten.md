@@ -27,6 +27,11 @@ Richtwerte je Erzeugung: Artlist, Modell „Nano Banana 2“, Bild-zu-Bild: 90 C
 | 17.12.2026 abends | Artlist | 90 Credits | Schriftzug „Ende“ für die Schlusstafel (erster Versuch) | Antwort des Werkzeugs |
 | 18.12.2026 | Artlist | 130 Credits (Guthaben danach rund 18 660) | ein Blatt mit zehn Gegenständen für die Tasche (erster Versuch) | Antwort des Werkzeugs |
 | 18.12.2026 | SpriteCook | Aufladung um 2 500 Credits durch den Auftraggeber für 27,07 Euro; verbraucht 92 (Guthaben 2 506 → 2 414) | Mädchen von der Seite (Standbild, 12), Laufen des Mädchens von vorn, von hinten und von der Seite (je 20), Pip von vorn (20) | Antworten des Werkzeugs |
+| 20.12.2026 nachts | ElevenLabs (Starter, 38 608 Credits im Monat) | rund 8 760 Credits für 201 Aufnahmen (Tschaikowski 194, kleiner Nussknacker 7), dazu Stimmentwürfe und Geräusche; Stand danach 11 741 von 38 608 verbraucht, keine Mehrkosten | Vertonung Akt 1 | Berichte der Agenten, `account_get_usage` |
+| 20.12.2026 nachts | Artlist | 3 046 Credits für 230 Aufnahmen (Pip 148, Grischa 54, Buchhändler 25, Erzählerin 3); Guthaben danach 7 262 | Vertonung Akt 1 | Bericht des Agenten, `get_balance` |
+| 20.12.2026 mittags | Artlist | 562 Credits für 44 Aufnahmen (Erzählerin 37, Pip 7); Guthaben 7 262 → 6 700 | Rest der Erzählerin, neue und neu betonte Sätze von Pip nach der Abnahme | Bericht des Agenten |
+| 20.12.2026 mittags | ElevenLabs | 91 Credits für 2 Aufnahmen (Tschaikowski, Betonung) | Abnahme der ersten 17 Sätze | Einzelpreise der Erzeugungen |
+| 20.12.2026 mittags | Claude, Agent (Sonnet) | rund 0,26 Millionen Tokens | 46 Aufnahmen erzeugen, einsortieren, prüfen | Meldung des Werkzeugs |
 
 ## Tokens, gemessen aus den Sitzungsprotokollen (Stand 18.12.2026, 9 Uhr)
 

@@ -1,4 +1,4 @@
-const VERSION='e7899c5ae69b';
+const VERSION='0ecc5ca250f0';
 /* Service Worker: legt das Grundpaket beim Installieren in den Speicher und bedient danach alles von dort.
    Das Musikpaket (Speicher "nuss-musik") füllt die Seite selbst (offline.js). Die Zeile VERSION trägt tools/paket.js ein. */
 const GRUND='nuss-grund-'+VERSION,MUSIK='nuss-musik';
@@ -9,11 +9,17 @@ if(typeof self!=='undefined'&&self.addEventListener){
     try{
       const p=await (await fetch('paket.json',{cache:'no-store'})).json();
       const c=await caches.open(GRUND),liste=[...p.grund,'paket.json'];
+      const alt=await alterSpeicher();
       let n=0;
       for(const f of liste){
-        const r=await fetch(f,{cache:'reload'});
-        if(!r.ok||r.redirected)throw new Error(f+' ('+(r.redirected?'umgeleitet':r.status)+')');
-        await c.put(f,r);n++;
+        /* unverändert (gleiche Prüfsumme wie im alten Speicher): übernehmen statt neu laden */
+        const da=alt&&unveraendert(alt.summen,p.summen,f)?await alt.c.match(f):null;
+        if(da)await c.put(f,da);
+        else{
+          const r=await fetch(f,{cache:'reload'});
+          if(!r.ok||r.redirected)throw new Error(f+' ('+(r.redirected?'umgeleitet':r.status)+')');
+          await c.put(f,r)}
+        n++;
         if(n%10===0||n===liste.length)await melden({typ:'grund',n,von:liste.length})}
     }catch(err){await melden({typ:'fehler',text:String(err.message||err)});throw err}
   })()));
@@ -31,6 +37,18 @@ if(typeof self!=='undefined'&&self.addEventListener){
     if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
     e.respondWith(bedienen(r))});
 }
+
+/* rein: Darf die Datei aus dem alten Speicher übernommen werden? Nur wenn beide Fassungen eine Prüfsumme nennen und sie gleich ist. paket.json selbst wird immer neu geladen. */
+function unveraendert(alt,neu,f){return!!(alt&&neu&&f!=='paket.json'&&typeof neu[f]==='string'&&neu[f]&&alt[f]===neu[f])}
+/* Der Speicher der vorigen Fassung samt den Prüfsummen seiner paket.json; null, wenn es keinen gibt oder er noch keine Prüfsummen kennt */
+async function alterSpeicher(){
+  try{
+    for(const k of await caches.keys()){
+      if(!k.startsWith('nuss-grund-')||k===GRUND)continue;
+      const c=await caches.open(k),r=await c.match('paket.json');if(!r)continue;
+      const p=await r.json();if(p&&p.summen)return{c,summen:p.summen}}
+  }catch(e){}
+  return null}
 
 /* Adresse mit "/" am Ende ist die Startseite; ?v=… wird beim Abgleich ignoriert */
 async function suche(r){
@@ -61,4 +79,4 @@ async function bedienen(r){
     'Content-Type':t.headers.get('Content-Type')||'application/octet-stream',
     'Content-Range':`bytes ${z.a}-${z.b}/${L}`,'Content-Length':String(z.b-z.a+1)}})}
 
-if(typeof module!=='undefined')module.exports={bereich};
+if(typeof module!=='undefined')module.exports={bereich,unveraendert};

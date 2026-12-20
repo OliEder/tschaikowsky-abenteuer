@@ -244,3 +244,12 @@ Vorlage zum Ansehen: die Vorschauseiten der Sitzung (`plakat.html`, `theaterplat
 - **Werkzeugfehler, offen:** Gleicher Wortlaut bei zwei Sprechern ergibt denselben Hash (Dateiname ist nur der Hash des Textes): `einsortieren` weist `ee94de6c-1` (Buchhändler) ab, weil derselbe Satz beim Mäusekönig steht. Lösung braucht eine Änderung im Spiel (Aufnahme je Sprecher und Text finden) und im Werkzeug. Außerdem: Jahreszahl „1816“ wird in der Prüfung zu „sechsundundefined“.
 - **Prüfbefunde:** ElevenLabs 32 von 201 auffällig (alle 26 Zählaufnahmen „Eins nicht betont“ nach Pegel; 5 Mitschriften, 2 sehr laut ausgesteuert), Artlist 21 von 229 (meist Mitschrift). Gehört hat noch niemand etwas.
 
+
+## Nachtrag 20.12.2026, nachmittags: 0.33.0 und 0.34.0 live
+
+- **Regel geändert:** Aufnahmen dürfen vor der Einzelabnahme nach `audio/vo` (Entscheidung vom 20.12. mittags). Gewählt wird nach dem Befund der Prüfung; was die Mitschrift stark verfehlt, bleibt draußen. Der Auftraggeber hört auf `vertonung-arbeit/abnahme/akt1.html` nach (jetzt ein gemeinsamer Player, die alte Seite mit 430 Playern lastete Safari aus) und schickt Entscheidungen als JSON; sie liegen unter `vertonung-arbeit/entscheidungen/`.
+- **Akt 1:** 450 von 453 Sätzen vertont. Offen: `735a2f18` (Erzählerin, Wort fehlt), `ec8e8560` (Pip, zweiter Versuch verfehlt), `ee94de6c` (gleicher Text bei Buchhändler und Mäusekönig, Werkzeugfehler). Gehört hat der Auftraggeber bisher die ersten 17 Sätze des Foyers; die neu betonten (`FOY-tsch_anfang-08, -11, -12, -13, -16, -18`) noch nicht.
+- **Betonung** steht in `docs/vertonung/sprechfassungen.json` (Großschreibung; bei ElevenLabs zusätzlich Anweisung in Klammern). Wunsch des Auftraggebers: Betonung gleich beim ersten Erzeugen mitgeben.
+- **Aktualisieren in Teilen:** `paket.json` mit `summen`, `sw.js` übernimmt Unverändertes aus dem alten Speicher. Weiteres in ROADMAP M6 und M7.
+- **Versteckt:** Seite „Info“, fünfmal auf „Fassung“ tippen lädt alle gespeicherten Dateien neu (`offline.js`). Auslöser vom Auftraggeber noch nicht ausdrücklich bestätigt.
+- **Kontostände:** Artlist 6 700; ElevenLabs rund 11 900 von 38 608 verbraucht.
