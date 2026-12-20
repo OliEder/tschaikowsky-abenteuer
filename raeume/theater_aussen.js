@@ -7,7 +7,7 @@ RAEUME.theater_aussen={titel:'Vor dem Mariinski-Theater',bild:'img/szenen/aussen
   orte:[
    {id:'plakat',art:'ansehen',x:150,y:55,cap:'Plakat',
     reaktionen:[{id:'mariinski',wissen:'mariinski',lines:[
-      'E|Auf dem Plakat stehen der Nussknacker und Clara vor einem Weihnachtsbaum. Dazu steht dort: Der Nussknacker. Ballett in zwei Akten. Musik: P. Tschaikowski.',
+      'E|Auf dem Plakat stehen der Nussknacker und Clara vor einem Weihnachtsbaum. Geschrieben steht dort: Der Nussknacker, ein Ballett in zwei Akten, mit Musik von Tschaikowski.',
       'E|Ein Ballett ist eine Geschichte, die getanzt wird, zur Musik eines Orchesters.',
       'P|Mein Zuhause, das Mariinski-Theater! Es wurde 1860 eröffnet.']}],
     sonst:[['E|Hinter Clara und dem Nussknacker auf dem Plakat leuchtet der Weihnachtsbaum.'],['E|Schnee fällt auf die Laternen vor dem Theater.']]},

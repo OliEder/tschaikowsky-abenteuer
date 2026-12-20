@@ -14,13 +14,13 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
      handlung2a:{lines:['Z|Danke! Nach dem Schneewald kommen Clara und der Prinz ins Reich der Süßigkeiten.','Z|Die Fee dieses Reichs empfängt sie in ihrem Schloss, und zu ihren Ehren gibt es ein großes Fest.'],optionen:[
        {text:'Und dann?',weiter:'handlung2b'}]},
      handlung2b:{lines:['Z|Süßigkeiten aus aller Welt tanzen, und zum Schluss tanzen die Blumen einen großen Walzer.','Z|Am Ende ist Clara wieder zu Hause. Wie genau, das zeigt jede Aufführung ein bisschen anders.'],wissen:'handlung2',
-       verweis:['Z|Die zweite Hälfte der Geschichte steht in deinem Notizbuch.'],optionen:[
+       verweis:['Z|Erst der Schneewald, dann das Schloss mit dem Fest, zum Schluss tanzen die Blumen.'],optionen:[
        {text:'Dann stelle ich die Kulissen auf!',ende:true}]},
      bass:{lines:['Z|Du hast mich gerettet! Nimm zum Dank meinen alten Kontrabass. Den habe ich früher selbst gespielt.','Z|Seit zwanzig Jahren stolpere ich jeden Morgen über ihn. Ich werde ihn vermissen. Ein bisschen. Nein, gar nicht!'],optionen:[
        {text:'Vielen Dank!',setzt:['instrument:kontrabass'],weiter:'bass2'}]},
      bass2:{lines:['P|Ein Kontrabass! Der passt nie im Leben in die Tasche.','Z|Ich lasse ihn in den Orchestergraben bringen. Dort kannst du auf ihm spielen.'],optionen:[
-       {text:'Toll!',weiter:'hallo'}]},
-     hallo:{lines:['Z|Herein, herein! Danke für die Requisiten. Pass auf die Farbe auf, die ist noch nass.','Z|Hier baue ich alles, was auf der Bühne steht: Wälder, Schlösser, Wolken.'],optionen:[
+       {text:'Toll!',ende:true}]},
+     hallo:{lines:['Z|Herein, herein! Danke für die Requisiten. Pass auf die Farbe auf, die ist noch nass.','Z|Hier baue ich alles, was auf der Bühne steht: Wälder, Schlösser, Wolken.'],verweis:['Z|Ja? Was gibt es?'],optionen:[
        {text:'Was bauen Sie gerade?',weiter:'bauen'},
        {text:'Was brummen Sie da?',braucht:['gelernt:beschreiben'],weiter:'brummen'},
        {text:'Auf Wiedersehen!',ende:true}]},
@@ -32,9 +32,9 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
      nochmal:{lines:['Z|Hoch? Hör noch einmal genau hin. Das brummt doch wie ein Bär im Winterschlaf!'],optionen:[
        {text:'Noch einmal, bitte!',weiter:'brummen'}]},
      richtig:{lines:['Z|Genau, tief und langsam! Hier, das klebte an einem Farbtopf. Sieht aus wie Noten.'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]},
+       {text:'Danke!',ende:true}]},
      bauen:{lines:['Z|Den Winterwald und das Zuckerschloss für den zweiten Akt.','Z|Heute Abend wird mit dem Bühnenbild geprobt. Bis dahin muss alles fertig sein!'],optionen:[
-       {text:'Viel Erfolg!',weiter:'hallo'}]}}},
+       {text:'Viel Erfolg!',ende:true}]}}},
    /* Die Kulissen im Modelltheater ordnen (nach der Katastrophe), Bildkarten k_wald, k_schloss, k_fest, k_blumen */
    {id:'modell_ordnen',art:'raetsel',x:12,y:56,cap:'Modelltheater',flaeche:[[0,46,22,68]],zeige:{wenn:['blatt3_benannt']},braucht:['gelernt:handlung2'],flagge:'kulissen_geordnet',
     sperrgrund:'Z|Ach, mein Modelltheater! Erst muss ich dir erzählen, wie die Geschichte weitergeht.',
@@ -61,7 +61,7 @@ RAEUME.buehnenbau={titel:'Werkstatt des Bühnenbauers',bild:'img/szenen/buehnenb
      antworten:[{id:'wirbelnd',text:'wirbelnd und leise'},{id:'zart',text:'zart und geheimnisvoll'},{id:'leicht',text:'tänzerisch und leicht'},{id:'schwingend',text:'weit und schwingend'}],
      falsch:['Z|Hm, hör noch einmal hin. Im Wald wirbeln die Schneeflocken leise, im Festsaal hüpft die Musik tänzerisch und leicht.','Z|Im Schloss klingt es zart, und im Blumengarten schwingt ein großer Walzer.']},
     nach:['Z|Jetzt passt alles zusammen! Die Bühne ist gerettet.','Z|Und schau: Hinter der letzten Kulisse klebt ein Stück Notenpapier.'],
-    hinweise:['P|Die Kulissen liegen kreuz und quer.','P|Zu jeder Kulisse gehört eine Stimmung. Hör genau hin, wie die Musik klingt.','P|Im Wald wirbelt es leise, im Schloss klingt es zart, im Festsaal tänzerisch und leicht, im Blumengarten schwingt ein Walzer.']},
+    hinweise:['P|Die Kulissen liegen kreuz und quer.','P|Zu jeder Kulisse gehört eine Stimmung. Hör genau hin, wie die Musik klingt.','P|Im Wald wirbelt es leise, im Schloss klingt es zart. Im Festsaal klingt es tänzerisch und leicht, im Blumengarten schwingt ein Walzer.']},
    {id:'kulissen',art:'ansehen',x:82,y:40,cap:'Kulissen',flaeche:[[46,24,118,62]],zeige:{nicht:['blatt3_benannt']},
     reaktionen:[{id:'wald',lines:['E|Zwei große Kulissen stehen fast fertig da: ein verschneiter Wald und ein Schloss.','P|Wie im Märchen!']}],
     sonst:[['E|Der gemalte Schnee glitzert im Licht der Lampen.'],['E|Am Schloss fehlt noch die Farbe.']]},

@@ -21,12 +21,12 @@ RAEUME.zuschauerraum={musik:'orchester',titel:'Zuschauerraum',bild:'img/szenen/z
      a:['Erst laut und kräftig, dann leicht und hoch','Erst leicht und hoch, dann laut und kräftig','Sie bleibt gleich'],
      klaenge:[{melodie:'marsch',fassung:'orchester'},{melodie:'rohrfloeten',fassung:'orchester'}],
      why:'G|Hör noch einmal: Der Marsch stampft kräftig, dann hüpfen die Flöten leicht und hoch.'},
-    nach:['G|Genau, ein richtiger Stimmungswechsel! Das ruft dir der Dirigent von unten zu.','G|Übrigens: Das hier lag in meinem falschen Notenstapel. Gehört es zu Tschaikowskis Blättern?'],
+    nach:['G|Genau, ein richtiger Stimmungswechsel!','G|Übrigens: Das hier lag in meinem falschen Notenstapel. Gehört es zu Tschaikowskis Blättern?'],
     hinweise:['P|Der Vorhang ist offen, jetzt wird mit dem Bühnenbild geprobt.','P|Erst klingt die Musik so, dann ganz anders. Wie genau?','P|Erst klingt es laut und kräftig, dann leicht und hoch. Sag das dem Dirigenten.']},
    /* Akt 4: zur Probebühne und zur Uraufführung */
    {id:'buehnentreppe',akt:4,art:'ausgang',x:140,y:72,cap:'Hinauf auf die Probebühne',darstellung:'platz',fuehrt:'Probebühne',flaeche:[[132,68,150,80]],zeige:{wenn:['akt3_ende']},ziel:['probebuehne','saal']},
    {id:'zur_loge',akt:4,art:'ausgang',x:132,y:50,cap:'Hinauf in die Loge',darstellung:'platz',fuehrt:'Loge',flaeche:[[122,40,146,66]],zeige:{wenn:['loge_frei']},ziel:['loge','tuer']},
    {id:'kronleuchter',art:'ansehen',x:80,y:12,cap:'Kronleuchter',flaeche:[[66,6,94,28]],
-    reaktionen:[{id:'koenig',wenn:['koenig_eingeladen'],lines:['E|Oben an der Kette des Kronleuchters sitzt der Mäusekönig und winkt dir stolz zu.','K|Der Platz ist wirklich der beste! Danke für die Einladung.']},{id:'licht',lines:['E|Über dem Saal hängt ein riesiger Kronleuchter mit vielen Kerzen.','P|Wer den wohl anzündet? Bestimmt jemand mit einer sehr langen Leiter.']}],
+    reaktionen:[{id:'koenig',wenn:['koenig_eingeladen'],lines:['E|Oben an der Kette des Kronleuchters sitzt der Mäusekönig und winkt dir stolz zu.','K|Der Platz ist wirklich der beste! Danke für die Einladung.']},{id:'licht',lines:['E|Über dem Saal hängt ein riesiger Kronleuchter mit vielen Lampen.','P|Wer den wohl anzündet? Bestimmt jemand mit einer sehr langen Leiter.']}],
     sonst:[['E|Die Kristalle funkeln.'],['E|Ganz still ist es im leeren Saal.']]},
    nuss(30,45,{art:'wissen',id:'raenge'},['E|Auf einem Rang sitzt ein winziger Nussknacker. Er flüstert: Die Plätze liegen in Rängen übereinander, damit alle auf die Bühne sehen.','P|Und ich sehe alles von ganz unten! Jetzt weiter.'])]};

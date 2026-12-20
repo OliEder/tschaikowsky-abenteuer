@@ -8,18 +8,29 @@ RAEUME.teestube={titel:'Teestube',bild:'img/szenen/teestube.jpg',fertig:false,we
    {id:'teedame',art:'gespraech',x:80,y:92,cap:'Teedame',figur:'teedame',
     start:[{knoten:'hallo'}],
     knoten:{
-     hallo:{lines:['L|Willkommen in meiner kleinen Teestube. Möchtest du eine Tasse Tee?','L|Der Samowar hält das Wasser den ganzen Tag heiß.'],optionen:[
-       {text:'Woher kommt der Tee?',weiter:'tee'},
+     /* Die Teedame kommt aus England (Entscheidung 19.12.2026) und hat in Sankt Petersburg den Karawanentee lieben gelernt. Sie spricht von sich nur kurz im Satz über den Tee;
+        mehr (das Heimweh, die Dose mit dem Tee von zu Hause) erzählt sie nur, wenn das Kind nachfragt. Kein Verweissatz: Wer die Herkunft des Tees gehört hat, bekommt die Frage nicht mehr
+        angeboten (nicht gelernt:tee_herkunft), dafür die Nachfrage nach England (braucht gelernt:tee_herkunft), bis auch sie beantwortet ist.
+        Die Antwort auf ihre Frage „Möchtest du eine Tasse Tee?“ (immer:true) hält zugleich welt.js davon ab, die beantwortete Nachfrage „der Form halber“ stehen zu lassen, wenn keine Frage übrig ist.
+        Nichts davon hängt am Rätsel oder am Fortschritt. */
+     hallo:{lines:['L|Willkommen in meiner kleinen Teestube. Möchtest du eine Tasse Tee?','L|Der Samowar hält das Wasser den ganzen Tag heiß.'],verweis:['L|Ja, bitte? Was darf es sein?'],optionen:[
+       {text:'Woher kommt der Tee?',nicht:['gelernt:tee_herkunft'],weiter:'tee'},
+       {text:'Vermissen Sie England manchmal?',braucht:['gelernt:tee_herkunft'],weiter:'heimweh'},
+       {text:'Gern, eine Tasse bitte!',immer:true,weiter:'tasse'},
        {text:'Auf Wiedersehen!',ende:true}]},
-     tee:{lines:['L|Mein Tee kommt aus China, auf einem langen Weg über Land, mit Kamelkarawanen.','L|Darum heißt er bei uns auch Karawanentee.'],wissen:'tee_herkunft',
-       verweis:['L|Woher der Tee kommt, steht in deinem Notizbuch.'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]}}},
+     tee:{lines:['L|Mein Tee kommt aus China, auf einem langen Weg über Land, mit Kamelkarawanen. Darum heißt er hier in Russland auch Karawanentee.','L|Ich komme aus England, wo der Tee mit Schiffen übers Meer kommt. Den Karawanentee habe ich erst hier lieben gelernt.'],wissen:'tee_herkunft',optionen:[
+       {text:'Vermissen Sie England manchmal?',weiter:'heimweh'},
+       {text:'Danke!',ende:true}]},
+     heimweh:{lines:['L|Manchmal, ja. An solchen Tagen hole ich die Dose mit dem Tee von zu Hause hervor.','L|Er ist schwarz und kräftig, mit einem Schuss Milch. Eine Tasse davon, und ich bin kurz wieder zu Hause.'],optionen:[
+       {text:'Das klingt gemütlich!',ende:true}]},
+     tasse:{lines:['L|Sehr gern! Hier, bitte schön.','L|Aber Vorsicht, die Tasse ist heiß!'],optionen:[
+       {text:'Danke schön!',ende:true}]}}},
    {id:'spieluhr',art:'hoeren',melodie:'chinesisch',fassung:'floete',nennt:true,flagge:'hat_gehoert',x:122,y:58,cap:'Spieluhr',e:'🎶',flaeche:[[114,48,130,66]],lines:[
      'E|Auf dem Tischchen steht ein Flötenspieler aus Holz, den die Teedame aufgezogen hat. Er spielt eine hohe, hüpfende Melodie, nur mit seiner Flöte.',
      'L|Das ist der Chinesische Tanz. Im Ballett steht er für den Tee.']},
    /* Stück A von Blatt 5: die Teekarte auf dem Tresen. Statt des Taktmittippens (später mit Zielkreis, Entwurf Akt 3) vorerst eine Hörfrage mit der Flötenfassung. */
    {id:'teekarte',art:'raetsel',x:102,y:68,cap:'Teekarte',flaeche:[[92,62,110,78]],braucht:['kennt:chinesisch'],gibt:'blatt5_a',flagge:'tee_gehoert',
-    sperrgrund:'P|Das ist die Teekarte der Teedame. Hast du schon die Spieluhr gehört? Dann frag sie doch nach dem Tanz.',
+    sperrgrund:'P|Das ist die Teekarte der Teedame. Hast du schon die Spieluhr gehört? Dann frag die Teedame nach dem Tanz.',
     nachFund:[{hat:['blatt5_b'],ohne:['blatt5_c'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_c'],ohne:['blatt5_b'],lines:['P|Noch ein Notenstück! Ob die zusammengehören?']},{hat:['blatt5_b','blatt5_c'],lines:['P|Jetzt hast du drei Stücke. Setz sie doch einmal zusammen!']}],
     raetsel:{choice:'Die Teedame lässt die Spieluhr noch einmal spielen. Wie klingt der Chinesische Tanz?',
      a:['Hoch und hüpfend','Tief und schwer','Langsam und ruhig'],

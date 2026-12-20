@@ -10,9 +10,9 @@ const ZIEL_AKT3=z=>['b1','b2','b3','b4','b5','b6'].every(b=>z.blaetter.includes(
 const ZIEL_AKT4=z=>['b1','b2','b3','b4','b5','b6','b7','b8'].every(b=>z.blaetter.includes(b)); // Akt 4: alle acht Blätter benannt (eigener Suchlauf ab dem Ende von Akt 3)
 const BLAETTER_GESAMT=8;
 const AKTE=[
- {akt:1,titel:'Ankunft und Auftrag',raeume:['foyer','theater_aussen','plakatwand','markt','buero','arbeitszimmer','buchladen_aussen','buchladen'],ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Zwei von Tschaikowskis Notenblättern liegen wieder auf seinem Pult. Die übrigen sind noch irgendwo in der Stadt verstreut.']},
- {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',raeume:['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'],ziel:ZIEL,freigegeben:true,ausblick:['E|Vier Notenblätter sind gefunden. Im Hafen wird eine geheimnisvolle Kiste aus Paris erwartet.']},
- {akt:3,titel:'Im Reich der Süßigkeiten',raeume:['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'],ziel:ZIEL_AKT3,freigegeben:true,ausblick:['E|Sechs Notenblätter liegen auf dem Pult, und die Celesta ist heil angekommen.']},
+ {akt:1,titel:'Ankunft und Auftrag',raeume:['foyer','theater_aussen','plakatwand','markt','buero','arbeitszimmer','buchladen_aussen','buchladen'],ziel:ZIEL_AKT1,freigegeben:true,ausblick:['E|Sechs Notenblätter fehlen noch. Sie sind irgendwo in der Stadt verstreut.']},
+ {akt:2,titel:'Durch den Schnee ins Süßigkeitenreich',raeume:['ballettsaal','zuschauerraum','orchestergraben','suesswaren_aussen','suesswaren','buehnenbau_aussen','buehnenbau'],ziel:ZIEL,freigegeben:true,ausblick:['E|Im Ballettsaal wartet der Ballettmeister Iwanow mit den Kindern.']},
+ {akt:3,titel:'Im Reich der Süßigkeiten',raeume:['kaffeehaus_aussen','kaffeehaus','teestube','hafen','instrumentenbauer_aussen','instrumentenbauer'],ziel:ZIEL_AKT3,freigegeben:true,ausblick:['E|Im Orchestergraben sitzt jetzt das ganze Orchester.']},
  {akt:4,titel:'Orchester und Uraufführung',raeume:['probebuehne','kulissenlager','loge'],ziel:ZIEL_AKT4,freigegeben:true,ausblick:['E|Alle acht Notenblätter liegen auf dem Pult, die Celesta klingt wieder, und der Nussknacker ist uraufgeführt.']}];
 /* Größe der Figuren gegen einen stehenden Erwachsenen (die Bilder in img/fig sind alle gleich hoch, die Menschen darauf nicht): der Pianist sitzt, die Kinder der
    Tanzgruppe sind so groß wie das Spielkind (1/1,22), am Kontrabass ragt die Schnecke über den Kopf des Bühnenbauers. Ohne Eintrag gilt 1. */

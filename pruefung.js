@@ -225,6 +225,9 @@ function pruefeGespraech(o,fe){
       for(const n of['wenn','nicht'])if(e[n]!==undefined&&!flaggen(e[n]))fe('start-Eintrag Nr. '+(i+1)+': '+n+' muss eine Liste von Flaggen sein')});
     const l=o.start[o.start.length-1];
     if(obj(l)&&(l.wenn!==undefined||l.nicht!==undefined))fe('start braucht als letzten Eintrag einen ohne Bedingung')}
+  const startKnoten=new Set((Array.isArray(o.start)?o.start:[]).filter(obj).map(e=>e.knoten)),letzter=Array.isArray(o.start)&&o.start.length&&obj(o.start[o.start.length-1])?o.start[o.start.length-1].knoten:null;
+  /* Begrüßung: der Start-Knoten ohne Bedingung und jeder Start-Knoten, der hallo… oder wieder… heißt. Ein Gespräch, das endet, endet: Keine Antwort führt dorthin zurück (ende:true). */
+  const begruessung=kid=>startKnoten.has(kid)&&(kid===letzter||/^(hallo|wieder)/.test(kid));
   for(const[kid,n]of Object.entries(K)){
     const m=t=>fe('Knoten '+kid+': '+t);
     if(!obj(n)){fe('Knoten '+kid+' ist kein Objekt');continue}
@@ -236,7 +239,7 @@ function pruefeGespraech(o,fe){
     if(n.vorspiel!==undefined&&!(obj(n.vorspiel)&&text(n.vorspiel.instrument)&&text(n.vorspiel.melodie)))m('vorspiel braucht instrument und melodie');
     else if(obj(n.vorspiel)&&!tempoOk(n.vorspiel.tempo))m('vorspiel: tempo muss eine ganze Zahl von 60 bis 400 sein (Millisekunden je Einheit)'); // jemand spielt eine Melodie auf einem Instrument (Einzeltöne) // Taktspiel der Ansicht; den Katalog prüft pruefeVerweise
     if(n.verweis!==undefined){
-      if(!text(n.wissen))m('verweis braucht wissen');
+      if(!text(n.wissen)&&!startKnoten.has(kid))m('verweis braucht wissen (oder ist die Anrede eines Start-Knotens für spätere Besuche)');
       if(Array.isArray(n.verweis)&&n.verweis.length)zl.push(...n.verweis);else m('verweis muss eine nichtleere Liste sein')}
     if(!(Array.isArray(n.optionen)&&n.optionen.length>=1&&n.optionen.length<=4)){m('optionen müssen 1 bis 4 Antworten sein');continue}
     n.optionen.forEach((a,i)=>{
@@ -245,6 +248,7 @@ function pruefeGespraech(o,fe){
       if(!text(a.text))ma('text fehlt');
       if((a.weiter!==undefined)===(a.ende===true))ma('genau eines von weiter und ende:true');
       if(a.weiter!==undefined&&!hatK(a.weiter))ma('weiter nennt unbekannten Knoten '+a.weiter);
+      else if(a.weiter!==undefined&&a.weiter!==kid&&begruessung(a.weiter))ma('führt zur Begrüßung '+a.weiter+' zurück (ein Schluss ist ende:true; die Anrede für spätere Besuche steht als verweis im Start-Knoten)');
       for(const f of['braucht','nicht','setzt'])if(a[f]!==undefined&&!flaggen(a[f]))ma(f+' muss eine Liste von Flaggen sein');
       if(a.gibt!==undefined&&!text(a.gibt))ma('gibt muss ein Text sein');
       if(a.akt_ende!==undefined&&!(Number.isInteger(a.akt_ende)&&a.akt_ende>=1))ma('akt_ende muss eine ganze Zahl ab 1 sein');

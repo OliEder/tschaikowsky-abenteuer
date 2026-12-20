@@ -10,18 +10,18 @@ RAEUME.hafen={titel:'Hafen',bild:'img/szenen/aussen-hafen.jpg',fertig:false,weit
     start:[{wenn:['kiste_uebergeben'],knoten:'danach'},{knoten:'hallo'}],
     knoten:{
      hallo:{lines:['F|Brr! Das da drüben ist das letzte Schiff vor dem Eis. Bald friert die Newa zu.','F|Die Matrosen laden noch schnell aus. Danach liegt das Schiff fest bis zum Frühling.'],wissen:'newa_eis',
-       verweis:['F|Das mit dem Eis steht schon in deinem Notizbuch. Schnell, schnell!'],optionen:[
+       verweis:['F|Ja? Schnell, schnell, das Schiff liegt bald fest!'],optionen:[
        {text:'Was ist in den Säcken?',weiter:'kakao'},
        {text:'Wartet hier eine Kiste aus Paris?',braucht:['blatt5_benannt'],nicht:['kiste_gefragt'],weiter:'kiste'},
        {text:'Auf Wiedersehen!',ende:true}]},
      /* K31d, Stück B von Blatt 6: Botengang. Die Kiste geht nur gegen Tschaikowskis Frachtbrief heraus; kiste_gefragt setzt erst die letzte Antwort */
-     kiste:{lines:['F|Die Kiste aus Paris? Die kam mit dem letzten Schiff vor dem Eis und steht dort drüben. Ich gebe sie nur gegen einen Frachtbrief heraus, den Herr Tschaikowski selbst unterschrieben hat.','F|Hol ihn bei ihm im Arbeitszimmer im Theater und bring ihn mir.'],optionen:[
+     kiste:{lines:['F|Die Kiste aus Paris? Die kam mit dem letzten Schiff vor dem Eis und steht dort drüben.','F|Ich gebe sie nur gegen einen Frachtbrief heraus, einen Zettel mit der Unterschrift von Herrn Tschaikowski. Den hat er in seinem Arbeitszimmer.'],optionen:[
        {text:'Ich hole den Brief!',setzt:['kiste_gefragt'],ende:true}]},
      danach:{lines:['F|Die Kiste ist beim Instrumentenbauer gut angekommen. Gut, dass der Brief stimmte!','F|Jetzt muss ich schnell weiter, das Schiff liegt bald fest.'],optionen:[
        {text:'Auf Wiedersehen!',ende:true}]},
      kakao:{lines:['F|Kakaobohnen! Daraus macht man Schokolade.','F|Die Bohnen wachsen weit weg in warmen Ländern. Das Schiff kommt über Spanien.'],wissen:'kakao',
-       verweis:['F|Kakao für Schokolade, das steht schon in deinem Notizbuch.'],optionen:[
-       {text:'Danke!',weiter:'hallo'}]}}},
+       verweis:['F|Aus den Bohnen macht man Schokolade, sie kommen mit dem Schiff über Spanien.'],optionen:[
+       {text:'Danke!',ende:true}]}}},
    {id:'matrose',art:'hoeren',melodie:'spanisch',fassung:'hafen',nennt:true,flagge:'hat_gehoert',x:118,y:92,cap:'Matrose',figur:'matrose',lines:[
      'E|Ein Matrose sitzt auf einem Sack und zupft seine Gitarre, damit ihm warm wird. Dazu klappern Kastagnetten und eine Trompete spielt feurig mit.',
      'M|Das ist der Spanische Tanz! Im Ballett tanzt dazu die Schokolade.']},

@@ -688,8 +688,8 @@ test('Grischa, spätere Besuche: je Stand ein Gruß; jede Begrüßung hat Antwor
   /* Theaterfrage, Nachfragen und Papier nur dort, wo sie passen: früh (gerannt) und beim Strahlen (vor dem Fund des Schlosses); ab Akt 2 ist das Schloss offen */
   for(const n of['wieder3','wieder4','wieder5'])for(const[kid,nd]of Object.entries(grischa().knoten))if(kid.startsWith(n))assert.ok(!nd.optionen.some(a=>THEATER.test(a.text)||SCHLOSS.test(a.text)),kid);
   const z2=nachGeschenk();Object.assign(z2.flaggen,FENSTER.wieder2);delete z2.flaggen['geklaert:jahr1892'];assert.equal(gruss(z2),'wieder2_a');
-  assert.ok(optTexte(z2,'wieder2_a').includes('Ich suche jemanden vom Theater. Kennen Sie da wen?'),'passt zu „Du strahlst ja richtig!“');
-  spiele(z2,'wieder2_a','Ich suche jemanden vom Theater. Kennen Sie da wen?','Danke für den Tipp, Grischa!');
+  assert.ok(optTexte(z2,'wieder2_a').includes('Kaufen auch Leute vom Theater bei Ihnen ein, Grischa?'),'passt zu „Du strahlst ja richtig!“');
+  spiele(z2,'wieder2_a','Kaufen auch Leute vom Theater bei Ihnen ein, Grischa?','Danke für den Tipp, Grischa!');
   assert.equal(gruss(z2),'wieder2_b');assert.ok(optTexte(z2,'wieder2_b').includes('Nur halb: Das Zahlenschloss im Büro klemmt noch.'));
   assert.ok(!optTexte(z2,'wieder2_b').some(t=>THEATER.test(t)));
   spiele(z2,'wieder2_b','Nur halb: Das Zahlenschloss im Büro klemmt noch.','Danke, Grischa!');
@@ -730,7 +730,7 @@ test('Grischa: Texte kurz und warm, Sprecher D, P, E, nichts „leicht“ oder �
   assert.equal(RAEUME.markt.fertig,false);
 });
 test('Grischa: Mandeln und die Scharmanka; die Leerklicks am Markt wiederholen die Mandeln nicht',()=>{
-  const t=zeilen(grischa());assert.ok((t.match(/Mandeln/g)||[]).length<=2);assert.match(t,/Scharmanka/);assert.match(t,/Konzert im Frühjahr/);
+  const t=zeilen(grischa());assert.ok((t.match(/Mandeln/g)||[]).length<=2);assert.match(t,/Scharmanka/);assert.match(t,/Walze mit kleinen Stiften/);
 });
 test('Regel: kein Versteck schenkt ein Melodieinstrument; die Flöte kommt nur vom Drehorgelspieler',()=>{
   for(const[rid,o]of alleOrte())if(o.art==='versteck'&&o.lohn.art==='instrument')assert.equal(KATALOG.instrumente[o.lohn.id].art,'schlag',rid);
@@ -749,7 +749,7 @@ const zeilenText=o=>JSON.stringify(o);
 test('Plakat: keine Ballerina und keine Tänzerin auf dem Plakat; der Nussknacker mit Clara vor dem Weihnachtsbaum; der Wortlaut auf dem Plakat bleibt',()=>{
   const gross=ort('theater_aussen','plakat'),t=zeilenText([gross.reaktionen,gross.sonst,GEGENSTAENDE.plakat.ansehen]);
   assert.ok(!/Ballerina|Tänzerin|Zehenspitzen/.test(t),t);assert.match(t,/Nussknacker/);assert.match(t,/Clara/);assert.match(t,/Weihnachtsbaum/);
-  const p=gross.reaktionen[0].lines.join(' ');assert.match(p,/Der Nussknacker\. Ballett in zwei Akten\. Musik: P\. Tschaikowski\./);
+  const p=gross.reaktionen[0].lines.join(' ');assert.match(p,/Der Nussknacker, ein Ballett in zwei Akten, mit Musik von Tschaikowski\./); // vorgelesen (Durchsicht 19.12.2026), das Bild trägt „Musik: P. Tschaikowski“
   assert.ok(!('oben'in GEGENSTAENDE.plakat.schau)&&!('unten'in GEGENSTAENDE.plakat.schau),'der Text steht im Bild');
   assert.equal(RAEUME.theater_aussen.fertig,false);assert.equal(RAEUME.plakatwand.fertig,false);
 });

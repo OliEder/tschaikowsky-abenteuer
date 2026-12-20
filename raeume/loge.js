@@ -9,7 +9,7 @@ RAEUME.loge={musik:'orchester',titel:'Loge',bild:'img/szenen/loge.jpg',fertig:fa
    {id:'tsch_loge',art:'gespraech',x:146,y:95,cap:'Tschaikowski',flaeche:[[130,82,160,100]],
     start:[{wenn:['akt4_ende'],knoten:'danach'},{wenn:['finale'],knoten:'zettel'},{knoten:'platz'}],
     knoten:{
-     platz:{lines:['E|Die Uraufführung! Der Saal ist voll, die Lichter gehen aus. Du sitzt neben Tschaikowski in der Loge, Pip auf der Brüstung.','K|Pst! Ich sitze oben an der Kette des Kronleuchters. Von hier sieht man am besten!'],optionen:[
+     platz:{lines:['E|Die Uraufführung! Der Saal ist voll, die Lichter gehen aus. Du sitzt neben Tschaikowski in der Loge, Pip auf der Brüstung.','K|Psst! Ich sitze oben an der Kette des Kronleuchters. Von hier sieht man am besten!'],optionen:[
        {text:'Und was spielen sie?',weiter:'programm'}]},
      programm:{lines:['T|Hier ist der Programmzettel mit den acht Stücken, in der Reihenfolge des Balletts. Such dir aus, was du hören möchtest.','T|Auf der Bühne siehst du zu jedem Stück ein Zeichen. Tipp es an, dann spielt das Orchester.'],optionen:[
        {text:'Vorhang auf!',setzt:['finale'],ende:true}]},
@@ -18,11 +18,11 @@ RAEUME.loge={musik:'orchester',titel:'Loge',bild:'img/szenen/loge.jpg',fertig:fa
        {text:'Ist die Aufführung zu Ende?',weiter:'applaus'}]},
      applaus:{lines:['E|Der Vorhang fällt, und im Saal brandet Applaus auf. Tschaikowski steht auf und verbeugt sich.','T|Danke dir! Ohne dich gäbe es heute keine Musik. Acht Blätter, alle Tänze und eine heile Celesta!'],optionen:[
        {text:'Wie war es damals wirklich?',weiter:'echt'}]},
-     echt:{lines:['T|Die wirkliche Uraufführung war im Dezember im Mariinski-Theater in Sankt Petersburg.','T|Heute führt man es vielerorts zur Weihnachtszeit auf.'],wissen:'urauffuehrung',
-       verweis:['T|Die wirkliche Uraufführung steht in deinem Notizbuch.'],optionen:[
+     echt:{lines:['T|Die wirkliche Uraufführung war im Dezember im Mariinski-Theater in Sankt Petersburg.','T|Heute führt man das Ballett vielerorts zur Weihnachtszeit auf.'],wissen:'urauffuehrung',
+       verweis:['T|Die echte Uraufführung war im Dezember im Mariinski-Theater.'],optionen:[
        {text:'Ein schönes Ende!',weiter:'schluss'}]},
      schluss:{lines:['T|Jetzt ist das Abenteuer zu Ende, und du hast es möglich gemacht. Danke, dass du dabei warst!','P|Und das Notizbuch kann dir zeigen, was wir alles gefunden haben.'],wissen:'akt4',
-       verweis:['T|Was wir in diesem Akt entdeckt haben, steht in deinem Notizbuch.'],optionen:[
+       verweis:['T|Das Abenteuer ist zu Ende. Danke, dass du dabei warst!'],optionen:[
        {text:'Das war ein tolles Abenteuer!',setzt:['akt4_ende','spiel_ende'],akt_ende:4,ende:true}]},
      danach:{lines:['T|Schau dich ruhig noch einmal um. Du kannst alle Orte wieder besuchen und alle Stücke noch einmal hören.','T|Vielleicht findest du noch einen Nussknacker, den du bisher übersehen hast.'],optionen:[
        {text:'Das mache ich!',ende:true}]}}},
@@ -36,5 +36,5 @@ RAEUME.loge={musik:'orchester',titel:'Loge',bild:'img/szenen/loge.jpg',fertig:fa
    {id:'prog7',art:'hoeren',melodie:'walzer',fassung:'orchester',flagge:'prog_gehoert:walzer',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:129,y:76,cap:'7. Blumenwalzer',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:walzer']},lines:['E|Der Blumenwalzer: eins, zwei, drei, weit und schwingend.']},
    {id:'prog8',art:'hoeren',melodie:'zuckerfee',fassung:'orchester',flagge:'prog_gehoert:zuckerfee',probe:{wenn:['finale'],pause:['E|Der Vorhang ist noch zu. Die Aufführung beginnt gleich.']},x:154,y:76,cap:'8. Tanz der Zuckerfee',e:'🎶',zeige:{wenn:['akt3_ende','buehnenbild_steht','finale','kennt:zuckerfee']},lines:['E|Der Tanz der Zuckerfee: Die Celesta glitzert wie Zucker.']},
    {id:'kronleuchter_loge',art:'ansehen',x:73,y:12,cap:'Kronleuchter',flaeche:[[60,2,88,26]],
-    reaktionen:[{id:'koenig',wenn:['koenig_eingeladen'],lines:['E|Oben an der Kette des Kronleuchters sitzt der Mäusekönig und winkt dir stolz zu.','K|Der Platz ist wirklich der beste! Danke für die Einladung.']},{id:'licht',lines:['E|Über dem Saal hängt ein riesiger Kronleuchter mit vielen Kerzen.','P|Wer den wohl anzündet? Bestimmt jemand mit einer sehr langen Leiter.']}],
+    reaktionen:[{id:'koenig',wenn:['koenig_eingeladen'],lines:['E|Oben an der Kette des Kronleuchters sitzt der Mäusekönig und winkt dir stolz zu.','K|Der Platz ist wirklich der beste! Danke für die Einladung.']},{id:'licht',lines:['E|Über dem Saal hängt ein riesiger Kronleuchter mit vielen Lampen.','P|Wer den wohl anzündet? Bestimmt jemand mit einer sehr langen Leiter.']}],
     sonst:[['E|Die Kristalle funkeln.']]}]};

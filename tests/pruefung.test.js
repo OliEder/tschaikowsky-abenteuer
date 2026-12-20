@@ -345,7 +345,7 @@ const gespraechsWelt=()=>{
     knoten:{
       hallo:{lines:['T|Guten Tag!'],optionen:[{text:'Was lesen Sie?',weiter:'buch'},{text:'Tschüs.',ende:true}]},
       wieder:{lines:['T|Schön, dass du wieder da bist.'],optionen:[{text:'Tschüs.',ende:true}]},
-      buch:{lines:['T|Nussknacker.','T|Von Hoffmann.'],wissen:'hoffmann',verweis:['T|Steht im Notizbuch.'],optionen:[{text:'Danke.',setzt:['bekannt'],gibt:'zettel',weiter:'hallo'}]}}});
+      buch:{lines:['T|Nussknacker.','T|Von Hoffmann.'],wissen:'hoffmann',verweis:['T|Steht im Notizbuch.'],optionen:[{text:'Danke.',setzt:['bekannt'],gibt:'zettel',ende:true}]}}});
   R.b.orte.find(o=>o.id==='raetsel').klaert=['hoffmann'];
   return R};
 const gIn=R=>R.b.orte.find(o=>o.id==='g');
@@ -406,7 +406,7 @@ test('Suchlauf: ein Weg, der ein Gespräch braucht (Flagge und Wissen auf dem Pf
 
 test('Suchlauf: eine Antwort, die erst nach einer anderen sichtbar wird, ist erreichbar',()=>{
   const R=gespraechsWelt();
-  gIn(R).knoten.hallo.optionen.splice(1,0,{text:'Zweite Frage',braucht:['bekannt'],setzt:['zweite'],ende:true});
+  gIn(R).knoten.wieder.optionen.splice(0,0,{text:'Zweite Frage',braucht:['bekannt'],setzt:['zweite'],ende:true}); // nach dem Schluss beginnt das Gespräch beim nächsten Ansprechen in wieder
   R.b.orte.push({id:'tuer2',art:'ausgang',x:1,y:1,cap:'T2',ziel:['a','von_b'],braucht:['zweite'],sperrgrund:'P|Zu.'});
   assert.deepEqual(PRUEFUNG.pruefen(R,KOMBI,START),[]);
   assert.deepEqual(PRUEFUNG.loesbar(R,KOMBI,START,ziel).nie,[]);
@@ -1997,7 +1997,7 @@ test('prüfen (B16): Räume je Akt sind bekannte Räume, jeder in genau einem Ak
 const SPIELORT=()=>({id:'gs',art:'ansehen',x:60,y:60,cap:'Glockenspiel',zeige:{wenn:['instrument:glockenspiel']},spielbar:'glockenspiel',spielsaetze:JSON.parse(JSON.stringify(require('./beispielwelt.js').SPIELSAETZE)),reaktionen:[{id:'r',immer:true,lines:['E|Da steht es.']}]});
 /* das Geschenk kommt im Raum b, sonst ändert die Antwort nichts; der Spielort steht im Raum a */
 const grossWelt=(geschenk=true,spielort=true)=>{const R=gehoertWelt();
-  if(geschenk)tschIn(R).knoten.hallo.optionen.unshift({text:'Darf ich es haben?',setzt:['instrument:glockenspiel'],weiter:'hallo'});
+  if(geschenk)tschIn(R).knoten.hallo.optionen.unshift({text:'Darf ich es haben?',setzt:['instrument:glockenspiel'],ende:true});
   if(spielort)R.a.orte.push(SPIELORT());return R};
 const katGross=()=>{const K=katGehoert();K.instrumente.glockenspiel.gross=true;return K};
 test('prüfen: ein großes Instrument mit Spielort (zeige wenn instrument:<id>) ist gültig; der Spielort liest nur sein eigenes Instrument und nur in zeige.wenn',()=>{

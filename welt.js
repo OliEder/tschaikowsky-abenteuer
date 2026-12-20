@@ -201,7 +201,10 @@ const WELT=(()=>{
      Eine Antwort ist ausgeschöpft, wenn sie nichts Neues setzt oder gibt, kein Akt endet, sie nicht immer:true trägt (Wiederhol-Wunsch) und ihr Zielknoten gehört ist,
      sein Wissen gelesen, ohne takt und vorspiel, und jede seiner Antworten wieder ausgeschöpft ist (ein Abschied mit ende, der Weg zurück zu einem Startknoten und ein
      Knoten auf dem eigenen Weg zählen als ausgeschöpft). knoten() lässt ausgeschöpfte Fragen weg: Abschiede und der Weg zurück zum Startknoten bleiben immer;
-     bliebe von den Fragen keine übrig, bleibt die erste der Form halber. Die Fragen ändern keinen Zustand, darum ändert das weder Suchlauf noch Fortschritt. */
+     bliebe gar nichts übrig (auch kein Abschied), bleibt die erste der Form halber; sonst verschwindet jede erledigte Frage (Entscheidung 18.12.2026, Grundregel 5; Durchsicht 19.12.2026).
+     Die Fragen ändern keinen Zustand, darum ändert das weder Suchlauf noch Fortschritt.
+     Ein Gespräch beginnt nach dem Schluss nicht wieder bei der Begrüßung: Eine Antwort, die zum Start-Knoten zurückführen würde, ist ein Schluss (ende:true; pruefung.js lehnt den Rückweg ab).
+     Ein Start-Knoten mit verweis (und ohne wissen) spricht beim nächsten Ansprechen, nachdem das Kind darin eine Antwort gewählt hat, den verweis statt seiner Zeilen: eine kurze, neutrale Anrede. */
   const gehoertK=(z,id,kid)=>einfach(z.gesehen)&&Array.isArray(z.gesehen[key(z.raum,id)])&&z.gesehen[key(z.raum,id)].includes('k:'+kid);
   const startKnotenVon=o=>new Set((Array.isArray(o.start)?o.start:[]).map(s=>s&&s.knoten));
   function ausgeschoepft(z,o,id,kid,i,a,starts,weg){
@@ -219,12 +222,12 @@ const WELT=(()=>{
     const frage=a=>!!a.weiter&&!starts.has(a.weiter),weg=new Set([kid]);
     const raus=new Set(da.filter(([a,i])=>frage(a)&&ausgeschoepft(z,o,id,kid,i,a,starts,weg)).map(([,i])=>i));
     const rest=da.filter(([,i])=>!raus.has(i));
-    if(raus.size&&!rest.some(([a])=>frage(a))){const erste=da.find(([,i])=>raus.has(i));rest.push(erste);rest.sort((x,y)=>x[1]-y[1])}
+    if(raus.size&&!rest.length){const erste=da.find(([,i])=>raus.has(i));rest.push(erste);rest.sort((x,y)=>x[1]-y[1])}
     return rest.map(([a,i])=>({i,text:a.text,...(Number.isInteger(a.akt_ende)?{akt_ende:a.akt_ende}:{})}))} // akt_ende (K31): die Ansicht entscheidet vor dem Wählen, ob der nächste Akt freigegeben ist
   function knoten(z,R,id,kid){
     const o=ort(R,z.raum,id),n=knotenVon(o,kid);
     if(!n)throw new Error('Knoten fehlt: '+key(z.raum,id)+'.'+kid);
-    const bekannt=!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen];
+    const bekannt=(!!n.wissen&&!!z.flaggen['gelernt:'+n.wissen])||(!n.wissen&&Array.isArray(n.verweis)&&startKnotenVon(o).has(kid)&&gehoertK(z,id,kid)); // Wissen gelesen, oder die Anrede eines Start-Knotens, auf die das Kind schon geantwortet hat
     return{art:'knoten',id:kid,lines:bekannt&&n.verweis?n.verweis:n.lines,wissen:bekannt?null:n.wissen||null,wiederholt:bekannt,
       optionen:offeneAntworten(z,o,id,kid,n),...(Array.isArray(n.leuchtet)?{leuchtet:n.leuchtet}:{}),
       ...(einfach(n.takt)?{takt:n.takt}:{}),...(einfach(n.vorspiel)?{vorspiel:n.vorspiel}:{}),...(typeof n.zeigt==='string'?{zeigt:n.zeigt}:{})}}

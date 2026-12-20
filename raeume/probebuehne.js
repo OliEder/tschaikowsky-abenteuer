@@ -17,19 +17,19 @@ RAEUME.probebuehne={titel:'Probebühne',bild:'img/szenen/probebuehne.jpg',fertig
        {text:'Bis später!',ende:true}]},
      celesta:{lines:['T|Jetzt darfst du es wissen: Das hier ist die Celesta, mein Geheimnis. Ich spiele dir den Anfang eines Tanzes darauf vor.','T|Hör genau hin, wie zart sie klingt.'],vorspiel:{instrument:'celesta',melodie:'zuckerfee'},optionen:[
        {text:'Wie schön!',weiter:'vergleich'}]},
-     vergleich:{lines:['T|Und jetzt vergleiche selbst: Klingt es wie ein Klavier, wie eine Harfe oder wie die Celesta? Tipp die Celesta an, dann probierst du es aus.'],optionen:[
+     vergleich:{lines:['T|Gleich spiele ich dieselbe Melodie auf Klavier, Harfe und Celesta. Tipp die Celesta an, dann geht es los!'],optionen:[
        {text:'Das mache ich!',setzt:['celesta_darf'],ende:true}]},
      generalprobe:{lines:['E|Alle acht Blätter liegen auf dem Pult, und die Generalprobe beginnt. Das Orchester spielt den Tanz der Zuckerfee, und alle warten auf die Celesta.','E|Doch statt des zarten Glitzerns kommt nur ein dumpfes Klopfen.'],optionen:[
        {text:'Was ist passiert?',weiter:'oeffnen'}]},
      oeffnen:{lines:['T|Das klingt ja schrecklich! Ich schaue nach.','E|Tschaikowski öffnet die Celesta. Im Kasten liegen ein Käsekrümel und ein Zettel mit einer Krone.'],optionen:[
        {text:'Was steht auf dem Zettel?',weiter:'zettel'}]},
-     zettel:{lines:['P|Das ist die Schrift des Mäusekönigs! Er hat ein Klangplättchen mitgenommen.'],optionen:[
+     zettel:{lines:['P|Da steht: „Das Plättchen gehört jetzt mir! Der Mäusekönig.“ Das ist seine Schrift!'],optionen:[
        {text:'Können wir ein neues bauen lassen?',weiter:'neu'}]},
      neu:{lines:['T|Der Instrumentenbauer könnte ein neues anfertigen, aber das dauert Tage. So lange können wir nicht warten.','P|Dann holen wir das Plättchen zurück! Ich kenne den Weg durch das Kulissenlager unter der Bühne.'],optionen:[
        {text:'Dann los!',setzt:['celesta_kaputt'],ende:true}]},
      hilfe:{lines:['T|Ohne das Klangplättchen kann die Celesta nicht spielen. Der Mäusekönig sitzt im Kulissenlager, die Luke dorthin ist am linken Bühnenrand.'],optionen:[
        {text:'Ich hole es zurück!',ende:true}]},
-     repariert:{lines:['T|Hör nur, die Zuckerfee klingt wieder! Du hast es geschafft.','T|Jetzt kann es beginnen. Komm in den Zuschauerraum, die Uraufführung wartet!'],vorspiel:{instrument:'celesta',melodie:'zuckerfee'},optionen:[
+     repariert:{lines:['T|Hör nur, die Zuckerfee klingt wieder! Du hast es geschafft.','T|Jetzt kann es beginnen. Komm in den Zuschauerraum, die Uraufführung wartet, die allererste Aufführung!'],vorspiel:{instrument:'celesta',melodie:'zuckerfee'},optionen:[
        {text:'Auf zur Uraufführung!',setzt:['loge_frei'],ende:true}]}}},
    /* Blatt 8 Stück B (Entwurf: Klavier oder Celesta?; gebaut als Zuordnen Klavier, Harfe, Celesta mit demselben Anfang) */
    {id:'celesta_b',art:'raetsel',x:86,y:62,cap:'Celesta',zeige:{wenn:['akt3_ende'],nicht:['generalprobe']},braucht:['celesta_darf'],gibt:'blatt8_b',flagge:'klangvergleich',
@@ -42,11 +42,11 @@ RAEUME.probebuehne={titel:'Probebühne',bild:'img/szenen/probebuehne.jpg',fertig
     nach:['T|Alle drei erkannt! Und sieh nur: Im Notenkasten der Celesta lag die ganze Zeit ein Notenstück.'],
     hinweise:['P|Tschaikowski spielt dieselbe Melodie auf drei Instrumenten.','P|Jedes Instrument hat seine eigene Klangfarbe.','P|Die Harfe klingt weich und lang, das Klavier voll und rund, die Celesta zart wie Glas.']},
    {id:'luecke',art:'raetsel',x:86,y:62,cap:'Celesta',zeige:{wenn:['generalprobe','celesta_kaputt'],nicht:['luecke_gefunden']},flagge:'luecke_gefunden',
-    raetsel:{choice:'Tschaikowski spielt die Tonleiter auf der Celesta, von unten nach oben: c, d, … dumpf, f, g. Das dritte Plättchen fehlt, es lag zwischen einem längeren und einem kürzeren Nachbarn. Wie lang muss das fehlende sein?',
-     a:['Kürzer als das vom d und länger als das vom f','Länger als alle anderen Plättchen','Kürzer als alle anderen Plättchen'],
-     why:'T|Denk an die Reihe: Je kürzer ein Plättchen, desto höher klingt es. Das fehlende klingt zwischen dem d und dem f.'},
+    raetsel:{choice:'Tschaikowski spielt die Plättchen von unten nach oben. Beim dritten klingt es nur dumpf: Da fehlt eins! Es lag zwischen einem längeren und einem kürzeren Nachbarn. Wie lang muss das fehlende sein?',
+     a:['Kürzer als das zweite und länger als das vierte','Länger als alle anderen Plättchen','Kürzer als alle anderen Plättchen'],
+     why:'T|Denk an die Reihe: Je kürzer ein Plättchen, desto höher klingt es. Das fehlende klingt zwischen dem zweiten und dem vierten.'},
     nach:['T|Genau! Das fehlende Plättchen ist mittellang. Wir brauchen es zurück, damit die Tonleiter wieder stimmt.'],
-    hinweise:['P|Die Tonleiter hat eine Lücke.','P|Lange Plättchen klingen tief, kurze hoch. Wo liegt die Lücke?','P|Die Lücke liegt zwischen d und f. Das Plättchen muss also kürzer als das d und länger als das f sein.']},
+    hinweise:['P|Die Tonleiter hat eine Lücke.','P|Lange Plättchen klingen tief, kurze hoch. Wo liegt die Lücke?','P|Die Lücke liegt zwischen dem zweiten und dem vierten Plättchen. Das fehlende muss also kürzer als das zweite und länger als das vierte sein.']},
    {id:'reparatur',art:'raetsel',x:86,y:62,cap:'Celesta',zeige:{wenn:['generalprobe','luecke_gefunden'],nicht:['celesta_repariert']},braucht:['plaettchen_da'],mit:'plaettchen',nimmt:true,flagge:'celesta_repariert',
     sperrgrund:'P|Hier fehlt das Plättchen. Das hat der Mäusekönig im Kulissenlager.',
     raetsel:{reihenfolge:'plaettchen',instrument:'celesta',frage:['T|Setz das Plättchen in die Reihe und stimm die Tonleiter ab! Tipp die Plättchen an, dann klingen sie. Die langen liegen links, die kurzen rechts.'],
@@ -57,7 +57,7 @@ RAEUME.probebuehne={titel:'Probebühne',bild:'img/szenen/probebuehne.jpg',fertig
     hinweise:['P|Das Plättchen passt in die Lücke der Tonleiter.','P|Tipp die Plättchen an. Welches klingt tief, welches hoch?','P|Das längste Plättchen klingt am tiefsten. Leg sie von der längsten bis zur kürzesten.']},
    {id:'celesta_fertig',art:'ansehen',x:86,y:62,cap:'Celesta',zeige:{wenn:['generalprobe','luecke_gefunden','celesta_repariert']},
     reaktionen:[{id:'heil',lines:['E|Die Celesta ist wieder heil. Jedes Plättchen sitzt an seinem Platz.','P|Hör nur, wie sie glitzert!']}],
-    sonst:[['E|Die Celesta schimmert im Lampenlicht.'],['P|Pst, sie ist unser Geheimnis!']]},
+    sonst:[['E|Die Celesta schimmert im Lampenlicht.'],['P|Psst, sie ist unser Geheimnis!']]},
    {id:'kiste',art:'ansehen',x:42,y:72,cap:'Kiste mit Stroh',flaeche:[[26,62,58,80]],
     reaktionen:[{id:'schiff',lines:['E|Eine Holzkiste voller Stroh. Auf dem Schild ist ein Segelschiff gemalt.','P|Das ist die Kiste aus Paris! Das Stroh hat die Celesta auf der langen Reise geschützt.']}],
     sonst:[['E|Im Stroh raschelt es. Es war nur ein Strohhalm.'],['P|Weiches Stroh! Fast zu schade für Kisten.']]},
