@@ -147,6 +147,6 @@ Oben die Gegenstände der Tasche aus den Daten (`raeume/gegenstaende.js`; „Geg
 
 | Datei | Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
-| `img/harfe.svg` | SVG | 0,3 | Harfe als goldene Umrisszeichnung (bisherige Reise). | `CH[6].steps[1].explore[0].img` |
-| `img/held.svg` | SVG | 0,4 | Einfache Spielfigur als Zeichnung (Kopf mit braunen Haaren, blaues Kleid), Platzhalter. | `ansicht/zustand.js` |
+| `img/harfe.svg` | SVG | 0,3 | Harfe als goldene Umrisszeichnung (bisherige Reise). | `CH[6].steps[1].explore[0].img`, `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)` |
+| `img/held.svg` | SVG | 0,4 | Einfache Spielfigur als Zeichnung (Kopf mit braunen Haaren, blaues Kleid), Platzhalter. | `ansicht/zustand.js`, `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)` |
 | `img/anim/plakat-ecke-theater.webp` | 704×88 | 17 | Lose Plakatecke vor dem Theater, wippt (8 Bilder à 88×88, brauchbar sind die Bilder 0 bis 2). | `theater_aussen.bilder[1 (wenn blatt2_suche; nicht plakat_ab)].bildfolge.bild` |

@@ -57,14 +57,14 @@ Ein Bild je Zeile, nach Namen geordnet, Varianten desselben Orts stehen beieinan
 
 | Datei | Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
-| `img/karte.jpg` | 1280×714 | 324 | Stadtplan von Sankt Petersburg 1892 in der Vogelschau mit Wahrzeichen und Fluss (Hintergrund der Karte). | `ansicht/karte.js` |
-| `img/portraet.jpg` | 320×320 | 23 | Porträt Tschaikowskis (älterer Herr mit weißem Haar und Bart, Fliege) für Sprechblasen der bisherigen Reise. | `data.js` |
-| `img/szene0.jpg` | 1280×714 | 162 | Kapitel 1 der bisherigen Reise: Weihnachtsmarkt bei Vollmond mit Schneefläche, links und rechts Buden. | `app.js (Nummer)` |
-| `img/szene1.jpg` | 1280×714 | 288 | Kapitel 2: Zimmer mit Bücherregal, Klavier, Kerzenleuchter und rotem Teppich, Bogenfenster mit Schnee. | `app.js (Nummer)` |
-| `img/szene2.jpg` | 1280×714 | 267 | Kapitel 3: Rotes Zimmer mit Vorhängen, Bildern an der Wand und Schreibtisch. | `app.js (Nummer)` |
-| `img/szene3.jpg` | 1280×714 | 216 | Kapitel 4: verschneiter Tannenwald in der Dämmerung. | `app.js (Nummer)` |
-| `img/szene4.jpg` | 1280×714 | 242 | Kapitel 5: Süßigkeitenreich mit Zuckerstangen, Zuckerschloss und gestreiftem Weg. | `app.js (Nummer)` |
-| `img/szene5.jpg` | 1280×714 | 261 | Kapitel 6: Bühne mit Zuckerstangen-Säulen und Scheinwerferlicht. | `app.js (Nummer)` |
-| `img/szene6.jpg` | 1280×714 | 183 | Kapitel 7: blauer Raum mit Werkbank und Instrumenten an der Wand (Celesta-Werkstatt). | `app.js (Nummer)` |
-| `img/szene7.jpg` | 1280×714 | 256 | Kapitel 8: Orchestergraben mit Stühlen und aufgeschlagenem Notenpult. | `app.js (Nummer)` |
-| `img/szene8.jpg` | 1280×714 | 214 | Kapitel 9: Bühne mit geöffnetem roten Vorhang und Zuschauerköpfen im Vordergrund. | `app.js (Nummer)` |
+| `img/karte.jpg` | 1280×714 | 324 | Stadtplan von Sankt Petersburg 1892 in der Vogelschau mit Wahrzeichen und Fluss (Hintergrund der Karte). | `ansicht/karte.js`, `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)` |
+| `img/portraet.jpg` | 320×320 | 23 | Porträt Tschaikowskis (älterer Herr mit weißem Haar und Bart, Fliege) für Sprechblasen der bisherigen Reise. | `data.js`, `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)` |
+| `img/szene0.jpg` | 1280×714 | 162 | Kapitel 1 der bisherigen Reise: Weihnachtsmarkt bei Vollmond mit Schneefläche, links und rechts Buden. | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |
+| `img/szene1.jpg` | 1280×714 | 288 | Kapitel 2: Zimmer mit Bücherregal, Klavier, Kerzenleuchter und rotem Teppich, Bogenfenster mit Schnee. | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |
+| `img/szene2.jpg` | 1280×714 | 267 | Kapitel 3: Rotes Zimmer mit Vorhängen, Bildern an der Wand und Schreibtisch. | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |
+| `img/szene3.jpg` | 1280×714 | 216 | Kapitel 4: verschneiter Tannenwald in der Dämmerung. | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |
+| `img/szene4.jpg` | 1280×714 | 242 | Kapitel 5: Süßigkeitenreich mit Zuckerstangen, Zuckerschloss und gestreiftem Weg. | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |
+| `img/szene5.jpg` | 1280×714 | 261 | Kapitel 6: Bühne mit Zuckerstangen-Säulen und Scheinwerferlicht. | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |
+| `img/szene6.jpg` | 1280×714 | 183 | Kapitel 7: blauer Raum mit Werkbank und Instrumenten an der Wand (Celesta-Werkstatt). | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |
+| `img/szene7.jpg` | 1280×714 | 256 | Kapitel 8: Orchestergraben mit Stühlen und aufgeschlagenem Notenpult. | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |
+| `img/szene8.jpg` | 1280×714 | 214 | Kapitel 9: Bühne mit geöffnetem roten Vorhang und Zuschauerköpfen im Vordergrund. | `ansicht/harfe/seite.js (Ordner)`, `ansicht/raetsel/harfe.js (Ordner)`, `app.js (Nummer)` |

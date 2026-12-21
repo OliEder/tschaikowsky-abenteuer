@@ -9,6 +9,7 @@
 const { test, expect } = require('@playwright/test');
 const { fehlerSammeln, ohneNummer, ort, starte, titel, vermiss } = require('./hilfen/basis');
 const { loesePuzzle } = require('./hilfen/puzzle');
+const { stimmeHarfe } = require('./hilfen/harfe');
 const { KARTE, KOMBI, RAEUME, standNachAkt2 } = require('./hilfen/akt3');
 const REIHE = ['ballettsaal', 'kaffeehaus_aussen', 'kaffeehaus', 'teestube', 'hafen', 'instrumentenbauer_aussen', 'instrumentenbauer', 'arbeitszimmer'];
 const AKT3_RAEUME = ['kaffeehaus_aussen', 'kaffeehaus', 'teestube', 'hafen', 'instrumentenbauer_aussen', 'instrumentenbauer'];
@@ -196,6 +197,7 @@ function spieler(page, art) {
       await masse(s);
       if (s.pult) { await amPult(o.id); continue; }
       if (hat('reihe')) { await ordneKarten(o); continue; }
+      if (hat('harfe')) { await stimmeHarfe(page); S.log.push('harfe gestimmt:' + o.id); continue; }   // die große Harfe wird gestimmt statt geordnet
       if (hat('spielwahl')) { await druecke(page.locator('.ov2.spielwahl [data-a="nein"]'), 'Nein, danke'); continue; } // freiwillig: selbst Klavier spielen
       if (hat('notenspiel')) { await druecke(page.locator('.ov2.notenspiel [data-a="zu"]').first(), 'Schließen'); continue; }
       if (hat('aktende')) { S.log.push('aktende:' + (await page.locator('#aktende-titel').textContent()).replace(/\D+(\d+).*/, '$1')); await druecke(page.locator('.ov2.aktende #aeweiter'), 'Weiter spielen'); await expect(page.locator('.ov2.aktende')).toHaveCount(0); continue; }
@@ -370,7 +372,7 @@ async function durchspiel(page, art, opt = {}) {
   // Rätselarten von Akt 3 (Daten: Tafel mit den Tänzen und Klangfarben-Detektiv als Zuordnen, Saiten der Harfe als Reihenfolge, Hörfragen als Auswahl), Botengang mit dem Frachtbrief, zwei Blätter am Pult
   const arten = new Set(AKT3_RAEUME.flatMap(r => S.D.R[r].orte.filter(o => o.raetsel).map(o => o.raetsel.zuordnen ? 'zuordnen' : o.raetsel.reihenfolge ? 'reihenfolge' : o.raetsel.benennen ? 'pult' : o.raetsel.choice ? 'auswahl' : 'andere')));
   expect([...arten].filter(a => a !== 'andere').length, 'Rätselarten in Akt 3: ' + [...arten]).toBeGreaterThanOrEqual(2);
-  if (arten.has('reihenfolge')) expect(L, 'Karten ordnen').toMatch(/geordnet:/);
+  if (arten.has('reihenfolge')) expect(L, 'Karten ordnen oder die Harfe stimmen').toMatch(/geordnet:|harfe gestimmt:/);
   expect(S.log, 'in die Hand: frachtbrief').toContain('hand:frachtbrief');
   expect(S.log.filter(x => /^pult:.*:richtig$/.test(x)).length, 'Blätter am Pult benannt').toBeGreaterThanOrEqual(2);
   for (const m of [...new Set(AKT3_RAEUME.flatMap(r => S.D.R[r].orte.filter(o => o.art === 'hoeren' && o.probe && o.melodie).map(o => o.melodie)))]) expect(z.flaggen['gehoert:' + m], 'gehört: ' + m).toBe(true);

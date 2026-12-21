@@ -50,6 +50,7 @@ Zahl der Orte je `art` in allen Räumen: `ansehen` 40, `ausgang` 40, `gegenstand
 |---|---|---|
 | `ansicht/raetsel/auswahl.js` | Auswahl mit Klängen und Vorspiel mit Einzeltönen (A24c, A24d) | 9 Orte |
 | `ansicht/raetsel/dirigent.js` | Dirigentenpult (A24b, K28b) | 1 Ort |
+| `ansicht/raetsel/harfe.js` | Harfe stimmen über die Spannung (Einbau am 21.12.2026 nach der Werkstatt werkstatt/harfe/; vorher ordnete das Kind beim  | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/instrumente.js` | Instrumente spielen (A23, K26/K27) | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/loese.js` | Rätsel aus den Bausteinen der Daten | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/mittippen.js` | Notenspiel im Spiel (B18): ersetzt das frühere Mittippen mit Zielkreis | kein Rätsel im Ort; wahlfrei „Selbst spielen“ nach einem Hören-Ort, im Notizbuch und an der Notenzeile |

@@ -42,18 +42,18 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #bildrahmen{position:absolute;overflow:visible;border-radius:6px;box-shadow:0 4px 22px #000a}
 #harfe{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
 /* Tafel rechts neben dem Bild: Lichtzeichner (Lissajous-Figur), darunter Messlatte (Skala), Knöpfe und Zahlen */
-#panel{position:absolute;display:flex;flex-direction:column;gap:calc(var(--u,.8)*10);font-size:max(16px,calc(var(--u,.8)*20))}
+#panel{position:absolute;display:flex;flex-direction:column;gap:calc(var(--u,.8)*10px);font-size:max(16px,calc(var(--u,.8)*20px))}
 #lichtrahmen{position:relative;flex:none;border:3px solid #e0a82e;border-radius:14px;background:#0c0705;box-shadow:inset 0 0 22px #000,0 3px 14px #000a;overflow:hidden}
 #licht{display:block;width:100%;height:100%}
-#lichtname{position:absolute;left:8px;top:4px;text-align:left;font-size:max(13px,calc(var(--u,.8)*17));color:#e9d9a6;pointer-events:none}
-#steuer{flex:1;min-height:0;display:grid;gap:calc(var(--u,.8)*10);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"skala knoepfe" "zahlen zahlen"}
+#lichtname{position:absolute;left:8px;top:4px;text-align:left;font-size:max(13px,calc(var(--u,.8)*17px));color:#e9d9a6;pointer-events:none}
+#steuer{flex:1;min-height:0;display:grid;gap:calc(var(--u,.8)*10px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"skala knoepfe" "zahlen zahlen"}
 #steuer.ohneskala{grid-template-columns:1fr;grid-template-areas:"knoepfe" "zahlen"}
 #skalabox{grid-area:skala;display:none;min-height:0;min-width:0;background:#1b0f08c8;border:2px solid #e0a82e66;border-radius:12px;padding:2px}
 .mitskala #skalabox{display:block}
 #skala{width:100%;height:100%;display:block}
-#knoepfe{grid-area:knoepfe;display:grid;grid-template-rows:1fr 1fr;gap:calc(var(--u,.8)*10);min-height:0}
+#knoepfe{grid-area:knoepfe;display:grid;grid-template-rows:1fr 1fr;gap:calc(var(--u,.8)*10px);min-height:0}
 #zahlen{grid-area:zahlen;color:#ffe9b0;line-height:1.3;white-space:pre;background:#1b0f08c8;border-radius:8px;padding:2px 8px;min-height:2.7em}
-.halt{min-width:0;min-height:44px;border:3px solid #e0a82e;border-radius:16px;background:#e0a82e;color:#2b1a08;font-weight:800;font-size:max(16px,calc(var(--u,.8)*20));
+.halt{min-width:0;min-height:44px;border:3px solid #e0a82e;border-radius:16px;background:#e0a82e;color:#2b1a08;font-weight:800;font-size:max(16px,calc(var(--u,.8)*20px));
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 6px}
 .halt svg{width:min(56%,64px);height:auto;max-height:55%}
 #straffer{grid-row:1}#lockerer{grid-row:2}
@@ -63,7 +63,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 @keyframes pulsiert{50%{transform:scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.halt.tipp.puls svg{animation:none}}
 #aktion .an{background:#6a4420;border-color:#fff1c4}
-#bestaetigen{flex:none;min-height:max(56px,calc(var(--u,.8)*70));border:3px solid #fff1c4;border-radius:16px;background:#3b7f4f;color:#fff;font-weight:800;font-size:max(17px,calc(var(--u,.8)*22));cursor:pointer;padding:4px 8px}
+#bestaetigen{flex:none;min-height:max(56px,calc(var(--u,.8)*70px));border:3px solid #fff1c4;border-radius:16px;background:#3b7f4f;color:#fff;font-weight:800;font-size:max(17px,calc(var(--u,.8)*22px));cursor:pointer;padding:4px 8px}
 #bestaetigen:active{background:#2c6a3d}
 #notiert{position:absolute;left:12px;top:10px;background:#fdf8eef2;color:#2b2118;border:2px solid #e0a82e;border-radius:10px;padding:6px 12px;font-size:1rem;box-shadow:0 3px 12px #000a;z-index:5}
 /* Aktionen und Meldungen unter dem Bild */
@@ -143,8 +143,9 @@ ul,ol{margin:.3em 0;padding-left:1.3em}
   <details><summary>Messwerte (verraten die Lösung)</summary><pre id="mess"></pre></details>
 </aside>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="weich" filterUnits="userSpaceOnUse" x="0" y="0" width="1280" height="714"><feGaussianBlur stdDeviation="9"/></filter><filter id="weichRund" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter></defs></svg>
-<script src="rein.js"></script>
-<script src="ton.js"></script>
-<script src="harfe.js"></script>
+<script src="../../ansicht/harfe/rein.js"></script>
+<script src="../../ansicht/harfe/ton.js"></script>
+<script src="../../ansicht/harfe/seite.js"></script>
+<script>const harfeInstanz=HarfeSeite.erzeuge(document,{werkstatt:true,bilder:"../../img/",audio:"../../audio/spiel/"});   // Prüfzugang für Browser-Skripte: harfeInstanz.stand() und so weiter</script>
 </body>
 </html>

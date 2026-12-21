@@ -11,6 +11,7 @@ const { test, expect } = require('@playwright/test');
 const { KARTE, KOMBI, RAEUME, START, ZIEL_AKT1, starte } = require('./hilfen/akt2');
 const { PRUEFUNG, fehlerSammeln, ohneNummer, ort, titel } = require('./hilfen/basis');
 const { loesePuzzle } = require('./hilfen/puzzle');
+const { stimmeHarfe } = require('./hilfen/harfe');
 /* Räume von Akt 2 in der Reihenfolge der Geschichte (Entwurf 2026-12-16-akt2-ablauf.md); dazu Tschaikowskis Arbeitszimmer als Anlaufstelle */
 const REIHE = ['zuschauerraum', 'orchestergraben', 'ballettsaal', 'suesswaren_aussen', 'suesswaren', 'buehnenbau_aussen', 'buehnenbau', 'arbeitszimmer'];
 /* Orte, deren Anker im Bild von einer Figur verdeckt ist (Wunsch an kern, docs/arbeit/ansicht.md): Der Test löst sie dann mit der Tastatur aus und
@@ -197,6 +198,7 @@ function spieler(page, art) {
       const hat = n => s.fenster.some(c => c.split(' ').includes(n));
       if (s.pult) { await amPult(o.id); continue; }
       if (hat('reihe')) { await ordneKarten(o); continue; }
+      if (hat('harfe')) { await stimmeHarfe(page); S.log.push('harfe gestimmt:' + o.id); continue; }   // die große Harfe wird gestimmt statt geordnet
       if (hat('spielwahl')) { await druecke(page.locator('.ov2.spielwahl [data-a="nein"]'), 'Nein, danke'); continue; } // freiwillig: selbst Klavier spielen
       if (hat('notenspiel')) { await druecke(page.locator('.ov2.notenspiel [data-a="zu"]').first(), 'Schließen'); continue; }
       if (hat('aktende')) { S.log.push('aktende:' + (await page.locator('#aktende-titel').textContent()).replace(/\D+(\d+).*/, '$1')); await druecke(page.locator('.ov2.aktende #aeweiter'), 'Weiter spielen'); await expect(page.locator('.ov2.aktende')).toHaveCount(0); continue; }

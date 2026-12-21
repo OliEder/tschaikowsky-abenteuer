@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 9ab1b8e vom 2026-12-21
+Stand der Daten: Commit 055e63a vom 2026-12-21
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -85,7 +85,7 @@ _Dieser Überblick ist von Hand zusammengefasst; maßgeblich sind die Abschnitte
 | `M` | Matrose | 1 |
 | `J` | Schiffsjunge | 17 |
 | `U` | Sohn des Kaffeehauswirts | 17 |
-| `C` | Instrumentenbauer | 33 |
+| `C` | Instrumentenbauer | 32 |
 | `X` | Kleiner Nussknacker | 22 |
 | `A` | Pianist | 2 |
 
@@ -4276,13 +4276,11 @@ _Zu sehen, wenn das Stück auf dem fünften Blatt benannt ist._
   - `INS2-saiten-03` **Instrumentenbauer:** Hör noch einmal hin: Lange Saiten klingen tiefer als kurze. _(falsch)_
   - `INS2-saiten-04` **Instrumentenbauer:** Die längste Saite klingt am tiefsten. Sie kommt als Erste. _(falsch)_
   - `INS2-saiten-05` **Instrumentenbauer:** Die längste Saite kommt als Erste, die kürzeste als Letzte. Dazwischen hörst du die Reihenfolge selbst. _(falsch)_
-- **Gelöst:**
-  - `INS2-saiten-06` **Instrumentenbauer:** Von tief nach hoch, wunderbar! Jetzt klingt sie wieder sauber.
 - → Merkzeichen: Das Kind hat in der Werkstatt die Saiten der großen Harfe von tief nach hoch gelegt und sie damit gestimmt; der Instrumentenbauer schenkt danach eine kleine Harfe.
 - **Pips Hilfe** (Stufe 1 bis 3):
-  - `INS2-saiten-07` **Pip:** Die große Harfe hat viele Saiten. _(Stufe 1)_
-  - `INS2-saiten-08` **Pip:** Tipp die Saiten an. Welche klingt tief, welche hoch? _(Stufe 2)_
-  - `INS2-saiten-09` **Pip:** Die längste Saite klingt am tiefsten. Leg sie von der längsten bis zur kürzesten. _(Stufe 3)_
+  - `INS2-saiten-06` **Pip:** Die große Harfe hat viele Saiten. _(Stufe 1)_
+  - `INS2-saiten-07` **Pip:** Der Ton einer Saite hängt davon ab, wie straff sie gespannt ist. Probier es aus! _(Stufe 2)_
+  - `INS2-saiten-08` **Pip:** Straffer klingt höher, lockerer klingt tiefer. Dreh, bis die Figur im Lichtzeichner stillsteht. _(Stufe 3)_
 
 <a id="ort-instrumentenbauer-werkbank"></a>
 #### Werkbank · Ansehen
@@ -6475,7 +6473,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Programmzettel schließen _(ansicht/raum/loge.js, Zeile 71)_
 - ◀ Zurück _(ansicht/raum/loge.js, Zeile 71)_
 - Weiter ▶ _(ansicht/raum/loge.js, Zeile 71)_
-- ✕ Schließen _(ansicht/raum/loge.js, Zeile 71; ansicht/tasche.js, Zeile 15, 73; ansicht/raetsel/mittippen.js, Zeile 94; ansicht/raetsel/ordnen.js, Zeile 19; ansicht/raetsel/zuordnen.js, Zeile 18; ansicht/raetsel/dirigent.js, Zeile 22; ansicht/raetsel/notenblatt.js, Zeile 33; ansicht/notizbuch.js, Zeile 104)_
+- ✕ Schließen _(ansicht/raum/loge.js, Zeile 71; ansicht/tasche.js, Zeile 15, 73; ansicht/raetsel/mittippen.js, Zeile 94; ansicht/raetsel/ordnen.js, Zeile 20; ansicht/raetsel/harfe.js, Zeile 14; ansicht/raetsel/zuordnen.js, Zeile 18; ansicht/raetsel/dirigent.js, Zeile 22; ansicht/raetsel/notenblatt.js, Zeile 33; ansicht/notizbuch.js, Zeile 104)_
 - Stadtplan öffnen _(ansicht/leiste.js, Zeile 25)_
 - Stadtplan _(ansicht/leiste.js, Zeile 25)_
 - Tasche, … … _(ansicht/leiste.js, Zeile 26)_
@@ -6665,7 +6663,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - 🔁 Noch einmal _(ansicht/raetsel/mittippen.js, Zeile 140, 196)_
 - ⏩ Schneller _(ansicht/raetsel/mittippen.js, Zeile 140)_
 - Weiter _(ansicht/raetsel/mittippen.js, Zeile 140, 196; ansicht/ende.js, Zeile 153)_
-- Tempo _(ansicht/raetsel/mittippen.js, Zeile 149, 181; ansicht/raetsel/dirigent.js, Zeile 22)_
+- Tempo _(ansicht/raetsel/mittippen.js, Zeile 149, 181; ansicht/harfe/seite.js, Zeile 640; ansicht/raetsel/dirigent.js, Zeile 22)_
 - Begleitung _(ansicht/raetsel/mittippen.js, Zeile 150)_
 - Stufe _(ansicht/raetsel/mittippen.js, Zeile 152)_
 - Hilfen _(ansicht/raetsel/mittippen.js, Zeile 153)_
@@ -6683,13 +6681,142 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Selbst spielen _(ansicht/raetsel/mittippen.js, Zeile 236)_
 - 🎹 Selbst spielen? _(ansicht/raetsel/mittippen.js, Zeile 237)_
 - Nein, danke _(ansicht/raetsel/mittippen.js, Zeile 237)_
-- Klangstäbe ordnen _(ansicht/raetsel/ordnen.js, Zeile 17)_
-- Bilder ordnen _(ansicht/raetsel/ordnen.js, Zeile 17)_
-- 🔔 Klangstäbe ordnen _(ansicht/raetsel/ordnen.js, Zeile 19)_
-- 🖼️ Bilder ordnen _(ansicht/raetsel/ordnen.js, Zeile 19)_
-- Bilder in einer Reihe, von links nach rechts _(ansicht/raetsel/ordnen.js, Zeile 19)_
-- ✔ So ist es richtig? _(ansicht/raetsel/ordnen.js, Zeile 19)_
-- Number.isFinite(k.laenge)?\` _(ansicht/raetsel/ordnen.js, Zeile 23)_
+- Lichtzeichner _(ansicht/harfe/rein.js, Zeile 23; ansicht/harfe/seite.js, Zeile 404, 615, 623; ansicht/raetsel/harfe.js, Zeile 20)_
+- Lichtzeichner mit Messlatte _(ansicht/harfe/rein.js, Zeile 23)_
+- Math.abs(cent(s)) _(ansicht/harfe/rein.js, Zeile 39)_
+- Math.abs(c) _(ansicht/harfe/rein.js, Zeile 87)_
+- Stimme die Harfe mit dem Lichtzeichner, ohne Messlatte, und wenn es gut läuft, kannst du es nach Gehör versuchen. _(ansicht/harfe/rein.js, Zeile 139)_
+- Du hast ein feines Auge und ein feines Ohr. Willst du es einmal ganz ohne Lichtzeichner versuchen, nur mit der Stimmgabel? _(ansicht/harfe/rein.js, Zeile 140)_
+- Das hast du fein gemacht! Jede Saite singt jetzt ihren richtigen Ton. _(ansicht/harfe/rein.js, Zeile 141, 257)_
+- Hertz zählt, wie oft die Saite in einer Sekunde hin- und herschwingt. Je straffer, desto öfter. _(ansicht/harfe/rein.js, Zeile 142)_
+- Herr Lissajous aus Paris hat das vor über dreißig Jahren erfunden: Mit Stimmgabeln und Spiegeln malte er Töne mit Licht. _(ansicht/harfe/rein.js, Zeile 143)_
+- Ein Papierreiter hüpft nur, wenn die Saite genau den Ton der Gabel hat: Sie schwingt dann mit. Das nennt man Resonanz. _(ansicht/harfe/rein.js, Zeile 144)_
+- Harfe stimmen über die Spannung (Werkstatt) _(ansicht/harfe/rein.js, Zeile 218)_
+- Start: _(ansicht/harfe/rein.js, Zeile 219)_
+- Saiten: _(ansicht/harfe/rein.js, Zeile 220)_
+- Hz Drift (Stillstand der Figur), größte Verstimmung am Anfang: _(ansicht/harfe/rein.js, Zeile 220)_
+- Cent, Tempo des Drehens: _(ansicht/harfe/rein.js, Zeile 220)_
+- Spannung je Sekunde, Feinschritt (Tipp): _(ansicht/harfe/rein.js, Zeile 220)_
+- Lichtfigur: größte sichtbare Drift _(ansicht/harfe/rein.js, Zeile 221)_
+- Richtungswechseln oder _(ansicht/harfe/rein.js, Zeile 221)_
+- Hilfen: mit Messlatte auch erst bestätigen _(ansicht/harfe/rein.js, Zeile 222)_
+- Saite _(ansicht/harfe/rein.js, Zeile 222, 260; ansicht/harfe/seite.js, Zeile 61, 631, 657)_
+- Saite und Stimmgabel _(ansicht/harfe/rein.js, Zeile 222)_
+- Klangquelle: _(ansicht/harfe/rein.js, Zeile 223)_
+- Harfentöne des Spiels (Sample) _(ansicht/harfe/rein.js, Zeile 223)_
+- Zweiter Weg (kleine Harfe): _(ansicht/harfe/rein.js, Zeile 224)_
+- Das ist mein Lichtzeichner aus Paris: Der Lichtpunkt malt, wie Saite und Stimmgabel zusammen schwingen. Dreh am Wirbel, bis die Figur ganz stillsteht. _(ansicht/harfe/rein.js, Zeile 229)_
+- Zeigen Sie es mir! _(ansicht/harfe/rein.js, Zeile 230, 234, 238, 240)_
+- Warum klingt eine Saite höher, wenn man sie spannt? _(ansicht/harfe/rein.js, Zeile 230)_
+- Was ist das für ein Lichtzeichner? _(ansicht/harfe/rein.js, Zeile 230)_
+- Wozu ist der Papierreiter da? _(ansicht/harfe/rein.js, Zeile 230)_
+- Eine straffe Saite federt schneller zurück. Darum schwingt sie öfter in der Sekunde, und der Ton wird höher. _(ansicht/harfe/rein.js, Zeile 231)_
+- Aha! Zeigen Sie es mir! _(ansicht/harfe/rein.js, Zeile 232)_
+- Und der Lichtzeichner? _(ansicht/harfe/rein.js, Zeile 232)_
+- Den hat Herr Lissajous in Paris erfunden: Er malt mit Licht, wie zwei Töne zusammenpassen. Klingen sie gleich, steht die Figur still. _(ansicht/harfe/rein.js, Zeile 233)_
+- Und wenn die Figur wandert? _(ansicht/harfe/rein.js, Zeile 234)_
+- Und wie stimmen Sie, wenn das Licht aus ist? _(ansicht/harfe/rein.js, Zeile 234, 238)_
+- Dann klingen Saite und Gabel verschieden: Je schneller sie wandert, desto weiter sind sie auseinander. Wohin sie läuft, verrät dir, ob die Saite zu hoch oder zu tief ist. _(ansicht/harfe/rein.js, Zeile 235)_
+- Das probiere ich aus. Zeigen Sie es mir! _(ansicht/harfe/rein.js, Zeile 236)_
+- Und wozu der Papierreiter? _(ansicht/harfe/rein.js, Zeile 236)_
+- Siehst du den Papierstreifen auf der Saite? Er hüpft nur herunter, wenn die Saite genau den Ton der Gabel hat: Dann schwingt sie mit. _(ansicht/harfe/rein.js, Zeile 237)_
+- Dann höre ich auf das Wummern: Zwei fast gleiche Töne schwellen laut und leise. Wird es langsamer, bin ich nah dran. _(ansicht/harfe/rein.js, Zeile 239)_
+- Noch etwas anderes? _(ansicht/harfe/rein.js, Zeile 240)_
+- Spannung und Tonhöhe _(ansicht/harfe/rein.js, Zeile 243)_
+- Je straffer eine Saite gespannt ist, desto höher klingt sie. _(ansicht/harfe/rein.js, Zeile 243)_
+- Der Lichtzeichner _(ansicht/harfe/rein.js, Zeile 244)_
+- Wandert die Figur, klingen Saite und Gabel verschieden. Steht sie still, klingen sie gleich. _(ansicht/harfe/rein.js, Zeile 244)_
+- Der Papierreiter _(ansicht/harfe/rein.js, Zeile 245)_
+- Er hüpft von der Saite, wenn sie genau den Ton der Gabel hat. Dann schwingt sie mit. _(ansicht/harfe/rein.js, Zeile 245)_
+- Das ist mein Lichtzeichner aus Paris: Der Lichtpunkt malt, wie Saite und Stimmgabel zusammen schwingen. _(ansicht/harfe/rein.js, Zeile 248)_
+- Dreh am Wirbel, bis die Figur ganz stillsteht. Dann stimmt die Saite. _(ansicht/harfe/rein.js, Zeile 249)_
+- Dreh am Wirbel, bis die Figur ganz stillsteht. Wenn du meinst, dass es stimmt, sag es mir. _(ansicht/harfe/rein.js, Zeile 250)_
+- Die Saite stimmt! _(ansicht/harfe/rein.js, Zeile 251; ansicht/raetsel/harfe.js, Zeile 29)_
+- Ich schlage die Gabel an … _(ansicht/harfe/rein.js, Zeile 252)_
+- Der Reiter hüpft: Die Saite stimmt! _(ansicht/harfe/rein.js, Zeile 252)_
+- Der Reiter bleibt sitzen. Die Figur wandert noch ein wenig: Schau genau hin. _(ansicht/harfe/rein.js, Zeile 252)_
+- Hör noch einmal auf das Wummern. _(ansicht/harfe/rein.js, Zeile 252)_
+- Siehst du? Jetzt schwingt die Saite mit der Gabel mit, und der Papierreiter hüpft. _(ansicht/harfe/rein.js, Zeile 253)_
+- Soll ich dir meine Messlatte danebenstellen? _(ansicht/harfe/rein.js, Zeile 254)_
+- Ja, gern _(ansicht/harfe/rein.js, Zeile 254)_
+- Ich probiere noch _(ansicht/harfe/rein.js, Zeile 254)_
+- Genau so! _(ansicht/harfe/rein.js, Zeile 255)_
+- Fast! Nur noch ein kleines Stück. _(ansicht/harfe/rein.js, Zeile 255)_
+- Noch etwas straffer! _(ansicht/harfe/rein.js, Zeile 255)_
+- Ein wenig lockerer! _(ansicht/harfe/rein.js, Zeile 255)_
+- Vorsicht, nicht zu straff! _(ansicht/harfe/rein.js, Zeile 256)_
+- Jetzt nur mit der Stimmgabel: Zupf die Saite, lass die Gabel klingen und hör auf das Wummern. _(ansicht/harfe/rein.js, Zeile 258)_
+- Gabel _(ansicht/harfe/seite.js, Zeile 62)_
+- Stimmgabel anschlagen _(ansicht/harfe/seite.js, Zeile 64)_
+- Lichtzeichner: _(ansicht/harfe/seite.js, Zeile 233)_
+- Notiert: _(ansicht/harfe/seite.js, Zeile 283)_
+- Nach Gehör _(ansicht/harfe/seite.js, Zeile 406)_
+- Später vielleicht _(ansicht/harfe/seite.js, Zeile 462)_
+- Zupfen _(ansicht/harfe/seite.js, Zeile 565)_
+- Stimmgabel _(ansicht/harfe/seite.js, Zeile 566)_
+- Beide zusammen _(ansicht/harfe/seite.js, Zeile 567)_
+- Kleine Harfe _(ansicht/harfe/seite.js, Zeile 568)_
+- Saite und kleine Harfe _(ansicht/harfe/seite.js, Zeile 569)_
+- Messlatte _(ansicht/harfe/seite.js, Zeile 570)_
+- Ablauf _(ansicht/harfe/seite.js, Zeile 613)_
+- Beginnen mit _(ansicht/harfe/seite.js, Zeile 614)_
+- Lichtzeichner und Messlatte _(ansicht/harfe/seite.js, Zeile 615)_
+- Messlatte anbieten nach _(ansicht/harfe/seite.js, Zeile 619)_
+- … oder nach Richtungswechseln _(ansicht/harfe/seite.js, Zeile 620)_
+- … oder nach falschen Bestätigungen _(ansicht/harfe/seite.js, Zeile 621)_
+- „Schnell“ unter _(ansicht/harfe/seite.js, Zeile 622)_
+- Größte sichtbare Drift _(ansicht/harfe/seite.js, Zeile 624)_
+- Stillstand (Probe) bis _(ansicht/harfe/seite.js, Zeile 625)_
+- Wellenbild zum Vergleich _(ansicht/harfe/seite.js, Zeile 626)_
+- Auch mit Messlatte erst bestätigen _(ansicht/harfe/seite.js, Zeile 627)_
+- Messlatte und Klang _(ansicht/harfe/seite.js, Zeile 628)_
+- Zahlen zeigen _(ansicht/harfe/seite.js, Zeile 629)_
+- Feiner nahe am Ziel _(ansicht/harfe/seite.js, Zeile 630)_
+- Klang beim Halten _(ansicht/harfe/seite.js, Zeile 631)_
+- Saite und Gabel _(ansicht/harfe/seite.js, Zeile 631)_
+- Klang _(ansicht/harfe/seite.js, Zeile 632)_
+- Saite (Web Audio) _(ansicht/harfe/seite.js, Zeile 632)_
+- Harfentöne des Spiels _(ansicht/harfe/seite.js, Zeile 632)_
+- Kammerton _(ansicht/harfe/seite.js, Zeile 633)_
+- Zweiter Weg _(ansicht/harfe/seite.js, Zeile 634)_
+- Aufgabe _(ansicht/harfe/seite.js, Zeile 635)_
+- Saiten _(ansicht/harfe/seite.js, Zeile 636)_
+- Zahl der Saiten _(ansicht/harfe/seite.js, Zeile 637)_
+- Verstimmung _(ansicht/harfe/seite.js, Zeile 639)_
+- Cent _(ansicht/harfe/seite.js, Zeile 639, 657)_
+- Feinschritt _(ansicht/harfe/seite.js, Zeile 641)_
+- Startzahl _(ansicht/harfe/seite.js, Zeile 642; ansicht/raetsel/puzzle-rein.js, Zeile 340)_
+- Freischaltung („nach Gehör“) _(ansicht/harfe/seite.js, Zeile 645)_
+- Alles freischalten _(ansicht/harfe/seite.js, Zeile 646)_
+- Freischaltung zurücksetzen _(ansicht/harfe/seite.js, Zeile 648)_
+- Cent, _(ansicht/harfe/seite.js, Zeile 657)_
+- Hz (Soll _(ansicht/harfe/seite.js, Zeile 657)_
+- Hz, Zielbereich ± _(ansicht/harfe/seite.js, Zeile 657)_
+- Einführung: „ _(ansicht/harfe/seite.js, Zeile 664)_
+- Erster Papierreiter: „ _(ansicht/harfe/seite.js, Zeile 665)_
+- Angebot: „ _(ansicht/harfe/seite.js, Zeile 666)_
+- Messlatte (Worte): _(ansicht/harfe/seite.js, Zeile 667)_
+- Zu straff: „ _(ansicht/harfe/seite.js, Zeile 668)_
+- Zum Schluss: „ _(ansicht/harfe/seite.js, Zeile 668)_
+- Frage nach „nach Gehör“: „ _(ansicht/harfe/seite.js, Zeile 669)_
+- Wissen (einmal): „ _(ansicht/harfe/seite.js, Zeile 670)_
+- Kopiert _(ansicht/harfe/seite.js, Zeile 679)_
+- Markiert, bitte kopieren _(ansicht/harfe/seite.js, Zeile 679)_
+- Klangstäbe ordnen _(ansicht/raetsel/ordnen.js, Zeile 18)_
+- Bilder ordnen _(ansicht/raetsel/ordnen.js, Zeile 18)_
+- 🔔 Klangstäbe ordnen _(ansicht/raetsel/ordnen.js, Zeile 20)_
+- 🖼️ Bilder ordnen _(ansicht/raetsel/ordnen.js, Zeile 20)_
+- Bilder in einer Reihe, von links nach rechts _(ansicht/raetsel/ordnen.js, Zeile 20)_
+- ✔ So ist es richtig? _(ansicht/raetsel/ordnen.js, Zeile 20)_
+- Number.isFinite(k.laenge)?\` _(ansicht/raetsel/ordnen.js, Zeile 24)_
+- Weise wählen _(ansicht/raetsel/harfe.js, Zeile 14)_
+- 🎼 Harfe stimmen _(ansicht/raetsel/harfe.js, Zeile 14)_
+- Instrumentenbauer: _(ansicht/raetsel/harfe.js, Zeile 16)_
+- Noch einmal, neu verstimmt _(ansicht/raetsel/harfe.js, Zeile 16)_
+- Saiten der Harfe, wähle eine Saite _(ansicht/raetsel/harfe.js, Zeile 18)_
+- Lichtzeichner: Lichtfigur aus dem Ton der Saite und dem der Stimmgabel _(ansicht/raetsel/harfe.js, Zeile 20)_
+- Harfe stimmen _(ansicht/raetsel/harfe.js, Zeile 41)_
+- Zum Hören den Ton einschalten: oben 🔇 antippen. _(ansicht/raetsel/harfe.js, Zeile 60)_
 - Zuordnen _(ansicht/raetsel/zuordnen.js, Zeile 15)_
 - …: wie klingt die Musik? _(ansicht/raetsel/zuordnen.js, Zeile 17)_
 - … bitte wählen _(ansicht/raetsel/zuordnen.js, Zeile 17)_
@@ -6708,7 +6835,6 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Teile, Stufe _(ansicht/raetsel/puzzle-rein.js, Zeile 338)_
 - Einrasten: _(ansicht/raetsel/puzzle-rein.js, Zeile 339)_
 - Prozent der Blatthöhe _(ansicht/raetsel/puzzle-rein.js, Zeile 339)_
-- Startzahl _(ansicht/raetsel/puzzle-rein.js, Zeile 340)_
 - Pip summt, die Stücke leuchten _(ansicht/raetsel/puzzle-rein.js, Zeile 340)_
 - Bewegung reduzieren _(ansicht/raetsel/puzzle-tisch.js, Zeile 5)_
 - Tisch mit _(ansicht/raetsel/puzzle-tisch.js, Zeile 25)_
@@ -6813,12 +6939,12 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Gespräche | 27 |
 | Gesprächsabschnitte | 206 |
 | Antworten des Kindes in Gesprächen | 320 |
-| Gesprochene Zeilen in den Daten (Stellen) | 1536 |
-| davon im Drehbuch beschrieben | 1536 |
+| Gesprochene Zeilen in den Daten (Stellen) | 1535 |
+| davon im Drehbuch beschrieben | 1535 |
 | davon unter „Noch nicht beschrieben“ | 0 |
-| Verschiedene Zeilen | 1324 |
-| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1536 |
-| Gegenprobe mit welt.js (Stellen) | 1536 |
+| Verschiedene Zeilen | 1323 |
+| Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1535 |
+| Gegenprobe mit welt.js (Stellen) | 1535 |
 | Zeilen mit eigener Aufnahme | 918 |
 | Einträge „Gelernt“ | 62 |
 | Melodien | 10 |
@@ -6828,6 +6954,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 9ab1b8e vom 2026-12-21
+Stand der Daten: Commit 055e63a vom 2026-12-21
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

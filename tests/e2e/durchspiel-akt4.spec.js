@@ -6,6 +6,7 @@
 const { test, expect } = require('@playwright/test');
 const { fehlerSammeln, ohneNummer, ort, starte, titel, vermiss } = require('./hilfen/basis');
 const { loesePuzzle } = require('./hilfen/puzzle');
+const { stimmeHarfe } = require('./hilfen/harfe');
 const { AKTE, KARTE, KOMBI, RAEUME, standNachAkt3 } = require('./hilfen/akt4');
 const REIHE = ['orchestergraben', 'ballettsaal', 'probebuehne', 'kulissenlager', 'loge'];
 const AKT4_RAEUME = ['probebuehne', 'kulissenlager', 'loge'];
@@ -205,6 +206,7 @@ function spieler(page, art) {
       await masse(s);
       if (s.pult) { await amPult(o.id); continue; }
       if (hat('reihe')) { await ordneKarten(o); continue; }
+      if (hat('harfe')) { await stimmeHarfe(page); S.log.push('harfe gestimmt:' + o.id); continue; }   // die große Harfe wird gestimmt statt geordnet
       if (hat('spielwahl')) { await druecke(page.locator('.ov2.spielwahl [data-a="nein"]'), 'Nein, danke'); continue; } // freiwillig: selbst Klavier spielen
       if (hat('notenspiel')) { await druecke(page.locator('.ov2.notenspiel [data-a="zu"]').first(), 'Schließen'); continue; }
       if (hat('spielende')) { // Spielende: Tafel „Ende“, ein Tastendruck, Abspann, Überspringen

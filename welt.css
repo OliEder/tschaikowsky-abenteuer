@@ -304,6 +304,104 @@
 .ov2.ansicht .btn.sm,.ov2.legen .btn.sm{margin:0;min-height:44px}
 .ov2.ansicht .anhinweis{margin:4px 0 0}
 .ov2.ansicht:focus,.ov2.legen:focus{outline:none}
+/* Harfe stimmen (ansicht/raetsel/harfe.js, ansicht/harfe/seite.js): die Oberfläche der Werkstatt in einem Fenster; alles unter .ov2.harfe, damit die ids der Werkstatt (#links, #panel, #harfe …) das Spiel nicht berühren */
+.ov2.harfe{padding:6px;overflow:hidden}
+.ov2.harfe .mbox.hfbox{max-width:none;height:100%;margin:0;padding:0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#1b0f08;color:#2b2118;font-family:system-ui,sans-serif}
+.ov2.harfe [hidden]{display:none!important}
+.ov2.harfe button,.ov2.harfe select,.ov2.harfe input{font:inherit}
+.ov2.harfe button:focus-visible,.ov2.harfe #harfe g.saite:focus-visible,.ov2.harfe #gabelbild:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+.ov2.harfe #hzu{margin-left:auto}
+.ov2.harfe #harfe g.saite:focus{outline:none}
+.ov2.harfe #harfe g.saite:focus-visible .rahmen{stroke:#2a6fdb;stroke-width:6;opacity:1}
+/* Alles, was man drückt oder hält: kein Markieren, kein Kontextmenü beim langen Drücken, kein Zoom beim schnellen Tippen */
+.ov2.harfe #links,.ov2.harfe #links *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Kopfleiste: Stufen und Einstellungen */
+.ov2.harfe #stufen{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:5px 10px;background:#fff;border-bottom:1px solid #e0d2b4;flex:none}
+.ov2.harfe #stufen b{font-size:1rem;color:#7a2e1d}
+.ov2.harfe .chip,.ov2.harfe .knopf{min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:10px;background:#fff;color:#7a2e1d;cursor:pointer;font-size:1rem}
+.ov2.harfe .chip[aria-pressed=true]{background:#7a2e1d;color:#fff}
+.ov2.harfe #stufen .chip[aria-disabled=true]{border-style:dashed;color:#8a7a68;background:#f4ecdc}
+.ov2.harfe #stufen .chip.neu{box-shadow:0 0 0 3px #e0a82e}
+.ov2.harfe #stufenhinweis{flex:1;min-width:14rem;font-size:.9rem;line-height:1.2;color:#5a4a38}
+/* Bühne */
+.ov2.harfe #links{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 10px;color:#fff;background:radial-gradient(ellipse at 50% 40%,#3a2414,#1b0f08 75%)}
+.ov2.harfe #sprech{flex-wrap:wrap;display:flex;gap:10px;align-items:center;font-size:1.1rem;min-height:7.2rem;align-content:center;background:#fdf8eef2;color:#2b2118;border-radius:12px;padding:5px 12px;flex:none}
+.ov2.harfe #sprech p{margin:0;flex:1;min-width:12rem}
+.ov2.harfe #antworten{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}
+.ov2.harfe #antworten:empty{display:none}
+.ov2.harfe #antworten .antwort{min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:20px;background:#fff;color:#7a2e1d;cursor:pointer;font-size:1rem}
+.ov2.harfe #sprech.schluss{border:3px solid #e0a82e}
+.ov2.harfe #sprech b{color:#7a2e1d}
+.ov2.harfe #sprech button{min-height:44px;padding:0 14px;border:2px solid #7a2e1d;border-radius:8px;background:#fff;color:#7a2e1d;cursor:pointer;white-space:nowrap;font-size:1rem}
+.ov2.harfe #bauerbild{width:46px;height:58px;object-fit:cover;object-position:50% 6%;border-radius:8px;flex:none;background:#e9dcc0}
+.ov2.harfe #buehne{flex:1;min-height:0;position:relative;overflow:hidden}
+.ov2.harfe #bildrahmen{position:absolute;overflow:visible;border-radius:6px;box-shadow:0 4px 22px #000a}
+.ov2.harfe #harfe{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+/* Tafel rechts neben dem Bild: Lichtzeichner (Lissajous-Figur), darunter Messlatte (Skala), Knöpfe und Zahlen */
+.ov2.harfe #panel{position:absolute;display:flex;flex-direction:column;gap:calc(var(--u,.8)*10px);font-size:max(16px,calc(var(--u,.8)*20px))}
+.ov2.harfe #lichtrahmen{position:relative;flex:none;border:3px solid #e0a82e;border-radius:14px;background:#0c0705;box-shadow:inset 0 0 22px #000,0 3px 14px #000a;overflow:hidden}
+.ov2.harfe #licht{display:block;width:100%;height:100%}
+.ov2.harfe #lichtname{position:absolute;left:8px;top:4px;text-align:left;font-size:max(13px,calc(var(--u,.8)*17px));color:#e9d9a6;pointer-events:none}
+.ov2.harfe #steuer{flex:1;min-height:0;display:grid;gap:calc(var(--u,.8)*10px);grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"skala knoepfe" "zahlen zahlen"}
+.ov2.harfe #steuer.ohneskala{grid-template-columns:1fr;grid-template-areas:"knoepfe" "zahlen"}
+.ov2.harfe #skalabox{grid-area:skala;display:none;min-height:0;min-width:0;background:#1b0f08c8;border:2px solid #e0a82e66;border-radius:12px;padding:2px}
+.ov2.harfe .mitskala #skalabox{display:block}
+.ov2.harfe #skala{width:100%;height:100%;display:block}
+.ov2.harfe #knoepfe{grid-area:knoepfe;display:grid;grid-template-rows:1fr 1fr;gap:calc(var(--u,.8)*10px);min-height:0}
+.ov2.harfe #zahlen{grid-area:zahlen;color:#ffe9b0;line-height:1.3;white-space:pre;background:#1b0f08c8;border-radius:8px;padding:2px 8px;min-height:2.7em}
+.ov2.harfe .halt{min-width:0;min-height:44px;border:3px solid #e0a82e;border-radius:16px;background:#e0a82e;color:#2b1a08;font-weight:800;font-size:max(16px,calc(var(--u,.8)*20px));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;padding:4px 6px}
+.ov2.harfe .halt svg{width:min(56%,64px);height:auto;max-height:55%}
+.ov2.harfe #straffer{grid-row:1}
+.ov2.harfe #lockerer{grid-row:2}
+.ov2.harfe .halt:active,.ov2.harfe .halt.gedrueckt{background:#fff1c4;border-color:#fff1c4;transform:scale(.97)}
+.ov2.harfe .halt.tipp{box-shadow:0 0 0 4px #fff,0 0 14px 6px #ffe08a}
+.ov2.harfe .halt.tipp.puls svg{animation:pulsiert 1.2s ease-in-out infinite}
+@keyframes pulsiert{50%{transform:scale(1.2)}}
+@media (prefers-reduced-motion:reduce){
+  .ov2.harfe .halt.tipp.puls svg{animation:none}
+}
+.ov2.harfe #aktion .an{background:#6a4420;border-color:#fff1c4}
+.ov2.harfe #bestaetigen{flex:none;min-height:max(56px,calc(var(--u,.8)*70px));border:3px solid #fff1c4;border-radius:16px;background:#3b7f4f;color:#fff;font-weight:800;font-size:max(17px,calc(var(--u,.8)*22px));cursor:pointer;padding:4px 8px}
+.ov2.harfe #bestaetigen:active{background:#2c6a3d}
+.ov2.harfe #notiert{position:absolute;left:12px;top:10px;background:#fdf8eef2;color:#2b2118;border:2px solid #e0a82e;border-radius:10px;padding:6px 12px;font-size:1rem;box-shadow:0 3px 12px #000a;z-index:5}
+/* Aktionen und Meldungen unter dem Bild */
+.ov2.harfe #aktion{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;flex:none}
+.ov2.harfe #aktion button{min-height:50px;padding:0 16px;border:2px solid #f3dc9c;border-radius:12px;background:#3a2414;color:#fdf3d8;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:1.05rem}
+.ov2.harfe #aktion button svg{width:28px;height:28px}
+.ov2.harfe #aktion button img{height:36px;width:auto;display:block}
+.ov2.harfe #aktion button:active,.ov2.harfe #aktion button.klingt{background:#6a4420}
+.ov2.harfe #meldung{display:flex;flex-wrap:wrap;gap:4px 16px;min-height:1.5em;font-size:1.05rem;flex:none}
+.ov2.harfe #meldung #ansage{color:#fff}
+.ov2.harfe #warn{color:#ffd27a;font-weight:700}
+.ov2.harfe #zahlen2{color:#ffe9b0}
+/* Telefon quer: es muss nur funktionieren */
+@media (max-height:480px){
+  .ov2.harfe #stufen{padding:2px 6px;gap:2px 6px;flex-wrap:nowrap}
+  .ov2.harfe #stufen b{display:none}
+  .ov2.harfe #stufen .chip,.ov2.harfe #einsttaste{min-height:34px;padding:0 8px;font-size:.8rem;white-space:nowrap}
+  .ov2.harfe #stufenhinweis{font-size:.66rem;min-width:6rem}
+  .ov2.harfe #links{padding:3px 6px;gap:3px}
+  .ov2.harfe #sprech{font-size:.82rem;min-height:2.4rem;padding:2px 8px}
+  .ov2.harfe #sprech button{min-height:34px;font-size:.82rem}
+  .ov2.harfe #bauerbild{width:34px;height:42px}
+  .ov2.harfe #aktion button{min-height:40px;padding:0 10px;font-size:.88rem}
+  .ov2.harfe #aktion button img{height:28px}
+  .ov2.harfe #meldung{font-size:.85rem;min-height:1.2em}
+  .ov2.harfe #panel{font-size:12px}
+  .ov2.harfe #zahlen{font-size:11px;min-height:0;line-height:1.2}
+  .ov2.harfe .halt{font-size:12px;min-height:34px}
+  .ov2.harfe #lichtname{font-size:11px}
+  .ov2.harfe #bestaetigen{font-size:13px;min-height:34px}
+  .ov2.harfe #antworten .antwort{min-height:34px;font-size:.78rem;padding:0 10px}
+  .ov2.harfe #antworten .antwort:nth-child(n+3){display:none}
+}
+/* Telefon quer (es muss nur gehen): kein Hinweistext in der Kopfzeile, keine Antworten des Dialogs, damit die Bühne mit dem Panel (Lichtzeichner, straffer, lockerer, „Die Saite stimmt!“) Platz hat */
+@media (max-height:480px){
+  .ov2.harfe{padding:3px}
+  .ov2.harfe #stufenhinweis,.ov2.harfe #antworten{display:none}
+  .ov2.harfe #hzu{min-height:34px;padding:0 10px;font-size:.85rem}
+}
 /* Zusammensetzen (Notenblatt-Puzzle, ansicht/raetsel/notenblatt.js und puzzle-tisch.js): gerissene Stücke frei auf einem Tisch (SVG), ziehen und einrasten lassen */
 .ov2.legen{padding:8px}
 .ov2.legen .mbox{max-width:min(1180px,100%);height:100%;display:flex;flex-direction:column;gap:6px;padding:8px 12px}

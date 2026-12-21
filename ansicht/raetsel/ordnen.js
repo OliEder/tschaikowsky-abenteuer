@@ -1,6 +1,6 @@
 "use strict";
 /* Bildkarten ordnen (A22, K24/K25). Aus ansicht.js unverändert hierher verschoben (Umbau Schritt 1).
-   Rätselart „ordnen“ (reihenfolge).
+   Rätselart „ordnen“ (reihenfolge); mit instrument:'harfe' am Rätsel öffnet statt der Karten das Stimmen der Harfe (ansicht/raetsel/harfe.js).
    Enthält auf oberster Ebene: reihenfolge.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
@@ -13,6 +13,7 @@ function reihenfolge(id){
   const welt=$('.world'),G=gen;
   let K=WELT.karten(W.z,RAEUME,id,Math.random),lage=K.karten.slice(),gewaehlt=-1,fertig=false;
   if(K.geloest){W.busy=false;return sprich(['E|Das hast du schon geordnet.'],()=>pruefeEnde())}
+  if(((WELT.ort(RAEUME,W.z.raum,id)||{}).raetsel||{}).instrument==='harfe')return harfeStimmen(id);   // die große Harfe (Rätsel saiten, instrument harfe) wird gestimmt statt geordnet (ansicht/raetsel/harfe.js); gelöst wird mit derselben richtigen Reihenfolge
   const n=lage.length,zu=f2=>{};
   const f=fenster('reihe',K.karten.some(k=>Number.isFinite(k.laenge))?'Klangstäbe ordnen':'Bilder ordnen',()=>{stopVoice();if(G!==gen)return;W.busy=false;zeichneOrte();if(!fertig){const b=$(`#spl [data-id="${id}"]`);if(b)b.focus()}});
   W.busy=true;

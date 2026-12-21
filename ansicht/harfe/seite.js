@@ -1,20 +1,32 @@
 "use strict";
-/* Oberfläche der Werkstatt „Harfe stimmen über die Spannung“. Reine Teile: rein.js, Klang: ton.js. Kein HTML als Text: alles über createElement(NS) und textContent.
+/* Oberfläche „Harfe stimmen über die Spannung“ (Werkstatt werkstatt/harfe/ und Spiel ansicht/raetsel/harfe.js). Reine Teile: rein.js (Objekt Harfe), Klang: ton.js (HarfeTon).
+   Kein HTML als Text: alles über createElement(NS) und textContent. Die Seite sucht ihre Elemente über die id im Behälter (HarfeSeite.erzeuge(wurzel, opt)); Elemente, die der Behälter nicht hat
+   (die Schublade mit den Einstellungen der Werkstatt, die Wahl der Weise), bekommen eine lose Attrappe, die alles annimmt.
    Ablauf: Start immer mit dem Lichtzeichner (Lissajous-Figur aus Saite und Stimmgabel); die Messlatte (Skala, Worte, Zahlen) wird angeboten, wenn das Kind nicht weiterkommt;
-   wer zügig ohne Messlatte stimmt, darf „nach Gehör“ versuchen. Papier-Reiter auf den Saiten zeigen „gestimmt“. */
+   wer zügig ohne Messlatte stimmt, darf „nach Gehör“ versuchen. Papier-Reiter auf den Saiten zeigen „gestimmt“.
+   HarfeSeite.erzeuge(wurzel, opt): opt.bilder (Pfad zu img/), opt.audio (Pfad zu audio/spiel/), opt.suche (Einstellungen wie die Adresse der Werkstatt, Standard: leer im Spiel, location.search in der Werkstatt),
+   opt.werkstatt (true: schreibt die Einstellungen in die Adresse), opt.speicher ({lies,schreib,loesch} für die Freischaltung „nach Gehör“ und die einmal gezeigten Wissenssätze), opt.stumm() (true: kein Ton),
+   opt.beiFertig({zuegig}) (alle Saiten sind gestimmt). Rückgabe: Prüfzugang für die Browser-Tests und zerstoeren().
+   Enthält auf oberster Ebene: HarfeSeite.
+   Beim Laden: nichts; nur Deklarationen. */
 const HarfeSeite=(()=>{
+function erzeuge(wurzel,opt){
+  opt=opt||{};
+  const lose={},weg=[],lausche=(ziel,art,fn,o)=>{ziel.addEventListener(art,fn,o);weg.push(()=>ziel.removeEventListener(art,fn,o))};
+  let tot=false;
+
   const H=Harfe, NS='http://www.w3.org/2000/svg';
-  const $=id=>document.getElementById(id);
+  const $=id=>wurzel.querySelector('#'+id)||lose[id]||(lose[id]=document.createElement('div'));
   const sv=(n,a,p,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);if(t!=null)e.textContent=t;return e};
   const ht=(n,a,p,t)=>{const e=document.createElement(n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);if(t!=null)e.textContent=t;return e};
-  const svg=$('harfe'), T=HarfeTon.neu(null);
+  const svg=$('harfe'), T=HarfeTon.neu(opt.kontext||null,{basis:opt.audio||'../../audio/spiel/',stumm:opt.stumm});
   const mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
   const ruhig=()=>mq.matches;
   /* Speicher der Werkstatt (nur dieser Browser): „nach Gehör“ freigeschaltet, zuletzt gewählte Weise; Wissenssätze einmal gesehen */
   const KEY='nuss-harfe-stufen', KEY_WISSEN='nuss-harfe-wissen';
-  const sp={lies:k=>{try{return localStorage.getItem(k)}catch(e){return null}},schreib:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},loesch:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+  const sp=opt.speicher||{lies:k=>{try{return localStorage.getItem(k)}catch(e){return null}},schreib:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},loesch:k=>{try{localStorage.removeItem(k)}catch(e){}}};
   let stand=H.standLesen(sp.lies(KEY));
-  const roh=new URLSearchParams(location.search);
+  const roh=new URLSearchParams(opt.suche!==undefined?opt.suche:location.search);
   if(!roh.has('modus')&&stand.zuletzt==='gehoer')roh.set('modus','gehoer');
   let w=H.werteLesen('?'+roh.toString());
   if(w.modus==='gehoer'&&!H.gehoerFrei(stand,w)){roh.delete('modus');w=H.werteLesen('?'+roh.toString())}
@@ -25,7 +37,7 @@ const HarfeSeite=(()=>{
   const lz={theta:0,rate:0,zerfliesst:0,zustand:'weit',richtung:null,kl:0};
   const TAU_VIS=1800;                                  // Abklingen der sichtbaren Schwingung (ms)
   const A0=13;                                         // sichtbare Schwingweite bei s = 1 (Bildpunkte)
-  const BW=1280, BH=714, IMG='../../img/', SK=.55;     // Bildgröße; Maßstab des Stimmschlüssels (Bild 480 x 267, Drehpunkt 39,2 / 136,7)
+  const BW=1280, BH=714, IMG=opt.bilder||'../../img/', SK=.55;     // Bildgröße; Maßstab des Stimmschlüssels (Bild 480 x 267, Drehpunkt 39,2 / 136,7)
   /* Messpunkte im Bild (Bildpunkte): Saitenanfang unter dem Knopf, Öse unten, Mitte des Knopfs */
   const PUNKTE=[{x1:372,y1:392,x2:375,y2:638,kx:372,ky:347},{x1:572,y1:355,x2:575,y2:638,kx:572,ky:312},{x1:786,y1:355,x2:785,y2:638,kx:786,ky:312},{x1:990,y1:380,x2:993,y2:638,kx:990,ky:335}];
   const U_REITER=.34;                                  // Lage des Papier-Reiters auf der Saite (Anteil der Länge von oben)
@@ -239,7 +251,7 @@ const HarfeSeite=(()=>{
     return aktiv;
   }
   function schleife(now){
-    rafId=0;const dt=letzt?Math.min(.1,(now-letzt)/1000):.016;letzt=now;
+    rafId=0;if(tot)return;const dt=letzt?Math.min(.1,(now-letzt)/1000):.016;letzt=now;
     if(halt){
       const sa=S[halt.i],el=(jetztMs()-halt.t0)/1000;
       if(el>=H.HALTE_SCHWELLE){
@@ -254,7 +266,7 @@ const HarfeSeite=(()=>{
     messwerte();
     if(aktiv||halt||probe)anstossen();else if(!rafId)letzt=0;
   }
-  const anstossen=()=>{if(!rafId)rafId=requestAnimationFrame(schleife)};
+  const anstossen=()=>{if(!rafId&&!tot)rafId=requestAnimationFrame(schleife)};
 
   /* ---- Papier-Reiter und Wissenssätze ---- */
   function reiterErfolg(sa){
@@ -376,6 +388,7 @@ const HarfeSeite=(()=>{
     if(zuegig&&!H.gehoerFrei(stand,{frei:0})){stand=H.standGehoer(stand);sp.schreib(KEY,JSON.stringify(stand));baueModi()}
     frageOffen=zuegig;
     meldung(H.TEXTE.schluss);
+    if(opt.beiFertig)setTimeout(()=>{if(!tot)opt.beiFertig({zuegig})},0);
     sprechAktualisieren();
     T.entsperren();
     const reihe=[...S].sort((a,b)=>a.f0-b.f0), t0=T.ctx?T.ctx.currentTime+.4:undefined;           // ruhiger Lauf über die Saiten, von tief nach hoch
@@ -545,8 +558,8 @@ const HarfeSeite=(()=>{
       b.addEventListener('click',ev=>ev.preventDefault());
       b.addEventListener('blur',haltEnde);
     }
-    addEventListener('pointerup',haltEnde);addEventListener('pointercancel',haltEnde);addEventListener('blur',haltEnde);
-    document.addEventListener('contextmenu',ev=>{if($('buehne').contains(ev.target))ev.preventDefault()});
+    lausche(window,'pointerup',haltEnde);lausche(window,'pointercancel',haltEnde);lausche(window,'blur',haltEnde);
+    lausche(document,'contextmenu',ev=>{if($('buehne').contains(ev.target))ev.preventDefault()});
     const a=$('aktion');
     const kn=(id,text,icon,fn)=>{const b=ht('button',{id,type:'button'},a);b.appendChild(icon);b.appendChild(document.createTextNode(text));b.addEventListener('click',fn);return b};
     kn('b-zupf','Zupfen',zupfIcon(),()=>zupfen(sel));
@@ -561,7 +574,7 @@ const HarfeSeite=(()=>{
     $('bestaetigen').textContent=H.TEXTE.bestaetigen;
     $('angebotJa').addEventListener('click',()=>{if(fertig)frageAntwort(true);else angebotAntwort(true)});
     $('angebotNein').addEventListener('click',()=>{if(fertig)frageAntwort(false);else angebotAntwort(false)});
-    document.addEventListener('keydown',tasten);document.addEventListener('keyup',tastenHoch);
+    lausche(document,'keydown',tasten);lausche(document,'keyup',tastenHoch);
   }
   const inEingabe=ev=>ev.target&&/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName);
   const aufKnopf=ev=>ev.target&&ev.target.tagName==='BUTTON';
@@ -581,7 +594,7 @@ const HarfeSeite=(()=>{
   /* ---- Einstellungen, Adresse, Messwerte ---- */
   function schreibe(){
     const q=H.werteSchreiben(w);
-    try{history.replaceState(null,'',location.pathname+(q?'?'+q:''))}catch(e){}
+    if(opt.werkstatt)try{history.replaceState(null,'',location.pathname+(q?'?'+q:''))}catch(e){}
     $('kopie').textContent=H.werteText(w)+'\nAdresse: '+location.href;
   }
   function einstellungen(){
@@ -659,13 +672,13 @@ const HarfeSeite=(()=>{
     $('einsttaste').addEventListener('click',()=>schublade(!$('rechts').classList.contains('offen')));
     $('schliessen').addEventListener('click',()=>schublade(false));
     if(roh.get('einst')==='1')schublade(true);
-    if(window.ResizeObserver)new ResizeObserver(()=>passe()).observe($('buehne'));addEventListener('resize',passe);
+    if(window.ResizeObserver){const ro=new ResizeObserver(()=>passe());ro.observe($('buehne'));weg.push(()=>ro.disconnect())}lausche(window,'resize',passe);
     T.setzeKammer(w.kammer);
     sprechAktualisieren();
-    setInterval(angebotPruefen,500);
+    const iv=setInterval(angebotPruefen,500);weg.push(()=>clearInterval(iv));
     $('kopieren').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('kopie').textContent);$('kopieren').textContent='Kopiert'}catch(e){const r=document.createRange();r.selectNodeContents($('kopie'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('kopieren').textContent='Markiert, bitte kopieren'}});
-    for(const e of ['pointerup','touchend','click','keydown'])document.addEventListener(e,()=>T.entsperren(),{passive:true});   // iOS schaltet Audio erst bei Loslassen oder Klick frei
-    mq.addEventListener&&mq.addEventListener('change',()=>{zeichneAlles(0)});
+    for(const e of ['pointerup','touchend','click','keydown'])lausche(document,e,()=>T.entsperren(),{passive:true});   // iOS schaltet Audio erst bei Loslassen oder Klick frei
+    if(mq.addEventListener)lausche(mq,'change',()=>{zeichneAlles(0)});
   }
   start();
   /* Zugriff für die Browser-Tests (ohne Ohr) und für die Fotos */
@@ -675,5 +688,7 @@ const HarfeSeite=(()=>{
     setze:(i,s)=>{S[i].s=H.klemme(s,H.S_MIN,H.S_MAX);S[i].wAnz=H.schluesselWinkel(S[i].s);aenderung(S[i]);zeichneAlles(0);anstossen();messwerte()},
     uhrVor:ms=>{uhrVersatz+=ms;angebotPruefen()},
     waehle:i=>S[i].g.focus(),pruefe:i=>pruefe(i,true),zupfen,referenz,beide,T,protokoll:T.protokoll,
-    zeitlupe:()=>zeichneAlles(0)};
-})();
+    zeitlupe:()=>zeichneAlles(0),
+    zerstoeren:()=>{tot=true;weg.forEach(f=>f());for(const sa of S)if(sa.voice)sa.voice.halt();if(refVoice)refVoice.halt();if(T.ctx&&!opt.kontext&&T.ctx.close)T.ctx.close().catch(()=>{})}};
+}
+  return{erzeuge}})();

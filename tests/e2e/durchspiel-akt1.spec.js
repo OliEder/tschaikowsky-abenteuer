@@ -1,5 +1,6 @@
 /* Durchspiel von Akt 1 und alle Räume */
 const { test, expect } = require('@playwright/test');
+const { stimmeHarfe } = require('./hilfen/harfe');
 const { ANFANG, R, aktEndeOrt, anfangsszeneDurchspielen, aufraeumen, ganzNeu, gespeichert, karte, legeZusammen, mitStand, neuesSpiel, nimm, ohneFehler, ordneKarten, ort, pultWeiter, sagt, stand, talk, text, titel } = require('./hilfen/basis');
 /* ---------- Durchspiel von Akt 1, alle Räume, Ersatz der alten Prototyp-Tests (A10) ----------
    Das Durchspiel kennt keine Texte und keine Knotennamen: Es liest Orte, Ausgänge, Rätsel und Kombinationen aus den Daten (RAEUME, KOMBI, KARTE, KATALOG)
@@ -35,6 +36,7 @@ async function spieleAus(page, D, o, gewaehlt) {
   for (let i = 0; i < 400; i++) {
     if (await page.locator('#p .pult').count()) { await amPultSpielen(page, D, o.id); continue; }
     if (await page.locator('.ov2.reihe').count()) { await ordneKarten(page, o); if (D.log) D.log.push('geordnet:' + o.id); continue; }
+    if (await page.locator('.ov2.harfe').count()) { await stimmeHarfe(page); if (D.log) D.log.push('harfe gestimmt:' + o.id); continue; }
     if (await page.locator('.ov2.spielwahl').count()) { if (D.log) D.log.push('spielwahl'); await page.locator('.ov2.spielwahl [data-a="nein"]').click(); continue; } // A23: Klavier selbst spielen (freiwillig)
     if (await page.locator('.ov2.notenspiel').count()) { await page.locator('.ov2.notenspiel [data-a="zu"]').first().click(); continue; }
     if (await page.locator('.ov2.aktende').count()) { if (D.log) D.log.push('aktende'); await page.locator('.ov2.aktende #aeweiter').click(); continue; }
