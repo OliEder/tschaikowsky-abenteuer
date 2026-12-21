@@ -97,7 +97,7 @@ test.describe('Atmo-Töne', () => {
     await expect.poll(() => page.evaluate(() => muLaeuft())).toBe(true);
     await expect.poll(async () => (await zust(page)).vorrangZiel).toBe(0);
     await expect.poll(async () => (await kanal(page, 'wind')).spielt, { timeout: 3000 }).toBe(false);
-    expect((await kanal(page, 'gemurmel')).spielt).toBe(false);
+    await expect.poll(async () => (await kanal(page, 'gemurmel')).spielt, { timeout: 3000 }).toBe(false);   // blendet wie der Wind aus, auf belasteten Rechnern einen Augenblick später
     await page.evaluate(() => atmoFaellig()); await page.waitForTimeout(600);
     expect((await zust(page)).einzel).toBe(null);
     await page.evaluate(() => klangStopp());
