@@ -3,7 +3,7 @@
    (hilfen/notenspiel.js über den Prüfhaken window.__takt des Kerns). Der Kern selbst: tests/werkstatt-takt.test.js und tests/e2e/werkstatt-takt.spec.js. */
 const { test, expect } = require('@playwright/test');
 const { ANFANG, gespeichert, klickSchutzVorbei, mitStand, ohneFehler, stand, talk } = require('../hilfen/basis');
-const { spieleRunde, messeBahn, spionTexte, gelesenTexte, kurbeln, planAus, merkeKurbel, kurbelBisLauf } = require('../hilfen/notenspiel');
+const { spieleRunde, messeBahn, spionTexte, gelesenTexte, kurbeln, planAus, merkeKurbel, kurbelBisLauf, merkeUebung, ueberUebung, stimmeEin } = require('../hilfen/notenspiel');
 
 const GEFUNDEN = {};
 for (const i of ['floete', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
@@ -12,12 +12,13 @@ const fenster = page => page.locator('.ov2.notenspiel');
 const blatt = page => page.locator('.ov2.notenspiel .nsblatt');
 const speicher = page => page.evaluate(() => JSON.parse(localStorage.getItem('nuss-werkstatt-takt') || '{}'));
 
-async function imSpiel(page, raum = 'markt', flaggen = GEFUNDEN) {
+async function imSpiel(page, raum = 'markt', flaggen = GEFUNDEN, { uebung = true } = {}) {
   await page.goto('/index.html');
   const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
   await mitStand(page, stand({ raum, pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ...flaggen } }));
   await page.evaluate(() => { localStorage.removeItem('nuss-werkstatt-takt'); const s = JSON.parse(localStorage.getItem('nuss-v2')); s.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(s)); });
   await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+  if (uebung) await merkeUebung(page);
 }
 /* aus dem Notizbuch: der Knopf „Mittippen: <Instrument>“ der Melodie */
 async function ausNotizbuch(page, ins, mel, orchester = false) {
@@ -36,7 +37,7 @@ async function mitOrchester(page) {
 }
 const los = page => blatt(page).locator('[data-a="los"]');
 /* „Los“ drücken: gleich nach „Fertig“ (andere Ansicht an derselben Stelle) würde der Doppelklick-Schutz den Klick verwerfen, darum erst den Schutz zurücksetzen */
-const klickLos = async page => { await klickSchutzVorbei(page); await los(page).click(); };
+const klickLos = async page => { await klickSchutzVorbei(page); await los(page).click(); await ueberUebung(page); };   // dazu: Angebot „Gleich spielen“, „Schon eingestimmt“, „Los“ (die Merkzeichen setzt imSpiel; Tests zum ersten Mal: ohne)
 const phase = page => page.evaluate(() => window.__takt.phase);
 const warteAufLauf = page => page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
 
@@ -172,7 +173,7 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('Einstellungen: Tempo, Spielart, Längenbalken, Tippen im Takt und Einmessen; sie gelten für die nächste Runde und stehen im Speicher des Notenspiels (gemeinsam mit der Werkstatt)', async ({ page }) => {
+  test('Einstellungen: Tempo, Spielart, Längenbalken, Tippen im Takt; sie gelten für die nächste Runde und stehen im Speicher des Notenspiels (gemeinsam mit der Werkstatt)', async ({ page }) => {
     const fehler = ohneFehler(page);
     await imSpiel(page);
     await ausNotizbuch(page, 'triangel', 'marsch');
@@ -181,17 +182,15 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     await blatt(page).locator('[data-a="t:schnecke"]').click();
     await blatt(page).locator('[data-a="b:aus"]').click();
     await blatt(page).locator('[data-a="balken"]').click();
-    await blatt(page).locator('[data-a="mitz"]').click();
     await expect(blatt(page).locator('[data-a="metro"]')).toHaveText('Tippen im Takt');
     await expect(blatt(page).locator('[data-a="metro"]')).toHaveAttribute('aria-pressed', 'false');   // Voreinstellung aus
-    await expect(blatt(page).locator('[data-a="mitz"]')).toHaveText('Einmessen');
+    await expect(blatt(page).locator('[data-a="mitz"]')).toHaveCount(0);   // das Einmessen macht das Einstimmen (immer), ein Schalter dafür entfällt
     await blatt(page).locator('[data-a="metro"]').click();
     await expect(blatt(page).locator('[data-a="metro"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(blatt(page).locator('[data-a="t:schnecke"]')).toHaveAttribute('aria-pressed', 'true');
     const sp = await speicher(page);
     expect(sp.tempoWahl.triangel).toBe('schnecke');
     expect(sp.balken).toBe(false);
-    expect(sp.mitzaehlen).toBe(false);
     expect(sp.metronom).toBe(true);
     expect(sp.klick).toBeUndefined();
     await blatt(page).locator('[data-a="fertig"]').click();
@@ -208,7 +207,7 @@ test.describe('Notenspiel im Spiel (B18)', () => {
 
   /* Gespräch mit Grischa: direkt in den Knoten mit takt, dann der Knopf „Im Takt drehen“ */
   async function amTaktKnopf(page) {
-    await imSpiel(page, 'markt', { 'gehoert:marsch': true, 'notiert:marsch': true });
+    await imSpiel(page, 'markt', { 'gehoert:marsch': true, 'notiert:marsch': true }, { uebung: false });
     const t = await page.evaluate(() => { for (const r of Object.values(RAEUME)) for (const o of r.orte) for (const [k, n] of Object.entries(o.knoten || {})) if (n.takt) return { ort: o.id, knoten: k, takt: n.takt }; });
     await page.evaluate(([o, k]) => { W.busy = true; gespraech({ art: 'gespraech', ort: o, knoten: k }); }, [t.ort, t.knoten]);
     await talk(page).waitFor();

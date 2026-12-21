@@ -85,7 +85,7 @@ function notenspielFenster(o){
   const m=KATALOG.melodien[o.mel],ins=nsInstrument(o.ins);if(!m||!ins)return;
   const iname=Takt.INSTRUMENTE[ins].name;
   stopVoice();stopClip();stoppZurueck();
-  let kern=null,gespielt=false,tot=false,einst=null,tempoWahl=null,kurbelOk=false;   // kurbelOk: Drehorgel mit Kurbeln im Takt (vier Knöpfe), sonst ein Knopf
+  let kern=null,gespielt=false,tot=false,einst=null,tempoWahl=null,kurbelOk=false,ueberspringen=false;   // ueberspringen: Kennenlernen und Einstimmen sind in diesem Fenster schon gelaufen (nach einer gespielten Runde: „Noch einmal“ und „Schneller“ beginnen gleich)   // kurbelOk: Drehorgel mit Kurbeln im Takt (vier Knöpfe), sonst ein Knopf
   /* aufräumen auch dann, wenn die Szene wechselt (das Fenster schließt dann ohne beiZu): ein Wächter sieht, dass es aus dem Dokument ist */
   const aufraeumen=()=>{if(tot)return;tot=true;clearInterval(wach);if(kern)kern.zerstoeren()};
   const f=fenster('notenspiel','Notenspiel',()=>{if(kern&&kern.gedrueckt()>0)gespielt=true;aufraeumen();stopVoice();stopClip();stoppZurueck();if(o.beiZu)o.beiZu(gespielt)},{esc:()=>{if(kern&&kern.laeuft())kern.abbrechen();else f.zu()}}); // Escape: erst die Runde anhalten, dann schließen
@@ -121,14 +121,15 @@ ${laeufe?`<div class="nspip nslauf"><img class="av" src="img/fig/pip.webp" alt="
   const start=()=>{
     if(kurbelOk)return kurbelLos(false);
     kern.kontext();
-    const s=speicher();if(!s.erklaert||(einst.schwer===2&&!s.erklaertToene)){s.erklaert=true;if(einst.schwer===2)s.erklaertToene=true;kern.speicherSchreiben(s)}
+    const s=speicher();if(!s.erklaert||(einst.schwer===2&&!s.erklaertToene)){s.erklaert=true;if(einst.schwer===2)s.erklaertToene=true;s.metronomGefragt=true;kern.speicherSchreiben(s)}   // die Frage nach dem Tippen im Takt stand schon im Fenster: das Bereit des Einstimmens fragt nicht noch einmal
     zeigeBlatt(null);
-    kern.starten(Object.assign({},einst),false);
+    kern.starten(Object.assign({},einst,{mitzaehlen:false}),false);   // Kennenlernen und Einstimmen messen die Verzögerung des Geräts ein; das Mitzählen im zweiten Takt entfällt
     const k=f.ov.querySelector('.ns-knopf');if(k)k.focus()};
   const ergebnis=e=>{
     if(tot)return;
     if(e.art==='kurbel')return kurbelErgebnis(e);
     if(e.gedrueckt>0)gespielt=true;
+    ueberspringen=true;
     const r=nsErgebnis(e),s=kern.speicherLesen();let best=null,neu=false;
     if(e.art==='runde'){const b=Takt.bestAktualisieren(s,nsBestSchluessel(e.stueck.id,e.instr,e.tempo,e.schwer),e.erg.wert);kern.speicherSchreiben(s);best=b.best;neu=b.neu}
     else{best=e.liste.reduce((a,x)=>Math.max(a,x.best||0),0);neu=e.liste.some(x=>x.neuerBest)}
@@ -149,7 +150,7 @@ ${stufe?`<p class="nstext nsstufe">${esc(stufe.frage)}</p><div class="row2">${kn
 ${fassungsZeile()}${einst.mitspielenMoeglich?`<div class="nszeile"><span>Begleitung</span><div role="group" aria-label="Begleitung">${Takt.BEGLEIT_FOLGE.map(b=>chip('b:'+b,esc(Takt.BEGLEIT_NAME[b]),einst.begleitung===b)).join('')}</div></div>
 <p class="nshinweis" data-hinweis="orchester">${esc(orchesterText())}</p>`:''}
 ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="group" aria-label="Stufe">${Takt.STUFEN.map(x=>chip('s:'+x.nr,esc(x.nr+' '+x.name),x.nr===einst.schwer)).join('')}</div></div>`:''}
-<div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${Takt.melodisch(ins)?chip('zaehl',esc(Takt.ZAEHLEN_NAME),zaehlenWert()):''}${chip('metro',esc(Takt.METRONOM_NAME),einst.metronom)}${chip('mitz','Einmessen',einst.mitzaehlen)}</div></div>
+<div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${Takt.melodisch(ins)?chip('zaehl',esc(Takt.ZAEHLEN_NAME),zaehlenWert()):''}${chip('metro',esc(Takt.METRONOM_NAME),einst.metronom)}</div></div>
 <div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]');blatt.scrollTop=0};   // oben beginnen: Tempo und Fassung zuerst sehen
   /* Die Fassung wechseln: Noten, Aufnahme, empfohlenes Tempo und Lautstärke des Orchesters richten sich nach ihr; die Wahl wird je Stück gemerkt */
   const fassungSetzen=f=>{
@@ -204,8 +205,8 @@ ${weniger?`<p class="nstext nsstufe">Schaffst du es auch mit weniger Hilfe?</p><
     if(a==='schneller'||a==='langsamer'){einst.tempo=b.dataset.tempo;kern.tempoMerken(ins,einst.tempo);return start()}
     if(a==='fertig')return kurbelOk?kurbelLos(false):zeigeStart();
     if(a.startsWith('t:')){einst.tempo=a.slice(2);kern.tempoMerken(ins,einst.tempo);return einstellungen()}
-    if(a==='stufe'){einst.schwer=+b.dataset.nr;kern.stufeMerken(ins,einst.schwer);return kurbelOk?kurbelLos(false):zeigeStart()}
-    if(a.startsWith('s:')){einst.schwer=+a.slice(2);kern.stufeMerken(ins,einst.schwer);return einstellungen()}
+    if(a==='stufe'){einst.schwer=+b.dataset.nr;ueberspringen=false;kern.stufeMerken(ins,einst.schwer);return kurbelOk?kurbelLos(false):zeigeStart()}
+    if(a.startsWith('s:')){einst.schwer=+a.slice(2);ueberspringen=false;kern.stufeMerken(ins,einst.schwer);return einstellungen()}
     if(a.startsWith('b:')){   // Begleitung: aus (allein spielen), leise oder mittel (die Aufnahme läuft leise mit; die Stärke wird gemerkt); „laut“ gibt es nicht
       const w=a.slice(2);einst.begleitung=Takt.BEGLEITUNG[w]!==undefined?w:'aus';einst.stufe=einst.begleitung==='aus'?'selbst':'mitspielen';
       if(einst.begleitung!=='aus'){const s=speicher();s.begleitungsstufe=einst.begleitung;kern.speicherSchreiben(s)}
@@ -215,10 +216,10 @@ ${weniger?`<p class="nstext nsstufe">Schaffst du es auch mit weniger Hilfe?</p><
       einst.metronom=a==='m:an';const s=speicher();s.metronom=einst.metronom;kern.speicherSchreiben(s);zeigeStart();const k=blatt.querySelector(`[data-a="${a}"]`);if(k)k.focus();return}
     if(a==='metro'){const s=speicher();einst.metronom=!einst.metronom;s.metronom=einst.metronom;kern.speicherSchreiben(s);return einstellungen()}
     if(a==='zaehl'){const s=speicher();einst.zaehlen=!zaehlenWert();(s.zaehlenWahl=s.zaehlenWahl||{})[einst.fassung]=einst.zaehlen;kern.speicherSchreiben(s);return einstellungen()}
-    if(a==='balken'||a==='mitz'){const s=speicher(),feld=a==='balken'?'balken':'mitzaehlen';einst[feld]=!einst[feld];s[feld]=einst[feld];kern.speicherSchreiben(s);return einstellungen()}});
+    if(a==='balken'){const s=speicher();einst.balken=!einst.balken;s.balken=einst.balken;kern.speicherSchreiben(s);return einstellungen()}});
   f.ov.querySelector('[data-a="einst"]').onclick=()=>{if(!kern||!einst)return;if(kern.laeuft())kern.abbrechen();einstellungen()};
-  kern=Notenspiel.erzeuge({host:bahn,wegSpiel:'audio/spiel/',wegStueck:'audio/stuecke/',instrument:ins,kontext:ktx,stumm:()=>!!P.mute,ruhig,escape:false,kurbel:()=>kurbelOk,einstimmen:()=>kurbelOk,
-    bestKey:(i,t,st,sw)=>nsBestSchluessel(st.id,i,t,sw),beiEnde:ergebnis,beiAbbruch:()=>{if(!tot&&einst)zeigeStart()}});
+  kern=Notenspiel.erzeuge({host:bahn,wegSpiel:'audio/spiel/',wegStueck:'audio/stuecke/',instrument:ins,kontext:ktx,stumm:()=>!!P.mute,ruhig,escape:false,kurbel:()=>kurbelOk,einstimmen:()=>kurbelOk||!ueberspringen,drueckeMin:()=>6,beiMetronom:an=>{if(einst)einst.metronom=an},
+    bestKey:(i,t,st,sw)=>nsBestSchluessel(st.id,i,t,sw),beiEnde:ergebnis,beiAbbruch:art=>{if(art==='runde')ueberspringen=true;if(!tot&&einst)zeigeStart()}});
   kern.laden().then(()=>{
     if(tot)return;
     const fas=Takt.fassungWahl(kern.speicherLesen(),o.mel,m),takte=Takt.katalogFassung(m,fas).takte;

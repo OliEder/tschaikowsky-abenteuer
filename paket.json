@@ -1,5 +1,5 @@
 {
- "version": "70fa6890ba43",
+ "version": "646b8bcc783a",
  "grund": [
   "index.html",
   "welt.css",
@@ -1518,7 +1518,7 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 84904251,
+  "grund": 84905059,
   "musik": 0
  },
  "summen": {
@@ -1571,9 +1571,9 @@
   "ansicht/leiste.js": "a699afa5ee",
   "ansicht/tasche.js": "cdae001936",
   "ansicht/notenspiel/rein.js": "ad834b5b0d",
-  "ansicht/notenspiel/kern.js": "b17f4269a6",
+  "ansicht/notenspiel/kern.js": "24bbd3de6a",
   "ansicht/raetsel/instrumente.js": "0b3b9ae1f4",
-  "ansicht/raetsel/mittippen.js": "5f7381d9eb",
+  "ansicht/raetsel/mittippen.js": "68a38270e7",
   "ansicht/raetsel/ordnen.js": "87167c278c",
   "ansicht/raetsel/auswahl.js": "a3de929673",
   "ansicht/raetsel/zuordnen.js": "5087201e5d",

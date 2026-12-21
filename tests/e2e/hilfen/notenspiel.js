@@ -198,3 +198,35 @@ async function kurbelBisLauf(page, { grenze = 30000 } = {}) {
 }
 module.exports.merkeKurbel = merkeKurbel;
 module.exports.kurbelBisLauf = kurbelBisLauf;
+
+/* Kennenlernen und Einstimmen im Spiel (Fenster des Notenspiels): Die Tests der Runden wollen gleich spielen. merkeUebung setzt die Merkzeichen, die ein Kind nach dem ersten Mal hat
+   (kennen je Instrument und Stufe, einstimmen je Instrument, die Frage nach dem Tippen im Takt gestellt): dann bietet der Kern kein Kennenlernen an, das Einstimmen hat „Schon eingestimmt“.
+   ueberUebung geht von „Los“ im Fenster bis zur laufenden Runde: Angebot „Gleich spielen“, Einstimmen „Schon eingestimmt“, Bereit „Los“. Rückgabe: die Phase der Runde. */
+async function merkeUebung(page) {
+  await page.evaluate(() => {
+    const k = 'nuss-werkstatt-takt', s = JSON.parse(localStorage.getItem(k) || '{}');
+    for (const ins of Object.keys(Takt.INSTRUMENTE)) for (const st of [1, 2, 3, 4]) Takt.kennenMerken(s, ins, st);
+    s.einstimmen = Object.assign({}, s.einstimmen, ...Object.keys(Takt.INSTRUMENTE).map((i) => ({ [i]: 1 })));
+    s.metronomGefragt = true;
+    s.oboe = true;   // das a der Oboe (Ersatz: Flöte a4) kommt nur beim allerersten Einstimmen
+    localStorage.setItem(k, JSON.stringify(s));
+  });
+}
+async function ueberUebung(page, { grenze = 30000 } = {}) {
+  const t0 = Date.now(), aktion = (id) => page.locator(`.ov2.notenspiel [data-aktion="${id}"]`);
+  while (Date.now() - t0 < grenze) {
+    const z = await page.evaluate(() => ({ u: window.__takt && window.__takt.uebung ? window.__takt.uebung.art : null, p: window.__takt ? window.__takt.phase : 'ruhe' }));
+    if (!z.u && z.p !== 'ruhe') return z.p;
+    if (z.u === 'angebot' && (await aktion('gleich').count())) await aktion('gleich').click();
+    else if (z.u === 'einstimmen' && (await aktion('schon').count())) await aktion('schon').click();
+    else if (z.u === 'bereit' && (await aktion('los').count())) {
+      // die Töne und Klicks des Kennenlernens und Einstimmens sollen nicht in die Zählungen der Runde geraten (window.__takt.toene und klicks zählen vom Erzeugen des Kerns an)
+      await page.evaluate(() => { window.__takt.toene.length = 0; window.__takt.klicks.length = 0; });
+      await aktion('los').click();
+    }
+    await page.waitForTimeout(120);
+  }
+  throw new Error('die Runde beginnt nicht: ' + JSON.stringify(await page.evaluate(() => window.__takt && window.__takt.uebung ? window.__takt.uebung.art : 'keine Übung')));
+}
+module.exports.merkeUebung = merkeUebung;
+module.exports.ueberUebung = ueberUebung;

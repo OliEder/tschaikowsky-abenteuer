@@ -1,6 +1,7 @@
 /* Rätselarten Instrumente und Mittippen (liegt neben, nicht in raetsel/, weil der Test seine Daten über __dirname sucht) */
 const { test, expect } = require('@playwright/test');
 const { ANFANG, S, aufraeumen, imAbschnitt, klickSchutzVorbei, mitStand, ort, sagt, spricht, stand, talk, zeileText } = require('./hilfen/basis');
+const { merkeUebung, ueberUebung } = require('./hilfen/notenspiel');
 
 
 test.describe('Instrumente spielen (A23)', () => {
@@ -55,7 +56,9 @@ test.describe('Instrumente spielen (A23)', () => {
     const nf = page.locator('.ov2.notenspiel');
     await expect(nf).toBeVisible();
     await expect(page.locator('#notenspiel-titel')).toContainText('Klavier');
+    await merkeUebung(page);   // das Kind kennt das Einstimmen schon: „Gleich spielen“, „Schon eingestimmt“, „Los“
     await nf.locator('.nsblatt [data-a="los"]').click();
+    await ueberUebung(page);
     await page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
     await page.evaluate(() => { const b = document.querySelector('.ov2.notenspiel .ns-knopf'); b.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 7, bubbles: true, button: 0 })); b.dispatchEvent(new PointerEvent('pointerup', { pointerId: 7, bubbles: true, button: 0 })); });
     expect(await page.evaluate(() => window.__takt.toene.some(x => x.startsWith('klavier/')))).toBe(true);

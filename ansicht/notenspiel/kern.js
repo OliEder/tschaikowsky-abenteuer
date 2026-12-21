@@ -14,7 +14,7 @@
      speicher     (wahlfrei) {lesen(), schreiben(j)}, Standard: localStorage unter Takt.SPEICHER
      escape       false: Escape bricht nicht ab (der Aufrufer behandelt es)
      beiEnde(e)   eine Runde ist zu Ende: {art:'runde'|'kreis', erg|liste, probe, stufe, instr, tempo, o}
-     beiAbbruch() Stopp oder Escape ohne Ergebnis (der Aufrufer zeigt wieder sein Menü)
+     beiAbbruch(art) Stopp oder Escape ohne Ergebnis (der Aufrufer zeigt wieder sein Menü); art ist 'runde', wenn eine Runde lief (nicht das Kennenlernen oder Einstimmen)
      beiVersatz() der Versatz des Geräts wurde neu eingemessen
      beiMetronom(an) das Kind hat im „Bereit“ der Übung (Kennenlernen und Einstimmen, nur Werkstatt) die Frage nach dem Tippen im Takt beantwortet
    starten(e, probe): e = {stufe:'mitspielen'|'selbst', schwer (1 bis 4, nur bei Instrumenten mit Tonhöhen-Stufen: Takt.INSTRUMENTE[..].tonhoehen), tempo, instrument, stueck:{datei,katalog,kreuze}, balken, metronom (true: leises Tippen im Takt während der Runde; das Einzählen davor gibt es immer), halten, mitzaehlen (Einmessen im zweiten Einzähl-Takt), begleitung ('aus'|'leise'|'mittel'), o:{fenster,schwelle,schritt,takte}}
@@ -338,7 +338,7 @@ function kreisSchritt(g,gk){
     ansagen(`Durchgang ${d.dg+1}: ${w.wert} Punkte`+(neu.neu?'. Neuer Bestwert!':''),w.geschafft?'#a8420a':'#2b2118',false,2400);
     if(leerlauf(S.dgErg.map(x=>S.eingaben[x.dg]||0))){S.endeGestellt=true;beenden();return}}}
 
-function abbrechen(){if(K){kurbelAbbruch();return}if(U){uebungAbbruch();return}if(!S)return;if(S.kreis&&S.dgErg.length&&!S.endeGestellt){S.endeGestellt=true;beenden()}else{stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}}
+function abbrechen(){if(K){kurbelAbbruch();return}if(U){uebungAbbruch();return}if(!S)return;if(S.kreis&&S.dgErg.length&&!S.endeGestellt){S.endeGestellt=true;beenden()}else{stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch('runde')}}
 
 function stoppen(){
   if(!S)return;if(S.zg)S.zg.stopp();
@@ -724,7 +724,7 @@ function taste(ev,an){
   ev.preventDefault();if(ev.repeat)return;
   if(an){knopfAn(k,true);drueck(k,'t'+ev.code)}else{knopfAn(k,false);lass('t'+ev.code)}}
 const tasteAn=ev=>taste(ev,true),tasteAus=ev=>taste(ev,false);
-const sichtbar=()=>{if(document.hidden&&K){kurbelAbbruch();return}if(document.hidden&&U){uebungAbbruch();return}if(document.hidden&&S){stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}};
+const sichtbar=()=>{if(document.hidden&&K){kurbelAbbruch();return}if(document.hidden&&U){uebungAbbruch();return}if(document.hidden&&S){stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch('runde')}};
 const groesser=()=>{if(!S&&!U&&!K&&!tot)zeichne(0)};
 
 /* ---------- Einstimmen und Kennenlernen (Schalter opt.einstimmen; im Spiel aus, nur die Werkstatt schaltet ihn ein) ----------
@@ -852,7 +852,8 @@ function einstimmenSchritt(){
   const P=z.schlag,jetztU=uhr(),tr=jetztU-U.T0;
   if(!z.fertig){
     while(U.klickNr<=Math.floor((tr+.3)/P)&&U.klickNr<z.b0+4){const b=U.klickNr++;klickTon(true,U.inst,'vor',U.T0+b*P+kuenstlich()/1000)}
-    U.z2=einstimmenZeit(z,tr).z}
+    U.z2=einstimmenZeit(z,tr).z;
+    if(U.z2.verpasst>=2&&!U.fertigT)aktionen([SCHON(U.inst)])}   // wer zweimal nichts gedrückt hat, kann weitergehen: kein Kind hängt am Einstimmen (Regel 15)
   if(U.z2.fertig&&!U.fertigT){if(!U.endeT)U.endeT=jetztU;einstimmenFertig(false)}
   if(U.fertigT&&jetztU-U.fertigT>1.4&&U.art==='einstimmen'){U.z=ablaufSchritt(U.z,'fertig');U.aktKey=null;phaseAn(U.z.phase);return}
   // der Knopf des Platzes blinkt einen Schlag vor dem Druck; die Bildschirmleser hören beim Wechsel des Platzes, welcher Knopf blinkt

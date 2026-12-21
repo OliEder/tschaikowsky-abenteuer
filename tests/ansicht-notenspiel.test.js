@@ -153,9 +153,12 @@ test('nsStufeAngebot: Flöte, Harfe und Klavier, nur nach einer guten Runde, nic
 });
 test('nsErklaerungToene: kurz, nennt Knopf je Tonhöhe, Namen und Balken',()=>{const t=A.nsErklaerungToene();assert.ok(t.length<260);assert.match(t,/Knopf/);assert.match(t,/Name/);assert.match(t,/Balken/)});
 
-test('Einstimmen und Kennenlernen: der Schalter des Kerns ist ohne Option aus; das Fenster im Spiel schaltet ihn für die Drehorgel mit Kurbeln ein (Kurbeln im Takt), die Werkstatt nach ihrem Chip',()=>{
+test('Einstimmen und Kennenlernen: der Schalter des Kerns ist ohne Option aus; das Fenster im Spiel schaltet ihn ein (mindestens sechs Drücke, bis eine Runde gespielt wurde), die Werkstatt nach ihrem Chip',()=>{
   const fs=require('node:fs'),m=fs.readFileSync(__dirname+'/../ansicht/raetsel/mittippen.js','utf8'),w=fs.readFileSync(__dirname+'/../werkstatt/takt/takt.js','utf8');
-  assert.match(m,/einstimmen:\(\)=>kurbelOk/);
+  assert.match(m,/einstimmen:\(\)=>kurbelOk\|\|!ueberspringen/,'im Spiel läuft das Einstimmen, bis eine Runde gespielt wurde');
+  assert.match(m,/drueckeMin:\(\)=>6/,'Entscheidung 21.12.2026: mindestens sechs Drücke beim Einstimmen');
+  assert.doesNotMatch(m,/verzoegerung|frageSekunden/,'künstliche Verzögerung und Dauer der Frage sind nur Sache der Werkstatt');
+  assert.match(m,/mitzaehlen:false/,'das Einstimmen misst die Verzögerung ein, das Mitzählen im zweiten Takt entfällt');
   assert.match(w,/einstimmen:\(\)=>einst\.uebung/);
   const k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8');
   assert.match(k,/function einstimmenAn\(\)\{return typeof opt\.einstimmen==='function'\?!!opt\.einstimmen\(\):!!opt\.einstimmen\}/,'ohne die Option bleibt der Schalter aus')});
