@@ -298,3 +298,13 @@ Nachgelesen am 21.12.2026 im Entwurf von WCAG 3.0 (W3C Working Draft vom 10.9.20
 **Entschieden am 21.12.2026:** Der Mindestkontrast nach WCAG 2 (1.4.3, AA: 4,5:1, große Schrift 3:1) gilt ohne Ausnahme. APCA ersetzt nur den erhöhten Kontrast (1.4.6, AAA: 7:1); dort steht die dokumentierte Abweichung. Vor dem Eintrag in die Erklärung: Schwellen und Nutzungsbedingungen von APCA an der Quelle nachlesen.
 
 Nachgerechnet am 21.12.2026 aus `docs/barrierefreiheit/messung-kontrast-2026-12-21.json` (353 Texte in 35 Zuständen; APCA-Formel und Konstanten aus `apca-w3`, Probe: Schwarz auf Weiß Lc 106,0): eine Stelle liegt unter AA („Nach Gehör“ im Harfe-Fenster, 3,53:1, Lc 58); 61 Texte in 22 Farbpaaren liegen unter 7:1. Beide Verfahren urteilen dort verschieden: Hellblau auf Dunkelblau (Hinweistexte der Startseite, 6,73:1) erreicht nur Lc 63, Weiß auf Blau oder Grün (Knöpfe, 4,8:1) erreicht Lc 78.
+
+## 21.12.2026: Notenquelle der Klangwerkstatt
+
+Anlass: Der Strang `klang` hat festgestellt, dass Ouvertüre, Trepak, Chinesischer Tanz und Tanz der Rohrflöten maschinell aus der mit LilyPond gesetzten Ausgabe von Daniel Rosen gelesen sind (IMSLP #263374, CC BY-NC-SA 4.0), ebenso die Vortragszeichen aller acht Stücke der Suite (`klang/noten/BESTAND.md`). Der Auftraggeber entscheidet:
+
+1. **Für alles Neue gilt: Quelle ist die gemeinfreie Erstausgabe** (Rahter/Jurgenson, lokal `klangbibliothek/komplette-partitur-original.pdf`). Die Rosen-Ausgabe dient nur als Gegenprobe: Sie zeigt, wo eine Lesung abweicht; entschieden wird nach der Erstausgabe. Aus ihr fließen keine Töne, Zeichen oder Lesarten in die Dateien.
+2. Die Notenerkennung auf dem Scan der Erstausgabe wird am Chinesischen Tanz erprobt; danach wird über die vier maschinell gelesenen Stücke und die Vortragszeichen entschieden (neu lesen oder belassen).
+3. Die Koordination entwirft eine Anfrage an den Herausgeber (Zustimmung zur Nutzung der ausgelesenen Noten in einem Lernspiel, das auch verkauft werden soll); abschicken würde sie der Auftraggeber.
+
+Begründung: Töne des gemeinfreien Werks sind frei, eigene Rechte des Herausgebers können an Notenbild, Lesarten, Bögen und Dynamik bestehen; mit der Erstausgabe als Quelle ist belegbar, dass nichts davon übernommen ist, und es gibt zwei unabhängige Lesungen. Keine Rechtsberatung; vor einem Verkauf soll eine Fachperson darauf sehen.
