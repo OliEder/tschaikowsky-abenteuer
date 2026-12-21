@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Leistung messen – Werkstatt</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#fdf8ee;color:#2b2118;margin:0;padding:16px;max-width:900px;margin:0 auto;touch-action:manipulation}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin:1.4em 0 .4em}
+button{font:inherit;padding:12px 18px;min-height:44px;border-radius:8px;border:2px solid #7a2e1d;background:#7a2e1d;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}button:focus-visible{outline:3px solid #2a6fdb;outline-offset:2px}
+button.zweit{background:#fff;color:#7a2e1d}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d8cdb8;padding:6px 8px;text-align:left;vertical-align:top}
+.klein{font-size:.9rem;color:#6b5d4d}
+#buehne{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#111;border-radius:8px;margin:8px 0}
+#buehne .hinten{position:absolute;inset:0;background:url(../../img/szenen/zuschauerraum.jpg) center/cover}
+#buehne.weich .hinten{filter:blur(18px) brightness(.35);transform:scale(1.15)}
+#buehne svg{position:absolute;inset:0;width:100%;height:100%}
+#buehne.atmen svg image.f{transform-box:fill-box;transform-origin:50% 100%;animation:atmen 3.6s ease-in-out infinite alternate}
+@keyframes atmen{from{transform:scaleY(1)}to{transform:scaleY(1.005)}}
+#buehne .marke{position:absolute;top:0;bottom:0;width:6px;background:#ffd76a;left:0;will-change:transform}
+#tippfeld{display:block;width:100%;min-height:120px;font-size:1.3rem;margin:8px 0}
+#tippfeld.an{background:#2a6fdb;border-color:#2a6fdb}
+textarea{width:100%;height:220px;font:13px/1.4 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<h1>Leistung messen</h1>
+<p>Diese Seite misst auf diesem Gerät, wie flüssig das Bild läuft und wie spät der Ton ankommt. Sie ändert nichts am Spiel. Bitte drei Schritte der Reihe nach, dann das Ergebnis unten kopieren.</p>
+
+<h2>1. Bild</h2>
+<p class="klein">Dauert rund 20 Sekunden. Auf der Bühne läuft eine gelbe Marke, nacheinander mit den Effekten des Spiels.</p>
+<button id="bildLos">Bild messen</button>
+<div id="buehne"><div class="hinten"></div>
+<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice"><image class="f" href="../../img/fig/pip.webp" x="20" y="40" width="22" height="40"/><image class="f" href="../../img/fig/buch.webp" x="60" y="34" width="26" height="48"/><image class="f" href="../../img/fig/pip.webp" x="100" y="40" width="22" height="40"/><image class="f" href="../../img/fig/buch.webp" x="126" y="34" width="26" height="48"/></svg>
+<div class="marke"></div></div>
+<table id="bildTab"><tr><th>Lauf</th><th>Bilder je Sekunde</th><th>üblicher Abstand</th><th>langsamste 5 %</th><th>längster</th></tr></table>
+
+<h2>2. Ton: mittippen</h2>
+<p class="klein">Es klickt gleichmäßig. Tippe 12-mal genau auf den Klick: auf das blaue Feld oder mit der Leertaste. Die Seite misst, wie weit dein Tippen vom Klick entfernt ist. Das ist die Verzögerung von Ton und Eingabe zusammen.</p>
+<button id="tonLos">Klick starten</button>
+<button id="tippfeld" class="zweit" disabled>Hier tippen (oder Leertaste)</button>
+<p id="tonErg" class="klein"></p>
+
+<h2>3. Ton: Antwort auf einen Druck</h2>
+<p class="klein">Jeder Druck spielt sofort einen Ton. Kommt er spürbar nach dem Druck?</p>
+<button id="piep" class="zweit">Ton spielen</button>
+<label><input type="radio" name="gefuehl" value="sofort"> sofort</label>
+<label><input type="radio" name="gefuehl" value="leicht verzögert"> leicht verzögert</label>
+<label><input type="radio" name="gefuehl" value="deutlich verzögert"> deutlich verzögert</label>
+
+<h2>Ergebnis</h2>
+<button id="kopieren">Ergebnis kopieren</button> <span id="kopiert" class="klein"></span>
+<textarea id="aus" readonly></textarea>
+
+<script>
+"use strict";
+const E={geraet:{},bild:[],ton:{},gefuehl:null};
+const $=id=>document.getElementById(id);
+/* Gerät */
+(function(){
+  const g=E.geraet;g.browser=navigator.userAgent;g.kerne=navigator.hardwareConcurrency||null;g.speicherGB=navigator.deviceMemory||null;
+  g.fenster=innerWidth+'×'+innerHeight;g.bildschirm=screen.width+'×'+screen.height;g.punktdichte=devicePixelRatio;
+  g.wenigerBewegung=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  try{const c=document.createElement('canvas'),gl=c.getContext('webgl')||c.getContext('experimental-webgl');
+    if(gl){const x=gl.getExtension('WEBGL_debug_renderer_info');g.grafik=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}else g.grafik='kein WebGL'}catch(e){g.grafik='unbekannt'}
+  zeige()})();
+/* Bild: Abstände zwischen den Bildern (requestAnimationFrame), je Lauf 3,5 s */
+const LAEUFE=[['nur Marke',''],['Szenenbild weichgezeichnet','weich'],['vier Figuren atmen','atmen'],['beides (wie im Spiel)','weich atmen']];
+function messe(ms){return new Promise(ok=>{const d=[],m=document.querySelector('#buehne .marke'),b=$('buehne').clientWidth;let l=performance.now(),t0=l;
+  const f=n=>{d.push(n-l);l=n;m.style.transform='translateX('+(((n-t0)/ms)*b)+'px)';
+    if(n-t0<ms)requestAnimationFrame(f);else{d.shift();d.sort((a,c)=>a-c);const q=p=>Math.round(d[Math.min(d.length-1,Math.floor(d.length*p))]*10)/10;
+      ok({jeSek:Math.round(d.length/(ms/1000)),median:q(.5),p95:q(.95),max:q(1)})}};requestAnimationFrame(f)})}
+$('bildLos').onclick=async()=>{
+  $('bildLos').disabled=true;E.bild=[];for(const r of[...$('bildTab').rows].slice(1))r.remove();
+  for(const[name,kl]of LAEUFE){$('buehne').className=kl;await new Promise(r=>setTimeout(r,600));const r=await messe(3500);E.bild.push(Object.assign({lauf:name},r));
+    const z=$('bildTab').insertRow();for(const t of[name,r.jeSek,r.median+' ms',r.p95+' ms',r.max+' ms'])z.insertCell().textContent=t}
+  $('buehne').className='';$('bildLos').disabled=false;zeige()};
+/* Ton */
+let ctx=null;
+function kontext(){if(!ctx){const K=window.AudioContext||window.webkitAudioContext;ctx=new K()}if(ctx.state!=='running')ctx.resume();return ctx}
+function ton(c,wann,hz,dauer,laut){const o=c.createOscillator(),g=c.createGain();o.frequency.value=hz;g.gain.setValueAtTime(laut,wann);g.gain.exponentialRampToValueAtTime(.001,wann+dauer);o.connect(g).connect(c.destination);o.start(wann);o.stop(wann+dauer+.02)}
+let lauf=null;
+$('tonLos').onclick=()=>{
+  const c=kontext(),abstand=.6,n=18,start=c.currentTime+.8;
+  for(let i=0;i<n;i++)ton(c,start+i*abstand,1200,.05,.5);
+  /* Uhr des Tons auf die Uhr der Eingaben umrechnen */
+  const nullMs=performance.now()-c.currentTime*1000;
+  lauf={soll:Array.from({length:n},(x,i)=>nullMs+(start+i*abstand)*1000),tipper:[],abstand:abstand*1000};
+  $('tippfeld').disabled=false;$('tonLos').disabled=true;$('tonErg').textContent='Tippe auf jeden Klick …';
+  setTimeout(()=>{$('tippfeld').disabled=true;$('tonLos').disabled=false;werteTon(c)},(n*abstand+1.2)*1000)};
+function tipp(e){if(!lauf||$('tippfeld').disabled)return;lauf.tipper.push(e&&e.timeStamp?e.timeStamp:performance.now());$('tippfeld').classList.add('an');setTimeout(()=>$('tippfeld').classList.remove('an'),80)}
+$('tippfeld').addEventListener('pointerdown',e=>{e.preventDefault();tipp(e)});
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&lauf&&!$('tippfeld').disabled){e.preventDefault();tipp(e)}});
+function werteTon(c){
+  const d=[];for(const t of lauf.tipper){let b=null;for(const s of lauf.soll)if(b===null||Math.abs(t-s)<Math.abs(t-b))b=s;if(Math.abs(t-b)<lauf.abstand/2)d.push(t-b)}
+  d.sort((a,b)=>a-b);const med=d.length?Math.round(d[Math.floor(d.length/2)]):null,streu=d.length>3?Math.round(d[Math.floor(d.length*.85)]-d[Math.floor(d.length*.15)]):null;
+  E.ton={tipper:d.length,versatzMs:med,streuungMs:streu,gemeldetAusgabeMs:Number.isFinite(c.outputLatency)?Math.round(c.outputLatency*1000):null,gemeldetBasisMs:Number.isFinite(c.baseLatency)?Math.round(c.baseLatency*1000):null,abtastrate:c.sampleRate};
+  $('tonErg').textContent=d.length<6?'Zu wenige Tipper ('+d.length+'). Bitte noch einmal.':'Dein Tippen liegt im Mittel '+med+' ms '+(med>=0?'nach':'vor')+' dem Klick (Streuung '+streu+' ms, '+d.length+' Tipper). Das Gerät selbst meldet '+(E.ton.gemeldetAusgabeMs===null?'nichts':E.ton.gemeldetAusgabeMs+' ms')+' Verzögerung der Ausgabe.';
+  lauf=null;zeige()}
+$('piep').addEventListener('pointerdown',()=>{const c=kontext();ton(c,c.currentTime,880,.15,.5)});
+$('piep').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){const c=kontext();ton(c,c.currentTime,880,.15,.5)}});
+for(const r of document.querySelectorAll('input[name=gefuehl]'))r.onchange=()=>{E.gefuehl=r.value;zeige()};
+/* Ergebnis */
+function zeige(){
+  const g=E.geraet,z=['Leistung, gemessen am '+new Date().toLocaleString('de-DE'),'Browser: '+g.browser,'Kerne: '+g.kerne+', Speicher: '+(g.speicherGB||'?')+' GB, Grafik: '+g.grafik,
+    'Fenster '+g.fenster+', Bildschirm '+g.bildschirm+', Punktdichte '+g.punktdichte+', weniger Bewegung: '+(g.wenigerBewegung?'ja':'nein'),''];
+  z.push('Bild:');if(!E.bild.length)z.push('  noch nicht gemessen');for(const b of E.bild)z.push('  '+b.lauf+': '+b.jeSek+' Bilder/s, üblich '+b.median+' ms, langsamste 5 % '+b.p95+' ms, längster '+b.max+' ms');
+  const t=E.ton;z.push('','Ton, mittippen: '+(t.tipper===undefined?'noch nicht gemessen':'Versatz '+t.versatzMs+' ms, Streuung '+t.streuungMs+' ms, '+t.tipper+' Tipper; gemeldet: Ausgabe '+t.gemeldetAusgabeMs+' ms, Basis '+t.gemeldetBasisMs+' ms, '+t.abtastrate+' Hz'));
+  z.push('Ton auf Druck, Eindruck: '+(E.gefuehl||'noch nicht angegeben'));
+  $('aus').value=z.join('\n')}
+$('kopieren').onclick=async()=>{$('aus').select();try{await navigator.clipboard.writeText($('aus').value);$('kopiert').textContent='kopiert'}catch(e){document.execCommand('copy');$('kopiert').textContent='kopiert (oder von Hand markieren und kopieren)'}};
+</script>
+</body>
+</html>

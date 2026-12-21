@@ -1,5 +1,5 @@
 {
- "version": "7595fca2cbf9",
+ "version": "d23944074214",
  "grund": [
   "index.html",
   "welt.css",
@@ -1894,11 +1894,11 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 98364986,
+  "grund": 98365691,
   "musik": 0
  },
  "summen": {
-  "index.html": "81da1ae4cd",
+  "index.html": "6f5b289e3b",
   "welt.css": "35d647890e",
   "manifest.webmanifest": "2ed60122ae",
   "rechtliches.html": "8dafe6bf7b",
@@ -1977,7 +1977,7 @@
   "ansicht/ende.js": "9314b2fd73",
   "ansicht/klickschutz.js": "192500dbcb",
   "offline.js": "408c97b92f",
-  "neuigkeiten.js": "fee01fa6f2",
+  "neuigkeiten.js": "325eb37180",
   "spielstand.js": "dbc18b4df8",
   "app.js": "ea91a04e0d",
   "audio/vo/0064c62b.mp3": "a5c9237f3a",

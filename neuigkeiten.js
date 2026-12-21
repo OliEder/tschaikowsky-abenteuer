@@ -2,6 +2,13 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.38.1',datum:'21.12.2026',
+  neu:['Für Erwachsene: In der Werkstatt gibt es eine Seite, die misst, wie flüssig das Bild auf einem Gerät läuft und wie spät der Ton ankommt.'],
+  besser:[],
+  bekannt:['Auf langsamen Rechnern kommt der Ton im Notenspiel zu spät, und Bilder erscheinen manchmal erst nach und nach. Wir messen gerade, woran es liegt.',
+   'Kurbel, Puzzle, Harfe und Einstimmen sind neu im Spiel und noch nicht von Kindern ausprobiert. Wir ändern sie vielleicht noch.',
+   'Die vorläufigen Stimmen im dritten und vierten Teil betonen manches falsch und klingen nicht immer gleich.',
+   'Im zweiten Teil bleiben rund zehn Sätze stumm, weil wir sie gerade neu aufnehmen.']},
  {version:'0.38.0',datum:'21.12.2026',
   neu:['Bei Grischa drehst du jetzt selbst die Kurbel der Drehorgel: vier Knöpfe, einmal rundherum ist ein Takt. Die Musik folgt deinem Kurbeln.',
    'Die Notenblätter setzt du als Puzzle zusammen: Das Blatt zerfällt in gerissene Teile, und du schiebst sie wieder an ihren Platz. Bei den späteren Blättern musst du manche Teile auch drehen.',

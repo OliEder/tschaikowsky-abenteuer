@@ -27,6 +27,7 @@ const WOZU={
  'werkstatt/puzzle/index.html':'Notenblatt-Puzzle mit gerissenen Teilen.',
  'werkstatt/ebenen/index.html':'Bildebenen mit Tiefe: Figuren vor und hinter Teilen der Szene.',
  'werkstatt/atmen/index.html':'Ruhebewegung der Figuren: Atmen im Code.',
+ 'werkstatt/leistung/index.html':'Leistung auf diesem Gerät messen: Bildrate mit den Effekten des Spiels, Verzögerung des Tons.',
  'werkstatt/video/index.html':'Video-Probe zum Einrollen des Plakats.',
  'werkstatt/plakat/index.html':'Probe zur Plakattafel.',
  'docs/darsteller.html':'Alle Bilder und Bildfolgen je Figur, mit Stimmproben.',
