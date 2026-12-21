@@ -286,3 +286,13 @@ Der Auftraggeber: „Baue mal alle generierten Texte und Spiele in die nächste 
 - Akt 3 und 4 sprechen mit Platzhaltern: 370 Aufnahmen, lokal erzeugt mit Qwen3-TTS (1.7B, Lizenz Apache-2.0), je Figur eine eigene Platzhalterstimme (mit dem Modell entworfen, keine Nachahmung einer anderen Stimme), ohne Regie. Im Nachweis `docs/vertonung/aufnahmen.json` steht `vorlaeufig`, der Stand heißt „vorläufig“. Sie werden ersetzt, sobald die Stimmen gewählt sind (offen: Instrumentenbauer, Hafenarbeiter) und die Aufnahmen bei Artlist und ElevenLabs erzeugt sind.
 - Die Mechaniken aus der Werkstatt kommen ins Spiel, auch ohne Freigabe nach Regel 14 (eine Ausnahme für diesen Durchgang, damit der Auftraggeber alles im Zusammenhang spielen kann). Was er danach ablehnt, geht zurück in die Werkstatt.
 - Unverändert: `fertig:true` setzt nur der Auftraggeber; ungeprüftes steht in den Neuigkeiten unter „bekannt“.
+
+## 21.12.2026: Barrierefreiheit, Ziel und Kontrast
+
+Nach dem Bericht `docs/barrierefreiheit/bericht-2026-12-21.md` (Frage 1 von 7) entscheidet der Auftraggeber: Ziel ist WCAG 2.1 A und AA (wie BITV 2.0 über EN 301 549), dazu Ziehen (2.5.7) und Zielgröße (2.5.8) aus WCAG 2.2 und ausgewählte AAA-Punkte (Zielgröße 44 px, Leseniveau, Fokus nie verdeckt, erhöhter Kontrast).
+
+**Dokumentierte Ausnahme beim Kontrast:** Der Auftraggeber möchte den Kontrast nach dem wahrnehmungsnahen Verfahren beurteilen, das er aus dem Entwurf von WCAG 3.0 kennt, weil es in der Praxis besser trifft. Das muss in der Erklärung zur Barrierefreiheit ausdrücklich beschrieben und begründet sein.
+
+Nachgelesen am 21.12.2026 im Entwurf von WCAG 3.0 (W3C Working Draft vom 10.9.2026, https://www.w3.org/TR/wcag-3.0/): Der Entwurf nennt kein Verfahren mehr. Dort steht „The contrast algorithm used in WCAG 3 is yet to be determined“; das Wort APCA kommt nicht vor. Das gemeinte Verfahren ist APCA (Accessible Perceptual Contrast Algorithm), das in frühen Entwürfen stand. Die Erklärung darf sich deshalb nicht auf „WCAG 3.0“ berufen, sondern nennt APCA beim Namen, mit Fassung und Schwellen.
+
+Offen (Rückfrage gestellt): ob die Ausnahme nur den erhöhten Kontrast (1.4.6, AAA) ersetzt oder auch den Mindestkontrast (1.4.3, AA). Vor dem Eintrag in die Erklärung: Schwellen und Nutzungsbedingungen von APCA an der Quelle nachlesen.
