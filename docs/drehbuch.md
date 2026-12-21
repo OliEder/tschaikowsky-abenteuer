@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 671f229 vom 2026-12-21
+Stand der Daten: Commit dde544b vom 2026-12-21
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -4765,7 +4765,7 @@ _Zu sehen, wenn das Kind beim Mäusekönig mitspielt, das Kind das erste Rätsel
   - Karte 4: Schokolade → „Der Spanische Tanz“. `s_schokolade`
 - Bei einer falschen Zuordnung:
   - `KUL-k4-02` **Mäusekönig:** Nicht ganz. Der Tee kam aus China. _(falsch)_
-  - `KUL-k4-03` **Mäusekönig:** Der Kaffee kam aus Arabien, und zur Schokolade gehört der Spanische Tanz. _(falsch, Aufnahme)_
+  - `KUL-k4-03` **Mäusekönig:** Der Kaffee kam aus Arabien, und zur Schokolade gehört der Spanische Tanz. _(falsch)_
   - `KUL-k4-04` **Mäusekönig:** Und Marzipan tanzt beim Tanz der Rohrflöten. _(falsch)_
 - **Gelöst:**
   - `KUL-k4-05` **Mäusekönig:** Du kennst dich aus. Ich werde ganz kleinlaut …
@@ -6789,7 +6789,7 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Verschiedene Zeilen | 1324 |
 | Zeilen im Drehbuch (gemeinsame Zeilen einmal) | 1536 |
 | Gegenprobe mit welt.js (Stellen) | 1536 |
-| Zeilen mit eigener Aufnahme | 918 |
+| Zeilen mit eigener Aufnahme | 917 |
 | Einträge „Gelernt“ | 62 |
 | Melodien | 10 |
 | Instrumente | 10 |
@@ -6798,6 +6798,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 671f229 vom 2026-12-21
+Stand der Daten: Commit dde544b vom 2026-12-21
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

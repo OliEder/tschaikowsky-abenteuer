@@ -111,7 +111,7 @@ Index: `audio/spiel/index.json` (Ton, midi, Vorlauf, Quelle). Je Instrument nur 
 
 ## Sprachaufnahmen (`audio/vo/`, 956 Dateien)
 
-Dateiname = Hash des Satzes (Verfahren: `STATUS.md`, „Text ändern“). Zahl je Sprecher, soweit der Satz in den heutigen Daten steht:
+Dateiname = Schlüssel aus Sprecherkürzel und Text (`aufnahmeSchluessel` in `aufnahme.js`; Verfahren: `STATUS.md`, „Text ändern“). Zahl je Sprecher, soweit der Satz in den heutigen Daten steht:
 
 | Sprecher | Aufnahmen |
 |---|---|
