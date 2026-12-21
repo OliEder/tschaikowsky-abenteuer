@@ -72,7 +72,7 @@ const ARTEN=[
    erkenne:o=>typeof o.spielbar==='string',
    satz:(o,d)=>{const i=d.KATALOG&&d.KATALOG.instrumente&&d.KATALOG.instrumente[o.spielbar];return 'Wählt ein bekanntes Stück und spielt es auf '+(i&&i.name?'dem Instrument „'+i.name+'“':'dem großen Instrument')+' im Notenspiel mit'}},
   /* keine Orte */
-  {id:'zusammensetzen',name:'Notenblatt zusammensetzen',ort:false,dateien:['ansicht/raetsel/notenblatt.js'],
+  {id:'zusammensetzen',name:'Notenblatt zusammensetzen',ort:false,dateien:['ansicht/raetsel/notenblatt.js','ansicht/raetsel/puzzle-rein.js','ansicht/raetsel/puzzle-tisch.js'],
    satz:()=>''},
   {id:'notenspiel',name:'Notenspiel mit einem Instrument',ort:false,dateien:['ansicht/raetsel/mittippen.js','ansicht/notenspiel/kern.js'],
    satz:()=>''},

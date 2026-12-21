@@ -304,45 +304,64 @@
 .ov2.ansicht .btn.sm,.ov2.legen .btn.sm{margin:0;min-height:44px}
 .ov2.ansicht .anhinweis{margin:4px 0 0}
 .ov2.ansicht:focus,.ov2.legen:focus{outline:none}
-/* Zusammensetzen (A17c): ein Tisch mit Plätzen nebeneinander, die Stücke lassen sich ziehen (touch-action:none) */
-.ov2.legen .mbox{max-width:860px}
-.ov2.legen .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+/* Zusammensetzen (Notenblatt-Puzzle, ansicht/raetsel/notenblatt.js und puzzle-tisch.js): gerissene Stücke frei auf einem Tisch (SVG), ziehen und einrasten lassen */
+.ov2.legen{padding:8px}
+.ov2.legen .mbox{max-width:min(1180px,100%);height:100%;display:flex;flex-direction:column;gap:6px;padding:8px 12px}
+.ov2.legen .kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
 .ov2.legen .kopf .q{margin:0}
-.ov2.legen .tisch{display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:10px;background:#5a3e2b;border-radius:12px;margin:6px 0}
-.ov2.legen .platz{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0;max-width:340px;border:2px dashed #ffffff40;border-radius:10px;padding:6px}
-.ov2.legen .stueck{display:block;width:100%;min-height:60px;padding:2px;border:3px solid transparent;border-radius:8px;background:#fffdf5;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.ov2.legen .stueck svg.noten{display:block;width:100%;height:auto;pointer-events:none}
-.ov2.legen .stueck[data-dreh="180"] svg{transform:rotate(180deg)}
-.ov2.legen .stueck.gewaehlt{border-color:var(--gold);box-shadow:0 0 0 3px #f2c14e66}
-.ov2.legen .stueck.zieht{cursor:grabbing;position:relative;z-index:2;box-shadow:0 8px 18px #0008}
-.ov2.legen .stueck:focus-visible{outline:4px solid #fff;outline-offset:2px}
-.ov2.legen .lfuss{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ov2.legen .note{margin:0;flex:none}
+.ov2.legen .ltisch{position:relative;flex:1;min-height:140px;min-width:0;overflow:hidden;border-radius:12px;background:#5a3e2b;background-image:repeating-linear-gradient(95deg,#0000 0 38px,#0000000d 38px 40px,#0000 40px 91px,#ffffff0a 91px 93px)}
+.ov2.legen #lsvg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:default}
+.ov2.legen #lsvg.zieht{cursor:grabbing}
+.ov2.legen .lstatus{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);max-width:92%;background:#fffdf3ee;color:#2b2118;border:2px solid #c9b88a;border-radius:12px;padding:5px 12px;font-size:.92rem;pointer-events:none;opacity:0;transition:opacity .3s}
+.ov2.legen .lstatus.da{opacity:1}
+.ov2.legen .lstatus.fertig{border-color:#2f7d3a;font-weight:700}
+.ov2.legen .lfuss{display:flex;flex-wrap:wrap;align-items:center;gap:8px;flex:none}
 .ov2.legen #lpip img{width:28px;height:28px;object-fit:contain;vertical-align:middle}
+.ov2.legen #lumriss[aria-pressed=true]{background:var(--gold);color:#241a00}
 .ov2.legen .lhilfe .bub{margin:0;align-items:center}.ov2.legen .lhilfe .av{width:36px;height:36px}
-.ov2.legen .tisch.gefuegt{gap:0}
-.ov2.legen .tisch.gefuegt .platz{border-color:transparent}
+/* das Blatt: dieselben Zeichenregeln wie im Spiel (.noten), die Zeichen der Notenschrift tragen ihre Füllung selbst */
+.ov2.legen #lsvg .ls,.ov2.legen #lsvg .hl,.ov2.legen #lsvg .st{stroke:#2a2420;stroke-width:.36;fill:none}
+.ov2.legen #lsvg .n{fill:#2a2420}.ov2.legen #lsvg .n.offen{fill:none;stroke:#2a2420}
+.ov2.legen #lsvg .tl{stroke:#2a2420}.ov2.legen #lsvg .ss,.ov2.legen #lsvg .pk,.ov2.legen #lsvg .tk{fill:#2a2420}
+/* die Stücke */
+.ov2.legen #lsvg .rahmenlinie{fill:#ffffff12;stroke:#ffffff80;stroke-width:.8;stroke-dasharray:3 2.2}
+.ov2.legen #lsvg .schatten{fill:#000;opacity:.42}
+.ov2.legen #lsvg .papier{fill:#fbf5e4}
+.ov2.legen #lsvg .kante{fill:none;stroke:#c4b283;stroke-width:.3;stroke-linejoin:round}
+.ov2.legen #lsvg .faser{fill:none;stroke:#fffef8;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;opacity:.95}
+.ov2.legen #lsvg .weich{fill:none;stroke:#fffef8;stroke-width:3.2;stroke-linejoin:round;opacity:.22}
+.ov2.legen #lsvg .riss{fill:none;stroke:#b3a06d;stroke-width:.3;stroke-linejoin:round;opacity:.55}
+.ov2.legen #lsvg .leuchte{fill:#ffd24a;opacity:0;pointer-events:none}
+.ov2.legen #lsvg .stueck.leuchtet .leuchte{opacity:.4}
+.ov2.legen #lsvg .stueck.rast .kante{stroke:#e0a400;stroke-width:1}
+.ov2.legen #lsvg .stueck.zieht .schatten{opacity:.3}
+.ov2.legen #lsvg .stueck.fest .papier{fill:#fcf7e8}
+.ov2.legen #lsvg .ganzesblatt{opacity:0;pointer-events:none}
+.ov2.legen #lsvg .ganzesblatt .bl{fill:#fbf5e4;stroke:#b9a77b;stroke-width:.5}
+.ov2.legen #lsvg.ganz .ganzesblatt{opacity:1}
+.ov2.legen #lsvg.ganz .faser,.ov2.legen #lsvg.ganz .weich,.ov2.legen #lsvg.ganz .riss,.ov2.legen #lsvg.ganz .schatten{opacity:0}
+.ov2.legen #lsvg.ganz .kante{stroke:none}
+.ov2.legen #lsvg .ring{fill:none;stroke:none;pointer-events:none}
+.ov2.legen #lsvg .griff{outline:none}
+.ov2.legen #lsvg.tast .griff:focus .ring{stroke:#2a6fdb;stroke-width:1.8;stroke-linejoin:round;fill:#2a6fdb22}
 @media (prefers-reduced-motion:no-preference){
-  .ov2.legen .stueck svg{transition:transform .25s}
-  .ov2.legen .tisch{transition:gap .6s ease-in}
+  .ov2.legen #lsvg .ganzesblatt{transition:opacity 1s ease-in}
+  .ov2.legen #lsvg .faser,.ov2.legen #lsvg .weich,.ov2.legen #lsvg .riss,.ov2.legen #lsvg .schatten,.ov2.legen #lsvg .kante{transition:opacity .9s ease-in,stroke .9s}
+  .ov2.legen #lsvg .stueck .leuchte{transition:opacity .15s}
 }
 @media (max-height:480px){
   .ov2.legen,.ov2.ansicht{padding:6px}
-  .ov2.legen .mbox,.ov2.ansicht .mbox{padding:6px 10px}
-  .ov2.legen .note{margin:2px 0}
+  .ov2.legen .mbox,.ov2.ansicht .mbox{padding:4px 8px;gap:3px}
+  .ov2.legen .note{font-size:.8rem}
+  .ov2.legen .kopf .q{font-size:1rem}
   .ov2.ansicht .anbild svg.noten{max-height:34dvh}
   .ov2.ansicht .anzeichen{font-size:60px}
 }
-/* Zusammensetzen auf kleinen Bildschirmen: die Stücke so groß wie möglich, ohne dass der Kasten aus dem Bild ragt */
-.ov2.legen .stueck svg.noten{max-height:min(200px,calc(100dvh - 250px))}
 @media (max-width:520px){
   .ov2.legen,.ov2.ansicht{padding:6px}
   .ov2.legen .mbox,.ov2.ansicht .mbox{padding:8px}
-  .ov2.legen .tisch{gap:12px;padding:6px}
-  .ov2.legen .platz{padding:3px}
 }
-/* alle Stücke im selben Maßstab (gleiche Höhe), damit Notenlinien und Risskanten aneinanderpassen */
-.ov2.legen .stueck svg.noten{width:auto;max-width:100%;height:clamp(56px,20dvh,150px);margin:0 auto}
-@media (max-height:480px){.ov2.legen .stueck svg.noten{height:clamp(48px,calc(100dvh - 260px),110px)}}
 
 /* Telefon (A18): quer steht die Szene links und das Gespräch rechts daneben (mindestens 250 px breit, sonst ragt es etwas in die Szene),
    hoch steht die Szene oben und das Gespräch darunter. So verdeckt das Feld weder das Kind noch die Figur, mit der es spricht.

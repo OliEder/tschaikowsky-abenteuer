@@ -1,9 +1,12 @@
 "use strict";
-/* Reine Rechenteile der Werkstatt „Notenblatt-Puzzle“ (laufen in Node und im Browser; getestet in tests/werkstatt-puzzle.test.js).
+/* Reine Rechenteile des Notenblatt-Puzzles (laufen in Node und im Browser; getestet in tests/werkstatt-puzzle.test.js). Das Spiel (ansicht/raetsel/notenblatt.js, puzzle-tisch.js) und die
+   Werkstatt-Seite werkstatt/puzzle/ benutzen dieselbe Datei; sie lag bis zum Einbau (21.12.2026) in der Werkstatt.
    Längen in „Blatteinheiten“: das Blatt ist B mal H Einheiten groß, ein Linienabstand der Noten ist 3 Einheiten.
    Teile: 1. Das Blatt aufbauen (blattBauen, aus dem Notenbild des Spiels). 2. Zerreißen (zerreisse): grobe schräge Schnitte, darüber fransige Risslinien,
    an beiden Nachbarn dieselben Punkte. 3. Spielstand (neuesSpiel, streuen, verschiebe, drehe, rastern, fertig): Einrasten, Gruppen, Drehung.
-   4. Werte in der Adresse (werteLesen, werteSchreiben, werteText). */
+   4. Werte in der Adresse (werteLesen, werteSchreiben, werteText; nur die Werkstatt).
+   Enthält auf oberster Ebene: Puzzle (in Node: module.exports).
+   Beim Laden: nichts; nur Deklarationen. */
 const Puzzle=(()=>{
   const TAU=Math.PI*2;
   const klemme=(x,a,b)=>Math.max(a,Math.min(b,x));

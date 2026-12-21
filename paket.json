@@ -1,5 +1,5 @@
 {
- "version": "646b8bcc783a",
+ "version": "092ca1a039bb",
  "grund": [
   "index.html",
   "welt.css",
@@ -57,6 +57,8 @@
   "ansicht/raetsel/auswahl.js",
   "ansicht/raetsel/zuordnen.js",
   "ansicht/raetsel/dirigent.js",
+  "ansicht/raetsel/puzzle-rein.js",
+  "ansicht/raetsel/puzzle-tisch.js",
   "ansicht/raetsel/notenblatt.js",
   "ansicht/meldungen.js",
   "ansicht/notizbuch.js",
@@ -1518,12 +1520,12 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 84905059,
+  "grund": 84946537,
   "musik": 0
  },
  "summen": {
-  "index.html": "c091ea989f",
-  "welt.css": "497ecb19b9",
+  "index.html": "d6658e2723",
+  "welt.css": "85dcd774f3",
   "manifest.webmanifest": "2ed60122ae",
   "rechtliches.html": "8dafe6bf7b",
   "data.js": "f6f945c705",
@@ -1578,7 +1580,9 @@
   "ansicht/raetsel/auswahl.js": "a3de929673",
   "ansicht/raetsel/zuordnen.js": "5087201e5d",
   "ansicht/raetsel/dirigent.js": "9ad5127f42",
-  "ansicht/raetsel/notenblatt.js": "110560f2b6",
+  "ansicht/raetsel/puzzle-rein.js": "79827d7d6c",
+  "ansicht/raetsel/puzzle-tisch.js": "699a58bbe2",
+  "ansicht/raetsel/notenblatt.js": "f61a82f22b",
   "ansicht/meldungen.js": "dba81309f5",
   "ansicht/notizbuch.js": "560ac67e50",
   "ansicht/klang.js": "8eac2b7c72",

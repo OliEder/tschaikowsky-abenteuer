@@ -51,6 +51,8 @@
  "ansicht/raetsel/auswahl.js",
  "ansicht/raetsel/zuordnen.js",
  "ansicht/raetsel/dirigent.js",
+ "ansicht/raetsel/puzzle-rein.js",
+ "ansicht/raetsel/puzzle-tisch.js",
  "ansicht/raetsel/notenblatt.js",
  "ansicht/meldungen.js",
  "ansicht/notizbuch.js",

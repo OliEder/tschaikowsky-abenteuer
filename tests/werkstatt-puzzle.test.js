@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const wurzel=path.join(__dirname,'..');
-const P=require('../werkstatt/puzzle/rein.js');
+const P=require('../ansicht/raetsel/puzzle-rein.js');
 /* Katalog, Notenbild und Kombinationen des Spiels laden (reine Dateien, laufen allein) */
 const c={};vm.createContext(c);
 vm.runInContext(fs.readFileSync(path.join(wurzel,'raeume/katalog.js'),'utf8')+';this.KATALOG=KATALOG;',c);
@@ -223,7 +223,7 @@ test('Seite: Kopfzeilen, kein innerHTML, keine fremden Anfragen, Dateien da, Sti
   const dir=path.join(wurzel,'werkstatt/puzzle'),html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
   assert.match(html,/<meta name="robots" content="noindex, nofollow, noarchive">/);
   assert.match(html,/<html lang="de">/);
-  for(const f of ['index.html','puzzle.js','rein.js']){const t=fs.readFileSync(path.join(dir,f),'utf8');
+  for(const f of ['index.html','puzzle.js','../../ansicht/raetsel/puzzle-rein.js','../../ansicht/raetsel/puzzle-tisch.js','../../ansicht/raetsel/notenblatt.js']){const t=fs.readFileSync(path.join(dir,f),'utf8');
     assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(t),f+': kein innerHTML');
     assert.ok(!/https?:\/\/(?!localhost)/.test(t.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"|'http:\/\/www\.w3\.org\/2000\/svg'/g,'')),f+': keine fremden Adressen')}
   for(const m of html.matchAll(/<script src="([^"]+)"/g))assert.ok(fs.existsSync(path.join(dir,m[1])),m[1]+' fehlt');

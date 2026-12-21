@@ -10,6 +10,7 @@
 const { test, expect } = require('@playwright/test');
 const { KARTE, KOMBI, RAEUME, START, ZIEL_AKT1, starte } = require('./hilfen/akt2');
 const { PRUEFUNG, fehlerSammeln, ohneNummer, ort, titel } = require('./hilfen/basis');
+const { loesePuzzle } = require('./hilfen/puzzle');
 /* Räume von Akt 2 in der Reihenfolge der Geschichte (Entwurf 2026-12-16-akt2-ablauf.md); dazu Tschaikowskis Arbeitszimmer als Anlaufstelle */
 const REIHE = ['zuschauerraum', 'orchestergraben', 'ballettsaal', 'suesswaren_aussen', 'suesswaren', 'buehnenbau_aussen', 'buehnenbau', 'arbeitszimmer'];
 /* Orte, deren Anker im Bild von einer Figur verdeckt ist (Wunsch an kern, docs/arbeit/ansicht.md): Der Test löst sie dann mit der Tastatur aus und
@@ -165,27 +166,13 @@ function spieler(page, art) {
     await expect.poll(() => page.evaluate(() => W.z.hand)).toBe(g);
     S.log.push('hand:' + g);
   }
-  /* Ein Blatt zusammensetzen: ein Stück ansehen, „Zusammensetzen“, dann die Stücke in die Lage der Lösung (WELT.loesung) bringen */
+  /* Ein Blatt zusammensetzen (Notenblatt-Puzzle): ein Stück ansehen, „Zusammensetzen“, dann die gerissenen Teile mit Maus oder Tastatur zusammenfügen (hilfen/puzzle.js) */
   async function legeZusammen(blatt) {
     const g = await page.evaluate(id => KOMBI.find(k => k.id === id).stuecke.map(s => s.gegenstand).find(x => W.z.tasche.includes(x)), blatt);
     await ansehen(g);
     await druecke(page.locator('.ov2.ansicht [data-a="legen"]'), 'Zusammensetzen');
     await page.locator('.ov2.legen').waitFor();
-    const ziel = await page.evaluate(id => WELT.loesung(KOMBI, id), blatt), stueck = i => page.locator(`.ov2.legen .stueck[data-i="${i}"]`), offen = () => page.locator('.ov2.legen #tisch:not(.gefuegt)').count();
-    for (let i = 0; i < ziel.length && (await offen()); i++) for (let n = 0; n < ziel.length; n++) {
-      const da = await page.locator('.ov2.legen .stueck').evaluateAll(l => l.map(b => b.getAttribute('aria-label')));
-      const name = await page.evaluate(g => GEGENSTAENDE[g].name, ziel[i].gegenstand);
-      const j = da.findIndex(t => t.startsWith(name + ','));
-      if (j <= i) break;
-      if (tastatur) { await tabZu(stueck(j), 'Stück ' + (j + 1)); await page.keyboard.press('ArrowLeft'); }
-      else { await druecke(stueck(j), 'Stück ' + (j + 1)); await druecke(stueck(i), 'Platz ' + (i + 1)); }
-    }
-    for (let i = 0; i < ziel.length && (await offen()); i++) {
-      if ((await stueck(i).getAttribute('data-dreh')) === '0') continue;
-      if (tastatur) { await tabZu(stueck(i), 'Stück ' + (i + 1)); await page.keyboard.press('r'); }
-      else { await page.evaluate(() => { letzterKlick = null; }); await druecke(page.locator(`.ov2.legen .dreh[data-d="${i}"]`), 'Drehen ' + (i + 1)); }
-    }
-    await expect(page.locator('.ov2.legen'), 'das Blatt fügt sich zusammen').toHaveCount(0, { timeout: 5000 });
+    await loesePuzzle(page, { art: tastatur ? 'tastatur' : 'zeiger' });
     S.log.push('zusammengesetzt:' + blatt);
   }
   async function kombiniere() {

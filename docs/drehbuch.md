@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 9175cb8 vom 2026-12-21
+Stand der Daten: Commit 9ab1b8e vom 2026-12-21
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6475,7 +6475,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Programmzettel schließen _(ansicht/raum/loge.js, Zeile 71)_
 - ◀ Zurück _(ansicht/raum/loge.js, Zeile 71)_
 - Weiter ▶ _(ansicht/raum/loge.js, Zeile 71)_
-- ✕ Schließen _(ansicht/raum/loge.js, Zeile 71; ansicht/tasche.js, Zeile 15, 73; ansicht/raetsel/mittippen.js, Zeile 94; ansicht/raetsel/ordnen.js, Zeile 19; ansicht/raetsel/zuordnen.js, Zeile 18; ansicht/raetsel/dirigent.js, Zeile 22; ansicht/raetsel/notenblatt.js, Zeile 19; ansicht/notizbuch.js, Zeile 104)_
+- ✕ Schließen _(ansicht/raum/loge.js, Zeile 71; ansicht/tasche.js, Zeile 15, 73; ansicht/raetsel/mittippen.js, Zeile 94; ansicht/raetsel/ordnen.js, Zeile 19; ansicht/raetsel/zuordnen.js, Zeile 18; ansicht/raetsel/dirigent.js, Zeile 22; ansicht/raetsel/notenblatt.js, Zeile 33; ansicht/notizbuch.js, Zeile 104)_
 - Stadtplan öffnen _(ansicht/leiste.js, Zeile 25)_
 - Stadtplan _(ansicht/leiste.js, Zeile 25)_
 - Tasche, … … _(ansicht/leiste.js, Zeile 26)_
@@ -6702,13 +6702,35 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - 🎼 Dirigieren _(ansicht/raetsel/dirigent.js, Zeile 22)_
 - Spielen _(ansicht/raetsel/dirigent.js, Zeile 22)_
 - 🎼 So dirigiere ich! _(ansicht/raetsel/dirigent.js, Zeile 22)_
-- Stück _(ansicht/raetsel/notenblatt.js, Zeile 13)_
-- Zusammensetzen _(ansicht/raetsel/notenblatt.js, Zeile 18)_
-- Tisch mit … Stücken _(ansicht/raetsel/notenblatt.js, Zeile 19)_
-- 🧩 Notenblatt zusammensetzen _(ansicht/raetsel/notenblatt.js, Zeile 19)_
-- Schieb die Stücke an ihren Platz und dreh sie richtig herum. _(ansicht/raetsel/notenblatt.js, Zeile 19)_
-- Pip fragen _(ansicht/raetsel/notenblatt.js, Zeile 19)_
-- Stück auf Platz … drehen _(ansicht/raetsel/notenblatt.js, Zeile 24)_
+- Math.abs(p.t-t) _(ansicht/raetsel/puzzle-rein.js, Zeile 143)_
+- Math.abs(f-t) _(ansicht/raetsel/puzzle-rein.js, Zeile 150)_
+- Notenblatt-Puzzle (Werkstatt): _(ansicht/raetsel/puzzle-rein.js, Zeile 337)_
+- Teile, Stufe _(ansicht/raetsel/puzzle-rein.js, Zeile 338)_
+- Einrasten: _(ansicht/raetsel/puzzle-rein.js, Zeile 339)_
+- Prozent der Blatthöhe _(ansicht/raetsel/puzzle-rein.js, Zeile 339)_
+- Startzahl _(ansicht/raetsel/puzzle-rein.js, Zeile 340)_
+- Pip summt, die Stücke leuchten _(ansicht/raetsel/puzzle-rein.js, Zeile 340)_
+- Bewegung reduzieren _(ansicht/raetsel/puzzle-tisch.js, Zeile 5)_
+- Tisch mit _(ansicht/raetsel/puzzle-tisch.js, Zeile 25)_
+- Stücken des Notenblatts _(ansicht/raetsel/puzzle-tisch.js, Zeile 25)_
+- Stück _(ansicht/raetsel/puzzle-tisch.js, Zeile 69, 110, 111, 144)_
+- Grad _(ansicht/raetsel/puzzle-tisch.js, Zeile 70)_
+- Dieses Stück sitzt schon richtig und lässt sich nicht mehr drehen. _(ansicht/raetsel/puzzle-tisch.js, Zeile 116)_
+- Geschafft: Das Notenblatt ist wieder ganz. Die Noten laufen über die Risse hinweg. _(ansicht/raetsel/puzzle-tisch.js, Zeile 130)_
+- Dieses Stück sitzt schon. _(ansicht/raetsel/puzzle-tisch.js, Zeile 139)_
+- Bei diesem Blatt liegen alle Stücke richtig herum. _(ansicht/raetsel/puzzle-tisch.js, Zeile 142)_
+- Dieses Stück sitzt schon richtig. _(ansicht/raetsel/puzzle-tisch.js, Zeile 143)_
+- Grad. _(ansicht/raetsel/puzzle-tisch.js, Zeile 144)_
+- Zusammensetzen _(ansicht/raetsel/notenblatt.js, Zeile 32)_
+- 🧩 Notenblatt zusammensetzen _(ansicht/raetsel/notenblatt.js, Zeile 33)_
+- Zieh die Stücke zusammen. Ein Tipp dreht ein Stück weiter. _(ansicht/raetsel/notenblatt.js, Zeile 34)_
+- Zieh die Stücke zusammen: Die Noten und Linien müssen über die Risse passen. _(ansicht/raetsel/notenblatt.js, Zeile 34)_
+- Tisch mit den Stücken des Notenblatts _(ansicht/raetsel/notenblatt.js, Zeile 35)_
+- Umriss des Blatts auf den Tisch legen _(ansicht/raetsel/notenblatt.js, Zeile 36)_
+- Pip fragen _(ansicht/raetsel/notenblatt.js, Zeile 36)_
+- 📄 Umriss _(ansicht/raetsel/notenblatt.js, Zeile 36)_
+- Der Umriss des Blatts liegt in der Mitte. Jedes Stück rastet an seinem Platz ein. _(ansicht/raetsel/notenblatt.js, Zeile 61)_
+- Der Umriss ist wieder weg. Die Stücke rasten aneinander ein. _(ansicht/raetsel/notenblatt.js, Zeile 61)_
 - 📝 Notiert _(ansicht/meldungen.js, Zeile 24)_
 - Neues Instrument: … _(ansicht/meldungen.js, Zeile 46)_
 - Fortsetzen _(ansicht/notizbuch.js, Zeile 16)_
@@ -6806,6 +6828,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 9175cb8 vom 2026-12-21
+Stand der Daten: Commit 9ab1b8e vom 2026-12-21
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

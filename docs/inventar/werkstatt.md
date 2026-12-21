@@ -53,8 +53,10 @@ Zahl der Orte je `art` in allen Räumen: `ansehen` 40, `ausgang` 40, `gegenstand
 | `ansicht/raetsel/instrumente.js` | Instrumente spielen (A23, K26/K27) | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/loese.js` | Rätsel aus den Bausteinen der Daten | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/mittippen.js` | Notenspiel im Spiel (B18): ersetzt das frühere Mittippen mit Zielkreis | kein Rätsel im Ort; wahlfrei „Selbst spielen“ nach einem Hören-Ort, im Notizbuch und an der Notenzeile |
-| `ansicht/raetsel/notenblatt.js` | Notenblatt zusammensetzen (A17c) | 8 Zusammensetzungen (KOMBI in raeume/) |
+| `ansicht/raetsel/notenblatt.js` | Notenblatt zusammensetzen (Notenblatt-Puzzle, Einbau am 21.12.2026 nach der Werkstatt werkstatt/puzzle/; vorher A17c mit | 8 Zusammensetzungen (KOMBI in raeume/) |
 | `ansicht/raetsel/ordnen.js` | Bildkarten ordnen (A22, K24/K25) | 7 Orte |
+| `ansicht/raetsel/puzzle-rein.js` | Reine Rechenteile des Notenblatt-Puzzles (laufen in Node und im Browser; getestet in tests/werkstatt-puzzle.test.js) | Hilfsteil, kein eigener Ort |
+| `ansicht/raetsel/puzzle-tisch.js` | Tisch des Notenblatt-Puzzles: zeichnet die gerissenen Stücke (SVG), bedient sie mit Zeiger und Tastatur und meldet das E | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/stueck.js` | Rätsel „Welches Stück passt?“ | 0 Orte |
 | `ansicht/raetsel/zuordnen.js` | Rätselart „Zuordnen“ (A24d, K28c): Kulissen und Musik einander zuordnen, aus ansicht.js unverändert hierher verschoben | 9 Orte |
 | `ansicht/raum/loge.js` | Loge (Akt 4): Bühnenfeld und Programmzettel | Raum `loge` |

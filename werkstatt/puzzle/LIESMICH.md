@@ -1,6 +1,6 @@
 # Notenblatt-Puzzle (Werkstatt)
 
-Probe zu den Entscheidungen vom 18.12.2026 in `docs/entscheidungen.md` („Notenblatt-Puzzle: echte gerissene Teile“, „Drehen“). Eigene Seite, nicht im Spiel, nicht im Offline-Paket. Branch `strang/werkstatt-puzzle`. Die Integration übernimmt diese Notizen in `docs/arbeit/werkstatt.md` und setzt den Link in `werkstatt/index.html` (beides war nicht Teil des Auftrags).
+**Seit dem 21.12.2026 im Spiel** (auf Anweisung des Auftraggebers: alles Gebaute kommt in die nächste Version, auch ohne Abnahme; Stufen und Teilezahl je Blatt in `raeume/gegenstaende.js`, `puzzle:`). Probe zu den Entscheidungen vom 18.12.2026 in `docs/entscheidungen.md` („Notenblatt-Puzzle: echte gerissene Teile“, „Drehen“). Eigene Seite, nicht im Spiel, nicht im Offline-Paket. Branch `strang/werkstatt-puzzle`. Die Integration übernimmt diese Notizen in `docs/arbeit/werkstatt.md` und setzt den Link in `werkstatt/index.html` (beides war nicht Teil des Auftrags).
 
 Adresse: `werkstatt/puzzle/` (zum Beispiel `http://localhost:8006/werkstatt/puzzle/`). Alle Einstellungen stehen in der Adresse (`?blatt=b2&n=6&stufe=1&art=frei&fang=12&seed=1&zw=aus`) und als kopierbarer Text unten im Einstellungsfeld.
 
@@ -63,7 +63,7 @@ Betroffen wäre ein neuer Rechenteil (die Funktionen aus `rein.js` ohne die Werk
 ## Dateien
 
 - `index.html`: Seite, Stil, Erklärung, Einstellungen.
-- `rein.js`: Rechenteile (Blatt, Zerreißen, Spiel, Werte), laufen in Node und im Browser.
+- `rein.js` liegt seit dem Einbau ins Spiel (21.12.2026) in `ansicht/raetsel/puzzle-rein.js` (Rechenteile: Blatt, Zerreißen, Spiel, Werte; laufen in Node und im Browser); diese Seite lädt sie von dort. Das Spiel zeichnet den Tisch in `ansicht/raetsel/puzzle-tisch.js` und baut das Fenster in `ansicht/raetsel/notenblatt.js`.
 - `puzzle.js`: Zeichnen, Zeigerbedienung, Tastatur, zweiter Weg.
 - `LIESMICH.md`: diese Datei.
 - `tests/werkstatt-puzzle.test.js`: 22 Tests der reinen Teile und der Seite.
