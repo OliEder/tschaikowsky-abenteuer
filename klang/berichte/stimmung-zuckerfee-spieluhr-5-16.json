@@ -1,0 +1,37 @@
+{
+ "datei": "zuckerfee-spieluhr-5-16",
+ "instrumente": {
+  "Spieluhr tief": {
+   "mittel": {
+    "n": 16,
+    "mittel": -0.3,
+    "median": -0.4,
+    "min": -0.5,
+    "max": 0.0
+   },
+   "hoch": {
+    "n": 8,
+    "mittel": -0.3,
+    "median": -0.3,
+    "min": -0.6,
+    "max": -0.1
+   }
+  },
+  "Glockenspiel": {
+   "hoch": {
+    "n": 23,
+    "mittel": -0.3,
+    "median": -0.4,
+    "min": -0.6,
+    "max": 0.1
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 26,
+  "mittel": -10.9,
+  "median": -11.0
+ },
+ "anteil_ueber_4khz_db": -2.7,
+ "schwerpunkt_hz": 4411.0
+}

@@ -1,0 +1,188 @@
+{
+ "datei": "walzer/walzer-drehorgel-34-60.mp3",
+ "stueck": "walzer",
+ "profil": "drehorgel",
+ "takte": [
+  34,
+  60
+ ],
+ "wav": {
+  "dauer_s": 31.05,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -14.5,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.018,
+  "erster_ton_s": 0.019,
+  "stille_hinten_s": 0.455,
+  "klicks": {
+   "kandidaten": 4,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 31.05,
+  "spitze_dbfs": -6.83,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -3.8,
+  "stille_vorn_s": 0.019,
+  "erster_ton_s": 0.019,
+  "stille_hinten_s": 0.491,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "a4",
+   "d5",
+   "f#5",
+   "g5",
+   "f#5"
+  ],
+  "erwartet_midi": [
+   69,
+   74,
+   78,
+   79,
+   78
+  ],
+  "fassung_midi": [
+   69,
+   74,
+   78,
+   79,
+   78
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 27,
+   "richtig": 9,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 52,
+   "abweichungen": [
+    [
+     34,
+     38,
+     48.0,
+     ""
+    ],
+    [
+     35,
+     38,
+     48.0,
+     ""
+    ],
+    [
+     36,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     37,
+     38,
+     48.15,
+     ""
+    ],
+    [
+     38,
+     38,
+     48.15,
+     ""
+    ],
+    [
+     39,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     40,
+     38,
+     48.0,
+     ""
+    ],
+    [
+     41,
+     38,
+     48.0,
+     ""
+    ]
+   ]
+  },
+  "Horn 1": {
+   "gemessen": 26,
+   "richtig": 26,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 42,
+   "richtig": 42,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 9,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 2,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 99,
+  "takt": 34,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.019,
+  "erster_ton_s_mp3": 0.019,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.878,
+  "minimum": 0.58,
+  "takte_ohne_verschiebung": 23,
+  "takte": 27,
+  "abweichend": [
+   [
+    34,
+    0.58,
+    4
+   ],
+   [
+    35,
+    0.581,
+    4
+   ],
+   [
+    36,
+    0.581,
+    4
+   ],
+   [
+    37,
+    0.58,
+    4
+   ]
+  ]
+ }
+}

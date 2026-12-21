@@ -1,0 +1,102 @@
+{
+ "datei": "chinesisch/chinesisch-summen-2-16.mp3",
+ "stueck": "chinesisch",
+ "profil": "summen",
+ "takte": [
+  2,
+  16
+ ],
+ "wav": {
+  "dauer_s": 31.14,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -14.5,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.017,
+  "erster_ton_s": 0.018,
+  "stille_hinten_s": 0.686,
+  "klicks": {
+   "kandidaten": 2,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 31.14,
+  "spitze_dbfs": -7.82,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -4.8,
+  "stille_vorn_s": 0.018,
+  "erster_ton_s": 0.018,
+  "stille_hinten_s": 0.843,
+  "klicks": {
+   "kandidaten": 2,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "bb6",
+   "a6",
+   "g6",
+   "f6",
+   "g6",
+   "f6",
+   "bb4"
+  ],
+  "erwartet_midi": [
+   94,
+   93,
+   91,
+   89,
+   91,
+   89,
+   70
+  ],
+  "fassung_midi": [
+   94,
+   93,
+   91,
+   89,
+   91,
+   89,
+   70
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "tonhoehen": {
+  "Flöte 1": {
+   "gemessen": 30,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 7.0,
+  "takt": 2,
+  "auftakt": true,
+  "erster_ton_s_wav": 0.018,
+  "erster_ton_s_mp3": 0.018,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.863,
+  "minimum": 0.65,
+  "takte_ohne_verschiebung": 11,
+  "takte": 12,
+  "abweichend": [
+   [
+    8,
+    0.723,
+    5
+   ]
+  ]
+ }
+}

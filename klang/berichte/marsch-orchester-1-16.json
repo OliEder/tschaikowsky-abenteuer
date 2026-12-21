@@ -1,0 +1,318 @@
+{
+ "datei": "marsch/marsch-orchester-1-16.mp3",
+ "stueck": "marsch",
+ "profil": "orchester",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 32.84,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -20.9,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.01,
+  "erster_ton_s": 0.013,
+  "stille_hinten_s": 1.514,
+  "klicks": {
+   "kandidaten": 1,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 32.84,
+  "spitze_dbfs": -5.34,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -2.3,
+  "stille_vorn_s": 0.01,
+  "erster_ton_s": 0.011,
+  "stille_hinten_s": 1.512,
+  "klicks": {
+   "kandidaten": 1,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [
+  [
+   8,
+   8,
+   "Flöten",
+   "Vorschläge der Flöten (A–H–C–Cis) als 64tel unmittelbar vor dem Schlag gesetzt; genaue Dauer im Notenbild nicht angegeben"
+  ],
+  [
+   16,
+   16,
+   "Flöten",
+   "wie Takt 8 (Fis–G–A–B)"
+  ]
+ ],
+ "katalog": {
+  "katalog": [
+   "d5",
+   "d5",
+   "e5",
+   "e5",
+   "f#5",
+   "d5",
+   "e5"
+  ],
+  "erwartet_midi": [
+   74,
+   74,
+   76,
+   76,
+   78,
+   74,
+   76
+  ],
+  "fassung_midi": [
+   74,
+   74,
+   76,
+   76,
+   78,
+   74,
+   76
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "balance_melodie_db": 0.4,
+ "balance_melodie_und_gegenstimmen_db": 2.0,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Celli pizz": {
+   "gemessen": 59,
+   "richtig": 53,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 2,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     5,
+     50,
+     42.4,
+     ""
+    ],
+    [
+     7,
+     55,
+     43.75,
+     ""
+    ],
+    [
+     14,
+     52,
+     64.25,
+     "Oktave"
+    ],
+    [
+     15,
+     50,
+     48.6,
+     ""
+    ],
+    [
+     16,
+     52,
+     63.95,
+     "Oktave"
+    ],
+    [
+     16,
+     55,
+     43.65,
+     ""
+    ]
+   ]
+  },
+  "Fagotte": {
+   "gemessen": 14,
+   "richtig": 14,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Horn 1": {
+   "gemessen": 37,
+   "richtig": 37,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Horn 2": {
+   "gemessen": 17,
+   "richtig": 17,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Horn 3": {
+   "gemessen": 39,
+   "richtig": 39,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Horn 4": {
+   "gemessen": 19,
+   "richtig": 19,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 1,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 38,
+   "richtig": 38,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 2": {
+   "gemessen": 38,
+   "richtig": 38,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinetten unten": {
+   "gemessen": 10,
+   "richtig": 10,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Kontrabässe pizz": {
+   "gemessen": 59,
+   "richtig": 44,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     5,
+     32,
+     32.55,
+     ""
+    ],
+    [
+     5,
+     38,
+     37.45,
+     ""
+    ],
+    [
+     6,
+     30,
+     30.55,
+     ""
+    ],
+    [
+     7,
+     33,
+     33.5,
+     ""
+    ],
+    [
+     7,
+     37,
+     36.3,
+     ""
+    ],
+    [
+     7,
+     39,
+     38.35,
+     ""
+    ],
+    [
+     7,
+     40,
+     39.1,
+     ""
+    ],
+    [
+     13,
+     32,
+     32.8,
+     ""
+    ]
+   ]
+  },
+  "Posaunen": {
+   "gemessen": 4,
+   "richtig": 4,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Trompete 1": {
+   "gemessen": 38,
+   "richtig": 38,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Trompete 2": {
+   "gemessen": 38,
+   "richtig": 38,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Tutti": {
+   "gemessen": 0,
+   "richtig": 0,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 2,
+   "abweichungen": []
+  },
+  "Violinen": {
+   "gemessen": 30,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen II": {
+   "gemessen": 30,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.013,
+  "erster_ton_s_mp3": 0.011,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.903,
+  "minimum": 0.799,
+  "takte_ohne_verschiebung": 16,
+  "takte": 16,
+  "abweichend": []
+ }
+}

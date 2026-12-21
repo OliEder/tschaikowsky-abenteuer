@@ -1,0 +1,35 @@
+{
+ "id": "orchester-celesta-tiefer",
+ "name": "Orchester, Celesta eine Oktave tiefer (Hörvariante)",
+ "beschreibung": "Hörvariante, nicht partiturgetreu: wie orchester, Celesta (Melodie und Begleitung) eine Oktave tiefer, also so hoch, wie die Celesta notiert ist (sie klingt in Wirklichkeit eine Oktave höher).",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {
+   "instrument": "original"
+  },
+  "gegenstimme": {
+   "instrument": "original"
+  },
+  "begleitung": {
+   "instrument": "original"
+  },
+  "bass": {
+   "instrument": "original"
+  },
+  "schlag": {
+   "instrument": "original"
+  }
+ },
+ "hall_aus_notentext": true,
+ "hall": {
+  "rt60": 1.8,
+  "trocken": 0.86,
+  "nass": 0.38
+ },
+ "balance_db": 9.0,
+ "instrument_oktave": {
+  "Celesta": -12,
+  "Celesta tief": -12
+ },
+ "variante": true
+}

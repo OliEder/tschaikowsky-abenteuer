@@ -1,0 +1,354 @@
+{
+ "datei": "arabisch/arabisch-orchester.mp3",
+ "stueck": "arabisch",
+ "profil": "orchester",
+ "takte": [
+  1,
+  102
+ ],
+ "wav": {
+  "dauer_s": 128.83,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -22.5,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.022,
+  "erster_ton_s": 0.024,
+  "stille_hinten_s": 1.0,
+  "klicks": {
+   "kandidaten": 2,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 128.83,
+  "spitze_dbfs": -5.34,
+  "geclippt": 0,
+  "lufs": -18.5,
+  "true_peak_dbtp": -2.3,
+  "stille_vorn_s": 0.022,
+  "erster_ton_s": 0.022,
+  "stille_hinten_s": 0.747,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [
+  [
+   58,
+   58,
+   "Violinen 1 Melodie",
+   "Rhythmus der Wendung h′–b′ (punktiertes Sechzehntel + Zweiunddreißigstel) am Bild bei 150 dpi gelesen"
+  ]
+ ],
+ "katalog": null,
+ "balance_melodie_db": 0.8,
+ "balance_melodie_und_gegenstimmen_db": 7.7,
+ "tonhoehen": {
+  "2. Violinen Nachschläge": {
+   "gemessen": 0,
+   "richtig": 0,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 75,
+   "abweichungen": []
+  },
+  "Bassklarinette": {
+   "gemessen": 6,
+   "richtig": 6,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Bratschen Melodie": {
+   "gemessen": 26,
+   "richtig": 26,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Celli Akkorde": {
+   "gemessen": 0,
+   "richtig": 0,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 75,
+   "abweichungen": []
+  },
+  "Englischhorn": {
+   "gemessen": 40,
+   "richtig": 40,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Englischhorn Solo": {
+   "gemessen": 3,
+   "richtig": 3,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Fagott 1": {
+   "gemessen": 50,
+   "richtig": 50,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Fagott 2": {
+   "gemessen": 50,
+   "richtig": 50,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Flöte 1": {
+   "gemessen": 2,
+   "richtig": 2,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Flöte 2": {
+   "gemessen": 2,
+   "richtig": 2,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Flöte 3": {
+   "gemessen": 4,
+   "richtig": 4,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 30,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1 Coda": {
+   "gemessen": 12,
+   "richtig": 12,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 2": {
+   "gemessen": 32,
+   "richtig": 32,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Kontrabässe": {
+   "gemessen": 8,
+   "richtig": 4,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 3,
+   "abweichungen": [
+    [
+     87,
+     36,
+     31.35,
+     ""
+    ],
+    [
+     91,
+     36,
+     31.3,
+     ""
+    ],
+    [
+     94,
+     36,
+     43.45,
+     ""
+    ],
+    [
+     96,
+     36,
+     31.35,
+     ""
+    ]
+   ]
+  },
+  "Oboe": {
+   "gemessen": 4,
+   "richtig": 4,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Oboe 2": {
+   "gemessen": 2,
+   "richtig": 2,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Oboe Solo": {
+   "gemessen": 3,
+   "richtig": 3,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Ostinato Bratschen": {
+   "gemessen": 453,
+   "richtig": 449,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 2,
+   "oktavfehler": 4,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     87,
+     48,
+     60.15,
+     "Oktave"
+    ],
+    [
+     87,
+     48,
+     60.35,
+     "Oktave"
+    ],
+    [
+     91,
+     48,
+     60.35,
+     "Oktave"
+    ],
+    [
+     96,
+     48,
+     60.35,
+     "Oktave"
+    ]
+   ]
+  },
+  "Ostinato Celli": {
+   "gemessen": 453,
+   "richtig": 453,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen 1 Melodie": {
+   "gemessen": 94,
+   "richtig": 94,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 7,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen 2 Melodie": {
+   "gemessen": 67,
+   "richtig": 67,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 0.0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.024,
+  "erster_ton_s_mp3": 0.022,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.841,
+  "minimum": 0.358,
+  "takte_ohne_verschiebung": 80,
+  "takte": 102,
+  "abweichend": [
+   [
+    11,
+    0.809,
+    -5
+   ],
+   [
+    17,
+    0.535,
+    2
+   ],
+   [
+    33,
+    0.788,
+    -5
+   ],
+   [
+    61,
+    0.824,
+    -5
+   ],
+   [
+    62,
+    0.777,
+    -5
+   ],
+   [
+    63,
+    0.733,
+    -5
+   ],
+   [
+    65,
+    0.76,
+    -5
+   ],
+   [
+    66,
+    0.738,
+    -5
+   ],
+   [
+    67,
+    0.746,
+    -5
+   ],
+   [
+    74,
+    0.523,
+    -5
+   ],
+   [
+    78,
+    0.702,
+    -5
+   ],
+   [
+    80,
+    0.378,
+    -5
+   ]
+  ]
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "datei": "chinesisch/chinesisch-klavier-1-16.mp3",
+ "stueck": "chinesisch",
+ "profil": "klavier",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 33.11,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -19.0,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.021,
+  "erster_ton_s": 0.023,
+  "stille_hinten_s": 0.686,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 33.11,
+  "spitze_dbfs": -5.43,
+  "geclippt": 0,
+  "lufs": -18.3,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.021,
+  "erster_ton_s": 0.021,
+  "stille_hinten_s": 0.639,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "bb6",
+   "a6",
+   "g6",
+   "f6",
+   "g6",
+   "f6",
+   "bb4"
+  ],
+  "erwartet_midi": [
+   94,
+   93,
+   91,
+   89,
+   91,
+   89,
+   70
+  ],
+  "fassung_midi": [
+   94,
+   93,
+   91,
+   89,
+   91,
+   89,
+   70
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "balance_melodie_db": 11.8,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 45,
+   "richtig": 45,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 19,
+   "abweichungen": []
+  },
+  "Flöte 1": {
+   "gemessen": 30,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 9,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 2,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.023,
+  "erster_ton_s_mp3": 0.021,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.828,
+  "minimum": 0.682,
+  "takte_ohne_verschiebung": 8,
+  "takte": 16,
+  "abweichend": [
+   [
+    1,
+    0.71,
+    -5
+   ],
+   [
+    5,
+    0.767,
+    -5
+   ],
+   [
+    9,
+    0.73,
+    -5
+   ],
+   [
+    10,
+    0.747,
+    -5
+   ],
+   [
+    11,
+    0.684,
+    -2
+   ],
+   [
+    13,
+    0.709,
+    -5
+   ],
+   [
+    14,
+    0.802,
+    -5
+   ],
+   [
+    15,
+    0.682,
+    -2
+   ]
+  ]
+ }
+}

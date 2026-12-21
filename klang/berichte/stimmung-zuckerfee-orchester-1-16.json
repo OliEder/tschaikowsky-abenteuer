@@ -1,0 +1,73 @@
+{
+ "datei": "zuckerfee-orchester-1-16",
+ "instrumente": {
+  "Bratschen pizz": {
+   "mittel": {
+    "n": 19,
+    "mittel": -0.2,
+    "median": 0.8,
+    "min": -6.6,
+    "max": 4.4
+   },
+   "tief": {
+    "n": 4,
+    "mittel": -3.2,
+    "median": -2.8,
+    "min": -6.3,
+    "max": -0.8
+   }
+  },
+  "Celesta": {
+   "hoch": {
+    "n": 24,
+    "mittel": -0.3,
+    "median": -0.1,
+    "min": -0.7,
+    "max": -0.0
+   }
+  },
+  "Celli pizz": {
+   "tief": {
+    "n": 26,
+    "mittel": 5.3,
+    "median": 5.4,
+    "min": 1.7,
+    "max": 7.8
+   }
+  },
+  "Kontrabässe pizz": {
+   "tief": {
+    "n": 26,
+    "mittel": -1.7,
+    "median": -2.2,
+    "min": -2.6,
+    "max": 1.1
+   }
+  },
+  "Violinen II pizz": {
+   "mittel": {
+    "n": 24,
+    "mittel": 0.0,
+    "median": 0.4,
+    "min": -6.1,
+    "max": 3.2
+   }
+  },
+  "Violinen pizz": {
+   "mittel": {
+    "n": 20,
+    "mittel": -1.7,
+    "median": -1.7,
+    "min": -7.1,
+    "max": 3.2
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 26,
+  "mittel": 0.0,
+  "median": 0.1
+ },
+ "anteil_ueber_4khz_db": -26.4,
+ "schwerpunkt_hz": 1171.0
+}

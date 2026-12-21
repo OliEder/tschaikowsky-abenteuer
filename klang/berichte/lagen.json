@@ -1,0 +1,700 @@
+{
+ "umfang": {
+  "harfe": [
+   "g3",
+   "c6",
+   30
+  ],
+  "floete": [
+   "g4",
+   "c7",
+   30
+  ],
+  "glockenspiel": [
+   "c5",
+   "c7",
+   25
+  ],
+  "kontrabass-gezupft": [
+   "e1",
+   "c4",
+   33
+  ],
+  "klavier": [
+   "c3",
+   "c6",
+   37
+  ],
+  "celesta": [
+   "c5",
+   "c7",
+   25
+  ]
+ },
+ "melodien": {
+  "marsch": {
+   "quelle": "raeume.js",
+   "toene": 14,
+   "von": "d5",
+   "bis": "f#5",
+   "umfang_halbtoene": 4,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "d5",
+     "bis": "f#5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 0,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "d5",
+     "bis": "f#5",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "d6",
+     "bis": "f#6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -3,
+     "alle": [
+      -3,
+      -2
+     ],
+     "von": "d2",
+     "bis": "f#2",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": -1,
+     "alle": [
+      -2,
+      -1,
+      0
+     ],
+     "von": "d4",
+     "bis": "f#4",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 0,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "d5",
+     "bis": "f#5",
+     "fehlt": []
+    }
+   }
+  },
+  "walzer": {
+   "quelle": "raeume.js",
+   "toene": 5,
+   "von": "a4",
+   "bis": "g5",
+   "umfang_halbtoene": 10,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "a4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 0,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "a4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "a5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -3,
+     "alle": [
+      -3,
+      -2
+     ],
+     "von": "a1",
+     "bis": "g2",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": -1,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "a3",
+     "bis": "g4",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "a5",
+     "bis": "g6",
+     "fehlt": []
+    }
+   }
+  },
+  "zuckerfee": {
+   "quelle": "raeume.js",
+   "toene": 7,
+   "von": "d5",
+   "bis": "g5",
+   "umfang_halbtoene": 5,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "d5",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 0,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "d5",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "d6",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -3,
+     "alle": [
+      -3,
+      -2
+     ],
+     "von": "d2",
+     "bis": "g2",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": -1,
+     "alle": [
+      -2,
+      -1,
+      0
+     ],
+     "von": "d4",
+     "bis": "g4",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 0,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "d5",
+     "bis": "g5",
+     "fehlt": []
+    }
+   }
+  },
+  "ouverture": {
+   "quelle": "Notentext (Vorschlag)",
+   "toene": 25,
+   "von": "a#4",
+   "bis": "a#5",
+   "umfang_halbtoene": 12,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "a#4",
+     "bis": "a#5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 1,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "a#5",
+     "bis": "a#6",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "a#5",
+     "bis": "a#6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -2,
+     "alle": [
+      -3,
+      -2
+     ],
+     "von": "a#2",
+     "bis": "a#3",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": -1,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "a#3",
+     "bis": "a#4",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "a#5",
+     "bis": "a#6",
+     "fehlt": []
+    }
+   }
+  },
+  "rohrfloeten": {
+   "quelle": "Notentext (Vorschlag)",
+   "toene": 19,
+   "von": "c#4",
+   "bis": "g5",
+   "umfang_halbtoene": 18,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      0
+     ],
+     "von": "c#4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "c#5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "c#5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -2,
+     "alle": [
+      -2
+     ],
+     "von": "c#2",
+     "bis": "g3",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "c#4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "c#5",
+     "bis": "g6",
+     "fehlt": []
+    }
+   }
+  },
+  "chinesisch": {
+   "quelle": "Notentext (Vorschlag)",
+   "toene": 7,
+   "von": "a#4",
+   "bis": "a#6",
+   "umfang_halbtoene": 24,
+   "instrumente": {
+    "harfe": {
+     "lage": -1,
+     "alle": [
+      -1
+     ],
+     "von": "a#3",
+     "bis": "a#5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 0,
+     "alle": [
+      0
+     ],
+     "von": "a#4",
+     "bis": "a#6",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": null,
+     "naechste": 0,
+     "alle": [],
+     "von": "a#4",
+     "bis": "a#6",
+     "fehlt": [
+      "a#4"
+     ]
+    },
+    "kontrabass-gezupft": {
+     "lage": -3,
+     "alle": [
+      -3
+     ],
+     "von": "a#1",
+     "bis": "a#3",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": -1,
+     "alle": [
+      -1
+     ],
+     "von": "a#3",
+     "bis": "a#5",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": null,
+     "naechste": -1,
+     "alle": [],
+     "von": "a#3",
+     "bis": "a#5",
+     "fehlt": [
+      "a#3"
+     ]
+    }
+   }
+  },
+  "arabisch": {
+   "quelle": "Vorschlag (ereignisse.py)",
+   "toene": 14,
+   "von": "g4",
+   "bis": "d5",
+   "umfang_halbtoene": 7,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "g4",
+     "bis": "d5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 1,
+     "alle": [
+      0,
+      1
+     ],
+     "von": "g5",
+     "bis": "d6",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "g5",
+     "bis": "d6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -2,
+     "alle": [
+      -3,
+      -2
+     ],
+     "von": "g2",
+     "bis": "d3",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "g4",
+     "bis": "d5",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "g5",
+     "bis": "d6",
+     "fehlt": []
+    }
+   }
+  },
+  "trepak": {
+   "quelle": "Notentext (Vorschlag)",
+   "toene": 43,
+   "von": "f#4",
+   "bis": "g5",
+   "umfang_halbtoene": 13,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      0
+     ],
+     "von": "f#4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "f#5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "f#5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -2,
+     "alle": [
+      -3,
+      -2
+     ],
+     "von": "f#2",
+     "bis": "g3",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": -1,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "f#3",
+     "bis": "g4",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "f#5",
+     "bis": "g6",
+     "fehlt": []
+    }
+   }
+  },
+  "schneeflocken": {
+   "quelle": "Notentext (Vorschlag)",
+   "toene": 34,
+   "von": "e4",
+   "bis": "g5",
+   "umfang_halbtoene": 15,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      0
+     ],
+     "von": "e4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "e5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "e5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -2,
+     "alle": [
+      -3,
+      -2
+     ],
+     "von": "e2",
+     "bis": "g3",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "e4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "e5",
+     "bis": "g6",
+     "fehlt": []
+    }
+   }
+  },
+  "spanisch": {
+   "quelle": "Notentext (Vorschlag)",
+   "toene": 27,
+   "von": "d#4",
+   "bis": "g5",
+   "umfang_halbtoene": 16,
+   "instrumente": {
+    "harfe": {
+     "lage": 0,
+     "alle": [
+      0
+     ],
+     "von": "d#4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "floete": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "d#5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "glockenspiel": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "d#5",
+     "bis": "g6",
+     "fehlt": []
+    },
+    "kontrabass-gezupft": {
+     "lage": -2,
+     "alle": [
+      -2
+     ],
+     "von": "d#2",
+     "bis": "g3",
+     "fehlt": []
+    },
+    "klavier": {
+     "lage": 0,
+     "alle": [
+      -1,
+      0
+     ],
+     "von": "d#4",
+     "bis": "g5",
+     "fehlt": []
+    },
+    "celesta": {
+     "lage": 1,
+     "alle": [
+      1
+     ],
+     "von": "d#5",
+     "bis": "g6",
+     "fehlt": []
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,9 @@
+Glockenspiel       Grundton   79.09  Töne [74, 75, 77, 79, 81]  VSCO 2 CE: Percussion/Glock/glock_medium_G4.wav
+Glockenspiel       Grundton   84.12  Töne [82, 84, 86, 87]  VSCO 2 CE: Percussion/Glock/glock_medium_C5.wav
+Glockenspiel       Grundton   91.12  Töne [89]  VSCO 2 CE: Percussion/Glock/glock_medium_G5.wav
+Glockenspiel Glanz Grundton   79.09  Töne [74, 75, 77, 79, 81]  VSCO 2 CE: Percussion/Glock/glock_medium_G4.wav
+Glockenspiel Glanz Grundton   84.12  Töne [82, 84, 86, 87]  VSCO 2 CE: Percussion/Glock/glock_medium_C5.wav
+Glockenspiel Glanz Grundton   91.12  Töne [89]  VSCO 2 CE: Percussion/Glock/glock_medium_G5.wav
+Spieluhr tief      Grundton   63.97  Töne [55, 62]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e4-soft-PB.wav
+Spieluhr tief      Grundton   67.98  Töne [70]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g4-soft-PB.wav
+Spieluhr tief      Grundton   76.07  Töne [74]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e5-soft-PB.wav

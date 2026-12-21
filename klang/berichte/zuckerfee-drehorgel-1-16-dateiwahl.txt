@@ -1,0 +1,17 @@
+Fagotte            Grundton   41.00  Töne [40, 42]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_F1_v1_1.wav
+Fagotte            Grundton   45.00  Töne [43, 45]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_A1_v1_1.wav
+Fagotte            Grundton   46.00  Töne [46]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_A#1_v1_1.wav
+Fagotte            Grundton   47.99  Töne [47]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_C2_v1_1.wav
+Fagotte            Grundton   55.00  Töne [52]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_G2_v1_1.wav
+Fagotte            Grundton   60.00  Töne [58, 59, 60, 61]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_C3_v1_1.wav
+Fagotte            Grundton   63.01  Töne [62, 63, 64, 65]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_D#3_v1_1.wav
+Fagotte            Grundton   68.00  Töne [66, 67, 68]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_G#3_v1_1.wav
+Fagotte            Grundton   69.00  Töne [69]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_A3_v1_1.wav
+Flöten             Grundton   76.00  Töne [76, 78]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_E4_v1_1.wav
+Flöten             Grundton   81.00  Töne [79]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav
+Flöten             Grundton   84.00  Töne [83, 84, 85, 86]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_C5_v1_1.wav
+Flöten             Grundton   88.01  Töne [87, 88, 90]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_E5_v1_1.wav
+Flöten             Grundton   93.00  Töne [91]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_A5_v1_1.wav
+Klarinetten        Grundton   76.99  Töne [76, 78, 79]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav
+Klarinetten        Grundton   82.05  Töne [83, 84]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_A#4_v2_rr1_sum.wav
+Klarinetten        Grundton   86.05  Töne [85, 86, 87, 88, 90, 91]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v2_rr1_sum.wav

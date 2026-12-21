@@ -1,0 +1,26 @@
+{
+ "vorher": {
+  "pegelschwankung_db": 2.24,
+  "modulation_0.5_3hz_anteil": 0.286,
+  "modulation_3_15hz_anteil": 0.633,
+  "mittlere_klanglaenge_s": null,
+  "schwerpunkt_hz": 793,
+  "anteil_2_8khz_db": -12.8,
+  "flachheit": 0.0469,
+  "spektren_korrelation": 0.81
+ },
+ "nachher": {
+  "pegelschwankung_db": 3.47,
+  "modulation_0.5_3hz_anteil": 0.652,
+  "modulation_3_15hz_anteil": 0.295,
+  "mittlere_klanglaenge_s": 2.25,
+  "schwerpunkt_hz": 795,
+  "anteil_2_8khz_db": -11.4,
+  "flachheit": 0.086,
+  "spektren_korrelation": 0.766
+ },
+ "fenster_s": [
+  7.65,
+  13.3
+ ]
+}

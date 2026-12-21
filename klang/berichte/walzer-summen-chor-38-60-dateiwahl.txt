@@ -1,0 +1,10 @@
+Chor oo            Grundton   66.83  Töne [57, 58, 59, 60, 61, 62, 63, 64, 66, 67]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-g4-PB-loop.wav
+Chor oo            Grundton   69.02  Töne [69]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-a4-PB-loop.wav
+Chor oo            Grundton   70.04  Töne [70]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-a#4-PB-loop.wav
+Chor oo            Grundton   71.08  Töne [71]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-b4-PB-loop.wav
+Chor oo            Grundton   73.14  Töne [73]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-c#5-PB-loop.wav
+Chor oo            Grundton   74.02  Töne [74]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-d5-PB-loop.wav
+Chor oo            Grundton   75.93  Töne [76]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-e5-PB-loop.wav
+Chor oo            Grundton   78.00  Töne [78]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-f#5-PB-loop.wav
+Chor oo            Grundton   78.99  Töne [79]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-g5-PB-loop.wav
+Chor oo            Grundton   80.91  Töne [81]  DS Orchestra Complete: 06 Choir/Resources/Choir Samples/chorus-female-a5-PB-loop.wav

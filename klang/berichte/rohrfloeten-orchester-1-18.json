@@ -1,0 +1,191 @@
+{
+ "datei": "rohrfloeten/rohrfloeten-orchester-1-18.mp3",
+ "stueck": "rohrfloeten",
+ "profil": "orchester",
+ "takte": [
+  1,
+  18
+ ],
+ "wav": {
+  "dauer_s": 31.91,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -19.4,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.028,
+  "erster_ton_s": 0.033,
+  "stille_hinten_s": 0.877,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 31.91,
+  "spitze_dbfs": -5.43,
+  "geclippt": 0,
+  "lufs": -18.7,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.029,
+  "erster_ton_s": 0.03,
+  "stille_hinten_s": 0.857,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "d4",
+   "c#4",
+   "d4",
+   "c#4",
+   "d4",
+   "c#4",
+   "e4",
+   "d4",
+   "f#5",
+   "g5",
+   "f#5",
+   "g5",
+   "f#5",
+   "e5",
+   "d5",
+   "a4",
+   "f#4",
+   "d4",
+   "c#5"
+  ],
+  "erwartet_midi": [
+   74,
+   73,
+   74,
+   73,
+   74,
+   73,
+   76,
+   74,
+   90,
+   91,
+   90,
+   91,
+   90,
+   88,
+   86,
+   81,
+   78,
+   74,
+   85
+  ],
+  "fassung_midi": [
+   74,
+   73,
+   74,
+   73,
+   74,
+   73,
+   76,
+   74,
+   90,
+   91,
+   90,
+   91,
+   90,
+   88,
+   86,
+   81,
+   78,
+   74,
+   85
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 12
+ },
+ "balance_melodie_db": 4.2,
+ "balance_melodie_und_gegenstimmen_db": 9.7,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Bratschen": {
+   "gemessen": 35,
+   "richtig": 35,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Celli": {
+   "gemessen": 70,
+   "richtig": 70,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Fagotte": {
+   "gemessen": 4,
+   "richtig": 4,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Flöte 3": {
+   "gemessen": 89,
+   "richtig": 89,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Flöten I und II": {
+   "gemessen": 6,
+   "richtig": 6,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 95,
+   "abweichungen": []
+  },
+  "Kontrabässe": {
+   "gemessen": 35,
+   "richtig": 35,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen I": {
+   "gemessen": 2,
+   "richtig": 2,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen II": {
+   "gemessen": 2,
+   "richtig": 2,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 1,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.033,
+  "erster_ton_s_mp3": 0.03,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.942,
+  "minimum": 0.789,
+  "takte_ohne_verschiebung": 18,
+  "takte": 18,
+  "abweichend": []
+ }
+}

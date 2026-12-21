@@ -1,0 +1,4301 @@
+[
+ {
+  "takt": 1,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 1,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 1,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 1,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Fagotte"
+  ],
+  "pdf": [
+   "Fg I",
+   "Fg II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Posaunen"
+  ],
+  "pdf": [
+   "Pos"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Fagotte"
+  ],
+  "pdf": [
+   "Fg I",
+   "Fg II"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Posaunen"
+  ],
+  "pdf": [
+   "Pos"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 22,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Fagotte"
+  ],
+  "pdf": [
+   "Fg I",
+   "Fg II"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "A3"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "D4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "D4"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "D4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "D4"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A2"
+   ],
+   [
+    "Ab2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "C#3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "F#2"
+   ]
+  ],
+  "partitur": [
+   [
+    "A2"
+   ],
+   [
+    "Ab2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "C#3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "F#2"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A1"
+   ],
+   [
+    "Ab1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "C#2"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "F#1"
+   ]
+  ],
+  "partitur": [
+   [
+    "A1"
+   ],
+   [
+    "Ab1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "C#2"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "F#1"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Fagotte"
+  ],
+  "pdf": [
+   "Fg I",
+   "Fg II"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4"
+   ],
+   [
+    "G3"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4"
+   ],
+   [
+    "G3"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "G4"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "G4"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G2"
+   ],
+   [
+    "F#2"
+   ],
+   [
+    "G2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "Bb2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "G2"
+   ],
+   [
+    "F#2"
+   ],
+   [
+    "G2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "Bb2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G1"
+   ],
+   [
+    "F#1"
+   ],
+   [
+    "G1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "Bb1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "E1"
+   ]
+  ],
+  "partitur": [
+   [
+    "G1"
+   ],
+   [
+    "F#1"
+   ],
+   [
+    "G1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "Bb1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "E1"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Fagotte"
+  ],
+  "pdf": [
+   "Fg I",
+   "Fg II"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C4"
+   ],
+   [
+    "F#3"
+   ],
+   [
+    "B3"
+   ],
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "C4"
+   ],
+   [
+    "F#3"
+   ],
+   [
+    "B3"
+   ],
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "Eb4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "Eb4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "Eb4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "Eb4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A2"
+   ],
+   [
+    "Bb2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "C#3"
+   ],
+   [
+    "Eb3"
+   ],
+   [
+    "E3"
+   ],
+   [
+    "G3"
+   ]
+  ],
+  "partitur": [
+   [
+    "A2"
+   ],
+   [
+    "Bb2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "C#3"
+   ],
+   [
+    "Eb3"
+   ],
+   [
+    "E3"
+   ],
+   [
+    "G3"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A1"
+   ],
+   [
+    "Bb1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "C#2"
+   ],
+   [
+    "Eb2"
+   ],
+   [
+    "E2"
+   ],
+   [
+    "G2"
+   ]
+  ],
+  "partitur": [
+   [
+    "A1"
+   ],
+   [
+    "Bb1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "C#2"
+   ],
+   [
+    "Eb2"
+   ],
+   [
+    "E2"
+   ],
+   [
+    "G2"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#5",
+    "A5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#5",
+    "A5"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "D5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "D5"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 23,
+  "urteil": "ABWEICHUNG",
+  "eigen": [],
+  "partitur": [
+   [
+    "A3",
+    "A4"
+   ],
+   [
+    "A3",
+    "A4"
+   ],
+   [
+    "D4",
+    "A4"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 23,
+  "urteil": "ABWEICHUNG",
+  "eigen": [
+   [
+    "A3",
+    "A4"
+   ],
+   [
+    "D4",
+    "A4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "A4"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Fagotte"
+  ],
+  "pdf": [
+   "Fg I",
+   "Fg II"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "D5"
+   ]
+  ],
+  "partitur": [
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "D5"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "D5"
+   ]
+  ],
+  "partitur": [
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "D5"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A3"
+   ],
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ],
+   [
+    "C#4"
+   ],
+   [
+    "D4"
+   ]
+  ],
+  "partitur": [
+   [
+    "A3"
+   ],
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ],
+   [
+    "C#4"
+   ],
+   [
+    "D4"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 23,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "C#3"
+   ],
+   [
+    "D3"
+   ]
+  ],
+  "partitur": [
+   [
+    "A2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "C#3"
+   ],
+   [
+    "D3"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Tutti"
+  ],
+  "pdf": [
+   "Fl I",
+   "Fl II",
+   "Fl III",
+   "Ob I",
+   "Ob II"
+  ],
+  "seite": 23,
+  "urteil": "ABWEICHUNG",
+  "eigen": [
+   [
+    "A5"
+   ],
+   [
+    "B5"
+   ],
+   [
+    "C6"
+   ],
+   [
+    "C#6"
+   ],
+   [
+    "F#5",
+    "A5",
+    "D6"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#5",
+    "A5",
+    "D6"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Becken"
+  ],
+  "pdf": [
+   "Bk"
+  ],
+  "seite": 23,
+  "urteil": "ABWEICHUNG",
+  "eigen": [
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C5"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Fagotte"
+  ],
+  "pdf": [
+   "Fg I",
+   "Fg II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Posaunen"
+  ],
+  "pdf": [
+   "Pos"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4",
+    "F#5"
+   ],
+   [
+    "G4",
+    "D5"
+   ],
+   [
+    "G4",
+    "E5"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D4",
+    "B4"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "E4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Fagotte"
+  ],
+  "pdf": [
+   "Fg I",
+   "Fg II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Posaunen"
+  ],
+  "pdf": [
+   "Pos"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "A3"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "A4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "A4"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "A4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "A4"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A2"
+   ],
+   [
+    "Ab2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "C#3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "C3"
+   ]
+  ],
+  "partitur": [
+   [
+    "A2"
+   ],
+   [
+    "Ab2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "C#3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "C3"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 24,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A1"
+   ],
+   [
+    "Ab1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "C#2"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "C2"
+   ]
+  ],
+  "partitur": [
+   [
+    "A1"
+   ],
+   [
+    "Ab1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "C#2"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "C2"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4"
+   ],
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4"
+   ],
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "D5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "D5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ],
+   [
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B2"
+   ],
+   [
+    "Bb2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "Eb3"
+   ],
+   [
+    "E3"
+   ],
+   [
+    "D3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B2"
+   ],
+   [
+    "Bb2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "Eb3"
+   ],
+   [
+    "E3"
+   ],
+   [
+    "D3"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B1"
+   ],
+   [
+    "Bb1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "Eb2"
+   ],
+   [
+    "E2"
+   ],
+   [
+    "D2"
+   ]
+  ],
+  "partitur": [
+   [
+    "B1"
+   ],
+   [
+    "Bb1"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "Eb2"
+   ],
+   [
+    "E2"
+   ],
+   [
+    "D2"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4"
+   ],
+   [
+    "A4"
+   ],
+   [
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "F#5"
+   ]
+  ],
+  "partitur": [
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "F#5"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "F#5"
+   ]
+  ],
+  "partitur": [
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "F#5"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C3"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "D3"
+   ]
+  ],
+  "partitur": [
+   [
+    "C3"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "D3"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C2"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "D2"
+   ]
+  ],
+  "partitur": [
+   [
+    "C2"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "A1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "B1"
+   ],
+   [
+    "D2"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Klarinette 1",
+   "Klarinette 2",
+   "Klarinetten unten"
+  ],
+  "pdf": [
+   "Kl I",
+   "Kl II"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "C#5"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "Eb5",
+    "F#5"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "C#5"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "Eb5",
+    "F#5"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Trompete 1",
+   "Trompete 2"
+  ],
+  "pdf": [
+   "Tp"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Eb4",
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "Eb4",
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Horn 1",
+   "Horn 2"
+  ],
+  "pdf": [
+   "Hn I&II"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3",
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3",
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Horn 3",
+   "Horn 4"
+  ],
+  "pdf": [
+   "Hn III&IV"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3",
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3",
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Violinen"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "Eb5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "Eb5"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Violinen II"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 25,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "Eb5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "E5"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "Eb5"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 25,
+  "urteil": "gleich (Bögen)",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ],
+   [
+    "Bb3"
+   ],
+   [
+    "B3"
+   ],
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ],
+   [
+    "Bb3"
+   ],
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 25,
+  "urteil": "gleich (Bögen)",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "G2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "Bb2"
+   ],
+   [
+    "B2"
+   ],
+   [
+    "B2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "G2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "Bb2"
+   ],
+   [
+    "B2"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Tutti"
+  ],
+  "pdf": [
+   "Fl I",
+   "Fl II",
+   "Fl III",
+   "Ob I",
+   "Ob II"
+  ],
+  "seite": 25,
+  "urteil": "ABWEICHUNG",
+  "eigen": [
+   [
+    "F#5"
+   ],
+   [
+    "G5"
+   ],
+   [
+    "A5"
+   ],
+   [
+    "Bb5"
+   ],
+   [
+    "Eb5",
+    "F#5",
+    "B5"
+   ]
+  ],
+  "partitur": [
+   [
+    "Eb5",
+    "F#5",
+    "B5"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Becken"
+  ],
+  "pdf": [
+   "Bk"
+  ],
+  "seite": 25,
+  "urteil": "ABWEICHUNG",
+  "eigen": [
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C5"
+   ]
+  ]
+ }
+]

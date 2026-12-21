@@ -1,0 +1,23 @@
+Stimme             Grundton   59.90  Töne [57, 58]  VocalSet (female5, „u“): 60_2.wav
+Stimme             Grundton   59.96  Töne [55, 58]  VocalSet (female5, „u“): 60_3.wav
+Stimme             Grundton   60.07  Töne [57, 60]  VocalSet (female5, „u“): 60_1.wav
+Stimme             Grundton   61.99  Töne [62, 63]  VocalSet (female5, „u“): 62_1.wav
+Stimme             Grundton   64.16  Töne [64]  VocalSet (female5, „u“): 64_1.wav
+Stimme             Grundton   65.19  Töne [65]  VocalSet (female5, „u“): 65_2.wav
+Stimme             Grundton   65.29  Töne [65, 66]  VocalSet (female5, „u“): 65_1.wav
+Stimme             Grundton   66.93  Töne [67]  VocalSet (female5, „u“): 67_1.wav
+Stimme             Grundton   67.01  Töne [67]  VocalSet (female5, „u“): 67_2.wav
+Stimme             Grundton   68.96  Töne [69]  VocalSet (female5, „u“): 69_1.wav
+Stimme             Grundton   68.99  Töne [69]  VocalSet (female5, „u“): 69_2.wav
+Stimme             Grundton   69.03  Töne [69]  VocalSet (female5, „u“): 69_3.wav
+Stimme             Grundton   70.17  Töne [70]  VocalSet (female5, „u“): 70_1.wav
+Stimme             Grundton   72.05  Töne [72, 73]  VocalSet (female5, „u“): 72_2.wav
+Stimme             Grundton   72.08  Töne [72]  VocalSet (female5, „u“): 72_3.wav
+Stimme             Grundton   72.21  Töne [72, 73]  VocalSet (female5, „u“): 72_1.wav
+Stimme             Grundton   73.82  Töne [74]  VocalSet (female5, „u“): 74_2.wav
+Stimme             Grundton   74.13  Töne [74]  VocalSet (female5, „u“): 74_1.wav
+Stimme             Grundton   75.81  Töne [75, 76]  VocalSet (female5, „u“): 76_1.wav
+Stimme             Grundton   77.04  Töne [77, 78]  VocalSet (female5, „u“): 77_1.wav
+Stimme             Grundton   77.11  Töne [77, 78]  VocalSet (female5, „u“): 77_2.wav
+Stimme             Grundton   77.13  Töne [77, 78]  VocalSet (female5, „u“): 77_3.wav
+Stimme             Grundton   78.92  Töne [79, 80, 81, 82, 83, 84, 85, 87]  VocalSet (female5, „u“): 79_1.wav

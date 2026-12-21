@@ -1,0 +1,44 @@
+{
+ "datei": "zuckerfee-klavier-1-16",
+ "instrumente": {
+  "Klavier links": {
+   "tief": {
+    "n": 36,
+    "mittel": -1.3,
+    "median": -2.5,
+    "min": -3.1,
+    "max": 1.5
+   },
+   "mittel": {
+    "n": 1,
+    "mittel": 0.5,
+    "median": 0.5,
+    "min": 0.5,
+    "max": 0.5
+   }
+  },
+  "Klavier rechts": {
+   "hoch": {
+    "n": 15,
+    "mittel": -0.6,
+    "median": -1.1,
+    "min": -1.4,
+    "max": 0.1
+   },
+   "mittel": {
+    "n": 8,
+    "mittel": 1.0,
+    "median": 0.9,
+    "min": -0.0,
+    "max": 2.0
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 26,
+  "mittel": -0.5,
+  "median": -0.2
+ },
+ "anteil_ueber_4khz_db": -53.9,
+ "schwerpunkt_hz": 554.0
+}

@@ -1,0 +1,16 @@
+{
+ "id": "spieluhr",
+ "name": "Spieluhr",
+ "beschreibung": "Melodie ein bis zwei Oktaven höher auf einem gedämpften Glockenspiel (VSCO 2 CE, CC0) mit leicht verstimmtem, minimal verzögertem Glanz (+7 und −6 Cent, −13 dB); dünn begleitet (Funktion reduktion, Muster „duenn“): Basston auf der Eins und ein Akkordton auf der Taktmitte, auf einer gedämpften Celesta in hoher Lage (G3–G4 bzw. unter der Melodie). Die Fassung beginnt mit dem Takt, in dem die Melodie einsetzt, und sofort mit einem Ton (Basston auf der Eins). Etwas ruhiger (Tempo × 0,92), Kammerhall, kein Pedal.",
+ "rollen": {
+  "melodie": {"instrument": "Glockenspiel", "oktave": {"lage": [79, 93]}, "akkord_max": 1, "pegel_db": 0.0},
+  "begleitung": null, "bass": null, "gegenstimme": null, "schlag": null
+ },
+ "beginn": "melodie",
+ "reduktion": {"instrument": "Spieluhr tief", "muster": "duenn", "bass_lage": [55, 67], "akkord_lage": [62, 81], "akkord_toene": 1,
+               "unter_melodie": 3, "spanne": 16, "pegel_bass_db": -8.0, "pegel_akkord_db": -11.0, "dauerfaktor": 0.9},
+ "glanz": {"instrument": "Glockenspiel Glanz", "cents": [7, -6], "pegel_db": -13.0, "verzoegerung_s": 0.011},
+ "tempo_faktor": 0.92,
+ "filter": {"alle": "spieluhr"},
+ "hall": {"rt60": 0.9, "trocken": 0.9, "nass": 0.22}
+}

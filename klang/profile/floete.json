@@ -1,0 +1,13 @@
+{
+ "id": "floete",
+ "name": "Flöte solo",
+ "beschreibung": "Ortsfassung der Teestube (Chinesischer Tanz): nur die Querflöte (VSCO 2 CE, Originaldateien), eine Stimme, die Flötenstimme des Stücks ohne Pizzicato, Fagott und Begleitung. Beginnt mit dem ersten Flötenton (Auftakt in Takt 2), natürlicher Ausklang, etwas Raum.",
+ "rollen": {
+  "melodie": {"instrument": "original"},
+  "gegenstimme": null, "begleitung": null, "bass": null, "schlag": null
+ },
+ "nur_instrumente": ["Flöte 1"],
+ "hall": {"rt60": 1.6, "trocken": 0.8, "nass": 0.3},
+ "balance_db": 0.0,
+ "nur_fuer": ["chinesisch"]
+}

@@ -1,0 +1,155 @@
+{
+ "datei": "arabisch/arabisch-spieluhr-5-32.mp3",
+ "stueck": "arabisch",
+ "profil": "spieluhr",
+ "takte": [
+  5,
+  32
+ ],
+ "wav": {
+  "dauer_s": 39.37,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -20.4,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.005,
+  "erster_ton_s": 0.006,
+  "stille_hinten_s": 1.002,
+  "klicks": {
+   "kandidaten": 19,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 39.37,
+  "spitze_dbfs": -5.3,
+  "geclippt": 0,
+  "lufs": -18.3,
+  "true_peak_dbtp": -2.2,
+  "stille_vorn_s": 0.006,
+  "erster_ton_s": 0.008,
+  "stille_hinten_s": 1.184,
+  "klicks": {
+   "kandidaten": 20,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": null,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 56,
+   "richtig": 56,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 12,
+   "richtig": 11,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     7,
+     74,
+     74.99,
+     ""
+    ]
+   ]
+  },
+  "Violinen 1 Melodie": {
+   "gemessen": 34,
+   "richtig": 32,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     19,
+     79,
+     82.01,
+     ""
+    ],
+    [
+     31,
+     79,
+     82.01,
+     ""
+    ]
+   ]
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 0,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 1,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 6.0,
+  "takt": 5,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.006,
+  "erster_ton_s_mp3": 0.008,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.724,
+  "minimum": 0.041,
+  "takte_ohne_verschiebung": 20,
+  "takte": 28,
+  "abweichend": [
+   [
+    7,
+    0.69,
+    -2
+   ],
+   [
+    8,
+    0.179,
+    -4
+   ],
+   [
+    12,
+    0.136,
+    -4
+   ],
+   [
+    13,
+    0.041,
+    -4
+   ],
+   [
+    20,
+    0.291,
+    -5
+   ],
+   [
+    21,
+    0.308,
+    -5
+   ],
+   [
+    31,
+    0.474,
+    2
+   ],
+   [
+    32,
+    0.447,
+    -5
+   ]
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+Celli pizz         Grundton   40.35  Töne [40]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E1_v1_RR2.wav
+Celli pizz         Grundton   42.91  Töne [43]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_G1_v1_RR1.wav
+Celli pizz         Grundton   46.92  Töne [48]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v1_RR1.wav
+Celli pizz         Grundton   49.82  Töne [50]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_D2_v1_RR2.wav
+Celli pizz         Grundton   53.01  Töne [52]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_F2_v1_RR1.wav
+Flöten             Grundton   63.99  Töne [64]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_E3_v1_1.wav
+Flöten             Grundton   69.00  Töne [67, 69, 70]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_A3_v1_1.wav
+Flöten             Grundton   72.00  Töne [71, 72, 73]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_C4_v1_1.wav
+Flöten             Grundton   76.00  Töne [74, 75, 76, 78]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_E4_v1_1.wav
+Flöten             Grundton   81.00  Töne [79, 80, 81, 82]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav
+Flöten             Grundton   84.00  Töne [83, 84, 85, 86]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_C5_v1_1.wav
+Flöten             Grundton   88.01  Töne [88, 90]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_E5_v1_1.wav
+Flöten             Grundton   93.00  Töne [91]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_A5_v1_1.wav
+Harfe              Grundton   44.97  Töne [43, 46, 47, 48]  VSCO 2 CE: Strings/Harp/KSHarp_A2_mf.wav
+Harfe              Grundton   51.98  Töne [49, 50, 52]  VSCO 2 CE: Strings/Harp/KSHarp_E3_mf.wav
+Harfe              Grundton   54.95  Töne [54, 55, 56]  VSCO 2 CE: Strings/Harp/KSHarp_G3_mf.wav
+Harfe              Grundton   58.88  Töne [57, 58, 59, 60]  VSCO 2 CE: Strings/Harp/KSHarp_B3_mf.wav
+Harfe              Grundton   61.89  Töne [61, 62]  VSCO 2 CE: Strings/Harp/KSHarp_D4_mf.wav
+Harfe              Grundton   64.99  Töne [64, 66]  VSCO 2 CE: Strings/Harp/KSHarp_F4_mf.wav
+Harfe              Grundton   68.89  Töne [67, 69]  VSCO 2 CE: Strings/Harp/KSHarp_A4_mf.wav
+Harfe              Grundton   71.90  Töne [71, 72]  VSCO 2 CE: Strings/Harp/KSHarp_C5_mf.wav
+Harfe              Grundton   75.89  Töne [74, 76]  VSCO 2 CE: Strings/Harp/KSHarp_E5_mf.wav
+Stimme             Grundton   66.93  Töne [67]  VocalSet (female5, „u“): 67_1.wav
+Stimme             Grundton   67.01  Töne [67]  VocalSet (female5, „u“): 67_2.wav
+Stimme             Grundton   67.24  Töne [67]  VocalSet (female5, „u“): 67_3.wav
+Stimme             Grundton   68.96  Töne [69]  VocalSet (female5, „u“): 69_1.wav
+Stimme             Grundton   68.99  Töne [69]  VocalSet (female5, „u“): 69_2.wav
+Stimme             Grundton   69.03  Töne [69]  VocalSet (female5, „u“): 69_3.wav
+Stimme             Grundton   71.01  Töne [71]  VocalSet (female5, „u“): 71_2.wav
+Stimme             Grundton   71.07  Töne [71]  VocalSet (female5, „u“): 71_1.wav
+Stimme             Grundton   72.05  Töne [72]  VocalSet (female5, „u“): 72_2.wav
+Stimme             Grundton   72.08  Töne [72]  VocalSet (female5, „u“): 72_3.wav
+Stimme             Grundton   72.21  Töne [72]  VocalSet (female5, „u“): 72_1.wav
+Stimme             Grundton   73.82  Töne [74]  VocalSet (female5, „u“): 74_2.wav
+Stimme             Grundton   74.13  Töne [74]  VocalSet (female5, „u“): 74_1.wav
+Stimme             Grundton   75.81  Töne [76]  VocalSet (female5, „u“): 76_1.wav

@@ -1,0 +1,1731 @@
+{
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/ViolaEns_susvib_G2_v2_1-PB-loop.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Bratschen (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav",
+  "laenge_ds_s": 8.84,
+  "laenge_quelle_s": 13.75,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/Violas_spic_D3_v2_rr1-PB.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32"
+  ],
+  "instrumente": [
+   "Bratschen"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/spic/Violas_spic_D3_v2_rr1.wav",
+  "laenge_ds_s": 1.3,
+  "laenge_quelle_s": 1.3,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/Violas_spic_D3_v2_rr2-PB.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32"
+  ],
+  "instrumente": [
+   "Bratschen"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/spic/Violas_spic_D3_v2_rr2.wav",
+  "laenge_ds_s": 1.54,
+  "laenge_quelle_s": 1.54,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/Violas_spic_E2_v2_rr1-PB.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32",
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Bratschen",
+   "Bratschen (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/spic/Violas_spic_E2_v2_rr1.wav",
+  "laenge_ds_s": 1.54,
+  "laenge_quelle_s": 1.54,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/Violas_spic_E2_v2_rr2-PB.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32",
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Bratschen",
+   "Bratschen (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/spic/Violas_spic_E2_v2_rr2.wav",
+  "laenge_ds_s": 1.21,
+  "laenge_quelle_s": 1.21,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/Violas_spic_F3_v2_rr1-PB.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Bratschen (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/spic/Violas_spic_F3_v2_rr1.wav",
+  "laenge_ds_s": 0.89,
+  "laenge_quelle_s": 0.89,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/Violas_spic_F3_v2_rr2-PB.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Bratschen (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/spic/Violas_spic_F3_v2_rr2.wav",
+  "laenge_ds_s": 0.79,
+  "laenge_quelle_s": 0.79,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/Violas_spic_G2_v2_rr1-PB.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Bratschen (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/spic/Violas_spic_G2_v2_rr1.wav",
+  "laenge_ds_s": 1.2,
+  "laenge_quelle_s": 1.2,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/03 Viola/Resources/Viola Ensemble Samples/Violas_spic_G2_v2_rr2-PB.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Bratschen (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Viola Section/spic/Violas_spic_G2_v2_rr2.wav",
+  "laenge_ds_s": 1.41,
+  "laenge_quelle_s": 1.41,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_A2_v1_RR2.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_A2_v1_RR2.wav",
+  "laenge_ds_s": 2.7,
+  "laenge_quelle_s": 2.7,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_A2_v2_RR1.wav": {
+  "benutzt_in": [
+   "chinesisch-floete-pizzicato-1-16",
+   "chinesisch-orchester-1-16",
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_A2_v2_RR1.wav",
+  "laenge_ds_s": 2.83,
+  "laenge_quelle_s": 2.83,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v1_RR1.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18",
+   "spanisch-hafen-1-28",
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+  "laenge_ds_s": 3.36,
+  "laenge_quelle_s": 3.36,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v2_RR1.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18",
+   "spanisch-hafen-1-28",
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_B1_v2_RR1.wav",
+  "laenge_ds_s": 4.0,
+  "laenge_quelle_s": 4.0,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_D2_v1_RR2.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18",
+   "spanisch-hafen-1-28"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR2.wav",
+  "laenge_ds_s": 2.91,
+  "laenge_quelle_s": 2.91,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_D2_v2_RR1.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18",
+   "spanisch-hafen-1-28"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_D2_v2_RR1.wav",
+  "laenge_ds_s": 2.91,
+  "laenge_quelle_s": 2.91,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E1_v1_RR2.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "spanisch-hafen-1-28"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR2.wav",
+  "laenge_ds_s": 2.6,
+  "laenge_quelle_s": 2.6,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E1_v2_RR2.wav": {
+  "benutzt_in": [
+   "spanisch-hafen-1-28"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_E1_v2_RR2.wav",
+  "laenge_ds_s": 3.8,
+  "laenge_quelle_s": 3.8,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E3_v1_RR1.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_E3_v1_RR1.wav",
+  "laenge_ds_s": 1.94,
+  "laenge_quelle_s": 1.94,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E3_v2_RR1.wav": {
+  "benutzt_in": [
+   "chinesisch-floete-pizzicato-1-16",
+   "chinesisch-orchester-1-16",
+   "marsch-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_E3_v2_RR1.wav",
+  "laenge_ds_s": 2.32,
+  "laenge_quelle_s": 2.32,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_F2_v1_RR1.wav": {
+  "benutzt_in": [
+   "rohrfloeten-orchester-1-18",
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+  "laenge_ds_s": 2.5,
+  "laenge_quelle_s": 2.5,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_F2_v2_RR1.wav": {
+  "benutzt_in": [
+   "chinesisch-floete-pizzicato-1-16",
+   "chinesisch-orchester-1-16",
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18",
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_F2_v2_RR1.wav",
+  "laenge_ds_s": 1.81,
+  "laenge_quelle_s": 1.81,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_G1_v1_RR1.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+  "laenge_ds_s": 3.22,
+  "laenge_quelle_s": 3.22,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_G1_v2_RR2.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celli pizz"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/pizzT/pizzT_G1_v2_RR2.wav",
+  "laenge_ds_s": 3.7,
+  "laenge_quelle_s": 3.7,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/spic_A2_v1_RR1.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32",
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Celli",
+   "Celli (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/spic/spic_A2_v1_RR1.wav",
+  "laenge_ds_s": 1.59,
+  "laenge_quelle_s": 1.59,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/spic_A2_v1_RR2.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32",
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Celli",
+   "Celli (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/spic/spic_A2_v1_RR2.wav",
+  "laenge_ds_s": 1.35,
+  "laenge_quelle_s": 1.35,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/spic_A2_v2_RR2.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Celli (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/spic/spic_A2_v2_RR2.wav",
+  "laenge_ds_s": 3.29,
+  "laenge_quelle_s": 3.29,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/spic_D2_v1_RR1.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Celli (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/spic/spic_D2_v1_RR1.wav",
+  "laenge_ds_s": 1.49,
+  "laenge_quelle_s": 1.49,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/spic_D2_v1_RR2.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Celli (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/spic/spic_D2_v1_RR2.wav",
+  "laenge_ds_s": 1.41,
+  "laenge_quelle_s": 1.41,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/spic_D2_v2_RR2.wav": {
+  "benutzt_in": [
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Celli (Sektion)"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/spic/spic_D2_v2_RR2.wav",
+  "laenge_ds_s": 2.96,
+  "laenge_quelle_s": 2.96,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/spic_G1_v1_RR1.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32"
+  ],
+  "instrumente": [
+   "Celli"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/spic/spic_G1_v1_RR1.wav",
+  "laenge_ds_s": 2.14,
+  "laenge_quelle_s": 2.14,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/04 Cello/Resources/Cello Ensemble Samples/spic_G1_v1_RR2.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32"
+  ],
+  "instrumente": [
+   "Celli"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Strings/Cello Section/spic/spic_G1_v1_RR2.wav",
+  "laenge_ds_s": 1.87,
+  "laenge_quelle_s": 1.87,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-a1-PB.wav": {
+  "benutzt_in": [
+   "chinesisch-floete-pizzicato-1-16",
+   "chinesisch-orchester-1-16",
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18",
+   "walzer-orchester-34-60",
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Kontrabässe pizz"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-piz-rr1-a1.wav",
+  "laenge_ds_s": 0.72,
+  "laenge_quelle_s": 1.37,
+  "korrelation": 0.998,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-c1-PB.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16"
+  ],
+  "instrumente": [
+   "Kontrabässe pizz"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-piz-rr1-c1.wav",
+  "laenge_ds_s": 0.73,
+  "laenge_quelle_s": 1.41,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-c3-PB.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18",
+   "walzer-orchester-34-60"
+  ],
+  "instrumente": [
+   "Kontrabässe pizz"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-piz-rr1-c3.wav",
+  "laenge_ds_s": 0.72,
+  "laenge_quelle_s": 1.75,
+  "korrelation": 0.997,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-d#2-PB.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "rohrfloeten-orchester-1-18",
+   "walzer-orchester-34-60",
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Kontrabässe pizz"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-piz-rr1-d#2.wav",
+  "laenge_ds_s": 0.66,
+  "laenge_quelle_s": 1.23,
+  "korrelation": 0.996,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-d#3-PB.wav": {
+  "benutzt_in": [
+   "marsch-orchester-1-16",
+   "walzer-orchester-34-60",
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Kontrabässe pizz"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-piz-rr1-d#3.wav",
+  "laenge_ds_s": 0.52,
+  "laenge_quelle_s": 1.33,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-sus-a2-PB-loop.wav": {
+  "benutzt_in": [
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Kontrabässe"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-sus-a2.wav",
+  "laenge_ds_s": 4.43,
+  "laenge_quelle_s": 4.43,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-sus-c2-PB-loop.wav": {
+  "benutzt_in": [
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Kontrabässe"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-sus-c2.wav",
+  "laenge_ds_s": 4.42,
+  "laenge_quelle_s": 4.42,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-sus-c3-PB-loop.wav": {
+  "benutzt_in": [
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Kontrabässe"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-sus-c3.wav",
+  "laenge_ds_s": 7.02,
+  "laenge_quelle_s": 4.54,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-sus-d#2-PB-loop.wav": {
+  "benutzt_in": [
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Kontrabässe"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-sus-d#2.wav",
+  "laenge_ds_s": 4.83,
+  "laenge_quelle_s": 4.83,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-sus-d#3-PB-loop.wav": {
+  "benutzt_in": [
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Kontrabässe"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-sus-d#3.wav",
+  "laenge_ds_s": 4.33,
+  "laenge_quelle_s": 4.52,
+  "korrelation": 0.995,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-sus-f#1-PB-loop.wav": {
+  "benutzt_in": [
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Kontrabässe"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-sus-f#1.wav",
+  "laenge_ds_s": 4.33,
+  "laenge_quelle_s": 4.33,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-sus-f#2-PB-loop.wav": {
+  "benutzt_in": [
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Kontrabässe"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-sus-f#2.wav",
+  "laenge_ds_s": 4.48,
+  "laenge_quelle_s": 4.48,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-sus-f#3-PB-loop.wav": {
+  "benutzt_in": [
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Kontrabässe"
+  ],
+  "quelle": "Sonatina",
+  "quelldatei": "Sonatina Symphonic Orchestra/Samples/Basses/basses-sus-f#3.wav",
+  "laenge_ds_s": 5.1,
+  "laenge_quelle_s": 5.1,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_004.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_004.wav",
+  "laenge_ds_s": 15.6,
+  "laenge_quelle_s": 15.6,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_006.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "rohrfloeten-klavier-1-18",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_006.wav",
+  "laenge_ds_s": 15.35,
+  "laenge_quelle_s": 15.35,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_008.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "rohrfloeten-klavier-1-18",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_008.wav",
+  "laenge_ds_s": 20.67,
+  "laenge_quelle_s": 20.67,
+  "korrelation": 0.998,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_010.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "trepak-klavier-1-48",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_010.wav",
+  "laenge_ds_s": 21.81,
+  "laenge_quelle_s": 21.81,
+  "korrelation": 0.998,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_012.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_012.wav",
+  "laenge_ds_s": 14.62,
+  "laenge_quelle_s": 14.62,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_014.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_014.wav",
+  "laenge_ds_s": 8.58,
+  "laenge_quelle_s": 8.58,
+  "korrelation": 0.998,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_016.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "spanisch-klavier-1-28",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_016.wav",
+  "laenge_ds_s": 13.4,
+  "laenge_quelle_s": 13.4,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_018.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "spanisch-klavier-1-28",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_018.wav",
+  "laenge_ds_s": 11.34,
+  "laenge_quelle_s": 11.34,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_020.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "spanisch-klavier-1-28",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links",
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_020.wav",
+  "laenge_ds_s": 11.84,
+  "laenge_quelle_s": 11.84,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_022.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "spanisch-klavier-1-28",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links",
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_022.wav",
+  "laenge_ds_s": 15.59,
+  "laenge_quelle_s": 15.59,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_024.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_024.wav",
+  "laenge_ds_s": 8.4,
+  "laenge_quelle_s": 8.4,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_026.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_026.wav",
+  "laenge_ds_s": 13.44,
+  "laenge_quelle_s": 13.44,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_028.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_028.wav",
+  "laenge_ds_s": 7.31,
+  "laenge_quelle_s": 7.31,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn1_rr1_030.wav": {
+  "benutzt_in": [
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn1_rr1_030.wav",
+  "laenge_ds_s": 11.79,
+  "laenge_quelle_s": 11.79,
+  "korrelation": 0.979,
+  "cent": 0,
+  "korrelation_umgerechnet": 0.979,
+  "urteil": "nicht deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_004.wav": {
+  "benutzt_in": [
+   "trepak-klavier-1-48",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_004.wav",
+  "laenge_ds_s": 21.26,
+  "laenge_quelle_s": 21.26,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_006.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16",
+   "marsch-klavier-1-16",
+   "rohrfloeten-klavier-1-18",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_006.wav",
+  "laenge_ds_s": 18.65,
+  "laenge_quelle_s": 18.65,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_008.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "rohrfloeten-klavier-1-18",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_008.wav",
+  "laenge_ds_s": 25.93,
+  "laenge_quelle_s": 25.93,
+  "korrelation": 0.998,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_010.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_010.wav",
+  "laenge_ds_s": 28.62,
+  "laenge_quelle_s": 28.62,
+  "korrelation": 0.994,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_012.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_012.wav",
+  "laenge_ds_s": 23.83,
+  "laenge_quelle_s": 23.83,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_014.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links",
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_014.wav",
+  "laenge_ds_s": 23.36,
+  "laenge_quelle_s": 23.36,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_016.wav": {
+  "benutzt_in": [
+   "marsch-klavier-1-16",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links",
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_016.wav",
+  "laenge_ds_s": 17.55,
+  "laenge_quelle_s": 17.55,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_018.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "chinesisch-klavier-1-16",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links",
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_018.wav",
+  "laenge_ds_s": 21.72,
+  "laenge_quelle_s": 21.72,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_020.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "chinesisch-klavier-1-16",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links",
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_020.wav",
+  "laenge_ds_s": 16.43,
+  "laenge_quelle_s": 16.43,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_022.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "chinesisch-klavier-1-16",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier links",
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_022.wav",
+  "laenge_ds_s": 16.92,
+  "laenge_quelle_s": 16.92,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_024.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "chinesisch-klavier-1-16",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_024.wav",
+  "laenge_ds_s": 12.11,
+  "laenge_quelle_s": 12.11,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_026.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "chinesisch-klavier-1-16",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_026.wav",
+  "laenge_ds_s": 10.04,
+  "laenge_quelle_s": 10.04,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_028.wav": {
+  "benutzt_in": [
+   "arabisch-klavier-5-32",
+   "chinesisch-klavier-1-16",
+   "marsch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "trepak-klavier-1-48",
+   "walzer-klavier-34-60",
+   "zuckerfee-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_028.wav",
+  "laenge_ds_s": 11.37,
+  "laenge_quelle_s": 11.37,
+  "korrelation": 0.996,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_030.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spanisch-klavier-1-28",
+   "spiel/klavier",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_030.wav",
+  "laenge_ds_s": 11.88,
+  "laenge_quelle_s": 11.88,
+  "korrelation": 0.988,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_032.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16",
+   "ouverture-klavier-1-32",
+   "rohrfloeten-klavier-1-18",
+   "spiel/klavier",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_032.wav",
+  "laenge_ds_s": 10.91,
+  "laenge_quelle_s": 10.91,
+  "korrelation": 0.966,
+  "cent": 0,
+  "korrelation_umgerechnet": 0.966,
+  "urteil": "nicht deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_034.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16",
+   "rohrfloeten-klavier-1-18",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_034.wav",
+  "laenge_ds_s": 9.84,
+  "laenge_quelle_s": 9.84,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn2_rr1_036.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn2_rr1_036.wav",
+  "laenge_ds_s": 8.52,
+  "laenge_quelle_s": 8.52,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_004.wav": {
+  "benutzt_in": [
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_004.wav",
+  "laenge_ds_s": 23.26,
+  "laenge_quelle_s": 23.26,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_008.wav": {
+  "benutzt_in": [
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_008.wav",
+  "laenge_ds_s": 26.69,
+  "laenge_quelle_s": 26.69,
+  "korrelation": 0.998,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_010.wav": {
+  "benutzt_in": [
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_010.wav",
+  "laenge_ds_s": 26.25,
+  "laenge_quelle_s": 26.25,
+  "korrelation": 0.994,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_012.wav": {
+  "benutzt_in": [
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_012.wav",
+  "laenge_ds_s": 23.25,
+  "laenge_quelle_s": 23.25,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_014.wav": {
+  "benutzt_in": [
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_014.wav",
+  "laenge_ds_s": 19.01,
+  "laenge_quelle_s": 19.01,
+  "korrelation": 0.998,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_020.wav": {
+  "benutzt_in": [
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_020.wav",
+  "laenge_ds_s": 19.7,
+  "laenge_quelle_s": 19.7,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_022.wav": {
+  "benutzt_in": [
+   "spanisch-klavier-1-28",
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier links",
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_022.wav",
+  "laenge_ds_s": 18.51,
+  "laenge_quelle_s": 18.51,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_024.wav": {
+  "benutzt_in": [
+   "spanisch-klavier-1-28",
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_024.wav",
+  "laenge_ds_s": 17.84,
+  "laenge_quelle_s": 17.84,
+  "korrelation": 0.999,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_026.wav": {
+  "benutzt_in": [
+   "spanisch-klavier-1-28",
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_026.wav",
+  "laenge_ds_s": 14.55,
+  "laenge_quelle_s": 14.55,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_028.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16",
+   "marsch-klavier-1-16",
+   "spanisch-klavier-1-28",
+   "trepak-klavier-1-48"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_028.wav",
+  "laenge_ds_s": 10.78,
+  "laenge_quelle_s": 10.78,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_032.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16",
+   "walzer-klavier-34-60"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_032.wav",
+  "laenge_ds_s": 12.74,
+  "laenge_quelle_s": 12.74,
+  "korrelation": 0.992,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_034.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16",
+   "rohrfloeten-klavier-1-18"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_034.wav",
+  "laenge_ds_s": 10.61,
+  "laenge_quelle_s": 10.61,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/Piano Samples/Player_dyn3_rr1_036.wav": {
+  "benutzt_in": [
+   "chinesisch-klavier-1-16"
+  ],
+  "instrumente": [
+   "Klavier rechts"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Keys/Upright Piano/Player_dyn3_rr1_036.wav",
+  "laenge_ds_s": 5.62,
+  "laenge_quelle_s": 5.62,
+  "korrelation": 0.991,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "04 Keys/Resources/celesta Samples/c6-hard-PB.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/c6-soft-PB.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/e4-hard-PB.wav": {
+  "benutzt_in": [
+   "marsch-spieluhr-1-16"
+  ],
+  "instrumente": [
+   "Spieluhr tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/e4-soft-PB.wav": {
+  "benutzt_in": [
+   "marsch-spieluhr-1-16",
+   "walzer-spieluhr-38-60",
+   "zuckerfee-orchester-1-16",
+   "zuckerfee-spieluhr-5-16"
+  ],
+  "instrumente": [
+   "Celesta tief",
+   "Spieluhr tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/e5-hard-PB.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celesta tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/e5-soft-PB.wav": {
+  "benutzt_in": [
+   "marsch-spieluhr-1-16",
+   "walzer-spieluhr-38-60",
+   "zuckerfee-orchester-1-16",
+   "zuckerfee-spieluhr-5-16"
+  ],
+  "instrumente": [
+   "Celesta",
+   "Celesta tief",
+   "Spieluhr tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/e6-hard-PB.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celesta"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/e6-soft-PB.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celesta"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/g4-hard-PB.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16",
+   "zuckerfee-spieluhr-5-16"
+  ],
+  "instrumente": [
+   "Celesta tief",
+   "Spieluhr tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/g4-soft-PB.wav": {
+  "benutzt_in": [
+   "marsch-spieluhr-1-16",
+   "zuckerfee-orchester-1-16",
+   "zuckerfee-spieluhr-5-16"
+  ],
+  "instrumente": [
+   "Celesta tief",
+   "Spieluhr tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/g5-hard-PB.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celesta tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/g5-soft-PB.wav": {
+  "benutzt_in": [
+   "marsch-spieluhr-1-16",
+   "walzer-spieluhr-38-60",
+   "zuckerfee-orchester-1-16",
+   "zuckerfee-spieluhr-5-16"
+  ],
+  "instrumente": [
+   "Celesta",
+   "Celesta tief",
+   "Spieluhr tief"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "04 Keys/Resources/celesta Samples/g6-soft-PB.wav": {
+  "benutzt_in": [
+   "zuckerfee-orchester-1-16"
+  ],
+  "instrumente": [
+   "Celesta"
+  ],
+  "urteil": "ohne Quelle"
+ },
+ "05 Percussion/02 Untuned Percussion/Resources/Percussion Samples/Tamb1-Hit_v1_rr1_Sum.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32"
+  ],
+  "instrumente": [
+   "Tamburin"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Percussion/Tamb1-Hit_v1_rr1_Sum.wav",
+  "laenge_ds_s": 1.92,
+  "laenge_quelle_s": 1.92,
+  "korrelation": 0.998,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "05 Percussion/02 Untuned Percussion/Resources/Percussion Samples/Tamb1-Hit_v1_rr2_Sum.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32"
+  ],
+  "instrumente": [
+   "Tamburin"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Percussion/Tamb1-Hit_v1_rr2_Sum.wav",
+  "laenge_ds_s": 1.65,
+  "laenge_quelle_s": 1.65,
+  "korrelation": 0.997,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "05 Percussion/02 Untuned Percussion/Resources/Percussion Samples/Tamb1-Hit_v2_rr1_Sum.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32",
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Tamburin"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Percussion/Tamb1-Hit_v2_rr1_Sum.wav",
+  "laenge_ds_s": 1.66,
+  "laenge_quelle_s": 1.66,
+  "korrelation": 1.0,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ },
+ "05 Percussion/02 Untuned Percussion/Resources/Percussion Samples/Tamb1-Hit_v2_rr2_Sum.wav": {
+  "benutzt_in": [
+   "arabisch-orchester-5-32",
+   "trepak-orchester-1-48"
+  ],
+  "instrumente": [
+   "Tamburin"
+  ],
+  "quelle": "VSCO 2 CE",
+  "quelldatei": "Percussion/Tamb1-Hit_v2_rr2_Sum.wav",
+  "laenge_ds_s": 1.72,
+  "laenge_quelle_s": 1.72,
+  "korrelation": 0.993,
+  "cent": 0,
+  "urteil": "deckungsgleich"
+ }
+}

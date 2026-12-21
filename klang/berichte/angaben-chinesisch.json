@@ -1,0 +1,582 @@
+{
+ "uebernommen": {
+  "dynamik": 25,
+  "bogen": 12,
+  "tenuto": 30,
+  "triller": 2,
+  "staccato": 258,
+  "text": 11
+ },
+ "weggelassen": [
+  [
+   4,
+   "Flöte 1",
+   "skript",
+   "akzent",
+   "keine Spalte"
+  ],
+  [
+   8,
+   "Flöte 1",
+   "skript",
+   "akzent",
+   "keine Spalte"
+  ],
+  [
+   12,
+   "Flöte 1",
+   "skript",
+   "akzent",
+   "keine Spalte"
+  ],
+  [
+   16,
+   "Flöte 1",
+   "skript",
+   "akzent",
+   "keine Spalte"
+  ],
+  [
+   12,
+   "Piccolo",
+   "skript",
+   "akzent",
+   "keine Spalte"
+  ],
+  [
+   16,
+   "Piccolo",
+   "skript",
+   "akzent",
+   "keine Spalte"
+  ],
+  [
+   1,
+   "Violinen I",
+   "text",
+   "senza sordini",
+   "keine Spalte"
+  ],
+  [
+   1,
+   "Violinen II",
+   "text",
+   "senza sordini",
+   "keine Spalte"
+  ],
+  [
+   1,
+   "Bratschen",
+   "text",
+   "senza sordini",
+   "keine Spalte"
+  ],
+  [
+   1,
+   "Celli",
+   "text",
+   "senza sordini",
+   "keine Spalte"
+  ]
+ ],
+ "abgleich": [
+  [
+   2,
+   "Flöte 1",
+   7,
+   7,
+   7
+  ],
+  [
+   3,
+   "Flöte 1",
+   4,
+   4,
+   4
+  ],
+  [
+   4,
+   "Flöte 1",
+   7,
+   7,
+   8
+  ],
+  [
+   6,
+   "Flöte 1",
+   7,
+   7,
+   7
+  ],
+  [
+   7,
+   "Flöte 1",
+   4,
+   4,
+   4
+  ],
+  [
+   8,
+   "Flöte 1",
+   7,
+   7,
+   8
+  ],
+  [
+   10,
+   "Flöte 1",
+   6,
+   6,
+   6
+  ],
+  [
+   11,
+   "Flöte 1",
+   14,
+   14,
+   14
+  ],
+  [
+   12,
+   "Flöte 1",
+   7,
+   7,
+   8
+  ],
+  [
+   14,
+   "Flöte 1",
+   6,
+   6,
+   6
+  ],
+  [
+   15,
+   "Flöte 1",
+   14,
+   14,
+   14
+  ],
+  [
+   16,
+   "Flöte 1",
+   7,
+   7,
+   8
+  ],
+  [
+   10,
+   "Piccolo",
+   6,
+   6,
+   6
+  ],
+  [
+   11,
+   "Piccolo",
+   14,
+   14,
+   14
+  ],
+  [
+   12,
+   "Piccolo",
+   7,
+   7,
+   8
+  ],
+  [
+   14,
+   "Piccolo",
+   6,
+   6,
+   6
+  ],
+  [
+   15,
+   "Piccolo",
+   14,
+   14,
+   14
+  ],
+  [
+   16,
+   "Piccolo",
+   7,
+   7,
+   8
+  ],
+  [
+   1,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   2,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   3,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   4,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   5,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   6,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   7,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   8,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   9,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   10,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   11,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   12,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   13,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   14,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   15,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   16,
+   "Fagott 1",
+   8,
+   8,
+   8
+  ],
+  [
+   1,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   2,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   3,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   4,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   5,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   6,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   7,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   8,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   9,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   10,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   11,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   12,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   13,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   14,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   15,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   16,
+   "Fagott 2",
+   8,
+   8,
+   8
+  ],
+  [
+   1,
+   "Violinen I",
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   "Violinen I",
+   1,
+   1,
+   1
+  ],
+  [
+   8,
+   "Violinen I",
+   1,
+   1,
+   1
+  ],
+  [
+   12,
+   "Violinen I",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Violinen I",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Violinen II",
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   "Violinen II",
+   1,
+   1,
+   1
+  ],
+  [
+   8,
+   "Violinen II",
+   1,
+   1,
+   1
+  ],
+  [
+   12,
+   "Violinen II",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Violinen II",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Bratschen",
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   "Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   8,
+   "Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   12,
+   "Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Celli",
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   "Celli",
+   1,
+   1,
+   1
+  ],
+  [
+   8,
+   "Celli",
+   1,
+   1,
+   1
+  ],
+  [
+   12,
+   "Celli",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Celli",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ]
+ ],
+ "weggelassen_anzahl": 10
+}

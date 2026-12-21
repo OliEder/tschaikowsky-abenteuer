@@ -1,0 +1,4749 @@
+{
+ "id": "rohrfloeten",
+ "titel": "Tanz der Rohrflöten",
+ "komponist": "Peter Tschaikowski",
+ "werk": "Der Nussknacker op. 71, Nr. 12d (Divertissement: Danse des mirlitons; Suite op. 71a, Nr. 2f)",
+ "tonart": "D-Dur",
+ "takt": "2/4",
+ "viertel_je_takt": 2,
+ "tempo": {
+  "bezeichnung": "Moderato assai",
+  "einheit": "viertel",
+  "wert": 72,
+  "quelle": "Partitur ohne Metronomzahl; ♩ = 72 gewählt (übliche Aufnahmen etwa 2:20–2:40)",
+  "render": 72
+ },
+ "format": 2,
+ "quelle": {
+  "abgleich": {
+   "datei": "IMSLP #263374 (Suite op. 71a, gesetzt von Daniel Rosen mit LilyPond 2.19.33, 2016; CC BY-NC-SA 4.0)",
+   "seiten": "76–79",
+   "verfahren": "maschinell: klang/abschrift/auto.py (pdfnoten.py, rhythmus.py)"
+  },
+  "abschrift": "klang/abschrift/rohrfloeten.py (16.12.2026)",
+  "angaben": "Vortragsangaben gelesen aus IMSLP263374-PMLP03607-The_Nutcracker_Suite.pdf S. 76–79 mit klang/angaben.py"
+ },
+ "taktzahl": 18,
+ "erster_takt": 1,
+ "letzter_takt": 18,
+ "vollstaendig": false,
+ "form": [
+  {
+   "name": "Einleitung (Pizzicato)",
+   "von": 1,
+   "bis": 2
+  },
+  {
+   "name": "Flötenthema",
+   "von": 3,
+   "bis": 10
+  },
+  {
+   "name": "Flötenthema wiederholt, Halbschluss",
+   "von": 11,
+   "bis": 18
+  }
+ ],
+ "phrasen": [
+  12.0,
+  20.0,
+  28.0,
+  36.0
+ ],
+ "ausschnitte": [
+  {
+   "von": 1,
+   "bis": 18,
+   "grund": "Flötenthema (Blatt 4, Akt 2): zwei Takte Pizzicato, Thema zweimal, etwa 30 s"
+  }
+ ],
+ "unsicher": [],
+ "auffuehrung": {
+  "seed": 1892,
+  "melodie_je_stimme": true,
+  "melodie_oktave": {
+   "summen": 0,
+   "summen-chor": 0
+  }
+ },
+ "stimmen": [
+  {
+   "id": "Flöten I und II",
+   "instrument": "Flöten",
+   "rolle": "melodie",
+   "ereignisse": [
+    {
+     "takt": 3,
+     "beginn": 4.0,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.0,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.25,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.25,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.5,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.75,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 5.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 5.0,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 5.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 5.5,
+     "laenge": 0.5,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 4,
+     "beginn": 6.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 4,
+     "beginn": 6.0,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 4,
+     "beginn": 6.5,
+     "laenge": 0.125,
+     "midi": 69,
+     "dynamik": 50,
+     "bogen": [
+      {
+       "id": 1,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 4,
+     "beginn": 6.5,
+     "laenge": 0.125,
+     "midi": 74,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.625,
+     "laenge": 0.125,
+     "midi": 74,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.625,
+     "laenge": 0.125,
+     "midi": 78,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.75,
+     "laenge": 0.125,
+     "midi": 78,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.75,
+     "laenge": 0.125,
+     "midi": 81,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.875,
+     "laenge": 0.125,
+     "midi": 81,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.875,
+     "laenge": 0.125,
+     "midi": 86,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 7.0,
+     "laenge": 1.0,
+     "midi": 86,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ],
+     "bogen": [
+      {
+       "id": 1,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 4,
+     "beginn": 7.0,
+     "laenge": 1.0,
+     "midi": 90,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.0,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.0,
+     "laenge": 0.25,
+     "midi": 91,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.25,
+     "laenge": 0.25,
+     "midi": 85,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.25,
+     "laenge": 0.25,
+     "midi": 90,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.5,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.5,
+     "laenge": 0.25,
+     "midi": 91,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.75,
+     "laenge": 0.25,
+     "midi": 85,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.75,
+     "laenge": 0.25,
+     "midi": 90,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 2,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.0,
+     "laenge": 0.25,
+     "midi": 88,
+     "dynamik": 76
+    },
+    {
+     "takt": 5,
+     "beginn": 9.25,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 2,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.25,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 76
+    },
+    {
+     "takt": 5,
+     "beginn": 9.5,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.5,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.75,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.75,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 6,
+     "beginn": 10.0,
+     "laenge": 1.0,
+     "midi": 70,
+     "dynamik": 92,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 6,
+     "beginn": 10.0,
+     "laenge": 1.0,
+     "midi": 74,
+     "dynamik": 92,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 6,
+     "beginn": 11.0,
+     "laenge": 1.0,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 6,
+     "beginn": 11.0,
+     "laenge": 1.0,
+     "midi": 85,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.0,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.25,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.25,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.75,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.75,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 13.0,
+     "laenge": 0.5,
+     "midi": 68,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 13.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 13.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.0,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.25,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.25,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.75,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.75,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 15.0,
+     "laenge": 0.5,
+     "midi": 68,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 15.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 15.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.0,
+     "laenge": 0.25,
+     "midi": 82,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.0,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.25,
+     "laenge": 0.25,
+     "midi": 70,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.25,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.5,
+     "laenge": 0.25,
+     "midi": 70,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.75,
+     "laenge": 0.25,
+     "midi": 70,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.75,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.0,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.0,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.25,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 17.25,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 17.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.5,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.75,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.75,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.0,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.0,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.25,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.25,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.75,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50
+    },
+    {
+     "takt": 10,
+     "beginn": 18.75,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 50
+    },
+    {
+     "takt": 10,
+     "beginn": 19.0,
+     "laenge": 0.5,
+     "midi": 88,
+     "dynamik": 92,
+     "artikulation": [
+      "akzent"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.0,
+     "laenge": 0.5,
+     "midi": 91,
+     "dynamik": 92,
+     "artikulation": [
+      "akzent"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.5,
+     "laenge": 0.125,
+     "midi": 85,
+     "dynamik": 92
+    },
+    {
+     "takt": 10,
+     "beginn": 19.5,
+     "laenge": 0.125,
+     "midi": 88,
+     "dynamik": 92
+    },
+    {
+     "takt": 10,
+     "beginn": 19.625,
+     "laenge": 0.125,
+     "midi": 79,
+     "dynamik": 92,
+     "bogen": [
+      {
+       "id": 3,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.625,
+     "laenge": 0.125,
+     "midi": 85,
+     "dynamik": 92
+    },
+    {
+     "takt": 10,
+     "beginn": 19.75,
+     "laenge": 0.125,
+     "midi": 76,
+     "dynamik": 92
+    },
+    {
+     "takt": 10,
+     "beginn": 19.75,
+     "laenge": 0.125,
+     "midi": 79,
+     "dynamik": 92
+    },
+    {
+     "takt": 10,
+     "beginn": 19.875,
+     "laenge": 0.125,
+     "midi": 73,
+     "dynamik": 92,
+     "bogen": [
+      {
+       "id": 3,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.875,
+     "laenge": 0.125,
+     "midi": 76,
+     "dynamik": 92
+    },
+    {
+     "takt": 11,
+     "beginn": 20.0,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.0,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.25,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.25,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.5,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.75,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 21.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 21.0,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 21.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 21.5,
+     "laenge": 0.5,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 22.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 22.0,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 22.5,
+     "laenge": 0.125,
+     "midi": 69,
+     "dynamik": 50,
+     "bogen": [
+      {
+       "id": 4,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 22.5,
+     "laenge": 0.125,
+     "midi": 74,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.625,
+     "laenge": 0.125,
+     "midi": 74,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.625,
+     "laenge": 0.125,
+     "midi": 78,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.75,
+     "laenge": 0.125,
+     "midi": 78,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.75,
+     "laenge": 0.125,
+     "midi": 81,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.875,
+     "laenge": 0.125,
+     "midi": 81,
+     "dynamik": 50,
+     "bogen": [
+      {
+       "id": 4,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 22.875,
+     "laenge": 0.125,
+     "midi": 86,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 23.0,
+     "laenge": 1.0,
+     "midi": 86,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 23.0,
+     "laenge": 1.0,
+     "midi": 90,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.0,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.0,
+     "laenge": 0.25,
+     "midi": 91,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.25,
+     "laenge": 0.25,
+     "midi": 85,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.25,
+     "laenge": 0.25,
+     "midi": 90,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.5,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.5,
+     "laenge": 0.25,
+     "midi": 91,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.75,
+     "laenge": 0.25,
+     "midi": 85,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.75,
+     "laenge": 0.25,
+     "midi": 90,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 5,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.0,
+     "laenge": 0.25,
+     "midi": 88,
+     "dynamik": 76
+    },
+    {
+     "takt": 13,
+     "beginn": 25.25,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 5,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.25,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 76
+    },
+    {
+     "takt": 13,
+     "beginn": 25.5,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.5,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.75,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.75,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 14,
+     "beginn": 26.0,
+     "laenge": 1.0,
+     "midi": 70,
+     "dynamik": 92,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 14,
+     "beginn": 26.0,
+     "laenge": 1.0,
+     "midi": 74,
+     "dynamik": 92,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 14,
+     "beginn": 27.0,
+     "laenge": 1.0,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 14,
+     "beginn": 27.0,
+     "laenge": 1.0,
+     "midi": 85,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.0,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.25,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.25,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.75,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.75,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 29.0,
+     "laenge": 0.5,
+     "midi": 68,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 29.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 29.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.0,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.25,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.25,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.75,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.75,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 31.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 31.0,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 31.5,
+     "laenge": 0.5,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.0,
+     "laenge": 0.25,
+     "midi": 86,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.0,
+     "laenge": 0.25,
+     "midi": 90,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.25,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.25,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.5,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.75,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.75,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.0,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.0,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.25,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.5,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.5,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.0,
+     "laenge": 0.25,
+     "midi": 77,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.0,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.25,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.25,
+     "laenge": 0.25,
+     "midi": 80,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.5,
+     "laenge": 0.25,
+     "midi": 77,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.5,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.75,
+     "laenge": 0.25,
+     "midi": 80,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.0,
+     "laenge": 0.25,
+     "midi": 77,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.25,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.25,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.5,
+     "laenge": 0.25,
+     "midi": 77,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.5,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.75,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    }
+   ],
+   "angaben": [
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 3,
+     "zz": 0.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "gabel",
+     "typ": "cresc",
+     "takt": 4,
+     "zz": 0.0,
+     "bis_takt": 4,
+     "bis_zz": 0.875,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 4,
+     "zz": 1.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "gabel",
+     "typ": "dim",
+     "takt": 5,
+     "zz": 1.0,
+     "bis_takt": 5,
+     "bis_zz": 2.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "sf",
+     "takt": 6,
+     "zz": 0.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 6,
+     "zz": 1.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 7,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "cresc.",
+     "takt": 7,
+     "zz": 0.75,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "f",
+     "takt": 10,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "dim",
+     "takt": 10,
+     "zz": 1.25,
+     "bis_takt": 10,
+     "bis_zz": 2.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 11,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "cresc",
+     "takt": 12,
+     "zz": 0.0,
+     "bis_takt": 12,
+     "bis_zz": 0.875,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 12,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "dim",
+     "takt": 13,
+     "zz": 1.0,
+     "bis_takt": 13,
+     "bis_zz": 2.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "sf",
+     "takt": 14,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 14,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 15,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "cresc",
+     "takt": 15,
+     "zz": 0.25,
+     "bis_takt": 16,
+     "bis_zz": 2.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 17,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "cresc.",
+     "takt": 17,
+     "zz": 0.25,
+     "quelle": "S. 77"
+    }
+   ]
+  },
+  {
+   "id": "Flöte 3",
+   "instrument": "Flöte 3",
+   "rolle": "gegenstimme",
+   "ereignisse": [
+    {
+     "takt": 3,
+     "beginn": 4.0,
+     "laenge": 0.25,
+     "midi": 66,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.25,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.5,
+     "laenge": 0.25,
+     "midi": 66,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 4.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 5.0,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 3,
+     "beginn": 5.5,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 4,
+     "beginn": 6.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 4,
+     "beginn": 6.5,
+     "laenge": 0.125,
+     "midi": 66,
+     "dynamik": 50,
+     "bogen": [
+      {
+       "id": 6,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 4,
+     "beginn": 6.625,
+     "laenge": 0.125,
+     "midi": 69,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.75,
+     "laenge": 0.125,
+     "midi": 74,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.875,
+     "laenge": 0.125,
+     "midi": 78,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 7.0,
+     "laenge": 1.0,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ],
+     "bogen": [
+      {
+       "id": 6,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.25,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.5,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 8.75,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.0,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 7,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.25,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 7,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 5,
+     "beginn": 9.75,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 6,
+     "beginn": 10.0,
+     "laenge": 1.0,
+     "midi": 67,
+     "dynamik": 92,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 6,
+     "beginn": 11.0,
+     "laenge": 1.0,
+     "midi": 79,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.25,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.5,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 12.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 13.0,
+     "laenge": 0.5,
+     "midi": 65,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 7,
+     "beginn": 13.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.0,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.25,
+     "laenge": 0.25,
+     "midi": 61,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.5,
+     "laenge": 0.25,
+     "midi": 61,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 14.75,
+     "laenge": 0.25,
+     "midi": 61,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 15.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 8,
+     "beginn": 15.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.25,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.5,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 16.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.0,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.25,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.5,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 9,
+     "beginn": 17.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.0,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.25,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.5,
+     "laenge": 0.25,
+     "midi": 61,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.75,
+     "laenge": 0.25,
+     "midi": 61,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.0,
+     "laenge": 0.5,
+     "midi": 85,
+     "dynamik": 92,
+     "artikulation": [
+      "akzent"
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.5,
+     "laenge": 0.125,
+     "midi": 79,
+     "dynamik": 92,
+     "bogen": [
+      {
+       "id": 8,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.625,
+     "laenge": 0.125,
+     "midi": 76,
+     "dynamik": 92
+    },
+    {
+     "takt": 10,
+     "beginn": 19.75,
+     "laenge": 0.125,
+     "midi": 73,
+     "dynamik": 92
+    },
+    {
+     "takt": 10,
+     "beginn": 19.875,
+     "laenge": 0.125,
+     "midi": 67,
+     "dynamik": 92,
+     "bogen": [
+      {
+       "id": 8,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.0,
+     "laenge": 0.25,
+     "midi": 66,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.25,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.5,
+     "laenge": 0.25,
+     "midi": 66,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 20.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 21.0,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 11,
+     "beginn": 21.5,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 22.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 22.5,
+     "laenge": 0.125,
+     "midi": 66,
+     "dynamik": 50,
+     "bogen": [
+      {
+       "id": 9,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 12,
+     "beginn": 22.625,
+     "laenge": 0.125,
+     "midi": 69,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.75,
+     "laenge": 0.125,
+     "midi": 74,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.875,
+     "laenge": 0.125,
+     "midi": 78,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 23.0,
+     "laenge": 1.0,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ],
+     "bogen": [
+      {
+       "id": 9,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.25,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.5,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 24.75,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.0,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 10,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.25,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 10,
+       "typ": "ende"
+      }
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 13,
+     "beginn": 25.75,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 14,
+     "beginn": 26.0,
+     "laenge": 1.0,
+     "midi": 67,
+     "dynamik": 92,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 14,
+     "beginn": 27.0,
+     "laenge": 1.0,
+     "midi": 79,
+     "dynamik": 76,
+     "artikulation": [
+      "tenuto"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.25,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.5,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 28.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 29.0,
+     "laenge": 0.5,
+     "midi": 65,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 15,
+     "beginn": 29.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.0,
+     "laenge": 0.25,
+     "midi": 80,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.25,
+     "laenge": 0.25,
+     "midi": 68,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.5,
+     "laenge": 0.25,
+     "midi": 68,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 30.75,
+     "laenge": 0.25,
+     "midi": 68,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 31.0,
+     "laenge": 0.5,
+     "midi": 68,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 16,
+     "beginn": 31.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.0,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.25,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 32.75,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.0,
+     "laenge": 0.25,
+     "midi": 72,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.25,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.5,
+     "laenge": 0.25,
+     "midi": 72,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 17,
+     "beginn": 33.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.0,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.25,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.5,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 34.75,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.0,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.25,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    },
+    {
+     "takt": 18,
+     "beginn": 35.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 76,
+     "artikulation": [
+      "staccato"
+     ]
+    }
+   ],
+   "angaben": [
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 3,
+     "zz": 0.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "gabel",
+     "typ": "cresc",
+     "takt": 4,
+     "zz": 0.0,
+     "bis_takt": 4,
+     "bis_zz": 0.875,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 4,
+     "zz": 1.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "gabel",
+     "typ": "dim",
+     "takt": 5,
+     "zz": 1.0,
+     "bis_takt": 5,
+     "bis_zz": 2.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "sf",
+     "takt": 6,
+     "zz": 0.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 6,
+     "zz": 1.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 7,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "cresc.",
+     "takt": 7,
+     "zz": 0.75,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "f",
+     "takt": 10,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "dim",
+     "takt": 10,
+     "zz": 1.25,
+     "bis_takt": 10,
+     "bis_zz": 2.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 11,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "cresc",
+     "takt": 12,
+     "zz": 0.0,
+     "bis_takt": 12,
+     "bis_zz": 0.875,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 12,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "dim",
+     "takt": 13,
+     "zz": 1.0,
+     "bis_takt": 13,
+     "bis_zz": 2.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "sf",
+     "takt": 14,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 14,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 15,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "cresc",
+     "takt": 15,
+     "zz": 0.25,
+     "bis_takt": 16,
+     "bis_zz": 2.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 17,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "cresc.",
+     "takt": 17,
+     "zz": 0.25,
+     "quelle": "S. 77"
+    }
+   ]
+  },
+  {
+   "id": "Bratschen",
+   "instrument": "Bratschen (Sektion)",
+   "rolle": "begleitung",
+   "ereignisse": [
+    {
+     "takt": 1,
+     "beginn": 0.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 1,
+     "beginn": 1.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 2.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 3.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 4.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 5.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 7.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 8.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 9.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 10.5,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 11.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 12.5,
+     "laenge": 0.5,
+     "midi": 61,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 13.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 50
+    },
+    {
+     "takt": 8,
+     "beginn": 14.5,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 50
+    },
+    {
+     "takt": 8,
+     "beginn": 15.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 16.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 17.5,
+     "laenge": 0.5,
+     "midi": 68,
+     "dynamik": 50
+    },
+    {
+     "takt": 10,
+     "beginn": 18.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 76
+    },
+    {
+     "takt": 11,
+     "beginn": 20.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 11,
+     "beginn": 21.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 23.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 24.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 25.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 26.5,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 27.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 28.5,
+     "laenge": 0.5,
+     "midi": 61,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 29.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 50
+    },
+    {
+     "takt": 16,
+     "beginn": 30.5,
+     "laenge": 0.5,
+     "midi": 65,
+     "dynamik": 50
+    },
+    {
+     "takt": 16,
+     "beginn": 31.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 32.5,
+     "laenge": 0.5,
+     "midi": 68,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 33.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 50
+    },
+    {
+     "takt": 18,
+     "beginn": 34.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 50
+    },
+    {
+     "takt": 18,
+     "beginn": 35.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 76
+    }
+   ],
+   "angaben": [
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 1,
+     "zz": 0.5,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "text",
+     "wert": "pizz.",
+     "takt": 1,
+     "zz": 0.5,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 10,
+     "zz": 0.5,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 11,
+     "zz": 0.5,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "cresc.",
+     "takt": 16,
+     "zz": 0.5,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 18,
+     "zz": 1.5,
+     "quelle": "S. 77"
+    }
+   ]
+  },
+  {
+   "id": "Celli",
+   "instrument": "Celli (Sektion)",
+   "rolle": "bass",
+   "ereignisse": [
+    {
+     "takt": 1,
+     "beginn": 0.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 1,
+     "beginn": 0.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 1,
+     "beginn": 1.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 1,
+     "beginn": 1.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 2.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 2.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 3.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 3.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 4.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 4.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 5.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 5.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 7.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 7.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 8.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 8.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 9.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 9.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 10.0,
+     "laenge": 0.5,
+     "midi": 52,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 10.5,
+     "laenge": 0.5,
+     "midi": 52,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 11.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 11.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 12.0,
+     "laenge": 0.5,
+     "midi": 49,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 12.5,
+     "laenge": 0.5,
+     "midi": 49,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 13.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 13.5,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 8,
+     "beginn": 14.0,
+     "laenge": 0.5,
+     "midi": 52,
+     "dynamik": 50
+    },
+    {
+     "takt": 8,
+     "beginn": 14.5,
+     "laenge": 0.5,
+     "midi": 52,
+     "dynamik": 50
+    },
+    {
+     "takt": 8,
+     "beginn": 15.0,
+     "laenge": 0.5,
+     "midi": 54,
+     "dynamik": 50
+    },
+    {
+     "takt": 8,
+     "beginn": 15.5,
+     "laenge": 0.5,
+     "midi": 54,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 16.0,
+     "laenge": 0.5,
+     "midi": 55,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 16.5,
+     "laenge": 0.5,
+     "midi": 55,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 17.0,
+     "laenge": 0.5,
+     "midi": 56,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 17.5,
+     "laenge": 0.5,
+     "midi": 56,
+     "dynamik": 50
+    },
+    {
+     "takt": 10,
+     "beginn": 18.0,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 76
+    },
+    {
+     "takt": 10,
+     "beginn": 18.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 76
+    },
+    {
+     "takt": 11,
+     "beginn": 20.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 11,
+     "beginn": 20.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 11,
+     "beginn": 21.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 11,
+     "beginn": 21.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 23.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 23.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 24.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 24.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 25.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 25.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 26.0,
+     "laenge": 0.5,
+     "midi": 52,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 26.5,
+     "laenge": 0.5,
+     "midi": 52,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 27.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 27.5,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 28.0,
+     "laenge": 0.5,
+     "midi": 49,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 28.5,
+     "laenge": 0.5,
+     "midi": 49,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 29.0,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 29.5,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 16,
+     "beginn": 30.0,
+     "laenge": 0.5,
+     "midi": 53,
+     "dynamik": 50
+    },
+    {
+     "takt": 16,
+     "beginn": 30.5,
+     "laenge": 0.5,
+     "midi": 53,
+     "dynamik": 50
+    },
+    {
+     "takt": 16,
+     "beginn": 31.0,
+     "laenge": 0.5,
+     "midi": 54,
+     "dynamik": 50
+    },
+    {
+     "takt": 16,
+     "beginn": 31.5,
+     "laenge": 0.5,
+     "midi": 54,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 32.0,
+     "laenge": 0.5,
+     "midi": 56,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 32.5,
+     "laenge": 0.5,
+     "midi": 56,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 33.0,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 33.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 50
+    },
+    {
+     "takt": 18,
+     "beginn": 34.0,
+     "laenge": 0.5,
+     "midi": 59,
+     "dynamik": 50
+    },
+    {
+     "takt": 18,
+     "beginn": 34.5,
+     "laenge": 0.5,
+     "midi": 59,
+     "dynamik": 50
+    },
+    {
+     "takt": 18,
+     "beginn": 35.0,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 76
+    },
+    {
+     "takt": 18,
+     "beginn": 35.5,
+     "laenge": 0.5,
+     "midi": 57,
+     "dynamik": 76
+    }
+   ],
+   "angaben": [
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 1,
+     "zz": 0.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "text",
+     "wert": "pizz.",
+     "takt": 1,
+     "zz": 0.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "text",
+     "wert": "poco cresc.",
+     "takt": 7,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 10,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 11,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "cresc.",
+     "takt": 16,
+     "zz": 0.5,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 18,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    }
+   ]
+  },
+  {
+   "id": "Kontrabässe",
+   "instrument": "Kontrabässe",
+   "rolle": "bass",
+   "ereignisse": [
+    {
+     "takt": 1,
+     "beginn": 0.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 1,
+     "beginn": 1.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 2.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 3.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 4.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 5.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 6.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 7.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 8.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 9.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 10.0,
+     "laenge": 0.5,
+     "midi": 40,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 11.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 12.0,
+     "laenge": 0.5,
+     "midi": 37,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 13.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 8,
+     "beginn": 14.0,
+     "laenge": 0.5,
+     "midi": 40,
+     "dynamik": 50
+    },
+    {
+     "takt": 8,
+     "beginn": 15.0,
+     "laenge": 0.5,
+     "midi": 42,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 16.0,
+     "laenge": 0.5,
+     "midi": 43,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 17.0,
+     "laenge": 0.5,
+     "midi": 44,
+     "dynamik": 50
+    },
+    {
+     "takt": 10,
+     "beginn": 18.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 76
+    },
+    {
+     "takt": 11,
+     "beginn": 20.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 11,
+     "beginn": 21.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 22.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 23.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 24.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 25.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 26.0,
+     "laenge": 0.5,
+     "midi": 40,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 27.0,
+     "laenge": 0.5,
+     "midi": 33,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 28.0,
+     "laenge": 0.5,
+     "midi": 37,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 29.0,
+     "laenge": 0.5,
+     "midi": 38,
+     "dynamik": 50
+    },
+    {
+     "takt": 16,
+     "beginn": 30.0,
+     "laenge": 0.5,
+     "midi": 41,
+     "dynamik": 50
+    },
+    {
+     "takt": 16,
+     "beginn": 31.0,
+     "laenge": 0.5,
+     "midi": 42,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 32.0,
+     "laenge": 0.5,
+     "midi": 44,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 33.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 50
+    },
+    {
+     "takt": 18,
+     "beginn": 34.0,
+     "laenge": 0.5,
+     "midi": 47,
+     "dynamik": 50
+    },
+    {
+     "takt": 18,
+     "beginn": 35.0,
+     "laenge": 0.5,
+     "midi": 45,
+     "dynamik": 76
+    }
+   ],
+   "angaben": [
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 1,
+     "zz": 0.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "text",
+     "wert": "pizz.",
+     "takt": 1,
+     "zz": 0.0,
+     "quelle": "S. 76"
+    },
+    {
+     "art": "text",
+     "wert": "poco cresc.",
+     "takt": 7,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 10,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "p",
+     "takt": 11,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "cresc.",
+     "takt": 16,
+     "zz": 0.5,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 18,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    }
+   ]
+  },
+  {
+   "id": "Fagotte",
+   "instrument": "Fagotte",
+   "rolle": "bass",
+   "ereignisse": [
+    {
+     "takt": 7,
+     "beginn": 12.0,
+     "laenge": 3.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 15.0,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 17.0,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38,
+     "bogen": [
+      {
+       "id": 11,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 18.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 11,
+       "typ": "ende"
+      }
+     ]
+    }
+   ],
+   "angaben": [
+    {
+     "art": "dynamik",
+     "wert": "pp",
+     "takt": 7,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "cresc",
+     "takt": 7,
+     "zz": 1.25,
+     "bis_takt": 9,
+     "bis_zz": 1.75,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 10,
+     "zz": 0.0,
+     "quelle": "S. 77"
+    }
+   ]
+  },
+  {
+   "id": "Violinen I",
+   "instrument": "Violinen",
+   "rolle": "begleitung",
+   "ereignisse": [
+    {
+     "takt": 10,
+     "beginn": 19.0,
+     "laenge": 0.75,
+     "midi": 81,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 12,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.75,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 12,
+       "typ": "ende"
+      }
+     ]
+    }
+   ],
+   "angaben": [
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 10,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "arco",
+     "takt": 10,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "dim",
+     "takt": 10,
+     "zz": 1.25,
+     "bis_takt": 10,
+     "bis_zz": 2.0,
+     "quelle": "S. 77"
+    }
+   ]
+  },
+  {
+   "id": "Violinen II",
+   "instrument": "Violinen II",
+   "rolle": "begleitung",
+   "ereignisse": [
+    {
+     "takt": 10,
+     "beginn": 19.0,
+     "laenge": 0.75,
+     "midi": 69,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 13,
+       "typ": "anfang"
+      }
+     ]
+    },
+    {
+     "takt": 10,
+     "beginn": 19.75,
+     "laenge": 0.25,
+     "midi": 57,
+     "dynamik": 76,
+     "bogen": [
+      {
+       "id": 13,
+       "typ": "ende"
+      }
+     ]
+    }
+   ],
+   "angaben": [
+    {
+     "art": "dynamik",
+     "wert": "mf",
+     "takt": 10,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "text",
+     "wert": "arco",
+     "takt": 10,
+     "zz": 1.0,
+     "quelle": "S. 77"
+    },
+    {
+     "art": "gabel",
+     "typ": "dim",
+     "takt": 10,
+     "zz": 1.25,
+     "bis_takt": 10,
+     "bis_zz": 2.0,
+     "quelle": "S. 77"
+    }
+   ]
+  }
+ ],
+ "katalog": {
+  "id": "rohrfloeten",
+  "quelle": "raeume.js KATALOG.melodien.rohrfloeten (Strang kern)",
+  "noten": [
+   [
+    "d4",
+    1
+   ],
+   [
+    "c#4",
+    1
+   ],
+   [
+    "d4",
+    1
+   ],
+   [
+    "c#4",
+    1
+   ],
+   [
+    "d4",
+    2
+   ],
+   [
+    "c#4",
+    2
+   ],
+   [
+    "e4",
+    2
+   ],
+   [
+    "d4",
+    2
+   ],
+   [
+    "f#5",
+    4
+   ],
+   [
+    "g5",
+    1
+   ],
+   [
+    "f#5",
+    1
+   ],
+   [
+    "g5",
+    1
+   ],
+   [
+    "f#5",
+    1
+   ],
+   [
+    "e5",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "a4",
+    1
+   ],
+   [
+    "f#4",
+    1
+   ],
+   [
+    "d4",
+    4
+   ],
+   [
+    "c#5",
+    4
+   ]
+  ],
+  "viertel_je_einheit": 0.25,
+  "beginn": 4.0,
+  "oktave_klingend": 12,
+  "hinweis": "Takte 3–6 der Flöten-Oberstimme in doppelten Notenwerten (2/2), eine Oktave tiefer notiert als sie klingt (Katalog-Lage d′–g″, klingend d″–g‴). Zweiunddreißigstel-Lauf in T. 4 auf d″ verkürzt, Vorschläge weggelassen."
+ },
+ "angaben": []
+}

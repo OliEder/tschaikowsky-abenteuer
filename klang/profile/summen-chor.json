@@ -1,0 +1,39 @@
+{
+ "id": "summen-chor",
+ "name": "Summen (kleiner Chor „oo“)",
+ "beschreibung": "Variante B. Nur die Melodie, kleiner Frauenchor (Sonatina Symphonic Orchestra „Chorus Female“, CC Sampling Plus 1.0) in der Lage des Katalogs, menschlicher gemacht: weicher Einsatz (120 ms), Ansatz von unten (−30 Cent) bzw. Gleiten bei Legato, Intonation ±5 Cent, Drift, lange Schleifen-Überblendung (300 ms), Atempausen mit leisem Einatmen, Formantfilter „oo“ (Tiefpass um 1,4 kHz). Beginnt mit dem ersten Melodieton.",
+ "rollen": {
+  "melodie": {
+   "instrument": "Chor oo",
+   "oktave": {
+    "modus": "katalog",
+    "lage": [
+     62,
+     79
+    ],
+    "je_stimme": true
+   },
+   "akkord_max": 1,
+   "pegel_db": 0.0
+  },
+  "gegenstimme": null,
+  "begleitung": null,
+  "bass": null,
+  "schlag": null
+ },
+ "atem": {
+  "pause_s": 0.22,
+  "rauschen_db": -26.0
+ },
+ "weich": true,
+ "tempo_faktor": 0.95,
+ "filter": {
+  "alle": "oo"
+ },
+ "hall": {
+  "art": "bild",
+  "rt60": 1.5,
+  "trocken": 0.82,
+  "nass": 0.4
+ }
+}

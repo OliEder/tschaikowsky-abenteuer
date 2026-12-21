@@ -1,0 +1,5141 @@
+{
+ "format": 1,
+ "id": "schneeflocken",
+ "titel": "Schneeflockenwalzer",
+ "komponist": "Peter Tschaikowski",
+ "werk": "Der Nussknacker op. 71, Nr. 9 (Valse des flocons de neige), Bearbeitung nach dem Klavierauszug von S. I. Tanejew",
+ "bearbeitung": "Bearbeitung nach dem Klavierauszug von S. I. Tanejew (keine Orchesterabschrift): Flöte, Harfe, gezupfte Celli, gesummte Stimme; gekürzt auf KA 37–44, 53–60, 117–148",
+ "quelle": {
+  "klavierauszug": {
+   "datei": "IMSLP30803 (S. I. Tanejew, P. Jurgenson; gemeinfrei), Scan 300 dpi",
+   "seiten": "PDF-Seiten 77, 78, 80, 81",
+   "takte": "KA 37–44, 53–60, 117–148 (Zählung ab Nr. 9 Takt 1; S. 76 hat 20 Takte)"
+  },
+  "abschrift": "klang/abschrift/schneeflocken.py (16.12.2026), am Bild gelesen mit abschrift/lupe.py"
+ },
+ "tonart": "e-Moll / G-Dur",
+ "takt": "3/4",
+ "viertel_je_takt": 3,
+ "tempo": {
+  "bezeichnung": "Tempo di Valse, ma con moto",
+  "einheit": "viertel",
+  "wert": 216,
+  "quelle": "Klavierauszug Tanejew: punktierte Halbe = 72",
+  "render": 216,
+  "render_grund": "wie im Klavierauszug; 48 Takte = 40 s, mit Ausklang gut 43 s"
+ },
+ "taktzahl": 48,
+ "erster_takt": 1,
+ "letzter_takt": 48,
+ "vollstaendig": false,
+ "form": [
+  {
+   "name": "Thema (leggiero), Flöte, KA 37–44",
+   "von": 1,
+   "bis": 8
+  },
+  {
+   "name": "Thema eine Oktave höher, KA 53–60",
+   "von": 9,
+   "bis": 16
+  },
+  {
+   "name": "Chor (gesummt) mit Wirbelfigur der Flöte, KA 117–132",
+   "von": 17,
+   "bis": 32
+  },
+  {
+   "name": "Chor zum zweiten Mal, Harfe in Achteln, KA 133–148",
+   "von": 33,
+   "bis": 48
+  }
+ ],
+ "phrasen": [
+  24.0,
+  48.0,
+  60.0,
+  72.0,
+  84.0,
+  96.0,
+  108.0,
+  120.0,
+  132.0,
+  144.0
+ ],
+ "ausschnitte": [
+  {
+   "von": 1,
+   "bis": 48,
+   "grund": "Stimmungsfassung für den verschneiten Wald: Thema zweimal, Chor zweimal, etwa 43 s"
+  }
+ ],
+ "katalog": {
+  "id": "schneeflocken",
+  "quelle": "Vorschlag der Klangwerkstatt (16.12.2026): leggiero-Thema, Klavierauszug Tanejew S. 77, System 3 Takt 6 bis System 5 Takt 1 (KA 37–44), rechte Hand",
+  "noten": [
+   [
+    "g5",
+    2
+   ],
+   [
+    "g5",
+    1
+   ],
+   [
+    "e5",
+    1
+   ],
+   [
+    "g5",
+    6
+   ],
+   [
+    "f#5",
+    1
+   ],
+   [
+    "c#5",
+    1
+   ],
+   [
+    "f#5",
+    6
+   ],
+   [
+    "e5",
+    1
+   ],
+   [
+    "c5",
+    1
+   ],
+   [
+    "e5",
+    6
+   ],
+   [
+    "e5",
+    1
+   ],
+   [
+    "b4",
+    1
+   ],
+   [
+    "e5",
+    6
+   ],
+   [
+    "c5",
+    1
+   ],
+   [
+    "a#4",
+    1
+   ],
+   [
+    "c5",
+    6
+   ],
+   [
+    "b4",
+    1
+   ],
+   [
+    "g4",
+    1
+   ],
+   [
+    "b4",
+    6
+   ],
+   [
+    "g4",
+    1
+   ],
+   [
+    "e4",
+    1
+   ],
+   [
+    "g4",
+    6
+   ],
+   [
+    "g4",
+    1
+   ],
+   [
+    "e4",
+    1
+   ],
+   [
+    "g4",
+    6
+   ],
+   [
+    "g4",
+    1
+   ],
+   [
+    "e4",
+    1
+   ],
+   [
+    "g4",
+    6
+   ],
+   [
+    "g4",
+    1
+   ],
+   [
+    "e4",
+    1
+   ],
+   [
+    "g4",
+    6
+   ],
+   [
+    "g4",
+    1
+   ],
+   [
+    "e4",
+    1
+   ],
+   [
+    "b4",
+    12
+   ]
+  ],
+  "viertel_je_einheit": 0.25,
+  "beginn": 0.0,
+  "oktave_klingend": 0,
+  "ereignisse": [
+   [
+    [
+     "g5",
+     2
+    ],
+    [
+     "g5",
+     1
+    ],
+    [
+     "e5",
+     1
+    ],
+    [
+     "g5",
+     2
+    ],
+    [
+     "p",
+     4
+    ],
+    [
+     "f#5",
+     1
+    ],
+    [
+     "c#5",
+     1
+    ]
+   ],
+   [
+    [
+     "f#5",
+     2
+    ],
+    [
+     "p",
+     4
+    ],
+    [
+     "e5",
+     1
+    ],
+    [
+     "c5",
+     1
+    ],
+    [
+     "e5",
+     2
+    ],
+    [
+     "p",
+     2
+    ]
+   ],
+   [
+    [
+     "p",
+     2
+    ],
+    [
+     "e5",
+     1
+    ],
+    [
+     "b4",
+     1
+    ],
+    [
+     "e5",
+     2
+    ],
+    [
+     "p",
+     4
+    ],
+    [
+     "c5",
+     1
+    ],
+    [
+     "a#4",
+     1
+    ]
+   ],
+   [
+    [
+     "c5",
+     2
+    ],
+    [
+     "p",
+     4
+    ],
+    [
+     "b4",
+     1
+    ],
+    [
+     "g4",
+     1
+    ],
+    [
+     "b4",
+     2
+    ],
+    [
+     "p",
+     2
+    ]
+   ],
+   [
+    [
+     "p",
+     2
+    ],
+    [
+     "g4",
+     1
+    ],
+    [
+     "e4",
+     1
+    ],
+    [
+     "g4",
+     2
+    ],
+    [
+     "p",
+     4
+    ],
+    [
+     "g4",
+     1
+    ],
+    [
+     "e4",
+     1
+    ]
+   ],
+   [
+    [
+     "g4",
+     2
+    ],
+    [
+     "p",
+     4
+    ],
+    [
+     "g4",
+     1
+    ],
+    [
+     "e4",
+     1
+    ],
+    [
+     "g4",
+     2
+    ],
+    [
+     "p",
+     2
+    ]
+   ],
+   [
+    [
+     "p",
+     2
+    ],
+    [
+     "g4",
+     1
+    ],
+    [
+     "e4",
+     1
+    ],
+    [
+     "g4",
+     2
+    ],
+    [
+     "p",
+     4
+    ],
+    [
+     "g4",
+     1
+    ],
+    [
+     "e4",
+     1
+    ]
+   ],
+   [
+    [
+     "b4",
+     10
+    ],
+    [
+     "p",
+     2
+    ]
+   ]
+  ],
+  "hinweis": "noten: Töne mit Einsatzabständen (Pausen dem vorigen Ton zugeschlagen), Einheit Sechzehntel; ereignisse: je Takt Töne und Pausen („p“) mit ihren Notenwerten in Sechzehnteln. Der Ton b4 in Takt 8 ist eine Halbe, an eine Achtel gebunden. Der allererste Ton (g5, Achtel) schließt im Klavierauszug den Lauf davor ab."
+ },
+ "unsicher": [
+  {
+   "von": 5,
+   "bis": 7,
+   "stimmen": [
+    "Harfe"
+   ],
+   "grund": "Mittelstimmen der Akkorde über dem Bass d–cis–c–h–ais (KA 41–43) im Scan nicht sicher lesbar; Melodie und Bass sicher"
+  },
+  {
+   "von": 13,
+   "bis": 15,
+   "stimmen": [
+    "Harfe"
+   ],
+   "grund": "wie T 5–7 (KA 57–59)"
+  },
+  {
+   "von": 23,
+   "bis": 23,
+   "stimmen": [
+    "Harfe"
+   ],
+   "grund": "Akkord auf der Drei (KA 123) als G-Dur gelesen, nicht sicher"
+  },
+  {
+   "von": 29,
+   "bis": 29,
+   "stimmen": [
+    "Harfe",
+    "Flöte"
+   ],
+   "grund": "KA 129: Akkord (C mit Sexte) und Ende der Flötenfigur vereinfacht"
+  },
+  {
+   "von": 39,
+   "bis": 39,
+   "stimmen": [
+    "Harfe"
+   ],
+   "grund": "wie T 23 (KA 139)"
+  },
+  {
+   "von": 45,
+   "bis": 45,
+   "stimmen": [
+    "Harfe"
+   ],
+   "grund": "wie T 29 (KA 145)"
+  },
+  {
+   "von": 33,
+   "bis": 48,
+   "stimmen": [
+    "Harfe",
+    "Flöte"
+   ],
+   "grund": "eigene Begleitung: Achtelmuster nach dem Vorbild der rechten Hand, Flöte verdoppelt die Chorstimme (nicht im Klavierauszug)"
+  }
+ ],
+ "auffuehrung": {
+  "seed": 1892,
+  "pegel": {
+   "Flöte": 0.0,
+   "Stimme": 3.0,
+   "Harfe": -5.0,
+   "Celli pizz": -9.0
+  },
+  "hall": {
+   "rt60": 2.1,
+   "trocken": 0.84,
+   "nass": 0.42
+  }
+ },
+ "stimmen": [
+  {
+   "id": "Flöte",
+   "instrument": "Flöten",
+   "rolle": "melodie",
+   "ereignisse": [
+    {
+     "takt": 1,
+     "beginn": 0,
+     "laenge": 0.5,
+     "midi": 79,
+     "dynamik": 50
+    },
+    {
+     "takt": 1,
+     "beginn": 0.5,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 1,
+     "beginn": 0.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 1,
+     "beginn": 1.0,
+     "laenge": 0.5,
+     "midi": 79,
+     "dynamik": 50
+    },
+    {
+     "takt": 1,
+     "beginn": 2.5,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 1,
+     "beginn": 2.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 2,
+     "beginn": 3.0,
+     "laenge": 0.5,
+     "midi": 78,
+     "dynamik": 50
+    },
+    {
+     "takt": 2,
+     "beginn": 4.5,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 2,
+     "beginn": 4.75,
+     "laenge": 0.25,
+     "midi": 72,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 2,
+     "beginn": 5.0,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 6.5,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 3,
+     "beginn": 6.75,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 3,
+     "beginn": 7.0,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 50
+    },
+    {
+     "takt": 3,
+     "beginn": 8.5,
+     "laenge": 0.25,
+     "midi": 72,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 3,
+     "beginn": 8.75,
+     "laenge": 0.25,
+     "midi": 70,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 4,
+     "beginn": 9.0,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 50
+    },
+    {
+     "takt": 4,
+     "beginn": 10.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 4,
+     "beginn": 10.75,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 4,
+     "beginn": 11.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 12.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 5,
+     "beginn": 12.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 5,
+     "beginn": 13.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50
+    },
+    {
+     "takt": 5,
+     "beginn": 14.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 5,
+     "beginn": 14.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 6,
+     "beginn": 15.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50
+    },
+    {
+     "takt": 6,
+     "beginn": 16.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 6,
+     "beginn": 16.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 6,
+     "beginn": 17.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 18.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 7,
+     "beginn": 18.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 7,
+     "beginn": 19.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50
+    },
+    {
+     "takt": 7,
+     "beginn": 20.5,
+     "laenge": 0.25,
+     "midi": 67,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 7,
+     "beginn": 20.75,
+     "laenge": 0.25,
+     "midi": 64,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 8,
+     "beginn": 21.0,
+     "laenge": 2.5,
+     "midi": 71,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 24,
+     "laenge": 0.5,
+     "midi": 91,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 24.5,
+     "laenge": 0.25,
+     "midi": 91,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 9,
+     "beginn": 24.75,
+     "laenge": 0.25,
+     "midi": 88,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 9,
+     "beginn": 25.0,
+     "laenge": 0.5,
+     "midi": 91,
+     "dynamik": 50
+    },
+    {
+     "takt": 9,
+     "beginn": 26.5,
+     "laenge": 0.25,
+     "midi": 90,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 9,
+     "beginn": 26.75,
+     "laenge": 0.25,
+     "midi": 85,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 10,
+     "beginn": 27.0,
+     "laenge": 0.5,
+     "midi": 90,
+     "dynamik": 50
+    },
+    {
+     "takt": 10,
+     "beginn": 28.5,
+     "laenge": 0.25,
+     "midi": 88,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 10,
+     "beginn": 28.75,
+     "laenge": 0.25,
+     "midi": 84,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 10,
+     "beginn": 29.0,
+     "laenge": 0.5,
+     "midi": 88,
+     "dynamik": 50
+    },
+    {
+     "takt": 11,
+     "beginn": 30.5,
+     "laenge": 0.25,
+     "midi": 88,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 11,
+     "beginn": 30.75,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 11,
+     "beginn": 31.0,
+     "laenge": 0.5,
+     "midi": 88,
+     "dynamik": 50
+    },
+    {
+     "takt": 11,
+     "beginn": 32.5,
+     "laenge": 0.25,
+     "midi": 84,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 11,
+     "beginn": 32.75,
+     "laenge": 0.25,
+     "midi": 82,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 12,
+     "beginn": 33.0,
+     "laenge": 0.5,
+     "midi": 84,
+     "dynamik": 50
+    },
+    {
+     "takt": 12,
+     "beginn": 34.5,
+     "laenge": 0.25,
+     "midi": 83,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 12,
+     "beginn": 34.75,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 12,
+     "beginn": 35.0,
+     "laenge": 0.5,
+     "midi": 83,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 36.5,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 13,
+     "beginn": 36.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 13,
+     "beginn": 37.0,
+     "laenge": 0.5,
+     "midi": 79,
+     "dynamik": 50
+    },
+    {
+     "takt": 13,
+     "beginn": 38.5,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 13,
+     "beginn": 38.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 14,
+     "beginn": 39.0,
+     "laenge": 0.5,
+     "midi": 79,
+     "dynamik": 50
+    },
+    {
+     "takt": 14,
+     "beginn": 40.5,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 14,
+     "beginn": 40.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 14,
+     "beginn": 41.0,
+     "laenge": 0.5,
+     "midi": 79,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 42.5,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 15,
+     "beginn": 42.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 15,
+     "beginn": 43.0,
+     "laenge": 0.5,
+     "midi": 79,
+     "dynamik": 50
+    },
+    {
+     "takt": 15,
+     "beginn": 44.5,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 15,
+     "beginn": 44.75,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 16,
+     "beginn": 45.0,
+     "laenge": 2.5,
+     "midi": 83,
+     "dynamik": 50
+    },
+    {
+     "takt": 17,
+     "beginn": 49.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 17,
+     "beginn": 49.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 17,
+     "beginn": 49.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 17,
+     "beginn": 49.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 17,
+     "beginn": 50,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 18,
+     "beginn": 52.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 18,
+     "beginn": 52.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 18,
+     "beginn": 52.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 18,
+     "beginn": 52.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 18,
+     "beginn": 53,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 19,
+     "beginn": 55.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 19,
+     "beginn": 55.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 19,
+     "beginn": 55.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 19,
+     "beginn": 55.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 19,
+     "beginn": 56,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 20,
+     "beginn": 58.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 20,
+     "beginn": 58.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 20,
+     "beginn": 58.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 20,
+     "beginn": 58.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 20,
+     "beginn": 59,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 21,
+     "beginn": 61.0,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 21,
+     "beginn": 61.25,
+     "laenge": 0.25,
+     "midi": 80,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 21,
+     "beginn": 61.5,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 21,
+     "beginn": 61.75,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 21,
+     "beginn": 62,
+     "laenge": 0.5,
+     "midi": 79,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 22,
+     "beginn": 64.0,
+     "laenge": 0.25,
+     "midi": 81,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 22,
+     "beginn": 64.25,
+     "laenge": 0.25,
+     "midi": 80,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 22,
+     "beginn": 64.5,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 22,
+     "beginn": 64.75,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 22,
+     "beginn": 65,
+     "laenge": 0.5,
+     "midi": 79,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 23,
+     "beginn": 67.0,
+     "laenge": 0.25,
+     "midi": 79,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 23,
+     "beginn": 67.25,
+     "laenge": 0.25,
+     "midi": 78,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 23,
+     "beginn": 67.5,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 23,
+     "beginn": 67.75,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 23,
+     "beginn": 68,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 24,
+     "beginn": 70.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 24,
+     "beginn": 70.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 24,
+     "beginn": 70.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 24,
+     "beginn": 70.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 24,
+     "beginn": 71,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 25,
+     "beginn": 73.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 25,
+     "beginn": 73.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 25,
+     "beginn": 73.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 25,
+     "beginn": 73.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 25,
+     "beginn": 74,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 26,
+     "beginn": 76.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 26,
+     "beginn": 76.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 26,
+     "beginn": 76.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 26,
+     "beginn": 76.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 26,
+     "beginn": 77,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 27,
+     "beginn": 79.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 27,
+     "beginn": 79.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 27,
+     "beginn": 79.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 27,
+     "beginn": 79.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 27,
+     "beginn": 80,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 28,
+     "beginn": 82.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 28,
+     "beginn": 82.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 28,
+     "beginn": 82.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 28,
+     "beginn": 82.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 28,
+     "beginn": 83,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 29,
+     "beginn": 85.0,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 29,
+     "beginn": 85.25,
+     "laenge": 0.25,
+     "midi": 72,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 29,
+     "beginn": 85.5,
+     "laenge": 0.25,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 29,
+     "beginn": 85.75,
+     "laenge": 0.25,
+     "midi": 69,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 29,
+     "beginn": 86,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 30,
+     "beginn": 88.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 30,
+     "beginn": 88.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 30,
+     "beginn": 88.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 30,
+     "beginn": 88.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 30,
+     "beginn": 89,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 31,
+     "beginn": 91.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 31,
+     "beginn": 91.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 31,
+     "beginn": 91.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 31,
+     "beginn": 91.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 31,
+     "beginn": 92,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 32,
+     "beginn": 94.0,
+     "laenge": 0.25,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 32,
+     "beginn": 94.25,
+     "laenge": 0.25,
+     "midi": 75,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 32,
+     "beginn": 94.5,
+     "laenge": 0.25,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 32,
+     "beginn": 94.75,
+     "laenge": 0.25,
+     "midi": 73,
+     "dynamik": 50,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 32,
+     "beginn": 95,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 50,
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 33,
+     "beginn": 96.0,
+     "laenge": 3,
+     "midi": 83,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 34,
+     "beginn": 99.0,
+     "laenge": 3,
+     "midi": 81,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 35,
+     "beginn": 102.0,
+     "laenge": 2,
+     "midi": 79,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 35,
+     "beginn": 104.0,
+     "laenge": 1,
+     "midi": 81,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 36,
+     "beginn": 105.0,
+     "laenge": 2.5,
+     "midi": 83,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 37,
+     "beginn": 108.0,
+     "laenge": 3,
+     "midi": 86,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 38,
+     "beginn": 111.0,
+     "laenge": 3,
+     "midi": 88,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 39,
+     "beginn": 114.0,
+     "laenge": 2,
+     "midi": 84,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 39,
+     "beginn": 116.0,
+     "laenge": 1,
+     "midi": 83,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 40,
+     "beginn": 117.0,
+     "laenge": 2.5,
+     "midi": 81,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 41,
+     "beginn": 120.0,
+     "laenge": 3,
+     "midi": 83,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 42,
+     "beginn": 123.0,
+     "laenge": 3,
+     "midi": 81,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 43,
+     "beginn": 126.0,
+     "laenge": 2,
+     "midi": 79,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 43,
+     "beginn": 128.0,
+     "laenge": 1,
+     "midi": 81,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 44,
+     "beginn": 129.0,
+     "laenge": 1.5,
+     "midi": 83,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 44,
+     "beginn": 131.0,
+     "laenge": 1,
+     "midi": 86,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 45,
+     "beginn": 132.0,
+     "laenge": 1,
+     "midi": 88,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 45,
+     "beginn": 133.0,
+     "laenge": 1,
+     "midi": 86,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 45,
+     "beginn": 134.0,
+     "laenge": 1,
+     "midi": 84,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 46,
+     "beginn": 135.0,
+     "laenge": 3,
+     "midi": 83,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 47,
+     "beginn": 138.0,
+     "laenge": 3,
+     "midi": 81,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    },
+    {
+     "takt": 48,
+     "beginn": 141.0,
+     "laenge": 3.0,
+     "midi": 83,
+     "dynamik": 38,
+     "art": "leg",
+     "rolle": "gegenstimme"
+    }
+   ]
+  },
+  {
+   "id": "Stimme",
+   "instrument": "Stimme",
+   "rolle": "melodie",
+   "ereignisse": [
+    {
+     "takt": 17,
+     "beginn": 48.0,
+     "laenge": 3,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 18,
+     "beginn": 51.0,
+     "laenge": 3,
+     "midi": 69,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 19,
+     "beginn": 54.0,
+     "laenge": 2,
+     "midi": 67,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 19,
+     "beginn": 56.0,
+     "laenge": 1,
+     "midi": 69,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 20,
+     "beginn": 57.0,
+     "laenge": 2.5,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 21,
+     "beginn": 60.0,
+     "laenge": 3,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 22,
+     "beginn": 63.0,
+     "laenge": 3,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 23,
+     "beginn": 66.0,
+     "laenge": 2,
+     "midi": 72,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 23,
+     "beginn": 68.0,
+     "laenge": 1,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 24,
+     "beginn": 69.0,
+     "laenge": 2.5,
+     "midi": 69,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 25,
+     "beginn": 72.0,
+     "laenge": 3,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 26,
+     "beginn": 75.0,
+     "laenge": 3,
+     "midi": 69,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 27,
+     "beginn": 78.0,
+     "laenge": 2,
+     "midi": 67,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 27,
+     "beginn": 80.0,
+     "laenge": 1,
+     "midi": 69,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 28,
+     "beginn": 81.0,
+     "laenge": 1.5,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 28,
+     "beginn": 83.0,
+     "laenge": 1,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 29,
+     "beginn": 84.0,
+     "laenge": 1,
+     "midi": 76,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 29,
+     "beginn": 85.0,
+     "laenge": 1,
+     "midi": 74,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 29,
+     "beginn": 86.0,
+     "laenge": 1,
+     "midi": 72,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 30,
+     "beginn": 87.0,
+     "laenge": 3,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 31,
+     "beginn": 90.0,
+     "laenge": 3,
+     "midi": 69,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 32,
+     "beginn": 93.0,
+     "laenge": 2.5,
+     "midi": 71,
+     "dynamik": 50,
+     "art": "leg"
+    },
+    {
+     "takt": 33,
+     "beginn": 96.0,
+     "laenge": 3,
+     "midi": 71,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 34,
+     "beginn": 99.0,
+     "laenge": 3,
+     "midi": 69,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 35,
+     "beginn": 102.0,
+     "laenge": 2,
+     "midi": 67,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 35,
+     "beginn": 104.0,
+     "laenge": 1,
+     "midi": 69,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 36,
+     "beginn": 105.0,
+     "laenge": 2.5,
+     "midi": 71,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 37,
+     "beginn": 108.0,
+     "laenge": 3,
+     "midi": 74,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 38,
+     "beginn": 111.0,
+     "laenge": 3,
+     "midi": 76,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 39,
+     "beginn": 114.0,
+     "laenge": 2,
+     "midi": 72,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 39,
+     "beginn": 116.0,
+     "laenge": 1,
+     "midi": 71,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 40,
+     "beginn": 117.0,
+     "laenge": 2.5,
+     "midi": 69,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 41,
+     "beginn": 120.0,
+     "laenge": 3,
+     "midi": 71,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 42,
+     "beginn": 123.0,
+     "laenge": 3,
+     "midi": 69,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 43,
+     "beginn": 126.0,
+     "laenge": 2,
+     "midi": 67,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 43,
+     "beginn": 128.0,
+     "laenge": 1,
+     "midi": 69,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 44,
+     "beginn": 129.0,
+     "laenge": 1.5,
+     "midi": 71,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 44,
+     "beginn": 131.0,
+     "laenge": 1,
+     "midi": 74,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 45,
+     "beginn": 132.0,
+     "laenge": 1,
+     "midi": 76,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 45,
+     "beginn": 133.0,
+     "laenge": 1,
+     "midi": 74,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 45,
+     "beginn": 134.0,
+     "laenge": 1,
+     "midi": 72,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 46,
+     "beginn": 135.0,
+     "laenge": 3,
+     "midi": 71,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 47,
+     "beginn": 138.0,
+     "laenge": 3,
+     "midi": 69,
+     "dynamik": 62,
+     "art": "leg"
+    },
+    {
+     "takt": 48,
+     "beginn": 141.0,
+     "laenge": 3.0,
+     "midi": 71,
+     "dynamik": 62,
+     "art": "leg"
+    }
+   ]
+  },
+  {
+   "id": "Harfe",
+   "instrument": "Harfe",
+   "rolle": "begleitung",
+   "ereignisse": [
+    {
+     "takt": 1,
+     "beginn": 0,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 1,
+     "beginn": 0,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 1,
+     "beginn": 0,
+     "laenge": 1.0,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 1,
+     "beginn": 2,
+     "laenge": 1.0,
+     "midi": 58,
+     "dynamik": 38
+    },
+    {
+     "takt": 1,
+     "beginn": 2,
+     "laenge": 1.0,
+     "midi": 61,
+     "dynamik": 38
+    },
+    {
+     "takt": 1,
+     "beginn": 2,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 1,
+     "beginn": 2,
+     "laenge": 1.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 2,
+     "beginn": 4,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 2,
+     "beginn": 4,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 2,
+     "beginn": 4,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 3,
+     "beginn": 6,
+     "laenge": 1.0,
+     "midi": 56,
+     "dynamik": 38
+    },
+    {
+     "takt": 3,
+     "beginn": 6,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 3,
+     "beginn": 6,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 3,
+     "beginn": 8,
+     "laenge": 1.0,
+     "midi": 54,
+     "dynamik": 38
+    },
+    {
+     "takt": 3,
+     "beginn": 8,
+     "laenge": 1.0,
+     "midi": 58,
+     "dynamik": 38
+    },
+    {
+     "takt": 3,
+     "beginn": 8,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 3,
+     "beginn": 8,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 4,
+     "beginn": 10,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 4,
+     "beginn": 10,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 4,
+     "beginn": 10,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 12,
+     "laenge": 1.0,
+     "midi": 50,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 12,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 12,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 12,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 14,
+     "laenge": 1.0,
+     "midi": 49,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 14,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 14,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 14,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 6,
+     "beginn": 16,
+     "laenge": 1.0,
+     "midi": 48,
+     "dynamik": 38
+    },
+    {
+     "takt": 6,
+     "beginn": 16,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 6,
+     "beginn": 16,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 6,
+     "beginn": 16,
+     "laenge": 1.0,
+     "midi": 58,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 18,
+     "laenge": 1.0,
+     "midi": 47,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 18,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 18,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 18,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 20,
+     "laenge": 1.0,
+     "midi": 46,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 20,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 20,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 20,
+     "laenge": 1.0,
+     "midi": 61,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 21,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 21,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 22.0,
+     "laenge": 0.33333,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 22.33333,
+     "laenge": 0.33333,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 22.66667,
+     "laenge": 0.33333,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 23.0,
+     "laenge": 0.33333,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 23.33333,
+     "laenge": 0.33333,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 23.66667,
+     "laenge": 0.33333,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 24,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 24,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 24,
+     "laenge": 1.0,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 26,
+     "laenge": 1.0,
+     "midi": 58,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 26,
+     "laenge": 1.0,
+     "midi": 61,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 26,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 26,
+     "laenge": 1.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 10,
+     "beginn": 28,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 10,
+     "beginn": 28,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 10,
+     "beginn": 28,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 11,
+     "beginn": 30,
+     "laenge": 1.0,
+     "midi": 56,
+     "dynamik": 38
+    },
+    {
+     "takt": 11,
+     "beginn": 30,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 11,
+     "beginn": 30,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 11,
+     "beginn": 32,
+     "laenge": 1.0,
+     "midi": 54,
+     "dynamik": 38
+    },
+    {
+     "takt": 11,
+     "beginn": 32,
+     "laenge": 1.0,
+     "midi": 58,
+     "dynamik": 38
+    },
+    {
+     "takt": 11,
+     "beginn": 32,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 11,
+     "beginn": 32,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 12,
+     "beginn": 34,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 12,
+     "beginn": 34,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 12,
+     "beginn": 34,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 36,
+     "laenge": 1.0,
+     "midi": 50,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 36,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 36,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 36,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 38,
+     "laenge": 1.0,
+     "midi": 49,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 38,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 38,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 38,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 14,
+     "beginn": 40,
+     "laenge": 1.0,
+     "midi": 48,
+     "dynamik": 38
+    },
+    {
+     "takt": 14,
+     "beginn": 40,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 14,
+     "beginn": 40,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 14,
+     "beginn": 40,
+     "laenge": 1.0,
+     "midi": 58,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 42,
+     "laenge": 1.0,
+     "midi": 47,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 42,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 42,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 42,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 44,
+     "laenge": 1.0,
+     "midi": 46,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 44,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 44,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 44,
+     "laenge": 1.0,
+     "midi": 61,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 45,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 45,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 46.0,
+     "laenge": 0.33333,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 46.33333,
+     "laenge": 0.33333,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 46.66667,
+     "laenge": 0.33333,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 47.0,
+     "laenge": 0.33333,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 47.33333,
+     "laenge": 0.33333,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 47.66667,
+     "laenge": 0.33333,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 17,
+     "beginn": 48,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 17,
+     "beginn": 48,
+     "laenge": 2.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 17,
+     "beginn": 48,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 17,
+     "beginn": 50,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 17,
+     "beginn": 50,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 17,
+     "beginn": 50,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 51,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 51,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 51,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 51,
+     "laenge": 2.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 53,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 53,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 53,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 53,
+     "laenge": 1.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 54,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 54,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 54,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 54,
+     "laenge": 2.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 56,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 56,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 56,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 56,
+     "laenge": 1.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 20,
+     "beginn": 57,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 20,
+     "beginn": 57,
+     "laenge": 2.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 20,
+     "beginn": 57,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 20,
+     "beginn": 59,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 20,
+     "beginn": 59,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 20,
+     "beginn": 59,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 21,
+     "beginn": 60,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 21,
+     "beginn": 60,
+     "laenge": 2.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 21,
+     "beginn": 60,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 21,
+     "beginn": 62,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 21,
+     "beginn": 62,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 21,
+     "beginn": 62,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 63,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 63,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 63,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 63,
+     "laenge": 2.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 65,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 65,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 65,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 65,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 23,
+     "beginn": 66,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 23,
+     "beginn": 66,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 23,
+     "beginn": 66,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 23,
+     "beginn": 66,
+     "laenge": 2.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 23,
+     "beginn": 68,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 23,
+     "beginn": 68,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 23,
+     "beginn": 68,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 69,
+     "laenge": 2.0,
+     "midi": 54,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 69,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 69,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 69,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 71,
+     "laenge": 1.0,
+     "midi": 54,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 71,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 71,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 71,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 25,
+     "beginn": 72,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 25,
+     "beginn": 72,
+     "laenge": 2.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 25,
+     "beginn": 72,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 25,
+     "beginn": 74,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 25,
+     "beginn": 74,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 25,
+     "beginn": 74,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 75,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 75,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 75,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 75,
+     "laenge": 2.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 77,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 77,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 77,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 77,
+     "laenge": 1.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 78,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 78,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 78,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 78,
+     "laenge": 2.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 80,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 80,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 80,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 80,
+     "laenge": 1.0,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 28,
+     "beginn": 81,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 28,
+     "beginn": 81,
+     "laenge": 2.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 28,
+     "beginn": 81,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 28,
+     "beginn": 83,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 28,
+     "beginn": 83,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 28,
+     "beginn": 83,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 84,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 84,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 84,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 84,
+     "laenge": 2.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 86,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 86,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 86,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 86,
+     "laenge": 1.0,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 30,
+     "beginn": 87,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 30,
+     "beginn": 87,
+     "laenge": 2.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 30,
+     "beginn": 87,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 30,
+     "beginn": 89,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 30,
+     "beginn": 89,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 30,
+     "beginn": 89,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 90,
+     "laenge": 2.0,
+     "midi": 54,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 90,
+     "laenge": 2.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 90,
+     "laenge": 2.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 90,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 92,
+     "laenge": 1.0,
+     "midi": 54,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 92,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 92,
+     "laenge": 1.0,
+     "midi": 60,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 92,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 32,
+     "beginn": 93,
+     "laenge": 2.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 32,
+     "beginn": 93,
+     "laenge": 2.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 32,
+     "beginn": 93,
+     "laenge": 2.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 32,
+     "beginn": 95,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 32,
+     "beginn": 95,
+     "laenge": 1.0,
+     "midi": 59,
+     "dynamik": 38
+    },
+    {
+     "takt": 32,
+     "beginn": 95,
+     "laenge": 1.0,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 96,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 96.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 96.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 97.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 97.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 97.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 98.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 98.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 98.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 99,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 99.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 99.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 100.0,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 100.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 100.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 101.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 101.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 101.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 102,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 102.5,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 102.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 103.0,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 103.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 103.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 104.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 104.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 104.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 105,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 105.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 105.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 106.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 106.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 106.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 107.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 107.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 107.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 108,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 108.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 108.5,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 109.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 109.0,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 109.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 110.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 110.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 110.5,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 111,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 111.5,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 111.5,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 112.0,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 112.0,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 112.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 113.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 113.5,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 113.5,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 114,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 114.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 114.5,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 115.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 115.0,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 115.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 116.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 116.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 116.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 117,
+     "laenge": 1.0,
+     "midi": 54,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 117.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 117.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 118.0,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 118.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 118.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 119.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 119.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 119.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 120,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 120.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 120.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 121.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 121.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 121.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 122.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 122.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 122.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 123,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 123.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 123.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 124.0,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 124.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 124.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 125.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 125.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 125.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 126,
+     "laenge": 1.0,
+     "midi": 57,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 126.5,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 126.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 127.0,
+     "laenge": 0.5,
+     "midi": 64,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 127.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 127.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 128.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 128.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 128.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 129,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 129.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 129.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 130.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 130.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 130.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 131.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 131.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 131.5,
+     "laenge": 0.5,
+     "midi": 74,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 132,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 132.5,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 132.5,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 133.0,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 133.0,
+     "laenge": 0.5,
+     "midi": 76,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 133.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 134.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 134.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 134.5,
+     "laenge": 0.5,
+     "midi": 72,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 135,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 135.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 135.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 136.0,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 136.0,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 136.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 137.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 137.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 137.5,
+     "laenge": 0.5,
+     "midi": 71,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 138,
+     "laenge": 1.0,
+     "midi": 54,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 138.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 138.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 139.0,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 139.0,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 139.5,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 140.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 140.5,
+     "laenge": 0.5,
+     "midi": 66,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 140.5,
+     "laenge": 0.5,
+     "midi": 69,
+     "dynamik": 38
+    },
+    {
+     "takt": 48,
+     "beginn": 141.0,
+     "laenge": 0.5,
+     "midi": 43,
+     "dynamik": 50
+    },
+    {
+     "takt": 48,
+     "beginn": 141,
+     "laenge": 1.0,
+     "midi": 55,
+     "dynamik": 38
+    },
+    {
+     "takt": 48,
+     "beginn": 141.5,
+     "laenge": 0.5,
+     "midi": 50,
+     "dynamik": 50
+    },
+    {
+     "takt": 48,
+     "beginn": 142.0,
+     "laenge": 0.5,
+     "midi": 55,
+     "dynamik": 50
+    },
+    {
+     "takt": 48,
+     "beginn": 142.5,
+     "laenge": 0.5,
+     "midi": 59,
+     "dynamik": 50
+    },
+    {
+     "takt": 48,
+     "beginn": 143.0,
+     "laenge": 0.5,
+     "midi": 62,
+     "dynamik": 50
+    },
+    {
+     "takt": 48,
+     "beginn": 143.5,
+     "laenge": 0.5,
+     "midi": 67,
+     "dynamik": 50
+    }
+   ]
+  },
+  {
+   "id": "Celli pizz",
+   "instrument": "Celli pizz",
+   "rolle": "bass",
+   "ereignisse": [
+    {
+     "takt": 1,
+     "beginn": 1,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 2,
+     "beginn": 3,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 2,
+     "beginn": 5,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 3,
+     "beginn": 7,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 4,
+     "beginn": 9,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 4,
+     "beginn": 11,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 5,
+     "beginn": 13,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 6,
+     "beginn": 15,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 6,
+     "beginn": 17,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 7,
+     "beginn": 19,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 8,
+     "beginn": 21,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 9,
+     "beginn": 25,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 10,
+     "beginn": 27,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 10,
+     "beginn": 29,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 11,
+     "beginn": 31,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 12,
+     "beginn": 33,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 12,
+     "beginn": 35,
+     "laenge": 1.0,
+     "midi": 52,
+     "dynamik": 38
+    },
+    {
+     "takt": 13,
+     "beginn": 37,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 14,
+     "beginn": 39,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 14,
+     "beginn": 41,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 15,
+     "beginn": 43,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 16,
+     "beginn": 45,
+     "laenge": 1.0,
+     "midi": 40,
+     "dynamik": 38
+    },
+    {
+     "takt": 17,
+     "beginn": 49,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 18,
+     "beginn": 52,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 19,
+     "beginn": 55,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 20,
+     "beginn": 58,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 21,
+     "beginn": 61,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 22,
+     "beginn": 64,
+     "laenge": 1.0,
+     "midi": 48,
+     "dynamik": 38
+    },
+    {
+     "takt": 23,
+     "beginn": 67,
+     "laenge": 1.0,
+     "midi": 48,
+     "dynamik": 38
+    },
+    {
+     "takt": 24,
+     "beginn": 70,
+     "laenge": 1.0,
+     "midi": 50,
+     "dynamik": 38
+    },
+    {
+     "takt": 25,
+     "beginn": 73,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 26,
+     "beginn": 76,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 27,
+     "beginn": 79,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 28,
+     "beginn": 82,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 29,
+     "beginn": 85,
+     "laenge": 1.0,
+     "midi": 48,
+     "dynamik": 38
+    },
+    {
+     "takt": 30,
+     "beginn": 88,
+     "laenge": 1.0,
+     "midi": 50,
+     "dynamik": 38
+    },
+    {
+     "takt": 31,
+     "beginn": 91,
+     "laenge": 1.0,
+     "midi": 50,
+     "dynamik": 38
+    },
+    {
+     "takt": 32,
+     "beginn": 94,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 33,
+     "beginn": 97,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 34,
+     "beginn": 100,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 35,
+     "beginn": 103,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 36,
+     "beginn": 106,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 37,
+     "beginn": 109,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 38,
+     "beginn": 112,
+     "laenge": 1.0,
+     "midi": 48,
+     "dynamik": 38
+    },
+    {
+     "takt": 39,
+     "beginn": 115,
+     "laenge": 1.0,
+     "midi": 48,
+     "dynamik": 38
+    },
+    {
+     "takt": 40,
+     "beginn": 118,
+     "laenge": 1.0,
+     "midi": 50,
+     "dynamik": 38
+    },
+    {
+     "takt": 41,
+     "beginn": 121,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 42,
+     "beginn": 124,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 43,
+     "beginn": 127,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 44,
+     "beginn": 130,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    },
+    {
+     "takt": 45,
+     "beginn": 133,
+     "laenge": 1.0,
+     "midi": 48,
+     "dynamik": 38
+    },
+    {
+     "takt": 46,
+     "beginn": 136,
+     "laenge": 1.0,
+     "midi": 50,
+     "dynamik": 38
+    },
+    {
+     "takt": 47,
+     "beginn": 139,
+     "laenge": 1.0,
+     "midi": 50,
+     "dynamik": 38
+    },
+    {
+     "takt": 48,
+     "beginn": 142,
+     "laenge": 1.0,
+     "midi": 43,
+     "dynamik": 38
+    }
+   ]
+  }
+ ]
+}

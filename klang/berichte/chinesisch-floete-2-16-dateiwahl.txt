@@ -1,0 +1,7 @@
+Flöte 1            Grundton   69.01  Töne [70]  VSCO 2 CE: Woodwinds/Flute/susvib/LDFlute_susvib_A3_v1_1.wav
+Flöte 1            Grundton   72.03  Töne [74]  VSCO 2 CE: Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_2.wav
+Flöte 1            Grundton   75.98  Töne [76, 77]  VSCO 2 CE: Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_2.wav
+Flöte 1            Grundton   81.00  Töne [79, 81, 82]  VSCO 2 CE: Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav
+Flöte 1            Grundton   83.98  Töne [84]  VSCO 2 CE: Woodwinds/Flute/susvib/LDFlute_susvib_C5_v1_1.wav
+Flöte 1            Grundton   88.02  Töne [86, 87, 89]  VSCO 2 CE: Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_2.wav
+Flöte 1            Grundton   92.96  Töne [91, 93, 94]  VSCO 2 CE: Woodwinds/Flute/susvib/LDFlute_susvib_A5_v1_1.wav

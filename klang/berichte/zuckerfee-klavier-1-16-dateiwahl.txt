@@ -1,0 +1,18 @@
+Klavier links      Grundton   29.08  Töne [31]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_004.wav
+Klavier links      Grundton   32.97  Töne [33, 34]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_006.wav
+Klavier links      Grundton   36.91  Töne [35]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_008.wav
+Klavier links      Grundton   41.01  Töne [40]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn1_rr1_010.wav
+Klavier links      Grundton   41.03  Töne [40, 42]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_010.wav
+Klavier links      Grundton   48.98  Töne [47]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_014.wav
+Klavier links      Grundton   52.99  Töne [54]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn1_rr1_016.wav
+Klavier links      Grundton   53.01  Töne [55]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_016.wav
+Klavier links      Grundton   57.02  Töne [56, 57, 58, 59]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_018.wav
+Klavier links      Grundton   57.05  Töne [56, 57, 58, 59]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn1_rr1_018.wav
+Klavier links      Grundton   61.01  Töne [60, 61, 63]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn1_rr1_020.wav
+Klavier links      Grundton   61.02  Töne [60, 61, 62, 63]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_020.wav
+Klavier links      Grundton   65.02  Töne [64, 65, 66, 67]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn1_rr1_022.wav
+Klavier links      Grundton   65.02  Töne [64, 66, 67]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_022.wav
+Klavier rechts     Grundton   65.02  Töne [64, 66, 67]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_022.wav
+Klavier rechts     Grundton   69.01  Töne [71]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_024.wav
+Klavier rechts     Grundton   73.04  Töne [72, 73, 74, 75]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_026.wav
+Klavier rechts     Grundton   77.05  Töne [76, 78, 79]  DS Orchestra Complete: 04 Keys/Resources/Piano Samples/Player_dyn2_rr1_028.wav

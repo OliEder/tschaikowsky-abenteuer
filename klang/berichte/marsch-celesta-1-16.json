@@ -1,0 +1,150 @@
+{
+ "datei": "marsch/marsch-celesta-1-16.mp3",
+ "stueck": "marsch",
+ "profil": "celesta",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 31.94,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -18.5,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.018,
+  "erster_ton_s": 0.018,
+  "stille_hinten_s": 0.919,
+  "klicks": {
+   "kandidaten": 9,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 31.94,
+  "spitze_dbfs": -5.45,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.018,
+  "erster_ton_s": 0.018,
+  "stille_hinten_s": 0.91,
+  "klicks": {
+   "kandidaten": 8,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [
+  [
+   8,
+   8,
+   "Flöten",
+   "Vorschläge der Flöten (A–H–C–Cis) als 64tel unmittelbar vor dem Schlag gesetzt; genaue Dauer im Notenbild nicht angegeben"
+  ],
+  [
+   16,
+   16,
+   "Flöten",
+   "wie Takt 8 (Fis–G–A–B)"
+  ]
+ ],
+ "katalog": {
+  "katalog": [
+   "d5",
+   "d5",
+   "e5",
+   "e5",
+   "f#5",
+   "d5",
+   "e5"
+  ],
+  "erwartet_midi": [
+   74,
+   74,
+   76,
+   76,
+   78,
+   74,
+   76
+  ],
+  "fassung_midi": [
+   74,
+   74,
+   76,
+   76,
+   78,
+   74,
+   76
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "balance_melodie_db": 6.7,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 44,
+   "richtig": 44,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 11,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 36,
+   "richtig": 36,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen": {
+   "gemessen": 30,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 9,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 2,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "ausserhalb_tonumfang": [],
+ "instrumente": [
+  "Celesta",
+  "Celesta tief"
+ ],
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.018,
+  "erster_ton_s_mp3": 0.018,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.889,
+  "minimum": 0.644,
+  "takte_ohne_verschiebung": 15,
+  "takte": 16,
+  "abweichend": [
+   [
+    8,
+    0.644,
+    2
+   ]
+  ]
+ }
+}

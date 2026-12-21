@@ -1,0 +1,6 @@
+Klarinette 1       Grundton   61.98  Töne [62, 63]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav
+Klarinette 1       Grundton   65.02  Töne [65, 67]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav
+Klarinette 1       Grundton   70.02  Töne [70]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v3_rr1_sum.wav
+Klarinette 1       Grundton   70.03  Töne [69, 70, 72]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v2_rr1_sum.wav
+Klarinette 1       Grundton   74.02  Töne [74, 75]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav
+Klarinette 1       Grundton   76.99  Töne [77]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav

@@ -1,0 +1,122 @@
+{
+ "c4-hard-PB.wav": {
+  "vorschau": "C2-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 9.07,
+  "laenge_vorschau_s": 9.07
+ },
+ "c6-hard-PB.wav": {
+  "vorschau": "C4-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 11.9,
+  "laenge_vorschau_s": 11.9
+ },
+ "c6-soft-PB.wav": {
+  "vorschau": "C4-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 8.9,
+  "laenge_vorschau_s": 8.9
+ },
+ "c7-hard-PB.wav": {
+  "vorschau": "C5-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 4.95,
+  "laenge_vorschau_s": 4.95
+ },
+ "c7-soft-PB.wav": {
+  "vorschau": "C5-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 4.92,
+  "laenge_vorschau_s": 4.92
+ },
+ "e4-hard-PB.wav": {
+  "vorschau": "E2-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 7.13,
+  "laenge_vorschau_s": 7.13
+ },
+ "e4-soft-PB.wav": {
+  "vorschau": "E2-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 3.47,
+  "laenge_vorschau_s": 3.47
+ },
+ "e5-hard-PB.wav": {
+  "vorschau": "E3-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 10.57,
+  "laenge_vorschau_s": 10.57
+ },
+ "e5-soft-PB.wav": {
+  "vorschau": "E3-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 9.31,
+  "laenge_vorschau_s": 9.31
+ },
+ "e6-hard-PB.wav": {
+  "vorschau": "E4-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 9.63,
+  "laenge_vorschau_s": 9.63
+ },
+ "e6-soft-PB.wav": {
+  "vorschau": "E4-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 6.24,
+  "laenge_vorschau_s": 6.24
+ },
+ "e7-hard-PB.wav": {
+  "vorschau": "E5-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 3.86,
+  "laenge_vorschau_s": 3.86
+ },
+ "e7-soft-PB.wav": {
+  "vorschau": "E5-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 3.83,
+  "laenge_vorschau_s": 3.83
+ },
+ "g4-hard-PB.wav": {
+  "vorschau": "G#2-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 8.44,
+  "laenge_vorschau_s": 8.44
+ },
+ "g4-soft-PB.wav": {
+  "vorschau": "G#2-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 4.09,
+  "laenge_vorschau_s": 4.09
+ },
+ "g5-hard-PB.wav": {
+  "vorschau": "G#3-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 15.36,
+  "laenge_vorschau_s": 15.36
+ },
+ "g5-soft-PB.wav": {
+  "vorschau": "G#3-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 11.0,
+  "laenge_vorschau_s": 11.0
+ },
+ "g6-soft-PB.wav": {
+  "vorschau": "G#4-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 4.56,
+  "laenge_vorschau_s": 4.56
+ },
+ "g7-hard-PB.wav": {
+  "vorschau": "G#5-hard",
+  "korrelation": 1.0,
+  "laenge_ds_s": 4.58,
+  "laenge_vorschau_s": 4.58
+ },
+ "g7-soft-PB.wav": {
+  "vorschau": "G#5-soft",
+  "korrelation": 1.0,
+  "laenge_ds_s": 4.95,
+  "laenge_vorschau_s": 4.95
+ }
+}

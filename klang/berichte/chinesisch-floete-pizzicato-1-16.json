@@ -1,0 +1,256 @@
+{
+ "datei": "chinesisch/chinesisch-floete-pizzicato-1-16.mp3",
+ "stueck": "chinesisch",
+ "profil": "floete-pizzicato",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 33.81,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -16.7,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.02,
+  "erster_ton_s": 0.021,
+  "stille_hinten_s": 0.853,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 33.81,
+  "spitze_dbfs": -6.26,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -3.2,
+  "stille_vorn_s": 0.02,
+  "erster_ton_s": 0.021,
+  "stille_hinten_s": 0.944,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "bb6",
+   "a6",
+   "g6",
+   "f6",
+   "g6",
+   "f6",
+   "bb4"
+  ],
+  "erwartet_midi": [
+   94,
+   93,
+   91,
+   89,
+   91,
+   89,
+   70
+  ],
+  "fassung_midi": [
+   94,
+   93,
+   91,
+   89,
+   91,
+   89,
+   70
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "tonhoehen": {
+  "Bratschen": {
+   "gemessen": 25,
+   "richtig": 25,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Celli": {
+   "gemessen": 25,
+   "richtig": 17,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 4,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     5,
+     53,
+     45.9,
+     ""
+    ],
+    [
+     6,
+     53,
+     46.0,
+     ""
+    ],
+    [
+     9,
+     53,
+     64.75,
+     "Oktave"
+    ],
+    [
+     10,
+     53,
+     41.8,
+     ""
+    ],
+    [
+     12,
+     53,
+     64.75,
+     "Oktave"
+    ],
+    [
+     13,
+     55,
+     43.1,
+     "Oktave"
+    ],
+    [
+     14,
+     53,
+     46.0,
+     ""
+    ],
+    [
+     16,
+     53,
+     64.75,
+     "Oktave"
+    ]
+   ]
+  },
+  "Fagott 1": {
+   "gemessen": 128,
+   "richtig": 128,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Fagott 2": {
+   "gemessen": 128,
+   "richtig": 32,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     1,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     1,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     1,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     1,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     1,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     1,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     1,
+     38,
+     48.1,
+     ""
+    ],
+    [
+     1,
+     38,
+     48.1,
+     ""
+    ]
+   ]
+  },
+  "Flöte 1": {
+   "gemessen": 30,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Kontrabässe": {
+   "gemessen": 32,
+   "richtig": 32,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen I": {
+   "gemessen": 25,
+   "richtig": 25,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen II": {
+   "gemessen": 25,
+   "richtig": 25,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.021,
+  "erster_ton_s_mp3": 0.021,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.881,
+  "minimum": 0.431,
+  "takte_ohne_verschiebung": 15,
+  "takte": 16,
+  "abweichend": [
+   [
+    1,
+    0.431,
+    -2
+   ]
+  ]
+ }
+}

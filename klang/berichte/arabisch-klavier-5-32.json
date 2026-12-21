@@ -1,0 +1,112 @@
+{
+ "datei": "arabisch/arabisch-klavier-5-32.mp3",
+ "stueck": "arabisch",
+ "profil": "klavier",
+ "takte": [
+  5,
+  32
+ ],
+ "wav": {
+  "dauer_s": 36.11,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -21.4,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.021,
+  "erster_ton_s": 0.021,
+  "stille_hinten_s": 0.606,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 36.11,
+  "spitze_dbfs": -5.45,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.021,
+  "erster_ton_s": 0.021,
+  "stille_hinten_s": 0.606,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": null,
+ "balance_melodie_db": 9.0,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 44,
+   "richtig": 44,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 40,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 12,
+   "richtig": 12,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen 1 Melodie": {
+   "gemessen": 34,
+   "richtig": 34,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 10,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 3,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 6.0,
+  "takt": 5,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.021,
+  "erster_ton_s_mp3": 0.021,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.879,
+  "minimum": 0.584,
+  "takte_ohne_verschiebung": 25,
+  "takte": 28,
+  "abweichend": [
+   [
+    16,
+    0.658,
+    -2
+   ],
+   [
+    21,
+    0.595,
+    -5
+   ],
+   [
+    32,
+    0.584,
+    -5
+   ]
+  ]
+ }
+}

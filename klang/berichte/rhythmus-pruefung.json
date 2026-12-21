@@ -1,0 +1,22 @@
+{
+ "marsch": {
+  "takt_gruppen": 95,
+  "sicher": 77,
+  "einsaetze_gleich": 69
+ },
+ "walzer": {
+  "takt_gruppen": 126,
+  "sicher": 118,
+  "einsaetze_gleich": 104
+ },
+ "zuckerfee": {
+  "takt_gruppen": 98,
+  "sicher": 97,
+  "einsaetze_gleich": 91
+ },
+ "arabisch": {
+  "takt_gruppen": 473,
+  "sicher": 462,
+  "einsaetze_gleich": 410
+ }
+}

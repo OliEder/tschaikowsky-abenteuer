@@ -1,0 +1,203 @@
+{
+ "datei": "marsch/marsch-summen-1-16.mp3",
+ "stueck": "marsch",
+ "profil": "summen",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 32.72,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -14.5,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.024,
+  "erster_ton_s": 0.026,
+  "stille_hinten_s": 0.735,
+  "klicks": {
+   "kandidaten": 1,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 32.72,
+  "spitze_dbfs": -7.75,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -4.7,
+  "stille_vorn_s": 0.025,
+  "erster_ton_s": 0.026,
+  "stille_hinten_s": 0.863,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [
+  [
+   8,
+   8,
+   "Flöten",
+   "Vorschläge der Flöten (A–H–C–Cis) als 64tel unmittelbar vor dem Schlag gesetzt; genaue Dauer im Notenbild nicht angegeben"
+  ],
+  [
+   16,
+   16,
+   "Flöten",
+   "wie Takt 8 (Fis–G–A–B)"
+  ]
+ ],
+ "katalog": {
+  "katalog": [
+   "d5",
+   "d5",
+   "e5",
+   "e5",
+   "f#5",
+   "d5",
+   "e5"
+  ],
+  "erwartet_midi": [
+   74,
+   74,
+   76,
+   76,
+   78,
+   74,
+   76
+  ],
+  "fassung_midi": [
+   74,
+   74,
+   76,
+   76,
+   78,
+   74,
+   76
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "tonhoehen": {
+  "Klarinette 1": {
+   "gemessen": 36,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     1,
+     74,
+     74.6,
+     ""
+    ],
+    [
+     3,
+     74,
+     74.6,
+     ""
+    ],
+    [
+     3,
+     76,
+     76.55,
+     ""
+    ],
+    [
+     9,
+     74,
+     74.55,
+     ""
+    ],
+    [
+     9,
+     74,
+     74.6,
+     ""
+    ],
+    [
+     11,
+     74,
+     74.55,
+     ""
+    ]
+   ]
+  },
+  "Violinen": {
+   "gemessen": 60,
+   "richtig": 53,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     5,
+     67,
+     67.75,
+     ""
+    ],
+    [
+     5,
+     62,
+     62.75,
+     ""
+    ],
+    [
+     15,
+     76,
+     76.6,
+     ""
+    ],
+    [
+     15,
+     74,
+     74.75,
+     ""
+    ],
+    [
+     15,
+     76,
+     76.6,
+     ""
+    ],
+    [
+     15,
+     78,
+     77.3,
+     ""
+    ],
+    [
+     16,
+     78,
+     77.4,
+     ""
+    ]
+   ]
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.026,
+  "erster_ton_s_mp3": 0.026,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.887,
+  "minimum": 0.62,
+  "takte_ohne_verschiebung": 15,
+  "takte": 16,
+  "abweichend": [
+   [
+    14,
+    0.62,
+    5
+   ]
+  ]
+ }
+}

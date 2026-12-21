@@ -1,0 +1,16 @@
+{
+ "id": "orchester",
+ "name": "Orchester",
+ "beschreibung": "Alle Stimmen mit den Instrumenten des Notentexts. Pegel: feste Pegel des Notentexts (auffuehrung.pegel) oder Rollenpegel mit automatischem Abgleich der Melodie auf etwa 9 dB über der Begleitung. Hall aus dem Notentext, sonst Konzertsaal.",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {"instrument": "original"},
+  "gegenstimme": {"instrument": "original"},
+  "begleitung": {"instrument": "original"},
+  "bass": {"instrument": "original"},
+  "schlag": {"instrument": "original"}
+ },
+ "hall_aus_notentext": true,
+ "hall": {"rt60": 1.8, "trocken": 0.86, "nass": 0.38},
+ "balance_db": 9.0
+}

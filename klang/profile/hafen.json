@@ -1,0 +1,44 @@
+{
+ "id": "hafen",
+ "name": "Hafen: Gitarre solo (Strumstick)",
+ "beschreibung": "Ortsfassung für den Hafen (Spanischer Tanz): ein einzelner Gitarrist. Nur ein gezupftes Soloinstrument, die Strumstick aus VCSL (CC0), kein anderes Instrument. Die Melodie der Trompetenstimme (eine Oktave tiefer, Gitarrenlage) mit sparsamen Basstönen auf der Eins. Beginnt mit dem Thema (Takt 5 der Bearbeitung).",
+ "rollen": {
+  "melodie": {
+   "instrument": "Gitarre",
+   "oktave": -12,
+   "akkord_max": 1,
+   "pegel_db": 0.0
+  },
+  "bass": {
+   "instrument": "Gitarre",
+   "lage": [
+    50,
+    58
+   ],
+   "ausduennen": "takt",
+   "pegel_db": -5.0
+  },
+  "gegenstimme": null,
+  "begleitung": null,
+  "schlag": null
+ },
+ "nur_stimmen": {
+  "Trompete 1": [
+   5,
+   28
+  ],
+  "Celli pizz": [
+   5,
+   28
+  ]
+ },
+ "hall": {
+  "rt60": 1.0,
+  "trocken": 0.9,
+  "nass": 0.2
+ },
+ "balance_db": 5.0,
+ "nur_fuer": [
+  "spanisch"
+ ]
+}

@@ -1,0 +1,2215 @@
+{
+ "id": "trepak",
+ "titel": "Trepak",
+ "takt": "2/4",
+ "tonart": "G-Dur",
+ "viertel_je_takt": 2,
+ "tempo": {
+  "bezeichnung": "Tempo di trepak, molto vivace",
+  "einheit": "viertel",
+  "wert": 152,
+  "quelle": "Partitur ohne Metronomzahl; ♩ = 152 gewählt (übliche Aufnahmen gut eine Minute für 85 Takte)",
+  "render": 152
+ },
+ "ausschnitt": [
+  1,
+  48
+ ],
+ "quelle": {
+  "abgleich": {
+   "datei": "IMSLP #263374 (Suite op. 71a, gesetzt von Daniel Rosen mit LilyPond 2.19.33, 2016; CC BY-NC-SA 4.0)",
+   "seiten": "53–58",
+   "verfahren": "maschinell: klang/abschrift/auto.py (pdfnoten.py, rhythmus.py)"
+  },
+  "abschrift": "klang/abschrift/trepak.py (16.12.2026)",
+  "angaben": "Vortragsangaben gelesen aus IMSLP263374-PMLP03607-The_Nutcracker_Suite.pdf S. 53–58 mit klang/angaben.py"
+ },
+ "bearbeitung": null,
+ "katalog": {
+  "id": "trepak",
+  "quelle": "Vorschlag der Klangwerkstatt (16.12.2026), noch nicht in raeume.js",
+  "noten": [
+   [
+    "g5",
+    2
+   ],
+   [
+    "g5",
+    1
+   ],
+   [
+    "f#5",
+    1
+   ],
+   [
+    "g5",
+    2
+   ],
+   [
+    "g5",
+    2
+   ],
+   [
+    "e5",
+    2
+   ],
+   [
+    "d5",
+    2
+   ],
+   [
+    "c5",
+    2
+   ],
+   [
+    "e5",
+    2
+   ],
+   [
+    "d5",
+    2
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "c#5",
+    1
+   ],
+   [
+    "d5",
+    2
+   ],
+   [
+    "d5",
+    2
+   ],
+   [
+    "b4",
+    2
+   ],
+   [
+    "a4",
+    2
+   ],
+   [
+    "g4",
+    2
+   ],
+   [
+    "b4",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "a4",
+    2
+   ],
+   [
+    "a4",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "g4",
+    2
+   ],
+   [
+    "g4",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "f#4",
+    2
+   ],
+   [
+    "f#4",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "a4",
+    2
+   ],
+   [
+    "a4",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "b4",
+    2
+   ],
+   [
+    "b4",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "g4",
+    2
+   ],
+   [
+    "g4",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "a4",
+    2
+   ],
+   [
+    "g4",
+    2
+   ],
+   [
+    "a4",
+    1
+   ],
+   [
+    "d5",
+    1
+   ],
+   [
+    "e5",
+    1
+   ],
+   [
+    "f#5",
+    1
+   ]
+  ],
+  "viertel_je_einheit": 0.25,
+  "beginn": 0.0,
+  "oktave_klingend": 0,
+  "hinweis": "Takte 1–8 der Violinen I in doppelten Notenwerten (1 = Sechzehntel der Partitur), unverändert (keine Vereinfachung nötig). Teilbar nach Takt 2, 4 und 6. Lage f#′–g″: Flöte und Glockenspiel eine Oktave höher, Kontrabass zwei Oktaven tiefer."
+ },
+ "toene": 195,
+ "pausen": 35,
+ "taktsummen_fehler": [],
+ "ereignisse": [
+  {
+   "art": "ton",
+   "takt": 1,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 1,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 1,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "ton",
+   "takt": 1,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 1,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 72,
+   "ton": "c5"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 73,
+   "ton": "c#5"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 5,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 5,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 5,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 5,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 5,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 5,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 66,
+   "ton": "f#4"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 66,
+   "ton": "f#4"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 1.0,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 1.25,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "ton",
+   "takt": 9,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 9,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 9,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "ton",
+   "takt": 9,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 9,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 72,
+   "ton": "c5"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 73,
+   "ton": "c#5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 13,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 13,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 13,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 13,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 13,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 13,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 66,
+   "ton": "f#4"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 66,
+   "ton": "f#4"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 64,
+   "ton": "e4"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "pause",
+   "takt": 16,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 17,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 17,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 17,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "ton",
+   "takt": 17,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 17,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 18,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 18,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 18,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 72,
+   "ton": "c5"
+  },
+  {
+   "art": "ton",
+   "takt": 18,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 19,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 19,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 19,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 73,
+   "ton": "c#5"
+  },
+  {
+   "art": "ton",
+   "takt": 19,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 19,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 20,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 20,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 20,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 20,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 20,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 21,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 21,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 21,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 21,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 21,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 21,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 22,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 66,
+   "ton": "f#4"
+  },
+  {
+   "art": "ton",
+   "takt": 22,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 66,
+   "ton": "f#4"
+  },
+  {
+   "art": "ton",
+   "takt": 22,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 22,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 22,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 22,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 23,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 23,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 23,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 23,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 23,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 23,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 24,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 24,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 24,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "pause",
+   "takt": 24,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 25,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 25,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 25,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "ton",
+   "takt": 25,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 25,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 26,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 26,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 26,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 72,
+   "ton": "c5"
+  },
+  {
+   "art": "ton",
+   "takt": 26,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 27,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 27,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 27,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 73,
+   "ton": "c#5"
+  },
+  {
+   "art": "ton",
+   "takt": 27,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 27,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 28,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 28,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 28,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 28,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 28,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 29,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 29,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 29,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 29,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 29,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 29,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 30,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 66,
+   "ton": "f#4"
+  },
+  {
+   "art": "ton",
+   "takt": 30,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 66,
+   "ton": "f#4"
+  },
+  {
+   "art": "ton",
+   "takt": 30,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 30,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 30,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 30,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 31,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 31,
+   "zz": 0.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "ton",
+   "takt": 31,
+   "zz": 0.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 31,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 31,
+   "zz": 1.5,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "ton",
+   "takt": 31,
+   "zz": 1.75,
+   "wert": 0.25,
+   "notenwert": "sechzehntel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 32,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "ton",
+   "takt": 32,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 64,
+   "ton": "e4"
+  },
+  {
+   "art": "ton",
+   "takt": 32,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 67,
+   "ton": "g4"
+  },
+  {
+   "art": "pause",
+   "takt": 32,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 33,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "pause",
+   "takt": 33,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 33,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "pause",
+   "takt": 33,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 34,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 34,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 34,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 34,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 35,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 35,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 35,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 35,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 36,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "pause",
+   "takt": 36,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 36,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "pause",
+   "takt": 36,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 37,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "pause",
+   "takt": 37,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 37,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "pause",
+   "takt": 37,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 38,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 38,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 38,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "pause",
+   "takt": 38,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 39,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 73,
+   "ton": "c#5"
+  },
+  {
+   "art": "pause",
+   "takt": 39,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 39,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "pause",
+   "takt": 39,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 40,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "pause",
+   "takt": 40,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 40,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 73,
+   "ton": "c#5"
+  },
+  {
+   "art": "pause",
+   "takt": 40,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 41,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "pause",
+   "takt": 41,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 41,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "pause",
+   "takt": 41,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 42,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 42,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 42,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 42,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 43,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 43,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 43,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 43,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 44,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "pause",
+   "takt": 44,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 44,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "pause",
+   "takt": 44,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 45,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "pause",
+   "takt": 45,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 45,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 78,
+   "ton": "f#5"
+  },
+  {
+   "art": "pause",
+   "takt": 45,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 46,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "pause",
+   "takt": 46,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 46,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "pause",
+   "takt": 46,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 47,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 73,
+   "ton": "c#5"
+  },
+  {
+   "art": "pause",
+   "takt": 47,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 47,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 71,
+   "ton": "b4"
+  },
+  {
+   "art": "pause",
+   "takt": 47,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 48,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "pause",
+   "takt": 48,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 48,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 69,
+   "ton": "a4"
+  },
+  {
+   "art": "pause",
+   "takt": 48,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  }
+ ]
+}

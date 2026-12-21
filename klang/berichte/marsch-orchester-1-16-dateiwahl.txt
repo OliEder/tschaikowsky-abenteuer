@@ -1,0 +1,112 @@
+Becken             Grundton   60.00  Töne [60]  VSCO 2 CE: Percussion/cymbal-crash1_ff_rr1.wav
+Celli pizz         Grundton   40.35  Töne [40]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E1_v1_RR2.wav
+Celli pizz         Grundton   42.91  Töne [43, 44]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_G1_v1_RR1.wav
+Celli pizz         Grundton   42.94  Töne [42]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_G1_v2_RR2.wav
+Celli pizz         Grundton   46.91  Töne [45, 46, 47, 48]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v2_RR1.wav
+Celli pizz         Grundton   46.92  Töne [45, 47, 48]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v1_RR1.wav
+Celli pizz         Grundton   49.82  Töne [49, 50]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_D2_v1_RR2.wav
+Celli pizz         Grundton   49.96  Töne [50, 51]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_D2_v2_RR1.wav
+Celli pizz         Grundton   53.01  Töne [52, 55]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_F2_v2_RR1.wav
+Celli pizz         Grundton   56.98  Töne [55]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_A2_v1_RR2.wav
+Celli pizz         Grundton   57.01  Töne [57, 58, 59, 60]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_A2_v2_RR1.wav
+Celli pizz         Grundton   63.99  Töne [61, 62]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E3_v2_RR1.wav
+Fagotte            Grundton   55.00  Töne [54, 55, 57]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_G2_v1_1.wav
+Fagotte            Grundton   60.00  Töne [59, 60]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_C3_v1_1.wav
+Fagotte            Grundton   63.01  Töne [62, 64]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_D#3_v1_1.wav
+Fagotte            Grundton   68.00  Töne [66]  VSCO 2 CE: Woodwinds/Bassoon/sus/PSBassoon_G#3_v1_1.wav
+Flöten             Grundton   76.00  Töne [78]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_E4_v1_1.wav
+Flöten             Grundton   81.00  Töne [79, 81, 82]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_A4_v1_1.wav
+Flöten             Grundton   81.00  Töne [83, 86]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_A4_v3_1.wav
+Flöten             Grundton   84.00  Töne [83, 84, 85]  VSCO 2 CE: Woodwinds/Flute/susNV/LDFlute_susNV_C5_v1_1.wav
+Horn 1             Grundton   59.97  Töne [66, 71]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav
+Horn 1             Grundton   74.00  Töne [71]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav
+Horn 2             Grundton   59.97  Töne [64]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav
+Horn 2             Grundton   59.99  Töne [62, 64]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav
+Horn 2             Grundton   60.00  Töne [59]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav
+Horn 3             Grundton   59.97  Töne [66, 71]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav
+Horn 3             Grundton   60.00  Töne [69]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav
+Horn 3             Grundton   74.00  Töne [69, 71]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav
+Horn 4             Grundton   56.93  Töne [57]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_A2_v1_1.wav
+Horn 4             Grundton   59.97  Töne [59, 62, 64]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav
+Horn 4             Grundton   59.99  Töne [62, 64]  VSCO 2 CE: Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav
+Klarinette 1       Grundton   74.02  Töne [74]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav
+Klarinette 1       Grundton   76.99  Töne [76, 78]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav
+Klarinette 1       Grundton   77.00  Töne [76, 78]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v3_rr1_sum.wav
+Klarinette 1       Grundton   82.06  Töne [81]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_A#4_v3_rr1_sum.wav
+Klarinette 2       Grundton   65.00  Töne [67]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v3_rr1_sum.wav
+Klarinette 2       Grundton   65.02  Töne [66, 67]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav
+Klarinette 2       Grundton   73.99  Töne [75]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v3_rr1_sum.wav
+Klarinette 2       Grundton   77.00  Töne [78]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v3_rr1_sum.wav
+Klarinetten        Grundton   58.01  Töne [57, 59]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v2_rr1_sum.wav
+Klarinetten        Grundton   65.00  Töne [66]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v3_rr1_sum.wav
+Klarinetten        Grundton   65.02  Töne [64, 66, 67]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav
+Klarinetten        Grundton   70.03  Töne [69, 71]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v2_rr1_sum.wav
+Klarinetten        Grundton   74.02  Töne [73]  VSCO 2 CE: Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav
+Kontrabässe pizz   Grundton   24.07  Töne [28]  DS Orchestra Complete: 01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-c1-PB.wav
+Kontrabässe pizz   Grundton   33.01  Töne [30, 31, 32, 33, 34, 35, 36]  DS Orchestra Complete: 01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-a1-PB.wav
+Kontrabässe pizz   Grundton   39.07  Töne [37, 38, 39, 40, 43]  DS Orchestra Complete: 01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-d#2-PB.wav
+Kontrabässe pizz   Grundton   48.01  Töne [45, 46, 47, 48, 49]  DS Orchestra Complete: 01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-c3-PB.wav
+Kontrabässe pizz   Grundton   50.92  Töne [50]  DS Orchestra Complete: 01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-d#3-PB.wav
+Oboen              Grundton   74.00  Töne [75]  VSCO 2 CE: Woodwinds/Oboe/Sus/Oboe_Sus_D4_v3_Main.wav
+Oboen              Grundton   76.99  Töne [78]  VSCO 2 CE: Woodwinds/Oboe/Sus/Oboe_Sus_F4_v3_Main.wav
+Oboen              Grundton   82.00  Töne [81]  VSCO 2 CE: Woodwinds/Oboe/Sus/Oboe_Sus_A#4_v3_Main.wav
+Posaunen           Grundton   60.00  Töne [59]  VSCO 2 CE: Brass/Tenor Trombone/sus/tenortbn_sus_C3_v1_1.wav
+Trompete 1         Grundton   70.02  Töne [71]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr1.wav
+Trompete 1         Grundton   74.02  Töne [74]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr1.wav
+Trompete 1         Grundton   74.02  Töne [74]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr2.wav
+Trompete 1         Grundton   74.10  Töne [74]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr1.wav
+Trompete 1         Grundton   76.99  Töne [76, 78]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr2.wav
+Trompete 1         Grundton   77.03  Töne [76, 78]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr1.wav
+Trompete 1         Grundton   77.05  Töne [76]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v1_rr1.wav
+Trompete 2         Grundton   63.02  Töne [63]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v3_rr1.wav
+Trompete 2         Grundton   64.97  Töne [66]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v2_rr2.wav
+Trompete 2         Grundton   65.01  Töne [66]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v2_rr1.wav
+Trompete 2         Grundton   67.03  Töne [66]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr1.wav
+Trompete 2         Grundton   67.05  Töne [67]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr1.wav
+Trompete 2         Grundton   67.05  Töne [67]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr2.wav
+Trompete 2         Grundton   67.10  Töne [67]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav
+Violinen           Grundton   61.97  Töne [62, 63, 64]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr1.wav
+Violinen           Grundton   62.00  Töne [62, 63, 64]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr2.wav
+Violinen           Grundton   65.98  Töne [66, 67]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr2.wav
+Violinen           Grundton   66.00  Töne [64, 66, 67]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr1.wav
+Violinen           Grundton   66.02  Töne [64, 66, 67]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav
+Violinen           Grundton   66.14  Töne [64, 66, 67]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr2.wav
+Violinen           Grundton   68.99  Töne [69]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr1.wav
+Violinen           Grundton   69.01  Töne [69]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr1.wav
+Violinen           Grundton   69.03  Töne [69]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr2.wav
+Violinen           Grundton   69.07  Töne [69]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr2.wav
+Violinen           Grundton   71.98  Töne [71, 72]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav
+Violinen           Grundton   72.03  Töne [71, 72]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr2.wav
+Violinen           Grundton   72.04  Töne [71, 72, 74]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr1.wav
+Violinen           Grundton   72.04  Töne [71, 72, 74]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr2.wav
+Violinen           Grundton   75.97  Töne [74, 75, 76]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr2.wav
+Violinen           Grundton   75.98  Töne [74, 75]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr1.wav
+Violinen           Grundton   75.99  Töne [74, 76]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr1.wav
+Violinen           Grundton   76.01  Töne [76]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr2.wav
+Violinen           Grundton   78.98  Töne [78]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr2.wav
+Violinen           Grundton   79.00  Töne [78]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr2.wav
+Violinen           Grundton   79.01  Töne [78, 79]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr1.wav
+Violinen           Grundton   79.03  Töne [78, 79]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr1.wav
+Violinen II        Grundton   61.97  Töne [62, 64]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr1.wav
+Violinen II        Grundton   61.99  Töne [63]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr1.wav
+Violinen II        Grundton   62.00  Töne [62, 63, 64]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr2.wav
+Violinen II        Grundton   65.98  Töne [66, 67]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr2.wav
+Violinen II        Grundton   66.00  Töne [64, 66, 67]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr1.wav
+Violinen II        Grundton   66.02  Töne [66, 67]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav
+Violinen II        Grundton   66.14  Töne [64, 66, 67]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr2.wav
+Violinen II        Grundton   68.99  Töne [69]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr1.wav
+Violinen II        Grundton   69.01  Töne [69]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr1.wav
+Violinen II        Grundton   69.03  Töne [69]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr2.wav
+Violinen II        Grundton   69.07  Töne [69]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr2.wav
+Violinen II        Grundton   71.98  Töne [71, 72]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav
+Violinen II        Grundton   72.03  Töne [71, 72, 74]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr2.wav
+Violinen II        Grundton   72.04  Töne [71, 72, 74]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr1.wav
+Violinen II        Grundton   72.04  Töne [71, 72, 74]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr2.wav
+Violinen II        Grundton   75.97  Töne [74, 75, 76]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr2.wav
+Violinen II        Grundton   75.98  Töne [74, 76]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr1.wav
+Violinen II        Grundton   75.99  Töne [74, 76]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr1.wav
+Violinen II        Grundton   76.01  Töne [75, 76]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr2.wav
+Violinen II        Grundton   78.98  Töne [78]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr2.wav
+Violinen II        Grundton   79.00  Töne [78]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr2.wav
+Violinen II        Grundton   79.01  Töne [78, 79]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr1.wav
+Violinen II        Grundton   79.03  Töne [78, 79]  VSCO 2 CE: Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr1.wav

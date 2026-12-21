@@ -1,0 +1,4802 @@
+[
+ {
+  "preset": "01 String/01 1st Violin/01 1st Violin Section - Staccato.dspreset",
+  "dateien": 14,
+  "ordner": [
+   "Resources/1st Violin Section Samples"
+  ],
+  "muster": [
+   "#st-violins-stc-rr#-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 14
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 14,
+  "beispiel": [
+   "1st-violins-stc-rr2-a#3-PB.wav",
+   "1st-violins-stc-rr2-a#4-PB.wav",
+   "1st-violins-stc-rr2-a#5-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 14,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/01 1st Violin/02 1st Violin Section - Pizzicato.dspreset",
+  "dateien": 14,
+  "ordner": [
+   "Resources/1st Violin Section Samples"
+  ],
+  "muster": [
+   "#st-violins-piz-rr#-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 14
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 14,
+  "beispiel": [
+   "1st-violins-piz-rr1-a#3-PB.wav",
+   "1st-violins-piz-rr1-a#4-PB.wav",
+   "1st-violins-piz-rr1-a#5-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 14,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/01 1st Violin/03 1st Violin Section - Sustain.dspreset",
+  "dateien": 14,
+  "ordner": [
+   "Resources/1st Violin Section Samples"
+  ],
+  "muster": [
+   "#st-violins-sus-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 14
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "1st-violins-sus-a#3.wav",
+   "1st-violins-sus-a#4.wav",
+   "1st-violins-sus-a#5.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 14,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/01 1st Violin/04 1st Violin Section - Tremolo.dspreset",
+  "dateien": 31,
+  "ordner": [
+   "Resources/1st Violin Section Samples"
+  ],
+  "muster": [
+   "#_g",
+   "#_b",
+   "#_db"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 23,
+   "unbekannt": 8
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 23,
+  "beispiel": [
+   "3_A-PB.wav",
+   "3_B-PB.wav",
+   "3_Bb.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 31,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/01 1st Violin/05 1st Violin Solo - Staccato.dspreset",
+  "dateien": 40,
+  "ordner": [
+   "Resources/c - Violin 2 - Shorts Samples"
+  ],
+  "muster": [
+   "#__ldk#__violin-spiccato-#"
+  ],
+  "treffer": {
+   "unbekannt": 40
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "56188__ldk1609__violin-spiccato-a-2.wav",
+   "56189__ldk1609__violin-spiccato-a-3.wav",
+   "56190__ldk1609__violin-spiccato-a-4.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Freesound (je Datei)",
+    "dateien": 40,
+    "sicherheit": "belegt (Freesound-ID im Dateinamen), Lizenz je Datei offen"
+   }
+  ],
+  "urteil": "ungeklärt bis zur Einzelprüfung jeder Freesound-ID",
+  "lizenz": "je Datei verschieden (CC0, CC BY, CC BY-NC)",
+  "beleg": "https://freesound.org (Lizenz je Klang auf der Seite des Klangs)",
+  "massgeblich": "Freesound (je Datei)"
+ },
+ {
+  "preset": "01 String/01 1st Violin/06 1st Violin Solo - Pizzicato.dspreset",
+  "dateien": 36,
+  "ordner": [
+   "Resources/1st-violin-SOLO-pizzicato Samples"
+  ],
+  "muster": [
+   "#_b",
+   "#_bb",
+   "#_a"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 36
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 36,
+  "beispiel": [
+   "3_A-PB.wav",
+   "3_B-PB.wav",
+   "3_Bb-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 36,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/01 1st Violin/07 1st Violin Solo - Sustain.dspreset",
+  "dateien": 30,
+  "ordner": [
+   "Resources/1st-violin-SOLO-sustain Samples"
+  ],
+  "muster": [
+   "#_ab",
+   "#_g",
+   "#_c"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 30
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 30,
+  "beispiel": [
+   "3_A-PB-loop.wav",
+   "3_Ab-PB-loop.wav",
+   "3_B-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 30,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/01 1st Violin/08 1st Violin Solo - Tremolo.dspreset",
+  "dateien": 21,
+  "ordner": [
+   "Resources/1st-violin-SOLO-tremolo Samples"
+  ],
+  "muster": [
+   "#_a",
+   "#_b",
+   "#_g"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 21
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 21,
+  "beispiel": [
+   "3_A-PB.wav",
+   "3_B-PB.wav",
+   "3_G-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 21,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/02 2nd Violin/01 2nd Violin Section - Staccato.dspreset",
+  "dateien": 14,
+  "ordner": [
+   "Resources/2nd Violin Section Samples"
+  ],
+  "muster": [
+   "#nd-violins-stc-rr#-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 14
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 14,
+  "beispiel": [
+   "2nd-violins-stc-rr1-a#3-PB.wav",
+   "2nd-violins-stc-rr1-a#4-PB.wav",
+   "2nd-violins-stc-rr1-a#5-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 14,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/02 2nd Violin/02 2nd Violin Section - Pizzicato.dspreset",
+  "dateien": 14,
+  "ordner": [
+   "Resources/2nd Violin Section Samples"
+  ],
+  "muster": [
+   "#nd-violins-piz-rr#-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 14
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 14,
+  "beispiel": [
+   "2nd-violins-piz-rr1-a#3-PB.wav",
+   "2nd-violins-piz-rr1-a#4-PB.wav",
+   "2nd-violins-piz-rr1-a#5-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 14,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/02 2nd Violin/03 2nd Violin Section - Sustain.dspreset",
+  "dateien": 14,
+  "ordner": [
+   "Resources/2nd Violin Section Samples"
+  ],
+  "muster": [
+   "#nd-violins-sus-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 14
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "2nd-violins-sus-a#3.wav",
+   "2nd-violins-sus-a#4.wav",
+   "2nd-violins-sus-a#5.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 14,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/02 2nd Violin/04 2nd Violin Section - Tremolo.dspreset",
+  "dateien": 43,
+  "ordner": [
+   "Resources/2nd Violin Section Samples"
+  ],
+  "muster": [
+   "#-tremolo",
+   "#_a",
+   "#_b"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 43
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 43,
+  "beispiel": [
+   "3_A-PB.wav",
+   "3_B-PB.wav",
+   "3_G-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 43,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/02 2nd Violin/05 2nd Violin Solo - Staccato.dspreset",
+  "dateien": 26,
+  "ordner": [
+   "Resources/2nd-violin-SOLO-staccato Samples"
+  ],
+  "muster": [
+   "llvln_spic_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 26
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 26,
+  "beispiel": [
+   "LLVln_spic_A3_v2_rr1-PB.wav",
+   "LLVln_spic_A3_v2_rr2-PB.wav",
+   "LLVln_spic_A4_v2_rr1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 26,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "01 String/02 2nd Violin/06 2nd Violin Solo - Pizzicato.dspreset",
+  "dateien": 36,
+  "ordner": [
+   "Resources/2nd-violin-SOLO-pizzicato Samples"
+  ],
+  "muster": [
+   "#_b",
+   "#_bb",
+   "#_a"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 36
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 36,
+  "beispiel": [
+   "3_A-PB.wav",
+   "3_B-PB.wav",
+   "3_Bb-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 36,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/02 2nd Violin/07 2nd Violin Solo - Sustain.dspreset",
+  "dateien": 30,
+  "ordner": [
+   "Resources/2nd-violin-SOLO-sustain Samples"
+  ],
+  "muster": [
+   "#_ab",
+   "#_g",
+   "#_c"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 30
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 30,
+  "beispiel": [
+   "3_A-PB-loop.wav",
+   "3_Ab-PB-loop.wav",
+   "3_B-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 30,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/03 Viola/01 Viola Section - Staccato.dspreset",
+  "dateien": 24,
+  "ordner": [
+   "Resources/Viola Ensemble Samples"
+  ],
+  "muster": [
+   "violas_spic_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 24
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 24,
+  "beispiel": [
+   "Violas_spic_A3_v2_rr1-PB.wav",
+   "Violas_spic_A3_v2_rr2-PB.wav",
+   "Violas_spic_B2_v2_rr1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 24,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "01 String/03 Viola/02 Viola Section - Pizzicato.dspreset",
+  "dateien": 13,
+  "ordner": [
+   "Resources/Viola Ensemble Samples"
+  ],
+  "muster": [
+   "violas-piz-rr#-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 13
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 13,
+  "beispiel": [
+   "violas-piz-rr1-a3-PB.wav",
+   "violas-piz-rr1-a4-PB.wav",
+   "violas-piz-rr1-a5-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 13,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/03 Viola/03 Viola Section - Sustain.dspreset",
+  "dateien": 27,
+  "ordner": [
+   "Resources/Viola Ensemble Samples"
+  ],
+  "muster": [
+   "violas_#",
+   "violaens_susvib_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 12,
+   "unbekannt": 15
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 12,
+  "beispiel": [
+   "ViolaEns_susvib_A3_v2_1-PB-loop.wav",
+   "ViolaEns_susvib_B2_v2_1-PB-loop.wav",
+   "ViolaEns_susvib_B4_v2_1-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 15,
+    "sicherheit": "nicht zuzuordnen"
+   },
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 12,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "01 String/03 Viola/04 Viola Section - Tremolo.dspreset",
+  "dateien": 47,
+  "ordner": [
+   "Resources/Viola Ensemble Samples"
+  ],
+  "muster": [
+   "#-tremolo",
+   "#_a",
+   "#_g"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 47
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 47,
+  "beispiel": [
+   "3_A-PB.wav",
+   "3_B-PB.wav",
+   "3_G-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 47,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/03 Viola/05 Viola Solo - Staccato.dspreset",
+  "dateien": 26,
+  "ordner": [
+   "Resources/Viola Solo Samples"
+  ],
+  "muster": [
+   "viola_#-staccato-rr#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 26
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 26,
+  "beispiel": [
+   "viola_A#3-staccato-rr1-PB.wav",
+   "viola_A#3-staccato-rr2-PB.wav",
+   "viola_A#4-staccato-rr1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 26,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/03 Viola/06 Viola Solo - Pizzicato.dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/Viola Solo Samples"
+  ],
+  "muster": [
+   "#_a_#",
+   "#_c_#",
+   "#_eb_#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 10
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 10,
+  "beispiel": [
+   "3_A_1-PB.wav",
+   "3_C_1-PB.wav",
+   "3_Eb_1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 10,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/03 Viola/07 Viola Solo - Sustain.dspreset",
+  "dateien": 28,
+  "ordner": [
+   "Resources/Viola Solo Samples"
+  ],
+  "muster": [
+   "#_c_f",
+   "#_c_mf",
+   "#_eb_f"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 28
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 28,
+  "beispiel": [
+   "3_A_f-PB.wav",
+   "3_A_mf-PB.wav",
+   "3_C_f-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 28,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/04 Cello/01 Cello Section - Staccato.dspreset",
+  "dateien": 40,
+  "ordner": [
+   "Resources/Cello Ensemble Samples"
+  ],
+  "muster": [
+   "spic_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 40
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 2,
+  "beispiel": [
+   "spic_A2_v1_RR1.wav",
+   "spic_A2_v1_RR2.wav",
+   "spic_A2_v2_RR1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 40,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "01 String/04 Cello/02 Cello Section - Pizzicato.dspreset",
+  "dateien": 24,
+  "ordner": [
+   "Resources/Cello Ensemble Samples"
+  ],
+  "muster": [
+   "pizzt_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 24
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "pizzT_A2_v1_RR2.wav",
+   "pizzT_A2_v2_RR1.wav",
+   "pizzT_B1_v1_RR1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 24,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "01 String/04 Cello/03 Cello Section - Sustain.dspreset",
+  "dateien": 11,
+  "ordner": [
+   "Resources/Cello Ensemble Samples"
+  ],
+  "muster": [
+   "#_bb",
+   "#_db",
+   "#_e"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 8,
+   "unbekannt": 3
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 8,
+  "beispiel": [
+   "2_Bb-PB-loop.wav",
+   "2_Db-PB-loop.wav",
+   "2_E-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 11,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/04 Cello/04 Cello Section - Tremolo.dspreset",
+  "dateien": 13,
+  "ordner": [
+   "Resources/Cello Ensemble Samples"
+  ],
+  "muster": [
+   "#_c_t",
+   "#_d_t",
+   "#_bb_t"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 5,
+   "unbekannt": 8
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 5,
+  "beispiel": [
+   "2_Bb_t-PB-loop.wav",
+   "2_C_t.wav",
+   "2_D_t.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 13,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/04 Cello/05 Cello Solo - Staccato.dspreset",
+  "dateien": 48,
+  "ordner": [
+   "Resources/Cello Solo Samples"
+  ],
+  "muster": [
+   "#-stac-rr#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 48
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 48,
+  "beispiel": [
+   "a2-stac-rr1-PB.wav",
+   "a2-stac-rr2-PB.wav",
+   "a3-stac-rr1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 48,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/04 Cello/06 Cello Solo - Pizzicato.dspreset",
+  "dateien": 21,
+  "ordner": [
+   "Resources/Cello Solo Samples"
+  ],
+  "muster": [
+   "#_c",
+   "#_a",
+   "#_b"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 21
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 21,
+  "beispiel": [
+   "2_A-PB.wav",
+   "2_B-PB.wav",
+   "2_C-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 21,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/04 Cello/07 Cello Solo - Sustain.dspreset",
+  "dateien": 19,
+  "ordner": [
+   "Resources/Cello Solo Samples"
+  ],
+  "muster": [
+   "#_a",
+   "#_b_r",
+   "#_d_r"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 19
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 19,
+  "beispiel": [
+   "2_A-PB-loop.wav",
+   "2_B_r-PB.wav",
+   "2_Bb_r-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 19,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/05 Double Bass/01 Double Bass Section - Staccato.dspreset",
+  "dateien": 26,
+  "ordner": [
+   "Resources/Bass Ensemble Samples"
+  ],
+  "muster": [
+   "basses-stc-rr#-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 26
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "basses-stc-rr1-a1.wav",
+   "basses-stc-rr1-a2.wav",
+   "basses-stc-rr1-a3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 26,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/05 Double Bass/02 Double Bass Section - Pizzicato.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Bass Ensemble Samples"
+  ],
+  "muster": [
+   "basses-piz-rr#-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 12,
+  "beispiel": [
+   "basses-piz-rr1-a1-PB.wav",
+   "basses-piz-rr1-a2-PB.wav",
+   "basses-piz-rr1-c1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 12,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/05 Double Bass/03 Double Bass Section - Sustain.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Bass Ensemble Samples"
+  ],
+  "muster": [
+   "basses-sus-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 12,
+  "beispiel": [
+   "basses-sus-a1-PB-loop.wav",
+   "basses-sus-a2-PB-loop.wav",
+   "basses-sus-a3-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 12,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "01 String/05 Double Bass/04 Double Bass Section - Tremolo.dspreset",
+  "dateien": 26,
+  "ordner": [
+   "Resources/Bass Ensemble Samples"
+  ],
+  "muster": [
+   "#-tremolo"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 26
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 26,
+  "beispiel": [
+   "A1-tremolo-PB.wav",
+   "A2-tremolo-PB.wav",
+   "A3-tremolo-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 26,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/05 Double Bass/05 Double Bass Solo - Staccato.dspreset",
+  "dateien": 22,
+  "ordner": [
+   "Resources/Bass Solo Samples"
+  ],
+  "muster": [
+   "bkctbss_spic_#-rr#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 22
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 22,
+  "beispiel": [
+   "BKCtbss_Spic_A#0-rr1-PB.wav",
+   "BKCtbss_Spic_A#0-rr2-PB.wav",
+   "BKCtbss_Spic_A1-rr1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 22,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/05 Double Bass/06 Double Bass Solo - Pizzicato.dspreset",
+  "dateien": 21,
+  "ordner": [
+   "Resources/Bass Solo Samples"
+  ],
+  "muster": [
+   "bass.pizz.#",
+   "bass.pizz.b#",
+   "bass.pizz.d#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 21
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 21,
+  "beispiel": [
+   "Bass.pizz.A1-PB.wav",
+   "Bass.pizz.A2-PB.wav",
+   "Bass.pizz.A3-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 21,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "01 String/05 Double Bass/07 Double Bass Solo - Sustain.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Bass Solo Samples"
+  ],
+  "muster": [
+   "bkctbss_susvib_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 12,
+  "beispiel": [
+   "BKCtbss_SusVib_A1_v3_rr1-PB-loop.wav",
+   "BKCtbss_SusVib_B2_v3_rr1-PB-loop.wav",
+   "BKCtbss_SusVib_C#2_v3_rr1-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 12,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "01 String/06 Designed String Pad/Designed String Pad 1.dspreset",
+  "dateien": 7,
+  "ordner": [
+   "Resources/Designed String Pad 1 Samples"
+  ],
+  "muster": [
+   "synthstrings #",
+   "syn vox #",
+   "aahs #"
+  ],
+  "treffer": {
+   "unbekannt": 7
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Aahs C7.wav",
+   "Syn Vox C4.wav",
+   "Syn Vox F#3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 7,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "01 String/06 Designed String Pad/Designed String Pad 2.dspreset",
+  "dateien": 30,
+  "ordner": [
+   "Resources/Designed String Pad 2 Samples"
+  ],
+  "muster": [
+   "arco string #",
+   "f horns #",
+   "oboe #"
+  ],
+  "treffer": {
+   "unbekannt": 30
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Arco String A#3.wav",
+   "Arco String A1.wav",
+   "Arco String B0.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 30,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "01 String/06 Designed String Pad/Designed String Pad 3.dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/Designed String Pad 3 Samples"
+  ],
+  "muster": [
+   "strings #",
+   "brass #",
+   "brass g#"
+  ],
+  "treffer": {
+   "unbekannt": 10
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Brass C3.wav",
+   "Brass C4.wav",
+   "Brass C6.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 10,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "01 String/06 Designed String Pad/Designed String Pad 4.dspreset",
+  "dateien": 4,
+  "ordner": [
+   "Resources/Designed String Pad 4 Samples"
+  ],
+  "muster": [
+   "synthstrings #"
+  ],
+  "treffer": {
+   "unbekannt": 4
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "SynthStrings D6.wav",
+   "SynthStrings G2.wav",
+   "SynthStrings G3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 4,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "01 String/06 Designed String Pad/Designed String Pad 5.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Designed String Pad 5 Samples"
+  ],
+  "muster": [
+   "#"
+  ],
+  "treffer": {
+   "unbekannt": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "d0.wav",
+   "d1.wav",
+   "d2.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 12,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/01 French Horn/01 French Horn - Ensemble.dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/French Horn - Ensemble Samples"
+  ],
+  "muster": [
+   "#.#.#"
+  ],
+  "treffer": {
+   "unbekannt": 10
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "000.061.000.wav",
+   "000.061.004.wav",
+   "000.061.005.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 10,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/01 French Horn/02 French Horn - Staccato.dspreset",
+  "dateien": 54,
+  "ordner": [
+   "Resources/French Horn - Sustain 01 Samples"
+  ],
+  "muster": [
+   "mohorn_stac_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 54
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "MOHorn_stac_A#1_v1_1.wav",
+   "MOHorn_stac_A#1_v2_1.wav",
+   "MOHorn_stac_A#1_v2_2.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 54,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "02 Brass/01 French Horn/03 French Horn - Sustain 01.dspreset",
+  "dateien": 94,
+  "ordner": [
+   "Resources/French Horn - Sustain 01 Samples"
+  ],
+  "muster": [
+   "mohorn_stac_#_v#_#",
+   "mohorn_sus_#_v#_#",
+   "mohorn_mute_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 94
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "MOHorn_mute_A#1_v1_1.wav",
+   "MOHorn_mute_A#1_v2_1.wav",
+   "MOHorn_mute_A#3_v1_1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 94,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "02 Brass/01 French Horn/04 French Horn - Sustain 02 (Rich Low End).dspreset",
+  "dateien": 7,
+  "ordner": [
+   "Resources/French Horn - Sustain 02 Samples"
+  ],
+  "muster": [
+   "french horns #"
+  ],
+  "treffer": {
+   "unbekannt": 7
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "French Horns A3.wav",
+   "French Horns A4.wav",
+   "French Horns A5.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 7,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/01 French Horn/05 French Horn - Sustain 03 (Rich Low End).dspreset",
+  "dateien": 16,
+  "ordner": [
+   "Resources/French Horn - Sustain 03 Samples"
+  ],
+  "muster": [
+   "brass section #",
+   "trsect#"
+  ],
+  "treffer": {
+   "unbekannt": 16
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Brass Section A#4.wav",
+   "Brass Section A5.wav",
+   "Brass Section C4.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 16,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/01 French Horn/06 French Horn - Legato.dspreset",
+  "dateien": 4,
+  "ordner": [
+   "Resources/French Horn - Legato Samples"
+  ],
+  "muster": [
+   "hbbmf",
+   "hesmf",
+   "htopbbf"
+  ],
+  "treffer": {
+   "unbekannt": 4
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "hBbmf.wav",
+   "hESmf.wav",
+   "htopBbf.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 4,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/01 French Horn/07 French Horn - Fifths.dspreset",
+  "dateien": 7,
+  "ordner": [
+   "Resources/French Horn -  Fifths Samples"
+  ],
+  "muster": [
+   "f horns #"
+  ],
+  "treffer": {
+   "unbekannt": 7
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "F Horns A#3.wav",
+   "F Horns B4.wav",
+   "F Horns C3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 7,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/01 French Horn/08 French Horn - Mute.dspreset",
+  "dateien": 17,
+  "ordner": [
+   "Resources/French Horn - Sustain 01 Samples"
+  ],
+  "muster": [
+   "mohorn_mute_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 17
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "MOHorn_mute_A#1_v1_1.wav",
+   "MOHorn_mute_A#1_v2_1.wav",
+   "MOHorn_mute_A#3_v1_1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 17,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "02 Brass/02 Bass Trombone/01 Bass Trombone - Sustain.dspreset",
+  "dateien": 123,
+  "ordner": [
+   "Resources/Bass Trombone - Sustain Samples"
+  ],
+  "muster": [
+   "bass_trombone_soft_#",
+   "btrbn_ff__#",
+   "bass_trombone_med_#"
+  ],
+  "treffer": {
+   "unbekannt": 123
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "BASS_TROMBONE_MED_A#1.wav",
+   "BASS_TROMBONE_MED_A#2.wav",
+   "BASS_TROMBONE_MED_A#3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 123,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/02 Bass Trombone/02 Bass Trombone - Harmon Mute.dspreset",
+  "dateien": 123,
+  "ordner": [
+   "Resources/Bass Trombone - Harmon Mute Samples"
+  ],
+  "muster": [
+   "bass_trombone_soft_#",
+   "btrbn_ff__#",
+   "bass_trombone_med_#"
+  ],
+  "treffer": {
+   "unbekannt": 123
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "BASS_TROMBONE_MED_A#1.wav",
+   "BASS_TROMBONE_MED_A#2.wav",
+   "BASS_TROMBONE_MED_A#3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 123,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/02 Bass Trombone/03 Bass Trombone - Straight Mute.dspreset",
+  "dateien": 123,
+  "ordner": [
+   "Resources/Bass Trombone - Straight Mute Samples"
+  ],
+  "muster": [
+   "bass_trombone_soft_#",
+   "btrbn_ff__#",
+   "bass_trombone_med_#"
+  ],
+  "treffer": {
+   "unbekannt": 123
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "BASS_TROMBONE_MED_A#1.wav",
+   "BASS_TROMBONE_MED_A#2.wav",
+   "BASS_TROMBONE_MED_A#3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 123,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/01 Tenor Trombone - Ensemble.dspreset",
+  "dateien": 18,
+  "ordner": [
+   "Resources/Tenor Trombone - Ensemble Samples"
+  ],
+  "muster": [
+   "#_a",
+   "#_c",
+   "#_eb"
+  ],
+  "treffer": {
+   "unbekannt": 17,
+   "VPO-bearbeitet (Quelle offen)": 1
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 1,
+  "beispiel": [
+   "2_A.wav",
+   "2_Bb_p.wav",
+   "2_F.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 18,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/02 Tenor Trombone - Staccato.dspreset",
+  "dateien": 55,
+  "ordner": [
+   "Resources/Tenor Trombone - Staccato Samples"
+  ],
+  "muster": [
+   "tenortbn_stac_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 55
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "tenortbn_stac_A#0_v1_rr1.wav",
+   "tenortbn_stac_A#0_v1_rr2.wav",
+   "tenortbn_stac_A#0_v2_rr1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 55,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/03 Tenor Trombone - Sustain 01.dspreset",
+  "dateien": 20,
+  "ordner": [
+   "Resources/Tenor Trombone - Sustain 01 Samples"
+  ],
+  "muster": [
+   "trombone-sus.ff.#",
+   "trombone-sus.mf.#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 20
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 20,
+  "beispiel": [
+   "Trombone-sus.ff.C#3-PB-loop.wav",
+   "Trombone-sus.ff.C#4-PB-loop.wav",
+   "Trombone-sus.ff.C5-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 20,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/04 Tenor Trombone - Sustain 02.dspreset",
+  "dateien": 87,
+  "ordner": [
+   "Resources/Tenor Trombone - Sustain 02 Samples"
+  ],
+  "muster": [
+   "mid longs #",
+   "soft longs #",
+   "hard longs #"
+  ],
+  "treffer": {
+   "unbekannt": 87
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "HARD LONGS 002.wav",
+   "HARD LONGS 003.wav",
+   "HARD LONGS 004.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 87,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/05 Tenor Trombone - Sustain 03.dspreset",
+  "dateien": 98,
+  "ordner": [
+   "Resources/Tenor Trombone - Sustain 03 Samples"
+  ],
+  "muster": [
+   "tenortbn_stac_#_v#_#",
+   "tenortbn_sus_#_v#_#",
+   "tenortbn_vib_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 97,
+   "unbekannt": 1
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "tenortbn_stac_A#0_v1_1.wav",
+   "tenortbn_stac_A#0_v1_2.wav",
+   "tenortbn_stac_A#0_v2_1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 97,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "unbekannt",
+    "dateien": 1,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/06 Tenor Trombone - Sustain 04 (Rich Low End).dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Tenor Trombone - Sustain 04 Samples"
+  ],
+  "muster": [
+   "# hard trmbnes"
+  ],
+  "treffer": {
+   "unbekannt": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "A#2 Hard Trmbnes.wav",
+   "A#3 Hard Trmbnes.wav",
+   "C3 Hard Trmbnes.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 12,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/07 Tenor Trombone - Vibrato.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Tenor Trombone - Vibrato Samples"
+  ],
+  "muster": [
+   "tenortbn_vib_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "tenortbn_vib_A#1_v1_1.wav",
+   "tenortbn_vib_A#2_v1_1.wav",
+   "tenortbn_vib_C2_v1_1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 12,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/08 Tenor Trombone - Harmon Mute.dspreset",
+  "dateien": 57,
+  "ordner": [
+   "Resources/Tenor Trombone - Harmon Mute Samples"
+  ],
+  "muster": [
+   "soft longs #",
+   "hard longs #"
+  ],
+  "treffer": {
+   "unbekannt": 57
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "HARD LONGS 002.wav",
+   "HARD LONGS 003.wav",
+   "HARD LONGS 004.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 57,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/03 Tenor Trombone/09 Tenor Trombone - Straight Mute.dspreset",
+  "dateien": 57,
+  "ordner": [
+   "Resources/Tenor Trombone - Straight Mute Samples"
+  ],
+  "muster": [
+   "soft longs #",
+   "hard longs #"
+  ],
+  "treffer": {
+   "unbekannt": 57
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "HARD LONGS 002.wav",
+   "HARD LONGS 003.wav",
+   "HARD LONGS 004.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 57,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/04 Trumpet/01 Trumpet - Ensemble.dspreset",
+  "dateien": 23,
+  "ordner": [
+   "Resources/Trumpet - Ensemble Samples"
+  ],
+  "muster": [
+   "#_g",
+   "#_bb",
+   "#_a"
+  ],
+  "treffer": {
+   "unbekannt": 23
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "3_Ab.wav",
+   "3_Bb.wav",
+   "3_Bb_p.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 23,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/04 Trumpet/02 Trumpet - Staccato.dspreset",
+  "dateien": 66,
+  "ordner": [
+   "Resources/Trumpet - Staccato Samples"
+  ],
+  "muster": [
+   "sum_shtrumpet_stac_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 66
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Sum_SHTrumpet_stac_A#3_v1_rr1.wav",
+   "Sum_SHTrumpet_stac_A#3_v1_rr2.wav",
+   "Sum_SHTrumpet_stac_A#3_v2_rr1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 66,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "02 Brass/04 Trumpet/03 Trumpet - Sustain 01.dspreset",
+  "dateien": 36,
+  "ordner": [
+   "Resources/Trumpet - Sustain 01 Samples"
+  ],
+  "muster": [
+   "#_f",
+   "#_mf",
+   "b#_f"
+  ],
+  "treffer": {
+   "unbekannt": 36
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "A0_f.wav",
+   "A0_mf.wav",
+   "A1_f.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 36,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/04 Trumpet/04 Trumpet - Sustain 02 (Rich Low End).dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/Trumpet - Sustain 02 Samples"
+  ],
+  "muster": [
+   "#-#trp",
+   "as#-#trp",
+   "as#s-#trp"
+  ],
+  "treffer": {
+   "unbekannt": 10
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "as2s-1trp.wav",
+   "as4-4trp.wav",
+   "as5-3trp.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 10,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/04 Trumpet/05 Trumpet - Harmon Mute.dspreset",
+  "dateien": 36,
+  "ordner": [
+   "Resources/Trumpet - Harmon Mute Samples"
+  ],
+  "muster": [
+   "#_f",
+   "#_mf",
+   "b#_f"
+  ],
+  "treffer": {
+   "unbekannt": 36
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "A0_f.wav",
+   "A0_mf.wav",
+   "A1_f.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 36,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/04 Trumpet/06 Trumpet - Straight Mute.dspreset",
+  "dateien": 36,
+  "ordner": [
+   "Resources/Trumpet - Straight Mute Samples"
+  ],
+  "muster": [
+   "#_f",
+   "#_mf",
+   "b#_f"
+  ],
+  "treffer": {
+   "unbekannt": 36
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "A0_f.wav",
+   "A0_mf.wav",
+   "A1_f.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 36,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/05 Tuba/01 Tuba - Ensemble.dspreset",
+  "dateien": 78,
+  "ordner": [
+   "Resources/Tuba - Ensemble Samples"
+  ],
+  "muster": [
+   "tub#_stac_#_v#_#",
+   "tub#_sus_#_v#_#_mid"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 78
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Tuba3_stac_A#0_v1_rr1_Sum.wav",
+   "Tuba3_stac_A#0_v1_rr3_Sum.wav",
+   "Tuba3_stac_A#0_v1_rr4_Sum.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 78,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "02 Brass/05 Tuba/02 Tuba - Sustain.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Tuba - Sustain Samples"
+  ],
+  "muster": [
+   "tuba-sus-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "tuba-sus-a#1.wav",
+   "tuba-sus-a#2.wav",
+   "tuba-sus-a#3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 12,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "02 Brass/05 Tuba/03 Tuba - Staccato.dspreset",
+  "dateien": 56,
+  "ordner": [
+   "Resources/Tuba - Ensemble Samples"
+  ],
+  "muster": [
+   "tub#_stac_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 56
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Tuba3_stac_A#0_v1_rr1_Sum.wav",
+   "Tuba3_stac_A#0_v1_rr3_Sum.wav",
+   "Tuba3_stac_A#0_v1_rr4_Sum.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 56,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "02 Brass/05 Tuba/04 Tuba - Straight Mute.dspreset",
+  "dateien": 28,
+  "ordner": [
+   "Resources/Tuba - Straight Mute Samples"
+  ],
+  "muster": [
+   "tuba_loud_#"
+  ],
+  "treffer": {
+   "unbekannt": 28
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "TUBA_LOUD_A#2.wav",
+   "TUBA_LOUD_A#3.wav",
+   "TUBA_LOUD_A1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 28,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/06 Designed Brass Pad/Designed Brass Pad 1.dspreset",
+  "dateien": 29,
+  "ordner": [
+   "Resources/Designed Brass Pad 1 Samples"
+  ],
+  "muster": [
+   "mca_#",
+   "tb_#",
+   "ob_#"
+  ],
+  "treffer": {
+   "unbekannt": 29
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "MCA_55.wav",
+   "MCA_60.wav",
+   "MCA_63.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 29,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "02 Brass/06 Designed Brass Pad/Designed Brass Pad 2.dspreset",
+  "dateien": 28,
+  "ordner": [
+   "Resources/Designed Brass Pad 2 Samples"
+  ],
+  "muster": [
+   "arco string #",
+   "f horns #",
+   "flute # -#"
+  ],
+  "treffer": {
+   "unbekannt": 28
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Arco String A#3.wav",
+   "Arco String A1.wav",
+   "Arco String B0.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 28,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/06 Designed Brass Pad/Designed Brass Pad 3.dspreset",
+  "dateien": 1,
+  "ordner": [
+   "Resources/Designed Brass Pad 3 Samples"
+  ],
+  "muster": [
+   "crunkstackhorn"
+  ],
+  "treffer": {
+   "unbekannt": 1
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "CrunkStackHorn.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 1,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "02 Brass/06 Designed Brass Pad/Designed Brass Pad 4.dspreset",
+  "dateien": 2,
+  "ordner": [
+   "Resources/Designed Brass Pad 4 Samples"
+  ],
+  "muster": [
+   "big brass hi#",
+   "big brass#"
+  ],
+  "treffer": {
+   "unbekannt": 2
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Big Brass Hi#.wav",
+   "Big Brass#.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 2,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/06 Designed Brass Pad/Designed Brass Pad 5.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Designed Brass Pad 5 Samples"
+  ],
+  "muster": [
+   "# hard trmbnes"
+  ],
+  "treffer": {
+   "unbekannt": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "A#2 Hard Trmbnes.wav",
+   "A#3 Hard Trmbnes.wav",
+   "C3 Hard Trmbnes.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 12,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/07 Brass FX/Brass Designed 1.dspreset",
+  "dateien": 1,
+  "ordner": [
+   "Resources/Brass sfz Samples"
+  ],
+  "muster": [
+   "brass sfz"
+  ],
+  "treffer": {
+   "unbekannt": 1
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Brass Sfz.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 1,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "02 Brass/07 Brass FX/Brass Designed 2.dspreset",
+  "dateien": 1,
+  "ordner": [
+   "Resources/brasswagner Samples"
+  ],
+  "muster": [
+   "wagner"
+  ],
+  "treffer": {
+   "unbekannt": 1
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "wagner.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 1,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "02 Brass/07 Brass FX/Brass Fall.dspreset",
+  "dateien": 23,
+  "ordner": [
+   "Resources/Falls Samples"
+  ],
+  "muster": [
+   "##tfa",
+   "as#tf",
+   "cs#tf"
+  ],
+  "treffer": {
+   "unbekannt": 23
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "a41tfa.wav",
+   "a52tfa.wav",
+   "as43tf.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 23,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/07 Brass FX/Brass Hit 1.dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/Brass Shot Forte S Samples"
+  ],
+  "muster": [
+   "lgbrsht##-r"
+  ],
+  "treffer": {
+   "unbekannt": 10
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "LGBRSHTF46-R.wav",
+   "LGBRSHTF48-R.wav",
+   "LGBRSHTF50-R.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 10,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "02 Brass/07 Brass FX/Brass Hit 2.dspreset",
+  "dateien": 1,
+  "ordner": [
+   "Resources/BrassHorns Samples"
+  ],
+  "muster": [
+   "brasshorns"
+  ],
+  "treffer": {
+   "unbekannt": 1
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "BrassHorns.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 1,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/07 Brass FX/Brass Hit 3.dspreset",
+  "dateien": 1,
+  "ordner": [
+   "Resources/BrassTom Samples"
+  ],
+  "muster": [
+   "brasstom"
+  ],
+  "treffer": {
+   "unbekannt": 1
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "BrassTom.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 1,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "02 Brass/07 Brass FX/Brass Hit 4.dspreset",
+  "dateien": 1,
+  "ordner": [
+   "Resources/BrassUp Samples"
+  ],
+  "muster": [
+   "brassup"
+  ],
+  "treffer": {
+   "unbekannt": 1
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "BrassUp.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 1,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "03 Woodwind/01 Flutes/01 Alto Flute - Sustain.dspreset",
+  "dateien": 21,
+  "ordner": [
+   "Resources/alto-flute-SOLO-KS-C2 Samples"
+  ],
+  "muster": [
+   "alto-flute-sus-#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 21
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 21,
+  "beispiel": [
+   "Alto-Flute-sus-A#3-PB-loop.wav",
+   "Alto-Flute-sus-A#4-PB-loop.wav",
+   "Alto-Flute-sus-A4-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 21,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "03 Woodwind/01 Flutes/02 Flute Section - Sustain.dspreset",
+  "dateien": 19,
+  "ordner": [
+   "Resources/flute-SEC-KS-C3 Samples"
+  ],
+  "muster": [
+   "ldflute_stac_#_v#_#",
+   "#_ab",
+   "#_f"
+  ],
+  "treffer": {
+   "unbekannt": 7,
+   "VPO-bearbeitet (Quelle offen)": 4,
+   "VSCO 2 CE": 8
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 12,
+  "beispiel": [
+   "4_Ab.wav",
+   "4_B.wav",
+   "4_Db.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 11,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   },
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 8,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "03 Woodwind/01 Flutes/03 Flute Solo - Staccato.dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/flute-SOLO-KS-C3 Samples"
+  ],
+  "muster": [
+   "ldflute_stac_#_v#_#",
+   "ldflute_stac_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 8,
+   "VPO-bearbeitet (Quelle offen)": 2
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 10,
+  "beispiel": [
+   "LDFlute_stac_A3_v2_rr1-PB.wav",
+   "LDFlute_stac_A4_v3_rr2-PB.wav",
+   "LDFlute_stac_A5_v1_rr1-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 8,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 2,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "03 Woodwind/01 Flutes/04 Flute Solo - Sustain 1.dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/flute-SOLO-KS-C3 Samples"
+  ],
+  "muster": [
+   "ldflute_susvib_#_v#_#",
+   "ldflute_susvib_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 8,
+   "VPO-bearbeitet (Quelle offen)": 2
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 10,
+  "beispiel": [
+   "LDFlute_susvib_A3_v1_1-PB-loop.wav",
+   "LDFlute_susvib_A4_v1_1-PB-loop.wav",
+   "LDFlute_susvib_A5_v1_1-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 8,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 2,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "03 Woodwind/01 Flutes/05 Flute Solo - Sustain 2.dspreset",
+  "dateien": 13,
+  "ordner": [
+   "Resources/Flute Sustain 2 Samples"
+  ],
+  "muster": [
+   "flute-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 13
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "flute-a3.wav",
+   "flute-a4.wav",
+   "flute-a5.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 13,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "03 Woodwind/01 Flutes/06 Piccolo - Staccato.dspreset",
+  "dateien": 5,
+  "ordner": [
+   "Resources/PiccoloStac Samples"
+  ],
+  "muster": [
+   "piccolo_#_staccato#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 5
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "piccolo_A#4_staccato1.wav",
+   "piccolo_A#5_staccato1.wav",
+   "piccolo_A#6_staccato1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 5,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "03 Woodwind/01 Flutes/07 Piccolo - Sustain.dspreset",
+  "dateien": 11,
+  "ordner": [
+   "Resources/TC - Piccolo Samples"
+  ],
+  "muster": [
+   "piccolo-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 11
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "piccolo-a4.wav",
+   "piccolo-a5.wav",
+   "piccolo-c4.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 11,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "03 Woodwind/02 Single Reeds/01 Alto Sax - Sustain.dspreset",
+  "dateien": 30,
+  "ordner": [
+   "Resources/Alto Sax Samples"
+  ],
+  "muster": [
+   "alto_sxph_novib_loud_#"
+  ],
+  "treffer": {
+   "unbekannt": 30
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "ALTO_SXPH_NOVIB_LOUD_A#3.wav",
+   "ALTO_SXPH_NOVIB_LOUD_A#4.wav",
+   "ALTO_SXPH_NOVIB_LOUD_A3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 30,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "03 Woodwind/02 Single Reeds/02 Bass Clarinet - Sustain.dspreset",
+  "dateien": 11,
+  "ordner": [
+   "Resources/bass-clarinet-SOLO-KS-C6 Samples"
+  ],
+  "muster": [
+   "bass_clarinet-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 11
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 11,
+  "beispiel": [
+   "bass_clarinet-b3-PB-loop.wav",
+   "bass_clarinet-b4-PB-loop.wav",
+   "bass_clarinet-d2-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 11,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "03 Woodwind/02 Single Reeds/03 Clarinet Section - Sustain.dspreset",
+  "dateien": 11,
+  "ordner": [
+   "Resources/clarinet-SEC-KS-C2 Samples"
+  ],
+  "muster": [
+   "#_d",
+   "#_gb",
+   "#_bb"
+  ],
+  "treffer": {
+   "unbekannt": 11
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "3_Bb.wav",
+   "3_D.wav",
+   "3_Gb.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 11,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "03 Woodwind/02 Single Reeds/04 Clarinet Solo - Staccato.dspreset",
+  "dateien": 64,
+  "ordner": [
+   "Resources/ClarinetStac Samples"
+  ],
+  "muster": [
+   "dcclar_stac_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 64
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "DCClar_stac_A#2_v1_rr1_sum.wav",
+   "DCClar_stac_A#2_v1_rr2_sum.wav",
+   "DCClar_stac_A#2_v2_rr1_sum.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 64,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "03 Woodwind/02 Single Reeds/05 Clarinet Solo - Sustain.dspreset",
+  "dateien": 26,
+  "ordner": [
+   "Resources/clarinet-SOLO-KS-C2 Samples"
+  ],
+  "muster": [
+   "#_f_mf",
+   "#_b_mf",
+   "#_f_f"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 26
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 26,
+  "beispiel": [
+   "3_A_f-PB.wav",
+   "3_A_mf-PB-loop.wav",
+   "3_B_f-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 26,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "03 Woodwind/02 Single Reeds/06 E-Flat Clarinet - Sustain.dspreset",
+  "dateien": 37,
+  "ordner": [
+   "Resources/e - Eb Clarinet Samples"
+  ],
+  "muster": [
+   "eb_clarinet_loud_#"
+  ],
+  "treffer": {
+   "unbekannt": 37
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "EB_CLARINET_LOUD_A#3.wav",
+   "EB_CLARINET_LOUD_A#4.wav",
+   "EB_CLARINET_LOUD_A#5.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 37,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/01 Bassoon - Staccato.dspreset",
+  "dateien": 46,
+  "ordner": [
+   "Resources/BassoonStac Samples"
+  ],
+  "muster": [
+   "psbassoon_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 46
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "PSBassoon_A#0_v2_rr1.wav",
+   "PSBassoon_A#0_v2_rr2.wav",
+   "PSBassoon_A1_v1_rr1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 46,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/02 Bassoon - Sustain.dspreset",
+  "dateien": 79,
+  "ordner": [
+   "Resources/bassoon-SOLO-KS-C6 Samples"
+  ],
+  "muster": [
+   "bassoon.ff.#",
+   "bassoon.mf.#",
+   "bassoon-#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 66,
+   "Sonatina (SSO)": 13
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 79,
+  "beispiel": [
+   "Bassoon.ff.A#1-PB.wav",
+   "Bassoon.ff.A#2-PB.wav",
+   "Bassoon.ff.A#3-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 66,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   },
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 13,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/03 Contrabassoon - Spiccato.dspreset",
+  "dateien": 42,
+  "ordner": [
+   "Resources/ContrabassSpic Samples"
+  ],
+  "muster": [
+   "bkctbss_spic_#_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 42
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "BKCtbss_Spic_A#0_v1_rr1.wav",
+   "BKCtbss_Spic_A#0_v1_rr2.wav",
+   "BKCtbss_Spic_A#0_v3_rr1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 42,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/04 Contrabassoon - Sustain.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/contrabassoon-SOLO-KS-C6 Samples"
+  ],
+  "muster": [
+   "contrabassoon-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 12,
+  "beispiel": [
+   "contrabassoon-a#0-PB-loop.wav",
+   "contrabassoon-a#1-PB-loop.wav",
+   "contrabassoon-a#2-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 12,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/05 Cor Anglais - Sustain.dspreset",
+  "dateien": 3,
+  "ordner": [
+   "Resources/Cor Anglais Samples"
+  ],
+  "muster": [
+   "cor anglais #"
+  ],
+  "treffer": {
+   "unbekannt": 3
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Cor Anglais D#3.wav",
+   "Cor Anglais F2.wav",
+   "Cor Anglais G3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 3,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/06 English Horn - Staccato.dspreset",
+  "dateien": 14,
+  "ordner": [
+   "Resources/english-horn-SOLO-KS-C2 Samples"
+  ],
+  "muster": [
+   "#-stac"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 14
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 14,
+  "beispiel": [
+   "A#3-stac-PB.wav",
+   "A#4-stac-PB.wav",
+   "A5-stac-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 14,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/07 English Horn - Sustain.dspreset",
+  "dateien": 9,
+  "ordner": [
+   "Resources/english-horn-SOLO-KS-C2 Samples"
+  ],
+  "muster": [
+   "english_horn-#"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 9
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 9,
+  "beispiel": [
+   "english_horn-b3-PB-loop.wav",
+   "english_horn-b4-PB-loop.wav",
+   "english_horn-d4-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VPO (Philharmonia vermutet)",
+    "dateien": 9,
+    "sicherheit": "vermutet: von Paul Battersby bearbeitet („-PB“), Name nicht in SSO/VSCO/VCSL"
+   }
+  ],
+  "urteil": "mit Einschränkung: Musik daraus erlaubt, Samples nicht „as is“ weitergeben oder verkaufen; Nennung Philharmonia Orchestra und Virtual Playing Orchestra (Paul Battersby)",
+  "lizenz": "Philharmonia-Bedingungen (vermutet)",
+  "beleg": "https://philharmonia.co.uk/audio-sound-samples/ ; ältere Bedingungen: „must not be sold or made available ‘as is’ (i.e. as samples or as a sampler instrument)“; VPO-Lizenz: „provided appropriate credit is given to creators of the content used“",
+  "massgeblich": "VPO (Philharmonia vermutet)"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/08 Oboe - Staccato.dspreset",
+  "dateien": 51,
+  "ordner": [
+   "Resources/OboeStac Samples"
+  ],
+  "muster": [
+   "oboe_stacc_#_v#_#_main"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 51
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Oboe_Stacc_A#2_v1_rr1_Main.wav",
+   "Oboe_Stacc_A#2_v1_rr2_Main.wav",
+   "Oboe_Stacc_A#2_v2_rr1_Main.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 51,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "03 Woodwind/03 Double Reeds/09 Oboe - Sustain.dspreset",
+  "dateien": 28,
+  "ordner": [
+   "Resources/c - Oboe Samples"
+  ],
+  "muster": [
+   "oboe#ff",
+   "oboe#mf"
+  ],
+  "treffer": {
+   "unbekannt": 28
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "OboeA#3ff.wav",
+   "OboeA#3mf.wav",
+   "OboeA#4ff.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 28,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "04 Keys/01 Grand Piano.dspreset",
+  "dateien": 69,
+  "ordner": [
+   "Resources/Piano Samples"
+  ],
+  "muster": [
+   "player_dyn#_#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 69
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Player_dyn1_rr1_000.wav",
+   "Player_dyn1_rr1_002.wav",
+   "Player_dyn1_rr1_004.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 69,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "04 Keys/02 Upright Piano.dspreset",
+  "dateien": 79,
+  "ordner": [
+   "Resources/VSUpright1 Samples"
+  ],
+  "muster": [
+   "ur#_#_f_#",
+   "ur#_#_mf_#",
+   "ur#_#_pp_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 79
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "UR1_C1_f_RR1.wav",
+   "UR1_C1_f_RR2.wav",
+   "UR1_C1_mf_RR2.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 79,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "04 Keys/03 Celesta.dspreset",
+  "dateien": 20,
+  "ordner": [
+   "Resources/celesta Samples"
+  ],
+  "muster": [
+   "#-hard",
+   "#-soft"
+  ],
+  "treffer": {
+   "VPO-bearbeitet (Quelle offen)": 20
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 20,
+  "beispiel": [
+   "c4-hard-PB.wav",
+   "c6-hard-PB.wav",
+   "c6-soft-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "stamperadam (Freesound)",
+    "dateien": 20,
+    "sicherheit": "belegt durch VPO-Quellenangabe, Name „celesta“"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "Freesound-Pack 6166 von stamperadam (CC0), auch von VPO so angegeben",
+  "massgeblich": "stamperadam (Freesound)"
+ },
+ {
+  "preset": "04 Keys/04 Clavichord.dspreset",
+  "dateien": 54,
+  "ordner": [
+   "Resources/Clavichord Samples"
+  ],
+  "muster": [
+   "clavichord - #",
+   "clavichord - # #",
+   "clavichord - _#"
+  ],
+  "treffer": {
+   "unbekannt": 54
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Clavichord - A#2.wav",
+   "Clavichord - A#3.wav",
+   "Clavichord - A#4.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 54,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "04 Keys/05 Organ.dspreset",
+  "dateien": 42,
+  "ordner": [
+   "Resources/Organ Samples"
+  ],
+  "muster": [
+   "nt#_man#quiet_#_#",
+   "rode_man#open_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 42
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "NT5_Man3Quiet_122_rr1.wav",
+   "NT5_Man3Quiet_125_rr1.wav",
+   "NT5_Man3Quiet_128_rr1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 42,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "04 Keys/06 Church Organ.dspreset",
+  "dateien": 21,
+  "ordner": [
+   "Resources/Church Organ 2 Samples"
+  ],
+  "muster": [
+   "church organ #"
+  ],
+  "treffer": {
+   "unbekannt": 21
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Church Organ A1.wav",
+   "Church Organ A2.wav",
+   "Church Organ A3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 21,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "04 Keys/07 Drawbar Organ.dspreset",
+  "dateien": 2,
+  "ordner": [
+   "Resources/DrawbarOrgan Samples"
+  ],
+  "muster": [
+   "drawbar organ(l)",
+   "drawbar organ(r)"
+  ],
+  "treffer": {
+   "unbekannt": 2
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Drawbar Organ(L).wav",
+   "Drawbar Organ(R).wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 2,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/01 Glockenspiel.dspreset",
+  "dateien": 18,
+  "ordner": [
+   "Resources/Glockenspiel Samples"
+  ],
+  "muster": [
+   "glock_loud_#_#",
+   "glock_medium_#_#",
+   "glock_soft_#_#"
+  ],
+  "treffer": {
+   "VCSL": 18
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "glock_loud_C5_01.wav",
+   "glock_loud_C6_01.wav",
+   "glock_loud_C7_01.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 18,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/02 Concert Harp.dspreset",
+  "dateien": 45,
+  "ordner": [
+   "Resources/Concert Harp Samples"
+  ],
+  "muster": [
+   "ksharp_#_#",
+   "ksharp_#_m#",
+   "ksharp_#_p#"
+  ],
+  "treffer": {
+   "VCSL": 45
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "KSHarp_A2_f1.wav",
+   "KSHarp_A2_mf1.wav",
+   "KSHarp_A4_f1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 45,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/03 Folk Harp.dspreset",
+  "dateien": 232,
+  "ordner": [
+   "Resources/Harp_Normal Samples"
+  ],
+  "muster": [
+   "ewharp_normal_#_v#_#"
+  ],
+  "treffer": {
+   "VCSL": 58,
+   "unbekannt": 174
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "EWHarp_Normal_A#1_v2_RR1.wav",
+   "EWHarp_Normal_A#1_v2_RR2.wav",
+   "EWHarp_Normal_A#1_v3_RR1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 174,
+    "sicherheit": "nicht zuzuordnen"
+   },
+   {
+    "quelle": "VCSL",
+    "dateien": 58,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/04 Marimba.dspreset",
+  "dateien": 30,
+  "ordner": [
+   "Resources/Marimba Samples"
+  ],
+  "muster": [
+   "marimba_hit_outrigger_#_loud_#",
+   "marimba_hit_outrigger_#_med_#",
+   "marimba_hit_outrigger_#_soft_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 10,
+   "VCSL": 20
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Marimba_hit_Outrigger_B2_loud_01.wav",
+   "Marimba_hit_Outrigger_B2_med_01.wav",
+   "Marimba_hit_Outrigger_B2_soft_01.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 20,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 10,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/05 Tubular Bells 1.dspreset",
+  "dateien": 18,
+  "ordner": [
+   "Resources/Tubular Bells 1 Samples"
+  ],
+  "muster": [
+   "chimes_#_ff_#",
+   "chimes_#_pp_#",
+   "chimes_#_p_#"
+  ],
+  "treffer": {
+   "VCSL": 18
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "chimes_A#3_ff_rr1.wav",
+   "chimes_A#3_pp_rr1.wav",
+   "chimes_C3_f_rr1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 18,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/06 Tubular Bells 2.dspreset",
+  "dateien": 22,
+  "ordner": [
+   "Resources/Tubular Bells 2 Samples"
+  ],
+  "muster": [
+   "tb_hit_#_v#_#"
+  ],
+  "treffer": {
+   "VCSL": 19,
+   "VSCO 2 CE": 3
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "TB_hit_A4_v2_1.wav",
+   "TB_hit_A4_v4_1.wav",
+   "TB_hit_B4_v2_1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 19,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 3,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/07 Tubular Bells 3.dspreset",
+  "dateien": 18,
+  "ordner": [
+   "Resources/Tubular Bells 3 - Legacy Samples"
+  ],
+  "muster": [
+   "chimes_#"
+  ],
+  "treffer": {
+   "VCSL": 18
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "chimes_A#1.wav",
+   "chimes_A1.wav",
+   "chimes_B1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 18,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/08 Tubular Bells 4.dspreset",
+  "dateien": 24,
+  "ordner": [
+   "Resources/tubular-bells Samples"
+  ],
+  "muster": [
+   "#_c_f",
+   "#_d_f",
+   "#_db_p"
+  ],
+  "treffer": {
+   "unbekannt": 24
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "3_A_f.wav",
+   "3_Ab_p.wav",
+   "3_B_p.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 24,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/09 Vibraphone - Hard Mallets.dspreset",
+  "dateien": 22,
+  "ordner": [
+   "Resources/Vibraphone - Hard Mallets Samples"
+  ],
+  "muster": [
+   "vibes_hard_#_v#_#_main"
+  ],
+  "treffer": {
+   "VCSL": 22
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Vibes_hard_A2_v2_rr1_Main.wav",
+   "Vibes_hard_A2_v3_rr1_Main.wav",
+   "Vibes_hard_A4_v2_rr1_Main.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 22,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/10 Vibraphone - Soft Mallets.dspreset",
+  "dateien": 22,
+  "ordner": [
+   "Resources/Vibraphone - Soft Mallets Samples"
+  ],
+  "muster": [
+   "vibes_soft_#_v#_#_main"
+  ],
+  "treffer": {
+   "VCSL": 22
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Vibes_soft_A2_v1_rr1_Main.wav",
+   "Vibes_soft_A2_v2_rr1_Main.wav",
+   "Vibes_soft_A4_v1_rr1_Main.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 22,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/11 Xylophone - Hard Mallets.dspreset",
+  "dateien": 16,
+  "ordner": [
+   "Resources/Xylophone - Hard Mallets Samples"
+  ],
+  "muster": [
+   "xylo_hard_#_ff_#_far",
+   "xylo_hard_#_pp_#_far"
+  ],
+  "treffer": {
+   "VCSL": 16
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Xylo_Hard_C4_ff_01_far.wav",
+   "Xylo_Hard_C4_pp_01_far.wav",
+   "Xylo_Hard_C5_ff_01_far.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 16,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/12 Xylophone - Medium Mallets.dspreset",
+  "dateien": 16,
+  "ordner": [
+   "Resources/Xylophone - Medium Mallets Samples"
+  ],
+  "muster": [
+   "xylo_medium_#_ff_#_far",
+   "xylo_medium_#_pp_#_far"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 8,
+   "VCSL": 8
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Xylo_Medium_C4_ff_01_far.wav",
+   "Xylo_Medium_C4_pp_01_far.wav",
+   "Xylo_Medium_C5_ff_01_far.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 8,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "VCSL",
+    "dateien": 8,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/01 Tuned Percussion/13 Xylophone - Soft Mallets.dspreset",
+  "dateien": 16,
+  "ordner": [
+   "Resources/Xylophone - Soft Mallets Samples"
+  ],
+  "muster": [
+   "xylo_soft_#_ff_#_far",
+   "xylo_soft_#_pp_#_far"
+  ],
+  "treffer": {
+   "VCSL": 16
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Xylo_Soft_C4_ff_01_far.wav",
+   "Xylo_Soft_C4_pp_01_far.wav",
+   "Xylo_Soft_C5_ff_01_far.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VCSL",
+    "dateien": 16,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://github.com/sgossner/VCSL (Lizenz CC0-1.0 laut GitHub)",
+  "massgeblich": "VCSL"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/01 Cymbals & Gongs.dspreset",
+  "dateien": 28,
+  "ordner": [
+   "Resources/TC - Cymbals _ Gongs Samples"
+  ],
+  "muster": [
+   "#__ltibbits__crash-a-custom-#-bell",
+   "#__ltibbits__crash-a-custom-#-choke",
+   "#__ltibbits__crash-a-custom-#-high-vol"
+  ],
+  "treffer": {
+   "unbekannt": 20,
+   "Sonatina (SSO)": 8
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "16246__ltibbits__crash-a-custom-18-bell.wav",
+   "16247__ltibbits__crash-a-custom-18-choke.wav",
+   "16248__ltibbits__crash-a-custom-18-high-vol.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Freesound (je Datei)",
+    "dateien": 20,
+    "sicherheit": "belegt (Freesound-ID im Dateinamen), Lizenz je Datei offen"
+   },
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 8,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "ungeklärt bis zur Einzelprüfung jeder Freesound-ID",
+  "lizenz": "je Datei verschieden (CC0, CC BY, CC BY-NC)",
+  "beleg": "https://freesound.org (Lizenz je Klang auf der Seite des Klangs)",
+  "massgeblich": "Freesound (je Datei)"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/02 Drums.dspreset",
+  "dateien": 36,
+  "ordner": [
+   "Resources/bassdrum-snare-cymbals Samples"
+  ],
+  "muster": [
+   "bdrumnewhit_v#_#",
+   "snar#-hitsn_v#_#",
+   "snar#-taps_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 25,
+   "Sonatina (SSO)": 11
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 33,
+  "beispiel": [
+   "BDrumNewhit_v5_rr1_Sum-PB.wav",
+   "BDrumNewhit_v5_rr2_Sum-PB.wav",
+   "BDrumNewhit_v7_rr1_Sum-PB.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 25,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 11,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/03 Orchestral Chimes.dspreset",
+  "dateien": 19,
+  "ordner": [
+   "Resources/TC - Orchestral Chimes Samples"
+  ],
+  "muster": [
+   "chimes-#",
+   "tube mf",
+   "tube mp"
+  ],
+  "treffer": {
+   "unbekannt": 2,
+   "Sonatina (SSO)": 17
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Tube mf.wav",
+   "Tube mp.wav",
+   "bar_chimes-a.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 17,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "unbekannt",
+    "dateien": 2,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/04 Shakers.dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/TC - Shakers Samples"
+  ],
+  "muster": [
+   "small swish#",
+   "large loud",
+   "large medium"
+  ],
+  "treffer": {
+   "unbekannt": 10
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Large Loud.wav",
+   "Large Medium.wav",
+   "Large Soft.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 10,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/05 Sleigh Bells.dspreset",
+  "dateien": 2,
+  "ordner": [
+   "Resources/TC - Sleigh Bells Samples"
+  ],
+  "muster": [
+   "sbo hit f",
+   "sbo hit mp"
+  ],
+  "treffer": {
+   "unbekannt": 2
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "SBO Hit f.wav",
+   "SBO Hit mp.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 2,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/06 Temple Blocks.dspreset",
+  "dateien": 20,
+  "ordner": [
+   "Resources/TC - Temple Blocks Samples"
+  ],
+  "muster": [
+   "temple block # f",
+   "temple block # mf",
+   "temple block # mp"
+  ],
+  "treffer": {
+   "unbekannt": 20
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Temple Block 1 f.wav",
+   "Temple Block 1 mf.wav",
+   "Temple Block 1 mp.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 20,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/07 Timpani - Hit & Rise.dspreset",
+  "dateien": 30,
+  "ordner": [
+   "Resources/TC - Timpani Samples"
+  ],
+  "muster": [
+   "timpani-f-lh-#",
+   "timpani-f-rh-#",
+   "timpani-p-lh-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 30
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "timpani-f-lh-a1.wav",
+   "timpani-f-lh-c1.wav",
+   "timpani-f-lh-c2.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 30,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/08 Timpani - Hit & Rolls.dspreset",
+  "dateien": 38,
+  "ordner": [
+   "Resources/Timpani Samples"
+  ],
+  "muster": [
+   "timpani#_hit_v#_#",
+   "timpani#_roll_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 38
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Timpani1_Hit_v1_rr1_Sum.wav",
+   "Timpani1_Hit_v1_rr2_Sum.wav",
+   "Timpani1_Hit_v3_rr1_Sum.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 38,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei ohne Nennung (Nennung erbeten)",
+  "lizenz": "CC0 1.0",
+  "beleg": "https://versilian-studios.com/vsco-community/ („The library is under a Creative Commons 0 (i.e. public domain) license.“); Repository-LICENSE CC0 1.0",
+  "massgeblich": "VSCO 2 CE"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/09 Triangle.dspreset",
+  "dateien": 10,
+  "ordner": [
+   "Resources/TC - Triangle Samples"
+  ],
+  "muster": [
+   "triangle-hlf-opn-rr#",
+   "triangle-mtd-rr#",
+   "triangle-opn-rr#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 10
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "triangle-hlf-opn-rr1.wav",
+   "triangle-hlf-opn-rr2.wav",
+   "triangle-hlf-opn-rr3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 10,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/10 Percussion Set 1.dspreset",
+  "dateien": 83,
+  "ordner": [
+   "Resources/ETHNIC Samples"
+  ],
+  "muster": [
+   "orch snare #",
+   "agogobells hi",
+   "agogobells lo"
+  ],
+  "treffer": {
+   "unbekannt": 83
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "AgogoBells Hi.wav",
+   "AgogoBells Lo.wav",
+   "Atarigane.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 83,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/11 Percussion Set 2.dspreset",
+  "dateien": 227,
+  "ordner": [
+   "Resources/Percussion Samples"
+  ],
+  "muster": [
+   "timpani#_hit_v#_#",
+   "bdrumnewhit_v#_#",
+   "snar#-hitsn_v#_#"
+  ],
+  "treffer": {
+   "VSCO 2 CE": 205,
+   "unbekannt": 16,
+   "VCSL": 6
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Anvil_Hit1_v1_Sum.wav",
+   "Anvil_Hit1_v2_Sum.wav",
+   "Anvil_Hit1_v3_Sum.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "VSCO 2 CE",
+    "dateien": 205,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   },
+   {
+    "quelle": "unbekannt",
+    "dateien": 16,
+    "sicherheit": "nicht zuzuordnen"
+   },
+   {
+    "quelle": "VCSL",
+    "dateien": 6,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "05 Percussion/02 Untuned Percussion/12 Percussion Set 3.dspreset",
+  "dateien": 74,
+  "ordner": [
+   "Resources/Percussion 2 Samples"
+  ],
+  "muster": [
+   "concerttom # ff",
+   "concerttom # f",
+   "concerttom # mf"
+  ],
+  "treffer": {
+   "unbekannt": 74
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Almglocken Hi f.wav",
+   "Almglocken Lowf.wav",
+   "Anvil Hi 1.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 74,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "06 Choir/01 Male Choir Sustain.dspreset",
+  "dateien": 19,
+  "ordner": [
+   "Resources/Choir Samples"
+  ],
+  "muster": [
+   "chorus-male-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 19
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 19,
+  "beispiel": [
+   "chorus-male-a#2-PB-loop.wav",
+   "chorus-male-a2-PB-loop.wav",
+   "chorus-male-a3-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 19,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "06 Choir/02 Female Choir Sustain.dspreset",
+  "dateien": 18,
+  "ordner": [
+   "Resources/Choir Samples"
+  ],
+  "muster": [
+   "chorus-female-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 18
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 18,
+  "beispiel": [
+   "chorus-female-a#4-PB-loop.wav",
+   "chorus-female-a#5-PB-loop.wav",
+   "chorus-female-a4-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 18,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "06 Choir/03 Mixed Choir Sustain.dspreset",
+  "dateien": 37,
+  "ordner": [
+   "Resources/Choir Samples"
+  ],
+  "muster": [
+   "chorus-male-#",
+   "chorus-female-#"
+  ],
+  "treffer": {
+   "Sonatina (SSO)": 37
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 37,
+  "beispiel": [
+   "chorus-female-a#4-PB-loop.wav",
+   "chorus-female-a#5-PB-loop.wav",
+   "chorus-female-a4-PB-loop.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "Sonatina (SSO)",
+    "dateien": 37,
+    "sicherheit": "belegt (Dateiname im Quellbaum)"
+   }
+  ],
+  "urteil": "frei mit Nennung (Mattias Westlund, Sonatina Symphonic Orchestra); Einschränkung: nicht für Werbung, unveränderte Weitergabe der Samples nur nicht-kommerziell",
+  "lizenz": "CC Sampling Plus 1.0",
+  "beleg": "http://sso.mattiaswestlund.net/ ; Lizenz laut Virtual Playing Orchestra: „Creative Commons Sampling Plus 1.0 license“",
+  "massgeblich": "Sonatina (SSO)"
+ },
+ {
+  "preset": "06 Choir/04 Choral Aahhs.dspreset",
+  "dateien": 18,
+  "ordner": [
+   "Resources/Choral Aahhs Samples"
+  ],
+  "muster": [
+   "choral aahs #"
+  ],
+  "treffer": {
+   "unbekannt": 18
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Choral Aahs A1.wav",
+   "Choral Aahs A2.wav",
+   "Choral Aahs A3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 18,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "06 Choir/05 Florestan Ahh Choir.dspreset",
+  "dateien": 12,
+  "ordner": [
+   "Resources/Florestan Ahh Choir Samples"
+  ],
+  "muster": [
+   "choir-##"
+  ],
+  "treffer": {
+   "unbekannt": 12
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Choir-A21.wav",
+   "Choir-A31.wav",
+   "Choir-A51.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 12,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "06 Choir/06 Irie Choir.dspreset",
+  "dateien": 9,
+  "ordner": [
+   "Resources/InChoirIrie Samples"
+  ],
+  "muster": [
+   "vox #",
+   "vox e#"
+  ],
+  "treffer": {
+   "unbekannt": 9
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Vox A2.wav",
+   "Vox A3.wav",
+   "Vox C3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 9,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "06 Choir/07 Spacy Aah.dspreset",
+  "dateien": 6,
+  "ordner": [
+   "Resources/FS1R Spacy Aah Samples"
+  ],
+  "muster": [
+   "spacyaah #"
+  ],
+  "treffer": {
+   "unbekannt": 6
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "spacyaah C1.wav",
+   "spacyaah C2.wav",
+   "spacyaah C3.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 6,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "07 Orchestra Hit/Orchestra Hit 1.dspreset",
+  "dateien": 86,
+  "ordner": [
+   "Resources/Orchestra Hit 1 Samples"
+  ],
+  "muster": [
+   "orchit#"
+  ],
+  "treffer": {
+   "unbekannt": 86
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "ORChit100.wav",
+   "ORChit101.wav",
+   "ORChit102.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 86,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ },
+ {
+  "preset": "07 Orchestra Hit/Orchestra Hit 2.dspreset",
+  "dateien": 11,
+  "ordner": [
+   "Resources/Orchestra Hit 2 Samples"
+  ],
+  "muster": [
+   "orchhit #"
+  ],
+  "treffer": {
+   "unbekannt": 11
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Orchhit C2.wav",
+   "Orchhit C3.wav",
+   "Orchhit C4.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 11,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "07 Orchestra Hit/Orchestra Hit 3.dspreset",
+  "dateien": 24,
+  "ordner": [
+   "Resources/Orchestra Hit 3 Samples"
+  ],
+  "muster": [
+   "nois# orch hit #-"
+  ],
+  "treffer": {
+   "unbekannt": 24
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Nois3 Orch Hit 048-.wav",
+   "Nois3 Orch Hit 049-.wav",
+   "Nois3 Orch Hit 050-.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "SoundFont/Synthesizer (unbekannt)",
+    "dateien": 24,
+    "sicherheit": "vermutet (Namensmuster)"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "Namen wie „Choral Aahs“, „Florestan“, „FS1R“, „Church Organ“, „Orchhit“ deuten auf SoundFonts bzw. gesampelte Synthesizer ohne belegte Lizenz",
+  "massgeblich": "SoundFont/Synthesizer (unbekannt)"
+ },
+ {
+  "preset": "07 Orchestra Hit/Orchestra Hit 4.dspreset",
+  "dateien": 22,
+  "ordner": [
+   "Resources/Orchestra Hit 4 Samples"
+  ],
+  "muster": [
+   "vls_#_so#_r#",
+   "vls_#_r#_so#",
+   "vcs_#_l#_m#"
+  ],
+  "treffer": {
+   "unbekannt": 22
+  },
+  "groesse_gleich": 0,
+  "vpo_pb": 0,
+  "beispiel": [
+   "Vcs_d4_l3_m4.wav",
+   "Vcs_f3_r3_sod3.wav",
+   "Vcs_m2_x_m2.wav"
+  ],
+  "quellen": [
+   {
+    "quelle": "unbekannt",
+    "dateien": 22,
+    "sicherheit": "nicht zuzuordnen"
+   }
+  ],
+  "urteil": "ungeklärt, nicht verwenden",
+  "lizenz": "unbekannt",
+  "beleg": "–",
+  "massgeblich": "unbekannt"
+ }
+]

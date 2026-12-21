@@ -1,0 +1,148 @@
+{
+ "datei": "walzer/walzer-spieluhr-38-60.mp3",
+ "stueck": "walzer",
+ "profil": "spieluhr",
+ "takte": [
+  38,
+  60
+ ],
+ "wav": {
+  "dauer_s": 29.33,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -20.6,
+  "true_peak_dbtp": -2.7,
+  "stille_vorn_s": 0.012,
+  "erster_ton_s": 0.016,
+  "stille_hinten_s": 0.823,
+  "klicks": {
+   "kandidaten": 22,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 29.33,
+  "spitze_dbfs": -5.11,
+  "geclippt": 0,
+  "lufs": -18.2,
+  "true_peak_dbtp": -2.0,
+  "stille_vorn_s": 0.012,
+  "erster_ton_s": 0.013,
+  "stille_hinten_s": 0.833,
+  "klicks": {
+   "kandidaten": 22,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "a4",
+   "d5",
+   "f#5",
+   "g5",
+   "f#5"
+  ],
+  "erwartet_midi": [
+   81,
+   86,
+   90,
+   91,
+   90
+  ],
+  "fassung_midi": [
+   81,
+   86,
+   90,
+   91,
+   90
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 12
+ },
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 45,
+   "richtig": 45,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Horn 1": {
+   "gemessen": 26,
+   "richtig": 26,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 42,
+   "richtig": 39,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     50,
+     94,
+     93.0,
+     ""
+    ],
+    [
+     51,
+     98,
+     100.01,
+     ""
+    ],
+    [
+     51,
+     97,
+     100.01,
+     ""
+    ]
+   ]
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 0,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 1,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 111,
+  "takt": 38,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.016,
+  "erster_ton_s_mp3": 0.013,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.838,
+  "minimum": 0.026,
+  "takte_ohne_verschiebung": 21,
+  "takte": 23,
+  "abweichend": [
+   [
+    41,
+    0.026,
+    3
+   ],
+   [
+    57,
+    0.027,
+    3
+   ]
+  ]
+ }
+}

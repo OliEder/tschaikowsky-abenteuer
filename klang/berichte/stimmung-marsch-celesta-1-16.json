@@ -1,0 +1,37 @@
+{
+ "datei": "marsch-celesta-1-16",
+ "instrumente": {
+  "Celesta tief": {
+   "mittel": {
+    "n": 44,
+    "mittel": -0.2,
+    "median": -0.1,
+    "min": -0.4,
+    "max": 0.1
+   }
+  },
+  "Celesta": {
+   "hoch": {
+    "n": 25,
+    "mittel": -0.6,
+    "median": -0.7,
+    "min": -0.7,
+    "max": -0.2
+   },
+   "mittel": {
+    "n": 21,
+    "mittel": -0.1,
+    "median": 0.0,
+    "min": -0.7,
+    "max": 0.1
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 62,
+  "mittel": -0.4,
+  "median": -1.0
+ },
+ "anteil_ueber_4khz_db": -32.5,
+ "schwerpunkt_hz": 538.0
+}

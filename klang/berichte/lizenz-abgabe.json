@@ -1,0 +1,1222 @@
+{
+ "neu": {
+  "rohrfloeten/rohrfloeten-orchester-1-18.mp3": {
+   "im_projekt": true,
+   "alt_gleich_projekt": true,
+   "alt": {
+    "dauer_s": 31.919,
+    "lufs": -18.7,
+    "true_peak_dbtp": -2.4,
+    "erster_ton_s": 0.03,
+    "stille_vorn_s": 0.029,
+    "klicks": 0,
+    "groesse": 383730,
+    "zeiten": {
+     "toene": 101,
+     "gemessen": 100,
+     "median_ms": 5.0,
+     "max_ms": 105.0,
+     "ueber_80": 7
+    }
+   },
+   "neu": {
+    "dauer_s": 31.915,
+    "lufs": -18.7,
+    "true_peak_dbtp": -2.4,
+    "erster_ton_s": 0.03,
+    "stille_vorn_s": 0.029,
+    "klicks": 0,
+    "groesse": 383730,
+    "zeiten": {
+     "toene": 101,
+     "gemessen": 98,
+     "median_ms": 5.0,
+     "max_ms": 93.1,
+     "ueber_80": 7
+    }
+   },
+   "zeiten_eintrag_gleich_projekt": true,
+   "zeiten_gueltig": true,
+   "unbelegt_alt": {
+    "Flöte 3": [
+     "LDFlute_susvib_C3-PB-loop.wav",
+     "LDFlute_susvib_C4_v1_2-PB-loop.wav",
+     "LDFlute_susvib_E3-PB-loop.wav"
+    ]
+   },
+   "unbelegt_neu": {},
+   "quelle_neu": {
+    "Flöte 3": [
+     "VSCO 2 CE"
+    ]
+   }
+  },
+  "rohrfloeten/rohrfloeten-floeten-3-18.mp3": {
+   "im_projekt": true,
+   "alt_gleich_projekt": true,
+   "alt": {
+    "dauer_s": 28.504,
+    "lufs": -18.4,
+    "true_peak_dbtp": -2.4,
+    "erster_ton_s": 0.017,
+    "stille_vorn_s": 0.017,
+    "klicks": 0,
+    "groesse": 342979,
+    "zeiten": {
+     "toene": 101,
+     "gemessen": 99,
+     "median_ms": 4.2,
+     "max_ms": 90.5,
+     "ueber_80": 5
+    }
+   },
+   "neu": {
+    "dauer_s": 28.482,
+    "lufs": -18.4,
+    "true_peak_dbtp": -2.4,
+    "erster_ton_s": 0.017,
+    "stille_vorn_s": 0.017,
+    "klicks": 0,
+    "groesse": 342666,
+    "zeiten": {
+     "toene": 101,
+     "gemessen": 97,
+     "median_ms": 3.8,
+     "max_ms": 90.5,
+     "ueber_80": 5
+    }
+   },
+   "zeiten_eintrag_gleich_projekt": true,
+   "zeiten_gueltig": true,
+   "unbelegt_alt": {
+    "Flöte 3": [
+     "LDFlute_susvib_C3-PB-loop.wav",
+     "LDFlute_susvib_C4_v1_2-PB-loop.wav",
+     "LDFlute_susvib_E3-PB-loop.wav"
+    ]
+   },
+   "unbelegt_neu": {},
+   "quelle_neu": {
+    "Flöte 3": [
+     "VSCO 2 CE"
+    ]
+   }
+  },
+  "zuckerfee/zuckerfee-orchester-1-16.mp3": {
+   "im_projekt": true,
+   "alt_gleich_projekt": true,
+   "alt": {
+    "dauer_s": 31.096,
+    "lufs": -18.3,
+    "true_peak_dbtp": -2.8,
+    "erster_ton_s": 0.034,
+    "stille_vorn_s": 0.028,
+    "klicks": 0,
+    "groesse": 374013,
+    "zeiten": {
+     "toene": 60,
+     "gemessen": 60,
+     "median_ms": 3.7,
+     "max_ms": 9.3,
+     "ueber_80": 0
+    }
+   },
+   "neu": {
+    "dauer_s": 31.093,
+    "lufs": -18.3,
+    "true_peak_dbtp": -2.6,
+    "erster_ton_s": 0.034,
+    "stille_vorn_s": 0.028,
+    "klicks": 0,
+    "groesse": 374013,
+    "zeiten": {
+     "toene": 60,
+     "gemessen": 60,
+     "median_ms": 3.7,
+     "max_ms": 9.3,
+     "ueber_80": 0
+    }
+   },
+   "zeiten_eintrag_gleich_projekt": true,
+   "zeiten_gueltig": true,
+   "unbelegt_alt": {
+    "Bassklarinette": [
+     "bass_clarinet-d3-PB-loop.wav",
+     "bass_clarinet-f2-PB-loop.wav",
+     "bass_clarinet-f3-PB-loop.wav",
+     "bass_clarinet-g#2-PB-loop.wav"
+    ]
+   },
+   "unbelegt_neu": {},
+   "quelle_neu": {
+    "Bassklarinette": [
+     "Sonatina"
+    ]
+   }
+  },
+  "ouverture/ouverture-orchester-1-32.mp3": {
+   "im_projekt": true,
+   "alt_gleich_projekt": true,
+   "alt": {
+    "dauer_s": 35.106,
+    "lufs": -18.3,
+    "true_peak_dbtp": -2.3,
+    "erster_ton_s": 0.013,
+    "stille_vorn_s": 0.013,
+    "klicks": 0,
+    "groesse": 421973,
+    "zeiten": {
+     "toene": 164,
+     "gemessen": 162,
+     "median_ms": 4.5,
+     "max_ms": 113.0,
+     "ueber_80": 5
+    }
+   },
+   "neu": {
+    "dauer_s": 35.106,
+    "lufs": -18.3,
+    "true_peak_dbtp": -2.3,
+    "erster_ton_s": 0.013,
+    "stille_vorn_s": 0.013,
+    "klicks": 0,
+    "groesse": 421973,
+    "zeiten": {
+     "toene": 164,
+     "gemessen": 159,
+     "median_ms": 4.6,
+     "max_ms": 81.1,
+     "ueber_80": 2
+    }
+   },
+   "zeiten_eintrag_gleich_projekt": true,
+   "zeiten_gueltig": true,
+   "unbelegt_alt": {
+    "Bratschen (Sektion)": [
+     "ViolaEns_susvib_F3_v2_1-PB-loop.wav"
+    ],
+    "Flöte 1": [
+     "LDFlute_susvib_C4_v1_2-PB-loop.wav"
+    ],
+    "Flöte 2": [
+     "LDFlute_susvib_C4_v1_2-PB-loop.wav"
+    ]
+   },
+   "unbelegt_neu": {},
+   "quelle_neu": {
+    "Bratschen (Sektion)": [
+     "VSCO 2 CE"
+    ],
+    "Flöte 1": [
+     "VSCO 2 CE"
+    ],
+    "Flöte 2": [
+     "VSCO 2 CE"
+    ]
+   }
+  },
+  "ouverture/ouverture-streicher-1-32.mp3": {
+   "im_projekt": true,
+   "alt_gleich_projekt": true,
+   "alt": {
+    "dauer_s": 35.05,
+    "lufs": -18.3,
+    "true_peak_dbtp": -2.2,
+    "erster_ton_s": 0.013,
+    "stille_vorn_s": 0.013,
+    "klicks": 0,
+    "groesse": 421346,
+    "zeiten": {
+     "toene": 101,
+     "gemessen": 97,
+     "median_ms": 6.6,
+     "max_ms": 113.0,
+     "ueber_80": 4
+    }
+   },
+   "neu": {
+    "dauer_s": 35.05,
+    "lufs": -18.3,
+    "true_peak_dbtp": -2.4,
+    "erster_ton_s": 0.013,
+    "stille_vorn_s": 0.013,
+    "klicks": 0,
+    "groesse": 421346,
+    "zeiten": {
+     "toene": 101,
+     "gemessen": 97,
+     "median_ms": 5.3,
+     "max_ms": 107.0,
+     "ueber_80": 2
+    }
+   },
+   "zeiten_eintrag_gleich_projekt": true,
+   "zeiten_gueltig": true,
+   "unbelegt_alt": {
+    "Bratschen (Sektion)": [
+     "ViolaEns_susvib_F3_v2_1-PB-loop.wav"
+    ]
+   },
+   "unbelegt_neu": {},
+   "quelle_neu": {
+    "Bratschen (Sektion)": [
+     "VSCO 2 CE"
+    ]
+   }
+  },
+  "trepak/trepak-orchester-1-48.mp3": {
+   "im_projekt": false,
+   "alt_gleich_projekt": false,
+   "alt": {
+    "dauer_s": 40.262,
+    "lufs": -18.4,
+    "true_peak_dbtp": -2.3,
+    "erster_ton_s": 0.01,
+    "stille_vorn_s": 0.008,
+    "klicks": 0,
+    "groesse": 484040,
+    "zeiten": {
+     "toene": 195,
+     "gemessen": 190,
+     "median_ms": 7.5,
+     "max_ms": 86.5,
+     "ueber_80": 3
+    }
+   },
+   "neu": {
+    "dauer_s": 40.262,
+    "lufs": -18.4,
+    "true_peak_dbtp": -2.5,
+    "erster_ton_s": 0.01,
+    "stille_vorn_s": 0.008,
+    "klicks": 0,
+    "groesse": 484040,
+    "zeiten": {
+     "toene": 195,
+     "gemessen": 189,
+     "median_ms": 7.3,
+     "max_ms": 93.1,
+     "ueber_80": 4
+    }
+   },
+   "zeiten_eintrag_gleich_projekt": false,
+   "zeiten_gueltig": true,
+   "unbelegt_alt": {
+    "Bassklarinette": [
+     "bass_clarinet-d3-PB-loop.wav",
+     "bass_clarinet-d4-PB-loop.wav",
+     "bass_clarinet-f2-PB-loop.wav",
+     "bass_clarinet-f3-PB-loop.wav",
+     "bass_clarinet-g#2-PB-loop.wav",
+     "bass_clarinet-g#3-PB-loop.wav"
+    ],
+    "Bratschen (Sektion)": [
+     "ViolaEns_susvib_D2_v2_1-PB-loop.wav",
+     "ViolaEns_susvib_F3_v2_1-PB-loop.wav",
+     "Violas_spic_C2_v2_rr1-PB.wav"
+    ],
+    "Celli (Sektion)": [
+     "spic_A2_v2_RR1-PB.wav"
+    ],
+    "Flöte 1": [
+     "LDFlute_susvib_C4_v1_2-PB-loop.wav",
+     "LDFlute_susvib_E3-PB-loop.wav"
+    ]
+   },
+   "unbelegt_neu": {},
+   "quelle_neu": {
+    "Bassklarinette": [
+     "Sonatina"
+    ],
+    "Bratschen (Sektion)": [
+     "VSCO 2 CE"
+    ],
+    "Celli (Sektion)": [
+     "VSCO 2 CE"
+    ],
+    "Flöte 1": [
+     "VSCO 2 CE"
+    ]
+   }
+  }
+ },
+ "projekt": {
+  "marsch/marsch-drehorgel-1-16.mp3": {
+   "instrumente": {
+    "Fagotte": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 10,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Flöten": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 6,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Klarinetten": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 5,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "marsch/marsch-klavier-1-16.mp3": {
+   "instrumente": {
+    "Klavier links": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 19,
+     "ueber_ds": 19,
+     "unbelegt": []
+    },
+    "Klavier rechts": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 10,
+     "ueber_ds": 10,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "marsch/marsch-orchester-1-16.mp3": {
+   "instrumente": {
+    "Becken": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 1,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Celli pizz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 11,
+     "ueber_ds": 11,
+     "unbelegt": []
+    },
+    "Fagotte": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Flöten": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Horn 1": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 2,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Horn 2": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Horn 3": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Horn 4": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Klarinette 1": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Klarinette 2": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Klarinetten": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 5,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Kontrabässe pizz": {
+     "quellen": [
+      "Sonatina"
+     ],
+     "dateien": 5,
+     "ueber_ds": 5,
+     "unbelegt": []
+    },
+    "Oboen": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Posaunen": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 1,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Trompete 1": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 7,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Trompete 2": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 7,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Violinen": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 22,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Violinen II": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 23,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "marsch/marsch-spieluhr-1-16.mp3": {
+   "instrumente": {
+    "Glockenspiel": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Glockenspiel Glanz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Spieluhr tief": {
+     "quellen": [
+      "Freesound stamperadam"
+     ],
+     "dateien": 5,
+     "ueber_ds": 5,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "marsch/marsch-summen-1-16.mp3": {
+   "instrumente": {
+    "Stimme": {
+     "quellen": [
+      "VocalSet"
+     ],
+     "dateien": 23,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "ouverture/ouverture-klavier-1-32.mp3": {
+   "instrumente": {
+    "Klavier links": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 12,
+     "ueber_ds": 12,
+     "unbelegt": []
+    },
+    "Klavier rechts": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 10,
+     "ueber_ds": 10,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "ouverture/ouverture-orchester-1-32.mp3": {
+   "instrumente": {
+    "Bratschen (Sektion)": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 19,
+     "ueber_ds": 19,
+     "unbelegt": [
+      [
+       "ViolaEns_susvib_F3_v2_1-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.699)"
+      ]
+     ]
+    },
+    "Flöte 1": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 6,
+     "ueber_ds": 6,
+     "unbelegt": [
+      [
+       "LDFlute_susvib_C4_v1_2-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.842)"
+      ]
+     ]
+    },
+    "Flöte 2": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 3,
+     "unbelegt": [
+      [
+       "LDFlute_susvib_C4_v1_2-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.842)"
+      ]
+     ]
+    },
+    "Klarinette 1": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 6,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Klarinette 2": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 1,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Oboe": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 1,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Oboe 2": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 2,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Violinen": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 29,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Violinen II": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 27,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": false,
+   "neu_gerendert": true
+  },
+  "ouverture/ouverture-streicher-1-32.mp3": {
+   "instrumente": {
+    "Bratschen (Sektion)": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 19,
+     "ueber_ds": 19,
+     "unbelegt": [
+      [
+       "ViolaEns_susvib_F3_v2_1-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.699)"
+      ]
+     ]
+    },
+    "Violinen": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 32,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Violinen II": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 28,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": false,
+   "neu_gerendert": true
+  },
+  "ouverture/ouverture-summen-1-32.mp3": {
+   "instrumente": {
+    "Stimme": {
+     "quellen": [
+      "VocalSet"
+     ],
+     "dateien": 23,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "rohrfloeten/rohrfloeten-floeten-3-18.mp3": {
+   "instrumente": {
+    "Flöte 3": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 7,
+     "ueber_ds": 7,
+     "unbelegt": [
+      [
+       "LDFlute_susvib_C3-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.387, nach Umrechnen um 2 Cent 0.468)"
+      ],
+      [
+       "LDFlute_susvib_C4_v1_2-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.842)"
+      ],
+      [
+       "LDFlute_susvib_E3-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.346)"
+      ]
+     ]
+    },
+    "Flöten": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 12,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": false,
+   "neu_gerendert": true
+  },
+  "rohrfloeten/rohrfloeten-klavier-1-18.mp3": {
+   "instrumente": {
+    "Klavier links": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 12,
+     "ueber_ds": 12,
+     "unbelegt": []
+    },
+    "Klavier rechts": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 11,
+     "ueber_ds": 11,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "rohrfloeten/rohrfloeten-orchester-1-18.mp3": {
+   "instrumente": {
+    "Bratschen pizz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 9,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Celli pizz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 8,
+     "ueber_ds": 8,
+     "unbelegt": []
+    },
+    "Fagotte": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Flöte 3": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 7,
+     "ueber_ds": 7,
+     "unbelegt": [
+      [
+       "LDFlute_susvib_C3-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.387, nach Umrechnen um 2 Cent 0.468)"
+      ],
+      [
+       "LDFlute_susvib_C4_v1_2-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.842)"
+      ],
+      [
+       "LDFlute_susvib_E3-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit VSCO 2 CE (Korrelation 0.346)"
+      ]
+     ]
+    },
+    "Flöten": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 12,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Kontrabässe pizz": {
+     "quellen": [
+      "Sonatina"
+     ],
+     "dateien": 3,
+     "ueber_ds": 3,
+     "unbelegt": []
+    },
+    "Violinen": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Violinen II": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 2,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": false,
+   "neu_gerendert": true
+  },
+  "rohrfloeten/rohrfloeten-summen-3-18.mp3": {
+   "instrumente": {
+    "Stimme": {
+     "quellen": [
+      "VocalSet"
+     ],
+     "dateien": 15,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "walzer/walzer-klavier-34-60.mp3": {
+   "instrumente": {
+    "Klavier links": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 14,
+     "ueber_ds": 14,
+     "unbelegt": []
+    },
+    "Klavier rechts": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 10,
+     "ueber_ds": 10,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "walzer/walzer-orchester-34-60.mp3": {
+   "instrumente": {
+    "Bratschen (Sektion)": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 7,
+     "ueber_ds": 7,
+     "unbelegt": []
+    },
+    "Celli (Sektion)": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 12,
+     "ueber_ds": 6,
+     "unbelegt": []
+    },
+    "Horn 1": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Horn 2": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 6,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Horn 3": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Horn 4": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Klarinette 1": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 9,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Klarinette 2": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 1,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Kontrabässe pizz": {
+     "quellen": [
+      "Sonatina"
+     ],
+     "dateien": 4,
+     "ueber_ds": 4,
+     "unbelegt": []
+    },
+    "Violinen": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Violinen II": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 14,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "walzer/walzer-spieluhr-38-60.mp3": {
+   "instrumente": {
+    "Glockenspiel": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 5,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Glockenspiel Glanz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 5,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Spieluhr tief": {
+     "quellen": [
+      "Freesound stamperadam"
+     ],
+     "dateien": 3,
+     "ueber_ds": 3,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "walzer/walzer-summen-38-60.mp3": {
+   "instrumente": {
+    "Stimme": {
+     "quellen": [
+      "VocalSet"
+     ],
+     "dateien": 25,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "zuckerfee/zuckerfee-klavier-1-16.mp3": {
+   "instrumente": {
+    "Klavier links": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 14,
+     "ueber_ds": 14,
+     "unbelegt": []
+    },
+    "Klavier rechts": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 4,
+     "ueber_ds": 4,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "zuckerfee/zuckerfee-orchester-1-16.mp3": {
+   "instrumente": {
+    "Bassklarinette": {
+     "quellen": [
+      "Sonatina"
+     ],
+     "dateien": 4,
+     "ueber_ds": 4,
+     "unbelegt": [
+      [
+       "bass_clarinet-d3-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit Sonatina (Korrelation 0.39, nach Umrechnen um 4 Cent 0.644)"
+      ],
+      [
+       "bass_clarinet-f2-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit Sonatina (Korrelation 0.542, nach Umrechnen um 4 Cent 0.758)"
+      ],
+      [
+       "bass_clarinet-f3-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit Sonatina (Korrelation 0.306, nach Umrechnen um 6.75 Cent 0.967)"
+      ],
+      [
+       "bass_clarinet-g#2-PB-loop.wav",
+       "DS-Datei **nicht deckungsgleich** mit Sonatina (Korrelation 0.683, nach Umrechnen um -1.75 Cent 0.769)"
+      ]
+     ]
+    },
+    "Bratschen pizz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 8,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Celesta": {
+     "quellen": [
+      "Freesound stamperadam"
+     ],
+     "dateien": 7,
+     "ueber_ds": 7,
+     "unbelegt": []
+    },
+    "Celesta tief": {
+     "quellen": [
+      "Freesound stamperadam"
+     ],
+     "dateien": 9,
+     "ueber_ds": 9,
+     "unbelegt": []
+    },
+    "Celli pizz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 6,
+     "ueber_ds": 6,
+     "unbelegt": []
+    },
+    "Kontrabässe pizz": {
+     "quellen": [
+      "Sonatina"
+     ],
+     "dateien": 3,
+     "ueber_ds": 3,
+     "unbelegt": []
+    },
+    "Violinen II pizz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 7,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Violinen pizz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 11,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": false,
+   "neu_gerendert": true
+  },
+  "zuckerfee/zuckerfee-spieluhr-5-16.mp3": {
+   "instrumente": {
+    "Glockenspiel": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Glockenspiel Glanz": {
+     "quellen": [
+      "VSCO 2 CE"
+     ],
+     "dateien": 3,
+     "ueber_ds": 0,
+     "unbelegt": []
+    },
+    "Spieluhr tief": {
+     "quellen": [
+      "Freesound stamperadam"
+     ],
+     "dateien": 5,
+     "ueber_ds": 5,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  },
+  "zuckerfee/zuckerfee-summen-5-16.mp3": {
+   "instrumente": {
+    "Stimme": {
+     "quellen": [
+      "VocalSet"
+     ],
+     "dateien": 16,
+     "ueber_ds": 0,
+     "unbelegt": []
+    }
+   },
+   "belegt": true,
+   "neu_gerendert": false
+  }
+ }
+}

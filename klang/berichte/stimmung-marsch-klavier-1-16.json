@@ -1,0 +1,44 @@
+{
+ "datei": "marsch-klavier-1-16",
+ "instrumente": {
+  "Klavier links": {
+   "tief": {
+    "n": 32,
+    "mittel": 0.4,
+    "median": 0.9,
+    "min": -2.5,
+    "max": 2.9
+   },
+   "mittel": {
+    "n": 11,
+    "mittel": -0.5,
+    "median": -1.6,
+    "min": -1.7,
+    "max": 1.2
+   }
+  },
+  "Klavier rechts": {
+   "hoch": {
+    "n": 25,
+    "mittel": -0.4,
+    "median": -0.3,
+    "min": -2.1,
+    "max": 2.3
+   },
+   "mittel": {
+    "n": 21,
+    "mittel": 0.8,
+    "median": 1.0,
+    "min": -0.8,
+    "max": 2.5
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 62,
+  "mittel": -0.2,
+  "median": -0.3
+ },
+ "anteil_ueber_4khz_db": -49.7,
+ "schwerpunkt_hz": 540.0
+}

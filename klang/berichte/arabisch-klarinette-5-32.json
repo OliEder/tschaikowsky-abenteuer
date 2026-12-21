@@ -1,0 +1,74 @@
+{
+ "datei": "arabisch/arabisch-klarinette-5-32.mp3",
+ "stueck": "arabisch",
+ "profil": "klarinette",
+ "takte": [
+  5,
+  32
+ ],
+ "wav": {
+  "dauer_s": 35.6,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -17.6,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.022,
+  "erster_ton_s": 0.023,
+  "stille_hinten_s": 0.702,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 35.6,
+  "spitze_dbfs": -5.87,
+  "geclippt": 0,
+  "lufs": -18.3,
+  "true_peak_dbtp": -2.9,
+  "stille_vorn_s": 0.022,
+  "erster_ton_s": 0.023,
+  "stille_hinten_s": 0.722,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": null,
+ "tonhoehen": {
+  "Klarinette 1": {
+   "gemessen": 12,
+   "richtig": 12,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen 1 Melodie": {
+   "gemessen": 34,
+   "richtig": 34,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 6.0,
+  "takt": 5,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.023,
+  "erster_ton_s_mp3": 0.023,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.969,
+  "minimum": 0.901,
+  "takte_ohne_verschiebung": 28,
+  "takte": 28,
+  "abweichend": []
+ }
+}

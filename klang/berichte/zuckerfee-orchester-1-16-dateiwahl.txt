@@ -1,0 +1,55 @@
+Bassklarinette     Grundton   40.92  Töne [40, 42]  Sonatina Symphonic Orchestra: Samples/Bass Clarinet/bass_clarinet-f2.wav
+Bassklarinette     Grundton   43.99  Töne [43, 45, 46]  Sonatina Symphonic Orchestra: Samples/Bass Clarinet/bass_clarinet-g#2.wav
+Bassklarinette     Grundton   49.89  Töne [47, 48, 50]  Sonatina Symphonic Orchestra: Samples/Bass Clarinet/bass_clarinet-d3.wav
+Bassklarinette     Grundton   52.91  Töne [52]  Sonatina Symphonic Orchestra: Samples/Bass Clarinet/bass_clarinet-f3.wav
+Bratschen pizz     Grundton   52.00  Töne [52]  VSCO 2 CE: Strings/Viola Section/pizz/ViolaEns_pizz_E2_v1_rr1.wav
+Bratschen pizz     Grundton   52.05  Töne [52]  VSCO 2 CE: Strings/Viola Section/pizz/ViolaEns_pizz_E2_v1_rr2.wav
+Bratschen pizz     Grundton   54.97  Töne [54, 55]  VSCO 2 CE: Strings/Viola Section/pizz/ViolaEns_pizz_G2_v1_rr1.wav
+Bratschen pizz     Grundton   55.01  Töne [54, 55, 56]  VSCO 2 CE: Strings/Viola Section/pizz/ViolaEns_pizz_G2_v1_rr2.wav
+Bratschen pizz     Grundton   58.85  Töne [57, 58, 59]  VSCO 2 CE: Strings/Viola Section/pizz/ViolaEns_pizz_B2_v1_rr1.wav
+Bratschen pizz     Grundton   58.97  Töne [57, 58, 59]  VSCO 2 CE: Strings/Viola Section/pizz/ViolaEns_pizz_B2_v1_rr2.wav
+Bratschen pizz     Grundton   61.87  Töne [63]  VSCO 2 CE: Strings/Viola Section/pizz/ViolaEns_pizz_D3_v1_rr2.wav
+Bratschen pizz     Grundton   61.96  Töne [61]  VSCO 2 CE: Strings/Viola Section/pizz/ViolaEns_pizz_D3_v1_rr1.wav
+Celesta            Grundton   76.07  Töne [76, 78]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e5-soft-PB.wav
+Celesta            Grundton   80.04  Töne [79]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g5-soft-PB.wav
+Celesta            Grundton   84.04  Töne [83, 84]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/c6-hard-PB.wav
+Celesta            Grundton   84.05  Töne [83, 84, 85, 86]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/c6-soft-PB.wav
+Celesta            Grundton   88.05  Töne [87, 88, 90]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e6-soft-PB.wav
+Celesta            Grundton   88.05  Töne [88, 90, 91]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e6-hard-PB.wav
+Celesta            Grundton   92.28  Töne [91]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g6-soft-PB.wav
+Celesta tief       Grundton   63.97  Töne [63, 64]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e4-soft-PB.wav
+Celesta tief       Grundton   67.97  Töne [67, 69]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g4-hard-PB.wav
+Celesta tief       Grundton   67.98  Töne [66, 67, 69, 70, 71, 72]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g4-soft-PB.wav
+Celesta tief       Grundton   76.06  Töne [73, 74, 75, 76, 78]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e5-hard-PB.wav
+Celesta tief       Grundton   76.07  Töne [73, 75, 76, 77, 78]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e5-soft-PB.wav
+Celesta tief       Grundton   80.04  Töne [79, 80, 81, 82]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g5-soft-PB.wav
+Celesta tief       Grundton   80.04  Töne [79, 80, 82]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g5-hard-PB.wav
+Celesta tief       Grundton   84.04  Töne [83, 85, 86]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/c6-hard-PB.wav
+Celesta tief       Grundton   84.05  Töne [83]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/c6-soft-PB.wav
+Celli pizz         Grundton   42.94  Töne [42, 43]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_G1_v2_RR2.wav
+Celli pizz         Grundton   46.91  Töne [47, 48]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v2_RR1.wav
+Celli pizz         Grundton   46.92  Töne [45, 46]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v1_RR1.wav
+Celli pizz         Grundton   53.01  Töne [52]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_F2_v1_RR1.wav
+Celli pizz         Grundton   53.01  Töne [54]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_F2_v2_RR1.wav
+Celli pizz         Grundton   63.95  Töne [64]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E3_v1_RR1.wav
+Kontrabässe pizz   Grundton   33.01  Töne [30, 31, 33, 34, 35, 36]  DS Orchestra Complete: 01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-a1-PB.wav
+Kontrabässe pizz   Grundton   39.07  Töne [40, 42]  DS Orchestra Complete: 01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-d#2-PB.wav
+Kontrabässe pizz   Grundton   50.92  Töne [52]  DS Orchestra Complete: 01 String/05 Double Bass/Resources/Bass Ensemble Samples/basses-piz-rr1-d#3-PB.wav
+Violinen II pizz   Grundton   55.04  Töne [55]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_G2_v1_rr1.wav
+Violinen II pizz   Grundton   58.90  Töne [58, 59, 60]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v1_rr2.wav
+Violinen II pizz   Grundton   59.04  Töne [58, 59, 60]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v1_rr1.wav
+Violinen II pizz   Grundton   62.03  Töne [61, 62, 64]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v1_rr1.wav
+Violinen II pizz   Grundton   62.08  Töne [61, 62, 64]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v1_rr2.wav
+Violinen II pizz   Grundton   65.95  Töne [66, 67]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v1_rr1.wav
+Violinen II pizz   Grundton   65.96  Töne [66, 67]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v1_rr2.wav
+Violinen pizz      Grundton   55.04  Töne [55]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_G2_v1_rr1.wav
+Violinen pizz      Grundton   58.90  Töne [59]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v1_rr2.wav
+Violinen pizz      Grundton   59.04  Töne [60]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_B2_v1_rr1.wav
+Violinen pizz      Grundton   62.03  Töne [61, 63, 64]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v1_rr1.wav
+Violinen pizz      Grundton   62.08  Töne [61, 62, 63, 64]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_D3_v1_rr2.wav
+Violinen pizz      Grundton   65.95  Töne [66]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v1_rr1.wav
+Violinen pizz      Grundton   65.96  Töne [67]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_F#3_v1_rr2.wav
+Violinen pizz      Grundton   68.94  Töne [70]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v1_rr2.wav
+Violinen pizz      Grundton   68.99  Töne [68]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_A3_v1_rr1.wav
+Violinen pizz      Grundton   71.99  Töne [72]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v1_rr1.wav
+Violinen pizz      Grundton   72.02  Töne [71]  VSCO 2 CE: Strings/Violin Section/Pizz/VlnEns_Pizz_C4_v1_rr2.wav

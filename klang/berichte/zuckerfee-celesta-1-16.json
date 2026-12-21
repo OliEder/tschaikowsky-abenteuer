@@ -1,0 +1,129 @@
+{
+ "datei": "zuckerfee/zuckerfee-celesta-1-16.mp3",
+ "stueck": "zuckerfee",
+ "profil": "celesta",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 31.03,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -17.2,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.021,
+  "erster_ton_s": 0.022,
+  "stille_hinten_s": 0.827,
+  "klicks": {
+   "kandidaten": 10,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 31.03,
+  "spitze_dbfs": -5.5,
+  "geclippt": 0,
+  "lufs": -18.2,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.022,
+  "erster_ton_s": 0.022,
+  "stille_hinten_s": 0.873,
+  "klicks": {
+   "kandidaten": 9,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "g5",
+   "e5",
+   "g5",
+   "f#5",
+   "d#5",
+   "e5",
+   "d5"
+  ],
+  "erwartet_midi": [
+   91,
+   88,
+   91,
+   90,
+   87,
+   88,
+   86
+  ],
+  "fassung_midi": [
+   91,
+   88,
+   91,
+   90,
+   87,
+   88,
+   86
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 12
+ },
+ "balance_melodie_db": 6.9,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 37,
+   "richtig": 37,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 26,
+   "abweichungen": []
+  },
+  "Celesta": {
+   "gemessen": 60,
+   "richtig": 60,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 9,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 3,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "ausserhalb_tonumfang": [],
+ "instrumente": [
+  "Celesta",
+  "Celesta tief"
+ ],
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.022,
+  "erster_ton_s_mp3": 0.022,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.914,
+  "minimum": 0.572,
+  "takte_ohne_verschiebung": 15,
+  "takte": 16,
+  "abweichend": [
+   [
+    2,
+    0.572,
+    3
+   ]
+  ]
+ }
+}

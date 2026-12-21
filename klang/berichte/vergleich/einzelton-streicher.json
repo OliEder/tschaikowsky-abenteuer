@@ -1,0 +1,90 @@
+{
+ "Celli (50)": {
+  "pegelschwankung_db": 2.43,
+  "modulation_0.5_3hz_anteil": 0.23,
+  "modulation_3_15hz_anteil": 0.755,
+  "mittlere_klanglaenge_s": null,
+  "schwerpunkt_hz": 287,
+  "anteil_2_8khz_db": -28.3,
+  "flachheit": 0.0007,
+  "spektren_korrelation": 0.88,
+  "schleifen_periodizitaet": 0.554,
+  "max_verschiebung_ht": 0.01
+ },
+ "Celli (Sektion) (50)": {
+  "pegelschwankung_db": 1.97,
+  "modulation_0.5_3hz_anteil": 0.394,
+  "modulation_3_15hz_anteil": 0.597,
+  "mittlere_klanglaenge_s": null,
+  "schwerpunkt_hz": 350,
+  "anteil_2_8khz_db": -21.4,
+  "flachheit": 0.002,
+  "spektren_korrelation": 0.846,
+  "schleifen_periodizitaet": 0.145,
+  "max_verschiebung_ht": 0.03
+ },
+ "Bratschen (57)": {
+  "pegelschwankung_db": 1.76,
+  "modulation_0.5_3hz_anteil": 0.298,
+  "modulation_3_15hz_anteil": 0.68,
+  "mittlere_klanglaenge_s": null,
+  "schwerpunkt_hz": 570,
+  "anteil_2_8khz_db": -14.8,
+  "flachheit": 0.003,
+  "spektren_korrelation": 0.834,
+  "schleifen_periodizitaet": 0.252,
+  "max_verschiebung_ht": 1.99
+ },
+ "Bratschen (Sektion) (57)": {
+  "pegelschwankung_db": 1.98,
+  "modulation_0.5_3hz_anteil": 0.287,
+  "modulation_3_15hz_anteil": 0.699,
+  "mittlere_klanglaenge_s": null,
+  "schwerpunkt_hz": 628,
+  "anteil_2_8khz_db": -13.9,
+  "flachheit": 0.0061,
+  "spektren_korrelation": 0.819,
+  "schleifen_periodizitaet": 0.239,
+  "max_verschiebung_ht": 2.0
+ },
+ "Violinen (69)": {
+  "pegelschwankung_db": 2.34,
+  "modulation_0.5_3hz_anteil": 0.468,
+  "modulation_3_15hz_anteil": 0.518,
+  "schwerpunkt_hz": 927,
+  "anteil_2_8khz_db": -8.9,
+  "flachheit": 0.0035,
+  "spektren_korrelation": 0.863,
+  "schleifen_periodizitaet": 0.122
+ },
+ "Violinen alt (69)": {
+  "pegelschwankung_db": 2.69,
+  "modulation_0.5_3hz_anteil": 0.259,
+  "modulation_3_15hz_anteil": 0.704,
+  "schwerpunkt_hz": 901,
+  "anteil_2_8khz_db": -9.0,
+  "flachheit": 0.0031,
+  "spektren_korrelation": 0.856,
+  "schleifen_periodizitaet": 0.165
+ },
+ "Violinen alt (74)": {
+  "pegelschwankung_db": 1.94,
+  "modulation_0.5_3hz_anteil": 0.107,
+  "modulation_3_15hz_anteil": 0.885,
+  "schwerpunkt_hz": 765,
+  "anteil_2_8khz_db": -12.1,
+  "flachheit": 0.0014,
+  "spektren_korrelation": 0.798,
+  "schleifen_periodizitaet": 0.257
+ },
+ "Violinen (74)": {
+  "pegelschwankung_db": 2.52,
+  "modulation_0.5_3hz_anteil": 0.24,
+  "modulation_3_15hz_anteil": 0.724,
+  "schwerpunkt_hz": 1243,
+  "anteil_2_8khz_db": -7.1,
+  "flachheit": 0.0028,
+  "spektren_korrelation": 0.834,
+  "schleifen_periodizitaet": 0.146
+ }
+}

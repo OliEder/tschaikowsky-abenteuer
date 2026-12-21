@@ -1,0 +1,123 @@
+{
+ "datei": "walzer/walzer-summen-38-60.mp3",
+ "stueck": "walzer",
+ "profil": "summen",
+ "takte": [
+  38,
+  60
+ ],
+ "wav": {
+  "dauer_s": 28.66,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -17.9,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.026,
+  "erster_ton_s": 0.028,
+  "stille_hinten_s": 0.779,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 28.66,
+  "spitze_dbfs": -5.46,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.025,
+  "erster_ton_s": 0.027,
+  "stille_hinten_s": 0.893,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "a4",
+   "d5",
+   "f#5",
+   "g5",
+   "f#5"
+  ],
+  "erwartet_midi": [
+   69,
+   74,
+   78,
+   79,
+   78
+  ],
+  "fassung_midi": [
+   69,
+   74,
+   78,
+   79,
+   78
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "tonhoehen": {
+  "Horn 1": {
+   "gemessen": 26,
+   "richtig": 26,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 42,
+   "richtig": 38,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     45,
+     57,
+     56.5,
+     ""
+    ],
+    [
+     48,
+     69,
+     69.55,
+     ""
+    ],
+    [
+     51,
+     76,
+     76.55,
+     ""
+    ],
+    [
+     53,
+     58,
+     57.45,
+     ""
+    ]
+   ]
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 111,
+  "takt": 38,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.028,
+  "erster_ton_s_mp3": 0.027,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.943,
+  "minimum": 0.802,
+  "takte_ohne_verschiebung": 23,
+  "takte": 23,
+  "abweichend": []
+ }
+}

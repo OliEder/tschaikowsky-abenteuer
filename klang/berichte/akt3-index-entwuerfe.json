@@ -1,0 +1,235 @@
+{
+ "spanisch": {
+  "titel": "Spanischer Tanz (Schokolade)",
+  "komponist": "Peter Tschaikowski",
+  "werk": "Der Nussknacker op. 71, Nr. 12a (Divertissement: Le chocolat, Danse espagnole), Bearbeitung nach dem Klavierauszug von S. I. Tanejew",
+  "quelle_noten": {
+   "klavierauszug": {
+    "datei": "IMSLP30803 (S. I. Tanejew, P. Jurgenson; gemeinfrei), Scan 300 dpi",
+    "seiten": "PDF-Seite 112",
+    "takte": "1–28"
+   },
+   "abschrift": "klang/abschrift/spanisch.py (16.12.2026), am Bild gelesen mit abschrift/lupe.py"
+  },
+  "noten": "klang/stuecke/spanisch.json",
+  "fassungen": [
+   {
+    "profil": "hafen",
+    "name": "Hafenfassung (Bearbeitung)",
+    "datei": "spanisch/spanisch-hafen-1-28.mp3",
+    "master_wav": "spanisch/spanisch-hafen-1-28.wav",
+    "dauer_s": 29.63,
+    "groesse_mp3": 356458,
+    "takte": [
+     1,
+     28
+    ],
+    "tempo": {
+     "einheit": "viertel",
+     "wert": 184.0
+    },
+    "melodie_oktave_gegen_partitur": 0,
+    "melodie_ueber_begleitung_db": 8.0,
+    "unsichere_takte": [
+     [
+      20,
+      20
+     ],
+     [
+      21,
+      28
+     ],
+     [
+      1,
+      28
+     ]
+    ],
+    "noten": "klang/stuecke/spanisch.json",
+    "quellen": {
+     "Celli pizz": {
+      "dateien": "pizzT_* (DS, aus VSCO 2 CE)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     },
+     "Harfe": {
+      "dateien": "Strings/Harp KSHarp_* (VSCO 2 CE)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     },
+     "Kastagnetten": {
+      "dateien": "Samples/Percussion/castanets-rr1.wav, castanets-rr2.wav (Sonatina, GitHub peastman/sso; in dl/sso/kastagnetten)",
+      "lizenz": "CC Sampling Plus 1.0",
+      "quelle": "Sonatina Symphonic Orchestra",
+      "belegt": true
+     },
+     "Tamburin VSCO": {
+      "dateien": "Percussion/Tamb1-Hit_v1, v2 (VSCO 2 CE)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     },
+     "Trompete 1": {
+      "dateien": "Brass/Trumpet/sus, stac (VSCO 2 CE)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     }
+    },
+    "credits": [
+     "VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell), CC0",
+     "Sonatina Symphonic Orchestra, Mattias Westlund (Dateien unverändert aus github.com/peastman/sso), CC Sampling Plus 1.0, https://creativecommons.org/licenses/sampling+/1.0/ – belegt"
+    ],
+    "erzeugt": "2026-12-16"
+   },
+   {
+    "profil": "klavier",
+    "name": "Klavier",
+    "datei": "spanisch/spanisch-klavier-1-28.mp3",
+    "master_wav": "spanisch/spanisch-klavier-1-28.wav",
+    "dauer_s": 30.31,
+    "groesse_mp3": 364608,
+    "takte": [
+     1,
+     28
+    ],
+    "tempo": {
+     "einheit": "viertel",
+     "wert": 174.0
+    },
+    "melodie_oktave_gegen_partitur": 0,
+    "melodie_ueber_begleitung_db": 9.0,
+    "unsichere_takte": [
+     [
+      20,
+      20
+     ],
+     [
+      21,
+      28
+     ],
+     [
+      1,
+      28
+     ]
+    ],
+    "noten": "klang/stuecke/spanisch.json",
+    "quellen": {
+     "Klavier links": {
+      "dateien": "Player_dyn*_rr1_*.wav (DS „Grand Piano“ = VSCO 2 CE Upright Piano)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     },
+     "Klavier rechts": {
+      "dateien": "Player_dyn*_rr1_*.wav (DS „Grand Piano“ = VSCO 2 CE Upright Piano)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     }
+    },
+    "credits": [
+     "VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell), CC0"
+    ],
+    "erzeugt": "2026-12-16"
+   }
+  ]
+ },
+ "schneeflocken": {
+  "titel": "Schneeflockenwalzer",
+  "komponist": "Peter Tschaikowski",
+  "werk": "Der Nussknacker op. 71, Nr. 9 (Valse des flocons de neige), Bearbeitung nach dem Klavierauszug von S. I. Tanejew",
+  "quelle_noten": {
+   "klavierauszug": {
+    "datei": "IMSLP30803 (S. I. Tanejew, P. Jurgenson; gemeinfrei), Scan 300 dpi",
+    "seiten": "PDF-Seiten 77, 78, 80, 81",
+    "takte": "KA 37–44, 53–60, 117–148 (Zählung ab Nr. 9 Takt 1; S. 76 hat 20 Takte)"
+   },
+   "abschrift": "klang/abschrift/schneeflocken.py (16.12.2026), am Bild gelesen mit abschrift/lupe.py"
+  },
+  "noten": "klang/stuecke/schneeflocken.json",
+  "fassungen": [
+   {
+    "profil": "stimmung",
+    "name": "Stimmungsfassung (Bearbeitung)",
+    "datei": "schneeflocken/schneeflocken-stimmung-1-48.mp3",
+    "master_wav": "schneeflocken/schneeflocken-stimmung-1-48.wav",
+    "dauer_s": 43.05,
+    "groesse_mp3": 517582,
+    "takte": [
+     1,
+     48
+    ],
+    "tempo": {
+     "einheit": "viertel",
+     "wert": 216.0
+    },
+    "melodie_oktave_gegen_partitur": 0,
+    "melodie_ueber_begleitung_db": 7.0,
+    "unsichere_takte": [
+     [
+      5,
+      7
+     ],
+     [
+      13,
+      15
+     ],
+     [
+      23,
+      23
+     ],
+     [
+      29,
+      29
+     ],
+     [
+      39,
+      39
+     ],
+     [
+      45,
+      45
+     ],
+     [
+      33,
+      48
+     ]
+    ],
+    "noten": "klang/stuecke/schneeflocken.json",
+    "quellen": {
+     "Celli pizz": {
+      "dateien": "pizzT_* (DS, aus VSCO 2 CE)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     },
+     "Flöten": {
+      "dateien": "Woodwinds/Flute/susNV (VSCO 2 CE)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     },
+     "Harfe": {
+      "dateien": "Strings/Harp KSHarp_* (VSCO 2 CE)",
+      "lizenz": "CC0 1.0",
+      "quelle": "VSCO 2 Community Edition",
+      "belegt": true
+     },
+     "Stimme": {
+      "dateien": "female5 long_tones/pp, scales/arpeggios slow_piano auf „u“ (VocalSet 1.1)",
+      "lizenz": "CC BY 4.0",
+      "quelle": "Summen (Solostimme): VocalSet",
+      "belegt": true
+     }
+    },
+    "credits": [
+     "VSCO 2 Community Edition, Versilian Studios (Sam Gossner, Simon Dalzell), CC0",
+     "Summen (Solostimme): VocalSet, J. Wilkins, P. Seetharaman, A. Wahl, B. Pardo (2018), CC BY 4.0, https://zenodo.org/records/1442513 – Einzeltöne ausgeschnitten und bearbeitet"
+    ],
+    "erzeugt": "2026-12-16"
+   }
+  ]
+ }
+}

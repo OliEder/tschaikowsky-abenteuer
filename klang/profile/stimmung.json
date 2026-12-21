@@ -1,0 +1,33 @@
+{
+ "id": "stimmung",
+ "name": "Stimmungsfassung (Bearbeitung)",
+ "beschreibung": "Ortsfassung und Hören-Fassung des Schneeflockenwalzers: eigene schlichte Bearbeitung nach dem Klavierauszug von S. I. Tanejew (keine Orchesterabschrift). Flöte (Thema und Wirbelfigur), Harfe, gezupfte Celli, gesummte Solostimme (VocalSet) für die Chortöne; leise, ohne Schlagwerk. Alle Stimmen mit den Instrumenten des Notentexts.",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {
+   "instrument": "original"
+  },
+  "gegenstimme": {
+   "instrument": "original"
+  },
+  "begleitung": {
+   "instrument": "original"
+  },
+  "bass": {
+   "instrument": "original"
+  },
+  "schlag": {
+   "instrument": "original"
+  }
+ },
+ "hall_aus_notentext": true,
+ "hall": {
+  "rt60": 2.1,
+  "trocken": 0.84,
+  "nass": 0.42
+ },
+ "balance_db": 7.0,
+ "nur_fuer": [
+  "schneeflocken"
+ ]
+}

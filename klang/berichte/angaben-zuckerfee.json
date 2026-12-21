@@ -1,0 +1,336 @@
+{
+ "uebernommen": {
+  "dynamik": 17,
+  "staccato": 114,
+  "gabel": 14,
+  "text": 5,
+  "bogen": 3
+ },
+ "weggelassen": [
+  [
+   11,
+   "Celesta",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Celesta",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Celesta",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Celesta",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Celesta",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Celesta",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ]
+ ],
+ "abgleich": [
+  [
+   5,
+   "Celesta",
+   4,
+   4,
+   4
+  ],
+  [
+   6,
+   "Celesta",
+   5,
+   5,
+   5
+  ],
+  [
+   7,
+   "Celesta",
+   6,
+   6,
+   6
+  ],
+  [
+   8,
+   "Celesta",
+   5,
+   5,
+   5
+  ],
+  [
+   9,
+   "Celesta",
+   4,
+   4,
+   4
+  ],
+  [
+   10,
+   "Celesta",
+   5,
+   5,
+   5
+  ],
+  [
+   11,
+   "Celesta",
+   3,
+   6,
+   9
+  ],
+  [
+   12,
+   "Celesta",
+   5,
+   5,
+   5
+  ],
+  [
+   13,
+   "Celesta",
+   4,
+   4,
+   4
+  ],
+  [
+   14,
+   "Celesta",
+   5,
+   5,
+   5
+  ],
+  [
+   15,
+   "Celesta",
+   6,
+   6,
+   6
+  ],
+  [
+   16,
+   "Celesta",
+   5,
+   5,
+   5
+  ],
+  [
+   1,
+   "Violinen pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Violinen pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Violinen pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   13,
+   "Violinen pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   "Violinen II pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Violinen II pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Violinen II pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   13,
+   "Violinen II pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   "Bratschen pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Bratschen pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Bratschen pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   13,
+   "Bratschen pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   "Celli pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Celli pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Celli pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   13,
+   "Celli pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   "Kontrabässe pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Kontrabässe pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Kontrabässe pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   13,
+   "Kontrabässe pizz",
+   2,
+   2,
+   2
+  ],
+  [
+   8,
+   "Bassklarinette",
+   4,
+   4,
+   4
+  ],
+  [
+   9,
+   "Bassklarinette",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Bassklarinette",
+   2,
+   2,
+   2
+  ],
+  [
+   12,
+   "Bassklarinette",
+   4,
+   4,
+   4
+  ],
+  [
+   13,
+   "Bassklarinette",
+   1,
+   1,
+   1
+  ],
+  [
+   14,
+   "Bassklarinette",
+   1,
+   1,
+   1
+  ],
+  [
+   15,
+   "Bassklarinette",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Bassklarinette",
+   1,
+   1,
+   2
+  ]
+ ],
+ "weggelassen_anzahl": 6
+}

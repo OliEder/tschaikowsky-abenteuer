@@ -1,0 +1,33 @@
+{
+ "id": "hafen-trompete",
+ "name": "Hafenfassung mit Trompete (alt, nicht ausgeliefert)",
+ "beschreibung": "Ortsfassung des Spanischen Tanzes für den Hafen (Matrosen eines Kakaoschiffs): eigene schlichte Bearbeitung nach dem Klavierauszug von S. I. Tanejew (keine Orchesterabschrift). Trompete (Melodie), Harfe und gezupfte Celli (Begleitung), Tamburin, Kastagnetten (Sonatina Symphonic Orchestra). Alle Stimmen mit den Instrumenten des Notentexts.",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {
+   "instrument": "original"
+  },
+  "gegenstimme": {
+   "instrument": "original"
+  },
+  "begleitung": {
+   "instrument": "original"
+  },
+  "bass": {
+   "instrument": "original"
+  },
+  "schlag": {
+   "instrument": "original"
+  }
+ },
+ "hall_aus_notentext": true,
+ "hall": {
+  "rt60": 1.1,
+  "trocken": 0.9,
+  "nass": 0.22
+ },
+ "balance_db": 8.0,
+ "nur_fuer": [
+  "spanisch"
+ ]
+}

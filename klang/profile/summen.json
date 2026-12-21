@@ -1,0 +1,39 @@
+{
+ "id": "summen",
+ "name": "Summen (Solostimme)",
+ "beschreibung": "Variante A. Nur die Melodie, gesungen von einer echten Sängerin (VocalSet, Mezzosopran „female5“, Vokal „u“, piano; CC BY 4.0), in der Lage des Katalogs (Mittellage für Kinder). Menschlich gemacht: weicher Einsatz (90 ms), Ansatz von unten (−40 Cent, 80 ms) bzw. Gleiten vom vorigen Ton bei Legato, leichtes verzögertes Vibrato (±14 Cent, ~5 Hz, schwankende Rate), Intonation ±6 Cent je Note, langsame Drift, Atempause 0,22 s mit leisem Einatmen an Phrasenenden, Formantfilter „mm“ (Tiefpass um 1 kHz, Nasalresonanz 250 Hz). Beginnt mit dem ersten Melodieton.",
+ "rollen": {
+  "melodie": {
+   "instrument": "Stimme",
+   "oktave": {
+    "modus": "katalog",
+    "lage": [
+     62,
+     79
+    ],
+    "je_stimme": true
+   },
+   "akkord_max": 1,
+   "pegel_db": 0.0
+  },
+  "gegenstimme": null,
+  "begleitung": null,
+  "bass": null,
+  "schlag": null
+ },
+ "atem": {
+  "pause_s": 0.22,
+  "rauschen_db": -26.0
+ },
+ "weich": true,
+ "tempo_faktor": 0.95,
+ "filter": {
+  "alle": "mm"
+ },
+ "hall": {
+  "art": "bild",
+  "rt60": 1.2,
+  "trocken": 0.86,
+  "nass": 0.3
+ }
+}

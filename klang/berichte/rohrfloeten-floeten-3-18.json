@@ -1,0 +1,140 @@
+{
+ "datei": "rohrfloeten/rohrfloeten-floeten-3-18.mp3",
+ "stueck": "rohrfloeten",
+ "profil": "floeten",
+ "takte": [
+  3,
+  18
+ ],
+ "wav": {
+  "dauer_s": 28.48,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -19.2,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.017,
+  "erster_ton_s": 0.017,
+  "stille_hinten_s": 0.776,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 28.48,
+  "spitze_dbfs": -5.44,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.017,
+  "erster_ton_s": 0.017,
+  "stille_hinten_s": 0.799,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "d4",
+   "c#4",
+   "d4",
+   "c#4",
+   "d4",
+   "c#4",
+   "e4",
+   "d4",
+   "f#5",
+   "g5",
+   "f#5",
+   "g5",
+   "f#5",
+   "e5",
+   "d5",
+   "a4",
+   "f#4",
+   "d4",
+   "c#5"
+  ],
+  "erwartet_midi": [
+   74,
+   73,
+   74,
+   73,
+   74,
+   73,
+   76,
+   74,
+   90,
+   91,
+   90,
+   91,
+   90,
+   88,
+   86,
+   81,
+   78,
+   74,
+   85
+  ],
+  "fassung_midi": [
+   74,
+   73,
+   74,
+   73,
+   74,
+   73,
+   76,
+   74,
+   90,
+   91,
+   90,
+   91,
+   90,
+   88,
+   86,
+   81,
+   78,
+   74,
+   85
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 12
+ },
+ "tonhoehen": {
+  "Flöte 3": {
+   "gemessen": 89,
+   "richtig": 89,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Flöten I und II": {
+   "gemessen": 6,
+   "richtig": 6,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 95,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 4,
+  "takt": 3,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.017,
+  "erster_ton_s_mp3": 0.017,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.921,
+  "minimum": 0.787,
+  "takte_ohne_verschiebung": 16,
+  "takte": 16,
+  "abweichend": []
+ }
+}

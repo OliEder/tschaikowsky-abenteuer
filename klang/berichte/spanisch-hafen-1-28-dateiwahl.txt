@@ -1,0 +1,50 @@
+Celli pizz         Grundton   40.04  Töne [39]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E1_v2_RR2.wav
+Celli pizz         Grundton   40.35  Töne [39]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_E1_v1_RR2.wav
+Celli pizz         Grundton   46.91  Töne [46]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v2_RR1.wav
+Celli pizz         Grundton   46.92  Töne [46]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_B1_v1_RR1.wav
+Celli pizz         Grundton   49.82  Töne [50, 51]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_D2_v1_RR2.wav
+Celli pizz         Grundton   49.96  Töne [50, 51]  DS Orchestra Complete: 01 String/04 Cello/Resources/Cello Ensemble Samples/pizzT_D2_v2_RR1.wav
+Harfe              Grundton   51.98  Töne [51, 53]  VSCO 2 CE: Strings/Harp/KSHarp_E3_mf.wav
+Harfe              Grundton   54.95  Töne [55, 56]  VSCO 2 CE: Strings/Harp/KSHarp_G3_mf.wav
+Harfe              Grundton   58.88  Töne [58]  VSCO 2 CE: Strings/Harp/KSHarp_B3_mf.wav
+Harfe              Grundton   61.89  Töne [63]  VSCO 2 CE: Strings/Harp/KSHarp_D4_mf.wav
+Harfe              Grundton   68.89  Töne [67, 70]  VSCO 2 CE: Strings/Harp/KSHarp_A4_mf.wav
+Kastagnetten       Grundton   60.00  Töne [60]  Sonatina Symphonic Orchestra: Samples/Percussion/castanets-rr1.wav
+Kastagnetten       Grundton   60.00  Töne [60]  Sonatina Symphonic Orchestra: Samples/Percussion/castanets-rr2.wav
+Tamburin VSCO      Grundton   60.00  Töne [60]  VSCO 2 CE: Percussion/Tamb1-Hit_v1_rr1_Sum.wav
+Tamburin VSCO      Grundton   60.00  Töne [60]  VSCO 2 CE: Percussion/Tamb1-Hit_v1_rr2_Sum.wav
+Tamburin VSCO      Grundton   60.00  Töne [60]  VSCO 2 CE: Percussion/Tamb1-Hit_v2_rr1_Sum.wav
+Tamburin VSCO      Grundton   60.00  Töne [60]  VSCO 2 CE: Percussion/Tamb1-Hit_v2_rr2_Sum.wav
+Trompete 1         Grundton   62.97  Töne [63]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v2_rr2.wav
+Trompete 1         Grundton   63.01  Töne [63]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v2_rr1.wav
+Trompete 1         Grundton   63.02  Töne [63]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v3_rr1.wav
+Trompete 1         Grundton   63.04  Töne [63]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_D#3_v1_rr1.wav
+Trompete 1         Grundton   64.96  Töne [65]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v3_rr2.wav
+Trompete 1         Grundton   64.97  Töne [65]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v2_rr2.wav
+Trompete 1         Grundton   65.01  Töne [65]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v2_rr1.wav
+Trompete 1         Grundton   65.02  Töne [65]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v3_rr1.wav
+Trompete 1         Grundton   66.97  Töne [67]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr2.wav
+Trompete 1         Grundton   67.03  Töne [67]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr1.wav
+Trompete 1         Grundton   67.04  Töne [68]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav
+Trompete 1         Grundton   67.05  Töne [67]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr1.wav
+Trompete 1         Grundton   67.05  Töne [67]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr2.wav
+Trompete 1         Grundton   67.10  Töne [67, 68]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav
+Trompete 1         Grundton   69.98  Töne [70]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v1_rr1.wav
+Trompete 1         Grundton   70.01  Töne [70]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr2.wav
+Trompete 1         Grundton   70.02  Töne [70]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr1.wav
+Trompete 1         Grundton   70.02  Töne [70]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v3_rr1.wav
+Trompete 1         Grundton   70.03  Töne [70]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav
+Trompete 1         Grundton   70.13  Töne [70]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v3_rr2.wav
+Trompete 1         Grundton   73.98  Töne [72, 74, 75]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v1_rr1.wav
+Trompete 1         Grundton   74.00  Töne [75]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav
+Trompete 1         Grundton   74.02  Töne [73, 75]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr1.wav
+Trompete 1         Grundton   74.02  Töne [74, 75]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr2.wav
+Trompete 1         Grundton   74.02  Töne [74, 75]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr2.wav
+Trompete 1         Grundton   74.10  Töne [73, 75]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr1.wav
+Trompete 1         Grundton   76.97  Töne [77]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav
+Trompete 1         Grundton   76.99  Töne [79]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr2.wav
+Trompete 1         Grundton   77.03  Töne [77]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr1.wav
+Trompete 1         Grundton   77.05  Töne [77, 79]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v1_rr1.wav
+Trompete 1         Grundton   77.13  Töne [77]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr1.wav
+Trompete 1         Grundton   80.99  Töne [79]  VSCO 2 CE: Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav
+Trompete 1         Grundton   81.00  Töne [82]  VSCO 2 CE: Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v2_rr1.wav

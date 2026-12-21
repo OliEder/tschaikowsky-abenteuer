@@ -1,0 +1,342 @@
+{
+ "Orgel leise": [
+  {
+   "cent": -10.5,
+   "grundton_cent": -13.2,
+   "datei": "NT5_Man3Quiet_122_rr1.wav",
+   "root": 36.061,
+   "quelle": "gemessen",
+   "preset_root": 36
+  },
+  {
+   "cent": 2.2,
+   "grundton_cent": 1.4,
+   "datei": "NT5_Man3Quiet_125_rr1.wav",
+   "root": 39.0,
+   "quelle": "Messung 58.03 unsicher",
+   "preset_root": 39
+  },
+  {
+   "cent": -14.6,
+   "grundton_cent": -17.7,
+   "datei": "NT5_Man3Quiet_128_rr1.wav",
+   "root": 42.157,
+   "quelle": "gemessen",
+   "preset_root": 42
+  },
+  {
+   "cent": -2.6,
+   "grundton_cent": -2.3,
+   "datei": "NT5_Man3Quiet_131_rr1.wav",
+   "root": 45.023,
+   "quelle": "gemessen",
+   "preset_root": 45
+  },
+  {
+   "cent": 0.4,
+   "grundton_cent": 0.5,
+   "datei": "NT5_Man3Quiet_134_rr1.wav",
+   "root": 47.992,
+   "quelle": "gemessen",
+   "preset_root": 48
+  },
+  {
+   "cent": 0.4,
+   "grundton_cent": 0.5,
+   "datei": "NT5_Man3Quiet_137_rr1.wav",
+   "root": 51.008,
+   "quelle": "gemessen",
+   "preset_root": 51
+  },
+  {
+   "cent": -0.4,
+   "grundton_cent": -0.4,
+   "datei": "NT5_Man3Quiet_140_rr1.wav",
+   "root": 54.054,
+   "quelle": "gemessen",
+   "preset_root": 54
+  },
+  {
+   "cent": -0.9,
+   "grundton_cent": -1.4,
+   "datei": "NT5_Man3Quiet_143_rr1.wav",
+   "root": 57.044,
+   "quelle": "gemessen",
+   "preset_root": 57
+  },
+  {
+   "cent": -0.5,
+   "grundton_cent": -0.7,
+   "datei": "NT5_Man3Quiet_146_rr1.wav",
+   "root": 60.03,
+   "quelle": "gemessen",
+   "preset_root": 60
+  },
+  {
+   "cent": -0.0,
+   "grundton_cent": 0.0,
+   "datei": "NT5_Man3Quiet_149_rr1.wav",
+   "root": 63.003,
+   "quelle": "gemessen",
+   "preset_root": 63
+  },
+  {
+   "cent": -0.1,
+   "grundton_cent": -0.1,
+   "datei": "NT5_Man3Quiet_152_rr1.wav",
+   "root": 66.005,
+   "quelle": "gemessen",
+   "preset_root": 66
+  },
+  {
+   "cent": 1.6,
+   "grundton_cent": 2.3,
+   "datei": "NT5_Man3Quiet_155_rr1.wav",
+   "root": 68.972,
+   "quelle": "gemessen",
+   "preset_root": 69
+  },
+  {
+   "cent": -0.7,
+   "grundton_cent": -0.4,
+   "datei": "NT5_Man3Quiet_158_rr1.wav",
+   "root": 71.969,
+   "quelle": "gemessen",
+   "preset_root": 72
+  },
+  {
+   "cent": -10.2,
+   "grundton_cent": -10.2,
+   "datei": "NT5_Man3Quiet_161_rr1.wav",
+   "root": 75.063,
+   "quelle": "gemessen",
+   "preset_root": 75
+  },
+  {
+   "cent": -0.3,
+   "grundton_cent": -0.2,
+   "datei": "NT5_Man3Quiet_164_rr1.wav",
+   "root": 77.995,
+   "quelle": "gemessen",
+   "preset_root": 78
+  },
+  {
+   "cent": 0.1,
+   "grundton_cent": 0.1,
+   "datei": "NT5_Man3Quiet_167_rr1.wav",
+   "root": 80.994,
+   "quelle": "gemessen",
+   "preset_root": 81
+  },
+  {
+   "cent": -0.3,
+   "grundton_cent": -0.3,
+   "datei": "NT5_Man3Quiet_170_rr1.wav",
+   "root": 83.97,
+   "quelle": "gemessen",
+   "preset_root": 84
+  },
+  {
+   "cent": 0.3,
+   "grundton_cent": 0.3,
+   "datei": "NT5_Man3Quiet_173_rr1.wav",
+   "root": 86.917,
+   "quelle": "gemessen",
+   "preset_root": 87
+  },
+  {
+   "cent": -0.4,
+   "grundton_cent": -0.4,
+   "datei": "NT5_Man3Quiet_176_rr1.wav",
+   "root": 89.965,
+   "quelle": "gemessen",
+   "preset_root": 90
+  },
+  {
+   "cent": 1.0,
+   "grundton_cent": 1.0,
+   "datei": "NT5_Man3Quiet_179_rr1.wav",
+   "root": 92.957,
+   "quelle": "gemessen",
+   "preset_root": 93
+  },
+  {
+   "cent": -0.5,
+   "grundton_cent": -0.5,
+   "datei": "NT5_Man3Quiet_182_rr1.wav",
+   "root": 95.986,
+   "quelle": "gemessen",
+   "preset_root": 96
+  }
+ ],
+ "Orgel laut": [
+  {
+   "cent": -1.0,
+   "grundton_cent": -6.4,
+   "datei": "Rode_Man3Open_01.wav",
+   "root": 36.038,
+   "quelle": "gemessen",
+   "preset_root": 36
+  },
+  {
+   "cent": 1.1,
+   "grundton_cent": -2.1,
+   "datei": "Rode_Man3Open_04.wav",
+   "root": 39.019,
+   "quelle": "gemessen",
+   "preset_root": 39
+  },
+  {
+   "cent": 1.6,
+   "grundton_cent": null,
+   "datei": "Rode_Man3Open_07.wav",
+   "root": 30.014,
+   "quelle": "gemessen",
+   "preset_root": 42
+  },
+  {
+   "cent": -3.8,
+   "grundton_cent": null,
+   "datei": "Rode_Man3Open_10.wav",
+   "root": 33.011,
+   "quelle": "gemessen",
+   "preset_root": 45
+  },
+  {
+   "cent": 1.1,
+   "grundton_cent": null,
+   "datei": "Rode_Man3Open_13.wav",
+   "root": 36.027,
+   "quelle": "gemessen",
+   "preset_root": 48
+  },
+  {
+   "cent": 1.6,
+   "grundton_cent": null,
+   "datei": "Rode_Man3Open_16.wav",
+   "root": 39.015,
+   "quelle": "gemessen",
+   "preset_root": 51
+  },
+  {
+   "cent": 0.1,
+   "grundton_cent": null,
+   "datei": "Rode_Man3Open_19.wav",
+   "root": 42.037,
+   "quelle": "gemessen",
+   "preset_root": 54
+  },
+  {
+   "cent": 3.1,
+   "grundton_cent": null,
+   "datei": "Rode_Man3Open_22.wav",
+   "root": 44.99,
+   "quelle": "gemessen",
+   "preset_root": 57
+  },
+  {
+   "cent": 0.6,
+   "grundton_cent": -1.4,
+   "datei": "Rode_Man3Open_25.wav",
+   "root": 59.993,
+   "quelle": "gemessen",
+   "preset_root": 60
+  },
+  {
+   "cent": 0.6,
+   "grundton_cent": -1.1,
+   "datei": "Rode_Man3Open_28.wav",
+   "root": 62.977,
+   "quelle": "gemessen",
+   "preset_root": 63
+  },
+  {
+   "cent": 1.3,
+   "grundton_cent": 2.1,
+   "datei": "Rode_Man3Open_31.wav",
+   "root": 53.99,
+   "quelle": "gemessen",
+   "preset_root": 66
+  },
+  {
+   "cent": 0.8,
+   "grundton_cent": -3.4,
+   "datei": "Rode_Man3Open_34.wav",
+   "root": 68.998,
+   "quelle": "gemessen",
+   "preset_root": 69
+  },
+  {
+   "cent": 0.1,
+   "grundton_cent": 1.4,
+   "datei": "Rode_Man3Open_37.wav",
+   "root": 59.986,
+   "quelle": "gemessen",
+   "preset_root": 72
+  },
+  {
+   "cent": 2.2,
+   "grundton_cent": 7.2,
+   "datei": "Rode_Man3Open_40.wav",
+   "root": 62.974,
+   "quelle": "gemessen",
+   "preset_root": 75
+  },
+  {
+   "cent": 0.7,
+   "grundton_cent": 1.1,
+   "datei": "Rode_Man3Open_43.wav",
+   "root": 65.992,
+   "quelle": "gemessen",
+   "preset_root": 78
+  },
+  {
+   "cent": -0.2,
+   "grundton_cent": 2.1,
+   "datei": "Rode_Man3Open_46.wav",
+   "root": 80.992,
+   "quelle": "gemessen",
+   "preset_root": 81
+  },
+  {
+   "cent": 0.2,
+   "grundton_cent": 1.1,
+   "datei": "Rode_Man3Open_49.wav",
+   "root": 71.993,
+   "quelle": "gemessen",
+   "preset_root": 84
+  },
+  {
+   "cent": 1.0,
+   "grundton_cent": 1.5,
+   "datei": "Rode_Man3Open_52.wav",
+   "root": 86.974,
+   "quelle": "gemessen",
+   "preset_root": 87
+  },
+  {
+   "cent": -0.3,
+   "grundton_cent": 1.2,
+   "datei": "Rode_Man3Open_55.wav",
+   "root": 77.995,
+   "quelle": "gemessen",
+   "preset_root": 90
+  },
+  {
+   "cent": -0.5,
+   "grundton_cent": -1.4,
+   "datei": "Rode_Man3Open_58.wav",
+   "root": 80.987,
+   "quelle": "gemessen",
+   "preset_root": 93
+  },
+  {
+   "cent": 0.9,
+   "grundton_cent": 1.5,
+   "datei": "Rode_Man3Open_61.wav",
+   "root": 95.954,
+   "quelle": "gemessen",
+   "preset_root": 96
+  }
+ ]
+}

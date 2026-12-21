@@ -1,0 +1,118 @@
+{
+ "datei": "zuckerfee/zuckerfee-klavier-1-16.mp3",
+ "stueck": "zuckerfee",
+ "profil": "klavier",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 31.0,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -18.5,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.027,
+  "erster_ton_s": 0.027,
+  "stille_hinten_s": 0.715,
+  "klicks": {
+   "kandidaten": 2,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 31.0,
+  "spitze_dbfs": -5.44,
+  "geclippt": 0,
+  "lufs": -18.2,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.027,
+  "erster_ton_s": 0.027,
+  "stille_hinten_s": 0.729,
+  "klicks": {
+   "kandidaten": 2,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "g5",
+   "e5",
+   "g5",
+   "f#5",
+   "d#5",
+   "e5",
+   "d5"
+  ],
+  "erwartet_midi": [
+   79,
+   76,
+   79,
+   78,
+   75,
+   76,
+   74
+  ],
+  "fassung_midi": [
+   79,
+   76,
+   79,
+   78,
+   75,
+   76,
+   74
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "balance_melodie_db": 9.1,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 37,
+   "richtig": 37,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 26,
+   "abweichungen": []
+  },
+  "Celesta": {
+   "gemessen": 60,
+   "richtig": 60,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 9,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 3,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.027,
+  "erster_ton_s_mp3": 0.027,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.923,
+  "minimum": 0.806,
+  "takte_ohne_verschiebung": 16,
+  "takte": 16,
+  "abweichend": []
+ }
+}

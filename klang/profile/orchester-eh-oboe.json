@@ -1,0 +1,34 @@
+{
+ "id": "orchester-eh-oboe",
+ "name": "Orchester, Englischhorn durch VSCO-Oboe (Hörvariante)",
+ "beschreibung": "Hörvariante: wie orchester, das Englischhorn (Sonatina) durch die VSCO-2-CE-Oboe ersetzt, bis zu sechs Halbtöne tiefer gerechnet (CC0-Annäherung).",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {
+   "instrument": "original"
+  },
+  "gegenstimme": {
+   "instrument": "original"
+  },
+  "begleitung": {
+   "instrument": "original"
+  },
+  "bass": {
+   "instrument": "original"
+  },
+  "schlag": {
+   "instrument": "original"
+  }
+ },
+ "hall_aus_notentext": true,
+ "hall": {
+  "rt60": 1.8,
+  "trocken": 0.86,
+  "nass": 0.38
+ },
+ "balance_db": 9.0,
+ "variante": true,
+ "instrument_ersatz": {
+  "Englischhorn SSO": "Oboen"
+ }
+}

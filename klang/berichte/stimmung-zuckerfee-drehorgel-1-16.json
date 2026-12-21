@@ -1,0 +1,46 @@
+{
+ "datei": "zuckerfee-drehorgel-1-16",
+ "instrumente": {
+  "Fagotte": {
+   "tief": {
+    "n": 36,
+    "mittel": -0.3,
+    "median": -0.3,
+    "min": -7.0,
+    "max": 7.5
+   },
+   "mittel": {
+    "n": 1,
+    "mittel": -0.3,
+    "median": -0.3,
+    "min": -0.3,
+    "max": -0.3
+   }
+  },
+  "Flöten": {
+   "hoch": {
+    "n": 23,
+    "mittel": -0.3,
+    "median": -0.9,
+    "min": -7.7,
+    "max": 6.6
+   }
+  },
+  "Klarinetten": {
+   "hoch": {
+    "n": 23,
+    "mittel": -0.3,
+    "median": -0.3,
+    "min": -7.5,
+    "max": 12.0
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 26,
+  "mittel": 2.5,
+  "median": 2.3
+ },
+ "anteil_ueber_4khz_db": -20.9,
+ "schwerpunkt_hz": 1167.0
+}

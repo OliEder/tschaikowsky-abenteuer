@@ -1,0 +1,4433 @@
+{
+ "uebernommen": {
+  "dynamik": 109,
+  "akzent": 78,
+  "bogen": 435,
+  "gabel": 47,
+  "tenuto": 6,
+  "text": 30,
+  "staccato": 612
+ },
+ "weggelassen": [
+  [
+   102,
+   "Klarinette 1",
+   "skript",
+   "fermate",
+   "keine Spalte"
+  ],
+  [
+   86,
+   "Klarinette 2",
+   "skript",
+   "akzent",
+   "keine Spalte"
+  ],
+  [
+   86,
+   "Klarinette 2",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   87,
+   "Klarinette 2",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   44,
+   "Fagott 1",
+   "text",
+   "cresc.",
+   "keine Spalte"
+  ],
+  [
+   44,
+   "Fagott 1",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   98,
+   "Fagott 1",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   99,
+   "Fagott 1",
+   "text",
+   "dimin.",
+   "keine Spalte"
+  ],
+  [
+   99,
+   "Fagott 1",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   100,
+   "Fagott 1",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   101,
+   "Fagott 1",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   102,
+   "Fagott 1",
+   "skript",
+   "fermate",
+   "keine Spalte"
+  ],
+  [
+   98,
+   "Fagott 2",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   99,
+   "Fagott 2",
+   "text",
+   "dimin.",
+   "keine Spalte"
+  ],
+  [
+   99,
+   "Fagott 2",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   100,
+   "Fagott 2",
+   "text",
+   "morendo",
+   "keine Spalte"
+  ],
+  [
+   100,
+   "Fagott 2",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   101,
+   "Fagott 2",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   102,
+   "Fagott 2",
+   "skript",
+   "fermate",
+   "keine Spalte"
+  ],
+  [
+   102,
+   "Violinen 1 Melodie",
+   "skript",
+   "fermate",
+   "keine Spalte"
+  ],
+  [
+   102,
+   "Violinen 2 Melodie",
+   "skript",
+   "fermate",
+   "keine Spalte"
+  ],
+  [
+   69,
+   "Ostinato Bratschen",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   76,
+   "Ostinato Bratschen",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   77,
+   "Ostinato Bratschen",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   80,
+   "Ostinato Bratschen",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   82,
+   "Ostinato Bratschen",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   84,
+   "Ostinato Bratschen",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   85,
+   "Ostinato Bratschen",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   102,
+   "Ostinato Bratschen",
+   "skript",
+   "fermate",
+   "keine Spalte"
+  ],
+  [
+   61,
+   "Ostinato Celli",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   62,
+   "Ostinato Celli",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   63,
+   "Ostinato Celli",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   64,
+   "Ostinato Celli",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   65,
+   "Ostinato Celli",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   66,
+   "Ostinato Celli",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   67,
+   "Ostinato Celli",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   68,
+   "Ostinato Celli",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   102,
+   "Ostinato Celli",
+   "skript",
+   "fermate",
+   "keine Spalte"
+  ],
+  [
+   68,
+   "Kontrabässe",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   79,
+   "Kontrabässe",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   88,
+   "Kontrabässe",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   102,
+   "Kontrabässe",
+   "skript",
+   "fermate",
+   "keine Spalte"
+  ],
+  [
+   "?",
+   "Klarinette 1",
+   "bogen",
+   5,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Klarinette 1",
+   "bogen",
+   10,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Klarinette 2",
+   "bogen",
+   26,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 1",
+   "bogen",
+   67,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 1",
+   "bogen",
+   68,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 1",
+   "bogen",
+   69,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 1",
+   "bogen",
+   70,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 1",
+   "bogen",
+   71,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 2",
+   "bogen",
+   86,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 2",
+   "bogen",
+   87,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 2",
+   "bogen",
+   88,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Fagott 2",
+   "bogen",
+   89,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   114,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   115,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   118,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   119,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   123,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   124,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   128,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   129,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 1 Melodie",
+   "bogen",
+   136,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 2 Melodie",
+   "bogen",
+   154,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 2 Melodie",
+   "bogen",
+   155,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 2 Melodie",
+   "bogen",
+   157,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 2 Melodie",
+   "bogen",
+   158,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Violinen 2 Melodie",
+   "bogen",
+   162,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Bratschen Melodie",
+   "bogen",
+   286,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Bratschen Melodie",
+   "bogen",
+   288,
+   "kein Ende gefunden"
+  ],
+  [
+   "?",
+   "Bratschen Melodie",
+   "bogen",
+   290,
+   "kein Ende gefunden"
+  ]
+ ],
+ "abgleich": [
+  [
+   5,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   6,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   7,
+   "Klarinette 1",
+   7,
+   7,
+   7
+  ],
+  [
+   9,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Klarinette 1",
+   7,
+   7,
+   7
+  ],
+  [
+   12,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   14,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   15,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   17,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   18,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   19,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   20,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   22,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   23,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   24,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   25,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   26,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   27,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   28,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   29,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   30,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   31,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   32,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   33,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   61,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   62,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   63,
+   "Klarinette 1",
+   7,
+   7,
+   7
+  ],
+  [
+   65,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   66,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   67,
+   "Klarinette 1",
+   7,
+   7,
+   7
+  ],
+  [
+   68,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   69,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   77,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   84,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   86,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   87,
+   "Klarinette 1",
+   7,
+   7,
+   7
+  ],
+  [
+   90,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   91,
+   "Klarinette 1",
+   7,
+   7,
+   7
+  ],
+  [
+   94,
+   "Klarinette 1",
+   7,
+   7,
+   7
+  ],
+  [
+   96,
+   "Klarinette 1",
+   7,
+   7,
+   7
+  ],
+  [
+   102,
+   "Klarinette 1",
+   0,
+   0,
+   0
+  ],
+  [
+   5,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   6,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   7,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   12,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   14,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   15,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   17,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   18,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   19,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   20,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   22,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   23,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   24,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   25,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   26,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   27,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   28,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   29,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   30,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   31,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   32,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   33,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   61,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   62,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   63,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   65,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   66,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   67,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   68,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   69,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   77,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   84,
+   "Klarinette 2",
+   1,
+   1,
+   1
+  ],
+  [
+   86,
+   "Klarinette 2",
+   0,
+   0,
+   0
+  ],
+  [
+   87,
+   "Klarinette 2",
+   0,
+   0,
+   0
+  ],
+  [
+   5,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   6,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   7,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   33,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   34,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   35,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   37,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   38,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   39,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   61,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   62,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   63,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   65,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   66,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   67,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   76,
+   "Englischhorn",
+   1,
+   1,
+   1
+  ],
+  [
+   78,
+   "Englischhorn",
+   1,
+   1,
+   1
+  ],
+  [
+   79,
+   "Englischhorn",
+   5,
+   5,
+   5
+  ],
+  [
+   80,
+   "Englischhorn",
+   1,
+   1,
+   1
+  ],
+  [
+   81,
+   "Englischhorn",
+   5,
+   5,
+   5
+  ],
+  [
+   82,
+   "Englischhorn",
+   1,
+   1,
+   1
+  ],
+  [
+   83,
+   "Englischhorn",
+   1,
+   1,
+   1
+  ],
+  [
+   84,
+   "Englischhorn",
+   2,
+   2,
+   2
+  ],
+  [
+   33,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   34,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   35,
+   "Fagott 1",
+   7,
+   7,
+   7
+  ],
+  [
+   37,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   38,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   39,
+   "Fagott 1",
+   7,
+   7,
+   7
+  ],
+  [
+   40,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   42,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   43,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   44,
+   "Fagott 1",
+   0,
+   1,
+   1
+  ],
+  [
+   45,
+   "Fagott 1",
+   1,
+   2,
+   2
+  ],
+  [
+   46,
+   "Fagott 1",
+   3,
+   3,
+   3
+  ],
+  [
+   47,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   48,
+   "Fagott 1",
+   3,
+   3,
+   3
+  ],
+  [
+   49,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   50,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   51,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   53,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   54,
+   "Fagott 1",
+   3,
+   3,
+   3
+  ],
+  [
+   55,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   56,
+   "Fagott 1",
+   3,
+   3,
+   3
+  ],
+  [
+   57,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   58,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   59,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   85,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   88,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   89,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   92,
+   "Fagott 1",
+   2,
+   2,
+   2
+  ],
+  [
+   95,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   97,
+   "Fagott 1",
+   1,
+   1,
+   1
+  ],
+  [
+   98,
+   "Fagott 1",
+   0,
+   1,
+   1
+  ],
+  [
+   99,
+   "Fagott 1",
+   0,
+   1,
+   1
+  ],
+  [
+   100,
+   "Fagott 1",
+   0,
+   1,
+   1
+  ],
+  [
+   101,
+   "Fagott 1",
+   0,
+   1,
+   1
+  ],
+  [
+   102,
+   "Fagott 1",
+   0,
+   1,
+   1
+  ],
+  [
+   33,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   34,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   35,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   37,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   38,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   39,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   40,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   42,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   43,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   44,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   45,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   46,
+   "Fagott 2",
+   3,
+   3,
+   3
+  ],
+  [
+   47,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   48,
+   "Fagott 2",
+   3,
+   3,
+   3
+  ],
+  [
+   49,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   50,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   51,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   53,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   54,
+   "Fagott 2",
+   3,
+   3,
+   3
+  ],
+  [
+   55,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   56,
+   "Fagott 2",
+   3,
+   3,
+   3
+  ],
+  [
+   57,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   58,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   59,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   85,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   88,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   89,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   92,
+   "Fagott 2",
+   2,
+   2,
+   2
+  ],
+  [
+   95,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   97,
+   "Fagott 2",
+   1,
+   1,
+   1
+  ],
+  [
+   98,
+   "Fagott 2",
+   0,
+   1,
+   1
+  ],
+  [
+   99,
+   "Fagott 2",
+   0,
+   1,
+   1
+  ],
+  [
+   100,
+   "Fagott 2",
+   0,
+   1,
+   1
+  ],
+  [
+   101,
+   "Fagott 2",
+   0,
+   1,
+   1
+  ],
+  [
+   102,
+   "Fagott 2",
+   0,
+   1,
+   1
+  ],
+  [
+   69,
+   "Oboe Solo",
+   1,
+   1,
+   1
+  ],
+  [
+   70,
+   "Oboe Solo",
+   1,
+   1,
+   1
+  ],
+  [
+   71,
+   "Oboe Solo",
+   5,
+   5,
+   5
+  ],
+  [
+   72,
+   "Oboe Solo",
+   1,
+   1,
+   1
+  ],
+  [
+   73,
+   "Oboe Solo",
+   5,
+   5,
+   5
+  ],
+  [
+   74,
+   "Oboe Solo",
+   1,
+   1,
+   1
+  ],
+  [
+   75,
+   "Oboe Solo",
+   1,
+   1,
+   1
+  ],
+  [
+   76,
+   "Oboe Solo",
+   1,
+   1,
+   1
+  ],
+  [
+   84,
+   "Oboe Solo",
+   2,
+   2,
+   2
+  ],
+  [
+   76,
+   "Oboe 2",
+   1,
+   1,
+   1
+  ],
+  [
+   76,
+   "Flöte 1",
+   2,
+   2,
+   2
+  ],
+  [
+   76,
+   "Flöte 2",
+   2,
+   2,
+   2
+  ],
+  [
+   76,
+   "Flöte 3",
+   2,
+   2,
+   2
+  ],
+  [
+   84,
+   "Flöte 3",
+   2,
+   2,
+   2
+  ],
+  [
+   77,
+   "Bassklarinette",
+   2,
+   2,
+   2
+  ],
+  [
+   84,
+   "Bassklarinette",
+   1,
+   1,
+   1
+  ],
+  [
+   85,
+   "Bassklarinette",
+   3,
+   3,
+   3
+  ],
+  [
+   14,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   15,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   16,
+   "Violinen 1 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   17,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   18,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   19,
+   "Violinen 1 Melodie",
+   7,
+   7,
+   7
+  ],
+  [
+   20,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   21,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   22,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   23,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   24,
+   "Violinen 1 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   25,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   26,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   27,
+   "Violinen 1 Melodie",
+   7,
+   7,
+   7
+  ],
+  [
+   28,
+   "Violinen 1 Melodie",
+   5,
+   5,
+   5
+  ],
+  [
+   29,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   30,
+   "Violinen 1 Melodie",
+   10,
+   10,
+   10
+  ],
+  [
+   31,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   42,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   43,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   44,
+   "Violinen 1 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   45,
+   "Violinen 1 Melodie",
+   6,
+   6,
+   6
+  ],
+  [
+   46,
+   "Violinen 1 Melodie",
+   2,
+   3,
+   3
+  ],
+  [
+   47,
+   "Violinen 1 Melodie",
+   6,
+   6,
+   6
+  ],
+  [
+   48,
+   "Violinen 1 Melodie",
+   2,
+   3,
+   3
+  ],
+  [
+   49,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   50,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   51,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   52,
+   "Violinen 1 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   53,
+   "Violinen 1 Melodie",
+   6,
+   6,
+   6
+  ],
+  [
+   54,
+   "Violinen 1 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   55,
+   "Violinen 1 Melodie",
+   6,
+   6,
+   6
+  ],
+  [
+   56,
+   "Violinen 1 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   57,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   58,
+   "Violinen 1 Melodie",
+   1,
+   2,
+   3
+  ],
+  [
+   59,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   70,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   71,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   72,
+   "Violinen 1 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   73,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   74,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   75,
+   "Violinen 1 Melodie",
+   7,
+   7,
+   7
+  ],
+  [
+   76,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   78,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   79,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   80,
+   "Violinen 1 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   81,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   82,
+   "Violinen 1 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   83,
+   "Violinen 1 Melodie",
+   7,
+   7,
+   7
+  ],
+  [
+   84,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   88,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   89,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   92,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   95,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   97,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   98,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   99,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   100,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   101,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   102,
+   "Violinen 1 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   14,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   15,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   16,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   17,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   18,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   19,
+   "Violinen 2 Melodie",
+   7,
+   7,
+   7
+  ],
+  [
+   22,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   23,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   24,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   25,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   26,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   27,
+   "Violinen 2 Melodie",
+   7,
+   7,
+   7
+  ],
+  [
+   28,
+   "Violinen 2 Melodie",
+   5,
+   5,
+   5
+  ],
+  [
+   29,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   30,
+   "Violinen 2 Melodie",
+   10,
+   10,
+   10
+  ],
+  [
+   31,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   42,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   43,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   44,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   45,
+   "Violinen 2 Melodie",
+   6,
+   6,
+   6
+  ],
+  [
+   46,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   47,
+   "Violinen 2 Melodie",
+   6,
+   6,
+   6
+  ],
+  [
+   48,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   49,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   50,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   51,
+   "Violinen 2 Melodie",
+   2,
+   2,
+   2
+  ],
+  [
+   52,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   53,
+   "Violinen 2 Melodie",
+   6,
+   6,
+   6
+  ],
+  [
+   54,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   55,
+   "Violinen 2 Melodie",
+   6,
+   6,
+   6
+  ],
+  [
+   56,
+   "Violinen 2 Melodie",
+   2,
+   3,
+   3
+  ],
+  [
+   57,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   58,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   59,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   61,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   62,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   63,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   64,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   65,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   66,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   67,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   68,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   69,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   70,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   71,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   72,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   73,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   74,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   75,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   76,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   77,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   78,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   79,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   80,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   81,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   82,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   83,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   84,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   85,
+   "Violinen 2 Melodie",
+   3,
+   3,
+   3
+  ],
+  [
+   88,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   89,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   92,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   95,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   97,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   98,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   99,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   100,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   101,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   102,
+   "Violinen 2 Melodie",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   2,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   3,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   5,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   6,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   7,
+   "Ostinato Bratschen",
+   5,
+   5,
+   6
+  ],
+  [
+   8,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   9,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   10,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   11,
+   "Ostinato Bratschen",
+   5,
+   5,
+   6
+  ],
+  [
+   12,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   13,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   14,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   15,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   16,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   17,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   18,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   19,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   20,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   21,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   22,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   23,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   24,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   25,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   26,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   27,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   28,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   29,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   30,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   31,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   32,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   33,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   34,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   35,
+   "Ostinato Bratschen",
+   5,
+   5,
+   6
+  ],
+  [
+   36,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   37,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   38,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   39,
+   "Ostinato Bratschen",
+   5,
+   5,
+   6
+  ],
+  [
+   40,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   41,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   42,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   43,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   44,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   45,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   46,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   47,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   48,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   49,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   50,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   51,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   52,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   53,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   54,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   55,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   56,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   57,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   58,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   59,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   60,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   69,
+   "Ostinato Bratschen",
+   0,
+   0,
+   0
+  ],
+  [
+   70,
+   "Ostinato Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   71,
+   "Ostinato Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   72,
+   "Ostinato Bratschen",
+   3,
+   3,
+   3
+  ],
+  [
+   73,
+   "Ostinato Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   74,
+   "Ostinato Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   75,
+   "Ostinato Bratschen",
+   7,
+   7,
+   7
+  ],
+  [
+   76,
+   "Ostinato Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   77,
+   "Ostinato Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   78,
+   "Ostinato Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   79,
+   "Ostinato Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   80,
+   "Ostinato Bratschen",
+   3,
+   3,
+   3
+  ],
+  [
+   81,
+   "Ostinato Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   82,
+   "Ostinato Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   83,
+   "Ostinato Bratschen",
+   7,
+   7,
+   7
+  ],
+  [
+   84,
+   "Ostinato Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   85,
+   "Ostinato Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   86,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   87,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   88,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   89,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   90,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   91,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   92,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   93,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   94,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   95,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   96,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   97,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   98,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   99,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   100,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   101,
+   "Ostinato Bratschen",
+   6,
+   6,
+   6
+  ],
+  [
+   102,
+   "Ostinato Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   2,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   3,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   5,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   6,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   7,
+   "Ostinato Celli",
+   5,
+   5,
+   6
+  ],
+  [
+   8,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   9,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   10,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   11,
+   "Ostinato Celli",
+   5,
+   5,
+   6
+  ],
+  [
+   12,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   13,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   14,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   15,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   16,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   17,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   18,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   19,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   20,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   21,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   22,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   23,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   24,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   25,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   26,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   27,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   28,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   29,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   30,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   31,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   32,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   33,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   34,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   35,
+   "Ostinato Celli",
+   5,
+   5,
+   6
+  ],
+  [
+   36,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   37,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   38,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   39,
+   "Ostinato Celli",
+   5,
+   5,
+   6
+  ],
+  [
+   40,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   41,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   42,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   43,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   44,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   45,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   46,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   47,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   48,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   49,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   50,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   51,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   52,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   53,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   54,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   55,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   56,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   57,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   58,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   59,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   60,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   61,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   62,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   63,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   64,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   65,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   66,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   67,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   68,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   69,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   70,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   71,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   72,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   73,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   74,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   75,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   76,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   77,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   78,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   79,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   80,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   81,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   82,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   83,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   84,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   85,
+   "Ostinato Celli",
+   3,
+   3,
+   3
+  ],
+  [
+   86,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   87,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   88,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   89,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   90,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   91,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   92,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   93,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   94,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   95,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   96,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   97,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   98,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   99,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   100,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   101,
+   "Ostinato Celli",
+   6,
+   6,
+   6
+  ],
+  [
+   102,
+   "Ostinato Celli",
+   1,
+   1,
+   1
+  ],
+  [
+   61,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   62,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   63,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   64,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   65,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   66,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   67,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   68,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   69,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   70,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   71,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   72,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   73,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   74,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   75,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   76,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   77,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   78,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   79,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   80,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   81,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   82,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   83,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   84,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   86,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   87,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ],
+  [
+   88,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   89,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   90,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   91,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ],
+  [
+   92,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   93,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   94,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ],
+  [
+   95,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   96,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ],
+  [
+   97,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   98,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   99,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   100,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   101,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   102,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ]
+ ],
+ "weggelassen_anzahl": 71
+}

@@ -1,0 +1,34 @@
+{
+ "id": "orchester-bkl-klarinette",
+ "name": "Orchester, Bassklarinette durch VSCO-Klarinette (Hörvariante)",
+ "beschreibung": "Hörvariante: wie orchester, die Bassklarinette (Sonatina) durch die VSCO-2-CE-Klarinette ersetzt, die dafür bis zu 10 Halbtöne tiefer gerechnet wird (CC0-Annäherung).",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {
+   "instrument": "original"
+  },
+  "gegenstimme": {
+   "instrument": "original"
+  },
+  "begleitung": {
+   "instrument": "original"
+  },
+  "bass": {
+   "instrument": "original"
+  },
+  "schlag": {
+   "instrument": "original"
+  }
+ },
+ "hall_aus_notentext": true,
+ "hall": {
+  "rt60": 1.8,
+  "trocken": 0.86,
+  "nass": 0.38
+ },
+ "balance_db": 9.0,
+ "variante": true,
+ "instrument_ersatz": {
+  "Bassklarinette": "Klarinetten"
+ }
+}

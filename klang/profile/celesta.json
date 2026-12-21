@@ -1,0 +1,14 @@
+{
+ "id": "celesta",
+ "name": "Celesta",
+ "beschreibung": "Nur Celesta (stamperadam/Freesound, CC0), wie jemand sie in einer Szene spielt: rechte Hand die Melodie (Lage C5–G6), linke Hand ein spielbarer Satz aus Bass, Begleitung und Gegenstimmen (Funktion reduktion): Basston und enger Akkord im Muster der Partitur (Walzer: Bass auf Eins, Akkord auf Zwei und Drei; Marsch: Bass und Akkord im Wechsel; Zuckerfee: die Pizzicato-Akkorde; Arabischer Tanz: Bass und zwei Achtel-Akkorde), alles im Tonumfang der Celesta (C4–C8), Akkorde unter der Melodie, Hand höchstens eine Dezime, höchstens fünf Töne je Hand. Kein anderes Instrument. Ein Raum mit frühen Reflexionen (RT60 1,5 s).",
+ "rollen": {
+  "melodie": {"instrument": "Celesta", "oktave": {"lage": [72, 91]}, "akkord_max": 1, "pegel_db": 0.0},
+  "begleitung": null, "bass": null, "gegenstimme": null, "schlag": null
+ },
+ "reduktion": {"instrument": "Celesta tief", "bass_lage": [60, 71], "akkord_lage": [63, 84], "akkord_toene": 3, "unter_melodie": 2,
+               "spanne": 16, "pegel_bass_db": -5.0, "pegel_akkord_db": -9.0, "dauerfaktor": 0.95},
+ "balance_db": 9.0,
+ "tonumfang": [60, 108],
+ "hall": {"art": "bild", "rt60": 1.5, "trocken": 0.88, "nass": 0.32}
+}

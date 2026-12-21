@@ -1,0 +1,653 @@
+{
+ "uebernommen": {
+  "dynamik": 40,
+  "staccato": 154,
+  "tenuto": 12,
+  "bogen": 13,
+  "gabel": 15,
+  "text": 15,
+  "akzent": 2
+ },
+ "weggelassen": [
+  [
+   7,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   7,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   8,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   8,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   9,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   9,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   9,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   9,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   9,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   10,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   10,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   10,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   10,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   10,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   15,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   15,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   16,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   16,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   17,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   17,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   17,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   17,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   18,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   18,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   18,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   18,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   18,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   18,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   18,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ],
+  [
+   18,
+   "Flöten I und II",
+   "skript",
+   "staccato",
+   "keine Spalte"
+  ]
+ ],
+ "abgleich": [
+  [
+   3,
+   "Flöten I und II",
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   "Flöten I und II",
+   6,
+   6,
+   6
+  ],
+  [
+   5,
+   "Flöten I und II",
+   8,
+   8,
+   8
+  ],
+  [
+   6,
+   "Flöten I und II",
+   2,
+   2,
+   2
+  ],
+  [
+   7,
+   "Flöten I und II",
+   6,
+   6,
+   6
+  ],
+  [
+   8,
+   "Flöten I und II",
+   6,
+   6,
+   6
+  ],
+  [
+   9,
+   "Flöten I und II",
+   7,
+   8,
+   9
+  ],
+  [
+   10,
+   "Flöten I und II",
+   8,
+   9,
+   10
+  ],
+  [
+   11,
+   "Flöten I und II",
+   6,
+   6,
+   6
+  ],
+  [
+   12,
+   "Flöten I und II",
+   6,
+   6,
+   6
+  ],
+  [
+   13,
+   "Flöten I und II",
+   8,
+   8,
+   8
+  ],
+  [
+   14,
+   "Flöten I und II",
+   2,
+   2,
+   2
+  ],
+  [
+   15,
+   "Flöten I und II",
+   6,
+   6,
+   6
+  ],
+  [
+   16,
+   "Flöten I und II",
+   6,
+   6,
+   6
+  ],
+  [
+   17,
+   "Flöten I und II",
+   8,
+   8,
+   8
+  ],
+  [
+   18,
+   "Flöten I und II",
+   8,
+   8,
+   8
+  ],
+  [
+   3,
+   "Flöte 3",
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   "Flöte 3",
+   6,
+   6,
+   6
+  ],
+  [
+   5,
+   "Flöte 3",
+   8,
+   8,
+   8
+  ],
+  [
+   6,
+   "Flöte 3",
+   2,
+   2,
+   2
+  ],
+  [
+   7,
+   "Flöte 3",
+   6,
+   6,
+   6
+  ],
+  [
+   8,
+   "Flöte 3",
+   6,
+   6,
+   6
+  ],
+  [
+   9,
+   "Flöte 3",
+   8,
+   8,
+   8
+  ],
+  [
+   10,
+   "Flöte 3",
+   9,
+   9,
+   9
+  ],
+  [
+   11,
+   "Flöte 3",
+   6,
+   6,
+   6
+  ],
+  [
+   12,
+   "Flöte 3",
+   6,
+   6,
+   6
+  ],
+  [
+   13,
+   "Flöte 3",
+   8,
+   8,
+   8
+  ],
+  [
+   14,
+   "Flöte 3",
+   2,
+   2,
+   2
+  ],
+  [
+   15,
+   "Flöte 3",
+   6,
+   6,
+   6
+  ],
+  [
+   16,
+   "Flöte 3",
+   6,
+   6,
+   6
+  ],
+  [
+   17,
+   "Flöte 3",
+   8,
+   8,
+   8
+  ],
+  [
+   18,
+   "Flöte 3",
+   8,
+   8,
+   8
+  ],
+  [
+   7,
+   "Fagotte",
+   1,
+   1,
+   1
+  ],
+  [
+   8,
+   "Fagotte",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Fagotte",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Fagotte",
+   1,
+   1,
+   1
+  ],
+  [
+   10,
+   "Violinen I",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Bratschen",
+   1,
+   1,
+   1
+  ],
+  [
+   11,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   16,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   18,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   "Celli",
+   4,
+   4,
+   4
+  ],
+  [
+   7,
+   "Celli",
+   4,
+   4,
+   4
+  ],
+  [
+   10,
+   "Celli",
+   2,
+   2,
+   2
+  ],
+  [
+   11,
+   "Celli",
+   4,
+   4,
+   4
+  ],
+  [
+   16,
+   "Celli",
+   4,
+   4,
+   4
+  ],
+  [
+   18,
+   "Celli",
+   4,
+   4,
+   4
+  ],
+  [
+   1,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ],
+  [
+   7,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Kontrabässe",
+   1,
+   1,
+   1
+  ],
+  [
+   11,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ],
+  [
+   16,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ],
+  [
+   18,
+   "Kontrabässe",
+   2,
+   2,
+   2
+  ]
+ ],
+ "weggelassen_anzahl": 36
+}

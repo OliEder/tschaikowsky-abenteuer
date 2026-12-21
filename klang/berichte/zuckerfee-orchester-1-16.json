@@ -1,0 +1,162 @@
+{
+ "datei": "zuckerfee/zuckerfee-orchester-1-16.mp3",
+ "stueck": "zuckerfee",
+ "profil": "orchester",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 31.09,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -17.1,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.027,
+  "erster_ton_s": 0.034,
+  "stille_hinten_s": 0.787,
+  "klicks": {
+   "kandidaten": 6,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 31.09,
+  "spitze_dbfs": -5.63,
+  "geclippt": 0,
+  "lufs": -18.3,
+  "true_peak_dbtp": -2.6,
+  "stille_vorn_s": 0.028,
+  "erster_ton_s": 0.034,
+  "stille_hinten_s": 0.978,
+  "klicks": {
+   "kandidaten": 5,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "g5",
+   "e5",
+   "g5",
+   "f#5",
+   "d#5",
+   "e5",
+   "d5"
+  ],
+  "erwartet_midi": [
+   91,
+   88,
+   91,
+   90,
+   87,
+   88,
+   86
+  ],
+  "fassung_midi": [
+   91,
+   88,
+   91,
+   90,
+   87,
+   88,
+   86
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 12
+ },
+ "balance_melodie_db": 2.6,
+ "balance_melodie_und_gegenstimmen_db": 8.4,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Bassklarinette": {
+   "gemessen": 5,
+   "richtig": 5,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Bratschen pizz": {
+   "gemessen": 35,
+   "richtig": 34,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     12,
+     54,
+     54.55,
+     ""
+    ]
+   ]
+  },
+  "Celesta": {
+   "gemessen": 60,
+   "richtig": 60,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Celesta tief": {
+   "gemessen": 3,
+   "richtig": 3,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 57,
+   "abweichungen": []
+  },
+  "Celli pizz": {
+   "gemessen": 35,
+   "richtig": 35,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Kontrabässe pizz": {
+   "gemessen": 35,
+   "richtig": 35,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen II pizz": {
+   "gemessen": 31,
+   "richtig": 31,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 4,
+   "abweichungen": []
+  },
+  "Violinen pizz": {
+   "gemessen": 31,
+   "richtig": 31,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 4,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.034,
+  "erster_ton_s_mp3": 0.034,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.95,
+  "minimum": 0.878,
+  "takte_ohne_verschiebung": 16,
+  "takte": 16,
+  "abweichend": []
+ }
+}

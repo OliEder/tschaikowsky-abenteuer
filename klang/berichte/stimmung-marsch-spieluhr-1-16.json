@@ -1,0 +1,37 @@
+{
+ "datei": "marsch-spieluhr-1-16",
+ "instrumente": {
+  "Spieluhr tief": {
+   "mittel": {
+    "n": 25,
+    "mittel": -0.1,
+    "median": 0.0,
+    "min": -0.5,
+    "max": 0.1
+   },
+   "hoch": {
+    "n": 7,
+    "mittel": -0.5,
+    "median": -0.6,
+    "min": -0.6,
+    "max": -0.1
+   }
+  },
+  "Glockenspiel": {
+   "hoch": {
+    "n": 46,
+    "mittel": -0.1,
+    "median": -0.1,
+    "min": -0.5,
+    "max": 0.6
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 66,
+  "mittel": -9.0,
+  "median": -14.7
+ },
+ "anteil_ueber_4khz_db": -2.7,
+ "schwerpunkt_hz": 4385.0
+}

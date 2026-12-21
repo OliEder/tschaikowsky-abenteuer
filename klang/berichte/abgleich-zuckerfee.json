@@ -1,0 +1,3386 @@
+[
+ {
+  "takt": 1,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 1,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ]
+  ]
+ },
+ {
+  "takt": 1,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "partitur": [
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ]
+  ]
+ },
+ {
+  "takt": 1,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 1,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4"
+   ],
+   [
+    "Eb4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4"
+   ],
+   [
+    "Eb4"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C#4"
+   ],
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C#4"
+   ],
+   [
+    "C4"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb3"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb3"
+   ],
+   [
+    "A3"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 2,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "partitur": [
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 3,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4"
+   ],
+   [
+    "Eb4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4"
+   ],
+   [
+    "Eb4"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C#4"
+   ],
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C#4"
+   ],
+   [
+    "C4"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb3"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb3"
+   ],
+   [
+    "A3"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 4,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E5",
+    "B5",
+    "G6"
+   ],
+   [
+    "B4",
+    "G5",
+    "E6"
+   ],
+   [
+    "E5",
+    "B5",
+    "G6"
+   ],
+   [
+    "C5",
+    "E5",
+    "A5",
+    "F#6"
+   ]
+  ],
+  "partitur": [
+   [
+    "E5",
+    "B5",
+    "G6"
+   ],
+   [
+    "B4",
+    "G5",
+    "E6"
+   ],
+   [
+    "E5",
+    "B5",
+    "G6"
+   ],
+   [
+    "C5",
+    "E5",
+    "A5",
+    "F#6"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "partitur": [
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 5,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A4",
+    "C5",
+    "F#5",
+    "Eb6"
+   ],
+   [
+    "Bb4",
+    "C#5",
+    "G5",
+    "E6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ]
+  ],
+  "partitur": [
+   [
+    "A4",
+    "C5",
+    "F#5",
+    "Eb6"
+   ],
+   [
+    "Bb4",
+    "C#5",
+    "G5",
+    "E6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4"
+   ],
+   [
+    "Ab4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4"
+   ],
+   [
+    "Ab4"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C#4"
+   ],
+   [
+    "D4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C#4"
+   ],
+   [
+    "D4"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb3"
+   ],
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb3"
+   ],
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 6,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb4"
+   ],
+   [
+    "C5"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb4"
+   ],
+   [
+    "C5"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C#4"
+   ],
+   [
+    "Eb4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C#4"
+   ],
+   [
+    "Eb4"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 7,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 46,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "E5",
+    "B5"
+   ],
+   [
+    "B4",
+    "G5",
+    "E6"
+   ],
+   [
+    "A4",
+    "E5",
+    "C6"
+   ],
+   [
+    "C5",
+    "F#5",
+    "E6"
+   ],
+   [
+    "G4",
+    "E5",
+    "B5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "E5",
+    "B5"
+   ],
+   [
+    "B4",
+    "G5",
+    "E6"
+   ],
+   [
+    "A4",
+    "E5",
+    "C6"
+   ],
+   [
+    "C5",
+    "F#5",
+    "E6"
+   ],
+   [
+    "G4",
+    "E5",
+    "B5"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "G4"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ],
+   [
+    "A3"
+   ],
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ],
+   [
+    "A3"
+   ],
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "E4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "E4"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 8,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "B2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "B2"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4",
+    "C5",
+    "G5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "E4",
+    "C5",
+    "G5"
+   ],
+   [
+    "Eb4",
+    "C5",
+    "F#5"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4",
+    "C5",
+    "G5"
+   ],
+   [
+    "G4",
+    "E5"
+   ],
+   [
+    "E4",
+    "C5",
+    "G5"
+   ],
+   [
+    "Eb4",
+    "C5",
+    "F#5"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C4"
+   ],
+   [
+    "Eb4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C4"
+   ],
+   [
+    "Eb4"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G3"
+   ],
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G3"
+   ],
+   [
+    "C4"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "F#3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "F#3"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb2"
+   ],
+   [
+    "A2"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb2"
+   ],
+   [
+    "A2"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb1"
+   ],
+   [
+    "A1"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb1"
+   ],
+   [
+    "A1"
+   ]
+  ]
+ },
+ {
+  "takt": 9,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb2"
+   ],
+   [
+    "A2"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb2"
+   ],
+   [
+    "A2"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "G4",
+    "E5",
+    "G5",
+    "B5"
+   ],
+   [
+    "E5",
+    "Bb5",
+    "C#6",
+    "G6"
+   ],
+   [
+    "E5",
+    "Bb5",
+    "C#6",
+    "G6"
+   ],
+   [
+    "E5",
+    "Bb5",
+    "C#6",
+    "G6"
+   ]
+  ],
+  "partitur": [
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "G4",
+    "E5",
+    "G5",
+    "B5"
+   ],
+   [
+    "E5",
+    "Bb5",
+    "C#6",
+    "G6"
+   ],
+   [
+    "E5",
+    "Bb5",
+    "C#6",
+    "G6"
+   ],
+   [
+    "E5",
+    "Bb5",
+    "C#6",
+    "G6"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G3",
+    "E4"
+   ],
+   [
+    "C#4",
+    "E4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G3",
+    "E4"
+   ],
+   [
+    "C#4",
+    "E4"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ],
+   [
+    "Bb3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ],
+   [
+    "Bb3"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "F#3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "F#3"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G2"
+   ],
+   [
+    "F#2"
+   ]
+  ],
+  "partitur": [
+   [
+    "G2"
+   ],
+   [
+    "F#2"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G1"
+   ],
+   [
+    "F#1"
+   ]
+  ],
+  "partitur": [
+   [
+    "G1"
+   ],
+   [
+    "F#1"
+   ]
+  ]
+ },
+ {
+  "takt": 10,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G2"
+   ],
+   [
+    "F#2"
+   ]
+  ],
+  "partitur": [
+   [
+    "G2"
+   ],
+   [
+    "F#2"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 47,
+  "urteil": "ABWEICHUNG",
+  "eigen": [
+   [
+    "D5",
+    "F#5",
+    "Ab5",
+    "B5",
+    "D6",
+    "F#6"
+   ],
+   [
+    "D5",
+    "F#5",
+    "Ab5",
+    "B5",
+    "D6",
+    "F#6"
+   ],
+   [
+    "D5",
+    "F#5",
+    "Ab5",
+    "B5",
+    "D6",
+    "F#6"
+   ],
+   [
+    "C#5",
+    "F#5",
+    "Bb5",
+    "E6"
+   ],
+   [
+    "C#5",
+    "F#5",
+    "Bb5",
+    "E6"
+   ],
+   [
+    "C#5",
+    "F#5",
+    "Bb5",
+    "E6"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#5"
+   ],
+   [
+    "D5",
+    "Ab5",
+    "B5",
+    "D6",
+    "F#6"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "D5",
+    "Ab5",
+    "B5",
+    "D6",
+    "F#6"
+   ],
+   [
+    "F#5"
+   ],
+   [
+    "D5",
+    "Ab5",
+    "B5",
+    "D6",
+    "F#6"
+   ],
+   [
+    "C#5",
+    "F#5",
+    "Bb5",
+    "E6"
+   ],
+   [
+    "C#5",
+    "F#5",
+    "Bb5",
+    "E6"
+   ],
+   [
+    "C#5",
+    "F#5",
+    "Bb5",
+    "E6"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3",
+    "D4"
+   ],
+   [
+    "C#4",
+    "E4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3",
+    "D4"
+   ],
+   [
+    "C#4",
+    "E4"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#4"
+   ],
+   [
+    "Bb3",
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#4"
+   ],
+   [
+    "Bb3",
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Ab3"
+   ],
+   [
+    "F#3"
+   ]
+  ],
+  "partitur": [
+   [
+    "Ab3"
+   ],
+   [
+    "F#3"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#3"
+   ],
+   [
+    "F#2"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#3"
+   ],
+   [
+    "F#2"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#2"
+   ],
+   [
+    "F#1"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#2"
+   ],
+   [
+    "F#1"
+   ]
+  ]
+ },
+ {
+  "takt": 11,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#2"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#2"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4",
+    "F#5",
+    "B5",
+    "Eb6"
+   ],
+   [
+    "Eb5",
+    "F#6"
+   ],
+   [
+    "F#5",
+    "Bb5",
+    "E6"
+   ],
+   [
+    "F#4",
+    "F#6"
+   ],
+   [
+    "B4",
+    "F#5",
+    "B5",
+    "Eb6"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4",
+    "F#5",
+    "B5",
+    "Eb6"
+   ],
+   [
+    "Eb5",
+    "F#6"
+   ],
+   [
+    "F#5",
+    "Bb5",
+    "E6"
+   ],
+   [
+    "F#4",
+    "F#6"
+   ],
+   [
+    "B4",
+    "F#5",
+    "B5",
+    "Eb6"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Eb4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "Eb4"
+   ]
+  ],
+  "partitur": [
+   [
+    "Eb4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "Eb4"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3",
+    "F#4"
+   ],
+   [
+    "Bb3",
+    "F#4"
+   ],
+   [
+    "B3",
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3",
+    "F#4"
+   ],
+   [
+    "Bb3",
+    "F#4"
+   ],
+   [
+    "B3",
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "F#3"
+   ],
+   [
+    "F#3"
+   ],
+   [
+    "F#3"
+   ]
+  ],
+  "partitur": [
+   [
+    "F#3"
+   ],
+   [
+    "F#3"
+   ],
+   [
+    "F#3"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "B2"
+   ]
+  ],
+  "partitur": [
+   [
+    "B2"
+   ],
+   [
+    "C3"
+   ],
+   [
+    "B2"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "B1"
+   ]
+  ],
+  "partitur": [
+   [
+    "B1"
+   ],
+   [
+    "C2"
+   ],
+   [
+    "B1"
+   ]
+  ]
+ },
+ {
+  "takt": 12,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "G2"
+   ],
+   [
+    "F#2"
+   ]
+  ],
+  "partitur": [
+   [
+    "B2"
+   ],
+   [
+    "A2"
+   ],
+   [
+    "G2"
+   ],
+   [
+    "F#2"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E5",
+    "B5",
+    "G6"
+   ],
+   [
+    "B4",
+    "G5",
+    "E6"
+   ],
+   [
+    "E5",
+    "B5",
+    "G6"
+   ],
+   [
+    "C5",
+    "E5",
+    "A5",
+    "F#6"
+   ]
+  ],
+  "partitur": [
+   [
+    "E5",
+    "B5",
+    "G6"
+   ],
+   [
+    "B4",
+    "G5",
+    "E6"
+   ],
+   [
+    "E5",
+    "B5",
+    "G6"
+   ],
+   [
+    "C5",
+    "E5",
+    "A5",
+    "F#6"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ],
+   [
+    "C4"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ]
+  ],
+  "partitur": [
+   [
+    "G3"
+   ],
+   [
+    "A3"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 13,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "A4",
+    "C5",
+    "F#5",
+    "Eb6"
+   ],
+   [
+    "Bb4",
+    "C#5",
+    "G5",
+    "E6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ]
+  ],
+  "partitur": [
+   [
+    "A4",
+    "C5",
+    "F#5",
+    "Eb6"
+   ],
+   [
+    "Bb4",
+    "C#5",
+    "G5",
+    "E6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ],
+   [
+    "B4",
+    "F5",
+    "Ab5",
+    "D6"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4"
+   ],
+   [
+    "Ab4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4"
+   ],
+   [
+    "Ab4"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C#4"
+   ],
+   [
+    "D4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C#4"
+   ],
+   [
+    "D4"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb3"
+   ],
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb3"
+   ],
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 14,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "Bb4",
+    "E5",
+    "G5",
+    "C#6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ],
+   [
+    "A4",
+    "Eb5",
+    "F#5",
+    "C6"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "Bb4"
+   ],
+   [
+    "C5"
+   ]
+  ],
+  "partitur": [
+   [
+    "Bb4"
+   ],
+   [
+    "C5"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "F#4"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "C#4"
+   ],
+   [
+    "Eb4"
+   ]
+  ],
+  "partitur": [
+   [
+    "C#4"
+   ],
+   [
+    "Eb4"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 15,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 47,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Celesta",
+   "Celesta tief"
+  ],
+  "pdf": [
+   "Cel"
+  ],
+  "seite": 48,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4",
+    "E5",
+    "B5"
+   ],
+   [
+    "B4",
+    "G5",
+    "E6"
+   ],
+   [
+    "A4",
+    "E5",
+    "C6"
+   ],
+   [
+    "C5",
+    "F#5",
+    "E6"
+   ],
+   [
+    "G4",
+    "E5",
+    "B5"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4",
+    "E5",
+    "B5"
+   ],
+   [
+    "B4",
+    "G5",
+    "E6"
+   ],
+   [
+    "A4",
+    "E5",
+    "C6"
+   ],
+   [
+    "C5",
+    "F#5",
+    "E6"
+   ],
+   [
+    "G4",
+    "E5",
+    "B5"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Violinen pizz"
+  ],
+  "pdf": [
+   "Vl1"
+  ],
+  "seite": 48,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B4"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ]
+  ],
+  "partitur": [
+   [
+    "B4"
+   ],
+   [
+    "C5"
+   ],
+   [
+    "B4"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Violinen II pizz"
+  ],
+  "pdf": [
+   "Vl2"
+  ],
+  "seite": 48,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "partitur": [
+   [
+    "G4"
+   ],
+   [
+    "F#4"
+   ],
+   [
+    "G4"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Bratschen pizz"
+  ],
+  "pdf": [
+   "Va"
+  ],
+  "seite": 48,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "B3"
+   ],
+   [
+    "A3"
+   ],
+   [
+    "B3"
+   ]
+  ],
+  "partitur": [
+   [
+    "B3"
+   ],
+   [
+    "A3"
+   ],
+   [
+    "B3"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Celli pizz"
+  ],
+  "pdf": [
+   "Vc"
+  ],
+  "seite": 48,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "E4"
+   ]
+  ],
+  "partitur": [
+   [
+    "E4"
+   ],
+   [
+    "E4"
+   ],
+   [
+    "E4"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Kontrabässe pizz"
+  ],
+  "pdf": [
+   "Kb"
+  ],
+  "seite": 48,
+  "urteil": "gleich",
+  "eigen": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ],
+  "partitur": [
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ],
+   [
+    "E3"
+   ]
+  ]
+ },
+ {
+  "takt": 16,
+  "stimmen": [
+   "Bassklarinette"
+  ],
+  "pdf": [
+   "Bkl"
+  ],
+  "seite": 48,
+  "urteil": "gleich (Bögen)",
+  "eigen": [
+   [
+    "E2"
+   ]
+  ],
+  "partitur": [
+   [
+    "E2"
+   ],
+   [
+    "E2"
+   ]
+  ]
+ }
+]

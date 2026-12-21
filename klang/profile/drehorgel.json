@@ -1,0 +1,17 @@
+{
+ "id": "drehorgel",
+ "name": "Drehorgel",
+ "beschreibung": "Drehorgel auf dem Weihnachtsmarkt, aus CC0-Samples nachgebaut (VSCO 2 CE): Melodie auf einem Flötenregister (Querflöte ohne Vibrato, Lage C5–G6) mit einem schwebend gestimmten Zungenregister im Einklang (Klarinette, +5 Cent, −7 dB; die Schwebung ist typisch für Drehorgeln); Begleitung aus der Reduktion als kurzes Hm-ta auf Fagott-Pfeifen (Bass auf der Eins, Akkord auf den leichten Zählzeiten). Mechanisch wie eine Stiftwalze: keine Humanisierung von Zeit und Länge, kaum Dynamik (gleicher Anschlag), gleichmäßiges Tempo ohne Agogik; die Kurbel lässt alle Pfeifen gemeinsam um etwa ±7–10 Cent bei 0,75 Hz (mit Zufallsdrift) schwanken, der Balg atmet leicht (±0,8 dB). Draußen: fast trocken, nur kurze Reflexionen.",
+ "rollen": {
+  "melodie": {"instrument": "Flöten", "oktave": {"lage": [72, 91]}, "akkord_max": 1, "pegel_db": 0.0},
+  "begleitung": null, "bass": null, "gegenstimme": null, "schlag": null
+ },
+ "reduktion": {"instrument": "Fagotte", "bass_lage": [38, 55], "akkord_lage": [55, 69], "akkord_toene": 2, "unter_melodie": 3,
+               "spanne": 16, "pegel_bass_db": -5.0, "pegel_akkord_db": -9.0, "dauerfaktor": 0.55},
+ "glanz": {"instrument": "Klarinetten", "cents": [5], "pegel_db": -7.0, "verzoegerung_s": 0.0},
+ "mechanisch": {"anschlag": 84},
+ "kurbel": {"cents": 7.0, "hz": 0.75, "verzoegerung_s": 0.004, "balg_db": 0.8},
+ "balance_db": 8.0,
+ "filter": {"alle": "drehorgel"},
+ "hall": {"rt60": 0.35, "trocken": 1.0, "nass": 0.07}
+}

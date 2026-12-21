@@ -1,0 +1,1099 @@
+{
+ "uebernommen": {
+  "dynamik": 43,
+  "staccato": 262,
+  "bogen": 115,
+  "akzent": 52,
+  "text": 6
+ },
+ "weggelassen": [
+  [
+   32,
+   "Bratschen",
+   "skript",
+   "akzent",
+   "keine Spalte"
+  ],
+  [
+   "?",
+   "Violinen I geteilt",
+   "bogen",
+   63,
+   "kein Ende gefunden"
+  ]
+ ],
+ "abgleich": [
+  [
+   16,
+   "Flöte 1",
+   2,
+   2,
+   2
+  ],
+  [
+   17,
+   "Flöte 1",
+   8,
+   8,
+   8
+  ],
+  [
+   18,
+   "Flöte 1",
+   8,
+   8,
+   8
+  ],
+  [
+   19,
+   "Flöte 1",
+   8,
+   8,
+   8
+  ],
+  [
+   20,
+   "Flöte 1",
+   6,
+   6,
+   6
+  ],
+  [
+   25,
+   "Flöte 1",
+   3,
+   3,
+   3
+  ],
+  [
+   26,
+   "Flöte 1",
+   5,
+   5,
+   5
+  ],
+  [
+   27,
+   "Flöte 1",
+   3,
+   3,
+   3
+  ],
+  [
+   28,
+   "Flöte 1",
+   5,
+   5,
+   5
+  ],
+  [
+   25,
+   "Flöte 2",
+   3,
+   3,
+   3
+  ],
+  [
+   26,
+   "Flöte 2",
+   5,
+   5,
+   5
+  ],
+  [
+   27,
+   "Flöte 2",
+   3,
+   3,
+   3
+  ],
+  [
+   28,
+   "Flöte 2",
+   5,
+   5,
+   5
+  ],
+  [
+   26,
+   "Oboe 1",
+   2,
+   2,
+   2
+  ],
+  [
+   28,
+   "Oboe 1",
+   2,
+   2,
+   2
+  ],
+  [
+   26,
+   "Oboe 2",
+   2,
+   2,
+   2
+  ],
+  [
+   28,
+   "Oboe 2",
+   2,
+   2,
+   2
+  ],
+  [
+   20,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   21,
+   "Klarinette 1",
+   8,
+   8,
+   8
+  ],
+  [
+   22,
+   "Klarinette 1",
+   8,
+   8,
+   8
+  ],
+  [
+   23,
+   "Klarinette 1",
+   8,
+   8,
+   8
+  ],
+  [
+   24,
+   "Klarinette 1",
+   5,
+   5,
+   5
+  ],
+  [
+   26,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   28,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   26,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   28,
+   "Klarinette 2",
+   2,
+   2,
+   2
+  ],
+  [
+   1,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   "Violinen I",
+   4,
+   4,
+   4
+  ],
+  [
+   3,
+   "Violinen I",
+   4,
+   4,
+   4
+  ],
+  [
+   4,
+   "Violinen I",
+   2,
+   2,
+   2
+  ],
+  [
+   5,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   6,
+   "Violinen I",
+   4,
+   4,
+   4
+  ],
+  [
+   7,
+   "Violinen I",
+   4,
+   4,
+   4
+  ],
+  [
+   8,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   9,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   10,
+   "Violinen I",
+   4,
+   4,
+   4
+  ],
+  [
+   11,
+   "Violinen I",
+   4,
+   4,
+   4
+  ],
+  [
+   12,
+   "Violinen I",
+   2,
+   2,
+   2
+  ],
+  [
+   13,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   14,
+   "Violinen I",
+   4,
+   4,
+   4
+  ],
+  [
+   15,
+   "Violinen I",
+   4,
+   4,
+   4
+  ],
+  [
+   16,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   24,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   25,
+   "Violinen I",
+   5,
+   5,
+   5
+  ],
+  [
+   26,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   27,
+   "Violinen I",
+   5,
+   5,
+   5
+  ],
+  [
+   28,
+   "Violinen I",
+   3,
+   3,
+   3
+  ],
+  [
+   29,
+   "Violinen I",
+   8,
+   8,
+   8
+  ],
+  [
+   30,
+   "Violinen I",
+   8,
+   8,
+   8
+  ],
+  [
+   31,
+   "Violinen I",
+   6,
+   6,
+   6
+  ],
+  [
+   32,
+   "Violinen I",
+   6,
+   6,
+   6
+  ],
+  [
+   1,
+   "Violinen I geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   "Violinen I geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   3,
+   "Violinen I geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   4,
+   "Violinen I geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   5,
+   "Violinen I geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   6,
+   "Violinen I geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   7,
+   "Violinen I geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   8,
+   "Violinen I geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   9,
+   "Violinen I geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   10,
+   "Violinen I geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   12,
+   "Violinen I geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   13,
+   "Violinen I geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   14,
+   "Violinen I geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   15,
+   "Violinen I geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   16,
+   "Violinen I geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   29,
+   "Violinen I geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   30,
+   "Violinen I geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   31,
+   "Violinen I geteilt",
+   6,
+   6,
+   6
+  ],
+  [
+   32,
+   "Violinen I geteilt",
+   6,
+   6,
+   6
+  ],
+  [
+   1,
+   "Violinen II",
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   "Violinen II",
+   4,
+   4,
+   4
+  ],
+  [
+   3,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   4,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   5,
+   "Violinen II",
+   3,
+   3,
+   3
+  ],
+  [
+   6,
+   "Violinen II",
+   4,
+   4,
+   4
+  ],
+  [
+   7,
+   "Violinen II",
+   3,
+   3,
+   3
+  ],
+  [
+   8,
+   "Violinen II",
+   3,
+   3,
+   3
+  ],
+  [
+   10,
+   "Violinen II",
+   1,
+   1,
+   1
+  ],
+  [
+   11,
+   "Violinen II",
+   3,
+   3,
+   3
+  ],
+  [
+   12,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   14,
+   "Violinen II",
+   1,
+   1,
+   1
+  ],
+  [
+   15,
+   "Violinen II",
+   3,
+   3,
+   3
+  ],
+  [
+   17,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   21,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   22,
+   "Violinen II",
+   3,
+   3,
+   3
+  ],
+  [
+   25,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   27,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   29,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   30,
+   "Violinen II",
+   2,
+   2,
+   2
+  ],
+  [
+   31,
+   "Violinen II",
+   4,
+   4,
+   4
+  ],
+  [
+   32,
+   "Violinen II",
+   4,
+   4,
+   4
+  ],
+  [
+   2,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   6,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   10,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   14,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   17,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   18,
+   "Violinen II geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   20,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   21,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   25,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   27,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   29,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   30,
+   "Violinen II geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   31,
+   "Violinen II geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   32,
+   "Violinen II geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   1,
+   "Bratschen",
+   3,
+   3,
+   3
+  ],
+  [
+   2,
+   "Bratschen",
+   4,
+   4,
+   4
+  ],
+  [
+   3,
+   "Bratschen",
+   4,
+   4,
+   4
+  ],
+  [
+   4,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   5,
+   "Bratschen",
+   3,
+   3,
+   3
+  ],
+  [
+   6,
+   "Bratschen",
+   4,
+   4,
+   4
+  ],
+  [
+   7,
+   "Bratschen",
+   4,
+   4,
+   4
+  ],
+  [
+   8,
+   "Bratschen",
+   3,
+   3,
+   3
+  ],
+  [
+   9,
+   "Bratschen",
+   8,
+   8,
+   8
+  ],
+  [
+   10,
+   "Bratschen",
+   8,
+   8,
+   8
+  ],
+  [
+   11,
+   "Bratschen",
+   8,
+   8,
+   8
+  ],
+  [
+   12,
+   "Bratschen",
+   8,
+   8,
+   8
+  ],
+  [
+   13,
+   "Bratschen",
+   8,
+   8,
+   8
+  ],
+  [
+   14,
+   "Bratschen",
+   8,
+   8,
+   8
+  ],
+  [
+   15,
+   "Bratschen",
+   8,
+   8,
+   8
+  ],
+  [
+   16,
+   "Bratschen",
+   5,
+   5,
+   5
+  ],
+  [
+   17,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   20,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   23,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   25,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   27,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   30,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   31,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   32,
+   "Bratschen",
+   2,
+   2,
+   2
+  ],
+  [
+   2,
+   "Bratschen geteilt",
+   1,
+   1,
+   1
+  ],
+  [
+   3,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   4,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   6,
+   "Bratschen geteilt",
+   1,
+   1,
+   1
+  ],
+  [
+   8,
+   "Bratschen geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   9,
+   "Bratschen geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   10,
+   "Bratschen geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   11,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   12,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   13,
+   "Bratschen geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   14,
+   "Bratschen geteilt",
+   4,
+   4,
+   4
+  ],
+  [
+   16,
+   "Bratschen geteilt",
+   3,
+   3,
+   3
+  ],
+  [
+   17,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   18,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   19,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   20,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   21,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   25,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   27,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   29,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   30,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   31,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ],
+  [
+   32,
+   "Bratschen geteilt",
+   2,
+   2,
+   2
+  ]
+ ],
+ "weggelassen_anzahl": 2
+}

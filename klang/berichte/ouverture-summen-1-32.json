@@ -1,0 +1,298 @@
+{
+ "datei": "ouverture/ouverture-summen-1-32.mp3",
+ "stueck": "ouverture",
+ "profil": "summen",
+ "takte": [
+  1,
+  32
+ ],
+ "wav": {
+  "dauer_s": 36.2,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -16.7,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.022,
+  "erster_ton_s": 0.024,
+  "stille_hinten_s": 0.656,
+  "klicks": {
+   "kandidaten": 2,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 36.2,
+  "spitze_dbfs": -6.04,
+  "geclippt": 0,
+  "lufs": -18.6,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.023,
+  "erster_ton_s": 0.023,
+  "stille_hinten_s": 0.771,
+  "klicks": {
+   "kandidaten": 1,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "bb4",
+   "eb5",
+   "c5",
+   "g5",
+   "f5",
+   "bb4",
+   "eb5",
+   "d5",
+   "c5",
+   "bb4",
+   "d5",
+   "c5",
+   "bb4",
+   "eb5",
+   "c5",
+   "g5",
+   "f5",
+   "bb5",
+   "g5",
+   "f5",
+   "eb5",
+   "d5",
+   "c5",
+   "d5",
+   "bb4"
+  ],
+  "erwartet_midi": [
+   70,
+   75,
+   72,
+   79,
+   77,
+   70,
+   75,
+   74,
+   72,
+   70,
+   74,
+   72,
+   70,
+   75,
+   72,
+   79,
+   77,
+   82,
+   79,
+   77,
+   75,
+   74,
+   72,
+   74,
+   70
+  ],
+  "fassung_midi": [
+   70,
+   75,
+   72,
+   79,
+   77,
+   70,
+   75,
+   74,
+   72,
+   70,
+   74,
+   72,
+   70,
+   75,
+   72,
+   79,
+   77,
+   82,
+   79,
+   77,
+   75,
+   74,
+   72,
+   74,
+   70
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "tonhoehen": {
+  "Flöte 1": {
+   "gemessen": 32,
+   "richtig": 29,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     17,
+     67,
+     66.5,
+     ""
+    ],
+    [
+     18,
+     64,
+     64.6,
+     ""
+    ],
+    [
+     19,
+     58,
+     58.55,
+     ""
+    ]
+   ]
+  },
+  "Klarinette 1": {
+   "gemessen": 31,
+   "richtig": 24,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     20,
+     74,
+     74.6,
+     ""
+    ],
+    [
+     21,
+     77,
+     76.35,
+     ""
+    ],
+    [
+     22,
+     81,
+     81.55,
+     ""
+    ],
+    [
+     22,
+     74,
+     74.55,
+     ""
+    ],
+    [
+     22,
+     79,
+     79.55,
+     ""
+    ],
+    [
+     23,
+     76,
+     76.55,
+     ""
+    ],
+    [
+     24,
+     70,
+     70.6,
+     ""
+    ]
+   ]
+  },
+  "Violinen I": {
+   "gemessen": 101,
+   "richtig": 87,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     9,
+     74,
+     74.7,
+     ""
+    ],
+    [
+     13,
+     74,
+     74.65,
+     ""
+    ],
+    [
+     15,
+     77,
+     76.5,
+     ""
+    ],
+    [
+     15,
+     75,
+     75.6,
+     ""
+    ],
+    [
+     25,
+     75,
+     75.55,
+     ""
+    ],
+    [
+     25,
+     72,
+     72.65,
+     ""
+    ],
+    [
+     28,
+     77,
+     76.5,
+     ""
+    ],
+    [
+     29,
+     72,
+     72.6,
+     ""
+    ]
+   ]
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.024,
+  "erster_ton_s_mp3": 0.023,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.817,
+  "minimum": 0.492,
+  "takte_ohne_verschiebung": 28,
+  "takte": 32,
+  "abweichend": [
+   [
+    14,
+    0.739,
+    -5
+   ],
+   [
+    15,
+    0.492,
+    1
+   ],
+   [
+    31,
+    0.673,
+    -1
+   ],
+   [
+    32,
+    0.568,
+    -2
+   ]
+  ]
+ }
+}

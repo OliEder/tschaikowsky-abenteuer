@@ -1,0 +1,141 @@
+{
+ "datei": "walzer/walzer-klavier-34-60.mp3",
+ "stueck": "walzer",
+ "profil": "klavier",
+ "takte": [
+  34,
+  60
+ ],
+ "wav": {
+  "dauer_s": 31.45,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -22.1,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.025,
+  "erster_ton_s": 0.025,
+  "stille_hinten_s": 0.631,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 31.45,
+  "spitze_dbfs": -5.42,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -2.4,
+  "stille_vorn_s": 0.024,
+  "erster_ton_s": 0.025,
+  "stille_hinten_s": 0.617,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "a4",
+   "d5",
+   "f#5",
+   "g5",
+   "f#5"
+  ],
+  "erwartet_midi": [
+   69,
+   74,
+   78,
+   79,
+   78
+  ],
+  "fassung_midi": [
+   69,
+   74,
+   78,
+   79,
+   78
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "balance_melodie_db": 11.0,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 27,
+   "richtig": 27,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 52,
+   "abweichungen": []
+  },
+  "Horn 1": {
+   "gemessen": 26,
+   "richtig": 26,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 42,
+   "richtig": 42,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 9,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 3,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 99,
+  "takt": 34,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.025,
+  "erster_ton_s_mp3": 0.025,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.831,
+  "minimum": 0.356,
+  "takte_ohne_verschiebung": 23,
+  "takte": 27,
+  "abweichend": [
+   [
+    40,
+    0.659,
+    3
+   ],
+   [
+    41,
+    0.427,
+    3
+   ],
+   [
+    52,
+    0.609,
+    -2
+   ],
+   [
+    57,
+    0.356,
+    3
+   ]
+  ]
+ }
+}

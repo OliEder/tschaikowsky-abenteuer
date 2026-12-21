@@ -1,0 +1,39 @@
+{
+ "id": "floeten",
+ "name": "Flöten allein",
+ "beschreibung": "Ortsfassung: nur die drei Flöten des Notentexts (wie im Orchester), etwa als Flötenspieler in der Stadt.",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {
+   "instrument": "original"
+  },
+  "gegenstimme": {
+   "instrument": "original"
+  },
+  "begleitung": {
+   "instrument": "original"
+  },
+  "bass": {
+   "instrument": "original"
+  },
+  "schlag": {
+   "instrument": "original"
+  }
+ },
+ "hall_aus_notentext": true,
+ "hall": {
+  "rt60": 1.8,
+  "trocken": 0.86,
+  "nass": 0.38
+ },
+ "balance_db": 9.0,
+ "nur_fuer": [
+  "rohrfloeten"
+ ],
+ "nur_instrumente": [
+  "Flöten",
+  "Flöte 1",
+  "Flöte 2",
+  "Flöte 3"
+ ]
+}

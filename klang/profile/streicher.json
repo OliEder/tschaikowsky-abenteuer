@@ -1,0 +1,45 @@
+{
+ "id": "streicher",
+ "name": "Streicher (Probe)",
+ "beschreibung": "Ortsfassung: nur die Streicher des Notentexts wie im Orchester (Violinen I und II, Bratschen), etwa als Probe der Streicher. Pegel und Abgleich wie orchester.",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {
+   "instrument": "original"
+  },
+  "gegenstimme": {
+   "instrument": "original"
+  },
+  "begleitung": {
+   "instrument": "original"
+  },
+  "bass": {
+   "instrument": "original"
+  },
+  "schlag": {
+   "instrument": "original"
+  }
+ },
+ "hall_aus_notentext": true,
+ "hall": {
+  "rt60": 1.8,
+  "trocken": 0.86,
+  "nass": 0.38
+ },
+ "balance_db": 9.0,
+ "nur_instrumente": [
+  "Violinen",
+  "Violinen II",
+  "Bratschen (Sektion)",
+  "Celli (Sektion)",
+  "Kontrabässe",
+  "Violinen pizz",
+  "Violinen II pizz",
+  "Bratschen pizz",
+  "Celli pizz",
+  "Kontrabässe pizz"
+ ],
+ "nur_fuer": [
+  "ouverture"
+ ]
+}

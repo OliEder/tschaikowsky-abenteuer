@@ -1,0 +1,755 @@
+{
+ "uebernommen": {
+  "dynamik": 106,
+  "gabel": 27,
+  "bogen": 74,
+  "text": 6
+ },
+ "weggelassen": [
+  [
+   8,
+   "Horn 1",
+   "dynamik",
+   "f",
+   "keine Spalte"
+  ],
+  [
+   8,
+   "Horn 1",
+   "dynamik",
+   "f",
+   "keine Spalte"
+  ],
+  [
+   8,
+   "Horn 1",
+   "dynamik",
+   "mp",
+   "keine Spalte"
+  ],
+  [
+   8,
+   "Horn 1",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   8,
+   "Horn 1",
+   "bogen",
+   "",
+   "Enden ohne Spalte"
+  ],
+  [
+   1,
+   "Fagotte",
+   "dynamik",
+   "p",
+   "keine Spalte"
+  ],
+  [
+   3,
+   "Fagotte",
+   "dynamik",
+   "p",
+   "keine Spalte"
+  ],
+  [
+   9,
+   "Fagotte",
+   "dynamik",
+   "p",
+   "keine Spalte"
+  ],
+  [
+   11,
+   "Fagotte",
+   "dynamik",
+   "p",
+   "keine Spalte"
+  ],
+  [
+   16,
+   "Fagotte",
+   "dynamik",
+   "f",
+   "keine Spalte"
+  ],
+  [
+   8,
+   "Becken",
+   "dynamik",
+   "f",
+   "keine Spalte"
+  ],
+  [
+   16,
+   "Becken",
+   "dynamik",
+   "f",
+   "keine Spalte"
+  ]
+ ],
+ "abgleich": [
+  [
+   1,
+   "Klarinette 1",
+   6,
+   6,
+   6
+  ],
+  [
+   2,
+   "Klarinette 1",
+   3,
+   3,
+   3
+  ],
+  [
+   3,
+   "Klarinette 1",
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   "Klarinette 1",
+   3,
+   3,
+   3
+  ],
+  [
+   8,
+   "Klarinette 1",
+   1,
+   1,
+   1
+  ],
+  [
+   9,
+   "Klarinette 1",
+   6,
+   6,
+   6
+  ],
+  [
+   10,
+   "Klarinette 1",
+   3,
+   3,
+   3
+  ],
+  [
+   11,
+   "Klarinette 1",
+   6,
+   6,
+   6
+  ],
+  [
+   12,
+   "Klarinette 1",
+   3,
+   3,
+   3
+  ],
+  [
+   13,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   14,
+   "Klarinette 1",
+   2,
+   2,
+   2
+  ],
+  [
+   15,
+   "Klarinette 1",
+   3,
+   3,
+   3
+  ],
+  [
+   16,
+   "Klarinette 1",
+   4,
+   4,
+   4
+  ],
+  [
+   1,
+   "Trompete 1",
+   6,
+   6,
+   6
+  ],
+  [
+   2,
+   "Trompete 1",
+   3,
+   3,
+   3
+  ],
+  [
+   3,
+   "Trompete 1",
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   "Trompete 1",
+   3,
+   3,
+   3
+  ],
+  [
+   8,
+   "Trompete 1",
+   1,
+   1,
+   1
+  ],
+  [
+   9,
+   "Trompete 1",
+   6,
+   6,
+   6
+  ],
+  [
+   10,
+   "Trompete 1",
+   3,
+   3,
+   3
+  ],
+  [
+   11,
+   "Trompete 1",
+   6,
+   6,
+   6
+  ],
+  [
+   12,
+   "Trompete 1",
+   3,
+   3,
+   3
+  ],
+  [
+   16,
+   "Trompete 1",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Horn 1",
+   6,
+   6,
+   6
+  ],
+  [
+   2,
+   "Horn 1",
+   3,
+   3,
+   3
+  ],
+  [
+   3,
+   "Horn 1",
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   "Horn 1",
+   3,
+   3,
+   3
+  ],
+  [
+   8,
+   "Horn 1",
+   0,
+   0,
+   3
+  ],
+  [
+   9,
+   "Horn 1",
+   6,
+   6,
+   6
+  ],
+  [
+   10,
+   "Horn 1",
+   3,
+   3,
+   3
+  ],
+  [
+   11,
+   "Horn 1",
+   6,
+   6,
+   6
+  ],
+  [
+   12,
+   "Horn 1",
+   3,
+   3,
+   3
+  ],
+  [
+   16,
+   "Horn 1",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Horn 3",
+   6,
+   6,
+   6
+  ],
+  [
+   2,
+   "Horn 3",
+   3,
+   3,
+   3
+  ],
+  [
+   3,
+   "Horn 3",
+   6,
+   6,
+   6
+  ],
+  [
+   4,
+   "Horn 3",
+   3,
+   3,
+   3
+  ],
+  [
+   8,
+   "Horn 3",
+   1,
+   2,
+   1
+  ],
+  [
+   9,
+   "Horn 3",
+   6,
+   6,
+   6
+  ],
+  [
+   10,
+   "Horn 3",
+   3,
+   3,
+   3
+  ],
+  [
+   11,
+   "Horn 3",
+   6,
+   6,
+   6
+  ],
+  [
+   12,
+   "Horn 3",
+   3,
+   3,
+   3
+  ],
+  [
+   16,
+   "Horn 3",
+   1,
+   1,
+   1
+  ],
+  [
+   1,
+   "Fagotte",
+   0,
+   0,
+   0
+  ],
+  [
+   2,
+   "Fagotte",
+   1,
+   1,
+   1
+  ],
+  [
+   3,
+   "Fagotte",
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   "Fagotte",
+   1,
+   1,
+   1
+  ],
+  [
+   5,
+   "Fagotte",
+   2,
+   2,
+   2
+  ],
+  [
+   6,
+   "Fagotte",
+   2,
+   2,
+   2
+  ],
+  [
+   7,
+   "Fagotte",
+   4,
+   4,
+   4
+  ],
+  [
+   8,
+   "Fagotte",
+   2,
+   2,
+   2
+  ],
+  [
+   9,
+   "Fagotte",
+   0,
+   0,
+   0
+  ],
+  [
+   10,
+   "Fagotte",
+   1,
+   1,
+   1
+  ],
+  [
+   11,
+   "Fagotte",
+   0,
+   0,
+   0
+  ],
+  [
+   12,
+   "Fagotte",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Fagotte",
+   0,
+   0,
+   0
+  ],
+  [
+   2,
+   "Posaunen",
+   1,
+   1,
+   1
+  ],
+  [
+   4,
+   "Posaunen",
+   1,
+   1,
+   1
+  ],
+  [
+   10,
+   "Posaunen",
+   1,
+   1,
+   1
+  ],
+  [
+   12,
+   "Posaunen",
+   1,
+   1,
+   1
+  ],
+  [
+   4,
+   "Violinen",
+   1,
+   1,
+   1
+  ],
+  [
+   5,
+   "Violinen",
+   8,
+   8,
+   8
+  ],
+  [
+   6,
+   "Violinen",
+   8,
+   8,
+   8
+  ],
+  [
+   7,
+   "Violinen",
+   8,
+   8,
+   8
+  ],
+  [
+   8,
+   "Violinen",
+   5,
+   5,
+   5
+  ],
+  [
+   12,
+   "Violinen",
+   1,
+   1,
+   1
+  ],
+  [
+   13,
+   "Violinen",
+   8,
+   8,
+   8
+  ],
+  [
+   14,
+   "Violinen",
+   8,
+   8,
+   8
+  ],
+  [
+   15,
+   "Violinen",
+   8,
+   8,
+   8
+  ],
+  [
+   16,
+   "Violinen",
+   5,
+   5,
+   5
+  ],
+  [
+   4,
+   "Violinen II",
+   1,
+   1,
+   1
+  ],
+  [
+   5,
+   "Violinen II",
+   8,
+   8,
+   8
+  ],
+  [
+   6,
+   "Violinen II",
+   8,
+   8,
+   8
+  ],
+  [
+   7,
+   "Violinen II",
+   8,
+   8,
+   8
+  ],
+  [
+   8,
+   "Violinen II",
+   5,
+   5,
+   5
+  ],
+  [
+   12,
+   "Violinen II",
+   1,
+   1,
+   1
+  ],
+  [
+   13,
+   "Violinen II",
+   8,
+   8,
+   8
+  ],
+  [
+   14,
+   "Violinen II",
+   8,
+   8,
+   8
+  ],
+  [
+   15,
+   "Violinen II",
+   8,
+   8,
+   8
+  ],
+  [
+   16,
+   "Violinen II",
+   5,
+   5,
+   5
+  ],
+  [
+   5,
+   "Celli pizz",
+   8,
+   8,
+   8
+  ],
+  [
+   7,
+   "Celli pizz",
+   8,
+   8,
+   8
+  ],
+  [
+   8,
+   "Celli pizz",
+   5,
+   5,
+   5
+  ],
+  [
+   13,
+   "Celli pizz",
+   8,
+   8,
+   8
+  ],
+  [
+   16,
+   "Celli pizz",
+   5,
+   6,
+   5
+  ],
+  [
+   5,
+   "Kontrabässe pizz",
+   8,
+   8,
+   8
+  ],
+  [
+   7,
+   "Kontrabässe pizz",
+   8,
+   8,
+   8
+  ],
+  [
+   8,
+   "Kontrabässe pizz",
+   5,
+   5,
+   5
+  ],
+  [
+   13,
+   "Kontrabässe pizz",
+   8,
+   8,
+   8
+  ],
+  [
+   16,
+   "Kontrabässe pizz",
+   5,
+   6,
+   5
+  ],
+  [
+   8,
+   "Tutti",
+   1,
+   1,
+   1
+  ],
+  [
+   16,
+   "Tutti",
+   1,
+   1,
+   1
+  ],
+  [
+   8,
+   "Becken",
+   0,
+   1,
+   1
+  ],
+  [
+   16,
+   "Becken",
+   0,
+   1,
+   1
+  ]
+ ],
+ "weggelassen_anzahl": 12
+}

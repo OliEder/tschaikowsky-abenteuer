@@ -1,0 +1,60 @@
+{
+ "datei": "marsch-drehorgel-1-16",
+ "instrumente": {
+  "Fagotte": {
+   "mittel": {
+    "n": 18,
+    "mittel": -0.8,
+    "median": -0.2,
+    "min": -7.4,
+    "max": 6.5
+   },
+   "tief": {
+    "n": 28,
+    "mittel": 0.3,
+    "median": -0.2,
+    "min": -7.9,
+    "max": 7.7
+   }
+  },
+  "Klarinetten": {
+   "hoch": {
+    "n": 23,
+    "mittel": 3.9,
+    "median": 2.9,
+    "min": -5.0,
+    "max": 14.2
+   },
+   "mittel": {
+    "n": 21,
+    "mittel": 0.9,
+    "median": 0.6,
+    "min": -4.5,
+    "max": 7.2
+   }
+  },
+  "Flöten": {
+   "hoch": {
+    "n": 25,
+    "mittel": -0.1,
+    "median": 0.0,
+    "min": -6.5,
+    "max": 7.3
+   },
+   "mittel": {
+    "n": 21,
+    "mittel": 0.7,
+    "median": 1.9,
+    "min": -5.4,
+    "max": 5.7
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 62,
+  "mittel": 2.3,
+  "median": 1.7
+ },
+ "anteil_ueber_4khz_db": -43.0,
+ "schwerpunkt_hz": 603.0
+}

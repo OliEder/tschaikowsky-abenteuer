@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<score-partwise version="4.0">
+ <work>
+  <work-number>Der Nussknacker op. 71, Nr. 12d (Divertissement: Danse des mirlitons; Suite op. 71a, Nr. 2f)</work-number>
+  <work-title>Tanz der Rohrflöten – Melodie</work-title>
+ </work>
+ <movement-title>Tanz der Rohrflöten – Melodie (Takte 3–6)</movement-title>
+ <identification>
+  <creator type="composer">Peter Tschaikowski (1840–1893)</creator>
+  <rights>Werk gemeinfrei. Abschrift: eigene Arbeit (Klangwerkstatt für das Lernspiel). Abgleich mit der Ausgabe IMSLP #263374 (Daniel Rosen, CC BY-NC-SA 4.0); übernommen sind nur Noten und Angaben des Werks, nicht der Satz.</rights>
+  <encoding>
+   <software>klang/musicxml.py (Klangwerkstatt)</software>
+   <encoding-date>2026-12-15</encoding-date>
+   <supports element="accidental" type="no" />
+   <supports element="transpose" type="no" />
+  </encoding>
+  <source>IMSLP #263374 (Suite op. 71a, gesetzt von Daniel Rosen mit LilyPond 2.19.33, 2016; CC BY-NC-SA 4.0), Seiten 76–79</source>
+  <miscellaneous>
+   <miscellaneous-field name="hinweis">Abschrift für das Lernspiel, unsichere Takte: keine</miscellaneous-field>
+   <miscellaneous-field name="notation">Klingend notiert (Partitur in C): transponierende Instrumente stehen in klingender Höhe.</miscellaneous-field>
+   <miscellaneous-field name="melodie">Katalog (raeume.js KATALOG.melodien.rohrfloeten)</miscellaneous-field>
+  </miscellaneous>
+ </identification>
+ <part-list>
+  <score-part id="P1">
+   <part-name>Melodie</part-name>
+  </score-part>
+ </part-list>
+ <part id="P1">
+  <measure number="3">
+   <attributes>
+    <divisions>10080</divisions>
+    <key>
+     <fifths>2</fifths>
+     <mode>major</mode>
+    </key>
+    <time>
+     <beats>2</beats>
+     <beat-type>4</beat-type>
+    </time>
+    <clef>
+     <sign>G</sign>
+     <line>2</line>
+    </clef>
+   </attributes>
+   <direction placement="above">
+    <direction-type>
+     <words>Moderato assai</words>
+    </direction-type>
+    <direction-type>
+     <metronome>
+      <beat-unit>quarter</beat-unit>
+      <per-minute>72</per-minute>
+     </metronome>
+    </direction-type>
+    <sound tempo="72.0" />
+   </direction>
+   <note>
+    <pitch>
+     <step>D</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>C</step>
+     <alter>1</alter>
+     <octave>4</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>D</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>C</step>
+     <alter>1</alter>
+     <octave>4</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>D</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>5040</duration>
+    <voice>1</voice>
+    <type>eighth</type>
+   </note>
+   <note>
+    <pitch>
+     <step>C</step>
+     <alter>1</alter>
+     <octave>4</octave>
+    </pitch>
+    <duration>5040</duration>
+    <voice>1</voice>
+    <type>eighth</type>
+   </note>
+  </measure>
+  <measure number="4">
+   <note>
+    <pitch>
+     <step>E</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>5040</duration>
+    <voice>1</voice>
+    <type>eighth</type>
+   </note>
+   <note>
+    <pitch>
+     <step>D</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>5040</duration>
+    <voice>1</voice>
+    <type>eighth</type>
+   </note>
+   <note>
+    <pitch>
+     <step>F</step>
+     <alter>1</alter>
+     <octave>5</octave>
+    </pitch>
+    <duration>10080</duration>
+    <voice>1</voice>
+    <type>quarter</type>
+   </note>
+  </measure>
+  <measure number="5">
+   <note>
+    <pitch>
+     <step>G</step>
+     <octave>5</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>F</step>
+     <alter>1</alter>
+     <octave>5</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>G</step>
+     <octave>5</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>F</step>
+     <alter>1</alter>
+     <octave>5</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>E</step>
+     <octave>5</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>D</step>
+     <octave>5</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>A</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+   <note>
+    <pitch>
+     <step>F</step>
+     <alter>1</alter>
+     <octave>4</octave>
+    </pitch>
+    <duration>2520</duration>
+    <voice>1</voice>
+    <type>16th</type>
+   </note>
+  </measure>
+  <measure number="6">
+   <note>
+    <pitch>
+     <step>D</step>
+     <octave>4</octave>
+    </pitch>
+    <duration>10080</duration>
+    <voice>1</voice>
+    <type>quarter</type>
+   </note>
+   <note>
+    <pitch>
+     <step>C</step>
+     <alter>1</alter>
+     <octave>5</octave>
+    </pitch>
+    <duration>10080</duration>
+    <voice>1</voice>
+    <type>quarter</type>
+   </note>
+  </measure>
+ </part>
+</score-partwise>

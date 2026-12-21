@@ -1,0 +1,6 @@
+{
+ "bibliothek": "../klangbibliothek/DS Orchestra Complete",
+ "vsco": "../klangbibliothek/VSCO-2-CE",
+ "stimme": "../klangbibliothek/vocalset/zonen",
+ "hinweis": "Vorlage. Als klang/config.json kopieren (steht in .gitignore) und die Pfade der lokalen Sample-Ordner eintragen, absolut oder wie hier. Die Samples liegen nicht im Repository: DS Orchestra Complete (Decent Sampler), VSCO 2 CE (github.com/sgossner/VSCO-2-CE), Einzeltöne aus VocalSet (CC BY 4.0, zenodo.org/records/1442513, erzeugt mit klang/stimme_zonen.py). Einige Instrumente erwarten weitere Ordner unter ../dl/ (siehe klang/instrumente.py)."
+}

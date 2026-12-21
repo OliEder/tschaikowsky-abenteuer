@@ -1,0 +1,1245 @@
+{
+ "id": "chinesisch",
+ "titel": "Chinesischer Tanz",
+ "takt": "4/4",
+ "tonart": "B-Dur",
+ "viertel_je_takt": 4,
+ "tempo": {
+  "bezeichnung": "Allegro moderato",
+  "einheit": "viertel",
+  "wert": 120,
+  "quelle": "Partitur ohne Metronomzahl; ♩ = 120 gewählt (übliche Aufnahmen gut eine Minute für 33 Takte)",
+  "render": 120
+ },
+ "ausschnitt": [
+  1,
+  16
+ ],
+ "quelle": {
+  "abgleich": {
+   "datei": "IMSLP #263374 (Suite op. 71a, gesetzt von Daniel Rosen mit LilyPond 2.19.33, 2016; CC BY-NC-SA 4.0)",
+   "seiten": "70–75",
+   "verfahren": "maschinell: klang/abschrift/auto.py (pdfnoten.py, rhythmus.py)"
+  },
+  "abschrift": "klang/abschrift/chinesisch.py (16.12.2026)",
+  "angaben": "Vortragsangaben gelesen aus IMSLP263374-PMLP03607-The_Nutcracker_Suite.pdf S. 70–75 mit klang/angaben.py"
+ },
+ "bearbeitung": null,
+ "katalog": {
+  "id": "chinesisch",
+  "quelle": "Vorschlag der Klangwerkstatt (16.12.2026), noch nicht in raeume.js",
+  "noten": [
+   [
+    "bb6",
+    2
+   ],
+   [
+    "a6",
+    1
+   ],
+   [
+    "g6",
+    1
+   ],
+   [
+    "f6",
+    4
+   ],
+   [
+    "g6",
+    2
+   ],
+   [
+    "f6",
+    4
+   ],
+   [
+    "bb4",
+    2
+   ]
+  ],
+  "viertel_je_einheit": 0.5,
+  "beginn": 8.0,
+  "oktave_klingend": 0,
+  "hinweis": "Takte 3–4 der Flöte 1 (die Melodie ist zweitaktig und wird viermal gespielt, dazwischen Pausen und Läufe): Auftaktlauf (Septole) und Quintolen-Abgang weggelassen, Pause nach g‴ dem Ton zugeschlagen, f‴ bis zum Schluss-b′ gehalten. Klingt sehr hoch: Flöte eine Oktave tiefer (b′–b″), Glockenspiel in Lage (b5–b6), Kontrabass drei Oktaven tiefer."
+ },
+ "toene": 90,
+ "pausen": 16,
+ "taktsummen_fehler": [],
+ "ereignisse": [
+  {
+   "art": "pause",
+   "takt": 1,
+   "zz": 0,
+   "wert": 4,
+   "notenwert": "ganze"
+  },
+  {
+   "art": "pause",
+   "takt": 2,
+   "zz": 0,
+   "wert": 3.0,
+   "notenwert": "punktierte halbe"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 3.0,
+   "wert": 0.1429,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 3.1429,
+   "wert": 0.1428,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 84,
+   "ton": "c6"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 3.2857,
+   "wert": 0.1429,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 86,
+   "ton": "d6"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 3.4286,
+   "wert": 0.1428,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 87,
+   "ton": "eb6"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 3.5714,
+   "wert": 0.1429,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 3.7143,
+   "wert": 0.1428,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 91,
+   "ton": "g6"
+  },
+  {
+   "art": "ton",
+   "takt": 2,
+   "zz": 3.8571,
+   "wert": 0.1429,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 93,
+   "ton": "a6"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 0.0,
+   "wert": 1.0,
+   "notenwert": "viertel",
+   "midi": 94,
+   "ton": "bb6"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 93,
+   "ton": "a6"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 91,
+   "ton": "g6"
+  },
+  {
+   "art": "ton",
+   "takt": 3,
+   "zz": 2.0,
+   "wert": 2.0,
+   "notenwert": "halbe",
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 91,
+   "ton": "g6"
+  },
+  {
+   "art": "pause",
+   "takt": 4,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 1.0,
+   "wert": 1.2,
+   "teile": [
+    1.0,
+    0.2
+   ],
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 2.2,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 86,
+   "ton": "d6"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 2.4,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 2.6,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 2.8,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 4,
+   "zz": 3.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 70,
+   "ton": "bb4"
+  },
+  {
+   "art": "pause",
+   "takt": 4,
+   "zz": 3.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "pause",
+   "takt": 5,
+   "zz": 0,
+   "wert": 4,
+   "notenwert": "ganze"
+  },
+  {
+   "art": "pause",
+   "takt": 6,
+   "zz": 0,
+   "wert": 3.0,
+   "notenwert": "punktierte halbe"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 3.0,
+   "wert": 0.1429,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 3.1429,
+   "wert": 0.1428,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 84,
+   "ton": "c6"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 3.2857,
+   "wert": 0.1429,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 86,
+   "ton": "d6"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 3.4286,
+   "wert": 0.1428,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 87,
+   "ton": "eb6"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 3.5714,
+   "wert": 0.1429,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 3.7143,
+   "wert": 0.1428,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 91,
+   "ton": "g6"
+  },
+  {
+   "art": "ton",
+   "takt": 6,
+   "zz": 3.8571,
+   "wert": 0.1429,
+   "notenwert": "7-tole",
+   "ntole": {
+    "n": 7,
+    "spanne": 1.0
+   },
+   "midi": 93,
+   "ton": "a6"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 0.0,
+   "wert": 1.0,
+   "notenwert": "viertel",
+   "midi": 94,
+   "ton": "bb6"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 93,
+   "ton": "a6"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 91,
+   "ton": "g6"
+  },
+  {
+   "art": "ton",
+   "takt": 7,
+   "zz": 2.0,
+   "wert": 2.0,
+   "notenwert": "halbe",
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 91,
+   "ton": "g6"
+  },
+  {
+   "art": "pause",
+   "takt": 8,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 1.0,
+   "wert": 1.2,
+   "teile": [
+    1.0,
+    0.2
+   ],
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 2.2,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 86,
+   "ton": "d6"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 2.4,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 2.6,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 2.8,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 8,
+   "zz": 3.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 70,
+   "ton": "bb4"
+  },
+  {
+   "art": "pause",
+   "takt": 8,
+   "zz": 3.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "pause",
+   "takt": 9,
+   "zz": 0,
+   "wert": 4,
+   "notenwert": "ganze"
+  },
+  {
+   "art": "pause",
+   "takt": 10,
+   "zz": 0,
+   "wert": 3.0,
+   "notenwert": "punktierte halbe"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 3.0,
+   "wert": 0.1667,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 91,
+   "ton": "g6"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 3.1667,
+   "wert": 0.1666,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 3.3333,
+   "wert": 0.1667,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 87,
+   "ton": "eb6"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 3.5,
+   "wert": 0.1667,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 86,
+   "ton": "d6"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 3.6667,
+   "wert": 0.1666,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 84,
+   "ton": "c6"
+  },
+  {
+   "art": "ton",
+   "takt": 10,
+   "zz": 3.8333,
+   "wert": 0.1667,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 0.0,
+   "wert": 1.0,
+   "notenwert": "viertel",
+   "midi": 81,
+   "ton": "a5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 81,
+   "ton": "a5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.0,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.1111,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.2222,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.3333,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.4444,
+   "wert": 0.1112,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.5556,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.6667,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.7778,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 2.8889,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 3.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 11,
+   "zz": 3.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 81,
+   "ton": "a5"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "pause",
+   "takt": 12,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 1.0,
+   "wert": 1.2,
+   "teile": [
+    1.0,
+    0.2
+   ],
+   "midi": 70,
+   "ton": "bb4"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 2.2,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 2.4,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 2.6,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 2.8,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 86,
+   "ton": "d6"
+  },
+  {
+   "art": "ton",
+   "takt": 12,
+   "zz": 3.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "pause",
+   "takt": 12,
+   "zz": 3.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "pause",
+   "takt": 13,
+   "zz": 0,
+   "wert": 4,
+   "notenwert": "ganze"
+  },
+  {
+   "art": "pause",
+   "takt": 14,
+   "zz": 0,
+   "wert": 3.0,
+   "notenwert": "punktierte halbe"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 3.0,
+   "wert": 0.1667,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 91,
+   "ton": "g6"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 3.1667,
+   "wert": 0.1666,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 3.3333,
+   "wert": 0.1667,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 87,
+   "ton": "eb6"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 3.5,
+   "wert": 0.1667,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 86,
+   "ton": "d6"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 3.6667,
+   "wert": 0.1666,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 84,
+   "ton": "c6"
+  },
+  {
+   "art": "ton",
+   "takt": 14,
+   "zz": 3.8333,
+   "wert": 0.1667,
+   "notenwert": "3-tole",
+   "ntole": {
+    "n": 3,
+    "spanne": 0.5
+   },
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 0.0,
+   "wert": 1.0,
+   "notenwert": "viertel",
+   "midi": 81,
+   "ton": "a5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 1.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 1.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 81,
+   "ton": "a5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.0,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.1111,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.2222,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.3333,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.4444,
+   "wert": 0.1112,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.5556,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.6667,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.7778,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 76,
+   "ton": "e5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 2.8889,
+   "wert": 0.1111,
+   "notenwert": "9-tole",
+   "ntole": {
+    "n": 9,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 3.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 79,
+   "ton": "g5"
+  },
+  {
+   "art": "ton",
+   "takt": 15,
+   "zz": 3.5,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 81,
+   "ton": "a5"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 0.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "pause",
+   "takt": 16,
+   "zz": 0.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 1.0,
+   "wert": 1.2,
+   "teile": [
+    1.0,
+    0.2
+   ],
+   "midi": 70,
+   "ton": "bb4"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 2.2,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 74,
+   "ton": "d5"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 2.4,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 77,
+   "ton": "f5"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 2.6,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 82,
+   "ton": "bb5"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 2.8,
+   "wert": 0.2,
+   "notenwert": "5-tole",
+   "ntole": {
+    "n": 5,
+    "spanne": 1.0
+   },
+   "midi": 86,
+   "ton": "d6"
+  },
+  {
+   "art": "ton",
+   "takt": 16,
+   "zz": 3.0,
+   "wert": 0.5,
+   "notenwert": "achtel",
+   "midi": 89,
+   "ton": "f6"
+  },
+  {
+   "art": "pause",
+   "takt": 16,
+   "zz": 3.5,
+   "wert": 0.5,
+   "notenwert": "achtel"
+  }
+ ]
+}

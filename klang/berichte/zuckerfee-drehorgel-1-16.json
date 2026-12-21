@@ -1,0 +1,137 @@
+{
+ "datei": "zuckerfee/zuckerfee-drehorgel-1-16.mp3",
+ "stueck": "zuckerfee",
+ "profil": "drehorgel",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 30.14,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -15.3,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.019,
+  "erster_ton_s": 0.019,
+  "stille_hinten_s": 0.396,
+  "klicks": {
+   "kandidaten": 13,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 30.14,
+  "spitze_dbfs": -5.68,
+  "geclippt": 0,
+  "lufs": -18.4,
+  "true_peak_dbtp": -2.6,
+  "stille_vorn_s": 0.019,
+  "erster_ton_s": 0.019,
+  "stille_hinten_s": 0.431,
+  "klicks": {
+   "kandidaten": 13,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "g5",
+   "e5",
+   "g5",
+   "f#5",
+   "d#5",
+   "e5",
+   "d5"
+  ],
+  "erwartet_midi": [
+   91,
+   88,
+   91,
+   90,
+   87,
+   88,
+   86
+  ],
+  "fassung_midi": [
+   91,
+   88,
+   91,
+   90,
+   87,
+   88,
+   86
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 12
+ },
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 37,
+   "richtig": 37,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 26,
+   "abweichungen": []
+  },
+  "Celesta": {
+   "gemessen": 60,
+   "richtig": 60,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 9,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 2,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.019,
+  "erster_ton_s_mp3": 0.019,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.81,
+  "minimum": 0.338,
+  "takte_ohne_verschiebung": 12,
+  "takte": 16,
+  "abweichend": [
+   [
+    1,
+    0.446,
+    -5
+   ],
+   [
+    2,
+    0.342,
+    -5
+   ],
+   [
+    3,
+    0.442,
+    -5
+   ],
+   [
+    4,
+    0.338,
+    -5
+   ]
+  ]
+ }
+}

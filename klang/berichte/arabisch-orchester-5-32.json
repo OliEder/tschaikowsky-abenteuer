@@ -1,0 +1,132 @@
+{
+ "datei": "arabisch/arabisch-orchester-5-32.mp3",
+ "stueck": "arabisch",
+ "profil": "orchester",
+ "takte": [
+  5,
+  32
+ ],
+ "wav": {
+  "dauer_s": 38.06,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -21.9,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.009,
+  "erster_ton_s": 0.012,
+  "stille_hinten_s": 0.725,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 38.06,
+  "spitze_dbfs": -5.24,
+  "geclippt": 0,
+  "lufs": -18.5,
+  "true_peak_dbtp": -2.2,
+  "stille_vorn_s": 0.01,
+  "erster_ton_s": 0.012,
+  "stille_hinten_s": 0.686,
+  "klicks": {
+   "kandidaten": 0,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": null,
+ "balance_melodie_db": -1.1,
+ "balance_melodie_und_gegenstimmen_db": 8.0,
+ "tonhoehen": {
+  "Englischhorn": {
+   "gemessen": 12,
+   "richtig": 12,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 13,
+   "richtig": 13,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 2": {
+   "gemessen": 15,
+   "richtig": 15,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Ostinato Bratschen": {
+   "gemessen": 166,
+   "richtig": 166,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Ostinato Celli": {
+   "gemessen": 166,
+   "richtig": 166,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen 1 Melodie": {
+   "gemessen": 34,
+   "richtig": 34,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen 2 Melodie": {
+   "gemessen": 34,
+   "richtig": 34,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "start": {
+  "erster_einsatz_viertel": 6.0,
+  "takt": 5,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.012,
+  "erster_ton_s_mp3": 0.012,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.882,
+  "minimum": 0.531,
+  "takte_ohne_verschiebung": 25,
+  "takte": 28,
+  "abweichend": [
+   [
+    7,
+    0.807,
+    -5
+   ],
+   [
+    11,
+    0.774,
+    -5
+   ],
+   [
+    17,
+    0.531,
+    2
+   ]
+  ]
+ }
+}

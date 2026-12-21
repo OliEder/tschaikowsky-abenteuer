@@ -9,3 +9,8 @@ klangbibliothek/
 
 # Vertonung: Kandidaten, Aufträge und Abnahmeseiten (nichts Unabgenommenes veröffentlichen)
 vertonung-arbeit/
+
+# Klangwerkstatt: lokale Pfade der Sample-Ordner, Zwischenstände
+klang/config.json
+klang/**/__pycache__/
+klang/**/*.wav

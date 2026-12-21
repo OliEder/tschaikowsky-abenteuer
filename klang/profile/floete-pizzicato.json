@@ -1,0 +1,42 @@
+{
+ "id": "floete-pizzicato",
+ "name": "Flöte und Pizzicato",
+ "beschreibung": "Ortsfassung: Flöte 1 mit dem Pizzicato der Streicher und dem Fagott-Ostinato, wie im Orchester (zart).",
+ "unveraendert": true,
+ "rollen": {
+  "melodie": {
+   "instrument": "original"
+  },
+  "gegenstimme": {
+   "instrument": "original"
+  },
+  "begleitung": {
+   "instrument": "original"
+  },
+  "bass": {
+   "instrument": "original"
+  },
+  "schlag": {
+   "instrument": "original"
+  }
+ },
+ "hall_aus_notentext": true,
+ "hall": {
+  "rt60": 1.8,
+  "trocken": 0.86,
+  "nass": 0.38
+ },
+ "balance_db": 9.0,
+ "nur_fuer": [
+  "chinesisch"
+ ],
+ "nur_instrumente": [
+  "Flöte 1",
+  "Fagotte",
+  "Violinen pizz",
+  "Violinen II pizz",
+  "Bratschen pizz",
+  "Celli pizz",
+  "Kontrabässe pizz"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "drehorgel-tief",
+ "name": "Drehorgel, Melodie tiefer (Hörvariante)",
+ "beschreibung": "Hörvariante: wie drehorgel, Melodie in der Lage C4–G5 statt C5–G6.",
+ "rollen": {
+  "melodie": {
+   "instrument": "Flöten",
+   "oktave": {
+    "lage": [
+     60,
+     79
+    ]
+   },
+   "akkord_max": 1,
+   "pegel_db": 0.0
+  },
+  "begleitung": null,
+  "bass": null,
+  "gegenstimme": null,
+  "schlag": null
+ },
+ "reduktion": {
+  "instrument": "Fagotte",
+  "bass_lage": [
+   38,
+   55
+  ],
+  "akkord_lage": [
+   55,
+   69
+  ],
+  "akkord_toene": 2,
+  "unter_melodie": 3,
+  "spanne": 16,
+  "pegel_bass_db": -5.0,
+  "pegel_akkord_db": -9.0,
+  "dauerfaktor": 0.55
+ },
+ "glanz": {
+  "instrument": "Klarinetten",
+  "cents": [
+   5
+  ],
+  "pegel_db": -7.0,
+  "verzoegerung_s": 0.0
+ },
+ "mechanisch": {
+  "anschlag": 84
+ },
+ "kurbel": {
+  "cents": 7.0,
+  "hz": 0.75,
+  "verzoegerung_s": 0.004,
+  "balg_db": 0.8
+ },
+ "balance_db": 8.0,
+ "filter": {
+  "alle": "drehorgel"
+ },
+ "hall": {
+  "rt60": 0.35,
+  "trocken": 1.0,
+  "nass": 0.07
+ },
+ "variante": true
+}

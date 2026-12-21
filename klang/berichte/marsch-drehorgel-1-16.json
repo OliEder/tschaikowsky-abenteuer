@@ -1,0 +1,150 @@
+{
+ "datei": "marsch/marsch-drehorgel-1-16.mp3",
+ "stueck": "marsch",
+ "profil": "drehorgel",
+ "takte": [
+  1,
+  16
+ ],
+ "wav": {
+  "dauer_s": 30.85,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -13.9,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.017,
+  "erster_ton_s": 0.017,
+  "stille_hinten_s": 0.398,
+  "klicks": {
+   "kandidaten": 15,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 30.85,
+  "spitze_dbfs": -7.74,
+  "geclippt": 0,
+  "lufs": -18.3,
+  "true_peak_dbtp": -4.7,
+  "stille_vorn_s": 0.017,
+  "erster_ton_s": 0.017,
+  "stille_hinten_s": 0.458,
+  "klicks": {
+   "kandidaten": 14,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [
+  [
+   8,
+   8,
+   "Flöten",
+   "Vorschläge der Flöten (A–H–C–Cis) als 64tel unmittelbar vor dem Schlag gesetzt; genaue Dauer im Notenbild nicht angegeben"
+  ],
+  [
+   16,
+   16,
+   "Flöten",
+   "wie Takt 8 (Fis–G–A–B)"
+  ]
+ ],
+ "katalog": {
+  "katalog": [
+   "d5",
+   "d5",
+   "e5",
+   "e5",
+   "f#5",
+   "d5",
+   "e5"
+  ],
+  "erwartet_midi": [
+   74,
+   74,
+   76,
+   76,
+   78,
+   74,
+   76
+  ],
+  "fassung_midi": [
+   74,
+   74,
+   76,
+   76,
+   78,
+   74,
+   76
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 46,
+   "richtig": 44,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 17,
+   "abweichungen": [
+    [
+     14,
+     38,
+     48.0,
+     ""
+    ],
+    [
+     15,
+     38,
+     47.95,
+     ""
+    ]
+   ]
+  },
+  "Klarinette 1": {
+   "gemessen": 36,
+   "richtig": 36,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Violinen": {
+   "gemessen": 30,
+   "richtig": 30,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 8,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 2,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.017,
+  "erster_ton_s_mp3": 0.017,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.906,
+  "minimum": 0.821,
+  "takte_ohne_verschiebung": 16,
+  "takte": 16,
+  "abweichend": []
+ }
+}

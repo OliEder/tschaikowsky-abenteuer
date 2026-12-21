@@ -1,0 +1,125 @@
+{
+ "datei": "walzer/walzer-celesta-34-60.mp3",
+ "stueck": "walzer",
+ "profil": "celesta",
+ "takte": [
+  34,
+  60
+ ],
+ "wav": {
+  "dauer_s": 32.0,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -19.9,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.021,
+  "erster_ton_s": 0.021,
+  "stille_hinten_s": 0.99,
+  "klicks": {
+   "kandidaten": 1,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 32.0,
+  "spitze_dbfs": -5.35,
+  "geclippt": 0,
+  "lufs": -18.6,
+  "true_peak_dbtp": -2.3,
+  "stille_vorn_s": 0.021,
+  "erster_ton_s": 0.023,
+  "stille_hinten_s": 1.044,
+  "klicks": {
+   "kandidaten": 2,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [],
+ "katalog": {
+  "katalog": [
+   "a4",
+   "d5",
+   "f#5",
+   "g5",
+   "f#5"
+  ],
+  "erwartet_midi": [
+   69,
+   74,
+   78,
+   79,
+   78
+  ],
+  "fassung_midi": [
+   69,
+   74,
+   78,
+   79,
+   78
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "balance_melodie_db": 9.3,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 28,
+   "richtig": 28,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 51,
+   "abweichungen": []
+  },
+  "Horn 1": {
+   "gemessen": 26,
+   "richtig": 26,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  },
+  "Klarinette 1": {
+   "gemessen": 42,
+   "richtig": 42,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": []
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 10,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 3,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "ausserhalb_tonumfang": [],
+ "instrumente": [
+  "Celesta",
+  "Celesta tief"
+ ],
+ "start": {
+  "erster_einsatz_viertel": 99,
+  "takt": 34,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.021,
+  "erster_ton_s_mp3": 0.023,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.922,
+  "minimum": 0.645,
+  "takte_ohne_verschiebung": 27,
+  "takte": 27,
+  "abweichend": []
+ }
+}

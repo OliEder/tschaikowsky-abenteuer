@@ -1,0 +1,13 @@
+{
+ "id": "klarinette",
+ "name": "Klarinette solo",
+ "beschreibung": "Ortsfassung für einen Kaffeehausmusiker (Arabischer Tanz): nur die Klarinette (VSCO 2 CE), eine Stimme. Sie spielt das Klarinettenmotiv der Takte 5–13 und ab Takt 14 die Melodie der ersten Violinen (Katalogmelodie). Keine Streicher, kein Tamburin, kein Bordun.",
+ "rollen": {
+  "melodie": {"instrument": "Klarinette 1", "oktave": 0, "akkord_max": 1, "pegel_db": 0.0},
+  "gegenstimme": null, "begleitung": null, "bass": null, "schlag": null
+ },
+ "nur_stimmen": {"Klarinette 1": [5, 13], "Violinen 1 Melodie": [14, 32]},
+ "hall": {"rt60": 1.4, "trocken": 0.84, "nass": 0.3},
+ "balance_db": 0.0,
+ "nur_fuer": ["arabisch"]
+}

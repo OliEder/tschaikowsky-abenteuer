@@ -1,0 +1,220 @@
+{
+ "datei": "spanisch/spanisch-klavier-1-28.mp3",
+ "stueck": "spanisch",
+ "profil": "klavier",
+ "takte": [
+  1,
+  28
+ ],
+ "wav": {
+  "dauer_s": 30.31,
+  "spitze_dbfs": -3.0,
+  "geclippt": 0,
+  "lufs": -18.1,
+  "true_peak_dbtp": -3.0,
+  "stille_vorn_s": 0.023,
+  "erster_ton_s": 0.027,
+  "stille_hinten_s": 0.674,
+  "klicks": {
+   "kandidaten": 1,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "mp3": {
+  "dauer_s": 30.31,
+  "spitze_dbfs": -5.82,
+  "geclippt": 0,
+  "lufs": -18.7,
+  "true_peak_dbtp": -2.8,
+  "stille_vorn_s": 0.027,
+  "erster_ton_s": 0.027,
+  "stille_hinten_s": 0.783,
+  "klicks": {
+   "kandidaten": 1,
+   "einzelspitzen": [],
+   "anzahl": 0
+  }
+ },
+ "unsichere_takte": [
+  [
+   20,
+   20,
+   "Trompete 1",
+   "Sechzehntellauf des Klavierauszugs ersetzt durch die Triolen aus T 12 (eigene Vereinfachung)"
+  ],
+  [
+   21,
+   28,
+   "alle",
+   "im Klavierauszug eine Oktave höher und in Akkorden (Oberstimme nachgelesen, gleich T 5–11); hier in der Lage der Trompete; Schluss T 28 ergänzt (eigene Zutat)"
+  ],
+  [
+   1,
+   28,
+   "Tamburin, Kastagnetten",
+   "Schlagwerk ist eigene Zutat (im Klavierauszug nicht notiert)"
+  ]
+ ],
+ "katalog": {
+  "katalog": [
+   "f5",
+   "eb5",
+   "d5",
+   "c#5",
+   "d5",
+   "eb5",
+   "g5",
+   "eb5",
+   "bb4",
+   "g4",
+   "g4",
+   "g4",
+   "bb4",
+   "ab4",
+   "f4",
+   "f4",
+   "f4",
+   "bb4",
+   "ab4",
+   "f4",
+   "f4",
+   "f4",
+   "bb4",
+   "g4",
+   "bb4",
+   "g4",
+   "eb4"
+  ],
+  "erwartet_midi": [
+   77,
+   75,
+   74,
+   73,
+   74,
+   75,
+   79,
+   75,
+   70,
+   67,
+   67,
+   67,
+   70,
+   68,
+   65,
+   65,
+   65,
+   70,
+   68,
+   65,
+   65,
+   65,
+   70,
+   67,
+   70,
+   67,
+   63
+  ],
+  "fassung_midi": [
+   77,
+   75,
+   74,
+   73,
+   74,
+   75,
+   79,
+   75,
+   70,
+   67,
+   67,
+   67,
+   70,
+   68,
+   65,
+   65,
+   65,
+   70,
+   68,
+   65,
+   65,
+   65,
+   70,
+   67,
+   70,
+   67,
+   63
+  ],
+  "gleiche_tonfolge": true,
+  "oktave_gegen_katalog": 0
+ },
+ "balance_melodie_db": 10.3,
+ "balance_melodie_db_nach_abgleich": 9.0,
+ "tonhoehen": {
+  "Begleitung links": {
+   "gemessen": 28,
+   "richtig": 28,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 0,
+   "akkorde_uebersprungen": 56,
+   "abweichungen": []
+  },
+  "Trompete 1": {
+   "gemessen": 86,
+   "richtig": 85,
+   "davon_oktave_nur_im_spektrum_bestaetigt": 0,
+   "oktavfehler": 1,
+   "akkorde_uebersprungen": 0,
+   "abweichungen": [
+    [
+     28,
+     63,
+     74.85,
+     "Oktave"
+    ]
+   ]
+  }
+ },
+ "spielbarkeit": {
+  "max_spanne": {
+   "L": 9,
+   "R": 0
+  },
+  "max_toene": {
+   "L": 2,
+   "R": 1
+  },
+  "verstoesse": [],
+  "anzahl_verstoesse": 0
+ },
+ "start": {
+  "erster_einsatz_viertel": 0,
+  "takt": 1,
+  "auftakt": false,
+  "erster_ton_s_wav": 0.027,
+  "erster_ton_s_mp3": 0.027,
+  "regel_erfuellt": true
+ },
+ "chroma": {
+  "mittel": 0.906,
+  "minimum": 0.522,
+  "takte_ohne_verschiebung": 25,
+  "takte": 28,
+  "abweichend": [
+   [
+    12,
+    0.636,
+    -3
+   ],
+   [
+    14,
+    0.783,
+    1
+   ],
+   [
+    20,
+    0.522,
+    5
+   ]
+  ]
+ }
+}

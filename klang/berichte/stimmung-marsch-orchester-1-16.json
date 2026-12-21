@@ -1,0 +1,168 @@
+{
+ "datei": "marsch-orchester-1-16",
+ "instrumente": {
+  "Becken": {
+   "mittel": {
+    "n": 2,
+    "mittel": -6.1,
+    "median": -6.1,
+    "min": -6.1,
+    "max": -6.1
+   }
+  },
+  "Celli pizz": {
+   "mittel": {
+    "n": 1,
+    "mittel": -0.4,
+    "median": -0.4,
+    "min": -0.4,
+    "max": -0.4
+   }
+  },
+  "Fagotte": {
+   "mittel": {
+    "n": 4,
+    "mittel": -1.1,
+    "median": -1.1,
+    "min": -1.1,
+    "max": -1.1
+   }
+  },
+  "Horn 1": {
+   "mittel": {
+    "n": 17,
+    "mittel": -1.6,
+    "median": -1.7,
+    "min": -4.3,
+    "max": 0.5
+   }
+  },
+  "Horn 2": {
+   "mittel": {
+    "n": 17,
+    "mittel": -0.2,
+    "median": 0.1,
+    "min": -6.0,
+    "max": 1.8
+   }
+  },
+  "Horn 3": {
+   "mittel": {
+    "n": 19,
+    "mittel": -1.1,
+    "median": -1.5,
+    "min": -4.3,
+    "max": 5.4
+   }
+  },
+  "Horn 4": {
+   "mittel": {
+    "n": 19,
+    "mittel": -0.3,
+    "median": 0.1,
+    "min": -3.9,
+    "max": 1.8
+   }
+  },
+  "Klarinette 1": {
+   "hoch": {
+    "n": 18,
+    "mittel": 4.4,
+    "median": 6.0,
+    "min": -0.6,
+    "max": 7.2
+   }
+  },
+  "Klarinette 2": {
+   "mittel": {
+    "n": 18,
+    "mittel": 2.6,
+    "median": 2.8,
+    "min": 1.4,
+    "max": 3.2
+   },
+   "hoch": {
+    "n": 2,
+    "mittel": 4.2,
+    "median": 4.2,
+    "min": 3.1,
+    "max": 5.4
+   }
+  },
+  "Kontrabässe pizz": {
+   "tief": {
+    "n": 1,
+    "mittel": 0.9,
+    "median": 0.9,
+    "min": 0.9,
+    "max": 0.9
+   }
+  },
+  "Posaunen": {
+   "mittel": {
+    "n": 4,
+    "mittel": 0.4,
+    "median": 0.4,
+    "min": 0.4,
+    "max": 0.4
+   }
+  },
+  "Trompete 1": {
+   "hoch": {
+    "n": 2,
+    "mittel": -2.1,
+    "median": -2.1,
+    "min": -2.1,
+    "max": -2.1
+   }
+  },
+  "Trompete 2": {
+   "mittel": {
+    "n": 2,
+    "mittel": -2.6,
+    "median": -2.6,
+    "min": -2.6,
+    "max": -2.6
+   }
+  },
+  "Violinen": {
+   "mittel": {
+    "n": 21,
+    "mittel": -4.3,
+    "median": -4.4,
+    "min": -10.4,
+    "max": 3.5
+   },
+   "hoch": {
+    "n": 9,
+    "mittel": -3.7,
+    "median": -3.3,
+    "min": -9.7,
+    "max": -0.2
+   }
+  },
+  "Violinen II": {
+   "mittel": {
+    "n": 21,
+    "mittel": -4.3,
+    "median": -4.7,
+    "min": -10.7,
+    "max": 2.7
+   },
+   "hoch": {
+    "n": 9,
+    "mittel": -4.1,
+    "median": -4.9,
+    "min": -9.1,
+    "max": 2.5
+   }
+  }
+ },
+ "mischung_melodie": {
+  "n": 66,
+  "mittel": -1.7,
+  "median": -1.4
+ },
+ "anteil_ueber_4khz_db": -21.6,
+ "schwerpunkt_hz": 1095.0
+}

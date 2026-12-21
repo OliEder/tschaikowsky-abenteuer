@@ -1,0 +1,13 @@
+Celesta            Grundton   76.07  Töne [76, 78]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e5-soft-PB.wav
+Celesta            Grundton   80.04  Töne [79]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g5-soft-PB.wav
+Celesta            Grundton   84.04  Töne [83, 84]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/c6-hard-PB.wav
+Celesta            Grundton   84.05  Töne [83, 84, 85, 86]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/c6-soft-PB.wav
+Celesta            Grundton   88.05  Töne [87, 88, 90]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e6-soft-PB.wav
+Celesta            Grundton   88.05  Töne [88, 90, 91]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e6-hard-PB.wav
+Celesta            Grundton   92.28  Töne [91]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g6-soft-PB.wav
+Celesta tief       Grundton   63.97  Töne [64]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e4-soft-PB.wav
+Celesta tief       Grundton   67.97  Töne [66]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g4-hard-PB.wav
+Celesta tief       Grundton   67.98  Töne [66, 67, 69, 70, 71, 72]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g4-soft-PB.wav
+Celesta tief       Grundton   76.07  Töne [73, 74, 75, 76, 77, 78]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/e5-soft-PB.wav
+Celesta tief       Grundton   80.04  Töne [79, 80, 81, 82]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/g5-soft-PB.wav
+Celesta tief       Grundton   84.05  Töne [83, 84]  DS Orchestra Complete: 04 Keys/Resources/celesta Samples/c6-soft-PB.wav
