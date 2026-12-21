@@ -1,0 +1,15 @@
+{
+ "stueck": "chinesisch",
+ "pdf": "partitur_rahter",
+ "hinweis": "Seitenplan für klang/erkennung.py: Erstausgabe (Rahter/Jurgenson), Seiten 72 bis 77 (PDF-Seite = gedruckte Seitenzahl). Takte je Seite, wie sie am Bild gezählt sind; Stimmen je Seite von oben nach unten (Systeme mit ausgelassenen, pausierenden Stimmen nennen nur die gesetzten Zeilen; Seite 73 hat zwei Systeme zu je 9 Zeilen, die homr zu einer Zeile von 11 Takten zusammenfasst). Transposition: Zahl = Halbtöne zum klingenden Ton, wie in klang/abschrift/chinesisch.py; 'bkl' = Bassklarinette (Violinschlüssel -14, Bassschlüssel -2).",
+ "stimmen": ["Flöte 1", "Flöte 2", "Piccolo", "Klarinette 1", "Klarinette 2", "Bassklarinette", "Fagott 1", "Fagott 2", "Horn 2", "Glockenspiel", "Violinen I", "Violinen II", "Bratschen", "Celli", "Kontrabässe"],
+ "transposition": {"Flöte 1": 0, "Flöte 2": 0, "Piccolo": 12, "Klarinette 1": -2, "Klarinette 2": -2, "Bassklarinette": "bkl", "Fagott 1": 0, "Fagott 2": 0, "Horn 2": -7, "Glockenspiel": 24, "Violinen I": 0, "Violinen II": 0, "Bratschen": 0, "Celli": 0, "Kontrabässe": -12},
+ "seiten": [
+  {"nr": 72, "erster_takt": 1, "takte": 4, "stimmen": "alle"},
+  {"nr": 73, "erster_takt": 5, "takte": 11, "stimmen": ["Flöte 1", "Piccolo", "Fagott 1", "Fagott 2", "Violinen I", "Violinen II", "Bratschen", "Celli", "Kontrabässe"]},
+  {"nr": 74, "erster_takt": 16, "takte": 5, "stimmen": "alle"},
+  {"nr": 75, "erster_takt": 21, "takte": 4, "stimmen": "alle"},
+  {"nr": 76, "erster_takt": 25, "takte": 4, "stimmen": "alle"},
+  {"nr": 77, "erster_takt": 29, "takte": 4, "stimmen": "alle"}
+ ]
+}

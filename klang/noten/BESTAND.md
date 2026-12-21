@@ -208,8 +208,10 @@ Ballettstücke: Schätzung ohne Messbasis.
    `abschrift/<stueck>.py` (wie `korrigiere()` im Chinesischen Tanz) und in `unsicher[]` mit Takt und Stimme.
 3. **Zweite, unabhängige Lesung:** für Handstücke `abgleich.py` gegen die Rosen-PDF (Tonhöhen); für maschinelle Stücke gibt es das
    nicht (gleiche Quelle). Ersatz: Stichprobe je Seite gegen die Erstausgabe (Rahter-Scan, Dover-Scan) und, falls gewünscht,
-   eine Notenerkennung (OMR, z. B. Audiveris; **nicht ausprobiert, nichts installiert**) auf dem Rahter-Scan als unabhängige zweite
-   Lesung mit anschließendem Abgleich der Tonhöhenfolge.
+   eine Notenerkennung (OMR) auf dem Rahter-Scan als unabhängige zweite
+   Lesung mit anschließendem Abgleich der Tonhöhenfolge: **am Chinesischen Tanz erprobt am 21.12.2026**, Ergebnisse, Messwerte und
+   Empfehlung in `ERKENNUNG-ERSTAUSGABE.md` (homr: 89 % der Takte gleich; zwei Takte der vorhandenen Lesung belegt falsch: Flöte 1 und 2,
+   Takte 19 und 23).
 4. Taktsummen je Stimme (vorhanden), Stimmumfang (neu), **klingend gegen notiert** bei transponierenden Instrumenten
    (Klarinetten in A/B, Hörner in F, Bassklarinette, Piccolo, Glockenspiel, Kontrabass): die Tabelle in den Abschriften ist
    die Fehlerquelle Nummer eins (Glockenspiel-Oktave ungeklärt); je Stück prüfen, dass die Tonart der Stimme im Umfang stimmt.
