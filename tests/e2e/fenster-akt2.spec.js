@@ -15,7 +15,7 @@ const offenFuer = (raum, id) => { const o = RAEUME[raum].orte.find(x => x.id ===
 /* Vermisst die Bedienelemente in sel: was zu klein ist, aus dem Bild ragt, sich überlappt oder verdeckt ist */
 const vermiss = (page, sel) => page.evaluate(sel => {
   const ov = [...document.querySelectorAll(sel)].pop();
-  const B = [...ov.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')].filter(b => b.getBoundingClientRect().width > 0);
+  const B = [...ov.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')].filter(b => b.getBoundingClientRect().width > 0 && !b.closest('#lsvg'));   // die gerissenen Teile des Puzzles sind keine Knöpfe: ihre Größe und Lage prüft raetsel/notenblatt.spec.js
   const k = B.map(b => { const r = b.getBoundingClientRect(); return { t: (b.getAttribute('aria-label') || b.textContent || b.id || b.tagName).trim().slice(0, 30), x: r.x, y: r.y, w: r.width, h: r.height }; });
   const aus = [];
   k.forEach((b, i) => {
