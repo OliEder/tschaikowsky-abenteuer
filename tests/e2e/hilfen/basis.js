@@ -92,29 +92,13 @@ async function nimm(page, g) {
   await expect.poll(() => page.evaluate(() => W.z.hand)).toBe(g);
   await expect(page.locator('#hand')).toHaveAttribute('aria-label', /^In der Hand: /);
 }
-/* Ein Blatt aus Stücken zusammensetzen (A17c): Ansicht eines Stücks öffnen, „Zusammensetzen“, dann mit der Tastatur in die Lage der Lösung bringen (WELT.loesung) */
-async function legeZusammen(page, blatt) {
+/* Ein Blatt aus Stücken zusammensetzen (Notenblatt-Puzzle): Ansicht eines Stücks öffnen, „Zusammensetzen“, dann die gerissenen Teile mit Maus oder Tastatur zusammenfügen (hilfen/puzzle.js) */
+async function legeZusammen(page, blatt, art = 'zeiger') {
   const g = await page.evaluate(id => KOMBI.find(k => k.id === id).stuecke.map(s => s.gegenstand).find(x => W.z.tasche.includes(x)), blatt);
   await ansehenG(page, g);
   await page.locator('.ov2.ansicht [data-a="legen"]').click();
   await page.locator('.ov2.legen').waitFor();
-  const ziel = await page.evaluate(id => WELT.loesung(KOMBI, id), blatt);
-  for (let i = 0; i < ziel.length && (await page.locator('.ov2.legen').count()); i++) {
-    // das Stück, das an Platz i gehört, mit Pfeil links dorthin schieben
-    for (let n = 0; n < ziel.length; n++) {
-      const da = await page.locator('.ov2.legen .stueck').evaluateAll(l => l.map(b => b.getAttribute('aria-label')));
-      const name = await page.evaluate(g => GEGENSTAENDE[g].name, ziel[i].gegenstand);
-      const j = da.findIndex(t => t.startsWith(name + ','));
-      if (j <= i) break;
-      await page.locator(`.ov2.legen .stueck[data-i="${j}"]`).focus();
-      await page.keyboard.press('ArrowLeft');
-    }
-  }
-  for (let i = 0; i < ziel.length && (await page.locator('.ov2.legen').count()); i++) {
-    const b = page.locator(`.ov2.legen .stueck[data-i="${i}"]`);
-    if (await b.count() && (await b.getAttribute('data-dreh')) !== '0') { await b.focus(); await page.keyboard.press('r'); }
-  }
-  await expect(page.locator('.ov2.legen')).toHaveCount(0, { timeout: 5000 });
+  await require('./puzzle').loesePuzzle(page, { art });
 }
 const marktStand = (zusatz = {}) => stand({ raum: 'markt', pos: [60, 88], ...zusatz });
 /* ---------- Anfangsszene, Figuren im Raum, alte Spielstände (A13a) ----------
@@ -246,7 +230,7 @@ function fehlerSammeln(page) {
 const vermiss = (page, sel) => page.evaluate(sel => {
   const ov = [...document.querySelectorAll(sel)].pop();
   if (!ov) return [];
-  const B = [...ov.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')].filter(b => b.getBoundingClientRect().width > 0 && !b.closest('[aria-hidden="true"]'));
+  const B = [...ov.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')].filter(b => b.getBoundingClientRect().width > 0 && !b.closest('[aria-hidden="true"]') && !b.closest('[data-ohne-mass]'));   // Szenen und Tische (data-ohne-mass) haben freie Flächen, keine Knöpfe: ihre Größe prüfen die eigenen Tests
   const k = B.map(b => { const r = b.getBoundingClientRect(); return { t: (b.getAttribute('aria-label') || b.textContent || b.id || b.tagName).trim().slice(0, 30), x: r.x, y: r.y, w: r.width, h: r.height }; });
   const aus = [];
   k.forEach((b, i) => {

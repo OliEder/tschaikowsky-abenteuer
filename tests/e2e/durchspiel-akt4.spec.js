@@ -5,6 +5,8 @@
 /* Durchspiel von Akt 4 aus den Daten */
 const { test, expect } = require('@playwright/test');
 const { fehlerSammeln, ohneNummer, ort, starte, titel, vermiss } = require('./hilfen/basis');
+const { loesePuzzle } = require('./hilfen/puzzle');
+const { stimmeHarfe } = require('./hilfen/harfe');
 const { AKTE, KARTE, KOMBI, RAEUME, standNachAkt3 } = require('./hilfen/akt4');
 const REIHE = ['orchestergraben', 'ballettsaal', 'probebuehne', 'kulissenlager', 'loge'];
 const AKT4_RAEUME = ['probebuehne', 'kulissenlager', 'loge'];
@@ -172,27 +174,13 @@ function spieler(page, art) {
     await expect.poll(() => page.evaluate(() => W.z.hand)).toBe(g);
     S.log.push('hand:' + g);
   }
-  /* Ein Blatt zusammensetzen: ein Stück ansehen, „Zusammensetzen“, dann die Stücke in die Lage der Lösung (WELT.loesung) bringen */
+  /* Ein Blatt zusammensetzen (Notenblatt-Puzzle): ein Stück ansehen, „Zusammensetzen“, dann die gerissenen Teile mit Maus oder Tastatur zusammenfügen (hilfen/puzzle.js) */
   async function legeZusammen(blatt) {
     const g = await page.evaluate(id => KOMBI.find(k => k.id === id).stuecke.map(s => s.gegenstand).find(x => W.z.tasche.includes(x)), blatt);
     await ansehen(g);
     await druecke(page.locator('.ov2.ansicht [data-a="legen"]'), 'Zusammensetzen');
     await page.locator('.ov2.legen').waitFor();
-    const ziel = await page.evaluate(id => WELT.loesung(KOMBI, id), blatt), stueck = i => page.locator(`.ov2.legen .stueck[data-i="${i}"]`), offen = () => page.locator('.ov2.legen #tisch:not(.gefuegt)').count();
-    for (let i = 0; i < ziel.length && (await offen()); i++) for (let n = 0; n < ziel.length; n++) {
-      const da = await page.locator('.ov2.legen .stueck').evaluateAll(l => l.map(b => b.getAttribute('aria-label')));
-      const name = await page.evaluate(g => GEGENSTAENDE[g].name, ziel[i].gegenstand);
-      const j = da.findIndex(t => t.startsWith(name + ','));
-      if (j <= i) break;
-      if (tastatur) { await tabZu(stueck(j), 'Stück ' + (j + 1)); await page.keyboard.press('ArrowLeft'); }
-      else { await druecke(stueck(j), 'Stück ' + (j + 1)); await druecke(stueck(i), 'Platz ' + (i + 1)); }
-    }
-    for (let i = 0; i < ziel.length && (await offen()); i++) {
-      if ((await stueck(i).getAttribute('data-dreh')) === '0') continue;
-      if (tastatur) { await tabZu(stueck(i), 'Stück ' + (i + 1)); await page.keyboard.press('r'); }
-      else { await page.evaluate(() => { letzterKlick = null; }); await druecke(page.locator(`.ov2.legen .dreh[data-d="${i}"]`), 'Drehen ' + (i + 1)); }
-    }
-    await expect(page.locator('.ov2.legen'), 'das Blatt fügt sich zusammen').toHaveCount(0, { timeout: 5000 });
+    await loesePuzzle(page, { art: tastatur ? 'tastatur' : 'zeiger' });
     S.log.push('zusammengesetzt:' + blatt);
   }
   async function kombiniere() {
@@ -218,6 +206,7 @@ function spieler(page, art) {
       await masse(s);
       if (s.pult) { await amPult(o.id); continue; }
       if (hat('reihe')) { await ordneKarten(o); continue; }
+      if (hat('harfe')) { await stimmeHarfe(page); S.log.push('harfe gestimmt:' + o.id); continue; }   // die große Harfe wird gestimmt statt geordnet
       if (hat('spielwahl')) { await druecke(page.locator('.ov2.spielwahl [data-a="nein"]'), 'Nein, danke'); continue; } // freiwillig: selbst Klavier spielen
       if (hat('notenspiel')) { await druecke(page.locator('.ov2.notenspiel [data-a="zu"]').first(), 'Schließen'); continue; }
       if (hat('spielende')) { // Spielende: Tafel „Ende“, ein Tastendruck, Abspann, Überspringen

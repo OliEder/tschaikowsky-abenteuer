@@ -39,6 +39,9 @@ const ARTEN=[
   {id:'zuordnen',name:'Zuordnen',dateien:['ansicht/raetsel/zuordnen.js'],
    erkenne:o=>o.art==='raetsel'&&q(o).zuordnen!==undefined,
    satz:o=>{const r=q(o),n=Array.isArray(r.paare)?r.paare.length:0,hoeren=(r.paare||[]).some(p=>p&&p.vorspiel);return 'Ordnet '+zahl(n,'Karte','Karten')+(hoeren?' nach Gehör':'')+' den Antworten zu: '+kuerze(erste(r.frage))}},
+  {id:'harfe_stimmen',name:'Harfe stimmen (Spannung, Lichtzeichner)',dateien:['ansicht/raetsel/harfe.js','ansicht/harfe/seite.js','ansicht/harfe/rein.js','ansicht/harfe/ton.js'],
+   erkenne:o=>o.art==='raetsel'&&q(o).reihenfolge!==undefined&&q(o).instrument==='harfe',
+   satz:o=>'Stimmt die vier Saiten der großen Harfe: straffer oder lockerer halten, bis die Figur im Lichtzeichner stillsteht, dann „Die Saite stimmt!“ drücken'},
   {id:'reihenfolge_klang',name:'Nach Klang ordnen (Plättchen, Saiten, Stäbe)',dateien:['ansicht/raetsel/ordnen.js','ansicht/raetsel/instrumente.js'],
    erkenne:o=>o.art==='raetsel'&&q(o).reihenfolge!==undefined&&typeof q(o).instrument==='string',
    satz:o=>{const r=q(o),n=Array.isArray(r.karten)?r.karten.length:0;return 'Tippt '+zahl(n,'Teil','Teile')+' an, hört den Ton und legt sie der Länge nach in die Reihe: '+kuerze(erste(r.frage))}},
@@ -72,7 +75,7 @@ const ARTEN=[
    erkenne:o=>typeof o.spielbar==='string',
    satz:(o,d)=>{const i=d.KATALOG&&d.KATALOG.instrumente&&d.KATALOG.instrumente[o.spielbar];return 'Wählt ein bekanntes Stück und spielt es auf '+(i&&i.name?'dem Instrument „'+i.name+'“':'dem großen Instrument')+' im Notenspiel mit'}},
   /* keine Orte */
-  {id:'zusammensetzen',name:'Notenblatt zusammensetzen',ort:false,dateien:['ansicht/raetsel/notenblatt.js'],
+  {id:'zusammensetzen',name:'Notenblatt zusammensetzen',ort:false,dateien:['ansicht/raetsel/notenblatt.js','ansicht/raetsel/puzzle-rein.js','ansicht/raetsel/puzzle-tisch.js'],
    satz:()=>''},
   {id:'notenspiel',name:'Notenspiel mit einem Instrument',ort:false,dateien:['ansicht/raetsel/mittippen.js','ansicht/notenspiel/kern.js'],
    satz:()=>''},

@@ -1,66 +1,67 @@
 "use strict";
-/* Notenblatt zusammensetzen (A17c). Aus ansicht.js unverändert hierher verschoben (Umbau Schritt 1).
-   lageText, legen.
-   Enthält auf oberster Ebene: lageText, legen.
+/* Notenblatt zusammensetzen (Notenblatt-Puzzle, Einbau am 21.12.2026 nach der Werkstatt werkstatt/puzzle/; vorher A17c mit Streifen).
+   puzzleBlatt (das gesetzte Blatt je Melodie), PUZZLE_STUFEN, legen (das Fenster).
+   Enthält auf oberster Ebene: PUZZLE_BLATT, puzzleBlatt, PUZZLE_STUFEN, legen.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
 
-/* ---------- Notenblatt zusammensetzen (A17c) ----------
-   Die Stücke liegen durcheinander auf einem Tisch (WELT.auslage, nie gelöst), einzelne auf dem Kopf. Verschieben: Ziehen (Zeiger und Touch) auf einen anderen Platz,
-   oder Stück antippen und dann den Platz antippen; Drehen mit dem Knopf unter dem Stück; Tastatur: Pfeil links und rechts verschiebt das Stück, R dreht es.
-   Nach jedem Zug prüft WELT.lageRichtig (kein Knopf „Passt das so?“: Bei zwei Stücken gibt es nur acht Lagen, und Probieren mit Hinsehen ist hier erwünscht;
-   ein Lob kommt erst, wenn alles stimmt). Passt es, fügen sich die Stücke sichtbar zusammen (ohne Bewegung bei reduzierter Bewegung), WELT.zusammensetzen,
-   das ganze Blatt liegt in der Leiste. Pip hilft im Fenster mit den Stufen aus den Daten (WELT.hinweis). Die Lage wird nicht gespeichert: neu öffnen legt neu aus. */
-const lageText=(n,i,s)=>`${GEGENSTAENDE[s.gegenstand]?GEGENSTAENDE[s.gegenstand].name:'Stück'}, Platz ${i+1} von ${n}, ${s.drehung%360?'steht auf dem Kopf':'steht richtig herum'}`;
+/* ---------- Notenblatt zusammensetzen ----------
+   Die Fundstücke bleiben Gegenstände in der Tasche (WELT.gegenstand zeigt sie mit Risskante). Liegen alle Stücke eines Blatts in der Tasche, öffnet „Zusammensetzen“ das Fenster:
+   das ganze Blatt liegt einen Augenblick da und zerfällt in gerissene Teile (je Blatt PUZZLE_STUFEN: teile und stufe), die frei auf dem Tisch liegen (ansicht/raetsel/puzzle-rein.js rechnet,
+   puzzle-tisch.js zeichnet und bedient). Stufe 1: nur schieben; Stufe 2: die Teile liegen in Vierteldrehungen verdreht, ein Tipp dreht weiter. Zieht man ein Teil nahe an einen Nachbarn, rastet es ein.
+   Die Noten stehen aus dem Katalog (die lange einfache Fassung, wie die Fundstücke), das Notenbild ist das des ganzen Spiels.
+   Immer ein Weg weiter (Regel 15): Das Rätsel hängt am Fortschritt nicht als Prüfung, es gibt keine Fehlversuche, nichts läuft ab. Pip hilft mit den Stufen aus den Daten (WELT.hinweis, kein Zähler);
+   der zweite Weg ist der Umriss: Ein blasser Rahmen des ganzen Blatts liegt auf dem Tisch, jedes Teil rastet an seinem Platz im Rahmen ein (Knopf „Umriss“, ohne Text, der ihn leichter nennt).
+   Ist das Blatt ganz, wirkt WELT.zusammensetzen mit der richtigen Lage (WELT.loesung) wie früher; die Lage der Teile wird nicht gespeichert: neu öffnen legt neu aus.
+   Prüfzugang für die Browser-Tests: window.__puzzle (nur solange das Fenster offen ist). */
+const PUZZLE_BLATT={};   // gebaute Blätter je Melodie (das Setzen der Noten kostet etwas Zeit)
+function puzzleBlatt(mel){
+  if(!PUZZLE_BLATT[mel])PUZZLE_BLATT[mel]=Puzzle.blattBauen(KATALOG.melodien[mel],notenbild);
+  return PUZZLE_BLATT[mel]}
+/* Zahl der Teile und Stufe je Blatt (Entscheidung 18.12.2026: frühe Blätter nur schieben mit sechs Teilen, spätere mit Vierteldrehung und fünf Teilen; die Zuordnung der Blätter zu den Stufen ist ein Vorschlag:
+   Blatt 1 bis 3 früh, ab Blatt 4 später). Es steht hier und nicht in KOMBI, damit die Daten in raeume/ unverändert bleiben. */
+const PUZZLE_STUFEN={b1:{teile:6,stufe:1},b2:{teile:6,stufe:1},b3:{teile:6,stufe:1},b4:{teile:5,stufe:2},b5:{teile:5,stufe:2},b6:{teile:5,stufe:2},b7:{teile:5,stufe:2},b8:{teile:5,stufe:2}};
 function legen(id,vonG){
-  const k=KOMBI.find(x=>x.id===id&&Array.isArray(x.stuecke));if(!k)return;
-  let lage=WELT.auslage(KOMBI,id,Math.random),gewaehlt=-1,fertig=false;
-  const n=lage.length,G=gen;
-  const f=fenster('legen','Zusammensetzen',()=>{stopVoice();if(fertig)return;const b=$('#tasche');if(b)b.focus()});
-  setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="legen-titel">🧩 Notenblatt zusammensetzen</div><button class="btn sm alt" id="lzu">✕ Schließen</button></div><p class="note">Schieb die Stücke an ihren Platz und dreh sie richtig herum.</p><div class="tisch" id="tisch" role="group" aria-label="Tisch mit ${n} Stücken"></div><div class="lfuss"><button class="btn sm alt" id="lpip"><img src="img/fig/pip.webp" alt=""> Pip fragen</button><div class="lhilfe" id="lhilfe" role="status" aria-live="polite" aria-atomic="true"></div></div></div>`);
-  const tisch=f.ov.querySelector('#tisch');
-  const stueckBild=g=>{const a=WELT.gegenstand(W.z,GEGENSTAENDE,KOMBI,KATALOG,g);return a&&a.noten?notenbildVon(a.noten):`<span aria-hidden="true">${GEGENSTAENDE[g].e}</span>`};
-  /* Die Knöpfe bleiben dieselben Elemente, nur Inhalt und Zustand wechseln: So bleibt der Fokus stabil, und ein schneller zweiter Tipp auf „Drehen“
-     gilt nicht als Doppelklick auf einen verschwundenen Knopf (klickDurchgeklickt) */
-  setHTML(tisch,lage.map((s,i)=>`<div class="platz" data-platz="${i}"><button class="stueck" data-i="${i}"></button><button class="btn sm alt dreh" data-d="${i}" aria-label="Stück auf Platz ${i+1} drehen">↻ Drehen</button></div>`).join(''));
-  tisch.querySelectorAll('.stueck').forEach(b=>{const i=+b.dataset.i;b.onclick=e=>{if(b.dataset.gezogen){delete b.dataset.gezogen;return}waehleStueck(i)};b.onkeydown=e=>tastatur(e,i);b.onpointerdown=e=>ziehen(e,b,i)});
-  tisch.querySelectorAll('.dreh').forEach(b=>b.onclick=()=>drehe(+b.dataset.d));
-  const zeichne=fokusAuf=>{
-    lage.forEach((s,i)=>{
-      const b=tisch.querySelector(`.stueck[data-i="${i}"]`);
-      if(b.dataset.g!==s.gegenstand){setHTML(b,stueckBild(s.gegenstand));b.dataset.g=s.gegenstand}
-      b.dataset.dreh=String(s.drehung%360);b.classList.toggle('gewaehlt',gewaehlt===i);
-      b.setAttribute('aria-pressed',String(gewaehlt===i));b.setAttribute('aria-label',lageText(n,i,s))});
-    if(fokusAuf!=null){const b=tisch.querySelector(fokusAuf);if(b)b.focus()}};
-  const pruefe=()=>{
-    if(fertig||!WELT.lageRichtig(KOMBI,id,lage))return;
-    fertig=true;const r=WELT.zusammensetzen(W.z,KOMBI,id,lage);speichere();
-    tisch.classList.add('gefuegt');tisch.querySelectorAll('button').forEach(b=>b.disabled=true);
+  const k=KOMBI.find(x=>x.id===id&&Array.isArray(x.stuecke));if(!k||!KATALOG.melodien[k.melodie])return;
+  const P=Puzzle,pz=PUZZLE_STUFEN[id]||{},stufe=pz.stufe===2?2:1,teileSoll=Number.isInteger(pz.teile)?pz.teile:stufe===2?5:6,G=gen;
+  const seed=Math.floor(Math.random()*100000);
+  let fertig=false,tisch=null,art='frei',statusZeit=0,gebaut=0;
+  const blatt=puzzleBlatt(k.melodie);
+  /* so viele Teile wie verlangt, aber keines ohne Noten: sonst weniger (nicht unter vier) */
+  let n=teileSoll,teil;
+  do{teil=P.zerreisse(blatt.B,blatt.H,n,seed,{punkte:blatt.punkte});if(!teil.ohneTinte||n<=4)break;n--}while(true);
+  const f=fenster('legen','Zusammensetzen',()=>{stopVoice();clearTimeout(statusZeit);if(tisch)tisch.zerstoeren();if(window.__puzzle&&window.__puzzle.fenster===f)delete window.__puzzle;if(fertig)return;const b=$('#tasche');if(b)b.focus()});
+  setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="legen-titel">🧩 Notenblatt zusammensetzen</div><button class="btn sm alt" id="lzu">✕ Schließen</button></div>
+<p class="note">${stufe===2?'Zieh die Stücke zusammen. Ein Tipp dreht ein Stück weiter.':'Zieh die Stücke zusammen: Die Noten und Linien müssen über die Risse passen.'} Mit der Tastatur: Tab, Pfeiltasten, Eingabe.</p>
+<div class="ltisch" id="ltisch"><svg id="lsvg" data-ohne-mass="Tisch: die gerissenen Teile sind frei geformte Flächen" role="group" aria-label="Tisch mit den Stücken des Notenblatts" xmlns="http://www.w3.org/2000/svg"></svg><div class="lstatus" id="lstatus" role="status" aria-live="polite" aria-atomic="true"></div></div>
+<div class="lfuss"><button class="btn sm alt" id="lpip"><img src="img/fig/pip.webp" alt=""> Pip fragen</button><button class="btn sm alt" id="lumriss" aria-pressed="false" aria-label="Umriss des Blatts auf den Tisch legen">📄 Umriss</button><div class="lhilfe" id="lhilfe" role="status" aria-live="polite" aria-atomic="true"></div></div></div>`);
+  const svg=f.ov.querySelector('#lsvg'),status=f.ov.querySelector('#lstatus'),umriss=f.ov.querySelector('#lumriss');
+  const ansage=(text,wie)=>{
+    status.textContent='';setTimeout(()=>{status.textContent=text},30);status.className='lstatus da'+(wie==='fertig'?' fertig':'');
+    clearTimeout(statusZeit);statusZeit=setTimeout(()=>{if(wie!=='fertig')status.className='lstatus'},wie==='fertig'?60000:3200)};
+  /* Der Tisch wird nach der Größe des Fensters aufgebaut (Telefon, Tablet, Rechner); art 'rahmen' legt den blassen Umriss in die Mitte */
+  const baue=zerfallen=>{
+    if(tisch)tisch.zerstoeren();
+    const r=svg.getBoundingClientRect(),[WW,WH,sc]=P.weltFuer(teil,Math.max(200,r.width),Math.max(120,r.height),art);
+    const sp=P.neuesSpiel(teil,{stufe,art,fang:.12*blatt.H,welt:[WW,WH],seed:seed+gebaut++});
+    tisch=PuzzleTisch.erzeuge({svg,blatt,teil,sp,sc,ansage,ruhig,zerfallen,beiFertig:geschafft});
+    window.__puzzle={fenster:f,tisch,P,art:()=>art,teil,blatt,stufe,teileSoll}};
+  const geschafft=()=>{
+    if(fertig)return;
+    fertig=true;
+    const r=WELT.zusammensetzen(W.z,KOMBI,id,WELT.loesung(KOMBI,id));speichere();
+    f.ov.querySelectorAll('button').forEach(b=>{if(b.id!=='lzu')b.disabled=true});
     setHTML(f.ov.querySelector('#lhilfe'),'');
-    later(()=>{f.zu();zeichneLeiste();W.busy=false;sprich(r.lines,()=>{const b=$('#tasche');if(b)b.focus()})},ruhig()?150:900)};
-  const tausche=(i,j,fokusI=j)=>{if(fertig||i===j||j<0||j>=n)return;[lage[i],lage[j]]=[lage[j],lage[i]];gewaehlt=-1;zeichne(`.stueck[data-i="${fokusI}"]`);pruefe()};
-  const drehe=i=>{if(fertig)return;lage[i]={...lage[i],drehung:(lage[i].drehung+180)%360};zeichne(`.dreh[data-d="${i}"]`);pruefe()};
-  const waehleStueck=i=>{if(fertig)return;if(gewaehlt<0||gewaehlt===i){gewaehlt=gewaehlt===i?-1:i;return zeichne(`.stueck[data-i="${i}"]`)}tausche(gewaehlt,i,i)};
-  const tastatur=(e,i)=>{
-    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();tausche(i,i+(e.key==='ArrowLeft'?-1:1))}
-    else if(e.key==='r'||e.key==='R'){e.preventDefault();e.stopPropagation();drehe(i)}};
-  /* Ziehen: das Stück folgt dem Zeiger, losgelassen über einem anderen Platz tauschen beide */
-  const ziehen=(e,b,i)=>{
-    if(fertig||e.button>0)return;
-    const x0=e.clientX,y0=e.clientY;let gezogen=false;
-    b.setPointerCapture&&b.setPointerCapture(e.pointerId);
-    const weg=ev=>{const dx=ev.clientX-x0,dy=ev.clientY-y0;if(!gezogen&&Math.hypot(dx,dy)<8)return;gezogen=true;b.classList.add('zieht');b.style.transform=`translate(${dx}px,${dy}px)`};
-    const los=ev=>{
-      b.removeEventListener('pointermove',weg);b.removeEventListener('pointerup',los);b.removeEventListener('pointercancel',los);
-      b.classList.remove('zieht');b.style.transform='';
-      if(!gezogen)return;
-      b.dataset.gezogen='1';
-      const unter=document.elementsFromPoint(ev.clientX,ev.clientY).map(x=>x.closest&&x.closest('.platz')).find(x=>x&&x.dataset.platz!==String(i));
-      if(unter)tausche(i,+unter.dataset.platz)};
-    b.addEventListener('pointermove',weg);b.addEventListener('pointerup',los);b.addEventListener('pointercancel',los)};
+    later(()=>{f.zu();zeichneLeiste();W.busy=false;sprich(r.lines,()=>{const b=$('#tasche');if(b)b.focus()})},ruhig()?150:1800)};
   f.ov.querySelector('#lzu').onclick=()=>f.zu();
+  /* zweiter Weg: der Umriss (Art b): neu aufgebaut, die Teile liegen wieder verstreut */
+  umriss.onclick=()=>{
+    if(fertig)return;
+    art=art==='frei'?'rahmen':'frei';umriss.setAttribute('aria-pressed',String(art==='rahmen'));
+    baue(false);
+    ansage(art==='rahmen'?'Der Umriss des Blatts liegt in der Mitte. Jedes Stück rastet an seinem Platz ein.':'Der Umriss ist wieder weg. Die Stücke rasten aneinander ein.')};
   f.ov.querySelector('#lpip').onclick=()=>{
     if(fertig||G!==gen)return;
     const h=WELT.hinweis(W.z,RAEUME,KOMBI,Math.random,PIP_WARTE,KARTE);speichere();
     if(!h)return;const[w,t]=split(h.text);setHTML(f.ov.querySelector('#lhilfe'),bubble(w,t));speak(t,undefined,w)};
-  zeichne('.stueck[data-i="0"]')}
-
+  baue(true);
+  const erstes=svg.querySelector('.griff');if(erstes)erstes.focus({preventScroll:true})}

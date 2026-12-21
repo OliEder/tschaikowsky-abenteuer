@@ -3,6 +3,7 @@
    ansicht/notenspiel/kern.js und rein.js und wird von der Werkstattseite werkstatt/takt/ genauso benutzt; hier steht das Fenster des Spiels darum:
    Erklärung beim ersten Mal, Einzählen und Runde (im Kern), Ergebnis mit Applaus, Einstellungen. Das Notenspiel gilt für alle Instrumente (Schlagwerk, Drehorgel und Melodieinstrumente);
    die Flöte hat dazu Stufen, in denen man die Tonhöhe drücken muss (nsStufeAngebot). Dazu die Wahl der Melodie an Klavier, Celesta und Kontrabass bei Tschaikowski (selbstSpielenAnbieten).
+   Die Drehorgel kurbelt im Takt (vier Knöpfe, Kern: Abschnitt „Kurbeln im Takt“; im Fenster kurbelStart, kurbelEinstellungen, kurbelErgebnis), solange die Aufnahme Zählzeiten hat; o.kurbel:false schaltet auf den einen Knopf zurück.
    Enthält auf oberster Ebene: NS_MITSPIELEN, NS_KREUZE, nsKreuze, nsInstrument, nsDatei, nsEinfachDatei, nsMitspielen, nsEinstellung, nsErklaerung, nsErklaerungToene, nsNaechstesTempo, nsStufeAngebot, nsBestSchluessel, nsErgebnis, notenspielFenster,
    selbstSpielenAnbieten.
    Beim Laden: nichts; nur Deklarationen. Funktionen rufen einander über Dateigrenzen; sie laufen erst, wenn alle Teile geladen sind (Reihenfolge: skripte.json). */
@@ -84,12 +85,12 @@ function notenspielFenster(o){
   const m=KATALOG.melodien[o.mel],ins=nsInstrument(o.ins);if(!m||!ins)return;
   const iname=Takt.INSTRUMENTE[ins].name;
   stopVoice();stopClip();stoppZurueck();
-  let kern=null,gespielt=false,tot=false,einst=null,tempoWahl=null;
+  let kern=null,gespielt=false,tot=false,einst=null,tempoWahl=null,kurbelOk=false,ueberspringen=false;   // ueberspringen: Kennenlernen und Einstimmen sind in diesem Fenster schon gelaufen (nach einer gespielten Runde: „Noch einmal“ und „Schneller“ beginnen gleich)   // kurbelOk: Drehorgel mit Kurbeln im Takt (vier Knöpfe), sonst ein Knopf
   /* aufräumen auch dann, wenn die Szene wechselt (das Fenster schließt dann ohne beiZu): ein Wächter sieht, dass es aus dem Dokument ist */
   const aufraeumen=()=>{if(tot)return;tot=true;clearInterval(wach);if(kern)kern.zerstoeren()};
   const f=fenster('notenspiel','Notenspiel',()=>{if(kern&&kern.gedrueckt()>0)gespielt=true;aufraeumen();stopVoice();stopClip();stoppZurueck();if(o.beiZu)o.beiZu(gespielt)},{esc:()=>{if(kern&&kern.laeuft())kern.abbrechen();else f.zu()}}); // Escape: erst die Runde anhalten, dann schließen
   const wach=setInterval(()=>{if(!f.ov.isConnected)aufraeumen()},300);
-  setHTML(f.ov,`<div class="mbox nsbox"><div class="kopf"><div class="q" id="notenspiel-titel">${Takt.melodisch(ins)?'🎶':'🥁'} ${esc(m.name)} mit ${esc(iname)}</div>
+  setHTML(f.ov,`<div class="mbox nsbox"><div class="kopf"><div class="q" id="notenspiel-titel">${Takt.melodisch(ins)||ins==='drehorgel'?'🎶':'🥁'} ${esc(m.name)} mit ${esc(iname)}</div>
 <div class="nsknoepfe"><button type="button" class="btn sm alt stempel nsrad" data-a="einst" aria-label="Einstellungen" title="Einstellungen">⚙</button><button type="button" class="btn sm alt stempel" data-a="zu">✕ Schließen</button></div></div>
 ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antippen.</p>':''}
 <div class="nsspiel"><div class="nsbahn"></div><div class="nsblatt" role="group" aria-label="Notenspiel" hidden></div></div></div>`);
@@ -111,20 +112,24 @@ ${P.mute?'<p class="note pton">Zum Spielen den Ton einschalten: oben 🔇 antipp
   let ansicht='start';
   const zeigeStart=()=>{
     ansicht='start';blatt.classList.remove('nseinst');
+    if(kurbelOk)return kurbelStart();
     const erst=!speicher().erklaert,erstTon=einst.schwer===2&&!speicher().erklaertToene,laeufe=einst.fassung==='profi'&&kern.laeufeFuer(einst.stueck,ins,einst.tempo)>0;
     zeigeBlatt(`${erst||erstTon?`<div class="nspip"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc((erst?nsErklaerung(ins,einst.stufe):'')+(erst&&erstTon?' ':'')+(erstTon?nsErklaerungToene():''))}</p></div>`:`<p class="nstext">${einst.stufe==='selbst'?'Spiel im Kreis, so lange du magst.':'Spiel zur Aufnahme mit.'} Erst zählt es zwei Takte ein.</p>`}
 ${erst?`<div class="nsmetro"><p class="nstext" data-ns="metro-frage">${esc(Takt.METRONOM_FRAGE)}</p><div class="row2" role="group" aria-label="${esc(Takt.METRONOM_NAME)}">${chip('m:aus',esc(Takt.METRONOM_NEIN),!einst.metronom)}${chip('m:an',esc(Takt.METRONOM_JA),einst.metronom)}</div></div>`:''}
 ${laeufe?`<div class="nspip nslauf"><img class="av" src="img/fig/pip.webp" alt="Pip"><p class="say nsblase">${esc(Takt.PIP_LAUF)}</p></div>`:''}${fassungsZeile()}${zaehlHinweis()}
 <div class="row2">${knopf('los','▶ Los geht’s')}</div>`,'[data-a="los"]')};
   const start=()=>{
+    if(kurbelOk)return kurbelLos(false);
     kern.kontext();
-    const s=speicher();if(!s.erklaert||(einst.schwer===2&&!s.erklaertToene)){s.erklaert=true;if(einst.schwer===2)s.erklaertToene=true;kern.speicherSchreiben(s)}
+    const s=speicher();if(!s.erklaert||(einst.schwer===2&&!s.erklaertToene)){s.erklaert=true;if(einst.schwer===2)s.erklaertToene=true;s.metronomGefragt=true;kern.speicherSchreiben(s)}   // die Frage nach dem Tippen im Takt stand schon im Fenster: das Bereit des Einstimmens fragt nicht noch einmal
     zeigeBlatt(null);
-    kern.starten(Object.assign({},einst),false);
+    kern.starten(Object.assign({},einst,{mitzaehlen:false}),false);   // Kennenlernen und Einstimmen messen die Verzögerung des Geräts ein; das Mitzählen im zweiten Takt entfällt
     const k=f.ov.querySelector('.ns-knopf');if(k)k.focus()};
   const ergebnis=e=>{
     if(tot)return;
+    if(e.art==='kurbel')return kurbelErgebnis(e);
     if(e.gedrueckt>0)gespielt=true;
+    ueberspringen=true;
     const r=nsErgebnis(e),s=kern.speicherLesen();let best=null,neu=false;
     if(e.art==='runde'){const b=Takt.bestAktualisieren(s,nsBestSchluessel(e.stueck.id,e.instr,e.tempo,e.schwer),e.erg.wert);kern.speicherSchreiben(s);best=b.best;neu=b.neu}
     else{best=e.liste.reduce((a,x)=>Math.max(a,x.best||0),0);neu=e.liste.some(x=>x.neuerBest)}
@@ -138,13 +143,14 @@ ${stufe?`<p class="nstext nsstufe">${esc(stufe.frage)}</p><div class="row2">${kn
     blatt.querySelector('[data-a="schneller"]')&&(blatt.querySelector('[data-a="schneller"]').dataset.tempo=schneller)};
   const einstellungen=()=>{
     ansicht='einst';blatt.classList.add('nseinst');
+    if(kurbelOk)return kurbelEinstellungen();
     const s=speicher(),t=einst.tempo;
     zeigeBlatt(`<h2 class="nsueber">Einstellungen</h2>
 <div class="nszeile"><span>Tempo</span><div role="group" aria-label="Tempo">${Takt.TEMPO_FOLGE.map(k=>chip('t:'+k,`${esc(Takt.TEMPI[k].name)} ${Math.round(Takt.TEMPI[k].rate*100)} %`,k===t)).join('')}</div></div>
 ${fassungsZeile()}${einst.mitspielenMoeglich?`<div class="nszeile"><span>Begleitung</span><div role="group" aria-label="Begleitung">${Takt.BEGLEIT_FOLGE.map(b=>chip('b:'+b,esc(Takt.BEGLEIT_NAME[b]),einst.begleitung===b)).join('')}</div></div>
 <p class="nshinweis" data-hinweis="orchester">${esc(orchesterText())}</p>`:''}
 ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="group" aria-label="Stufe">${Takt.STUFEN.map(x=>chip('s:'+x.nr,esc(x.nr+' '+x.name),x.nr===einst.schwer)).join('')}</div></div>`:''}
-<div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${Takt.melodisch(ins)?chip('zaehl',esc(Takt.ZAEHLEN_NAME),zaehlenWert()):''}${chip('metro',esc(Takt.METRONOM_NAME),einst.metronom)}${chip('mitz','Einmessen',einst.mitzaehlen)}</div></div>
+<div class="nszeile"><span>Hilfen</span><div role="group" aria-label="Hilfen">${chip('balken','Längenbalken',einst.balken)}${Takt.melodisch(ins)?chip('zaehl',esc(Takt.ZAEHLEN_NAME),zaehlenWert()):''}${chip('metro',esc(Takt.METRONOM_NAME),einst.metronom)}</div></div>
 <div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]');blatt.scrollTop=0};   // oben beginnen: Tempo und Fassung zuerst sehen
   /* Die Fassung wechseln: Noten, Aufnahme, empfohlenes Tempo und Lautstärke des Orchesters richten sich nach ihr; die Wahl wird je Stück gemerkt */
   const fassungSetzen=f=>{
@@ -157,15 +163,50 @@ ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="grou
     einst.stueck.datei=datei;einst.mitspielenMoeglich=nsMitspielen(o.mel,e,kat);if(!einst.mitspielenMoeglich){einst.stufe='selbst';einst.begleitung='aus'}else if(einst.stufe==='mitspielen'&&einst.begleitung==='aus')einst.begleitung=Takt.begleitungsStufe(speicher());
     const r=kern.tempoFuer(ins,einst.stueck);if(r)einst.tempo=r.tempo;
     kern.fassungSpeichern(o.mel,einst.fassung)};
+  /* ---------- Drehorgel: Kurbeln im Takt (vier Knöpfe, die Musik folgt dem Kurbeln) ----------
+     Der Kern führt selbst durch Angebot, Kennenlernen, Einkurbeln und Bereit (ansicht/notenspiel/kern.js, Abschnitt „Kurbeln im Takt“); das Fenster stellt nur Tempo und Hilfe ein und zeigt das Ergebnis.
+     Es gibt kein Scheitern: Das Ergebnis nennt nur die Takte im Takt, der zweite Weg ist das Tempo (Schnecke, Spaziergang, Marsch) und die Hilfe (Stufe 1 bis 4), beides in den Einstellungen und am Ende. */
+  const kurbelTempo=()=>{const r=kern.tempoFuer('drehorgel',einst.stueck);return(r&&r.wahl)||'spaziergang'};
+  const kurbelDaten=()=>{
+    const tempo=kurbelTempo(),stufe=kern.stufeFuer('drehorgel');einst.tempo=tempo;einst.schwer=stufe;
+    return Object.assign({},einst,{instrument:'drehorgel',tempo,schwer:stufe,stufe:'selbst',stueck:{id:o.mel,datei:einst.stueck.datei,katalog:m,kreuze:nsKreuze(o.mel,m)},o:{takte:4},
+      kurbel:{art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',stufe,leiern:.5,toleranz:.25,trepak:'halb',bild:true}})};
+  const kurbelLos=probe=>{kern.kontext();zeigeBlatt(null);kern.starten(kurbelDaten(),!!probe)};
+  const kurbelStart=()=>{
+    ansicht='start';blatt.classList.remove('nseinst');
+    zeigeBlatt(`<p class="nstext">Die Drehorgel wartet. Vier Knöpfe sind die Kurbel: einmal rundherum ist ein Takt.</p><div class="row2">${knopf('los','▶ Los geht’s')}</div>`,'[data-a="los"]')};
+  const kurbelEinstellungen=()=>{
+    const t=kurbelTempo(),st=kern.stufeFuer('drehorgel'),X=Takt.KURBEL_STUFEN;
+    zeigeBlatt(`<h2 class="nsueber">Einstellungen</h2>
+<div class="nszeile"><span>Tempo</span><div role="group" aria-label="Tempo">${Takt.TEMPO_FOLGE.map(k=>chip('t:'+k,`${esc(Takt.TEMPI[k].name)} ${Math.round(Takt.TEMPI[k].rate*100)} %`,k===t)).join('')}</div></div>
+<div class="nszeile"><span>Hilfe</span><div role="group" aria-label="Hilfe">${X.map(x=>chip('s:'+x.nr,esc(x.nr+' '+x.name),x.nr===st)).join('')}</div></div>
+<p class="nshinweis" data-hinweis="kurbel">${esc(X[st-1].hilfe)}.</p>
+<div class="row2">${knopf('fertig','Fertig')}</div>`,'[data-a="fertig"]');blatt.scrollTop=0};
+  const kurbelErgebnis=e=>{
+    const g=e.erg,X=Takt.KURBEL_STUFEN,i=Takt.TEMPO_FOLGE.indexOf(e.tempo),
+      lichter=Array.from({length:g.nTakte},(_,n)=>`<span class="ns-licht${n<g.beste?' an':''}"></span>`).join(''),
+      alle=g.beste>=g.nTakte&&!e.probe,
+      schneller=alle&&i>=0&&i<Takt.TEMPO_FOLGE.length-1?Takt.TEMPO_FOLGE[i+1]:null,langsamer=!e.probe&&i>0?Takt.TEMPO_FOLGE[i-1]:null,
+      weniger=alle&&e.stufe<X.length?X[e.stufe]:null;
+    zeigeBlatt(`<h2 class="nsueber">${e.probe?'Probe geschafft':'Geschafft! Die Drehorgel hat zu Ende gespielt.'}</h2>
+<div class="nslichter" aria-hidden="true">${lichter}</div>
+<p class="nstext" data-ns="kurbel-satz">${g.beste>0?`${g.beste} ${g.beste===1?'Takt':'Takte'} am Stück im Takt.`:'Die Drehorgel hat gespielt.'}</p>
+${g.sauber>0?`<p class="nstext">${g.sauber} saubere ${g.sauber===1?'Takt':'Takte'} insgesamt.</p>`:''}
+${!e.probe&&g.best!=null?`<p class="nstext nsbest">Bestwert: ${g.best}${g.neuerBest?'. Neuer Bestwert!':''}</p>`:''}
+<div class="row2">${knopf('nochmal',e.probe?'🔁 Jetzt richtig kurbeln':'🔁 Noch einmal')}${schneller?knopf('schneller','⏩ '+esc(Takt.TEMPI[schneller].name),'alt'):''}${langsamer?knopf('langsamer','🐌 '+esc(Takt.TEMPI[langsamer].name),'alt'):''}${knopf('zu','Weiter','alt')}</div>
+${weniger?`<p class="nstext nsstufe">Schaffst du es auch mit weniger Hilfe?</p><div class="row2">${knopf('stufe','🎵 '+esc(weniger.name),'alt')}</div>`:''}`,'[data-a="nochmal"]');
+    const sb=blatt.querySelector('[data-a="schneller"]');if(sb)sb.dataset.tempo=schneller;
+    const lb=blatt.querySelector('[data-a="langsamer"]');if(lb)lb.dataset.tempo=langsamer;
+    const nb=blatt.querySelector('[data-a="stufe"]');if(nb&&weniger)nb.dataset.nr=weniger.nr};
   blatt.addEventListener('click',e=>{
     const b=e.target.closest('[data-a]');if(!b||!kern)return;const a=b.dataset.a;
     if(a==='zu')return f.zu();
     if(a==='los'||a==='nochmal')return start();
-    if(a==='schneller'){einst.tempo=b.dataset.tempo;kern.tempoMerken(ins,einst.tempo);return start()}
-    if(a==='fertig')return zeigeStart();
+    if(a==='schneller'||a==='langsamer'){einst.tempo=b.dataset.tempo;kern.tempoMerken(ins,einst.tempo);return start()}
+    if(a==='fertig')return kurbelOk?kurbelLos(false):zeigeStart();
     if(a.startsWith('t:')){einst.tempo=a.slice(2);kern.tempoMerken(ins,einst.tempo);return einstellungen()}
-    if(a==='stufe'){einst.schwer=+b.dataset.nr;kern.stufeMerken(ins,einst.schwer);return zeigeStart()}
-    if(a.startsWith('s:')){einst.schwer=+a.slice(2);kern.stufeMerken(ins,einst.schwer);return einstellungen()}
+    if(a==='stufe'){einst.schwer=+b.dataset.nr;ueberspringen=false;kern.stufeMerken(ins,einst.schwer);return kurbelOk?kurbelLos(false):zeigeStart()}
+    if(a.startsWith('s:')){einst.schwer=+a.slice(2);ueberspringen=false;kern.stufeMerken(ins,einst.schwer);return einstellungen()}
     if(a.startsWith('b:')){   // Begleitung: aus (allein spielen), leise oder mittel (die Aufnahme läuft leise mit; die Stärke wird gemerkt); „laut“ gibt es nicht
       const w=a.slice(2);einst.begleitung=Takt.BEGLEITUNG[w]!==undefined?w:'aus';einst.stufe=einst.begleitung==='aus'?'selbst':'mitspielen';
       if(einst.begleitung!=='aus'){const s=speicher();s.begleitungsstufe=einst.begleitung;kern.speicherSchreiben(s)}
@@ -175,10 +216,10 @@ ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="grou
       einst.metronom=a==='m:an';const s=speicher();s.metronom=einst.metronom;kern.speicherSchreiben(s);zeigeStart();const k=blatt.querySelector(`[data-a="${a}"]`);if(k)k.focus();return}
     if(a==='metro'){const s=speicher();einst.metronom=!einst.metronom;s.metronom=einst.metronom;kern.speicherSchreiben(s);return einstellungen()}
     if(a==='zaehl'){const s=speicher();einst.zaehlen=!zaehlenWert();(s.zaehlenWahl=s.zaehlenWahl||{})[einst.fassung]=einst.zaehlen;kern.speicherSchreiben(s);return einstellungen()}
-    if(a==='balken'||a==='mitz'){const s=speicher(),feld=a==='balken'?'balken':'mitzaehlen';einst[feld]=!einst[feld];s[feld]=einst[feld];kern.speicherSchreiben(s);return einstellungen()}});
+    if(a==='balken'){const s=speicher();einst.balken=!einst.balken;s.balken=einst.balken;kern.speicherSchreiben(s);return einstellungen()}});
   f.ov.querySelector('[data-a="einst"]').onclick=()=>{if(!kern||!einst)return;if(kern.laeuft())kern.abbrechen();einstellungen()};
-  kern=Notenspiel.erzeuge({host:bahn,wegSpiel:'audio/spiel/',wegStueck:'audio/stuecke/',instrument:ins,kontext:ktx,stumm:()=>!!P.mute,ruhig,escape:false,
-    bestKey:(i,t,st,sw)=>nsBestSchluessel(st.id,i,t,sw),beiEnde:ergebnis,beiAbbruch:()=>{if(!tot&&einst)zeigeStart()}});
+  kern=Notenspiel.erzeuge({host:bahn,wegSpiel:'audio/spiel/',wegStueck:'audio/stuecke/',instrument:ins,kontext:ktx,stumm:()=>!!P.mute,ruhig,escape:false,kurbel:()=>kurbelOk,einstimmen:()=>kurbelOk||!ueberspringen,drueckeMin:()=>6,beiMetronom:an=>{if(einst)einst.metronom=an},
+    bestKey:(i,t,st,sw)=>nsBestSchluessel(st.id,i,t,sw),beiEnde:ergebnis,beiAbbruch:art=>{if(art==='runde')ueberspringen=true;if(!tot&&einst)zeigeStart()}});
   kern.laden().then(()=>{
     if(tot)return;
     const fas=Takt.fassungWahl(kern.speicherLesen(),o.mel,m),takte=Takt.katalogFassung(m,fas).takte;
@@ -186,7 +227,8 @@ ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="grou
     const e=kern.zeiten()[datei];
     einst=nsEinstellung({mel:o.mel,m,ins,datei,e,gemerkt:kern.speicherLesen(),ohneAufnahme:!!o.selbst,zeiten:kern.zeiten()});
     const r=kern.tempoFuer(ins,einst.stueck);if(r)einst.tempo=r.tempo;
-    kern.zeichneLeer();zeigeStart()}).catch(()=>{if(!tot)fehlt()})}
+    kurbelOk=ins==='drehorgel'&&o.kurbel!==false&&!!(e&&e.zaehlzeiten&&e.takt);   // die Drehorgel kurbelt, wenn die Aufnahme Zählzeiten und Takt hat; sonst bleibt der eine Knopf
+    kern.zeichneLeer();if(kurbelOk)kurbelLos(false);else zeigeStart()}).catch(()=>{if(!tot)fehlt()})}
 /* Klavier bei Tschaikowski, Celesta und Kontrabass (spielbar): nach der Antwort „Selbst spielen“ mit allen gehörten und benannten Melodien, im Notenspiel */
 function selbstSpielenAnbieten(id,weiter){
   const r=WELT.spielen(W.z,RAEUME,id,KATALOG);

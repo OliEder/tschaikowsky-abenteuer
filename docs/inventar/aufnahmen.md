@@ -115,16 +115,16 @@ Dateiname = Schlüssel aus Sprecherkürzel und Text (`aufnahmeSchluessel` in `au
 
 | Sprecher | Aufnahmen |
 |---|---|
-| Pip, die Maus | 387 |
+| Pip, die Maus | 385 |
 | Tschaikowski | 267 |
 | Erzählerin | 147 |
 | Dirigent | 65 |
 | Text ohne Sprecherzeichen (Antwort, Frage, Karte) | 63 |
 | Drehorgelspieler | 53 |
-| ohne Text in den heutigen Daten (bisherige Reise oder früherer Wortlaut) | 50 |
+| ohne Text in den heutigen Daten (bisherige Reise oder früherer Wortlaut) | 53 |
 | Mäusekönig | 47 |
 | Bühnenbauer | 34 |
-| Instrumentenbauer | 33 |
+| Instrumentenbauer | 32 |
 | Buchhändler | 24 |
 | Iwanow | 24 |
 | Kleiner Nussknacker | 22 |

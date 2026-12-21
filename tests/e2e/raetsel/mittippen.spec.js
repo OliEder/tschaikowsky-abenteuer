@@ -3,7 +3,7 @@
    (hilfen/notenspiel.js über den Prüfhaken window.__takt des Kerns). Der Kern selbst: tests/werkstatt-takt.test.js und tests/e2e/werkstatt-takt.spec.js. */
 const { test, expect } = require('@playwright/test');
 const { ANFANG, gespeichert, klickSchutzVorbei, mitStand, ohneFehler, stand, talk } = require('../hilfen/basis');
-const { spieleRunde, messeBahn, spionTexte, gelesenTexte } = require('../hilfen/notenspiel');
+const { spieleRunde, messeBahn, spionTexte, gelesenTexte, kurbeln, planAus, merkeKurbel, kurbelBisLauf, merkeUebung, ueberUebung, stimmeEin } = require('../hilfen/notenspiel');
 
 const GEFUNDEN = {};
 for (const i of ['floete', 'triangel', 'tamburin', 'kleinetrommel', 'becken']) GEFUNDEN['instrument:' + i] = true;
@@ -12,12 +12,13 @@ const fenster = page => page.locator('.ov2.notenspiel');
 const blatt = page => page.locator('.ov2.notenspiel .nsblatt');
 const speicher = page => page.evaluate(() => JSON.parse(localStorage.getItem('nuss-werkstatt-takt') || '{}'));
 
-async function imSpiel(page, raum = 'markt', flaggen = GEFUNDEN) {
+async function imSpiel(page, raum = 'markt', flaggen = GEFUNDEN, { uebung = true } = {}) {
   await page.goto('/index.html');
   const pos = await page.evaluate(r => Object.values(RAEUME[r].eingaenge)[0], raum);
   await mitStand(page, stand({ raum, pos, tasche: ['karte'], flaggen: { ...ANFANG, zehn_uhr: true, ...flaggen } }));
   await page.evaluate(() => { localStorage.removeItem('nuss-werkstatt-takt'); const s = JSON.parse(localStorage.getItem('nuss-v2')); s.mute = false; localStorage.setItem('nuss-v2', JSON.stringify(s)); });
   await page.reload(); await page.locator('#weltgo').click(); await page.locator('#sc').waitFor(); await klickSchutzVorbei(page);
+  if (uebung) await merkeUebung(page);
 }
 /* aus dem Notizbuch: der Knopf „Mittippen: <Instrument>“ der Melodie */
 async function ausNotizbuch(page, ins, mel, orchester = false) {
@@ -36,7 +37,7 @@ async function mitOrchester(page) {
 }
 const los = page => blatt(page).locator('[data-a="los"]');
 /* „Los“ drücken: gleich nach „Fertig“ (andere Ansicht an derselben Stelle) würde der Doppelklick-Schutz den Klick verwerfen, darum erst den Schutz zurücksetzen */
-const klickLos = async page => { await klickSchutzVorbei(page); await los(page).click(); };
+const klickLos = async page => { await klickSchutzVorbei(page); await los(page).click(); await ueberUebung(page); };   // dazu: Angebot „Gleich spielen“, „Schon eingestimmt“, „Los“ (die Merkzeichen setzt imSpiel; Tests zum ersten Mal: ohne)
 const phase = page => page.evaluate(() => window.__takt.phase);
 const warteAufLauf = page => page.waitForFunction(() => window.__takt.phase === 'lauf', null, { timeout: 20000 });
 
@@ -159,7 +160,7 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     const fehler = ohneFehler(page);
     await imSpiel(page);
     for (const [ins, knoepfe] of [['triangel', 1], ['tamburin', 2], ['kleinetrommel', 1], ['becken', 1], ['drehorgel', 1], ['floete', 1], ['harfe', 1], ['klavier', 1], ['glockenspiel', 1], ['celesta', 1], ['kontrabass', 1]]) {
-      await page.evaluate(i => notenspielFenster({ mel: 'marsch', ins: i }), ins);
+      await page.evaluate(i => notenspielFenster({ mel: 'marsch', ins: i, kurbel: false }), ins);   // die Drehorgel mit einem Knopf: der Weg ohne Kurbeln (o.kurbel false)
       await fenster(page).waitFor();
       await expect(page.locator('.ov2.notenspiel .ns-knopf')).toHaveCount(knoepfe);
       await klickLos(page);
@@ -172,7 +173,7 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('Einstellungen: Tempo, Spielart, Längenbalken, Tippen im Takt und Einmessen; sie gelten für die nächste Runde und stehen im Speicher des Notenspiels (gemeinsam mit der Werkstatt)', async ({ page }) => {
+  test('Einstellungen: Tempo, Spielart, Längenbalken, Tippen im Takt; sie gelten für die nächste Runde und stehen im Speicher des Notenspiels (gemeinsam mit der Werkstatt)', async ({ page }) => {
     const fehler = ohneFehler(page);
     await imSpiel(page);
     await ausNotizbuch(page, 'triangel', 'marsch');
@@ -181,17 +182,15 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     await blatt(page).locator('[data-a="t:schnecke"]').click();
     await blatt(page).locator('[data-a="b:aus"]').click();
     await blatt(page).locator('[data-a="balken"]').click();
-    await blatt(page).locator('[data-a="mitz"]').click();
     await expect(blatt(page).locator('[data-a="metro"]')).toHaveText('Tippen im Takt');
     await expect(blatt(page).locator('[data-a="metro"]')).toHaveAttribute('aria-pressed', 'false');   // Voreinstellung aus
-    await expect(blatt(page).locator('[data-a="mitz"]')).toHaveText('Einmessen');
+    await expect(blatt(page).locator('[data-a="mitz"]')).toHaveCount(0);   // das Einmessen macht das Einstimmen (immer), ein Schalter dafür entfällt
     await blatt(page).locator('[data-a="metro"]').click();
     await expect(blatt(page).locator('[data-a="metro"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(blatt(page).locator('[data-a="t:schnecke"]')).toHaveAttribute('aria-pressed', 'true');
     const sp = await speicher(page);
     expect(sp.tempoWahl.triangel).toBe('schnecke');
     expect(sp.balken).toBe(false);
-    expect(sp.mitzaehlen).toBe(false);
     expect(sp.metronom).toBe(true);
     expect(sp.klick).toBeUndefined();
     await blatt(page).locator('[data-a="fertig"]').click();
@@ -206,28 +205,89 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     expect(fehler).toEqual([]);
   });
 
-  test('Drehorgel (B18): beim Knoten mit takt steht der Knopf „Im Takt drehen“; er öffnet das Notenspiel mit der Fassung der Drehorgel (ein Knopf); danach geht das Gespräch weiter', async ({ page }) => {
-    const fehler = ohneFehler(page);
-    await imSpiel(page, 'markt', { 'gehoert:marsch': true, 'notiert:marsch': true });
+  /* Gespräch mit Grischa: direkt in den Knoten mit takt, dann der Knopf „Im Takt drehen“ */
+  async function amTaktKnopf(page) {
+    await imSpiel(page, 'markt', { 'gehoert:marsch': true, 'notiert:marsch': true }, { uebung: false });
     const t = await page.evaluate(() => { for (const r of Object.values(RAEUME)) for (const o of r.orte) for (const [k, n] of Object.entries(o.knoten || {})) if (n.takt) return { ort: o.id, knoten: k, takt: n.takt }; });
     await page.evaluate(([o, k]) => { W.busy = true; gespraech({ art: 'gespraech', ort: o, knoten: k }); }, [t.ort, t.knoten]);
     await talk(page).waitFor();
-    const auf = page.locator('#taktspiel #taktoeffne');
+    return page.locator('#taktspiel #taktoeffne');
+  }
+
+  test('Drehorgel, Kurbeln im Takt: „Im Takt drehen“ öffnet das Fenster mit vier Kurbelknöpfen (Pfeiltasten), nichts läuft von selbst; Pip bietet das Kennenlernen an; Schließen lässt das Gespräch weitergehen', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const auf = await amTaktKnopf(page);
     await expect(auf).toBeVisible();
     expect((await auf.boundingBox()).height).toBeGreaterThanOrEqual(44);
     await auf.click();
     await expect(page.locator('#notenspiel-titel')).toContainText('Drehorgel');
-    await expect(page.locator('.ov2.notenspiel .ns-knopf')).toHaveCount(1);
-    expect(await phase(page)).toBe('ruhe'); // nichts läuft von selbst
-    await klickLos(page);
-    await page.waitForFunction(() => window.__takt.phase === 'einzaehlen');
-    expect(await page.evaluate(() => window.__takt.einstellungen.stueck.datei)).toContain('drehorgel');
+    await expect(page.locator('.ov2.notenspiel .ns-kb')).toHaveCount(4);
+    await expect(page.locator('.ov2.notenspiel .ns-kurbel.mitbild')).toHaveCount(1);   // die Orgelwand (img/szenen/drehorgel-nah.jpg) liegt hinter der Kurbel
+    await expect(page.locator('.ov2.notenspiel .ns-kb .ns-kappe')).toHaveText(['↑', '←', '↓', '→']);
+    await expect(page.locator('.ov2.notenspiel .ns-knopf')).toBeHidden();   // der eine Knopf der anderen Instrumente ist nicht zu sehen
+    await expect(page.locator('.ov2.notenspiel .ns-info')).toContainText('kennenlernen');
+    expect(await page.evaluate(() => window.__takt.kurbel.art)).toBe('angebot');
+    for (const b of await page.locator('.ov2.notenspiel .ns-kb').all()) expect((await b.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => window.__takt.toene.length)).toBe(0);   // nichts läuft von selbst
+    await expect(page.locator('.ov2.notenspiel [data-aktion="kennenlernen"]')).toBeFocused();
     await fenster(page).locator('[data-a="zu"]').click();
     await expect(fenster(page)).toHaveCount(0);
     await page.waitForFunction(() => document.querySelector('#p .antw .opt') || document.querySelector('#nx'));
     while (await page.locator('#nx').count()) { await page.locator('#nx').click(); await page.waitForTimeout(40); }
     await page.locator('#gend').click();
     await expect.poll(() => page.evaluate(() => !!document.querySelector('#taktspiel')), { timeout: 5000 }).toBe(false);
+    expect(fehler).toEqual([]);
+  });
+
+  test('Drehorgel: Gleich spielen, Einkurbeln, Los, mit Pfeiltasten im Takt kurbeln bis zum Ergebnis (nur Gutes: Lichter, Takte am Stück); „Noch einmal“ und das Tempo als zweiter Weg', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const auf = await amTaktKnopf(page);
+    await auf.click();
+    await merkeKurbel(page);
+    await kurbelBisLauf(page);
+    expect(await page.evaluate(() => window.__takt.kurbel.e0.tempo)).toBe('spaziergang');   // ruhig anfangen
+    await expect(page.locator('.ov2.notenspiel .ns-licht')).toHaveCount(4);   // vier Takte, vier Lichter
+    const I = await page.evaluate(() => window.__takt.kurbel.I);
+    const r = await kurbeln(page, { plan: planAus(Array(16).fill(I)), nachher: 3500 });
+    expect(r.spur.map(x => x.knopf)).toEqual([0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]);
+    await expect(blatt(page).locator('.nsueber')).toContainText('Geschafft', { timeout: 8000 });
+    await expect(blatt(page).locator('[data-ns="kurbel-satz"]')).toContainText('am Stück im Takt');
+    await expect(blatt(page)).not.toContainText(/falsch|Fehler|verpasst|leider/i);
+    await expect(blatt(page).locator('.nslichter .ns-licht')).toHaveCount(4);
+    // der zweite Weg: ein anderes Tempo am Ende (kein Text nennt es leichter)
+    await expect(blatt(page).locator('[data-a="langsamer"]')).toHaveText('🐌 Schnecke');
+    await expect(blatt(page).locator('[data-a="schneller"]')).toHaveText('⏩ Marsch');
+    await blatt(page).locator('[data-a="langsamer"]').click();
+    await expect.poll(() => page.evaluate(() => window.__takt.kurbel && window.__takt.kurbel.e0.tempo)).toBe('schnecke');
+    expect((await speicher(page)).tempoWahl.drehorgel).toBe('schnecke');
+    await fenster(page).locator('[data-a="zu"]').click();
+    expect(fehler).toEqual([]);
+  });
+
+  test('Drehorgel: Einstellungen (Tempo, Hilfe) und Zeiger-Bedienung; wer die Kurbel nicht schafft, kann beim Schließen nichts verlieren', async ({ page }) => {
+    const fehler = ohneFehler(page);
+    const auf = await amTaktKnopf(page);
+    await auf.click();
+    await merkeKurbel(page);
+    await fenster(page).locator('[data-a="einst"]').click();
+    await expect(blatt(page).locator('.nsueber')).toHaveText('Einstellungen');
+    await expect(blatt(page).locator('[data-a^="t:"]')).toHaveText(['Schnecke 60 %', 'Spaziergang 80 %', 'Marsch 100 %']);
+    await expect(blatt(page).locator('[data-a^="s:"]')).toHaveText(['1 Mit Zählhilfe', '2 Nur die Eins', '3 Nur die Musik', '4 Schneller']);
+    await blatt(page).locator('[data-a="s:2"]').click();
+    await expect(blatt(page).locator('[data-a="s:2"]')).toHaveAttribute('aria-pressed', 'true');
+    await blatt(page).locator('[data-a="t:schnecke"]').click();
+    const sp = await speicher(page);
+    expect(sp.schwerWahl.drehorgel).toBe(2); expect(sp.tempoWahl.drehorgel).toBe('schnecke');
+    await blatt(page).locator('[data-a="fertig"]').click();
+    await kurbelBisLauf(page);
+    expect(await page.evaluate(() => [window.__takt.kurbel.e0.tempo, window.__takt.kurbel.c.stufe])).toEqual(['schnecke', 2]);
+    const I = await page.evaluate(() => window.__takt.kurbel.I);
+    await kurbeln(page, { plan: planAus(Array(4).fill(I)), art: 'zeiger', nachher: 200 });
+    expect(await page.evaluate(() => window.__takt.kurbel.L.k)).toBe(4);
+    await page.keyboard.press('Escape');   // erst die Runde anhalten, dann zeigt das Fenster „Los geht’s“
+    await expect(blatt(page).locator('[data-a="los"]')).toBeVisible();
+    await fenster(page).locator('[data-a="zu"]').click();
+    await expect(fenster(page)).toHaveCount(0);
     expect(fehler).toEqual([]);
   });
 

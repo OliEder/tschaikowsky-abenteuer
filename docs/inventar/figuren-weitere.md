@@ -39,7 +39,7 @@ Steht als Figur im Raum in: `instrumentenbauer`; Sprecher C (Sprechblasen). Stan
 
 | Datei | Art, Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
-| `img/fig/instrumentenbauer.webp` | Standbild 231×620 | 38 | Instrumentenbauer: älterer Mann mit Lederschürze und Lupe an der Stirn, hält Geige und Bogen. | `instrumentenbauer.orte[instrumentenbauer].figur`, `Sprechblase (FIG in app.js)` |
+| `img/fig/instrumentenbauer.webp` | Standbild 231×620 | 38 | Instrumentenbauer: älterer Mann mit Lederschürze und Lupe an der Stirn, hält Geige und Bogen. | `instrumentenbauer.orte[instrumentenbauer].figur`, `ansicht/raetsel/harfe.js`, `Sprechblase (FIG in app.js)` |
 | `img/anim/fig/instrumentenbauer-ruhe.webp` | Bildfolge 8 × 328×640 | 228 | Ruhebewegung im Stehen (atmen, Kopf neigt sich, einmal blinzeln), 8 Bilder, Schleife; wippt laut werkstatt/atmen zu stark; noch nicht im Spiel. | **unbenutzt** |
 
 ## Iwanow (`iwanow`)

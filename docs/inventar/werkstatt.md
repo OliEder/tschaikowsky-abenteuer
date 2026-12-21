@@ -10,15 +10,15 @@ Titel aus dem `<title>`, Satz aus `werkstatt/index.html`, Stand aus `docs/arbeit
 
 | Ordner | Titel | Was es ist | Stand |
 |---|---|---|---|
-| `werkstatt/puzzle/` | Notenblatt-Puzzle | ein zerrissenes Notenblatt aus gerissenen Stücken zusammensetzen (zwei Stufen, frei auf dem Tisch oder mit Umriss). | Probe |
+| `werkstatt/puzzle/` | Notenblatt-Puzzle | ein zerrissenes Notenblatt aus gerissenen Stücken zusammensetzen (zwei Stufen, frei auf dem Tisch oder mit Umriss). | im Spiel |
 | `werkstatt/spiele/` | Spielesammlung | jede Aufgabe und jedes Rätsel des Spiels direkt starten, ohne sich dorthin zu spielen (zum Testen und Vorführen; verrät Lösungen) | Probe |
 | `werkstatt/plakat/` | Plakat | Bildfolge, Einrollen, Notenfetzen und Pip (Strecke zum Einbau) | im Spiel |
-| `werkstatt/takt/` | Notenspiel | Noten laufen auf einen Kreis zu, drücken, halten, loslassen (Überarbeitung des Mittippens) | Probe |
+| `werkstatt/takt/` | Notenspiel | Noten laufen auf einen Kreis zu, drücken, halten, loslassen (Überarbeitung des Mittippens) | im Spiel |
 | `werkstatt/fassungen/` | Fassungen der Stücke | je Stück die Noten wie heute im Spiel, das Original nach Partitur und eine vereinfachte Fassung mit der echten Taktart nebeneinander, mit Zählzeiten, zum Anhören (auch mit dem Orchester) und zum Spielen im Notenspiel; die Auswahl je Stück steht am Ende als Text (Entscheidung zu den Takten) | Probe |
 | `werkstatt/video/` | Video in der Szene | Übergänge, Auslieferungsformen und Messleiste für ein erzeugtes Video (Spike) | Probe |
 | `werkstatt/atmen/` | Atmen im Code | Standbilder atmen und blinzeln im Code, im Vergleich mit den Ruhe-Bildfolgen (Erprobung) | Probe |
 | `werkstatt/ebenen/` | Bildebenen mit Tiefe | Figuren stehen hinter und vor Teilen der Szene (Lampen, Tresen, Klavier), sortiert nach Fußlinie (Probe, Probebühne und Buchhandlung) | Probe |
-| `werkstatt/harfe/` | Harfe stimmen über die Spannung | Saiten straffen und lockern (Knöpfe halten oder tippen), Stimmgabel und Schwebung (Wummern) zum Vergleich, Schein an der Saite statt Anzeige (Probe) | Probe |
+| `werkstatt/harfe/` | Harfe stimmen über die Spannung | Saiten straffen und lockern (Knöpfe halten oder tippen), Stimmgabel und Schwebung (Wummern) zum Vergleich, Schein an der Saite statt Anzeige (Probe) | im Spiel |
 
 ## Rätselarten im Spiel
 
@@ -50,11 +50,14 @@ Zahl der Orte je `art` in allen Räumen: `ansehen` 40, `ausgang` 40, `gegenstand
 |---|---|---|
 | `ansicht/raetsel/auswahl.js` | Auswahl mit Klängen und Vorspiel mit Einzeltönen (A24c, A24d) | 9 Orte |
 | `ansicht/raetsel/dirigent.js` | Dirigentenpult (A24b, K28b) | 1 Ort |
+| `ansicht/raetsel/harfe.js` | Harfe stimmen über die Spannung (Einbau am 21.12.2026 nach der Werkstatt werkstatt/harfe/; vorher ordnete das Kind beim  | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/instrumente.js` | Instrumente spielen (A23, K26/K27) | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/loese.js` | Rätsel aus den Bausteinen der Daten | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/mittippen.js` | Notenspiel im Spiel (B18): ersetzt das frühere Mittippen mit Zielkreis | kein Rätsel im Ort; wahlfrei „Selbst spielen“ nach einem Hören-Ort, im Notizbuch und an der Notenzeile |
-| `ansicht/raetsel/notenblatt.js` | Notenblatt zusammensetzen (A17c) | 8 Zusammensetzungen (KOMBI in raeume/) |
+| `ansicht/raetsel/notenblatt.js` | Notenblatt zusammensetzen (Notenblatt-Puzzle, Einbau am 21.12.2026 nach der Werkstatt werkstatt/puzzle/; vorher A17c mit | 8 Zusammensetzungen (KOMBI in raeume/) |
 | `ansicht/raetsel/ordnen.js` | Bildkarten ordnen (A22, K24/K25) | 7 Orte |
+| `ansicht/raetsel/puzzle-rein.js` | Reine Rechenteile des Notenblatt-Puzzles (laufen in Node und im Browser; getestet in tests/werkstatt-puzzle.test.js) | Hilfsteil, kein eigener Ort |
+| `ansicht/raetsel/puzzle-tisch.js` | Tisch des Notenblatt-Puzzles: zeichnet die gerissenen Stücke (SVG), bedient sie mit Zeiger und Tastatur und meldet das E | Hilfsteil, kein eigener Ort |
 | `ansicht/raetsel/stueck.js` | Rätsel „Welches Stück passt?“ | 0 Orte |
 | `ansicht/raetsel/zuordnen.js` | Rätselart „Zuordnen“ (A24d, K28c): Kulissen und Musik einander zuordnen, aus ansicht.js unverändert hierher verschoben | 9 Orte |
 | `ansicht/raum/loge.js` | Loge (Akt 4): Bühnenfeld und Programmzettel | Raum `loge` |

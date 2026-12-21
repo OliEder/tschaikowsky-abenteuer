@@ -1,7 +1,10 @@
 "use strict";
-/* Reine Rechenteile der Werkstatt „Harfe stimmen über die Spannung“ (laufen in Node und im Browser; getestet in tests/werkstatt-harfe.test.js).
+/* Reine Rechenteile „Harfe stimmen über die Spannung“ (laufen in Node und im Browser; getestet in tests/werkstatt-harfe.test.js). Das Spiel (ansicht/raetsel/harfe.js) und die Werkstatt-Seite
+   werkstatt/harfe/ benutzen dieselbe Datei; sie lag bis zum Einbau (21.12.2026) in der Werkstatt.
    Spannung s ist relativ: 1 = Sollspannung der Saite (dann klingt sie wie ihr Sollton f0). Länge und Masse der Saite bleiben gleich,
-   darum gilt f = f0 * Wurzel(s) (Saitengesetz: Frequenz proportional zur Wurzel aus der Spannung). Zeiten in Sekunden, Abstände in Cent. */
+   darum gilt f = f0 * Wurzel(s) (Saitengesetz: Frequenz proportional zur Wurzel aus der Spannung). Zeiten in Sekunden, Abstände in Cent.
+   Enthält auf oberster Ebene: Harfe (in Node: module.exports).
+   Beim Laden: nichts; nur Deklarationen. */
 const Harfe=(()=>{
   const S_MIN=.45, S_MAX=2;            // Grenzen der Spannung (rund -690 bis +600 Cent); an den Grenzen hält der Wirbel an, nichts reißt
   const S_LOCKER=.9;                   // darunter hängt die Saite durch

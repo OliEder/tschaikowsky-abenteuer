@@ -14,7 +14,7 @@
      speicher     (wahlfrei) {lesen(), schreiben(j)}, Standard: localStorage unter Takt.SPEICHER
      escape       false: Escape bricht nicht ab (der Aufrufer behandelt es)
      beiEnde(e)   eine Runde ist zu Ende: {art:'runde'|'kreis', erg|liste, probe, stufe, instr, tempo, o}
-     beiAbbruch() Stopp oder Escape ohne Ergebnis (der Aufrufer zeigt wieder sein Menü)
+     beiAbbruch(art) Stopp oder Escape ohne Ergebnis (der Aufrufer zeigt wieder sein Menü); art ist 'runde', wenn eine Runde lief (nicht das Kennenlernen oder Einstimmen)
      beiVersatz() der Versatz des Geräts wurde neu eingemessen
      beiMetronom(an) das Kind hat im „Bereit“ der Übung (Kennenlernen und Einstimmen, nur Werkstatt) die Frage nach dem Tippen im Takt beantwortet
    starten(e, probe): e = {stufe:'mitspielen'|'selbst', schwer (1 bis 4, nur bei Instrumenten mit Tonhöhen-Stufen: Takt.INSTRUMENTE[..].tonhoehen), tempo, instrument, stueck:{datei,katalog,kreuze}, balken, metronom (true: leises Tippen im Takt während der Runde; das Einzählen davor gibt es immer), halten, mitzaehlen (Einmessen im zweiten Einzähl-Takt), begleitung ('aus'|'leise'|'mittel'), o:{fenster,schwelle,schritt,takte}}
@@ -338,7 +338,7 @@ function kreisSchritt(g,gk){
     ansagen(`Durchgang ${d.dg+1}: ${w.wert} Punkte`+(neu.neu?'. Neuer Bestwert!':''),w.geschafft?'#a8420a':'#2b2118',false,2400);
     if(leerlauf(S.dgErg.map(x=>S.eingaben[x.dg]||0))){S.endeGestellt=true;beenden();return}}}
 
-function abbrechen(){if(K){kurbelAbbruch();return}if(U){uebungAbbruch();return}if(!S)return;if(S.kreis&&S.dgErg.length&&!S.endeGestellt){S.endeGestellt=true;beenden()}else{stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}}
+function abbrechen(){if(K){kurbelAbbruch();return}if(U){uebungAbbruch();return}if(!S)return;if(S.kreis&&S.dgErg.length&&!S.endeGestellt){S.endeGestellt=true;beenden()}else{stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch('runde')}}
 
 function stoppen(){
   if(!S)return;if(S.zg)S.zg.stopp();
@@ -724,7 +724,7 @@ function taste(ev,an){
   ev.preventDefault();if(ev.repeat)return;
   if(an){knopfAn(k,true);drueck(k,'t'+ev.code)}else{knopfAn(k,false);lass('t'+ev.code)}}
 const tasteAn=ev=>taste(ev,true),tasteAus=ev=>taste(ev,false);
-const sichtbar=()=>{if(document.hidden&&K){kurbelAbbruch();return}if(document.hidden&&U){uebungAbbruch();return}if(document.hidden&&S){stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch()}};
+const sichtbar=()=>{if(document.hidden&&K){kurbelAbbruch();return}if(document.hidden&&U){uebungAbbruch();return}if(document.hidden&&S){stoppen();kopfAn(false);if(opt.beiAbbruch)opt.beiAbbruch('runde')}};
 const groesser=()=>{if(!S&&!U&&!K&&!tot)zeichne(0)};
 
 /* ---------- Einstimmen und Kennenlernen (Schalter opt.einstimmen; im Spiel aus, nur die Werkstatt schaltet ihn ein) ----------
@@ -852,7 +852,8 @@ function einstimmenSchritt(){
   const P=z.schlag,jetztU=uhr(),tr=jetztU-U.T0;
   if(!z.fertig){
     while(U.klickNr<=Math.floor((tr+.3)/P)&&U.klickNr<z.b0+4){const b=U.klickNr++;klickTon(true,U.inst,'vor',U.T0+b*P+kuenstlich()/1000)}
-    U.z2=einstimmenZeit(z,tr).z}
+    U.z2=einstimmenZeit(z,tr).z;
+    if(U.z2.verpasst>=2&&!U.fertigT)aktionen([SCHON(U.inst)])}   // wer zweimal nichts gedrückt hat, kann weitergehen: kein Kind hängt am Einstimmen (Regel 15)
   if(U.z2.fertig&&!U.fertigT){if(!U.endeT)U.endeT=jetztU;einstimmenFertig(false)}
   if(U.fertigT&&jetztU-U.fertigT>1.4&&U.art==='einstimmen'){U.z=ablaufSchritt(U.z,'fertig');U.aktKey=null;phaseAn(U.z.phase);return}
   // der Knopf des Platzes blinkt einen Schlag vor dem Druck; die Bildschirmleser hören beim Wechsel des Platzes, welcher Knopf blinkt
@@ -953,7 +954,7 @@ $('bahn').addEventListener('pointerdown',ev=>{   // die Note antippen: ihr Knopf
 
 /* ---------- Kurbeln im Takt (Drehorgel; Schalter opt.kurbel, im Spiel aus, nur die Werkstatt schaltet ihn ein) ----------
    Entscheidung vom 18.12.2026 (docs/entscheidungen.md). Eigener Ablauf neben der Runde und der Übung: Angebot -> Kennenlernen („einmal rundherum“) -> Einkurbeln (Verzögerung einmessen) -> Bereit -> Lauf.
-   Aufrufer: starten({instrument:'drehorgel', kurbel:{art,richtung,anordnung,hilfe,stufe,leiern,toleranz,trepak}, stueck:{datei,katalog,kreuze}, tempo, o:{takte}}). Reine Regeln: rein.js, Abschnitt „Kurbeln im Takt“.
+   Aufrufer: starten({instrument:'drehorgel', kurbel:{art,richtung,anordnung,hilfe,stufe,leiern,toleranz,trepak,bild (wahlfrei: true = keine eigene Scheibe, der Hintergrund .ns-kurbel.mitbild zeigt die Orgelwand)}, stueck:{datei,katalog,kreuze}, tempo, o:{takte}}). Reine Regeln: rein.js, Abschnitt „Kurbeln im Takt“.
    Art 'folgt': Eine Aufnahme (ein Puffer, eine Quelle) läuft mit der Abspielrate aus den Abständen der Drücke (kurbelRate); die Tonhöhe geht mit, es gibt keine Korrektur (wie bei einer Drehorgel oder Schallplatte).
    Die Stelle der Musik wird mitgerechnet (kurbelFortschritt) und sanft an die Stelle der Kurbel gebunden (kurbelPhasenFehler); bei mehr als 0,9 Schlägen Abweichung springt die Musik mit kurzem Überblenden.
    Art 'fest': die Aufnahme läuft im festen Tempo ab einem Zeitpunkt der Uhr des AudioContext, die Drücke werden gegen die Schläge gewertet (festDruck, festZeit). */
@@ -988,6 +989,7 @@ function kBauen(){
   const L=knoten('div',{class:'ns-lichter','data-ns':'lichter','aria-hidden':'true'});K.lichter=L;
   for(let i=0;i<K.nTakte;i++)L.append(knoten('span',{class:'ns-licht'}));
   kopf.insertBefore(L,$('info'));K.reihe=knoten('span',{class:'ns-reihe','data-ns':'reihe'});kopf.insertBefore(K.reihe,$('info'));
+  if(c.bild)kb.classList.add('mitbild');   // das Bild der Orgelwand liegt hinter der Kurbel (Hintergrund im Behälter, Scheibe nur als Bahn)
   wurz.classList.add('kurbel');kBeschriften(true)}
 /* Beschriftung der Knöpfe: Zahlen und Farbe nach der Stufe (Kennenlernen und Einkurbeln zeigen immer alle Zahlen) */
 function kBeschriften(alle){
@@ -1190,6 +1192,7 @@ function kSchleifeLauf(now){
 /* ---------- Eingaben im Lauf ---------- */
 function kDruck(pos,id){
   if(!K)return;
+  gesamtGedrueckt++;
   if(K.art==='kennen'){kKennenDruck(pos);return}
   if(K.art==='einkurbeln'){kEinDruck(pos);return}
   if(K.art!=='lauf'||!K.L||K.L.beendet)return;
@@ -1248,7 +1251,7 @@ function kZeichne(ms,now){
   const rw=ms-K.ruckT<260&&!ruhig()?Math.sin((ms-K.ruckT)/260*Math.PI*3)*(1-(ms-K.ruckT)/260)*.35:0,w=(K.winkel+0)*Math.PI/180+rw;
   const lauf=K.art==='lauf'&&!!K.L,hilfe=lauf?K.anz.licht:(K.art==='kennen'||K.art==='einkurbeln');
   // Scheibe der Kurbel: Rand, Bahn des Knaufs, vier Marken, Knauf auf der zuletzt gedrückten Stellung
-  x.save();x.beginPath();x.arc(cx,cy,R,0,6.2832);x.fillStyle='#fff7e6';x.fill();x.lineWidth=R*.06;x.strokeStyle='#7a2e1d';x.stroke();
+  x.save();if(!K.c.bild){x.beginPath();x.arc(cx,cy,R,0,6.2832);x.fillStyle='#fff7e6';x.fill();x.lineWidth=R*.06;x.strokeStyle='#7a2e1d';x.stroke()}
   x.beginPath();x.arc(cx,cy,R*.74,0,6.2832);x.lineWidth=R*.05;x.strokeStyle='rgba(122,46,29,.28)';x.stroke();
   for(let p=0;p<4;p++){const a=kurbelWinkel(p)*Math.PI/180,eins=p===0&&(K.art!=='lauf'||K.anz.eins);x.beginPath();x.arc(cx+Math.cos(a)*R*.74,cy+Math.sin(a)*R*.74,R*(eins?.075:.045),0,6.2832);x.fillStyle=eins?'#d9731a':'rgba(122,46,29,.5)';x.fill()}
   x.lineCap='round';x.strokeStyle='#8b5a2b';x.lineWidth=R*.1;x.beginPath();x.moveTo(cx+Math.cos(w)*R*.3,cy+Math.sin(w)*R*.3);x.lineTo(cx+Math.cos(w)*R*.74,cy+Math.sin(w)*R*.74);x.stroke();

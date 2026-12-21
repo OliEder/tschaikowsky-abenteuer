@@ -1,11 +1,13 @@
 "use strict";
-/* Klang der Werkstatt „Harfe stimmen“ (nur im Browser, Web Audio). HarfeTon.neu(ctx) liefert die Klangquellen:
+/* Klang „Harfe stimmen“ (Spiel und Werkstatt, nur im Browser, Web Audio). HarfeTon.neu(ctx, opt) liefert die Klangquellen (opt.basis: Pfad zu audio/spiel/, opt.stumm(): true = kein Ton):
    saite(f)         gezupfte Saite, Frequenz f in Hz; während sie klingt, kann man ihre Frequenz weiterdrehen (setzeF), wie beim echten Stimmen
    gabel(f)         Stimmgabel: ein reiner Sinuston, klingt rund 5 s
    kleineHarfe(f)   die schon gestimmte kleine Harfe (zweiter Weg): Saitenklang, klingt rund 14 s
    Klangquellen für die Saite: 'synth' (Obertonreihe mit Abklingen, höhere Teiltöne klingen schneller ab) und 'sample' (die Einzeltöne
    audio/spiel/harfe/, immer der nächste Halbton, Abspielrate nach Frequenz, höchstens ±3 Prozent, mit der gemessenen Stimmung des Tons).
-   Alles steht im `protokoll` (Art, Frequenz, Klangquelle, Zeit), damit man ohne Ohr prüfen kann, was angefangen hat zu klingen. */
+   Alles steht im `protokoll` (Art, Frequenz, Klangquelle, Zeit), damit man ohne Ohr prüfen kann, was angefangen hat zu klingen.
+   Enthält auf oberster Ebene: HarfeTon (in Node: module.exports).
+   Beim Laden: nichts; nur Deklarationen. */
 const HarfeTon=(()=>{
   function neu(ctxVorgabe,opt){
     opt=opt||{};
@@ -22,7 +24,7 @@ const HarfeTon=(()=>{
       }
       return ctx;
     }
-    function entsperren(){const c=kontext();if(c&&c.resume)c.resume().catch(()=>{});return c}
+    function entsperren(){const c=kontext();if(c&&master&&opt.stumm)master.gain.value=opt.stumm()?0:.8;if(c&&c.resume)c.resume().catch(()=>{});return c}
 
     /* Einzeltöne der Harfe laden (nur wenn gebraucht); die Stimmung je Ton steht in audio/spiel/index.json (Cent gegen die gleichstufige Stimmung). */
     function laden(){

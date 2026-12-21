@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const H=require('../werkstatt/harfe/rein.js');
+const H=require('../ansicht/harfe/rein.js');
 const near=(a,b,e=1e-9)=>assert.ok(Math.abs(a-b)<=e,a+' ungleich '+b);
-const ordner=path.join(__dirname,'../werkstatt/harfe');
+const ordner=path.join(__dirname,'../werkstatt/harfe'),teile=path.join(__dirname,'../ansicht/harfe');   // die Seite liegt in der Werkstatt, Rechnen, Klang und Oberfläche seit dem Einbau (21.12.2026) in ansicht/harfe/
 
 test('Frequenz folgt der Wurzel der Spannung, Länge bleibt gleich',()=>{
   near(H.frequenz(440,1),440);near(H.frequenz(440,4),440*Math.sqrt(H.S_MAX));                  // über der Grenze wird begrenzt
@@ -280,14 +280,14 @@ test('Seite: Kopfzeilen, touch-action, kein Markieren, kein innerHTML, keine fre
   assert.match(html,/user-select:none/);assert.match(html,/-webkit-touch-callout:none/);
   assert.match(html,/prefers-reduced-motion/);
   assert.ok(!/https?:\/\//.test(html.replace(/xmlns="[^"]*"/g,'')),'keine fremden Adressen');
-  for(const d of ['harfe.js','ton.js','rein.js']){
-    const q=fs.readFileSync(path.join(ordner,d),'utf8');
+  for(const d of ['seite.js','ton.js','rein.js','../raetsel/harfe.js']){
+    const q=fs.readFileSync(path.join(teile,d),'utf8');
     assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/.test(q),d+' ohne HTML-Einschleusung');
     assert.ok(!/fetch\(\s*['"`]https?:/.test(q),d+' ohne fremde Anfragen');
   }
 });
 test('Seite: Bedienelemente groß und beschriftet, Tastatur und Bildschirmleser',()=>{
-  const html=fs.readFileSync(path.join(ordner,'index.html'),'utf8'),js=fs.readFileSync(path.join(ordner,'harfe.js'),'utf8');
+  const html=fs.readFileSync(path.join(ordner,'index.html'),'utf8'),js=fs.readFileSync(path.join(teile,'seite.js'),'utf8');
   assert.match(html,/id="stufen"/);assert.match(html,/id="skala"/);assert.match(html,/id="zahlen"/);assert.match(html,/id="bildrahmen"/);
   assert.match(html,/id="straffer"[^>]*aria-label=/);assert.match(html,/id="lockerer"[^>]*aria-label=/);
   assert.match(html,/\.halt\{min-width:0;min-height:44px/);                                  // große Knöpfe im dunklen Bereich rechts im Bild (mindestens 44 Pixel)
@@ -297,7 +297,7 @@ test('Seite: Bedienelemente groß und beschriftet, Tastatur und Bildschirmleser'
   assert.ok(js.includes("role:'radio'")&&js.includes('tabindex:0'));
 });
 test('Bild: die Harfe ist das Bild img/szenen/harfe-nah.jpg, vier Saiten zwischen den gemessenen Punkten, Stimmschlüssel und Stimmgabel als Bilder',()=>{
-  const js=fs.readFileSync(path.join(ordner,'harfe.js'),'utf8'),html=fs.readFileSync(path.join(ordner,'index.html'),'utf8');
+  const js=fs.readFileSync(path.join(teile,'seite.js'),'utf8'),html=fs.readFileSync(path.join(ordner,'index.html'),'utf8');
   for(const f of ['img/szenen/harfe-nah.jpg','img/gegenstaende/stimmschluessel.webp','img/gegenstaende/stimmgabel.webp'])assert.ok(fs.existsSync(path.join(__dirname,'..',f)),f);
   const m=/const PUNKTE=\[(.*?)\];/.exec(js)[1], pts=[...m.matchAll(/\{x1:(\d+),y1:(\d+),x2:(\d+),y2:(\d+),kx:(\d+),ky:(\d+)\}/g)].map(a=>a.slice(1).map(Number));
   assert.deepEqual(pts,[[372,392,375,638,372,347],[572,355,575,638,572,312],[786,355,785,638,786,312],[990,380,993,638,990,335]]);   // Maße aus dem Auftrag, in Bildpunkten

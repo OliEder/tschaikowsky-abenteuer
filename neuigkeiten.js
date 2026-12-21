@@ -2,6 +2,22 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.38.0',datum:'21.12.2026',
+  neu:['Bei Grischa drehst du jetzt selbst die Kurbel der Drehorgel: vier Knöpfe, einmal rundherum ist ein Takt. Die Musik folgt deinem Kurbeln.',
+   'Die Notenblätter setzt du als Puzzle zusammen: Das Blatt zerfällt in gerissene Teile, und du schiebst sie wieder an ihren Platz. Bei den späteren Blättern musst du manche Teile auch drehen.',
+   'Beim Instrumentenbauer stimmst du die Harfe: Du spannst jede Saite, bis ihr Ton stimmt.',
+   'Vor jedem Spiel im Takt kannst du dich erst einstimmen und das Instrument kennenlernen.',
+   'Die Figuren in den Räumen atmen ganz leicht.'],
+  besser:[],
+  bekannt:['Kurbel, Puzzle, Harfe und Einstimmen sind neu im Spiel und noch nicht von Kindern ausprobiert. Wir ändern sie vielleicht noch.',
+   'Bei der Harfe sind zwei Hinweise von Pip noch stumm.',
+   'Die vorläufigen Stimmen im dritten und vierten Teil betonen manches falsch und klingen nicht immer gleich.',
+   'Im zweiten Teil bleiben rund zehn Sätze stumm, weil wir sie gerade neu aufnehmen.',
+   'Die neuen Stimmen hören wir gerade noch einzeln durch. Klingt ein Satz falsch oder seltsam, tauschen wir ihn aus.',
+   'Auf dem Christbaummarkt im Spiel gibt es Stände und eine Drehorgel. Die haben wir dazuerfunden. Später passen wir das Bild an.',
+   'Das Rätsel mit den Kulissen beim Bühnenbauer wird noch umgebaut.',
+   'Ob die Geräusche der Stadt auf deinem Gerät angenehm leise sind, hat noch niemand außer uns ausprobiert.',
+   'An Triangel, Tamburin, Trommel und Becken spielst du den Marsch noch in Zweierschlägen (eins, zwei, eins, zwei).']},
  {version:'0.37.0',datum:'21.12.2026',
   neu:['Im dritten und vierten Teil hörst du jetzt alle Sätze. Die Stimmen dort sind vorläufig: Sie kommen von einem Programm auf unserem Rechner und werden später durch die richtigen Stimmen ersetzt.',
    'Auf dem Christbaummarkt kannst du Grischa gleich nach dem Papier fragen.'],

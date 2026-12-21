@@ -41,6 +41,7 @@ Richtwerte je Erzeugung: Artlist, Modell „Nano Banana 2“, Bild-zu-Bild: 90 C
 | 20.12.2026 nachts | eigener Rechner | keine Dienstkosten: Qwen3-TTS und Fish Audio S2 lokal (Proben, 381 Sätze Akt 3 und 4 zum Probehören) | Probehören vor der Erzeugung | Laufprotokoll |
 | 21.12.2026 | Claude, Agent (Sonnet) | rund 0,43 Millionen Tokens | Umbau: Aufnahmen über Sprecher und Text | Meldung des Werkzeugs |
 | 21.12.2026 | eigener Rechner | keine Dienstkosten: 370 der Qwen3-TTS-Aufnahmen als vorläufige Stimmen für Akt 3 und 4 ins Spiel gelegt | alles hörbar vor der endgültigen Vertonung | Ausgabe von `vertonung -- vorlaeufig` |
+| 21.12.2026 | Claude, Agent (Sonnet) | rund 0,91 Millionen Tokens | Mechaniken aus der Werkstatt ins Spiel (Kurbel, Einstimmen, Puzzle, Harfe, Atmen) | Meldung des Werkzeugs |
 
 ## Tokens, gemessen aus den Sitzungsprotokollen (Stand 18.12.2026, 9 Uhr)
 
