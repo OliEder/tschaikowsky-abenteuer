@@ -43,6 +43,47 @@ def raeume_katalog():
     return Z.raeume_katalog() or None
 
 
+class Vollstaendigkeit(unittest.TestCase):
+    """Probestück Chinesischer Tanz (21.12.2026): ganze Länge (32 Takte), alle 15 Stimmen der Partitur, Takte 1–16 unverändert."""
+    # SHA-256 der Ereignisse der Takte 1–16 vor der Erweiterung (pruefe_noten.pruefsumme); diese Takte benutzt das Spiel
+    CHINESISCH_1_16 = '3a912b8c7ac327894f63b325e2eb04b21f7a21b584ba4342ff3b07d8cf118079'
+
+    def test_pruefungen_ganze_stuecke(self):
+        import pruefe_noten as PN
+        for sid in ('chinesisch', 'arabisch'):
+            with self.subTest(stueck=sid):
+                fehler, _, b = PN.pruefen(NT.lade(sid))
+                self.assertEqual(fehler, [])
+
+    def test_chinesisch_ganz(self):
+        import pruefe_noten as PN
+        st = NT.lade('chinesisch')
+        self.assertTrue(st['vollstaendig'])
+        self.assertEqual((st['erster_takt'], st['letzter_takt'], st['taktzahl']), (1, 32, 32))
+        self.assertEqual(len(st['stimmen']), 15)               # alle Zeilen der Partitur S. 70
+        self.assertEqual(PN.pruefsumme(st, 16), self.CHINESISCH_1_16)
+
+    def test_chinesisch_musicxml_gleich_notentext(self):
+        import musicxml as MX
+        p = os.path.join(HIER, 'noten', 'chinesisch.musicxml')
+        self.assertEqual(len(MX.lies(p)), 15)
+        self.assertEqual(MX.schreibe(NT.lade('chinesisch')), open(p, encoding='utf-8').read())
+
+
+class KatalogPasst(unittest.TestCase):
+    """Die Takte, die das Spiel benutzt (raeume/katalog.js, erzeugt aus den MusicXML-Dateien), stimmen mit dem MusicXML hier
+    überein: das Werkzeug des Projekts liest klang/noten/ und klang/stuecke/ und vergleicht mit raeume/katalog.js."""
+
+    def test_katalog_passt_zum_musicxml(self):
+        skript = os.path.join(PF.PROJEKT, 'docs', 'medien-quellen', 'notenschrift', 'aus_musicxml.py')
+        if not os.path.exists(skript) or not os.path.exists(os.path.join(PF.PROJEKT, 'raeume', 'katalog.js')):
+            self.skipTest('Projekt ohne docs/medien-quellen/notenschrift/aus_musicxml.py oder raeume/katalog.js')
+        r = subprocess.run([sys.executable, '-I', skript, '--katalog', '--pruefen', '--quelle', HIER], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-600:] + r.stderr[-600:])
+        self.assertIn('passt zum Skript', r.stdout, r.stdout[-600:])
+        self.assertNotIn('passt nicht', r.stdout)
+
+
 class Notentexte(unittest.TestCase):
     def test_gueltig(self):
         for s in STUECKE:
