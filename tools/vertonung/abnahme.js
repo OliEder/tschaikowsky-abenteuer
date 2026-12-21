@@ -124,7 +124,7 @@ function zeile(z){
   const e=ent[z.hash]||{},wurzel=el('div',{class:'zeile'+(z.auffaellig?' auffaellig':'')+(e.urteil?' '+e.urteil:''),id:'z-'+z.hash});
   const rechts=el('div');
   const bildBox=z.bild?el('img',{src:z.bild,alt:z.rolle,loading:'lazy'}):el('div');
-  rechts.append(el('div',{class:'kopf'},el('b',{text:z.rolle}),el('span',{class:'klein',text:z.kennungen.join(', ')}),el('span',{class:'klein',text:'Raum '+z.raum+' · Akt '+z.akt}),el('span',{class:'marke '+z.stand,text:z.stand==='abgenommen'?'✓ abgenommen'+(z.abgenommenAm?' am '+z.abgenommenAm:''):z.stand==='eingebaut'?'im Spiel eingebaut, noch nicht abgenommen':z.stand}),z.zaehlsatz?el('span',{class:'befund',text:'Zählsatz: zwei Aufnahmen zur Wahl'}):el('span')));
+  rechts.append(el('div',{class:'kopf'},el('b',{text:z.rolle}),el('span',{class:'klein',text:z.kennungen.join(', ')}),el('span',{class:'klein',text:'Raum '+z.raum+' · Akt '+z.akt}),el('span',{class:'marke '+z.stand,text:z.stand==='abgenommen'?'✓ abgenommen'+(z.abgenommenAm?' am '+z.abgenommenAm:''):z.stand==='eingebaut'?'im Spiel eingebaut, noch nicht abgenommen':z.stand==='vorläufig'?'vorläufig: Platzhalter, lokal erzeugt':z.stand}),z.zaehlsatz?el('span',{class:'befund',text:'Zählsatz: zwei Aufnahmen zur Wahl'}):el('span')));
   rechts.append(el('div',{class:'text',text:z.text}));
   if(z.sprechfassung)rechts.append(el('div',{class:'fassung',text:z.sprechfassung}));
   for(const b of z.befunde)rechts.append(el('div',{class:'befund',text:'Sprechfassung: '+b}));

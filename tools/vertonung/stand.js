@@ -1,5 +1,5 @@
 "use strict";
-/* Stand jeder Zeile: keine Aufnahme / Kandidat liegt vor / eingebaut (liegt in audio/vo, vom Auftraggeber noch nicht gehört) / abgenommen (er hat sie gehört und genommen; Feld „abgenommen“ im Nachweis) / veraltet (Text, Sprecher, Stimme, Einstellung oder Sprechfassung geändert),
+/* Stand jeder Zeile: keine Aufnahme / vorläufig (Platzhalter aus einer lokalen Erzeugung, Feld „vorlaeufig“ im Nachweis: liegt in audio/vo, damit man das Spiel ganz hören kann, und wird durch die gewählte Stimme ersetzt) / Kandidat liegt vor / eingebaut (liegt in audio/vo, vom Auftraggeber noch nicht gehört) / abgenommen (er hat sie gehört und genommen; Feld „abgenommen“ im Nachweis) / veraltet (Text, Sprecher, Stimme, Einstellung oder Sprechfassung geändert),
    dazu „alt“ für Aufnahmen aus der Zeit vor dem Werkzeug (Datei in audio/vo ohne Eintrag in aufnahmen.json, Stimme der Rolle unverändert). */
 const fs=require('fs'),path=require('path');
 const{liesJson}=require('./gemeinsam.js');
@@ -25,7 +25,12 @@ function standVon(z,fassung,b,inv){
   const kandAlt=(inv.kandidaten.get(z.hash)||[]).length-kand.length;
   let art='keine';
   if(fassung.nurGeraeusch)return{art:'kein Sprechtext',gruende:['nur Geräusch (Lautmalerei)'],kandidaten:0,kandidatenAlt:0};
-  if(e){
+  if(e&&e.vorlaeufig){
+    if(e.sprecher!==z.sprecher)gruende.push('Sprecher geändert ('+e.sprecher+' → '+z.sprecher+')');
+    if(!inv.vo.has(z.hash))gruende.push('Datei fehlt in audio/vo');
+    if(gruende.length)art='veraltet';
+    else{art='vorläufig';gruende.push('Platzhalter, lokal erzeugt ('+(e.modell||'?')+'); wird durch die Stimme der Rolle ersetzt')}}
+  else if(e){
     if(e.sprecher!==z.sprecher)gruende.push('Sprecher geändert ('+e.sprecher+' → '+z.sprecher+')');
     if(ein&&!B.gleicheEinstellung(e.einstellung,ein))gruende.push('Stimme oder Einstellung der Rolle geändert');
     if(e.sprechfassung!==fassung.text)gruende.push('Sprechfassung geändert');

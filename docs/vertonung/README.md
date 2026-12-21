@@ -12,8 +12,9 @@ Aufruf: `npm run vertonung -- <befehl> [--akt 1] [--raum markt] [--sprecher T] [
 | `pruefen` | misst und prüft jeden Kandidaten (mit Whisper, wenn da), schreibt den Befund neben den Kandidaten |
 | `abnahme` | schreibt `vertonung-arbeit/abnahme/<name>.html` für einen Akt oder Raum (`--akt`, `--raum`) |
 | `uebernehmen` | `--entscheidungen datei.json`: kopiert die gewählten Kandidaten nach `audio/vo/<Schlüssel>.mp3`, schreibt `docs/vertonung/aufnahmen.json` und vermerkt sie als **abgenommen**; mit `--vorab` (Einbau nach dem Befund der Prüfung, der Auftraggeber hat noch nicht gehört) bleiben sie **eingebaut**; `--ziel <Ordner>` für eine Probe |
+| `vorlaeufig` | `--quelle <Ordner> --zeilen <Datei.json> --modell "<Modell>"`: legt lokal erzeugte Platzhalter (Qwen3-TTS) für Zeilen ohne Aufnahme nach `audio/vo` und vermerkt sie im Nachweis mit `vorlaeufig`; ersetzt nie eine vorhandene Aufnahme |
 
-`vertonung-arbeit/` steht in `.gitignore`: Nichts Unabgenommenes kommt ins Git. Neue Texte bleiben ungesprochen, solange ihr Raum `fertig:false` hat (`AGENTS.md`, Regel 8); `liste` und `auftrag` zeigen ohne `--auch-unfertige` deshalb nur Räume mit `fertig:true`. Das Werkzeug setzt `fertig` nie.
+`vertonung-arbeit/` steht in `.gitignore`. Neue Texte bleiben ohne endgültige Aufnahme, solange ihr Raum `fertig:false` hat (`AGENTS.md`, Regel 8; seit dem 21.12.2026 dürfen dort vorläufige Platzhalter liegen); `liste` und `auftrag` zeigen ohne `--auch-unfertige` deshalb nur Räume mit `fertig:true`. Das Werkzeug setzt `fertig` nie.
 
 ## Schlüssel einer Aufnahme
 Der Dateiname einer Aufnahme (`audio/vo/<Schlüssel>.mp3`, in diesem Dokument und im Werkzeug „Hash“ oder „Schlüssel“) ist die Prüfzahl der Zeile „Sprecher|Text“ (`aufnahmeSchluessel` in `aufnahme.js`; Zeilen ohne Kürzel spricht die Erzählerin `E`). Das Spiel, die Tests und das Werkzeug rechnen mit genau dieser Funktion. Sagen zwei Figuren denselben Satz, hat jede ihren Schlüssel und ihre Datei (der Stand „gleicher Text bei anderem Sprecher“ in `liste` ist nur eine Auskunft). Ändert sich ein Text oder der Sprecher einer Zeile, passt keine alte Aufnahme mehr: Die Zeile ist ohne Aufnahme (Schutz „Geschriebenes = Gehörtes“), die alte Datei steht dann unter „verwaist“ in `liste`. Bis zum 21.12.2026 hieß die Datei nach der Prüfzahl nur des Textes; die einmalige Umstellung (`tools/aufnahmen-umstellen.js`, Zuordnung in `docs/vertonung/umstellung-2026-12-21.json`) hat alle Dateien und Schlüssel umgeschrieben, die Abnahmeseite schreibt gespeicherte Urteile mit alten Schlüsseln beim Laden einmal um.
@@ -22,6 +23,7 @@ Der Dateiname einer Aufnahme (`audio/vo/<Schlüssel>.mp3`, in diesem Dokument un
 | Stand | Bedeutung |
 |---|---|
 | keine | keine Aufnahme, kein Kandidat |
+| vorläufig | Platzhalter aus einer lokalen Erzeugung (Qwen3-TTS, eigene Platzhalterstimme je Figur, ohne Regie), liegt in `audio/vo` und läuft im Spiel, damit man alles hören kann (Entscheidung vom 21.12.2026); zählt als offen: `auftrag` bestellt die Zeile weiter, `uebernehmen` ersetzt den Platzhalter |
 | Kandidat | erzeugt und einsortiert, noch nicht im Spiel |
 | eingebaut | liegt in `audio/vo` und läuft im Spiel, der Auftraggeber hat sie noch nicht abgenommen (Entscheidung vom 20.12.2026: Einbau vor der Abnahme ist erlaubt) |
 | abgenommen | der Auftraggeber hat sie auf der Abnahmeseite gehört und genommen; im Nachweis steht `abgenommen` mit Datum |

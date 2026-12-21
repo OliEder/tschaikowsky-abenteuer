@@ -1205,5 +1205,7 @@ Nennung in `CREDITS` (`data.js`): „Geräusche (Wind, Gemurmel, Glocke, Schlitt
 
 ## Stimmen (`audio/vo/`)
 
+**Vorläufige Aufnahmen für Akt 3 und 4 vom 21.12.2026 (370 Dateien):** Platzhalter, auf dem Rechner des Auftraggebers erzeugt mit Qwen3-TTS (Alibaba, Modelle `Qwen3-TTS-12Hz-1.7B-VoiceDesign` für je eine Platzhalterstimme je Figur und `Qwen3-TTS-12Hz-1.7B-Base` für die Sätze, 8-Bit-Fassungen von mlx-community, mlx-audio 0.6.12; Lizenz Apache-2.0 laut Modellkarte). Eingabe ist der Text der Zeile ohne Regie. Keine Stimme eines Menschen oder eines anderen Dienstes wurde nachgeahmt. Je Datei steht in `docs/vertonung/aufnahmen.json` das Feld `vorlaeufig`; die Aufnahmen werden durch die gewählten Stimmen ersetzt (Entscheidung vom 21.12.2026). Nennung in `CREDITS`: „Vorläufige Stimmen im dritten und vierten Teil“.
+
 **Aufnahmen für Akt 1 vom 20.12.2026 (413 Dateien):** erzeugt im Konto des Auftraggebers, Tschaikowski und der kleine Nussknacker mit ElevenLabs (`eleven_v4`, entworfene Stimmen, Tarif „Starter“), Pip, Grischa, Buchhändler und Erzählerin mit Artlist (Eleven v3). Stimme, Modell, Datum, Sprechfassung (die Eingabe) und Kennung der Erzeugung stehen je Datei in `docs/vertonung/aufnahmen.json`, die Besetzung in `docs/vertonung/besetzung.json`. Auf Anweisung des Auftraggebers vom 20.12.2026 vor der Einzelabnahme eingebaut; er hört nach und lässt tauschen.
 Siehe `STATUS.md`, Abschnitt „Text ändern“.

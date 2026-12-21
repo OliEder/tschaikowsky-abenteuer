@@ -2,7 +2,7 @@
 "use strict";
 /* Vertonungswerkzeug: bereitet die Aufnahmen aller gesprochenen Texte vor, sortiert sie ein, prüft sie und zeigt sie zur Abnahme.
    Aufruf: npm run vertonung -- <befehl> [--akt 1] [--raum markt] [--sprecher T] [--auch-unfertige] [--json]
-   Befehle: liste, auftrag, einsortieren, pruefen, abnahme, uebernehmen (siehe docs/vertonung/README.md).
+   Befehle: liste, auftrag, einsortieren, pruefen, abnahme, uebernehmen, vorlaeufig (siehe docs/vertonung/README.md).
    Das Werkzeug erzeugt nichts selbst und fragt kein Netz an: Erzeugt wird in einer Agentensitzung mit Artlist und ElevenLabs. */
 const G=require('./gemeinsam.js');
 
@@ -26,7 +26,8 @@ const BEFEHLE={
   einsortieren:(p,a)=>require('./einsortieren.js').lauf(p,a),
   pruefen:(p,a)=>require('./pruefen.js').lauf(p,a),
   abnahme:(p,a)=>require('./abnahme.js').schreibe(p,waehlOpt(a),a),
-  uebernehmen:(p,a)=>require('./uebernehmen.js').lauf(p,a)};
+  uebernehmen:(p,a)=>require('./uebernehmen.js').lauf(p,a),
+  vorlaeufig:(p,a)=>require('./vorlaeufig.js').lauf(p,a)};
 
 function haupt(argv){
   const a=lies(argv),befehl=a._[0];

@@ -15,7 +15,7 @@ function aufbauen(p,opt={}){
       credits:Math.round(zeichen*aufn*rate*10)/10,grundregel:gr})});
   return{q,b,ctx,inv,zeilen,alle,verwaist:St.verwaist(alle,inv)}}
 
-const offen=z=>z.stand==='keine'||z.stand==='veraltet';
+const offen=z=>z.stand==='keine'||z.stand==='veraltet'||z.stand==='vorläufig';
 function summen(zeilen,b){
   const je={};
   for(const z of zeilen){
@@ -36,7 +36,7 @@ function ausgeben(p,opt,args){
   else{
     console.log(['Kennung','Raum','Akt','Sp','Hash','Zeichen','Stand','Text'].join('\t'));
     for(const z of nur)console.log([z.kennung+(z.kennungen.length>1?' (+'+(z.kennungen.length-1)+')':''),z.raum,z.akt,z.sprecher,z.hash,z.zeichen,z.stand+(z.standGruende.length&&z.stand!=='kein Sprechtext'?' ('+z.standGruende.join('; ')+')':''),kurz(z.text,70)].join('\t'))}
-  console.log('\nSummen je Sprecher und Dienst (verschiedene Sätze, Zeichen der Sprechfassung, Aufnahmen, geschätzte Credits; „offen“ = keine Aufnahme oder veraltet):');
+  console.log('\nSummen je Sprecher und Dienst (verschiedene Sätze, Zeichen der Sprechfassung, Aufnahmen, geschätzte Credits; „offen“ = keine Aufnahme, veraltet oder vorläufig):');
   console.log(['Sp','Rolle','Dienst','Sätze','Zeichen','Aufnahmen','Credits','offen: Sätze','offen: Credits'].join('\t'));
   const jeDienst={};
   for(const s of sum){

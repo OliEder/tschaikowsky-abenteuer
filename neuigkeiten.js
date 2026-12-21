@@ -2,6 +2,19 @@
    Die Integrationssitzung ergänzt den Eintrag bei jeder Veröffentlichung; tests/check.js verlangt, dass der oberste Eintrag zur Version (?v=) und zum Stand (Datum) in index.html passt.
    neu: was es neu zu spielen oder zu bedienen gibt. besser: was berichtigt oder verbessert ist. bekannt: was noch fehlt oder noch nicht stimmt. */
 const NEUIGKEITEN=[
+ {version:'0.37.0',datum:'21.12.2026',
+  neu:['Im dritten und vierten Teil hörst du jetzt alle Sätze. Die Stimmen dort sind vorläufig: Sie kommen von einem Programm auf unserem Rechner und werden später durch die richtigen Stimmen ersetzt.',
+   'Auf dem Christbaummarkt kannst du Grischa gleich nach dem Papier fragen.'],
+  besser:['Lew Iwanow, der Dirigent und die Händlerin sagen einige Sätze klarer als bisher.'],
+  bekannt:['Die vorläufigen Stimmen im dritten und vierten Teil betonen manches falsch und klingen nicht immer gleich.',
+   'Im zweiten Teil bleiben rund zehn Sätze stumm, weil wir sie gerade neu aufnehmen.',
+   'Die neuen Stimmen hören wir gerade noch einzeln durch. Klingt ein Satz falsch oder seltsam, tauschen wir ihn aus.',
+   'Dein Gerät lädt dieses Mal alle Sätze noch einmal, weil die Dateien neue Namen haben.',
+   'Auf dem Christbaummarkt im Spiel gibt es Stände und eine Drehorgel. Die haben wir dazuerfunden. Später passen wir das Bild an.',
+   'Das Rätsel mit den Kulissen beim Bühnenbauer wird noch umgebaut.',
+   'Ob die Geräusche der Stadt auf deinem Gerät angenehm leise sind, hat noch niemand außer uns ausprobiert.',
+   'An Triangel, Tamburin, Trommel und Becken spielst du den Marsch noch in Zweierschlägen (eins, zwei, eins, zwei).',
+   'Beim Zusammensetzen der Notenblätter sind manche Streifen sehr lang. Ein neues Puzzle ersetzt sie bald.']},
  {version:'0.36.0',datum:'21.12.2026',
   neu:['Im zweiten Teil sprechen jetzt fast alle Figuren mit ihren neuen Stimmen: der Dirigent, der Bühnenbauer, die Händlerin, Iwanow, Pip, die Erzählerin und die Kinder aus dem Ballettsaal.'],
   besser:['Tschaikowski und Pip sprechen im Foyer drei Sätze neu. Der Dirigent erklärt das Stimmen des Orchesters verständlicher.'],

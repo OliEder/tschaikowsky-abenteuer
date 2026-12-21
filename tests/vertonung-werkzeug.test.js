@@ -161,6 +161,11 @@ test('Stand: keine Aufnahme, Kandidat, abgenommen, veraltet (Sprecher, Stimme, S
   assert.equal(St.standVon({hash:'aaaaaaaa',sprecher:'E',text:'x'},fassung,b,inv({vo:new Set(['aaaaaaaa'])})).art,'veraltet','alte Aufnahme der Erzählerin: Susi → Violetta');
   assert.equal(St.standVon({hash:'aaaaaaaa',sprecher:'B',text:'x'},fassung,b,inv({vo:new Set(['aaaaaaaa'])})).art,'alt');
   assert.equal(St.standVon(zeile,{text:'',nurGeraeusch:true},b,inv()).art,'kein Sprechtext');
+  const platz={hash:'aaaaaaaa',sprecher:'T',vorlaeufig:true,dienst:'lokal',modell:'Qwen3-TTS',einstellung:{dienst:'lokal'},sprechfassung:'anders'};
+  assert.equal(St.standVon(zeile,fassung,b,mit(platz)).art,'vorläufig','Platzhalter aus lokaler Erzeugung: weder eingebaut noch veraltet');
+  assert.equal(require('../tools/vertonung/liste.js').offen({stand:'vorläufig'}),true,'ein Platzhalter bleibt offen: der Auftrag bestellt die Zeile weiter');
+  assert.equal(St.standVon(zeile,fassung,b,Object.assign(mit(platz),{kandidaten:new Map([['aaaaaaaa',k]])})).art,'Kandidat','ein Kandidat der gewählten Stimme geht vor');
+  assert.equal(St.standVon(zeile,fassung,b,inv({jeHash:new Map([['aaaaaaaa',platz]])})).art,'veraltet','Platzhalter ohne Datei');
 });
 
 test('Prüfung: Abgleich der Mitschrift mit dem Text findet Wortfehler, fehlende, zusätzliche und mitgesprochene Wörter; Zählen wird gemessen',()=>{

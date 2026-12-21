@@ -278,3 +278,11 @@ Bisher heißt eine Aufnahme nach der Prüfzahl ihres Textes; sagen zwei Figuren 
 **Umgesetzt am 21.12.2026:** Der Schlüssel ist die Prüfzahl der Zeile „Sprecher|Text“ (`aufnahmeSchluessel` in `aufnahme.js`); alle Dateien unter `audio/vo` sind umbenannt (`tools/aufnahmen-umstellen.js`, Zuordnung alt → neu in `docs/vertonung/umstellung-2026-12-21.json`). Bei den fünf bisher geteilten Sätzen bekam die Datei der Sprecher, für den sie erzeugt wurde (Stimme der Erzeugung); `2a387141` („Der Kaffee kam aus Arabien …“) gehört deshalb Iwanow, nicht dem Mäusekönig, wie der Nachweis bis dahin sagte.
 
 Am selben Tag aus der Abnahme von Akt 2: „Lew Iwanow“ wird russisch betont (Iwa-NOW); Lautschrift in `docs/vertonung/aussprache.json`.
+
+## 21.12.2026: Alles Gebaute kommt ins Spiel, auch ohne Abnahme; Akt 3 und 4 mit vorläufigen Stimmen
+
+Der Auftraggeber: „Baue mal alle generierten Texte und Spiele in die nächste Version ein, auch wenn sie noch nicht final abgestimmt und abgenommen sind. Ich möchte gerne einmal alles sehen und im Spiel spielen können. Du kannst auch für Akt 3 und 4 unsere Qwen-Stimmen erstmal einbauen.“
+
+- Akt 3 und 4 sprechen mit Platzhaltern: 370 Aufnahmen, lokal erzeugt mit Qwen3-TTS (1.7B, Lizenz Apache-2.0), je Figur eine eigene Platzhalterstimme (mit dem Modell entworfen, keine Nachahmung einer anderen Stimme), ohne Regie. Im Nachweis `docs/vertonung/aufnahmen.json` steht `vorlaeufig`, der Stand heißt „vorläufig“. Sie werden ersetzt, sobald die Stimmen gewählt sind (offen: Instrumentenbauer, Hafenarbeiter) und die Aufnahmen bei Artlist und ElevenLabs erzeugt sind.
+- Die Mechaniken aus der Werkstatt kommen ins Spiel, auch ohne Freigabe nach Regel 14 (eine Ausnahme für diesen Durchgang, damit der Auftraggeber alles im Zusammenhang spielen kann). Was er danach ablehnt, geht zurück in die Werkstatt.
+- Unverändert: `fertig:true` setzt nur der Auftraggeber; ungeprüftes steht in den Neuigkeiten unter „bekannt“.
