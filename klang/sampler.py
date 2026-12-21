@@ -2,38 +2,42 @@
 die Rechenschritte sind unverändert, damit das Profil „orchester“ den Arabischen Tanz wie vorher erzeugt.
 
 Liest nur Audiodateien und Decent-Sampler-XML (.dspreset); ändert nichts in den Sample-Ordnern.
-Pfade der Sample-Ordner: klang/config.json (bibliothek = DS Orchestra Complete, vsco = VSCO 2 CE).
-Gemessene Tonhöhen jeder Sample-Datei: klang/tonhoehen.json (Schlüssel „ds:<relativer Pfad>“ bzw. „vsco:<relativer Pfad>“).
+Pfade der Sample-Ordner: klang/config.json über pfade.py (bibliothek = DS Orchestra Complete, vsco = VSCO 2 CE, dl = weitere Quellen).
+Gemessene Tonhöhen jeder Sample-Datei: klang/tonhoehen.json (Schlüssel „ds:“, „vsco:“, „stimme:“ bzw. „dl:“ + relativer Pfad).
 """
-import os, json, math, re, subprocess
+import os, sys, json, math, re, subprocess
 import xml.etree.ElementTree as ET
 import numpy as np
 
 HIER = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HIER)
+import pfade as PF
 SR = 44100
-_CFG = json.load(open(os.path.join(HIER, 'config.json'), encoding='utf-8'))
-BIB = _CFG['bibliothek']
-VSCO = _CFG['vsco']
-STIMME = _CFG.get('stimme', '')
+BIB = PF.BIB
+VSCO = PF.VSCO
+STIMME = PF.STIMME
+DL = PF.DL
 CACHE = os.path.join(HIER, 'tonhoehen.json')
 
 
 # ---------------------------------------------------------------- Pfade
 def schluessel(pfad):
     """Absoluter Pfad -> Schlüssel für den Tonhöhen-Cache (unabhängig vom Ort der Bibliotheken)."""
-    if pfad.startswith(BIB + os.sep):
+    if BIB and pfad.startswith(BIB + os.sep):
         return 'ds:' + os.path.relpath(pfad, BIB)
-    if pfad.startswith(VSCO + os.sep):
+    if VSCO and pfad.startswith(VSCO + os.sep):
         return 'vsco:' + os.path.relpath(pfad, VSCO)
     if STIMME and pfad.startswith(STIMME + os.sep):
         return 'stimme:' + os.path.relpath(pfad, STIMME)
+    if DL and pfad.startswith(DL + os.sep):
+        return 'dl:' + os.path.relpath(pfad, DL)
     return 'abs:' + pfad
 
 
 def herkunft(pfad):
-    if pfad.startswith(BIB + os.sep):
+    if BIB and pfad.startswith(BIB + os.sep):
         return 'DS Orchestra Complete: ' + os.path.relpath(pfad, BIB)
-    if pfad.startswith(VSCO + os.sep):
+    if VSCO and pfad.startswith(VSCO + os.sep):
         return 'VSCO 2 CE: ' + os.path.relpath(pfad, VSCO)
     if STIMME and pfad.startswith(STIMME + os.sep):
         return 'VocalSet (female5, „u“): ' + os.path.relpath(pfad, STIMME)

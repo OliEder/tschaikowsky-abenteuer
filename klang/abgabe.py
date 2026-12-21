@@ -20,9 +20,10 @@ import notentext as NT
 import ereignisse as E
 import lagen as L
 
-WURZEL = os.path.dirname(HIER)
+import pfade as PF
+WURZEL = PF.ARBEIT
 ZIEL = os.path.join(WURZEL, 'abgabe-akt3')
-PROJEKT = '/Users/oliver-marcuseder/01-vibe-coding/tschaikowsky-abenteuer/.worktrees/medien'
+PROJEKT = PF.PROJEKT                                  # das Projekt (audio/stuecke, audio/spiel liegen dort)
 STUECKE = ('chinesisch', 'trepak', 'arabisch', 'spanisch')
 FASSUNGEN = {'arabisch': ('klavier', 'orchester', 'summen', 'klarinette'), 'chinesisch': ('floete', 'klavier', 'orchester', 'summen')}   # nur diese Ausschnitte (ohne celesta, spieluhr, summen-chor, ganzes Stück)
 INSTRUMENTE = ('harfe', 'celesta')

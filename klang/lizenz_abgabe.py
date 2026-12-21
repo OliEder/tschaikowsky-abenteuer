@@ -16,9 +16,10 @@ os.environ.setdefault('KLANG_LEISE', '1')
 import pruefe as P
 import zeiten as Z
 
-WURZEL = os.path.dirname(HIER)
+import pfade as PF
+WURZEL = PF.ARBEIT
 ZIEL = os.path.join(WURZEL, 'abgabe-lizenz')
-PROJEKT = '/Users/oliver-marcuseder/01-vibe-coding/tschaikowsky-abenteuer/.worktrees/medien/audio'
+PROJEKT = os.path.join(PF.PROJEKT, 'audio')
 NEU = [('rohrfloeten', 'orchester', 1, 18), ('rohrfloeten', 'floeten', 3, 18), ('zuckerfee', 'orchester', 1, 16),
        ('ouverture', 'orchester', 1, 32), ('ouverture', 'streicher', 1, 32), ('trepak', 'orchester', 1, 48)]
 SPIEL_QUELLE = {'floete': 'VSCO 2 CE: Woodwinds/Flute/susNV (direkt aus dem Klon)', 'glockenspiel': 'VSCO 2 CE: Percussion/Glock (direkt)',

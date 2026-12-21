@@ -12,6 +12,7 @@ sys.path.insert(0, HIER)
 os.environ.setdefault('KLANG_LEISE', '1')
 import notentext as NT
 import zeiten as Z
+import pfade as PF
 import ereignisse as E
 
 MELODIEN = ('marsch', 'walzer', 'zuckerfee', 'ouverture', 'rohrfloeten', 'chinesisch', 'arabisch', 'trepak', 'schneeflocken', 'spanisch')
@@ -45,7 +46,7 @@ def kataloge():
 
 
 def umfaenge():
-    idx = json.load(open(os.path.join(os.path.dirname(HIER), 'audio', 'spiel', 'index.json'), encoding='utf-8'))
+    idx = json.load(open(os.path.join(PF.ARBEIT, 'audio', 'spiel', 'index.json'), encoding='utf-8'))
     return {k: sorted(t['midi'] for t in idx['instrumente'][k]['toene'].values()) for k in INSTRUMENTE if k in idx['instrumente']}
 
 

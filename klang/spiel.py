@@ -14,7 +14,8 @@ os.environ.setdefault('KLANG_LEISE', '1')
 import sampler as S
 import instrumente as I
 
-WURZEL = os.path.dirname(HIER)
+import pfade as PF
+WURZEL = PF.ARBEIT
 ZIEL = os.path.join(WURZEL, 'audio', 'spiel')
 VSCO = S.VSCO
 NAMEN = 'c c# d d# e f f# g g# a a# b'.split()

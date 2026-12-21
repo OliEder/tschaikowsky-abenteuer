@@ -13,10 +13,11 @@ sys.path.insert(0, HIER)
 os.environ.setdefault('KLANG_LEISE', '1')
 import notentext as NT
 import fassungen as F
+import pfade as PF
 
 STUECKE = sorted(f[:-5] for f in os.listdir(os.path.join(HIER, 'stuecke')) if f.endswith('.json'))
 ARABISCH_SHA = '41d596ee981dbf5faad41168d737e57711a6d270a1a7ccba40c124675bd2ad05'   # Fassung B ohne Korrekturen
-ARABISCH_ALT = '/Users/oliver-marcuseder/craft-out/arabischer-tanz/noten.json'
+ARABISCH_ALT = os.path.join(HIER, 'quellen', 'arabischer-tanz-noten.json')   # frühere Notenliste (eigene Arbeit, Fassung B)
 ARABISCH_GEAENDERT = None          # wird unten aus der Korrekturliste geprüft (Anzahl im Bericht)
 
 
@@ -33,20 +34,13 @@ def arabisch_unkorrigiert():
 
 
 def samples_da():
-    cfg = json.load(open(os.path.join(HIER, 'config.json'), encoding='utf-8'))
-    return os.path.isdir(cfg['bibliothek']) and os.path.isdir(cfg['vsco'])
+    return bool(PF.BIB and PF.VSCO) and os.path.isdir(PF.BIB) and os.path.isdir(PF.VSCO)
 
 
 def raeume_katalog():
-    """KATALOG.melodien aus raeume.js lesen (Repository-Wurzel oder KLANG_RAEUME)."""
-    for p in (os.environ.get('KLANG_RAEUME'), os.path.join(os.path.dirname(HIER), 'raeume.js')):
-        if p and os.path.exists(p):
-            t = open(p, encoding='utf-8').read()
-            out = {}
-            for mm in re.finditer(r"(\w+):(?:\w+\()?\{name:'[^']*',(?:(?!\w+:(?:\w+\()?\{name:).)*?noten:(\[\[.*?\]\])", t):
-                out[mm.group(1)] = json.loads(mm.group(2).replace("'", '"'))
-            return out
-    return None
+    """KATALOG.melodien im alten Format aus KLANG_RAEUME; None, wenn nicht gesetzt (siehe zeiten.raeume_katalog)."""
+    import zeiten as Z
+    return Z.raeume_katalog() or None
 
 
 class Notentexte(unittest.TestCase):
@@ -274,7 +268,7 @@ class Katalog(unittest.TestCase):
     def test_kopie_gleich_raeume_js(self):
         k = raeume_katalog()
         if k is None:
-            self.skipTest('raeume.js nicht gefunden (KLANG_RAEUME setzen)')
+            self.skipTest('Katalog im alten Format nicht gesetzt (KLANG_RAEUME); das Spiel nutzt seit 19.12.2026 NOTEN_KATALOG aus den MusicXML-Dateien')
         for s in STUECKE:
             st = NT.lade(s)
             if st.get('katalog'):
@@ -306,7 +300,7 @@ class Rendern(unittest.TestCase):
         self.assertAlmostEqual(m, 74 + info['melodie_verschiebung'], delta=0.5)   # erster Ton d″
 
     def test_mp3_format(self):
-        p = os.path.join(os.path.dirname(HIER), 'audio', 'stuecke', 'index.json')
+        p = os.path.join(PF.ARBEIT, 'audio', 'stuecke', 'index.json')
         if not os.path.exists(p):
             self.skipTest('noch nichts gerendert')
         idx = json.load(open(p, encoding='utf-8'))
@@ -329,12 +323,14 @@ class Rendern(unittest.TestCase):
 
 class Zeiten(unittest.TestCase):
     """audio/stuecke/zeiten.json: Zeiten der Katalogmelodie je Datei (für die mitlaufende Marke im Notenbild)."""
-    AUDIO = os.path.join(os.path.dirname(HIER), 'audio', 'stuecke')
+    AUDIO = os.path.join(PF.ARBEIT, 'audio', 'stuecke')
 
     def setUp(self):
         p = os.path.join(self.AUDIO, 'zeiten.json')
         if not os.path.exists(p):
             self.skipTest('zeiten.json fehlt (python3 -I klang/zeiten.py)')
+        if not os.path.exists(os.path.join(self.AUDIO, 'index.json')):
+            self.skipTest('index.json der Rohdateien fehlt (python3 -I klang/render.py; Ordner „arbeit“ in klang/config.json)')
         self.z = json.load(open(p, encoding='utf-8'))
         self.idx = json.load(open(os.path.join(self.AUDIO, 'index.json'), encoding='utf-8'))
         self.b = json.load(open(os.path.join(HIER, 'berichte', 'zeiten.json'), encoding='utf-8'))
@@ -384,7 +380,7 @@ class Zeiten(unittest.TestCase):
 
 class SpielToene(unittest.TestCase):
     """audio/spiel: Einzeltöne und Schläge zum Selberspielen."""
-    ZIEL = os.path.join(os.path.dirname(HIER), 'audio', 'spiel')
+    ZIEL = os.path.join(PF.ARBEIT, 'audio', 'spiel')
 
     def setUp(self):
         p = os.path.join(self.ZIEL, 'index.json')
@@ -444,7 +440,7 @@ class Akt3(unittest.TestCase):
     """Akt 3 (16.12.2026): Noten mit Pausen, Bearbeitungen nach dem Klavierauszug, Harfe, Klangfarben-Detektiv."""
     STUECKE3 = ('chinesisch', 'arabisch', 'trepak', 'spanisch', 'schneeflocken')
     NEU = (('schneeflocken', 'stimmung', 1, 48), ('spanisch', 'hafen', 1, 28), ('spanisch', 'klavier', 1, 28))
-    WURZEL = os.path.dirname(HIER)
+    WURZEL = PF.ARBEIT                       # Rohdateien der Klangwerkstatt (config.json „arbeit“)
 
     def _ausschnitt(self, st):
         a = st['ausschnitte'][0]
@@ -644,7 +640,7 @@ class Akt3(unittest.TestCase):
     def test_abgabe(self):
         """Abgabe-Ordner: Einträge des Projekts unverändert, jede genannte Datei vorhanden, keine Pfade mit „spaeter/“."""
         ab = os.path.join(self.WURZEL, 'abgabe-akt3')
-        proj = '/Users/oliver-marcuseder/01-vibe-coding/tschaikowsky-abenteuer/.worktrees/medien/audio'
+        proj = os.path.join(PF.PROJEKT, 'audio')
         if not os.path.isdir(ab) or not os.path.isdir(proj) or not os.path.exists(os.path.join(ab, 'audio', 'stuecke', 'zeiten.json')):
             self.skipTest('Abgabe-Ordner oder Projekt fehlt (python3 -I klang/abgabe.py)')
         z = json.load(open(os.path.join(ab, 'audio', 'stuecke', 'zeiten.json'), encoding='utf-8'))
@@ -681,9 +677,9 @@ class Akt3(unittest.TestCase):
 class Lizenz(unittest.TestCase):
     """Lizenzprüfung am Inhalt (16.12.2026): Instrumente, deren DS-Dateien mit der Quelle nicht deckungsgleich sind, nehmen
     die Originaldateien; die neu gerenderten Fassungen nutzen keine unbelegte Datei, ihre Zeiten gelten weiter."""
-    WURZEL = os.path.dirname(HIER)
+    WURZEL = PF.ARBEIT                       # Rohdateien der Klangwerkstatt (config.json „arbeit“)
 
-    @unittest.skipUnless(samples_da() and os.path.isdir(os.path.join(os.path.dirname(HIER), 'dl', 'vsco')), 'Samples oder dl/vsco fehlen')
+    @unittest.skipUnless(samples_da() and os.path.isdir(os.path.join(PF.DL or os.sep + 'nirgends', 'vsco')), 'Samples oder dl/vsco fehlen')
     def test_originaldateien(self):
         import instrumente as I
         for n in ('Flöte 1', 'Flöte 2', 'Flöte 3', 'Bratschen', 'Bratschen (Sektion)', 'Bassklarinette'):
@@ -699,6 +695,8 @@ class Lizenz(unittest.TestCase):
         p = os.path.join(HIER, 'berichte', 'lizenz-abgabe.json')
         if not os.path.exists(p):
             self.skipTest('lizenz-abgabe.json fehlt (python3 -I klang/lizenz_abgabe.py)')
+        if not os.path.isdir(os.path.join(self.WURZEL, 'abgabe-lizenz')):
+            self.skipTest('abgabe-lizenz/ im Ordner „arbeit“ fehlt (python3 -I klang/lizenz_abgabe.py)')
         erg = json.load(open(p, encoding='utf-8'))
         for datei, e in erg['neu'].items():
             with self.subTest(datei=datei):

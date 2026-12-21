@@ -1,0 +1,6 @@
+# lokal: Pfade der Sample-Ordner und Partituren, Rohdateien, Zwischenstände
+config.json
+arbeit/
+__pycache__/
+*.wav
+*.pyc

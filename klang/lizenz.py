@@ -18,19 +18,23 @@ umgerechnet (VPO hat manche Dateien nachgestimmt) und der beste Wert genommen. U
 import os, sys, json, re, subprocess, urllib.parse, urllib.request
 import numpy as np
 HIER = os.path.dirname(os.path.abspath(__file__))
-WURZEL = os.path.dirname(HIER)
-DS = json.load(open(os.path.join(HIER, 'config.json'), encoding='utf-8'))['bibliothek']
-VSCO_KLON = json.load(open(os.path.join(HIER, 'config.json'), encoding='utf-8'))['vsco']
+sys.path.insert(0, HIER)
+import pfade as PF
+WURZEL = PF.ARBEIT
+DS = PF.BIB                                  # leer, wenn nicht gesetzt: die Funktionen unten melden es
+VSCO_KLON = PF.VSCO
 VSCO_COMMIT = '440300901dfe9275fd84e0b7763af1f8443ae62e'
 SSO_COMMIT = '825e240ee518103e11903c49f42983914ed713cc'
-DL_VSCO = os.path.join(WURZEL, 'dl', 'vsco')
-DL_SSO = os.path.join(WURZEL, 'dl', 'sso', 'vergleich')
+DL_VSCO = os.path.join(PF.DL, 'vsco')
+DL_SSO = os.path.join(PF.DL, 'sso', 'vergleich')
 SR = 22050
 _baum = {}
 
 
 def vsco_baum():
-    if 'vsco' not in _baum:                        # nur die Namensliste aus dem lokalen Klon (keine Dateien werden geholt)
+    if 'vsco' not in _baum:
+        PF.verlangt('vsco', 'Namensliste des VSCO-Quellbaums')
+        # nur die Namensliste aus dem lokalen Klon (keine Dateien werden geholt)
         t = subprocess.run(['git', '-C', VSCO_KLON, 'ls-tree', '-r', '--name-only', VSCO_COMMIT], capture_output=True, text=True).stdout
         _baum['vsco'] = [z for z in t.split('\n') if z.endswith('.wav')]
     return _baum['vsco']
@@ -38,7 +42,7 @@ def vsco_baum():
 
 def sso_baum():
     if 'sso' not in _baum:
-        p = os.path.join(WURZEL, 'dl', 'sso', 'baum.json')
+        p = os.path.join(PF.DL, 'sso', 'baum.json')
         if not os.path.exists(p):
             d = json.load(urllib.request.urlopen(f'https://api.github.com/repos/peastman/sso/git/trees/{SSO_COMMIT}?recursive=1'))
             json.dump([e['path'] for e in d['tree'] if e['path'].endswith('.wav')], open(p, 'w', encoding='utf-8'))
@@ -133,7 +137,7 @@ def vergleiche(ds_pfad, quell_pfad):
 def ds_dateien():
     """DS-Dateien der im Projekt liegenden Fassungen (aus den Dateiwahl-Berichten) und der Klavier-Einzeltöne."""
     out = {}
-    projekt = '/Users/oliver-marcuseder/01-vibe-coding/tschaikowsky-abenteuer/.worktrees/medien/audio/stuecke'
+    projekt = os.path.join(PF.PROJEKT, 'audio', 'stuecke')
     extra = [a for a in sys.argv[1:] if not a.startswith('--')]
     namen = [f[:-4] for d, _, ff in os.walk(projekt) for f in ff if f.endswith('.mp3')] + extra
     for name in sorted(namen):
