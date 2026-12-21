@@ -987,6 +987,7 @@
 .nsbahn{position:absolute;inset:0}
 .ov2.notenspiel .ns-wurzel{grid-template-rows:auto minmax(0,1fr) clamp(60px,20vh,120px)}
 .ov2.notenspiel .ns-knopf{min-height:56px}
+.ov2.notenspiel .ns-kurbel.mitbild{background:#8a5a2b url(img/szenen/drehorgel-nah.jpg) center/cover no-repeat;border-radius:12px;box-shadow:inset 0 0 0 2px #5a3a12}   /* Kurbeln im Takt: die Orgelwand hinter den vier Knöpfen */
 .ov2.notenspiel .ns-stopp{background:#f0e2b8}
 .nsblatt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94%);max-height:96%;overflow:auto;z-index:4;background:#fffaf0;color:#2b2118;border:3px solid #8a5a2b;border-radius:12px;box-shadow:0 8px 24px #0009;padding:12px 14px;text-align:center}
 .nsblatt[hidden]{display:none}

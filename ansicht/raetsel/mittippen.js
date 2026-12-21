@@ -170,7 +170,7 @@ ${Takt.hatTonhoehen(ins)?`<div class="nszeile"><span>Stufe</span><div role="grou
   const kurbelDaten=()=>{
     const tempo=kurbelTempo(),stufe=kern.stufeFuer('drehorgel');einst.tempo=tempo;einst.schwer=stufe;
     return Object.assign({},einst,{instrument:'drehorgel',tempo,schwer:stufe,stufe:'selbst',stueck:{id:o.mel,datei:einst.stueck.datei,katalog:m,kreuze:nsKreuze(o.mel,m)},o:{takte:4},
-      kurbel:{art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',stufe,leiern:.5,toleranz:.25,trepak:'halb'}})};
+      kurbel:{art:'folgt',richtung:'gegen',anordnung:'ecken',hilfe:'punkt',stufe,leiern:.5,toleranz:.25,trepak:'halb',bild:true}})};
   const kurbelLos=probe=>{kern.kontext();zeigeBlatt(null);kern.starten(kurbelDaten(),!!probe)};
   const kurbelStart=()=>{
     ansicht='start';blatt.classList.remove('nseinst');

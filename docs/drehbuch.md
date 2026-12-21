@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 055e63a vom 2026-12-21
+Stand der Daten: Commit 5f19b1d vom 2026-12-21
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6625,12 +6625,12 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - Numpad _(ansicht/notenspiel/kern.js, Zeile 720)_
 - Schon eingespielt _(ansicht/notenspiel/kern.js, Zeile 740)_
 - Schon eingestimmt _(ansicht/notenspiel/kern.js, Zeile 740)_
-- Kennenlernen _(ansicht/notenspiel/kern.js, Zeile 771, 1020)_
-- Gleich spielen _(ansicht/notenspiel/kern.js, Zeile 771, 1020)_
-- Erst üben _(ansicht/notenspiel/kern.js, Zeile 784, 1025)_
-- Noch üben _(ansicht/notenspiel/kern.js, Zeile 810, 1060, 1067)_
+- Kennenlernen _(ansicht/notenspiel/kern.js, Zeile 771, 1021)_
+- Gleich spielen _(ansicht/notenspiel/kern.js, Zeile 771, 1021)_
+- Erst üben _(ansicht/notenspiel/kern.js, Zeile 784, 1026)_
+- Noch üben _(ansicht/notenspiel/kern.js, Zeile 810, 1061, 1068)_
 - Kurbel der Drehorgel: vier Knöpfe _(ansicht/notenspiel/kern.js, Zeile 979)_
-- Schon eingekurbelt _(ansicht/notenspiel/kern.js, Zeile 1085, 1117)_
+- Schon eingekurbelt _(ansicht/notenspiel/kern.js, Zeile 1086, 1118)_
 - Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hältst du gedrückt. _(ansicht/raetsel/mittippen.js, Zeile 58)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, dreh die Kurbel: Drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 59)_
 - Die Noten laufen auf den Kreis zu. Sitzt eine im Kreis, drück den Knopf. Lange Noten hältst du gedrückt, so lange wie der Balken. _(ansicht/raetsel/mittippen.js, Zeile 60)_
@@ -6954,6 +6954,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 055e63a vom 2026-12-21
+Stand der Daten: Commit 5f19b1d vom 2026-12-21
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

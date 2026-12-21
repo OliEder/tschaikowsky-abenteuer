@@ -33,11 +33,20 @@ function naechsterZug() {
   } else {
     const g0 = sp.lage[0].gruppe, drin = sp.lage.map((l) => l.gruppe === g0);
     /* zuerst das erste Teil samt Gruppe dorthin, wo das Blatt in der Mitte des Tischs läge (Lage 0, 0): so ist Platz für alle, auch für Teile links und oben davon */
-    if (Math.abs(sp.lage[0].x) > 4 || Math.abs(sp.lage[0].y) > 4) { k = 0; dx = -sp.lage[0].x; dy = -sp.lage[0].y; }
+    if (!pz.loeserStart && (Math.abs(sp.lage[0].x) > 4 || Math.abs(sp.lage[0].y) > 4)) { k = 0; dx = -sp.lage[0].x; dy = -sp.lage[0].y; }   // nur beim ersten Zug; später folgen die anderen Teile dem Ersten, wo es liegt
+    else pz.loeserStart = true;
     for (let i = 0; i < st.length && k < 0; i++) if (!drin[i] && st[i].nachbarn.some((j) => drin[j])) { k = i; dx = sp.lage[0].x - sp.lage[i].x; dy = sp.lage[0].y - sp.lage[i].y; }
   }
   if (k < 0) return { ende: true };
-  const w = griffPunkt(k); if (!w) return { warte: true };
+  let w = griffPunkt(k);
+  if (!w) {
+    /* das Teil liegt ganz unter einem anderen (zum Beispiel unter dem schon zusammengesetzten Blatt): das oberste Teil an seiner Mitte mit seiner Gruppe zur Seite schieben, wie es ein Kind täte */
+    const m = P.weltMitte(sp, k), j = P.treffer(sp, T.z, m, 0);
+    if (j < 0 || j === k) return { warte: true };
+    const v = griffPunkt(j); if (!v) return { warte: true };
+    const rechts = m[0] < sp.welt[0] / 2 ? 1 : -1;
+    return { zieh: j, dx: rechts * 90, dy: m[1] < sp.welt[1] / 2 ? 40 : -40, von: pz.tisch.klientVon(v[0], v[1]), nach: pz.tisch.klientVon(v[0] + rechts * 90, v[1] + (m[1] < sp.welt[1] / 2 ? 40 : -40)), weg: true };
+  }
   return { zieh: k, dx, dy, von: pz.tisch.klientVon(w[0], w[1]), nach: pz.tisch.klientVon(w[0] + dx, w[1] + dy) };
 }
 
@@ -57,7 +66,8 @@ async function loesePuzzle(page, { art = 'zeiger', grenze = 80 } = {}) {
     }
     if (art === 'zeiger') {
       await page.mouse.move(z.von[0], z.von[1]); await page.mouse.down();
-      for (let s = 1; s <= 6; s++) await page.mouse.move(z.von[0] + (z.nach[0] - z.von[0]) * s / 6, z.von[1] + (z.nach[1] - z.von[1]) * s / 6);
+      await page.mouse.move(z.von[0] + 14, z.von[1] + 14);   // erst über die Schwelle von 8 Pixeln, sonst gälte es als Tippen (auch bei kleinen Wegen)
+      for (let s = 1; s <= 6; s++) await page.mouse.move(z.von[0] + 14 + (z.nach[0] - z.von[0] - 14) * s / 6, z.von[1] + 14 + (z.nach[1] - z.von[1] - 14) * s / 6);
       await page.mouse.up();
     } else {
       await page.locator(`.ov2.legen .griff[data-i="${z.zieh}"]`).focus();

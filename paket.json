@@ -1,5 +1,5 @@
 {
- "version": "4100eb8875fe",
+ "version": "b012d9f9b6f5",
  "grund": [
   "index.html",
   "welt.css",
@@ -1524,12 +1524,12 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 85040374,
+  "grund": 85040871,
   "musik": 0
  },
  "summen": {
   "index.html": "a51d81cc7f",
-  "welt.css": "ca478500df",
+  "welt.css": "5659f84962",
   "manifest.webmanifest": "2ed60122ae",
   "rechtliches.html": "8dafe6bf7b",
   "data.js": "f6f945c705",
@@ -1577,9 +1577,9 @@
   "ansicht/leiste.js": "a699afa5ee",
   "ansicht/tasche.js": "cdae001936",
   "ansicht/notenspiel/rein.js": "ad834b5b0d",
-  "ansicht/notenspiel/kern.js": "24bbd3de6a",
+  "ansicht/notenspiel/kern.js": "952edaa099",
   "ansicht/raetsel/instrumente.js": "0b3b9ae1f4",
-  "ansicht/raetsel/mittippen.js": "68a38270e7",
+  "ansicht/raetsel/mittippen.js": "85a0bc2a20",
   "ansicht/harfe/rein.js": "c415e753a0",
   "ansicht/harfe/ton.js": "1c4d1ace23",
   "ansicht/harfe/seite.js": "0223d4b9e5",

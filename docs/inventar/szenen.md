@@ -4,7 +4,7 @@ Erzeugt von `tools/inventar.js` (`npm run doku`), nicht von Hand ändern. Sätze
 
 Ein Bild je Zeile, nach Namen geordnet, Varianten desselben Orts stehen beieinander (Grundbild zuerst). „Benutzt in“: Raum-id und Feld in `raeume/` (bei Varianten die Bedingung), sonst die Code-Datei; **unbenutzt**: nichts im Spiel verweist darauf. Räume und ihre Bilder: `raeume.md`.
 
-44 Bilder. **Unbenutzt (6):** `drehorgel-nah.jpg`, `harfe-nah.jpg`, `markt-ohne-orgel.jpg`, `markt-ohne-spieler.jpg`, `markt-schaut.jpg`, `markt-spielt.jpg`
+44 Bilder. **Unbenutzt (5):** `harfe-nah.jpg`, `markt-ohne-orgel.jpg`, `markt-ohne-spieler.jpg`, `markt-schaut.jpg`, `markt-spielt.jpg`
 
 | Datei | Maße | KB | Beschreibung | Benutzt in |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ Ein Bild je Zeile, nach Namen geordnet, Varianten desselben Orts stehen beieinan
 | `img/szenen/buchladen.jpg` | 1280×714 | 201 | Buchladen innen: Bücherregale und Leiter, Ladentisch in der Mitte, Fenster und Tür links, Hängelaterne, Nussknacker im Regal. | `buchladen.bild` |
 | `img/szenen/buehnenbau.jpg` | 1280×714 | 204 | Werkstatt des Bühnenbauers innen: hohe Holzhalle, halb bemalte Kulissen (Winterwald, Schloss), Werkbank mit Farben, Modelltheater links, Leiter, großes Tor rechts. | `buehnenbau.bild` |
 | `img/szenen/buero.jpg` | 1280×714 | 178 | Theaterbüro: Gemälde eines Mannes in Uniform, Wandkalender 1892, Kommode mit Zahlenschloss in der Mitte, Spieluhr auf dem Regal links, Papierkorb, schwere Tür rechts. | `buero.bild` |
-| `img/szenen/drehorgel-nah.jpg` | 1280×714 | 174 | Nahbild der Orgelwand ohne Figuren: Holzrahmen mit Messingecken, runde Messingnabe ohne Kurbel in der Mitte, rundherum ein freier Kreis, am Rand unscharf der Markt (für das Kurbel-Taktspiel). | **unbenutzt** (nur Doku: `docs/arbeit/ansicht.md` (+1)) |
+| `img/szenen/drehorgel-nah.jpg` | 1280×714 | 174 | Nahbild der Orgelwand ohne Figuren: Holzrahmen mit Messingecken, runde Messingnabe ohne Kurbel in der Mitte, rundherum ein freier Kreis, am Rand unscharf der Markt (für das Kurbel-Taktspiel). | `welt.css` |
 | `img/szenen/foyer.jpg` | 1280×714 | 204 | Foyer des Theaters: leere Eingangshalle mit Kronleuchter und rotem Läufer, Garderobentresen und Wandplan, mehrere Türen (Verteiler zwischen den Räumen). | `foyer.bild` |
 | `img/szenen/harfe-nah.jpg` | 1280×714 | 228 | Nahansicht des oberen Teils einer vergoldeten Konzertharfe ohne Saiten: geschnitzter Hals mit vier großen Messingwirbeln in einer Reihe, links angeschnittene Säule, unten Kante mit vier Messingösen, in der Mitte ruhiger dunkler Werkstattgrund (für die Stimm-Aufgabe, die Saiten zeichnet der Code). | **unbenutzt** (nur Test: `tests/werkstatt-harfe.test.js`; nur Doku: `docs/arbeit/werkstatt.md`) |
 | `img/szenen/instrumentenbauer.jpg` | 1280×714 | 196 | Werkstatt des Instrumentenbauers innen: große Harfe in der Mitte, Werkbank mit Geigen, Instrumente an der Wand, kleine Trommel im Regal, Schnittmodell eines Tasteninstruments rechts. | `instrumentenbauer.bild` |

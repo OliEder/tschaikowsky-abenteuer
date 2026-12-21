@@ -222,6 +222,7 @@ test.describe('Notenspiel im Spiel (B18)', () => {
     await auf.click();
     await expect(page.locator('#notenspiel-titel')).toContainText('Drehorgel');
     await expect(page.locator('.ov2.notenspiel .ns-kb')).toHaveCount(4);
+    await expect(page.locator('.ov2.notenspiel .ns-kurbel.mitbild')).toHaveCount(1);   // die Orgelwand (img/szenen/drehorgel-nah.jpg) liegt hinter der Kurbel
     await expect(page.locator('.ov2.notenspiel .ns-kb .ns-kappe')).toHaveText(['↑', '←', '↓', '→']);
     await expect(page.locator('.ov2.notenspiel .ns-knopf')).toBeHidden();   // der eine Knopf der anderen Instrumente ist nicht zu sehen
     await expect(page.locator('.ov2.notenspiel .ns-info')).toContainText('kennenlernen');

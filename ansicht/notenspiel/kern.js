@@ -954,7 +954,7 @@ $('bahn').addEventListener('pointerdown',ev=>{   // die Note antippen: ihr Knopf
 
 /* ---------- Kurbeln im Takt (Drehorgel; Schalter opt.kurbel, im Spiel aus, nur die Werkstatt schaltet ihn ein) ----------
    Entscheidung vom 18.12.2026 (docs/entscheidungen.md). Eigener Ablauf neben der Runde und der Übung: Angebot -> Kennenlernen („einmal rundherum“) -> Einkurbeln (Verzögerung einmessen) -> Bereit -> Lauf.
-   Aufrufer: starten({instrument:'drehorgel', kurbel:{art,richtung,anordnung,hilfe,stufe,leiern,toleranz,trepak}, stueck:{datei,katalog,kreuze}, tempo, o:{takte}}). Reine Regeln: rein.js, Abschnitt „Kurbeln im Takt“.
+   Aufrufer: starten({instrument:'drehorgel', kurbel:{art,richtung,anordnung,hilfe,stufe,leiern,toleranz,trepak,bild (wahlfrei: true = keine eigene Scheibe, der Hintergrund .ns-kurbel.mitbild zeigt die Orgelwand)}, stueck:{datei,katalog,kreuze}, tempo, o:{takte}}). Reine Regeln: rein.js, Abschnitt „Kurbeln im Takt“.
    Art 'folgt': Eine Aufnahme (ein Puffer, eine Quelle) läuft mit der Abspielrate aus den Abständen der Drücke (kurbelRate); die Tonhöhe geht mit, es gibt keine Korrektur (wie bei einer Drehorgel oder Schallplatte).
    Die Stelle der Musik wird mitgerechnet (kurbelFortschritt) und sanft an die Stelle der Kurbel gebunden (kurbelPhasenFehler); bei mehr als 0,9 Schlägen Abweichung springt die Musik mit kurzem Überblenden.
    Art 'fest': die Aufnahme läuft im festen Tempo ab einem Zeitpunkt der Uhr des AudioContext, die Drücke werden gegen die Schläge gewertet (festDruck, festZeit). */
@@ -989,6 +989,7 @@ function kBauen(){
   const L=knoten('div',{class:'ns-lichter','data-ns':'lichter','aria-hidden':'true'});K.lichter=L;
   for(let i=0;i<K.nTakte;i++)L.append(knoten('span',{class:'ns-licht'}));
   kopf.insertBefore(L,$('info'));K.reihe=knoten('span',{class:'ns-reihe','data-ns':'reihe'});kopf.insertBefore(K.reihe,$('info'));
+  if(c.bild)kb.classList.add('mitbild');   // das Bild der Orgelwand liegt hinter der Kurbel (Hintergrund im Behälter, Scheibe nur als Bahn)
   wurz.classList.add('kurbel');kBeschriften(true)}
 /* Beschriftung der Knöpfe: Zahlen und Farbe nach der Stufe (Kennenlernen und Einkurbeln zeigen immer alle Zahlen) */
 function kBeschriften(alle){
@@ -1250,7 +1251,7 @@ function kZeichne(ms,now){
   const rw=ms-K.ruckT<260&&!ruhig()?Math.sin((ms-K.ruckT)/260*Math.PI*3)*(1-(ms-K.ruckT)/260)*.35:0,w=(K.winkel+0)*Math.PI/180+rw;
   const lauf=K.art==='lauf'&&!!K.L,hilfe=lauf?K.anz.licht:(K.art==='kennen'||K.art==='einkurbeln');
   // Scheibe der Kurbel: Rand, Bahn des Knaufs, vier Marken, Knauf auf der zuletzt gedrückten Stellung
-  x.save();x.beginPath();x.arc(cx,cy,R,0,6.2832);x.fillStyle='#fff7e6';x.fill();x.lineWidth=R*.06;x.strokeStyle='#7a2e1d';x.stroke();
+  x.save();if(!K.c.bild){x.beginPath();x.arc(cx,cy,R,0,6.2832);x.fillStyle='#fff7e6';x.fill();x.lineWidth=R*.06;x.strokeStyle='#7a2e1d';x.stroke()}
   x.beginPath();x.arc(cx,cy,R*.74,0,6.2832);x.lineWidth=R*.05;x.strokeStyle='rgba(122,46,29,.28)';x.stroke();
   for(let p=0;p<4;p++){const a=kurbelWinkel(p)*Math.PI/180,eins=p===0&&(K.art!=='lauf'||K.anz.eins);x.beginPath();x.arc(cx+Math.cos(a)*R*.74,cy+Math.sin(a)*R*.74,R*(eins?.075:.045),0,6.2832);x.fillStyle=eins?'#d9731a':'rgba(122,46,29,.5)';x.fill()}
   x.lineCap='round';x.strokeStyle='#8b5a2b';x.lineWidth=R*.1;x.beginPath();x.moveTo(cx+Math.cos(w)*R*.3,cy+Math.sin(w)*R*.3);x.lineTo(cx+Math.cos(w)*R*.74,cy+Math.sin(w)*R*.74);x.stroke();
