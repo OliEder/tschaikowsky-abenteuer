@@ -16,7 +16,8 @@ import fassungen as F
 import zeiten as Z
 
 GRUNDTON = {'G-Dur': 7, 'g-Moll': 7, 'D-Dur': 2, 'e-Moll': 4, 'C-Dur': 0, 'a-Moll': 9}
-ZIEL = os.path.join(os.path.dirname(HIER), 'audio', 'pruef')
+import pfade as PF
+ZIEL = os.path.join(PF.ARBEIT, 'audio', 'pruef')
 
 
 def sinus(midi, s, pegel=0.25):

@@ -12,8 +12,9 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import notentext as NT
 import pdfnoten as P
+import pfade as PF
 
-QUELLE = '/Users/oliver-marcuseder/01-vibe-coding/tschaikowsky-abenteuer/klangbibliothek/IMSLP263374-PMLP03607-The_Nutcracker_Suite.pdf'
+QUELLE = PF.pfad('partitur_gesetzt')            # klang/config.json; nur zum Abgleich, nie ins Repository kopieren
 
 # Stück: Seiten der Suite, unbeschriftete Zeilen, Gruppen (eigene Stimmen, Zeilen der PDF)
 STUECKE = {
@@ -100,7 +101,7 @@ def zusammen(f):
 def main(sid, takte=None, alle=False):
     st = NT.lade(sid)
     cfg = STUECKE[sid]
-    pdf = P.PDF(QUELLE)
+    pdf = P.PDF(PF.verlangt('partitur_gesetzt', 'Abgleich mit der gesetzten Suite'))
     ausz = P.auszug(pdf, cfg['seiten'][0], cfg['seiten'][1], unbekannt=cfg['unbekannt'], transp=cfg.get('transp'))
     erg = []
     von, bis = takte or (st['erster_takt'], st['letzter_takt'])

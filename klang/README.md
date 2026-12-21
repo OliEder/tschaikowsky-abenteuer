@@ -30,14 +30,18 @@ entscheidet der Auftraggeber beim Hören.
 | `klang/stimmung.py`, `klang/stimmgabel.py` | Stimmung prüfen (Zonen, Einzelstimmen, Mischung) und Prüfdateien mit Sinuston (`audio/pruef/`) |
 | `klang/zeiten.py` | Zeiten der Melodie in jeder fertigen Datei (`audio/stuecke/zeiten.json`, je Fassung `zeiten` in `index.json`) und ihre Messung (`klang/berichte/zeiten.txt`) |
 | `klang/test_klang.py` | Tests (`python3 -I -m unittest discover -s klang -p 'test_*.py'`) |
-| `klang/config.json` | **Pfade der Sample-Ordner** (`bibliothek`, `vsco`) – lokal anpassen |
+| `klang/config.json` | **lokale Pfade** (Samples, Partitur-PDFs, Ordner für Rohdateien; steht in `klang/.gitignore`), Vorlage `klang/config.beispiel.json`; gelesen von `klang/pfade.py`, das alle Skripte benutzen. Fehlt ein Eintrag, melden die Skripte ihn mit Namen, die betroffenen Tests werden übersprungen |
+| `klang/pfade.py` | Pfade an einer Stelle (Projektwurzel, `config.json`, Arbeitsordner `arbeit/`) |
+| `klang/pruefe_noten.py` | Prüfungen eines Notentexts ohne Samples und PDF: Struktur, Umfang je Instrument, Tonart, Abdeckung; `--vergleich` und `pruefsumme()` belegen, dass Takte unverändert blieben |
+| `klang/quellen/` | kleine Textquellen eigener Arbeit (`arabischer-tanz-noten.json`, die frühere Notenliste, aus der `abschrift/arabisch.py` umwandelt) |
+| `klang/arbeit/` | Vorgabe für erzeugte Rohdateien (`audio/stuecke`, `audio/spiel`, `abgabe-*`), nicht eingecheckt; das Projekt-`audio/` wird von keinem Skript beschrieben |
 | `klang/tonhoehen.json` | gemessene Tonhöhe jeder benutzten Sample-Datei (Cache, Schlüssel relativ zur Bibliothek) |
 | `klang/phase1.sh` | alle Fassungen der Phase 1 rendern und prüfen (~15 min) |
 | `audio/stuecke/<id>/<id>-<profil>[-<von>-<bis>].mp3` | Fassungen (Mono, 44,1 kHz, 96 kbit/s, −18 LUFS); `.wav` daneben = Master (24 bit, Stereo, Spitze −3 dBFS; nicht fürs Offline-Paket) |
 | `audio/stuecke/index.json` | Katalog: je Stück Quelle der Noten, je Fassung Datei, Dauer, Takte, Tempo, Oktave der Melodie, Balance, unsichere Takte, Sample-Quellen, Nennungen; oben `credits` (alle nötigen Nennungen) |
 
-Python nur mit `python3 -I`, nur NumPy; ffmpeg/ffprobe für Dateien. Alle Pfade im Code sind relativ zu `klang/`;
-der Ordner kann eins zu eins nach `klang/` und `audio/stuecke/` des Repositorys kopiert werden.
+Python nur mit `python3 -I`, nur NumPy; ffmpeg/ffprobe für Dateien. Pfade außerhalb des Repositorys stehen nur in `klang/config.json` (siehe `pfade.py`);
+erzeugte Rohdateien (`audio/stuecke/`, `audio/spiel/`, WAV) liegen im Ordner „arbeit“ der Konfiguration (Vorgabe `klang/arbeit/`), nie im Projekt-`audio/`; die fertigen MP3 übernimmt `medien`. In den älteren Abschnitten unten steht `audio/…` für diesen Arbeitsordner, `../dl/…` für den Ordner „dl“ der Konfiguration.
 
 ## Aufruf
 
@@ -463,8 +467,7 @@ sind noch nicht am Inhalt geprüft.
 
 ## Integration ins Repository
 
-`klang/` und `audio/stuecke/` eins zu eins kopieren; `klang/config.json` auf die lokalen Sample-Ordner stellen. Vorschlag für
-`.gitignore`: `audio/stuecke/**/*.wav`, `klang/__pycache__/`, `klang/abschrift/__pycache__/`. In das Offline-Paket gehören nur die MP3.
+Erledigt am 21.12.2026: `klang/` liegt im Repository (Strang `klang`), `klang/.gitignore` hält Konfiguration, Rohdateien und Zwischenstände heraus; `klang/config.json` auf die lokalen Ordner stellen. In das Offline-Paket gehören nur die MP3.
 Die Summen-Dateien sind die Vorlage für `audio/mel/<id>-summen.mp3`. `CREDITS`/`docs/medien.md` aus `audio/stuecke/index.json` (`credits`).
 
 ## Solofassungen (Regel vom 16.12.2026 abends)

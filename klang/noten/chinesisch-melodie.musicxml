@@ -17,7 +17,7 @@
   </encoding>
   <source>IMSLP #263374 (Suite op. 71a, gesetzt von Daniel Rosen mit LilyPond 2.19.33, 2016; CC BY-NC-SA 4.0), Seiten 70–75</source>
   <miscellaneous>
-   <miscellaneous-field name="hinweis">Abschrift für das Lernspiel, unsichere Takte: keine</miscellaneous-field>
+   <miscellaneous-field name="hinweis">Abschrift für das Lernspiel, unsichere Takte: T. 19 (Flöte 2: maschinell falsch gelesen (erster Kopf dem System von Flöte 1 zugeschlagen); von Flöte 1 übernommen, im Notenbild S. 72 gleich), T. 23 (Flöte 2: wie Takt 19 (Notenbild S. 73)), T. 27–32 (Flöte 1/Flöte 2/Piccolo: Achteltriolen: Töne maschinell gelesen, Rhythmus von Hand nach dem Notenbild S. 74–75 gesetzt (der Leser schnitt die Takte ab); Takt 32 Schluss mit Haltebogen und Fermate vereinfacht als ein Ton von Zählzeit 2,5 bis 3,5), T. 28–32 (Glockenspiel: geschriebenes d‴ klingt mit der üblichen Transposition (+2 Oktaven) als d⁗ (MIDI 110) und liegt über dem Umfang des Glockenspiels (bis c⁗, MIDI 108); Oktavierung in dieser Partitur nicht geklärt)</miscellaneous-field>
    <miscellaneous-field name="notation">Klingend notiert (Partitur in C): transponierende Instrumente stehen in klingender Höhe.</miscellaneous-field>
    <miscellaneous-field name="melodie">Katalog (raeume.js KATALOG.melodien.chinesisch)</miscellaneous-field>
   </miscellaneous>

@@ -157,7 +157,7 @@ def _bauen():
     _q('Englischhorn', 'unklar', 'english_horn-*-PB-loop.wav (DS/VPO)')
 
     def eh_sso():
-        ordner = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dl', 'sso', 'cor-anglais')
+        ordner = os.path.join(S.DL, 'sso', 'cor-anglais')
         namen = {'c': 0, 'd': 2, 'e': 4, 'f': 5, 'g': 7, 'a': 9, 'b': 11}
         out = []
         for f in sorted(os.listdir(ordner)):
@@ -364,7 +364,7 @@ def _bauen():
     # drei Anschlagstärken, teils zwei Anschläge je Ton; Dateien unverändert aus github.com/sgossner/VCSL (dl/vcsl/strumstick)
     def gitarre_zonen():
         import re as _re
-        ordner = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dl', 'vcsl', 'strumstick')
+        ordner = os.path.join(S.DL, 'vcsl', 'strumstick')
         lagen = {'vl1': (1, 60), 'vl2': (61, 100), 'vl3': (101, 127)}
         out = []
         for name in sorted(os.listdir(ordner)):
@@ -392,7 +392,7 @@ def _bauen():
     _q('Tamburin VSCO', 'vsco', 'Percussion/Tamb1-Hit_v1, v2 (VSCO 2 CE)')
 
     def kastagnetten():
-        o = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'dl', 'sso', 'kastagnetten')
+        o = os.path.join(S.DL, 'sso', 'kastagnetten')
         zs = S.geraeusch_zonen([(os.path.join(o, 'castanets-rr1.wav'), 1, 127), (os.path.join(o, 'castanets-rr2.wav'), 1, 127)])
         for z in zs:
             z['herkunft'] = 'Sonatina Symphonic Orchestra: Samples/Percussion/' + os.path.basename(z['pfad'])

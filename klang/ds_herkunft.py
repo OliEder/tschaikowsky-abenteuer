@@ -12,7 +12,9 @@ import os, sys, re, json, wave, xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 
 HIER = os.path.dirname(os.path.abspath(__file__))
-DS = '/Users/oliver-marcuseder/01-vibe-coding/tschaikowsky-abenteuer/klangbibliothek/DS Orchestra Complete'
+sys.path.insert(0, HIER)
+import pfade as PF
+DS = PF.BIB
 
 
 def baum(p):

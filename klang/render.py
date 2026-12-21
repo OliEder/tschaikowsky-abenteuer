@@ -18,7 +18,8 @@ import instrumente as I
 import notentext as NT
 import fassungen as F
 
-WURZEL = os.path.dirname(HIER)
+import pfade as PF
+WURZEL = PF.ARBEIT                                   # Rohdateien: klang/config.json „arbeit“ (Vorgabe klang/arbeit/)
 AUDIO = os.path.join(WURZEL, 'audio', 'stuecke')
 ROLLE_PEGEL = {'melodie': 2.0, 'gegenstimme': -3.0, 'begleitung': -8.0, 'bass': -5.0, 'schlag': -6.0}
 BUSSE = ('holz', 'streicher', 'schlag', 'blech')

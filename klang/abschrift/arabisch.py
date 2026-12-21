@@ -1,4 +1,4 @@
-"""Arabischer Tanz: die Notenliste der Fassung B (noten.json aus craft-out/arabischer-tanz, erzeugt von noten.py)
+"""Arabischer Tanz: die Notenliste der Fassung B (klang/quellen/arabischer-tanz-noten.json, früher craft-out/arabischer-tanz/noten.json, erzeugt von noten.py)
 verlustfrei in das Notentext-Format umwandeln. Jedes Ereignis bleibt erhalten (Stimme, Instrument, Tonhöhe, Beginn,
 Dauer, Anschlag, Artikulation); neu sind die Rollen und die Aufführungsangaben, die vorher im Renderer standen
 (Pegel je Stimme, Agogik, Hüllkurven, Dämpfer).

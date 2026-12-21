@@ -22,6 +22,7 @@ import notentext as NT
 import fassungen as F
 import render as R
 import sampler as S
+import pfade as PF
 
 AUDIO = R.AUDIO
 STUECKE = ('marsch', 'walzer', 'zuckerfee')
@@ -31,13 +32,15 @@ BETONT = {'4/4': {'1': 'stark', '3': 'mittel'}, '3/4': {'1': 'stark'}, '2/4': {'
 
 
 def raeume_katalog():
+    """KATALOG.melodien im alten Format (Textdatei, Pfad in KLANG_RAEUME), sonst {}.
+    Das Spiel liest seine Melodien seit 19.12.2026 aus den MusicXML-Dateien (raeume/katalog.js, NOTEN_KATALOG mit Pausen,
+    Zeichen und anderer Lage); diese Form ist mit dem „katalog“ der Notentexte nicht vergleichbar und wird hier nicht gelesen."""
     import re
-    for p in (os.environ.get('KLANG_RAEUME'),
-              '/Users/oliver-marcuseder/01-vibe-coding/tschaikowsky-abenteuer/.worktrees/kern/raeume.js'):
-        if p and os.path.exists(p):
-            t = open(p, encoding='utf-8').read()
-            return {m.group(1): json.loads(m.group(2).replace("'", '"'))
-                    for m in re.finditer(r"(\w+):(?:\w+\()?\{name:'[^']*',(?:(?!\w+:(?:\w+\()?\{name:).)*?noten:(\[\[.*?\]\])", t)}
+    p = os.environ.get('KLANG_RAEUME')
+    if p and os.path.exists(p):
+        t = open(p, encoding='utf-8').read()
+        return {m.group(1): json.loads(m.group(2).replace("'", '"'))
+                for m in re.finditer(r"(\w+):(?:\w+\()?\{name:'[^']*',(?:(?!\w+:(?:\w+\()?\{name:).)*?noten:(\[\[.*?\]\])", t)}
     return {}
 
 
