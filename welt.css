@@ -159,6 +159,14 @@
 /* Figuren im Raum (A13a): Bild am Fußpunkt, weicher Bodenschatten, unsichtbare Tippfläche */
 .welt .schatten{fill:url(#schattenverlauf);pointer-events:none}
 .welt .sp.fig image{pointer-events:none}
+/* Atmen im Code (erster Aufschlag nach werkstatt/atmen/, Art a): die Figuren in den Räumen dehnen sich um den Fuß um ein halbes Prozent (Kopfhub rund ein Pixel), jede in ihrem Takt, die Füße bleiben stehen;
+   ohne „Bewegung reduzieren“. Kind, Pip, Lidschlag und der Oberkörper allein (Art b) fehlen noch. */
+@media (prefers-reduced-motion:no-preference){
+  .welt #sc .sp.fig:not(.fort) image{transform-box:fill-box;transform-origin:50% 100%;animation:atmen 3.6s ease-in-out infinite alternate}
+  .welt #sc .sp.fig:nth-of-type(2n) image{animation-duration:4.1s;animation-delay:-1.3s}
+  .welt #sc .sp.fig:nth-of-type(3n) image{animation-duration:3.3s;animation-delay:-2.2s}
+  @keyframes atmen{from{transform:scaleY(1)}to{transform:scaleY(1.005)}}
+}
 .welt .sp.fig{transition:opacity .6s ease-in}
 .welt .sp.fort{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.welt .sp.fig{transition:none}}

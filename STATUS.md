@@ -36,6 +36,8 @@ Lern-App zu Tschaikowskis „Nussknacker“ und den Orchesterinstrumenten für d
 | Rätsel: Notenspiel als Fenster im Spiel (ersetzt das Mittippen mit Zielkreis) | `ansicht/raetsel/mittippen.js` | 16 |
 | Notenspiel, Kern für Spiel und Werkstatt (reine Teile `Takt`; Uhr, Töne, Zeichnen, Runde `Notenspiel`) | `ansicht/notenspiel/rein.js`, `ansicht/notenspiel/kern.js` | |
 | Rätsel: ordnen, auswahl (mit Vorspiel), zuordnen, dirigent, notenblatt, stueck, loese (Verteiler) | `ansicht/raetsel/<art>.js` | 3 bis 7 |
+| Notenblatt-Puzzle: Rechenteile (Zerreißen, Einrasten), Tisch (SVG, Zeiger, Tastatur), Fenster „Zusammensetzen“ (seit 21.12.2026; `rein` gemeinsam mit `werkstatt/puzzle/`) | `ansicht/raetsel/puzzle-rein.js`, `ansicht/raetsel/puzzle-tisch.js`, `ansicht/raetsel/notenblatt.js` | 27, 12, 7 |
+| Harfe stimmen über die Spannung (seit 21.12.2026): Rechnen, Klang, Oberfläche (`rein`, `ton`, `seite` gemeinsam mit `werkstatt/harfe/`), das Fenster beim Instrumentenbauer | `ansicht/harfe/rein.js`, `ansicht/harfe/ton.js`, `ansicht/harfe/seite.js`, `ansicht/raetsel/harfe.js` | 23, 6, 49, 6 |
 | Fokus, Sprechblasen, Meldungen („Notiert“) | `ansicht/meldungen.js` | 4 |
 | Notizbuch | `ansicht/notizbuch.js` | 15 |
 | Klänge mit Rückfall, Stopp | `ansicht/klang.js` | 6 |

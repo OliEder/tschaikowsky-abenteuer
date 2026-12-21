@@ -230,3 +230,15 @@ async function ueberUebung(page, { grenze = 30000 } = {}) {
 }
 module.exports.merkeUebung = merkeUebung;
 module.exports.ueberUebung = ueberUebung;
+
+/* Drehorgel im Fenster (Durchspiel): die Merkzeichen setzen, durch Angebot, Einkurbeln und Bereit bis zum Lauf, alle Takte gleichmäßig kurbeln, das Ergebnis abwarten und das Fenster schließen */
+async function spieleKurbelFenster(page) {
+  await merkeKurbel(page);
+  await kurbelBisLauf(page);
+  const [I, n] = await page.evaluate(() => [window.__takt.kurbel.I, window.__takt.kurbel.nT]);
+  await kurbeln(page, { plan: planAus(Array(n).fill(I)), nachher: 3500 });
+  const zu = page.locator('.ov2.notenspiel .nsblatt [data-a="zu"]');
+  await zu.first().waitFor({ timeout: 10000 });
+  await zu.first().click();
+}
+module.exports.spieleKurbelFenster = spieleKurbelFenster;

@@ -1,5 +1,5 @@
 {
- "version": "247e7dcbdd70",
+ "version": "4100eb8875fe",
  "grund": [
   "index.html",
   "welt.css",
@@ -1524,12 +1524,12 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 85039616,
+  "grund": 85040374,
   "musik": 0
  },
  "summen": {
   "index.html": "a51d81cc7f",
-  "welt.css": "523d021247",
+  "welt.css": "ca478500df",
   "manifest.webmanifest": "2ed60122ae",
   "rechtliches.html": "8dafe6bf7b",
   "data.js": "f6f945c705",

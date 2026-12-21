@@ -1,6 +1,7 @@
 /* Durchspiel von Akt 1 und alle Räume */
 const { test, expect } = require('@playwright/test');
 const { stimmeHarfe } = require('./hilfen/harfe');
+const { spieleKurbelFenster } = require('./hilfen/notenspiel');
 const { ANFANG, R, aktEndeOrt, anfangsszeneDurchspielen, aufraeumen, ganzNeu, gespeichert, karte, legeZusammen, mitStand, neuesSpiel, nimm, ohneFehler, ordneKarten, ort, pultWeiter, sagt, stand, talk, text, titel } = require('./hilfen/basis');
 /* ---------- Durchspiel von Akt 1, alle Räume, Ersatz der alten Prototyp-Tests (A10) ----------
    Das Durchspiel kennt keine Texte und keine Knotennamen: Es liest Orte, Ausgänge, Rätsel und Kombinationen aus den Daten (RAEUME, KOMBI, KARTE, KATALOG)
@@ -38,6 +39,10 @@ async function spieleAus(page, D, o, gewaehlt) {
     if (await page.locator('.ov2.reihe').count()) { await ordneKarten(page, o); if (D.log) D.log.push('geordnet:' + o.id); continue; }
     if (await page.locator('.ov2.harfe').count()) { await stimmeHarfe(page); if (D.log) D.log.push('harfe gestimmt:' + o.id); continue; }
     if (await page.locator('.ov2.spielwahl').count()) { if (D.log) D.log.push('spielwahl'); await page.locator('.ov2.spielwahl [data-a="nein"]').click(); continue; } // A23: Klavier selbst spielen (freiwillig)
+    if (await page.locator('#taktoeffne').count() && !D.gekurbelt) {   // Grischas Bitte: „Im Takt drehen“ öffnet die Kurbel der Drehorgel; das Kind kurbelt einmal ganz durch
+      D.gekurbelt = true; await page.locator('#taktoeffne').click(); await page.locator('.ov2.notenspiel').waitFor();
+      await spieleKurbelFenster(page); if (D.log) D.log.push('gekurbelt'); continue;
+    }
     if (await page.locator('.ov2.notenspiel').count()) { await page.locator('.ov2.notenspiel [data-a="zu"]').first().click(); continue; }
     if (await page.locator('.ov2.aktende').count()) { if (D.log) D.log.push('aktende'); await page.locator('.ov2.aktende #aeweiter').click(); continue; }
     if (await page.locator('.ov2.dirigieren').count()) { await dirigiereAus(page, D); if (D.log) D.log.push('dirigiert'); continue; } // A24b
@@ -211,6 +216,7 @@ test.describe('Durchspiel und alle Räume (A10)', () => {
     await ort(page, ende.id).click();
     await spieleAus(page, D, D.R[ende.raum].orte.find(o => o.id === ende.id), gewaehlt);
     expect(D.log, 'Abschluss gezeigt').toContain('aktende');
+    expect(D.log, 'Grischas Bitte: die Drehorgel gekurbelt').toContain('gekurbelt');
     expect(await page.evaluate(() => W.busy)).toBe(false);
     const s = await gespeichert(page);
     // die Blätter, ohne die das Ziel von Akt 1 nicht gilt (seit Akt 2 gibt es mehr Blätter in KOMBI)
