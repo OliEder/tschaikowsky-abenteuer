@@ -1,0 +1,334 @@
+{
+ "erzeugt": "2026-12-21T07:52:52.114Z",
+ "modul": "lesbarkeit",
+ "daten": {
+  "zeilen": 1254,
+  "woerter": 15714,
+  "saetze": 2700,
+  "woerterJeSatz": {
+   "mittel": 5.8,
+   "median": 5,
+   "p90": 11,
+   "max": 22
+  },
+  "anteilLangeWoerterProzent": 20.9,
+  "anteilDreiSilbenProzent": 13.7,
+  "anteilEinsilbigProzent": 59.5,
+  "wienerSachtextformel1": 3.5,
+  "zeilenMitSatzUeber25Woertern": 0,
+  "wörterAb14Buchstaben": [
+   [
+    "zusammengehören",
+    22
+   ],
+   [
+    "Notenschlüssel",
+    16
+   ],
+   [
+    "Orchestergraben",
+    14
+   ],
+   [
+    "Christbaummarkt",
+    13
+   ],
+   [
+    "zusammenpassen",
+    9
+   ],
+   [
+    "Instrumentenbauer",
+    8
+   ],
+   [
+    "zusammengesetzt",
+    7
+   ],
+   [
+    "Weihnachtsfeier",
+    5
+   ],
+   [
+    "Ballettmeister",
+    5
+   ],
+   [
+    "Klangplättchen",
+    4
+   ],
+   [
+    "Weihnachtsbaum",
+    3
+   ],
+   [
+    "Weihnachtsabend",
+    3
+   ],
+   [
+    "Marzipanschachtel",
+    3
+   ],
+   [
+    "Instrumentenkoffer",
+    2
+   ],
+   [
+    "Kaffeehauswirts",
+    2
+   ]
+  ],
+  "fachwoerterImText": [
+   {
+    "wort": "Ouvertüre",
+    "zeilen": 11
+   },
+   {
+    "wort": "Celesta",
+    "zeilen": 28
+   },
+   {
+    "wort": "Divertissement",
+    "zeilen": 0
+   },
+   {
+    "wort": "Pizzicato",
+    "zeilen": 0
+   },
+   {
+    "wort": "Dissonanz",
+    "zeilen": 0
+   },
+   {
+    "wort": "Taktart",
+    "zeilen": 0
+   },
+   {
+    "wort": "Synkope",
+    "zeilen": 0
+   },
+   {
+    "wort": "Uraufführung",
+    "zeilen": 5
+   },
+   {
+    "wort": "Komponist",
+    "zeilen": 6
+   },
+   {
+    "wort": "Kontrabass",
+    "zeilen": 10
+   },
+   {
+    "wort": "Staccato",
+    "zeilen": 0
+   },
+   {
+    "wort": "Legato",
+    "zeilen": 0
+   },
+   {
+    "wort": "Crescendo",
+    "zeilen": 0
+   },
+   {
+    "wort": "Orchestergraben",
+    "zeilen": 14
+   },
+   {
+    "wort": "Dirigent",
+    "zeilen": 16
+   },
+   {
+    "wort": "Notenschlüssel",
+    "zeilen": 16
+   }
+  ],
+  "stichprobe": [
+   {
+    "id": "FOY-tsch_anfang-01",
+    "wer": "Erzählerin",
+    "woerterJeSatz": [
+     4,
+     10
+    ],
+    "text": "Sankt Petersburg, im Dezember. Im Foyer des Mariinski-Theaters ist es warm und hell."
+   },
+   {
+    "id": "THA-plakat_lose-01",
+    "wer": "Pip",
+    "woerterJeSatz": [
+     7,
+     2
+    ],
+    "text": "Das linke Plakat hängt ein bisschen schief. _(Stufe 1, Aufnahme)_"
+   },
+   {
+    "id": "MAR-spieler-14",
+    "wer": "Drehorgelspieler",
+    "woerterJeSatz": [
+     1,
+     8
+    ],
+    "text": "Gerannt? Und wohin so eilig, wenn ich fragen darf?"
+   },
+   {
+    "id": "BUE-bild-03",
+    "wer": "Erzählerin",
+    "woerterJeSatz": [
+     4
+    ],
+    "text": "Der Zar schaut streng."
+   },
+   {
+    "id": "ARB-tsch-35",
+    "wer": "Tschaikowski",
+    "woerterJeSatz": [
+     8,
+     2,
+     2
+    ],
+    "text": "Hast du etwa schon wieder ein ganzes Blatt? Zeig her! _(Rat 1, Aufnahme)_"
+   },
+   {
+    "id": "ARB-tsch-95",
+    "wer": "Tschaikowski",
+    "woerterJeSatz": [
+     3,
+     5
+    ],
+    "text": "Das sechste Blatt! Jetzt fehlen nur noch zwei."
+   },
+   {
+    "id": "ARB-notenpult2-02",
+    "wer": "Tschaikowski",
+    "woerterJeSatz": [
+     8
+    ],
+    "text": "Summ erst einmal, was auf diesem Blatt steht."
+   },
+   {
+    "id": "ARB-notenpult6-02",
+    "wer": "Tschaikowski",
+    "woerterJeSatz": [
+     8
+    ],
+    "text": "Summ erst einmal, was auf diesem Blatt steht."
+   },
+   {
+    "id": "ARB-nuss-01",
+    "wer": "Kleiner Nussknacker",
+    "woerterJeSatz": [
+     4,
+     12
+    ],
+    "text": "Leise, hier wird komponiert! Mein Tipp: Wer Musik gut erkennen will, muss sie vorher gehört haben."
+   },
+   {
+    "id": "ZUS-vorhang-03",
+    "wer": "Erzählerin",
+    "woerterJeSatz": [
+     5
+    ],
+    "text": "Goldene Fransen hängen am Vorhang."
+   },
+   {
+    "id": "ORG-pult-02",
+    "wer": "Dirigent",
+    "woerterJeSatz": [
+     4,
+     12,
+     2,
+     2
+    ],
+    "text": "Du darfst ans Pult! Stell dir Schnee vor, der leise und schnell durch die Luft wirbelt. Dirigiere so! _(Auftrag, Aufnahme)_"
+   },
+   {
+    "id": "ORG-kontrabass-02",
+    "wer": "Pip",
+    "woerterJeSatz": [
+     9
+    ],
+    "text": "Tipp ihn an, dann kannst du auf ihm spielen."
+   },
+   {
+    "id": "BAL-kolja-04",
+    "wer": "Kolja",
+    "woerterJeSatz": [
+     7,
+     8
+    ],
+    "text": "Beim Tanzen denke ich manchmal auch daran. Dann stolpere ich fast über meine eigenen Füße."
+   },
+   {
+    "id": "SWL-haendlerin-01",
+    "wer": "Händlerin",
+    "woerterJeSatz": [
+     1,
+     12
+    ],
+    "text": "Willkommen! Heute ist viel los, das ganze Theater will Süßes für die Weihnachtsfeier."
+   },
+   {
+    "id": "BBW-buehnenbauer-02",
+    "wer": "Bühnenbauer",
+    "woerterJeSatz": [
+     12
+    ],
+    "text": "Hier baue ich alles, was auf der Bühne steht: Wälder, Schlösser, Wolken."
+   },
+   {
+    "id": "KAF-schild-03",
+    "wer": "Erzählerin",
+    "woerterJeSatz": [
+     6
+    ],
+    "text": "Das Schild schaukelt leise im Wind."
+   },
+   {
+    "id": "HAF-wegweiser-03",
+    "wer": "Pip",
+    "woerterJeSatz": [
+     6,
+     2
+    ],
+    "text": "Der Wegweiser zeigt in die Stadt. _(Stufe 2, Aufnahme)_"
+   },
+   {
+    "id": "INS-strasse-01",
+    "wer": "Pip",
+    "woerterJeSatz": [
+     9,
+     2
+    ],
+    "text": "Ohne Stadtplan verlaufen wir uns in der großen Stadt. _(gesperrt, Aufnahme)_"
+   },
+   {
+    "id": "PRO-tuch-01",
+    "wer": "Erzählerin",
+    "woerterJeSatz": [
+     12
+    ],
+    "text": "Auf einem dunklen Tuch liegen ein Hämmerchen und ein paar glänzende Metallstreifen."
+   },
+   {
+    "id": "KUL-k7-06",
+    "wer": "Pip",
+    "woerterJeSatz": [
+     8,
+     2
+    ],
+    "text": "Die leisen Instrumente sitzen vorn, die lauten hinten. _(Stufe 1, Aufnahme)_"
+   },
+   {
+    "id": "LOG-weiter-03",
+    "wer": "Pip",
+    "woerterJeSatz": [
+     9,
+     2
+    ],
+    "text": "Lass uns im Zuschauerraum hinauf in die Loge gehen. _(Stufe 3, Aufnahme)_"
+   }
+  ]
+ }
+}

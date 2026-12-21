@@ -1,0 +1,1131 @@
+{
+ "erzeugt": "2026-12-21T08:32:14.745Z",
+ "modul": "kontrast",
+ "daten": {
+  "start": {
+   "titel": "Startseite",
+   "texte": 18,
+   "unterAA": 0,
+   "unterAAA": 6,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "div.note",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 3,
+     "beispiele": [
+      "Ein Kind der Theaterschule im Sankt Petersburg von",
+      "Hol sie zurück, bevor die Uraufführung beginnt. Mi",
+      "0 von 7 Blättern"
+     ]
+    },
+    {
+     "sel": "small",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Prolog"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.94,
+     "min": 6.84,
+     "kontur": null,
+     "wert": 6.94,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "32,49,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Notenmappe"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.96,
+     "min": 6.93,
+     "kontur": null,
+     "wert": 6.96,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "31,48,108",
+     "anzahl": 1,
+     "beispiele": [
+      "Üben"
+     ]
+    }
+   ]
+  },
+  "start-neuigkeiten": {
+   "titel": "Startseite, „Was ist neu?“ geöffnet",
+   "texte": 20,
+   "unterAA": 0,
+   "unterAAA": 4,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "b",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 2,
+     "beispiele": [
+      "Neu",
+      "Noch nicht fertig"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.94,
+     "min": 6.84,
+     "kontur": null,
+     "wert": 6.94,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "32,49,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Notenmappe"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.96,
+     "min": 6.93,
+     "kontur": null,
+     "wert": 6.96,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "31,48,108",
+     "anzahl": 1,
+     "beispiele": [
+      "Üben"
+     ]
+    }
+   ]
+  },
+  "info": {
+   "titel": "Info (Hinweise der Startseite)",
+   "texte": 20,
+   "unterAA": 0,
+   "unterAAA": 4,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "b",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 2,
+     "beispiele": [
+      "Neu",
+      "Noch nicht fertig"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.94,
+     "min": 6.84,
+     "kontur": null,
+     "wert": 6.94,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "32,49,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Notenmappe"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.96,
+     "min": 6.93,
+     "kontur": null,
+     "wert": 6.96,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "31,48,108",
+     "anzahl": 1,
+     "beispiele": [
+      "Üben"
+     ]
+    }
+   ]
+  },
+  "spielstand-schranke": {
+   "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+   "texte": 13,
+   "unterAA": 0,
+   "unterAAA": 3,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "p.note",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Dieser Bereich ist für Erwachsene. Bitte löse dies"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.94,
+     "min": 6.84,
+     "kontur": null,
+     "wert": 6.94,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "32,49,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Notenmappe"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.96,
+     "min": 6.93,
+     "kontur": null,
+     "wert": 6.96,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "31,48,108",
+     "anzahl": 1,
+     "beispiele": [
+      "Üben"
+     ]
+    }
+   ]
+  },
+  "ueben": {
+   "titel": "Üben (alte Reise, Übungsseite)",
+   "texte": 14,
+   "unterAA": 0,
+   "unterAAA": 2,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "div.note",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Alles ist sofort offen, ohne Geschichte."
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.94,
+     "min": 6.84,
+     "kontur": null,
+     "wert": 6.94,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "32,49,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Notenmappe"
+     ]
+    }
+   ]
+  },
+  "notenmappe": {
+   "titel": "Notenmappe (alte Reise)",
+   "texte": 11,
+   "unterAA": 0,
+   "unterAAA": 2,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "div.note",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Das Wichtigste aus jedem Kapitel. Zum Lernen und z"
+     ]
+    },
+    {
+     "sel": "button",
+     "px": 15,
+     "gross": false,
+     "svg": false,
+     "p5": 6.96,
+     "min": 6.93,
+     "kontur": null,
+     "wert": 6.96,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "31,48,108",
+     "anzahl": 1,
+     "beispiele": [
+      "Üben"
+     ]
+    }
+   ]
+  },
+  "spielerwahl": {
+   "titel": "Spielerwahl (neues Spiel)",
+   "texte": 3,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "foyer-anfang": {
+   "titel": "Foyer, Anfangsszene (Sprechblase)",
+   "texte": 4,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "small.fassung",
+     "px": 11,
+     "gross": false,
+     "svg": false,
+     "p5": 6.37,
+     "min": 6.37,
+     "kontur": null,
+     "wert": 6.37,
+     "aa": true,
+     "aaa": false,
+     "fg": "244,241,232",
+     "bg": "11,18,48",
+     "anzahl": 1,
+     "beispiele": [
+      "Version 0.38.1 vom 21.12.2026 · Entwicklungsstand "
+     ]
+    }
+   ]
+  },
+  "gespraech-antworten": {
+   "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+   "texte": 4,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "small.fassung",
+     "px": 11,
+     "gross": false,
+     "svg": false,
+     "p5": 6.37,
+     "min": 6.37,
+     "kontur": null,
+     "wert": 6.37,
+     "aa": true,
+     "aaa": false,
+     "fg": "244,241,232",
+     "bg": "11,18,48",
+     "anzahl": 1,
+     "beispiele": [
+      "Version 0.38.1 vom 21.12.2026 · Entwicklungsstand "
+     ]
+    }
+   ]
+  },
+  "foyer": {
+   "titel": "Raum Foyer (frei)",
+   "texte": 3,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "small.fassung",
+     "px": 11,
+     "gross": false,
+     "svg": false,
+     "p5": 6.37,
+     "min": 6.37,
+     "kontur": null,
+     "wert": 6.37,
+     "aa": true,
+     "aaa": false,
+     "fg": "244,241,232",
+     "bg": "11,18,48",
+     "anzahl": 1,
+     "beispiele": [
+      "Version 0.38.1 vom 21.12.2026 · Entwicklungsstand "
+     ]
+    }
+   ]
+  },
+  "markt": {
+   "titel": "Raum Markt (frei)",
+   "texte": 3,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "small.fassung",
+     "px": 11,
+     "gross": false,
+     "svg": false,
+     "p5": 6.37,
+     "min": 6.37,
+     "kontur": null,
+     "wert": 6.37,
+     "aa": true,
+     "aaa": false,
+     "fg": "244,241,232",
+     "bg": "11,18,48",
+     "anzahl": 1,
+     "beispiele": [
+      "Version 0.38.1 vom 21.12.2026 · Entwicklungsstand "
+     ]
+    }
+   ]
+  },
+  "ballettsaal": {
+   "titel": "Raum Ballettsaal (frei)",
+   "texte": 3,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "small.fassung",
+     "px": 11,
+     "gross": false,
+     "svg": false,
+     "p5": 6.37,
+     "min": 6.37,
+     "kontur": null,
+     "wert": 6.37,
+     "aa": true,
+     "aaa": false,
+     "fg": "244,241,232",
+     "bg": "11,18,48",
+     "anzahl": 1,
+     "beispiele": [
+      "Version 0.38.1 vom 21.12.2026 · Entwicklungsstand "
+     ]
+    }
+   ]
+  },
+  "markt-tippstellen": {
+   "titel": "Raum Markt mit „Tippstellen zeigen“",
+   "texte": 3,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "small.fassung",
+     "px": 11,
+     "gross": false,
+     "svg": false,
+     "p5": 6.37,
+     "min": 6.37,
+     "kontur": null,
+     "wert": 6.37,
+     "aa": true,
+     "aaa": false,
+     "fg": "244,241,232",
+     "bg": "11,18,48",
+     "anzahl": 1,
+     "beispiele": [
+      "Version 0.38.1 vom 21.12.2026 · Entwicklungsstand "
+     ]
+    }
+   ]
+  },
+  "tasche": {
+   "titel": "Tasche geöffnet (drei Gegenstände)",
+   "texte": 4,
+   "unterAA": 0,
+   "unterAAA": 2,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "span.dname",
+     "px": 14,
+     "gross": false,
+     "svg": false,
+     "p5": 5.77,
+     "min": 5.52,
+     "kontur": null,
+     "wert": 5.77,
+     "aa": true,
+     "aaa": false,
+     "fg": "253,246,220",
+     "bg": "69,105,69",
+     "anzahl": 1,
+     "beispiele": [
+      "Halbes Notenblatt vom Markt"
+     ]
+    },
+    {
+     "sel": "span.dname",
+     "px": 14,
+     "gross": false,
+     "svg": false,
+     "p5": 5.92,
+     "min": 5.77,
+     "kontur": null,
+     "wert": 5.92,
+     "aa": true,
+     "aaa": false,
+     "fg": "253,246,220",
+     "bg": "68,104,68",
+     "anzahl": 1,
+     "beispiele": [
+      "Triangel"
+     ]
+    }
+   ]
+  },
+  "gegenstand": {
+   "titel": "Ansicht eines Gegenstands",
+   "texte": 6,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "notizbuch": {
+   "titel": "Notizbuch (erster Reiter)",
+   "texte": 25,
+   "unterAA": 0,
+   "unterAAA": 5,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "span.lzname",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 5.24,
+     "min": 5.24,
+     "kontur": null,
+     "wert": 5.24,
+     "aa": true,
+     "aaa": false,
+     "fg": "246,231,193",
+     "bg": "167,55,43",
+     "anzahl": 4,
+     "beispiele": [
+      "Gelernt",
+      "Instrumente",
+      "Notenblätter"
+     ]
+    },
+    {
+     "sel": "#nbt-instrumente",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 5.24,
+     "min": 5.24,
+     "kontur": null,
+     "wert": 5.24,
+     "aa": true,
+     "aaa": false,
+     "fg": "246,231,193",
+     "bg": "167,55,43",
+     "anzahl": 1,
+     "beispiele": [
+      "(5)"
+     ]
+    }
+   ]
+  },
+  "karte": {
+   "titel": "Karte (Stadtplan)",
+   "texte": 11,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "raetsel-zuordnen": {
+   "titel": "Rätsel Zuordnen",
+   "texte": 15,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "raetsel-ordnen": {
+   "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+   "texte": 9,
+   "unterAA": 0,
+   "unterAAA": 4,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "span.knr",
+     "px": 18,
+     "gross": false,
+     "svg": false,
+     "p5": 5.42,
+     "min": 5.42,
+     "kontur": null,
+     "wert": 5.42,
+     "aa": true,
+     "aaa": false,
+     "fg": "242,193,78",
+     "bg": "48,47,63",
+     "anzahl": 1,
+     "beispiele": [
+      "1"
+     ]
+    },
+    {
+     "sel": "span.knr",
+     "px": 18,
+     "gross": false,
+     "svg": false,
+     "p5": 5.42,
+     "min": 5.42,
+     "kontur": null,
+     "wert": 5.42,
+     "aa": true,
+     "aaa": false,
+     "fg": "242,193,78",
+     "bg": "55,54,69",
+     "anzahl": 1,
+     "beispiele": [
+      "2"
+     ]
+    },
+    {
+     "sel": "span.knr",
+     "px": 18,
+     "gross": false,
+     "svg": false,
+     "p5": 5.42,
+     "min": 5.42,
+     "kontur": null,
+     "wert": 5.42,
+     "aa": true,
+     "aaa": false,
+     "fg": "242,193,78",
+     "bg": "60,63,81",
+     "anzahl": 1,
+     "beispiele": [
+      "3"
+     ]
+    },
+    {
+     "sel": "span.knr",
+     "px": 18,
+     "gross": false,
+     "svg": false,
+     "p5": 5.42,
+     "min": 5.42,
+     "kontur": null,
+     "wert": 5.42,
+     "aa": true,
+     "aaa": false,
+     "fg": "242,193,78",
+     "bg": "61,71,96",
+     "anzahl": 1,
+     "beispiele": [
+      "4"
+     ]
+    }
+   ]
+  },
+  "raetsel-dirigent": {
+   "titel": "Rätsel Dirigieren (Regler)",
+   "texte": 21,
+   "unterAA": 0,
+   "unterAAA": 11,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "span",
+     "px": 12,
+     "gross": false,
+     "svg": false,
+     "p5": 6.6,
+     "min": 6.6,
+     "kontur": null,
+     "wert": 6.6,
+     "aa": true,
+     "aaa": false,
+     "fg": "244,241,232",
+     "bg": "34,52,110",
+     "anzahl": 10,
+     "beispiele": [
+      "sehr langsam",
+      "langsam",
+      "mittel"
+     ]
+    },
+    {
+     "sel": "#ddurch",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Durchgang 1 von 2"
+     ]
+    }
+   ]
+  },
+  "raetsel-puzzle": {
+   "titel": "Notenblatt-Puzzle (Tisch)",
+   "texte": 5,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "p.note",
+     "px": 16,
+     "gross": false,
+     "svg": false,
+     "p5": 6.73,
+     "min": 6.73,
+     "kontur": null,
+     "wert": 6.73,
+     "aa": true,
+     "aaa": false,
+     "fg": "185,195,230",
+     "bg": "34,52,110",
+     "anzahl": 1,
+     "beispiele": [
+      "Zieh die Stücke zusammen: Die Noten und Linien müs"
+     ]
+    }
+   ]
+  },
+  "raetsel-harfe": {
+   "titel": "Harfe stimmen (Instrumentenbauer)",
+   "texte": 19,
+   "unterAA": 1,
+   "unterAAA": 2,
+   "schlechtesteAA": [
+    {
+     "sel": "#modus-gehoer",
+     "px": 18,
+     "gross": false,
+     "svg": false,
+     "p5": 3.53,
+     "min": 3.53,
+     "kontur": null,
+     "wert": 3.53,
+     "aa": false,
+     "aaa": false,
+     "fg": "138,122,104",
+     "bg": "244,236,220",
+     "anzahl": 1,
+     "beispiele": [
+      "Nach Gehör"
+     ]
+    }
+   ],
+   "schlechtesteAAA": [
+    {
+     "sel": "#bestaetigen",
+     "px": 17,
+     "gross": false,
+     "svg": false,
+     "p5": 4.84,
+     "min": 4.84,
+     "kontur": null,
+     "wert": 4.84,
+     "aa": true,
+     "aaa": false,
+     "fg": "255,255,255",
+     "bg": "59,127,79",
+     "anzahl": 1,
+     "beispiele": [
+      "Die Saite stimmt!"
+     ]
+    }
+   ]
+  },
+  "notenspiel-start": {
+   "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+   "texte": 15,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "span.ns-gross",
+     "px": 27,
+     "gross": true,
+     "svg": false,
+     "p5": 3.27,
+     "min": 3.27,
+     "kontur": null,
+     "wert": 3.27,
+     "aa": true,
+     "aaa": false,
+     "fg": "255,255,255",
+     "bg": "198,105,24",
+     "anzahl": 1,
+     "beispiele": [
+      "schlagen"
+     ]
+    }
+   ]
+  },
+  "notenspiel-angebot": {
+   "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+   "texte": 8,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "button.ns-aktion.haupt[kennenlernen]",
+     "px": 18,
+     "gross": false,
+     "svg": false,
+     "p5": 4.78,
+     "min": 4.78,
+     "kontur": null,
+     "wert": 4.78,
+     "aa": true,
+     "aaa": false,
+     "fg": "255,255,255",
+     "bg": "42,111,219",
+     "anzahl": 1,
+     "beispiele": [
+      "Kennenlernen"
+     ]
+    }
+   ]
+  },
+  "notenspiel-einstimmen": {
+   "titel": "Notenspiel Tamburin: Einstimmen",
+   "texte": 8,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "span.ns-gross",
+     "px": 27,
+     "gross": true,
+     "svg": false,
+     "p5": 3.27,
+     "min": 3.27,
+     "kontur": null,
+     "wert": 3.27,
+     "aa": true,
+     "aaa": false,
+     "fg": "255,255,255",
+     "bg": "217,115,26",
+     "anzahl": 1,
+     "beispiele": [
+      "schlagen"
+     ]
+    }
+   ]
+  },
+  "notenspiel-runde": {
+   "titel": "Notenspiel Triangel: Runde läuft",
+   "texte": 8,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "notenspiel-ergebnis": {
+   "titel": "Notenspiel Triangel: Ergebnis",
+   "texte": 14,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "notenspiel-kurbeln": {
+   "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+   "texte": 10,
+   "unterAA": 0,
+   "unterAAA": 2,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "span.ns-kb-zahl",
+     "px": 46.8,
+     "gross": true,
+     "svg": false,
+     "p5": 3.27,
+     "min": 3.27,
+     "kontur": null,
+     "wert": 3.27,
+     "aa": true,
+     "aaa": false,
+     "fg": "255,255,255",
+     "bg": "217,115,26",
+     "anzahl": 1,
+     "beispiele": [
+      "EINS"
+     ]
+    },
+    {
+     "sel": "button.ns-aktion.haupt[kennenlernen]",
+     "px": 18,
+     "gross": false,
+     "svg": false,
+     "p5": 4.78,
+     "min": 4.78,
+     "kontur": null,
+     "wert": 4.78,
+     "aa": true,
+     "aaa": false,
+     "fg": "255,255,255",
+     "bg": "42,111,219",
+     "anzahl": 1,
+     "beispiele": [
+      "Kennenlernen"
+     ]
+    }
+   ]
+  },
+  "plakat": {
+   "titel": "Plakat-Rätsel (Plakatwand)",
+   "texte": 5,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "small.fassung",
+     "px": 11,
+     "gross": false,
+     "svg": false,
+     "p5": 6.37,
+     "min": 6.37,
+     "kontur": null,
+     "wert": 6.37,
+     "aa": true,
+     "aaa": false,
+     "fg": "244,241,232",
+     "bg": "11,18,48",
+     "anzahl": 1,
+     "beispiele": [
+      "Version 0.38.1 vom 21.12.2026 · Entwicklungsstand "
+     ]
+    }
+   ]
+  },
+  "aktende": {
+   "titel": "Ende von Akt 1 (Fenster)",
+   "texte": 7,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "ende-tafel": {
+   "titel": "Ende des Spiels: Tafel „Ende“",
+   "texte": 1,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "abspann": {
+   "titel": "Abspann",
+   "texte": 12,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "p.abzeile",
+     "px": 20,
+     "gross": false,
+     "svg": false,
+     "p5": 6.79,
+     "min": 6.17,
+     "kontur": null,
+     "wert": 6.79,
+     "aa": true,
+     "aaa": false,
+     "fg": "239,230,204",
+     "bg": "66,64,59",
+     "anzahl": 1,
+     "beispiele": [
+      "Eigene Abschrift nach der Erstausgabe"
+     ]
+    }
+   ]
+  },
+  "reise-kapitel": {
+   "titel": "Alte Reise: Prolog",
+   "texte": 3,
+   "unterAA": 0,
+   "unterAAA": 0,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": []
+  },
+  "rechtliches": {
+   "titel": "rechtliches.html",
+   "texte": 17,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "p.klein",
+     "px": 14.4,
+     "gross": false,
+     "svg": false,
+     "p5": 6.12,
+     "min": 6.12,
+     "kontur": null,
+     "wert": 6.12,
+     "aa": true,
+     "aaa": false,
+     "fg": "95,95,95",
+     "bg": "251,250,247",
+     "anzahl": 1,
+     "beispiele": [
+      "Tschaikowsky-Abenteuer (Arbeitstitel), ein Lernspi"
+     ]
+    }
+   ]
+  },
+  "werkstatt-leistung": {
+   "titel": "werkstatt/leistung/index.html",
+   "texte": 11,
+   "unterAA": 0,
+   "unterAAA": 1,
+   "schlechtesteAA": [],
+   "schlechtesteAAA": [
+    {
+     "sel": "p.klein",
+     "px": 14.4,
+     "gross": false,
+     "svg": false,
+     "p5": 6.02,
+     "min": 6.02,
+     "kontur": null,
+     "wert": 6.02,
+     "aa": true,
+     "aaa": false,
+     "fg": "107,93,77",
+     "bg": "253,248,238",
+     "anzahl": 1,
+     "beispiele": [
+      "Dauert rund 20 Sekunden. Auf der Bühne läuft eine "
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "erzeugt": "2026-12-21T07:54:42.283Z",
+ "modul": "tastatur-ablauf",
+ "daten": {
+  "ablauf": [
+   {
+    "schritt": "Startseite: Tab bis „Los geht’s“",
+    "ok": true,
+    "ergebnis": "5 Mal Tab; Fokus: button „Los geht’s“"
+   },
+   {
+    "schritt": "Spielerwahl: Fokus nach dem Öffnen",
+    "ok": true,
+    "ergebnis": "[Fenster] button „Mädchen“"
+   },
+   {
+    "schritt": "Spielerwahl: Tab zu „Mädchen“",
+    "ok": true,
+    "ergebnis": "2 Mal Tab"
+   },
+   {
+    "schritt": "Anfangsszene: Fokus nach Wahl",
+    "ok": true,
+    "ergebnis": "body"
+   },
+   {
+    "schritt": "Anfangsszene: Sätze mit Enter weiter",
+    "ok": true,
+    "ergebnis": "2 Mal Enter bis zu den Antworten; Fokus in den Schritten: body"
+   },
+   {
+    "schritt": "Antworten: Fokus beim Erscheinen",
+    "ok": true,
+    "ergebnis": "button „1. Wer kommt denn da so eilig?“"
+   },
+   {
+    "schritt": "Anfangsszene bis zum Ende nur mit Tastatur",
+    "ok": true,
+    "ergebnis": "Flagge pip_da: true; Fokus: g „Tür zum Platz vor dem Theater“"
+   },
+   {
+    "schritt": "Freier Raum: Fokus nach der Szene",
+    "ok": true,
+    "ergebnis": "g „Tür zum Platz vor dem Theater“"
+   },
+   {
+    "schritt": "Raum: Tab bis zu einem Ort („Hausplan“ oder „Tür zum Büro“)",
+    "ok": true,
+    "ergebnis": "2 Mal Tab"
+   },
+   {
+    "schritt": "Ort angesprochen (Enter): beginnt ein Gespräch",
+    "ok": true,
+    "ergebnis": "Fokus: body"
+   },
+   {
+    "schritt": "Gespräch zu Ende, Fokus danach",
+    "ok": true,
+    "ergebnis": "g „Hausplan“"
+   },
+   {
+    "schritt": "Tasche mit Taste T geöffnet",
+    "ok": true,
+    "ergebnis": "Fokus: [Fenster] button „✕ Schließen“"
+   },
+   {
+    "schritt": "Escape schließt die Tasche, Fokus danach",
+    "ok": true,
+    "ergebnis": "button „Tasche, 0 Gegenstände“"
+   },
+   {
+    "schritt": "Notizbuch mit Taste N geöffnet",
+    "ok": true,
+    "ergebnis": "Fokus: [Fenster] button „🎵 Melodien“"
+   },
+   {
+    "schritt": "Notizbuch: Reiter mit Pfeil rechts",
+    "ok": true,
+    "ergebnis": "🎵 Melodien → 🎻 Instrumente → 📜 Notenblätter → ❓ Fragen → 📖 Gelernt (2)"
+   },
+   {
+    "schritt": "Escape schließt das Notizbuch, Fokus danach",
+    "ok": true,
+    "ergebnis": "button „Notizbuch öffnen“"
+   }
+  ],
+  "raetsel": {
+   "Notenblatt-Puzzle: nur Tastatur (Pfeile, R, Enter)": {
+    "ok": true,
+    "zuege": 6,
+    "sekunden": 2
+   },
+   "Notenspiel Triangel: Runde mit Leertaste": {
+    "ok": true,
+    "phaseAmEnde": "ruhe",
+    "sekunden": 37
+   },
+   "Ordnen: Karten mit Pfeiltasten": {
+    "ok": true,
+    "sekunden": 1
+   },
+   "Harfe stimmen: Auswahl und Knöpfe mit Tastatur erreichbar": {
+    "ok": true,
+    "stationen": [
+     "[Fenster] g „Saite 2 von 4, noch nicht gestimmt“",
+     "[Fenster] g „Saite 3 von 4, noch nicht gestimmt“",
+     "[Fenster] g „Saite 4 von 4, noch nicht gestimmt“",
+     "[Fenster] button „straffer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein“",
+     "[Fenster] button „lockerer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fein“",
+     "[Fenster] button „Die Saite stimmt!“",
+     "[Fenster] button „Zupfen“",
+     "[Fenster] button „Stimmgabel“",
+     "[Fenster] button „Beide zusammen“"
+    ],
+    "sekunden": 0
+   },
+   "Kurbeln im Takt: vier Pfeiltasten": {
+    "ok": true,
+    "takte": 16,
+    "sekunden": 13
+   }
+  },
+  "seitenfehler": []
+ }
+}

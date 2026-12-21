@@ -1,0 +1,241 @@
+{
+ "erzeugt": "2026-12-21T08:38:56.172Z",
+ "modul": "labelinname",
+ "daten": {
+  "start": {
+   "titel": "Startseite",
+   "abweichend": []
+  },
+  "start-neuigkeiten": {
+   "titel": "Startseite, „Was ist neu?“ geöffnet",
+   "abweichend": []
+  },
+  "info": {
+   "titel": "Info (Hinweise der Startseite)",
+   "abweichend": []
+  },
+  "spielstand-schranke": {
+   "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+   "abweichend": []
+  },
+  "ueben": {
+   "titel": "Üben (alte Reise, Übungsseite)",
+   "abweichend": []
+  },
+  "notenmappe": {
+   "titel": "Notenmappe (alte Reise)",
+   "abweichend": []
+  },
+  "spielerwahl": {
+   "titel": "Spielerwahl (neues Spiel)",
+   "abweichend": []
+  },
+  "foyer-anfang": {
+   "titel": "Foyer, Anfangsszene (Sprechblase)",
+   "abweichend": []
+  },
+  "gespraech-antworten": {
+   "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+   "abweichend": []
+  },
+  "foyer": {
+   "titel": "Raum Foyer (frei)",
+   "abweichend": []
+  },
+  "markt": {
+   "titel": "Raum Markt (frei)",
+   "abweichend": []
+  },
+  "ballettsaal": {
+   "titel": "Raum Ballettsaal (frei)",
+   "abweichend": []
+  },
+  "markt-tippstellen": {
+   "titel": "Raum Markt mit „Tippstellen zeigen“",
+   "abweichend": []
+  },
+  "tasche": {
+   "titel": "Tasche geöffnet (drei Gegenstände)",
+   "abweichend": []
+  },
+  "gegenstand": {
+   "titel": "Ansicht eines Gegenstands",
+   "abweichend": []
+  },
+  "notizbuch": {
+   "titel": "Notizbuch (erster Reiter)",
+   "abweichend": [
+    {
+     "sel": "#nbp",
+     "sichtbar": "melodienmarsch ich summe es mitspielen q",
+     "name": "🎵 Melodien (3)"
+    }
+   ]
+  },
+  "karte": {
+   "titel": "Karte (Stadtplan)",
+   "abweichend": []
+  },
+  "raetsel-zuordnen": {
+   "titel": "Rätsel Zuordnen",
+   "abweichend": [
+    {
+     "sel": "#zw-k_wald",
+     "sichtbar": "bitte wa hlen weit und schwingend wirbel",
+     "name": "Der verschneite Wald: wie klingt die Musik?"
+    },
+    {
+     "sel": "#zw-k_schloss",
+     "sichtbar": "bitte wa hlen weit und schwingend wirbel",
+     "name": "Das Zuckerschloss: wie klingt die Musik?"
+    },
+    {
+     "sel": "#zw-k_fest",
+     "sichtbar": "bitte wa hlen weit und schwingend wirbel",
+     "name": "Der Festsaal: wie klingt die Musik?"
+    },
+    {
+     "sel": "#zw-k_blumen",
+     "sichtbar": "bitte wa hlen weit und schwingend wirbel",
+     "name": "Der Blumengarten: wie klingt die Musik?"
+    }
+   ]
+  },
+  "raetsel-ordnen": {
+   "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+   "abweichend": []
+  },
+  "raetsel-dirigent": {
+   "titel": "Rätsel Dirigieren (Regler)",
+   "abweichend": []
+  },
+  "raetsel-puzzle": {
+   "titel": "Notenblatt-Puzzle (Tisch)",
+   "abweichend": []
+  },
+  "raetsel-harfe": {
+   "titel": "Harfe stimmen (Instrumentenbauer)",
+   "abweichend": []
+  },
+  "notenspiel-start": {
+   "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+   "abweichend": [
+    {
+     "sel": "button.ns-knopf.k0",
+     "sichtbar": "rasseln f",
+     "name": "rasseln, Tamburin, Taste F"
+    },
+    {
+     "sel": "button.ns-knopf.k1",
+     "sichtbar": "schlagen j",
+     "name": "schlagen, Tamburin, Taste J (auch Leertaste)"
+    }
+   ]
+  },
+  "notenspiel-angebot": {
+   "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+   "abweichend": [
+    {
+     "sel": "button.ns-knopf.k0",
+     "sichtbar": "spielen leertaste",
+     "name": "spielen, Flöte, Taste Leertaste"
+    }
+   ]
+  },
+  "notenspiel-einstimmen": {
+   "titel": "Notenspiel Tamburin: Einstimmen",
+   "abweichend": [
+    {
+     "sel": "button.ns-knopf.k0",
+     "sichtbar": "rasseln f",
+     "name": "rasseln, Tamburin, Taste F"
+    },
+    {
+     "sel": "button.ns-knopf.k1",
+     "sichtbar": "schlagen j",
+     "name": "schlagen, Tamburin, Taste J (auch Leertaste)"
+    }
+   ]
+  },
+  "notenspiel-runde": {
+   "titel": "Notenspiel Triangel: Runde läuft",
+   "abweichend": [
+    {
+     "sel": "button.ns-knopf.k0",
+     "sichtbar": "schlagen leertaste",
+     "name": "schlagen, Triangel, Taste Leertaste"
+    }
+   ]
+  },
+  "notenspiel-ergebnis": {
+   "titel": "Notenspiel Triangel: Ergebnis",
+   "abweichend": [
+    {
+     "sel": "button.ns-knopf.k0",
+     "sichtbar": "schlagen leertaste",
+     "name": "schlagen, Triangel, Taste Leertaste"
+    }
+   ]
+  },
+  "notenspiel-kurbeln": {
+   "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+   "abweichend": [
+    {
+     "sel": "button.ns-kb.kb0",
+     "sichtbar": "eins",
+     "name": "Kurbel oben, Zählzeit 1, Pfeiltaste nach oben"
+    }
+   ]
+  },
+  "plakat": {
+   "titel": "Plakat-Rätsel (Plakatwand)",
+   "abweichend": []
+  },
+  "aktende": {
+   "titel": "Ende von Akt 1 (Fenster)",
+   "abweichend": []
+  },
+  "ende-tafel": {
+   "titel": "Ende des Spiels: Tafel „Ende“",
+   "abweichend": []
+  },
+  "abspann": {
+   "titel": "Abspann",
+   "abweichend": [
+    {
+     "sel": "#abfenster",
+     "sichtbar": "tschaikowski und der nussknackerein musi",
+     "name": "Abspann, mit den Pfeiltasten blättern"
+    }
+   ]
+  },
+  "reise-kapitel": {
+   "titel": "Alte Reise: Prolog",
+   "abweichend": []
+  },
+  "rechtliches": {
+   "titel": "rechtliches.html",
+   "abweichend": []
+  },
+  "werkstatt-leistung": {
+   "titel": "werkstatt/leistung/index.html",
+   "abweichend": []
+  },
+  "__gleicheKennungVerschiedeneNamen": [
+   {
+    "kennung": "#tasche",
+    "namen": [
+     "Tasche, 0 Gegenstände",
+     "Tasche, 1 Gegenstand"
+    ]
+   },
+   {
+    "kennung": "[zu]",
+    "namen": [
+     "✕ Schließen",
+     "Weiter"
+    ]
+   }
+  ]
+ }
+}

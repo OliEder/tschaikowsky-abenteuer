@@ -1,0 +1,113 @@
+{
+ "erzeugt": "2026-12-21T07:53:20.346Z",
+ "modul": "ton",
+ "daten": {
+  "startseite_ohneBedienung": [],
+  "anfangsszene_ersterSatz": {
+   "sprachaufnahmen": [
+    {
+     "t": 151,
+     "quelle": "audio/vo/d3f2a9a0.mp3",
+     "volume": 1,
+     "loop": false,
+     "art": "audio"
+    }
+   ],
+   "textSichtbar": "ErzählerinSankt Petersburg, im Dezember. Im Foyer des Mariinski-Theaters ist es warm und hell.",
+   "muteKnopf": {
+    "name": "Ton an oder aus",
+    "pressed": null,
+    "text": "🔊"
+   }
+  },
+  "markt_nach14s": {
+   "gestartet": [
+    {
+     "t": 55,
+     "quelle": "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAI",
+     "volume": 1,
+     "loop": false,
+     "art": "audio"
+    },
+    {
+     "t": 115,
+     "quelle": "audio/atmo/wind.mp3",
+     "volume": 0.00075,
+     "loop": true,
+     "art": "audio"
+    },
+    {
+     "t": 115,
+     "quelle": "audio/atmo/gemurmel.mp3",
+     "volume": 0.00105,
+     "loop": true,
+     "art": "audio"
+    }
+   ],
+   "atmo": {
+    "raum": "markt",
+    "bedient": true,
+    "versteckt": false,
+    "vorrang": 1,
+    "vorrangZiel": 1,
+    "einzel": null,
+    "naechsteInS": 20.9,
+    "fehlt": [],
+    "kanal": {
+     "wind": {
+      "lautstaerke": 0.25,
+      "spielt": true,
+      "anteil": 0.25,
+      "ziel": 0.25,
+      "defekt": false,
+      "einzel": false
+     },
+     "gemurmel": {
+      "lautstaerke": 0.35,
+      "spielt": true,
+      "anteil": 0.35,
+      "ziel": 0.35,
+      "defekt": false,
+      "einzel": false
+     }
+    }
+   }
+  },
+  "markt_nachMute": {
+   "neuGestartet": 0,
+   "atmo": {
+    "raum": "markt",
+    "bedient": true,
+    "versteckt": false,
+    "vorrang": 1,
+    "vorrangZiel": 1,
+    "einzel": null,
+    "naechsteInS": 14.9,
+    "fehlt": [],
+    "kanal": {
+     "wind": {
+      "lautstaerke": 0,
+      "spielt": false,
+      "anteil": 0.25,
+      "ziel": 0.25,
+      "defekt": false,
+      "einzel": false
+     },
+     "gemurmel": {
+      "lautstaerke": 0,
+      "spielt": false,
+      "anteil": 0.35,
+      "ziel": 0.35,
+      "defekt": false,
+      "einzel": false
+     }
+    }
+   },
+   "muteKnopf": {
+    "name": "Ton an oder aus",
+    "pressed": null,
+    "text": "🔇"
+   }
+  }
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "erzeugt": "2026-12-21T07:53:30.638Z",
+ "modul": "live",
+ "daten": {
+  "anfangsszene": {
+   "liveEintraege": [
+    "#p[polite]: ErzählerinSankt Petersburg, im Dezember. Im Foyer des Mariinski-Theaters ist es warm und h",
+    "#p[polite]: ErzählerinDu tanzt in der Kindergruppe. Heute wird das neue Ballett „Der Nussknacker“ gepr",
+    "#p[polite]: Erzählerin1. Wer kommt denn da so eilig?"
+   ],
+   "sprechblasenSichtbar": [
+    "ErzählerinSankt Petersburg, im Dezember. Im Foyer des Mariinski-Theate",
+    "ErzählerinDu tanzt in der Kindergruppe. Heute wird das neue Ballett „D"
+   ],
+   "liveVerlauf": [
+    1,
+    2
+   ]
+  },
+  "tasche": {
+   "beimOeffnen": {
+    "live": [],
+    "fokus": "Halbes Notenblatt vom Markt"
+   },
+   "nachEscapeFokus": "Tasche, 2 Gegenstände"
+  },
+  "zuordnen_falsch": {
+   "live": [
+    "#zfrage[polite]: BühnenbauerHm, hör noch einmal hin. Im Wald wirbeln die Schneeflocken leise, im Festsaal h"
+   ],
+   "zeilen": [
+    {
+     "klasse": "zpaar stimmtnicht",
+     "zok": "none",
+     "zokText": "",
+     "rahmen": "rgb(192, 57, 43)"
+    },
+    {
+     "klasse": "zpaar stimmtnicht",
+     "zok": "none",
+     "zokText": "",
+     "rahmen": "rgb(192, 57, 43)"
+    },
+    {
+     "klasse": "zpaar stimmt",
+     "zok": "none",
+     "zokText": "",
+     "rahmen": "rgb(46, 125, 50)"
+    },
+    {
+     "klasse": "zpaar stimmtnicht",
+     "zok": "none",
+     "zokText": "",
+     "rahmen": "rgb(192, 57, 43)"
+    }
+   ]
+  },
+  "ordnen_geloest": {
+   "live": [
+    "#p[polite]: TschaikowskiGenau so war es! Und sieh mal: Im Album liegt ein Notenstück.⏭"
+   ],
+   "fenster": {
+    "sprechblase": "TschaikowskiGenau so war es! Und sieh mal: Im Album liegt ein Notenstück.",
+    "fenster": []
+   }
+  },
+  "raumwechsel": {
+   "vorher": "🧭 Foyer des Theaters",
+   "nachher": "🧭 Vor dem Mariinski-Theater",
+   "live": [],
+   "fokus": "Plakat",
+   "dokumentTitel": "Tschaikowski und der Nussknacker – Musik-Abenteuer"
+  }
+ }
+}

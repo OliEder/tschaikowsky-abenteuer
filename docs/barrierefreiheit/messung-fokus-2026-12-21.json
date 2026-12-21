@@ -1,0 +1,1780 @@
+{
+ "erzeugt": "2026-12-21T08:05:19.535Z",
+ "modul": "fokus",
+ "daten": {
+  "start": {
+   "titel": "Startseite",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 9,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "button.vers Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140"
+   },
+   "umschaltTabVomEnde": "button.vers Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140",
+   "stationen": [
+    "button: Reise [button.on] Δ1488px (davon ≥3:1 1427)",
+    "button: Üben [button] Δ1480px (davon ≥3:1 1419)",
+    "button: Notenmappe [button] Δ1488px (davon ≥3:1 1427)",
+    "button: Info [button] Δ1480px (davon ≥3:1 1420)",
+    "button: Los geht’s [#weltgo] Δ3409px (davon ≥3:1 3370)",
+    "button: Verstanden [#neuok] Δ3409px (davon ≥3:1 3371)",
+    "button: Alles ansehen [#neualles] Δ3409px (davon ≥3:1 3371)",
+    "button: ▶️PrologDer gestohlene Zauber [button.chap] Δ1955px (davon ≥3:1 1916)",
+    "button: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140 [button.vers] Δ3392px (davon ≥3:1 3392)"
+   ]
+  },
+  "start-neuigkeiten": {
+   "titel": "Startseite, „Was ist neu?“ geöffnet",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 49,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "summary Version 0.38.1 vom 21.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 830,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.38.0 vom 21.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.37.0 vom 21.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.36.0 vom 21.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 841,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.35.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.34.0 vom 20.12.2026",
+     "geaendertePx": 1679,
+     "davonKontrast3zu1": 444,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.33.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.32.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.31.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.30.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.29.2 vom 19.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.29.1 vom 19.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.29.0 vom 19.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.28.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.27.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.26.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.25.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.24.0-alpha vom 18.12.2026",
+     "geaendertePx": 1679,
+     "davonKontrast3zu1": 444,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.23.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.22.1-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "a EBSCO: First Performance (englisch)"
+   },
+   "umschaltTabVomEnde": "a EBSCO: First Performance (englisch)",
+   "stationen": [
+    "summary: Version 0.38.1 vom 21.12.2026 [summary] Δ2470px (davon ≥3:1 830)",
+    "summary: Version 0.38.0 vom 21.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.37.0 vom 21.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.36.0 vom 21.12.2026 [summary] Δ2470px (davon ≥3:1 841)",
+    "summary: Version 0.35.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.34.0 vom 20.12.2026 [summary] Δ1679px (davon ≥3:1 444)",
+    "summary: Version 0.33.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.32.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.31.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.30.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.29.2 vom 19.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.29.1 vom 19.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.29.0 vom 19.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.28.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.27.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.26.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.25.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.24.0-alpha vom 18.12.2026 [summary] Δ1679px (davon ≥3:1 444)",
+    "summary: Version 0.23.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.22.1-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.22.0-alpha vom 17.12.2026 [summary]",
+    "summary: Version 0.21.0-alpha vom 17.12.2026 [summary]",
+    "summary: Version 0.20.1-alpha vom 17.12.2026 [summary]",
+    "summary: Version 0.20.0-alpha vom 17.12.2026 [summary]",
+    "summary: Version 0.19.1-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.19.0-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.18.1-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.18.0-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.17.0-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.16.0 vom 16.12.2026 [summary]",
+    "summary: Version 0.15.0 vom 16.12.2026 [summary]",
+    "summary: Version 0.14.0 vom 16.12.2026 [summary]",
+    "summary: Version 0.13.0 vom 15.12.2026 [summary]",
+    "summary: Version 0.12.0 vom 15.12.2026 [summary]",
+    "button: Spielstand mitnehmen oder einfügen [#spauf]",
+    "summary: Alle Aufnahmen mit Urhebern und Lizenzen [summary]",
+    "link: Datenschutzhinweis [a]",
+    "link: Impressum [a]",
+    "button: Dialoge laufen von selbst: aus [#au]",
+    "button: Spiele langsamer: aus [#sl]",
+    "button: Alle Kapitel freischalten [#op]",
+    "button: Spielstand löschen [#rs]",
+    "link: Klexikon: Peter Tschaikowski [a]",
+    "link: Klexikon: Ballett [a]",
+    "link: Klexikon: Orchester [a]",
+    "link: Klexikon: Streichinstrument [a]",
+    "link: Bachtrack: Der Nussknacker [a]",
+    "link: WILL Clef Notes: The Nutcracker (englisch) [a]",
+    "link: EBSCO: First Performance (englisch) [a]"
+   ]
+  },
+  "info": {
+   "titel": "Info (Hinweise der Startseite)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 49,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "summary Version 0.38.1 vom 21.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 830,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.38.0 vom 21.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.37.0 vom 21.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.36.0 vom 21.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 841,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.35.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.34.0 vom 20.12.2026",
+     "geaendertePx": 1679,
+     "davonKontrast3zu1": 444,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.33.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.32.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.31.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.30.0 vom 20.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.29.2 vom 19.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.29.1 vom 19.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.29.0 vom 19.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.28.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.27.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.26.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.25.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.24.0-alpha vom 18.12.2026",
+     "geaendertePx": 1679,
+     "davonKontrast3zu1": 444,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.23.0-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    },
+    {
+     "ziel": "summary Version 0.22.1-alpha vom 18.12.2026",
+     "geaendertePx": 2470,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 1648
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "a EBSCO: First Performance (englisch)"
+   },
+   "umschaltTabVomEnde": "a EBSCO: First Performance (englisch)",
+   "stationen": [
+    "summary: Version 0.38.1 vom 21.12.2026 [summary] Δ2470px (davon ≥3:1 830)",
+    "summary: Version 0.38.0 vom 21.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.37.0 vom 21.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.36.0 vom 21.12.2026 [summary] Δ2470px (davon ≥3:1 841)",
+    "summary: Version 0.35.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.34.0 vom 20.12.2026 [summary] Δ1679px (davon ≥3:1 444)",
+    "summary: Version 0.33.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.32.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.31.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.30.0 vom 20.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.29.2 vom 19.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.29.1 vom 19.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.29.0 vom 19.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.28.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.27.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.26.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.25.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.24.0-alpha vom 18.12.2026 [summary] Δ1679px (davon ≥3:1 444)",
+    "summary: Version 0.23.0-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.22.1-alpha vom 18.12.2026 [summary] Δ2470px (davon ≥3:1 840)",
+    "summary: Version 0.22.0-alpha vom 17.12.2026 [summary]",
+    "summary: Version 0.21.0-alpha vom 17.12.2026 [summary]",
+    "summary: Version 0.20.1-alpha vom 17.12.2026 [summary]",
+    "summary: Version 0.20.0-alpha vom 17.12.2026 [summary]",
+    "summary: Version 0.19.1-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.19.0-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.18.1-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.18.0-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.17.0-alpha vom 16.12.2026 [summary]",
+    "summary: Version 0.16.0 vom 16.12.2026 [summary]",
+    "summary: Version 0.15.0 vom 16.12.2026 [summary]",
+    "summary: Version 0.14.0 vom 16.12.2026 [summary]",
+    "summary: Version 0.13.0 vom 15.12.2026 [summary]",
+    "summary: Version 0.12.0 vom 15.12.2026 [summary]",
+    "button: Spielstand mitnehmen oder einfügen [#spauf]",
+    "summary: Alle Aufnahmen mit Urhebern und Lizenzen [summary]",
+    "link: Datenschutzhinweis [a]",
+    "link: Impressum [a]",
+    "button: Dialoge laufen von selbst: aus [#au]",
+    "button: Spiele langsamer: aus [#sl]",
+    "button: Alle Kapitel freischalten [#op]",
+    "button: Spielstand löschen [#rs]",
+    "link: Klexikon: Peter Tschaikowski [a]",
+    "link: Klexikon: Ballett [a]",
+    "link: Klexikon: Orchester [a]",
+    "link: Klexikon: Streichinstrument [a]",
+    "link: Bachtrack: Der Nussknacker [a]",
+    "link: WILL Clef Notes: The Nutcracker (englisch) [a]",
+    "link: EBSCO: First Performance (englisch) [a]"
+   ]
+  },
+  "spielstand-schranke": {
+   "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 3,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "button.btn Prüfen"
+   },
+   "umschaltTabVomEnde": "button.btn Prüfen",
+   "stationen": [
+    "textbox: Was ist 14 × 19 − 66? [#spa1] Δ2547px (davon ≥3:1 2505)",
+    "textbox: Was ist 18 × 16 + 14? [#spa2] Δ2547px (davon ≥3:1 2505)",
+    "button: Prüfen [button.btn] Δ3413px (davon ≥3:1 3375)"
+   ]
+  },
+  "ueben": {
+   "titel": "Üben (alte Reise, Übungsseite)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 8,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "button.btn.alt[lex] 📖 Instrumente und Tänze nachschlagen"
+   },
+   "umschaltTabVomEnde": "button.btn.alt[lex] 📖 Instrumente und Tänze nachschlagen",
+   "stationen": [
+    "button: Notenmappe [button] Δ1488px (davon ≥3:1 1427)",
+    "button: Info [button] Δ1480px (davon ≥3:1 1420)",
+    "button: ❓ Alle 24 Fragen [button.btn[quiz]] Δ3409px (davon ≥3:1 3371)",
+    "button: 🎧 Instrumente am Klang erkennen [button.btn[klang]] Δ3414px (davon ≥3:1 3374)",
+    "button: 🗂️ Instrumente nach Familien ordnen [button.btn[fam]] Δ3409px (davon ≥3:1 3371)",
+    "button: 🃏 Klang-Memory [button.btn[memory]] Δ3409px (davon ≥3:1 3371)",
+    "button: 💃 Tänze am Klang erkennen [button.btn[tanz]] Δ3409px (davon ≥3:1 3371)",
+    "button: 📖 Instrumente und Tänze nachschlagen [button.btn.alt[lex]] Δ3409px (davon ≥3:1 3371)"
+   ]
+  },
+  "notenmappe": {
+   "titel": "Notenmappe (alte Reise)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 3,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#pr Drucken"
+   },
+   "umschaltTabVomEnde": "#pr Drucken",
+   "stationen": [
+    "button: Info [button] Δ1485px (davon ≥3:1 1420)",
+    "button: Alle Blätter zeigen [#all] Δ1940px (davon ≥3:1 1862)",
+    "button: Drucken [#pr] Δ1268px (davon ≥3:1 1190)"
+   ]
+  },
+  "spielerwahl": {
+   "titel": "Spielerwahl (neues Spiel)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 2,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 1,
+    "schliesst": false,
+    "fokusDanach": "button.btn[junge] Junge"
+   },
+   "umschaltTabVomEnde": "button.btn[junge] Junge",
+   "stationen": [
+    "button: Mädchen [button.btn[maedchen]] Δ3873px (davon ≥3:1 3835)",
+    "button: Junge [button.btn[junge]] Δ3873px (davon ≥3:1 3834)"
+   ]
+  },
+  "foyer-anfang": {
+   "titel": "Foyer, Anfangsszene (Sprechblase)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 10,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#nx Weiter"
+   },
+   "umschaltTabVomEnde": "#nx Weiter",
+   "stationen": [
+    "button: Zurück zur Übersicht [#sbk] Δ689px (davon ≥3:1 632)",
+    "button: Anhalten [#pz] Δ691px (davon ≥3:1 634)",
+    "button: Tippstellen zeigen [#tipps] Δ690px (davon ≥3:1 632)",
+    "button: Noch einmal vorlesen [#rp] Δ690px (davon ≥3:1 632)",
+    "button: Ton an oder aus [#mute] Δ689px (davon ≥3:1 632)",
+    "button: Vollbild [#fs] Δ690px (davon ≥3:1 632)",
+    "button: Tür zum Platz vor dem Theater [g.sp.obj[eingangstuer]] Δ12391px (davon ≥3:1 3741)",
+    "button: Tür zum Büro [g.sp.obj[buerotuer]] Δ14912px (davon ≥3:1 4901)",
+    "button: Tschaikowski [g.sp.fig[tsch_anfang]] Δ31589px (davon ≥3:1 10187)",
+    "button: Weiter [#nx] Δ1239px (davon ≥3:1 1162)"
+   ]
+  },
+  "gespraech-antworten": {
+   "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 1,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "button.opt 1. Wer kommt denn da so eilig?"
+   },
+   "umschaltTabVomEnde": "button.opt 1. Wer kommt denn da so eilig?",
+   "stationen": [
+    "button: 1. Wer kommt denn da so eilig? [button.opt] Δ3421px (davon ≥3:1 3384)"
+   ]
+  },
+  "foyer": {
+   "titel": "Raum Foyer (frei)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 18,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [
+    {
+     "ziel": "#piptipp Pip um Hilfe bitten",
+     "verdeckt": "1 von 1"
+    }
+   ],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#nbbtn Notizbuch öffnen"
+   },
+   "umschaltTabVomEnde": "#nbbtn Notizbuch öffnen",
+   "stationen": [
+    "button: Zurück zur Übersicht [#sbk] Δ689px (davon ≥3:1 632)",
+    "button: Tippstellen zeigen [#tipps] Δ692px (davon ≥3:1 631)",
+    "button: Noch einmal vorlesen [#rp] Δ690px (davon ≥3:1 632)",
+    "button: Ton an oder aus [#mute] Δ690px (davon ≥3:1 632)",
+    "button: Vollbild [#fs] Δ690px (davon ≥3:1 632)",
+    "button: Pip um Hilfe bitten [#piptipp] Δ9709px (davon ≥3:1 2535) VERDECKT",
+    "button: Tür zum Platz vor dem Theater [g.sp.obj[eingangstuer]] Δ12391px (davon ≥3:1 3741)",
+    "button: Garderobe [g.sp.obj[garderobe]] Δ14802px (davon ≥3:1 4572)",
+    "button: Hausplan [g.sp.obj[hausplan]] Δ15819px (davon ≥3:1 4630)",
+    "button: Tür zum Büro [g.sp.obj[buerotuer]] Δ14912px (davon ≥3:1 4901)",
+    "button: Tür zum Ballettsaal [g.sp.obj[ballettsaal]] Δ14513px (davon ≥3:1 5190)",
+    "button: Tür zur Bühne [g.sp.obj[buehne]] Δ14803px (davon ≥3:1 4488)",
+    "button: Tür zum Zuschauerraum [g.sp.obj[zuschauerraum]] Δ9958px (davon ≥3:1 2948)",
+    "button: Stadtplan öffnen [button.slot.plan[karte]] Δ1737px (davon ≥3:1 1116)",
+    "button: Tasche, 0 Gegenstände [#tasche] Δ1029px (davon ≥3:1 675)",
+    "button: Hand: leer [#hand] Δ860px (davon ≥3:1 434)",
+    "button: Pip um einen Tipp bitten [#pip] Δ969px (davon ≥3:1 605)",
+    "button: Notizbuch öffnen [#nbbtn] Δ1109px (davon ≥3:1 577)"
+   ]
+  },
+  "markt": {
+   "titel": "Raum Markt (frei)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 16,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [
+    {
+     "ziel": "#piptipp Pip um Hilfe bitten",
+     "verdeckt": "1 von 1"
+    }
+   ],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#nbbtn Notizbuch öffnen"
+   },
+   "umschaltTabVomEnde": "#nbbtn Notizbuch öffnen",
+   "stationen": [
+    "button: Zurück zur Übersicht [#sbk] Δ689px (davon ≥3:1 632)",
+    "button: Tippstellen zeigen [#tipps] Δ693px (davon ≥3:1 632)",
+    "button: Noch einmal vorlesen [#rp] Δ690px (davon ≥3:1 632)",
+    "button: Ton an oder aus [#mute] Δ690px (davon ≥3:1 632)",
+    "button: Vollbild [#fs] Δ690px (davon ≥3:1 632)",
+    "button: Pip um Hilfe bitten [#piptipp] Δ14643px (davon ≥3:1 1090) VERDECKT",
+    "button: Nussknacker [g.sp.obj[hebel]] Δ14494px (davon ≥3:1 4209)",
+    "button: Marktstand [g.sp[stand]] Δ14811px (davon ≥3:1 4417)",
+    "button: Drehorgel [g.sp.obj[drehorgel]] Δ9306px (davon ≥3:1 3140)",
+    "button: Drehorgelspieler [g.sp.obj[spieler]] Δ11250px (davon ≥3:1 3076)",
+    "button: Weg zur Stadt [g.sp.obj[wegweiser]] Δ14946px (davon ≥3:1 4890)",
+    "button: Stadtplan öffnen [button.slot.plan[karte]] Δ1737px (davon ≥3:1 883)",
+    "button: Tasche, 0 Gegenstände [#tasche] Δ1028px (davon ≥3:1 792)",
+    "button: Hand: leer [#hand] Δ862px (davon ≥3:1 775)",
+    "button: Pip um einen Tipp bitten [#pip] Δ970px (davon ≥3:1 695)",
+    "button: Notizbuch öffnen [#nbbtn] Δ1099px (davon ≥3:1 641)"
+   ]
+  },
+  "ballettsaal": {
+   "titel": "Raum Ballettsaal (frei)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 18,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [
+    {
+     "ziel": "g.sp.obj[klavier] Klavier",
+     "verdeckt": "2 von 5"
+    }
+   ],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#nbbtn Notizbuch öffnen"
+   },
+   "umschaltTabVomEnde": "#nbbtn Notizbuch öffnen",
+   "stationen": [
+    "button: Zurück zur Übersicht [#sbk] Δ689px (davon ≥3:1 632)",
+    "button: Tippstellen zeigen [#tipps] Δ690px (davon ≥3:1 632)",
+    "button: Noch einmal vorlesen [#rp] Δ690px (davon ≥3:1 632)",
+    "button: Ton an oder aus [#mute] Δ690px (davon ≥3:1 632)",
+    "button: Vollbild [#fs] Δ690px (davon ≥3:1 632)",
+    "button: Pip um Hilfe bitten [#piptipp] Δ13395px (davon ≥3:1 4130)",
+    "button: Weg zum Foyer [g.sp.obj[tuer]] Δ9317px (davon ≥3:1 2602)",
+    "button: Bank mit Ballettschuhen [g.sp.obj[bank]] Δ8730px (davon ≥3:1 2479)",
+    "button: Klavier [g.sp.obj[klavier]] Δ7172px (davon ≥3:1 2096) VERDECKT",
+    "button: Pianist [g.sp.fig[korrepetitor]] Δ30879px (davon ≥3:1 9432)",
+    "button: Warja [g.sp.fig[warja]] Δ31820px (davon ≥3:1 10427)",
+    "button: Kolja [g.sp.fig[kolja]] Δ29239px (davon ≥3:1 9754)",
+    "button: Sonja [g.sp.fig[sonja]] Δ32220px (davon ≥3:1 10201)",
+    "button: Stadtplan öffnen [button.slot.plan[karte]] Δ1738px (davon ≥3:1 1063)",
+    "button: Tasche, 0 Gegenstände [#tasche] Δ1028px (davon ≥3:1 689)",
+    "button: Hand: leer [#hand] Δ865px (davon ≥3:1 789)",
+    "button: Pip um einen Tipp bitten [#pip] Δ976px (davon ≥3:1 826)",
+    "button: Notizbuch öffnen [#nbbtn] Δ1093px (davon ≥3:1 610)"
+   ]
+  },
+  "markt-tippstellen": {
+   "titel": "Raum Markt mit „Tippstellen zeigen“",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 16,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [
+    {
+     "ziel": "#piptipp Pip um Hilfe bitten",
+     "verdeckt": "1 von 1"
+    }
+   ],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "#piptipp Pip um Hilfe bitten",
+     "geaendertePx": 7159,
+     "davonKontrast3zu1": 42,
+     "noetigPx": 1062
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#nbbtn Notizbuch öffnen"
+   },
+   "umschaltTabVomEnde": "#nbbtn Notizbuch öffnen",
+   "stationen": [
+    "button: Zurück zur Übersicht [#sbk] Δ689px (davon ≥3:1 632)",
+    "button: Tippstellen zeigen [#tipps] Δ693px (davon ≥3:1 632)",
+    "button: Noch einmal vorlesen [#rp] Δ690px (davon ≥3:1 632)",
+    "button: Ton an oder aus [#mute] Δ690px (davon ≥3:1 632)",
+    "button: Vollbild [#fs] Δ690px (davon ≥3:1 632)",
+    "button: Pip um Hilfe bitten [#piptipp] Δ7159px (davon ≥3:1 42) VERDECKT",
+    "button: Nussknacker [g.sp.obj[hebel]] Δ11954px (davon ≥3:1 2662)",
+    "button: Marktstand [g.sp[stand]] Δ10050px (davon ≥3:1 3093)",
+    "button: Drehorgel [g.sp.obj[drehorgel]] Δ8166px (davon ≥3:1 1778)",
+    "button: Drehorgelspieler [g.sp.obj[spieler]] Δ9977px (davon ≥3:1 1110)",
+    "button: Weg zur Stadt [g.sp.obj[wegweiser]] Δ12965px (davon ≥3:1 2825)",
+    "button: Stadtplan öffnen [button.slot.plan[karte]] Δ1737px (davon ≥3:1 883)",
+    "button: Tasche, 0 Gegenstände [#tasche] Δ1028px (davon ≥3:1 792)",
+    "button: Hand: leer [#hand] Δ862px (davon ≥3:1 775)",
+    "button: Pip um einen Tipp bitten [#pip] Δ970px (davon ≥3:1 695)",
+    "button: Notizbuch öffnen [#nbbtn] Δ1099px (davon ≥3:1 641)"
+   ]
+  },
+  "tasche": {
+   "titel": "Tasche geöffnet (drei Gegenstände)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 3,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "#tasche Tasche, 2 Gegenstände"
+   },
+   "umschaltTabVomEnde": "button.ding[triangel] Triangel",
+   "stationen": [
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1584px (davon ≥3:1 1140)",
+    "listitem: Halbes Notenblatt vom Markt [button.ding[blatt_a]] Δ28704px (davon ≥3:1 4154)",
+    "listitem: Triangel [button.ding[triangel]] Δ47924px (davon ≥3:1 4183)"
+   ]
+  },
+  "gegenstand": {
+   "titel": "Ansicht eines Gegenstands",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 2,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "#tasche Tasche, 2 Gegenstände"
+   },
+   "umschaltTabVomEnde": "button.btn.sm[zu] ✕ Schließen",
+   "stationen": [
+    "button: ✋ In die Hand nehmen [button.btn.sm[nehmen]] Δ2800px (davon ≥3:1 1680)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1896px (davon ≥3:1 1138)"
+   ]
+  },
+  "notizbuch": {
+   "titel": "Notizbuch (erster Reiter)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 21,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "#nbt-gelernt 📖 Gelernt",
+     "geaendertePx": 589,
+     "davonKontrast3zu1": 564,
+     "noetigPx": 592
+    },
+    {
+     "ziel": "#nbt-melodien 🎵 Melodien (3)",
+     "geaendertePx": 736,
+     "davonKontrast3zu1": 709,
+     "noetigPx": 770
+    },
+    {
+     "ziel": "#nbt-instrumente 🎻 Instrumente (5)",
+     "geaendertePx": 773,
+     "davonKontrast3zu1": 747,
+     "noetigPx": 842
+    },
+    {
+     "ziel": "#nbt-notenblaetter 📜 Notenblätter",
+     "geaendertePx": 687,
+     "davonKontrast3zu1": 661,
+     "noetigPx": 730
+    },
+    {
+     "ziel": "#nbp 🎵 Melodien (3)",
+     "geaendertePx": 3960,
+     "davonKontrast3zu1": 2352,
+     "noetigPx": 3040
+    },
+    {
+     "ziel": "button.btn.sm 🎶 Ich summe es",
+     "geaendertePx": 2186,
+     "davonKontrast3zu1": 839,
+     "noetigPx": 852
+    },
+    {
+     "ziel": "button.btn.sm 🎼 Mitspielen: Querflöte",
+     "geaendertePx": 2786,
+     "davonKontrast3zu1": 1079,
+     "noetigPx": 1090
+    },
+    {
+     "ziel": "button.btn.sm 🥁 Mitspielen: Triangel",
+     "geaendertePx": 2663,
+     "davonKontrast3zu1": 1033,
+     "noetigPx": 1044
+    },
+    {
+     "ziel": "button.btn.sm 🥁 Mitspielen: Tamburin",
+     "geaendertePx": 2773,
+     "davonKontrast3zu1": 1077,
+     "noetigPx": 1086
+    },
+    {
+     "ziel": "button.btn.sm 🥁 Mitspielen: Kleine Trommel",
+     "geaendertePx": 3263,
+     "davonKontrast3zu1": 1273,
+     "noetigPx": 1284
+    },
+    {
+     "ziel": "button.btn.sm 🥁 Mitspielen: Becken",
+     "geaendertePx": 2600,
+     "davonKontrast3zu1": 1009,
+     "noetigPx": 1020
+    },
+    {
+     "ziel": "button.btn.sm 🎶 Ich summe es",
+     "geaendertePx": 2194,
+     "davonKontrast3zu1": 840,
+     "noetigPx": 852
+    },
+    {
+     "ziel": "button.btn.sm 🎼 Mitspielen: Querflöte",
+     "geaendertePx": 2787,
+     "davonKontrast3zu1": 1080,
+     "noetigPx": 1090
+    },
+    {
+     "ziel": "button.btn.sm 🥁 Mitspielen: Triangel",
+     "geaendertePx": 2674,
+     "davonKontrast3zu1": 1031,
+     "noetigPx": 1044
+    },
+    {
+     "ziel": "button.btn.sm 🥁 Mitspielen: Tamburin",
+     "geaendertePx": 2784,
+     "davonKontrast3zu1": 1076,
+     "noetigPx": 1086
+    },
+    {
+     "ziel": "button.btn.sm 🥁 Mitspielen: Kleine Trommel",
+     "geaendertePx": 3283,
+     "davonKontrast3zu1": 1276,
+     "noetigPx": 1284
+    },
+    {
+     "ziel": "button.btn.sm 🥁 Mitspielen: Becken",
+     "geaendertePx": 2612,
+     "davonKontrast3zu1": 1008,
+     "noetigPx": 1020
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "#nbbtn Notizbuch öffnen"
+   },
+   "umschaltTabVomEnde": "#nbvor Seite weiter",
+   "stationen": [
+    "button: Notizbuch schließen [#nbzu] Δ1699px (davon ≥3:1 1142)",
+    "tab: 📖 Gelernt [#nbt-gelernt] Δ589px (davon ≥3:1 564)",
+    "tab: 🎵 Melodien (3) [#nbt-melodien] Δ736px (davon ≥3:1 709)",
+    "tab: 🎻 Instrumente (5) [#nbt-instrumente] Δ773px (davon ≥3:1 747)",
+    "tab: 📜 Notenblätter [#nbt-notenblaetter] Δ687px (davon ≥3:1 661)",
+    "tab: ❓ Fragen [#nbt-fragen] Δ613px (davon ≥3:1 589)",
+    "tabpanel: 🎵 Melodien (3) [#nbp] Δ3960px (davon ≥3:1 2352)",
+    "button: 🎶 Ich summe es [button.btn.sm] Δ2186px (davon ≥3:1 839)",
+    "button: 🎼 Mitspielen: Querflöte [button.btn.sm] Δ2786px (davon ≥3:1 1079)",
+    "button: 🥁 Mitspielen: Triangel [button.btn.sm] Δ2663px (davon ≥3:1 1033)",
+    "button: 🥁 Mitspielen: Tamburin [button.btn.sm] Δ2773px (davon ≥3:1 1077)",
+    "button: 🥁 Mitspielen: Kleine Trommel [button.btn.sm] Δ3263px (davon ≥3:1 1273)",
+    "button: 🥁 Mitspielen: Becken [button.btn.sm] Δ2600px (davon ≥3:1 1009)",
+    "button: 🎶 Ich summe es [button.btn.sm] Δ2194px (davon ≥3:1 840)",
+    "button: 🎼 Mitspielen: Querflöte [button.btn.sm] Δ2787px (davon ≥3:1 1080)",
+    "button: 🥁 Mitspielen: Triangel [button.btn.sm] Δ2674px (davon ≥3:1 1031)",
+    "button: 🥁 Mitspielen: Tamburin [button.btn.sm] Δ2784px (davon ≥3:1 1076)",
+    "button: 🥁 Mitspielen: Kleine Trommel [button.btn.sm] Δ3283px (davon ≥3:1 1276)",
+    "button: 🥁 Mitspielen: Becken [button.btn.sm] Δ2612px (davon ≥3:1 1008)",
+    "button: Seite zurück [#nbzur] Δ1085px (davon ≥3:1 648)",
+    "button: Seite weiter [#nbvor]"
+   ]
+  },
+  "karte": {
+   "titel": "Karte (Stadtplan)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 7,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "button.slot.plan[karte] Stadtplan öffnen"
+   },
+   "umschaltTabVomEnde": "#kzu ↩ Zurück",
+   "stationen": [
+    "button: Christbaummarkt (hier) [button.btn.sm] Δ2100px (davon ≥3:1 2022)",
+    "button: Mariinski-Theater [button.btn.sm] Δ1916px (davon ≥3:1 1838)",
+    "button: Buchladen [button.btn.sm] Δ1420px (davon ≥3:1 1342)",
+    "button: Süßwarengeschäft (noch zu) [button.btn.sm] Δ814px (davon ≥3:1 722)",
+    "button: Werkstatt des Bühnenbauers (noch zu) [button.btn.sm] Δ814px (davon ≥3:1 722)",
+    "button: Notizbuch öffnen [#knb] Δ1652px (davon ≥3:1 1574)",
+    "button: ↩ Zurück [#kzu] Δ1356px (davon ≥3:1 1278)"
+   ]
+  },
+  "raetsel-zuordnen": {
+   "titel": "Rätsel Zuordnen",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 10,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "#zw-k_wald Der verschneite Wald: wie klingt die Musik?",
+     "geaendertePx": 1516,
+     "davonKontrast3zu1": 511,
+     "noetigPx": 1000
+    },
+    {
+     "ziel": "#zw-k_schloss Das Zuckerschloss: wie klingt die Musik?",
+     "geaendertePx": 1516,
+     "davonKontrast3zu1": 511,
+     "noetigPx": 1000
+    },
+    {
+     "ziel": "#zw-k_fest Der Festsaal: wie klingt die Musik?",
+     "geaendertePx": 1516,
+     "davonKontrast3zu1": 511,
+     "noetigPx": 1000
+    },
+    {
+     "ziel": "#zw-k_blumen Der Blumengarten: wie klingt die Musik?",
+     "geaendertePx": 1516,
+     "davonKontrast3zu1": 511,
+     "noetigPx": 1000
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "g.sp.obj[stimmung] Umgestürzte Kulissen"
+   },
+   "umschaltTabVomEnde": "#zpruef ✔ Passt das so?",
+   "stationen": [
+    "button: ✕ Schließen [#zzu] Δ1513px (davon ≥3:1 1438)",
+    "button: Der verschneite Wald: vorspielen [button.btn.sm] Δ1694px (davon ≥3:1 1615)",
+    "combobox: Der verschneite Wald: wie klingt die Musik? [#zw-k_wald] Δ1516px (davon ≥3:1 511)",
+    "button: Das Zuckerschloss: vorspielen [button.btn.sm] Δ1694px (davon ≥3:1 1615)",
+    "combobox: Das Zuckerschloss: wie klingt die Musik? [#zw-k_schloss] Δ1516px (davon ≥3:1 511)",
+    "button: Der Festsaal: vorspielen [button.btn.sm] Δ1694px (davon ≥3:1 1615)",
+    "combobox: Der Festsaal: wie klingt die Musik? [#zw-k_fest] Δ1516px (davon ≥3:1 511)",
+    "button: Der Blumengarten: vorspielen [button.btn.sm] Δ1694px (davon ≥3:1 1615)",
+    "combobox: Der Blumengarten: wie klingt die Musik? [#zw-k_blumen] Δ1516px (davon ≥3:1 511)",
+    "button: ✔ Passt das so? [#zpruef] Δ3409px (davon ≥3:1 3371)"
+   ]
+  },
+  "raetsel-ordnen": {
+   "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 6,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "g.sp.obj[album] Fotoalbum"
+   },
+   "umschaltTabVomEnde": "#rpruef ✔ So ist es richtig?",
+   "stationen": [
+    "button: ✕ Schließen [#rzu] Δ1514px (davon ≥3:1 1438)",
+    "button: Platz 1 von 4: Tschaikowski schreibt Schwanensee und Dornrös [button.karte] Δ2836px (davon ≥3:1 2778)",
+    "button: Platz 2 von 4: Der Leiter der Theater bittet ihn um den Nuss [button.karte] Δ2828px (davon ≥3:1 2770)",
+    "button: Platz 3 von 4: Ein Junge in Wotkinsk hört ein Orchestrion. [button.karte] Δ2836px (davon ≥3:1 2778)",
+    "button: Platz 4 von 4: Der junge Tschaikowski lernt bei Anton Rubins [button.karte] Δ2830px (davon ≥3:1 2771)",
+    "button: ✔ So ist es richtig? [#rpruef] Δ3409px (davon ≥3:1 3371)"
+   ]
+  },
+  "raetsel-dirigent": {
+   "titel": "Rätsel Dirigieren (Regler)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 5,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "#dr-tempo Tempo: mittel",
+     "geaendertePx": 2506,
+     "davonKontrast3zu1": 841,
+     "noetigPx": 1696
+    },
+    {
+     "ziel": "#dr-laut Lautstärke: mittel",
+     "geaendertePx": 2506,
+     "davonKontrast3zu1": 841,
+     "noetigPx": 1696
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "g.sp.obj[pult] Dirigentenpult"
+   },
+   "umschaltTabVomEnde": "#dpruef 🎼 So dirigiere ich!",
+   "stationen": [
+    "button: ✕ Schließen [#dzu] Δ1516px (davon ≥3:1 1438)",
+    "slider: Tempo: mittel [#dr-tempo] Δ2506px (davon ≥3:1 841)",
+    "slider: Lautstärke: mittel [#dr-laut] Δ2506px (davon ≥3:1 841)",
+    "button: ▶ Spielen [#dspiel] Δ1348px (davon ≥3:1 1270)",
+    "button: 🎼 So dirigiere ich! [#dpruef] Δ3408px (davon ≥3:1 3370)"
+   ]
+  },
+  "raetsel-puzzle": {
+   "titel": "Notenblatt-Puzzle (Tisch)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 9,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [
+    "g.griff Stück 1 von 6, liegt lose auf dem Tisch"
+   ],
+   "verdeckt": [
+    {
+     "ziel": "g.griff Stück 2 von 6, liegt lose auf dem Tisch",
+     "verdeckt": "1 von 1"
+    },
+    {
+     "ziel": "g.griff Stück 3 von 6, liegt lose auf dem Tisch",
+     "verdeckt": "1 von 1"
+    },
+    {
+     "ziel": "g.griff Stück 4 von 6, liegt lose auf dem Tisch",
+     "verdeckt": "1 von 1"
+    },
+    {
+     "ziel": "g.griff Stück 5 von 6, liegt lose auf dem Tisch",
+     "verdeckt": "1 von 1"
+    },
+    {
+     "ziel": "g.griff Stück 6 von 6, liegt lose auf dem Tisch",
+     "verdeckt": "1 von 1"
+    }
+   ],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "g.griff Stück 1 von 6, liegt lose auf dem Tisch",
+     "geaendertePx": 0,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 2738
+    },
+    {
+     "ziel": "g.griff Stück 3 von 6, liegt lose auf dem Tisch",
+     "geaendertePx": 38623,
+     "davonKontrast3zu1": 2041,
+     "noetigPx": 2078
+    },
+    {
+     "ziel": "g.griff Stück 4 von 6, liegt lose auf dem Tisch",
+     "geaendertePx": 24438,
+     "davonKontrast3zu1": 1764,
+     "noetigPx": 1784
+    },
+    {
+     "ziel": "g.griff Stück 6 von 6, liegt lose auf dem Tisch",
+     "geaendertePx": 33502,
+     "davonKontrast3zu1": 2299,
+     "noetigPx": 2386
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "#tasche Tasche, 3 Gegenstände"
+   },
+   "umschaltTabVomEnde": "#lumriss Umriss des Blatts auf den Tisch legen",
+   "stationen": [
+    "button: ✕ Schließen [#lzu] Δ1516px (davon ≥3:1 1438)",
+    "button: Stück 1 von 6, liegt lose auf dem Tisch [g.griff] Δ0px (davon ≥3:1 0)",
+    "button: Stück 2 von 6, liegt lose auf dem Tisch [g.griff] Δ44257px (davon ≥3:1 2871) VERDECKT",
+    "button: Stück 3 von 6, liegt lose auf dem Tisch [g.griff] Δ38623px (davon ≥3:1 2041) VERDECKT",
+    "button: Stück 4 von 6, liegt lose auf dem Tisch [g.griff] Δ24438px (davon ≥3:1 1764) VERDECKT",
+    "button: Stück 5 von 6, liegt lose auf dem Tisch [g.griff] Δ20967px (davon ≥3:1 1892) VERDECKT",
+    "button: Stück 6 von 6, liegt lose auf dem Tisch [g.griff] Δ33502px (davon ≥3:1 2299) VERDECKT",
+    "button: Pip fragen [#lpip] Δ1653px (davon ≥3:1 1574)",
+    "button: Umriss des Blatts auf den Tisch legen [#lumriss] Δ1380px (davon ≥3:1 1302)"
+   ]
+  },
+  "raetsel-harfe": {
+   "titel": "Harfe stimmen (Instrumentenbauer)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 6,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": "#hzu ✕ Schließen",
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "g.sp.obj[saiten] Große Harfe"
+   },
+   "umschaltTabVomEnde": "#modus-gehoer Nach Gehör",
+   "stationen": [
+    "button: Lichtzeichner [#modus-licht] Δ1172px (davon ≥3:1 1082)",
+    "button: Nach Gehör [#modus-gehoer] Δ1202px (davon ≥3:1 1112)",
+    "button: ✕ Schließen [#hzu] Δ1106px (davon ≥3:1 1016)",
+    "button: ✕ Schließen [#hzu] Δ1106px (davon ≥3:1 1016)",
+    "button: ✕ Schließen [#hzu] Δ1106px (davon ≥3:1 1016)",
+    "button: ✕ Schließen [#hzu]"
+   ]
+  },
+  "notenspiel-start": {
+   "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 5,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": "button.btn.sm[zu] ✕ Schließen",
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "geaendertePx": 596,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 360
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    }
+   ],
+   "fokusKontrastUnter3": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "kontrastMax": 1.21
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    }
+   ],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "body"
+   },
+   "umschaltTabVomEnde": "button.btn.sm[einst] Einstellungen",
+   "stationen": [
+    "button: Einstellungen [button.btn.sm[einst]] Δ596px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]]"
+   ]
+  },
+  "notenspiel-angebot": {
+   "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 6,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "geaendertePx": 596,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 360
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    },
+    {
+     "ziel": "button.ns-knopf.k0 spielen, Flöte, Taste Leertaste",
+     "geaendertePx": 2759,
+     "davonKontrast3zu1": 1495,
+     "noetigPx": 2000
+    }
+   ],
+   "fokusKontrastUnter3": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "kontrastMax": 1.21
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    }
+   ],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 1,
+    "schliesst": false,
+    "fokusDanach": "button.btn.gold[los] ▶ Los geht’s"
+   },
+   "umschaltTabVomEnde": "button.ns-knopf.k0 spielen, Flöte, Taste Leertaste",
+   "stationen": [
+    "button: Einstellungen [button.btn.sm[einst]] Δ596px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: Kennenlernen [button.ns-aktion.haupt[kennenlernen]] Δ1279px (davon ≥3:1 1179)",
+    "button: Gleich spielen [button.ns-aktion[gleich]] Δ1219px (davon ≥3:1 1087)",
+    "button: Stopp [button.ns-stopp] Δ810px (davon ≥3:1 647)",
+    "button: spielen, Flöte, Taste Leertaste [button.ns-knopf.k0] Δ2759px (davon ≥3:1 1495)"
+   ]
+  },
+  "notenspiel-einstimmen": {
+   "titel": "Notenspiel Tamburin: Einstimmen",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 5,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "geaendertePx": 596,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 360
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    },
+    {
+     "ziel": "button.ns-knopf.k0 rasseln, Tamburin, Taste F",
+     "geaendertePx": 2759,
+     "davonKontrast3zu1": 1495,
+     "noetigPx": 2000
+    },
+    {
+     "ziel": "button.ns-knopf.k1 schlagen, Tamburin, Taste J (auch Leertaste)",
+     "geaendertePx": 2759,
+     "davonKontrast3zu1": 1495,
+     "noetigPx": 2000
+    }
+   ],
+   "fokusKontrastUnter3": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "kontrastMax": 1.21
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    }
+   ],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 1,
+    "schliesst": false,
+    "fokusDanach": "button.btn.gold[los] ▶ Los geht’s"
+   },
+   "umschaltTabVomEnde": "button.ns-knopf.k1 schlagen, Tamburin, Taste J (auch Leertaste)",
+   "stationen": [
+    "button: Einstellungen [button.btn.sm[einst]] Δ596px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: Stopp [button.ns-stopp] Δ811px (davon ≥3:1 711)",
+    "button: rasseln, Tamburin, Taste F [button.ns-knopf.k0] Δ2759px (davon ≥3:1 1495)",
+    "button: schlagen, Tamburin, Taste J (auch Leertaste) [button.ns-knopf.k1] Δ2759px (davon ≥3:1 1495)"
+   ]
+  },
+  "notenspiel-runde": {
+   "titel": "Notenspiel Triangel: Runde läuft",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 4,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "geaendertePx": 596,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 360
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    },
+    {
+     "ziel": "button.ns-knopf.k0 schlagen, Triangel, Taste Leertaste",
+     "geaendertePx": 2759,
+     "davonKontrast3zu1": 1495,
+     "noetigPx": 2000
+    }
+   ],
+   "fokusKontrastUnter3": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "kontrastMax": 1.21
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    }
+   ],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 1,
+    "schliesst": false,
+    "fokusDanach": "button.btn.gold[los] ▶ Los geht’s"
+   },
+   "umschaltTabVomEnde": "button.ns-knopf.k0 schlagen, Triangel, Taste Leertaste",
+   "stationen": [
+    "button: Einstellungen [button.btn.sm[einst]] Δ596px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: Stopp [button.ns-stopp] Δ810px (davon ≥3:1 647)",
+    "button: schlagen, Triangel, Taste Leertaste [button.ns-knopf.k0] Δ2759px (davon ≥3:1 1495)"
+   ]
+  },
+  "notenspiel-ergebnis": {
+   "titel": "Notenspiel Triangel: Ergebnis",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 5,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": "button.btn.sm[zu] ✕ Schließen",
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "geaendertePx": 596,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 360
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    }
+   ],
+   "fokusKontrastUnter3": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "kontrastMax": 1.21
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    }
+   ],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "body"
+   },
+   "umschaltTabVomEnde": "button.btn.sm[einst] Einstellungen",
+   "stationen": [
+    "button: Einstellungen [button.btn.sm[einst]] Δ596px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]]"
+   ]
+  },
+  "notenspiel-kurbeln": {
+   "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 8,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": "button.ns-stopp Stopp",
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "geaendertePx": 596,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 360
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "geaendertePx": 1146,
+     "davonKontrast3zu1": 0,
+     "noetigPx": 726
+    }
+   ],
+   "fokusKontrastUnter3": [
+    {
+     "ziel": "button.btn.sm[einst] Einstellungen",
+     "kontrastMax": 1.21
+    },
+    {
+     "ziel": "button.btn.sm[zu] ✕ Schließen",
+     "kontrastMax": 1.55
+    }
+   ],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 1,
+    "schliesst": false,
+    "fokusDanach": "button.btn.gold[los] ▶ Los geht’s"
+   },
+   "umschaltTabVomEnde": "button.ns-aktion[gleich] Gleich spielen",
+   "stationen": [
+    "button: Einstellungen [button.btn.sm[einst]] Δ596px (davon ≥3:1 0)",
+    "button: ✕ Schließen [button.btn.sm[zu]] Δ1146px (davon ≥3:1 0)",
+    "button: Kennenlernen [button.ns-aktion.haupt[kennenlernen]] Δ1279px (davon ≥3:1 1179)",
+    "button: Gleich spielen [button.ns-aktion[gleich]] Δ1219px (davon ≥3:1 1087)",
+    "button: Stopp [button.ns-stopp] Δ810px (davon ≥3:1 647)",
+    "button: Stopp [button.ns-stopp] Δ810px (davon ≥3:1 647)",
+    "button: Stopp [button.ns-stopp] Δ810px (davon ≥3:1 647)",
+    "button: Stopp [button.ns-stopp]"
+   ]
+  },
+  "plakat": {
+   "titel": "Plakat-Rätsel (Plakatwand)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 8,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [
+    {
+     "ziel": "g.sp.obj[fetzen] Pip mit dem Notenfetzen",
+     "verdeckt": "5 von 5"
+    }
+   ],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "#pip Pip um einen Tipp bitten",
+     "geaendertePx": 949,
+     "davonKontrast3zu1": 282,
+     "noetigPx": 448
+    },
+    {
+     "ziel": "#nbbtn Notizbuch öffnen",
+     "geaendertePx": 1106,
+     "davonKontrast3zu1": 434,
+     "noetigPx": 448
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#nx Weiter"
+   },
+   "umschaltTabVomEnde": "#nx Weiter",
+   "stationen": [
+    "button: Weg zum Theaterplatz [g.sp.obj[zurueck]] Δ15291px (davon ≥3:1 4350)",
+    "button: Pip mit dem Notenfetzen [g.sp.obj[fetzen]] Δ4198px (davon ≥3:1 1122) VERDECKT",
+    "button: Stadtplan öffnen [button.slot.plan[karte]] Δ1727px (davon ≥3:1 901)",
+    "button: Tasche, 1 Gegenstand [#tasche] Δ1029px (davon ≥3:1 604)",
+    "button: Hand: leer [#hand] Δ857px (davon ≥3:1 470)",
+    "button: Pip um einen Tipp bitten [#pip] Δ949px (davon ≥3:1 282)",
+    "button: Notizbuch öffnen [#nbbtn] Δ1106px (davon ≥3:1 434)",
+    "button: Weiter [#nx] Δ1266px (davon ≥3:1 1161)"
+   ]
+  },
+  "aktende": {
+   "titel": "Ende von Akt 1 (Fenster)",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 1,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 0,
+    "schliesst": true,
+    "fokusDanach": "body"
+   },
+   "umschaltTabVomEnde": "#aeweiter Weiter spielen",
+   "stationen": [
+    "button: Weiter spielen [#aeweiter] Δ3409px (davon ≥3:1 3370)"
+   ]
+  },
+  "ende-tafel": {
+   "titel": "Ende des Spiels: Tafel „Ende“",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 1,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "#etweiter Weiter",
+     "geaendertePx": 789,
+     "davonKontrast3zu1": 668,
+     "noetigPx": 680
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 1,
+    "schliesst": false,
+    "fokusDanach": "#abfenster Abspann, mit den Pfeiltasten blättern"
+   },
+   "umschaltTabVomEnde": "#etweiter Weiter",
+   "stationen": [
+    "button: Weiter [#etweiter] Δ789px (davon ≥3:1 668)"
+   ]
+  },
+  "abspann": {
+   "titel": "Abspann",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 2,
+   "hatFokusAufBody": false,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "#abfenster Abspann, mit den Pfeiltasten blättern",
+     "geaendertePx": 1620,
+     "davonKontrast3zu1": 1620,
+     "noetigPx": 3040
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 1,
+    "fensterNachher": 1,
+    "schliesst": false,
+    "fokusDanach": "#aeweiter Weiter spielen"
+   },
+   "umschaltTabVomEnde": "#abskip Überspringen",
+   "stationen": [
+    "region: Abspann, mit den Pfeiltasten blättern [#abfenster] Δ1620px (davon ≥3:1 1620)",
+    "button: Überspringen [#abskip] Δ1607px (davon ≥3:1 1531)"
+   ]
+  },
+  "reise-kapitel": {
+   "titel": "Alte Reise: Prolog",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 6,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#nx Weiter"
+   },
+   "umschaltTabVomEnde": "#nx Weiter",
+   "stationen": [
+    "button: Zurück zur Übersicht [#sbk] Δ765px (davon ≥3:1 704)",
+    "button: Anhalten [#pz] Δ766px (davon ≥3:1 704)",
+    "button: Noch einmal vorlesen [#rp] Δ772px (davon ≥3:1 707)",
+    "button: Ton an oder aus [#mute] Δ766px (davon ≥3:1 704)",
+    "button: Vollbild [#fs] Δ766px (davon ≥3:1 704)",
+    "button: Weiter [#nx] Δ865px (davon ≥3:1 761)"
+   ]
+  },
+  "rechtliches": {
+   "titel": "rechtliches.html",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 6,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "a www.lda.bayern.de"
+   },
+   "umschaltTabVomEnde": "a www.lda.bayern.de",
+   "stationen": [
+    "link: Zum Spiel [a] Δ408px (davon ≥3:1 392)",
+    "link: Impressum [a] Δ440px (davon ≥3:1 423)",
+    "link: Datenschutz [a] Δ492px (davon ≥3:1 476)",
+    "link: lernspiele@oliver-eder.de [a] Δ876px (davon ≥3:1 860)",
+    "link: docs.github.com [a] Δ616px (davon ≥3:1 598)",
+    "link: www.lda.bayern.de [a] Δ684px (davon ≥3:1 665)"
+   ]
+  },
+  "werkstatt-leistung": {
+   "titel": "werkstatt/leistung/index.html",
+   "anfangsfokus": null,
+   "stationenGezaehlt": 6,
+   "hatFokusAufBody": true,
+   "tabHaengtAn": null,
+   "fokusfalle": null,
+   "ohneSichtbarenFokus": [],
+   "verdeckt": [],
+   "fokusFlaecheZuKlein": [
+    {
+     "ziel": "input sofort",
+     "geaendertePx": 182,
+     "davonKontrast3zu1": 103,
+     "noetigPx": 104
+    },
+    {
+     "ziel": "#kopieren Ergebnis kopieren",
+     "geaendertePx": 859,
+     "davonKontrast3zu1": 790,
+     "noetigPx": 864
+    },
+    {
+     "ziel": "#aus ",
+     "geaendertePx": 3010,
+     "davonKontrast3zu1": 1162,
+     "noetigPx": 2400
+    }
+   ],
+   "fokusKontrastUnter3": [],
+   "escape": {
+    "fensterVorher": 0,
+    "fensterNachher": 0,
+    "schliesst": false,
+    "fokusDanach": "#aus "
+   },
+   "umschaltTabVomEnde": "#aus ",
+   "stationen": [
+    "button: Bild messen [#bildLos] Δ1136px (davon ≥3:1 1048)",
+    "button: Klick starten [#tonLos] Δ1148px (davon ≥3:1 1060)",
+    "button: Ton spielen [#piep] Δ1100px (davon ≥3:1 1012)",
+    "radio: sofort [input] Δ182px (davon ≥3:1 103)",
+    "button: Ergebnis kopieren [#kopieren] Δ859px (davon ≥3:1 790)",
+    "textbox:  [#aus] Δ3010px (davon ≥3:1 1162)"
+   ]
+  }
+ }
+}

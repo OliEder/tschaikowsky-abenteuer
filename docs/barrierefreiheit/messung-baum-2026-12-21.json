@@ -1,0 +1,714 @@
+{
+ "erzeugt": "2026-12-21T08:34:55.331Z",
+ "modul": "baum",
+ "daten": {
+  "start": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: 🎼 Tschaikowski & der Nussknacker"
+   ],
+   "landmarks": [
+    "header",
+    "nav",
+    "main"
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  banner\n    heading \"🎼 Tschaikowski & der Nussknacker\" [level=1]\n      text: 🎼 Tschaikowski & der Nussknacker\n    text: ⭐ 0\n  navigation\n    button \"Reise\"\n      text: Reise\n    button \"Üben\"\n      text: Üben\n    button \"Notenmappe\"\n      text: Notenmappe\n    button \"Info\"\n      text: Info\n  main\n    text: 🧭 Neues Abenteuer (Prototyp)\n    text: Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit.\n    button \"Los geht’s\"\n      text: Los geht’s\n    text: Neu in Version 0.38.1\n    list\n      listitem [level=1]\n        ListMarker \"• \"\n        text: Für Erwachsene: In der Werkstatt gibt es eine Seite, die misst, wie flüssig das Bild auf e\n    button \"Verstanden\"\n      text: Verstanden\n    button \"Alles ansehen\"\n      text: Alles ansehen\n    text: Der Mäusekönig hat die Notenblätter gestohlen!\n    text: Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton und quer gehaltenem Gerät spielen!\n    text: 📜\n    text: 📜\n    text: 📜\n    text: 📜\n    text: 📜\n    text: 📜\n    text: 📜\n    text: 0 von 7 Blättern\n    button \"▶️ Prolog Der gestohlene Zauber\"\n      text: ▶️\n      text: Prolog\n      text: Der gestohlene Zauber\n    button \"🔒 Kapitel 1 Wir lernen Tschaikowski kennen\" [disabled]\n      text: 🔒\n      text: Kapitel 1\n      text: Wir lernen Tschaikowski kennen\n    button \"🔒 Kapitel 2 Der Auftrag\" [disabled]\n      text: 🔒\n      text: Kapitel 2\n      text: Der Auftrag\n    button \"🔒 Kapitel 3 Die Reise durch den Schnee\" [disabled]\n      text: 🔒\n      text: Kapitel 3\n      text: Die Reise durch den Schnee\n    button \"🔒 Kapitel 4 Der Weg ins Süßigkeitenreich\" [disabled]\n      text: 🔒\n      text: Kapitel 4\n      text: Der Weg ins Süßigkeitenreich\n    button \"🔒 Kapitel 5 Die Tänze\" [disabled]\n      text: 🔒\n      text: Kapitel 5\n      text: Die Tänze\n    button \"🔒 Kapitel 6 Das Geheimnis der Celesta\" [disabled]\n      text: 🔒\n      text: Kapitel 6\n      text: Das Geheimnis der Celesta\n    button \"🔒 Kapitel 7 Das Orchester\" [disabled]\n      text: 🔒\n      text: Kapitel 7\n      text: Das Orchester\n    button \"🔒 Kapitel 8 Die große Uraufführung\" [disabled]\n      text: 🔒\n      text: Kapitel 8\n      text: Die große Uraufführung\n    button \"Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140) · Was ist neu?\"\n      text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140) · Was ist neu?",
+   "baumZeilen": 76,
+   "playwrightZeilen": 27
+  },
+  "start-neuigkeiten": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: 🎼 Tschaikowski & der Nussknacker"
+   ],
+   "landmarks": [
+    "header",
+    "nav",
+    "main"
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  banner\n    heading \"🎼 Tschaikowski & der Nussknacker\" [level=1]\n      text: 🎼 Tschaikowski & der Nussknacker\n    text: ⭐ 0\n  navigation\n    button \"Reise\"\n      text: Reise\n    button \"Üben\"\n      text: Üben\n    button \"Notenmappe\"\n      text: Notenmappe\n    button \"Info\"\n      text: Info\n  main\n    text: Was ist neu?\n    group\n      DisclosureTriangle \"Version 0.38.1 vom 21.12.2026\" [expanded]\n        text: Version 0.38.1 vom 21.12.2026\n      text: Neu\n      list\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Für Erwachsene: In der Werkstatt gibt es eine Seite, die misst, wie flüssig das Bild auf e\n      text: Noch nicht fertig\n      list\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Auf langsamen Rechnern kommt der Ton im Notenspiel zu spät, und Bilder erscheinen manchmal\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Kurbel, Puzzle, Harfe und Einstimmen sind neu im Spiel und noch nicht von Kindern ausprobi\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Die vorläufigen Stimmen im dritten und vierten Teil betonen manches falsch und klingen nic\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Im zweiten Teil bleiben rund zehn Sätze stumm, weil wir sie gerade neu aufnehmen.\n    group\n      DisclosureTriangle \"Version 0.38.0 vom 21.12.2026\"\n        text: Version 0.38.0 vom 21.12.2026\n    group\n      DisclosureTriangle \"Version 0.37.0 vom 21.12.2026\"\n        text: Version 0.37.0 vom 21.12.2026\n    group\n      DisclosureTriangle \"Version 0.36.0 vom 21.12.2026\"\n        text: Version 0.36.0 vom 21.12.2026\n    group\n      DisclosureTriangle \"Version 0.35.0 vom 20.12.2026\"\n        text: Version 0.35.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.34.0 vom 20.12.2026\"\n        text: Version 0.34.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.33.0 vom 20.12.2026\"\n        text: Version 0.33.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.32.0 vom 20.12.2026\"\n        text: Version 0.32.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.31.0 vom 20.12.2026\"\n        text: Version 0.31.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.30.0 vom 20.12.2026\"\n        text: Version 0.30.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.29.2 vom 19.12.2026\"\n        text: Version 0.29.2 vom 19.12.2026\n    group\n      DisclosureTriangle \"Version 0.29.1 vom 19.12.2026\"\n        text: Version 0.29.1 vom 19.12.2026\n    group\n      DisclosureTriangle \"Version 0.29.0 vom 19.12.2026\"\n        text: Version 0.29.0 vom 19.12.2026\n    group\n      DisclosureTriangle \"Version 0.28.0-alpha vom 18.12.2026\"\n        text: Version 0.28.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.27.0-alpha vom 18.12.2026\"\n        text: Version 0.27.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.26.0-alpha vom 18.12.2026\"\n        text: Version 0.26.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.25.0-alpha vom 18.12.2026\"\n        text: Version 0.25.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.24.0-alpha vom 18.12.2026\"\n        text: Version 0.24.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.23.0-alpha vom 18.12.2026\"\n        text: Version 0.23.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.22.1-alpha vom 18.12.2026\"\n        text: Version 0.22.1-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.22.0-alpha vom 17.12.2026\"\n        text: Version 0.22.0-alpha vom 17.12.2026\n    group\n      DisclosureTriangle \"Version 0.21.0-alpha vom 17.12.2026\"\n        text: Version 0.21.0-alpha vom 17.12.2026\n    group\n      DisclosureTriangle \"Version 0.20.1-alpha vom 17.12.2026\"\n        text: Version 0.20.1-alpha vom 17.12.2026\n    group\n      DisclosureTriangle \"Version 0.20.0-alpha vom 17.12.2026\"\n        text: Version 0.20.0-alpha vom 17.12.2026\n    group\n      DisclosureTriangle \"Version 0.19.1-alpha vom 16.12.2026\"\n        text: Version 0.19.1-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.19.0-alpha vom 16.12.2026\"\n        text: Version 0.19.0-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.18.1-alpha vom 16.12.2026\"\n        text: Version 0.18.1-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.18.0-alpha vom 16.12.2026\"\n        text: Version 0.18.0-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.17.0-alpha vom 16.12.2026\"\n        text: Version 0.17.0-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.16.0 vom 16.12.2026\"\n        text: Version 0.16.0 vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.15.0 vom 16.12.2026\"\n        text: Version 0.15.0 vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.14.0 vom 16.12.2026\"\n        text: Version 0.14.0 vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.13.0 vom 15.12.2026\"\n        text: Version 0.13.0 vom 15.12.2026\n    group\n      DisclosureTriangle \"Version 0.12.0 vom 15.12.2026\"\n        text: Version 0.12.0 vom 15.12.2026\n    text: Spielstand mitnehmen (für Erwachsene)\n    text: So lässt sich der Spielstand in die App auf dem Home-Bildschirm bringen, auf ein anderes G\n    button \"Spielstand mitnehmen oder einfügen\"\n      text: Spielstand mitnehmen oder einfügen\n    text: Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.\n    text: Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte\n    text: Vollbild:\n    text:  Im Spiel gibt es in der Leiste oben einen Knopf für das Vollbild. Auf dem iPhone kann der\n    text: Musik:\n    text:  Nussknacker-Ausschnitte aus einer gemeinfreien Aufnahme (National Symphony Orchestra of L\n    text: Musik im neuen Abenteuer:\n    text:  selbst aus den Noten gerendert (eigene Abschrift nach der Erstausgabe), mit frei lizenzie\n    text: Instrumente:\n    text:  Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzelt\n    group\n      DisclosureTriangle \"Alle Aufnahmen mit Urhebern und Lizenzen\"\n        text: Alle Aufnahmen mit Urhebern und Lizenzen\n    text: Stimmen und Bilder:\n    text:  mit KI erzeugt.\n    text: Fassung:\n    text:  \n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    text: Datenschutz:\n    text:  Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand liegt nur auf deinem Gerät.\n    link \"Datenschutzhinweis\"\n      text: Datenschutzhinweis\n    text:  · \n    link \"Impressum\"\n      text: Impressum\n    button \"Dialoge laufen von selbst: aus\" [pressed=false]\n      text: Dialoge laufen von selbst: aus\n    button \"Spiele langsamer: aus\" [pressed=false]\n      text: Spiele langsamer: aus\n    button \"Alle Kapitel freischalten\"\n      text: Alle Kapitel freischalten\n    button \"Spielstand löschen",
+   "baumZeilen": 206,
+   "playwrightZeilen": 101
+  },
+  "info": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: 🎼 Tschaikowski & der Nussknacker"
+   ],
+   "landmarks": [
+    "header",
+    "nav",
+    "main"
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  banner\n    heading \"🎼 Tschaikowski & der Nussknacker\" [level=1]\n      text: 🎼 Tschaikowski & der Nussknacker\n    text: ⭐ 0\n  navigation\n    button \"Reise\"\n      text: Reise\n    button \"Üben\"\n      text: Üben\n    button \"Notenmappe\"\n      text: Notenmappe\n    button \"Info\" [focused]\n      text: Info\n  main\n    text: Was ist neu?\n    group\n      DisclosureTriangle \"Version 0.38.1 vom 21.12.2026\" [expanded]\n        text: Version 0.38.1 vom 21.12.2026\n      text: Neu\n      list\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Für Erwachsene: In der Werkstatt gibt es eine Seite, die misst, wie flüssig das Bild auf e\n      text: Noch nicht fertig\n      list\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Auf langsamen Rechnern kommt der Ton im Notenspiel zu spät, und Bilder erscheinen manchmal\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Kurbel, Puzzle, Harfe und Einstimmen sind neu im Spiel und noch nicht von Kindern ausprobi\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Die vorläufigen Stimmen im dritten und vierten Teil betonen manches falsch und klingen nic\n        listitem [level=1]\n          ListMarker \"• \"\n          text: Im zweiten Teil bleiben rund zehn Sätze stumm, weil wir sie gerade neu aufnehmen.\n    group\n      DisclosureTriangle \"Version 0.38.0 vom 21.12.2026\"\n        text: Version 0.38.0 vom 21.12.2026\n    group\n      DisclosureTriangle \"Version 0.37.0 vom 21.12.2026\"\n        text: Version 0.37.0 vom 21.12.2026\n    group\n      DisclosureTriangle \"Version 0.36.0 vom 21.12.2026\"\n        text: Version 0.36.0 vom 21.12.2026\n    group\n      DisclosureTriangle \"Version 0.35.0 vom 20.12.2026\"\n        text: Version 0.35.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.34.0 vom 20.12.2026\"\n        text: Version 0.34.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.33.0 vom 20.12.2026\"\n        text: Version 0.33.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.32.0 vom 20.12.2026\"\n        text: Version 0.32.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.31.0 vom 20.12.2026\"\n        text: Version 0.31.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.30.0 vom 20.12.2026\"\n        text: Version 0.30.0 vom 20.12.2026\n    group\n      DisclosureTriangle \"Version 0.29.2 vom 19.12.2026\"\n        text: Version 0.29.2 vom 19.12.2026\n    group\n      DisclosureTriangle \"Version 0.29.1 vom 19.12.2026\"\n        text: Version 0.29.1 vom 19.12.2026\n    group\n      DisclosureTriangle \"Version 0.29.0 vom 19.12.2026\"\n        text: Version 0.29.0 vom 19.12.2026\n    group\n      DisclosureTriangle \"Version 0.28.0-alpha vom 18.12.2026\"\n        text: Version 0.28.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.27.0-alpha vom 18.12.2026\"\n        text: Version 0.27.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.26.0-alpha vom 18.12.2026\"\n        text: Version 0.26.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.25.0-alpha vom 18.12.2026\"\n        text: Version 0.25.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.24.0-alpha vom 18.12.2026\"\n        text: Version 0.24.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.23.0-alpha vom 18.12.2026\"\n        text: Version 0.23.0-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.22.1-alpha vom 18.12.2026\"\n        text: Version 0.22.1-alpha vom 18.12.2026\n    group\n      DisclosureTriangle \"Version 0.22.0-alpha vom 17.12.2026\"\n        text: Version 0.22.0-alpha vom 17.12.2026\n    group\n      DisclosureTriangle \"Version 0.21.0-alpha vom 17.12.2026\"\n        text: Version 0.21.0-alpha vom 17.12.2026\n    group\n      DisclosureTriangle \"Version 0.20.1-alpha vom 17.12.2026\"\n        text: Version 0.20.1-alpha vom 17.12.2026\n    group\n      DisclosureTriangle \"Version 0.20.0-alpha vom 17.12.2026\"\n        text: Version 0.20.0-alpha vom 17.12.2026\n    group\n      DisclosureTriangle \"Version 0.19.1-alpha vom 16.12.2026\"\n        text: Version 0.19.1-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.19.0-alpha vom 16.12.2026\"\n        text: Version 0.19.0-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.18.1-alpha vom 16.12.2026\"\n        text: Version 0.18.1-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.18.0-alpha vom 16.12.2026\"\n        text: Version 0.18.0-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.17.0-alpha vom 16.12.2026\"\n        text: Version 0.17.0-alpha vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.16.0 vom 16.12.2026\"\n        text: Version 0.16.0 vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.15.0 vom 16.12.2026\"\n        text: Version 0.15.0 vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.14.0 vom 16.12.2026\"\n        text: Version 0.14.0 vom 16.12.2026\n    group\n      DisclosureTriangle \"Version 0.13.0 vom 15.12.2026\"\n        text: Version 0.13.0 vom 15.12.2026\n    group\n      DisclosureTriangle \"Version 0.12.0 vom 15.12.2026\"\n        text: Version 0.12.0 vom 15.12.2026\n    text: Spielstand mitnehmen (für Erwachsene)\n    text: So lässt sich der Spielstand in die App auf dem Home-Bildschirm bringen, auf ein anderes G\n    button \"Spielstand mitnehmen oder einfügen\"\n      text: Spielstand mitnehmen oder einfügen\n    text: Gedacht für den Musikunterricht der 4. Klasse an einer bayerischen Grundschule.\n    text: Die Rahmenhandlung mit Zeitreise, Maus Pip und gestohlenen Noten ist erfunden. Daten, Orte\n    text: Vollbild:\n    text:  Im Spiel gibt es in der Leiste oben einen Knopf für das Vollbild. Auf dem iPhone kann der\n    text: Musik:\n    text:  Nussknacker-Ausschnitte aus einer gemeinfreien Aufnahme (National Symphony Orchestra of L\n    text: Musik im neuen Abenteuer:\n    text:  selbst aus den Noten gerendert (eigene Abschrift nach der Erstausgabe), mit frei lizenzie\n    text: Instrumente:\n    text:  Ausschnitte von Wikimedia Commons (gekürzt und in der Lautstärke angeglichen) und Einzelt\n    group\n      DisclosureTriangle \"Alle Aufnahmen mit Urhebern und Lizenzen\"\n        text: Alle Aufnahmen mit Urhebern und Lizenzen\n    text: Stimmen und Bilder:\n    text:  mit KI erzeugt.\n    text: Fassung:\n    text:  \n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    text: Datenschutz:\n    text:  Keine Anmeldung, kein Tracking, keine Cookies. Der Spielstand liegt nur auf deinem Gerät.\n    link \"Datenschutzhinweis\"\n      text: Datenschutzhinweis\n    text:  · \n    link \"Impressum\"\n      text: Impressum\n    button \"Dialoge laufen von selbst: aus\" [pressed=false]\n      text: Dialoge laufen von selbst: aus\n    button \"Spiele langsamer: aus\" [pressed=false]\n      text: Spiele langsamer: aus\n    button \"Alle Kapitel freischalten\"\n      text: Alle Kapitel freischalten\n    button \"Spielsta",
+   "baumZeilen": 206,
+   "playwrightZeilen": 101
+  },
+  "spielstand-schranke": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: 🎼 Tschaikowski & der Nussknacker"
+   ],
+   "landmarks": [
+    "header",
+    "nav",
+    "main"
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#spfehl alert"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  banner\n    heading \"🎼 Tschaikowski & der Nussknacker\" [level=1]\n      text: 🎼 Tschaikowski & der Nussknacker\n    text: ⭐ 0\n  navigation\n    button \"Reise\"\n      text: Reise\n    button \"Üben\"\n      text: Üben\n    button \"Notenmappe\"\n      text: Notenmappe\n    button \"Info\"\n      text: Info\n  main\n    button \"← Zurück zu Info\"\n      text: ← Zurück zu Info\n    text: Nur für Erwachsene\n    text: Dieser Bereich ist für Erwachsene. Bitte löse diese drei Aufgaben. Das hält neugierige Kin\n    LabelText\n      text: Was ist 13 × 14 + 44?\n    textbox \"Was ist 13 × 14 + 44?\" [focused]\n    LabelText\n      text: Was ist 19 × 12 − 71?\n    textbox \"Was ist 19 × 12 − 71?\"\n    LabelText\n      text: Was ist 12 × 18 + 85?\n    textbox \"Was ist 12 × 18 + 85?\"\n    button \"Prüfen\"\n      text: Prüfen\n    alert",
+   "baumZeilen": 31,
+   "playwrightZeilen": 20
+  },
+  "ueben": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: 🎼 Tschaikowski & der Nussknacker"
+   ],
+   "landmarks": [
+    "header",
+    "nav",
+    "main"
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  banner\n    heading \"🎼 Tschaikowski & der Nussknacker\" [level=1]\n      text: 🎼 Tschaikowski & der Nussknacker\n    text: ⭐ 0\n  navigation\n    button \"Reise\"\n      text: Reise\n    button \"Üben\" [focused]\n      text: Üben\n    button \"Notenmappe\"\n      text: Notenmappe\n    button \"Info\"\n      text: Info\n  main\n    text: Üben für die Prüfung\n    text: Alles ist sofort offen, ohne Geschichte.\n    button \"❓ Alle 24 Fragen\"\n      text: ❓ Alle 24 Fragen\n    button \"🎧 Instrumente am Klang erkennen\"\n      text: 🎧 Instrumente am Klang erkennen\n    button \"🗂️ Instrumente nach Familien ordnen\"\n      text: 🗂️ Instrumente nach Familien ordnen\n    button \"🃏 Klang-Memory\"\n      text: 🃏 Klang-Memory\n    button \"💃 Tänze am Klang erkennen\"\n      text: 💃 Tänze am Klang erkennen\n    button \"📖 Instrumente und Tänze nachschlagen\"\n      text: 📖 Instrumente und Tänze nachschlagen",
+   "baumZeilen": 29,
+   "playwrightZeilen": 16
+  },
+  "notenmappe": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: 🎼 Tschaikowski & der Nussknacker"
+   ],
+   "landmarks": [
+    "header",
+    "nav",
+    "main"
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  banner\n    heading \"🎼 Tschaikowski & der Nussknacker\" [level=1]\n      text: 🎼 Tschaikowski & der Nussknacker\n    text: ⭐ 0\n  navigation\n    button \"Reise\"\n      text: Reise\n    button \"Üben\"\n      text: Üben\n    button \"Notenmappe\" [focused]\n      text: Notenmappe\n    button \"Info\"\n      text: Info\n  main\n    text: Notenmappe\n    text: Das Wichtigste aus jedem Kapitel. Zum Lernen und zum Ausdrucken.\n    button \"Alle Blätter zeigen\"\n      text: Alle Blätter zeigen\n    button \"Drucken\"\n      text: Drucken\n    text: Noch leer. Spiele ein Kapitel durch!",
+   "baumZeilen": 22,
+   "playwrightZeilen": 13
+  },
+  "spielerwahl": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 2,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"Wer tanzt am Theater?\" [modal]\n    text: Wer tanzt am Theater?\n    button \"Mädchen\" [focused]\n      text: Mädchen\n    button \"Junge\"\n      text: Junge",
+   "baumZeilen": 8,
+   "playwrightZeilen": 13
+  },
+  "foyer-anfang": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 1,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n    button \"Zurück zur Übersicht\"\n      text: ←\n    text: 🧭 Foyer des Theaters\n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    button \"Anhalten\"\n      text: ⏸\n    button \"Tippstellen zeigen\" [pressed=false]\n      text: 👁\n    button \"Noch einmal vorlesen\"\n      text: 🔁\n    button \"Ton an oder aus\"\n      text: 🔇\n    button \"Vollbild\"\n      text: ⛶\n    group \"Foyer des Theaters\"\n      button \"Pip um Hilfe bitten\"\n      button \"Tür zum Platz vor dem Theater\"\n      button \"Tür zum Büro\"\n      button \"Tschaikowski\"\n    status\n    status\n    text: Erzählerin\n    text: Sankt Petersburg, im Dezember. Im Foyer des Mariinski-Theaters ist es warm und hell.\n    button \"Weiter\"\n      text: ⏭\n      text:  Weiter",
+   "baumZeilen": 28,
+   "playwrightZeilen": 16
+  },
+  "gespraech-antworten": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 1,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "#du polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n    button \"Zurück zur Übersicht\"\n      text: ←\n    text: 🧭 Foyer des Theaters\n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    button \"Tippstellen zeigen\" [pressed=false]\n      text: 👁\n    button \"Noch einmal vorlesen\"\n      text: 🔁\n    button \"Ton an oder aus\"\n      text: 🔇\n    button \"Vollbild\"\n      text: ⛶\n    group \"Foyer des Theaters\"\n      button \"Pip um Hilfe bitten\"\n      button \"Tür zum Platz vor dem Theater\"\n      button \"Tür zum Büro\"\n      button \"Tschaikowski\"\n    status\n    status\n    group \"Antworten auf Erzählerin: „Du tanzt in der Kindergruppe. Heute wird das neue Bal\"\n      button \"1. Wer kommt denn da so eilig?\" [focused]\n        text: 1. Wer kommt denn da so eilig?",
+   "baumZeilen": 24,
+   "playwrightZeilen": 15
+  },
+  "foyer": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 4,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n    button \"Zurück zur Übersicht\"\n      text: ←\n    text: 🧭 Foyer des Theaters\n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    button \"Tippstellen zeigen\" [pressed=false]\n      text: 👁\n    button \"Noch einmal vorlesen\"\n      text: 🔁\n    button \"Ton an oder aus\"\n      text: 🔇\n    button \"Vollbild\"\n      text: ⛶\n    group \"Foyer des Theaters\"\n      button \"Pip um Hilfe bitten\"\n      button \"Tür zum Platz vor dem Theater\"\n      button \"Garderobe\"\n      button \"Hausplan\"\n      button \"Tür zum Büro\"\n      button \"Tür zum Ballettsaal\"\n      button \"Tür zur Bühne\"\n      button \"Versteckter Nussknacker\"\n      button \"Tür zum Zuschauerraum\"\n    group \"Leiste\"\n      button \"Stadtplan öffnen\"\n      button \"Tasche, 0 Gegenstände\"\n      button \"Hand: leer\"\n    button \"Pip um einen Tipp bitten\"\n    button \"Notizbuch öffnen\"\n    status\n    status",
+   "baumZeilen": 32,
+   "playwrightZeilen": 25
+  },
+  "markt": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 4,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n    button \"Zurück zur Übersicht\"\n      text: ←\n    text: 🧭 Christbaummarkt\n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    button \"Tippstellen zeigen\" [pressed=false]\n      text: 👁\n    button \"Noch einmal vorlesen\"\n      text: 🔁\n    button \"Ton an oder aus\"\n      text: 🔇\n    button \"Vollbild\"\n      text: ⛶\n    group \"Christbaummarkt\"\n      button \"Pip um Hilfe bitten\"\n      button \"Nussknacker\"\n      button \"Marktstand\"\n      button \"Drehorgel\"\n      button \"Drehorgelspieler\"\n      button \"Versteckter Nussknacker\"\n      button \"Weg zur Stadt\"\n    group \"Leiste\"\n      button \"Stadtplan öffnen\"\n      button \"Tasche, 0 Gegenstände\"\n      button \"Hand: leer\"\n    button \"Pip um einen Tipp bitten\"\n    button \"Notizbuch öffnen\"\n    status\n    status",
+   "baumZeilen": 30,
+   "playwrightZeilen": 23
+  },
+  "ballettsaal": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 4,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n    button \"Zurück zur Übersicht\"\n      text: ←\n    text: 🧭 Ballettsaal\n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    button \"Tippstellen zeigen\" [pressed=false]\n      text: 👁\n    button \"Noch einmal vorlesen\"\n      text: 🔁\n    button \"Ton an oder aus\"\n      text: 🔇\n    button \"Vollbild\"\n      text: ⛶\n    group \"Ballettsaal\"\n      button \"Pip um Hilfe bitten\"\n      button \"Weg zum Foyer\"\n      button \"Bank mit Ballettschuhen\"\n      button \"Klavier\"\n      button \"Versteckter Nussknacker\"\n      button \"Pianist\"\n      button \"Warja\"\n      button \"Kolja\"\n      button \"Sonja\"\n    group \"Leiste\"\n      button \"Stadtplan öffnen\"\n      button \"Tasche, 0 Gegenstände\"\n      button \"Hand: leer\"\n    button \"Pip um einen Tipp bitten\"\n    button \"Notizbuch öffnen\"\n    status\n    status",
+   "baumZeilen": 32,
+   "playwrightZeilen": 25
+  },
+  "markt-tippstellen": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 4,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n    button \"Zurück zur Übersicht\"\n      text: ←\n    text: 🧭 Christbaummarkt\n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    button \"Tippstellen zeigen\" [pressed=true]\n      text: 👁\n    button \"Noch einmal vorlesen\"\n      text: 🔁\n    button \"Ton an oder aus\"\n      text: 🔇\n    button \"Vollbild\"\n      text: ⛶\n    group \"Christbaummarkt\"\n      button \"Pip um Hilfe bitten\"\n      button \"Nussknacker\"\n        text: 🔍\n        text: Nussknacker\n      button \"Marktstand\"\n        text: ✨\n        text: Marktstand\n      button \"Drehorgel\"\n        text: 🎶\n        text: Drehorgel\n      button \"Drehorgelspieler\"\n        text: 💬\n        text: Drehorgelspieler\n      button \"Versteckter Nussknacker\"\n      button \"Weg zur Stadt\"\n        text: 🗺️\n        text: Weg zur\n        text: Stadt\n    group \"Leiste\"\n      button \"Stadtplan öffnen\"\n      button \"Tasche, 0 Gegenstände\"\n      button \"Hand: leer\"\n    button \"Pip um einen Tipp bitten\"\n    button \"Notizbuch öffnen\"\n    status\n    status",
+   "baumZeilen": 41,
+   "playwrightZeilen": 23
+  },
+  "tasche": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 1,
+   "bilderMitAlt": 2,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"Tasche\" [modal]\n    text: Tasche\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    list \"Gegenstände in der Tasche\"\n      listitem \"Halbes Notenblatt vom Markt\" [focused level=1]\n        image \"Halbes Notenblatt vom Markt\"\n        text: Halbes Notenblatt vom Markt\n      listitem \"Triangel\" [level=1]\n        image \"Triangel\"\n        text: Triangel",
+   "baumZeilen": 13,
+   "playwrightZeilen": 33
+  },
+  "gegenstand": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 1,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"Halbes Notenblatt vom Markt\" [modal]\n    image \"Notenbild im 3/4-Takt, 13 Noten, 3 Pausen, mit Schlussstrich, links abgerissen\"\n    text: Halbes Notenblatt vom Markt\n    text: Die gezackte Kante ist die Risskante.\n    text: Erzählerin\n    text: Ein halbes Notenblatt vom Markt. Ein paar Noten, dann ein dicker Doppelstrich.\n    button \"✋ In die Hand nehmen\" [focused]\n      text: ✋ In die Hand nehmen\n    button \"✕ Schließen\"\n      text: ✕ Schließen",
+   "baumZeilen": 12,
+   "playwrightZeilen": 30
+  },
+  "notizbuch": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h3: Melodien"
+   ],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "span.seitenzahl polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"Notizbuch\" [modal]\n    text: Notizbuch\n    button \"Notizbuch schließen\"\n      text: ✕ Schließen\n    tablist \"Teile des Notizbuchs\"\n      tab \" Gelernt\"\n        text:  \n        text: Gelernt\n      tab \" Melodien (3)\" [focused selected]\n        text:  \n        text: Melodien\n        text:  (3)\n      tab \" Instrumente (5)\"\n        text:  \n        text: Instrumente\n        text:  (5)\n      tab \" Notenblätter\"\n        text:  \n        text: Notenblätter\n      tab \" Fragen\"\n        text:  \n        text: Fragen\n    tabpanel \" Melodien (3)\"\n      heading \"Melodien\" [level=3]\n        text: Melodien\n      text: Marsch\n      image \"Notenbild Marsch im 4/4-Takt, 14 Noten, 11 Pausen\"\n      button \"🎶 Ich summe es\"\n        text: 🎶 Ich summe es\n      button \"🎼 Mitspielen: Querflöte\"\n        text: 🎼 Mitspielen: Querflöte\n      button \"🥁 Mitspielen: Triangel\"\n        text: 🥁 Mitspielen: Triangel\n      button \"🥁 Mitspielen: Tamburin\"\n        text: 🥁 Mitspielen: Tamburin\n      button \"🥁 Mitspielen: Kleine Trommel\"\n        text: 🥁 Mitspielen: Kleine Trommel\n      button \"🥁 Mitspielen: Becken\"\n        text: 🥁 Mitspielen: Becken\n      text: Blumenwalzer\n      image \"Notenbild Blumenwalzer im 3/4-Takt, 5 Noten\"\n      button \"🎶 Ich summe es\"\n        text: 🎶 Ich summe es\n      button \"🎼 Mitspielen: Querflöte\"\n        text: 🎼 Mitspielen: Querflöte\n      button \"🥁 Mitspielen: Triangel\"\n        text: 🥁 Mitspielen: Triangel\n      button \"🥁 Mitspielen: Tamburin\"\n        text: 🥁 Mitspielen: Tamburin\n      button \"🥁 Mitspielen: Kleine Trommel\"\n        text: 🥁 Mitspielen: Kleine Trommel\n      button \"🥁 Mitspielen: Becken\"\n        text: 🥁 Mitspielen: Becken\n    button \"Seite zurück\"\n      text: ◀\n    text: Seite 2 von 6\n    button \"Seite weiter\"\n      text: ▶",
+   "baumZeilen": 60,
+   "playwrightZeilen": 53
+  },
+  "karte": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 2,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"Karte\" [modal]\n    text:  Karte\n    group \"Ziele\"\n      button \"Christbaummarkt (hier)\"\n        text: 📍 Christbaummarkt\n      button \"Mariinski-Theater\" [focused]\n        text: Mariinski-Theater\n      button \"Buchladen\"\n        text: Buchladen\n      button \"Süßwarengeschäft (noch zu)\"\n      button \"Werkstatt des Bühnenbauers (noch zu)\"\n    button \"Notizbuch öffnen\"\n      text: Notizbuch\n    button \"↩ Zurück\"\n      text: ↩ Zurück",
+   "baumZeilen": 17,
+   "playwrightZeilen": 33
+  },
+  "raetsel-zuordnen": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 6,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "#zfrage polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🎭 Zuordnen\" [modal]\n    text: 🎭 Zuordnen\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Bühnenbauer\n    text: Zu jeder Kulisse gehört eine Musik. Ich zupfe sie dir vor, und du sagst mir, wie sie kling\n    text: Bühnenbauer\n    text: Im Wald zum Beispiel tanzen die Schneeflocken einen Walzer.\n    text: Der verschneite Wald\n    button \"Der verschneite Wald: vorspielen\" [focused]\n      text:  Vorspielen\n    combobox \"Der verschneite Wald: wie klingt die Musik?\"\n      MenuListPopup\n        option \"… bitte wählen\" [selected]\n        option \"zart und geheimnisvoll\"\n        option \"wirbelnd und leise\"\n        option \"weit und schwingend\"\n        option \"tänzerisch und leicht\"\n    text: Das Zuckerschloss\n    button \"Das Zuckerschloss: vorspielen\"\n      text:  Vorspielen\n    combobox \"Das Zuckerschloss: wie klingt die Musik?\"\n      MenuListPopup\n        option \"… bitte wählen\" [selected]\n        option \"zart und geheimnisvoll\"\n        option \"wirbelnd und leise\"\n        option \"weit und schwingend\"\n        option \"tänzerisch und leicht\"\n    text: Der Festsaal\n    button \"Der Festsaal: vorspielen\"\n      text:  Vorspielen\n    combobox \"Der Festsaal: wie klingt die Musik?\"\n      MenuListPopup\n        option \"… bitte wählen\" [selected]\n        option \"zart und geheimnisvoll\"\n        option \"wirbelnd und leise\"\n        option \"weit und schwingend\"\n        option \"tänzerisch und leicht\"\n    text: Der Blumengarten\n    button \"Der Blumengarten: vorspielen\"\n      text:  Vorspielen\n    combobox \"Der Blumengarten: wie klingt die Musik?\"\n      MenuListPopup\n        option \"… bitte wählen\" [selected]\n        option \"zart und geheimnisvoll\"\n        option \"wirbelnd und leise\"\n        option \"weit und schwingend\"\n        option \"tänzerisch und leicht\"\n    button \"✔ Passt das so?\"\n      text: ✔ Passt das so?",
+   "baumZeilen": 52,
+   "playwrightZeilen": 58
+  },
+  "raetsel-ordnen": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 1,
+   "bilderMitAlt": 4,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "#rfrage polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🖼️ Bilder ordnen\" [modal]\n    text: 🖼️ Bilder ordnen\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Tschaikowski\n    text: Oh, mein Album! Die Bilder sind herausgefallen. Weißt du noch, wie mein Leben verlaufen is\n    list \"Bilder in einer Reihe, von links nach rechts\"\n      listitem [level=1]\n        button \"Platz 1 von 4: Ein Junge in Wotkinsk hört ein Orchestrion.\" [focused pressed=false]\n          image \"Ein Junge in Wotkinsk hört ein Orchestrion.\"\n      listitem [level=1]\n        button \"Platz 2 von 4: Tschaikowski schreibt Schwanensee und Dornröschen.\" [pressed=false]\n          image \"Tschaikowski schreibt Schwanensee und Dornröschen.\"\n      listitem [level=1]\n        button \"Platz 3 von 4: Der junge Tschaikowski lernt bei Anton Rubinstein.\" [pressed=false]\n          image \"Der junge Tschaikowski lernt bei Anton Rubinstein.\"\n      listitem [level=1]\n        button \"Platz 4 von 4: Der Leiter der Theater bittet ihn um den Nussknacker.\" [pressed=false]\n          image \"Der Leiter der Theater bittet ihn um den Nussknacker.\"\n    button \"✔ So ist es richtig?\"\n      text: ✔ So ist es richtig?",
+   "baumZeilen": 23,
+   "playwrightZeilen": 41
+  },
+  "raetsel-dirigent": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 1,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "#dfrage polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🎼 Dirigieren\" [modal]\n    text: 🎼 Dirigieren\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Durchgang 1 von 2\n    text: Dirigent\n    text: Du darfst ans Pult! Stell dir Schnee vor, der leise und schnell durch die Luft wirbelt. Di\n    LabelText\n      text: Tempo: \n      text: mittel\n    slider \"Tempo: mittel\" [focused valuetext=mittel]\n    LabelText\n      text: Lautstärke: \n      text: mittel\n    slider \"Lautstärke: mittel\" [valuetext=mittel]\n    button \" Spielen\"\n      text:  Spielen\n    button \"🎼 So dirigiere ich!\"\n      text: 🎼 So dirigiere ich!",
+   "baumZeilen": 21,
+   "playwrightZeilen": 34
+  },
+  "raetsel-puzzle": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 1,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "#lstatus polite",
+    "#lhilfe polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🧩 Notenblatt zusammensetzen\" [modal]\n    text: 🧩 Notenblatt zusammensetzen\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Zieh die Stücke zusammen: Die Noten und Linien müssen über die Risse passen. Mit der Tasta\n    group \"Tisch mit 6 Stücken des Notenblatts\"\n      button \"Stück 1 von 6, liegt lose auf dem Tisch\" [focused]\n      button \"Stück 2 von 6, liegt lose auf dem Tisch\"\n      button \"Stück 3 von 6, liegt lose auf dem Tisch\"\n      button \"Stück 4 von 6, liegt lose auf dem Tisch\"\n      button \"Stück 5 von 6, liegt lose auf dem Tisch\"\n      button \"Stück 6 von 6, liegt lose auf dem Tisch\"\n    status\n    button \" Pip fragen\"\n      text:  Pip fragen\n    button \"Umriss des Blatts auf den Tisch legen\" [pressed=false]\n      text: 📄 Umriss\n    status",
+   "baumZeilen": 20,
+   "playwrightZeilen": 40
+  },
+  "raetsel-harfe": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [
+    "main"
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 2,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "#stufenhinweis status",
+    "#sprech status",
+    "#notiert status",
+    "#ansage polite",
+    "#warn polite",
+    "#hfton status"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🎼 Harfe stimmen\" [modal]\n    group \"Weise wählen\"\n      text: 🎼 Harfe stimmen\n      button \"Lichtzeichner\" [pressed=true]\n        text: Lichtzeichner\n      button \"Nach Gehör\" [pressed=false disabled]\n        text: Nach Gehör\n      status\n        text: Stimme die Harfe mit dem Lichtzeichner, ohne Messlatte, und wenn es gut läuft, kannst du e\n      button \"✕ Schließen\"\n        text: ✕ Schließen\n    main\n      status\n        text: Instrumentenbauer:\n        text:  \n        text: Das ist mein Lichtzeichner aus Paris: Der Lichtpunkt malt, wie Saite und Stimmgabel zusamm\n        button \"Zeigen Sie es mir!\"\n          text: Zeigen Sie es mir!\n        button \"Warum klingt eine Saite höher, wenn man sie spannt?\"\n          text: Warum klingt eine Saite höher, wenn man sie spannt?\n        button \"Was ist das für ein Lichtzeichner?\"\n          text: Was ist das für ein Lichtzeichner?\n        button \"Wozu ist der Papierreiter da?\"\n          text: Wozu ist der Papierreiter da?\n      radiogroup \"Saiten der Harfe, wähle eine Saite\"\n        text: Saite\n        text: Gabel\n        button \"Stimmgabel anschlagen\"\n        radio \"Saite 1 von 4, noch nicht gestimmt\" [focused checked=true]\n          text: c\n        radio \"Saite 2 von 4, noch nicht gestimmt\" [checked=false]\n          text: e\n        radio \"Saite 3 von 4, noch nicht gestimmt\" [checked=false]\n          text: g\n        radio \"Saite 4 von 4, noch nicht gestimmt\" [checked=false]\n          text: c′\n      image \"Lichtzeichner: es klingt gerade nichts\"\n        Canvas\n        text: Lichtzeichner\n      button \"straffer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fe\"\n        text: straffer\n      button \"lockerer: gedrückt halten dreht den Stimmschlüssel weiter, kurz tippen stimmt fe\"\n        text: lockerer\n      button \"Die Saite stimmt!\"\n        text: Die Saite stimmt!\n      button \"Zupfen\"\n        text: Zupfen\n      button \"Stimmgabel\"\n        text: Stimmgabel\n      button \"Beide zusammen\"\n        text: Beide zusammen\n      button \"Messlatte\" [pressed=false]\n        text: Messlatte\n      status\n      status\n      status\n        text: Zum Hören den Ton einschalten: oben 🔇 antippen.",
+   "baumZeilen": 59,
+   "playwrightZeilen": 55
+  },
+  "notenspiel-start": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 1,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "span.ns-info polite",
+    "span.ns-sr polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🥁 Marsch mit Tamburin\" [modal]\n    text: 🥁 Marsch mit Tamburin\n    button \"Einstellungen\"\n      text: ⚙\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    group \"Instrument\"\n      button \"rasseln, Tamburin, Taste F\"\n        text: rasseln\n        text: F\n      button \"schlagen, Tamburin, Taste J (auch Leertaste)\"\n        text: schlagen\n        text: J\n    status\n    group \"Notenspiel\"\n      image \"Pip\"\n      text: Zwei Knöpfe, zwei Kreise: Drück den Knopf, dessen Kreis die Note trifft. Lange Noten hälts\n      text: Soll beim Spielen ein leises Tippen den Takt mitzählen?\n      group \"Tippen im Takt\"\n        button \"Nein, nur einzählen\" [pressed=true]\n          text: Nein, nur einzählen\n        button \"Ja, mitzählen\" [pressed=false]\n          text: Ja, mitzählen\n      text: Fassung\n      group \"Fassung\"\n        button \"Einfach\" [pressed=true]\n          text: Einfach\n        button \"Profi\" [pressed=false]\n          text: Profi\n      text: Einfach: Die Töne auf den Zählzeiten.\n      button \"▶ Los geht’s\" [focused]\n        text: ▶ Los geht’s",
+   "baumZeilen": 34,
+   "playwrightZeilen": 44
+  },
+  "notenspiel-angebot": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "span.ns-info polite",
+    "span.ns-sr polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🎶 Marsch mit Flöte\" [modal]\n    text: 🎶 Marsch mit Flöte\n    button \"Einstellungen\"\n      text: ⚙\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Pip: \n    text: Möchtest du die Flöte erst kennenlernen?\n    group \"Auswahl\"\n      button \"Kennenlernen\"\n        text: Kennenlernen\n      button \"Gleich spielen\"\n        text: Gleich spielen\n    button \"Stopp\"\n      text: Stopp\n    group \"Instrument\"\n      button \"spielen, Flöte, Taste Leertaste\" [focused]\n        text: spielen\n        text: Leertaste\n    status\n      text: Möchtest du die Flöte erst kennenlernen?",
+   "baumZeilen": 23,
+   "playwrightZeilen": 35
+  },
+  "notenspiel-einstimmen": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "span.ns-info polite",
+    "span.ns-sr polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🥁 Marsch mit Tamburin\" [modal]\n    text: 🥁 Marsch mit Tamburin\n    button \"Einstellungen\"\n      text: ⚙\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Pip: \n    text: Vor dem Konzert spielt sich das Schlagwerk ein. Wenn dein Knopf blinkt, drück ihn auf den \n    button \"Stopp\"\n      text: Stopp\n    group \"Instrument\"\n      button \"rasseln, Tamburin, Taste F\"\n        text: rasseln\n        text: F\n      button \"schlagen, Tamburin, Taste J (auch Leertaste)\"\n        text: schlagen\n        text: J\n    status\n      text: Vor dem Konzert spielt sich das Schlagwerk ein. Wenn dein Knopf blinkt, drück ihn auf den ",
+   "baumZeilen": 21,
+   "playwrightZeilen": 33
+  },
+  "notenspiel-runde": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "span.ns-info polite",
+    "span.ns-sr polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🥁 Marsch mit Triangel\" [modal]\n    text: 🥁 Marsch mit Triangel\n    button \"Einstellungen\"\n      text: ⚙\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Applaus\n    text: 0\n    text: Serie 0\n    button \"Stopp\"\n      text: Stopp\n    group \"Instrument\"\n      button \"schlagen, Triangel, Taste Leertaste\"\n        text: schlagen\n        text: Leertaste\n    status\n      text: Alles bereit. Wenn du magst, geht es los.",
+   "baumZeilen": 19,
+   "playwrightZeilen": 32
+  },
+  "notenspiel-ergebnis": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h2: Geschafft! Der Saal klatscht."
+   ],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "span.ns-info polite",
+    "span.ns-sr polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🥁 Marsch mit Triangel\" [modal]\n    text: 🥁 Marsch mit Triangel\n    button \"Einstellungen\"\n      text: ⚙\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Applaus\n    text: 177\n    text: Serie 32 ×2,0\n    group \"Instrument\"\n      button \"schlagen, Triangel, Taste Leertaste\"\n        text: schlagen\n        text: Leertaste\n    status\n      text: Alles bereit. Wenn du magst, geht es los.\n    group \"Notenspiel\"\n      heading \"Geschafft! Der Saal klatscht.\" [level=2]\n        text: Geschafft! Der Saal klatscht.\n      text: Du hast 32 von 32 Noten getroffen, längste Serie 32.\n      text: 177\n      text:  Punkte, Serie 32\n      text: Bestwert: 177\n      button \"🔁 Noch einmal\" [focused]\n        text: 🔁 Noch einmal\n      button \"Weiter\"\n        text: Weiter",
+   "baumZeilen": 28,
+   "playwrightZeilen": 38
+  },
+  "notenspiel-kurbeln": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite",
+    "span.ns-info polite",
+    "span.ns-sr polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🎶 Marsch mit Drehorgel\" [modal]\n    text: 🎶 Marsch mit Drehorgel\n    button \"Einstellungen\"\n      text: ⚙\n    button \"✕ Schließen\"\n      text: ✕ Schließen\n    text: Pip: \n    text: Möchtest du die Drehorgel erst kennenlernen?\n    group \"Auswahl\"\n      button \"Kennenlernen\" [focused]\n        text: Kennenlernen\n      button \"Gleich spielen\"\n        text: Gleich spielen\n    button \"Stopp\"\n      text: Stopp\n    group \"Kurbel der Drehorgel: vier Knöpfe\"\n      button \"Kurbel oben, Zählzeit 1, Pfeiltaste nach oben\"\n        text: EINS\n        text: ↑\n      button \"Kurbel links, Zählzeit 2, Pfeiltaste nach links\"\n        text: 2\n        text: ←\n      button \"Kurbel unten, Zählzeit 3, Pfeiltaste nach unten\"\n        text: 3\n        text: ↓\n      button \"Kurbel rechts, Zählzeit 4, Pfeiltaste nach rechts\"\n        text: 4\n        text: →\n    status\n      text: Möchtest du die Drehorgel erst kennenlernen?",
+   "baumZeilen": 32,
+   "playwrightZeilen": 38
+  },
+  "plakat": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 5,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n    button \"Zurück zur Übersicht\"\n      text: ←\n    text: 🧭 An der Plakattafel\n    text: Version 0.38.1 vom 21.12.2026 · Entwicklungsstand (Port 8140)\n    button \"Anhalten\"\n      text: ⏸\n    button \"Tippstellen zeigen\" [pressed=false]\n      text: 👁\n    button \"Noch einmal vorlesen\"\n      text: 🔁\n    button \"Ton an oder aus\"\n      text: 🔇\n    button \"Vollbild\"\n      text: ⛶\n    group \"An der Plakattafel\"\n      button \"Pip um Hilfe bitten\"\n      button \"Weg zum Theaterplatz\"\n      button \"Pip mit dem Notenfetzen\"\n    group \"Leiste\"\n      button \"Stadtplan öffnen\"\n      button \"Tasche, 1 Gegenstand\"\n      button \"Hand: leer\"\n    button \"Pip um einen Tipp bitten\"\n    button \"Notizbuch öffnen\"\n    status\n    status\n    text: Erzählerin\n    text: Du rollst das Plakat vorsichtig ein und steckst es in deine Tasche. Dabei löst sich ein Fe\n    button \"Weiter\"\n      text: ⏭\n      text:  Weiter",
+   "baumZeilen": 33,
+   "playwrightZeilen": 21
+  },
+  "aktende": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h3: 📜 Null von acht Notenblättern gerettet",
+    "h3: 📖 Das hast du gelernt"
+   ],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 1,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"🎭 Ende von Akt 1: Ankunft und Auftrag\" [modal]\n    text: 🎭 Ende von Akt 1: Ankunft und Auftrag\n    heading \"📜 Null von acht Notenblättern gerettet\" [level=3]\n      text: 📜 Null von acht Notenblättern gerettet\n    heading \"📖 Das hast du gelernt\" [level=3]\n      text: 📖 Das hast du gelernt\n    list\n    text: 🥜 Nussknacker 0 von 22\n    text: Erzählerin\n    text: Sechs Notenblätter fehlen noch. Sie sind irgendwo in der Stadt verstreut.\n    button \"Weiter spielen\" [focused]\n      text: Weiter spielen",
+   "baumZeilen": 14,
+   "playwrightZeilen": 30
+  },
+  "ende-tafel": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: Ende. Das Abenteuer ist geschafft."
+   ],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"Ende. Das Abenteuer ist geschafft.\" [focused modal]\n    heading \"Ende. Das Abenteuer ist geschafft.\" [level=1]\n      text: Ende. Das Abenteuer ist geschafft.\n    button \"WEITER\"\n      text: WEITER",
+   "baumZeilen": 7,
+   "playwrightZeilen": 26
+  },
+  "abspann": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: Abspann",
+    "h2: Tschaikowski und der Nussknacker",
+    "h3: Musik",
+    "h3: Frei lizenzierte Aufnahmen",
+    "h3: Einzeltöne und Noten",
+    "h3: Nach der Erzählung",
+    "h3: Bilder",
+    "h3: Stimmen",
+    "h3: Entwickelt mit",
+    "h3: Was wahr ist und was wir erfunden haben"
+   ],
+   "landmarks": [
+    "div[region] \"Abspann, mit den Pfeiltasten blättern\""
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#notizen polite",
+    "#leer polite",
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n  dialog \"Abspann\" [modal]\n    heading \"Abspann\" [level=1]\n      text: Abspann\n    region \"Abspann, mit den Pfeiltasten blättern\" [focused]\n      heading \"Tschaikowski und der Nussknacker\" [level=2]\n        text: Tschaikowski und der Nussknacker\n      text: Ein Musik-Abenteuer für die 4. Klasse\n      heading \"musik\" [level=3]\n        text: musik\n      text: Pjotr Iljitsch Tschaikowski: Der Nussknacker (1892)\n      text: Selbst aus den Noten gesetzt und gerendert\n      text: Eigene Abschrift nach der Erstausgabe\n      text: Nussknacker-Ausschnitte der ersten Reise: National Symphony Orchestra of London, Stanford \n      heading \"frei lizenzierte aufnahmen\" [level=3]\n        text: frei lizenzierte aufnahmen\n      text: Cello: Bach, Cellosuite Nr. 1, gemeinfrei\n      text: Querflöte: Scott Goff, Bach Partita, CC BY-SA 2.0\n      text: Oboe: Albinoni, Oboenkonzert (Musopen), CC0\n      text: Klarinette: Mozart, Klarinettenkonzert, CC BY 2.5\n      text: Fagott: Mozart, Fagottkonzert, gemeinfrei\n      text: Trompete: Real Filharmonía de Galicia, Haydn, CC BY 3.0\n      text: Horn: Siegfrieds Hornruf, gemeinfrei\n      text: Pauke: DrTrumpet, Paukenwirbel, CC BY-SA 4.0\n      text: Triangel: Freddythehat, Latin Triangle, gemeinfrei\n      text: Tamburin: Freddythehat, Tambourine, gemeinfrei\n      text: Becken: aradlaw, Cymbal sounds, gemeinfrei\n      text: Celesta: Läufe aus dem Tanz der Zuckerfee, gemeinfrei\n      heading \"einzeltöne und noten\" [level=3]\n        text: einzeltöne und noten\n      text: Musik im neuen Abenteuer (Samples): VSCO 2 Community Edition, Versilian Studios, CC0\n      text: Musik im neuen Abenteuer (Bassklarinette): Sonatina Symphonic Orchestra, Mattias Westlund \n      text: Musik im neuen Abenteuer (Celesta): stamperadam, freesound.org, CC0\n      text: Summen: VocalSet, Wilkins, Seetharaman, Wahl, Pardo 2018 (Einzeltöne ausgeschnitten und be\n      text: Noten (Abgleich der eigenen Abschrift): Nussknacker-Suite, Notensatz von Daniel Rosen bei \n      text: Notenschrift im Notenbild (Bravura, Umrisse eingebettet): Steinberg Media Technologies Gmb\n      text: Geräusche (Wind, Gemurmel, Glocke, Schlittenglöckchen, Kutsche): erzeugt mit ElevenLabs (T\n      text: Stimmen der Figuren: erzeugt mit Artlist (Eleven v3) und ElevenLabs (eleven_v4), Dezember \n      text: Vorläufige Stimmen im dritten und vierten Teil: erzeugt mit Qwen3-TTS auf dem eigenen Rech\n      heading \"nach der erzählung\" [level=3]\n        text: nach der erzählung\n      text: E. T. A. Hoffmann: „Nussknacker und Mausekönig“ (1816)\n      heading \"bilder\" [level=3]\n        text: bilder\n      text: Mit KI erzeugt (Artlist, Modell „Nano Banana 2“; Bewegung der Figuren: SpriteCook)\n      text: Von Hand ausgewählt und bearbeitet\n      heading \"stimmen\" [level=3]\n        text: stimmen\n      text: Gesprochene Texte: mit KI erzeugt\n      heading \"entwickelt mit\" [level=3]\n        text: entwickelt mit\n      text: Claude (Anthropic), mit Claude Code\n      text: Artlist und SpriteCook für Bilder und Bewegung\n      heading \"was wahr ist und was wir erfunden haben\" [level=3]\n        text: was wahr ist und was wir erfunden haben\n      text: Wahr: Der Nussknacker wurde am 18. Dezember 1892 im Mariinski-Theater in Sankt Petersburg \n      text: Erfunden: das Kind, die Maus Pip und die Suche nach den Notenblättern.\n      text: Danke fürs Spielen!\n      text: 2026\n    button \"Überspringen\"\n      text: Überspringen",
+   "baumZeilen": 62,
+   "playwrightZeilen": 72
+  },
+  "reise-kapitel": {
+   "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 2,
+   "bilderMitAlt": 0,
+   "liveRegionen": [
+    "#p polite"
+   ],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Tschaikowski und der Nussknacker – Musik-Abenteuer\" [focused]\n  main\n    button \"Zurück zur Übersicht\"\n      text: ←\n    text: Prolog: Der gestohlene Zauber\n    button \"Anhalten\"\n      text: ⏸\n    button \"Noch einmal vorlesen\"\n      text: 🔁\n    button \"Ton an oder aus\"\n      text: 🔇\n    button \"Vollbild\"\n      text: ⛶\n    group \"Der gestohlene Zauber\"\n    text: Erzählerin\n    text: Dezember. Auf dem Weihnachtsmarkt riecht es nach Zimt. An einem Stand steht ein geschnitzt\n    button \"Weiter\"\n      text: ⏭",
+   "baumZeilen": 18,
+   "playwrightZeilen": 10
+  },
+  "rechtliches": {
+   "titel": "Impressum und Datenschutz · Tschaikowsky-Abenteuer",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: Impressum und Datenschutz",
+    "h2: Impressum",
+    "h3: Inhalte und Rechte",
+    "h3: Kein automatisches Auslesen",
+    "h3: Links zu anderen Seiten",
+    "h2: Datenschutzhinweis",
+    "h3: Kurz gesagt",
+    "h3: Verantwortlicher",
+    "h3: Abruf der Seite (Hosting bei GitHub Page",
+    "h3: Spielstand und Offline-Speicher auf dem ",
+    "h3: Spielstand übernehmen",
+    "h3: Links zu anderen Seiten",
+    "h3: E-Mail",
+    "h3: Ihre Rechte",
+    "h3: Für Schulen"
+   ],
+   "landmarks": [
+    "main",
+    "nav"
+   ],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Impressum und Datenschutz · Tschaikowsky-Abenteuer\" [focused]\n  main\n    navigation\n      link \"Zum Spiel\"\n        text: Zum Spiel\n      link \"Impressum\"\n        text: Impressum\n      link \"Datenschutz\"\n        text: Datenschutz\n    heading \"Impressum und Datenschutz\" [level=1]\n      text: Impressum und Datenschutz\n    text: Tschaikowsky-Abenteuer (Arbeitstitel), ein Lernspiel für den Musikunterricht der 4. Klasse\n    heading \"Impressum\" [level=2]\n      text: Impressum\n    text: Anbieter dieser Seiten und verantwortlich für den Inhalt:\n    group\n      text: Oliver-Marcus Eder\n      LineBreak \" \"\n        InlineTextBox \" \"\n      text: 92353 Postbauer-Heng\n      LineBreak \" \"\n        InlineTextBox \" \"\n      text: E-Mail: \n      link \"lernspiele@oliver-eder.de\"\n        text: lernspiele@oliver-eder.de\n    text: Das Spiel ist ein privates, nicht kommerzielles Projekt. Es ist kostenlos, zeigt keine Wer\n    heading \"Inhalte und Rechte\" [level=3]\n      text: Inhalte und Rechte\n    text: Die Rahmenhandlung ist erfunden. Daten, Orte und Instrumente sind recherchiert; trotz alle\n    text: Texte und Programm stammen vom Anbieter. Bilder und Stimmen sind mit KI erzeugt. Musik und\n    heading \"Kein automatisches Auslesen\" [level=3]\n      text: Kein automatisches Auslesen\n    text: Das automatische Auslesen dieser Seite durch Suchmaschinen, Programme und KI-Agenten sowie\n    heading \"Links zu anderen Seiten\" [level=3]\n      text: Links zu anderen Seiten\n    text: Das Spiel verweist an einigen Stellen auf fremde Seiten, zum Beispiel auf das Klexikon und\n    heading \"Datenschutzhinweis\" [level=2]\n      text: Datenschutzhinweis\n    heading \"Kurz gesagt\" [level=3]\n      text: Kurz gesagt\n    list\n      listitem [level=1]\n        ListMarker \"• \"\n        text: Keine Anmeldung, keine Namen, keine Konten.\n      listitem [level=1]\n        ListMarker \"• \"\n        text: Kein Tracking, keine Statistik, keine Werbung, keine Cookies.\n      listitem [level=1]\n        ListMarker \"• \"\n        text: Schriften, Bilder, Töne und Programm liegen alle auf dieser Seite. Beim Spielen wird nicht\n      listitem [level=1]\n        ListMarker \"• \"\n        text: Der Spielstand liegt nur auf dem eigenen Gerät und verlässt es nicht.\n    heading \"Verantwortlicher\" [level=3]\n      text: Verantwortlicher\n    text: Verantwortlich im Sinne der Datenschutz-Grundverordnung (DSGVO) ist der im Impressum genan\n    heading \"Abruf der Seite (Hosting bei GitHub Pages)\" [level=3]\n      text: Abruf der Seite (Hosting bei GitHub Pages)\n    text: Die Seite wird über GitHub Pages ausgeliefert, einen Dienst der GitHub, Inc., 88 Colin P. \n    text: Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO: das berechtigte Interesse, das Spiel zu\n    link \"docs.github.com\"\n      text: docs.github.com\n    text: .\n    heading \"Spielstand und Offline-Speicher auf dem Gerät\" [level=3]\n      text: Spielstand und Offline-Speicher auf dem Gerät\n    text: Damit ein Kind später weiterspielen kann, legt das Spiel den Spielstand und einige Einstel\n    text: Löschen: im Spiel unter „Info“ mit „Spielstand löschen“ oder im Browser über „Website-Date\n    heading \"Spielstand übernehmen\" [level=3]\n      text: Spielstand übernehmen\n    text: Unter „Info“ lässt sich der Spielstand als Code kopieren und auf demselben oder einem ande\n    heading \"Links zu anderen Seiten\" [level=3]\n      text: Links zu anderen Seiten\n    text: Erst wenn jemand auf einen Link zu einer fremden Seite tippt (zum Beispiel Klexikon oder W\n    heading \"E-Mail\" [level=3]\n      text: E-Mail\n    text: Wer dem Anbieter eine E-Mail schreibt, übermittelt damit seine Adresse und den Inhalt der \n    heading \"Ihre Rechte\" [level=3]\n      text: Ihre Rechte\n    text: Sie haben nach der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschun\n    text: Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO)\n    link \"www.lda.bayern.de\"\n      text: www.lda.bayern.de\n    text: .\n    heading \"Für Schulen\" [level=3]\n      text: Für Schulen\n    text: Das Spiel braucht keine Schülerdaten und kein Konto. Wer vermeiden möchte, dass beim Abruf",
+   "baumZeilen": 86,
+   "playwrightZeilen": 57
+  },
+  "werkstatt-leistung": {
+   "titel": "Leistung messen – Werkstatt",
+   "sprache": "de",
+   "ueberschriften": [
+    "h1: Leistung messen",
+    "h2: 1. Bild",
+    "h2: 2. Ton: mittippen",
+    "h2: 3. Ton: Antwort auf einen Druck",
+    "h2: Ergebnis"
+   ],
+   "landmarks": [],
+   "bilderOhneAlt": 0,
+   "bilderMitLeeremAlt": 0,
+   "bilderMitAlt": 0,
+   "liveRegionen": [],
+   "doppelteIds": [],
+   "baum": "RootWebArea \"Leistung messen – Werkstatt\" [focused]\n  heading \"Leistung messen\" [level=1]\n    text: Leistung messen\n  text: Diese Seite misst auf diesem Gerät, wie flüssig das Bild läuft und wie spät der Ton ankomm\n  heading \"1. Bild\" [level=2]\n    text: 1. Bild\n  text: Dauert rund 20 Sekunden. Auf der Bühne läuft eine gelbe Marke, nacheinander mit den Effekt\n  button \"Bild messen\"\n    text: Bild messen\n  image\n  table\n    row\n      columnheader \"Lauf\"\n        text: Lauf\n      columnheader \"Bilder je Sekunde\"\n        text: Bilder je Sekunde\n      columnheader \"üblicher Abstand\"\n        text: üblicher Abstand\n      columnheader \"langsamste 5 %\"\n        text: langsamste 5 %\n      columnheader \"längster\"\n        text: längster\n  heading \"2. Ton: mittippen\" [level=2]\n    text: 2. Ton: mittippen\n  text: Es klickt gleichmäßig. Tippe 12-mal genau auf den Klick: auf das blaue Feld oder mit der L\n  button \"Klick starten\"\n    text: Klick starten\n  button \"Hier tippen (oder Leertaste)\" [disabled]\n    text: Hier tippen (oder Leertaste)\n  heading \"3. Ton: Antwort auf einen Druck\" [level=2]\n    text: 3. Ton: Antwort auf einen Druck\n  text: Jeder Druck spielt sofort einen Ton. Kommt er spürbar nach dem Druck?\n  button \"Ton spielen\"\n    text: Ton spielen\n  radio \" sofort\" [checked=false]\n  radio \" leicht verzögert\" [checked=false]\n  radio \" deutlich verzögert\" [checked=false]\n  heading \"Ergebnis\" [level=2]\n    text: Ergebnis\n  button \"Ergebnis kopieren\"\n    text: Ergebnis kopieren\n  textbox\n    text: Leistung, gemessen am 21.12.2026, 09:34:54\n    LineBreak \" \"\n      InlineTextBox \" \"\n    text: Browser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like G\n    LineBreak \" \"\n      InlineTextBox \" \"\n    text: Kerne: 8, Speicher: 8 GB, Grafik: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10\n    LineBreak \" \"\n      InlineTextBox \" \"\n    text: Fenster 1180×820, Bildschirm 1180×820, Punktdichte 1, weniger Bewegung: ja\n    LineBreak \" \"\n      InlineTextBox \" \"\n    LineBreak \" \"\n      InlineTextBox \" \"\n    text: Bild:\n    LineBreak \" \"\n      InlineTextBox \" \"\n    text:  noch nicht gemessen\n    LineBreak \" \"\n      InlineTextBox \" \"\n    LineBreak \" \"\n      InlineTextBox \" \"\n    text: Ton, mittippen: noch nicht gemessen\n    LineBreak \" \"\n      InlineTextBox \" \"\n    text: Ton auf Druck, Eindruck: noch nicht angegeben",
+   "baumZeilen": 68,
+   "playwrightZeilen": 31
+  }
+ }
+}

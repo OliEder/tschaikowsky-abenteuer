@@ -1,0 +1,590 @@
+{
+ "erzeugt": "2026-12-21T08:37:43.258Z",
+ "modul": "textabstand",
+ "daten": {
+  "tablet": {
+   "start": {
+    "titel": "Startseite",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "vorher": 4,
+    "nachher": 4,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "vorher": 4,
+    "nachher": 4,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "vorher": 4,
+    "nachher": 4,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "vorher": 6,
+    "nachher": 6,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "vorher": 25,
+    "nachher": 25,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "vorher": 6,
+    "nachher": 6,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "vorher": 15,
+    "nachher": 15,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "vorher": 9,
+    "nachher": 9,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "vorher": 21,
+    "nachher": 21,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "vorher": 5,
+    "nachher": 5,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "vorher": 20,
+    "nachher": 20,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "vorher": 15,
+    "nachher": 15,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "vorher": 9,
+    "nachher": 9,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "vorher": 9,
+    "nachher": 9,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "vorher": 9,
+    "nachher": 9,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "vorher": 15,
+    "nachher": 15,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "vorher": 11,
+    "nachher": 11,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "vorher": 5,
+    "nachher": 5,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "vorher": 7,
+    "nachher": 7,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "vorher": 2,
+    "nachher": 2,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "vorher": 47,
+    "nachher": 47,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   }
+  },
+  "telefon_quer": {
+   "start": {
+    "titel": "Startseite",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "vorher": 4,
+    "nachher": 4,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "vorher": 4,
+    "nachher": 4,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "vorher": 4,
+    "nachher": 4,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "vorher": 6,
+    "nachher": 6,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "vorher": 24,
+    "nachher": 24,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "vorher": 6,
+    "nachher": 6,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "vorher": 11,
+    "nachher": 11,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "vorher": 9,
+    "nachher": 9,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "vorher": 11,
+    "nachher": 11,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "vorher": 5,
+    "nachher": 5,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "vorher": 14,
+    "nachher": 14,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "vorher": 13,
+    "nachher": 13,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "vorher": 8,
+    "nachher": 8,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "vorher": 7,
+    "nachher": 7,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "vorher": 7,
+    "nachher": 7,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "vorher": 13,
+    "nachher": 13,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "vorher": 11,
+    "nachher": 11,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "vorher": 5,
+    "nachher": 5,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": [
+     {
+      "sel": "#pip",
+      "name": "Pip um einen Tipp bitten",
+      "ueberstand": [
+       0,
+       4
+      ]
+     }
+    ]
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "vorher": 7,
+    "nachher": 7,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "vorher": 2,
+    "nachher": 2,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "vorher": 47,
+    "nachher": 47,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "vorher": 3,
+    "nachher": 3,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "vorher": 0,
+    "nachher": 0,
+    "neuAbgeschnitten": [],
+    "knopfTextNeu": []
+   }
+  }
+ }
+}

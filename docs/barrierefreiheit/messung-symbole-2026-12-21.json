@@ -1,0 +1,747 @@
+{
+ "erzeugt": "2026-12-21T08:33:31.444Z",
+ "modul": "symbole",
+ "daten": {
+  "start": {
+   "titel": "Startseite",
+   "symbole": []
+  },
+  "start-neuigkeiten": {
+   "titel": "Startseite, „Was ist neu?“ geöffnet",
+   "symbole": []
+  },
+  "info": {
+   "titel": "Info (Hinweise der Startseite)",
+   "symbole": []
+  },
+  "spielstand-schranke": {
+   "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+   "symbole": [
+    {
+     "sel": "#spa0",
+     "name": "Was ist 15 × 19 + 81?",
+     "rand": 8.71,
+     "fuellung": 8.71,
+     "unter3": false
+    },
+    {
+     "sel": "#spa1",
+     "name": "Was ist 19 × 16 − 80?",
+     "rand": 1.53,
+     "fuellung": 1.24,
+     "unter3": true
+    },
+    {
+     "sel": "#spa2",
+     "name": "Was ist 19 × 17 + 33?",
+     "rand": 1.53,
+     "fuellung": 1.24,
+     "unter3": true
+    }
+   ]
+  },
+  "ueben": {
+   "titel": "Üben (alte Reise, Übungsseite)",
+   "symbole": []
+  },
+  "notenmappe": {
+   "titel": "Notenmappe (alte Reise)",
+   "symbole": []
+  },
+  "spielerwahl": {
+   "titel": "Spielerwahl (neues Spiel)",
+   "symbole": []
+  },
+  "foyer-anfang": {
+   "titel": "Foyer, Anfangsszene (Sprechblase)",
+   "symbole": [
+    {
+     "sel": "#sbk",
+     "name": "Zurück zur Übersicht",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#pz",
+     "name": "Anhalten",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#tipps",
+     "name": "Tippstellen zeigen",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#rp",
+     "name": "Noch einmal vorlesen",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#mute",
+     "name": "Ton an oder aus",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#fs",
+     "name": "Vollbild",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#nx",
+     "name": "Weiter",
+     "rand": 9.85,
+     "fuellung": 9.85,
+     "unter3": false
+    }
+   ]
+  },
+  "gespraech-antworten": {
+   "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+   "symbole": [
+    {
+     "sel": "#sbk",
+     "name": "Zurück zur Übersicht",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#tipps",
+     "name": "Tippstellen zeigen",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#rp",
+     "name": "Noch einmal vorlesen",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#mute",
+     "name": "Ton an oder aus",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#fs",
+     "name": "Vollbild",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    }
+   ]
+  },
+  "foyer": {
+   "titel": "Raum Foyer (frei)",
+   "symbole": [
+    {
+     "sel": "#sbk",
+     "name": "Zurück zur Übersicht",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#tipps",
+     "name": "Tippstellen zeigen",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#rp",
+     "name": "Noch einmal vorlesen",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#mute",
+     "name": "Ton an oder aus",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#fs",
+     "name": "Vollbild",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#hand",
+     "name": "Hand: leer",
+     "rand": 2.62,
+     "fuellung": 3.66,
+     "unter3": false
+    },
+    {
+     "sel": "#pip",
+     "name": "Pip um einen Tipp bitten",
+     "rand": 1.34,
+     "fuellung": 3.85,
+     "unter3": false
+    },
+    {
+     "sel": "#nbbtn",
+     "name": "Notizbuch öffnen",
+     "rand": 1.44,
+     "fuellung": 4.45,
+     "unter3": false
+    }
+   ]
+  },
+  "markt": {
+   "titel": "Raum Markt (frei)",
+   "symbole": [
+    {
+     "sel": "#sbk",
+     "name": "Zurück zur Übersicht",
+     "rand": 1.9,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#tipps",
+     "name": "Tippstellen zeigen",
+     "rand": 1.9,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#rp",
+     "name": "Noch einmal vorlesen",
+     "rand": 1.94,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#mute",
+     "name": "Ton an oder aus",
+     "rand": 1.96,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#fs",
+     "name": "Vollbild",
+     "rand": 1.79,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#hand",
+     "name": "Hand: leer",
+     "rand": 1.36,
+     "fuellung": 1.83,
+     "unter3": true
+    },
+    {
+     "sel": "#pip",
+     "name": "Pip um einen Tipp bitten",
+     "rand": 1.42,
+     "fuellung": 5.66,
+     "unter3": false
+    },
+    {
+     "sel": "#nbbtn",
+     "name": "Notizbuch öffnen",
+     "rand": 1.53,
+     "fuellung": 2.87,
+     "unter3": true
+    }
+   ]
+  },
+  "ballettsaal": {
+   "titel": "Raum Ballettsaal (frei)",
+   "symbole": [
+    {
+     "sel": "#sbk",
+     "name": "Zurück zur Übersicht",
+     "rand": 1.92,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#tipps",
+     "name": "Tippstellen zeigen",
+     "rand": 1.97,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#rp",
+     "name": "Noch einmal vorlesen",
+     "rand": 1.99,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#mute",
+     "name": "Ton an oder aus",
+     "rand": 1.9,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#fs",
+     "name": "Vollbild",
+     "rand": 1.98,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#hand",
+     "name": "Hand: leer",
+     "rand": 1.38,
+     "fuellung": 1.46,
+     "unter3": true
+    },
+    {
+     "sel": "#pip",
+     "name": "Pip um einen Tipp bitten",
+     "rand": 1.27,
+     "fuellung": 3.8,
+     "unter3": false
+    },
+    {
+     "sel": "#nbbtn",
+     "name": "Notizbuch öffnen",
+     "rand": 1.15,
+     "fuellung": 1.78,
+     "unter3": true
+    }
+   ]
+  },
+  "markt-tippstellen": {
+   "titel": "Raum Markt mit „Tippstellen zeigen“",
+   "symbole": [
+    {
+     "sel": "#sbk",
+     "name": "Zurück zur Übersicht",
+     "rand": 1.9,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#tipps",
+     "name": "Tippstellen zeigen",
+     "rand": 9.53,
+     "fuellung": 3.1,
+     "unter3": false
+    },
+    {
+     "sel": "#rp",
+     "name": "Noch einmal vorlesen",
+     "rand": 1.94,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#mute",
+     "name": "Ton an oder aus",
+     "rand": 1.96,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#fs",
+     "name": "Vollbild",
+     "rand": 1.79,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#hand",
+     "name": "Hand: leer",
+     "rand": 1.36,
+     "fuellung": 1.83,
+     "unter3": true
+    },
+    {
+     "sel": "#pip",
+     "name": "Pip um einen Tipp bitten",
+     "rand": 1.42,
+     "fuellung": 5.66,
+     "unter3": false
+    },
+    {
+     "sel": "#nbbtn",
+     "name": "Notizbuch öffnen",
+     "rand": 1.53,
+     "fuellung": 2.87,
+     "unter3": true
+    }
+   ]
+  },
+  "tasche": {
+   "titel": "Tasche geöffnet (drei Gegenstände)",
+   "symbole": []
+  },
+  "gegenstand": {
+   "titel": "Ansicht eines Gegenstands",
+   "symbole": []
+  },
+  "notizbuch": {
+   "titel": "Notizbuch (erster Reiter)",
+   "symbole": [
+    {
+     "sel": "#nbzur",
+     "name": "Seite zurück",
+     "rand": 5.09,
+     "fuellung": 8.22,
+     "unter3": false
+    },
+    {
+     "sel": "#nbvor",
+     "name": "Seite weiter",
+     "rand": 5.2,
+     "fuellung": 7.7,
+     "unter3": false
+    }
+   ]
+  },
+  "karte": {
+   "titel": "Karte (Stadtplan)",
+   "symbole": [
+    {
+     "sel": "button.btn.sm",
+     "name": "Süßwarengeschäft (noch zu)",
+     "rand": 4.98,
+     "fuellung": 4.98,
+     "unter3": false
+    },
+    {
+     "sel": "button.btn.sm",
+     "name": "Werkstatt des Bühnenbauers (noch zu)",
+     "rand": 4.98,
+     "fuellung": 4.98,
+     "unter3": false
+    }
+   ]
+  },
+  "raetsel-zuordnen": {
+   "titel": "Rätsel Zuordnen",
+   "symbole": []
+  },
+  "raetsel-ordnen": {
+   "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+   "symbole": [
+    {
+     "sel": "button.karte",
+     "name": "Platz 1 von 4: Der junge Tschaikowski le",
+     "rand": 11.56,
+     "fuellung": 1.27,
+     "unter3": false
+    },
+    {
+     "sel": "button.karte",
+     "name": "Platz 2 von 4: Ein Junge in Wotkinsk hör",
+     "rand": 11.56,
+     "fuellung": 7.45,
+     "unter3": false
+    },
+    {
+     "sel": "button.karte",
+     "name": "Platz 3 von 4: Der Leiter der Theater bi",
+     "rand": 11.56,
+     "fuellung": 3.46,
+     "unter3": false
+    },
+    {
+     "sel": "button.karte",
+     "name": "Platz 4 von 4: Tschaikowski schreibt Sch",
+     "rand": 11.56,
+     "fuellung": 2.85,
+     "unter3": false
+    }
+   ]
+  },
+  "raetsel-dirigent": {
+   "titel": "Rätsel Dirigieren (Regler)",
+   "symbole": [
+    {
+     "sel": "#dr-tempo",
+     "name": "Tempo: mittel",
+     "rand": 1,
+     "fuellung": 1,
+     "unter3": true
+    },
+    {
+     "sel": "#dr-laut",
+     "name": "Lautstärke: mittel",
+     "rand": 1,
+     "fuellung": 1,
+     "unter3": true
+    }
+   ]
+  },
+  "raetsel-puzzle": {
+   "titel": "Notenblatt-Puzzle (Tisch)",
+   "symbole": []
+  },
+  "raetsel-harfe": {
+   "titel": "Harfe stimmen (Instrumentenbauer)",
+   "symbole": []
+  },
+  "notenspiel-start": {
+   "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+   "symbole": [
+    {
+     "sel": "button.btn.sm[einst]",
+     "name": "Einstellungen",
+     "rand": 1.96,
+     "fuellung": 1,
+     "unter3": true
+    }
+   ]
+  },
+  "notenspiel-angebot": {
+   "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+   "symbole": [
+    {
+     "sel": "button.btn.sm[einst]",
+     "name": "Einstellungen",
+     "rand": 1.96,
+     "fuellung": 1,
+     "unter3": true
+    }
+   ]
+  },
+  "notenspiel-einstimmen": {
+   "titel": "Notenspiel Tamburin: Einstimmen",
+   "symbole": [
+    {
+     "sel": "button.btn.sm[einst]",
+     "name": "Einstellungen",
+     "rand": 1.96,
+     "fuellung": 1,
+     "unter3": true
+    }
+   ]
+  },
+  "notenspiel-runde": {
+   "titel": "Notenspiel Triangel: Runde läuft",
+   "symbole": [
+    {
+     "sel": "button.btn.sm[einst]",
+     "name": "Einstellungen",
+     "rand": 1.96,
+     "fuellung": 1,
+     "unter3": true
+    }
+   ]
+  },
+  "notenspiel-ergebnis": {
+   "titel": "Notenspiel Triangel: Ergebnis",
+   "symbole": [
+    {
+     "sel": "button.btn.sm[einst]",
+     "name": "Einstellungen",
+     "rand": 1.96,
+     "fuellung": 1,
+     "unter3": true
+    }
+   ]
+  },
+  "notenspiel-kurbeln": {
+   "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+   "symbole": [
+    {
+     "sel": "button.btn.sm[einst]",
+     "name": "Einstellungen",
+     "rand": 1.96,
+     "fuellung": 1,
+     "unter3": true
+    }
+   ]
+  },
+  "plakat": {
+   "titel": "Plakat-Rätsel (Plakatwand)",
+   "symbole": [
+    {
+     "sel": "#sbk",
+     "name": "Zurück zur Übersicht",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#pz",
+     "name": "Anhalten",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#tipps",
+     "name": "Tippstellen zeigen",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#rp",
+     "name": "Noch einmal vorlesen",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#mute",
+     "name": "Ton an oder aus",
+     "rand": 1.56,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#fs",
+     "name": "Vollbild",
+     "rand": 1.57,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#hand",
+     "name": "Hand: leer",
+     "rand": 3.62,
+     "fuellung": 4.98,
+     "unter3": false
+    },
+    {
+     "sel": "#pip",
+     "name": "Pip um einen Tipp bitten",
+     "rand": 1.16,
+     "fuellung": 4.68,
+     "unter3": false
+    },
+    {
+     "sel": "#nbbtn",
+     "name": "Notizbuch öffnen",
+     "rand": 1.06,
+     "fuellung": 4.97,
+     "unter3": false
+    },
+    {
+     "sel": "#nx",
+     "name": "Weiter",
+     "rand": 9.33,
+     "fuellung": 9.33,
+     "unter3": false
+    }
+   ]
+  },
+  "aktende": {
+   "titel": "Ende von Akt 1 (Fenster)",
+   "symbole": []
+  },
+  "ende-tafel": {
+   "titel": "Ende des Spiels: Tafel „Ende“",
+   "symbole": []
+  },
+  "abspann": {
+   "titel": "Abspann",
+   "symbole": []
+  },
+  "reise-kapitel": {
+   "titel": "Alte Reise: Prolog",
+   "symbole": [
+    {
+     "sel": "#sbk",
+     "name": "Zurück zur Übersicht",
+     "rand": 2.18,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#pz",
+     "name": "Anhalten",
+     "rand": 2.18,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#rp",
+     "name": "Noch einmal vorlesen",
+     "rand": 2.18,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#mute",
+     "name": "Ton an oder aus",
+     "rand": 2.18,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#fs",
+     "name": "Vollbild",
+     "rand": 2.18,
+     "fuellung": 1.56,
+     "unter3": true
+    },
+    {
+     "sel": "#nx",
+     "name": "Weiter",
+     "rand": 8.99,
+     "fuellung": 8.99,
+     "unter3": false
+    }
+   ]
+  },
+  "rechtliches": {
+   "titel": "rechtliches.html",
+   "symbole": []
+  },
+  "werkstatt-leistung": {
+   "titel": "werkstatt/leistung/index.html",
+   "symbole": [
+    {
+     "sel": "input",
+     "name": "sofort",
+     "rand": 1,
+     "fuellung": 1,
+     "unter3": true
+    },
+    {
+     "sel": "input",
+     "name": "leicht verzögert",
+     "rand": 1,
+     "fuellung": 1,
+     "unter3": true
+    },
+    {
+     "sel": "input",
+     "name": "deutlich verzögert",
+     "rand": 1,
+     "fuellung": 1,
+     "unter3": true
+    },
+    {
+     "sel": "#aus",
+     "name": "",
+     "rand": 1,
+     "fuellung": 1,
+     "unter3": true
+    }
+   ]
+  }
+ }
+}

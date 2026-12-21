@@ -1,0 +1,1626 @@
+{
+ "erzeugt": "2026-12-21T08:17:43.637Z",
+ "modul": "bewegung",
+ "daten": {
+  "no-preference": {
+   "start": {
+    "titel": "Startseite",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 2781,
+     "anteil": 0.0029
+    }
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 2789,
+     "anteil": 0.0029
+    }
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 6218,
+     "anteil": 0.0064
+    }
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 4,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 4100
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 4,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 4100
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 4,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 4100
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 14427,
+     "anteil": 0.0149
+    }
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "pulse",
+      "ziel": "circle.halo",
+      "wiederholungen": "unendlich",
+      "anzahl": 5,
+      "dauerMinMs": 1600,
+      "dauerMaxMs": 1600
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "pulse",
+      "ziel": "circle.halo",
+      "wiederholungen": "unendlich",
+      "anzahl": 5,
+      "dauerMinMs": 1600,
+      "dauerMaxMs": 1600
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "pulse",
+      "ziel": "circle.halo",
+      "wiederholungen": "unendlich",
+      "anzahl": 5,
+      "dauerMinMs": 1600,
+      "dauerMaxMs": 1600
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 6116,
+     "anteil": 0.0063
+    }
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 1099,
+     "anteil": 0.0011
+    }
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 3179,
+     "anteil": 0.0033
+    }
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 629,
+     "anteil": 0.0007
+    }
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 1848,
+     "anteil": 0.0019
+    }
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 5,
+     "anteil": 0
+    }
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3300,
+      "dauerMaxMs": 3300
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 1412,
+     "anteil": 0.0015
+    }
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 11,
+     "anteil": 0
+    }
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "atmen",
+      "ziel": "image",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3600,
+      "dauerMaxMs": 3600
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 1421,
+     "anteil": 0.0015
+    }
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 697,
+     "anteil": 0.0007
+    }
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "ns-blinken",
+      "ziel": "button.ns-knopf",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 400,
+      "dauerMaxMs": 400
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "ns-blinken",
+      "ziel": "button.ns-knopf",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 400,
+      "dauerMaxMs": 400
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 17920,
+     "anteil": 0.0185
+    }
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 69339,
+     "anteil": 0.0717
+    }
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 1175,
+     "anteil": 0.0012
+    }
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 796,
+     "anteil": 0.0008
+    }
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "Animation",
+      "name": "",
+      "ziel": "g.pipauftritt",
+      "wiederholungen": 1,
+      "anzahl": 1,
+      "dauerMinMs": 700,
+      "dauerMaxMs": 700
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 7341,
+     "anteil": 0.0076
+    }
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 3373,
+     "anteil": 0.0035
+    }
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "etflimmer",
+      "ziel": "div.et",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 3100,
+      "dauerMaxMs": 3100
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "etkorn",
+      "ziel": "div.etkorn",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 550,
+      "dauerMaxMs": 550
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "etkratz1",
+      "ziel": "div.etkratz",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 7300,
+      "dauerMaxMs": 7300
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "etkratz2",
+      "ziel": "div.etkratz",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 11100,
+      "dauerMaxMs": 11100
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "etweiter",
+      "ziel": "#etweiter",
+      "wiederholungen": 1,
+      "anzahl": 1,
+      "dauerMinMs": 1200,
+      "dauerMaxMs": 1200
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 64375,
+     "anteil": 0.0665
+    }
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 80647,
+     "anteil": 0.0833
+    }
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "animationenNach1s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "bob",
+      "ziel": "img.actor",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 2400,
+      "dauerMaxMs": 2400
+     }
+    ],
+    "animationenNach7s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "bob",
+      "ziel": "img.actor",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 2400,
+      "dauerMaxMs": 2400
+     }
+    ],
+    "unendlichOderLaenger5s": [
+     {
+      "typ": "CSSAnimation",
+      "name": "fall",
+      "ziel": "circle.fl",
+      "wiederholungen": "unendlich",
+      "anzahl": 18,
+      "dauerMinMs": 4000,
+      "dauerMaxMs": 8800
+     },
+     {
+      "typ": "CSSAnimation",
+      "name": "bob",
+      "ziel": "img.actor",
+      "wiederholungen": "unendlich",
+      "anzahl": 1,
+      "dauerMinMs": 2400,
+      "dauerMaxMs": 2400
+     }
+    ],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 38151,
+     "anteil": 0.0394
+    }
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   }
+  },
+  "reduce": {
+   "start": {
+    "titel": "Startseite",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 73245,
+     "anteil": 0.0757
+    }
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "animationenNach1s": [],
+    "animationenNach7s": [],
+    "unendlichOderLaenger5s": [],
+    "schnelleWiederholung": [],
+    "bildAenderungOhneEingabe": {
+     "geaendert": 0,
+     "anteil": 0
+    }
+   }
+  }
+ }
+}

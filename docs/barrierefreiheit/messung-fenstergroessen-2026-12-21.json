@@ -1,0 +1,4278 @@
+{
+ "erzeugt": "2026-12-21T08:29:24.877Z",
+ "modul": "fenstergroessen",
+ "daten": {
+  "reflow_320": {
+   "start": {
+    "titel": "Startseite",
+    "dokumentBreit": 0,
+    "dokumentHoch": 1620,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "dokumentBreit": 0,
+    "dokumentHoch": 5314,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 5314,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 509,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 525,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 256,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielerwahl",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -6,
+      "y": 150,
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -6,
+      "y": 150,
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 19,
+    "abgeschnitten": [
+     {
+      "sel": "#piptipp",
+      "name": "Pip um Hilfe bitten",
+      "x": -7,
+      "y": 193,
+      "w": 44,
+      "h": 44
+     },
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -6,
+      "y": 150,
+      "w": 44,
+      "h": 44
+     },
+     {
+      "sel": "g.sp.obj[zuschauerraum]",
+      "name": "Tür zum Zuschauerraum",
+      "x": 288,
+      "y": 122,
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "abgeschnittenZahl": 3,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 19,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[tuer]",
+      "name": "Weg zum Foyer",
+      "x": -12,
+      "y": 180,
+      "w": 44,
+      "h": 44
+     },
+     {
+      "sel": "g.sp.obj[klavier]",
+      "name": "Klavier",
+      "x": 278,
+      "y": 172,
+      "w": 44,
+      "h": 44
+     },
+     {
+      "sel": "g.sp.versteck[nuss]",
+      "name": "Versteckter Nussknacker",
+      "x": 278,
+      "y": 107,
+      "w": 44,
+      "h": 44
+     },
+     {
+      "sel": "g.sp.fig[korrepetitor]",
+      "name": "Pianist",
+      "x": 235,
+      "y": 142,
+      "w": 86,
+      "h": 90
+     }
+    ],
+    "abgeschnittenZahl": 4,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 tasche",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 ansicht",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 15,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notizbuch",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 karte",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 zuordnen",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 reihe",
+      "fensterBlaettert": false,
+      "scrollbar": true,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 1
+     }
+    ]
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 dirigieren",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 legen",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 15,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 harfe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 3
+     }
+    ]
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 1
+     }
+    ]
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "fehler": "locator.click: Timeout 30000ms exceeded."
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "fehler": "locator.click: Timeout 30000ms exceeded."
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "fehler": "locator.click: Timeout 30000ms exceeded."
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 14,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [
+     {
+      "sel": "#nbbtn",
+      "name": "Notizbuch öffnen",
+      "x": -62,
+      "y": 60,
+      "w": 56,
+      "h": 56
+     }
+    ],
+    "unerreichbarZahl": 1,
+    "fenster": []
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 1,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 aktende",
+      "fensterBlaettert": false,
+      "scrollbar": true,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 1,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 1
+     }
+    ]
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [
+     {
+      "sel": "#fs",
+      "name": "Vollbild",
+      "x": 312,
+      "y": 26,
+      "w": 48,
+      "h": 44
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 4824,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "dokumentBreit": 98,
+    "dokumentHoch": 1168,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   }
+  },
+  "zoom_200": {
+   "start": {
+    "titel": "Startseite",
+    "dokumentBreit": 0,
+    "dokumentHoch": 1216,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "dokumentBreit": 0,
+    "dokumentHoch": 3339,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 3339,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 311,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 222,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielerwahl",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -4,
+      "y": 231,
+      "w": 64,
+      "h": 64
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -4,
+      "y": 231,
+      "w": 64,
+      "h": 64
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 19,
+    "abgeschnitten": [
+     {
+      "sel": "#piptipp",
+      "name": "Pip um Hilfe bitten",
+      "x": -6,
+      "y": 308,
+      "w": 64,
+      "h": 64
+     },
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -4,
+      "y": 231,
+      "w": 64,
+      "h": 64
+     }
+    ],
+    "abgeschnittenZahl": 2,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 19,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[tuer]",
+      "name": "Weg zum Foyer",
+      "x": -14,
+      "y": 285,
+      "w": 64,
+      "h": 64
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 tasche",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 ansicht",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 15,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notizbuch",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 karte",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 zuordnen",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 reihe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 dirigieren",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 legen",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 15,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 harfe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 4,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 14,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 1,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 aktende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 1,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 1
+     }
+    ]
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 2818,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 1026,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   }
+  },
+  "tablet_hoch": {
+   "start": {
+    "titel": "Startseite",
+    "dokumentBreit": 0,
+    "dokumentHoch": 446,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "dokumentBreit": 0,
+    "dokumentHoch": 2569,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 2569,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielerwahl",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 2,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 spielerwahl",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 11,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -5,
+      "y": 308,
+      "w": 92,
+      "h": 92
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 10,
+     "abgeschnitten": [
+      {
+       "sel": "g.sp.obj[eingangstuer]",
+       "name": "Tür zum Platz vor dem Theater",
+       "x": -5,
+       "y": 308,
+       "w": 92,
+       "h": 92
+      }
+     ],
+     "abgeschnittenZahl": 1,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 10,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -5,
+      "y": 308,
+      "w": 92,
+      "h": 92
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 9,
+     "abgeschnitten": [
+      {
+       "sel": "g.sp.obj[eingangstuer]",
+       "name": "Tür zum Platz vor dem Theater",
+       "x": -5,
+       "y": 308,
+       "w": 92,
+       "h": 92
+      }
+     ],
+     "abgeschnittenZahl": 1,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 20,
+    "abgeschnitten": [
+     {
+      "sel": "#piptipp",
+      "name": "Pip um Hilfe bitten",
+      "x": -8,
+      "y": 488,
+      "w": 92,
+      "h": 92
+     },
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -5,
+      "y": 378,
+      "w": 92,
+      "h": 92
+     },
+     {
+      "sel": "g.sp.obj[zuschauerraum]",
+      "name": "Tür zum Zuschauerraum",
+      "x": 748,
+      "y": 307,
+      "w": 92,
+      "h": 92
+     }
+    ],
+    "abgeschnittenZahl": 3,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 19,
+     "abgeschnitten": [
+      {
+       "sel": "#piptipp",
+       "name": "Pip um Hilfe bitten",
+       "x": -8,
+       "y": 488,
+       "w": 92,
+       "h": 92
+      },
+      {
+       "sel": "g.sp.obj[eingangstuer]",
+       "name": "Tür zum Platz vor dem Theater",
+       "x": -5,
+       "y": 378,
+       "w": 92,
+       "h": 92
+      },
+      {
+       "sel": "g.sp.obj[zuschauerraum]",
+       "name": "Tür zum Zuschauerraum",
+       "x": 748,
+       "y": 307,
+       "w": 92,
+       "h": 92
+      }
+     ],
+     "abgeschnittenZahl": 3,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 18,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 17,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 20,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[tuer]",
+      "name": "Weg zum Foyer",
+      "x": -20,
+      "y": 455,
+      "w": 92,
+      "h": 92
+     },
+     {
+      "sel": "g.sp.fig[korrepetitor]",
+      "name": "Pianist",
+      "x": 602,
+      "y": 347,
+      "w": 221,
+      "h": 231
+     }
+    ],
+    "abgeschnittenZahl": 2,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 19,
+     "abgeschnitten": [
+      {
+       "sel": "g.sp.obj[tuer]",
+       "name": "Weg zum Foyer",
+       "x": -20,
+       "y": 455,
+       "w": 92,
+       "h": 92
+      },
+      {
+       "sel": "g.sp.fig[korrepetitor]",
+       "name": "Pianist",
+       "x": 602,
+       "y": 347,
+       "w": 221,
+       "h": 231
+      }
+     ],
+     "abgeschnittenZahl": 2,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 18,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 17,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 4,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 tasche",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 3,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 tasche",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 ansicht",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 2,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 ansicht",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 16,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notizbuch",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 15,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notizbuch",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 8,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 karte",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 7,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 karte",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 11,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 zuordnen",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 10,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 zuordnen",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 reihe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 6,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 reihe",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 dirigieren",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 5,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 dirigieren",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 legen",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 9,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 legen",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 20,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 harfe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 19,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 harfe",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 9,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 6,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 5,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 4,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 5,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 9,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 15,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 14,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 aktende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 1,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 aktende",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 1,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 spielende",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": true,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 1
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 2,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 spielende",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": true,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 1
+      }
+     ]
+    }
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 6,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 1679,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 315,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   }
+  },
+  "telefon_hoch": {
+   "start": {
+    "titel": "Startseite",
+    "dokumentBreit": 0,
+    "dokumentHoch": 879,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "dokumentBreit": 0,
+    "dokumentHoch": 3547,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 3547,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielerwahl",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 2,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 spielerwahl",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 11,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -3,
+      "y": 174,
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 10,
+     "abgeschnitten": [
+      {
+       "sel": "g.sp.obj[eingangstuer]",
+       "name": "Tür zum Platz vor dem Theater",
+       "x": -3,
+       "y": 174,
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "abgeschnittenZahl": 1,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 10,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -3,
+      "y": 174,
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 9,
+     "abgeschnitten": [
+      {
+       "sel": "g.sp.obj[eingangstuer]",
+       "name": "Tür zum Platz vor dem Theater",
+       "x": -3,
+       "y": 174,
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "abgeschnittenZahl": 1,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 20,
+    "abgeschnitten": [
+     {
+      "sel": "#piptipp",
+      "name": "Pip um Hilfe bitten",
+      "x": -4,
+      "y": 296,
+      "w": 44,
+      "h": 44
+     },
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -3,
+      "y": 244,
+      "w": 44,
+      "h": 44
+     },
+     {
+      "sel": "g.sp.obj[zuschauerraum]",
+      "name": "Tür zum Zuschauerraum",
+      "x": 356,
+      "y": 210,
+      "w": 44,
+      "h": 44
+     }
+    ],
+    "abgeschnittenZahl": 3,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 19,
+     "abgeschnitten": [
+      {
+       "sel": "#piptipp",
+       "name": "Pip um Hilfe bitten",
+       "x": -4,
+       "y": 296,
+       "w": 44,
+       "h": 44
+      },
+      {
+       "sel": "g.sp.obj[eingangstuer]",
+       "name": "Tür zum Platz vor dem Theater",
+       "x": -3,
+       "y": 244,
+       "w": 44,
+       "h": 44
+      },
+      {
+       "sel": "g.sp.obj[zuschauerraum]",
+       "name": "Tür zum Zuschauerraum",
+       "x": 356,
+       "y": 210,
+       "w": 44,
+       "h": 44
+      }
+     ],
+     "abgeschnittenZahl": 3,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 18,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 17,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 20,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[tuer]",
+      "name": "Weg zum Foyer",
+      "x": -10,
+      "y": 280,
+      "w": 44,
+      "h": 44
+     },
+     {
+      "sel": "g.sp.fig[korrepetitor]",
+      "name": "Pianist",
+      "x": 286,
+      "y": 229,
+      "w": 105,
+      "h": 110
+     }
+    ],
+    "abgeschnittenZahl": 2,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 19,
+     "abgeschnitten": [
+      {
+       "sel": "g.sp.obj[tuer]",
+       "name": "Weg zum Foyer",
+       "x": -10,
+       "y": 280,
+       "w": 44,
+       "h": 44
+      },
+      {
+       "sel": "g.sp.fig[korrepetitor]",
+       "name": "Pianist",
+       "x": 286,
+       "y": 229,
+       "w": 105,
+       "h": 110
+      }
+     ],
+     "abgeschnittenZahl": 2,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 18,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 17,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 4,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 tasche",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 3,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 tasche",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 ansicht",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 2,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 ansicht",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 16,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notizbuch",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 15,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notizbuch",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 8,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 karte",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 7,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 karte",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 11,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 zuordnen",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 10,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 zuordnen",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 reihe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 6,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 reihe",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 dirigieren",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 5,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 dirigieren",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 legen",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 9,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 legen",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 20,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 harfe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 2
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 19,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 harfe",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": true,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 2
+      }
+     ]
+    }
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 9,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 6,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 5,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 4,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 5,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 9,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 notenspiel",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 15,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 14,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 aktende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 1,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 aktende",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": false,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 1,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 spielende",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": true,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 0
+      }
+     ]
+    }
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 1
+     }
+    ],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 2,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": [
+      {
+       "klasse": "ov2 spielende",
+       "fensterBlaettert": false,
+       "scrollbar": false,
+       "abgeschnittenOhneScroll": true,
+       "ausserhalbDesFensters": 0,
+       "bedienelementeAusserhalb": 1
+      }
+     ]
+    }
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": true,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [],
+    "nachTrotzdem": {
+     "dokumentBreit": 0,
+     "dokumentHoch": 0,
+     "hinweisDrehen": false,
+     "anzahlZiele": 6,
+     "abgeschnitten": [],
+     "abgeschnittenZahl": 0,
+     "unerreichbar": [],
+     "unerreichbarZahl": 0,
+     "fenster": []
+    }
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 3459,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 523,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   }
+  },
+  "telefon_quer": {
+   "start": {
+    "titel": "Startseite",
+    "dokumentBreit": 0,
+    "dokumentHoch": 1236,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "dokumentBreit": 0,
+    "dokumentHoch": 3359,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 3359,
+    "hinweisDrehen": false,
+    "anzahlZiele": 53,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 331,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 242,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 1,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielerwahl",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -3,
+      "y": 221,
+      "w": 61,
+      "h": 61
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -3,
+      "y": 221,
+      "w": 61,
+      "h": 61
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 19,
+    "abgeschnitten": [
+     {
+      "sel": "#piptipp",
+      "name": "Pip um Hilfe bitten",
+      "x": -5,
+      "y": 293,
+      "w": 61,
+      "h": 61
+     },
+     {
+      "sel": "g.sp.obj[eingangstuer]",
+      "name": "Tür zum Platz vor dem Theater",
+      "x": -3,
+      "y": 221,
+      "w": 61,
+      "h": 61
+     }
+    ],
+    "abgeschnittenZahl": 2,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 19,
+    "abgeschnitten": [
+     {
+      "sel": "g.sp.obj[tuer]",
+      "name": "Weg zum Foyer",
+      "x": -14,
+      "y": 272,
+      "w": 61,
+      "h": 61
+     }
+    ],
+    "abgeschnittenZahl": 1,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 17,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 3,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 tasche",
+      "fensterBlaettert": true,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 ansicht",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 21,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notizbuch",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 7,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 karte",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 10,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 zuordnen",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 reihe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 dirigieren",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 legen",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 15,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 harfe",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 4,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 5,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 notenspiel",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 14,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 1,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 aktende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": false,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 1,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 0
+     }
+    ]
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 2,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": [
+     {
+      "klasse": "ov2 spielende",
+      "fensterBlaettert": false,
+      "scrollbar": false,
+      "abgeschnittenOhneScroll": true,
+      "ausserhalbDesFensters": 0,
+      "bedienelementeAusserhalb": 1
+     }
+    ]
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "dokumentBreit": 0,
+    "dokumentHoch": 0,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 2469,
+    "hinweisDrehen": false,
+    "anzahlZiele": 6,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "dokumentBreit": 0,
+    "dokumentHoch": 1119,
+    "hinweisDrehen": false,
+    "anzahlZiele": 9,
+    "abgeschnitten": [],
+    "abgeschnittenZahl": 0,
+    "unerreichbar": [],
+    "unerreichbarZahl": 0,
+    "fenster": []
+   }
+  }
+ }
+}

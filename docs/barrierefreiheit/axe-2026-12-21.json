@@ -1,0 +1,1015 @@
+{
+ "erzeugt": "2026-12-21T08:02:58.087Z",
+ "axe": "4.14.1",
+ "werkzeug": "@axe-core/playwright 4.14.1",
+ "tags": [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa",
+  "wcag2aaa",
+  "best-practice"
+ ],
+ "fenster": "1180x820",
+ "zustaende": {
+  "start": {
+   "titel": "Startseite",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [
+    {
+     "regel": "color-contrast-enhanced",
+     "auswirkung": "serious",
+     "hilfe": "Elements must meet enhanced color contrast ratio thresholds",
+     "tags": [
+      "wcag2aaa",
+      "wcag146"
+     ],
+     "knoten": 4,
+     "beispiele": [
+      {
+       "ziel": ".card:nth-child(1) > .note",
+       "html": "<div class=\"note\">Ein Kind der Theaterschule im Sankt Petersburg von 1892. Noch in Arbeit.</div>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": ".card:nth-child(3) > .note:nth-child(2)",
+       "html": "<div class=\"note\">Hol sie zurück, bevor die Uraufführung beginnt. Mit Ton und quer gehaltenem Gerät spielen!</div>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": ".note:nth-child(4)",
+       "html": "<div class=\"note\">0 von 7 Blättern</div>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "button[data-c=\"0\"] > span:nth-child(2) > small",
+       "html": "<small>Prolog</small>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 11.3pt (15px), font weight: normal). Expected contrast ratio of 7:1"
+      }
+     ]
+    }
+   ],
+   "unklar": [
+    {
+     "regel": "color-contrast",
+     "auswirkung": "serious",
+     "knoten": 5,
+     "hilfe": "Elements must meet minimum color contrast ratio thresholds"
+    }
+   ],
+   "bestanden": 25,
+   "seitenfehler": []
+  },
+  "start-neuigkeiten": {
+   "titel": "Startseite, „Was ist neu?“ geöffnet",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [
+    {
+     "regel": "color-contrast-enhanced",
+     "auswirkung": "serious",
+     "hilfe": "Elements must meet enhanced color contrast ratio thresholds",
+     "tags": [
+      "wcag2aaa",
+      "wcag146"
+     ],
+     "knoten": 13,
+     "beispiele": [
+      {
+       "ziel": "details[open=\"\"] > .note:nth-child(2) > b",
+       "html": "<b>Neu</b>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "details[open=\"\"] > .note:nth-child(4) > b",
+       "html": "<b>Noch nicht fertig</b>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "#spst > .note",
+       "html": "<p class=\"note\">So lässt sich der Spielstand in die App auf dem Home-Bildschirm bringen, auf ein anderes Gerät oder als Sicherung aufheben: ein Code zum Kopieren und Einfügen.</p>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "a[href=\"rechtliches.html#datenschutz\"]",
+       "html": "<a href=\"rechtliches.html#datenschutz\" rel=\"nofollow\">Datenschutzhinweis</a>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 5.57 (foreground color: #7fb5ff, background color: #22346e, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 7:1"
+      }
+     ]
+    }
+   ],
+   "unklar": [
+    {
+     "regel": "color-contrast",
+     "auswirkung": "serious",
+     "knoten": 4,
+     "hilfe": "Elements must meet minimum color contrast ratio thresholds"
+    }
+   ],
+   "bestanden": 35,
+   "seitenfehler": []
+  },
+  "info": {
+   "titel": "Info (Hinweise der Startseite)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [
+    {
+     "regel": "color-contrast-enhanced",
+     "auswirkung": "serious",
+     "hilfe": "Elements must meet enhanced color contrast ratio thresholds",
+     "tags": [
+      "wcag2aaa",
+      "wcag146"
+     ],
+     "knoten": 13,
+     "beispiele": [
+      {
+       "ziel": "details[open=\"\"] > .note:nth-child(2) > b",
+       "html": "<b>Neu</b>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "details[open=\"\"] > .note:nth-child(4) > b",
+       "html": "<b>Noch nicht fertig</b>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: bold). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "#spst > .note",
+       "html": "<p class=\"note\">So lässt sich der Spielstand in die App auf dem Home-Bildschirm bringen, auf ein anderes Gerät oder als Sicherung aufheben: ein Code zum Kopieren und Einfügen.</p>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "a[href=\"rechtliches.html#datenschutz\"]",
+       "html": "<a href=\"rechtliches.html#datenschutz\" rel=\"nofollow\">Datenschutzhinweis</a>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 5.57 (foreground color: #7fb5ff, background color: #22346e, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 7:1"
+      }
+     ]
+    }
+   ],
+   "unklar": [
+    {
+     "regel": "color-contrast",
+     "auswirkung": "serious",
+     "knoten": 4,
+     "hilfe": "Elements must meet minimum color contrast ratio thresholds"
+    }
+   ],
+   "bestanden": 35,
+   "seitenfehler": []
+  },
+  "ueben": {
+   "titel": "Üben (alte Reise, Übungsseite)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [
+    {
+     "regel": "color-contrast-enhanced",
+     "auswirkung": "serious",
+     "hilfe": "Elements must meet enhanced color contrast ratio thresholds",
+     "tags": [
+      "wcag2aaa",
+      "wcag146"
+     ],
+     "knoten": 1,
+     "beispiele": [
+      {
+       "ziel": ".note",
+       "html": "<div class=\"note\">Alles ist sofort offen, ohne Geschichte.</div>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 7:1"
+      }
+     ]
+    }
+   ],
+   "unklar": [
+    {
+     "regel": "color-contrast",
+     "auswirkung": "serious",
+     "knoten": 4,
+     "hilfe": "Elements must meet minimum color contrast ratio thresholds"
+    }
+   ],
+   "bestanden": 23,
+   "seitenfehler": []
+  },
+  "notenmappe": {
+   "titel": "Notenmappe (alte Reise)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [
+    {
+     "regel": "color-contrast-enhanced",
+     "auswirkung": "serious",
+     "hilfe": "Elements must meet enhanced color contrast ratio thresholds",
+     "tags": [
+      "wcag2aaa",
+      "wcag146"
+     ],
+     "knoten": 1,
+     "beispiele": [
+      {
+       "ziel": ".note",
+       "html": "<div class=\"note\">Das Wichtigste aus jedem Kapitel. Zum Lernen und zum Ausdrucken.</div>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 7:1"
+      }
+     ]
+    }
+   ],
+   "unklar": [
+    {
+     "regel": "color-contrast",
+     "auswirkung": "serious",
+     "knoten": 4,
+     "hilfe": "Elements must meet minimum color contrast ratio thresholds"
+    }
+   ],
+   "bestanden": 23,
+   "seitenfehler": []
+  },
+  "spielerwahl": {
+   "titel": "Spielerwahl (neues Spiel)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "Wer tanzt am Theater?"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 31,
+   "seitenfehler": []
+  },
+  "foyer-anfang": {
+   "titel": "Foyer, Anfangsszene (Sprechblase)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "gespraech-antworten": {
+   "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 27,
+   "seitenfehler": []
+  },
+  "foyer": {
+   "titel": "Raum Foyer (frei)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "markt": {
+   "titel": "Raum Markt (frei)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "ballettsaal": {
+   "titel": "Raum Ballettsaal (frei)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "markt-tippstellen": {
+   "titel": "Raum Markt mit „Tippstellen zeigen“",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "tasche": {
+   "titel": "Tasche geöffnet (drei Gegenstände)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "Tasche"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [
+    {
+     "regel": "aria-allowed-role",
+     "auswirkung": "minor",
+     "hilfe": "ARIA role should be appropriate for the element",
+     "tags": [
+      "best-practice"
+     ],
+     "knoten": 2,
+     "beispiele": [
+      {
+       "ziel": "button[data-g=\"blatt_a\"]",
+       "html": "<button class=\"ding\" role=\"listitem\" data-g=\"blatt_a\" aria-label=\"Halbes Notenblatt vom Markt\"><img class=\"gbild dz\" src=\"img/gegenstaende/notenblatt-halb.webp\" alt=\"Halbes Notenblatt vom Markt\"><span",
+       "grund": "Fix any of the following: ARIA role listitem is not allowed for given element"
+      },
+      {
+       "ziel": "button[data-g=\"triangel\"]",
+       "html": "<button class=\"ding\" role=\"listitem\" data-g=\"triangel\" aria-label=\"Triangel\"><img class=\"gbild dz\" src=\"img/instrumente/triangel.webp\" alt=\"Triangel\"><span class=\"dname\">Triangel</span></button>",
+       "grund": "Fix any of the following: ARIA role listitem is not allowed for given element"
+      }
+     ]
+    },
+    {
+     "regel": "image-redundant-alt",
+     "auswirkung": "minor",
+     "hilfe": "Alternative text of images should not be repeated as text",
+     "tags": [
+      "best-practice"
+     ],
+     "knoten": 2,
+     "beispiele": [
+      {
+       "ziel": "img[alt=\"Halbes Notenblatt vom Markt\"]",
+       "html": "<img class=\"gbild dz\" src=\"img/gegenstaende/notenblatt-halb.webp\" alt=\"Halbes Notenblatt vom Markt\">",
+       "grund": "Fix all of the following: Element contains <img> element with alt text that duplicates existing text"
+      },
+      {
+       "ziel": "img[src$=\"triangel.webp\"]",
+       "html": "<img class=\"gbild dz\" src=\"img/instrumente/triangel.webp\" alt=\"Triangel\">",
+       "grund": "Fix all of the following: Element contains <img> element with alt text that duplicates existing text"
+      }
+     ]
+    }
+   ],
+   "unklar": [],
+   "bestanden": 33,
+   "seitenfehler": []
+  },
+  "gegenstand": {
+   "titel": "Ansicht eines Gegenstands",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "Halbes Notenblatt vom Markt"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 32,
+   "seitenfehler": []
+  },
+  "notizbuch": {
+   "titel": "Notizbuch (erster Reiter)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "Notizbuch"
+    ],
+    "fokus": "button#nbt-melodien"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 33,
+   "seitenfehler": []
+  },
+  "karte": {
+   "titel": "Karte (Stadtplan)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "Karte"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "raetsel-zuordnen": {
+   "titel": "Rätsel Zuordnen",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🎭 Zuordnen"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 36,
+   "seitenfehler": []
+  },
+  "raetsel-ordnen": {
+   "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🖼️ Bilder ordnen"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 33,
+   "seitenfehler": []
+  },
+  "raetsel-dirigent": {
+   "titel": "Rätsel Dirigieren (Regler)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🎼 Dirigieren"
+    ],
+    "fokus": "input#dr-tempo"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 34,
+   "seitenfehler": []
+  },
+  "raetsel-puzzle": {
+   "titel": "Notenblatt-Puzzle (Tisch)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🧩 Notenblatt zusammensetzen"
+    ],
+    "fokus": "g"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 32,
+   "seitenfehler": []
+  },
+  "raetsel-harfe": {
+   "titel": "Harfe stimmen (Instrumentenbauer)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🎼 Harfe stimmen"
+    ],
+    "fokus": "g"
+   },
+   "url": "/index.html",
+   "verstoesse": [
+    {
+     "regel": "landmark-no-duplicate-main",
+     "auswirkung": "moderate",
+     "hilfe": "Document should not have more than one main landmark",
+     "tags": [
+      "best-practice"
+     ],
+     "knoten": 1,
+     "beispiele": [
+      {
+       "ziel": "#app",
+       "html": "<main id=\"app\">",
+       "grund": "Fix any of the following: Document has more than one main landmark"
+      }
+     ]
+    },
+    {
+     "regel": "landmark-unique",
+     "auswirkung": "moderate",
+     "hilfe": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+     "tags": [
+      "best-practice"
+     ],
+     "knoten": 1,
+     "beispiele": [
+      {
+       "ziel": "#app",
+       "html": "<main id=\"app\">",
+       "grund": "Fix any of the following: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable"
+      }
+     ]
+    }
+   ],
+   "unklar": [],
+   "bestanden": 32,
+   "seitenfehler": []
+  },
+  "notenspiel-start": {
+   "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🥁 Marsch mit Tamburin"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "notenspiel-angebot": {
+   "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🎶 Marsch mit Flöte"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 28,
+   "seitenfehler": []
+  },
+  "notenspiel-einstimmen": {
+   "titel": "Notenspiel Tamburin: Einstimmen",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🥁 Marsch mit Tamburin"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 28,
+   "seitenfehler": []
+  },
+  "notenspiel-runde": {
+   "titel": "Notenspiel Triangel: Runde läuft",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🥁 Marsch mit Triangel"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 2,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 28,
+   "seitenfehler": []
+  },
+  "notenspiel-ergebnis": {
+   "titel": "Notenspiel Triangel: Ergebnis",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🥁 Marsch mit Triangel"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 2,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "notenspiel-kurbeln": {
+   "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🎶 Marsch mit Drehorgel"
+    ],
+    "fokus": "button"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 28,
+   "seitenfehler": []
+  },
+  "plakat": {
+   "titel": "Plakat-Rätsel (Plakatwand)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "aria-prohibited-attr",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Elements must only use permitted ARIA attributes"
+    }
+   ],
+   "bestanden": 30,
+   "seitenfehler": []
+  },
+  "aktende": {
+   "titel": "Ende von Akt 1 (Fenster)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "🎭 Ende von Akt 1: Ankunft und Auftrag"
+    ],
+    "fokus": "button#aeweiter"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 34,
+   "seitenfehler": []
+  },
+  "ende-tafel": {
+   "titel": "Ende des Spiels: Tafel „Ende“",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "Ende. Das Abenteuer ist geschafft."
+    ],
+    "fokus": "div"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [
+    {
+     "regel": "color-contrast",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Elements must meet minimum color contrast ratio thresholds"
+    }
+   ],
+   "bestanden": 31,
+   "seitenfehler": []
+  },
+  "abspann": {
+   "titel": "Abspann",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen",
+     "Abspann"
+    ],
+    "fokus": "div#abfenster"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 31,
+   "seitenfehler": []
+  },
+  "reise-kapitel": {
+   "titel": "Alte Reise: Prolog",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "body"
+   },
+   "url": "/index.html",
+   "verstoesse": [],
+   "unklar": [],
+   "bestanden": 25,
+   "seitenfehler": []
+  },
+  "rechtliches": {
+   "titel": "rechtliches.html",
+   "kontrolle": {
+    "titel": "Impressum und Datenschutz · Tschaikowsky-Abenteuer",
+    "dialoge": [],
+    "fokus": "body"
+   },
+   "url": "/rechtliches.html",
+   "verstoesse": [
+    {
+     "regel": "color-contrast-enhanced",
+     "auswirkung": "serious",
+     "hilfe": "Elements must meet enhanced color contrast ratio thresholds",
+     "tags": [
+      "wcag2aaa",
+      "wcag146"
+     ],
+     "knoten": 1,
+     "beispiele": [
+      {
+       "ziel": ".klein",
+       "html": "<p class=\"klein\">Tschaikowsky-Abenteuer (Arbeitstitel), ein Lernspiel für den Musikunterricht der 4. Klasse. Stand: 18. Dezember 2026.</p>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.11 (foreground color: #5f5f5f, background color: #fbfaf7, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 7:1"
+      }
+     ]
+    }
+   ],
+   "unklar": [],
+   "bestanden": 23,
+   "seitenfehler": []
+  },
+  "werkstatt-leistung": {
+   "titel": "werkstatt/leistung/index.html",
+   "kontrolle": {
+    "titel": "Leistung messen – Werkstatt",
+    "dialoge": [],
+    "fokus": "body"
+   },
+   "url": "/werkstatt/leistung/index.html",
+   "verstoesse": [
+    {
+     "regel": "color-contrast-enhanced",
+     "auswirkung": "serious",
+     "hilfe": "Elements must meet enhanced color contrast ratio thresholds",
+     "tags": [
+      "wcag2aaa",
+      "wcag146"
+     ],
+     "knoten": 3,
+     "beispiele": [
+      {
+       "ziel": "p:nth-child(4)",
+       "html": "<p class=\"klein\">Dauert rund 20 Sekunden. Auf der Bühne läuft eine gelbe Marke, nacheinander mit den Effekten des Spiels.</p>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.01 (foreground color: #6b5d4d, background color: #fdf8ee, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "p:nth-child(9)",
+       "html": "<p class=\"klein\">Es klickt gleichmäßig. Tippe 12-mal genau auf den Klick: auf das blaue Feld oder mit der Leertaste. Die Seite misst, wie weit dein Tippen vom Klick entfernt ist. Das ist die Verzögeru",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.01 (foreground color: #6b5d4d, background color: #fdf8ee, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 7:1"
+      },
+      {
+       "ziel": "p:nth-child(14)",
+       "html": "<p class=\"klein\">Jeder Druck spielt sofort einen Ton. Kommt er spürbar nach dem Druck?</p>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.01 (foreground color: #6b5d4d, background color: #fdf8ee, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 7:1"
+      }
+     ]
+    },
+    {
+     "regel": "label",
+     "auswirkung": "critical",
+     "hilfe": "Form elements must have labels",
+     "tags": [
+      "wcag2a",
+      "wcag412"
+     ],
+     "knoten": 1,
+     "beispiele": [
+      {
+       "ziel": "#aus",
+       "html": "<textarea id=\"aus\" readonly=\"\"></textarea>",
+       "grund": "Fix any of the following: Element does not have an implicit (wrapped) <label> Element does not have an explicit <label> aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no"
+      }
+     ]
+    },
+    {
+     "regel": "landmark-one-main",
+     "auswirkung": "moderate",
+     "hilfe": "Document should have one main landmark",
+     "tags": [
+      "best-practice"
+     ],
+     "knoten": 1,
+     "beispiele": [
+      {
+       "ziel": "html",
+       "html": "<html lang=\"de\">",
+       "grund": "Fix all of the following: Document does not have a main landmark"
+      }
+     ]
+    },
+    {
+     "regel": "region",
+     "auswirkung": "moderate",
+     "hilfe": "All page content should be contained by landmarks",
+     "tags": [
+      "best-practice"
+     ],
+     "knoten": 14,
+     "beispiele": [
+      {
+       "ziel": "h1",
+       "html": "<h1>Leistung messen</h1>",
+       "grund": "Fix any of the following: Some page content is not contained by landmarks"
+      },
+      {
+       "ziel": "p:nth-child(2)",
+       "html": "<p>Diese Seite misst auf diesem Gerät, wie flüssig das Bild läuft und wie spät der Ton ankommt. Sie ändert nichts am Spiel. Bitte drei Schritte der Reihe nach, dann das Ergebnis unten kopieren.</p>",
+       "grund": "Fix any of the following: Some page content is not contained by landmarks"
+      },
+      {
+       "ziel": "h2:nth-child(3)",
+       "html": "<h2>1. Bild</h2>",
+       "grund": "Fix any of the following: Some page content is not contained by landmarks"
+      },
+      {
+       "ziel": "p:nth-child(4)",
+       "html": "<p class=\"klein\">Dauert rund 20 Sekunden. Auf der Bühne läuft eine gelbe Marke, nacheinander mit den Effekten des Spiels.</p>",
+       "grund": "Fix any of the following: Some page content is not contained by landmarks"
+      }
+     ]
+    }
+   ],
+   "unklar": [
+    {
+     "regel": "th-has-data-cells",
+     "auswirkung": "serious",
+     "knoten": 1,
+     "hilfe": "Table headers in a data table must refer to data cells"
+    }
+   ],
+   "bestanden": 21,
+   "seitenfehler": []
+  },
+  "spielstand-schranke": {
+   "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+   "kontrolle": {
+    "titel": "Tschaikowski und der Nussknacker – Musik-Abenteuer",
+    "dialoge": [
+     "Bitte das Gerät drehen"
+    ],
+    "fokus": "input#spa0"
+   },
+   "url": "/index.html",
+   "verstoesse": [
+    {
+     "regel": "color-contrast-enhanced",
+     "auswirkung": "serious",
+     "hilfe": "Elements must meet enhanced color contrast ratio thresholds",
+     "tags": [
+      "wcag2aaa",
+      "wcag146"
+     ],
+     "knoten": 1,
+     "beispiele": [
+      {
+       "ziel": ".note:nth-child(3)",
+       "html": "<p class=\"note\">Dieser Bereich ist für Erwachsene. Bitte löse diese drei Aufgaben. Das hält neugierige Kinder kurz auf.</p>",
+       "grund": "Fix any of the following: Element has insufficient color contrast of 6.73 (foreground color: #b9c3e6, background color: #22346e, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 7:1"
+      }
+     ]
+    }
+   ],
+   "unklar": [
+    {
+     "regel": "color-contrast",
+     "auswirkung": "serious",
+     "knoten": 4,
+     "hilfe": "Elements must meet minimum color contrast ratio thresholds"
+    }
+   ],
+   "bestanden": 31,
+   "seitenfehler": []
+  }
+ }
+}

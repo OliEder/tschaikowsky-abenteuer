@@ -1,0 +1,97 @@
+{
+ "erzeugt": "2026-12-21T07:41:42.462Z",
+ "modul": "reihenfolge",
+ "daten": {
+  "foyer": {
+   "anzahl": 7,
+   "gegenDieRichtungProzent": 0,
+   "reihenfolge": [
+    "Tür zum Platz vor dem Theater (x=59)",
+    "Garderobe (x=361)",
+    "Hausplan (x=575)",
+    "Tür zum Büro (x=708)",
+    "Tür zum Ballettsaal (x=856)",
+    "Tür zur Bühne (x=1003)",
+    "Tür zum Zuschauerraum (x=1143)"
+   ]
+  },
+  "markt": {
+   "anzahl": 5,
+   "gegenDieRichtungProzent": 80,
+   "reihenfolge": [
+    "Nussknacker (x=988)",
+    "Marktstand (x=767)",
+    "Drehorgel (x=479)",
+    "Drehorgelspieler (x=332)",
+    "Weg zur Stadt (x=597)"
+   ]
+  },
+  "ballettsaal": {
+   "anzahl": 7,
+   "gegenDieRichtungProzent": 33,
+   "reihenfolge": [
+    "Weg zum Foyer (x=37)",
+    "Bank mit Ballettschuhen (x=354)",
+    "Klavier (x=1106)",
+    "Pianist (x=1025)",
+    "Warja (x=531)",
+    "Kolja (x=649)",
+    "Sonja (x=767)"
+   ]
+  },
+  "buchladen": {
+   "anzahl": 4,
+   "gegenDieRichtungProzent": 50,
+   "reihenfolge": [
+    "Bücherregal (x=384)",
+    "Musikdose (x=1114)",
+    "Tür zur Straße (x=103)",
+    "Buchhändler (x=398)"
+   ]
+  },
+  "arbeitszimmer": {
+   "anzahl": 4,
+   "gegenDieRichtungProzent": 83,
+   "reihenfolge": [
+    "Klavier (x=1003)",
+    "Notenpult (x=767)",
+    "Weg zum Büro (x=44)",
+    "Tschaikowski (x=502)"
+   ]
+  },
+  "zuschauerraum": {
+   "anzahl": 4,
+   "gegenDieRichtungProzent": 0,
+   "reihenfolge": [
+    "Weg zum Foyer (x=89)",
+    "Weg zum Orchestergraben (x=420)",
+    "Vorhang (x=590)",
+    "Kronleuchter (x=590)"
+   ]
+  },
+  "teestube": {
+   "anzahl": 6,
+   "gegenDieRichtungProzent": 53,
+   "reihenfolge": [
+    "Tür zum Kaffeehaus (x=74)",
+    "Spieluhr (x=900)",
+    "Teekarte (x=752)",
+    "Teekisten (x=236)",
+    "Teedame (x=590)",
+    "Tochter der Teedame (x=384)"
+   ]
+  },
+  "hafen": {
+   "anzahl": 6,
+   "gegenDieRichtungProzent": 33,
+   "reihenfolge": [
+    "Weg zur Stadt (x=251)",
+    "Große Kiste (x=546)",
+    "Kakaosäcke (x=1047)",
+    "Hafenarbeiter (x=428)",
+    "Matrose (x=870)",
+    "Schiffsjunge (x=708)"
+   ]
+  }
+ }
+}

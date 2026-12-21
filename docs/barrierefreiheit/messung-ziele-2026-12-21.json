@@ -1,0 +1,1962 @@
+{
+ "erzeugt": "2026-12-21T08:20:19.432Z",
+ "modul": "ziele",
+ "daten": {
+  "tablet": {
+   "start": {
+    "titel": "Startseite",
+    "anzahl": 17,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "anzahl": 53,
+    "unter24": [
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Datenschutzhinweis",
+      "w": 161.2,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Impressum",
+      "w": 88.8,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Peter Tschaikowski",
+      "w": 229,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Ballett",
+      "w": 127,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Orchester",
+      "w": 156.1,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Streichinstrument",
+      "w": 219.1,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Bachtrack: Der Nussknacker",
+      "w": 227.9,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "WILL Clef Notes: The Nutcracker (englisch)",
+      "w": 347.6,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "EBSCO: First Performance (englisch)",
+      "w": 295,
+      "h": 21,
+      "abstandAusnahme": true
+     }
+    ],
+    "von24bis44": [
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.38.1 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.38.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.37.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.36.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.35.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.34.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.33.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.32.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.31.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.30.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.2 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.1 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.0 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.28.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.27.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.26.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.25.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.24.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.23.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.22.1-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.22.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.21.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.20.1-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.20.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.19.1-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.19.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.18.1-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.18.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.17.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.16.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.15.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.14.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.13.0 vom 15.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.12.0 vom 15.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Alle Aufnahmen mit Urhebern und Lizenzen",
+      "w": 500,
+      "h": 26.1
+     }
+    ],
+    "min": 21
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "anzahl": 53,
+    "unter24": [
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Datenschutzhinweis",
+      "w": 161.2,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Impressum",
+      "w": 88.8,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Peter Tschaikowski",
+      "w": 229,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Ballett",
+      "w": 127,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Orchester",
+      "w": 156.1,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Streichinstrument",
+      "w": 219.1,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Bachtrack: Der Nussknacker",
+      "w": 227.9,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "WILL Clef Notes: The Nutcracker (englisch)",
+      "w": 347.6,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "EBSCO: First Performance (englisch)",
+      "w": 295,
+      "h": 21,
+      "abstandAusnahme": true
+     }
+    ],
+    "von24bis44": [
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.38.1 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.38.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.37.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.36.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.35.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.34.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.33.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.32.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.31.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.30.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.2 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.1 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.0 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.28.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.27.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.26.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.25.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.24.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.23.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.22.1-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.22.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.21.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.20.1-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.20.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.19.1-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.19.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.18.1-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.18.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.17.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.16.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.15.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.14.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.13.0 vom 15.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.12.0 vom 15.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Alle Aufnahmen mit Urhebern und Lizenzen",
+      "w": 500,
+      "h": 26.1
+     }
+    ],
+    "min": 21
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "anzahl": 10,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "anzahl": 6,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "anzahl": 2,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 166.1
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "anzahl": 10,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "anzahl": 19,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "anzahl": 17,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "anzahl": 19,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "anzahl": 17,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "anzahl": 3,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 46.1
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "anzahl": 2,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 46.1
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "anzahl": 21,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "anzahl": 7,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "anzahl": 10,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "anzahl": 6,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "anzahl": 5,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "anzahl": 19,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "anzahl": 6,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "anzahl": 5,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "anzahl": 4,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "anzahl": 5,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "anzahl": 14,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "anzahl": 1,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 50.1
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "anzahl": 1,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "anzahl": 2,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "anzahl": 6,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "anzahl": 6,
+    "unter24": [
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Zum Spiel",
+      "w": 76.3,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Impressum",
+      "w": 84.1,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Datenschutz",
+      "w": 96.3,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "lernspiele@oliver-eder.de",
+      "w": 193.7,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "docs.github.com",
+      "w": 127.1,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "www.lda.bayern.de",
+      "w": 144.7,
+      "h": 20,
+      "abstandAusnahme": true
+     }
+    ],
+    "von24bis44": [],
+    "min": 20
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "anzahl": 9,
+    "unter24": [
+     {
+      "sel": "input",
+      "rolle": "radio",
+      "name": "sofort",
+      "w": 13,
+      "h": 13,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "input",
+      "rolle": "radio",
+      "name": "leicht verzögert",
+      "w": 13,
+      "h": 13,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "input",
+      "rolle": "radio",
+      "name": "deutlich verzögert",
+      "w": 13,
+      "h": 13,
+      "abstandAusnahme": true
+     }
+    ],
+    "von24bis44": [],
+    "min": 13
+   }
+  },
+  "telefon_quer": {
+   "start": {
+    "titel": "Startseite",
+    "anzahl": 17,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "start-neuigkeiten": {
+    "titel": "Startseite, „Was ist neu?“ geöffnet",
+    "anzahl": 53,
+    "unter24": [
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Datenschutzhinweis",
+      "w": 161.2,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Impressum",
+      "w": 88.8,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Peter Tschaikowski",
+      "w": 229,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Ballett",
+      "w": 127,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Orchester",
+      "w": 156.1,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Streichinstrument",
+      "w": 219.1,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Bachtrack: Der Nussknacker",
+      "w": 227.9,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "WILL Clef Notes: The Nutcracker (englisch)",
+      "w": 347.6,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "EBSCO: First Performance (englisch)",
+      "w": 295,
+      "h": 21,
+      "abstandAusnahme": true
+     }
+    ],
+    "von24bis44": [
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.38.1 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.38.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.37.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.36.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.35.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.34.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.33.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.32.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.31.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.30.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.2 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.1 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.0 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.28.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.27.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.26.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.25.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.24.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.23.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.22.1-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.22.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.21.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.20.1-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.20.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.19.1-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.19.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.18.1-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.18.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.17.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.16.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.15.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.14.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.13.0 vom 15.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.12.0 vom 15.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Alle Aufnahmen mit Urhebern und Lizenzen",
+      "w": 500,
+      "h": 26.1
+     }
+    ],
+    "min": 21
+   },
+   "info": {
+    "titel": "Info (Hinweise der Startseite)",
+    "anzahl": 53,
+    "unter24": [
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Datenschutzhinweis",
+      "w": 161.2,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Impressum",
+      "w": 88.8,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Peter Tschaikowski",
+      "w": 229,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Ballett",
+      "w": 127,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Orchester",
+      "w": 156.1,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Klexikon: Streichinstrument",
+      "w": 219.1,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Bachtrack: Der Nussknacker",
+      "w": 227.9,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "WILL Clef Notes: The Nutcracker (englisch)",
+      "w": 347.6,
+      "h": 21,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "EBSCO: First Performance (englisch)",
+      "w": 295,
+      "h": 21,
+      "abstandAusnahme": true
+     }
+    ],
+    "von24bis44": [
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.38.1 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.38.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.37.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.36.0 vom 21.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.35.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.34.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.33.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.32.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.31.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.30.0 vom 20.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.2 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.1 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.29.0 vom 19.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.28.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.27.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.26.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.25.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.24.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.23.0-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.22.1-alpha vom 18.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.22.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.21.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.20.1-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.20.0-alpha vom 17.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.19.1-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.19.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.18.1-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.18.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.17.0-alpha vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.16.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.15.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.14.0 vom 16.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.13.0 vom 15.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Version 0.12.0 vom 15.12.2026",
+      "w": 500,
+      "h": 32
+     },
+     {
+      "sel": "summary",
+      "rolle": "summary",
+      "name": "Alle Aufnahmen mit Urhebern und Lizenzen",
+      "w": 500,
+      "h": 26.1
+     }
+    ],
+    "min": 21
+   },
+   "spielstand-schranke": {
+    "titel": "Info, „Spielstand mitnehmen“: Schranke „Nur für Erwachsene“ (drei Rechenaufgaben)",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "ueben": {
+    "titel": "Üben (alte Reise, Übungsseite)",
+    "anzahl": 10,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenmappe": {
+    "titel": "Notenmappe (alte Reise)",
+    "anzahl": 6,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "spielerwahl": {
+    "titel": "Spielerwahl (neues Spiel)",
+    "anzahl": 2,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 166.1
+   },
+   "foyer-anfang": {
+    "titel": "Foyer, Anfangsszene (Sprechblase)",
+    "anzahl": 10,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "gespraech-antworten": {
+    "titel": "Laufendes Gespräch mit Antworten (Anfangsszene)",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "foyer": {
+    "titel": "Raum Foyer (frei)",
+    "anzahl": 19,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "markt": {
+    "titel": "Raum Markt (frei)",
+    "anzahl": 17,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "ballettsaal": {
+    "titel": "Raum Ballettsaal (frei)",
+    "anzahl": 19,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "markt-tippstellen": {
+    "titel": "Raum Markt mit „Tippstellen zeigen“",
+    "anzahl": 17,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "tasche": {
+    "titel": "Tasche geöffnet (drei Gegenstände)",
+    "anzahl": 3,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 46.1
+   },
+   "gegenstand": {
+    "titel": "Ansicht eines Gegenstands",
+    "anzahl": 2,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 46.1
+   },
+   "notizbuch": {
+    "titel": "Notizbuch (erster Reiter)",
+    "anzahl": 21,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "karte": {
+    "titel": "Karte (Stadtplan)",
+    "anzahl": 7,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-zuordnen": {
+    "titel": "Rätsel Zuordnen",
+    "anzahl": 10,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-ordnen": {
+    "titel": "Rätsel Ordnen (Klangstäbe oder Bilder)",
+    "anzahl": 6,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-dirigent": {
+    "titel": "Rätsel Dirigieren (Regler)",
+    "anzahl": 5,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-puzzle": {
+    "titel": "Notenblatt-Puzzle (Tisch)",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "raetsel-harfe": {
+    "titel": "Harfe stimmen (Instrumentenbauer)",
+    "anzahl": 15,
+    "unter24": [],
+    "von24bis44": [
+     {
+      "sel": "#gabelbild",
+      "rolle": "button",
+      "name": "Stimmgabel anschlagen",
+      "w": 41,
+      "h": 102.5
+     }
+    ],
+    "min": 41
+   },
+   "notenspiel-start": {
+    "titel": "Notenspiel Tamburin: Startbild (Fragen, „Los geht’s“)",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-angebot": {
+    "titel": "Notenspiel Flöte: Angebot (Kennenlernen)",
+    "anzahl": 6,
+    "unter24": [],
+    "von24bis44": [
+     {
+      "sel": "button.ns-aktion.haupt[kennenlernen]",
+      "rolle": "button",
+      "name": "Kennenlernen",
+      "w": 158.1,
+      "h": 40
+     },
+     {
+      "sel": "button.ns-aktion[gleich]",
+      "rolle": "button",
+      "name": "Gleich spielen",
+      "w": 148.1,
+      "h": 40
+     }
+    ],
+    "min": 40
+   },
+   "notenspiel-einstimmen": {
+    "titel": "Notenspiel Tamburin: Einstimmen",
+    "anzahl": 5,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-runde": {
+    "titel": "Notenspiel Triangel: Runde läuft",
+    "anzahl": 4,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-ergebnis": {
+    "titel": "Notenspiel Triangel: Ergebnis",
+    "anzahl": 5,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "notenspiel-kurbeln": {
+    "titel": "Kurbeln im Takt (Drehorgel): Angebot",
+    "anzahl": 9,
+    "unter24": [],
+    "von24bis44": [
+     {
+      "sel": "button.ns-aktion.haupt[kennenlernen]",
+      "rolle": "button",
+      "name": "Kennenlernen",
+      "w": 158.1,
+      "h": 40
+     },
+     {
+      "sel": "button.ns-aktion[gleich]",
+      "rolle": "button",
+      "name": "Gleich spielen",
+      "w": 148.1,
+      "h": 40
+     }
+    ],
+    "min": 40
+   },
+   "plakat": {
+    "titel": "Plakat-Rätsel (Plakatwand)",
+    "anzahl": 14,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "aktende": {
+    "titel": "Ende von Akt 1 (Fenster)",
+    "anzahl": 1,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 50.1
+   },
+   "ende-tafel": {
+    "titel": "Ende des Spiels: Tafel „Ende“",
+    "anzahl": 1,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "abspann": {
+    "titel": "Abspann",
+    "anzahl": 2,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "reise-kapitel": {
+    "titel": "Alte Reise: Prolog",
+    "anzahl": 6,
+    "unter24": [],
+    "von24bis44": [],
+    "min": 44
+   },
+   "rechtliches": {
+    "titel": "rechtliches.html",
+    "anzahl": 6,
+    "unter24": [
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Zum Spiel",
+      "w": 76.3,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Impressum",
+      "w": 84.1,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "Datenschutz",
+      "w": 96.3,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "lernspiele@oliver-eder.de",
+      "w": 193.7,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "docs.github.com",
+      "w": 127.1,
+      "h": 20,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "a",
+      "rolle": "link",
+      "name": "www.lda.bayern.de",
+      "w": 144.7,
+      "h": 20,
+      "abstandAusnahme": true
+     }
+    ],
+    "von24bis44": [],
+    "min": 20
+   },
+   "werkstatt-leistung": {
+    "titel": "werkstatt/leistung/index.html",
+    "anzahl": 9,
+    "unter24": [
+     {
+      "sel": "input",
+      "rolle": "radio",
+      "name": "sofort",
+      "w": 13,
+      "h": 13,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "input",
+      "rolle": "radio",
+      "name": "leicht verzögert",
+      "w": 13,
+      "h": 13,
+      "abstandAusnahme": true
+     },
+     {
+      "sel": "input",
+      "rolle": "radio",
+      "name": "deutlich verzögert",
+      "w": 13,
+      "h": 13,
+      "abstandAusnahme": true
+     }
+    ],
+    "von24bis44": [],
+    "min": 13
+   }
+  }
+ }
+}
