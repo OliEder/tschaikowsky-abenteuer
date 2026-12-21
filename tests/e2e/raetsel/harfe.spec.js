@@ -118,7 +118,7 @@ test.describe('Harfe stimmen über die Spannung (Instrumentenbauer)', () => {
     expect(fehler).toEqual([]);
   });
 
-  for (const [w, h] of [[844, 390], [1024, 768], [1180, 820], [1440, 900]]) {
+  for (const [w, h] of [[844, 390], [750, 342], [568, 320], [1024, 768], [1180, 820], [1440, 900]]) {
     test(`Größe ${w}×${h}: Panel, Knöpfe und Bild liegen im Fenster, nichts überdeckt sich, die Knöpfe sind groß genug`, async ({ page }) => {
       await page.setViewportSize({ width: w, height: h });
       await imInstrumentenbauer(page);
@@ -133,8 +133,9 @@ test.describe('Harfe stimmen über die Spannung (Instrumentenbauer)', () => {
       expect(m.mbox.y + m.mbox.h).toBeLessThanOrEqual(m.vh + 1);
       expect(unten(m.str), 'straffer über lockerer').toBeLessThanOrEqual(m.loc.y + 1);
       expect(unten(m.loc), 'lockerer über „Die Saite stimmt!“').toBeLessThanOrEqual(m.bes.y + 1);
-      expect(unten(m.lr), 'Lichtzeichner über straffer').toBeLessThanOrEqual(m.str.y + 1);
-      const min = w < 900 ? 33 : 44;
+      if (h <= 480) expect(rechts(m.lr), 'Telefon quer: der Lichtzeichner liegt links neben den Knöpfen').toBeLessThanOrEqual(m.str.x + 1);
+      else expect(unten(m.lr), 'Lichtzeichner über straffer').toBeLessThanOrEqual(m.str.y + 1);
+      const min = 44;   // auch am Telefon quer: die Knöpfe mindestens 44 Punkt (die Saiten und die Stimmgabel sind Flächen im Bild)
       for (const [n, e] of Object.entries({ straffer: m.str, lockerer: m.loc, bestaetigen: m.bes, schliessen: m.zu })) expect(e.h, n + ' Höhe').toBeGreaterThanOrEqual(min);
     });
   }

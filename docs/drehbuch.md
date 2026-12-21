@@ -7,7 +7,7 @@ Lesbare Fassung aller Texte und Abläufe der Spielwelt, erzeugt aus den Daten de
 
 Alle Räume sind noch Entwürfe (nicht freigegeben). Keine Zeile hat bisher eine eigene Aufnahme, es sei denn, sie trägt die Marke „Aufnahme“.
 
-Stand der Daten: Commit 5f19b1d vom 2026-12-21
+Stand der Daten: Commit fe7676e vom 2026-12-21
 
 <a id="ueberblick"></a>
 ## Überblick: der rote Faden der Akte
@@ -6813,6 +6813,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - 🎼 Harfe stimmen _(ansicht/raetsel/harfe.js, Zeile 14)_
 - Instrumentenbauer: _(ansicht/raetsel/harfe.js, Zeile 16)_
 - Noch einmal, neu verstimmt _(ansicht/raetsel/harfe.js, Zeile 16)_
+- Szene: die Saiten und die Stimmgabel sind Flächen im Bild, ihre Größe folgt dem Bild _(ansicht/raetsel/harfe.js, Zeile 18)_
 - Saiten der Harfe, wähle eine Saite _(ansicht/raetsel/harfe.js, Zeile 18)_
 - Lichtzeichner: Lichtfigur aus dem Ton der Saite und dem der Stimmgabel _(ansicht/raetsel/harfe.js, Zeile 20)_
 - Harfe stimmen _(ansicht/raetsel/harfe.js, Zeile 41)_
@@ -6851,6 +6852,7 @@ Diese Sätze und Beschriftungen stehen nicht in den Daten, sondern im Programm d
 - 🧩 Notenblatt zusammensetzen _(ansicht/raetsel/notenblatt.js, Zeile 33)_
 - Zieh die Stücke zusammen. Ein Tipp dreht ein Stück weiter. _(ansicht/raetsel/notenblatt.js, Zeile 34)_
 - Zieh die Stücke zusammen: Die Noten und Linien müssen über die Risse passen. _(ansicht/raetsel/notenblatt.js, Zeile 34)_
+- Tisch: die gerissenen Teile sind frei geformte Flächen _(ansicht/raetsel/notenblatt.js, Zeile 35)_
 - Tisch mit den Stücken des Notenblatts _(ansicht/raetsel/notenblatt.js, Zeile 35)_
 - Umriss des Blatts auf den Tisch legen _(ansicht/raetsel/notenblatt.js, Zeile 36)_
 - Pip fragen _(ansicht/raetsel/notenblatt.js, Zeile 36)_
@@ -6954,6 +6956,6 @@ Nichts: Alle Felder und Zeilen der Daten sind oben beschrieben.
 | Merkzeichen | 221 |
 | Warnungen | 0 |
 
-Stand der Daten: Commit 5f19b1d vom 2026-12-21
+Stand der Daten: Commit fe7676e vom 2026-12-21
 
 _Erzeugt mit `node tools/drehbuch.js` aus den Daten. Nicht von Hand ändern; nach jeder Änderung der Daten neu erzeugen (Prüfung: `node tools/drehbuch.js --pruefen`)._

@@ -32,7 +32,7 @@ function legen(id,vonG){
   const f=fenster('legen','Zusammensetzen',()=>{stopVoice();clearTimeout(statusZeit);if(tisch)tisch.zerstoeren();if(window.__puzzle&&window.__puzzle.fenster===f)delete window.__puzzle;if(fertig)return;const b=$('#tasche');if(b)b.focus()});
   setHTML(f.ov,`<div class="mbox"><div class="kopf"><div class="q" id="legen-titel">🧩 Notenblatt zusammensetzen</div><button class="btn sm alt" id="lzu">✕ Schließen</button></div>
 <p class="note">${stufe===2?'Zieh die Stücke zusammen. Ein Tipp dreht ein Stück weiter.':'Zieh die Stücke zusammen: Die Noten und Linien müssen über die Risse passen.'} Mit der Tastatur: Tab, Pfeiltasten, Eingabe.</p>
-<div class="ltisch" id="ltisch"><svg id="lsvg" role="group" aria-label="Tisch mit den Stücken des Notenblatts" xmlns="http://www.w3.org/2000/svg"></svg><div class="lstatus" id="lstatus" role="status" aria-live="polite" aria-atomic="true"></div></div>
+<div class="ltisch" id="ltisch"><svg id="lsvg" data-ohne-mass="Tisch: die gerissenen Teile sind frei geformte Flächen" role="group" aria-label="Tisch mit den Stücken des Notenblatts" xmlns="http://www.w3.org/2000/svg"></svg><div class="lstatus" id="lstatus" role="status" aria-live="polite" aria-atomic="true"></div></div>
 <div class="lfuss"><button class="btn sm alt" id="lpip"><img src="img/fig/pip.webp" alt=""> Pip fragen</button><button class="btn sm alt" id="lumriss" aria-pressed="false" aria-label="Umriss des Blatts auf den Tisch legen">📄 Umriss</button><div class="lhilfe" id="lhilfe" role="status" aria-live="polite" aria-atomic="true"></div></div></div>`);
   const svg=f.ov.querySelector('#lsvg'),status=f.ov.querySelector('#lstatus'),umriss=f.ov.querySelector('#lumriss');
   const ansage=(text,wie)=>{

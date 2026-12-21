@@ -230,7 +230,7 @@ function fehlerSammeln(page) {
 const vermiss = (page, sel) => page.evaluate(sel => {
   const ov = [...document.querySelectorAll(sel)].pop();
   if (!ov) return [];
-  const B = [...ov.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')].filter(b => b.getBoundingClientRect().width > 0 && !b.closest('[aria-hidden="true"]'));
+  const B = [...ov.querySelectorAll('button, input, select, [role="button"], [tabindex="0"]')].filter(b => b.getBoundingClientRect().width > 0 && !b.closest('[aria-hidden="true"]') && !b.closest('[data-ohne-mass]'));   // Szenen und Tische (data-ohne-mass) haben freie Flächen, keine Knöpfe: ihre Größe prüfen die eigenen Tests
   const k = B.map(b => { const r = b.getBoundingClientRect(); return { t: (b.getAttribute('aria-label') || b.textContent || b.id || b.tagName).trim().slice(0, 30), x: r.x, y: r.y, w: r.width, h: r.height }; });
   const aus = [];
   k.forEach((b, i) => {

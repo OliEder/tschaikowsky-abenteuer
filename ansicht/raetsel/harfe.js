@@ -15,7 +15,7 @@ const HARFE_HTML=`<div class="mbox hfbox"><div id="stufen" role="group" aria-lab
 <main id="links">
   <div id="sprech" role="status"><img id="bauerbild" src="img/fig/instrumentenbauer.webp" alt="" hidden><p id="sprechtext"><b>Instrumentenbauer:</b> <span id="satz"></span></p><button id="naechste" type="button" hidden></button><button id="angebotJa" type="button" hidden></button><button id="angebotNein" type="button" hidden></button><button id="neu" type="button" hidden>Noch einmal, neu verstimmt</button><div id="antworten"></div></div>
   <div id="buehne">
-    <div id="bildrahmen"><svg id="harfe" viewBox="0 0 1280 714" preserveAspectRatio="xMidYMid meet" role="radiogroup" aria-label="Saiten der Harfe, wähle eine Saite"></svg></div>
+    <div id="bildrahmen"><svg id="harfe" data-ohne-mass="Szene: die Saiten und die Stimmgabel sind Flächen im Bild, ihre Größe folgt dem Bild" viewBox="0 0 1280 714" preserveAspectRatio="xMidYMid meet" role="radiogroup" aria-label="Saiten der Harfe, wähle eine Saite"></svg></div>
     <div id="panel">
       <div id="lichtrahmen" role="img" aria-label="Lichtzeichner: Lichtfigur aus dem Ton der Saite und dem der Stimmgabel"><canvas id="licht"></canvas><div id="lichtname">Lichtzeichner</div></div>
       <div id="steuer">

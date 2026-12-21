@@ -438,13 +438,13 @@ function erzeuge(wurzel,opt){
   function passe(){
     const b=$('buehne'), W=b.clientWidth, Hh=b.clientHeight;if(!W||!Hh)return;
     phone=innerHeight<=480;
-    const gap=phone?6:12, pw=H.klemme(W*(phone?.23:.2),phone?150:200,300);
+    const gap=phone?6:12, pw=H.klemme(W*(phone?.42:.2),phone?170:200,phone?360:300);   // Telefon quer: die Tafel ist breiter und ordnet Lichtzeichner und Knöpfe nebeneinander an (welt.css)
     const u=Math.min((W-pw-gap)/BW,Hh/BH), bw=BW*u, bh=BH*u;
     const l=Math.max(0,(W-(bw+gap+pw))/2), t=Math.max(0,(Hh-bh)/2), r=$('bildrahmen'), p=$('panel');
     Object.assign(r.style,{left:l+'px',top:t+'px',width:bw+'px',height:bh+'px'});
     Object.assign(p.style,{left:(l+bw+gap)+'px',top:t+'px',width:pw+'px',height:bh+'px'});
     b.style.setProperty('--u',u.toFixed(4));p.style.setProperty('--u',u.toFixed(4));
-    const fig=figurAn()?Math.min(pw,bh*(phone?.5:.5)):0, lr=$('lichtrahmen');
+    const fig=figurAn()?(phone?Math.min(pw*.45,bh):Math.min(pw,bh*.5)):0, lr=$('lichtrahmen');
     lr.style.width=fig+'px';lr.style.height=fig+'px';
     const dpr=Math.min(2,window.devicePixelRatio||1), px=Math.max(1,Math.round(fig*dpr));
     if(figurAn()&&cv.width!==px){cv.width=px;cv.height=px;cx2=null}

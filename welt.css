@@ -404,11 +404,23 @@
   .ov2.harfe #antworten .antwort{min-height:34px;font-size:.78rem;padding:0 10px}
   .ov2.harfe #antworten .antwort:nth-child(n+3){display:none}
 }
-/* Telefon quer (es muss nur gehen): kein Hinweistext in der Kopfzeile, keine Antworten des Dialogs, damit die Bühne mit dem Panel (Lichtzeichner, straffer, lockerer, „Die Saite stimmt!“) Platz hat */
+/* Telefon quer (es muss nur gehen, aber ohne Überdeckung und mit Knöpfen von mindestens 44 Punkt): kein Hinweistext in der Kopfzeile, keine Antworten des Dialogs, keine Zeile unter dem Bild;
+   die Tafel liegt breiter neben dem Bild: links der Lichtzeichner, rechts straffer und lockerer, darunter „Die Saite stimmt!“ */
 @media (max-height:480px){
   .ov2.harfe{padding:3px}
   .ov2.harfe #stufenhinweis,.ov2.harfe #antworten{display:none}
-  .ov2.harfe #hzu{min-height:34px;padding:0 10px;font-size:.85rem}
+  .ov2.harfe #stufen{flex-wrap:nowrap;padding:2px 6px;gap:4px 6px}
+  .ov2.harfe #stufen .chip,.ov2.harfe #hzu{min-height:44px;padding:0 10px;font-size:.85rem;white-space:nowrap}
+  .ov2.harfe #meldung{position:absolute;left:12px;bottom:52px;min-height:0;gap:0 12px;font-size:.78rem;pointer-events:none;z-index:3;text-shadow:0 1px 3px #000}   /* in der unteren Ecke des Bildes statt in einer eigenen Zeile */
+  .ov2.harfe #meldung #ansage{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ov2.harfe #aktion button{min-height:44px;padding:0 10px;font-size:.85rem}
+  .ov2.harfe #panel{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:6px;row-gap:6px}
+  .ov2.harfe #lichtrahmen{grid-column:1;grid-row:1/3;align-self:start}
+  .ov2.harfe #steuer{grid-column:2;grid-row:1;min-height:0}
+  .ov2.harfe .halt{min-height:44px}
+  .ov2.harfe #bestaetigen{grid-column:2;grid-row:2;min-height:44px;font-size:13px;padding:0 4px;white-space:nowrap}
+  .ov2.harfe #sprech{font-size:.74rem;line-height:1.15;padding:2px 8px;min-height:0;gap:2px 8px}
+  .ov2.harfe #sprech button{min-height:44px;font-size:.8rem}
 }
 /* Zusammensetzen (Notenblatt-Puzzle, ansicht/raetsel/notenblatt.js und puzzle-tisch.js): gerissene Stücke frei auf einem Tisch (SVG), ziehen und einrasten lassen */
 .ov2.legen{padding:8px}
