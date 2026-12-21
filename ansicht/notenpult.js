@@ -35,7 +35,7 @@ function pultAblauf(id){
       setHTML(knoepfe,'');
       const b=$('#pnx'),eins=()=>{if(nr===zeilenNr&&b.isConnected){i++;zeig()}};
       b.onclick=eins;b.focus();
-      speak(t,()=>{if(P.auto)eins()})};
+      speak(t,()=>{if(P.auto)eins()},w)};
     zeig()};
   const knopf=(id2,text,cls='alt')=>`<button class="btn sm ${cls}" data-p="${esc(id2)}">${esc(text)}</button>`;
   const binde=f=>{knoepfe.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>f(b.dataset.p,b));const e=knoepfe.querySelector('[data-p]');if(e)e.focus()};

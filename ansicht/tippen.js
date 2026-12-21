@@ -28,7 +28,7 @@ function blase(lines,cx,cy){
   const nz=$('#notizen .notiz');
   if(nz){const rz=nz.getBoundingClientRect(),o=rz.top-wr.top,u=rz.bottom-wr.top;if(top<u+6&&top+br.height>o-6)top=Math.min(wr.height-br.height-8,u+8)}
   bl.style.top=top+'px';
-  const sag=i=>{if(nr!==leerNr||i>=zeilen.length)return;speak(zeilen[i][1],()=>sag(i+1))};
+  const sag=i=>{if(nr!==leerNr||i>=zeilen.length)return;speak(zeilen[i][1],()=>sag(i+1),zeilen[i][0])};
   sag(0);
   later(()=>{if(nr===leerNr)leerWeg()},zeilen.reduce((s,[,t])=>s+readMs(t),0)+400)}
 /* Rückmeldung beim Antippen: ein kurzer Schimmer an der Stelle (bei reduzierter Bewegung ohne Animation, nur kurz sichtbar) */

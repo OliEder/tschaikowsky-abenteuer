@@ -8,9 +8,10 @@ const q=Q.zeilen(wurzel),b=Bz.lade(p),ctx=S.lade(p,q.daten.KATALOG);
 const alle=Q.waehle(q,{auchUnfertige:true,mitLeer:true});
 const hatFfmpeg=!cp.spawnSync('ffmpeg',['-version']).error&&!cp.spawnSync('ffprobe',['-version']).error;
 
-test('der Hash ist der des Spiels (app.js hash())',()=>{
-  assert.ok(fs.existsSync(path.join(wurzel,'audio/vo',G.hash('Richtig!')+'.mp3')));
-  assert.equal(G.hash('Richtig!').length,8);
+test('der Schlüssel ist der des Spiels (aufnahmeSchluessel in aufnahme.js: Sprecher und Text)',()=>{
+  assert.ok(fs.existsSync(path.join(wurzel,'audio/vo',G.schluessel('E','Richtig!')+'.mp3')));
+  assert.equal(G.schluessel('E','Richtig!').length,8);
+  assert.notEqual(G.schluessel('P','Richtig!'),G.schluessel('E','Richtig!'));
 });
 
 test('Besetzung: jedes Sprecherkürzel des Spiels steht darin, gewählte Stimmen haben Dienst und Kennung',()=>{
@@ -36,7 +37,21 @@ test('Zeilen: gleiche Texte desselben Sprechers einmal, LEER-Sätze und unfertig
   assert.equal(Q.waehle(q,{}).length>0,fertig>0,'ohne --auch-unfertige nur Räume mit fertig:true');
   assert.ok(Q.waehle(q,{auchUnfertige:true,akt:1}).every(v=>v.akt===1));
   assert.ok(Q.waehle(q,{auchUnfertige:true,sprecher:'T'}).every(v=>v.sprecher==='T'));
-  for(const v of z)assert.equal(v.hash,G.hash(v.text));
+  for(const v of z)assert.equal(v.hash,G.schluessel(v.sprecher,v.text));
+});
+
+test('Gleicher Text bei zwei Sprechern: jede Stelle hat ihren eigenen Schlüssel, ihre eigene Datei und ihren Platz im Auftrag (nur eine Auskunft in „liste“, keine Sperre)',()=>{
+  const t='Um Mitternacht kommt der Kampf, und ganz am Ende reist der Prinz mit Clara durch den Schnee.';
+  const b1=alle.find(v=>v.sprecher==='B'&&v.text===t),k1=alle.find(v=>v.sprecher==='K'&&v.text===t);
+  assert.ok(b1&&k1,'der bekannte Fall steht noch im Spiel');
+  assert.notEqual(b1.hash,k1.hash);assert.deepEqual(b1.kollision,['B','K']);
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'vertonung-doppelt-'));
+  try{
+    const pp=G.pfade({wurzel,arbeit:path.join(tmp,'arbeit'),vo:path.join(tmp,'vo')});
+    const A=require('../tools/vertonung/auftrag.js'),ids=A.plane(pp,{auchUnfertige:true}).eintraege.map(e=>e.id);
+    assert.ok(ids.includes(b1.hash+'-1')&&ids.includes(k1.hash+'-1'),'beide Stellen stehen im Auftrag');
+    assert.ok(!A.plane(pp,{auchUnfertige:true}).warn.some(w=>/gleicher Text/.test(w)),'keine Warnung „übersprungen“ mehr');
+  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
 });
 
 test('Grundregel: jede automatische Sprechfassung hat dieselben Wörter wie der angezeigte Text',()=>{
@@ -57,7 +72,7 @@ test('Grundregel: erkennt ein geändertes Wort, ein fehlendes Wort und ungeklamm
 });
 
 test('Lautmalerei am Satzanfang und -ende wird weggelassen, Pips „Bumm!“ und „Hatschi!“ bleiben',()=>{
-  const f=t=>S.sprechfassung({text:t,sprecher:'E',hash:G.hash(t),kennungen:['X']},b,ctx);
+  const f=t=>S.sprechfassung({text:t,sprecher:'E',hash:G.schluessel('E',t),kennungen:['X']},b,ctx);
   assert.equal(f('Auf dem Tresen steht eine kleine Glocke. Ding!').text,'Auf dem Tresen steht eine kleine Glocke.');
   assert.equal(f('Knack! Der Nussknacker beißt auf eine Nuss.').text,'Der Nussknacker beißt auf eine Nuss.');
   assert.equal(f('Sie klingt hell: Ting!').text,'Sie klingt hell.');
@@ -75,7 +90,7 @@ test('Zahlen und Jahre werden als Wörter gesprochen',()=>{
   assert.deepEqual(S.ziffernZuWorten('Am 18. Dezember').offen.length,1,'Ordnungszahlen meldet es als „prüfen“');
 });
 
-const fz=(text,sprecher,kenn)=>S.sprechfassung({text,sprecher,hash:G.hash(text),kennungen:[kenn||'X-1'],kennung:kenn||'X-1'},b,ctx);
+const fz=(text,sprecher,kenn)=>S.sprechfassung({text,sprecher,hash:G.schluessel(sprecher,text),kennungen:[kenn||'X-1'],kennung:kenn||'X-1'},b,ctx);
 test('Zählsätze: ElevenLabs mit Anweisung, Gedankenstrichen und „[normal]“, Artlist nur Großschreibung und Gedankenstriche, zwei Aufnahmen',()=>{
   const e=fz('So klingt der Marsch. Zähl mit: eins, zwei, drei, vier. Und jetzt hör noch einmal!','T');
   assert.equal(e.text,'So klingt der Marsch. Zähl mit: [zählt rhythmisch, die Eins stark betont] EINS – zwei – drei – vier. [normal] Und jetzt hör noch einmal!');
@@ -121,8 +136,9 @@ test('Sprechfassungen von Hand ersetzen die automatische; auch sie unterliegen d
     const z=alle.find(v=>v.hash===h);if(!z)continue;
     const f=S.sprechfassung(z,b,ctx);assert.equal(f.handgesetzt,true);
     assert.ok(S.grundregel(z.text,f.text,ctx).ok,h)}
-  const c2=Object.assign({},ctx,{hand:{[G.hash('Hallo!')]:'[excited] HALLO!'}});
-  const f=S.sprechfassung({text:'Hallo!',sprecher:'T',hash:G.hash('Hallo!'),kennungen:['X'],kennung:'X'},b,c2);
+  const c2=Object.assign({},ctx,{hand:{[G.schluessel('T','Hallo!')]:'[excited] HALLO!'}});
+  const f=S.sprechfassung({text:'Hallo!',sprecher:'T',hash:G.schluessel('T','Hallo!'),kennungen:['X'],kennung:'X'},b,c2);
+  assert.equal(S.sprechfassung({text:'Hallo!',sprecher:'P',hash:G.schluessel('P','Hallo!'),kennungen:['X'],kennung:'X'},b,c2).handgesetzt,false,'von Hand gesetzt gilt für den Sprecher, für den der Schlüssel gilt');
   assert.equal(f.text,'[excited] HALLO!');assert.equal(f.handgesetzt,true);
 });
 

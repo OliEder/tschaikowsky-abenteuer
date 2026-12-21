@@ -1,9 +1,9 @@
 "use strict";
 /* Alle gesprochenen Zeilen des Spiels, aus derselben Quelle wie das Drehbuch (tools/drehbuch.js, erzeuge):
-   Kennung, Sprecher, angezeigter Text, Hash, Raum, Akt, Reihenfolge. Dazu die Rätselfragen (kein Sprecherkürzel, sie spricht die Erzählerin)
+   Kennung, Sprecher, angezeigter Text, Schlüssel der Aufnahme (hash: Prüfzahl aus Sprecher und Text), Raum, Akt, Reihenfolge. Dazu die Rätselfragen (kein Sprecherkürzel, sie spricht die Erzählerin)
    und die gesprochenen Sätze der Bedienung (ansicht/). Gleiche Texte desselben Sprechers erscheinen einmal (Kennungen gesammelt). */
 const path=require('path');
-const{hash}=require('./gemeinsam.js');
+const{schluessel}=require('./gemeinsam.js');
 
 const AKT_UEBERGREIFEND=0;
 const RAUM_BEDIENUNG='bedienung',RAUM_UEBERGREIFEND='uebergreifend';
@@ -70,11 +70,11 @@ function waehle(q,opt={}){
     if(sprecher&&z.sprecher!==sprecher)continue;
     const k=z.sprecher+'|'+z.text;
     if(je.has(k)){const v=je.get(k);v.kennungen.push(z.kennung);if(!v.orte.includes(z.raum))v.orte.push(z.raum);continue}
-    const v={kennung:z.kennung,kennungen:[z.kennung],sprecher:z.sprecher,text:z.text,hash:hash(z.text),raum:z.raum,orte:[z.raum],akt:z.akt,fertig:z.fertig,art:z.art,pfad:z.pfad,zeichen:[...z.text].length,hinweis:z.hinweis||null};
+    const v={kennung:z.kennung,kennungen:[z.kennung],sprecher:z.sprecher,text:z.text,hash:schluessel(z.sprecher,z.text),raum:z.raum,orte:[z.raum],akt:z.akt,fertig:z.fertig,art:z.art,pfad:z.pfad,zeichen:[...z.text].length,hinweis:z.hinweis||null};
     je.set(k,v);aus.push(v)}
-  /* gleicher Text, anderer Sprecher: eine Datei (Name = Hash des Textes), also ein Konflikt */
-  const jeHash=new Map();for(const v of aus){if(!jeHash.has(v.hash))jeHash.set(v.hash,[]);jeHash.get(v.hash).push(v)}
-  for(const l of jeHash.values())if(new Set(l.map(v=>v.sprecher)).size>1)for(const v of l)v.kollision=[...new Set(l.map(x=>x.sprecher))];
+  /* Gleicher Text bei anderem Sprecher: nur eine Auskunft (kollision), keine Sperre mehr; der Schlüssel enthält den Sprecher, jeder hat seine Datei */
+  const jeText=new Map();for(const v of aus){if(!jeText.has(v.text))jeText.set(v.text,[]);jeText.get(v.text).push(v)}
+  for(const l of jeText.values())if(new Set(l.map(v=>v.sprecher)).size>1)for(const v of l)v.kollision=[...new Set(l.map(x=>x.sprecher))];
   return aus}
 
 module.exports={zeilen,waehle,AKT_UEBERGREIFEND,RAUM_BEDIENUNG,RAUM_UEBERGREIFEND};

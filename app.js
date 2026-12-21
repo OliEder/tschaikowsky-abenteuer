@@ -29,16 +29,16 @@ const leave=()=>{gen++;talk=null;stopVoice();stopClip();document.onkeydown=null}
 const readMs=t=>Math.max(2600,t.length*70);
 
 /* ============ Ton ============ */
-function hash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0')}
 const vo=new Audio(), mu=new Audio();
-let voDone=null,voText='',voTimer=0;
+let voDone=null,voText='',voSp='',voTimer=0;
 function stopVoice(){voDone=null;clearTimeout(voTimer);vo.pause()}
-/* done wird genau einmal gerufen: nach der Aufnahme, sonst (stumm, Fehler) nach der Lesezeit */
-function speak(text,done){
-  stopVoice();voDone=done||null;voText=text;
+/* done wird genau einmal gerufen: nach der Aufnahme, sonst (stumm, Fehler) nach der Lesezeit.
+   sprecher: das Kürzel der Zeile („P“ bei „P|Hallo“); die Aufnahme heißt nach Sprecher und Text (aufnahmePfad in aufnahme.js), ohne Kürzel spricht die Erzählerin. */
+function speak(text,done,sprecher){
+  stopVoice();voDone=done||null;voText=text;voSp=sprecher;
   const read=()=>{clearTimeout(voTimer);voTimer=later(fin,readMs(text))};
   if(P.mute){if(done)read();return}
-  vo.src='audio/vo/'+hash(text)+'.mp3';vo.onerror=read;
+  vo.src=aufnahmePfad(sprecher,text);vo.onerror=read;
   const p=vo.play();if(p&&p.catch)p.catch(e=>{if(voDone&&e.name!=='AbortError')read()})}
 const fin=()=>{const d=voDone;voDone=null;if(d)d()};
 vo.onended=fin;
@@ -85,10 +85,10 @@ function dialog(box,lines,done,extra=''){
     ended=true;talk=null;stopVoice();cast(null);box.onclick=null;document.onkeydown=null;mode('task');done()};
   const line=()=>{const[w,t]=split(lines[i]);paused=false;pauseBtn(false);
     setHTML(box,bubble(w,t)+`<div class="row2">${extra}<button class="btn sm gold" id="nx" aria-label="Weiter">⏭</button></div>`);
-    cast(w,guestFor(t));box.scrollTop=0;speak(t,finishLine);
+    cast(w,guestFor(t));box.scrollTop=0;speak(t,finishLine,w);
     $('#nx').onclick=e=>{e.stopPropagation();next()}};
   const pause=()=>{paused=true;clear();clearTimeout(voTimer);vo.pause();pauseBtn(true)};
-  const resume=()=>{paused=false;pauseBtn(false);if(voDone&&!P.mute&&!vo.ended&&vo.currentTime>0)vo.play();else if(voDone)speak(voText,finishLine);else next()};
+  const resume=()=>{paused=false;pauseBtn(false);if(voDone&&!P.mute&&!vo.ended&&vo.currentTime>0)vo.play();else if(voDone)speak(voText,finishLine,voSp);else next()};
   talk={toggle:()=>paused?resume():pause(),pause,replay:line,next};
   const born=Date.now();
   box.onclick=e=>{if(e.target.closest('[data-clip]'))return pause();if(Date.now()-born>250&&!e.target.closest('button'))next()};
@@ -143,7 +143,7 @@ const hud=title=>`<div class="hud"><button class="hb" id="sbk" aria-label="Zurü
 function hudWire(){
   document.body.classList.add('playing');muteBtn();
   $('#sbk').onclick=()=>draw();$('#pz').onclick=()=>talk&&talk.toggle();
-  $('#rp').onclick=()=>{if(talk)talk.replay();else if(voText)speak(voText)};
+  $('#rp').onclick=()=>{if(talk)talk.replay();else if(voText)speak(voText,undefined,voSp)};
   /* Vollbild: mit dem Präfix älterer Safari-Fassungen (iPad); wo der Browser kein Vollbild kennt (iPhone), ist der Knopf nicht zu sehen, dort geht es nur über „Zum Home-Bildschirm“ */
   const f=$('#fs');if(f){const el=document.documentElement,an=el.requestFullscreen||el.webkitRequestFullscreen,aus=document.exitFullscreen||document.webkitExitFullscreen;
     if(!an)f.hidden=true;
@@ -193,7 +193,7 @@ function explore(spots,next){
 function solved(box,next){ding();P.st++;save();
   const t='Richtig!';speak(t);addHTML(box,`<div class="fb">✅ ${t}</div>`);onward(box,next,1700)}
 /* Hinweis in der Stimme, die die Antwort schon einmal erklärt hat */
-function hintLine(why){buzz();const[w,t]=split(why||'P|Nicht ganz. Versuch es noch einmal.');setHTML($('#fb'),bubble(w,t));speak(t)}
+function hintLine(why){buzz();const[w,t]=split(why||'P|Nicht ganz. Versuch es noch einmal.');setHTML($('#fb'),bubble(w,t));speak(t,undefined,w)}
 const shake=b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
 function choice(box,q,next,onWrong){
   const o=shuf(q.a.map((x,i)=>({x,ok:i===0})));

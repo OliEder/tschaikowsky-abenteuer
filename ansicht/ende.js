@@ -27,7 +27,7 @@ ${schluss&&typeof uebernommenText==='function'&&uebernommenText()?`<p class="not
 ${A&&Array.isArray(A.ausblick)&&A.ausblick.length?`<div class="aeblock aeausblick">${A.ausblick.map(l=>{const[w,t]=split(l);return bubble(w,t)}).join('')}</div>`:''}
 <div class="row2"><button class="btn gold" id="aeweiter">Weiter spielen</button>${schluss?'<button class="btn alt" id="aeabspann">🎬 Abspann noch einmal</button>':''}</div></div>`);
   /* der Ausblick wird nacheinander vorgelesen, solange das Fenster offen ist */
-  const vor=(L,i)=>{if(i>=L.length||!f.offen())return;speak(split(L[i])[1],()=>vor(L,i+1))};
+  const vor=(L,i)=>{if(i>=L.length||!f.offen())return;const[w,t]=split(L[i]);speak(t,()=>vor(L,i+1),w)};
   if(A&&Array.isArray(A.ausblick))later(()=>vor(A.ausblick,0),300);
   f.ov.querySelector('#aeweiter').onclick=()=>f.zu();
   if(schluss)f.ov.querySelector('#aeabspann').onclick=()=>{nochmal=true;f.zu()};

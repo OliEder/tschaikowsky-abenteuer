@@ -48,7 +48,7 @@ function ausgeben(p,opt,args){
   const stand={};for(const z of a.zeilen)stand[z.stand]=(stand[z.stand]||0)+1;
   console.log('\n'+a.zeilen.length+' verschiedene Sätze ('+a.zeilen.reduce((n,z)=>n+z.kennungen.length,0)+' Stellen), Stand: '+Object.entries(stand).map(([k,v])=>k+' '+v).join(', '));
   const prf=a.zeilen.filter(z=>z.fassung.befunde.length);
-  console.log(prf.length+' Sätze mit Befund in der Sprechfassung (Aussprache prüfen, Taktart prüfen, Stimme offen …); '+a.zeilen.filter(z=>z.fassung.zaehlsatz).length+' Zählsätze (zwei Aufnahmen); '+a.zeilen.filter(z=>!z.grundregel.ok).length+' verletzen die Grundregel; '+a.zeilen.filter(z=>z.kollision).length+' mit gleichem Text bei anderem Sprecher.');
+  console.log(prf.length+' Sätze mit Befund in der Sprechfassung (Aussprache prüfen, Taktart prüfen, Stimme offen …); '+a.zeilen.filter(z=>z.fassung.zaehlsatz).length+' Zählsätze (zwei Aufnahmen); '+a.zeilen.filter(z=>!z.grundregel.ok).length+' verletzen die Grundregel; '+a.zeilen.filter(z=>z.kollision).length+' Sätze, die auch ein anderer Sprecher sagt (Auskunft; jeder hat seine eigene Aufnahme).');
   if(a.verwaist.nachweis.length||a.verwaist.dateien.length)console.log('Verwaist: '+a.verwaist.nachweis.length+' Einträge in aufnahmen.json und '+a.verwaist.dateien.length+' Dateien in audio/vo ohne Zeile im Spiel (Text geändert oder entfallen).');
   return a}
 

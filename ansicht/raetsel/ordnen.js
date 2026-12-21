@@ -56,13 +56,13 @@ function reihenfolge(id){
     if(r.art==='falsch'){
       setHTML(frageFeld,(r.lines||[]).map(l=>{const[w,t]=split(l);return bubble(w,t)}).join(''));
       reihe.classList.remove('falsch');void reihe.offsetWidth;reihe.classList.add('falsch');
-      const L=(r.lines||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;speak(L[i++][1],lies)};lies();return}
+      const L=(r.lines||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;const[w,t]=L[i++];speak(t,lies,w)};lies();return}
     if(r.art!=='richtig'){f.zu();return}
     fertig=true;reihe.classList.add('geordnet');f.ov.querySelectorAll('button').forEach(b=>b.disabled=true);
     later(()=>{f.zu();zeichneOrte();zeichneLeiste();W.busy=true;
       sprich(r.lines,()=>{if(r.wissen)notiereWissen(r.wissen);W.busy=false;speichere();pruefeEnde()})},ruhig()?150:700)};
   zeichne();
   /* die Frage vorlesen */
-  const L=(K.frage||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;speak(L[i++][1],lies)};lies();
+  const L=(K.frage||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;const[w,t]=L[i++];speak(t,lies,w)};lies();
   reihe.querySelector('.karte').focus()}
 

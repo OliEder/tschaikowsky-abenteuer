@@ -1,9 +1,9 @@
 "use strict";
-/* Gemeinsame Helfer des Vertonungswerkzeugs: Hash wie im Spiel, JSON lesen und schreiben, Pfade, Ausführen von ffmpeg. */
+/* Gemeinsame Helfer des Vertonungswerkzeugs: Schlüssel der Aufnahme wie im Spiel, JSON lesen und schreiben, Pfade, Ausführen von ffmpeg. */
 const fs=require('fs'),path=require('path'),cp=require('child_process');
 
-/* wie hash() in app.js: Dateiname der Aufnahme eines Textes (ohne Sprecherkürzel) */
-const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0')};
+/* Dateiname der Aufnahme einer Zeile: dieselbe Funktion wie im Spiel (aufnahme.js), aus Sprecherkürzel und Text */
+const{aufnahmeSchluessel:schluessel}=require('../../aufnahme.js');
 
 const standardWurzel=()=>path.resolve(__dirname,'..','..');
 /* Alle Pfade eines Laufs; für Tests und die Probe lassen sie sich einzeln umlenken. */
@@ -51,4 +51,4 @@ const zeigPfad=(wurzel,pfad)=>{const r=path.relative(wurzel,pfad);return r.start
 const deZahl=(n,stellen=1)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:stellen,maximumFractionDigits:stellen});
 const tag=()=>new Date().toISOString().slice(0,10);
 
-module.exports={hash,pfade,liesJson,schreibeJson,stelle,prueft,werkzeug,ffmpeg,ffprobe,deZahl,zeigPfad,tag,standardWurzel};
+module.exports={schluessel,pfade,liesJson,schreibeJson,stelle,prueft,werkzeug,ffmpeg,ffprobe,deZahl,zeigPfad,tag,standardWurzel};

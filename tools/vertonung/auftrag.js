@@ -21,7 +21,6 @@ function plane(p,opt){
   for(const z of a.zeilen){
     const f=z.fassung,e=Bz.eintrag(a.b,z.sprecher);
     if(f.nurGeraeusch)continue;
-    if(z.kollision){warn.push(z.kennung+': gleicher Text bei mehreren Sprechern ('+z.kollision.join(', ')+'), eine Datei: übersprungen');continue}
     if(!e||!e.dienst||!e.stimme||!e.stimme.kennung){warn.push(z.kennung+': Stimme der Rolle '+z.sprecher+' noch offen oder ohne Kennung: übersprungen');continue}
     if(!z.grundregel.ok){warn.push(z.kennung+': Sprechfassung verletzt die Grundregel ('+z.grundregel.grund+'): übersprungen');continue}
     if(z.stand==='abgenommen'||z.stand==='eingebaut'||z.stand==='alt')continue;

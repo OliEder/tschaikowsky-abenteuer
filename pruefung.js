@@ -3,6 +3,7 @@
    Reihenfolge: zuerst pruefen (Form, Typen, Verweise), dann loesbar (setzt fehlerfreie Daten voraus).
    Große Welten werden je Akt mit eigenem Start und Ziel geprüft, damit der Suchlauf unter der Grenze max bleibt. */
 const WELT=require('./welt.js');
+const{AUFNAHME_ERZAEHLERIN}=require('./aufnahme.js');
 
 const ARTEN=['ansehen','gegenstand','figur','raetsel','ausgang','gespraech','hoeren','versteck'];
 const LOEHNE=['instrument','wissen','tipp']; // Belohnung eines versteckten Nussknackers
@@ -963,26 +964,43 @@ function pruefen(R,K,start,extra){
   if(extra.figuren!==undefined)f.push(...pruefeFiguren(extra.figuren,R));
   return f}
 
-/* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen.
+/* Gesprochene Sätze als [Sprecher, Text]: Der Schlüssel der Aufnahme folgt aus beidem (aufnahme.js), deshalb braucht eine Prüfung „vertont?“ den Sprecher.
+   Die Funktionen texte… unten geben nur den Text zurück (ohne Sprecherkürzel), wie bisher. */
+const zeilePaar=z=>{const i=z.indexOf('|');return[z.slice(0,i),z.slice(i+1)]};
+const frageZeile=f=>ZEILE.test(f)?zeilePaar(f):[AUFNAHME_ERZAEHLERIN,f]; // eine Frage ohne Kürzel spricht die Erzählerin
+/* Alle Sätze eines Raums, die gesprochen werden, samt Rätselfragen.
    Die hear-Frage zählt mit, obwohl app.js nur den Klang abspielt (entspricht tests/check.js). */
-function texte(r){
+function saetze(r){
   const aus=[];
-  for(const z of Array.isArray(r.weiter)?r.weiter:[])if(typeof z==='string')aus.push(z.slice(z.indexOf('|')+1)); // Pips Weg-Hinweis zu diesem Raum
+  for(const z of Array.isArray(r.weiter)?r.weiter:[])if(typeof z==='string')aus.push(zeilePaar(z)); // Pips Weg-Hinweis zu diesem Raum
   for(const o of r.orte){
-    for(const z of WELT.zeilenVon(o))aus.push(z.slice(z.indexOf('|')+1));
+    for(const z of WELT.zeilenVon(o))aus.push(zeilePaar(z));
     const q=o.raetsel,frage=q&&(q.code||q.choice||q.hear||q.order||q.pairs);
-    if(frage)aus.push(frage)}
+    if(frage)aus.push(frageZeile(frage))}
   return aus}
-/* Die gesprochenen Sätze des Vorrats für leere Klicks (ohne Sprecherkürzel): für einen Raum samt allgemeinem Vorrat, ohne raum alle */
-const texteLeer=(L,raum)=>WELT.zeilenLeer(L,raum).map(z=>z.slice(z.indexOf('|')+1));
+/* Die gesprochenen Sätze des Vorrats für leere Klicks: für einen Raum samt allgemeinem Vorrat, ohne raum alle */
+const saetzeLeer=(L,raum)=>WELT.zeilenLeer(L,raum).map(zeilePaar);
+/* Pips Sätze beim Warten */
+const saetzeWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(zeilePaar);
+/* Sätze zum Stadtplan im Innenraum */
+const saetzeDrinnen=saetzeWarte;
+/* Sätze der Hand */
+const saetzeHand=H=>obj(H)?[...saetzeWarte(H.passt),...saetzeWarte(H.tasche)]:[];
+/* Die gesprochenen Sätze der Ansichten von Gegenständen, in der Reihenfolge der Gegenstände */
+const saetzeGegenstaende=G=>obj(G)?Object.values(G).flatMap(g=>obj(g)&&Array.isArray(g.ansehen)?saetzeWarte(g.ansehen):[]):[];
+const nurText=l=>l.map(p=>p[1]);
+/* Alle Texte eines Raums, die gesprochen werden (ohne Sprecherkürzel), samt Rätselfragen */
+const texte=r=>nurText(saetze(r));
+/* Die gesprochenen Sätze des Vorrats für leere Klicks (ohne Sprecherkürzel) */
+const texteLeer=(L,raum)=>nurText(saetzeLeer(L,raum));
 /* Pips Sätze beim Warten (ohne Sprecherkürzel) */
-const texteWarte=W=>(Array.isArray(W)?W:[]).filter(z=>typeof z==='string').map(z=>z.slice(z.indexOf('|')+1));
+const texteWarte=W=>nurText(saetzeWarte(W));
 /* Sätze zum Stadtplan im Innenraum (ohne Sprecherkürzel) */
 const texteDrinnen=texteWarte;
-/* Die gesprochenen Sätze der Ansichten von Gegenständen (ohne Sprecherkürzel), in der Reihenfolge der Gegenstände */
 /* Sätze der Hand (ohne Sprecherkürzel) */
-const texteHand=H=>obj(H)?[...texteWarte(H.passt),...texteWarte(H.tasche)]:[];
-const texteGegenstaende=G=>obj(G)?Object.values(G).flatMap(g=>obj(g)&&Array.isArray(g.ansehen)?texteWarte(g.ansehen):[]):[];
+const texteHand=H=>nurText(saetzeHand(H));
+/* Die gesprochenen Sätze der Ansichten von Gegenständen (ohne Sprecherkürzel), in der Reihenfolge der Gegenstände */
+const texteGegenstaende=G=>nurText(saetzeGegenstaende(G));
 
 /* Flaggen, die irgendwo in einer Bedingung stehen. Nur sie gehören in den Zustandsschlüssel, die übrigen verdoppelten ihn nur.
    Lesestellen: braucht der Orte, wenn und nicht der Reaktionen, wenn und nicht der start-Einträge, braucht und nicht der Antworten,
@@ -1119,4 +1137,4 @@ function loesbar(R,K,start,ziel,opt=50000){
     raeume:[...new Set([...zust.values()].map(z=>z.raum))],
     nie:orte.map(([k])=>k).filter(k=>!erreicht.has(k))}}
 
-module.exports={pruefeAufgabenLauf,pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,texteHand,loesbar,wirksameFlaggen,nebenFlaggen,SPIELE};
+module.exports={pruefeAufgabenLauf,pruefen,texte,texteLeer,texteWarte,texteDrinnen,texteGegenstaende,texteHand,saetze,saetzeLeer,saetzeWarte,saetzeDrinnen,saetzeGegenstaende,saetzeHand,loesbar,wirksameFlaggen,nebenFlaggen,SPIELE};

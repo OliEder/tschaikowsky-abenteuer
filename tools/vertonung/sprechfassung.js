@@ -5,7 +5,7 @@
    Automatisch: Lautmalerei weglassen, Zählsätze (EINS – zwei – drei), Zahlen und Jahre als Wörter, Aussprachewörterbuch.
    Von Hand: docs/vertonung/sprechfassungen.json (Hash → Text), sie ersetzt die automatische Fassung. */
 const path=require('path');
-const{liesJson,hash}=require('./gemeinsam.js');
+const{liesJson}=require('./gemeinsam.js');
 const B=require('./besetzung.js');
 
 const ZAHLEN=['eins','zwei','drei','vier','fünf','sechs','sieben','acht'];

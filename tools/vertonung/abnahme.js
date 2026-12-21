@@ -5,7 +5,8 @@
    Die Seite baut ihr DOM nur mit createElement und textContent, fragt nichts im Netz an und bittet Suchmaschinen, sie zu übergehen. */
 const fs=require('fs'),path=require('path');
 const L=require('./liste.js'),Bz=require('./besetzung.js'),V=require('./verlauf.js');
-const{stelle,tag}=require('./gemeinsam.js');
+const{stelle,tag,liesJson}=require('./gemeinsam.js');
+const{urteileUmschreiben}=require('./umschreiben.js');
 
 const rel=(von,nach)=>path.relative(von,nach).split(path.sep).join('/');
 
@@ -24,7 +25,10 @@ function daten(p,opt,pfadAbnahme){
       aktuell:a.inv.vo.has(z.hash)?zu(p.vo,z.hash+'.mp3'):null,kandidaten:kands,
       eingebaut:(a.inv.jeHash.get(z.hash)||{}).kandidat||null,abgenommenAm:(a.inv.jeHash.get(z.hash)||{}).abgenommen||null,
       auffaellig:z.fassung.befunde.length>0||kands.some(k=>k.befund==='auffällig')}});
-  return{zeilen,sprecher:[...new Set(zeilen.map(z=>z.sprecher))],raeume:[...new Set(zeilen.map(z=>z.raum))]}}
+  /* Zuordnung alt → Sprecher → neu für die Zeilen dieser Seite (mit allen Sprechern, die den alten Schlüssel teilten), damit die Seite gespeicherte Urteile umschreiben kann */
+  const zuordnung=liesJson(path.join(p.doku,'umstellung-2026-12-21.json'),{umstellung:[]}).umstellung||[],neuHier=new Set(zeilen.map(z=>z.hash)),altHier=new Set(zuordnung.filter(x=>neuHier.has(x.neu)).map(x=>x.alt)),umstellung={};
+  for(const x of zuordnung)if(altHier.has(x.alt)){(umstellung[x.alt]||(umstellung[x.alt]={}))[x.sprecher]=x.neu}
+  return{zeilen,umstellung,sprecher:[...new Set(zeilen.map(z=>z.sprecher))],raeume:[...new Set(zeilen.map(z=>z.raum))]}}
 
 const SEITE=`<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive">
@@ -89,6 +93,9 @@ const SCHLUESSEL='nuss-vertonung-'+D.name;
 const el=(tag,eig={},...kinder)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(eig)){if(k==='text')e.textContent=v;else if(k==='class')e.className=v;else e.setAttribute(k,v)}e.append(...kinder);return e};
 let ent={};try{ent=JSON.parse(localStorage.getItem(SCHLUESSEL)||'{}')}catch(e){ent={}}
 const merke=()=>{try{localStorage.setItem(SCHLUESSEL,JSON.stringify(ent))}catch(e){}};
+/* Umstellung vom 21.12.2026: Urteile, die unter dem alten Schlüssel (Prüfzahl nur aus dem Text) gespeichert sind, werden einmal auf den neuen (Sprecher und Text) umgeschrieben */
+__UMSCHREIBEN__
+{const u=urteileUmschreiben(ent,D.umstellung||{});if(u.anders){ent=u.ent;merke()}}
 /* Aufräumen: Ein „neu erzeugen“ aus einer früheren Runde ist erledigt, wenn der Take damit schon verworfen wurde und ein jüngerer da ist; Urteile zu Sätzen, die es nicht mehr gibt, fallen weg */
 {const nr=id=>+String(id).split('-')[1]||0,je=new Map(D.zeilen.map(z=>[z.hash,z]));let anders=false;
  for(const[h,e]of Object.entries(ent)){const z=je.get(h);
@@ -179,9 +186,9 @@ function schreibe(p,opt,args){
   stelle(p.abnahme);
   const d=daten(p,opt,datei);
   const titel=(opt.raum?'Raum '+opt.raum:opt.akt!==undefined?(opt.akt===0?'übergreifende Sätze':'Akt '+opt.akt):'alle Sätze')+(opt.sprecher?', Sprecher '+opt.sprecher:'');
-  const nutz={name,titel,erstellt:tag(),zeilen:d.zeilen,sprecher:d.sprecher,raeume:d.raeume};
+  const nutz={name,titel,erstellt:tag(),zeilen:d.zeilen,umstellung:d.umstellung,sprecher:d.sprecher,raeume:d.raeume};
   const json=JSON.stringify(nutz).replace(/</g,'\\u003c').split(String.fromCharCode(0x2028)).join('\\u2028').split(String.fromCharCode(0x2029)).join('\\u2029');
-  fs.writeFileSync(datei,SEITE.replace('__DATEN__',()=>json));
+  fs.writeFileSync(datei,SEITE.replace('__UMSCHREIBEN__',()=>urteileUmschreiben.toString()).replace('__DATEN__',()=>json));
   const mit=d.zeilen.filter(z=>z.kandidaten.length).length;
   console.log('Abnahmeseite geschrieben: '+datei);
   console.log(d.zeilen.length+' Sätze, davon '+mit+' mit Kandidat. Öffnen über einen lokalen Server im Ordner '+p.wurzel+' (python3 -m http.server <Port>), Pfad /'+rel(p.wurzel,datei)+(rel(p.wurzel,datei).startsWith('..')?' (liegt außerhalb des Projekts: --arbeit weglassen oder einen Ordner im Projekt nehmen, damit die Bilder gefunden werden)':''));

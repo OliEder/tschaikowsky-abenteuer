@@ -59,7 +59,7 @@ function ladeBeschreibungen(){
   return j}
 
 /* ---------- Daten der Welt ---------- */
-const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0')}; // wie hash() in app.js
+const{aufnahmeSchluessel}=require('../aufnahme.js'); // Name der Sprachaufnahme: Sprecherkürzel und Text, dieselbe Funktion wie im Spiel
 const PFAD=/^(img|audio)\/.+\.[A-Za-z0-9]+$/;
 const KURZ=/^[a-z]+\/[\w\-/]+$/; // „stuecke/marsch/marsch-summen-1-16“: Weg ohne audio/ und .mp3
 function weltLaden(){
@@ -71,7 +71,7 @@ function weltLaden(){
   if(m)for(const[,k,n]of m[1].matchAll(/(\w+):\['([\w-]+)'/g))fig[k]=n; // Sprecher → Bilddatei img/fig/<n>.webp
   return{welt,fig,who:d.WHO}}
 
-/* Wandert durch alle Daten. Rückgabe: daten (Pfad → [{label,name}]), figuren (Name → [label]), gibt (Gegenstand → [label]), texte (Text → Sprecherbuchstabe oder ''). */
+/* Wandert durch alle Daten. Rückgabe: daten (Pfad → [{label,name}]), figuren (Name → [label]), gibt (Gegenstand → [label]), texte (Name der Aufnahme: Schlüssel aus Sprecher und Text → Sprecherbuchstabe oder '' für Text ohne Sprecherzeichen, den die Erzählerin spricht). */
 function wandere(welt){
   const daten=new Map(),figuren=new Map(),gibtVon=new Map(),texte=new Map();
   const add=(m,k,v)=>{if(!m.has(k))m.set(k,[]);const l=m.get(k);if(!l.some(x=>JSON.stringify(x)===JSON.stringify(v)))l.push(v)};
@@ -79,8 +79,8 @@ function wandere(welt){
   const geh=(o,pfad,eltern)=>{
     if(typeof o==='string'){
       const schluessel=pfad.slice(pfad.lastIndexOf('.')+1).replace(/\[.*$/,'');
-      const m=o.match(/^([A-Z])\|([\s\S]*)$/);
-      if(m){if(!texte.get(m[2]))texte.set(m[2],m[1])}else if(!texte.has(o))texte.set(o,'');
+      const m=o.match(/^([A-Z][A-Z0-9]?)\|([\s\S]*)$/);
+      if(m){texte.set(aufnahmeSchluessel(m[1],m[2]),m[1])}else{const k=aufnahmeSchluessel('',o);if(!texte.has(k))texte.set(k,'')}
       if(PFAD.test(o))add(daten,o,{label:pfad,name:eltern&&typeof eltern.name==='string'?eltern.name:eltern&&typeof eltern.text==='string'?eltern.text:''});
       else if(KURZ.test(o)){add(daten,'audio/'+o+'.mp3',{label:pfad,name:''})}
       if(/\.figur[A-Za-z]*(\.|$)/.test(pfad)&&/^[\w-]+$/.test(o))add(figuren,o,pfad); // Feld figur…, auch verschachtelt (figurVorspiel.kontrabass)
@@ -289,9 +289,8 @@ function aufnahmen(tab,k,who){
   /* Stimmproben */
   let proben=[];const sp='docs/medien-quellen/stimmproben/stimmproben.json';
   if(gibt(sp))proben=JSON.parse(lies(sp)).map(p=>[p.figur,p.name,p.gewaehlt?'gewählt':'',p.beschreibung||'',code('docs/medien-quellen/stimmproben/'+p.datei)]);
-  /* Sprachaufnahmen: Name = Hash des Textes (hash() in app.js); Sprecher aus dem Buchstaben vor dem | in den Texten der Welt */
-  const vo=baum('audio/vo',/\.mp3$/),nachHash=new Map();
-  for(const[t,s]of k.texte){const h=hash(t);if(!nachHash.has(h)||(s&&!nachHash.get(h)))nachHash.set(h,s)}
+  /* Sprachaufnahmen: Name = Schlüssel aus Sprecher und Text (aufnahme.js); Sprecher aus dem Buchstaben vor dem | in den Texten der Welt */
+  const vo=baum('audio/vo',/\.mp3$/),nachHash=k.texte;
   const je=new Map();
   for(const r of vo){const h=path.posix.basename(r,'.mp3');const s=nachHash.has(h)?nachHash.get(h):null;const sn=s===null?'ohne Text in den heutigen Daten (bisherige Reise oder früherer Wortlaut)':s===''?'Text ohne Sprecherzeichen (Antwort, Frage, Karte)':(who&&who[s]?who[s][1]:s);je.set(sn,(je.get(sn)||0)+1)}
   const voZeilen=[...je.entries()].sort((a,c)=>c[1]-a[1]||vgl(a[0],c[0])).map(([s,n])=>[s,n]);
@@ -303,7 +302,7 @@ function aufnahmen(tab,k,who){
     `## Instrumentenproben (\`audio/instr/\`, ${instr.length} Dateien)`,'',tabelle(kopf,instr.map(z=>z.zeile)),'',
     `## Bisherige Kapitelreise (\`audio/nk/\`, ${nk.length} Dateien)`,'',tabelle(kopf,nk.map(z=>z.zeile)),'',
     `## Stimmproben (\`docs/medien-quellen/stimmproben/\`, ${proben.length}, nicht im Spiel)`,'',proben.length?tabelle(['Figur','Name','Wahl','Beschreibung','Datei'],proben):'Keine.','',
-    `## Sprachaufnahmen (\`audio/vo/\`, ${vo.length} Dateien)`,'','Dateiname = Hash des Satzes (Verfahren: `STATUS.md`, „Text ändern“). Zahl je Sprecher, soweit der Satz in den heutigen Daten steht:','',tabelle(['Sprecher','Aufnahmen'],voZeilen),''].join('\n');
+    `## Sprachaufnahmen (\`audio/vo/\`, ${vo.length} Dateien)`,'','Dateiname = Schlüssel aus Sprecherkürzel und Text (`aufnahmeSchluessel` in `aufnahme.js`; Verfahren: `STATUS.md`, „Text ändern“). Zahl je Sprecher, soweit der Satz in den heutigen Daten steht:','',tabelle(['Sprecher','Aufnahmen'],voZeilen),''].join('\n');
   return{text,anzahl:luft.length+toene.length+proben.length,unbenutzt:luft.filter(z=>!z.n.benutzt).length+toene.filter(t=>!t.n.benutzt).length,luecken:b.luecken,vo:vo.length,toene:tonDateien}}
 
 /* Rätselarten: Schlüssel im Feld raetsel eines Ortes → Name, Datei(en) */
@@ -416,4 +415,4 @@ function main(){
   console.log(`Inventar: ${Object.entries(erg.dateien).map(([n,t])=>`${n} ${t.split('\n').length} Zeilen`).join(', ')} (${((Date.now()-t0)/1000).toFixed(1)} s)`)}
 
 if(require.main===module)main();
-module.exports={einstufung,figurenSammeln,beschreibung,baueKontext,nutzung,benutztIn,wandere,ohneKommentare,pfadeIn,mp3Dauer,figurVon,bilderVon,baueAlles,BILDER_JE,FIGUR_VON,NAMEN,HAUPT,RAETSELARTEN,artDerRaetsel,hash};
+module.exports={einstufung,figurenSammeln,beschreibung,baueKontext,nutzung,benutztIn,wandere,ohneKommentare,pfadeIn,mp3Dauer,figurVon,bilderVon,baueAlles,BILDER_JE,FIGUR_VON,NAMEN,HAUPT,RAETSELARTEN,artDerRaetsel};

@@ -61,6 +61,6 @@ function legen(id,vonG){
   f.ov.querySelector('#lpip').onclick=()=>{
     if(fertig||G!==gen)return;
     const h=WELT.hinweis(W.z,RAEUME,KOMBI,Math.random,PIP_WARTE,KARTE);speichere();
-    if(!h)return;const[w,t]=split(h.text);setHTML(f.ov.querySelector('#lhilfe'),bubble(w,t));speak(t)};
+    if(!h)return;const[w,t]=split(h.text);setHTML(f.ov.querySelector('#lhilfe'),bubble(w,t));speak(t,undefined,w)};
   zeichne('.stueck[data-i="0"]')}
 

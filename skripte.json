@@ -1,5 +1,6 @@
 [
  "data.js",
+ "aufnahme.js",
  "raeume/_anfang.js",
  "raeume/markt.js",
  "raeume/buero.js",

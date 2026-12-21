@@ -80,6 +80,6 @@ function ansehen(g){
     if(was==='weglegen'){WELT.zurueck(W.z);speichere();f.zu();zeichneLeiste();return}
     if(was==='legen'){f.zu();return zs.vollstaendig?legen(zs.blatt,g):sprich(['P|Da fehlt noch ein Stück. Such weiter!'])}});
   /* die Sätze vorlesen (mit Ton), nacheinander */
-  const L=(a.lines||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;speak(L[i++][1],lies)};lies();
+  const L=(a.lines||[]).map(split);let i=0;const lies=()=>{if(!f.offen()||i>=L.length)return;const[w,t]=L[i++];speak(t,lies,w)};lies();
   (f.ov.querySelector('[data-a]')||f.ov).focus()}
 

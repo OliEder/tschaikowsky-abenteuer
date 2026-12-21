@@ -1,5 +1,5 @@
 "use strict";
-/* Befehl „uebernehmen“: liest die Entscheidungen der Abnahmeseite (JSON-Datei), kopiert die gewählten Kandidaten nach audio/vo/<hash>.mp3
+/* Befehl „uebernehmen“: liest die Entscheidungen der Abnahmeseite (JSON-Datei), kopiert die gewählten Kandidaten nach audio/vo/<Schlüssel>.mp3 (Schlüssel aus Sprecher und Text, aufnahme.js)
    (oder in einen Probeordner mit --ziel), schreibt je Aufnahme eine Zeile in docs/vertonung/aufnahmen.json (Herkunftsnachweis)
    und merkt „neu erzeugen“ für den nächsten Auftrag vor. Entscheidungen des Auftraggebers setzen im Nachweis „abgenommen“ (Datum);
    mit --vorab (Einbau nach dem Befund der Prüfung, ohne dass er gehört hat) bleibt die Aufnahme „eingebaut“. „Neu erzeugen“ nimmt einer eingebauten Aufnahme die Abnahme wieder. Eine ersetzte Aufnahme wird vorher nach vertonung-arbeit/alt/ gesichert. */

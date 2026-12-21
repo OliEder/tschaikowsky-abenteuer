@@ -2,10 +2,8 @@
 /* Stand jeder Zeile: keine Aufnahme / Kandidat liegt vor / eingebaut (liegt in audio/vo, vom Auftraggeber noch nicht gehört) / abgenommen (er hat sie gehört und genommen; Feld „abgenommen“ im Nachweis) / veraltet (Text, Sprecher, Stimme, Einstellung oder Sprechfassung geändert),
    dazu „alt“ für Aufnahmen aus der Zeit vor dem Werkzeug (Datei in audio/vo ohne Eintrag in aufnahmen.json, Stimme der Rolle unverändert). */
 const fs=require('fs'),path=require('path');
-const{liesJson,hash}=require('./gemeinsam.js');
+const{liesJson}=require('./gemeinsam.js');
 const B=require('./besetzung.js');
-
-const hashText=t=>hash(t);
 
 /* Was auf der Platte liegt: Herkunftsnachweis, Dateien in audio/vo, Kandidaten */
 function inventar(p){
@@ -46,4 +44,4 @@ function verwaist(alleZeilen,inv){
   const hashes=new Set(alleZeilen.map(z=>z.hash));
   return{nachweis:inv.nachweis.filter(a=>!hashes.has(a.hash)).map(a=>a.hash),dateien:[...inv.vo].filter(h=>!hashes.has(h)&&!inv.jeHash.has(h)).sort()}}
 
-module.exports={inventar,standVon,verwaist,hashText};
+module.exports={inventar,standVon,verwaist};

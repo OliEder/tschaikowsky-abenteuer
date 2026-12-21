@@ -1,5 +1,5 @@
 "use strict";
-/* Verlauf der Takes: docs/vertonung/verlauf.json hält je Satz fest, welche Aufnahmen (Takes) es gab, was aus ihnen wurde
+/* Verlauf der Takes: docs/vertonung/verlauf.json hält je Satz (Sprecher und Text) fest, welche Aufnahmen (Takes) es gab, was aus ihnen wurde
    (eingebaut, abgenommen, verworfen mit Grund) und welche als Outtake für den Bonus vorgemerkt sind; dazu Textwechsel (alter Hash → neuer Hash mit Grund).
    So bleibt nachvollziehbar, was geändert wurde und warum, auch wenn die Kandidaten selbst nicht im Git liegen. Schreibt nur „uebernehmen“. */
 const fs=require('fs'),path=require('path');
@@ -11,7 +11,7 @@ const lies=p=>{const d=liesJson(pfad(p),{});return{saetze:d.saetze||{},textwechs
 function schreibe(p,v){
   stelle(path.dirname(pfad(p)));
   const zeilen=Object.keys(v.saetze).sort().map(h=>JSON.stringify(h)+':'+JSON.stringify(v.saetze[h]));
-  fs.writeFileSync(pfad(p),'{"hinweis":"Verlauf der Takes je Satz (Schlüssel: Hash des angezeigten Textes), geschrieben von tools/vertonung (uebernehmen). Nicht von Hand ändern.",\n"textwechsel":'+JSON.stringify(v.textwechsel)+',\n"saetze":{\n'+zeilen.join(',\n')+'\n}}\n')}
+  fs.writeFileSync(pfad(p),'{"hinweis":"Verlauf der Takes je Satz (Schlüssel: Prüfzahl aus Sprecher und Text, aufnahme.js; vor dem 21.12.2026 nur aus dem Text, Zuordnung in umstellung-2026-12-21.json), geschrieben von tools/vertonung (uebernehmen). Nicht von Hand ändern.",\n"textwechsel":'+JSON.stringify(v.textwechsel)+',\n"saetze":{\n'+zeilen.join(',\n')+'\n}}\n')}
 function satz(v,z){
   return v.saetze[z.hash]||(v.saetze[z.hash]={kennung:z.kennung||(z.kennungen&&z.kennungen[0])||null,sprecher:z.sprecher,text:z.text,takes:[]})}
 /* einen Take anlegen oder ergänzen */

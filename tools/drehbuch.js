@@ -31,8 +31,8 @@ const ZEILE_RE=/^([A-Z][A-Z0-9]?)\|([\s\S]+)$/;
 const zerlege=raw=>{const m=ZEILE_RE.exec(String(raw));return m?{sp:m[1],tx:m[2]}:{sp:'?',tx:String(raw)}};
 const istZeile=x=>typeof x==='string'&&ZEILE_RE.test(x);
 const roh=x=>{let s;try{s=JSON.stringify(x,(k,v)=>typeof v==='function'?'(Funktion) '+String(v).slice(0,200):v)}catch(e){s=String(x)}return s===undefined?String(x):s};
-/* wie hash() in app.js: Dateiname der Aufnahme einer Zeile */
-const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(16).padStart(8,'0')};
+/* Dateiname der Aufnahme einer Zeile: dieselbe Funktion wie im Spiel (aufnahme.js), aus Sprecherkürzel und Text */
+const{aufnahmeSchluessel}=require('../aufnahme.js');
 
 const SPRECHER={E:'Erzählerin',T:'Tschaikowski',P:'Pip',K:'Mäusekönig',B:'Buchhändler',D:'Drehorgelspieler',G:'Dirigent',H:'Händlerin',Z:'Bühnenbauer',W:'Warja',N:'Kolja',S:'Sonja',I:'Iwanow',R:'Kaffeehauswirt',O:'Kaffeehausmusiker',L:'Teedame',Y:'Tochter der Teedame',F:'Hafenarbeiter',M:'Matrose',J:'Schiffsjunge',U:'Sohn des Kaffeehauswirts',C:'Instrumentenbauer',X:'Kleiner Nussknacker',A:'Pianist'};
 const ARTWORT={ansehen:'Ansehen',gegenstand:'Fundstelle',figur:'Figur',raetsel:'Rätsel',ausgang:'Ausgang',gespraech:'Gespräch',hoeren:'Hören',versteck:'Versteckter Nussknacker'};
@@ -986,11 +986,11 @@ function erzeuge(opt={}){
   H(2,'Zahlen und Stand','zahlen');
   const orte=Object.values(R).flatMap(r=>arr(obj(r).orte)).filter(einfach);
   const gesp=orte.filter(o=>o.art==='gespraech');
-  const mitAufnahme=z=>!!quelle&&fs.existsSync(path.join(quelle,'audio','vo',hash(z)+'.mp3'));
+  const mitAufnahme=(sp,tx)=>!!quelle&&fs.existsSync(path.join(quelle,'audio','vo',aufnahmeSchluessel(sp,tx)+'.mp3'));
   const zahlen={raeume:Object.keys(R).length,orte:orte.length,gespraeche:gesp.length,knoten:gesp.reduce((s,o)=>s+Object.keys(obj(o.knoten)).length,0),
     antworten:gesp.reduce((s,o)=>s+Object.values(obj(o.knoten)).reduce((t,n)=>t+arr(obj(n).optionen).length,0),0),
     stellenDaten:SCAN.length,stellenDrehbuch:SCAN.filter(s=>ABGEDECKT.has(s.pfad)).length,ohneBeschreibung:fehlend.length,zeilenDrehbuch:ZEILEN.length,
-    verschieden:new Set(SCAN.map(s=>s.raw)).size,vertont:ZEILEN.filter(z=>mitAufnahme(z.tx)).length,gegenprobe,
+    verschieden:new Set(SCAN.map(s=>s.raw)).size,vertont:ZEILEN.filter(z=>mitAufnahme(z.sp,z.tx)).length,gegenprobe,
     wissen:Object.keys(obj(KAT.wissen)).length,melodien:Object.keys(obj(KAT.melodien)).length,instrumente:Object.keys(obj(KAT.instrumente)).length,
     gegenstaende:Object.keys(G).length,nussknacker:orte.filter(o=>o.art==='versteck').length,merkzeichen:alle.length,warnungen:0};
   add({t:'table',head:['Was','Anzahl'],rows:'zahlen'});
@@ -1007,7 +1007,7 @@ function erzeuge(opt={}){
       ['Verschiedene Zeilen',zahlen.verschieden],['Zeilen im Drehbuch (gemeinsame Zeilen einmal)',zahlen.zeilenDrehbuch],['Gegenprobe mit welt.js (Stellen)',gegenprobe?gegenprobe.stellen:'–'],
       ['Zeilen mit eigener Aufnahme',zahlen.vertont],['Einträge „Gelernt“',zahlen.wissen],['Melodien',zahlen.melodien],['Instrumente',zahlen.instrumente],['Gegenstände',zahlen.gegenstaende],
       ['Versteckte Nussknacker',zahlen.nussknacker],['Merkzeichen',zahlen.merkzeichen],['Warnungen',zahlen.warnungen]].map(([a,b])=>[[a],[String(b)]]);
-    if(n.t==='z'&&mitAufnahme(n.tx))n.tag=(n.tag?n.tag+', ':'')+'Aufnahme'}
+    if(n.t==='z'&&mitAufnahme(n.sp,n.tx))n.tag=(n.tag?n.tag+', ':'')+'Aufnahme'}
 
   const stand=text(opt.stand)?opt.stand:'unbekannt';
   return{md:md(DOC,stand,WARN),html:html(DOC,stand,WARN),bilder:BILDER,warnungen:WARN,zahlen,unbeschrieben:{zeilen:fehlend,felder:UNB},zeilen:ZEILEN}}
