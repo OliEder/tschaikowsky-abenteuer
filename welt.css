@@ -870,6 +870,7 @@
 .nsblatt .nsueber{margin:0 0 4px;font-family:var(--hand);font-size:24px;color:#4a1810}
 .nsblatt .nspunkte{margin:4px 0;font-size:18px}.nsblatt .nspunkte b{font-size:30px;color:#7a1f14}
 .nsblatt .nsbest{font-weight:700;color:#7a1f14}
+.nsblatt .nslichter{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
 .nsblatt .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
 .nsblatt .btn{margin:0;min-height:48px;width:auto;padding:8px 18px}
 .nsblatt .btn.alt{background:#f0e2b8;color:#7a1f14;border:2px solid #8a5a2b}

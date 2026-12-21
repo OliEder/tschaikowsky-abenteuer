@@ -40,7 +40,7 @@ function gespraech(r){
     W.gespraech={ort:o,knoten:kid}; // der laufende Knoten (für Auftritte und Tests)
     auftritt(kid);
     if(Array.isArray(k.leuchtet))aufleuchten(k.leuchtet);
-    /* K27: ein Knoten mit takt spielt die Melodie in dieser Fassung (das Taktspiel kommt mit A23); ist sie notiert, läuft die kleine Notenzeile mit.
+    /* K27: ein Knoten mit takt spielt die Melodie in dieser Fassung (der Knopf „Im Takt drehen“ öffnet das Kurbeln im Takt, ansicht/noten.js taktKnopf); ist sie notiert, läuft die kleine Notenzeile mit.
        zeigt: nach dem Geschenk leuchtet der Notizbuch-Knopf und öffnet die Seite der Instrumente. */
     if(k.takt&&KATALOG.melodien[k.takt.melodie]){const m=KATALOG.melodien[k.takt.melodie];taktKnopf(m,klangQuellen(m,k.takt.fassung)[0])}
     if(k.zeigt==='notizbuch:instrumente'){W.nbSeite='instrumente';aufleuchten(['notizbuch'])}

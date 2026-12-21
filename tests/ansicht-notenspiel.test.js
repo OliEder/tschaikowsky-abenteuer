@@ -153,23 +153,27 @@ test('nsStufeAngebot: Flöte, Harfe und Klavier, nur nach einer guten Runde, nic
 });
 test('nsErklaerungToene: kurz, nennt Knopf je Tonhöhe, Namen und Balken',()=>{const t=A.nsErklaerungToene();assert.ok(t.length<260);assert.match(t,/Knopf/);assert.match(t,/Name/);assert.match(t,/Balken/)});
 
-test('Einstimmen und Kennenlernen sind im Spiel aus: das Fenster im Spiel schaltet den Schalter des Kerns nicht ein, nur die Werkstatt tut es',()=>{
+test('Einstimmen und Kennenlernen: der Schalter des Kerns ist ohne Option aus; das Fenster im Spiel schaltet ihn für die Drehorgel mit Kurbeln ein (Kurbeln im Takt), die Werkstatt nach ihrem Chip',()=>{
   const fs=require('node:fs'),m=fs.readFileSync(__dirname+'/../ansicht/raetsel/mittippen.js','utf8'),w=fs.readFileSync(__dirname+'/../werkstatt/takt/takt.js','utf8');
-  assert.doesNotMatch(m,/einstimmen|verzoegerung|frageSekunden|drueckeMin/);
+  assert.match(m,/einstimmen:\(\)=>kurbelOk/);
   assert.match(w,/einstimmen:\(\)=>einst\.uebung/);
   const k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8');
   assert.match(k,/function einstimmenAn\(\)\{return typeof opt\.einstimmen==='function'\?!!opt\.einstimmen\(\):!!opt\.einstimmen\}/,'ohne die Option bleibt der Schalter aus')});
 
-test('Kurbeln im Takt ist im Spiel aus: das Fenster im Spiel schaltet den Schalter kurbel nicht ein, nur die Werkstatt; die Drehorgel bleibt ein Instrument mit einem Knopf',()=>{
+test('Kurbeln im Takt im Spiel: das Fenster schaltet den Schalter kurbel nur für die Drehorgel ein, deren Aufnahme Zählzeiten und Takt hat (o.kurbel:false: der eine Knopf); der Kern bleibt ohne Option aus',()=>{
   const fs=require('node:fs'),m=fs.readFileSync(__dirname+'/../ansicht/raetsel/mittippen.js','utf8'),w=fs.readFileSync(__dirname+'/../werkstatt/takt/takt.js','utf8'),k=fs.readFileSync(__dirname+'/../ansicht/notenspiel/kern.js','utf8');
-  assert.doesNotMatch(m,/\bkurbel\s*:/,'mittippen.js übergibt die Option kurbel nicht');
+  assert.match(m,/kurbel:\(\)=>kurbelOk/,'mittippen.js schaltet die Option kurbel ein');
+  assert.match(m,/kurbelOk=ins==='drehorgel'&&o\.kurbel!==false&&!!\(e&&e\.zaehlzeiten&&e\.takt\)/,'nur die Drehorgel, nur mit Zählzeiten und Takt der Aufnahme');
   assert.match(w,/kurbel:\(\)=>einst\.kurbelAn/);
   assert.match(k,/const kurbelAn=\(\)=>typeof opt\.kurbel==='function'\?!!opt\.kurbel\(\):!!opt\.kurbel;/,'ohne die Option bleibt der Schalter aus');
   assert.match(k,/starten:\(e0,probe\)=>kurbelAn\(\)&&e0\.instrument==='drehorgel'&&e0\.kurbel\?/,'nur mit Schalter, Drehorgel und Einstellungen');
   assert.equal(T.INSTRUMENTE.drehorgel.knoepfe.length,1);assert.equal(A.nsInstrument('drehorgel'),'drehorgel');
-  /* die Stücke der Drehorgel stehen nicht in der Auswahl des Spiels (nur die Werkstatt hat sie) */
+  /* die Stücke der Drehorgel stehen nicht in der Auswahl der anderen Instrumente */
   assert.ok(T.STUECKE['marsch-drehorgel'].kurbel&&T.STUECKE['trepak-drehorgel'].kurbel);
-  assert.ok(Object.entries(T.STUECKE).filter(([,v])=>!v.kurbel).every(([k2])=>!/drehorgel/.test(k2)))});
+  assert.ok(Object.entries(T.STUECKE).filter(([,v])=>!v.kurbel).every(([k2])=>!/drehorgel/.test(k2)));
+  /* die Aufnahmen der Drehorgel haben Zählzeiten und Takt (sonst bleibt es beim einen Knopf) */
+  const Z=JSON.parse(fs.readFileSync(__dirname+'/../audio/stuecke/zeiten.json','utf8')).dateien;
+  for(const d of['marsch/marsch-drehorgel-1-16.mp3','trepak/trepak-drehorgel-1-48.mp3'])assert.ok(Z[d]&&Z[d].zaehlzeiten&&Z[d].takt,d)});
 
 /* ---------- Notenschrift im Notenspiel (Zeichnen: ansicht/notenspiel/kern.js) ---------- */
 test('Notenspiel: die Zeichen kommen aus der Notenschrift des Notenbilds (eine Quelle), alle genannten Umrisse und Ziffern sind vorhanden, die alten eigenen Pfade sind weg',()=>{

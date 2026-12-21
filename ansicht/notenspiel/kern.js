@@ -1190,6 +1190,7 @@ function kSchleifeLauf(now){
 /* ---------- Eingaben im Lauf ---------- */
 function kDruck(pos,id){
   if(!K)return;
+  gesamtGedrueckt++;
   if(K.art==='kennen'){kKennenDruck(pos);return}
   if(K.art==='einkurbeln'){kEinDruck(pos);return}
   if(K.art!=='lauf'||!K.L||K.L.beendet)return;

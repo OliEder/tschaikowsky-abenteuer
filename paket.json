@@ -1,5 +1,5 @@
 {
- "version": "96d2a55a9453",
+ "version": "70fa6890ba43",
  "grund": [
   "index.html",
   "welt.css",
@@ -1518,12 +1518,12 @@
  ],
  "musik": [],
  "bytes": {
-  "grund": 84899347,
+  "grund": 84904251,
   "musik": 0
  },
  "summen": {
   "index.html": "c091ea989f",
-  "welt.css": "8f199caa4f",
+  "welt.css": "497ecb19b9",
   "manifest.webmanifest": "2ed60122ae",
   "rechtliches.html": "8dafe6bf7b",
   "data.js": "f6f945c705",
@@ -1571,9 +1571,9 @@
   "ansicht/leiste.js": "a699afa5ee",
   "ansicht/tasche.js": "cdae001936",
   "ansicht/notenspiel/rein.js": "ad834b5b0d",
-  "ansicht/notenspiel/kern.js": "d48486d34b",
+  "ansicht/notenspiel/kern.js": "b17f4269a6",
   "ansicht/raetsel/instrumente.js": "0b3b9ae1f4",
-  "ansicht/raetsel/mittippen.js": "3cac129fa3",
+  "ansicht/raetsel/mittippen.js": "5f7381d9eb",
   "ansicht/raetsel/ordnen.js": "87167c278c",
   "ansicht/raetsel/auswahl.js": "a3de929673",
   "ansicht/raetsel/zuordnen.js": "5087201e5d",
@@ -1584,7 +1584,7 @@
   "ansicht/klang.js": "8eac2b7c72",
   "ansicht/atmo.js": "5928d0b9ab",
   "ansicht/noten.js": "13abc54a30",
-  "ansicht/gespraech.js": "43a7bcc990",
+  "ansicht/gespraech.js": "ba4a0bb0b0",
   "ansicht/figuren.js": "d64dc1ff4b",
   "ansicht/tippen.js": "32bd1935fd",
   "ansicht/raetsel/loese.js": "a891f1ccca",

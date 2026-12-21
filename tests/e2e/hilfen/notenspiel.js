@@ -170,3 +170,31 @@ const spionTexte = (page) => page.evaluate(() => {
 const gelesenTexte = (page) => page.evaluate(() => [...window.__texte]);
 module.exports.spionTexte = spionTexte;
 module.exports.gelesenTexte = gelesenTexte;
+
+/* Drehorgel im Spiel (Fenster mit Kurbeln im Takt): geht durch Angebot, Einkurbeln und Bereit bis zum Lauf. Das Einkurbeln ist beim ersten Mal nicht zu überspringen (acht Schläge, rund 12 Sekunden);
+   wer die Merkzeichen vorher setzt (merkeKurbel), sieht „Schon eingekurbelt“ und ist sofort durch. Rückgabe, sobald der Lauf bereit ist (window.__takt.kurbel.L).
+   Voraussetzung: das Fenster ist offen. */
+async function merkeKurbel(page, { kennen = true, einstimmen = 1 } = {}) {
+  await page.evaluate(({ kennen, einstimmen }) => {
+    const k = 'nuss-werkstatt-takt', s = JSON.parse(localStorage.getItem(k) || '{}');
+    if (kennen) Takt.kennenMerken(s, 'drehorgel', 1);
+    if (einstimmen) s.einstimmen = Object.assign(s.einstimmen || {}, { drehorgel: einstimmen });
+    localStorage.setItem(k, JSON.stringify(s));
+  }, { kennen, einstimmen });
+}
+async function kurbelBisLauf(page, { grenze = 30000 } = {}) {
+  const aktion = (id) => page.locator(`.ov2.notenspiel [data-aktion="${id}"]`);
+  await page.waitForFunction(() => window.__takt && window.__takt.kurbel, null, { timeout: grenze });
+  const art = () => page.evaluate(() => (window.__takt.kurbel ? window.__takt.kurbel.art : null));
+  for (let i = 0; i < 80; i++) {
+    const a = await art();
+    if (a === 'lauf') break;
+    if (a === 'angebot') await aktion('gleich').click();
+    else if (a === 'einkurbeln' && (await aktion('schon').count())) await aktion('schon').click();
+    else if (a === 'bereit') await aktion('los').click();
+    await page.waitForTimeout(250);
+  }
+  await page.waitForFunction(() => window.__takt.kurbel && window.__takt.kurbel.L, null, { timeout: grenze });
+}
+module.exports.merkeKurbel = merkeKurbel;
+module.exports.kurbelBisLauf = kurbelBisLauf;
